@@ -33,6 +33,15 @@
         "4333"
       ],
       "port": 4333
+    },
+    {
+      "name": "storybook",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [
+        "run",
+        "storybook"
+      ],
+      "port": 6007
     }
   ]
 }
