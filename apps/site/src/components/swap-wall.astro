@@ -1,0 +1,50 @@
+---
+import OwnPage from "./own-page.astro";
+import SlopPage from "./slop-page.astro";
+import { businesses, rotate, skins } from "../lib/own-looks";
+
+interface Props {
+  kind: "slop" | "own";
+  label: string;
+}
+
+const { kind, label } = Astro.props;
+const turns = [0, 2, 4];
+---
+
+<div data-swap-wall>
+  <button type="button" data-swap class="mx-auto mb-12 flex h-11 items-center rounded-md border px-5 font-medium outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50">Swap the words</button>
+  <div class="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5" role="img" aria-label={label}>
+    {
+      businesses.map((design) => (
+        <div class="grid">
+          {turns.map((by, i) => (
+            <div data-turn={i} class="turn" hidden={i > 0}>
+              {kind === "slop" ? <SlopPage business={rotate(design, by)} skin={skins[design]} /> : <OwnPage business={rotate(design, by)} look={design} />}
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .turn {
+    grid-area: 1 / 1;
+  }
+  .turn[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  for (const wall of document.querySelectorAll<HTMLElement>("[data-swap-wall]")) {
+    let turn = 0;
+    wall.querySelector("[data-swap]")?.addEventListener("click", () => {
+      turn = (turn + 1) % 3;
+      for (const el of wall.querySelectorAll<HTMLElement>("[data-turn]")) el.hidden = Number(el.dataset.turn) !== turn;
+    });
+  }
+</script>

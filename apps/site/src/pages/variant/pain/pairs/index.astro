@@ -1,0 +1,61 @@
+---
+import OwnPage from "../../../../components/own-page.astro";
+import PainSwitch from "../../../../components/pain-switch.astro";
+import SlopPage from "../../../../components/slop-page.astro";
+import Site from "../../../../layouts/Site.astro";
+import { skins, type Business } from "../../../../lib/own-looks";
+
+const pairs: Business[] = ["plumbing", "bread", "dog walking", "gardening"];
+---
+
+<Site title="No more slop: brand by hmziq" description="Learn to make a design identity. Stop getting generic slop from AI.">
+  <article class="pairs">
+    <div class="heads grid grid-cols-2">
+      <h1 class="side-head">No more slop<span class="text-primary">.</span><span class="sub">What AI gives everyone</span></h1>
+      <h2 class="side-head">Your own look<span class="text-primary">.</span><span class="sub">What it could give you</span></h2>
+    </div>
+    {pairs.map((b) => (
+      <div class="pair grid grid-cols-2" role="img" aria-label={`A made-up ${b} business: its generic AI site on the left, the same business with its own look on the right.`}>
+        <div class="side"><SlopPage business={b} skin={skins[b]} /></div>
+        <div class="side"><OwnPage business={b} /></div>
+      </div>
+    ))}
+  </article>
+  <PainSwitch current="pairs" />
+</Site>
+
+<style>
+  .pairs {
+    position: relative;
+    padding-bottom: 8rem;
+  }
+  .pairs::before {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 1px;
+    background: var(--border);
+    content: "";
+  }
+  .side-head {
+    padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+    font-size: clamp(1.6rem, 4.4vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+  .sub {
+    display: block;
+    margin-top: 0.8rem;
+    color: var(--muted-foreground);
+    font-size: clamp(15px, 1.4vw, 20px);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  .side {
+    padding: 0 clamp(1rem, 4vw, 4rem);
+  }
+  .pair + .pair {
+    margin-top: clamp(4rem, 10vw, 10rem);
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import Container from "$brand/blocks/site/container.astro";
+import Mark from "$brand/components/mark.astro";
+import Rings from "$brand/components/rings.astro";
+import Wordmark from "$brand/components/wordmark.astro";
+import { family } from "@hmziq/brand-core/family";
+import Site from "../../../layouts/Site.astro";
+
+const order = ["freeoxide", "blog", "gpui-query", "labs", "oxlabs", "gpui-starter", "hmziq", "claude-multi"];
+const wall = order.map((id) => family.find((site) => site.id === id)!);
+const groups = [
+  { title: "An initiative and its projects", ids: ["freeoxide", "gpui-query", "gpui-starter"] },
+  { title: "My own sites and projects", ids: ["hmziq", "blog", "labs", "claude-multi"] },
+  { title: "A studio", ids: ["oxlabs"] },
+].map((group) => ({ ...group, sites: group.ids.map((id) => family.find((site) => site.id === id)!) }));
+
+const big = "text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.06] font-medium tracking-[-0.035em] text-balance";
+const title = "text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance";
+const prose = "max-w-[40rem] text-[clamp(18px,1.4vw,20px)] leading-[1.6] text-pretty";
+const shot = "block aspect-[8/5] w-full rounded-lg object-cover object-top ring-1 ring-foreground/10";
+const grid = "grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4";
+const host = (href: string) => new URL(href).host;
+---
+
+<Site title="brand by hmziq: one identity for all my sites" description="I have a lot of sites and they all look different. This is the one identity I'm giving them.">
+  <article class="flex flex-col gap-32 pb-32 md:gap-48 md:pb-48">
+    <div data-wall-scene class="-mt-16 h-[300svh]">
+      <div class="sticky top-0 flex min-h-svh flex-col justify-center pt-24 pb-12">
+        <Container size="wide">
+          <div class="mb-10 grid lg:mb-14">
+            <div data-pain class="col-start-1 row-start-1">
+              <h1 class={big}>I have a lot of sites.<br />They all look different.</h1>
+              <p class={`${prose} mt-4`}>These are eight of them, as they are today.</p>
+            </div>
+            <div data-goal class="col-start-1 row-start-1" style="visibility:hidden">
+              <h2 class={big}>One identity,<br />so you'd know they're by me<span class="text-primary">.</span></h2>
+              <p class={`${prose} mt-4`}>The same eight in my kit. None of them has moved yet.</p>
+            </div>
+          </div>
+          <div class="relative" role="img" aria-label="Eight of my sites. First as they are today, each in its own style. Then the same eight with one shared identity.">
+            <div class={grid}>{wall.map((site) => <img src={`/family/now/${site.id}.jpg`} alt="" width="1440" height="900" class={shot} />)}</div>
+            <div data-next class:list={["absolute inset-0", grid]} style="clip-path:inset(0 100% 0 0)">{wall.map((site) => <img src={`/family/next/${site.id}.jpg`} alt="" width="1440" height="900" class={shot} />)}</div>
+          </div>
+        </Container>
+      </div>
+    </div>
+
+    <section>
+      <Container size="wide">
+        <h2 class={title}>What stays the same</h2>
+        <p class={`${prose} mt-6`}>The orange, the font and the square at the end of the name are on every site. Each one's rings are drawn from its name.</p>
+        <ul class="mt-16 grid border-t border-foreground/10 sm:grid-cols-2">
+          {family.map((site) => (
+            <li class="flex items-center gap-6 overflow-hidden border-b border-foreground/10 py-6 sm:odd:border-r sm:odd:pr-8 sm:even:pl-8">
+              <Wordmark name={site.name.toLowerCase()} class="text-[clamp(1.75rem,3.4vw,2.75rem)]" />
+              <Rings seed={site.name} label="" class="ml-auto hidden w-24 shrink-0 sm:block" />
+              <Mark symbol={site.symbol} size={44} class="max-sm:ml-auto" />
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+
+    <section>
+      <Container size="wide">
+        <h2 class={title}>What's a little different</h2>
+        <p class={`${prose} mt-6`}>Each site gets its own scene behind the words and its own footer. A project also says whose it is, next to its name.</p>
+        <div class="mt-20 flex flex-col gap-24">
+          {groups.map((group) => (
+            <div>
+              <h3 class="text-xl font-medium">{group.title}</h3>
+              <div class:list={["mt-8 grid gap-x-5 gap-y-10", group.sites.length > 1 && "md:grid-cols-2"]}>
+                {group.sites.map((site, i) => (
+                  <a href={`/variant/family/${site.id}/`} class:list={["group block outline-none", group.sites.length === 3 && i === 0 && "md:col-span-2"]}>
+                    <img src={`/family/next/${site.id}.jpg`} alt={`${site.name} in the kit`} width="1440" height="900" loading="lazy" class={`${shot} group-focus-visible:ring-3 group-focus-visible:ring-ring/50`} />
+                    <span class="mt-3 flex justify-between gap-4 text-sm"><span class="font-medium group-hover:text-primary">{host(site.href)}</span><span class="text-muted-foreground">{site.note}</span></span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  </article>
+</Site>
+
+<script>
+  const scene = document.querySelector<HTMLElement>("[data-wall-scene]");
+  const next = document.querySelector<HTMLElement>("[data-next]");
+  const pain = document.querySelector<HTMLElement>("[data-pain]");
+  const goal = document.querySelector<HTMLElement>("[data-goal]");
+  if (scene && next && pain && goal) {
+    const update = () => {
+      const box = scene.getBoundingClientRect();
+      const raw = -box.top / (box.height - innerHeight);
+      const wiped = Math.max(0, Math.min(1, (raw - 0.15) / 0.6));
+      next.style.clipPath = `inset(0 ${(1 - wiped) * 100}% 0 0)`;
+      pain.style.visibility = wiped < 0.5 ? "visible" : "hidden";
+      goal.style.visibility = wiped < 0.5 ? "hidden" : "visible";
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
+</script>

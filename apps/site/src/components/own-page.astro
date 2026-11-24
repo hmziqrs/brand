@@ -1,0 +1,224 @@
+---
+import { words, type Business } from "../lib/own-looks";
+
+interface Props {
+  /** Whose words the page carries. */
+  business: Business;
+  /** Whose look it wears. Its own when left out. */
+  look?: Business;
+  color?: boolean;
+  font?: boolean;
+  graphic?: boolean;
+}
+
+const { business, look = business, color = true, font = true, graphic = true } = Astro.props;
+const site = words[business];
+const gates = [40, 130, 220, 310];
+---
+
+<div class="own" data-look={look} data-color={color ? "" : undefined} data-font={font ? "" : undefined} aria-hidden="true">
+  {
+    graphic && (
+      <svg class="own-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none">
+        {look === "invoicing" && (
+          <g stroke="currentColor" stroke-width="9">
+            {gates.map((x, i) => (
+              <>
+                {[0, 16, 32, 48].slice(0, i === 3 ? 3 : 4).map((dx) => <path d={`M${x + dx} 210V284`} />)}
+                {i < 3 && <path d={`M${x - 14} 274L${x + 62} 220`} class="art-accent" />}
+              </>
+            ))}
+          </g>
+        )}
+        {look === "dog walking" && (
+          <>
+            <path d="M-10 286C70 286 96 196 160 214S176 296 232 280 252 176 306 186 352 262 310 262 284 214 336 204" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+            <circle cx="354" cy="198" r="19" stroke="currentColor" stroke-width="7" />
+            <circle cx="372" cy="222" r="8" class="art-fill" />
+          </>
+        )}
+        {look === "bread" && (
+          <>
+            {[86, 206].map((x) => (
+              <g transform={`translate(${x} 246) rotate(-24)`}>
+                <ellipse rx="66" ry="36" class="art-fill" />
+                <path d="M-34 -16L-20 16M-8 -20L6 20M18 -18L32 14" class="art-ground" stroke-width="6" stroke-linecap="round" />
+              </g>
+            ))}
+            <g transform="translate(326 246) rotate(-24)">
+              <ellipse rx="66" ry="36" class="art-accent" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" />
+            </g>
+          </>
+        )}
+        {look === "tax law" && (
+          <>
+            <g transform="translate(250 70) rotate(-6)">
+              <rect width="104" height="138" class="art-accent" stroke-width="2" />
+              <path d="M14 22H58M14 44H90M14 58H90M14 72H76M14 94H90M14 108H64" class="art-accent" stroke-width="2" />
+            </g>
+            <g transform="translate(278 124) rotate(4)">
+              <rect width="104" height="138" class="art-fill" />
+              <path d="M14 22H58M14 44H90M14 58H90M14 72H82M14 86H60" class="art-ground" stroke-width="4" />
+              <path d="M14 116C24 98 30 128 40 110S54 122 72 108" class="art-ground" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </>
+        )}
+        {look === "plumbing" && (
+          <g transform="translate(-44 0)">
+            <path d="M318 0V150" stroke="currentColor" stroke-width="3" />
+            <path d="M306 150H330V166H306Z" fill="currentColor" />
+            <path d="M286 172H350L342 206L318 278L294 206Z" fill="currentColor" />
+            <path d="M287 190H349" class="art-ground" stroke-width="4" />
+          </g>
+        )}
+        {look === "gardening" && (
+          <path d="M-5 305V240C-4 212 24 206 32 222C36 194 72 190 78 214C92 194 120 202 120 224C132 204 164 210 160 234C176 222 190 232 190 242H405V305Z" class="art-fill" />
+        )}
+      </svg>
+    )
+  }
+  <div class="own-bar">
+    <span class="own-name">{site.name}</span>
+    {site.links.map((link) => <span class="own-link">{link}</span>)}
+  </div>
+  <div class="own-hero">
+    <p class="own-title">{site.title}</p>
+    <p class="own-lede">{site.lede}</p>
+    <span class="own-cta">{site.cta}</span>
+  </div>
+</div>
+
+<style>
+  .own {
+    --ground: oklch(0.96 0 0);
+    --ink: oklch(0.2 0 0);
+    --accent: oklch(0.45 0 0);
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    aspect-ratio: 4 / 3;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    user-select: none;
+  }
+  .own-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .own-art :global(.art-fill) {
+    fill: var(--accent);
+  }
+  .own-art :global(.art-accent) {
+    stroke: var(--accent);
+  }
+  .own-art :global(.art-ground) {
+    stroke: var(--ground);
+  }
+  .own-bar {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 4cqw;
+    padding: 5cqw 6cqw 0;
+    font-size: 2.6cqw;
+  }
+  .own-name {
+    margin-right: auto;
+    font-size: 4cqw;
+    font-weight: 600;
+  }
+  .own-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 6cqw 6cqw 0;
+  }
+  .own-title {
+    max-width: 78cqw;
+    font-size: 7cqw;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .own-lede {
+    margin-top: 2.2cqw;
+    font-size: 2.9cqw;
+    line-height: 1.4;
+  }
+  .own-cta {
+    margin-top: 3cqw;
+    background: var(--ink);
+    padding: 1.5cqw 3cqw;
+    color: var(--ground);
+    font-size: 2.6cqw;
+    white-space: nowrap;
+  }
+
+  .own[data-look="invoicing"][data-color] {
+    --ground: oklch(0.83 0.1 10);
+    --ink: oklch(0.22 0.04 10);
+    --accent: oklch(0.5 0.2 18);
+  }
+  .own[data-look="dog walking"][data-color] {
+    --ground: oklch(0.88 0.17 98);
+    --ink: oklch(0.24 0.04 270);
+    --accent: oklch(0.5 0.2 262);
+  }
+  .own[data-look="bread"][data-color] {
+    --ground: oklch(0.86 0.06 232);
+    --ink: oklch(0.28 0.06 250);
+    --accent: oklch(0.5 0.11 55);
+  }
+  .own[data-look="tax law"][data-color] {
+    --ground: oklch(0.34 0.12 18);
+    --ink: oklch(0.95 0.02 40);
+    --accent: oklch(0.95 0.02 40);
+  }
+  .own[data-look="plumbing"][data-color] {
+    --ground: oklch(0.46 0.2 264);
+    --ink: oklch(0.98 0.01 250);
+  }
+  .own[data-look="gardening"][data-color] {
+    --ground: oklch(0.89 0.12 130);
+    --ink: oklch(0.27 0.07 150);
+    --accent: oklch(0.42 0.12 148);
+  }
+
+  .own[data-look="invoicing"][data-font] {
+    font-family: "Avenir Next", Avenir, sans-serif;
+  }
+  .own[data-look="dog walking"][data-font] {
+    font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", sans-serif;
+  }
+  .own[data-look="bread"][data-font] {
+    font-family: Rockwell, "Roboto Slab", serif;
+  }
+  .own[data-look="tax law"][data-font] {
+    font-family: Optima, Candara, sans-serif;
+  }
+  .own[data-look="plumbing"][data-font] {
+    font-family: "DIN Alternate", Bahnschrift, sans-serif;
+  }
+  .own[data-look="gardening"][data-font] {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  }
+  .own[data-look="dog walking"] .own-cta {
+    border-radius: 9cqw;
+  }
+  .own[data-look="gardening"] .own-cta,
+  .own[data-look="bread"] .own-cta {
+    border-radius: 1.6cqw;
+  }
+  .own:is([data-look="tax law"], [data-look="plumbing"]) .own-title,
+  .own:is([data-look="tax law"], [data-look="plumbing"]) .own-lede {
+    max-width: 50cqw;
+  }
+</style>
