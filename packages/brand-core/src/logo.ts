@@ -25,7 +25,9 @@ export type LogoColor = string
 export type SquareShape = "square" | "rounded" | "dot" | "diamond" | "bar" | "none"
 export type SquareMove = "still" | "pulse" | "fade" | "ripple" | "blink" | "spin" | "bounce"
 export type TextMove = "still" | "shimmer" | "wave" | "type"
-export type SurfaceMove = "still" | "shimmer" | "breathe"
+export type SurfaceMove = "still" | "shimmer" | "breathe" | "drift"
+/** Which surfaces wear the material: the mark's tile, the wordmark's plate, or both. */
+export type MaterialPart = "both" | "mark" | "plate"
 
 export type LogoLook = {
   /** The letters: Onest or JetBrains Mono. */
@@ -87,6 +89,20 @@ export type LogoLook = {
   /** How wide the shimmer is, as a share of the name. */
   shineWidth: number
 
+  /** A shader material's still image on the tile and plate ("none" for plain color): a shader preset id. */
+  material: string
+  /** Which surfaces wear it. A plate appears for it even when the plate color is "none". */
+  materialOn: MaterialPart
+  /** How much of the material shows on the face, 0 (plain tile color, the material only in the border) to 1. */
+  materialFill: number
+  /** A border cut from the material, in em of the tile or the letters. 0 for none. */
+  materialEdge: number
+  /** How far into the material: 1 fits it to the tile's height or the plate's width. */
+  materialZoom: number
+  /** Which part of the material shows, 0 to 100 across and down. */
+  materialX: number
+  materialY: number
+
   /** How the tile and the plate move. */
   surfaceMove: SurfaceMove
   surfaceSeconds: number
@@ -132,6 +148,13 @@ export const logoDefaults: LogoLook = {
   textAmount: 0.5,
   shine: "mark-square",
   shineWidth: 0.25,
+  material: "none",
+  materialOn: "both",
+  materialFill: 1,
+  materialEdge: 0,
+  materialZoom: 1.4,
+  materialX: 50,
+  materialY: 50,
   surfaceMove: "still",
   surfaceSeconds: 1.4,
   surfaceRest: 3.6,
@@ -149,6 +172,32 @@ export function paint(color: LogoColor) {
   if (color === "current") return "currentColor"
   if (color === "none") return "transparent"
   return (logoColors as readonly string[]).includes(color) ? `var(--${color})` : color
+}
+
+/** Whether a look puts its material on the mark's tile or the wordmark's plate. */
+export function wearsMaterial(look: LogoLook, part: "mark" | "plate") {
+  return look.material !== "none" && (look.materialOn === "both" || look.materialOn === part)
+}
+
+/**
+ * The tile's or plate's paint: `face` as plain color, or over the material's
+ * image (`src`, a shader poster) when the look puts one on this part. The
+ * face color covers the material by 1 - materialFill; the border is the bare
+ * material.
+ */
+export function surfaceStyle(look: LogoLook, face: LogoColor, part: "mark" | "plate", src: string | undefined): Record<string, string> {
+  if (!src || !wearsMaterial(look, part)) return { background: paint(face) }
+  const veil = `color-mix(in oklab, ${paint(face)} ${pct(1 - look.materialFill)}, transparent)`
+  return {
+    backgroundImage: `linear-gradient(${veil}, ${veil}), url(${JSON.stringify(src)})`,
+    backgroundOrigin: "padding-box, border-box",
+    backgroundClip: "padding-box, border-box",
+    backgroundSize: part === "mark" ? `auto, auto ${f(look.materialZoom * 100)}%` : `auto, ${f(look.materialZoom * 100)}% auto`,
+    backgroundPosition: `0 0, ${f(look.materialX)}% ${f(look.materialY)}%`,
+    backgroundRepeat: "no-repeat",
+    backgroundColor: "transparent",
+    border: `${f(look.materialEdge)}em solid transparent`,
+  }
 }
 
 const f = (x: number) => Number(x.toFixed(3))
@@ -220,6 +269,12 @@ export function logoMotion(look: LogoLook, letters: number) {
       vars["--logo-surface-move"] = keyframes("sheen", `0%{background-position:100% 0}${pct(a)},100%{background-position:0% 0}`)
       vars["--logo-sheen"] = paint(look.sheen)
       vars["--logo-sheen-half"] = `${f(1 + 4 * look.surfaceAmount)}%`
+    } else if (look.surfaceMove === "drift") {
+      const reach = 40 * look.surfaceAmount
+      const at = (x: number) => pct(Math.min(100, Math.max(0, x)) / 100)
+      const rest = `${at(look.materialX)} ${at(look.materialY)}`
+      const far = `${at(look.materialX + reach)} ${at(look.materialY + reach / 2)}`
+      vars["--logo-surface-move"] = keyframes("drift", `0%,${pct(a)},100%{background-position:0 0,${rest}}${pct(a / 2)}{background-position:0 0,${far}}`)
     } else {
       vars["--logo-surface-move"] = keyframes("breathe", `0%,${pct(a)},100%{scale:1}${pct(a / 2)}{scale:${f(1 + 0.08 * look.surfaceAmount)}}`)
     }

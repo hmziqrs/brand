@@ -1,7 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn, mergeStyle, styleText } from "$brand/utils";
-import { logoDefaults, logoMotion, paint, type LogoLook } from "@hmziq/brand-core/logo";
+import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
+import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
 import LogoLetters from "./logo-letters.astro";
 import LogoSquare from "./logo-square.astro";
@@ -30,7 +31,7 @@ const { symbol, size = 20, look, paused = false, class: className, style, ...res
 const l = look ? { ...logoDefaults, ...look } : undefined;
 const motion = l ? logoMotion(l, [...symbol].length) : undefined;
 const lookStyle = l && motion
-  ? mergeStyle({ fontSize: `${size}px`, ...letterStyle(l), color: paint(l.symbol), background: paint(l.tile), borderRadius: `${l.corner}%`, "--logo-color": paint(l.symbol), ...motion.vars }, style)
+  ? mergeStyle({ fontSize: `${size}px`, ...letterStyle(l), color: paint(l.symbol), ...surfaceStyle(l, l.tile, "mark", shaderPosters[l.material]?.src), borderRadius: `${l.corner}%`, "--logo-color": paint(l.symbol), ...motion.vars }, style)
   : undefined;
 const plainStyle = mergeStyle({ fontSize: `${size}px` }, style);
 ---
@@ -54,7 +55,7 @@ const plainStyle = mergeStyle({ fontSize: `${size}px` }, style);
       data-slot="mark"
       data-look=""
       data-paused={paused || undefined}
-      data-surface-move={l.surfaceMove === "breathe" ? "breathe" : undefined}
+      data-surface-move={l.surfaceMove === "breathe" || l.surfaceMove === "drift" ? l.surfaceMove : undefined}
       aria-hidden="true"
       style={lookStyle}
       class={cn("relative inline-grid size-[1em] shrink-0 place-items-center overflow-hidden leading-none", className)}
@@ -65,7 +66,7 @@ const plainStyle = mergeStyle({ fontSize: `${size}px` }, style);
         <LogoLetters text={symbol} look={l} perLetter={motion?.perLetter} />
         <LogoSquare look={l} size={l.markSize} color={l.markSquare} />
       </span>
-      {l.tile !== "none" && l.surfaceMove === "shimmer" && <span data-part="sheen" aria-hidden="true" />}
+      {(l.tile !== "none" || wearsMaterial(l, "mark")) && l.surfaceMove === "shimmer" && <span data-part="sheen" aria-hidden="true" />}
     </span>
   )
 }

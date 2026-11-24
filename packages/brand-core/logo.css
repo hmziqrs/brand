@@ -101,6 +101,11 @@
   display: inline-grid;
 }
 
+/* Drift: the material slides slowly across the tile or plate. */
+:where([data-look][data-surface-move="drift"]) {
+  animation: var(--logo-surface-move) var(--logo-surface-time) ease-in-out var(--logo-delay, 0s) var(--logo-count, infinite) both;
+}
+
 [data-look][data-paused],
 [data-look][data-paused] *,
 [data-look][data-paused] *::before,

@@ -1,12 +1,15 @@
 <!--
   A page for tuning the logo: the letters, the square at the end, the mark's
-  tile, a plate behind the wordmark, and how each part moves. Every setting
+  tile, a plate behind the wordmark, the material either can wear (as its face
+  or as a border), and how each part moves. Every setting
   is live on the wordmark, the marks, a header and the footer signature; the
   result is at the bottom, ready to send. Your last settings are kept in
   this browser.
 -->
 <script module lang="ts">
-	import { logoColors, logoDefaults, type LogoLook, type SquareMove, type SquareShape, type SurfaceMove, type TextMove } from "@hmziq/brand-core/logo";
+	import { logoColors, logoDefaults, wearsMaterial, type LogoLook, type MaterialPart, type SquareMove, type SquareShape, type SurfaceMove, type TextMove } from "@hmziq/brand-core/logo";
+	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
+	import { brandMaterials } from "@hmziq/brand-core/shaders/materials";
 
 	type NumberKey = { [K in keyof LogoLook]: LogoLook[K] extends number ? K : never }[keyof LogoLook];
 
@@ -29,6 +32,11 @@
 		textRest: { min: 0, max: 10, step: 0.1 },
 		textAmount: { min: 0.05, max: 1, step: 0.05 },
 		shineWidth: { min: 0.05, max: 0.6, step: 0.01 },
+		materialFill: { min: 0, max: 1, step: 0.05 },
+		materialEdge: { min: 0, max: 0.2, step: 0.005 },
+		materialZoom: { min: 1, max: 4, step: 0.05 },
+		materialX: { min: 0, max: 100, step: 1 },
+		materialY: { min: 0, max: 100, step: 1 },
 		surfaceSeconds: { min: 0.3, max: 6, step: 0.1 },
 		surfaceRest: { min: 0, max: 10, step: 0.1 },
 		surfaceAmount: { min: 0.05, max: 1, step: 0.05 },
@@ -62,7 +70,15 @@
 		{ value: "still", label: "Still" },
 		{ value: "shimmer", label: "Shimmer" },
 		{ value: "breathe", label: "Breathe" },
+		{ value: "drift", label: "Drift" },
 	]
+	const materialParts: { value: MaterialPart; label: string }[] = [
+		{ value: "both", label: "Both" },
+		{ value: "mark", label: "Mark's tile" },
+		{ value: "plate", label: "Wordmark's plate" },
+	]
+	const materialName = (id: string) => shaderLooks.find((m) => m.id === id)?.name ?? id
+	const brandFirst = [...brandMaterials, ...shaderLooks.map((m) => m.id).filter((id) => !(brandMaterials as readonly string[]).includes(id))]
 
 	/** The settings that are one of a few words, and the words they take. */
 	const choices: Partial<Record<keyof LogoLook, readonly string[]>> = {
@@ -71,6 +87,8 @@
 		squareMove: squareMoves.map((s) => s.value),
 		textMove: textMoves.map((s) => s.value),
 		surfaceMove: surfaceMoves.map((s) => s.value),
+		material: ["none", ...shaderLooks.map((m) => m.id)],
+		materialOn: materialParts.map((s) => s.value),
 	}
 
 	const colors = logoColors
@@ -78,7 +96,8 @@
 	/** The colors that can be "none": no tile, no plate. */
 	const noneable: (keyof LogoLook)[] = ["tile", "plate"]
 
-	const presets: { name: string; note: string; look: Partial<LogoLook> }[] = [
+	type Preset = { name: string; note: string; look: Partial<LogoLook> }
+	const presets: Preset[] = [
 		{ name: "Pulse", note: "The square grows a little and back.", look: { squareMove: "pulse" } },
 		{ name: "Ripple", note: "Outlines of the square spread out and fade.", look: { squareMove: "ripple", squareSeconds: 1.8, squareRest: 1.4, squareAmount: 0.55 } },
 		{ name: "Cursor", note: "The square is a bar that blinks.", look: { shape: "bar", squareMove: "blink", squareSeconds: 1.1, squareRest: 0 } },
@@ -89,6 +108,15 @@
 		{ name: "Mono", note: "JetBrains Mono letters.", look: { font: "mono", weight: 500, tracking: -0.04 } },
 		{ name: "On a plate", note: "The wordmark on a tile of its own.", look: { plate: "foreground", color: "background", surfaceMove: "shimmer" } },
 		{ name: "Orange tile", note: "The mark on orange.", look: { tile: "mark-square", symbol: "on-orange", markSquare: "on-orange" } },
+	]
+	const materialPresets: Preset[] = [
+		{ name: "Copper", note: "Copper tile and plate, dark letters.", look: { material: "copper-sweep", materialOn: "both", color: "on-orange", symbol: "on-orange", markSquare: "on-orange", square: "on-orange", materialZoom: 1.6 } },
+		{ name: "Metal rim", note: "The plain tile in a ring of brushed alloy.", look: { material: "brushed-alloy", materialOn: "mark", materialFill: 0, materialEdge: 0.06, corner: 26 } },
+		{ name: "Copper frame", note: "A hammered copper border around the tile and the wordmark.", look: { material: "hammered-copper", materialOn: "both", tile: "background", symbol: "foreground", plate: "background", materialFill: 0, materialEdge: 0.05, platePad: 0.4, plateCorner: 0.3 } },
+		{ name: "Carbon", note: "Carbon twill under a veil of the page color.", look: { material: "carbon-twill", materialOn: "both", tile: "background", plate: "background", symbol: "foreground", materialFill: 0.6, materialZoom: 2.2, platePad: 0.4 } },
+		{ name: "Black ice", note: "The mark in black ice under a veil of the page color, a rim of bare ice.", look: { material: "black-ice", materialOn: "mark", tile: "background", symbol: "foreground", materialFill: 0.45, materialEdge: 0.04, materialZoom: 2 } },
+		{ name: "Foil drift", note: "Folded foil sliding slowly under the letters.", look: { material: "folded-foil", materialOn: "both", tile: "background", plate: "background", symbol: "foreground", materialFill: 0.55, materialZoom: 2.4, surfaceMove: "drift", surfaceSeconds: 6, surfaceRest: 0, surfaceAmount: 1 } },
+		{ name: "Alloy sheen", note: "A brushed alloy tile, a band of light crossing it.", look: { material: "brushed-alloy", materialOn: "mark", tile: "background", symbol: "foreground", materialFill: 0.7, materialZoom: 1.8, surfaceMove: "shimmer", surfaceAmount: 0.7 } },
 	]
 
 	/** Reads pasted settings: known words, colors that exist, numbers kept within the sliders' ranges. */
@@ -131,6 +159,7 @@
 	import Play from "@lucide/svelte/icons/play";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { family } from "@hmziq/brand-core/family";
+	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import Mark from "$brand/components/mark.svelte";
 	import Segmented from "$brand/components/segmented.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
@@ -149,6 +178,8 @@
 	let mode = $state<"dark" | "light">("dark");
 	let backdrop = $state<Backdrop>("page");
 	let paused = $state(false);
+	let allMaterials = $state(look.material !== "none" && !(brandMaterials as readonly string[]).includes(look.material));
+	const swatch = "min-w-0 overflow-hidden rounded-md border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 	// Bumped by "Play again", so every logo starts its moves from the beginning.
 	let round = $state(0);
 
@@ -377,9 +408,41 @@
 
 {#snippet plateGroup()}
 	{@render ColorSetting(color("plate", "Color"))}
-	{#if look.plate !== "none"}
+	{#if look.plate !== "none" || wearsMaterial(look, "plate")}
 		{@render Setting(slider("platePad", "Room inside", em))}
 		{@render Setting(slider("plateCorner", "Round corners", em))}
+	{/if}
+{/snippet}
+
+{#snippet materialGroup()}
+	<div class="flex flex-col gap-2.5">
+		<div class="flex items-baseline justify-between gap-4 text-sm">
+			<span class="text-muted-foreground">Material</span>
+			<span class="font-mono text-[0.8125rem]">{look.material}</span>
+		</div>
+		<div class="grid grid-cols-4 gap-2">
+			<button type="button" aria-pressed={look.material === "none"} onclick={() => set({ material: "none" })} class={swatch}>
+				<span class="grid aspect-square w-full place-items-center bg-muted text-xs text-muted-foreground">None</span>
+				<span class="block truncate px-1.5 py-1 text-[0.6875rem]">Plain color</span>
+			</button>
+			{#each allMaterials ? brandFirst : brandMaterials as id (id)}
+				<button type="button" aria-pressed={look.material === id} title={materialName(id)} onclick={() => set({ material: id })} class={swatch}>
+					<img src={shaderPosters[id]?.src} alt="" width="960" height="600" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
+					<span class="block truncate px-1.5 py-1 text-[0.6875rem]">{materialName(id)}</span>
+				</button>
+			{/each}
+		</div>
+		<Button variant="ghost" size="sm" class="self-start text-muted-foreground" onclick={() => (allMaterials = !allMaterials)}>
+			{allMaterials ? "Only the brand's materials" : `All ${shaderLooks.length} materials`}
+		</Button>
+	</div>
+	{#if look.material !== "none"}
+		<Segmented label="Wears it" options={materialParts} value={look.materialOn} onValueChange={(materialOn) => set({ materialOn: materialOn as MaterialPart })} />
+		{@render Setting(slider("materialFill", "Shows on the face", (v) => (v === 0 ? "Border only" : percent(v))))}
+		{@render Setting(slider("materialEdge", "Border", (v) => (v === 0 ? "None" : em(v))))}
+		{@render Setting(slider("materialZoom", "Zoom", (v) => `${Number(v.toFixed(2))}×`))}
+		{@render Setting(slider("materialX", "Across", (v) => `${v}%`))}
+		{@render Setting(slider("materialY", "Down", (v) => `${v}%`))}
 	{/if}
 {/snippet}
 
@@ -413,7 +476,10 @@
 	{#if look.surfaceMove !== "still"}
 		{@render Setting(slider("surfaceSeconds", "One pass takes", seconds))}
 		{@render Setting(slider("surfaceRest", "Rests between passes", seconds))}
-		{@render Setting(slider("surfaceAmount", look.surfaceMove === "shimmer" ? "Sheen width" : "How much", percent))}
+		{@render Setting(slider("surfaceAmount", look.surfaceMove === "shimmer" ? "Sheen width" : look.surfaceMove === "drift" ? "How far" : "How much", percent))}
+		{#if look.surfaceMove === "drift" && look.material === "none"}
+			<p class="text-sm text-muted-foreground">Drift moves the material. Pick one under Material first.</p>
+		{/if}
 		{#if look.surfaceMove === "shimmer"}
 			{@render ColorSetting(color("sheen", "Sheen color"))}
 		{/if}
@@ -439,12 +505,19 @@
 				<Button variant="outline" size="sm" title={p.note} onclick={() => (look = { ...logoDefaults, ...p.look })}>{p.name}</Button>
 			{/each}
 		</div>
+		<h3 class="text-sm text-muted-foreground">Materials</h3>
+		<div class="flex flex-wrap gap-2">
+			{#each materialPresets as p (p.name)}
+				<Button variant="outline" size="sm" title={p.note} onclick={() => (look = { ...logoDefaults, ...p.look })}>{p.name}</Button>
+			{/each}
+		</div>
 	</section>
 	{@render Group({ title: "Name", note: "Pick a site, or type any name and symbol to try.", children: nameGroup })}
 	{@render Group({ title: "Letters", children: lettersGroup })}
 	{@render Group({ title: "The square", note: "The mark at the end of the name.", children: squareGroup })}
 	{@render Group({ title: "The mark", note: "The symbol and square on a tile: favicons, app icons, the family row.", children: markGroup })}
 	{@render Group({ title: "Plate", note: "A tile behind the wordmark, for a logo that needs its own background.", children: plateGroup })}
+	{@render Group({ title: "Material", note: "A shader material on the tile and the plate: as the whole face, under a veil of the tile or plate color, or only as a border. The colors above set the veil.", children: materialGroup })}
 	{@render Group({ title: "The square moves", children: squareMovesGroup })}
 	{@render Group({ title: "The letters move", note: "Shimmer runs a band of light across the letters; wave lifts them in turn; type writes them out.", children: textMovesGroup })}
 	{@render Group({ title: "The tile and plate move", children: surfaceMovesGroup })}

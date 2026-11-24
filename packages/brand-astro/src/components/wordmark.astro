@@ -1,7 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn, mergeStyle, styleText } from "$brand/utils";
-import { logoDefaults, logoMotion, paint, type LogoLook } from "@hmziq/brand-core/logo";
+import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
+import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
 import LogoLetters from "./logo-letters.astro";
 import LogoSquare from "./logo-square.astro";
@@ -27,8 +28,8 @@ const { name, look, paused = false, class: className, style, ...rest } = Astro.p
 
 const l = look ? { ...logoDefaults, ...look } : undefined;
 const motion = l ? logoMotion(l, [...name].length) : undefined;
-const plate = l ? l.plate !== "none" : false;
-const plateStyle = plate && l ? { background: paint(l.plate), padding: `${l.platePad * 0.6}em ${l.platePad}em`, borderRadius: `${l.plateCorner}em` } : undefined;
+const plate = l ? l.plate !== "none" || wearsMaterial(l, "plate") : false;
+const plateStyle = plate && l ? { ...surfaceStyle(l, l.plate, "plate", shaderPosters[l.material]?.src), padding: `${l.platePad * 0.6}em ${l.platePad}em`, borderRadius: `${l.plateCorner}em` } : undefined;
 const styles = l && motion ? mergeStyle({ ...letterStyle(l), ...plateStyle, "--logo-color": paint(l.color), ...motion.vars }, style) : styleText(style);
 ---
 
@@ -48,7 +49,7 @@ const styles = l && motion ? mergeStyle({ ...letterStyle(l), ...plateStyle, "--l
       data-slot="wordmark"
       data-look=""
       data-paused={paused || undefined}
-      data-surface-move={plate && l.surfaceMove === "breathe" ? "breathe" : undefined}
+      data-surface-move={plate && (l.surfaceMove === "breathe" || l.surfaceMove === "drift") ? l.surfaceMove : undefined}
       class={cn("relative leading-none whitespace-nowrap", className)}
       style={styles}
       {...rest}

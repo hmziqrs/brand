@@ -5,7 +5,8 @@
 -->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { logoDefaults, logoMotion, paint, type LogoLook } from "@hmziq/brand-core/logo";
+	import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
+	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
 	import LogoLetters from "./logo-letters.svelte";
 	import LogoSquare from "./logo-square.svelte";
@@ -36,7 +37,7 @@
 	const motion = $derived(l ? logoMotion(l, [...symbol].length) : undefined);
 	const styles = $derived(
 		l && motion
-			? { ...letterStyle(l), color: paint(l.symbol), background: paint(l.tile), borderRadius: `${l.corner}%`, "--logo-color": paint(l.symbol), ...motion.vars, ...style }
+			? { ...letterStyle(l), color: paint(l.symbol), ...surfaceStyle(l, l.tile, "mark", shaderPosters[l.material]?.src), borderRadius: `${l.corner}%`, "--logo-color": paint(l.symbol), ...motion.vars, ...style }
 			: style,
 	);
 </script>
@@ -56,7 +57,7 @@
 		data-slot="mark"
 		data-look=""
 		data-paused={paused || undefined}
-		data-surface-move={l.surfaceMove === "breathe" ? "breathe" : undefined}
+		data-surface-move={l.surfaceMove === "breathe" || l.surfaceMove === "drift" ? l.surfaceMove : undefined}
 		aria-hidden="true"
 		style={styleText({ fontSize: `${size}px`, ...styles })}
 		class={cn("relative inline-grid size-[1em] shrink-0 place-items-center overflow-hidden leading-none", className)}
@@ -67,6 +68,6 @@
 			<LogoLetters text={symbol} look={l} perLetter={motion?.perLetter} />
 			<LogoSquare look={l} size={l.markSize} color={l.markSquare} />
 		</span>
-		{#if l.tile !== "none" && l.surfaceMove === "shimmer"}<span data-part="sheen" aria-hidden="true" ></span>{/if}
+		{#if (l.tile !== "none" || wearsMaterial(l, "mark")) && l.surfaceMove === "shimmer"}<span data-part="sheen" aria-hidden="true" ></span>{/if}
 	</span>
 {/if}
