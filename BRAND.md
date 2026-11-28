@@ -183,7 +183,8 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
  * `bun run check:contrast` measures every pair after a change.
  */
 
-/* `dark:` applies inside .dark, but not inside a .light band placed in a dark page. */
+/* `dark:` applies inside .dark, but not inside a .light band placed in a dark page.
+   A glass-dark button takes the dark tokens on any page: it sits on dark materials. */
 @custom-variant dark (&:is(.dark *):not(.light *));
 
 /* 1. shadcn tokens ---------------------------------------------------------- */
@@ -231,7 +232,8 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --sidebar-ring: var(--ring);
 }
 
-.dark {
+.dark,
+[data-variant="glass-dark"] {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -299,7 +301,8 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --on-orange: oklch(0.08 0 0);
 }
 
-.dark {
+.dark,
+[data-variant="glass-dark"] {
   --red: oklch(0.704 0.191 22.216);
   --orange: oklch(0.72 0.165 52);
   --orange-ink: var(--orange);
@@ -321,7 +324,8 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
 
 :root,
 .dark,
-.light {
+.light,
+[data-variant="glass-dark"] {
   /* Status. Always soft or as text, never a solid fill. */
   --success: var(--green);
   --warning: var(--yellow);
@@ -482,7 +486,8 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --font-weight-semibold: 680;
 }
 
-.dark {
+.dark,
+[data-variant="glass-dark"] {
   --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;

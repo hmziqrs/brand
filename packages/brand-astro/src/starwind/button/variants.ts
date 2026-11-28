@@ -7,7 +7,13 @@ import { tv } from "tailwind-variants";
    - `error` is shadcn's `destructive`, and `info` / `success` / `warning`
      follow the same soft recipe: only orange is ever a solid fill behind
      text (BRAND.md section 4).
+   - `glass` is light frost for buttons over a material or hero picture:
+     low blur so the picture still reads through. Not for plain or accent
+     backgrounds. `glass-dark` is the same in dark tokens on any page, for
+     dark materials (theme.css maps its tokens).
    - sizes are the brand's heights (h-8 small, h-9 default, h-10 large). */
+const glass = "border-foreground/20 bg-background/20 text-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklab,var(--foreground)_14%,transparent)] backdrop-blur-[6px] backdrop-saturate-150 hover:bg-background/35 aria-expanded:bg-background/35 supports-[not(backdrop-filter:blur(1px))]:bg-background/80 [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none focus-visible:ring-outline/50";
+
 export const button = tv({
   base: [
     "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none text-sm",
@@ -33,6 +39,8 @@ export const button = tv({
         "bg-warning/10 text-warning hover:bg-warning/20 focus-visible:ring-warning/20 dark:bg-warning/20 dark:hover:bg-warning/30 dark:focus-visible:ring-warning/40",
       error:
         "bg-error/10 text-error hover:bg-error/20 focus-visible:ring-error/20 dark:bg-error/20 dark:hover:bg-error/30 dark:focus-visible:ring-error/40",
+      glass,
+      "glass-dark": glass,
       link: "text-primary underline-offset-4 hover:underline focus-visible:ring-outline/50",
     },
     size: {

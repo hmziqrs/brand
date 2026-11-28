@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "ded2b0feefe83ddd1dfa874fcb0905241ecf74505d9c96c8dc1891b29dde0f68",
+  "digest": "3f65bb40f4a343716253ea749ddd0a0ec91c243fcfdf87c63deb02b5353b9463",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -264,7 +264,7 @@
     },
     {
       "path": "packages/brand-core/theme.css",
-      "sha256": "58d01d52df850695aaa2b5f8000662fbf51bbe6f1e054e87f80eaa887a3632a6"
+      "sha256": "d5b8165f2f7c9b5aea155dd9aab4c65eebccdeaef7d1cee13079311b6bb2423f"
     },
     {
       "path": "scripts/assets-lib.ts",
