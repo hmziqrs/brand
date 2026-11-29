@@ -1,0 +1,438 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
+
+import type { PromoFeedItem } from "./promo-types";
+import PromoWordmark from "./promo-wordmark.astro";
+export type { PromoFeedItem, PromoPalette } from "./promo-types";
+
+interface Props {
+  items: PromoFeedItem[];
+  variant: "banner" | "sidebar" | "inline" | "strip";
+  slider?: boolean;
+  appearance?: "product" | "host";
+  interval?: number;
+  class?: string;
+}
+
+const {
+  items,
+  variant,
+  slider = false,
+  appearance = "product",
+  interval = 6000,
+  class: className,
+} = Astro.props;
+
+const slides = slider ? items : items.slice(0, 1);
+
+function varsFor(item: PromoFeedItem): string {
+  const { light, dark } = item.brand;
+  return [
+    `--ad-l-accent:${light.accent}`,
+    `--ad-l-accent-fg:${light.accentForeground}`,
+    `--ad-l-bg:${light.surface}`,
+    `--ad-l-bg-alt:${light.surfaceAlt}`,
+    `--ad-l-ink:${light.ink}`,
+    `--ad-l-muted:${light.muted}`,
+    `--ad-l-border:${light.border}`,
+    `--ad-d-accent:${dark.accent}`,
+    `--ad-d-accent-fg:${dark.accentForeground}`,
+    `--ad-d-bg:${dark.surface}`,
+    `--ad-d-bg-alt:${dark.surfaceAlt}`,
+    `--ad-d-ink:${dark.ink}`,
+    `--ad-d-muted:${dark.muted}`,
+    `--ad-d-border:${dark.border}`,
+  ].join(";");
+}
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+function copyFor(item: PromoFeedItem) {
+  const override = item.slotCopy?.[variant];
+  return {
+    eyebrow: override?.eyebrow ?? item.eyebrow,
+    description: override?.description ?? item.description,
+    cta: override?.cta ?? item.cta,
+    highlights: override?.highlights ?? item.highlights ?? [],
+    headline: item.headline ?? { lead: item.title },
+  };
+}
+---
+
+<div
+  data-promo-demo
+  data-promo-slider={slider && slides.length > 1 ? "true" : undefined}
+  data-promo-interval={String(interval)}
+  data-appearance={appearance}
+  class:list={["promo-shell relative overflow-hidden rounded-2xl border", className]}
+>
+  {
+    slides.map((item, index) => {
+      const copy = copyFor(item);
+      const maxChips = variant === "sidebar" ? 3 : 5;
+      const chips = copy.highlights.slice(0, maxChips);
+
+      return (
+        <div
+          data-slide-panel={index}
+          hidden={index !== 0}
+          style={varsFor(item)}
+          class="promo-slide"
+        >
+          <a
+            href={`${item.url}?ref=brand.hmziq.rs&utm_medium=promo&utm_campaign=${variant}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[
+              "promo-card block outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              variant === "banner" && "grid items-center gap-6 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 md:p-8",
+              variant === "sidebar" && "flex flex-col gap-3.5 p-5",
+              variant === "inline" && "flex flex-col justify-between gap-5 p-5 sm:flex-row sm:items-center sm:p-6",
+              variant === "strip" && "flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5",
+            ]}
+          >
+            {variant === "strip" ? (
+              <>
+                <div class="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+                  <span class="inline-flex items-center gap-2">
+                    <img src={item.brand.logo} alt="" width="22" height="22" class="size-5.5 shrink-0 object-contain" />
+                    <span class="promo-wordmark text-sm font-bold tracking-[-0.025em]">
+                      <PromoWordmark brand={item.brand} />
+                    </span>
+                  </span>
+                  <span class="promo-ink text-sm">{copy.description}</span>
+                </div>
+                <span class="promo-cta inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold">
+                  {copy.cta}
+                  <ArrowUpRight class="lucide size-3.5" />
+                </span>
+              </>
+            ) : variant === "sidebar" ? (
+              <>
+                <div class="flex items-center gap-2">
+                  <img src={item.brand.logo} alt="" width="24" height="24" class="size-6 shrink-0 object-contain" />
+                  <span class="promo-wordmark text-[0.95rem] font-bold tracking-[-0.025em]">
+                    <PromoWordmark brand={item.brand} />
+                  </span>
+                </div>
+
+                <span class="promo-eyebrow inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium">
+                  <span class="promo-dot size-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                  {copy.eyebrow}
+                </span>
+
+                <p class="promo-headline text-xl leading-[1.18] font-bold tracking-[-0.03em] text-balance">
+                  {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-md px-1.5 py-0.5">{copy.headline.highlight}</span>}{copy.headline.tail}
+                </p>
+
+                <p class="promo-muted text-[0.8125rem] leading-relaxed">{copy.description}</p>
+
+                {chips.length > 0 && (
+                  <ul class="flex flex-wrap gap-1.5">
+                    {chips.map((chip) => (
+                      <li class="promo-chip rounded-full px-2.5 py-1 text-xs font-medium">{chip}</li>
+                    ))}
+                  </ul>
+                )}
+
+                <span class="promo-cta mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold">
+                  {copy.cta}
+                  <ArrowUpRight class="lucide size-3.5" />
+                </span>
+              </>
+            ) : variant === "inline" ? (
+              <>
+                <div class="flex min-w-0 flex-col gap-2.5">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="inline-flex items-center gap-2">
+                      <img src={item.brand.logo} alt="" width="24" height="24" class="size-6 shrink-0 object-contain" />
+                      <span class="promo-wordmark text-sm font-bold tracking-[-0.025em]">
+                        <PromoWordmark brand={item.brand} />
+                      </span>
+                    </span>
+                    <span class="promo-eyebrow inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium">
+                      <span class="promo-dot size-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                      {copy.eyebrow}
+                    </span>
+                  </div>
+                  <p class="promo-headline text-lg leading-snug font-bold tracking-[-0.025em] sm:text-xl">
+                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-md px-1.5 py-0.5">{copy.headline.highlight}</span>}{copy.headline.tail}
+                  </p>
+                  <p class="promo-muted max-w-[56ch] text-sm leading-relaxed">{copy.description}</p>
+                </div>
+
+                <span class="promo-cta inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-5 py-2.5 text-sm font-semibold sm:self-center">
+                  {copy.cta}
+                  <ArrowUpRight class="lucide size-4" />
+                </span>
+              </>
+            ) : (
+              <>
+                <div class="flex min-w-0 flex-col gap-4">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-2.5">
+                      <img src={item.brand.logo} alt="" width="30" height="30" class="size-7.5 shrink-0 object-contain" />
+                      <span class="promo-wordmark text-base font-bold tracking-[-0.025em]">
+                        <PromoWordmark brand={item.brand} />
+                      </span>
+                    </span>
+                    <span class="promo-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-medium">
+                      <span class="promo-dot size-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                      {copy.eyebrow}
+                    </span>
+                  </div>
+
+                  <p class="promo-headline text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.12] font-bold tracking-[-0.03em] text-balance">
+                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-lg px-2.5 py-0.5">{copy.headline.highlight}</span>}{copy.headline.tail}
+                  </p>
+
+                  <p class="promo-muted max-w-[58ch] text-[0.95rem] leading-relaxed">{copy.description}</p>
+
+                  {chips.length > 0 && (
+                    <ul class="flex flex-wrap gap-2">
+                      {chips.map((chip) => (
+                        <li class="promo-chip rounded-full px-3 py-1 text-xs font-medium">{chip}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div class="flex flex-col items-start gap-2 md:items-end">
+                  <span class="promo-cta inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold">
+                    {copy.cta}
+                    <ArrowUpRight class="lucide size-4" />
+                  </span>
+                  <span class="promo-muted font-mono text-xs">{hostOf(item.url)}</span>
+                </div>
+              </>
+            )}
+          </a>
+        </div>
+      );
+    })
+  }
+
+  {
+    slider && slides.length > 1 && (
+      <div
+        data-slider-bar
+        style={varsFor(slides[0])}
+        class:list={[
+          "promo-slider-bar flex items-center justify-between gap-2 border-t px-4 py-2.5",
+          variant === "banner" && "md:px-6",
+        ]}
+        role="tablist"
+        aria-label="Featured products"
+      >
+        <div class="flex flex-wrap items-center gap-1.5">
+          {slides.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-slide-tab={idx}
+              data-slide-style={varsFor(item)}
+              aria-selected={idx === 0 ? "true" : "false"}
+              style={`--tab-l-accent:${item.brand.light.accent};--tab-d-accent:${item.brand.dark.accent}`}
+              class="promo-tab inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span class="promo-tab-dot size-2 shrink-0 rounded-full" aria-hidden="true" />
+              {variant === "sidebar" ? (
+                <span class="sr-only">{item.brand.name}</span>
+              ) : (
+                <span>{item.brand.name}</span>
+              )}
+            </button>
+          ))}
+        </div>
+        <div class="inline-flex items-center gap-1.5">
+          <button
+            type="button"
+            data-slide-prev
+            aria-label="Previous product"
+            class="promo-arrow inline-flex size-7 cursor-pointer items-center justify-center rounded-full border outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ArrowLeft class="lucide size-3.5" />
+          </button>
+          <button
+            type="button"
+            data-slide-next
+            aria-label="Next product"
+            class="promo-arrow inline-flex size-7 cursor-pointer items-center justify-center rounded-full border outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ArrowRight class="lucide size-3.5" />
+          </button>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .promo-shell {
+    border-color: var(--border);
+  }
+  .promo-slide,
+  .promo-slider-bar {
+    --ad-accent: var(--ad-l-accent);
+    --ad-accent-fg: var(--ad-l-accent-fg);
+    --ad-bg: var(--ad-l-bg);
+    --ad-bg-alt: var(--ad-l-bg-alt);
+    --ad-ink: var(--ad-l-ink);
+    --ad-muted: var(--ad-l-muted);
+    --ad-border: var(--ad-l-border);
+  }
+  :global(html.dark) .promo-slide,
+  :global(html.dark) .promo-slider-bar {
+    --ad-accent: var(--ad-d-accent);
+    --ad-accent-fg: var(--ad-d-accent-fg);
+    --ad-bg: var(--ad-d-bg);
+    --ad-bg-alt: var(--ad-d-bg-alt);
+    --ad-ink: var(--ad-d-ink);
+    --ad-muted: var(--ad-d-muted);
+    --ad-border: var(--ad-d-border);
+  }
+  .promo-shell[data-appearance="host"] .promo-slide,
+  .promo-shell[data-appearance="host"] .promo-slider-bar {
+    --ad-bg: var(--card);
+    --ad-bg-alt: var(--muted);
+    --ad-ink: var(--foreground);
+    --ad-muted: var(--muted-foreground);
+    --ad-border: var(--border);
+  }
+  .promo-slide {
+    background:
+      radial-gradient(circle at 100% 0%, color-mix(in oklab, var(--ad-accent) 14%, transparent), transparent 54%),
+      var(--ad-bg);
+    color: var(--ad-ink);
+  }
+  .promo-wordmark,
+  .promo-headline,
+  .promo-ink {
+    color: var(--ad-ink);
+  }
+  .promo-accent-text {
+    color: var(--ad-accent);
+  }
+  .promo-muted {
+    color: var(--ad-muted);
+  }
+  .promo-eyebrow {
+    border: 1px solid color-mix(in oklab, var(--ad-accent) 26%, var(--ad-border));
+    background: color-mix(in oklab, var(--ad-accent) 10%, var(--ad-bg-alt));
+    color: var(--ad-ink);
+  }
+  .promo-dot {
+    background: var(--ad-accent);
+  }
+  .promo-highlight {
+    background: var(--ad-accent);
+    color: var(--ad-accent-fg);
+  }
+  .promo-chip {
+    border: 1px solid var(--ad-border);
+    background: var(--ad-bg-alt);
+    color: var(--ad-ink);
+  }
+  .promo-cta {
+    background: var(--ad-accent);
+    color: var(--ad-accent-fg);
+    transition: opacity 150ms ease;
+  }
+  .promo-card:hover .promo-cta {
+    opacity: 0.9;
+  }
+  .promo-slider-bar {
+    border-color: var(--ad-border);
+    background: color-mix(in oklab, var(--ad-bg-alt) 72%, var(--ad-bg));
+  }
+  .promo-tab {
+    color: var(--ad-muted);
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+  .promo-tab:hover {
+    color: var(--ad-ink);
+  }
+  .promo-tab[aria-selected="true"] {
+    color: var(--ad-ink);
+    border-color: var(--ad-border);
+    background: var(--ad-bg);
+  }
+  .promo-tab-dot {
+    background: var(--tab-l-accent);
+    opacity: 0.45;
+  }
+  :global(html.dark) .promo-tab-dot {
+    background: var(--tab-d-accent);
+  }
+  .promo-tab[aria-selected="true"] .promo-tab-dot {
+    opacity: 1;
+  }
+  .promo-arrow {
+    border-color: var(--ad-border);
+    background: var(--ad-bg);
+    color: var(--ad-ink);
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+  .promo-arrow:hover {
+    border-color: var(--ad-accent);
+    color: var(--ad-accent);
+  }
+</style>
+
+<script>
+  function initPromoSliders() {
+    const sliders = document.querySelectorAll<HTMLElement>('[data-promo-slider="true"]');
+    for (const root of sliders) {
+      if (root.dataset.sliderBound === "true") continue;
+      root.dataset.sliderBound = "true";
+
+      const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-slide-panel]"));
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-slide-tab]"));
+      const bar = root.querySelector<HTMLElement>("[data-slider-bar]");
+      const prevBtn = root.querySelector<HTMLButtonElement>("[data-slide-prev]");
+      const nextBtn = root.querySelector<HTMLButtonElement>("[data-slide-next]");
+      if (panels.length < 2) continue;
+
+      let active = 0;
+      let paused = false;
+      const interval = Number(root.dataset.promoInterval ?? "6000");
+
+      const show = (index: number) => {
+        active = (index + panels.length) % panels.length;
+        panels.forEach((panel, i) => {
+          panel.hidden = i !== active;
+        });
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", i === active ? "true" : "false");
+          if (i === active && bar && tab.dataset.slideStyle) {
+            bar.setAttribute("style", tab.dataset.slideStyle);
+          }
+        });
+      };
+
+      tabs.forEach((tab, i) => tab.addEventListener("click", () => show(i)));
+      prevBtn?.addEventListener("click", () => show(active - 1));
+      nextBtn?.addEventListener("click", () => show(active + 1));
+
+      root.addEventListener("mouseenter", () => (paused = true));
+      root.addEventListener("mouseleave", () => (paused = false));
+      root.addEventListener("focusin", () => (paused = true));
+      root.addEventListener("focusout", () => (paused = false));
+
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced && interval > 0) {
+        window.setInterval(() => {
+          if (!paused) show(active + 1);
+        }, interval);
+      }
+    }
+  }
+
+  initPromoSliders();
+</script>

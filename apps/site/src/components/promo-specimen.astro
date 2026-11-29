@@ -1,0 +1,81 @@
+---
+import type { PromoSpecimen } from "./promo-types";
+
+interface Props {
+  spec: PromoSpecimen;
+  host?: string;
+  size?: "banner" | "compact";
+  class?: string;
+}
+
+const { spec, host, size = "banner", class: className } = Astro.props;
+const compact = size === "compact";
+---
+
+<div
+  class:list={[
+    "ps-panel relative overflow-hidden rounded-lg bg-background ring-1 ring-foreground/10 transition-[box-shadow] duration-300",
+    className,
+  ]}
+>
+  {
+    !compact && (host || spec.note) && (
+      <div class="flex items-center justify-between gap-3 border-b border-border px-3.5 py-2 font-mono text-[11px] text-muted-foreground">
+        <span class="truncate">{host}</span>
+        {spec.note && <span class="shrink-0">{spec.note}</span>}
+      </div>
+    )
+  }
+  <div class:list={["flex items-center font-mono", compact ? "gap-1.5 px-3 py-2.5 text-[11px]" : "gap-2.5 px-3.5 py-4 text-[13px]"]}>
+    {
+      spec.kind === "convert" ? (
+        <>
+          <span class="text-muted-foreground">{spec.from}</span>
+          <span class="text-muted-foreground/70" aria-hidden="true">&rarr;</span>
+          <span class="ps-out font-medium text-foreground">{spec.to}</span>
+        </>
+      ) : (
+        <>
+          <span class="text-muted-foreground/70 select-none" aria-hidden="true">$</span>
+          <span class="ps-out truncate text-foreground">{spec.cmd}</span>
+          <span class="ps-caret h-[1.1em] w-[0.5em] shrink-0 bg-foreground/70" aria-hidden="true" />
+        </>
+      )
+    }
+  </div>
+  {compact && spec.note && <div class="border-t border-border px-3 py-1.5 font-mono text-[10px] text-muted-foreground">{spec.note}</div>}
+  <span class="ps-run pointer-events-none absolute inset-x-0 bottom-0 h-px bg-foreground/60" aria-hidden="true" />
+</div>
+
+<style>
+  .ps-caret {
+    opacity: 0;
+    transition: opacity 120ms cubic-bezier(0.4, 0, 1, 1);
+  }
+  .ps-run {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 200ms cubic-bezier(0.4, 0, 1, 1);
+  }
+  :global(.group:hover) .ps-panel,
+  :global(.group:focus-visible) .ps-panel {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 22%, transparent);
+  }
+  :global(.group:hover) .ps-run,
+  :global(.group:focus-visible) .ps-run {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :global(.group:hover) .ps-caret,
+  :global(.group:focus-visible) .ps-caret {
+    opacity: 1;
+    transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1) 400ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ps-run,
+    .ps-caret,
+    :global(.group:hover) .ps-run,
+    :global(.group:hover) .ps-caret {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,695 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "@lucide/astro";
+import PromoSpecimen from "./promo-specimen.astro";
+import PromoWordmark from "./promo-wordmark.astro";
+import type { PromoFeedItem, PromoSpecimen as SpecimenData } from "./promo-types";
+
+export type PromoDesign = "emblem" | "watermark" | "quiet" | "specimen" | "proof";
+export type PromoLayout = "banner" | "sidebar" | "strip" | "popup";
+
+interface Props {
+  items: PromoFeedItem[];
+  design?: PromoDesign;
+  layout?: PromoLayout;
+  slider?: boolean;
+  appearance?: "product" | "host";
+  interval?: number;
+  contained?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  items,
+  design = "proof",
+  layout = "banner",
+  slider = false,
+  appearance = "product",
+  interval = 6500,
+  contained = false,
+  id,
+  class: className,
+} = Astro.props;
+
+const slides = slider ? items : items.slice(0, 1);
+const isSlider = slider && slides.length > 1;
+const axis = layout === "strip" ? "y" : "x";
+
+function varsFor(item: PromoFeedItem): string {
+  return `--v-l-accent:${item.brand.light.accent};--v-d-accent:${item.brand.dark.accent}`;
+}
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+function copyFor(item: PromoFeedItem) {
+  const slot = layout === "sidebar" || layout === "popup" ? item.slotCopy?.sidebar : layout === "strip" ? item.slotCopy?.strip : undefined;
+  return {
+    description: slot?.description ?? item.description,
+    cta: slot?.cta ?? item.cta,
+    headline: item.headline ?? { lead: item.title },
+  };
+}
+
+function specimenOf(item: PromoFeedItem): SpecimenData | null {
+  const spec = item.custom?.specimen;
+  return spec && typeof spec === "object" ? (spec as SpecimenData) : null;
+}
+
+function hrefFor(item: PromoFeedItem): string {
+  return `${item.url}?ref=brand.hmziq.rs&utm_medium=promo&utm_campaign=${design}-${layout}`;
+}
+
+const link = "pv-link group relative isolate outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
+const ctaText = "inline-flex w-fit items-center gap-1 font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-[text-decoration-color] duration-200 group-hover:decoration-foreground";
+const ctaIcon = "lucide shrink-0 text-muted-foreground transition-colors duration-200 group-hover:text-foreground";
+const popupItem = slides[0];
+---
+
+{
+  layout === "popup" && popupItem && (() => {
+    const copy = copyFor(popupItem);
+    return (
+      <aside
+        id={id}
+        data-promo-popup
+        data-appearance={appearance}
+        aria-label={`Also by hmziq: ${popupItem.brand.name}`}
+        style={varsFor(popupItem)}
+        class:list={[
+          "pv-popup pv-slide-vars isolate z-40 overflow-hidden rounded-xl bg-background shadow-[0_12px_40px_-12px_rgb(0_0_0/0.35)] ring-1 ring-foreground/12 hover:ring-primary/50",
+          contained ? "absolute inset-x-3 bottom-3 @md:inset-x-auto @md:right-4 @md:bottom-4 @md:w-80" : "fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-80",
+          className,
+        ]}
+      >
+        <div class="relative z-10 flex items-center justify-between gap-2 pt-2.5 pr-2 pl-4">
+          <span class="font-mono text-[10px] tracking-[0.06em] text-muted-foreground uppercase">Also by hmziq</span>
+          <button
+            type="button"
+            data-popup-close
+            aria-label="Dismiss"
+            class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
+          >
+            <X class="lucide size-3.5" />
+          </button>
+        </div>
+        <a href={hrefFor(popupItem)} target="_blank" rel="noopener noreferrer" class="group relative z-10 flex flex-col overflow-hidden px-4 pt-1 pb-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+          <img
+            src={popupItem.brand.logo}
+            alt=""
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-4 -bottom-5 -z-10 size-28 object-contain opacity-[0.09] transition-opacity duration-300 select-none group-hover:opacity-[0.16]"
+          />
+          <span class="inline-flex items-center gap-2">
+            <img src={popupItem.brand.logo} alt="" width="18" height="18" class="size-4.5 shrink-0 object-contain" />
+            <PromoWordmark brand={popupItem.brand} class="text-sm" />
+          </span>
+          <p class="mt-2.5 text-lg leading-[1.2] font-medium tracking-[-0.03em] text-foreground">
+            {copy.headline.lead}{copy.headline.highlight && <span class="pv-accent">{copy.headline.highlight}</span>}{copy.headline.tail}
+          </p>
+          <p class="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+          <span class="mt-4 flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
+            <span class="font-medium text-foreground">{copy.cta}</span>
+            <span class="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+              {hostOf(popupItem.url)}
+              <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+            </span>
+          </span>
+        </a>
+      </aside>
+    );
+  })()
+}
+
+{
+  layout !== "popup" && (
+    <div
+      id={id}
+      data-promo-demo
+      data-promo-slider={isSlider ? "true" : undefined}
+      data-promo-axis={axis}
+      data-appearance={appearance}
+      aria-roledescription={isSlider ? "carousel" : undefined}
+      style={`--pv-interval:${interval}ms`}
+      class:list={[
+        "pv-root @container relative overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10 transition-[box-shadow] duration-200 hover:ring-primary/50",
+        className,
+      ]}
+    >
+      <div class="pv-stage grid">
+        {slides.map((item, index) => {
+          const copy = copyFor(item);
+          const host = hostOf(item.url);
+          const spec = specimenOf(item);
+          const href = hrefFor(item);
+          const headline = (
+            <>
+              {copy.headline.lead}
+              {copy.headline.highlight && <span class="pv-accent">{copy.headline.highlight}</span>}
+              {copy.headline.tail}
+            </>
+          );
+          const brandRow = (
+            <span class="inline-flex min-w-0 items-center gap-2">
+              <img src={item.brand.logo} alt="" width="18" height="18" class="size-4.5 shrink-0 object-contain" />
+              <PromoWordmark brand={item.brand} class="text-sm" />
+            </span>
+          );
+
+          return (
+            <div
+              data-slide-panel={index}
+              data-active={index === 0 ? "" : undefined}
+              inert={index !== 0}
+              aria-roledescription={isSlider ? "slide" : undefined}
+              aria-label={isSlider ? `${index + 1} of ${slides.length}: ${item.brand.name}` : undefined}
+              style={varsFor(item)}
+              class="pv-slide"
+            >
+              {layout === "strip" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-11 items-center gap-2.5 px-3.5"]}>
+                  <img src={item.brand.logo} alt="" width="18" height="18" class="size-4.5 shrink-0 object-contain" />
+                  <PromoWordmark brand={item.brand} class="shrink-0 text-[13px]" />
+                  <span class="h-3.5 w-px shrink-0 bg-border" aria-hidden="true" />
+                  <span class="min-w-0 flex-1 truncate text-[13px] text-muted-foreground">{copy.description}</span>
+                  <span class="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-foreground">
+                    <span class="hidden @xl:inline">{copy.cta}</span>
+                    <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
+                  </span>
+                </a>
+              )}
+
+              {layout === "banner" && design === "emblem" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "grid items-center gap-5 p-4 sm:grid-cols-[12.5rem_minmax(0,1fr)] sm:gap-7 sm:p-5"]}>
+                  <span class="pv-emblem-stage relative grid aspect-[16/10] place-items-center overflow-hidden rounded-lg ring-1 ring-foreground/10">
+                    <span class="pointer-events-none absolute size-36 rounded-full border border-foreground/8" aria-hidden="true" />
+                    <span class="pv-emblem-ring-inner pointer-events-none absolute size-24 rounded-full border" aria-hidden="true" />
+                    <img src={item.brand.logo} alt="" width="48" height="48" class="relative size-12 object-contain" />
+                  </span>
+                  <div class="flex min-w-0 flex-col gap-2">
+                    <div class="flex items-center justify-between gap-3">
+                      <PromoWordmark brand={item.brand} class="text-sm" />
+                      <span class="font-mono text-[11px] text-muted-foreground">{host}</span>
+                    </div>
+                    <p class="text-lg leading-snug font-medium tracking-[-0.025em] text-foreground">{headline}</p>
+                    <p class="max-w-[56ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+                    <span class:list={[ctaText, "mt-1 text-xs"]}>
+                      {copy.cta}
+                      <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                    </span>
+                  </div>
+                </a>
+              )}
+
+              {layout === "sidebar" && design === "emblem" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col gap-3.5 p-3.5"]}>
+                  <span class="pv-emblem-stage relative grid aspect-[16/9] place-items-center overflow-hidden rounded-lg ring-1 ring-foreground/10">
+                    <span class="pointer-events-none absolute size-32 rounded-full border border-foreground/8" aria-hidden="true" />
+                    <span class="pv-emblem-ring-inner pointer-events-none absolute size-20 rounded-full border" aria-hidden="true" />
+                    <img src={item.brand.logo} alt="" width="40" height="40" class="relative size-10 object-contain" />
+                  </span>
+                  <div class="flex flex-col gap-1.5 px-0.5">
+                    <p class="text-base leading-snug font-medium tracking-[-0.025em] text-foreground">{headline}</p>
+                    <p class="text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+                    <div class="mt-2 flex items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
+                      <span class="font-mono text-muted-foreground">{host}</span>
+                      <span class="inline-flex items-center gap-1 font-medium text-foreground">
+                        {copy.cta}
+                        <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              )}
+
+              {layout === "banner" && design === "watermark" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "block overflow-hidden p-6 sm:p-7"]}>
+                  <img src={item.brand.logo} alt="" aria-hidden="true" class="pointer-events-none absolute -right-5 -bottom-7 -z-10 size-44 object-contain opacity-[0.09] transition-opacity duration-300 select-none group-hover:opacity-[0.16]" />
+                  <div class="flex items-center justify-between gap-4">
+                    {brandRow}
+                    <span class="font-mono text-xs text-muted-foreground">{host}</span>
+                  </div>
+                  <div class="mt-4 grid items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
+                    <div class="min-w-0">
+                      <p class="text-xl leading-snug font-medium tracking-[-0.03em] text-foreground sm:text-2xl">{headline}</p>
+                      <p class="mt-2 max-w-[54ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+                    </div>
+                    <span class:list={[ctaText, "shrink-0 text-sm"]}>
+                      {copy.cta}
+                      <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
+                    </span>
+                  </div>
+                </a>
+              )}
+
+              {layout === "sidebar" && design === "watermark" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col overflow-hidden p-4"]}>
+                  <img src={item.brand.logo} alt="" aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-5 -z-10 size-28 object-contain opacity-[0.09] transition-opacity duration-300 select-none group-hover:opacity-[0.16]" />
+                  <div class="flex items-center justify-between gap-2">
+                    <img src={item.brand.logo} alt="" width="20" height="20" class="size-5 shrink-0 object-contain" />
+                    <span class="font-mono text-[11px] text-muted-foreground">{host}</span>
+                  </div>
+                  <p class="mt-3.5 text-lg leading-[1.18] font-medium tracking-[-0.03em] text-foreground">{headline}</p>
+                  <p class="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+                  <span class="min-h-4 flex-1" aria-hidden="true" />
+                  <div class="flex items-center justify-between border-t border-border pt-3 text-xs">
+                    <span class="font-medium text-foreground">{copy.cta}</span>
+                    <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                  </div>
+                </a>
+              )}
+
+              {layout === "banner" && design === "quiet" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "block p-5 sm:p-6"]}>
+                  <div class="flex items-center justify-between gap-4">
+                    {brandRow}
+                    <span class="font-mono text-xs text-muted-foreground">{host}</span>
+                  </div>
+                  <div class="mt-3.5 grid items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
+                    <div class="min-w-0">
+                      <p class="text-xl leading-snug font-medium tracking-[-0.025em] text-foreground">{headline}</p>
+                      <p class="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+                    </div>
+                    <span class:list={[ctaText, "shrink-0 text-sm"]}>
+                      {copy.cta}
+                      <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
+                    </span>
+                  </div>
+                </a>
+              )}
+
+              {layout === "sidebar" && design === "quiet" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col p-4"]}>
+                  {brandRow}
+                  <p class="mt-3.5 text-lg leading-[1.18] font-medium tracking-[-0.03em] text-foreground">{headline}</p>
+                  <p class="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+                  <div class="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs">
+                    <span class="font-medium text-foreground">{copy.cta}</span>
+                    <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                  </div>
+                </a>
+              )}
+
+              {layout === "banner" && design === "specimen" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "grid items-center gap-5 p-5 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8 md:p-6"]}>
+                  <div class="flex min-w-0 flex-col gap-2">
+                    <div class="flex items-center gap-2.5">
+                      {brandRow}
+                      <span class="font-mono text-xs text-muted-foreground">· {host}</span>
+                    </div>
+                    <p class="max-w-[54ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+                  </div>
+                  {spec && (
+                    <div class="flex flex-col items-start gap-2 md:items-end">
+                      <PromoSpecimen spec={spec} size="compact" />
+                      <span class:list={[ctaText, "text-xs"]}>
+                        {copy.cta}
+                        <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                      </span>
+                    </div>
+                  )}
+                </a>
+              )}
+
+              {layout === "sidebar" && design === "specimen" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col gap-3.5 p-4"]}>
+                  <div class="flex items-center justify-between gap-2">
+                    {brandRow}
+                    <span class="font-mono text-[11px] text-muted-foreground">{host}</span>
+                  </div>
+                  {spec && <PromoSpecimen spec={spec} size="compact" />}
+                  <p class="text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+                  <div class="flex items-center justify-between border-t border-border pt-3 text-xs">
+                    <span class="font-medium text-foreground">{copy.cta}</span>
+                    <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                  </div>
+                </a>
+              )}
+
+              {layout === "banner" && design === "proof" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "grid items-center gap-5 p-5 md:grid-cols-[minmax(0,1fr)_minmax(16rem,21rem)] md:gap-10 md:p-6"]}>
+                  <div class="flex min-w-0 flex-col">
+                    {brandRow}
+                    <p class="mt-3 text-xl leading-snug font-medium tracking-[-0.025em] text-foreground">{headline}</p>
+                    <p class="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+                    <span class:list={[ctaText, "mt-3.5 text-sm"]}>
+                      {copy.cta}
+                      <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
+                    </span>
+                  </div>
+                  {spec && <PromoSpecimen spec={spec} host={host} />}
+                </a>
+              )}
+
+              {layout === "sidebar" && design === "proof" && (
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col p-4"]}>
+                  {brandRow}
+                  <p class="mt-3 text-lg leading-[1.18] font-medium tracking-[-0.03em] text-foreground">{headline}</p>
+                  {spec && <PromoSpecimen spec={spec} size="compact" class="mt-3.5" />}
+                  <span class="min-h-4 flex-1" aria-hidden="true" />
+                  <div class="flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
+                    <span class="font-medium text-foreground">{copy.cta}</span>
+                    <span class="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+                      {host}
+                      <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                    </span>
+                  </div>
+                </a>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {isSlider && layout === "strip" && (
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px" aria-hidden="true">
+          {slides.map((_, idx) => (
+            <span data-slide-progress={idx} data-running={idx === 0 ? "" : undefined} class="pv-progress absolute inset-0 bg-transparent">
+              <span class="pv-fill absolute inset-0 bg-foreground/40" />
+            </span>
+          ))}
+        </div>
+      )}
+
+      {isSlider && layout !== "strip" && (
+        <div class="flex items-center justify-between gap-4 border-t border-border px-4 py-2.5 sm:px-5" role="tablist" aria-label="Featured products">
+          <div class:list={["flex items-center", layout === "sidebar" ? "gap-1.5" : "gap-4"]}>
+            {slides.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-slide-tab={idx}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-label={item.brand.name}
+                class:list={[
+                  "pv-tab relative cursor-pointer text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm",
+                  layout === "sidebar" ? "flex h-4 items-center" : "py-1",
+                ]}
+              >
+                {layout === "sidebar" ? (
+                  <span data-slide-progress={idx} data-running={idx === 0 ? "" : undefined} class="pv-progress relative block h-[3px] w-5 overflow-hidden rounded-full bg-foreground/15">
+                    <span class="pv-fill absolute inset-0 rounded-full bg-foreground" />
+                  </span>
+                ) : (
+                  <>
+                    <span>{item.brand.name}</span>
+                    <span data-slide-progress={idx} data-running={idx === 0 ? "" : undefined} class="pv-progress absolute inset-x-0 -bottom-px block h-px overflow-hidden">
+                      <span class="pv-fill absolute inset-0 bg-foreground" />
+                    </span>
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <div class="inline-flex items-center gap-2">
+            <span data-slide-counter class="font-mono text-[11px] text-muted-foreground tabular-nums">01 / 0{slides.length}</span>
+            <button
+              type="button"
+              data-slide-prev
+              aria-label="Previous product"
+              class="inline-flex size-6 cursor-pointer items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
+            >
+              <ArrowLeft class="lucide size-3" />
+            </button>
+            <button
+              type="button"
+              data-slide-next
+              aria-label="Next product"
+              class="inline-flex size-6 cursor-pointer items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
+            >
+              <ArrowRight class="lucide size-3" />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .pv-slide,
+  .pv-slide-vars {
+    --v-accent: var(--v-l-accent);
+  }
+  :global(html.dark) .pv-slide,
+  :global(html.dark) .pv-slide-vars {
+    --v-accent: var(--v-d-accent);
+  }
+  [data-appearance="host"] .pv-slide,
+  .pv-slide-vars[data-appearance="host"] {
+    --v-accent: var(--primary);
+  }
+  .pv-accent {
+    color: var(--v-accent);
+  }
+
+  .pv-link::before,
+  .pv-popup::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--foreground) 5%, transparent), transparent 62%);
+    opacity: 0;
+    transition: opacity 200ms cubic-bezier(0.4, 0, 1, 1);
+  }
+  .pv-popup::before {
+    z-index: 0;
+  }
+  .pv-link:hover::before,
+  .pv-link:focus-visible::before,
+  .pv-popup:hover::before,
+  .pv-popup:has(a:focus-visible)::before {
+    opacity: 1;
+    transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pv-emblem-stage {
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .pv-emblem-ring-inner {
+    border-color: color-mix(in oklab, var(--v-accent) 32%, transparent);
+    background: color-mix(in oklab, var(--v-accent) 7%, transparent);
+  }
+
+  .pv-stage > .pv-slide {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  [data-promo-slider] .pv-slide {
+    opacity: 0;
+    visibility: hidden;
+    transform: var(--pv-exit, none);
+    filter: blur(2px);
+    transition:
+      opacity 160ms cubic-bezier(0.4, 0, 1, 1),
+      transform 160ms cubic-bezier(0.4, 0, 1, 1),
+      filter 160ms cubic-bezier(0.4, 0, 1, 1),
+      visibility 0s linear 160ms;
+  }
+  [data-promo-slider] .pv-slide[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    filter: none;
+    transition:
+      opacity 280ms cubic-bezier(0.22, 1, 0.36, 1) 70ms,
+      transform 440ms cubic-bezier(0.22, 1, 0.36, 1) 70ms,
+      filter 280ms cubic-bezier(0.22, 1, 0.36, 1) 70ms,
+      visibility 0s;
+  }
+
+  .pv-tab[aria-selected="true"] {
+    color: var(--foreground);
+  }
+  .pv-tab:hover .pv-progress {
+    background-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+  }
+  .pv-tab[aria-selected="true"] .pv-progress {
+    background-color: color-mix(in oklab, var(--foreground) 42%, transparent);
+  }
+  .pv-fill {
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  .pv-progress:not([data-running]) .pv-fill {
+    animation: none;
+  }
+  .pv-progress[data-running] .pv-fill {
+    animation: pv-fill var(--pv-interval, 6500ms) linear forwards;
+  }
+  [data-paused] .pv-progress[data-running] .pv-fill {
+    animation-play-state: paused;
+  }
+  @keyframes pv-fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .pv-popup {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    filter: blur(2px);
+    transition:
+      opacity 150ms cubic-bezier(0.4, 0, 1, 1),
+      transform 150ms cubic-bezier(0.4, 0, 1, 1),
+      filter 150ms cubic-bezier(0.4, 0, 1, 1),
+      visibility 0s linear 150ms;
+  }
+  .pv-popup[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    filter: none;
+    transition:
+      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-promo-slider] .pv-slide,
+    [data-promo-slider] .pv-slide[data-active],
+    .pv-popup,
+    .pv-popup[data-open] {
+      transform: none;
+      filter: none;
+      transition: none;
+    }
+    .pv-progress[data-running] .pv-fill {
+      animation: none;
+      transform: scaleX(1);
+    }
+    .pv-link::before,
+    .pv-popup::before {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function initSlider(root: HTMLElement) {
+    if (root.dataset.sliderBound === "true") return;
+    root.dataset.sliderBound = "true";
+
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-slide-panel]"));
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-slide-tab]"));
+    const progress = Array.from(root.querySelectorAll<HTMLElement>("[data-slide-progress]"));
+    const counter = root.querySelector<HTMLElement>("[data-slide-counter]");
+    const axis = root.dataset.promoAxis === "y" ? "Y" : "X";
+    const distance = axis === "Y" ? "70%" : "14px";
+    const pauses = new Set<string>();
+    let active = 0;
+
+    const setPaused = (reason: string, on: boolean) => {
+      if (on) pauses.add(reason);
+      else pauses.delete(reason);
+      root.toggleAttribute("data-paused", pauses.size > 0);
+    };
+
+    const restartProgress = () => {
+      for (const el of progress) el.removeAttribute("data-running");
+      const current = progress.find((el) => el.dataset.slideProgress === String(active));
+      if (!current) return;
+      void current.offsetWidth;
+      current.setAttribute("data-running", "");
+    };
+
+    const show = (index: number, dir: 1 | -1) => {
+      const next = (index + panels.length) % panels.length;
+      if (next === active) return;
+      const incoming = panels[next];
+      root.style.setProperty("--pv-exit", `translate${axis}(${dir > 0 ? "-" : ""}${distance})`);
+
+      if (!reduced()) {
+        incoming.style.transition = "none";
+        incoming.style.transform = `translate${axis}(${dir > 0 ? "" : "-"}${distance})`;
+        void incoming.offsetWidth;
+        incoming.style.transition = "";
+        incoming.style.transform = "";
+      }
+
+      panels.forEach((panel, i) => {
+        const on = i === next;
+        panel.toggleAttribute("data-active", on);
+        panel.inert = !on;
+      });
+      tabs.forEach((tab, i) => tab.setAttribute("aria-selected", i === next ? "true" : "false"));
+      active = next;
+      if (counter) counter.textContent = `0${active + 1} / 0${panels.length}`;
+      restartProgress();
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => show(i, i >= active ? 1 : -1)));
+    root.querySelector("[data-slide-prev]")?.addEventListener("click", () => show(active - 1, -1));
+    root.querySelector("[data-slide-next]")?.addEventListener("click", () => show(active + 1, 1));
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") show(active + 1, 1);
+      if (event.key === "ArrowLeft") show(active - 1, -1);
+    });
+
+    for (const el of progress) {
+      el.addEventListener("animationend", () => {
+        if (el.dataset.slideProgress === String(active)) show(active + 1, 1);
+      });
+    }
+
+    root.addEventListener("pointerenter", () => setPaused("hover", true));
+    root.addEventListener("pointerleave", () => setPaused("hover", false));
+    root.addEventListener("focusin", () => setPaused("focus", true));
+    root.addEventListener("focusout", (event) => {
+      if (!root.contains(event.relatedTarget as Node | null)) setPaused("focus", false);
+    });
+    document.addEventListener("visibilitychange", () => setPaused("tab", document.hidden));
+    new IntersectionObserver(([entry]) => setPaused("offscreen", !entry.isIntersecting), { threshold: 0.4 }).observe(root);
+  }
+
+  function initPopup(popup: HTMLElement) {
+    if (popup.dataset.popupBound === "true") return;
+    popup.dataset.popupBound = "true";
+    const close = popup.querySelector<HTMLButtonElement>("[data-popup-close]");
+    const open = () => popup.setAttribute("data-open", "");
+    const hide = () => popup.removeAttribute("data-open");
+    close?.addEventListener("click", hide);
+    popup.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hide();
+    });
+
+    const watch = popup.parentElement ?? popup;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        window.setTimeout(open, 600);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(watch);
+
+    if (popup.id) {
+      for (const btn of document.querySelectorAll<HTMLElement>(`[data-popup-replay="${popup.id}"]`)) {
+        btn.addEventListener("click", () => {
+          hide();
+          window.setTimeout(open, reduced() ? 0 : 220);
+        });
+      }
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-promo-slider="true"]').forEach(initSlider);
+  document.querySelectorAll<HTMLElement>("[data-promo-popup]").forEach(initPopup);
+</script>
