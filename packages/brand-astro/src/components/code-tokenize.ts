@@ -7,6 +7,8 @@
 import { createHighlighterCoreSync } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import bash from "shiki/langs/bash.mjs";
+import css from "shiki/langs/css.mjs";
+import html from "shiki/langs/html.mjs";
 import json from "shiki/langs/json.mjs";
 import python from "shiki/langs/python.mjs";
 import rust from "shiki/langs/rust.mjs";
@@ -14,12 +16,12 @@ import toml from "shiki/langs/toml.mjs";
 import typescript from "shiki/langs/typescript.mjs";
 import { hmziqCode } from "@hmziq/brand-core/code-theme";
 
-export type CodeLanguage = "bash" | "json" | "python" | "rust" | "toml" | "typescript" | "text";
+export type CodeLanguage = "bash" | "css" | "html" | "json" | "python" | "rust" | "toml" | "typescript" | "text";
 export type Token = { content: string; color?: string };
 
 const highlighter = createHighlighterCoreSync({
   themes: [hmziqCode],
-  langs: [bash, json, python, rust, toml, typescript],
+  langs: [bash, css, html, json, python, rust, toml, typescript],
   engine: createJavaScriptRegexEngine(),
 });
 
