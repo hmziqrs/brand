@@ -35,6 +35,8 @@ export type Stage = {
   random: () => number
   /** The scene's own settings, for scenes that have them (lattice). Missing ones use the scene's defaults. */
   settings?: Record<string, unknown>
+  /** False when the scene draws one still picture: changes must land at once, not animate. */
+  moving: boolean
 }
 
 export type Built = {
@@ -46,6 +48,8 @@ export type Built = {
   update(t: number, dt: number): void
   /** Anything the stage can't find in the scene to free, like a texture. */
   dispose?(): void
+  /** Takes new settings in place. `animate` is false while the scene is still, paused or off screen: land the change at once. Return false to have the stage rebuild instead. */
+  apply?(settings: Record<string, unknown>, animate: boolean): boolean
 }
 
 export type SceneBuilder = (stage: Stage) => Built
@@ -190,7 +194,8 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "hmz
   host.appendChild(canvas)
 
   let scene = new Scene()
-  let built = build({ scene, seed, random: rng(hash(seed)), settings })
+  const moving = !(still ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  let built = build({ scene, seed, random: rng(hash(seed)), settings, moving })
   const camera = new PerspectiveCamera(built.fov ?? 35, 1, 0.1, 400)
   const palette: Palette = { ink: new Color(), muted: new Color(), accent: new Color(), paper: new Color() }
 
@@ -215,7 +220,6 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "hmz
     camera.updateProjectionMatrix()
   }
 
-  const moving = !(still ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   let t = 0
   let last = 0
   let frame = 0
@@ -273,9 +277,16 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "hmz
   return {
     moving,
     set(next) {
+      if (built.apply?.(next, frame !== 0)) {
+        paint()
+        built.update(t, 0)
+        draw()
+        return
+      }
+      if (moving) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" })
       free()
       scene = new Scene()
-      built = build({ scene, seed, random: rng(hash(seed)), settings: next })
+      built = build({ scene, seed, random: rng(hash(seed)), settings: next, moving })
       camera.fov = built.fov ?? 35
       paint()
       fit()
