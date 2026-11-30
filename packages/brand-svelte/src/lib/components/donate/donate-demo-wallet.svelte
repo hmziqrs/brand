@@ -8,7 +8,8 @@
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import type { DonateOption } from "../crypto-chains.js";
-	import { shortAddress, type Eip1193 } from "../crypto-donate.svelte.js";
+	import { shortAddress } from "../crypto-donate.svelte.js";
+	import type { Eip1193 } from "../crypto-wallets.js";
 
 	let {
 		options,
@@ -74,6 +75,12 @@
 					if (to !== chain) await ask(wallet, { kind: "network", from: chain, to });
 					chain = to;
 					return null;
+				}
+				if (method === "eth_getBalance") return `0x${(5n * 10n ** 18n).toString(16)}`;
+				if (method === "eth_call") {
+					const call = params[0] as { to: string; data?: string };
+					const t = call.data?.startsWith("0x70a08231") ? token(chain, call.to) : undefined;
+					return `0x${(t ? 1000n * 10n ** BigInt(t.decimals) : 0n).toString(16).padStart(64, "0")}`;
 				}
 				if (method === "eth_sendTransaction") {
 					const tx = params[0] as { to: string; value?: string; data?: string };

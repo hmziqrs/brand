@@ -4,7 +4,7 @@
 	import Scene from './scene.svelte'
 	import Segmented from './segmented.svelte'
 	import DemoWallet from './donate/donate-demo-wallet.svelte'
-	import { donateOptions } from './crypto-chains'
+	import { donateOptions, donateTestnetCoins } from './crypto-chains'
 
 	const options = donateOptions({
 		evm: '0x52908400098527886E0F7030069857D2E4169EE7',
@@ -22,6 +22,8 @@
 		stellar: 'GAHK7EEG2WWHVKDNT4CEQFZGKF2LGDSW2IVM4S5DP42RBW3K6BTODB4A',
 		sui: '0x02a212de6a9dfa3a69e22387acfbafbb1a9e591bd9d636e7895dcfc8de05f331',
 	})
+
+	const testnet = donateOptions({ evm: '0x52908400098527886E0F7030069857D2E4169EE7', solana: 'mvines9iiHiQTysrwkJjGf2gb9Ex9jXJX8ns3qwf2kN', tron: 'TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7' }, donateTestnetCoins)
 
 	const icons = options.map((o) => o.icon.path)
 
@@ -68,6 +70,12 @@
 	<div class="mx-auto max-w-[62rem] p-6 md:p-10">
 		<DemoWallet {options} names={['Demo wallet', 'Second wallet']} />
 		<CryptoDonate {options} coin="usdc" chain="base" title="Try a wallet payment" intro="A pretend wallet is installed on this page. Enter an amount and press Send to walk through connect, network switch and approval. Nothing real moves." note={email} />
+	</div>
+</Story>
+
+<Story name="Testnet" asChild>
+	<div class="mx-auto max-w-[62rem] p-6 md:p-10">
+		<CryptoDonate options={testnet} coin="eth" chain="sepolia" kicker="› Testnet" title="Send test coins" intro="Free test networks only. Send from MetaMask, Phantom, TronLink or any browser wallet; EVM wallets get the network added if it's missing." note="Free test ETH from Google's Web3 faucet, test USDC from faucet.circle.com." />
 	</div>
 </Story>
 

@@ -7,9 +7,18 @@ export type DonateChain = {
 	id: string;
 	name: string;
 	icon: Icon;
+	/** Which browser wallets can send on it: EVM extensions, Solana and Bitcoin wallets (Wallet Standard), or TronLink. */
+	family?: "evm" | "solana" | "tron" | "bitcoin";
+	/** The wallet's name for the network: `solana:devnet`, `bitcoin:mainnet`, or TronLink's `mainnet` / `nile`. */
+	network?: string;
 	/** EVM chains: the id a browser wallet switches to. */
 	chainId?: number;
-	/** Block explorer page for a transaction, e.g. `https://basescan.org/tx/`; the hash goes on the end. */
+	/** The coin that pays fees, and public RPC endpoints the card reads from (EVM wallets also add the chain with them). */
+	native?: string;
+	rpc?: readonly string[];
+	/** A test network: coins on it are free and worth nothing. */
+	testnet?: boolean;
+	/** Block explorer page for a transaction, e.g. `https://basescan.org/tx/`. The hash replaces `{tx}`, or goes on the end. */
 	explorer?: string;
 	/** Payment link for the chain's own coin, read by phone wallets. */
 	link?: (address: string) => string;
@@ -48,27 +57,27 @@ const usdc = { path: `${ring}M11 5.5h2v13h-2zM8.5 7.5h7v2h-7zm0 3.5h7v2h-7zm0 3.
 const hyperliquid = { path: "M7.5 6.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11zm9 0a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11z" };
 const dai = { path: "M12 2 22 12 12 22 2 12zM12 5 5 12l7 7 7-7zM7.5 10.4h9v1.3h-9zm0 1.9h9v1.3h-9z" };
 
-const evm = (id: string, name: string, icon: Icon, chainId: number, explorer: string): DonateChain => ({ id, name, icon, chainId, explorer: `https://${explorer}/tx/`, link: (a) => `ethereum:${a}@${chainId}` });
+const evm = (id: string, name: string, icon: Icon, chainId: number, explorer: string, native: string, rpc: string, testnet?: boolean): DonateChain => ({ id, name, icon, family: "evm", chainId, explorer: `https://${explorer}/tx/`, native, rpc: [rpc], testnet, link: (a) => `ethereum:${a}@${chainId}` });
 
 /** Every chain the card knows. Addresses are keyed by these ids; `evm` fills every EVM chain at once. */
 export const donateChains: readonly DonateChain[] = [
-	{ id: "bitcoin", name: "Bitcoin", icon: siBitcoin, link: (a) => `bitcoin:${a}` },
-	evm("ethereum", "Ethereum", siEthereum, 1, "etherscan.io"),
-	{ id: "solana", name: "Solana", icon: siSolana, link: (a) => `solana:${a}`, tokenLink: (a, t) => `solana:${a}?spl-token=${t}` },
-	{ id: "tron", name: "Tron", icon: tron },
-	evm("bnb", "BNB Chain", siBnbchain, 56, "bscscan.com"),
-	evm("base", "Base", base, 8453, "basescan.org"),
-	evm("arbitrum", "Arbitrum", arbitrum, 42161, "arbiscan.io"),
-	evm("optimism", "Optimism", siOptimism, 10, "optimistic.etherscan.io"),
-	evm("polygon", "Polygon", siPolygon, 137, "polygonscan.com"),
-	evm("avalanche", "Avalanche", avalanche, 43114, "snowtrace.io"),
+	{ id: "bitcoin", name: "Bitcoin", icon: siBitcoin, family: "bitcoin", network: "bitcoin:mainnet", explorer: "https://mempool.space/tx/", link: (a) => `bitcoin:${a}` },
+	evm("ethereum", "Ethereum", siEthereum, 1, "etherscan.io", "ETH", "https://ethereum-rpc.publicnode.com"),
+	{ id: "solana", name: "Solana", icon: siSolana, family: "solana", network: "solana:mainnet", native: "SOL", rpc: ["https://solana-rpc.publicnode.com"], explorer: "https://solscan.io/tx/", link: (a) => `solana:${a}`, tokenLink: (a, t) => `solana:${a}?spl-token=${t}` },
+	{ id: "tron", name: "Tron", icon: tron, family: "tron", network: "mainnet", native: "TRX", rpc: ["https://api.trongrid.io"], explorer: "https://tronscan.org/#/transaction/" },
+	evm("bnb", "BNB Chain", siBnbchain, 56, "bscscan.com", "BNB", "https://bsc-dataseed.bnbchain.org"),
+	evm("base", "Base", base, 8453, "basescan.org", "ETH", "https://mainnet.base.org"),
+	evm("arbitrum", "Arbitrum", arbitrum, 42161, "arbiscan.io", "ETH", "https://arb1.arbitrum.io/rpc"),
+	evm("optimism", "Optimism", siOptimism, 10, "optimistic.etherscan.io", "ETH", "https://mainnet.optimism.io"),
+	evm("polygon", "Polygon", siPolygon, 137, "polygonscan.com", "POL", "https://polygon-rpc.com"),
+	evm("avalanche", "Avalanche", avalanche, 43114, "snowtrace.io", "AVAX", "https://api.avax.network/ext/bc/C/rpc"),
 	{ id: "ton", name: "TON", icon: siTon, link: (a) => `ton://transfer/${a}` },
 	{ id: "xrp", name: "XRP Ledger", icon: siXrp },
 	{ id: "litecoin", name: "Litecoin", icon: siLitecoin, link: (a) => `litecoin:${a}` },
 	{ id: "dogecoin", name: "Dogecoin", icon: siDogecoin, link: (a) => `dogecoin:${a}` },
 	{ id: "monero", name: "Monero", icon: siMonero, link: (a) => `monero:${a}` },
 	{ id: "cardano", name: "Cardano", icon: siCardano },
-	evm("hyperliquid", "HyperEVM", hyperliquid, 999, "hyperevmscan.io"),
+	evm("hyperliquid", "HyperEVM", hyperliquid, 999, "hyperevmscan.io", "HYPE", "https://rpc.hyperliquid.xyz/evm"),
 	{ id: "zcash", name: "Zcash", icon: siZcash, link: (a) => `zcash:${a}` },
 	{ id: "bitcoincash", name: "Bitcoin Cash", icon: siBitcoincash, link: (a) => (a.startsWith("bitcoincash:") ? a : `bitcoincash:${a}`) },
 	{ id: "stellar", name: "Stellar", icon: siStellar },
@@ -151,11 +160,43 @@ export const donateCoins: readonly DonateCoin[] = [
  * Keys are chain ids (`bitcoin`, `solana`, `tron`…); `evm` covers every EVM chain without its own key.
  * Coins with no address on any of their chains are left out.
  */
+/** Free test networks for trying wallet sends before going live. Get test coins from a faucet, e.g. faucet.circle.com for USDC. */
+export const donateTestnetChains: readonly DonateChain[] = [
+	evm("sepolia", "Sepolia", siEthereum, 11155111, "sepolia.etherscan.io", "ETH", "https://ethereum-sepolia-rpc.publicnode.com", true),
+	evm("base-sepolia", "Base Sepolia", base, 84532, "sepolia.basescan.org", "ETH", "https://sepolia.base.org", true),
+	evm("arbitrum-sepolia", "Arbitrum Sepolia", arbitrum, 421614, "sepolia.arbiscan.io", "ETH", "https://sepolia-rollup.arbitrum.io/rpc", true),
+	evm("op-sepolia", "OP Sepolia", siOptimism, 11155420, "sepolia-optimism.etherscan.io", "ETH", "https://sepolia.optimism.io", true),
+	evm("amoy", "Polygon Amoy", siPolygon, 80002, "amoy.polygonscan.com", "POL", "https://polygon-amoy-bor-rpc.publicnode.com", true),
+	{ id: "solana-devnet", name: "Solana Devnet", icon: siSolana, family: "solana", network: "solana:devnet", native: "SOL", rpc: ["https://api.devnet.solana.com"], testnet: true, explorer: "https://explorer.solana.com/tx/{tx}?cluster=devnet", link: (a) => `solana:${a}` },
+	{ id: "tron-nile", name: "Tron Nile", icon: tron, family: "tron", network: "nile", native: "TRX", rpc: ["https://nile.trongrid.io"], testnet: true, explorer: "https://nile.tronscan.org/#/transaction/" },
+	evm("fuji", "Avalanche Fuji", avalanche, 43113, "testnet.snowtrace.io", "AVAX", "https://api.avax-test.network/ext/bc/C/rpc", true),
+];
+
+const like = (id: string, on: DonateCoin["on"]): DonateCoin => ({ ...donateCoins.find((c) => c.id === id)!, on });
+
+/** The coins on the test networks. Pass to `donateOptions` with an `evm` address. */
+export const donateTestnetCoins: readonly DonateCoin[] = [
+	like("eth", ["sepolia", "base-sepolia", "arbitrum-sepolia", "op-sepolia"].map(native)),
+	like("usdc", [
+		{ chain: "sepolia", token: "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238", decimals: 6 },
+		{ chain: "base-sepolia", token: "0x036CbD53842c5426634e7929541eC2318f3dCF7e", decimals: 6 },
+		{ chain: "arbitrum-sepolia", token: "0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d", decimals: 6 },
+		{ chain: "op-sepolia", token: "0x5fd84259d66Cd46123540766Be93DFE6D43130D7", decimals: 6 },
+		{ chain: "amoy", token: "0x41E94Eb019C0762f9Bfcf9Fb1E58725BfB0e7582", decimals: 6 },
+		{ chain: "fuji", token: "0x5425890298aed601595a70AB815c96711a31Bc65", decimals: 6 },
+		{ chain: "solana-devnet", token: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU", decimals: 6 },
+	]),
+	like("sol", [{ chain: "solana-devnet", decimals: 9 }]),
+	like("trx", [{ chain: "tron-nile", decimals: 6 }]),
+	like("pol", [native("amoy")]),
+	like("avax", [native("fuji")]),
+];
+
 export function donateOptions(addresses: Partial<Record<string, string>>, coins: readonly DonateCoin[] = donateCoins): DonateOption[] {
 	return coins.flatMap(({ on, ...coin }) => {
 		const routes = on.flatMap(({ chain: id, token, decimals }) => {
-			const chain = donateChains.find((c) => c.id === id);
-			const address = addresses[id] ?? (chain?.chainId ? addresses.evm : undefined);
+			const chain = donateChains.find((c) => c.id === id) ?? donateTestnetChains.find((c) => c.id === id);
+			const address = addresses[id] ?? (chain?.chainId ? addresses.evm : chain?.testnet && chain.family ? addresses[chain.family] : undefined);
 			if (!chain || !address) return [];
 			const uri = token ? (chain.tokenLink?.(address, token) ?? address) : (chain.link?.(address) ?? address);
 			return [{ chain, address, token, decimals, uri }];
