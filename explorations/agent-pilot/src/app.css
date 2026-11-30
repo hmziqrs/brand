@@ -1,0 +1,5 @@
+@import "../../../packages/brand-svelte/src/lib/styles/kit.css";
+@import "@fontsource-variable/onest";
+@import "@hmziq/brand-core/theme.css";
+@source "../../../packages/brand-svelte/src";
+@source "./";

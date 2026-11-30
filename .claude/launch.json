@@ -42,6 +42,17 @@
         "storybook"
       ],
       "port": 6007
+    },
+    {
+      "name": "agent-pilot",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [
+        "run",
+        "--filter",
+        "agent-pilot",
+        "dev"
+      ],
+      "port": 5410
     }
   ]
 }
