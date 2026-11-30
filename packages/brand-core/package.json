@@ -212,6 +212,10 @@
       "types": "./dist/motion/scenes/support.d.ts",
       "default": "./dist/motion/scenes/support.js"
     },
+    "./motion/scenes/coins": {
+      "types": "./dist/motion/scenes/coins.d.ts",
+      "default": "./dist/motion/scenes/coins.js"
+    },
     "./motion/scenes/helix": {
       "types": "./dist/motion/scenes/helix.d.ts",
       "default": "./dist/motion/scenes/helix.js"
