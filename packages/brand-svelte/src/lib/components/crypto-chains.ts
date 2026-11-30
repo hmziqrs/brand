@@ -9,6 +9,8 @@ export type DonateChain = {
 	icon: Icon;
 	/** EVM chains: the id a browser wallet switches to. */
 	chainId?: number;
+	/** Block explorer page for a transaction, e.g. `https://basescan.org/tx/`; the hash goes on the end. */
+	explorer?: string;
 	/** Payment link for the chain's own coin, read by phone wallets. */
 	link?: (address: string) => string;
 	/** Payment link for a token on this chain, when the chain has a safe format for it. */
@@ -46,27 +48,27 @@ const usdc = { path: `${ring}M11 5.5h2v13h-2zM8.5 7.5h7v2h-7zm0 3.5h7v2h-7zm0 3.
 const hyperliquid = { path: "M7.5 6.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11zm9 0a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11z" };
 const dai = { path: "M12 2 22 12 12 22 2 12zM12 5 5 12l7 7 7-7zM7.5 10.4h9v1.3h-9zm0 1.9h9v1.3h-9z" };
 
-const evm = (id: string, name: string, icon: Icon, chainId: number): DonateChain => ({ id, name, icon, chainId, link: (a) => `ethereum:${a}@${chainId}` });
+const evm = (id: string, name: string, icon: Icon, chainId: number, explorer: string): DonateChain => ({ id, name, icon, chainId, explorer: `https://${explorer}/tx/`, link: (a) => `ethereum:${a}@${chainId}` });
 
 /** Every chain the card knows. Addresses are keyed by these ids; `evm` fills every EVM chain at once. */
 export const donateChains: readonly DonateChain[] = [
 	{ id: "bitcoin", name: "Bitcoin", icon: siBitcoin, link: (a) => `bitcoin:${a}` },
-	evm("ethereum", "Ethereum", siEthereum, 1),
+	evm("ethereum", "Ethereum", siEthereum, 1, "etherscan.io"),
 	{ id: "solana", name: "Solana", icon: siSolana, link: (a) => `solana:${a}`, tokenLink: (a, t) => `solana:${a}?spl-token=${t}` },
 	{ id: "tron", name: "Tron", icon: tron },
-	evm("bnb", "BNB Chain", siBnbchain, 56),
-	evm("base", "Base", base, 8453),
-	evm("arbitrum", "Arbitrum", arbitrum, 42161),
-	evm("optimism", "Optimism", siOptimism, 10),
-	evm("polygon", "Polygon", siPolygon, 137),
-	evm("avalanche", "Avalanche", avalanche, 43114),
+	evm("bnb", "BNB Chain", siBnbchain, 56, "bscscan.com"),
+	evm("base", "Base", base, 8453, "basescan.org"),
+	evm("arbitrum", "Arbitrum", arbitrum, 42161, "arbiscan.io"),
+	evm("optimism", "Optimism", siOptimism, 10, "optimistic.etherscan.io"),
+	evm("polygon", "Polygon", siPolygon, 137, "polygonscan.com"),
+	evm("avalanche", "Avalanche", avalanche, 43114, "snowtrace.io"),
 	{ id: "ton", name: "TON", icon: siTon, link: (a) => `ton://transfer/${a}` },
 	{ id: "xrp", name: "XRP Ledger", icon: siXrp },
 	{ id: "litecoin", name: "Litecoin", icon: siLitecoin, link: (a) => `litecoin:${a}` },
 	{ id: "dogecoin", name: "Dogecoin", icon: siDogecoin, link: (a) => `dogecoin:${a}` },
 	{ id: "monero", name: "Monero", icon: siMonero, link: (a) => `monero:${a}` },
 	{ id: "cardano", name: "Cardano", icon: siCardano },
-	evm("hyperliquid", "HyperEVM", hyperliquid, 999),
+	evm("hyperliquid", "HyperEVM", hyperliquid, 999, "hyperevmscan.io"),
 	{ id: "zcash", name: "Zcash", icon: siZcash, link: (a) => `zcash:${a}` },
 	{ id: "bitcoincash", name: "Bitcoin Cash", icon: siBitcoincash, link: (a) => (a.startsWith("bitcoincash:") ? a : `bitcoincash:${a}`) },
 	{ id: "stellar", name: "Stellar", icon: siStellar },

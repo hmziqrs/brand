@@ -3,6 +3,7 @@
 	import CryptoDonate from './crypto-donate.svelte'
 	import Scene from './scene.svelte'
 	import Segmented from './segmented.svelte'
+	import DemoWallet from './donate/donate-demo-wallet.svelte'
 	import { donateOptions } from './crypto-chains'
 
 	const options = donateOptions({
@@ -60,6 +61,13 @@
 <Story name="Band" asChild>
 	<div class="py-10">
 		<CryptoDonate {options} variant="band" title="Keep it free. Chip in with crypto." intro="No account, no middleman. Pick a coin and the chain your wallet uses; it lands straight in my wallet." note={email} />
+	</div>
+</Story>
+
+<Story name="Wallet demo" asChild>
+	<div class="mx-auto max-w-[62rem] p-6 md:p-10">
+		<DemoWallet {options} names={['Demo wallet', 'Second wallet']} />
+		<CryptoDonate {options} coin="usdc" chain="base" title="Try a wallet payment" intro="A pretend wallet is installed on this page. Enter an amount and press Send to walk through connect, network switch and approval. Nothing real moves." note={email} />
 	</div>
 </Story>
 
