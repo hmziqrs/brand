@@ -1,0 +1,159 @@
+import { siBitcoin, siBnbchain, siCardano, siDogecoin, siEthereum, siLitecoin, siMonero, siOptimism, siPolygon, siSolana, siTether, siTon, siXrp } from "simple-icons";
+
+type Icon = { path: string };
+
+/** A network that keeps its own ledger. One address per chain; every EVM chain can share one. */
+export type DonateChain = {
+	id: string;
+	name: string;
+	icon: Icon;
+	/** EVM chains: the id a browser wallet switches to. */
+	chainId?: number;
+	/** Payment link for the chain's own coin, read by phone wallets. */
+	link?: (address: string) => string;
+	/** Payment link for a token on this chain, when the chain has a safe format for it. */
+	tokenLink?: (address: string, token: string) => string;
+};
+
+/** Something people send: a chain's own coin, or a token that lives on several chains. */
+export type DonateCoin = {
+	id: string;
+	name: string;
+	ticker: string;
+	icon: Icon;
+	/** The chains it can be sent on. `token` is the contract or mint; leave it out for the chain's own coin. */
+	on: readonly { chain: string; token?: string; decimals: number }[];
+};
+
+/** One coin on one chain, with the address that receives it. */
+export type DonateRoute = {
+	chain: DonateChain;
+	address: string;
+	token?: string;
+	decimals: number;
+	/** What the QR code holds. */
+	uri: string;
+};
+
+export type DonateOption = Omit<DonateCoin, "on"> & { routes: DonateRoute[] };
+
+const ring = "M12 1a11 11 0 1 1 0 22a11 11 0 1 1 0-22zM12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z";
+const base = { path: "M3 3h18v18H3z" };
+const arbitrum = { path: "M12 1.5 21.5 7v10L12 22.5 2.5 17V7zM12 4.3 4.9 8.4v7.2l7.1 4.1 7.1-4.1V8.4zM10.4 7.5h2.2l-4 10.5H6.4zm3.6 0h2.2l4 10.5H18z" };
+const avalanche = { path: "M10.6 3.4a1 1 0 0 1 1.8 0l2.7 4.9-5.8 12.2H2.6a1 1 0 0 1-.9-1.5zM16.4 11a1 1 0 0 1 1.8 0l4.1 7.4a1 1 0 0 1-.9 1.5h-8.2a1 1 0 0 1-.9-1.5z" };
+const tron = { path: "M2 3 22 7.6 11.2 22zM5.3 5.6l5.4 12.6L13.9 9zm9.9 3.9-3 8.2 7.4-10zm-1-1.3L18 7.4 7.6 5z" };
+const usdc = { path: `${ring}M11 5.5h2v13h-2zM8.5 7.5h7v2h-7zm0 3.5h7v2h-7zm0 3.5h7v2h-7zm0-7h2V13h-2zm5 3.5h2v5.5h-2z` };
+const dai = { path: "M12 2 22 12 12 22 2 12zM12 5 5 12l7 7 7-7zM7.5 10.4h9v1.3h-9zm0 1.9h9v1.3h-9z" };
+
+const evm = (id: string, name: string, icon: Icon, chainId: number): DonateChain => ({ id, name, icon, chainId, link: (a) => `ethereum:${a}@${chainId}` });
+
+/** Every chain the card knows. Addresses are keyed by these ids; `evm` fills every EVM chain at once. */
+export const donateChains: readonly DonateChain[] = [
+	{ id: "bitcoin", name: "Bitcoin", icon: siBitcoin, link: (a) => `bitcoin:${a}` },
+	evm("ethereum", "Ethereum", siEthereum, 1),
+	{ id: "solana", name: "Solana", icon: siSolana, link: (a) => `solana:${a}`, tokenLink: (a, t) => `solana:${a}?spl-token=${t}` },
+	{ id: "tron", name: "Tron", icon: tron },
+	evm("bnb", "BNB Chain", siBnbchain, 56),
+	evm("base", "Base", base, 8453),
+	evm("arbitrum", "Arbitrum", arbitrum, 42161),
+	evm("optimism", "Optimism", siOptimism, 10),
+	evm("polygon", "Polygon", siPolygon, 137),
+	evm("avalanche", "Avalanche", avalanche, 43114),
+	{ id: "ton", name: "TON", icon: siTon, link: (a) => `ton://transfer/${a}` },
+	{ id: "xrp", name: "XRP Ledger", icon: siXrp },
+	{ id: "litecoin", name: "Litecoin", icon: siLitecoin, link: (a) => `litecoin:${a}` },
+	{ id: "dogecoin", name: "Dogecoin", icon: siDogecoin, link: (a) => `dogecoin:${a}` },
+	{ id: "monero", name: "Monero", icon: siMonero, link: (a) => `monero:${a}` },
+	{ id: "cardano", name: "Cardano", icon: siCardano },
+];
+
+const native = (chain: string) => ({ chain, decimals: 18 });
+
+/** Contracts and mints checked against the Uniswap token list (tokens.uniswap.org) on 2026-11-30, Tron/Solana/TON from the issuers. */
+export const donateCoins: readonly DonateCoin[] = [
+	{ id: "btc", name: "Bitcoin", ticker: "BTC", icon: siBitcoin, on: [{ chain: "bitcoin", decimals: 8 }] },
+	{ id: "eth", name: "Ether", ticker: "ETH", icon: siEthereum, on: ["ethereum", "base", "arbitrum", "optimism"].map(native) },
+	{
+		id: "usdt",
+		name: "Tether",
+		ticker: "USDT",
+		icon: siTether,
+		on: [
+			{ chain: "ethereum", token: "0xdAC17F958D2ee523a2206206994597C13D831ec7", decimals: 6 },
+			{ chain: "tron", token: "TR7NHqjeKQxGTCi8q8ZLpbmXQSsZhvYp6r", decimals: 6 },
+			{ chain: "solana", token: "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", decimals: 6 },
+			{ chain: "bnb", token: "0x55d398326f99059fF775485246999027B3197955", decimals: 18 },
+			{ chain: "arbitrum", token: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", decimals: 6 },
+			{ chain: "optimism", token: "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58", decimals: 6 },
+			{ chain: "polygon", token: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", decimals: 6 },
+			{ chain: "avalanche", token: "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7", decimals: 6 },
+			{ chain: "ton", token: "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs", decimals: 6 },
+		],
+	},
+	{
+		id: "usdc",
+		name: "USD Coin",
+		ticker: "USDC",
+		icon: usdc,
+		on: [
+			{ chain: "ethereum", token: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", decimals: 6 },
+			{ chain: "solana", token: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", decimals: 6 },
+			{ chain: "base", token: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", decimals: 6 },
+			{ chain: "arbitrum", token: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", decimals: 6 },
+			{ chain: "optimism", token: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85", decimals: 6 },
+			{ chain: "polygon", token: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", decimals: 6 },
+			{ chain: "bnb", token: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", decimals: 18 },
+			{ chain: "avalanche", token: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E", decimals: 6 },
+		],
+	},
+	{ id: "sol", name: "Solana", ticker: "SOL", icon: siSolana, on: [{ chain: "solana", decimals: 9 }] },
+	{ id: "bnb", name: "BNB", ticker: "BNB", icon: siBnbchain, on: [native("bnb")] },
+	{ id: "pol", name: "Polygon", ticker: "POL", icon: siPolygon, on: [native("polygon")] },
+	{ id: "avax", name: "Avalanche", ticker: "AVAX", icon: avalanche, on: [native("avalanche")] },
+	{ id: "trx", name: "Tron", ticker: "TRX", icon: tron, on: [{ chain: "tron", decimals: 6 }] },
+	{ id: "ton", name: "Toncoin", ticker: "TON", icon: siTon, on: [{ chain: "ton", decimals: 9 }] },
+	{ id: "xrp", name: "XRP", ticker: "XRP", icon: siXrp, on: [{ chain: "xrp", decimals: 6 }] },
+	{ id: "ltc", name: "Litecoin", ticker: "LTC", icon: siLitecoin, on: [{ chain: "litecoin", decimals: 8 }] },
+	{ id: "doge", name: "Dogecoin", ticker: "DOGE", icon: siDogecoin, on: [{ chain: "dogecoin", decimals: 8 }] },
+	{ id: "xmr", name: "Monero", ticker: "XMR", icon: siMonero, on: [{ chain: "monero", decimals: 12 }] },
+	{ id: "ada", name: "Cardano", ticker: "ADA", icon: siCardano, on: [{ chain: "cardano", decimals: 6 }] },
+	{
+		id: "dai",
+		name: "Dai",
+		ticker: "DAI",
+		icon: dai,
+		on: [
+			{ chain: "ethereum", token: "0x6B175474E89094C44Da98b954EedeAC495271d0F", decimals: 18 },
+			{ chain: "base", token: "0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb", decimals: 18 },
+			{ chain: "arbitrum", token: "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1", decimals: 18 },
+			{ chain: "optimism", token: "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1", decimals: 18 },
+			{ chain: "polygon", token: "0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063", decimals: 18 },
+			{ chain: "bnb", token: "0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3", decimals: 18 },
+		],
+	},
+];
+
+/**
+ * The coins you can receive, each with the chains you have an address on.
+ * Keys are chain ids (`bitcoin`, `solana`, `tron`…); `evm` covers every EVM chain without its own key.
+ * Coins with no address on any of their chains are left out.
+ */
+export function donateOptions(addresses: Partial<Record<string, string>>, coins: readonly DonateCoin[] = donateCoins): DonateOption[] {
+	return coins.flatMap(({ on, ...coin }) => {
+		const routes = on.flatMap(({ chain: id, token, decimals }) => {
+			const chain = donateChains.find((c) => c.id === id);
+			const address = addresses[id] ?? (chain?.chainId ? addresses.evm : undefined);
+			if (!chain || !address) return [];
+			const uri = token ? (chain.tokenLink?.(address, token) ?? address) : (chain.link?.(address) ?? address);
+			return [{ chain, address, token, decimals, uri }];
+		});
+		return routes.length ? [{ ...coin, routes }] : [];
+	});
+}
+
+/** Coins whose name, ticker or any chain name contains the query. */
+export function searchOptions(options: readonly DonateOption[], query: string): DonateOption[] {
+	const q = query.trim().toLowerCase();
+	if (!q) return [...options];
+	return options.filter((o) => [o.name, o.ticker, ...o.routes.map((r) => r.chain.name)].some((s) => s.toLowerCase().includes(q)));
+}

@@ -154,6 +154,15 @@
       "astroItem": "copy-button"
     },
     {
+      "name": "CryptoDonate",
+      "group": "brand",
+      "svelte": "custom-crypto-donate--panel",
+      "astro": "not yet",
+      "svelteFile": "components/crypto-donate.stories.svelte",
+      "svelteItem": "not yet",
+      "astroItem": "not yet"
+    },
+    {
       "name": "InlineCode",
       "group": "brand",
       "svelte": "custom-code-block--inline",
