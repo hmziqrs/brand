@@ -1,4 +1,4 @@
-import { siBitcoin, siBnbchain, siCardano, siDogecoin, siEthereum, siLitecoin, siMonero, siOptimism, siPolygon, siSolana, siTether, siTon, siXrp } from "simple-icons";
+import { siBitcoin, siBitcoincash, siBnbchain, siCardano, siDogecoin, siEthereum, siLitecoin, siMonero, siOptimism, siPolygon, siSolana, siStellar, siSui, siTether, siTon, siXrp, siZcash } from "simple-icons";
 
 type Icon = { path: string };
 
@@ -43,6 +43,7 @@ const arbitrum = { path: "M12 1.5 21.5 7v10L12 22.5 2.5 17V7zM12 4.3 4.9 8.4v7.2
 const avalanche = { path: "M10.6 3.4a1 1 0 0 1 1.8 0l2.7 4.9-5.8 12.2H2.6a1 1 0 0 1-.9-1.5zM16.4 11a1 1 0 0 1 1.8 0l4.1 7.4a1 1 0 0 1-.9 1.5h-8.2a1 1 0 0 1-.9-1.5z" };
 const tron = { path: "M2 3 22 7.6 11.2 22zM5.3 5.6l5.4 12.6L13.9 9zm9.9 3.9-3 8.2 7.4-10zm-1-1.3L18 7.4 7.6 5z" };
 const usdc = { path: `${ring}M11 5.5h2v13h-2zM8.5 7.5h7v2h-7zm0 3.5h7v2h-7zm0 3.5h7v2h-7zm0-7h2V13h-2zm5 3.5h2v5.5h-2z` };
+const hyperliquid = { path: "M7.5 6.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11zm9 0a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11z" };
 const dai = { path: "M12 2 22 12 12 22 2 12zM12 5 5 12l7 7 7-7zM7.5 10.4h9v1.3h-9zm0 1.9h9v1.3h-9z" };
 
 const evm = (id: string, name: string, icon: Icon, chainId: number): DonateChain => ({ id, name, icon, chainId, link: (a) => `ethereum:${a}@${chainId}` });
@@ -65,11 +66,16 @@ export const donateChains: readonly DonateChain[] = [
 	{ id: "dogecoin", name: "Dogecoin", icon: siDogecoin, link: (a) => `dogecoin:${a}` },
 	{ id: "monero", name: "Monero", icon: siMonero, link: (a) => `monero:${a}` },
 	{ id: "cardano", name: "Cardano", icon: siCardano },
+	evm("hyperliquid", "HyperEVM", hyperliquid, 999),
+	{ id: "zcash", name: "Zcash", icon: siZcash, link: (a) => `zcash:${a}` },
+	{ id: "bitcoincash", name: "Bitcoin Cash", icon: siBitcoincash, link: (a) => (a.startsWith("bitcoincash:") ? a : `bitcoincash:${a}`) },
+	{ id: "stellar", name: "Stellar", icon: siStellar },
+	{ id: "sui", name: "Sui", icon: siSui },
 ];
 
 const native = (chain: string) => ({ chain, decimals: 18 });
 
-/** Contracts and mints checked against the Uniswap token list (tokens.uniswap.org) on 2026-11-30, Tron/Solana/TON from the issuers. */
+/** Ordered by market cap (CoinMarketCap, 2026-11). Contracts and mints checked against the Uniswap token list (tokens.uniswap.org) on 2026-11-30, Tron/Solana/TON from the issuers. */
 export const donateCoins: readonly DonateCoin[] = [
 	{ id: "btc", name: "Bitcoin", ticker: "BTC", icon: siBitcoin, on: [{ chain: "bitcoin", decimals: 8 }] },
 	{ id: "eth", name: "Ether", ticker: "ETH", icon: siEthereum, on: ["ethereum", "base", "arbitrum", "optimism"].map(native) },
@@ -90,6 +96,7 @@ export const donateCoins: readonly DonateCoin[] = [
 			{ chain: "ton", token: "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs", decimals: 6 },
 		],
 	},
+	{ id: "bnb", name: "BNB", ticker: "BNB", icon: siBnbchain, on: [native("bnb")] },
 	{
 		id: "usdc",
 		name: "USD Coin",
@@ -106,17 +113,21 @@ export const donateCoins: readonly DonateCoin[] = [
 			{ chain: "avalanche", token: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E", decimals: 6 },
 		],
 	},
-	{ id: "sol", name: "Solana", ticker: "SOL", icon: siSolana, on: [{ chain: "solana", decimals: 9 }] },
-	{ id: "bnb", name: "BNB", ticker: "BNB", icon: siBnbchain, on: [native("bnb")] },
-	{ id: "pol", name: "Polygon", ticker: "POL", icon: siPolygon, on: [native("polygon")] },
-	{ id: "avax", name: "Avalanche", ticker: "AVAX", icon: avalanche, on: [native("avalanche")] },
-	{ id: "trx", name: "Tron", ticker: "TRX", icon: tron, on: [{ chain: "tron", decimals: 6 }] },
-	{ id: "ton", name: "Toncoin", ticker: "TON", icon: siTon, on: [{ chain: "ton", decimals: 9 }] },
 	{ id: "xrp", name: "XRP", ticker: "XRP", icon: siXrp, on: [{ chain: "xrp", decimals: 6 }] },
-	{ id: "ltc", name: "Litecoin", ticker: "LTC", icon: siLitecoin, on: [{ chain: "litecoin", decimals: 8 }] },
+	{ id: "sol", name: "Solana", ticker: "SOL", icon: siSolana, on: [{ chain: "solana", decimals: 9 }] },
+	{ id: "trx", name: "Tron", ticker: "TRX", icon: tron, on: [{ chain: "tron", decimals: 6 }] },
+	{ id: "hype", name: "Hyperliquid", ticker: "HYPE", icon: hyperliquid, on: [native("hyperliquid")] },
+	{ id: "zec", name: "Zcash", ticker: "ZEC", icon: siZcash, on: [{ chain: "zcash", decimals: 8 }] },
 	{ id: "doge", name: "Dogecoin", ticker: "DOGE", icon: siDogecoin, on: [{ chain: "dogecoin", decimals: 8 }] },
-	{ id: "xmr", name: "Monero", ticker: "XMR", icon: siMonero, on: [{ chain: "monero", decimals: 12 }] },
 	{ id: "ada", name: "Cardano", ticker: "ADA", icon: siCardano, on: [{ chain: "cardano", decimals: 6 }] },
+	{ id: "bch", name: "Bitcoin Cash", ticker: "BCH", icon: siBitcoincash, on: [{ chain: "bitcoincash", decimals: 8 }] },
+	{ id: "xlm", name: "Stellar", ticker: "XLM", icon: siStellar, on: [{ chain: "stellar", decimals: 7 }] },
+	{ id: "sui", name: "Sui", ticker: "SUI", icon: siSui, on: [{ chain: "sui", decimals: 9 }] },
+	{ id: "ltc", name: "Litecoin", ticker: "LTC", icon: siLitecoin, on: [{ chain: "litecoin", decimals: 8 }] },
+	{ id: "xmr", name: "Monero", ticker: "XMR", icon: siMonero, on: [{ chain: "monero", decimals: 12 }] },
+	{ id: "ton", name: "Toncoin", ticker: "TON", icon: siTon, on: [{ chain: "ton", decimals: 9 }] },
+	{ id: "avax", name: "Avalanche", ticker: "AVAX", icon: avalanche, on: [native("avalanche")] },
+	{ id: "pol", name: "Polygon", ticker: "POL", icon: siPolygon, on: [native("polygon")] },
 	{
 		id: "dai",
 		name: "Dai",

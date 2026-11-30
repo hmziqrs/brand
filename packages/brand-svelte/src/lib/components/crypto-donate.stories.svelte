@@ -2,6 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import CryptoDonate from './crypto-donate.svelte'
 	import Scene from './scene.svelte'
+	import Segmented from './segmented.svelte'
 	import { donateOptions } from './crypto-chains'
 
 	const options = donateOptions({
@@ -15,6 +16,10 @@
 		dogecoin: 'DH5yaieqoZN36fDVciNyRueRGvGLR3mr7L',
 		monero: '44AFFq5kSiGBoZ4NMDwYtN18obc8AemS33DBLWs3H7otXft3XjrpDtQGv7SqSsaBYBb98uNbr2VBBEt7f2wfn3RVGQBEP3A',
 		cardano: 'addr1qx2fxv2umyhttkxyxp8x0dlpdt3k6cwng5pxj3jhsydzer3n0d3vllmyqwsx5wktcd8cc3sq835lu7drv2xwl2wywfgse35a3x',
+		zcash: 't1Rv4exT7bqhZqi2j7xz8bUHDMxwosrjADU',
+		bitcoincash: 'bitcoincash:qpm2qsznhks23z7629mms6s4cwef74vcwvy22gdx6a',
+		stellar: 'GAHK7EEG2WWHVKDNT4CEQFZGKF2LGDSW2IVM4S5DP42RBW3K6BTODB4A',
+		sui: '0x02a212de6a9dfa3a69e22387acfbafbb1a9e591bd9d636e7895dcfc8de05f331',
 	})
 
 	const icons = options.map((o) => o.icon.path)
@@ -28,6 +33,8 @@
 
 <script>
 	let pick = $state(0)
+	let layout = $state('orbit')
+	const layouts = ['orbit', 'flip', 'stack', 'helix', 'rain', 'wall'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))
 </script>
 
 {#snippet email()}Coin not listed? Email <a href="mailto:hello@example.com" class="text-primary underline underline-offset-3">hello@example.com</a>.{/snippet}
@@ -57,14 +64,47 @@
 </Story>
 
 <Story name="Showcase" asChild>
-	<div class="mx-auto grid max-w-[82rem] items-center gap-10 p-6 md:p-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
-		<Scene kind="coins" seed="donate" settings={{ icons, pick }} class="aspect-[4/3] w-full" />
-		<CryptoDonate {options} variant="compact" class="justify-self-center" onPick={(c) => (pick = options.findIndex((o) => o.id === c))} />
+	<div class="mx-auto flex max-w-[82rem] flex-col gap-8 p-6 md:p-10">
+		<Segmented label="Coin scene" options={layouts} value={layout} onValueChange={(v) => (layout = v)} />
+		<div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+			<Scene kind="coins" seed="donate" settings={{ icons, pick, layout }} class="aspect-[4/3] w-full" />
+			<CryptoDonate {options} variant="compact" class="justify-self-center" onPick={(c) => (pick = options.findIndex((o) => o.id === c))} />
+		</div>
 	</div>
 </Story>
 
-<Story name="Coin scene" asChild>
+<Story name="Scene orbit" asChild>
 	<div class="mx-auto max-w-[56rem] p-6 md:p-10">
-		<Scene kind="coins" seed="coins" settings={{ icons, pick: 2 }} class="aspect-[16/10] w-full rounded-2xl ring-1 ring-foreground/10" />
+		<Scene kind="coins" seed="orbit" settings={{ icons, pick: 3, layout: 'orbit' }} class="aspect-[4/3] w-full rounded-2xl ring-1 ring-foreground/10" />
+	</div>
+</Story>
+
+<Story name="Scene flip" asChild>
+	<div class="mx-auto max-w-[56rem] p-6 md:p-10">
+		<Scene kind="coins" seed="flip" settings={{ icons, pick: 3, layout: 'flip' }} class="aspect-[4/3] w-full rounded-2xl ring-1 ring-foreground/10" />
+	</div>
+</Story>
+
+<Story name="Scene stack" asChild>
+	<div class="mx-auto max-w-[56rem] p-6 md:p-10">
+		<Scene kind="coins" seed="stack" settings={{ icons, pick: 3, layout: 'stack' }} class="aspect-[4/3] w-full rounded-2xl ring-1 ring-foreground/10" />
+	</div>
+</Story>
+
+<Story name="Scene helix" asChild>
+	<div class="mx-auto max-w-[56rem] p-6 md:p-10">
+		<Scene kind="coins" seed="helix" settings={{ icons, pick: 3, layout: 'helix' }} class="aspect-[4/3] w-full rounded-2xl ring-1 ring-foreground/10" />
+	</div>
+</Story>
+
+<Story name="Scene rain" asChild>
+	<div class="mx-auto max-w-[56rem] p-6 md:p-10">
+		<Scene kind="coins" seed="rain" settings={{ icons, pick: 3, layout: 'rain' }} class="aspect-[4/3] w-full rounded-2xl ring-1 ring-foreground/10" />
+	</div>
+</Story>
+
+<Story name="Scene wall" asChild>
+	<div class="py-10">
+		<Scene kind="coins" seed="wall" settings={{ icons, pick: 0, layout: 'wall' }} class="h-64 w-full border-y" />
 	</div>
 </Story>

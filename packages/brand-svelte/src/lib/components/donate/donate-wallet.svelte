@@ -3,6 +3,7 @@
 	import { cn } from "$brand/utils.js";
 	import Wallet from "@lucide/svelte/icons/wallet";
 	import Marker from "../marker.svelte";
+	import DonateText from "./donate-text.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
 	import type { DonateOption, DonateRoute } from "../crypto-chains.js";
@@ -42,11 +43,11 @@
 
 {#if provider && route.chain.chainId}
 	<form data-slot="donate-wallet" class={cn("flex flex-col gap-2.5", className)} onsubmit={send}>
-		<p class="text-sm text-foreground/85">Or send from your browser wallet</p>
+		<p class="text-sm text-foreground/85">Or send {coin.ticker} on {route.chain.name} from your browser wallet</p>
 		<div class="flex gap-2">
 			<div class="relative min-w-0 flex-1">
 				<Input bind:value={amount} inputmode="decimal" placeholder="10" aria-label="Amount in {coin.ticker}" class="pr-16 font-mono shadow-none dark:bg-transparent" />
-				<span class="pointer-events-none absolute inset-y-0 right-3 grid place-items-center font-mono text-xs text-muted-foreground">{coin.ticker}</span>
+				<span class="pointer-events-none absolute inset-y-0 right-3 grid place-items-center font-mono text-xs text-muted-foreground"><DonateText text={coin.ticker} /></span>
 			</div>
 			<Button type="submit" disabled={status.kind === "busy"}>
 				<Wallet class="lucide" />

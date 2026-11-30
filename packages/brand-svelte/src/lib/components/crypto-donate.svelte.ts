@@ -32,7 +32,7 @@ export function qrPath(data: string) {
 	const qr = encode(data, { ecc: "H", border: 0 });
 	let d = "";
 	qr.data.forEach((row, y) => row.forEach((on, x) => on && (d += `M${x} ${y}h1v1h-1z`)));
-	return { size: qr.size, d };
+	return { size: qr.size, d, data: qr.data };
 }
 
 /** An address in groups of four, easier to check by eye. */

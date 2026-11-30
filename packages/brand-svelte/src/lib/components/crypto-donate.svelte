@@ -16,7 +16,6 @@
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
 	import type { Snippet } from "svelte";
 	import BrandIcon from "./brand-icon.svelte";
-	import CornerRings from "./corner-rings.svelte";
 	import Marker from "./marker.svelte";
 	import * as Command from "$brand/ui/command/index.js";
 	import * as Popover from "$brand/ui/popover/index.js";
@@ -26,6 +25,8 @@
 	import DonateChains from "./donate/donate-chains.svelte";
 	import DonateCoins from "./donate/donate-coins.svelte";
 	import DonateQr from "./donate/donate-qr.svelte";
+	import DonateRings from "./donate/donate-rings.svelte";
+	import DonateText from "./donate/donate-text.svelte";
 	import DonateSearch from "./donate/donate-search.svelte";
 	import DonateWallet from "./donate/donate-wallet.svelte";
 
@@ -97,8 +98,8 @@
 			<div class="mt-auto">{@render noteLine()}</div>
 		</div>
 		<div class="band-orange relative isolate flex min-w-0 flex-col gap-5 overflow-hidden p-6 sm:p-8">
-			<CornerRings seed={`donate ${s.coin.id} ${s.route.chain.id}`} color="var(--on-orange)" class="-z-10 w-3/4 opacity-50 [&_circle]:[stroke-width:0.5]" />
-			<p class="flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase"><BrandIcon icon={s.coin.icon} />{s.coin.ticker} · {s.route.chain.name}</p>
+			<DonateRings seed={`donate ${s.coin.id} ${s.route.chain.id}`} color="var(--on-orange)" class="-z-10 w-3/4 opacity-60" />
+			<p class="flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase"><BrandIcon icon={s.coin.icon} /><DonateText text={`${s.coin.ticker} · ${s.route.chain.name}`} /></p>
 			<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrLabel} paper="var(--orange)" class="w-44 self-center" />
 			<DonateAddress coin={s.coin} route={s.route} />
 		</div>
@@ -198,7 +199,7 @@
 	</section>
 {:else}
 	<section data-slot="crypto-donate" data-variant="band" class={cn("band-orange relative isolate overflow-hidden", className)}>
-		<CornerRings seed={`donate band ${s.coin.id}`} color="var(--on-orange)" class="-z-10 w-[42rem] max-w-full opacity-45 [&_circle]:[stroke-width:0.5]" />
+		<DonateRings seed={`donate band ${s.coin.id} ${s.route.chain.id}`} color="var(--on-orange)" class="-z-10 w-[42rem] max-w-full opacity-50" />
 		<div class="mx-auto grid w-full max-w-[82rem] gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
 			<div class="flex min-w-0 flex-col gap-8">
 				<div>{@render head(true)}</div>
@@ -212,7 +213,7 @@
 				<div class="grid gap-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
 					<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrLabel} paper="var(--orange)" class="w-44 sm:w-full" />
 					<div class="flex min-w-0 flex-col gap-5">
-						<p class="flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase"><BrandIcon icon={s.coin.icon} />{s.coin.ticker} · {s.route.chain.name}</p>
+						<p class="flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase"><BrandIcon icon={s.coin.icon} /><DonateText text={`${s.coin.ticker} · ${s.route.chain.name}`} /></p>
 						<DonateChains state={s} />
 					</div>
 				</div>
