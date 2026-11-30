@@ -1,6 +1,6 @@
 <!--
   The address as a QR code in the text color, the coin's logo in a hole in
-  the middle. `paper` fills the hole. On a change the modules morph in a
+  the middle, on a solid `paper` square so nothing behind it shows through. On a change the modules morph in a
   ripple from the centre: ones that switch off shrink away, new ones grow,
   the rest hold still. Instant for reduced motion.
 -->
@@ -90,11 +90,13 @@
 	});
 </script>
 
-<div data-slot="donate-qr" role="img" aria-label={label} class={cn("relative aspect-square", className)}>
-	<svg viewBox="-1 -1 {qr.size + 2} {qr.size + 2}" shape-rendering="crispEdges" aria-hidden="true" class={cn("size-full", morphing && "invisible")}>
-		<path d={qr.d} fill="currentColor" />
-		<rect x={(qr.size - hole) / 2} y={(qr.size - hole) / 2} width={hole} height={hole} rx="1.5" fill={paper} />
-	</svg>
-	<canvas bind:this={canvas} aria-hidden="true" class={cn("absolute inset-0 size-full", !morphing && "invisible")}></canvas>
-	<span class="absolute inset-0 grid place-items-center"><BrandIcon {icon} class="size-[16%]" /></span>
+<div data-slot="donate-qr" role="img" aria-label={label} class={cn("aspect-square rounded-xl p-[7%]", className)} style:background-color={paper}>
+	<div class="relative size-full">
+		<svg viewBox="-1 -1 {qr.size + 2} {qr.size + 2}" shape-rendering="crispEdges" aria-hidden="true" class={cn("size-full", morphing && "invisible")}>
+			<path d={qr.d} fill="currentColor" />
+			<rect x={(qr.size - hole) / 2} y={(qr.size - hole) / 2} width={hole} height={hole} rx="1.5" fill={paper} />
+		</svg>
+		<canvas bind:this={canvas} aria-hidden="true" class={cn("absolute inset-0 size-full", !morphing && "invisible")}></canvas>
+		<span class="absolute inset-0 grid place-items-center"><BrandIcon {icon} class="size-[16%]" /></span>
+	</div>
 </div>
