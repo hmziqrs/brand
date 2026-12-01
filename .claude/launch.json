@@ -53,6 +53,18 @@
         "dev"
       ],
       "port": 5410
+    },
+    {
+      "name": "marks",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4390",
+        "--directory",
+        "explorations/marks"
+      ],
+      "port": 4390
     }
   ]
 }
