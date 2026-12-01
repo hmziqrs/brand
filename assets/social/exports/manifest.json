@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "3f65bb40f4a343716253ea749ddd0a0ec91c243fcfdf87c63deb02b5353b9463",
+  "digest": "37703ea919c530299f5764dd5f61fa8e2738dce71c833d1ce8fa62a2fb60bcf2",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -132,11 +132,27 @@
     },
     {
       "path": "bun.lock",
-      "sha256": "0337dff8108ae37e2a8bfb2eeb8206be51e0d4fb16939461c42416fc5c71c82e"
+      "sha256": "5ab7908b314070ae7708b661a9297f59085b93cb4a1d407303622dbcce614e87"
     },
     {
       "path": "packages/brand-core/rings.css",
       "sha256": "cf372353f94b0770ad94ea51a832d2743976773fd46aae6d16f3eb5109b4c6a0"
+    },
+    {
+      "path": "packages/brand-core/shader-textures/brushed-alloy-480.webp",
+      "sha256": "817eaeeeaa56c4a898d00aef96d4b1af3c5283d958d37a7cd4c0c3641e3b59d0"
+    },
+    {
+      "path": "packages/brand-core/shader-textures/carbon-twill-480.webp",
+      "sha256": "d7a80f0b5b7b29a492df926aeab0b4f45fca1160142fcce062bf0c09303053fb"
+    },
+    {
+      "path": "packages/brand-core/shader-textures/copper-sweep-480.webp",
+      "sha256": "001f1e2a9df4d7cdbc4ae86e4e238aa1e19df17defa1cb5a6e5fab5e97bc8ea5"
+    },
+    {
+      "path": "packages/brand-core/shader-textures/oxide-bloom-480.webp",
+      "sha256": "0ab6913a44c915df0beb32fd7ea96f5d6a8f73ee2fb8f7598df57cf545fee4d1"
     },
     {
       "path": "packages/brand-core/src/color.ts",
@@ -144,11 +160,11 @@
     },
     {
       "path": "packages/brand-core/src/family.ts",
-      "sha256": "c6f4cf1b6efaa1500ad70ed8d6e16eb329c3404be8d43c9addad6e7da84e5baf"
+      "sha256": "ed426bd85f608f4249fe39f53761eca90c0e0080b4afb95e6827e7a5399ace55"
     },
     {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "f955c3977a8a588a3f52400baea0fc2ed194b6b66478c65a25b6540eed8120df"
+      "sha256": "cbe8ed4f0ec8785b2787160a8e6a5bd6e2f6df6d4fd561f0aeb7b63c2059bb47"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
@@ -219,12 +235,16 @@
       "sha256": "a564cc52386ccf354c0f55741fbc4c99d8b7b81e6d17c7984a411a0f9928609c"
     },
     {
+      "path": "packages/brand-core/src/motion/scenes/coins.ts",
+      "sha256": "188712f2717b364c194668bd34d5d9e950c5ba13c0803d9114b24a8a36dd1e77"
+    },
+    {
       "path": "packages/brand-core/src/motion/scenes/helix.ts",
       "sha256": "05562400e1fd3301177fedf9854f8ef31008cd3f3b218c8082cfd2b9bc29ba7d"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "1685e416a4eb3ca5e9e298dda59c7793b5f232f03b6f2b05ff1383414eb335fb"
+      "sha256": "a7b4bfb4d9a54e1d2bd2e033e3c3f5b0154bd6fb412042832842ba4dc740cd8f"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/lattice.ts",
@@ -240,7 +260,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/stage.ts",
-      "sha256": "4dd6f484c6cf604f96039af7c604a1aa92de696a31f09003e3a612b9d095e9c6"
+      "sha256": "6559cdd25a4caf1b09bb4b8ee12140dd2ce7ce25ab2555fcf3fb902691599460"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/support.ts",
@@ -268,7 +288,7 @@
     },
     {
       "path": "scripts/assets-lib.ts",
-      "sha256": "03785e76db43ddcc11f260908cea14efa3a9d7f583994e6600f294f57c920728"
+      "sha256": "37be6830d71ceb5a8c979dfd51334ea2ee68a2975e2f534953072f655faf421a"
     },
     {
       "path": "scripts/render-assets.ts",
