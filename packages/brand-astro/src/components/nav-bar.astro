@@ -68,7 +68,7 @@ const brandClass = "flex shrink-0 items-baseline gap-[0.35em] rounded-sm text-lg
     <div data-slot="nav-bar" data-variant={variant} class={cn("z-40", sticky && "sticky top-0", className)}>
       {announcement && <NavBarAnnouncement announcement={announcement} storageKey={announcementKey} size={size} />}
       <div class="px-4 pt-4">
-        <Glass as="header" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-5">
+        <Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-5">
           <a href={href} class={brandClass}>
             <Wordmark name={site} />
             {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
@@ -85,7 +85,7 @@ const brandClass = "flex shrink-0 items-baseline gap-[0.35em] rounded-sm text-lg
   ) : (
     <>
       {announcement && <NavBarAnnouncement announcement={announcement} storageKey={announcementKey} size={size} />}
-      <header data-slot="nav-bar" data-variant={variant} class={cn("z-40 border-b bg-background", sticky && "sticky top-0", className)}>
+      <header data-slot="nav-bar" data-variant={variant} class={cn("z-40 border-b bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
         {variant === "centered" ? (
           <Container size={size} class="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
             <div class="min-w-0">

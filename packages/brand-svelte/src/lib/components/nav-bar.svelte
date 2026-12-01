@@ -209,7 +209,7 @@
 	<div data-slot="nav-bar" data-variant={variant} class={cn("z-40", sticky && "sticky top-0", className)}>
 		{@render banner()}
 		<div class="px-4 pt-4">
-			<Glass as="header" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-5">
+			<Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-5">
 				{@render brand()}
 				<div class="ml-auto">{@render nav(links, "end")}</div>
 				{@render actions()}
@@ -218,7 +218,7 @@
 	</div>
 {:else if variant === "centered"}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} class={cn("z-40 border-b bg-background", sticky && "sticky top-0", className)}>
+	<header data-slot="nav-bar" data-variant={variant} class={cn("z-40 border-b bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
 		<Container {size} class="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
 			<div class="min-w-0">{@render nav(links.slice(0, half))}</div>
 			{@render brand()}
@@ -230,7 +230,7 @@
 	</header>
 {:else}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} class={cn("z-40 border-b bg-background", sticky && "sticky top-0", className)}>
+	<header data-slot="nav-bar" data-variant={variant} class={cn("z-40 border-b bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
 		<Container {size} class="flex h-16 items-center gap-6">
 			{@render brand()}
 			<div class="ml-auto">{@render nav(links, "end")}</div>
