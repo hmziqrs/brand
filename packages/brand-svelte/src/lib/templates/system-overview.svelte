@@ -66,7 +66,7 @@
 			title: "Navigation",
 			line: "Getting around a site or an app.",
 			items: [
-				{ name: "Nav bar", use: "Header: bar, floating glass or centered, with hover menus, a closable announcement and a phone sheet", id: "custom-nav-bar--with-dropdowns", fresh: true },
+				{ name: "Nav bar", use: "Header: bar, floating glass or centered, with hover menus, a closable announcement and a full-width phone menu", id: "custom-nav-bar--with-dropdowns", fresh: true },
 				{ name: "Site footer", use: "Footer: columns, simple or minimal, over an optional stage", id: "custom-site-footer--columns", fresh: true },
 				{ name: "Footers", use: "A footer per flavour: material, dot matrix, glyphs, heat field, voxel ridge, hatch, and calm for reading", id: "sections-material-footer--with-a-closing-line", fresh: true },
 				{ name: "Command palette", use: "\u2318K search with actions", id: "custom-command-palette--inline", fresh: true },
