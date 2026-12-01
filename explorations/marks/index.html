@@ -58,6 +58,26 @@ section { border-top: 1px solid var(--line); padding: 40px 0 8px; margin-top: 40
 .verdict ol { margin: 8px 0 0; padding-left: 20px; } .verdict li { margin: 6px 0; max-width: 80ch; }
 .rank { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; margin-top: 10px; font-size: 14px; }
 .rank span:nth-child(odd) { color: var(--orange); font-weight: 500; }
+.duel { margin-top: 32px; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.duel-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 14px 0 18px; font-size: 13px; }
+.duel-bar label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+.duel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.duel-card { border-radius: 12px; padding: 14px; border: 1px solid var(--line); display: grid; gap: 12px; }
+.duel-card.dark { background: #0a0a0a; color: #fafafa; --c-muted: #a1a1a1; --c-line: rgb(255 255 255 / 12%); }
+.duel-card.light { background: #ffffff; color: #020202; --c-muted: #525252; --c-line: #d4d4d4; }
+.duel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.duel-top b { font-weight: 600; font-size: 14px; }
+.duel-top span { font-size: 11.5px; color: var(--c-muted); }
+.duel-badge { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--c-line); color: var(--c-muted); white-space: nowrap; }
+.duel-badge.diff { border-color: var(--orange); color: var(--orange); }
+.duel-wipe { position: relative; width: 104px; height: 104px; margin: 0 auto; user-select: none; touch-action: none; cursor: ew-resize; }
+.duel-wipe canvas { position: absolute; inset: 0; width: 104px; height: 104px; pointer-events: none; }
+.duel-wipe .over { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.duel-wipe .line { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--orange); pointer-events: none; transform: translateX(-1px); }
+.duel-slider { width: 100%; accent-color: var(--orange); margin: 0; }
+.duel-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; border-top: 1px solid var(--c-line); }
+.duel-side { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--c-muted); }
+.duel-side .mini { display: flex; align-items: center; gap: 8px; }
 @media (max-width: 640px) { .bar { position: static; } .notes { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -67,7 +87,7 @@ section { border-top: 1px solid var(--line); padding: 40px 0 8px; margin-top: 40
   <a href="carbon.html" style="color:var(--fg);font-size:13px">Carbon tweaker →</a>
   <button id="mode" type="button">Light page</button>
   <button id="hint" type="button" aria-pressed="true">16px redraw on</button>
-  <button id="preset" type="button" aria-pressed="false">Balanced metals</button>
+  <button id="preset" type="button" aria-pressed="true">Recommended metals</button>
   <label>freeoxide <select data-group="freeoxide"></select><select data-face="freeoxide" aria-label="freeoxide face"></select></label>
   <label>supernsh <select data-group="supernsh"></select><select data-face="supernsh" aria-label="supernsh face"></select></label>
   <label>rustslop <select data-group="rustslop"></select><select data-face="rustslop" aria-label="rustslop face"></select></label>
@@ -80,6 +100,7 @@ section { border-top: 1px solid var(--line); padding: 40px 0 8px; margin-top: 40
   <p class="muted">The three jobs and the size where each one survives: <b style="color:var(--fg);font-weight:500">this is hmziq</b> (tile, letters, square) at every size. <b style="color:var(--fg);font-weight:500">Which initiative</b> is a flat tone in the 16px file and real texture from 32 device pixels up. A tab is still a few millimetres wide, so texture there reads only as a hint. <b style="color:var(--fg);font-weight:500">Which site</b> is the letters, enlarged in the 16px redraw.</p>
   <div class="tones" id="tones"></div>
   <div class="swatches" id="swatches"></div>
+  <div id="duel"></div>
   <div id="concepts"></div>
   <div class="verdict" id="verdict">
     <h2>Round 3: bezels and the stamped ingot</h2>
@@ -96,11 +117,11 @@ import { renderCarbon, presetSettings, savedCarbon } from "./carbon.js"
 const groups = {
   personal: { label: "hmziq", material: null },
   freeoxide: { label: "freeoxide", face: "auto", material: "copper-sweep" },
-  supernsh: { label: "supernsh", face: "auto", material: "black-sweep" },
-  rustslop: { label: "rustslop", face: "auto", material: "etched-silk" },
-  oxlabs: { label: "oxlabs", face: "auto", material: "carbon-flat-dark" },
+  supernsh: { label: "supernsh", face: "auto", material: "brushed-alloy" },
+  rustslop: { label: "rustslop", face: "auto", material: "oxide-bloom" },
+  oxlabs: { label: "oxlabs", face: "auto", material: "carbon-flat-mid" },
 }
-const choices = ["copper-sweep", "hammered-copper", "etched-silk", "oxide-bloom", "oxide-chalk", "oxide-ink", "sediment", "folded-foil", "mineral-fault", "lava-fissures", "mica-flakes", "brushed-alloy", "liquid-chrome", "hammered-silver", "white-sweep", "cast-iron", "carbon-twill", "carbon-flat-dark", "carbon-flat-mid", "carbon-flat-light", "carbon-custom", "black-ice", "black-sweep", "scratched-enamel", "porous-carbon", "woven-field"]
+const choices = ["copper-sweep", "hammered-copper", "etched-silk", "oxide-bloom", "oxide-chalk", "oxide-ink", "sediment", "folded-foil", "mineral-fault", "lava-fissures", "mica-flakes", "brushed-alloy", "liquid-chrome", "hammered-silver", "white-sweep", "powder-coat", "cast-iron", "carbon-twill", "carbon-flat-dark", "carbon-flat-mid", "carbon-flat-light", "carbon-custom", "black-ice", "black-sweep", "scratched-enamel", "porous-carbon", "woven-field"]
 const sites = [
   { name: "hmziq", sym: "Hq", group: "personal", role: "home" },
   { name: "blog", sym: "Bl", group: "personal", role: "member" },
@@ -277,7 +298,7 @@ function lettersLift(x, s, sym, ink, lightMetal = false) {
   letters(x, s, sym, ink, s / 2, s / 2, 0.42)
 }
 function paperPlain(x, s, site, p) {
-  if (!state.light) return plain(x, s, site, p)
+  if (p.bg !== "#FFFFFF") return plain(x, s, site, p)
   const r = R(s)
   x.fillStyle = "#F4F4F4"
   x.beginPath(); x.roundRect(0, 0, s, s, r); x.fill()
@@ -570,6 +591,105 @@ async function renderSwatches() {
   }
 }
 
+function canvasFor(concept, site, size, lightMode) {
+  const dpr = Math.min(3, devicePixelRatio || 1)
+  const px = Math.round(size * dpr)
+  const c = document.createElement("canvas")
+  c.width = px; c.height = px
+  c.style.width = size + "px"; c.style.height = size + "px"
+  const p = lightMode ? { tile: "#0A0A0A", ink: "#FAFAFA", bg: "#FFFFFF" } : { tile: "#FAFAFA", ink: "#0A0A0A", bg: "#0A0A0A" }
+  concept.draw(c.getContext("2d"), px, site, p)
+  return c
+}
+
+const duelState = { left: "ingot-rim", right: "ingot-polar", light: true }
+
+function pixelDiff(a, b) {
+  const da = a.getContext("2d").getImageData(0, 0, a.width, a.height).data
+  const db = b.getContext("2d").getImageData(0, 0, b.width, b.height).data
+  let sum = 0
+  for (let i = 0; i < da.length; i += 4) sum += Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2])
+  return sum / ((da.length / 4) * 3 * 255)
+}
+
+function renderDuel() {
+  const box = document.getElementById("duel")
+  box.innerHTML = ""
+  const cL = concepts.find((c) => c.id === duelState.left) || concepts[7]
+  const cR = concepts.find((c) => c.id === duelState.right) || concepts[8]
+  const iL = String(concepts.indexOf(cL)).padStart(2, "0")
+  const iR = String(concepts.indexOf(cR)).padStart(2, "0")
+  const wrap = el("div", "duel")
+  wrap.append(el("div", "head", `<span class="num">COMPARE</span><h2>Per-icon slider: ${iL} vs ${iR}</h2>`))
+  wrap.append(el("p", "muted", "Drag any slider (or drag across the icon) to wipe between left and right. Each card also shows both side-by-side at 40px and 16px, plus a live pixel-diff badge."))
+  const bar = el("div", "duel-bar")
+  const mkSel = (side, cur) => {
+    const lab = el("label", "", `${side === "left" ? "Left" : "Right"} `)
+    const sel = document.createElement("select")
+    concepts.forEach((c, idx) => sel.append(new Option(`${String(idx).padStart(2, "0")} ${c.title}`, c.id, false, c.id === cur)))
+    sel.addEventListener("change", () => { duelState[side] = sel.value; renderDuel() })
+    lab.append(sel)
+    return lab
+  }
+  bar.append(mkSel("left", cL.id), mkSel("right", cR.id))
+  const surfBtn = el("button", "", duelState.light ? "Surface: Light" : "Surface: Dark")
+  surfBtn.type = "button"
+  surfBtn.setAttribute("aria-pressed", String(duelState.light))
+  surfBtn.addEventListener("click", () => { duelState.light = !duelState.light; renderDuel() })
+  bar.append(surfBtn)
+  wrap.append(bar)
+
+  const grid = el("div", "duel-grid")
+  for (const s of sites) {
+    const card = el("div", `duel-card ${duelState.light ? "light" : "dark"}`)
+    const bigL = canvasFor(cL, s, 104, duelState.light)
+    const bigR = canvasFor(cR, s, 104, duelState.light)
+    const diff = pixelDiff(bigL, bigR)
+    const badgeText = diff < 0.008 ? "Identical" : diff < 0.04 ? `Subtle ${(diff * 100).toFixed(1)}%` : `Changed ${(diff * 100).toFixed(0)}%`
+    const top = el("div", "duel-top", `<div><b>${s.sym}</b> <span>${s.name}</span></div><span class="duel-badge ${diff >= 0.04 ? "diff" : ""}">${badgeText}</span>`)
+    card.append(top)
+
+    const wipe = el("div", "duel-wipe")
+    const over = el("div", "over")
+    over.style.width = "50%"
+    over.append(bigL)
+    const line = el("div", "line")
+    line.style.left = "50%"
+    wipe.append(bigR, over, line)
+
+    const slider = document.createElement("input")
+    slider.type = "range"; slider.min = "0"; slider.max = "100"; slider.value = "50"; slider.className = "duel-slider"
+    const setPos = (pct) => {
+      const clamped = Math.max(0, Math.min(100, pct))
+      slider.value = String(Math.round(clamped))
+      over.style.width = clamped + "%"
+      line.style.left = clamped + "%"
+    }
+    slider.addEventListener("input", () => setPos(Number(slider.value)))
+    const drag = (e) => {
+      const rect = wipe.getBoundingClientRect()
+      setPos(((e.clientX - rect.left) / rect.width) * 100)
+    }
+    wipe.addEventListener("pointerdown", (e) => { wipe.setPointerCapture(e.pointerId); drag(e) })
+    wipe.addEventListener("pointermove", (e) => { if (e.buttons & 1) drag(e) })
+
+    card.append(wipe, slider)
+
+    const pair = el("div", "duel-pair")
+    for (const [label, concept] of [[`${iL} left`, cL], [`${iR} right`, cR]]) {
+      const side = el("div", "duel-side")
+      const mini = el("div", "mini")
+      mini.append(canvasFor(concept, s, 40, duelState.light), canvasFor(concept, s, 16, duelState.light))
+      side.append(mini, document.createTextNode(label))
+      pair.append(side)
+    }
+    card.append(pair)
+    grid.append(card)
+  }
+  wrap.append(grid)
+  box.append(wrap)
+}
+
 async function render() {
   await document.fonts.load("600 20px Onest")
   const used = Object.values(groups).map((g) => g.material).filter(Boolean)
@@ -577,6 +697,7 @@ async function render() {
   document.documentElement.className = state.light ? "light" : "dark"
   await renderTones()
   await renderSwatches()
+  renderDuel()
   const box = document.getElementById("concepts")
   box.innerHTML = ""
   concepts.forEach((c, i) => box.append(renderConcept(c, i)))
@@ -594,19 +715,19 @@ for (const sel of document.querySelectorAll("select[data-face]")) {
 }
 document.getElementById("mode").addEventListener("click", (e) => { state.light = !state.light; e.target.textContent = state.light ? "Dark page" : "Light page"; render() })
 document.getElementById("hint").addEventListener("click", (e) => { state.hint = !state.hint; e.target.setAttribute("aria-pressed", String(state.hint)); e.target.textContent = state.hint ? "16px redraw on" : "16px redraw off"; render() })
-const defaultMats = { freeoxide: "copper-sweep", supernsh: "black-sweep", rustslop: "etched-silk", oxlabs: "carbon-flat-dark" }
-const balancedMats = { freeoxide: "copper-sweep", supernsh: "white-sweep", rustslop: "oxide-bloom", oxlabs: "carbon-flat-dark" }
-let balanced = false
+const previousMats = { freeoxide: "copper-sweep", supernsh: "black-sweep", rustslop: "etched-silk", oxlabs: "carbon-flat-dark" }
+const recommendedMats = { freeoxide: "copper-sweep", supernsh: "brushed-alloy", rustslop: "oxide-bloom", oxlabs: "carbon-flat-mid" }
+let usingRecommended = true
 document.getElementById("preset").addEventListener("click", (e) => {
-  balanced = !balanced
-  const src = balanced ? balancedMats : defaultMats
+  usingRecommended = !usingRecommended
+  const src = usingRecommended ? recommendedMats : previousMats
   for (const [k, v] of Object.entries(src)) {
     groups[k].material = v
     const sel = document.querySelector(`select[data-group="${k}"]`)
     if (sel) sel.value = v
   }
-  e.target.setAttribute("aria-pressed", String(balanced))
-  e.target.textContent = balanced ? "Default metals" : "Balanced metals"
+  e.target.setAttribute("aria-pressed", String(usingRecommended))
+  e.target.textContent = usingRecommended ? "Recommended metals" : "Previous metals"
   render()
 })
 render()
