@@ -66,7 +66,6 @@ const questions = {
 };
 
 const contactWords = {
-	kicker: '› Contact',
 	title: 'Get in touch.',
 	lede: 'No form to fill out. Pick a channel below — email is the most direct line, and GitHub and the socials work too. Every message gets a real human reply.',
 	pick: 'Click a channel to open it. It comes straight to the engineer writing your code.',
@@ -74,7 +73,6 @@ const contactWords = {
 };
 
 export const contactData: ContactDirectData = {
-	kicker: contactWords.kicker,
 	title: contactWords.title,
 	lede: contactWords.lede,
 	pick: contactWords.pick,
@@ -87,7 +85,6 @@ export const contactData: ContactDirectData = {
 };
 
 const aboutWords = {
-	kicker: '› About',
 	title: 'A small studio, deliberately.',
 	accent: 'deliberately.',
 	lede: 'oxlabs.dev is new. We’d rather tell you that up front than pad this page with a history we don’t have. What we can point at is the code, the stack, and how we work.',
@@ -142,7 +139,6 @@ const aboutWords = {
 };
 
 export const aboutData: AboutEssayData = {
-	kicker: aboutWords.kicker,
 	title: aboutWords.title,
 	accent: aboutWords.accent,
 	lede: aboutWords.lede,

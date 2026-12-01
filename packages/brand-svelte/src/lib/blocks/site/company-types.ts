@@ -56,7 +56,6 @@ export type ExperienceRole = { org: string; role: string; dates: string; year: s
 export type ContactPerson = { name: string; role: string; years: string; cv: string; status: string; links?: PersonLink[] };
 
 export type ContactDirectData = {
-	kicker: string;
 	title: string;
 	lede: string;
 	/** The line over the channel cards. */
@@ -73,7 +72,6 @@ export type ContactDirectData = {
 export type StackDiscipline = { n: string; name: string; title: string; dek: string; art: LineArtKind; tools: string[] };
 
 export type AboutEssayData = {
-	kicker: string;
 	title: string;
 	/** The part of the title in oxide; it must end the title. */
 	accent: string;

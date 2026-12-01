@@ -41,8 +41,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div data-slot="faq-page" class={cn('pt-14 pb-24 md:pt-20 md:pb-32', className)} onclick={(e) => inPage(e, top)}>
 	<Container size="wide">
-		<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">{intro.kicker} · Reviewed <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
-		<h1 class="mt-6 max-w-[14ch] text-[clamp(3rem,7.4vw,6.75rem)] leading-[0.94] font-semibold tracking-[-0.05em] text-foreground">{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>
+		<h1 class="max-w-[14ch] text-title font-semibold text-foreground">{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>
 		<div class="mt-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
 			<p class="max-w-[38rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground"><RichText text={intro.lede} /></p>
 			<div class="flex w-full max-w-[26rem] flex-col gap-2">
@@ -50,6 +49,7 @@
 				<p class="font-mono text-[11px] tracking-[0.08em] text-foreground/70" aria-live="polite">{faqCount(entries, shown.length, query)}</p>
 			</div>
 		</div>
+		<p class="mt-6 text-sm text-foreground/70">Reviewed <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
 	</Container>
 
 	<Container size="wide" class="mt-16 md:mt-20">

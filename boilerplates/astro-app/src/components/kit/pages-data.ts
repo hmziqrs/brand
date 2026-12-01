@@ -201,7 +201,6 @@ export const terms: LegalDoc = {
 
 
 const faqIntro: FaqPageIntro = {
-	kicker: 'FAQ',
 	reviewed: '2026-10-31',
 	title: ['Frequently asked ', 'questions.'],
 	lede: 'Answers with links to the docs, source code, and the relevant TUI screens. New here? Start with the [docs](https://claude-multi.hmziq.xyz/docs/), compare [providers](https://claude-multi.hmziq.xyz/providers/), or read the [blog](https://claude-multi.hmziq.xyz/blog/).',

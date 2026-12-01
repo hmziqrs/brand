@@ -78,7 +78,7 @@
 					<CornerRings seed={card.seed ?? card.title} color="var(--on-orange)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
 					{#if card.status}<p class="flex items-center gap-2 font-mono text-xs tracking-wide uppercase"><span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>{card.status}</p>{/if}
 					<div class="flex flex-col gap-5">
-						<p class="text-[clamp(2.5rem,4vw,3.75rem)] leading-[0.92] font-medium tracking-[-0.05em]">{card.title}</p>
+						<p class="text-section font-medium">{card.title}</p>
 						{#if card.body}<p class="text-lg leading-snug">{card.body}</p>{/if}
 						{#if cardActions}<div class="flex flex-wrap gap-3">{@render cardActions()}</div>{/if}
 					</div>

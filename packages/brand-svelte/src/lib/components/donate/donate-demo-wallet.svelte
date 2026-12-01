@@ -26,7 +26,13 @@
 		| { kind: "send"; amount: string; ticker: string; to: string; chain: number };
 
 	const account = "0xDe11a0a5D2C2f0cbe5bD0E6fC1eEdAe4f2a7c642";
-	const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1a1a1a"/><circle cx="12" cy="12" r="6" fill="none" stroke="#f0602b" stroke-width="2.25"/></svg>')}`;
+	const drawIcon = () => {
+		const cs = getComputedStyle(document.documentElement);
+		const tile = cs.getPropertyValue("--primary-foreground").trim();
+		const ring = cs.getPropertyValue("--primary").trim();
+		return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${tile}"/><circle cx="12" cy="12" r="6" fill="none" stroke="${ring}" stroke-width="2.25"/></svg>`)}`;
+	};
+	let icon = $state("");
 
 	// svelte-ignore state_referenced_locally
 	let chain = $state(startChain);
@@ -103,7 +109,9 @@
 	}
 
 	$effect(() => {
-		const list = names.map((name, i) => ({ info: { uuid: `demo-wallet-${i}`, name, icon, rdns: `dev.hmziq.demo${i}` }, provider: provider(name) }));
+		const art = drawIcon();
+		icon = art;
+		const list = names.map((name, i) => ({ info: { uuid: `demo-wallet-${i}`, name, icon: art, rdns: `dev.hmziq.demo${i}` }, provider: provider(name) }));
 		const announce = () => list.forEach((detail) => window.dispatchEvent(new CustomEvent("eip6963:announceProvider", { detail })));
 		window.addEventListener("eip6963:requestProvider", announce);
 		announce();

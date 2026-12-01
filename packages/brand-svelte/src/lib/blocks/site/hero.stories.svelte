@@ -40,10 +40,9 @@
 	</div>
 </Story>
 
-<Story name="Kicker and below" parameters={{ layout: 'fullscreen' }} asChild>
+<Story name="With below" parameters={{ layout: 'fullscreen' }} asChild>
 	<div class="py-16">
 		<Hero>
-			{#snippet kicker()}About{/snippet}
 			{#snippet title()}One person, all of it.{/snippet}
 			{#snippet lede()}Writing, tools and experiments under a handful of names.{/snippet}
 			{#snippet below()}

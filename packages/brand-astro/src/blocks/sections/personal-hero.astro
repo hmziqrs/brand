@@ -32,7 +32,7 @@ const { name, treatment = "dot", role, line, socials = [], class: className } = 
 <section data-slot="personal-hero" data-pointer-host class={cn("relative isolate flex min-h-[min(84svh,760px)] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center sm:px-8", className)}>
   {Astro.slots.has("stage") && <div class="absolute inset-0 -z-10"><slot name="stage" /></div>}
   <h1 class="w-full">
-    {treatment === "dot" ? <DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" /> : <span class="text-[clamp(56px,10vw,128px)] font-semibold [line-height:1] tracking-[-0.05em]">{name}</span>}
+    {treatment === "dot" ? <DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" /> : <span class="text-display font-semibold [line-height:1]">{name}</span>}
   </h1>
   <p class="mt-8 font-mono text-sm tracking-[0.32em] text-primary uppercase">{role}</p>
   <p class="mt-5 max-w-[30ch] text-[clamp(20px,2vw,26px)] text-foreground [line-height:1.35]">{line}</p>

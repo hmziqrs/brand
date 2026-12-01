@@ -4,7 +4,6 @@ export type PricingExample = { hero: PricingHeroData; billing: PricingBilling; e
 
 export const studioPricing: PricingExample = {
 	hero: {
-		kicker: "› Pricing",
 		title: "Priced in writing, before any code.",
 		accent: "before any code.",
 		lede: "Fixed projects or retainer, from one small studio across the stack. Every engagement starts with a written plan and a number we both sign."
@@ -145,7 +144,6 @@ export const studioPricing: PricingExample = {
 
 export const productPricing: PricingExample = {
 	hero: {
-		kicker: "Pricing",
 		title: "Free on your machine. Pro when it’s work.",
 		accent: "Pro when it’s work.",
 		lede: "torii.tools is a native request client for the desktop, built in Rust on GPUI. Everything that runs on your machine is free; pay for sync, tests in CI and a shared workspace."

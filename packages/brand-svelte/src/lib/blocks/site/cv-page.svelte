@@ -25,7 +25,7 @@
 	const rail = $derived<Release[]>(cv.roles.map((r) => ({ v: cvRoleKey(r), date: '', groups: [] })));
 	const latest = $derived(cvLatest(cv.roles));
 	const projects = $derived(cvProjectItems(cv.projects));
-	const head = 'text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-foreground print:break-after-avoid print:text-[20pt]';
+	const head = 'text-section font-semibold text-foreground print:break-after-avoid print:text-[20pt]';
 </script>
 
 {#snippet role(r: Release, i: number)}
@@ -54,7 +54,7 @@
 	<Container size="wide" class="grid items-start gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] print:grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)] print:gap-x-8 print:pt-0">
 		<header class="min-w-0">
 			<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">{cv.site} · {cv.updated}</p>
-			<h1 class="mt-6 text-[clamp(3.25rem,8vw,7rem)] leading-[0.92] font-semibold tracking-[-0.05em] text-foreground print:mt-2 print:text-[30pt]">{cv.name}</h1>
+			<h1 class="mt-6 text-title font-semibold text-foreground print:mt-2 print:text-[30pt]">{cv.name}</h1>
 			<p class="mt-6 font-mono text-sm font-medium tracking-[0.06em] text-foreground print:mt-2 print:text-[9pt]">{cv.role}</p>
 			<div class="mt-8 flex max-w-[44rem] flex-col gap-4 print:mt-3 print:gap-1.5">
 				{#each cv.about as p, i (i)}

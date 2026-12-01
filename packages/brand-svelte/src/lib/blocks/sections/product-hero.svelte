@@ -71,7 +71,7 @@
 			<AccentTitle
 				{title}
 				{accent}
-				class={cn("font-semibold tracking-[-0.04em] text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-[clamp(44px,6.4vw,84px)]" : "max-w-[13ch] text-[clamp(44px,5.8vw,80px)]", "leading-[0.98]")}
+				class={cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display")}
 			/>
 			<p class={cn("mt-7 text-[clamp(18px,1.6vw,21px)] text-pretty text-foreground/90 [line-height:1.5]", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]")}>{lede}</p>
 			{#if actions}<div class={cn("mt-9 flex flex-wrap gap-3", centered && "justify-center")}>{@render actions()}</div>{/if}

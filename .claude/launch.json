@@ -65,6 +65,25 @@
         "explorations/marks"
       ],
       "port": 4390
+    },
+    {
+      "name": "astro-gallery",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [
+        "--cwd",
+        "boilerplates/astro-app",
+        "astro",
+        "dev",
+        "--port",
+        "4331"
+      ],
+      "port": 4331
+    },
+    {
+      "name": "svelte-app",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "--filter", "svelte-app", "dev", "--", "--port", "5173"],
+      "port": 5173
     }
   ]
 }

@@ -139,7 +139,6 @@ const personalSocials = [
 
   <Container>
     <PageIntro class="max-w-2xl">
-      <Fragment slot="kicker">The kit · site blocks</Fragment>
       <Fragment slot="title">Site blocks</Fragment>
       <Fragment slot="lede">The hero and its parts, the summary and link blocks — then the content pieces that dress long-form text. Example content throughout.</Fragment>
     </PageIntro>
@@ -165,7 +164,6 @@ const personalSocials = [
       <h2 class="text-lg font-medium">Hero</h2>
       <div class="rounded-xl border py-8">
         <Hero>
-          <Fragment slot="kicker">Example kicker</Fragment>
           <Fragment slot="title">Example headline, finished before it ships.</Fragment>
           <Fragment slot="lede">One sentence on what this is and who it is for.</Fragment>
           <Fragment slot="actions">
@@ -213,7 +211,6 @@ const personalSocials = [
     <section id="piece-page-intro" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">PageIntro</h2>
       <PageIntro>
-        <Fragment slot="kicker">About</Fragment>
         <Fragment slot="title">The top of an inner page</Fragment>
         <Fragment slot="lede">A small grey word, the title and one paragraph, for every page that isn't a landing page.</Fragment>
       </PageIntro>
@@ -305,7 +302,7 @@ const personalSocials = [
   <section id="piece-accent-title" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide" class="flex flex-col gap-4">
       <h2 class="text-lg font-medium">AccentTitle</h2>
-      <AccentTitle as="p" title="Data in, views out. Nothing in between." accent="Nothing in between." class="max-w-[13ch] text-[clamp(44px,5.8vw,80px)] leading-[0.98] font-semibold tracking-[-0.04em]" />
+      <AccentTitle as="p" title="Data in, views out. Nothing in between." accent="Nothing in between." class="max-w-[13ch] text-display font-semibold" />
       <p class="text-[0.8125rem] text-muted-foreground">The headline the heroes use: one phrase in oxide, the display shade inside an h1 or h2.</p>
     </Container>
   </section>
@@ -386,7 +383,7 @@ const personalSocials = [
       </BrandHero>
     </div>
     <div data-hero="scene">
-      <BrandHero title="Open-source tools, built to a standard." lede="Every project gets real tests and real audits before it ships. What ships is finished." scrim titleClass="max-w-[17ch] text-[clamp(34px,4.4vw,60px)] leading-[1.02] tracking-[-0.035em]">
+      <BrandHero title="Open-source tools, built to a standard." lede="Every project gets real tests and real audits before it ships. What ships is finished." scrim titleClass="max-w-[17ch] text-display">
         <SceneStage slot="stage" seed="example" />
         <DotName slot="wordmark" word="example" class="w-[min(100%,540px)]" />
         <Fragment slot="actions">
@@ -408,7 +405,7 @@ const personalSocials = [
     <div data-hero="rings">
       <BrandHero align="center" title="EXAMPLE LABS" lede="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them.">
         <RingField slot="stage" />
-        <ResolveTitle slot="heading" text="EXAMPLE LABS" class="text-[clamp(34px,8.6vw,128px)] leading-[1] font-light tracking-[0.16em] text-foreground uppercase [text-indent:0.16em]" />
+        <ResolveTitle slot="heading" text="EXAMPLE LABS" class="text-display font-light tracking-[0.16em] text-foreground uppercase [text-indent:0.16em]" />
         <span slot="eyebrow" class="font-mono text-xs tracking-[0.4em] text-muted-foreground uppercase">Experiments</span>
         <Fragment slot="actions">
           <Button href="#" size="lg">Explore<ArrowDown class="lucide" data-icon="inline-end" /></Button>

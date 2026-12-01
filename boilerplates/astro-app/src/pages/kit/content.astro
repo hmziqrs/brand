@@ -65,7 +65,6 @@ const shelf = blogTopics.map((topic) => {
 
   <Container>
     <PageIntro class="max-w-2xl">
-      <Fragment slot="kicker">The kit · content blocks</Fragment>
       <Fragment slot="title">Content-page blocks</Fragment>
       <Fragment slot="lede">The blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the interactive landing pieces. The whole pages are the example pages; this page shows each block on its own.</Fragment>
     </PageIntro>
@@ -128,7 +127,10 @@ const shelf = blogTopics.map((topic) => {
     <section id="piece-pull-quote" class="flex flex-col gap-8 border-t pt-8">
       <h2 class="text-lg font-medium">PullQuote</h2>
       <div class="flex flex-col gap-6">
-        <PullQuote>Margin note, the default: above the paragraph on phones, out in the right margin on very wide screens.</PullQuote>
+        <p class="relative max-w-[46rem] leading-[1.8]">
+          <PullQuote>Margin note, the default: above the paragraph on phones, out in the right margin on very wide screens.</PullQuote>
+          AI is fast at prototyping and testing, but it gets some obvious things very wrong. I work through the core decisions myself and use AI to implement them.
+        </p>
         <PullQuote variant="ring">Hanging ring: a line pulled out of the text, on an orange ring.</PullQuote>
         <PullQuote variant="signed" sign="the lab's README">Signed, for quoting someone else, with their name under it.</PullQuote>
         <PullQuote variant="tldr" sign="the plan">The TL;DR-style box, when the line is the whole point of the section.</PullQuote>

@@ -32,8 +32,7 @@
 	<section data-pointer-host class="relative isolate overflow-hidden border-b border-border">
 		<MaterialGrid />
 		<Container size="wide" class="relative py-24 md:py-32 lg:py-40">
-			<Glass variant="clear" as="p" class="inline-flex rounded-full px-3 py-1.5 font-mono text-xs tracking-[0.14em] text-primary uppercase">{data.kicker}</Glass>
-			<h1 class="mt-6 max-w-[11ch] text-[clamp(3.25rem,8.4vw,8.25rem)] leading-[0.9] font-semibold tracking-[-0.05em] text-foreground [text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]">{lead}<span class="text-primary">{data.accent}</span></h1>
+			<h1 class="max-w-[11ch] text-title font-semibold text-foreground [text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]">{lead}<span class="text-primary">{data.accent}</span></h1>
 			<Glass class="mt-12 max-w-[40rem] rounded-2xl p-6 sm:p-7">
 				<p class="text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{data.lede}</p>
 			</Glass>
@@ -71,8 +70,8 @@
 				<div class="flex min-w-0 flex-col gap-6">
 					<p class="text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-foreground">{w.body}</p>
 					<div class="flex flex-wrap gap-3">
-						<ButtonLink {href} variant="outline">{w.links.work}</ButtonLink>
-						<ButtonLink href={data.person.cv} variant="outline" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
+						<ButtonLink {href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-1.5 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
+						<ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-1.5 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
 					</div>
 				</div>
 			</div>

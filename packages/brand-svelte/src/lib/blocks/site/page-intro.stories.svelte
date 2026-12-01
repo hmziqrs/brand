@@ -7,7 +7,6 @@
 
 <Story name="Default" asChild>
 	<PageIntro>
-		{#snippet kicker()}FAQ{/snippet}
 		{#snippet title()}Questions people actually ask{/snippet}
 		{#snippet lede()}Everything that came up more than twice while building it.{/snippet}
 	</PageIntro>

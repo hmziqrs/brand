@@ -195,7 +195,7 @@ mode, never hover: `RollingNumber`, `ThemeToggle` (view-transition reveal).
 
 Pages and navigation: `NavBar` (the default header: bar, floating,
 centered; hover menus with a line per page; a closable shader-poster
-announcement; a phone sheet; also in the Astro kit), `SiteFooter` (columns, simple, minimal, over an optional `stage`),
+announcement; a full-width phone menu panel under the header; also in the Astro kit), `SiteFooter` (columns, simple, minimal, over an optional `stage`),
 `LineTabs`, `PersonCard`, `CommentThread`, `NotificationList`, `FileDrop`, `ConsentBanner`.
 `System/Overview` in Storybook lists every piece by what it's for.
 
@@ -252,7 +252,7 @@ the cards change color, while drawings, tilts and materials follow the
 cursor's position, and all of it holds still for reduced motion.
 
 Blog pages (also in the Astro kit), three blocks in `blocks/content/` on the
-wide Container: `MagazineIndex` (a blog's front page: a facts line, a display
+wide Container: `MagazineIndex` (a blog's front page: a display
 title, the post to start with beside its drawing, the latest as picture cards
 at two sizes with topic chips that filter them, the ones further back as
 numbered `PostList` rows that float a post's drawing, and `TopicCards` that

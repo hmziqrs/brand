@@ -69,8 +69,8 @@
 			<div class="lg:col-start-2">
 				{#if back}<a href={back.href} class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"><ArrowLeft class="lucide size-4" />{back.label}</a>{/if}
 				<PostMeta post={meta} {tone} class="mt-8" />
-				<h1 class="mt-5 max-w-[17ch] text-[clamp(2.6rem,5.8vw,5rem)] leading-[1] font-medium tracking-[-0.045em] text-balance text-foreground">{title}</h1>
-				{#if summary}<p class="mt-6 max-w-[40ch] text-xl leading-snug text-foreground md:text-2xl">{summary}</p>{/if}
+				<h1 class="mt-5 max-w-[22ch] text-headline font-medium text-balance text-foreground">{title}</h1>
+				{#if summary}<p class="mt-5 max-w-[44ch] text-lg leading-snug text-foreground md:text-xl">{summary}</p>{/if}
 				{#if author || tags?.length}
 					<div class="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
 						{#if author}<Byline name={author.name} symbol={author.symbol} />{/if}
@@ -93,7 +93,7 @@
 	<Container size="narrow" class={className}>
 		<div class="flex flex-col gap-4">
 			<PostMeta post={meta} {tone} />
-			<h1 class={cn("text-balance font-medium tracking-[-0.035em]", cover ? "text-[2.2rem] leading-[1.05] sm:text-5xl lg:text-[3.4rem]" : "text-[2.4rem] leading-[1.02] sm:text-5xl lg:text-[3.6rem]")}>{title}</h1>
+			<h1 class="text-headline font-medium text-balance">{title}</h1>
 			{#if summary}<p class="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{summary}</p>{/if}
 			{#if author}
 				<p class="mt-1 flex items-center gap-2.5 text-sm text-muted-foreground">

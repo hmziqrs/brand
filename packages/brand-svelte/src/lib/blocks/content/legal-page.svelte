@@ -42,7 +42,7 @@
 {#snippet doc(p: LegalDoc)}
 	<div class="pt-8 md:pt-12">
 		<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">Legal · Last updated <time datetime={p.updated}>{p.updated}</time></p>
-		<h1 class="mt-6 text-[clamp(3rem,7.4vw,6.75rem)] leading-[0.94] font-semibold tracking-[-0.05em] text-foreground">{p.title[0]}<span class="text-primary">{p.title[1]}</span></h1>
+		<h1 class="mt-6 text-title font-semibold text-foreground">{p.title[0]}<span class="text-primary">{p.title[1]}</span></h1>
 		<p class="mt-8 max-w-[40rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{p.short}</p>
 	</div>
 

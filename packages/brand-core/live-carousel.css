@@ -87,7 +87,7 @@
 .live-carousel-scene[data-type="text"] h3 { font-size: clamp(2rem,9.5cqw,4rem); line-height: 1.04; }
 .live-carousel-scene[data-type="text"] .live-carousel-lettering {
   display: grid;
-  font-size: clamp(2.75rem, 15cqw, 5.25rem);
+  font-size: clamp(2.75rem, 15cqw, 4.25rem);
   font-weight: 700;
   letter-spacing: -.055em;
   line-height: 1;

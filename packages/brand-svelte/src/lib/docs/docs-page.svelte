@@ -66,12 +66,12 @@
 	<article
 		bind:this={article}
 		class={cn(
-			"docs-page mx-auto flex w-full max-w-[1080px] flex-col gap-4 px-10 py-16 font-sans text-sm antialiased min-[1400px]:mx-0",
+			"docs-page mx-auto flex w-full min-w-0 max-w-[1080px] flex-col gap-4 px-5 py-10 sm:px-10 sm:py-16 font-sans text-sm antialiased min-[1400px]:mx-0",
 			"[&_h2]:mt-12 [&_h2]:mb-0 [&_h2]:scroll-mt-6 [&_h2]:border-b [&_h2]:pb-1 [&_h2]:text-2xl [&_h2]:font-normal [&_h2]:leading-9 [&_h3]:mt-8 [&_h3]:scroll-mt-6 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-[30px]",
 			"[&_p]:leading-6 [&_strong]:font-bold [&_code:not(pre_code)]:font-mono",
 			"[&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-[0.25em] [&_ul]:pl-[30px] [&_ol]:flex [&_ol]:list-decimal [&_ol]:flex-col [&_ol]:gap-[0.25em] [&_ol]:pl-[30px] [&_li]:leading-6 [&_li::marker]:text-muted-foreground",
 			"[&_[data-bare]]:list-none [&_[data-bare]]:flex-row [&_[data-bare]]:pl-0",
-			"[&_table]:border-collapse [&_table]:text-sm [&_th]:border-b [&_th]:pr-6 [&_th]:pb-2 [&_th]:text-left [&_th]:font-medium [&_td]:border-b [&_td]:py-2.5 [&_td]:pr-6 [&_td]:align-top",
+			"[&_table]:border-collapse max-md:[&_table]:block max-md:[&_table]:max-w-full max-md:[&_table]:overflow-x-auto [&_table]:text-sm [&_th]:border-b [&_th]:pr-6 [&_th]:pb-2 [&_th]:text-left [&_th]:font-medium [&_td]:border-b [&_td]:py-2.5 [&_td]:pr-6 [&_td]:align-top",
 			"[&_[data-panel]]:overflow-hidden [&_[data-panel]]:rounded-xl [&_[data-panel]]:border [&_[data-panel]]:bg-background [&_[data-panel]]:p-5",
 			className,
 		)}
@@ -131,6 +131,12 @@
 		font-size: 13px;
 		line-height: 1;
 		white-space: nowrap;
+	}
+	@media (width < 40rem) {
+		:global(:where(article.docs-page) code:not(:where(pre, [data-panel], [data-preview]) code)) {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
 	}
 	:global(:where(article.docs-page) table code:not(:where([data-panel], [data-preview]) code)) {
 		border-color: color-mix(in srgb, var(--foreground) 5%, transparent);

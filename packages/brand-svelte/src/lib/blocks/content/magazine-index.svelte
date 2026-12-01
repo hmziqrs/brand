@@ -1,4 +1,4 @@
-<!-- A blog's front page, magazine style, on the wide Container: a line of facts, a display title and
+<!-- A blog's front page, magazine style, on the wide Container: a display title and
      why the blog exists, the post to start with beside its drawing, then the latest posts as picture
      cards at two sizes with topic chips that filter them, the ones further back as numbered rows that
      float their drawings, and the topics as cards that filter too. -->
@@ -51,7 +51,7 @@
 		return { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
 	});
 
-	const sectionTitle = "text-[clamp(2rem,4vw,3.25rem)] leading-[1] font-medium tracking-[-0.04em] text-foreground";
+	const sectionTitle = "text-section font-medium text-foreground";
 
 	function pick(t: string) {
 		topic = topic === t ? "All" : t;
@@ -67,12 +67,8 @@
 
 <div data-slot="magazine-index" class={cn("pb-28 md:pb-36", className)}>
 	<Container size="wide" class="pt-12 md:pt-16">
-		<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4 text-sm">
-			<span class="font-medium text-foreground">The blog</span>
-			<span class="text-foreground/75">{posts.length} posts · {topics.length} categories · updated {posts[0]?.date}</span>
-		</div>
-		<h1 class="mt-10 text-[clamp(3.25rem,8.6vw,8rem)] leading-[0.94] font-medium tracking-[-0.045em] text-balance text-foreground md:mt-14">{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}</h1>
-		{#if lede}<p class="mt-8 max-w-[40ch] text-[1.3125rem] leading-[1.45] text-foreground md:mt-12 md:text-[1.625rem]">{lede}</p>{/if}
+		<h1 class="text-display font-medium text-balance text-foreground">{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}</h1>
+		{#if lede}<p class="mt-6 max-w-[44ch] text-lg leading-[1.5] text-foreground md:mt-8 md:text-xl">{lede}</p>{/if}
 	</Container>
 
 	{#if start}

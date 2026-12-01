@@ -49,7 +49,7 @@
 
 <section data-slot="catalog-section" class={cn("overflow-x-clip py-24 sm:py-32", className)}>
 	<Container size="wide">
-		<h2 class="font-sans text-[clamp(2.7rem,8.4vw,7.5rem)] leading-[0.92] font-[500] tracking-[-0.05em] text-balance text-foreground">
+		<h2 class="font-sans text-display font-[500] text-balance text-foreground">
 			{parts.lead}{#if parts.hit}<em class="[font-family:Doto,ui-monospace,monospace] text-[1.02em] font-bold tracking-[-0.04em] text-(--primary) not-italic">{parts.hit}</em>{/if}{parts.tail}
 		</h2>
 		{#if tags.length || lede}

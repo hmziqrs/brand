@@ -55,7 +55,7 @@
 		<svelte:element
 			this={as ?? (size === "lg" ? "h2" : "h3")}
 			class={cn(
-				size === "lg" ? "text-[clamp(2.25rem,5vw,4.25rem)] leading-[0.98] tracking-[-0.04em]" : "text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.02] tracking-[-0.035em]",
+				size === "lg" ? "text-title" : "text-section",
 				"font-medium text-balance",
 				kicker && "mt-4",
 				layout === "center" && "max-w-[18ch]",

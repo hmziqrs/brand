@@ -43,7 +43,7 @@
 		{#if treatment === "dot"}
 			<DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" />
 		{:else}
-			<span class="text-[clamp(56px,10vw,128px)] font-semibold [line-height:1] tracking-[-0.05em]">{name}</span>
+			<span class="text-display font-semibold [line-height:1]">{name}</span>
 		{/if}
 	</h1>
 	<p class="mt-8 font-mono text-sm tracking-[0.32em] text-primary uppercase">{role}</p>

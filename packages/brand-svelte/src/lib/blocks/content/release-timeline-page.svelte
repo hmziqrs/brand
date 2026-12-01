@@ -90,9 +90,9 @@
 <div data-slot="release-timeline-page" class={cn("pt-14 pb-24 md:pt-20 md:pb-32", className)}>
 	<Container size="wide">
 		<PageIntro class="max-w-3xl">
-			{#snippet kicker()}{#if latest}Latest <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time>{/if}{/snippet}
 			{#snippet title()}{parts[0]}{#if parts[1]}<span class="text-primary">{parts[1]}</span>{/if}{parts[2]}{/snippet}
 			{#snippet lede()}<span class="text-foreground/90">{intro}</span>{/snippet}
+			{#if latest}<p class="text-sm text-muted-foreground">Latest <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}
 		</PageIntro>
 		{#if numbers}<BigNumbers items={numbers} class="mt-14 md:mt-20" />{/if}
 		{#if filters}

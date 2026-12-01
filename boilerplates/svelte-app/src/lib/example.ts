@@ -212,7 +212,6 @@ export const changelog = {
 
 /** The pricing page. Every number is an example. */
 const hero: PricingHeroData = {
-	kicker: '› Pricing',
 	title: 'Example pricing, written down before it ships.',
 	accent: 'written down before it ships.',
 	lede: 'Example copy: one sentence on how the product is priced and who pays what. Replace every number with the real ones.'
@@ -314,7 +313,6 @@ export const pricing = {
 /** The FAQ: a few questions under four topics. */
 export const faqData: FaqPageData = {
 	intro: {
-		kicker: 'FAQ',
 		reviewed: '2026-10-31',
 		title: ['Frequently asked ', 'questions.'],
 		lede: 'Example copy: straight answers with links to the [docs](/docs), the [changelog](/changelog) and the [blog](/blog).',
@@ -432,7 +430,6 @@ const how: ContactDirectData['how'] = {
 };
 
 export const contactData: ContactDirectData = {
-	kicker: '› Contact',
 	title: 'Get in touch.',
 	lede: 'No form to fill out. Pick a channel below. Example copy: email is the most direct line, and GitHub and the socials work too.',
 	pick: 'Click a channel to open it. Example copy.',
@@ -466,7 +463,6 @@ export const contactData: ContactDirectData = {
 };
 
 export const aboutData: AboutEssayData = {
-	kicker: '› About',
 	title: 'An example, deliberately small.',
 	accent: 'deliberately small.',
 	lede: 'Example copy: one honest paragraph on what this is, who it is for, and what it is not. Replace every word on this page.',

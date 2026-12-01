@@ -59,8 +59,8 @@
 
 	const titles = {
 		md: "text-xl leading-snug tracking-[-0.015em]",
-		lg: "text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.08] tracking-[-0.03em]",
-		xl: "text-[clamp(2.1rem,3.8vw,3.4rem)] leading-[1.02] tracking-[-0.04em]",
+		lg: "text-[clamp(1.375rem,1.8vw,1.625rem)] leading-[1.15] tracking-[-0.02em]",
+		xl: "text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] tracking-[-0.03em]",
 	};
 	const deks = {
 		md: "line-clamp-3 text-base leading-snug text-foreground/85",

@@ -4,7 +4,7 @@
 	const onestMedium = {
 		font: '"Onest Variable", ui-sans-serif, system-ui, sans-serif',
 		weight: 500,
-		sizes: [60, 48, 36, 30, 24, 20],
+		sizes: [68, 52, 48, 36, 24, 20],
 		sample: "Software, made to last.",
 	};
 	const onestRegular = {
@@ -23,8 +23,11 @@
 	const sets = [onestMedium, onestRegular, mono];
 
 	const rules: [string, string, string][] = [
-		["Page headline", "500", "text-5xl md:text-6xl font-medium tracking-tight"],
-		["Section heading", "500", "text-2xl font-medium tracking-tight"],
+		["Hero headline (home only)", "500", "text-display font-medium"],
+		["Page headline", "500", "text-title font-medium"],
+		["Post or doc title", "500", "text-headline font-medium"],
+		["Section heading", "500", "text-section font-medium"],
+		["Big number", "500", "text-figure font-medium tabular-nums"],
 		["Body text", "400", "text-base or text-lg, leading-relaxed"],
 		["Secondary text", "400", "text-sm text-muted-foreground"],
 		["Wordmark", "600", "text-lg font-semibold tracking-tight"],
@@ -37,7 +40,7 @@
 		{#each set.sizes as size (size)}
 			<div class="flex items-baseline gap-5 border-b py-2.5 last:border-b-0">
 				<span class="w-8 shrink-0 font-mono text-xs text-muted-foreground">{size}</span>
-				<p style="font-family: {set.font}; font-size: {size}px; font-weight: {set.weight}; line-height: 1.2;">
+				<p style="font-family: {set.font}; font-size: min({size}px, {((size / 68) * 13).toFixed(2)}vw); font-weight: {set.weight}; line-height: 1.2;">
 					{set.sample}
 				</p>
 			</div>

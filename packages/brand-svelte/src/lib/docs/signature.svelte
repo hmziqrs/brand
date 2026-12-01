@@ -32,7 +32,7 @@
 	<span class="text-[0.78em] text-muted-foreground">by hmziq</span>
 </a>`,
 		marks: `<div class="flex flex-col gap-8">
-	<div class="flex items-end gap-4">
+	<div class="flex flex-wrap items-end gap-4">
 		{#each [16, 20, 32, 48, 96] as size (size)}
 			<Mark symbol="Fx" {size} />
 		{/each}
@@ -139,7 +139,7 @@
 	</p>
 	<DocsPreview story="Sizes" code={code.marks}>
 		<div class="flex flex-col gap-8">
-			<div class="flex items-end gap-4">
+			<div class="flex flex-wrap items-end gap-4">
 				{#each [16, 20, 32, 48, 96] as size (size)}
 					<Mark symbol="Fx" {size} />
 				{/each}

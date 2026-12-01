@@ -92,10 +92,10 @@ const strokeDemo = `{#each [1.5, 1.75, 2] as stroke (stroke)}
 
 const sizesDemo = `<div class="flex flex-col divide-y">
 	{#each sizes as [cls, px, use] (cls)}
-		<div class="grid grid-cols-[3rem_8rem_1fr] items-center gap-4 px-5 py-3">
+		<div class="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 sm:grid-cols-[3rem_8rem_1fr] sm:gap-y-4 px-5 py-3">
 			<span class="flex justify-center"><Star class={cn("lucide", cls)} /></span>
 			<span class="font-mono text-xs text-muted-foreground">{cls} · {px}</span>
-			<span class="text-sm">{use}</span>
+			<span class="col-start-2 text-sm sm:col-start-auto">{use}</span>
 		</div>
 	{/each}
 </div>`;
@@ -187,10 +187,10 @@ const inUse = `<TooltipProvider>
 	<DocsPreview story="Sizes" code={sizesDemo}>
 		<div class="flex flex-col divide-y">
 			{#each sizes as [cls, px, use] (cls)}
-				<div class="grid grid-cols-[3rem_8rem_1fr] items-center gap-4 px-5 py-3">
+				<div class="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 sm:grid-cols-[3rem_8rem_1fr] sm:gap-y-4 px-5 py-3">
 					<span class="flex justify-center"><Star class={cn("lucide", cls)} /></span>
 					<span class="font-mono text-xs text-muted-foreground">{cls} · {px}</span>
-					<span class="text-sm">{use}</span>
+					<span class="col-start-2 text-sm sm:col-start-auto">{use}</span>
 				</div>
 			{/each}
 		</div>

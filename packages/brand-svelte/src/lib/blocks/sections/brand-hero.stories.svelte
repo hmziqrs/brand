@@ -54,7 +54,7 @@
 		title="Open-source tools, built to a standard."
 		lede="Every project gets real tests and real audits before it ships. What ships is finished."
 		scrim
-		titleClass="max-w-[17ch] text-[clamp(34px,4.4vw,60px)] leading-[1.02] tracking-[-0.035em]"
+		titleClass="max-w-[17ch] text-display"
 		actions={buttons}
 	>
 		{#snippet stage()}<SceneStage seed="example" />{/snippet}
@@ -72,7 +72,7 @@
 <Story name="Centered over the rings" asChild>
 	<BrandHero align="center" title="EXAMPLE LABS" lede="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them.">
 		{#snippet stage()}<RingField />{/snippet}
-		{#snippet heading()}<ResolveTitle text="EXAMPLE LABS" class="text-[clamp(34px,8.6vw,128px)] leading-[1] font-light tracking-[0.16em] text-foreground uppercase [text-indent:0.16em]" />{/snippet}
+		{#snippet heading()}<ResolveTitle text="EXAMPLE LABS" class="text-display font-light tracking-[0.16em] text-foreground uppercase [text-indent:0.16em]" />{/snippet}
 		{#snippet eyebrow()}<span class="font-mono text-xs tracking-[0.4em] text-muted-foreground uppercase">Experiments</span>{/snippet}
 		{#snippet actions()}
 			<Button href="#" size="lg">Explore<ArrowDown class="lucide" data-icon="inline-end" /></Button>

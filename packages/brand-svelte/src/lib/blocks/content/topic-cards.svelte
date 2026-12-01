@@ -30,7 +30,7 @@
 				{#if value === s.topic}<span class="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">Showing</span>{/if}
 			</span>
 			<span class="mt-auto flex items-baseline gap-2.5">
-				<span class="text-6xl leading-none font-medium tracking-[-0.05em] text-foreground tabular-nums">{s.count}</span>
+				<span class="text-figure font-medium text-foreground tabular-nums">{s.count}</span>
 				<span class="text-sm text-foreground/75">{s.count === 1 ? "post" : "posts"}{s.minutes === undefined ? "" : ` · ${s.minutes} min of reading`}</span>
 			</span>
 			{#if s.latest}<span class="line-clamp-2 min-h-[2.6em] text-[0.9375rem] leading-[1.3] text-foreground/85">Latest: {s.latest}</span>{/if}

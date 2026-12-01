@@ -69,7 +69,6 @@ const contactWords = {
 };
 
 export const contactData: ContactDirectData = {
-	kicker: contactWords.kicker,
 	title: contactWords.title,
 	lede: contactWords.lede,
 	pick: contactWords.pick,
@@ -137,7 +136,6 @@ const aboutWords = {
 };
 
 export const aboutData: AboutEssayData = {
-	kicker: aboutWords.kicker,
 	title: aboutWords.title,
 	accent: aboutWords.accent,
 	lede: aboutWords.lede,

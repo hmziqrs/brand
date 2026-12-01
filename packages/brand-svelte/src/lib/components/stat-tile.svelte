@@ -48,7 +48,7 @@
 	<p
 		data-display={accent || undefined}
 		class={cn(
-			dot ? "[font-family:Doto,ui-monospace,monospace] text-[clamp(3.5rem,6.5vw,5.75rem)] leading-[0.85] font-bold tracking-[-0.04em]" : "text-[clamp(2.5rem,9vw,4.5rem)] leading-none font-medium tracking-[-0.045em]",
+			dot ? "[font-family:Doto,ui-monospace,monospace] text-figure font-bold" : "text-figure font-medium",
 			!oxide && (accent ? "text-primary" : dot && "text-foreground"),
 		)}
 	>{value}</p>

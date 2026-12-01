@@ -41,8 +41,7 @@
 		<DotField />
 		<Container size="wide" class="pt-16 md:pt-24">
 			<div class="mx-auto flex max-w-[64rem] flex-col items-center text-center">
-				<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">{hero.kicker}</p>
-				<h1 class="mt-6 text-[clamp(2.9rem,7.2vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-balance text-foreground">{lead}<span class="text-primary">{hero.accent}</span></h1>
+				<h1 class="text-title font-semibold text-balance text-foreground">{lead}<span class="text-primary">{hero.accent}</span></h1>
 				<p class="mt-7 max-w-[42rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{hero.lede}</p>
 				<Segmented
 					label={billing.label}

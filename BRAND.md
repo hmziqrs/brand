@@ -411,6 +411,23 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --font-heading: var(--font-sans);
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  /* The display scale. Headings use these, never their own clamp; nothing reads bigger than text-display. */
+  --text-display: clamp(2.5rem, 4.6vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(2.25rem, 3.6vw, 3.25rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.03em;
+  --text-headline: clamp(2rem, 3.3vw, 3rem);
+  --text-headline--line-height: 1.08;
+  --text-headline--letter-spacing: -0.03em;
+  --text-section: clamp(1.75rem, 2.6vw, 2.25rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.03em;
+  --text-figure: clamp(2.25rem, 3.8vw, 3.5rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.04em;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -687,10 +704,22 @@ Do not add: background tints, gradients, glows, per-site color schemes, colored 
 
 ## 5. Typography
 
+Headings use the display scale in `theme.css`. Each token carries its own size, line height and letter spacing, so add no `leading-*` or `tracking-*` beside it, and never write your own `text-[clamp(…)]` or `text-5xl`+ for a heading. Nothing on any page is bigger than `text-display` (68px at most).
+
+| Token | Size | Use it for |
+| --- | --- | --- |
+| `text-display` | 40 → 68px | The landing-page hero headline. One per site, home page only. |
+| `text-title` | 36 → 52px | A page's h1: about, contact, pricing, FAQ, legal, 404, lists. |
+| `text-headline` | 32 → 48px | Long titles people read: a post, a doc, a newsletter issue. |
+| `text-section` | 28 → 36px | Section h2s and the big titles on lead cards. |
+| `text-figure` | 36 → 56px | Big numbers: stats, prices, counters. |
+
 | Element | Classes |
 | --- | --- |
-| Page headline (h1) | `text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-balance` |
-| Section heading (h2) | `text-3xl font-medium tracking-tight text-balance` |
+| Hero headline (h1, home only) | `text-display font-medium text-balance` |
+| Page headline (h1) | `text-title font-medium text-balance` |
+| Post or doc title (h1) | `text-headline font-medium text-balance` |
+| Section heading (h2) | `text-section font-medium text-balance` |
 | Card / item title | `text-lg font-medium` |
 | Lede under h1 | `text-lg leading-relaxed text-muted-foreground max-w-prose` |
 | Body | `text-base leading-relaxed` (secondary: `text-muted-foreground`) |
@@ -703,6 +732,7 @@ Rules:
 - Nothing above weight 600. Headings are 500. Light mode maps each weight a step heavier (`--font-weight-normal` 450, `-medium` 600, `-semibold` 680); write the same classes, the theme does the rest.
 - Normal-width type only. No wide, condensed, stencil, display or handwriting fonts.
 - **No spaced-out uppercase labels** (`uppercase tracking-widest` eyebrows). Small labels are sentence case in `text-muted-foreground`.
+- **Nothing above a page's title.** A page opens with its `h1`. No small label, kicker, facts line or repeat of the page's name sits above it. Counts, dates and versions go in the lede or the body under it. No page block has a slot for one (`PageIntro`, `Hero`, `MagazineIndex`, the pricing, contact, about and FAQ pages); don't add one by hand. A section inside a page may still have a kicker over its `h2` (`SectionHead`).
 - Body text lines stay around 60–75 characters (`max-w-prose` or `max-w-2xl`).
 - Mono is for code and commands only, never headings, labels or numbers.
 - Big numbers use normal (proportional) digits. `tabular-nums` only where digits line up in columns.

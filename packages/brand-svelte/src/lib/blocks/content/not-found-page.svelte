@@ -19,7 +19,7 @@
 		<Container size="wide" class="grid min-h-[min(74svh,720px)] items-center gap-x-16 gap-y-12 pt-16 pb-12 md:pt-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
 			<div class="min-w-0">
 				<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">{data.status} · {data.host}</p>
-				<h1 id="nf-title" class="mt-6 text-[clamp(3rem,7.4vw,6.75rem)] leading-[0.94] font-semibold tracking-[-0.05em] text-balance text-foreground">{data.title}</h1>
+				<h1 id="nf-title" class="mt-6 text-title font-semibold text-balance text-foreground">{data.title}</h1>
 				<p class="mt-8 max-w-[32rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{data.lede}</p>
 				<div class="mt-10 flex flex-wrap gap-3">
 					<ButtonLink href={data.home.href} size="lg" class="px-5"><ArrowLeft class="lucide" data-icon="inline-start" />{data.home.label}</ButtonLink>

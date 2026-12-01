@@ -126,7 +126,7 @@
 
 	{#if related.length}
 		<Container size="wide" class="mt-24 md:mt-32">
-			<h2 class="text-[clamp(2rem,4vw,3.25rem)] leading-[1] font-medium tracking-[-0.04em] text-foreground">{relatedTitle}</h2>
+			<h2 class="text-section font-medium text-foreground">{relatedTitle}</h2>
 			<div class={cn("mt-10 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3", related.some((p) => p.art) ? "gap-y-14" : "gap-y-6")}>
 				{#each related as p (p.title)}
 					<PictureCard title={p.title} dek={p.summary} art={p.art} href={p.href} as="h3">

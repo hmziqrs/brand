@@ -6,7 +6,6 @@ export type FaqEntry = { id: string; topic: string; q: string; blocks: RichBlock
 
 /** The words around a FAQ page's questions. */
 export type FaqPageIntro = {
-  kicker: string
   /** "2026-10-31". */
   reviewed: string
   title: [string, string]

@@ -56,7 +56,7 @@
 	<Container size="wide" class="pt-16 sm:pt-20">
 		{#if cta}
 			<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-b border-border pb-12">
-				<h2 class="max-w-[16ch] text-[clamp(2.25rem,5vw,4rem)] leading-[1] font-medium tracking-[-0.035em] text-balance">{cta.title}</h2>
+				<h2 class="max-w-[16ch] text-title font-medium text-balance">{cta.title}</h2>
 				<div class="flex flex-wrap gap-3">
 					<Button href={cta.primary.href} size="lg">{cta.primary.label}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
 					{#if cta.secondary}<Button href={cta.secondary.href} size="lg" variant="outline">{cta.secondary.label}</Button>{/if}
