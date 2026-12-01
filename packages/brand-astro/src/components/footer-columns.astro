@@ -1,6 +1,6 @@
 ---
 import { cn } from "$brand/utils";
-import { footerLabel, footerLink, footerTag } from "./footer-ui";
+import { footerLabel, footerLinkBox, footerLinkText, footerTag } from "./footer-ui";
 
 /*
  * A footer's link columns: a mono oxide label over each column, links with
@@ -29,7 +29,7 @@ const { columns, linkClass, class: className } = Astro.props;
         <ul class="mt-4 flex flex-col gap-2.5">
           {col.links.map((l) => (
             <li>
-              <a href={l.href} class={cn(footerLink, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}><span class="min-w-0">{l.label}</span>{l.tag && <span class={footerTag}>{l.tag}</span>}</a>
+              <a href={l.href} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}><span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>{l.tag && <span class={footerTag}>{l.tag}</span>}</a>
             </li>
           ))}
         </ul>

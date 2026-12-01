@@ -4,7 +4,7 @@
 	import { family } from "@hmziq/brand-core/family";
 	import { cn } from "$brand/utils.js";
 	import Mark from "./mark.svelte";
-	import { footerLabel, footerLink } from "./footer-ui.js";
+	import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui.js";
 
 	let {
 		/** This site's family id or name, left out of the row. */
@@ -19,7 +19,7 @@
 	<h2 class={cn(footerLabel, "shrink-0")}>More from hmziq</h2>
 	<ul class="flex flex-wrap gap-x-6 gap-y-3">
 		{#each others as f (f.id)}
-			<li><a href={f.href} class={cn(footerLink, "inline-flex items-center gap-2 text-[15px]")}><Mark symbol={f.symbol} size={20} />{f.name}</a></li>
+			<li><a href={f.href} class={cn(footerLinkBox, "inline-flex items-center gap-2 text-[15px]")}><Mark symbol={f.symbol} size={20} /><span class={footerLinkText}>{f.name}</span></a></li>
 		{/each}
 	</ul>
 </div>

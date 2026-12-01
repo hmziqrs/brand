@@ -7,7 +7,7 @@
 
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { footerLabel, footerLink, footerTag } from "./footer-ui.js";
+	import { footerLabel, footerLinkBox, footerLinkText, footerTag } from "./footer-ui.js";
 
 	let {
 		columns,
@@ -24,8 +24,8 @@
 			<ul class="mt-4 flex flex-col gap-2.5">
 				{#each col.links as l (l.label)}
 					<li>
-						<a href={l.href} class={cn(footerLink, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}>
-							<span class="min-w-0">{l.label}</span>
+						<a href={l.href} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}>
+							<span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>
 							{#if l.tag}<span class={footerTag}>{l.tag}</span>{/if}
 						</a>
 					</li>

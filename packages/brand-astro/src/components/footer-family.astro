@@ -2,7 +2,7 @@
 import { family } from "@hmziq/brand-core/family";
 import { cn } from "$brand/utils";
 import Mark from "./mark.astro";
-import { footerLabel, footerLink } from "./footer-ui";
+import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui";
 
 /*
  * The "More from hmziq" row every hmziq footer carries: each other site in
@@ -25,7 +25,7 @@ const others = family.filter((f) => f.id !== site && f.name !== site);
     {
       others.map((f) => (
         <li>
-          <a href={f.href} class={cn(footerLink, "inline-flex items-center gap-2 text-[15px]")}><Mark symbol={f.symbol} size={20} />{f.name}</a>
+          <a href={f.href} class={cn(footerLinkBox, "inline-flex items-center gap-2 text-[15px]")}><Mark symbol={f.symbol} size={20} /><span class={footerLinkText}>{f.name}</span></a>
         </li>
       ))
     }
