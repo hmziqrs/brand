@@ -7,7 +7,50 @@
 // font installed (assets.md, "Exported SVGs have resolved colors and
 // outlined text"), and the SVG and the PNG of the same logo come out of one
 // code path.
-import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
+import { fileURLToPath } from "node:url"
+import sharp from "sharp"
+import { ingotScrim, logoDefaults } from "../../../packages/brand-core/src/logo.ts"
+
+const texturesDir = fileURLToPath(new URL("../../../packages/brand-core/shader-textures/", import.meta.url))
+
+export type IngotTexture = {
+  id: string
+  dataUri: string
+  toneHex: string
+  scrim: { center: number; edge: number }
+}
+
+const textureCache = new Map<string, Promise<IngotTexture>>()
+
+export function loadIngotTexture(material: string): Promise<IngotTexture> {
+  const cached = textureCache.get(material)
+  if (cached) return cached
+  const pending = (async () => {
+    const file = `${texturesDir}${material}-480.webp`
+    const [jpeg, raw] = await Promise.all([
+      sharp(file).extract({ left: 0, top: 0, width: 264, height: 264 }).jpeg({ quality: 88 }).toBuffer(),
+      sharp(file).resize(48, 48).raw().toBuffer(),
+    ])
+    let r = 0
+    let g = 0
+    let b = 0
+    const n = raw.length / 3
+    for (let i = 0; i < raw.length; i += 3) {
+      r += raw[i]
+      g += raw[i + 1]
+      b += raw[i + 2]
+    }
+    const hex = (v: number) => Math.round(v / n).toString(16).padStart(2, "0")
+    return {
+      id: material,
+      dataUri: `data:image/jpeg;base64,${jpeg.toString("base64")}`,
+      toneHex: `#${hex(r)}${hex(g)}${hex(b)}`,
+      scrim: ingotScrim(material),
+    }
+  })()
+  textureCache.set(material, pending)
+  return pending
+}
 
 type Color = { rgb: [number, number, number]; alpha: number }
 
@@ -56,7 +99,13 @@ export function lookPaint(ctx: Ctx, page: Record<string, string>, name: string):
  * baseline after the last letter. Returns the SVG plus the ink box, so
  * callers center it by its ink.
  */
-export function symbolAndSquare(ctx: Ctx, page: Record<string, string>, symbol: string, fontSize: number): { svg: (x: number, y: number) => string; ink: { width: number; top: number; bottom: number } } {
+export function symbolAndSquare(
+  ctx: Ctx,
+  page: Record<string, string>,
+  symbol: string,
+  fontSize: number,
+  symbolFill?: string,
+): { svg: (x: number, y: number) => string; ink: { width: number; top: number; bottom: number } } {
   const look = logoDefaults
   const square = look.markSize * fontSize
   const gap = look.gap * fontSize
@@ -66,27 +115,62 @@ export function symbolAndSquare(ctx: Ctx, page: Record<string, string>, symbol: 
     top: Math.min(run.ink.top, -square),
     bottom: Math.max(run.ink.bottom, 0),
   }
+  const paint = symbolFill ? `fill="${symbolFill}"` : lookPaint(ctx, page, look.symbol)
   const svg = (x: number, y: number) =>
     [
-      `<path transform="translate(${round(x - run.ink.left)} ${round(y)})" d="${run.d}" ${lookPaint(ctx, page, look.symbol)}/>`,
+      `<path transform="translate(${round(x - run.ink.left)} ${round(y)})" d="${run.d}" ${paint}/>`,
       `<rect x="${round(x + run.ink.width + gap)}" y="${round(y - square)}" width="${round(square)}" height="${round(square)}" ${lookPaint(ctx, page, look.markSquare)}/>`,
     ].join("\n")
   return { svg, ink }
 }
 
-/** The tile: the mark on its rounded square in the page's text color, from
- *  the logo recipe, centered by its ink. Returns the drawing for a canvas of
- *  `size` × `size`, origin top left. */
-export function tile(ctx: Ctx, page: Record<string, string>, symbol: string, size: number): string {
+export function ingotBackdrop(size: number, rx: number, texture: IngotTexture, fullBleed = false): string {
+  const uid = `ingot-${texture.id}-${Math.round(size)}${fullBleed ? "-fb" : ""}`
+  const lw = Math.max(1, size * 0.018)
+  const clipRect = fullBleed
+    ? `<rect x="0" y="0" width="${round(size)}" height="${round(size)}"/>`
+    : `<rect x="0" y="0" width="${round(size)}" height="${round(size)}" rx="${round(rx)}"/>`
+  const base =
+    size <= 24
+      ? `<rect x="0" y="0" width="${round(size)}" height="${round(size)}" fill="${texture.toneHex}"/>`
+      : `<image href="${texture.dataUri}" x="0" y="0" width="${round(size)}" height="${round(size)}" preserveAspectRatio="xMidYMid slice"/>`
+  const defs = [
+    `<clipPath id="${uid}-clip">${clipRect}</clipPath>`,
+    `<radialGradient id="${uid}-scrim" cx="50%" cy="50%" r="72%">`,
+    `<stop offset="8%" stop-color="#000000" stop-opacity="${texture.scrim.center}"/>`,
+    `<stop offset="100%" stop-color="#000000" stop-opacity="${texture.scrim.edge}"/>`,
+    `</radialGradient>`,
+    ...(!fullBleed
+      ? [
+          `<linearGradient id="${uid}-rim" x1="0%" y1="0%" x2="100%" y2="100%">`,
+          `<stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>`,
+          `<stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>`,
+          `<stop offset="100%" stop-color="#000000" stop-opacity="0.42"/>`,
+          `</linearGradient>`,
+        ]
+      : []),
+  ].join("\n")
+  const rim = fullBleed
+    ? ""
+    : `\n<rect x="${round(lw / 2)}" y="${round(lw / 2)}" width="${round(size - lw)}" height="${round(size - lw)}" rx="${round(Math.max(1, rx - lw / 2))}" fill="none" stroke="url(#${uid}-rim)" stroke-width="${round(lw)}"/>`
+  return [
+    `<defs>\n${defs}\n</defs>`,
+    `<g clip-path="url(#${uid}-clip)">`,
+    base,
+    `<rect x="0" y="0" width="${round(size)}" height="${round(size)}" fill="url(#${uid}-scrim)"/>`,
+    `</g>${rim}`,
+  ].join("\n")
+}
+
+export function tile(ctx: Ctx, page: Record<string, string>, symbol: string, size: number, texture?: IngotTexture | null): string {
   const look = logoDefaults
   const fontSize = look.symbolSize * size
-  const { svg, ink } = symbolAndSquare(ctx, page, symbol, fontSize)
+  const { svg, ink } = symbolAndSquare(ctx, page, symbol, fontSize, texture ? "#fafafa" : undefined)
   const x = (size - ink.width) / 2
   const y = size / 2 - (ink.top + ink.bottom) / 2
-  return [
-    `<rect x="0" y="0" width="${round(size)}" height="${round(size)}" rx="${round((look.corner / 100) * size)}" ${lookPaint(ctx, page, look.tile)}/>`,
-    svg(x, y),
-  ].join("\n")
+  const rx = (look.corner / 100) * size
+  const bg = texture ? ingotBackdrop(size, rx, texture, false) : `<rect x="0" y="0" width="${round(size)}" height="${round(size)}" rx="${round(rx)}" ${lookPaint(ctx, page, look.tile)}/>`
+  return [bg, svg(x, y)].join("\n")
 }
 
 /**

@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "f0f256ea309710e5699e0feaa0586632c9eed2cc702d97ba258a580f45ff5a31",
+  "digest": "e9836e2dd42abee7f480cbde8270ea24ffaf75ef827c55ffedd0a83f9013b372",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -70,15 +70,15 @@
     },
     {
       "path": "assets/logos/source/logos.ts",
-      "sha256": "1fcf488aaf0199336f53fbb5abac180d7ba996963506c31cad74de13a9c7cd26"
+      "sha256": "9aee0043c200b8bcc089894b13ad0563c44d0eea1efbd2a5bd60a0cd3df7d57d"
     },
     {
       "path": "assets/logos/source/pack.ts",
-      "sha256": "24bea442a6a949131a64cfebe66e85aba0da3a0547d441161b1a54c548298d54"
+      "sha256": "88df2c6bedd8a73f014959e7cd23dcf7b86438199bbd6708d81dcad5194e4ab0"
     },
     {
       "path": "assets/logos/source/parts.ts",
-      "sha256": "0f2988e5e70ee95f268831c8af1089971abcf3a1d55d946cf3acf0e4aace249a"
+      "sha256": "9a15c1328f4dff3992f8fae79b4f04cad324cb5870a68b722843974cfc9f4d5b"
     },
     {
       "path": "assets/logos/source/settings.ts",
@@ -86,11 +86,27 @@
     },
     {
       "path": "bun.lock",
-      "sha256": "0337dff8108ae37e2a8bfb2eeb8206be51e0d4fb16939461c42416fc5c71c82e"
+      "sha256": "5ab7908b314070ae7708b661a9297f59085b93cb4a1d407303622dbcce614e87"
     },
     {
       "path": "packages/brand-core/rings.css",
       "sha256": "cf372353f94b0770ad94ea51a832d2743976773fd46aae6d16f3eb5109b4c6a0"
+    },
+    {
+      "path": "packages/brand-core/shader-textures/brushed-alloy-480.webp",
+      "sha256": "817eaeeeaa56c4a898d00aef96d4b1af3c5283d958d37a7cd4c0c3641e3b59d0"
+    },
+    {
+      "path": "packages/brand-core/shader-textures/carbon-twill-480.webp",
+      "sha256": "d7a80f0b5b7b29a492df926aeab0b4f45fca1160142fcce062bf0c09303053fb"
+    },
+    {
+      "path": "packages/brand-core/shader-textures/copper-sweep-480.webp",
+      "sha256": "001f1e2a9df4d7cdbc4ae86e4e238aa1e19df17defa1cb5a6e5fab5e97bc8ea5"
+    },
+    {
+      "path": "packages/brand-core/shader-textures/oxide-bloom-480.webp",
+      "sha256": "0ab6913a44c915df0beb32fd7ea96f5d6a8f73ee2fb8f7598df57cf545fee4d1"
     },
     {
       "path": "packages/brand-core/src/color.ts",
@@ -98,11 +114,11 @@
     },
     {
       "path": "packages/brand-core/src/family.ts",
-      "sha256": "c6f4cf1b6efaa1500ad70ed8d6e16eb329c3404be8d43c9addad6e7da84e5baf"
+      "sha256": "ed426bd85f608f4249fe39f53761eca90c0e0080b4afb95e6827e7a5399ace55"
     },
     {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "f955c3977a8a588a3f52400baea0fc2ed194b6b66478c65a25b6540eed8120df"
+      "sha256": "cbe8ed4f0ec8785b2787160a8e6a5bd6e2f6df6d4fd561f0aeb7b63c2059bb47"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
@@ -173,12 +189,16 @@
       "sha256": "a564cc52386ccf354c0f55741fbc4c99d8b7b81e6d17c7984a411a0f9928609c"
     },
     {
+      "path": "packages/brand-core/src/motion/scenes/coins.ts",
+      "sha256": "188712f2717b364c194668bd34d5d9e950c5ba13c0803d9114b24a8a36dd1e77"
+    },
+    {
       "path": "packages/brand-core/src/motion/scenes/helix.ts",
       "sha256": "05562400e1fd3301177fedf9854f8ef31008cd3f3b218c8082cfd2b9bc29ba7d"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "1685e416a4eb3ca5e9e298dda59c7793b5f232f03b6f2b05ff1383414eb335fb"
+      "sha256": "a7b4bfb4d9a54e1d2bd2e033e3c3f5b0154bd6fb412042832842ba4dc740cd8f"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/lattice.ts",
@@ -194,7 +214,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/stage.ts",
-      "sha256": "4dd6f484c6cf604f96039af7c604a1aa92de696a31f09003e3a612b9d095e9c6"
+      "sha256": "6559cdd25a4caf1b09bb4b8ee12140dd2ce7ce25ab2555fcf3fb902691599460"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/support.ts",
@@ -222,7 +242,7 @@
     },
     {
       "path": "scripts/assets-lib.ts",
-      "sha256": "03785e76db43ddcc11f260908cea14efa3a9d7f583994e6600f294f57c920728"
+      "sha256": "37be6830d71ceb5a8c979dfd51334ea2ee68a2975e2f534953072f655faf421a"
     },
     {
       "path": "scripts/render-assets.ts",
@@ -760,8 +780,8 @@
     },
     {
       "path": "freeoxide/tile.svg",
-      "sha256": "26eb55654caada50dd1147b88fc976157c13bda384d1dda709808264bbeabfce",
-      "bytes": 548,
+      "sha256": "8dac8bcdcfbf573314bb4bffe27b417588d7f0f2e7c286bf74dc53ccd04585cb",
+      "bytes": 36347,
       "width": 512,
       "height": 512
     },
@@ -774,64 +794,64 @@
     },
     {
       "path": "freeoxide/lockup.svg",
-      "sha256": "6d97b689af2392346c0a9b8d4604eb031e31680b4943ddee878f254b355f20ed",
-      "bytes": 5126,
+      "sha256": "4dbf749a1f39c112a0928902489097c40cba492b2747971c9b271ffd4c59612f",
+      "bytes": 40924,
       "width": 631,
       "height": 120
     },
     {
       "path": "freeoxide/mark-16.png",
-      "sha256": "bc2d5f8279eaf6beb543aac38b0632d6afdb4894c9c274811034cdcc97a72d2b",
-      "bytes": 359,
+      "sha256": "82da38d344709bef394ac4b6859c296bf1a675faaf5331e72cb94c5657d67dcb",
+      "bytes": 747,
       "width": 16,
       "height": 16
     },
     {
       "path": "freeoxide/mark-32.png",
-      "sha256": "cfdd3f03a47a14983adba4bfd938df68ec28dfd8fc4c64329b2b4a139e079b60",
-      "bytes": 553,
+      "sha256": "3a66314ed940bfb89805a087a7abd094fc47bbddaa478530f5d87a75b7b48da8",
+      "bytes": 3290,
       "width": 32,
       "height": 32
     },
     {
       "path": "freeoxide/mark-48.png",
-      "sha256": "54b4275b1e0b78de6a0d34001affbb6176bd6081f34402eeee0ac106fbea947b",
-      "bytes": 802,
+      "sha256": "0fff9c7eb9d5e22039edb4d589f3256cf8634138ba35a1b988f66e2213172ff2",
+      "bytes": 6746,
       "width": 48,
       "height": 48
     },
     {
       "path": "freeoxide/mark-64.png",
-      "sha256": "1fda119a01964f56489c1a3796079565306ab2e56dd66df5d08c1d2c3297b744",
-      "bytes": 951,
+      "sha256": "7783b8125b1edce5b2c178fc9588e3df8649bf2a2e65f1b9c3396b744680bd82",
+      "bytes": 11179,
       "width": 64,
       "height": 64
     },
     {
       "path": "freeoxide/mark-128.png",
-      "sha256": "8bfac93a2ca7c846fae3b3d0636abf0ce1cdae7606579bda918df17e022205c7",
-      "bytes": 1900,
+      "sha256": "1ebd06966929e5c60d8b113f510999beffa9d01ea388fd0a70e8fe8c0bf8743f",
+      "bytes": 37267,
       "width": 128,
       "height": 128
     },
     {
       "path": "freeoxide/mark-256.png",
-      "sha256": "5a711a63343643528d14c0a29e1c0e1877283699c8c70b9b8981754bdaaac9c3",
-      "bytes": 4082,
+      "sha256": "640a8ce8aed8e4d4a1e03b3df0d1d1598cda3ee133cd9a6810fd288bf59edd11",
+      "bytes": 123788,
       "width": 256,
       "height": 256
     },
     {
       "path": "freeoxide/mark-512.png",
-      "sha256": "d9fd8659c8983f940b5e4f8ffbe4459264a94f03cb9a2191634e98eb15b682b0",
-      "bytes": 9495,
+      "sha256": "ff41305764b6e05368d37aa339537b2aa37329615772c8742130420caa21e8b4",
+      "bytes": 404117,
       "width": 512,
       "height": 512
     },
     {
       "path": "freeoxide/mark-1024.png",
-      "sha256": "525e7d19b2c50ddfa2a6f953a492e56cf8ae39a87dd99f1a33c614f4156e34f4",
-      "bytes": 20796,
+      "sha256": "3eeb22e9f65b35a989463192e60fb6306dd0b0c2986642b266e7f4b872cff9f4",
+      "bytes": 1281405,
       "width": 1024,
       "height": 1024
     },
@@ -844,8 +864,8 @@
     },
     {
       "path": "freeoxide/lockup-512.png",
-      "sha256": "e151425058e826ee05f2e7b9c15b71e2d2beb1f5afd6f66c2c1e8e5f6256d8d0",
-      "bytes": 4995,
+      "sha256": "965c3e53a856058a285f0e9c31496f7d57fc6528bb633525b03afff9a8562f6e",
+      "bytes": 29274,
       "width": 512,
       "height": 97
     },
@@ -858,69 +878,69 @@
     },
     {
       "path": "freeoxide/lockup-1024.png",
-      "sha256": "8acedf471ac41286bd19ea207a94cae9ab2009c2e2b3b6099ddb0e8a431ee5a1",
-      "bytes": 11126,
+      "sha256": "7b34562c5b0977d19fe6eb79938c804ae64f0b3890bd8c4fb1d09b84885396a0",
+      "bytes": 95994,
       "width": 1024,
       "height": 195
     },
     {
       "path": "freeoxide/favicon.svg",
-      "sha256": "f6c60ef941c68bd40c129fcc7a0d9864c596c0ba52df5ce0c282057f3b136251",
-      "bytes": 482,
+      "sha256": "f12718b3690e08d1c967b1dff125daa6562517e2111969c1527a38710fd106cd",
+      "bytes": 36256,
       "width": 32,
       "height": 32
     },
     {
       "path": "freeoxide/favicon-16.png",
-      "sha256": "bc2d5f8279eaf6beb543aac38b0632d6afdb4894c9c274811034cdcc97a72d2b",
-      "bytes": 359,
+      "sha256": "82da38d344709bef394ac4b6859c296bf1a675faaf5331e72cb94c5657d67dcb",
+      "bytes": 747,
       "width": 16,
       "height": 16
     },
     {
       "path": "freeoxide/favicon-32.png",
-      "sha256": "cfdd3f03a47a14983adba4bfd938df68ec28dfd8fc4c64329b2b4a139e079b60",
-      "bytes": 553,
+      "sha256": "3a66314ed940bfb89805a087a7abd094fc47bbddaa478530f5d87a75b7b48da8",
+      "bytes": 3290,
       "width": 32,
       "height": 32
     },
     {
       "path": "freeoxide/favicon-48.png",
-      "sha256": "54b4275b1e0b78de6a0d34001affbb6176bd6081f34402eeee0ac106fbea947b",
-      "bytes": 802,
+      "sha256": "0fff9c7eb9d5e22039edb4d589f3256cf8634138ba35a1b988f66e2213172ff2",
+      "bytes": 6746,
       "width": 48,
       "height": 48
     },
     {
       "path": "freeoxide/favicon.ico",
-      "sha256": "ef2a1f965c0fb4fe9dcf6849a8c35ddb10f7826432b60d0332fd59e60a9fee6b",
+      "sha256": "273c6ae4f3f9c4c50cd5446474e7cb5c778c541615d3cce956768d9131991023",
       "bytes": 15086
     },
     {
       "path": "freeoxide/apple-touch-icon.png",
-      "sha256": "933e78f4a79056793b8b5370b79b7aecaf41b313a1451d188c74494792cc70e3",
-      "bytes": 1785,
+      "sha256": "6b0fe0f05c0f579d7f3b3414051895a94c16ae759fa265acff06fe4d50c1519e",
+      "bytes": 67761,
       "width": 180,
       "height": 180
     },
     {
       "path": "freeoxide/icon-192.png",
-      "sha256": "c3248fc083e5dc3dbf24e74466a9de4f1b578612647a16f973994b684ec768b8",
-      "bytes": 2945,
+      "sha256": "ed68c4f6289bdeb255ebc355bfd1031c30aef5f265d6fb1a9f19a6fa8b43d8da",
+      "bytes": 75527,
       "width": 192,
       "height": 192
     },
     {
       "path": "freeoxide/icon-512.png",
-      "sha256": "d9fd8659c8983f940b5e4f8ffbe4459264a94f03cb9a2191634e98eb15b682b0",
-      "bytes": 9495,
+      "sha256": "ff41305764b6e05368d37aa339537b2aa37329615772c8742130420caa21e8b4",
+      "bytes": 404117,
       "width": 512,
       "height": 512
     },
     {
       "path": "freeoxide/maskable-512.png",
-      "sha256": "37cc8102cd8ac7190c523629dd202a5c74b7ec19887fac7306f0ecd3bdd0ba49",
-      "bytes": 5291,
+      "sha256": "63dbd8f206609c18475fcfbb7ec9e910ae289f9019d82fb0f747eef74ab25dee",
+      "bytes": 416563,
       "width": 512,
       "height": 512
     },
@@ -936,8 +956,8 @@
     },
     {
       "path": "gpui-starter/tile.svg",
-      "sha256": "39a72049260e798a6298b2da46be2258217cf9857f6b81526169260e8eed15b0",
-      "bytes": 2187,
+      "sha256": "aa951b555ab68c3d58f7e61003a63033130c1ddb5e117116e6bb103e8394de84",
+      "bytes": 37986,
       "width": 512,
       "height": 512
     },
@@ -950,64 +970,64 @@
     },
     {
       "path": "gpui-starter/lockup.svg",
-      "sha256": "84057d819b37eb3e092f54e8b074fcc5dd3ab3d5d3579c88f24e6f8561c4944d",
-      "bytes": 8139,
+      "sha256": "28030c0c020dcb57ed09cac1ba1b3d53cb840956e70473a181b5448b44f154a2",
+      "bytes": 43937,
       "width": 749,
       "height": 120
     },
     {
       "path": "gpui-starter/mark-16.png",
-      "sha256": "6dd3a2ac0ddb2862bec3c5c8398c0a9060607fe5106618cf2a11f113c981a423",
-      "bytes": 351,
+      "sha256": "04a0f25e8410d6e8f4070d41062d0c3b40d282eb397de4e60a1b0175432c69a3",
+      "bytes": 735,
       "width": 16,
       "height": 16
     },
     {
       "path": "gpui-starter/mark-32.png",
-      "sha256": "b27eef45c474466a232106801c76eaecec6cb67f07c06db2a54cbd90eb10096f",
-      "bytes": 655,
+      "sha256": "52a4d5ed85c0417cfede3126b013ccfe6c9fadcf78ec23702ae34d83a15afc41",
+      "bytes": 3293,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-starter/mark-48.png",
-      "sha256": "45b02844d762898b3d6f5f4f587902a7b59f4ced6243fe4ea5746936dd158b9e",
-      "bytes": 901,
+      "sha256": "90048655b7368a4067ee2180ebc3baeeb876864b81f861a9da13f0717d0ab8f0",
+      "bytes": 6758,
       "width": 48,
       "height": 48
     },
     {
       "path": "gpui-starter/mark-64.png",
-      "sha256": "3c1338feb08ed6fe8db52eb03e1a2b84fe2f6d88a92429058cff4ec2d5171571",
-      "bytes": 1163,
+      "sha256": "dde4a7e00d6801ef8c328ea3622d52a61abd5879bcdeac4cd00c085f448ac63f",
+      "bytes": 11193,
       "width": 64,
       "height": 64
     },
     {
       "path": "gpui-starter/mark-128.png",
-      "sha256": "6c5f21f1e1875b8cf538e6112dca7dc51589c592fff2ead61fb9ee04b3850780",
-      "bytes": 2396,
+      "sha256": "217aa9363346d88a00cc3288823bb0dc7d764e346e6c274afa8bc75339e75234",
+      "bytes": 37324,
       "width": 128,
       "height": 128
     },
     {
       "path": "gpui-starter/mark-256.png",
-      "sha256": "145d26a66c3be3b8b7275206373bd941258f903a1b407588ff42f4e31674717a",
-      "bytes": 4952,
+      "sha256": "82ced1219471e141ed3bcd3a3da5ffba6f01a40cdf5935a63268a357f9fa612e",
+      "bytes": 123153,
       "width": 256,
       "height": 256
     },
     {
       "path": "gpui-starter/mark-512.png",
-      "sha256": "af65360da7dd0197e051c240f776035603ecfcd4207eda7a9f212336a58bf8bd",
-      "bytes": 10738,
+      "sha256": "d914e92179ed8d18df6ef8bc96de6d85034e642b6385a63cdfdd4a5a87ae354e",
+      "bytes": 401176,
       "width": 512,
       "height": 512
     },
     {
       "path": "gpui-starter/mark-1024.png",
-      "sha256": "a0d6422c9029227407e3d239388e0a58ba072e08b3e39691055ea75c136b63ba",
-      "bytes": 24217,
+      "sha256": "9a37d523044cc1d769d5534a3d4909443fec393161dde2f11f7dde2e64631717",
+      "bytes": 1269719,
       "width": 1024,
       "height": 1024
     },
@@ -1020,8 +1040,8 @@
     },
     {
       "path": "gpui-starter/lockup-512.png",
-      "sha256": "5bd34023d82b1595670e0d028bc2e392d688ba8971ed8122f57a1cd7e7bb3b3d",
-      "bytes": 7749,
+      "sha256": "f6fc82eb73b235ba69682b98670b74497a62330a2d6223112d41bfe004dafcc4",
+      "bytes": 25510,
       "width": 512,
       "height": 82
     },
@@ -1034,69 +1054,69 @@
     },
     {
       "path": "gpui-starter/lockup-1024.png",
-      "sha256": "c15408124af770bce551aca64a005926a89211db5abc21c0e4a57287bc674c03",
-      "bytes": 16603,
+      "sha256": "327ec16a3b66b825bbe4837c7eaffe5608a21390189eaf7a527a0bb2a4ae8ad8",
+      "bytes": 79558,
       "width": 1024,
       "height": 164
     },
     {
       "path": "gpui-starter/favicon.svg",
-      "sha256": "1d2b01ecba4da1b3c31a40957ac7c11928e5dc47e80676babacf3f76cde7e607",
-      "bytes": 1833,
+      "sha256": "ab5c64f5c494498f2926746cf30dc0a87a99f670212da86f74f93920ea72af34",
+      "bytes": 37607,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-starter/favicon-16.png",
-      "sha256": "6dd3a2ac0ddb2862bec3c5c8398c0a9060607fe5106618cf2a11f113c981a423",
-      "bytes": 351,
+      "sha256": "04a0f25e8410d6e8f4070d41062d0c3b40d282eb397de4e60a1b0175432c69a3",
+      "bytes": 735,
       "width": 16,
       "height": 16
     },
     {
       "path": "gpui-starter/favicon-32.png",
-      "sha256": "b27eef45c474466a232106801c76eaecec6cb67f07c06db2a54cbd90eb10096f",
-      "bytes": 655,
+      "sha256": "52a4d5ed85c0417cfede3126b013ccfe6c9fadcf78ec23702ae34d83a15afc41",
+      "bytes": 3293,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-starter/favicon-48.png",
-      "sha256": "45b02844d762898b3d6f5f4f587902a7b59f4ced6243fe4ea5746936dd158b9e",
-      "bytes": 901,
+      "sha256": "90048655b7368a4067ee2180ebc3baeeb876864b81f861a9da13f0717d0ab8f0",
+      "bytes": 6758,
       "width": 48,
       "height": 48
     },
     {
       "path": "gpui-starter/favicon.ico",
-      "sha256": "a2231352870acfdba0fbaf3860500195c3f9e091402a1af4a2109930a2f94ddd",
+      "sha256": "b3ffbd6d524ac407e2dd2d0f0c0c085301f741e0faa65e0d957611ef4e7210f1",
       "bytes": 15086
     },
     {
       "path": "gpui-starter/apple-touch-icon.png",
-      "sha256": "3ced42fe6e529d492c969342f0b1c2d62b993b7a49bbff670c57672985c18426",
-      "bytes": 2238,
+      "sha256": "1b013512f16053cb5a7a30cc82d7ba3c4c51b61aef3c1621f440836e18e820d7",
+      "bytes": 67795,
       "width": 180,
       "height": 180
     },
     {
       "path": "gpui-starter/icon-192.png",
-      "sha256": "10aeafd6a3aa2983660fe53b90d53e65572aec2b74f56f49ce3c1e8cadbb9dbc",
-      "bytes": 3604,
+      "sha256": "48021657c0df565f8a2b3c50054dd13c63d83c3dbbda44adbe5061a58e1f97b0",
+      "bytes": 74973,
       "width": 192,
       "height": 192
     },
     {
       "path": "gpui-starter/icon-512.png",
-      "sha256": "af65360da7dd0197e051c240f776035603ecfcd4207eda7a9f212336a58bf8bd",
-      "bytes": 10738,
+      "sha256": "d914e92179ed8d18df6ef8bc96de6d85034e642b6385a63cdfdd4a5a87ae354e",
+      "bytes": 401176,
       "width": 512,
       "height": 512
     },
     {
       "path": "gpui-starter/maskable-512.png",
-      "sha256": "54d7421049f5f1ff58cd7ac5cb829bd172533cbd7a88470038bcf89809a40090",
-      "bytes": 6464,
+      "sha256": "76f6fc0f99d71d998acaa7317508b2e0142558360dd91a63f28d4268a4965ea1",
+      "bytes": 417242,
       "width": 512,
       "height": 512
     },
@@ -1112,8 +1132,8 @@
     },
     {
       "path": "gpui-query/tile.svg",
-      "sha256": "1cceb131fc0e27f7b1790a2d72fce82e14de0fad4d2b6c72b37838e10d418c08",
-      "bytes": 1688,
+      "sha256": "6443bf5154d46aa72b30b57448dc66cfb15c22dc2dbf9f8b46c07bc55eea01c0",
+      "bytes": 37487,
       "width": 512,
       "height": 512
     },
@@ -1126,64 +1146,64 @@
     },
     {
       "path": "gpui-query/lockup.svg",
-      "sha256": "ef806d3c163ee41d1347c192b012e4c1a707a9c54b24004df51bc1b3a6caec03",
-      "bytes": 6460,
+      "sha256": "4304623770f19ddd7a7a352064f14f03e68b757297aed8bf6e2250f07be90779",
+      "bytes": 42258,
       "width": 708,
       "height": 120
     },
     {
       "path": "gpui-query/mark-16.png",
-      "sha256": "4903f6ca39a818de7a5e02b8158843aa8e0ea73474c769483d0744b74eddef7a",
-      "bytes": 374,
+      "sha256": "0ae9205786a531dd54afec8b6379a7a7985bb26a446bbbed821298301696338d",
+      "bytes": 748,
       "width": 16,
       "height": 16
     },
     {
       "path": "gpui-query/mark-32.png",
-      "sha256": "ae3ca8faf057d31ba05a4ea06184ca28b7761f8823e3d77ce16ecf0050a4108b",
-      "bytes": 620,
+      "sha256": "4ffa93cc91cca94579c48e471ea5ec6a9f6984018e6d05035613e7db393b75a4",
+      "bytes": 3302,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-query/mark-48.png",
-      "sha256": "2e8e5a4251e397b20ee80cff7524ff70b96393dcd56af48c57d601bf968f285f",
-      "bytes": 930,
+      "sha256": "57b9291516ee660f4df6f85a3acac9fbc9e89f3ebfa4723f66d83a2adbca4b2c",
+      "bytes": 6784,
       "width": 48,
       "height": 48
     },
     {
       "path": "gpui-query/mark-64.png",
-      "sha256": "7c6137144babd15b25b51c4967ca4228bdaf67896b8586dd6bd53ef54f1cbfb2",
-      "bytes": 1174,
+      "sha256": "43389569183991bf513b09712f841cf9cc0fae112ad10a428286a236ba57119d",
+      "bytes": 11213,
       "width": 64,
       "height": 64
     },
     {
       "path": "gpui-query/mark-128.png",
-      "sha256": "66f1571c46b4d89131b6ec68eb759fd54b49a9d428565ffe48a6b13c5753cd10",
-      "bytes": 2407,
+      "sha256": "157d95f7cd47e83bdcce9da512d620ca162efb15437918780df219bc095bba8c",
+      "bytes": 37145,
       "width": 128,
       "height": 128
     },
     {
       "path": "gpui-query/mark-256.png",
-      "sha256": "07d446096bf2e345501548f9d039c5fedc6587038a65f8f63c85e4f7a3c1f046",
-      "bytes": 4996,
+      "sha256": "b41f717419bd91e13477ac3ef8bc1ab0a70ffb7cc5e410ac91c87543b934640b",
+      "bytes": 122373,
       "width": 256,
       "height": 256
     },
     {
       "path": "gpui-query/mark-512.png",
-      "sha256": "863af5f39fd808ccc7a92fe480b29584002864b2ced45d54e5e0303fb5128f06",
-      "bytes": 11197,
+      "sha256": "4b1b149eda8cbf5af4412d04bd3b3da7068d40f2c21e264cd068091da04c0b41",
+      "bytes": 398265,
       "width": 512,
       "height": 512
     },
     {
       "path": "gpui-query/mark-1024.png",
-      "sha256": "87eaf59ba89254270dca5e2b9cfca1550ecd6ddadf8a354fe5e5906649918770",
-      "bytes": 25227,
+      "sha256": "58830b9d720508262387cd6cb9b24e322fc72942ae7995a3ec810d5159902846",
+      "bytes": 1258681,
       "width": 1024,
       "height": 1024
     },
@@ -1196,8 +1216,8 @@
     },
     {
       "path": "gpui-query/lockup-512.png",
-      "sha256": "595e17c0a7cbc436bf18f04cb253230d55a99bf690354b7271753bebdcf86072",
-      "bytes": 8951,
+      "sha256": "9f110d7494d47c43ab7a70275f371b5a6bdd4615a74e4079aaee7110ee703a75",
+      "bytes": 29021,
       "width": 512,
       "height": 87
     },
@@ -1210,69 +1230,69 @@
     },
     {
       "path": "gpui-query/lockup-1024.png",
-      "sha256": "8bc9d37c253a9f3f4f397ea82693bc96d308950acde40d5167033cd529608004",
-      "bytes": 18643,
+      "sha256": "741158a063f624c404dd2b07119a94f84b0108d87bbc2f2849735902330f553f",
+      "bytes": 87998,
       "width": 1024,
       "height": 174
     },
     {
       "path": "gpui-query/favicon.svg",
-      "sha256": "e1eca93e576f7e4eeae88a448ea70fc359420833b8700ac6d0c62df96f2ae05f",
-      "bytes": 1418,
+      "sha256": "aadaf0c27f3c405752d80b1762a66d406ab6f7d7cabca7f03323d8cd1d9e73b2",
+      "bytes": 37192,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-query/favicon-16.png",
-      "sha256": "4903f6ca39a818de7a5e02b8158843aa8e0ea73474c769483d0744b74eddef7a",
-      "bytes": 374,
+      "sha256": "0ae9205786a531dd54afec8b6379a7a7985bb26a446bbbed821298301696338d",
+      "bytes": 748,
       "width": 16,
       "height": 16
     },
     {
       "path": "gpui-query/favicon-32.png",
-      "sha256": "ae3ca8faf057d31ba05a4ea06184ca28b7761f8823e3d77ce16ecf0050a4108b",
-      "bytes": 620,
+      "sha256": "4ffa93cc91cca94579c48e471ea5ec6a9f6984018e6d05035613e7db393b75a4",
+      "bytes": 3302,
       "width": 32,
       "height": 32
     },
     {
       "path": "gpui-query/favicon-48.png",
-      "sha256": "2e8e5a4251e397b20ee80cff7524ff70b96393dcd56af48c57d601bf968f285f",
-      "bytes": 930,
+      "sha256": "57b9291516ee660f4df6f85a3acac9fbc9e89f3ebfa4723f66d83a2adbca4b2c",
+      "bytes": 6784,
       "width": 48,
       "height": 48
     },
     {
       "path": "gpui-query/favicon.ico",
-      "sha256": "9f3ce08e33b48981b4486e4c9cd54574b23324e50d049ee32c18fa6d1c48b0ce",
+      "sha256": "2b67b9cedda9d7fcbb42c054eb8444254e5953e33033693b282c6211054c922a",
       "bytes": 15086
     },
     {
       "path": "gpui-query/apple-touch-icon.png",
-      "sha256": "f9939860a405b7ecd0d26b89a59a5c150544bd747c43850706445df7f426b79b",
-      "bytes": 2198,
+      "sha256": "903b29d02cdd13a9249e059cde629d035c0ee92bafa97692a15d4f38b4fe6464",
+      "bytes": 67875,
       "width": 180,
       "height": 180
     },
     {
       "path": "gpui-query/icon-192.png",
-      "sha256": "46fa2c4970b63935ec2f3c8de864769f808ca1629418b3af4c260154c10de118",
-      "bytes": 3712,
+      "sha256": "4f12f7d8b859631bce9fcceecdac02b7a48a51892a7996827ad9172e0002bf99",
+      "bytes": 74756,
       "width": 192,
       "height": 192
     },
     {
       "path": "gpui-query/icon-512.png",
-      "sha256": "863af5f39fd808ccc7a92fe480b29584002864b2ced45d54e5e0303fb5128f06",
-      "bytes": 11197,
+      "sha256": "4b1b149eda8cbf5af4412d04bd3b3da7068d40f2c21e264cd068091da04c0b41",
+      "bytes": 398265,
       "width": 512,
       "height": 512
     },
     {
       "path": "gpui-query/maskable-512.png",
-      "sha256": "d6c5ddafc044fd015782d9cce531aba5da4e310538fae2e3cffa16299570f8ab",
-      "bytes": 6607,
+      "sha256": "320efffae4c43c238910412dee93a41f3d5133c41f69403cb03a0ed0ff2ae96d",
+      "bytes": 417010,
       "width": 512,
       "height": 512
     },
@@ -1464,8 +1484,8 @@
     },
     {
       "path": "oxlabs/tile.svg",
-      "sha256": "9dc5fe79efbf57309b3be15238df379f82280eeaecf9227f313292bfb9dfc749",
-      "bytes": 1080,
+      "sha256": "aa8ae1eef3acb859daaf3ea1a5cf1f765cabeb5b5d03485645b5f72c0f5452fb",
+      "bytes": 29415,
       "width": 512,
       "height": 512
     },
@@ -1478,64 +1498,64 @@
     },
     {
       "path": "oxlabs/lockup.svg",
-      "sha256": "1e6f74e06275c92d5e7c25f0e5f91bbebe66471dafb8cb4197b25f6c414980be",
-      "bytes": 4612,
+      "sha256": "d660cdd21bf9964243f1b98114b1566c9aabe376c733093d7f6fb7f903b0184a",
+      "bytes": 32946,
       "width": 496,
       "height": 120
     },
     {
       "path": "oxlabs/mark-16.png",
-      "sha256": "abc56b9e8ecc261698f1d7a462b855f95fe0133fa284e8a65e4d2f93300a8791",
-      "bytes": 362,
+      "sha256": "f059d06a522fc828c11b5963a1cddd75230b0797ef33a5b294d9de64ae7f50e8",
+      "bytes": 601,
       "width": 16,
       "height": 16
     },
     {
       "path": "oxlabs/mark-32.png",
-      "sha256": "5a3b041a4c25eef94c568505245443ab44e02c0faff02a63ad9284a6666d774d",
-      "bytes": 642,
+      "sha256": "0a3f08555f0e99a73fcab1b6a634d86fe5303cc3eac7ff2568d20c9c6bfceb40",
+      "bytes": 2250,
       "width": 32,
       "height": 32
     },
     {
       "path": "oxlabs/mark-48.png",
-      "sha256": "f13683c277d9dc825ec221c9b9c108059735be5043ca854658685822b9b1bc30",
-      "bytes": 928,
+      "sha256": "b71bd43409668083e8350dc4cf6b3e5d3329c29ed4d61b988d65600ca4223932",
+      "bytes": 4175,
       "width": 48,
       "height": 48
     },
     {
       "path": "oxlabs/mark-64.png",
-      "sha256": "facf244361c1acc74780f1731f6d9f18566897845f6d6407453e01b9bbbd89e0",
-      "bytes": 1202,
+      "sha256": "ba0f04a1774b6945f06567d6969f3ff282b5fee088d09951531568fd06d695f5",
+      "bytes": 6735,
       "width": 64,
       "height": 64
     },
     {
       "path": "oxlabs/mark-128.png",
-      "sha256": "503153740156d35b3b48da8ff34e240d20a10c07689ad949eb8a6701089306a2",
-      "bytes": 2441,
+      "sha256": "aaaf38b84b064e2e96640d5fd9d2c6b969ff577226cc8920652d24096592bbc2",
+      "bytes": 22062,
       "width": 128,
       "height": 128
     },
     {
       "path": "oxlabs/mark-256.png",
-      "sha256": "dc0d60e5361a9279eda9b575f3ac0661464310cb592f122950478a7e3e9cb6a9",
-      "bytes": 5147,
+      "sha256": "b8346e16c40c83aae4b861510612a6fbb3a54386ea5fc86aad24da36fec88758",
+      "bytes": 74165,
       "width": 256,
       "height": 256
     },
     {
       "path": "oxlabs/mark-512.png",
-      "sha256": "37867a6093239ddedcd07816b70a99bd7c75705b2bc71ba931328d0980a0a06c",
-      "bytes": 11153,
+      "sha256": "8e35eed897dc17d7743743d40ab57bf767d1bb374c0a0da0fa15c7c2e2f82663",
+      "bytes": 234150,
       "width": 512,
       "height": 512
     },
     {
       "path": "oxlabs/mark-1024.png",
-      "sha256": "3da99c159dd258963e3b974848aaba8273fe6366ec20a4c1c87080ec9d47d247",
-      "bytes": 25116,
+      "sha256": "2ef3b82fea077a5bd28ff57f0efc372e2afccd36e97d2590e4f537f2939111b0",
+      "bytes": 664670,
       "width": 1024,
       "height": 1024
     },
@@ -1548,8 +1568,8 @@
     },
     {
       "path": "oxlabs/lockup-512.png",
-      "sha256": "3a07d1bac0f6c7e937d30937b2f559597b85d548a00c266f96af23021cac2bc0",
-      "bytes": 9492,
+      "sha256": "be6ebe9e4c79f51ffa6f4066429bc2bc0325146090f89fc1789c74b8eddcc6f7",
+      "bytes": 32357,
       "width": 512,
       "height": 124
     },
@@ -1562,69 +1582,69 @@
     },
     {
       "path": "oxlabs/lockup-1024.png",
-      "sha256": "ba81f48e5db002d9906adb6f71be3bc8540632ec749021f8c1223a16b809d9fe",
-      "bytes": 21041,
+      "sha256": "347c0e7297822871b9f4abb664c6e11c55f70228f9c3eacb04d6ff08b8fcc8a6",
+      "bytes": 96889,
       "width": 1024,
       "height": 248
     },
     {
       "path": "oxlabs/favicon.svg",
-      "sha256": "98e5ca31d59c19f2038631a4e47790d3fdc7a8d225dec874ee7b786d5cc83051",
-      "bytes": 898,
+      "sha256": "4355be13a327431093a2c2397d7a91158f9a7020cf9a4ea55ab90cfdedcc0a7a",
+      "bytes": 29208,
       "width": 32,
       "height": 32
     },
     {
       "path": "oxlabs/favicon-16.png",
-      "sha256": "abc56b9e8ecc261698f1d7a462b855f95fe0133fa284e8a65e4d2f93300a8791",
-      "bytes": 362,
+      "sha256": "f059d06a522fc828c11b5963a1cddd75230b0797ef33a5b294d9de64ae7f50e8",
+      "bytes": 601,
       "width": 16,
       "height": 16
     },
     {
       "path": "oxlabs/favicon-32.png",
-      "sha256": "5a3b041a4c25eef94c568505245443ab44e02c0faff02a63ad9284a6666d774d",
-      "bytes": 642,
+      "sha256": "0a3f08555f0e99a73fcab1b6a634d86fe5303cc3eac7ff2568d20c9c6bfceb40",
+      "bytes": 2250,
       "width": 32,
       "height": 32
     },
     {
       "path": "oxlabs/favicon-48.png",
-      "sha256": "f13683c277d9dc825ec221c9b9c108059735be5043ca854658685822b9b1bc30",
-      "bytes": 928,
+      "sha256": "b71bd43409668083e8350dc4cf6b3e5d3329c29ed4d61b988d65600ca4223932",
+      "bytes": 4175,
       "width": 48,
       "height": 48
     },
     {
       "path": "oxlabs/favicon.ico",
-      "sha256": "70b3edb1609a2addced6e0835fffe9d2eceeadf6654e267b8c8cfc5c6f9aa3ac",
+      "sha256": "edc21fc28ed6be5517adc0474ff012432481fc397f14630eb19cfa3e8a222284",
       "bytes": 15086
     },
     {
       "path": "oxlabs/apple-touch-icon.png",
-      "sha256": "1cfae77746c5b3ec9115e7588cbd5bd63380a185adccfafc4658132153442e98",
-      "bytes": 2281,
+      "sha256": "e7b475aa49aa8b7df060eb2708e476cddd671e103fcc977d4f6e42ee58a332e0",
+      "bytes": 40162,
       "width": 180,
       "height": 180
     },
     {
       "path": "oxlabs/icon-192.png",
-      "sha256": "12c3b66cb525ab5a343a381981b2208667549e450e25cf4a3d4034f72f8d8cf9",
-      "bytes": 3758,
+      "sha256": "d8c1b90af4fa2cef88830f2bd09b3ea26ed6c618598a750dee843177aaf0901e",
+      "bytes": 45039,
       "width": 192,
       "height": 192
     },
     {
       "path": "oxlabs/icon-512.png",
-      "sha256": "37867a6093239ddedcd07816b70a99bd7c75705b2bc71ba931328d0980a0a06c",
-      "bytes": 11153,
+      "sha256": "8e35eed897dc17d7743743d40ab57bf767d1bb374c0a0da0fa15c7c2e2f82663",
+      "bytes": 234150,
       "width": 512,
       "height": 512
     },
     {
       "path": "oxlabs/maskable-512.png",
-      "sha256": "378ab116f7f83588a43284b7b77e76437c4168bd32bc92e1bb0271987b5cf2c1",
-      "bytes": 6546,
+      "sha256": "569d3b5488815ac7991d7abbdb799a4c25b1e9db43e3497495a2e32aacaa2370",
+      "bytes": 241453,
       "width": 512,
       "height": 512
     },

@@ -6,10 +6,10 @@
 // site (kits.md), with the colors resolved from theme.css — the kit renders
 // them from the site's id, other sites paste head.html into the page head.
 import { toHex } from "../../../packages/brand-core/src/color.ts"
-
+import { materialForSymbol } from "../../../packages/brand-core/src/family.ts"
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 
-import { lookPaint, png, svgDocument, symbolAndSquare, tile, type Ctx } from "./parts.ts"
+import { ingotBackdrop, loadIngotTexture, lookPaint, png, svgDocument, symbolAndSquare, tile, type Ctx, type IngotTexture } from "./parts.ts"
 import { settings } from "./settings.ts"
 
 type Theme = { dark: Record<string, string>; light: Record<string, string> }
@@ -36,32 +36,33 @@ export const packFileNames = [
  * inside a centered square `content` of the canvas — the maskable safe
  * zone. The background fills the rest, as the platform crops it away.
  */
-function fullBleed(ctx: FullCtx, page: Record<string, string>, symbol: string, size: number, content: number): Buffer {
-  const probe = symbolAndSquare(ctx, page, symbol, 100)
+function fullBleed(ctx: FullCtx, page: Record<string, string>, symbol: string, size: number, content: number, texture: IngotTexture | null): Buffer {
+  const probe = symbolAndSquare(ctx, page, symbol, 100, texture ? "#fafafa" : undefined)
   const scale = (content * size) / Math.max(probe.ink.width, probe.ink.bottom - probe.ink.top)
   const x = size / 2 - (probe.ink.width * scale) / 2
   const y = size / 2 - ((probe.ink.top + probe.ink.bottom) / 2) * scale
+  const bg = texture ? ingotBackdrop(size, 0, texture, true) : `<rect x="0" y="0" width="${size}" height="${size}" ${lookPaint(ctx, page, logoDefaults.tile)}/>`
   const svg = svgDocument(size, size, [
-    `<rect x="0" y="0" width="${size}" height="${size}" ${lookPaint(ctx, page, logoDefaults.tile)}/>`,
+    bg,
     `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})">${probe.svg(0, 0)}</g>`,
   ].join("\n"))
   return png(ctx, svg, size)
 }
 
-/** One site's pack. `name` is the site's own name (the webmanifest's), and
- *  `symbol` its two letters. */
-export async function packFiles(ctx: FullCtx, site: { name: string; symbol: string }): Promise<Record<string, Buffer | string>> {
+export async function packFiles(ctx: FullCtx, site: { name: string; symbol: string; material?: string | null }): Promise<Record<string, Buffer | string>> {
   const page = ctx.theme.dark
   const symbol = site.symbol
+  const material = site.material === undefined ? materialForSymbol(symbol) : site.material
+  const texture = material ? await loadIngotTexture(material) : null
 
-  const faviconPngs = settings.faviconPngSizes.map((s) => png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s)), s))
+  const faviconPngs = settings.faviconPngSizes.map((s) => png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s))
   const files: Record<string, Buffer | string> = {
-    "favicon.svg": svgDocument(settings.faviconViewBox, settings.faviconViewBox, tile(ctx, page, symbol, settings.faviconViewBox)),
+    "favicon.svg": svgDocument(settings.faviconViewBox, settings.faviconViewBox, tile(ctx, page, symbol, settings.faviconViewBox, texture)),
     ...Object.fromEntries(settings.faviconPngSizes.map((s, i) => [`favicon-${s}.png`, faviconPngs[i]])),
     "favicon.ico": await ctx.pngToIco(faviconPngs),
-    "apple-touch-icon.png": fullBleed(ctx, page, symbol, settings.appleTouch.size, settings.appleTouch.content),
-    ...Object.fromEntries(settings.androidSizes.map((s) => [`icon-${s}.png`, png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s)), s)])),
-    "maskable-512.png": fullBleed(ctx, page, symbol, settings.maskable.size, settings.maskable.content),
+    "apple-touch-icon.png": fullBleed(ctx, page, symbol, settings.appleTouch.size, settings.appleTouch.content, texture),
+    ...Object.fromEntries(settings.androidSizes.map((s) => [`icon-${s}.png`, png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s)])),
+    "maskable-512.png": fullBleed(ctx, page, symbol, settings.maskable.size, settings.maskable.content, texture),
     "site.webmanifest": `${JSON.stringify(
       {
         name: site.name,
