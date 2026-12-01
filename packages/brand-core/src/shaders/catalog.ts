@@ -6,11 +6,23 @@ export type ShaderLayer = {
   seed: number; density: number; speed: number; contrast: number; balance: number; grain: number;
 };
 
+/**
+ * Extra settings for the carbon twill algorithm (mode 20). Every value is an
+ * offset from the kit's carbon twill, so all zeros (or no weave at all) draws
+ * it exactly as before. `flat` 1 removes the diagonal sheen and lights the
+ * over and under strands at the fixed `over` and `under` levels instead.
+ */
+export type ShaderWeave = {
+  flat: number; over: number; under: number; sheenWidth: number;
+  bundle: number; filaments: number; filamentStrength: number; resin: number;
+};
+
 export type ShaderRecipe = {
   id: string; name: string; a: ShaderLayer; b: ShaderLayer; mix: number; blend: number;
   palette: string[]; exposure: number; saturation: number; relief: number; lightAngle: number;
   roughness: number; vignette: number; grain: number; lightIntensity: number; zoom: number;
   offsetX: number; offsetY: number; speed: number; time: number;
+  weave?: ShaderWeave;
 };
 
 export const shaderLooks: ShaderRecipe[] = presets.looks;
@@ -26,6 +38,12 @@ const recipeRanges = {
   lightAngle: [-Math.PI, Math.PI], roughness: [0, 1], vignette: [0, 1], grain: [0, 1],
   lightIntensity: [0, 1], zoom: [.25, 4], offsetX: [-100, 100], offsetY: [-100, 100], speed: [.25, 2], time: [0, 60],
 };
+export const weaveRanges: Record<keyof ShaderWeave, [number, number]> = {
+  flat: [0, 1], over: [0, 1.5], under: [0, 1.5], sheenWidth: [-.8, 2],
+  bundle: [-.3, 1], filaments: [-10, 10], filamentStrength: [-.065, .2], resin: [-.07, .2],
+};
+export const weaveDefaults: ShaderWeave = { flat: 0, over: 0, under: 0, sheenWidth: 0, bundle: 0, filaments: 0, filamentStrength: 0, resin: 0 };
+
 function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Paste a shader recipe or settings object.");
   return value as Record<string, unknown>;
@@ -42,19 +60,26 @@ function mergeNumbers(target: object, patch: Record<string, unknown>, ranges: Re
 }
 
 function copyRecipe(recipe: ShaderRecipe): ShaderRecipe {
-  return { ...recipe, a: { ...recipe.a }, b: { ...recipe.b }, palette: [...recipe.palette] };
+  const copy = { ...recipe, a: { ...recipe.a }, b: { ...recipe.b }, palette: [...recipe.palette] };
+  if (recipe.weave) copy.weave = { ...recipe.weave };
+  return copy;
 }
 
 export function normalizeShaderRecipe(input: unknown, current: ShaderRecipe = shaderLooks[0]): ShaderRecipe {
   const wrapper = object(input);
   if ("schema" in wrapper && wrapper.schema !== "hmziq-material-v2") throw new Error("Choose a hmziq-material-v2 recipe.");
   const patch = object(wrapper.recipe ?? wrapper);
-  const known = [...Object.keys(recipeRanges), "a", "b", "palette", "id", "name"];
+  const known = [...Object.keys(recipeRanges), "a", "b", "palette", "id", "name", "weave"];
   if (!known.some(key => key in patch)) throw new Error("No shader settings found.");
   const next = copyRecipe(current);
   mergeNumbers(next, patch, recipeRanges);
   for (const side of ["a", "b"] as const) {
     if (side in patch) mergeNumbers(next[side], object(patch[side]), layerRanges);
+  }
+  if ("weave" in patch) {
+    const weave = { ...weaveDefaults, ...next.weave };
+    mergeNumbers(weave, object(patch.weave), weaveRanges);
+    next.weave = weave;
   }
   if ("palette" in patch) {
     if (!Array.isArray(patch.palette) || patch.palette.length !== 3 || patch.palette.some(color =>
@@ -72,15 +97,29 @@ export function normalizeShaderRecipe(input: unknown, current: ShaderRecipe = sh
   return next;
 }
 
+const kitTwill = shaderLooks.find(look => look.id === "carbon-twill");
+const carbon = (id: string, name: string, balance: number, weave: Partial<ShaderWeave>): ShaderRecipe[] =>
+  kitTwill ? [{ ...copyRecipe(kitTwill), id, name, vignette: 0, a: { ...kitTwill.a, balance }, weave: { ...weaveDefaults, ...weave } }] : [];
+
+/** Starting points for the carbon tweaker: the kit's twill, then flat carbon (no diagonal sheen) in three levels. */
+export const carbonLooks: ShaderRecipe[] = [
+  ...(kitTwill ? [copyRecipe(kitTwill)] : []),
+  ...carbon("carbon-flat-dark", "Flat carbon, dark", -.05, { flat: 1, over: .32, under: .02 }),
+  ...carbon("carbon-flat-mid", "Flat carbon, mid", .05, { flat: 1, over: .62, under: .24 }),
+  ...carbon("carbon-flat-light", "Flat carbon, light", .22, { flat: 1, over: 1, under: .55 }),
+];
+
 export function shaderUniforms(recipe: ShaderRecipe, width: number, height: number, output = 0, compare = -1) {
   const rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
   const layer = (l: ShaderLayer) => [l.mode, l.scale, l.warp, l.detail, l.angle, l.seed, l.density, l.speed, l.contrast, l.balance, l.grain, 0];
+  const w = { ...weaveDefaults, ...recipe.weave };
   return new Float32Array([
     width, height, recipe.time, output, recipe.mix, recipe.blend, recipe.exposure, recipe.saturation,
     recipe.relief, recipe.lightAngle, recipe.vignette, recipe.roughness,
     ...rgb(recipe.palette[0]), 1, ...rgb(recipe.palette[1]), 1, ...rgb(recipe.palette[2]), 1,
     recipe.offsetX, recipe.offsetY, recipe.zoom, compare, recipe.grain, recipe.lightIntensity, 0, 0,
-    ...layer(recipe.a), ...layer(recipe.b), 0, 0, 0, 0, 0, 0, 0, 0,
+    ...layer(recipe.a), ...layer(recipe.b),
+    w.flat, w.over, w.under, w.sheenWidth, w.bundle, w.filaments, w.filamentStrength, w.resin,
   ]);
 }
 

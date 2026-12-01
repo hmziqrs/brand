@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { normalizeShaderRecipe, shaderLooks, shaderRecipeDocument, shaderUniforms } from "../src/shaders/catalog.js";
+import { carbonLooks, normalizeShaderRecipe, shaderLooks, shaderRecipeDocument, shaderUniforms, weaveDefaults } from "../src/shaders/catalog.js";
 
 describe("shader recipe imports", () => {
   it("merges partial settings and clamps numeric fields without changing their source", () => {
@@ -47,6 +47,24 @@ describe("shader recipe imports", () => {
       expect(floats[44]).toBe(look.b.mode);
       expect(Array.from(floats.slice(56))).toEqual(Array(8).fill(0));
     }
+  });
+
+  it("keeps carbon weave settings optional, clamped and in the reserved uniforms", () => {
+    const twill = shaderLooks.find(look => look.id === "carbon-twill")!;
+    expect(normalizeShaderRecipe({ zoom: 1 }, twill).weave).toBeUndefined();
+    const next = normalizeShaderRecipe({ weave: { flat: 3, over: .5, filaments: -40 } }, twill);
+    expect(next.weave).toEqual({ ...weaveDefaults, flat: 1, over: .5, filaments: -10 });
+    expect(normalizeShaderRecipe({ weave: { under: .2 } }, next).weave).toEqual({ ...next.weave, under: .2 });
+    expect(() => normalizeShaderRecipe({ weave: { over: "1" } }, twill)).toThrow();
+    expect(normalizeShaderRecipe(shaderRecipeDocument(next))).toEqual(next);
+    const floats = shaderUniforms(next, 960, 600);
+    expect(Array.from(floats.slice(56, 60))).toEqual([1, .5, 0, 0]);
+    expect(floats[61]).toBe(-10);
+    for (const look of carbonLooks) {
+      expect(look.a.mode).toBe(20);
+      expect(normalizeShaderRecipe(shaderRecipeDocument(look))).toEqual(look);
+    }
+    expect(carbonLooks.map(look => look.id)).toEqual(["carbon-twill", "carbon-flat-dark", "carbon-flat-mid", "carbon-flat-light"]);
   });
 
   it("ships responsive poster files for every preset and the PNG example", () => {
