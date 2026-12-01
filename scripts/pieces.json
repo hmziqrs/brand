@@ -2580,6 +2580,15 @@
       "astroItem": "material-text"
     },
     {
+      "name": "CarbonTweaker",
+      "group": "brand",
+      "svelte": "tweakers-carbon-twill--page",
+      "astro": "not yet",
+      "svelteFile": "tweakers/carbon.stories.svelte",
+      "svelteItem": "not yet",
+      "astroItem": "not yet"
+    },
+    {
       "name": "MaterialTextTweaker",
       "group": "brand",
       "svelte": "tweakers-material-text--page",
