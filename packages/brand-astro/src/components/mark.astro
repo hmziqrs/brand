@@ -1,24 +1,21 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn, mergeStyle, styleText } from "$brand/utils";
-import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
+import { materialForSymbol } from "@hmziq/brand-core/family";
+import { ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
 import LogoLetters from "./logo-letters.astro";
 import LogoSquare from "./logo-square.astro";
 import "@hmziq/brand-core/logo.css";
 
-/*
- * The mark, for favicons, app icons and anywhere the name doesn't fit: the
- * symbol and the orange square on a tile in the opposite of the page color
- * (white on dark pages, black on light ones). No rings.
- */
-
 interface Props extends Omit<HTMLAttributes<"span">, "children" | "style"> {
   /** The site's two-letter symbol, like Fx for freeoxide. */
   symbol: string;
   /** Width and height in pixels. The letters scale with it. */
   size?: number;
+  /** Override the default initiative material for this mark (`null` for bare tile). */
+  material?: string | null;
   /** A look from the logo tweaker. Leave it out for the brand's own mark. */
   look?: Partial<LogoLook>;
   /** Holds a moving look still where it is. */
@@ -26,23 +23,31 @@ interface Props extends Omit<HTMLAttributes<"span">, "children" | "style"> {
   style?: string | Record<string, string>;
 }
 
-const { symbol, size = 20, look, paused = false, class: className, style, ...rest } = Astro.props;
+const { symbol, size = 20, material, look, paused = false, class: className, style, ...rest } = Astro.props;
 
 const l = look ? { ...logoDefaults, ...look } : undefined;
+const resolvedMaterial = material === undefined ? materialForSymbol(symbol) : material;
+const ingotSrc = resolvedMaterial ? shaderPosters[resolvedMaterial]?.src : undefined;
+const ingot = !l && resolvedMaterial && ingotSrc ? ingotStyle(resolvedMaterial, ingotSrc, size) : undefined;
 const motion = l ? logoMotion(l, [...symbol].length) : undefined;
 const lookStyle = l && motion
   ? mergeStyle({ fontSize: `${size}px`, ...letterStyle(l), color: paint(l.symbol), ...surfaceStyle(l, l.tile, "mark", shaderPosters[l.material]?.src), borderRadius: `${l.corner}%`, "--logo-color": paint(l.symbol), ...motion.vars }, style)
   : undefined;
-const plainStyle = mergeStyle({ fontSize: `${size}px` }, style);
+const plainStyle = mergeStyle({ fontSize: `${size}px`, ...ingot }, style);
 ---
 
 {
   !l ? (
     <span
       data-slot="mark"
+      data-material={ingot ? resolvedMaterial : undefined}
       aria-hidden="true"
       style={plainStyle}
-      class={cn("inline-grid size-[1em] shrink-0 place-items-center rounded-[22%] bg-foreground leading-none font-semibold tracking-[-0.02em] text-background", className)}
+      class={cn(
+        "inline-grid size-[1em] shrink-0 place-items-center rounded-[22%] leading-none font-semibold tracking-[-0.02em]",
+        !ingot && "bg-foreground text-background",
+        className,
+      )}
       {...rest}
     >
       <span class="inline-flex items-baseline text-[0.42em]">

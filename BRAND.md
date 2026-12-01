@@ -774,16 +774,19 @@ The site's name in Onest 600, ending in a small orange square. It's the only log
 
 ### Mark
 
-For favicons, app icons, avatars and the "More from hmziq" row. The site's two-letter symbol (section 12) and the square, on a rounded tile in the opposite of the page color: white on dark pages, black on light pages. The square is always the bright orange `--mark-square` (`#F38230`), in both modes.
+For favicons, app icons, avatars and the "More from hmziq" row. Every site keeps the two-letter symbol (section 12) and the bright orange square `--mark-square` (`#F38230`) on a rounded `22%` tile.
+
+- **Personal sites (`hmziq`, `blog`, `labs`, `claude-multi`):** bare tile in the opposite of the page color — white on dark pages (`#FAFAFA` / `#0A0A0A`), black on light pages (`#0A0A0A` / `#FAFAFA`).
+- **Initiative sites (default stamped ingot, variant 07):** full-bleed initiative metal with a luminance-scaled radial scrim, a `1px` milled-coin rim, and white (`#FAFAFA`) letters — `freeoxide` (+ `gpui-starter`, `gpui-query`) wears `copper-sweep`, `supernsh` wears `brushed-alloy`, `rustslop` wears `oxide-bloom`, and `oxlabs` wears `carbon-twill`. At `≤24px` (16px favicon), the texture simplifies to the metal's flat tone with the scrim and rim intact.
 
 ```html
 <span aria-hidden="true" style="font-size:20px" class="inline-grid size-[1em] shrink-0 place-items-center rounded-[22%] bg-foreground leading-none font-semibold tracking-[-0.02em] text-background">
-  <span class="inline-flex items-baseline text-[0.42em]">Fx<i class="ml-[0.07em] inline-block size-[0.3em] bg-mark-square"></i></span>
+  <span class="inline-flex items-baseline text-[0.42em]">Hq<i class="ml-[0.07em] inline-block size-[0.3em] bg-mark-square"></i></span>
 </span>
 ```
 
-- No rings, outlines or textures on the mark.
-- Favicon and app icon files: dark is the default, so draw the white tile (`#FAFAFA`, letters `#0A0A0A`, square `#F38230`).
+- `Mark` resolves the initiative material automatically from `materialForSymbol(symbol)` (`@hmziq/brand-core/family`); pass `material={null}` to force a bare tile or `material="<id>"` to override.
+- Favicon and app icon exports (`bun run render-assets --only logos`): personal sites render the dark-default white tile (`#FAFAFA`, `#0A0A0A`, `#F38230`); initiative sites render their stamped ingot.
 
 ### Tuned logos (the logo tweaker)
 

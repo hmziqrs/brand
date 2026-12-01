@@ -204,6 +204,38 @@ const f = (x: number) => Number(x.toFixed(3))
 const pct = (x: number) => `${f(Math.min(1, Math.max(0, x)) * 100)}%`
 const sec = (x: number) => `${f(x)}s`
 
+const ingotScrimByMaterial: Record<string, number> = {
+  "copper-sweep": 0.391,
+  "brushed-alloy": 0.237,
+  "oxide-bloom": 0.23,
+  "carbon-twill": 0.195,
+}
+
+/** Adaptive radial scrim strength for stamped ingot marks (variant 07). */
+export function ingotScrim(material: string): { center: number; edge: number } {
+  const center = ingotScrimByMaterial[material] ?? 0.34
+  return { center: f(center), edge: f(center * 0.38) }
+}
+
+/** CSS styles for the default stamped ingot mark (variant 07: adaptive radial scrim, 1px milled coin rim, white ink). */
+export function ingotStyle(material: string, src: string, size = 20): Record<string, string> {
+  const { center, edge } = ingotScrim(material)
+  const scrim = `radial-gradient(circle at 50% 50%, rgb(0 0 0 / ${center}) 8%, rgb(0 0 0 / ${edge}) 100%)`
+  const styles: Record<string, string> = {
+    backgroundImage: `${scrim}, url(${JSON.stringify(src)})`,
+    backgroundSize: "100% 100%, auto 182%",
+    backgroundPosition: "0 0, 0% 0%",
+    backgroundRepeat: "no-repeat",
+    backgroundColor: "rgb(10 10 10)",
+    color: "rgb(250 250 250)",
+    boxShadow: "inset 1px 1px 0 rgb(255 255 255 / 0.26), inset -1px -1px 0 rgb(0 0 0 / 0.42)",
+  }
+  if (size > 20) {
+    styles.textShadow = "0 0.012em 0.045em rgb(0 0 0 / 0.55)"
+  }
+  return styles
+}
+
 /**
  * The movement for a look: CSS variables for the logo's root, the keyframes
  * they name, and for "type", one keyframes name per letter (`letters` is how

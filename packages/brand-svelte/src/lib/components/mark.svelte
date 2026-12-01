@@ -5,7 +5,8 @@
 -->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
+	import { materialForSymbol } from "@hmziq/brand-core/family";
+	import { ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
 	import LogoLetters from "./logo-letters.svelte";
@@ -17,6 +18,8 @@
 		symbol,
 		/** Width and height in pixels. The letters scale with it. */
 		size = 20,
+		/** Override the default initiative material for this mark (`null` for bare tile). */
+		material,
 		/** A look from the logo tweaker. Leave it out for the brand's own mark. */
 		look,
 		/** Holds a moving look still where it is. */
@@ -27,6 +30,7 @@
 	}: {
 		symbol: string;
 		size?: number;
+		material?: string | null;
 		look?: Partial<LogoLook>;
 		paused?: boolean;
 		class?: string;
@@ -34,6 +38,9 @@
 	} & Record<string, unknown> = $props();
 
 	const l = $derived(look ? { ...logoDefaults, ...look } : undefined);
+	const resolvedMaterial = $derived(material === undefined ? materialForSymbol(symbol) : material);
+	const ingotSrc = $derived(resolvedMaterial ? shaderPosters[resolvedMaterial]?.src : undefined);
+	const ingot = $derived(!l && resolvedMaterial && ingotSrc ? ingotStyle(resolvedMaterial, ingotSrc, size) : undefined);
 	const motion = $derived(l ? logoMotion(l, [...symbol].length) : undefined);
 	const styles = $derived(
 		l && motion
@@ -45,9 +52,14 @@
 {#if !l}
 	<span
 		data-slot="mark"
+		data-material={ingot ? resolvedMaterial : undefined}
 		aria-hidden="true"
-		style={styleText({ fontSize: `${size}px`, ...style })}
-		class={cn("inline-grid size-[1em] shrink-0 place-items-center rounded-[22%] bg-foreground leading-none font-semibold tracking-[-0.02em] text-background", className)}
+		style={styleText({ fontSize: `${size}px`, ...ingot, ...style })}
+		class={cn(
+			"inline-grid size-[1em] shrink-0 place-items-center rounded-[22%] leading-none font-semibold tracking-[-0.02em]",
+			!ingot && "bg-foreground text-background",
+			className,
+		)}
 		{...rest}
 	>
 		<span class="inline-flex items-baseline text-[0.42em]">{symbol}<i class="ml-[0.07em] inline-block size-[0.3em] bg-mark-square" ></i></span>
