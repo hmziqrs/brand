@@ -1,5 +1,3 @@
-<!-- A career as a rail: one thin line through the years, a ring on it for each place with the year big
-     under it, the dates, the name, the role and a line. The place someone is now has an orange ring. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { ExperienceRole } from "$brand/blocks/site/company-types.js";

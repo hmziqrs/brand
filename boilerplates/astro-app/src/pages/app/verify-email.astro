@@ -6,12 +6,6 @@ import AppDocument from "../../components/app/app-document.astro";
 import { currentUser } from "@hmziq/brand-core/app/demo-data";
 import type { FormResult } from "$brand/blocks/app/auth/types";
 
-/*
- * The verify-email page (app-blocks.md, phase 10): a six-digit code that
- * submits itself once complete. The code "000000" is the scripted failure and
- * "123456" verifies. The address comes with the sign-up redirect, or defaults
- * to the demo's current user.
- */
 const action = Astro.getActionResult(actions.verifyEmail);
 
 let result: FormResult;

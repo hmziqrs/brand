@@ -5,13 +5,6 @@ import type { Channel, FaqItem, LegalDoc, PostItem, Release } from "./types.js";
 import type { TerminalLineData } from "$brand/components/terminal-line.js";
 import { shareIcons } from "./share-icons.js";
 
-/*
- * Example content for the content blocks' stories, word for word across
- * both kits so a story lines up with its twin in `bun run compare`. Stories
- * only; nothing in the kit reads this at runtime.
- */
-
-/** claude-multi's topics, one color each. */
 const topicTones: Record<string, Tone> = { Models: "blue", MCP: "purple", Routing: "teal", "Deep dive": "pink" };
 export const topicTone = (topic: string): Tone | undefined => topicTones[topic];
 

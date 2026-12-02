@@ -1,9 +1,6 @@
 /*
- * An isometric field of voxel columns in the page's grays, a few raised by
- * noise. Under the cursor over the pointer host the columns rise into a ridge
- * and heat to oxide, with deep oxide sides; while the cursor is away a ghost
- * drifts along the right of the box. Still for reduced motion, redrawn as the
- * cursor moves.
+ * Isometric voxel columns in the page's grays; under the cursor they rise into an oxide
+ * ridge. Still for reduced motion.
  */
 import { mix, mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise, type RGB } from "./canvas"
 

@@ -14,14 +14,6 @@ import ReleaseTimeline from "$brand/blocks/content/release-timeline.astro";
 import { shareIcons } from "$brand/blocks/content/share-icons";
 import type { Release } from "$brand/blocks/content/types";
 
-/*
- * A résumé page: the name, role and about lines with the contacts and
- * downloads beside them, the experience on the changelog's thin-ring rail
- * beside a sticky heading, skills as Tag pills, the projects as picture cards
- * with a filter. Printing drops the chrome, the drawings and the buttons and
- * sets it black on white.
- */
-
 interface Props {
   data: CvData;
   class?: string;

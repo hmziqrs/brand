@@ -1,8 +1,3 @@
-<!--
-  The sign-up page (app-blocks.md, phase 5): the centered AuthLayout, one
-  form around SignUpForm with its password rules, posted to the page's
-  action with use:enhance.
--->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
@@ -15,14 +10,11 @@
 	import type { PageProps } from './$types';
 
 	let { form: action }: PageProps = $props();
-	// What a post with no JavaScript sent back, read once while the page sets up.
 	function seeded() {
 		return seededAction(action);
 	}
 	const seed = seeded();
 
-	// The Google provider's way back in: its endpoint redirects here with
-	// provider=google, and the failure reads like any form error.
 	const google = page.url.searchParams.get('provider') === 'google';
 
 	let pending = $state(false);

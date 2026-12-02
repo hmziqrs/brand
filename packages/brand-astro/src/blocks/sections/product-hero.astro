@@ -4,25 +4,11 @@ import CommandBox from "$brand/components/command-box.astro";
 import Container from "$brand/blocks/site/container.astro";
 import AccentTitle from "./accent-title.astro";
 
-/*
- * The hero for one tool or app: the words sell it, an install command gets
- * it, and the visual is the product working. split puts the words left and
- * the visual right; centered stacks them. A stage fills the whole width
- * behind it, with a reading layer of the page color behind the words (a fade
- * from the left for split, a soft oval for centered); contents sit in the
- * wide Container. Slots: eyebrow (above the title), actions (the buttons),
- * note (under the install command), visual (the product working) and stage
- * (a full-width background: MaterialWash, MaterialGrid, …).
- */
-
 interface Props {
   title: string;
-  /** The part of the title in oxide. */
   accent?: string;
   lede: string;
-  /** The install command, with a copy button. */
   install?: string;
-  /** A line above the install command. */
   installLabel?: string;
   layout?: "split" | "centered";
   class?: string;

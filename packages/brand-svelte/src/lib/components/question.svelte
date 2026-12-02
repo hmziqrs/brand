@@ -1,8 +1,3 @@
-<!--
-  One question that opens to show its answer. The ring fills in when it's
-  open. Built on <details>, so it works without JavaScript and with
-  find-in-page.
--->
 <script lang="ts">
 	import Minus from "@lucide/svelte/icons/minus";
 	import Plus from "@lucide/svelte/icons/plus";

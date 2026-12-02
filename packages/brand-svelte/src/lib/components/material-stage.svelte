@@ -1,5 +1,3 @@
-<!-- A product screen or code shown on a material: the content sits in a solid window with an
-     optional title bar, or brings its own surface (none). For words on glass, use MaterialCard. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";

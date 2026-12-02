@@ -1,10 +1,3 @@
-<!--
-  The foot of a settings form: what state the form is in, on the left, and
-  Cancel plus Save on the right. Save is a real submit button; the page owns
-  the <form> and the submit. With no JavaScript the page can't know the form
-  is dirty, so the server render keeps Save enabled and hides the unsaved
-  line; the browser disables Save once it can see the form is clean.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Marker from "$brand/components/marker.svelte";
@@ -41,18 +34,15 @@
 		class?: string;
 	} = $props();
 
-	// Effects run in the browser only: the server render (and a page with no
-	// JavaScript) keeps Save enabled, and hydration disables it when the form
-	// is clean. An error keeps it enabled, so the save can be tried again.
+	// Effects run in the browser only: the server render (and a page with no JavaScript) keeps Save
+	// enabled, and hydration disables it when the form is clean. An error keeps it enabled.
 	let inBrowser = $state(false);
 	$effect(() => {
 		inBrowser = true;
 	});
 	const saveDisabled = $derived(pending || (!error && inBrowser && !dirty));
 
-	// "Saved" shows for four seconds and then goes quiet, while the page
-	// keeps `saved` as it is. It starts from the prop so the server render
-	// (and a page with no JavaScript) shows it too.
+	// "Saved" starts from the prop so the server render (and a page with no JavaScript) shows it too.
 	let savedVisible = $state(saved);
 	$effect(() => {
 		if (!saved) {

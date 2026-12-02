@@ -1,5 +1,3 @@
-<!-- Numbered steps as outline cards side by side: a big number and word, a live demo of the step in
-     the middle, then what happens in it. -->
 <script lang="ts" module>
 	export type StepCard = {
 		/** The step's number; two digits from the order when left out. */

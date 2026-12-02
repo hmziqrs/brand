@@ -1,4 +1,3 @@
-<!-- A link to copy, in the command bar's outline: the address without https://, then Copy link. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import CopyButton from "$brand/components/copy-button.svelte";

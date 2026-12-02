@@ -1,6 +1,3 @@
-<!-- A site's 404 page: the status, title and way home on the left, and the status drawn in dots on the right that
-     fly in, push away from the cursor and heat to oxide; below, the pages that answer most of what brings people
-     here as thin-ring picture cards. -->
 <script lang="ts">
 	import type { NotFoundPageData } from '@hmziq/brand-core/not-found-page';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';

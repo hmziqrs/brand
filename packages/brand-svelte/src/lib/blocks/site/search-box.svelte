@@ -1,4 +1,3 @@
-<!-- A search box that filters as you type. A line, no fill. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Search from "@lucide/svelte/icons/search";

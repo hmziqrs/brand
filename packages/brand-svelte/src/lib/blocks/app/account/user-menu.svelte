@@ -1,10 +1,3 @@
-<!--
-  The account menu: who's signed in, where their settings live, the choice
-  of light or dark, and signing out. The trigger shows the avatar (initials
-  when there's no photo), the name and the email; inside a collapsed sidebar
-  only the avatar stays. The sign-out control is a snippet so the page can
-  post to its own sign-out endpoint — a real form, not a link.
--->
 <script lang="ts">
 	import * as DropdownMenu from "$brand/ui/dropdown-menu/index.js";
 	import * as Avatar from "$brand/ui/avatar/index.js";
@@ -32,17 +25,11 @@
 		class?: string;
 	} = $props();
 
-	// Inside the shell's sidebar these links render in the mobile sheet, so
-	// choosing one closes it the way shell-nav's links do — the menu's items
-	// are portaled outside the sheet, so the shell can't catch the click for
-	// them; only a component inside the provider can reach its context. Else
-	// (the top layout's header, the stories) there is no sidebar context and
-	// this is a no-op. The theme items and the sign-out form aren't links,
-	// so they leave the sheet alone.
+	// Inside the sidebar these links render in the mobile sheet and close it, but the menu's items
+	// are portaled outside the sheet, so only a component inside the provider can reach its context.
 	const sidebar = useSidebar();
 	const closeMobile = () => sidebar?.setOpenMobile(false);
 
-	// Two letters stand for the name when there's no photo.
 	const initials = $derived(
 		user.name
 			.split(/\s+/)
@@ -53,8 +40,8 @@
 			.toUpperCase(),
 	);
 
-	// A menu item rendered as a link: the stock item's classes, written out
-	// because a child snippet takes the styling with it.
+	// A menu item rendered as a link: the stock item's classes, written out because a child
+	// snippet takes the styling with it. Tailwind needs each class whole in source.
 	const itemClass =
 		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 </script>

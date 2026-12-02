@@ -1,8 +1,3 @@
-<!-- A post page's article on the wide Container: the wide PostHeader with the post's drawing as its
-     cover, then the contents rail, sticky beside the reading column: the intro, a TL;DR box, the
-     sections with their paragraphs, lists, code and links out, one line pulled out on an oxide card,
-     the share bar and the byline with its links. Related posts close it as picture cards, or as
-     ringed text cards when they have no drawing. -->
 <script lang="ts">
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";

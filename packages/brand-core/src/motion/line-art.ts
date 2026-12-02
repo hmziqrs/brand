@@ -1,8 +1,6 @@
 /*
- * Line drawings for picture cards: twenty kinds of thin-line pictures in a
- * 320×200 box, eight of them the post drawings a blog puts on its cards and
- * covers. The part nearest the cursor lights in oxide; at rest, and for
- * reduced motion, each kind shows its resting picture.
+ * Thin-line pictures for picture cards in a 320×200 box; the part nearest the cursor lights
+ * in oxide. Reduced motion and rest show each kind's resting picture.
  */
 
 /** The post drawings: a laptop, a request client, modules, a plan beside its code, a queue, tools, a media pipeline and endpoints. */

@@ -9,25 +9,14 @@ import FooterColumns, { type FooterColumn } from "$brand/components/footer-colum
 import FooterFamily from "$brand/components/footer-family.astro";
 import FooterSocials from "$brand/components/footer-socials.astro";
 
-/*
- * A personal footer that closes the page the way the personal hero opens
- * it: the columns and the family up top, then a band of the diagonal hatch
- * around the name in the dot font, both bending away from the cursor. An
- * optional contact button and icon links.
- */
-
 interface Props {
   /** The name: the wordmark, and the dot name (lowercase letters, digits, - . > _ and ■). */
   site: string;
-  /** After the wordmark in small type. */
   maker?: string;
-  /** Where the wordmark links to. */
   href?: string;
   tagline: string;
   columns: FooterColumn[];
-  /** An outline button under the tagline: "Get in touch". */
   contact?: { label: string; href: string };
-  /** Icon links: GitHub, LinkedIn, X, Email, … */
   socials?: { label: string; href: string }[];
   legal?: string;
   class?: string;

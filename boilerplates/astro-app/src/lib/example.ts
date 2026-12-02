@@ -15,13 +15,6 @@ import type { Channel, Release, ReleaseLink } from '$brand/blocks/content/types'
 import type { AboutEssayData, ContactDirectData, ContactPerson } from '$brand/blocks/site/company-types';
 import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from '$brand/blocks/site/pricing-types';
 
-/*
- * Example content for every page, in the shape the kit's pieces take. Every
- * word here is copy to replace: it exists to show the layout, not to say
- * anything. svelte-app carries the same words in its own src/lib/example.ts;
- * keep the two in step.
- */
-
 export const site = {
 	name: 'example',
 	maker: 'by hmziq',
@@ -78,7 +71,6 @@ export const footerSocials = [
 	{ label: 'RSS', href: '/blog' }
 ];
 
-/** The landing page. */
 export const landing = {
 	hero: {
 		eyebrow: 'Example',
@@ -131,7 +123,6 @@ export const landing = {
 	}
 };
 
-/** The blog's topics, one color each. */
 const tones: Record<string, Tone> = { Engineering: 'blue', Design: 'purple', Notes: 'teal', 'Deep dive': 'pink' };
 export const topicTone = (topic: string): Tone | undefined => tones[topic];
 
@@ -146,7 +137,6 @@ export const author = {
 	]
 };
 
-/** The changelog: newest first. */
 export const releases: Release[] = [
 	{
 		v: '0.4.0',
@@ -204,7 +194,6 @@ export const changelog = {
 	] satisfies ReleaseLink[]
 };
 
-/** The pricing page. Every number is an example. */
 const hero: PricingHeroData = {
 	title: 'Example pricing, written down before it ships.',
 	accent: 'written down before it ships.',
@@ -304,7 +293,6 @@ export const pricing = {
 	href: '/contact'
 };
 
-/** The FAQ: a few questions under four topics. */
 export const faqData: FaqPageData = {
 	intro: {
 		reviewed: '2026-10-31',
@@ -328,7 +316,6 @@ export const faqData: FaqPageData = {
 	]
 };
 
-/** The legal pages. */
 const issues = 'https://github.com';
 
 export const privacy: LegalDoc = {
@@ -514,6 +501,5 @@ export const aboutData: AboutEssayData = {
 	person
 };
 
-/** The old FAQ and contact lists, still read by the /kit gallery's content page. */
 export const faq: [string, string, string][] = faqData.entries.map((e) => [e.topic, e.q, String(e.blocks.find((b) => b[0] === 'p')?.[1] ?? '')]);
 export const channels: Channel[] = contactData.channels;

@@ -6,22 +6,11 @@ import Marker from "$brand/components/marker.astro";
 import BrandIcon from "$brand/components/brand-icon.astro";
 import type { Channel } from "./types";
 
-/*
- * The ways to reach someone, one row per channel: an icon tile, the name,
- * one line on what it is for, and "Open" with an arrow. An email channel
- * opens the reader's mail app (its href is a mailto:) and its address never
- * appears in the page's text — the note says what the channel is, not where
- * it points. As cards, each channel is its own card in a grid, the one to
- * use first in solid oxide.
- */
-
 interface Props {
   channels: Channel[];
-  /** The words under the list, with an orange ring before them. */
   note?: string;
   /** list is one ruled row per channel; cards is a separate card for each. */
   variant?: "list" | "cards";
-  /** The columns of the cards from lg up. */
   cols?: 2 | 4;
   class?: string;
 }
@@ -75,7 +64,6 @@ const external = (href: string) => !href.startsWith("mailto:");
   <ul class="border-t">
     {
       channels.map((channel) => {
-        // A Lucide line icon, or another company's logo as `{ path }`.
         const logo = typeof channel.icon === "object" ? channel.icon : undefined;
         const Icon = typeof channel.icon === "function" ? channel.icon : undefined;
         return (

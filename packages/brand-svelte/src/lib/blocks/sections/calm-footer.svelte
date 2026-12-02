@@ -1,6 +1,3 @@
-<!-- A quiet footer for reading: the wordmark, one line and an email box, the columns, the family,
-     icon links and an optional text link, over a faint hatch that bends toward the cursor. It
-     never competes with the text above it. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";

@@ -3,24 +3,9 @@ import { List } from "@lucide/astro";
 import { cn } from "$brand/utils";
 import Toc, { type TocItem } from "$brand/components/toc.astro";
 
-/*
- * A post's "On this page" list, fed by its anchored headings (the Markdown
- * heading-anchor plugin, or the page's own ids). `inline` (the default) is
- * the lab's bordered box under the cover, its links in two columns on wide
- * screens. `float` is the pill that follows the reader: the current section
- * on it, the whole list a keypress away. `left` and `right` are the sticky
- * columns, for pages that give the contents a margin of its own. `rail` is
- * the wide post page's column: a mono label, then a line per section on its
- * own rule, the one you're reading in oxide; the page makes it sticky.
- *
- * Every variant watches the page with core's scroll spy and moves the
- * orange ring to the heading you're reading.
- */
-
 interface Props {
   items: TocItem[];
   variant?: "inline" | "float" | "left" | "right" | "rail";
-  /** The list's name, for the box heading and screen readers. */
   label?: string;
   class?: string;
 }
@@ -86,9 +71,8 @@ const { items, variant = "inline", label = "On this page", class: className } = 
 }
 
 <script>
-  // The way Starwind's own components run: find elements by their data-slot,
-  // initialize them, and do it again after a view transition. One scroll spy
-  // per list; the pill keeps its label in step with the same callback.
+  // The way Starwind's own components run: find elements by their data-slot, initialize them, and
+  // do it again after a view transition. One scroll spy per list.
   import { scrollSpy } from "@hmziq/brand-core/scroll-spy";
 
   const stop = new WeakMap<HTMLElement, () => void>();
@@ -120,8 +104,6 @@ const { items, variant = "inline", label = "On this page", class: className } = 
     for (const root of document.querySelectorAll<HTMLElement>("[data-slot='post-contents']")) stop.get(root)?.();
   });
 
-  // The pill: the button opens and closes the list, a link or Escape closes
-  // it. Delegated, so it survives view transitions.
   const setOpen = (root: HTMLElement, open: boolean) => {
     root.querySelector<HTMLElement>("[data-float-list]")?.toggleAttribute("hidden", !open);
     root.querySelector<HTMLElement>("[data-float-button]")?.setAttribute("aria-expanded", String(open));

@@ -1,8 +1,3 @@
-/*
- * Shell commands, highlighted the way people scan them: the program in the
- * function color, flags in the keyword color, quoted text in the string
- * color. The same --code-* tokens Shiki uses for everything else.
- */
 const shellToken = /("(?:[^"\\]|\\.)*")|(\s--?[\w-]+)/g;
 
 export type ShellPart = { text: string; tone?: "function" | "string" | "keyword" };

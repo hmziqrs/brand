@@ -12,12 +12,8 @@ import { headingAnchor } from "../src/markdown/heading-anchor"
 import { table } from "../src/markdown/table"
 
 /*
- * The sample post (test/sample.md) uses every row of the Markdown table in
- * docs/content-blocks.md, step 1. These tests hold the markup it has to render
- * to: the classes are the lab's notice.tsx, code-block.tsx and data-table.tsx
- * exactly as React renders them, so Markdown pages and component pages come
- * out the same. The pipeline is the one both kits run: remark-gfm in, the
- * core plugins, HTML out.
+ * Markup the Markdown plugins must render, from test/sample.md (every row of the table in
+ * docs/content-blocks.md). Pipeline: remark-gfm in, the core plugins, HTML out.
  */
 
 let sample = ""

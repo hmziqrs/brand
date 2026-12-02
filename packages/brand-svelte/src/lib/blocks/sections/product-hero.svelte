@@ -1,7 +1,3 @@
-<!-- The hero for one tool or app: the words sell it, an install command gets it, and the visual is
-     the product working. split puts the words left and the visual right; centered stacks them. A
-     stage fills the whole width behind it, with a reading layer of the page color behind the words
-     (a fade from the left for split, a soft oval for centered); contents sit in the wide Container. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

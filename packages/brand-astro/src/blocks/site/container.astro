@@ -4,8 +4,6 @@ import { cn } from "$brand/utils";
 
 const widths = { narrow: "max-w-[46rem]", default: "max-w-5xl", wide: "max-w-[82rem]" } as const;
 
-/* The page's column. Narrow for reading (posts, legal), wide for docs. */
-
 interface Props extends Omit<HTMLAttributes<"div">, "children"> {
   size?: keyof typeof widths;
 }

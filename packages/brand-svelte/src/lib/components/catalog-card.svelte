@@ -1,6 +1,3 @@
-<!-- One entry in a catalog you pick from: an icon in a ring and a Tag (its command or code) on top, the
-     name and one line, then key and value rows with each value in a mono Tag. A button: picking it
-     rings it in oxide and fills its icon. -->
 <script lang="ts" module>
 	export type CatalogItem = {
 		/** What picking it reports. */

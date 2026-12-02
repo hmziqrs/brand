@@ -1,9 +1,7 @@
 /*
- * A title whose letters resolve in from a blur, from the middle out, when it
- * scrolls into view, then shimmer in the accent one after another; letters
- * near the cursor glow. The look is resolve-title.css; markup puts each
- * letter in a [data-ch] span with --i (its index), --o (its offset from the
- * middle) and --d (that offset's size) on it.
+ * Title letters resolve in from a blur, middle out, on scroll-in, then shimmer in the accent one
+ * after another; letters near the cursor glow. Look: resolve-title.css. Each letter is a
+ * [data-ch] span with --i (index), --o (offset from the middle) and --d (that offset's size).
  */
 
 export type TitleLetter = { c: string; i: number; off: number }

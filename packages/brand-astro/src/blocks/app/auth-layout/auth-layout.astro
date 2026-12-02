@@ -2,20 +2,6 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "$brand/utils";
 
-/*
- * The frame of an auth page: no shell, no nav, one small column with the
- * brand at the top, the title, the form, and the legal links at the foot.
- * The centered variant is the whole page; the split variant holds the form
- * on the left and an aside on the right from md (the product's rings, never
- * text on top). Below md the split is the centered page with the aside
- * hidden. The page brings its own <form> as the default slot.
- *
- * The layout is the page's <main> either way: an auth page has no shell, so
- * this column is the one content region the document has — without it the
- * whole page sat in no landmark (the region and landmark-one-main axe
- * findings on the demo's auth pages).
- */
-
 interface Props extends HTMLAttributes<"main"> {
   variant?: "centered" | "split";
   title: string;
@@ -24,8 +10,6 @@ interface Props extends HTMLAttributes<"main"> {
 
 const { variant = "centered", title, description, class: className, ...rest } = Astro.props;
 
-// One column either way: brand, title, the form, then the footer at the
-// foot of the viewport, where terms links belong.
 const column = "flex w-full max-w-sm flex-col px-4 py-10 md:py-14";
 
 const hasAside = Astro.slots.has("aside");

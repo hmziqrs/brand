@@ -1,7 +1,4 @@
 <script lang="ts">
-	// The landing page for a product site: ProductHero centered over a
-	// MaterialWash, a catalog, the steps and the stat tiles. Every word is
-	// example copy (lib/example.ts): replace it with the project's own.
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { siGithub } from 'simple-icons';
 	import SiteHead from '$brand/blocks/site/site-head.svelte';

@@ -8,10 +8,8 @@ export type Workspace = {
   href: string;
 };
 
-/** The choice of color scheme, as the user menu takes it. */
 export type Theme = "light" | "dark" | "system";
 
-/** A place in the user menu. */
 export type UserMenuItem = {
   label: string;
   href: string;

@@ -1,6 +1,3 @@
-<!-- A playful footer that opens on the site's name built from ■ □ ○ ◎ glyphs, which the cursor
-     pushes apart and heats into oxide squares, with calm columns, the family and icon links
-     underneath. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";

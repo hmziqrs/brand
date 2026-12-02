@@ -1,4 +1,3 @@
-<!-- The row of notes under the buttons; each one a HeroNote. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

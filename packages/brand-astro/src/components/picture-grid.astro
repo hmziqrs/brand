@@ -2,20 +2,11 @@
 import { cn } from "$brand/utils";
 import PictureCard, { type PictureItem } from "./picture-card.astro";
 
-/*
- * Picture cards in a grid of one, two or three columns. With `filter` set,
- * pills above it narrow the cards to one group (each item's `group`),
- * counting what each pill holds, and the cards slide to their new places.
- * A pick bubbles a `picture-filter` event with the group.
- */
-
 interface Props {
   items: PictureItem[];
-  /** The link for items without their own. */
   href?: string;
   /** The pills' label for screen readers ("Where it runs"); set it to show the pills. */
   filter?: string;
-  /** The pill that shows everything. */
   all?: string;
   class?: string;
 }

@@ -3,25 +3,14 @@ import { cn } from "$brand/utils";
 import BrandIcon from "./brand-icon.astro";
 import Tag from "./tag.astro";
 
-/*
- * One entry in a catalog you pick from: an icon in a ring and a Tag (its
- * command or code) on top, the name and one line, then key and value rows
- * with each value in a mono Tag. A button: picking it rings it in oxide and
- * fills its icon, unpicks the others in its [data-catalog] group (else its
- * parent) and bubbles a `catalog-pick` event with its id.
- */
-
 export type CatalogItem = {
-  /** What picking it reports. */
   id: string;
   title: string;
   line?: string;
-  /** The oxide Tag at the top right: a command, a code. */
   tag?: string;
   rows?: { label: string; value: string }[];
   /** A logo from `simple-icons`, or any `{ path }` in its 24×24 box. */
   icon?: { path: string };
-  /** One letter in place of a logo. */
   letter?: string;
   /** What the button says to screen readers, when the title alone doesn't. */
   label?: string;

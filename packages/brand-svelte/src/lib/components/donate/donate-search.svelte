@@ -1,4 +1,3 @@
-<!-- Filters coins by name, ticker or chain ("usdt", "tron", "base"). -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Search from "@lucide/svelte/icons/search";

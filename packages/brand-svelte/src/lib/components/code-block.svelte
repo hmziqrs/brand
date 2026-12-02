@@ -1,7 +1,3 @@
-<!--
-  A block of code in a thin outline, no fill. A label or tabs sit in a bar
-  above it, with the copy button on the right.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize.js";
@@ -76,8 +72,6 @@
 			<CopyButton text={current.code} />
 		</div>
 	{/if}
-	<!-- Focusable, so code wider than the box can be scrolled from the keyboard.
-	     Nothing may sit between <pre> and <code>: inside a pre, whitespace renders. -->
 	<pre
 		id={`${id}-panel`}
 		role={files ? "tabpanel" : undefined}

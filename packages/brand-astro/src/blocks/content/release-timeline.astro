@@ -3,25 +3,10 @@ import { cn } from "$brand/utils";
 import PastReleases from "./past-releases.astro";
 import type { Release } from "./types";
 
-/*
- * The changelog's timeline: one release per line, an orange ring lined up
- * with each version heading and a line joining them down the page. Newest
- * first. The latest release usually stands apart above it, so it is not in
- * the timeline's list — drop it from what you pass, or let `skip` take it.
- * `rail` is the long page's timeline instead: thin rings, the latest one
- * filled, and a line that fills with oxide down to where you read, each
- * ring it passes turning oxide. A function child, `(release, index) =>
- * markup`, sets what each release shows; PastReleases when left out. With
- * `rail`, each line is a `[data-release]` a changelog block can narrow.
- */
-
 interface Props {
   releases: Release[];
-  /** How many releases to skip off the front, for the one shown above. */
   skip?: number;
-  /** Thin rings on a line that fills as you scroll. */
   rail?: boolean;
-  /** The version whose ring is filled, with `rail`. */
   latest?: string;
   class?: string;
 }

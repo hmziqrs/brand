@@ -1,4 +1,3 @@
-<!-- A headline with one phrase of it in oxide (the display shade in light mode). -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

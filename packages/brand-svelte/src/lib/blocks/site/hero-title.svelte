@@ -1,4 +1,3 @@
-<!-- The page's headline. "compact" (the inner-page size) when a product sits beside it. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

@@ -1,11 +1,3 @@
-<!--
-  The overview (app-blocks.md, phase 7): four stat cards in a grid,
-  then the three usage meters. The date range is the header's action and
-  lives in the `range` URL param, so a shared link shows the same numbers;
-  the trend colors follow each stat's `good` direction, not its sign. The
-  demo state switch runs the fake load, and state=limit shows the events
-  meter full, with the message and the way out.
--->
 <script lang="ts">
 	import { page } from '$app/state';
 	import AppPage from '$brand/blocks/app/shell/app-page.svelte';
@@ -30,11 +22,6 @@
 	);
 	const stats = $derived(overview[range]);
 
-	// The range is URL state like everything else: the link carries the demo
-	// state along, so the switch keeps working through a change. It is a
-	// real navigation — the same full load the Astro demo makes on a range
-	// change, keeping the two demos at parity — which keeps this route
-	// inside the two modules the plan allows it ($app/state, $app/forms).
 	function setRange(next: string) {
 		const url = new URL(page.url.href);
 		if (next === '30') url.searchParams.delete('range');
@@ -42,21 +29,15 @@
 		window.location.assign(url.pathname + url.search + url.hash);
 	}
 
-	// state=limit: the events meter stands at its limit, with the message.
 	const events = $derived(
 		load.state === 'limit' ? usage.events.limit : usage.events.used,
 	);
 
-	// The events meter's words, exactly as the meter lands them, to size the
-	// pending sketch's ghost text below (the numbers matter: the wrap the
-	// sketch must stand for is the wrap of the real words).
 	const numbers = new Intl.NumberFormat('en-US');
 	const eventsWords = `${numbers.format(usage.events.used)} of ${numbers.format(usage.events.limit)} ${usage.events.unit}`;
 </script>
 
 <svelte:head>
-	<!-- The document title the axe gate asks for on every demo page, matching
-	     the header's word. -->
 	<title>Overview — svelte-app</title>
 </svelte:head>
 
@@ -72,16 +53,6 @@
 {#snippet loadingGrid()}
 	<div class="flex flex-col gap-6">
 		<SkeletonStats count={4} />
-		<!-- The meters' panel, sketched in the shapes the meters draw: the
-		     bar meters' label, bar and words, and the ring (size-18) with
-		     its two lines beside it for seats. The events meter's label and
-		     words wrap by width — four lines where the shell's sidebar
-		     squeezes the cells, three through the middle widths, two from
-		     lg — a count no fixed rectangle can stand for, so they are
-		     drawn from their own words: invisible text sizes each block
-		     exactly where the real ones wrap, and the Skeleton rides on
-		     top of it. The seats and data-kept words never wrap, so their
-		     blocks stay plain rectangles. -->
 		<div class="grid gap-3 sm:grid-cols-3">
 			<div class="flex flex-col gap-2 rounded-xl border border-border px-4 py-4">
 				<div class="relative text-sm">

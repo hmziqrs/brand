@@ -4,21 +4,12 @@ import Container from "$brand/blocks/site/container.astro";
 import Glass from "$brand/components/glass.astro";
 import ShaderMaterial from "$brand/components/shader-material.astro";
 
-/*
- * A full-width band of material that drifts slowly and shifts under the
- * cursor, with a frosted panel of words on it: a kicker, a title, a lede,
- * square-bulleted points and the actions slot. The default slot adds
- * anything else to the panel. The panel sits right or left in the wide
- * Container; the material holds still for reduced motion.
- */
-
 interface Props {
   preset?: string;
   align?: "left" | "right";
   kicker?: string;
   title?: string;
   lede?: string;
-  /** Short lines, each after an oxide square. */
   points?: string[];
   class?: string;
 }

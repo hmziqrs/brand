@@ -9,29 +9,16 @@ import FooterColumns, { type FooterColumn } from "$brand/components/footer-colum
 import FooterFamily from "$brand/components/footer-family.astro";
 import FooterSocials from "$brand/components/footer-socials.astro";
 
-/*
- * An engineered footer: the install command, an optional status link and
- * the columns up top, then an oxide dither field rising from the bottom edge
- * that the cursor heats, with the site's name standing in it across the full
- * width.
- */
-
 interface Props {
   site: string;
-  /** After the wordmark in small type: "by hmziq". */
   maker?: string;
-  /** Where the wordmark links to. */
   href?: string;
   tagline: string;
   columns: FooterColumn[];
-  /** The install command, with a copy button. */
   command?: string;
-  /** A pill link under the command with a green dot: the latest release. */
   status?: { label: string; href: string };
-  /** Icon links: GitHub, X, … */
   socials?: { label: string; href: string }[];
   legal?: string;
-  /** After the legal line: "Not affiliated with …". */
   aside?: string;
   class?: string;
 }

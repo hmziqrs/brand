@@ -1,6 +1,3 @@
-<!-- The footer as the page's last big moment: always dark, over a blurred copper material under a
-     scrim, with an optional closing line and two buttons, the columns and the family, then the
-     site's name dithered across the full width, drifting and rusting under the cursor. -->
 <script lang="ts">
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";

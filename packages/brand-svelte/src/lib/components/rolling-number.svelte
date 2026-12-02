@@ -1,5 +1,3 @@
-<!-- A number whose digits roll to their new value when it changes, like an odometer. Still for
-     reduced motion; screen readers get the number itself. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

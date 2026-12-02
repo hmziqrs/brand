@@ -2,28 +2,16 @@
 import { cn } from "$brand/utils";
 import "@hmziq/brand-core/book.css";
 
-/*
- * A closed book standing in the page, drawn in 3D: a cover with its title, a
- * spine, page edges, and a back. A mouse over it turns it toward the pointer;
- * a click or tap turns it over. Touch never tilts it, and nothing moves for
- * visitors who ask for reduced motion. Core's mountBooks runs it from the
- * script below.
- */
-
 interface Props {
   title: string;
-  /** The small line at the top of the cover. */
   eyebrow?: string;
-  /** The fine print at the foot of the cover. */
   note?: string;
   tone?: "oxide" | "ink" | "paper";
   /** The thickness, as a share of the book's width. */
   depth?: number;
   /** How it sits with the pointer away: turned this many degrees down, then across. */
   rest?: [number, number];
-  /** Whether the back is showing. */
   turned?: boolean;
-  /** What the button does, for screen readers. */
   label?: string;
   class?: string;
 }

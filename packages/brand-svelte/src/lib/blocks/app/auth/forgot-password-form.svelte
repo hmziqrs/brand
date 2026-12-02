@@ -1,9 +1,3 @@
-<!--
-  The inside of a forgot-password form: the email field and the send button.
-  The page owns the <form>; the action's FormResult comes back as `result`.
-  Once a link is on its way (`sentTo`), the same line says so whether or not
-  the account exists, and the button turns into a resend that counts down.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Notice from "$brand/components/notice.svelte";
@@ -37,11 +31,10 @@
 
 	const emailError = $derived(result?.field === "email" ? result.message : undefined);
 
-	// The resend countdown. It only runs in the browser, so the server render
-	// (and a page with no JavaScript) keeps the button usable; choosing it
-	// restarts the count.
 	let inBrowser = $state(false);
 	let remaining = $state(0);
+	// The countdown runs in the browser only, so the server render (and a page with no JavaScript)
+	// keeps the button usable.
 	$effect(() => {
 		inBrowser = true;
 		if (!resendAfter) return;
@@ -51,8 +44,6 @@
 	});
 	const counting = $derived(inBrowser && sentTo !== undefined && remaining > 0);
 
-	// Focus, in the browser only: the field on load; after a failed submit,
-	// the field the server refused, else the form error's Notice.
 	$effect(() => {
 		if (result?.field) {
 			root.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();

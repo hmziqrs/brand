@@ -1,8 +1,3 @@
-<!--
-  The mark, for favicons, app icons and anywhere the name doesn't fit: the
-  symbol and the orange square on a tile in the opposite of the page color
-  (white on dark pages, black on light ones). No rings.
--->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 	import { materialForSymbol } from "@hmziq/brand-core/family";

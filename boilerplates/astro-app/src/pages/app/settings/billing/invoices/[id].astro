@@ -1,11 +1,6 @@
 ---
 import { billing } from "@hmziq/brand-core/app/demo-data";
 
-/*
- * The demo's download endpoint (app-blocks.md, phase 6): an example text
- * file, because no PDF exists to fetch and no block fetched anything. An
- * unknown id is a 404.
- */
 const invoice = billing.invoices.find((entry) => entry.id === Astro.params.id);
 
 if (!invoice) return new Response("No such invoice.", { status: 404 });

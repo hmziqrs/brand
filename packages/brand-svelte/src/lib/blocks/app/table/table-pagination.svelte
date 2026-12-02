@@ -1,9 +1,3 @@
-<!--
-  The table's foot: which rows are showing, the page size, and the page
-  turns. Page turns are links (they work with no JavaScript, and sit quiet
-  at the ends); the page size is a real select named per_page that hands its
-  form in on change.
--->
 <script lang="ts">
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
 	import ChevronLeft from "@lucide/svelte/icons/chevron-left";

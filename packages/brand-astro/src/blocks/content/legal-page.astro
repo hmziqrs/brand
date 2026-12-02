@@ -11,14 +11,6 @@ import BrandIcon from "$brand/components/brand-icon.astro";
 import LegalSection from "./legal-section.astro";
 import RichBlocks from "./rich-blocks.astro";
 
-/*
- * A site's legal documents on one page: a line-tab switch between them, then
- * the title, the short version, the numbered contents (sticky, following the
- * reader), the sections in one reading column and a sticky rail with the
- * document's closing lines and a button to the other document. Every
- * document is in the HTML and a script shows one.
- */
-
 interface Props {
   docs: LegalDoc[];
   class?: string;

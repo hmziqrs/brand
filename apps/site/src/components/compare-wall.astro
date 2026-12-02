@@ -5,7 +5,6 @@ import AfterPage, { type AfterBusiness } from "./after-page.astro";
 import SlopPage, { type SlopSkin } from "./slop-page.astro";
 
 interface Props {
-  /** Each business with the skin its slop page wears. */
   businesses: readonly (readonly [AfterBusiness, SlopSkin])[];
 }
 

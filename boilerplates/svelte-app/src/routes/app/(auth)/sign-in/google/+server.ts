@@ -1,8 +1,3 @@
-/*
- * The demo's Google sign-in (app-blocks.md, phase 5): the provider link
- * lands here, and Google is "down" — back to the form with the failure in
- * the URL, so it shows with or without JavaScript.
- */
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 

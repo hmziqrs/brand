@@ -9,29 +9,14 @@ import PostMeta from "./post-meta.astro";
 import TopicCards from "./topic-cards.astro";
 import type { PostItem, TopicShelf, TopicTone } from "./types";
 
-/*
- * A blog's front page, magazine style, on the wide Container: a line of
- * facts, a display title and why the blog exists, the post to start with
- * beside its drawing, then the latest posts as picture cards at two sizes
- * with topic chips that filter them, the ones further back as numbered rows
- * that float their drawings, and the topics as cards that filter too. The
- * latest are rendered once per topic and the chips and cards show one;
- * picking a card scrolls back up to them.
- */
-
 interface Props {
-  /** Every post, newest first. */
   posts: PostItem[];
-  /** The title of the post to start with: it leads the page and leaves the latest. */
   lead?: string;
-  /** The blog's topics, in the order the chips and cards show them. */
   topics: string[];
-  /** The topic's color, for the tags, chips and cards. */
   tone?: TopicTone;
   title: string;
   /** The part of the title in oxide; it must appear in the title. */
   accent?: string;
-  /** Why the blog exists, under the title. */
   lede?: string;
   class?: string;
 }

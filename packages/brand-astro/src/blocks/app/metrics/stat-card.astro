@@ -6,22 +6,12 @@ import ErrorState from "$brand/blocks/app/states/error-state.astro";
 import MetricTrend from "./metric-trend.astro";
 import type { MetricTrendProps } from "./types";
 
-/*
- * One number that matters, with its label, its trend, and room for a hint or
- * a small chart. Usually a card in StatGrid; it is an outline card, so it
- * works on its own too. Pending holds its size with a
- * skeleton, error keeps the card and offers a retry while the other cards in
- * the grid stay — one failed number shouldn't take the page down.
- */
-
 interface Props extends HTMLAttributes<"div"> {
   label: string;
   /** Already formatted: "48,210", "42.1%", "1.8 s". */
   value: string;
   trend?: MetricTrendProps;
-  /** One line under the number. */
   hint?: string;
-  /** Makes the whole card a link. */
   href?: string;
   status?: "pending" | "error" | "success";
   /** With no JavaScript, "Try again" is a link: the same URL, asked for again. */
@@ -55,8 +45,6 @@ const Tag = href ? "a" : "div";
   <span class="truncate text-sm text-muted-foreground">{label}</span>
   {
     status === "pending" ? (
-      /* The number and trend bars SkeletonStats draws, so a pending card holds
-         exactly the size the number and the trend will land in. */
       <>
         <Skeleton class="h-8 w-20" />
         <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">

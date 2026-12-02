@@ -5,14 +5,6 @@ import Wordmark from "$brand/components/wordmark.astro";
 import Rings from "$brand/components/rings.astro";
 import Toaster from "$brand/starwind/toast/Toaster.astro";
 
-/*
- * The demo's frame around every auth page (app-blocks.md, phase 5): the
- * AuthLayout block with the demo's own brand, aside and footer, plus the
- * pending face every auth form shows while its post is on the way. Demo
- * scaffolding, not a kit piece — a real site passes its own brand, footer
- * and aside, and posts to its own action.
- */
-
 interface Props {
   variant?: "centered" | "split";
   title: string;
@@ -45,11 +37,6 @@ const { variant = "centered", title, description } = Astro.props;
 <Toaster />
 
 <script>
-  // The pending face every auth form shares (APP-BLOCKS.md, the forms'
-  // behavior): while the post is on its way the button spins and says what
-  // it's doing, and the fields stand down. Each form carries its own pending
-  // words; with no JavaScript the browser simply waits, and the server's
-  // answer says what happened.
   document.addEventListener("submit", (event) => {
     const form = event.target as HTMLFormElement | null;
     if (!form || !form.querySelector("[data-pending-label]")) return;
@@ -59,9 +46,6 @@ const { variant = "centered", title, description } = Astro.props;
 
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
-    // The resting label stands down, so the button says only what it is
-    // doing now ("Signing in…", never "Sign inSigning in…") — the same
-    // replacement the block's own `pending` render makes.
     for (const child of [...button.childNodes]) {
       if (child.nodeType === Node.TEXT_NODE && child.textContent?.trim()) child.remove();
     }
@@ -71,8 +55,6 @@ const { variant = "centered", title, description } = Astro.props;
     spinner.setAttribute("aria-hidden", "true");
     button.prepend(spinner);
     button.append(root.dataset.pendingLabel ?? "Working…");
-    // A beat later: a field disabled during the submit event submits
-    // nothing, and the action needs what was typed.
     window.setTimeout(() => {
       for (const field of form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>("input, select, button")) {
         if (field !== button && field.type !== "hidden") field.disabled = true;

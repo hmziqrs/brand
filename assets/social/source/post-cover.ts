@@ -1,7 +1,4 @@
-// The blog cover template (assets.md phase 5): a 1200×675 cover and a
-// 1200×630 og:image per post — title, date, site mark, no rings (the rule,
-// and the plan's). The sample post in settings proves the template; real
-// covers render from each post's own title and date.
+// Blog cover template: 1200×675 cover and 1200×630 og:image per post. Ring-free.
 import { family } from "../../../packages/brand-core/src/family.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
@@ -10,17 +7,12 @@ type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
 const blog = family.find((s) => s.id === "blog")!
 
-/** One cover: the mark and the site's name top left, the post's title with
- *  its date under it as the big words, the host bottom right. */
 function cover(ctx: RenderCtx, width: number, height: number, title: string, date: string): Buffer {
   const page = ctx.theme.dark
   const pad = 88
   const markSize = 96
   const dateSize = 28
 
-  // The title block, with the date under it, lives in the band between the
-  // mark row and the bottom line, with the same gap on both sides; a long
-  // title shrinks a step at a time until the whole block fits.
   const gap = 44
   const dateGap = 56
   const dateLine = dateSize * 1.2

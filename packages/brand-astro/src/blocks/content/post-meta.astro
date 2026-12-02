@@ -4,11 +4,8 @@ import Tag from "$brand/components/tag.astro";
 import type { Tone } from "@hmziq/brand-core/tones";
 import type { PostItem } from "./types";
 
-/* A post's topic tag and its date, on a card or under the post's own title. */
-
 interface Props {
   post: PostItem;
-  /** The topic's color, looked up from the topic's name. */
   tone?: (topic: string) => Tone | undefined;
   class?: string;
 }

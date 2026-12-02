@@ -2,14 +2,6 @@
 import { Search } from "@lucide/astro";
 import { cn } from "$brand/utils";
 
-/*
- * The docs search, in the header where the lab puts it: a line with the
- * icon and the words "Search the docs", which here is a real field. It
- * filters the pages in the docs menu on the same page as you type, hiding
- * the groups that run empty. ⌘K (or Ctrl-K) focuses it, the way the kbd on
- * the right of the field says.
- */
-
 interface Props {
   label?: string;
   class?: string;
@@ -25,10 +17,8 @@ const { label = "Search the docs", class: className } = Astro.props;
 </div>
 
 <script>
-  // Filters the docs menu's pages as the reader types. The menu and the
-  // search are far apart in the page (header and side column), so the filter
-  // looks at every menu on the page. Delegated, so it survives view
-  // transitions.
+  // The menu and the search are far apart in the page, so the filter looks at every menu on it.
+  // Delegated, so it survives view transitions.
   const filter = (query: string) => {
     const q = query.trim().toLowerCase();
     for (const menu of document.querySelectorAll<HTMLElement>("[data-slot='docs-menu']")) {
@@ -36,7 +26,6 @@ const { label = "Search the docs", class: className } = Astro.props;
         const hit = !q || (item.textContent ?? "").toLowerCase().includes(q);
         item.toggleAttribute("hidden", !hit);
       }
-      // A group with nothing left in it goes too, and so does its title.
       for (const group of menu.querySelectorAll<HTMLElement>("[data-docs-group]")) {
         const any = [...group.querySelectorAll<HTMLElement>("[data-docs-page]")].some((item) => !item.hidden);
         group.toggleAttribute("hidden", !any);
@@ -49,7 +38,6 @@ const { label = "Search the docs", class: className } = Astro.props;
     if (field) filter(field.value);
   });
 
-  // ⌘K / Ctrl-K focuses the field, as the kbd beside it says.
   document.addEventListener("keydown", (event) => {
     if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
     const field = document.querySelector<HTMLElement>("[data-docs-search]");

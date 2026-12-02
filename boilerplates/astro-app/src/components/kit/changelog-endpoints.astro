@@ -1,10 +1,6 @@
 ---
 import { cn } from "$brand/utils";
 
-// The addresses blog.hmziq.rs 0.0.2 added, with what each returns on the
-// live blog. Each tab is a spot; pointing at a tab previews it, and a change
-// that names a tab shows it.
-
 type Tab = { path: string; spot: string; kind: "md" | "json" | "docs" };
 
 const tabs: Tab[] = [

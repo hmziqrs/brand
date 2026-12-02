@@ -1,8 +1,3 @@
-<!--
-  The forgot-password page (app-blocks.md, phase 5): one form around
-  ForgotPasswordForm. Once the link is sent, the same line says so whatever
-  the address was, and the button turns into the counting resend.
--->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import AuthFrame from '#lib/auth-frame.svelte';
@@ -11,14 +6,11 @@
 	import type { PageProps } from './$types';
 
 	let { form: action }: PageProps = $props();
-	// What a post with no JavaScript sent back, read once while the page sets up.
 	function seeded() {
 		return seededAction(action);
 	}
 	const seed = seeded();
 
-	// How long the resend waits. A resend restarts the count in the block;
-	// a fresh page-load render starts it from here.
 	const RESEND_AFTER = 30;
 
 	let pending = $state(false);

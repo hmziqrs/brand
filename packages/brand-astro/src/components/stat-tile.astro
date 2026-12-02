@@ -3,24 +3,14 @@ import "@fontsource/doto";
 import { cn } from "$brand/utils";
 import CornerRings from "./corner-rings.astro";
 
-/*
- * One number that matters, big at the top of a card, with what it counts at
- * the foot. Oxide is the solid orange card (one per row), outline the thin
- * ring. The dot flavour sets the number in the dot face, taller, with a
- * detail line under the label.
- */
-
 interface Props {
   value: string;
   label: string;
-  /** A line under the label. */
   detail?: string;
   tone?: "outline" | "oxide";
   /** The number's face: the sans, or the dot face. */
   digits?: "sans" | "dot";
-  /** The number in oxide, on an outline card. */
   accent?: boolean;
-  /** Corner rings drawn from this name, on an oxide card. */
   rings?: string;
   class?: string;
 }

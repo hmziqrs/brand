@@ -3,32 +3,19 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import { lineArtKinds, type LineArtKind } from "@hmziq/brand-core/motion/line-art";
 
-/*
- * The content collections (docs/content-blocks.md, step 3): posts and docs
- * written in Markdown, rendered through core's plugins — the callout, the
- * heading anchor, the code meta and the table — which astro.config.ts wires
- * into every collection's pipeline with the built-in highlighter off. A
- * post's line drawing comes from its frontmatter.
- */
-
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
   schema: z.object({
     title: z.string(),
     summary: z.string().optional(),
-    /** The display date: "May 10, 2026". */
     date: z.string(),
     /** For ordering the list: newest first. */
     pubDate: z.coerce.date(),
-    /** "4 min read". */
     readingTime: z.string().optional(),
     /** "May 18, 2026", when the post changed after publishing. */
     updated: z.string().optional(),
-    /** The post's category, as a colored tag. */
     topic: z.string().optional(),
-    /** The post's line drawing: its picture on cards and its cover. */
     art: z.enum(lineArtKinds as [LineArtKind, ...LineArtKind[]]).optional(),
-    /** Who wrote it. hmziq by default. */
     author: z.string().optional(),
   }),
 });
@@ -37,11 +24,8 @@ const docs = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/docs" }),
   schema: z.object({
     title: z.string(),
-    /** One sentence on what the page covers. */
     lede: z.string().optional(),
-    /** The menu group the page sits in; the first group has none. */
     section: z.string().nullable().default(null),
-    /** Where the page sits in the menu. */
     order: z.number(),
   }),
 });

@@ -1,14 +1,3 @@
-<!--
-  A release's changes (the lab's changelog). `grouped` (the default) is the
-  lab's: one row per kind, the tag in a column on the left and the changes
-  beside it. `tagged` runs them into one list with the tag before each
-  change. `columns` gives each kind a column. `tabs` puts the kinds in the
-  code block's tabs. And `summary` shows the first change only, with a
-  button that shows the rest — the one the past releases on a timeline use.
-  A change keeps its **bold** lead, `code` and links, and its nested lines.
-  With `spots`, a change that names a part of the release's picture lights
-  its dot and sets `spot` while you point at it.
--->
 <script lang="ts">
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
 	import ChevronUp from "@lucide/svelte/icons/chevron-up";
@@ -44,7 +33,6 @@
 	const dots = "absolute top-[0.6em] left-0 size-1.5 rounded-full border transition-colors motion-reduce:transition-none";
 	const count = $derived(changeCount(release));
 
-	/** The tabs variant's picked kind. */
 	let tab = $state(0);
 	const id = nextCodeId();
 	const short = $derived(releaseSummary(release));

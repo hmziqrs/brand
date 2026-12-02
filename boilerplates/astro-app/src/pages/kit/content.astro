@@ -1,11 +1,4 @@
 ---
-// The content-page blocks, each in the states it ships: the blog, docs,
-// changelog, FAQ, legal, contact and 404 groups, and the interactive landing
-// pieces. The whole pages built from them are the example pages (blog,
-// docs, changelog, faq, privacy, terms, about, contact, 404, components);
-// this page shows the blocks on their own. The section ids are the pieces'
-// anchors in scripts/pieces.json, which `bun run check:parity` reads, so they
-// are written out in full.
 import Container from "$brand/blocks/site/container.astro";
 import PageIntro from "$brand/blocks/site/page-intro.astro";
 import SiteLayout from "$brand/blocks/site/site-layout.astro";
@@ -113,8 +106,6 @@ const shelf = blogTopics.map((topic) => {
         </div>
         <div class="flex flex-col gap-3">
           <Kicker>Floating pill, on this page now</Kicker>
-          {/* Its own label: two "On this page" navs on one page is a
-              landmark-unique violation, and the gallery shows both variants. */}
           <PostContents items={toc} variant="float" label="On this page, floating" />
         </div>
         <div class="flex flex-col gap-3">

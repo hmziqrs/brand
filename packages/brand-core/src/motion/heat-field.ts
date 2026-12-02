@@ -1,8 +1,7 @@
 /*
- * An ordered-dither field of small squares rising from the bottom of its box
- * in slow waves. The cursor, anywhere on the page within reach of the box,
- * heats the cells around it: they lift, grow and turn the hot color. Pauses
- * offscreen; for reduced motion it holds still and only answers the cursor.
+ * Ordered-dither field of small squares rising in slow waves from the bottom of its box.
+ * The cursor, anywhere within reach, heats nearby cells. Pauses offscreen; still under
+ * reduced motion.
  */
 import { bayer8, onThemeChange, reducedMotion } from "./canvas"
 

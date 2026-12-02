@@ -1,9 +1,3 @@
-<!--
-  A pretend browser wallet for trying the send flow without an extension.
-  It announces itself over EIP-6963 like a real one and opens a popup for
-  each request (connect, switch network, approve payment). Nothing touches a
-  real chain. Pass the card's `options` so it can name tokens.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";

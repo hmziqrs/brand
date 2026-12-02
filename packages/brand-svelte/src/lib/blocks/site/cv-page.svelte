@@ -1,6 +1,3 @@
-<!-- A résumé page: the name, role and about lines with the contacts and downloads beside them, the experience on the
-     changelog's thin-ring rail beside a sticky heading, skills as Tag pills, the projects as picture cards with a
-     filter. Printing drops the chrome, the drawings and the buttons and sets it black on white. -->
 <script lang="ts">
 	import { cvLatest, cvProjectItems, cvProjectsLine, cvRoleKey, type CvData } from '@hmziq/brand-core/cv-page';
 	import Mail from '@lucide/svelte/icons/mail';

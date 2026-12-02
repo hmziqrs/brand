@@ -1,14 +1,5 @@
 import type { Tone } from "@hmziq/brand-core/tones";
 
-/*
- * Sharing: the networks a post can be shared on, with the logo paths (from
- * Simple Icons; LinkedIn from v9.21.0, before it was removed). Each network
- * carries the theme tone nearest its own color
- * for the variant that colors the logos on hover: the brand's colors come
- * only from core's theme.css (kits.md, porting rule 4), so X, whose logo is
- * black and white, keeps the text color.
- */
-
 export const shareIcons = {
   x: "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
   hn: "M0 24V0h24v24H0zM6.951 5.896l4.112 7.708v5.064h1.583v-4.972l4.148-7.799h-1.749l-2.457 4.875c-.372.745-.688 1.434-.688 1.434s-.297-.708-.651-1.434L8.831 5.896h-1.88z",
@@ -22,17 +13,13 @@ export const shareIcons = {
     "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
 } as const;
 
-/** One network a post can be shared on. */
 export type ShareNetwork = {
   name: string;
   icon: string;
-  /** The share URL for a page: its address and its title, encoded. */
   href: (url: string, title: string) => string;
-  /** The theme tone nearest the network's own color. X keeps the text color. */
   tone?: Tone;
 };
 
-/** The networks the share bar offers, in the lab's order. */
 export const shareNetworks: ShareNetwork[] = [
   {
     name: "X",

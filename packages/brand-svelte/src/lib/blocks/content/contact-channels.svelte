@@ -1,11 +1,3 @@
-<!--
-  The ways to reach someone (the lab's contact page), one row per channel:
-  an icon tile, the name, one line on what it is for, and "Open" with an
-  arrow. An email channel opens the reader's mail app (its href is a
-  mailto:) and its address never appears in the page's text — the note
-  says what the channel is, not where it points. As cards, each channel is
-  its own card in a grid, the one to use first in solid oxide.
--->
 <script lang="ts">
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";

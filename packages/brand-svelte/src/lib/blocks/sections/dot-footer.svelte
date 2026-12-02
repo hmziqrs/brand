@@ -1,6 +1,3 @@
-<!-- A plain footer that ends on the site's name as a full dot matrix: lit dots spell it, and the
-     dots swell and heat to oxide around the cursor. Columns, the family, an optional status pill
-     and icon links. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";

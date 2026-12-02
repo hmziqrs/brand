@@ -1,9 +1,3 @@
-<!--
-  An optional 3D scene. three.js only downloads when a scene mounts, so
-  pages without one don't pay for it. The box sets the size: give it an
-  aspect ratio or a height. The picture is decorative and hidden from
-  screen readers; the pause button is not.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Pause from "@lucide/svelte/icons/pause";
@@ -74,8 +68,8 @@
 		};
 	});
 
-	// New settings rebuild the scene on the same canvas instead of starting it
-	// again. Compared as text, so a new object with the same values does nothing.
+	// New settings rebuild the scene on the same canvas instead of starting it again. Compared as text,
+	// so a new object with the same values does nothing.
 	const key = $derived(JSON.stringify(settings ?? {}));
 	$effect(() => {
 		latest = JSON.parse(key);

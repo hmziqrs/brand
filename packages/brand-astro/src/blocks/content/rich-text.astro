@@ -2,15 +2,8 @@
 import { changeSegments, type ChangeSegment } from "@hmziq/brand-core/changelog";
 import { cn } from "$brand/utils";
 
-/*
- * A line of a rich answer or document: `code`, **bold** and [links](href)
- * set in the page's own type. Links to a heading on the page stay in the
- * tab; the rest open in a new one.
- */
-
 interface Props {
   text?: string;
-  /** The runs of a line already cut, for the bold and links that hold more. */
   segments?: ChangeSegment[];
 }
 

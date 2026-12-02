@@ -1,5 +1,3 @@
-<!-- Who wrote a post: their mark, a mono Written by over the name, and with links a hairline and the
-     places to find them, X and GitHub by their logos. -->
 <script lang="ts">
 	import { siGithub, siX } from "simple-icons";
 	import Link from "@lucide/svelte/icons/link";

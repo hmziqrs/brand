@@ -1,6 +1,4 @@
 <script lang="ts">
-	// The privacy page: LegalPage with the privacy document first. The words
-	// are example copy.
 	import SiteHead from '$brand/blocks/site/site-head.svelte';
 	import LegalPage from '$brand/blocks/content/legal-page.svelte';
 	import { privacy, terms } from '#lib/example.js';

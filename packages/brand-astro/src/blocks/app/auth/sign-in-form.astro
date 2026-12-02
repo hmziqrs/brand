@@ -10,21 +10,9 @@ import PasswordInput from "./password-input.astro";
 import ProviderButtons from "./provider-buttons.astro";
 import type { FormResult, Provider } from "./types";
 
-/*
- * The inside of a sign-in form: the email and password fields, the errors,
- * the submit button and the links away. The page owns the <form> and posts it
- * to its action; the action's FormResult comes back here as `result`.
- *
- * A failed sign-in keeps the email (the page hands it back through `values`)
- * and focuses the password, which is never seeded. The focus moves are the
- * script's: the first field on load, the refused field (or the password,
- * cleared and waiting) after a failed submit.
- */
-
 interface Props extends HTMLAttributes<"div"> {
   result?: FormResult;
   pending?: boolean;
-  /** The email as the page knows it: handed back after a failed sign-in. */
   values?: { email?: string };
   providers?: Provider[];
   links: { signUp?: string; forgotPassword?: string };
@@ -124,9 +112,6 @@ const formError = result && !result.field ? result.message : undefined;
 </div>
 
 <script>
-  // Focus, in the browser only: the first field on load; after a failed
-  // submit, the field the server refused — or, when the pair just doesn't
-  // match, the password field, cleared and waiting.
   const run = () => {
     for (const root of document.querySelectorAll<HTMLElement>("[data-slot='sign-in-form']")) {
       const refused = root.dataset.result;

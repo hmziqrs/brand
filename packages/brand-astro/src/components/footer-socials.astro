@@ -5,12 +5,6 @@ import { cn } from "$brand/utils";
 import { shareIcons } from "$brand/blocks/content/share-icons";
 import BrandIcon from "./brand-icon.astro";
 
-/*
- * Icon links to where a site lives elsewhere. GitHub, X, YouTube, RSS and
- * LinkedIn show their logos; any other label, like Email, shows the mail
- * icon. The label names each link.
- */
-
 interface Props {
   links: { label: string; href: string }[];
   class?: string;

@@ -1,4 +1,3 @@
-<!-- A release's version, its date and one tag per kind of change in it. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";

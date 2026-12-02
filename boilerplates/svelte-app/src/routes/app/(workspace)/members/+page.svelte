@@ -1,13 +1,3 @@
-<!--
-  The members list (app-blocks.md, phase 4): the full table in context —
-  toolbar, filters, sort, selection, bulk actions, row actions and paging,
-  all of it URL state through readListParams and listHref, and @tanstack/
-  table-core underneath for the sorting, selection and paging math. The
-  whole list is one GET form: with JavaScript off, the search submits and
-  the chips' hidden inputs carry the filters along. Phase 8 put the two
-  working actions behind its blocks: "Invite people" opens a record sheet,
-  and every removal — one row or a selection — asks first.
--->
 <script lang="ts">
 	import { page } from '$app/state';
 	import {
@@ -68,18 +58,7 @@
 	const PATH = '/app/members';
 	const load = new DemoLoad(page.url.searchParams.get('state'));
 
-	// The demo's data lives in the tab's shared roster ($lib/app/roster):
-	// removals, invites and role changes land there, the way the Astro
-	// twin's actions land in its server's memory. The page keeps its own
-	// view of it so state=empty — the first-use face, whose list starts with
-	// nobody in it, so the toolbar's count and the paging agree with "No
-	// members yet" — can hold a list of its own. The chips' counts still
-	// describe the demo roster (`members`), the way a first-use page still
-	// offers every role to filter by.
 	let roster = $state<Member[]>(load.state === 'empty' ? [] : allMembers());
-	// A full load (the search, the GET form's submit, a removal's way back
-	// from the member page) painted the server's example data, so the roster
-	// the tab holds applies after hydration.
 	$effect(() => {
 		restoreRoster();
 		if (load.state !== 'empty') roster = allMembers();
@@ -88,22 +67,15 @@
 
 	const hrefOf = (change: Partial<ListState>) => listHref(PATH, data.list, change);
 	function navigate(href: string) {
-		// List hrefs carry the list's own params; the demo state rides along,
-		// so a page can be checked in any state while its list is used.
 		const state = page.url.searchParams.get('state');
 		if (state && !href.includes('state=')) {
 			const url = new URL(href, page.url.origin);
 			url.searchParams.set('state', state);
 			href = url.pathname + url.search;
 		}
-		// A real navigation — the same full load the Astro demo's GET form
-		// makes, and what keeps this route inside the two modules the plan
-		// allows it ($app/state, $app/forms), as the overview already does.
 		window.location.assign(href);
 	}
 
-	// The GET form with JavaScript on: read its fields and go. With it off,
-	// the browser carries the same fields to the server.
 	function onsubmit(event: SubmitEvent) {
 		event.preventDefault();
 		const fields = new FormData(event.currentTarget as HTMLFormElement);
@@ -112,11 +84,9 @@
 		navigate(`${PATH}?${params}`);
 	}
 
-	// A refetch keeps the rows on screen and says so by the count.
 	let busy = $state(false);
 	let firstListSeen = false;
 	$effect(() => {
-		// The list's URL state, watched as one value.
 		void [data.list.q, data.list.sort, data.list.page, data.list.perPage, ...Object.values(data.list.filters)];
 		if (!firstListSeen) {
 			firstListSeen = true;
@@ -126,7 +96,6 @@
 		void fakeRequest(undefined, { ms: 400 }).then(() => (busy = false));
 	});
 
-	// ---- the list, TanStack underneath -------------------------------------
 	const SORT_FIELDS: Record<string, string> = { name: 'name', last_active: 'lastActive' };
 	const toSorting = (sort: string): SortingState => {
 		const desc = sort.startsWith('-');
@@ -151,7 +120,6 @@
 		data.list.q !== '' || data.list.filters.role.length > 0 || data.list.filters.status.length > 0,
 	);
 	const pageCount = $derived(Math.max(1, Math.ceil(filtered.length / data.list.perPage)));
-	// A URL can point past the end once rows are removed; show the last page.
 	const currentPage = $derived(Math.min(data.list.page, pageCount));
 	const selectedCount = $derived(Object.keys(rowSelection).length);
 	const selectedMembers = $derived(
@@ -175,10 +143,7 @@
 			getCoreRowModel: getCoreRowModel(),
 			getSortedRowModel: getSortedRowModel(),
 			getPaginationRowModel: getPaginationRowModel(),
-			// The URL owns the reset rule: a new search, filter or sort starts at page 1.
 			autoResetPageIndex: false,
-			// The state comes from the URL and the page; the table never announces
-			// its own changes, and nothing here renders a fallback.
 			onStateChange: () => {},
 			renderFallbackValue: null,
 			state: {
@@ -193,7 +158,6 @@
 	);
 	const rows = $derived(table.getRowModel().rows);
 
-	// The sort link for a column: none → up → down → back to none.
 	const sorted = (field: string): false | 'asc' | 'desc' => {
 		const current = toSorting(data.list.sort).find((s) => s.id === field);
 		return current ? (current.desc ? 'desc' : 'asc') : false;
@@ -203,11 +167,6 @@
 		return hrefOf({ sort: current ? fromField(field, !current.desc) : fromField(field, false) });
 	}
 
-	// ---- what the demo's actions do ----------------------------------------
-	// The scripted failure (app-blocks.md, phase 4): removing a selection
-	// that holds the workspace owner is refused, with the reason. Since
-	// phase 8 the refusal shows inside the confirm dialog rather than as a
-	// toast, and the success toast is ConfirmAction's.
 	async function removeMembers(victims: Member[]): Promise<FormResult> {
 		if (victims.some((m) => m.role === 'Owner')) {
 			return {
@@ -221,8 +180,6 @@
 		return undefined;
 	}
 
-	// One dialog for every removal: a row's action or the bulk bar's button
-	// only decide who it's about.
 	let removeOpen = $state(false);
 	let removeVictims = $state<Member[]>([]);
 	const removeTitle = $derived(
@@ -246,7 +203,6 @@
 		toast.success(`Changed role for ${victims.length} ${victims.length === 1 ? 'member' : 'members'}.`);
 	}
 
-	// ---- the invite sheet ----------------------------------------------------
 	let inviteOpen = $state(false);
 	let inviteEmails = $state('');
 	let inviteRole = $state<MemberRole>('Member');
@@ -254,8 +210,6 @@
 	let invitePending = $state(false);
 	const inviteDirty = $derived(inviteEmails.trim() !== '' || inviteRole !== 'Member');
 
-	// However the sheet closed — sent or discarded — the fields go back to
-	// empty, so the next invitation starts clean.
 	$effect(() => {
 		if (inviteOpen) return;
 		inviteEmails = '';
@@ -269,9 +223,6 @@
 			.split(',')
 			.map((address) => address.trim())
 			.filter(Boolean);
-		// A clean form can't be submitted (FormActions keeps Save off), so
-		// the empty case only guards other callers; the format check is the
-		// one a reader meets.
 		if (addresses.length === 0) {
 			inviteError = 'Enter at least one email address.';
 			document.getElementById('invite-emails')?.focus();
@@ -284,16 +235,12 @@
 		}
 		invitePending = true;
 		await fakeRequest(undefined, { ms: 600 });
-		// The invites join the shared roster (ids number past the highest
-		// invite it holds — see $lib/app/roster), and the page's view takes
-		// them so the empty face's own list shows them too.
 		roster = [...roster, ...inviteIntoRoster(addresses, inviteRole)];
 		invitePending = false;
 		inviteOpen = false;
 		toast.success(`Invites sent to ${addresses.length} ${addresses.length === 1 ? 'person' : 'people'}.`);
 	}
 
-	// ---- small presentation helpers ----------------------------------------
 	const initials = (name: string) =>
 		name
 			.split(' ')
@@ -337,8 +284,6 @@
 	{/if}
 {/snippet}
 
-<!-- The invite sheet's body: this page's form, which the sheet's footer
-     submits from outside it. -->
 {#snippet inviteForm()}
 	<form
 		id="invite-form"
@@ -377,7 +322,6 @@
 	</form>
 {/snippet}
 
-<!-- The bulk bar's role picker: one of the four roles, applied at once. -->
 {#snippet roleMenu(victims: Member[])}
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
@@ -395,7 +339,6 @@
 	</DropdownMenu.Root>
 {/snippet}
 
-<!-- One row of the member column: the picker, the face and who they are. -->
 {#snippet memberCell(member: Member)}
 	<span class="flex items-center gap-3">
 		<RowCheckbox
@@ -439,9 +382,6 @@
 {#snippet rowsBody()}
 	<Body>
 		{#if rows.length === 0}
-			<!-- Filters win when both are set (APP-BLOCKS.md, NoResults):
-			     theirs is the copy, and the one clear link empties the
-			     search and the filters together. -->
 			<TableStateRow colSpan={5}>
 				<NoResults
 					query={data.list.q}
@@ -465,7 +405,6 @@
 							label={`Actions for ${member.name}`}
 							items={[
 								{ label: 'View', href: `/app/members/${member.id}` },
-								// The member page's edit panel (name and role) changes it.
 								{ label: 'Change role', href: `/app/members/${member.id}` },
 								...(member.status === 'Invited'
 									? [{ label: 'Resend invite', onSelect: () => toast.success(`Invite sent to ${member.name}.`) }]
@@ -480,7 +419,6 @@
 	</Body>
 {/snippet}
 
-<!-- The table around whichever body the page is showing. -->
 {#snippet tableFrame(body: Snippet)}
 	<AppTableFrame stickyFirstColumn>
 		<Root>
@@ -603,8 +541,6 @@
 		</div>
 	</form>
 
-	<!-- Both overlays sit outside the list's GET form: they're actions, not
-	     filters. One confirm dialog serves the row actions and the bulk bar. -->
 	<ConfirmAction
 		bind:open={removeOpen}
 		title={removeTitle}

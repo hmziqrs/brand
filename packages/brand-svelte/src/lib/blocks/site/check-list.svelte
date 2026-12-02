@@ -1,4 +1,3 @@
-<!-- What's included: a filled orange ring before each item. Plans and "what you get" lists. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";

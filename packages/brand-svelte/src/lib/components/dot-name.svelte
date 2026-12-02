@@ -1,6 +1,3 @@
-<!-- A name in a dot font, as a picture with the name as its label. The dots fly in from a scatter
-     when it scrolls into view; inside a [data-pointer-host] the dots near the cursor push away and
-     light up in oxide. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { dotNameGrid, mountDotName } from "@hmziq/brand-core/motion/dot-name";

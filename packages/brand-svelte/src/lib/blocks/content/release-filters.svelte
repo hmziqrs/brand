@@ -1,5 +1,3 @@
-<!-- A changelog's filters: a search over every change, one chip per kind in its KindTag color, and,
-     when older releases are folded, a button that opens or folds them all. -->
 <script lang="ts">
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
 	import { kindsOf } from "@hmziq/brand-core/changelog";

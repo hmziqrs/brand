@@ -1,7 +1,3 @@
-<!-- The hero for a studio, an initiative or a lab: one big statement over a full-width stage that
-     carries the identity. left sets the words on the left, with a reading layer of the page color
-     fading out behind them; center centers them. `panel` puts the lede and buttons on smoke glass.
-     Contents sit in the wide Container; the stage keeps the pointer where the words don't. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

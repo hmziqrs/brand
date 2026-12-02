@@ -1,4 +1,3 @@
-<!-- Parts shared by the tweaker pages; the export box is the only stateful one. -->
 <script module lang="ts">
 	import Ban from "@lucide/svelte/icons/ban";
 	import Pipette from "@lucide/svelte/icons/pipette";
@@ -32,7 +31,6 @@
 
 	let probe: { el: HTMLElement; ctx: CanvasRenderingContext2D | null } | undefined;
 
-	/** Any CSS color (theme variables too) as #rrggbb, as it looks on this page. */
 	function toHex(color: string) {
 		if (typeof document === "undefined") return undefined;
 		if (!probe) {
@@ -104,7 +102,6 @@
 	}
 </script>
 
-<!-- Preview and settings panes scroll on their own; give the story `layout: "fullscreen"`. -->
 {#snippet TweakerPage({ preview, children }: TweakerPageProps)}
 	<div class="grid gap-10 p-4 lg:h-dvh lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-0 lg:p-0">
 		<div class="min-w-0 lg:overflow-y-auto lg:p-8">{@render preview()}</div>
@@ -112,7 +109,6 @@
 	</div>
 {/snippet}
 
-<!-- A slider with its name on the left and its value on the right. -->
 {#snippet Setting({ label, value, min, max, step, format, onChange }: SettingProps)}
 	{@const id = nextId()}
 	<!-- Upstream: Bits UI snaps off-step values at mount and reports the snap as a
@@ -128,7 +124,6 @@
 	</div>
 {/snippet}
 
-<!-- A color: a swatch for each theme color offered, then a picker for any other. -->
 {#snippet ColorSetting({ label, value, options, onChange }: ColorSettingProps)}
 	{@const id = nextId()}
 	{@const custom = !options.includes(value)}
@@ -170,7 +165,6 @@
 	</div>
 {/snippet}
 
-<!-- An on/off setting: its name on the left, the switch on the right. -->
 {#snippet Toggle({ label, checked, onChange }: ToggleProps)}
 	{@const id = nextId()}
 	<div class="flex items-center justify-between gap-4 text-sm">
@@ -179,7 +173,6 @@
 	</div>
 {/snippet}
 
-<!-- A titled group of settings, with a thin line above. -->
 {#snippet Group({ title, note, children }: GroupProps)}
 	<section class="flex flex-col gap-5 border-t pt-6">
 		<div class="flex flex-col gap-1">
@@ -190,7 +183,6 @@
 	</section>
 {/snippet}
 
-<!-- Settings as JSON to copy or download, the code that uses them, and a paste-load box. -->
 <section class="flex flex-col gap-4 border-t pt-6">
 	<div class="flex flex-wrap items-end justify-between gap-3">
 		<div class="flex flex-col gap-1">

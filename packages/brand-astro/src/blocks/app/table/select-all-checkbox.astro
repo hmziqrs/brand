@@ -3,13 +3,6 @@ import type { HTMLAttributes } from "astro/types";
 import { Check, Minus } from "@lucide/astro";
 import { cn } from "$brand/utils";
 
-/*
- * The checkbox in the header of a selection column: all of the page's rows
- * at once, mixed when only some are on. A native input (the contract's Astro
- * line), styled like the stock checkbox, so the selection script can set its
- * checked and indeterminate states and Space toggles it without any runtime.
- */
-
 interface Props extends Omit<HTMLAttributes<"input">, "type" | "checked"> {
   checked?: boolean;
   indeterminate?: boolean;

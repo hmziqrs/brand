@@ -1,7 +1,6 @@
 /*
- * Reads theme.css and measures contrast, so the numbers in the docs and the
- * CI check (scripts/check-contrast.ts) always come from the real tokens.
- * Plain TypeScript with no imports: Node runs it directly, Vite bundles it.
+ * Reads theme.css and measures contrast, so the docs and the CI check
+ * (scripts/check-contrast.ts) use the real tokens. No imports: Node runs it directly.
  */
 
 /** Gamma-encoded sRGB, each channel 0–1. */
@@ -33,8 +32,6 @@ export const hueUses: Record<Hue, { role?: string; use: string }> = {
 
 /** How strong a soft fill is: `bg-{color}/10`, and `dark:bg-{color}/20` in dark mode. */
 export const softAlpha: Record<Mode, number> = { light: 0.1, dark: 0.2 }
-
-// --- color math ---------------------------------------------------------------
 
 const oklch = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+)(%?))?\s*\)$/
 
@@ -106,15 +103,10 @@ export function svgPaint(c: Color, as: "fill" | "stroke" = "fill"): string {
   return `${as}="${hex}" ${as}-opacity="${Number(c.alpha.toFixed(3))}"`
 }
 
-// --- reading theme.css ----------------------------------------------------------
-
 /**
- * Collects the custom properties that apply to `<html>` in each mode, in
- * cascade order: light gets every `:root` rule, dark gets every `:root` and
- * `.dark` rule (the html element matches both when it has the dark class).
- * Band rules (`.band-orange`, `.band-gray`) override only inside the band, in
- * either mode, so they're collected on their own instead of being copied into
- * either palette; `inBand` layers them over a mode at resolve time.
+ * Custom properties that apply to `<html>` in each mode, in cascade order. Band rules
+ * (`.band-orange`, `.band-gray`) are collected apart; `inBand` layers them over a mode
+ * at resolve time.
  */
 export function readTheme(css: string): Theme {
   const light: Tokens = {}
@@ -187,8 +179,6 @@ export function color(tokens: Tokens, name: string): Color {
   if (!parsed) throw new Error(`Can't read --${name}: ${value}`)
   return parsed
 }
-
-// --- the pairs people actually read ----------------------------------------------
 
 type Pair = {
   group: "Text" | "Oxide" | "Colors" | "Code" | "Lines"

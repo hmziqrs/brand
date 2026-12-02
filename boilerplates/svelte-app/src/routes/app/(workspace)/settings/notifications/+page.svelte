@@ -1,10 +1,3 @@
-<!--
-  The notifications settings page (app-blocks.md, phase 2): switches that save
-  as soon as they change, each row showing its own save state. Saving on
-  change needs JavaScript in both frameworks, so this page holds no form; the
-  third switch fails its first change, as the plan scripts it. Since phase 3
-  the page runs the demo's fake load around the section.
--->
 <script lang="ts">
 	import { page } from '$app/state';
 	import SettingsSection from '$brand/blocks/app/settings/settings-section.svelte';
@@ -32,9 +25,7 @@
 
 	let values = $state({ ...notificationPrefs });
 	let statuses = $state<Record<string, RowStatus>>({});
-	// What the person chose, so "Try again" retries that and not the reverted state.
 	let intent = $state<Record<string, boolean>>({});
-	// The scripted failure fires once, on the first change of the third switch.
 	let usageFailedOnce = $state(false);
 
 	async function save(id: PrefId, next: boolean) {
@@ -43,7 +34,6 @@
 		await fakeRequest(undefined, { ms: 600 });
 		if (id === 'usageAt80' && !usageFailedOnce) {
 			usageFailedOnce = true;
-			// The control switches back, and the row says what to do.
 			values[id] = !next;
 			statuses[id] = 'error';
 			return;
@@ -68,8 +58,6 @@
 
 	<DataState status={load.status} loadingLabel="Loading settings" class="mt-8">
 		{#snippet loading()}
-			<!-- The section's description fits one line until the lg column
-			     narrows; the middle row's takes two wherever it shows. -->
 			<SkeletonSettings description={[1, 2]} rows={[{}, { description: [2, 2] }, {}]} orientation="horizontal" />
 		{/snippet}
 		{#snippet error()}

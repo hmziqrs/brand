@@ -162,7 +162,6 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return shader;
 }
 
-/** Runs one razor sketch on `canvas`, filling it; on `ripple` a click drops a new ripple where it lands. Still for reduced motion. Returns the cleanup. */
 export function mountRazorSketch(canvas: HTMLCanvasElement, sketch: RazorSketch) {
   const gl = canvas.getContext("webgl", { antialias: false });
   if (!gl) return () => {};

@@ -1,7 +1,3 @@
-<!-- A flowchart of steps in order: each step a small card (an icon, its name, when it happens, then
-     what it hands on) with a line under it, staggered on wide screens and joined by running wires.
-     Pointing at a step lights it, its neighbours and the wires between them. The wires hold still for
-     reduced motion. -->
 <script lang="ts" module>
 	import type { Component, Snippet } from "svelte";
 

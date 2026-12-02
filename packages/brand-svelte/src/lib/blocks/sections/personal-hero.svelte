@@ -1,6 +1,3 @@
-<!-- The hero for a person: the name (a dot-matrix DotName, or plain big type), the role in oxide,
-     one line about the work, two ways in and icon links to the places to find them, centered over
-     an optional full-width stage. -->
 <script lang="ts" module>
 	import type { Snippet } from "svelte";
 

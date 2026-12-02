@@ -6,16 +6,6 @@ import { Button } from "$brand/starwind/button";
 import CopyButton from "$brand/components/copy-button.astro";
 import IconTile from "$brand/components/icon-tile.astro";
 
-/*
- * A page, or one part of one, that didn't arrive: what went wrong in plain
- * words, and the way out. `kind` picks the icon, its color and the default
- * copy. "Try again" is a link (`retryHref`) so it works with no JavaScript —
- * in Astro a retry is the same URL asked for again — and when the page wants
- * to drive one itself (`retry`), the button shows its working face while the
- * root carries data-retrying, and a polite region announces how it went.
- * `compact` is for one failed card on a page that otherwise works.
- */
-
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   kind?: "failed" | "offline" | "denied" | "not-found";
   title?: string;
@@ -24,7 +14,6 @@ interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   retryHref?: string;
   /** Adds a "Try again" button the page drives; it bubbles a `retry` event from the root. */
   retry?: boolean;
-  /** The working face of the retry button, as the server rendered it. */
   retrying?: boolean;
   /** A request ID or such, shown under "Details" in mono with a copy button. */
   details?: string;
@@ -45,8 +34,6 @@ const {
   ...rest
 } = Astro.props;
 
-// Each kind carries its own icon, icon color and default copy; the page can
-// override the words but not the look.
 const defaults = {
   failed: {
     icon: CircleAlert,
@@ -87,8 +74,6 @@ const headingClass = size === "compact" ? "text-sm font-medium" : titleSizes[siz
 
 {
   size === "compact" ? (
-    /* One failed card on a page that otherwise works: an icon, one line,
-       and the way out as a link button. */
     <div
       data-slot="error-state"
       data-kind={kind}
@@ -163,10 +148,8 @@ const headingClass = size === "compact" ? "text-sm font-medium" : titleSizes[siz
 }
 
 <script>
-  // The retry button's working face, and the polite word about how it went.
-  // The page drives the work: "Try again" bubbles a `retry` event, and the
-  // page answers with `retry-settle` (detail.ok) when it's done — or lets a
-  // navigation take the DOM away, which is its own kind of success.
+  // The page drives the work: "Try again" bubbles a `retry` event, and the page answers with
+  // `retry-settle` (detail.ok) when done, or a navigation takes the DOM away, which is its own kind of success.
   document.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-retry]");
     if (!button) return;
@@ -195,8 +178,6 @@ const headingClass = size === "compact" ? "text-sm font-medium" : titleSizes[siz
     if (announce) announce.textContent = event.detail?.ok ? "Loaded." : "We couldn't load this. Try again.";
   });
 
-  // Offline tries again by itself the moment the browser says the network is
-  // back. The listener costs nothing in the other kinds.
   window.addEventListener("online", () => {
     for (const root of document.querySelectorAll<HTMLElement>("[data-slot='error-state']")) {
       if (root.dataset.kind !== "offline") continue;

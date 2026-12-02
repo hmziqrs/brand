@@ -1,5 +1,3 @@
-// kits.md, "Boilerplates":
-//
 //   bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--static] [--local]
 //
 // --name     The project's name, for its package, icons and pages. The folder's name by default.

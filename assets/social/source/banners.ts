@@ -1,8 +1,4 @@
-// Profiles and banners (assets.md phase 6): an avatar per site (the mark,
-// full bleed, safe inside the platforms' circle crop), the X header and the
-// LinkedIn background for the personal accounts the lab records, and the
-// upload list that says where every file goes. Ring-free, like every social
-// image until the plan decides otherwise.
+// Profile avatars and header banners (assets.md phase 6), plus the upload list. Ring-free, like every social image.
 import { family } from "../../../packages/brand-core/src/family.ts"
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 import { background, type Ctx, mark, measure, png, symbolAndSquare, text, wrap, wordmark } from "./parts.ts"
@@ -12,10 +8,7 @@ type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
 const hmziq = family.find((s) => s.id === "hmziq")!
 
-/** The avatar: the mark full bleed, so a circle crop still shows the whole
- *  tile. The content keeps inside the centered circle whose radius is 40% of
- *  the canvas (the icon-mask rule the plan cites), shrinking a step if a
- *  wide symbol needs it. */
+/** The avatar: mark full bleed, content kept inside the centered circle of radius 40% so circle crops keep it whole. */
 function avatar(ctx: RenderCtx, symbol: string): Buffer {
   const page = ctx.theme.dark
   const S = sizes.avatar
@@ -32,9 +25,7 @@ function avatar(ctx: RenderCtx, symbol: string): Buffer {
   return png(ctx, S, S, body.join("\n"))
 }
 
-/** A header banner. X's header crops on narrow screens, so its content keeps
- *  clear of the side edges; LinkedIn's profile photo covers the left of the
- *  background on desktop, so that one stacks everything on the right. */
+/** Header banner: X crops narrow screens, so content keeps clear of the side edges; LinkedIn's photo covers the left. */
 function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "linkedin"): Buffer {
   const page = ctx.theme.dark
   const tagline = settings.headlines.hmziq
@@ -50,8 +41,6 @@ function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "link
   const lines = wrap(ctx, tagline, { size: tagSize }, width - 2 * Math.max(pad, 150) - (isX ? markSize + 72 : 0))
   const tagInks = lines.map((line) => measure(ctx, line, { size: tagSize }))
 
-  // The whole block — wordmark over tagline, with the mark set into it —
-  // centered in the banner's height, by its ink.
   const markGap = 36
   const blockTop = isX ? nameInk.top : -markSize
   const blockBottom = name.bottom + 36 + (lines.length - 1) * tagLineHeight + tagInks[lines.length - 1].bottom
@@ -60,14 +49,10 @@ function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "link
 
   const out: string[] = [background(ctx, page, width, height)]
   if (isX) {
-    // The wordmark and its line on the left, the mark on the right, both
-    // inside the area X keeps visible.
     out.push(name.svg(pad, nameBaseline))
     lines.forEach((line, i) => out.push(text(ctx, line, pad, tagBaseline(i), { size: tagSize }, ctx.svgPaint(ctx.color(page, "muted-foreground")))))
     out.push(`<g transform="translate(${width - pad - markSize} ${Math.round((height - markSize) / 2)})">${mark(ctx, page, hmziq.symbol, markSize)}</g>`)
   } else {
-    // LinkedIn: a stacked lockup on the right — mark, wordmark, line — with
-    // the left empty for the profile photo.
     const right = width - pad
     out.push(`<g transform="translate(${right - markSize} ${nameBaseline + nameInk.top - markSize - markGap})">${mark(ctx, page, hmziq.symbol, markSize)}</g>`)
     out.push(name.svg(right - name.width, nameBaseline))
@@ -76,8 +61,7 @@ function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "link
   return png(ctx, width, height, out.join("\n"))
 }
 
-/** The upload list: which file goes to which account, and what waits on a
- *  confirmation. Generated, so it can't fall behind the files. */
+/** Upload list: which file goes to which account. Generated, so it cannot fall behind the files. */
 function uploadList(): string {
   const sites = family
     .map(

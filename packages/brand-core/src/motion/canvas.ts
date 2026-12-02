@@ -27,7 +27,6 @@ export function readColor(host: Element, css: string): RGB {
 
 export const rgba = ([r, g, b]: RGB, a = 1) => `rgba(${r},${g},${b},${a})`
 
-/** The color `t` of the way from `a` to `b`. */
 export const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 
 /** The 8×8 Bayer threshold for cell (x, y), 0–1: the dither's order. */

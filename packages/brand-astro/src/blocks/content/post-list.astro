@@ -7,32 +7,12 @@ import PostCard from "./post-card.astro";
 import PostMeta from "./post-meta.astro";
 import type { PostItem } from "./types";
 
-/*
- * A blog's posts. `cards` (the default) is the lab's blog index: the newest
- * post large with its own rings, the rest as cards in a grid. `list` is a
- * row per post, `archive` a compact line per post, for pages with many.
- * `rows` numbers each post in a big row with its meta at the end; pointing
- * at a row floats its drawing beside the cursor.
- *
- * The list ships no script but the rows' preview: it renders every post,
- * each carrying its topic and its searchable text, and an empty note that
- * starts hidden. The page that adds a SearchBox or TopicChips listens to
- * them and shows, hides and filters the posts — the way the lab's blog
- * index filters in React. With `promote`, `cards` also renders every post
- * as the featured card, all hidden but the first, so a page's filter can
- * feature the first post it leaves, as the Svelte list does by rendering
- * again.
- */
-
 interface Props {
   posts: PostItem[];
   /** `cards` (default), `list`, `archive` or `rows`. */
   variant?: "cards" | "list" | "archive" | "rows";
-  /** The topic's color, for the tags and the featured card's rings. */
   tone?: (topic: string) => Tone | undefined;
-  /** The empty note's words, when a search or a topic finds nothing. */
   empty?: string;
-  /** For `cards`: every post ready as the featured card too, for a page that filters. */
   promote?: boolean;
   class?: string;
 }

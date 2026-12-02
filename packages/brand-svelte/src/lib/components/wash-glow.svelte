@@ -1,6 +1,3 @@
-<!-- A material faded almost to the page color, drifting slowly, that brightens in a soft pool
-     around the cursor over the nearest [data-pointer-host]: a quiet stage for a footer, from the
-     site's hero material. Fills its positioned parent. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { followGlow, glowMask } from "@hmziq/brand-core/motion/wash-glow";

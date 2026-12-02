@@ -7,23 +7,13 @@ import FooterColumns, { type FooterColumn } from "$brand/components/footer-colum
 import FooterFamily from "$brand/components/footer-family.astro";
 import FooterSocials from "$brand/components/footer-socials.astro";
 
-/*
- * A plain footer that ends on the site's name as a full dot matrix: lit dots
- * spell it, and the dots swell and heat to oxide around the cursor. Columns,
- * the family, an optional status pill and icon links.
- */
-
 interface Props {
   site: string;
-  /** After the wordmark in small type: "by hmziq". */
   maker?: string;
-  /** Where the wordmark links to. */
   href?: string;
   tagline: string;
   columns: FooterColumn[];
-  /** A pill under the tagline with a pulsing green dot: "All checks green". */
   status?: string;
-  /** Icon links: GitHub, X, RSS, … */
   socials?: { label: string; href: string }[];
   legal?: string;
   class?: string;

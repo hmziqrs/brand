@@ -4,19 +4,10 @@ import { cn } from "$brand/utils";
 import ShaderMaterial from "./shader-material.astro";
 import Tag from "./tag.astro";
 
-/*
- * A tile for one kind of product: a material stage with the product on it
- * (an AppMock, in the default slot), then its name, a line and a Tag on a
- * plain panel. The whole tile is the link. Under the cursor the material
- * shifts and the product tips toward it; still for reduced motion.
- */
-
 interface Props {
-  /** The material behind the product. */
   preset: string;
   title: string;
   body: string;
-  /** The Tag beside the arrow: the kind of product. */
   tag?: string;
   href?: string;
   class?: string;

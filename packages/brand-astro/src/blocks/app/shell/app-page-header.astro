@@ -6,26 +6,16 @@ import { isActive } from "@hmziq/brand-core/app/nav";
 import Tag from "$brand/components/tag.astro";
 import type { Crumb } from "./types";
 
-/*
- * A page's header: where you are (breadcrumbs, or a back link on mobile),
- * the page's h1 with its description, the actions, and the page's tabs as
- * links. Everything that goes somewhere is an anchor, so it works with no
- * JavaScript; which tab is on comes from currentPath through isActive in
- * brand-core, decided the same way in both boilerplates.
- */
-
 interface Props extends HTMLAttributes<"header"> {
   title: string;
   description?: string;
   /** The last crumb is the current page, with no href. */
   breadcrumbs?: Crumb[];
-  /** Mobile shows this instead of the breadcrumbs when set. */
   back?: { label: string; href: string };
   /** At most one primary button. */
   actions?: boolean;
   tabs?: { label: string; href: string; count?: number }[];
   currentPath?: string;
-  /** What the tabs nav is called, for screen readers. */
   tabsLabel?: string;
 }
 

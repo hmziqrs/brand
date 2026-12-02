@@ -1,10 +1,3 @@
-<!--
-  The shell of the app's signed-in side: the nav, the brand and the account,
-  a content top bar, and the page. Built on shadcn-svelte's Sidebar, which
-  already handles the mobile sheet, collapsing to icons, Ctrl/Cmd+B and
-  remembering the state in a cookie. The top layout replaces the sidebar
-  with links in the header; below md they fold into a sheet.
--->
 <script lang="ts">
 	import * as Sidebar from "$brand/ui/sidebar/index.js";
 	import * as Breadcrumb from "$brand/ui/breadcrumb/index.js";
@@ -46,16 +39,10 @@
 		children: Snippet;
 	} = $props();
 
-	// The top layout shows one row of links; sub items don't appear in it.
 	const links = $derived(nav.flatMap((group) => group.items));
 
-	// The top layout's nav, folded into a sheet below md. Choosing a link
-	// closes it, so the page behind is what you land on.
 	let menuOpen = $state(false);
 
-	// The top layout's links: ghost sm buttons, the active one muted. The
-	// link is a flex row so the icon sits beside its label — stacked they
-	// outgrow h-8 and the nav's sideways scroll clips the second line.
 	const topLink = cn(
 		"inline-flex h-8 items-center gap-1.5 px-2.5",
 		"text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground",
@@ -111,6 +98,9 @@
 	</div>
 	<Sheet.Root bind:open={menuOpen}>
 		<Sheet.Content side="left" class="w-72 p-0">
+			<!-- The mobile sheet's close-on-link rule is held by the links themselves: shell-nav, and the brand
+			     and account blocks through the sidebar context, since their dropdown items are portaled outside.
+			-->
 			<Sheet.Header class="sr-only">
 				<Sheet.Title>Menu</Sheet.Title>
 				<Sheet.Description>Where in the workspace you can go.</Sheet.Description>
@@ -137,9 +127,6 @@
 		</Sheet.Content>
 	</Sheet.Root>
 {:else}
-	<!-- The provider's wrapper is this layout's root, so it carries the
-	     block's own data-slot (the stock "sidebar-wrapper" one has nothing
-	     keyed on it) and the class prop, which the provider merges last. -->
 	<Sidebar.Provider {open} data-slot="app-shell" class={className}>
 		<a
 			href="#app-content"
@@ -148,11 +135,6 @@
 			Skip to content
 		</a>
 		<Sidebar.Root collapsible="icon">
-			<!-- The mobile sheet's "choosing a link closes it" rule is held by
-			     the links themselves: shell-nav for the groups, and the brand
-			     and account blocks (WorkspaceSwitcher, UserMenu) through the
-			     sidebar context — their dropdown items are portaled outside
-			     this tree, so the shell can't catch those clicks for them. -->
 			{#if brand}
 				<Sidebar.Header>
 					{@render brand()}
@@ -167,8 +149,6 @@
 				</Sidebar.Footer>
 			{/if}
 		</Sidebar.Root>
-		<!-- The number form of this would trip Svelte's a11y lint, which can't
-	     read an expression; -1 is exactly what a skip link's target wants. -->
 		<Sidebar.Inset id="app-content" tabindex={-1} class="outline-none">
 			<header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background px-4 md:gap-4 md:px-8">
 				<ShellToggle />
@@ -178,8 +158,6 @@
 							{#each breadcrumbs as crumb, i (crumb.label)}
 								<Breadcrumb.Item>
 									{#if crumb.href && i < breadcrumbs.length - 1}
-										<!-- The ring the contract promises every link (the stock link
-										     only recolors on hover), as the Astro header's crumbs have. -->
 										<Breadcrumb.Link
 											href={crumb.href}
 											class="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"

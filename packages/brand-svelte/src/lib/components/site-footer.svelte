@@ -1,5 +1,3 @@
-<!-- A site's footer in three sizes: columns (links, an optional newsletter, the family, the giant
-     signature), simple (one row of links) and minimal (one line), over an optional full-width stage. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { siGithub, siX } from "simple-icons";

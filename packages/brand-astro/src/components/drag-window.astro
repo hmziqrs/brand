@@ -3,16 +3,8 @@ import { Move } from "@lucide/astro";
 import { cn } from "$brand/utils";
 import Glass from "./glass.astro";
 
-/*
- * A frosted glass window you drag by its title bar: three dots, a title and
- * a drag hint over what it holds (the default slot). It stays inside the
- * closest `bounds` element, lifts its shadow while held, and goes back home
- * on a double click. Off `drag`, it is the same window, held still.
- */
-
 interface Props {
   title: string;
-  /** Let the title bar drag the window. */
   drag?: boolean;
   /** A selector for the element the window stays inside; its parent when none matches. */
   bounds?: string;

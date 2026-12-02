@@ -1,12 +1,5 @@
-// The YouTube thumbnail template (assets.md phase 7's template output; its
-// source lives here with the other social templates, as the plan's folder
-// tree has it): one 16:9 canvas at 3840×2160, the size the platform's own
-// page asks for. Thumbnails are read tiny, next to a video's title, so the
-// video's own words are the biggest thing on the card. The bottom-right
-// corner stays empty — that's where the duration badge sits — and the layout
-// keeps clear of the edges, where the player's progress bar runs. Ring-free,
-// like every social image until the plan decides otherwise. The sample video
-// in settings proves the template; real thumbnails render per video.
+// YouTube thumbnail template: 16:9 at 3840×2160. Read tiny, so the video title is the biggest thing on the card.
+// The bottom-right corner stays empty for the duration badge, and edges stay clear of the progress bar.
 import { family } from "../../../packages/brand-core/src/family.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
@@ -15,19 +8,14 @@ type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
 const hmziq = family.find((s) => s.id === "hmziq")!
 
-/** One thumbnail: the mark top left, the video's title as the big words
- *  centered below it, the wordmark bottom left. A long title shrinks a step
- *  at a time until it fits the band, like the site cards do. */
+/** One thumbnail: mark top left, title centered below it, wordmark bottom left. Long titles shrink until they fit. */
 function thumbnail(ctx: RenderCtx, title: string): Buffer {
   const page = ctx.theme.dark
   const { width: W, height: H } = sizes.thumbnail
-  // The same relative layout the 1200-wide cards use, scaled to 3840.
   const pad = 282
   const markSize = 360
   const nameSize = 148
 
-  // The band the title lives in: below the mark, above the bottom row,
-  // with the same gap on both sides.
   const gap = Math.round(pad * 0.5)
   const bandTop = pad + markSize + gap
   const bandBottom = H - pad - Math.round(nameSize * 0.75) - gap
@@ -46,7 +34,6 @@ function thumbnail(ctx: RenderCtx, title: string): Buffer {
   const lineHeight = size * 1.12
   const inks = lines.map((line) => measure(ctx, line, opts(size)))
 
-  // Center the title's ink in the band.
   const inkTop = inks[0].top
   const inkBottom = (lines.length - 1) * lineHeight + inks[lines.length - 1].bottom
   const firstBaseline = (bandTop + bandBottom) / 2 - (inkTop + inkBottom) / 2

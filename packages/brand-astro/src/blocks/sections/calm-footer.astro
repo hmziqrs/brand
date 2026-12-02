@@ -10,28 +10,15 @@ import FooterFamily from "$brand/components/footer-family.astro";
 import FooterSocials from "$brand/components/footer-socials.astro";
 import { footerLink } from "$brand/components/footer-ui";
 
-/*
- * A quiet footer for reading: the wordmark, one line and an email box, the
- * columns, the family, icon links and an optional text link, over a faint
- * hatch that bends toward the cursor. It never competes with the text above
- * it.
- */
-
 interface Props {
   site: string;
-  /** After the wordmark in small type: "by hmziq". */
   maker?: string;
-  /** Where the wordmark links to. */
   href?: string;
   tagline: string;
   columns: FooterColumn[];
-  /** The line under the email box. */
   note?: string;
-  /** The feed's address: adds "Or follow the RSS feed." to the note. */
   rss?: string;
-  /** Icon links: GitHub, X, LinkedIn, … */
   socials?: { label: string; href: string }[];
-  /** A text link after the icons: "Edit this page on GitHub". */
   edit?: { label: string; href: string };
   legal?: string;
   class?: string;

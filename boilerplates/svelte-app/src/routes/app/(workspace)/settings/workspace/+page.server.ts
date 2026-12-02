@@ -1,8 +1,3 @@
-/*
- * The workspace action (app-blocks.md, phase 2): the same zod schema the page
- * validates with on blur, run where the form lands. Nothing is stored — the
- * address "taken" is the scripted failure.
- */
 import { fail } from '@sveltejs/kit';
 import { workspaceSchema } from '#lib/settings-schemas.js';
 
@@ -17,7 +12,6 @@ export const actions = {
 				form: { message: issue.message, field: String(issue.path[0]) },
 			});
 		}
-		// Scripted failure: the address "taken" is taken.
 		if (parsed.data.slug === 'taken') {
 			return fail(400, {
 				values: posted,

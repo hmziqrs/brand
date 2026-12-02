@@ -12,21 +12,10 @@ import DocsBlocks from "./docs-blocks.astro";
 import { cn } from "$brand/utils";
 import { docsHeadings, docsLinker, docsNeighbours, type DocsSiteData } from "@hmziq/brand-core/docs-reference";
 
-/*
- * A product's whole docs on one page, in the three columns of DocsLayout:
- * the line menu with its search on the left, the page in the middle (title
- * with thin rings, the blocks, the foot) and "On this page" on the right.
- * Every page is in the HTML and a script shows one: the menu, the pager and
- * the links between pages switch pages in place, and the contents rail
- * follows the page. Put it under the site's own header; `offset` is how tall
- * a sticky header is.
- */
-
 interface Props {
   site: DocsSiteData;
   /** Where the docs sit: links between pages are `<here>#~<key>`. */
   here?: string;
-  /** Keeps the headings' ids unique when two docs share a page. */
   prefix?: string;
   /** The height of a sticky header above the docs, so the menu and the rail sit under it. */
   offset?: number;

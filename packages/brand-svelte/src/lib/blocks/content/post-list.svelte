@@ -1,14 +1,3 @@
-<!--
-  A blog's posts (the lab's PostList). `cards` (the default) is the lab's
-  blog index: the newest post large with its own rings, the rest as cards
-  in a grid. `list` is a row per post, `archive` a compact line per post,
-  for pages with many. `rows` numbers each post in a big row with its meta
-  at the end; pointing at a row floats its drawing beside the cursor.
-
-  The list holds no state of its own: the page keeps the topic and the
-  search and passes the posts that survive them, the way the lab's blog
-  index filters in React — an empty list draws the empty note.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";

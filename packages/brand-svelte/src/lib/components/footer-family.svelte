@@ -1,5 +1,3 @@
-<!-- The "More from hmziq" row every hmziq footer carries: each other site in the family with its
-     mark, under a mono oxide label. -->
 <script lang="ts">
 	import { family } from "@hmziq/brand-core/family";
 	import { cn } from "$brand/utils.js";

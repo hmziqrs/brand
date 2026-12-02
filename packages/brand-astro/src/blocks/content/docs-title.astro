@@ -3,21 +3,12 @@ import { ChevronRight } from "@lucide/astro";
 import { cn } from "$brand/utils";
 import Rings from "$brand/components/rings.astro";
 
-/*
- * A docs page's own title: the trail of sections above it in small grey
- * words, the title, one sentence on what the page covers — and the site's
- * own rings faintly beside it, drawn from the same seed every time.
- */
-
 interface Props {
   title: string;
-  /** One sentence on what the page covers. */
   lede?: string;
   /** The sections above this page: ["Docs", "Getting Started"]. */
   trail?: string[];
-  /** The rings' seed: the site's or the product's name. */
   seed?: string;
-  /** Hairline rings, for a page that wants the rings quieter. */
   thin?: boolean;
   class?: string;
 }

@@ -1,8 +1,3 @@
-<!--
-  A card's fingerprint: faint rings in its top-right corner with one ring in
-  the card's color. Put it first inside a `relative overflow-hidden` card and
-  give the card's content `relative`.
--->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 	import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";

@@ -1,4 +1,3 @@
-<!-- The chains the picked coin can be sent on. Hidden when there is only one. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import BrandIcon from "../brand-icon.svelte";

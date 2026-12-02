@@ -7,23 +7,10 @@ import TopicChips from "$brand/blocks/site/topic-chips.astro";
 import PostList from "./post-list.astro";
 import type { PostItem, TopicTone } from "./types";
 
-/*
- * A blog's index inside a product site, on the wide Container: the page
- * intro (its `title` and `lede` slots), a search box and the topic chips in
- * their colors, then the PostList with the newest post featured in its
- * rings. The search (titles, summaries and tags) and the topic narrow the
- * posts as you type and pick, and the first post left takes the featured
- * card.
- */
-
 interface Props {
-  /** Every post, newest first. */
   posts: PostItem[];
-  /** The blog's topics, in the order the chips show them. */
   topics: string[];
-  /** The topic's color, for the chips, the tags and the featured card's rings. */
   tone?: TopicTone;
-  /** The search box's label and placeholder. */
   search?: string;
   class?: string;
 }

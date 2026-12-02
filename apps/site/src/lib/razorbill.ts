@@ -165,15 +165,6 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return shader;
 }
 
-/**
- * After the razorbill, without the bird: rows of glossy black blades laid in a V, like its eye
- * lines, each shaped like its beak. A slow wave tilts them, and wherever a blade turns to the
- * light its upper edge flashes as a razor-thin white line. `wave` keeps the blades in velvet
- * black and sends one razor V up through them; `long` does the same with long, sharp beak-shaped
- * blades. `obsidian` renders the blades as polished black that reflects a hard studio light;
- * `horizon` lays them on a floor receding in perspective, with the razor V coming toward you.
- * The cursor moves the light. Still for reduced motion. Returns the cleanup.
- */
 export function mountRazorbill(canvas: HTMLCanvasElement, look: RazorLook = "blades") {
   const gl = canvas.getContext("webgl", { antialias: false });
   if (!gl) return () => {};

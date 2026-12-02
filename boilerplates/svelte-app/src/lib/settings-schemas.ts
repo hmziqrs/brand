@@ -1,8 +1,3 @@
-/*
- * The zod schemas behind the settings pages (app-blocks.md, phase 2): one per
- * form, shared by the page (on blur) and its action (on submit), so both sides
- * complain about exactly the same things. Plain data in, plain messages out.
- */
 import { z } from 'zod';
 
 export const profileSchema = z.object({

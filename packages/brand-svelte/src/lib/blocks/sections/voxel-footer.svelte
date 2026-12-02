@@ -1,6 +1,3 @@
-<!-- A footer that opens on a full-width voxel field rising into an oxide ridge under the cursor,
-     carrying the last call to install: an eyebrow, the closing line, the command and two buttons
-     over a reading layer. The columns, the family and icon links follow below. -->
 <script lang="ts">
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";

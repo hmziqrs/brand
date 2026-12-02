@@ -1,7 +1,5 @@
-// Measures every text/background pair in theme.css, in dark and light mode.
-// Fails if any pair drops below WCAG AA, so a color change can't make the
-// sites hard to read. The pairs are defined in @hmziq/brand-core's color.ts;
-// the theme is the package's theme.css.
+// Fails if any text/background pair from theme.css drops below WCAG AA, in dark or light mode.
+// Pairs are defined in @hmziq/brand-core's color.ts.
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"

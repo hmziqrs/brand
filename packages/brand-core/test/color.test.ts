@@ -97,7 +97,6 @@ describe("alpha, kept out of the hex", () => {
   it("the dark line token carries its 0.22 alpha, and svgPaint emits it as an opacity attribute", () => {
     const dark = readTheme(themeCss).dark
     const line = color(dark, "line")
-    // The case assets.md warns about: toHex alone would render it as a solid
     // #FAFAFA and turn faint rings solid.
     expect(line.alpha).toBeCloseTo(0.22, 5)
     expect(toHex(line.rgb)).toBe(toHex(color(dark, "foreground").rgb))
@@ -133,17 +132,12 @@ describe("bands", () => {
       const band = inBand(theme, mode, "band-orange")
       expect(color(band, "background").rgb).toEqual(color(theme[mode], "orange").rgb)
       expect(color(band, "foreground").rgb).toEqual(color(theme[mode], "on-orange").rgb)
-      // --primary follows the context; --mark-square is fixed.
       expect(color(band, "primary").rgb).toEqual(color(theme[mode], "on-orange").rgb)
       expect(color(band, "mark-square")).toEqual(color(theme[mode], "mark-square"))
-      // A band's border mixes the band's own text color, at partial alpha.
       expect(color(band, "border").alpha).toBeCloseTo(0.22, 5)
       expect(color(band, "border").rgb).toEqual(color(theme[mode], "on-orange").rgb)
-      // The mode's tokens are still there, under the overrides.
       expect(color(band, "blue")).toEqual(color(theme[mode], "blue"))
     }
-    // The band's quiet surface mixes the mode's own text color into the
-    // orange: the same vivid fill, but dark and light bands differ.
     expect(color(inBand(theme, "dark", "band-orange"), "background").rgb).toEqual(
       color(inBand(theme, "light", "band-orange"), "background").rgb,
     )

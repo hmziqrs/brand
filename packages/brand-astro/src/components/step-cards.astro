@@ -1,16 +1,9 @@
 ---
 import { cn } from "$brand/utils";
 
-/*
- * Numbered steps as outline cards side by side: a big number and word, a
- * live demo of the step in the middle, then what happens in it. Each step's
- * demo goes in the slot named for its place: demo-1, demo-2, …
- */
-
 export type StepCard = {
   /** The step's number; two digits from the order when left out. */
   n?: string;
-  /** One word for the step, beside its number. */
   word: string;
   title: string;
   body: string;

@@ -10,15 +10,6 @@ import { Button } from "$brand/starwind/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "$brand/starwind/table";
 import { settingsTabs } from "../../lib/app/demo-state";
 
-/*
- * The billing settings content (app-blocks.md, phases 6 and 7), as the page
- * and its `server:defer` island share it: the plan and its card as detail
- * rows, the same usage meters the overview shows in a "Usage" section, then
- * the invoices as a small table in their own section. This is the one
- * settings page that can be denied, so state=denied shows the way out
- * alongside the retry.
- */
-
 const longDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const price = `$${billing.price.amount} per ${billing.price.per}`;
@@ -48,8 +39,6 @@ const price = `$${billing.price.amount} per ${billing.price.per}`;
       />
     </DetailSection>
     <DetailSection title="Usage" description="What the workspace has used of what the plan allows.">
-      <!-- The same meters the overview shows, stacked inside the panel:
-           one column of numbers here, no room to spare in a narrow page. -->
       <div class="flex flex-col divide-y">
         <div class="py-4">
           <UsageMeter

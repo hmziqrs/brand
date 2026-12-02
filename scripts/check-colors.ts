@@ -1,34 +1,19 @@
-// Brand rule: custom components and pages only use theme colors
-// (bg-card, text-muted-foreground, text-green, bg-primary/10 …).
-// Fails on Tailwind's numbered palette (bg-green-500), arbitrary colors
-// (text-[#f80], bg-[oklch(…)]), black/white utilities and hex literals.
-// Reads .astro, .css, .svelte and .ts files (markup, <style> and <script>
-// alike). Stock files are left as their library ships them — shadcn-svelte's
-// ui/ in the Svelte kit (minus the kit's own Combobox), Starwind's starwind/
-// in the Astro kit — and theme.css itself is core's, not a component's.
+// Custom components and pages use theme colors only. Fails on Tailwind palette classes, arbitrary colors,
+// black/white utilities and hex literals. Stock libraries are exempt; theme.css is core's.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 const roots = [
-  // Core's src holds the tone class lists and color math; its theme.css and
-  // the CSS next to it define the colors themselves, so they stay exempt.
   "packages/brand-core/src",
-  // The Astro kit's own files (components, blocks, kit.css). Stock Starwind
-  // is exempt: it ships as Starwind wrote it.
   "packages/brand-astro/src",
   "boilerplates/astro-app/src",
-  // The Svelte kit's own files (components, blocks, kit.css) and its
-  // boilerplate's pages. Stock shadcn-svelte is exempt.
   "packages/brand-svelte/src/lib",
   "boilerplates/svelte-app/src",
   "apps/site/src",
 ].map((path) => join(root, path))
-// Stock libraries keep their own colors (they map them to tokens, but write
-// them their own way). The brand files around them do not. The one exception
-// is the Svelte kit's Combobox: shadcn-svelte ships none, so ui/combobox is
-// this repo's own code and is scanned like any other brand file.
+// The Svelte kit's ui/combobox is this repo's own code (shadcn-svelte ships none), so it is scanned.
 const exempt = (file: string): boolean =>
   file.startsWith(join(root, "packages/brand-astro/src/starwind")) ||
   (file.startsWith(join(root, "packages/brand-svelte/src/lib/ui")) &&
@@ -50,9 +35,7 @@ function* files(dir: string): Generator<string> {
   }
 }
 
-// A missing scan folder is an error, not a silent skip (structure.md,
-// "Checks"): by now every root exists, so a missing one means the repo
-// moved underneath the check.
+// A missing scan folder is an error, not a silent skip: the repo moved under the check.
 const missing = roots.filter((root) => !existsSync(root))
 if (missing.length) {
   console.error("Scan folder missing — the check no longer covers the repo:")
@@ -73,9 +56,7 @@ for (const root of roots.filter((path) => !missing.includes(path))) {
   }
 }
 
-// Self-test: the example files prove the rules still bite on .astro and
-// .svelte files. The passing ones must stay clean and the failing ones must
-// be caught; the scan roots never include scripts/examples.
+// Self-test: examples must still be caught; the scan roots exclude scripts/examples.
 const scan = (file: string): string[] => {
   const found: string[] = []
   readFileSync(file, "utf8").split("\n").forEach((line, i) => {

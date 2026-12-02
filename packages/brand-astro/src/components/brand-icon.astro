@@ -2,13 +2,6 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn, styleText } from "$brand/utils";
 
-/*
- * Another company's logo (GitHub, X, Bluesky…), from Simple Icons. Lucide has
- * no logos. Logos are solid shapes, so they sit one step smaller than line
- * icons (14px next to 16px) to look the same weight, and always in the
- * current text color, never the company's own color.
- */
-
 interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
   /** An icon from `simple-icons`, e.g. `siGithub`, or any `{ path }` in its 24×24 box. */
   icon: { path: string };

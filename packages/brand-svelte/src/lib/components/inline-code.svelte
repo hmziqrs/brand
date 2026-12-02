@@ -1,4 +1,3 @@
-<!-- Code inside a sentence. -->
 <script lang="ts">
 	let { children }: { children?: import("svelte").Snippet } = $props();
 </script>

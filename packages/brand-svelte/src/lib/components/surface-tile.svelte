@@ -1,6 +1,3 @@
-<!-- A tile for one kind of product: a material stage with the product on it (an AppMock), then its name,
-     a line and a Tag on a plain panel. The whole tile is the link. Under the cursor the material
-     shifts and the product tips toward it; still for reduced motion. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";

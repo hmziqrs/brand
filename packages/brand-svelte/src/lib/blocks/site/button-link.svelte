@@ -1,4 +1,3 @@
-<!-- A shadcn-svelte Button rendered as a link. -->
 <script lang="ts">
 	import { Button, type ButtonSize, type ButtonVariant } from "$brand/ui/button/index.js";
 

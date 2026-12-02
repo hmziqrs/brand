@@ -1,6 +1,5 @@
 /*
- * Whether this visitor gets a 3D scene at all. Kept apart from the scenes so
- * checking it doesn't download three.js.
+ * Whether a visitor gets a 3D scene at all. Kept out of the scenes so checking it doesn't load three.js.
  */
 
 let answer: boolean | undefined

@@ -1,6 +1,3 @@
-<!-- Picture cards in a grid of one, two or three columns. With `filter` set, pills above it narrow the
-     cards to one group (each item's `group`), counting what each pill holds, and the cards slide to
-     their new places. -->
 <script lang="ts">
 	import { flip } from "svelte/animate";
 	import { cn } from "$brand/utils.js";

@@ -1,14 +1,11 @@
-// Renders the video exports (assets.md phase 7): the intro and outro as
-// 1920×1080 H.264 MP4s, YouTube-shaped (faststart checked below). The
-// thumbnail template is a still:
+// Renders the video exports (assets.md phase 7): intro and outro as 1920×1080 H.264 MP4s (faststart checked), plus the thumbnail still.
 //
 //   bun run render:video                       intro.mp4 and outro.mp4
 //   bun run render:video --only intro          one of them; the manifest still
 //                                              records both
 //   bun run render:video --still thumbnail --out ~/Desktop/thumb.png --title "One kit"
 //
-// A thumbnail is filled in per video, so --still always takes an --out of its
-// own: a per-video PNG never lands in exports/, which the manifest records.
+// --still always takes its own --out: per-video PNGs never land in exports/, which the manifest records.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 
@@ -37,8 +34,7 @@ if (flag("still")) {
     ...(flag("title") ? { title: flag("title") } : {}),
     ...(flag("kicker") ? { kicker: flag("kicker") } : {}),
   }
-  // renderStill hands back the bytes; the file is written here so the output
-  // path is always this repo's, whatever Remotion did internally.
+  // renderStill returns bytes; the file is written here so the output path stays inside this repo.
   const { buffer, contentType } = await renderStill({ composition, serveUrl, imageFormat: "png", inputProps })
   mkdirSync(dirname(out), { recursive: true })
   writeFileSync(out, buffer)
@@ -50,10 +46,7 @@ if (flag("still")) {
     if (!compositions.includes(id)) throw new Error(`No composition ${id}. Known: ${compositions.join(", ")}`)
   }
   mkdirSync(exportsDir, { recursive: true })
-  // `--only` re-renders one file, but the manifest still records every export
-  // (assets.md: "a manifest.json recording every file's path"): the rest are
-  // carried over from the last manifest, and only while the file on disk still
-  // hashes to what it recorded.
+  // --only keeps the other exports' manifest entries, but only while their files still hash to what was recorded.
   let last
   try {
     last = JSON.parse(readFileSync(join(exportsDir, "manifest.json"), "utf8"))

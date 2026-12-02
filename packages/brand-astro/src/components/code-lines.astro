@@ -3,8 +3,6 @@ import { cn } from "$brand/utils";
 import { tokenize, type CodeLanguage } from "./code-tokenize";
 import CodeTokens from "./code-tokens.astro";
 
-/* Highlighted code with line numbers, for an editor window. The line under the pointer is tinted. */
-
 interface Props {
   code: string;
   lang?: CodeLanguage;

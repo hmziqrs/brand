@@ -4,26 +4,13 @@ import type { ElementContent, Root } from "hast"
 import { el, text } from "./hast.ts"
 
 /*
- * `> [!NOTE]`, `> [!TIP]` and `> [!IMPORTANT]` become the Notice, info tone.
- * `> [!WARNING]` the warning tone, `> [!CAUTION]` the destructive tone
- * (content-blocks.md's Markdown table). The marker sits at the start of the
- * quote's first line; whatever follows it on that line is the title, and the
- * quote without a title gets the marker's own word ("Note", "Tip", …), the
- * way GitHub's alerts do. The rest of the quote is the body, and it keeps its
- * Markdown: bold, links, lists, code.
- *
- * The markup and classes are the lab's notice.tsx on shadcn's alert, exactly
- * as they render (role="note", the icon, the title, the description). A quote
- * that doesn't start with a marker is left alone. The title is plain text;
- * markup in it belongs in the body.
+ * `> [!NOTE]`, `[!TIP]` and `[!IMPORTANT]` become the info tone; `[!WARNING]` the warning
+ * tone, `[!CAUTION]` the destructive tone. Text after the marker on its line is the title;
+ * without it the title is the marker's word. The rest of the quote is the body. A quote
+ * without a marker is left alone.
  */
 
-/*
- * One full class string per tone, not a template: Tailwind reads only whole
- * tokens it can see in the source, and `border-${tone}/40` leaves nothing to
- * find. An `@source` for this folder (hast.ts) then covers every class the
- * plugin emits, the way it covers tones.ts.
- */
+// One full class string per tone: Tailwind only generates classes it finds whole in source.
 const alertClasses = {
   info: "group/alert relative grid w-full gap-0.5 rounded-lg border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4 text-card-foreground bg-transparent border-info/40 *:[svg]:text-info",
   warning:
@@ -111,15 +98,13 @@ export const callout: Plugin<[], Root> = () => (tree) => {
     const [, word, ownTitle, rest] = match
     const kind = kinds[word as keyof typeof kinds]
 
-    // Take the marker line out of the first paragraph; what's left of it opens the body.
     if (rest) lead.value = rest
     else {
       const at = first.children.indexOf(lead)
-      let take = 1 // the marker line's own text
+      let take = 1
       const br = first.children[at + 1]
-      // A hard break ending the marker line (two spaces or a backslash before
-      // the body) expands to a `<br>` and a newline text node; both belong to
-      // the line, so the body starts the way a component Notice's does.
+      // A hard break ending the marker line expands to <br> and a newline text node; both
+      // belong to that line, so the body starts the way a component Notice's does.
       if (br?.type === "element" && br.tagName === "br") {
         take = 2
         const newline = first.children[at + 2]

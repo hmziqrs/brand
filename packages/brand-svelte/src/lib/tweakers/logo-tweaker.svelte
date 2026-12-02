@@ -1,11 +1,3 @@
-<!--
-  A page for tuning the logo: the letters, the square at the end, the mark's
-  tile, a plate behind the wordmark, the material either can wear (as its face
-  or as a border), and how each part moves. Every setting
-  is live on the wordmark, the marks, a header and the footer signature; the
-  result is at the bottom, ready to send. Your last settings are kept in
-  this browser.
--->
 <script module lang="ts">
 	import { logoColors, logoDefaults, wearsMaterial, type LogoLook, type MaterialPart, type SquareMove, type SquareShape, type SurfaceMove, type TextMove } from "@hmziq/brand-core/logo";
 	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
@@ -13,7 +5,6 @@
 
 	type NumberKey = { [K in keyof LogoLook]: LogoLook[K] extends number ? K : never }[keyof LogoLook];
 
-	/** Each slider's range. Pasted settings are kept inside these too. */
 	const ranges: Record<NumberKey, { min: number; max: number; step: number }> = {
 		weight: { min: 300, max: 600, step: 25 },
 		tracking: { min: -0.08, max: 0.08, step: 0.005 },
@@ -80,7 +71,6 @@
 	const materialName = (id: string) => shaderLooks.find((m) => m.id === id)?.name ?? id
 	const brandFirst = [...brandMaterials, ...shaderLooks.map((m) => m.id).filter((id) => !(brandMaterials as readonly string[]).includes(id))]
 
-	/** The settings that are one of a few words, and the words they take. */
 	const choices: Partial<Record<keyof LogoLook, readonly string[]>> = {
 		font: ["sans", "mono"],
 		shape: shapes.map((s) => s.value),
@@ -93,7 +83,6 @@
 
 	const colors = logoColors
 	const orNone = ["none", ...logoColors] as const
-	/** The colors that can be "none": no tile, no plate. */
 	const noneable: (keyof LogoLook)[] = ["tile", "plate"]
 
 	type Preset = { name: string; note: string; look: Partial<LogoLook> }
@@ -119,7 +108,6 @@
 		{ name: "Alloy sheen", note: "A brushed alloy tile, a band of light crossing it.", look: { material: "brushed-alloy", materialOn: "mark", tile: "background", symbol: "foreground", materialFill: 0.7, materialZoom: 1.8, surfaceMove: "shimmer", surfaceAmount: 0.7 } },
 	]
 
-	/** Reads pasted settings: known words, colors that exist, numbers kept within the sliders' ranges. */
 	function fromPasted(pasted: unknown): LogoLook | string {
 		const source = ((pasted as { logo?: unknown })?.logo ?? pasted) as Record<string, unknown> | null
 		if (!source || typeof source !== "object") return "Those aren't logo settings. Paste what the logo tweaker's Settings tab gives you."
@@ -180,7 +168,6 @@
 	let paused = $state(false);
 	let allMaterials = $state(look.material !== "none" && !(brandMaterials as readonly string[]).includes(look.material));
 	const swatch = "min-w-0 overflow-hidden rounded-md border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
-	// Bumped by "Play again", so every logo starts its moves from the beginning.
 	let round = $state(0);
 
 	$effect(() => save(STORE, look));
@@ -260,7 +247,6 @@
 	</div>
 {/snippet}
 
-<!-- Every site signs off with hmziq, spaced 0.03 em tighter than the wordmark. -->
 {#snippet signatureView()}
 	<div class="@container overflow-hidden border-t pt-10">
 		{@render wordmarkPart("block pb-[0.2em] text-[33cqw] leading-[0.74]", { letterSpacing: `${look.tracking - 0.03}em` }, "hmziq")}

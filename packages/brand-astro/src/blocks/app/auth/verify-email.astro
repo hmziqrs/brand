@@ -7,16 +7,6 @@ import Notice from "$brand/components/notice.astro";
 import { InputOtp, InputOtpGroup, InputOtpSlot, REGEXP_ONLY_DIGITS } from "$brand/starwind/input-otp";
 import type { FormResult } from "./types";
 
-/*
- * Email verification: the code entry, its result, and the resend. The page
- * owns the <form>; the action's FormResult comes back as `result`. The code
- * goes into Starwind's Input OTP, which submits by itself once the last digit
- * lands — the submit button stays, for anyone without JavaScript. The resend
- * carries name="resend", so the page's one action can tell it from the
- * verify. The countdown runs in the browser only, so a page with no
- * JavaScript keeps the resend usable.
- */
-
 interface Props extends HTMLAttributes<"div"> {
   email: string;
   status?: "sent" | "verifying" | "verified" | "expired";
@@ -26,7 +16,6 @@ interface Props extends HTMLAttributes<"div"> {
   resendAfter?: number;
   /** The code's length; default 6. */
   codeLength?: number;
-  /** Verified: the way on in. */
   continueHref?: string;
 }
 
@@ -96,8 +85,6 @@ const formError = result && !result.field ? result.message : undefined;
             </p>
             <div class="flex flex-col gap-2">
               <label class="text-sm font-medium" for="code">Code</label>
-              {/* The code submits itself once the last digit lands; the
-                  script below hands the finished code to the page's form. */}
               <InputOtp
                 id="code"
                 name="code"
@@ -142,9 +129,6 @@ const formError = result && !result.field ? result.message : undefined;
 </div>
 
 <script>
-  // The finished code submits its form by itself. A form error clears the
-  // digits (a wrong try starts over) and takes focus in the Notice, so
-  // screen readers read what went wrong with it.
   document.addEventListener("starwind-input-otp:change", (event) => {
     const otp = event.target as HTMLElement | null;
     if (!otp?.closest("[data-slot='verify-email']") || !(event instanceof CustomEvent)) return;
@@ -154,9 +138,8 @@ const formError = result && !result.field ? result.message : undefined;
     otp.closest("form")?.requestSubmit();
   });
 
-  // The resend counts down in the browser only; choosing it restarts the
-  // count. A page with no JavaScript never runs this, so the button stays
-  // usable there.
+  // The resend counts down in the browser only. A page with no JavaScript never runs this,
+  // so the button stays usable there.
   const run = () => {
     for (const root of document.querySelectorAll<HTMLElement>("[data-slot='verify-email']")) {
       if (root.dataset.result === "form") {

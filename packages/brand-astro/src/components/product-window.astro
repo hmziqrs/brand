@@ -3,21 +3,12 @@ import { cn } from "$brand/utils";
 import ShaderMaterial from "./shader-material.astro";
 import Glass from "./glass.astro";
 
-/*
- * A product in a frosted glass window: an optional title bar (three dots, a
- * title, a Live mark) over the product. Over a hero's stage it needs nothing
- * behind it; on its own, `panel` puts a still material under the glass.
- */
-
 interface Props {
   /** The material under the glass when `panel` is on. */
   preset?: string;
-  /** Put the window on its own still material panel. */
   panel?: boolean;
-  /** The title bar with the three dots. */
   chrome?: boolean;
   title?: string;
-  /** A pulsing Live mark at the right of the title bar. */
   live?: boolean;
   class?: string;
 }

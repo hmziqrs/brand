@@ -1,15 +1,3 @@
-<!--
-  Takes crypto donations. Coins and chains are separate: the visitor picks a
-  coin (USDT), then the chain it travels on (Tron, Ethereum, Solana…), and
-  gets that chain's address as a QR code and text. On EVM chains with a
-  browser wallet installed they can also send straight from the extension.
-  Build `options` with `donateOptions` from `crypto-chains.ts`.
-
-  Looks: panel (coin grid beside a solid oxide panel), compact (one narrow
-  card with a searchable coin picker, for a sidebar or a popover), rows
-  (one ruled row per coin that opens in place), band (a full-width orange
-  section).
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";

@@ -1,8 +1,3 @@
-<!--
-  A small colored label for a status or a category. Same size as shadcn's
-  Badge, but filled softly with one of the brand colors. With `href` it is a
-  link; hover underlines it, nothing moves.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { softTone, type Tone } from "@hmziq/brand-core/tones";

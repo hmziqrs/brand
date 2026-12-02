@@ -1,6 +1,3 @@
-<!-- A small app that shows real UI, for a material stage: a phone with a site checklist, a desktop
-     window with a month chart, a web page that books a berth, or a terminal sharing a folder. The
-     title replaces the app's name. Decorative: hidden from screen readers. -->
 <script lang="ts">
 	import Search from "@lucide/svelte/icons/search";
 	import Lock from "@lucide/svelte/icons/lock";

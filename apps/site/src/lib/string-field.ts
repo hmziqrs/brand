@@ -19,13 +19,6 @@ const flickWidth = 26;
 
 type Strum = { x: number; to: number; y: number; slope: number; speed: number; force: number };
 
-/**
- * Draws upright strings across `canvas`, taut between its top and bottom edges. The cursor catches
- * each string it crosses, drags it up to `pull` pixels and lets it snap back; the wave runs along
- * the string, bounces off both ends and dies out, and the string stays in the accent color while
- * it rings. After `rest` quiet seconds the field strums itself. Straight and still for reduced
- * motion. Returns the cleanup.
- */
 export function mountStringField(canvas: HTMLCanvasElement, options: StringFieldOptions = {}) {
   const gap = options.gap ?? 22;
   const pull = options.pull ?? gap * 0.9;

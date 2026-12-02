@@ -1,6 +1,3 @@
-<!-- An engineered footer: the install command, an optional status link and the columns up top,
-     then an oxide dither field rising from the bottom edge that the cursor heats, with the site's
-     name standing in it across the full width. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";

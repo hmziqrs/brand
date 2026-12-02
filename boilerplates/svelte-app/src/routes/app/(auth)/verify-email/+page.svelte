@@ -1,8 +1,3 @@
-<!--
-  The verify-email page (app-blocks.md, phase 5): one form around VerifyEmail.
-  The address comes with the redirect from sign-up, or defaults to the demo's
-  current user; the code that works is "123456".
--->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
@@ -13,14 +8,12 @@
 	import type { PageProps } from './$types';
 
 	let { form: action }: PageProps = $props();
-	// What a post with no JavaScript sent back, read once while the page sets up.
 	function seeded() {
 		return seededAction(action);
 	}
 	const seed = seeded();
 
 	const email = page.url.searchParams.get('email') ?? currentUser.email;
-	// How long the resend waits once the code is on its way.
 	const RESEND_AFTER = 30;
 
 	let pending = $state(false);
@@ -37,7 +30,6 @@
 		method="POST"
 		action="?/verify"
 		use:enhance={({ formData }) => {
-			// A resend's own round trip, without the "Verifying…" face.
 			const resend = formData.get('resend') !== null;
 			pending = true;
 			return async ({ result: kitResult }) => {

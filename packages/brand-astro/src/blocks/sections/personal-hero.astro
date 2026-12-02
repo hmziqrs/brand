@@ -4,14 +4,6 @@ import { Button } from "$brand/starwind/button";
 import BrandIcon from "$brand/components/brand-icon.astro";
 import DotName from "$brand/components/dot-name.astro";
 
-/*
- * The hero for a person: the name (a dot-matrix DotName, or plain big type),
- * the role in oxide, one line about the work, two ways in and icon links to
- * the places to find them, centered over an optional full-width stage.
- * Slots: actions (the buttons) and stage (a full-width background:
- * DiagonalHatch variant="frame", RingField, …).
- */
-
 /** An icon link: `icon` is a Lucide icon component or a Simple Icons logo ({ path }). */
 export type PersonalSocial = { label: string; href: string; icon: AstroPiece | { path: string } };
 
@@ -21,7 +13,6 @@ interface Props {
   treatment?: "plain" | "dot";
   role: string;
   line: string;
-  /** Icon links under the buttons; the label names each for screen readers. */
   socials?: PersonalSocial[];
   class?: string;
 }

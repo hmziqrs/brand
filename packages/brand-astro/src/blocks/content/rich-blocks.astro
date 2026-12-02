@@ -5,12 +5,6 @@ import Marker from "$brand/components/marker.astro";
 import CodeBlock from "$brand/components/code-block.astro";
 import RichText from "./rich-text.astro";
 
-/*
- * The blocks of a rich answer or a document's section: paragraphs and
- * subheads, bulleted and numbered lists, code samples, boxed caps notes and
- * definition lists.
- */
-
 interface Props {
   blocks: readonly RichBlock[];
   class?: string;

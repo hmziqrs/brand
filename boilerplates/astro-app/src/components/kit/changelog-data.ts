@@ -1,7 +1,6 @@
 import { kindCount } from "@hmziq/brand-core/changelog";
 import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo } from "$brand/blocks/content/types";
 
-/** blog.hmziq.rs's releases, word for word. */
 export const blogReleases: Release[] = [
 	{
 		v: '0.0.2',
@@ -46,7 +45,6 @@ export const blogReleases: Release[] = [
 	},
 ];
 
-/** claude-multi's releases, word for word from its CHANGELOG.md. */
 export const multiReleases: Release[] = [
 	{
 		v: '0.13.2',
@@ -997,7 +995,6 @@ export const multiReleases: Release[] = [
 	},
 ];
 
-/** The blog's changelog: the 0.0.2 endpoints in the window. */
 export const blogChangelog = {
 	title: "Changelog",
 	lede: "What changed on the blog itself, release by release.",
@@ -1007,7 +1004,6 @@ export const blogChangelog = {
 	spots: { "0.0.2": { Added: ["docs", "docs", "md", "json"] } } satisfies ChangeSpots,
 };
 
-/** claude-multi's changelog: counts, filters, the latest four open and two pictures. */
 export const multiChangelog = {
 	title: "claude-multi changelog for Claude Code.",
 	accent: "changelog",

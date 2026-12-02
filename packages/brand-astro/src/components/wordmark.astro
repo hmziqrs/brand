@@ -8,13 +8,6 @@ import LogoLetters from "./logo-letters.astro";
 import LogoSquare from "./logo-square.astro";
 import "@hmziq/brand-core/logo.css";
 
-/*
- * The name in Onest 600, ending in the orange square. Every hmziq site signs
- * this way. With a `look` (from the logo tweaker) the letters, the square and
- * the plate behind them can be tuned and can move; `logo.css` in core holds
- * the movement.
- */
-
 interface Props extends Omit<HTMLAttributes<"span">, "style"> {
   name: string;
   /** A look from the logo tweaker: colors, shapes and movement. Leave it out for the brand's own logo. */

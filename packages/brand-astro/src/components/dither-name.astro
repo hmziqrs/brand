@@ -1,20 +1,11 @@
 ---
 import { cn } from "$brand/utils";
 
-/*
- * A name across its box's full width, rebuilt from small square blocks
- * through an ordered dither: a slow noise rusts the letters toward oxide,
- * and the cursor rusts the blocks near it. Its height follows its width.
- * Still for reduced motion.
- */
-
 interface Props {
   name: string;
   /** The largest block, in pixels; narrow boxes get smaller blocks. */
   block?: number;
-  /** The rust drifts on its own. */
   animate?: boolean;
-  /** The cursor rusts the blocks near it. */
   hover?: boolean;
   class?: string;
 }

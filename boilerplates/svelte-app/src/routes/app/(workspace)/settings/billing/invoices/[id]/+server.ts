@@ -1,9 +1,3 @@
-/*
- * Where the invoices' "Download" links land. The demo has no PDFs to hand
- * out, so the endpoint answers with a small text file that says what it
- * stands for — a real app would stream the PDF from its billing service.
- * Demo scaffolding, like the sign-out endpoint: the blocks never fetch.
- */
 import type { RequestHandler } from './$types';
 import { billing } from '@hmziq/brand-core/app/demo-data';
 

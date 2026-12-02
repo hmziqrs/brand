@@ -13,37 +13,19 @@ import PullQuote from "./pull-quote.astro";
 import ShareBar from "./share-bar.astro";
 import type { PostItem, PostSection, TopicTone } from "./types";
 
-/*
- * A post page's article on the wide Container: the wide PostHeader with the
- * post's drawing as its cover, then the contents rail, sticky beside the
- * reading column: the intro, a TL;DR box, the sections with their
- * paragraphs, lists, code and links out, one line pulled out on an oxide
- * card, the share bar and the byline with its links. Related posts close it
- * as picture cards, or as ringed text cards when they have no drawing.
- */
-
 interface Props {
-  /** The post: its meta, title and summary, its tags and its drawing. */
   post: PostItem;
-  /** The topic's color, looked up from the topic's name. */
   tone?: TopicTone;
-  /** Who wrote it, and where to find them (X and GitHub show their logos). */
   author?: { name: string; symbol: string; links?: { label: string; href: string }[] };
-  /** The link back to the posts. */
   back?: { label: string; href: string };
-  /** Where a tag links. */
   tagHref?: (tag: string) => string;
-  /** The first paragraph, before the TL;DR. */
   intro?: string;
-  /** The whole post in a few lines, in a box under the intro. */
   tldr?: string;
   sections: PostSection[];
   /** The one line pulled out on an oxide card, after block `after` of the section `section`. */
   quote?: { text: string; section: string; after: number };
-  /** The post's own address, for the share bar. */
   url: string;
   related?: PostItem[];
-  /** The heading over the related posts. */
   relatedTitle?: string;
   class?: string;
 }

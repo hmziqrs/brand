@@ -1,7 +1,3 @@
-<!--
-  Install with the package manager you have: a switch, the command, and
-  what it needs (claude-multi's landing).
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Segmented from "$brand/components/segmented.svelte";

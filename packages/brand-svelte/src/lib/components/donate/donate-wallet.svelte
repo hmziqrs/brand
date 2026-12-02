@@ -1,4 +1,3 @@
-<!-- Send straight from a browser wallet: EVM extensions, Solana and Bitcoin wallets, TronLink. Lists every installed wallet that can send on the picked chain; without one it names famous ones and offers the payment link. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";

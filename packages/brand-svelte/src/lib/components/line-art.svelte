@@ -1,8 +1,3 @@
-<!-- A thin-line drawing for a picture card, filling its box: lanes, rings, a fan, bars, a window, the
-     four surfaces, a phone, a webview, a native window, the edge, a database or a terminal, or one of
-     the post drawings (a laptop, a request client, modules, a plan, a queue, tools, a pipeline,
-     endpoints), whose line stays 1.25px at any size. The part nearest the cursor over its host (the
-     nearest [data-line-art-host], else its parent) lights in oxide; still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";

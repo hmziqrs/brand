@@ -1,4 +1,3 @@
-<!-- The inside of a terminal: monospace, a little air between lines. -->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 

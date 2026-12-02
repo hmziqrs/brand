@@ -1,10 +1,7 @@
 /*
- * A name as a full grid of cells, the size of its box: the cells inside the
- * letters are lit, the logo square in oxide, the rest a faint field. dots
- * draws a dot per cell that swells and heats to oxide around the cursor;
- * glyphs draws ■ □ ○ ◎ glyphs the cursor pushes apart and heats into oxide
- * squares. The cursor is read over the nearest [data-pointer-host]. One still
- * frame for reduced motion, redrawn as the cursor moves.
+ * A name as a full grid of cells sized to its box: letter cells lit, the logo square in oxide.
+ * Dots or glyphs swell or push apart and heat toward oxide under the cursor. Still for
+ * reduced motion.
  */
 import { bayer8, mountCanvas, onThemeChange, readColor, rgba, sansFamily, trackPointer, type RGB } from "./canvas"
 

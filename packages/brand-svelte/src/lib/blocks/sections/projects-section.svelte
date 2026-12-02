@@ -1,6 +1,3 @@
-<!-- An open-source section: a SectionHead, then ProjectRows (a sticky rail of Marks beside one row per
-     project, its terminal on its material), on the wide Container. Anything passed as children
-     follows the rows inside the same section. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

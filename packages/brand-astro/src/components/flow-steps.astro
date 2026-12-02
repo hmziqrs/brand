@@ -1,21 +1,10 @@
 ---
 import { cn, type AstroPiece } from "$brand/utils";
 
-/*
- * A flowchart of steps in order: each step a small card (an icon, its name,
- * when it happens, then what it hands on) with a line under it, staggered on
- * wide screens and joined by running wires. Pointing at a step lights it,
- * its neighbours and the wires between them. The wires hold still for
- * reduced motion. Each step's content goes in the slot named for its place:
- * content-1, content-2, …
- */
-
 export type FlowStep = {
   name: string;
-  /** When it happens, at the right of the card's header. */
   when: string;
   icon: AstroPiece;
-  /** The line under the card. */
   caption: string;
 };
 

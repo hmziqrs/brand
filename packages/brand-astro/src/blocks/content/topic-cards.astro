@@ -3,21 +3,11 @@ import { cn } from "$brand/utils";
 import Tag from "$brand/components/tag.astro";
 import type { TopicShelf, TopicTone } from "./types";
 
-/*
- * A blog's topics as cards that filter its posts: each one's Tag, how many
- * posts and minutes of reading it holds, and its newest title. The picked
- * one rings in oxide and says Showing. Picking a card picks its topic, and
- * picking it again clears it back to `all`; either way a `topic-change`
- * event bubbles with the value, the one TopicChips sends.
- */
-
 interface Props {
   items: TopicShelf[];
-  /** The picked topic. */
   value?: string;
   /** The value a cleared pick sends. */
   all?: string;
-  /** The topic's color, for its Tag. */
   tone?: TopicTone;
   class?: string;
 }

@@ -1,4 +1,3 @@
-<!-- Very large numbers under a strong line. About and changelog pages. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

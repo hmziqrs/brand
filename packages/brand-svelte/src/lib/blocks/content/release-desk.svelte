@@ -1,11 +1,3 @@
-<!--
-  A changelog page as a desk, on the wide Container: the kit's ProductHero
-  on the site's material with the latest release beside the words in a
-  DragWindow (the `window` snippet: what the release made, linked to its
-  changes through the spot), then every release with its head sticky in a
-  column beside its title and changes. Big numbers, ReleaseFilters and
-  folding the older releases come with `numbers`, `filters` and `open`.
--->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";

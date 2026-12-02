@@ -1,7 +1,3 @@
-<!-- The about page as an essay: the hover-grid material across the full width behind the headline, with the
-     lede on frosted glass; what the studio believes as big paragraphs beside a sticky title; the
-     commitments as separate cards; the stack as picture cards with line drawings; and the person with a
-     rail of their years. Under the site's own header and footer. -->
 <script lang="ts">
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";

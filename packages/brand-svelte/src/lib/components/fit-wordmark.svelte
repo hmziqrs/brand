@@ -1,5 +1,3 @@
-<!-- The Wordmark sized to fill its box's width, up to `max` pixels tall type, for a footer to end
-     on. It measures once the fonts are in and follows the box's width. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Wordmark from "./wordmark.svelte";

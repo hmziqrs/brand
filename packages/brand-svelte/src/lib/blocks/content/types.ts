@@ -2,12 +2,6 @@ import type { Component } from "svelte";
 import type { Tone } from "@hmziq/brand-core/tones";
 import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
 
-/*
- * The shapes the content blocks take; the kits keep them next to the blocks
- * so both frameworks read the same shape. The Astro kit's
- * blocks/content/types.ts is the same file; keep the two in step.
- */
-
 /** A topic's color, looked up from the topic's name. */
 export type TopicTone = (topic: string) => Tone | undefined;
 

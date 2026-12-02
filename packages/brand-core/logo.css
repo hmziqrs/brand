@@ -17,7 +17,6 @@
   display: inline-block;
 }
 
-/* The square itself moving. */
 :where([data-look] [data-part="square"]:is([data-move="pulse"], [data-move="fade"], [data-move="blink"], [data-move="spin"], [data-move="bounce"])) {
   animation: var(--logo-square-move) var(--logo-square-time) ease-in-out var(--logo-delay, 0s) var(--logo-count, infinite) both;
 }
@@ -26,7 +25,6 @@
   animation-timing-function: steps(1, end);
 }
 
-/* Ripple: two outlines of the square grow and fade; the square stays put. */
 :where([data-look] [data-part="square"][data-move="ripple"])::before,
 :where([data-look] [data-part="square"][data-move="ripple"])::after {
   content: "";
@@ -44,9 +42,8 @@
 }
 
 /*
- * Shimmer: the letters are painted with a band of the shine color that
- * crosses them. -webkit-text-fill-color hides the plain letters and keeps
- * `color`, so a logo in the surrounding text color still works.
+ * Shimmer paints the letters with a band of the shine color. -webkit-text-fill-color hides
+ * the plain letters and keeps `color`, so a logo in the surrounding text color still works.
  */
 :where([data-look] [data-part="name"][data-move="shimmer"]) {
   background-image: linear-gradient(100deg, var(--logo-color) calc(50% - var(--logo-shine-half)), var(--logo-shine) 50%, var(--logo-color) calc(50% + var(--logo-shine-half)));
@@ -58,7 +55,6 @@
   animation: var(--logo-text-move) var(--logo-text-time) ease-in-out var(--logo-delay, 0s) var(--logo-count, infinite) both;
 }
 
-/* Wave and type: every letter is its own span with --i, its place in the name. */
 :where([data-look] [data-part="name"]:is([data-move="wave"], [data-move="type"])) > span {
   display: inline-block;
   white-space: pre;
@@ -72,7 +68,6 @@
   animation: var(--logo-letter) var(--logo-text-time) steps(1, end) var(--logo-delay, 0s) var(--logo-count, infinite) both;
 }
 
-/* The sheen: a band of light crossing the tile or plate, above everything on it. */
 :where([data-look]) [data-part="sheen"] {
   position: absolute;
   inset: 0;
@@ -91,7 +86,6 @@
   animation: var(--logo-surface-move) var(--logo-surface-time) ease-in-out var(--logo-delay, 0s) var(--logo-count, infinite) both;
 }
 
-/* Breathe: the whole tile, or the wordmark on its plate, grows a little and back. */
 :where([data-look][data-surface-move="breathe"]) {
   display: inline-block;
   animation: var(--logo-surface-move) var(--logo-surface-time) ease-in-out var(--logo-delay, 0s) var(--logo-count, infinite) both;
@@ -101,7 +95,6 @@
   display: inline-grid;
 }
 
-/* Drift: the material slides slowly across the tile or plate. */
 :where([data-look][data-surface-move="drift"]) {
   animation: var(--logo-surface-move) var(--logo-surface-time) ease-in-out var(--logo-delay, 0s) var(--logo-count, infinite) both;
 }

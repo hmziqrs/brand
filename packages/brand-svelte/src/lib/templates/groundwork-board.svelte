@@ -1,8 +1,3 @@
-<!--
-  Groundwork's board: this week's tasks in three columns. Click a task's ring
-  to move it along: to do, doing, done. Each column has a fixed height and
-  scrolls, so the page never moves while you play with it.
--->
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
 	import Tag from "$brand/components/tag.svelte";
@@ -14,7 +9,6 @@
 	type Column = "todo" | "doing" | "done";
 	type Team = "Design" | "Web" | "Marketing";
 
-	// One color per team, the same everywhere on the page (the templates below use the same ones).
 	const teams: Record<Team, Tone> = { Design: "purple", Web: "blue", Marketing: "pink" };
 
 	type Task = { id: number; title: string; team: Team; who: string; due: string; column: Column };

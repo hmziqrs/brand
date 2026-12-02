@@ -1,10 +1,3 @@
-<!--
-  A page's header: where you are (breadcrumbs, or a back link on mobile),
-  the page's h1 with its description, the actions, and the page's tabs as
-  links. Everything that goes somewhere is an anchor, so it works with no
-  JavaScript; which tab is on comes from currentPath through isActive in
-  brand-core, decided the same way in both boilerplates.
--->
 <script lang="ts">
 	import * as Breadcrumb from "$brand/ui/breadcrumb/index.js";
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
@@ -56,8 +49,6 @@
 				{#each breadcrumbs as crumb, i (crumb.label)}
 					<Breadcrumb.Item>
 						{#if crumb.href && i < breadcrumbs.length - 1}
-							<!-- The ring the contract's Keyboard line promises every link in
-							     the header; the stock link only recolors on hover. -->
 							<Breadcrumb.Link
 								href={crumb.href}
 								class="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"

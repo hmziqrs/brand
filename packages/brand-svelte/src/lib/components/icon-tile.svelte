@@ -1,4 +1,3 @@
-<!-- A square that holds one icon, e.g. at the top of a feature. -->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 	import { softTone, type Tone } from "@hmziq/brand-core/tones";

@@ -1,10 +1,3 @@
-<!--
-  One section of a legal document (the lab's legal pages): numbered 01,
-  02… in orange, with a thin line above it, and an id made from its title —
-  the same slug the headings and the contents list use, with the `prefix`
-  keeping a legal page's section ids apart from a post's headings on the
-  same site.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { slug } from "@hmziq/brand-core/scroll-spy";

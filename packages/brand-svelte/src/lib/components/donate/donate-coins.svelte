@@ -1,4 +1,3 @@
-<!-- The coins as a grid of outline tiles: logo, name, ticker and how many chains. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import BrandIcon from "../brand-icon.svelte";

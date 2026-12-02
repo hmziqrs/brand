@@ -1,6 +1,3 @@
-<!-- A blog's topics as cards that filter its posts: each one's Tag, how many posts and minutes of
-     reading it holds, and its newest title. The picked one rings in oxide and says Showing; the page
-     keeps the topic, so picking it again can clear it. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Tag from "$brand/components/tag.svelte";

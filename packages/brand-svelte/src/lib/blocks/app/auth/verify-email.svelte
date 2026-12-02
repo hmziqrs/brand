@@ -1,11 +1,3 @@
-<!--
-  Email verification: the code entry, its result, and the resend. The page
-  owns the <form>; the action's FormResult comes back as `result`. With
-  `codeLength` the code goes into an InputOTP that submits by itself once the
-  last digit lands — the submit button stays, for anyone without JavaScript.
-  The resend carries name="resend", so the page's action can tell it from the
-  verify.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Notice from "$brand/components/notice.svelte";
@@ -34,18 +26,16 @@
 		class?: string;
 	} = $props();
 
-	// The code is never seeded: a wrong try starts over.
 	let code = $state("");
 	let root = $state<HTMLDivElement>(null!);
 	let notice = $state<HTMLDivElement>(null!);
 
 	const busy = $derived(pending || status === "verifying");
 
-	// The resend countdown. It only runs in the browser, so the server render
-	// (and a page with no JavaScript) keeps the button usable; choosing it
-	// restarts the count.
 	let inBrowser = $state(false);
 	let remaining = $state(0);
+	// The countdown runs in the browser only, so the server render (and a page with no JavaScript)
+	// keeps the button usable.
 	$effect(() => {
 		inBrowser = true;
 		if (!resendAfter) return;
@@ -55,11 +45,8 @@
 	});
 	const counting = $derived(inBrowser && remaining > 0);
 
-	// Focus, in the browser only: the code field on load — the transparent
-	// input the InputOTP lays over its cells, which lights the first cell
-	// (without JavaScript the reader tabs in as usual). A form error clears
-	// the code (a wrong try starts over) and takes focus in the Notice, so
-	// screen readers read what went wrong with it.
+	// Focus, in the browser only: the code field on load, the InputOTP's transparent input. A form
+	// error clears the code and takes focus in the Notice, so screen readers read what went wrong.
 	$effect(() => {
 		if (result && !result.field) {
 			code = "";
@@ -99,8 +86,6 @@
 			</p>
 			<div class="flex flex-col gap-2">
 				<label class="text-sm font-medium" for="code">Code</label>
-				<!-- The code submits itself once the last digit lands: bits-ui's
-					onComplete hands the finished code to the page's form. -->
 				<InputOTP
 					inputId="code"
 					name="code"

@@ -3,12 +3,6 @@ import type { HTMLAttributes } from "astro/types";
 import { cn } from "$brand/utils";
 import { softTone, type Tone } from "@hmziq/brand-core/tones";
 
-/*
- * A small colored label for a status or a category. Same size as shadcn's
- * Badge, but filled softly with one of the brand colors. With `href` it is
- * a link; hover underlines it, nothing moves.
- */
-
 interface Props extends Omit<HTMLAttributes<"span">, "children"> {
   /** A supporting color or a status. Leave it out for a plain grey tag. */
   tone?: Tone;

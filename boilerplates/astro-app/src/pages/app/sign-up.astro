@@ -6,14 +6,6 @@ import AuthFrame from "../../components/app/auth-frame.astro";
 import AppDocument from "../../components/app/app-document.astro";
 import type { FormResult, Provider } from "$brand/blocks/app/auth/types";
 
-/*
- * The sign-up page (app-blocks.md, phase 10): the centered layout, the
- * password rules as a ticking checklist, posted to the signUp action. The
- * email "taken@example.com" is the scripted failure; success redirects to
- * verify-email with the address. Both providers sit above the fields, as on
- * the sign-in page: GitHub works, and Google comes straight back with its
- * scripted failure in the URL, so it shows with JavaScript off too.
- */
 const action = Astro.getActionResult(actions.signUp);
 
 let result: FormResult;

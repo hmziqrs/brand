@@ -1,4 +1,3 @@
-<!-- Big arcs on the right of a closing band. The same on every site. On the orange band the accent turns dark. -->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 

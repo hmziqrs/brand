@@ -1,6 +1,3 @@
-<!-- An isometric field of voxel columns in the page's grays that rises into an oxide ridge under the
-     cursor over the nearest [data-pointer-host], and drifts on its own while the cursor is away.
-     Fills its positioned parent. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountVoxelField } from "@hmziq/brand-core/motion/voxel-field";

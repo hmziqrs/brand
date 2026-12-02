@@ -1,4 +1,3 @@
-<!-- The top of an inner page: the title and one paragraph. Nothing sits above the title. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

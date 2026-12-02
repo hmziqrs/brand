@@ -1,4 +1,3 @@
-<!-- The receiving address for one coin on one chain, the token contract to check it against, a copy button and the wrong-chain warning. The address and contract decode in place when they change. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import TriangleAlert from "@lucide/svelte/icons/triangle-alert";

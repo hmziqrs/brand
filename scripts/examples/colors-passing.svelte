@@ -1,8 +1,3 @@
-<!--
-  Example for `bun run check:colors`: a passing .svelte file. Every color comes
-  from the theme tokens. Not part of any scan root; the check reads it as a
-  self-test (docs/kits.md step 1.4).
--->
 <script lang="ts">
 	import { softTone } from "@hmziq/brand-core/tones";
 	import type { Tone } from "@hmziq/brand-core/tones";

@@ -1,8 +1,3 @@
-<!--
-  Four views of the same work, picked from a list on the left. The list
-  shows every description all the time and the panel has a fixed height,
-  so picking one never moves the page.
--->
 <script lang="ts">
 	import CalendarRange from "@lucide/svelte/icons/calendar-range";
 	import FileText from "@lucide/svelte/icons/file-text";

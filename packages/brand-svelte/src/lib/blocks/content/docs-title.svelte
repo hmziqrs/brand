@@ -1,9 +1,3 @@
-<!--
-  A docs page's own title (the lab's docs page head): the trail of sections
-  above it in small grey words, the title, one sentence on what the page
-  covers — and the site's own rings faintly beside it, drawn from the same
-  seed every time.
--->
 <script lang="ts">
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
 	import { cn } from "$brand/utils.js";

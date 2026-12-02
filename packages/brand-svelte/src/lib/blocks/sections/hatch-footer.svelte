@@ -1,6 +1,3 @@
-<!-- A personal footer that closes the page the way the personal hero opens it: the columns and the
-     family up top, then a band of the diagonal hatch around the name in the dot font, both bending
-     away from the cursor. An optional contact button and icon links. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";

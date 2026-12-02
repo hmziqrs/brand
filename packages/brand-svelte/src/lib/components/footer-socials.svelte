@@ -1,5 +1,3 @@
-<!-- Icon links to where a site lives elsewhere. GitHub, X, YouTube, RSS and LinkedIn show their
-     logos; any other label, like Email, shows the mail icon. The label names each link. -->
 <script lang="ts">
 	import { siGithub, siRss, siX, siYoutube } from "simple-icons";
 	import Mail from "@lucide/svelte/icons/mail";

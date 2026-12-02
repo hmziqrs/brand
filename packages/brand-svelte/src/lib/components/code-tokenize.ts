@@ -1,9 +1,3 @@
-/*
- * Code colors come from the --code-* tokens in theme.css through Shiki's
- * css-variables theme, so highlighting follows light/dark and the brand
- * color. The theme itself is core's code-theme.ts. Add a language by
- * importing it from "shiki/langs/<name>.mjs" below.
- */
 import { createHighlighterCoreSync } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import bash from "shiki/langs/bash.mjs";

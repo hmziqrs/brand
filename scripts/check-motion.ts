@@ -1,34 +1,22 @@
 // Brand rule: nothing moves when you hover, press or focus it. Only colors change.
-// Fails if a component uses a translate, scale or rotate utility under a
-// hover / active / focus / pressed variant (e.g. `active:translate-y-px`), or
-// a CSS `transform` with those functions in a rule whose selector sits under
-// a hover / active / focus pseudo-class (e.g. `.card:hover`).
-// Reads .tsx, .css, .astro and .svelte files (markup, <style> and <script>
-// alike), stock Starwind and stock shadcn-svelte included: whoever wrote it,
-// it must not move.
+// Fails on translate/scale/rotate under hover, active or focus variants, in utilities or CSS `transform` rules.
+// Scans .tsx, .css, .astro and .svelte, stock Starwind and shadcn-svelte included.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 const roots = [
-  // Core's src and the CSS next to its theme.css (rings.css, logo.css).
   "packages/brand-core",
-  // The whole Astro kit, stock Starwind included: whatever moves on hover,
-  // press or focus goes, whoever wrote it.
   "packages/brand-astro/src",
   "boilerplates/astro-app/src",
-  // The whole Svelte kit and its boilerplate, stock shadcn-svelte included.
   "packages/brand-svelte/src/lib",
   "boilerplates/svelte-app/src",
   "apps/site/src",
 ].map((path) => join(root, path))
 const interaction = /(^|-)(hover|active|focus|focus-visible|focus-within|pressed)$/
 const movement = /^-?(translate|scale|rotate)-/
-// The same rule as CSS: a transform declaration that moves things, inside a
-// rule whose selector is scoped to an interaction pseudo-class. Matching the
-// innermost `selector { body }` pairs keeps @media nesting working (its own
-// braces never form a pair with the rule's).
+// Innermost `selector { body }` pairs keep @media nesting working.
 const interactionPseudo = /:(hover|active|focus|focus-visible|focus-within)\b/i
 const cssMovement = /transform\s*:\s*[^;}]*\b(?:translate|scale|rotate)/i
 
@@ -42,9 +30,7 @@ function* files(dir: string): Generator<string> {
   }
 }
 
-// A missing scan folder is an error, not a silent skip (structure.md,
-// "Checks"): by now every root exists, so a missing one means the repo
-// moved underneath the check.
+// A missing scan folder is an error, not a silent skip: the repo moved under the check.
 const missing = roots.filter((root) => !existsSync(root))
 if (missing.length) {
   console.error("Scan folder missing — the check no longer covers the repo:")
@@ -72,9 +58,6 @@ const scan = (file: string): string[] => {
   return found
 }
 
-// CSS in `<style>` blocks (the whole file when it is .css): a rule whose
-// selector sits under a hover/active/focus pseudo-class must not move things
-// with transform — the stylesheet spelling of the same brand rule.
 const scanCss = (file: string): string[] => {
   const source = readFileSync(file, "utf8")
   if (/\.(tsx?|ts)$/.test(file)) return []
@@ -106,10 +89,7 @@ for (const root of roots.filter((path) => !missing.includes(path))) {
   }
 }
 
-// Self-test: the example files prove the rule still bites on .astro and
-// .svelte files, class tokens and <style> rules both. The passing ones must
-// stay clean and the failing ones must be caught; the scan roots never
-// include scripts/examples.
+// Self-test: the example files must still be caught; the scan roots exclude scripts/examples.
 const passing = ["scripts/examples/motion-passing.astro", "scripts/examples/motion-passing.svelte"].map((file) => check(join(root, file)))
 const failing = ["scripts/examples/motion-failing.astro", "scripts/examples/motion-failing.svelte"].flatMap((file) => check(join(root, file)))
 if (passing.flat().length) problems.push(...passing.flat())

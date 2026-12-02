@@ -1,11 +1,3 @@
-<!--
-  The billing settings page (app-blocks.md, phases 6 and 7): the plan and its
-  card as detail rows, the same usage meters the overview shows in a "Usage"
-  section, then the invoices as a small table in their own section. This is
-  the one settings page that can be denied, so state=denied shows the way
-  out alongside the retry. "Change plan" is a plain button: the demo has no
-  plan to change to.
--->
 <script lang="ts">
 	import { page } from '$app/state';
 	import DetailList from '$brand/blocks/app/details/detail-list.svelte';
@@ -44,9 +36,6 @@
 	{#if status === 'Paid'}<Tag tone="success" marker>Paid</Tag>{:else}<Tag tone="warning">Due</Tag>{/if}
 {/snippet}
 
-<!-- The invoices table's head, drawn once for both faces of the page: the
-     pending skeleton stands it exactly, so the rows land under the header
-     that never moved. -->
 {#snippet invoiceHead()}
 	<Table.Header>
 		<Table.Row>
@@ -59,23 +48,13 @@
 {/snippet}
 
 {#snippet planSkeleton()}
-	<!-- The same sections, each with its own description and its panel
-	     sketched in the shape the landed content draws, so loading →
-	     landing moves nothing. -->
 	<DetailSection title="Plan" description="What the workspace pays, and when it renews.">
 		{#snippet actions()}
-			<!-- "Change plan" is a sm button (h-8): the head keeps its height
-			     while the plan waits. -->
 			<Skeleton class="h-8 w-24" aria-hidden="true" />
 		{/snippet}
 		<SkeletonDetails rows={4} />
 	</DetailSection>
 	<DetailSection title="Usage" description="What the workspace has used of what the plan allows.">
-		<!-- The meters sketched in the shapes they draw, in the same py-4
-		     divided rows the landed panel stacks them in: a label, the bar
-		     track, the words — the events words wrap to two lines on this
-		     width below sm, so their bar is two lines tall there — and the
-		     ring with its two lines beside it. -->
 		<div class="flex flex-col divide-y" aria-hidden="true">
 			<div class="py-4">
 				<div class="flex flex-col gap-2">
@@ -103,11 +82,6 @@
 		</div>
 	</DetailSection>
 	<DetailSection title="Invoices" description="Everything billed to the card, newest first.">
-		<!-- The real header over skeleton rows at the landed rows' own
-		     height: h-5 bars in px-2 py-3.5 cells, and the actions bar
-		     h-5.5 — the "Download" link's own 22px, which is what the
-		     landed row is tall — so the table keeps its height through
-		     the load. -->
 		<Table.Root>
 			{@render invoiceHead()}
 			<Table.Body>
@@ -164,8 +138,6 @@
 			/>
 		</DetailSection>
 		<DetailSection title="Usage" description="What the workspace has used of what the plan allows.">
-			<!-- The same meters the overview shows, stacked inside the panel:
-			     one column of numbers here, no room to spare in a narrow page. -->
 			<div class="flex flex-col divide-y">
 				<div class="py-4">
 					<UsageMeter

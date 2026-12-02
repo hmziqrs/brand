@@ -1,4 +1,3 @@
-<!-- Copies text. The icon turns into a check for two seconds. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Check from "@lucide/svelte/icons/check";
@@ -41,8 +40,6 @@
 {:else}
 	<Tooltip.Provider>
 		<Tooltip.Root>
-			<!-- The trigger's props land on the button itself through the child
-			     snippet, so nothing renders a button inside a button. -->
 			<Tooltip.Trigger>
 				{#snippet child({ props })}
 					<Button {...props} variant="ghost" size="icon-sm" aria-label={copied ? "Copied" : "Copy"} onclick={copy} class={cn("text-muted-foreground hover:text-foreground", className)}>

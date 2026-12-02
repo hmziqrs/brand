@@ -1,20 +1,6 @@
-// kits.md: `bun run compare <piece|group|all>` screenshots the Svelte story and
-// the Astro gallery entry for a piece, in light and dark, at 360px and
-// 1280px, and lays them side by side in compare/ (git-ignored). That report
-// is what every "matches" check in the plans is read from.
-//
-// `bun run compare --pages <path>` does the same for a page in both
-// boilerplates.
-//
-// The report is relayed from every shot in compare/, not just the current
-// run's, so a later run (a page pair, one piece) never drops the rows an
-// earlier run laid down. `bun run compare --report` rebuilds it from the folder
-// as it stands, without shooting anything.
-//
-// Servers have to be running. The script starts from these URLs, overridable
-// with environment variables of the same names:
-//   SVELTE_URL (the kit Storybook, 6007)
-//   ASTRO_URL (the /kit gallery, 4321)     SVELTE_APP_URL / ASTRO_APP_URL (the boilerplates)
+// `bun run compare <piece|group|all>` shoots the Svelte story and Astro gallery entry (light/dark, 360px/1280px) into compare/ (git-ignored).
+// `--pages <path>` does the same for a page in both boilerplates. Servers must be running; URLs overridable via SVELTE_URL, ASTRO_URL, SVELTE_APP_URL, ASTRO_APP_URL.
+// The report rebuilds from every shot in compare/, so a partial run never drops earlier rows.
 import { chromium } from "playwright";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -39,12 +25,8 @@ const themes = ["dark", "light"] as const;
 const widths = [360, 1280];
 const viewLabels = ["svelte", "astro", "svelte-app", "astro-app"];
 
-// Which gallery page each piece's anchor lives on, read from the gallery
-// pages themselves the same way check-parity reads them
-// (scripts/check-parity.ts). A piece's group names the plan that owns it,
-// not the page that shows it — the content pieces that live in the site
-// gallery (Prose, Bullets, … Kicker) would otherwise be shot on /kit/content,
-// which never carries their anchors.
+// Gallery page per piece anchor, read like check-parity does. Content pieces live on the site gallery,
+// not /kit/content, so their anchors are not there.
 const galleryPage = new Map<string, string>();
 for (const name of readdirSync(join(root, "boilerplates/astro-app/src/pages/kit"))) {
   if (!name.endsWith(".astro")) continue;
@@ -54,7 +36,6 @@ for (const name of readdirSync(join(root, "boilerplates/astro-app/src/pages/kit"
     galleryPage.set(match[1], name.replace(/\.astro$/, ""));
 }
 
-/** Every view of one subject: where it lives and what label it gets. */
 function views(subject: Piece): View[] {
   if (subject.page) {
     return [
@@ -76,11 +57,7 @@ let subjects: Piece[];
 if (reportOnly) {
   subjects = [];
 } else if (argument === "--pages") {
-  // One or more routes (space- or comma-separated), each shot in both
-  // boilerplates: `bun run compare --pages /app/overview /app/members` lays
-  // every route's pair side by side in ONE report, the way app-blocks.md's
-  // phase 10 gate reads it — one run per route would leave the report
-  // holding only the last route's pair.
+  // Several routes share one report; a run per route would keep only the last pair.
   const paths = pagePaths.flatMap((value) => value.split(",")).map((value) => value.trim()).filter(Boolean);
   if (!paths.length) {
     console.error("usage: compare --pages <path> [more paths]   (the same routes in both boilerplates, e.g. / /app/overview)");
@@ -115,8 +92,7 @@ for (const subject of subjects) {
         const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme });
         const page = await context.newPage();
         page.on("pageerror", (error: Error) => console.error(`  ! ${subject.name} (${target.label}) threw: ${error.message}`));
-        // A view whose server isn't up is reported and skipped, not fatal:
-        // compare is run piece by piece while only some servers are started.
+        // Skipped, not fatal: runs piece by piece while only some servers are up.
         try {
           await page.goto(target.url, { waitUntil: "networkidle", timeout: 15000 });
         } catch (error) {
@@ -124,7 +100,6 @@ for (const subject of subjects) {
           await context.close();
           continue;
         }
-        // The Storybook preview and both boilerplates follow the theme class.
         await page.evaluate(
           (dark: boolean) => {
             document.documentElement.classList.toggle("dark", dark);
@@ -144,10 +119,6 @@ for (const subject of subjects) {
 
 await browser?.close();
 
-// The report: one row per subject and theme, every version and width side by
-// side, so "matches" is a read across the row. The rows come from every shot
-// in compare/ — this run's and earlier runs' alike — so running one piece or
-// a page pair doesn't drop the pieces the last full run laid down.
 const slug = (name: string): string => name.toLowerCase().replace(/[^\w]+/g, "-");
 const display = new Map<string, string>();
 for (const piece of roster) display.set(slug(piece.name), piece.name);
@@ -162,7 +133,6 @@ for (const file of readdirSync(OUT).sort()) {
   onDisk.get(subject).set(`${label}|${theme}|${width}`, file);
 }
 
-// Roster pieces in roster order first, then anything else (page pairs) by name.
 const rosterOrder = new Map<string, number>(roster.map((piece) => [slug(piece.name), roster.indexOf(piece)]));
 const subjectsInOrder = [...onDisk.keys()].sort((a, b) => {
   const ai = rosterOrder.get(a) ?? Infinity;

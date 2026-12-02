@@ -2,14 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn, styleText } from "$brand/utils";
 
-/*
- * The ring: the brand's bullet. It marks a status, a note, a list item, or
- * the current item in a list. It takes the text color; give it one with
- * `text-primary`, `text-green`, and so on.
- */
-
 interface Props extends Omit<HTMLAttributes<"i">, "style"> {
-  /** Fill the ring for on, open, done or selected. */
   filled?: boolean;
   style?: string | Record<string, string>;
 }

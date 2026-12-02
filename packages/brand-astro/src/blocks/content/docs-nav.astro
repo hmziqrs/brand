@@ -3,18 +3,9 @@ import { ArrowUpRight } from "@lucide/astro";
 import { cn } from "$brand/utils";
 import type { DocsMenuGroup } from "@hmziq/brand-core/docs-reference";
 
-/*
- * The docs' line menu: groups of the product's pages down a thin line that
- * lights orange at the page you are on, and links out with an arrow. The
- * docs search hides the pages whose title lacks its words, and the groups
- * that run empty.
- */
-
 interface Props {
   menu: DocsMenuGroup[];
-  /** The key of the page you are on. */
   current: string;
-  /** A page's link, from its key. */
   go: (key: string) => string;
   class?: string;
 }

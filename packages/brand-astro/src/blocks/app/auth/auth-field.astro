@@ -2,13 +2,6 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "$brand/utils";
 
-/*
- * One labelled field of an auth form: the label, the control (which carries
- * its own `name`), and the field's error. `for` is the control's id; the
- * error takes the id ${for}-error, so the control can point its
- * aria-describedby at it.
- */
-
 interface Props extends HTMLAttributes<"div"> {
   label: string;
   for: string;

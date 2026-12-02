@@ -1,10 +1,3 @@
-<!--
-  The frame of an auth page: no shell, no nav, one small column. The centered
-  variant is the whole page; the split variant holds the form on the left and
-  an aside on the right from md (the product's rings, never text on top).
-  Below md the split is the centered page with the aside hidden. The page
-  brings its own <form> as the children.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
@@ -32,8 +25,6 @@
 		children: Snippet;
 	} = $props();
 
-	// One column either way: brand, title, the form, then the footer at the
-	// foot of the viewport, where terms links belong.
 	const column = "flex w-full max-w-sm flex-col px-4 py-10 md:py-14";
 </script>
 

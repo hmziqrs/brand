@@ -1,15 +1,3 @@
-<!--
-  The top of a post: its topic, date and reading time, the title, the
-  summary and who wrote it — then, when the post has one, its cover image
-  across the page's own wide column. Line art drawn for dark pages is
-  `lineArt`, so it inverts on light ones. Without a cover the title takes
-  the page-intro size, the bigger one a post without art can carry.
-
-  `wide` is the post page's own header on the wide Container, beside the
-  column its contents take: a link back, the meta, a display title, the
-  summary in the text color, the byline with the post's tags, then the
-  post's drawing as the cover, following the cursor across it.
--->
 <script lang="ts">
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 	import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";

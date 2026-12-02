@@ -1,12 +1,3 @@
-<!--
-  Sharing a page. `bar` (the default) is the lab's: the address in the
-  command bar's outline with Copy link, then the networks as small round
-  buttons. `tiles` puts each network's logo in a square tile with its name,
-  `rings` is the round buttons alone, and `sentence` works the networks
-  into a line of text. The logos are always in the text color; on hover they
-  take either the text color again (`hover="text"`, the default) or their
-  own (`hover="brand"`, the theme tone nearest each network's).
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
@@ -28,7 +19,6 @@
 
 	const networks = $derived(shareNetworks.map((n) => ({ ...n, href: n.href(url, title) })));
 
-	/* Every class is a complete token, so Tailwind sees it in the source. */
 	const hoverClasses: Record<string, string> = {
 		text: "hover:text-foreground",
 		blue: "hover:text-blue",

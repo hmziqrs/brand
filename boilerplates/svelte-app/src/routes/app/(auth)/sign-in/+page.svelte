@@ -1,9 +1,3 @@
-<!--
-  The sign-in page (app-blocks.md, phase 5): the split AuthLayout with the
-  product's rings, one form around SignInForm, posted to the page's action
-  with use:enhance. The Google provider's endpoint turns straight back around
-  with the failure in the URL, so it shows without JavaScript too.
--->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
@@ -15,14 +9,11 @@
 	import type { PageProps } from './$types';
 
 	let { form: action }: PageProps = $props();
-	// What a post with no JavaScript sent back, read once while the page sets up.
 	function seeded() {
 		return seededAction(action);
 	}
 	const seed = seeded();
 
-	// The Google provider's way back in: its endpoint redirects here with
-	// provider=google, and the failure reads like any form error.
 	const google = page.url.searchParams.get('provider') === 'google';
 
 	let pending = $state(false);

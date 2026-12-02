@@ -1,7 +1,3 @@
-<!-- A product's whole docs on one page, in the three columns of DocsLayout: the line menu with its search on the
-     left, the page in the middle (title with thin rings, the blocks, the foot) and "On this page" on the right.
-     The menu, the pager and the links between pages switch pages in place; the contents rail follows the
-     page. Put it under the site's own header; `offset` is how tall a sticky header is. -->
 <script lang="ts">
 	import { tick } from "svelte";
 	import PanelLeft from "@lucide/svelte/icons/panel-left";

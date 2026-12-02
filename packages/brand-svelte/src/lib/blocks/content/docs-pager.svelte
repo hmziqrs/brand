@@ -1,4 +1,3 @@
-<!-- The pages on either side of this one, as two cards at the bottom of a docs page. -->
 <script lang="ts">
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";

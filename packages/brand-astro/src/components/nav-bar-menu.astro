@@ -3,12 +3,6 @@ import { ChevronDown } from "@lucide/astro";
 import { cn } from "$brand/utils";
 import type { NavLink } from "./nav-bar.astro";
 
-/*
- * NavBar's row of links on wide screens: a plain link, or a trigger that
- * opens a menu of pages with a line on each, on hover, click or keyboard.
- * The script lives in nav-bar.astro.
- */
-
 interface Props {
   links: NavLink[];
   align?: "start" | "end";

@@ -7,7 +7,6 @@ const planned: BrandSite[] = [
   { id: "rustslop", name: "rustslop", symbol: "Rs", href: "https://rustslop.com", note: "Initiative", live: false },
 ];
 
-/** Every site the identity is for, the ones without a website yet included. */
 export const sites: BrandSite[] = [...family.map((site) => ({ ...site, live: true })), ...planned];
 
 export const pick = (ids: string[]) => ids.map((id) => sites.find((site) => site.id === id)!);

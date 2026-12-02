@@ -1,9 +1,5 @@
-// The logos target (assets.md phases 2–3), one exports folder per site in
-// the roster: the tile, wordmark and lockup SVGs, the PNG sizes the plan
-// lists, and the site's full icon pack. Dark is the brand's default — the
-// same page context the social cards render on — and every mark, wordmark
-// and color comes from `logo.ts`'s defaults and theme.css through the
-// engine, never copied in.
+// Logos target: one exports folder per site in the roster. Dark is the brand default.
+// Marks and colors come from logo.ts and theme.css through the engine, never copied in.
 import { family } from "../../../packages/brand-core/src/family.ts"
 
 import { packFiles, type FullCtx } from "./pack.ts"

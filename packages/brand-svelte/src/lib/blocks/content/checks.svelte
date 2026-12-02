@@ -1,4 +1,3 @@
-<!-- Requirements that are met: filled green rings (claude-multi's horizontal variant, not the shared CheckList). -->
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
 

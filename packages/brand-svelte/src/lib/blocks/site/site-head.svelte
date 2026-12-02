@@ -1,15 +1,6 @@
-<!--
-  The page head for one site: title, description, canonical URL, the OG and
-  X tags, the icon links and theme-color. The site's identity comes from its
-  id in core's family.ts; the page passes in its own title, description and
-  URL (blocks never read the URL themselves). The tags are the same ones a
-  site's head.html from assets.md holds.
--->
 <script lang="ts">
 	import { color, readTheme, toHex } from "@hmziq/brand-core/color";
 	import { family } from "@hmziq/brand-core/family";
-	// theme.css, read as text, so the browser-chrome colors below come from
-	// the theme itself instead of a second copy of them here.
 	import themeCss from "@hmziq/brand-core/theme.css?raw";
 
 	let {

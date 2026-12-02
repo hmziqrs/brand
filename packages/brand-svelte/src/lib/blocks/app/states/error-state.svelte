@@ -1,11 +1,3 @@
-<!--
-  A page, or one part of one, that didn't arrive: what went wrong in plain
-  words, and the way out. `kind` picks the icon, its color and the default
-  copy; `onRetry` adds a "Try again" button (with no JavaScript, pass
-  `retryHref` instead and it's a link). While a retry runs the button says
-  so and holds still; when it finishes, a polite region announces the
-  result. `compact` is for one failed card on a page that otherwise works.
--->
 <script lang="ts">
 	import CircleAlert from "@lucide/svelte/icons/circle-alert";
 	import Loader2 from "@lucide/svelte/icons/loader-2";
@@ -45,8 +37,6 @@
 		class?: string;
 	} & Record<string, unknown> = $props();
 
-	// Each kind carries its own icon, icon color and default copy; the page
-	// can override the words but not the look.
 	const defaults = {
 		failed: {
 			icon: CircleAlert,
@@ -76,8 +66,6 @@
 	const d = $derived(defaults[kind]);
 	const Icon = $derived(d.icon);
 
-	// While a retry runs the button says so; when it settles, a polite
-	// region says how it went. A retry that throws counts as a failure.
 	let retrying = $state(false);
 	let announced = $state("");
 
@@ -94,8 +82,6 @@
 		}
 	}
 
-	// Offline tries again by itself the moment the browser says the network
-	// is back. The listener costs nothing in the other kinds.
 	function online() {
 		if (kind === "offline" && onRetry) void retry();
 	}
@@ -119,16 +105,12 @@
 {/snippet}
 
 {#snippet descriptionLine()}
-	<!-- Like the title: the page's words when it has its own, the kind's
-	     default copy when it doesn't. -->
 	<p class="text-sm/relaxed text-muted-foreground">
 		{#if description}{#if typeof description === "string"}{description}{:else}{@render description()}{/if}{:else}{d.description}{/if}
 	</p>
 {/snippet}
 
 {#if size === "compact"}
-	<!-- One failed card on a page that otherwise works: an icon, one line,
-	     and the way out as a link button. -->
 	<div
 		data-slot="error-state"
 		class={cn("flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5", className)}

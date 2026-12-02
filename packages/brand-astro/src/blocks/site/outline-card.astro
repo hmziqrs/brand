@@ -2,11 +2,6 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "$brand/utils";
 
-/*
- * The brand's card: a thin line, no fill. With `href` the whole card is a
- * link, and hovering tints the line orange.
- */
-
 interface Props extends Omit<HTMLAttributes<"div">, "children"> {
   href?: string;
 }

@@ -9,14 +9,6 @@ import BrandIcon from "./brand-icon.astro";
 import Mark from "./mark.astro";
 import Wordmark from "./wordmark.astro";
 
-/*
- * A site's footer in three sizes: columns (links, an optional newsletter,
- * the family, the giant signature), simple (one row of links) and minimal
- * (one line), over an optional full-width stage. Slot: stage (a full-width
- * background behind the contents: WashGlow, …; the footer is the
- * [data-pointer-host] it follows).
- */
-
 type Column = { title: string; links: { label: string; href: string }[] };
 
 interface Props {
@@ -25,9 +17,7 @@ interface Props {
   variant?: "columns" | "simple" | "minimal";
   columns?: Column[];
   newsletter?: boolean;
-  /** The "More from hmziq" row. */
   more?: boolean;
-  /** The giant name the footer ends on. */
   signature?: string | false;
   github?: string;
   x?: string;

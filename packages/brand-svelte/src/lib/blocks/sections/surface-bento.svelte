@@ -1,6 +1,3 @@
-<!-- A bento of four surfaces a product or a studio ships to (a tall phone, a wide desktop, then web and
-     the terminal), each a SurfaceTile with a real AppMock on its material, beside one oxide card with
-     a status, a statement and the call to action. A SectionHead leads it on the wide Container. -->
 <script lang="ts" module>
 	export type Surface = {
 		title: string;

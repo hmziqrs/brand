@@ -1,7 +1,3 @@
-<!--
-	The same answer, written for where it's read: short in chat, complete in
-	email, shorter still on WhatsApp. A switch on top, a fixed-height panel.
--->
 <script lang="ts">
 	import Mail from "@lucide/svelte/icons/mail";
 	import { siWhatsapp } from "simple-icons";

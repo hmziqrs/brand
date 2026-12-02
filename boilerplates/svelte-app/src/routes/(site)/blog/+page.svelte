@@ -1,7 +1,4 @@
 <script lang="ts">
-	// The blog index inside a product site: the page intro, search and topic
-	// chips, then the posts with the newest featured. The posts are example
-	// copy, written in Markdown under src/content/posts.
 	import SiteHead from '$brand/blocks/site/site-head.svelte';
 	import BlogIndex from '$brand/blocks/content/blog-index.svelte';
 	import { topicTone, topics } from '#lib/example.js';

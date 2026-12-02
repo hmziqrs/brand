@@ -1,12 +1,3 @@
-<!--
-  The changelog's timeline (the lab's changelog): one release per line, an
-  orange ring lined up with each version heading and a line joining them
-  down the page. Newest first. The latest release usually stands apart
-  above it, so it is not in the timeline's list — drop it from what you
-  pass, or let `skip` take it. `rail` is the long page's timeline instead:
-  thin rings, the latest one filled, and a line that fills with oxide down
-  to where you read, each ring it passes turning oxide.
--->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

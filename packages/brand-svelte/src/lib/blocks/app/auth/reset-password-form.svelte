@@ -1,9 +1,3 @@
-<!--
-  The inside of a reset-password form: the new password field and the submit
-  button, or — when the link has expired, is invalid, or has already been
-  used — the explanation and the way to a new link. The page owns the <form>;
-  the action's FormResult comes back as `result`.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Notice from "$brand/components/notice.svelte";
@@ -27,7 +21,6 @@
 		class?: string;
 	} = $props();
 
-	// Never seeded: nothing in the kit keeps a password.
 	let password = $state("");
 
 	let root = $state<HTMLDivElement>(null!);
@@ -35,9 +28,6 @@
 
 	const passwordError = $derived(result?.field === "password" ? result.message : undefined);
 
-	// What each dead link says. The ready state's copy is the page's; the
-	// others belong to the block, because the same link can die the same way
-	// on every site.
 	const dead: Record<"expired" | "invalid", { title: string; line: string }> = {
 		expired: {
 			title: "This link has expired",
@@ -49,8 +39,8 @@
 		},
 	};
 
-	// Focus, in the browser only: the field on load; after a failed submit,
-	// the field the server refused, else the form error's Notice.
+	// Focus, in the browser only: the field on load; after a failed submit, the field the server
+	// refused, else the form error's Notice.
 	$effect(() => {
 		if (result?.field) {
 			root.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();

@@ -3,13 +3,6 @@ import { cn, styleText } from "$brand/utils";
 import Marker from "$brand/components/marker.astro";
 import type { Tone } from "@hmziq/brand-core/tones";
 
-/*
- * Topic buttons: the topic's color on its ring. The picked one gets a line
- * in the text color. Picking a button sets `aria-pressed` within the group
- * and bubbles a `topic-change` event with the value; the page that filters
- * reacts to that.
- */
-
 interface Props {
   items: readonly string[];
   value?: string;
@@ -41,8 +34,6 @@ const { items, value, tone, class: className } = Astro.props;
 </div>
 
 <script>
-  // Picking a topic marks it in the group and tells the page: a
-  // `topic-change` CustomEvent bubbles from the group with the value.
   // Delegated, so it survives view transitions.
   document.addEventListener("click", (event) => {
     const chip = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-topic-chip]");

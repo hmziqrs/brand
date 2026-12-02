@@ -1,12 +1,3 @@
-<!--
-  A changelog page as a timeline, on the wide Container: the page intro
-  with the latest release over the title, big numbers and ReleaseFilters,
-  then ReleaseTimeline's rail with each release's PastReleases. A release
-  with a picture (`pictures` for its Tag and caption, the `picture`
-  snippet for what it shows) keeps it in view beside its changes, linked
-  to them through the spot. The first `open` releases show every change;
-  the rest fold, and their pictures with them.
--->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";

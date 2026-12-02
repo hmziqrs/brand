@@ -1,5 +1,3 @@
-<!-- A set of commitments as separate cards, numbered, each with an icon tile and a sentence; the first is
-     solid oxide with its own rings. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import IconTile from "$brand/components/icon-tile.svelte";

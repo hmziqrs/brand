@@ -11,38 +11,22 @@ import TerminalLine from "./terminal-line.astro";
 import TerminalWindow from "./terminal-window.astro";
 import type { TerminalLineData } from "./terminal-line";
 
-/*
- * One row per project beside a sticky rail of their Marks: the words, a
- * button and Tags on the left, the project's terminal or code on its
- * material on the right. The rail follows the row in the middle of the
- * screen and scrolls to a row when picked; a row's terminal types itself in
- * the first time it shows, and its material shifts under the cursor. Still
- * for reduced motion.
- */
-
 export type ProjectRow = {
   id: string;
   name: string;
-  /** The two letters on its Mark. */
   symbol: string;
-  /** The material behind its terminal. */
   preset: string;
-  /** A few words after the name, above the title. */
   kicker: string;
   title: string;
   body: string;
-  /** Tags at the foot: language, platform, licence. */
   facts: string[];
   panel: { kind: "terminal"; title: string; lines: TerminalLineData[] } | { kind: "code"; title: string; code: string };
 };
 
 interface Props {
   projects: ProjectRow[];
-  /** Where each row's button goes. */
   href?: string;
-  /** The word before a project's name on its button. */
   explore?: string;
-  /** The rail's name for screen readers. */
   label?: string;
   class?: string;
 }

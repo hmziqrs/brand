@@ -1,4 +1,3 @@
-<!-- A list of the page's headings. The one you're reading gets an orange ring. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Marker from "./marker.svelte";

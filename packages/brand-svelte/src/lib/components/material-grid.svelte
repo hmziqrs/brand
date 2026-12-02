@@ -1,7 +1,3 @@
-<!-- A hero stage: a live material under a veil of cells. The cursor, anywhere on the page, opens the
-     cells it passes and leaves them stained; a few warm up on their own. Dark mode shows the dark
-     material through a lighter veil with teal stains, light mode a copper material through a near
-     opaque veil with oxide stains. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { isDark, onThemeChange } from "@hmziq/brand-core/motion/canvas";

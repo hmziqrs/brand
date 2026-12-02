@@ -1,7 +1,3 @@
-<!--
-  Example for `bun run check:colors`: a failing .svelte file. Every rule it
-  breaks is one the check has to catch (docs/kits.md step 1.4).
--->
 <script lang="ts">
 	const brand = "#f38230";
 </script>

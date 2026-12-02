@@ -1,5 +1,3 @@
-<!-- A process in steps beside a 3D book of what each step writes down: pick a step and the book changes to
-     that document, point at the book to tilt it, click it (or the button) to turn it over to its back. -->
 <script lang="ts">
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { cn } from "$brand/utils.js";

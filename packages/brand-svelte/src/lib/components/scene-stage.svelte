@@ -1,5 +1,3 @@
-<!-- A hero stage: a kit Scene on the right, fading out behind the words on the left. Below lg it
-     spans the stage at lower strength. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { SceneKind } from "@hmziq/brand-core/motion/scenes";

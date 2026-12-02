@@ -15,16 +15,13 @@ const run = (segments: ChangeSegment[]): string =>
     )
     .join("");
 
-/** A change's line as HTML: **bold**, `code` (InlineCode's look) and links, the rest escaped. */
 export const wordsHtml = (text: string): string => run(changeSegments(text));
 
-/** A change as HTML: its line, then its nested lines in a bordered list. */
 export const changeHtml = (item: string | { text: string; sub: readonly string[] }): string =>
   typeof item === "string"
     ? wordsHtml(item)
     : `${wordsHtml(item.text)}<ul class="mt-1.5 flex flex-col gap-1 border-l border-border pl-3 text-[0.8125rem] leading-relaxed text-foreground/85">${item.sub.map((line) => `<li>${wordsHtml(line)}</li>`).join("")}</ul>`;
 
-/** Paints a ReleaseNotes element from its `data-variant` and `data-open`: its class, the summary, the rest and the toggle. */
 export function paintNotes(notes: HTMLElement) {
   const summary = notes.dataset.variant === "summary";
   const open = notes.hasAttribute("data-open");
@@ -43,7 +40,6 @@ export function paintNotes(notes: HTMLElement) {
   if (label) label.textContent = open ? "Hide the changes" : `Show all ${n} change${n === 1 ? "" : "s"}`;
 }
 
-/** Lights every part of a spot root that shares the spot, and tells its pictures. */
 export function setSpot(root: HTMLElement, spot: string | null) {
   if ((root.dataset.spot ?? null) === spot) return;
   if (spot) root.dataset.spot = spot;
@@ -52,12 +48,6 @@ export function setSpot(root: HTMLElement, spot: string | null) {
   root.dispatchEvent(new CustomEvent("spot-change", { detail: { spot }, bubbles: true }));
 }
 
-/**
- * Narrows, folds and counts a changelog block's releases (`[data-release]`)
- * from its search, its kind chip and what is open: the head tags and their
- * counts, the folded releases' first change, their pictures, the empty line
- * and the open-all button.
- */
 export function applyReleases(root: HTMLElement) {
   const raw = root.querySelector<HTMLInputElement>("[data-release-search] input")?.value ?? "";
   const q = raw.trim().toLowerCase();
@@ -129,7 +119,6 @@ export function applyReleases(root: HTMLElement) {
 
 let spotsWired = false;
 
-/** Wires the spots once: pointing at any `[data-spot]` inside a `[data-spots]` root lights its spot there. */
 export function wireSpots() {
   if (spotsWired) return;
   spotsWired = true;
@@ -148,7 +137,6 @@ export function wireSpots() {
 
 let wired = false;
 
-/** Wires every changelog block on the page once: filters, folds, the open-all button and the spots. */
 export function wireReleases() {
   if (wired) return;
   wired = true;

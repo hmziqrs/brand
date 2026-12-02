@@ -1,5 +1,3 @@
-<!-- Light and dark, switched with the new mode spreading out from the button in a circle (a view
-     transition). Instant where that isn't supported or motion is reduced. -->
 <script lang="ts">
 	import Moon from "@lucide/svelte/icons/moon";
 	import Sun from "@lucide/svelte/icons/sun";

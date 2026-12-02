@@ -2,12 +2,6 @@
 import { styleText } from "$brand/utils";
 import type { Arc, Move, RingMove } from "@hmziq/brand-core/motion/rings";
 
-/*
- * The circles every ring picture is made of: faint lines from --line, one of
- * them the accent color, maybe with a dot where it ends. rings.css in core
- * reads data-move and the --ring-* variables on each part.
- */
-
 interface Props {
   list: Arc[];
   cx: number;

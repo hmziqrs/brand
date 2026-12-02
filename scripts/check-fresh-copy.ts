@@ -1,13 +1,6 @@
-// kits.md, "Boilerplates": `bun run check:fresh-copy <svelte|astro>`
-//
-// Runs `new-project` into a temp folder outside the repo with the registries
-// served from a local `bun run registry:build`, then builds the copy. A
-// boilerplate, kit or core release happens only when this passes.
-//
-// @hmziq/brand-core comes from npm once it is published. Before that (or with
-// --core), the check packs core locally (`bun pm pack`) and installs the exact
-// tarball publish would upload — the code path is the same, only the source
-// of the bytes differs, and it says so below.
+// `bun run check:fresh-copy <svelte|astro>`: runs new-project into a temp folder outside the repo, with registries served from
+// a local `registry:build`, then builds it. Before core is on npm, core is packed locally (`bun pm pack`): the same tarball publish uploads.
+// A release happens only when this passes.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -33,11 +26,9 @@ if (!["svelte", "astro"].includes(kind)) {
 const keep = args.includes("--keep");
 const isStatic = args.includes("--static");
 
-// 1. Build the registries the copy installs from.
 console.log("== Building the registries");
 run("bun", [join(root, "scripts/build-registries.ts")], root);
 
-// 2. Work out where core comes from.
 const coreVersion: string = readJson<{ version: string }>(join(root, "packages/brand-core/package.json")).version;
 let coreSpec: string | undefined = flag("core");
 let coreNote: string;
@@ -53,20 +44,16 @@ if (coreSpec) {
     coreVersion === "0.0.0"
       ? "0.0.0 is not on npm (never released); installing the local bun pm pack tarball — the same bytes publish would upload"
       : `${coreVersion} is not on npm yet; installing the local bun pm pack tarball — the same bytes publish would upload`;
-  // The tarball is already in the copy's package.json by the time items
-  // install; the items' npm spec would send the CLIs to npm for a version
-  // that isn't there.
+  // Tarball is already in package.json when items install; the items' npm spec would send CLIs to npm for a missing version.
   serverArgs = ["--without-core"];
 }
 console.log(`== @hmziq/brand-core: ${coreNote}`);
 
-// 3. Serve the registries from a separate process — new-project's installs
-//    run with spawnSync, which would freeze a server in this process.
+// Served from a separate process: new-project's spawnSync would freeze a server in this one.
 const server = await serveRegistries(serverArgs);
 const registry = server.url;
 console.log(`== Serving dist/registries at ${registry}`);
 
-// 4. new-project into a temp folder outside the repo, then build it.
 const workDir = mkdtempSync(join(tmpdir(), `brand-fresh-${kind}-`));
 const dest = join(workDir, "app");
 console.log(`== Fresh ${kind} copy at ${dest}`);

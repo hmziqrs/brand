@@ -5,18 +5,10 @@ import { cn } from "$brand/utils";
 import Mark from "$brand/components/mark.astro";
 import BrandIcon from "$brand/components/brand-icon.astro";
 
-/*
- * Who wrote a post: their mark, a mono Written by over the name, and with
- * links a hairline and the places to find them, X and GitHub by their logos.
- */
-
 interface Props {
   name: string;
-  /** Their two-letter mark. */
   symbol: string;
-  /** Where to find them, each named by its label: X and GitHub show their logos. */
   links?: { label: string; href: string }[];
-  /** The words over the name. */
   label?: string;
   class?: string;
 }

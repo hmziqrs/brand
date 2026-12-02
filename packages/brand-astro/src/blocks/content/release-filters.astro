@@ -6,20 +6,9 @@ import SearchBox from "$brand/blocks/site/search-box.astro";
 import TopicChips from "$brand/blocks/site/topic-chips.astro";
 import { kindTone, type Release } from "./types";
 
-/*
- * A changelog's filters: a search over every change, one chip per kind in
- * its KindTag color, and, when older releases are folded, a button that
- * opens or folds them all. Inside a ReleaseDesk or ReleaseTimelinePage the
- * block narrows its releases as you type and pick; the search box sits in
- * `[data-release-search]` and the button is `[data-release-open-all]`.
- */
-
 interface Props {
-  /** Every release, for the kinds. */
   releases: Release[];
-  /** How many releases are folded; the button shows when there are any. */
   folds?: number;
-  /** The search box's label and placeholder. */
   search?: string;
   class?: string;
 }

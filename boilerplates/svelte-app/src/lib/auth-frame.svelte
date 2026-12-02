@@ -1,9 +1,3 @@
-<!--
-  The demo's frame around every auth page (app-blocks.md, phase 5): the
-  AuthLayout block with the demo's own brand and footer, so the five pages
-  share them without repeating them. Demo scaffolding, not a kit piece — a
-  real site passes its own brand, footer and aside.
--->
 <script lang="ts">
 	import AuthLayout from '$brand/blocks/app/auth-layout/auth-layout.svelte';
 	import Wordmark from '$brand/components/wordmark.svelte';
@@ -32,8 +26,6 @@
 			<Wordmark name="Sightline" class="text-lg" />
 		</a>
 	{/snippet}
-	<!-- Always declared: a snippet prop must sit directly under the
-		component, and the centered variant simply never renders it. -->
 	{#snippet aside()}
 		<div class="w-full max-w-md">
 			<Rings seed="sightline" />

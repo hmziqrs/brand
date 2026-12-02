@@ -32,7 +32,6 @@
   }
 }
 
-/* The orange arc growing a little longer and back, with its dot riding the end. */
 [data-slot="rings"] [data-move="breathe"] {
   animation-name: rings-breathe;
   animation-timing-function: ease-in-out;

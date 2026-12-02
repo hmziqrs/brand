@@ -14,14 +14,6 @@ import BrandIcon from "$brand/components/brand-icon.astro";
 import RichText from "./rich-text.astro";
 import RichBlocks from "./rich-blocks.astro";
 
-/*
- * A product's FAQ on one page: the title and lede beside a search that
- * narrows the questions and opens what matches, the topics as sticky
- * contents on the left and each topic's numbered questions on the right with
- * their full rich answers, then a card to ask on GitHub. Every question is in
- * the HTML and a script narrows them.
- */
-
 interface Props {
   data: FaqPageData;
   class?: string;

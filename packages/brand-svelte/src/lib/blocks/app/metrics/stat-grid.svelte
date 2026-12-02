@@ -1,8 +1,3 @@
-<!--
-  StatCards in a grid with a gap. Each card is its own outline card, so the
-  grid draws no lines or fill of its own. Two columns on phones, the chosen
-  count from sm.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
@@ -14,8 +9,8 @@
 		...rest
 	}: { columns?: 2 | 3 | 4; children: Snippet; class?: string } & Record<string, unknown> = $props();
 
-	// Written out in full, the way the kit writes tone classes, and matched
-	// by SkeletonStats so a loading grid stands exactly where this one lands.
+	// Written out in full, the way the kit writes tone classes, so Tailwind sees each one;
+	// SkeletonStats matches it so a loading grid lands where this one does.
 	const counts: Record<2 | 3 | 4, string> = {
 		2: "sm:grid-cols-2",
 		3: "sm:grid-cols-3",

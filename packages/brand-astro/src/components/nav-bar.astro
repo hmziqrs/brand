@@ -7,16 +7,6 @@ import NavBarMenu from "./nav-bar-menu.astro";
 import NavBarActions from "./nav-bar-actions.astro";
 import NavBarAnnouncement from "./nav-bar-announcement.astro";
 
-/*
- * A site's header: an optional closable announcement on a shader poster,
- * then the wordmark, links (some opening a hover menu of pages with a line
- * on each), a GitHub link, the main button, and on phones a menu panel under
- * the header, as wide as the header. bar
- * spans the page with its contents in the kit Container, floating is a
- * glass pill, centered puts the wordmark in the middle. A closed
- * announcement is remembered per text in localStorage.
- */
-
 export type NavChild = { label: string; href: string; description?: string; icon?: AstroPiece };
 export type NavLink = { label: string; href?: string; current?: boolean; children?: NavChild[] };
 export type NavAnnouncement = { text: string; href: string; preset?: string };
@@ -24,13 +14,10 @@ export type NavAnnouncement = { text: string; href: string; preset?: string };
 interface Props {
   site: string;
   maker?: string;
-  /** Where the wordmark links to. */
   href?: string;
   links?: NavLink[];
   cta?: { label: string; href: string };
-  /** A quieter button before the main one, e.g. "Sign in". */
   secondary?: { label: string; href: string };
-  /** A GitHub icon link before the buttons (a row in the phone menu). */
   github?: string;
   /** A strip above the header on a shader poster; closing it is remembered per text. */
   announcement?: NavAnnouncement | null;
@@ -125,11 +112,7 @@ const brandClass = "flex shrink-0 items-baseline gap-[0.35em] rounded-sm text-lg
 }
 
 <script>
-  // Menus open on hover (mouse only), click or Enter, one at a time, and
-  // close on leaving, Escape, focus moving out or a click elsewhere. A
-  // closed announcement stays closed for its text. Picking a link in the
-  // phone menu closes it, as do Escape and a click outside it. Delegated,
-  // so it survives view transitions.
+  // Delegated, so it survives view transitions.
   const timers = new WeakMap<HTMLElement, number>();
   const hovered = new WeakMap<HTMLElement, number>();
 

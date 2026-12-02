@@ -1,5 +1,3 @@
-<!-- The blocks of a rich answer or a document's section: paragraphs and subheads, bulleted and numbered lists,
-     code samples, boxed caps notes and definition lists. -->
 <script lang="ts">
 	import type { RichBlock } from '@hmziq/brand-core/rich-blocks';
 	import { cn } from '$brand/utils.js';

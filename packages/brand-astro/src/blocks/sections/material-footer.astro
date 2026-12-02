@@ -9,29 +9,16 @@ import DitherName from "$brand/components/dither-name.astro";
 import FooterColumns, { type FooterColumn } from "$brand/components/footer-columns.astro";
 import FooterFamily from "$brand/components/footer-family.astro";
 
-/*
- * The footer as the page's last big moment: always dark, over a blurred
- * copper material under a scrim, with an optional closing line and two
- * buttons, the columns and the family, then the site's name dithered across
- * the full width, drifting and rusting under the cursor.
- */
-
 interface Props {
   site: string;
-  /** After the wordmark in small type: "studio", "by hmziq". */
   maker?: string;
-  /** Where the wordmark links to. */
   href?: string;
   tagline: string;
   columns: FooterColumn[];
-  /** The closing line over the columns, with its main button and an optional outline one. */
   cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
-  /** A line under the tagline with a green dot: "Available for new projects". */
   status?: string;
   legal?: string;
-  /** Across from the legal line, in mono capitals. */
   aside?: string;
-  /** The material behind it. */
   preset?: string;
   class?: string;
 }

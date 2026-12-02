@@ -16,22 +16,6 @@
  *
  * Dark is the default: ship <html class="dark"> and remove the class for light.
  *
- * The file has five parts:
- *   1. shadcn's tokens, in shadcn's layout. Greys are shadcn "neutral" (zero
- *      chroma, no tint). A theme tool's output can replace these two blocks.
- *   2. The colors: oxide orange plus seven supporting colors, tuned per mode
- *      so each one reads as text on a card and on its own soft fill (AA).
- *   3. Roles that point at those colors: status, code, icons, the logo
- *      square and the faint line used by ring art.
- *   4. Bands: full-width sections that change the colors inside them.
- *   5. Type weight: light mode sets every weight a step heavier.
- *
- * Light mode is a pure white page with near-black type. Oxide fills (the
- * main button, the orange band) are the vivid orange with near-black text
- * on them; small oxide text (text-primary, text-orange) is the deep ink
- * --primary-ink, and oxide words in a headline (h1, h2, [data-display]) are
- * the brighter --primary-display. Dark mode uses the vivid orange for all three.
- *
  * --primary points at --orange. To try another brand color, point --primary,
  * --primary-ink and --primary-display at another color (e.g. var(--blue)) in
  * both blocks; everything that follows the brand (ring, chart-1, sidebar,
@@ -42,8 +26,6 @@
 /* `dark:` applies inside .dark, but not inside a .light band placed in a dark page.
    A glass-dark button takes the dark tokens on any page: it sits on dark materials. */
 @custom-variant dark (&:is(.dark *):not(.light *));
-
-/* 1. shadcn tokens ---------------------------------------------------------- */
 
 :root,
 .light {
@@ -129,16 +111,10 @@
   --sidebar-ring: var(--ring);
 }
 
-/* 2. Colors ----------------------------------------------------------------
- * Oxide orange is the brand. The other seven carry meaning: status,
- * categories, charts and code. Only orange is ever a solid fill behind text;
- * the rest appear as text, icons, dots, lines and soft fills
- * (bg-green/10 text-green dark:bg-green/20).
- * Light shades sit around L 0.53 and dark shades around L 0.72–0.80, so
- * every color passes AA as text on a card and on its own soft fill.
- * Orange is the exception: the vivid shade fills in both modes, and light
- * mode writes it as text in --orange-ink (small) or --orange-display (large).
- * --band is the gray of a full-width band; --on-orange is text on orange.
+/*
+ * Light shades sit around L 0.53 and dark shades around L 0.72–0.80, so every color
+ * passes AA as text on a card and on its own soft fill. Orange is the exception: a solid
+ * fill in both modes, written as text in --orange-ink or --orange-display.
  */
 
 :root,
@@ -173,9 +149,8 @@
   --on-orange: oklch(0.145 0 0);
 }
 
-/* 3. Roles -----------------------------------------------------------------
- * Listed under every mode selector so a nested .dark or .light area
- * resolves them again.
+/*
+ * Repeated under every mode selector so a nested .dark or .light area resolves them again.
  */
 
 :root,
@@ -206,16 +181,14 @@
   /* Icon line weight, matched to Onest at 400. Lucide's default is 2. */
   --icon-stroke: 1.75;
 
-  /* The logo's square keeps the bright orange in both modes. */
   --mark-square: oklch(0.72 0.165 52);
-  /* Hairlines in ring art: the text color, faint. */
   --line: color-mix(in oklab, var(--foreground) 22%, transparent);
   /* A quiet surface on the orange band (inline code, hover): orange, nudged
      toward the page's text color so the band's text stays readable on it. */
   --band-orange-muted: color-mix(in oklab, var(--foreground) 12%, var(--orange));
 }
 
-/* 4. Bands -----------------------------------------------------------------
+/*
  * .band-orange  the closing band: solid orange; buttons and text flip to
  *               the text-on-orange color, so the main button stays readable.
  * .band-gray    a quiet full-width band, for numbers or a group of cards.
@@ -262,7 +235,6 @@
 }
 
 @theme inline {
-  /* Onest for everything people read; JetBrains Mono only for code. */
   --font-sans: "Onest Variable", "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-heading: var(--font-sans);
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -340,15 +312,13 @@
   --color-mark-square: var(--mark-square);
   --color-line: var(--line);
 
-  /* Oxide as text: text-primary and text-orange print the ink, bg-* the fill. */
   --text-color-primary: var(--primary-ink);
   --text-color-orange: var(--orange-ink);
 }
 
-/* 5. Type weight -------------------------------------------------------------
- * Black type on white reads lighter than white type on black, so light mode
- * sets every weight a step heavier. A .dark island inside a light page goes
- * back to the dark weights, and a .light band in a dark page takes the light ones.
+/*
+ * Black type on white reads lighter than white type on black, so light mode sets every
+ * weight a step heavier. A .dark island inside a light page goes back to the dark weights.
  */
 
 :root,
@@ -382,7 +352,6 @@
   .dark {
     font-weight: var(--font-weight-normal);
   }
-  /* Oxide words in a headline are large text: the brighter display shade. */
   :is(h1, h2, [data-display]) {
     --primary-ink: var(--primary-display);
     --orange-ink: var(--orange-display);

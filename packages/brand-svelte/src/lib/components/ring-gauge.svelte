@@ -1,4 +1,3 @@
-<!-- A number drawn as a ring: 100% is a full ring, 90% most of one, 5 is five segments. Put the number beside it. -->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 

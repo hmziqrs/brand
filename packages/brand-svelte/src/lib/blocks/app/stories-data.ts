@@ -1,8 +1,3 @@
-/*
- * The example data the app-block stories share: the demo app's workspaces,
- * current user and nav shape, matching @hmziq/brand-core's demo data so the
- * stories, the svelte-app demo and the Astro port all tell the same story.
- */
 import type { Workspace, UserMenuItem } from "./account/types.js";
 
 /** The workspaces the switcher offers, as the demo app holds them. */

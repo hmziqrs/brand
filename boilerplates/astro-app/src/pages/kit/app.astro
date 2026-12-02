@@ -1,8 +1,4 @@
 ---
-// The /kit gallery's app page: every app block in every state it ships
-// (docs/kits.md, docs/app-blocks.md phase 10). The section ids are the
-// pieces' anchors in scripts/pieces.json, which `bun run check:parity` reads,
-// so they are written out in full.
 import Container from "$brand/blocks/site/container.astro";
 import PageIntro from "$brand/blocks/site/page-intro.astro";
 import Kicker from "$brand/blocks/site/kicker.astro";
@@ -72,7 +68,6 @@ import { currentWorkspaceId, currentUser, timeZones, workspaces } from "@hmziq/b
 import { siGithub, siGoogle } from "simple-icons";
 import type { NavGroup } from "$brand/blocks/app/shell/types";
 
-// The nav the shell's top layout shows, pointed at the demo app's pages.
 const nav: NavGroup[] = [
   {
     label: "Workspace",
@@ -100,11 +95,6 @@ const providers = [
 ---
 
 <AppDocument title="App blocks — the kit">
-  {/* This page wears the AppShell it documents: a shell is a whole page —
-      its nav and its <main> — so nesting one inside a site layout's main
-      stacked two mains and two "Main" navs on one document (an axe
-      finding). The top layout is the one no /app page wears; the sidebar
-      one is every /app page's, at /app/overview. */}
   <AppShell nav={nav} currentPath="/kit/app" layout="top">
     <WorkspaceSwitcher slot="brand" workspaces={switcherWorkspaces} currentId={currentWorkspaceId} />
     <ThemeToggle slot="topbar" />
@@ -406,10 +396,6 @@ const providers = [
           { value: "admin", label: "Admin", count: 4 },
           { value: "member", label: "Member", count: 50 },
         ]} />
-        {/* The other two states, as the Svelte stories carry them: one
-            choice at a time (radio rows — a pick closes the picker), and a
-            list long enough to grow its own filter field (past eight
-            options). */}
         <FilterChip
           label="Time zone"
           name="time_zone"
@@ -558,8 +544,6 @@ const providers = [
           <TablePagination page={1} pageSize={25} total={60} pageHref={(page) => `/kit/app?page=${page}`} pageSizes={[10, 25, 50]} />
         </div>
         <div class="rounded-xl border">
-          {/* Its own nav name: two "Pages" navs on one page was an axe
-              finding. The first demo keeps the default label. */}
           <TablePagination page={3} pageSize={25} total={60} pageHref={(page) => `/kit/app?page=${page}`} navLabel="Pages, last page" />
         </div>
       </div>
@@ -730,9 +714,6 @@ const providers = [
 
     <Piece id="piece-detail-section" title="DetailSection" note="One titled part of a record's page, the content in an outlined panel; the destructive tone for the section that removes the record.">
       <div class="flex flex-col gap-6">
-        {/* Its own name: the settings section above is also called "Profile"
-            (both match their Svelte stories), and two landmarks may not share
-            a name on one page. The visible title stays "Profile". */}
         <span id="gallery-detail-profile" class="sr-only">Profile, the record's details</span>
         <DetailSection title="Profile" description="Who they are in the workspace." aria-labelledby="gallery-detail-profile">
           <Fragment slot="actions">

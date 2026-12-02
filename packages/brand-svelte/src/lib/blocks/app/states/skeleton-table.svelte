@@ -1,8 +1,3 @@
-<!--
-  A skeleton for a whole table: a header row and `rows` body rows over the
-  given column widths (percent strings, one per column), the same shape as
-  the AppTableFrame it stands for.
--->
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
@@ -17,8 +12,8 @@
 		class?: string;
 	} = $props();
 
-	// The widths come as data, so they go inline: no class names are built
-	// at render time for Tailwind to miss.
+	// Widths come as data, so they go inline: no class names are built at render time
+	// for Tailwind to miss.
 	const tracks = $derived(`grid-template-columns: ${columns.join(" ")}`);
 </script>
 

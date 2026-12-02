@@ -1,8 +1,3 @@
-<!-- A release as a loop you can steer: a dot runs a racetrack through four stops (tag, build, sign,
-     update) around the version and the last thing that happened, and the installers beside it queue,
-     build, sign and publish as it passes. Each lap ships the next patch version. Pointing at the track
-     pulls the dot toward the cursor. Below sm the track becomes a card and four step tiles; still for
-     reduced motion. -->
 <script lang="ts" module>
 	export type ReleaseStep = {
 		label: string;

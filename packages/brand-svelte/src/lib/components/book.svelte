@@ -1,6 +1,3 @@
-<!-- A closed book standing in the page, drawn in 3D: a cover with its title, a spine, page edges, and a back. A mouse over it
-     turns it toward the pointer; a click or tap turns it over. Touch never tilts it, and nothing moves for visitors who ask
-     for reduced motion. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import "@hmziq/brand-core/book.css";

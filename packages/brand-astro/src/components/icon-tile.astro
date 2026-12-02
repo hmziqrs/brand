@@ -3,8 +3,6 @@ import type { HTMLAttributes } from "astro/types";
 import { cn, styleText } from "$brand/utils";
 import { softTone, type Tone } from "@hmziq/brand-core/tones";
 
-/** A square that holds one icon, e.g. at the top of a feature. */
-
 interface Props extends Omit<HTMLAttributes<"div">, "style" | "children"> {
   /** Leave it out for the default: an orange icon in a thin outline, no fill. */
   tone?: Tone;

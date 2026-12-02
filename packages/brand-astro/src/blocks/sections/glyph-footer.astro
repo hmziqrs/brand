@@ -8,25 +8,14 @@ import FooterFamily from "$brand/components/footer-family.astro";
 import FooterSocials from "$brand/components/footer-socials.astro";
 import { footerLabel } from "$brand/components/footer-ui";
 
-/*
- * A playful footer that opens on the site's name built from ■ □ ○ ◎ glyphs,
- * which the cursor pushes apart and heats into oxide squares, with calm
- * columns, the family and icon links underneath.
- */
-
 interface Props {
   site: string;
-  /** After the wordmark in small type: "by hmziq". */
   maker?: string;
-  /** Where the wordmark links to. */
   href?: string;
   tagline: string;
   columns: FooterColumn[];
-  /** A mono oxide label above the name. */
   eyebrow?: string;
-  /** Across from the eyebrow, from sm up. */
   hint?: string;
-  /** Icon links: GitHub, X, YouTube, … */
   socials?: { label: string; href: string }[];
   legal?: string;
   class?: string;

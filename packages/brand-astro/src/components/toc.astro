@@ -2,15 +2,6 @@
 import { cn } from "$brand/utils";
 import Marker from "./marker.astro";
 
-/*
- * A list of the page's headings. The one you're reading gets an orange ring.
- *
- * The current item is carried by `aria-current`, and the colors follow that
- * attribute rather than a class picked at render time, so a page (or a block
- * like PostContents or DocsLayout) can move the marker with core's scroll
- * spy after the page has shipped, without re-rendering the list.
- */
-
 export type TocItem = { id: string; label: string };
 
 interface Props {

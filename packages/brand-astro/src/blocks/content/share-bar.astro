@@ -5,24 +5,12 @@ import LinkBar from "$brand/blocks/site/link-bar.astro";
 import CopyButton from "$brand/components/copy-button.astro";
 import { shareNetworks } from "./share-icons";
 
-/*
- * Sharing a page. `bar` (the default) is the lab's: the address in the
- * command bar's outline with Copy link, then the networks as small round
- * buttons. `tiles` puts each network's logo in a square tile with its name,
- * `rings` is the round buttons alone, and `sentence` works the networks
- * into a line of text. The logos are always in the text color; on hover they
- * take either the text color again (`hover="text"`, the default) or their
- * own (`hover="brand"`, the theme tone nearest each network's).
- */
-
 interface Props {
-  /** The page's own address. */
   url: string;
   title: string;
   variant?: "bar" | "tiles" | "rings" | "sentence";
   /** `text` (the default) or `brand`: the color the logos take on hover. */
   hover?: "text" | "brand";
-  /** The words above the buttons, for `bar`. */
   label?: string;
   class?: string;
 }
@@ -31,7 +19,7 @@ const { url, title, variant = "bar", hover = "text", label = "Share this post", 
 
 const networks = shareNetworks.map((n) => ({ ...n, href: n.href(url, title) }));
 
-/* Every class is a complete token, so Tailwind sees it in the source. */
+{/* Every class is a complete token, so Tailwind sees it in the source. */}
 const hoverClasses: Record<string, string> = {
   text: "hover:text-foreground",
   blue: "hover:text-blue",

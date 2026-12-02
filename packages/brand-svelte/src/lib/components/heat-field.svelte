@@ -1,6 +1,3 @@
-<!-- An oxide dither field rising from the bottom of its box in slow waves. The cursor, anywhere on
-     the page within reach, heats the cells around it into the hot color: display oxide in light
-     mode, yellow in dark. Fills its positioned parent. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountHeatField } from "@hmziq/brand-core/motion/heat-field";

@@ -1,9 +1,3 @@
-<!--
-  Nothing here (yet): art, a title, a line of description and, for a first
-  run, the one action that starts things. The icon art sits above centered
-  text; the rings art sits beside it — never behind (BRAND.md section 13).
-  NoResults builds on this with the copy for an empty list.
--->
 <script lang="ts">
 	import Inbox from "@lucide/svelte/icons/inbox";
 	import IconTile from "$brand/components/icon-tile.svelte";
@@ -40,8 +34,6 @@
 
 	const Art = $derived(icon ?? Inbox);
 
-	// The sizes change the padding and the title's size; the shape (art above
-	// or beside the text) comes from the art.
 	const sizes = {
 		page: "gap-4 py-16",
 		section: "gap-3 py-10",

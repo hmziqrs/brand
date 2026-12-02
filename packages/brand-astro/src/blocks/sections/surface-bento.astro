@@ -6,19 +6,10 @@ import CornerRings from "$brand/components/corner-rings.astro";
 import SurfaceTile from "$brand/components/surface-tile.astro";
 import SectionHead from "./section-head.astro";
 
-/*
- * A bento of four surfaces a product or a studio ships to (a tall phone, a
- * wide desktop, then web and the terminal), each a SurfaceTile with a real
- * AppMock on its material, beside one oxide card with a status, a statement
- * and the card-actions slot. A SectionHead leads it on the wide Container.
- */
-
 export type Surface = {
   title: string;
   body: string;
-  /** The Tag on the tile: the kind of product. */
   tag?: string;
-  /** The material the app stands on. */
   preset: string;
   mock: { kind: "phone" | "desktop" | "web" | "terminal"; title?: string };
   href?: string;
@@ -27,16 +18,13 @@ export type Surface = {
 interface Props {
   kicker?: string;
   title: string;
-  /** The part of the title in oxide. */
   accent?: string;
   lede?: string;
   /** md makes the head a part of a bigger section: smaller, an h3. */
   size?: "lg" | "md";
   /** Exactly four, in order: the tall one, the wide one, then two small ones. */
   surfaces: Surface[];
-  /** The oxide card: a status line with a pulse, a statement and a line; its rings are drawn from `seed`. */
   card?: { status?: string; title: string; body?: string; seed?: string };
-  /** The link for surfaces without their own. */
   href?: string;
   class?: string;
 }

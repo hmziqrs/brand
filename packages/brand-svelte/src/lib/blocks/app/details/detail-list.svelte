@@ -1,11 +1,3 @@
-<!--
-  A record's facts as a real definition list: one label and one value per
-  fact. A missing value says “Not set” in muted words, machine values (ids,
-  keys) go mono, and a `copy` text puts the copy button beside the value.
-  The list brings no panel and no horizontal padding of its own —
-  DetailSection draws the panel around it, and SkeletonDetails stands
-  exactly where these rows land while the record loads.
--->
 <script lang="ts">
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import { cn } from "$brand/utils.js";
@@ -26,8 +18,7 @@
 		class?: string;
 	} & Record<string, unknown> = $props();
 
-	// Written out, not assembled: every class name Tailwind needs is whole
-	// in the source.
+	// Written out, not assembled: Tailwind needs every class name whole in the source.
 	const gridColumns = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" } as const;
 </script>
 

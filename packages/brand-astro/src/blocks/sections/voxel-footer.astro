@@ -11,28 +11,15 @@ import FooterFamily from "$brand/components/footer-family.astro";
 import FooterSocials from "$brand/components/footer-socials.astro";
 import { footerLabel } from "$brand/components/footer-ui";
 
-/*
- * A footer that opens on a full-width voxel field rising into an oxide ridge
- * under the cursor, carrying the last call to install: an eyebrow, the
- * closing line, the command and two buttons over a reading layer. The
- * columns, the family and icon links follow below.
- */
-
 interface Props {
   site: string;
-  /** After the wordmark in small type: "by freeoxide". */
   maker?: string;
-  /** Where the wordmark links to. */
   href?: string;
   tagline: string;
   columns: FooterColumn[];
-  /** A mono oxide label above the closing line: the release. */
   eyebrow?: string;
-  /** The closing line over the field, with its main button and an optional outline one. */
   cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
-  /** The install command, with a copy button. */
   command?: string;
-  /** Icon links: GitHub, X, … */
   socials?: { label: string; href: string }[];
   legal?: string;
   class?: string;

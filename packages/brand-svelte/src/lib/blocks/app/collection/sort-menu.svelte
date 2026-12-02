@@ -1,9 +1,3 @@
-<!--
-  How the list is ordered: a dropdown of the sort fields as links, the
-  current one named on the trigger and checked in the menu. The sort itself
-  lives in the URL — `hrefFor` builds each link — so it works with no
-  JavaScript, and a hidden input keeps it through the form's own submits.
--->
 <script lang="ts">
 	import ArrowUpDown from "@lucide/svelte/icons/arrow-up-down";
 	import Check from "@lucide/svelte/icons/check";
@@ -31,8 +25,8 @@
 
 	const current = $derived(options.find((option) => option.value === value));
 
-	// The stock item's classes, written out because a child snippet takes the
-	// styling with it (as the workspace switcher does).
+	// The stock item's classes, written out because a child snippet takes the styling with it
+	// (as the workspace switcher does). Tailwind needs each class whole in source.
 	const itemClass =
 		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 </script>

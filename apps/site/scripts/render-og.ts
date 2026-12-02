@@ -1,9 +1,3 @@
-// The link images, screenshotted from /media/raw/og/<slug>/ in the built site,
-// so they use the site's real pieces. Writes public/og.png, the one every page
-// shares, and the examples in public/og/<slug>.png:
-//
-//   bun run --filter brand-site render:og
-
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";

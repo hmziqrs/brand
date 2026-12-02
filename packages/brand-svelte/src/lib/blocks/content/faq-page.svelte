@@ -1,6 +1,3 @@
-<!-- A product's FAQ on one page: the title and lede beside a search that narrows the questions and opens what
-     matches, the topics as sticky contents on the left and each topic's numbered questions on the right with their
-     full rich answers, then a card to ask on GitHub. -->
 <script lang="ts">
 	import { scrollSpy } from '@hmziq/brand-core/scroll-spy';
 	import { inPage } from '@hmziq/brand-core/rich-blocks';

@@ -5,13 +5,9 @@ import { slug } from "../scroll-spy.ts"
 import { textOf } from "./hast.ts"
 
 /*
- * Anchored `##` and `###` headings: the id is the heading's text through the
- * same `slug` the kit blocks use, so what `PostContents` and `Toc` link to and
- * what scroll spy watches is the id already on the heading. The same text
- * twice gets `slug`, then `slug-1`, `slug-2`… — the github-slugger way — so no
- * two anchors on a page share an id. Headings that carry their own id are
- * left alone, and so are `#` and `####`: a page's title is its own block, not
- * a line of prose.
+ * Anchored `##` and `###` headings: the id is the heading's text through the kit's `slug`, so
+ * TOC links and scroll spy match it. Repeats get `slug-1`, `slug-2` (github-slugger style).
+ * `#` and `####` are left alone: a page's title is its own block.
  */
 
 /** Gives every h2 and h3 an id made from its text. A rehype plugin. */

@@ -1,12 +1,5 @@
-// Shared drawing for the logos target (assets.md phase 2): the tile, the
-// wordmark and the lockup, drawn from the logo recipe in brand-core
-// (`logo.ts` defaults) and resolved theme colors, exactly like the social
-// templates draw their copies — no logo measurement and no hex value is
-// typed here. The letters are outlined through the static font instead of
-// written as `<text>`, so every export looks right anywhere, without the
-// font installed (assets.md, "Exported SVGs have resolved colors and
-// outlined text"), and the SVG and the PNG of the same logo come out of one
-// code path.
+// Shared logo drawing: tile, wordmark and lockup from brand-core's recipe, in resolved theme colors.
+// Letters are outlined from the static font, so exports look right without it installed (assets.md).
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 import { ingotScrim, logoDefaults } from "../../../packages/brand-core/src/logo.ts"
@@ -54,15 +47,11 @@ export function loadIngotTexture(material: string): Promise<IngotTexture> {
 
 type Color = { rgb: [number, number, number]; alpha: number }
 
-/** A text run's outlines: its path data and its exact ink box. */
 type OutlinePath = { toPathData(decimalPlaces: number): string; getBoundingBox(): { x1: number; y1: number; x2: number; y2: number } }
 type OutlineFont = {
   getPath(text: string, x: number, y: number, size: number, opts: { kerning: boolean; letterSpacing: number }): OutlinePath
 }
 
-/** What the engine hands the render: the resolver, the paints, the renderer
- *  and the outlined font. Same shape as the social target's Ctx, minus the
- *  pieces logos never use. */
 export type Ctx = {
   Resvg: new (svg: string, options: unknown) => ResvgLike
   outlineFont: OutlineFont
@@ -71,14 +60,11 @@ export type Ctx = {
 }
 type ResvgLike = { render(): { asPng(): Buffer } }
 
-/** A text run's ink, measured from the outlines themselves: `left`, `top`
- *  and `bottom` are relative to a baseline at y = 0 and a left edge at x = 0
- *  (top above the baseline is negative), like the social `Measured`. */
+/** A text run's ink box, relative to a baseline at y = 0 and a left edge at x = 0 (above the baseline is negative). */
 export type Measured = { left: number; width: number; top: number; bottom: number }
 
 const round = (x: number) => Number(x.toFixed(2))
 
-/** A text run as an outlined `<path>`, and its ink box. */
 export function outlinedRun(ctx: Ctx, text: string, size: number): { d: string; ink: Measured } {
   const look = logoDefaults
   const path = ctx.outlineFont.getPath(text, 0, 0, size, { kerning: true, letterSpacing: look.tracking })
@@ -92,13 +78,7 @@ export function lookPaint(ctx: Ctx, page: Record<string, string>, name: string):
   return ctx.svgPaint(ctx.color(page, token))
 }
 
-/**
- * The symbol and the orange square — the mark's content, without the tile —
- * sized to a `fontSize` for the symbol letters, exactly as the social
- * templates and the `Mark` component draw it. The square sits on the
- * baseline after the last letter. Returns the SVG plus the ink box, so
- * callers center it by its ink.
- */
+/** Symbol and orange square sized to `fontSize`; the square sits on the baseline after the last letter. Returns the ink box. */
 export function symbolAndSquare(
   ctx: Ctx,
   page: Record<string, string>,
@@ -173,11 +153,7 @@ export function tile(ctx: Ctx, page: Record<string, string>, symbol: string, siz
   return [bg, svg(x, y)].join("\n")
 }
 
-/**
- * The wordmark: the name in Onest 600 ending in the orange square, from the
- * logo recipe, drawn on a baseline. Returns the drawing and its ink box, so
- * callers place it and wrap a tight viewBox around it.
- */
+/** The wordmark: Onest 600 ending in the orange square. Returns its drawing and ink box. */
 export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, size: number): { svg: (x: number, y: number) => string; ink: { left: number; width: number; top: number; bottom: number } } {
   const look = logoDefaults
   const square = look.shape === "none" ? 0 : look.size * size
@@ -201,7 +177,6 @@ export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, s
   return { svg, ink }
 }
 
-/** Wraps a drawing in an SVG document with a tight viewBox. */
 export function svgDocument(width: number, height: number, body: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${round(width)} ${round(height)}">\n${body}\n</svg>\n`
 }

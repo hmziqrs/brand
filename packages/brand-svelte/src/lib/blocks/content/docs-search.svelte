@@ -1,10 +1,3 @@
-<!--
-  The docs search, in the header where the lab puts it: a line with the
-  icon and the words "Search the docs", which here is a real field. It
-  filters the pages in the docs menu on the same page as you type, hiding
-  the groups that run empty (DocsLayout owns the query and the menu). ⌘K
-  (or Ctrl-K) focuses it, the way the kbd on the right of the field says.
--->
 <script lang="ts">
 	import Search from "@lucide/svelte/icons/search";
 	import { cn } from "$brand/utils.js";
@@ -24,7 +17,6 @@
 	}
 </script>
 
-<!-- The kbd is the hint; the listener below it is the promise kept. -->
 <svelte:window onkeydown={(e) => (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey) ? (e.preventDefault(), field?.focus()) : undefined)} />
 
 <div class={cn("ml-2 hidden h-8.5 min-w-56 items-center gap-2 rounded-md border border-input pr-2 pl-2.75 text-[0.8125rem] transition-colors focus-within:border-foreground/30 md:flex", className)}>

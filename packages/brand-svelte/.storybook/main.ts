@@ -1,8 +1,6 @@
 import type { StorybookConfig } from '@storybook/sveltekit'
 
 const config: StorybookConfig = {
-	// The kit's stories sit next to each component, in the Svelte language
-	// (addon-svelte-csf): one file per piece.
 	stories: ['../src/lib/**/*.stories.svelte'],
 	addons: ['@storybook/addon-a11y', '@storybook/addon-themes', '@storybook/addon-svelte-csf'],
 	framework: '@storybook/sveltekit',

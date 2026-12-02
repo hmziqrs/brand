@@ -1,4 +1,3 @@
-<!-- Who said it: a hollow ring with their initials, the name, the role. -->
 <script lang="ts">
 	import { Avatar, AvatarFallback } from "$brand/ui/avatar/index.js";
 

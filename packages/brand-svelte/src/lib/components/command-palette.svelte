@@ -1,5 +1,3 @@
-<!-- A ⌘K command palette in glass: search, grouped results, the main action in the footer, and an
-     actions panel for the highlighted result (⌘K again). Modal with a global hotkey, or inline. -->
 <script lang="ts" module>
 	import type { Component, Snippet } from "svelte";
 

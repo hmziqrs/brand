@@ -1,7 +1,3 @@
-<!-- A blog's front page, magazine style, on the wide Container: a display title and
-     why the blog exists, the post to start with beside its drawing, then the latest posts as picture
-     cards at two sizes with topic chips that filter them, the ones further back as numbered rows that
-     float their drawings, and the topics as cards that filter too. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";

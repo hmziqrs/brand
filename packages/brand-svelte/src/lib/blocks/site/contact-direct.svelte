@@ -1,6 +1,3 @@
-<!-- The contact page with the way in first: "Get in touch." big, the person who replies, and the channels as
-     separate cards beside it with the first in solid oxide. Then the steps beside a 3D book, what working
-     together looks like in stat tiles, and the questions. Under the site's own header and footer. -->
 <script lang="ts">
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";

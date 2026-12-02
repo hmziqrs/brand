@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { relativeDate } from "../src/app/format"
 
-// A fixed "now", so the words are checked, not the clock.
 const now = new Date("2026-10-01T12:00:00Z")
 
 describe("relativeDate", () => {

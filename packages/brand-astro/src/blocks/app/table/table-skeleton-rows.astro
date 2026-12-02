@@ -3,13 +3,6 @@ import type { HTMLAttributes } from "astro/types";
 import { Skeleton } from "$brand/starwind/skeleton";
 import { TableRow } from "$brand/starwind/table";
 
-/*
- * Loading rows for inside a table body: the header stays visible while the
- * rows wait. Each cell is the width of the column it stands for, so nothing
- * shifts when the data arrives. Decorative (aria-hidden) — the surrounding
- * loading state carries the accessible story.
- */
-
 interface Props extends HTMLAttributes<"tr"> {
   rows?: number;
   /** Column widths, e.g. ["40%", "20%", "20%", "20%"]. */

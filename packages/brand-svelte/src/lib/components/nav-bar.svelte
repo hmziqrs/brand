@@ -1,7 +1,3 @@
-<!-- A site's header: an optional closable announcement on a shader poster, then the wordmark,
-     links (some opening a hover menu of pages with a line on each), a GitHub link, the main
-     button, and on phones a menu panel under the header, as wide as the header. bar spans the page with its contents in the kit
-     Container, floating is a glass pill, centered puts the wordmark in the middle. -->
 <script lang="ts" module>
 	import type { Component } from "svelte";
 

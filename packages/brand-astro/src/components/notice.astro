@@ -5,13 +5,6 @@ import { cn } from "$brand/utils";
 import { Alert, AlertTitle } from "$brand/starwind/alert";
 import { alertDescription } from "$brand/starwind/alert/variants";
 
-/*
- * A short message that sits in the page: a tip, a caveat, a warning. Built
- * on the Starwind Alert, with no fill. The color goes on the icon and the
- * line only; the text stays neutral so it's as easy to read as the page
- * around it. It's a note, not an alert: screen readers read it in place.
- */
-
 type NoticeTone = "info" | "success" | "warning" | "destructive";
 
 const tones: Record<NoticeTone, { icon: typeof Info; className: string }> = {
@@ -33,9 +26,7 @@ const Icon = t.icon;
 const hasBody = Astro.slots.has("default");
 const hasIcon = Astro.slots.has("icon");
 
-/* The Alert layout the piece carries: Starwind's stock Alert is one size
-   larger and fills the card color, and the brand's Notice is an outlined,
-   unfilled note. */
+/* The Alert layout the piece carries: Starwind's stock Alert is one size larger and fills the card color; the brand's Notice is an outlined, unfilled note. */
 const layout =
   "group/alert grid gap-0.5 px-4 py-3 text-left text-sm bg-transparent dark:bg-transparent has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4";
 ---

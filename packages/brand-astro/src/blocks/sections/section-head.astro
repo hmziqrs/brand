@@ -1,14 +1,6 @@
 ---
 import { cn } from "$brand/utils";
 
-/*
- * The head of a feature section: a mono oxide kicker, a big title (one
- * phrase of it can be oxide) and a lede in the page's own color. split puts
- * the lede and the aside slot (a button, a switch) at the right on wide
- * screens, stack keeps them under the title, center centres everything. md
- * is the smaller head of a part inside a section, an h3 by default.
- */
-
 interface Props {
   kicker?: string;
   title: string;
@@ -19,7 +11,6 @@ interface Props {
   layout?: "split" | "stack" | "center";
   /** The heading's level; h2 for lg and h3 for md when left out. */
   as?: "h2" | "h3";
-  /** Extra classes on the title, e.g. a measure. */
   titleClass?: string;
   class?: string;
 }

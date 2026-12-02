@@ -1,8 +1,3 @@
-<!--
-  A delivery, played out (the lab's DeliveryLog): the list on the left, the
-  picked event's attempts and body on the right, at a fixed height so nothing
-  below moves while it plays.
--->
 <script lang="ts">
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import Send from "@lucide/svelte/icons/send";

@@ -1,4 +1,3 @@
-<!-- Long-form text: paragraphs, h2s, links in orange. Posts, docs and legal pages. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

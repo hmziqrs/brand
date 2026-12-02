@@ -1,5 +1,3 @@
-<!-- The docs' line menu: groups of the product's pages down a thin line that lights orange at the page you are on,
-     links out with an arrow, and room under the current page for its own contents. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";

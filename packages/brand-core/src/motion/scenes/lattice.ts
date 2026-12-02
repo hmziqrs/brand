@@ -4,14 +4,9 @@ import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeome
 import { flat, line, moveSegments, type SceneBuilder } from "./stage"
 
 /*
- * Iron oxide, the brand's namesake: a ball of hematite's crystal lattice from
- * the freeoxide site, turning slowly. Iron atoms in orange, oxygen in grey,
- * bonds as faint lines, and around it all the cell: a football of twenty
- * six-sided faces and twelve five-sided ones. The atoms fill the cell up to
- * its faces, each with a little room, so none pokes out. Like a drawing, the
- * cell's near edges are stronger than the ones behind. Far atoms fade into
- * the page.
- * Everything about it is a setting, tuned on Custom → Lattice → Tweaker.
+ * Hematite lattice, the brand's namesake: iron in orange, oxygen in grey, bonds as
+ * faint lines, inside a truncated-icosahedron cell. Every value is a setting, tuned on
+ * Custom → Lattice → Tweaker.
  */
 
 export type LatticeSettings = {
@@ -19,7 +14,6 @@ export type LatticeSettings = {
   atoms: number
   /** Room between atoms: 1 as in the crystal, 1.5 half as much again. */
   spacing: number
-  /** Size of an iron (orange) atom. */
   iron: number
   /** Size of an oxygen (grey) atom. 0 hides them. */
   oxygen: number
@@ -43,7 +37,6 @@ export type LatticeSettings = {
   tilt: number
 }
 
-/** The lattice as it was on the landing page before the versions: the one to start from. */
 export const latticeDefaults: LatticeSettings = {
   atoms: 2.7,
   spacing: 1,
@@ -60,22 +53,18 @@ export const latticeDefaults: LatticeSettings = {
   tilt: 19.5,
 }
 
-// Hematite: iron on stacked triangular layers, oxygen between them.
 const A1 = new Vector3(1, 0, 0)
 const A2 = new Vector3(0.5, Math.sqrt(3) / 2, 0)
 const A3 = new Vector3(0, 0, 1.05)
 const BOND = 0.86
-// The room every atom keeps from the cell's faces, in steps between atoms, besides the atom's own size.
+// Room from the cell's faces, in steps between atoms, besides the atom's size.
 const GAP = 0.15
 const FOV = 35
 
 /**
- * The cell's shape: a football (a truncated icosahedron). Cut every corner
- * off an icosahedron, a third of the way along each edge: its twenty
- * triangles become six-sided faces and its twelve corners five-sided ones.
- * Every face is flat and regular and every edge the same length. Corners
- * are 1 from the middle; each face has its direction and how far out it is,
- * and each edge the two faces it joins.
+ * The cell: a football (truncated icosahedron), made by cutting every corner off an
+ * icosahedron a third of the way along each edge. Faces are flat and regular, edges
+ * equal, corners 1 from the middle.
  */
 function football() {
   const g = (1 + Math.sqrt(5)) / 2
@@ -90,7 +79,6 @@ function football() {
     for (const b of near[a])
       for (const c of near[b]) if (a < b && b < c && near[a].includes(c)) faces.push([at(a, b), at(b, a), at(b, c), at(c, b), at(c, a), at(a, c)])
   for (let a = 0; a < 12; a++) {
-    // Round the corner that was cut off, neighbour to neighbour.
     const ring = [near[a][0]]
     while (ring.length < 5) ring.push(near[a].find((b) => !ring.includes(b) && near[b].includes(ring[ring.length - 1]))!)
     faces.push(ring.map((b) => at(a, b)))
@@ -139,11 +127,9 @@ export function latticeModel(settings: Partial<LatticeSettings> = {}) {
   const s = { ...latticeDefaults, ...settings }
   // The room an atom keeps from the faces. Sizes are measured after spacing, the atoms before.
   const room = (size: number) => GAP + size / s.spacing
-  // The cell is made just big enough for a ball `atoms` across plus room; then the atoms fill it up to its faces.
   const scale = (s.atoms + room(Math.max(s.iron, s.oxygen))) / Math.min(...cell.planes.map((p) => p.distance))
   const fits = (size: number) => (p: Vector3) => cell.planes.every((f) => p.dot(f.normal) <= f.distance * scale - room(size))
   const across = new Vector3().addScaledVector(A1, 1 / 3).addScaledVector(A2, 1 / 3).addScaledVector(A3, 0.5)
-  // Candidates come from the sphere through the cell's corners.
   const iron = sites(scale, [new Vector3()]).filter(fits(s.iron))
   const oxygen = sites(scale, [across, across.clone().negate()]).filter(fits(s.oxygen))
   const bonds: number[] = []
@@ -166,7 +152,6 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
   const s: LatticeSettings = { ...latticeDefaults, ...(settings as Partial<LatticeSettings>) }
   const { iron, oxygen, bonds, scale } = latticeModel(s)
   const reach = s.atoms * s.spacing
-  // The cell's corners, all this far from the middle.
   const outer = scale * s.spacing
   // The fade is measured against the ball's size, so it looks the same however big the ball is.
   if (s.fade > 0) scene.fog = new FogExp2(0, (s.fade * 0.5) / reach)
@@ -175,8 +160,6 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
   scene.add(ball)
   if (s.bonds > 0) ball.add(new LineSegments2(new LineSegmentsGeometry().setPositions(bonds.map((v) => v * s.spacing)), line("ink", s.bonds, s.bondTone)))
   if (s.cell > 0) {
-    // Two sets of the cell's edges: the near ones and, thinner and fainter, the ones behind. Before each
-    // picture, every edge goes into one set or the other, by whether a face it joins faces the camera.
     // A set's spare places repeat one of its own edges, which draws nothing new.
     const all = new Float32Array(cell.edges.flatMap(({ a, b }) => [...cell.corners[a].toArray(), ...cell.corners[b].toArray()].map((v) => v * outer)))
     const edge = (n: number) => all.subarray(n * 6, n * 6 + 6)
@@ -209,14 +192,12 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
   const start = random() * Math.PI * 2
   const lean = (s.tilt * Math.PI) / 180
   const speed = s.turn > 0 ? (Math.PI * 2) / s.turn : 0
-  // Whatever the turn, the cell stays within the sphere through its corners.
   // In perspective that sphere looks a touch bigger than it is: 1 / cos of half the lens. Plus a little room.
   const view = ((outer / Math.cos((FOV * Math.PI) / 360)) * 2 * 1.04)
   return {
     size: [view, view],
     fov: FOV,
     update(t) {
-      // A slight nod while it turns; a lattice set to stand still stays still.
       ball.rotation.set(lean + (speed ? 0.05 * Math.sin(t * 0.11) : 0), start + t * speed, 0)
     },
   }

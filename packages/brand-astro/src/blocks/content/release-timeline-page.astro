@@ -12,37 +12,19 @@ import ReleasePicture from "./release-picture.astro";
 import ReleaseTimeline from "./release-timeline.astro";
 import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo } from "./types";
 
-/*
- * A changelog page as a timeline, on the wide Container: the page intro
- * with the latest release over the title, big numbers and ReleaseFilters,
- * then ReleaseTimeline's rail with each release's PastReleases. A release
- * with a picture (`pictures` for its Tag and caption; a function child,
- * `(v) => markup`, for what it shows, its parts given a `data-spot` to link
- * them to the changes) keeps it in view beside its changes. The first
- * `open` releases show every change; the rest fold, and their pictures
- * with them.
- */
-
 interface Props {
-  /** Every release, newest first. */
   releases: Release[];
   title: string;
-  /** The part of the title in oxide. */
   accent?: string;
   lede: string;
   /** Big numbers under the intro: `[value, label]`. */
   numbers?: [string, string][];
-  /** Search and kind chips over the timeline. */
   filters?: boolean;
   /** How many releases stay open; the rest fold to their first change. */
   open?: number;
-  /** The parts of each picture the changes name. */
   spots?: ChangeSpots;
-  /** The releases with a picture, by version: its Tag and caption. */
   pictures?: Record<string, ReleasePictureInfo>;
-  /** The closing buttons. */
   links?: ReleaseLink[];
-  /** The search box's label. */
   search?: string;
   class?: string;
 }

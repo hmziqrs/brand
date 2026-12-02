@@ -1,4 +1,3 @@
-<!-- Topic buttons: the topic's color on its ring. The picked one gets a line in the text color. -->
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
 	import type { Tone } from "@hmziq/brand-core/tones";

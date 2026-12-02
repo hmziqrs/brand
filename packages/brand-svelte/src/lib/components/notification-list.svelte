@@ -1,5 +1,3 @@
-<!-- What happened while you were away, newest first and grouped by day: unread ones marked with an
-     orange ring and their words in full color, with "Mark all as read". -->
 <script lang="ts" module>
 	import type { Component } from "svelte";
 

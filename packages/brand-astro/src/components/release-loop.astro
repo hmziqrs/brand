@@ -5,15 +5,6 @@ import { bumpPatch, fillVersion, installerState, loopHeight, loopPath, loopPoint
 import { cn } from "$brand/utils";
 import BrandIcon from "./brand-icon.astro";
 
-/*
- * A release as a loop you can steer: a dot runs a racetrack through four
- * stops (tag, build, sign, update) around the version and the last thing
- * that happened, and the installers beside it queue, build, sign and
- * publish as it passes. Each lap ships the next patch version. Pointing at
- * the track pulls the dot toward the cursor. Below sm the track becomes a
- * card and four step tiles; still for reduced motion.
- */
-
 export type ReleaseStep = {
   label: string;
   detail: string;
@@ -26,7 +17,6 @@ export type ReleaseInstaller = {
   target: string;
   /** The file name; {version} is filled in. */
   file: string;
-  /** How it is signed, once it is. */
   sign: string;
   size: string;
 };
@@ -49,12 +39,9 @@ export const releaseInstallers: ReleaseInstaller[] = [
 interface Props {
   /** The version the loop starts on; each lap adds one to its last number. */
   version?: string;
-  /** The four stops, in order round the loop. */
   steps?: ReleaseStep[];
   installers?: ReleaseInstaller[];
-  /** The word over the version. */
   label?: string;
-  /** The installer list's name for screen readers. */
   listLabel?: string;
   class?: string;
 }

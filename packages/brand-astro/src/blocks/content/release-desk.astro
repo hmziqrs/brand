@@ -13,38 +13,20 @@ import ReleaseNotes from "./release-notes.astro";
 import ReleaseFilters from "./release-filters.astro";
 import type { ChangeSpots, Release, ReleaseLink } from "./types";
 
-/*
- * A changelog page as a desk, on the wide Container: the kit's ProductHero
- * on the site's material with the latest release beside the words in a
- * DragWindow (the default slot: what the release made; give its parts a
- * `data-spot` to link them to the release's changes), then every release
- * with its head sticky in a column beside its title and changes. Big
- * numbers, ReleaseFilters and folding the older releases come with
- * `numbers`, `filters` and `open`.
- */
-
 interface Props {
-  /** Every release, newest first. */
   releases: Release[];
   title: string;
-  /** The part of the title in oxide. */
   accent?: string;
   lede: string;
-  /** The site's material behind the hero. */
   preset?: string;
-  /** The window's title: the address or file it shows. */
   windowTitle: string;
   /** Big numbers over the list: `[value, label]`. */
   numbers?: [string, string][];
-  /** Search and kind chips over the list. */
   filters?: boolean;
   /** How many releases stay open; the rest fold to their first change. */
   open?: number;
-  /** The parts of the window the latest release's changes name. */
   spots?: ChangeSpots;
-  /** The closing buttons. */
   links?: ReleaseLink[];
-  /** The search box's label. */
   search?: string;
   class?: string;
 }

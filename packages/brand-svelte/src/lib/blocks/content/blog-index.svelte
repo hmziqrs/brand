@@ -1,6 +1,3 @@
-<!-- A blog's index inside a product site, on the wide Container: the page intro, a search box and the
-     topic chips in their colors, then the PostList with the newest post featured in its rings. The
-     search (titles, summaries and tags) and the topic narrow the posts as you type and pick. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

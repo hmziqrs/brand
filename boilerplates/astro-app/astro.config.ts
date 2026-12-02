@@ -8,9 +8,7 @@ import { codeMeta } from "@hmziq/brand-core/markdown/code-meta";
 import { headingAnchor } from "@hmziq/brand-core/markdown/heading-anchor";
 import { table } from "@hmziq/brand-core/markdown/table";
 
-// Inside this repo the boilerplate uses the kit from its source, so kit
-// changes show up right away. `bun run new-project` points `$brand` at the
-// folder the kit is installed into instead; no import in here changes.
+// Here $brand is the kit's source; `bun run new-project` points it at the installed kit.
 const brand = fileURLToPath(new URL("../../packages/brand-astro/src", import.meta.url));
 
 export default defineConfig({
@@ -30,11 +28,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    // The built-in highlighter is off: core's Shiki rehype plugin highlights
-    // fenced code instead, so Astro and SvelteKit produce the same markup
-    // (docs/content-blocks.md, "Markdown"). The unified processor is the one
-    // both kits' plugin pipeline runs on; Astro 7 ships Sätteri by default
-    // and keeps unified as an opt-in through @astrojs/markdown-remark.
+    // Built-in highlighter off: core's Shiki rehype plugin highlights fenced code (docs/content-blocks.md, "Markdown").
     syntaxHighlight: false,
     processor: unified({ rehypePlugins: [headingAnchor, callout, codeMeta, table] }),
   },

@@ -1,9 +1,3 @@
-<!--
-  The inside of a sign-up form: name, email and password, the password rules
-  as a checklist that ticks as they're met, the errors and the submit button.
-  The page owns the <form>; the action's FormResult comes back as `result`.
-  The rules come as regex strings, so a server can send them.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Marker from "$brand/components/marker.svelte";
@@ -35,8 +29,6 @@
 		class?: string;
 	} = $props();
 
-	// Writable deriveds: the fields follow what the page knows (a post with
-	// no JavaScript returns them), and typing on top just works.
 	let name = $derived(values?.name ?? "");
 	let email = $derived(values?.email ?? "");
 	let password = $state("");
@@ -53,13 +45,8 @@
 			.join(" ") || undefined,
 	);
 
-	// Which rules the password typed so far satisfies. Whole patterns, built
-	// once per rule — never class names.
 	const met = $derived(passwordRules.map((rule) => new RegExp(rule.pattern).test(password)));
 
-	// Focus, in the browser only: the first field on load; after a failed
-	// submit, the field the server refused, else the form error's Notice,
-	// which takes focus so screen readers read it.
 	$effect(() => {
 		if (result?.field) {
 			root.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();

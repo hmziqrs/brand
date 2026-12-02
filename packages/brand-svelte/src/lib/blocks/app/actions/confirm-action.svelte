@@ -1,11 +1,3 @@
-<!--
-  A step that deserves a second look before it runs (app-blocks.md, phase 8):
-  the consequences said in words, a confirm button that says what happens, and
-  — when the action can't be undone — a word the reader has to type first.
-  While the action runs the dialog holds still; a failure stays open with the
-  reason, so it can be tried again. Needs JavaScript, and fetches nothing: the
-  page's onConfirm does the work and hands back a FormResult.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import * as AlertDialog from "$brand/ui/alert-dialog/index.js";
@@ -14,7 +6,6 @@
 	import Notice from "$brand/components/notice.svelte";
 	import { toast } from "svelte-sonner";
 	import type { Snippet } from "svelte";
-	// The contract's shared result type, defined with the auth forms.
 	import type { FormResult } from "$brand/blocks/app/auth/types.js";
 
 	let {
@@ -59,10 +50,8 @@
 
 	const typedOk = $derived(confirmText === undefined || typed === confirmText);
 
-	// Runs as the dialog opens: every attempt starts clean (nothing typed,
-	// nothing failed), and focus lands where the plan says it does — on the
-	// word to type when there is one, and on Cancel otherwise (bits-ui would
-	// focus the panel itself).
+	// Runs as the dialog opens: bits-ui would focus the panel itself, so focus is moved here
+	// to the word to type, or Cancel when there is none.
 	function onOpenAutoFocus(event: Event) {
 		typed = "";
 		error = undefined;
@@ -70,15 +59,13 @@
 		requestAnimationFrame(() => (confirmText ? inputRef : cancelRef)?.focus());
 	}
 
-	// Escape holds the dialog open while the action runs (outside clicks never
-	// close an alert dialog, which is why there's nothing here for them).
+	// Escape holds the dialog open while the action runs; outside clicks never close an alert dialog.
 	function onEscapeKeydown(event: KeyboardEvent) {
 		if (pending) event.preventDefault();
 	}
 
-	// bits-ui returns focus to the trigger as the dialog closes. When the
-	// trigger is gone with its row, focus falls out of the page; the page's
-	// heading is the nearest place for it to land instead.
+	// bits-ui returns focus to the trigger on close; when the trigger is gone with its row, focus
+	// lands on the page heading instead.
 	function focusAfterClose() {
 		requestAnimationFrame(() => {
 			if (document.activeElement && document.activeElement !== document.body) return;
@@ -128,8 +115,6 @@
 				{#if typeof description === "string"}{description}{:else}{@render description()}{/if}
 			</AlertDialog.Description>
 			{#if confirmText}
-				<!-- The word to type, in the header so the dialog reads as one
-				     thought; left-aligned even where the header centers. -->
 				<div class="mt-2 flex flex-col gap-2 text-left">
 					<label for="confirm-action-word" class="text-sm">
 						Type <strong class="font-medium text-foreground">{confirmText}</strong> to confirm

@@ -1,7 +1,3 @@
-<!--
-  The page inside the shell: one centered column with the app padding.
-  Settings and forms take "narrow"; everything else takes the default.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

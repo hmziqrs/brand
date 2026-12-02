@@ -1,6 +1,3 @@
-<!-- A name across its box's full width, rebuilt from small square blocks through an ordered dither:
-     a slow noise rusts the letters toward oxide, and the cursor rusts the blocks near it. Its
-     height follows its width. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountDitherName } from "@hmziq/brand-core/motion/dither-name";

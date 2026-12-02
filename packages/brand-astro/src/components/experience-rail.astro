@@ -2,15 +2,8 @@
 import { cn } from "$brand/utils";
 import type { ExperienceRole } from "$brand/blocks/site/company-types";
 
-/*
- * A career as a rail: one thin line through the years, a ring on it for each
- * place with the year big under it, the dates, the name, the role and a line.
- * The place someone is now has an orange ring.
- */
-
 interface Props {
   roles: ExperienceRole[];
-  /** The small line over the rail. */
   kicker?: string;
   class?: string;
 }

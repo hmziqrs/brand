@@ -14,8 +14,6 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?:
  */
 export function styleText(style: Record<string, string | undefined> | undefined): string | undefined {
 	if (!style) return undefined;
-	// camelCase in, kebab-case out (fontSize -> font-size), like a style
-	// object anywhere else. Custom properties (--cx) pass through as they are.
 	const kebab = (name: string) => (name.startsWith("--") ? name : name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`));
 	const text = Object.entries(style)
 		.filter(([, value]) => value !== undefined && value !== null && value !== "")

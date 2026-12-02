@@ -1,8 +1,3 @@
-<!--
-  A small switch between a few views of the same thing: package managers,
-  monthly or yearly, one note or another. A thin outline; the picked one
-  gets a soft orange fill. Nothing moves.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

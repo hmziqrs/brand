@@ -1,10 +1,3 @@
-<!--
-  The table's skin: one rounded outline that scrolls sideways inside itself
-  on narrow screens. With `stickyFirstColumn` the first column of every row
-  stays put while the rest scroll under it, its background kept opaque so
-  nothing shows through — the background rules live here, on the frame,
-  because the cells themselves are the stock ones.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

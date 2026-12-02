@@ -4,21 +4,8 @@ import Glass from "$brand/components/glass.astro";
 import Container from "$brand/blocks/site/container.astro";
 import AccentTitle from "./accent-title.astro";
 
-/*
- * The hero for a studio, an initiative or a lab: one big statement over a
- * full-width stage that carries the identity. left sets the words on the
- * left, with a reading layer of the page color fading out behind them;
- * center centers them. `panel` puts the lede and buttons on smoke glass.
- * Contents sit in the wide Container; the stage keeps the pointer where the
- * words don't. Slots: eyebrow (above the title), wordmark (above the title,
- * in display oxide), heading (replaces the title: a ResolveTitle, a custom
- * h1), actions (the buttons), meta (under everything) and stage (a
- * full-width background: MaterialGrid, SceneStage, DiagonalHatch, RingField, …).
- */
-
 interface Props {
   title: string;
-  /** The part of the title in oxide. */
   accent?: string;
   lede: string;
   align?: "left" | "center";
@@ -26,7 +13,6 @@ interface Props {
   panel?: boolean;
   /** A glow of the page color behind the title, for busy stages; on with `panel`. */
   scrim?: boolean;
-  /** Classes for the title, after the defaults. */
   titleClass?: string;
   class?: string;
 }

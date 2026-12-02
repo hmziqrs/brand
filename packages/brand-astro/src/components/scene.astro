@@ -5,13 +5,6 @@ import { cn } from "$brand/utils";
 import { Button } from "$brand/starwind/button";
 import type { SceneKind } from "@hmziq/brand-core/motion/scenes";
 
-/*
- * An optional 3D scene. three.js only downloads when a scene is on the
- * page, so pages without one don't pay for it. The box sets the size: give
- * it an aspect ratio or a height. The picture is decorative and hidden from
- * screen readers; the pause button is not.
- */
-
 interface Props extends Omit<HTMLAttributes<"div">, "children"> {
   /** Beside the words in a hero: lattice, network, layers. In a thin band: helix, tiles, thread. */
   kind: SceneKind;
@@ -63,16 +56,12 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
 </div>
 
 <script>
-  // The way Starwind's own components run: find elements by their data
-  // attributes, initialize them, and do it again after a view transition.
   import { canRunScenes } from "@hmziq/brand-core/motion/scenes/support";
   import type { SceneHandle, SceneKind } from "@hmziq/brand-core/motion/scenes";
 
   const scenes = new WeakMap<HTMLElement, SceneHandle>();
-  // Roots this script has already initialized. `astro:page-load` fires for
-  // the first page too when a site uses the <ClientRouter />, and the
-  // top-level pass below runs there as well; the guard makes the overlap a
-  // no-op instead of a second mount.
+  // `astro:page-load` also fires for the first page when a site uses <ClientRouter />, and the top-level
+  // pass below runs there too; this guard makes the overlap a no-op instead of a second mount.
   const started = new WeakSet<HTMLElement>();
 
   function showFallback(root: HTMLElement) {
@@ -110,11 +99,8 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
       .catch(() => showFallback(root));
   }
 
-  // A site with view transitions reruns the loop below on every navigation:
-  // astro:page-load fires after each swap (and once for the first page).
-  // A site without them never fires the event at all, so the scenes on the
-  // first page are initialized here too — the script is a module, deferred
-  // until the document is parsed.
+  // A site with view transitions reruns the loop below on every navigation (astro:page-load). A site
+  // without them never fires that event, so the first page's scenes are initialized here too.
   for (const root of document.querySelectorAll<HTMLElement>("[data-slot='scene']")) init(root);
 
   document.addEventListener("astro:page-load", () => {

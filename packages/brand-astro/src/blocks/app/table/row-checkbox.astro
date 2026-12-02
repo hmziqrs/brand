@@ -3,13 +3,6 @@ import type { HTMLAttributes } from "astro/types";
 import { Check } from "@lucide/astro";
 import { cn } from "$brand/utils";
 
-/*
- * The checkbox in one row of a selection column. It names the row it picks
- * ("Select Ada Lovelace"), so screen readers say what's being chosen. A
- * native input, as the contract's Astro line says; the selection script
- * reads it, and its value rides along when the form submits.
- */
-
 interface Props extends Omit<HTMLAttributes<"input">, "type" | "checked"> {
   checked?: boolean;
   label: string;

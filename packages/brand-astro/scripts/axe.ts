@@ -1,9 +1,5 @@
-// axe over every page of the /kit gallery, the Astro kit's stand-in for
-// Storybook (content-blocks.md step 3: "axe shows zero violations"). The
-// gallery is served by the astro-app boilerplate, so the server has to be
-// running; the runner reads the gallery's own index for its pages the same
-// way the Svelte runner reads the Storybook index. ASTRO_URL is the same
-// variable `bun run compare` uses for the gallery.
+// The gallery is served by astro-app, so that server has to be running first.
+// ASTRO_URL is the variable `bun run compare` uses for it.
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 

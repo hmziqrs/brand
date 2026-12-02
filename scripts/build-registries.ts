@@ -1,21 +1,6 @@
-// kits.md step 3.2/3.3/3.6: builds everything the Pages deploy serves from
-// the two authoring registries.
-//
-//   bun run registry:build [--out dist/registries]
-//
-//   dist/registries/r/svelte/…     the Svelte registry (the shadcn-svelte
-//                                  CLI's `registry build` output, plus its
-//                                  style index at styles/vega/index.json)
-//   dist/registries/r/astro/…      the Astro registry: one JSON per item,
-//                                  content inlined, plain file items — the
-//                                  install method step 2's test picked
-//   dist/registries/theme.css      core's theme, for projects that don't use
-//                                  npm (kits.md, "Distribution")
-//
-// `new-project` and `check:fresh-copy` serve this folder over localhost; the
-// Pages workflow copies it into the site artifact. The GitHub workflow only
-// ships the registries once @hmziq/brand-core has a real version (0.0.0
-// means "never released", and item dependencies would point nowhere).
+// Builds the Pages deploy from the two authoring registries (`bun run registry:build [--out dist/registries]`).
+// Output: r/svelte (shadcn-svelte `registry build` plus styles/vega/index.json), r/astro (one JSON per item, content inlined), theme.css.
+// Pages ships registries only once @hmziq/brand-core is released: 0.0.0 means never released, and item dependencies would point nowhere.
 
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -44,7 +29,6 @@ function resolveArg(index: number): string {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-// --- /r/svelte -------------------------------------------------------------
 const svelteOut = join(out, "r/svelte");
 const cli = spawnSync(
   "bunx",
@@ -55,17 +39,11 @@ if (cli.status !== 0) {
   console.error("shadcn-svelte registry build failed");
   process.exit(cli.status ?? 1);
 }
-// The CLI fetches `<registry>/styles/<style>/index.json` before every add, so
-// the registry serves its own index under the style path too (the kit's
-// components.json says style "vega").
+// shadcn-svelte CLI fetches `<registry>/styles/<style>/index.json` before every add; serve it under the style path too.
 mkdirSync(join(svelteOut, "styles/vega"), { recursive: true });
 cpSync(join(svelteOut, "index.json"), join(svelteOut, "styles/vega/index.json"));
 
-// The builder also injects `devDependencies` for stock components it
-// recognizes (storybook, @internationalized/date, …) after the kit's own
-// list. Sites installing from this registry need what the kit's files
-// import — `dependencies`, which already carry those — and never the
-// authoring tools, so the injected block is dropped.
+// Injected devDependencies (storybook, …) are dropped: sites need `dependencies` only, not the authoring tools.
 for (const name of readdirSync(svelteOut).filter((f) => f.endsWith(".json") && f !== "index.json")) {
   const item = readJson<{ devDependencies?: Record<string, string> }>(join(svelteOut, name));
   if (item.devDependencies) {
@@ -74,14 +52,12 @@ for (const name of readdirSync(svelteOut).filter((f) => f.endsWith(".json") && f
   }
 }
 
-// --- /r/astro --------------------------------------------------------------
 const astroOut = join(out, "r/astro");
 mkdirSync(astroOut, { recursive: true });
 const astroKit = join(root, "packages/brand-astro");
 const astroRegistry = readJson<{ items: AstroItem[] }>(join(astroKit, "registry.json"));
 for (const item of astroRegistry.items) {
-  // `path` stays on every file: the shadcn CLI's served-item schema requires
-  // it, even though only `target` and `content` matter over HTTP.
+  // `path` stays on every file: the shadcn CLI served-item schema requires it.
   const files = item.files.map((file) => ({ ...file, content: readFileSync(join(astroKit, file.path), "utf8") }));
   writeJson(join(astroOut, `${item.name}.json`), { ...item, files });
 }
@@ -97,7 +73,6 @@ writeJson(
   })),
 );
 
-// --- /theme.css ------------------------------------------------------------
 cpSync(join(root, "packages/brand-core/theme.css"), join(out, "theme.css"));
 
 const coreVersion: string = readJson<{ version: string }>(join(root, "packages/brand-core/package.json")).version;

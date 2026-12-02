@@ -1,5 +1,3 @@
-<!-- A hero stage: one still material poster, full bleed, under a veil of the page color so words
-     read over it. No canvas and no animation. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import ShaderMaterial from "./shader-material.svelte";

@@ -3,8 +3,6 @@ import { cn } from "$brand/utils";
 import ShellParts from "./shell-parts.astro";
 import type { TerminalLineData } from "./terminal-line";
 
-/* One line: a command, a # note, a ▸ step with its answer, a ✓ result, or a key and value. */
-
 interface Props {
   line: TerminalLineData;
   wrap?: boolean;

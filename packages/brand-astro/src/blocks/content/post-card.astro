@@ -7,19 +7,9 @@ import type { Tone } from "@hmziq/brand-core/tones";
 import PostMeta from "./post-meta.astro";
 import type { PostItem } from "./types";
 
-/*
- * One post in a list: its topic and date, its title, one line of summary and
- * a Read link. The newest post is `featured`: its own rings in its topic's
- * color, and the larger type the lab's blog index gives it. The wrapper (not
- * the card) carries what a page filters on, so it works whether the card is
- * linked or not.
- */
-
 interface Props {
   post: PostItem;
-  /** The newest post: rings in the corner and the larger title. */
   featured?: boolean;
-  /** The topic's color, for the tag and the featured card's rings. */
   tone?: (topic: string) => Tone | undefined;
   class?: string;
 }

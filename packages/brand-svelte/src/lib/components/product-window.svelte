@@ -1,6 +1,3 @@
-<!-- A product in a frosted glass window: an optional title bar (three dots, a title, a Live mark)
-     over the product. Over a hero's stage it needs nothing behind it; on its own, `panel` puts a
-     still material under the glass. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

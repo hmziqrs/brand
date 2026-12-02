@@ -1,6 +1,3 @@
-<!-- A full-width band of material that drifts slowly and shifts under the cursor, with a frosted panel
-     of words on it: a kicker, a title, a lede, square-bulleted points and the actions. The panel sits
-     right or left in the wide Container; the material holds still for reduced motion. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

@@ -2,8 +2,6 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn, styleText } from "$brand/utils";
 
-/* A number drawn as a ring: 100% is a full ring, 90% most of one, 5 is five segments. Put the number beside it. */
-
 interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
   /** A share from 0 to 1 fills the ring that far. A whole number above 1 splits it into that many segments. */
   value: number;

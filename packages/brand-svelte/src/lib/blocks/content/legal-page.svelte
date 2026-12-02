@@ -1,6 +1,3 @@
-<!-- A site's legal documents on one page: a line-tab switch between them, then the title, the short version, the
-     numbered contents (sticky, following the reader), the sections in one reading column and a sticky rail with
-     the document's closing lines and a button to the other document. -->
 <script lang="ts">
 	import { inPage } from '@hmziq/brand-core/rich-blocks';
 	import { legalIds, legalOther, type LegalDoc } from '@hmziq/brand-core/legal-page';

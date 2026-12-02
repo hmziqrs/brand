@@ -1,5 +1,3 @@
-<!-- A footer's link columns: a mono oxide label over each column, links with an oxide underline
-     on hover, and an optional small tag after a link. Two columns on phones, three from sm. -->
 <script lang="ts" module>
 	export type FooterLink = { label: string; href: string; tag?: string };
 	export type FooterColumn = { title: string; links: FooterLink[] };

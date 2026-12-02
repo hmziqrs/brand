@@ -1,4 +1,3 @@
-<!-- A frosted surface over the rings or a shader; glass.css in core holds the look. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

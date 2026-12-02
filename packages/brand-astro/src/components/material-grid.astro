@@ -2,18 +2,8 @@
 import { cn } from "$brand/utils";
 import ShaderMaterial from "./shader-material.astro";
 
-/*
- * A hero stage: a live material under a veil of cells. The cursor, anywhere
- * on the page, opens the cells it passes and leaves them stained; a few warm
- * up on their own. Dark mode shows the dark material through a lighter veil
- * with teal stains, light mode a copper material through a near opaque veil
- * with oxide stains. Still for reduced motion.
- */
-
 interface Props {
-  /** The material in dark mode. */
   preset?: string;
-  /** The material in light mode. */
   presetLight?: string;
   /** A moving material; off shows its still poster. */
   live?: boolean;

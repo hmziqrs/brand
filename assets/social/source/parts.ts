@@ -1,14 +1,7 @@
-// Shared drawing for the social templates. Text is measured with the real
-// static fonts through resvg's bounding box, and the mark and wordmark are
-// drawn from the logo recipe in brand-core (`logo.ts` defaults), so an
-// export can never drift from the on-page logo: no logo measurement and no
-// hex value is typed here. Colors arrive resolved from theme.css as SVG
-// paint attributes (alpha kept out of the hex), the same way the test card
-// does it.
+// Shared social-template drawing. Text is measured with the static fonts through resvg; the logo comes from brand-core's recipe,
+// so exports cannot drift from the page logo. Colors are SVG paint attributes resolved from theme.css; alpha stays out of the hex.
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 
-/** What the engine hands every render: the resolver, the paints, the
- *  renderer and the static font files. */
 export type Ctx = {
   Resvg: new (svg: string, options: unknown) => ResvgLike
   fontFiles: string[]
@@ -21,9 +14,7 @@ type ResvgLike = {
   render(): { asPng(): Buffer }
 }
 
-/** A text run's ink, measured with the real font. `left`, `top` and `bottom`
- *  are relative to a baseline at y = 0 and a left edge at x = 0, so callers
- *  can place runs by their ink, not their em box. */
+/** A text run's ink box, relative to a baseline at y = 0 and a left edge at x = 0, so runs place by ink, not em box. */
 export type Measured = { left: number; width: number; top: number; bottom: number }
 
 const sans = "Onest"
@@ -50,13 +41,11 @@ export function measure(ctx: Ctx, text: string, o: TextOptions): Measured {
   return m
 }
 
-/** A text run as an SVG element, baseline at `y`, ink starting at `x`. */
 export function text(ctx: Ctx, str: string, x: number, y: number, o: TextOptions, paint: string): string {
   void ctx
   return `<text x="${round(x - measure(ctx, str, o).left)}" y="${round(y)}" ${fontAttrs(o)} ${paint}>${esc(str)}</text>`
 }
 
-/** Greedy word wrap against measured widths. */
 export function wrap(ctx: Ctx, str: string, o: TextOptions, maxWidth: number): string[] {
   const words = str.split(" ")
   const lines: string[] = []
@@ -74,7 +63,6 @@ export function wrap(ctx: Ctx, str: string, o: TextOptions, maxWidth: number): s
   return lines
 }
 
-// --- the logo pieces, drawn from logo.ts ----------------------------------
 
 /** Resolves a look color ("current" is the page's text color) to a paint. */
 function lookPaint(ctx: Ctx, page: Record<string, string>, name: string): string {
@@ -82,12 +70,7 @@ function lookPaint(ctx: Ctx, page: Record<string, string>, name: string): string
   return ctx.svgPaint(ctx.color(page, token))
 }
 
-/**
- * The symbol and the orange square — the mark's content, without the tile —
- * sized to a `fontSize` for the symbol letters. The square sits on the
- * baseline after the last letter, as the inline `<i>` does on the page.
- * Returns the SVG plus the ink box, so callers center it by its ink.
- */
+/** Symbol and orange square sized to `fontSize`; the square sits on the baseline after the last letter. Returns the ink box. */
 export function symbolAndSquare(ctx: Ctx, page: Record<string, string>, symbol: string, fontSize: number): { svg: (x: number, y: number) => string; ink: { width: number; top: number; bottom: number } } {
   const look = logoDefaults
   const square = look.markSize * fontSize
@@ -106,11 +89,7 @@ export function symbolAndSquare(ctx: Ctx, page: Record<string, string>, symbol: 
   return { svg, ink }
 }
 
-/**
- * The mark: the symbol and square on a rounded tile in the page's text
- * color, everything from the logo recipe. The content is centered by its
- * ink, at the size asked for.
- */
+/** The mark on a rounded tile in the page text color, centered by its ink. */
 export function mark(ctx: Ctx, page: Record<string, string>, symbol: string, size: number): string {
   const look = logoDefaults
   const fontSize = look.symbolSize * size
@@ -123,11 +102,7 @@ export function mark(ctx: Ctx, page: Record<string, string>, symbol: string, siz
   ].join("\n")
 }
 
-/**
- * The wordmark: the name in Onest 600 ending in the orange square, from the
- * logo recipe. Drawn into a group the caller places; returns its ink width
- * so callers can right-align or follow it.
- */
+/** The wordmark in Onest 600 ending in the orange square. Returns its ink width for right-alignment. */
 export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, o: TextOptions): { svg: (x: number, y: number) => string; width: number; bottom: number } {
   const look = logoDefaults
   const square = look.shape === "none" ? 0 : look.size * o.size
@@ -145,11 +120,7 @@ export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, o
   return { svg, width: letters.width + gap + square, bottom: Math.max(letters.bottom, 0) }
 }
 
-/** The card's own canvas: the page's background token, full bleed. Dark is
- *  the brand's default page, and the card's text resolves from that palette —
- *  so every card carries its background with it, or a platform compositing on
- *  white swallows the light ink. First element of a body, so it sits under
- *  everything. */
+/** The card's full-bleed background token. Every card carries its own background, so a platform compositing on white cannot swallow light ink. */
 export function background(ctx: Ctx, page: Record<string, string>, width: number, height: number): string {
   return `<rect x="0" y="0" width="${round(width)}" height="${round(height)}" ${ctx.svgPaint(ctx.color(page, "background"))}/>`
 }

@@ -1,5 +1,3 @@
-<!-- Asking about cookies fairly: one sentence, "Only essential" and "Accept all" with equal weight,
-     and a "Choose" view with a switch per kind. Essential cookies are always on and say so. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";

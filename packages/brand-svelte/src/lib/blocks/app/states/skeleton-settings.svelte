@@ -1,19 +1,3 @@
-<!--
-  A skeleton for a settings section: the title and its description in the
-  left column from lg, and the rows in the outlined panel on the right —
-  every bar the size of the thing it stands for, so the section is already
-  the size its content will make it (phase 3's rule: nothing shifts when
-  the data arrives). A vertical row is SettingRow's stack — a `text-sm`
-  label (h-5) over a field-height control (`h-9`, the height Input,
-  Combobox and InputGroup all draw) over its description; a horizontal row
-  is the label and description beside the control, with `control` picking
-  what stands at its end. Descriptions come as line pairs because the copy
-  wraps as the column narrows: the section's own as [lines below sm, lines
-  from lg] (between the two it sits in a full-width column), a row's as
-  [lines below sm, lines from sm]. `footer` holds FormActions' foot too:
-  its left line is empty while the form is clean, so only the height is
-  kept, beside a Save-height bar.
--->
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
@@ -38,8 +22,6 @@
 		class?: string;
 	} = $props();
 
-	// The rows as description pairs, from a count (every row one line) or
-	// the per-row specs the page knows its copy needs.
 	const rowList = $derived(
 		(typeof rows === "number"
 			? Array.from({ length: rows }, () => ({ description: undefined as [number, number] | undefined }))
@@ -49,12 +31,10 @@
 		})),
 	);
 
-	// Fields stand in vertical rows, switches in horizontal ones (the demo's
-	// notification rows); a destructive row passes its button.
 	const controlShape = $derived(control ?? (orientation === "vertical" ? "field" : "switch"));
 
-	// Written out, not assembled: every class name Tailwind needs is whole
-	// in the source, picked by the line pair the copy takes.
+	// Written out, not assembled: Tailwind must see each class name whole in source,
+	// so the classes are picked by the line pair the copy takes.
 	const sectionDescription = {
 		"1,1": "h-5",
 		"2,1": "h-10 sm:h-5",
@@ -115,8 +95,6 @@
 		{#if footer}
 			<div class="border-t border-border px-4 py-4 sm:px-6">
 				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-					<!-- FormActions' left line holds nothing while the form is clean —
-					     the state it lands in — so only its min-height is kept. -->
 					<div class="min-h-6"></div>
 					<div class="flex flex-wrap items-center gap-2 sm:justify-end">
 						<Skeleton class="h-9 w-28" />
