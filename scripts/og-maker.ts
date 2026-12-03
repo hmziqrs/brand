@@ -14,7 +14,7 @@ const arg = (name: string) => {
   const i = process.argv.indexOf(`--${name}`)
   return i === -1 ? undefined : process.argv[i + 1]
 }
-const port = Number(arg("port") ?? 4390)
+const port = Number(arg("port") ?? 4777)
 const coversDir = arg("covers") ? resolve(arg("covers")!) : undefined
 
 const themeCss = readFileSync(join(root, "packages/brand-core/theme.css"), "utf8")
