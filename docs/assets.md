@@ -81,12 +81,20 @@ assets/
 
 The blog's link card (`signed.ts`), at 1200×630 and 1200×675. The blog renders it at build time with the same code; `post-cover.ts` renders the samples.
 
-- Four corners, each 56px from the card's edges: the wordmark with its byline top left (32px, byline 0.72em, muted), the date top right, the host and path bottom left, the mark bottom right (60px).
+- Four corners, each 44px from the card's edges: the wordmark with its byline top left (32px, byline 0.72em, muted), the date top right, the host and path bottom left, the mark bottom right (60px).
 - Corners are placed by their ink, not their line boxes: the tops of the letters touch the top line, and the address's baseline sits on the mark's bottom edge. Check it by measuring a render's pixels.
 - The date and the address are a step smaller than the byline: 20px.
 - The title sits alone between the rows, centered by its ink, weight 500, tracking -0.035em, balanced lines. A page's own lede goes under it at 26px, muted. Only words the page already shows.
-- A post with a cover: one picture, its center at 60% of the card's width. Where it runs under the text it is blurred (blur 16) and dimmed by the page color at 45%; from 40% to 62% of the width it comes into focus, and the right side is sharp. The blurred part is the same picture in the same place, never a second copy, so nothing ghosts behind the title. The picture's left edge fades into the page. The text keeps to the left half. Over the picture, the date sits on a small pill of the page color.
+- A post with a cover: one picture, its center at 69% of the card's width, top-aligned. It fades in from the card's left edge (invisible at 0, whole at 79%). Under the text it is blurred (blur 12) and lightly dimmed by the page color at 24%; from 40% to 63% of the width it comes into focus, and the right side is sharp. The blur is the same picture in the same place, never a second copy. The text keeps to the left half. Over the picture, the date sits on a small pill of the page color. All of these are `coverLook` in `signed.ts`; tune them with the OG maker.
 - Anything without a cover, every other page included: the hero rings exactly as `Rings` draws them, 540px wide on the right edge, seeded by the title (a home card by the site's name, so it matches the home hero). The text keeps to the left 58%.
+
+### The OG maker
+
+`bun run og-maker` opens a local page (http://localhost:4390) that draws the signed card with the real renderer and lets you tune the cover look and the corner padding with sliders, compare presets, and copy or paste the settings as JSON. Paste the result into `coverLook` (and `signed.pad`) in `signed.ts`.
+
+- `--covers <dir>` lists the JPEG and PNG files in a folder as covers to try; without it the kit's placeholder cover is used.
+- `--port <n>` picks another port.
+- A project that renders its own cards with a copy of `signed.ts` can copy `scripts/og-maker.ts` next to it and point the imports at its copy. Projects that don't need it use this one.
 
 ## What gets made, in order
 
