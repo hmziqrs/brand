@@ -17,7 +17,7 @@ This plan generates logos, icons, social images, and later video and motion loop
 
 Logos are drawn from the default look in `logo.ts`. No logo measurements are copied into templates, so the exported files and the on-page logo can't drift apart. Looks made in the logo tweaker aren't exported. If one becomes the new default in `logo.ts`, the exports regenerate from it.
 
-BRAND.md and the Signature page apply: Onest and JetBrains Mono, token colors, two-letter marks, no rings in logos or blog covers, no rings behind text.
+BRAND.md and the Signature page apply: Onest and JetBrains Mono, token colors, two-letter marks, no rings in logos, no rings behind text. The blog's link cards carry the hero rings beside the text (see "The signed card" below).
 
 ## Folders
 
@@ -30,7 +30,7 @@ assets/
 │       │                        site.webmanifest, head.html
 │       └── manifest.json
 ├── social/
-│   ├── source/                  og.ts, post-cover.ts, banners.ts, thumbnail.ts + settings
+│   ├── source/                  og.ts, signed.ts, post-cover.ts, banners.ts, thumbnail.ts + settings
 │   └── exports/                 sites/, blog/, avatars/, x/, linkedin/, github/,
 │                                youtube/, manifest.json
 ├── video/
@@ -76,7 +76,26 @@ assets/
 
 - Maskable icons: everything important sits inside the centered circle whose radius is 40% of the canvas. A square that fits inside it is at most 56.6% of the canvas wide. The background can fill the rest. ([W3C icon masks](https://www.w3.org/TR/appmanifest/#icon-masks))
 - Check marks at 16px and under circle and squircle crops. Check social images in each platform's crop.
-- No rings on blog covers. Text stays clear of rings everywhere.
+- Text stays clear of rings everywhere.
+
+### The signed card
+
+The blog's link card (`signed.ts`), at 1200×630 and 1200×675. The blog renders it at build time with the same code; `post-cover.ts` renders the samples.
+
+- Four corners, each 44px from the card's edges: the wordmark with its byline top left (32px, byline 0.72em, muted), the date top right, the host and path bottom left, the mark bottom right (60px).
+- Corners are placed by their ink, not their line boxes: the tops of the letters touch the top line, and the address's baseline sits on the mark's bottom edge. Check it by measuring a render's pixels.
+- The date and the address are a step smaller than the byline: 20px.
+- The title sits alone between the rows, centered by its ink, weight 500, tracking -0.035em, balanced lines. A page's own lede goes under it at 26px, muted. Only words the page already shows.
+- A post with a cover: one picture, its center at 69% of the card's width, top-aligned. It fades in from the card's left edge (invisible at 0, whole at 79%). Under the text it is blurred (blur 12) and lightly dimmed by the page color at 24%; from 40% to 63% of the width it comes into focus, and the right side is sharp. The blur is the same picture in the same place, never a second copy. The text keeps to the left half. Over the picture, the date sits on a small pill of the page color. All of these are `coverLook` in `signed.ts`; tune them with the OG maker.
+- Anything without a cover, every other page included: the hero rings exactly as `Rings` draws them, 540px wide on the right edge, seeded by the title (a home card by the site's name, so it matches the home hero). The text keeps to the left 58%.
+
+### The OG maker
+
+`bun run og-maker` opens a local page (http://localhost:4777) that draws the signed card with the real renderer and lets you tune the cover look and the corner padding with sliders, compare presets, and copy or paste the settings as JSON. Paste the result into `coverLook` (and `signed.pad`) in `signed.ts`.
+
+- `--covers <dir>` lists the JPEG and PNG files in a folder as covers to try; without it the kit's placeholder cover is used.
+- `--port <n>` picks another port.
+- A project that renders its own cards with a copy of `signed.ts` can copy `scripts/og-maker.ts` next to it and point the imports at its copy. Projects that don't need it use this one.
 
 ## What gets made, in order
 
@@ -86,7 +105,7 @@ assets/
 | 2 | Logos | Per site: tile, wordmark and lockup SVGs; mark PNGs at 16, 32, 48, 64, 128, 256, 512, 1024; wordmark and lockup PNGs at 512 and 1024 wide | All 8 match the `Mark` and `Wordmark` components side by side, including at 16px |
 | 3 | Icon packs | Per site: `favicon.svg`, `favicon-light.svg` (bare marks only), PNG 16/32/48, ICO, apple-touch 180, Android 192/512, maskable 512, `site.webmanifest`, `head.html`. The `--name --symbol` command. | Crops checked; a pack renders for a name outside the roster |
 | 4 | OG cards | 1200×630 OG and 1200×675 X cards for the 8 sites | Reviewed. Each site's preview goes live when that site serves its own head. |
-| 5 | Blog cover template | 1200×675 cover and 1200×630 OG per post: title, date, site mark, no rings | A sample is approved; the existing blog photo stays |
+| 5 | Blog cover template | The signed card: 1200×675 cover and 1200×630 OG per post, on its cover or on rings, and a card for every other page | Approved on the blog; samples render from `post-cover.ts` |
 | 6 | Profiles and repo previews | Avatars 400×400; X and LinkedIn banners; GitHub previews 1280×640 for confirmed repos | Sizes checked; an upload list for the real accounts |
 | 7 | Video | 1920×1080 intro and outro MP4; a 16:9 thumbnail template | The frame test passes; fonts load; end-screen timing checked |
 | 8 | Motion loops | Each moving ring preset as a 1920×1080 WebM; a 640-wide `ripple-turn` GIF; lattice loop optional | Each loop has a set period; the seam is checked |

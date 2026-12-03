@@ -36,6 +36,7 @@
     "check:brand-kit": "bun scripts/brand-kit.ts --check",
     "brand-kit:sync": "bun scripts/brand-kit.ts",
     "render-assets": "bun scripts/render-assets.ts",
+    "og-maker": "bun scripts/og-maker.ts",
     "check:assets": "bun scripts/check-assets.ts",
     "render:video": "bun assets/video/source/scripts/render-video.ts",
     "render:motion": "bun assets/video/source/scripts/render-motion.ts",
