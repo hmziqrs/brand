@@ -90,7 +90,7 @@ The blog's link card (`signed.ts`), at 1200×630 and 1200×675. The blog renders
 
 ### The OG maker
 
-`bun run og-maker` opens a local page (http://localhost:4390) that draws the signed card with the real renderer and lets you tune the cover look and the corner padding with sliders, compare presets, and copy or paste the settings as JSON. Paste the result into `coverLook` (and `signed.pad`) in `signed.ts`.
+`bun run og-maker` opens a local page (http://localhost:4777) that draws the signed card with the real renderer and lets you tune the cover look and the corner padding with sliders, compare presets, and copy or paste the settings as JSON. Paste the result into `coverLook` (and `signed.pad`) in `signed.ts`.
 
 - `--covers <dir>` lists the JPEG and PNG files in a folder as covers to try; without it the kit's placeholder cover is used.
 - `--port <n>` picks another port.
