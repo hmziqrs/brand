@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "2bdba9cc094f3dead0691a5ac52d9e449e4e2d4a3c36f22d5432eead0e257bce",
+  "digest": "6dfd2aa932e240d8e4f7753655dd49930f670cd673fea7d0deb12d6e59eeaee8",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -62,6 +62,11 @@
       "title": "A cover for every post",
       "date": "1 October 2026"
     },
+    "samplePage": {
+      "title": "About",
+      "lede": "Building software for 9 years. Writing about the things I build, break, and fix.",
+      "path": "/about"
+    },
     "sampleVideo": {
       "title": "A thumbnail for every video"
     },
@@ -120,11 +125,15 @@
     },
     {
       "path": "assets/social/source/post-cover.ts",
-      "sha256": "4334a85f9aab51fb585296722cbe43602f8fed542ab87066bd6b05abd611ace8"
+      "sha256": "73706019a4f1e1d26584f2f7a1adb1673d4af1d06153d673c233b1760cfd744c"
     },
     {
       "path": "assets/social/source/settings.ts",
-      "sha256": "41ea350580d5b4183c124e5b0e34932f628e0ce21bca61c21b04321c7438a132"
+      "sha256": "3e5cc5562eb93820b5f4b7b7cb7a792e600e0b30f9a28de1a7e9fbc10b2046aa"
+    },
+    {
+      "path": "assets/social/source/signed.ts",
+      "sha256": "6ae03e4468d754396b87b190d26b9aea6be2edbb5b1b2998fe02b4d09e19bc5d"
     },
     {
       "path": "assets/social/source/thumbnail.ts",
@@ -417,15 +426,29 @@
     },
     {
       "path": "blog/cover-sample-1200x675.png",
-      "sha256": "cb90e10d082dc06caff1f431dca4545297be54d5734955138ab0c2788c26ce7f",
-      "bytes": 24463,
+      "sha256": "2d00e72b641d6228e8df8dc4e5ebb7a20dc4843dec2d3d99f12e2a12b18dcc40",
+      "bytes": 89999,
       "width": 1200,
       "height": 675
     },
     {
       "path": "blog/og-sample-1200x630.png",
-      "sha256": "1c53c3187900e214aa96e5d9b641283747073e5cd7604cf6c90371f03669d8cb",
-      "bytes": 23909,
+      "sha256": "328328d49e85913cfbe15e1c3a8f378a0937959f5cd77a8c1fbc58109aafae55",
+      "bytes": 86480,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "blog/og-sample-rings-1200x630.png",
+      "sha256": "b281bfa7b98837eab4bcd5d04994b40be8c7220103097577c04816b8dcc49ad3",
+      "bytes": 48057,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "blog/og-sample-page-1200x630.png",
+      "sha256": "e0a3a0d7e2b79b10f339996a9fe0677b82a604d1f0090bb59906d5fb2a9abb20",
+      "bytes": 54825,
       "width": 1200,
       "height": 630
     },
