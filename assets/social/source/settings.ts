@@ -48,6 +48,9 @@ export const settings = {
   // The sample post that proves the blog cover template (phase 5). It is the
   // template's own proof, not a real post; real covers render per post.
   samplePost: { title: "A cover for every post", date: "1 October 2026" },
+  // The sample page that proves the blog's card for pages other than posts:
+  // a page's own h1 and the lede under it, never words written for the card.
+  samplePage: { title: "About", lede: "Building software for 9 years. Writing about the things I build, break, and fix.", path: "/about" },
   // The sample video that proves the YouTube thumbnail template (phase 7's
   // template output, its source living here with the other social templates
   // per the plan's folder tree). Real thumbnails render per video.
