@@ -85,7 +85,7 @@ The blog's link card (`signed.ts`), at 1200×630 and 1200×675. The blog renders
 - Corners are placed by their ink, not their line boxes: the tops of the letters touch the top line, and the address's baseline sits on the mark's bottom edge. Check it by measuring a render's pixels.
 - The date and the address are a step smaller than the byline: 20px.
 - The title sits alone between the rows, centered by its ink, weight 500, tracking -0.035em, balanced lines. A page's own lede goes under it at 26px, muted. Only words the page already shows.
-- A post with a cover: the cover fills the right 60%, sharp, and its first 30% melts into a frosted copy of itself (blur 16, the page color at 48% over it). The text keeps to the left half. Over the picture, the date sits on a small pill of the page color.
+- A post with a cover: one picture, its center at 60% of the card's width. Where it runs under the text it is blurred (blur 16) and dimmed by the page color at 45%; from 40% to 62% of the width it comes into focus, and the right side is sharp. The blurred part is the same picture in the same place, never a second copy, so nothing ghosts behind the title. The picture's left edge fades into the page. The text keeps to the left half. Over the picture, the date sits on a small pill of the page color.
 - Anything without a cover, every other page included: the hero rings exactly as `Rings` draws them, 540px wide on the right edge, seeded by the title (a home card by the site's name, so it matches the home hero). The text keeps to the left 58%.
 
 ## What gets made, in order

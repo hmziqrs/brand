@@ -6,7 +6,15 @@
 // gets the hero rings on the right instead.
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 import { arcs, hash, rng } from "../../../packages/brand-core/src/motion/rings.ts"
-import { background, type Ctx, mark, measure, png, wordmark, wrap } from "./parts.ts"
+import {
+  background,
+  type Ctx,
+  mark,
+  measure,
+  png,
+  wordmark,
+  wrap,
+} from "./parts.ts"
 
 type Page = Record<string, string>
 type Color = ReturnType<Ctx["color"]>
@@ -34,19 +42,43 @@ export const signed = {
   bylineGap: 12,
   cornerSize: 20,
   markSize: 60,
-  title: { cover: 58, rings: 64, lede: 68, plain: 72, leading: 1.05, tracking: -0.035, weight: 500, maxCh: 20 },
+  title: {
+    cover: 58,
+    rings: 64,
+    lede: 68,
+    plain: 72,
+    leading: 1.05,
+    tracking: -0.035,
+    weight: 500,
+    maxCh: 20,
+  },
   lede: { size: 26, leading: 1.35, gap: 24, maxCh: 34 },
   // The sharp picture fills the right 60%; its first 30% melts into the frost.
-  cover: { from: 0.4, feather: 0.3, blur: 16, veil: 0.48, text: 0.5 },
+  // One picture, its center a little right of the card's. Under the text it is blurred, from `soft` to `sharp` it comes
+  // into focus, and its own left edge fades into the page over `edge` px.
+  cover: {
+    center: 0.6,
+    aspect: 16 / 9,
+    soft: 0.4,
+    sharp: 0.62,
+    blur: 16,
+    edge: 160,
+    veil: 0.45,
+    text: 0.5,
+  },
   rings: { box: 540, text: 0.58 },
   pill: { x: 16, y: 10, fill: 0.72, edge: 0.14 },
 } as const
 
 const round = (x: number) => Number(x.toFixed(2))
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 const attrs = (size: number, weight = 400, tracking = 0) =>
   `font-family="Onest" font-weight="${weight}" font-size="${round(size)}" letter-spacing="${round(tracking * size)}"`
 const withAlpha = (c: Color, alpha: number): Color => ({ ...c, alpha })
+/** A color's hex alone, for gradient stops, which take their opacity separately. */
+const svgHex = (ctx: Ctx, c: Color) =>
+  /fill="([^"]+)"/.exec(ctx.svgPaint({ ...c, alpha: 1 }))?.[1] ?? "#000"
 
 /** The advance of "0" at a size: CSS's ch. */
 function ch(ctx: Ctx, size: number): number {
@@ -54,7 +86,12 @@ function ch(ctx: Ctx, size: number): number {
 }
 
 /** Wraps into as few lines as greedy wrapping needs, then evens them out like text-wrap: balance. */
-function balance(ctx: Ctx, str: string, o: { size: number; weight?: number; tracking?: number }, maxWidth: number): string[] {
+function balance(
+  ctx: Ctx,
+  str: string,
+  o: { size: number; weight?: number; tracking?: number },
+  maxWidth: number,
+): string[] {
   const lines = wrap(ctx, str, o, maxWidth)
   if (lines.length < 2) return lines
   let lo = 0
@@ -72,47 +109,95 @@ function rings(ctx: Ctx, page: Page, seed: string, x: number, y: number, width: 
   const k = width / 520
   const random = rng(hash(seed) + 7)
   const accent = 3 + Math.floor(random() * 3)
-  const list = arcs(random, { cx: 440, cy: 225, radii: Array.from({ length: 11 }, (_, i) => 34 + i * 34), accent, accentGap: 0.52, gap: [0.06, 0.3] })
+  const list = arcs(random, {
+    cx: 440,
+    cy: 225,
+    radii: Array.from({ length: 11 }, (_, i) => 34 + i * 34),
+    accent,
+    accentGap: 0.52,
+    gap: [0.06, 0.3],
+  })
   const faint = ctx.svgPaint(ctx.color(page, "line"), "stroke")
   const orange = ctx.color(page, "primary")
   const body = list
     .map((a) => {
       const stroke = a.accent ? ctx.svgPaint(orange, "stroke") : faint
       const circle = `<circle cx="440" cy="225" r="${a.r}" fill="none" ${stroke} stroke-width="${a.accent ? 3 : 1.25}" stroke-linecap="round" stroke-dasharray="${a.dash}" transform="rotate(${a.rotate} 440 225)"/>`
-      return a.end ? `${circle}<circle cx="${a.end[0]}" cy="${a.end[1]}" r="7" ${ctx.svgPaint(orange)}/>` : circle
+      return a.end
+        ? `${circle}<circle cx="${a.end[0]}" cy="${a.end[1]}" r="7" ${ctx.svgPaint(orange)}/>`
+        : circle
     })
     .join("\n")
   // Clipped to the picture's own box, as the component's svg clips it.
   return `<defs><clipPath id="ring-box"><rect x="0" y="0" width="520" height="440"/></clipPath></defs><g transform="translate(${round(x)} ${round(y)}) scale(${round(k)})"><g clip-path="url(#ring-box)">${body}</g></g>`
 }
 
-/** The cover: a frosted copy over the whole card, the sharp picture on the right melting into it from the left. */
-function cover(ctx: Ctx, page: Page, c: NonNullable<SignedCard["cover"]>, W: number, H: number): string {
-  const { from, feather, blur, veil } = signed.cover
+/**
+ * The cover: one picture, placed a little right of center. Where it runs under the text it is blurred and dimmed, and
+ * it comes into focus toward the right. Both layers are the same picture in the same place, so the blur never shows a
+ * second, misaligned copy.
+ */
+function cover(
+  ctx: Ctx,
+  page: Page,
+  c: NonNullable<SignedCard["cover"]>,
+  W: number,
+  H: number,
+): string {
+  const { center, aspect, soft, sharp, blur, edge, veil } = signed.cover
   const href = `data:${c.mime};base64,${Buffer.from(c.data).toString("base64")}`
-  const left = W * from
-  const melt = left + (W - left) * feather
-  // The frost is drawn 10% large so the blur never pulls the card's edge in.
-  const grow = 0.1
+  const w = H * aspect
+  const x = W * center - w / 2
+  const box = `x="${round(x)}" y="0" width="${round(w)}" height="${H}" preserveAspectRatio="xMidYMid slice"`
+  // The blurred copy grows by two blur radii around the same center, so the blur never pulls in the card's top and
+  // bottom edges; under the blur the 5% difference doesn't show.
+  const g = 2 * blur
+  const grown = `x="${round(x - (g * w) / H)}" y="${-g}" width="${round(w + (2 * g * w) / H)}" height="${H + 2 * g}" preserveAspectRatio="xMidYMid slice"`
+  const ramp = (id: string, x1: number, x2: number, from: number, to: number) =>
+    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${round(x1)}" y1="0" x2="${round(x2)}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="${from}"/><stop offset="1" stop-color="#fff" stop-opacity="${to}"/></linearGradient>`
+  const mask = (id: string, fill: string) =>
+    `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${fill})"/></mask>`
+  const bg = ctx.color(page, "background")
   return [
     `<defs>`,
-    `<filter id="frost" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="${blur}"/></filter>`,
-    `<linearGradient id="melt" gradientUnits="userSpaceOnUse" x1="${round(left)}" y1="0" x2="${round(melt)}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>`,
-    `<mask id="sharp" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="${round(left)}" y="0" width="${round(W - left)}" height="${H}" fill="url(#melt)"/></mask>`,
+    `<filter id="soften" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${blur}"/></filter>`,
+    // The picture's own left edge fades in, so it never ends in a hard line.
+    ramp("edge-ramp", Math.max(x, 0), Math.max(x, 0) + edge, x > 0 ? 0 : 1, 1),
+    mask("edge", "edge-ramp"),
+    // Sharp from `sharp` on; blurred before `soft`; between them, one into the other.
+    ramp("focus-ramp", W * soft, W * sharp, 0, 1),
+    mask("focus", "focus-ramp"),
+    `<linearGradient id="dim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${round(W * sharp)}" y2="0"><stop offset="0" stop-color="${svgHex(ctx, bg)}" stop-opacity="${veil}"/><stop offset="${soft / sharp}" stop-color="${svgHex(ctx, bg)}" stop-opacity="${veil}"/><stop offset="1" stop-color="${svgHex(ctx, bg)}" stop-opacity="0"/></linearGradient>`,
     `</defs>`,
-    `<g filter="url(#frost)"><image href="${href}" x="${round(-W * grow / 2)}" y="${round(-H * grow / 2)}" width="${round(W * (1 + grow))}" height="${round(H * (1 + grow))}" preserveAspectRatio="xMidYMid slice"/></g>`,
-    `<rect x="0" y="0" width="${W}" height="${H}" ${ctx.svgPaint(withAlpha(ctx.color(page, "background"), veil))}/>`,
-    `<image href="${href}" x="${round(left)}" y="0" width="${round(W - left)}" height="${H}" preserveAspectRatio="xMidYMid slice" mask="url(#sharp)"/>`,
+    `<g mask="url(#edge)">`,
+    `<g filter="url(#soften)"><image href="${href}" ${grown}/></g>`,
+    `<image href="${href}" ${box} mask="url(#focus)"/>`,
+    `</g>`,
+    // Under the text the page color dims the blurred part a little, so the words read.
+    `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#dim)"/>`,
   ].join("\n")
 }
 
 /** Text whose ink starts at x, baseline at y; the last word may take the accent color. */
-function line(ctx: Ctx, page: Page, str: string, x: number, y: number, size: number, weight: number, tracking: number, token: string, accentTail = false): string {
+function line(
+  ctx: Ctx,
+  page: Page,
+  str: string,
+  x: number,
+  y: number,
+  size: number,
+  weight: number,
+  tracking: number,
+  token: string,
+  accentTail = false,
+): string {
   const ink = measure(ctx, str, { size, weight, tracking })
   const paint = ctx.svgPaint(ctx.color(page, token))
   const split = accentTail ? str.lastIndexOf(" ") : -1
   const content =
-    split === -1 ? esc(str) : `${esc(str.slice(0, split + 1))}<tspan ${ctx.svgPaint(ctx.color(page, "primary"))}>${esc(str.slice(split + 1))}</tspan>`
+    split === -1
+      ? esc(str)
+      : `${esc(str.slice(0, split + 1))}<tspan ${ctx.svgPaint(ctx.color(page, "primary"))}>${esc(str.slice(split + 1))}</tspan>`
   return `<text x="${round(x - ink.left)}" y="${round(y)}" ${attrs(size, weight, tracking)} xml:space="preserve" ${paint}>${content}</text>`
 }
 
@@ -130,10 +215,27 @@ export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
 
   // Top left: the wordmark and its byline on one baseline, the tops of their letters on the top line.
   const name = wordmark(ctx, page, site.name, { size: wordmarkSize })
-  const nameInk = measure(ctx, site.name, { size: wordmarkSize, weight: logoDefaults.weight, tracking: logoDefaults.tracking })
+  const nameInk = measure(ctx, site.name, {
+    size: wordmarkSize,
+    weight: logoDefaults.weight,
+    tracking: logoDefaults.tracking,
+  })
   const topBaseline = pad - nameInk.top
   out.push(name.svg(pad, topBaseline))
-  if (site.byline) out.push(line(ctx, page, site.byline, pad + name.width + bylineGap, topBaseline, wordmarkSize * bylineScale, 400, 0, "muted-foreground"))
+  if (site.byline)
+    out.push(
+      line(
+        ctx,
+        page,
+        site.byline,
+        pad + name.width + bylineGap,
+        topBaseline,
+        wordmarkSize * bylineScale,
+        400,
+        0,
+        "muted-foreground",
+      ),
+    )
 
   // Top right: the date, its capitals on the top line. Over a sharp picture it sits on a small smoked pill.
   if (card.date) {
@@ -144,43 +246,122 @@ export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
       const w = ink.width + 2 * px
       out.push(
         `<rect x="${round(W - pad - w)}" y="${pad}" width="${round(w)}" height="${round(h)}" rx="${round(h / 2)}" ${ctx.svgPaint(withAlpha(ctx.color(page, "background"), fill))} ${ctx.svgPaint(withAlpha(ctx.color(page, "foreground"), edge), "stroke")} stroke-width="1"/>`,
-        line(ctx, page, card.date, W - pad - px - ink.width, pad + py - ink.top, cornerSize, 400, 0, "foreground"),
+        line(
+          ctx,
+          page,
+          card.date,
+          W - pad - px - ink.width,
+          pad + py - ink.top,
+          cornerSize,
+          400,
+          0,
+          "foreground",
+        ),
       )
     } else {
-      out.push(line(ctx, page, card.date, W - pad - ink.width, pad - ink.top, cornerSize, 400, 0, "muted-foreground"))
+      out.push(
+        line(
+          ctx,
+          page,
+          card.date,
+          W - pad - ink.width,
+          pad - ink.top,
+          cornerSize,
+          400,
+          0,
+          "muted-foreground",
+        ),
+      )
     }
   }
 
   // Bottom: the address's baseline on the bottom line, level with the mark's bottom edge.
-  out.push(line(ctx, page, `${site.host}${card.path ?? ""}`, pad, H - pad, cornerSize, 400, 0, "muted-foreground"))
-  out.push(`<g transform="translate(${W - pad - markSize} ${H - pad - markSize})">${mark(ctx, page, site.symbol, markSize)}</g>`)
+  out.push(
+    line(
+      ctx,
+      page,
+      `${site.host}${card.path ?? ""}`,
+      pad,
+      H - pad,
+      cornerSize,
+      400,
+      0,
+      "muted-foreground",
+    ),
+  )
+  out.push(
+    `<g transform="translate(${W - pad - markSize} ${H - pad - markSize})">${mark(ctx, page, site.symbol, markSize)}</g>`,
+  )
 
   // The title, and the intro under it, centered by their ink between the two rows.
   const t = signed.title
   const size = card.cover ? t.cover : card.rings ? t.rings : card.lede ? t.lede : t.plain
-  const column = card.cover ? inner * signed.cover.text : card.rings ? inner * signed.rings.text : inner
+  const column = card.cover
+    ? inner * signed.cover.text
+    : card.rings
+      ? inner * signed.rings.text
+      : inner
   const opts = { size, weight: t.weight, tracking: t.tracking }
   const titleLines = balance(ctx, card.title, opts, Math.min(column, t.maxCh * ch(ctx, size)))
   const lead = t.leading * size
   const l = signed.lede
-  const ledeLines = card.lede ? balance(ctx, card.lede, { size: l.size }, Math.min(column, l.maxCh * ch(ctx, l.size))) : []
+  const ledeLines = card.lede
+    ? balance(ctx, card.lede, { size: l.size }, Math.min(column, l.maxCh * ch(ctx, l.size)))
+    : []
   const ledeLead = l.leading * l.size
 
   const firstInk = measure(ctx, titleLines[0] ?? "", opts)
   const lastTitleInk = measure(ctx, titleLines.at(-1) ?? "", opts)
   // The intro's first baseline sits a gap below the title's last line box, as it does on the page.
-  const ledeOffset = (titleLines.length - 1) * lead + (lead - size) / 2 + size * 0.25 + l.gap + (ledeLead - l.size) / 2 + l.size * 0.75
-  const lastLedeInk = ledeLines.length ? measure(ctx, ledeLines.at(-1)!, { size: l.size }) : undefined
+  const ledeOffset =
+    (titleLines.length - 1) * lead +
+    (lead - size) / 2 +
+    size * 0.25 +
+    l.gap +
+    (ledeLead - l.size) / 2 +
+    l.size * 0.75
+  const lastLedeInk = ledeLines.length
+    ? measure(ctx, ledeLines.at(-1)!, { size: l.size })
+    : undefined
   const inkTop = firstInk.top
-  const inkBottom = lastLedeInk ? ledeOffset + (ledeLines.length - 1) * ledeLead + lastLedeInk.bottom : (titleLines.length - 1) * lead + lastTitleInk.bottom
+  const inkBottom = lastLedeInk
+    ? ledeOffset + (ledeLines.length - 1) * ledeLead + lastLedeInk.bottom
+    : (titleLines.length - 1) * lead + lastTitleInk.bottom
   const bandTop = topBaseline
   const bandBottom = H - pad - markSize
   const baseline = (bandTop + bandBottom) / 2 - (inkTop + inkBottom) / 2
 
   titleLines.forEach((str, i) =>
-    out.push(line(ctx, page, str, pad, baseline + i * lead, size, t.weight, t.tracking, "foreground", card.accent && i === titleLines.length - 1)),
+    out.push(
+      line(
+        ctx,
+        page,
+        str,
+        pad,
+        baseline + i * lead,
+        size,
+        t.weight,
+        t.tracking,
+        "foreground",
+        card.accent && i === titleLines.length - 1,
+      ),
+    ),
   )
-  ledeLines.forEach((str, i) => out.push(line(ctx, page, str, pad, baseline + ledeOffset + i * ledeLead, l.size, 400, 0, "muted-foreground")))
+  ledeLines.forEach((str, i) =>
+    out.push(
+      line(
+        ctx,
+        page,
+        str,
+        pad,
+        baseline + ledeOffset + i * ledeLead,
+        l.size,
+        400,
+        0,
+        "muted-foreground",
+      ),
+    ),
+  )
 
   return out.join("\n")
 }
