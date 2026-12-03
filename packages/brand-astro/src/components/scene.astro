@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Pause, Play } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
 import type { SceneKind } from "@hmziq/brand-core/motion/scenes";
 
 interface Props extends Omit<HTMLAttributes<"div">, "children"> {
@@ -58,24 +58,27 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
 <script>
   import { canRunScenes } from "@hmziq/brand-core/motion/scenes/support";
   import type { SceneHandle, SceneKind } from "@hmziq/brand-core/motion/scenes";
+  import { mountEach } from "@hmziq/brand-core/page";
 
+  // The pause button's delegated listener finds a scene's handle here.
   const scenes = new WeakMap<HTMLElement, SceneHandle>();
-  // `astro:page-load` also fires for the first page when a site uses <ClientRouter />, and the top-level
-  // pass below runs there too; this guard makes the overlap a no-op instead of a second mount.
-  const started = new WeakSet<HTMLElement>();
 
   function showFallback(root: HTMLElement) {
     root.querySelector<HTMLElement>("[data-scene-fallback]")?.removeAttribute("hidden");
   }
 
   function init(root: HTMLElement) {
-    if (started.has(root)) return;
-    started.add(root);
+    let gone = false;
+    const stop = () => {
+      gone = true;
+      scenes.get(root)?.dispose();
+      scenes.delete(root);
+    };
     const host = root.querySelector<HTMLElement>("[data-scene-host]");
-    if (!host) return;
+    if (!host) return stop;
     if (!canRunScenes()) {
       showFallback(root);
-      return;
+      return stop;
     }
     const kind = root.dataset.sceneKind as SceneKind;
     const { sceneSeed: seed, sceneStill, sceneSettings } = root.dataset;
@@ -83,7 +86,7 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
     import("@hmziq/brand-core/motion/scenes")
       .then(({ mountScene }) => {
         // The page can have been swapped out while the chunk loaded.
-        if (!root.isConnected) return;
+        if (gone || !root.isConnected) return;
         const handle = mountScene(host, kind, {
           seed,
           still: sceneStill !== undefined,
@@ -97,19 +100,10 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
         if (handle.moving) root.querySelector<HTMLElement>("[data-scene-pause]")?.removeAttribute("hidden");
       })
       .catch(() => showFallback(root));
+    return stop;
   }
 
-  // A site with view transitions reruns the loop below on every navigation (astro:page-load). A site
-  // without them never fires that event, so the first page's scenes are initialized here too.
-  for (const root of document.querySelectorAll<HTMLElement>("[data-slot='scene']")) init(root);
-
-  document.addEventListener("astro:page-load", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='scene']")) init(root);
-  });
-
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='scene']")) scenes.get(root)?.dispose();
-  });
+  mountEach<HTMLElement>("[data-slot='scene']", init);
 
   document.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-scene-pause]");

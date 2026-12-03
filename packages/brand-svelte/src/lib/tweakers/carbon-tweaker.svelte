@@ -13,7 +13,7 @@
 	type FinishKey = "relief" | "roughness" | "lightAngle" | "lightIntensity" | "exposure" | "grain" | "vignette" | "zoom";
 	type Control<K extends string> = { key: K; label: string; min: number; max: number; step: number; format: (v: number) => string };
 
-	const STORE = "hmziq-carbon-tweaks";
+	const STORE = "brand-carbon-tweaks";
 	const start = carbonLooks[1] ?? carbonLooks[0];
 	const percent = (v: number) => `${Math.round(v * 100)}%`;
 	const factor = (v: number) => `${v.toFixed(2)}×`;

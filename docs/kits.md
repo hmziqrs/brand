@@ -24,7 +24,7 @@ The two kits are separate ports of the lab's React pieces. Neither depends on th
 | Previewed in | Its own Storybook | A `/kit` gallery in `astro-app` |
 | Matched against | — (the reference) | The Svelte kit's Storybook |
 
-**SiteHead** is new (the lab was a single-page app, so it had none). It renders the page head for one site: title, description, canonical URL, OG and X tags, icon links and `theme-color`. It uses the same tags as the `head.html` in assets.md, from the site's id in `family.ts`.
+**SiteHead** is new (the lab was a single-page app, so it had none). It renders the page head for one site: title, description, canonical URL, OG and X tags, icon links and `theme-color`. It uses the same tags as the `head.html` in assets.md, from the site's id in `family.ts`. Since the integration work, the Astro SiteHead reads the site config (`defineSite`) instead of a roster id, builds every tag with core's `headTags()` on one origin, adds JSON-LD and runs the theme runtime.
 
 The lab's SaaS-only blocks AppWindow and Person were ported too, with the rest of the lab content (see [lab-to-svelte-migration-plan.md](./lab-to-svelte-migration-plan.md)).
 
@@ -34,7 +34,7 @@ The lab's SaaS-only blocks AppWindow and Person were ported too, with the rest o
 
 1. **Same as the lab.** Component names, prop names, `data-slot` names, classes, copy and motion match the lab's React version. Motion includes the ring motion, the scene's pause button, reduced motion, and three.js loading only when a scene is on the page. Where the two differ, React is right.
 2. Framework-free logic (tones, rings, logo recipe, scroll spy, code theme) is imported from `@hmziq/brand-core`, never copied.
-3. **Kit files import each other through the `$brand` alias**, never through long relative paths. Every project that uses a kit defines `$brand`. Inside this repo it points at the kit's source; in a copied project it points at the folder the kit is installed into.
+3. **Kit files import each other through one kit name**, never through long relative paths. The Svelte kit uses the `$brand` alias (a SvelteKit `kit.alias`). The Astro kit uses the package import `#brand/<path>` with the file's extension, mapped by the kit's own `package.json` `imports` (`"#brand/*": "./src/*"`); a site maps `#brand/*` to `@hmziq/brand-astro/*` (package mode) or to the folder the kit is copied into (copy mode). See [integration.md](./integration.md).
 4. Colors come only from core's `theme.css`. Delete the default color variables each library's CLI writes.
 5. **`theme.css` relies on markup.** Two rules depend on it:
    - Outline buttons stay unfilled through `[data-slot="button"][data-variant="outline"]`.
@@ -82,12 +82,16 @@ packages/brand-astro/
 ```
 
 - Props come through `Astro.props`, and content through default and named slots.
-- Interaction works the way Starwind's own components do. Scripts find elements by `data-slot`, and they rerun after view transitions (`astro:page-load`). No React, Svelte or Vue islands.
+- Interaction works the way Starwind's own components do. Scripts find elements by `data-slot` and wire them once per page through `mountEach` / `onPage` from `@hmziq/brand-core/page`, which also clean up before a ClientRouter swap. Never `run()` plus an `astro:page-load` listener. No React, Svelte or Vue islands.
 - A piece with no interaction ships no JS.
 - Test BRAND.md's Starwind adapter (section 3.1) here, and fix it where it's wrong.
 - Starwind variants that fill status colors solid (success, warning, info, error) are restyled to the soft recipe from BRAND.md section 4. Only orange is ever a solid fill behind text.
 - `starwind.config.json` records which Starwind version each stock component came from. `starwind update` shows the upstream changes, which are then merged by hand with the brand's changes.
-- Aliases: `$brand` points at `packages/brand-astro/src` in this repo, and at `src/components/brand` in a copied project (Vite alias plus `tsconfig` paths).
+- Imports: `#brand/*` resolves through package `imports`, to `packages/brand-astro/src` in this repo and in package-mode sites, and to `src/components/brand` in a copied project. No Vite alias and no `tsconfig` paths. The kit exports `./integration`, `./package.json` and `./*` (a mirror of `src/`); there is no barrel export.
+
+#### The Astro integration (2026-12)
+
+`@hmziq/brand-astro/integration` is how a site uses the Astro kit in package mode: `brand({ site: "./src/site.ts" })` in `astro.config.ts`, a site module written with `defineSite` from `@hmziq/brand-core/site`, and two CSS lines (`@import "tailwindcss"; @import "#brand/styles/index.css";`). It serves the site config to every piece (`#brand/site.ts`), sets the base from it, lists only the kit files the site uses for Tailwind, puts core's Markdown plugins on, serves the icon pack, copies only the shader textures pages name, and runs `@hmziq/brand-check` on the built pages. Pieces take their defaults (nav, footer, socials, author, newsletter, theme, topic colors) from the site config; props win. The guide is [integration.md](./integration.md); the contract and the decisions behind it are [integration/PLAN.md](./integration/PLAN.md). `astro-app` is the reference site (its `src/site.ts`, `astro.config.ts` and `src/layouts/Site.astro`), and `apps/site` uses the same wiring.
 
 ## The pieces roster
 
@@ -109,7 +113,7 @@ Every plan adds its own pieces to the roster. Two tools read it:
 
 - is a normal project for its framework, with its own `package.json`;
 - has the main stylesheet from BRAND.md section 2 (Tailwind, tw-animate, the Onest and JetBrains Mono Fontsource packages, core's `theme.css`, the kit stylesheet), plus an `@source` for core;
-- gets its kit through `$brand`, so kit changes show up right away inside this repo;
+- gets its kit through its kit name (`$brand` in svelte-app, `#brand` in astro-app, which also runs the `brand()` integration with a site module in `src/site.ts`), so kit changes show up right away inside this repo;
 - is dark by default with a light toggle that remembers the choice. The `dark` class is set before first paint, so the wrong theme never flashes.
 - has `SiteHead` in its layout and a placeholder icon pack (assets.md) until the project gets its own;
 - has a landing page built from the site blocks, with example content marked as example;
@@ -123,7 +127,7 @@ Every plan adds its own pieces to the roster. Two tools read it:
 1. Checks the kit's sources are there, and stops before writing anything if they aren't. Until core is released they aren't, so use `--local`.
 2. Copies the boilerplate and names it from `--name` or the folder: package, README, page titles and a rendered icon pack (`--symbol` sets its two letters).
 3. Points `@hmziq/brand-core` at the published version. With `--local` or a `--core` tarball, the tarball is copied into `vendor/`, so the project outlives the temp folder.
-4. Runs `bun install`, installs the kit from its registry into the kit folder and points `$brand` there.
+4. Runs `bun install`, installs the kit from its registry into the kit folder and points the kit name there (`$brand` for SvelteKit, `#brand/*` in `package.json` `imports` for Astro).
 
 `components.json` always ends up naming the public registry, even after a local install. A failed run removes the folder unless `--keep-failed` is set. No import in the boilerplate changes.
 
@@ -140,7 +144,8 @@ Every plan adds its own pieces to the roster. Two tools read it:
 | --- | --- |
 | `@hmziq/brand-core` | npm package. Semver; Changesets writes the changelog and bumps the version. |
 | Svelte kit | Copied into each project from the Svelte registry, with the shadcn-svelte CLI |
-| Astro kit | Copied into each project from the Astro registry. The install method comes from the test in step 2. |
+| Astro kit | A workspace package or git submodule with the `brand()` integration (package mode), or copied into each project from the Astro registry (copy mode). [integration.md](./integration.md) |
+| `@hmziq/brand-check` | The brand rules as a CLI and API, for sources and built pages. Private; used from the workspace or the submodule |
 | Dioxus and anything else | `theme.css` from the core package, or from `/theme.css` on the Pages site; classes copied by hand |
 
 Rules:
@@ -149,7 +154,7 @@ Rules:
 - Projects add an `@source` for the core package in the main stylesheet, because `tones.ts` holds class names Tailwind has to see.
 - The registries ship the kit's own copies of the stock components, with the brand's changes, not upstream's.
 - To update a copied component, run the add command again and review the diff. The project keeps its own edits.
-- The kits are never published to npm; only their registries are. Changesets still versions them as private packages, so each kit has a changelog that says which components changed.
+- The kits are never published to npm; only their registries are. Changesets versions core, both kits and brand-check as one fixed group: they always share a version, private packages are tagged too, and a site on the submodule moves to a tag with `bun vendor/brand/scripts/consumer-update.ts`. While the kit is 0.x a minor bump is breaking; every breaking changeset says how to migrate (`.changeset/README.md`).
 - A LICENSE is needed at the repo root before anything is published (master plan, "Decisions").
 - Releases run by hand: `bunx changeset version`, check the fresh copies, `bunx changeset publish`, then deploy the registries.
 
@@ -255,7 +260,7 @@ Needs only structure.md, so it can run alongside step 1.
    - Starwind's init, with the theme from core and the BRAND.md 3.1 adapter;
    - how Starwind's CLI installs components, how they import each other, and how their interaction runs;
    - whether Starwind's buttons carry `data-slot`/`data-variant`, and whether `@lucide/astro` icons get the `lucide` class;
-   - whether the `$brand` alias works for `.astro` files and their scripts;
+   - whether the kit alias works for `.astro` files and their scripts (then a `$brand` Vite alias; since the integration work, `#brand/*` package imports);
    - how our own `.astro` files can be installed from a registry. Try Starwind's CLI with a custom registry, then the shadcn CLI with plain file items, then a small copy script, and use the first that works.
 2. Create `packages/brand-astro` with Starwind, `kit.css` and the adapter. Delete Starwind's default colors.
 3. Extend `check-colors` and `check-motion` to `.astro` files (markup, `<style>` and `<script>`), scanning `packages/brand-astro/src` and `boilerplates/astro-app`. Stock `starwind/` is exempt from the color check but not the motion check. Add one passing and one failing example file for each check.
@@ -281,7 +286,7 @@ app-blocks.md phase 10). Done:
   runtime 1.2.1. Findings, kept in `packages/brand-astro/README.md`:
   - Buttons carry `data-slot` but not `data-variant`; the kit's Button adds
     it. `@lucide/astro` icons render the `lucide` class, so the brand stroke
-    applies. `$brand` works for `.astro` files and their `<script>`s.
+    applies. The kit alias (then `$brand`, now `#brand/*`) works for `.astro` files and their `<script>`s.
   - Installing the kit's own files: Starwind's CLI rejects shadcn-shaped
     registry items (its manifest schema is its own and undocumented); the
     shadcn CLI with plain `registry:file` items installs `.astro` files to
@@ -495,7 +500,7 @@ by-hand release steps below. Done:
   (scripts/new-project.ts): copies the boilerplate, points
   `@hmziq/brand-core` at the published version (`--core` overrides, e.g. a
   `bun pm pack` tarball before a release), writes the `components.json` the
-  CLIs need, points `$brand` at the installed kit folder, rewrites the
+  CLIs need, points the kit name (`$brand` / `#brand/*`) at the installed kit folder, rewrites the
   in-repo-only lines (each stylesheet's `@source` for the kit — the Svelte
   one to the folder the kit installs into, the Astro one away, since the kit
   sits inside `src/` in a copy — and the vite config's relative imports of

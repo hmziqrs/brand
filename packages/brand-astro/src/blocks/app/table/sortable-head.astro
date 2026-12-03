@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { TableHead } from "$brand/starwind/table";
+import { cn } from "#brand/utils.ts";
+import { TableHead } from "#brand/starwind/table/index.ts";
 
 interface Props extends HTMLAttributes<"th"> {
   label: string;

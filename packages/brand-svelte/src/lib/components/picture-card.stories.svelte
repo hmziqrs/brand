@@ -31,7 +31,7 @@
 <Story name="Lead" asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-12">
 		<PictureCard title={blogPosts[7].title} dek={blogPosts[7].summary} art={blogPosts[7].art} as="h2" size="xl" layout="split" more="Read the post">
-			{#snippet head()}<span class="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">Start here</span><PostMeta post={blogPosts[7]} tone={blogTone} />{/snippet}
+			{#snippet head()}<span class="text-sm font-medium text-primary">Start here</span><PostMeta post={blogPosts[7]} tone={blogTone} />{/snippet}
 		</PictureCard>
 	</div>
 </Story>

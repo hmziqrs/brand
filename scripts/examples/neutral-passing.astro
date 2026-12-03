@@ -1,0 +1,17 @@
+---
+// Nothing here names the owner in output: package specifiers, build-internal ids and marked lines.
+import { defineSite } from "@hmziq/brand-core/site";
+import Mark from "@hmziq/brand-astro/components/mark.astro";
+import { site } from "virtual:hmziq/site";
+const plugin = { name: "hmziq:brand:textures" };
+const add = "bunx shadcn@latest add @hmziq/site-footer";
+// neutral-ignore-next-line: a deprecated alias under its old name
+const legacy = "hmziq-material-v2";
+/* neutral-ignore-start: the deprecated roster shortcut */
+const roster = ["freeoxide", "claude-multi"];
+/* neutral-ignore-end */
+const poster = "data:image/webp;base64,UklGRixDAABXRUJQVlA4ICBDAADwxgCdASosAcgAPk0gjEQioiEYjSXgKATEsjDtXLU+zmMAkkvHvrXVWea81+antHq";
+const word = "Hqx Aq HQ"; // not the symbol
+---
+<Mark symbol={site.author?.symbol ?? "Ac"} />
+<p>Acme, by nobody in particular.</p>

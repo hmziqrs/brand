@@ -1,6 +1,6 @@
 ---
 import { glowMask } from "@hmziq/brand-core/motion/wash-glow";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 
 interface Props {
@@ -60,33 +60,16 @@ const { preset = "chalk-dunes", base = 0.1, baseDark = 0.14, glow = 0.3, radius 
 
 <script>
   import { followGlow, glowMask } from "@hmziq/brand-core/motion/wash-glow";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const glows = new WeakMap<HTMLElement, () => void>();
-
-  function init(root: HTMLElement) {
+  mountEach<HTMLElement>("[data-slot='wash-glow']", (root) => {
     const layer = root.querySelector<HTMLElement>("[data-wash-glow]");
     if (!layer) return;
     const glow = root.dataset.glow ?? "0.3";
     const radius = Number(root.dataset.radius);
-    glows.set(
-      root,
-      followGlow(root, (x, y, on) => {
-        layer.style.opacity = on ? glow : "0";
-        layer.style.maskImage = glowMask(x, y, radius);
-      }),
-    );
-  }
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='wash-glow']")) if (!glows.has(root)) init(root);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='wash-glow']")) {
-      glows.get(root)?.();
-      glows.delete(root);
-    }
+    return followGlow(root, (x, y, on) => {
+      layer.style.opacity = on ? glow : "0";
+      layer.style.maskImage = glowMask(x, y, radius);
+    });
   });
 </script>

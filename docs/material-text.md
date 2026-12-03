@@ -17,6 +17,6 @@ Settings persist under `hmziq-material-text-tweaks`. Reset restores defaults. Do
 <MaterialText look={settings.materialText} />
 ```
 
-Astro uses `$brand/components/material-text.astro` with the same `look` and `paused` props. Both adapters share the settings model, text mask, and shader renderer. The text stays selectable and available to screen readers; the shader surface and tint layer are decorative.
+Astro uses `#brand/components/material-text.astro` with the same `look` and `paused` props. Both adapters share the settings model, text mask, and shader renderer. The text stays selectable and available to screen readers; the shader surface and tint layer are decorative.
 
 Size scales down to fit narrow containers. Motion stops offscreen, in hidden tabs, when paused, and for reduced motion. Forced colors renders solid text. Without WebGPU, the component displays one continuous poster and reports a static fallback in the tweaker.

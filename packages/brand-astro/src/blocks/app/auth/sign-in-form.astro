@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import { Input } from "$brand/starwind/input";
-import Notice from "$brand/components/notice.astro";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Input } from "#brand/starwind/input/index.ts";
+import Notice from "#brand/components/notice.astro";
 import AuthField from "./auth-field.astro";
 import PasswordInput from "./password-input.astro";
 import ProviderButtons from "./provider-buttons.astro";
@@ -112,24 +112,22 @@ const formError = result && !result.field ? result.message : undefined;
 </div>
 
 <script>
-  const run = () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='sign-in-form']")) {
-      const refused = root.dataset.result;
-      if (refused && refused !== "form") {
-        root.querySelector<HTMLElement>(`[name="${refused}"]`)?.focus();
-        continue;
-      }
-      if (refused === "form") {
-        const password = root.querySelector<HTMLInputElement>('[name="password"]');
-        if (password) {
-          password.value = "";
-          password.focus();
-        }
-        continue;
-      }
-      root.querySelector<HTMLElement>("input")?.focus();
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='sign-in-form']", (root) => {
+    const refused = root.dataset.result;
+    if (refused && refused !== "form") {
+      root.querySelector<HTMLElement>(`[name="${refused}"]`)?.focus();
+      return;
     }
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+    if (refused === "form") {
+      const password = root.querySelector<HTMLInputElement>('[name="password"]');
+      if (password) {
+        password.value = "";
+        password.focus();
+      }
+      return;
+    }
+    root.querySelector<HTMLElement>("input")?.focus();
+  });
 </script>

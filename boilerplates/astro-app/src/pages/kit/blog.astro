@@ -1,33 +1,39 @@
 ---
-import Container from "$brand/blocks/site/container.astro";
-import PageIntro from "$brand/blocks/site/page-intro.astro";
-import SiteLayout from "$brand/blocks/site/site-layout.astro";
-import BlogIndex from "$brand/blocks/content/blog-index.astro";
-import MagazineIndex from "$brand/blocks/content/magazine-index.astro";
-import PostArticle from "$brand/blocks/content/post-article.astro";
-import ThemeInit from "../../components/theme-init.astro";
-import ThemeToggle from "../../components/theme-toggle.astro";
-import { blogArticle, blogAuthor, blogLead, blogLede, blogPosts, blogTone, blogTopics, productArticle, productPosts, productTopics } from "../../components/kit/blog-data";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import BlogIndex from "#brand/blocks/content/blog-index.astro";
+import MagazineIndex from "#brand/blocks/content/magazine-index.astro";
+import PostArticle from "#brand/blocks/content/post-article.astro";
+import type { PostItem } from "#brand/types.ts";
+import PostBody from "../../components/kit/post-body.astro";
+import "../../styles/app.css";
+import { blogArticle, blogAuthor, blogLead, blogLede, blogPosts, blogTopics, productArticle, productPosts, productTopics } from "../../components/kit/blog-data";
 
 const product = Astro.url.searchParams.get("post") === "product";
 const article = product ? productArticle : blogArticle;
+const toc = article.sections.map((s) => ({ id: s.id, label: s.title }));
+const tldr = product ? undefined : blogArticle.tldr;
+const quote = product ? undefined : blogArticle.quote;
+
+// A post with its own picture, set as a band: full width under the header, then pinned under the nav as a strip.
+const banded: PostItem = {
+  ...blogPosts[0],
+  cover: { src: "/covers/example.svg", alt: "Example cover: rings on a grid", width: 1200, height: 675, lineArt: true },
+};
+const bandedSections = article.sections.slice(0, 2);
 ---
 
-<SiteLayout site="example" maker="the kit" layout="page" mainClassName="gap-14 pt-12 pb-20 md:pt-20" head={{ site: "blog", title: "Blog pages — the kit", description: "The blog's magazine index, post article and product blog index from the Astro kit.", url: "https://example.com/kit/blog" }}>
-  <ThemeInit slot="head" />
-  <ThemeToggle slot="extra" />
+<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Blog pages · the kit", description: "The blog's magazine index, post article and product blog index from the Astro kit.", canonical: "https://example.com/kit/blog" }}>
 
   <Container>
-    <PageIntro class="max-w-2xl">
-      <Fragment slot="title">Blog pages</Fragment>
-      <Fragment slot="lede">The three blog blocks, each across the whole width: the magazine index, a post article and a product blog index, with the real posts.</Fragment>
-    </PageIntro>
+    <PageIntro class="max-w-2xl" title="Blog pages" lede="The three blog blocks, each across the whole width: the magazine index, a post article and a product blog index, with the real posts." />
   </Container>
 
   <section id="piece-magazine-index" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">MagazineIndex</h2></Container>
-    <MagazineIndex posts={blogPosts} lead={blogLead} topics={blogTopics} tone={blogTone} title="Notes from building software." accent="software." lede={blogLede} />
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">blog.hmziq.rs: the chips and the topic cards filter the latest; point at a row further back to float its drawing.</p></Container>
+    <MagazineIndex posts={blogPosts} lead={blogLead} topics={blogTopics} title="Notes from building software." accent="software." lede={blogLede} />
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">blog.acme.test: the chips and the topic cards filter the latest; point at a row further back to float its drawing.</p></Container>
   </section>
 
   <section id="piece-post-article" class="flex flex-col gap-4 border-t pt-8">
@@ -35,15 +41,19 @@ const article = product ? productArticle : blogArticle;
       <h2 class="text-lg font-medium">PostArticle</h2>
       <p class="text-[0.8125rem] text-muted-foreground">{product ? "The product blog's post, with no drawing: " : "The main blog's post, its drawing the cover: "}<a href={product ? "/kit/blog#piece-post-article" : "/kit/blog?post=product#piece-post-article"} class="text-primary underline underline-offset-3">{product ? "show the main blog's" : "show the product blog's"}</a></p>
     </Container>
-    <PostArticle {...article} tone={blogTone} author={blogAuthor} back={{ label: "All posts", href: "#" }} tagHref={() => "#"} relatedTitle={product ? "Related posts" : "More from the blog"} />
+    <PostArticle post={article.post} url={article.url} toc={toc} related={article.related} author={blogAuthor} back={{ label: "All posts", href: "#" }} tagHref={() => "#"} relatedTitle={product ? "Related posts" : "More from the blog"} newsletter={false}>
+      <PostBody intro={article.intro} tldr={tldr} sections={article.sections} quote={quote} />
+    </PostArticle>
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">The body is the default slot, set in Prose at the post size; the rail, byline and related posts come from props and the site config.</p></Container>
+    <PostArticle post={banded} url={blogArticle.url} toc={bandedSections.map((s) => ({ id: `band-${s.id}`, label: s.title }))} author={blogAuthor} header={{ coverMode: "band" }} share={false} newsletter={false}>
+      <PostBody sections={bandedSections.map((s) => ({ ...s, id: `band-${s.id}` }))} />
+    </PostArticle>
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">With a cover and <code>header=&#123;&#123; coverMode: "band" &#125;&#125;</code>: the cover runs full width, drifts as it scrolls, then pins under the nav as a strip with the title on it.</p></Container>
   </section>
 
   <section id="piece-blog-index" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">BlogIndex</h2></Container>
-    <BlogIndex posts={productPosts} topics={productTopics} tone={blogTone}>
-      <Fragment slot="title">The <span class="whitespace-nowrap">claude-multi</span> blog</Fragment>
-      <Fragment slot="lede">Provider notes, model mappings and setup guides for running Claude Code on any provider.</Fragment>
-    </BlogIndex>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">claude-multi's blog: type to search the titles, summaries and tags, or pick a topic; the first post left takes the featured card.</p></Container>
+    <BlogIndex posts={productPosts} topics={productTopics} title="The relay blog" lede="Provider notes, model mappings and setup guides for running Claude Code on any provider." />
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">relay's blog: type to search the titles, summaries and tags, or pick a topic; the first post left takes the featured card.</p></Container>
   </section>
 </SiteLayout>

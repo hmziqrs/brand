@@ -1,9 +1,14 @@
 ---
-import Marker from "$brand/components/marker.astro";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import Marker from "#brand/components/marker.astro";
 
+type Props = Root<"span">;
+
+const { class: className, ...rest } = Astro.props;
 ---
 
-<span class="inline-flex items-center gap-2.5">
+<span data-slot="hero-note" class={cn("inline-flex items-center gap-2.5", className)} {...rest}>
   <Marker class="text-primary" />
   <slot />
 </span>

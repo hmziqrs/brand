@@ -4,6 +4,9 @@
   "version": "0.0.1",
   "type": "module",
   "description": "brand.hmziq.rs: the landing page for the hmziq brand, built from the Astro kit. Static output in dist/.",
+  "imports": {
+    "#brand/*": "@hmziq/brand-astro/*"
+  },
   "scripts": {
     "dev": "astro dev --port 4323",
     "build": "astro build",
@@ -15,6 +18,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/onest": "^5.3.1",
+    "@hmziq/brand-astro": "workspace:*",
     "@hmziq/brand-core": "workspace:*",
     "@lucide/astro": "^1.48.0",
     "@tailwindcss/vite": "^4.3.0",

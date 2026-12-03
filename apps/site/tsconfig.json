@@ -3,9 +3,6 @@
   "include": [".astro/types.d.ts", "src/**/*"],
   "exclude": ["dist"],
   "compilerOptions": {
-    "resolveJsonModule": true,
-    "paths": {
-      "$brand/*": ["../../packages/brand-astro/src/*"]
-    }
+    "resolveJsonModule": true
   }
 }

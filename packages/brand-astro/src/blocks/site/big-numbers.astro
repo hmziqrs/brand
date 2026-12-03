@@ -1,15 +1,30 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 
-interface Props {
-  items: readonly (readonly [value: string, label: string])[];
-  class?: string;
-}
+type Props = Root<
+  "ul",
+  {
+    /** Each number and its label: `["12", "releases"]`. */
+    items: readonly (readonly [value: string, label: string])[];
+  }
+>;
 
-const { items, class: className } = Astro.props;
+const { items, class: className, ...rest } = Astro.props;
+
+/** Columns follow the count, so a row never ends with a gap. */
+const columns: Record<number, string> = {
+  1: "",
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3",
+  4: "grid-cols-2 md:grid-cols-4",
+  5: "grid-cols-2 md:grid-cols-3 lg:grid-cols-5",
+  6: "grid-cols-2 md:grid-cols-3",
+};
+const cols = columns[items.length] ?? "grid-cols-2 md:grid-cols-4";
 ---
 
-<ul class={cn("grid gap-8", items.length === 4 ? "grid-cols-2 md:grid-cols-4" : "sm:grid-cols-3", className)}>
+<ul data-slot="big-numbers" class={cn("grid gap-8", cols, className)} {...rest}>
   {
     items.map(([value, label]) => (
       <li class="flex flex-col gap-2 border-t border-foreground pt-4">

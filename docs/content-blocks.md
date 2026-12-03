@@ -6,6 +6,64 @@
 
 The lab already has finished designs for every kind of content page: blog post, blog index, docs, changelog, FAQ, legal, about, contact, 404, and the interactive landing pieces. They were built as one-off pages. This plan turns them into reusable blocks in both kits, plus a shared Markdown setup that feeds them. Most of the sites are content sites (the blog, gpui-query's docs, claude-multi's blog, changelog, FAQ and legal pages), so this comes right after the foundation.
 
+## Since the integration (2026-12)
+
+The Astro kit's content blocks were reworked with the integration ([integration.md](./integration.md), [integration/PLAN.md](./integration/PLAN.md)). The Svelte kit got the rule fixes and bug fixes now; new pieces and prop renames land Astro first and are marked `pending: "svelte"` in `scripts/pieces.json`. What a page author needs to know:
+
+### Layers
+
+Every piece sits on one layer, and the layer decides what it may render:
+
+| Layer | Pieces | May | May not |
+| --- | --- | --- | --- |
+| Tokens and logic | `@hmziq/brand-core` | class recipes, data, pure helpers | render |
+| Primitives | small pieces in `components/` and `blocks/site/` | spread rest, set `data-slot` | render an h1/h2 or a Container, read the site config (ThemedImage and SocialIcon may, for `site.link`) |
+| Pieces | `components/`, `blocks/content/` | read the site config for defaults, render an h3 or the `as` level | render a Container or an h1, fix their own width |
+| Sections | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, offer a slot or prop before the heading (only SectionHead's `kicker`, over an h2) |
+| Templates | SitePage, PostArticle, LegalDocument, NotFoundPage, ReleaseTimelinePage, MagazineIndex, BlogIndex, FaqPage | compose sections, one title section first | render a Container directly, offer a slot before the title |
+| Shell | SiteLayout | html, head, NavBar, main rhythm, footer, the dev check | set type |
+
+### Vocabulary
+
+The types live in `@hmziq/brand-core/vocabulary` and are re-exported by `#brand/types.ts`: `Picture`, `Link`, `NavItem`, `NavCta`, `FooterColumn`, `Social`, `Author`, `Newsletter`, `PostItem`, `TopicShelf`, `TocItem`, `Channel`, `Width`, `Layout`, `Side`, `HeadingLevel`, `CategoryTone`. One word per concept:
+
+- `lede` is the paragraph under a heading, `summary` one line of a card or item, `description` only SiteHead's, `tagline` only the site config's.
+- `tone` is a `Tone` value. Topic colors come from one place, `site.topicTone(topic)`: teal, purple or pink by name, never a status color, pinned per topic with `topics.tones` in the site config. A function `tone` prop still works for one release.
+- `width: "narrow" | "wide"` on Section, PostHeader and SitePage. `variant` is a visual alternative, `layout` an arrangement, `size` a scale, `picture: "start" | "end"` the image side, `as` a heading level.
+- Images are `Picture` (`{ src, alt, width?, height?, lineArt? }`). `lineArt` marks a drawing made for dark pages, which inverts on light ones.
+- Small text uses the recipes in `@hmziq/brand-core/recipes`: `type.label` for a group's name ("On this page", "Written by", "Contents"), `type.kicker` only over a section h2, `type.small` for a hint, `type.number` for a counted number. No mono, uppercase or tracked labels anywhere.
+
+### New pieces
+
+| Piece | Where | What |
+| --- | --- | --- |
+| Section | `blocks/site/section.astro` | One page section: the wide (or narrow) Container, a SectionHead from `title`, `accent`, `kicker`, `lede`, `more`, an optional `band` (orange closer or gray), slots default and `aside` |
+| SitePage | `blocks/site/site-page.astro` | An inner page: PageIntro (`title`, `accent`, `lede`, `note`, `size`), then the body; `layout="split"` puts an `aside` beside it; `back` adds a way back after the body |
+| BackLink | `blocks/site/back-link.astro` | An arrow link back (`href`, `label`). Never above a title |
+| ThemedImage | `components/themed-image.astro` | A `Picture` as `<img>` (string src, based through `site.link`) or Astro's `<Image>` (imported src); `lineArt` inverts on light pages |
+| NewsletterBand | `blocks/sections/newsletter-band.astro` | The closing signup band from the site's newsletter config: Subscribe and RSS buttons, or `form` for a field that signs up in place |
+| NewsletterForm | `components/newsletter-form.astro` | An email field and a button, `inline` or `stacked`. `json` mode posts with fetch, renames fields, counts down on a 429 (the answer's wait, else `retryAfter`, default 600 s) and says what went wrong; `form` mode is a plain submit. Slots `captcha` (the form fails closed until the captcha has a value) and `note`; `note={false}` hides the config's note |
+| LegalDocument | `blocks/content/legal-document.astro` | One legal document (`doc` from core's `toLegalDocument`, or written by hand): title, `lede` (the paragraph under it), "Last updated" note (or `note`), the short version (`doc.lede`), `doc.preamble` blocks, numbered sections (`id: ""` leaves their ids bare), closing lines. LegalPage is built on it |
+| SocialIcon | `components/social-icon.astro` | A platform's glyph from core's social registry: a Simple Icons logo, a Lucide line icon, or the name written out (LinkedIn) |
+| ThemeInit, ThemeToggle | `components/` | Core's theme runtime inline in the head (SiteHead renders it), and the toggle button (NavBar renders it) |
+| ConsentBanner | `components/consent-banner.astro` | Asks once which cookies are allowed and stores it with core's `consent` module; scripts wait with `onConsent(kind, run)`. `labels` words the buttons; `title={false}` drops the heading |
+| BrandDevCheck | `blocks/site/brand-dev-check.astro` | Dev only, rendered by SiteLayout: console warnings for text above the h1, a second h1, tracked uppercase, mono outside code, a second orange band |
+
+### Changed blocks
+
+- **PostHeader** renders, in order: the h1, the lede, PostMeta, the byline and tags, the cover. `back` is gone (ignored; PostArticle puts the way back under the byline). `summary` is now `lede`, `layout` is now `width`. New: `align` (`rail` or `start`), `coverMode` (`frame`, or `band`: full width, drifting, then pinned under the nav as a strip), `author` from the site config, `minutes`, `topicHref`.
+- **PostArticle** takes the body in its default slot, set in `<Prose size="post">`, with `toc` for the contents rail. `intro`, `tldr`, `sections` and `quote` still render when the slot is empty, for one release. New: `header` (`width`, `align`, `coverMode`), `share`, `back` after the byline, `related` as picture cards, `newsletter` band (on when the site has a newsletter; an object passes `title`, `lede`, `form`, `subscribe`, `rss` to it), slots `before`, `after`, `related`.
+- **PostMeta** takes `post: PostItem`, reads tone, label and date style from the site config and renders a `<time datetime>`.
+- **Byline** takes `author` (name, link, symbol or avatar, socials through SocialIcon). `name`, `symbol` and `links` are deprecated.
+- **PictureCard** renders its title as an h3 by default (`as` changes it), takes `summary` (`dek` is deprecated) and `image: Picture`, and adds `size="row"` and `picture` for the side. The frame is rounded-xl on the page color.
+- **PostList** adds `variant="pictures"`, `lead` and `columns`, and no longer fails on an empty list.
+- **ShareBar** takes `networks` (default core's `shareOrder`) and `via` (default the site's X handle; there is no fixed handle any more). LinkedIn is its written name.
+- **TopicCards** adds `href` (link mode) and `size`. **PostContents** adds `numbered` and offsets from `--nav-h`.
+- **Prose** takes `size` (`post`, `page`, `compact`) and `copy`; its styles come from core's `prose.css`, so pages stop overriding them with classes.
+- **PageIntro** and **Hero** take `title`, `accent` and `lede` as props (the slots work for one release). **EmptyState** takes `as` and `lede` (`description` is deprecated), and a `lede` slot for a sentence with a link.
+- **LegalPage**'s "Last updated" line moved from above the title to a note under it (LegalDocument's `note`). **NotFoundPage** has no kicker; every field but `title` and `lede` is optional, and `art` picks dots, rings (from `seed`, default the site id; from `lg` up only) or none. **ReleaseTimelinePage** adds `bare` (inside a SitePage) and `latest`. **ContactChannels** takes `summary` and `platform`, never shows a mailto address, and widens a glyph box to fit a written name (LinkedIn).
+- Changelog kinds follow Keep a Changelog: `KIND_ORDER` is Added, Changed, Deprecated, Removed, Fixed, Security, then the kit's own; `KIND_TONE` lives in core, with Deprecated as warning and Security as info.
+
 ## Sources in the lab
 
 | Page | Lab file (`apps/lab/src/sites/…`) | Lab story (Sites/Pages) |

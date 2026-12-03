@@ -1,13 +1,13 @@
 ---
 import { billing, usage } from "@hmziq/brand-core/app/demo-data";
-import AppPage from "$brand/blocks/app/shell/app-page.astro";
-import AppPageHeader from "$brand/blocks/app/shell/app-page-header.astro";
-import DetailList from "$brand/blocks/app/details/detail-list.astro";
-import DetailSection from "$brand/blocks/app/details/detail-section.astro";
-import UsageMeter from "$brand/blocks/app/metrics/usage-meter.astro";
-import Tag from "$brand/components/tag.astro";
-import { Button } from "$brand/starwind/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "$brand/starwind/table";
+import AppPage from "#brand/blocks/app/shell/app-page.astro";
+import AppPageHeader from "#brand/blocks/app/shell/app-page-header.astro";
+import DetailList from "#brand/blocks/app/details/detail-list.astro";
+import DetailSection from "#brand/blocks/app/details/detail-section.astro";
+import UsageMeter from "#brand/blocks/app/metrics/usage-meter.astro";
+import Tag from "#brand/components/tag.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "#brand/starwind/table/index.ts";
 import { settingsTabs } from "../../lib/app/demo-state";
 
 const longDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });

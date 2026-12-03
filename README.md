@@ -2,7 +2,7 @@
 
 One brand kit that installs into every hmziq site and app. This repo holds the framework-free core of the brand, a Svelte kit, an Astro kit and two starter apps; [`docs/README.md`](./docs/README.md) is the master plan they were built from.
 
-- **Core**: [`packages/brand-core/`](./packages/brand-core/), `@hmziq/brand-core`. Everything not tied to a framework: `theme.css` (Tailwind v4 + shadcn/ui tokens, dark by default, oxide orange as the brand color), color math and contrast, the logo recipe, ring art and 3D scenes, the Shiki code theme, and the site roster. Both kits import it; nothing else is shared by copy.
+- **Core**: [`packages/brand-core/`](./packages/brand-core/), `@hmziq/brand-core`. Everything not tied to a framework: `theme.css` (Tailwind v4 + shadcn/ui tokens, dark by default, oxide orange as the brand color), color math and contrast, the logo recipe, ring art and 3D scenes, the Shiki code theme, the site config and an opt-in preset with the maker's own identity. Both kits import it; nothing else is shared by copy.
 - **Docs**: [`BRAND.md`](./BRAND.md), the whole brand in one file for AI agents doing migrations and redesigns. Also served at `/BRAND.md` on the published Storybook. [`docs/README.md`](./docs/README.md) is the master plan; it also lists the agent skills required before working on a plan.
 - **Explorations**: [`explorations/brand-directions.html`](./explorations/brand-directions.html), the playground where the signature and every page pattern were picked. Open it in a browser.
 - **Assets**: [`assets/`](./assets/), the generated brand assets — per-site logos, icon packs and social images under `exports/`, rendered from core by `bun run render-assets` ([`docs/assets.md`](./docs/assets.md)) — plus [`assets/fonts/`](./assets/fonts/), the self-hosted fonts. Onest for everything people read, JetBrains Mono for code (both via Fontsource; the Storybook manager serves the Onest file directly).
@@ -13,7 +13,8 @@ One brand kit that installs into every hmziq site and app. This repo holds the f
 brand/
 ├── packages/brand-core/   @hmziq/brand-core: theme, colors, logo, rings, code theme
 ├── packages/brand-svelte/ the Svelte kit
-├── packages/brand-astro/  the Astro kit
+├── packages/brand-astro/  the Astro kit and its brand() integration
+├── packages/brand-check/  the brand rules as a check: `brand check`, for sources and built pages
 ├── boilerplates/          the svelte-app and astro-app starters
 ├── assets/                generated brand assets: fonts, logos, icon packs, social images
 ├── docs/                  the master plan and its plan docs
@@ -42,17 +43,43 @@ Root commands. The build ones run through the workspace:
 | `bun run storybook` | The Svelte kit's Storybook at http://localhost:6007 |
 | `bun run build-storybook` | Static build of the Svelte kit's Storybook (the Pages site root) |
 | `bun run build` | Production builds of core and both boilerplates (`svelte-app`, `astro-app`) |
-| `bun run typecheck` | TypeScript across core (`tsc`), plus `astro check` on the Astro kit and the `astro-app` starter |
-| `bun run test` | Core's Vitest tests |
+| `bun run typecheck` | TypeScript across core (`tsc`), plus `astro check` on the Astro kit (and `tsc` on its integration), the `astro-app` starter and `apps/site` |
+| `bun run test` | Core's Vitest tests and brand-check's tests |
 | `bun run check:assets` | Fails if the generated assets (logos, icon packs, social images) are out of date (`bun run render-assets` fixes them) |
 | `bun run check:motion` | Fails if anything moves on hover, press or focus (brand rule) |
 | `bun run check:colors` | Fails if custom components or pages use a color that isn't a theme token (hex, `bg-green-500`, `bg-white`…) |
+| `bun run check:labels` | Flags mono or spaced-out uppercase labels in the kits, the boilerplates and `apps/site`, and self-tests the HTML rules |
+| `bun run check:changesets` | Every pending changeset starts with `Breaking:`, `Feature:` or `Fix:` and has the matching bump (`.changeset/README.md`) |
+| `bun run check:exports` | Fails when a kit or core export disappears without a `Breaking:` changeset. A release step, not part of `bun run check` |
 | `bun run check:contrast` | Measures every text/background pair in `theme.css` in both modes; fails below WCAG AA |
 | `bun run check:brand-kit` | Fails if the generated parts of `BRAND.md` (theme copy, colors, contrast) are out of date (`bun run brand-kit:sync` fixes it) |
 | `bun run check` | Everything above, plus lint, the kits' own checks (`check:kit`) and the registries' parity check |
 | `bun run lint` | oxlint, over the whole repo |
 
-## Use the theme in a site
+## Use the kit in an Astro site
+
+Point the integration at one site config and write two CSS lines; [`docs/integration.md`](./docs/integration.md) has the whole setup (package and copy mode, icons, theme, checks, updating):
+
+```ts
+// astro.config.ts
+import brand from "@hmziq/brand-astro/integration";
+export default defineConfig({ integrations: [brand({ site: "./src/site.ts" })] });
+```
+
+```ts
+// src/site.ts
+import { defineSite } from "@hmziq/brand-core/site";
+export default defineSite({ id: "acme", url: "https://acme.example", name: "Acme" });
+```
+
+```css
+@import "tailwindcss";
+@import "#brand/styles/index.css";
+```
+
+The kit names no one by default: no author, socials or family of sites unless the config gives them. To adopt it as your own (identity, words, credit, color, fonts, icons), read ["Make it yours"](./docs/integration.md#make-it-yours). The footer shows a small credit line for the kit by default: keep it on for free personal use; `credit: false` is only for holders of a paid license, and commercial use needs a paid license either way (see License below).
+
+## Use the theme in a site without a kit
 
 Install the core package, the fonts and shadcn's base CSS in the site:
 
@@ -85,3 +112,17 @@ The workflow in `.github/workflows/storybook.yml` runs `bun run check`, the buil
 1. Create a GitHub repo and push this project.
 2. In the repo: **Settings → Pages → Source: GitHub Actions**.
 3. Push again (or run the workflow by hand). The site appears at `https://<user>.github.io/<repo>/`.
+
+## License
+
+The source is public so you can learn how a brand and its kit are built:
+reading it, running it locally and building your own brand with the same ideas
+is free for everyone. Using the kit itself is not: personal projects can use
+it for free with a visible credit that names the kit and links to this
+repository (the kit's `credit` site option renders it). Commercial use always
+needs a paid license, and a paid license never needs the credit. Full terms in
+[LICENSE](./LICENSE). The fonts and the adapted Starwind
+and shadcn-svelte components keep their own licenses, listed in
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+Copies taken while the repository was MIT licensed stay MIT for those copies.

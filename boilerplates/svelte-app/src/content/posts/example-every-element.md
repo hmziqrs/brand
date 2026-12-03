@@ -20,7 +20,7 @@ and the docs page's right column.
 
 ### Why not the others
 
-Example copy for a sub-section. A link to [the lab](https://blog.hmziq.rs)
+Example copy for a sub-section. A link to [the lab](https://blog.acme.test)
 and an image for the cover:
 
 ![Example cover image](/covers/example.svg)

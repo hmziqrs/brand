@@ -1,5 +1,5 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import "@hmziq/brand-core/book.css";
 
 interface Props {
@@ -50,10 +50,10 @@ const hasArt = Astro.slots.has("art");
       <span aria-hidden="true" data-part="hinge" class="absolute inset-y-0 left-0 block w-[4%]"></span>
       <span aria-hidden="true" data-part="gloss" class="absolute inset-0 block opacity-70"></span>
       <span class="relative flex h-full flex-col">
-        {eyebrow && <span class="block font-mono text-[max(0.5rem,3.4cqw)] leading-none tracking-[0.14em] uppercase">{eyebrow}</span>}
+        {eyebrow && <span class="block text-[max(0.6rem,4cqw)] leading-none font-medium">{eyebrow}</span>}
         <span class="mt-[14%] block text-[max(1rem,10cqw)] leading-[1.02] font-medium tracking-[-0.035em] text-balance">{title}</span>
         {hasArt && <span class="mt-auto block"><slot name="art" /></span>}
-        {note && <span class={cn("block font-mono text-[max(0.45rem,2.8cqw)] leading-snug tracking-[0.1em] uppercase opacity-80", hasArt ? "mt-[8%]" : "mt-auto")}>{note}</span>}
+        {note && <span class={cn("block text-[max(0.55rem,3.4cqw)] leading-snug opacity-80", hasArt ? "mt-[8%]" : "mt-auto")}>{note}</span>}
       </span>
     </span>
   </span>
@@ -61,6 +61,7 @@ const hasArt = Astro.slots.has("art");
 
 <script>
   import { mountBooks } from "@hmziq/brand-core/motion/book";
+  import { onPage } from "@hmziq/brand-core/page";
 
-  mountBooks();
+  onPage(() => mountBooks());
 </script>

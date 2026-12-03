@@ -1,4 +1,4 @@
-import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from "$brand/blocks/site/pricing-types";
+import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from "#brand/blocks/site/pricing-types.ts";
 
 export type PricingExample = { hero: PricingHeroData; billing: PricingBilling; example: string; tiers: PricingTier[]; compare: PricingCompareData; faq: PricingFaqData };
 
@@ -12,7 +12,7 @@ export const studioPricing: PricingExample = {
     label: "Commitment",
     options: ["Month to month", "A quarter, 10% off"]
   },
-  example: "oxlabs.dev publishes no prices yet. Every number on this page is an example.",
+  example: "acme.test publishes no prices yet. Every number on this page is an example.",
   tiers: [
     {
       name: "Discovery",
@@ -120,7 +120,7 @@ export const studioPricing: PricingExample = {
     items: [
       {
         q: "Do you take single-discipline work, or only full-stack engagements?",
-        a: "Both. oxlabs is one small studio across the stack, but you can engage just the front end, back end, mobile, or desktop — or thread several disciplines together into one build."
+        a: "Both. Acme is one small studio across the stack, but you can engage just the front end, back end, mobile, or desktop, or thread several disciplines together into one build."
       },
       {
         q: "Why does every project start with a discovery week?",
@@ -146,13 +146,13 @@ export const productPricing: PricingExample = {
   hero: {
     title: "Free on your machine. Pro when it’s work.",
     accent: "Pro when it’s work.",
-    lede: "torii.tools is a native request client for the desktop, built in Rust on GPUI. Everything that runs on your machine is free; pay for sync, tests in CI and a shared workspace."
+    lede: "Courier is a native request client for the desktop, built in Rust on Weave. Everything that runs on your machine is free; pay for sync, tests in CI and a shared workspace."
   },
   billing: {
     label: "Billing",
     options: ["Monthly", "Yearly, 2 months free", "Lifetime"]
   },
-  example: "torii.tools has no paid plans yet. Plans, prices and features here are examples.",
+  example: "Courier has no paid plans yet. Plans, prices and features here are examples.",
   tiers: [
     {
       name: "Free",
@@ -250,7 +250,7 @@ export const productPricing: PricingExample = {
         ]
       }
     ],
-    foot: "Plans, prices and features are examples: torii.tools has no paid plans yet."
+    foot: "Plans, prices and features are examples: Courier has no paid plans yet."
   },
   faq: {
     title: "Questions, answered.",

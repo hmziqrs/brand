@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import type { DonateOption } from "../crypto-chains.js";
@@ -105,7 +106,7 @@
 	$effect(() => {
 		const art = drawIcon();
 		icon = art;
-		const list = names.map((name, i) => ({ info: { uuid: `demo-wallet-${i}`, name, icon: art, rdns: `dev.hmziq.demo${i}` }, provider: provider(name) }));
+		const list = names.map((name, i) => ({ info: { uuid: `demo-wallet-${i}`, name, icon: art, rdns: `com.example.demo${i}` }, provider: provider(name) }));
 		const announce = () => list.forEach((detail) => window.dispatchEvent(new CustomEvent("eip6963:announceProvider", { detail })));
 		window.addEventListener("eip6963:requestProvider", announce);
 		announce();
@@ -132,19 +133,19 @@
 		</div>
 		{#if a.kind === "connect"}
 			<div>
-				<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">› Connect</p>
+				<p class={type.kicker}>› Connect</p>
 				<h4 id="demo-wallet-title" class="mt-3 text-lg leading-tight font-medium tracking-[-0.02em]">Connect to this site?</h4>
 				<p class="mt-2 text-sm leading-snug text-foreground/80">It will see your address and can ask you to approve payments. It can't move anything without you.</p>
 			</div>
 		{:else if a.kind === "network"}
 			<div>
-				<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">› Network</p>
+				<p class={type.kicker}>› Network</p>
 				<h4 id="demo-wallet-title" class="mt-3 text-lg leading-tight font-medium tracking-[-0.02em]">Switch to {chainName(a.to)}?</h4>
 				<p class="mt-2 text-sm leading-snug text-foreground/80">The site wants to use {chainName(a.to)}. You're on {chainName(a.from)} now.</p>
 			</div>
 		{:else}
 			<div>
-				<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">› Approve payment</p>
+				<p class={type.kicker}>› Approve payment</p>
 				<h4 id="demo-wallet-title" class="mt-3 font-mono text-[1.75rem] leading-none font-medium tracking-[-0.03em]">{a.amount} <span class="text-foreground/60">{a.ticker}</span></h4>
 			</div>
 			<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t pt-4 text-sm">

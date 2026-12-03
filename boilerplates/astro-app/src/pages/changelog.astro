@@ -1,9 +1,9 @@
 ---
 import Site from "../layouts/Site.astro";
-import ReleaseTimelinePage from "$brand/blocks/content/release-timeline-page.astro";
+import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
 import { changelog, releases } from "../lib/example";
 ---
 
-<Site head={{ site: "freeoxide", title: "Changelog — astro-app", description: "Every release, every change. Example content.", url: "https://example.com/changelog" }}>
+<Site head={{ title: "Changelog · astro-app", description: "Every release, every change. Example content.", canonical: "https://example.com/changelog" }}>
   <ReleaseTimelinePage releases={releases} {...changelog} filters />
 </Site>

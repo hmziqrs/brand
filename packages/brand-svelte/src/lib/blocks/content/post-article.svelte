@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
+	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -13,6 +15,8 @@
 	import ShareBar from "./share-bar.svelte";
 	import type { PostItem, PostSection, TopicTone } from "./types.js";
 
+	const t = brandStrings();
+
 	let {
 		/** The post: its meta, title and summary, its tags and its drawing. */
 		post,
@@ -20,7 +24,7 @@
 		tone,
 		/** Who wrote it, and where to find them (X and GitHub show their logos). */
 		author,
-		/** The link back to the posts. */
+		/** The link back to the posts, after the byline (nothing sits above the h1). */
 		back,
 		/** Where a tag links. */
 		tagHref,
@@ -35,7 +39,7 @@
 		url,
 		related = [],
 		/** The heading over the related posts. */
-		relatedTitle = "More from the blog",
+		relatedTitle = t.post.related,
 		class: className,
 	}: {
 		post: PostItem;
@@ -68,7 +72,6 @@
 		topic={post.topic}
 		{tone}
 		author={author && { name: author.name, symbol: author.symbol }}
-		{back}
 		tags={post.tags?.map((t) => ({ label: t, href: tagHref?.(t) }))}
 		art={post.art}
 		class="pt-10 md:pt-16"
@@ -114,6 +117,9 @@
 				<ShareBar {url} title={post.title} class="mt-16" />
 				{#if author}
 					<div class="mt-10 border-t border-border pt-8"><Byline name={author.name} symbol={author.symbol} links={author.links} /></div>
+				{/if}
+				{#if back}
+					<p class="mt-10"><a href={back.href} class="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"><ArrowLeft class="lucide size-4" />{back.label}</a></p>
 				{/if}
 			</div>
 		</div>

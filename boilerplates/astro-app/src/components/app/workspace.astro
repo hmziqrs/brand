@@ -2,12 +2,12 @@
 import { ChartNoAxesColumn, CreditCard, Settings, Users } from "@lucide/astro";
 import { currentWorkspaceId, currentUser, workspaces } from "@hmziq/brand-core/app/demo-data";
 import "../../styles/app.css";
-import AppShell from "$brand/blocks/app/shell/app-shell.astro";
-import WorkspaceSwitcher from "$brand/blocks/app/account/workspace-switcher.astro";
-import UserMenu from "$brand/blocks/app/account/user-menu.astro";
-import { Button } from "$brand/starwind/button";
-import Toaster from "$brand/starwind/toast/Toaster.astro";
-import type { NavGroup } from "$brand/blocks/app/shell/types";
+import AppShell from "#brand/blocks/app/shell/app-shell.astro";
+import WorkspaceSwitcher from "#brand/blocks/app/account/workspace-switcher.astro";
+import UserMenu from "#brand/blocks/app/account/user-menu.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+import Toaster from "#brand/starwind/toast/Toaster.astro";
+import type { NavGroup } from "#brand/blocks/app/shell/types.ts";
 import DemoStateSwitch from "./demo-state-switch.astro";
 
 interface Props {
@@ -60,24 +60,3 @@ const sidebarOpen = Astro.cookies.get("starwind-sidebar-open")?.value !== "false
 </AppShell>
 
 <Toaster />
-
-<script>
-  import { applyTheme } from "../../lib/app/theme";
-
-  document.addEventListener("theme-change", (event) => {
-    if (!(event instanceof CustomEvent)) return;
-    const theme = (event.detail as { theme?: string }).theme;
-    if (theme !== "light" && theme !== "dark" && theme !== "system") return;
-    applyTheme(theme);
-  });
-
-  try {
-    const stored = localStorage.getItem("theme");
-    if (stored === "light" || stored === "dark") {
-      for (const group of document.querySelectorAll<HTMLElement>("[data-user-menu-theme-group]")) {
-        group.setAttribute("value", stored);
-      }
-    }
-  } catch {
-  }
-</script>

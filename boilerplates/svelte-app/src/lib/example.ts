@@ -23,7 +23,7 @@ import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroDat
 
 export const site = {
 	name: 'example',
-	maker: 'by hmziq',
+	maker: 'by Example author',
 	install: 'bun add -g example-tool',
 	url: 'https://example.com'
 };
@@ -135,8 +135,8 @@ export const topicTone = (topic: string): Tone | undefined => tones[topic];
 export const topics = ['Engineering', 'Design', 'Notes', 'Deep dive'];
 
 export const author = {
-	name: 'hmziq',
-	symbol: 'Hq',
+	name: 'Example author',
+	symbol: 'Ex',
 	links: [
 		{ label: 'GitHub', href: 'https://github.com' },
 		{ label: 'X', href: 'https://x.com' }
@@ -390,7 +390,7 @@ export const notFoundData: NotFoundPageData = {
 const linkedin = { path: shareIcons.linkedin };
 
 const person: ContactPerson = {
-	name: 'hmziq',
+	name: 'Example author',
 	role: 'Example role',
 	years: 'Example years',
 	cv: 'https://example.com',

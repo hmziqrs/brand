@@ -4,6 +4,6 @@
 	import { contactData } from '#lib/example.js';
 </script>
 
-<SiteHead site="freeoxide" title="Contact — svelte-app" description="Pick a channel. Every message gets a real human reply. Example content." url="https://example.com/contact" />
+<SiteHead site="svelte-app" title="Contact · svelte-app" description="Pick a channel. Every message gets a real human reply. Example content." url="https://example.com/contact" />
 
 <ContactDirect data={contactData} class="[--company-top:4rem]" />

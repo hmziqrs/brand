@@ -4,6 +4,6 @@
 	import { changelog, releases } from '#lib/example.js';
 </script>
 
-<SiteHead site="freeoxide" title="Changelog — svelte-app" description="Every release, every change. Example content." url="https://example.com/changelog" />
+<SiteHead site="svelte-app" title="Changelog · svelte-app" description="Every release, every change. Example content." url="https://example.com/changelog" />
 
 <ReleaseTimelinePage {releases} {...changelog} filters />

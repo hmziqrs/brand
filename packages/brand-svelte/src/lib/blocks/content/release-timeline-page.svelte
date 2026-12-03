@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { fill } from "@hmziq/brand-core/strings";
+	import { brandStrings } from "$brand/site.js";
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { dateLabel, dateTime, narrowReleases } from "@hmziq/brand-core/changelog";
@@ -12,6 +14,8 @@
 	import ReleasePicture from "./release-picture.svelte";
 	import ReleaseTimeline from "./release-timeline.svelte";
 	import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo, SpotState } from "./types.js";
+
+	const t = brandStrings();
 
 	let {
 		releases,
@@ -53,7 +57,7 @@
 		class?: string;
 	} = $props();
 
-	let kind = $state("All");
+	let kind = $state(t.topics.all);
 	let query = $state("");
 	let spot = $state<string | null>(null);
 	let opened = $state<Record<string, boolean>>({});
@@ -83,7 +87,7 @@
 		<PageIntro class="max-w-3xl">
 			{#snippet title()}{parts[0]}{#if parts[1]}<span class="text-primary">{parts[1]}</span>{/if}{parts[2]}{/snippet}
 			{#snippet lede()}<span class="text-foreground/90">{intro}</span>{/snippet}
-			{#if latest}<p class="text-sm text-muted-foreground">Latest <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}
+			{#if latest}<p class="text-sm text-muted-foreground">{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}
 		</PageIntro>
 		{#if numbers}<BigNumbers items={numbers} class="mt-14 md:mt-20" />{/if}
 		{#if filters}
@@ -109,7 +113,7 @@
 			{/snippet}
 		</ReleaseTimeline>
 		{#if !list.length}
-			<p class="text-lg text-foreground">No change matches “{query}”{kind !== "All" ? ` in ${kind}` : ""}.</p>
+			<p class="text-lg text-foreground">{t.changelog.empty} “{query}”{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}.</p>
 		{/if}
 
 		{#if links?.length}

@@ -13,7 +13,8 @@ brand/
 ├── packages/
 │   ├── brand-core/              @hmziq/brand-core (this plan)
 │   ├── brand-svelte/            the Svelte kit (kits.md)
-│   └── brand-astro/             the Astro kit (kits.md)
+│   ├── brand-astro/             the Astro kit and its integration (kits.md, integration.md)
+│   └── brand-check/             the brand rules as a check, for sources and built pages
 ├── boilerplates/
 │   ├── svelte-app/              (kits.md)
 │   └── astro-app/               (kits.md)
@@ -38,7 +39,7 @@ packages/brand-core/
 ├── rings.css · logo.css         plain CSS for ring and logo movement
 ├── src/
 │   ├── color.ts                 color math, contrast, reading theme.css
-│   ├── family.ts                the site roster
+│   ├── family.ts                deprecated re-exports of presets/hmziq.ts (the roster)
 │   ├── logo.ts                  the logo recipe; its defaults are the approved logo
 │   ├── tones.ts                 tone → class lists (softTone, textTone)
 │   ├── scroll-spy.ts
@@ -73,10 +74,12 @@ The lab imports shared code from `@hmziq/brand-core`. Nothing else in the repo i
 
 ## Package rules
 
-- Every package has explicit `exports`, one subpath per file. No barrel file.
+- Every package has explicit `exports`, one subpath per file. No barrel file. Two patterns are allowed:
+  - **Compiled packages** (`@hmziq/brand-core`): one named subpath per module (`"./site"`, `"./theme"`, `"./icons/*"`), each with `types` and `default`, and no `"."`. A new module gets a new export in the same change. (`@hmziq/brand-check` is one module, so its only entry is `"."`, plus the `brand` bin.)
+  - **Source-shipped kits** (`@hmziq/brand-astro`): a mirror of `src/`, `"./*": "./src/*"`, plus named extras (`"./integration"`, `"./package.json"`). Inside the kit, files import each other through the package's own `imports` map, `"#brand/*": "./src/*"`, always with the file's extension (`#brand/utils.ts`). A site in package mode maps `"#brand/*": "@hmziq/brand-astro/*"`; a copy-mode site maps it to the folder the kit is copied into. `bun run check:exports` keeps the surface from shrinking without a `Breaking:` changeset.
 - Scenes have their own subpath, so importing colors or rings never loads three.js. `three` is an optional peer dependency of core.
 - Each package declares every library it imports directly.
-- Shared code is imported through package exports, not through Vite aliases. `@/*` stays for the lab's own files.
+- Shared code is imported through package exports, not through Vite aliases. `@/*` stays for the lab's own files. The Svelte kit's `$brand` is a SvelteKit `kit.alias`; the Astro kit has no alias, only the `#brand/*` package import above.
 - Root `tsconfig.json` lists every package; shared options live in `tsconfig.base.json`. Each package gets its type check when it's created.
 
 ## Build wiring

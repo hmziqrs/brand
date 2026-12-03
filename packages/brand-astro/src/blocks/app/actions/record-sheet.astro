@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
-import Sheet from "$brand/starwind/sheet";
-import AlertDialog from "$brand/starwind/alert-dialog";
-import FormActions from "$brand/blocks/app/settings/form-actions.astro";
+import { cn } from "#brand/utils.ts";
+import Sheet from "#brand/starwind/sheet/index.ts";
+import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
+import FormActions from "#brand/blocks/app/settings/form-actions.astro";
 
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   title: string;

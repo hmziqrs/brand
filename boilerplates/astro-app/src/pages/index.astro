@@ -2,26 +2,26 @@
 import { ArrowRight } from "@lucide/astro";
 import { siGithub } from "simple-icons";
 import Site from "../layouts/Site.astro";
-import Container from "$brand/blocks/site/container.astro";
-import ButtonLink from "$brand/blocks/site/button-link.astro";
-import ProductHero from "$brand/blocks/sections/product-hero.astro";
-import CatalogSection from "$brand/blocks/sections/catalog-section.astro";
-import StepsSection from "$brand/blocks/sections/steps-section.astro";
-import SectionHead from "$brand/blocks/sections/section-head.astro";
-import MaterialWash from "$brand/components/material-wash.astro";
-import StatTile from "$brand/components/stat-tile.astro";
-import Tag from "$brand/components/tag.astro";
-import BrandIcon from "$brand/components/brand-icon.astro";
-import TerminalWindow from "$brand/components/terminal-window.astro";
-import TerminalBody from "$brand/components/terminal-body.astro";
-import TerminalLine from "$brand/components/terminal-line.astro";
+import Container from "#brand/blocks/site/container.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import ProductHero from "#brand/blocks/sections/product-hero.astro";
+import CatalogSection from "#brand/blocks/sections/catalog-section.astro";
+import StepsSection from "#brand/blocks/sections/steps-section.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import MaterialWash from "#brand/components/material-wash.astro";
+import StatTile from "#brand/components/stat-tile.astro";
+import Tag from "#brand/components/tag.astro";
+import BrandIcon from "#brand/components/brand-icon.astro";
+import TerminalWindow from "#brand/components/terminal-window.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
 import StepDemo from "../components/step-demo.astro";
-import { landing, site } from "../lib/example";
+import { install, landing } from "../lib/example";
 ---
 
-<Site head={{ site: "freeoxide", title: "astro-app — a hmziq site", description: "The Astro starter for hmziq sites: the theme, the brand kit, a product landing page and the content pages.", url: "https://example.com/" }}>
-  <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} lede={landing.hero.lede} install={site.install}>
-    <Tag slot="eyebrow" tone="orange" marker class="font-mono uppercase">{landing.hero.eyebrow}</Tag>
+<Site head={{ title: "astro-app · an example site", description: "The Astro starter for sites built with the kit: the theme, the brand kit, a product landing page and the content pages.", canonical: "https://example.com/" }}>
+  <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} lede={landing.hero.lede} install={install}>
+    <Tag slot="eyebrow" tone="orange" marker>{landing.hero.eyebrow}</Tag>
     <Fragment slot="actions">
       <ButtonLink href="/docs/installation" size="lg">Get started<ArrowRight data-icon="inline-end" /></ButtonLink>
       <ButtonLink href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</ButtonLink>

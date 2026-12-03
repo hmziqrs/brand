@@ -1,34 +1,42 @@
 ---
-import { cn } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
-import Wordmark from "$brand/components/wordmark.astro";
-import PixelName from "$brand/components/pixel-name.astro";
-import FooterColumns, { type FooterColumn } from "$brand/components/footer-columns.astro";
-import FooterFamily from "$brand/components/footer-family.astro";
-import FooterSocials from "$brand/components/footer-socials.astro";
-import { footerLabel } from "$brand/components/footer-ui";
+import { type } from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import { site as siteConfig } from "#brand/site.ts";
+import Container from "#brand/blocks/site/container.astro";
+import Wordmark from "#brand/components/wordmark.astro";
+import PixelName from "#brand/components/pixel-name.astro";
+import FooterColumns, { type FooterColumn } from "#brand/components/footer-columns.astro";
+import FooterFamily from "#brand/components/footer-family.astro";
+import FooterSocials from "#brand/components/footer-socials.astro";
+import { toSocials, type FooterSocial, footerCredit } from "#brand/components/footer-ui.ts";
 
 interface Props {
   site: string;
   maker?: string;
+  /** The wordmark's link. Defaults to the site's home page. */
   href?: string;
   tagline: string;
   columns: FooterColumn[];
   eyebrow?: string;
   hint?: string;
-  socials?: { label: string; href: string }[];
+  /** Social links: core `Social`s (`{ platform, href }`), or `{ label, href }` with the platform read from the label or the URL. */
+  socials?: readonly FooterSocial[];
+  /** The legal line. Defaults to the site config's, with the year worked out at build time. */
   legal?: string;
+  /** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
+  credit?: boolean;
   class?: string;
 }
 
-const { site, maker, href = "/", tagline, columns, eyebrow, hint = "Run the cursor through the name", socials = [], legal = "© 2026 hmziq", class: className } = Astro.props;
+const { site, maker, href = siteConfig.link("/"), tagline, columns, eyebrow, hint = "Run the cursor through the name", socials = [], legal = siteConfig.legal, credit: creditProp, class: className } = Astro.props;
+const credit = creditProp === false ? false : siteConfig.credit;
 ---
 
 <footer data-slot="glyph-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
   <div data-pointer-host>
     <Container size="wide" class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10">
-      {eyebrow && <p class={footerLabel}>{eyebrow}</p>}
-      {hint && <p class="hidden font-mono text-[11px] tracking-[0.08em] text-foreground/80 uppercase sm:block">{hint}</p>}
+      {eyebrow && <p class={type.label}>{eyebrow}</p>}
+      {hint && <p class={cn(type.small, "hidden sm:block")}>{hint}</p>}
     </Container>
     <Container size="wide" class="pt-6 pb-4">
       <PixelName text={site} look="glyphs" pitch={14} min={6} cols={90} reach={120} class="aspect-[2.4/1] sm:aspect-[3.6/1]" />
@@ -51,8 +59,8 @@ const { site, maker, href = "/", tagline, columns, eyebrow, hint = "Run the curs
 
   <Container size="wide" class="pb-10">
     <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-[13px]">
-      <span class="text-muted-foreground">{legal}</span>
-      {socials.length > 0 && <FooterSocials links={socials} />}
+      <span class="text-muted-foreground">{legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
+      {socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}
     </div>
   </Container>
 </footer>

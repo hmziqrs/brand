@@ -1,0 +1,293 @@
+---
+/*
+ * A newsletter signup: an email field and one button, in a row (inline) or
+ * stacked with a visible label. The endpoint comes from the site config's
+ * `newsletter` or the `config` prop.
+ *
+ * mode "json" posts the form's fields as JSON with fetch: `rename` maps a
+ * field name to the endpoint's (e.g. the captcha's response to "token"). A
+ * 2xx answer is done; a 429 starts a countdown from `retryAfter` (seconds,
+ * in the JSON or the Retry-After header; when the answer names none, the
+ * config's `retryAfter` or the `retryAfter` prop, default 600 s = 10 min)
+ * that survives a reload; any other
+ * answer shows its `error` text, or a message that says how to fix it.
+ * Success dispatches `newsletter:subscribed` (bubbles, detail { email }).
+ * mode "form" is a plain form submit (GET or POST) after the address checks out.
+ * With a `captcha` slot the form sends nothing until the captcha has written a
+ * named field with a value (it fails closed while the widget is still loading).
+ */
+import type { HTMLAttributes } from "astro/types";
+import type { Newsletter } from "@hmziq/brand-core/vocabulary";
+import { type as typeRole } from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import { Input } from "#brand/starwind/input/index.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+
+export type NewsletterMessage = "invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline";
+
+type Props = Omit<HTMLAttributes<"form">, "children" | "action" | "method"> & {
+  /** inline: field and button in a row, the label for screen readers only. stacked: a visible label over the field. */
+  variant?: "inline" | "stacked";
+  /** Where and how to subscribe. Default: the site config's newsletter. */
+  config?: Newsletter;
+  /** The field's label. */
+  label?: string;
+  /** The button's words. */
+  submit?: string;
+  /** The address to start with. */
+  value?: string;
+  /** Fill the field from the page's `?email=` on load (the footer's short form sends it). */
+  prefill?: boolean;
+  /** Prefix for the element ids. */
+  uid?: string;
+  /** Replace any message. `{time}` in "busy" is the time left. */
+  messages?: Partial<Record<NewsletterMessage, string>>;
+  /** False leaves out the note under the form (the config's `note` and the `note` slot): for a card that already says it. */
+  note?: boolean;
+  /** Seconds to wait after a 429 that names no wait. Default: the config's `retryAfter`, else 600 (10 minutes). */
+  retryAfter?: number;
+};
+
+/** The wait after a 429 that names none: ten minutes, long enough for most rate-limit windows to pass. */
+const RETRY_AFTER = 600;
+
+const {
+  variant = "inline",
+  config: configProp,
+  label = site.strings.newsletter.label,
+  submit = site.strings.newsletter.submit,
+  value,
+  prefill = false,
+  uid = `newsletter-${Math.random().toString(36).slice(2, 8)}`,
+  messages: messagesProp,
+  note: showNote = true,
+  retryAfter,
+  class: className,
+  ...rest
+} = Astro.props;
+
+// The kit bases paths from the site config only; a config passed as a prop is used as given.
+const config: Newsletter | undefined =
+  configProp ?? (site.newsletter ? { ...site.newsletter, action: site.link(site.newsletter.action), page: site.newsletter.page ? site.link(site.newsletter.page) : undefined } : undefined);
+const method = config?.method ?? (config?.mode === "form" ? "get" : "post");
+const mode = config?.mode ?? (method === "get" ? "form" : "json");
+const field = config?.rename?.email && mode === "form" ? config.rename.email : "email";
+
+const t = site.strings.newsletter;
+const messages: Record<NewsletterMessage, string> = {
+  invalid: t.invalid,
+  captcha: t.captcha,
+  sending: t.sending,
+  done: t.done,
+  busy: t.busy,
+  failed: t.failed,
+  offline: t.offline,
+  ...messagesProp,
+};
+
+const inline = variant === "inline";
+const hasCaptcha = Astro.slots.has("captcha");
+const note = showNote && (Astro.slots.has("note") || Boolean(config?.note));
+const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_AFTER));
+---
+
+<form
+  data-slot="newsletter-form"
+  data-variant={variant}
+  data-mode={mode}
+  data-prefill={prefill ? "" : undefined}
+  data-rename={mode === "json" && config?.rename ? JSON.stringify(config.rename) : undefined}
+  data-messages={JSON.stringify(messages)}
+  data-retry={retry}
+  action={config?.action}
+  method={method}
+  id={`${uid}-form`}
+  class={cn("flex w-full flex-col gap-3", inline ? "max-w-sm" : "max-w-md", className)}
+  {...rest}
+>
+  {
+    inline ? (
+      <div class="flex gap-2">
+        <label for={`${uid}-email`} class="sr-only">{label}</label>
+        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={t.placeholder} autocomplete="email" class="min-w-0 flex-1" />
+        <Button type="submit" variant="outline" data-newsletter-submit>{submit}</Button>
+      </div>
+    ) : (
+      <div class="flex flex-col gap-1.5">
+        <label for={`${uid}-email`} class="text-sm font-medium text-foreground">{label}</label>
+        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={t.placeholder} autocomplete="email" class="h-10" />
+      </div>
+    )
+  }
+  {hasCaptcha && <div data-newsletter-captcha><slot name="captcha" /></div>}
+  {!inline && <Button type="submit" size="lg" class="w-full" data-newsletter-submit>{submit}</Button>}
+  <p id={`${uid}-message`} data-newsletter-message role="status" aria-live="polite" class="text-sm empty:hidden"></p>
+  {note && <div class={typeRole.small}><slot name="note">{config?.note}</slot></div>}
+</form>
+
+<script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  type Messages = Record<"invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline", string>;
+  type Tone = "info" | "success" | "error";
+  type TurnstileWindow = Window & { turnstile?: { reset?: (target?: Element) => void } };
+
+  const tones: Record<Tone, string> = { info: "text-muted-foreground", success: "text-success", error: "text-destructive" };
+
+  const wait = (seconds: number) => {
+    if (seconds < 60) return `${seconds} s`;
+    const minutes = Math.ceil(seconds / 60);
+    return minutes < 60 ? `${minutes} min` : `${Math.ceil(minutes / 60)} h`;
+  };
+
+  const readJson = async (response: Response): Promise<{ error?: unknown; message?: unknown; retryAfter?: unknown }> => {
+    try {
+      const data: unknown = await response.json();
+      return data && typeof data === "object" ? (data as Record<string, unknown>) : {};
+    } catch {
+      return {};
+    }
+  };
+
+  mountEach<HTMLFormElement>("form[data-slot='newsletter-form']", (form) => {
+    const email = form.querySelector<HTMLInputElement>("input[type='email']");
+    const message = form.querySelector<HTMLElement>("[data-newsletter-message]");
+    const buttons = [...form.querySelectorAll<HTMLButtonElement>("[data-newsletter-submit]")];
+    if (!email || !message) return;
+
+    const messages = JSON.parse(form.dataset.messages ?? "{}") as Messages;
+    const rename = JSON.parse(form.dataset.rename ?? "{}") as Record<string, string>;
+    const json = form.dataset.mode === "json";
+    const retryKey = `newsletter:retry:${form.action}`;
+    const fallbackRetry = Number(form.dataset.retry) || 600;
+    let timer = 0;
+
+    // Script on: the messages below replace the browser's own bubbles.
+    form.noValidate = true;
+    if (form.dataset.prefill !== undefined && !email.value) {
+      const fromUrl = new URLSearchParams(location.search).get("email");
+      if (fromUrl) email.value = fromUrl;
+    }
+
+    const show = (text: string, tone: Tone) => {
+      message.textContent = text;
+      message.classList.remove(...Object.values(tones));
+      message.classList.add(tones[tone]);
+    };
+    const clear = () => {
+      message.textContent = "";
+    };
+    const lock = (locked: boolean) => {
+      email.disabled = locked;
+      for (const button of buttons) button.disabled = locked;
+    };
+    const resetCaptcha = () => {
+      const turnstile = (window as TurnstileWindow).turnstile;
+      for (const widget of form.querySelectorAll(".cf-turnstile")) turnstile?.reset?.(widget);
+    };
+
+    const countdown = (until: number) => {
+      window.clearTimeout(timer);
+      const tick = () => {
+        const left = Math.ceil((until - Date.now()) / 1000);
+        if (left <= 0) {
+          timer = 0;
+          try {
+            localStorage.removeItem(retryKey);
+          } catch {}
+          lock(false);
+          clear();
+          return;
+        }
+        lock(true);
+        show(messages.busy.replace("{time}", wait(left)), "error");
+        timer = window.setTimeout(tick, 1000);
+      };
+      tick();
+    };
+
+    try {
+      const saved = Number(localStorage.getItem(retryKey));
+      if (saved > Date.now()) countdown(saved);
+    } catch {}
+
+    const onSubmit = async (event: SubmitEvent) => {
+      if (!email.checkValidity() || !email.value.trim()) {
+        event.preventDefault();
+        show(messages.invalid, "error");
+        email.focus();
+        return;
+      }
+      // Fail closed: with a captcha slot, nothing goes out until the widget has written a named
+      // field with a value. Before its script loads there is no field at all, which also blocks.
+      const captcha = form.querySelector("[data-newsletter-captcha]");
+      const answers = captcha ? [...captcha.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[name], textarea[name]")] : [];
+      if (captcha && !answers.some((input) => input.value)) {
+        event.preventDefault();
+        show(messages.captcha, "error");
+        return;
+      }
+      if (!json) return;
+
+      event.preventDefault();
+      const body: Record<string, string> = {};
+      for (const [name, value] of new FormData(form)) {
+        if (typeof value === "string") body[rename[name] ?? name] = name === email.name ? value.trim() : value;
+      }
+
+      lock(true);
+      show(messages.sending, "info");
+      let response: Response;
+      try {
+        response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(body),
+        });
+      } catch {
+        lock(false);
+        show(messages.offline, "error");
+        return;
+      }
+      const data = await readJson(response);
+
+      if (response.ok) {
+        const address = email.value.trim();
+        lock(false);
+        form.reset();
+        resetCaptcha();
+        show(messages.done, "success");
+        form.dispatchEvent(new CustomEvent("newsletter:subscribed", { bubbles: true, detail: { email: address } }));
+        return;
+      }
+      if (response.status === 429) {
+        const header = Number(response.headers.get("Retry-After"));
+        const seconds = Number(data.retryAfter) || (header > 0 ? header : fallbackRetry);
+        const until = Date.now() + seconds * 1000;
+        try {
+          localStorage.setItem(retryKey, String(until));
+        } catch {}
+        resetCaptcha();
+        countdown(until);
+        return;
+      }
+      lock(false);
+      resetCaptcha();
+      const text = typeof data.error === "string" ? data.error : typeof data.message === "string" ? data.message : messages.failed;
+      show(text, "error");
+    };
+
+    const onInput = () => {
+      if (!timer && message.classList.contains(tones.error)) clear();
+    };
+
+    form.addEventListener("submit", onSubmit);
+    email.addEventListener("input", onInput);
+    return () => {
+      window.clearTimeout(timer);
+      form.removeEventListener("submit", onSubmit);
+      email.removeEventListener("input", onInput);
+    };
+  });
+</script>

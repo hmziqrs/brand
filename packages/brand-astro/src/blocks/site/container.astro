@@ -1,16 +1,23 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 
 const widths = { narrow: "max-w-[46rem]", default: "max-w-5xl", wide: "max-w-[82rem]" } as const;
 
-interface Props extends Omit<HTMLAttributes<"div">, "children"> {
-  size?: keyof typeof widths;
-}
+type Props = Root<
+  "div",
+  {
+    /** "wide" lines up with the header and footer; "narrow" is the reading measure. Wins over `size`. */
+    width?: keyof typeof widths;
+    /** Same as `width`. */
+    size?: keyof typeof widths;
+  }
+>;
 
-const { size = "default", class: className, ...rest } = Astro.props;
+const { width, size, class: className, "data-slot": slot = "container", ...rest } = Astro.props as Props & { "data-slot"?: string };
+const w = width ?? size ?? "default";
 ---
 
-<div class={cn("mx-auto w-full px-6", widths[size], className)} {...rest}>
+<div data-slot={slot} class={cn("mx-auto w-full px-6", widths[w], className)} {...rest}>
   <slot />
 </div>

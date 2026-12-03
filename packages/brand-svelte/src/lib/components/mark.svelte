@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { materialForSymbol } from "@hmziq/brand-core/family";
+	import { familyMaterial } from "@hmziq/brand-core/site";
+	import { brandSite } from "$brand/site.js";
 	import { ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
@@ -9,11 +10,11 @@
 	import "@hmziq/brand-core/logo.css";
 
 	let {
-		/** The site's two-letter symbol, like Fx for freeoxide. */
+		/** The site's two-letter symbol, like Ac for acme. */
 		symbol,
 		/** Width and height in pixels. The letters scale with it. */
 		size = 20,
-		/** Override the default initiative material for this mark (`null` for bare tile). */
+		/** The shader material the tile wears (`null` for a bare tile). Default: the symbol's entry in the site config's family, else bare. */
 		material,
 		/** A look from the logo tweaker. Leave it out for the brand's own mark. */
 		look,
@@ -33,7 +34,7 @@
 	} & Record<string, unknown> = $props();
 
 	const l = $derived(look ? { ...logoDefaults, ...look } : undefined);
-	const resolvedMaterial = $derived(material === undefined ? materialForSymbol(symbol) : material);
+	const resolvedMaterial = $derived(material === undefined ? familyMaterial(symbol, brandSite().family.sites) : material);
 	const ingotSrc = $derived(resolvedMaterial ? shaderPosters[resolvedMaterial]?.src : undefined);
 	const ingot = $derived(!l && resolvedMaterial && ingotSrc ? ingotStyle(resolvedMaterial, ingotSrc, size) : undefined);
 	const motion = $derived(l ? logoMotion(l, [...symbol].length) : undefined);

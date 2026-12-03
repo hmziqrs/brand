@@ -2,7 +2,8 @@
 import { Check, KeyRound } from "@lucide/astro";
 import { siApple, siLinux } from "simple-icons";
 import { bumpPatch, fillVersion, installerState, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth } from "@hmziq/brand-core/motion/release-loop";
-import { cn } from "$brand/utils";
+import { type } from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
 import BrandIcon from "./brand-icon.astro";
 
 export type ReleaseStep = {
@@ -80,29 +81,29 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), files: ins
       {
         steps.map((step, n) => (
           <div class={cn("pointer-events-none absolute w-40 -translate-x-1/2 text-center", place[n])} style={`left: ${(loopStops[n].x / loopWidth) * 100}%; top: ${(loopStops[n].y / loopHeight) * 100}%;`}>
-            <p data-loop-label={n} data-active={n === stage.active ? "true" : undefined} class="font-mono text-[12px] tracking-[0.12em] text-foreground uppercase data-active:text-primary">{step.label}</p>
+            <p data-loop-label={n} data-active={n === stage.active ? "true" : undefined} class="text-sm font-medium text-foreground data-active:text-primary">{step.label}</p>
             <p class="mt-0.5 text-xs text-muted-foreground">{step.detail}</p>
           </div>
         ))
       }
       <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[27%] text-center">
-        <p class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
-        <p data-loop-version class="mt-1 font-mono text-[clamp(30px,4.2vw,52px)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">v{version}</p>
+        <p class={type.label}>{label}</p>
+        <p data-loop-version class="mt-1 text-[clamp(30px,4.2vw,52px)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">v{version}</p>
         <p data-loop-log class="mt-3 min-h-[2.6em] max-w-[30ch] text-[13px] leading-snug text-foreground/85">{log}</p>
       </div>
     </div>
 
     <div class="sm:hidden">
       <div class="rounded-2xl p-5 text-center ring-1 ring-foreground/10">
-        <p class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
-        <p data-loop-version class="mt-1 font-mono text-4xl leading-none font-medium tracking-[-0.04em] tabular-nums">v{version}</p>
+        <p class={type.label}>{label}</p>
+        <p data-loop-version class="mt-1 text-4xl leading-none font-medium tracking-[-0.04em] tabular-nums">v{version}</p>
         <p data-loop-log class="mt-3 min-h-[2.6em] text-[13px] text-foreground/85">{log}</p>
       </div>
       <ol class="mt-3 grid grid-cols-2 gap-2">
         {
           steps.map((step, n) => (
             <li data-loop-tile={n} data-active={n === stage.active ? "true" : undefined} class="group/step rounded-xl p-3 ring-1 ring-foreground/10 transition-shadow data-active:ring-primary">
-              <p class="font-mono text-[12px] tracking-[0.12em] text-foreground uppercase group-data-active/step:text-primary"><span class="text-muted-foreground">0{n + 1}</span>{` ${step.label}`}</p>
+              <p class="text-sm font-medium text-foreground group-data-active/step:text-primary"><span class="text-muted-foreground tabular-nums">0{n + 1}</span>{` ${step.label}`}</p>
               <p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
             </li>
           ))
@@ -128,7 +129,7 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), files: ins
               <KeyRound class="lucide hidden size-3.5 group-data-[state=signing]/row:block" />
               <span data-loop-status>{rows[i].kind}</span>
             </span>
-            <span class="font-mono text-[11px] text-muted-foreground">{r.size}</span>
+            <span class="text-xs text-muted-foreground tabular-nums">{r.size}</span>
           </span>
         </li>
       ))
@@ -139,9 +140,9 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), files: ins
 <script>
   import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
   import { advanceLoop, bumpPatch, fillVersion, installerState, loopHeight, loopPoint, loopStage, loopStart, loopStops, loopWidth, nearestOnLoop } from "@hmziq/brand-core/motion/release-loop";
+  import { mountEach } from "@hmziq/brand-core/page";
 
   type LoopData = { version: string; logs: string[]; files: string[]; signs: string[] };
-  const loops = new WeakMap<HTMLElement, () => void>();
 
   function mount(root: HTMLElement) {
     const data: LoopData = JSON.parse(root.dataset.loop ?? "{}");
@@ -225,24 +226,13 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), files: ins
       raf = requestAnimationFrame(frame);
     }
 
-    loops.set(root, () => {
+    return () => {
       cancelAnimationFrame(raf);
       io?.disconnect();
       box?.removeEventListener("pointermove", aim);
       box?.removeEventListener("pointerleave", release);
-    });
+    };
   }
 
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='release-loop']")) if (!loops.has(root)) mount(root);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='release-loop']")) {
-      loops.get(root)?.();
-      loops.delete(root);
-    }
-  });
+  mountEach<HTMLElement>("[data-slot='release-loop']", mount);
 </script>

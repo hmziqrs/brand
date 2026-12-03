@@ -1,0 +1,185 @@
+---
+/*
+ * Asks once which cookies the visitor allows, then stays away. The choice is
+ * stored by core's consent module (`writeConsent`), which dispatches
+ * `consent:change`; scripts wait for their kind with `onConsent(kind, run)`.
+ * Hidden until the script finds no stored choice, so it never flashes for
+ * someone who already chose. With more than one kind, "Choose" opens a switch per kind.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { Cookie } from "@lucide/astro";
+import { CONSENT_KEY } from "@hmziq/brand-core/consent";
+import { focusRing } from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Switch } from "#brand/starwind/switch/index.ts";
+import IconTile from "./icon-tile.astro";
+
+export type ConsentKind = { id: string; label: string; body: string };
+/** The button words. Defaults: the site config's `strings.consent` ("Only essential", "Accept all", "Choose", "Save my choices", "Back"). */
+export type ConsentLabels = { decline?: string; accept?: string; choose?: string; save?: string; back?: string };
+
+type Props = Omit<HTMLAttributes<"section">, "children" | "title"> & {
+  /** What the visitor can allow besides the essentials. */
+  kinds?: readonly ConsentKind[];
+  /** The cookie or privacy policy, linked after the lede. */
+  policy?: string;
+  /** The heading; default the site config's `strings.consent.title` ("Cookies"). `false` leaves it out and the lede names the banner. */
+  title?: string | false;
+  lede?: string;
+  /** The button words, each optional. */
+  labels?: ConsentLabels;
+  /** card sits in a corner; bar runs along the bottom. */
+  variant?: "card" | "bar";
+  /** Fixed over the page. False leaves it in the flow (a gallery, a settings page). */
+  floating?: boolean;
+  /** The localStorage key for the choices. */
+  storageKey?: string;
+};
+
+const t = site.strings.consent;
+const {
+  kinds = [{ id: "analytics", label: t.analytics, body: t.analyticsNote }],
+  policy,
+  title = t.title,
+  lede = t.lede,
+  variant = "card",
+  floating = true,
+  storageKey = CONSENT_KEY,
+  labels = {},
+  class: className,
+  ...rest
+} = Astro.props;
+
+const uid = `consent-${Math.random().toString(36).slice(2, 8)}`;
+const choose = kinds.length > 1;
+const card = variant === "card";
+const words = {
+  decline: labels.decline ?? t.decline,
+  accept: labels.accept ?? t.accept,
+  choose: labels.choose ?? t.choose,
+  save: labels.save ?? t.save,
+  back: labels.back ?? t.back,
+};
+const named = title !== false;
+---
+
+<section
+  data-slot="consent-banner"
+  data-variant={variant}
+  data-key={storageKey}
+  data-kinds={JSON.stringify(kinds.map((k) => k.id))}
+  aria-labelledby={named ? `${uid}-title` : `${uid}-lede`}
+  hidden
+  class={cn(
+    "z-50 bg-background text-foreground shadow-xl ring-1 ring-foreground/10 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-300",
+    card ? "w-full max-w-sm rounded-xl p-5" : "w-full border-t px-6 py-4",
+    floating && (card ? "fixed inset-x-4 bottom-4 sm:inset-x-auto sm:right-6 sm:bottom-6" : "fixed inset-x-0 bottom-0"),
+    className,
+  )}
+  {...rest}
+>
+  <div class={cn("flex flex-col gap-4", !card && "mx-auto max-w-[82rem] md:flex-row md:items-center md:justify-between")}>
+    <div class="flex items-start gap-3">
+      <IconTile><Cookie class="lucide size-4.5" aria-hidden="true" /></IconTile>
+      <div class="flex min-w-0 flex-col gap-1">
+        {named && <h2 id={`${uid}-title`} class="text-sm font-medium">{title}</h2>}
+        <p id={`${uid}-lede`} class="text-sm leading-relaxed text-muted-foreground">
+          {lede}
+          {policy && <Fragment>{" "}<a href={policy} class={cn("rounded-sm text-foreground underline underline-offset-4", focusRing)}>{t.policy}</a></Fragment>}
+        </p>
+      </div>
+    </div>
+
+    {
+      choose && (
+        <ul data-consent-panel hidden class="flex flex-col divide-y rounded-lg border">
+          <li class="flex items-center justify-between gap-4 px-3 py-2.5">
+            <span class="flex flex-col">
+              <span class="text-sm font-medium">{t.essential}</span>
+              <span class="text-xs text-muted-foreground">{t.essentialNote}</span>
+            </span>
+            <Switch id={`${uid}-essential`} checked disabled size="sm" aria-label={t.essentialLabel} />
+          </li>
+          {kinds.map((k) => (
+            <li class="flex items-center justify-between gap-4 px-3 py-2.5">
+              <span class="flex flex-col">
+                <span class="text-sm font-medium">{k.label}</span>
+                <span class="text-xs text-muted-foreground">{k.body}</span>
+              </span>
+              <Switch id={`${uid}-${k.id}`} size="sm" aria-label={k.label} data-consent-kind={k.id} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div data-consent-actions class="flex shrink-0 flex-wrap gap-2">
+      <Button size="sm" variant="outline" data-consent="none">{words.decline}</Button>
+      <Button size="sm" variant="outline" data-consent="all">{words.accept}</Button>
+      {choose && <Button size="sm" variant="ghost" data-consent="choose">{words.choose}</Button>}
+    </div>
+    {
+      choose && (
+        <div data-consent-save hidden class="flex flex-wrap gap-2">
+          <Button size="sm" data-consent="save">{words.save}</Button>
+          <Button size="sm" variant="ghost" data-consent="back">{words.back}</Button>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import { CONSENT_EVENT, readConsent, writeConsent } from "@hmziq/brand-core/consent";
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='consent-banner']", (banner) => {
+    const key = banner.dataset.key || undefined;
+    const kinds = JSON.parse(banner.dataset.kinds ?? "[]") as string[];
+    const panel = banner.querySelector<HTMLElement>("[data-consent-panel]");
+    const actions = banner.querySelector<HTMLElement>("[data-consent-actions]");
+    const save = banner.querySelector<HTMLElement>("[data-consent-save]");
+
+    if (readConsent(key) !== null) return;
+    banner.hidden = false;
+
+    const allow = (pick: (kind: string) => boolean) => {
+      const choices: Record<string, boolean> = {};
+      for (const kind of kinds) choices[kind] = pick(kind);
+      writeConsent(choices, key);
+    };
+    const switchOn = (kind: string) => banner.querySelector(`[data-consent-kind="${CSS.escape(kind)}"]`)?.getAttribute("aria-checked") === "true";
+    const choosing = (on: boolean) => {
+      if (panel) panel.hidden = !on;
+      if (actions) actions.hidden = on;
+      if (save) save.hidden = !on;
+    };
+
+    const onClick = (event: MouseEvent) => {
+      const action = (event.target as Element | null)?.closest<HTMLElement>("[data-consent]")?.dataset.consent;
+      if (action === "none") allow(() => false);
+      else if (action === "all") allow(() => true);
+      else if (action === "save") allow(switchOn);
+      else if (action === "choose") choosing(true);
+      else if (action === "back") choosing(false);
+    };
+    // Any write, from this banner, another banner or another tab, answers the question.
+    const onChange = () => {
+      if (readConsent(key) !== null) banner.hidden = true;
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === (key ?? "consent")) onChange();
+    };
+
+    banner.addEventListener("click", onClick);
+    window.addEventListener(CONSENT_EVENT, onChange);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      banner.removeEventListener("click", onClick);
+      window.removeEventListener(CONSENT_EVENT, onChange);
+      window.removeEventListener("storage", onStorage);
+    };
+  });
+</script>

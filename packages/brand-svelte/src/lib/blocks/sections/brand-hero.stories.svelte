@@ -33,7 +33,7 @@
 	<BrandHero title="Software that ships. Not demos." accent="ships. Not demos." lede="A small studio. We build web, mobile and desktop software, carefully." panel>
 		{#snippet stage()}<MaterialGrid />{/snippet}
 		{#snippet eyebrow()}
-			<span class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-1.5 font-mono text-xs tracking-[0.12em] text-foreground uppercase"><span class="text-primary">›</span>example.dev · studio</span>
+			<span class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-1.5 text-sm font-medium text-foreground"><span class="text-primary">›</span>example.dev · studio</span>
 		{/snippet}
 		{#snippet actions()}
 			<Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
@@ -65,15 +65,15 @@
 <Story name="Left over the hatch" asChild>
 	<BrandHero title="Free tools, finished before they ship." accent="finished" lede="Open-source building blocks for desktop apps and the command line, each with docs and tests." actions={buttons}>
 		{#snippet stage()}<DiagonalHatch />{/snippet}
-		{#snippet eyebrow()}<Tag tone="orange" marker class="font-mono uppercase">Open source</Tag>{/snippet}
+		{#snippet eyebrow()}<Tag tone="orange" marker>Open source</Tag>{/snippet}
 	</BrandHero>
 </Story>
 
 <Story name="Centered over the rings" asChild>
 	<BrandHero align="center" title="EXAMPLE LABS" lede="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them.">
 		{#snippet stage()}<RingField />{/snippet}
-		{#snippet heading()}<ResolveTitle text="EXAMPLE LABS" class="text-display font-light tracking-[0.16em] text-foreground uppercase [text-indent:0.16em]" />{/snippet}
-		{#snippet eyebrow()}<span class="font-mono text-xs tracking-[0.4em] text-muted-foreground uppercase">Experiments</span>{/snippet}
+		{#snippet heading()}<ResolveTitle text="EXAMPLE LABS" class="text-display font-light tracking-[0.16em] text-foreground [text-indent:0.16em]" />{/snippet}
+		{#snippet eyebrow()}<span class="text-sm text-muted-foreground">Experiments</span>{/snippet}
 		{#snippet actions()}
 			<Button href="#" size="lg">Explore<ArrowDown class="lucide" data-icon="inline-end" /></Button>
 			<Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />View on GitHub</Button>

@@ -1,12 +1,12 @@
 ---
-import CodeBlock from "$brand/components/code-block.astro";
-import Notice from "$brand/components/notice.astro";
-import Marker from "$brand/components/marker.astro";
-import CheckList from "$brand/blocks/site/check-list.astro";
-import Table from "$brand/starwind/table";
-import { cn } from "$brand/utils";
+import CodeBlock from "#brand/components/code-block.astro";
+import Notice from "#brand/components/notice.astro";
+import Marker from "#brand/components/marker.astro";
+import CheckList from "#brand/blocks/site/check-list.astro";
+import Table from "#brand/starwind/table/index.ts";
+import { cn } from "#brand/utils.ts";
 import Self from "./docs-blocks.astro";
-import type { CodeLanguage } from "$brand/components/code-tokenize";
+import type { CodeLanguage } from "#brand/components/code-tokenize.ts";
 import type { DocsBlock, DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
 
 interface Props {

@@ -40,7 +40,7 @@
 		{ name: "Iron only", note: "No oxygen and no bonds: orange dots in the cell.", settings: { oxygen: 0, bonds: 0 } },
 	];
 
-	const STORE = "hmziq-lattice-tweaks";
+	const STORE = "brand-lattice-tweaks";
 
 	const size = (v: number) => (v === 0 ? "Hidden" : v.toFixed(3));
 	const px = (v: number) => (v === 0 ? "Hidden" : `${v} px`);
@@ -52,9 +52,9 @@
 
 <Scene
   kind="lattice"
-  seed="freeoxide"
+  seed="acme"
   settings={settings.lattice}
-  fallback={<Rings seed="freeoxide" />}
+  fallback={<Rings seed="acme" />}
   className="aspect-[520/440] w-full"
 />`;
 
@@ -94,9 +94,9 @@
 
 {#snippet scene()}
 	{#key mode}
-		<Scene kind="lattice" seed="freeoxide" settings={s} class="aspect-[520/440] w-full">
+		<Scene kind="lattice" seed="acme" settings={s} class="aspect-[520/440] w-full">
 			{#snippet fallback()}
-				<Rings seed="freeoxide" />
+				<Rings seed="acme" />
 			{/snippet}
 		</Scene>
 	{/key}

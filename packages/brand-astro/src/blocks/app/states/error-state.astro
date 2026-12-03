@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { CircleAlert, LoaderCircle, Lock, SearchX, WifiOff } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import CopyButton from "$brand/components/copy-button.astro";
-import IconTile from "$brand/components/icon-tile.astro";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import CopyButton from "#brand/components/copy-button.astro";
+import IconTile from "#brand/components/icon-tile.astro";
 
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   kind?: "failed" | "offline" | "denied" | "not-found";

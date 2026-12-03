@@ -1,9 +1,9 @@
 ---
 import "../../styles/app.css";
-import AuthLayout from "$brand/blocks/app/auth-layout/auth-layout.astro";
-import Wordmark from "$brand/components/wordmark.astro";
-import Rings from "$brand/components/rings.astro";
-import Toaster from "$brand/starwind/toast/Toaster.astro";
+import AuthLayout from "#brand/blocks/app/auth-layout/auth-layout.astro";
+import Wordmark from "#brand/components/wordmark.astro";
+import Rings from "#brand/components/rings.astro";
+import Toaster from "#brand/starwind/toast/Toaster.astro";
 
 interface Props {
   variant?: "centered" | "split";
@@ -16,14 +16,12 @@ const { variant = "centered", title, description } = Astro.props;
 ---
 
 <AuthLayout variant={variant} title={title} description={description}>
-  <a
-    slot="brand"
-    href="/"
-    aria-label="Sightline home"
-    class="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-  >
-    <Wordmark name="Sightline" class="text-lg" />
-  </a>
+  <!-- The product's logo is the page's banner, so it sits in a header, not above the h1 as text. -->
+  <header slot="brand">
+    <a href="/" aria-label="Sightline home" class="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+      <Wordmark name="Sightline" class="text-lg" />
+    </a>
+  </header>
   <div slot="aside" class="w-full max-w-md">
     <Rings seed="sightline" />
   </div>

@@ -1,11 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import AlertDialog from "$brand/starwind/alert-dialog";
-import { Button } from "$brand/starwind/button";
-import { Input } from "$brand/starwind/input";
-import Notice from "$brand/components/notice.astro";
+import { cn } from "#brand/utils.ts";
+import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Input } from "#brand/starwind/input/index.ts";
+import Notice from "#brand/components/notice.astro";
 
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   title: string;
@@ -88,6 +88,7 @@ const {
 
 <script>
   import { toast } from "@starwind-ui/astro/toast";
+  import { mountEach } from "@hmziq/brand-core/page";
 
   const wrapOf = (element: Element | null | undefined) => (element ?? null)?.closest<HTMLElement>("[data-slot-wrap='confirm-action']");
 
@@ -201,9 +202,5 @@ const {
 
   // The server render leaves the typed-word state untold; set it once here so every dialog
   // opens the way the plan says.
-  const run = () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot-wrap='confirm-action']")) face(root, false);
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+  mountEach<HTMLElement>("[data-slot-wrap='confirm-action']", (root) => face(root, false));
 </script>

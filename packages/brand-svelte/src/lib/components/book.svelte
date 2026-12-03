@@ -84,10 +84,10 @@
 			<span aria-hidden="true" data-part="hinge" class="absolute inset-y-0 left-0 block w-[4%]"></span>
 			<span aria-hidden="true" data-part="gloss" class="absolute inset-0 block opacity-70"></span>
 			<span class="relative flex h-full flex-col">
-				{#if eyebrow}<span class="block font-mono text-[max(0.5rem,3.4cqw)] leading-none tracking-[0.14em] uppercase">{eyebrow}</span>{/if}
+				{#if eyebrow}<span class="block text-[max(0.55rem,3.6cqw)] leading-none font-medium">{eyebrow}</span>{/if}
 				<span class="mt-[14%] block text-[max(1rem,10cqw)] leading-[1.02] font-medium tracking-[-0.035em] text-balance">{title}</span>
 				{#if art}<span class="mt-auto block">{@render art()}</span>{/if}
-				{#if note}<span class={cn("block font-mono text-[max(0.45rem,2.8cqw)] leading-snug tracking-[0.1em] uppercase opacity-80", art ? "mt-[8%]" : "mt-auto")}>{note}</span>{/if}
+				{#if note}<span class={cn("block text-[max(0.5rem,3cqw)] leading-snug opacity-80", art ? "mt-[8%]" : "mt-auto")}>{note}</span>{/if}
 			</span>
 		</span>
 	</span>

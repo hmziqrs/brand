@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { fill } from "@hmziq/brand-core/strings";
+	import { brandStrings } from "$brand/site.js";
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { dateLabel, dateTime, narrowReleases } from "@hmziq/brand-core/changelog";
@@ -13,6 +15,8 @@
 	import ReleaseNotes from "./release-notes.svelte";
 	import ReleaseFilters from "./release-filters.svelte";
 	import type { ChangeSpots, Release, ReleaseLink, SpotState } from "./types.js";
+
+	const t = brandStrings();
 
 	let {
 		releases,
@@ -57,7 +61,7 @@
 		class?: string;
 	} = $props();
 
-	let kind = $state("All");
+	let kind = $state(t.topics.all);
 	let query = $state("");
 	let spot = $state<string | null>(null);
 	let opened = $state<Record<string, boolean>>({});
@@ -81,7 +85,7 @@
 
 <div data-slot="release-desk" class={cn("pb-24 md:pb-32", className)}>
 	<ProductHero {title} {accent} {lede}>
-		{#snippet eyebrow()}{#if latest}<p class="text-[0.8125rem] text-muted-foreground">Latest <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
+		{#snippet eyebrow()}{#if latest}<p class="text-[0.8125rem] text-muted-foreground">{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
 		{#snippet stage()}<MaterialWash {preset} />{/snippet}
 		{#snippet visual()}
 			<DragWindow title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ml-auto lg:max-w-[40rem]">
@@ -102,7 +106,7 @@
 				{@const folded = !searching && i >= open}
 				<li class={cn("grid gap-x-12 gap-y-4 border-t border-border md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)]", folded && !opened[r.v] ? "pt-6 pb-8" : "pt-8 pb-12 md:pb-16")}>
 					<div class="md:sticky md:top-24 md:self-start">
-						{#if top}<p class="mb-2 text-[0.8125rem] font-medium text-primary">Latest release</p>{/if}
+						{#if top}<p class="mb-2 text-[0.8125rem] font-medium text-primary">{t.changelog.latestRelease}</p>{/if}
 						<ReleaseHead release={r} level={top ? 2 : 3} longDate class="md:flex-col md:items-start md:gap-2" />
 					</div>
 					<div class="min-w-0">
@@ -113,7 +117,7 @@
 			{/each}
 		</ol>
 		{#if !list.length}
-			<p class="border-t border-border pt-8 text-lg text-foreground">No change matches “{query}”{kind !== "All" ? ` in ${kind}` : ""}.</p>
+			<p class="border-t border-border pt-8 text-lg text-foreground">{t.changelog.empty} “{query}”{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}.</p>
 		{/if}
 
 		{#if links?.length}

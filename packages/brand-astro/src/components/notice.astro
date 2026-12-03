@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { CircleCheck, Info, OctagonAlert, TriangleAlert } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Alert, AlertTitle } from "$brand/starwind/alert";
-import { alertDescription } from "$brand/starwind/alert/variants";
+import { cn } from "#brand/utils.ts";
+import { Alert, AlertTitle } from "#brand/starwind/alert/index.ts";
+import { alertDescription } from "#brand/starwind/alert/variants.ts";
 
 type NoticeTone = "info" | "success" | "warning" | "destructive";
 

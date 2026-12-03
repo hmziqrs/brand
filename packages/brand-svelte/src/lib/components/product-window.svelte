@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import ShaderMaterial from "./shader-material.svelte";
@@ -28,7 +29,7 @@
 			</span>
 			<span class="absolute inset-x-24 truncate text-center font-mono text-[13px] text-foreground/70">{title}</span>
 			{#if live}
-				<span class="ml-auto flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-foreground/70 uppercase"><span class="size-1.5 rounded-full bg-primary animate-pulse motion-reduce:animate-none"></span>Live</span>
+				<span class={cn("ml-auto flex items-center gap-1.5", type.small)}><span class="size-1.5 rounded-full bg-primary animate-pulse motion-reduce:animate-none"></span>Live</span>
 			{/if}
 		</div>{/if}
 		<div class={cn(chrome && "px-4 py-6 sm:px-6 sm:py-8")}>{@render children()}</div>

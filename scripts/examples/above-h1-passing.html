@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <header data-slot="nav-bar"><a href="/">hmziq</a><nav><a href="/blog">Blog</a></nav></header>
+    <main id="main">
+      <span class="sr-only">Screen reader text</span>
+      <div hidden>Hidden text</div>
+      <svg aria-hidden="true"><text>art</text></svg>
+      <template><p>Template text</p></template>
+      <script>console.log("not text")</script>
+      <div data-brand-allow="above-h1"><p>Allowed on purpose</p></div>
+      <section data-slot="page-intro">
+        <h1 class="text-title font-medium text-balance">About</h1>
+        <p class="text-lg leading-relaxed text-muted-foreground">Everything after the title is fine.</p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   status: "pending" | "error" | "success";
@@ -41,16 +41,15 @@ const { status, isEmpty = false, delay = 300, loadingLabel = "Loading", class: c
 </div>
 
 <script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
   // The delay: the pending content is already in the DOM, hidden; after `delay` ms of pending it shows.
   // A page that resolves sooner never sees it.
-  const run = () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='data-state'][aria-busy='true']")) {
-      const pending = root.querySelector<HTMLElement>("[data-pending]");
-      if (!pending) continue;
-      const delay = Number(root.dataset.delay ?? "300");
-      window.setTimeout(() => pending.classList.remove("hidden"), delay);
-    }
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+  mountEach<HTMLElement>("[data-slot='data-state'][aria-busy='true']", (root) => {
+    const pending = root.querySelector<HTMLElement>("[data-pending]");
+    if (!pending) return;
+    const delay = Number(root.dataset.delay ?? "300");
+    const timer = window.setTimeout(() => pending.classList.remove("hidden"), delay);
+    return () => window.clearTimeout(timer);
+  });
 </script>

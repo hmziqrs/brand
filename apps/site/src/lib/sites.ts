@@ -1,4 +1,4 @@
-import { family } from "@hmziq/brand-core/family";
+import { hmziqSites as family } from "@hmziq/brand-core/presets/hmziq";
 
 export type BrandSite = { id: string; name: string; symbol: string; href: string; note: string; live: boolean };
 

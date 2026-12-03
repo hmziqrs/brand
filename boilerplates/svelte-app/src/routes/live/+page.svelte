@@ -2,5 +2,5 @@
   import LivePages from "$brand/templates/live-pages.svelte";
   import SiteHead from "$brand/blocks/site/site-head.svelte";
 </script>
-<SiteHead site="hmziq" title="Live components | overview" description="Live Bento components for products and workspaces." url="https://example.com/live" />
+<SiteHead site="svelte-app" title="Live components | overview" description="Live Bento components for products and workspaces." url="https://example.com/live" />
 <LivePages variant="overview" />

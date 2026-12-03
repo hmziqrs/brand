@@ -1,5 +1,5 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 interface Props {
   variant?: "corner" | "frame";
@@ -41,21 +41,7 @@ const options = { spacing, angle, reach: reach ?? (frame ? 200 : 190), bend: ben
 
 <script>
   import { mountDiagonalHatch } from "@hmziq/brand-core/motion/diagonal-hatch";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const hatches = new WeakMap<HTMLCanvasElement, () => void>();
-
-  function initAll() {
-    for (const canvas of document.querySelectorAll<HTMLCanvasElement>("[data-slot='diagonal-hatch'] canvas[data-hatch]")) {
-      if (!hatches.has(canvas)) hatches.set(canvas, mountDiagonalHatch(canvas, JSON.parse(canvas.dataset.hatch ?? "{}")));
-    }
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const canvas of document.querySelectorAll<HTMLCanvasElement>("[data-slot='diagonal-hatch'] canvas[data-hatch]")) {
-      hatches.get(canvas)?.();
-      hatches.delete(canvas);
-    }
-  });
+  mountEach<HTMLCanvasElement>("[data-slot='diagonal-hatch'] canvas[data-hatch]", (canvas) => mountDiagonalHatch(canvas, JSON.parse(canvas.dataset.hatch ?? "{}")));
 </script>

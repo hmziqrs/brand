@@ -3,6 +3,7 @@
   import { liveTileSnapshot, type LiveTileSnapshot, type LiveTileKind } from "@hmziq/brand-core/live";
   import Container from "$brand/blocks/site/container.svelte";
   import Wordmark from "$brand/components/wordmark.svelte";
+  import { brandSite } from "$brand/site.js";
   import Bento from "$brand/components/bento.svelte";
   import BentoTile from "$brand/components/bento-tile.svelte";
   import LiveBentoCard from "$brand/components/live-bento-card.svelte";
@@ -10,7 +11,7 @@
   import LiveActivity from "$brand/components/live-activity.svelte";
   import LiveNotification from "$brand/components/live-notification.svelte";
   import CodeBlock from "$brand/components/code-block.svelte";
-  let { variant = "overview", autoplay = true, links = livePageLinks }: { variant?: LivePageVariant; autoplay?: boolean; links?: readonly LivePageLink[] } = $props();
+  let { variant = "overview", autoplay = true, links = livePageLinks, wordmark = brandSite().wordmark }: { variant?: LivePageVariant; autoplay?: boolean; links?: readonly LivePageLink[]; wordmark?: string } = $props();
   type Tile = { kind: LiveTileKind; cols: 2 | 3 | 4; wide?: boolean };
   const compositions: Record<LivePageVariant, Tile[]> = {
     overview: [{ kind: "downloads", cols: 4 }, { kind: "build", cols: 2 }, { kind: "links", cols: 2 }, { kind: "presence", cols: 2 }, { kind: "sync", cols: 2 }],
@@ -28,7 +29,7 @@
 </script>
 
 <div class="min-h-screen bg-background text-foreground antialiased">
-  <header data-slot="nav-bar" data-variant="bar" class="border-b bg-background"><div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-6 py-3"><a href={links[0].href} target={links[0].target} class="shrink-0 rounded-sm text-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"><Wordmark name="hmziq" /></a><span class="min-w-0 text-right text-sm text-muted-foreground [overflow-wrap:anywhere]">The component kit</span></div></header>
+  <header data-slot="nav-bar" data-variant="bar" class="border-b bg-background"><div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-6 py-3"><a href={links[0].href} target={links[0].target} class="shrink-0 rounded-sm text-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"><Wordmark name={wordmark} /></a><span class="min-w-0 text-right text-sm text-muted-foreground [overflow-wrap:anywhere]">The component kit</span></div></header>
   <main class="flex flex-col gap-7 pt-9 pb-12 md:pt-12">
     <Container class="max-w-6xl">
       <div class="flex flex-wrap items-end justify-between gap-5"><div class="flex flex-col gap-3"><h1 class="text-3xl font-medium tracking-tight sm:text-4xl">{titles[variant]}</h1><p class="max-w-xl text-sm leading-relaxed text-muted-foreground">{variant === "overview" ? "Images fade, words appear, materials begin to move. Each tile plays on its own." : "These tiles update by themselves. Drop them into the Bento you already have."}</p></div><span class="flex items-center gap-2 text-xs text-muted-foreground"><span class="size-1.5 rounded-full bg-success"></span>Live previews</span></div>

@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import Notice from "$brand/components/notice.astro";
-import { InputOtp, InputOtpGroup, InputOtpSlot, REGEXP_ONLY_DIGITS } from "$brand/starwind/input-otp";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Notice from "#brand/components/notice.astro";
+import { InputOtp, InputOtpGroup, InputOtpSlot, REGEXP_ONLY_DIGITS } from "#brand/starwind/input-otp/index.ts";
 import type { FormResult } from "./types";
 
 interface Props extends HTMLAttributes<"div"> {
@@ -129,6 +129,8 @@ const formError = result && !result.field ? result.message : undefined;
 </div>
 
 <script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
   document.addEventListener("starwind-input-otp:change", (event) => {
     const otp = event.target as HTMLElement | null;
     if (!otp?.closest("[data-slot='verify-email']") || !(event instanceof CustomEvent)) return;
@@ -138,42 +140,49 @@ const formError = result && !result.field ? result.message : undefined;
     otp.closest("form")?.requestSubmit();
   });
 
+  // Counts a resend button down from data-resend-after seconds. Returns the cleanup.
+  function countdown(button: HTMLButtonElement): (() => void) | undefined {
+    const wait = Number(button.dataset.resendAfter ?? "0");
+    if (!wait) return;
+    let remaining = wait;
+    let timer = 0;
+    const label = button.querySelector<HTMLElement>("[data-resend-label]");
+    const paint = () => {
+      if (!label) return;
+      if (remaining > 0) {
+        button.disabled = true;
+        label.textContent = `Send again in ${remaining}s`;
+      } else {
+        button.disabled = false;
+        label.textContent = "Send the code again";
+      }
+    };
+    const start = () => {
+      window.clearInterval(timer);
+      paint();
+      timer = window.setInterval(() => {
+        remaining = Math.max(0, remaining - 1);
+        paint();
+        if (remaining === 0) window.clearInterval(timer);
+      }, 1000);
+    };
+    const again = () => {
+      remaining = wait;
+      start();
+    };
+    start();
+    button.addEventListener("click", again);
+    return () => {
+      window.clearInterval(timer);
+      button.removeEventListener("click", again);
+    };
+  }
+
   // The resend counts down in the browser only. A page with no JavaScript never runs this,
   // so the button stays usable there.
-  const run = () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='verify-email']")) {
-      if (root.dataset.result === "form") {
-        root.querySelector<HTMLElement>("[data-error-notice]")?.focus();
-      }
-
-      for (const button of root.querySelectorAll<HTMLButtonElement>("[data-resend]")) {
-        const wait = Number(button.dataset.resendAfter ?? "0");
-        if (!wait) continue;
-        let remaining = wait;
-        const label = button.querySelector<HTMLElement>("[data-resend-label]");
-        const paint = () => {
-          if (!label) return;
-          if (remaining > 0) {
-            button.disabled = true;
-            label.textContent = `Send again in ${remaining}s`;
-          } else {
-            button.disabled = false;
-            label.textContent = "Send the code again";
-          }
-        };
-        paint();
-        const timer = window.setInterval(() => {
-          remaining = Math.max(0, remaining - 1);
-          paint();
-          if (remaining === 0) window.clearInterval(timer);
-        }, 1000);
-        button.addEventListener("click", () => {
-          remaining = wait;
-          paint();
-        });
-      }
-    }
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+  mountEach<HTMLElement>("[data-slot='verify-email']", (root) => {
+    if (root.dataset.result === "form") root.querySelector<HTMLElement>("[data-error-notice]")?.focus();
+    const stops = [...root.querySelectorAll<HTMLButtonElement>("[data-resend]")].map(countdown);
+    return () => stops.forEach((stop) => stop?.());
+  });
 </script>

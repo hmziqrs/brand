@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import Marker from "$brand/components/marker.astro";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Marker from "#brand/components/marker.astro";
 
 interface Props extends HTMLAttributes<"div"> {
   label: string;
@@ -122,6 +122,8 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
 </div>
 
 <script>
+  import { onPage } from "@hmziq/brand-core/page";
+
   // "Saved" shows for two seconds, then goes quiet; the status the page set stays on the row.
   // Delegated, so it survives view transitions.
   const settle = (row: HTMLElement) => {
@@ -136,8 +138,7 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
   const run = () => {
     for (const row of document.querySelectorAll<HTMLElement>("[data-slot='setting-row']")) settle(row);
   };
-  run();
-  document.addEventListener("astro:page-load", run);
+  onPage(run);
   new MutationObserver(run).observe(document.documentElement, {
     subtree: true,
     attributes: true,

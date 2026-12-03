@@ -1,0 +1,72 @@
+---
+import * as recipes from "@hmziq/brand-core/recipes";
+import { site } from "#brand/site.ts";
+import type { Link, Root } from "#brand/types.ts";
+import Section from "#brand/blocks/site/section.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import NewsletterForm from "#brand/components/newsletter-form.astro";
+
+type Props = Root<
+  "section",
+  {
+    /** Default: the site's `strings.newsletter.title`. */
+    title?: string;
+    lede?: string;
+    /** An email field that signs up right here, from the site's newsletter config, in place of the Subscribe button. */
+    form?: boolean;
+    /** The main button; default the site's `strings.newsletter.submit` ("Subscribe") to its newsletter page. `false` hides it. */
+    subscribe?: Link | false;
+    /** The outline button; default the site's `strings.newsletter.rss` ("RSS") to its feed. `false` hides it. */
+    rss?: Link | false;
+  }
+>;
+
+const newsletter = site.newsletter;
+const rssPath = newsletter?.rss ?? site.feeds.rss;
+const t = site.strings.newsletter;
+
+const {
+  title = t.title,
+  lede = newsletter?.note,
+  form = false,
+  subscribe = newsletter?.page ? { label: t.submit, href: site.link(newsletter.page) } : false,
+  rss = rssPath ? { label: t.rss, href: site.link(rssPath) } : false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const showForm = form && Boolean(newsletter);
+const actions = Astro.slots.has("actions");
+const headId = "newsletter-band-title";
+const external = (link: Link) => link.external ?? site.isExternal(link.href);
+---
+
+<Section band="orange" data-slot="newsletter-band" aria-labelledby={headId} class={className} {...rest}>
+  <div class="flex max-w-[46rem] flex-col gap-6">
+    <h2 id={headId} class={recipes.type.band}>{title}</h2>
+    {lede && <p class={recipes.type.lede}>{lede}</p>}
+    {showForm && <NewsletterForm variant="inline" />}
+    {
+      (actions || (!showForm && subscribe) || rss) && (
+        <div class="flex flex-wrap gap-3 pt-2">
+          <slot name="actions">
+            {
+              !showForm && subscribe && (
+                <ButtonLink href={subscribe.href} size="lg" target={external(subscribe) ? "_blank" : undefined} rel={external(subscribe) ? "noopener noreferrer" : undefined}>
+                  {subscribe.label}
+                </ButtonLink>
+              )
+            }
+            {
+              rss && (
+                <ButtonLink href={rss.href} size="lg" variant="outline" target={external(rss) ? "_blank" : undefined} rel={external(rss) ? "noopener noreferrer" : undefined}>
+                  {rss.label}
+                </ButtonLink>
+              )
+            }
+          </slot>
+        </div>
+      )
+    }
+  </div>
+</Section>

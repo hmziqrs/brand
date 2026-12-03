@@ -1,15 +1,15 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import Container from "./container.astro";
 import ButtonLink from "./button-link.astro";
-import SectionHead from "$brand/blocks/sections/section-head.astro";
-import CommitmentCards from "$brand/blocks/sections/commitment-cards.astro";
-import MaterialGrid from "$brand/components/material-grid.astro";
-import Glass from "$brand/components/glass.astro";
-import PictureCard from "$brand/components/picture-card.astro";
-import BrandIcon from "$brand/components/brand-icon.astro";
-import ExperienceRail from "$brand/components/experience-rail.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import CommitmentCards from "#brand/blocks/sections/commitment-cards.astro";
+import MaterialGrid from "#brand/components/material-grid.astro";
+import Glass from "#brand/components/glass.astro";
+import PictureCard from "#brand/components/picture-card.astro";
+import BrandIcon from "#brand/components/brand-icon.astro";
+import ExperienceRail from "#brand/components/experience-rail.astro";
 import type { AboutEssayData } from "./company-types";
 
 interface Props {
@@ -52,7 +52,7 @@ const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 
     <section data-slot="stack-cards">
       <SectionHead kicker={data.stack.kicker} title={data.stack.title} lede={data.stack.aside} />
       <div class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {data.stack.items.map((d) => <PictureCard href={href} art={d.art} tag={`${d.n} / ${d.name}`} title={d.title} dek={d.dek} meta={d.tools.join(" · ")} as="h3" />)}
+        {data.stack.items.map((d) => <PictureCard href={href} art={d.art} tag={`${d.n} / ${d.name}`} title={d.title} summary={d.dek} meta={d.tools.join(" · ")} as="h3" />)}
       </div>
       <p class="mt-12 max-w-[46rem] text-lg leading-snug text-foreground/85">{data.stack.foot}</p>
     </section>

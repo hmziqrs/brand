@@ -2,13 +2,13 @@
   "$schema": "https://unpkg.com/@changesets/config/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [],
+  "fixed": [["@hmziq/brand-core", "@hmziq/brand-astro", "@hmziq/brand-check", "@hmziq/brand-svelte"]],
   "linked": [],
   "access": "public",
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
   "privatePackages": {
     "version": true,
-    "tag": false
+    "tag": true
   }
 }

@@ -3,8 +3,8 @@ import type { HTMLAttributes } from "astro/types";
 import { Pause, Play } from "@lucide/astro";
 import { shaderLooks, type ShaderRecipe } from "@hmziq/brand-core/shaders/catalog";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
 
 interface Props extends Omit<HTMLAttributes<"div">, "children"> {
   preset?: string;
@@ -19,6 +19,8 @@ interface Props extends Omit<HTMLAttributes<"div">, "children"> {
   rendering?: "image" | "live";
   poster?: string;
   posterSrcset?: string;
+  /** Other presets this element may switch to at run time (a changed `data-preset`), so their posters ship too. */
+  posters?: readonly string[];
   sizes?: string;
   loading?: "eager" | "lazy";
   fetchpriority?: "high" | "low" | "auto";
@@ -39,6 +41,7 @@ const {
   rendering = "live",
   poster,
   posterSrcset,
+  posters = [],
   sizes = "100vw",
   loading = "lazy",
   fetchpriority = "auto",
@@ -50,6 +53,14 @@ const {
 } = Astro.props;
 const selected = shaderLooks.find((look) => look.id === (recipe?.id ?? preset)) ?? shaderLooks[0];
 const posterInfo = shaderPosters[selected.id] ?? shaderPosters["oxide-bloom"];
+// The client script never imports the poster module (that would ship every texture): it reads the
+// preset's poster from data-poster-src/-srcset and the switch targets from data-poster-fallback.
+const switchTargets = Object.fromEntries(
+  posters.flatMap((id) => {
+    const target = id === selected.id ? undefined : shaderPosters[id];
+    return target ? [[id, [target.src, target.srcset]]] : [];
+  }),
+);
 const visualOpacity = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity)) : 1;
 ---
 
@@ -70,6 +81,9 @@ const visualOpacity = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity
   data-image-status={rendering === "image" ? "ready" : undefined}
   data-poster-custom={poster ? "true" : "false"}
   data-poster-state="source"
+  data-poster-src={posterInfo.src}
+  data-poster-srcset={posterInfo.srcset}
+  data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined}
   class={cn("relative overflow-hidden antialiased", blend === "normal" && "isolate", transparent || blend !== "normal" ? "bg-transparent" : "bg-muted", className)}
   {...rest}
 >
@@ -120,7 +134,6 @@ const visualOpacity = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity
 
 <script>
   import { normalizeShaderRecipe, shaderLooks } from "@hmziq/brand-core/shaders/catalog";
-  import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
   import type { ShaderHandle, ShaderRenderOptions } from "@hmziq/brand-core/shaders/renderer";
 
   type ShaderRoot = HTMLElement & { exportPng?: (width: number) => Promise<Blob> };
@@ -175,14 +188,32 @@ const visualOpacity = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity
     return recipe;
   }
 
+  const posterMaps = new WeakMap<ShaderRoot, Record<string, [string, string]>>();
+
+  /** Known posters by preset: the rendered preset's (data-poster-src/-srcset) plus the switch targets in data-poster-fallback. */
+  function posters(root: ShaderRoot): Record<string, [string, string]> {
+    let map = posterMaps.get(root);
+    if (!map) {
+      map = root.dataset.posterFallback ? (JSON.parse(root.dataset.posterFallback) as Record<string, [string, string]>) : {};
+      const first = root.dataset.posterPreset;
+      if (first && root.dataset.posterSrc && !map[first]) map[first] = [root.dataset.posterSrc, root.dataset.posterSrcset ?? ""];
+      posterMaps.set(root, map);
+    }
+    return map;
+  }
+
   function presetChanged(root: ShaderRoot) {
     const look = shaderLooks.find((entry) => entry.id === root.dataset.preset) ?? shaderLooks[0];
+    const poster = posters(root)[look.id];
     root.dataset.posterPreset = look.id;
+    if (poster) {
+      root.dataset.posterSrc = poster[0];
+      root.dataset.posterSrcset = poster[1];
+    }
     const image = root.querySelector<HTMLImageElement>("[data-shader-poster]");
-    if (image && root.dataset.posterCustom !== "true") {
-      const poster = shaderPosters[look.id] ?? shaderPosters["oxide-bloom"];
-      image.srcset = poster.srcset;
-      image.src = poster.src;
+    if (image && poster && root.dataset.posterCustom !== "true") {
+      image.srcset = poster[1];
+      image.src = poster[0];
     }
     const state = states.get(root);
     if (!state?.handle || !state.options || root.dataset.recipe) return;
@@ -305,9 +336,8 @@ const visualOpacity = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity
     if (!(image instanceof HTMLImageElement) || !image.matches("[data-shader-poster]")) return;
     const root = image.closest<ShaderRoot>("[data-slot='shader-material']");
     if (!root || root.dataset.posterState === "failed") return;
-    const preset = shaderLooks.find((look) => look.id === root.dataset.posterPreset) ?? shaderLooks[0];
-    const fallback = shaderPosters[preset.id] ?? shaderPosters["oxide-bloom"];
-    if (root.dataset.posterCustom === "true" && root.dataset.posterState === "source") {
+    const fallback = { src: root.dataset.posterSrc ?? "", srcset: root.dataset.posterSrcset ?? "" };
+    if (root.dataset.posterCustom === "true" && root.dataset.posterState === "source" && fallback.src) {
       root.dataset.posterState = "fallback";
       image.srcset = fallback.srcset;
       image.src = fallback.src;

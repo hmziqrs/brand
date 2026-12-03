@@ -1,5 +1,5 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 interface Props {
   /** Distance between dots in pixels. */
@@ -18,22 +18,10 @@ const { gap = 22, reach = 140, class: className } = Astro.props;
 
 <script>
   import { mountDotField } from "@hmziq/brand-core/motion/dot-field";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const fields = new WeakMap<HTMLElement, () => void>();
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='dot-field']")) {
-      const canvas = root.querySelector("canvas");
-      if (canvas && !fields.has(root)) fields.set(root, mountDotField(root, canvas, JSON.parse(root.dataset.options ?? "{}")));
-    }
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='dot-field']")) {
-      fields.get(root)?.();
-      fields.delete(root);
-    }
+  mountEach<HTMLElement>("[data-slot='dot-field']", (root) => {
+    const canvas = root.querySelector("canvas");
+    if (canvas) return mountDotField(root, canvas, JSON.parse(root.dataset.options ?? "{}"));
   });
 </script>

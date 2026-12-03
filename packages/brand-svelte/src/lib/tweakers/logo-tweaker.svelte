@@ -132,7 +132,7 @@
 		return found ? (next as LogoLook) : "None of those settings belong to the logo. Paste what the logo tweaker's Settings tab gives you."
 	}
 
-	const STORE = "hmziq-logo-tweaks"
+	const STORE = "brand-logo-tweaks"
 
 	const em = (v: number) => `${Number(v.toFixed(3))} em`
 	const seconds = (v: number) => (v === 0 ? "None" : `${Number(v.toFixed(1))} s`)
@@ -146,7 +146,7 @@
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-	import { family } from "@hmziq/brand-core/family";
+	import { brandSite } from "$brand/site.js";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import Mark from "$brand/components/mark.svelte";
 	import Segmented from "$brand/components/segmented.svelte";
@@ -159,9 +159,12 @@
 	import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
 
 	let look = $state(loadSaved(STORE, logoDefaults));
-	let site = $state("freeoxide");
-	let name = $state("freeoxide");
-	let symbol = $state("Fx");
+	/** The site config's family to pick from, else just this site. */
+	const config = brandSite();
+	const family = config.family.sites.length ? config.family.sites : [{ id: config.id, name: config.wordmark, symbol: config.author?.symbol ?? config.wordmark.slice(0, 2).replace(/^./, (c) => c.toUpperCase()), href: "/", note: "", material: null }];
+	let site = $state(family[0].name);
+	let name = $state(family[0].name);
+	let symbol = $state(family[0].symbol);
 	let show = $state<Show>("all");
 	let mode = $state<"dark" | "light">("dark");
 	let backdrop = $state<Backdrop>("page");
@@ -237,7 +240,7 @@
 	<div class="flex items-center justify-between gap-6 border-b pb-4">
 		<span class="flex items-baseline gap-[0.35em] text-lg">
 			{@render wordmarkPart("")}
-			<span class="text-[0.78em] text-muted-foreground">by hmziq</span>
+			{#if config.maker}<span class="text-[0.78em] text-muted-foreground">{config.maker}</span>{/if}
 		</span>
 		<span class="hidden gap-5 text-sm text-muted-foreground sm:flex">
 			<span>Projects</span>
@@ -249,7 +252,7 @@
 
 {#snippet signatureView()}
 	<div class="@container overflow-hidden border-t pt-10">
-		{@render wordmarkPart("block pb-[0.2em] text-[33cqw] leading-[0.74]", { letterSpacing: `${look.tracking - 0.03}em` }, "hmziq")}
+		{@render wordmarkPart("block pb-[0.2em] text-[33cqw] leading-[0.74]", { letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
 	</div>
 {/snippet}
 

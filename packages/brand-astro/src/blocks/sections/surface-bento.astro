@@ -1,9 +1,9 @@
 ---
-import { cn } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
-import AppMock from "$brand/components/app-mock.astro";
-import CornerRings from "$brand/components/corner-rings.astro";
-import SurfaceTile from "$brand/components/surface-tile.astro";
+import { cn } from "#brand/utils.ts";
+import Container from "#brand/blocks/site/container.astro";
+import AppMock from "#brand/components/app-mock.astro";
+import CornerRings from "#brand/components/corner-rings.astro";
+import SurfaceTile from "#brand/components/surface-tile.astro";
 import SectionHead from "./section-head.astro";
 
 export type Surface = {
@@ -56,7 +56,7 @@ const tiles = surfaces.slice(0, 4).map((s, i) => ({ s, i }));
           <article class="band-orange relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-2xl p-6 sm:p-7 lg:col-start-4 lg:row-span-2 lg:row-start-1">
             <CornerRings seed={card.seed ?? card.title} color="var(--on-orange)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
             {card.status && (
-              <p class="flex items-center gap-2 font-mono text-xs tracking-wide uppercase">
+              <p class="flex items-center gap-2 text-sm font-medium">
                 <span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>
                 {card.status}
               </p>

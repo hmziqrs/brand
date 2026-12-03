@@ -1,4 +1,4 @@
-import type { AstroPiece } from "$brand/utils";
+import type { AstroPiece } from "#brand/utils.ts";
 
 export type NavItem = {
   label: string;

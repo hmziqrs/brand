@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
-import { Skeleton } from "$brand/starwind/skeleton";
+import { cn } from "#brand/utils.ts";
+import { Skeleton } from "#brand/starwind/skeleton/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   lines?: number;

@@ -19,8 +19,8 @@
 </script>
 
 <SiteHead
-	site="freeoxide"
-	title={missing ? 'Page not found — svelte-app' : 'Something went wrong — svelte-app'}
+	site="svelte-app"
+	title={missing ? 'Page not found · svelte-app' : 'Something went wrong · svelte-app'}
 	description={missing ? "This URL doesn't point to anything." : 'An error happened while drawing this page.'}
 	url={`https://example.com${page.url.pathname}`}
 />

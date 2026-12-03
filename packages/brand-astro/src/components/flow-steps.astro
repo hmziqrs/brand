@@ -1,5 +1,5 @@
 ---
-import { cn, type AstroPiece } from "$brand/utils";
+import { cn, type AstroPiece } from "#brand/utils.ts";
 
 export type FlowStep = {
   name: string;
@@ -31,7 +31,7 @@ const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
             <header class="flex h-11 items-center gap-2 border-b border-foreground/10 px-4">
               <Icon class="lucide size-4 text-primary" />
               <span class="text-sm font-medium text-foreground">{s.name}</span>
-              <span class="ml-auto font-mono text-[11px] text-foreground/80">{s.when}</span>
+              <span class="ml-auto text-xs text-foreground/80">{s.when}</span>
             </header>
             <div class="p-4">
               <slot name={`content-${i + 1}`} />
@@ -58,9 +58,9 @@ const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
 <script>
   import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
   import { observeFlowWires, type FlowWire } from "@hmziq/brand-core/motion/flow-wires";
+  import { mountEach } from "@hmziq/brand-core/page";
 
   const NS = "http://www.w3.org/2000/svg";
-  const boards = new WeakMap<HTMLElement, () => void>();
 
   function el(tag: string, attrs: Record<string, string | number>) {
     const node = document.createElementNS(NS, tag);
@@ -121,25 +121,14 @@ const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
       n.addEventListener("pointerleave", leave);
     });
     const stop = observeFlowWires(board, nodes, draw);
-    boards.set(board, () => {
+    return () => {
       stop();
       nodes.forEach((n, i) => {
         n.removeEventListener("pointerenter", enter[i]);
         n.removeEventListener("pointerleave", leave);
       });
-    });
+    };
   }
 
-  function initAll() {
-    for (const board of document.querySelectorAll<HTMLElement>("[data-slot='flow-steps']")) if (!boards.has(board)) mount(board);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const board of document.querySelectorAll<HTMLElement>("[data-slot='flow-steps']")) {
-      boards.get(board)?.();
-      boards.delete(board);
-    }
-  });
+  mountEach<HTMLElement>("[data-slot='flow-steps']", mount);
 </script>

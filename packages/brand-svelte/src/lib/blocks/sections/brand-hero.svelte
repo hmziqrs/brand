@@ -10,7 +10,7 @@
 		/** The part of the title in oxide. */
 		accent,
 		lede,
-		/** Above the title: a label, a boot log. */
+		/** Under the lede: a label, a boot log. Nothing sits above the page's h1. */
 		eyebrow,
 		/** The buttons. */
 		actions,
@@ -52,6 +52,7 @@
 
 {#snippet body()}
 	<p class={cn("text-[clamp(18px,1.7vw,22px)] text-pretty text-foreground [line-height:1.5]", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]")}>{lede}</p>
+	{#if eyebrow}<div class={cn("mt-6", center && "flex justify-center")}>{@render eyebrow()}</div>{/if}
 	{#if actions}<div class={cn("mt-8 flex flex-wrap gap-3", center && "justify-center")}>{@render actions()}</div>{/if}
 {/snippet}
 
@@ -63,7 +64,6 @@
 		{/if}
 	{/if}
 	<Container size="wide" class={cn("pointer-events-none relative py-24 lg:py-32 [&>*]:pointer-events-auto", center && "flex flex-col items-center text-center")}>
-		{#if eyebrow}<div class="mb-7">{@render eyebrow()}</div>{/if}
 		{#if wordmark}<div data-display class={cn("mb-8 w-full", center && "flex justify-center")}>{@render wordmark()}</div>{/if}
 		{#if heading}{@render heading()}{:else}<AccentTitle
 				{title}

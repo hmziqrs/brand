@@ -1,6 +1,6 @@
 # svelte-app
 
-The SvelteKit starter for hmziq sites: the theme, the brand kit through
+The SvelteKit starter for sites built with the kit: the theme, the brand kit through
 `$brand`, a landing page built from the site blocks, and a 404 page. Start a
 new project from it with `bun run new-project svelte <folder>` (repo root).
 

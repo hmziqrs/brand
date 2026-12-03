@@ -1,5 +1,5 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 
 interface Props {
@@ -42,7 +42,7 @@ const {
   data-cell={cell}
   class={cn("absolute inset-0 isolate overflow-hidden", className)}
 >
-  <ShaderMaterial preset={preset} rendering={live ? "live" : "image"} animated={live} controls={false} loading="eager" class="absolute inset-0 -z-20 h-full w-full" />
+  <ShaderMaterial preset={preset} posters={[presetLight]} rendering={live ? "live" : "image"} animated={live} controls={false} loading="eager" class="absolute inset-0 -z-20 h-full w-full" />
   <div data-material-grid-cells aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
     <canvas class="absolute inset-0 h-full w-full"></canvas>
   </div>
@@ -51,51 +51,37 @@ const {
 <script>
   import { isDark, onThemeChange } from "@hmziq/brand-core/motion/canvas";
   import { mountHoverGrid } from "@hmziq/brand-core/motion/hover-grid";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const grids = new WeakMap<HTMLElement, () => void>();
-  const modes = new WeakMap<HTMLElement, boolean>();
-
-  function mount(root: HTMLElement) {
-    grids.get(root)?.();
+  mountEach<HTMLElement>("[data-slot='material-grid']", (root) => {
     const cells = root.querySelector<HTMLElement>("[data-material-grid-cells]");
     const canvas = cells?.querySelector("canvas");
     if (!cells || !canvas) return;
-    const dark = isDark(root);
-    modes.set(root, dark);
-    const d = root.dataset;
-    const shader = root.querySelector<HTMLElement>("[data-slot='shader-material']");
-    const preset = (dark ? d.preset : d.presetLight) ?? "";
-    if (shader && preset && shader.dataset.preset !== preset) shader.dataset.preset = preset;
-    grids.set(
-      root,
-      mountHoverGrid(cells, canvas, {
+    let stop: (() => void) | undefined;
+    let dark: boolean | undefined;
+    const mount = () => {
+      stop?.();
+      dark = isDark(root);
+      const d = root.dataset;
+      const shader = root.querySelector<HTMLElement>("[data-slot='shader-material']");
+      const preset = (dark ? d.preset : d.presetLight) ?? "";
+      if (shader && preset && shader.dataset.preset !== preset) shader.dataset.preset = preset;
+      stop = mountHoverGrid(cells, canvas, {
         mode: "reveal",
         cell: Number(d.cell),
         veil: Number(dark ? d.veil : d.veilLight),
         stain: dark ? d.stain : d.stainLight,
         gap: 0,
         line: "--border",
-      }),
-    );
-  }
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='material-grid']")) {
-      if (!grids.has(root)) mount(root);
-    }
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='material-grid']")) {
-      grids.get(root)?.();
-      grids.delete(root);
-    }
-  });
-  onThemeChange(() => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='material-grid']")) {
-      if (grids.has(root) && modes.get(root) !== isDark(root)) mount(root);
-    }
+      });
+    };
+    mount();
+    const unwatch = onThemeChange(() => {
+      if (dark !== isDark(root)) mount();
+    });
+    return () => {
+      unwatch();
+      stop?.();
+    };
   });
 </script>

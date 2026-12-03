@@ -9,7 +9,7 @@ import python from "shiki/langs/python.mjs"
 import rust from "shiki/langs/rust.mjs"
 import toml from "shiki/langs/toml.mjs"
 import typescript from "shiki/langs/typescript.mjs"
-import { hmziqCode } from "../code-theme.ts"
+import { brandCode } from "../code-theme.ts"
 import { el, text } from "./hast.ts"
 
 /*
@@ -45,7 +45,7 @@ type Token = { content: string; color?: string }
 function tokenize(highlighter: HighlighterCore, code: string, lang: string | undefined): Token[][] {
   if (lang && lang !== "text") {
     try {
-      return highlighter.codeToTokens(code, { lang, theme: "hmziq" }).tokens
+      return highlighter.codeToTokens(code, { lang, theme: "brand" }).tokens
     } catch {
     }
   }
@@ -57,7 +57,7 @@ export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
   const langs = [...defaultLangs, ...(options?.langs ?? [])]
   let pending: Promise<HighlighterCore> | undefined
   const ensure = () =>
-    (pending ??= createHighlighterCore({ themes: [hmziqCode], langs, engine: createJavaScriptRegexEngine() }))
+    (pending ??= createHighlighterCore({ themes: [brandCode], langs, engine: createJavaScriptRegexEngine() }))
 
   return async (tree) => {
     const fences: { pre: Element; at: { parent: Element | Root; index: number }; lang: string | undefined; label: string | undefined }[] = []

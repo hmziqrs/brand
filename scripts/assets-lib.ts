@@ -13,6 +13,7 @@ import * as socialPostCover from "../assets/social/source/post-cover.ts"
 import * as socialThumbnail from "../assets/social/source/thumbnail.ts"
 import { settings as socialSettings } from "../assets/social/source/settings.ts"
 import { render as logosRender } from "../assets/logos/source/logos.ts"
+import { hmziqSites as family } from "../packages/brand-core/src/presets/hmziq.ts"
 import { settings as logosSettings } from "../assets/logos/source/settings.ts"
 
 export const root = fileURLToPath(new URL("..", import.meta.url))
@@ -57,7 +58,7 @@ const baseInputs: string[] = [
   "packages/brand-core/theme.css",
   "packages/brand-core/rings.css",
   "packages/brand-core/src/color.ts",
-  "packages/brand-core/src/family.ts",
+  "packages/brand-core/src/presets/hmziq.ts",
   "packages/brand-core/src/logo.ts",
   "packages/brand-core/shader-textures/copper-sweep-480.webp",
   "packages/brand-core/shader-textures/brushed-alloy-480.webp",
@@ -98,8 +99,26 @@ export const targets: Target[] = [
   },
 ]
 
-/** Public copies render-assets keeps in step; check:assets proves they match. */
-export const publicCopies: PublicCopy[] = []
+/** The icon pack files a site serves. favicon-light.svg only exists for bare marks (no material). */
+export const servedIconFiles = (material: string | null): string[] => [
+  "favicon.svg",
+  ...(material ? [] : ["favicon-light.svg"]),
+  "favicon.ico",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+  "maskable-512.png",
+  "site.webmanifest",
+]
+
+/** Public copies render-assets keeps in step; check:assets proves they match.
+ *  Each roster site's served icons ship in core at icons/<id>/ for the integration to serve. */
+export const publicCopies: PublicCopy[] = family.map((site) => ({
+  id: `icons/${site.id}`,
+  from: `assets/logos/exports/${site.id}`,
+  to: `packages/brand-core/icons/${site.id}`,
+  files: servedIconFiles(site.material),
+}))
 
 export const exportsDir = (target: Target): string => join(root, target.dir, "exports")
 export const manifestPath = (target: Target): string => join(exportsDir(target), "manifest.json")

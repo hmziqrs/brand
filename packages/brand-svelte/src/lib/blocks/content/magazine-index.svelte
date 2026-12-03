@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { fill } from "@hmziq/brand-core/strings";
+	import { brandStrings } from "$brand/site.js";
+	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -9,6 +12,8 @@
 	import PostMeta from "./post-meta.svelte";
 	import TopicCards from "./topic-cards.svelte";
 	import type { PostItem, TopicShelf, TopicTone } from "./types.js";
+
+	const t = brandStrings();
 
 	let {
 		/** Every post, newest first. */
@@ -28,10 +33,10 @@
 	}: { posts: PostItem[]; lead?: string; topics: string[]; tone?: TopicTone; title: string; accent?: string; lede?: string; class?: string } = $props();
 
 	const uid = $props.id();
-	let topic = $state("All");
+	let topic = $state(t.topics.all);
 
 	const start = $derived(posts.find((p) => p.title === lead));
-	const list = $derived(topic === "All" ? posts.filter((p) => p !== start) : posts.filter((p) => p.topic === topic));
+	const list = $derived(topic === t.topics.all ? posts.filter((p) => p !== start) : posts.filter((p) => p.topic === topic));
 	const big = $derived(list.slice(0, 2));
 	const mid = $derived(list.slice(2, 5));
 	const tail = $derived(list.slice(5).map((p) => ({ ...p, updated: undefined, number: p.number ?? posts.length - posts.indexOf(p) })));
@@ -49,8 +54,8 @@
 
 	const sectionTitle = "text-section font-medium text-foreground";
 
-	function pick(t: string) {
-		topic = topic === t ? "All" : t;
+	function pick(name: string) {
+		topic = topic === name ? t.topics.all : name;
 		document.getElementById(`${uid}-latest`)?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
 	}
 </script>
@@ -69,19 +74,19 @@
 
 	{#if start}
 		<Container size="wide" class="mt-16 md:mt-24">
-			<PictureCard title={start.title} dek={start.summary} art={start.art} href={start.href} as="h2" size="xl" layout="split" more="Read the post">
-				{#snippet head()}<span class="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">Start here</span><PostMeta post={start} {tone} />{/snippet}
+			<PictureCard title={start.title} dek={start.summary} art={start.art} href={start.href} as="h2" size="xl" layout="split" more={t.post.read}>
+				{#snippet head()}<span class={type.kicker}>{t.topics.startHere}</span><PostMeta post={start} {tone} />{/snippet}
 			</PictureCard>
 		</Container>
 	{/if}
 
 	<Container size="wide" class="mt-24 md:mt-32">
 		<div id={`${uid}-latest`} class="flex scroll-mt-24 flex-wrap items-end justify-between gap-6 border-b border-border pb-6">
-			<h2 class={sectionTitle}>Latest</h2>
-			<TopicChips items={["All", ...topics]} value={topic} onChange={(t) => (topic = t)} tone={(t) => tone?.(t)} />
+			<h2 class={sectionTitle}>{t.topics.latest}</h2>
+			<TopicChips items={[t.topics.all, ...topics]} value={topic} onChange={(t) => (topic = t)} tone={(t) => tone?.(t)} />
 		</div>
 		{#if list.length === 0}
-			<EmptyNote>No posts in {topic} yet.</EmptyNote>
+			<EmptyNote>{fill(t.topics.empty, { topic })}</EmptyNote>
 		{/if}
 		{#if big.length}
 			<div class="mt-10 grid gap-x-8 gap-y-14 md:mt-12 md:grid-cols-2">
@@ -96,8 +101,8 @@
 		{#if tail.length}
 			<div class="mt-20 md:mt-24">
 				<div class="mb-6 flex items-baseline justify-between gap-4">
-					<h2 class="text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium tracking-[-0.03em] text-foreground">Further back</h2>
-					<span class="hidden text-sm text-foreground/75 md:inline">Point at a title to see its drawing</span>
+					<h2 class="text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium tracking-[-0.03em] text-foreground">{t.topics.furtherBack}</h2>
+					<span class="hidden text-sm text-foreground/75 md:inline">{t.topics.furtherBackHint}</span>
 				</div>
 				<PostList posts={tail} variant="rows" {tone} />
 			</div>
@@ -106,8 +111,8 @@
 
 	<Container size="wide" class="mt-24 md:mt-32">
 		<div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-			<h2 class={sectionTitle}>Read by category.</h2>
-			<p class="max-w-[36ch] text-lg leading-snug text-foreground">Pick one to filter the latest posts. Pick it again to see everything.</p>
+			<h2 class={sectionTitle}>{t.topics.shelf}</h2>
+			<p class="max-w-[36ch] text-lg leading-snug text-foreground">{t.topics.shelfLede}</p>
 		</div>
 		<TopicCards items={shelf} value={topic} onChange={pick} {tone} class="mt-10" />
 	</Container>

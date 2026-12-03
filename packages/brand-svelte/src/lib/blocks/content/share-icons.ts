@@ -1,3 +1,4 @@
+import { shareHref } from "@hmziq/brand-core/social";
 import type { Tone } from "@hmziq/brand-core/tones";
 
 export const shareIcons = {
@@ -17,8 +18,8 @@ export const shareIcons = {
 export type ShareNetwork = {
 	name: string;
 	icon: string;
-	/** The share URL for a page: its address and its title, encoded. */
-	href: (url: string, title: string) => string;
+	/** The share URL for a page: its address, its title and the X handle to credit (without @), encoded by core's `shareHref`. */
+	href: (url: string, title: string, via?: string) => string;
 	/** The theme tone nearest the network's own color. X keeps the text color. */
 	tone?: Tone;
 };
@@ -28,36 +29,36 @@ export const shareNetworks: ShareNetwork[] = [
 	{
 		name: "X",
 		icon: shareIcons.x,
-		href: (url, title) => `https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}&via=hmziqrs`,
+		href: (url, title, via) => shareHref("x", { url, title, via }),
 	},
 	{
 		name: "LinkedIn",
 		icon: shareIcons.linkedin,
 		tone: "blue",
-		href: (url) => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+		href: (url, title) => shareHref("linkedin", { url, title }),
 	},
 	{
 		name: "Hacker News",
 		icon: shareIcons.hn,
 		tone: "orange",
-		href: (url, title) => `https://news.ycombinator.com/submitlink?u=${encodeURIComponent(url)}&t=${encodeURIComponent(title)}`,
+		href: (url, title) => shareHref("hackernews", { url, title }),
 	},
 	{
 		name: "Reddit",
 		icon: shareIcons.reddit,
 		tone: "red",
-		href: (url, title) => `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`,
+		href: (url, title) => shareHref("reddit", { url, title }),
 	},
 	{
 		name: "Facebook",
 		icon: shareIcons.facebook,
 		tone: "blue",
-		href: (url) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+		href: (url, title) => shareHref("facebook", { url, title }),
 	},
 	{
 		name: "Telegram",
 		icon: shareIcons.telegram,
 		tone: "teal",
-		href: (url, title) => `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+		href: (url, title) => shareHref("telegram", { url, title }),
 	},
 ];

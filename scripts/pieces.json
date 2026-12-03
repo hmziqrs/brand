@@ -5,6 +5,8 @@
     "astro: the piece's anchor in the astro-app /kit gallery.",
     "svelteItem / astroItem: the piece's registry item name in that kit's registry.",
     "'not yet' marks a field whose plan is still in progress; check:parity skips it until then.",
+    "pending: 'svelte' or 'astro' marks a piece that exists in one kit only for now. check:parity and registry:generate skip the pending kit's side and print a count. A piece pending in Svelte lists its Astro file in astroFile and 'not yet' for every Svelte field.",
+    "Order matters to registry:generate: a shared helper next to several pieces (footer-ui.ts) goes to the first piece that imports it, so parts come before the piece that composes them (FooterColumns before SiteFooter), or two items depend on each other.",
     "A piece with svelteFile 'not yet' doesn't exist at all yet (the app blocks before their phase); the whole piece is skipped.",
     "Sonner's astroItem stays 'not yet' by decision: the astro kit's toast (starwind-toast) is Starwind's own @starwind-ui/astro component, not sonner, so it is no provable twin of the svelte-sonner wrapper and stays claimed by no piece."
   ],
@@ -158,9 +160,10 @@
       "group": "brand",
       "svelte": "custom-crypto-donate--panel",
       "astro": "not yet",
-      "svelteFile": "components/crypto-donate.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
+      "svelteFile": "components/crypto-donate.svelte",
+      "svelteItem": "crypto-donate",
+      "astroItem": "not yet",
+      "pending": "astro"
     },
     {
       "name": "InlineCode",
@@ -1983,10 +1986,10 @@
       "name": "ThemeToggle",
       "group": "brand",
       "svelte": "custom-theme-toggle--in-a-header",
-      "astro": "not yet",
-      "svelteFile": "components/theme-toggle.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
+      "astro": "theme-toggle",
+      "svelteFile": "components/theme-toggle.svelte",
+      "svelteItem": "theme-toggle",
+      "astroItem": "theme-toggle"
     },
     {
       "name": "NavBar",
@@ -2079,15 +2082,6 @@
       "astroItem": "resolve-title"
     },
     {
-      "name": "SiteFooter",
-      "group": "brand",
-      "svelte": "custom-site-footer--columns",
-      "astro": "site-footer",
-      "svelteFile": "components/site-footer.svelte",
-      "svelteItem": "site-footer",
-      "astroItem": "site-footer"
-    },
-    {
       "name": "FooterColumns",
       "group": "brand",
       "svelte": "custom-footer-columns--default",
@@ -2113,6 +2107,15 @@
       "svelteFile": "components/footer-socials.svelte",
       "svelteItem": "footer-socials",
       "astroItem": "footer-socials"
+    },
+    {
+      "name": "SiteFooter",
+      "group": "brand",
+      "svelte": "custom-site-footer--columns",
+      "astro": "site-footer",
+      "svelteFile": "components/site-footer.svelte",
+      "svelteItem": "site-footer",
+      "astroItem": "site-footer"
     },
     {
       "name": "PixelName",
@@ -2316,10 +2319,10 @@
       "name": "ConsentBanner",
       "group": "brand",
       "svelte": "custom-consent-banner--card",
-      "astro": "not yet",
-      "svelteFile": "components/consent-banner.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
+      "astro": "consent-banner",
+      "svelteFile": "components/consent-banner.svelte",
+      "svelteItem": "consent-banner",
+      "astroItem": "consent-banner"
     },
     {
       "name": "CommentThread",
@@ -2749,6 +2752,127 @@
       "svelteFile": "blocks/site/cv-page.svelte",
       "svelteItem": "cv-page",
       "astroItem": "cv-page"
+    },
+    {
+      "name": "Section",
+      "group": "site",
+      "svelte": "not yet",
+      "astro": "section",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "section",
+      "astroFile": "blocks/site/section.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "SitePage",
+      "group": "site",
+      "svelte": "not yet",
+      "astro": "site-page",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "site-page",
+      "astroFile": "blocks/site/site-page.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "BackLink",
+      "group": "site",
+      "svelte": "not yet",
+      "astro": "back-link",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "back-link",
+      "astroFile": "blocks/site/back-link.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "ThemedImage",
+      "group": "brand",
+      "svelte": "not yet",
+      "astro": "themed-image",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "themed-image",
+      "astroFile": "components/themed-image.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "NewsletterBand",
+      "group": "site",
+      "svelte": "not yet",
+      "astro": "newsletter-band",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "newsletter-band",
+      "astroFile": "blocks/sections/newsletter-band.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "LegalDocument",
+      "group": "content",
+      "svelte": "not yet",
+      "astro": "legal-document",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "legal-document",
+      "astroFile": "blocks/content/legal-document.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "NewsletterForm",
+      "group": "brand",
+      "svelte": "not yet",
+      "astro": "newsletter-form",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "newsletter-form",
+      "astroFile": "components/newsletter-form.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "SocialIcon",
+      "group": "brand",
+      "svelte": "not yet",
+      "astro": "social-icon",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "social-icon",
+      "astroFile": "components/social-icon.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "ThemeInit",
+      "group": "brand",
+      "svelte": "not yet",
+      "astro": "theme-init",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "theme-init",
+      "astroFile": "components/theme-init.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "BrandDevCheck",
+      "group": "site",
+      "svelte": "not yet",
+      "astro": "brand-dev-check",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "brand-dev-check",
+      "astroFile": "blocks/site/brand-dev-check.astro",
+      "pending": "svelte"
+    },
+    {
+      "name": "SiteLayout",
+      "group": "site",
+      "svelte": "not yet",
+      "astro": "site-layout",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "site-layout",
+      "astroFile": "blocks/site/site-layout.astro",
+      "pending": "svelte"
     }
   ]
 }

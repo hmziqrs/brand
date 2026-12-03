@@ -4,6 +4,6 @@
 	import { faqData } from '#lib/example.js';
 </script>
 
-<SiteHead site="freeoxide" title="FAQ — svelte-app" description="Straight answers, all on one page. Example content." url="https://example.com/faq" />
+<SiteHead site="svelte-app" title="FAQ · svelte-app" description="Straight answers, all on one page. Example content." url="https://example.com/faq" />
 
 <FaqPage data={faqData} class="[--pages-top:4rem]" />

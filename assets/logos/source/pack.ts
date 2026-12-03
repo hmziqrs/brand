@@ -1,7 +1,7 @@
 // Icon pack (assets.md phase 3): the files a site's public/ folder gets.
 // site.webmanifest and head.html carry the kits' SiteHead tags, with colors resolved from theme.css.
-import { toHex } from "../../../packages/brand-core/src/color.ts"
-import { materialForSymbol } from "../../../packages/brand-core/src/family.ts"
+import { resolve, toHex } from "../../../packages/brand-core/src/color.ts"
+import { hmziqMaterial as materialForSymbol } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 
 import { ingotBackdrop, loadIngotTexture, lookPaint, png, svgDocument, symbolAndSquare, tile, type Ctx, type IngotTexture } from "./parts.ts"
@@ -11,9 +11,11 @@ type Theme = { dark: Record<string, string>; light: Record<string, string> }
 
 export type FullCtx = Ctx & { theme: Theme; toHex: typeof toHex; pngToIco: (pngs: Buffer[]) => Promise<Buffer>; fontFiles: string[] }
 
-/** The pack's file names in a stable order. head.html is pasted into pages, not served. */
+/** The pack's file names in a stable order. head.html is pasted into pages, not served.
+ *  favicon-light.svg exists only for bare marks (no material); light pages swap to it. */
 export const packFileNames = [
   "favicon.svg",
+  "favicon-light.svg",
   ...settings.faviconPngSizes.map((s) => `favicon-${s}.png`),
   "favicon.ico",
   "apple-touch-icon.png",
@@ -37,6 +39,11 @@ function fullBleed(ctx: FullCtx, page: Record<string, string>, symbol: string, s
   return png(ctx, svg, size)
 }
 
+/** The dark page with its background and foreground swapped: a dark tile with light letters, for light pages. */
+export function swappedPage(dark: Record<string, string>): Record<string, string> {
+  return { ...dark, "--background": resolve(dark, "foreground"), "--foreground": resolve(dark, "background") }
+}
+
 export async function packFiles(ctx: FullCtx, site: { name: string; symbol: string; material?: string | null }): Promise<Record<string, Buffer | string>> {
   const page = ctx.theme.dark
   const symbol = site.symbol
@@ -46,6 +53,10 @@ export async function packFiles(ctx: FullCtx, site: { name: string; symbol: stri
   const faviconPngs = settings.faviconPngSizes.map((s) => png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s))
   const files: Record<string, Buffer | string> = {
     "favicon.svg": svgDocument(settings.faviconViewBox, settings.faviconViewBox, tile(ctx, page, symbol, settings.faviconViewBox, texture)),
+    // A metal tile reads on both page colors; a bare tile gets a swapped twin for light pages.
+    ...(material
+      ? {}
+      : { "favicon-light.svg": svgDocument(settings.faviconViewBox, settings.faviconViewBox, tile(ctx, swappedPage(page), symbol, settings.faviconViewBox, null)) }),
     ...Object.fromEntries(settings.faviconPngSizes.map((s, i) => [`favicon-${s}.png`, faviconPngs[i]])),
     "favicon.ico": await ctx.pngToIco(faviconPngs),
     "apple-touch-icon.png": fullBleed(ctx, page, symbol, settings.appleTouch.size, settings.appleTouch.content, texture),
@@ -56,8 +67,8 @@ export async function packFiles(ctx: FullCtx, site: { name: string; symbol: stri
         name: site.name,
         short_name: site.name,
         icons: [
-          ...settings.androidSizes.map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png" })),
-          { src: "/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          ...settings.androidSizes.map((s) => ({ src: `icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png" })),
+          { src: "maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
         display: "standalone",
         background_color: ctx.toHex(ctx.color(page, "background").rgb),

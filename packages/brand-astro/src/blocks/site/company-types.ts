@@ -1,6 +1,6 @@
 
 import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
-import type { Channel } from "$brand/blocks/content/types";
+import type { Channel } from "#brand/blocks/content/types.ts";
 import type { PricingFaqData } from "./pricing-types";
 
 export type CompanyIcon = (props: Record<string, unknown>) => unknown;

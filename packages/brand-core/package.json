@@ -1,8 +1,8 @@
 {
   "name": "@hmziq/brand-core",
   "version": "0.0.0",
-  "description": "The hmziq brand, framework-free: theme tokens, color math, the logo recipe, ring art, the Shiki code theme, the Markdown plugins, shared app logic and the site roster. Shared by the Svelte kit, the Astro kit and the design lab.",
-  "license": "MIT",
+  "description": "The hmziq brand, framework-free: theme tokens, color math, the logo recipe, ring art, the Shiki code theme, the Markdown plugins, shared app logic, the site config and opt-in presets. Shared by the Svelte kit, the Astro kit and the design lab.",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hmziqrs/brand.git",
@@ -23,13 +23,18 @@
     "shader-textures",
     "shader-posters.js",
     "shader-posters.d.ts",
+    "shader-posters-lazy.js",
+    "shader-posters-lazy.d.ts",
     "shader-posters-manifest.json",
     "live.css",
     "live-media",
     "live-carousel-scenes.js",
     "live-carousel-scenes.d.ts",
     "live-carousel.css",
-    "material-text.css"
+    "material-text.css",
+    "prose.css",
+    "site-env.d.ts",
+    "icons"
   ],
   "type": "module",
   "exports": {
@@ -40,6 +45,69 @@
     "./glass.css": "./glass.css",
     "./materials.css": "./materials.css",
     "./resolve-title.css": "./resolve-title.css",
+    "./prose.css": "./prose.css",
+    "./site-env.d.ts": "./site-env.d.ts",
+    "./vocabulary": {
+      "types": "./dist/vocabulary.d.ts",
+      "default": "./dist/vocabulary.js"
+    },
+    "./site": {
+      "types": "./dist/site.d.ts",
+      "default": "./dist/site.js"
+    },
+    "./strings": {
+      "types": "./dist/strings.d.ts",
+      "default": "./dist/strings.js"
+    },
+    "./credit": {
+      "types": "./dist/credit.d.ts",
+      "default": "./dist/credit.js"
+    },
+    "./presets/hmziq": {
+      "types": "./dist/presets/hmziq.d.ts",
+      "default": "./dist/presets/hmziq.js"
+    },
+    "./social": {
+      "types": "./dist/social.d.ts",
+      "default": "./dist/social.js"
+    },
+    "./recipes": {
+      "types": "./dist/recipes.d.ts",
+      "default": "./dist/recipes.js"
+    },
+    "./format": {
+      "types": "./dist/format.d.ts",
+      "default": "./dist/format.js"
+    },
+    "./consent": {
+      "types": "./dist/consent.d.ts",
+      "default": "./dist/consent.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./page": {
+      "types": "./dist/page.d.ts",
+      "default": "./dist/page.js"
+    },
+    "./paths": {
+      "types": "./dist/paths.d.ts",
+      "default": "./dist/paths.js"
+    },
+    "./head": {
+      "types": "./dist/head.d.ts",
+      "default": "./dist/head.js"
+    },
+    "./structured-data": {
+      "types": "./dist/structured-data.d.ts",
+      "default": "./dist/structured-data.js"
+    },
+    "./icon-pack": {
+      "types": "./dist/icon-pack.d.ts",
+      "default": "./dist/icon-pack.js"
+    },
+    "./icons/*": "./icons/*",
     "./app/nav": {
       "types": "./dist/app/nav.d.ts",
       "default": "./dist/app/nav.js"
@@ -264,6 +332,14 @@
       "types": "./shader-posters.d.ts",
       "default": "./shader-posters.js"
     },
+    "./shaders/posters-lazy": {
+      "types": "./shader-posters-lazy.d.ts",
+      "default": "./shader-posters-lazy.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
     "./shader-textures/*": "./shader-textures/*",
     "./shaders/source": {
       "types": "./dist/shaders/source.d.ts",
@@ -301,6 +377,7 @@
   },
   "dependencies": {
     "shiki": "4.4.3",
+    "simple-icons": "16.32.0",
     "unist-util-visit": "^5.1.0"
   },
   "peerDependencies": {
@@ -318,6 +395,7 @@
     "@types/three": "^0.184.1",
     "@types/unist": "^3.0.3",
     "@webgpu/types": "^0.1.74",
+    "happy-dom": "^21.0.4",
     "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",

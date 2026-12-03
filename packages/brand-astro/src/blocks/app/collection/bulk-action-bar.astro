@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   count: number;
@@ -49,8 +49,10 @@ const hasActions = Astro.slots.has("actions");
 </div>
 
 <script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
   // The row checkboxes in the form's table frame are the truth; the bar and the toolbar's box
-  // swap places as the selection changes. One delegated pass per page load, so it survives view transitions.
+  // swap places as the selection changes. Each bar is wired once per page, so it survives view transitions.
   type Parts = {
     bar: HTMLElement;
     box: HTMLElement | null;
@@ -124,45 +126,50 @@ const hasActions = Astro.slots.has("actions");
     paint(parts);
   };
 
-  const run = () => {
-    for (const bar of document.querySelectorAll<HTMLElement>("[data-slot='bulk-action-bar']")) {
-      if (bar.dataset.wired === "true") continue;
-      bar.dataset.wired = "true";
-      const parts = partsOf(bar);
-
-      for (const row of parts.rows) row.addEventListener("change", () => paint(parts));
-      parts.header?.addEventListener("change", () => {
-        for (const row of parts.rows) row.checked = parts.header!.checked;
-        paint(parts);
-      });
-      parts.selectAll?.addEventListener("click", () => {
-        for (const row of parts.rows) row.checked = true;
-        if (parts.allIds.length > 0) parts.bar.dataset.allSelected = "true";
-        paint(parts);
-      });
-      parts.clear?.addEventListener("click", () => clear(parts));
+  mountEach<HTMLElement>("[data-slot='bulk-action-bar']", (bar) => {
+    const parts = partsOf(bar);
+    const onRow = () => paint(parts);
+    const onHeader = () => {
+      for (const row of parts.rows) row.checked = parts.header!.checked;
       paint(parts);
-    }
+    };
+    const onSelectAll = () => {
+      for (const row of parts.rows) row.checked = true;
+      if (parts.allIds.length > 0) parts.bar.dataset.allSelected = "true";
+      paint(parts);
+    };
+    const onClear = () => clear(parts);
 
-    // Escape ends the selection while the reader is in the bar or its table. A menu open over either
-    // takes the key itself and closes first.
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      const focused = document.activeElement;
-      if (!focused) return;
-      // The bar, or the table it belongs to (the frame's data-slot is the family's shared name).
-      const inBar = focused.closest("[data-slot='bulk-action-bar']");
-      const inTable = focused.closest('[data-slot="app-table-frame"]');
-      if (!inBar && !inTable) return;
-      const bar = (inBar as HTMLElement) ?? document.querySelector<HTMLElement>("[data-slot='bulk-action-bar']");
-      if (!bar) return;
-      const parts = partsOf(bar);
-      if (parts.rows.some((row) => row.checked)) {
-        event.preventDefault();
-        clear(parts);
-      }
-    });
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+    for (const row of parts.rows) row.addEventListener("change", onRow);
+    parts.header?.addEventListener("change", onHeader);
+    parts.selectAll?.addEventListener("click", onSelectAll);
+    parts.clear?.addEventListener("click", onClear);
+    paint(parts);
+
+    return () => {
+      for (const row of parts.rows) row.removeEventListener("change", onRow);
+      parts.header?.removeEventListener("change", onHeader);
+      parts.selectAll?.removeEventListener("click", onSelectAll);
+      parts.clear?.removeEventListener("click", onClear);
+    };
+  });
+
+  // Escape ends the selection while the reader is in the bar or its table. A menu open over either
+  // takes the key itself and closes first. One listener for the whole session.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const focused = document.activeElement;
+    if (!focused) return;
+    // The bar, or the table it belongs to (the frame's data-slot is the family's shared name).
+    const inBar = focused.closest("[data-slot='bulk-action-bar']");
+    const inTable = focused.closest('[data-slot="app-table-frame"]');
+    if (!inBar && !inTable) return;
+    const bar = (inBar as HTMLElement) ?? document.querySelector<HTMLElement>("[data-slot='bulk-action-bar']");
+    if (!bar) return;
+    const parts = partsOf(bar);
+    if (parts.rows.some((row) => row.checked)) {
+      event.preventDefault();
+      clear(parts);
+    }
+  });
 </script>

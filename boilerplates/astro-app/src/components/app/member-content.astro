@@ -1,14 +1,14 @@
 ---
 import { relativeDate } from "@hmziq/brand-core/app/format";
 import type { Member } from "@hmziq/brand-core/app/demo-data";
-import AppPage from "$brand/blocks/app/shell/app-page.astro";
-import AppPageHeader from "$brand/blocks/app/shell/app-page-header.astro";
-import DetailList from "$brand/blocks/app/details/detail-list.astro";
-import DetailSection from "$brand/blocks/app/details/detail-section.astro";
-import ConfirmAction from "$brand/blocks/app/actions/confirm-action.astro";
-import RecordSheet from "$brand/blocks/app/actions/record-sheet.astro";
-import { Button } from "$brand/starwind/button";
-import { Input } from "$brand/starwind/input";
+import AppPage from "#brand/blocks/app/shell/app-page.astro";
+import AppPageHeader from "#brand/blocks/app/shell/app-page-header.astro";
+import DetailList from "#brand/blocks/app/details/detail-list.astro";
+import DetailSection from "#brand/blocks/app/details/detail-section.astro";
+import ConfirmAction from "#brand/blocks/app/actions/confirm-action.astro";
+import RecordSheet from "#brand/blocks/app/actions/record-sheet.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Input } from "#brand/starwind/input/index.ts";
 
 interface Props {
   member: Member;
@@ -109,7 +109,7 @@ const ROLES: Member["role"][] = ["Owner", "Admin", "Member", "Viewer"];
 
 <script>
   import { actions } from "astro:actions";
-  import { toast } from "$brand/starwind/toast";
+  import { toast } from "#brand/starwind/toast/index.ts";
 
   const run = async (name: keyof typeof actions, posted: FormData) => {
     const outcome = await (actions[name] as (input: FormData) => Promise<{ data?: { ok?: boolean; message?: string }; error?: { message: string } }>)(posted);

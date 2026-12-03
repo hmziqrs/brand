@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from "node:path"
 
 import { color, inBand, readTheme, svgPaint, toHex } from "../packages/brand-core/src/color.ts"
-import { family } from "../packages/brand-core/src/family.ts"
+import { hmziqSites as family } from "../packages/brand-core/src/presets/hmziq.ts"
 import { publicCopies, exportFiles, exportsDir, fileEntry, manifestPath, rendererVersions, root, targetDigest, targets } from "./assets-lib.ts"
 import { packFiles } from "../assets/logos/source/pack.ts"
 import { settings as logosSettings } from "../assets/logos/source/settings.ts"

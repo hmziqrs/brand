@@ -1,6 +1,6 @@
 ---
 import "@hmziq/brand-core/resolve-title.css";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import { titleWords } from "@hmziq/brand-core/motion/resolve-title";
 
 interface Props {
@@ -17,28 +17,14 @@ const words = titleWords(text);
 
 <script>
   import { glowTitle, revealTitle } from "@hmziq/brand-core/motion/resolve-title";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const titles = new WeakMap<HTMLElement, () => void>();
-
-  function init(root: HTMLElement) {
+  mountEach<HTMLElement>("[data-slot='resolve-title']", (root) => {
     const stopReveal = revealTitle(root, () => root.removeAttribute("data-wait"));
     const stopGlow = glowTitle(root);
-    titles.set(root, () => {
+    return () => {
       stopReveal();
       stopGlow();
-    });
-  }
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='resolve-title']")) if (!titles.has(root)) init(root);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='resolve-title']")) {
-      titles.get(root)?.();
-      titles.delete(root);
-    }
+    };
   });
 </script>

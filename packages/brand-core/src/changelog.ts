@@ -5,6 +5,9 @@
  * picture it names. Both kits' release pieces read these.
  */
 
+import { formatDate } from "./format";
+import type { Tone } from "./tones";
+
 export type ChangeItem = string | { text: string; sub: readonly string[] };
 
 export type ChangeGroup = readonly [kind: string, items: readonly ChangeItem[]];
@@ -17,17 +20,25 @@ export type ChangeSpots = Record<string, Record<string, readonly (string | null)
 /** A run of a change's words: plain, `code`, **bold** (with its own runs) or a [link](href). */
 export type ChangeSegment = { kind: "text" | "code" | "bold" | "link"; value: string; href?: string; inner?: ChangeSegment[] };
 
-/** The order kinds take in filters, when a changelog has them. */
-export const KIND_ORDER = ["Added", "Changed", "Fixed", "Removed", "Blog", "CI", "Tests", "Features"];
+/** The order kinds take in filters, when a changelog has them: Keep a Changelog's six first, then this kit's own. */
+export const KIND_ORDER = ["Added", "Changed", "Deprecated", "Removed", "Fixed", "Security", "Blog", "CI", "Tests", "Features"];
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** The color of each kind of change, one per kind on every page. Kinds not listed take a Tag's default. */
+export const KIND_TONE: Record<string, Tone> = {
+	Added: "green",
+	Changed: "blue",
+	Deprecated: "warning",
+	Removed: "red",
+	Fixed: "yellow",
+	Security: "info",
+	Blog: "pink",
+	CI: "teal",
+	Tests: "purple",
+	Features: "orange",
+};
 
 /** "2026-11-03" as "Nov 3, 2026"; a date with no day ("2026-11-XX") as "Nov 2026". */
-export function dateLabel(iso: string): string {
-	const [y, m, d] = iso.split("-");
-	const month = MONTHS[Number(m) - 1] ?? m;
-	return /^\d+$/.test(d ?? "") ? `${month} ${Number(d)}, ${y}` : `${month} ${y}`;
-}
+export const dateLabel = (iso: string): string => formatDate(iso);
 
 /** The date for a `<time datetime>`, without a placeholder day. */
 export const dateTime = (iso: string): string => iso.replace(/-X+$/, "");

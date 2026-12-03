@@ -1,57 +1,87 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
+import * as recipes from "@hmziq/brand-core/recipes";
 import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";
-import { cn } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
-import PageIntro from "$brand/blocks/site/page-intro.astro";
-import BigNumbers from "$brand/blocks/site/big-numbers.astro";
-import ButtonLink from "$brand/blocks/site/button-link.astro";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+import Section from "#brand/blocks/site/section.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import BigNumbers from "#brand/blocks/site/big-numbers.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
 import PastReleases from "./past-releases.astro";
 import ReleaseFilters from "./release-filters.astro";
 import ReleasePicture from "./release-picture.astro";
 import ReleaseTimeline from "./release-timeline.astro";
 import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo } from "./types";
 
-interface Props {
-  releases: Release[];
-  title: string;
-  accent?: string;
-  lede: string;
-  /** Big numbers under the intro: `[value, label]`. */
-  numbers?: [string, string][];
-  filters?: boolean;
-  /** How many releases stay open; the rest fold to their first change. */
-  open?: number;
-  spots?: ChangeSpots;
-  pictures?: Record<string, ReleasePictureInfo>;
-  links?: ReleaseLink[];
-  search?: string;
-  class?: string;
-}
+type Props = Root<
+  "div",
+  {
+    releases: Release[];
+    /** The page's h1. Leave it out with `bare`. */
+    title?: string;
+    accent?: string;
+    lede?: string;
+    /** Big numbers under the intro: `[value, label]`. */
+    numbers?: [string, string][];
+    filters?: boolean;
+    /** How many releases stay open; the rest fold to their first change. */
+    open?: number;
+    spots?: ChangeSpots;
+    pictures?: Record<string, ReleasePictureInfo>;
+    links?: ReleaseLink[];
+    search?: string;
+    /** Only the numbers, filters and timeline, with no title or Section of its own: for a page that has its own (SitePage). */
+    bare?: boolean;
+    /** The "Latest v1.2 · Nov 3, 2026" line under the lede. Default true. */
+    latest?: boolean;
+  }
+>;
 
-const { releases, title, accent, lede, numbers, filters = false, open = 4, spots, pictures = {}, links, search, class: className } = Astro.props;
+const {
+  releases,
+  title,
+  accent,
+  lede,
+  numbers,
+  filters = false,
+  open = 4,
+  spots,
+  pictures = {},
+  links,
+  search,
+  bare = false,
+  latest: latestLine = true,
+  class: className,
+  ...rest
+} = Astro.props;
 
 const latest = releases[0];
 const folds = Math.max(0, releases.length - open);
-const at = accent ? title.indexOf(accent) : -1;
-const parts = at < 0 || !accent ? [title, "", ""] : [title.slice(0, at), accent, title.slice(at + accent.length)];
 const custom = Astro.slots.has("default");
 const shown = Object.keys(pictures).filter((v) => custom && releases.findIndex((r) => r.v === v) >= 0);
 const art: Record<string, string> = Object.fromEntries(await Promise.all(shown.map(async (v) => [v, await Astro.slots.render("default", [v])])));
+const intro = !bare && title !== undefined;
+const Wrap = bare ? "div" : Section;
 ---
 
-<div data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn("pt-14 pb-24 md:pt-20 md:pb-32", className)}>
-  <Container size="wide">
-    <PageIntro class="max-w-3xl">
-      <Fragment slot="title">{parts[0]}{parts[1] && <span class="text-primary">{parts[1]}</span>}{parts[2]}</Fragment>
-      <Fragment slot="lede"><span class="text-foreground/90">{lede}</span></Fragment>
-      {latest && <p class="text-sm text-muted-foreground">Latest <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>}
-    </PageIntro>
-    {numbers && <BigNumbers items={numbers} class="mt-14 md:mt-20" />}
-    {filters && <ReleaseFilters releases={releases} folds={folds} search={search} class="mt-14 md:mt-16" />}
-  </Container>
+<Wrap data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn(bare && "flex flex-col gap-10", className)} {...rest}>
+  {
+    intro && (
+      <PageIntro title={title} accent={accent} lede={lede}>
+        {latestLine && latest && (
+          <p data-slot="release-latest" class={recipes.type.small}>
+            Latest <span class="font-medium text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time>
+          </p>
+        )}
+      </PageIntro>
+    )
+  }
+  {numbers && <BigNumbers items={numbers} />}
+  {filters && <ReleaseFilters releases={releases} folds={folds} search={search} />}
 
-  <Container size="wide" class={filters ? "mt-12" : "mt-14 md:mt-20"}>
+  <div class="flex flex-col">
     <ReleaseTimeline releases={releases} rail latest={latest?.v}>
       {(r: Release, i: number) => {
         const folded = i >= open;
@@ -63,7 +93,7 @@ const art: Record<string, string> = Object.fromEntries(await Promise.all(shown.m
             </div>
             {pic && (
               <div data-release-picture hidden={folded} class="contents">
-                <ReleasePicture tag={pic.tag} caption={pic.caption} drawing={pic.drawing} class="lg:sticky lg:top-24">
+                <ReleasePicture tag={pic.tag} caption={pic.caption} drawing={pic.drawing} class="lg:sticky lg:top-[calc(var(--nav-h,0px)+2rem)]">
                   <Fragment set:html={art[r.v]} />
                 </ReleasePicture>
               </div>
@@ -72,13 +102,13 @@ const art: Record<string, string> = Object.fromEntries(await Promise.all(shown.m
         );
       }}
     </ReleaseTimeline>
-    <p data-release-empty hidden class="text-lg text-foreground">No change matches “<span data-q></span>”<span data-in></span>.</p>
+    <p data-release-empty data-in-words={site.strings.changelog.in} hidden class="text-lg text-foreground">{site.strings.changelog.empty} “<span data-q></span>”<span data-in></span>.</p>
 
     {
       links && links.length > 0 && (
         <div class="mt-16 flex flex-wrap gap-3 pl-9 md:mt-20 md:pl-12">
           {links.map((l, i) => (
-            <ButtonLink href={l.href} size="lg" variant={i ? "outline" : undefined} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>
+            <ButtonLink href={l.href} size="lg" variant={i ? "outline" : undefined} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}>
               {l.label}
               {l.external && <ArrowUpRight class="lucide" />}
             </ButtonLink>
@@ -86,14 +116,13 @@ const art: Record<string, string> = Object.fromEntries(await Promise.all(shown.m
         </div>
       )
     }
-  </Container>
-</div>
+  </div>
+</Wrap>
 
 <script>
+  import { mountEach } from "@hmziq/brand-core/page";
   import { applyReleases, wireReleases } from "./release-list";
 
-  const run = () => document.querySelectorAll<HTMLElement>("[data-slot='release-timeline-page'][data-releases]").forEach(applyReleases);
   wireReleases();
-  document.addEventListener("astro:page-load", run);
-  run();
+  mountEach<HTMLElement>("[data-slot='release-timeline-page'][data-releases]", (root) => applyReleases(root));
 </script>

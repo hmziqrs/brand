@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Inbox } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import IconTile from "$brand/components/icon-tile.astro";
-import Rings from "$brand/components/rings.astro";
-import type { AstroPiece } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import IconTile from "#brand/components/icon-tile.astro";
+import Rings from "#brand/components/rings.astro";
+import type { AstroPiece } from "#brand/utils.ts";
 
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   /** The icon the tile holds, as a Lucide component. Inbox when left out. */
@@ -14,12 +14,18 @@ interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   /** The seed the rings draw from, when art is "rings". */
   seed?: string;
   title: string;
+  /** The title's element: a heading when the empty state is a section of its own, a paragraph inside a card. */
+  as?: "h2" | "h3" | "p";
+  /** One or two sentences under the title. For a sentence with a link in it, use the `lede` slot instead. */
+  lede?: string;
+  /** @deprecated Use `lede`. */
   description?: string;
   /** "page" fills a page's content area, "section" one section, "compact" a slot in a card. */
   size?: "page" | "section" | "compact";
 }
 
-const { icon, art = "icon", seed = "sightline", title, description, size = "page", class: className, ...rest } = Astro.props;
+const { icon, art = "icon", seed = "sightline", title, as: Title = "p", lede, description, size = "page", class: className, "data-slot": slot = "empty-state", ...rest } = Astro.props as Props & { "data-slot"?: string };
+const text = lede ?? description;
 
 const Art = icon ?? Inbox;
 
@@ -32,7 +38,7 @@ const titleSizes = {
 ---
 
 <div
-  data-slot="empty-state"
+  data-slot={slot}
   class={cn(
     "flex w-full min-w-0 flex-1 flex-col items-center justify-center text-center",
     art === "rings" && "flex-row text-left",
@@ -53,8 +59,18 @@ const titleSizes = {
     )
   }
   <div class={cn("flex min-w-0 max-w-sm flex-col gap-2", art === "rings" && "items-start")}>
-    <p class={titleSizes[size]}>{title}</p>
-    {description && <p class="text-sm/relaxed text-muted-foreground">{description}</p>}
+    <Title class={titleSizes[size]}>{title}</Title>
+    {
+      text ? (
+        <p class="text-sm/relaxed text-muted-foreground">{text}</p>
+      ) : (
+        Astro.slots.has("lede") && (
+          <p class="text-sm/relaxed text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4">
+            <slot name="lede" />
+          </p>
+        )
+      )
+    }
     {
       Astro.slots.has("actions") && (
         <div class={cn("mt-2 flex flex-wrap gap-2", art === "rings" ? "justify-start" : "justify-center")}>

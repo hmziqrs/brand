@@ -1,7 +1,7 @@
 ---
-import { cn } from "$brand/utils";
-import CommandBox from "$brand/components/command-box.astro";
-import Container from "$brand/blocks/site/container.astro";
+import { cn } from "#brand/utils.ts";
+import CommandBox from "#brand/components/command-box.astro";
+import Container from "#brand/blocks/site/container.astro";
 import AccentTitle from "./accent-title.astro";
 
 interface Props {
@@ -14,6 +14,10 @@ interface Props {
   class?: string;
 }
 
+/**
+ * Slots: stage, eyebrow, actions, note, visual. `eyebrow` renders under the lede (a tag, a release
+ * link): nothing sits above the page's h1.
+ */
 const { title, accent, lede, install, installLabel, layout = "split", class: className } = Astro.props;
 const centered = layout === "centered";
 const stage = Astro.slots.has("stage");
@@ -44,13 +48,13 @@ const stage = Astro.slots.has("stage");
     class={cn(centered ? "pt-16 pb-16 lg:pt-20" : "grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-28")}
   >
     <div class={cn("min-w-0", centered && "mx-auto flex max-w-[52rem] flex-col items-center text-center")}>
-      {Astro.slots.has("eyebrow") && <div class="mb-7"><slot name="eyebrow" /></div>}
       <AccentTitle
         title={title}
         accent={accent}
         class={cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display")}
       />
       <p class={cn("mt-7 text-[clamp(18px,1.6vw,21px)] text-pretty text-foreground/90 [line-height:1.5]", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]")}>{lede}</p>
+      {Astro.slots.has("eyebrow") && <div class={cn("mt-6", centered && "flex justify-center")}><slot name="eyebrow" /></div>}
       {Astro.slots.has("actions") && <div class={cn("mt-9 flex flex-wrap gap-3", centered && "justify-center")}><slot name="actions" /></div>}
       {
         install && (

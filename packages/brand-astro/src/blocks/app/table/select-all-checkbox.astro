@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Check, Minus } from "@lucide/astro";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 interface Props extends Omit<HTMLAttributes<"input">, "type" | "checked"> {
   checked?: boolean;

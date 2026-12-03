@@ -190,18 +190,46 @@ export function ingotScrim(material: string): { center: number; edge: number } {
   return { center: f(center), edge: f(center * 0.38) }
 }
 
-export function ingotStyle(material: string, src: string, size = 20): Record<string, string> {
+/**
+ * Each initiative metal as one flat color: the average of the part of its poster
+ * an ingot shows. Marks at 24px and under wear it instead of the texture (BRAND.md).
+ */
+const ingotToneByMaterial: Record<string, string> = {
+  "copper-sweep": "rgb(185 112 66)",
+  "brushed-alloy": "rgb(53 53 51)",
+  "oxide-bloom": "rgb(132 80 48)",
+  "carbon-twill": "rgb(23 23 23)",
+}
+
+/** The size at and under which an ingot drops its texture for the metal's flat tone. */
+export const INGOT_FLAT_MAX = 24
+
+/** A material's flat tone, for marks too small to show its texture. */
+export const ingotTone = (material: string): string => ingotToneByMaterial[material] ?? "rgb(64 64 64)"
+
+/**
+ * The stamped-ingot look for a mark: the material under a radial scrim with a milled rim.
+ * At `INGOT_FLAT_MAX` (24px) and under the texture becomes the metal's flat tone, so a
+ * small mark loads no image; `src` is only read above that size.
+ */
+export function ingotStyle(material: string, src: string | undefined, size = 20): Record<string, string> {
   const { center, edge } = ingotScrim(material)
   const scrim = `radial-gradient(circle at 50% 50%, rgb(0 0 0 / ${center}) 8%, rgb(0 0 0 / ${edge}) 100%)`
-  const styles: Record<string, string> = {
-    backgroundImage: `${scrim}, url(${JSON.stringify(src)})`,
-    backgroundSize: "100% 100%, auto 182%",
-    backgroundPosition: "0 0, 0% 0%",
-    backgroundRepeat: "no-repeat",
-    backgroundColor: "rgb(10 10 10)",
-    color: "rgb(250 250 250)",
-    boxShadow: "inset 1px 1px 0 rgb(255 255 255 / 0.26), inset -1px -1px 0 rgb(0 0 0 / 0.42)",
-  }
+  const flat = size <= INGOT_FLAT_MAX || !src
+  const styles: Record<string, string> = flat
+    ? {
+        backgroundImage: scrim,
+        backgroundColor: ingotTone(material),
+      }
+    : {
+        backgroundImage: `${scrim}, url(${JSON.stringify(src)})`,
+        backgroundSize: "100% 100%, auto 182%",
+        backgroundPosition: "0 0, 0% 0%",
+        backgroundRepeat: "no-repeat",
+        backgroundColor: "rgb(10 10 10)",
+      }
+  styles.color = "rgb(250 250 250)"
+  styles.boxShadow = "inset 1px 1px 0 rgb(255 255 255 / 0.26), inset -1px -1px 0 rgb(0 0 0 / 0.42)"
   if (size > 20) {
     styles.textShadow = "0 0.012em 0.045em rgb(0 0 0 / 0.55)"
   }

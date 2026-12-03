@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ArrowLeft, ChevronRight } from "@lucide/astro";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import { isActive } from "@hmziq/brand-core/app/nav";
-import Tag from "$brand/components/tag.astro";
+import Tag from "#brand/components/tag.astro";
 import type { Crumb } from "./types";
 
 interface Props extends HTMLAttributes<"header"> {

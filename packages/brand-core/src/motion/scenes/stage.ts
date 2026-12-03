@@ -167,7 +167,7 @@ function materialsOf(object: Object3D) {
 }
 
 /** Mounts a scene into `host`, filling it. Returns null when WebGL isn't there. */
-export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "hmziq", still, settings }: SceneOptions = {}): SceneHandle | null {
+export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "brand", still, settings }: SceneOptions = {}): SceneHandle | null {
   let renderer: WebGLRenderer
   try {
     renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" })

@@ -1,22 +1,25 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 import PictureCard, { type PictureItem } from "./picture-card.astro";
 
-interface Props {
-  items: PictureItem[];
-  href?: string;
-  /** The pills' label for screen readers ("Where it runs"); set it to show the pills. */
-  filter?: string;
-  all?: string;
-  class?: string;
-}
+type Props = Root<
+  "div",
+  {
+    items: readonly PictureItem[];
+    href?: string;
+    /** The pills' label for screen readers ("Where it runs"); set it to show the pills. */
+    filter?: string;
+    all?: string;
+  }
+>;
 
-const { items, href = "#", filter, all = "All", class: className } = Astro.props;
+const { items, href = "#", filter, all = "All", class: className, ...rest } = Astro.props;
 const groups = [all, ...new Set(items.map((p) => p.group).filter((g): g is string => !!g))];
 const count = (g: string) => (g === all ? items.length : items.filter((p) => p.group === g).length);
 ---
 
-<div data-slot="picture-grid" data-all={all} class={cn("flex min-w-0 flex-col gap-8", className)}>
+<div data-slot="picture-grid" data-all={all} class={cn("flex min-w-0 flex-col gap-8", className)} {...rest}>
   {
     filter && (
       <div role="radiogroup" aria-label={filter} class="flex flex-wrap gap-1.5">
@@ -29,7 +32,7 @@ const count = (g: string) => (g === all ? items.length : items.filter((p) => p.g
             class="group/pill inline-flex h-9 items-center gap-2 rounded-full px-4 text-[14px] text-foreground ring-1 ring-foreground/15 transition-colors outline-none not-aria-checked:hover:ring-foreground/35 focus-visible:ring-3 focus-visible:ring-ring/50 aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:ring-primary"
           >
             {g}
-            <span class="font-mono text-[11px] text-muted-foreground group-aria-checked/pill:text-inherit group-aria-checked/pill:opacity-80">{count(g)}</span>
+            <span class="text-xs text-muted-foreground tabular-nums group-aria-checked/pill:text-inherit group-aria-checked/pill:opacity-80">{count(g)}</span>
           </button>
         ))}
       </div>
@@ -39,7 +42,7 @@ const count = (g: string) => (g === all ? items.length : items.filter((p) => p.g
     {
       items.map((p) => (
         <div data-picture-item data-group={p.group} class="flex min-w-0">
-          <PictureCard title={p.title} dek={p.dek} meta={p.meta} tag={p.tag} art={p.art} href={p.href ?? href} class="w-full" />
+          <PictureCard title={p.title} summary={p.summary ?? p.dek} meta={p.meta} tag={p.tag} image={p.image} art={p.art} href={p.href ?? href} as="h3" class="w-full" />
         </div>
       ))
     }

@@ -41,3 +41,27 @@ export const textTone: Record<Tone, string> = {
   info: "text-info",
   destructive: "text-destructive",
 }
+
+/**
+ * The colors a topic (category) can take: supporting hues that are never a
+ * status color, so a topic never reads as success, warning or an error.
+ */
+export type CategoryTone = "teal" | "purple" | "pink"
+
+export const categoryTones: readonly CategoryTone[] = ["teal", "purple", "pink"]
+
+/** FNV-1a over the lowercased, trimmed name: the same name gets the same color on every page and every build. */
+function nameHash(name: string): number {
+  let h = 0x811c9dc5
+  for (const ch of name.trim().toLowerCase()) {
+    h ^= ch.codePointAt(0) ?? 0
+    h = Math.imul(h, 0x01000193)
+  }
+  return h >>> 0
+}
+
+/** A topic's color, picked from `palette` by its name. Stable across builds; never outside the palette. */
+export function toneFor(name: string, palette: readonly CategoryTone[] = categoryTones): CategoryTone {
+  const tones = palette.length ? palette : categoryTones
+  return tones[nameHash(name) % tones.length]
+}

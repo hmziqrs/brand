@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
 	import Container from "./container.svelte";
@@ -10,8 +11,14 @@
 	import Tag from "$brand/components/tag.svelte";
 	import StatTile from "$brand/components/stat-tile.svelte";
 	import type { ContactDirectData } from "./company-types.js";
+	import { brandSite } from "$brand/site.js";
 
-	let { data, class: className }: { data: ContactDirectData; class?: string } = $props();
+	let {
+		data,
+		/** The two-letter mark beside the person. Default: the site config's author symbol. `false` or none: no mark. */
+		symbol = brandSite().author?.symbol,
+		class: className,
+	}: { data: ContactDirectData; symbol?: string | false; class?: string } = $props();
 </script>
 
 <div data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>
@@ -20,7 +27,7 @@
 			<h1 class="text-title font-semibold text-foreground">{data.title}</h1>
 			<p class="mt-8 max-w-[34rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{data.lede}</p>
 			<OutlineCard class="mt-10 w-full max-w-[30rem] flex-row items-center gap-4 px-5 py-4.5">
-				<Mark symbol="Hq" size={56} />
+				{#if symbol}<Mark {symbol} size={56} />{/if}
 				<div class="flex min-w-0 flex-col gap-1.5">
 					<b class="font-medium">{data.person.name}</b>
 					<span class="text-[0.875rem] text-foreground/80">
@@ -43,7 +50,7 @@
 
 	<Container size="wide" class="mt-24 md:mt-32">
 		<section data-slot="fact-tiles" aria-label={data.facts.kicker}>
-			<p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">{data.facts.kicker}</p>
+			<p class={type.kicker}>{data.facts.kicker}</p>
 			<div class="mt-6 grid gap-4 md:grid-cols-3">
 				{#each data.facts.items as f (f.value)}
 					<StatTile value={f.value} label={f.label} tone={f.oxide ? "oxide" : "outline"} rings={f.oxide ? data.facts.seed : undefined} class="[&>p:first-of-type]:text-figure" />

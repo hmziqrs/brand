@@ -9,7 +9,7 @@ import { buildItems, kebab, readJson, walkFiles, writeJson, abs, rel, type Seed 
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
-type Piece = { name: string; group: string; svelteFile?: string; astroFile?: string | null };
+type Piece = { name: string; group: string; svelteFile?: string; astroFile?: string | null; pending?: "svelte" | "astro" };
 type PieceSeed = Seed & { piece: Piece };
 type StockSeed = Seed & { dir: string; kind: "stock-svelte" | "stock-astro" };
 type Label = { kind?: string; group?: string; dir?: string; folder?: string };
@@ -27,11 +27,16 @@ function versionsFor(pkgPath: string): Record<string, string | undefined> {
   return { ...pkg.devDependencies, ...pkg.dependencies, core: coreVersion, three: core.peerDependencies?.three };
 }
 
-function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefined, stockDir: string): PieceSeed[] {
+// `kit` names which kit this is: a piece pending there (scripts/pieces.json `pending`) gets no item yet.
+function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefined, stockDir: string, kit: "svelte" | "astro"): PieceSeed[] {
+  const skipped = roster.filter((piece) => piece.pending === kit).length;
+  if (skipped) console.log(`${kit}: ${skipped} piece${skipped === 1 ? "" : "s"} pending, no item yet`);
   return roster
-    .filter((piece) => piece.svelteFile && piece.svelteFile !== "not yet")
+    .filter((piece) => piece.pending !== kit)
+    .filter((piece) => piece.pending === "svelte" || (piece.svelteFile && piece.svelteFile !== "not yet"))
     .flatMap((piece): PieceSeed[] => {
       const file = fileOf(piece);
+      if (!file || file === "not yet") return [];
       if (file.startsWith(`${stockDir}/`)) {
         return [];
       }
@@ -60,7 +65,8 @@ function stockSeedsFor(kitSrc: string, stockDir: string, prefix: string): (Seed 
 // anything else -> its folder path, kebab'd.
 const catchAllName = (kitSrc: string) => (file: string): string => {
   const segments = rel(kitSrc, file).split("/").slice(0, -1);
-  return segments.reverse().map(kebab).join("-");
+  // A file at the kit root has no folder to name its item after.
+  return segments.reverse().map(kebab).join("-") || "kit-root";
 };
 
 // Shared helpers beside a folder's pieces get their own item: a piece depending back on a sibling through them
@@ -88,7 +94,7 @@ function describe(kind: string | undefined, info: Label): string {
     case "stock-astro":
       return `Starwind UI's ${info.dir}, vendored with the brand's changes (packages/brand-astro/README.md).`;
     case "utils":
-      return "The kit's shared utilities: cn() and styleText().";
+      return "The kit's shared utilities: cn() and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).";
     case "kit":
       return "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.";
     case "piece":
@@ -112,7 +118,7 @@ function generateSvelte(): number {
   const kitRoot = `${root}/packages/brand-svelte`;
   const src = `${kitRoot}/src/lib`;
   const stockSeeds: StockSeed[] = stockSeedsFor(src, "ui", "ui-").map((s) => ({ ...s, kind: "stock-svelte" }));
-  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.svelteFile, "ui");
+  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.svelteFile, "ui", "svelte");
   // blocks/**/stories-data.ts ships in no registry item: only stories import it.
   const exclude = (file: string): boolean => file.endsWith(".stories.svelte") || basename(file).startsWith("stories-data");
   const helperSeeds = folderHelperSeedsFor(
@@ -160,7 +166,7 @@ function generateAstro(): number {
   const kitRoot = `${root}/packages/brand-astro`;
   const src = `${kitRoot}/src`;
   const stockSeeds: StockSeed[] = stockSeedsFor(src, "starwind", "starwind-").map((s) => ({ ...s, kind: "stock-astro" }));
-  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"), "starwind");
+  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro"), "starwind", "astro");
   const helperSeeds = folderHelperSeedsFor(
     src,
     new Set(pieceSeeds.map((seed) => rel(src, seed.files[0]))),
@@ -172,10 +178,14 @@ function generateAstro(): number {
     codeExtensions: [".astro", ".ts", ".js", ".css", ".mjs"],
     exclude: () => false,
     versions: versionsFor(`${kitRoot}/package.json`),
-    baseSeeds: [{ name: "utils", files: [abs(src, "utils.ts")] }, ...helperSeeds],
+    // The root files every piece imports (types, base paths, the site config and its module types) ride with utils, so no
+    // piece owns them and two pieces never depend on each other through them.
+    baseSeeds: [{ name: "utils", files: ["utils.ts", "types.ts", "paths.ts", "site.ts", "env.d.ts"].map((file) => abs(src, file)).filter((file) => existsSync(file)) }, ...helperSeeds],
     stockSeeds,
     pieceSeeds,
-    finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), abs(src, "styles/kit.css")] }],
+    // The kit item carries the stylesheet entry (index.css pulls in fonts.css, kit.css and the
+    // sources.css fallback) so a copied kit has the same one-line CSS import as a linked one.
+    finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), ...["kit.css", "index.css", "fonts.css", "sources.css"].map((file) => abs(src, `styles/${file}`))] }],
     catchAllName: catchAllName(src),
   });
 

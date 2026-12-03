@@ -1,5 +1,6 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
 import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize";
 import { nextCodeId } from "./code-id";
 import CodeTokens from "./code-tokens.astro";
@@ -29,7 +30,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
     bar && (
       <div class="flex h-10 items-center justify-between gap-4 border-b pr-1.5 pl-3.5">
         {files ? (
-          <div role="tablist" aria-label="Versions" class="-ml-2 flex gap-1">
+          <div role="tablist" aria-label={site.strings.code.versions} class="-ml-2 flex gap-1">
             {panels.map((f, i) => (
               <button
                 type="button"

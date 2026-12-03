@@ -1,13 +1,18 @@
 ---
-import { cn } from "$brand/utils";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 
-interface Props {
-  class?: string;
-}
+/**
+ * A small muted caption: the date beside a release, the line over a demo.
+ * It is never a page's eyebrow: nothing sits above an h1. For a line over a
+ * section's h2, use SectionHead's `kicker`.
+ */
+type Props = Root<"p">;
 
 const { class: className, ...rest } = Astro.props;
 ---
 
-<p class={cn("text-[0.8125rem] text-muted-foreground", className)} {...rest}>
+<p data-slot="kicker" class={cn(recipes.type.small, className)} {...rest}>
   <slot />
 </p>

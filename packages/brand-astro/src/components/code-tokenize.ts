@@ -8,20 +8,20 @@ import python from "shiki/langs/python.mjs";
 import rust from "shiki/langs/rust.mjs";
 import toml from "shiki/langs/toml.mjs";
 import typescript from "shiki/langs/typescript.mjs";
-import { hmziqCode } from "@hmziq/brand-core/code-theme";
+import { brandCode } from "@hmziq/brand-core/code-theme";
 
 export type CodeLanguage = "bash" | "css" | "html" | "json" | "python" | "rust" | "toml" | "typescript" | "text";
 export type Token = { content: string; color?: string };
 
 const highlighter = createHighlighterCoreSync({
-  themes: [hmziqCode],
+  themes: [brandCode],
   langs: [bash, css, html, json, python, rust, toml, typescript],
   engine: createJavaScriptRegexEngine(),
 });
 
 export function tokenize(code: string, lang: CodeLanguage): Token[][] {
   if (lang === "text") return code.split("\n").map((line) => [{ content: line }]);
-  return highlighter.codeToTokens(code, { lang, theme: "hmziq" }).tokens;
+  return highlighter.codeToTokens(code, { lang, theme: "brand" }).tokens;
 }
 
 export type CodeFile = { label: string; code: string; lang?: CodeLanguage };

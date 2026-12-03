@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import Marker from "$brand/components/marker.astro";
-import Notice from "$brand/components/notice.astro";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Marker from "#brand/components/marker.astro";
+import Notice from "#brand/components/notice.astro";
 
 interface Props extends HTMLAttributes<"div"> {
   dirty: boolean;
@@ -77,11 +77,14 @@ const hasCancel = Astro.slots.has("cancel");
 </div>
 
 <script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
   // The browser can see what the server could not: whether the form is dirty. Once it can, Save stands
   // down while the form is clean, unless a server error is showing. A form without the page's data-clean mark
   // keeps the state the server rendered (Save enabled, so a page with no JavaScript can still save).
-  const watch = (foot: HTMLElement): (() => void) => {
-    const noop = () => {};
+  // Returns the sync function and the cleanup that disconnects the observers.
+  const watch = (foot: HTMLElement): { sync: () => void; stop: () => void } => {
+    const noop = { sync: () => {}, stop: () => {} };
     const save = foot.querySelector<HTMLButtonElement>("[data-form-actions-save]");
     if (!save) return noop;
     const formId = save.getAttribute("form");
@@ -101,26 +104,37 @@ const hasCancel = Astro.slots.has("cancel");
       dirtyLine?.classList.toggle("hidden", !unsaved || showingSaved);
     };
 
-    new MutationObserver(sync).observe(form, { attributes: true, attributeFilter: ["data-clean"] });
-    new MutationObserver(sync).observe(foot, { attributes: true, attributeFilter: ["data-dirty"] });
+    const onForm = new MutationObserver(sync);
+    const onFoot = new MutationObserver(sync);
+    onForm.observe(form, { attributes: true, attributeFilter: ["data-clean"] });
+    onFoot.observe(foot, { attributes: true, attributeFilter: ["data-dirty"] });
     sync();
-    return sync;
+    return {
+      sync,
+      stop: () => {
+        onForm.disconnect();
+        onFoot.disconnect();
+      },
+    };
   };
 
-  const clearSaved = (foot: HTMLElement, sync: () => void) => {
+  // Returns the cleanup that cancels the pending removal.
+  const clearSaved = (foot: HTMLElement, sync: () => void): (() => void) | undefined => {
     const saved = foot.querySelector<HTMLElement>("[data-form-actions-saved]");
     if (!saved) return;
-    window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       saved.remove();
       sync();
     }, 4000);
+    return () => window.clearTimeout(timer);
   };
 
-  const run = () => {
-    for (const foot of document.querySelectorAll<HTMLElement>("[data-slot='form-actions']")) {
-      clearSaved(foot, watch(foot));
-    }
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+  mountEach<HTMLElement>("[data-slot='form-actions']", (foot) => {
+    const { sync, stop } = watch(foot);
+    const cancel = clearSaved(foot, sync);
+    return () => {
+      stop();
+      cancel?.();
+    };
+  });
 </script>

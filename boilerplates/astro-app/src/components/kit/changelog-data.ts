@@ -1,5 +1,5 @@
 import { kindCount } from "@hmziq/brand-core/changelog";
-import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo } from "$brand/blocks/content/types";
+import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo } from "#brand/blocks/content/types.ts";
 
 export const blogReleases: Release[] = [
 	{
@@ -63,7 +63,7 @@ export const multiReleases: Release[] = [
 				[
 					'The monthly model-review workflow now links to the live Xiaomi MiMo Claude Code page and includes the Fable and effort checks.',
 					'Environment-variable documentation now matches current Claude Code behavior for `API_TIMEOUT_MS`, `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`, `CLAUDE_CODE_MAX_CONTEXT_TOKENS`, `CLAUDE_CODE_SUBAGENT_MODEL`, and `ANTHROPIC_AUTH_TOKEN`. DeepSeek and Kimi notes no longer claim their fixed thinking budgets are provider-side limits.',
-					'README now separates `doctor check` from `doctor fix` and shows the POSIX shell wrapper that claude-multi actually generates.',
+					'README now separates `doctor check` from `doctor fix` and shows the POSIX shell wrapper that relay actually generates.',
 					'The Xiaomi MiMo provider page links to the live `platform.xiaomimimo.com` signup page, and the MiniMax, GLM, Kimi, and DeepSeek source links use their canonical URLs.',
 				]
 			],
@@ -90,7 +90,7 @@ export const multiReleases: Release[] = [
 			[
 				'Blog',
 				[
-					'Blog post: [claude-multi drops Deno support](https://claude-multi.hmziq.xyz/blog/deno-support-removed/)',
+					'Blog post: [relay drops Deno support](https://relay.acme.test/blog/deno-support-removed/)',
 				]
 			],
 		]
@@ -105,9 +105,9 @@ export const multiReleases: Release[] = [
 					'**Provider templates refreshed for the October 2026 model lineups.** GLM now follows Z.ai\'s official Claude Code mapping: `glm-5.3[1m]` for opus and sonnet, `glm-5.3-flash[1m]` for haiku. GLM-5-Turbo is no longer a Coding Plan tier. MiniMax moves to `MiniMax-M3.1-Flash[1m]` in every slot. DeepSeek moves to `deepseek-flash[1m]` for opus, sonnet, and primary, with `deepseek-flash` for haiku and subagents. Kimi uses standard `kimi-k3.1-pro[1m]` in every slot, with Highspeed available as an optional faster tier. MiMo stays on V2.6 Pro and Flash.',
 					'**Qwen templates updated.** Pay-as-you-go uses `qwen3.8-max`, `qwen3.7-plus`, and `qwen3.8-flash`. The Coding Plan uses `qwen3.7-plus` in every slot because Qwen3.8 is not included in that plan. The retired `qwen3-coder-next` and `qwen3-coder-plus` IDs are gone.',
 					'**Output and context variables corrected.** Templates now use `CLAUDE_CODE_MAX_OUTPUT_TOKENS` instead of the inert `MAX_OUTPUT_TOKENS`, set `CLAUDE_CODE_MAX_CONTEXT_TOKENS` where needed, and use `CLAUDE_CODE_EFFORT_LEVEL` instead of undocumented effort variables. Deprecated `ANTHROPIC_SMALL_FAST_MODEL` entries are removed during sync.',
-					'Existing instances pick up the new mappings through the template drift check. Run `claude-multi doctor check` to see the change, then `claude-multi doctor fix` to apply it. API keys and user-tuned values are preserved.',
+					'Existing instances pick up the new mappings through the template drift check. Run `relay doctor check` to see the change, then `relay doctor fix` to apply it. API keys and user-tuned values are preserved.',
 					'Provider pages, docs, FAQ, and the environment-variable reference now match the shipped templates.',
-					'**Node.js 22 or newer is required.** Ink 7 does not support Node 18 or 20. Bun 1+ remains supported, and npm and pnpm work on Node 22+. The advertised Deno install path was removed because the package launcher is a POSIX shell script and `deno install -g npm:claude-multi` cannot execute it.',
+					'**Node.js 22 or newer is required.** Ink 7 does not support Node 18 or 20. Bun 1+ remains supported, and npm and pnpm work on Node 22+. The advertised Deno install path was removed because the package launcher is a POSIX shell script and `deno install -g npm:relay` cannot execute it.',
 					'The npm package no longer installs the Astro site dependencies. They moved to `devDependencies`, so a global install pulls only the CLI bundle.',
 					'Added a `prepack` build and a test gate to the publish workflow, so a manual publish cannot ship an untested or unbuilt tarball.',
 				]
@@ -115,14 +115,14 @@ export const multiReleases: Release[] = [
 			[
 				'Fixed',
 				[
-					'`claude-multi add --config <dir>` now uses the supplied directory. It previously joined the path under `~/.claude-` and created an unintended nested directory.',
+					'`relay add --config <dir>` now uses the supplied directory. It previously joined the path under `~/.claude-` and created an unintended nested directory.',
 				]
 			],
 			[
 				'Blog',
 				[
-					'Blog post: [A Claude Code MCP workflow that actually runs](https://claude-multi.hmziq.xyz/blog/claude-code-mcp-workflow-automation/)',
-					'Blog post: [A reproducible LLM routing setup for Claude Code](https://claude-multi.hmziq.xyz/blog/llm-cost-optimization-routing/)',
+					'Blog post: [A Claude Code MCP workflow that actually runs](https://relay.acme.test/blog/claude-code-mcp-workflow-automation/)',
+					'Blog post: [A reproducible LLM routing setup for Claude Code](https://relay.acme.test/blog/llm-cost-optimization-routing/)',
 				]
 			],
 		]
@@ -146,7 +146,7 @@ export const multiReleases: Release[] = [
 			[
 				'Fixed',
 				[
-					'Existing instances can now pick up provider template changes. `claude-multi doctor check` spots model and structural environment values that differ from the current template, even when the stored migration version is current. Run `claude-multi doctor fix` to back up the instance settings and apply the update.',
+					'Existing instances can now pick up provider template changes. `relay doctor check` spots model and structural environment values that differ from the current template, even when the stored migration version is current. Run `relay doctor fix` to back up the instance settings and apply the update.',
 					'The GLM 5.3 mapping now reaches existing GLM instances. Model slots update to `glm-5.3[1m]`; a legacy `MAX_OUTPUT_TOKENS=64000` becomes `128000`; obsolete GLM auto-compaction overrides are removed. MiniMax instances still using the old 64K output limit move to 512K.',
 					'Provider detection now accepts endpoints with a trailing slash, so a valid edited GLM URL does not cause template sync to be skipped.',
 					'The TUI migration option and health warning no longer appear for a version mismatch with no work to do.',
@@ -181,7 +181,7 @@ export const multiReleases: Release[] = [
 			[
 				'Blog',
 				[
-					'Blog post: [GLM-5.3 for Claude Code: Post-Training Gains and a Two-Model Mapping](https://claude-multi.hmziq.xyz/blog/glm-5-3-coding-plan/)',
+					'Blog post: [GLM-5.3 for Claude Code: Post-Training Gains and a Two-Model Mapping](https://relay.acme.test/blog/glm-5-3-coding-plan/)',
 				]
 			],
 		]
@@ -202,7 +202,7 @@ export const multiReleases: Release[] = [
 			[
 				'Blog',
 				[
-					'Blog post: [GLM-5.2 for Claude Code: 1M Context and Three-Tier Model Mapping](https://claude-multi.hmziq.xyz/blog/glm-5-2-three-tier-coding-plan/)',
+					'Blog post: [GLM-5.2 for Claude Code: 1M Context and Three-Tier Model Mapping](https://relay.acme.test/blog/glm-5-2-three-tier-coding-plan/)',
 				]
 			],
 		]
@@ -221,7 +221,7 @@ export const multiReleases: Release[] = [
 			[
 				'Blog',
 				[
-					'Blog post: [Kimi K2.7 for Claude Code: Three-Tier Model Mapping, Agentic Benchmarks](https://claude-multi.hmziq.xyz/blog/kimi-k27-three-tier-agentic-coding/)',
+					'Blog post: [Kimi K2.7 for Claude Code: Three-Tier Model Mapping, Agentic Benchmarks](https://relay.acme.test/blog/kimi-k27-three-tier-agentic-coding/)',
 				]
 			],
 		]
@@ -271,7 +271,7 @@ export const multiReleases: Release[] = [
 				'Fixed',
 				[
 					'**CLI build output moved from `dist/` to `build/`**: The CLI and Astro docs builds both output to `dist/`, causing the published npm package to contain the docs site HTML instead of `cli.js`. Global installs would fail with `Module not found ... dist/cli.js`. The CLI now builds to `build/cli.js`, eliminating the collision.',
-					'Updated `bin/claude-multi.js` to resolve `../build/cli.js` instead of `../dist/cli.js`.',
+					'Updated `bin/relay.js` to resolve `../build/cli.js` instead of `../dist/cli.js`.',
 					'Updated CI workflows (`ci.yml`, `publish.yml`) to verify `build/cli.js` instead of `dist/cli.js`.',
 				]
 			],
@@ -294,7 +294,7 @@ export const multiReleases: Release[] = [
 			[
 				'Blog',
 				[
-					'Blog post: [MiniMax M3 for Claude Code: 1M Context, Benchmarks, Pricing](https://claude-multi.hmziq.xyz/blog/minimax-m3-one-million-context-frontier-coding/)',
+					'Blog post: [MiniMax M3 for Claude Code: 1M Context, Benchmarks, Pricing](https://relay.acme.test/blog/minimax-m3-one-million-context-frontier-coding/)',
 				]
 			],
 		]
@@ -306,7 +306,7 @@ export const multiReleases: Release[] = [
 			[
 				'Changed',
 				[
-					'**Removed pinned Claude Code binary**: claude-multi no longer installs its own copy of `@anthropic-ai/claude-code` into `~/.claude-multi/bin/`. All instance wrappers now resolve to the user\'s globally installed `claude` binary via `which claude`/`where claude`. This means instances auto-update together with the global `claude` binary.',
+					'**Removed pinned Claude Code binary**: relay no longer installs its own copy of `@anthropic-ai/claude-code` into `~/.relay/bin/`. All instance wrappers now resolve to the user\'s globally installed `claude` binary via `which claude`/`where claude`. This means instances auto-update together with the global `claude` binary.',
 					'`getClaudePath()` in `wrapper.ts` simplified to two priorities: `CLAUDE_MULTI_CLAUDE_PATH` env override, then global PATH. The pinned binary check was removed.',
 					'`doctor fix` no longer installs a pinned Claude binary. It verifies `claude` is available in PATH and regenerates stale wrappers.',
 					'Health check for wrapper binary paths now compares against the resolved global `claude` path instead of `PINNED_CLAUDE_BIN`. Also gained a Windows `.cmd` regex pattern.',
@@ -386,7 +386,7 @@ export const multiReleases: Release[] = [
 			[
 				'Changed',
 				[
-					'Instance migrations regenerate wrappers pointing to the globally installed `claude` binary (via `which claude`), not the pinned binary at `~/.claude-multi/bin`. Wrappers that already match the expected content are left untouched.',
+					'Instance migrations regenerate wrappers pointing to the globally installed `claude` binary (via `which claude`), not the pinned binary at `~/.relay/bin`. Wrappers that already match the expected content are left untouched.',
 					'`runMigration` and `createBackup` are synchronous now (had no `await` expressions).',
 					'MiMo (pay-per-token and Token Plan) models bumped to `mimo-v2.5-pro[1m]` and `mimo-v2.5[1m]` (1M context window variants).',
 					'Kimi opus model changed from `kimi-k2.6` to `kimi-k2.5`.',
@@ -412,7 +412,7 @@ export const multiReleases: Release[] = [
 				[
 					'`getGlobalClaudePath()` and `tryGetGlobalClaudePath()` in `wrapper.ts` resolve the claude binary from the env override or PATH, skipping the pinned binary.',
 					'Instance migration tests: fast-path skip on current-version instances, mixed instances (some current, some old), `.claude.json` updates when the wrapper file is missing, and a verification that regenerated wrappers contain the global claude path.',
-					'Instances track the claude-multi version they were created with (`createdWithVersion`). New instances get the current version. Instances created before this field existed get `0.5` and show "before version tracking" in the UI.',
+					'Instances track the relay version they were created with (`createdWithVersion`). New instances get the current version. Instances created before this field existed get `0.5` and show "before version tracking" in the UI.',
 					'`doctor` and the TUI health screen report when instance migrations are pending or when an instance is running an older version.',
 					'`doctor fix` shows which instances need migration and asks for confirmation before running.',
 					'Version column added to `list`, `info`, and the Ink TUI instance cards and detail screens.',
@@ -456,7 +456,7 @@ export const multiReleases: Release[] = [
 			[
 				'Added',
 				[
-					'**`doctor fix` auto-installs pinned Claude binary**: when the compatible binary at `~/.claude-multi/bin` is missing or running an incompatible version, `doctor fix` now installs Claude Code v2.1.156 (the version that fixed the 3rd-party API breakage from v2.1.154-v2.1.155) before fixing wrappers. Works from both CLI and TUI.',
+					'**`doctor fix` auto-installs pinned Claude binary**: when the compatible binary at `~/.relay/bin` is missing or running an incompatible version, `doctor fix` now installs Claude Code v2.1.156 (the version that fixed the 3rd-party API breakage from v2.1.154-v2.1.155) before fixing wrappers. Works from both CLI and TUI.',
 					'**Version verification on pinned binary**: `getPinnedBinaryVersion()` reads the installed version and triggers a reinstall if it\'s v2.1.154-v2.1.155.',
 					'**`COMPATIBLE_CLAUDE_VERSION` constant** (`src/version.ts`): single source of truth for the pinned version (`2.1.156`).',
 					'**`PINNED_CLAUDE_BIN` in `src/paths.ts`**: shared path constant (previously duplicated in `wrapper.ts` and `health.ts`).',
@@ -465,9 +465,9 @@ export const multiReleases: Release[] = [
 			[
 				'Changed',
 				[
-					'**Global version banner**: now reads "Run \'claude-multi doctor fix\' to install a compatible version" instead of the passive "wait for a fix" message.',
+					'**Global version banner**: now reads "Run \'relay doctor fix\' to install a compatible version" instead of the passive "wait for a fix" message.',
 					'**TUI "Fix wrappers" action**: installs the pinned binary first if missing, then fixes wrappers. Both the menu option and the `f` key in the health screen follow this flow.',
-					'**Wrapper scripts now use pinned binary by default**: `getClaudePath()` checks `~/.claude-multi/bin` before falling back to global `which claude`, so new instances automatically use the compatible version.',
+					'**Wrapper scripts now use pinned binary by default**: `getClaudePath()` checks `~/.relay/bin` before falling back to global `which claude`, so new instances automatically use the compatible version.',
 				]
 			],
 			[
@@ -540,7 +540,7 @@ export const multiReleases: Release[] = [
 				'Changed',
 				[
 					{
-						text: '**Runtime-agnostic launcher** (`bin/claude-multi.js`): polyglot bin entry is simultaneously valid POSIX sh and ESM JavaScript',
+						text: '**Runtime-agnostic launcher** (`bin/relay.js`): polyglot bin entry is simultaneously valid POSIX sh and ESM JavaScript',
 						sub: [
 							'On Linux/macOS: shell shebang detects bun/node/deno and execs the correct runtime',
 							'On Windows + bun global install: bun\'s `.exe` shim reads the `.js` extension and runs directly as ESM, no `/bin/sh` lookup required',
@@ -610,7 +610,7 @@ export const multiReleases: Release[] = [
 				'Changed',
 				[
 					{
-						text: '**Interactive-first launch**: Running `claude-multi` with no arguments now opens the Ink TUI directly instead of printing help text',
+						text: '**Interactive-first launch**: Running `relay` with no arguments now opens the Ink TUI directly instead of printing help text',
 						sub: [
 							'CLI subcommands (`add`, `remove`, `list`, etc.) continue to work as before',
 							'`--help` and `--version` flags are unaffected',
@@ -669,7 +669,7 @@ export const multiReleases: Release[] = [
 						text: '**Health Check System** (`src/health.ts`): Detects and reports issues',
 						sub: [
 							'Checks: migration failure, missing configDir, missing binary, corrupted settings.json, broken symlinks',
-							'Persistent health status at `~/.claude-multi/health-status.json`',
+							'Persistent health status at `~/.relay/health-status.json`',
 							'`dismissIssue()` / `dismissAllIssues()` for acknowledging warnings',
 							'Warning banner on home screen with `!` key to review',
 							'HealthScreen with list/detail views, retry, dismiss actions',
@@ -999,15 +999,15 @@ export const blogChangelog = {
 	title: "Changelog",
 	lede: "What changed on the blog itself, release by release.",
 	preset: "copper-sweep",
-	windowTitle: "blog.hmziq.rs",
+	windowTitle: "blog.acme.test",
 	open: 2,
 	spots: { "0.0.2": { Added: ["docs", "docs", "md", "json"] } } satisfies ChangeSpots,
 };
 
 export const multiChangelog = {
-	title: "claude-multi changelog for Claude Code.",
+	title: "relay changelog for Claude Code.",
 	accent: "changelog",
-	lede: "This page tracks claude-multi CLI releases for Claude Code. Entries come from CHANGELOG.md and cover CLI behavior, provider templates, installs, and migrations. Day-to-day website CSS and CI changes are not listed unless they shipped with a release.",
+	lede: "This page tracks relay CLI releases for Claude Code. Entries come from CHANGELOG.md and cover CLI behavior, provider templates, installs, and migrations. Day-to-day website CSS and CI changes are not listed unless they shipped with a release.",
 	numbers: [
 		[String(multiReleases.length), "releases"],
 		[String(kindCount(multiReleases, "Added")), "features added"],
@@ -1023,7 +1023,7 @@ export const multiChangelog = {
 		"0.13.0": { Changed: ["lineup", "qwen"] },
 	} satisfies ChangeSpots,
 	links: [
-		{ label: "View on GitHub", href: "https://github.com/hmziqrs/claude-multi/releases", external: true },
+		{ label: "View on GitHub", href: "https://github.com/acme/relay/releases", external: true },
 		{ label: "Get started", href: "#" },
 	] satisfies ReleaseLink[],
 };

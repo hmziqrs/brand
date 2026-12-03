@@ -1,13 +1,13 @@
 ---
-import { cn } from "$brand/utils";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 
-interface Props {
-  class?: string;
-}
+type Props = Root<"div">;
 
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div class={cn("flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground", className)} {...rest}>
+<div data-slot="hero-notes" class={cn("flex flex-wrap items-center gap-x-5 gap-y-1.5", recipes.type.small, className)} {...rest}>
   <slot />
 </div>

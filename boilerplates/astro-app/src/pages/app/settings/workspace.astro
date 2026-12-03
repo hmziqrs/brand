@@ -1,9 +1,9 @@
 ---
 import { actions } from "astro:actions";
-import AppPage from "$brand/blocks/app/shell/app-page.astro";
-import AppPageHeader from "$brand/blocks/app/shell/app-page-header.astro";
-import ErrorState from "$brand/blocks/app/states/error-state.astro";
-import SkeletonSettings from "$brand/blocks/app/states/skeleton-settings.astro";
+import AppPage from "#brand/blocks/app/shell/app-page.astro";
+import AppPageHeader from "#brand/blocks/app/shell/app-page-header.astro";
+import ErrorState from "#brand/blocks/app/states/error-state.astro";
+import SkeletonSettings from "#brand/blocks/app/states/skeleton-settings.astro";
 import Workspace from "../../../components/app/workspace.astro";
 import WorkspaceForm from "../../../components/app/workspace-form.astro";
 import Deferred from "../../../components/app/deferred.astro";
@@ -29,7 +29,7 @@ const form = { ...saved, ...values };
 const pending = load.status === "pending" && !action;
 ---
 
-<AppDocument title="Workspace — astro-app">
+<AppDocument title="Workspace Â· astro-app">
   <Workspace currentPath={Astro.url.pathname} state={load.state}>
     {
       load.status === "error" ? (

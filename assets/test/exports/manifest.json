@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "36a0b379ead8bb876c706dcddc1dea842f0f2762b1fe21198072b8c2d327cd31",
+  "digest": "3228656e0703422323ecdd9727b1a85bcb304681401af5bde88ec6a8b4b31a89",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -40,7 +40,7 @@
     },
     {
       "path": "bun.lock",
-      "sha256": "5ab7908b314070ae7708b661a9297f59085b93cb4a1d407303622dbcce614e87"
+      "sha256": "04a1dd2cd09a08f90e8106c414d4b5461c1734ad22f8a02dc984ad47345431cd"
     },
     {
       "path": "packages/brand-core/rings.css",
@@ -67,12 +67,8 @@
       "sha256": "1eb9fc03f4097c4f71eac9c36b705e6d7b013315b893c1696968ca0e58f1407b"
     },
     {
-      "path": "packages/brand-core/src/family.ts",
-      "sha256": "ed426bd85f608f4249fe39f53761eca90c0e0080b4afb95e6827e7a5399ace55"
-    },
-    {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "b6c0e78d918768006c17a64b2a8976fae7d5b3ce009ff40e7a1034edf5e8ae33"
+      "sha256": "98dbadef1eb6a45cf2f5933c55833dc27a567819f7e3f4c12a84764d02b073c5"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
@@ -116,7 +112,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/line-art.ts",
-      "sha256": "8e8b0604aad739227c202f61ea65602100e093f5a4baa634d7b6c949c56416ab"
+      "sha256": "78724078d52bc2d021a6981c559a92bac321a5c385a981e28f62783d0c87e2e7"
     },
     {
       "path": "packages/brand-core/src/motion/pixel-name.ts",
@@ -168,7 +164,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/stage.ts",
-      "sha256": "d6466130e92053a0f7e05d6bfd0d9dd2b63a4cd560f986b43f1aedc393f62239"
+      "sha256": "a9d975628d2d3fc49861838d0b14e6275aa2063e248c84a061f6cb09b21c83bd"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/support.ts",
@@ -191,16 +187,20 @@
       "sha256": "7d4816e511eab037ac7209a4d0397f6a01cd729893ff10a468f4e016667d5e00"
     },
     {
+      "path": "packages/brand-core/src/presets/hmziq.ts",
+      "sha256": "bbdb3c03407e97538a94cb4cae9d464d093db00390215a1c46af934b96cd127a"
+    },
+    {
       "path": "packages/brand-core/theme.css",
-      "sha256": "8d0420094fe31022d973e021b3e4b9c7a55325e79c1e09733fe40040c50e2819"
+      "sha256": "1485aec4d10845c878fcd7853c05b72c407e4b772d8fd235fe2bc8735454eaeb"
     },
     {
       "path": "scripts/assets-lib.ts",
-      "sha256": "9be38c3e8023e6a54c7e5b0ec8543840e65e35566ced4f578f4bb3c7771ec029"
+      "sha256": "ad9e3e23f17eb549b9f93e5b3ddc7358df8068b6ca107194aa0fa42de7123dba"
     },
     {
       "path": "scripts/render-assets.ts",
-      "sha256": "04d00bfe6ecbfdb2669b487c43c58f7e9d516fa94a991235a5b9432cc60b0bc7"
+      "sha256": "6248d88bee3287f1a97ab876fd5f9d46d51c4246f651cdd72e1e33e2a489d62d"
     }
   ],
   "files": [

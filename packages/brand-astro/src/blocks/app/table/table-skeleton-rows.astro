@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { Skeleton } from "$brand/starwind/skeleton";
-import { TableRow } from "$brand/starwind/table";
+import { Skeleton } from "#brand/starwind/skeleton/index.ts";
+import { TableRow } from "#brand/starwind/table/index.ts";
 
 interface Props extends HTMLAttributes<"tr"> {
   rows?: number;

@@ -1,6 +1,7 @@
 ---
-import { cn } from "$brand/utils";
-import Marker from "$brand/components/marker.astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import Marker from "#brand/components/marker.astro";
 
 interface Props {
   variant?: "margin" | "left" | "ring" | "signed" | "tldr" | "oxide";
@@ -44,19 +45,19 @@ const margins = {
       <blockquote class="text-[1.0625rem] leading-normal font-medium">
         <slot />
       </blockquote>
-      {sign && <figcaption class="mt-2 text-[0.8125rem] text-muted-foreground">— {sign}</figcaption>}
+      {sign && <figcaption class={cn("mt-2", recipes.type.small)}>{sign}</figcaption>}
     </figure>
   ) : variant === "oxide" ? (
     <figure aria-hidden={hidden} class={cn("rounded-2xl bg-primary px-6 py-7 text-primary-foreground sm:px-9 sm:py-9", className)}>
       <blockquote class="text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance"><slot /></blockquote>
-      <figcaption class="mt-5 flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase"><i class="size-1.5 bg-current"></i>{sign ?? "From this post"}</figcaption>
+      <figcaption class={cn("mt-5 flex items-center gap-2", recipes.type.small, "font-medium text-primary-foreground/85")}><Marker class="size-2" />{sign ?? "From this post"}</figcaption>
     </figure>
   ) : (
     <div aria-hidden={hidden} class={cn("rounded-xl border border-primary/45 px-5 py-4.5", className)}>
       <p class="leading-[1.7] font-medium">
         <slot />
       </p>
-      {sign && <p class="mt-1.5 text-[0.8125rem] text-muted-foreground">— {sign}</p>}
+      {sign && <p class={cn("mt-1.5", recipes.type.small)}>{sign}</p>}
     </div>
   )
 }

@@ -1,5 +1,5 @@
 /*
- * hmziq theme — shared by every hmziq site.
+ * The kit's theme: the tokens every site on the kit shares.
  *
  * Tailwind v4 + shadcn/ui token layout: semantic colors live as CSS variables
  * in :root (light) and .dark, and `@theme inline` maps them to Tailwind

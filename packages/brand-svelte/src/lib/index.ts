@@ -219,3 +219,5 @@ export { default as ProjectsSection } from "./blocks/sections/projects-section.s
 export { default as StepsSection } from "./blocks/sections/steps-section.svelte";
 export { default as SurfaceBento } from "./blocks/sections/surface-bento.svelte";
 export type { Surface } from "./blocks/sections/surface-bento.svelte";
+
+export { brandSite, brandStrings, setBrandSite } from "./site.js";

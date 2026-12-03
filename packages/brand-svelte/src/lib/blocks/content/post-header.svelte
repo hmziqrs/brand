@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 	import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -24,8 +23,11 @@
 		cover,
 		/** `narrow` (default) or `wide`, the post page's own header. */
 		layout = "narrow",
-		/** For `wide`: the link back to the posts. */
-		back,
+		/**
+		 * @deprecated Ignored: nothing sits above a page's h1, and the header has no body to put it under.
+		 * Render the link back to the posts after the post (PostArticle's `back`). Removed in a later release.
+		 */
+		back: _back,
 		/** For `wide`: the post's tags, beside the byline. */
 		tags,
 		/** For `wide`: the post's drawing, as the cover. */
@@ -55,10 +57,9 @@
 	<Container size="wide" class={className}>
 		<div class="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-16">
 			<div class="lg:col-start-2">
-				{#if back}<a href={back.href} class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"><ArrowLeft class="lucide size-4" />{back.label}</a>{/if}
-				<PostMeta post={meta} {tone} class="mt-8" />
-				<h1 class="mt-5 max-w-[22ch] text-headline font-medium text-balance text-foreground">{title}</h1>
+				<h1 class="max-w-[22ch] text-headline font-medium text-balance text-foreground">{title}</h1>
 				{#if summary}<p class="mt-5 max-w-[44ch] text-lg leading-snug text-foreground md:text-xl">{summary}</p>{/if}
+				<PostMeta post={meta} {tone} class="mt-6" />
 				{#if author || tags?.length}
 					<div class="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
 						{#if author}<Byline name={author.name} symbol={author.symbol} />{/if}
@@ -80,9 +81,9 @@
 {:else}
 	<Container size="narrow" class={className}>
 		<div class="flex flex-col gap-4">
-			<PostMeta post={meta} {tone} />
 			<h1 class="text-headline font-medium text-balance">{title}</h1>
 			{#if summary}<p class="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{summary}</p>{/if}
+			<PostMeta post={meta} {tone} />
 			{#if author}
 				<p class="mt-1 flex items-center gap-2.5 text-sm text-muted-foreground">
 					<Mark symbol={author.symbol} size={28} />

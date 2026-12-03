@@ -1,5 +1,5 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 const rows: { id: string; opus: string; sonnet: string; haiku: string; spot: string }[] = [
   { id: "glm", opus: "glm-5.3[1m]", sonnet: "glm-5.3[1m]", haiku: "glm-5.3-flash[1m]", spot: "lineup" },
@@ -14,12 +14,12 @@ const rows: { id: string; opus: string; sonnet: string; haiku: string; spot: str
 
 const cols = "grid grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-2.5 @[30rem]:grid-cols-[minmax(0,0.58fr)_repeat(3,minmax(0,1fr))]";
 const notes = { qwen: "0.13.0 · Qwen templates updated.", lineup: "0.13.0 · Provider templates refreshed for the October 2026 model lineups." };
-const rest = "Template reference · claude-multi.hmziq.xyz/providers";
+const rest = "Template reference · relay.acme.test/providers";
 ---
 
 <div data-slot="templates-sketch" class="@container flex flex-col">
   <div class="px-4 pt-3.5 pb-2 font-mono text-[clamp(9.5px,1.85cqw,11px)] leading-[1.5]">
-    <div class={cn(cols, "pb-2 text-[0.85em] tracking-[0.08em] text-foreground/65 uppercase")}>
+    <div class={cn(cols, "pb-2 font-sans text-[0.95em] font-medium text-foreground/65")}>
       <span>Template</span><span>Opus</span><span class="hidden @[30rem]:block">Sonnet</span><span>Haiku</span>
     </div>
     {rows.map((r) => (

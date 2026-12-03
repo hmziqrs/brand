@@ -1,5 +1,5 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 type Tab = { path: string; spot: string; kind: "md" | "json" | "docs" };
 
@@ -41,7 +41,7 @@ const readme = [
 
 const json: [string, string][] = [
   ["title", "blog"],
-  ["source", "https://github.com/hmziqrs/blog/blob/main/README.md"],
+  ["source", "https://github.com/acme/blog/blob/main/README.md"],
   ["content", "# blog\\n\\nReusable blog monorepo with an Astro web app, a Cloudflare Worker API, and an Expo native app.\\n\\n## Features\\n\\n- **TypeScript** — Strict type safety across the monorepo\\n- **Astro 6** — Static SSG with Content Layer API\\n- **Cloudflare Workers** — Hono API with D1, KV, Queues, and Email Sending…"],
 ];
 
@@ -79,7 +79,7 @@ const md = (line: string) => cn("whitespace-pre-wrap [overflow-wrap:anywhere]", 
   </div>
   <div class="flex items-center gap-2 border-b border-foreground/10 px-4 py-2 font-mono text-[11.5px]">
     <span class="rounded-sm bg-green/15 px-1.5 py-px text-[10.5px] font-medium text-green">GET</span>
-    <span data-url class="min-w-0 truncate text-foreground">blog.hmziq.rs{tabs[0].path}</span>
+    <span data-url class="min-w-0 truncate text-foreground">blog.acme.test{tabs[0].path}</span>
   </div>
   <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-0`} class="relative h-[19rem] overflow-hidden px-4 py-3.5 font-mono text-[12px] leading-[1.7] sm:h-[20rem] sm:text-[12.5px]">
     {[post, readme].map((lines, k) => (
@@ -96,10 +96,10 @@ const md = (line: string) => cn("whitespace-pre-wrap [overflow-wrap:anywhere]", 
     </div>
     <div data-panel="docs" hidden>
       <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-sans">
-        <p class="text-[1.05rem] font-semibold tracking-[-0.01em] text-foreground">Hmziq blog API</p>
+        <p class="text-[1.05rem] font-semibold tracking-[-0.01em] text-foreground">Acme blog API</p>
         <span class="font-mono text-[11px] text-foreground/70">1.0.0 · OAS 3.1</span>
       </div>
-      <p class="mt-1.5 font-sans text-[0.8125rem] leading-snug text-foreground/85">JSON API for Hmziq blog. All endpoints are statically generated at build time.</p>
+      <p class="mt-1.5 font-sans text-[0.8125rem] leading-snug text-foreground/85">JSON API for Acme blog. All endpoints are statically generated at build time.</p>
       <ul class="mt-3 flex flex-col gap-1.5">
         {api.map(([path, what]) => (
           <li class="flex min-w-0 items-baseline gap-2.5">
@@ -128,7 +128,7 @@ const md = (line: string) => cn("whitespace-pre-wrap [overflow-wrap:anywhere]", 
     const panel = panelOf(tab);
     for (const el of sketch.querySelectorAll<HTMLElement>("[data-panel]")) el.hidden = el.dataset.panel !== panel;
     const url = sketch.querySelector("[data-url]");
-    if (url) url.textContent = `blog.hmziq.rs${tab.dataset.path}`;
+    if (url) url.textContent = `blog.acme.test${tab.dataset.path}`;
     sketch.querySelector("[role='tabpanel']")?.setAttribute("aria-labelledby", tab.id);
   }
 

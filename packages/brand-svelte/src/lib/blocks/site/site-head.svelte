@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { color, readTheme, toHex } from "@hmziq/brand-core/color";
-	import { family } from "@hmziq/brand-core/family";
+	import { brandSite } from "$brand/site.js";
+	import { twitterHandle } from "@hmziq/brand-core/head";
 	import themeCss from "@hmziq/brand-core/theme.css?raw";
 
 	let {
-		/** The site's id in core's family roster: "freeoxide", "blog", … */
-		site,
+		/** The site's id. Its family entry (the site config's `family`) names it; default the site config's id. */
+		site = brandSite().id,
 		/** The page's title, as it should read in a tab and a link card. */
 		title,
 		description,
@@ -15,17 +16,24 @@
 		card = "summary_large_image",
 		/** The card image, absolute. The site's og.png by default. */
 		image,
+		/** The X accounts for the card: `site` for the site, `creator` for the author ("@name" or a profile URL). */
+		twitter,
 	}: {
-		site: string;
+		site?: string;
 		title: string;
 		description: string;
 		url: string;
 		card?: "summary" | "summary_large_image";
 		image?: string;
+		twitter?: { site?: string; creator?: string };
 	} = $props();
 
-	const entry = $derived(family.find((f) => f.id === site));
-	const siteName = $derived(entry?.name ?? site);
+	const xSite = $derived(twitterHandle(twitter?.site));
+	const xCreator = $derived(twitterHandle(twitter?.creator));
+
+	const config = brandSite();
+	const entry = $derived(config.family.sites.find((f) => f.id === site));
+	const siteName = $derived(entry?.name ?? (site === config.id ? config.name : site));
 	const origin = $derived(url && new URL(url).origin);
 	const social = $derived(image ?? (origin ? `${origin}/og.png` : undefined));
 	const theme = $derived.by(() => {
@@ -53,6 +61,8 @@
 	<meta property="og:url" content={url} />
 	{#if social}<meta property="og:image" content={social} />{/if}
 	<meta name="twitter:card" content={card} />
+	{#if xSite}<meta name="twitter:site" content={xSite} />{/if}
+	{#if xCreator}<meta name="twitter:creator" content={xCreator} />{/if}
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
 	{#if social}<meta name="twitter:image" content={social} />{/if}

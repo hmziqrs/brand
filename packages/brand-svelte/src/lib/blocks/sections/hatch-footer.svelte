@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import { brandSite } from "$brand/site.js";
+	import { footerCredit } from "$brand/components/footer-ui.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
@@ -22,7 +24,10 @@
 		contact,
 		/** Icon links: GitHub, LinkedIn, X, Email, … */
 		socials = [],
-		legal = "© 2026 hmziq",
+		/** Default: "© <year> <holder>", the holder from the site config. */
+		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
+		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
+		credit = true,
 		class: className,
 	}: {
 		site: string;
@@ -33,8 +38,10 @@
 		contact?: { label: string; href: string };
 		socials?: { label: string; href: string }[];
 		legal?: string;
+		credit?: boolean;
 		class?: string;
 	} = $props();
+	const kitCredit = $derived(credit === false ? false : brandSite().credit);
 </script>
 
 <footer data-slot="hatch-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
@@ -62,7 +69,7 @@
 
 	<Container size="wide" class="pb-10">
 		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-[13px]">
-			<span class="text-muted-foreground">{legal}</span>
+			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 			{#if socials.length}<FooterSocials links={socials} />{/if}
 		</div>
 	</Container>

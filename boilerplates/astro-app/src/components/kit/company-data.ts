@@ -1,31 +1,31 @@
 import { siGithub, siX, siReact, siNextdotjs, siSvelte, siTypescript, siTailwindcss, siRust, siNodedotjs, siPostgresql, siSqlite, siCloudflare, siExpo, siFlutter, siTauri, siElectron } from "simple-icons";
 
 import { Braces, Database, Gauge, Mail, PenLine, Rocket, Tent } from "@lucide/astro";
-import { shareIcons } from "$brand/blocks/content/share-icons";
-import type { Channel } from "$brand/blocks/content/types";
+import { shareIcons } from "#brand/blocks/content/share-icons.ts";
+import type { Channel } from "#brand/blocks/content/types.ts";
 import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
-import type { AboutEssayData, BookStep, BookStepsData, Commitment, ContactDirectData, ContactPerson, ExperienceRole } from "$brand/blocks/site/company-types";
+import type { AboutEssayData, BookStep, BookStepsData, Commitment, ContactDirectData, ContactPerson, ExperienceRole } from "#brand/blocks/site/company-types.ts";
 
 const linkedin = { path: shareIcons.linkedin };
 
 export const person: ContactPerson = {
-	name: 'hmziqrs',
+	name: 'Jamie Doe',
 	role: 'Senior Software Engineer',
 	years: '9 years',
-	cv: 'https://cv.hmziq.rs/',
+	cv: 'https://cv.acme.test/',
 	status: 'Available · taking new projects',
 	links: [
-		{ label: 'GitHub', href: 'https://github.com/hmziqrs', icon: siGithub },
-		{ label: 'X', href: 'https://x.com/hmziqrs', icon: siX },
-		{ label: 'LinkedIn', href: 'https://linkedin.com/in/hmziqrs', icon: linkedin }
+		{ label: 'GitHub', href: 'https://github.com/acme', icon: siGithub },
+		{ label: 'X', href: 'https://x.com/acme', icon: siX },
+		{ label: 'LinkedIn', href: 'https://linkedin.com/in/acme', icon: linkedin }
 	]
 };
 
 const channels: Channel[] = [
-	{ name: 'Email', note: 'The most direct line', href: 'mailto:hmziqrs@gmail.com', icon: Mail, oxide: true },
-	{ name: 'GitHub', note: 'Open source contributions & projects', handle: 'github.com/hmziqrs', href: 'https://github.com/hmziqrs', icon: siGithub },
-	{ name: 'X', note: 'Thoughts and updates', handle: '@hmziqrs', href: 'https://x.com/hmziqrs', icon: siX },
-	{ name: 'LinkedIn', note: 'Professional network & experience', handle: 'in/hmziqrs', href: 'https://linkedin.com/in/hmziqrs', icon: linkedin }
+	{ name: 'Email', summary: 'The most direct line', href: 'mailto:hello@acme.test', icon: Mail, oxide: true },
+	{ name: 'GitHub', summary: 'Open source contributions & projects', handle: 'github.com/acme', href: 'https://github.com/acme', platform: 'github' },
+	{ name: 'X', summary: 'Thoughts and updates', handle: '@acme', href: 'https://x.com/acme', platform: 'x' },
+	{ name: 'LinkedIn', summary: 'Professional network & experience', handle: 'in/acme', href: 'https://linkedin.com/in/acme', platform: 'linkedin' }
 ];
 
 const how: BookStepsData = { ...{
@@ -38,7 +38,7 @@ const how: BookStepsData = { ...{
 		{ n: '02', label: 'plan', title: 'Architecture in code.', body: 'Spec lives in your repo. Risks named, tradeoffs argued, “done” defined. Then we write the work order.', meta: ['RFC-style', 'in-repo'], doc: { title: 'The architecture spec', art: 'modules', tone: 'ink' } },
 		{ n: '03', label: 'ship', title: 'Weekly demo, weekly deploy.', body: 'Production from week one, behind a flag. Friday demo, Slack between. By week ten, you know exactly where it stands.', meta: ['weekly', 'handoff'], doc: { title: 'The runbook', art: 'pipeline', tone: 'paper' } }
 	] as BookStep[]
-}, eyebrow: "oxlabs.dev", seed: "oxlabs how we work" };
+}, eyebrow: "acme.test", seed: "acme how we work" };
 
 const facts = {
 	kicker: '› Working with us',
@@ -54,7 +54,7 @@ const questions = {
 	title: 'Good questions, short answers.',
 	items: [
 		{ q: 'How do I start a project?', a: 'Email is the most direct line; GitHub and the socials work too. Every message gets a real reply from an engineer who writes code, usually within a business day.' },
-		{ q: 'Do you take single-discipline work, or only full-stack engagements?', a: 'Both. oxlabs is one small studio across the stack, but you can engage just the front end, back end, mobile, or desktop — or thread several disciplines together into one build.' },
+		{ q: 'Do you take single-discipline work, or only full-stack engagements?', a: 'Both. Acme is one small studio across the stack, but you can engage just the front end, back end, mobile, or desktop, or thread several disciplines together into one build.' },
 		{ q: 'What does “production as default” mean in practice?', a: 'There is no throwaway prototype. Work lands in your repository behind a feature flag, on the same CI as everything else, from the first commit — so what you see in the demo is real software, not a staging-only mock.' },
 		{ q: 'Do you work async and remote?', a: 'Yes — async by default. Long-form writing over standups, considered comments over reactions, weekly demos and deploys. The work happens in the writing and the code, not in meetings.' }
 	]
@@ -76,7 +76,7 @@ export const contactData: ContactDirectData = {
 	person,
 	channels,
 	how,
-	facts: { ...facts, seed: "oxlabs taking new work" },
+	facts: { ...facts, seed: "acme taking new work" },
 	faq: { kicker: questions.kicker, title: questions.title, items: questions.items },
 };
 
@@ -84,7 +84,7 @@ const aboutWords = {
 	kicker: '› About',
 	title: 'A small studio, deliberately.',
 	accent: 'deliberately.',
-	lede: 'oxlabs.dev is new. We’d rather tell you that up front than pad this page with a history we don’t have. What we can point at is the code, the stack, and how we work.',
+	lede: 'Acme is new. We’d rather tell you that up front than pad this page with a history we don’t have. What we can point at is the code, the stack, and how we work.',
 	believe: {
 		kicker: '› What we believe',
 		title: 'A small philosophy, repeated daily.',
@@ -120,17 +120,17 @@ const aboutWords = {
 	who: {
 		kicker: '› Who',
 		title: 'Named, accountable, reachable.',
-		body: 'oxlabs is run by hmziqrs, a Senior Software Engineer with 9 years across the stack. The engineer in your kickoff is the one writing the code, reading the diffs, and on the other end of every reply — not a project manager and not a subcontractor.',
+		body: 'Acme is run by Jamie Doe, a Senior Software Engineer with 9 years across the stack. The engineer in your kickoff is the one writing the code, reading the diffs, and on the other end of every reply, not a project manager and not a subcontractor.',
 		bio: 'The engineer in your kickoff is the one writing the code.',
 		links: { work: 'See the code we’ve shipped', cv: 'Read the long-form version on the CV' },
 		rail: { kicker: '› Experience', title: '9 years across the stack.' },
 		roles: [
-			{ org: 'FetchSky', role: 'Associate Software Engineer', dates: 'Dec 2016 – Oct 2018', year: '2016', line: 'Location-based lifestyle platform spanning backend, web, and mobile.' },
-			{ org: 'Upwork / Fiverr', role: 'Freelance Software Engineer', dates: 'May 2018 – Oct 2021', year: '2018', line: 'Full-stack mobile and web development delivering production-ready applications.' },
-			{ org: 'Sastaticket.pk', role: 'Software Engineer | Mobile Team Lead', dates: 'Jan 2021 – Aug 2021', year: '2021', line: 'Pakistan’s top-ranked airline travel app with automated CI/CD and analytics.' },
-			{ org: 'Voxlabs', role: 'Project Software Engineer', dates: 'Aug 2021 – Oct 2021', year: '2021', line: 'Paywall plugin with ad-block bypass and Flutter mobile app maintenance.' },
-			{ org: 'Toptal', role: 'Freelance Software Engineer', dates: 'Sep 2021 – Present', year: '2021', line: 'Full-stack development across fintech, social, and trading domains.', now: true },
-			{ org: 'Mixfame', role: 'Freelance Mobile Engineer', dates: 'Dec 2023 – Jun 2024', year: '2023', line: 'Talent management platform built from scratch with Flutter.' }
+			{ org: 'Northwind Labs', role: 'Associate Software Engineer', dates: 'Dec 2016 – Oct 2018', year: '2016', line: 'Location-based lifestyle platform spanning backend, web, and mobile.' },
+			{ org: 'Freelance marketplaces', role: 'Freelance Software Engineer', dates: 'May 2018 – Oct 2021', year: '2018', line: 'Full-stack mobile and web development delivering production-ready applications.' },
+			{ org: 'Skyfare', role: 'Software Engineer | Mobile Team Lead', dates: 'Jan 2021 – Aug 2021', year: '2021', line: 'A top-ranked airline travel app with automated CI/CD and analytics.' },
+			{ org: 'Paperline', role: 'Project Software Engineer', dates: 'Aug 2021 – Oct 2021', year: '2021', line: 'Paywall plugin with ad-block bypass and Flutter mobile app maintenance.' },
+			{ org: 'Contractor network', role: 'Freelance Software Engineer', dates: 'Sep 2021 – Present', year: '2021', line: 'Full-stack development across fintech, social, and trading domains.', now: true },
+			{ org: 'Stagelight', role: 'Freelance Mobile Engineer', dates: 'Dec 2023 – Jun 2024', year: '2023', line: 'Talent management platform built from scratch with Flutter.' }
 		] as ExperienceRole[]
 	}
 };
@@ -145,7 +145,7 @@ export const aboutData: AboutEssayData = {
 		lead: aboutWords.believe.lead,
 		paragraphs: [aboutWords.believe.small, aboutWords.believe.tools, aboutWords.believe.write].map((p) => `${p.title} ${p.body}`),
 	},
-	commitments: { ...aboutWords.principles, seed: "oxlabs production as default" },
+	commitments: { ...aboutWords.principles, seed: "acme production as default" },
 	stack: { ...aboutWords.stack, items: aboutWords.stack.items.map((d) => ({ ...d, tools: d.tools.map((t) => t.label) })) },
 	who: { kicker: aboutWords.who.kicker, title: aboutWords.who.title, body: aboutWords.who.body, bio: aboutWords.who.bio, links: aboutWords.who.links, rail: { kicker: aboutWords.who.rail.kicker }, roles: aboutWords.who.roles },
 	person,

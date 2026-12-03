@@ -12,6 +12,25 @@ export const postArtKinds: PostArtKind[] = ["laptop", "request", "modules", "pla
 
 export const lineArtKinds: LineArtKind[] = ["lanes", "rings", "fan", "bars", "window", "surfaces", "phone", "webview", "native", "edge", "database", "terminal", ...postArtKinds]
 
+/**
+ * A drawing for a post with no cover, picked from `kinds` by a seed: a number
+ * (the post's number) steps through the kinds in turn, a string (its slug or
+ * title) hashes to one. The same seed always gets the same drawing.
+ */
+export function artFor(seed: string | number, kinds: readonly LineArtKind[] = postArtKinds): LineArtKind {
+  const list = kinds.length ? kinds : postArtKinds
+  if (typeof seed === "number") {
+    const n = Number.isFinite(seed) ? Math.trunc(seed) : 0
+    return list[((n % list.length) + list.length) % list.length]
+  }
+  let h = 0x811c9dc5
+  for (const ch of seed.trim().toLowerCase()) {
+    h ^= ch.codePointAt(0) ?? 0
+    h = Math.imul(h, 0x01000193)
+  }
+  return list[(h >>> 0) % list.length]
+}
+
 /** One element of a drawing; `attrs` left undefined are absent. */
 export type LineArtShape = {
   tag: "rect" | "line" | "circle" | "ellipse" | "path"

@@ -1,30 +1,62 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+import Rings from "#brand/components/rings.astro";
 import Container from "./container.astro";
 import HeroTitle from "./hero-title.astro";
 import HeroLede from "./hero-lede.astro";
 import HeroActions from "./hero-actions.astro";
 import HeroNotes from "./hero-notes.astro";
 
-interface Props {
-  /** "wide" gives a product beside the words more room than the words, from lg up. */
-  asideSize?: "half" | "wide";
-  class?: string;
-}
+type Props = Root<
+  "div",
+  {
+    /** The h1. The `title` slot still works for one release. */
+    title?: string;
+    /** The part of the title in oxide; it must appear in the title. */
+    accent?: string;
+    /** The paragraph under the title. The `lede` slot still works for one release. */
+    lede?: string;
+    /** The hero rings' seed, beside the words from md up; default the site's id. `false` draws none. An `aside` slot takes their place. */
+    rings?: string | false;
+    /** "wide" gives a product beside the words more room than the words, from lg up. */
+    asideSize?: "half" | "wide";
+  }
+>;
 
-const { asideSize = "half", class: className } = Astro.props;
+const { title, accent, lede, rings = site.id, asideSize = "half", class: className, ...rest } = Astro.props;
 
-const hasAside = Astro.slots.has("aside");
-const wide = hasAside && asideSize === "wide";
+const slotAside = Astro.slots.has("aside");
+const ringSeed = !slotAside && rings ? rings : undefined;
+const hasAside = slotAside || Boolean(ringSeed);
+const wide = slotAside && asideSize === "wide";
+const at = title && accent ? title.indexOf(accent) : -1;
+const parts = !title || !accent || at < 0 ? { lead: title ?? "", hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
+const note = Astro.slots.has("note");
 ---
 
-<Container class={cn("grid items-center gap-10 md:gap-12", hasAside && !wide && "md:grid-cols-2", wide && "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]", className)}>
+<Container
+  width="wide"
+  data-slot="hero"
+  class={cn("grid items-center gap-10 md:gap-12", hasAside && !wide && "md:grid-cols-2", wide && "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]", className)}
+  {...rest}
+>
   <div class="flex max-w-xl flex-col gap-6">
-    <HeroTitle size={wide ? "compact" : "default"}><slot name="title" /></HeroTitle>
-    <HeroLede><slot name="lede" /></HeroLede>
+    <HeroTitle size={wide ? "compact" : "default"}>
+      {title !== undefined ? <>{parts.lead}{parts.hit && <span class="text-primary">{parts.hit}</span>}{parts.tail}</> : <slot name="title" />}
+    </HeroTitle>
+    {lede ? <HeroLede>{lede}</HeroLede> : Astro.slots.has("lede") && <HeroLede><slot name="lede" /></HeroLede>}
     {Astro.slots.has("actions") && <HeroActions><slot name="actions" /></HeroActions>}
-    {Astro.slots.has("note") && <HeroNotes><slot name="note" /></HeroNotes>}
+    {note && <HeroNotes><slot name="note" /></HeroNotes>}
   </div>
-  {hasAside && <div class="min-w-0"><slot name="aside" /></div>}
+  {slotAside && <div class="min-w-0"><slot name="aside" /></div>}
+  {
+    ringSeed && (
+      <div data-slot="hero-rings" class="hidden min-w-0 md:block">
+        <Rings seed={ringSeed} class="w-full" />
+      </div>
+    )
+  }
   {Astro.slots.has("below") && <div class="mt-2 min-w-0 md:col-span-full"><slot name="below" /></div>}
 </Container>

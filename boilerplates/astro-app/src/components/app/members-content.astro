@@ -2,30 +2,30 @@
 import { listHref, type ListState } from "@hmziq/brand-core/app/list-params";
 import type { Member } from "@hmziq/brand-core/app/demo-data";
 import { relativeDate } from "@hmziq/brand-core/app/format";
-import AppPage from "$brand/blocks/app/shell/app-page.astro";
-import AppPageHeader from "$brand/blocks/app/shell/app-page-header.astro";
-import BulkActionBar from "$brand/blocks/app/collection/bulk-action-bar.astro";
-import CollectionToolbar from "$brand/blocks/app/collection/collection-toolbar.astro";
-import FilterChip from "$brand/blocks/app/collection/filter-chip.astro";
-import SortMenu from "$brand/blocks/app/collection/sort-menu.astro";
-import AppTableFrame from "$brand/blocks/app/table/app-table-frame.astro";
-import RowActions from "$brand/blocks/app/table/row-actions.astro";
-import RowCheckbox from "$brand/blocks/app/table/row-checkbox.astro";
-import SelectAllCheckbox from "$brand/blocks/app/table/select-all-checkbox.astro";
-import SortableHead from "$brand/blocks/app/table/sortable-head.astro";
-import TablePagination from "$brand/blocks/app/table/table-pagination.astro";
-import TableStateRow from "$brand/blocks/app/table/table-state-row.astro";
-import EmptyState from "$brand/blocks/app/states/empty-state.astro";
-import ErrorState from "$brand/blocks/app/states/error-state.astro";
-import NoResults from "$brand/blocks/app/states/no-results.astro";
-import ConfirmAction from "$brand/blocks/app/actions/confirm-action.astro";
-import RecordSheet from "$brand/blocks/app/actions/record-sheet.astro";
-import Tag from "$brand/components/tag.astro";
-import { Avatar, AvatarFallback } from "$brand/starwind/avatar";
-import Dropdown from "$brand/starwind/dropdown";
-import { Button } from "$brand/starwind/button";
-import { Input } from "$brand/starwind/input";
-import { TableBody, TableCell, TableHead, TableHeader, TableRow, Table as TableRoot } from "$brand/starwind/table";
+import AppPage from "#brand/blocks/app/shell/app-page.astro";
+import AppPageHeader from "#brand/blocks/app/shell/app-page-header.astro";
+import BulkActionBar from "#brand/blocks/app/collection/bulk-action-bar.astro";
+import CollectionToolbar from "#brand/blocks/app/collection/collection-toolbar.astro";
+import FilterChip from "#brand/blocks/app/collection/filter-chip.astro";
+import SortMenu from "#brand/blocks/app/collection/sort-menu.astro";
+import AppTableFrame from "#brand/blocks/app/table/app-table-frame.astro";
+import RowActions from "#brand/blocks/app/table/row-actions.astro";
+import RowCheckbox from "#brand/blocks/app/table/row-checkbox.astro";
+import SelectAllCheckbox from "#brand/blocks/app/table/select-all-checkbox.astro";
+import SortableHead from "#brand/blocks/app/table/sortable-head.astro";
+import TablePagination from "#brand/blocks/app/table/table-pagination.astro";
+import TableStateRow from "#brand/blocks/app/table/table-state-row.astro";
+import EmptyState from "#brand/blocks/app/states/empty-state.astro";
+import ErrorState from "#brand/blocks/app/states/error-state.astro";
+import NoResults from "#brand/blocks/app/states/no-results.astro";
+import ConfirmAction from "#brand/blocks/app/actions/confirm-action.astro";
+import RecordSheet from "#brand/blocks/app/actions/record-sheet.astro";
+import Tag from "#brand/components/tag.astro";
+import { Avatar, AvatarFallback } from "#brand/starwind/avatar/index.ts";
+import Dropdown from "#brand/starwind/dropdown/index.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Input } from "#brand/starwind/input/index.ts";
+import { TableBody, TableCell, TableHead, TableHeader, TableRow, Table as TableRoot } from "#brand/starwind/table/index.ts";
 import { Users } from "@lucide/astro";
 import { allMembers } from "../../lib/app/roster";
 import type { PageErrorKind } from "../../lib/app/demo-state";
@@ -188,7 +188,7 @@ const sortOptions = [
               {
                 face === "empty" ? (
                   <TableStateRow colSpan={5}>
-                    <EmptyState icon={Users} title="No members yet" description="Invite your team to see the same dashboards.">
+                    <EmptyState icon={Users} title="No members yet" lede="Invite your team to see the same dashboards.">
                       <Fragment slot="actions">
                         <Button type="button" data-open-invite>Invite people</Button>
                       </Fragment>
@@ -316,7 +316,7 @@ const sortOptions = [
 
 <script>
     import { actions } from "astro:actions";
-    import { toast } from "$brand/starwind/toast";
+    import { toast } from "#brand/starwind/toast/index.ts";
 
   const run = async (name: keyof typeof actions, posted: FormData) => {
     const outcome = await (actions[name] as (input: FormData) => Promise<{ data?: { ok?: boolean; message?: string }; error?: { message: string } }>)(posted);

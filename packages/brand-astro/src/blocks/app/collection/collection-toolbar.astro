@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle, Search, X } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Input } from "$brand/starwind/input";
+import { cn } from "#brand/utils.ts";
+import { Input } from "#brand/starwind/input/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** The search: its input is named "q". Typing navigates once it pauses. */
@@ -86,6 +86,8 @@ const hasSelection = Astro.slots.has("selection");
 </div>
 
 <script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
   const navigate = (q: string) => {
     const url = new URL(window.location.href);
     if (q) url.searchParams.set("q", q);
@@ -94,58 +96,62 @@ const hasSelection = Astro.slots.has("selection");
     window.location.assign(url);
   };
 
-  const run = () => {
-    for (const input of document.querySelectorAll<HTMLInputElement>("[data-toolbar-search]")) {
-      const box = input.closest<HTMLElement>("[data-slot='collection-toolbar']");
-      if (!box || input.dataset.wired === "true") continue;
-      input.dataset.wired = "true";
-      const clear = box.querySelector<HTMLElement>("[data-search-clear]");
-      const paintClear = () => clear?.classList.toggle("hidden", input.value === "");
+  mountEach<HTMLInputElement>("[data-toolbar-search]", (input) => {
+    const box = input.closest<HTMLElement>("[data-slot='collection-toolbar']");
+    if (!box) return;
+    const clear = box.querySelector<HTMLElement>("[data-search-clear]");
+    const paintClear = () => clear?.classList.toggle("hidden", input.value === "");
+    paintClear();
+
+    let timer: number | undefined;
+    let last = input.value;
+    const onInput = () => {
       paintClear();
-
-      let timer: number | undefined;
-      let last = input.value;
-      input.addEventListener("input", () => {
-        paintClear();
-        window.clearTimeout(timer);
-        const next = input.value;
-        timer = window.setTimeout(() => {
-          if (next !== last) {
-            last = next;
-            navigate(next);
-          }
-        }, 250);
-      });
-
-      const clearNow = () => {
-        input.value = "";
-        paintClear();
-        if (last !== "") {
-          last = "";
-          navigate("");
+      window.clearTimeout(timer);
+      const next = input.value;
+      timer = window.setTimeout(() => {
+        if (next !== last) {
+          last = next;
+          navigate(next);
         }
-      };
-      input.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && input.value) {
-          event.preventDefault();
-          clearNow();
-        }
-      });
-      clear?.addEventListener("click", clearNow);
-    }
-
-    document.onkeydown = (event: KeyboardEvent) => {
-      if (event.key !== "/" || event.defaultPrevented) return;
-      const target = event.target as HTMLElement | null;
-      if (target?.isContentEditable || (target && /^(input|textarea|select)$/i.test(target.tagName))) return;
-      const input = document.querySelector<HTMLInputElement>("[data-toolbar-search]");
-      if (!input) return;
-      event.preventDefault();
-      input.focus();
+      }, 250);
     };
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+
+    const clearNow = () => {
+      input.value = "";
+      paintClear();
+      if (last !== "") {
+        last = "";
+        navigate("");
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && input.value) {
+        event.preventDefault();
+        clearNow();
+      }
+    };
+    input.addEventListener("input", onInput);
+    input.addEventListener("keydown", onKey);
+    clear?.addEventListener("click", clearNow);
+    return () => {
+      window.clearTimeout(timer);
+      input.removeEventListener("input", onInput);
+      input.removeEventListener("keydown", onKey);
+      clear?.removeEventListener("click", clearNow);
+    };
+  });
+
+  // "/" focuses the search, from anywhere but a field.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.defaultPrevented) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.isContentEditable || (target && /^(input|textarea|select)$/i.test(target.tagName))) return;
+    const input = document.querySelector<HTMLInputElement>("[data-toolbar-search]");
+    if (!input) return;
+    event.preventDefault();
+    input.focus();
+  });
 
   document.addEventListener("click", (event) => {
     const target = event.target as HTMLElement | null;

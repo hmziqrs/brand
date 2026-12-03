@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ArrowUpDown, Check } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import Dropdown from "$brand/starwind/dropdown";
-import { button } from "$brand/starwind/button/variants";
+import { cn } from "#brand/utils.ts";
+import Dropdown from "#brand/starwind/dropdown/index.ts";
+import { button } from "#brand/starwind/button/variants.ts";
 
 interface Props extends HTMLAttributes<"span"> {
   options: { value: string; label: string }[];

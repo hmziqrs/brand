@@ -1,5 +1,5 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 interface Props {
   /** Cell size in pixels. */
@@ -22,26 +22,12 @@ const { cell = 8, lens = 170, lift = 0.9, class: className } = Astro.props;
 
 <script>
   import { mountHeatField } from "@hmziq/brand-core/motion/heat-field";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const fields = new WeakMap<HTMLElement, () => void>();
-
-  function init(root: HTMLElement) {
+  mountEach<HTMLElement>("[data-slot='heat-field']", (root) => {
     const canvas = root.querySelector("canvas");
     const base = root.querySelector("[data-heat-base]");
     const hot = root.querySelector("[data-heat-hot]");
-    if (canvas && base && hot) fields.set(root, mountHeatField(canvas, { base, hot, ...JSON.parse(root.dataset.options ?? "{}") }));
-  }
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='heat-field']")) if (!fields.has(root)) init(root);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='heat-field']")) {
-      fields.get(root)?.();
-      fields.delete(root);
-    }
+    if (canvas && base && hot) return mountHeatField(canvas, { base, hot, ...JSON.parse(root.dataset.options ?? "{}") });
   });
 </script>

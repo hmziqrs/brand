@@ -1,21 +1,23 @@
 ---
-import { cn } from "$brand/utils";
-import { footerLabel, footerLinkBox, footerLinkText, footerTag } from "./footer-ui";
+import type { HTMLAttributes } from "astro/types";
+import type { FooterColumn } from "@hmziq/brand-core/vocabulary";
+import { cn } from "#brand/utils.ts";
+import { site as config } from "#brand/site.ts";
+import Tag from "./tag.astro";
+import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui";
 
-export type FooterLink = { label: string; href: string; tag?: string };
-export type FooterColumn = { title: string; links: FooterLink[] };
+export type { FooterColumn, FooterLink } from "@hmziq/brand-core/vocabulary";
 
-interface Props {
-  columns: FooterColumn[];
+type Props = Omit<HTMLAttributes<"nav">, "children"> & {
+  columns: readonly FooterColumn[];
   /** Classes for every link, after the defaults: a text shadow over a busy stage. */
   linkClass?: string;
-  class?: string;
-}
+};
 
-const { columns, linkClass, class: className } = Astro.props;
+const { columns, linkClass, class: className, ...rest } = Astro.props;
 ---
 
-<nav data-slot="footer-columns" aria-label="Footer" class={cn("grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3", className)}>
+<nav data-slot="footer-columns" aria-label={config.strings.footer.columns} class={cn("grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3", className)} {...rest}>
   {
     columns.map((col) => (
       <div class="min-w-0">
@@ -23,7 +25,14 @@ const { columns, linkClass, class: className } = Astro.props;
         <ul class="mt-4 flex flex-col gap-2.5">
           {col.links.map((l) => (
             <li>
-              <a href={l.href} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}><span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>{l.tag && <span class={footerTag}>{l.tag}</span>}</a>
+              <a
+                href={l.href}
+                rel={l.external ? "noopener" : undefined}
+                class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}
+              >
+                <span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>
+                {l.tag && <Tag tone="orange">{l.tag}</Tag>}
+              </a>
             </li>
           ))}
         </ul>

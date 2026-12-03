@@ -1,7 +1,7 @@
 ---
 import { ArrowRight } from "@lucide/astro";
-import ButtonLink from "$brand/blocks/site/button-link.astro";
-import Container from "$brand/blocks/site/container.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import Container from "#brand/blocks/site/container.astro";
 import PiecesWall from "../components/pieces-wall.astro";
 import SlopPage from "../components/slop-page.astro";
 import Splash from "../components/motion/splash.astro";
@@ -9,7 +9,7 @@ import StringField from "../components/string-field.astro";
 import Site from "../layouts/Site.astro";
 import { links } from "../lib/links";
 import roster from "../../../../scripts/pieces.json";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 const pieceCount = roster.pieces.filter((p) => p.svelte && p.astro).length;
 

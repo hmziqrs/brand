@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight, FileCode } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
 import CodeBlock from "./code-block.astro";
 import Mark from "./mark.astro";
 import ShaderMaterial from "./shader-material.astro";
@@ -66,7 +66,7 @@ const { projects, href = "#", explore = "Explore", label = "Projects", class: cl
           class="group/row grid min-w-0 overflow-hidden rounded-2xl ring-1 ring-foreground/10 transition-shadow duration-500 data-active:ring-foreground/25 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
         >
           <div class="flex flex-col gap-5 p-6 sm:p-8">
-            <p class="font-mono text-xs text-muted-foreground">{p.name} · {p.kicker}</p>
+            <p class="text-sm text-muted-foreground">{p.name} · {p.kicker}</p>
             <h3 class="text-3xl leading-[1.06] font-medium tracking-[-0.03em] text-balance sm:text-[2.4rem]">{p.title}</h3>
             <p class="max-w-[46ch] text-lg leading-relaxed text-foreground/85">{p.body}</p>
             <div>
@@ -111,8 +111,7 @@ const { projects, href = "#", explore = "Explore", label = "Projects", class: cl
 
 <script>
   import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-
-  const mounted = new WeakMap<HTMLElement, () => void>();
+  import { mountEach } from "@hmziq/brand-core/page";
 
   function mount(root: HTMLElement) {
     const still = reducedMotion();
@@ -166,7 +165,7 @@ const { projects, href = "#", explore = "Explore", label = "Projects", class: cl
       s.addEventListener("pointermove", move);
       s.addEventListener("pointerleave", leave);
     });
-    mounted.set(root, () => {
+    return () => {
       io.disconnect();
       show.disconnect();
       buttons.forEach((b) => b.removeEventListener("click", pick));
@@ -174,19 +173,8 @@ const { projects, href = "#", explore = "Explore", label = "Projects", class: cl
         s.removeEventListener("pointermove", move);
         s.removeEventListener("pointerleave", leave);
       });
-    });
+    };
   }
 
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='project-rows']")) if (!mounted.has(root)) mount(root);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='project-rows']")) {
-      mounted.get(root)?.();
-      mounted.delete(root);
-    }
-  });
+  mountEach<HTMLElement>("[data-slot='project-rows']", mount);
 </script>

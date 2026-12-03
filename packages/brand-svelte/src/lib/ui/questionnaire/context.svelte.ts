@@ -569,8 +569,8 @@ export class QuestionnaireController {
 	}
 }
 
-const QUESTIONNAIRE_ROOT_KEY = Symbol.for("hmziq-questionnaire");
-const QUESTIONNAIRE_ITEM_KEY = Symbol.for("hmziq-questionnaire-item");
+const QUESTIONNAIRE_ROOT_KEY = Symbol.for("brand-questionnaire");
+const QUESTIONNAIRE_ITEM_KEY = Symbol.for("brand-questionnaire-item");
 
 export function setQuestionnaire(options: QuestionnaireControllerOptions) {
 	return setContext(QUESTIONNAIRE_ROOT_KEY, new QuestionnaireController(options));

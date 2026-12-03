@@ -1,10 +1,10 @@
 ---
 import { actions } from "astro:actions";
 import { siGithub, siGoogle } from "simple-icons";
-import SignInForm from "$brand/blocks/app/auth/sign-in-form.astro";
+import SignInForm from "#brand/blocks/app/auth/sign-in-form.astro";
 import AuthFrame from "../../components/app/auth-frame.astro";
 import AppDocument from "../../components/app/app-document.astro";
-import type { FormResult, Provider } from "$brand/blocks/app/auth/types";
+import type { FormResult, Provider } from "#brand/blocks/app/auth/types.ts";
 
 const action = Astro.getActionResult(actions.signIn);
 
@@ -26,7 +26,7 @@ const providers: Provider[] = [
 ];
 ---
 
-<AppDocument title="Sign in — astro-app">
+<AppDocument title="Sign in Â· astro-app">
   <AuthFrame variant="split" title="Sign in" description="Sign in to your Sightline workspace.">
     <form method="POST" action={actions.signIn}>
       <SignInForm

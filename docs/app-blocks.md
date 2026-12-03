@@ -19,7 +19,7 @@ This plan covers the blocks for app screens: admin panels, dashboards, settings,
 | Components | The Svelte kit, on shadcn-svelte | The Astro kit, on Starwind UI |
 | Slots (`Slot` below) | Snippets | Named slots |
 | Events (`onX` below) | Callback props | Form posts, links, or the component's own `<script>` |
-| Interaction | Svelte state | A small `<script>` per component that runs on `astro:page-load` |
+| Interaction | Svelte state | A small `<script>` per component, wired once per page with `onPage` / `mountEach` from `@hmziq/brand-core/page` |
 | Links | Plain `<a>` | Plain `<a>` |
 | Current path | `page.url.pathname` from `$app/state`, passed in as a prop | `Astro.url.pathname`, passed in as a prop |
 | Forms and `FormResult` | Form actions with `use:enhance`; `fail(400, { message, field })` | Astro Actions with `accept: "form"`; errors mapped to `{ message, field }` |
@@ -560,7 +560,9 @@ type EmptyStateProps = {
   art?: "icon" | "rings"         // rings: small faint Rings seeded by `seed`, instead of the icon
   seed?: string
   title: Slot
-  description?: Slot
+  as?: "h2" | "h3" | "p"         // the title's element; "p" (the default) inside a card, a heading when it stands for a section
+  lede?: Slot                    // one or two sentences under the title
+  description?: Slot             // deprecated: use lede
   actions?: Slot                 // for first use: one primary button
   size?: "page" | "section" | "compact"
 }
@@ -577,7 +579,7 @@ Rings are art beside the text: never behind the title or text (BRAND.md section 
 
 The three kinds, each with its own story:
 
-| Kind | Title | Description | Action |
+| Kind | Title | Lede | Action |
 | --- | --- | --- | --- |
 | First use | "No members yet" | "Invite your team to see the same dashboards." | Primary "Invite people" |
 | No results | "Nothing matches “ada”" | "Check the spelling or search for something else." | Outline "Clear search" |

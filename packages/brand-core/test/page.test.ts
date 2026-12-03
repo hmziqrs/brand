@@ -1,0 +1,126 @@
+// @vitest-environment happy-dom
+import { afterEach, describe, expect, it, vi } from "vitest"
+import { mountEach, onPage } from "../src/page"
+
+const disposers: (() => void)[] = []
+const track = (dispose: () => void) => {
+  disposers.push(dispose)
+  return dispose
+}
+
+afterEach(() => {
+  while (disposers.length) disposers.pop()!()
+  document.body.innerHTML = ""
+})
+
+/** A ClientRouter navigation: before-swap with the incoming document, the swap, after-swap, page-load. */
+function navigate(html: string) {
+  const next = new DOMParser().parseFromString(`<!doctype html><html><head></head><body>${html}</body></html>`, "text/html")
+  const before = new Event("astro:before-swap") as Event & { newDocument: Document }
+  before.newDocument = next
+  document.dispatchEvent(before)
+  // Astro moves persisted elements from the old body into the new one, then swaps bodies.
+  for (const holder of [...document.querySelectorAll("[data-astro-transition-persist]")]) {
+    const id = holder.getAttribute("data-astro-transition-persist")
+    const target = [...next.querySelectorAll("[data-astro-transition-persist]")].find((el) => el.getAttribute("data-astro-transition-persist") === id)
+    if (target) target.replaceWith(holder)
+  }
+  const incoming = [...next.body.childNodes]
+  document.body.innerHTML = ""
+  for (const child of incoming) document.body.appendChild(document.adoptNode(child))
+  document.dispatchEvent(new Event("astro:after-swap"))
+  document.dispatchEvent(new Event("astro:page-load"))
+}
+
+describe("onPage", () => {
+  it("runs once now and once per navigation, cleaning up before each swap", () => {
+    const log: string[] = []
+    let page = 0
+    track(
+      onPage(() => {
+        const n = ++page
+        log.push(`setup ${n}`)
+        return (next) => log.push(`cleanup ${n} ${next ? "with next" : "without next"}`)
+      }),
+    )
+    // The first page-load after a direct visit must not run setup again.
+    document.dispatchEvent(new Event("astro:page-load"))
+    expect(log).toEqual(["setup 1"])
+    navigate("<p>two</p>")
+    navigate("<p>three</p>")
+    expect(log).toEqual(["setup 1", "cleanup 1 with next", "setup 2", "cleanup 2 with next", "setup 3"])
+  })
+
+  it("runs on page-load alone when after-swap is missed", () => {
+    const setup = vi.fn()
+    track(onPage(setup))
+    document.dispatchEvent(Object.assign(new Event("astro:before-swap"), { newDocument: document }))
+    document.dispatchEvent(new Event("astro:page-load"))
+    expect(setup).toHaveBeenCalledTimes(2)
+  })
+
+  it("waits for DOMContentLoaded while the page is parsing", () => {
+    const state = vi.spyOn(document, "readyState", "get").mockReturnValue("loading")
+    const setup = vi.fn()
+    track(onPage(setup))
+    expect(setup).not.toHaveBeenCalled()
+    state.mockRestore()
+    document.dispatchEvent(new Event("DOMContentLoaded"))
+    document.dispatchEvent(new Event("astro:page-load"))
+    expect(setup).toHaveBeenCalledTimes(1)
+  })
+
+  it("disposer removes listeners and runs the pending cleanup", () => {
+    const cleanup = vi.fn()
+    const setup = vi.fn(() => cleanup)
+    const dispose = onPage(setup)
+    dispose()
+    expect(cleanup).toHaveBeenCalledTimes(1)
+    navigate("<p>after</p>")
+    expect(setup).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe("mountEach", () => {
+  it("mounts each element once and unmounts it on swap", () => {
+    document.body.innerHTML = '<div class="w" id="a"></div><div class="w" id="b"></div>'
+    const log: string[] = []
+    track(
+      mountEach(".w", (el) => {
+        log.push(`mount ${el.id}`)
+        return () => log.push(`unmount ${el.id}`)
+      }),
+    )
+    document.dispatchEvent(new Event("astro:page-load"))
+    expect(log).toEqual(["mount a", "mount b"])
+    navigate('<div class="w" id="c"></div>')
+    expect(log).toEqual(["mount a", "mount b", "unmount a", "unmount b", "mount c"])
+  })
+
+  it("keeps transition:persist elements the next page keeps", () => {
+    document.body.innerHTML = `
+      <div data-astro-transition-persist="player"><div class="w" id="kept"></div></div>
+      <div data-astro-transition-persist="gone"><div class="w" id="dropped"></div></div>`
+    const mount = vi.fn()
+    const unmounted: string[] = []
+    track(
+      mountEach(".w", (el) => {
+        mount(el.id)
+        return () => unmounted.push(el.id)
+      }),
+    )
+    navigate('<div data-astro-transition-persist="player"><div class="w" id="kept"></div></div>')
+    expect(unmounted).toEqual(["dropped"])
+    // The persisted element is the same node and is not mounted again.
+    expect(mount.mock.calls.map((c) => c[0])).toEqual(["kept", "dropped"])
+    expect(document.getElementById("kept")).not.toBeNull()
+  })
+
+  it("disposer unmounts everything", () => {
+    document.body.innerHTML = '<div class="w" id="a"></div>'
+    const unmount = vi.fn()
+    const dispose = mountEach(".w", () => unmount)
+    dispose()
+    expect(unmount).toHaveBeenCalledTimes(1)
+  })
+})

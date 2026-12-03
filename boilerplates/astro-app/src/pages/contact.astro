@@ -1,9 +1,9 @@
 ---
 import Site from "../layouts/Site.astro";
-import ContactDirect from "$brand/blocks/site/contact-direct.astro";
+import ContactDirect from "#brand/blocks/site/contact-direct.astro";
 import { contactData } from "../lib/example";
 ---
 
-<Site head={{ site: "freeoxide", title: "Contact — astro-app", description: "Pick a channel. Every message gets a real human reply. Example content.", url: "https://example.com/contact" }}>
+<Site head={{ title: "Contact · astro-app", description: "Pick a channel. Every message gets a real human reply. Example content.", canonical: "https://example.com/contact" }}>
   <ContactDirect data={contactData} class="[--company-top:4rem]" />
 </Site>

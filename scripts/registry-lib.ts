@@ -120,10 +120,15 @@ export function blankTemplateLiterals(source: string): string {
   return out;
 }
 
+/** Kit-internal specifier prefixes: `#brand/` (package.json "imports", the Astro kit) and the legacy `$brand/` alias. */
+export const KIT_PREFIXES = ["#brand/", "$brand/"] as const;
+const kitPrefix = (spec: string): string | undefined => KIT_PREFIXES.find((p) => spec.startsWith(p));
+
 /** Resolves an import specifier to a kit source file, or null when external. */
 export function resolveImport(spec: string, fromFile: string, srcRoot: string): string | null {
   let base: string;
-  if (spec.startsWith("$brand/")) base = join(srcRoot, spec.slice("$brand/".length));
+  const prefix = kitPrefix(spec);
+  if (prefix) base = join(srcRoot, spec.slice(prefix.length));
   else if (spec.startsWith(".")) base = resolve(dirname(fromFile), spec);
   else return null;
 
@@ -160,7 +165,7 @@ export function buildGraph(srcRoot: string, { codeExtensions, exclude = () => fa
       if (!spec) continue;
       const resolved = resolveImport(spec, file, srcRoot);
       if (resolved && resolved !== file) entry.kitImports.add(resolved);
-      else if (!resolved && !spec.startsWith(".") && !spec.startsWith("$brand")) entry.externals.add(spec);
+      else if (!resolved && !spec.startsWith(".") && !kitPrefix(spec)) entry.externals.add(spec);
     }
   }
   return graph;
@@ -185,7 +190,8 @@ export function npmDependencies(externals: Set<string>, versions: Versions): str
   const scoped = (spec: string, name: string): { spec: string; name: string; version: string | undefined } => ({ spec, name, version: versions[name] });
   const deps = new Set<string>();
   for (const spec of externals) {
-    if (SKIP_EXTERNALS.has(spec) || spec.startsWith("svelte/")) continue;
+    // `astro:*` modules and subpaths come with Astro; `virtual:*` modules come from a Vite plugin (the brand integration, or core's brandSite()).
+    if (SKIP_EXTERNALS.has(spec) || spec.startsWith("svelte/") || spec.startsWith("astro:") || spec.startsWith("astro/") || spec.startsWith("virtual:") || kitPrefix(spec)) continue;
     let name: string;
     if (spec.startsWith("@hmziq/brand-core")) {
       deps.add(`@hmziq/brand-core@${versions.core}`);
@@ -201,7 +207,7 @@ export function npmDependencies(externals: Set<string>, versions: Versions): str
     else if (spec.startsWith("simple-icons")) name = "simple-icons";
     else if (spec.startsWith("@starwind-ui/")) name = "@starwind-ui/astro";
     else if (spec.startsWith("shadcn-svelte/")) name = "shadcn-svelte";
-    else name = spec;
+    else name = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
     const { version } = scoped(spec, name);
     if (!version) {
       throw new Error(
@@ -276,7 +282,20 @@ export function buildItems(config: BuildConfig): Item[] {
   }
   built.sort((a, b) => a.name.localeCompare(b.name));
   const cycle = findCycle(built);
-  if (cycle) throw new Error(`registry dependency cycle: ${cycle.join(" -> ")}. The registry CLIs never finish installing a cycle; move the piece that owns the shared file earlier in scripts/pieces.json, or roster the shared file as its own piece.`);
+  if (cycle) {
+    // Name the imports behind each step, so the fix is obvious.
+    const why = cycle.slice(0, -1).map((from, i) => {
+      const to = cycle[i + 1];
+      const edges: string[] = [];
+      for (const file of items.get(from) ?? []) {
+        for (const imported of graph.get(file)?.kitImports ?? []) {
+          if (owner.get(imported) === to) edges.push(`${rel(config.srcRoot, file)} -> ${rel(config.srcRoot, imported)}`);
+        }
+      }
+      return `  ${from} -> ${to}: ${edges.join(", ")}`;
+    });
+    throw new Error(`registry dependency cycle: ${cycle.join(" -> ")}\n${why.join("\n")}\nThe registry CLIs never finish installing a cycle; move the piece that owns the shared file earlier in scripts/pieces.json, or roster the shared file as its own piece.`);
+  }
   return built;
 }
 

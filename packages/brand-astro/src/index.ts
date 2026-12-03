@@ -1,3 +1,65 @@
+/**
+ * The Astro kit's source barrel: every piece, helper and public type. Reach it
+ * as `@hmziq/brand-astro/index.ts` (the package has no "." export on purpose);
+ * importing a piece by its own path (`@hmziq/brand-astro/blocks/site/section.astro`)
+ * keeps the module graph, and the generated CSS sources, small.
+ */
+import type { ComponentProps } from "astro/types";
+import BackLinkPiece from "./blocks/site/back-link.astro";
+import BrandDevCheckPiece from "./blocks/site/brand-dev-check.astro";
+import ConsentBannerPiece from "./components/consent-banner.astro";
+import LegalDocumentPiece from "./blocks/content/legal-document.astro";
+import NewsletterBandPiece from "./blocks/sections/newsletter-band.astro";
+import NewsletterFormPiece from "./components/newsletter-form.astro";
+import SectionPiece from "./blocks/site/section.astro";
+import SitePagePiece from "./blocks/site/site-page.astro";
+import SocialIconPiece from "./components/social-icon.astro";
+import ThemeInitPiece from "./components/theme-init.astro";
+import ThemeTogglePiece from "./components/theme-toggle.astro";
+import ThemedImagePiece from "./components/themed-image.astro";
+
+// Every shared type: the vocabulary, the site config, the content shapes, Root, AstroPiece.
+export type * from "./types.ts";
+export { cn, mergeStyle, styleText } from "./utils.ts";
+export { stripBase, withBase } from "./paths.ts";
+export { icons, site, version } from "./site.ts";
+
+// The site shell and the pieces the integration brought.
+export { default as Section } from "./blocks/site/section.astro";
+export { default as SitePage } from "./blocks/site/site-page.astro";
+export { default as BackLink } from "./blocks/site/back-link.astro";
+export { default as ThemedImage } from "./components/themed-image.astro";
+export { default as NewsletterBand } from "./blocks/sections/newsletter-band.astro";
+export { default as LegalDocument } from "./blocks/content/legal-document.astro";
+export { default as NewsletterForm } from "./components/newsletter-form.astro";
+export type { NewsletterMessage } from "./components/newsletter-form.astro";
+export { default as ConsentBanner } from "./components/consent-banner.astro";
+export type { ConsentKind } from "./components/consent-banner.astro";
+export { default as SocialIcon } from "./components/social-icon.astro";
+export { default as ThemeToggle } from "./components/theme-toggle.astro";
+export { default as ThemeInit } from "./components/theme-init.astro";
+export { default as BrandDevCheck } from "./blocks/site/brand-dev-check.astro";
+export type { Props as SiteHeadProps, SiteHeadImage } from "./blocks/site/site-head.astro";
+export type { Props as SiteLayoutProps } from "./blocks/site/site-layout.astro";
+export type { Props as NavBarProps } from "./components/nav-bar.astro";
+export type { MenuItem as NavMenuItem } from "./components/nav-bar-menu.astro";
+export type { Props as SiteFooterProps } from "./components/site-footer.astro";
+export type { FooterSocial } from "./components/footer-ui.ts";
+export type { LegalDocument as LegalDocumentData } from "@hmziq/brand-core/legal-page";
+
+export type SectionProps = ComponentProps<typeof SectionPiece>;
+export type SitePageProps = ComponentProps<typeof SitePagePiece>;
+export type BackLinkProps = ComponentProps<typeof BackLinkPiece>;
+export type ThemedImageProps = ComponentProps<typeof ThemedImagePiece>;
+export type NewsletterBandProps = ComponentProps<typeof NewsletterBandPiece>;
+export type LegalDocumentProps = ComponentProps<typeof LegalDocumentPiece>;
+export type NewsletterFormProps = ComponentProps<typeof NewsletterFormPiece>;
+export type ConsentBannerProps = ComponentProps<typeof ConsentBannerPiece>;
+export type SocialIconProps = ComponentProps<typeof SocialIconPiece>;
+export type ThemeToggleProps = ComponentProps<typeof ThemeTogglePiece>;
+export type ThemeInitProps = ComponentProps<typeof ThemeInitPiece>;
+export type BrandDevCheckProps = ComponentProps<typeof BrandDevCheckPiece>;
+
 
 export { default as BandArcs } from "./components/band-arcs.astro";
 export { default as BrandIcon } from "./components/brand-icon.astro";
@@ -107,7 +169,7 @@ export { default as ReleaseTimeline } from "./blocks/content/release-timeline.as
 export { default as ReleaseTimelinePage } from "./blocks/content/release-timeline-page.astro";
 export { default as ShareBar } from "./blocks/content/share-bar.astro";
 export { default as TopicCards } from "./blocks/content/topic-cards.astro";
-export type { ChangeItem, ChangeSpots, PostBlock, PostItem, PostSection, Release, ReleaseLink, ReleasePictureInfo, SpotState, TopicShelf, TopicTone } from "./blocks/content/types";
+export type { Channel, ChangeItem, ChangeSpots, PostBlock, PostItem, PostSection, Release, ReleaseLink, ReleasePictureInfo, SpotState, TopicShelf, TopicTone } from "./blocks/content/types.ts";
 
 export { default as AppPage } from "./blocks/app/shell/app-page.astro";
 export { default as AppPageHeader } from "./blocks/app/shell/app-page-header.astro";

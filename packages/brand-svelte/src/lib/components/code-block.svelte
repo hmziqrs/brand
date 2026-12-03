@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
 	import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize.js";
 	import { nextCodeId } from "./code-id.js";
 	import CodeTokens from "./code-tokens.svelte";
 	import CopyButton from "./copy-button.svelte";
+
+	const t = brandStrings();
 
 	let {
 		code = "",
@@ -42,7 +45,7 @@
 			<div class="flex h-10 items-center justify-between gap-4 border-b pr-1.5 pl-3.5">
 				<div class="flex min-w-0 items-center gap-2.5">
 					{#if files}
-						<div role="tablist" aria-label="Versions" class="-ml-2 flex gap-1">
+						<div role="tablist" aria-label={t.code.versions} class="-ml-2 flex gap-1">
 							{#each files as f, i (f.label)}
 								<button
 									type="button"

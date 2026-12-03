@@ -1,0 +1,294 @@
+/*
+ * Long-form text: posts, pages, docs. Plain CSS on the theme tokens (no
+ * @apply), scoped to [data-slot="prose"], so it works with or without
+ * Tailwind's layers. Size via data-size: post (default), page, compact.
+ * Nothing moves on hover; links change color only.
+ *
+ * Kit pieces nested in prose (Toc, PostContents, cards, buttons: anything
+ * with its own data-slot) keep their own look: every rule that reaches past
+ * prose's direct children carries the same :where() guard, which skips an
+ * element that has a data-slot or sits inside one. The slots the Markdown
+ * pipeline writes (alert*, table*, data-table, code-block) still get prose
+ * styles. :where() adds no specificity, so plain Markdown looks the same.
+ *
+ * Prose imports this file from its script, so it can reach the page as its own
+ * stylesheet ahead of the site's Tailwind one. The layer order is stated first
+ * (as glass.css does), so `components` still sits above Tailwind's `base`
+ * (preflight) whichever stylesheet loads first; without it the first
+ * `@layer components` would be ranked below `base`.
+ */
+
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  [data-slot="prose"] {
+    --prose-size: 1.0625rem;
+    --prose-gap: 1.25rem;
+    --prose-h2: 1.75rem;
+    --prose-h3: 1.3rem;
+    --prose-h4: 1.075rem;
+    --prose-h2-gap: 3.5rem;
+    --prose-h3-gap: 2.5rem;
+    --prose-h4-gap: 2rem;
+    --prose-block-gap: 1.75rem;
+    font-size: var(--prose-size);
+    line-height: 1.75;
+    color: var(--foreground);
+  }
+
+  [data-slot="prose"][data-size="page"] {
+    --prose-size: 1rem;
+    --prose-gap: 1.125rem;
+    --prose-h2: 1.5rem;
+    --prose-h3: 1.2rem;
+    --prose-h4: 1rem;
+    --prose-h2-gap: 3rem;
+    --prose-h3-gap: 2rem;
+    --prose-h4-gap: 1.75rem;
+    --prose-block-gap: 1.5rem;
+  }
+
+  [data-slot="prose"][data-size="compact"] {
+    --prose-size: 0.9375rem;
+    --prose-gap: 1rem;
+    --prose-h2: 1.4rem;
+    --prose-h3: 1.125rem;
+    --prose-h4: 0.9375rem;
+    --prose-h2-gap: 1.75rem;
+    --prose-h3-gap: 1.5rem;
+    --prose-h4-gap: 1.25rem;
+    --prose-block-gap: 1.25rem;
+  }
+
+  [data-slot="prose"] > * {
+    margin-block: 0;
+  }
+
+  [data-slot="prose"] > * + * {
+    margin-top: var(--prose-gap);
+  }
+
+  /* Headings: medium weight, tight tracking, clear of a sticky nav. */
+  [data-slot="prose"] :is(h2, h3, h4):where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    scroll-margin-top: calc(var(--nav-h, 0px) + 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--foreground);
+  }
+
+  [data-slot="prose"] h2:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    font-size: var(--prose-h2);
+    line-height: 1.25;
+  }
+
+  [data-slot="prose"] h3:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    font-size: var(--prose-h3);
+    line-height: 1.375;
+  }
+
+  [data-slot="prose"] h4:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    font-size: var(--prose-h4);
+    line-height: 1.5;
+  }
+
+  [data-slot="prose"] > h2 {
+    margin-top: var(--prose-h2-gap);
+  }
+
+  [data-slot="prose"] > h3 {
+    margin-top: var(--prose-h3-gap);
+  }
+
+  [data-slot="prose"] > h4 {
+    margin-top: var(--prose-h4-gap);
+  }
+
+  [data-slot="prose"] > :first-child {
+    margin-top: 0;
+  }
+
+  /* A heading's own anchor link is quiet: the heading's color, oxide on hover. */
+  [data-slot="prose"] :is(h2, h3, h4) a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  [data-slot="prose"] :is(h2, h3, h4) a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))):hover {
+    color: var(--primary);
+  }
+
+  [data-slot="prose"] :is(p, li):where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    line-height: 1.75;
+  }
+
+  [data-slot="prose"] :is(ul, ol):where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 0;
+  }
+
+  /* The brand's bullet is the hollow ring marker in oxide, never a solid dot or square. */
+  [data-slot="prose"] ul:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    list-style: none;
+  }
+
+  [data-slot="prose"] ul > li:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+
+  [data-slot="prose"] ul > li:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"])))::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border: 1.75px solid var(--primary);
+    border-radius: 9999px;
+  }
+
+  [data-slot="prose"] ol:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+
+  [data-slot="prose"] ol > li:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    padding-left: 0.25rem;
+  }
+
+  [data-slot="prose"] ol > li:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"])))::marker {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot="prose"] li > :is(ul, ol):where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    margin-top: 0.5rem;
+  }
+
+  /* Links: oxide with a 45% underline that fills in on hover. Color only. */
+  [data-slot="prose"] a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    color: var(--primary);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms;
+  }
+
+  [data-slot="prose"] a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))):hover {
+    text-decoration-color: var(--primary);
+  }
+
+  [data-slot="prose"] a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))):focus-visible {
+    outline: none;
+    border-radius: 0.125rem;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  [data-slot="prose"] :is(strong, b):where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  /* Inline code, as InlineCode draws it. */
+  [data-slot="prose"] :not(pre) > code:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    border-radius: calc(var(--radius) - 4px);
+    background: var(--muted);
+    padding: 0.125rem 0.375rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.9em;
+    color: var(--foreground);
+  }
+
+  [data-slot="prose"] > :is([data-slot="code-block"], [data-slot="alert"], [data-slot="data-table"], figure, pre) {
+    margin-block: var(--prose-block-gap);
+  }
+
+  [data-slot="prose"] > :first-child:is([data-slot="code-block"], [data-slot="alert"], [data-slot="data-table"], figure, pre) {
+    margin-top: 0;
+  }
+
+  [data-slot="prose"] [data-slot="alert"] p {
+    margin-top: 0;
+  }
+
+  /* A plain blockquote reads as PullQuote's ring: the hollow oxide marker, medium weight, no italic. */
+  [data-slot="prose"] blockquote:not([data-slot]):where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: var(--prose-size);
+    line-height: 1.5;
+    font-weight: 500;
+    font-style: normal;
+    color: var(--foreground);
+  }
+
+  [data-slot="prose"] blockquote:not([data-slot]):where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"])))::before {
+    content: "";
+    position: absolute;
+    top: 0.45em;
+    left: 0;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border: 1.75px solid var(--primary);
+    border-radius: 9999px;
+  }
+
+  [data-slot="prose"] blockquote:not([data-slot]) > * + *:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    margin-top: 0.75rem;
+  }
+
+  [data-slot="prose"] img:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+  }
+
+  [data-slot="prose"] figcaption:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  [data-slot="prose"] hr:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    margin-block: 2.5rem;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* A bare table (no data-table wrapper from the markdown plugin). */
+  [data-slot="prose"] table:not([data-slot]):where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  [data-slot="prose"] table:not([data-slot]) thead:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    border-bottom: 1px solid var(--foreground);
+  }
+
+  [data-slot="prose"] table:not([data-slot]) th:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    padding: 0.5rem 1rem 0.5rem 0;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  [data-slot="prose"] table:not([data-slot]) td:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+    padding: 0.625rem 1rem 0.625rem 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="prose"] a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
+      transition: none;
+    }
+  }
+}

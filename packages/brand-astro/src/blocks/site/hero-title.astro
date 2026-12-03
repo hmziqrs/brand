@@ -1,17 +1,19 @@
 ---
-import { cn } from "$brand/utils";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 
-interface Props {
-  size?: "default" | "compact";
-  class?: string;
-}
+type Props = Root<
+  "h1",
+  {
+    /** "default" is the home page's `text-display`; "compact" a page title's `text-title`. */
+    size?: "default" | "compact";
+  }
+>;
 
 const { size = "default", class: className, ...rest } = Astro.props;
 ---
 
-<h1
-  class={cn("font-medium text-balance", size === "default" ? "text-display" : "text-title", className)}
-  {...rest}
->
+<h1 data-slot="hero-title" class={cn(size === "default" ? recipes.type.display : recipes.type.title, className)} {...rest}>
   <slot />
 </h1>

@@ -1,25 +1,25 @@
 import { FileText, Hammer, PenTool, Rocket } from "@lucide/astro";
 import { siAnthropic, siDeepseek, siKimi, siMinimax, siOllama, siQwen, siXiaomi } from "simple-icons";
-import type { CatalogItem } from "$brand/components/catalog-card.astro";
-import type { FlowStep } from "$brand/components/flow-steps.astro";
-import type { PictureItem } from "$brand/components/picture-card.astro";
-import type { ProjectRow } from "$brand/components/project-rows.astro";
-import type { StepCard } from "$brand/components/step-cards.astro";
-import type { Surface } from "$brand/blocks/sections/surface-bento.astro";
+import type { CatalogItem } from "#brand/components/catalog-card.astro";
+import type { FlowStep } from "#brand/components/flow-steps.astro";
+import type { PictureItem } from "#brand/components/picture-card.astro";
+import type { ProjectRow } from "#brand/components/project-rows.astro";
+import type { StepCard } from "#brand/components/step-cards.astro";
+import type { Surface } from "#brand/blocks/sections/surface-bento.astro";
 
 export const work: PictureItem[] = [
-  { title: "gpui-query", tag: "Library", dek: "Data loading for GPUI apps: typed keys, one shared cache and refetch in the background.", meta: "freeoxide · Rust", art: "lanes" },
-  { title: "claude-multi", tag: "CLI", dek: "A separate Claude Code for each provider, with its own command and config directory.", meta: "Open source · npm", art: "rings" },
-  { title: "gpui-starter", tag: "Starter", dek: "One repo for the whole desktop app, from routing and themes to signed updates.", meta: "freeoxide · Rust", art: "window" },
-  { title: "tunnel", tag: "CLI", dek: "Share a folder on your computer at a public link, and take it down with Ctrl+C.", meta: "freeoxide · Rust", art: "fan" },
-  { title: "oxlabs", tag: "Studio", dek: "Apps for phones, desktops and the web, for teams who want the code and the people who wrote it.", meta: "Client work", art: "surfaces" },
-  { title: "The blog", tag: "Writing", dek: "Long notes on how things were built: Rust, desktop apps, small tools and the process behind them.", meta: "blog.hmziq.rs", art: "bars" },
+  { title: "query-kit", tag: "Library", dek: "Data loading for Weave apps: typed keys, one shared cache and refetch in the background.", meta: "Acme · Rust", art: "lanes" },
+  { title: "relay", tag: "CLI", dek: "A separate Claude Code for each provider, with its own command and config directory.", meta: "Open source · npm", art: "rings" },
+  { title: "weave-starter", tag: "Starter", dek: "One repo for the whole desktop app, from routing and themes to signed updates.", meta: "Acme · Rust", art: "window" },
+  { title: "tunnel", tag: "CLI", dek: "Share a folder on your computer at a public link, and take it down with Ctrl+C.", meta: "Acme · Rust", art: "fan" },
+  { title: "Acme Studio", tag: "Studio", dek: "Apps for phones, desktops and the web, for teams who want the code and the people who wrote it.", meta: "Client work", art: "surfaces" },
+  { title: "The blog", tag: "Writing", dek: "Long notes on how things were built: Rust, desktop apps, small tools and the process behind them.", meta: "blog.acme.test", art: "bars" },
 ];
 
 export const playbooks: PictureItem[] = [
   { group: "Phone", tag: "Phone", title: "Phone app that works offline", dek: "iPhone and Android from one Flutter codebase, still useful with no signal.", meta: "Flutter", art: "phone" },
   { group: "Desktop", tag: "Desktop", title: "Desktop app with Tauri", dek: "Your web UI in a native window on Mac, Windows and Linux, signed and updating.", meta: "Tauri · Svelte · Rust", art: "webview" },
-  { group: "Desktop", tag: "Desktop", title: "Native desktop in Rust", dek: "GPUI and gpui-starter, for apps that open fast and stay small.", meta: "Rust · GPUI", art: "native" },
+  { group: "Desktop", tag: "Desktop", title: "Native desktop in Rust", dek: "Weave and weave-starter, for apps that open fast and stay small.", meta: "Rust · Weave", art: "native" },
   { group: "Web", tag: "Web", title: "Web app on the edge", dek: "Svelte and TypeScript on Cloudflare, quick on a bad connection.", meta: "Svelte · TypeScript · Cloudflare", art: "edge" },
   { group: "Web", tag: "Web", title: "API and database", dek: "Node and Postgres behind your app, with tests that run in CI.", meta: "Node · Postgres", art: "database" },
   { group: "Terminal", tag: "Terminal", title: "Command-line tool", dek: "A Rust binary your team installs with one command.", meta: "Rust", art: "terminal" },
@@ -45,26 +45,26 @@ export const surfaces: Surface[] = [
   { title: "CLI tools", body: "Installed with one command.", tag: "Terminal", preset: "oxide-bloom", mock: { kind: "terminal" } },
 ];
 
-export const surfaceCard = { status: "Available for new projects", title: "One team, four surfaces.", body: "One team from the first call to the store review. The people on that call write the code.", seed: "oxlabs-team" };
+export const surfaceCard = { status: "Available for new projects", title: "One team, four surfaces.", body: "One team from the first call to the store review. The people on that call write the code.", seed: "acme-team" };
 
 export const glassPoints = ["A build you can install every week", "A short written update with each build", "A direct line to whoever is doing the work"];
 
 export const projects: ProjectRow[] = [
   {
-    id: "gpui-starter",
-    name: "gpui-starter",
+    id: "weave-starter",
+    name: "weave-starter",
     symbol: "Gs",
     preset: "copper-sweep",
     kicker: "Desktop app starter",
     title: "Start a desktop app with the boring parts done.",
     body: "Routing, 24 themes, Fluent i18n, SQLite, keyring, tray and signed updates are built and tested. You open the repo and start on the part that is yours.",
-    facts: ["Rust", "GPUI", "MIT"],
+    facts: ["Rust", "Weave", "MIT"],
     panel: {
       kind: "terminal",
-      title: "new app · gpui-starter",
+      title: "new app · weave-starter",
       lines: [
-        ["cmd", "gh repo clone freeoxide/gpui-starter"],
-        ["cmd", "cd gpui-starter && cargo run"],
+        ["cmd", "gh repo clone acme/weave-starter"],
+        ["cmd", "cd weave-starter && cargo run"],
         ["step", "Themes, translations, updater", "ready"],
         ["step", "SQLite, keyring, tray", "ready"],
         ["ok", "Window open. Start deleting what you do not need."],
@@ -72,14 +72,14 @@ export const projects: ProjectRow[] = [
     },
   },
   {
-    id: "gpui-query",
-    name: "gpui-query",
+    id: "query-kit",
+    name: "query-kit",
     symbol: "Gq",
     preset: "mineral-fault",
-    kicker: "Data loading for GPUI",
-    title: "Load data in GPUI apps without writing the plumbing.",
+    kicker: "Data loading for Weave",
+    title: "Load data in Weave apps without writing the plumbing.",
     body: "Typed keys, one shared cache and refetch in the background. A write shows at once and rolls back if the server says no.",
-    facts: ["Rust", "GPUI", "MIT / Apache-2.0"],
+    facts: ["Rust", "Weave", "MIT / Apache-2.0"],
     panel: {
       kind: "code",
       title: "src/inbox.rs",

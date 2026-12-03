@@ -1,9 +1,13 @@
 <script lang="ts">
+	import { fill } from "@hmziq/brand-core/strings";
+	import { brandSite, brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import LinkBar from "$brand/blocks/site/link-bar.svelte";
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import { shareNetworks } from "./share-icons.js";
+
+	const t = brandStrings();
 
 	let {
 		/** The page's own address. */
@@ -13,11 +17,14 @@
 		/** `text` (the default) or `brand`: the color the logos take on hover. */
 		hover = "text",
 		/** The words above the buttons, for `bar`. */
-		label = "Share this post",
+		label = t.share.label,
+		/** The X handle to credit in an X share (without @). Left out, the X link credits no one. */
+		/** The X handle credited on X shares. Default: the site config's X handle; none when it has none. */
+		via = brandSite().handle("x"),
 		class: className,
-	}: { url: string; title: string; variant?: "bar" | "tiles" | "rings" | "sentence"; hover?: "text" | "brand"; label?: string; class?: string } = $props();
+	}: { url: string; title: string; via?: string; variant?: "bar" | "tiles" | "rings" | "sentence"; hover?: "text" | "brand"; label?: string; class?: string } = $props();
 
-	const networks = $derived(shareNetworks.map((n) => ({ ...n, href: n.href(url, title) })));
+	const networks = $derived(shareNetworks.map((n) => ({ ...n, href: n.href(url, title, via) })));
 
 	const hoverClasses: Record<string, string> = {
 		text: "hover:text-foreground",
@@ -34,14 +41,14 @@
 		<h3 class="text-sm font-medium text-muted-foreground">{label}</h3>
 		<LinkBar {url} />
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="mr-1.5 text-[0.8125rem] text-muted-foreground">Or share on</span>
+			<span class="mr-1.5 text-[0.8125rem] text-muted-foreground">{t.share.more}</span>
 			{#each networks as n (n.name)}
 				<a
 					href={n.href}
 					target="_blank"
 					rel="noopener"
-					aria-label={`Share on ${n.name}`}
-					title={`Share on ${n.name}`}
+					aria-label={fill(t.share.on, { name: n.name })}
+					title={fill(t.share.on, { name: n.name })}
 					class={cn("grid size-9 place-items-center rounded-full border text-foreground! no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
 				>
 					<BrandIcon icon={{ path: n.icon }} class="size-3.75" />
@@ -51,7 +58,7 @@
 	</div>
 {:else if variant === "tiles"}
 	<div data-slot="share-bar" data-variant={variant} class={cn("flex flex-wrap items-center gap-2", className)}>
-		<CopyButton text={url} label="Copy link" />
+		<CopyButton text={url} label={t.share.copy} />
 		{#each networks as n (n.name)}
 			<a
 				href={n.href}
@@ -71,8 +78,8 @@
 				href={n.href}
 				target="_blank"
 				rel="noopener"
-				aria-label={`Share on ${n.name}`}
-				title={`Share on ${n.name}`}
+				aria-label={fill(t.share.on, { name: n.name })}
+				title={fill(t.share.on, { name: n.name })}
 				class={cn("grid size-9 place-items-center rounded-full border text-foreground! no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
 			>
 				<BrandIcon icon={{ path: n.icon }} class="size-3.75" />

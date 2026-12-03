@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { fill } from "@hmziq/brand-core/strings";
+	import { brandStrings } from "$brand/site.js";
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
 	import ChevronUp from "@lucide/svelte/icons/chevron-up";
 	import { changeCount, changeSegments, itemText, releaseSummary, spotFor, type ChangeSegment } from "@hmziq/brand-core/changelog";
@@ -7,6 +9,8 @@
 	import KindTag from "./kind-tag.svelte";
 	import { nextCodeId } from "$brand/components/code-id.js";
 	import type { ChangeItem, ChangeSpots, Release } from "./types.js";
+
+	const t = brandStrings();
 
 	let {
 		release,
@@ -107,7 +111,7 @@
 	</div>
 {:else if variant === "tabs"}
 	<div data-slot="release-notes" data-variant={variant} class={cn("mt-4 overflow-hidden rounded-xl border", className)}>
-		<div role="tablist" aria-label="Kinds of change" class="-ml-2 flex h-10 items-center gap-1 border-b pr-1.5 pl-3.5">
+		<div role="tablist" aria-label={t.changelog.kinds} class="-ml-2 flex h-10 items-center gap-1 border-b pr-1.5 pl-3.5">
 			{#each release.groups as [kind], i (kind)}
 				<button
 					type="button"
@@ -144,7 +148,7 @@
 			class="mt-3.5 inline-flex items-center gap-1.5 rounded-full border py-1.5 pr-3 pl-2 text-[0.8125rem] font-medium transition-colors outline-none hover:border-primary/55 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
 		>
 			{#if open}<ChevronUp class="lucide size-3.5" />{:else}<ChevronDown class="lucide size-3.5" />{/if}
-			{open ? "Hide the changes" : `Show all ${count} change${count === 1 ? "" : "s"}`}
+			{open ? t.changelog.hide : fill(t.changelog.showAll, { count, s: count === 1 ? "" : "s" })}
 		</button>
 	</div>
 {/if}

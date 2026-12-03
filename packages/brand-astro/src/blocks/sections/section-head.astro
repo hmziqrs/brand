@@ -1,25 +1,39 @@
 ---
-import { cn } from "$brand/utils";
+import { ArrowRight, ArrowUpRight } from "@lucide/astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import type { Link, Root } from "#brand/types.ts";
 
-interface Props {
-  kicker?: string;
-  title: string;
-  /** The part of the title in oxide; it must appear in the title. */
-  accent?: string;
-  lede?: string;
-  size?: "lg" | "md";
-  layout?: "split" | "stack" | "center";
-  /** The heading's level; h2 for lg and h3 for md when left out. */
-  as?: "h2" | "h3";
-  titleClass?: string;
-  class?: string;
-}
+type Props = Root<
+  "div",
+  {
+    /** A short line over the h2 in oxide. Only a section's h2 has one, never a page's h1. */
+    kicker?: string;
+    title: string;
+    /** The part of the title in oxide; it must appear in the title. */
+    accent?: string;
+    /** One sentence under the title, muted. */
+    lede?: string;
+    /** lg is a section h2 (`text-section`); md a smaller one. */
+    size?: "lg" | "md";
+    layout?: "split" | "stack" | "center";
+    /** The heading's level; h2 for lg and h3 for md when left out. */
+    as?: "h2" | "h3";
+    /** The heading's id, so a section can point `aria-labelledby` at it. */
+    id?: string;
+    /** An arrow link in the aside ("All posts"). */
+    more?: Link;
+    titleClass?: string;
+  }
+>;
 
-const { kicker, title, accent, lede, size = "lg", layout = "split", as, titleClass, class: className } = Astro.props;
+const { kicker, title, accent, lede, size = "lg", layout = "split", as, id, more, titleClass, class: className, ...rest } = Astro.props;
 const at = accent ? title.indexOf(accent) : -1;
 const parts = !accent || at < 0 ? { lead: title, hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
 const Heading = as ?? (size === "lg" ? "h2" : "h3");
 const aside = Astro.slots.has("aside");
+const external = more ? (more.external ?? false) : false;
+const Arrow = external ? ArrowUpRight : ArrowRight;
 ---
 
 <div
@@ -30,24 +44,35 @@ const aside = Astro.slots.has("aside");
     layout === "center" && "justify-items-center text-center",
     className,
   )}
+  {...rest}
 >
-  <div class={cn("min-w-0", layout === "center" && "flex flex-col items-center")}>
-    {kicker && <p class="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">{kicker}</p>}
+  <div class={cn("flex min-w-0 flex-col gap-4", layout === "center" && "items-center")}>
+    {kicker && <p class={recipes.type.kicker}>{kicker}</p>}
     <Heading
-      class={cn(
-        size === "lg" ? "text-title" : "text-section",
-        "font-medium text-balance",
-        kicker && "mt-4",
-        layout === "center" && "max-w-[18ch]",
-        titleClass,
-      )}
+      id={id}
+      class={cn(size === "lg" ? recipes.type.section : "text-2xl font-medium text-balance", layout === "center" && "max-w-[18ch]", titleClass)}
     >{parts.lead}{parts.hit && <span class="text-primary">{parts.hit}</span>}{parts.tail}</Heading>
+    {lede && layout !== "split" && <p class={recipes.type.lede}>{lede}</p>}
   </div>
   {
-    (lede || aside) && (
+    ((lede && layout === "split") || aside || more) && (
       <div class={cn("flex min-w-0 flex-col items-start gap-5", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
-        {lede && <p class={cn("max-w-[46ch] text-lg leading-snug text-foreground", size === "lg" && "md:text-xl")}>{lede}</p>}
+        {lede && layout === "split" && <p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>}
         <slot name="aside" />
+        {
+          more && (
+            <a
+              href={more.href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              data-slot="section-head-more"
+              class={cn("inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline", recipes.focusRing)}
+            >
+              {more.label}
+              <Arrow class="size-4" aria-hidden="true" />
+            </a>
+          )
+        }
       </div>
     )
   }

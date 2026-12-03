@@ -1,5 +1,5 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 
 interface Props {
   name: string;
@@ -20,25 +20,11 @@ const { name, block = 6, animate = false, hover = true, class: className } = Ast
 
 <script>
   import { mountDitherName } from "@hmziq/brand-core/motion/dither-name";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const names = new WeakMap<HTMLElement, () => void>();
-
-  function init(root: HTMLElement) {
+  mountEach<HTMLElement>("[data-slot='dither-name']", (root) => {
     const canvas = root.querySelector("canvas");
     if (!canvas) return;
-    names.set(root, mountDitherName(root, canvas, { ...JSON.parse(root.dataset.options ?? "{}"), onHeight: (h: number) => (root.style.height = `${h}px`) }));
-  }
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='dither-name']")) if (!names.has(root)) init(root);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='dither-name']")) {
-      names.get(root)?.();
-      names.delete(root);
-    }
+    return mountDitherName(root, canvas, { ...JSON.parse(root.dataset.options ?? "{}"), onHeight: (h: number) => (root.style.height = `${h}px`) });
   });
 </script>

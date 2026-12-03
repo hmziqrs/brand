@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ChevronRight, Menu } from "@lucide/astro";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import { isActive } from "@hmziq/brand-core/app/nav";
-import Sidebar from "$brand/starwind/sidebar";
-import Sheet from "$brand/starwind/sheet";
+import Sidebar from "#brand/starwind/sidebar/index.ts";
+import Sheet from "#brand/starwind/sheet/index.ts";
 import ShellToggle from "./shell-toggle.astro";
 import type { Crumb, NavGroup, NavItem } from "./types";
 

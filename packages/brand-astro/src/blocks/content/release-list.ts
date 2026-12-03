@@ -1,4 +1,5 @@
 import { changeSegments, shortLine, type ChangeSegment } from "@hmziq/brand-core/changelog";
+import { fill } from "@hmziq/brand-core/strings";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -37,7 +38,8 @@ export function paintNotes(notes: HTMLElement) {
   toggle.querySelector("[data-icon='up']")?.toggleAttribute("hidden", !open);
   const n = notes.querySelectorAll("[data-change]:not([hidden])").length;
   const label = toggle.querySelector("[data-label]");
-  if (label) label.textContent = open ? "Hide the changes" : `Show all ${n} change${n === 1 ? "" : "s"}`;
+  // The words come from the toggle's data attributes, rendered from the site's strings.
+  if (label) label.textContent = open ? (toggle.dataset.hide ?? "") : fill(toggle.dataset.show ?? "", { count: n, s: n === 1 ? "" : "s" });
 }
 
 export function setSpot(root: HTMLElement, spot: string | null) {
@@ -51,7 +53,9 @@ export function setSpot(root: HTMLElement, spot: string | null) {
 export function applyReleases(root: HTMLElement) {
   const raw = root.querySelector<HTMLInputElement>("[data-release-search] input")?.value ?? "";
   const q = raw.trim().toLowerCase();
-  const kind = root.querySelector<HTMLElement>("[data-slot='release-filters'] [data-slot='topic-chips']")?.dataset.value ?? "All";
+  const filters = root.querySelector<HTMLElement>("[data-slot='release-filters']");
+  const allKinds = filters?.dataset.all ?? "";
+  const kind = filters?.querySelector<HTMLElement>("[data-slot='topic-chips']")?.dataset.value ?? allKinds;
   const keep = root.dataset.keep ? Number(root.dataset.keep) : Infinity;
   const searching = q.length > 0;
   const folded: HTMLElement[] = [];
@@ -63,7 +67,7 @@ export function applyReleases(root: HTMLElement) {
       const k = group.dataset.group ?? "";
       let n = 0;
       for (const change of group.querySelectorAll<HTMLElement>("[data-change]")) {
-        const hit = (kind === "All" || k === kind) && (!q || (change.dataset.words ?? "").includes(q));
+        const hit = (kind === allKinds || k === kind) && (!q || (change.dataset.words ?? "").includes(q));
         change.hidden = !hit;
         if (hit) n++;
       }
@@ -104,7 +108,7 @@ export function applyReleases(root: HTMLElement) {
     const words = empty.querySelector("[data-q]");
     if (words) words.textContent = raw;
     const where = empty.querySelector("[data-in]");
-    if (where) where.textContent = kind !== "All" ? ` in ${kind}` : "";
+    if (where) where.textContent = kind !== allKinds ? ` ${fill(empty.dataset.inWords ?? "", { kind })}` : "";
   }
 
   const all = root.querySelector<HTMLElement>("[data-release-open-all]");
@@ -113,7 +117,7 @@ export function applyReleases(root: HTMLElement) {
     all.hidden = folded.length === 0;
     all.setAttribute("aria-pressed", String(allOpen));
     const label = all.querySelector("[data-label]");
-    if (label) label.textContent = allOpen ? "Fold the older releases" : `Open all ${folded.length} older releases`;
+    if (label) label.textContent = allOpen ? (all.dataset.fold ?? "") : fill(all.dataset.open ?? "", { count: folded.length });
   }
 }
 

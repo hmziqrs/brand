@@ -1,23 +1,61 @@
 ---
-import { cn } from "$brand/utils";
-import BrandIcon from "$brand/components/brand-icon.astro";
-import LinkBar from "$brand/blocks/site/link-bar.astro";
-import CopyButton from "$brand/components/copy-button.astro";
-import { shareNetworks } from "./share-icons";
+/*
+ * Share a page: the link to copy, then the networks. Networks, their links,
+ * logos and names come from core's social registry; X credits the site's
+ * own handle. LinkedIn is written as its name (no logo, BRAND.md icons).
+ */
+import * as recipes from "@hmziq/brand-core/recipes";
+import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms, type SocialPlatform } from "@hmziq/brand-core/social";
+import { cn } from "#brand/utils.ts";
+import { fill } from "@hmziq/brand-core/strings";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+import LinkBar from "#brand/blocks/site/link-bar.astro";
+import CopyButton from "#brand/components/copy-button.astro";
+import SocialIcon from "#brand/components/social-icon.astro";
 
-interface Props {
-  url: string;
-  title: string;
-  variant?: "bar" | "tiles" | "rings" | "sentence";
-  /** `text` (the default) or `brand`: the color the logos take on hover. */
-  hover?: "text" | "brand";
-  label?: string;
-  class?: string;
-}
+type Props = Root<
+  "div",
+  {
+    /** The page's absolute URL. */
+    url: string;
+    title: string;
+    variant?: "bar" | "tiles" | "rings" | "sentence";
+    /** Which networks, in order; default core's share order. Platforms with no share link are skipped. */
+    networks?: readonly SocialPlatform[];
+    /** The X handle to credit; default the site's X handle. */
+    via?: string;
+    /** Default: the site's `strings.share.label`. */
+    label?: string;
+    /** The words before the networks in the bar. Default: the site's `strings.share.more`. */
+    more?: string;
+    /** `text` (the default) or `brand`: the color the logos take on hover. */
+    hover?: "text" | "brand";
+  }
+>;
 
-const { url, title, variant = "bar", hover = "text", label = "Share this post", class: className } = Astro.props;
+const {
+  url,
+  title,
+  variant = "bar",
+  networks: platforms = shareOrder,
+  via = site.handle("x"),
+  label = site.strings.share.label,
+  more = site.strings.share.more,
+  hover = "text",
+  class: className,
+  ...rest
+} = Astro.props;
 
-const networks = shareNetworks.map((n) => ({ ...n, href: n.href(url, title) }));
+const t = site.strings.share;
+const networks = platforms.filter(canShare).map((platform) => ({
+  platform,
+  name: socialLabel(platform),
+  on: fill(t.on, { name: socialLabel(platform) }),
+  written: socialIcon(platform).kind === "name",
+  href: shareHref(platform, { url, title, via }),
+  tone: socialPlatforms[platform].tone,
+}));
 
 {/* Every class is a complete token, so Tailwind sees it in the source. */}
 const hoverClasses: Record<string, string> = {
@@ -27,67 +65,63 @@ const hoverClasses: Record<string, string> = {
   red: "hover:text-red",
   teal: "hover:text-teal",
 };
-const hoverClass = (tone: string | undefined) => hoverClasses[hover === "brand" && tone ? tone : "text"];
+const hoverClass = (tone: string | undefined) => hoverClasses[hover === "brand" && tone && hoverClasses[tone] ? tone : "text"];
+const round = (written: boolean) =>
+  cn(
+    "inline-flex h-9 items-center justify-center rounded-full border text-foreground no-underline transition-colors hover:border-foreground/45 motion-reduce:transition-none",
+    recipes.focusRing,
+    written ? "px-3.5 text-[0.8125rem] font-medium" : "w-9",
+  );
 ---
 
 {
   variant === "bar" ? (
-    <div data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-3.5 border-t pt-6", className)}>
-      <h3 class="text-sm font-medium text-muted-foreground">{label}</h3>
+    <div data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-3.5 border-t pt-6", className)} {...rest}>
+      <p class={recipes.type.label}>{label}</p>
       <LinkBar url={url} />
       <div class="flex flex-wrap items-center gap-2">
-        <span class="mr-1.5 text-[0.8125rem] text-muted-foreground">Or share on</span>
+        <span class={cn("mr-1.5", recipes.type.small)}>{more}</span>
         {networks.map((n) => (
-          <a
-            href={n.href}
-            target="_blank"
-            rel="noopener"
-            aria-label={`Share on ${n.name}`}
-            title={`Share on ${n.name}`}
-            class={cn("grid size-9 place-items-center rounded-full border text-foreground! no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
-          >
-            <BrandIcon icon={{ path: n.icon }} class="size-3.75" />
+          <a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
+            <SocialIcon platform={n.platform} class={n.written ? "text-[0.8125rem]" : undefined} />
           </a>
         ))}
       </div>
     </div>
   ) : variant === "tiles" ? (
-    <div data-slot="share-bar" data-variant={variant} class={cn("flex flex-wrap items-center gap-2", className)}>
-      <CopyButton text={url} label="Copy link" />
+    <div data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)} {...rest}>
+      <CopyButton text={url} label={t.copy} />
       {networks.map((n) => (
         <a
           href={n.href}
           target="_blank"
-          rel="noopener"
-          class={cn("inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-[0.8125rem] font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
+          rel="noopener noreferrer"
+          class={cn(
+            "inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-[0.8125rem] font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45 motion-reduce:transition-none",
+            recipes.focusRing,
+            hoverClass(n.tone),
+          )}
         >
-          <BrandIcon icon={{ path: n.icon }} class="size-4" />
+          {!n.written && <SocialIcon platform={n.platform} />}
           {n.name}
         </a>
       ))}
     </div>
   ) : variant === "rings" ? (
-    <div data-slot="share-bar" data-variant={variant} class={cn("flex flex-wrap items-center gap-2", className)}>
+    <div data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)} {...rest}>
       {networks.map((n) => (
-        <a
-          href={n.href}
-          target="_blank"
-          rel="noopener"
-          aria-label={`Share on ${n.name}`}
-          title={`Share on ${n.name}`}
-          class={cn("grid size-9 place-items-center rounded-full border text-foreground! no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
-        >
-          <BrandIcon icon={{ path: n.icon }} class="size-3.75" />
+        <a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
+          <SocialIcon platform={n.platform} class={n.written ? "text-[0.8125rem]" : undefined} />
         </a>
       ))}
     </div>
   ) : (
-    <p data-slot="share-bar" data-variant={variant} class={cn("text-[0.9375rem]", className)}>
-      Share this page on{" "}
+    <p data-slot="share-bar" data-variant={variant} class={cn("text-[0.9375rem]", className)} {...rest}>
+      {t.sentence}{" "}
       {networks.map((n, i) => (
         <>
-          {i > 0 && (i === networks.length - 1 ? ", or " : ", ")}
-          <a href={n.href} target="_blank" rel="noopener" class={cn("font-medium text-primary underline underline-offset-3 transition-colors", hoverClass(n.tone))}>
+          {i > 0 && (i === networks.length - 1 ? `, ${t.or} ` : ", ")}
+          <a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-sm font-medium text-primary underline underline-offset-3 transition-colors motion-reduce:transition-none", recipes.focusRing, hoverClass(n.tone))}>
             {n.name}
           </a>
         </>

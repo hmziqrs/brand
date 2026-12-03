@@ -19,7 +19,7 @@
 
 <div data-slot="templates-sketch" class={cn('@container flex flex-col', className)}>
 	<div class="px-4 pt-3.5 pb-2 font-mono text-[clamp(9.5px,1.85cqw,11px)] leading-[1.5]">
-		<div class={cn(cols, 'pb-2 text-[0.85em] tracking-[0.08em] text-foreground/65 uppercase')}>
+		<div class={cn(cols, 'pb-2 text-[0.85em] text-foreground/65')}>
 			<span>Template</span><span>Opus</span><span class="hidden @[30rem]:block">Sonnet</span><span>Haiku</span>
 		</div>
 		{#each rows as r (r.id)}

@@ -4,8 +4,12 @@
 </script>
 
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
-	import { footerLabel, footerLinkBox, footerLinkText, footerTag } from "./footer-ui.js";
+	import Tag from "./tag.svelte";
+	import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui.js";
+
+	const t = brandStrings();
 
 	let {
 		columns,
@@ -15,7 +19,7 @@
 	}: { columns: FooterColumn[]; linkClass?: string; class?: string } = $props();
 </script>
 
-<nav data-slot="footer-columns" aria-label="Footer" class={cn("grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3", className)}>
+<nav data-slot="footer-columns" aria-label={t.footer.columns} class={cn("grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3", className)}>
 	{#each columns as col (col.title)}
 		<div class="min-w-0">
 			<h2 class={footerLabel}>{col.title}</h2>
@@ -24,7 +28,7 @@
 					<li>
 						<a href={l.href} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}>
 							<span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>
-							{#if l.tag}<span class={footerTag}>{l.tag}</span>{/if}
+							{#if l.tag}<Tag tone="orange">{l.tag}</Tag>{/if}
 						</a>
 					</li>
 				{/each}

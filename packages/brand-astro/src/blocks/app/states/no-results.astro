@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { FunnelX, SearchX } from "@lucide/astro";
-import { Button } from "$brand/starwind/button";
+import { Button } from "#brand/starwind/button/index.ts";
 import EmptyState from "./empty-state.astro";
 
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
@@ -19,12 +19,12 @@ const title = filtered
   : query
     ? `Nothing matches “${query}”`
     : "Nothing matches your search";
-const description = filtered ? "Try removing a filter." : "Check the spelling or search for something else.";
+const lede = filtered ? "Try removing a filter." : "Check the spelling or search for something else.";
 const label = filtered ? "Clear filters" : "Clear search";
 const Icon = filtered ? FunnelX : SearchX;
 ---
 
-<EmptyState data-slot="no-results" icon={Icon} title={title} description={description} class={className} {...rest}>
+<EmptyState data-slot="no-results" icon={Icon} title={title} lede={lede} class={className} {...rest}>
   <Fragment slot="actions">
     <Button variant="outline" href={clearHref}>{label}</Button>
   </Fragment>

@@ -1,38 +1,94 @@
 ---
-import { Link } from "@lucide/astro";
-import { siGithub, siX } from "simple-icons";
-import { cn } from "$brand/utils";
-import Mark from "$brand/components/mark.astro";
-import BrandIcon from "$brand/components/brand-icon.astro";
+/*
+ * Who wrote it: their avatar (or their Mark), "Written by", the name
+ * (linked when the author has a page) and their socials as ghost icon
+ * buttons. The author defaults to the site config's.
+ */
+import * as recipes from "@hmziq/brand-core/recipes";
+import { platformOf, socialIcon, socialLabel } from "@hmziq/brand-core/social";
+import { fill } from "@hmziq/brand-core/strings";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Author, Root, Social } from "#brand/types.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Mark from "#brand/components/mark.astro";
+import SocialIcon from "#brand/components/social-icon.astro";
+import ThemedImage from "#brand/components/themed-image.astro";
 
-interface Props {
-  name: string;
-  symbol: string;
-  links?: { label: string; href: string }[];
-  label?: string;
-  class?: string;
-}
+type Props = Root<
+  "div",
+  {
+    /** Default the site config's author. */
+    author?: Author;
+    /** The words over the name; default the site's `strings.post.writtenBy` ("Written by"). */
+    label?: string;
+    /** Show the author's socials. */
+    socials?: boolean;
+    /** @deprecated Use `author`. */
+    name?: string;
+    /** @deprecated Use `author.symbol`. */
+    symbol?: string;
+    /** @deprecated Use `author.socials`. */
+    links?: readonly { label: string; href: string }[];
+  }
+>;
 
-const { name, symbol, links = [], label = "Written by", class: className } = Astro.props;
-const logos: Record<string, { path: string }> = { X: siX, GitHub: siGithub };
+const { author: authorProp, label = site.strings.post.writtenBy, socials: showSocials = true, name, symbol, links, class: className, ...rest } = Astro.props;
+
+const legacy: Author | undefined = name
+  ? {
+      name,
+      symbol,
+      socials: links?.map((l): Social => ({ platform: platformOf(l.label) ?? platformOf(l.href) ?? "link", href: l.href, label: l.label })),
+    }
+  : undefined;
+const author = authorProp ?? legacy ?? site.author;
+const markSymbol = author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : "");
+const socials = showSocials ? (author?.socials ?? []) : [];
 ---
 
-<div data-slot="byline" class={cn("flex items-center gap-3", className)}>
-  <Mark symbol={symbol} size={36} />
-  <div class="flex min-w-0 flex-col leading-tight">
-    <span class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">{label}</span>
-    <span class="mt-1 text-[0.9375rem] font-medium text-foreground">{name}</span>
-  </div>
-  {
-    links.length > 0 && (
-      <Fragment>
-        <span class="mx-1 h-6 w-px bg-border" aria-hidden="true" />
-        {links.map((l) => (
-          <a href={l.href} target="_blank" rel="noopener" aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-full text-foreground/75 hover:text-foreground">
-            {logos[l.label] ? <BrandIcon icon={logos[l.label]} class={l.label === "X" ? "size-3.5" : "size-4"} /> : <Link class="lucide size-4" />}
-          </a>
-        ))}
-      </Fragment>
-    )
-  }
-</div>
+{
+  author && (
+    <div data-slot="byline" class={cn("flex flex-wrap items-center gap-x-3 gap-y-3", className)} {...rest}>
+      <span class="flex min-w-0 items-center gap-3">
+        {author.avatar ? (
+          <ThemedImage image={author.avatar} width={36} height={36} class="size-9 shrink-0 rounded-full object-cover ring-1 ring-border" />
+        ) : (
+          <Mark symbol={markSymbol} size={36} />
+        )}
+        <span class="flex min-w-0 flex-col gap-0.5 leading-tight">
+          <span class={recipes.type.label}>{label}</span>
+          {author.href ? (
+            <a href={author.href} class={cn("w-fit rounded-sm text-[0.9375rem] font-medium text-foreground transition-colors hover:text-primary motion-reduce:transition-none", recipes.focusRing)}>
+              {author.name}
+            </a>
+          ) : (
+            <span class="text-[0.9375rem] font-medium text-foreground">{author.name}</span>
+          )}
+        </span>
+      </span>
+      {socials.length > 0 && (
+        <span class="flex items-center gap-1">
+          <span class="mx-2 h-6 w-px bg-border" aria-hidden="true" />
+          {socials.map((s) => {
+            const words = fill(site.strings.post.authorOn, { name: author.name, platform: s.label ?? socialLabel(s.platform) });
+            return (
+              <Button
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="ghost"
+                size={socialIcon(s.platform).kind === "name" ? "sm" : "icon-sm"}
+                aria-label={words}
+                title={words}
+                class="text-muted-foreground hover:text-foreground"
+              >
+                <SocialIcon platform={s.platform} />
+              </Button>
+            );
+          })}
+        </span>
+      )}
+    </div>
+  )
+}

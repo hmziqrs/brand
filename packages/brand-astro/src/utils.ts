@@ -1,4 +1,12 @@
-export { cn } from "cn";
+import { typeSizes } from "@hmziq/brand-core/recipes";
+import { createCn } from "cn/config";
+
+/**
+ * Joins and merges class names. Knows the brand's named font sizes
+ * (`text-display`, `text-title`, ...) so a `text-<color>` next to one
+ * doesn't drop it.
+ */
+export const cn = createCn({ extend: { theme: { text: [...typeSizes] } } });
 
 /** Any `.astro` component passed in as a prop: a Lucide icon, a small piece. */
 export type AstroPiece = (_props: Record<string, unknown>) => unknown;

@@ -6,7 +6,7 @@ const invoice = billing.invoices.find((entry) => entry.id === Astro.params.id);
 if (!invoice) return new Response("No such invoice.", { status: 404 });
 
 const body = [
-  `Sightline — invoice ${invoice.id}`,
+  `Sightline Â· invoice ${invoice.id}`,
   `Date:   ${invoice.date}`,
   `Amount: ${invoice.amount}`,
   `Status: ${invoice.status}`,

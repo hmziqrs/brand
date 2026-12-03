@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";
+	import { brandSite } from "$brand/site.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
@@ -9,11 +10,11 @@
 	import FooterColumns, { type FooterColumn } from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
-	import { footerLabel } from "$brand/components/footer-ui.js";
+	import { footerCredit, footerLabel } from "$brand/components/footer-ui.js";
 
 	let {
 		site,
-		/** After the wordmark in small type: "by freeoxide". */
+		/** After the wordmark in small type: "by Acme". */
 		maker,
 		/** Where the wordmark links to. */
 		href = "/",
@@ -27,7 +28,10 @@
 		command,
 		/** Icon links: GitHub, X, … */
 		socials = [],
-		legal = "© 2026 hmziq",
+		/** Default: "© <year> <holder>", the holder from the site config. */
+		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
+		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
+		credit = true,
 		class: className,
 	}: {
 		site: string;
@@ -40,8 +44,10 @@
 		command?: string;
 		socials?: { label: string; href: string }[];
 		legal?: string;
+		credit?: boolean;
 		class?: string;
 	} = $props();
+	const kitCredit = $derived(credit === false ? false : brandSite().credit);
 </script>
 
 <footer data-slot="voxel-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
@@ -74,7 +80,7 @@
 		</div>
 		<FooterFamily {site} class="mt-14 border-t border-border pt-8" />
 		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 pb-10 text-[13px]">
-			<span class="text-muted-foreground">{legal}</span>
+			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 			{#if socials.length}<FooterSocials links={socials} />{/if}
 		</div>
 	</Container>

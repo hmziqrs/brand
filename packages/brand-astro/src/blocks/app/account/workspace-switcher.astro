@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Check, ChevronsUpDown, Plus } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import Dropdown from "$brand/starwind/dropdown";
-import Mark from "$brand/components/mark.astro";
+import { cn } from "#brand/utils.ts";
+import Dropdown from "#brand/starwind/dropdown/index.ts";
+import Mark from "#brand/components/mark.astro";
 import type { Workspace } from "./types";
 
 interface Props extends HTMLAttributes<"button"> {

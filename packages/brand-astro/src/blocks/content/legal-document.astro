@@ -1,0 +1,113 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { isoDate } from "@hmziq/brand-core/format";
+import { legalContents, legalSectionId, type LegalDocument } from "@hmziq/brand-core/legal-page";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+import Section from "#brand/blocks/site/section.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SummaryBox from "#brand/blocks/site/summary-box.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import PostContents from "./post-contents.astro";
+import LegalSection from "./legal-section.astro";
+import RichBlocks from "./rich-blocks.astro";
+
+type Props = Omit<
+  Root<
+    "section",
+    {
+      /** The document: title, when it changed, the short version, its sections and closing lines. */
+      doc: LegalDocument;
+      /** The paragraph under the title (the page's description). The document's own `doc.lede` is the short version box. */
+      lede?: string;
+      /** The line under the title; default the site's `strings.legal.updated` ("Last updated") and the date. */
+      note?: string;
+    }
+  >,
+  "title"
+>;
+
+const { doc, lede, note, class: className, ...rest } = Astro.props;
+
+const t = site.strings.legal;
+const contents = legalContents(doc);
+const external = (href: string) => site.isExternal(href);
+const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("aside"));
+---
+
+<Section data-slot="legal-document" data-doc={doc.id || undefined} class={className} {...rest}>
+  <PageIntro title={doc.title} accent={doc.accent} lede={lede} note={note}>
+    {!note && <p data-slot="legal-document-updated" class={recipes.type.small}>{t.updated} <time datetime={isoDate(doc.updated)}>{site.date(doc.updated)}</time></p>}
+  </PageIntro>
+  <slot name="nav" />
+  <div class={cn("flex flex-col gap-12", recipes.rail)}>
+    <div class="hidden min-w-0 lg:block">
+      <PostContents items={contents} variant="rail" numbered label={t.contents} class="sticky top-[calc(var(--nav-h,0px)+2rem)]" />
+    </div>
+    <div class="flex min-w-0 flex-col gap-10">
+      {doc.lede && <SummaryBox label={t.summary}>{doc.lede}</SummaryBox>}
+      {
+        doc.preamble && doc.preamble.length > 0 && (
+          <Prose size="page" data-slot="legal-document-preamble">
+            <RichBlocks blocks={doc.preamble} />
+          </Prose>
+        )
+      }
+      <article class="flex min-w-0 flex-col gap-10">
+        {
+          doc.sections.map((s, i) => (
+            <LegalSection n={i + 1} title={s.title} headingId={legalSectionId(doc, s)}>
+              <Prose size="page">
+                <RichBlocks blocks={s.blocks} />
+              </Prose>
+            </LegalSection>
+          ))
+        }
+      </article>
+      {
+        closing && (
+          <aside data-slot="legal-document-questions" aria-label={t.questions} class="flex flex-col items-start gap-4 border-t pt-8">
+            {doc.ask && <p class={recipes.type.label}>{t.questions}</p>}
+            {doc.ask && <p class={cn(recipes.type.body, recipes.measure)}>{doc.ask}</p>}
+            {
+              (doc.close || Astro.slots.has("aside")) && (
+                <div class="flex flex-wrap gap-2.5">
+                  {
+                    doc.close && (
+                      <ButtonLink
+                        href={doc.close.href}
+                        variant="outline"
+                        target={doc.close.external || external(doc.close.href) ? "_blank" : undefined}
+                        rel={doc.close.external || external(doc.close.href) ? "noopener noreferrer" : undefined}
+                      >
+                        {doc.close.label}
+                      </ButtonLink>
+                    )
+                  }
+                  <slot name="aside" />
+                </div>
+              )
+            }
+            {
+              doc.history && (
+                <a
+                  href={doc.history}
+                  target={external(doc.history) ? "_blank" : undefined}
+                  rel={external(doc.history) ? "noopener noreferrer" : undefined}
+                  class={cn("inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
+                >
+                  Every change to this page
+                  {external(doc.history) && <ArrowUpRight class="size-3.5" aria-hidden="true" />}
+                </a>
+              )
+            }
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</Section>
+<slot name="after" />

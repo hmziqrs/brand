@@ -21,6 +21,7 @@
 	type Item = { name: string; use: string; id: string; fresh?: boolean };
 	type Group = { title: string; line: string; items: Item[] };
 
+	// neutral-ignore-start: story ids that link to the kit's own Storybook stories, named after the sites they were made for
 	const groups: Group[] = [
 		{
 			title: "Live components",
@@ -199,6 +200,7 @@
 			],
 		},
 	];
+	// neutral-ignore-end
 
 	const stock = [
 		{ name: "Accordion", id: "ui-base-accordion--default" },
@@ -270,9 +272,9 @@
 	{#if title === "Product visuals"}
 		<div class="max-w-md"><TrendChart label="Visitors a day" points={trend} height={110} /></div>
 	{:else if title === "Brand"}
-		<div class="flex flex-wrap items-center gap-5"><Wordmark name="freeoxide" class="text-2xl" /><Mark symbol="Fx" size={32} /><Tag tone="green" marker>Shipped</Tag><Tag>New</Tag></div>
+		<div class="flex flex-wrap items-center gap-5"><Wordmark name="acme" class="text-2xl" /><Mark symbol="Ac" material="copper-sweep" size={32} /><Tag tone="green" marker>Shipped</Tag><Tag>New</Tag></div>
 	{:else if title === "Navigation"}
-		<div class="flex flex-wrap items-center gap-3 rounded-full border py-1.5 pr-1.5 pl-4 text-sm"><Wordmark name="freeoxide" /><span class="ml-4 text-muted-foreground">Projects</span><span class="text-muted-foreground">Writing</span><span class="ml-auto flex items-center gap-1 text-muted-foreground"><Kbd>⌘</Kbd><Kbd>K</Kbd></span><Button size="sm" class="rounded-full">Browse</Button></div>
+		<div class="flex flex-wrap items-center gap-3 rounded-full border py-1.5 pr-1.5 pl-4 text-sm"><Wordmark name="acme" /><span class="ml-4 text-muted-foreground">Projects</span><span class="text-muted-foreground">Writing</span><span class="ml-auto flex items-center gap-1 text-muted-foreground"><Kbd>⌘</Kbd><Kbd>K</Kbd></span><Button size="sm" class="rounded-full">Browse</Button></div>
 	{:else if title === "Cards"}
 		<div class="grid max-w-md grid-cols-2 gap-3"><MaterialCard title="tunnel" preset="copper-sweep" body="A public link." class="min-h-0" sizes="200px" /><MaterialCard title="oxiwake" preset="liquid-chrome" class="min-h-0" sizes="200px" /></div>
 	{:else if title === "Data and status"}
@@ -284,7 +286,7 @@
 	{:else if title === "Surfaces and effects"}
 		<div class="relative isolate grid h-28 max-w-md place-items-center overflow-hidden rounded-xl"><ShaderMaterial rendering="image" preset="etched-silk" controls={false} sizes="448px" class="absolute inset-0 -z-10" /><Glass class="rounded-lg px-5 py-3 text-sm">Glass over etched silk</Glass></div>
 	{:else if title === "Page sections"}
-		<div class="flex max-w-md items-center gap-6"><div class="flex flex-col gap-1"><span class="text-lg leading-tight font-medium">Free Rust tools, finished before they ship.</span><span class="text-xs text-muted-foreground">Hero with the rings</span></div><Rings seed="freeoxide" class="w-32 shrink-0" /></div>
+		<div class="flex max-w-md items-center gap-6"><div class="flex flex-col gap-1"><span class="text-lg leading-tight font-medium">Useful tools, finished before they ship.</span><span class="text-xs text-muted-foreground">Hero with the rings</span></div><Rings seed="acme" class="w-32 shrink-0" /></div>
 	{/if}
 {/snippet}
 

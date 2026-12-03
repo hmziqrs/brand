@@ -4,6 +4,6 @@
 	import { pricing } from '#lib/example.js';
 </script>
 
-<SiteHead site="freeoxide" title="Pricing — svelte-app" description="Plans side by side. Example content." url="https://example.com/pricing" />
+<SiteHead site="svelte-app" title="Pricing · svelte-app" description="Plans side by side. Example content." url="https://example.com/pricing" />
 
 <PricingPage {...pricing} class="[--pricing-top:4rem]" />

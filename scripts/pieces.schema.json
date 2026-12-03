@@ -50,6 +50,16 @@
       "type": "object",
       "required": ["name", "group", "svelte", "astro", "svelteFile", "svelteItem", "astroItem"],
       "additionalProperties": false,
+      "if": { "properties": { "pending": { "const": "svelte" } }, "required": ["pending"] },
+      "then": {
+        "required": ["astroFile"],
+        "properties": {
+          "svelte": { "$ref": "#/$defs/notYet" },
+          "svelteFile": { "$ref": "#/$defs/notYet" },
+          "svelteItem": { "$ref": "#/$defs/notYet" },
+          "astroFile": { "$ref": "#/$defs/astroFile" }
+        }
+      },
       "properties": {
         "name": {
           "description": "The piece's name, unique across the roster.",
@@ -95,6 +105,10 @@
             { "$ref": "#/$defs/anchor" },
             { "$ref": "#/$defs/notYet" }
           ]
+        },
+        "pending": {
+          "description": "The kit this piece doesn't exist in yet. check:parity and registry:generate skip that kit's side and count it. A piece pending in Svelte sets astroFile and lists \"not yet\" for every Svelte field.",
+          "enum": ["svelte", "astro"]
         },
         "astroFile": {
           "description": "The piece's file in the Astro kit, when it isn't svelteFile with .astro for .svelte.",

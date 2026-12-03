@@ -1,8 +1,8 @@
 ---
-import AppPage from "$brand/blocks/app/shell/app-page.astro";
-import AppPageHeader from "$brand/blocks/app/shell/app-page-header.astro";
-import ErrorState from "$brand/blocks/app/states/error-state.astro";
-import SkeletonSettings from "$brand/blocks/app/states/skeleton-settings.astro";
+import AppPage from "#brand/blocks/app/shell/app-page.astro";
+import AppPageHeader from "#brand/blocks/app/shell/app-page-header.astro";
+import ErrorState from "#brand/blocks/app/states/error-state.astro";
+import SkeletonSettings from "#brand/blocks/app/states/skeleton-settings.astro";
 import Workspace from "../../../components/app/workspace.astro";
 import Notifications from "../../../components/app/notifications.astro";
 import Deferred from "../../../components/app/deferred.astro";
@@ -15,7 +15,7 @@ usageAt80Failure.reset();
 const values: Record<string, boolean> = { ...notifications };
 ---
 
-<AppDocument title="Notifications — astro-app">
+<AppDocument title="Notifications Â· astro-app">
   <Workspace currentPath={Astro.url.pathname} state={load.state}>
     {
       load.status === "error" ? (

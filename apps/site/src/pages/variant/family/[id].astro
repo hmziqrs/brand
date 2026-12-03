@@ -2,29 +2,29 @@
 import "../../../styles/app.css";
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "@lucide/astro";
 import { siApple, siGithub, siLinux, siX } from "simple-icons";
-import BrandHero from "$brand/blocks/sections/brand-hero.astro";
-import PersonalHero from "$brand/blocks/sections/personal-hero.astro";
-import ProductHero from "$brand/blocks/sections/product-hero.astro";
-import MagazineIndex from "$brand/blocks/content/magazine-index.astro";
-import SiteHead from "$brand/blocks/site/site-head.astro";
-import BrandIcon from "$brand/components/brand-icon.astro";
-import CodeLines from "$brand/components/code-lines.astro";
-import DiagonalHatch from "$brand/components/diagonal-hatch.astro";
-import DitherName from "$brand/components/dither-name.astro";
-import DotName from "$brand/components/dot-name.astro";
-import Glass from "$brand/components/glass.astro";
-import MaterialGrid from "$brand/components/material-grid.astro";
-import MaterialWash from "$brand/components/material-wash.astro";
-import NavBar from "$brand/components/nav-bar.astro";
-import ProductWindow from "$brand/components/product-window.astro";
-import ResolveTitle from "$brand/components/resolve-title.astro";
-import RingField from "$brand/components/ring-field.astro";
-import SceneStage from "$brand/components/scene-stage.astro";
-import Tag from "$brand/components/tag.astro";
-import TerminalBody from "$brand/components/terminal-body.astro";
-import TerminalLine from "$brand/components/terminal-line.astro";
-import TerminalWindow from "$brand/components/terminal-window.astro";
-import { Button } from "$brand/starwind/button";
+import BrandHero from "#brand/blocks/sections/brand-hero.astro";
+import PersonalHero from "#brand/blocks/sections/personal-hero.astro";
+import ProductHero from "#brand/blocks/sections/product-hero.astro";
+import MagazineIndex from "#brand/blocks/content/magazine-index.astro";
+import SiteHead from "#brand/blocks/site/site-head.astro";
+import BrandIcon from "#brand/components/brand-icon.astro";
+import CodeLines from "#brand/components/code-lines.astro";
+import DiagonalHatch from "#brand/components/diagonal-hatch.astro";
+import DitherName from "#brand/components/dither-name.astro";
+import DotName from "#brand/components/dot-name.astro";
+import Glass from "#brand/components/glass.astro";
+import MaterialGrid from "#brand/components/material-grid.astro";
+import MaterialWash from "#brand/components/material-wash.astro";
+import NavBar from "#brand/components/nav-bar.astro";
+import ProductWindow from "#brand/components/product-window.astro";
+import ResolveTitle from "#brand/components/resolve-title.astro";
+import RingField from "#brand/components/ring-field.astro";
+import SceneStage from "#brand/components/scene-stage.astro";
+import Tag from "#brand/components/tag.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
+import TerminalWindow from "#brand/components/terminal-window.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import { sites, type BrandSite } from "../../../lib/sites";
 
 export const getStaticPaths = () => sites.map((site) => ({ params: { id: site.id }, props: { site } }));
@@ -71,7 +71,7 @@ const posts = [
     <SiteHead site={site.name} title={`${site.name}, in the kit`} description={`What ${site.name} would look like with the shared identity.`} url={new URL(Astro.url.pathname, Astro.site).href} />
   </head>
   <body class="bg-background text-foreground">
-    <NavBar site={site.id === "labs" || site.id === "blog" ? site.id : site.name} maker={nav.maker} links={nav.links.map((label) => ({ label, href: "#" }))} cta={{ label: nav.cta, href: "#" }} github={`https://github.com/${nav.github}`} size="wide" />
+    <NavBar site={site.id === "labs" || site.id === "blog" ? site.id : site.name} maker={nav.maker} links={nav.links.map((label) => ({ label, href: "#" }))} cta={{ label: nav.cta, href: "#" }} github={`https://github.com/${nav.github}`} size="wide" toggle={false} class="border-b" rowClass="h-16" />
     <main class="[&>section]:min-h-[calc(100svh-4rem)] [&>section]:content-center">
       {site.id === "hmziq" && (
         <PersonalHero name="hmziqrs" role="Senior software engineer" line="I build CLI, mobile, web, desktop, server, and anything." socials={[{ label: "GitHub", href: "https://github.com/hmziqrs", icon: siGithub }, { label: "X", href: "https://x.com/hmziqrs", icon: siX }, { label: "Contact", href: "https://hmziq.rs", icon: Mail }]}>

@@ -1,9 +1,9 @@
 ---
-import AppPage from "$brand/blocks/app/shell/app-page.astro";
-import AppPageHeader from "$brand/blocks/app/shell/app-page-header.astro";
-import AppTableFrame from "$brand/blocks/app/table/app-table-frame.astro";
-import TableSkeletonRows from "$brand/blocks/app/table/table-skeleton-rows.astro";
-import { Table, TableBody, TableHead, TableHeader, TableRow } from "$brand/starwind/table";
+import AppPage from "#brand/blocks/app/shell/app-page.astro";
+import AppPageHeader from "#brand/blocks/app/shell/app-page-header.astro";
+import AppTableFrame from "#brand/blocks/app/table/app-table-frame.astro";
+import TableSkeletonRows from "#brand/blocks/app/table/table-skeleton-rows.astro";
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "#brand/starwind/table/index.ts";
 import { readListParams } from "@hmziq/brand-core/app/list-params";
 import Workspace from "../../../components/app/workspace.astro";
 import MembersContent from "../../../components/app/members-content.astro";
@@ -17,7 +17,7 @@ const list = readListParams(Astro.url.search, ["role", "status"]);
 const face: "rows" | "empty" = load.state === "empty" ? "empty" : "rows";
 ---
 
-<AppDocument title="Members — astro-app">
+<AppDocument title="Members Â· astro-app">
   <Workspace currentPath={Astro.url.pathname} state={load.state}>
     {
       load.status === "error" ? (
