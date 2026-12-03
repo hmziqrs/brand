@@ -3,10 +3,10 @@
 	import { slug } from "@hmziq/brand-core/scroll-spy";
 
 	let {
-		/** The section's number in the document, 1-based. */
+		/** 1-based. */
 		n,
 		title,
-		/** Added to the id, so legal sections never collide with anchored headings. */
+		/** Id prefix; keeps section ids clear of anchored headings. */
 		prefix = "l",
 		class: className,
 		children,

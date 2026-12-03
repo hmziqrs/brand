@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "01e43fbaa8a0b8545a0304136e0957223a13787062cb923b92679ec54ae5d3fc",
+  "digest": "deb64593c252f90704e6dcf8d5051fbd17cca8360236d1ea2cd962b671dad353",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -113,15 +113,15 @@
     },
     {
       "path": "assets/social/source/banners.ts",
-      "sha256": "5b7da1a987a8b95a2da47f5a3111162b6a69f5aab0fd48b5cbb4d1b78c835570"
+      "sha256": "c5a2a1e797f5653e93002495907044eaad6bb4d595ac95a47d9cb888ae1b93e1"
     },
     {
       "path": "assets/social/source/og.ts",
-      "sha256": "6c535bc7a03d3666c4da57457c3edd54496cbc65a277b68ee41f2befc1d9e027"
+      "sha256": "9bb40eec8ec58ad443559fbcf1595948a2b5e4170c6b80a4d2f5b3dc7b2daefb"
     },
     {
       "path": "assets/social/source/parts.ts",
-      "sha256": "415629dcbd90f19d6e11a1888cb6c4f75008039332daae67220140607ce72008"
+      "sha256": "6aafb11dbb4e2fe84f2b7057b2c616c7548e9c334ddb2e110f972e87df8f42fc"
     },
     {
       "path": "assets/social/source/post-cover.ts",
@@ -129,7 +129,7 @@
     },
     {
       "path": "assets/social/source/settings.ts",
-      "sha256": "3e5cc5562eb93820b5f4b7b7cb7a792e600e0b30f9a28de1a7e9fbc10b2046aa"
+      "sha256": "c1403f4accd32be73c5177211a4ad7b919037bc9aa7c93fa3bcdd81369f1418e"
     },
     {
       "path": "assets/social/source/signed.ts",
@@ -137,7 +137,7 @@
     },
     {
       "path": "assets/social/source/thumbnail.ts",
-      "sha256": "952b452756247b28e474157a4a74b58c07f0bcc04d9bc94cb5970a1cd6df9db5"
+      "sha256": "641ece6c11e0d614780dc36ea42ec718e1042bd082dccf70e3fa4d9e34656813"
     },
     {
       "path": "bun.lock",
@@ -165,127 +165,127 @@
     },
     {
       "path": "packages/brand-core/src/color.ts",
-      "sha256": "1eb9fc03f4097c4f71eac9c36b705e6d7b013315b893c1696968ca0e58f1407b"
+      "sha256": "2caccbd334bb8719f47fb61d329a5f2c0c874de1e56538cc0e41469d8c191e30"
     },
     {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "98dbadef1eb6a45cf2f5933c55833dc27a567819f7e3f4c12a84764d02b073c5"
+      "sha256": "f51b7248f555d765319ae1eb5ee815bc379ad6d9b7cf8ade6b7442c4effecb24"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
-      "sha256": "fadff677e02cfa6a3c1e27efbd1a9f25adbe23d5916173fa37aa30a20f06cfed"
+      "sha256": "6f7e59fe0e811a7b2cbc6ec81fcfcc8ddf6543292abc15d077943bf329507dc1"
     },
     {
       "path": "packages/brand-core/src/motion/canvas.ts",
-      "sha256": "9d8e21718b7a09e4bc878d0fd00b6a31a353af47fe3f0d43e5dcb6c6d7970751"
+      "sha256": "4ba26a17a67bbf09c74aa0dd2321a5925fe81f6c912c8f3d63a60286259f376c"
     },
     {
       "path": "packages/brand-core/src/motion/diagonal-hatch.ts",
-      "sha256": "d2b91e976c1159a8529ae9d784f7ab9441559c2dfa002afbe7732b72ad988813"
+      "sha256": "07d913d3b1ede886abba5857033a023ed4b26c101fcb353137139cfc2266ce05"
     },
     {
       "path": "packages/brand-core/src/motion/dither-name.ts",
-      "sha256": "c124ebf6652d37d074e99e88c7fe6eece7703e1930a0125410dbbe19c246f41f"
+      "sha256": "9d7bf9f7d79694c332c23bf7e5af4337bb0e8c9f7ce57b81114c862c77035061"
     },
     {
       "path": "packages/brand-core/src/motion/dot-field.ts",
-      "sha256": "a3b5aaa104f2e4c0b09be1c24d3af80a1b056c5595fa27e38e084fedf9ca72f3"
+      "sha256": "cd551d769c5777c7c1a491dcba3a7b8b51815d858808da18182a1704ce71bfbb"
     },
     {
       "path": "packages/brand-core/src/motion/dot-name.ts",
-      "sha256": "d606a0371701e3eea9599bca040bb7dc6e48b9ce57b00afea42c3226ef2256db"
+      "sha256": "7db5ea10071807358a7c540968f0a01ea7fe252c08a826ff00f1f9b6a082caca"
     },
     {
       "path": "packages/brand-core/src/motion/flow-wires.ts",
-      "sha256": "b72b1495d98bceb0e94f4838e1fa8bc5d6214437f0086d3fbfd2c34ab4aa27ef"
+      "sha256": "9bb1331b727a285a10be5a1431cd0f6245bec851b3573385535490f0df4a8749"
     },
     {
       "path": "packages/brand-core/src/motion/frame.ts",
-      "sha256": "2b86eeb04b9a8fcc2fb636e51034a9f6c479b1137e4741147e9aee1a74284258"
+      "sha256": "311fb0f11abb1ec073e31c00dab6ccb4c145627b5455116dc7508b2db5ec5431"
     },
     {
       "path": "packages/brand-core/src/motion/heat-field.ts",
-      "sha256": "eee731b25fb9883cd45fe6b20f9e5f6832caebbd2c7d81dafb5ed0b0b12dce32"
+      "sha256": "fc7f7c633addf312091c47633ef712f5b37e66ace5a7b98ce75cf332b40e14a3"
     },
     {
       "path": "packages/brand-core/src/motion/hover-grid.ts",
-      "sha256": "57ce582a721b2ccd8d8cd315d20416f180fc9915cdef9b4fc3482a3853f24ece"
+      "sha256": "fc7785160e4f633192001c4e19e1a3cadc87786a2b24657be61854fdb23be2b8"
     },
     {
       "path": "packages/brand-core/src/motion/line-art.ts",
-      "sha256": "78724078d52bc2d021a6981c559a92bac321a5c385a981e28f62783d0c87e2e7"
+      "sha256": "f582b9b5c1549671d8f9cfa1f12d1acdad7d7ec06a38f35080a578ef878fe9ac"
     },
     {
       "path": "packages/brand-core/src/motion/pixel-name.ts",
-      "sha256": "75f3167ab65b551234708d641ec9f61d8c02938f260a9028d82177d50d5bc695"
+      "sha256": "67352ef05549e2d430a3263b9ed35e230d63fdf11ae5a71209643a273f833f62"
     },
     {
       "path": "packages/brand-core/src/motion/release-loop.ts",
-      "sha256": "395f765c0d39c826333c576ad9c551b78d935c764824d25f150eaa359bccdd15"
+      "sha256": "851ecbe6b25bb4c07061f88eb2b35cff415f47f8cf336e788520bb6cf947d8aa"
     },
     {
       "path": "packages/brand-core/src/motion/resolve-title.ts",
-      "sha256": "30380afea012a092ce6b71c2657e834310aa37d7bea4580abc6db372e741226a"
+      "sha256": "a5bfa09b884510c75557a5ed331d311479bfd8161c872ddd922db2c39b3b4c28"
     },
     {
       "path": "packages/brand-core/src/motion/ring-field.ts",
-      "sha256": "a8bcce39e387e8b2850ca4d8680718012ed15720fbfbd31282c4a3d025492f95"
+      "sha256": "42c06d965ee85aa083bef387ece92261a70a753bb6d76b234849dcfe053778dd"
     },
     {
       "path": "packages/brand-core/src/motion/ring-shapes.ts",
-      "sha256": "a5ceca52f9733ef32a7758694a3eb2a699f355cc0a0fc37946da7571bfe2d286"
+      "sha256": "7fdceb943d1c7a508e9ec1234ef597680f8d7f83cbc70c4cde82aefb60d0c1fc"
     },
     {
       "path": "packages/brand-core/src/motion/rings.ts",
-      "sha256": "27b151ae567c02dbc791e2ad50dafcd1898518731a2c98386a5b49db2ff57f99"
+      "sha256": "924f124f10591997979a5241ed35f489bce9b51bc9c6d8b71d3cb8e2ec08d101"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/coins.ts",
-      "sha256": "87b837a138b305fb0033fb2ee59651befc53d7eb8f1207ba63eb7d3b7efc5dda"
+      "sha256": "04e0b90ef0f045a5e36ae9d3743479800a63edab1ea2b3da939d078124ff7c61"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/helix.ts",
-      "sha256": "9d17b0ec2245b5ed86d6fc33f503128be24b580c1e52875eea04afc663525654"
+      "sha256": "ba60ae7f7e3ab8105dce6d379bba40699f72ff9370cd02764ae3ed50e66d2049"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "a7b4bfb4d9a54e1d2bd2e033e3c3f5b0154bd6fb412042832842ba4dc740cd8f"
+      "sha256": "1c92829e27790ed237274a59dd4c4c2e01381b2afcb2306818aaccac556e25c8"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/lattice.ts",
-      "sha256": "76f89addcfbd44021b48239b3695d565e48bfa1258bbeabf53a1c3985984cbfd"
+      "sha256": "39bdd6e8085a02702402cf33ad32101eee12181a14a2043bbc3d1871de2e3bac"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/layers.ts",
-      "sha256": "205cdffcbecaecb9faae72aad8f1f81a41937a5f348af1f7816437e4a02085f7"
+      "sha256": "12290e06167571365ce42f2d982ee362a031709141fbe4c1e882e87a027dd0bf"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/network.ts",
-      "sha256": "cfe62ff12fe630d7e7d1e46f9b6df83f1cfbefe28e707556c34df68eeeb771e2"
+      "sha256": "15396ced78aa5f5874beb75902761393e1221f636e641f4715a65383b225e067"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/stage.ts",
-      "sha256": "a9d975628d2d3fc49861838d0b14e6275aa2063e248c84a061f6cb09b21c83bd"
+      "sha256": "a776a406df1b2bd7fdc1be10c6f20f3d2be39e978e40c165a6846573df30a7b1"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/support.ts",
-      "sha256": "d6b5414722bec3e4ab446d1880192249b76386c30f72a3df12c3073ee361ab84"
+      "sha256": "46cc0d102531e9a7a1c0c7310146dfef94cd79acdeb999017dd8feddecdcae09"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/thread.ts",
-      "sha256": "b34a3b4ac6b7522f728af69f23cfab19fc5949744de8f94d344c6f89cee57558"
+      "sha256": "156e777b5b296df5a24e4ca22220edab9248269f0342e9ea773d6b8a895fd204"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/tiles.ts",
-      "sha256": "562f549c7c8f428efd654d8b8831b658b9ae61248f57661904a99d613bcada41"
+      "sha256": "e2c4cdb6a51e7ea61fb2e626ebb97d58ba265b0823bc58a0aac8b5d0bae4957f"
     },
     {
       "path": "packages/brand-core/src/motion/voxel-field.ts",
-      "sha256": "7bbd63b8e0a8dcf3939dd63ef903aead71a8bb9a22f9c5fba56fae1fab086f0d"
+      "sha256": "4e9fc0a931fa0857a85eb69effbb4a8a979d1f7a969ccbbb4e10eb2ff120484c"
     },
     {
       "path": "packages/brand-core/src/motion/wash-glow.ts",
-      "sha256": "7d4816e511eab037ac7209a4d0397f6a01cd729893ff10a468f4e016667d5e00"
+      "sha256": "d2a9823350039071b227761c443411c3d6fe2c6c56d53eabf3e9b5917912cd24"
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
@@ -297,11 +297,11 @@
     },
     {
       "path": "scripts/assets-lib.ts",
-      "sha256": "ad9e3e23f17eb549b9f93e5b3ddc7358df8068b6ca107194aa0fa42de7123dba"
+      "sha256": "144c1abed9603c44008ece05b8013fe3ca0d2d47caf64beeb5fd4a6937b39a4c"
     },
     {
       "path": "scripts/render-assets.ts",
-      "sha256": "6248d88bee3287f1a97ab876fd5f9d46d51c4246f651cdd72e1e33e2a489d62d"
+      "sha256": "1ee7033a88533df9a05985e8b493b55efac4d5c31545b420a0174c7bc1cc6a8f"
     }
   ],
   "files": [

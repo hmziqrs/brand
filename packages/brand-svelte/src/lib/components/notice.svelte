@@ -9,7 +9,6 @@
 	let {
 		tone = "info",
 		title,
-		/** Replaces the tone's default icon. */
 		icon,
 		class: className,
 		children,

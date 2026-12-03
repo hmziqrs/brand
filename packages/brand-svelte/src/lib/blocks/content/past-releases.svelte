@@ -16,17 +16,12 @@
 		release: Release;
 		/** Folded to its first change; off shows every change, grouped by kind. */
 		fold?: boolean;
-		/** The folded rest, shown. */
 		open?: boolean;
-		/** h2 for the latest release. */
 		level?: 2 | 3;
-		/** The date written out ("Nov 3, 2026"). */
+		/** Date text like "Nov 3, 2026". */
 		longDate?: boolean;
-		/** The parts of the picture the changes name (ReleaseNotes). */
 		spots?: ChangeSpots;
-		/** The release before a filter narrowed it. */
 		full?: Release;
-		/** The part the pointer is on, shared with the picture. */
 		spot?: string | null;
 	} = $props();
 </script>

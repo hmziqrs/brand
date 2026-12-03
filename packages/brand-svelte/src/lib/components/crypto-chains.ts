@@ -2,47 +2,42 @@ import { siBitcoin, siBitcoincash, siBnbchain, siCardano, siDogecoin, siEthereum
 
 type Icon = { path: string };
 
-/** A network that keeps its own ledger. One address per chain; every EVM chain can share one. */
+/** One address per chain; EVM chains may share one. */
 export type DonateChain = {
 	id: string;
 	name: string;
 	icon: Icon;
-	/** Which browser wallets can send on it: EVM extensions, Solana and Bitcoin wallets (Wallet Standard), or TronLink. */
 	family?: "evm" | "solana" | "tron" | "bitcoin";
-	/** The wallet's name for the network: `solana:devnet`, `bitcoin:mainnet`, or TronLink's `mainnet` / `nile`. */
+	/** Network name as the wallet reports it, e.g. `solana:devnet`. */
 	network?: string;
-	/** EVM chains: the id a browser wallet switches to. */
+	/** EVM only; must match the wallet's chain id. */
 	chainId?: number;
-	/** The coin that pays fees, and public RPC endpoints the card reads from (EVM wallets also add the chain with them). */
+	/** Fee coin, and RPC URLs for reading balances. */
 	native?: string;
 	rpc?: readonly string[];
-	/** A test network: coins on it are free and worth nothing. */
 	testnet?: boolean;
-	/** Block explorer page for a transaction, e.g. `https://basescan.org/tx/`. The hash replaces `{tx}`, or goes on the end. */
+	/** Explorer URL prefix such as `https://basescan.org/tx/`; the hash is appended, or replaces `{tx}`. */
 	explorer?: string;
-	/** Payment link for the chain's own coin, read by phone wallets. */
+	/** QR URI for the chain's own coin; falls back to the bare address. */
 	link?: (address: string) => string;
-	/** Payment link for a token on this chain, when the chain has a safe format for it. */
+	/** QR URI for a token; falls back to the bare address. */
 	tokenLink?: (address: string, token: string) => string;
 };
 
-/** Something people send: a chain's own coin, or a token that lives on several chains. */
 export type DonateCoin = {
 	id: string;
 	name: string;
 	ticker: string;
 	icon: Icon;
-	/** The chains it can be sent on. `token` is the contract or mint; leave it out for the chain's own coin. */
+	/** `token` is the contract or mint; omit it for the chain's own coin. */
 	on: readonly { chain: string; token?: string; decimals: number }[];
 };
 
-/** One coin on one chain, with the address that receives it. */
 export type DonateRoute = {
 	chain: DonateChain;
 	address: string;
 	token?: string;
 	decimals: number;
-	/** What the QR code holds. */
 	uri: string;
 };
 
@@ -59,7 +54,7 @@ const dai = { path: "M12 2 22 12 12 22 2 12zM12 5 5 12l7 7 7-7zM7.5 10.4h9v1.3h-
 
 const evm = (id: string, name: string, icon: Icon, chainId: number, explorer: string, native: string, rpc: string, testnet?: boolean): DonateChain => ({ id, name, icon, family: "evm", chainId, explorer: `https://${explorer}/tx/`, native, rpc: [rpc], testnet, link: (a) => `ethereum:${a}@${chainId}` });
 
-/** Every chain the card knows. Addresses are keyed by these ids; `evm` fills every EVM chain at once. */
+/** Address keys are these ids; `evm` covers every EVM chain. */
 export const donateChains: readonly DonateChain[] = [
 	{ id: "bitcoin", name: "Bitcoin", icon: siBitcoin, family: "bitcoin", network: "bitcoin:mainnet", explorer: "https://mempool.space/tx/", link: (a) => `bitcoin:${a}` },
 	evm("ethereum", "Ethereum", siEthereum, 1, "etherscan.io", "ETH", "https://ethereum-rpc.publicnode.com"),
@@ -86,7 +81,7 @@ export const donateChains: readonly DonateChain[] = [
 
 const native = (chain: string) => ({ chain, decimals: 18 });
 
-/** Ordered by market cap (CoinMarketCap, 2026-11). Contracts and mints checked against the Uniswap token list (tokens.uniswap.org) on 2026-11-30, Tron/Solana/TON from the issuers. */
+/** Contracts and mints checked against tokens.uniswap.org on 2026-11-30; Tron, Solana and TON from the issuers. */
 export const donateCoins: readonly DonateCoin[] = [
 	{ id: "btc", name: "Bitcoin", ticker: "BTC", icon: siBitcoin, on: [{ chain: "bitcoin", decimals: 8 }] },
 	{ id: "eth", name: "Ether", ticker: "ETH", icon: siEthereum, on: ["ethereum", "base", "arbitrum", "optimism"].map(native) },
@@ -155,12 +150,6 @@ export const donateCoins: readonly DonateCoin[] = [
 	},
 ];
 
-/**
- * The coins you can receive, each with the chains you have an address on.
- * Keys are chain ids (`bitcoin`, `solana`, `tron`…); `evm` covers every EVM chain without its own key.
- * Coins with no address on any of their chains are left out.
- */
-/** Free test networks for trying wallet sends before going live. Get test coins from a faucet, e.g. faucet.circle.com for USDC. */
 export const donateTestnetChains: readonly DonateChain[] = [
 	evm("sepolia", "Sepolia", siEthereum, 11155111, "sepolia.etherscan.io", "ETH", "https://ethereum-sepolia-rpc.publicnode.com", true),
 	evm("base-sepolia", "Base Sepolia", base, 84532, "sepolia.basescan.org", "ETH", "https://sepolia.base.org", true),
@@ -174,7 +163,7 @@ export const donateTestnetChains: readonly DonateChain[] = [
 
 const like = (id: string, on: DonateCoin["on"]): DonateCoin => ({ ...donateCoins.find((c) => c.id === id)!, on });
 
-/** The coins on the test networks. Pass to `donateOptions` with an `evm` address. */
+/** Pass to `donateOptions` with an `evm` address. */
 export const donateTestnetCoins: readonly DonateCoin[] = [
 	like("eth", ["sepolia", "base-sepolia", "arbitrum-sepolia", "op-sepolia"].map(native)),
 	like("usdc", [
@@ -192,6 +181,7 @@ export const donateTestnetCoins: readonly DonateCoin[] = [
 	like("avax", [native("fuji")]),
 ];
 
+/** Coins with no address on any of their chains are left out. */
 export function donateOptions(addresses: Partial<Record<string, string>>, coins: readonly DonateCoin[] = donateCoins): DonateOption[] {
 	return coins.flatMap(({ on, ...coin }) => {
 		const routes = on.flatMap(({ chain: id, token, decimals }) => {

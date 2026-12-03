@@ -35,8 +35,8 @@ export function qrPath(data: string) {
 	return { size: qr.size, d, data: qr.data };
 }
 
-/** An address in groups of four, easier to check by eye. */
+/** Space-separated groups of four characters. */
 export const groupAddress = (a: string) => a.match(/.{1,4}/g)?.join(" ") ?? a;
 
-/** `0xdAC1…1ec7`: enough to check a contract against an explorer. */
+/** Keeps the first 6 and last 4 characters, e.g. `0xdAC1…1ec7`. */
 export const shortAddress = (a: string) => (a.length > 14 ? `${a.slice(0, 6)}…${a.slice(-4)}` : a);

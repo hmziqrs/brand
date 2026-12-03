@@ -13,13 +13,11 @@ import "@hmziq/brand-core/logo.css";
 interface Props extends Omit<HTMLAttributes<"span">, "children" | "style"> {
   /** The site's two-letter symbol, like Ac for Acme. */
   symbol: string;
-  /** Width and height in pixels. The letters scale with it. */
+  /** Pixels. */
   size?: number;
   /** The shader material the tile wears (`null`: a bare tile). Default: the material of the site config's family entry with this symbol, else bare. */
   material?: string | null;
-  /** A look from the logo tweaker. Leave it out for the brand's own mark. */
   look?: Partial<LogoLook>;
-  /** Holds a moving look still where it is. */
   paused?: boolean;
   style?: string | Record<string, string>;
 }

@@ -23,13 +23,10 @@
 	}: {
 		release: Release;
 		variant?: "grouped" | "tagged" | "columns" | "tabs" | "summary";
-		/** The parts of the picture the changes name, for the whole changelog. */
 		spots?: ChangeSpots;
-		/** The release before a search or kind filter narrowed it, so each change keeps its spot. */
+		/** Unfiltered release, so filtered changes keep their spot. */
 		full?: Release;
-		/** The part the pointer is on, shared with the picture. */
 		spot?: string | null;
-		/** The summary variant's rest, shown. */
 		open?: boolean;
 		class?: string;
 	} = $props();

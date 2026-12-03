@@ -3,11 +3,6 @@ import { Line2 } from "three/examples/jsm/lines/Line2.js"
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js"
 import { flat, line, type SceneBuilder } from "./stage"
 
-/*
- * A stack of outline cards seen from above, one in orange. Each card is filled with the page
- * color, so it hides the ones under it. The stack breathes, one card after another.
- */
-
 const WIDTH = 4.2
 const DEPTH = 2.6
 const CORNER = 0.22

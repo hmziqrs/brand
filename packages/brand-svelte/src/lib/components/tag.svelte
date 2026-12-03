@@ -3,9 +3,8 @@
 	import { softTone, type Tone } from "@hmziq/brand-core/tones";
 
 	let {
-		/** A supporting color or a status. Leave it out for a plain grey tag. */
+		/** Supporting color or status; omit for a plain grey tag. */
 		tone,
-		/** A ring marker before the label, for live states like "Shipped" or "Available". */
 		marker = false,
 		href,
 		class: className,

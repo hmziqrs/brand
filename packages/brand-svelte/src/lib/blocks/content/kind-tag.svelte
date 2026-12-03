@@ -3,7 +3,7 @@
 	import type { Tone } from "@hmziq/brand-core/tones";
 	import { kindTone, type ChangeKind } from "./types.js";
 
-	let { kind, count, tone }: { kind: ChangeKind; /** How many changes of this kind the release has, shown after the word. */ count?: number; tone?: Tone } = $props();
+	let { kind, count, tone }: { kind: ChangeKind; count?: number; tone?: Tone } = $props();
 </script>
 
 <Tag tone={tone ?? kindTone[kind]}>

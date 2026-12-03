@@ -1,7 +1,3 @@
-/*
- * Isometric voxel columns in the page's grays; under the cursor they rise into an oxide
- * ridge. Still for reduced motion.
- */
 import { mix, mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise, type RGB } from "./canvas"
 
 export type VoxelFieldOptions = {

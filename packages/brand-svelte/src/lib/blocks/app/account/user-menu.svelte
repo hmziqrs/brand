@@ -11,9 +11,7 @@
 		user,
 		items = [],
 		theme = "system",
-		/** Adds a theme choice to the menu when set. */
 		onThemeChange,
-		/** A small form that posts to the sign-out endpoint, shown last. */
 		signOut,
 		class: className,
 	}: {

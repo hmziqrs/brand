@@ -34,7 +34,6 @@ const { items, value, tone, class: className } = Astro.props;
 </div>
 
 <script>
-  // Delegated, so it survives view transitions.
   document.addEventListener("click", (event) => {
     const chip = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-topic-chip]");
     if (!chip) return;

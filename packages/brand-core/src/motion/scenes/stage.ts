@@ -1,8 +1,6 @@
 /*
- * The stage every 3D scene runs on: renderer, camera, theme colors and clock. A scene
- * only builds its shapes and moves them. Colors come from the element the scene sits in
- * and repaint on a dark/light switch. Runs only while on screen; reduced motion draws
- * one still picture. Framework-free: call mountScene from any framework or plain HTML.
+ * Colors come from the element the scene sits in and repaint on a dark/light switch.
+ * Runs only while on screen; reduced motion draws one still picture.
  */
 import { Color, FogExp2, Material, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer, type InterleavedBufferAttribute, type Object3D } from "three"
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js"
@@ -75,7 +73,6 @@ export function line(role: Role, width: number, strength = 1) {
   return material
 }
 
-/** A flat, unlit color: dots, and fills that hide what's behind them. */
 export function flat(role: Role, strength = 1) {
   const material = new MeshBasicMaterial()
   Object.assign(material.userData, { role, strength })
@@ -108,7 +105,6 @@ export function moveSegments(geometry: LineSegmentsGeometry, positions: ArrayLik
   buffer.needsUpdate = true
 }
 
-// A 1×1 canvas turns any CSS color (oklch, color-mix, var-resolved) into sRGB bytes.
 let probe: CanvasRenderingContext2D | null = null
 
 function toRgba(value: string): [number, number, number, number] | null {

@@ -1,11 +1,10 @@
-/** Returned by any async action, as the app blocks' contract fixes it
- * (APP-BLOCKS.md, "Shared rules"). Nothing (or undefined) means it worked. */
+/** Returned by any async action; nothing or undefined means it worked. */
 export type FormResult = { message: string; field?: string } | undefined;
 
 export type Provider = {
   id: string;
   label: string;
-  /** The provider's logo, as BrandIcon takes it: a simple-icons path. */
+  /** A simple-icons path. */
   icon: { path: string };
   href: string;
 };

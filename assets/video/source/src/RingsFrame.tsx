@@ -6,9 +6,8 @@ import { useCurrentFrame, useVideoConfig } from "remotion"
 
 import { palette } from "./theme"
 
-// Hero rings at an exact moment. Colors are resolved and rotations folded in, so the render matches what rings.css animates.
+// Colors are resolved and rotations folded in, so the render matches what rings.css animates.
 
-/** Turns a point around a center, the way a rotation transform does. */
 const around = ([x, y]: [number, number], cx: number, cy: number, degrees: number): [number, number] => {
   const a = (degrees * Math.PI) / 180
   return [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)]
@@ -25,7 +24,6 @@ type Props = {
   style?: CSSProperties
 }
 
-/** The whole ring picture at the current frame. */
 export function RingsFrame({ seed, motion, paints = palette, className, style }: Props) {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
@@ -38,7 +36,7 @@ export function RingsFrame({ seed, motion, paints = palette, className, style }:
         const arc: Arc = picture.list[i]
         const dot =
           arc.end &&
-          around(arc.end, picture.cx, picture.cy, state.ringRotate + state.dotRotate) // the dot rides its ring's rotation too
+          around(arc.end, picture.cx, picture.cy, state.ringRotate + state.dotRotate)
         return (
           <g key={arc.r}>
             <circle

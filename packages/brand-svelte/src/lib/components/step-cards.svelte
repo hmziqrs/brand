@@ -2,7 +2,6 @@
 	export type StepCard = {
 		/** The step's number; two digits from the order when left out. */
 		n?: string;
-		/** One word for the step, beside its number. */
 		word: string;
 		title: string;
 		body: string;

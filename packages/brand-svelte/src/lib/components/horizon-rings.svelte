@@ -7,7 +7,7 @@
 		seed,
 		awake = true,
 		label,
-		/** Light runs out through the rings every few seconds while awake. Still for reduced motion. */
+		/** Ripples only while awake; CSS turns it off under reduced motion. */
 		ripple = false,
 		paused = false,
 		class: className,

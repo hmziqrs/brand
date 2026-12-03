@@ -9,9 +9,7 @@ import type { AstroPiece } from "#brand/utils.ts";
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   /** The icon the tile holds, as a Lucide component. Inbox when left out. */
   icon?: AstroPiece;
-  /** "icon" shows the tile; "rings" shows small faint Rings seeded by `seed` beside the text. */
   art?: "icon" | "rings";
-  /** The seed the rings draw from, when art is "rings". */
   seed?: string;
   title: string;
   /** The title's element: a heading when the empty state is a section of its own, a paragraph inside a card. */
@@ -20,7 +18,6 @@ interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   lede?: string;
   /** @deprecated Use `lede`. */
   description?: string;
-  /** "page" fills a page's content area, "section" one section, "compact" a slot in a card. */
   size?: "page" | "section" | "compact";
 }
 

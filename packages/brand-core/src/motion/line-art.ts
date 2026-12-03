@@ -1,9 +1,3 @@
-/*
- * Thin-line pictures for picture cards in a 320×200 box; the part nearest the cursor lights
- * in oxide. Reduced motion and rest show each kind's resting picture.
- */
-
-/** The post drawings: a laptop, a request client, modules, a plan beside its code, a queue, tools, a media pipeline and endpoints. */
 export type PostArtKind = "laptop" | "request" | "modules" | "plan" | "queue" | "tools" | "pipeline" | "endpoints"
 
 export type LineArtKind = "lanes" | "rings" | "fan" | "bars" | "window" | "surfaces" | "phone" | "webview" | "native" | "edge" | "database" | "terminal" | PostArtKind
@@ -31,7 +25,6 @@ export function artFor(seed: string | number, kinds: readonly LineArtKind[] = po
   return list[(h >>> 0) % list.length]
 }
 
-/** One element of a drawing; `attrs` left undefined are absent. */
 export type LineArtShape = {
   tag: "rect" | "line" | "circle" | "ellipse" | "path"
   attrs: Record<string, string | number | undefined>
@@ -282,11 +275,10 @@ function postArt(kind: PostArtKind, hx: number, hy: number, s: LineArtState): Li
 
 const postKinds = new Set<LineArtKind>(postArtKinds)
 
-/** The drawing's own line, for its svg: a post drawing keeps a 1.25px round line at any size, so it stays thin as a cover; the others scale a 1-unit line with their box. */
+/** A post drawing keeps a 1.25px round line at any size; the others scale a 1-unit line with their box. */
 export const lineArtStroke = (kind: LineArtKind): Record<string, string | number> =>
   postKinds.has(kind) ? { "stroke-width": 1.25, "stroke-linecap": "round", "stroke-linejoin": "round" } : { "stroke-width": 1 }
 
-/** The drawing of `kind` for the cursor state `s`, element by element in paint order. */
 export function lineArt(kind: LineArtKind, s: LineArtState): LineArtShape[] {
   const hx = s.still || !s.on ? 0.62 : s.x
   const hy = s.still || !s.on ? 0.4 : s.y
@@ -421,7 +413,7 @@ export function lineArt(kind: LineArtKind, s: LineArtState): LineArtShape[] {
 /** The element a drawing follows: the nearest [data-line-art-host], else the drawing's parent. */
 export const lineArtHost = (el: Element) => (el.closest("[data-line-art-host]") as HTMLElement | null) ?? el.parentElement!
 
-/** Reports the cursor over `el`'s host as 0–1 across and down, and when it leaves. With `fit`, the 0–1 runs across the drawing itself as it sits letterboxed in `el`, for a drawing in a wider frame. Returns the cleanup. */
+/** Reports the cursor over `el`'s host as 0–1 across and down, and when it leaves. With `fit`, the 0–1 runs across the drawing as it sits letterboxed in `el`. Returns the cleanup. */
 export function followLineArt(el: Element, onChange: (x: number, y: number, on: boolean) => void, { fit = false }: { fit?: boolean } = {}) {
   const host = lineArtHost(el)
   let x = 0.5

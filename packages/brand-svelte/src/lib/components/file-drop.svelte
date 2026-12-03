@@ -13,7 +13,7 @@
 	let {
 		label = "Upload files",
 		accept,
-		/** What to tell people about the files, e.g. "PDF or PNG, up to 10 MB each". */
+		/** Display text only; files are not checked against it. */
 		hint,
 		multiple = true,
 		items = [],

@@ -6,14 +6,12 @@
 	let {
 		value,
 		label,
-		/** A line under the label. */
 		detail,
 		tone = "outline",
-		/** The number's face: the sans, or the dot face. */
+		/** Face: sans or dot. */
 		digits = "sans",
-		/** The number in oxide, on an outline card. */
 		accent = false,
-		/** Corner rings drawn from this name, on an oxide card. */
+		/** Corner rings drawn from this name. */
 		rings,
 		class: className,
 	}: {

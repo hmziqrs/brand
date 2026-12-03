@@ -3,7 +3,7 @@
 	import { softTone, type Tone } from "@hmziq/brand-core/tones";
 
 	let {
-		/** Leave it out for the default: an orange icon in a thin outline, no fill. */
+		/** Omit for the default outlined tile. */
 		tone,
 		class: className,
 		style,

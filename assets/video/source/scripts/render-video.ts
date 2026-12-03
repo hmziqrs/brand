@@ -1,4 +1,4 @@
-// Renders the video exports (assets.md phase 7): intro and outro as 1920×1080 H.264 MP4s (faststart checked), plus the thumbnail still.
+// Renders intro and outro as 1920×1080 H.264 MP4s (faststart checked), plus the thumbnail still.
 //
 //   bun run render:video                       intro.mp4 and outro.mp4
 //   bun run render:video --only intro          one of them; the manifest still
@@ -67,7 +67,7 @@ if (flag("still")) {
       continue
     }
     const composition = await selectComposition({ serveUrl, id })
-    // SDR BT.709 is what YouTube asks of uploads (assets.md's appendix).
+    // SDR BT.709 is what YouTube asks of uploads.
     await renderMedia({ composition, serveUrl, codec: "h264", crf: 16, x264Preset: "slow", colorSpace: "bt709", outputLocation: out })
     const bytes = readFileSync(out)
     if (!faststarted(bytes)) throw new Error(`${id}.mp4 is not faststart (moov after mdat) — not fit for YouTube upload`)

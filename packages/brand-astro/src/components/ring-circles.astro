@@ -14,7 +14,6 @@ interface Props {
 
 const { list, cx, cy, color, width, dot, moves = [] } = Astro.props;
 
-/** The attributes rings.css reads: which way it moves, and its timing. */
 function moving(m?: Move): Record<string, string> {
   return m ? { "data-move": m.kind, style: styleText(m.vars) ?? "" } : {};
 }

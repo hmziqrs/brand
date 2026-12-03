@@ -14,10 +14,9 @@
 		description,
 		dirty,
 		pending,
-		/** A form-level error from the save. */
 		error,
 		submitLabel = "Save changes",
-		/** The id of the page's <form> in the body; the footer's Save submits it. */
+		/** Must match the id of the page's <form> in the body. */
 		formId,
 		children,
 		class: className,
@@ -50,12 +49,8 @@
 
 	let asking = $state(false);
 
-	// What opened the sheet, captured as it opens (bits-ui moves focus inside
-	// a frame later, so the opener is still focused at that moment). bits-ui
-	// hands focus back on a plain close; the discard path closes the question
-	// and the sheet together, and the question's own close can pull focus
-	// back into a dialog already going away — leaving it on the body — so the
-	// sheet lands it on the opener itself once both have settled.
+	// Captured as the sheet opens, before bits-ui moves focus a frame later.
+	// The discard path's focus hand-back can leave focus on the body, so the sheet restores it to the opener.
 	let opener: HTMLElement | null = null;
 
 	function onOpenAutoFocus() {

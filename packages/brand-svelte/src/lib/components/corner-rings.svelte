@@ -5,11 +5,9 @@
 	import "@hmziq/brand-core/rings.css";
 
 	let {
-		/** The project's name. */
+		/** Same seed, same rings. */
 		seed,
-		/** The accent ring's color, e.g. the project's kind: "var(--teal)". */
 		color = "var(--primary)",
-		/** Eight quieter rings with no dot, for cards that hold more text. */
 		quiet = false,
 		class: className,
 		style,

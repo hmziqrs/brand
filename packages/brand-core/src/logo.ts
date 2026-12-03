@@ -18,9 +18,9 @@ export type MaterialPart = "both" | "mark" | "plate"
 export type LogoLook = {
   /** The letters: Onest or JetBrains Mono. */
   font: "sans" | "mono"
-  /** 300 to 600. The brand's wordmark is 600. */
+  /** 300 to 600. */
   weight: number
-  /** Letter spacing in em. The brand's is -0.02. */
+  /** Letter spacing in em. */
   tracking: number
   lowercase: boolean
   color: LogoColor
@@ -94,7 +94,6 @@ export type LogoLook = {
   delay: number
 }
 
-/** The brand's own logo: the wordmark and mark as drawn everywhere today, standing still. */
 export const logoDefaults: LogoLook = {
   font: "sans",
   weight: 600,
@@ -153,12 +152,8 @@ export function wearsMaterial(look: LogoLook, part: "mark" | "plate") {
   return look.material !== "none" && (look.materialOn === "both" || look.materialOn === part)
 }
 
-/**
- * The tile's or plate's paint: `face` as plain color, or over the material's
- * image (`src`, a shader poster) when the look puts one on this part. The
- * face color covers the material by 1 - materialFill; the border is the bare
- * material.
- */
+/** Tile or plate paint: `face` as plain color, or over the material image (`src`, a shader poster) when the look puts one here.
+ * The face covers the material by 1 - materialFill; the border is the bare material. */
 export function surfaceStyle(look: LogoLook, face: LogoColor, part: "mark" | "plate", src: string | undefined): Record<string, string> {
   if (!src || !wearsMaterial(look, part)) return { background: paint(face) }
   const veil = `color-mix(in oklab, ${paint(face)} ${pct(1 - look.materialFill)}, transparent)`
@@ -236,11 +231,7 @@ export function ingotStyle(material: string, src: string | undefined, size = 20)
   return styles
 }
 
-/**
- * The movement for a look: CSS variables for the logo's root, the keyframes
- * they name, and for "type", one keyframes name per letter (`letters` is how
- * many letters there are). Each move runs for its seconds, then rests.
- */
+/** CSS variables for the logo root and the keyframes they name; for "type", one keyframes name per letter (`letters` is the letter count). */
 export function logoMotion(look: LogoLook, letters: number) {
   const vars: Record<string, string> = {
     "--logo-delay": sec(look.delay),

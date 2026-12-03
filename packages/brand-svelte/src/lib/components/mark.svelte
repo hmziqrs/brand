@@ -12,11 +12,11 @@
 	let {
 		/** The site's two-letter symbol, like Ac for acme. */
 		symbol,
-		/** Width and height in pixels. The letters scale with it. */
+		/** Width and height in pixels. */
 		size = 20,
 		/** The shader material the tile wears (`null` for a bare tile). Default: the symbol's entry in the site config's family, else bare. */
 		material,
-		/** A look from the logo tweaker. Leave it out for the brand's own mark. */
+		/** Look overrides from the logo tweaker; omit for the brand mark. */
 		look,
 		/** Holds a moving look still where it is. */
 		paused = false,

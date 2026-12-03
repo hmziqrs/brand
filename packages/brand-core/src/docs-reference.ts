@@ -1,13 +1,9 @@
-/** One item of a list: its words as HTML, nested short items, or whole blocks (a code sample under a step). */
 export type DocsItem = { html?: string; sub?: DocsItem[]; blocks?: DocsBlock[] }
 
-/** One tab of a code sample: its label, language and code. */
 export type DocsCodeFile = { label: string; lang: string; code: string }
 
-/** A callout's kind: note and tip are information, caution and danger warn. */
 export type DocsTone = "note" | "tip" | "caution" | "danger"
 
-/** One block of a docs page, in the order it reads. Text is HTML with the page's own links. */
 export type DocsBlock =
   | { kind: "p"; html: string }
   | { kind: "h2" | "h3" | "h4"; id: string; text: string }
@@ -21,7 +17,7 @@ export type DocsBlock =
 
 export type DocsMenuLink = { title: string; key?: string; href?: string }
 
-/** A group of the menu, the first allowed no title. */
+/** The first group may have no title. */
 export type DocsMenuGroup = { group: string | null; pages: DocsMenuLink[] }
 
 export type DocsPageData = {
@@ -29,26 +25,20 @@ export type DocsPageData = {
   title: string
   group: string | null
   desc?: string
-  /** "2026-06-03", shown as "Last updated". */
+  /** "2026-06-03". */
   updated?: string
   /** Where the page is edited; the site's repository when left out. */
   edit?: string
-  /** A small orange tag under the title: who the page is for. */
   applies?: string
-  /** A line beside the update date: "Reviewed 2026-06-03". */
   reviewed?: string
   blocks: DocsBlock[]
 }
 
-/** A product's docs: its menu, its pages by key and the order they read in. */
 export type DocsSiteData = {
-  /** The product's name; it seeds the title's rings. */
   product: string
   /** The product's site, for links that begin with a slash and are not pages. */
   base: string
-  /** The product's repository, for the foot's link. */
   github: string
-  /** The key of the page the docs open on. */
   start: string
   menu: DocsMenuGroup[]
   pages: Record<string, DocsPageData>
@@ -91,7 +81,6 @@ export function docsLinker(site: DocsSiteData, here: string, prefix: string) {
   return { go, resolve, html }
 }
 
-/** Scrolls to the element with `id`, smoothly unless the visitor asks for reduced motion. */
 export function docsJump(id: string) {
   const el = document.getElementById(id)
   if (!el) return

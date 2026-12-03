@@ -6,14 +6,10 @@
 	import Glass from "./glass.svelte";
 
 	let {
-		/** The material under the glass when `panel` is on. */
 		preset = "chalk-dunes",
-		/** Put the window on its own still material panel. */
 		panel = false,
-		/** The title bar with the three dots. */
 		chrome = true,
 		title = "",
-		/** A pulsing Live mark at the right of the title bar. */
 		live = false,
 		children,
 		class: className,

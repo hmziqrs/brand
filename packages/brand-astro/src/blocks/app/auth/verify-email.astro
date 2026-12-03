@@ -12,7 +12,7 @@ interface Props extends HTMLAttributes<"div"> {
   status?: "sent" | "verifying" | "verified" | "expired";
   result?: FormResult;
   pending?: boolean;
-  /** Seconds the resend waits. */
+  /** Seconds. */
   resendAfter?: number;
   /** The code's length; default 6. */
   codeLength?: number;
@@ -178,8 +178,7 @@ const formError = result && !result.field ? result.message : undefined;
     };
   }
 
-  // The resend counts down in the browser only. A page with no JavaScript never runs this,
-  // so the button stays usable there.
+  // Countdown runs in the browser only; without JavaScript the button stays usable.
   mountEach<HTMLElement>("[data-slot='verify-email']", (root) => {
     if (root.dataset.result === "form") root.querySelector<HTMLElement>("[data-error-notice]")?.focus();
     const stops = [...root.querySelectorAll<HTMLButtonElement>("[data-resend]")].map(countdown);

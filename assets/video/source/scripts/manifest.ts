@@ -1,4 +1,3 @@
-// Manifest half of the video and motion exports (assets.md): the static-asset manifest shape, plus duration, fps and codec.
 import { createHash } from "node:crypto"
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
@@ -9,7 +8,7 @@ import { fileURLToPath } from "node:url"
 export const root = fileURLToPath(new URL("../../../../", import.meta.url))
 export const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 
-// A video render reads what a static one does, plus the motion code and the variable WOFF2 (browser renders only).
+// Video renders also read the motion code and the variable WOFF2 (browser renders only).
 // Outputs never count as inputs.
 const inputFiles = [
   "packages/brand-core/theme.css",
@@ -48,7 +47,6 @@ export const rendererVersions = (() => {
   return { remotion: at("remotion"), "@remotion/renderer": at("@remotion/renderer") }
 })()
 
-/** The digest of the inputs, the renderer versions and the render settings. */
 export function digest(inputList: ReturnType<typeof inputs>, settings: unknown) {
   return sha256(Buffer.from(JSON.stringify({ inputs: inputList, renderers: rendererVersions, settings })))
 }

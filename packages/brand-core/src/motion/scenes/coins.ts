@@ -5,10 +5,6 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js"
 import { FAINT, flat, line, type Built, type SceneBuilder } from "./stage"
 
 /*
- * Coins for a donate or pricing section: the picked coin large and solid
- * oxide with its logo cut out and a reeded edge, the rest small line coins.
- * Made to sit beside the donate card, never behind text.
- *
  * Settings: `icons`, logo paths in a 24×24 box (Simple Icons paths work);
  * `pick`, the index of the oxide coin; `layout`, how they are arranged:
  * orbit, flip, stack, helix, rain (beside a card) or wall (a thin band).

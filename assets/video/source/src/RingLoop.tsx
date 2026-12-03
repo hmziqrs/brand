@@ -6,7 +6,6 @@ import { useFonts } from "./fonts"
 import { ringsStyle } from "./layout"
 import { paint } from "./theme"
 
-/** One motion loop: the ring picture alone, moving, on the page color. */
 export function RingLoop({ motion, seed }: { motion: RingMotion; seed: string }) {
   useFonts()
   return (

@@ -12,9 +12,7 @@
 
 	let {
 		blocks,
-		/** The id prefix the headings carry. */
 		prefix,
-		/** Rewrites the links in the page's HTML for where the docs sit. */
 		html,
 		codeClass,
 	}: { blocks: DocsBlock[]; prefix: string; html: (s: string) => string; codeClass?: string } = $props();

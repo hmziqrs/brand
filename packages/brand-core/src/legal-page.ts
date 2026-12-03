@@ -2,7 +2,6 @@ import { slug } from "./scroll-spy"
 import type { RichBlock } from "./rich-blocks"
 import type { DateInput, Link, TocItem } from "./vocabulary"
 
-/** One legal document: its tab, title (the last word in oxide), the short version, numbered sections and closing lines. */
 export type LegalDoc = {
   id: string
   tab: string
@@ -11,15 +10,12 @@ export type LegalDoc = {
   updated: string
   short: string
   sections: { id: string; title: string; blocks: RichBlock[] }[]
-  /** The button that switches to the other document. */
   other: string
-  /** Where the document's changes are listed. */
   history: string
   close: { label: string; href: string }
   ask: string
 }
 
-/** The id each of the document's sections carries, with its title, for the contents list. */
 export const legalIds = (doc: LegalDoc): { id: string; label: string }[] => doc.sections.map((s) => ({ id: `${doc.id}-${slug(s.title)}`, label: s.title }))
 
 /** The document after `id`, wrapping round: the one the "other" button opens. */

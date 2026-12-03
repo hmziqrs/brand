@@ -4,9 +4,9 @@
 
 	let {
 		variant = "margin",
-		/** The quote repeats a line from the text, so screen readers skip it. */
+		/** Hidden from screen readers: repeats a line already in the text. */
 		repeated = false,
-		/** For `signed` and `tldr`: who said it, e.g. "the lab's README". For `oxide`: the caption, From this post when left out. */
+		/** Speaker for `signed`/`tldr`; caption for `oxide`. */
 		sign,
 		class: className,
 		children,

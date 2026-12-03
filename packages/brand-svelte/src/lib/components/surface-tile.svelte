@@ -7,14 +7,12 @@
 	import Tag from "./tag.svelte";
 
 	let {
-		/** The material behind the product. */
 		preset,
 		title,
 		body,
-		/** The Tag beside the arrow: the kind of product. */
 		tag,
 		href = "#",
-		/** The product: an AppMock, a window, a terminal. */
+		/** AppMock, window or terminal. */
 		art,
 		class: className,
 	}: { preset: string; title: string; body: string; tag?: string; href?: string; art: Snippet; class?: string } = $props();

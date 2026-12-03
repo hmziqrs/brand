@@ -15,21 +15,16 @@
 		site,
 		/** After the wordmark in small type: "by Acme". */
 		maker,
-		/** Where the wordmark links to. */
 		href = "/",
 		tagline,
 		columns,
-		/** The install command, with a copy button. */
 		command,
-		/** A pill link under the command with a green dot: the latest release. */
 		status,
-		/** Icon links: GitHub, X, … */
 		socials = [],
 		/** Default: "© <year> <holder>", the holder from the site config. */
 		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
 		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
 		credit = true,
-		/** After the legal line: "Not affiliated with …". */
 		aside,
 		class: className,
 	}: {

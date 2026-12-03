@@ -36,7 +36,6 @@ const sectionOpen = (item: NavItem) =>
 
 const selfActive = (item: NavItem) => isActive(item.href, currentPath, item.exact) && !childActive(item);
 
-// Both active spellings are here because Starwind marks the row data-[active=true], and the bare form costs nothing.
 const row =
   "text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-muted data-active:text-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground";
 
@@ -246,8 +245,7 @@ const hasTopbar = Astro.slots.has("topbar");
 }
 
 <script>
-  // Choosing a nav link closes whatever sheet it sits in: the sidebar's mobile sheet (through its own event)
-  // and the top layout's menu sheet (through its close control). Delegated, so it survives view transitions.
+  // A nav link closes its sheet: the sidebar's mobile sheet (own event) or the top menu sheet (close control).
   document.addEventListener("click", (event) => {
     const link = (event.target as Element | null)?.closest?.("a[data-shell-link]");
     if (!link) return;

@@ -12,7 +12,6 @@
 	let {
 		hero,
 		billing,
-		/** The tag's sentence under the switch, saying every number is an example. */
 		example,
 		tiers,
 		compare,

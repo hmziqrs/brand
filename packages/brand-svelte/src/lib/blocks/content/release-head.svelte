@@ -12,9 +12,8 @@
 		class: className,
 	}: {
 		release: Release;
-		/** h3 inside a timeline item; h2 for the latest release, on its own. */
 		level?: 2 | 3;
-		/** The date written out ("Nov 3, 2026") in a `<time>`, not as the release has it. */
+		/** Date text like "Nov 3, 2026". */
 		longDate?: boolean;
 		class?: string;
 	} = $props();

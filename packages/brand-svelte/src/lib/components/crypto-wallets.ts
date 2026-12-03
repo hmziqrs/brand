@@ -4,17 +4,16 @@ export type WalletFamily = NonNullable<DonateChain["family"]>;
 export type SendStep = "connect" | "network" | "confirm" | "chain";
 export type Eip1193 = { request: (a: { method: string; params?: unknown[] }) => Promise<unknown> };
 
-/** A browser wallet that can send on one family of chains. */
 export type DonateWallet = {
 	id: string;
 	name: string;
 	icon?: string;
 	family: WalletFamily;
-	/** False when the wallet can't reach the route's network, e.g. a mainnet-only wallet on a devnet route. */
+	/** False when the wallet cannot reach the route's network. */
 	supports(route: DonateRoute): boolean;
-	/** The account this site may already use, read without a prompt; undefined until the visitor connects. */
+	/** Read without a prompt; undefined until the visitor connects. */
 	account(route: DonateRoute): Promise<string | undefined>;
-	/** How much of the route's coin the account holds, in base units; undefined when it can't be read. */
+	/** Balance in base units; undefined when unreadable. */
 	balance(route: DonateRoute, account: string): Promise<bigint | undefined>;
 	/** Opens the wallet's prompts and returns the transaction id. `onStep` fires as each prompt opens. */
 	send(route: DonateRoute, units: bigint, onStep: (step: SendStep) => void): Promise<string>;
@@ -22,7 +21,6 @@ export type DonateWallet = {
 	confirm?(route: DonateRoute, hash: string): Promise<boolean | undefined>;
 };
 
-/** Wallets that send on each family, for the line shown when none is installed. */
 export const famousWallets: Record<WalletFamily, readonly { name: string; url: string }[]> = {
 	evm: [
 		{ name: "MetaMask", url: "https://metamask.io/download/" },
@@ -59,7 +57,6 @@ export function fromUnits(units: bigint, decimals: number, places = 6): string {
 	return frac ? `${units / base}.${frac}` : `${units / base}`;
 }
 
-/** The explorer page for a transaction, when the chain has one. */
 export function txUrl(chain: DonateChain, hash: string): string | undefined {
 	if (!chain.explorer) return undefined;
 	return chain.explorer.includes("{tx}") ? chain.explorer.replace("{tx}", hash) : `${chain.explorer}${hash}`;
@@ -322,7 +319,7 @@ async function satsSend(provider: SatsProvider, route: DonateRoute, units: bigin
 type Unisat = { requestAccounts(): Promise<string[]>; getNetwork?(): Promise<string>; sendBitcoin(to: string, sats: number): Promise<string> };
 type Leather = { request(method: string, params?: object): Promise<{ result?: { txid?: string } }> };
 
-/** Finds every wallet extension that can send: EVM ones through EIP-6963, Solana and Bitcoin ones through the Wallet Standard, TronLink, UniSat, Leather and Xverse through what they inject. Calls `onChange` with the full list each time one turns up; returns a stop function. */
+/** Calls `onChange` with the full list on each new wallet; returns a stop function. */
 export function discoverWallets(onChange: (wallets: DonateWallet[]) => void): () => void {
 	const found = new Map<string, DonateWallet>();
 	const w = window as unknown as Record<string, unknown> & { ethereum?: Eip1193 };

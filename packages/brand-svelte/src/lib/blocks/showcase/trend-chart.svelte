@@ -6,7 +6,6 @@
 
 	let {
 		points,
-		/** What the chart shows, for screen readers and the corner: "Visitors a day". */
 		label,
 		height = 160,
 		format = (n: number) => n.toLocaleString("en-US"),

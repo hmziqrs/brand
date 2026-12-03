@@ -8,9 +8,7 @@
 
 	let {
 		post,
-		/** The newest post: rings in the corner and the larger title. */
 		featured = false,
-		/** The topic's color, for the tag and the featured card's rings. */
 		tone,
 		class: className,
 	}: { post: PostItem; featured?: boolean; tone?: TopicTone; class?: string } = $props();

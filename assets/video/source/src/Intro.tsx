@@ -7,7 +7,6 @@ import { useFonts } from "./fonts"
 import { ringsStyle } from "./layout"
 import { paint } from "./theme"
 
-/** The settle everything shares: quick in, long rest. */
 const out = Easing.bezier(0.16, 1, 0.3, 1)
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const
 

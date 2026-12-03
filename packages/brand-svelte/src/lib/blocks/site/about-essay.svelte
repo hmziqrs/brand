@@ -14,7 +14,6 @@
 
 	let {
 		data,
-		/** Where the stack cards and "See the code" go. */
 		href = "#",
 		class: className,
 	}: { data: AboutEssayData; href?: string; class?: string } = $props();

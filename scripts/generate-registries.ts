@@ -1,4 +1,3 @@
-// Writes the two authoring registries (brand-svelte, brand-astro) from kit sources and scripts/pieces.json.
 // Re-run after changing either; `bun run check:parity` verifies them.
 // Every file carries an explicit target, so nothing depends on the builder guessing folders.
 

@@ -1,8 +1,3 @@
-/*
- * Follows the reader down the page: the id of the last heading that has
- * reached the top third of the screen.
- */
-
 import type { TocItem } from "./vocabulary"
 
 /** Watches the page scroll. Calls `onChange` with the id of the last heading that has reached the top third of the screen. Returns a function that stops watching. */

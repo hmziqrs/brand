@@ -5,9 +5,8 @@
 	let {
 		title,
 		description,
-		/** "destructive" draws the panel in a destructive outline, for sections that remove things. */
+		/** `default` or `destructive` (outline). */
 		tone = "default",
-		/** The panel's foot, usually FormActions. */
 		footer,
 		children,
 		class: className,

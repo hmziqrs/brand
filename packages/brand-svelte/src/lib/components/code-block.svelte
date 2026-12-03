@@ -11,13 +11,10 @@
 	let {
 		code = "",
 		lang = "text",
-		/** A file name or short title shown above the code. */
 		label,
-		/** Several versions of the same thing (Terminal / Cargo.toml), as tabs. */
+		/** Renders tabs and replaces `code` and `lang`. */
 		files,
-		/** Show a copy button. On by default; turn it off for code people only read. */
 		copy = true,
-		/** Show the language as a small chip beside the label in the bar. */
 		langChip = false,
 		class: className,
 	}: {

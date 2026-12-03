@@ -1,4 +1,4 @@
-// Renders generated assets (assets.md) into each target's exports/ folder, plus the manifest check:assets verifies.
+// Renders generated assets into each target's exports/ folder, plus the manifest check:assets verifies.
 //
 //   bun run render-assets                  every target
 //   bun run render-assets --only test-card one target

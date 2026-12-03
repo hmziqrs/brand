@@ -10,10 +10,9 @@
 		class: className,
 		children,
 	}: {
-		/** What the picture is, in a Tag: "settings.json", "Line drawing". */
 		tag: string;
 		caption: string;
-		/** A line drawing that fills a 16:10 frame. */
+		/** Fills a 16:10 frame. */
 		drawing?: boolean;
 		class?: string;
 		children: Snippet;

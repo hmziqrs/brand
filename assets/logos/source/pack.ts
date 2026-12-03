@@ -1,5 +1,4 @@
-// Icon pack (assets.md phase 3): the files a site's public/ folder gets.
-// site.webmanifest and head.html carry the kits' SiteHead tags, with colors resolved from theme.css.
+// Colors in site.webmanifest and head.html resolve from theme.css.
 import { resolve, toHex } from "../../../packages/brand-core/src/color.ts"
 import { hmziqMaterial as materialForSymbol } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"

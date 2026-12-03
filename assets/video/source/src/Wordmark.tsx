@@ -11,11 +11,9 @@ type Props = {
   /** The letters' size in pixels. */
   size: number
   color?: string
-  /** The square's color. */
   square?: string
 }
 
-/** The name ending in the square. */
 export function Wordmark({ name, size, color = paint.foreground, square = paint.primary }: Props) {
   const look = logoDefaults
   return (

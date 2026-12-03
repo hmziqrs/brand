@@ -1,5 +1,4 @@
-// Test card (assets.md phase 1): proves alpha stays out of the hex, band colors resolve from theme.css,
-// and static fonts load in the Node renderer. Text is outlined paths, never `<text>`, so exports look right without the font.
+// Text is outlined paths, never `<text>`, so exports look right without the font.
 
 import type { Color, Rgb, Theme, Tokens } from "../../../packages/brand-core/src/color.ts"
 

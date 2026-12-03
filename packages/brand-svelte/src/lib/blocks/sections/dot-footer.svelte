@@ -13,13 +13,10 @@
 		site,
 		/** After the wordmark in small type: "by Acme". */
 		maker,
-		/** Where the wordmark links to. */
 		href = "/",
 		tagline,
 		columns,
-		/** A pill under the tagline with a pulsing green dot: "All checks green". */
 		status,
-		/** Icon links: GitHub, X, RSS, … */
 		socials = [],
 		/** Default: "© <year> <holder>", the holder from the site config. */
 		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,

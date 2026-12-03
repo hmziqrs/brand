@@ -7,7 +7,7 @@ export type CompanyIcon = (props: Record<string, unknown>) => unknown;
 
 export type PersonLink = { label: string; href: string; icon: { path: string } };
 
-/** A book's cover colors: oxide, near-black or paper. */
+/** oxide, near-black or paper. */
 export type BookTone = "oxide" | "ink" | "paper";
 
 export type BookStep = {

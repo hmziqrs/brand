@@ -5,7 +5,6 @@
 
 	let {
 		command,
-		/** A Copy button on the right. Leave it off for commands people only read, like examples. */
 		copy = true,
 		onCopied,
 		class: className,

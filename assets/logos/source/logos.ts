@@ -1,5 +1,5 @@
-// Logos target: one exports folder per site in the roster. Dark is the brand default.
-// Marks and colors come from logo.ts and theme.css through the engine, never copied in.
+// Dark is the brand default.
+// Marks and colors come from logo.ts and theme.css, never copied in.
 import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 
 import { packFiles, type FullCtx } from "./pack.ts"

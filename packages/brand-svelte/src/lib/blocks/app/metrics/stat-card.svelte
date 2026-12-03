@@ -8,17 +8,12 @@
 
 	let {
 		label,
-		/** Already formatted: "48,210", "42.1%", "1.8 s". */
 		value,
 		trend,
-		/** One line under the number. */
 		hint,
-		/** Makes the whole card a link. */
 		href,
-		/** A small chart under the number. */
 		chart,
 		status = "success",
-		/** What the compact error's "Try again" runs. */
 		onRetry,
 		/** With no JavaScript, "Try again" is a link: the same URL, asked for again. */
 		retryHref,
@@ -26,7 +21,7 @@
 		...rest
 	}: {
 		label: Snippet | string;
-		/** Already formatted: "48,210", "42.1%", "1.8 s". A string is enough; a snippet for anything richer. */
+		/** Pre-formatted, e.g. "42.1%". */
 		value: Snippet | string;
 		trend?: MetricTrendProps;
 		hint?: Snippet | string;

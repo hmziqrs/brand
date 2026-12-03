@@ -1,4 +1,4 @@
-// YouTube thumbnail template: 16:9 at 3840×2160. Read tiny, so the video title is the biggest thing on the card.
+// YouTube thumbnail template: 16:9 at 3840×2160.
 // The bottom-right corner stays empty for the duration badge, and edges stay clear of the progress bar.
 import { family } from "../../../packages/brand-core/src/family.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
@@ -8,7 +8,7 @@ type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
 const hmziq = family.find((s) => s.id === "hmziq")!
 
-/** One thumbnail: mark top left, title centered below it, wordmark bottom left. Long titles shrink until they fit. */
+/** Long titles shrink until they fit. */
 function thumbnail(ctx: RenderCtx, title: string): Buffer {
   const page = ctx.theme.dark
   const { width: W, height: H } = sizes.thumbnail

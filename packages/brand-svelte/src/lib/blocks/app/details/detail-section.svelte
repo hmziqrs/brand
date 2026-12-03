@@ -5,9 +5,8 @@
 	let {
 		title,
 		description,
-		/** "destructive" draws the panel in a destructive outline, for sections that remove things. */
+		/** `default` or `destructive` (outline). */
 		tone = "default",
-		/** The section's own actions, e.g. an outline “Edit”. */
 		actions,
 		children,
 		class: className,

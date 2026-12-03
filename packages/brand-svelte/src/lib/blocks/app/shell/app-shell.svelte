@@ -14,15 +14,11 @@
 		nav,
 		currentPath,
 		layout = "sidebar",
-		/** The top of the sidebar, or the left of the top bar: usually a WorkspaceSwitcher. */
 		brand,
-		/** The bottom of the sidebar, or the right of the top bar: usually a UserMenu. */
 		account,
-		/** The right side of the content's top bar. */
 		topbar,
-		/** Shown in the content's top bar next to the toggle; the page's own header carries its own. */
 		breadcrumbs,
-		/** The sidebar's remembered state, read from the sidebar_state cookie by the page. */
+		/** Read from the `sidebar_state` cookie by the page. */
 		open = true,
 		class: className,
 		children,

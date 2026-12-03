@@ -5,7 +5,6 @@
 
 	let {
 		roles,
-		/** The small line over the rail. */
 		kicker,
 		class: className,
 	}: { roles: ExperienceRole[]; kicker?: string; class?: string } = $props();

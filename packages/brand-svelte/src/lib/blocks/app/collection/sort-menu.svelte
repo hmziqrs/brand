@@ -9,9 +9,7 @@
 		options,
 		/** The current sort as the URL spells it, e.g. "-last_active". */
 		value,
-		/** The href for the same list sorted another way. */
 		hrefFor,
-		/** What the trigger says when no sort is on. */
 		label = "Sort",
 		class: className,
 		...rest

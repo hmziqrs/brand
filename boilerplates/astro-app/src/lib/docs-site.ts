@@ -3,9 +3,7 @@ import type { DocsPageData, DocsSiteData } from "@hmziq/brand-core/docs-referenc
 import { docsBlocks } from "./docs-blocks";
 
 /*
- * The docs collection as DocsReference takes it: the menu groups in the
- * order they first appear, every page's blocks and the order they read in.
- * `start` is the page the docs open on; the first one when left out.
+ * Menu groups in first-appearance order; pages in reading order. `start` is the page the docs open on, the first one by default.
  */
 export async function docsSite(start?: string): Promise<DocsSiteData> {
   const list = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);

@@ -9,7 +9,6 @@
 		reach = 115,
 		/** How high the cursor raises a column, in pixels. */
 		lift = 58,
-		/** Edges barely there at rest, showing only where the field heats. */
 		quiet = false,
 		class: className,
 	}: { size?: number; reach?: number; lift?: number; quiet?: boolean; class?: string } = $props();

@@ -4,7 +4,6 @@
 	import type { Snippet } from "svelte";
 
 	let {
-		/** The address shown in the bar, e.g. "app.sightline.io/overview". */
 		url,
 		class: className,
 		children,

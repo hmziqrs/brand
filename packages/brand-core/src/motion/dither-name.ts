@@ -1,7 +1,3 @@
-/*
- * A name set in Onest 600 with the logo square, built from 4×4 ordered-dither blocks. Noise
- * and the cursor rust the blocks toward oxide. Pauses offscreen; still under reduced motion.
- */
 import { onThemeChange, reducedMotion, sansFamily } from "./canvas"
 
 export type DitherNameOptions = {

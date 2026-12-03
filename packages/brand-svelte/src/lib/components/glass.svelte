@@ -4,7 +4,7 @@
 	import "@hmziq/brand-core/glass.css";
 
 	let {
-		/** frost for text, smoke for long text over busy pictures, tint in the accent, clear for labels and controls only. */
+		/** `smoke` for long text over busy pictures; `clear` for labels and controls only. */
 		variant = "frost",
 		grain = false,
 		as = "div",

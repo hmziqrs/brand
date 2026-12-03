@@ -10,14 +10,14 @@ type Props = Root<
     /** A short line over the h2 in oxide. Only a section's h2 has one, never a page's h1. */
     kicker?: string;
     title: string;
-    /** The part of the title in oxide; it must appear in the title. */
+    /** Must appear in the title. */
     accent?: string;
     /** One sentence under the title, muted. */
     lede?: string;
     /** lg is a section h2 (`text-section`); md a smaller one. */
     size?: "lg" | "md";
     layout?: "split" | "stack" | "center";
-    /** The heading's level; h2 for lg and h3 for md when left out. */
+    /** Defaults: h2 for lg, h3 for md. */
     as?: "h2" | "h3";
     /** The heading's id, so a section can point `aria-labelledby` at it. */
     id?: string;

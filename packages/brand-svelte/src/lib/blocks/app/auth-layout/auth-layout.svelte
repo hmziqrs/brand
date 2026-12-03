@@ -4,13 +4,11 @@
 
 	let {
 		variant = "centered",
-		/** The Wordmark or Mark, linking home. */
 		brand,
 		title,
 		description,
-		/** Split only: art on the right from md — the hero Rings, never with text on top. */
+		/** Split only, shown from md. */
 		aside,
-		/** Terms and privacy links, at the foot of the column. */
 		footer,
 		class: className,
 		children,

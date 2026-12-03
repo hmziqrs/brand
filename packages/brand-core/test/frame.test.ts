@@ -5,11 +5,6 @@ import { color, readTheme, toHex } from "../src/color"
 import { heroPicture, motionPeriod, ringFrames, type RingPalette } from "../src/motion/frame"
 import { ringMoves, ringPresets } from "../src/motion/rings"
 
-/*
- * A frame must render the same however it is reached (direct, in sequence, or after
- * seeking back), and the movement must be the one rings.css actually plays.
- */
-
 const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
 const theme = readTheme(themeCss)
 const palette: RingPalette = {
@@ -21,7 +16,6 @@ const palette: RingPalette = {
 const picture = heroPicture("hmziq")
 const fps = 30
 
-/** The seconds of a CSS time like "120.00s". */
 const seconds = (value: string) => Number(value.replace("s", ""))
 
 describe("ringFrames", () => {

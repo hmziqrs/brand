@@ -11,7 +11,6 @@
 	let {
 		items,
 		variant = "inline",
-		/** The list's name, for the box heading and screen readers. */
 		label = t.post.contents,
 		class: className,
 	}: { items: { id: string; label: string }[]; variant?: "inline" | "float" | "left" | "right" | "rail"; label?: string; class?: string } = $props();

@@ -20,17 +20,13 @@
 		search = t.changelog.search,
 		class: className,
 	}: {
-		/** Every release, for the kinds. */
 		releases: Release[];
 		/** The picked kind, the strings' "All" (topics.all) for every kind. */
 		kind?: string;
 		query?: string;
-		/** How many releases are folded; the button shows when there are any. */
 		folds?: number;
-		/** Whether the folded releases are all open. */
 		open?: boolean;
 		onOpen?: (open: boolean) => void;
-		/** The search box's label and placeholder. */
 		search?: string;
 		class?: string;
 	} = $props();

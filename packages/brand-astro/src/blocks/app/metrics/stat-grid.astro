@@ -8,8 +8,7 @@ interface Props extends HTMLAttributes<"div"> {
 
 const { columns = 4, class: className, ...rest } = Astro.props;
 
-// Written out in full, the way the kit writes tone classes, and matched by SkeletonStats so a loading
-// grid stands exactly where this one lands.
+// Classes written out in full, matching SkeletonStats so the loading grid lands identically.
 const counts: Record<2 | 3 | 4, string> = {
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-3",

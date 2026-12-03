@@ -1,6 +1,5 @@
 import { paint, type LogoColor, type LogoLook } from "@hmziq/brand-core/logo";
 
-/** The letters' font, weight, spacing, case and color. */
 export function letterStyle(look: LogoLook): Record<string, string> {
 	return {
 		fontFamily: look.font === "mono" ? "var(--font-mono)" : "var(--font-sans)",
@@ -11,7 +10,7 @@ export function letterStyle(look: LogoLook): Record<string, string> {
 	};
 }
 
-/** The square at the end of the name: its size and shape, `size` em across. Undefined for no square. */
+/** `size` is in em; returns undefined for shape `none`. */
 export function squareStyle(look: LogoLook, size: number, color: LogoColor): Record<string, string> | undefined {
 	const { shape, gap, lift } = look;
 	if (shape === "none") return undefined;

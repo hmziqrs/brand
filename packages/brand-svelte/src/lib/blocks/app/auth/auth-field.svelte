@@ -6,7 +6,6 @@
 		label,
 		for: fieldFor,
 		error,
-		/** Shown at the right of the label: the "Forgot your password?" link. */
 		beside,
 		class: className,
 		children,

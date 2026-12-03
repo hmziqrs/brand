@@ -3,12 +3,6 @@ import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { flat, line, moveSegments, type SceneBuilder } from "./stage"
 
-/*
- * Hematite lattice, the brand's namesake: iron in orange, oxygen in grey, bonds as
- * faint lines, inside a truncated-icosahedron cell. Every value is a setting, tuned on
- * Custom → Lattice → Tweaker.
- */
-
 export type LatticeSettings = {
   /** How big the ball is, in steps between atoms. Bigger means more atoms. */
   atoms: number
@@ -61,11 +55,7 @@ const BOND = 0.86
 const GAP = 0.15
 const FOV = 35
 
-/**
- * The cell: a football (truncated icosahedron), made by cutting every corner off an
- * icosahedron a third of the way along each edge. Faces are flat and regular, edges
- * equal, corners 1 from the middle.
- */
+/** The cell: a truncated icosahedron with corners 1 from the middle. */
 function football() {
   const g = (1 + Math.sqrt(5)) / 2
   const ico = [[-1, g, 0], [1, g, 0], [-1, -g, 0], [1, -g, 0], [0, -1, g], [0, 1, g], [0, -1, -g], [0, 1, -g], [g, 0, -1], [g, 0, 1], [-g, 0, -1], [-g, 0, 1]].map(([x, y, z]) => new Vector3(x, y, z))
@@ -119,10 +109,7 @@ function sites(radius: number, offsets: Vector3[]) {
   return found
 }
 
-/**
- * The atoms and bonds for these settings, before spacing, and how much to
- * scale the cell by. Also tells the tweaker how many atoms there are.
- */
+/** The atoms and bonds for these settings, before spacing, and how much to scale the cell by. */
 export function latticeModel(settings: Partial<LatticeSettings> = {}) {
   const s = { ...latticeDefaults, ...settings }
   // The room an atom keeps from the faces. Sizes are measured after spacing, the atoms before.
@@ -153,7 +140,6 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
   const { iron, oxygen, bonds, scale } = latticeModel(s)
   const reach = s.atoms * s.spacing
   const outer = scale * s.spacing
-  // The fade is measured against the ball's size, so it looks the same however big the ball is.
   if (s.fade > 0) scene.fog = new FogExp2(0, (s.fade * 0.5) / reach)
 
   const ball = new Group()

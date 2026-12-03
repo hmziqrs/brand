@@ -13,7 +13,6 @@
 	let {
 		result,
 		pending = false,
-		/** The fields as the page knows them: handed back after a failed sign-up. */
 		values,
 		providers = [],
 		links,

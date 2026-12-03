@@ -10,7 +10,7 @@ interface Props extends HTMLAttributes<"div"> {
 
 const { rows = 5, columns = ["40%", "20%", "20%", "20%"], class: className, ...rest } = Astro.props;
 
-// The widths come as data, so they go inline: no class names are built at render time for Tailwind to miss.
+// Widths are data, so inline: no runtime class names for Tailwind to miss.
 const tracks = `grid-template-columns: ${columns.join(" ")}`;
 ---
 

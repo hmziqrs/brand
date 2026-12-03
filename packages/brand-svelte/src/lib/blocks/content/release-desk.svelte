@@ -34,29 +34,20 @@
 		search,
 		class: className,
 	}: {
-		/** Every release, newest first. */
+		/** Newest first. */
 		releases: Release[];
 		title: string;
-		/** The part of the title in oxide. */
 		accent?: string;
 		lede: string;
-		/** The site's material behind the hero. */
 		preset?: string;
-		/** The window's title: the address or file it shows. */
 		windowTitle: string;
-		/** What the latest release made, in the window; the spot links it to the release's changes. */
 		window: Snippet<[spot: SpotState]>;
-		/** Big numbers over the list: `[value, label]`. */
+		/** `[value, label]` pairs. */
 		numbers?: [string, string][];
-		/** Search and kind chips over the list. */
 		filters?: boolean;
-		/** How many releases stay open; the rest fold to their first change. */
 		open?: number;
-		/** The parts of the window the latest release's changes name. */
 		spots?: ChangeSpots;
-		/** The closing buttons. */
 		links?: ReleaseLink[];
-		/** The search box's label. */
 		search?: string;
 		class?: string;
 	} = $props();

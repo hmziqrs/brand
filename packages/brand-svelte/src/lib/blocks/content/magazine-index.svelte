@@ -16,18 +16,14 @@
 	const t = brandStrings();
 
 	let {
-		/** Every post, newest first. */
+		/** Newest first. */
 		posts,
-		/** The title of the post to start with: it leads the page and leaves the latest. */
 		lead,
-		/** The blog's topics, in the order the chips and cards show them. */
 		topics,
-		/** The topic's color, for the tags, chips and cards. */
 		tone,
 		title,
-		/** The part of the title in oxide; it must appear in the title. */
+		/** Must appear in `title`. */
 		accent,
-		/** Why the blog exists, under the title. */
 		lede,
 		class: className,
 	}: { posts: PostItem[]; lead?: string; topics: string[]; tone?: TopicTone; title: string; accent?: string; lede?: string; class?: string } = $props();

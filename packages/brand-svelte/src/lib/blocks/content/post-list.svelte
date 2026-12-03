@@ -15,9 +15,7 @@
 		posts,
 		/** `cards` (default), `list`, `archive` or `rows`. */
 		variant = "cards",
-		/** The topic's color, for the tags and the featured card's rings. */
 		tone,
-		/** The empty note's words, when a search or a topic finds nothing. */
 		empty = t.post.empty,
 		class: className,
 	}: { posts: PostItem[]; variant?: "cards" | "list" | "archive" | "rows"; tone?: TopicTone; empty?: string; class?: string } = $props();

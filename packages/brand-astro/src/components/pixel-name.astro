@@ -3,16 +3,15 @@ import { cn } from "#brand/utils.ts";
 
 interface Props {
   text: string;
-  /** What screen readers hear; the text itself by default. */
   label?: string;
   look?: "dots" | "glyphs";
-  /** The largest cell, in pixels. */
+  /** Pixels. */
   pitch?: number;
-  /** The smallest cell, in pixels. */
+  /** Pixels. */
   min?: number;
   /** How many cells across at most, before the cells shrink toward `min`. */
   cols?: number;
-  /** How far the cursor reaches, in pixels. */
+  /** Pixels. */
   reach?: number;
   /** The box's shape: an aspect ratio, a height. */
   class?: string;

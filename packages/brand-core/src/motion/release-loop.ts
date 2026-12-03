@@ -1,10 +1,3 @@
-/*
- * The release loop: a racetrack in a 1000×440 box with four stops (tag,
- * build, sign, update) and a dot that runs it. The dot drifts on its own, or
- * eases toward the point of the track nearest the cursor. The installers
- * beside it follow the stop the dot last passed.
- */
-
 export const loopWidth = 1000
 export const loopHeight = 440
 const R = 200
@@ -23,7 +16,6 @@ export const loopStops = [
   { f: (straight * 2 + arc * 1.5) / total, x: 20, y: loopHeight / 2 },
 ]
 
-/** Where the dot starts: just past the first stop. */
 export const loopStart = loopStops[0].f + 0.001
 
 /** The point `f` (0–1) of the way round the track. */

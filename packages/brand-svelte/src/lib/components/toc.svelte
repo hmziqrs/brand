@@ -5,7 +5,6 @@
 	let {
 		items,
 		current,
-		/** 01, 02… in orange instead of the rings, for numbered documents. */
 		numbered = false,
 		class: className,
 	}: {

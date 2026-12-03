@@ -1,8 +1,4 @@
-/**
- * Example data for the demo admin app in both boilerplates (app-blocks.md, "The demo app").
- * Every number, name and date is made up, fixed and shared by svelte-app and astro-app, so
- * pages can be compared side by side. Nothing here is random.
- */
+/** Example data for both demo apps (app-blocks.md, "The demo app"): fixed, shared by svelte-app and astro-app, nothing random. */
 
 export type MemberRole = "Owner" | "Admin" | "Member" | "Viewer";
 
@@ -40,8 +36,7 @@ export const currentUser = {
 	timeZone: "Europe/Belgrade",
 };
 
-/** The time zones the profile page picks from, as its Combobox holds them.
- * Enough to need searching; the current user's zone is in the list. */
+/** The time zones the profile Combobox picks from; includes the current user's zone. */
 export const timeZones: { value: string; label: string }[] = [
 	{ value: "Pacific/Auckland", label: "Auckland" },
 	{ value: "Australia/Brisbane", label: "Brisbane" },
@@ -90,14 +85,10 @@ export const timeZones: { value: string; label: string }[] = [
 	{ value: "Pacific/Honolulu", label: "Honolulu" },
 ];
 
-/** What the notifications page starts from: what Sightline emails the user
- * about. Saved per switch on that page. */
+/** Notification switches' starting values; saved per switch on that page. */
 export const notificationPrefs = {
-	/** The weekly summary email. */
 	weeklySummary: true,
-	/** When someone joins the workspace. */
 	memberJoins: true,
-	/** When usage passes 80% of the plan. */
 	usageAt80: false,
 };
 
@@ -205,12 +196,10 @@ export const billing = {
 /** The overview page's date ranges, as its `range` URL param spells them. */
 export type Range = "7" | "30" | "90";
 
-/** One stat card on the overview page. `value` is already formatted. */
 export type Stat = {
 	label: string;
 	/** Already formatted: "48,210", "42.1%", "1.8 s". */
 	value: string;
-	/** What the trend is measured against, "vs last 30 days". */
 	comparison: string;
 	/** A fraction: 0.12 means +12%. */
 	change: number;
@@ -220,12 +209,7 @@ export type Stat = {
 	format: "percent" | "points" | "number";
 };
 
-/**
- * The overview page's four stat cards (app-blocks.md, phase 7), one set per
- * date range. `change` is a fraction (0.12 means +12%); `good` says which way
- * is the good way, so bounce rate falling shows green and load time rising
- * shows red. The numbers are picked to show exactly that.
- */
+/** The overview's four stat cards per date range. `change` is a fraction (0.12 = +12%); `good` is the direction shown green. */
 export const overview: Record<Range, Stat[]> = {
 	"7": [
 		{ label: "Visitors", value: "11,482", comparison: "vs last 7 days", change: 0.09, good: "up", format: "percent" },
@@ -247,7 +231,6 @@ export const overview: Record<Range, Stat[]> = {
 	],
 };
 
-/** What the workspace has used of what the plan allows. */
 export const usage = {
 	events: { used: 7420, limit: 10000, unit: "events", resetsOn: "1 November 2026" },
 	seats: { used: 8, limit: 10, unit: "seats" },
@@ -255,12 +238,7 @@ export const usage = {
 	retention: { used: 12, limit: 13, unit: "months" },
 };
 
-/**
- * Resolves with `value` after `ms`. Stands in for a network call in the
- * demo, so pending states and skeletons can be shown for real; `ms` is the
- * only thing callers vary. It never rejects: failures in the demo are
- * scripted in the pages, not invented here.
- */
+/** Resolves with `value` after `ms`, standing in for a network call. Never rejects. */
 export function fakeRequest<T>(value: T, { ms = 600 }: { ms?: number } = {}): Promise<T> {
 	return new Promise((resolve) => {
 		setTimeout(() => resolve(value), ms);

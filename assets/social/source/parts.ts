@@ -1,5 +1,5 @@
-// Shared social-template drawing. Text is measured with the static fonts through resvg; the logo comes from brand-core's recipe,
-// so exports cannot drift from the page logo. Colors are SVG paint attributes resolved from theme.css; alpha stays out of the hex.
+// Text is measured with the static fonts through resvg.
+// Colors are SVG paint attributes resolved from theme.css; alpha stays out of the hex.
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 
 export type Ctx = {
@@ -89,7 +89,6 @@ export function symbolAndSquare(ctx: Ctx, page: Record<string, string>, symbol: 
   return { svg, ink }
 }
 
-/** The mark on a rounded tile in the page text color, centered by its ink. */
 export function mark(ctx: Ctx, page: Record<string, string>, symbol: string, size: number): string {
   const look = logoDefaults
   const fontSize = look.symbolSize * size
@@ -102,7 +101,7 @@ export function mark(ctx: Ctx, page: Record<string, string>, symbol: string, siz
   ].join("\n")
 }
 
-/** The wordmark in Onest 600 ending in the orange square. Returns its ink width for right-alignment. */
+/** Returns its ink width for right-alignment. */
 export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, o: TextOptions): { svg: (x: number, y: number) => string; width: number; bottom: number } {
   const look = logoDefaults
   const square = look.shape === "none" ? 0 : look.size * o.size
@@ -120,7 +119,7 @@ export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, o
   return { svg, width: letters.width + gap + square, bottom: Math.max(letters.bottom, 0) }
 }
 
-/** The card's full-bleed background token. Every card carries its own background, so a platform compositing on white cannot swallow light ink. */
+/** Every card carries its own background, so a platform compositing on white cannot swallow light ink. */
 export function background(ctx: Ctx, page: Record<string, string>, width: number, height: number): string {
   return `<rect x="0" y="0" width="${round(width)}" height="${round(height)}" ${ctx.svgPaint(ctx.color(page, "background"))}/>`
 }

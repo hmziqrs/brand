@@ -4,9 +4,7 @@
 
 	let {
 		title,
-		/** Replaces the terminal icon in the title bar. */
 		icon,
-		/** Buttons on the right of the title bar: replay, copy. */
 		actions,
 		class: className,
 		children,

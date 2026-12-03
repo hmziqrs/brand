@@ -15,21 +15,16 @@
 		site,
 		/** After the wordmark in small type: "by Acme". */
 		maker,
-		/** Where the wordmark links to. */
 		href = "/",
 		tagline,
 		columns,
-		/** The closing line over the columns, with its main button and an optional outline one. */
 		cta,
-		/** A line under the tagline with a green dot: "Available for new projects". */
 		status,
 		/** Default: "© <year> <holder>", the holder from the site config. */
 		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
 		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
 		credit = true,
-		/** Across from the legal line, in mono capitals. */
 		aside,
-		/** The material behind it. */
 		preset = "folded-foil",
 		class: className,
 	}: {

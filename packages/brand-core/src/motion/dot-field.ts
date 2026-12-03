@@ -22,7 +22,7 @@ export const dotAt = (x: number, y: number, mx: number, my: number, reach: numbe
   }
 }
 
-/** Runs a field of dots on `canvas`, filling `host`; the cursor anywhere on the page near it swells, pushes and heats the dots around it. The dots take `host`'s text color and its --orange when hot. Returns the cleanup. */
+/** Runs dots on `canvas`, filling `host`; the cursor anywhere on the page near it moves them. The dots take `host`'s text color and its --orange when hot. Returns the cleanup. */
 export function mountDotField(host: HTMLElement, canvas: HTMLCanvasElement, { gap = 22, reach = 140 }: DotFieldOptions = {}) {
   const ctx = canvas.getContext("2d")
   if (!ctx) return () => {}

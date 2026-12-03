@@ -4,7 +4,7 @@
 	let {
 		/** A share from 0 to 1 fills the ring that far. A whole number above 1 splits it into that many segments. */
 		value,
-		/** Which color the filled part draws in. `warning` and `destructive` carry a threshold (UsageMeter); the default is the brand's orange. */
+		/** `warning` and `destructive` take a threshold (UsageMeter); default is orange. */
 		tone = "primary",
 		class: className,
 		style,

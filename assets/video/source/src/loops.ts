@@ -1,7 +1,7 @@
 import { heroPicture, motionPeriod } from "@hmziq/brand-core/motion/frame"
 import { motionDefaults, ringPresets, type RingMotion, type RingPreset } from "@hmziq/brand-core/motion/rings"
 
-// Motion loops (assets.md phase 8): clocks are fitted to each period so the loop lands on its first frame, with movement running up to the cut.
+// Clocks are fitted to each period so the loop lands on its first frame, with movement running up to the cut.
 // Presets keep their character (which rings move, and how); only the clocks shorten.
 
 export const loopSeed = "hmziq"

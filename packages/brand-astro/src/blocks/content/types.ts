@@ -10,7 +10,7 @@ import type { ChannelIcon } from "#brand/types.ts";
 export type { ChannelIcon };
 export type { ChangeKind, DocsMenu, DocsPage, FaqItem, InstallStep, PostBlock, PostSection, ReleasePictureInfo, SpotState, TopicTone } from "#brand/types.ts";
 export type { TopicShelf } from "@hmziq/brand-core/vocabulary";
-/** A closing link under a changelog: the first is the primary button; `external` opens in a new tab with an arrow. */
+/** The first is the primary button; `external` opens in a new tab. */
 export type { Link as ReleaseLink } from "@hmziq/brand-core/vocabulary";
 export type { ChangeItem, ChangeSpots, ChangeRelease as Release } from "@hmziq/brand-core/changelog";
 /** @deprecated Use `KIND_TONE` from `@hmziq/brand-core/changelog`. */

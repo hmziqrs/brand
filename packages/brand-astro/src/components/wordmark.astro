@@ -12,7 +12,6 @@ interface Props extends Omit<HTMLAttributes<"span">, "style"> {
   name: string;
   /** A look from the logo tweaker: colors, shapes and movement. Leave it out for the brand's own logo. */
   look?: Partial<LogoLook>;
-  /** Holds a moving look still where it is. */
   paused?: boolean;
   style?: string | Record<string, string>;
 }

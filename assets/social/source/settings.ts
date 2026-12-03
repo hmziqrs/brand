@@ -11,7 +11,6 @@ export const sizes = {
   og: { width: 1200, height: 630 },
   /** X's summary_large_image card, 16:9 like the in-timeline crop. */
   xCard: { width: 1200, height: 675 },
-  /** The blog cover, and the per-post og:image. */
   cover: { width: 1200, height: 675 },
   blogOg: { width: 1200, height: 630 },
   /** Profile photos and avatars, square. */

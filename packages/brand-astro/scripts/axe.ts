@@ -15,8 +15,6 @@ for (const path of pages) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${base}${path}`, { waitUntil: "load" });
-  // The gallery's pieces settle (the terminal replays, the spy moves), so
-  // give them a beat before the report is read.
   await page.waitForTimeout(500);
   const results = await new AxeBuilder({ page }).analyze();
   for (const v of results.violations) violations.push(`${path}  ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);

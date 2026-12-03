@@ -6,9 +6,7 @@
 		name,
 		/** The largest block, in pixels; narrow boxes get smaller blocks. */
 		block = 6,
-		/** The rust drifts on its own. */
 		animate = false,
-		/** The cursor rusts the blocks near it. */
 		hover = true,
 		class: className,
 	}: { name: string; block?: number; animate?: boolean; hover?: boolean; class?: string } = $props();

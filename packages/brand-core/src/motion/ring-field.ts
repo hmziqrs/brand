@@ -1,8 +1,3 @@
-/*
- * Two sets of thin rings and a few stars in a 100×100 box. Pointer movement drifts the stars
- * and rings apart at their own depths. Nothing moves for reduced motion.
- */
-
 export type RingSet = { cx: number; cy: number; radii: number[]; depth: number }
 export type RingStar = { x: number; y: number; r: number }
 

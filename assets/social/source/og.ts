@@ -1,5 +1,4 @@
 // Site cards: 1200×630 og:image, 1200×675 X card per roster site, and 1280×640 GitHub previews for confirmed repos.
-// Pure template code; everything comes from brand-core and the settings.
 import { family } from "../../../packages/brand-core/src/family.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
@@ -13,7 +12,7 @@ function cardContent(id: string) {
 
 type CardScale = { width: number; height: number; pad: number; markSize: number; headlineSize: number; nameSize: number; urlSize: number }
 
-/** Shared card layout. Long headlines shrink a step at a time until they fit the band, so no card crowds its bottom row. */
+/** Long headlines shrink a step at a time until they fit the band. */
 function siteCard(ctx: RenderCtx, scale: CardScale, id: string): Buffer {
   const page = ctx.theme.dark
   const { width: W, height: H, pad, markSize, headlineSize, nameSize, urlSize } = scale

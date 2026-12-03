@@ -9,8 +9,7 @@ export type HorizonArc = {
   end?: [number, number]
 }
 
-/** Half rings rising from a horizon at (cx, cy), each broken into a few arcs. The ring
- * at `accent` is one long arc with a dot where it ends: the sun's path. */
+/** Half rings rising from a horizon at (cx, cy), each broken into a few arcs. The ring at `accent` is one long arc with a dot at its end. */
 export function horizonArcs(seed: string, { cx, cy, radii, accent }: { cx: number; cy: number; radii: number[]; accent: number }): HorizonArc[] {
   const random = rng(hash(seed) + 61)
   const point = (r: number, a: number): [number, number] => [f2(cx + r * Math.cos(a)), f2(cy + r * Math.sin(a))]

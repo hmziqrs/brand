@@ -18,27 +18,19 @@
 	const t = brandStrings();
 
 	let {
-		/** The post: its meta, title and summary, its tags and its drawing. */
 		post,
-		/** The topic's color, looked up from the topic's name. */
 		tone,
-		/** Who wrote it, and where to find them (X and GitHub show their logos). */
 		author,
 		/** The link back to the posts, after the byline (nothing sits above the h1). */
 		back,
-		/** Where a tag links. */
 		tagHref,
-		/** The first paragraph, before the TL;DR. */
 		intro,
-		/** The whole post in a few lines, in a box under the intro. */
 		tldr,
 		sections,
-		/** The one line pulled out on an oxide card, after block `after` of the section `section`. */
+		/** Placed after block `after` of section `section`. */
 		quote,
-		/** The post's own address, for the share bar. */
 		url,
 		related = [],
-		/** The heading over the related posts. */
 		relatedTitle = t.post.related,
 		class: className,
 	}: {

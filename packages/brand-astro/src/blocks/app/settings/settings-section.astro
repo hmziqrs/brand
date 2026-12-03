@@ -5,14 +5,11 @@ import { cn } from "#brand/utils.ts";
 interface Props extends Omit<HTMLAttributes<"section">, "title"> {
   title: string;
   description?: string;
-  /** "destructive" draws the panel in a destructive outline, for sections that remove things. */
   tone?: "default" | "destructive";
 }
 
 const { title, description, tone = "default", class: className, "aria-labelledby": labelledBy, ...rest } = Astro.props;
 
-// A unique id for the title, so the section can name itself to screen readers however many
-// sections the page stacks.
 const titleId = `settings-section-${crypto.randomUUID().slice(0, 8)}`;
 ---
 

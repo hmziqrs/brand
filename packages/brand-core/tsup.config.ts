@@ -16,8 +16,6 @@ export default defineConfig({
   splitting: true,
   clean: true,
   sourcemap: true,
-  // Dependencies and the optional three peer stay external: they are the
-  // consumer's to install, never bundled into core.
   external: ["shiki", "simple-icons", "unist-util-visit", "three"],
   outDir: "dist",
 });

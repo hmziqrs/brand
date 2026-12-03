@@ -15,7 +15,6 @@
 	};
 
 	let {
-		/** The trigger's accessible name: "Actions for Ada Lovelace". */
 		label,
 		items,
 		class: className,

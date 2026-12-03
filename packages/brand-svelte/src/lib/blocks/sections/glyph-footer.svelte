@@ -13,15 +13,11 @@
 		site,
 		/** After the wordmark in small type: "by Acme". */
 		maker,
-		/** Where the wordmark links to. */
 		href = "/",
 		tagline,
 		columns,
-		/** A mono oxide label above the name. */
 		eyebrow,
-		/** Across from the eyebrow, from sm up. */
 		hint = "Run the cursor through the name",
-		/** Icon links: GitHub, X, YouTube, … */
 		socials = [],
 		/** Default: "© <year> <holder>", the holder from the site config. */
 		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,

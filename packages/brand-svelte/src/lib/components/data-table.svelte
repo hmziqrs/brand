@@ -7,9 +7,9 @@
 		columns,
 		rows,
 		variant = "accent",
-		/** How many columns from the left hold names: text color, on one line. */
+		/** Leading columns kept on one line. */
 		names = 1,
-		/** The column that matters, washed in orange in the accent style. The last one by default. */
+		/** Column highlighted in the accent variant; defaults to the last. */
 		accent: accentColumn,
 		class: className,
 	}: {

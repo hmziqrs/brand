@@ -9,10 +9,9 @@
 		label,
 		description,
 		for: htmlFor,
-		/** Horizontal puts the label beside the control (switches, selects); vertical stacks them (text fields). */
+		/** `horizontal` puts the label beside the control; `vertical` stacks it above. */
 		orientation = "vertical",
 		error,
-		/** For controls that save as soon as they change. */
 		status = "idle",
 		/** Runs the save again after it failed. */
 		onRetry,

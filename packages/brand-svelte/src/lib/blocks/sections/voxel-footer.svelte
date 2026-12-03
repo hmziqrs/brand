@@ -16,17 +16,12 @@
 		site,
 		/** After the wordmark in small type: "by Acme". */
 		maker,
-		/** Where the wordmark links to. */
 		href = "/",
 		tagline,
 		columns,
-		/** A mono oxide label above the closing line: the release. */
 		eyebrow,
-		/** The closing line over the field, with its main button and an optional outline one. */
 		cta,
-		/** The install command, with a copy button. */
 		command,
-		/** Icon links: GitHub, X, … */
 		socials = [],
 		/** Default: "© <year> <holder>", the holder from the site config. */
 		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,

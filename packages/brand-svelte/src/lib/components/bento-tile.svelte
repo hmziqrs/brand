@@ -8,7 +8,7 @@
 		eyebrow,
 		title,
 		body,
-		/** Where the media sits: above the words, below them, or beside them on wide tiles. */
+		/** `side` applies from lg up; below that the tile stacks. */
 		layout = "top",
 		href,
 		media,

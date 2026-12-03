@@ -1,8 +1,3 @@
-/*
- * Ordered-dither field of small squares rising in slow waves from the bottom of its box.
- * The cursor, anywhere within reach, heats nearby cells. Pauses offscreen; still under
- * reduced motion.
- */
 import { bayer8, onThemeChange, reducedMotion } from "./canvas"
 
 export type HeatFieldOptions = {

@@ -13,11 +13,8 @@
 		kicker,
 		title,
 		lede,
-		/** Short lines, each after an oxide square. */
 		points,
-		/** The buttons under the words. */
 		actions,
-		/** Anything else in the panel, after the words. */
 		children,
 		class: className,
 	}: {

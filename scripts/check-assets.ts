@@ -1,4 +1,4 @@
-// Read-only asset up-to-date check (assets.md); part of `bun run check`. Reads the working tree, not git HEAD.
+// Read-only asset up-to-date check; part of `bun run check`. Reads the working tree, not git HEAD.
 // Fails on missing manifests, changed inputs, edited/missing/unknown exports, or public copies that differ from their export.
 // `--bytes` re-renders into a temp folder and compares bytes; CI skips it because macOS and Ubuntu renderers differ.
 import { spawnSync } from "node:child_process"
@@ -109,7 +109,6 @@ for (const target of targets) {
   if (bytesMode) problems.push(...bytesProblems(target, dir, fix))
 }
 
-// Public copies must match, byte for byte, the export they came from.
 for (const copy of publicCopies as PublicCopy[]) {
   const fix = `run bun run render-assets`
   for (const file of copy.files) {

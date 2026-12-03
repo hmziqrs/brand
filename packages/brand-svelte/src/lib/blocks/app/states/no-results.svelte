@@ -5,13 +5,9 @@
 	import EmptyState from "./empty-state.svelte";
 
 	let {
-		/** The search text, quoted in the title. */
 		query = "",
-		/** True when filters, not the search, rule everything out. */
 		filtered = false,
-		/** The same list with no search and no filters. */
 		clearHref,
-		/** What the list holds, for the filtered title: "members". */
 		noun = "results",
 		class: className,
 	}: {

@@ -21,7 +21,6 @@ export type ListState = {
 	perPage: number;
 };
 
-/** The rows a page shows when the URL says nothing. */
 export const DEFAULT_PER_PAGE = 25;
 
 const decode = (part: string) => {

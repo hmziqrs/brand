@@ -3,7 +3,6 @@
  * every runtime prints the same words. Days, months and years count calendar dates, not the clock.
  */
 
-/** Whole calendar days between two dates, negative when `iso` is ahead. */
 function calendarDays(iso: Date, now: Date): number {
 	const asUtc = Date.UTC(iso.getUTCFullYear(), iso.getUTCMonth(), iso.getUTCDate());
 	const nowUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
@@ -20,7 +19,6 @@ function calendarMonths(iso: Date, now: Date): number {
 
 const count = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
 
-/** `iso` as a short relative phrase: "Just now", "3 days ago", "1 year ago". */
 export function relativeDate(iso: string, now: Date = new Date()): string {
 	const date = new Date(iso);
 	if (Number.isNaN(date.getTime())) return iso;

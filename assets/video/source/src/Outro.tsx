@@ -10,7 +10,7 @@ import { paint } from "./theme"
 const out = Easing.bezier(0.16, 1, 0.3, 1)
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const
 
-/** Outro with a YouTube end screen: everything settles in the first two seconds, then holds still except the rings.
+/** Everything settles in the first two seconds, then holds still except the rings.
 The tail must be at least 25 s of video for YouTube to allow an end screen. */
 export function Outro() {
   useFonts()

@@ -9,9 +9,8 @@ interface Props extends HTMLAttributes<"span"> {
   name: string;
   options: { value: string; label: string; count?: number }[];
   value: string[];
-  /** One value at a time (radio rows) instead of many (checkbox rows). */
   multiple?: boolean;
-  /** A searchable list for long option sets; defaults to over eight options. */
+  /** A searchable list; defaults to on over eight options. */
   searchable?: boolean;
   removeHref: string;
 }

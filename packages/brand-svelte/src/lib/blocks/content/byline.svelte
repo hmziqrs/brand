@@ -11,11 +11,8 @@
 
 	let {
 		name,
-		/** Their two-letter mark. */
 		symbol,
-		/** Where to find them, each named by its label: X and GitHub show their logos. */
 		links = [],
-		/** The words over the name. */
 		label = t.post.writtenBy,
 		class: className,
 	}: { name: string; symbol: string; links?: { label: string; href: string }[]; label?: string; class?: string } = $props();

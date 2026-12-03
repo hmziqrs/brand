@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { billing, currentUser, currentWorkspaceId, members, overview, timeZones, usage, workspaces } from "../src/app/demo-data"
 
-/* The example data is a contract between the two demo apps: the numbers the
- * plan spells out, no duplicates, nothing random. */
-
 describe("demo data", () => {
 	it("is the sixty members the plan lists", () => {
 		expect(members).toHaveLength(60)

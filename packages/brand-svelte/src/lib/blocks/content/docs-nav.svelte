@@ -6,13 +6,9 @@
 
 	let {
 		menu,
-		/** The key of the page you are on. */
 		current,
-		/** A page's link, from its key. */
 		go,
-		/** The search's words: the menu keeps the pages whose title has them. */
 		query = "",
-		/** Under the current page: its contents. */
 		inside,
 		class: className,
 	}: { menu: DocsMenuGroup[]; current: string; go: (key: string) => string; query?: string; inside?: Snippet; class?: string } = $props();

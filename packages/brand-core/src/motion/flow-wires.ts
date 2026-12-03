@@ -1,9 +1,3 @@
-/*
- * The wires of a flowchart: one curve from each step's header to the next
- * step's, measured from the laid-out boxes. Side by side they leave the right
- * edge and enter the left; stacked they run down the left gutter.
- */
-
 export type FlowBox = { left: number; top: number; right: number }
 
 export type FlowWire = { d: string; a: [number, number]; b: [number, number] }

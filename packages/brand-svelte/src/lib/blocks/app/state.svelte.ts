@@ -1,7 +1,6 @@
 import { untrack } from "svelte";
 
-/** Turns true only after `flag()` has stayed true for `ms`. Stops skeletons
- * flashing on fast loads: under 300 ms the content simply appears. */
+/** True only after `flag()` has stayed true for `ms`. */
 export function delayed(flag: () => boolean, ms = 300): { readonly current: boolean } {
 	let current = $state(false);
 	$effect(() => {
@@ -22,8 +21,7 @@ export function delayed(flag: () => boolean, ms = 300): { readonly current: bool
 	};
 }
 
-/** The value, updated once it has stopped changing for `ms`. For search
- * boxes: the reader keeps typing, the list waits until the pause. */
+/** Updated once `value()` has stopped changing for `ms`. */
 export function debounced<T>(value: () => T, ms = 250): { readonly current: T } {
 	let current = $state(value()) as T;
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -42,10 +40,7 @@ export function debounced<T>(value: () => T, ms = 250): { readonly current: T } 
 	};
 }
 
-/** Warns before unsaved work is lost. The browser asks when the tab closes
- * or reloads, and again when an in-app link would take the changes away —
- * a capture-phase click guard written on the DOM, so no page needs its
- * router's navigation API for it. Back and forward stay the browser's. */
+/** Asks before unsaved work is lost on unload and on in-app link clicks. Back and forward are not guarded. */
 export function unsavedChanges(dirty: () => boolean): void {
 	$effect(() => {
 		const warn = (event: BeforeUnloadEvent) => {
@@ -54,9 +49,7 @@ export function unsavedChanges(dirty: () => boolean): void {
 			// Chrome wants preventDefault, older engines the return value.
 			event.returnValue = "";
 		};
-		// The same question for an in-app link. Capture phase, so it runs
-		// before any router's own click handling — preventDefault is the one
-		// signal both the browser's anchor follow and a client router obey.
+		// Capture phase: runs before any router's click handler, and both the anchor follow and the router honour preventDefault.
 		const guard = (event: MouseEvent) => {
 			if (
 				!dirty() ||

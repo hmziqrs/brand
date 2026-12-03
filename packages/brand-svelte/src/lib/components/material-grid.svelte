@@ -5,13 +5,11 @@
 	import ShaderMaterial from "./shader-material.svelte";
 
 	let {
-		/** The material in dark mode. */
 		preset = "oxide-bloom",
-		/** The material in light mode. */
 		presetLight = "copper-sweep",
-		/** A moving material; off shows its still poster. */
+		/** Off shows the still poster. */
 		live = true,
-		/** How opaque the veil is in dark mode, 0–1. */
+		/** Veil opacity in dark mode, 0–1. */
 		veil = 0.8,
 		veilLight = 0.95,
 		/** The theme token the visited cells stain with, per mode. */

@@ -1,5 +1,3 @@
-// Serves dist/registries (from `bun run registry:build`) over localhost for local CLI installs.
-//
 //   bun scripts/serve-registries.ts [--without-core] [--quiet]
 //
 // --without-core drops the `@hmziq/brand-core@…` dependency from served items: check:fresh-copy uses a local tarball npm lacks.

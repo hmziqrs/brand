@@ -10,7 +10,6 @@ interface Props {
   code?: string;
   lang?: CodeLanguage;
   label?: string;
-  /** Several versions of the same thing (Terminal / Cargo.toml), as tabs. */
   files?: CodeFile[];
   /** Show a copy button. On by default; turn it off for code people only read. */
   copy?: boolean;
@@ -83,7 +82,6 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
 </div>
 
 <script>
-  // Tab switching: show the picked panel and point the bar's copy button at its code.
   // Delegated, so it survives view transitions.
   document.addEventListener("click", (event) => {
     const tab = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='code-tab']");

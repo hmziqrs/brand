@@ -17,11 +17,9 @@
 		onRetry,
 		/** With no JavaScript, "Try again" is a link: the same URL, asked for again. */
 		retryHref,
-		/** The page's own way out, when "Try again" isn't it ("Back to members"). */
 		actions,
-		/** A request ID or such, shown under "Details" in mono with a copy button. */
 		details,
-		/** "page" fills a page's content area, "section" one section, "compact" a slot in a card. */
+		/** `page`, `section`, or `compact` (a slot in a card). */
 		size = "page",
 		class: className,
 		...rest

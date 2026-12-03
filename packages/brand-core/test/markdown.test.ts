@@ -11,14 +11,8 @@ import { codeMeta } from "../src/markdown/code-meta"
 import { headingAnchor } from "../src/markdown/heading-anchor"
 import { table } from "../src/markdown/table"
 
-/*
- * Markup the Markdown plugins must render, from test/sample.md (every row of the table in
- * docs/content-blocks.md). Pipeline: remark-gfm in, the core plugins, HTML out.
- */
-
 let sample = ""
 
-/** The pipeline both kits run: remark-gfm in, the core plugins, HTML out. */
 const render = (source: string) =>
   unified()
     .use(remarkParse)

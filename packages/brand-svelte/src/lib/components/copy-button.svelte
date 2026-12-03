@@ -10,7 +10,6 @@
 
 	let {
 		text,
-		/** Show words next to the icon ("Copy", "Copy link"). Without it, an icon button with a tooltip. */
 		label,
 		class: className,
 		onCopied,

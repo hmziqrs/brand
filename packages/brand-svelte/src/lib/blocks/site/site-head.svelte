@@ -7,12 +7,10 @@
 	let {
 		/** The site's id. Its family entry (the site config's `family`) names it; default the site config's id. */
 		site = brandSite().id,
-		/** The page's title, as it should read in a tab and a link card. */
 		title,
 		description,
 		/** The page's full URL, for the canonical link and the og:url tag. */
 		url,
-		/** Which social card this page gets. Sites use the large card; posts and products can too. */
 		card = "summary_large_image",
 		/** The card image, absolute. The site's og.png by default. */
 		image,

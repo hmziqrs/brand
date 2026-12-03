@@ -7,16 +7,15 @@
 	import type { SceneHandle, SceneKind, SceneOptions } from "@hmziq/brand-core/motion/scenes";
 
 	let {
-		/** Beside the words in a hero: lattice, network, layers. In a thin band: helix, tiles, thread. */
+		/** Hero: lattice, network, layers. Thin band: helix, tiles, thread. */
 		kind,
-		/** The site or project name. The same name always draws the same scene. */
+		/** Same name, same scene. */
 		seed,
 		settings,
-		/** Shown instead when 3D can't run: no WebGL, a slow device, or a visitor saving data. */
+		/** Shown when 3D can't run: no WebGL, a slow device, or data saving. */
 		fallback,
-		/** The pause button. Keep it: anything that moves for more than five seconds needs a way to stop it. */
+		/** Motion longer than five seconds needs a pause control; keep it on. */
 		controls = true,
-		/** One still picture. Scenes are already still for visitors who ask for reduced motion. */
 		still,
 		class: className,
 		...rest
@@ -41,11 +40,9 @@
 	$effect(() => {
 		if (!canRunScenes() || !host) return;
 		const element = host;
-		// Read before the await, where the effect still tracks them: these are
-		// the mount's dependencies (the lab's effect reruns on [kind, seed,
-		// still]). Inside the .then callback Svelte would not track them, and
-		// changing one on a mounted Scene would never rebuild it. Settings stay
-		// out on purpose: they rebuild on the same canvas, in the effect below.
+		// Read before the await: the effect tracks these only here. Inside .then,
+		// Svelte would not track them, and a change would never rebuild the scene.
+		// Settings stay out: they rebuild on the same canvas, in the effect below.
 		const mountKind = kind;
 		const mountSeed = seed;
 		const mountStill = still;
@@ -68,8 +65,7 @@
 		};
 	});
 
-	// New settings rebuild the scene on the same canvas instead of starting it again. Compared as text,
-	// so a new object with the same values does nothing.
+	// Compared as text: a new object with the same values does nothing.
 	const key = $derived(JSON.stringify(settings ?? {}));
 	$effect(() => {
 		latest = JSON.parse(key);

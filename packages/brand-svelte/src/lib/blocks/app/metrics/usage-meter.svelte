@@ -10,14 +10,13 @@
 		/** null means no limit: just the count, no meter role. */
 		limit,
 		unit,
-		/** For number formatting; fixed so the server and the browser agree. */
+		/** Fixed, so the server and the browser format numbers the same way. */
 		locale = "en-US",
 		resetsOn,
 		variant = "bar",
 		/** The share (0–1) the warning color starts at. */
 		warnAt = 0.8,
 		limitMessage = "You've reached your limit.",
-		/** e.g. an "Upgrade" link button, shown at the limit. */
 		action,
 		class: className,
 		...rest

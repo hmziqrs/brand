@@ -8,13 +8,10 @@
 	let {
 		kicker,
 		title,
-		/** The part of the title in oxide. */
 		accent,
 		lede,
-		/** Beside the lede: a button. */
 		actions,
 		steps,
-		/** A step's demo, by index. */
 		demo,
 		children,
 		class: className,

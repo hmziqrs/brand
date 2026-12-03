@@ -9,15 +9,11 @@
 	let {
 		kicker,
 		title,
-		/** The part of the title in oxide. */
 		accent,
 		lede,
-		/** Beside the lede: a button. */
 		actions,
 		items,
-		/** The link for items without their own. */
 		href = "#",
-		/** The filter pills' label for screen readers; set it to show them. */
 		filter,
 		children,
 		class: className,

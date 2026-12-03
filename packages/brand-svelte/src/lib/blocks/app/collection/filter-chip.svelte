@@ -4,18 +4,15 @@
 	import { cn } from "$brand/utils.js";
 
 	let {
-		/** What the filter is about: "Role". */
 		label,
-		/** The URL param the filter writes: "role". */
+		/** URL param this filter writes, e.g. "role". */
 		name,
 		options,
 		value,
 		onChange,
-		/** One value at a time (radio rows) instead of many (checkbox rows). */
 		multiple = true,
-		/** A searchable list for long option sets; defaults to over eight options. */
+		/** Defaults to a search box for more than eight options. */
 		searchable,
-		/** The same list without this filter. */
 		removeHref,
 		class: className,
 		...rest

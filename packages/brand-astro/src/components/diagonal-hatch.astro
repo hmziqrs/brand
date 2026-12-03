@@ -3,13 +3,13 @@ import { cn } from "#brand/utils.ts";
 
 interface Props {
   variant?: "corner" | "frame";
-  /** Pixels between lines. */
+  /** Pixels. */
   spacing?: number;
-  /** The lines' angle in degrees. */
+  /** Degrees. */
   angle?: number;
-  /** How far, in pixels, the cursor pulls lines (corner 190, frame 200). */
+  /** Pixels (corner 190, frame 200). */
   reach?: number;
-  /** How strongly lines bend toward the cursor, 0–1 (corner 0.38, frame 0.4). */
+  /** 0–1 (corner 0.38, frame 0.4). */
   bend?: number;
   class?: string;
 }

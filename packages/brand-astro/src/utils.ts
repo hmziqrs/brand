@@ -8,7 +8,6 @@ import { createCn } from "cn/config";
  */
 export const cn = createCn({ extend: { theme: { text: [...typeSizes] } } });
 
-/** Any `.astro` component passed in as a prop: a Lucide icon, a small piece. */
 export type AstroPiece = (_props: Record<string, unknown>) => unknown;
 
 export function styleText(style: string | Record<string, string | undefined> | undefined): string | undefined {

@@ -16,21 +16,17 @@
 		readingTime,
 		updated,
 		topic,
-		/** The topic's color, looked up from the topic's name. */
 		tone,
-		/** Who wrote it: their name and their two-letter mark. */
 		author,
 		cover,
-		/** `narrow` (default) or `wide`, the post page's own header. */
+		/** `narrow` (default) or `wide`. */
 		layout = "narrow",
 		/**
 		 * @deprecated Ignored: nothing sits above a page's h1, and the header has no body to put it under.
 		 * Render the link back to the posts after the post (PostArticle's `back`). Removed in a later release.
 		 */
 		back: _back,
-		/** For `wide`: the post's tags, beside the byline. */
 		tags,
-		/** For `wide`: the post's drawing, as the cover. */
 		art,
 		class: className,
 	}: {
@@ -42,7 +38,7 @@
 		topic?: string;
 		tone?: TopicTone;
 		author?: { name: string; symbol: string };
-		cover?: { src: string; alt: string; /** Line art drawn for dark pages, inverted on light ones. */ lineArt?: boolean };
+		cover?: { src: string; alt: string; lineArt?: boolean };
 		layout?: "narrow" | "wide";
 		back?: { label: string; href: string };
 		tags?: { label: string; href?: string }[];

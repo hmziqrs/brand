@@ -1,17 +1,14 @@
 <script lang="ts" module>
 	export type CatalogItem = {
-		/** What picking it reports. */
 		id: string;
 		title: string;
 		line?: string;
-		/** The oxide Tag at the top right: a command, a code. */
 		tag?: string;
 		rows?: { label: string; value: string }[];
-		/** A logo from `simple-icons`, or any `{ path }` in its 24×24 box. */
+		/** 24×24 path data, as for `BrandIcon`. */
 		icon?: { path: string };
-		/** One letter in place of a logo. */
+		/** Shown only when `icon` is absent. */
 		letter?: string;
-		/** What the button says to screen readers, when the title alone doesn't. */
 		label?: string;
 	};
 </script>

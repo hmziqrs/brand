@@ -9,17 +9,16 @@
 
 	let {
 		title,
-		/** A shader preset id. Leave it out and `seed` (or the title) picks one from the brand's materials. */
+		/** Shader preset id; omit to pick one from `seed` or the title. */
 		preset,
 		seed,
 		eyebrow,
 		body,
 		footer,
-		/** Makes the whole card a link. Hover changes the line color and underlines the title; nothing moves. */
+		/** Makes the card a link; hover changes only color and underline. */
 		href,
-		/** Shows the material's name on it, for galleries of materials. */
 		named = false,
-		/** The live shader, moving, with a pause button. A still image otherwise. */
+		/** Live shader with a pause control; still image otherwise. */
 		animated = false,
 		sizes = "(min-width: 1024px) 33vw, 100vw",
 		class: className,

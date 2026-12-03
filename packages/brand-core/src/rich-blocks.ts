@@ -1,15 +1,10 @@
 import { plainText } from "./changelog"
 
-/** The languages a rich code block can carry. */
 export type RichLang = "bash" | "json" | "python" | "rust" | "toml" | "typescript" | "text"
 
-/** One term of a definition list: its name, its words and an optional link on the name. */
 export type RichDef = readonly [term: string, text: string, href?: string]
 
-/**
- * One block of a rich answer or document section: a paragraph or subhead, a bulleted or numbered list, a code sample, a boxed caps note (a title and its
- * words) or a definition list. Text carries `**bold**`, `code` and [links](href).
- */
+/** Text carries `**bold**`, `code` and [links](href). */
 export type RichBlock =
   | readonly ["p" | "h", string]
   | readonly ["ul" | "ol", readonly string[]]

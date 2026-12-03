@@ -17,10 +17,10 @@ import { docsHeadings, docsLinker, docsNeighbours, type DocsSiteData } from "@hm
 
 type Props = Root<"div", {
   site: DocsSiteData;
-  /** Where the docs sit: links between pages are `<here>#~<key>`. */
+  /** Links between pages are `<here>#~<key>`. */
   here?: string;
   prefix?: string;
-  /** The height of a sticky header above the docs, so the menu and the rail sit under it. */
+  /** Sticky header height above the docs; the menu and rail sit under it. */
   offset?: number;
 }>;
 

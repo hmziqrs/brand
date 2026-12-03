@@ -12,7 +12,7 @@ const faces = [
   { family: "JetBrains Mono", url: jetbrains, format: "truetype", weight: "400" },
 ]
 
-/** Loads both fonts before the frame is let through. Put it in a composition once. */
+/** Loads both fonts before the frame is let through. Call once per composition. */
 export function useFonts() {
   useEffect(() => {
     const loaded = faces.map(({ family, url, format, weight }) => {

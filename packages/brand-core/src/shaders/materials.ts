@@ -1,7 +1,5 @@
 import { hash, rng } from "../motion/rings.ts"
 
-/** Shader presets in the brand's palette: oxide and copper first, then quiet neutrals.
- * Teal, blue and purple looks are left out. */
 export const brandMaterials = [
   "copper-sweep",
   "hammered-copper",

@@ -1,11 +1,3 @@
-/*
- * Shared plumbing for the hero and footer fields drawn on a 2D canvas
- * (diagonal hatch, hover grid, dot name, pixel name, voxel field): theme
- * colors read off the page, a seeded random generator, a sized and
- * paused-offscreen draw loop, and a pointer that eases after the cursor and
- * drifts on its own while the cursor is away.
- */
-
 export type RGB = [number, number, number]
 
 /** A CSS color (a token like `var(--mark-square)` included) as it resolves inside `host`. */
@@ -29,7 +21,7 @@ export const rgba = ([r, g, b]: RGB, a = 1) => `rgba(${r},${g},${b},${a})`
 
 export const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 
-/** The 8×8 Bayer threshold for cell (x, y), 0–1: the dither's order. */
+/** The 8×8 Bayer threshold for cell (x, y), 0–1. */
 export const bayer8 = (() => {
   const m = [
     [0, 32, 8, 40, 2, 34, 10, 42],
@@ -195,7 +187,7 @@ export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
   }
 }
 
-/** Smooth seeded value noise, `oct` octaves, 0–1. */
+/** Smooth seeded value noise, 0–1. */
 export function valueNoise(seed = 1) {
   const r = rng(seed)
   const perm = new Uint8Array(512)

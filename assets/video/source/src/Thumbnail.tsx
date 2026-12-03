@@ -5,7 +5,7 @@ import { Wordmark } from "./Wordmark"
 import { fonts, useFonts } from "./fonts"
 import { paint } from "./theme"
 
-/** 16:9 YouTube thumbnail (3840×2160). Fill the title per video and render with `bun run render:video --still thumbnail --out <file>`. */
+/** 16:9 YouTube thumbnail (3840×2160). Render per video with `bun run render:video --still thumbnail --out <file>`. */
 export function Thumbnail({ kicker, title, name }: { kicker: string; title: string; name: string }) {
   useFonts()
   return (

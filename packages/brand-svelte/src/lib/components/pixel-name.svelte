@@ -4,7 +4,7 @@
 
 	let {
 		text,
-		/** What screen readers hear; the text itself by default. */
+		/** Screen-reader text; defaults to the text itself. */
 		label,
 		look = "dots",
 		/** The largest cell, in pixels. */

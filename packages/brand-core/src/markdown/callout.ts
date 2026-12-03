@@ -24,7 +24,6 @@ const titleClass = "font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underli
 const descriptionClass =
   "text-sm text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4"
 
-/** A lucide icon, the way lucide-react renders it: currentColor, the brand stroke width. */
 function icon(paths: ElementContent[], name: string) {
   return el(
     "svg",
@@ -83,7 +82,6 @@ const kinds = {
 
 const marker = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*([^\n]*)(?:\n([\s\S]*))?$/
 
-/** Turns GitHub-style callout quotes into the Notice markup. A rehype plugin. */
 export const callout: Plugin<[], Root> = () => (tree) => {
   visit(tree, "element", (node) => {
     if (node.tagName !== "blockquote") return

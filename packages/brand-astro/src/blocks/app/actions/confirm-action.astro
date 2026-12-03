@@ -9,12 +9,9 @@ import Notice from "#brand/components/notice.astro";
 
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   title: string;
-  /** What happens, and whether it can be undone. */
   description: string;
-  /** "Remove members", never "OK". */
   confirmLabel: string;
   cancelLabel?: string;
-  /** "destructive" (the soft red confirm button) or "default". */
   tone?: "destructive" | "default";
   /** The reader must type this exactly to enable the confirm button. */
   confirmText?: string;
@@ -200,7 +197,5 @@ const {
     if (root?.dataset.pending === "true") event.preventDefault();
   });
 
-  // The server render leaves the typed-word state untold; set it once here so every dialog
-  // opens the way the plan says.
   mountEach<HTMLElement>("[data-slot-wrap='confirm-action']", (root) => face(root, false));
 </script>

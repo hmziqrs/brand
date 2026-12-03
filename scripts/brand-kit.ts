@@ -1,5 +1,4 @@
-// Keeps the generated parts of BRAND.md in sync with theme.css (theme copy, palette and contrast blocks).
-//   bun scripts/brand-kit.ts          rewrite those blocks in BRAND.md
+//   bun scripts/brand-kit.ts          rewrite the generated blocks in BRAND.md
 //   bun scripts/brand-kit.ts --check  fail if any block is out of date
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"

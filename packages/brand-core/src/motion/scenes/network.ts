@@ -3,11 +3,6 @@ import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { FAINT, flat, line, moveSegments, type SceneBuilder } from "./stage"
 
-/*
- * Points spread over a ball, each joined to its nearest two or three, a few in orange.
- * Short orange pulses run along the links; the ball turns and breathes a little.
- */
-
 const COUNT = 38
 const PULSES = 7
 

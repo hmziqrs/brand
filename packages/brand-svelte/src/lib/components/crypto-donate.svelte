@@ -22,16 +22,14 @@
 	let {
 		options,
 		variant = "panel",
-		/** The coin picked first, by id (`usdt`). */
 		coin,
-		/** The chain picked first, by id (`tron`), when the coin is on it. */
+		/** Ignored when the coin is not on this chain. */
 		chain,
 		kicker = "› Crypto",
 		title = "Send some crypto",
 		intro = "Pick a coin, then the chain your wallet sends on. Scan the code or copy the address.",
-		/** The line at the bottom with an orange ring, e.g. who to email when a coin is missing. */
 		note,
-		/** Called with the picked coin and chain whenever either changes, e.g. to turn a coin scene. */
+		/** Called with coin and chain ids on mount and on every change. */
 		onPick,
 		class: className,
 	}: {

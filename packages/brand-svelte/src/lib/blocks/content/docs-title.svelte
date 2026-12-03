@@ -5,13 +5,10 @@
 
 	let {
 		title,
-		/** One sentence on what the page covers. */
 		lede,
 		/** The sections this page sits in: ["Docs", "Getting Started"]. Shown under the title (nothing sits above a page's h1). */
 		trail = [],
-		/** The rings' seed: the site's or the product's name. */
 		seed,
-		/** Hairline rings, for a page that wants the rings quieter. */
 		thin = false,
 		class: className,
 	}: { title: string; lede?: string; trail?: string[]; seed?: string; thin?: boolean; class?: string } = $props();

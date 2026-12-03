@@ -1,7 +1,3 @@
-/*
- * Fine diagonal lines in the logo square's oxide, thickening toward one corner through a noise
- * mask; they bend toward the cursor. Still for reduced motion.
- */
 import { mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise } from "./canvas"
 
 export type HatchCorner = "top-right" | "bottom-right" | "bottom-left" | "top-left"

@@ -10,7 +10,6 @@ import { textOf } from "./hast.ts"
  * `#` and `####` are left alone: a page's title is its own block.
  */
 
-/** Gives every h2 and h3 an id made from its text. A rehype plugin. */
 export const headingAnchor: Plugin<[], Root> = () => (tree) => {
   // Per document: two posts that each have one `## Setup` start fresh.
   const seen = new Map<string, number>()

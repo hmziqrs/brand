@@ -1,4 +1,4 @@
-/* Closes two mdsvex gaps for core's Markdown plugins: fence meta dropped, and `{}<>` escaped before Shiki (docs/content-blocks.md, "Markdown"). */
+/* Closes two mdsvex gaps: fence meta dropped, and `{}<>` escaped before Shiki. */
 type MdNode = {
 	type?: string;
 	tagName?: string;

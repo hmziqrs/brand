@@ -1,8 +1,3 @@
-/*
- * A name as a full grid of cells sized to its box: letter cells lit, the logo square in oxide.
- * Dots or glyphs swell or push apart and heat toward oxide under the cursor. Still for
- * reduced motion.
- */
 import { bayer8, mountCanvas, onThemeChange, readColor, rgba, sansFamily, trackPointer, type RGB } from "./canvas"
 
 export type PixelNameOptions = {

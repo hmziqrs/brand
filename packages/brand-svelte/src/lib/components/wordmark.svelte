@@ -9,9 +9,8 @@
 
 	let {
 		name,
-		/** A look from the logo tweaker: colors, shapes and movement. Leave it out for the brand's own logo. */
+		/** Look from the logo tweaker; omit for the brand's logo. */
 		look,
-		/** Holds a moving look still where it is. */
 		paused = false,
 		class: className,
 		style,

@@ -4,12 +4,8 @@ const config: StorybookConfig = {
 	stories: ['../src/lib/**/*.stories.svelte'],
 	addons: ['@storybook/addon-a11y', '@storybook/addon-themes', '@storybook/addon-svelte-csf'],
 	framework: '@storybook/sveltekit',
-	// Same static setup as the old lab (assets.md owns the fonts folder), so
-	// the manager looks the same wherever the Storybook is deployed. The
-	// static folder holds the placeholder cover the PostHeader story uses.
-	// This Storybook is the Pages site root, so it serves /BRAND.md and
-	// /APP-BLOCKS.md (kits.md, "Distribution"). A missing /favicon.ico falls
-	// through to SvelteKit's SSR error page, which crashes on Storybook globals.
+	// A missing /favicon.ico falls through to SvelteKit's SSR error page, which
+	// crashes on Storybook globals; keep the favicon entry below.
 	staticDirs: [
 		{ from: '../../../assets/fonts', to: 'fonts' },
 		{ from: '../../../BRAND.md', to: 'BRAND.md' },

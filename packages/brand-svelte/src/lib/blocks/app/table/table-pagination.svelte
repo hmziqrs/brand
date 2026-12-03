@@ -6,11 +6,10 @@
 	import { cn } from "$brand/utils.js";
 
 	let {
-		/** From 1. */
+		/** 1-based. */
 		page,
 		pageSize,
 		total,
-		/** The href for the same list on another page. */
 		pageHref,
 		/** Offered as the page size, submitted as per_page. */
 		pageSizes,

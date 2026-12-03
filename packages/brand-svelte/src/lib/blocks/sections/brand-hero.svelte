@@ -7,27 +7,18 @@
 
 	let {
 		title,
-		/** The part of the title in oxide. */
 		accent,
 		lede,
 		/** Under the lede: a label, a boot log. Nothing sits above the page's h1. */
 		eyebrow,
-		/** The buttons. */
 		actions,
-		/** Under everything: availability, stats, the stack. */
 		meta,
 		align = "left",
-		/** The lede and buttons on smoke glass, for busy stages. */
 		panel = false,
-		/** A glow of the page color behind the title, for busy stages; on with `panel`. */
 		scrim,
-		/** A wordmark above the title, in display oxide ([data-display]). */
 		wordmark,
-		/** Replaces the title: a ResolveTitle, a custom h1. */
 		heading,
-		/** A full-width background: MaterialGrid, SceneStage, DiagonalHatch, RingField, … */
 		stage,
-		/** Classes for the title, after the defaults. */
 		titleClass,
 		class: className,
 	}: {

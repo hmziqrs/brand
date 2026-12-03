@@ -3,16 +3,12 @@
 
 	export type PictureItem = {
 		title: string;
-		/** One or two sentences under the title. */
 		dek?: string;
-		/** The fine print at the foot: a stack, a place. */
 		meta?: string;
-		/** The Tag on the picture: what kind of thing it is. */
 		tag?: string;
-		/** The drawing. */
 		art: LineArtKind;
 		href?: string;
-		/** The filter it falls under in a PictureGrid. */
+		/** Must match one of the PictureGrid filter values. */
 		group?: string;
 	};
 </script>
@@ -37,9 +33,7 @@
 		size = "md",
 		/** split puts the drawing beside the words from lg up. */
 		layout = "stack",
-		/** Over the title: a post's PostMeta, and a kicker before it. */
 		head,
-		/** A line under the dek that ends in an arrow, like Read the post. */
 		more,
 		class: className,
 	}: Omit<PictureItem, "group" | "art"> & {

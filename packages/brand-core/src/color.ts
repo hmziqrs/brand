@@ -1,24 +1,17 @@
-/*
- * Reads theme.css and measures contrast, so the docs and the CI check
- * (scripts/check-contrast.ts) use the real tokens. No imports: Node runs it directly.
- */
+// No imports: Node runs this file directly (scripts/check-contrast.ts).
 
-/** Gamma-encoded sRGB, each channel 0–1. */
 export type Rgb = [number, number, number]
 /** OKLab: lightness 0–1, then the a and b axes. */
 type Lab = [number, number, number]
 export type Color = { rgb: Rgb; alpha: number }
 export type Mode = "dark" | "light"
 export type Tokens = Record<string, string>
-/** A `.band-*` rule in theme.css, layered over a mode by `inBand`. */
 export type Band = string
 export type Theme = Record<Mode, Tokens> & { bands: Record<Band, Tokens> }
 
-/** The supporting colors, in the order they appear in theme.css. */
 export const hues = ["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink"] as const
 export type Hue = (typeof hues)[number]
 
-/** What each color is for. Shown in the docs and in BRAND.md. */
 export const hueUses: Record<Hue, { role?: string; use: string }> = {
   red: { role: "destructive", use: "Errors, and buttons that delete things." },
   orange: { role: "primary", use: "The brand: the main button, links, focus rings, code keywords." },
@@ -91,23 +84,15 @@ export function toHex(rgb: Rgb) {
   return "#" + rgb.map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase()
 }
 
-/**
- * A color as an SVG paint attribute, ready to drop into a tag. Alpha becomes
- * its own attribute (`fill-opacity`), never a thicker hex: `toHex` drops the
- * channel, and a faint token like the dark `--line` (alpha 0.22) would come
- * out as a solid near-white, turning faint rings solid.
- */
+/** A color as an SVG paint attribute. Alpha becomes `fill-opacity`, never a thicker hex: `toHex` drops the
+ * channel, so a faint token (dark `--line`, alpha 0.22) would paint solid near-white. */
 export function svgPaint(c: Color, as: "fill" | "stroke" = "fill"): string {
   const hex = toHex(c.rgb)
   if (c.alpha >= 1) return `${as}="${hex}"`
   return `${as}="${hex}" ${as}-opacity="${Number(c.alpha.toFixed(3))}"`
 }
 
-/**
- * Custom properties that apply to `<html>` in each mode, in cascade order. Band rules
- * (`.band-orange`, `.band-gray`) are collected apart; `inBand` layers them over a mode
- * at resolve time.
- */
+/** Custom properties on `<html>` per mode, in cascade order. Band rules (`.band-*`) are collected apart; `inBand` layers them over a mode. */
 export function readTheme(css: string): Theme {
   const light: Tokens = {}
   const dark: Tokens = {}
@@ -130,19 +115,14 @@ export function readTheme(css: string): Theme {
   return { light, dark, bands }
 }
 
-/**
- * The tokens that apply inside a band placed in a page in `mode`: the mode's
- * tokens with the band's overrides on top, the way the cascade layers them.
- * `var()` references still resolve in the result, so a band's
- * `--background: var(--orange)` picks up the mode's orange.
- */
+/** Tokens inside a band placed in a page in `mode`: the mode tokens with the band overrides on top. `var()` references still resolve
+ * in the result (`--background: var(--orange)` picks up the mode orange). */
 export function inBand(theme: Theme, mode: Mode, band: Band): Tokens {
   const overrides = theme.bands[band]
   if (!overrides) throw new Error(`theme.css has no .${band} rule`)
   return { ...theme[mode], ...overrides }
 }
 
-/** Follows `var(--x)` references until it reaches a real value. */
 export function resolve(tokens: Tokens, name: string, seen = new Set<string>()): string {
   const key = name.startsWith("--") ? name : `--${name}`
   const value = tokens[key]

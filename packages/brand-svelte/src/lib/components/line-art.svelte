@@ -5,9 +5,9 @@
 
 	let {
 		kind,
-		/** Map the cursor onto the drawing itself, not its whole host: for a drawing letterboxed in a wider frame, like a post's cover. */
+		/** Track the cursor over the drawing, not the whole host; for letterboxed art. */
 		fit = false,
-		/** Answer the cursor's last place even when it is off the host: for a preview that only shows while you point. */
+		/** Keep answering the last cursor position after it leaves the host. */
 		held = false,
 		class: className,
 	}: { kind: LineArtKind; fit?: boolean; held?: boolean; class?: string } = $props();

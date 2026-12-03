@@ -7,11 +7,9 @@
 
 	let {
 		question,
-		/** Opens the answer on the page as it ships; the reader can close it. */
+		/** Open by default; the reader can close it. */
 		open = false,
-		/** Numbered lists show 01, 02… in orange instead of the ring. */
 		number,
-		/** The question's topic, shown as a grey tag on the right. */
 		topic,
 		class: className,
 		children,

@@ -13,9 +13,7 @@
 		actions,
 		note,
 		aside,
-		/** "wide" gives a product beside the words more room than the words, from lg up. */
 		asideSize = "half",
-		/** Under the text at full width, e.g. a live demo. */
 		below,
 	}: {
 		title: Snippet;

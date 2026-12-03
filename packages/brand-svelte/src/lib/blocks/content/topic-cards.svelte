@@ -9,10 +9,8 @@
 
 	let {
 		items,
-		/** The picked topic. */
 		value,
 		onChange,
-		/** The topic's color, for its Tag. */
 		tone,
 		class: className,
 	}: { items: TopicShelf[]; value?: string; onChange: (topic: string) => void; tone?: TopicTone; class?: string } = $props();

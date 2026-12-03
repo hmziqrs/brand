@@ -3,10 +3,7 @@
 import { arcs, hash, ringMoves, rng, type Arc, type RingMotion } from "./rings.ts"
 import type { Color, Rgb } from "../color.ts"
 
-/**
- * Pure frame evaluation of the ring movement: reads the keyframes ringMoves()
- * returns and throws on an unknown shape, so it cannot drift from rings.css.
- */
+/** Throws on an unknown keyframes shape, so it cannot drift from rings.css. */
 
 export type RingPalette = { primary: Color; line: Color; foreground: Color }
 
@@ -90,12 +87,7 @@ const pair = (value: string | undefined): [number, number] => {
   return [drawn, gap]
 }
 
-/**
- * The stops of a keyframes rule ringMoves() returned, looked up by the name it
- * put in --keyframes. Selectors are percentages and declarations are the three
- * properties the ring rules use; anything else is a shape this file must learn
- * before it can render video of it.
- */
+/** The stops of a keyframes rule ringMoves() returned, by the name it put in --keyframes. Throws on selectors or properties the ring rules don't use. */
 function generatedStops(css: string, name: string, vars: Record<string, string>, palette: RingPalette): Stop[] {
   const body = css.match(new RegExp(`@keyframes ${name}\\{((?:[^{}]|{[^{}]*})*)}`))?.[1]
   if (body === undefined) throw new Error(`No @keyframes ${name} in the movement CSS`)
@@ -144,11 +136,6 @@ function animated(t: number, { stops, seconds, delay, ease, alternate, speed }: 
 
 export type RingPicture = { list: Arc[]; viewBox: string; cx: number; cy: number; width: [faint: number, accent: number]; dot: number }
 
-/**
- * The hero picture every site's hero draws (the Svelte
- * kit's `Rings`): eleven rings around a center near the right edge, one of
- * them the accent. Same seed, same rings, in a browser or in a video.
- */
 export function heroPicture(seed: string): RingPicture {
   const random = rng(hash(seed) + 7)
   const accent = 3 + Math.floor(random() * 3)
@@ -162,10 +149,7 @@ export function heroPicture(seed: string): RingPicture {
   }
 }
 
-/**
- * Every ring's state at `t` seconds. The same arcs, settings, seed and moment
- * always give the same picture, whatever order the moments arrive in.
- */
+/** Every ring's state at `t` seconds; the same inputs give the same picture in any order of moments. */
 export function ringFrames(list: Arc[], motion: RingMotion, seed: string, palette: RingPalette, t: number, speed = 1): RingFrame[] {
   const { moves, css } = ringMoves(motion, list, seed)
   const seconds = (vars: Record<string, string>) => read(vars["--duration"], "s")

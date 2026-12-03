@@ -6,12 +6,10 @@
 		id: string;
 		title: string;
 		subtitle?: string;
-		/** A word on the right: "Page", "Project", "Command". */
 		kind?: string;
 		icon?: Component;
 		shortcut?: string[];
 		keywords?: string[];
-		/** What Enter does, shown in the footer. "Open" by default. */
 		primary?: string;
 		actions?: PaletteAction[];
 		onSelect?: () => void;
@@ -29,10 +27,9 @@
 	let {
 		groups,
 		open = $bindable(false),
-		/** A dialog over the page, opened with ⌘K / Ctrl+K. Off: the palette sits in the page. */
+		/** Opens with ⌘K / Ctrl+K; `false` renders the palette inline. */
 		modal = true,
 		placeholder = "Search pages, projects and commands…",
-		/** The footer's left side: where you are, e.g. the wordmark. */
 		context,
 		onselect,
 		class: className,

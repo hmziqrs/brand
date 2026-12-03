@@ -5,7 +5,6 @@ import { cn } from "#brand/utils.ts";
 interface Props extends Omit<HTMLAttributes<"section">, "title"> {
   title: string;
   description?: string;
-  /** "destructive" draws the panel in a destructive outline, for sections that remove things. */
   tone?: "default" | "destructive";
 }
 

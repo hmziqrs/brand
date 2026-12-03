@@ -3,7 +3,6 @@ import type { HTMLAttributes } from "astro/types";
 import { cn } from "#brand/utils.ts";
 
 interface Props extends Omit<HTMLAttributes<"div">, "children"> {
-  /** What the choice is about, for screen readers: "Package manager", "Billing". */
   label: string;
   options: readonly { value: string; label: string }[];
   value: string;

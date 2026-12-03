@@ -11,11 +11,9 @@
 		title,
 		/** The word of the title set in oxide dots; it must appear in the title. */
 		accent,
-		/** Tags beside the lede: the tool, the count, the rule. */
 		tags = [],
 		lede,
 		items,
-		/** The picked item's id. */
 		picked = $bindable(),
 		onpick,
 		children,

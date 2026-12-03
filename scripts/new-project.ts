@@ -411,7 +411,7 @@ function rewriteIf(path: string, replacements: [RegExp, string][]): void {
   if (next !== source) writeFileSync(path, next);
 }
 
-/** Like rewrite, across every text file of a folder, where a file may have none of the patterns. */
+/** Across every text file of a folder; a file may have none of the patterns. */
 function rewriteAll(dir: string, replacements: [RegExp, string][]): void {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);

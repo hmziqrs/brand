@@ -1,9 +1,3 @@
-/*
- * Canvas grid the cursor heats: hot cells glow, spread and cool into a fading stain.
- * Reveal mode veils the page color over what sits behind and opens cells under heat.
- * Pauses offscreen and in hidden tabs; one still frame under reduced motion.
- */
-
 export type HoverGridOptions = {
   /** Cell size in pixels. */
   cell?: number

@@ -14,15 +14,11 @@
 	let {
 		/** The name: the wordmark, and the dot name (lowercase letters, digits, - . > _ and ■). */
 		site,
-		/** After the wordmark in small type. */
 		maker,
-		/** Where the wordmark links to. */
 		href = "/",
 		tagline,
 		columns,
-		/** An outline button under the tagline: "Get in touch". */
 		contact,
-		/** Icon links: GitHub, LinkedIn, X, Email, … */
 		socials = [],
 		/** Default: "© <year> <holder>", the holder from the site config. */
 		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,

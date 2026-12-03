@@ -85,9 +85,8 @@ const {
 </AlertDialog.Root>
 
 <script>
-  // Closing comes through one place: while a save runs nothing closes, and while the form is dirty
-  // the discard question comes up first. `record-sheet-close` fires only when the sheet really closes,
-  // so the page can reset its fields.
+  // All closing goes through one place: nothing closes while a save runs; a dirty form asks to discard first.
+  // `record-sheet-close` fires only when the sheet really closes, so the page can reset its fields.
   const sheetOf = (element: Element | null) =>
     element?.closest<HTMLElement>("[data-slot-wrap='record-sheet']") ?? null;
 
@@ -103,8 +102,6 @@ const {
 
   const reallyClose = (sheet: HTMLElement) => {
     sheet.dispatchEvent(new CustomEvent("record-sheet-close", { bubbles: true }));
-    // The stock close control sits inside the sheet; clicking it lets the drawer runtime close
-    // the sheet its own way.
     (sheet.querySelector("[data-sw-drawer-close]") as HTMLElement | null)?.click();
   };
 
@@ -128,8 +125,6 @@ const {
     }
   });
 
-  // Escape and outside clicks on the sheet's own layer go through the same door, so they ask
-  // like the buttons do.
   document.addEventListener("starwind:escape-key-down", (event) => {
     const sheet = sheetOf(event.target as Element | null);
     if (!sheet) return;
@@ -156,15 +151,13 @@ const {
     requestClose(sheet);
   });
 
-  // The discard listener runs in the capture phase: the alert dialog's own close handling stops
-  // the event before it bubbles.
+  // Capture phase: the alert dialog's own close handling stops the event before it bubbles.
   document.addEventListener(
     "click",
     (event) => {
       const target = event.target as HTMLElement | null;
       if (!target?.closest("[data-discard-drop]")) return;
-      // "Discard" closes both; the question's own close finishes first, so the sheet's close lands
-      // a beat later.
+      // "Discard" closes both; the question closes first, so the sheet's close lands a beat later.
       window.setTimeout(() => {
         const sheet = document.querySelector<HTMLElement>("[data-slot-wrap='record-sheet']");
         if (sheet) reallyClose(sheet);

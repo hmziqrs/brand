@@ -23,7 +23,6 @@ import { cn } from "cn"
 
 type StatProps = ComponentProps<"div"> & { value: string; label: string }
 
-/** One number with a short label, e.g. "81 public repositories". */
 function Stat({ value, label, className, ...props }: StatProps) {
   return (
     <div data-slot="stat" className={cn("flex flex-col gap-1 bg-background p-6", className)} {...props}>

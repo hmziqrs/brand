@@ -8,13 +8,10 @@
 	let {
 		kicker,
 		title,
-		/** The part of the title in oxide. */
 		accent,
 		lede,
-		/** Beside the lede: a button. */
 		actions,
 		projects,
-		/** Where each row's button goes. */
 		href = "#",
 		children,
 		class: className,

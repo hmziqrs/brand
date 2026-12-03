@@ -1,5 +1,4 @@
-// Shared logo drawing: tile, wordmark and lockup from brand-core's recipe, in resolved theme colors.
-// Letters are outlined from the static font, so exports look right without it installed (assets.md).
+// Letters are outlined from the static font, so exports look right without it installed.
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 import { ingotScrim, logoDefaults } from "../../../packages/brand-core/src/logo.ts"
@@ -153,7 +152,7 @@ export function tile(ctx: Ctx, page: Record<string, string>, symbol: string, siz
   return [bg, svg(x, y)].join("\n")
 }
 
-/** The wordmark: Onest 600 ending in the orange square. Returns its drawing and ink box. */
+/** Returns its drawing and ink box. */
 export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, size: number): { svg: (x: number, y: number) => string; ink: { left: number; width: number; top: number; bottom: number } } {
   const look = logoDefaults
   const square = look.shape === "none" ? 0 : look.size * size
@@ -181,8 +180,7 @@ export function svgDocument(width: number, height: number, body: string): string
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${round(width)} ${round(height)}">\n${body}\n</svg>\n`
 }
 
-/** Rasterizes an SVG to a PNG the given number of pixels wide (the height
- *  follows the viewBox, so square art stays square). */
+/** Rasterizes an SVG to a PNG the given number of pixels wide; height follows the viewBox. */
 export function png(ctx: Ctx, svg: string, width: number): Buffer {
   return new ctx.Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng()
 }

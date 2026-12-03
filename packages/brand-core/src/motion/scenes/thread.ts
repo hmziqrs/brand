@@ -3,11 +3,6 @@ import { Line2 } from "three/examples/jsm/lines/Line2.js"
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js"
 import { FAINT, flat, line, movePoints, type SceneBuilder } from "./stage"
 
-/*
- * Three faint threads drifting across the page. A short orange piece with a dot at its end
- * drifts along the middle one and stays near the middle at any width. Made for a thin band.
- */
-
 const LENGTH = 44
 const KNOTS = 19
 const SAMPLES = 400

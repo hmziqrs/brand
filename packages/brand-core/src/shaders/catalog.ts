@@ -6,12 +6,8 @@ export type ShaderLayer = {
   seed: number; density: number; speed: number; contrast: number; balance: number; grain: number;
 };
 
-/**
- * Extra settings for the carbon twill algorithm (mode 20). Every value is an
- * offset from the kit's carbon twill, so all zeros (or no weave at all) draws
- * it exactly as before. `flat` 1 removes the diagonal sheen and lights the
- * over and under strands at the fixed `over` and `under` levels instead.
- */
+/** Carbon twill (mode 20) extras: every value is an offset from the kit's twill, so all zeros draws it unchanged.
+ * `flat` 1 removes the diagonal sheen and lights over/under strands at fixed `over`/`under` levels. */
 export type ShaderWeave = {
   flat: number; over: number; under: number; sheenWidth: number;
   bundle: number; filaments: number; filamentStrength: number; resin: number;
@@ -107,7 +103,6 @@ const kitTwill = shaderLooks.find(look => look.id === "carbon-twill");
 const carbon = (id: string, name: string, balance: number, weave: Partial<ShaderWeave>): ShaderRecipe[] =>
   kitTwill ? [{ ...copyRecipe(kitTwill), id, name, vignette: 0, a: { ...kitTwill.a, balance }, weave: { ...weaveDefaults, ...weave } }] : [];
 
-/** Starting points for the carbon tweaker: the kit's twill, then flat carbon (no diagonal sheen) in three levels. */
 export const carbonLooks: ShaderRecipe[] = [
   ...(kitTwill ? [copyRecipe(kitTwill)] : []),
   ...carbon("carbon-flat-dark", "Flat carbon, dark", -.05, { flat: 1, over: .32, under: .02 }),

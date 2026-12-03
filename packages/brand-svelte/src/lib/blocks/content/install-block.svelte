@@ -5,9 +5,7 @@
 	import Checks from "./checks.svelte";
 
 	let {
-		/** One command per package manager, `[manager, command]`. */
 		commands,
-		/** The requirements, all met. */
 		items,
 		class: className,
 	}: { commands: readonly (readonly [manager: string, command: string])[]; items: string[]; class?: string } = $props();

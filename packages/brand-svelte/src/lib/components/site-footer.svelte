@@ -35,9 +35,9 @@
 		legal = config.legal,
 		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
 		credit = true,
-		/** The kit Container width for the contents: default for most sites, wide to line up with a wide NavBar and wide page sections. */
+		/** Container width: default, or wide to line up with a wide NavBar. */
 		size = "default",
-		/** A full-width background behind the contents: WashGlow, … The footer is the [data-pointer-host] it follows. */
+		/** Full-width background; the footer is the [data-pointer-host] it follows. */
 		stage,
 		class: className,
 	}: {

@@ -6,7 +6,6 @@ import { softTone, type Tone } from "@hmziq/brand-core/tones";
 interface Props extends Omit<HTMLAttributes<"span">, "children"> {
   /** A supporting color or a status. Leave it out for a plain grey tag. */
   tone?: Tone;
-  /** A ring marker before the label, for live states like "Shipped" or "Available". */
   marker?: boolean;
   href?: string;
 }

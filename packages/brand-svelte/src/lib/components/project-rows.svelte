@@ -4,15 +4,12 @@
 	export type ProjectRow = {
 		id: string;
 		name: string;
-		/** The two letters on its Mark. */
+		/** Two letters. */
 		symbol: string;
-		/** The material behind its terminal. */
 		preset: string;
-		/** A few words after the name, above the title. */
 		kicker: string;
 		title: string;
 		body: string;
-		/** Tags at the foot: language, platform, licence. */
 		facts: string[];
 		panel: { kind: "terminal"; title: string; lines: TerminalLineData[] } | { kind: "code"; title: string; code: string };
 	};
@@ -34,11 +31,8 @@
 
 	let {
 		projects,
-		/** Where each row's button goes. */
 		href = "#",
-		/** The word before a project's name on its button. */
 		explore = "Explore",
-		/** The rail's name for screen readers. */
 		label = "Projects",
 		class: className,
 	}: { projects: ProjectRow[]; href?: string; explore?: string; label?: string; class?: string } = $props();

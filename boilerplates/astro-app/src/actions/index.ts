@@ -7,9 +7,8 @@ import * as store from "../lib/app/settings";
 const couldNotSave = "We couldn't save your changes. Try again.";
 
 /**
- * What every action answers with: ok true (with whatever the page needs of
- * it — a redirect, a sent-to address), or the FormResult plus the values a
- * failed post keeps. One type, so a page reads it without narrowing.
+ * Every action answers ok true (with what the page needs: a redirect, a sent-to address),
+ * or the FormResult plus the values a failed post keeps. One type, so a page reads it without narrowing.
  */
 export type DemoResult =
   | ({ ok: true } & Partial<{ redirectTo: string; sentTo: string; done: boolean; verified: boolean; count: number }>)

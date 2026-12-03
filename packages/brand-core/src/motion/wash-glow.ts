@@ -1,8 +1,3 @@
-/*
- * A soft pool that follows the cursor over a field's pointer host: it eases
- * after the cursor, jumps there when it first arrives or for reduced motion,
- * and goes out when the cursor leaves. Touch never lights it.
- */
 import { pointerHost, reducedMotion } from "./canvas"
 
 /** Where the glow sits in `el`'s box and whether it's on; `onFrame` gets each step. Returns the cleanup. */

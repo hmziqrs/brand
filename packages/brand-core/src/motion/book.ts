@@ -3,7 +3,6 @@ import { reducedMotion } from "./canvas"
 /** How far the pointer turns the book across and down its cover, in degrees. */
 export const bookSpan = { y: 70, x: 36 } as const
 
-/** How the book sits when the pointer is away: turned a little toward the reader. */
 export const bookRest: readonly [x: number, y: number] = [5, 28]
 
 /** The book's turn for a pointer at `nx`, `ny` (0 to 1 across and down the cover): the cover follows the pointer. */

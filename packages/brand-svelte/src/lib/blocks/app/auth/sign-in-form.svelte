@@ -12,7 +12,6 @@
 	let {
 		result,
 		pending = false,
-		/** The email as the page knows it: handed back after a failed sign-in. */
 		values,
 		providers = [],
 		links,

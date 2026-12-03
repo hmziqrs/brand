@@ -12,7 +12,7 @@ interface Props extends Omit<HTMLAttributes<"div">, "children"> {
   seed?: string;
   /** The scene's own settings (lattice: atoms, spacing, sizes…), as exported from its tweaker. */
   settings?: Record<string, unknown>;
-  /** The pause button. Keep it: anything that moves for more than five seconds needs a way to stop it. */
+  /** Pause button. Keep it: motion over five seconds needs a way to stop. */
   controls?: boolean;
   /** One still picture. Scenes are already still for visitors who ask for reduced motion. */
   still?: boolean;

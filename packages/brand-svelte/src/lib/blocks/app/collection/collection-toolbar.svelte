@@ -9,19 +9,12 @@
 	let {
 		/** The search: its input is named "q". `onChange` fires once typing pauses. */
 		search,
-		/** FilterChips. */
 		filters,
-		/** Shows "Clear filters" when set. */
 		clearFiltersHref,
-		/** A SortMenu. */
 		sort,
-		/** "60 members". */
 		count,
-		/** True while the list refetches with results still on screen. */
 		busy = false,
-		/** The right side: usually one primary button. */
 		actions,
-		/** A BulkActionBar, shown instead of the toolbar while rows are selected. */
 		selection,
 		class: className,
 	}: {

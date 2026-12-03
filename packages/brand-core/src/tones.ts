@@ -1,16 +1,8 @@
 import type { Hue } from "./color"
 
-/**
- * Every color a brand component can take: the seven supporting colors plus
- * orange, and the status roles that point at them.
- */
 export type Tone = Hue | "success" | "warning" | "info" | "destructive"
 
-/*
- * Class names are written out in full so Tailwind can find them.
- * Soft fill: 10% of the color behind text in the same color (20% in dark mode).
- * Every pair here is measured by `bun run check:contrast`.
- */
+// Class names are written out in full so Tailwind can find them.
 export const softTone: Record<Tone, string> = {
   red: "bg-red/10 text-red dark:bg-red/20",
   orange: "bg-orange/10 text-orange dark:bg-orange/20",

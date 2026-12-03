@@ -4,9 +4,8 @@
 	import Scene from "./scene.svelte";
 
 	let {
-		/** Beside the words in a hero: lattice, network, layers. */
 		kind = "lattice",
-		/** The site or project name. The same name always draws the same scene. */
+		/** Same name, same scene. */
 		seed,
 		/** The scene's own settings, as exported from its tweaker. */
 		settings,

@@ -8,22 +8,17 @@
 
 	let {
 		title,
-		/** The small line at the top of the cover. */
 		eyebrow,
-		/** The fine print at the foot of the cover. */
 		note,
 		tone = "oxide",
-		/** The thickness, as a share of the book's width. */
+		/** Thickness in cqw (percent of the container width). */
 		depth = 11,
-		/** How it sits with the pointer away: turned this many degrees down, then across. */
+		/** Resting pose in degrees: [tilt down, turn across]. */
 		rest = [bookRest[0], bookRest[1]],
-		/** Whether the back is showing. */
 		turned = $bindable(false),
-		/** What the button does, for screen readers. */
+		/** Appended to the title in the button's aria-label. */
 		label = "Turn the book over",
-		/** A picture above the note on the cover. */
 		art,
-		/** The back of the book. */
 		back,
 		class: className,
 	}: {

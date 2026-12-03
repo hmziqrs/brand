@@ -13,9 +13,7 @@
 		layout = "split",
 		/** The heading's level; h2 for lg and h3 for md when left out. */
 		as,
-		/** Under the lede: a button, a switch. */
 		aside,
-		/** Extra classes on the title, e.g. a measure. */
 		titleClass,
 		class: className,
 	}: {

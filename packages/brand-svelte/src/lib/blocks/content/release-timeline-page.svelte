@@ -32,27 +32,19 @@
 		search,
 		class: className,
 	}: {
-		/** Every release, newest first. */
+		/** Newest first. */
 		releases: Release[];
 		title: string;
-		/** The part of the title in oxide. */
 		accent?: string;
 		lede: string;
-		/** Big numbers under the intro: `[value, label]`. */
+		/** `[value, label]` pairs. */
 		numbers?: [string, string][];
-		/** Search and kind chips over the timeline. */
 		filters?: boolean;
-		/** How many releases stay open; the rest fold to their first change. */
 		open?: number;
-		/** The parts of each picture the changes name. */
 		spots?: ChangeSpots;
-		/** The releases with a picture, by version: its Tag and caption. */
 		pictures?: Record<string, ReleasePictureInfo>;
-		/** What a release's picture shows, by version; the spot links it to the changes. */
 		picture?: Snippet<[v: string, spot: SpotState]>;
-		/** The closing buttons. */
 		links?: ReleaseLink[];
-		/** The search box's label. */
 		search?: string;
 		class?: string;
 	} = $props();

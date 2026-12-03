@@ -1,4 +1,4 @@
-// Renders motion loop exports (assets.md phase 8): every ring preset as a 1920×1080 WebM, plus the 640-wide ripple-turn GIF.
+// Renders every ring preset as a 1920×1080 WebM, plus the 640-wide ripple-turn GIF.
 // Each loop is seam-checked before rendering: its period ends where it began, and its last frame differs from its first.
 //
 //   bun run render:motion                    every loop and the GIF

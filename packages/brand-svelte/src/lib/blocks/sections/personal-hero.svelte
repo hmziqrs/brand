@@ -12,15 +12,11 @@
 
 	let {
 		name,
-		/** dot draws the name with DotName; plain sets it in big type. */
 		treatment = "dot",
 		role,
 		line,
-		/** The buttons. */
 		actions,
-		/** Icon links under the buttons; the label names each for screen readers. */
 		socials = [],
-		/** A full-width background: DiagonalHatch variant="frame", RingField, … */
 		stage,
 		class: className,
 	}: {

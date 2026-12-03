@@ -2,9 +2,7 @@
 	export type Surface = {
 		title: string;
 		body: string;
-		/** The Tag on the tile: the kind of product. */
 		tag?: string;
-		/** The material the app stands on. */
 		preset: string;
 		mock: { kind: "phone" | "desktop" | "web" | "terminal"; title?: string };
 		href?: string;
@@ -23,18 +21,13 @@
 	let {
 		kicker,
 		title,
-		/** The part of the title in oxide. */
 		accent,
 		lede,
-		/** md makes the head a part of a bigger section: smaller, an h3. */
 		size = "lg",
 		/** Exactly four, in order: the tall one, the wide one, then two small ones. */
 		surfaces,
-		/** The oxide card: a status line with a pulse, a statement and a line; its rings are drawn from `seed`. */
 		card,
-		/** The oxide card's button. */
 		cardActions,
-		/** The link for surfaces without their own. */
 		href = "#",
 		class: className,
 	}: {

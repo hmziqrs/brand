@@ -7,17 +7,15 @@
 	import type { Icon } from "$brand/blocks/app/shell/types.js";
 
 	let {
-		/** The icon the tile holds. Inbox when left out. */
+		/** Defaults to Inbox. */
 		icon,
-		/** "icon" shows the tile; "rings" shows small faint Rings seeded by `seed` beside the text. */
+		/** `icon` or `rings`. */
 		art = "icon",
-		/** The seed the rings draw from, when art is "rings". */
 		seed = "sightline",
 		title,
 		description,
-		/** For a first use: one primary button. */
 		actions,
-		/** "page" fills a page's content area, "section" one section, "compact" a slot in a card. */
+		/** `page`, `section`, or `compact`. */
 		size = "page",
 		class: className,
 		...rest

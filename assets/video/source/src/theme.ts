@@ -1,4 +1,4 @@
-// Video paints resolved from the brand's own resolver, dark tokens with alpha kept: faint rings stay faint.
+// Paints resolved from the brand's own resolver; alpha kept so faint rings stay faint.
 import { color, readTheme, toHex } from "@hmziq/brand-core/color"
 import type { RingPalette } from "@hmziq/brand-core/motion/frame"
 import themeCss from "@hmziq/brand-core/theme.css"
@@ -6,7 +6,6 @@ import themeCss from "@hmziq/brand-core/theme.css"
 const theme = readTheme(themeCss)
 const tokens = theme.dark
 
-/** The ring paints the frame adapter interpolates. */
 export const palette: RingPalette = {
   primary: color(tokens, "primary"),
   line: color(tokens, "line"),

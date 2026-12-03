@@ -5,19 +5,12 @@
 	import "@hmziq/brand-core/rings.css";
 
 	let {
-		/** The site's name. The same name always draws the same rings. */
+		/** Same name, same rings. */
 		seed,
-		/** What the picture shows, for screen readers. */
 		label = "Rings like layers of oxide, one of them orange",
-		/**
-		 * A little movement: a preset ("ripple-turn", "turn", …) or your own mix of
-		 * the orange ring and the gray rings. Still by default, and always still
-		 * for visitors who ask for reduced motion.
-		 */
+		/** Preset ("ripple-turn", "turn", …) or a mix of orange and gray ring motion. Still by default; always still under reduced motion. */
 		motion = "still",
-		/** Stops the movement where it is. */
 		paused = false,
-		/** Hairline rings and a smaller dot, for a quiet corner. */
 		thin = false,
 		/** 1 as designed; 2 takes twice as long, 0.5 half as long. */
 		speed = 1,

@@ -1,4 +1,4 @@
-// Engine for generated assets (assets.md): render-assets.ts writes manifests; check-assets.ts verifies them read-only.
+// render-assets.ts writes manifests; check-assets.ts verifies them read-only.
 // Outputs never count as inputs, so re-rendering can't snowball.
 import { createHash } from "node:crypto"
 import { readFileSync, readdirSync, statSync } from "node:fs"
@@ -69,7 +69,7 @@ const baseInputs: string[] = [
   "bun.lock",
 ]
 const baseInputDirs: string[] = [
-  "packages/brand-core/src/motion", // ring, scene and video code
+  "packages/brand-core/src/motion",
   "assets/fonts", // static TTFs only; the variable WOFF2 is not a render input.
 ]
 const staticFontExts: RegExp = /\.(ttf|otf)$/
@@ -161,15 +161,13 @@ export function targetInputs(target: Target): Input[] {
   return [...files].map(([path, hash]) => ({ path, sha256: hash })).sort((a, b) => (a.path < b.path ? -1 : 1))
 }
 
-/** The digest of everything a render depends on: the inputs, the renderer
- *  versions and the target's settings. */
+/** Digest of the inputs, renderer versions and target settings. */
 export function targetDigest(target: Target): { inputs: Input[]; sha256: string } {
   const inputs = targetInputs(target)
   const matter = JSON.stringify({ inputs, renderers: rendererVersions, settings: target.settings })
   return { inputs, sha256: sha256(Buffer.from(matter)) }
 }
 
-/** An image's pixel dimensions, read from the file itself. */
 export function dimensions(name: string, bytes: Buffer): { width?: number; height?: number } {
   if (name.endsWith(".png")) return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
   if (name.endsWith(".svg")) {
@@ -179,7 +177,6 @@ export function dimensions(name: string, bytes: Buffer): { width?: number; heigh
   return {}
 }
 
-/** Builds the manifest entry for one rendered file. */
 export function fileEntry(_dir: string, name: string, bytes: Buffer): FileEntry {
   return { path: name, sha256: sha256(bytes), bytes: bytes.length, ...dimensions(name, bytes) }
 }

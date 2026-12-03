@@ -11,7 +11,6 @@
 	let {
 		workspaces,
 		currentId,
-		/** Adds "Create a workspace" at the bottom of the menu. */
 		createHref,
 		class: className,
 	}: {

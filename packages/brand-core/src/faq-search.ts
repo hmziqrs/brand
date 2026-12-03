@@ -1,10 +1,8 @@
 import { slug } from "./scroll-spy"
 import { blockWords, type RichBlock } from "./rich-blocks"
 
-/** One question of a FAQ page: its topic, the question and the full answer. */
 export type FaqEntry = { id: string; topic: string; q: string; blocks: RichBlock[] }
 
-/** The words around a FAQ page's questions. */
 export type FaqPageIntro = {
   /** "2026-10-31". */
   reviewed: string
@@ -13,10 +11,8 @@ export type FaqPageIntro = {
   close: { title: string; line: string; primary: { label: string; href: string }; secondary: { label: string; href: string } }
 }
 
-/** A FAQ page's words and questions. */
 export type FaqPageData = { intro: FaqPageIntro; entries: FaqEntry[] }
 
-/** The topic a section of questions sits under, with the id its heading carries. */
 export type FaqTopic = { topic: string; id: string; items: FaqEntry[] }
 
 /** Everything an entry can be found by, lower case. */
@@ -39,7 +35,6 @@ export function faqTopics(entries: readonly FaqEntry[]): FaqTopic[] {
 /** An entry's place in the whole list, 1-based, whatever the search hides. */
 export const faqNumber = (entries: readonly FaqEntry[], id: string): number => entries.findIndex((e) => e.id === id) + 1
 
-/** The line under the search: how many questions match, or how many there are and under how many topics. */
 export function faqCount(entries: readonly FaqEntry[], shown: number, query: string): string {
   return faqNeedle(query) ? `${shown} of ${entries.length} questions` : `${entries.length} questions · ${new Set(entries.map((e) => e.topic)).size} topics`
 }

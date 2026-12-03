@@ -4,13 +4,10 @@
 
 	let {
 		rows = 3,
-		/** The section's own description: [lines below sm, lines from lg]. */
+		/** [lines below sm, lines from lg]. */
 		description = [2, 2],
-		/** The rows' shape, as SettingRow's orientation. */
 		orientation = "vertical",
-		/** What stands at a row's control; defaults to the shape's usual one. */
 		control,
-		/** Draws the FormActions-sized foot a saving form's section carries. */
 		footer = false,
 		class: className,
 	}: {

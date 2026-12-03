@@ -35,8 +35,6 @@ const { providers, class: className, ...rest } = Astro.props;
 </div>
 
 <script>
-  // The chosen one turns a spinner and the others stand down. Delegated, so it survives
-  // view transitions.
   document.addEventListener("click", (event) => {
     const chosen = (event.target as HTMLElement | null)?.closest<HTMLElement>("a[data-provider]");
     if (!chosen) return;

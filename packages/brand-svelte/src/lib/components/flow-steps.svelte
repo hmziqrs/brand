@@ -3,10 +3,8 @@
 
 	export type FlowStep = {
 		name: string;
-		/** When it happens, at the right of the card's header. */
 		when: string;
 		icon: Component<{ class?: string }>;
-		/** The line under the card. */
 		caption: string;
 	};
 </script>
@@ -18,7 +16,7 @@
 
 	let {
 		steps,
-		/** What a step hands on, by index: real UI. */
+		/** Rendered in each card's body; receives the step index. */
 		content,
 		class: className,
 	}: { steps: FlowStep[]; content?: Snippet<[number]>; class?: string } = $props();

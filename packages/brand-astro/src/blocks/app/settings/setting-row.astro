@@ -9,10 +9,8 @@ interface Props extends HTMLAttributes<"div"> {
   label: string;
   description?: string;
   for?: string;
-  /** Horizontal puts the label beside the control (switches, selects); vertical stacks them (text fields). */
   orientation?: "horizontal" | "vertical";
   error?: string;
-  /** For controls that save as soon as they change. */
   status?: "idle" | "saving" | "saved" | "error";
 }
 
@@ -124,8 +122,7 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
 <script>
   import { onPage } from "@hmziq/brand-core/page";
 
-  // "Saved" shows for two seconds, then goes quiet; the status the page set stays on the row.
-  // Delegated, so it survives view transitions.
+  // "Saved" shows two seconds; the status the page set stays.
   const settle = (row: HTMLElement) => {
     if (row.dataset.status !== "saved" || row.dataset.settled === "true") return;
     row.dataset.settled = "true";

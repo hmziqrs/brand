@@ -43,8 +43,6 @@ const { status, isEmpty = false, delay = 300, loadingLabel = "Loading", class: c
 <script>
   import { mountEach } from "@hmziq/brand-core/page";
 
-  // The delay: the pending content is already in the DOM, hidden; after `delay` ms of pending it shows.
-  // A page that resolves sooner never sees it.
   mountEach<HTMLElement>("[data-slot='data-state'][aria-busy='true']", (root) => {
     const pending = root.querySelector<HTMLElement>("[data-pending]");
     if (!pending) return;

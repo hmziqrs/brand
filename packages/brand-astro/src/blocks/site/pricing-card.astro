@@ -9,7 +9,7 @@ import type { PricingTier } from "./pricing-types";
 
 interface Props {
   tier: PricingTier;
-  /** Which billing mode's price shows first: an index into the tier's lists. Every mode is rendered; the page's switch shows the one it asks for. */
+  /** Index into the tier's lists. Every mode is rendered; the page's switch picks which shows. */
   mode?: number;
   href?: string;
   class?: string;

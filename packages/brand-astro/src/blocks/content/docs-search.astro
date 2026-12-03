@@ -17,8 +17,6 @@ const { label = "Search the docs", class: className } = Astro.props;
 </div>
 
 <script>
-  // The menu and the search are far apart in the page, so the filter looks at every menu on it.
-  // Delegated, so it survives view transitions.
   const filter = (query: string) => {
     const q = query.trim().toLowerCase();
     for (const menu of document.querySelectorAll<HTMLElement>("[data-slot='docs-menu']")) {

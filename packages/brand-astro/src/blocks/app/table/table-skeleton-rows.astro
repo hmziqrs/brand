@@ -11,8 +11,7 @@ interface Props extends HTMLAttributes<"tr"> {
 
 const { rows = 5, columns, class: className, ...rest } = Astro.props;
 
-// Widths come as data, so they go inline: no class names are built at
-// render time for Tailwind to miss.
+// Widths are data, so inline: no runtime class names for Tailwind to miss.
 const widths = columns.map((width) => `width: ${width}`);
 ---
 

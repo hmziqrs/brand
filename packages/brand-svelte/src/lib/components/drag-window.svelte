@@ -13,7 +13,6 @@
 		children,
 	}: {
 		title: string;
-		/** Let the title bar drag the window. */
 		drag?: boolean;
 		/** A selector for the element the window stays inside; its parent when none matches. */
 		bounds?: string;

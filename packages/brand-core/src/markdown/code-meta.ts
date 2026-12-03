@@ -28,17 +28,14 @@ const preClass =
 const defaultLangs = [bash, json, python, rust, toml, typescript]
 
 type CodeMetaOptions = {
-  /** More languages beyond the six built in. */
   langs?: LanguageInput[]
 }
 
-/** The fence's `title="…"`, from its meta string. */
 function titleOf(meta: string | undefined): string | undefined {
   const quoted = /(?:^|\s)title=(?:"([^"]*)"|'([^']*)')/.exec(meta ?? "")
   return quoted?.[1] ?? quoted?.[2]
 }
 
-/** A piece of a line the way the CodeBlock renders it: text, and its color when it has one. */
 type Token = { content: string; color?: string }
 
 /** The lines of a block as tokens, unhighlighted when the language can't be highlighted. */
@@ -52,7 +49,6 @@ function tokenize(highlighter: HighlighterCore, code: string, lang: string | und
   return code.split("\n").map((line) => [{ content: line }])
 }
 
-/** Rewrites fenced code as the CodeBlock markup, highlighted with core's theme. A rehype plugin. */
 export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
   const langs = [...defaultLangs, ...(options?.langs ?? [])]
   let pending: Promise<HighlighterCore> | undefined

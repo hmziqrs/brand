@@ -1,4 +1,4 @@
-// Profile avatars and header banners (assets.md phase 6), plus the upload list. Ring-free, like every social image.
+// Ring-free, like every social image.
 import { family } from "../../../packages/brand-core/src/family.ts"
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 import { background, type Ctx, mark, measure, png, symbolAndSquare, text, wrap, wordmark } from "./parts.ts"
@@ -8,7 +8,7 @@ type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
 const hmziq = family.find((s) => s.id === "hmziq")!
 
-/** The avatar: mark full bleed, content kept inside the centered circle of radius 40% so circle crops keep it whole. */
+/** Mark full bleed; content stays inside the centered circle of radius 40% so circle crops keep it whole. */
 function avatar(ctx: RenderCtx, symbol: string): Buffer {
   const page = ctx.theme.dark
   const S = sizes.avatar
@@ -25,7 +25,7 @@ function avatar(ctx: RenderCtx, symbol: string): Buffer {
   return png(ctx, S, S, body.join("\n"))
 }
 
-/** Header banner: X crops narrow screens, so content keeps clear of the side edges; LinkedIn's photo covers the left. */
+/** X crops narrow screens and LinkedIn's photo covers the left, so content keeps clear of the side edges. */
 function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "linkedin"): Buffer {
   const page = ctx.theme.dark
   const tagline = settings.headlines.hmziq
@@ -61,7 +61,7 @@ function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "link
   return png(ctx, width, height, out.join("\n"))
 }
 
-/** Upload list: which file goes to which account. Generated, so it cannot fall behind the files. */
+/** Generated, so it cannot fall behind the files. */
 function uploadList(): string {
   const sites = family
     .map(

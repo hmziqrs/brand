@@ -13,13 +13,9 @@
 		class: className,
 	}: {
 		releases: Release[];
-		/** How many releases to skip off the front, for the one shown above. */
 		skip?: number;
-		/** Thin rings on a line that fills as you scroll. */
 		rail?: boolean;
-		/** The version whose ring is filled, with `rail`. */
 		latest?: string;
-		/** What each release shows; PastReleases when left out. */
 		item?: Snippet<[release: Release, index: number]>;
 		class?: string;
 	} = $props();

@@ -1,7 +1,3 @@
-/*
- * A word in a 5×7 dot font on a canvas. On scroll-in the dots fly in from a seeded scatter;
- * afterwards dots near the cursor push away and light in the accent color. Still for reduced motion.
- */
 import { onThemeChange, reducedMotion } from "./canvas"
 
 const G: Record<string, string[]> = {

@@ -5,7 +5,7 @@
 
 	let {
 		items,
-		/** "rows" puts each label left of its value (stacked below sm); "grid" stacks the label over the value in columns. */
+		/** `rows`: label left of value, stacked below sm. `grid`: label above value. */
 		layout = "rows",
 		/** The grid's columns from sm: 2 (default) or 3. */
 		columns = 2,

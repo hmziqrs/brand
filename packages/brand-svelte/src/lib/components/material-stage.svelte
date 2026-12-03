@@ -9,9 +9,8 @@
 		preset,
 		seed = "",
 		window = "solid",
-		/** A title bar on the window, e.g. the file or page name. */
+		/** Shows a title bar; omit for none. */
 		title,
-		/** How much material shows around the window. */
 		padding = "md",
 		named = false,
 		animated = false,

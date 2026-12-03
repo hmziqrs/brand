@@ -2,7 +2,6 @@
 	import { cn, styleText } from "$brand/utils.js";
 
 	let {
-		/** Fill the ring for on, open, done or selected. */
 		filled = false,
 		class: className,
 		style,

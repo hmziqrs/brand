@@ -20,7 +20,6 @@ const { class: className, ...rest } = Astro.props;
   {...rest}
 >
   <PanelLeft class="lucide" aria-hidden="true" />
-  <!-- The two labels are both here; the provider's data-state and the md breakpoint between them decide which one is read. -->
   <span class="sr-only md:group-data-[state=expanded]/sidebar-wrapper:hidden">Open menu</span>
   <span class="sr-only hidden md:block md:group-data-[state=collapsed]/sidebar-wrapper:hidden">Collapse menu</span>
 </Button>

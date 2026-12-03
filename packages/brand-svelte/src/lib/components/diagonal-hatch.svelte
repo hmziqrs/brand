@@ -8,9 +8,9 @@
 		spacing = 9,
 		/** The lines' angle in degrees. */
 		angle = -38,
-		/** How far, in pixels, the cursor pulls lines (corner 190, frame 200). */
+		/** Cursor pull radius in pixels. */
 		reach,
-		/** How strongly lines bend toward the cursor, 0–1 (corner 0.38, frame 0.4). */
+		/** Bend toward the cursor, 0–1. */
 		bend,
 		class: className,
 	}: { variant?: "corner" | "frame"; spacing?: number; angle?: number; reach?: number; bend?: number; class?: string } = $props();

@@ -6,7 +6,6 @@
 	import type { NavGroup, NavItem } from "./types.js";
 
 	let {
-		/** The nav's groups, as the shell takes them. */
 		nav,
 		currentPath,
 	}: {

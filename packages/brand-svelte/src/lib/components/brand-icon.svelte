@@ -2,9 +2,9 @@
 	import { cn, styleText } from "$brand/utils.js";
 
 	let {
-		/** An icon from `simple-icons`, e.g. `siGithub`, or any `{ path }` in its 24×24 box. */
+		/** Path data in a 24×24 box, e.g. from `simple-icons`. */
 		icon,
-		/** Give a label when the logo stands alone; leave it out next to text. */
+		/** Without a label the SVG is aria-hidden; set it when the icon stands alone. */
 		label,
 		class: className,
 		style,

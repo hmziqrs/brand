@@ -6,14 +6,11 @@
 	let {
 		status,
 		isEmpty = false,
-		/** A skeleton shaped like the content. */
 		loading,
 		error,
-		/** Shown instead of the content when it arrived empty. */
 		empty,
 		/** Nothing shows while pending has lasted under this long. */
 		delay = 300,
-		/** What screen readers hear while the skeleton shows: "Loading members". */
 		loadingLabel = "Loading",
 		children,
 		class: className,
@@ -29,8 +26,7 @@
 		class?: string;
 	} = $props();
 
-	// The delay is read once, while the helper is set up: a page that changes it mid-flight isn't
-	// asking for anything sensible.
+	// Read once at setup: changing `delay` later has no effect.
 	// svelte-ignore state_referenced_locally
 	const showSkeleton = delayed(() => status === "pending", delay);
 </script>

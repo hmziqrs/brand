@@ -11,13 +11,8 @@
 		pending,
 		/** Shows "Saved" for four seconds after a successful save. */
 		saved = false,
-		/** A form-level error from the server. */
 		error,
-		/**
-		 * The Cancel control: a reset button, or a link back. Rendered with the
-		 * Saving state's disabled flag, so the control can hold still while a
-		 * save runs (both buttons are disabled) — the snippet owns the button.
-		 */
+		/** Receives `pending` as `disabled`, so Cancel holds still during a save. */
 		cancel,
 		submitLabel = "Save changes",
 		/** The id of the form Save submits, when the footer sits outside it (RecordSheet). */

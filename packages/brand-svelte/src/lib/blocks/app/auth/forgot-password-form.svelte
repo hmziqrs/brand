@@ -10,7 +10,6 @@
 	let {
 		result,
 		pending = false,
-		/** Where the link was sent: turns the button into a counting resend. */
 		sentTo,
 		resendAfter,
 		links,

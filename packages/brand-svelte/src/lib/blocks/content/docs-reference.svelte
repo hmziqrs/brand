@@ -18,9 +18,8 @@
 		site,
 		/** Where the docs sit: links between pages are `<here>#~<key>`. */
 		here = "",
-		/** Keeps the headings' ids unique when two docs share a page. */
 		prefix = "docs",
-		/** The height of a sticky header above the docs, so the menu and the rail sit under it. */
+		/** Px height of a sticky header above the docs. */
 		offset = 0,
 		class: className,
 	}: { site: DocsSiteData; here?: string; prefix?: string; offset?: number; class?: string } = $props();

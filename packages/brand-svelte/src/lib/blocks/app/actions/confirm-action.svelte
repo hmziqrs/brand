@@ -9,23 +9,17 @@
 	import type { FormResult } from "$brand/blocks/app/auth/types.js";
 
 	let {
-		/** Bindable, so a page can open it from anywhere (a menu item, say). */
 		open = $bindable(false),
-		/**
-		 * The trigger's content, receiving the trigger's props to spread onto
-		 * its button. Left out when the page opens the dialog itself.
-		 */
+		/** Spread onto the trigger's button. Omit when the page opens the dialog itself. */
 		trigger,
 		title,
-		/** What happens, and whether it can be undone. */
 		description,
 		confirmLabel,
 		cancelLabel = "Cancel",
 		tone = "destructive",
-		/** The reader must type this exactly to enable the confirm button. */
+		/** Confirm stays disabled until this text is typed exactly. */
 		confirmText,
 		onConfirm,
-		/** A toast after success. */
 		successMessage,
 		class: className,
 	}: {

@@ -3,7 +3,6 @@
 	import type { Snippet } from "svelte";
 
 	let {
-		/** What the choice is about, for screen readers: "Package manager", "Billing". */
 		label,
 		options,
 		value,

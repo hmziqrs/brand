@@ -13,7 +13,7 @@
 
 	let {
 		columns,
-		/** Classes for every link, after the defaults: a text shadow over a busy stage. */
+		/** Extra classes for every link, appended after the defaults. */
 		linkClass,
 		class: className,
 	}: { columns: FooterColumn[]; linkClass?: string; class?: string } = $props();

@@ -11,7 +11,7 @@ import type { PricingCell, PricingCompareData, PricingTier } from "./pricing-typ
 interface Props {
   tiers: PricingTier[];
   compare: PricingCompareData;
-  /** Which billing mode's prices the plan headers show first: an index into the tier's lists. Every mode is rendered; the page's switch shows the one it asks for. */
+  /** Index into the tier's lists. Every mode is rendered; the page's switch picks which shows. */
   mode?: number;
   href?: string;
   /** The id of the differences switch; give each table on a page its own. */

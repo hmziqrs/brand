@@ -8,9 +8,8 @@
 
 	let {
 		options,
-		/** One wallet per name; more than one shows the card's wallet picker. */
+		/** One announced wallet per name. */
 		names = ["Demo wallet"],
-		/** The network the wallet starts on, by chain id. */
 		startChain = 1,
 		class: className,
 	}: { options: readonly DonateOption[]; names?: string[]; startChain?: number; class?: string } = $props();

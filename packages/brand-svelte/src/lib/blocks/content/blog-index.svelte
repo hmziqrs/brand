@@ -12,15 +12,12 @@
 	const t = brandStrings();
 
 	let {
-		/** Every post, newest first. */
+		/** Newest first. */
 		posts,
-		/** The blog's topics, in the order the chips show them. */
 		topics,
-		/** The topic's color, for the chips, the tags and the featured card's rings. */
 		tone,
 		title,
 		lede,
-		/** The search box's label and placeholder. */
 		search = t.topics.search,
 		class: className,
 	}: { posts: PostItem[]; topics: string[]; tone?: TopicTone; title: Snippet; lede?: Snippet; search?: string; class?: string } = $props();

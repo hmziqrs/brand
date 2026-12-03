@@ -9,7 +9,7 @@ interface Props extends HTMLAttributes<"div"> {
 
 const { count = 4, class: className, ...rest } = Astro.props;
 
-// The grid for each count, written out in full so Tailwind sees every class.
+// Classes written out in full so Tailwind sees every one.
 const columns: Record<number, string> = {
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-3",

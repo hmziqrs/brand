@@ -8,7 +8,6 @@ import { shareIcons } from "./share-icons.js";
 const topicTones: Record<string, Tone> = { Models: "blue", MCP: "purple", Routing: "teal", "Deep dive": "pink" };
 export const topicTone = (topic: string): Tone | undefined => topicTones[topic];
 
-/** claude-multi's posts. */
 export const posts: PostItem[] = [
 	{ date: "August 14, 2026", topic: "Models", title: "GLM-5.3 for Claude Code: post-training gains and a two-model mapping", summary: "GLM-5.3 landed on the Z.ai Coding Plan on 2026-08-14. The claude-multi GLM template now runs it in both the opus and sonnet slots at 1M context, with 128K max output and the new points-based quota.", href: "#" },
 	{ date: "June 13, 2026", topic: "Models", title: "GLM-5.2 for Claude Code: 1M context and three-tier model mapping", summary: "GLM-5.2 brings a 1,000,000-token context window to the Z.ai Coding Plan. The claude-multi GLM template now maps it to the opus slot, with GLM-5.1 as sonnet and GLM-5-Turbo as haiku.", href: "#" },
@@ -19,7 +18,6 @@ export const posts: PostItem[] = [
 	{ date: "May 25, 2026", topic: "Deep dive", title: "Inside claude-multi: a tour of every menu", summary: "A walkthrough of every screen in the claude-multi TUI. What each option does, when to use it, and the design calls I made along the way.", href: "#" },
 ];
 
-/** The blog post's own facts. */
 export const post = {
 	title: "Vibe coding my blog in Astro, deployed on Cloudflare",
 	summary: "Third attempt at a blog. Finally got this one built.",
@@ -32,17 +30,14 @@ export const post = {
 
 export const postTone = (topic: string): Tone | undefined => ({ Engineering: "blue" } as Record<string, Tone>)[topic];
 
-/** The post's headings, which its contents list links to. */
 export const headings = ["Framework", "Architecture", "Deployment", "CI/CD", "Vibe coding", "Goal and roadmap", "End notes"];
 
-/** The post's side projects, for its end notes. */
 export const sideProjects = [
 	{ name: "vibekit.link", symbol: "Vk", note: "SvelteKit based fullstack boilerplate for SaaS" },
 	{ name: "torii.tools", symbol: "To", note: "GPUI based native desktop Request client" },
 	{ name: "nutter.tools", symbol: "Nu", note: "An arsenal of tools: image conversions, video, audio, JSON, and whatnot." },
 ];
 
-/** claude-multi's releases. */
 export const releases: Release[] = [
 	{ v: "0.12.0", date: "2026-08-26", groups: [["Changed", ["GLM template updated: sonnet-tier now maps to glm-5.3-flash[1m] instead of mirroring glm-5.3[1m]. Three-tier split restored: opus → glm-5.3[1m], sonnet → glm-5.3-flash[1m], haiku → glm-5-turbo. Existing instances are migrated automatically on next launch."]]] },
 	{ v: "0.11.1", date: "2026-08-22", groups: [["Fixed", ["Existing instances can now pick up provider template changes. claude-multi doctor check spots model and structural environment values that differ from the current template, even when the stored migration version is current.", "Provider detection now accepts endpoints with a trailing slash, so a valid edited GLM URL does not cause template sync to be skipped.", "The TUI migration option and health warning no longer appear for a version mismatch with no work to do."]], ["Changed", ["Migrations and the instance-details \"Sync template\" action now use the same provider environment sync code. API keys and user-tuned values stay in place."]]] },
@@ -52,7 +47,6 @@ export const releases: Release[] = [
 	{ v: "0.8.1", date: "2026-06-03", groups: [["Fixed", ["CLI build output moved from dist/ to build/, so the published npm package contains cli.js instead of the docs site.", "Updated bin/claude-multi.js to resolve ../build/cli.js instead of ../dist/cli.js.", "Updated CI workflows to verify build/cli.js instead of dist/cli.js."]]] },
 ];
 
-/** claude-multi's FAQ questions. */
 export const faq: FaqItem[] = [
 	["Getting started", "What is claude-multi and why should I use it?", "claude-multi is a CLI that lets you run multiple Claude Code instances at the same time, each pointed at a different AI provider. Every instance gets its own config directory under ~/.claude-<name>/, so settings, history, and MCP servers don't bleed into each other."],
 	["Getting started", "How do I install claude-multi?", "Pick whichever package manager you already use: bun add -g claude-multi, npm install -g claude-multi, yarn global add claude-multi, or deno install -g npm:claude-multi. Then launch the interactive TUI with claude-multi. You need Claude Code installed, a supported runtime (Bun 1+, Node 18+, or Deno 1+), and an API key for at least one provider."],
@@ -65,7 +59,6 @@ export const faq: FaqItem[] = [
 	["Security", "Is my API key stored safely?", "Your API keys stay on your machine. claude-multi has no backend, no telemetry, and makes no network calls during normal operation. Each instance stores its key in its own settings.json, and Claude Code reads it directly from there."],
 ];
 
-/** claude-multi's privacy policy, word for word. */
 export const privacy: LegalDoc = {
 	title: "Privacy policy",
 	updated: "2026-05-20",
@@ -84,7 +77,6 @@ export const privacy: LegalDoc = {
 	],
 };
 
-/** oxlabs.dev's contact channels. The email's address stays off the page. */
 export const channels: Channel[] = [
 	{ name: "Email", note: "The most direct line", href: "mailto:hello@oxlabs.dev", icon: Mail },
 	{ name: "GitHub", note: "github.com/hmziqrs", href: "https://github.com/hmziqrs", icon: siGithub },
@@ -92,10 +84,8 @@ export const channels: Channel[] = [
 	{ name: "LinkedIn", note: "in/hmziqrs", href: "https://linkedin.com/in/hmziqrs", icon: { path: shareIcons.linkedin } },
 ];
 
-/** The docs page's headings. */
 export const docsHeadings = ["Add the dependency", "Feature flags", "Companion crates", "Set up the QueryClient", "Verify it is reachable", "Next steps"];
 
-/** hmziq.rs/components' install steps. */
 export const installSteps = [
 	{
 		title: "Install claude-multi",
@@ -111,7 +101,6 @@ export const installSteps = [
 	{ title: "Run your new command", body: "claude-multi wrote a command for your provider. It works like Claude Code always does.", command: "claude-deepseek" },
 ];
 
-/** The terminal session the typing terminal replays. */
 export const session: TerminalLineData[] = [
 	["cmd", "bun add -g claude-multi"],
 	["note", "Installs the claude-multi command."],
@@ -121,7 +110,6 @@ export const session: TerminalLineData[] = [
 	["note", "Claude Code, now running on DeepSeek."],
 ];
 
-/** The code editor's two files (gpui-query/data.ts: byHand and withQuery). */
 export const editorFiles = [
 	{
 		name: "By hand",
@@ -135,10 +123,8 @@ export const editorFiles = [
 	},
 ];
 
-/** claude-multi's TUI menu. */
 export const menu = ["Add new instance", "List all instances", "Manage plugins", "Sync mode", "MCP servers", "Exit"];
 
-/** The session Add new instance plays back, one line at a time. */
 export const addInstance: TerminalLineData[] = [
 	["step", "Step 1 / 8 · instance name", "glm"],
 	["step", "Step 2 / 8 · provider", "GLM"],
@@ -149,10 +135,8 @@ export const addInstance: TerminalLineData[] = [
 	["kv", "config", "~/.claude-glm"],
 ];
 
-/** The instances the demo's screens name. */
 export const listed = ["glm", "dsv3"];
 
-/** The settings file the demo's third pane shows. */
 export const settingsJson = `{
   "provider": "glm",
   "baseUrl": "https://api.z.ai",
@@ -160,14 +144,12 @@ export const settingsJson = `{
   "syncPlugins": true
 }`;
 
-/** The instance graph's folders. */
 export const instances = [
 	{ name: "work", provider: "anthropic", models: [["sonnet-4.6", "api.anthropic.com"]] },
 	{ name: "lab", provider: "glm", models: [["GLM-5.3", "api.z.ai"], ["GLM-5.3-Flash", "api.z.ai"]] },
 	{ name: "cheap", provider: "kimi", models: [["K2.7 Code", "api.moonshot.ai"]] },
 ] as const;
 
-/** What sits inside every instance folder. */
 export const inside = [
 	["settings.json", "provider env vars and merged settings"],
 	[".claude.json", "instance-level Claude config"],
@@ -175,7 +157,6 @@ export const inside = [
 	["projects/", "conversation history, per project"],
 ] as const;
 
-/** claude-multi's install commands, one per package manager. */
 export const installs = [
 	["bun", "bun add -g claude-multi"],
 	["npm", "npm install -g claude-multi"],
@@ -183,13 +164,10 @@ export const installs = [
 	["deno", "deno install -g npm:claude-multi"],
 ] as const;
 
-/** The InstallBlock's requirements, all met. */
 export const installChecks = ["Node 18+ or Bun 1+", "macOS, Linux, Windows", "Runs without sudo"];
 
-/** One row of the providers table: native providers are built in, the rest come from a template. */
 export type Provider = { name: string; id?: string; native?: boolean; models: string; pay: string };
 
-/** claude-multi's providers, one row each. */
 export const providers: Provider[] = [
 	{ name: "Anthropic", native: true, models: "Opus 4.7, Sonnet 4.6, Haiku 4.5", pay: "Your own Anthropic setup." },
 	{ name: "GLM Coding Plan", id: "glm", models: "GLM-5.3, GLM-5.3-Flash, GLM-5-Turbo", pay: "Coding Plan subscription via z.ai" },
@@ -200,7 +178,6 @@ export const providers: Provider[] = [
 	{ name: "Alibaba Qwen", id: "qwen", models: "Qwen3-Coder-Next, Plus, Flash", pay: "Pay-per-token via Alibaba DashScope" },
 ];
 
-/** The providers page's cards, one per template. */
 export const providerPages = [
 	["GLM-5.3 Coding Plan", "glm", "Run Claude Code with GLM-5.3, GLM-5.3-Flash, and GLM-5-Turbo via z.ai Coding Plan subscription. Full Anthropic API compatibility, up to 1M context, thinking mode enabled.", "Coding Plan subscription via z.ai"],
 	["MiniMax M3", "minimax", "Run Claude Code with MiniMax-M3 via minimax.io. 1M token context window, 512K max output, native multimodal support, one model across every role.", "Pay-per-token via minimax.io"],
@@ -210,7 +187,6 @@ export const providerPages = [
 	["Alibaba Qwen", "qwen", "Run Claude Code with Qwen3-Coder-Next, Qwen3-Coder-Plus, and Qwen3-Coder-Flash via Alibaba DashScope. Three model tiers, pay-per-token pricing, 128K context.", "Pay-per-token via Alibaba DashScope"],
 ] as const;
 
-/** The template reference table's rows: template id, display name, endpoint, opus model, sonnet/haiku. */
 export const templates = [
 	["glm", "GLM Coding Plan", "api.z.ai", "glm-5.3[1m], glm-5.3-flash", "glm-5-turbo"],
 	["minimax", "MiniMax", "api.minimax.io", "MiniMax-M3", "MiniMax-M3"],
@@ -222,7 +198,6 @@ export const templates = [
 	["qwen-coding", "Alibaba Qwen Coding Plan", "coding-intl.dashscope.aliyuncs.com", "qwen3-coder-next", "qwen3-coder-flash"],
 ] as const;
 
-/** Pay per token vs. subscription: provider, pay-per-token template, subscription template. */
 export const payTemplates = [
 	["Xiaomi MiMo", "mimo", "mimo-token (regional URL)"],
 	["Alibaba Qwen", "qwen", "qwen-coding"],
@@ -232,7 +207,6 @@ export const payTemplates = [
 	["DeepSeek", "deepseek", "pay per token only"],
 ] as const;
 
-/** The notes under the pay-vs-subscription table. */
 export const providerNotes = [
 	["GLM", "The Anthropic-compatible endpoint (api.z.ai/api/anthropic) is exclusive to the Z.ai Coding Plan subscription. The metered API only exposes an OpenAI-compatible URL."],
 	["MiMo Token Plan", "Defaults to the CN regional endpoint. If your subscription is SG or EU, update ANTHROPIC_BASE_URL with the endpoint shown in your subscription console."],
@@ -240,7 +214,6 @@ export const providerNotes = [
 	["MiniMax", "Both plans use the same api.minimax.io endpoint; the API key type determines which quota is consumed. MiniMax-M3 has a 1M token context window and accepts text, image, and video inputs."],
 ] as const;
 
-/** claude-multi's terms of use, word for word. */
 export const terms: LegalDoc = {
 	title: "Terms of use",
 	updated: "2026-05-20",
@@ -260,14 +233,12 @@ export const terms: LegalDoc = {
 	],
 };
 
-/** hmziq.rs' initiatives (hmziq.tsx). */
 export const initiatives = [
 	{ name: "freeoxide", status: "Active", body: "Open-source Rust tools that are tested properly and built to last." },
 	{ name: "Rust Slop", status: "Coming soon", body: "Quick AI-assisted rewrites. Lightly tested and may change without warning, so use them at your own risk." },
 	{ name: "Something new", status: "Coming soon", body: "Still in the workshop." },
 ] as const;
 
-/** hmziq.rs' projects, stars from GitHub, null when GitHub shows none (hmziq.tsx). */
 export const projects = [
 	{ name: "Flutter UI Designs", stars: 332, body: "A collection of Flutter app designs that run on the web, phones and desktops.", tools: "Flutter · Dart · Firebase" },
 	{ name: "Flutter Movie Concept", stars: 63, body: "A movie app concept with smooth, scroll-driven animations on every platform.", tools: "Flutter · Dart" },
@@ -277,16 +248,13 @@ export const projects = [
 	{ name: "FHGL", stars: null, body: "A small Dart command-line tool you install with Flutter's package manager.", tools: "Dart" },
 ] as const;
 
-/** hmziq.rs' experience (hmziq.tsx). */
 export const experience = [
 	{ company: "Toptal", role: "Freelance software engineer", dates: "Sep 2021 – now", body: "Full-stack work on finance, social and trading products. Built a fintech app prototype in React Native, and the real-time back end and mobile app for Quest Social, shipped to both app stores." },
 	{ company: "Mixfame", role: "Freelance mobile engineer", dates: "Dec 2023 – Jun 2024", body: "Built a talent-management app from scratch in Flutter, with in-app purchases and notifications that open the right screen." },
 ] as const;
 
-/** hmziq.rs's tools, one badge each (hmziq.tsx). */
 export const tools = ["Flutter", "React", "React Native", "Next.js", "TanStack", "Hono", "AdonisJS", "Rust", "Axum", "Dioxus", "GPUI", "Ratatui", "Docker", "Cloudflare"];
 
-/** The blog's newest post, as the blog's landing shows it (blog.tsx). */
 export const homePost = {
 	date: "May 10, 2026",
 	category: "Engineering",
@@ -294,14 +262,12 @@ export const homePost = {
 	summary: "Third attempt at a blog. Finally got this one built. Astro on Cloudflare, a newsletter that runs itself, and what AI was and wasn't good for.",
 };
 
-/** hmziq.xyz's GitHub numbers, a snapshot of 24 Sep 2026 (labs.tsx). */
 export const labStats = [
 	["7,009", "contributions this year"],
 	["81", "public repositories"],
 	["102", "followers"],
 ] as const;
 
-/** hmziq.xyz's recent activity, straight from GitHub (labs.tsx). */
 export const activity = [
 	{ repo: "tunnel", what: "Pushed new commits", when: "7 hours ago" },
 	{ repo: "easyquran", what: "Pushed new commits", when: "11 hours ago" },
@@ -309,7 +275,6 @@ export const activity = [
 	{ repo: "superai", what: "Made the repository public", when: "6 days ago" },
 ] as const;
 
-/** claude-multi's landing features. */
 export const features = [
 	["One alias per provider", "Templates for GLM, MiniMax, DeepSeek, MiMo, Kimi and Qwen. Each one you set up gets its own command in the terminal."],
 	["Isolated configs", "Every instance owns its settings.json, history and credentials. An Anthropic setup never touches a GLM setup."],
@@ -318,7 +283,6 @@ export const features = [
 	["Keys stay on disk", "API keys live in per-instance config files under ~/.claude-multi, never in global env vars. Nothing leaves the machine."],
 ] as const;
 
-/** claude-multi's about-page principles. */
 export const principles = [
 	["Zero magic", "Every instance is a real directory at ~/.claude-multi/<name>. Open it, edit it, or delete it. Nothing is hidden from you."],
 	["Native passthrough", "Each alias is a thin wrapper around the official claude binary. All flags, commands, and keybindings pass through unchanged."],
@@ -326,7 +290,6 @@ export const principles = [
 	["Reversible everything", "Migrations back up config files. Plugin operations rename to backup before deleting. Health checks help you recover broken state."],
 ] as const;
 
-/** How claude-multi works, one step per paragraph. */
 export const howItWorks = [
 	"claude-multi creates a directory at ~/.claude-multi/glm/ with its own settings.json, .claude.json, and history.",
 	"It merges the provider's env vars (base URL, model mappings) into that instance's settings and never touches your primary ~/.claude.",
@@ -334,7 +297,6 @@ export const howItWorks = [
 	"A wrapper script at ~/.bun/bin/claude-glm launches the official claude binary with CLAUDE_CONFIG_DIR pointed at the new instance.",
 ];
 
-/** claude-multi at a glance: version, releases, license, providers. */
 export const glance = [
 	["0.12.0", "Current version"],
 	["27", "Releases shipped"],
@@ -342,7 +304,6 @@ export const glance = [
 	["8+", "AI providers"],
 ] as const;
 
-/** gpui-query's by-hand vs. with-query comparison, one row per concern. */
 export const comparison = [
 	["Showing that data is loading", "A flag you set and clear by hand", "Built in"],
 	["Showing errors", "A field you fill by hand", "Built in, with typed errors"],
@@ -355,21 +316,18 @@ export const comparison = [
 	["Going back to a screen", "It loads again", "Instant, from the cache"],
 ] as const;
 
-/** freeoxide.com's kinds of project: one color each, kept everywhere (freeoxide.tsx). */
 export const freeoxideKinds = {
 	library: { label: "Library", color: "var(--blue)", tone: "blue" },
 	cli: { label: "Command-line tool", color: "var(--teal)", tone: "teal" },
 	app: { label: "Desktop app", color: "var(--purple)", tone: "purple" },
 } as const;
 
-/** freeoxide.com's status colors: green for done, yellow for work in progress, plain for later (freeoxide.tsx). */
 export const freeoxideStatus = {
 	shipped: { label: "Shipped", tone: "success" },
 	building: { label: "In progress", tone: "warning" },
 	planned: { label: "Planned" },
 } as const;
 
-/** freeoxide.com's projects, numbered like elements: 1–8 are the hmziq sites (freeoxide.tsx). */
 export const freeoxideProjects = [
 	{ n: 5, symbol: "Gs", name: "gpui-starter", kind: freeoxideKinds.app, status: freeoxideStatus.shipped, body: "Start a desktop app with the boring parts already built: windows, themes, settings and updates." },
 	{ n: 6, symbol: "Gq", name: "gpui-query", kind: freeoxideKinds.library, status: freeoxideStatus.shipped, body: "Load data in desktop apps without writing the plumbing. Fetching, caching and retries are handled for you." },
@@ -379,7 +337,6 @@ export const freeoxideProjects = [
 	{ n: 12, symbol: "Ac", name: "agent-config", kind: freeoxideKinds.app, status: freeoxideStatus.planned, body: "A desktop app to see and manage your AI agents' settings and usage, built on gpui-starter." },
 ] as const;
 
-/** freeoxide.com's standards, one icon each on the page (freeoxide.tsx). */
 export const freeoxideStandards = [
 	["Structure by hand", "How the code is organised is decided up front, from experience, before anything else is written."],
 	["Five review rounds", "The code is reviewed in five separate AI sessions. Each one finds things the last one missed."],
@@ -388,14 +345,12 @@ export const freeoxideStandards = [
 	["Open by default", "MIT or Apache-2.0 licensed, with a readable history and no hidden dependencies."],
 ] as const;
 
-/** freeoxide.com's key numbers, each beside a ring that draws it (freeoxide.tsx). */
 export const freeoxideFacts = [
 	{ value: "100%", label: "free and open source", ring: 1 },
 	{ value: "90%+", label: "of the code covered by tests", ring: 0.9 },
 	{ value: "5", label: "review rounds before release", ring: 5 },
 ];
 
-/** gpui-starter's features; the quick launcher's body is the page's ⌘K snippet (gpui-starter.tsx). */
 export const starterFeatures = [
 	["The app window", "Custom title bar, a sidebar that collapses, a status bar and pages you can move between."],
 	["Saving data", "A local database, settings that upgrade themselves between versions, and secrets kept in the system keychain."],
@@ -407,7 +362,6 @@ export const starterFeatures = [
 	["Quick launcher", null],
 ] as const;
 
-/** gpui-starter's six working pages (gpui-starter.tsx). */
 export const starterPages = [
 	["Home", "Shows data loaded through gpui-query on the very first screen."],
 	["Form", "Inputs checked as you type, with errors in the user's language."],
@@ -417,11 +371,9 @@ export const starterPages = [
 	["Notifications", "System notifications, with an inbox people can reopen."],
 ] as const;
 
-/** gpui-starter's route example (gpui-starter.tsx). */
 export const starterRoute =
 	'// Register a page once. The sidebar, the ⌘K launcher and links all follow.\npub fn routes(cx: &mut App) -> Vec<Route> {\n    vec![\n        Route::new(Page::Home).icon("house"),\n        Route::new(Page::Form).icon("file-text"),\n        Route::new(Page::Settings).icon("settings"),\n        Route::new(Page::Diagnostics).dev_only(),\n    ]\n}';
 
-/** gpui-starter's footer columns (gpui-starter.tsx). */
 export const starterFooterLinks = [
 	{ title: "Docs", links: ["Quickstart", "Themes", "Translations", "Updates"] },
 	{ title: "Project", links: ["Changelog", "Blog", "FAQ"] },
@@ -429,11 +381,9 @@ export const starterFooterLinks = [
 	{ title: "freeoxide", links: ["All projects", "About"] },
 ];
 
-/** The app preview's sidebar and theme picker (gpui-starter.tsx AppPreview). */
 export const previewNav = ["Home", "Form", "Settings", "About"];
 export const previewThemes = ["Catppuccin", "Tokyo Night", "Dracula", "One Dark"];
 
-/** gpui-query's features (gpui-query.tsx). */
 export const queryFeatures = [
 	["Say what to load", "Describe the data once. Your view just reads the result, and gpui-query keeps it up to date."],
 	["Caching that fits", "Pick a rule per query: keep data for a while, show saved data while refreshing, or always fetch fresh."],
@@ -443,14 +393,12 @@ export const queryFeatures = [
 	["Remembers between launches", "Save loaded data and bring it back the next time the app opens, with the storage you choose."],
 ] as const;
 
-/** gpui-query's three API functions, one tab each (gpui-query.tsx). */
 export const querySamples = [
 	{ value: "query", label: "Load data", fn: "use_query", code: 'let (users, _sub) = use_query(\n    QueryOptions::new("users")\n        .cache_policy(CachePolicy::StaleWhileRevalidate {\n            ttl_ms: 60_000,\n            stale_ms: 300_000,\n        })\n        .retry_policy(RetryPolicy::new(3).with_exponential_backoff()),\n    |signal| async move { fetch_users(&signal).await },\n    cx,\n);' },
 	{ value: "mutation", label: "Save changes", fn: "use_mutation", code: 'let (create, _sub) = use_mutation((), cx);\n\nmutate_with_callbacks(\n    &create,\n    NewUser { name: "Alice" },\n    |vars| async move { create_user(vars).await },\n    MutationCallbacks::new()\n        .on_success(|_| { /* refresh "users" */ })\n        .on_error(|err| eprintln!("failed: {err:?}")),\n    cx,\n);' },
 	{ value: "infinite", label: "Load pages", fn: "use_infinite_query", code: 'let (feed, _sub) = use_infinite_query(\n    InfiniteQueryOptions::new(QueryKey::from(["feed"])).max_pages(Some(10)),\n    |last_page| async move {\n        let cursor = last_page.map(|p| p.cursor());\n        let page = fetch_page(cursor).await?;\n        Ok((page.items, page.has_more))\n    },\n    cx,\n);' },
 ] as const;
 
-/** gpui-query's footer columns (gpui-query.tsx). */
 export const queryFooterLinks = [
 	{ title: "Docs", links: ["Getting started", "Core concepts", "API"] },
 	{ title: "Community", links: ["GitHub", "Blog", "Changelog"] },
@@ -458,7 +406,6 @@ export const queryFooterLinks = [
 	{ title: "freeoxide", links: ["All projects", "About"] },
 ];
 
-/** claude-multi's setup session, the lines under the two steps (claude-multi.tsx). */
 export const claudeSetup: TerminalLineData[] = [
 	["cmd", "claude-multi"],
 	["step", "add new instance"],
@@ -471,7 +418,6 @@ export const claudeSetup: TerminalLineData[] = [
 	["ok", "ready"],
 ];
 
-/** oxlabs.dev's services (oxlabs.tsx). */
 export const oxlabsServices = [
 	{ title: "Websites and web apps", body: "Interfaces that still hold up after the second and third feature.", tools: ["React", "Next.js", "Svelte"] },
 	{ title: "Back ends", body: "Reliable systems that stay quiet in production.", tools: ["Rust", "Node", "Postgres"] },
@@ -479,7 +425,6 @@ export const oxlabsServices = [
 	{ title: "Desktop apps", body: "Apps that feel at home on Mac, Windows and Linux.", tools: ["Tauri", "Electron", "Rust"] },
 ];
 
-/** oxlabs.dev's working terms (oxlabs.tsx). */
 export const oxlabsTerms = [
 	{ label: "Where", value: "Remote, with written updates, so you never wait on a meeting" },
 	{ label: "How", value: "Fixed-scope projects or a monthly retainer" },
@@ -487,13 +432,11 @@ export const oxlabsTerms = [
 	{ label: "Availability", value: "Taking on new projects now" },
 ];
 
-/** oxlabs.dev's footer columns (oxlabs.tsx). */
 export const oxlabsFooterLinks = [
 	{ title: "Studio", links: ["Services", "Work", "About", "Contact"] },
 	{ title: "Elsewhere", links: ["GitHub", "LinkedIn", "X"] },
 ];
 
-/** gpui-query's FAQ questions. */
 export const gpuiFaq: FaqItem[] = [
 	["Getting started", "How is gpui-query different from TanStack Query?", "gpui-query adapts TanStack Query's patterns to Rust and the GPUI framework. It uses Rust's type system for compile-time guarantees, Arc<AtomicBool> for cooperative cancellation, and integrates directly with GPUI's render loop."],
 	["Getting started", "Can I use gpui-query outside of Zed?", "gpui-query is designed for the GPUI framework, which powers the Zed editor. While architecturally the Core layer is framework-agnostic, the Hook layer depends on GPUI's reactive primitives."],

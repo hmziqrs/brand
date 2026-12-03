@@ -6,11 +6,9 @@
 
 	let {
 		items,
-		/** The link for items without their own. */
 		href = "#",
-		/** The pills' label for screen readers ("Where it runs"); set it to show the pills. */
+		/** Setting it shows the filter pills; it is their screen-reader label. */
 		filter,
-		/** The pill that shows everything. */
 		all = "All",
 		class: className,
 	}: { items: PictureItem[]; href?: string; filter?: string; all?: string; class?: string } = $props();

@@ -1,8 +1,4 @@
-/*
- * Title letters resolve in from a blur, middle out, on scroll-in, then shimmer in the accent one
- * after another; letters near the cursor glow. Look: resolve-title.css. Each letter is a
- * [data-ch] span with --i (index), --o (offset from the middle) and --d (that offset's size).
- */
+/* Each letter is a [data-ch] span with --i (index), --o (offset from the middle) and --d (that offset's size). Look: resolve-title.css. */
 
 export type TitleLetter = { c: string; i: number; off: number }
 

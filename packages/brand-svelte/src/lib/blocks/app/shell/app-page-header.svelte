@@ -15,7 +15,6 @@
 		actions,
 		tabs,
 		currentPath,
-		/** What the tabs nav is called, for screen readers. */
 		tabsLabel = "Tabs",
 		class: className,
 	}: {
@@ -23,7 +22,6 @@
 		description?: Snippet | string;
 		/** The last crumb is the current page, with no href. */
 		breadcrumbs?: Crumb[];
-		/** Mobile shows this instead of the breadcrumbs when set. */
 		back?: { label: string; href: string };
 		actions?: Snippet;
 		tabs?: { label: string; href: string; count?: number }[];

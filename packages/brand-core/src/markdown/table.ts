@@ -14,7 +14,6 @@ const headCellClass = "text-left align-middle whitespace-nowrap [&:has([role=che
 const nameCellClass = "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top leading-relaxed px-3 whitespace-nowrap text-foreground"
 const factCellClass = "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top leading-relaxed px-3 min-w-36 whitespace-normal text-muted-foreground"
 
-/** Dresses every Markdown table as the DataTable's lines style. A rehype plugin. */
 export const table: Plugin<[], Root> = () => (tree) => {
   visit(tree, "element", (node, index, parent) => {
     if (node.tagName !== "table" || index === undefined || !parent) return

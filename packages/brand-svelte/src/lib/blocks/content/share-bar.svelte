@@ -10,13 +10,11 @@
 	const t = brandStrings();
 
 	let {
-		/** The page's own address. */
 		url,
 		title,
 		variant = "bar",
-		/** `text` (the default) or `brand`: the color the logos take on hover. */
+		/** `text` (default) or `brand`. */
 		hover = "text",
-		/** The words above the buttons, for `bar`. */
 		label = t.share.label,
 		/** The X handle to credit in an X share (without @). Left out, the X link credits no one. */
 		/** The X handle credited on X shares. Default: the site config's X handle; none when it has none. */

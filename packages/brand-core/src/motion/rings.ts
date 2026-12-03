@@ -1,9 +1,5 @@
-/*
- * Plain functions with no imports, so any page can copy them. The same name
- * always gives the same rings.
- */
+/* No imports. The same name always gives the same rings. */
 
-/** FNV-1a: a stable number from a string. */
 export function hash(text: string) {
   let h = 2166136261
   for (const c of text) {
@@ -13,7 +9,6 @@ export function hash(text: string) {
   return h >>> 0
 }
 
-/** mulberry32: a small seeded random number generator, 0 to 1. */
 export function rng(seed: number) {
   return () => {
     seed |= 0
@@ -28,7 +23,7 @@ export type Arc = {
   r: number
   /** stroke-dasharray: the drawn part, then the gap. */
   dash: string
-  /** Degrees to turn the circle, so the gaps don't line up. */
+  /** Rotation in degrees. */
   rotate: number
   accent: boolean
   /** Where the accent ring's arc ends: its dot goes here. */
@@ -37,11 +32,7 @@ export type Arc = {
 
 const f2 = (n: number) => n.toFixed(2)
 
-/**
- * Circles around (cx, cy), each with one gap. The ring at `accent` gets a
- * longer gap and a dot where it ends. Draws from `random` in a fixed order,
- * so the same seed always gives the same picture.
- */
+/** Draws from `random` in a fixed order, so the same seed gives the same picture. */
 export function arcs(
   random: () => number,
   { cx, cy, radii, accent, accentGap, gap: [min, range] }: {
@@ -66,12 +57,6 @@ export function arcs(
     return arc
   })
 }
-
-/*
- * Hero ring movement: the orange ring can turn, breathe or send its dot round;
- * the gray rings can ripple, dial, or one can turn. Plain CSS (rings.css) plus
- * the keyframes returned here.
- */
 
 export type OrangeMotion = {
   kind: "still" | "turn" | "breathe" | "orbit"
@@ -120,7 +105,6 @@ export const motionDefaults = {
   },
 } as const
 
-/** Named mixes. "ripple-turn" is the gray rings rippling while the orange ring turns. */
 export const ringPresets = {
   still: {},
   "ripple-turn": { orange: { kind: "turn" }, gray: { kind: "ripple" } },
@@ -141,10 +125,8 @@ const pct = (n: number) => `${(Math.min(1, Math.max(0, n)) * 100).toFixed(2)}%`
 const sec = (n: number) => `${n.toFixed(2)}s`
 
 /**
- * Which rings move, and how, plus any keyframes the timing needs (ripple and
- * dial have their own, named after their settings, so two pictures with the
- * same settings share them). Put `css` in a <style> next to the rings. Uses
- * its own random numbers, so the picture itself stays the same.
+ * Ripple and dial keyframes are named after their settings, so equal settings share them.
+ * Put `css` in a <style> next to the rings. Uses its own random numbers.
  */
 export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { moves: RingMove[]; css: string } {
   const moves: RingMove[] = list.map(() => ({}))
@@ -181,8 +163,7 @@ export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { move
     const gap = order.length > 1 ? g.cross / (order.length - 1) : 0
     order.forEach((i, n) => (moves[i].circle = { kind: "ripple", vars: { "--keyframes": name, "--duration": sec(every), "--delay": sec(n * gap) } }))
   } else if (gray?.kind === "dial") {
-    // Last ring holds its step longer so the dial stays in motion up to the cycle's wrap;
-    // a resting tail would freeze the loop's first frame.
+    // Last ring holds its step longer so the dial moves up to the cycle's wrap; a resting tail freezes the first frame.
     const g = { ...motionDefaults.gray.dial, ...gray }
     const count = Math.max(1, Math.min(faint.length, Math.round(g.rings)))
     const cycle = count * g.seconds * 2

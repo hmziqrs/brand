@@ -3,11 +3,6 @@ import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { FAINT, flat, line, moveSegments, type SceneBuilder } from "./stage"
 
-/*
- * A field of square outlines with a slow wave through it; one square is solid orange, the one
- * the wordmark ends in. Made for a thin band.
- */
-
 const ROWS = 7
 const COLS = 72
 const STEP = 0.55

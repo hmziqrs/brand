@@ -5,11 +5,6 @@ import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { FAINT, line, movePoints, moveSegments, type SceneBuilder } from "./stage"
 
-/*
- * A twisting ribbon: two edges, one in orange, joined by faint rungs; the twist runs along it.
- * Made for a thin band; it runs past both edges at any width.
- */
-
 const POINTS = 420
 const LENGTH = 44
 const RADIUS = 0.95

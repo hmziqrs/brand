@@ -60,13 +60,11 @@
 	import { Textarea } from "$brand/ui/textarea/index.js";
 
 	let {
-		/** The file name for a download, without .json: "ring-motion". */
+		/** Download file name, without .json. */
 		name,
-		/** The settings to hand over. Shown as JSON. */
 		settings,
-		/** How a site uses them, shown in a second tab. */
 		code,
-		/** Reads pasted settings. Returns what went wrong, or nothing when they loaded. */
+		/** Returns the problem text, or nothing when the settings loaded. */
 		onLoad,
 	}: {
 		name: string;

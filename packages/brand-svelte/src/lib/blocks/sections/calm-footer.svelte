@@ -16,19 +16,14 @@
 		site,
 		/** After the wordmark in small type: "by Acme". */
 		maker,
-		/** Where the wordmark links to. */
 		href = "/",
 		tagline,
 		columns,
 		/** Where the email box submits: a plain form to `action` (GET unless `method` says post), the address as `email` (or `rename.email`). Left out, the box stays a mock that doesn't submit. */
 		newsletter,
-		/** The line under the email box. */
 		note = "One email when a post goes up, nothing else.",
-		/** The feed's address: adds "Or follow the RSS feed." to the note. */
 		rss,
-		/** Icon links: GitHub, X, LinkedIn, … */
 		socials = [],
-		/** A text link after the icons: "Edit this page on GitHub". */
 		edit,
 		/** Default: "© <year> <holder>", the holder from the site config. */
 		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,

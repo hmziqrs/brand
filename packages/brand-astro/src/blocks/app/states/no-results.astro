@@ -6,7 +6,6 @@ import EmptyState from "./empty-state.astro";
 
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   query?: string;
-  /** True when filters, not the search, rule everything out. */
   filtered?: boolean;
   clearHref: string;
   noun?: string;

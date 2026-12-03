@@ -79,9 +79,8 @@ const hasCancel = Astro.slots.has("cancel");
 <script>
   import { mountEach } from "@hmziq/brand-core/page";
 
-  // The browser can see what the server could not: whether the form is dirty. Once it can, Save stands
-  // down while the form is clean, unless a server error is showing. A form without the page's data-clean mark
-  // keeps the state the server rendered (Save enabled, so a page with no JavaScript can still save).
+  // Once the browser can see the form is dirty, Save stands down while it is clean, unless a server error
+  // shows. A form without data-clean keeps the server-rendered state (Save enabled, so no-JS can save).
   // Returns the sync function and the cleanup that disconnects the observers.
   const watch = (foot: HTMLElement): { sync: () => void; stop: () => void } => {
     const noop = { sync: () => {}, stop: () => {} };

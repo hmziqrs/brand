@@ -20,9 +20,8 @@ interface Props {
   title: string;
   accent?: string;
   lede?: string;
-  /** md makes the head a part of a bigger section: smaller, an h3. */
   size?: "lg" | "md";
-  /** Exactly four, in order: the tall one, the wide one, then two small ones. */
+  /** Exactly four, in order: tall, wide, then two small. */
   surfaces: Surface[];
   card?: { status?: string; title: string; body?: string; seed?: string };
   href?: string;

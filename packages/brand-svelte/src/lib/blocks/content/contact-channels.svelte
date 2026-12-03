@@ -8,11 +8,8 @@
 
 	let {
 		channels,
-		/** The words under the list, with an orange ring before them. */
 		note,
-		/** list is one ruled row per channel; cards is a separate card for each. */
 		variant = "list",
-		/** The columns of the cards from lg up. */
 		cols = 2,
 		class: className,
 	}: { channels: Channel[]; note?: string; variant?: "list" | "cards"; cols?: 2 | 4; class?: string } = $props();

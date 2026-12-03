@@ -39,23 +39,18 @@
 		site = brandSite().wordmark,
 		/** The small line after the wordmark. Default: the site config's maker. */
 		maker = brandSite().maker,
-		/** Where the wordmark links to. */
 		href = "/",
 		links = [],
 		cta,
-		/** A quieter button before the main one, e.g. "Sign in". */
 		secondary,
-		/** A GitHub icon link before the buttons (a row in the phone menu). */
 		github,
-		/** A strip above the header on a shader poster; closing it is remembered per text. */
+		/** Closing it is remembered per text, under `announcementKey`. */
 		announcement = null,
-		/** The localStorage key that remembers a closed announcement. */
 		announcementKey = `${brandSite().id}-announce-dismissed`,
 		variant = "bar",
-		/** The kit Container width for the bar's contents: default for most sites, wide to line up with wide page sections. */
+		/** Container width: default, or wide to line up with wide page sections. */
 		size = "default",
 		sticky = false,
-		/** Right before the buttons: a theme toggle. */
 		extra,
 		/** Classes for the inner row, merged over its own (as in the Astro NavBar). */
 		rowClass,

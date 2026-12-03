@@ -4,12 +4,10 @@
 
 	let {
 		count,
-		/** Offers "Select all N" when fewer than that are selected. */
 		total,
 		onSelectAll,
-		/** "Clear selection". */
 		onClear,
-		/** Outline sm buttons; destructive ones go through ConfirmAction (phase 8). */
+		/** Destructive actions go through ConfirmAction. */
 		actions,
 		class: className,
 	}: {

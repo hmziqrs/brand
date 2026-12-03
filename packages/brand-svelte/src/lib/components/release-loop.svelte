@@ -2,16 +2,15 @@
 	export type ReleaseStep = {
 		label: string;
 		detail: string;
-		/** What happened, under the version; {version} and {previous} are filled in. */
+		/** {version} and {previous} are filled in. */
 		log: string;
 	};
 
 	export type ReleaseInstaller = {
 		os: "mac" | "windows" | "linux";
 		target: string;
-		/** The file name; {version} is filled in. */
+		/** {version} is filled in. */
 		file: string;
-		/** How it is signed, once it is. */
 		sign: string;
 		size: string;
 	};
@@ -44,14 +43,11 @@
 	import BrandIcon from "./brand-icon.svelte";
 
 	let {
-		/** The version the loop starts on; each lap adds one to its last number. */
+		/** Starting version; each lap adds one to its last number. */
 		version = "0.3.1",
-		/** The four stops, in order round the loop. */
 		steps = releaseSteps,
 		installers = releaseInstallers,
-		/** The word over the version. */
 		label = "Release",
-		/** The installer list's name for screen readers. */
 		listLabel = "Installers for this release",
 		class: className,
 	}: { version?: string; steps?: ReleaseStep[]; installers?: ReleaseInstaller[]; label?: string; listLabel?: string; class?: string } = $props();

@@ -16,9 +16,8 @@ export type WithoutChildrenOrChild<T> = WithoutChildren<WithoutChild<T>>;
 export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?: U | null };
 
 /**
- * A style object (the kind the lab's React components pass around) turned
- * into the text Svelte's `style` attribute takes. Svelte element typings
- * only allow a string there, and merging objects into text keeps both true.
+ * Turns a style object into the text Svelte's `style` attribute takes;
+ * Svelte's element typings allow only a string there.
  */
 export function styleText(style: Record<string, string | undefined> | undefined): string | undefined {
 	if (!style) return undefined;

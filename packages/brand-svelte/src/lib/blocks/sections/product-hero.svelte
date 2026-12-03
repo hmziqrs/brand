@@ -7,23 +7,16 @@
 
 	let {
 		title,
-		/** The part of the title in oxide. */
 		accent,
 		lede,
 		/** Under the lede: a tag, a release link. Nothing sits above the page's h1. */
 		eyebrow,
-		/** The buttons. */
 		actions,
-		/** The install command, with a copy button. */
 		install,
-		/** A line above the install command. */
 		installLabel,
-		/** Under the install command: platforms, a requirements link. */
 		note,
 		layout = "split",
-		/** The product working: a window, a terminal, a demo. */
 		visual,
-		/** A full-width background: MaterialWash, MaterialGrid, … */
 		stage,
 		class: className,
 	}: {
