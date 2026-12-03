@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "a8e5f7ad1e7a9ffdfb899b089d76317ab7f347cf984cfd2fcd678dbd7524fb69",
+  "digest": "f3e1e2c6a5c2ff80a5100d4a466e4fa9bf010998a13e125cb54c43e1127f2a02",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -133,7 +133,7 @@
     },
     {
       "path": "assets/social/source/signed.ts",
-      "sha256": "c04e5222b1da286d55531cca665a3c88e4c25eab37eb39d2e64ba6b6332adb36"
+      "sha256": "7928f1084b553de7017dc495b0cd3550807faf4ffc68f7baad9a18aef2cae491"
     },
     {
       "path": "assets/social/source/thumbnail.ts",
@@ -426,29 +426,29 @@
     },
     {
       "path": "blog/cover-sample-1200x675.png",
-      "sha256": "ecf932e452882b93dc3f0996650312b357cb7386933992e5e26d7af9a2c850b7",
-      "bytes": 130697,
+      "sha256": "02e50a3198a0387c912e54c7fd0329307b04657fbc255b18dcad94d09b5c6546",
+      "bytes": 117140,
       "width": 1200,
       "height": 675
     },
     {
       "path": "blog/og-sample-1200x630.png",
-      "sha256": "563a6631f2556128eb901d970fb70b64ee7401dc19478d8914d6f7665f1fa27d",
-      "bytes": 123949,
+      "sha256": "bf3ff46a0a2e6406b6c08cf75459981cfb1b68c5c26c37cae322f668ef3a5337",
+      "bytes": 109161,
       "width": 1200,
       "height": 630
     },
     {
       "path": "blog/og-sample-rings-1200x630.png",
-      "sha256": "b281bfa7b98837eab4bcd5d04994b40be8c7220103097577c04816b8dcc49ad3",
-      "bytes": 48057,
+      "sha256": "091c796331582c9bec8a9f9ef508d71d825b71e25ac9c7e9e280d2a7f4985339",
+      "bytes": 48089,
       "width": 1200,
       "height": 630
     },
     {
       "path": "blog/og-sample-page-1200x630.png",
-      "sha256": "e0a3a0d7e2b79b10f339996a9fe0677b82a604d1f0090bb59906d5fb2a9abb20",
-      "bytes": 54825,
+      "sha256": "207256a077bfb7009c451bc8837bbba9da3fd291282162dd64a106c8149a637b",
+      "bytes": 54781,
       "width": 1200,
       "height": 630
     },

@@ -1,9 +1,9 @@
 // The signed card: a link card with four pinned corners. Wordmark top left, date top right, host bottom left, mark bottom
-// right, all 56px from the edges and placed by their ink, so letters (not line boxes) touch those lines. The title sits
+// right, all 44px from the edges and placed by their ink, so letters (not line boxes) touch those lines. The title sits
 // alone between the rows, with the page's own intro under it when it has one.
 //
-// A cover joins as a sharp picture on the right whose left edge melts into a frosted copy of itself; a page without one
-// gets the hero rings on the right instead.
+// A cover joins as one picture right of center, blurred where it runs under the text and sharp on the right; a page
+// without one gets the hero rings on the right instead.
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 import { arcs, hash, rng } from "../../../packages/brand-core/src/motion/rings.ts"
 import {
@@ -30,13 +30,47 @@ export type SignedCard = {
   date?: string
   /** Printed after the host, for pages other than home. */
   path?: string
-  cover?: { data: Uint8Array; mime: string }
+  cover?: { data: Uint8Array; mime: string; look?: Partial<CoverLook> }
+  /** The corners' distance from the card's edges; the brand's is 44. */
+  pad?: number
   /** Seeds the rings of a card without a cover; the same seed always draws the same rings. */
   rings?: string
 }
 
+/** How a cover sits on the card. Positions are fractions of the card's width. */
+export type CoverLook = {
+  /** Where the picture's center sits. */
+  center: number
+  /** The picture's height as a multiple of the card's. */
+  zoom: number
+  /** Which part shows when zoomed: 0 the top, 1 the bottom. */
+  y: number
+  /** Blurred left of `soft`, sharp right of `sharp`, one into the other between. */
+  soft: number
+  sharp: number
+  /** Blur radius in px; 0 fades the picture without blurring it. */
+  blur: number
+  /** The picture fades in from the left: invisible at `fadeFrom`, whole at `fadeTo`, both from the card's left edge. */
+  fadeFrom: number
+  fadeTo: number
+  /** How much page color dims the part under the text, 0 to 1. */
+  veil: number
+}
+
+export const coverLook: CoverLook = {
+  center: 0.69,
+  zoom: 1,
+  y: 0,
+  soft: 0.4,
+  sharp: 0.63,
+  blur: 12,
+  fadeFrom: 0,
+  fadeTo: 0.79,
+  veil: 0.24,
+}
+
 export const signed = {
-  pad: 56,
+  pad: 44,
   wordmarkSize: 32,
   bylineScale: 0.72,
   bylineGap: 12,
@@ -54,18 +88,7 @@ export const signed = {
   },
   lede: { size: 26, leading: 1.35, gap: 24, maxCh: 34 },
   // The sharp picture fills the right 60%; its first 30% melts into the frost.
-  // One picture, its center a little right of the card's. Under the text it is blurred, from `soft` to `sharp` it comes
-  // into focus, and its own left edge fades into the page over `edge` px.
-  cover: {
-    center: 0.6,
-    aspect: 16 / 9,
-    soft: 0.4,
-    sharp: 0.62,
-    blur: 16,
-    edge: 160,
-    veil: 0.45,
-    text: 0.5,
-  },
+  cover: { aspect: 16 / 9, text: 0.5 },
   rings: { box: 540, text: 0.58 },
   pill: { x: 16, y: 10, fill: 0.72, edge: 0.14 },
 } as const
@@ -133,7 +156,7 @@ function rings(ctx: Ctx, page: Page, seed: string, x: number, y: number, width: 
 }
 
 /**
- * The cover: one picture, placed a little right of center. Where it runs under the text it is blurred and dimmed, and
+ * The cover: one picture, its center right of the card's. Where it runs under the text it is blurred and dimmed, and
  * it comes into focus toward the right. Both layers are the same picture in the same place, so the blur never shows a
  * second, misaligned copy.
  */
@@ -144,36 +167,49 @@ function cover(
   W: number,
   H: number,
 ): string {
-  const { center, aspect, soft, sharp, blur, edge, veil } = signed.cover
+  const {
+    center,
+    zoom,
+    y: yAlign,
+    soft,
+    sharp,
+    blur,
+    fadeFrom,
+    fadeTo,
+    veil,
+  } = { ...coverLook, ...c.look }
   const href = `data:${c.mime};base64,${Buffer.from(c.data).toString("base64")}`
-  const w = H * aspect
+  const h = H * zoom
+  const w = h * signed.cover.aspect
   const x = W * center - w / 2
-  const box = `x="${round(x)}" y="0" width="${round(w)}" height="${H}" preserveAspectRatio="xMidYMid slice"`
-  // The blurred copy grows by two blur radii around the same center, so the blur never pulls in the card's top and
-  // bottom edges; under the blur the 5% difference doesn't show.
-  const g = 2 * blur
-  const grown = `x="${round(x - (g * w) / H)}" y="${-g}" width="${round(w + (2 * g * w) / H)}" height="${H + 2 * g}" preserveAspectRatio="xMidYMid slice"`
+  const y = (H - h) * yAlign
+  const at = (grow: number) =>
+    `x="${round(x - grow * signed.cover.aspect)}" y="${round(y - grow)}" width="${round(w + 2 * grow * signed.cover.aspect)}" height="${round(h + 2 * grow)}" preserveAspectRatio="xMidYMid slice"`
   const ramp = (id: string, x1: number, x2: number, from: number, to: number) =>
-    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${round(x1)}" y1="0" x2="${round(x2)}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="${from}"/><stop offset="1" stop-color="#fff" stop-opacity="${to}"/></linearGradient>`
+    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${round(x1)}" y1="0" x2="${round(Math.max(x2, x1 + 1))}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="${from}"/><stop offset="1" stop-color="#fff" stop-opacity="${to}"/></linearGradient>`
   const mask = (id: string, fill: string) =>
     `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${fill})"/></mask>`
-  const bg = ctx.color(page, "background")
+  const hex = svgHex(ctx, ctx.color(page, "background"))
+  const dimEnd = Math.max(sharp, soft + 0.001)
   return [
     `<defs>`,
     `<filter id="soften" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${blur}"/></filter>`,
-    // The picture's own left edge fades in, so it never ends in a hard line.
-    ramp("edge-ramp", Math.max(x, 0), Math.max(x, 0) + edge, x > 0 ? 0 : 1, 1),
+    // The picture fades in from the left, so it never ends in a hard line.
+    ramp("edge-ramp", W * fadeFrom, W * fadeTo, 0, 1),
     mask("edge", "edge-ramp"),
-    // Sharp from `sharp` on; blurred before `soft`; between them, one into the other.
     ramp("focus-ramp", W * soft, W * sharp, 0, 1),
     mask("focus", "focus-ramp"),
-    `<linearGradient id="dim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${round(W * sharp)}" y2="0"><stop offset="0" stop-color="${svgHex(ctx, bg)}" stop-opacity="${veil}"/><stop offset="${soft / sharp}" stop-color="${svgHex(ctx, bg)}" stop-opacity="${veil}"/><stop offset="1" stop-color="${svgHex(ctx, bg)}" stop-opacity="0"/></linearGradient>`,
+    `<linearGradient id="dim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${round(W * dimEnd)}" y2="0"><stop offset="0" stop-color="${hex}" stop-opacity="${veil}"/><stop offset="${round(soft / dimEnd)}" stop-color="${hex}" stop-opacity="${veil}"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></linearGradient>`,
     `</defs>`,
     `<g mask="url(#edge)">`,
-    `<g filter="url(#soften)"><image href="${href}" ${grown}/></g>`,
-    `<image href="${href}" ${box} mask="url(#focus)"/>`,
+    // The blurred copy grows by two blur radii around the same center, so the blur never pulls in the picture's edges
+    // under the blur the difference doesn't show.
+    blur > 0
+      ? `<g filter="url(#soften)"><image href="${href}" ${at(2 * blur)}/></g>`
+      : `<image href="${href}" ${at(0)}/>`,
+    `<image href="${href}" ${at(0)} mask="url(#focus)"/>`,
     `</g>`,
-    // Under the text the page color dims the blurred part a little, so the words read.
+    // Under the text the page color dims the picture, so the words read.
     `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#dim)"/>`,
   ].join("\n")
 }
@@ -203,7 +239,8 @@ function line(
 
 export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
   const { width: W, height: H, site } = card
-  const { pad, wordmarkSize, bylineScale, bylineGap, cornerSize, markSize } = signed
+  const { wordmarkSize, bylineScale, bylineGap, cornerSize, markSize } = signed
+  const pad = card.pad ?? signed.pad
   const out: string[] = [background(ctx, page, W, H)]
   const inner = W - 2 * pad
 
