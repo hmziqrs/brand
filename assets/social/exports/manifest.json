@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "6dfd2aa932e240d8e4f7753655dd49930f670cd673fea7d0deb12d6e59eeaee8",
+  "digest": "a8e5f7ad1e7a9ffdfb899b089d76317ab7f347cf984cfd2fcd678dbd7524fb69",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -133,7 +133,7 @@
     },
     {
       "path": "assets/social/source/signed.ts",
-      "sha256": "6ae03e4468d754396b87b190d26b9aea6be2edbb5b1b2998fe02b4d09e19bc5d"
+      "sha256": "c04e5222b1da286d55531cca665a3c88e4c25eab37eb39d2e64ba6b6332adb36"
     },
     {
       "path": "assets/social/source/thumbnail.ts",
@@ -426,15 +426,15 @@
     },
     {
       "path": "blog/cover-sample-1200x675.png",
-      "sha256": "2d00e72b641d6228e8df8dc4e5ebb7a20dc4843dec2d3d99f12e2a12b18dcc40",
-      "bytes": 89999,
+      "sha256": "ecf932e452882b93dc3f0996650312b357cb7386933992e5e26d7af9a2c850b7",
+      "bytes": 130697,
       "width": 1200,
       "height": 675
     },
     {
       "path": "blog/og-sample-1200x630.png",
-      "sha256": "328328d49e85913cfbe15e1c3a8f378a0937959f5cd77a8c1fbc58109aafae55",
-      "bytes": 86480,
+      "sha256": "563a6631f2556128eb901d970fb70b64ee7401dc19478d8914d6f7665f1fa27d",
+      "bytes": 123949,
       "width": 1200,
       "height": 630
     },
