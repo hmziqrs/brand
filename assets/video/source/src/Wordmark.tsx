@@ -3,12 +3,8 @@ import { logoDefaults } from "@hmziq/brand-core/logo"
 import { fonts } from "./fonts"
 import { paint } from "./theme"
 
-/*
- * The signature, drawn from the logo recipe the way <Wordmark> draws it in the
- * lab: Onest 600, tracking -0.02em, the orange square 0.36em after 0.07em of
- * room. Colors resolved from the tokens, so the exports can't drift from the
- * on-page logo (assets.md).
- */
+// Signature drawn from the logo recipe: Onest 600, tracking -0.02em, orange square 0.36em after 0.07em of room.
+// Colors come from the tokens, so exports cannot drift from the on-page logo.
 
 type Props = {
   name: string

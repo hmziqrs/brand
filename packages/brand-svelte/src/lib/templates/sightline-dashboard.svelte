@@ -1,4 +1,3 @@
-<!-- Sightline's app: four clickable screens at a fixed height, every number drawn from a seed. The area chart replaces the lab's recharts one with hand-rolled SVG that matches it. -->
 <script lang="ts">
 	import ArrowDownRight from "@lucide/svelte/icons/arrow-down-right";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";

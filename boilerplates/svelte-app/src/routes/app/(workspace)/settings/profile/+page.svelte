@@ -1,12 +1,3 @@
-<!--
-  The profile settings page (app-blocks.md, phase 2): one form around one
-  SettingsSection, posted to the page's action with use:enhance. The page owns
-  the form element and the submit; the section and its rows only lay out and
-  link things. Validation runs on blur from the same zod schema the action
-  runs, and the name "fail" is the scripted save failure. Since phase 3 the
-  page runs the demo's fake load around the form, so state=pending shows the
-  settings skeleton and state=error the ErrorState.
--->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
@@ -33,9 +24,6 @@
 	let { form: action }: PageProps = $props();
 	const load = new DemoLoad(page.url.searchParams.get('state'));
 
-	// What a post with no JavaScript sent back, read once while the page sets
-	// up: the fields keep what was typed, and the result shows as it would
-	// after a JavaScript save. With JavaScript the enhance callback owns this.
 	function seeded(): { values: Record<string, string>; result: FormResult; saved: boolean } {
 		if (!action) return { values: {}, result: undefined, saved: false };
 		const result: FormResult =
@@ -56,13 +44,8 @@
 		...seed.values,
 	}, { result: seed.result, saved: seed.saved });
 
-	// Changing the email is a two-step thing, so the page says what happens next.
 	const emailChanging = $derived(form.values.email !== form.saved.email);
 
-	// The unsaved-changes warning: the browser asks on reload and tab close,
-	// and the helper's own click guard asks before an in-app link takes the
-	// changes away — no router API here, keeping this route inside the two
-	// modules the plan allows it ($app/state, $app/forms).
 	unsavedChanges(() => form.dirty);
 </script>
 

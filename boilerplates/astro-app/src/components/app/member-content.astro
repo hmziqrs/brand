@@ -1,23 +1,14 @@
 ---
 import { relativeDate } from "@hmziq/brand-core/app/format";
 import type { Member } from "@hmziq/brand-core/app/demo-data";
-import AppPage from "$brand/blocks/app/shell/app-page.astro";
-import AppPageHeader from "$brand/blocks/app/shell/app-page-header.astro";
-import DetailList from "$brand/blocks/app/details/detail-list.astro";
-import DetailSection from "$brand/blocks/app/details/detail-section.astro";
-import ConfirmAction from "$brand/blocks/app/actions/confirm-action.astro";
-import RecordSheet from "$brand/blocks/app/actions/record-sheet.astro";
-import { Button } from "$brand/starwind/button";
-import { Input } from "$brand/starwind/input";
-
-/*
- * The member page's content (app-blocks.md, phase 10), as the page and its
- * `server:defer` island share it: Profile and Access sections over the
- * destructive Remove panel, with the member's machine id in mono beside a
- * copy button. "Edit" opens the edit sheet (name and role, posted to the
- * editMember action); "Remove from workspace" asks first and posts to
- * removeMembers, then goes back to the list.
- */
+import AppPage from "#brand/blocks/app/shell/app-page.astro";
+import AppPageHeader from "#brand/blocks/app/shell/app-page-header.astro";
+import DetailList from "#brand/blocks/app/details/detail-list.astro";
+import DetailSection from "#brand/blocks/app/details/detail-section.astro";
+import ConfirmAction from "#brand/blocks/app/actions/confirm-action.astro";
+import RecordSheet from "#brand/blocks/app/actions/record-sheet.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Input } from "#brand/starwind/input/index.ts";
 
 interface Props {
   member: Member;
@@ -85,7 +76,6 @@ const ROLES: Member["role"][] = ["Owner", "Admin", "Member", "Viewer"];
     </DetailSection>
   </div>
 
-  <!-- The edit panel: this page's form, which the sheet's footer submits. -->
   <RecordSheet
     title={`Edit ${member.name}`}
     description="Their name and role in the workspace."
@@ -119,11 +109,8 @@ const ROLES: Member["role"][] = ["Owner", "Admin", "Member", "Viewer"];
 
 <script>
   import { actions } from "astro:actions";
-  import { toast } from "$brand/starwind/toast";
+  import { toast } from "#brand/starwind/toast/index.ts";
 
-  // Every action answers with the contract's FormResult shape, so a refusal
-  // comes back as data ({ ok: false, message }) rather than a thrown error:
-  // both roads read the same here.
   const run = async (name: keyof typeof actions, posted: FormData) => {
     const outcome = await (actions[name] as (input: FormData) => Promise<{ data?: { ok?: boolean; message?: string }; error?: { message: string } }>)(posted);
     if (outcome.error) throw new Error(outcome.error.message);
@@ -131,9 +118,6 @@ const ROLES: Member["role"][] = ["Owner", "Admin", "Member", "Viewer"];
     return outcome.data;
   };
 
-  // The edit sheet opens from the header's "Edit" (the drawer runtime opens
-  // from a trigger), and its fields mark it dirty as they move off the
-  // record. The name is required: an empty submit is refused under the field.
   document.addEventListener("click", (event) => {
     if (!(event.target as HTMLElement | null)?.closest("[data-open-edit]")) return;
     document.querySelector<HTMLElement>("[data-slot-wrap='record-sheet'] [data-sheet-trigger]")?.click();
@@ -142,7 +126,6 @@ const ROLES: Member["role"][] = ["Owner", "Admin", "Member", "Viewer"];
   for (const content of document.querySelectorAll<HTMLElement>("[data-edit-sheet]")) {
     const sheet = content.closest<HTMLElement>("[data-slot-wrap='record-sheet']");
     if (!sheet) continue;
-    // The record as the server rendered it; the fields move off it.
     const was = sheet.querySelector<HTMLInputElement>("#edit-name")?.value ?? "";
     const wasRole = sheet.querySelector<HTMLSelectElement>("#edit-role")?.value ?? "";
     const mark = () => {
@@ -169,7 +152,6 @@ const ROLES: Member["role"][] = ["Owner", "Admin", "Member", "Viewer"];
       form.querySelector<HTMLInputElement>("#edit-name")?.focus();
       return;
     }
-    // Post it through the action, toast, and land back on the record.
     event.preventDefault();
     const sheet = document.querySelector<HTMLElement>("[data-slot-wrap='record-sheet']");
     if (sheet) sheet.dataset.pending = "true";
@@ -183,7 +165,6 @@ const ROLES: Member["role"][] = ["Owner", "Admin", "Member", "Viewer"];
     window.setTimeout(() => window.location.reload(), 600);
   });
 
-  // Removal asks first (ConfirmAction), then posts and goes back to the list.
   document.addEventListener("confirm", async (event) => {
     const root = event.target as HTMLElement | null;
     if (!root?.matches("[data-member-remove]")) return;

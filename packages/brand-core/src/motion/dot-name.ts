@@ -1,8 +1,6 @@
 /*
- * A word set in a 5×7 dot font (lowercase, digits and a few marks), drawn on
- * a canvas. When it scrolls into view the dots fly in from a seeded scatter,
- * left to right; afterwards the dots near the cursor push away and light up
- * in the accent color. Still for reduced motion.
+ * A word in a 5×7 dot font on a canvas. On scroll-in the dots fly in from a seeded scatter;
+ * afterwards dots near the cursor push away and light in the accent color. Still for reduced motion.
  */
 import { onThemeChange, reducedMotion } from "./canvas"
 

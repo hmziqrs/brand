@@ -1,5 +1,3 @@
-// A docs page opens DocsReference on its own page. A slug that matches
-// nothing 404s.
 import { docsSite } from '#lib/content.js';
 import { error } from '@sveltejs/kit';
 

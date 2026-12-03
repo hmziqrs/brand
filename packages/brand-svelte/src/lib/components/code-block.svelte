@@ -1,13 +1,12 @@
-<!--
-  A block of code in a thin outline, no fill. A label or tabs sit in a bar
-  above it, with the copy button on the right.
--->
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
 	import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize.js";
 	import { nextCodeId } from "./code-id.js";
 	import CodeTokens from "./code-tokens.svelte";
 	import CopyButton from "./copy-button.svelte";
+
+	const t = brandStrings();
 
 	let {
 		code = "",
@@ -46,7 +45,7 @@
 			<div class="flex h-10 items-center justify-between gap-4 border-b pr-1.5 pl-3.5">
 				<div class="flex min-w-0 items-center gap-2.5">
 					{#if files}
-						<div role="tablist" aria-label="Versions" class="-ml-2 flex gap-1">
+						<div role="tablist" aria-label={t.code.versions} class="-ml-2 flex gap-1">
 							{#each files as f, i (f.label)}
 								<button
 									type="button"
@@ -76,8 +75,6 @@
 			<CopyButton text={current.code} />
 		</div>
 	{/if}
-	<!-- Focusable, so code wider than the box can be scrolled from the keyboard.
-	     Nothing may sit between <pre> and <code>: inside a pre, whitespace renders. -->
 	<pre
 		id={`${id}-panel`}
 		role={files ? "tabpanel" : undefined}

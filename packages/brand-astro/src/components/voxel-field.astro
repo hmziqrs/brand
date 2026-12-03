@@ -1,12 +1,5 @@
 ---
-import { cn } from "$brand/utils";
-
-/*
- * An isometric field of voxel columns in the page's grays that rises into
- * an oxide ridge under the cursor over the nearest [data-pointer-host], and
- * drifts on its own while the cursor is away. Fills its positioned parent.
- * Still for reduced motion.
- */
+import { cn } from "#brand/utils.ts";
 
 interface Props {
   /** Half a column's width, in pixels. */
@@ -29,22 +22,10 @@ const { size = 22, reach = 115, lift = 58, quiet = false, class: className } = A
 
 <script>
   import { mountVoxelField } from "@hmziq/brand-core/motion/voxel-field";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const fields = new WeakMap<HTMLElement, () => void>();
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='voxel-field']")) {
-      const canvas = root.querySelector("canvas");
-      if (canvas && !fields.has(root)) fields.set(root, mountVoxelField(canvas, JSON.parse(root.dataset.options ?? "{}")));
-    }
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='voxel-field']")) {
-      fields.get(root)?.();
-      fields.delete(root);
-    }
+  mountEach<HTMLElement>("[data-slot='voxel-field']", (root) => {
+    const canvas = root.querySelector("canvas");
+    if (canvas) return mountVoxelField(canvas, JSON.parse(root.dataset.options ?? "{}"));
   });
 </script>

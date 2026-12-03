@@ -1,5 +1,3 @@
-<!-- A trend over time as an orange line and area, the previous period dashed behind it. Hover or
-     the arrow keys show a day's numbers; the chart fits its box's width. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { monotonePath, niceTicks } from "@hmziq/brand-core/charts";

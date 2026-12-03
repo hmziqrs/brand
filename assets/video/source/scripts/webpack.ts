@@ -1,8 +1,5 @@
-// The bundle's one extra rule: theme.css must arrive as text, because the
-// color resolver runs in the browser and reads the real tokens there. Remotion
-// already ships fonts and images as URLs; its own .css rule would push the
-// theme through style-loader instead, so that rule steps aside for this one
-// file. Shared by remotion studio (remotion.config.ts) and the render scripts.
+// theme.css must load as text: the color resolver reads real tokens in the browser. Remotion's own .css rule would route it
+// through style-loader, so that rule steps aside for this file. Shared by remotion.config.ts and the render scripts.
 import type { WebpackConfiguration } from "@remotion/bundler"
 
 const theme = /brand-core[/\\]theme\.css$/

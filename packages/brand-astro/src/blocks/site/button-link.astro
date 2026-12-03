@@ -1,8 +1,6 @@
 ---
 import type { ComponentProps } from "astro/types";
-import { Button } from "$brand/starwind/button";
-
-/* A Starwind button rendered as a link. */
+import { Button } from "#brand/starwind/button/index.ts";
 
 interface Props extends Omit<ComponentProps<typeof Button>, "as" | "href"> {
   href: string;

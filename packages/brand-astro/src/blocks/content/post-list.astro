@@ -1,52 +1,98 @@
 ---
-import { cn } from "$brand/utils";
-import EmptyNote from "$brand/blocks/site/empty-note.astro";
-import LineArt from "$brand/components/line-art.astro";
+/*
+ * A list of posts. `cards`: outline cards, the first one featured.
+ * `pictures`: picture cards, each with its cover or its line drawing, the
+ * first one as a split lead with `lead`. `list`, `archive`, `rows`: lines.
+ * An empty list shows its empty note.
+ */
+import { artFor } from "@hmziq/brand-core/motion/line-art";
+import { isoDate } from "@hmziq/brand-core/format";
+import * as recipes from "@hmziq/brand-core/recipes";
 import type { Tone } from "@hmziq/brand-core/tones";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { HeadingLevel, PostItem, Root } from "#brand/types.ts";
+import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import LineArt from "#brand/components/line-art.astro";
+import PictureCard from "#brand/components/picture-card.astro";
 import PostCard from "./post-card.astro";
 import PostMeta from "./post-meta.astro";
-import type { PostItem } from "./types";
 
-/*
- * A blog's posts. `cards` (the default) is the lab's blog index: the newest
- * post large with its own rings, the rest as cards in a grid. `list` is a
- * row per post, `archive` a compact line per post, for pages with many.
- * `rows` numbers each post in a big row with its meta at the end; pointing
- * at a row floats its drawing beside the cursor.
- *
- * The list ships no script but the rows' preview: it renders every post,
- * each carrying its topic and its searchable text, and an empty note that
- * starts hidden. The page that adds a SearchBox or TopicChips listens to
- * them and shows, hides and filters the posts — the way the lab's blog
- * index filters in React. With `promote`, `cards` also renders every post
- * as the featured card, all hidden but the first, so a page's filter can
- * feature the first post it leaves, as the Svelte list does by rendering
- * again.
- */
+type Props = Root<
+  "div",
+  {
+    posts: readonly PostItem[];
+    /** `cards` (default), `list`, `archive`, `rows` or `pictures`. */
+    variant?: "cards" | "list" | "archive" | "rows" | "pictures";
+    /** Pictures: the first post as a wide lead beside its picture. */
+    lead?: boolean;
+    /** Pictures: how many columns from lg up. */
+    columns?: 2 | 3;
+    /** Pictures: the cards' heading level; default h3. */
+    as?: HeadingLevel;
+    /** Cards: every post can be the featured one, for a search or filter to pick. */
+    promote?: boolean;
+    /** What an empty list says. Default: the site's `strings.post.empty`. */
+    empty?: string;
+    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
+    tone?: (topic: string) => Tone | undefined;
+  }
+>;
 
-interface Props {
-  posts: PostItem[];
-  /** `cards` (default), `list`, `archive` or `rows`. */
-  variant?: "cards" | "list" | "archive" | "rows";
-  /** The topic's color, for the tags and the featured card's rings. */
-  tone?: (topic: string) => Tone | undefined;
-  /** The empty note's words, when a search or a topic finds nothing. */
-  empty?: string;
-  /** For `cards`: every post ready as the featured card too, for a page that filters. */
-  promote?: boolean;
-  class?: string;
-}
+const {
+  posts,
+  variant = "cards",
+  lead = false,
+  columns = 3,
+  as = "h3",
+  tone,
+  empty = site.strings.post.empty,
+  promote = false,
+  class: className,
+  ...rest
+} = Astro.props;
 
-const { posts, variant = "cards", tone, empty = "No posts match that. Try another word or topic.", promote = false, class: className } = Astro.props;
-
-const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""}`.toLowerCase();
+const none = posts.length === 0;
+const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""} ${(post.tags ?? []).join(" ")}`.toLowerCase();
+const datetime = (post: PostItem) => {
+  const iso = isoDate(post.date);
+  return /^\d{4}-\d{2}(-\d{2})?$/.test(iso) ? iso : undefined;
+};
+const art = (post: PostItem) => post.art ?? artFor(post.href ?? post.title);
+const first = posts[0];
+const others = lead ? posts.slice(1) : posts;
+const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
 ---
 
 {
-  variant === "cards" && promote ? (
-    <div data-slot="post-list" data-variant={variant} data-promote class={cn("flex flex-col", className)}>
+  variant === "pictures" ? (
+    <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-14", className)} {...rest}>
+      {lead && first && (
+        <div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
+          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={as} size="xl" layout="split" picture="end" more={site.strings.post.read} loading="eager" class="w-full">
+            <PostMeta slot="head" post={first} tone={tone} link={false} />
+          </PictureCard>
+        </div>
+      )}
+      {others.length > 0 && (
+        <div class={cn("grid gap-x-6 gap-y-12", grid)}>
+          {others.map((post) => (
+            <div data-post data-topic={post.topic} data-search={searchable(post)} class="flex min-w-0">
+              <PictureCard title={post.title} summary={post.summary} image={post.cover} art={art(post)} href={post.href} as={as} class="w-full">
+                <PostMeta slot="head" post={post} tone={tone} link={false} />
+              </PictureCard>
+            </div>
+          ))}
+        </div>
+      )}
+      <div data-empty hidden={!none}>
+        <EmptyNote>{empty}</EmptyNote>
+      </div>
+    </div>
+  ) : variant === "cards" && promote ? (
+    <div data-slot="post-list" data-variant={variant} data-promote class={cn("flex flex-col", className)} {...rest}>
       {posts.map((post, i) => (
-        <div data-lead={i} data-topic={post.topic} data-search={`${post.title} ${post.summary ?? ""} ${(post.tags ?? []).join(" ")}`.toLowerCase()} hidden={i !== 0} class="contents">
+        <div data-lead={i} data-topic={post.topic} data-search={searchable(post)} hidden={i !== 0} class="contents">
           <PostCard post={post} featured tone={tone} />
         </div>
       ))}
@@ -57,13 +103,13 @@ const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""}`.toL
           </div>
         ))}
       </div>
-      <div data-empty hidden>
+      <div data-empty hidden={!none}>
         <EmptyNote>{empty}</EmptyNote>
       </div>
     </div>
   ) : variant === "cards" ? (
-    <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-      <PostCard post={posts[0]} featured tone={tone} />
+    <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)} {...rest}>
+      {first && <PostCard post={first} featured tone={tone} />}
       {posts.length > 1 && (
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {posts.slice(1).map((post) => (
@@ -71,72 +117,80 @@ const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""}`.toL
           ))}
         </div>
       )}
-      <div data-empty hidden>
+      <div data-empty hidden={!none}>
         <EmptyNote>{empty}</EmptyNote>
       </div>
     </div>
   ) : variant === "rows" ? (
-    <div data-slot="post-list" data-variant={variant} data-line-art-host role="presentation" class={cn("relative", className)}>
-      <ul class="border-t border-border">
-        {posts.map((post, i) => (
-          <li data-post data-topic={post.topic} data-search={searchable(post)}>
-            <a
-              href={post.href}
-              data-row={i}
-              class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
-            >
-              <span class="font-mono text-sm text-primary tabular-nums">{String(post.number ?? i + 1).padStart(2, "0")}</span>
-              <span class="text-[1.25rem] leading-snug font-medium tracking-[-0.02em] text-balance text-foreground group-hover:underline group-hover:decoration-primary group-hover:decoration-1 group-hover:underline-offset-4 sm:text-[1.5rem]">{post.title}</span>
-              <PostMeta post={post} tone={tone} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div
-        data-preview
-        aria-hidden="true"
-        hidden
-        class="pointer-events-none absolute top-0 left-0 z-10 hidden aspect-[16/10] w-72 overflow-hidden rounded-xl bg-background shadow-xl ring-1 ring-foreground/15 md:block"
-        style="transform: translate3d(0px, 0px, 0); transition: transform 240ms cubic-bezier(0.2, 0.7, 0.1, 1);"
-      >
-        {posts.map((post, i) =>
-          post.art ? (
-            <span data-art={i} hidden>
-              <LineArt kind={post.art} held />
-            </span>
-          ) : null,
-        )}
-      </div>
-      <div data-empty hidden>
+    <div data-slot="post-list" data-variant={variant} data-line-art-host class={cn("relative", className)} {...rest}>
+      {!none && (
+        <ul class="border-t border-border">
+          {posts.map((post, i) => (
+            <li data-post data-topic={post.topic} data-search={searchable(post)}>
+              <a
+                href={post.href}
+                data-row={i}
+                class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
+              >
+                <span class={cn("text-sm", recipes.type.number)}>{String(post.number ?? i + 1).padStart(2, "0")}</span>
+                <span class="text-[1.25rem] leading-snug font-medium text-balance text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline sm:text-[1.5rem]">{post.title}</span>
+                <PostMeta post={post} tone={tone} link={false} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!none && (
+        <div
+          data-preview
+          aria-hidden="true"
+          hidden
+          class="pointer-events-none absolute top-0 left-0 z-10 hidden aspect-[16/10] w-72 overflow-hidden rounded-xl bg-background shadow-xl ring-1 ring-foreground/15 md:block"
+          style="transform: translate3d(0px, 0px, 0); transition: transform 240ms cubic-bezier(0.2, 0.7, 0.1, 1);"
+        >
+          {posts.map((post, i) =>
+            post.art ? (
+              <span data-art={i} hidden>
+                <LineArt kind={post.art} held />
+              </span>
+            ) : null,
+          )}
+        </div>
+      )}
+      <div data-empty hidden={!none}>
         <EmptyNote>{empty}</EmptyNote>
       </div>
     </div>
   ) : (
-    <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-      <ul class={cn("flex flex-col border-t", variant === "archive" && "text-[0.9375rem]")}>
-        {posts.map((post) =>
-          variant === "list" ? (
-            <li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
-              <a href={post.href} class="grid gap-1.5 py-5 no-underline outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
-                <PostMeta post={post} tone={tone} />
-                <span class="flex min-w-0 flex-col gap-1.5">
-                  <span class="text-[1.0625rem] leading-snug font-medium">{post.title}</span>
-                  {post.summary && <span class="text-[0.9rem] leading-relaxed text-muted-foreground">{post.summary}</span>}
-                </span>
-              </a>
-            </li>
-          ) : (
-            <li data-post data-topic={post.topic} data-search={searchable(post)}>
-              <a href={post.href} class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
-                <span class="min-w-24 text-[0.8125rem] tabular-nums text-muted-foreground">{post.date}</span>
-                <span class="font-medium">{post.title}</span>
-                {post.topic && <span class="ml-auto text-[0.8125rem] text-muted-foreground">{post.topic}</span>}
-              </a>
-            </li>
-          ),
-        )}
-      </ul>
-      <div data-empty hidden>
+    <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)} {...rest}>
+      {!none && (
+        <ul class={cn("flex flex-col border-t", variant === "archive" && "text-[0.9375rem]")}>
+          {posts.map((post) =>
+            variant === "list" ? (
+              <li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
+                <a href={post.href} class="group grid gap-1.5 py-5 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
+                  <PostMeta post={post} tone={tone} link={false} />
+                  <span class="flex min-w-0 flex-col gap-1.5">
+                    <span class="text-[1.0625rem] leading-snug font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
+                    {post.summary && <span class="text-[0.9rem] leading-relaxed text-muted-foreground">{post.summary}</span>}
+                  </span>
+                </a>
+              </li>
+            ) : (
+              <li data-post data-topic={post.topic} data-search={searchable(post)}>
+                <a href={post.href} class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                  <time datetime={datetime(post)} class="min-w-24 text-[0.8125rem] text-muted-foreground tabular-nums">
+                    {site.date(post.date)}
+                  </time>
+                  <span class="font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
+                  {post.topic && <span class="ml-auto text-[0.8125rem] text-muted-foreground">{site.topicLabel(post.topic)}</span>}
+                </a>
+              </li>
+            ),
+          )}
+        </ul>
+      )}
+      <div data-empty hidden={!none}>
         <EmptyNote>{empty}</EmptyNote>
       </div>
     </div>
@@ -144,13 +198,11 @@ const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""}`.toL
 }
 
 <script>
+  // Rows: the hovered row's drawing floats beside the cursor. Wired once per page through core's mountEach.
+  import { mountEach } from "@hmziq/brand-core/page";
   import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
 
-  const ready = new WeakSet<HTMLElement>();
-
-  function init(root: HTMLElement) {
-    if (ready.has(root)) return;
-    ready.add(root);
+  mountEach<HTMLElement>("[data-slot='post-list'][data-variant='rows']", (root) => {
     const preview = root.querySelector<HTMLElement>("[data-preview]");
     if (!preview) return;
     if (reducedMotion()) preview.style.transition = "none";
@@ -164,22 +216,29 @@ const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""}`.toL
       }
       preview.hidden = !(fine && any);
     };
-    root.addEventListener("pointermove", (event) => {
+    const move = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       const r = root.getBoundingClientRect();
       preview.style.transform = `translate3d(${Math.min(event.clientX - r.left + 28, r.width - 300)}px, ${event.clientY - r.top - 196}px, 0)`;
-    });
-    root.addEventListener("pointerleave", () => show(undefined));
-    for (const a of root.querySelectorAll<HTMLElement>("a[data-row]")) {
-      a.addEventListener("pointerenter", () => show(a.dataset.row));
-      a.addEventListener("focus", () => show(a.dataset.row));
-      a.addEventListener("blur", () => show(undefined));
+    };
+    const leave = () => show(undefined);
+    const enter = (event: Event) => show((event.currentTarget as HTMLElement).dataset.row);
+    const rows = [...root.querySelectorAll<HTMLElement>("a[data-row]")];
+    root.addEventListener("pointermove", move);
+    root.addEventListener("pointerleave", leave);
+    for (const a of rows) {
+      a.addEventListener("pointerenter", enter);
+      a.addEventListener("focus", enter);
+      a.addEventListener("blur", leave);
     }
-  }
-
-  const initAll = () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='post-list'][data-variant='rows']")) init(root);
-  };
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
+    return () => {
+      root.removeEventListener("pointermove", move);
+      root.removeEventListener("pointerleave", leave);
+      for (const a of rows) {
+        a.removeEventListener("pointerenter", enter);
+        a.removeEventListener("focus", enter);
+        a.removeEventListener("blur", leave);
+      }
+    };
+  });
 </script>

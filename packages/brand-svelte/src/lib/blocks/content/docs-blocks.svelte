@@ -1,6 +1,3 @@
-<!-- A docs page's blocks, rendered with the kit's own pieces: paragraphs and headings, code samples with tabs, lists
-     with the orange marker, tables, callouts, the install switch and quotes. A callout holds more blocks, a list
-     item may hold a code sample, and links inside the text are the page's own. -->
 <script lang="ts">
 	import { createRawSnippet } from "svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";

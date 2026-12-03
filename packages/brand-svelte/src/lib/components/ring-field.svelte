@@ -1,6 +1,3 @@
-<!-- A hero stage: thin rings off two edges, one of them oxide, and a few faint stars. Moving the
-     pointer anywhere on the page drifts the stars one way and the rings the other. The quietest
-     stage. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { driftRingField, isAccentRing, ringFieldSets, ringFieldStars, setTransform, starAt } from "@hmziq/brand-core/motion/ring-field";

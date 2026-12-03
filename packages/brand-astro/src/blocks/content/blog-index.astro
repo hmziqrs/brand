@@ -1,49 +1,54 @@
 ---
-import { cn } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
-import PageIntro from "$brand/blocks/site/page-intro.astro";
-import SearchBox from "$brand/blocks/site/search-box.astro";
-import TopicChips from "$brand/blocks/site/topic-chips.astro";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { PostItem, Root } from "#brand/types.ts";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SearchBox from "#brand/blocks/site/search-box.astro";
+import TopicChips from "#brand/blocks/site/topic-chips.astro";
 import PostList from "./post-list.astro";
-import type { PostItem, TopicTone } from "./types";
+import type { TopicTone } from "./types";
 
-/*
- * A blog's index inside a product site, on the wide Container: the page
- * intro (its `title` and `lede` slots), a search box and the topic chips in
- * their colors, then the PostList with the newest post featured in its
- * rings. The search (titles, summaries and tags) and the topic narrow the
- * posts as you type and pick, and the first post left takes the featured
- * card.
- */
+type Props = Root<
+  "section",
+  {
+    posts: readonly PostItem[];
+    topics: readonly string[];
+    /** The page's h1; the `title` slot still works. */
+    title?: string;
+    /** The paragraph under the title; the `lede` slot still works. */
+    lede?: string;
+    /** The search field's label. Default: the site's `strings.topics.search`. */
+    search?: string;
+    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
+    tone?: TopicTone;
+  }
+>;
 
-interface Props {
-  /** Every post, newest first. */
-  posts: PostItem[];
-  /** The blog's topics, in the order the chips show them. */
-  topics: string[];
-  /** The topic's color, for the chips, the tags and the featured card's rings. */
-  tone?: TopicTone;
-  /** The search box's label and placeholder. */
-  search?: string;
-  class?: string;
-}
-
-const { posts, topics, tone, search = "Search posts", class: className } = Astro.props;
+const { posts, topics, title, lede, tone, search = site.strings.topics.search, class: className, ...rest } = Astro.props;
+const toneOf = (topic: string) => tone?.(topic) ?? site.topicTone(topic);
+const all = site.strings.topics.all;
 ---
 
-<section data-slot="blog-index" class={cn("pt-14 pb-28 md:pt-20 md:pb-36", className)}>
+<section data-slot="blog-index" data-all={all} class={cn("pt-14 pb-28 md:pt-20 md:pb-36", className)} {...rest}>
   <Container size="wide">
-    <PageIntro class="max-w-2xl">
-      <Fragment slot="title"><slot name="title" /></Fragment>
-      {Astro.slots.has("lede") && <Fragment slot="lede"><slot name="lede" /></Fragment>}
-    </PageIntro>
+    {
+      title !== undefined ? (
+        <PageIntro title={title} lede={lede} />
+      ) : (
+        <PageIntro lede={lede}>
+          <Fragment slot="title"><slot name="title" /></Fragment>
+          {Astro.slots.has("lede") && <Fragment slot="lede"><slot name="lede" /></Fragment>}
+        </PageIntro>
+      )
+    }
   </Container>
   <Container size="wide" class="mt-12">
     <div class="mb-7 flex flex-wrap items-center gap-3">
       <div data-blog-index-search class="contents">
         <SearchBox label={search} class="w-auto min-w-64" />
       </div>
-      <TopicChips items={["All", ...topics]} value="All" tone={(t) => (t === "All" ? undefined : tone?.(t))} />
+      <TopicChips items={[all, ...topics]} value={all} tone={(t) => (t === all ? undefined : toneOf(t))} />
     </div>
     <PostList posts={posts} tone={tone} promote />
   </Container>
@@ -54,12 +59,13 @@ const { posts, topics, tone, search = "Search posts", class: className } = Astro
     const list = root.querySelector<HTMLElement>("[data-slot='post-list']");
     if (!list) return;
     const q = (root.querySelector<HTMLInputElement>("[data-blog-index-search] input")?.value ?? "").trim().toLowerCase();
-    const topic = root.querySelector<HTMLElement>("[data-slot='topic-chips']")?.dataset.value ?? "All";
+    const all = root.dataset.all ?? "";
+    const topic = root.querySelector<HTMLElement>("[data-slot='topic-chips']")?.dataset.value ?? all;
     let lead = -1;
     let shown = 0;
     for (const el of list.querySelectorAll<HTMLElement>("[data-lead]")) {
       const i = Number(el.dataset.lead);
-      const hit = (topic === "All" || el.dataset.topic === topic) && (!q || (el.dataset.search ?? "").includes(q));
+      const hit = (topic === all || el.dataset.topic === topic) && (!q || (el.dataset.search ?? "").includes(q));
       if (hit && lead < 0) lead = i;
       el.hidden = !(hit && i === lead);
       list.querySelector<HTMLElement>(`[data-rest="${i}"]`)?.toggleAttribute("hidden", !hit || i === lead);

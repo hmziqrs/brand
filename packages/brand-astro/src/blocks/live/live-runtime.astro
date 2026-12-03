@@ -1,6 +1,6 @@
 <script>
   import { liveTileSnapshot, liveChartPath, previewPackets, startLiveDemo, playbackLabels, type LiveTileKind, type LiveTileSnapshot } from "@hmziq/brand-core/live";
-  const mounted = new Map<HTMLElement, () => void>();
+  import { mountEach } from "@hmziq/brand-core/page";
   function number(root: Element, value: number) {
     const text = new Intl.NumberFormat("en-US").format(value);
     if (root.getAttribute("data-number") === text) return;
@@ -70,26 +70,19 @@
           people.replaceChildren(...children); people.dataset.people = snapshot.people.map((person) => person.id).join(",");
         }
   }
-  function init() {
-    for (const [root, destroy] of mounted) if (!root.isConnected) { destroy(); mounted.delete(root); }
-    document.querySelectorAll<HTMLElement>("[data-live-player]").forEach((root) => {
-      if (mounted.has(root)) return;
-      const kind = root.dataset.kind as LiveTileKind;
-      const pause = root.querySelector<HTMLButtonElement>("[data-live-pause]");
-      const controller = startLiveDemo(root, (elapsed) => {
-        const snapshot = liveTileSnapshot(kind, elapsed);
-        const targets = root.dataset.liveGroup ? Array.from(document.querySelectorAll<HTMLElement>(`[data-live-group="${CSS.escape(root.dataset.liveGroup)}"]`)) : [root];
-        for (const target of targets) paint(target, snapshot);
-      }, (state) => {
-        root.dataset.playback = state;
-        pause?.setAttribute("aria-label", playbackLabels[state]);
-        root.querySelectorAll<SVGElement>("[data-live-icon]").forEach((icon) => icon.classList.toggle("hidden", icon.dataset.liveIcon !== (state === "complete" ? "replay" : state === "running" || state === "waiting" ? "pause" : "play")));
-      }, root.dataset.autoplay === "true", kind === "build" ? "task" : "stream");
-      const toggle = () => controller.toggle(); pause?.addEventListener("click", toggle);
-      mounted.set(root, () => { controller.destroy(); pause?.removeEventListener("click", toggle); });
-    });
-  }
-  init();
-  document.addEventListener("astro:page-load", init);
-  document.addEventListener("astro:before-swap", () => { for (const destroy of mounted.values()) destroy(); mounted.clear(); });
+  mountEach<HTMLElement>("[data-live-player]", (root) => {
+    const kind = root.dataset.kind as LiveTileKind;
+    const pause = root.querySelector<HTMLButtonElement>("[data-live-pause]");
+    const controller = startLiveDemo(root, (elapsed) => {
+      const snapshot = liveTileSnapshot(kind, elapsed);
+      const targets = root.dataset.liveGroup ? Array.from(document.querySelectorAll<HTMLElement>(`[data-live-group="${CSS.escape(root.dataset.liveGroup)}"]`)) : [root];
+      for (const target of targets) paint(target, snapshot);
+    }, (state) => {
+      root.dataset.playback = state;
+      pause?.setAttribute("aria-label", playbackLabels[state]);
+      root.querySelectorAll<SVGElement>("[data-live-icon]").forEach((icon) => icon.classList.toggle("hidden", icon.dataset.liveIcon !== (state === "complete" ? "replay" : state === "running" || state === "waiting" ? "pause" : "play")));
+    }, root.dataset.autoplay === "true", kind === "build" ? "task" : "stream");
+    const toggle = () => controller.toggle(); pause?.addEventListener("click", toggle);
+    return () => { controller.destroy(); pause?.removeEventListener("click", toggle); };
+  });
 </script>

@@ -1,4 +1,3 @@
-<!-- A post's topic tag and its date, on a card or under the post's own title. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Tag from "$brand/components/tag.svelte";

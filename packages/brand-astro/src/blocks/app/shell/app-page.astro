@@ -1,11 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
-
-/*
- * The page inside the shell: one centered column with the app padding.
- * Settings and forms take "narrow"; everything else takes the default.
- */
+import { cn } from "#brand/utils.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   width?: "default" | "narrow";

@@ -77,11 +77,11 @@
 <Story name="Label input" asChild>
 	<div class="flex w-80 flex-col gap-3">
 		<label class="flex flex-col rounded-lg border bg-card px-3 pt-2 pb-2.5 focus-within:border-primary">
-			<span class="text-[0.6875rem] font-medium tracking-wide text-muted-foreground uppercase">Work email</span>
+			<span class="text-xs font-medium text-muted-foreground">Work email</span>
 			<input value="ada@hmziq.dev" class="bg-transparent text-sm outline-none" />
 		</label>
 		<label class="flex flex-col rounded-lg border border-destructive/60 bg-card px-3 pt-2 pb-2.5">
-			<span class="text-[0.6875rem] font-medium tracking-wide text-destructive uppercase">Company</span>
+			<span class="text-xs font-medium text-destructive">Company</span>
 			<input placeholder="Required" class="bg-transparent text-sm outline-none" />
 		</label>
 	</div>

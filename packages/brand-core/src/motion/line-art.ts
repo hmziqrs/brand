@@ -1,8 +1,6 @@
 /*
- * Line drawings for picture cards: twenty kinds of thin-line pictures in a
- * 320×200 box, eight of them the post drawings a blog puts on its cards and
- * covers. The part nearest the cursor lights in oxide; at rest, and for
- * reduced motion, each kind shows its resting picture.
+ * Thin-line pictures for picture cards in a 320×200 box; the part nearest the cursor lights
+ * in oxide. Reduced motion and rest show each kind's resting picture.
  */
 
 /** The post drawings: a laptop, a request client, modules, a plan beside its code, a queue, tools, a media pipeline and endpoints. */
@@ -13,6 +11,25 @@ export type LineArtKind = "lanes" | "rings" | "fan" | "bars" | "window" | "surfa
 export const postArtKinds: PostArtKind[] = ["laptop", "request", "modules", "plan", "queue", "tools", "pipeline", "endpoints"]
 
 export const lineArtKinds: LineArtKind[] = ["lanes", "rings", "fan", "bars", "window", "surfaces", "phone", "webview", "native", "edge", "database", "terminal", ...postArtKinds]
+
+/**
+ * A drawing for a post with no cover, picked from `kinds` by a seed: a number
+ * (the post's number) steps through the kinds in turn, a string (its slug or
+ * title) hashes to one. The same seed always gets the same drawing.
+ */
+export function artFor(seed: string | number, kinds: readonly LineArtKind[] = postArtKinds): LineArtKind {
+  const list = kinds.length ? kinds : postArtKinds
+  if (typeof seed === "number") {
+    const n = Number.isFinite(seed) ? Math.trunc(seed) : 0
+    return list[((n % list.length) + list.length) % list.length]
+  }
+  let h = 0x811c9dc5
+  for (const ch of seed.trim().toLowerCase()) {
+    h ^= ch.codePointAt(0) ?? 0
+    h = Math.imul(h, 0x01000193)
+  }
+  return list[(h >>> 0) % list.length]
+}
 
 /** One element of a drawing; `attrs` left undefined are absent. */
 export type LineArtShape = {

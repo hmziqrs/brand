@@ -1,13 +1,6 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import { dotNameGrid } from "@hmziq/brand-core/motion/dot-name";
-
-/*
- * A name in a dot font, as a picture with the name as its label. The dots fly
- * in from a scatter when it scrolls into view; inside a [data-pointer-host]
- * the dots near the cursor push away and light up in oxide. Still for
- * reduced motion.
- */
 
 interface Props {
   /** Lowercase letters, digits, - . > _ and ■. */
@@ -29,27 +22,13 @@ const grid = dotNameGrid(word);
 
 <script>
   import { mountDotName } from "@hmziq/brand-core/motion/dot-name";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const names = new WeakMap<HTMLElement, () => void>();
-
-  function init(root: HTMLElement) {
+  mountEach<HTMLElement>("[data-slot='dot-name']", (root) => {
     const canvas = root.querySelector("canvas");
     const ink = root.querySelector("[data-dot-ink]");
     const accent = root.querySelector("[data-dot-accent]");
     if (!canvas || !ink || !accent) return;
-    names.set(root, mountDotName(canvas, { word: root.dataset.word ?? "", ink, accent }));
-  }
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='dot-name']")) if (!names.has(root)) init(root);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='dot-name']")) {
-      names.get(root)?.();
-      names.delete(root);
-    }
+    return mountDotName(canvas, { word: root.dataset.word ?? "", ink, accent });
   });
 </script>

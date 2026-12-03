@@ -1,12 +1,5 @@
 ---
-import { cn } from "$brand/utils";
-
-/*
- * A name as a full grid of cells, the size of its box: dots draws a dot per
- * cell that swells and heats to oxide around the cursor; glyphs draws ■ □ ○ ◎
- * glyphs the cursor pushes apart. The cursor is read over the nearest
- * [data-pointer-host]. Still for reduced motion.
- */
+import { cn } from "#brand/utils.ts";
 
 interface Props {
   text: string;
@@ -34,22 +27,10 @@ const { text, label, look = "dots", pitch = 9, min = 5, cols = 140, reach = 120,
 
 <script>
   import { mountPixelName } from "@hmziq/brand-core/motion/pixel-name";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  const names = new WeakMap<HTMLElement, () => void>();
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='pixel-name']")) {
-      const canvas = root.querySelector("canvas");
-      if (canvas && !names.has(root)) names.set(root, mountPixelName(canvas, JSON.parse(root.dataset.options ?? "{}")));
-    }
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='pixel-name']")) {
-      names.get(root)?.();
-      names.delete(root);
-    }
+  mountEach<HTMLElement>("[data-slot='pixel-name']", (root) => {
+    const canvas = root.querySelector("canvas");
+    if (canvas) return mountPixelName(canvas, JSON.parse(root.dataset.options ?? "{}"));
   });
 </script>

@@ -1,9 +1,3 @@
-<!--
-  A password field with a show/hide button: the only piece of the auth forms
-  that needs JavaScript of its own. The button is type="button", so showing
-  the password never submits the form, and it says which state it's in
-  (aria-pressed) out loud.
--->
 <script lang="ts">
 	import Eye from "@lucide/svelte/icons/eye";
 	import EyeOff from "@lucide/svelte/icons/eye-off";

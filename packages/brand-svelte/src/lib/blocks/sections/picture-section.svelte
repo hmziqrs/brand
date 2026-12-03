@@ -1,5 +1,3 @@
-<!-- A section of picture cards: a SectionHead, then a PictureGrid, with filter pills when `filter` is
-     set, on the wide Container. For a body of work, a set of starting points, a list of guides. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

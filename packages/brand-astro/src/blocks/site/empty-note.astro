@@ -1,10 +1,14 @@
 ---
-import Marker from "$brand/components/marker.astro";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import Marker from "#brand/components/marker.astro";
 
-/* Shown when a search or filter finds nothing. */
+type Props = Root<"p">;
+
+const { class: className, ...rest } = Astro.props;
 ---
 
-<p class="flex items-center gap-2.5 py-8 text-muted-foreground">
+<p data-slot="empty-note" class={cn("flex items-center gap-2.5 py-8 text-muted-foreground", className)} {...rest}>
   <Marker class="text-primary" />
   <slot />
 </p>

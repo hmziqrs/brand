@@ -1,19 +1,12 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, mergeStyle, styleText } from "$brand/utils";
+import { cn, mergeStyle, styleText } from "#brand/utils.ts";
 import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
 import LogoLetters from "./logo-letters.astro";
 import LogoSquare from "./logo-square.astro";
 import "@hmziq/brand-core/logo.css";
-
-/*
- * The name in Onest 600, ending in the orange square. Every hmziq site signs
- * this way. With a `look` (from the logo tweaker) the letters, the square and
- * the plate behind them can be tuned and can move; `logo.css` in core holds
- * the movement.
- */
 
 interface Props extends Omit<HTMLAttributes<"span">, "style"> {
   name: string;

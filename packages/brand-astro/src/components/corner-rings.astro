@@ -1,22 +1,14 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, styleText } from "$brand/utils";
+import { cn, styleText } from "#brand/utils.ts";
 import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";
 import RingCircles from "./ring-circles.astro";
 import "@hmziq/brand-core/rings.css";
 
-/*
- * A card's fingerprint: faint rings in its top-right corner with one ring in
- * the card's color. Put it first inside a `relative overflow-hidden` card and
- * give the card's content `relative`.
- */
-
 interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
-  /** The project's name. */
   seed: string;
   /** The accent ring's color, e.g. the project's kind: "var(--teal)". */
   color?: string;
-  /** Eight quieter rings with no dot, for cards that hold more text. */
   quiet?: boolean;
   style?: string | Record<string, string>;
 }

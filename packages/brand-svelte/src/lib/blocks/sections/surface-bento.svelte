@@ -1,6 +1,3 @@
-<!-- A bento of four surfaces a product or a studio ships to (a tall phone, a wide desktop, then web and
-     the terminal), each a SurfaceTile with a real AppMock on its material, beside one oxide card with
-     a status, a statement and the call to action. A SectionHead leads it on the wide Container. -->
 <script lang="ts" module>
 	export type Surface = {
 		title: string;
@@ -76,7 +73,7 @@
 			{#if card}
 				<article class="band-orange relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-2xl p-6 sm:p-7 lg:col-start-4 lg:row-span-2 lg:row-start-1">
 					<CornerRings seed={card.seed ?? card.title} color="var(--on-orange)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
-					{#if card.status}<p class="flex items-center gap-2 font-mono text-xs tracking-wide uppercase"><span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>{card.status}</p>{/if}
+					{#if card.status}<p class="flex items-center gap-2 text-sm font-medium"><span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>{card.status}</p>{/if}
 					<div class="flex flex-col gap-5">
 						<p class="text-section font-medium">{card.title}</p>
 						{#if card.body}<p class="text-lg leading-snug">{card.body}</p>{/if}

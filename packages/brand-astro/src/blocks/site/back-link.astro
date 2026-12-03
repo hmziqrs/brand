@@ -1,0 +1,32 @@
+---
+import { ArrowLeft } from "@lucide/astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+
+type Props = Root<
+  "a",
+  {
+    href: string;
+    /** What the link goes back to: "All posts", "Back to the blog". Default: the site's `strings.back` ("Back"). */
+    label?: string;
+  }
+>;
+
+const { href, label = site.strings.back, class: className, ...rest } = Astro.props;
+---
+
+<a
+  data-slot="back-link"
+  href={href}
+  class={cn(
+    "inline-flex w-fit items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none",
+    recipes.focusRing,
+    className,
+  )}
+  {...rest}
+>
+  <ArrowLeft class="size-4" aria-hidden="true" />
+  {label}
+</a>

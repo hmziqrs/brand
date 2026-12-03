@@ -2,68 +2,64 @@
 import { ArrowUpRight } from "@lucide/astro";
 import { siGithub } from "simple-icons";
 import { faqCount, faqNumber, faqTopics, faqWords, type FaqPageData } from "@hmziq/brand-core/faq-search";
-import { cn } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
-import ButtonLink from "$brand/blocks/site/button-link.astro";
-import SearchBox from "$brand/blocks/site/search-box.astro";
-import EmptyNote from "$brand/blocks/site/empty-note.astro";
-import Questions from "$brand/components/questions.astro";
-import Question from "$brand/components/question.astro";
-import Toc from "$brand/components/toc.astro";
-import BrandIcon from "$brand/components/brand-icon.astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+import Section from "#brand/blocks/site/section.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import SearchBox from "#brand/blocks/site/search-box.astro";
+import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import Questions from "#brand/components/questions.astro";
+import Question from "#brand/components/question.astro";
+import Toc from "#brand/components/toc.astro";
+import BrandIcon from "#brand/components/brand-icon.astro";
 import RichText from "./rich-text.astro";
 import RichBlocks from "./rich-blocks.astro";
 
-/*
- * A product's FAQ on one page: the title and lede beside a search that
- * narrows the questions and opens what matches, the topics as sticky
- * contents on the left and each topic's numbered questions on the right with
- * their full rich answers, then a card to ask on GitHub. Every question is in
- * the HTML and a script narrows them.
- */
+type Props = Root<"div", { data: FaqPageData }>;
 
-interface Props {
-  data: FaqPageData;
-  class?: string;
-}
-
-const { data, class: className } = Astro.props;
+const { data, class: className, ...rest } = Astro.props;
 const { intro, entries } = data;
 const topics = faqTopics(entries);
+const words = site.strings.faq;
+const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^https?:\/\//, ""));
 ---
 
-<div data-slot="faq-page" data-top="96" data-total={entries.length} class={cn("pt-14 pb-24 md:pt-20 md:pb-32", className)}>
-  <Container size="wide">
-    <h1 class="max-w-[14ch] text-title font-semibold text-foreground">{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>
-    <div class="mt-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-      <p class="max-w-[38rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground"><RichText text={intro.lede} /></p>
-      <div class="flex w-full max-w-[26rem] flex-col gap-2">
-        <SearchBox label="Search questions" class="h-11" />
-        <p data-faq-count class="font-mono text-[11px] tracking-[0.08em] text-foreground/70" aria-live="polite">{faqCount(entries, entries.length, "")}</p>
+<div data-slot="faq-page" data-top="96" data-total={entries.length} class={cn("flex flex-col gap-16 md:gap-20", className)} {...rest}>
+  <Section>
+    <div class="flex flex-col gap-6">
+      <h1 class={cn("max-w-[14ch]", recipes.type.title)}>{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+        <p class={cn(recipes.type.lede, "max-w-[38rem]")}><RichText text={intro.lede} /></p>
+        <div class="flex w-full max-w-[26rem] flex-col gap-2">
+          <SearchBox label={words.search} class="h-11" />
+          <p data-faq-count class={recipes.type.small} aria-live="polite">{faqCount(entries, entries.length, "")}</p>
+        </div>
       </div>
+      <p class={recipes.type.small}>{words.reviewed} <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
     </div>
-    <p class="mt-6 text-sm text-foreground/70">Reviewed <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
-  </Container>
+  </Section>
 
-  <Container size="wide" class="mt-16 md:mt-20">
-    <div class="grid gap-12 lg:grid-cols-[13rem_minmax(0,1fr)] xl:gap-16">
-      <aside aria-label="Topics" class="sticky top-[calc(var(--pages-top,0px)+2rem)] hidden self-start text-[0.875rem] lg:block">
-        <p class="mb-3 font-mono text-[11px] tracking-[0.14em] text-foreground/70 uppercase">Topics</p>
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] xl:gap-16">
+      <aside aria-label={words.topics} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-[0.875rem] lg:block">
+        <p class={cn("mb-3", recipes.type.label)}>{words.topics}</p>
         <Toc items={topics.map((t) => ({ id: t.id, label: t.topic }))} current={topics[0]?.id} />
       </aside>
 
       <div class="flex min-w-0 flex-col gap-14">
         {
           topics.map((t) => (
-            <section id={t.id} data-faq-topic aria-labelledby={`${t.id}-h`} class="scroll-mt-28">
-              <h2 id={`${t.id}-h`} class="flex items-baseline gap-3 border-b border-border pb-3 font-mono text-xs tracking-[0.14em] text-primary uppercase">
+            <section id={t.id} data-faq-topic aria-labelledby={`${t.id}-h`} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)]">
+              <h2 id={`${t.id}-h`} class={cn("flex items-baseline gap-3 border-b border-border pb-3", recipes.type.kicker)}>
                 {t.topic}
-                <span data-faq-topic-count class="text-foreground/60">{t.items.length}</span>
+                <span data-faq-topic-count class="text-muted-foreground tabular-nums">{t.items.length}</span>
               </h2>
               <Questions class="max-w-none">
                 {t.items.map((e) => (
                   <div data-faq-question data-words={faqWords(e)} data-first={e.id === entries[0].id ? "" : undefined}>
-                    <Question id={e.id} number={faqNumber(entries, e.id)} open={e.id === entries[0].id} class="scroll-mt-28 [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
+                    <Question id={e.id} number={faqNumber(entries, e.id)} open={e.id === entries[0].id} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
                       <span slot="question" class="text-[1.125rem] leading-snug text-foreground">{e.q}</span>
                       <RichBlocks blocks={e.blocks} class="pt-1" />
                     </Question>
@@ -74,28 +70,29 @@ const topics = faqTopics(entries);
           ))
         }
         <div data-faq-empty hidden>
-          <EmptyNote>No questions match “<span data-faq-query></span>”. Try another word.</EmptyNote>
+          <EmptyNote>{words.empty} “<span data-faq-query></span>”. {words.emptyEnd}</EmptyNote>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-2xl p-6 ring-1 ring-foreground/10 sm:p-10">
           <div class="max-w-[34rem]">
-            <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] font-medium tracking-[-0.035em] text-foreground">{intro.close.title}</h2>
-            <p class="mt-3 text-lg leading-snug text-foreground/85">{intro.close.line}</p>
+            <h2 class={recipes.type.section}>{intro.close.title}</h2>
+            <p class={cn("mt-3", recipes.type.lede)}>{intro.close.line}</p>
           </div>
           <div class="flex flex-wrap gap-3">
-            <ButtonLink href={intro.close.primary.href} size="lg" class="px-5" target="_blank" rel="noreferrer"><BrandIcon icon={siGithub} data-icon="inline-start" />{intro.close.primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
+            <ButtonLink href={intro.close.primary.href} size="lg" class="px-5" target="_blank" rel="noopener noreferrer">{github && <BrandIcon icon={siGithub} data-icon="inline-start" />}{intro.close.primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
             <ButtonLink href={intro.close.secondary.href} size="lg" variant="outline" class="px-5">{intro.close.secondary.label}</ButtonLink>
           </div>
         </div>
       </div>
     </div>
-  </Container>
+  </Section>
 </div>
 
 <script>
   import { scrollSpy } from "@hmziq/brand-core/scroll-spy";
   import { inPage } from "@hmziq/brand-core/rich-blocks";
   import { faqNeedle } from "@hmziq/brand-core/faq-search";
+  import { mountEach } from "@hmziq/brand-core/page";
 
   const stop = new WeakMap<HTMLElement, () => void>();
 
@@ -145,17 +142,21 @@ const topics = faqTopics(entries);
     spy(root);
   }
 
-  function init(root: HTMLElement) {
-    if (root.dataset.ready) return;
-    root.dataset.ready = "true";
+  mountEach<HTMLElement>("[data-slot='faq-page']", (root) => {
     const top = Number(root.dataset.top ?? 0);
     spy(root);
-    root.addEventListener("input", (event) => {
+    const onInput = (event: Event) => {
       const field = (event.target as HTMLElement).closest<HTMLInputElement>("input[type='search']");
       if (field) narrow(root, field.value);
-    });
-    root.addEventListener("click", (event) => inPage(event, top));
-  }
-
-  for (const root of document.querySelectorAll<HTMLElement>("[data-slot='faq-page']")) init(root);
+    };
+    const onClick = (event: MouseEvent) => inPage(event, top);
+    root.addEventListener("input", onInput);
+    root.addEventListener("click", onClick);
+    return () => {
+      root.removeEventListener("input", onInput);
+      root.removeEventListener("click", onClick);
+      stop.get(root)?.();
+      stop.delete(root);
+    };
+  });
 </script>

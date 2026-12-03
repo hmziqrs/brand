@@ -1,7 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, mergeStyle, styleText } from "$brand/utils";
-import { materialForSymbol } from "@hmziq/brand-core/family";
+import { cn, mergeStyle, styleText } from "#brand/utils.ts";
+import { familyMaterial } from "@hmziq/brand-core/site";
+import { site } from "#brand/site.ts";
 import { ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
@@ -10,11 +11,11 @@ import LogoSquare from "./logo-square.astro";
 import "@hmziq/brand-core/logo.css";
 
 interface Props extends Omit<HTMLAttributes<"span">, "children" | "style"> {
-  /** The site's two-letter symbol, like Fx for freeoxide. */
+  /** The site's two-letter symbol, like Ac for Acme. */
   symbol: string;
   /** Width and height in pixels. The letters scale with it. */
   size?: number;
-  /** Override the default initiative material for this mark (`null` for bare tile). */
+  /** The shader material the tile wears (`null`: a bare tile). Default: the material of the site config's family entry with this symbol, else bare. */
   material?: string | null;
   /** A look from the logo tweaker. Leave it out for the brand's own mark. */
   look?: Partial<LogoLook>;
@@ -26,7 +27,7 @@ interface Props extends Omit<HTMLAttributes<"span">, "children" | "style"> {
 const { symbol, size = 20, material, look, paused = false, class: className, style, ...rest } = Astro.props;
 
 const l = look ? { ...logoDefaults, ...look } : undefined;
-const resolvedMaterial = material === undefined ? materialForSymbol(symbol) : material;
+const resolvedMaterial = material === undefined ? familyMaterial(symbol, site.family.sites) : material;
 const ingotSrc = resolvedMaterial ? shaderPosters[resolvedMaterial]?.src : undefined;
 const ingot = !l && resolvedMaterial && ingotSrc ? ingotStyle(resolvedMaterial, ingotSrc, size) : undefined;
 const motion = l ? logoMotion(l, [...symbol].length) : undefined;

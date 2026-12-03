@@ -1,9 +1,4 @@
 <script lang="ts">
-	// A blog post, in PostArticle's layout: the wide PostHeader with the
-	// post's drawing, the contents rail beside the reading column, the share
-	// bar, the byline and the related posts as picture cards. PostArticle
-	// takes structured sections, so the body here is the Markdown mdsvex
-	// compiled, rendered through Prose in the same column.
 	import SiteHead from '$brand/blocks/site/site-head.svelte';
 	import Container from '$brand/blocks/site/container.svelte';
 	import Prose from '$brand/blocks/site/prose.svelte';

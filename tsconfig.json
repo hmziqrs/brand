@@ -1,14 +1,7 @@
 {
   "files": [],
-  // The root solution lists every package (structure.md, "Package rules").
-  // Only brand-core is a `tsc -b` reference: plain tsc cannot check the
-  // others, because `.svelte` and `.astro` modules resolve only
-  // through their own language services (stock shadcn-svelte files re-export
-  // named members from `*.svelte`; `.astro` imports need the Astro plugin).
-  // Those packages are still type-checked, by their own tools:
-  //   packages/brand-svelte, boilerplates/svelte-app   bun run check:kit (svelte-check)
-  //   packages/brand-astro                             bun run typecheck (astro check)
-  //   boilerplates/astro-app                           its own `typecheck` script (astro check)
+  // Only brand-core is a `tsc -b` reference: plain tsc cannot check .svelte/.astro modules.
+  // Kits use their own checkers: svelte-check (check:kit) for brand-svelte and svelte-app, astro check for brand-astro and astro-app.
   "references": [
     {
       "path": "./packages/brand-core"

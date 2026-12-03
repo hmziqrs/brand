@@ -1,11 +1,13 @@
-<!-- Who wrote a post: their mark, a mono Written by over the name, and with links a hairline and the
-     places to find them, X and GitHub by their logos. -->
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
 	import { siGithub, siX } from "simple-icons";
 	import Link from "@lucide/svelte/icons/link";
+	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import Mark from "$brand/components/mark.svelte";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
+
+	const t = brandStrings();
 
 	let {
 		name,
@@ -14,7 +16,7 @@
 		/** Where to find them, each named by its label: X and GitHub show their logos. */
 		links = [],
 		/** The words over the name. */
-		label = "Written by",
+		label = t.post.writtenBy,
 		class: className,
 	}: { name: string; symbol: string; links?: { label: string; href: string }[]; label?: string; class?: string } = $props();
 
@@ -24,7 +26,7 @@
 <div data-slot="byline" class={cn("flex items-center gap-3", className)}>
 	<Mark {symbol} size={36} />
 	<div class="flex min-w-0 flex-col leading-tight">
-		<span class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">{label}</span>
+		<span class={type.label}>{label}</span>
 		<span class="mt-1 text-[0.9375rem] font-medium text-foreground">{name}</span>
 	</div>
 	{#if links.length}

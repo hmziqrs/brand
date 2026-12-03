@@ -21,16 +21,9 @@ import type { Release, ReleaseLink } from '$brand/blocks/content/types.js';
 import type { AboutEssayData, ContactDirectData, ContactPerson } from '$brand/blocks/site/company-types.js';
 import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from '$brand/blocks/site/pricing-types.js';
 
-/*
- * Example content for every page, in the shape the kit's pieces take. Every
- * word here is copy to replace: it exists to show the layout, not to say
- * anything. astro-app carries the same words in its own src/lib/example.ts;
- * keep the two in step.
- */
-
 export const site = {
 	name: 'example',
-	maker: 'by hmziq',
+	maker: 'by Example author',
 	install: 'bun add -g example-tool',
 	url: 'https://example.com'
 };
@@ -84,7 +77,6 @@ export const footerSocials = [
 	{ label: 'RSS', href: '/blog' }
 ];
 
-/** The landing page. */
 export const landing = {
 	hero: {
 		eyebrow: 'Example',
@@ -137,22 +129,20 @@ export const landing = {
 	}
 };
 
-/** The blog's topics, one color each. */
 const tones: Record<string, Tone> = { Engineering: 'blue', Design: 'purple', Notes: 'teal', 'Deep dive': 'pink' };
 export const topicTone = (topic: string): Tone | undefined => tones[topic];
 
 export const topics = ['Engineering', 'Design', 'Notes', 'Deep dive'];
 
 export const author = {
-	name: 'hmziq',
-	symbol: 'Hq',
+	name: 'Example author',
+	symbol: 'Ex',
 	links: [
 		{ label: 'GitHub', href: 'https://github.com' },
 		{ label: 'X', href: 'https://x.com' }
 	]
 };
 
-/** The changelog: newest first. */
 export const releases: Release[] = [
 	{
 		v: '0.4.0',
@@ -210,7 +200,6 @@ export const changelog = {
 	] satisfies ReleaseLink[]
 };
 
-/** The pricing page. Every number is an example. */
 const hero: PricingHeroData = {
 	title: 'Example pricing, written down before it ships.',
 	accent: 'written down before it ships.',
@@ -310,7 +299,6 @@ export const pricing = {
 	href: '/contact'
 };
 
-/** The FAQ: a few questions under four topics. */
 export const faqData: FaqPageData = {
 	intro: {
 		reviewed: '2026-10-31',
@@ -334,7 +322,6 @@ export const faqData: FaqPageData = {
 	]
 };
 
-/** The legal pages. */
 const issues = 'https://github.com';
 
 export const privacy: LegalDoc = {
@@ -403,7 +390,7 @@ export const notFoundData: NotFoundPageData = {
 const linkedin = { path: shareIcons.linkedin };
 
 const person: ContactPerson = {
-	name: 'hmziq',
+	name: 'Example author',
 	role: 'Example role',
 	years: 'Example years',
 	cv: 'https://example.com',

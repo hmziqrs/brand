@@ -1,7 +1,6 @@
 /*
- * Fine diagonal lines in the logo square's oxide, thickening toward one
- * corner through a noise mask; they bend toward the cursor over the pointer
- * host and follow a slow ghost path while it's away. Still for reduced motion.
+ * Fine diagonal lines in the logo square's oxide, thickening toward one corner through a noise
+ * mask; they bend toward the cursor. Still for reduced motion.
  */
 import { mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise } from "./canvas"
 

@@ -203,6 +203,26 @@
 			]
 		},
 		{
+			"name": "back-link",
+			"type": "registry:file",
+			"title": "back-link",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/astro@^1.48.0"
+			],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/blocks/site/back-link.astro",
+					"target": "src/components/brand/blocks/site/back-link.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "band-arcs",
 			"type": "registry:file",
 			"title": "band-arcs",
@@ -284,6 +304,7 @@
 			"title": "book-steps",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -300,6 +321,21 @@
 				{
 					"path": "src/blocks/sections/book-steps.astro",
 					"target": "src/components/brand/blocks/sections/book-steps.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "brand-dev-check",
+			"type": "registry:file",
+			"title": "brand-dev-check",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/blocks/site/brand-dev-check.astro",
+					"target": "src/components/brand/blocks/site/brand-dev-check.astro",
 					"type": "registry:file"
 				}
 			]
@@ -346,7 +382,9 @@
 			"type": "registry:file",
 			"title": "bulk-action-bar",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils"
 			],
@@ -399,12 +437,13 @@
 			"title": "byline",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
-				"@lucide/astro@^1.48.0",
-				"simple-icons@16.32.0"
+				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"@hmziq/brand-icon",
 				"@hmziq/mark",
+				"@hmziq/social-icon",
+				"@hmziq/starwind-button",
+				"@hmziq/themed-image",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -420,17 +459,11 @@
 			"type": "registry:file",
 			"title": "calm-footer",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
-				"@hmziq/container",
-				"@hmziq/diagonal-hatch",
-				"@hmziq/footer-columns",
-				"@hmziq/footer-family",
-				"@hmziq/footer-socials",
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-input",
-				"@hmziq/utils",
-				"@hmziq/wordmark"
+				"@hmziq/site-footer"
 			],
 			"files": [
 				{
@@ -560,6 +593,7 @@
 			"title": "collection-toolbar",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -664,6 +698,7 @@
 			"title": "confirm-action",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0",
 				"@starwind-ui/astro@^1.2.1"
 			],
@@ -683,11 +718,35 @@
 			]
 		},
 		{
+			"name": "consent-banner",
+			"type": "registry:file",
+			"title": "consent-banner",
+			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/astro@^1.48.0"
+			],
+			"registryDependencies": [
+				"@hmziq/icon-tile",
+				"@hmziq/starwind-button",
+				"@hmziq/starwind-switch",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/consent-banner.astro",
+					"target": "src/components/brand/components/consent-banner.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "contact-channels",
 			"type": "registry:file",
 			"title": "contact-channels",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -695,6 +754,7 @@
 				"@hmziq/content-blocks-shared",
 				"@hmziq/icon-tile",
 				"@hmziq/marker",
+				"@hmziq/social-icon",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -711,6 +771,7 @@
 			"title": "contact-direct",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -758,7 +819,9 @@
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
-			"registryDependencies": [],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
 			"files": [
 				{
 					"path": "src/blocks/content/release-list.ts",
@@ -830,17 +893,16 @@
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0",
-				"simple-icons@16.32.0"
+				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/brand-icon",
 				"@hmziq/button-link",
 				"@hmziq/container",
 				"@hmziq/content-blocks-shared",
 				"@hmziq/marker",
 				"@hmziq/picture-grid",
 				"@hmziq/release-timeline",
+				"@hmziq/social-icon",
 				"@hmziq/starwind-button",
 				"@hmziq/tag",
 				"@hmziq/utils"
@@ -858,7 +920,9 @@
 			"type": "registry:file",
 			"title": "data-state",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils"
 			],
@@ -1143,6 +1207,7 @@
 				"@hmziq/footer-family",
 				"@hmziq/footer-socials",
 				"@hmziq/pixel-name",
+				"@hmziq/tag",
 				"@hmziq/utils",
 				"@hmziq/wordmark"
 			],
@@ -1201,7 +1266,8 @@
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [],
 			"registryDependencies": [
-				"@hmziq/marker"
+				"@hmziq/marker",
+				"@hmziq/utils"
 			],
 			"files": [
 				{
@@ -1259,7 +1325,9 @@
 			"type": "registry:file",
 			"title": "experience-rail",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/site-blocks-shared",
 				"@hmziq/utils"
@@ -1285,12 +1353,12 @@
 			"registryDependencies": [
 				"@hmziq/brand-icon",
 				"@hmziq/button-link",
-				"@hmziq/container",
 				"@hmziq/empty-note",
 				"@hmziq/question",
 				"@hmziq/questions",
 				"@hmziq/rich-blocks",
 				"@hmziq/search-box",
+				"@hmziq/section",
 				"@hmziq/toc",
 				"@hmziq/utils"
 			],
@@ -1346,7 +1414,9 @@
 			"type": "registry:file",
 			"title": "fit-wordmark",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils",
 				"@hmziq/wordmark"
@@ -1383,8 +1453,11 @@
 			"type": "registry:file",
 			"title": "footer-columns",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
+				"@hmziq/tag",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -1427,12 +1500,10 @@
 			"title": "footer-socials",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
-				"@lucide/astro@^1.48.0",
-				"simple-icons@16.32.0"
+				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"@hmziq/brand-icon",
-				"@hmziq/content-blocks-shared",
+				"@hmziq/social-icon",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -1449,6 +1520,7 @@
 			"title": "forgot-password-form",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -1473,6 +1545,7 @@
 			"title": "form-actions",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -1535,7 +1608,9 @@
 			"type": "registry:file",
 			"title": "glyph-footer",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/container",
 				"@hmziq/footer-columns",
@@ -1611,6 +1686,7 @@
 				"@hmziq/footer-family",
 				"@hmziq/footer-socials",
 				"@hmziq/heat-field",
+				"@hmziq/tag",
 				"@hmziq/utils",
 				"@hmziq/wordmark"
 			],
@@ -1634,6 +1710,7 @@
 				"@hmziq/hero-lede",
 				"@hmziq/hero-notes",
 				"@hmziq/hero-title",
+				"@hmziq/rings",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -1666,7 +1743,9 @@
 			"type": "registry:file",
 			"title": "hero-lede",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils"
 			],
@@ -1685,7 +1764,8 @@
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [],
 			"registryDependencies": [
-				"@hmziq/marker"
+				"@hmziq/marker",
+				"@hmziq/utils"
 			],
 			"files": [
 				{
@@ -1700,7 +1780,9 @@
 			"type": "registry:file",
 			"title": "hero-notes",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils"
 			],
@@ -1717,7 +1799,9 @@
 			"type": "registry:file",
 			"title": "hero-title",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils"
 			],
@@ -1788,7 +1872,9 @@
 			"type": "registry:file",
 			"title": "kicker",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils"
 			],
@@ -1810,7 +1896,8 @@
 			],
 			"registryDependencies": [
 				"@hmziq/content-blocks-shared",
-				"@hmziq/tag"
+				"@hmziq/tag",
+				"@hmziq/utils"
 			],
 			"files": [
 				{
@@ -1826,10 +1913,10 @@
 			"title": "kit",
 			"description": "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.",
 			"dependencies": [
+				"@fontsource-variable/jetbrains-mono@^5.3.0",
+				"@fontsource-variable/onest@^5.3.1",
 				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0",
-				"@tailwindcss/forms@^0.5.11",
-				"simple-icons@16.32.0"
+				"@tailwindcss/forms@^0.5.11"
 			],
 			"registryDependencies": [
 				"@hmziq/about-essay",
@@ -1842,11 +1929,13 @@
 				"@hmziq/app-table-frame",
 				"@hmziq/auth-app-blocks-shared",
 				"@hmziq/auth-layout",
+				"@hmziq/back-link",
 				"@hmziq/band-arcs",
 				"@hmziq/big-numbers",
 				"@hmziq/blog-index",
 				"@hmziq/book",
 				"@hmziq/book-steps",
+				"@hmziq/brand-dev-check",
 				"@hmziq/brand-hero",
 				"@hmziq/brand-icon",
 				"@hmziq/bulk-action-bar",
@@ -1865,6 +1954,7 @@
 				"@hmziq/command-box",
 				"@hmziq/commitment-cards",
 				"@hmziq/confirm-action",
+				"@hmziq/consent-banner",
 				"@hmziq/contact-channels",
 				"@hmziq/contact-direct",
 				"@hmziq/container",
@@ -1920,6 +2010,7 @@
 				"@hmziq/inline-code",
 				"@hmziq/kicker",
 				"@hmziq/kind-tag",
+				"@hmziq/legal-document",
 				"@hmziq/legal-page",
 				"@hmziq/legal-section",
 				"@hmziq/line-art",
@@ -1939,6 +2030,8 @@
 				"@hmziq/material-wash",
 				"@hmziq/metric-trend",
 				"@hmziq/metrics-app-blocks-shared",
+				"@hmziq/newsletter-band",
+				"@hmziq/newsletter-form",
 				"@hmziq/no-results",
 				"@hmziq/not-found-page",
 				"@hmziq/notice",
@@ -1989,6 +2082,7 @@
 				"@hmziq/scene",
 				"@hmziq/scene-stage",
 				"@hmziq/search-box",
+				"@hmziq/section",
 				"@hmziq/section-head",
 				"@hmziq/segmented",
 				"@hmziq/select-all-checkbox",
@@ -2003,11 +2097,14 @@
 				"@hmziq/site-blocks-shared",
 				"@hmziq/site-footer",
 				"@hmziq/site-head",
+				"@hmziq/site-layout",
+				"@hmziq/site-page",
 				"@hmziq/skeleton-details",
 				"@hmziq/skeleton-settings",
 				"@hmziq/skeleton-stats",
 				"@hmziq/skeleton-table",
 				"@hmziq/skeleton-text",
+				"@hmziq/social-icon",
 				"@hmziq/sort-menu",
 				"@hmziq/sortable-head",
 				"@hmziq/starwind-alert",
@@ -2053,6 +2150,9 @@
 				"@hmziq/terminal-body",
 				"@hmziq/terminal-line",
 				"@hmziq/terminal-window",
+				"@hmziq/theme-init",
+				"@hmziq/theme-toggle",
+				"@hmziq/themed-image",
 				"@hmziq/toc",
 				"@hmziq/topic-cards",
 				"@hmziq/topic-chips",
@@ -2068,38 +2168,56 @@
 			],
 			"files": [
 				{
-					"path": "src/blocks/site/site-layout.astro",
-					"target": "src/components/brand/blocks/site/site-layout.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar-actions.astro",
-					"target": "src/components/brand/components/nav-bar-actions.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar-announcement.astro",
-					"target": "src/components/brand/components/nav-bar-announcement.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar-menu.astro",
-					"target": "src/components/brand/components/nav-bar-menu.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar.astro",
-					"target": "src/components/brand/components/nav-bar.astro",
-					"type": "registry:file"
-				},
-				{
 					"path": "src/index.ts",
 					"target": "src/components/brand/index.ts",
 					"type": "registry:file"
 				},
 				{
+					"path": "src/styles/fonts.css",
+					"target": "src/components/brand/styles/fonts.css",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/styles/index.css",
+					"target": "src/components/brand/styles/index.css",
+					"type": "registry:file"
+				},
+				{
 					"path": "src/styles/kit.css",
 					"target": "src/components/brand/styles/kit.css",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/styles/sources.css",
+					"target": "src/components/brand/styles/sources.css",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "legal-document",
+			"type": "registry:file",
+			"title": "legal-document",
+			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/astro@^1.48.0"
+			],
+			"registryDependencies": [
+				"@hmziq/button-link",
+				"@hmziq/legal-section",
+				"@hmziq/page-intro",
+				"@hmziq/post-contents",
+				"@hmziq/prose",
+				"@hmziq/rich-blocks",
+				"@hmziq/section",
+				"@hmziq/summary-box",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/blocks/content/legal-document.astro",
+					"target": "src/components/brand/blocks/content/legal-document.astro",
 					"type": "registry:file"
 				}
 			]
@@ -2110,18 +2228,11 @@
 			"title": "legal-page",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0",
-				"simple-icons@16.32.0"
+				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"@hmziq/brand-icon",
-				"@hmziq/button-link",
-				"@hmziq/container",
-				"@hmziq/legal-section",
-				"@hmziq/rich-blocks",
+				"@hmziq/legal-document",
 				"@hmziq/starwind-button",
-				"@hmziq/toc",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -2412,6 +2523,7 @@
 				"@hmziq/footer-family",
 				"@hmziq/shader-material",
 				"@hmziq/starwind-button",
+				"@hmziq/tag",
 				"@hmziq/utils",
 				"@hmziq/wordmark"
 			],
@@ -2516,6 +2628,49 @@
 			]
 		},
 		{
+			"name": "newsletter-band",
+			"type": "registry:file",
+			"title": "newsletter-band",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
+			"registryDependencies": [
+				"@hmziq/button-link",
+				"@hmziq/newsletter-form",
+				"@hmziq/section",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/blocks/sections/newsletter-band.astro",
+					"target": "src/components/brand/blocks/sections/newsletter-band.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "newsletter-form",
+			"type": "registry:file",
+			"title": "newsletter-form",
+			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
+			"registryDependencies": [
+				"@hmziq/starwind-button",
+				"@hmziq/starwind-input",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/newsletter-form.astro",
+					"target": "src/components/brand/components/newsletter-form.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "no-results",
 			"type": "registry:file",
 			"title": "no-results",
@@ -2546,10 +2701,12 @@
 			],
 			"registryDependencies": [
 				"@hmziq/button-link",
-				"@hmziq/container",
 				"@hmziq/dot-name",
 				"@hmziq/inline-code",
+				"@hmziq/page-intro",
 				"@hmziq/picture-card",
+				"@hmziq/rings",
+				"@hmziq/section",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -2585,7 +2742,9 @@
 			"type": "registry:file",
 			"title": "outline-card",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils"
 			],
@@ -2602,8 +2761,11 @@
 			"type": "registry:file",
 			"title": "page-intro",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
+				"@hmziq/accent-title",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -2659,7 +2821,9 @@
 			"type": "registry:file",
 			"title": "personal-hero",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/brand-icon",
 				"@hmziq/dot-name",
@@ -2686,6 +2850,7 @@
 			"registryDependencies": [
 				"@hmziq/line-art",
 				"@hmziq/tag",
+				"@hmziq/themed-image",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -2762,18 +2927,22 @@
 			"title": "post-article",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
+				"@hmziq/back-link",
 				"@hmziq/byline",
 				"@hmziq/code-block",
-				"@hmziq/container",
 				"@hmziq/content-blocks-shared",
-				"@hmziq/picture-card",
+				"@hmziq/marker",
+				"@hmziq/newsletter-band",
 				"@hmziq/post-contents",
 				"@hmziq/post-header",
-				"@hmziq/post-meta",
+				"@hmziq/post-list",
+				"@hmziq/prose",
 				"@hmziq/pull-quote",
+				"@hmziq/section",
 				"@hmziq/share-bar",
 				"@hmziq/summary-box",
 				"@hmziq/utils"
@@ -2796,7 +2965,6 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/content-blocks-shared",
 				"@hmziq/corner-rings",
 				"@hmziq/outline-card",
 				"@hmziq/post-meta",
@@ -2837,16 +3005,15 @@
 			"title": "post-header",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
+				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
 				"@hmziq/byline",
 				"@hmziq/container",
 				"@hmziq/line-art",
-				"@hmziq/mark",
 				"@hmziq/post-meta",
 				"@hmziq/tag",
+				"@hmziq/themed-image",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -2866,9 +3033,9 @@
 				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"@hmziq/content-blocks-shared",
 				"@hmziq/empty-note",
 				"@hmziq/line-art",
+				"@hmziq/picture-card",
 				"@hmziq/post-card",
 				"@hmziq/post-meta",
 				"@hmziq/utils"
@@ -2890,7 +3057,6 @@
 				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"@hmziq/content-blocks-shared",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -2931,6 +3097,7 @@
 			"title": "pricing-compare",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -2999,7 +3166,9 @@
 			"type": "registry:file",
 			"title": "product-window",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/glass",
 				"@hmziq/shader-material",
@@ -3066,8 +3235,11 @@
 			"type": "registry:file",
 			"title": "prose",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
+				"@hmziq/copy-button",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -3105,7 +3277,9 @@
 			"type": "registry:file",
 			"title": "pull-quote",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/marker",
 				"@hmziq/utils"
@@ -3318,7 +3492,9 @@
 			"type": "registry:file",
 			"title": "release-timeline",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/content-blocks-shared",
 				"@hmziq/past-releases",
@@ -3344,13 +3520,13 @@
 			"registryDependencies": [
 				"@hmziq/big-numbers",
 				"@hmziq/button-link",
-				"@hmziq/container",
 				"@hmziq/content-blocks-shared",
 				"@hmziq/page-intro",
 				"@hmziq/past-releases",
 				"@hmziq/release-filters",
 				"@hmziq/release-picture",
 				"@hmziq/release-timeline",
+				"@hmziq/section",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -3594,11 +3770,36 @@
 			]
 		},
 		{
+			"name": "section",
+			"type": "registry:file",
+			"title": "section",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
+			"registryDependencies": [
+				"@hmziq/band-arcs",
+				"@hmziq/container",
+				"@hmziq/section-head",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/blocks/site/section.astro",
+					"target": "src/components/brand/blocks/site/section.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "section-head",
 			"type": "registry:file",
 			"title": "section-head",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/astro@^1.48.0"
+			],
 			"registryDependencies": [
 				"@hmziq/utils"
 			],
@@ -3652,6 +3853,7 @@
 			"title": "setting-row",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -3710,12 +3912,13 @@
 			"type": "registry:file",
 			"title": "share-bar",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
-				"@hmziq/brand-icon",
-				"@hmziq/content-blocks-shared",
 				"@hmziq/copy-button",
 				"@hmziq/link-bar",
+				"@hmziq/social-icon",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -3749,6 +3952,7 @@
 			"title": "sign-in-form",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -3779,6 +3983,7 @@
 			"title": "sign-up-form",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -3852,15 +4057,15 @@
 			"title": "site-footer",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"simple-icons@16.32.0"
+				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"@hmziq/brand-icon",
 				"@hmziq/container",
-				"@hmziq/mark",
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-input",
+				"@hmziq/diagonal-hatch",
+				"@hmziq/footer-columns",
+				"@hmziq/footer-family",
+				"@hmziq/footer-socials",
+				"@hmziq/newsletter-form",
 				"@hmziq/utils",
 				"@hmziq/wordmark"
 			],
@@ -3880,11 +4085,85 @@
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
-			"registryDependencies": [],
+			"registryDependencies": [
+				"@hmziq/theme-init",
+				"@hmziq/utils"
+			],
 			"files": [
 				{
 					"path": "src/blocks/site/site-head.astro",
 					"target": "src/components/brand/blocks/site/site-head.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "site-layout",
+			"type": "registry:file",
+			"title": "site-layout",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/astro@^1.48.0",
+				"simple-icons@16.32.0"
+			],
+			"registryDependencies": [
+				"@hmziq/brand-dev-check",
+				"@hmziq/brand-icon",
+				"@hmziq/button-link",
+				"@hmziq/container",
+				"@hmziq/glass",
+				"@hmziq/site-footer",
+				"@hmziq/site-head",
+				"@hmziq/starwind-button",
+				"@hmziq/theme-toggle",
+				"@hmziq/utils",
+				"@hmziq/wordmark"
+			],
+			"files": [
+				{
+					"path": "src/blocks/site/site-layout.astro",
+					"target": "src/components/brand/blocks/site/site-layout.astro",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/components/nav-bar-actions.astro",
+					"target": "src/components/brand/components/nav-bar-actions.astro",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/components/nav-bar-announcement.astro",
+					"target": "src/components/brand/components/nav-bar-announcement.astro",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/components/nav-bar-menu.astro",
+					"target": "src/components/brand/components/nav-bar-menu.astro",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/components/nav-bar.astro",
+					"target": "src/components/brand/components/nav-bar.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "site-page",
+			"type": "registry:file",
+			"title": "site-page",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [],
+			"registryDependencies": [
+				"@hmziq/back-link",
+				"@hmziq/page-intro",
+				"@hmziq/section",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/blocks/site/site-page.astro",
+					"target": "src/components/brand/blocks/site/site-page.astro",
 					"type": "registry:file"
 				}
 			]
@@ -3975,6 +4254,27 @@
 				{
 					"path": "src/blocks/app/states/skeleton-text.astro",
 					"target": "src/components/brand/blocks/app/states/skeleton-text.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "social-icon",
+			"type": "registry:file",
+			"title": "social-icon",
+			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/astro@^1.48.0"
+			],
+			"registryDependencies": [
+				"@hmziq/brand-icon",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/social-icon.astro",
+					"target": "src/components/brand/components/social-icon.astro",
 					"type": "registry:file"
 				}
 			]
@@ -5509,7 +5809,9 @@
 			"type": "registry:file",
 			"title": "summary-box",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/marker",
 				"@hmziq/utils"
@@ -5701,6 +6003,63 @@
 			]
 		},
 		{
+			"name": "theme-init",
+			"type": "registry:file",
+			"title": "theme-init",
+			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/theme-init.astro",
+					"target": "src/components/brand/components/theme-init.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "theme-toggle",
+			"type": "registry:file",
+			"title": "theme-toggle",
+			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/astro@^1.48.0"
+			],
+			"registryDependencies": [
+				"@hmziq/starwind-button",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/theme-toggle.astro",
+					"target": "src/components/brand/components/theme-toggle.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "themed-image",
+			"type": "registry:file",
+			"title": "themed-image",
+			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/themed-image.astro",
+					"target": "src/components/brand/components/themed-image.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "toc",
 			"type": "registry:file",
 			"title": "toc",
@@ -5723,7 +6082,9 @@
 			"type": "registry:file",
 			"title": "topic-cards",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"@hmziq/content-blocks-shared",
 				"@hmziq/tag",
@@ -5783,6 +6144,7 @@
 			"title": "user-menu",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -5803,12 +6165,33 @@
 			"name": "utils",
 			"type": "registry:file",
 			"title": "utils",
-			"description": "The kit's shared utilities: cn() and styleText().",
+			"description": "The kit's shared utilities: cn() and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"cn@^0.4.0"
 			],
 			"registryDependencies": [],
 			"files": [
+				{
+					"path": "src/env.d.ts",
+					"target": "src/components/brand/env.d.ts",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/paths.ts",
+					"target": "src/components/brand/paths.ts",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/site.ts",
+					"target": "src/components/brand/site.ts",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/types.ts",
+					"target": "src/components/brand/types.ts",
+					"type": "registry:file"
+				},
 				{
 					"path": "src/utils.ts",
 					"target": "src/components/brand/utils.ts",
@@ -5822,6 +6205,7 @@
 			"title": "verify-email",
 			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
@@ -5864,6 +6248,7 @@
 			"title": "voxel-footer",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [

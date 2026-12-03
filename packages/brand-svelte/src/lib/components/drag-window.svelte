@@ -1,6 +1,3 @@
-<!-- A frosted glass window you drag by its title bar: three dots, a title and a drag hint over what it
-     holds. It stays inside the closest `bounds` element, lifts its shadow while held, and goes back
-     home on a double click. Off `drag`, it is the same window, held still. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import Move from "@lucide/svelte/icons/move";

@@ -1,17 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import BrandIcon from "$brand/components/brand-icon.astro";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import BrandIcon from "#brand/components/brand-icon.astro";
 import type { Provider } from "./types";
-
-/*
- * The outside ways to sign in: full-width outline buttons with the provider's
- * logo, each one a link, so no JavaScript is needed to start one. The moment
- * one is chosen it turns a spinner and the others stand down; the navigation
- * the link starts takes over.
- */
 
 interface Props extends HTMLAttributes<"div"> {
   providers: Provider[];
@@ -42,8 +35,8 @@ const { providers, class: className, ...rest } = Astro.props;
 </div>
 
 <script>
-  // The chosen one turns a spinner and the others stand down. Delegated, so
-  // it survives view transitions.
+  // The chosen one turns a spinner and the others stand down. Delegated, so it survives
+  // view transitions.
   document.addEventListener("click", (event) => {
     const chosen = (event.target as HTMLElement | null)?.closest<HTMLElement>("a[data-provider]");
     if (!chosen) return;

@@ -1,0 +1,19 @@
+{
+  // `tsc -p integration/tsconfig.json`: the integration is plain JS with JSDoc, checked strictly.
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM"],
+    "types": ["node", "astro/client"],
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["*.js", "*.d.ts", "routes/*.js", "../node_modules/@hmziq/brand-core/site-env.d.ts"]
+}

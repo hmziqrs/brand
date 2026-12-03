@@ -1,14 +1,8 @@
 ---
 import { Minus, Plus } from "@lucide/astro";
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import Marker from "./marker.astro";
 import Tag from "./tag.astro";
-
-/*
- * One question that opens to show its answer. The ring fills in when it's
- * open. Built on <details>, so it works without JavaScript and with
- * find-in-page.
- */
 
 interface Props {
   id?: string;
@@ -18,7 +12,6 @@ interface Props {
   open?: boolean;
   /** Numbered lists show 01, 02… in orange instead of the ring. */
   number?: number;
-  /** The question's topic, shown as a grey tag on the right. */
   topic?: string;
   class?: string;
 }

@@ -1,8 +1,4 @@
-// The Svelte kit's barrel. Kit files import each other through `$brand/…`;
-// this file is what a project gets from `@hmziq/brand-svelte` if it imports
-// the package rather than copying it in.
 
-// Brand pieces (BRAND.md section 9).
 export { default as BandArcs } from "./components/band-arcs.svelte";
 export { default as BrandIcon } from "./components/brand-icon.svelte";
 export { default as CodeBlock } from "./components/code-block.svelte";
@@ -36,7 +32,6 @@ export { default as Wordmark } from "./components/wordmark.svelte";
 export type { TerminalLineData } from "./components/terminal-line.js";
 export type { CodeFile, CodeLanguage } from "./components/code-tokenize.js";
 
-// Site blocks and content pieces.
 export { default as BigNumbers } from "./blocks/site/big-numbers.svelte";
 export { default as Bullets } from "./blocks/site/bullets.svelte";
 export { default as ButtonLink } from "./blocks/site/button-link.svelte";
@@ -68,7 +63,6 @@ export { default as TopicChips } from "./blocks/site/topic-chips.svelte";
 export type { AboutEssayData, BookStep, BookStepsData, BookTone, Commitment, CommitmentsData, CompanyIcon, ContactDirectData, ContactPerson, ExperienceRole, StackDiscipline } from "./blocks/site/company-types.js";
 export type { PricingBilling, PricingCell, PricingCompareData, PricingFaqData, PricingGroup, PricingHeroData, PricingTier } from "./blocks/site/pricing-types.js";
 
-// Content-page blocks (content-blocks.md).
 export { default as BlogIndex } from "./blocks/content/blog-index.svelte";
 export { default as Byline } from "./blocks/content/byline.svelte";
 export { default as ContactChannels } from "./blocks/content/contact-channels.svelte";
@@ -110,9 +104,6 @@ export { default as ShareBar } from "./blocks/content/share-bar.svelte";
 export { default as TopicCards } from "./blocks/content/topic-cards.svelte";
 export type { ChangeItem, ChangeSpots, PostBlock, PostItem, PostSection, Release, ReleaseLink, ReleasePictureInfo, SpotState, TopicShelf, TopicTone } from "./blocks/content/types.js";
 
-// App blocks (app-blocks.md), the same 45 the Astro barrel exports. The
-// folder's small sub-parts stay internal, as they do there: `AuthField`,
-// `ShellNav` and `ShellToggle` are used by the blocks above, not by a page.
 export { default as AppPage } from "./blocks/app/shell/app-page.svelte";
 export { default as AppPageHeader } from "./blocks/app/shell/app-page-header.svelte";
 export { default as AppShell } from "./blocks/app/shell/app-shell.svelte";
@@ -161,7 +152,6 @@ export { default as WorkspaceSwitcher } from "./blocks/app/account/workspace-swi
 
 export { default as ShaderMaterial } from "./components/shader-material.svelte";
 
-// Hero stages and parts.
 export { default as DiagonalHatch } from "./components/diagonal-hatch.svelte";
 export { default as DotName } from "./components/dot-name.svelte";
 export { default as MaterialGrid } from "./components/material-grid.svelte";
@@ -172,7 +162,6 @@ export { default as ResolveTitle } from "./components/resolve-title.svelte";
 export { default as RingField } from "./components/ring-field.svelte";
 export { default as SceneStage } from "./components/scene-stage.svelte";
 
-// Heroes.
 export { default as AccentTitle } from "./blocks/sections/accent-title.svelte";
 export { default as BookSteps } from "./blocks/sections/book-steps.svelte";
 export { default as BrandHero } from "./blocks/sections/brand-hero.svelte";
@@ -181,7 +170,6 @@ export { default as PersonalHero } from "./blocks/sections/personal-hero.svelte"
 export type { PersonalSocial } from "./blocks/sections/personal-hero.svelte";
 export { default as ProductHero } from "./blocks/sections/product-hero.svelte";
 
-// Footer fields and parts.
 export { default as DitherName } from "./components/dither-name.svelte";
 export { default as FitWordmark } from "./components/fit-wordmark.svelte";
 export { default as FooterColumns } from "./components/footer-columns.svelte";
@@ -196,7 +184,6 @@ export { default as PixelName } from "./components/pixel-name.svelte";
 export { default as VoxelField } from "./components/voxel-field.svelte";
 export { default as WashGlow } from "./components/wash-glow.svelte";
 
-// Footers.
 export { default as CalmFooter } from "./blocks/sections/calm-footer.svelte";
 export { default as DotFooter } from "./blocks/sections/dot-footer.svelte";
 export { default as GlyphFooter } from "./blocks/sections/glyph-footer.svelte";
@@ -206,7 +193,6 @@ export { default as MaterialFooter } from "./blocks/sections/material-footer.sve
 export { default as SiteFooter } from "./components/site-footer.svelte";
 export { default as VoxelFooter } from "./blocks/sections/voxel-footer.svelte";
 
-// Feature section parts.
 export { default as AppMock } from "./components/app-mock.svelte";
 export { default as CatalogCard } from "./components/catalog-card.svelte";
 export type { CatalogItem } from "./components/catalog-card.svelte";
@@ -227,10 +213,11 @@ export { default as SurfaceTile } from "./components/surface-tile.svelte";
 export { default as GlassBand } from "./blocks/sections/glass-band.svelte";
 export { default as SectionHead } from "./blocks/sections/section-head.svelte";
 
-// Feature sections.
 export { default as CatalogSection } from "./blocks/sections/catalog-section.svelte";
 export { default as PictureSection } from "./blocks/sections/picture-section.svelte";
 export { default as ProjectsSection } from "./blocks/sections/projects-section.svelte";
 export { default as StepsSection } from "./blocks/sections/steps-section.svelte";
 export { default as SurfaceBento } from "./blocks/sections/surface-bento.svelte";
 export type { Surface } from "./blocks/sections/surface-bento.svelte";
+
+export { brandSite, brandStrings, setBrandSite } from "./site.js";

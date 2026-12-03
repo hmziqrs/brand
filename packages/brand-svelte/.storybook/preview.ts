@@ -4,9 +4,14 @@ import { addons } from 'storybook/preview-api'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { brandDark } from './brand-theme'
 import '../src/app.css'
+import { defineSite } from '@hmziq/brand-core/site'
+import { hmziq } from '@hmziq/brand-core/presets/hmziq'
+import { setBrandSite } from '../src/lib/site'
 
-// The theme decorator only runs when a story renders. Docs pages made only of
-// MDX follow the toolbar switch through this listener instead.
+// The kit's own showcase wears its maker's identity through the opt-in preset;
+// the kit's defaults stay neutral.
+setBrandSite(defineSite({ preset: hmziq, id: 'hmziq', url: 'https://hmziq.rs' }))
+
 const applyTheme = (theme?: string) => document.documentElement.classList.toggle('dark', theme !== 'light')
 applyTheme('dark')
 const channel = addons.getChannel()
@@ -22,11 +27,7 @@ const preview: Preview = {
 				date: /Date$/i,
 			},
 		},
-		// Page color comes from the theme itself (body uses bg-background).
 		backgrounds: { disable: true },
-		// A phone-sized viewport for the app blocks' mobile stories: the same
-		// 360px `bun run compare` shoots, choosable from the toolbar (viewport
-		// ships with Storybook itself, no addon to register).
 		viewport: {
 			viewports: {
 				phone360: {
@@ -37,10 +38,6 @@ const preview: Preview = {
 			},
 		},
 		docs: { theme: brandDark },
-		// Show accessibility problems in the panel without failing anything.
-		// The two page-scope rules are off: a story is a component in an
-		// iframe, not a page, so it has no <main> and often no h1. The lab's
-		// stories report exactly the same two and nothing else.
 		a11y: {
 			test: 'todo',
 			config: {
@@ -51,16 +48,12 @@ const preview: Preview = {
 			},
 		},
 		options: {
-			// Roots in work order — brand pieces, tokens, site, content, app,
-			// micro blocks, tweakers, templates, whole pages — with the vendored
-			// stock ui last.
 			storySort: {
 				order: ['System', 'Sections', 'Showcase', 'Custom', 'design', 'Brand', 'Site', 'Content', 'App', 'Micro', 'Tweakers', 'Templates', 'Sites', 'ui'],
 			},
 		},
 	},
 	decorators: [
-		// Toolbar switch for light / dark. Dark is the brand default.
 		withThemeByClassName({
 			themes: { light: '', dark: 'dark' },
 			defaultTheme: 'dark',

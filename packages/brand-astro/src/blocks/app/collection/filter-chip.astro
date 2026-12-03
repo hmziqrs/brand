@@ -1,20 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Plus, X } from "@lucide/astro";
-import { cn } from "$brand/utils";
-
-/*
- * One filter over a list: a chip that opens its options in a <details>
- * picker, so it opens with no JavaScript. The rows are real checkbox (or
- * radio) inputs carrying the URL param as their name, so the page's GET form
- * keeps the filter through its own submits; with JavaScript on, a change
- * submits the form at once (a single-choice pick closes the picker and puts
- * focus back on the trigger). An empty chip is a dashed "add" button; an
- * active one names what's on and sits beside a link that removes it.
- */
+import { cn } from "#brand/utils.ts";
 
 interface Props extends HTMLAttributes<"span"> {
-  /** What the filter is about: "Role". */
   label: string;
   /** The URL param the filter writes: "role". */
   name: string;
@@ -24,7 +13,6 @@ interface Props extends HTMLAttributes<"span"> {
   multiple?: boolean;
   /** A searchable list for long option sets; defaults to over eight options. */
   searchable?: boolean;
-  /** The same list without this filter. */
   removeHref: string;
 }
 
@@ -42,7 +30,6 @@ const {
 
 const search = searchable ?? options.length > 8;
 const active = value.length > 0;
-// One value says its name; several say how many.
 const summary =
   value.length === 1
     ? `${label}: ${options.find((option) => option.value === value[0])?.label ?? value[0]}`
@@ -52,9 +39,6 @@ const summary =
 <span data-slot="filter-chip" class={cn("inline-flex max-w-full items-stretch", className)} {...rest}>
   {
     value
-      /* Only values the option list no longer holds ride along as hidden
-         inputs; a chosen option is already checked, and the two of them
-         would submit the same value twice. */
       .filter((chosen) => !options.some((option) => option.value === chosen))
       .map((chosen) => <input type="hidden" name={name} value={chosen} />)
   }
@@ -70,11 +54,6 @@ const summary =
       {!active && <Plus class="lucide" aria-hidden="true" />}
       <span class="truncate">{active ? summary : label}</span>
     </summary>
-    {/* Below sm the toolbar's chips row scrolls sideways, and a row that
-        scrolls clips everything that opens inside it — so there the picker
-        is a fixed sheet at the foot of the screen instead, still the same
-        <details>, still opened and applied with no JavaScript. From sm the
-        popover opens under the chip as always. */}
     <div
       class="absolute top-full left-0 z-20 mt-1.5 w-52 rounded-lg border border-border bg-popover p-1.5 shadow-md max-sm:fixed max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:z-50 max-sm:mt-0 max-sm:w-auto"
       data-filter-popover
@@ -124,8 +103,6 @@ const summary =
         <p data-filter-empty class="hidden px-2 py-1.5 text-sm text-muted-foreground">Nothing matches.</p>
       </div>
       <div class="border-t border-border p-2 pt-1.5">
-        <!-- The honest end of a visit, and the way through for a list that
-             can't apply its changes on its own. -->
         <button
           type="submit"
           class="h-7 w-full cursor-pointer rounded-md text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -149,16 +126,11 @@ const summary =
 </span>
 
 <script>
-  // With JavaScript on, a change submits the page's GET form at once — the
-  // whole page reloads with the filter in the URL. A single-choice pick
-  // closes the picker and puts focus back on the trigger; a checkbox list
-  // stays open. Escape closes too, and the search field filters the rows.
   document.addEventListener("change", (event) => {
     const input = event.target as HTMLInputElement | null;
     const details = input?.closest<HTMLElement>("details[data-filter-chip]");
-    // The toolbar's search (named "q") and the picker's own filter field
-    // commit on blur too, but neither applies anything: the field narrows
-    // the rows, and its change must not submit the form under it.
+    // The toolbar's search and the picker's own filter field commit on blur too, but neither applies
+    // anything: the field's change must not submit the form under it.
     if (!details || input?.name === "q" || input?.matches("[data-filter-search]")) return;
     const single = details.querySelector<HTMLInputElement>("input[type='radio']") !== null;
     if (single) {

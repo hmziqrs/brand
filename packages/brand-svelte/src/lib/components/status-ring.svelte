@@ -1,5 +1,3 @@
-<!-- A small ring for live status: on carries a dot round it, off is a faint full ring,
-     stale is broken. The word next to it carries the meaning; this only shows it. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

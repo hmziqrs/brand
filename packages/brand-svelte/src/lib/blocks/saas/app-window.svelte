@@ -1,4 +1,3 @@
-<!-- A product screen in a browser window: three hollow rings, the address, then the app. -->
 <script lang="ts">
 	import Lock from "@lucide/svelte/icons/lock";
 	import { cn } from "$brand/utils.js";

@@ -1,13 +1,12 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 
-interface Props {
-  class?: string;
-}
+type Props = Root<"div">;
 
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div class={cn("flex flex-wrap gap-3 pt-2", className)} {...rest}>
+<div data-slot="hero-actions" class={cn("flex flex-wrap gap-3 pt-2", className)} {...rest}>
   <slot />
 </div>

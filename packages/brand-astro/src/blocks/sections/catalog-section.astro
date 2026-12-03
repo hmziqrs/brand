@@ -1,27 +1,18 @@
 ---
 import "@fontsource/doto";
 import type { Tone } from "@hmziq/brand-core/tones";
-import { cn } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
-import CatalogCard, { type CatalogItem } from "$brand/components/catalog-card.astro";
-import Tag from "$brand/components/tag.astro";
-
-/*
- * A catalog to pick from: a mega title with one word in the dot face, a row
- * of Tags beside the lede, then CatalogCards four across. Picking a card
- * rings it and bubbles a `catalog-pick` event with its id. The default slot
- * follows the catalog inside the same section.
- */
+import { cn } from "#brand/utils.ts";
+import Container from "#brand/blocks/site/container.astro";
+import CatalogCard, { type CatalogItem } from "#brand/components/catalog-card.astro";
+import Tag from "#brand/components/tag.astro";
 
 interface Props {
   title: string;
   /** The word of the title set in oxide dots; it must appear in the title. */
   accent?: string;
-  /** Tags beside the lede: the tool, the count, the rule. */
   tags?: { label: string; tone?: Tone }[];
   lede?: string;
   items: CatalogItem[];
-  /** The picked item's id. */
   picked?: string;
   class?: string;
 }

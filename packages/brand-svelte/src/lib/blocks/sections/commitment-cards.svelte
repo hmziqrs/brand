@@ -1,5 +1,3 @@
-<!-- A set of commitments as separate cards, numbered, each with an icon tile and a sentence; the first is
-     solid oxide with its own rings. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import IconTile from "$brand/components/icon-tile.svelte";
@@ -18,7 +16,7 @@
 				{#if i === 0}<CornerRings seed={data.seed} color="var(--on-orange)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
 				<span class="flex items-center justify-between gap-3">
 					<IconTile class="size-11 rounded-lg"><item.icon class="lucide size-5" /></IconTile>
-					<span class="font-mono text-xs tracking-[0.14em] text-foreground/75">{item.n}</span>
+					<span class="text-sm font-medium text-foreground/75 tabular-nums">{item.n}</span>
 				</span>
 				<h3 class="mt-auto pt-10 text-[1.5rem] leading-tight font-medium tracking-[-0.025em] text-foreground">{item.title}</h3>
 				<p class="mt-3 text-[1rem] leading-snug text-foreground/85">{item.body}</p>

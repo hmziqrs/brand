@@ -1,10 +1,3 @@
-<!--
-  One number that matters, with its label, its trend, and room for a hint or
-  a small chart. Usually a card in StatGrid; it is an outline card, so it
-  works on its own too. Pending holds its size with a
-  skeleton, error keeps the card and offers a retry while the other cards in
-  the grid stay — one failed number shouldn't take the page down.
--->
 <script lang="ts">
 	import ErrorState from "$brand/blocks/app/states/error-state.svelte";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
@@ -59,8 +52,6 @@
 		{#if typeof label === "string"}{label}{:else}{@render label()}{/if}
 	</span>
 	{#if status === "pending"}
-		<!-- The number and trend bars SkeletonStats draws, so a pending card holds
-		     exactly the size the number and the trend will land in. -->
 		<Skeleton class="h-8 w-20" />
 		<div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
 			<Skeleton class="h-4 w-14" />

@@ -1,8 +1,3 @@
-<!--
-  The page a guest sees when they open an Openslot link: who they're
-  meeting, a calendar, the free times that day, then their name and email.
-  Every step keeps the same height, so booking never moves the page.
--->
 <script lang="ts">
 	import { CalendarDate, type DateValue } from "@internationalized/date";
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";

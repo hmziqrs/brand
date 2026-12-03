@@ -1,6 +1,3 @@
-<!-- A name as a full grid of cells, the size of its box: dots draws a dot per cell that swells and
-     heats to oxide around the cursor; glyphs draws ■ □ ○ ◎ glyphs the cursor pushes apart. The
-     cursor is read over the nearest [data-pointer-host]. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountPixelName } from "@hmziq/brand-core/motion/pixel-name";

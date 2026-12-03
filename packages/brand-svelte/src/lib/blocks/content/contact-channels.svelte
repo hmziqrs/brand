@@ -1,11 +1,3 @@
-<!--
-  The ways to reach someone (the lab's contact page), one row per channel:
-  an icon tile, the name, one line on what it is for, and "Open" with an
-  arrow. An email channel opens the reader's mail app (its href is a
-  mailto:) and its address never appears in the page's text — the note
-  says what the channel is, not where it points. As cards, each channel is
-  its own card in a grid, the one to use first in solid oxide.
--->
 <script lang="ts">
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
@@ -25,6 +17,7 @@
 		class: className,
 	}: { channels: Channel[]; note?: string; variant?: "list" | "cards"; cols?: 2 | 4; class?: string } = $props();
 
+	/** Mail links open in place and never show their address or handle. */
 	const external = (href: string) => !href.startsWith("mailto:");
 </script>
 
@@ -48,11 +41,11 @@
 									{#if typeof c.icon === "object"}<BrandIcon icon={c.icon} class="size-4.5" />{:else}<c.icon class="lucide size-5" />{/if}
 								{/if}
 							</IconTile>
-							<span class="inline-flex items-center gap-1 font-mono text-xs tracking-[0.08em] text-foreground/75 group-hover/channel:text-foreground">open <ArrowUpRight class="lucide size-3.5" /></span>
+							<span class="inline-flex items-center gap-1 text-sm font-medium text-foreground/75 group-hover/channel:text-foreground">open <ArrowUpRight class="lucide size-3.5" /></span>
 						</span>
 						<span class="text-[1.375rem] leading-tight font-medium tracking-[-0.02em] text-foreground group-hover/channel:underline group-hover/channel:underline-offset-4">{c.name}</span>
 						<span class="text-[1rem] leading-snug text-foreground/85">{c.note}</span>
-						{#if c.handle}<span class="truncate font-mono text-[0.8125rem] text-foreground">{c.handle}</span>{/if}
+						{#if c.handle && external(c.href)}<span class="truncate text-sm text-foreground">{c.handle}</span>{/if}
 					</a>
 				</li>
 			{/each}

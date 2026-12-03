@@ -1,15 +1,8 @@
 ---
-import { cn } from "$brand/utils";
-import Tag from "$brand/components/tag.astro";
-
-/*
- * A release's picture: what it changed, framed with a thin ring, and a Tag
- * and a caption under it. `drawing` holds a line drawing at 16:10; anything
- * else sets its own height. The default slot is the picture.
- */
+import { cn } from "#brand/utils.ts";
+import Tag from "#brand/components/tag.astro";
 
 interface Props {
-  /** What the picture is, in a Tag: "settings.json", "Line drawing". */
   tag: string;
   caption: string;
   /** A line drawing that fills a 16:10 frame. */

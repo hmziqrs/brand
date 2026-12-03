@@ -1,9 +1,3 @@
-<!--
-	Parley answering in a shop's chat window. Pick a question and it answers
-	from the shop's help center, with its sources; the one it isn't sure about
-	goes to a person. Fixed height: the messages scroll inside the window, the
-	page never moves.
--->
 <script lang="ts">
 	import ArrowUp from "@lucide/svelte/icons/arrow-up";
 	import FileText from "@lucide/svelte/icons/file-text";

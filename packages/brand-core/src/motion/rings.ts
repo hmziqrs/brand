@@ -1,7 +1,6 @@
 /*
- * The rings are drawn from a name, so the same name always gets the same
- * rings and every site, project or post gets its own. Plain functions with
- * no imports, so pages built with anything can copy them as they are.
+ * Plain functions with no imports, so any page can copy them. The same name
+ * always gives the same rings.
  */
 
 /** FNV-1a: a stable number from a string. */
@@ -69,13 +68,9 @@ export function arcs(
 }
 
 /*
- * How the hero rings can move: two layers that combine. The orange ring can
- * turn, breathe or send its dot round; the gray rings can ripple (light up
- * one after another), take turns stepping like a dial, or one of them can
- * turn. Only these move; the rest of the picture stays exactly as drawn.
- * The movement is plain CSS (rings.css, next to this package's theme.css,
- * plus the keyframes returned here); this only decides which part of which
- * ring moves, and when.
+ * Hero ring movement: the orange ring can turn, breathe or send its dot round;
+ * the gray rings can ripple, dial, or one can turn. Plain CSS (rings.css) plus
+ * the keyframes returned here.
  */
 
 export type OrangeMotion = {
@@ -112,7 +107,6 @@ export type GrayMotion = {
 
 export type RingMotion = { orange?: OrangeMotion; gray?: GrayMotion }
 
-/** The settings each kind starts from. */
 export const motionDefaults = {
   orange: {
     turn: { seconds: 120, reverse: false },
@@ -139,7 +133,6 @@ export const ringPresets = {
 } satisfies Record<string, RingMotion>
 export type RingPreset = keyof typeof ringPresets
 
-/** One moving part: its data-move kind and the CSS variables rings.css reads. */
 export type Move = { kind: string; vars: Record<string, string> }
 /** Per ring: the whole ring, its circle only, or its dot only. */
 export type RingMove = { ring?: Move; circle?: Move; dot?: Move }
@@ -168,7 +161,6 @@ export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { move
     if (orange.kind === "turn") moves[accent].ring = part
     else moves[accent].dot = part
   } else if (orange?.kind === "breathe") {
-    // The arc grows by `grow` of the circle and back; its dot turns by the same share.
     const o = { ...motionDefaults.orange.breathe, ...orange }
     const a = list[accent]
     const c = 2 * Math.PI * a.r
@@ -180,7 +172,6 @@ export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { move
   }
 
   if (gray?.kind === "ripple") {
-    // Every ring runs the same keyframes, each a little later than the one inside it.
     const g = { ...motionDefaults.gray.ripple, ...gray }
     const every = Math.max(g.every, 0.5)
     const glow = Math.min(g.glow, every * 0.9)
@@ -190,11 +181,8 @@ export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { move
     const gap = order.length > 1 ? g.cross / (order.length - 1) : 0
     order.forEach((i, n) => (moves[i].circle = { kind: "ripple", vars: { "--keyframes": name, "--duration": sec(every), "--delay": sec(n * gap) } }))
   } else if (gray?.kind === "dial") {
-    // A few rings, inside to out. Each turns a step in its own slot, rests, and turns back half a cycle later.
-    // The last one holds its step a little longer, so its return settles exactly on the
-    // cycle's wrap: the dial is then in motion right up to the end of its cycle, with no
-    // resting tail — a loop of one cycle (assets.md phase 8) never freezes on its first
-    // frame before the cut.
+    // Last ring holds its step longer so the dial stays in motion up to the cycle's wrap;
+    // a resting tail would freeze the loop's first frame.
     const g = { ...motionDefaults.gray.dial, ...gray }
     const count = Math.max(1, Math.min(faint.length, Math.round(g.rings)))
     const cycle = count * g.seconds * 2
@@ -223,7 +211,6 @@ export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { move
       moves[i].ring = { kind: "dial", vars: { "--keyframes": rule(n === count - 1 ? wrap : back), "--duration": sec(cycle), "--delay": sec(n * g.seconds), "--step": `${step.toFixed(1)}deg` } }
     })
   } else if (gray?.kind === "turn") {
-    // One bigger gray ring, a couple outside the orange one.
     const g = { ...motionDefaults.gray.turn, ...gray }
     const other = Math.min(list.length - 2, accent + 2 + Math.floor(random() * 3))
     moves[other].ring = { kind: "turn", vars: { "--duration": sec(g.seconds), "--turn": g.reverse ? "-360deg" : "360deg" } }

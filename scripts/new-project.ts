@@ -1,5 +1,3 @@
-// kits.md, "Boilerplates":
-//
 //   bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--static] [--local]
 //
 // --name     The project's name, for its package, icons and pages. The folder's name by default.
@@ -32,6 +30,7 @@ type PkgJson = {
   description?: string;
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
+  imports?: Record<string, string>;
   trustedDependencies?: string[];
   version: string;
 };
@@ -85,6 +84,45 @@ const boilerplate = join(root, "boilerplates", `${kind}-app`);
 const assetsFolder = join(dest, kind === "astro" ? "public" : "static");
 const log = (step: string): void => console.log(`\n== ${step}`);
 
+// astro.config's brand() for a copied kit: what @hmziq/brand-astro/integration does, minus what needs the package
+// (generated Tailwind sources, icon routes, the HTML check). Icons come from public/, sources from the kit folder.
+const COPY_BRAND = `import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import type { AstroIntegration } from "astro";
+import tailwindcss from "@tailwindcss/vite";
+import { unified } from "@astrojs/markdown-remark";
+import { brandSite, brandTextures } from "@hmziq/brand-core/vite";
+import { headingAnchor } from "@hmziq/brand-core/markdown/heading-anchor";
+import { callout } from "@hmziq/brand-core/markdown/callout";
+import { codeMeta } from "@hmziq/brand-core/markdown/code-meta";
+import { table } from "@hmziq/brand-core/markdown/table";
+
+const core = ["@hmziq/brand-core"];
+
+/** The brand for a copied kit (src/components/brand): the site config, textures, Tailwind and Markdown. */
+function brand(options: { site: string; markdown?: boolean; [option: string]: unknown }): AstroIntegration {
+  return {
+    name: "hmziq:brand-copy",
+    hooks: {
+      "astro:config:setup": ({ config, updateConfig }) => {
+        updateConfig({
+          ...(options.markdown === false ? {} : { markdown: { syntaxHighlight: false, processor: unified({ rehypePlugins: [headingAnchor, callout, codeMeta, table] }) } }),
+          vite: {
+            plugins: [tailwindcss(), brandSite({ site: options.site, root: fileURLToPath(config.root) }), brandTextures()],
+            ssr: { noExternal: core },
+            environments: { prerender: { resolve: { noExternal: core } } },
+          },
+        });
+      },
+      "astro:config:done": ({ injectTypes }) => {
+        const env = createRequire(import.meta.url).resolve("@hmziq/brand-core/site-env.d.ts");
+        injectTypes({ filename: "brand.d.ts", content: \`/// <reference path=\${JSON.stringify(env)} />\\n\` });
+      },
+    },
+  };
+}
+`;
+
 if (install && !flags.local) await checkSources();
 
 let server: RegistryServer | undefined;
@@ -131,7 +169,7 @@ try {
   ]);
   renderIcons();
 
-  log("Wiring $brand at the kit folder");
+  log(kind === "astro" ? "Wiring #brand at the kit folder" : "Wiring $brand at the kit folder");
   wireKit();
   if (flags.static) makeStatic(pkgPath);
   writeComponents(registry);
@@ -146,7 +184,12 @@ try {
     if (kind === "svelte") run("bunx", ["shadcn-svelte", "add", kit, "--yes", "--overwrite"], dest);
     else {
       run("bunx", ["shadcn@latest", "add", kit, "--yes", "--overwrite"], dest);
-      rewriteAll(join(dest, "src/components/brand"), [[/(["'])src\/components\/brand\//g, "$1$$brand/"]]);
+      // shadcn's add rewrites kit imports in .ts files to `src/components/brand/<path>` and drops the extension;
+      // the codemod puts back `#brand/<path with extension>`.
+      const kitDir = join(dest, "src/components/brand");
+      rewriteAll(kitDir, [[/(["'])src\/components\/brand\//g, "$1$$brand/"]]);
+      run("bun", [join(root, "scripts/codemods/brand-imports.ts"), "--root", kitDir, "--src", kitDir], dest);
+      writeCopySources(kitDir);
     }
   }
 
@@ -213,9 +256,68 @@ function wireKit(): void {
     rewrite(join(dest, "src/app.css"), [[/^@source "\.\.\/\.\.\/\.\.\/packages\/brand-svelte\/src";$/m, '@source "./lib/brand";']]);
     return;
   }
-  rewrite(join(dest, "astro.config.ts"), [[/const brand = fileURLToPath\(new URL\("[^"]+", import\.meta\.url\)\);/, 'const brand = fileURLToPath(new URL("./src/components/brand", import.meta.url));']]);
-  rewrite(join(dest, "tsconfig.json"), [[/("\$brand\/\*": \[")[^"]+("\])/, "$1./src/components/brand/*$2"]]);
-  rewrite(join(dest, "src/styles/app.css"), [[/^@source "\.\.\/\.\.\/\.\.\/\.\.\/packages\/brand-astro\/src";\n/m, ""]]);
+  // `#brand/*` maps to the workspace kit package in the boilerplate; a copy holds the kit in src/components/brand.
+  const pkgPath = join(dest, "package.json");
+  const pkg = readJson<PkgJson>(pkgPath);
+  pkg.imports = { ...pkg.imports, "#brand/*": "./src/components/brand/*" };
+  delete pkg.dependencies?.["@hmziq/brand-astro"];
+  writeJson(pkgPath, pkg);
+  rewriteIf(join(dest, "src/styles/app.css"), [[/^@source "(?:\.\.\/)+packages\/brand-astro\/src";\n/m, ""]]);
+  // A copy has no @hmziq/brand-astro, so no brand() integration: astro.config gets a local brand() that wires core's
+  // Vite plugins (the site config and the shader textures), Tailwind, the brand Markdown and core's noExternal.
+  rewrite(join(dest, "astro.config.ts"), [
+    [/^import brand from "@hmziq\/brand-astro\/integration";\n/m, COPY_BRAND],
+    [/\bbrand\(\{\s*site:\s*(["'])[^"']*\1/, 'brand({ site: "./src/site.ts"'],
+  ]);
+  writeSiteModule();
+}
+
+/** The site config every kit piece reads (`#brand/site.ts` -> `virtual:hmziq/site`). Kept when the boilerplate has one. */
+function writeSiteModule(): void {
+  const file = join(dest, "src/site.ts");
+  if (existsSync(file)) {
+    // A copy has no icon routes: the icons new-project rendered sit in public/ and are served from there.
+    rewriteIf(file, [
+      [/\bid:\s*(["'])[^"']*\1/, `id: ${JSON.stringify(slug)}`],
+      [/\bicons:\s*\{\s*dir:\s*(["'])[^"']*\1\s*\}/, 'icons: { dir: "./public" }'],
+    ]);
+    return;
+  }
+  writeFileSync(
+    file,
+    [
+      'import { defineSite } from "@hmziq/brand-core/site";',
+      "",
+      "// The site config: name, links, nav, footer, socials. Kit pieces read their defaults from it.",
+      "export default defineSite({",
+      `  id: ${JSON.stringify(slug)},`,
+      `  name: ${JSON.stringify(name)},`,
+      '  url: "https://example.com",',
+      "  // The icons new-project rendered into public/.",
+      '  icons: { dir: "./public" },',
+      "  nav: [],",
+      "});",
+      "",
+    ].join("\n"),
+  );
+}
+
+/** The kit's class sources for a copy: the kit folder and core's source in node_modules. */
+function writeCopySources(kitDir: string): void {
+  const file = join(kitDir, "styles/sources.css");
+  if (!existsSync(join(kitDir, "styles"))) return;
+  writeFileSync(
+    file,
+    [
+      "/*",
+      " * Class sources for the copied kit: the kit folder and core's source. new-project",
+      " * writes this file; the linked kit's version points at its workspace neighbours.",
+      " */",
+      '@source "../";',
+      '@source "../../../../node_modules/@hmziq/brand-core/src";',
+      "",
+    ].join("\n"),
+  );
 }
 
 function makeStatic(pkgPath: string): void {
@@ -299,6 +401,14 @@ function rewrite(path: string, replacements: [RegExp, string][]): void {
     source = source.replace(pattern, replacement);
   }
   writeFileSync(path, source);
+}
+
+/** Like rewrite, but a pattern that isn't there is skipped: for boilerplate lines that may already be gone. */
+function rewriteIf(path: string, replacements: [RegExp, string][]): void {
+  if (!existsSync(path)) return;
+  const source = readFileSync(path, "utf8");
+  const next = replacements.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), source);
+  if (next !== source) writeFileSync(path, next);
 }
 
 /** Like rewrite, across every text file of a folder, where a file may have none of the patterns. */

@@ -1,4 +1,3 @@
-<!-- Shown when a search or filter finds nothing. -->
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
 	import type { Snippet } from "svelte";

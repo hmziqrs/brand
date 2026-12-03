@@ -1,12 +1,11 @@
 ---
-import SectionHead from "$brand/blocks/sections/section-head.astro";
-import Questions from "$brand/components/questions.astro";
-import Question from "$brand/components/question.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import Questions from "#brand/components/questions.astro";
+import Question from "#brand/components/question.astro";
 import type { PricingFaqData } from "./pricing-types";
 
 interface Props {
   faq: PricingFaqData;
-  /** The small line over the title. */
   kicker?: string;
   class?: string;
 }

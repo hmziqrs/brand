@@ -1,16 +1,9 @@
 ---
-import { cn, type AstroPiece } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import BrandIcon from "$brand/components/brand-icon.astro";
-import DotName from "$brand/components/dot-name.astro";
-
-/*
- * The hero for a person: the name (a dot-matrix DotName, or plain big type),
- * the role in oxide, one line about the work, two ways in and icon links to
- * the places to find them, centered over an optional full-width stage.
- * Slots: actions (the buttons) and stage (a full-width background:
- * DiagonalHatch variant="frame", RingField, …).
- */
+import { type } from "@hmziq/brand-core/recipes";
+import { cn, type AstroPiece } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import BrandIcon from "#brand/components/brand-icon.astro";
+import DotName from "#brand/components/dot-name.astro";
 
 /** An icon link: `icon` is a Lucide icon component or a Simple Icons logo ({ path }). */
 export type PersonalSocial = { label: string; href: string; icon: AstroPiece | { path: string } };
@@ -21,7 +14,6 @@ interface Props {
   treatment?: "plain" | "dot";
   role: string;
   line: string;
-  /** Icon links under the buttons; the label names each for screen readers. */
   socials?: PersonalSocial[];
   class?: string;
 }
@@ -34,7 +26,7 @@ const { name, treatment = "dot", role, line, socials = [], class: className } = 
   <h1 class="w-full">
     {treatment === "dot" ? <DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" /> : <span class="text-display font-semibold [line-height:1]">{name}</span>}
   </h1>
-  <p class="mt-8 font-mono text-sm tracking-[0.32em] text-primary uppercase">{role}</p>
+  <p class={cn(type.lede, "mt-8")}>{role}</p>
   <p class="mt-5 max-w-[30ch] text-[clamp(20px,2vw,26px)] text-foreground [line-height:1.35]">{line}</p>
   {Astro.slots.has("actions") && <div class="mt-9 flex flex-wrap justify-center gap-3"><slot name="actions" /></div>}
   {

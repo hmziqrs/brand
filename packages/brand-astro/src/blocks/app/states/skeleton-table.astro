@@ -1,13 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
-import { Skeleton } from "$brand/starwind/skeleton";
-
-/*
- * A skeleton for a whole table: a header row and `rows` body rows over the
- * given column widths (percent strings, one per column), the same shape as
- * the AppTableFrame it stands for.
- */
+import { cn } from "#brand/utils.ts";
+import { Skeleton } from "#brand/starwind/skeleton/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   rows?: number;
@@ -16,8 +10,7 @@ interface Props extends HTMLAttributes<"div"> {
 
 const { rows = 5, columns = ["40%", "20%", "20%", "20%"], class: className, ...rest } = Astro.props;
 
-// The widths come as data, so they go inline: no class names are built
-// at render time for Tailwind to miss.
+// The widths come as data, so they go inline: no class names are built at render time for Tailwind to miss.
 const tracks = `grid-template-columns: ${columns.join(" ")}`;
 ---
 

@@ -24,8 +24,8 @@
 	type Option = { value: string; label: string };
 
 	const id = $props.id();
-	const STORE = "hmziq-shader-tweaks";
-	const SAVED = "hmziq-texture-looks";
+	const STORE = "brand-shader-tweaks";
+	const SAVED = "brand-texture-looks";
 	const percent = (value: number) => `${Math.round(value * 100)}%`;
 	const factor = (value: number) => `${value.toFixed(2)}×`;
 	const degrees = (value: number) => `${Math.round(value * 180 / Math.PI)}°`;
@@ -68,7 +68,7 @@
 	let compare = $state(-1);
 	let withText = $state(false);
 	let previewHeadline = $state("Free Rust tools.");
-	let previewDescription = $state("Useful software. Built by hmziq.");
+	let previewDescription = $state("Useful software. Built by Acme.");
 	let keepPalette = $state(false);
 	let filter = $state("all");
 	let search = $state("");
@@ -171,7 +171,7 @@
 
 	function downloadAllRecipes() {
 		const recipes = shaderLooks.map((look) => shaderRecipeDocument(look, exportWidth, exportHeight, 0));
-		download(new Blob([JSON.stringify({ schema: "hmziq-material-collection-v2", looks: recipes }, null, 2) + "\n"], { type: "application/json" }), "all-recipes.json");
+		download(new Blob([JSON.stringify({ schema: "brand-material-collection-v2", looks: recipes }, null, 2) + "\n"], { type: "application/json" }), "all-recipes.json");
 		notify(`${recipes.length} recipes downloaded.`);
 	}
 
@@ -242,7 +242,7 @@
 			<ShaderMaterial {recipe} {animated} {time} {output} {quality} {compare} controls={false} bind:exportPng class="aspect-[3/2] w-full" onstatus={(next, detail) => { status = next; rendererMessage = detail; }} ontime={(next) => time = next} />
 			{#if withText}
 				<div class="pointer-events-none absolute inset-0 flex flex-col items-start justify-end gap-3 bg-background/65 p-6 sm:p-10">
-					<p class="text-xs font-medium uppercase tracking-widest">freeoxide</p>
+					<p class="text-xs font-medium">acme</p>
 					<h2 class="max-w-sm text-3xl font-semibold tracking-tight break-words sm:text-5xl">{previewHeadline}</h2>
 					<p class="max-w-sm text-sm break-words text-muted-foreground">{previewDescription}</p>
 					<span class="text-sm font-medium">Explore the tools ↗</span>

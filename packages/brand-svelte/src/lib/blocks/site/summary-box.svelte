@@ -1,4 +1,3 @@
-<!-- The TL;DR box: an orange outline, a ring and a label. Also "The short version" on legal pages. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";

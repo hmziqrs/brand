@@ -38,7 +38,6 @@ describe("readListParams", () => {
 
 	it("decodes encoded values, and a space whether it came as %20 or +", () => {
 		expect(readListParams("?q=ada%20lovelace", filters).q).toBe("ada lovelace")
-		// A GET form with JavaScript off encodes a space as "+".
 		expect(readListParams("?q=ada+lovelace", filters).q).toBe("ada lovelace")
 		expect(readListParams("?sort=-last%5Factive", filters).sort).toBe("-last_active")
 	})
@@ -48,12 +47,10 @@ describe("readListParams", () => {
 	})
 
 	it("merges a filter the form repeats, the way a GET form submits a multi-select", () => {
-		// Checkboxes each carry the same name, so the submitted URL repeats it.
 		expect(readListParams("?role=admin&role=member&status=active", filters).filters).toEqual({
 			role: ["admin", "member"],
 			status: ["active"],
 		})
-		// The comma form and the repeated form mix, in the order they appear.
 		expect(readListParams("?role=admin,viewer&role=member", filters).filters.role).toEqual(["admin", "viewer", "member"])
 	})
 
@@ -100,7 +97,6 @@ describe("listHref", () => {
 	})
 
 	it("joins a path that already carries a query, without a second ?", () => {
-		// The demo keeps `?state=error` beside the list's own params.
 		expect(listHref("/app/members?state=error", empty, { q: "ada" })).toBe("/app/members?state=error&q=ada")
 		// A lone trailing "?" is the query, opened but empty.
 		expect(listHref("/app/members?", empty, { q: "ada" })).toBe("/app/members?q=ada")

@@ -1,6 +1,5 @@
-<!-- Icon links to where a site lives elsewhere. GitHub, X, YouTube, RSS and LinkedIn show their
-     logos; any other label, like Email, shows the mail icon. The label names each link. -->
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
 	import { siGithub, siRss, siX, siYoutube } from "simple-icons";
 	import Mail from "@lucide/svelte/icons/mail";
 	import { cn } from "$brand/utils.js";
@@ -18,7 +17,7 @@
 	};
 </script>
 
-<ul data-slot="footer-socials" aria-label="Elsewhere" class={cn("-mx-2 flex flex-wrap items-center gap-0.5", className)}>
+<ul data-slot="footer-socials" aria-label={brandStrings().footer.socials} class={cn("-mx-2 flex flex-wrap items-center gap-0.5", className)}>
 	{#each links as l (l.label)}
 		<li>
 			<a

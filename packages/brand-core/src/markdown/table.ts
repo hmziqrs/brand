@@ -4,15 +4,9 @@ import type { Element, Root } from "hast"
 import { el } from "./hast.ts"
 
 /*
- * Markdown tables in the DataTable's lines style: a strong line under the
- * headings, thin lines between rows, for docs (content-blocks.md's Markdown
- * table). The markup and classes are the lab's data-table.tsx on shadcn's
- * table, exactly as they render with variant="lines" and the default of one
- * name column: the first column is the name, the rest are the facts.
- *
- * Column alignment from the delimiter row (`:---:`) is dropped, the way the
- * DataTable drops it: the kit's tables don't align cells. Only tables with a
- * `thead` are dressed; anything else is left as written.
+ * Markdown tables in the DataTable's lines style: a strong line under the headings, thin lines
+ * between rows, and the first column as the name. Only tables with a `thead` are dressed; the
+ * delimiter row's alignment is dropped, since the kit's tables do not align cells.
  */
 
 const rowClass = "border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent"
@@ -49,7 +43,6 @@ export const table: Plugin<[], Root> = () => (tree) => {
         }
       })
     }
-    // The DataTable's two wrappers: the outer one for the kit to find, the inner one shadcn's table ships in.
     parent.children[index] = el("div", { dataSlot: "data-table" }, el("div", { dataSlot: "table-container", class: "relative w-full overflow-x-auto" }, node))
   })
 }

@@ -1,15 +1,6 @@
-<!--
-  A blog's posts (the lab's PostList). `cards` (the default) is the lab's
-  blog index: the newest post large with its own rings, the rest as cards
-  in a grid. `list` is a row per post, `archive` a compact line per post,
-  for pages with many. `rows` numbers each post in a big row with its meta
-  at the end; pointing at a row floats its drawing beside the cursor.
-
-  The list holds no state of its own: the page keeps the topic and the
-  search and passes the posts that survive them, the way the lab's blog
-  index filters in React — an empty list draws the empty note.
--->
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
+	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
 	import EmptyNote from "$brand/blocks/site/empty-note.svelte";
@@ -18,6 +9,8 @@
 	import PostMeta from "./post-meta.svelte";
 	import type { TopicTone, PostItem } from "./types.js";
 
+	const t = brandStrings();
+
 	let {
 		posts,
 		/** `cards` (default), `list`, `archive` or `rows`. */
@@ -25,7 +18,7 @@
 		/** The topic's color, for the tags and the featured card's rings. */
 		tone,
 		/** The empty note's words, when a search or a topic finds nothing. */
-		empty = "No posts match that. Try another word or topic.",
+		empty = t.post.empty,
 		class: className,
 	}: { posts: PostItem[]; variant?: "cards" | "list" | "archive" | "rows"; tone?: TopicTone; empty?: string; class?: string } = $props();
 
@@ -51,16 +44,19 @@
 	}
 
 	const current = $derived(posts.find((p) => p.title === active));
+	/** The featured card's post; never index an empty list. */
+	const lead = $derived<PostItem | undefined>(posts?.[0]);
+	const rest = $derived(posts?.slice(1) ?? []);
 </script>
 
-{#if posts.length === 0}
+{#if !lead}
 	<EmptyNote>{empty}</EmptyNote>
 {:else if variant === "cards"}
 	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-		<PostCard post={posts[0]} featured {tone} />
-		{#if posts.length > 1}
+		<PostCard post={lead} featured {tone} />
+		{#if rest.length}
 			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{#each posts.slice(1) as post (post.title)}
+				{#each rest as post (post.title)}
 					<PostCard {post} {tone} />
 				{/each}
 			</div>
@@ -78,7 +74,7 @@
 						onblur={() => (active = undefined)}
 						class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
 					>
-						<span class="font-mono text-sm text-primary tabular-nums">{String(post.number ?? i + 1).padStart(2, "0")}</span>
+						<span class={cn("text-sm", type.number)}>{String(post.number ?? i + 1).padStart(2, "0")}</span>
 						<span class="text-[1.25rem] leading-snug font-medium tracking-[-0.02em] text-balance text-foreground group-hover:underline group-hover:decoration-primary group-hover:decoration-1 group-hover:underline-offset-4 sm:text-[1.5rem]">{post.title}</span>
 						<PostMeta {post} {tone} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
 					</a>

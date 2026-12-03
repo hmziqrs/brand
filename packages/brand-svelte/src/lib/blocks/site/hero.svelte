@@ -1,8 +1,3 @@
-<!--
-  The landing hero: the words, the buttons and their notes, with the product
-  beside them or under them. Same sizes everywhere; the parts are separate
-  pieces for heroes laid out another way.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Container from "./container.svelte";

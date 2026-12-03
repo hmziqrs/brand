@@ -1,10 +1,6 @@
 /*
- * A name set across its box's full width in Onest 600 with the logo square,
- * rebuilt from small square blocks through a 4×4 ordered dither. A slow
- * noise rusts the letters from the text color toward oxide, with a little
- * oxide dust around them; the cursor, within reach of the name, rusts the
- * blocks near it. Pauses offscreen and in hidden tabs; still for reduced
- * motion, where the cursor leaves it alone.
+ * A name set in Onest 600 with the logo square, built from 4×4 ordered-dither blocks. Noise
+ * and the cursor rust the blocks toward oxide. Pauses offscreen; still under reduced motion.
  */
 import { onThemeChange, reducedMotion, sansFamily } from "./canvas"
 

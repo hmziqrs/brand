@@ -1,6 +1,3 @@
-<!-- A catalog to pick from: a mega title with one word in the dot face, a row of Tags beside the lede,
-     then CatalogCards four across. Picking a card rings it; bind `picked` to show the pick elsewhere.
-     Anything passed as children follows the catalog inside the same section. -->
 <script lang="ts">
 	import "@fontsource/doto";
 	import type { Snippet } from "svelte";

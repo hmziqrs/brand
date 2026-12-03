@@ -1,60 +1,88 @@
 ---
 import { ArrowLeft } from "@lucide/astro";
+import * as recipes from "@hmziq/brand-core/recipes";
 import type { NotFoundPageData } from "@hmziq/brand-core/not-found-page";
-import { cn } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
-import ButtonLink from "$brand/blocks/site/button-link.astro";
-import DotName from "$brand/components/dot-name.astro";
-import PictureCard from "$brand/components/picture-card.astro";
-import InlineCode from "$brand/components/inline-code.astro";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+import Section from "#brand/blocks/site/section.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import DotName from "#brand/components/dot-name.astro";
+import Rings from "#brand/components/rings.astro";
+import PictureCard from "#brand/components/picture-card.astro";
+import InlineCode from "#brand/components/inline-code.astro";
 
-/*
- * A site's 404 page: the status, title and way home on the left, and the
- * status drawn in dots on the right that fly in, push away from the cursor
- * and heat to oxide; below, the pages that answer most of what brings people
- * here as thin-ring picture cards.
- */
+type Props = Root<
+  "div",
+  {
+    /** The page's words. Only `title` and `lede` are required; every other part shows when given. */
+    data: NotFoundPageData;
+    /** Beside the words: the status drawn in dots (the default), the site's rings, or nothing. */
+    art?: "dots" | "rings" | false;
+    /** What the rings are drawn from (`art="rings"`); default the site's id. */
+    seed?: string;
+  }
+>;
 
-interface Props {
-  data: NotFoundPageData;
-  class?: string;
-}
+const { data, art = "dots", seed = site.id, class: className, ...rest } = Astro.props;
 
-const { data, class: className } = Astro.props;
+const status = data.status ?? "404";
+const pages = data.next?.pages ?? [];
+const next = data.next && (data.next.title || pages.length) ? data.next : undefined;
+const actions = Boolean(data.home || data.docs);
+// The rings are a picture beside the words. On a phone they would stack under the words, so they
+// show from lg up only, and the hint stays with the words.
+const rings = art === "rings";
 ---
 
-<div data-slot="not-found-page" class={cn("pb-24 md:pb-32", className)}>
-  <section data-pointer-host aria-labelledby="nf-title" class="relative">
-    <Container size="wide" class="grid min-h-[min(74svh,720px)] items-center gap-x-16 gap-y-12 pt-16 pb-12 md:pt-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-      <div class="min-w-0">
-        <p class="font-mono text-xs tracking-[0.14em] text-primary uppercase">{data.status} · {data.host}</p>
-        <h1 id="nf-title" class="mt-6 text-title font-semibold text-balance text-foreground">{data.title}</h1>
-        <p class="mt-8 max-w-[32rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{data.lede}</p>
-        <div class="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href={data.home.href} size="lg" class="px-5"><ArrowLeft class="lucide" data-icon="inline-start" />{data.home.label}</ButtonLink>
-          <ButtonLink href={data.docs.href} size="lg" variant="outline" class="px-5">{data.docs.label}</ButtonLink>
-        </div>
-      </div>
-      <div class="min-w-0">
-        <DotName word={data.status} label={`${data.status}, ${data.title}`} class="mx-auto w-[min(100%,620px)] cursor-crosshair" />
-        <p class="relative -mt-[10%] text-center font-mono text-xs tracking-[0.08em] text-foreground/70">{data.hint}</p>
-      </div>
-    </Container>
-  </section>
-
-  <Container size="wide" class="mt-10 md:mt-16">
-    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-t border-border pt-10">
-      <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] font-medium tracking-[-0.035em] text-foreground">{data.next.title}</h2>
-      <p class="max-w-[34rem] text-lg leading-snug text-foreground/85"><InlineCode>{data.next.command}</InlineCode> {data.next.line}</p>
-    </div>
-    <ul class="mt-10 grid gap-4 md:grid-cols-2">
+<div data-slot="not-found-page" class={cn("flex flex-col gap-16 md:gap-24", className)} {...rest}>
+  <Section data-pointer-host class="relative">
+    <div class={cn("grid items-center gap-x-16 gap-y-12 md:min-h-[min(60svh,620px)]", art && "lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]")}>
+      <PageIntro title={data.title} lede={data.lede}>
+        {
+          actions && (
+            <Fragment slot="actions">
+              {data.home && <ButtonLink href={data.home.href} size="lg"><ArrowLeft data-icon="inline-start" />{data.home.label}</ButtonLink>}
+              {data.docs && <ButtonLink href={data.docs.href} size="lg" variant={data.home ? "outline" : undefined}>{data.docs.label}</ButtonLink>}
+            </Fragment>
+          )
+        }
+        {(!art || rings) && data.hint && <p class={recipes.type.small}>{data.hint}</p>}
+      </PageIntro>
       {
-        data.next.pages.map((p) => (
-          <li class="flex min-w-0">
-            <PictureCard title={p.title} dek={p.dek} meta={p.meta} href={p.href} as="h3" class="w-full" />
-          </li>
-        ))
+        art && (
+          <div data-slot="not-found-art" class={cn("min-w-0", rings && "hidden lg:block")}>
+            {art === "dots" ? (
+              <DotName word={status} label={`${status}, ${data.title}`} class="mx-auto w-[min(100%,620px)] cursor-crosshair" />
+            ) : (
+              <Rings seed={seed} class="mx-auto w-[min(100%,520px)]" />
+            )}
+            {!rings && data.hint && <p class={cn("relative -mt-[10%] text-center", recipes.type.small)}>{data.hint}</p>}
+          </div>
+        )
       }
-    </ul>
-  </Container>
+    </div>
+  </Section>
+
+  {
+    next && (
+      <Section title={next.title ?? site.strings.notFound.next} rule>
+        {(next.command || next.line) && (
+          <p slot="aside" class={cn(recipes.type.lede, "max-w-[34rem]")}>
+            {next.command && <InlineCode>{next.command}</InlineCode>} {next.line ?? ""}
+          </p>
+        )}
+        {pages.length > 0 && (
+          <ul class="grid gap-4 md:grid-cols-2">
+            {pages.map((p) => (
+              <li class="flex min-w-0">
+                <PictureCard title={p.title} summary={p.dek} meta={p.meta} href={p.href} as="h3" class="w-full" />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+    )
+  }
 </div>

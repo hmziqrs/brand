@@ -1,7 +1,3 @@
-<!-- The hero for one tool or app: the words sell it, an install command gets it, and the visual is
-     the product working. split puts the words left and the visual right; centered stacks them. A
-     stage fills the whole width behind it, with a reading layer of the page color behind the words
-     (a fade from the left for split, a soft oval for centered); contents sit in the wide Container. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
@@ -14,7 +10,7 @@
 		/** The part of the title in oxide. */
 		accent,
 		lede,
-		/** Above the title: a tag, a release link. */
+		/** Under the lede: a tag, a release link. Nothing sits above the page's h1. */
 		eyebrow,
 		/** The buttons. */
 		actions,
@@ -67,13 +63,13 @@
 		class={cn(centered ? "pt-16 pb-16 lg:pt-20" : "grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-28")}
 	>
 		<div class={cn("min-w-0", centered && "mx-auto flex max-w-[52rem] flex-col items-center text-center")}>
-			{#if eyebrow}<div class="mb-7">{@render eyebrow()}</div>{/if}
 			<AccentTitle
 				{title}
 				{accent}
 				class={cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display")}
 			/>
 			<p class={cn("mt-7 text-[clamp(18px,1.6vw,21px)] text-pretty text-foreground/90 [line-height:1.5]", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]")}>{lede}</p>
+			{#if eyebrow}<div class={cn("mt-6", centered && "flex justify-center")}>{@render eyebrow()}</div>{/if}
 			{#if actions}<div class={cn("mt-9 flex flex-wrap gap-3", centered && "justify-center")}>{@render actions()}</div>{/if}
 			{#if install}
 				<div class={cn("mt-8 w-full max-w-[30rem]", centered && "mx-auto")}>

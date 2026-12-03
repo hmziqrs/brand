@@ -1,15 +1,6 @@
 ---
-import Segmented from "$brand/components/segmented.astro";
+import Segmented from "#brand/components/segmented.astro";
 import { demoStates, readDemoState } from "../../lib/app/demo-state";
-
-/*
- * The demo state switch: a small Segmented in the top bar that picks which
- * state the page shows (app-blocks.md, "The demo app"). Demo scaffolding,
- * not a kit piece — it reads the URL, which blocks may not. "normal" is the
- * URL without a `state` param, so the default stays a clean link; the script
- * below carries the rest of the URL along, so a list page keeps its filters
- * through a change.
- */
 
 interface Props {
   state: string;

@@ -1,23 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import AlertDialog from "$brand/starwind/alert-dialog";
-import { Button } from "$brand/starwind/button";
-import { Input } from "$brand/starwind/input";
-import Notice from "$brand/components/notice.astro";
-
-/*
- * A step that deserves a second look before it runs (app-blocks.md, phase 8):
- * the consequences said in words, a confirm button that says what happens,
- * and — when the action can't be undone — a word the reader has to type
- * first. While the action runs the dialog holds still; a failure stays open
- * with the reason, so it can be tried again. Needs JavaScript, and fetches
- * nothing: the confirm bubbles a `confirm` event and the page answers with
- * `confirm-settle` ({ ok, message }); success closes the dialog, shows the
- * toast and returns focus to the trigger — or to the page's h1 when the
- * trigger is gone with its row.
- */
+import { cn } from "#brand/utils.ts";
+import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Input } from "#brand/starwind/input/index.ts";
+import Notice from "#brand/components/notice.astro";
 
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   title: string;
@@ -30,7 +18,6 @@ interface Props extends Omit<HTMLAttributes<"div">, "title"> {
   tone?: "destructive" | "default";
   /** The reader must type this exactly to enable the confirm button. */
   confirmText?: string;
-  /** A toast after success. */
   successMessage?: string;
 }
 
@@ -48,21 +35,16 @@ const {
 ---
 
 <AlertDialog.Root data-slot-wrap="confirm-action" data-success-message={successMessage}>
-  {/* asChild, so the page's own button is the trigger rather than a
-      button nested inside one (which HTML refuses to keep). */}
+  {/* asChild, so the page's own button is the trigger rather than a button nested inside one (which HTML refuses to keep). */}
   <AlertDialog.Trigger asChild class={cn("inline-flex", className)} data-confirm-trigger {...rest}>
     <slot name="trigger" />
   </AlertDialog.Trigger>
-  {/* Starwind's stock content owns its data-slot, so the block's own name
-      rides on the wrapper above and this marker here. */}
   <AlertDialog.Content data-confirm-dialog class={className}>
     <AlertDialog.Header>
       <AlertDialog.Title>{title}</AlertDialog.Title>
       <AlertDialog.Description>{description}</AlertDialog.Description>
       {
         confirmText && (
-          /* The word to type, in the header so the dialog reads as one
-             thought; left-aligned even where the header centers. */
           <div class="mt-2 flex flex-col gap-2 text-left">
             <label for="confirm-action-word" class="text-sm">
               Type <strong class="font-medium text-foreground">{confirmText}</strong> to confirm
@@ -92,8 +74,7 @@ const {
         variant={tone === "destructive" ? "error" : "primary"}
         disabled={Boolean(confirmText)}
       >
-        {/* The spinner is here from the start, hidden; the script only
-            flips its hidden class, so nothing is created or moves. */}
+        {/* The spinner is here from the start, hidden; the script only flips its hidden class, so nothing is created or moves. */}
         <LoaderCircle
           class="lucide size-4 animate-spin motion-reduce:animate-none"
           data-confirm-spinner
@@ -107,8 +88,8 @@ const {
 
 <script>
   import { toast } from "@starwind-ui/astro/toast";
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  // The wrapper carries the block's name; everything else hangs off it.
   const wrapOf = (element: Element | null | undefined) => (element ?? null)?.closest<HTMLElement>("[data-slot-wrap='confirm-action']");
 
   const face = (root: HTMLElement, pending: boolean) => {
@@ -116,25 +97,17 @@ const {
     const cancel = root.querySelector<HTMLButtonElement>("[data-confirm-cancel]");
     const spinner = root.querySelector<HTMLElement>("[data-confirm-spinner]");
     if (button) {
-      // Only a dialog with a word to type holds its confirm back; without
-      // one there's nothing to match, so the button runs on its own — the
-      // server render (`disabled={Boolean(confirmText)}`) and the Svelte
-      // twin (`confirmText === undefined || typed === confirmText`) both
-      // say the same.
+      // Only a dialog with a word to type holds its confirm back; without one there's nothing to match,
+      // so the button runs on its own. The server render and the Svelte twin both say the same.
       const word = root.querySelector<HTMLInputElement>("[data-confirm-word]");
       const typedOk = !word || button.dataset.typedOk === "true";
       button.disabled = pending || !typedOk;
       spinner?.classList.toggle("hidden", !pending);
     }
     if (cancel) cancel.disabled = pending;
-    // While the action runs the dialog holds still: Escape and outside
-    // clicks close nothing.
     root.dataset.pending = pending ? "true" : undefined;
   };
 
-  // Every opening starts clean: nothing typed, nothing failed, and focus
-  // lands where the plan says — on the word to type when there is one, and
-  // on Cancel otherwise.
   document.addEventListener("click", (event) => {
     const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-confirm-trigger]");
     if (!trigger) return;
@@ -152,8 +125,6 @@ const {
     );
   });
 
-  // The typed word unlocks the confirm button; Enter confirms once it
-  // matches.
   document.addEventListener("input", (event) => {
     const word = event.target as HTMLInputElement | null;
     if (!word?.matches("[data-confirm-word]")) return;
@@ -173,27 +144,20 @@ const {
     if (button && !button.disabled) button.click();
   });
 
-  // The confirm runs the page's work: `confirm` bubbles from the dialog, and
-  // the page answers `confirm-settle` ({ ok, message }). A failure stays
-  // open with the reason; success closes, toasts, and the focus returns to
-  // the trigger — or to the page's h1 when the trigger is gone with its row.
   document.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-confirm-button]");
     const root = wrapOf(button);
     if (!button || !root || root.dataset.pending === "true") return;
 
     face(root, true);
-    // The page answers `confirm-settle` ({ ok, message }) on the dialog when
-    // its work is done; until then the dialog holds still. The event rises
-    // from the trigger, because that's where a page's own marker props
-    // (`data-remove-confirm` and its kin) land — pages listen for the
-    // confirm of *theirs*, matched on the event's target.
+    // The page answers `confirm-settle` ({ ok, message }) on the dialog when its work is done; until then
+    // the dialog holds still. The event rises from the trigger, where a page's own marker props land.
     const marked = root.querySelector<HTMLElement>("[data-confirm-trigger]");
     (marked ?? root).dispatchEvent(new CustomEvent("confirm", { bubbles: true }));
   });
 
-  // Capture: a page answers on the trigger or on the wrapper, and the
-  // answer may not bubble — the capture phase hears it either way.
+  // Capture: a page answers on the trigger or on the wrapper, and the answer may not bubble;
+  // the capture phase hears it either way.
   document.addEventListener(
     "confirm-settle",
     (event) => {
@@ -217,8 +181,8 @@ const {
     root.querySelector<HTMLElement>("[data-confirm-cancel]")?.click();
     if (success) toast.success(success);
 
-    // When the trigger is gone with its row, focus falls out of the page;
-    // the page's heading is the nearest place for it to land instead.
+    // When the trigger is gone with its row, focus falls out of the page; the page's heading is
+    // the nearest place for it to land.
     window.requestAnimationFrame(() => {
       if (document.activeElement && document.activeElement !== document.body) return;
       const heading = document.querySelector("h1");
@@ -231,17 +195,12 @@ const {
     true,
   );
 
-  // Escape holds the dialog open while the action runs.
   document.addEventListener("starwind:escape-key-down", (event) => {
     const root = wrapOf(event.target as Element | null);
     if (root?.dataset.pending === "true") event.preventDefault();
   });
 
-  // The server render leaves the typed-word state untold; set it once here
-  // so every dialog opens the way the plan says it does.
-  const run = () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot-wrap='confirm-action']")) face(root, false);
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+  // The server render leaves the typed-word state untold; set it once here so every dialog
+  // opens the way the plan says.
+  mountEach<HTMLElement>("[data-slot-wrap='confirm-action']", (root) => face(root, false));
 </script>

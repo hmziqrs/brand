@@ -1,41 +1,33 @@
 ---
-// The content-page blocks, each in the states it ships: the blog, docs,
-// changelog, FAQ, legal, contact and 404 groups, and the interactive landing
-// pieces. The whole pages built from them are the example pages (blog,
-// docs, changelog, faq, privacy, terms, about, contact, 404, components);
-// this page shows the blocks on their own. The section ids are the pieces'
-// anchors in scripts/pieces.json, which `bun run check:parity` reads, so they
-// are written out in full.
-import Container from "$brand/blocks/site/container.astro";
-import PageIntro from "$brand/blocks/site/page-intro.astro";
-import SiteLayout from "$brand/blocks/site/site-layout.astro";
-import Kicker from "$brand/blocks/site/kicker.astro";
-import Prose from "$brand/blocks/site/prose.astro";
-import Byline from "$brand/blocks/content/byline.astro";
-import TopicCards from "$brand/blocks/content/topic-cards.astro";
-import PostCard from "$brand/blocks/content/post-card.astro";
-import PostContents from "$brand/blocks/content/post-contents.astro";
-import PostHeader from "$brand/blocks/content/post-header.astro";
-import PostList from "$brand/blocks/content/post-list.astro";
-import PostMeta from "$brand/blocks/content/post-meta.astro";
-import PullQuote from "$brand/blocks/content/pull-quote.astro";
-import ShareBar from "$brand/blocks/content/share-bar.astro";
-import DocsTitle from "$brand/blocks/content/docs-title.astro";
-import DocsPager from "$brand/blocks/content/docs-pager.astro";
-import DocsSearch from "$brand/blocks/content/docs-search.astro";
-import KindTag from "$brand/blocks/content/kind-tag.astro";
-import ReleaseHead from "$brand/blocks/content/release-head.astro";
-import ReleaseNotes from "$brand/blocks/content/release-notes.astro";
-import ReleaseTimeline from "$brand/blocks/content/release-timeline.astro";
-import LegalSection from "$brand/blocks/content/legal-section.astro";
-import ContactChannels from "$brand/blocks/content/contact-channels.astro";
-import ThemeInit from "../../components/theme-init.astro";
-import ThemeToggle from "../../components/theme-toggle.astro";
-import { releases, topicTone } from "../../lib/example";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import Kicker from "#brand/blocks/site/kicker.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import Byline from "#brand/blocks/content/byline.astro";
+import TopicCards from "#brand/blocks/content/topic-cards.astro";
+import PostCard from "#brand/blocks/content/post-card.astro";
+import PostContents from "#brand/blocks/content/post-contents.astro";
+import PostHeader from "#brand/blocks/content/post-header.astro";
+import PostList from "#brand/blocks/content/post-list.astro";
+import PostMeta from "#brand/blocks/content/post-meta.astro";
+import PullQuote from "#brand/blocks/content/pull-quote.astro";
+import ShareBar from "#brand/blocks/content/share-bar.astro";
+import DocsTitle from "#brand/blocks/content/docs-title.astro";
+import DocsPager from "#brand/blocks/content/docs-pager.astro";
+import DocsSearch from "#brand/blocks/content/docs-search.astro";
+import KindTag from "#brand/blocks/content/kind-tag.astro";
+import ReleaseHead from "#brand/blocks/content/release-head.astro";
+import ReleaseNotes from "#brand/blocks/content/release-notes.astro";
+import ReleaseTimeline from "#brand/blocks/content/release-timeline.astro";
+import LegalSection from "#brand/blocks/content/legal-section.astro";
+import ContactChannels from "#brand/blocks/content/contact-channels.astro";
+import "../../styles/app.css";
+import { releases } from "../../lib/example";
 import { contactData } from "../../components/kit/company-data";
 
 import { multiReleases } from "../../components/kit/changelog-data";
-import { blogAuthor, blogPosts, blogTone, blogTopics } from "../../components/kit/blog-data";
+import { blogAuthor, blogPosts, blogTopics } from "../../components/kit/blog-data";
 
 const cardChannels = contactData.channels;
 const posts = [
@@ -59,15 +51,10 @@ const shelf = blogTopics.map((topic) => {
 });
 ---
 
-<SiteLayout site="example" maker="the kit" layout="page" mainClassName="gap-14 pt-12 pb-20 md:pt-20" head={{ site: "freeoxide", title: "Content blocks — the kit", description: "Every content-page block the Astro kit ships.", url: "https://example.com/kit/content" }}>
-  <ThemeInit slot="head" />
-  <ThemeToggle slot="extra" />
+<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Content blocks · the kit", description: "Every content-page block the Astro kit ships.", canonical: "https://example.com/kit/content" }}>
 
   <Container>
-    <PageIntro class="max-w-2xl">
-      <Fragment slot="title">Content-page blocks</Fragment>
-      <Fragment slot="lede">The blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the interactive landing pieces. The whole pages are the example pages; this page shows each block on its own.</Fragment>
-    </PageIntro>
+    <PageIntro class="max-w-2xl" title="Content-page blocks" lede="The blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the interactive landing pieces. The whole pages are the example pages; this page shows each block on its own." />
   </Container>
 
   <Container size="wide" class="flex flex-col gap-14">
@@ -77,25 +64,24 @@ const shelf = blogTopics.map((topic) => {
       <div class="flex flex-col gap-10">
         <div class="flex flex-col gap-3">
           <Kicker>With a cover</Kicker>
-          <PostHeader title="The example post, with its cover" summary="The topic, date and reading time, the title, the summary and the author — then the cover across the wide column." date="September 18, 2026" readingTime="3 min read" topic="Engineering" tone={topicTone} author={{ name: "hmziq", symbol: "Hq" }} cover={{ src: "/covers/example.svg", alt: "Example cover: a placeholder grid of rings", lineArt: true }} />
+          <PostHeader title="The example post, with its cover" lede="The title, this lede, the topic, date and reading time, the author, then the cover." date="September 18, 2026" readingTime="3 min read" topic="Engineering" author={{ name: "Acme", symbol: "Ac" }} cover={{ src: "/covers/example.svg", alt: "Example cover: a placeholder grid of rings", lineArt: true }} />
         </div>
         <div class="flex flex-col gap-3">
           <Kicker>Without one, the larger title</Kicker>
-          <PostHeader title="The example post, without a cover" summary="No cover, so the title takes the page-intro size." date="September 2, 2026" readingTime="2 min read" topic="Notes" tone={topicTone} />
+          <PostHeader title="The example post, without a cover" lede="No cover, so the title takes the page-intro size." date="September 2, 2026" readingTime="2 min read" topic="Notes" />
         </div>
         <div class="flex flex-col gap-3">
           <Kicker>Wide, the post page's own header, its drawing the cover</Kicker>
           <PostHeader
-            layout="wide"
+            width="wide"
             title={lead.title}
-            summary={lead.summary}
+            lede={lead.summary}
             date={lead.date}
             readingTime={lead.readingTime}
             updated={lead.updated}
             topic={lead.topic}
-            tone={blogTone}
+           
             author={blogAuthor}
-            back={{ label: "All posts", href: "#" }}
             tags={(lead.tags ?? []).map((label) => ({ label, href: "#" }))}
             art={lead.art}
             class="-mx-6 w-auto"
@@ -113,8 +99,6 @@ const shelf = blogTopics.map((topic) => {
         </div>
         <div class="flex flex-col gap-3">
           <Kicker>Floating pill, on this page now</Kicker>
-          {/* Its own label: two "On this page" navs on one page is a
-              landmark-unique violation, and the gallery shows both variants. */}
           <PostContents items={toc} variant="float" label="On this page, floating" />
         </div>
         <div class="flex flex-col gap-3">
@@ -164,49 +148,49 @@ const shelf = blogTopics.map((topic) => {
       <h2 class="text-lg font-medium">PostList</h2>
       <div class="flex flex-col gap-3">
         <Kicker>Cards, the default</Kicker>
-        <PostList posts={posts} tone={topicTone} />
+        <PostList posts={posts} />
       </div>
       <div class="flex flex-col gap-3">
         <Kicker>List</Kicker>
-        <PostList posts={posts} tone={topicTone} variant="list" />
+        <PostList posts={posts} variant="list" />
       </div>
       <div class="flex flex-col gap-3">
         <Kicker>Archive</Kicker>
-        <PostList posts={posts} tone={topicTone} variant="archive" />
+        <PostList posts={posts} variant="archive" />
       </div>
       <div class="flex flex-col gap-3">
         <Kicker>Rows, numbered, each one floating its drawing beside the cursor</Kicker>
-        <PostList posts={rows} tone={blogTone} variant="rows" />
+        <PostList posts={rows} variant="rows" />
       </div>
     </section>
 
     <section id="piece-post-card" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">PostCard</h2>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <PostCard post={posts[1]} tone={topicTone} />
+        <PostCard post={posts[1]} />
       </div>
     </section>
 
     <section id="piece-post-meta" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">PostMeta</h2>
-      <PostMeta post={posts[2]} tone={topicTone} />
+      <PostMeta post={posts[2]} />
     </section>
 
     <section id="piece-byline" class="flex flex-col gap-8 border-t pt-8">
       <h2 class="text-lg font-medium">Byline</h2>
       <div class="flex flex-col gap-3">
         <Kicker>Under the title</Kicker>
-        <Byline name={blogAuthor.name} symbol={blogAuthor.symbol} />
+        <Byline author={{ name: blogAuthor.name, symbol: blogAuthor.symbol }} />
       </div>
       <div class="flex flex-col gap-3">
         <Kicker>At the end of the post, with where to find them</Kicker>
-        <Byline name={blogAuthor.name} symbol={blogAuthor.symbol} links={blogAuthor.links} />
+        <Byline author={blogAuthor} />
       </div>
     </section>
 
     <section id="piece-topic-cards" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">TopicCards</h2>
-      <TopicCards items={shelf} value="All" tone={blogTone} />
+      <TopicCards items={shelf} value="All" />
       <p class="text-[0.8125rem] text-muted-foreground">Pick a topic, then pick it again to clear it; each pick sends a topic-change event, as TopicChips does.</p>
     </section>
 
@@ -252,6 +236,8 @@ const shelf = blogTopics.map((topic) => {
         <KindTag kind="Added" count={2} />
         <KindTag kind="Changed" />
         <KindTag kind="Fixed" count={3} />
+        <KindTag kind="Deprecated" />
+        <KindTag kind="Security" />
         <KindTag kind="Blog" />
       </p>
     </section>
@@ -282,7 +268,7 @@ const shelf = blogTopics.map((topic) => {
 
     <section id="piece-legal-section" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">LegalSection</h2>
-      <Prose class="max-w-[46rem] gap-3.5">
+      <Prose size="page" class="max-w-[46rem]">
         <LegalSection n={1} title="Data we collect">
           <p>Example copy: introduce the list.</p>
           <ul>
@@ -299,6 +285,7 @@ const shelf = blogTopics.map((topic) => {
     <section id="piece-contact-channels" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ContactChannels</h2>
       <ContactChannels channels={cardChannels} note="Replies from a person, on weekdays. Example copy." class="max-w-xl" />
+      <ContactChannels channels={[{ name: "LinkedIn", href: "https://www.linkedin.com/", platform: "linkedin", summary: "A platform with no logo: its box fits the written name." }, { name: "Email", href: "mailto:hello@example.com", platform: "mail", summary: "Example copy." }]} class="max-w-xl" />
       <ContactChannels variant="cards" channels={cardChannels} note="Replies from a person · weekdays" class="max-w-3xl" />
     </section>
 

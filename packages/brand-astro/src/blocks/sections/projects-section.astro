@@ -1,24 +1,15 @@
 ---
-import { cn } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
-import ProjectRows, { type ProjectRow } from "$brand/components/project-rows.astro";
+import { cn } from "#brand/utils.ts";
+import Container from "#brand/blocks/site/container.astro";
+import ProjectRows, { type ProjectRow } from "#brand/components/project-rows.astro";
 import SectionHead from "./section-head.astro";
-
-/*
- * An open-source section: a SectionHead, then ProjectRows (a sticky rail of
- * Marks beside one row per project, its terminal on its material), on the
- * wide Container. Slots: actions (beside the lede) and the default slot,
- * which follows the rows inside the same section.
- */
 
 interface Props {
   kicker?: string;
   title: string;
-  /** The part of the title in oxide. */
   accent?: string;
   lede?: string;
   projects: ProjectRow[];
-  /** Where each row's button goes. */
   href?: string;
   class?: string;
 }

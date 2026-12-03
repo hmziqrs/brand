@@ -4,9 +4,8 @@ import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeome
 import { FAINT, flat, line, moveSegments, type SceneBuilder } from "./stage"
 
 /*
- * Things connected: from the oxlabs home page. Points spread over a ball,
- * each joined to its nearest two or three, with a few in orange. Short
- * orange pulses run along the links, and the ball turns and breathes a little.
+ * Points spread over a ball, each joined to its nearest two or three, a few in orange.
+ * Short orange pulses run along the links; the ball turns and breathes a little.
  */
 
 const COUNT = 38
@@ -17,7 +16,6 @@ export const network: SceneBuilder = ({ scene, random }) => {
   const ball = new Group()
   scene.add(ball)
 
-  // Spread evenly over a ball (a Fibonacci sphere), a third of them pulled inward.
   const nodes = Array.from({ length: COUNT }, (_, i) => {
     const r = 3.5 * (i % 3 === 0 ? 0.25 + random() * 0.5 : 0.85 + random() * 0.25)
     const polar = Math.acos(1 - (2 * (i + 0.5)) / COUNT)
@@ -52,7 +50,6 @@ export const network: SceneBuilder = ({ scene, random }) => {
     ball.add(dots)
   }
 
-  // Each pulse is a short piece of a link, moving from one end to the other, then jumping to another link.
   const count = links.length / 6
   const pulses = Array.from({ length: PULSES }, () => ({ link: Math.floor(random() * count), at: random(), speed: 0.18 + random() * 0.22 }))
   const pulsePositions = new Float32Array(PULSES * 6)

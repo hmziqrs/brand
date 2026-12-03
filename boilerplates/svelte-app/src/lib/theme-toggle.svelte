@@ -1,4 +1,3 @@
-<!-- The light / dark switch. Nothing moves; only the icon and the colors change. -->
 <script lang="ts">
 	import Moon from '@lucide/svelte/icons/moon';
 	import Sun from '@lucide/svelte/icons/sun';

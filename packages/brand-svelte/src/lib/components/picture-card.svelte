@@ -1,8 +1,3 @@
-<!-- The picture card: a line drawing in a thin ring with a Tag on it, then the title, a short dek and a
-     line of meta. The whole card is the link and the drawing follows the cursor across it. With a
-     head (a post's PostMeta, a kicker) it is a post card: the head over the title, the words packed
-     closer, lg and xl for the posts a page leads with, xl split beside its drawing. Without a
-     drawing the card wears the thin ring itself. -->
 <script lang="ts" module>
 	import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
 

@@ -36,6 +36,9 @@ jobs:
       # kits.md, "Repo setup for the kits": CI runs `bun run check` (which ends
       # with `check:parity`) and every build.
       - run: bun run check
+      # The kit's import surface only shrinks with a "Breaking:" changeset
+      # (.changeset/README.md); packages/brand-astro/exports.snapshot.txt.
+      - run: bun run check:exports
       - run: bun run build
       - run: bun run build-storybook
       - run: bun run registry:build

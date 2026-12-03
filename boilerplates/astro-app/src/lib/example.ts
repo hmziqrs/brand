@@ -5,37 +5,16 @@ import type { FaqPageData } from '@hmziq/brand-core/faq-search';
 import type { LegalDoc } from '@hmziq/brand-core/legal-page';
 import type { NotFoundPageData } from '@hmziq/brand-core/not-found-page';
 import type { Tone } from '@hmziq/brand-core/tones';
-import type { FooterColumn } from '$brand/components/footer-columns.astro';
-import type { CatalogItem } from '$brand/components/catalog-card.astro';
-import type { TerminalLineData } from '$brand/components/terminal-line';
-import type { StepCard } from '$brand/components/step-cards.astro';
-import type { NavLink } from '$brand/components/nav-bar.astro';
-import { shareIcons } from '$brand/blocks/content/share-icons';
-import type { Channel, Release, ReleaseLink } from '$brand/blocks/content/types';
-import type { AboutEssayData, ContactDirectData, ContactPerson } from '$brand/blocks/site/company-types';
-import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from '$brand/blocks/site/pricing-types';
+import type { CatalogItem } from '#brand/components/catalog-card.astro';
+import type { TerminalLineData } from '#brand/components/terminal-line.ts';
+import type { StepCard } from '#brand/components/step-cards.astro';
+import { shareIcons } from '#brand/blocks/content/share-icons.ts';
+import type { Channel, Release, ReleaseLink } from '#brand/blocks/content/types.ts';
+import type { AboutEssayData, ContactDirectData, ContactPerson } from '#brand/blocks/site/company-types.ts';
+import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from '#brand/blocks/site/pricing-types.ts';
 
-/*
- * Example content for every page, in the shape the kit's pieces take. Every
- * word here is copy to replace: it exists to show the layout, not to say
- * anything. svelte-app carries the same words in its own src/lib/example.ts;
- * keep the two in step.
- */
-
-export const site = {
-	name: 'example',
-	maker: 'by hmziq',
-	install: 'bun add -g example-tool',
-	url: 'https://example.com'
-};
-
-export const navLinks: NavLink[] = [
-	{ label: 'Docs', href: '/docs' },
-	{ label: 'Blog', href: '/blog' },
-	{ label: 'Pricing', href: '/pricing' },
-	{ label: 'Changelog', href: '/changelog' },
-	{ label: 'FAQ', href: '/faq' }
-];
+/** The install command the hero and the footer show. The site's name, nav, footer and socials live in src/site.ts. */
+export const install = 'bun add -g example-tool';
 
 export const announcement = {
 	text: 'Example announcement: v0.4.0 is out, read what changed',
@@ -43,42 +22,6 @@ export const announcement = {
 	preset: 'copper-sweep'
 };
 
-export const footerColumns: FooterColumn[] = [
-	{
-		title: 'Docs',
-		links: [
-			{ label: 'Introduction', href: '/docs/introduction' },
-			{ label: 'Installation', href: '/docs/installation' },
-			{ label: 'Quick Start', href: '/docs/quick-start' },
-			{ label: 'Pricing', href: '/pricing' }
-		]
-	},
-	{
-		title: 'Project',
-		links: [
-			{ label: 'Changelog', href: '/changelog', tag: 'New' },
-			{ label: 'Blog', href: '/blog' },
-			{ label: 'FAQ', href: '/faq' },
-			{ label: 'About', href: '/about' }
-		]
-	},
-	{
-		title: 'Legal',
-		links: [
-			{ label: 'Privacy', href: '/privacy' },
-			{ label: 'Terms', href: '/terms' },
-			{ label: 'Contact', href: '/contact' }
-		]
-	}
-];
-
-export const footerSocials = [
-	{ label: 'GitHub', href: 'https://github.com' },
-	{ label: 'X', href: 'https://x.com' },
-	{ label: 'RSS', href: '/blog' }
-];
-
-/** The landing page. */
 export const landing = {
 	hero: {
 		eyebrow: 'Example',
@@ -131,22 +74,8 @@ export const landing = {
 	}
 };
 
-/** The blog's topics, one color each. */
-const tones: Record<string, Tone> = { Engineering: 'blue', Design: 'purple', Notes: 'teal', 'Deep dive': 'pink' };
-export const topicTone = (topic: string): Tone | undefined => tones[topic];
-
 export const topics = ['Engineering', 'Design', 'Notes', 'Deep dive'];
 
-export const author = {
-	name: 'hmziq',
-	symbol: 'Hq',
-	links: [
-		{ label: 'GitHub', href: 'https://github.com' },
-		{ label: 'X', href: 'https://x.com' }
-	]
-};
-
-/** The changelog: newest first. */
 export const releases: Release[] = [
 	{
 		v: '0.4.0',
@@ -204,7 +133,6 @@ export const changelog = {
 	] satisfies ReleaseLink[]
 };
 
-/** The pricing page. Every number is an example. */
 const hero: PricingHeroData = {
 	title: 'Example pricing, written down before it ships.',
 	accent: 'written down before it ships.',
@@ -304,7 +232,6 @@ export const pricing = {
 	href: '/contact'
 };
 
-/** The FAQ: a few questions under four topics. */
 export const faqData: FaqPageData = {
 	intro: {
 		reviewed: '2026-10-31',
@@ -328,7 +255,6 @@ export const faqData: FaqPageData = {
 	]
 };
 
-/** The legal pages. */
 const issues = 'https://github.com';
 
 export const privacy: LegalDoc = {
@@ -397,7 +323,7 @@ export const notFoundData: NotFoundPageData = {
 const linkedin = { path: shareIcons.linkedin };
 
 const person: ContactPerson = {
-	name: 'hmziq',
+	name: 'Example author',
 	role: 'Example role',
 	years: 'Example years',
 	cv: 'https://example.com',
@@ -430,10 +356,10 @@ export const contactData: ContactDirectData = {
 	replies: 'Replies from a person · weekdays',
 	person,
 	channels: [
-		{ name: 'Email', note: 'The most direct line', href: 'mailto:hello@example.com', icon: Mail, oxide: true },
-		{ name: 'GitHub', note: 'Open source and issues', handle: 'github.com/example', href: 'https://github.com', icon: siGithub },
-		{ name: 'X', note: 'Thoughts and updates', handle: '@example', href: 'https://x.com', icon: siX },
-		{ name: 'LinkedIn', note: 'Professional network', handle: 'in/example', href: 'https://linkedin.com', icon: linkedin }
+		{ name: 'Email', summary: 'The most direct line', href: 'mailto:hello@example.com', icon: Mail, oxide: true },
+		{ name: 'GitHub', summary: 'Open source and issues', handle: 'github.com/example', href: 'https://github.com', platform: 'github' },
+		{ name: 'X', summary: 'Thoughts and updates', handle: '@example', href: 'https://x.com', platform: 'x' },
+		{ name: 'LinkedIn', summary: 'Professional network', handle: 'in/example', href: 'https://linkedin.com', platform: 'linkedin' }
 	],
 	how,
 	facts: {
@@ -514,6 +440,5 @@ export const aboutData: AboutEssayData = {
 	person
 };
 
-/** The old FAQ and contact lists, still read by the /kit gallery's content page. */
 export const faq: [string, string, string][] = faqData.entries.map((e) => [e.topic, e.q, String(e.blocks.find((b) => b[0] === 'p')?.[1] ?? '')]);
 export const channels: Channel[] = contactData.channels;

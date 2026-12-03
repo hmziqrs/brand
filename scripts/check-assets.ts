@@ -1,22 +1,6 @@
-// The asset up-to-date check (assets.md). Read-only towards the repo: it
-// opens files and hashes them, and never writes, moves or deletes anything
-// the repo owns. Part of `bun run check`.
-//
-// It fails on a missing manifest, on inputs that changed since the last render
-// (a theme edit, a new template, a renderer or lockfile bump), on exports that
-// were edited, went missing, or appeared without the renderer knowing, and on
-// public copies that don't match the export they came from — and names the
-// target and the command that fixes it. It reads the working tree, not git
-// HEAD.
-//
-//   bun run check:assets           the read-only check
-//   bun run check:assets --bytes   also re-render into a temp folder and compare
-//
-// --bytes (assets.md): macOS and Ubuntu renderers can produce slightly
-// different bytes, so CI only checks manifests and inputs. This mode
-// re-renders every target into a throwaway temp folder — the committed
-// exports are never touched — and fails when a fresh render on this machine
-// differs from what's committed.
+// Read-only asset up-to-date check (assets.md); part of `bun run check`. Reads the working tree, not git HEAD.
+// Fails on missing manifests, changed inputs, edited/missing/unknown exports, or public copies that differ from their export.
+// `--bytes` re-renders into a temp folder and compares bytes; CI skips it because macOS and Ubuntu renderers differ.
 import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
@@ -38,8 +22,7 @@ const sha256 = (bytes: Uint8Array | string): string => createHash("sha256").upda
 const problems: string[] = []
 const bytesMode = process.argv.includes("--bytes")
 
-/** The --bytes pass: render the target into a temp folder and compare the
- *  fresh bytes with the committed exports. Never writes in the repo. */
+/** Renders into a temp folder and compares fresh bytes with the committed exports; never writes in the repo. */
 function bytesProblems(target: Target, dir: string, fix: string): string[] {
   const found: string[] = []
   const tmp = mkdtempSync(join(tmpdir(), "check-assets-"))
@@ -117,21 +100,16 @@ for (const target of targets) {
     }
   }
 
-  // Exports can sit in subfolders (social: sites/, blog/, avatars/, …), so
-  // the check walks the whole folder, not just its top level.
   for (const rel of existsSync(dir) ? [...exportFiles(dir)] : []) {
     if (rel !== "manifest.json" && !manifest.files.some((file) => file.path === rel)) {
       problems.push(`${target.id}: ${rel} is in exports/ but not in the manifest — ${fix}`)
     }
   }
 
-  // The --bytes pass, after the cheap ones: a fresh render compared byte for
-  // byte with what's committed, in a temp folder the check cleans up itself.
   if (bytesMode) problems.push(...bytesProblems(target, dir, fix))
 }
 
-// The public copies (assets.md, "Getting assets into sites and apps"): each
-// copied file must exist and match, byte for byte, the export it came from.
+// Public copies must match, byte for byte, the export they came from.
 for (const copy of publicCopies as PublicCopy[]) {
   const fix = `run bun run render-assets`
   for (const file of copy.files) {

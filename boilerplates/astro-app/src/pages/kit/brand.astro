@@ -1,79 +1,76 @@
 ---
-// The brand pieces (BRAND.md section 9), each in the states it ships. The
-// section ids are the pieces' anchors in scripts/pieces.json, which
-// `bun run check:parity` reads, so they are written out in full.
 import { CircleCheck, FolderTree, ScanSearch } from "@lucide/astro";
 import { siGithub } from "simple-icons";
-import Container from "$brand/blocks/site/container.astro";
-import PageIntro from "$brand/blocks/site/page-intro.astro";
-import SiteLayout from "$brand/blocks/site/site-layout.astro";
-import BandArcs from "$brand/components/band-arcs.astro";
-import BrandIcon from "$brand/components/brand-icon.astro";
-import CodeBlock from "$brand/components/code-block.astro";
-import CodeLines from "$brand/components/code-lines.astro";
-import Command from "$brand/components/command.astro";
-import CommandBar from "$brand/components/command-bar.astro";
-import CommandBox from "$brand/components/command-box.astro";
-import CopyButton from "$brand/components/copy-button.astro";
-import CornerRings from "$brand/components/corner-rings.astro";
-import DataTable from "$brand/components/data-table.astro";
-import DiagonalHatch from "$brand/components/diagonal-hatch.astro";
-import DitherName from "$brand/components/dither-name.astro";
-import DotName from "$brand/components/dot-name.astro";
-import FitWordmark from "$brand/components/fit-wordmark.astro";
-import FooterColumns from "$brand/components/footer-columns.astro";
-import FooterFamily from "$brand/components/footer-family.astro";
-import FooterSocials from "$brand/components/footer-socials.astro";
-import Glass from "$brand/components/glass.astro";
-import HeatField from "$brand/components/heat-field.astro";
-import HorizonRings from "$brand/components/horizon-rings.astro";
-import IconTile from "$brand/components/icon-tile.astro";
-import InlineCode from "$brand/components/inline-code.astro";
-import Mark from "$brand/components/mark.astro";
-import NavBar, { type NavLink } from "$brand/components/nav-bar.astro";
-import PixelName from "$brand/components/pixel-name.astro";
-import Marker from "$brand/components/marker.astro";
-import MaterialGrid from "$brand/components/material-grid.astro";
-import MaterialWash from "$brand/components/material-wash.astro";
-import Notice from "$brand/components/notice.astro";
-import ProductWindow from "$brand/components/product-window.astro";
-import Question from "$brand/components/question.astro";
-import ResolveTitle from "$brand/components/resolve-title.astro";
-import RingField from "$brand/components/ring-field.astro";
-import RingGauge from "$brand/components/ring-gauge.astro";
-import Rings from "$brand/components/rings.astro";
-import Scene from "$brand/components/scene.astro";
-import SceneStage from "$brand/components/scene-stage.astro";
-import ShaderMaterial from "$brand/components/shader-material.astro";
-import Segmented from "$brand/components/segmented.astro";
-import StatusRing from "$brand/components/status-ring.astro";
-import Tag from "$brand/components/tag.astro";
-import TerminalBody from "$brand/components/terminal-body.astro";
-import TerminalLine from "$brand/components/terminal-line.astro";
-import TerminalWindow from "$brand/components/terminal-window.astro";
-import Toc from "$brand/components/toc.astro";
-import VoxelField from "$brand/components/voxel-field.astro";
-import WashGlow from "$brand/components/wash-glow.astro";
-import Wordmark from "$brand/components/wordmark.astro";
-import AppMock from "$brand/components/app-mock.astro";
-import CatalogCard from "$brand/components/catalog-card.astro";
-import FlowSteps from "$brand/components/flow-steps.astro";
-import LineArt from "$brand/components/line-art.astro";
-import PictureCard from "$brand/components/picture-card.astro";
-import PostMeta from "$brand/blocks/content/post-meta.astro";
-import PictureGrid from "$brand/components/picture-grid.astro";
-import ProjectRows from "$brand/components/project-rows.astro";
-import ReleaseLoop from "$brand/components/release-loop.astro";
-import StatTile from "$brand/components/stat-tile.astro";
-import StepCards from "$brand/components/step-cards.astro";
-import SurfaceTile from "$brand/components/surface-tile.astro";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import BandArcs from "#brand/components/band-arcs.astro";
+import BrandIcon from "#brand/components/brand-icon.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import CodeLines from "#brand/components/code-lines.astro";
+import Command from "#brand/components/command.astro";
+import CommandBar from "#brand/components/command-bar.astro";
+import CommandBox from "#brand/components/command-box.astro";
+import CopyButton from "#brand/components/copy-button.astro";
+import CornerRings from "#brand/components/corner-rings.astro";
+import DataTable from "#brand/components/data-table.astro";
+import DiagonalHatch from "#brand/components/diagonal-hatch.astro";
+import DitherName from "#brand/components/dither-name.astro";
+import DotName from "#brand/components/dot-name.astro";
+import FitWordmark from "#brand/components/fit-wordmark.astro";
+import FooterColumns from "#brand/components/footer-columns.astro";
+import FooterFamily from "#brand/components/footer-family.astro";
+import FooterSocials from "#brand/components/footer-socials.astro";
+import Glass from "#brand/components/glass.astro";
+import HeatField from "#brand/components/heat-field.astro";
+import HorizonRings from "#brand/components/horizon-rings.astro";
+import IconTile from "#brand/components/icon-tile.astro";
+import InlineCode from "#brand/components/inline-code.astro";
+import Mark from "#brand/components/mark.astro";
+import NavBar from "#brand/components/nav-bar.astro";
+import type { NavItem, Social } from "#brand/types.ts";
+import PixelName from "#brand/components/pixel-name.astro";
+import Marker from "#brand/components/marker.astro";
+import MaterialGrid from "#brand/components/material-grid.astro";
+import MaterialWash from "#brand/components/material-wash.astro";
+import Notice from "#brand/components/notice.astro";
+import ProductWindow from "#brand/components/product-window.astro";
+import Question from "#brand/components/question.astro";
+import ResolveTitle from "#brand/components/resolve-title.astro";
+import RingField from "#brand/components/ring-field.astro";
+import RingGauge from "#brand/components/ring-gauge.astro";
+import Rings from "#brand/components/rings.astro";
+import Scene from "#brand/components/scene.astro";
+import SceneStage from "#brand/components/scene-stage.astro";
+import ShaderMaterial from "#brand/components/shader-material.astro";
+import Segmented from "#brand/components/segmented.astro";
+import StatusRing from "#brand/components/status-ring.astro";
+import Tag from "#brand/components/tag.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
+import TerminalWindow from "#brand/components/terminal-window.astro";
+import Toc from "#brand/components/toc.astro";
+import VoxelField from "#brand/components/voxel-field.astro";
+import WashGlow from "#brand/components/wash-glow.astro";
+import Wordmark from "#brand/components/wordmark.astro";
+import AppMock from "#brand/components/app-mock.astro";
+import CatalogCard from "#brand/components/catalog-card.astro";
+import FlowSteps from "#brand/components/flow-steps.astro";
+import LineArt from "#brand/components/line-art.astro";
+import PictureCard from "#brand/components/picture-card.astro";
+import PostMeta from "#brand/blocks/content/post-meta.astro";
+import PictureGrid from "#brand/components/picture-grid.astro";
+import ProjectRows from "#brand/components/project-rows.astro";
+import ReleaseLoop from "#brand/components/release-loop.astro";
+import StatTile from "#brand/components/stat-tile.astro";
+import StepCards from "#brand/components/step-cards.astro";
+import SurfaceTile from "#brand/components/surface-tile.astro";
 import { lineArtKinds } from "@hmziq/brand-core/motion/line-art";
 import FlowContent from "../../components/kit/flow-content.astro";
 import StepDemo from "../../components/kit/step-demo.astro";
 import { flow, playbooks, projects, providers, steps, work } from "../../components/kit/features-data";
-import { blogPosts, blogTone, productPosts } from "../../components/kit/blog-data";
-import ThemeInit from "../../components/theme-init.astro";
-import ThemeToggle from "../../components/theme-toggle.astro";
+import { blogPosts, productPosts } from "../../components/kit/blog-data";
+import "../../styles/app.css";
 
 const footerColumns = [
   { title: "Docs", links: [{ label: "Quickstart", href: "#" }, { label: "Guides", href: "#" }, { label: "Reference", href: "#", tag: "New" }, { label: "Examples", href: "#" }] },
@@ -81,23 +78,23 @@ const footerColumns = [
   { title: "Community", links: [{ label: "Discussions", href: "#" }, { label: "Report a bug", href: "#" }, { label: "Security", href: "#" }, { label: "Sponsor", href: "#" }] },
 ];
 
-const socialLinks = [
-  { label: "GitHub", href: "https://github.com/" },
-  { label: "X", href: "https://x.com/" },
-  { label: "YouTube", href: "https://youtube.com/" },
-  { label: "RSS", href: "#" },
-  { label: "LinkedIn", href: "https://linkedin.com/" },
-  { label: "Email", href: "mailto:hello@example.com" },
+const socials: Social[] = [
+  { platform: "github", href: "https://github.com/" },
+  { platform: "x", href: "https://x.com/" },
+  { platform: "youtube", href: "https://youtube.com/" },
+  { platform: "rss", href: "#" },
+  { platform: "linkedin", href: "https://linkedin.com/" },
+  { platform: "mail", href: "mailto:hello@example.com" },
 ];
 
-const navPlain: NavLink[] = [
+const navPlain: NavItem[] = [
   { label: "Projects", href: "#" },
   { label: "How I work", href: "#" },
   { label: "Writing", href: "#" },
   { label: "About", href: "#", current: true },
 ];
 
-const navLinks: NavLink[] = [
+const navLinks: NavItem[] = [
   {
     label: "Guide",
     children: [
@@ -118,7 +115,7 @@ const navLinks: NavLink[] = [
   { label: "Changelog", href: "#" },
 ];
 
-const announcement = { text: "gpui-query 0.3 tries again on its own when the network drops", href: "#", preset: "copper-sweep" };
+const announcement = { text: "query-kit 0.3 tries again on its own when the network drops", href: "#", preset: "copper-sweep" };
 
 const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     use_query("users", |signal| async move {
@@ -127,15 +124,10 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 }`;
 ---
 
-<SiteLayout site="example" maker="the kit" layout="page" mainClassName="gap-14 pt-12 pb-20 md:pt-20" head={{ site: "freeoxide", title: "Brand pieces — the kit", description: "Every brand piece the Astro kit ships.", url: "https://example.com/kit/brand" }}>
-  <ThemeInit slot="head" />
-  <ThemeToggle slot="extra" />
+<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Brand pieces · the kit", description: "Every brand piece the Astro kit ships.", canonical: "https://example.com/kit/brand" }}>
 
   <Container>
-    <PageIntro class="max-w-2xl">
-      <Fragment slot="title">Brand pieces</Fragment>
-      <Fragment slot="lede">The logo and its rings, the code and terminal pieces, the questions and the tags. Example content throughout.</Fragment>
-    </PageIntro>
+    <PageIntro class="max-w-2xl" title="Brand pieces" lede="The logo and its rings, the code and terminal pieces, the questions and the tags. Example content throughout." />
   </Container>
 
   <Container size="wide" class="flex flex-col gap-14">
@@ -143,7 +135,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">Wordmark</h2>
       <p class="flex flex-wrap items-baseline gap-6">
         <Wordmark name="example" />
-        <Wordmark name="freeoxide" />
+        <Wordmark name="acme" />
         <Wordmark name="blog" />
       </p>
     </section>
@@ -153,7 +145,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <p class="flex flex-wrap items-center gap-4">
         <Mark symbol="Ex" size={20} />
         <Mark symbol="Fx" size={28} />
-        <Mark symbol="Hq" size={40} />
+        <Mark symbol="Ac" size={40} />
         <Mark symbol="Gq" size={64} />
       </p>
     </section>
@@ -171,7 +163,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">Rings</h2>
       <div class="grid items-center gap-8 md:grid-cols-2">
         <Rings seed="example" />
-        <Rings seed="freeoxide" />
+        <Rings seed="acme" />
       </div>
     </section>
 
@@ -183,7 +175,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           <span class="relative text-sm">Default, in orange</span>
         </div>
         <div class="relative flex h-32 flex-col gap-3 overflow-hidden rounded-xl p-6 ring-1 ring-foreground/10">
-          <CornerRings seed="freeoxide" color="var(--teal)" quiet />
+          <CornerRings seed="acme" color="var(--teal)" quiet />
           <span class="relative text-sm">Quiet, in teal</span>
         </div>
       </div>
@@ -209,7 +201,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">Scene</h2>
       <div class="grid gap-4 md:grid-cols-2">
         <Scene kind="lattice" seed="example" still />
-        <Scene kind="network" seed="freeoxide" still />
+        <Scene kind="network" seed="acme" still />
       </div>
       <p class="text-[0.8125rem] text-muted-foreground">Still here; a moving scene carries its own pause button.</p>
     </section>
@@ -232,8 +224,8 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-horizon-rings" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">HorizonRings</h2>
       <div class="grid gap-8 md:grid-cols-2">
-        <HorizonRings seed="oxiwake" ripple />
-        <HorizonRings seed="oxiwake" awake={false} />
+        <HorizonRings seed="beacon" ripple />
+        <HorizonRings seed="beacon" awake={false} />
       </div>
     </section>
 
@@ -335,7 +327,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-code-lines" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">CodeLines</h2>
       <div class="overflow-hidden rounded-xl border">
-        <CodeLines code={"struct UserView {\n    user: Option<User>,\n    loading: bool,\n}\n\nimpl UserView {\n    fn new(cx: &mut gpui::Context<Self>) -> Self {\n        Self { user: None, loading: true }\n    }\n}"} lang="rust" />
+        <CodeLines code={"struct UserView {\n    user: Option<User>,\n    loading: bool,\n}\n\nimpl UserView {\n    fn new(cx: &mut weave::Context<Self>) -> Self {\n        Self { user: None, loading: true }\n    }\n}"} lang="rust" />
       </div>
     </section>
 
@@ -401,13 +393,13 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">NavBar</h2>
       <div class="flex flex-col gap-6">
         <div class="overflow-hidden rounded-xl border">
-          <NavBar site="freeoxide" maker="by hmziq" links={navPlain} cta={{ label: "Browse projects", href: "#" }} github="https://github.com/hmziqrs" />
+          <NavBar wordmark="acme" maker="by Acme" links={navPlain} cta={{ label: "Browse projects", href: "#" }} github="https://github.com/acme" />
         </div>
         <div class="min-h-80 overflow-hidden rounded-xl border">
-          <NavBar site="gpui-query" maker="by hmziq" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/hmziqrs" />
+          <NavBar wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" />
         </div>
         <div class="min-h-80 overflow-hidden rounded-xl border">
-          <NavBar site="gpui-query" maker="by hmziq" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/hmziqrs" announcement={announcement} announcementKey="hmziq-announce-gallery" />
+          <NavBar wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" announcement={announcement} announcementKey="acme-announce-gallery" />
         </div>
       </div>
       <p class="text-[0.8125rem] text-muted-foreground">Plain, with hover menus, and with a closable announcement. Below md the links fold into a menu panel under the header.</p>
@@ -498,7 +490,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-dot-name" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">DotName</h2>
       <div data-pointer-host class="flex min-h-[24rem] flex-col items-center justify-center gap-10 rounded-xl border px-6 py-10">
-        <div data-display class="w-full"><DotName word="hmziq" class="mx-auto w-[min(100%,560px)]" /></div>
+        <div data-display class="w-full"><DotName word="acme" class="mx-auto w-[min(100%,560px)]" /></div>
         <div data-display class="w-full"><DotName word="example■" label="example" class="mx-auto w-[min(100%,560px)]" /></div>
       </div>
       <p class="text-[0.8125rem] text-muted-foreground">A word, and a word with the mark. The dots fly in when the name scrolls into view.</p>
@@ -507,26 +499,26 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-resolve-title" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ResolveTitle</h2>
       <div data-pointer-host class="flex min-h-[24rem] items-center justify-center rounded-xl border px-6 text-center">
-        <ResolveTitle as="p" text="EXAMPLE LABS" class="text-display font-light tracking-[0.16em] text-foreground uppercase [text-indent:0.16em]" />
+        <ResolveTitle as="p" text="Example labs" class="text-display font-medium text-foreground" />
       </div>
     </section>
 
     <section id="piece-footer-columns" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">FooterColumns</h2>
       <div class="py-16"><FooterColumns columns={footerColumns} /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">A mono oxide label over each column, an oxide underline on hover, and a small tag after a link.</p>
+      <p class="text-[0.8125rem] text-muted-foreground">A sentence-case label over each column, an oxide underline on hover, and a small tag after a link.</p>
     </section>
 
     <section id="piece-footer-family" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">FooterFamily</h2>
-      <div class="py-16"><FooterFamily site="freeoxide" /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">Every other site in the family with its mark; this one, freeoxide, is left out.</p>
+      <div class="py-16"><FooterFamily site="acme" /></div>
+      <p class="text-[0.8125rem] text-muted-foreground">Every other site in the family with its mark; this one, acme, is left out.</p>
     </section>
 
     <section id="piece-footer-socials" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">FooterSocials</h2>
-      <div class="py-16"><FooterSocials links={socialLinks} /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">GitHub, X, YouTube, RSS and LinkedIn logos, and the mail icon for anything else.</p>
+      <div class="py-16"><FooterSocials socials={socials} /></div>
+      <p class="text-[0.8125rem] text-muted-foreground">Logos for GitHub, X and YouTube, line icons for the feed and mail, and LinkedIn written out.</p>
     </section>
 
     <section id="piece-pixel-name" class="flex flex-col gap-4 border-t pt-8">
@@ -602,32 +594,32 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-picture-card" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">PictureCard</h2>
       <div class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        <PictureCard title="gpui-query" tag="Library" dek="Data loading for GPUI apps: typed keys, one shared cache and refetch in the background." meta="freeoxide · Rust" art="lanes" />
-        <PictureCard title="Command-line tool" tag="Terminal" dek="A Rust binary your team installs with one command." meta="Rust" art="terminal" />
+        <PictureCard title="query-kit" tag="Library" summary="Data loading for Weave apps: typed keys, one shared cache and refetch in the background." meta="Acme · Rust" art="lanes" />
+        <PictureCard title="Command-line tool" tag="Terminal" summary="A Rust binary your team installs with one command." meta="Rust" art="terminal" />
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">A line drawing with a Tag, the title, a dek and the meta; the drawing follows the cursor across the card.</p>
+      <p class="text-[0.8125rem] text-muted-foreground">A line drawing with a Tag, the title, a summary and the meta; the drawing follows the cursor across the card.</p>
       <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {
           blogPosts.slice(2, 5).map((p) => (
-            <PictureCard title={p.title} dek={p.summary} art={p.art} as="h3">
-              <PostMeta slot="head" post={{ ...p, updated: undefined }} tone={blogTone} />
+            <PictureCard title={p.title} summary={p.summary} art={p.art} as="h3">
+              <PostMeta slot="head" post={{ ...p, updated: undefined }} />
             </PictureCard>
           ))
         }
       </div>
       <p class="text-[0.8125rem] text-muted-foreground">The post card: the post's PostMeta in the head slot over a heading title.</p>
-      <PictureCard title={blogPosts[7].title} dek={blogPosts[7].summary} art={blogPosts[7].art} as="h2" size="xl" layout="split" more="Read the post">
+      <PictureCard title={blogPosts[7].title} summary={blogPosts[7].summary} art={blogPosts[7].art} as="h2" size="xl" layout="split" more="Read the post">
         <Fragment slot="head">
-          <span class="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">Start here</span>
-          <PostMeta post={blogPosts[7]} tone={blogTone} />
+          <span class="text-sm font-medium text-primary">Start here</span>
+          <PostMeta post={blogPosts[7]} />
         </Fragment>
       </PictureCard>
       <p class="text-[0.8125rem] text-muted-foreground">The lead: xl, split beside its drawing from lg up, with a Read the post line.</p>
       <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
         {
           blogPosts.slice(0, 2).map((p) => (
-            <PictureCard title={p.title} dek={p.summary} art={p.art} as="h3" size="lg">
-              <PostMeta slot="head" post={p} tone={blogTone} />
+            <PictureCard title={p.title} summary={p.summary} art={p.art} as="h3" size="lg">
+              <PostMeta slot="head" post={p} />
             </PictureCard>
           ))
         }
@@ -636,8 +628,8 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <div class="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {
           productPosts.slice(1, 4).map((p) => (
-            <PictureCard title={p.title} dek={p.summary} as="h3">
-              <PostMeta slot="head" post={p} tone={blogTone} />
+            <PictureCard title={p.title} summary={p.summary} as="h3">
+              <PostMeta slot="head" post={p} />
             </PictureCard>
           ))
         }
@@ -716,12 +708,12 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-stat-tile" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">StatTile</h2>
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <StatTile tone="oxide" value="5" label="Review rounds before a version number" rings="freeoxide-rounds" class="col-span-2 lg:col-span-1" />
+        <StatTile tone="oxide" value="5" label="Review rounds before a version number" rings="acme-rounds" class="col-span-2 lg:col-span-1" />
         <StatTile value=">90%" label="Test coverage floor on every project" />
         <StatTile value="100%" label="Open source, MIT or Apache-2.0" />
       </div>
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatTile tone="oxide" digits="dot" value="0" label="Changes to your ~/.claude" detail="Remove claude-multi and everything is as it was." class="col-span-2 sm:col-span-1" />
+        <StatTile tone="oxide" digits="dot" value="0" label="Changes to your ~/.claude" detail="Remove relay and everything is as it was." class="col-span-2 sm:col-span-1" />
         <StatTile digits="dot" value="1" label="Command per provider" detail="claude-glm, claude-ds, claude-kimi, each with its own folder." />
         <StatTile digits="dot" accent value="8" label="Provider templates" detail="Anthropic, GLM, Kimi, DeepSeek, Qwen, MiniMax, MiMo and local." />
       </div>

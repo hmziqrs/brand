@@ -6,10 +6,8 @@ import { heroPicture, motionPeriod, ringFrames, type RingPalette } from "../src/
 import { ringMoves, ringPresets } from "../src/motion/rings"
 
 /*
- * The frame adapter's test (assets.md, "Video and motion: frame test first"):
- * video asks for frames in any order, so the same moment must render the same
- * picture however it is reached — directly, in sequence, or after seeking
- * backward — and the movement must be the one rings.css actually plays.
+ * A frame must render the same however it is reached (direct, in sequence, or after
+ * seeking back), and the movement must be the one rings.css actually plays.
  */
 
 const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
@@ -29,12 +27,10 @@ const seconds = (value: string) => Number(value.replace("s", ""))
 describe("ringFrames", () => {
   it("keeps the picture and its colors from the theme", () => {
     expect(picture.list).toHaveLength(11)
-    // The accent ring is one of the middle three, as the hero draws it.
     expect(picture.list.findIndex((a) => a.accent)).toBeGreaterThanOrEqual(3)
     expect(picture.list.findIndex((a) => a.accent)).toBeLessThanOrEqual(5)
     const still = ringFrames(picture.list, {}, "hmziq", palette, 1234)
     expect(still.map((f) => f.ringRotate)).toEqual(picture.list.map(() => 0))
-    // Faint rings paint --line, alpha and all; the accent paints --primary.
     expect(toHex(still[0].stroke.rgb)).toBe(toHex(palette.line.rgb))
     expect(still[0].stroke.alpha).toBeCloseTo(0.22, 5)
     expect(still[picture.list.findIndex((a) => a.accent)].stroke).toEqual(palette.primary)
@@ -44,15 +40,12 @@ describe("ringFrames", () => {
     for (const [name, motion] of Object.entries(ringPresets)) {
       const times = [
         ...Array.from({ length: 8 * fps }, (_, i) => i / fps),
-        200.37, // past many turns of every cycle
+        200.37,
         1199.93,
       ]
       const direct = new Map(times.map((t) => [t, ringFrames(picture.list, motion, "hmziq", palette, t)]))
-      // In sequence: one call after another, ascending.
       const forward = times.map((t) => ringFrames(picture.list, motion, "hmziq", palette, t))
-      // After seeking backward: the late frames first, then the early ones.
       const backward = [...times].reverse().map((t) => ringFrames(picture.list, motion, "hmziq", palette, t))
-      // And out of order, the way a render farm would ask.
       const shuffledTimes = [...times].sort(() => Math.random() - 0.5)
       const shuffled = shuffledTimes.map((t) => ringFrames(picture.list, motion, "hmziq", palette, t))
       expect(forward, `${name} in sequence`).toEqual(times.map((t) => direct.get(t)))
@@ -75,8 +68,8 @@ describe("ringFrames", () => {
     expect(at(0)).toBe(0)
     expect(at(30)).toBeCloseTo(90, 6)
     expect(at(60)).toBeCloseTo(180, 6)
-    expect(at(45)).toBeCloseTo(135, 6) // halfway in time is halfway round
-    expect(at(120)).toBeCloseTo(0, 6) // one whole turn, not 360
+    expect(at(45)).toBeCloseTo(135, 6)
+    expect(at(120)).toBeCloseTo(0, 6)
   })
 
   it("breathes the arc longer and back, with its dot riding the end", () => {
@@ -90,10 +83,9 @@ describe("ringFrames", () => {
     const at = (t: number) => ringFrames(picture.list, motion, "hmziq", palette, t)[accent]
     expect(seconds(vars["--duration"])).toBe(8)
     expect(at(0).dash).toBe(`${drawn.toFixed(2)} ${gap.toFixed(2)}`)
-    expect(at(8).dash).toBe(vars["--dash-to"]) // one direction ends at the longer arc
+    expect(at(8).dash).toBe(vars["--dash-to"])
     expect(Number(at(4).dash.split(" ")[0])).toBeCloseTo(drawn + (c * 0.08) / 2, 1)
-    expect(at(16).dash).toBe(`${drawn.toFixed(2)} ${gap.toFixed(2)}`) // and back
-    // The dot turns by the same share of the circle the arc grew.
+    expect(at(16).dash).toBe(`${drawn.toFixed(2)} ${gap.toFixed(2)}`)
     expect(at(8).dotRotate).toBeCloseTo(Number(moves[accent].dot!.vars["--shift"].replace("deg", "")), 6)
     expect(at(0).dotRotate).toBe(0)
   })
@@ -101,16 +93,16 @@ describe("ringFrames", () => {
   it("ripples each faint ring up to the strength and back, on its delay", () => {
     const motion = { gray: { kind: "ripple" as const, every: 10, cross: 1.5, glow: 1.6, strength: 0.5 } }
     const accent = picture.list.findIndex((a) => a.accent)
-    const innermost = 0 === accent ? 1 : 0 // the wave starts at the inside
+    const innermost = 0 === accent ? 1 : 0
     const { moves } = ringMoves(motion, picture.list, "hmziq")
     expect(seconds(moves[innermost].circle!.vars["--delay"])).toBe(0)
     const alpha = (t: number, ring = innermost) => ringFrames(picture.list, motion, "hmziq", palette, t)[ring].stroke.alpha
     const rgb = (t: number) => toHex(ringFrames(picture.list, motion, "hmziq", palette, t)[innermost].stroke.rgb)
-    expect(alpha(0)).toBeCloseTo(0.22, 5) // --line at rest
-    expect(alpha(0.8)).toBeCloseTo(0.5, 5) // glow / 2 into the wave
-    expect(alpha(1.6)).toBeCloseTo(0.22, 5) // the wave is over
-    expect(alpha(5)).toBeCloseTo(0.22, 5) // and the ring rests until the next one
-    expect(rgb(0.8)).toBe(toHex(palette.foreground.rgb)) // only the alpha moves
+    expect(alpha(0)).toBeCloseTo(0.22, 5)
+    expect(alpha(0.8)).toBeCloseTo(0.5, 5)
+    expect(alpha(1.6)).toBeCloseTo(0.22, 5)
+    expect(alpha(5)).toBeCloseTo(0.22, 5)
+    expect(rgb(0.8)).toBe(toHex(palette.foreground.rgb))
   })
 
   it("dials a step, holds it half a cycle, and steps back", () => {
@@ -125,11 +117,11 @@ describe("ringFrames", () => {
     expect(Math.abs(step)).toBeLessThanOrEqual(30) // 24 × 1.25
     const at = (t: number) => ringFrames(picture.list, motion, "hmziq", palette, t)[picked].ringRotate
     expect(at(delay)).toBe(0)
-    expect(at(delay + 1)).not.toBe(0) // on its way, eased
+    expect(at(delay + 1)).not.toBe(0)
     expect(Math.abs(at(delay + 1))).toBeLessThan(Math.abs(step))
     expect(at(delay + 2)).toBeCloseTo(step, 6) // 5% of the 40s cycle
     expect(at(delay + 20)).toBeCloseTo(step, 6) // held to half the cycle
-    expect(at(delay + 22)).toBeCloseTo(0, 6) // and back
+    expect(at(delay + 22)).toBeCloseTo(0, 6)
   })
 })
 

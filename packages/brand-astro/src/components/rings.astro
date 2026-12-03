@@ -1,18 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, mergeStyle } from "$brand/utils";
+import { cn, mergeStyle } from "#brand/utils.ts";
 import { arcs, hash, ringMoves, ringPresets, rng, type RingMotion, type RingPreset } from "@hmziq/brand-core/motion/rings";
 import RingCircles from "./ring-circles.astro";
 import "@hmziq/brand-core/rings.css";
 
-/*
- * The hero picture: eleven rings coming in from the right edge, one in orange
- * with a dot where it ends. Drawn from the site's name, so it never changes
- * between visits.
- */
-
 interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
-  /** The site's name. The same name always draws the same rings. */
   seed: string;
   /** What the picture shows, for screen readers. */
   label?: string;

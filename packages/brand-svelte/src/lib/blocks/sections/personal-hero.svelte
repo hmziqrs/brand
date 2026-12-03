@@ -1,6 +1,3 @@
-<!-- The hero for a person: the name (a dot-matrix DotName, or plain big type), the role in oxide,
-     one line about the work, two ways in and icon links to the places to find them, centered over
-     an optional full-width stage. -->
 <script lang="ts" module>
 	import type { Snippet } from "svelte";
 
@@ -8,6 +5,7 @@
 </script>
 
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import DotName from "$brand/components/dot-name.svelte";
@@ -46,7 +44,7 @@
 			<span class="text-display font-semibold [line-height:1]">{name}</span>
 		{/if}
 	</h1>
-	<p class="mt-8 font-mono text-sm tracking-[0.32em] text-primary uppercase">{role}</p>
+	<p class={cn("mt-8", type.lede)}>{role}</p>
 	<p class="mt-5 max-w-[30ch] text-[clamp(20px,2vw,26px)] text-foreground [line-height:1.35]">{line}</p>
 	{#if actions}<div class="mt-9 flex flex-wrap justify-center gap-3">{@render actions()}</div>{/if}
 	{#if socials.length}

@@ -1,6 +1,5 @@
-<!-- The blocks of a rich answer or a document's section: paragraphs and subheads, bulleted and numbered lists,
-     code samples, boxed caps notes and definition lists. -->
 <script lang="ts">
+	import { type } from '@hmziq/brand-core/recipes';
 	import type { RichBlock } from '@hmziq/brand-core/rich-blocks';
 	import { cn } from '$brand/utils.js';
 	import Marker from '$brand/components/marker.svelte';
@@ -23,14 +22,14 @@
 		{:else if b[0] === 'ol'}
 			<ol class="flex list-none flex-col gap-2.5">
 				{#each b[1] as t, j (j)}
-					<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline"><span class="font-mono text-xs text-primary tabular-nums">{String(j + 1).padStart(2, '0')}</span><span><RichText text={t} /></span></li>
+					<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline"><span class={cn("text-xs", type.number)}>{String(j + 1).padStart(2, '0')}</span><span><RichText text={t} /></span></li>
 				{/each}
 			</ol>
 		{:else if b[0] === 'code'}
 			<CodeBlock code={b[2]} lang={b[1]} class="my-1" />
 		{:else if b[0] === 'caps'}
 			<div class="rounded-xl px-5 py-4 ring-1 ring-primary/45">
-				<p class="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">{b[1]}</p>
+				<p class={type.label}>{b[1]}</p>
 				<p class="mt-2 text-[0.8125rem] leading-[1.7] tracking-[0.02em] text-foreground/85">{b[2]}</p>
 			</div>
 		{:else if b[0] === 'defs'}

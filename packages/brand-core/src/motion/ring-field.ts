@@ -1,8 +1,6 @@
 /*
- * The ring field: two sets of thin rings off the edges and a few stars, in a
- * 100×100 box the picture covers. Moving the pointer anywhere on the page
- * drifts the stars one way and the rings the other, each set at its own
- * depth. Nothing moves for reduced motion.
+ * Two sets of thin rings and a few stars in a 100×100 box. Pointer movement drifts the stars
+ * and rings apart at their own depths. Nothing moves for reduced motion.
  */
 
 export type RingSet = { cx: number; cy: number; radii: number[]; depth: number }

@@ -54,7 +54,6 @@ function segments(positions: number[], material: ReturnType<typeof line>) {
   return lines
 }
 
-/** One coin, face along +z. The hero is solid oxide; the rest are line coins that hide what's behind them. */
 function coin(icon: string, radius: number, hero: boolean) {
   const group = new Group()
   const pivot = new Group()

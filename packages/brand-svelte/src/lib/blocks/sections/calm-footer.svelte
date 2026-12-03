@@ -1,8 +1,7 @@
-<!-- A quiet footer for reading: the wordmark, one line and an email box, the columns, the family,
-     icon links and an optional text link, over a faint hatch that bends toward the cursor. It
-     never competes with the text above it. -->
 <script lang="ts">
+	import type { Newsletter } from "@hmziq/brand-core/vocabulary";
 	import { cn } from "$brand/utils.js";
+	import { brandSite } from "$brand/site.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -11,16 +10,18 @@
 	import FooterColumns, { type FooterColumn } from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
-	import { footerLink } from "$brand/components/footer-ui.js";
+	import { footerCredit, footerLink } from "$brand/components/footer-ui.js";
 
 	let {
 		site,
-		/** After the wordmark in small type: "by hmziq". */
+		/** After the wordmark in small type: "by Acme". */
 		maker,
 		/** Where the wordmark links to. */
 		href = "/",
 		tagline,
 		columns,
+		/** Where the email box submits: a plain form to `action` (GET unless `method` says post), the address as `email` (or `rename.email`). Left out, the box stays a mock that doesn't submit. */
+		newsletter,
 		/** The line under the email box. */
 		note = "One email when a post goes up, nothing else.",
 		/** The feed's address: adds "Or follow the RSS feed." to the note. */
@@ -29,7 +30,10 @@
 		socials = [],
 		/** A text link after the icons: "Edit this page on GitHub". */
 		edit,
-		legal = "© 2026 hmziq",
+		/** Default: "© <year> <holder>", the holder from the site config. */
+		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
+		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
+		credit = true,
 		class: className,
 	}: {
 		site: string;
@@ -37,15 +41,19 @@
 		href?: string;
 		tagline: string;
 		columns: FooterColumn[];
+		newsletter?: Newsletter;
 		note?: string;
 		rss?: string;
 		socials?: { label: string; href: string }[];
 		edit?: { label: string; href: string };
 		legal?: string;
+		credit?: boolean;
 		class?: string;
 	} = $props();
 
 	const field = $derived(`${site}-footer-email`);
+	const t = brandSite().strings;
+	const kitCredit = $derived(credit === false ? false : brandSite().credit);
 </script>
 
 <footer data-slot="calm-footer" data-pointer-host class={cn("relative isolate overflow-hidden border-t border-border bg-background text-foreground", className)}>
@@ -58,12 +66,19 @@
 					{#if maker}<span class="text-[0.8em] text-foreground/80">{maker}</span>{/if}
 				</a>
 				<p class="text-[15px] leading-relaxed">{tagline}</p>
-				<form class="flex gap-2" onsubmit={(e) => e.preventDefault()}>
-					<label for={field} class="sr-only">Email</label>
-					<Input id={field} type="email" placeholder="you@example.com" autocomplete="email" />
-					<Button type="submit" variant="outline">Subscribe</Button>
+				<form
+					class="flex gap-2"
+					action={newsletter?.action}
+					method={newsletter?.method ?? "get"}
+					onsubmit={(e) => {
+						if (!newsletter) e.preventDefault();
+					}}
+				>
+					<label for={field} class="sr-only">{t.newsletter.label}</label>
+					<Input id={field} name={newsletter?.rename?.email ?? "email"} type="email" required={!!newsletter} placeholder={t.newsletter.placeholder} autocomplete="email" />
+					<Button type="submit" variant="outline">{t.newsletter.submit}</Button>
 				</form>
-				<p class="text-[13px] text-muted-foreground">{note}{#if rss}{" Or follow the "}<a href={rss} class={cn(footerLink, "text-foreground decoration-foreground/40")}>RSS feed</a>.{/if}</p>
+				<p class="text-[13px] text-muted-foreground">{note}{#if rss}{` ${t.footer.follow} `}<a href={rss} class={cn(footerLink, "text-foreground decoration-foreground/40")}>{t.footer.rss}</a>.{/if}</p>
 			</div>
 			<FooterColumns {columns} />
 		</div>
@@ -71,7 +86,7 @@
 		<FooterFamily {site} class="mt-14 border-t border-border pt-8" />
 
 		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-[13px]">
-			<span class="text-muted-foreground">{legal}</span>
+			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 			<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
 				{#if socials.length}<FooterSocials links={socials} />{/if}
 				{#if edit}<a href={edit.href} class={footerLink}>{edit.label}</a>{/if}

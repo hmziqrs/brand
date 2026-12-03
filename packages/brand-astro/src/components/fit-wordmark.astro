@@ -1,12 +1,6 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import Wordmark from "./wordmark.astro";
-
-/*
- * The Wordmark sized to fill its box's width, up to `max` pixels tall type,
- * for a footer to end on. It measures once the fonts are in and follows the
- * box's width.
- */
 
 interface Props {
   name: string;
@@ -26,9 +20,9 @@ const { name, max = 360, class: className } = Astro.props;
 </div>
 
 <script>
-  const fits = new WeakMap<HTMLElement, () => void>();
+  import { mountEach } from "@hmziq/brand-core/page";
 
-  function init(root: HTMLElement) {
+  mountEach<HTMLElement>("[data-slot='fit-wordmark']", (root) => {
     const probe = root.querySelector<HTMLElement>("[data-fit-probe]");
     const name = root.querySelector<HTMLElement>("[data-fit-name]");
     if (!probe || !name) return;
@@ -48,22 +42,9 @@ const { name, max = 360, class: className } = Astro.props;
     document.fonts?.ready.then(measure);
     const ro = new ResizeObserver(apply);
     ro.observe(root);
-    fits.set(root, () => {
+    return () => {
       alive = false;
       ro.disconnect();
-    });
-  }
-
-  function initAll() {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='fit-wordmark']")) if (!fits.has(root)) init(root);
-  }
-
-  initAll();
-  document.addEventListener("astro:page-load", initAll);
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='fit-wordmark']")) {
-      fits.get(root)?.();
-      fits.delete(root);
-    }
+    };
   });
 </script>

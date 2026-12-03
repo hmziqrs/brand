@@ -1,9 +1,8 @@
 ---
-import Container from "$brand/blocks/site/container.astro";
-import PageIntro from "$brand/blocks/site/page-intro.astro";
-import SiteLayout from "$brand/blocks/site/site-layout.astro";
-import ThemeInit from "../../components/theme-init.astro";
-import ThemeToggle from "../../components/theme-toggle.astro";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import "../../styles/app.css";
 
 const groups = [
   { href: "/kit/live", title: "Live components", body: "Activities, notifications and widgets that update automatically, with page examples for delivery, deployment and sessions." },
@@ -20,15 +19,10 @@ const groups = [
 ];
 ---
 
-<SiteLayout site="example" maker="the kit" layout="page" head={{ site: "freeoxide", title: "The kit — astro-app", description: "Every piece the Astro kit ships, in every state.", url: "https://example.com/kit" }}>
-  <ThemeInit slot="head" />
-  <ThemeToggle slot="extra" />
+<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "The kit · astro-app", description: "Every piece the Astro kit ships, in every state.", canonical: "https://example.com/kit" }}>
 
   <Container>
-    <PageIntro>
-      <Fragment slot="title">Every piece, in every state</Fragment>
-      <Fragment slot="lede">The Astro kit's gallery. It stands in for the Svelte kit's Storybook, which doesn't support Astro components.</Fragment>
-    </PageIntro>
+    <PageIntro title="Every piece, in every state" lede="The Astro kit's gallery. It stands in for the Svelte kit's Storybook, which doesn't support Astro components." />
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {groups.map((group) => (
         <a href={group.href} class="relative flex flex-col gap-3 overflow-hidden rounded-xl p-6 text-sm text-foreground ring-1 ring-foreground/10 no-underline transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">

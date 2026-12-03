@@ -1,65 +1,46 @@
-<!-- Light and dark, switched with the new mode spreading out from the button in a circle (a view
-     transition). Instant where that isn't supported or motion is reduced. -->
 <script lang="ts">
 	import Moon from "@lucide/svelte/icons/moon";
 	import Sun from "@lucide/svelte/icons/sun";
+	import { getTheme, toggleTheme, THEME_CHANGE, type ThemeChangeDetail } from "@hmziq/brand-core/theme";
 	import { cn } from "$brand/utils.js";
+	import { brandStrings } from "$brand/site.js";
 
-	let { onchange, class: className }: { onchange?: (dark: boolean) => void; class?: string } = $props();
+	const t = brandStrings().theme;
+
+	let {
+		onchange,
+		/** The label in dark mode. Default: the site's strings ("Switch to light"). */
+		toLight = t.toLight,
+		/** The label in light mode. Default: the site's strings ("Switch to dark"). */
+		toDark = t.toDark,
+		class: className,
+	}: { onchange?: (dark: boolean) => void; toLight?: string; toDark?: string; class?: string } = $props();
 
 	let dark = $state(true);
-	let button: HTMLButtonElement | undefined = $state();
 
+	// Read what the page shows and follow every later change (another toggle, another tab, the system),
+	// without installing the theme runtime until someone presses the button.
 	$effect(() => {
-		dark = document.documentElement.classList.contains("dark");
+		dark = getTheme().resolved === "dark";
+		const follow = (event: Event) => (dark = (event as CustomEvent<ThemeChangeDetail>).detail.resolved === "dark");
+		document.addEventListener(THEME_CHANGE, follow);
+		return () => document.removeEventListener(THEME_CHANGE, follow);
 	});
 
+	/** Core's toggle stores the choice and repaints the page at once: color only, nothing moves. */
 	function flip() {
-		const root = document.documentElement;
-		const next = !root.classList.contains("dark");
-		const apply = () => {
-			root.classList.toggle("dark", next);
-			dark = next;
-			onchange?.(next);
-		};
-		const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-		if (!document.startViewTransition || reduced || !button) return apply();
-		const box = button.getBoundingClientRect();
-		const x = box.left + box.width / 2;
-		const y = box.top + box.height / 2;
-		const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-		root.style.setProperty("--reveal-x", `${x}px`);
-		root.style.setProperty("--reveal-y", `${y}px`);
-		root.style.setProperty("--reveal-r", `${r}px`);
-		document.startViewTransition(apply);
+		dark = toggleTheme() === "dark";
+		onchange?.(dark);
 	}
 </script>
 
 <button
-	bind:this={button}
 	type="button"
+	data-theme-toggle
+	aria-pressed={dark}
 	onclick={flip}
-	aria-label={dark ? "Switch to light" : "Switch to dark"}
-	class={cn("inline-grid size-9 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4.5", className)}
+	aria-label={dark ? toLight : toDark}
+	class={cn("inline-grid size-9 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-4.5", className)}
 >
 	{#if dark}<Sun class="lucide" />{:else}<Moon class="lucide" />{/if}
 </button>
-
-<style>
-	:global(::view-transition-old(root)),
-	:global(::view-transition-new(root)) {
-		animation: none;
-		mix-blend-mode: normal;
-	}
-	:global(::view-transition-new(root)) {
-		animation: theme-reveal 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
-	}
-	@keyframes theme-reveal {
-		from {
-			clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%));
-		}
-		to {
-			clip-path: circle(var(--reveal-r, 150%) at var(--reveal-x, 50%) var(--reveal-y, 50%));
-		}
-	}
-</style>

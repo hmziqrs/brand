@@ -1,4 +1,3 @@
-<!-- A list with orange rings for bullets. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";

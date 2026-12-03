@@ -2,7 +2,6 @@
  * (APP-BLOCKS.md, "Shared rules"). Nothing (or undefined) means it worked. */
 export type FormResult = { message: string; field?: string } | undefined;
 
-/** An outside way to sign in. `href` starts that provider's sign-in. */
 export type Provider = {
   id: string;
   label: string;

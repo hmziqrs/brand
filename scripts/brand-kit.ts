@@ -1,7 +1,4 @@
-// Keeps the generated parts of BRAND.md identical to theme.css:
-//   theme.css  an exact copy of the file
-//   palette    the colors table (hex values in both modes)
-//   contrast   the measured contrast table
+// Keeps the generated parts of BRAND.md in sync with theme.css (theme copy, palette and contrast blocks).
 //   bun scripts/brand-kit.ts          rewrite those blocks in BRAND.md
 //   bun scripts/brand-kit.ts --check  fail if any block is out of date
 import { readFileSync, writeFileSync } from "node:fs"

@@ -1,30 +1,18 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import { Input } from "$brand/starwind/input";
-import Notice from "$brand/components/notice.astro";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Input } from "#brand/starwind/input/index.ts";
+import Notice from "#brand/components/notice.astro";
 import AuthField from "./auth-field.astro";
 import PasswordInput from "./password-input.astro";
 import ProviderButtons from "./provider-buttons.astro";
 import type { FormResult, Provider } from "./types";
 
-/*
- * The inside of a sign-in form: the email and password fields, the errors,
- * the submit button and the links away. The page owns the <form> and posts it
- * to its action; the action's FormResult comes back here as `result`.
- *
- * A failed sign-in keeps the email (the page hands it back through `values`)
- * and focuses the password, which is never seeded. The focus moves are the
- * script's: the first field on load, the refused field (or the password,
- * cleared and waiting) after a failed submit.
- */
-
 interface Props extends HTMLAttributes<"div"> {
   result?: FormResult;
   pending?: boolean;
-  /** The email as the page knows it: handed back after a failed sign-in. */
   values?: { email?: string };
   providers?: Provider[];
   links: { signUp?: string; forgotPassword?: string };
@@ -124,27 +112,22 @@ const formError = result && !result.field ? result.message : undefined;
 </div>
 
 <script>
-  // Focus, in the browser only: the first field on load; after a failed
-  // submit, the field the server refused — or, when the pair just doesn't
-  // match, the password field, cleared and waiting.
-  const run = () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='sign-in-form']")) {
-      const refused = root.dataset.result;
-      if (refused && refused !== "form") {
-        root.querySelector<HTMLElement>(`[name="${refused}"]`)?.focus();
-        continue;
-      }
-      if (refused === "form") {
-        const password = root.querySelector<HTMLInputElement>('[name="password"]');
-        if (password) {
-          password.value = "";
-          password.focus();
-        }
-        continue;
-      }
-      root.querySelector<HTMLElement>("input")?.focus();
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='sign-in-form']", (root) => {
+    const refused = root.dataset.result;
+    if (refused && refused !== "form") {
+      root.querySelector<HTMLElement>(`[name="${refused}"]`)?.focus();
+      return;
     }
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+    if (refused === "form") {
+      const password = root.querySelector<HTMLInputElement>('[name="password"]');
+      if (password) {
+        password.value = "";
+        password.focus();
+      }
+      return;
+    }
+    root.querySelector<HTMLElement>("input")?.focus();
+  });
 </script>

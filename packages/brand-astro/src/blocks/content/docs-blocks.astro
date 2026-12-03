@@ -1,27 +1,17 @@
 ---
-import CodeBlock from "$brand/components/code-block.astro";
-import Notice from "$brand/components/notice.astro";
-import Marker from "$brand/components/marker.astro";
-import CheckList from "$brand/blocks/site/check-list.astro";
-import Table from "$brand/starwind/table";
-import { cn } from "$brand/utils";
+import CodeBlock from "#brand/components/code-block.astro";
+import Notice from "#brand/components/notice.astro";
+import Marker from "#brand/components/marker.astro";
+import CheckList from "#brand/blocks/site/check-list.astro";
+import Table from "#brand/starwind/table/index.ts";
+import { cn } from "#brand/utils.ts";
 import Self from "./docs-blocks.astro";
-import type { CodeLanguage } from "$brand/components/code-tokenize";
+import type { CodeLanguage } from "#brand/components/code-tokenize.ts";
 import type { DocsBlock, DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
-
-/*
- * A docs page's blocks, rendered with the kit's own pieces: paragraphs and
- * headings, code samples with tabs, lists with the orange marker, tables,
- * callouts, the install commands and quotes. A callout holds more blocks, a
- * list item may hold a code sample, and links inside the text are the
- * page's own.
- */
 
 interface Props {
   blocks: DocsBlock[];
-  /** The id prefix the headings carry. */
   prefix: string;
-  /** Rewrites the links in the page's HTML for where the docs sit. */
   html: (s: string) => string;
   codeClass?: string;
 }

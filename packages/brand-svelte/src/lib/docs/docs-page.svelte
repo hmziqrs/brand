@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
 
@@ -77,11 +78,11 @@
 		)}
 	>
 		<header class="flex flex-col gap-3 border-b border-border pb-10">
-			<p class="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">{kicker}</p>
 			<h1 class="text-[32px] leading-12 font-bold text-balance">{title}</h1>
 			{#if lead}
 				<div class="max-w-[72ch] text-[15px] leading-7 text-muted-foreground">{@render lead()}</div>
 			{/if}
+			<p class={type.small}>{kicker}</p>
 		</header>
 		{@render children()}
 	</article>

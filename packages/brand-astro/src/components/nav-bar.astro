@@ -1,135 +1,200 @@
 ---
-import { cn, type AstroPiece } from "$brand/utils";
-import Container from "$brand/blocks/site/container.astro";
+/*
+ * The site header (BRAND.md section 8): no line under it, h-19, in the wide
+ * Container. The wordmark and maker line, ghost links in the muted color
+ * (the current page in the text color, on desktop and in the phone menu),
+ * GitHub as a labelled outline button, one primary button, the theme toggle.
+ * Every default comes from the site config; props win.
+ *
+ * Slots: start (after the wordmark), end (before the buttons), menu (more
+ * rows in the phone menu). `extra` is end's deprecated name; using it turns
+ * the built-in toggle off unless `toggle` is set, as pages put their own there.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { isCurrent } from "@hmziq/brand-core/site";
+import type { Link, NavChild, NavCta, NavItem } from "@hmziq/brand-core/vocabulary";
+import { focusRing } from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import { site as config } from "#brand/site.ts";
+import Container from "#brand/blocks/site/container.astro";
 import Wordmark from "./wordmark.astro";
 import Glass from "./glass.astro";
-import NavBarMenu from "./nav-bar-menu.astro";
+import NavBarMenu, { type MenuItem } from "./nav-bar-menu.astro";
 import NavBarActions from "./nav-bar-actions.astro";
 import NavBarAnnouncement from "./nav-bar-announcement.astro";
 
-/*
- * A site's header: an optional closable announcement on a shader poster,
- * then the wordmark, links (some opening a hover menu of pages with a line
- * on each), a GitHub link, the main button, and on phones a menu panel under
- * the header, as wide as the header. bar
- * spans the page with its contents in the kit Container, floating is a
- * glass pill, centered puts the wordmark in the middle. A closed
- * announcement is remembered per text in localStorage.
- */
-
-export type NavChild = { label: string; href: string; description?: string; icon?: AstroPiece };
-export type NavLink = { label: string; href?: string; current?: boolean; children?: NavChild[] };
+export type { NavChild };
+/** @deprecated Use `NavItem` from #brand/types.ts. */
+export type NavLink = NavItem;
 export type NavAnnouncement = { text: string; href: string; preset?: string };
 
-interface Props {
-  site: string;
-  maker?: string;
-  /** Where the wordmark links to. */
-  href?: string;
-  links?: NavLink[];
-  cta?: { label: string; href: string };
-  /** A quieter button before the main one, e.g. "Sign in". */
-  secondary?: { label: string; href: string };
-  /** A GitHub icon link before the buttons (a row in the phone menu). */
-  github?: string;
+export type Props = Omit<HTMLAttributes<"header">, "children"> & {
+  /** The page's path, for the current link. Default: this page's URL. */
+  currentPath?: string;
+  /** Default: the site config's nav. Hrefs given here are used as they are. */
+  links?: readonly NavItem[];
+  /** The one primary button; `on` picks the bar, the phone menu or both. Default: the site config's cta. false: none. */
+  cta?: NavCta | false;
+  /** A ghost button before the primary one. */
+  secondary?: Link;
+  /** The outline GitHub button. Default: the site config's github. false: none. */
+  github?: string | false;
+  /** Where the links sit: right after the wordmark, or at the end next to the buttons. */
+  align?: "start" | "end";
+  variant?: "bar" | "floating" | "centered";
+  sticky?: boolean;
+  /** The theme toggle. Default true; false when the deprecated `extra` slot is used, where pages put their own toggle. */
+  toggle?: boolean;
   /** A strip above the header on a shader poster; closing it is remembered per text. */
   announcement?: NavAnnouncement | null;
-  /** The localStorage key that remembers a closed announcement. */
+  /** The localStorage key that remembers a closed announcement. Default: `<site id>-announce-dismissed`. */
   announcementKey?: string;
-  variant?: "bar" | "floating" | "centered";
-  /** The kit Container width for the bar's contents: default for most sites, wide to line up with wide page sections. */
+  /** Default: the site config's wordmark. */
+  wordmark?: string;
+  /** The small line after the wordmark ("by Ada"). Default: the site config's maker. false: none. */
+  maker?: string | false;
+  /** The wordmark's link. Default: the site's home. */
+  href?: string;
+  /** @deprecated Use `wordmark`. */
+  site?: string;
+  /** @deprecated The header is always wide, to line up with the footer and wide sections. */
   size?: "default" | "wide";
-  sticky?: boolean;
-  class?: string;
-}
+  /** Classes for the inner row (bar and centered variants), merged over its own: `rowClass="h-16"` for a shorter header. */
+  rowClass?: string;
+};
 
 const {
-  site,
-  maker,
-  href = "/",
-  links = [],
-  cta,
+  currentPath = Astro.url.pathname,
+  links: linksProp,
+  cta: ctaProp,
   secondary,
-  github,
-  announcement = null,
-  announcementKey = "hmziq-announce-dismissed",
+  github: githubProp,
+  align = "end",
   variant = "bar",
-  size = "default",
   sticky = false,
+  toggle = !Astro.slots.has("extra"),
+  announcement = null,
+  announcementKey = `${config.id}-announce-dismissed`,
+  wordmark: wordmarkProp,
+  maker: makerProp,
+  href = config.link("/"),
+  site: siteAlias,
+  size: _size,
+  rowClass,
   class: className,
+  ...rest
 } = Astro.props;
 
+const wordmark = wordmarkProp ?? siteAlias ?? config.wordmark;
+const maker = makerProp === false ? undefined : (makerProp ?? config.maker);
+const github = githubProp === false ? undefined : (githubProp ?? (config.github ? config.link(config.github) : undefined));
+const fromConfig = ctaProp === undefined && config.cta ? { ...config.cta, href: config.link(config.cta.href) } : undefined;
+const cta = ctaProp === false ? undefined : (ctaProp ?? fromConfig);
+
+// Config hrefs are site paths: base them for the link, match them without the base.
+// Prop hrefs are used as given; they match with or without the base.
+const based = linksProp === undefined;
+const matches = (item: Pick<NavItem, "href" | "match">) => config.isCurrent(item, currentPath) || isCurrent(item, currentPath, "/");
+const resolve = (href: string | undefined) => (href && based ? config.link(href) : href);
+const links: MenuItem[] = (linksProp ?? config.nav).map((item) => {
+  const children = item.children?.map((child) => ({ ...child, href: resolve(child.href) ?? child.href, current: matches(child) }));
+  return {
+    ...item,
+    href: resolve(item.href),
+    children,
+    current: item.current ?? (matches(item) || Boolean(children?.some((c) => c.current))),
+  };
+});
+
 const half = Math.ceil(links.length / 2);
-const actions = { site, maker, href, links, cta, secondary, github, size };
-const brandClass = "flex shrink-0 items-baseline gap-[0.35em] rounded-sm text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const actions = { links, cta, secondary, github, toggle };
+const hasStart = Astro.slots.has("start");
+const hasEnd = Astro.slots.has("end") || Astro.slots.has("extra");
+const hasMenu = Astro.slots.has("menu");
+const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-sm text-lg", focusRing);
 ---
 
+{announcement && <NavBarAnnouncement announcement={announcement} storageKey={announcementKey} />}
 {
   variant === "floating" ? (
-    <div data-slot="nav-bar" data-variant={variant} class={cn("relative z-40", sticky && "sticky top-0", className)}>
-      {announcement && <NavBarAnnouncement announcement={announcement} storageKey={announcementKey} size={size} />}
-      <div class="px-4 pt-4">
-        <Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-5">
-          <a href={href} class={brandClass}>
-            <Wordmark name={site} />
-            {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
-          </a>
-          <div class="ml-auto">
-            <NavBarMenu links={links} align="end" />
-          </div>
-          <NavBarActions {...actions} pill>
-            <slot name="extra" slot="extra" />
-          </NavBarActions>
-        </Glass>
-      </div>
+    <div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 px-4 pt-4", sticky && "sticky top-0", className)} {...rest}>
+      <Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-5">
+        <a href={href} class={brandClass}>
+          <Wordmark name={wordmark} />
+          {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
+        </a>
+        {hasStart && <slot name="start" />}
+        <div class={cn(align === "end" && "ml-auto")}>
+          <NavBarMenu links={links} align={align} />
+        </div>
+        <NavBarActions {...actions} pill>
+          {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
+          {hasMenu && <Fragment slot="menu"><slot name="menu" /></Fragment>}
+        </NavBarActions>
+      </Glass>
     </div>
   ) : (
-    <>
-      {announcement && <NavBarAnnouncement announcement={announcement} storageKey={announcementKey} size={size} />}
-      <header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 border-b bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
-        {variant === "centered" ? (
-          <Container size={size} class="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
-            <div class="min-w-0">
-              <NavBarMenu links={links.slice(0, half)} />
-            </div>
-            <a href={href} class={brandClass}>
-              <Wordmark name={site} />
-              {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
-            </a>
-            <div class="flex items-center justify-end gap-2">
-              <div class="hidden lg:block">
-                <NavBarMenu links={links.slice(half)} align="end" label="More" />
-              </div>
-              <NavBarActions {...actions}>
-                <slot name="extra" slot="extra" />
-              </NavBarActions>
-            </div>
-          </Container>
-        ) : (
-          <Container size={size} class="flex h-16 items-center gap-6">
-            <a href={href} class={brandClass}>
-              <Wordmark name={site} />
-              {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
-            </a>
-            <div class="ml-auto">
-              <NavBarMenu links={links} align="end" />
+    <header
+      data-slot="nav-bar"
+      data-variant={variant}
+      data-sticky={sticky ? "" : undefined}
+      class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}
+      {...rest}
+    >
+      {variant === "centered" ? (
+        <Container size="wide" class={cn("grid h-19 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
+          <div class="flex min-w-0 items-center gap-2">
+            {hasStart && <slot name="start" />}
+            <NavBarMenu links={links.slice(0, half)} />
+          </div>
+          <a href={href} class={brandClass}>
+            <Wordmark name={wordmark} />
+            {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
+          </a>
+          <div class="flex items-center justify-end gap-2">
+            <div class="hidden lg:block">
+              <NavBarMenu links={links.slice(half)} align="end" label={config.strings.nav.more} />
             </div>
             <NavBarActions {...actions}>
-              <slot name="extra" slot="extra" />
+              {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
+              {hasMenu && <Fragment slot="menu"><slot name="menu" /></Fragment>}
             </NavBarActions>
-          </Container>
-        )}
-      </header>
-    </>
+          </div>
+        </Container>
+      ) : (
+        <Container size="wide" class={cn("flex h-19 items-center gap-6", rowClass)}>
+          <a href={href} class={brandClass}>
+            <Wordmark name={wordmark} />
+            {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
+          </a>
+          {hasStart && <slot name="start" />}
+          <div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>
+            <NavBarMenu links={links} align={align} />
+          </div>
+          <NavBarActions {...actions}>
+            {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
+            {hasMenu && <Fragment slot="menu"><slot name="menu" /></Fragment>}
+          </NavBarActions>
+        </Container>
+      )}
+    </header>
   )
 }
 
+<style is:global>
+  /* Sticky headers publish their height, so anchors and sticky pieces clear them: var(--nav-h, 0px). */
+  :root:has([data-slot="nav-bar"][data-sticky]) {
+    --nav-h: 4.75rem;
+  }
+  :root:has([data-slot="nav-bar"][data-sticky][data-variant="floating"]) {
+    --nav-h: 4.5rem;
+  }
+</style>
+
 <script>
-  // Menus open on hover (mouse only), click or Enter, one at a time, and
-  // close on leaving, Escape, focus moving out or a click elsewhere. A
-  // closed announcement stays closed for its text. Picking a link in the
-  // phone menu closes it, as do Escape and a click outside it. Delegated,
-  // so it survives view transitions.
+  import { onPage } from "@hmziq/brand-core/page";
+
+  // Delegated on document, so it survives view transitions.
   const timers = new WeakMap<HTMLElement, number>();
   const hovered = new WeakMap<HTMLElement, number>();
 
@@ -216,14 +281,12 @@ const brandClass = "flex shrink-0 items-baseline gap-[0.35em] rounded-sm text-lg
     if (item && !item.contains(event.relatedTarget as Node | null) && triggerOf(item)?.getAttribute("aria-expanded") === "true") setOpen(item, false);
   });
 
-  function restore() {
+  // A closed announcement stays closed for the same text, on every page.
+  onPage(() => {
     for (const strip of document.querySelectorAll<HTMLElement>("[data-slot='nav-bar-announcement']")) {
       try {
         if (localStorage.getItem(strip.dataset.key ?? "") === strip.dataset.text) strip.hidden = true;
       } catch {}
     }
-  }
-
-  restore();
-  document.addEventListener("astro:page-load", restore);
+  });
 </script>

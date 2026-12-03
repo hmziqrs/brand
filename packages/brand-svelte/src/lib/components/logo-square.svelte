@@ -1,4 +1,3 @@
-<!-- The square at the end of the name, drawn by the logo recipe. -->
 <script lang="ts">
 	import { styleText } from "$brand/utils.js";
 	import type { LogoColor, LogoLook } from "@hmziq/brand-core/logo";

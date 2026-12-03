@@ -1,8 +1,3 @@
-/*
- * The forgot-password action (app-blocks.md, phase 5). It always "sends":
- * the page says the same thing whether or not the account exists, so
- * nothing about who has one leaks.
- */
 import { fail } from '@sveltejs/kit';
 import { forgotPasswordSchema } from '#lib/auth-schemas.js';
 import { invalid } from '#lib/auth-form.svelte.js';

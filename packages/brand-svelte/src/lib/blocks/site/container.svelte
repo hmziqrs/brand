@@ -1,4 +1,3 @@
-<!-- The page's column. Narrow for reading (posts, legal), wide for docs. -->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 

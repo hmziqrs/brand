@@ -1,21 +1,72 @@
 ---
-import { cn } from "$brand/utils";
+/*
+ * Long-form text: posts, pages, docs. The styles live in core's prose.css,
+ * scoped to [data-slot=prose] and sized by data-size. `copy` puts the kit's
+ * copy button on every Markdown code block inside.
+ */
+import "@hmziq/brand-core/prose.css";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import CopyButton from "#brand/components/copy-button.astro";
 
-/* Long-form text: paragraphs, h2s, links in orange. Posts, docs and legal pages. */
+type Props = Root<
+  "div",
+  {
+    /** `post` for articles, `page` for docs and legal text, `compact` (the default) for text inside a page. */
+    size?: "post" | "page" | "compact";
+    /** A copy button on every code block that has none. */
+    copy?: boolean;
+  }
+>;
 
-interface Props {
-  class?: string;
-}
-
-const { class: className, ...rest } = Astro.props;
+const { size = "compact", copy = false, class: className, ...rest } = Astro.props;
 ---
 
-<div
-  class={cn(
-    "flex flex-col gap-4.5 text-[0.9375rem] [&_a:not([data-slot=toc]_a)]:text-primary [&_a:not([data-slot=toc]_a)]:underline [&_a]:underline-offset-3 [&_a]:decoration-primary/45 [&_b]:font-medium [&_h2]:mt-7 [&_h2]:scroll-mt-4 [&_h2]:text-[1.4rem] [&_h2]:font-medium [&_h2]:tracking-[-0.02em] [&_li]:leading-[1.75] [&_p]:leading-[1.75]",
-    className,
-  )}
-  {...rest}
->
+<div data-slot="prose" data-size={size} data-copy={copy ? "" : undefined} class={cn("min-w-0", className)} {...rest}>
   <slot />
+  {
+    copy && (
+      <div data-prose-copy hidden>
+        <CopyButton text="" />
+      </div>
+    )
+  }
 </div>
+
+<script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  // Markdown code blocks come without a copy button (core's codeMeta leaves it out). Each one gets
+  // a clone of the kit's CopyButton, in its label bar or in the top-right corner. The button's own
+  // delegated click listener does the copying. The model sits in a hidden element, not a <template>:
+  // Astro renders a component's script where it is first used, and a template would leave it inert.
+  mountEach<HTMLElement>("[data-slot='prose'][data-copy]", (root) => {
+    const holder = root.querySelector<HTMLElement>(":scope > [data-prose-copy]");
+    const button = holder ? [...holder.children].find((el) => el.matches("[data-slot='copy-button']") || el.querySelector("[data-slot='copy-button']")) : undefined;
+    if (!button) return;
+    const added: Element[] = [];
+    for (const block of root.querySelectorAll<HTMLElement>("[data-slot='code-block']")) {
+      if (block.querySelector("[data-slot='copy-button']")) continue;
+      const pre = block.querySelector("pre");
+      if (!pre) continue;
+      const copy = button.cloneNode(true) as HTMLElement;
+      const target = copy.matches("[data-slot='copy-button']") ? copy : copy.querySelector<HTMLElement>("[data-slot='copy-button']");
+      if (!target) continue;
+      target.dataset.copyText = (pre.textContent ?? "").replace(/\n$/, "");
+      const bar = block.firstElementChild !== pre ? block.firstElementChild : null;
+      if (bar) {
+        bar.append(copy);
+        added.push(copy);
+      } else {
+        const corner = document.createElement("div");
+        corner.className = "absolute top-1.5 right-1.5";
+        corner.append(copy);
+        block.append(corner);
+        added.push(corner);
+      }
+    }
+    return () => {
+      for (const el of added) el.remove();
+    };
+  });
+</script>

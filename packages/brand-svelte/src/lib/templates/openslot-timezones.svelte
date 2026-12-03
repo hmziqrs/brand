@@ -1,8 +1,3 @@
-<!--
-  Lena's free times in Lisbon, shown in the guest's city. Times that land in
-  the guest's night are hidden from them. A switch for the city, rows that
-  keep their place, so changing city never moves the page.
--->
 <script lang="ts">
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import MoonStar from "@lucide/svelte/icons/moon-star";

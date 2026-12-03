@@ -4,12 +4,6 @@ import type { PersonLink } from "$brand/components/person-card.svelte";
 import type { Channel } from "$brand/blocks/content/types.js";
 import type { PricingFaqData } from "./pricing-types.js";
 
-/*
- * What the contact and about pages take. The Astro kit's
- * blocks/site/company-types.ts is the same file but for the icon type;
- * keep the two in step.
- */
-
 export type CompanyIcon = Component<{ class?: string }>;
 
 /** A book's cover colors: oxide, near-black or paper. */

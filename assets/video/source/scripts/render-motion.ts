@@ -1,8 +1,5 @@
-// Renders the motion loop exports (assets.md phase 8): every moving ring
-// preset as a 1920×1080 WebM, plus the 640-wide ripple-turn GIF. Before any
-// frame is rendered, each loop is checked through the frame adapter for a
-// seamless cut — the period ends exactly where it began, and the frame before
-// it is not a copy of the first.
+// Renders motion loop exports (assets.md phase 8): every ring preset as a 1920×1080 WebM, plus the 640-wide ripple-turn GIF.
+// Each loop is seam-checked before rendering: its period ends where it began, and its last frame differs from its first.
 //
 //   bun run render:motion                    every loop and the GIF
 //   bun run render:motion --only ripple-turn one loop
@@ -22,13 +19,7 @@ const entryPoint = join(root, "assets/video/source/src/index.ts")
 const exportsDir = join(root, "assets/motion/exports")
 const fps = 30
 
-/** The seam check (assets.md): the state at the period's end is the state at
- *  its start, so the cut back to frame 0 is invisible — a ripple whose wave
- *  bled past the cut, or a dial mid-step, fails here. And the last frame of
- *  the render (one frame before the wrap) must not be a copy of the first: a
- *  loop whose movement finished early rests on its opening frame until the
- *  cut, which shows as a freeze. A fixed frame count alone doesn't prove
- *  that, so it is checked here, before any frame is rendered. */
+/** Seam check: the state at the period end must equal the start, and the frame before the wrap must not copy the first; otherwise the cut shows. */
 function seam(loop: Loop) {
   const picture = heroPicture(loopSeed)
   const tokens = readTheme(readFileSync(join(root, "packages/brand-core/theme.css"), "utf8")).dark
@@ -55,7 +46,6 @@ for (const preset of wanted) {
   const loop = loops.find((l) => l.preset === preset)
   if (!loop) throw new Error(`No loop ${preset}. Known: ${loops.map((l) => l.preset).join(", ")}`)
   const composition = await selectComposition({ serveUrl, id: `${preset}-loop` })
-  // One period, whole frames: the last frame is a frame before the wrap.
   if (composition.durationInFrames !== Math.round(loop.period * fps)) {
     throw new Error(`${preset}-loop is ${composition.durationInFrames} frames, not the ${Math.round(loop.period * fps)} of one period`)
   }

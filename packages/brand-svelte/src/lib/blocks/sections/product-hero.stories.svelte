@@ -53,7 +53,7 @@ pub fn view(users: &Query<Vec<User>>) -> impl IntoElement {
 		install="cargo add example-query"
 		actions={buttons}
 	>
-		{#snippet eyebrow()}<Tag tone="orange" marker class="font-mono uppercase">Async state</Tag>{/snippet}
+		{#snippet eyebrow()}<Tag tone="orange" marker>Async state</Tag>{/snippet}
 		{#snippet stage()}<MaterialWash preset="chalk-dunes" />{/snippet}
 		{#snippet visual()}
 			<ProductWindow chrome={false}><CodeLines {code} class="min-h-[23rem]" /></ProductWindow>
@@ -70,7 +70,7 @@ pub fn view(users: &Query<Vec<User>>) -> impl IntoElement {
 		installLabel="Clone it"
 	>
 		{#snippet eyebrow()}
-			<a href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange" class="font-mono uppercase">New</Tag>v0.3.0 released<ArrowRight class="lucide size-3.5" /></a>
+			<a href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange">New</Tag>v0.3.0 released<ArrowRight class="lucide size-3.5" /></a>
 		{/snippet}
 		{#snippet actions()}
 			<Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>

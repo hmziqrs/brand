@@ -1,9 +1,3 @@
-<!--
-  One labelled field of an auth form: the label, the control (a snippet that
-  carries its own `name`), and the field's error. `for` is the control's id;
-  the error takes the id `${for}-error`, so the control can point its
-  aria-describedby at it.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

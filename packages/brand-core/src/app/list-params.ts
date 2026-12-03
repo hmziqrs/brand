@@ -13,7 +13,6 @@
  * | `per_page`     | rows per page                        | `per_page=50`          |
  */
 
-/** One list's state, as the URL spells it. */
 export type ListState = {
 	q: string;
 	filters: Record<string, string[]>;
@@ -99,7 +98,6 @@ export function listHref(path: string, state: ListState, change: Partial<ListSta
 		page: change.page ?? state.page,
 		perPage: change.perPage ?? state.perPage,
 	};
-	// A new search, filter or sort starts the reader back at page 1.
 	if (change.page === undefined && (change.q !== undefined || change.sort !== undefined || change.filters !== undefined)) {
 		next.page = 1;
 	}

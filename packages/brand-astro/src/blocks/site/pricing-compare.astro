@@ -1,9 +1,10 @@
 ---
 import { Check, Minus } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Switch } from "$brand/starwind/switch";
-import Segmented from "$brand/components/segmented.astro";
-import SectionHead from "$brand/blocks/sections/section-head.astro";
+import { type } from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import { Switch } from "#brand/starwind/switch/index.ts";
+import Segmented from "#brand/components/segmented.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
 import ButtonLink from "./button-link.astro";
 import type { PricingCell, PricingCompareData, PricingTier } from "./pricing-types";
 
@@ -37,7 +38,7 @@ const differs = (cells: PricingCell[]) => new Set(cells.map(String)).size > 1;
     <div role="rowgroup" class="sticky z-20 -mx-1 bg-background px-1 pt-3 pb-3 shadow-[0_1px_0_var(--border)]" style="top:var(--pricing-top, 0px)">
       <Segmented label="Plan to compare" class="mb-3 w-full md:hidden [&>button]:flex-1" value={String(pick)} options={tiers.map((t, i) => ({ value: String(i), label: t.tab }))} data-compare-plan />
       <div role="row" class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-x-2 md:grid-cols-(--cols) md:gap-x-3">
-        <div role="columnheader" class="hidden items-end pb-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase md:flex">{compare.corner}</div>
+        <div role="columnheader" class={cn(type.label, "hidden items-end pb-1 md:flex")}>{compare.corner}</div>
         {
           tiers.map((t, i) => (
             <div
@@ -67,7 +68,7 @@ const differs = (cells: PricingCell[]) => new Set(cells.map(String)).size > 1;
     {
       compare.groups.map((g) => (
         <div role="rowgroup" data-group class="mt-10">
-          <div role="row" class="flex items-center gap-2.5 border-b border-foreground/70 pb-3 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase">
+          <div role="row" class={cn(type.label, "flex items-center gap-2.5 border-b border-foreground/70 pb-3 text-foreground")}>
             <span role="rowheader" class="flex items-center gap-2.5">
               <span aria-hidden="true" class="size-2 bg-primary" />
               {g.name}

@@ -1,13 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
-import { Skeleton } from "$brand/starwind/skeleton";
-
-/*
- * A skeleton for a settings section: the title and its description in the
- * left column from lg, and `rows` rows in the outlined panel on the right,
- * each shaped like a SettingRow (a label over a field-height box).
- */
+import { cn } from "#brand/utils.ts";
+import { Skeleton } from "#brand/starwind/skeleton/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   rows?: number;

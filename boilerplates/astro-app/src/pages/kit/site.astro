@@ -1,74 +1,77 @@
 ---
-// The site blocks and content pieces, each in the states it ships. The
-// section ids are the pieces' anchors in scripts/pieces.json, which
-// `bun run check:parity` reads, so they are written out in full. SiteShell is
-// SiteLayout in this kit (it renders the whole document), and SiteHead is
-// the head above this page.
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "@lucide/astro";
 import { siApple, siGithub, siLinux, siX } from "simple-icons";
-import Container from "$brand/blocks/site/container.astro";
-import PageIntro from "$brand/blocks/site/page-intro.astro";
-import SiteLayout from "$brand/blocks/site/site-layout.astro";
-import BigNumbers from "$brand/blocks/site/big-numbers.astro";
-import Bullets from "$brand/blocks/site/bullets.astro";
-import ButtonLink from "$brand/blocks/site/button-link.astro";
-import CheckList from "$brand/blocks/site/check-list.astro";
-import EmptyNote from "$brand/blocks/site/empty-note.astro";
-import Hero from "$brand/blocks/site/hero.astro";
-import HeroActions from "$brand/blocks/site/hero-actions.astro";
-import HeroLede from "$brand/blocks/site/hero-lede.astro";
-import HeroNote from "$brand/blocks/site/hero-note.astro";
-import HeroNotes from "$brand/blocks/site/hero-notes.astro";
-import HeroTitle from "$brand/blocks/site/hero-title.astro";
-import Kicker from "$brand/blocks/site/kicker.astro";
-import LinkBar from "$brand/blocks/site/link-bar.astro";
-import OutlineCard from "$brand/blocks/site/outline-card.astro";
-import Prose from "$brand/blocks/site/prose.astro";
-import SearchBox from "$brand/blocks/site/search-box.astro";
-import SummaryBox from "$brand/blocks/site/summary-box.astro";
-import TopicChips from "$brand/blocks/site/topic-chips.astro";
-import Rings from "$brand/components/rings.astro";
-import { Button } from "$brand/starwind/button";
-import BrandIcon from "$brand/components/brand-icon.astro";
-import CodeLines from "$brand/components/code-lines.astro";
-import DiagonalHatch from "$brand/components/diagonal-hatch.astro";
-import DotName from "$brand/components/dot-name.astro";
-import Glass from "$brand/components/glass.astro";
-import MaterialGrid from "$brand/components/material-grid.astro";
-import MaterialWash from "$brand/components/material-wash.astro";
-import ProductWindow from "$brand/components/product-window.astro";
-import ResolveTitle from "$brand/components/resolve-title.astro";
-import RingField from "$brand/components/ring-field.astro";
-import SceneStage from "$brand/components/scene-stage.astro";
-import Tag from "$brand/components/tag.astro";
-import TerminalBody from "$brand/components/terminal-body.astro";
-import TerminalLine from "$brand/components/terminal-line.astro";
-import TerminalWindow from "$brand/components/terminal-window.astro";
-import SiteFooter from "$brand/components/site-footer.astro";
-import WashGlow from "$brand/components/wash-glow.astro";
-import AccentTitle from "$brand/blocks/sections/accent-title.astro";
-import BrandHero from "$brand/blocks/sections/brand-hero.astro";
-import CalmFooter from "$brand/blocks/sections/calm-footer.astro";
-import DotFooter from "$brand/blocks/sections/dot-footer.astro";
-import GlyphFooter from "$brand/blocks/sections/glyph-footer.astro";
-import HatchFooter from "$brand/blocks/sections/hatch-footer.astro";
-import HeatFooter from "$brand/blocks/sections/heat-footer.astro";
-import MaterialFooter from "$brand/blocks/sections/material-footer.astro";
-import VoxelFooter from "$brand/blocks/sections/voxel-footer.astro";
-import PersonalHero from "$brand/blocks/sections/personal-hero.astro";
-import ProductHero from "$brand/blocks/sections/product-hero.astro";
-import CatalogSection from "$brand/blocks/sections/catalog-section.astro";
-import GlassBand from "$brand/blocks/sections/glass-band.astro";
-import PictureSection from "$brand/blocks/sections/picture-section.astro";
-import ProjectsSection from "$brand/blocks/sections/projects-section.astro";
-import SectionHead from "$brand/blocks/sections/section-head.astro";
-import StepsSection from "$brand/blocks/sections/steps-section.astro";
-import SurfaceBento from "$brand/blocks/sections/surface-bento.astro";
-import PictureGrid from "$brand/components/picture-grid.astro";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import Section from "#brand/blocks/site/section.astro";
+import SitePage from "#brand/blocks/site/site-page.astro";
+import BackLink from "#brand/blocks/site/back-link.astro";
+import ThemedImage from "#brand/components/themed-image.astro";
+import ThemeToggle from "#brand/components/theme-toggle.astro";
+import SocialIcon from "#brand/components/social-icon.astro";
+import NewsletterForm from "#brand/components/newsletter-form.astro";
+import ConsentBanner from "#brand/components/consent-banner.astro";
+import NewsletterBand from "#brand/blocks/sections/newsletter-band.astro";
+import BigNumbers from "#brand/blocks/site/big-numbers.astro";
+import Bullets from "#brand/blocks/site/bullets.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import CheckList from "#brand/blocks/site/check-list.astro";
+import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import Hero from "#brand/blocks/site/hero.astro";
+import HeroActions from "#brand/blocks/site/hero-actions.astro";
+import HeroLede from "#brand/blocks/site/hero-lede.astro";
+import HeroNote from "#brand/blocks/site/hero-note.astro";
+import HeroNotes from "#brand/blocks/site/hero-notes.astro";
+import HeroTitle from "#brand/blocks/site/hero-title.astro";
+import Kicker from "#brand/blocks/site/kicker.astro";
+import LinkBar from "#brand/blocks/site/link-bar.astro";
+import OutlineCard from "#brand/blocks/site/outline-card.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import SearchBox from "#brand/blocks/site/search-box.astro";
+import SummaryBox from "#brand/blocks/site/summary-box.astro";
+import TopicChips from "#brand/blocks/site/topic-chips.astro";
+import { site } from "#brand/site.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import BrandIcon from "#brand/components/brand-icon.astro";
+import CodeLines from "#brand/components/code-lines.astro";
+import DiagonalHatch from "#brand/components/diagonal-hatch.astro";
+import DotName from "#brand/components/dot-name.astro";
+import Glass from "#brand/components/glass.astro";
+import MaterialGrid from "#brand/components/material-grid.astro";
+import MaterialWash from "#brand/components/material-wash.astro";
+import ProductWindow from "#brand/components/product-window.astro";
+import ResolveTitle from "#brand/components/resolve-title.astro";
+import RingField from "#brand/components/ring-field.astro";
+import SceneStage from "#brand/components/scene-stage.astro";
+import Tag from "#brand/components/tag.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
+import TerminalWindow from "#brand/components/terminal-window.astro";
+import SiteFooter from "#brand/components/site-footer.astro";
+import WashGlow from "#brand/components/wash-glow.astro";
+import AccentTitle from "#brand/blocks/sections/accent-title.astro";
+import BrandHero from "#brand/blocks/sections/brand-hero.astro";
+import CalmFooter from "#brand/blocks/sections/calm-footer.astro";
+import DotFooter from "#brand/blocks/sections/dot-footer.astro";
+import GlyphFooter from "#brand/blocks/sections/glyph-footer.astro";
+import HatchFooter from "#brand/blocks/sections/hatch-footer.astro";
+import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
+import MaterialFooter from "#brand/blocks/sections/material-footer.astro";
+import VoxelFooter from "#brand/blocks/sections/voxel-footer.astro";
+import PersonalHero from "#brand/blocks/sections/personal-hero.astro";
+import ProductHero from "#brand/blocks/sections/product-hero.astro";
+import CatalogSection from "#brand/blocks/sections/catalog-section.astro";
+import GlassBand from "#brand/blocks/sections/glass-band.astro";
+import PictureSection from "#brand/blocks/sections/picture-section.astro";
+import ProjectsSection from "#brand/blocks/sections/projects-section.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import StepsSection from "#brand/blocks/sections/steps-section.astro";
+import SurfaceBento from "#brand/blocks/sections/surface-bento.astro";
+import PictureGrid from "#brand/components/picture-grid.astro";
 import StepDemo from "../../components/kit/step-demo.astro";
 import { glassPoints, playbooks, projects, providers, steps, surfaceCard, surfaces, work } from "../../components/kit/features-data";
-import ThemeInit from "../../components/theme-init.astro";
-import ThemeToggle from "../../components/theme-toggle.astro";
+import "../../styles/app.css";
 
 const heroCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     use_query("users", |signal| async move {
@@ -95,9 +98,9 @@ const socials = [
 ];
 
 const siteFooterColumns = [
-  { title: "Projects", links: [{ label: "gpui-query", href: "#" }, { label: "gpui-starter", href: "#" }, { label: "tunnel", href: "#" }, { label: "oxiwake", href: "#" }] },
+  { title: "Projects", links: [{ label: "query-kit", href: "#" }, { label: "weave-starter", href: "#" }, { label: "tunnel", href: "#" }, { label: "beacon", href: "#" }] },
   { title: "Read", links: [{ label: "Writing", href: "#" }, { label: "How I work", href: "#" }, { label: "Changelog", href: "#" }] },
-  { title: "About", links: [{ label: "hmziq", href: "#" }, { label: "Contact", href: "#" }, { label: "Privacy", href: "#" }] },
+  { title: "About", links: [{ label: "Acme", href: "#" }, { label: "Contact", href: "#" }, { label: "Privacy", href: "#" }] },
 ];
 const footerColumns = [
   { title: "Docs", links: [{ label: "Quickstart", href: "#" }, { label: "Guides", href: "#" }, { label: "Reference", href: "#", tag: "New" }, { label: "Examples", href: "#" }] },
@@ -119,6 +122,12 @@ const readingColumns = [
   { title: "Topics", links: [{ label: "Process", href: "#" }, { label: "Rust", href: "#" }, { label: "Tools", href: "#" }, { label: "Design", href: "#" }, { label: "Web", href: "#" }] },
   { title: "About", links: [{ label: "About me", href: "#" }, { label: "Now", href: "#" }, { label: "Uses", href: "#" }, { label: "Contact", href: "#" }] },
 ];
+/** A signup that sends the address to a newsletter page (`?email=`), for the footer and form demos. */
+const demoNewsletter = { action: "/kit/site", page: "/kit/site", mode: "form" as const, note: "One email when something ships. Example copy." };
+const demoSocials = [
+  { platform: "github" as const, href: "https://github.com/" },
+  { platform: "x" as const, href: "https://x.com/" },
+];
 const footerSocials = [
   { label: "GitHub", href: "https://github.com/" },
   { label: "X", href: "https://x.com/" },
@@ -133,15 +142,10 @@ const personalSocials = [
 
 ---
 
-<SiteLayout site="example" maker="the kit" layout="page" mainClassName="gap-14 pt-12 pb-20 md:pt-20" head={{ site: "freeoxide", title: "Site blocks — the kit", description: "Every site block and content piece the Astro kit ships.", url: "https://example.com/kit/site" }}>
-  <ThemeInit slot="head" />
-  <ThemeToggle slot="extra" />
+<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Site blocks · the kit", description: "Every site block and content piece the Astro kit ships.", canonical: "https://example.com/kit/site" }}>
 
   <Container>
-    <PageIntro class="max-w-2xl">
-      <Fragment slot="title">Site blocks</Fragment>
-      <Fragment slot="lede">The hero and its parts, the summary and link blocks — then the content pieces that dress long-form text. Example content throughout.</Fragment>
-    </PageIntro>
+    <PageIntro class="max-w-2xl" title="Site blocks" lede="The hero and its parts, the summary and link blocks, then the content pieces that dress long-form text. Example content throughout." />
   </Container>
 
   <Container size="wide" class="flex flex-col gap-14">
@@ -149,6 +153,62 @@ const personalSocials = [
     <section id="piece-site-head" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">SiteHead</h2>
       <p class="text-[0.9375rem]">The page's head: title, description, canonical URL, the OG and X tags, the icon links and theme-color. It wrote the tags in this page's head.</p>
+    </section>
+
+    <section id="piece-site-layout" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">SiteLayout</h2>
+      <p class="max-w-[46rem] text-[0.9375rem]">The page shell this page is built on: the html element in the site's language, SiteHead, NavBar, main with the page rhythm (<code>landing</code>, <code>page</code> or <code>flush</code>), SiteFooter and, in dev, BrandDevCheck. Every part reads the site config; <code>nav</code> and <code>footer</code> take props over it, or <code>false</code>.</p>
+    </section>
+
+    <section id="piece-theme-init" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ThemeInit</h2>
+      <p class="max-w-[46rem] text-[0.9375rem]">The theme runtime, inline and first in the head: it paints the stored mode before the page shows and keeps it through page swaps. SiteHead renders it; render it yourself only on a page without SiteHead.</p>
+    </section>
+
+    <section id="piece-theme-toggle" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ThemeToggle</h2>
+      <div class="flex items-center gap-3"><ThemeToggle /><span class="text-sm text-muted-foreground">Switches dark and light. NavBar renders one; <code>toggle=&#123;false&#125;</code> turns it off.</span></div>
+    </section>
+
+    <section id="piece-brand-dev-check" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">BrandDevCheck</h2>
+      <p class="max-w-[46rem] text-[0.9375rem]">Dev only: SiteLayout renders it under <code>astro dev</code>, and it warns in the console about text before the page's h1, a second h1, spaced-out uppercase labels, mono outside code and a second orange band. It renders nothing in a build.</p>
+    </section>
+
+    <section id="piece-back-link" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">BackLink</h2>
+      <BackLink href="/kit" label="All of the kit" />
+    </section>
+
+    <section id="piece-themed-image" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ThemedImage</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <ThemedImage image={{ src: "/covers/example.svg", alt: "Example cover: rings on a grid", width: 1200, height: 675, lineArt: true }} class="rounded-xl border" />
+        <ThemedImage image={{ src: "/covers/example.svg", alt: "The same cover without lineArt", width: 1200, height: 675 }} class="rounded-xl border" />
+      </div>
+      <p class="text-[0.8125rem] text-muted-foreground">With <code>lineArt</code> the drawing inverts on light pages; without it the picture stays as it is.</p>
+    </section>
+
+    <section id="piece-social-icon" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">SocialIcon</h2>
+      <ul class="flex flex-wrap items-center gap-5 text-muted-foreground">
+        {(["github", "x", "bluesky", "mastodon", "youtube", "linkedin", "mail", "rss"] as const).map((platform) => <li><SocialIcon platform={platform} label={platform} /></li>)}
+      </ul>
+      <p class="text-[0.8125rem] text-muted-foreground">A logo, a line icon or the written name (LinkedIn), from core's social registry.</p>
+    </section>
+
+    <section id="piece-newsletter-form" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">NewsletterForm</h2>
+      <NewsletterForm config={demoNewsletter} class="max-w-md" />
+      <NewsletterForm variant="stacked" config={demoNewsletter} class="max-w-md" />
+      <p class="text-[0.8125rem] text-muted-foreground">Inline and stacked. The endpoint comes from the site config's <code>newsletter</code>, or the <code>config</code> prop as here.</p>
+    </section>
+
+    <section id="piece-consent-banner" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ConsentBanner</h2>
+      <ConsentBanner floating={false} storageKey="kit-consent-demo" policy="/privacy" kinds={[{ id: "analytics", label: "Analytics", body: "Counts visits so we can see which pages help." }, { id: "media", label: "Embeds", body: "Loads videos and posts from other sites." }]} class="max-w-md" />
+      <ConsentBanner floating={false} storageKey="kit-consent-demo-plain" title={false} lede="This site counts visits to see which pages help." labels={{ decline: "Decline", accept: "Accept" }} class="max-w-md" />
+      <p class="text-[0.8125rem] text-muted-foreground">In the flow here; on a site it floats in a corner until the visitor chooses, and shows only when nothing is stored. The second one has no title and its own button words (<code>title=&#123;false&#125;</code>, <code>labels</code>).</p>
     </section>
 
     <section id="piece-container" class="flex flex-col gap-4 border-t pt-8">
@@ -163,15 +223,12 @@ const personalSocials = [
     <section id="piece-hero" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Hero</h2>
       <div class="rounded-xl border py-8">
-        <Hero>
-          <Fragment slot="title">Example headline, finished before it ships.</Fragment>
-          <Fragment slot="lede">One sentence on what this is and who it is for.</Fragment>
+        <Hero title="Example headline, finished before it ships." accent="finished before it ships." lede="One sentence on what this is and who it is for." rings="example">
           <Fragment slot="actions">
             <ButtonLink href="/kit/site" size="lg" class="px-5">Main action</ButtonLink>
             <ButtonLink href="/kit/site" size="lg" variant="outline" class="px-5">Second action</ButtonLink>
           </Fragment>
           <Fragment slot="note"><HeroNote>A note under the buttons, with an orange ring.</HeroNote></Fragment>
-          <Fragment slot="aside"><Rings seed="example" /></Fragment>
         </Hero>
       </div>
     </section>
@@ -210,10 +267,7 @@ const personalSocials = [
 
     <section id="piece-page-intro" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">PageIntro</h2>
-      <PageIntro>
-        <Fragment slot="title">The top of an inner page</Fragment>
-        <Fragment slot="lede">A small grey word, the title and one paragraph, for every page that isn't a landing page.</Fragment>
-      </PageIntro>
+      <PageIntro title="The top of an inner page" lede="The title and one paragraph, for every page that isn't a landing page." />
     </section>
 
     <section id="piece-outline-card" class="flex flex-col gap-4 border-t pt-8">
@@ -275,7 +329,7 @@ const personalSocials = [
 
     <section id="piece-topic-chips" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">TopicChips</h2>
-      <TopicChips items={["All", "Engineering", "Design", "Notes"]} value="All" tone={(t) => (t === "Engineering" ? "blue" : t === "Design" ? "purple" : t === "Notes" ? "teal" : undefined)} />
+      <TopicChips items={["All", "Engineering", "Design", "Notes"]} value="All" tone={(t) => (t === "All" ? undefined : site.topicTone(t))} />
     </section>
 
     <section id="piece-empty-note" class="flex flex-col gap-4 border-t pt-8">
@@ -299,6 +353,34 @@ const personalSocials = [
     </section>
   </Container>
 
+  <section id="piece-section" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">Section</h2></Container>
+    <Section title="Four chores your app stops doing by hand." accent="by hand." kicker="What it does" lede="A section owns its Container and its h2. The body goes in the default slot." more={{ label: "All features", href: "/kit/site" }}>
+      <p class="max-w-[46rem] text-muted-foreground">The section's body. Example copy.</p>
+    </Section>
+    <Section band="gray" title="In numbers" layout="stack">
+      <BigNumbers items={[["0", "spinners"], ["1", "request per key"], ["24", "themes"]]} />
+    </Section>
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Wide with a kicker and a link, then a gray band.</p></Container>
+  </section>
+
+  <section id="piece-site-page" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SitePage</h2></Container>
+    <SitePage title="An inner page." accent="inner" lede="The title section first, then the body; nothing above the h1." note="Updated November 3, 2026" back={{ label: "All of the kit", href: "/kit" }}>
+      <p class="max-w-[46rem] text-muted-foreground">The page's body, in the default slot. Example copy.</p>
+    </SitePage>
+    <SitePage layout="split" size="headline" title="Get in touch." lede="Split: the words and body on the left, the aside on the right from lg up.">
+      <p class="max-w-[46rem] text-muted-foreground">The body. Example copy.</p>
+      <OutlineCard slot="aside"><p class="text-sm text-muted-foreground">The aside: channels, a form, a picture.</p></OutlineCard>
+    </SitePage>
+  </section>
+
+  <section id="piece-newsletter-band" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">NewsletterBand</h2></Container>
+    <NewsletterBand lede="One email when a post goes out. Example copy." subscribe={{ label: "Subscribe", href: "/kit/site" }} rss={{ label: "RSS", href: "#" }} />
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">The orange closing band, one per page. With the site config's newsletter, <code>form</code> puts the field in the band.</p></Container>
+  </section>
+
   <section id="piece-accent-title" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide" class="flex flex-col gap-4">
       <h2 class="text-lg font-medium">AccentTitle</h2>
@@ -311,7 +393,7 @@ const personalSocials = [
     <Container size="wide"><h2 class="text-lg font-medium">ProductHero</h2></Container>
     <div data-hero="split">
       <ProductHero title="Data in, views out. Nothing in between." accent="Nothing in between." lede="One small API wires the network, the cache, retries and revalidation together, so every view asks once and the rest stays fast." install="cargo add example-query">
-        <Tag slot="eyebrow" tone="orange" marker class="font-mono uppercase">Async state</Tag>
+        <Tag slot="eyebrow" tone="orange" marker>Async state</Tag>
         <Fragment slot="actions">
           <Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>
@@ -322,7 +404,7 @@ const personalSocials = [
     </div>
     <div data-hero="split-terminal">
       <ProductHero title="One repo for the whole app." accent="whole" lede="Routing, themes, storage, a tray and signed updates are already wired. Run it, then delete what you don't need." install="git clone https://example.com/starter.git" installLabel="Clone it">
-        <a slot="eyebrow" href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange" class="font-mono uppercase">New</Tag>v0.3.0 released<ArrowRight class="lucide size-3.5" /></a>
+        <a slot="eyebrow" href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange">New</Tag>v0.3.0 released<ArrowRight class="lucide size-3.5" /></a>
         <Fragment slot="actions">
           <Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline">Read the docs</Button>
@@ -370,12 +452,12 @@ const personalSocials = [
     <div data-hero="material-grid">
       <BrandHero title="Software that ships. Not demos." accent="ships. Not demos." lede="A small studio. We build web, mobile and desktop software, carefully." panel>
         <MaterialGrid slot="stage" />
-        <span slot="eyebrow" class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-1.5 font-mono text-xs tracking-[0.12em] text-foreground uppercase"><span class="text-primary">›</span>example.dev · studio</span>
+        <span slot="eyebrow" class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-1.5 text-sm font-medium text-foreground">A small studio at example.dev</span>
         <Fragment slot="actions">
           <Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline">What we do</Button>
         </Fragment>
-        <Glass slot="meta" variant="smoke" class="inline-flex max-w-full flex-wrap items-center gap-x-5 gap-y-2 rounded-xl px-4 py-3 font-mono text-xs text-foreground">
+        <Glass slot="meta" variant="smoke" class="inline-flex max-w-full flex-wrap items-center gap-x-5 gap-y-2 rounded-xl px-4 py-3 text-sm text-foreground">
           <span class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-success"></span>Available for new projects</span>
           <span class="hidden h-4 w-px bg-border sm:block"></span>
           <span class="flex flex-wrap gap-x-3 gap-y-1 text-foreground/75">{stack.map((s) => <span>{s}</span>)}</span>
@@ -395,7 +477,7 @@ const personalSocials = [
     <div data-hero="hatch">
       <BrandHero title="Free tools, finished before they ship." accent="finished" lede="Open-source building blocks for desktop apps and the command line, each with docs and tests.">
         <DiagonalHatch slot="stage" />
-        <Tag slot="eyebrow" tone="orange" marker class="font-mono uppercase">Open source</Tag>
+        <Tag slot="eyebrow" tone="orange" marker>Open source</Tag>
         <Fragment slot="actions">
           <Button href="#" size="lg">Browse the work<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>
@@ -403,10 +485,10 @@ const personalSocials = [
       </BrandHero>
     </div>
     <div data-hero="rings">
-      <BrandHero align="center" title="EXAMPLE LABS" lede="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them.">
+      <BrandHero align="center" title="Example labs" lede="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them.">
         <RingField slot="stage" />
-        <ResolveTitle slot="heading" text="EXAMPLE LABS" class="text-display font-light tracking-[0.16em] text-foreground uppercase [text-indent:0.16em]" />
-        <span slot="eyebrow" class="font-mono text-xs tracking-[0.4em] text-muted-foreground uppercase">Experiments</span>
+        <ResolveTitle slot="heading" text="Example labs" class="text-display font-medium text-foreground" />
+        <span slot="eyebrow" class="text-sm text-muted-foreground">A new experiment most weeks</span>
         <Fragment slot="actions">
           <Button href="#" size="lg">Explore<ArrowDown class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />View on GitHub</Button>
@@ -439,15 +521,16 @@ const personalSocials = [
   </section>
   <section id="piece-site-footer" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter</h2></Container>
-    <div data-footer="columns"><SiteFooter site="freeoxide" tagline="Free Rust tools, finished before they ship." columns={siteFooterColumns} newsletter github="#" x="#" /></div>
-    <div data-footer="simple"><SiteFooter variant="simple" site="freeoxide" columns={siteFooterColumns} github="#" x="#" /></div>
-    <div data-footer="minimal"><SiteFooter variant="minimal" site="freeoxide" github="#" /></div>
+    <div data-footer="columns"><SiteFooter wordmark="acme" maker="by Acme" lede="Free Rust tools, finished before they ship." columns={siteFooterColumns} newsletter={demoNewsletter} socials={demoSocials} /></div>
+    <div data-footer="simple"><SiteFooter variant="simple" wordmark="acme" columns={siteFooterColumns} socials={demoSocials} /></div>
+    <div data-footer="minimal"><SiteFooter variant="minimal" wordmark="acme" socials={demoSocials.slice(0, 1)} /></div>
+    <div data-footer="calm"><SiteFooter variant="calm" wordmark="example" lede="Long notes on building software in the open." columns={readingColumns} newsletter={demoNewsletter} rss="#" socials={demoSocials} /></div>
     <div data-footer="wash">
-      <SiteFooter site="example" tagline="Data loading for desktop apps: typed keys, one shared cache, refetch in the background." columns={siteFooterColumns} size="wide" github="#" x="#">
+      <SiteFooter wordmark="example" lede="Data loading for desktop apps: typed keys, one shared cache, refetch in the background." columns={siteFooterColumns} socials={demoSocials}>
         <WashGlow slot="stage" preset="chalk-dunes" />
       </SiteFooter>
     </div>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Columns with a newsletter, simple and minimal, then wide over a faded wash of the hero material that brightens around the cursor.</p></Container>
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Columns with a newsletter, simple, minimal and calm (the blog's), then over a faded wash of the hero material that brightens around the cursor.</p></Container>
   </section>
 
   <section id="piece-material-footer" class="flex flex-col gap-4 border-t pt-8">
@@ -545,20 +628,23 @@ const personalSocials = [
   <section id="piece-calm-footer" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">CalmFooter</h2></Container>
     <CalmFooter
-      site="example"
+      wordmark="example"
       maker="by example"
       href="#"
-      tagline="Long notes on building software in the open: tools, desktop apps and the process behind them."
+      lede="Long notes on building software in the open: tools, desktop apps and the process behind them."
       columns={readingColumns}
+      newsletter={demoNewsletter}
       rss="#"
       socials={[
-        { label: "GitHub", href: "https://github.com/" },
-        { label: "X", href: "https://x.com/" },
-        { label: "LinkedIn", href: "https://linkedin.com/" },
+        { platform: "github", href: "https://github.com/" },
+        { platform: "x", href: "https://x.com/" },
+        { platform: "linkedin", href: "https://linkedin.com/" },
       ]}
       edit={{ label: "Edit this page on GitHub", href: "https://github.com/" }}
-      legal="© 2026 example · Words CC BY 4.0, code MIT"
-    />
+    >
+      <Fragment slot="legal">© 2026 example. Words CC BY 4.0, code MIT.</Fragment>
+    </CalmFooter>
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">SiteFooter's calm variant under its old name, so existing imports keep working.</p></Container>
   </section>
   <section id="piece-section-head" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide" class="flex flex-col gap-10">
@@ -567,7 +653,7 @@ const personalSocials = [
       <SectionHead kicker="Work" title="Things I've built lately." lede="Open-source tools, client apps and long notes on how they were made. Run the cursor across a card, then pick a thread and follow it.">
         <Button slot="aside" href="#" variant="outline" size="lg">All work<ArrowRight class="lucide" data-icon="inline-end" /></Button>
       </SectionHead>
-      <SectionHead kicker="In numbers" title="Fewer requests. No spinners on the way back." accent="No spinners" lede="Measured in the example inbox app, built twice: once with gpui-query, once with a fetch in every render." />
+      <SectionHead kicker="In numbers" title="Fewer requests. No spinners on the way back." accent="No spinners" lede="Measured in the example inbox app, built twice: once with query-kit, once with a fetch in every render." />
       <SectionHead size="md" kicker="Starting points" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." />
       <SectionHead layout="center" kicker="Release" title="Push a tag. Get five installers." lede="One workflow builds every installer on native runners and signs it with your keys." />
       <p class="text-[0.8125rem] text-muted-foreground">Split, with an aside, with an oxide phrase, as the md head of a part, and centered.</p>
@@ -622,7 +708,7 @@ const personalSocials = [
     <CatalogSection
       title="Pick your provider"
       accent="provider"
-      tags={[{ label: "claude-multi", tone: "orange" }, { label: "8 templates" }, { label: "One instance per key" }]}
+      tags={[{ label: "relay", tone: "orange" }, { label: "8 templates" }, { label: "One instance per key" }]}
       lede="Every template maps a provider's models into Claude Code's Opus and fast slots. Bring a key, get an instance. Click a provider, then find it in the switcher below."
       items={providers}
       picked="ds"

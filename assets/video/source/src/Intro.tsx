@@ -11,7 +11,6 @@ import { paint } from "./theme"
 const out = Easing.bezier(0.16, 1, 0.3, 1)
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const
 
-/** The intro: the rings come in, the signature settles under them, and the address follows. */
 export function Intro() {
   useFonts()
   const frame = useCurrentFrame()

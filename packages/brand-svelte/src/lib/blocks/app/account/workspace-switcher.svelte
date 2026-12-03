@@ -1,9 +1,3 @@
-<!--
-  The workspace switcher: which workspace you're working in, and links to
-  the others. The trigger shows the workspace's Mark, its name and a
-  chevron; inside a collapsed sidebar only the Mark stays. Every workspace
-  is a link, so switching works with no JavaScript.
--->
 <script lang="ts">
 	import * as DropdownMenu from "$brand/ui/dropdown-menu/index.js";
 	import { useSidebar } from "$brand/ui/sidebar/index.js";
@@ -27,19 +21,15 @@
 		class?: string;
 	} = $props();
 
-	// Inside the shell's sidebar these links render in the mobile sheet, so
-	// choosing one closes it the way shell-nav's links do — the menu's items
-	// are portaled outside the sheet, so the shell can't catch the click for
-	// them; only a component inside the provider can reach its context. Else
-	// (the top layout's header, the stories) there is no sidebar context and
-	// this is a no-op, which is what those places want.
+	// Inside the sidebar these links render in the mobile sheet and close it, but the menu's items
+	// are portaled outside the sheet, so only a component inside the provider can reach its context.
 	const sidebar = useSidebar();
 	const closeMobile = () => sidebar?.setOpenMobile(false);
 
 	const current = $derived(workspaces.find((workspace) => workspace.id === currentId) ?? workspaces[0]);
 
-	// A menu item rendered as a link: the stock item's classes, written out
-	// because a child snippet takes the styling with it.
+	// A menu item rendered as a link: the stock item's classes, written out because a child
+	// snippet takes the styling with it. Tailwind needs each class whole in source.
 	const itemClass =
 		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 </script>

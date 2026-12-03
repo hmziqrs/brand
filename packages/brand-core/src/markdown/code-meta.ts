@@ -9,27 +9,15 @@ import python from "shiki/langs/python.mjs"
 import rust from "shiki/langs/rust.mjs"
 import toml from "shiki/langs/toml.mjs"
 import typescript from "shiki/langs/typescript.mjs"
-import { hmziqCode } from "../code-theme.ts"
+import { brandCode } from "../code-theme.ts"
 import { el, text } from "./hast.ts"
 
 /*
- * Fenced code in the CodeBlock look, highlighted when the Markdown is built
- * (content-blocks.md's Markdown table). The fence's meta `title="…"` becomes
- * the file label in the bar above the code; the fence's language is the
- * CodeBlock's language.
- *
- * The markup and classes are the lab's code-block.tsx exactly as it renders:
- * the outline, the label bar, and a focusable pre so long lines scroll from
- * the keyboard. Token colors are the --code-* tokens through core's Shiki
- * theme, so light and dark need no re-highlight. The copy button is the one
- * part left out: it's interactive, and content pages ship no JS they don't
- * need — a kit adds it over `div[data-slot=code-block]` if its pages want it.
- *
- * The languages are the lab's six. Pass `langs` for more:
- * `codeMeta({ langs: [yaml] })` with `yaml` from "shiki/langs/yaml.mjs".
- * `text` and unknown languages render unhighlighted lines, like the lab's
- * `text`. A pre that isn't a Markdown fence (no language, no meta) is left
- * alone. Turn the host's own highlighter off; this plugin is the one.
+ * Fenced code as the CodeBlock markup, highlighted at build time with core's Shiki theme.
+ * The fence's meta `title="…"` becomes the file label; the fence's language is the block's.
+ * Languages beyond the six built in come from `langs`, e.g. `codeMeta({ langs: [yaml] })`.
+ * The copy button is left out: a kit adds it over `div[data-slot=code-block]`. Pre blocks that
+ * are not Markdown fences are left alone. Turn the host's own highlighter off.
  */
 
 const blockClass = "relative overflow-hidden rounded-xl border"
@@ -40,7 +28,7 @@ const preClass =
 const defaultLangs = [bash, json, python, rust, toml, typescript]
 
 type CodeMetaOptions = {
-  /** More languages beyond the six the lab highlights. */
+  /** More languages beyond the six built in. */
   langs?: LanguageInput[]
 }
 
@@ -57,9 +45,8 @@ type Token = { content: string; color?: string }
 function tokenize(highlighter: HighlighterCore, code: string, lang: string | undefined): Token[][] {
   if (lang && lang !== "text") {
     try {
-      return highlighter.codeToTokens(code, { lang, theme: "hmziq" }).tokens
+      return highlighter.codeToTokens(code, { lang, theme: "brand" }).tokens
     } catch {
-      // A language the highlighter wasn't given: plain lines, like the lab's `text`.
     }
   }
   return code.split("\n").map((line) => [{ content: line }])
@@ -70,7 +57,7 @@ export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
   const langs = [...defaultLangs, ...(options?.langs ?? [])]
   let pending: Promise<HighlighterCore> | undefined
   const ensure = () =>
-    (pending ??= createHighlighterCore({ themes: [hmziqCode], langs, engine: createJavaScriptRegexEngine() }))
+    (pending ??= createHighlighterCore({ themes: [brandCode], langs, engine: createJavaScriptRegexEngine() }))
 
   return async (tree) => {
     const fences: { pre: Element; at: { parent: Element | Root; index: number }; lang: string | undefined; label: string | undefined }[] = []

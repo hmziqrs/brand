@@ -10,14 +10,8 @@ import { paint } from "./theme"
 const out = Easing.bezier(0.16, 1, 0.3, 1)
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const
 
-/**
- * The outro and its end screen. Everything settles in the first two seconds;
- * from half way to the end the frame is still except for the rings, so the
- * last five seconds are a clean YouTube end screen. The words stay in the
- * left third and the right side holds nothing but the faint rings, where the
- * channel's end-screen elements go. (The outro is a tail: the video it is
- * added to has to be at least 25 s for YouTube to allow an end screen.)
- */
+/** Outro with a YouTube end screen: everything settles in the first two seconds, then holds still except the rings.
+The tail must be at least 25 s of video for YouTube to allow an end screen. */
 export function Outro() {
   useFonts()
   const frame = useCurrentFrame()
@@ -37,7 +31,6 @@ export function Outro() {
           <Address text={site?.href?.replace("https://", "") ?? "hmziq.rs"} size={40} />
         </div>
       </div>
-      {/* A mark for the render log: this frame on is the held end screen. */}
       <div data-end-screen={endScreen ? "" : undefined} style={{ display: "none" }} />
     </AbsoluteFill>
   )

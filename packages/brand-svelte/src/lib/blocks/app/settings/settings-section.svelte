@@ -1,9 +1,3 @@
-<!--
-  One titled part of a settings page: the title and its description beside
-  the rows from lg, and the rows themselves in an outlined panel. The page
-  owns the form — it wraps this section in its own <form> and handles the
-  submit, so the section never does.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
@@ -26,8 +20,6 @@
 		class?: string;
 	} = $props();
 
-	// A unique id for the title, so the section can name itself to screen
-	// readers however many sections the page stacks.
 	const titleId = $props.id();
 </script>
 

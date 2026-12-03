@@ -54,7 +54,7 @@
 
 {#if i === 0}
 	<div class="w-full max-w-[250px] rounded-xl bg-background p-1.5 shadow-[0_30px_50px_-30px_color-mix(in_oklab,black_70%,transparent)] ring-1 ring-foreground/12" role="presentation" onpointerenter={() => (hover = true)} onpointerleave={() => (hover = false)}>
-		<p class="px-2 pt-1.5 pb-1 font-mono text-[10px] tracking-wide text-muted-foreground uppercase">What are we building?</p>
+		<p class="px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground">What are we building?</p>
 		{#each asks as a, j (a.label)}
 			<button type="button" onpointerenter={() => (pick = j)} onfocus={() => (pick = j)} onclick={() => (pick = j)} class={cn("flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-[13px] text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50", pick === j && "bg-primary text-primary-foreground")}>
 				<a.Icon class="lucide size-4" />{a.label}<kbd class={cn("ml-auto rounded px-1 font-mono text-[10px] ring-1", pick === j ? "ring-primary-foreground/40" : "text-muted-foreground ring-foreground/15")}>{a.key}</kbd>

@@ -46,9 +46,22 @@ bun run new-project astro ../my-site     # Astro + Starwind UI
 
 Add `--static` for plain files with no server, and `--name "My site"` when the folder's name isn't the project's.
 
-It copies the boilerplate, names it, points `@hmziq/brand-core` at npm, installs the whole kit from its registry into the kit folder (`$lib/brand` for SvelteKit, `src/components/brand` for Astro), points `$brand` there, and runs `bun install`. No import in the boilerplate changes.
+It copies the boilerplate, names it, points `@hmziq/brand-core` at npm, installs the whole kit from its registry into the kit folder (`$lib/brand` for SvelteKit, `src/components/brand` for Astro), points the kit name there (the `$brand` alias in SvelteKit, `"#brand/*"` in `package.json` `imports` in Astro), and runs `bun install`. No import in the boilerplate changes.
 
-**An existing site** gets the theme from npm and the components from its framework's registry (next subsection), then follows the steps below.
+**An existing Astro site** should use the kit as a package (the brand repo as a git submodule, or the workspace) with the Astro integration: next subsection, and `docs/integration.md` in the brand repo for the whole setup.
+
+**An existing site** gets the theme from npm and the components from its framework's registry ("The registries" below), then follows the steps below.
+
+### Astro: the integration
+
+An Astro site on the kit has four things, and the integration does the rest (Tailwind, the brand Markdown plugins, the base path, the icon pack, shader textures, the brand check on built pages):
+
+1. The packages: `@hmziq/brand-astro` and `@hmziq/brand-core` (workspace or submodule; `@hmziq/brand-check` for the checks), and in `package.json`: `"imports": { "#brand/*": "@hmziq/brand-astro/*" }`.
+2. `astro.config.ts`: `integrations: [brand({ site: "./src/site.ts" })]`, with `brand` from `@hmziq/brand-astro/integration`.
+3. `src/site.ts`: `export default defineSite({ id, url, nav, footer, socials, author, newsletter, ... })` from `@hmziq/brand-core/site`. Every piece reads its defaults from it; props win.
+4. The main stylesheet: `@import "tailwindcss";` and `@import "#brand/styles/index.css";`. That loads the fonts, `theme.css`, the kit's stylesheet and the class sources.
+
+Pages wear `SiteLayout` (`#brand/blocks/site/site-layout.astro`) with a `head` prop; it renders `SiteHead` (with the theme runtime), `NavBar` (with the theme toggle), `<main>` and `SiteFooter`. Kit files are imported by path with their extension: `#brand/blocks/site/section.astro`, `#brand/utils.ts`. Scripts wire elements with `onPage` / `mountEach` from `@hmziq/brand-core/page`. Sites own their OG cards and point `SiteHead` at them through the site config's `og.image`.
 
 ### The registries
 
@@ -59,7 +72,7 @@ It copies the boilerplate, names it, points `@hmziq/brand-core` at npm, installs
 
 - Pieces are lowercase kebab names: `wordmark`, `hero`, `pricing-plans`, `notice`. The `kit` item installs everything at once; each piece pulls the pieces it imports.
 - The registries ship the kit's own copies of the stock components (`ui-*` in the Svelte registry, `starwind-*` in the Astro one), with the brand's changes already applied. Use them instead of upstream's.
-- The kit lands under one folder; point an alias `$brand` at it (`src/lib/brand`, `src/components/brand`) and import from `$brand/…`. Kit files already import each other that way.
+- The kit lands under one folder. In SvelteKit, point an alias `$brand` at it (`src/lib/brand`) and import from `$brand/…`. In Astro, map `"#brand/*": "./src/components/brand/*"` in `package.json` `imports` and import `#brand/<path>` with the file's extension. Kit files already import each other that way.
 - In a SvelteKit project, `components.json` reads `"registry": "https://hmziqrs.github.io/brand/r/svelte"`, aliases `$lib/brand/…`, style `vega`. In an Astro project, `components.json` carries `"registries": { "@hmziq": "https://hmziqrs.github.io/brand/r/astro/{name}.json" }` and pieces install as `bunx shadcn@latest add @hmziq/<piece>`.
 - To update a copied piece, run the add command again and review the diff; the site keeps its own edits.
 - Sites that use neither: fetch `/theme.css` from the Pages site, copy classes by hand from the kit sources.
@@ -86,7 +99,7 @@ bun add tailwindcss @tailwindcss/vite tw-animate-css shadcn @hmziq/brand-core \
 @source "../node_modules/@hmziq/brand-core/src";
 ```
 
-The theme comes from the `@hmziq/brand-core` package (section 3 is its exact copy); don't copy the file into the site, and don't edit the tokens per site. The `@source` line makes Tailwind scan the package: `tones.ts` there holds class names Tailwind has to see. A site with the kit installed loads the kit's stylesheet too (`@import "$brand/styles/kit.css"`), after the theme.
+The theme comes from the `@hmziq/brand-core` package (section 3 is its exact copy); don't copy the file into the site, and don't edit the tokens per site. The `@source` line makes Tailwind scan the package: `tones.ts` there holds class names Tailwind has to see. A SvelteKit site with the kit installed loads the kit's stylesheet too (`@import "$brand/styles/kit.css"`), after the theme. An Astro site on the kit writes only the two lines in "Astro: the integration" above.
 
 ### HTML
 
@@ -94,7 +107,7 @@ The theme comes from the `@hmziq/brand-core` package (section 3 is its exact cop
 <html lang="en" class="dark">
 ```
 
-Dark is the default. A theme toggle removes or adds the `dark` class and remembers the choice.
+Dark is the default. A theme toggle removes or adds the `dark` class and remembers the choice. On the Astro kit this is core's theme runtime (`@hmziq/brand-core/theme`): `SiteHead` runs it before first paint and `NavBar` carries the toggle, so a page adds neither. The choice is stored under `theme` as `dark`, `light` or `system`.
 
 ### shadcn (`components.json`)
 
@@ -114,7 +127,7 @@ Dark is the default. A theme toggle removes or adds the `dark` class and remembe
 
 - **React (Vite, Next.js, TanStack Start):** use shadcn/ui as above. There is no React registry or React kit; rebuild components by copying the classes from the kit sources.
 - **Svelte / SvelteKit:** install pieces from the Svelte registry (shadcn-svelte CLI, same token names, `theme.css` works as is). Apply the same motion and writing rules.
-- **Astro:** install pieces from the Astro registry — Starwind UI (Astro-native, shadcn-style), no React, Svelte or Vue islands. Starwind needs a few extra tokens; see section 3.1.
+- **Astro:** use the kit as a package with the integration ("Astro: the integration" above), or install pieces from the Astro registry. Starwind UI (Astro-native, shadcn-style), no React, Svelte or Vue islands. Starwind needs a few extra tokens; see section 3.1.
 - **Dioxus or anything else with Tailwind v4:** load the same stylesheet (`/theme.css` from the Pages site works without npm) and use the same utility classes (`bg-primary`, `text-muted-foreground`, …). Rebuild components by copying the classes from the kit sources (`packages/brand-svelte/src/lib`, `packages/brand-astro/src`).
 
 App screens — admin panels, dashboards, settings, sign-in, the signed-in side of a product — have their own blocks and their own contract: **`APP-BLOCKS.md`** in the brand repo. It lists every app block with its props, states, copy, keyboard behavior and how each one is built in Astro, and it's the reference for both kits. Install the blocks from either registry (`app-shell`, `settings-section`, `collection-toolbar`, …) and follow that document for anything it doesn't cover as a piece.
@@ -124,12 +137,12 @@ App screens — admin panels, dashboards, settings, sign-in, the signed-in side 
 Code blocks use **Shiki** with its css-variables theme pointed at the `--code-*` tokens in `theme.css`. Colors then follow light/dark mode and the brand color, with no second theme to maintain. The theme comes from the core package:
 
 ```ts
-import { hmziqCode } from "@hmziq/brand-core/code-theme"
+import { brandCode } from "@hmziq/brand-core/code-theme"
 ```
 
-- **React:** use Shiki directly with `hmziqCode` — a synchronous highlighter with only the languages the site needs — and add a copy button.
-- **Svelte / SvelteKit:** `codeToHtml(code, { lang, theme: hmziqCode })` on the server or at build time.
-- **Astro:** leave the built-in highlighter off (`markdown.syntaxHighlight: false`) and run core's Markdown plugins through `markdown.processor`, as `boilerplates/astro-app/astro.config.ts` does — fenced code is highlighted by core's `code-meta` rehype plugin with `hmziqCode`, so Astro pages and SvelteKit pages get the same markup (section 8, "Markdown"). Code outside Markdown uses the kit's `CodeBlock`, tokenized at build time.
+- **React:** use Shiki directly with `brandCode` — a synchronous highlighter with only the languages the site needs — and add a copy button.
+- **Svelte / SvelteKit:** `codeToHtml(code, { lang, theme: brandCode })` on the server or at build time.
+- **Astro:** leave the built-in highlighter off (`markdown.syntaxHighlight: false`) and run core's Markdown plugins through `markdown.processor`, as `boilerplates/astro-app/astro.config.ts` does — fenced code is highlighted by core's `code-meta` rehype plugin with `brandCode`, so Astro pages and SvelteKit pages get the same markup (section 8, "Markdown"). Code outside Markdown uses the kit's `CodeBlock`, tokenized at build time.
 - **Dioxus or anything else:** highlight at build time with Shiki, or point another highlighter's token classes at the `--code-token-*` variables.
 
 Code blocks sit on `--code-background` (the card color) with `--code-foreground` text.
@@ -143,7 +156,7 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
 <!-- theme.css:start -->
 ```css
 /*
- * hmziq theme — shared by every hmziq site.
+ * The kit's theme: the tokens every site on the kit shares.
  *
  * Tailwind v4 + shadcn/ui token layout: semantic colors live as CSS variables
  * in :root (light) and .dark, and `@theme inline` maps them to Tailwind
@@ -160,22 +173,6 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
  *
  * Dark is the default: ship <html class="dark"> and remove the class for light.
  *
- * The file has five parts:
- *   1. shadcn's tokens, in shadcn's layout. Greys are shadcn "neutral" (zero
- *      chroma, no tint). A theme tool's output can replace these two blocks.
- *   2. The colors: oxide orange plus seven supporting colors, tuned per mode
- *      so each one reads as text on a card and on its own soft fill (AA).
- *   3. Roles that point at those colors: status, code, icons, the logo
- *      square and the faint line used by ring art.
- *   4. Bands: full-width sections that change the colors inside them.
- *   5. Type weight: light mode sets every weight a step heavier.
- *
- * Light mode is a pure white page with near-black type. Oxide fills (the
- * main button, the orange band) are the vivid orange with near-black text
- * on them; small oxide text (text-primary, text-orange) is the deep ink
- * --primary-ink, and oxide words in a headline (h1, h2, [data-display]) are
- * the brighter --primary-display. Dark mode uses the vivid orange for all three.
- *
  * --primary points at --orange. To try another brand color, point --primary,
  * --primary-ink and --primary-display at another color (e.g. var(--blue)) in
  * both blocks; everything that follows the brand (ring, chart-1, sidebar,
@@ -186,8 +183,6 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
 /* `dark:` applies inside .dark, but not inside a .light band placed in a dark page.
    A glass-dark button takes the dark tokens on any page: it sits on dark materials. */
 @custom-variant dark (&:is(.dark *):not(.light *));
-
-/* 1. shadcn tokens ---------------------------------------------------------- */
 
 :root,
 .light {
@@ -273,16 +268,10 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --sidebar-ring: var(--ring);
 }
 
-/* 2. Colors ----------------------------------------------------------------
- * Oxide orange is the brand. The other seven carry meaning: status,
- * categories, charts and code. Only orange is ever a solid fill behind text;
- * the rest appear as text, icons, dots, lines and soft fills
- * (bg-green/10 text-green dark:bg-green/20).
- * Light shades sit around L 0.53 and dark shades around L 0.72–0.80, so
- * every color passes AA as text on a card and on its own soft fill.
- * Orange is the exception: the vivid shade fills in both modes, and light
- * mode writes it as text in --orange-ink (small) or --orange-display (large).
- * --band is the gray of a full-width band; --on-orange is text on orange.
+/*
+ * Light shades sit around L 0.53 and dark shades around L 0.72–0.80, so every color
+ * passes AA as text on a card and on its own soft fill. Orange is the exception: a solid
+ * fill in both modes, written as text in --orange-ink or --orange-display.
  */
 
 :root,
@@ -317,9 +306,8 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --on-orange: oklch(0.145 0 0);
 }
 
-/* 3. Roles -----------------------------------------------------------------
- * Listed under every mode selector so a nested .dark or .light area
- * resolves them again.
+/*
+ * Repeated under every mode selector so a nested .dark or .light area resolves them again.
  */
 
 :root,
@@ -350,16 +338,14 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   /* Icon line weight, matched to Onest at 400. Lucide's default is 2. */
   --icon-stroke: 1.75;
 
-  /* The logo's square keeps the bright orange in both modes. */
   --mark-square: oklch(0.72 0.165 52);
-  /* Hairlines in ring art: the text color, faint. */
   --line: color-mix(in oklab, var(--foreground) 22%, transparent);
   /* A quiet surface on the orange band (inline code, hover): orange, nudged
      toward the page's text color so the band's text stays readable on it. */
   --band-orange-muted: color-mix(in oklab, var(--foreground) 12%, var(--orange));
 }
 
-/* 4. Bands -----------------------------------------------------------------
+/*
  * .band-orange  the closing band: solid orange; buttons and text flip to
  *               the text-on-orange color, so the main button stays readable.
  * .band-gray    a quiet full-width band, for numbers or a group of cards.
@@ -406,7 +392,6 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
 }
 
 @theme inline {
-  /* Onest for everything people read; JetBrains Mono only for code. */
   --font-sans: "Onest Variable", "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-heading: var(--font-sans);
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -484,15 +469,13 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --color-mark-square: var(--mark-square);
   --color-line: var(--line);
 
-  /* Oxide as text: text-primary and text-orange print the ink, bg-* the fill. */
   --text-color-primary: var(--primary-ink);
   --text-color-orange: var(--orange-ink);
 }
 
-/* 5. Type weight -------------------------------------------------------------
- * Black type on white reads lighter than white type on black, so light mode
- * sets every weight a step heavier. A .dark island inside a light page goes
- * back to the dark weights, and a .light band in a dark page takes the light ones.
+/*
+ * Black type on white reads lighter than white type on black, so light mode sets every
+ * weight a step heavier. A .dark island inside a light page goes back to the dark weights.
  */
 
 :root,
@@ -526,7 +509,6 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   .dark {
     font-weight: var(--font-weight-normal);
   }
-  /* Oxide words in a headline are large text: the brighter display shade. */
   :is(h1, h2, [data-display]) {
     --primary-ink: var(--primary-display);
     --orange-ink: var(--orange-display);
@@ -720,6 +702,7 @@ Headings use the display scale in `theme.css`. Each token carries its own size, 
 | Page headline (h1) | `text-title font-medium text-balance` |
 | Post or doc title (h1) | `text-headline font-medium text-balance` |
 | Section heading (h2) | `text-section font-medium text-balance` |
+| Heading inside long text (`Prose` h2 / h3 / h4) | `1.75rem` / `1.3rem` / `1.075rem`, `font-medium` |
 | Card / item title | `text-lg font-medium` |
 | Lede under h1 | `text-lg leading-relaxed text-muted-foreground max-w-prose` |
 | Body | `text-base leading-relaxed` (secondary: `text-muted-foreground`) |
@@ -731,8 +714,9 @@ Rules:
 
 - Nothing above weight 600. Headings are 500. Light mode maps each weight a step heavier (`--font-weight-normal` 450, `-medium` 600, `-semibold` 680); write the same classes, the theme does the rest.
 - Normal-width type only. No wide, condensed, stencil, display or handwriting fonts.
-- **No spaced-out uppercase labels** (`uppercase tracking-widest` eyebrows). Small labels are sentence case in `text-muted-foreground`.
-- **Nothing above a page's title.** A page opens with its `h1`. No small label, kicker, facts line or repeat of the page's name sits above it. Counts, dates and versions go in the lede or the body under it. No page block has a slot for one (`PageIntro`, `Hero`, `MagazineIndex`, the pricing, contact, about and FAQ pages); don't add one by hand. A section inside a page may still have a kicker over its `h2` (`SectionHead`).
+- **No spaced-out uppercase labels, ever** (uppercase, wide tracking or mono). A small label (a footer column's name, "On this page", "Written by", "Contents") is sentence case: `text-sm font-medium text-muted-foreground`.
+- **Nothing above a page's title.** A page opens with its `h1`. No small label, kicker, facts line, back link or repeat of the page's name sits above it. Counts, dates and versions go in the lede or the line under it. No title block has a slot for one (`Hero`, `PageIntro`, `PostHeader` and every page template); don't add one by hand.
+- **A section may have a kicker over its `h2`** (`SectionHead` `kicker`): a few words in sentence case, `text-sm font-medium text-primary`. It is the only small text allowed above a heading, and it is never uppercase, tracked or mono.
 - Body text lines stay around 60–75 characters (`max-w-prose` or `max-w-2xl`).
 - Mono is for code and commands only, never headings, labels or numbers.
 - Big numbers use normal (proportional) digits. `tabular-nums` only where digits line up in columns.
@@ -815,7 +799,7 @@ For favicons, app icons, avatars and the "More from hmziq" row. Every site keeps
 </span>
 ```
 
-- `Mark` resolves the initiative material automatically from `materialForSymbol(symbol)` (`@hmziq/brand-core/family`); pass `material={null}` to force a bare tile or `material="<id>"` to override.
+- `Mark` takes its material from the site config's family entry with the same symbol (`familyMaterial(symbol, site.family.sites)` from `@hmziq/brand-core/site`; the hmziq preset lists the initiative materials); pass `material={null}` to force a bare tile or `material="<id>"` to override.
 - Favicon and app icon exports (`bun run render-assets --only logos`): personal sites render the dark-default white tile (`#FAFAFA`, `#0A0A0A`, `#F38230`); initiative sites render their stamped ingot.
 
 ### Tuned logos (the logo tweaker)
@@ -1027,7 +1011,7 @@ Materials are surfaces, never pictures. A material appears only behind a real pr
 
 ### Page patterns
 
-Content pages have their own blocks, in `blocks/content` under `$brand`. Each installs from either registry by its kebab name: `post-header`, `docs-reference`, `release-timeline`, `faq-page`, `not-found-page`, …
+Content pages have their own blocks, in the kit's `blocks/content` folder. Each installs from either registry by its kebab name: `post-header`, `docs-reference`, `release-timeline`, `faq-page`, `not-found-page`, …
 
 | Page | Blocks |
 | --- | --- |
@@ -1062,7 +1046,7 @@ A post's cover image and whether it is line art (so it inverts on light pages) c
 
 ### App screens
 
-The signed-in side of a product — the shell and navigation, settings forms, members tables, metrics, sign-in — has its own blocks in `blocks/app` under `$brand`, and its own document: **`APP-BLOCKS.md`** in the brand repo is the contract for every one of them, in both kits. Build app screens from those blocks and that document; this section only adds what they sit on top of.
+The signed-in side of a product — the shell and navigation, settings forms, members tables, metrics, sign-in — has its own blocks in the kit's `blocks/app` folder, and its own document: **`APP-BLOCKS.md`** in the brand repo is the contract for every one of them, in both kits. Build app screens from those blocks and that document; this section only adds what they sit on top of.
 
 App screens run a step smaller and quieter than landing pages, so more fits on screen:
 
@@ -1089,13 +1073,13 @@ Everything else carries over from the sections above: outline panels, color only
 
 ### Where things live
 
-The kits are the source. In a site with a kit installed, `$brand` points at the kit folder — `src/lib/brand` in SvelteKit, `src/components/brand` in Astro — and everything below sits under it:
+The kits are the source. In a SvelteKit site the `$brand` alias points at the kit folder (`src/lib/brand`). In an Astro site `#brand/*` points at the kit package (`@hmziq/brand-astro/*`) or the folder it was copied into (`src/components/brand`). Everything below sits under it:
 
-| Folder (under `$brand`) | What | Rule |
+| Folder (under the kit) | What | Rule |
 | --- | --- | --- |
 | `ui` (Svelte) / `starwind` (Astro) | stock components, vendored with the brand's changes | Install from the registry (`ui-*`, `starwind-*` items), don't hand-edit beyond the brand's changes. Updates come from the registry too. |
 | `components` | small brand pieces (Wordmark, Mark, Marker, Rings, Scene, Tag, IconTile, Notice, CodeBlock, CodeLines, CopyButton, CommandBar, TerminalWindow, Segmented, Question, Toc, DataTable, BrandIcon) | Tokens only. Install from the registry; the logic (tones, logo recipe, rings, scroll spy, code theme) comes from `@hmziq/brand-core`, never copied. A site using Scene adds `three` itself. |
-| `blocks/site` | page blocks (SiteLayout, Hero and its parts HeroTitle, HeroLede, HeroActions, HeroNotes, HeroNote, PageIntro, OutlineCard) and content pieces (Prose, Bullets, CheckList, LinkBar, SummaryBox, BigNumbers, SearchBox, TopicChips, EmptyNote) | Same on every site. |
+| `blocks/site` | page blocks (SiteLayout, SiteHead, Section, SitePage, BackLink, Hero and its parts HeroTitle, HeroLede, HeroActions, HeroNotes, HeroNote, PageIntro, OutlineCard) and content pieces (Prose, Bullets, CheckList, LinkBar, SummaryBox, BigNumbers, SearchBox, TopicChips, EmptyNote) | Same on every site. |
 | `blocks/content` | content-page blocks (blog, docs, changelog, FAQ, legal, contact, 404) | Same on every site; pages pass the content in. |
 | `blocks/app` | app blocks: the shell (AppShell, AppPage, AppPageHeader, WorkspaceSwitcher, UserMenu), settings (SettingsSection, SettingRow, FormActions), states (EmptyState, NoResults, ErrorState, DataState, the skeletons), lists and tables (CollectionToolbar, FilterChip, SortMenu, BulkActionBar, the table parts), sign-in (AuthLayout, the forms, ProviderButtons, PasswordInput), records (DetailList, DetailSection), metrics (MetricTrend, StatCard, StatGrid, UsageMeter) and actions (ConfirmAction, RecordSheet) | For app screens, on both kits. Their contract is `APP-BLOCKS.md`; follow it. |
 | pages / routes | one per route | Put blocks together; no new styles. |
@@ -1237,7 +1221,7 @@ These made the old sites look like every other developer site. The kit's own her
 For each existing site:
 
 1. **Inventory.** List every page, its real content, its components, and every color and font in use.
-2. **Stack.** Tailwind v4, the main stylesheet and `theme.css` from section 2, and the site's framework kit installed from its registry (section 2, "The registries"): `brand-svelte` for SvelteKit sites, `brand-astro` for Astro sites. Remove old fonts, color variables, theme switchers and textures.
+2. **Stack.** Tailwind v4, the main stylesheet and `theme.css` from section 2, and the site's framework kit installed from its registry (section 2, "The registries"): `brand-svelte` for SvelteKit sites, `brand-astro` for Astro sites (as a package with the integration and a `defineSite` site module, section 2). Remove old fonts, color variables, theme switchers and textures.
 3. **Map colors to tokens.** Every color becomes a token utility (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-card`, `bg-primary`…). No hex values in components.
 4. **Components.** Replace hand-made UI with the kit's pieces and its vendored stock components (`ui-*` / `starwind-*` registry items), not upstream shadcn. Remove hover/press transforms. Statuses become soft tags in their role color; feature icons go in icon tiles.
 5. **Icons and code.** Swap every icon to Lucide (section 6's table), logos to Simple Icons, and highlight code with Shiki and the `--code-*` tokens (section 2).

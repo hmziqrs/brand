@@ -1,10 +1,9 @@
 ---
-// The about page as an essay: the lede, the beliefs, the commitments, the stack and the person. The words are example copy.
 import Site from "../layouts/Site.astro";
-import AboutEssay from "$brand/blocks/site/about-essay.astro";
+import AboutEssay from "#brand/blocks/site/about-essay.astro";
 import { aboutData } from "../lib/example";
 ---
 
-<Site head={{ site: "freeoxide", title: "About — astro-app", description: "Why this exists and who is behind it. Example content.", url: "https://example.com/about" }}>
+<Site head={{ title: "About · astro-app", description: "Why this exists and who is behind it. Example content.", canonical: "https://example.com/about" }}>
   <AboutEssay data={aboutData} class="[--company-top:4rem]" />
 </Site>

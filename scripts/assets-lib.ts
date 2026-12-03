@@ -1,8 +1,4 @@
-// The engine behind the generated assets (assets.md). render-assets.ts uses
-// it to render targets and write their manifests; check-assets.ts uses the
-// same code read-only to prove the committed files are up to date. A target is
-// one exports/ folder: everything it generates comes from `render`, and its
-// manifest records the files plus a digest of everything they were made from.
+// Engine for generated assets (assets.md): render-assets.ts writes manifests; check-assets.ts verifies them read-only.
 // Outputs never count as inputs, so re-rendering can't snowball.
 import { createHash } from "node:crypto"
 import { readFileSync, readdirSync, statSync } from "node:fs"
@@ -17,6 +13,7 @@ import * as socialPostCover from "../assets/social/source/post-cover.ts"
 import * as socialThumbnail from "../assets/social/source/thumbnail.ts"
 import { settings as socialSettings } from "../assets/social/source/settings.ts"
 import { render as logosRender } from "../assets/logos/source/logos.ts"
+import { hmziqSites as family } from "../packages/brand-core/src/presets/hmziq.ts"
 import { settings as logosSettings } from "../assets/logos/source/settings.ts"
 
 export const root = fileURLToPath(new URL("..", import.meta.url))
@@ -57,14 +54,11 @@ type PublicCopy = { id: string; from: string; to: string; files: string[] }
 
 const sha256 = (bytes: Buffer): string => createHash("sha256").update(bytes).digest("hex")
 
-// Every target renders from the same brand inputs: the theme and color code,
-// the roster, the logo recipe, the ring and scene code, the fonts, the
-// generator scripts and the lockfile. A target adds its own templates.
 const baseInputs: string[] = [
   "packages/brand-core/theme.css",
   "packages/brand-core/rings.css",
   "packages/brand-core/src/color.ts",
-  "packages/brand-core/src/family.ts",
+  "packages/brand-core/src/presets/hmziq.ts",
   "packages/brand-core/src/logo.ts",
   "packages/brand-core/shader-textures/copper-sweep-480.webp",
   "packages/brand-core/shader-textures/brushed-alloy-480.webp",
@@ -76,14 +70,11 @@ const baseInputs: string[] = [
 ]
 const baseInputDirs: string[] = [
   "packages/brand-core/src/motion", // ring, scene and video code
-  "assets/fonts", // static TTFs. The variable WOFF2 is a browser input, not a render input.
+  "assets/fonts", // static TTFs only; the variable WOFF2 is not a render input.
 ]
-// Static font files only: a browser-only WOFF2 bump changes nothing a static
-// render reads, so it must not mark test-card, social or logos stale.
 const staticFontExts: RegExp = /\.(ttf|otf)$/
 
-/** The targets, in render order. The command that fixes a target is
- *  `bun run render-assets --only <id>`. */
+/** Targets in render order. Fix one with `bun run render-assets --only <id>`. */
 export const targets: Target[] = [
   {
     id: "test-card",
@@ -93,9 +84,6 @@ export const targets: Target[] = [
     render: testCard.render,
   },
   {
-    // The social images (assets.md phases 4–6): site OG and X cards, the blog
-    // cover template, avatars, banners and GitHub repo previews. One target,
-    // one manifest, files in folders per surface.
     id: "social",
     dir: "assets/social",
     source: "assets/social/source",
@@ -103,11 +91,6 @@ export const targets: Target[] = [
     render: (ctx) => ({ ...socialOg.render(ctx), ...socialPostCover.render(ctx), ...socialBanners.render(ctx), ...socialThumbnail.render(ctx) }),
   },
   {
-    // The logos (assets.md phases 2–3): per site, the tile, wordmark and
-    // lockup SVGs with the mark, wordmark and lockup PNGs, and the site's
-    // full icon pack — favicon, ICO, apple-touch, Android and maskable
-    // icons, site.webmanifest and head.html. One target, one manifest, one
-    // folder per site.
     id: "logos",
     dir: "assets/logos",
     source: "assets/logos/source",
@@ -116,16 +99,31 @@ export const targets: Target[] = [
   },
 ]
 
-/** The public copies render-assets keeps in step and check:assets proves
- *  match (assets.md, "Getting assets into sites and apps"). The lab carried
- *  the hmziq pack and its social cards; with the lab gone, none are left. */
-export const publicCopies: PublicCopy[] = []
+/** The icon pack files a site serves. favicon-light.svg only exists for bare marks (no material). */
+export const servedIconFiles = (material: string | null): string[] => [
+  "favicon.svg",
+  ...(material ? [] : ["favicon-light.svg"]),
+  "favicon.ico",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+  "maskable-512.png",
+  "site.webmanifest",
+]
+
+/** Public copies render-assets keeps in step; check:assets proves they match.
+ *  Each roster site's served icons ship in core at icons/<id>/ for the integration to serve. */
+export const publicCopies: PublicCopy[] = family.map((site) => ({
+  id: `icons/${site.id}`,
+  from: `assets/logos/exports/${site.id}`,
+  to: `packages/brand-core/icons/${site.id}`,
+  files: servedIconFiles(site.material),
+}))
 
 export const exportsDir = (target: Target): string => join(root, target.dir, "exports")
 export const manifestPath = (target: Target): string => join(exportsDir(target), "manifest.json")
 
-/** The renderer versions an export was made with, read without loading the
- *  modules, so the read-only check never has to import them. */
+/** Read without loading the modules, so the read-only check never imports them. */
 export const rendererVersions: Record<string, string> = (() => {
   const require = createRequire(join(root, "package.json"))
   const at = (name: string): string => JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")).version
@@ -140,9 +138,7 @@ function* walk(dir: string): Generator<string> {
   }
 }
 
-/** Every file under an exports folder, as slash-separated paths relative to
- *  it, sorted — the same shape as manifest `files[].path`, so targets can
- *  spread their files over subfolders (social renders sites/, blog/, …). */
+/** Every file under an exports folder, as slash-separated paths relative to it, sorted. */
 export function* exportFiles(dir: string): Generator<string> {
   for (const abs of walk(dir)) yield relative(dir, abs).split(sep).join("/")
 }

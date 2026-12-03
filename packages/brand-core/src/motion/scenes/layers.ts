@@ -4,10 +4,8 @@ import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js"
 import { flat, line, type SceneBuilder } from "./stage"
 
 /*
- * Layers, like the layers of oxide the rings stand for: a stack of outline
- * cards seen from above, one of them in orange. Each card is filled with the
- * page color, so it hides the ones under it, as outline cards do on a page.
- * The stack breathes, one card after another.
+ * A stack of outline cards seen from above, one in orange. Each card is filled with the page
+ * color, so it hides the ones under it. The stack breathes, one card after another.
  */
 
 const WIDTH = 4.2
@@ -50,7 +48,6 @@ export const layers: SceneBuilder = ({ scene, random }) => {
     const geometry = new LineGeometry()
     geometry.setPositions(outline)
     plate.add(new Mesh(new ShapeGeometry(shape, 8), fill), new Line2(geometry, i === accent ? strong : edge))
-    // Lie flat, stacked upward.
     plate.rotation.x = -Math.PI / 2
     const y = (i - (COUNT - 1) / 2) * GAP
     plate.position.y = y

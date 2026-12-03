@@ -1,4 +1,3 @@
-<!-- Highlighted code with line numbers, for an editor window. The line under the pointer is tinted. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { tokenize, type CodeLanguage } from "./code-tokenize.js";

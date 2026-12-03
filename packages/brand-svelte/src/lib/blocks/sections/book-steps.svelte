@@ -1,6 +1,5 @@
-<!-- A process in steps beside a 3D book of what each step writes down: pick a step and the book changes to
-     that document, point at the book to tilt it, click it (or the button) to turn it over to its back. -->
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
@@ -32,14 +31,14 @@
 				<Book title={step.doc.title} eyebrow={data.eyebrow} note={step.meta.join(" · ")} tone={step.doc.tone} bind:turned label="Turn it over">
 					{#snippet art()}<span class="relative block aspect-[16/10]"><LineArt kind={step.doc.art} /></span>{/snippet}
 					{#snippet back()}
-						<span class="block font-mono text-[max(0.5rem,3.4cqw)] leading-none tracking-[0.14em] uppercase">{data.eyebrow}</span>
+						<span class="block text-[max(0.55rem,3.6cqw)] leading-none font-medium">{data.eyebrow}</span>
 						<span class="mt-[14%] block text-[max(0.95rem,8cqw)] leading-[1.05] font-medium tracking-[-0.03em] text-balance">{data.back.title}</span>
 						<span class="mt-[8%] block text-[max(0.7rem,4.6cqw)] leading-snug opacity-90">{data.back.body}</span>
 					{/snippet}
 				</Book>
 			</div>
 			<div class="flex w-full flex-wrap items-center justify-between gap-3 pt-14">
-				<p class="font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase">{step.n} / {step.label} · {step.doc.title}</p>
+				<p class={type.small}>{step.n} / {step.label} · {step.doc.title}</p>
 				<Button variant="outline" size="sm" aria-pressed={turned} onclick={() => (turned = !turned)}><RotateCcw class="lucide" data-icon="inline-start" />{turned ? "Show the cover" : "Turn it over"}</Button>
 			</div>
 		</div>
@@ -55,7 +54,7 @@
 							i === at && "ring-primary hover:ring-primary",
 						)}
 					>
-						<span class="font-mono text-xs tracking-[0.14em] text-primary uppercase">{s.n} / {s.label}</span>
+						<span class={type.kicker}>{s.n} / {s.label}</span>
 						<span class="text-[clamp(1.35rem,2vw,1.75rem)] leading-tight font-medium tracking-[-0.025em] text-foreground">{s.title}</span>
 						<span class="text-[1.0625rem] leading-snug text-foreground/85">{s.body}</span>
 						<span class="mt-1 flex flex-wrap items-center gap-1.5">

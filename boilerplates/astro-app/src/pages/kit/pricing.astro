@@ -1,35 +1,29 @@
 ---
-import Container from "$brand/blocks/site/container.astro";
-import PageIntro from "$brand/blocks/site/page-intro.astro";
-import SiteLayout from "$brand/blocks/site/site-layout.astro";
-import Segmented from "$brand/components/segmented.astro";
-import DotField from "$brand/components/dot-field.astro";
-import FaqSection from "$brand/blocks/site/faq-section.astro";
-import PricingCard from "$brand/blocks/site/pricing-card.astro";
-import PricingCompare from "$brand/blocks/site/pricing-compare.astro";
-import PricingPage from "$brand/blocks/site/pricing-page.astro";
-import ThemeInit from "../../components/theme-init.astro";
-import ThemeToggle from "../../components/theme-toggle.astro";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import Segmented from "#brand/components/segmented.astro";
+import DotField from "#brand/components/dot-field.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import PricingCard from "#brand/blocks/site/pricing-card.astro";
+import PricingCompare from "#brand/blocks/site/pricing-compare.astro";
+import PricingPage from "#brand/blocks/site/pricing-page.astro";
+import "../../styles/app.css";
 import { productPricing, studioPricing } from "../../components/kit/pricing-data";
 ---
 
-<SiteLayout site="example" maker="the kit" layout="page" mainClassName="gap-14 pt-12 pb-20 md:pt-20" head={{ site: "blog", title: "Pricing pages — the kit", description: "The pricing page block and its parts from the Astro kit.", url: "https://example.com/kit/pricing" }}>
-  <ThemeInit slot="head" />
-  <ThemeToggle slot="extra" />
+<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Pricing pages · the kit", description: "The pricing page block and its parts from the Astro kit.", canonical: "https://example.com/kit/pricing" }}>
 
   <Container>
-    <PageIntro class="max-w-2xl">
-      <Fragment slot="title">Pricing pages</Fragment>
-      <Fragment slot="lede">The pricing page block across the whole width for a subscription product and for a studio, then the plan card, the compare table, the questions and the dot field it is made of.</Fragment>
-    </PageIntro>
+    <PageIntro class="max-w-2xl" title="Pricing pages" lede="The pricing page block across the whole width for a subscription product and for a studio, then the plan card, the compare table, the questions and the dot field it is made of." />
   </Container>
 
   <section id="piece-pricing-page" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">PricingPage</h2></Container>
     <PricingPage {...productPricing} class="[--pricing-top:0px]" />
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">torii.tools: monthly, yearly or lifetime; the plan row stays under the top while you read the table, and the dots answer the cursor.</p></Container>
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Courier: monthly, yearly or lifetime; the plan row stays under the top while you read the table, and the dots answer the cursor.</p></Container>
     <PricingPage {...studioPricing} id="studio" class="[--pricing-top:0px]" />
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">oxlabs.dev: four engagements, a commitment switch.</p></Container>
+    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">acme.test: four engagements, a commitment switch.</p></Container>
   </section>
 
   <section id="piece-pricing-card" class="flex flex-col gap-4 border-t pt-8">

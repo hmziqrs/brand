@@ -1,22 +1,14 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Check, ChevronsUpDown, Plus } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import Dropdown from "$brand/starwind/dropdown";
-import Mark from "$brand/components/mark.astro";
+import { cn } from "#brand/utils.ts";
+import Dropdown from "#brand/starwind/dropdown/index.ts";
+import Mark from "#brand/components/mark.astro";
 import type { Workspace } from "./types";
-
-/*
- * The workspace switcher: which workspace you're working in, and links to
- * the others. The trigger shows the workspace's Mark, its name and a
- * chevron; inside a collapsed sidebar only the Mark stays. Every workspace
- * is a link, so switching works with no JavaScript.
- */
 
 interface Props extends HTMLAttributes<"button"> {
   workspaces: Workspace[];
   currentId: string;
-  /** Adds "Create a workspace" at the bottom of the menu. */
   createHref?: string;
 }
 

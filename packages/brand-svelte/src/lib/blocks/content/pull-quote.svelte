@@ -1,16 +1,3 @@
-<!--
-  A line pulled out of the text. `margin` (the default) is the lab's margin
-  note: above the paragraph on phones, out in the right margin on very wide
-  screens. `left` puts it in the left margin instead. `ring` hangs it off an
-  orange ring in the text column. `signed` is one for quoting someone else,
-  with their name under it. `tldr` is the box, when the line is the whole
-  point of the section. `oxide` is the one line a post pulls out big on an
-  oxide card, with a mono caption under it.
-
-  A pull quote that repeats a line the reader just read (or is about to) is
-  `repeated`: decoration, so screen readers skip it and it is never
-  announced twice.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";
@@ -25,8 +12,6 @@
 		children,
 	}: { variant?: "margin" | "left" | "ring" | "signed" | "tldr" | "oxide"; repeated?: boolean; sign?: string; class?: string; children: import("svelte").Snippet } = $props();
 
-	/* Out in the margin from xl up: which side changes, nothing else. Both are
-	   written out in full, so Tailwind can see every class. */
 	const margins = {
 		right: "xl:absolute xl:top-1.5 xl:-right-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-3.5 xl:pl-0 xl:text-[0.95rem] xl:before:static xl:before:mb-2.5 xl:before:block",
 		left: "xl:absolute xl:top-1.5 xl:-left-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-3.5 xl:pl-0 xl:text-[0.95rem] xl:before:static xl:before:mb-2.5 xl:before:block",
@@ -60,7 +45,7 @@
 {:else if variant === "oxide"}
 	<figure aria-hidden={repeated || undefined} class={cn("rounded-2xl bg-primary px-6 py-7 text-primary-foreground sm:px-9 sm:py-9", className)}>
 		<blockquote class="text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance">{@render children()}</blockquote>
-		<figcaption class="mt-5 flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase"><i class="size-1.5 bg-current"></i>{sign ?? "From this post"}</figcaption>
+		<figcaption class="mt-5 flex items-center gap-2 text-sm font-medium"><i class="size-1.5 bg-current"></i>{sign ?? "From this post"}</figcaption>
 	</figure>
 {:else}
 	<div aria-hidden={repeated || undefined} class={cn("rounded-xl border border-primary/45 px-5 py-4.5", className)}>

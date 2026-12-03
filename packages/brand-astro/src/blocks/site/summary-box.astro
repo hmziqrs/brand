@@ -1,23 +1,26 @@
 ---
-import { cn } from "$brand/utils";
-import Marker from "$brand/components/marker.astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import Marker from "#brand/components/marker.astro";
 
-/* The TL;DR box: an orange outline, a ring and a label. Also "The short version" on legal pages. */
+type Props = Root<
+  "div",
+  {
+    /** The box's name, with a ring before it: "TL;DR", "The short version". */
+    label?: string;
+  }
+>;
 
-interface Props {
-  label: string;
-  class?: string;
-}
-
-const { label, class: className } = Astro.props;
+const { label = "The short version", class: className, ...rest } = Astro.props;
 ---
 
-<div class={cn("rounded-xl border border-primary/45 px-5 py-4.5", className)}>
-  <p class="mb-1.5 flex items-center gap-2 text-[0.8125rem] font-medium text-primary">
+<div data-slot="summary-box" class={cn("rounded-xl border border-primary/45 px-5 py-4.5", className)} {...rest}>
+  <p class={cn("mb-1.5 flex items-center gap-2", recipes.type.kicker)}>
     <Marker />
     {label}
   </p>
-  <p class="leading-[1.7]">
+  <div class="leading-[1.7]">
     <slot />
-  </p>
+  </div>
 </div>

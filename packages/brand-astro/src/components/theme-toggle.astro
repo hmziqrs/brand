@@ -1,0 +1,43 @@
+---
+/*
+ * Switches between dark and light. The theme runtime (ThemeInit) keeps
+ * aria-pressed in step on every [data-theme-toggle]; one delegated click
+ * listener calls toggleTheme(). Feedback is color only.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { Moon, Sun } from "@lucide/astro";
+import { cn } from "#brand/utils.ts";
+import { button } from "#brand/starwind/button/variants.ts";
+import { site } from "#brand/site.ts";
+
+type Props = Omit<HTMLAttributes<"button">, "children" | "type"> & {
+  /** The button's name for screen readers. aria-pressed says whether dark is on. */
+  label?: string;
+};
+
+const { label = site.strings.theme.toggle, class: className, ...rest } = Astro.props;
+const pressed = site.theme.default !== "light";
+---
+
+<button
+  type="button"
+  data-slot="theme-toggle"
+  data-theme-toggle
+  aria-pressed={pressed ? "true" : "false"}
+  aria-label={label}
+  class={cn(button({ variant: "ghost", size: "icon" }), "text-muted-foreground hover:text-foreground", className)}
+  {...rest}
+>
+  <Sun class="lucide hidden size-5 dark:block" aria-hidden="true" />
+  <Moon class="lucide block size-5 dark:hidden" aria-hidden="true" />
+</button>
+
+<script>
+  import { toggleTheme } from "@hmziq/brand-core/theme";
+
+  // Delegated on document, so it covers every toggle on every page, with or without ClientRouter.
+  document.addEventListener("click", (event) => {
+    const toggle = (event.target as Element | null)?.closest?.("[data-theme-toggle]");
+    if (toggle) toggleTheme();
+  });
+</script>

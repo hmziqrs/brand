@@ -1,6 +1,3 @@
-<!-- One number that matters, big at the top of a card, with what it counts at the foot. Oxide is the
-     solid orange card (one per row), outline the thin ring. The dot flavour sets the number in the dot
-     face, taller, with a detail line under the label. -->
 <script lang="ts">
 	import "@fontsource/doto";
 	import { cn } from "$brand/utils.js";

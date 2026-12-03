@@ -1,8 +1,3 @@
-<!--
-  The hero picture: eleven rings coming in from the right edge, one in orange
-  with a dot where it ends. Drawn from the site's name, so it never changes
-  between visits.
--->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 	import { arcs, hash, ringMoves, ringPresets, rng, type RingMotion, type RingPreset } from "@hmziq/brand-core/motion/rings";

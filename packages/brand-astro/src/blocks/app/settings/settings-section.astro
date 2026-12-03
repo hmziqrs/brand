@@ -1,13 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
-
-/*
- * One titled part of a settings page: the title and its description beside
- * the rows from lg, and the rows themselves in an outlined panel. The page
- * owns the form — it wraps this section in its own <form> and handles the
- * submit, so the section never does.
- */
+import { cn } from "#brand/utils.ts";
 
 interface Props extends Omit<HTMLAttributes<"section">, "title"> {
   title: string;
@@ -18,16 +11,12 @@ interface Props extends Omit<HTMLAttributes<"section">, "title"> {
 
 const { title, description, tone = "default", class: className, "aria-labelledby": labelledBy, ...rest } = Astro.props;
 
-// A unique id for the title, so the section can name itself to screen
-// readers however many sections the page stacks.
+// A unique id for the title, so the section can name itself to screen readers however many
+// sections the page stacks.
 const titleId = `settings-section-${crypto.randomUUID().slice(0, 8)}`;
 ---
 
-{/* The aria-labelledby override is pulled out of the spread: a literal
-    beside {...rest} renders the attribute twice and the browser keeps the
-    first (the same trap DetailSection had) — so a page whose section shares
-    a name with another landmark (Starwind's toast viewport is "Notifications")
-    could never tell them apart. */}
+{/* The aria-labelledby override is pulled out of the spread: a literal beside {...rest} renders the attribute twice and the browser keeps the first. */}
 <section
   data-slot="settings-section"
   aria-labelledby={labelledBy ?? titleId}

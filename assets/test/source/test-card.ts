@@ -1,18 +1,5 @@
-// The test render assets.md phase 1 asks for: one card that proves the three
-// foundations every later asset stands on — alpha kept out of the hex, band
-// colors resolved from theme.css, and the static fonts loading in the Node
-// renderer. Every color on the card is resolved from a token at render time;
-// no hex value is typed in here, and no measurement is copied from a component.
-//
-// Every text run is drawn as outlined paths from the static font files, never
-// a `<text>` element, so the exported SVG carries its letters with it and
-// looks right anywhere the font isn't installed (assets.md: exported SVGs
-// have resolved colors and outlined text). The PNG is rasterized from that
-// same drawing, so the two files can't disagree.
-//
-// Pure template code: the engine (scripts/assets-lib.ts) hands over the
-// resolver, the theme, the renderer and the outlined fonts, and gets the
-// files back.
+// Test card (assets.md phase 1): proves alpha stays out of the hex, band colors resolve from theme.css,
+// and static fonts load in the Node renderer. Text is outlined paths, never `<text>`, so exports look right without the font.
 
 import type { Color, Rgb, Theme, Tokens } from "../../../packages/brand-core/src/color.ts"
 
@@ -23,7 +10,6 @@ export const settings = {
   fonts: ["onest-latin-400-normal.ttf", "onest-latin-500-normal.ttf", "onest-latin-600-normal.ttf", "jetbrains-mono-latin-400-normal.ttf"],
 }
 
-// Which static file each family and weight on the card outlines with.
 const file = {
   sans400: "onest-latin-400-normal.ttf",
   sans500: "onest-latin-500-normal.ttf",
@@ -44,14 +30,11 @@ type Paint = (c: Color, as?: "fill" | "stroke") => string
 type PanelBox = { x: number; y: number; w: number; h: number; label: string }
 type PanelDeps = { color: Resolver; svgPaint: Paint; toHex: (rgb: Rgb) => string; outlineFonts: Record<string, OutlinedFont> }
 
-/** One context panel: a page mode, or `.band-orange` inside one. */
 function panel(ctx: Tokens, { x, y, w, h, label }: PanelBox, { color, svgPaint, toHex, outlineFonts }: PanelDeps) {
   const paint = (name: string, as: "fill" | "stroke" = "fill") => svgPaint(color(ctx, name), as)
   const text = (font: FontKey, str: string, size: number, tx: number, y2: number, anchor: "start" | "end" = "start") => {
     const path = outlineFonts[file[font]].getPath(str, 0, 0, size, { kerning: true })
     const bb = path.getBoundingBox()
-    // The ink's edge lands on the anchor: flush left for "start", flush
-    // right for "end" — the same place the old text-anchor put it.
     const left = tx - (anchor === "end" ? bb.x2 : bb.x1)
     return `<path transform="translate(${left.toFixed(2)} ${y2.toFixed(2)})" d="${path.toPathData(2)}"`
   }
@@ -59,10 +42,8 @@ function panel(ctx: Tokens, { x, y, w, h, label }: PanelBox, { color, svgPaint, 
 
   out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" ${paint("background")} ${paint("border", "stroke")} stroke-width="1"/>`)
   out.push(text("sans500", label, 16, x + 20, y + 32) + ` ${paint("foreground")}/>`)
-  // The resolved primary, printed so a band flipping it is visible in the file itself.
   out.push(text("mono400", `--primary ${toHex(color(ctx, "primary").rgb)}`, 11, x + w - 20, y + 32, "end") + ` ${paint("muted-foreground")}/>`)
 
-  // Swatches, each painted straight from its token.
   const swatches = ["primary", "mark-square", "foreground", "muted-foreground", "card", "orange"]
   swatches.forEach((name: string, i: number) => {
     const sx = x + 20 + i * 42
@@ -70,8 +51,7 @@ function panel(ctx: Tokens, { x, y, w, h, label }: PanelBox, { color, svgPaint, 
   })
   out.push(text("mono400", swatches.join(" · "), 9, x + 20, y + 94) + ` ${paint("muted-foreground")}/>`)
 
-  // The alpha proof: the `line` token keeps its 0.22 as an opacity attribute,
-  // next to the same tint painted solid — what `toHex` alone would produce.
+  // Alpha proof: the `line` token keeps its 0.22 as an opacity attribute, not baked into the hex.
   const ringY = y + 132
   for (let i = 0; i < 3; i++) {
     out.push(`<circle cx="${x + 36 + i * 40}" cy="${ringY}" r="16" fill="none" ${paint("line", "stroke")} stroke-width="3.5"/>`)
@@ -80,7 +60,6 @@ function panel(ctx: Tokens, { x, y, w, h, label }: PanelBox, { color, svgPaint, 
   out.push(text("mono400", "--line, alpha kept", 9, x + 20, ringY + 34) + ` ${paint("muted-foreground")}/>`)
   out.push(text("mono400", "toHex alone", 9, x + 176, ringY + 34) + ` ${paint("muted-foreground")}/>`)
 
-  // The fonts: one line per static file, in its own family and weight.
   out.push(text("sans600", "hmziq Onest 600", 20, x + 20, y + 200) + ` ${paint("foreground")}/>`)
   out.push(text("sans500", "Onest 500, medium", 15, x + 20, y + 224) + ` ${paint("foreground")}/>`)
   out.push(text("sans400", "Onest 400, regular", 15, x + 20, y + 244) + ` ${paint("muted-foreground")}/>`)

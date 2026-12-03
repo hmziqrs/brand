@@ -1,7 +1,3 @@
-<!-- One row per project beside a sticky rail of their Marks: the words, a button and Tags on the left,
-     the project's terminal or code on its material on the right. The rail follows the row in the
-     middle of the screen and scrolls to a row when picked; a row's terminal types itself in the first
-     time it shows, and its material shifts under the cursor. Still for reduced motion. -->
 <script lang="ts" module>
 	import type { TerminalLineData } from "./terminal-line.js";
 

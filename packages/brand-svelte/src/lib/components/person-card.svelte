@@ -1,5 +1,3 @@
-<!-- A person: picture or initials, name, role, a line about them and where to find them. card for
-     a team grid, row for a list or a byline. -->
 <script lang="ts" module>
 	export type PersonLink = { label: string; href: string; icon: { path: string } };
 </script>

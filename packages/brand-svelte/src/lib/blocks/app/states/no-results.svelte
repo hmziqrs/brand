@@ -1,9 +1,3 @@
-<!--
-  An empty list that's the reader's doing: the search found nothing, or the
-  filters together rule everything out. EmptyState with the list copy and a
-  "Clear" link back to the plain list; the root re-names the data-slot so the
-  two states stay tellable apart in the DOM.
--->
 <script lang="ts">
 	import FilterX from "@lucide/svelte/icons/filter-x";
 	import SearchX from "@lucide/svelte/icons/search-x";
@@ -28,8 +22,6 @@
 		class?: string;
 	} = $props();
 
-	// Filters win when both are set: theirs is the copy whose one link
-	// clears everything.
 	const title = $derived(
 		filtered
 			? `No ${noun} match these filters`

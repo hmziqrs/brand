@@ -1,9 +1,3 @@
-<!--
-  One post in a list: its topic and date, its title, one line of summary and
-  a Read link (the lab's blog index cards). The newest post is `featured`:
-  its own rings in its topic's color, and the larger type the lab's blog
-  index gives it.
--->
 <script lang="ts">
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";

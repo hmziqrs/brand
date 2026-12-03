@@ -1,0 +1,12 @@
+/*
+ * The kit's one stylesheet entry. A site writes:
+ *   @import "tailwindcss";
+ *   @import "#brand/styles/index.css";
+ * The Astro integration points #brand/styles/sources.css at a generated list of
+ * only the kit files the site uses, and fonts.css at an empty file when `fonts: false`.
+ */
+@import "tw-animate-css";
+@import "#brand/styles/fonts.css";
+@import "@hmziq/brand-core/theme.css";
+@import "./kit.css";
+@import "#brand/styles/sources.css";

@@ -4,9 +4,8 @@ import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeome
 import { FAINT, flat, line, moveSegments, type SceneBuilder } from "./stage"
 
 /*
- * A field of square outlines with a slow wave running through it, from the
- * oxlabs pages. One square is solid orange: the square the wordmark ends in.
- * Made for a thin band across the page.
+ * A field of square outlines with a slow wave through it; one square is solid orange, the one
+ * the wordmark ends in. Made for a thin band.
  */
 
 const ROWS = 7

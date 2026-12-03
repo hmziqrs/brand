@@ -1,6 +1,3 @@
-// A blog post's data: its frontmatter, its Markdown body's headings, the
-// compiled component mdsvex made of it, and up to three other posts for the
-// related row. A slug that matches nothing 404s.
 import { post, posts } from '#lib/content.js';
 import { error } from '@sveltejs/kit';
 

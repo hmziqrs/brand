@@ -3,6 +3,8 @@
  * reached the top third of the screen.
  */
 
+import type { TocItem } from "./vocabulary"
+
 /** Watches the page scroll. Calls `onChange` with the id of the last heading that has reached the top third of the screen. Returns a function that stops watching. */
 export function scrollSpy(ids: string[], onChange: (id: string) => void): () => void {
   const heads = ids
@@ -32,3 +34,16 @@ export const slug = (text: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")
+
+/** A heading as Markdown renderers list it (Astro's `MarkdownHeading` fits). */
+export type HeadingInfo = { depth: number; slug: string; text: string }
+
+/**
+ * A table of contents from a page's headings: the ones at `depths` (h2 and h3
+ * by default), the shallowest of those at depth 2 and the rest at 3.
+ */
+export function tocFrom(headings: readonly HeadingInfo[], depths: readonly number[] = [2, 3]): TocItem[] {
+  if (!depths.length) return []
+  const top = Math.min(...depths)
+  return headings.filter((h) => depths.includes(h.depth) && h.slug).map((h) => ({ id: h.slug, label: h.text, depth: h.depth === top ? 2 : 3 }))
+}

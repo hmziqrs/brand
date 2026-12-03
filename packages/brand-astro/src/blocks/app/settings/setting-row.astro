@@ -1,25 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import Marker from "$brand/components/marker.astro";
-
-/*
- * One setting: a label, its control, a description and an error, and — for
- * controls that save as soon as they change — the state of that save. The
- * control comes in as content with a `name` on it; `for` links this row to
- * it, and the description and the error take their ids from that same `for`,
- * so the page can point the control's aria-describedby at them
- * ("${for}-description", "${for}-error").
- *
- * The save statuses live on the root as data-status, and all three faces are
- * in the markup, hidden: the page (or its script) sets the status and the
- * faces follow — so a save-on-change row shows "Saving", "Saved" and the
- * error with its "Try again" without another round trip. "Saved" goes quiet
- * after two seconds; "Try again" bubbles a `setting-retry` event from the
- * row, which the page answers by running the save again.
- */
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Marker from "#brand/components/marker.astro";
 
 interface Props extends HTMLAttributes<"div"> {
   label: string;
@@ -46,7 +30,6 @@ const {
 const descriptionId = htmlFor ? `${htmlFor}-description` : undefined;
 const errorId = htmlFor ? `${htmlFor}-error` : undefined;
 
-// The faces, shared by both orientations.
 const faces = "flex flex-wrap items-center";
 const saving =
   "hidden group-data-[status=saving]/row:inline-flex items-center gap-2 text-sm text-muted-foreground";
@@ -139,8 +122,10 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
 </div>
 
 <script>
-  // "Saved" shows for two seconds and then goes quiet, while the status the
-  // page set stays on the row. Delegated, so it survives view transitions.
+  import { onPage } from "@hmziq/brand-core/page";
+
+  // "Saved" shows for two seconds, then goes quiet; the status the page set stays on the row.
+  // Delegated, so it survives view transitions.
   const settle = (row: HTMLElement) => {
     if (row.dataset.status !== "saved" || row.dataset.settled === "true") return;
     row.dataset.settled = "true";
@@ -153,15 +138,13 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
   const run = () => {
     for (const row of document.querySelectorAll<HTMLElement>("[data-slot='setting-row']")) settle(row);
   };
-  run();
-  document.addEventListener("astro:page-load", run);
+  onPage(run);
   new MutationObserver(run).observe(document.documentElement, {
     subtree: true,
     attributes: true,
     attributeFilter: ["data-status"],
   });
 
-  // "Try again" hands the save back to the page, which knows how to run it.
   document.addEventListener("click", (event) => {
     const retry = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-retry]");
     if (!retry) return;

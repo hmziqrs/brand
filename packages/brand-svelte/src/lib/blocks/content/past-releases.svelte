@@ -1,9 +1,3 @@
-<!--
-  One past release, folded (the lab's PastRelease): its head, its title if
-  it has one, its first change, and the button that shows the rest. The
-  latest release gets the whole list instead — pass it ReleaseNotes
-  directly, or turn `fold` off.
--->
 <script lang="ts">
 	import ReleaseHead from "./release-head.svelte";
 	import ReleaseNotes from "./release-notes.svelte";

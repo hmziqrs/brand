@@ -49,7 +49,8 @@ assets/
 
 ## Getting assets into sites and apps
 
-- A site copies its folder from `assets/logos/exports/<site-id>/` into its `public/`. Sites on a kit get the head tags from `SiteHead` (kits.md), which renders the same tags as `head.html` from the site's id. Other sites paste `head.html` into the page head.
+- Astro sites on the integration copy nothing. Core carries the served part of every roster pack in `packages/brand-core/icons/<id>/` (exported as `@hmziq/brand-core/icons/*`), and `brand()` serves the site's pack at the base from prerendered routes; `SiteHead` links it ([integration.md](./integration.md), "Icons"). A file of the same name in `public/` wins, with a build warning; delete the copies, or set `icons: false` in `brand()` for a site that has its own icon on purpose.
+- Other sites copy their folder from `assets/logos/exports/<site-id>/` into `public/` and paste `head.html` into the page head. The Svelte kit's `SiteHead` renders the same tags.
 - New apps and boilerplates: `bun run render-assets --name "Paperplane" --symbol Pp --out <folder>` renders a full icon pack for a name that isn't in the roster.
 - `svelte-app` and `astro-app` ship with a pack for a placeholder name, and that command in their README.
 - Link previews need each site to serve its own HTML head. The other cards stay as files until their sites use them.
@@ -102,7 +103,7 @@ The blog's link card (`signed.ts`), at 1200×630 and 1200×675. The blog renders
 | --- | --- | --- | --- |
 | 1 | Foundations | Fonts with licenses; color resolver with alpha and band contexts; stable site ids; one test render; `check:assets` | Alpha, band colors and fonts render correctly; the check fails on a stale file and passes after a re-render |
 | 2 | Logos | Per site: tile, wordmark and lockup SVGs; mark PNGs at 16, 32, 48, 64, 128, 256, 512, 1024; wordmark and lockup PNGs at 512 and 1024 wide | All 8 match the `Mark` and `Wordmark` components side by side, including at 16px |
-| 3 | Icon packs | Per site: `favicon.svg`, PNG 16/32/48, ICO, apple-touch 180, Android 192/512, maskable 512, `site.webmanifest`, `head.html`. The `--name --symbol` command. | Crops checked; a pack renders for a name outside the roster |
+| 3 | Icon packs | Per site: `favicon.svg`, `favicon-light.svg` (bare marks only), PNG 16/32/48, ICO, apple-touch 180, Android 192/512, maskable 512, `site.webmanifest`, `head.html`. The `--name --symbol` command. | Crops checked; a pack renders for a name outside the roster |
 | 4 | OG cards | 1200×630 OG and 1200×675 X cards for the 8 sites | Reviewed. Each site's preview goes live when that site serves its own head. |
 | 5 | Blog cover template | The signed card: 1200×675 cover and 1200×630 OG per post, on its cover or on rings, and a card for every other page | Approved on the blog; samples render from `post-cover.ts` |
 | 6 | Profiles and repo previews | Avatars 400×400; X and LinkedIn banners; GitHub previews 1280×640 for confirmed repos | Sizes checked; an upload list for the real accounts |
@@ -113,6 +114,13 @@ The blog's link card (`signed.ts`), at 1200×630 and 1200×675. The blog renders
 - Moving presets come from `ringPresets` minus `still`.
 - APNG and Lottie are out.
 - Uploading to platforms and wiring previews on live sites are separate steps, done after the files exist.
+
+## Icon pack v2
+
+- **`favicon-light.svg`.** A site whose mark has no material (a bare two-letter tile) gets a second favicon drawn with the dark palette's background and foreground swapped, so the mark reads on light pages and light browser chrome. Sites with a material (freeoxide, gpui-query, gpui-starter, oxlabs) don't need one: the material reads on both. `SiteHead` links it with `data-theme-favicon`, and core's theme runtime swaps the favicon's `href` when the theme changes. `--name --symbol --out` renders one too.
+- **Relative manifest icons.** `site.webmanifest` lists its icons as `icon-192.png`, not `/icon-192.png`, so a pack works under any base path. The integration writes the manifest per site with core's `webManifest()`: `name` and `short_name` from the site config, and `id`, `start_url` and `scope` set to the site's base.
+- **Copies in core.** `render-assets` copies the served subset of each roster pack (`favicon.svg`, `favicon-light.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `site.webmanifest`) into `packages/brand-core/icons/<id>/`. They ship in core's `files` and `check:assets` checks them like any public copy.
+- **Served by the integration.** One prerendered route per file, from `site.icons` (default: core's pack for `site.id`; `{ dir }` for a pack of the site's own). With no pack for the id, no routes are injected.
 
 ## Up-to-date check
 

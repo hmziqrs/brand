@@ -1,5 +1,3 @@
-<!-- Half rings rising from a horizon around a sun in the accent color. Asleep, the sun goes out
-     and a few stars come up; only colors change between the two. -->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 	import { hash, rng } from "@hmziq/brand-core/motion/rings";

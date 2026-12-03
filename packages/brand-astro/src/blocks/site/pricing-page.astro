@@ -1,8 +1,8 @@
 ---
-import { cn } from "$brand/utils";
-import Tag from "$brand/components/tag.astro";
-import Segmented from "$brand/components/segmented.astro";
-import DotField from "$brand/components/dot-field.astro";
+import { cn } from "#brand/utils.ts";
+import Tag from "#brand/components/tag.astro";
+import Segmented from "#brand/components/segmented.astro";
+import DotField from "#brand/components/dot-field.astro";
 import Container from "./container.astro";
 import PricingCard from "./pricing-card.astro";
 import PricingCompare from "./pricing-compare.astro";
@@ -12,7 +12,6 @@ import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroDat
 interface Props {
   hero: PricingHeroData;
   billing: PricingBilling;
-  /** The tag's sentence under the switch, saying every number is an example. */
   example?: string;
   tiers: PricingTier[];
   compare: PricingCompareData;

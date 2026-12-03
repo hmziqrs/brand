@@ -1,5 +1,3 @@
-<!-- Tabs as a row of words with an orange line under the open one, and an optional count beside
-     each. Arrow keys move between them. -->
 <script lang="ts">
 	import { Tabs } from "bits-ui";
 	import { cn } from "$brand/utils.js";

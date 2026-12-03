@@ -1,10 +1,12 @@
-<!-- Copies text. The icon turns into a check for two seconds. -->
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
 	import Check from "@lucide/svelte/icons/check";
 	import Copy from "@lucide/svelte/icons/copy";
 	import { Button } from "$brand/ui/button/index.js";
 	import * as Tooltip from "$brand/ui/tooltip/index.js";
+
+	const t = brandStrings();
 
 	let {
 		text,
@@ -36,21 +38,19 @@
 {#if label}
 	<Button variant="outline" size="sm" onclick={copy} class={cn("shrink-0", className)}>
 		{#if copied}<Check class="lucide text-success" />{:else}<Copy class="lucide" />{/if}
-		{copied ? "Copied" : label}
+		{copied ? t.code.copied : label}
 	</Button>
 {:else}
 	<Tooltip.Provider>
 		<Tooltip.Root>
-			<!-- The trigger's props land on the button itself through the child
-			     snippet, so nothing renders a button inside a button. -->
 			<Tooltip.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="ghost" size="icon-sm" aria-label={copied ? "Copied" : "Copy"} onclick={copy} class={cn("text-muted-foreground hover:text-foreground", className)}>
+					<Button {...props} variant="ghost" size="icon-sm" aria-label={copied ? t.code.copied : t.code.copy} onclick={copy} class={cn("text-muted-foreground hover:text-foreground", className)}>
 						{#if copied}<Check class="lucide text-success" />{:else}<Copy class="lucide" />{/if}
 					</Button>
 				{/snippet}
 			</Tooltip.Trigger>
-			<Tooltip.Content>{copied ? "Copied" : "Copy"}</Tooltip.Content>
+			<Tooltip.Content>{copied ? t.code.copied : t.code.copy}</Tooltip.Content>
 		</Tooltip.Root>
 	</Tooltip.Provider>
 {/if}

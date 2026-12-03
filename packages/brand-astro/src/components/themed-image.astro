@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Picture, Root } from "#brand/types.ts";
+
+type Props = Omit<
+  Root<
+    "img",
+    {
+      /** The picture. `lineArt` marks a drawing made for dark pages: it inverts on light ones. */
+      image: Picture;
+      loading?: "lazy" | "eager";
+      fetchpriority?: "high" | "low" | "auto";
+      sizes?: string;
+      /** Overrides the picture's own width. */
+      width?: number;
+      /** Overrides the picture's own height. */
+      height?: number;
+    }
+  >,
+  "src" | "alt"
+>;
+
+const { image, loading = "lazy", fetchpriority, sizes, width = image.width, height = image.height, class: className, ...rest } = Astro.props;
+
+/** Line art is drawn for dark pages: invert it on light ones, leave it in dark. */
+const cls = cn(image.lineArt && "invert dark:invert-0", className);
+const src = image.src;
+---
+
+{
+  typeof src === "string" ? (
+    <img
+      data-slot="themed-image"
+      src={site.link(src)}
+      alt={image.alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+      sizes={sizes}
+      class={cls}
+      {...rest}
+    />
+  ) : (
+    <Image
+      data-slot="themed-image"
+      src={src as ImageMetadata}
+      alt={image.alt}
+      width={width}
+      height={height}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      sizes={sizes}
+      class={cls}
+      {...rest}
+    />
+  )
+}

@@ -1,9 +1,3 @@
-<!--
-  The name in Onest 600, ending in the orange square. Every hmziq site signs
-  this way. With a `look` (from the logo tweaker) the letters, the square and
-  the plate behind them can be tuned and can move; `logo.css` in core holds
-  the movement.
--->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 	import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";

@@ -1,12 +1,3 @@
-<!--
-  The inside of a sign-in form: the email and password fields, the errors,
-  the submit button and the links away. The page owns the <form> and posts it
-  to its action; the action's FormResult comes back here as `result`.
-
-  A failed sign-in keeps the email (the page hands it back through `values`),
-  clears the password and focuses it. Nothing in the kit keeps a password:
-  the field is never seeded.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Notice from "$brand/components/notice.svelte";
@@ -35,8 +26,6 @@
 		class?: string;
 	} = $props();
 
-	// A writable derived: the field follows what the page knows (a post with
-	// no JavaScript returns the email), and typing on top of it just works.
 	let email = $derived(values?.email ?? "");
 	let password = $state("");
 
@@ -46,10 +35,6 @@
 	const emailError = $derived(result?.field === "email" ? result.message : undefined);
 	const passwordError = $derived(result?.field === "password" ? result.message : undefined);
 
-	// Focus, in the browser only: the first field on load; after a failed
-	// submit, the field the server refused — or, when the pair just doesn't
-	// match, the password field, cleared and waiting (the email above it
-	// keeps what was typed).
 	$effect(() => {
 		if (result?.field) {
 			root.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();

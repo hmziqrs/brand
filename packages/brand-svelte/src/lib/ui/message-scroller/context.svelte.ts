@@ -629,7 +629,7 @@ export class MessageScrollerController {
 	}
 }
 
-const MESSAGE_SCROLLER_KEY = Symbol.for("hmziq-message-scroller");
+const MESSAGE_SCROLLER_KEY = Symbol.for("brand-message-scroller");
 
 export function setMessageScroller(options: MessageScrollerControllerOptions) {
 	return setContext(MESSAGE_SCROLLER_KEY, new MessageScrollerController(options));

@@ -1,4 +1,3 @@
-<!-- One line: a command, a # note, a ▸ step with its answer, a ✓ result, or a key and value. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import ShellParts from "./shell-parts.svelte";

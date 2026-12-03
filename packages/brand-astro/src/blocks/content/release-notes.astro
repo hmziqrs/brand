@@ -1,33 +1,18 @@
 ---
 import { ChevronDown, ChevronUp } from "@lucide/astro";
 import { changeCount, itemText, itemWords, plainText, releaseSummary, spotFor } from "@hmziq/brand-core/changelog";
-import { cn } from "$brand/utils";
+import { fill } from "@hmziq/brand-core/strings";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
 import KindTag from "./kind-tag.astro";
 import { changeHtml } from "./release-list";
 import type { ChangeItem, ChangeSpots, Release } from "./types";
 
-/*
- * A release's changes. `grouped` (the default) is the lab's: one row per
- * kind, the tag in a column on the left and the changes beside it. `tagged`
- * runs them into one list with the tag before each change. `columns` gives
- * each kind a column. `tabs` puts the kinds in the code block's tabs. And
- * `summary` shows the first change only, with a button that shows the rest —
- * the one the past releases on a timeline use. A change keeps its **bold**
- * lead, `code` and links, and its nested lines. With `spots`, a change that
- * names a part of the release's picture lights its dot while you point at
- * it, and the parts that share its spot light with it (`data-lit`) inside
- * the closest `[data-spots]` element. Grouped and summary notes share one
- * markup, so a changelog block can fold and unfold them in place.
- */
-
 interface Props {
   release: Release;
   variant?: "grouped" | "tagged" | "columns" | "tabs" | "summary";
-  /** The parts of the picture the changes name, for the whole changelog. */
   spots?: ChangeSpots;
-  /** The release before a filter narrowed it, so each change keeps its spot. */
   full?: Release;
-  /** The summary variant's rest, shown. */
   open?: boolean;
   class?: string;
 }
@@ -35,6 +20,7 @@ interface Props {
 const { release, variant = "grouped", spots, full, open = false, class: className } = Astro.props;
 
 const dots = "absolute top-[0.6em] left-0 size-1.5 rounded-full border transition-colors motion-reduce:transition-none";
+const t = site.strings.changelog;
 const count = changeCount(release);
 const partOf = (kind: string, item: ChangeItem) => spotFor(spots, full ?? release, kind, item);
 const foldable = variant === "grouped" || variant === "summary";
@@ -70,13 +56,15 @@ const summary = variant === "summary";
       <button
         type="button"
         data-release-toggle
+        data-hide={t.hide}
+        data-show={t.showAll}
         hidden={!summary}
         aria-expanded={open ? "true" : "false"}
         class="mt-3.5 inline-flex items-center gap-1.5 rounded-full border py-1.5 pr-3 pl-2 text-[0.8125rem] font-medium transition-colors outline-none hover:border-primary/55 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
       >
         <span data-icon="down" hidden={open} class="contents"><ChevronDown class="lucide size-3.5" /></span>
         <span data-icon="up" hidden={!open} class="contents"><ChevronUp class="lucide size-3.5" /></span>
-        <span data-label>{open ? "Hide the changes" : `Show all ${count} change${count === 1 ? "" : "s"}`}</span>
+        <span data-label>{open ? t.hide : fill(t.showAll, { count, s: count === 1 ? "" : "s" })}</span>
       </button>
     </div>
   ) : variant === "tagged" ? (
@@ -111,7 +99,7 @@ const summary = variant === "summary";
     </div>
   ) : (
     <div data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-xl border", className)}>
-      <div role="tablist" aria-label="Kinds of change" class="-ml-2 flex h-10 items-center gap-1 border-b pr-1.5 pl-3.5">
+      <div role="tablist" aria-label={t.kinds} class="-ml-2 flex h-10 items-center gap-1 border-b pr-1.5 pl-3.5">
         {release.groups.map(([kind], i) => (
           <button
             type="button"

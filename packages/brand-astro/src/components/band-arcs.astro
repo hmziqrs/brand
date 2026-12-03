@@ -1,8 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, styleText } from "$brand/utils";
-
-/* Big arcs on the right of a closing band. The same on every site. On the orange band the accent turns dark. */
+import { cn, styleText } from "#brand/utils.ts";
 
 interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
   style?: string | Record<string, string>;

@@ -1,5 +1,3 @@
-<!-- Drop files here or pick them: what's accepted and how big, then a list of what was added with
-     each one's progress, a failure in words, and a way to take it out. -->
 <script lang="ts" module>
 	export type DropItem = { id: string; name: string; size: number; progress?: number; error?: string };
 </script>

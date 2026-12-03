@@ -1,25 +1,13 @@
-// The .ts extension keeps this runnable by Node directly (type stripping
-// resolves no extensionless specifiers), which the asset renderer needs; the
-// bundler accepts it just the same.
+// Keep the .ts extension: type stripping resolves no extensionless specifiers,
+// and the asset renderer runs this file directly under Node.
 import { arcs, hash, ringMoves, rng, type Arc, type RingMotion } from "./rings.ts"
 import type { Color, Rgb } from "../color.ts"
 
-/*
- * The frame adapter (assets.md, "Video and motion: frame test first"). The
- * browser rings animate on the clock, so they can't be asked for frame 400
- * before frame 399; video renders ask for frames in any order. This module is
- * the same movement as a function of time: give it the arcs, the motion
- * settings and a moment, and it returns exactly what rings.css would have
- * painted then. Pure — no state, no clock, no randomness at call time.
- *
- * rings.css and the keyframes ringMoves() returns are the spec, so this file
- * reads the moves ringMoves() made (their CSS variables) and evaluates the
- * same keyframes with the same timing functions. It never invents its own
- * timing, and it throws on a keyframes shape it doesn't know, so the two
- * can't drift apart quietly.
+/**
+ * Pure frame evaluation of the ring movement: reads the keyframes ringMoves()
+ * returns and throws on an unknown shape, so it cannot drift from rings.css.
  */
 
-/** The paints a ring picture needs, resolved from the theme with their alpha. */
 export type RingPalette = { primary: Color; line: Color; foreground: Color }
 
 /** One ring at one moment. Rotations are degrees around (cx, cy). */
@@ -34,16 +22,11 @@ export type RingFrame = {
   stroke: Color
 }
 
-// --- timing ---------------------------------------------------------------------
-
-/** CSS `linear`. */
 const linear = (x: number) => x
 
 /** CSS `ease-in-out`, as cubic-bezier(0.42, 0, 0.58, 1). */
 const easeInOut = (() => {
-  // Newton-Raphson on the x polynomial, bisection as a fallback: the same
-  // curve every call, to well under a frame's worth of difference. The y
-  // control points are 0 and 1, so the y polynomial stays simple.
+  // Newton-Raphson with bisection fallback: the same curve on every call.
   const cx = 3 * 0.42
   const bx = 3 * (0.58 - 0.42) - cx
   const ax = 1 - cx - bx
@@ -94,8 +77,6 @@ function clock(t: number, duration: number, delay: number, speed: number) {
   const total = elapsed / (duration * speed)
   return { p: total % 1, iteration: Math.floor(total) }
 }
-
-// --- keyframes ------------------------------------------------------------------
 
 /** What one keyframes rule can move. Absent props aren't animated. */
 type Props = { rotate?: number; dash?: [drawn: number, gap: number]; stroke?: Color }
@@ -156,20 +137,15 @@ function atProgress(stops: Stop[], ease: (x: number) => number, q: number): Prop
   }
 }
 
-/** One animated part at time `t`: its stops, pace and direction. */
 function animated(t: number, { stops, seconds, delay, ease, alternate, speed }: { stops: Stop[]; seconds: number; delay: number; ease: (x: number) => number; alternate: boolean; speed: number }): Props {
   const { p, iteration } = clock(t, seconds, delay, speed)
-  // `direction: alternate` plays every second iteration from the end back.
   return atProgress(stops, ease, alternate && iteration % 2 === 1 ? 1 - p : p)
 }
 
-// --- the picture ----------------------------------------------------------------
-
-/** The hero ring picture: the arcs, and everything a renderer needs to paint them. */
 export type RingPicture = { list: Arc[]; viewBox: string; cx: number; cy: number; width: [faint: number, accent: number]; dot: number }
 
 /**
- * The hero picture every site's hero draws (the lab's `Rings`, the Svelte
+ * The hero picture every site's hero draws (the Svelte
  * kit's `Rings`): eleven rings around a center near the right edge, one of
  * them the accent. Same seed, same rings, in a browser or in a video.
  */
@@ -192,7 +168,6 @@ export function heroPicture(seed: string): RingPicture {
  */
 export function ringFrames(list: Arc[], motion: RingMotion, seed: string, palette: RingPalette, t: number, speed = 1): RingFrame[] {
   const { moves, css } = ringMoves(motion, list, seed)
-  // What each move's vars say, in numbers.
   const seconds = (vars: Record<string, string>) => read(vars["--duration"], "s")
   const delayed = (vars: Record<string, string>) => (vars["--delay"] ? read(vars["--delay"], "s") : 0)
   const generated = (vars: Record<string, string>) => {
@@ -208,7 +183,6 @@ export function ringFrames(list: Arc[], motion: RingMotion, seed: string, palett
     // its dash, ripple its stroke), then the dot.
     const ring = moves[i]?.ring
     if (ring?.kind === "turn") {
-      // @keyframes rings-turn: to rotate --turn, from the 0 it already is.
       const stops: Stop[] = [{ at: 0, rotate: 0 }, { at: 1, rotate: read(ring.vars["--turn"], "deg") }]
       frame.ringRotate = animated(t, { stops, seconds: seconds(ring.vars), delay: 0, ease: linear, alternate: false, speed }).rotate ?? 0
     } else if (ring?.kind === "dial") {
@@ -218,7 +192,6 @@ export function ringFrames(list: Arc[], motion: RingMotion, seed: string, palett
     const circle = moves[i]?.circle
     if (circle?.kind === "breathe") {
       const vars = circle.vars
-      // @keyframes rings-breathe: --dash-from to --dash-to, alternate.
       const dash = animated(t, { stops: [{ at: 0, dash: pair(vars["--dash-from"]) }, { at: 1, dash: pair(vars["--dash-to"]) }], seconds: seconds(vars), delay: 0, ease: easeInOut, alternate: true, speed }).dash
       if (dash) frame.dash = `${dash[0].toFixed(2)} ${dash[1].toFixed(2)}`
     } else if (circle?.kind === "ripple") {
@@ -238,7 +211,6 @@ export function ringFrames(list: Arc[], motion: RingMotion, seed: string, palett
   })
 }
 
-/** Greatest common divisor and least common multiple, on integers. */
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
 const lcm = (a: number, b: number) => (a && b ? (a / gcd(a, b)) * b : 0)
 

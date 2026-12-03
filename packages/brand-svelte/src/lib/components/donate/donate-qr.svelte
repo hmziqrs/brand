@@ -1,9 +1,3 @@
-<!--
-  The address as a QR code in the text color, the coin's logo in a hole in
-  the middle, on a solid `paper` square so nothing behind it shows through. On a change the modules morph in a
-  ripple from the centre: ones that switch off shrink away, new ones grow,
-  the rest hold still. Instant for reduced motion.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import BrandIcon from "../brand-icon.svelte";

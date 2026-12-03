@@ -1,7 +1,7 @@
 ---
-import LiveWidget from "$brand/components/live-widget.astro";
-import LiveActivity from "$brand/components/live-activity.astro";
-import LiveNotification from "$brand/components/live-notification.astro";
+import LiveWidget from "#brand/components/live-widget.astro";
+import LiveActivity from "#brand/components/live-activity.astro";
+import LiveNotification from "#brand/components/live-notification.astro";
 import type { LiveTileKind } from "@hmziq/brand-core/live";
 interface Props { kind?: LiveTileKind; placement?: "all" | "activity" | "notification" | "widget"; autoplay?: boolean }
 const { kind = "downloads", placement = "widget", autoplay = true } = Astro.props;

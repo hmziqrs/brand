@@ -1,4 +1,3 @@
-<!-- The name or symbol. Waving or typing, each letter is its own span. -->
 <script lang="ts">
 	import { styleText } from "$brand/utils.js";
 	import type { LogoLook } from "@hmziq/brand-core/logo";

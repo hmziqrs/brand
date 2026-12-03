@@ -1,19 +1,15 @@
-// Renders the generated assets (assets.md): each target's files into its
-// exports/ folder, plus the manifest that check:assets verifies. Everything
-// generated comes from @hmziq/brand-core and the fonts in assets/fonts — the
-// renderers are passed in, so templates stay plain code.
+// Renders generated assets (assets.md) into each target's exports/ folder, plus the manifest check:assets verifies.
 //
 //   bun run render-assets                  every target
 //   bun run render-assets --only test-card one target
 //   bun run render-assets --name "Paperplane" --symbol Pp --out <folder>
 //                                       an icon pack for a name outside the roster
 //
-// Video and motion targets come later (render:video, render:motion).
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 
 import { color, inBand, readTheme, svgPaint, toHex } from "../packages/brand-core/src/color.ts"
-import { family } from "../packages/brand-core/src/family.ts"
+import { hmziqSites as family } from "../packages/brand-core/src/presets/hmziq.ts"
 import { publicCopies, exportFiles, exportsDir, fileEntry, manifestPath, rendererVersions, root, targetDigest, targets } from "./assets-lib.ts"
 import { packFiles } from "../assets/logos/source/pack.ts"
 import { settings as logosSettings } from "../assets/logos/source/settings.ts"
@@ -27,8 +23,6 @@ const arg = (name: string): string | undefined => {
   return i === -1 ? undefined : process.argv[i + 1]
 }
 
-// The outline tool and the ICO writer are renderers like resvg: loaded here,
-// recorded in the manifest's renderers section, handed to the templates.
 const opentype = (await import("opentype.js")).default as { parse(buffer: ArrayBuffer): OutlineFont }
 const pngToIco = (await import("png-to-ico")).default as PngToIco
 const outlineFont = (file: string): OutlineFont => {
@@ -41,9 +35,7 @@ const theme = readTheme(readFileSync(join(root, "packages/brand-core/theme.css")
 const fontsDir = join(root, "assets/fonts")
 const logosFontFiles: string[] = logosSettings.fonts.map((name) => join(fontsDir, name))
 
-// The --name --symbol --out command (assets.md phase 3): a full icon pack for
-// a name outside the roster, written wherever the caller points. Targets
-// aren't re-rendered — the committed exports stay as they are.
+// --name/--symbol/--out: one icon pack for a name outside the roster; committed exports are not re-rendered.
 const packName = arg("name")
 const packSymbol = arg("symbol")
 const packOut = arg("out")
@@ -86,11 +78,7 @@ function pruneEmptyFolders(dir: string): void {
   }
 }
 
-// --emit <folder> (used by `bun run check:assets --bytes`, assets.md): render
-// the selected targets into a folder of the caller's choosing instead of the
-// repo's exports/ folders. Nothing under assets/ or apps/ is read for
-// writing, no manifest is written and no public copy is synced — the caller
-// compares the bytes and throws the folder away.
+// --emit <folder>: render selected targets into a caller folder. Writes no manifest, syncs no public copy.
 const emitDir = arg("emit")
 
 for (const target of selected) {
@@ -119,9 +107,6 @@ for (const target of selected) {
 
   const dir = exportsDir(target)
   mkdirSync(dir, { recursive: true })
-  // Files can sit in subfolders (social spreads its exports over sites/,
-  // blog/, …), so stale files are removed wherever they are and folders the
-  // render no longer fills are pruned.
   for (const rel of exportFiles(dir)) {
     if (rel !== "manifest.json" && !(rel in files)) rmSync(join(dir, rel))
   }
@@ -155,8 +140,7 @@ for (const target of selected) {
   console.log(`rendered ${target.id}: ${entries.map((e) => `${e.path} (${e.bytes} bytes)`).join(", ")}`)
 }
 
-// The public copies (assets-lib): the committed exports, so a fresh render
-// and a fresh copy always agree. An --emit run never touches them.
+// --emit runs never touch the public copies.
 if (!emitDir) for (const copy of publicCopies) {
   for (const file of copy.files) {
     const from = join(root, copy.from, file)

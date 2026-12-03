@@ -1,8 +1,3 @@
-<!--
-  A skeleton for a run of text: `lines` lines of it, the last one shorter,
-  the same height and spacing as the paragraph it stands for so nothing
-  shifts when the text arrives.
--->
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";

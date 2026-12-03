@@ -1,10 +1,3 @@
-<!--
-  The workspace settings page (app-blocks.md, phase 2): the name and the
-  address in one form, then the destructive section below it. The address is
-  "taken" as a scripted save failure; deleting asks the phase 8 way — the
-  word Paperplane typed out, and a first try that fails with a reason. Since
-  phase 3 the page runs the demo's fake load around both sections.
--->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
@@ -37,9 +30,6 @@
 
 	const workspace = workspaces.find(({ id }) => id === currentWorkspaceId)!;
 
-	// What a post with no JavaScript sent back, read once while the page sets
-	// up: the fields keep what was typed, and the result shows as it would
-	// after a JavaScript save. With JavaScript the enhance callback owns this.
 	function seeded(): { values: Record<string, string>; result: FormResult; saved: boolean } {
 		if (!action) return { values: {}, result: undefined, saved: false };
 		const result: FormResult =
@@ -59,15 +49,8 @@
 		...seed.values,
 	}, { result: seed.result, saved: seed.saved });
 
-	// The unsaved-changes warning: the browser asks on reload and tab close,
-	// and the helper's own click guard asks before an in-app link takes the
-	// changes away — no router API here, keeping this route inside the two
-	// modules the plan allows it ($app/state, $app/forms).
 	unsavedChanges(() => form.dirty);
 
-	// The scripted delete (app-blocks.md, phase 8): the first try fails with a
-	// reason; every later one works. Nothing is really deleted — the demo's
-	// workspace is example data — so success is the toast and the page stays.
 	let deleteTries = 0;
 	async function deleteWorkspace(): Promise<FormResult> {
 		deleteTries += 1;
@@ -99,8 +82,6 @@
 
 	<DataState status={load.status} loadingLabel="Loading settings" class="mt-8 flex flex-col gap-8">
 		{#snippet loading()}
-			<!-- The address row's description takes a second line below sm; the
-			     destructive row's takes one everywhere its column is squeezed. -->
 			<SkeletonSettings rows={[{}, { description: [2, 1] }]} footer />
 			<SkeletonSettings rows={[{ description: [2, 2] }]} orientation="horizontal" control="button" />
 		{/snippet}

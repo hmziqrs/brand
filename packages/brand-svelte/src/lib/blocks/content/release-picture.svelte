@@ -1,5 +1,3 @@
-<!-- A release's picture: what it changed, framed with a thin ring, and a Tag and a caption under it.
-     `drawing` holds a line drawing at 16:10; anything else sets its own height. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

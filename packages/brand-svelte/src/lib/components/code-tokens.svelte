@@ -1,4 +1,3 @@
-<!-- One line of highlighted code: each token in the color Shiki gave it. -->
 <script lang="ts">
 	import { styleText } from "$brand/utils.js";
 	import type { Token } from "./code-tokenize.js";

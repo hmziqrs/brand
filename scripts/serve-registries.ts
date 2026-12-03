@@ -1,20 +1,10 @@
-// Serves a built registry (dist/registries from `bun run registry:build`) over
-// localhost, so the CLIs can install from a local build — which is what
-// `bun run check:fresh-copy` does, and handy when testing registry changes by
-// hand:
+// Serves dist/registries (from `bun run registry:build`) over localhost for local CLI installs.
 //
 //   bun scripts/serve-registries.ts [--without-core] [--quiet]
 //
-// --without-core drops the `@hmziq/brand-core@…` dependency from every served
-// item. check:fresh-copy sets it while core is only a local `bun pm pack`
-// tarball: new-project has already written the tarball into the copy's
-// package.json, and the CLIs would otherwise try to install the (unreleased)
-// version from npm.
+// --without-core drops the `@hmziq/brand-core@…` dependency from served items: check:fresh-copy uses a local tarball npm lacks.
 //
-// The server logs every request to stdout and prints `LISTENING <port>`
-// first, so a wrapper can read the port it picked. --quiet prints only that
-// line: a wrapper that stops reading the pipe would otherwise stall the server
-// once a full kit install's few thousand requests fill it.
+// Logs requests to stdout and prints `LISTENING <port>` first. --quiet prints only that line, since a stalled pipe would block the server.
 
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -67,7 +57,7 @@ const server = createServer((req, res) => {
       res.writeHead(500);
       res.end();
     } catch {
-      /* the socket is gone */
+
     }
   });
 });

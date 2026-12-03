@@ -1,11 +1,3 @@
-<!--
-  The switch every async area of a page hangs on: loading, error, empty or
-  content, from one status. The skeleton shows only after `delay` ms of
-  pending (default 300), so a fast load never flashes one; the container
-  names what's loading to screen readers and holds `aria-busy` while it
-  waits. Refetching with data already on screen is the page's business: it
-  keeps `status="success"` and shows a small spinner where the data lives.
--->
 <script lang="ts">
 	import { delayed } from "$brand/blocks/app/state.svelte.js";
 	import { cn } from "$brand/utils.js";
@@ -37,8 +29,8 @@
 		class?: string;
 	} = $props();
 
-	// The delay is read once, while the helper is set up: a page that changes
-	// it mid-flight isn't asking for anything sensible.
+	// The delay is read once, while the helper is set up: a page that changes it mid-flight isn't
+	// asking for anything sensible.
 	// svelte-ignore state_referenced_locally
 	const showSkeleton = delayed(() => status === "pending", delay);
 </script>

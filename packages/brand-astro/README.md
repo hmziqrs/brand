@@ -2,33 +2,52 @@
 
 The hmziq brand kit for Astro. Starwind UI stock components with the brand's
 changes, plus the brand pieces and blocks ported from the React design lab
-(`apps/lab`). Built on Starwind UI because the hmziq Astro sites already use
-it. Part of [docs/kits.md](../../docs/kits.md) step 2.
+(`apps/lab`, since deleted). Built on Starwind UI because the hmziq Astro
+sites already use it. Part of [docs/kits.md](../../docs/kits.md) step 2.
 
-The kit is never published to npm. Projects copy it in from the Astro
-registry (`/r/astro/`) and own the files from then on.
+Two ways in ([docs/integration.md](../../docs/integration.md) is the guide):
+
+- **Package mode.** The site depends on `@hmziq/brand-astro` (a workspace
+  package here, the brand repo as a git submodule in a site repo), maps
+  `"#brand/*": "@hmziq/brand-astro/*"` in its `package.json` `imports`, and
+  adds `brand({ site: "./src/site.ts" })` from `@hmziq/brand-astro/integration`.
+  The package stays `private` until npm publishing gets the owner's sign-off.
+- **Copy mode.** The site copies the kit in from the Astro registry
+  (`/r/astro/`) into `src/components/brand`, maps `#brand/*` there, and owns
+  the files from then on.
 
 ## Layout
 
 ```text
 packages/brand-astro/
+├── integration/                 brand(): the Astro integration (plain ESM + JSDoc, index.d.ts by hand)
 ├── src/
 │   ├── starwind/                Starwind stock components, with the brand's changes
 │   ├── components/              brand pieces (ported from apps/lab/src/components/brand)
-│   ├── blocks/site/             site blocks, content pieces, SiteLayout, SiteHead
+│   ├── blocks/site/             site blocks, content pieces, Section, SitePage, SiteLayout, SiteHead
 │   ├── blocks/sections/         the heroes (ProductHero, BrandHero, PersonalHero, AccentTitle), the footers and the feature sections
 │   ├── blocks/content/          content-page blocks (content-blocks.md)
 │   ├── blocks/app/              app blocks (app-blocks.md, phase 10)
-│   └── styles/kit.css           Starwind's stylesheet + the BRAND.md 3.1 adapter
+│   ├── styles/index.css         the one entry a site imports: fonts, core theme, kit.css, class sources
+│   ├── styles/kit.css           Starwind's stylesheet + the BRAND.md 3.1 adapter
+│   ├── site.ts · paths.ts       the site config (served by the integration) and base helpers
+│   └── types.ts · utils.ts      the shared types (`Root`, the vocabulary) and `cn`
 ├── starwind.config.json         which Starwind version each stock component came from
-├── astro.config.ts             the `$brand` alias, so `astro check` resolves the kit
+├── exports.snapshot.txt         the import surface `bun run check:exports` guards
 └── package.json
 ```
+
+`package.json` exports `./integration`, `./package.json` and `./*` (every
+file under `src/`, mirrored). There is no `"."` barrel export. Inside the
+kit, files import each other as `#brand/<path under src>` with the
+extension (`#brand/utils.ts`, `#brand/blocks/site/container.astro`), through
+the package's own `imports` map. Core is imported by its package exports
+(`@hmziq/brand-core/<module>`).
 
 The heroes' stages (`MaterialWash`, `MaterialGrid`, `DiagonalHatch`,
 `RingField`, `SceneStage`) and parts (`ProductWindow`, `DotName`,
 `ResolveTitle`) are in `components/`. The moving ones mount from a module
-script the Starwind way (found by `data-slot`, rerun on `astro:page-load`,
+script through core's `mountEach` (found by `data-slot`, once per page,
 torn down on `astro:before-swap`) and call the same `@hmziq/brand-core/motion/*`
 functions as the Svelte kit. `MaterialGrid` swaps its material with the theme
 by setting the inner `ShaderMaterial`'s `data-preset`, which that piece follows.
@@ -113,50 +132,66 @@ the HTML and a script narrows them and opens the matches with core's
 so the tabs are inline. `Question` takes its words as a `question` slot as well
 as a prop.
 
-`$brand` points at `src/` here, and at the folder the kit is installed into
-in a copied project (`src/components/brand`). Kit files import each other
-through `$brand`, never through long relative paths.
-
 ## Using it in a project
 
-A project's main stylesheet loads Tailwind, tw-animate, the fonts and core's
-theme first, then the kit's stylesheet:
+A site's main stylesheet is two lines:
 
 ```css
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "@fontsource-variable/onest";
-@import "@fontsource-variable/jetbrains-mono";
-@import "@hmziq/brand-core/theme.css";
-@import "$brand/styles/kit.css";
-@source "../node_modules/@hmziq/brand-core/src";
+@import "#brand/styles/index.css";
 ```
 
-Verified in a scratch Astro 7 app (2026-10-01): `@import "$brand/styles/kit.css"`
-resolves through the Vite alias, the adapter tokens come out pointing at
-core's, Starwind's blue is gone, the outline button stays unfilled, the soft
-status fills double in dark mode, and `dark:` still resolves through core's
-variant — `.dark\:bg-success\/20:is(.dark *):not(.light *)` — so `.light`
-bands keep working.
+`index.css` loads tw-animate, the fonts (`fonts.css`), core's `theme.css`,
+`kit.css` and `sources.css`. The integration points `sources.css` at a
+generated list of only the kit and core files the site imports (one
+`@source` per file), and `fonts.css` at an empty file with `fonts: false`.
+Without the integration, `sources.css` scans the whole kit and core.
 
-While the kit lives outside the project (the `boilerplates/astro-app` case
-inside this repo), add an `@source` for it too, or Tailwind never sees the
-class names in `variants.ts`:
+Kit classes are found through those `@source` lines, never through the
+module graph: Tailwind does not follow imports into packages.
 
-```css
-@source "../../../packages/brand-astro/src";
-```
-
-In a copied project the kit sits inside `src/`, which Tailwind scans anyway.
+The integration's options, the site module, the layout, icons, theme and the
+lifecycle rule are in [docs/integration.md](../../docs/integration.md).
 
 Colors come only from core's `theme.css`. `kit.css` carries Starwind's own
 CSS with Starwind's default palette deleted, and points Starwind's extra
-token names (`--primary-accent`, `--error`, `--outline`, …) at core's theme
+token names (`--primary-accent`, `--error`, `--outline`, ...) at core's theme
 (BRAND.md section 3.1). Two more of Starwind's lines are deleted with the
 colors, because they would override core: its `@custom-variant dark`
 (core's keeps `.light` bands working inside dark pages) and its `--radius-*`
 scale (core's `2xl`/`3xl`/`4xl` differ, and the brand's corner rules use
 them; only `--radius-xs`, which core lacks, is kept).
+
+## Layers
+
+Each piece sits on one layer, and the layer says what it may render
+(docs/integration/PLAN.md section 1):
+
+| Layer | Pieces | May | May not |
+| --- | --- | --- | --- |
+| Tokens and logic | `@hmziq/brand-core` | class recipes, data, pure helpers | render |
+| Primitives | small `components/` and `blocks/site/` pieces | spread rest, set `data-slot` | render an h1/h2 or a Container, read the site config (except ThemedImage and SocialIcon for `site.link`) |
+| Pieces | `components/`, `blocks/content/` | read the site config for defaults, render an h3 or the `as` level | render a Container or an h1, fix their own width |
+| Sections | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, put anything before their heading (only SectionHead's `kicker` over an h2) |
+| Templates | SitePage, PostArticle, LegalDocument, NotFoundPage, ReleaseTimelinePage, MagazineIndex, BlogIndex, FaqPage | compose sections, one title section first | render a Container directly, put a slot before the title |
+| Shell | SiteLayout | html, head, NavBar, main rhythm, footer, dev check | set type |
+
+## Piece conventions
+
+- The root carries `data-slot`, `class` is merged last with `cn()`, and the
+  rest of the props spread onto the root (`Root<Tag, Props>` from
+  `#brand/types.ts`).
+- One word per concept: `lede` is the paragraph under a heading, `summary`
+  one line of a card, `description` only SiteHead's, `tagline` only the site
+  config's. `width` is `"narrow" | "wide"`, `as` a heading level, `picture`
+  the image side, `variant` a visual alternative, `layout` an arrangement.
+- Images are `Picture` (`{ src, alt, width?, height?, lineArt? }`); `lineArt`
+  inverts a drawing made for dark pages on light ones.
+- Topic colors come from `site.topicTone(topic)`. Function `tone` props
+  still work for one release.
+- A renamed prop keeps its old name as a deprecated alias for one release.
+- Scripts wire elements with `mountEach` and `onPage` from
+  `@hmziq/brand-core/page`, never `run()` plus an `astro:page-load` listener.
 
 ## The brand's changes to stock
 
@@ -246,36 +281,41 @@ give the piece its own classes rather than editing stock:
 
 Everything in the kits.md table is ported: the brand pieces in
 `src/components/`, the site blocks and content pieces in `src/blocks/site/`,
-and `SiteLayout` + `SiteHead`. `src/index.ts` is the barrel. The rules and
+and `SiteLayout` + `SiteHead`. `src/index.ts` names every piece, but
+sites import pieces by path (`#brand/components/mark.astro`): importing the
+index pulls the whole kit into the generated Tailwind sources. The rules and
 the shape of each piece are the lab's (`apps/lab/src/components/brand`,
 `apps/lab/src/sites/shared`); where Astro works differently, the difference
 is one of these:
 
-- **Props and slots.** ReactNode props became named slots (`Hero`'s `kicker`,
-  `title`, `lede`, `actions`, `note`, `aside`, `below`; `Notice`'s `icon`).
+- **Props and slots.** ReactNode props became named slots (`Hero`'s `actions`,
+  `note`, `aside`, `below`; `Notice`'s `icon`). Words are props: `Hero` and
+  `PageIntro` take `title`, `accent` and `lede` (their old `title` and
+  `lede` slots still work for one release; there is no slot above the h1).
   `style` takes a string or an object; objects are kebab-cased by
-  `styleText` (`$brand/utils`), because a style attribute ignores React's
+  `styleText` (`#brand/utils.ts`), because a style attribute ignores React's
   camelCase names.
 - **Interaction follows Starwind's way**: small scripts that find elements by
-  `data-slot` and rerun after view transitions (`astro:page-load`), no
-  islands. Everything else ships no JS:
+  `data-slot`, wired once per page through `mountEach` / `onPage` from
+  `@hmziq/brand-core/page` (with or without ClientRouter), no islands. Everything else ships no JS:
   - `CopyButton` swaps its icon and word on a `data-copied` attribute both
     markups are already in.
   - `CodeBlock` renders every tab's panel at build time and only shows and
     hides them; the raw code rides along in `data-code` for the copy button.
   - `Segmented` and `TopicChips` set `aria-pressed` in their group and
     bubble a `segmented-change` / `topic-change` CustomEvent with the value
-    — the Astro stand-in for the lab's `onValueChange` / `onChange` props.
+    (the Astro stand-in for the lab's `onValueChange` / `onChange` props).
   - `Scene` mounts through core's `mountScene` in a dynamic import, so
     three.js only downloads when a scene is on the page. **A project using
     Scene installs `three` itself** (core's optional peer; the lab and the
     boilerplates carry it).
 - **Item props take components.** `DataTable` cells are strings.
 - **`SiteLayout` is the page shell here**: it renders the whole document
-  (`<html>` dark by default, `<head>` with `SiteHead` through the `head`
-  prop, then the shell) because an Astro page needs a layout, not a wrapper
-  div. Nav is the lab's `nav: string[]` rendered as `href="#"` links;
-  pointed nav is the page's job (porting rule 7).
+  (`<html lang>` from the site config, `SiteHead` through the `head` prop,
+  which runs the theme, then `NavBar`, `<main>` and `SiteFooter`) because an
+  Astro page needs a layout, not a wrapper div. The nav, footer, socials and
+  theme come from the site config; `nav` and `footer` props override them,
+  and the page passes its `path` for the current link (porting rule 7).
 - `SearchBox` ships no script; the page that filters listens to the input.
 
 ## The app blocks (phase 10)
@@ -289,7 +329,8 @@ The interactive ones follow the entry's **Astro** line in `APP-BLOCKS.md`:
   sheet, Ctrl/Cmd+B, its cookie), the dropdowns, the sheet and the alert
   dialog open, move and close by themselves.
 - A block's own `<script>` is small and delegated — it finds elements by
-  `data-slot`, listens at `document`, and runs again on `astro:page-load`.
+  `data-slot`, listens at `document` at the top level, and wires elements
+  through `mountEach` / `onPage`.
   Pages talk to blocks through CustomEvents (`row-action`, `confirm`,
   `confirm-settle`, `setting-retry`, `theme-change`, `record-sheet-close`).
 - Where the block's root is one of Starwind's popups, the stock keeps its
@@ -314,5 +355,8 @@ Tested in a scratch Astro app, as kits.md step 2.1 asks:
   `components[]` with `type: "component"`), which the CLI does not document;
   three attempts all failed validation.
 - The shadcn CLI with plain file items (`type: "registry:file"`, exact
-  `target` paths) installs `.astro` files verbatim, `$brand` imports intact.
+  `target` paths) installs `.astro` files verbatim, kit imports intact. The CLI
+  rewrites kit imports in `.ts` files to `src/components/brand/<path>`;
+  new-project's codemod (`scripts/codemods/brand-imports.ts`) puts back
+  `#brand/<path>.<ext>`.
   **This is the install method for the Astro registry** (kits.md step 3).

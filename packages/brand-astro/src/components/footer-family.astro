@@ -1,33 +1,44 @@
 ---
-import { family } from "@hmziq/brand-core/family";
-import { cn } from "$brand/utils";
+/*
+ * The family row: other sites by the same people, each with its mark. The
+ * sites and the row's name come from the site config's `family` (none by
+ * default, and then this renders nothing); this site is left out. `site`
+ * names another id (or name) to leave out instead.
+ */
+import type { HTMLAttributes } from "astro/types";
+import type { FamilyEntry } from "@hmziq/brand-core/vocabulary";
+import { cn } from "#brand/utils.ts";
+import { site as config } from "#brand/site.ts";
 import Mark from "./mark.astro";
 import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui";
 
-/*
- * The "More from hmziq" row every hmziq footer carries: each other site in
- * the family with its mark, under a mono oxide label.
- */
-
-interface Props {
-  /** This site's family id or name, left out of the row. */
+type Props = Omit<HTMLAttributes<"div">, "children"> & {
+  /** A family id (or name) to leave out of the row. Default: this site, from the site config. */
   site?: string;
-  class?: string;
-}
+  /** The row's name. Default: the site config's family title. */
+  title?: string;
+  /** The sites. Default: the site config's family, without this site. */
+  sites?: readonly FamilyEntry[];
+};
 
-const { site, class: className } = Astro.props;
-const others = family.filter((f) => f.id !== site && f.name !== site);
+const { site, title = config.family.title, sites, class: className, ...rest } = Astro.props;
+const others = sites ?? (site ? config.family.sites.filter((f) => f.id !== site && f.name !== site) : config.others);
 ---
 
-<div data-slot="footer-family" class={cn("flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10", className)}>
-  <h2 class={cn(footerLabel, "shrink-0")}>More from hmziq</h2>
-  <ul class="flex flex-wrap gap-x-6 gap-y-3">
-    {
-      others.map((f) => (
-        <li>
-          <a href={f.href} class={cn(footerLinkBox, "inline-flex items-center gap-2 text-[15px]")}><Mark symbol={f.symbol} size={20} /><span class={footerLinkText}>{f.name}</span></a>
-        </li>
-      ))
-    }
-  </ul>
-</div>
+{
+  others.length > 0 && (
+    <div data-slot="footer-family" class={cn("flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10", className)} {...rest}>
+      <h2 class={cn(footerLabel, "shrink-0")}>{title}</h2>
+      <ul class="flex flex-wrap gap-x-6 gap-y-3">
+        {others.map((f) => (
+          <li>
+            <a href={f.href} class={cn(footerLinkBox, "inline-flex items-center gap-2 text-[15px]")}>
+              <Mark symbol={f.symbol} material={f.material} size={20} />
+              <span class={footerLinkText}>{f.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

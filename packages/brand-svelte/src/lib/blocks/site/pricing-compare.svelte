@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import Check from "@lucide/svelte/icons/check";
 	import Minus from "@lucide/svelte/icons/minus";
 	import { cn } from "$brand/utils.js";
@@ -54,7 +55,7 @@
 				options={tiers.map((t, i) => ({ value: String(i), label: t.tab }))}
 			/>
 			<div role="row" class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-x-2 md:grid-cols-(--cols) md:gap-x-3">
-				<div role="columnheader" class="hidden items-end pb-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase md:flex">{compare.corner}</div>
+				<div role="columnheader" class={cn("hidden items-end pb-1 md:flex", type.label)}>{compare.corner}</div>
 				{#each tiers as t, i (t.name)}
 					<div
 						role="columnheader"
@@ -78,7 +79,7 @@
 			{@const rows = g.rows.filter(([, ...cells]) => !only || differs(cells))}
 			{#if rows.length}
 				<div role="rowgroup" class="mt-10">
-					<div role="row" class="flex items-center gap-2.5 border-b border-foreground/70 pb-3 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase">
+					<div role="row" class={cn("flex items-center gap-2.5 border-b border-foreground/70 pb-3", type.label)}>
 						<span role="rowheader" class="flex items-center gap-2.5"><span aria-hidden="true" class="size-2 bg-primary"></span>{g.name}</span>
 					</div>
 					{#each rows as [label, ...cells] (label)}

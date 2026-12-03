@@ -1,10 +1,3 @@
-<!--
-  A record edited in place: a sheet over the page holding the page's own form,
-  with a footer that submits it from outside the element (app-blocks.md,
-  phase 8). The page owns the <form> and the save; this block owns the sheet —
-  the header and footer stay put while the body scrolls, and closing it with
-  unsaved changes asks first before anything is thrown away. Needs JavaScript.
--->
 <script lang="ts">
 	import X from "@lucide/svelte/icons/x";
 	import * as AlertDialog from "$brand/ui/alert-dialog/index.js";
@@ -41,11 +34,7 @@
 		class?: string;
 	} = $props();
 
-	// Below md the sheet rises from the bottom, capped at 92dvh — the same
-	// cap the Astro sheet carries — so a form taller than the screen scrolls
-	// inside the body instead of growing past the top; from md, it slides in
-	// from the right at max-w-md. The media query is read in the browser
-	// only — a sheet can't be open on the server's first paint anyway.
+	// The media query is read in the browser only: a sheet can't be open on the server's first paint anyway.
 	const onDesktop = createSubscriber((update) => {
 		const query = window.matchMedia("(min-width: 768px)");
 		const change = () => update();
@@ -59,7 +48,6 @@
 			: "bottom";
 	});
 
-	// The discard question, asked before unsaved changes are thrown away.
 	let asking = $state(false);
 
 	// What opened the sheet, captured as it opens (bits-ui moves focus inside
@@ -74,8 +62,6 @@
 		opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 	}
 
-	// Every close of the sheet comes through here: while a save runs the sheet
-	// holds still, and while it's dirty the discard question comes up first.
 	function requestClose() {
 		if (pending || !open) return;
 		if (dirty) {
@@ -96,8 +82,6 @@
 		}, 250);
 	}
 
-	// Escape and outside clicks are taken from the sheet's layer and sent
-	// through the same door, so they ask like the buttons do.
 	function onEscapeKeydown(event: KeyboardEvent) {
 		if (!open) return;
 		event.preventDefault();
@@ -137,7 +121,6 @@
 				<Sheet.Description class="sr-only">{@render titleText()}</Sheet.Description>
 			{/if}
 		</Sheet.Header>
-		<!-- The body scrolls; the header and footer above and below it stay. -->
 		<div class="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
 			{@render children()}
 		</div>
@@ -150,7 +133,6 @@
 				{/snippet}
 			</FormActions>
 		</Sheet.Footer>
-		<!-- Last in the DOM, so the first field is what takes focus on open. -->
 		<Button
 			variant="ghost"
 			size="icon-sm"
@@ -164,8 +146,6 @@
 	</Sheet.Content>
 </Sheet.Root>
 
-<!-- The discard question, over the sheet it guards. "Keep editing" returns to
-     the sheet; "Discard" closes both and the changes go with them. -->
 <AlertDialog.Root bind:open={asking}>
 	<AlertDialog.Content size="sm" data-slot="record-sheet-discard">
 		<AlertDialog.Header>

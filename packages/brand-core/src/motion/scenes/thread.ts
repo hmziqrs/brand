@@ -4,10 +4,8 @@ import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js"
 import { FAINT, flat, line, movePoints, type SceneBuilder } from "./stage"
 
 /*
- * Three faint threads drifting across the page, from the oxlabs contact
- * page. A short orange piece with a dot at its end drifts back and forth
- * along the middle one, like the orange ring in the ring art, and stays near
- * the middle so it's on screen at any width. Made for a thin band.
+ * Three faint threads drifting across the page. A short orange piece with a dot at its end
+ * drifts along the middle one and stays near the middle at any width. Made for a thin band.
  */
 
 const LENGTH = 44

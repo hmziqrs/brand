@@ -1,23 +1,22 @@
 ---
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import Tooltip from "$brand/starwind/tooltip";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Tooltip from "#brand/starwind/tooltip/index.ts";
+import { site } from "#brand/site.ts";
 import CopyIcons from "./copy-icons.astro";
-
-/*
- * Copies text. The icon turns into a check for two seconds. The swap runs
- * on the `data-copied` attribute the script sets; both icons and both
- * words are in the markup, so the script moves nothing and creates nothing.
- */
 
 interface Props {
   text: string;
   /** Show words next to the icon ("Copy", "Copy link"). Without it, an icon button with a tooltip. */
   label?: string;
+  /** The icon button's word. Default: the site's `strings.code.copy`. */
+  copy?: string;
+  /** The word after a copy. Default: the site's `strings.code.copied`. */
+  copied?: string;
   class?: string;
 }
 
-const { text, label, class: className } = Astro.props;
+const { text, label, copy = site.strings.code.copy, copied = site.strings.code.copied, class: className } = Astro.props;
 ---
 
 {
@@ -25,7 +24,7 @@ const { text, label, class: className } = Astro.props;
     <Button data-slot="copy-button" data-copy-text={text} variant="outline" size="sm" class={cn("shrink-0", className)}>
       <CopyIcons />
       <span class="group-data-[copied]/button:hidden">{label}</span>
-      <span class="hidden group-data-[copied]/button:block">Copied</span>
+      <span class="hidden group-data-[copied]/button:block">{copied}</span>
     </Button>
   ) : (
     <Tooltip.Root>
@@ -33,24 +32,25 @@ const { text, label, class: className } = Astro.props;
         <Button
           data-slot="copy-button"
           data-copy-text={text}
+          data-copy-label={copy}
+          data-copied-label={copied}
           variant="ghost"
           size="icon-sm"
-          aria-label="Copy"
+          aria-label={copy}
           class={cn("text-muted-foreground hover:text-foreground", className)}
         >
           <CopyIcons />
         </Button>
       </Tooltip.Trigger>
       <Tooltip.Content>
-        <span data-copy-word>Copy</span>
+        <span data-copy-word>{copy}</span>
       </Tooltip.Content>
     </Tooltip.Root>
   )
 }
 
 <script>
-  // One delegated listener covers every copy button on the page, before and
-  // after view transitions.
+  // One delegated listener covers every copy button on the page, before and after view transitions.
   document.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='copy-button']");
     if (!button) return;
@@ -61,13 +61,13 @@ const { text, label, class: className } = Astro.props;
         const word = button.querySelector<HTMLElement>("[data-copy-word]");
         if (word) {
           word.dataset.original ??= word.textContent ?? "";
-          word.textContent = "Copied";
+          word.textContent = button.dataset.copiedLabel ?? "";
         }
-        button.setAttribute("aria-label", "Copied");
+        if (button.hasAttribute("aria-label")) button.setAttribute("aria-label", button.dataset.copiedLabel ?? "");
         window.setTimeout(() => {
           delete button.dataset.copied;
           if (word && word.dataset.original) word.textContent = word.dataset.original;
-          button.setAttribute("aria-label", "Copy");
+          if (button.hasAttribute("aria-label")) button.setAttribute("aria-label", button.dataset.copyLabel ?? "");
         }, 2000);
       },
       () => {},

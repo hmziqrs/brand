@@ -1,7 +1,4 @@
 <script lang="ts">
-	// The package's own demo route: one screen that says what this is. The
-	// pieces live in Storybook (`bun run storybook`); svelte-app is the starter
-	// that uses this kit.
 	import "../app.css";
 	import Marker from "$brand/components/marker.svelte";
 	import Rings from "$brand/components/rings.svelte";

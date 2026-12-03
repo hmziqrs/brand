@@ -1,8 +1,3 @@
-<!-- A release as a loop you can steer: a dot runs a racetrack through four stops (tag, build, sign,
-     update) around the version and the last thing that happened, and the installers beside it queue,
-     build, sign and publish as it passes. Each lap ships the next patch version. Pointing at the track
-     pulls the dot toward the cursor. Below sm the track becomes a card and four step tiles; still for
-     reduced motion. -->
 <script lang="ts" module>
 	export type ReleaseStep = {
 		label: string;
@@ -38,6 +33,7 @@
 </script>
 
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import { untrack } from "svelte";
 	import Check from "@lucide/svelte/icons/check";
 	import KeyRound from "@lucide/svelte/icons/key-round";
@@ -147,12 +143,12 @@
 					style:left="{(s.x / loopWidth) * 100}%"
 					style:top="{(s.y / loopHeight) * 100}%"
 				>
-					<p data-active={n === stage.active || undefined} class="font-mono text-[12px] tracking-[0.12em] text-foreground uppercase data-active:text-primary">{step.label}</p>
+					<p data-active={n === stage.active || undefined} class="text-sm font-medium text-foreground data-active:text-primary">{step.label}</p>
 					<p class="mt-0.5 text-xs text-muted-foreground">{step.detail}</p>
 				</div>
 			{/each}
 			<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[27%] text-center">
-				<p class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
+				<p class={type.label}>{label}</p>
 				<p class="mt-1 font-mono text-[clamp(30px,4.2vw,52px)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">v{current}</p>
 				<p class="mt-3 min-h-[2.6em] max-w-[30ch] text-[13px] leading-snug text-foreground/85">{log}</p>
 			</div>
@@ -160,14 +156,14 @@
 
 		<div class="sm:hidden">
 			<div class="rounded-2xl p-5 text-center ring-1 ring-foreground/10">
-				<p class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
+				<p class={type.label}>{label}</p>
 				<p class="mt-1 font-mono text-4xl leading-none font-medium tracking-[-0.04em] tabular-nums">v{current}</p>
 				<p class="mt-3 min-h-[2.6em] text-[13px] text-foreground/85">{log}</p>
 			</div>
 			<ol class="mt-3 grid grid-cols-2 gap-2">
 				{#each steps as step, n (step.label)}
 					<li data-active={n === stage.active || undefined} class="group/step rounded-xl p-3 ring-1 ring-foreground/10 transition-shadow data-active:ring-primary">
-						<p class="font-mono text-[12px] tracking-[0.12em] text-foreground uppercase group-data-active/step:text-primary"><span class="text-muted-foreground">0{n + 1}</span> {step.label}</p>
+						<p class="text-sm font-medium text-foreground group-data-active/step:text-primary"><span class="text-muted-foreground tabular-nums">0{n + 1}</span> {step.label}</p>
 						<p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
 					</li>
 				{/each}

@@ -1,13 +1,7 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import Command from "./command.astro";
 import CopyButton from "./copy-button.astro";
-
-/*
- * A command to copy, in a thin outline only as wide as the command. Commands
- * that aren't meant to be run as they are (aliases you name yourself,
- * examples) get no copy button.
- */
 
 interface Props {
   command: string;

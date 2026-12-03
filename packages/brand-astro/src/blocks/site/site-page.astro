@@ -1,0 +1,52 @@
+---
+import { cn } from "#brand/utils.ts";
+import type { Link, Root } from "#brand/types.ts";
+import Section from "./section.astro";
+import PageIntro from "./page-intro.astro";
+import BackLink from "./back-link.astro";
+
+type Props = Root<
+  "section",
+  {
+    /** The page's h1, first on the page: nothing sits above it. */
+    title: string;
+    /** The part of the title in oxide. */
+    accent?: string;
+    /** The paragraph under the title. */
+    lede?: string;
+    /** One small line under the lede ("Updated May 20, 2026"). */
+    note?: string;
+    size?: "title" | "headline";
+    /** "stack": the words, then the body. "split": the words and body on the left, the aside on the right from lg up (a contact page). */
+    layout?: "stack" | "split";
+    /** A link back, at the end of the body over a line. */
+    back?: Link;
+  }
+>;
+
+const { title, accent, lede, note, size = "title", layout = "stack", back, class: className, ...rest } = Astro.props;
+
+const aside = Astro.slots.has("aside");
+const body = Astro.slots.has("default");
+const split = layout === "split" && aside;
+---
+
+<Section data-slot="site-page" data-layout={layout} class={className} {...rest}>
+  <div class={cn("flex flex-col gap-12", split && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-16")}>
+    <div class="flex min-w-0 flex-col gap-12">
+      <PageIntro title={title} accent={accent} lede={lede} note={note} size={size}>
+        {Astro.slots.has("actions") && <slot name="actions" slot="actions" />}
+      </PageIntro>
+      {body && <div data-slot="site-page-body" class="min-w-0"><slot /></div>}
+    </div>
+    {aside && <aside data-slot="site-page-aside" class="min-w-0"><slot name="aside" /></aside>}
+  </div>
+  {
+    back && (
+      <div data-slot="site-page-back" class="border-t pt-6">
+        <BackLink href={back.href} label={back.label} />
+      </div>
+    )
+  }
+</Section>
+<slot name="after" />

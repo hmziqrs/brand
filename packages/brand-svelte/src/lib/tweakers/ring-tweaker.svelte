@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { brandSite } from "$brand/site.js";
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
@@ -105,7 +106,7 @@
 		return next;
 	}
 
-	const STORE = "hmziq-ring-tweaks";
+	const STORE = "brand-ring-tweaks";
 
 	const seconds = (v: number) => (v >= 60 ? `${Number((v / 60).toFixed(1))} min` : `${Number(v.toFixed(1))} s`);
 	const percent = (v: number) => `${Math.round(v * 100)}%`;
@@ -115,10 +116,12 @@
 		{ value: "ccw", label: "Anticlockwise" },
 	] as const;
 
-	const sites = ["freeoxide", "hmziq", "gpui-query", "claude-multi"] as const;
+	/** Seeds to try: the site config's family names, else a few neutral words. */
+	const familyNames = brandSite().family.sites.map((f) => f.name);
+	const sites: readonly string[] = familyNames.length ? familyNames.slice(0, 4) : ["acme", "northwind", "globex", "initech"];
 
 	let t = $state(loadSaved(STORE, start));
-	let seed = $state<string>("freeoxide");
+	let seed = $state<string>(sites[0]);
 	let paused = $state(false);
 	let mode = $state<"dark" | "light">("dark");
 	let view = $state<"rings" | "hero">("rings");

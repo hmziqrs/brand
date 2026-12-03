@@ -1,32 +1,22 @@
-<!--
-  A post's "On this page" list, fed by its anchored headings (the Markdown
-  heading-anchor plugin, or the page's own ids). `inline` (the default) is
-  the lab's bordered box under the cover, its links in two columns on wide
-  screens. `float` is the pill that follows the reader: the current section
-  on it, the whole list a keypress away. `left` and `right` are the sticky
-  columns, for pages that give the contents a margin of its own. `rail` is
-  the wide post page's column: a mono label, then a line per section on its
-  own rule, the one you're reading in oxide; the page makes it sticky.
-
-  Every variant watches the page with core's scroll spy and moves the
-  orange ring to the heading you're reading.
--->
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
+	import { type } from "@hmziq/brand-core/recipes";
 	import List from "@lucide/svelte/icons/list";
 	import { cn } from "$brand/utils.js";
 	import Toc from "$brand/components/toc.svelte";
 	import { scrollSpy } from "@hmziq/brand-core/scroll-spy";
 
+	const t = brandStrings();
+
 	let {
 		items,
 		variant = "inline",
 		/** The list's name, for the box heading and screen readers. */
-		label = "On this page",
+		label = t.post.contents,
 		class: className,
 	}: { items: { id: string; label: string }[]; variant?: "inline" | "float" | "left" | "right" | "rail"; label?: string; class?: string } = $props();
 
 	let current = $state<string>();
-	/** The float pill's list, open or closed. */
 	let open = $state(false);
 
 	$effect(() => scrollSpy(items.map((i) => i.id), (id) => (current = id)));
@@ -34,8 +24,6 @@
 	const pill = $derived(items.find((i) => i.id === current)?.label ?? items[0]?.label);
 </script>
 
-<!-- Escape closes the float pill's list; a link that jumps closes it again
-     once it has landed (the jump moves the hash, so the window hears it). -->
 <svelte:window
 	onkeydown={(e) => (e.key === "Escape" ? (open = false) : undefined)}
 	onhashchange={() => (open = false)}
@@ -66,7 +54,7 @@
 	</nav>
 {:else if variant === "rail"}
 	<nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("text-[0.9375rem]", className)}>
-		<p class="mb-3 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
+		<p class={cn("mb-3", type.label)}>{label}</p>
 		<ul class="flex flex-col">
 			{#each items as item (item.id)}
 				<li>

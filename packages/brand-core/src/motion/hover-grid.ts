@@ -1,11 +1,7 @@
 /*
- * A grid of cells the cursor heats as it passes: hot cells glow, spread a
- * little and cool into a stain that fades slowly. In reveal mode the cells
- * are a veil of the page color over whatever sits behind the canvas, and the
- * heat opens them. Seeded patches make the first frame look lived in; a few
- * cells warm up on their own. Listens to the pointer on the whole window,
- * pauses offscreen and in hidden tabs, and draws one still frame for reduced
- * motion.
+ * Canvas grid the cursor heats: hot cells glow, spread and cool into a fading stain.
+ * Reveal mode veils the page color over what sits behind and opens cells under heat.
+ * Pauses offscreen and in hidden tabs; one still frame under reduced motion.
  */
 
 export type HoverGridOptions = {

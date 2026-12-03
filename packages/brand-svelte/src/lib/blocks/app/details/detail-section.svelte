@@ -1,11 +1,3 @@
-<!--
-  One titled part of a record's page: the title and the section's actions in
-  one row, the description under them, and the content in an outlined panel.
-  The panel brings the padding, so a DetailList lands flush inside it and
-  SkeletonDetails stands in the same place while the record loads — the
-  section keeps its shape through a load, which is what lets it sit inside
-  DataState.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
@@ -29,8 +21,6 @@
 		class?: string;
 	} & Record<string, unknown> = $props();
 
-	// A unique id for the title, so the section can name itself to screen
-	// readers however many sections the page stacks.
 	const titleId = $props.id();
 </script>
 

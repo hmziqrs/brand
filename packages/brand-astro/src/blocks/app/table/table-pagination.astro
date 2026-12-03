@@ -1,26 +1,16 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ChevronDown, ChevronLeft, ChevronRight } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-
-/*
- * The table's foot: which rows are showing, the page size, and the page
- * turns. Page turns are links (they work with no JavaScript, and sit quiet at
- * the ends); the page size is a real select named per_page that hands its
- * form in on change — with no JavaScript it waits for the form's next submit.
- */
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
-  /** From 1. */
   page: number;
   pageSize: number;
   total: number;
-  /** The href for the same list on another page. */
   pageHref: (page: number) => string;
   /** Offered as the page size, submitted as per_page. */
   pageSizes?: number[];
-  /** Names the page-turn nav, for pages that stack more than one pagination. */
   navLabel?: string;
 }
 
@@ -84,9 +74,8 @@ const range = total === 0 ? "0 of 0" : `${(page - 1) * pageSize + 1}–${shown} 
 </div>
 
 <script>
-  // A page-size change hands the form in at once; with no JavaScript the
-  // select waits for the form's next submit, which the search box's Enter
-  // gives it anyway.
+  // A page-size change hands the form in at once; with no JavaScript the select waits for the form's
+  // next submit, which the search box's Enter gives it anyway.
   document.addEventListener("change", (event) => {
     const select = event.target as HTMLSelectElement | null;
     if (select?.name !== "per_page") return;

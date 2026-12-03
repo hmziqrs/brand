@@ -1,10 +1,3 @@
-<!--
-  The workspace group's shell (app-blocks.md, phase 1): the AppShell block
-  with the demo's two nav groups, the WorkspaceSwitcher as its brand, the
-  UserMenu as its account (its theme choice turns the dark class on <html>),
-  and the demo state switch in the top bar. The page owns routing: the shell
-  only gets the current path.
--->
 <script lang="ts">
 	import { page } from '$app/state';
 	import AppShell from '$brand/blocks/app/shell/app-shell.svelte';
@@ -25,11 +18,6 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	// SvelteKit keeps a page mounted across a query-only navigation, but every
-	// page reads the `state` param once, when its DemoLoad is built. Keying the
-	// page on that state makes the switch's goto() remount it, the way a route
-	// change would, so the URL and the page never disagree. The state is
-	// normalised first, so an unknown value doesn't remount what it doesn't change.
 	let demoState = $derived(readDemoState(page.url.searchParams.get('state')));
 
 	const groups: NavGroup[] = [
@@ -46,20 +34,14 @@
 		},
 	];
 
-	// Switching workspace stays on the overview: the demo has one
-	// workspace's worth of data, and the link is what matters.
 	const switcherWorkspaces = workspaces.map((workspace) => ({ ...workspace, href: '/app/overview' }));
 
-	// The theme choice starts from what app.html already applied. Effects
-	// only run in the browser, so the server render never touches the
-	// document.
 	let theme = $state<Theme>('dark');
 	$effect(() => {
 		try {
 			const stored = localStorage.getItem('theme');
 			if (stored === 'light' || stored === 'dark' || stored === 'system') theme = stored;
 		} catch {
-			// Private modes can refuse storage; dark is the default.
 		}
 	});
 </script>
@@ -91,6 +73,7 @@
 	{#snippet topbar()}
 		<DemoStateSwitch />
 	{/snippet}
+	<!-- SvelteKit keeps a page mounted across a query-only navigation; keying remounts it on a state switch. -->
 	{#key demoState}
 		{@render children()}
 	{/key}

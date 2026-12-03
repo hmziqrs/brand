@@ -19,13 +19,11 @@ export type DocsBlock =
   | { kind: "quote"; html: string }
   | { kind: "hr" }
 
-/** A line of the menu: a page of this docs (by key) or a link out. */
 export type DocsMenuLink = { title: string; key?: string; href?: string }
 
 /** A group of the menu, the first allowed no title. */
 export type DocsMenuGroup = { group: string | null; pages: DocsMenuLink[] }
 
-/** One docs page. */
 export type DocsPageData = {
   key: string
   title: string
@@ -64,7 +62,6 @@ export function docsHeadings(page: DocsPageData, prefix: string): DocsHeading[] 
   return page.blocks.flatMap((b) => (b.kind === "h2" || b.kind === "h3" ? [{ id: `${prefix}-${b.id}`, label: b.text, level: b.kind === "h2" ? (2 as const) : (3 as const) }] : []))
 }
 
-/** The pages on either side of `key`. */
 export function docsNeighbours(site: DocsSiteData, key: string) {
   const i = site.order.indexOf(key)
   return { prev: i > 0 ? site.pages[site.order[i - 1]] : undefined, next: i >= 0 && i < site.order.length - 1 ? site.pages[site.order[i + 1]] : undefined }

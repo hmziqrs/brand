@@ -1,107 +1,134 @@
 ---
+/*
+ * A linked card led by a picture: the item's own image when it has one,
+ * else its line drawing. The frame is an outline on the page color
+ * (rounded-xl, never a grey fill); hover underlines the title, nothing moves.
+ */
 import { ArrowRight } from "@lucide/astro";
 import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
-import { cn } from "$brand/utils";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import type { HeadingLevel, Picture, Root, Side } from "#brand/types.ts";
 import LineArt from "./line-art.astro";
 import Tag from "./tag.astro";
-
-/*
- * The picture card: a line drawing in a thin ring with a Tag on it, then the
- * title, a short dek and a line of meta. The whole card is the link and the
- * drawing follows the cursor across it. With a `head` slot (a post's
- * PostMeta, a kicker) it is a post card: the head over the title, the words
- * packed closer, lg and xl for the posts a page leads with, xl split beside
- * its drawing. Without a drawing the card wears the thin ring itself.
- */
+import ThemedImage from "./themed-image.astro";
 
 export type PictureItem = {
   title: string;
-  /** One or two sentences under the title. */
+  /** One line under the title. */
+  summary?: string;
+  /** @deprecated Use `summary`. */
   dek?: string;
-  /** The fine print at the foot: a stack, a place. */
   meta?: string;
-  /** The Tag on the picture: what kind of thing it is. */
   tag?: string;
-  /** The drawing. */
-  art: LineArtKind;
+  /** The item's own picture; wins over `art`. */
+  image?: Picture;
+  art?: LineArtKind;
   href?: string;
-  /** The filter it falls under in a PictureGrid. */
   group?: string;
 };
 
-interface Props extends Omit<PictureItem, "group" | "art"> {
-  art?: LineArtKind;
-  /** The title's heading level; plain text when left out. */
-  as?: "h2" | "h3";
-  /** md (default), lg for a pair of leads, xl for the one post a page starts with. */
-  size?: "md" | "lg" | "xl";
-  /** split puts the drawing beside the words from lg up. */
-  layout?: "stack" | "split";
-  /** A line under the dek that ends in an arrow, like Read the post. */
-  more?: string;
-  class?: string;
-}
+type Props = Root<
+  "a",
+  Omit<PictureItem, "group"> & {
+    /** The title's heading level; default h3. */
+    as?: HeadingLevel;
+    /** md (default), lg for a pair of leads, xl for the one post a page starts with, row for a list. */
+    size?: "md" | "lg" | "xl" | "row";
+    /** split puts the picture beside the words from lg up. */
+    layout?: "stack" | "split";
+    /** Which side the picture sits on in a split or row. */
+    picture?: Side;
+    /** A "Read the post" line with an arrow. */
+    more?: string;
+    /** Loading for the image: "eager" for the first card on a page. */
+    loading?: "lazy" | "eager";
+  }
+>;
 
-const { title, dek, meta, tag, art, href = "#", as, size = "md", layout = "stack", more, class: className } = Astro.props;
+const {
+  title,
+  summary: summaryProp,
+  dek,
+  meta,
+  tag,
+  image,
+  art,
+  href = "#",
+  as = "h3",
+  size = "md",
+  layout = "stack",
+  picture = "start",
+  more,
+  loading,
+  class: className,
+  ...rest
+} = Astro.props;
 
+const summary = summaryProp ?? dek;
 const head = Astro.slots.has("head");
-const Title = as ?? "span";
+const Title = as;
+const hasPicture = Boolean(image || art);
+const row = size === "row";
+const split = layout === "split" && !row;
+const end = picture === "end";
+
 const titles = {
-  md: "text-xl leading-snug tracking-[-0.015em]",
-  lg: "text-[clamp(1.375rem,1.8vw,1.625rem)] leading-[1.15] tracking-[-0.02em]",
-  xl: "text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] tracking-[-0.03em]",
+  md: recipes.type.item,
+  row: recipes.type.item,
+  lg: "text-[clamp(1.375rem,1.8vw,1.625rem)] leading-[1.15] font-medium text-balance",
+  xl: recipes.type.section,
 };
-const deks = {
-  md: "line-clamp-3 text-base leading-snug text-foreground/85",
-  lg: "max-w-[52ch] text-lg leading-snug text-foreground/85",
-  xl: "max-w-[40ch] text-xl leading-snug text-foreground",
+const summaries = {
+  md: "line-clamp-3 text-base leading-relaxed text-muted-foreground",
+  row: "line-clamp-2 text-sm leading-relaxed text-muted-foreground",
+  lg: "max-w-[52ch] text-lg leading-relaxed text-muted-foreground",
+  xl: "max-w-[46ch] text-lg leading-relaxed text-muted-foreground",
 };
-const titleClass = cn("font-medium text-balance text-foreground group-hover:underline group-hover:decoration-primary group-hover:underline-offset-4", head && "group-hover:decoration-1", titles[size]);
+/* Joined, not merged: cn reads a type size like text-section as a color and would drop text-foreground. */
+const titleClass = ["text-foreground decoration-primary underline-offset-4 group-hover:underline", head && "group-hover:decoration-1", titles[size]].filter(Boolean).join(" ");
 ---
 
 <a
   href={href}
   data-slot="picture-card"
+  data-size={size}
   data-line-art-host
   class={cn(
     "group flex min-w-0 flex-col gap-4 outline-none",
-    !art && "rounded-2xl p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none",
-    layout === "split" && "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14",
+    !hasPicture && "rounded-xl p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+    split && (end ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-14" : "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14"),
+    row && hasPicture && "grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[9rem_minmax(0,1fr)]",
+    row && hasPicture && end && "grid-cols-[minmax(0,1fr)_7rem] sm:grid-cols-[minmax(0,1fr)_9rem]",
     className,
   )}
+  {...rest}
 >
   {
-    art && (
-      <span class={cn("relative isolate block aspect-[16/10] overflow-hidden ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/60 motion-reduce:transition-none", size === "xl" ? "rounded-2xl" : "rounded-xl")}>
-        <LineArt kind={art} />
+    hasPicture && (
+      <span
+        data-picture
+        class={cn(
+          "relative isolate block aspect-[16/10] overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50 motion-reduce:transition-none",
+          (split || row) && end && "order-last",
+        )}
+      >
+        {image ? <ThemedImage image={image} loading={loading} class="absolute inset-0 size-full object-cover" /> : art && <LineArt kind={art} />}
         {tag && <Tag class="absolute bottom-3 left-3">{tag}</Tag>}
       </span>
     )
   }
-  {
-    head ? (
-      <span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-5" : "gap-3")}>
-        <slot name="head" />
-        <Title class={titleClass}>{title}</Title>
-        {dek && <span class={deks[size]}>{dek}</span>}
-        {meta && <span class="mt-auto text-sm text-foreground/75">{meta}</span>}
-        {more && (
-          <span class="mt-2 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-primary">
-            {more} <ArrowRight class="lucide size-4" />
-          </span>
-        )}
-      </span>
-    ) : (
-      <Fragment>
-        <Title class={titleClass}>{title}</Title>
-        {dek && <span class={deks[size]}>{dek}</span>}
-        {meta && <span class="mt-auto text-sm text-foreground/75">{meta}</span>}
-        {more && (
-          <span class="mt-2 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-primary">
-            {more} <ArrowRight class="lucide size-4" />
-          </span>
-        )}
-      </Fragment>
-    )
-  }
+  <span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-5" : "gap-3")}>
+    <slot name="head" />
+    <Title class={titleClass}>{title}</Title>
+    {summary && <span class={summaries[size]}>{summary}</span>}
+    {meta && <span class="mt-auto text-sm text-muted-foreground">{meta}</span>}
+    {
+      more && (
+        <span class="mt-2 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-primary">
+          {more} <ArrowRight class="lucide size-4" />
+        </span>
+      )
+    }
+  </span>
 </a>

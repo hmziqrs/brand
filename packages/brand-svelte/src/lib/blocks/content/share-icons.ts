@@ -1,16 +1,5 @@
+import { shareHref } from "@hmziq/brand-core/social";
 import type { Tone } from "@hmziq/brand-core/tones";
-
-/*
- * Sharing: the networks a post can be shared on, with the logo paths (from
- * Simple Icons; LinkedIn from v9.21.0, before it was removed). Each network
- * carries the theme tone nearest its own color
- * for the variant that colors the logos on hover: the brand's colors come
- * only from core's theme.css (kits.md, porting rule 4), so X, whose logo is
- * black and white, keeps the text color.
- *
- * The Astro kit's blocks/content/share-icons.ts is the same file; keep the
- * two in step.
- */
 
 export const shareIcons = {
 	x: "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
@@ -29,8 +18,8 @@ export const shareIcons = {
 export type ShareNetwork = {
 	name: string;
 	icon: string;
-	/** The share URL for a page: its address and its title, encoded. */
-	href: (url: string, title: string) => string;
+	/** The share URL for a page: its address, its title and the X handle to credit (without @), encoded by core's `shareHref`. */
+	href: (url: string, title: string, via?: string) => string;
 	/** The theme tone nearest the network's own color. X keeps the text color. */
 	tone?: Tone;
 };
@@ -40,36 +29,36 @@ export const shareNetworks: ShareNetwork[] = [
 	{
 		name: "X",
 		icon: shareIcons.x,
-		href: (url, title) => `https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}&via=hmziqrs`,
+		href: (url, title, via) => shareHref("x", { url, title, via }),
 	},
 	{
 		name: "LinkedIn",
 		icon: shareIcons.linkedin,
 		tone: "blue",
-		href: (url) => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+		href: (url, title) => shareHref("linkedin", { url, title }),
 	},
 	{
 		name: "Hacker News",
 		icon: shareIcons.hn,
 		tone: "orange",
-		href: (url, title) => `https://news.ycombinator.com/submitlink?u=${encodeURIComponent(url)}&t=${encodeURIComponent(title)}`,
+		href: (url, title) => shareHref("hackernews", { url, title }),
 	},
 	{
 		name: "Reddit",
 		icon: shareIcons.reddit,
 		tone: "red",
-		href: (url, title) => `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`,
+		href: (url, title) => shareHref("reddit", { url, title }),
 	},
 	{
 		name: "Facebook",
 		icon: shareIcons.facebook,
 		tone: "blue",
-		href: (url) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+		href: (url, title) => shareHref("facebook", { url, title }),
 	},
 	{
 		name: "Telegram",
 		icon: shareIcons.telegram,
 		tone: "teal",
-		href: (url, title) => `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+		href: (url, title) => shareHref("telegram", { url, title }),
 	},
 ];

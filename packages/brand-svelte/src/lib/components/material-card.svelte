@@ -1,7 +1,3 @@
-<!-- A card made of a shader material, with the words on a smoke-glass panel over it. The material is
-     the surface, never a picture: one per section, for the call to action or the number that matters,
-     or where the material is the thing itself. A still image unless `animated`; the material is picked
-     by name if no preset. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";

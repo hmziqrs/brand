@@ -1,9 +1,3 @@
-<!--
-  The reset-password page (app-blocks.md, phase 5): one form around
-  ResetPasswordForm. The link's health is the demo's `state` param —
-  state=expired shows the expired link — and a successful change turns the
-  form into "done", whatever the link was.
--->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
@@ -14,8 +8,6 @@
 
 	let { form: action }: PageProps = $props();
 
-	// The link's health is the demo's state param; a change that landed wins
-	// over it. Read once while the page sets up, like the no-JavaScript seed.
 	function seeded() {
 		const seed = seededAction(action);
 		const link = page.url.searchParams.get('state') === 'expired' ? 'expired' : 'ready';

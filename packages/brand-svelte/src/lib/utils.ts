@@ -1,4 +1,12 @@
-export { cn } from "cn";
+import { typeSizes } from "@hmziq/brand-core/recipes";
+import { createCn } from "cn/config";
+
+/**
+ * Joins and merges class names. Knows the brand's named font sizes
+ * (`text-display`, `text-title`, ...) so a `text-<color>` next to one
+ * doesn't drop it.
+ */
+export const cn = createCn({ extend: { theme: { text: [...typeSizes] } } });
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type WithoutChild<T> = T extends { child?: any } ? Omit<T, "child"> : T;
@@ -14,8 +22,6 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?:
  */
 export function styleText(style: Record<string, string | undefined> | undefined): string | undefined {
 	if (!style) return undefined;
-	// camelCase in, kebab-case out (fontSize -> font-size), like a style
-	// object anywhere else. Custom properties (--cx) pass through as they are.
 	const kebab = (name: string) => (name.startsWith("--") ? name : name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`));
 	const text = Object.entries(style)
 		.filter(([, value]) => value !== undefined && value !== null && value !== "")

@@ -1,18 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ChevronsUpDown } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import Dropdown from "$brand/starwind/dropdown";
-import Avatar from "$brand/starwind/avatar";
+import { cn } from "#brand/utils.ts";
+import Dropdown from "#brand/starwind/dropdown/index.ts";
+import Avatar from "#brand/starwind/avatar/index.ts";
 import type { Theme, UserMenuItem } from "./types";
-
-/*
- * The account menu: who's signed in, where their settings live, the choice
- * of light or dark, and signing out. The trigger shows the avatar (initials
- * when there's no photo), the name and the email; inside a collapsed sidebar
- * only the avatar stays. The sign-out control is a slot so the page can post
- * to its own sign-out endpoint — a real form, not a link.
- */
 
 interface Props extends HTMLAttributes<"button"> {
   user: { name: string; email: string; avatarUrl?: string };
@@ -32,7 +24,6 @@ const {
   ...rest
 } = Astro.props;
 
-// Two letters stand for the name when there's no photo.
 const initials = user.name
   .split(/\s+/)
   .filter(Boolean)
@@ -104,14 +95,37 @@ const hasSignOut = Astro.slots.has("signOut");
 </Dropdown.Root>
 
 <script>
-  // The theme choice is the menu's one moving part: picking a value runs the
-  // page's own handler through a `theme-change` event, which the boilerplate
-  // answers by applying and remembering the choice.
+  import { getTheme, onThemeChange, setTheme, type ThemeMode } from "@hmziq/brand-core/theme";
+  import { onPage } from "@hmziq/brand-core/page";
+
+  const valid = (value: string): value is ThemeMode => value === "light" || value === "dark" || value === "system";
+
+  // Picking a theme sets it through the theme runtime, which stores it and repaints.
+  // The old `theme-change` event still fires for pages that listen for it.
   document.addEventListener("starwind:value-change", (event) => {
     const group = (event.target as HTMLElement | null)?.closest?.("[data-user-menu-theme-group]");
     if (!group || !(event instanceof CustomEvent)) return;
     const value = String((event.detail as { value?: unknown })?.value ?? "");
-    if (value !== "light" && value !== "dark" && value !== "system") return;
+    if (!valid(value)) return;
+    setTheme(value);
     document.dispatchEvent(new CustomEvent("theme-change", { detail: { theme: value } }));
+  });
+
+  // The radio group shows the stored mode, on every page and after every change.
+  const sync = (mode: ThemeMode) => {
+    for (const group of document.querySelectorAll<HTMLElement>("[data-user-menu-theme-group]")) {
+      group.dataset.value = mode;
+      for (const item of group.querySelectorAll<HTMLElement>("[data-user-menu-theme]")) {
+        const on = item.dataset.userMenuTheme === mode;
+        item.setAttribute("aria-checked", on ? "true" : "false");
+        item.toggleAttribute("data-checked", on);
+        item.toggleAttribute("data-unchecked", !on);
+      }
+    }
+  };
+
+  onPage(() => {
+    sync(getTheme().mode);
+    return onThemeChange(({ mode }) => sync(mode));
   });
 </script>

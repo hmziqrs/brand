@@ -1,7 +1,3 @@
-<!--
-  The brand's card: a thin line, no fill. With `href` the whole card is a
-  link, and hovering tints the line orange.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

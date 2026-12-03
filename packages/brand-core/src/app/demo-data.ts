@@ -1,20 +1,13 @@
 /**
- * The example data behind the demo admin app in both boilerplates
- * (app-blocks.md, "The demo app"): the signed-in side of Sightline, the
- * analytics product from the lab's SaaS templates, in the workspace
- * "Paperplane". Every number, name and date here is made up, fixed and
- * shared by `svelte-app` and `astro-app`, so any page can be compared side
- * by side. Nothing in here is random, so the demo looks the same on every
- * visit.
+ * Example data for the demo admin app in both boilerplates (app-blocks.md, "The demo app").
+ * Every number, name and date is made up, fixed and shared by svelte-app and astro-app, so
+ * pages can be compared side by side. Nothing here is random.
  */
 
-/** What a member can do in the workspace. */
 export type MemberRole = "Owner" | "Admin" | "Member" | "Viewer";
 
-/** Where a member stands: signed in, asked to join, or kept out. */
 export type MemberStatus = "Active" | "Invited" | "Suspended";
 
-/** How a member signs in. */
 export type SignInMethod = "Email" | "Google" | "GitHub";
 
 export type Member = {
@@ -41,7 +34,6 @@ export const workspaces = [
 
 export const currentWorkspaceId = "ws_paperplane";
 
-/** Who's signed in in the demo. */
 export const currentUser = {
 	name: "Maya Fernandes",
 	email: "maya@paperplane.app",

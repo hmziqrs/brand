@@ -1,4 +1,3 @@
-<!-- A small grey word for a kind of thing: "Latest release", "Contact". -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 

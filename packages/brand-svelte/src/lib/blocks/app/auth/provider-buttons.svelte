@@ -1,8 +1,3 @@
-<!--
-  The outside ways to sign in: full-width outline buttons with the provider's
-  logo, each one a link, so no JavaScript is needed to start one. While one
-  has been chosen it turns a spinner and the others stand down.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import { Button } from "$brand/ui/button/index.js";
@@ -17,7 +12,6 @@
 		class?: string;
 	} = $props();
 
-	// Set the moment one is chosen; the navigation that follows takes over.
 	let busyId = $state<string | undefined>();
 </script>
 

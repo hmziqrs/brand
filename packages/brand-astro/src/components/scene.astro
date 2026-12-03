@@ -1,16 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Pause, Play } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
 import type { SceneKind } from "@hmziq/brand-core/motion/scenes";
-
-/*
- * An optional 3D scene. three.js only downloads when a scene is on the
- * page, so pages without one don't pay for it. The box sets the size: give
- * it an aspect ratio or a height. The picture is decorative and hidden from
- * screen readers; the pause button is not.
- */
 
 interface Props extends Omit<HTMLAttributes<"div">, "children"> {
   /** Beside the words in a hero: lattice, network, layers. In a thin band: helix, tiles, thread. */
@@ -63,30 +56,29 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
 </div>
 
 <script>
-  // The way Starwind's own components run: find elements by their data
-  // attributes, initialize them, and do it again after a view transition.
   import { canRunScenes } from "@hmziq/brand-core/motion/scenes/support";
   import type { SceneHandle, SceneKind } from "@hmziq/brand-core/motion/scenes";
+  import { mountEach } from "@hmziq/brand-core/page";
 
+  // The pause button's delegated listener finds a scene's handle here.
   const scenes = new WeakMap<HTMLElement, SceneHandle>();
-  // Roots this script has already initialized. `astro:page-load` fires for
-  // the first page too when a site uses the <ClientRouter />, and the
-  // top-level pass below runs there as well; the guard makes the overlap a
-  // no-op instead of a second mount.
-  const started = new WeakSet<HTMLElement>();
 
   function showFallback(root: HTMLElement) {
     root.querySelector<HTMLElement>("[data-scene-fallback]")?.removeAttribute("hidden");
   }
 
   function init(root: HTMLElement) {
-    if (started.has(root)) return;
-    started.add(root);
+    let gone = false;
+    const stop = () => {
+      gone = true;
+      scenes.get(root)?.dispose();
+      scenes.delete(root);
+    };
     const host = root.querySelector<HTMLElement>("[data-scene-host]");
-    if (!host) return;
+    if (!host) return stop;
     if (!canRunScenes()) {
       showFallback(root);
-      return;
+      return stop;
     }
     const kind = root.dataset.sceneKind as SceneKind;
     const { sceneSeed: seed, sceneStill, sceneSettings } = root.dataset;
@@ -94,7 +86,7 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
     import("@hmziq/brand-core/motion/scenes")
       .then(({ mountScene }) => {
         // The page can have been swapped out while the chunk loaded.
-        if (!root.isConnected) return;
+        if (gone || !root.isConnected) return;
         const handle = mountScene(host, kind, {
           seed,
           still: sceneStill !== undefined,
@@ -108,22 +100,10 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
         if (handle.moving) root.querySelector<HTMLElement>("[data-scene-pause]")?.removeAttribute("hidden");
       })
       .catch(() => showFallback(root));
+    return stop;
   }
 
-  // A site with view transitions reruns the loop below on every navigation:
-  // astro:page-load fires after each swap (and once for the first page).
-  // A site without them never fires the event at all, so the scenes on the
-  // first page are initialized here too — the script is a module, deferred
-  // until the document is parsed.
-  for (const root of document.querySelectorAll<HTMLElement>("[data-slot='scene']")) init(root);
-
-  document.addEventListener("astro:page-load", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='scene']")) init(root);
-  });
-
-  document.addEventListener("astro:before-swap", () => {
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='scene']")) scenes.get(root)?.dispose();
-  });
+  mountEach<HTMLElement>("[data-slot='scene']", init);
 
   document.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-scene-pause]");

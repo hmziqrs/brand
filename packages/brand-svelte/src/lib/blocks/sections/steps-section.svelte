@@ -1,5 +1,3 @@
-<!-- A how-it-works section: a SectionHead, then numbered StepCards, each with a live demo, on the wide
-     Container. Anything passed as children follows the steps inside the same section. -->
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";

@@ -5,13 +5,13 @@
  * picture it names. Both kits' release pieces read these.
  */
 
-/** One change: a line, or a line with nested lines under it. */
+import { formatDate } from "./format";
+import type { Tone } from "./tones";
+
 export type ChangeItem = string | { text: string; sub: readonly string[] };
 
-/** One kind of change in a release, with its changes. */
 export type ChangeGroup = readonly [kind: string, items: readonly ChangeItem[]];
 
-/** A release as the changelog helpers read it. */
 export type ChangeRelease = { v: string; date: string; title?: string; groups: readonly ChangeGroup[] };
 
 /** Which part of a picture each change names: version, then kind, then one part (or null) per change. */
@@ -20,22 +20,29 @@ export type ChangeSpots = Record<string, Record<string, readonly (string | null)
 /** A run of a change's words: plain, `code`, **bold** (with its own runs) or a [link](href). */
 export type ChangeSegment = { kind: "text" | "code" | "bold" | "link"; value: string; href?: string; inner?: ChangeSegment[] };
 
-/** The order kinds take in filters, when a changelog has them. */
-export const KIND_ORDER = ["Added", "Changed", "Fixed", "Removed", "Blog", "CI", "Tests", "Features"];
+/** The order kinds take in filters, when a changelog has them: Keep a Changelog's six first, then this kit's own. */
+export const KIND_ORDER = ["Added", "Changed", "Deprecated", "Removed", "Fixed", "Security", "Blog", "CI", "Tests", "Features"];
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** The color of each kind of change, one per kind on every page. Kinds not listed take a Tag's default. */
+export const KIND_TONE: Record<string, Tone> = {
+	Added: "green",
+	Changed: "blue",
+	Deprecated: "warning",
+	Removed: "red",
+	Fixed: "yellow",
+	Security: "info",
+	Blog: "pink",
+	CI: "teal",
+	Tests: "purple",
+	Features: "orange",
+};
 
 /** "2026-11-03" as "Nov 3, 2026"; a date with no day ("2026-11-XX") as "Nov 2026". */
-export function dateLabel(iso: string): string {
-	const [y, m, d] = iso.split("-");
-	const month = MONTHS[Number(m) - 1] ?? m;
-	return /^\d+$/.test(d ?? "") ? `${month} ${Number(d)}, ${y}` : `${month} ${y}`;
-}
+export const dateLabel = (iso: string): string => formatDate(iso);
 
 /** The date for a `<time datetime>`, without a placeholder day. */
 export const dateTime = (iso: string): string => iso.replace(/-X+$/, "");
 
-/** A change's own line. */
 export const itemText = (item: ChangeItem): string => (typeof item === "string" ? item : item.text);
 
 /** A line without its marks: bold, code and links as plain words. */
@@ -48,10 +55,8 @@ export const plainText = (s: string): string =>
 /** Every word of a change, nested lines too, for search. */
 export const itemWords = (item: ChangeItem): string => (typeof item === "string" ? plainText(item) : [item.text, ...item.sub].map(plainText).join(" "));
 
-/** How many changes a release has. */
 export const changeCount = (release: ChangeRelease): number => release.groups.reduce((n, [, items]) => n + items.length, 0);
 
-/** How many changes of one kind a list of releases has. */
 export const kindCount = (releases: readonly ChangeRelease[], kind: string): number =>
 	releases.reduce((n, r) => n + r.groups.filter(([k]) => k === kind).reduce((m, [, items]) => m + items.length, 0), 0);
 

@@ -1,8 +1,3 @@
-<!--
-  The circles every ring picture is made of: faint lines from --line, one of
-  them the accent color, maybe with a dot where it ends. rings.css in core
-  reads data-move and the --ring-* variables on each part.
--->
 <script lang="ts">
 	import { styleText } from "$brand/utils.js";
 	import type { Arc, Move, RingMove } from "@hmziq/brand-core/motion/rings";
@@ -25,7 +20,6 @@
 		moves?: RingMove[];
 	} = $props();
 
-	/** The attributes rings.css reads: which way it moves, and its timing. */
 	function moving(m?: Move): Record<string, unknown> {
 		return m ? { "data-move": m.kind, style: styleText(m.vars) } : {};
 	}

@@ -1,8 +1,5 @@
-<!-- The head of a feature section: a mono oxide kicker, a big title (one phrase of it can be oxide) and
-     a lede in the page's own color. split puts the lede and any aside (a button, a switch) at the
-     right on wide screens, stack keeps them under the title, center centres everything. md is the
-     smaller head of a part inside a section, an h3 by default. -->
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 
@@ -51,7 +48,7 @@
 	)}
 >
 	<div class={cn("min-w-0", layout === "center" && "flex flex-col items-center")}>
-		{#if kicker}<p class="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">{kicker}</p>{/if}
+		{#if kicker}<p class={type.kicker}>{kicker}</p>{/if}
 		<svelte:element
 			this={as ?? (size === "lg" ? "h2" : "h3")}
 			class={cn(

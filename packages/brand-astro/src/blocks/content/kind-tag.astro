@@ -1,25 +1,25 @@
 ---
-import Tag from "$brand/components/tag.astro";
+import { KIND_TONE } from "@hmziq/brand-core/changelog";
 import type { Tone } from "@hmziq/brand-core/tones";
-import { kindTone, type ChangeKind } from "./types";
+import type { Root } from "#brand/types.ts";
+import Tag from "#brand/components/tag.astro";
+import type { ChangeKind } from "./types";
 
-/*
- * A release's kind of change as a tag: Added, Changed, Fixed… Each kind
- * keeps one color on every page. The lab's colors are the default; pass
- * `tone` to pick your own.
- */
+type Props = Root<
+  "span",
+  {
+    /** A Keep a Changelog kind (Added, Changed, Deprecated, Removed, Fixed, Security) or the kit's own; each keeps one color everywhere. */
+    kind: ChangeKind;
+    count?: number;
+    /** Overrides the kind's color. */
+    tone?: Tone;
+  }
+>;
 
-interface Props {
-  kind: ChangeKind;
-  /** How many changes of this kind the release has, shown after the word. */
-  count?: number;
-  tone?: Tone;
-}
-
-const { kind, count, tone } = Astro.props;
+const { kind, count, tone, ...rest } = Astro.props;
 ---
 
-<Tag tone={tone ?? kindTone[kind]}>
+<Tag tone={tone ?? KIND_TONE[kind]} data-kind={kind} {...rest}>
   {kind}
   {count !== undefined && ` ${count}`}
 </Tag>

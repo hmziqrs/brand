@@ -1,9 +1,3 @@
-<!--
-  CornerRings that re-tune instead of redrawing: when the seed changes, each
-  ring turns the short way to its new angle, its gap grows or shrinks, and
-  the oxide accent and its dot hand over to their new ring. Instant for
-  reduced motion.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";

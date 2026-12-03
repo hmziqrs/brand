@@ -1,0 +1,38 @@
+---
+/*
+ * A platform's glyph from core's social registry: a Simple Icons logo
+ * (size-3.5), a Lucide line icon (size-4), or the platform's name written
+ * out (LinkedIn). Decorative by default; give `label` when it stands alone.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { Link as LinkIcon, Mail, Rss } from "@lucide/astro";
+import { socialIcon, type SocialPlatform } from "@hmziq/brand-core/social";
+import { cn } from "#brand/utils.ts";
+import BrandIcon from "./brand-icon.astro";
+
+type Props = Omit<HTMLAttributes<"span">, "children"> & {
+  platform: SocialPlatform;
+  /** A name for screen readers when the glyph stands alone. A written name needs none. */
+  label?: string;
+};
+
+const { platform, label, class: className, ...rest } = Astro.props;
+const glyph = socialIcon(platform);
+const lines = { mail: Mail, rss: Rss, link: LinkIcon } as const;
+const Line = glyph.kind === "line" ? lines[glyph.icon] : undefined;
+---
+
+<span
+  data-slot="social-icon"
+  data-platform={platform}
+  data-kind={glyph.kind}
+  role={label && glyph.kind !== "name" ? "img" : undefined}
+  aria-label={glyph.kind !== "name" ? label : undefined}
+  aria-hidden={label || glyph.kind === "name" ? undefined : "true"}
+  class={cn("inline-flex shrink-0 items-center", glyph.kind === "name" && "text-sm font-medium", className)}
+  {...rest}
+>
+  {glyph.kind === "logo" && <BrandIcon icon={{ path: glyph.path }} class={glyph.size} />}
+  {Line && <Line class="lucide size-4" aria-hidden="true" />}
+  {glyph.kind === "name" && glyph.text}
+</span>

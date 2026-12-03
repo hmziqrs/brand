@@ -1,10 +1,3 @@
-<!--
-  A column header that sorts: a th that says which way it's pointing
-  (aria-sort) and holds the link that turns the sort, so it works with no
-  JavaScript. The arrow follows the state; an unsorted column shows the
-  both-ways chevrons. Anything that shares the cell — the select-all
-  checkbox of a selection column — comes in through the `leading` snippet.
--->
 <script lang="ts">
 	import ArrowDown from "@lucide/svelte/icons/arrow-down";
 	import ArrowUp from "@lucide/svelte/icons/arrow-up";

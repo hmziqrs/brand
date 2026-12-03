@@ -6,9 +6,8 @@ import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeome
 import { FAINT, line, movePoints, moveSegments, type SceneBuilder } from "./stage"
 
 /*
- * A twisting ribbon, from the band on the oxlabs home page: two edges, one
- * in orange, joined by faint rungs. The twist runs along it. Made for a thin
- * band across the page; it runs past both edges at any width.
+ * A twisting ribbon: two edges, one in orange, joined by faint rungs; the twist runs along it.
+ * Made for a thin band; it runs past both edges at any width.
  */
 
 const POINTS = 420

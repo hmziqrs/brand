@@ -1,4 +1,3 @@
-<!-- A smaller command with an icon copy button, for a step in a list. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Command from "./command.svelte";

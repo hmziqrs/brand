@@ -1,32 +1,23 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 import PastReleases from "./past-releases.astro";
 import type { Release } from "./types";
 
-/*
- * The changelog's timeline: one release per line, an orange ring lined up
- * with each version heading and a line joining them down the page. Newest
- * first. The latest release usually stands apart above it, so it is not in
- * the timeline's list — drop it from what you pass, or let `skip` take it.
- * `rail` is the long page's timeline instead: thin rings, the latest one
- * filled, and a line that fills with oxide down to where you read, each
- * ring it passes turning oxide. A function child, `(release, index) =>
- * markup`, sets what each release shows; PastReleases when left out. With
- * `rail`, each line is a `[data-release]` a changelog block can narrow.
- */
+type Props = Root<
+  "ol",
+  {
+    releases: Release[];
+    /** How many releases from the top to leave out (shown elsewhere). */
+    skip?: number;
+    /** A line down the side that fills as you read, with a node per release. */
+    rail?: boolean;
+    /** The version whose node is filled. */
+    latest?: string;
+  }
+>;
 
-interface Props {
-  releases: Release[];
-  /** How many releases to skip off the front, for the one shown above. */
-  skip?: number;
-  /** Thin rings on a line that fills as you scroll. */
-  rail?: boolean;
-  /** The version whose ring is filled, with `rail`. */
-  latest?: string;
-  class?: string;
-}
-
-const { releases, skip = 0, rail = false, latest, class: className } = Astro.props;
+const { releases, skip = 0, rail = false, latest, class: className, ...rest } = Astro.props;
 
 const list = releases.slice(skip);
 const custom = Astro.slots.has("default");
@@ -35,7 +26,7 @@ const items = custom ? await Promise.all(list.map((release, i) => Astro.slots.re
 
 {
   rail ? (
-    <ol data-slot="release-timeline" data-variant="rail" class={cn("relative", className)}>
+    <ol data-slot="release-timeline" data-variant="rail" class={cn("relative", className)} {...rest}>
       <span aria-hidden="true" data-rail="track" class="absolute left-[calc(0.40625rem-0.5px)] w-px bg-border" style="top:0px;height:0px" />
       <span aria-hidden="true" data-rail="fill" class="absolute left-[calc(0.40625rem-0.5px)] w-px bg-primary" style="top:0px;height:0px" />
       {list.map((release, i) => (
@@ -53,7 +44,7 @@ const items = custom ? await Promise.all(list.map((release, i) => Astro.slots.re
       ))}
     </ol>
   ) : (
-    <ol data-slot="release-timeline" class={cn("flex flex-col", className)}>
+    <ol data-slot="release-timeline" class={cn("flex flex-col", className)} {...rest}>
       {list.map((release, i) => (
         <li
           class={cn(
@@ -70,9 +61,9 @@ const items = custom ? await Promise.all(list.map((release, i) => Astro.slots.re
 }
 
 <script>
-  const seen = new WeakSet<HTMLElement>();
-  let raf = 0;
+  import { mountEach } from "@hmziq/brand-core/page";
 
+  /** Lays the rail's track and fill between the first and last visible node, filled down to the reading line. */
   function measure(ol: HTMLElement) {
     const nodes = [...ol.querySelectorAll<HTMLElement>("[data-node]")].filter((n) => n.getClientRects().length > 0);
     if (!nodes.length) return;
@@ -92,27 +83,25 @@ const items = custom ? await Promise.all(list.map((release, i) => Astro.slots.re
     nodes.forEach((n, i) => n.toggleAttribute("data-passed", ys[i] <= reading));
   }
 
-  const rails = () => document.querySelectorAll<HTMLElement>("[data-slot='release-timeline'][data-variant='rail']");
-  const kick = () => {
-    if (!raf)
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        rails().forEach(measure);
-      });
-  };
-  const ro = new ResizeObserver(kick);
-
-  function wire() {
-    for (const ol of rails()) {
-      if (seen.has(ol)) continue;
-      seen.add(ol);
-      ro.observe(ol);
-    }
+  mountEach<HTMLElement>("[data-slot='release-timeline'][data-variant='rail']", (ol) => {
+    let raf = 0;
+    const kick = () => {
+      if (!raf)
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          measure(ol);
+        });
+    };
+    const ro = new ResizeObserver(kick);
+    ro.observe(ol);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
     kick();
-  }
-
-  window.addEventListener("scroll", kick, { passive: true });
-  window.addEventListener("resize", kick);
-  document.addEventListener("astro:page-load", wire);
-  wire();
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", kick);
+    };
+  });
 </script>

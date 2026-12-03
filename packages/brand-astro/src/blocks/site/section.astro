@@ -1,0 +1,67 @@
+---
+import { slug } from "@hmziq/brand-core/scroll-spy";
+import { cn } from "#brand/utils.ts";
+import type { Layout, Link, Root, Width } from "#brand/types.ts";
+import BandArcs from "#brand/components/band-arcs.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import Container from "./container.astro";
+
+type Props = Root<
+  "section",
+  {
+    /** "wide" lines up with the header and footer (the default); "narrow" is the reading measure. */
+    width?: Width;
+    /** A full-width band: "orange" for the closing call to action (band arcs on the right, one per page), "gray" for numbers or cards. */
+    band?: "orange" | "gray";
+    /** The section's h2, through SectionHead. */
+    title?: string;
+    /** The part of the title in oxide. */
+    accent?: string;
+    /** A short line over the h2. */
+    kicker?: string;
+    lede?: string;
+    /** How the head sits: title and lede side by side ("split"), stacked or centered. */
+    layout?: Layout;
+    /** An arrow link in the head's aside. */
+    more?: Link;
+    /** A thin line over the section's content. */
+    rule?: boolean;
+  }
+>;
+
+const { width = "wide", band, title, accent, kicker, lede, layout = "split", more, rule = false, id, class: className, "data-slot": slot = "section", "aria-labelledby": labelledBy, ...rest } = Astro.props as Props & { "data-slot"?: string };
+
+/** The heading's id: the section's own id with "-title", else the title's slug. */
+const headId = title ? (id ? `${id}-title` : slug(title)) : undefined;
+const labelled = labelledBy ?? headId;
+const aside = Astro.slots.has("aside");
+---
+
+<section
+  data-slot={slot}
+  data-band={band}
+  id={id}
+  aria-labelledby={labelled}
+  class={cn(
+    band === "orange" && "band-orange relative overflow-hidden py-16 md:py-24",
+    band === "gray" && "band-gray py-16 md:py-24",
+    className,
+  )}
+  {...rest}
+>
+  {band === "orange" && <BandArcs />}
+  <Container size={width === "narrow" ? "narrow" : "wide"} class={cn(band === "orange" && "relative")}>
+    <div class={cn("flex flex-col gap-10", rule && "border-t pt-10")}>
+      {
+        title ? (
+          <SectionHead id={headId} title={title} accent={accent} kicker={kicker} lede={lede} layout={layout} more={more}>
+            {aside && <slot name="aside" slot="aside" />}
+          </SectionHead>
+        ) : (
+          aside && <div class="min-w-0"><slot name="aside" /></div>
+        )
+      }
+      <slot />
+    </div>
+  </Container>
+</section>

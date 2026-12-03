@@ -1,14 +1,8 @@
 ---
 import { SquareTerminal } from "@lucide/astro";
-import { cn } from "$brand/utils";
-
-/*
- * A terminal window. It's always dark, like a real terminal, on light pages
- * too: `dark` switches every token inside it.
- */
+import { cn } from "#brand/utils.ts";
 
 interface Props {
-  /** The window's title, shown next to the terminal icon. */
   title: string;
   class?: string;
 }

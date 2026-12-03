@@ -1,13 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
-import { Skeleton } from "$brand/starwind/skeleton";
-
-/*
- * A skeleton for a run of text: `lines` lines of it, the last one shorter,
- * the same height and spacing as the paragraph it stands for so nothing
- * shifts when the text arrives.
- */
+import { cn } from "#brand/utils.ts";
+import { Skeleton } from "#brand/starwind/skeleton/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   lines?: number;

@@ -1,9 +1,3 @@
-<!--
-  A short message that sits in the page: a tip, a caveat, a warning. Built on
-  shadcn-svelte's Alert, with no fill. The color goes on the icon and the
-  line only; the text stays neutral so it's as easy to read as the page
-  around it. It's a note, not an alert: screen readers read it in place.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import CircleCheck from "@lucide/svelte/icons/circle-check";

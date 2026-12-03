@@ -1,7 +1,5 @@
-<!-- A full-width band of material that drifts slowly and shifts under the cursor, with a frosted panel
-     of words on it: a kicker, a title, a lede, square-bulleted points and the actions. The panel sits
-     right or left in the wide Container; the material holds still for reduced motion. -->
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
@@ -59,7 +57,7 @@
 	<div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_55%,transparent),transparent_22%,transparent_78%,color-mix(in_oklab,var(--background)_70%,transparent))]"></div>
 	<Container size="wide" class={cn("flex py-24", align === "right" ? "justify-end" : "justify-start")}>
 		<Glass variant="frost" grain class="w-full max-w-[560px] rounded-3xl p-7 sm:p-10">
-			{#if kicker}<p class="font-mono text-[11px] tracking-[0.14em] text-primary uppercase">{kicker}</p>{/if}
+			{#if kicker}<p class={type.kicker}>{kicker}</p>{/if}
 			{#if title}<h3 class={cn("text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] font-medium tracking-[-0.035em] text-balance", kicker && "mt-4")}>{title}</h3>{/if}
 			{#if lede}<p class="mt-5 text-xl leading-snug text-foreground">{lede}</p>{/if}
 			{#if points?.length}

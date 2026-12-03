@@ -1,9 +1,3 @@
-<!--
-  Loading rows for inside a table body: the header stays visible while the
-  rows wait. Each cell is the width of the column it stands for, so nothing
-  shifts when the data arrives. Decorative — the surrounding loading state
-  carries the accessible story.
--->
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { Cell, Row } from "$brand/ui/table/index.js";
@@ -19,8 +13,8 @@
 		class?: string;
 	} = $props();
 
-	// Widths come as data, so they go inline: no class names are built at
-	// render time for Tailwind to miss.
+	// Widths come as data, so they go inline: no class names are built at render time
+	// for Tailwind to miss.
 	const widths = $derived(columns.map((width) => `width: ${width}`));
 </script>
 

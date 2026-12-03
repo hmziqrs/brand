@@ -1,13 +1,10 @@
-// kits.md, the pieces roster: `bun run check:parity` fails when a piece in
-// scripts/pieces.json is missing from either kit, from either kit's stories
-// or gallery, or from either registry. A piece can be marked "not yet" while
-// its plan is in progress.
-//
-// Pieces with no story of their own (internal helpers, parts always shown
-// inside another piece) carry null and are checked by file only.
+// Fails when a scripts/pieces.json piece is missing from either kit (source, stories or gallery) or either registry.
+// `not yet` pieces are skipped; pieces with a null story are checked by file only.
+// `pending: "svelte" | "astro"` pieces exist in one kit only for now: the pending kit's side is skipped and counted.
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { blankTemplateLiterals, stripBlockComments } from "./registry-lib.ts";
 
 type Piece = {
   name: string;
@@ -18,14 +15,14 @@ type Piece = {
   svelteItem: string;
   astroItem: string;
   astroFile?: string;
+  pending?: "svelte" | "astro";
 };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const roster: Piece[] = JSON.parse(readFileSync(join(root, "scripts/pieces.json"), "utf8")).pieces;
 const NOT_YET = "not yet";
 
-// Storybook's own id rules, so the ids we read from source match the ones the
-// built Storybooks serve: sanitize(title) + "--" + sanitize(story name).
+// Storybook id = sanitize(title) + "--" + sanitize(story name), as the built Storybooks serve it.
 const sanitize = (text: string): string =>
   text
     .toLowerCase()
@@ -43,7 +40,6 @@ function* files(dir: string): Generator<string> {
   }
 }
 
-/** The Astro kit's /kit gallery anchors, read from its gallery pages. */
 function astroAnchors(): Set<string> {
   const anchors = new Set<string>();
   for (const file of files(join(root, "boilerplates/astro-app/src/pages/kit"))) {
@@ -53,7 +49,6 @@ function astroAnchors(): Set<string> {
   return anchors;
 }
 
-/** A kit's registry item names, from its registry.json. */
 function registryItems(path: string): Set<string> {
   const file = join(root, path);
   if (!existsSync(file)) return new Set();
@@ -63,9 +58,7 @@ function registryItems(path: string): Set<string> {
 
 const problems: string[] = [];
 
-/** The meta title of a stories file: an inline literal, or a module const
- * passed into defineMeta by shorthand (title indirection the file itself
- * reuses, e.g. to build story links). */
+/** Meta title of a stories file: an inline literal, or a const passed to defineMeta by shorthand. */
 function metaTitle(source: string): string | undefined {
   const inline = source.match(/\btitle:\s*['"](.+?)['"]/)?.[1];
   if (inline) return inline;
@@ -85,7 +78,6 @@ function metaTitle(source: string): string | undefined {
   return undefined;
 }
 
-/** The Svelte kit's story ids, read from the *.stories.svelte files. */
 function svelteStoryIds(): Set<string> {
   const ids = new Set<string>();
   for (const file of files(join(root, "packages/brand-svelte/src/lib"))) {
@@ -109,53 +101,84 @@ const svelteRegistry = registryItems("packages/brand-svelte/registry.json");
 const astroRegistry = registryItems("packages/brand-astro/registry.json");
 
 const seen = new Set<string>();
+const pending = { svelte: 0, astro: 0 };
 for (const piece of roster) {
   if (seen.has(piece.name)) problems.push(`${piece.name}: listed twice in the roster`);
   seen.add(piece.name);
 
-  // A piece whose plan is still in progress is listed with every field
-  // "not yet" (app-blocks.md phase 0); nothing of it exists to check yet.
-  if (piece.svelteFile === NOT_YET) continue;
+  // `not yet` pieces list every field as "not yet"; nothing to check. A piece pending in Svelte has no Svelte file yet.
+  if (piece.svelteFile === NOT_YET && piece.pending !== "svelte") continue;
+  if (piece.pending) pending[piece.pending]++;
+  const svelteSide = piece.pending !== "svelte";
+  const astroSide = piece.pending !== "astro";
 
-  const file = join(root, "packages/brand-svelte/src/lib", piece.svelteFile ?? "");
-  if (!piece.svelteFile || !existsSync(file)) {
-    problems.push(`${piece.name}: missing from the Svelte kit (${piece.svelteFile ?? "no file recorded"})`);
+  if (svelteSide) {
+    const file = join(root, "packages/brand-svelte/src/lib", piece.svelteFile ?? "");
+    if (!piece.svelteFile || !existsSync(file)) {
+      problems.push(`${piece.name}: missing from the Svelte kit (${piece.svelteFile ?? "no file recorded"})`);
+    }
+    if (piece.svelte && piece.svelte !== NOT_YET && !svelteStories.has(piece.svelte)) {
+      problems.push(`${piece.name}: no Svelte story ${piece.svelte}`);
+    }
+    if (piece.svelteItem && piece.svelteItem !== NOT_YET && !svelteRegistry.has(piece.svelteItem)) {
+      problems.push(`${piece.name}: no Svelte registry item ${piece.svelteItem}`);
+    }
+  } else if (!piece.astroFile || piece.astroFile === NOT_YET) {
+    problems.push(`${piece.name}: pending in Svelte, so it needs its Astro file in astroFile`);
   }
-  // The Astro kit's file for the piece, derived the way the registry
-  // generator derives it (generate-registries.ts): `astroFile` when the
-  // piece records one, else the Svelte path with its extension swapped. A
-  // story file has no Astro twin to check — stories never ship (the table
-  // recipe is a pattern, not an installable piece).
-  const astroFile = piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro");
-  if (astroFile && !astroFile.endsWith(".stories.astro") && !existsSync(join(root, "packages/brand-astro/src", astroFile))) {
-    problems.push(`${piece.name}: missing from the Astro kit (${astroFile})`);
-  }
-  if (piece.svelte && piece.svelte !== NOT_YET && !svelteStories.has(piece.svelte)) {
-    problems.push(`${piece.name}: no Svelte story ${piece.svelte}`);
-  }
-  if (piece.astro && piece.astro !== NOT_YET && !astroGallery.has(piece.astro.replace(/^piece-/, ""))) {
-    problems.push(`${piece.name}: no Astro gallery anchor ${piece.astro}`);
-  }
-  if (piece.svelteItem && piece.svelteItem !== NOT_YET && !svelteRegistry.has(piece.svelteItem)) {
-    problems.push(`${piece.name}: no Svelte registry item ${piece.svelteItem}`);
-  }
-  if (piece.astroItem && piece.astroItem !== NOT_YET && !astroRegistry.has(piece.astroItem)) {
-    problems.push(`${piece.name}: no Astro registry item ${piece.astroItem}`);
+
+  if (astroSide) {
+    // Astro file: `astroFile` when recorded, else the Svelte path with its extension swapped. Stories have no Astro twin.
+    const astroFile = piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro");
+    if (astroFile && astroFile !== NOT_YET && !astroFile.endsWith(".stories.astro") && !existsSync(join(root, "packages/brand-astro/src", astroFile))) {
+      problems.push(`${piece.name}: missing from the Astro kit (${astroFile})`);
+    }
+    if (piece.astro && piece.astro !== NOT_YET && !astroGallery.has(piece.astro.replace(/^piece-/, ""))) {
+      problems.push(`${piece.name}: no Astro gallery anchor ${piece.astro}`);
+    }
+    if (piece.astroItem && piece.astroItem !== NOT_YET && !astroRegistry.has(piece.astroItem)) {
+      problems.push(`${piece.name}: no Astro registry item ${piece.astroItem}`);
+    }
   }
 }
 
-// The other direction: every story the Svelte kit ships belongs to a piece in
-// the roster ("every new piece goes into scripts/pieces.json").
+// Reverse direction: every shipped story belongs to a roster piece.
 const rosterTitles = new Set(roster.filter((p) => p.svelte && p.svelte !== NOT_YET).map((p) => p.svelte.split("--")[0]));
 for (const id of svelteStories) {
   if (!rosterTitles.has(id.split("--")[0])) problems.push(`Svelte story ${id} is not in the roster`);
 }
 
-// And the same for the Astro gallery: every `piece-…` anchor it carries
-// belongs to a piece in the roster, so a stray or renamed anchor is caught.
+// Same for Astro gallery anchors (`piece-…`): a stray or renamed anchor fails.
 const rosterAnchors = new Set(roster.filter((p) => p.astro && p.astro !== NOT_YET).map((p) => p.astro.replace(/^piece-/, "")));
 for (const anchor of astroGallery) {
   if (!rosterAnchors.has(anchor)) problems.push(`Astro gallery anchor ${anchor} is not in the roster`);
+}
+
+// Kit imports: `#brand/<path under packages/brand-astro/src>` with an explicit extension, never the old `$brand` alias.
+// `@hmziq/brand-astro/<path>` (a consumer importing the package directly) needs the extension too: exports map files, not folders.
+const IMPORT_ROOTS = ["packages/brand-astro/src", "boilerplates/astro-app/src", "apps/site/src"];
+const IMPORT_FILES = /\.(astro|ts|tsx|js|mjs|mts|css|md|mdx)$/;
+const importPattern =
+  /(?:import|export)[^'"`]*from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']|@plugin\s+["']([^"']+)["']|(?<![@\w])import\s+["']([^"']+)["']/g;
+for (const dir of IMPORT_ROOTS) {
+  for (const file of files(join(root, dir))) {
+    if (!IMPORT_FILES.test(file) || file.includes("/node_modules/")) continue;
+    const raw = readFileSync(file, "utf8");
+    if (!raw.includes("brand")) continue;
+    const source = blankTemplateLiterals(stripBlockComments(raw));
+    const where = file.slice(root.length);
+    for (const match of source.matchAll(importPattern)) {
+      const spec = match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5];
+      if (!spec) continue;
+      if (spec.startsWith("$brand")) {
+        problems.push(`${where}: imports "${spec}"; use "#brand/<path with extension>" (bun scripts/codemods/brand-imports.ts --root ${dir})`);
+        continue;
+      }
+      const kit = spec.startsWith("#brand/") || (spec.startsWith("@hmziq/brand-astro/") && !spec.startsWith("@hmziq/brand-astro/integration"));
+      const last = spec.split("?")[0].split("/").pop() ?? "";
+      if (kit && !/\.[a-z0-9]+$/i.test(last)) problems.push(`${where}: imports "${spec}" without a file extension`);
+    }
+  }
 }
 
 const byGroup: Record<string, number> = {};
@@ -171,3 +194,6 @@ console.log(
     .map(([group, count]) => `${count} ${group}`)
     .join(", ")}), ${svelteStories.size} Svelte stories.`,
 );
+if (pending.svelte || pending.astro) {
+  console.log(`Pending: ${pending.svelte} Astro-only (Svelte side skipped), ${pending.astro} Svelte-only (Astro side skipped).`);
+}

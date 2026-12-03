@@ -1,8 +1,3 @@
-<!--
-  The ring: the brand's bullet. It marks a status, a note, a list item, or
-  the current item in a list. It takes the text color; give it one with
-  `text-primary`, `text-green`, and so on.
--->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 

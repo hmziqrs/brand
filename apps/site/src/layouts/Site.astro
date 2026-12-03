@@ -1,55 +1,36 @@
 ---
 import "../styles/app.css";
-import BandArcs from "$brand/components/band-arcs.astro";
-import NavBar from "$brand/components/nav-bar.astro";
-import SiteFooter from "$brand/components/site-footer.astro";
-import ButtonLink from "$brand/blocks/site/button-link.astro";
-import Container from "$brand/blocks/site/container.astro";
-import SiteHead from "$brand/blocks/site/site-head.astro";
-import ThemeToggle from "../components/theme-toggle.astro";
-import { links } from "../lib/links";
+import BandArcs from "#brand/components/band-arcs.astro";
+import NavBar from "#brand/components/nav-bar.astro";
+import SiteFooter from "#brand/components/site-footer.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import Container from "#brand/blocks/site/container.astro";
+import SiteHead from "#brand/blocks/site/site-head.astro";
+import { site } from "#brand/site.ts";
 
 interface Props {
   title: string;
   description: string;
-  /** The closing orange band. The 404 page leaves it out. */
   closing?: boolean;
 }
 
 const { title, description, closing = true } = Astro.props;
 const path = Astro.url.pathname;
-const url = new URL(path, Astro.site).href;
-const pages = [
-  { label: "Recipe", href: "/recipe/" },
-  { label: "Rules", href: "/rules/" },
-  { label: "Stack", href: "/stack/" },
-  { label: "Media", href: "/media/" },
-  { label: "Promos", href: "/promos/" },
-];
 const next = [
   { label: "Read the recipe", href: "/recipe/" },
   { label: "Read my rules", href: "/rules/" },
 ].filter((n) => n.href !== path);
 ---
 
-<html lang="en" class="dark">
+<html lang={site.lang} class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SiteHead site="hmziq" title={title} description={description} url={url} />
+    <SiteHead title={title} description={description}/>
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <script is:inline>
-      (function () {
-        try {
-          if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark");
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body class="bg-background text-foreground">
-    <NavBar site="hmziq" maker="brand" links={pages.map((p) => ({ ...p, current: path === p.href }))} cta={{ label: "Build your own", href: "/recipe/" }} github={links.github} size="wide" class="fixed inset-x-0 top-0 border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150">
-      <ThemeToggle slot="extra" />
-    </NavBar>
+    <NavBar rowClass="h-16" class="fixed inset-x-0 top-0 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150" />
 
     <main class="pt-16"><slot /></main>
 
@@ -67,6 +48,6 @@ const next = [
       )
     }
 
-    <SiteFooter site="hmziq" size="wide" legal="© 2026 hmziq." columns={[{ title: "This site", links: pages }, { title: "The kit", links: [{ label: "Components", href: links.pieces }, { label: "Rules file", href: links.rules }, { label: "Source", href: links.github }] }]} />
+    <SiteFooter />
   </body>
 </html>

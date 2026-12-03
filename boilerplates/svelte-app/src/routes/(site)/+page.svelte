@@ -1,7 +1,4 @@
 <script lang="ts">
-	// The landing page for a product site: ProductHero centered over a
-	// MaterialWash, a catalog, the steps and the stat tiles. Every word is
-	// example copy (lib/example.ts): replace it with the project's own.
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { siGithub } from 'simple-icons';
 	import SiteHead from '$brand/blocks/site/site-head.svelte';
@@ -25,14 +22,14 @@
 </script>
 
 <SiteHead
-	site="freeoxide"
-	title="svelte-app — a hmziq site"
-	description="The SvelteKit starter for hmziq sites: the theme, the brand kit, a product landing page and the content pages."
+	site="svelte-app"
+	title="svelte-app · an example site"
+	description="The SvelteKit starter for sites built with the kit: the theme, the brand kit, a product landing page and the content pages."
 	url="https://example.com/"
 />
 
 <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} lede={landing.hero.lede} install={site.install}>
-	{#snippet eyebrow()}<Tag tone="orange" marker class="font-mono uppercase">{landing.hero.eyebrow}</Tag>{/snippet}
+	{#snippet eyebrow()}<Tag tone="orange" marker>{landing.hero.eyebrow}</Tag>{/snippet}
 	{#snippet actions()}
 		<Button href="/docs/installation" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
 		<Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>

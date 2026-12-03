@@ -1,5 +1,3 @@
-<!-- A conversation under a post: each comment with who wrote it and when, replies indented under
-     a thin line, the post's author marked, and a box to add yours. -->
 <script lang="ts" module>
 	export type ThreadComment = { id: string; name: string; at: string; body: string; author?: boolean; replies?: ThreadComment[] };
 </script>

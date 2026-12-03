@@ -1,9 +1,8 @@
-<!-- The footer as the page's last big moment: always dark, over a blurred copper material under a
-     scrim, with an optional closing line and two buttons, the columns and the family, then the
-     site's name dithered across the full width, drifting and rusting under the cursor. -->
 <script lang="ts">
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";
+	import { brandSite } from "$brand/site.js";
+	import { footerCredit } from "$brand/components/footer-ui.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
@@ -14,7 +13,7 @@
 
 	let {
 		site,
-		/** After the wordmark in small type: "studio", "by hmziq". */
+		/** After the wordmark in small type: "by Acme". */
 		maker,
 		/** Where the wordmark links to. */
 		href = "/",
@@ -24,7 +23,10 @@
 		cta,
 		/** A line under the tagline with a green dot: "Available for new projects". */
 		status,
-		legal = "© 2026 hmziq",
+		/** Default: "© <year> <holder>", the holder from the site config. */
+		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
+		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
+		credit = true,
 		/** Across from the legal line, in mono capitals. */
 		aside,
 		/** The material behind it. */
@@ -39,10 +41,12 @@
 		cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
 		status?: string;
 		legal?: string;
+		credit?: boolean;
 		aside?: string;
 		preset?: string;
 		class?: string;
 	} = $props();
+	const kitCredit = $derived(credit === false ? false : brandSite().credit);
 </script>
 
 <footer data-slot="material-footer" class={cn("dark relative isolate overflow-hidden bg-background text-foreground", className)}>
@@ -71,7 +75,7 @@
 				</a>
 				<p class="max-w-[34ch] text-lg leading-snug">{tagline}</p>
 				{#if status}
-					<p class="inline-flex items-center gap-2 self-start font-mono text-[11px] tracking-[0.08em] uppercase"><i class="size-1.5 shrink-0 rounded-full bg-green"></i>{status}</p>
+					<p class="inline-flex items-center gap-2 self-start text-sm font-medium"><i class="size-1.5 shrink-0 rounded-full bg-green"></i>{status}</p>
 				{/if}
 			</div>
 			<FooterColumns {columns} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" />
@@ -84,7 +88,7 @@
 	</Container>
 
 	<Container size="wide" class="flex flex-wrap items-center justify-between gap-3 pt-4 pb-8 text-[13px]">
-		<span>{legal}</span>
-		{#if aside}<span class="font-mono text-[11px] tracking-[0.08em] uppercase">{aside}</span>{/if}
+		<span>{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
+		{#if aside}<span class="font-medium">{aside}</span>{/if}
 	</Container>
 </footer>

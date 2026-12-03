@@ -1,7 +1,4 @@
-// The manifest half of the video and motion exports (assets.md): the same
-// shape the static assets' manifests have — every file with its hash and size,
-// and a digest of everything the render read — plus what only video records:
-// duration, fps and codec.
+// Manifest half of the video and motion exports (assets.md): the static-asset manifest shape, plus duration, fps and codec.
 import { createHash } from "node:crypto"
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
@@ -12,18 +9,14 @@ import { fileURLToPath } from "node:url"
 export const root = fileURLToPath(new URL("../../../../", import.meta.url))
 export const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 
-// A video render reads what a static one does — the theme, the roster, the
-// logo recipe, the ring code, the fonts, its own templates and scripts, the
-// lockfile — plus the motion code and the variable WOFF2, which only a browser
-// render uses. Outputs never count as inputs.
+// A video render reads what a static one does, plus the motion code and the variable WOFF2 (browser renders only).
+// Outputs never count as inputs.
 const inputFiles = [
   "packages/brand-core/theme.css",
   "packages/brand-core/rings.css",
   "packages/brand-core/src/color.ts",
   "packages/brand-core/src/family.ts",
   "packages/brand-core/src/logo.ts",
-  // The project's own settings: the version pins and the studio's webpack
-  // override sit here, next to the lockfile that resolves them.
   "assets/video/source/package.json",
   "assets/video/source/remotion.config.ts",
   "bun.lock",
@@ -60,7 +53,6 @@ export function digest(inputList: ReturnType<typeof inputs>, settings: unknown) 
   return sha256(Buffer.from(JSON.stringify({ inputs: inputList, renderers: rendererVersions, settings })))
 }
 
-/** One exported file: what an image's entry has, plus duration, fps and codec. */
 export function fileEntry(
   name: string,
   bytes: Buffer,
@@ -69,10 +61,7 @@ export function fileEntry(
   return { path: name, sha256: sha256(bytes), bytes: bytes.length, width, height, duration, fps, codec }
 }
 
-/**
- * YouTube asks for faststart MP4s: the moov index must come before the picture
- * data, or playback waits for the whole file to download. True when it does.
- */
+/** YouTube needs faststart MP4s: the moov index must precede the picture data, or playback waits for the whole download. True when it does. */
 export function faststarted(bytes: Buffer) {
   let at = 0
   const head = bytes.subarray(0, 1 << 20)
@@ -87,7 +76,6 @@ export function faststarted(bytes: Buffer) {
   return false
 }
 
-/** Writes one exports folder's manifest. */
 export function writeManifest(dir: string, manifest: unknown) {
   writeFileSync(join(dir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`)
 }

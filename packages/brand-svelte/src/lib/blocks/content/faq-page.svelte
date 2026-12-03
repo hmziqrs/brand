@@ -1,7 +1,6 @@
-<!-- A product's FAQ on one page: the title and lede beside a search that narrows the questions and opens what
-     matches, the topics as sticky contents on the left and each topic's numbered questions on the right with their
-     full rich answers, then a card to ask on GitHub. -->
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
+	import { type } from "@hmziq/brand-core/recipes";
 	import { scrollSpy } from '@hmziq/brand-core/scroll-spy';
 	import { inPage } from '@hmziq/brand-core/rich-blocks';
 	import { faqCount, faqMatches, faqNeedle, faqNumber, faqTopics, type FaqPageData } from '@hmziq/brand-core/faq-search';
@@ -18,6 +17,8 @@
 	import BrandIcon from '$brand/components/brand-icon.svelte';
 	import RichText from './rich-text.svelte';
 	import RichBlocks from './rich-blocks.svelte';
+
+	const t = brandStrings();
 
 	let { data, class: className }: { data: FaqPageData; class?: string } = $props();
 
@@ -45,26 +46,26 @@
 		<div class="mt-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
 			<p class="max-w-[38rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground"><RichText text={intro.lede} /></p>
 			<div class="flex w-full max-w-[26rem] flex-col gap-2">
-				<SearchBox label="Search questions" value={query} onChange={(v) => (query = v)} class="h-11" />
-				<p class="font-mono text-[11px] tracking-[0.08em] text-foreground/70" aria-live="polite">{faqCount(entries, shown.length, query)}</p>
+				<SearchBox label={t.faq.search} value={query} onChange={(v) => (query = v)} class="h-11" />
+				<p class={cn("tabular-nums", type.small)} aria-live="polite">{faqCount(entries, shown.length, query)}</p>
 			</div>
 		</div>
-		<p class="mt-6 text-sm text-foreground/70">Reviewed <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
+		<p class="mt-6 text-sm text-foreground/70">{t.faq.reviewed} <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
 	</Container>
 
 	<Container size="wide" class="mt-16 md:mt-20">
 		<div class="grid gap-12 lg:grid-cols-[13rem_minmax(0,1fr)] xl:gap-16">
-			<aside aria-label="Topics" class="sticky top-[calc(var(--pages-top,0px)+2rem)] hidden self-start text-[0.875rem] lg:block">
-				<p class="mb-3 font-mono text-[11px] tracking-[0.14em] text-foreground/70 uppercase">Topics</p>
+			<aside aria-label={t.faq.topics} class="sticky top-[calc(var(--pages-top,0px)+2rem)] hidden self-start text-[0.875rem] lg:block">
+				<p class={cn("mb-3", type.label)}>{t.faq.topics}</p>
 				<Toc items={topics.map((t) => ({ id: t.id, label: t.topic }))} {current} />
 			</aside>
 
 			<div class="flex min-w-0 flex-col gap-14">
-				{#each topics as t (t.id)}
-					<section id={t.id} aria-labelledby={`${t.id}-h`} class="scroll-mt-28">
-						<h2 id={`${t.id}-h`} class="flex items-baseline gap-3 border-b border-border pb-3 font-mono text-xs tracking-[0.14em] text-primary uppercase">{t.topic}<span class="text-foreground/60">{t.items.length}</span></h2>
+				{#each topics as g (g.id)}
+					<section id={g.id} aria-labelledby={`${g.id}-h`} class="scroll-mt-28">
+						<h2 id={`${g.id}-h`} class={cn("flex items-baseline gap-3 border-b border-border pb-3", type.kicker)}>{g.topic}<span class="text-muted-foreground tabular-nums">{g.items.length}</span></h2>
 						<Questions class="max-w-none">
-							{#each t.items as e (e.id)}
+							{#each g.items as e (e.id)}
 								<Question id={e.id} number={faqNumber(entries, e.id)} open={!!needle || e.id === entries[0].id} class="scroll-mt-28 [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
 									{#snippet question()}<span class="text-[1.125rem] leading-snug text-foreground">{e.q}</span>{/snippet}
 									<RichBlocks blocks={e.blocks} class="pt-1" />
@@ -73,7 +74,7 @@
 						</Questions>
 					</section>
 				{:else}
-					<EmptyNote>No questions match “{query.trim()}”. Try another word.</EmptyNote>
+					<EmptyNote>{t.faq.empty} “{query.trim()}”. {t.faq.emptyEnd}</EmptyNote>
 				{/each}
 
 				<div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-2xl p-6 ring-1 ring-foreground/10 sm:p-10">

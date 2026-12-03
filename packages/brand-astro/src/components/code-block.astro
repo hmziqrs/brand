@@ -1,21 +1,14 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
 import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize";
 import { nextCodeId } from "./code-id";
 import CodeTokens from "./code-tokens.astro";
 import CopyButton from "./copy-button.astro";
 
-/*
- * A block of code in a thin outline, no fill. A label or tabs sit in a bar
- * above it, with the copy button on the right. Every version is rendered
- * ahead of time; the tab script only shows and hides them, so switching
- * costs nothing and works without re-highlighting.
- */
-
 interface Props {
   code?: string;
   lang?: CodeLanguage;
-  /** A file name or short title shown above the code. */
   label?: string;
   /** Several versions of the same thing (Terminal / Cargo.toml), as tabs. */
   files?: CodeFile[];
@@ -37,7 +30,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
     bar && (
       <div class="flex h-10 items-center justify-between gap-4 border-b pr-1.5 pl-3.5">
         {files ? (
-          <div role="tablist" aria-label="Versions" class="-ml-2 flex gap-1">
+          <div role="tablist" aria-label={site.strings.code.versions} class="-ml-2 flex gap-1">
             {panels.map((f, i) => (
               <button
                 type="button"
@@ -71,7 +64,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
   {
     panels.map((f, i) => (
       /* Written as one unbroken run: <pre> keeps every whitespace character,
-         so the code must start right after the opening tag. */
+      so the code must start right after the opening tag. */
       <pre
         id={f.panelId}
         data-slot="code-panel"
@@ -90,9 +83,8 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
 </div>
 
 <script>
-  // Tab switching: show the picked panel, hide the others, and point the
-  // bar's copy button at the picked code. Delegated, so it survives view
-  // transitions.
+  // Tab switching: show the picked panel and point the bar's copy button at its code.
+  // Delegated, so it survives view transitions.
   document.addEventListener("click", (event) => {
     const tab = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='code-tab']");
     if (!tab) return;

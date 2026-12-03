@@ -1,11 +1,3 @@
-<!--
-  One setting: a label, its control, a description and an error, and — for
-  controls that save as soon as they change — the state of that save. The
-  control comes in as a snippet with a `name` on it; `for` links this row to
-  it, and the description and the error take their ids from that same `for`,
-  so the page can point the control's aria-describedby at them
-  ("${for}-description", "${for}-error").
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Marker from "$brand/components/marker.svelte";
@@ -41,14 +33,10 @@
 	const descriptionId = $derived(htmlFor ? `${htmlFor}-description` : undefined);
 	const errorId = $derived(htmlFor ? `${htmlFor}-error` : undefined);
 
-	// Strings pass through as they are; snippets wait for their render. Split
-	// here so the template below narrows cleanly.
 	const labelSnippet = $derived(typeof label === "string" ? undefined : label);
 	const descriptionSnippet = $derived(typeof description === "string" ? undefined : description);
 
-	// "Saved" shows for two seconds and then goes quiet, while the page keeps
-	// `status` as it is. It starts from the prop so the server render shows it
-	// too; the timer runs in the browser only.
+	// "Saved" starts from the prop so the server render shows it too; the timer runs in the browser only.
 	let savedVisible = $state(status === "saved");
 	$effect(() => {
 		if (status !== "saved") {

@@ -16,7 +16,7 @@
   import * as Select from "$brand/ui/select/index.js";
   import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
   import { save } from "./saved.js";
-  const STORE = "hmziq-material-text-tweaks";
+  const STORE = "brand-material-text-tweaks";
   const id = $props.id();
   let look = $state<MaterialTextLook>({ ...materialTextDefaults });
   let initialized = $state(false);

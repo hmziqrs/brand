@@ -1,24 +1,14 @@
 ---
 import { overview, usage, type Range, type Stat } from "@hmziq/brand-core/app/demo-data";
-import AppPage from "$brand/blocks/app/shell/app-page.astro";
-import StatCard from "$brand/blocks/app/metrics/stat-card.astro";
-import StatGrid from "$brand/blocks/app/metrics/stat-grid.astro";
-import UsageMeter from "$brand/blocks/app/metrics/usage-meter.astro";
+import AppPage from "#brand/blocks/app/shell/app-page.astro";
+import StatCard from "#brand/blocks/app/metrics/stat-card.astro";
+import StatGrid from "#brand/blocks/app/metrics/stat-grid.astro";
+import UsageMeter from "#brand/blocks/app/metrics/usage-meter.astro";
 import OverviewHeader from "./overview-header.astro";
-import { Button } from "$brand/starwind/button";
-
-/*
- * The overview's content (app-blocks.md, phase 7), as the page and its
- * `server:defer` island share it: four stat cards in a grid, then the
- * three usage meters. The date range is the header's action and lives in the
- * `range` URL param, so a shared link shows the same numbers; the trend
- * colors follow each stat's `good` direction, not its sign. state=limit
- * shows the events meter full, with the message and the way out.
- */
+import { Button } from "#brand/starwind/button/index.ts";
 
 interface Props {
   range: Range;
-  /** The state the URL asked for; "limit" stands the events meter at its limit. */
   limit: boolean;
 }
 

@@ -1,6 +1,3 @@
-<!-- A title whose letters resolve in from a blur, from the middle out, when it scrolls into view,
-     then shimmer in oxide one after another; inside a [data-pointer-host] the letters near the
-     cursor glow. resolve-title.css in core holds the look. Still for reduced motion. -->
 <script lang="ts">
 	import "@hmziq/brand-core/resolve-title.css";
 	import { cn } from "$brand/utils.js";

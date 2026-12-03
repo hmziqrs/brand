@@ -1,5 +1,3 @@
-<!-- A bento grid: six columns on wide screens, four on tablets, one on phones. Tiles say how many
-     columns and rows they take (BentoTile). -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

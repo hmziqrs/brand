@@ -1,7 +1,5 @@
 import { create } from 'storybook/theming'
 
-// Storybook's own UI (sidebar, toolbar, docs pages) in the hmziq look:
-// neutral greys, oxide orange, Onest. Values mirror theme.css.
 const fontBase = '"Onest Variable", "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
 const fontCode = '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace'
 

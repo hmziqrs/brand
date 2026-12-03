@@ -1,7 +1,3 @@
-<!--
-  A terminal window. It's always dark, like a real terminal, on light pages
-  too: `dark` switches every token inside it.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import SquareTerminal from "@lucide/svelte/icons/square-terminal";

@@ -1,31 +1,30 @@
 ---
-import { cn } from "$brand/utils";
+import * as recipes from "@hmziq/brand-core/recipes";
 import { slug } from "@hmziq/brand-core/scroll-spy";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
 
-/*
- * One section of a legal document: numbered 01, 02… in orange, with a thin
- * line above it, and an id made from its title — the same slug the headings
- * and the contents list use, with the `prefix` keeping a legal page's
- * section ids apart from a post's headings on the same site.
- */
+type Props = Root<
+  "section",
+  {
+    /** The section's number in the document, 1-based, written 01, 02… in oxide. */
+    n: number;
+    title: string;
+    /** Put before the title's slug in the heading's id ("privacy-scope"). "" leaves the slug bare. */
+    prefix?: string;
+    /** The heading's id in full, in place of the prefix and slug. */
+    headingId?: string;
+  }
+>;
 
-interface Props {
-  /** The section's number in the document, 1-based. */
-  n: number;
-  title: string;
-  /** Added to the id, so legal sections never collide with anchored headings. */
-  prefix?: string;
-  class?: string;
-}
+const { n, title, prefix = "l", headingId, class: className, ...rest } = Astro.props;
 
-const { n, title, prefix = "l", class: className } = Astro.props;
-
-const id = `${prefix}-${slug(title)}`;
+const id = headingId ?? (prefix ? `${prefix}-${slug(title)}` : slug(title));
 ---
 
-<section class={cn("flex flex-col gap-3.5 border-t pt-5", className)}>
-  <h2 id={id} class="mt-1! flex items-baseline gap-1.5 text-[1.3rem]!">
-    <span class="inline-block min-w-7.5 font-medium tabular-nums text-primary">{String(n).padStart(2, "0")}</span>
+<section data-slot="legal-section" aria-labelledby={id} class={cn("flex flex-col gap-3.5 border-t pt-5", className)} {...rest}>
+  <h2 id={id} class="mt-1! flex scroll-mt-[calc(var(--nav-h,0px)+2rem)] items-baseline gap-1.5 text-[1.375rem]! font-medium">
+    <span class={cn("inline-block min-w-7.5", recipes.type.number)}>{String(n).padStart(2, "0")}</span>
     <span>{title}</span>
   </h2>
   <slot />

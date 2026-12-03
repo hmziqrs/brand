@@ -1,9 +1,3 @@
-<!--
-  Another company's logo (GitHub, X, Bluesky…), from Simple Icons. Lucide has
-  no logos. Logos are solid shapes, so they sit one step smaller than line
-  icons (14px next to 16px) to look the same weight, and always in the
-  current text color, never the company's own color.
--->
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
 

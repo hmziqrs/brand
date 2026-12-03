@@ -6,12 +6,7 @@ import { useCurrentFrame, useVideoConfig } from "remotion"
 
 import { palette } from "./theme"
 
-/*
- * The hero rings at an exact moment: the frame adapter decides where every
- * ring is, and this paints it. The same SVG the sites show (arcs, widths, the
- * accent dot), with the colors resolved instead of tokens and every rotation
- * already folded in — so what renders is what rings.css animates.
- */
+// Hero rings at an exact moment. Colors are resolved and rotations folded in, so the render matches what rings.css animates.
 
 /** Turns a point around a center, the way a rotation transform does. */
 const around = ([x, y]: [number, number], cx: number, cy: number, degrees: number): [number, number] => {
@@ -35,7 +30,6 @@ export function RingsFrame({ seed, motion, paints = palette, className, style }:
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
   const picture = heroPicture(seed)
-  // The one line that makes this a video: the moment comes from the frame.
   const frames = ringFrames(picture.list, typeof motion === "string" ? ringPresets[motion] : motion, seed, paints, frame / fps)
 
   return (

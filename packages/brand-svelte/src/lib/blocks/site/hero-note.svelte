@@ -1,4 +1,3 @@
-<!-- One line of the note under a hero, with an orange ring before it. -->
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
 	import type { Snippet } from "svelte";

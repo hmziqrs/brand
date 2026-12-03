@@ -1,9 +1,3 @@
-<!--
-  A table of facts: providers, feature flags, templates. Built on
-  shadcn-svelte's Table. accent: boxed, with one column in a soft orange
-  wash, for landing and product pages. lines: a strong line under the
-  headings and thin lines between rows, for docs.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

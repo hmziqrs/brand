@@ -1,23 +1,6 @@
-// kits.md step 3.2/3.3: writes the two authoring registries from the kits'
-// source trees and the pieces roster (scripts/pieces.json).
-//
-//   bun run registry:generate
-//
-// - packages/brand-svelte/registry.json — shadcn-svelte's format, built into
-//   the Pages deploy at /r/svelte/ by `bun run registry:build` (which runs the
-//   shadcn-svelte CLI's `registry build`).
-// - packages/brand-astro/registry.json — the shadcn CLI's plain file-item
-//   format, the install method step 2's scratch test picked (see the kit's
-//   README). `bun run registry:build` inlines it into /r/astro/.
-//
-// Re-run this whenever pieces.json or a kit's files change, then commit both
-// files: `bun run check:parity` checks the roster against them.
-//
-// Item shapes follow the CLIs' own conventions: every file carries an
-// explicit relative target, so nothing depends on the builder's folder
-// guessing. In a copied project the kit lands whole under one folder —
-// `src/lib/brand/…` for SvelteKit, `src/components/brand/…` for Astro — and
-// `$brand` points there (kits.md, porting rule 3).
+// Writes the two authoring registries (brand-svelte, brand-astro) from kit sources and scripts/pieces.json.
+// Re-run after changing either; `bun run check:parity` verifies them.
+// Every file carries an explicit target, so nothing depends on the builder guessing folders.
 
 import { existsSync } from "node:fs";
 import { basename } from "node:path";
@@ -26,7 +9,7 @@ import { buildItems, kebab, readJson, walkFiles, writeJson, abs, rel, type Seed 
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
-type Piece = { name: string; group: string; svelteFile?: string; astroFile?: string | null };
+type Piece = { name: string; group: string; svelteFile?: string; astroFile?: string | null; pending?: "svelte" | "astro" };
 type PieceSeed = Seed & { piece: Piece };
 type StockSeed = Seed & { dir: string; kind: "stock-svelte" | "stock-astro" };
 type Label = { kind?: string; group?: string; dir?: string; folder?: string };
@@ -44,20 +27,20 @@ function versionsFor(pkgPath: string): Record<string, string | undefined> {
   return { ...pkg.devDependencies, ...pkg.dependencies, core: coreVersion, three: core.peerDependencies?.three };
 }
 
-function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefined, stockDir: string): PieceSeed[] {
+// `kit` names which kit this is: a piece pending there (scripts/pieces.json `pending`) gets no item yet.
+function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefined, stockDir: string, kit: "svelte" | "astro"): PieceSeed[] {
+  const skipped = roster.filter((piece) => piece.pending === kit).length;
+  if (skipped) console.log(`${kit}: ${skipped} piece${skipped === 1 ? "" : "s"} pending, no item yet`);
   return roster
-    .filter((piece) => piece.svelteFile && piece.svelteFile !== "not yet")
+    .filter((piece) => piece.pending !== kit)
+    .filter((piece) => piece.pending === "svelte" || (piece.svelteFile && piece.svelteFile !== "not yet"))
     .flatMap((piece): PieceSeed[] => {
       const file = fileOf(piece);
+      if (!file || file === "not yet") return [];
       if (file.startsWith(`${stockDir}/`)) {
-        // A roster piece pointing into the stock folder: the stock item owns
-        // it, so the piece needs no item of its own.
         return [];
       }
       if (file.endsWith(".stories.svelte") || file.endsWith(".stories.astro")) {
-        // A roster piece whose file is a story (the table recipe, a pattern
-        // to copy rather than a component): stories are kit-internal
-        // previews and never ship in a registry item.
         return [];
       }
       if (!existsSync(abs(kitSrc, file))) {
@@ -70,7 +53,6 @@ function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefi
 
 function stockSeedsFor(kitSrc: string, stockDir: string, prefix: string): (Seed & { dir: string })[] {
   const stockRoot = `${kitSrc}/${stockDir}`;
-  // Stories are kit-internal previews; they never ship in a registry item.
   const shipped = (files: string[]): string[] => files.filter((file) => !file.endsWith(".stories.svelte"));
   return walkFiles(stockRoot)
     .map((file) => rel(stockRoot, file).split("/")[0])
@@ -83,23 +65,12 @@ function stockSeedsFor(kitSrc: string, stockDir: string, prefix: string): (Seed 
 // anything else -> its folder path, kebab'd.
 const catchAllName = (kitSrc: string) => (file: string): string => {
   const segments = rel(kitSrc, file).split("/").slice(0, -1);
-  return segments.reverse().map(kebab).join("-");
+  // A file at the kit root has no folder to name its item after.
+  return segments.reverse().map(kebab).join("-") || "kit-root";
 };
 
-// Shared code files that sit *beside* a folder's pieces (types.ts, small
-// helpers): one item per blocks/<group>/<folder>, seeded before the pieces
-// so no piece's closure swallows them. A shared types.ts owned by one piece
-// makes every sibling that imports it depend on that piece — and where that
-// piece imports the sibling back, the two items form a cycle the shadcn CLIs
-// never climb out of (they fetch registry dependencies recursively, so an
-// item cycle is an endless walk that ends in an out-of-memory). Folder-shared
-// files in their own item keep the graph one-way: pieces depend on the
-// shared item, never on each other through it.
-//
-// The folder's barrel (index.ts) is deliberately NOT one of them: it
-// re-exports the pieces, so an item holding both the barrel and the shared
-// files would depend on the pieces while they depend on it — the same cycle
-// one step wider. The barrel stays with the folder's catch-all item.
+// Shared helpers beside a folder's pieces get their own item: a piece depending back on a sibling through them
+// forms a registry-dependency cycle, which the shadcn CLIs never finish installing. Same for the folder barrel.
 function folderHelperSeedsFor(kitSrc: string, pieceFiles: Set<string>, exclude: (file: string) => unknown): Seed[] {
   const byName = new Map<string, string[]>();
   const folderOf = catchAllName(kitSrc);
@@ -123,7 +94,7 @@ function describe(kind: string | undefined, info: Label): string {
     case "stock-astro":
       return `Starwind UI's ${info.dir}, vendored with the brand's changes (packages/brand-astro/README.md).`;
     case "utils":
-      return "The kit's shared utilities: cn() and styleText().";
+      return "The kit's shared utilities: cn() and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).";
     case "kit":
       return "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.";
     case "piece":
@@ -143,17 +114,12 @@ function labelItems(_items: { name: string }[], pieceSeeds: PieceSeed[], stockSe
   return labels;
 }
 
-// ---------------------------------------------------------------------------
-// brand-svelte (shadcn-svelte registry format)
-// ---------------------------------------------------------------------------
 function generateSvelte(): number {
   const kitRoot = `${root}/packages/brand-svelte`;
   const src = `${kitRoot}/src/lib`;
   const stockSeeds: StockSeed[] = stockSeedsFor(src, "ui", "ui-").map((s) => ({ ...s, kind: "stock-svelte" }));
-  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.svelteFile, "ui");
-  // Stories are kit-internal previews, and so is the copy they render
-  // (blocks/**/stories-data.ts): only *.stories.svelte files import it,
-  // so it ships in no registry item either.
+  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.svelteFile, "ui", "svelte");
+  // blocks/**/stories-data.ts ships in no registry item: only stories import it.
   const exclude = (file: string): boolean => file.endsWith(".stories.svelte") || basename(file).startsWith("stories-data");
   const helperSeeds = folderHelperSeedsFor(
     src,
@@ -174,9 +140,6 @@ function generateSvelte(): number {
   });
 
   const labels = labelItems(items, pieceSeeds, stockSeeds);
-  // One item type for everything: the files' targets are exact paths relative
-  // to the lib alias, and the alias rewrite in file contents is driven by the
-  // `aliases` map below, not by item type.
   const registry = {
     $schema: "https://shadcn-svelte.com/schema/registry.json",
     name: "hmziq-brand",
@@ -199,14 +162,11 @@ function generateSvelte(): number {
   return registry.items.length;
 }
 
-// ---------------------------------------------------------------------------
-// brand-astro (shadcn CLI file-item format)
-// ---------------------------------------------------------------------------
 function generateAstro(): number {
   const kitRoot = `${root}/packages/brand-astro`;
   const src = `${kitRoot}/src`;
   const stockSeeds: StockSeed[] = stockSeedsFor(src, "starwind", "starwind-").map((s) => ({ ...s, kind: "stock-astro" }));
-  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"), "starwind");
+  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro"), "starwind", "astro");
   const helperSeeds = folderHelperSeedsFor(
     src,
     new Set(pieceSeeds.map((seed) => rel(src, seed.files[0]))),
@@ -218,10 +178,14 @@ function generateAstro(): number {
     codeExtensions: [".astro", ".ts", ".js", ".css", ".mjs"],
     exclude: () => false,
     versions: versionsFor(`${kitRoot}/package.json`),
-    baseSeeds: [{ name: "utils", files: [abs(src, "utils.ts")] }, ...helperSeeds],
+    // The root files every piece imports (types, base paths, the site config and its module types) ride with utils, so no
+    // piece owns them and two pieces never depend on each other through them.
+    baseSeeds: [{ name: "utils", files: ["utils.ts", "types.ts", "paths.ts", "site.ts", "env.d.ts"].map((file) => abs(src, file)).filter((file) => existsSync(file)) }, ...helperSeeds],
     stockSeeds,
     pieceSeeds,
-    finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), abs(src, "styles/kit.css")] }],
+    // The kit item carries the stylesheet entry (index.css pulls in fonts.css, kit.css and the
+    // sources.css fallback) so a copied kit has the same one-line CSS import as a linked one.
+    finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), ...["kit.css", "index.css", "fonts.css", "sources.css"].map((file) => abs(src, `styles/${file}`))] }],
     catchAllName: catchAllName(src),
   });
 

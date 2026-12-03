@@ -1,15 +1,3 @@
-/*
- * The demo's actions (app-blocks.md, phase 10): every form posts to one of these
- * with accept: "form", so the same markup works with JavaScript off.
- * No auth library, no network, no storage — the failures are scripted.
- *
- * Every action returns the contract's FormResult shape plus the values the
- * fields should keep (APP-BLOCKS.md, "Shared rules"): { ok: true } means it
- * worked, { ok: false, message, field? } is the FormResult, and `values`
- * holds what a failed post keeps so a page with no JavaScript shows the same
- * state a JavaScript save would. Validation runs in the handler from the
- * same zod schema, so a refused field comes back with its values too.
- */
 import { defineAction } from "astro:actions";
 import { z } from "astro/zod";
 import { fakeRequest, type MemberRole } from "@hmziq/brand-core/app/demo-data";
@@ -27,7 +15,6 @@ export type DemoResult =
   | ({ ok: true } & Partial<{ redirectTo: string; sentTo: string; done: boolean; verified: boolean; count: number }>)
   | { ok: false; message: string; field?: string; values?: Record<string, string> };
 
-/** The first issue of a failed parse, as the FormResult shape the blocks take. */
 function invalid<S extends z.ZodType>(schema: S, posted: Record<string, string>) {
   const parsed = schema.safeParse(posted);
   if (parsed.success) return { data: parsed.data as z.output<S>, result: undefined };
@@ -52,7 +39,6 @@ const password = z
   .regex(/\d/, "Use at least one number.");
 
 export const server = {
-  // ---- auth (phase 5) ------------------------------------------------------
   signIn: defineAction({ accept: "form", handler: async (_, context): Promise<DemoResult> => {
     const posted = await form(context.request);
     const { data, result } = invalid(z.object({ email, password: z.string().min(1, "Enter your password.") }), posted);
@@ -114,7 +100,6 @@ export const server = {
     return { ok: true as const, verified: true };
   } }),
 
-  // ---- settings (phases 2 and 8) -------------------------------------------
   saveProfile: defineAction({ accept: "form", handler: async (_, context): Promise<DemoResult> => {
     const posted = await form(context.request);
     const schema = z.object({
@@ -152,16 +137,12 @@ export const server = {
   deleteWorkspace: defineAction({ accept: "form", handler: async (_, context): Promise<DemoResult> => {
     await form(context.request);
     await fakeRequest(undefined, { ms: 600 });
-    // Nothing is really deleted (the workspace is example data): the first
-    // try of a visit fails, every later one works and the page stays.
     if (store.deleteWorkspaceFailure.trip()) {
       return { ok: false as const, message: "We couldn't delete the workspace. Try again." };
     }
     return { ok: true as const };
   } }),
 
-  // The notification switches save on change (phase 2): the third one fails
-  // its first change, as the plan scripts it.
   savePreference: defineAction({ accept: "form", handler: async (_, context): Promise<DemoResult> => {
     const posted = await form(context.request);
     const { data } = invalid(
@@ -177,7 +158,6 @@ export const server = {
     return { ok: true as const };
   } }),
 
-  // ---- members (phases 4, 6 and 8) -----------------------------------------
   inviteMembers: defineAction({ accept: "form", handler: async (_, context): Promise<DemoResult> => {
     const posted = await form(context.request);
     const { data, result } = invalid(

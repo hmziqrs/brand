@@ -1,15 +1,8 @@
 /*
- * The stage every 3D scene runs on. It owns the renderer, the camera, the
- * colors and the clock, so a scene only builds its shapes and moves them.
- *
- * - Colors come from the theme, read from the element the scene sits in, so
- *   a scene on a band or in a .light island follows it. Switching dark and
- *   light repaints it.
- * - It only runs while it's on screen and the tab is open.
- * - With reduced motion it draws one still picture and never starts.
- * - The same seed always gives the same picture, like the rings.
- *
- * No framework: call `mountScene` from React, Svelte, Astro or plain HTML.
+ * The stage every 3D scene runs on: renderer, camera, theme colors and clock. A scene
+ * only builds its shapes and moves them. Colors come from the element the scene sits in
+ * and repaint on a dark/light switch. Runs only while on screen; reduced motion draws
+ * one still picture. Framework-free: call mountScene from any framework or plain HTML.
  */
 import { Color, FogExp2, Material, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer, type InterleavedBufferAttribute, type Object3D } from "three"
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js"
@@ -29,7 +22,6 @@ export const FAINT = 0.22
 
 export type Stage = {
   scene: Scene
-  /** The seed the scene was mounted with. */
   seed: string
   /** A seeded random number generator, 0 to 1. */
   random: () => number
@@ -73,11 +65,8 @@ export type SceneOptions = {
   settings?: Record<string, unknown>
 }
 
-/*
- * Materials are solid. A faint one is its color mixed into the paper, the
- * way --line looks on the page, instead of see-through: see-through fat
- * lines double up where their pieces overlap and look beaded.
- */
+// Materials are solid: a faint one is its color mixed into the paper, not
+// see-through, since overlapping see-through lines look beaded.
 
 /** A fat line with a width in CSS pixels (WebGL's own lines are always one device pixel). `strength` below 1 mixes it into the paper: FAINT matches --line. */
 export function line(role: Role, width: number, strength = 1) {
@@ -178,7 +167,7 @@ function materialsOf(object: Object3D) {
 }
 
 /** Mounts a scene into `host`, filling it. Returns null when WebGL isn't there. */
-export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "hmziq", still, settings }: SceneOptions = {}): SceneHandle | null {
+export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "brand", still, settings }: SceneOptions = {}): SceneHandle | null {
   let renderer: WebGLRenderer
   try {
     renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" })

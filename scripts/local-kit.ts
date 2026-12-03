@@ -1,6 +1,5 @@
-// Lets a project start from this checkout before anything is published: core
-// packed into a tarball and the registries served over localhost. Both
-// `new-project --local` and `check:fresh-copy` install through it.
+// Lets a project install from this checkout before publish: core packed to a tarball, registries served over localhost.
+// Used by `new-project --local` and `check:fresh-copy`.
 
 import { execSync, spawn } from "node:child_process";
 import { cpSync, mkdtempSync, rmSync } from "node:fs";

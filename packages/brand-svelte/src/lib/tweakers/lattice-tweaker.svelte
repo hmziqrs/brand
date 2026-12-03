@@ -1,9 +1,3 @@
-<!--
-  A page for tuning the lattice: how many atoms, the room between them,
-  their sizes, the bonds, the fade and the turn. Every setting is live; the
-  result is at the bottom, ready to send. Your last settings are kept in
-  this browser.
--->
 <script lang="ts">
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { siGithub } from "simple-icons";
@@ -22,7 +16,6 @@
 
 	type Key = keyof LatticeSettings;
 
-	/** Each slider's range. Pasted settings are kept inside these too. */
 	const ranges: Record<Key, { min: number; max: number; step: number }> = {
 		atoms: { min: 1.2, max: 4, step: 0.1 },
 		spacing: { min: 0.6, max: 2, step: 0.05 },
@@ -47,7 +40,7 @@
 		{ name: "Iron only", note: "No oxygen and no bonds: orange dots in the cell.", settings: { oxygen: 0, bonds: 0 } },
 	];
 
-	const STORE = "hmziq-lattice-tweaks";
+	const STORE = "brand-lattice-tweaks";
 
 	const size = (v: number) => (v === 0 ? "Hidden" : v.toFixed(3));
 	const px = (v: number) => (v === 0 ? "Hidden" : `${v} px`);
@@ -59,14 +52,13 @@
 
 <Scene
   kind="lattice"
-  seed="freeoxide"
+  seed="acme"
   settings={settings.lattice}
-  fallback={<Rings seed="freeoxide" />}
+  fallback={<Rings seed="acme" />}
   className="aspect-[520/440] w-full"
 />`;
 
 	let s = $state(loadSaved(STORE, latticeDefaults));
-	// The turn to go back to when "Turns" is picked again after "Still".
 	// svelte-ignore state_referenced_locally
 	let lastTurn = $state(s.turn || latticeDefaults.turn);
 	let mode = $state<"dark" | "light">("dark");
@@ -102,9 +94,9 @@
 
 {#snippet scene()}
 	{#key mode}
-		<Scene kind="lattice" seed="freeoxide" settings={s} class="aspect-[520/440] w-full">
+		<Scene kind="lattice" seed="acme" settings={s} class="aspect-[520/440] w-full">
 			{#snippet fallback()}
-				<Rings seed="freeoxide" />
+				<Rings seed="acme" />
 			{/snippet}
 		</Scene>
 	{/key}

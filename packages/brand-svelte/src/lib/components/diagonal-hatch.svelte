@@ -1,7 +1,3 @@
-<!-- A hero stage of fine diagonal oxide lines, thickening toward a corner. Inside a
-     [data-pointer-host] they bend toward the cursor, and drift on their own while it's away.
-     corner: lines from the top right, fading out behind words on the left. frame: lines from two
-     opposite corners around a clear middle, for centered words. Still for reduced motion. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountDiagonalHatch, type HatchOptions } from "@hmziq/brand-core/motion/diagonal-hatch";

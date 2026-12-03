@@ -1,9 +1,6 @@
 /**
- * The short date words the demo tables share ("3 days ago", "Yesterday"),
- * written by hand rather than through Intl so both boilerplates (and any
- * Node build, whatever its ICU) show the same string for the same example
- * date. Days, months and years count the calendar, not the clock: a member
- * last active yesterday evening is still "Yesterday" at nine in the morning.
+ * Short relative date words ("3 days ago", "Yesterday"), written by hand rather than via Intl so
+ * every runtime prints the same words. Days, months and years count calendar dates, not the clock.
  */
 
 /** Whole calendar days between two dates, negative when `iso` is ahead. */
@@ -50,3 +47,5 @@ export function relativeDate(iso: string, now: Date = new Date()): string {
 	const years = Math.floor(months / 12);
 	return forward ? `in ${count(years, "year")}` : `${count(years, "year")} ago`;
 }
+
+export { formatDate, isoDate, type DateInput, type MonthStyle } from "../format";

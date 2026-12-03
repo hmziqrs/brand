@@ -1,13 +1,5 @@
 import { paint, type LogoColor, type LogoLook } from "@hmziq/brand-core/logo";
 
-/*
- * The Astro style helpers for the logo recipe in @hmziq/brand-core: a look
- * turned into CSS for the letters and the square. Everything else about a
- * look (the recipe, its defaults, the movement) is framework-free and lives
- * in the core package.
- */
-
-/** The letters' font, weight, spacing, case and color. */
 export function letterStyle(look: LogoLook): Record<string, string> {
   return {
     fontFamily: look.font === "mono" ? "var(--font-mono)" : "var(--font-sans)",

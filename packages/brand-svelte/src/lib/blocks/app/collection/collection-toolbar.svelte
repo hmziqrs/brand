@@ -1,11 +1,3 @@
-<!--
-  The bar over a list: the search on the left, the filter chips and the sort
-  beside it, the count and any actions to the right. Every control is either
-  a link or a named input, so the bar works inside the page's GET form with
-  JavaScript off. While rows are selected, the page hands the same box over
-  to a BulkActionBar (the `selection` snippet), so the table below never
-  moves. The two bars share the box's height.
--->
 <script lang="ts">
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Search from "@lucide/svelte/icons/search";
@@ -46,12 +38,6 @@
 
 	let inputRef = $state<HTMLInputElement>(null!);
 
-	// The box types into local state; the page hears about it once the typing
-	// pauses (250 ms). What the page last heard is `emitted`, so a q that
-	// changes elsewhere — the "Clear search" action, a pasted link — is
-	// recognized as outside and the box follows it.
-	// The box seeds from the prop once; after that the effect below is what
-	// keeps it in step.
 	// svelte-ignore state_referenced_locally
 	let text = $state(search?.value ?? "");
 	let emitted = search?.value ?? "";
@@ -70,7 +56,6 @@
 		}
 	});
 
-	/** Set the box and tell the page now, without waiting for the pause. */
 	function applyNow(next: string) {
 		text = next;
 		if (search && emitted !== next) {
@@ -86,7 +71,6 @@
 		}
 	}
 
-	// "/" jumps to the search, unless you're already typing somewhere.
 	function onWindowKeydown(event: KeyboardEvent) {
 		if (!search || event.key !== "/" || event.defaultPrevented) return;
 		const target = event.target as HTMLElement | null;
@@ -98,8 +82,6 @@
 
 <svelte:window onkeydown={onWindowKeydown} />
 
-<!-- While rows are selected, the page hands the slot over to a BulkActionBar,
-     which brings the same box with it; the toolbar's own box stands down. -->
 <div data-slot="collection-toolbar" class={cn(className)}>
 	{#if selection}
 		{@render selection()}
@@ -142,8 +124,6 @@
 						Clear filters
 					</a>
 				{/if}
-				<!-- The count and the actions sit at the right end from sm; below it
-				     they join the row that scrolls inside itself. -->
 				<span class="flex items-center gap-2 sm:ml-auto">
 					{#if count}
 						<span class="flex items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground">

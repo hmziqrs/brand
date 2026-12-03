@@ -27,7 +27,8 @@ Every consumer lives in its own repo. So the brand has to install from outside t
 | --- | --- | --- |
 | `@hmziq/brand-core` | Everything not tied to a framework: theme, colors, logo recipe, rings, code theme, Markdown plugins, shared app logic | npm package |
 | Svelte kit (`brand-svelte`) | Svelte 5 components on shadcn-svelte: brand pieces, site blocks, content-page blocks, app blocks | Copied in from its registry |
-| Astro kit (`brand-astro`) | Astro components on Starwind UI: the same pieces and blocks | Copied in from its registry |
+| Astro kit (`brand-astro`) | Astro components on Starwind UI: the same pieces and blocks, plus the `brand()` integration and one site config per site | A workspace package or git submodule with the integration, or copied in from its registry ([integration.md](./integration.md)) |
+| `@hmziq/brand-check` | The brand rules (colors, motion, labels, nothing above the h1) as a CLI and API, for sources and built pages | Workspace package or submodule; the Astro integration runs it on every build |
 | `svelte-app`, `astro-app` | Starters with the theme, the kit, a landing page, content pages and the app demo | `bun run new-project` |
 | `apps/site` | brand.hmziq.rs, the brand's own landing page, built from the Astro kit | Static build in `apps/site/dist` |
 | `apps/site-deploy` | Static deploy of brand.hmziq.rs on Cloudflare Workers: the site at `/`, Storybook at `/storybook/`. `bun run deploy:check` is the dry run, `bun run deploy` goes live; run both in this folder | `apps/site-deploy/dist` |
@@ -46,6 +47,7 @@ Each kit is built on the library its sites already use: shadcn-svelte for Svelte
 | [content-blocks.md](./content-blocks.md) | Blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the shared Markdown setup |
 | [app-blocks.md](./app-blocks.md) | Blocks for app screens (shell, settings, tables, sign-in, metrics), built in Svelte first, then in Astro from the contract |
 | [assets.md](./assets.md) | Generated logos, icons, social images and video |
+| [integration.md](./integration.md) | How an Astro site uses the kit: `brand()`, the site module, the two CSS lines, `#brand` imports, SiteLayout, icons, theme, the page lifecycle, `brand check`, updating. Its build plan is [integration/PLAN.md](./integration/PLAN.md) |
 
 Reference documents at the repo root: `BRAND.md` (the brand rules) and `APP-BLOCKS.md` (the app-block contract, written during app-blocks.md). `scripts/pieces.json` lists every piece and where it lives in each kit (kits.md).
 
@@ -124,3 +126,4 @@ Asset decisions are in [assets.md](./assets.md). All others:
 | content-blocks.md | Done — `docs-implementation` |
 | app-blocks.md | Done — `docs-implementation` |
 | assets.md | Done — `docs-implementation` |
+| integration/PLAN.md | Built on `feat/astro-integration` (2026-12); guide in integration.md |

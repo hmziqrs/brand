@@ -1,9 +1,7 @@
 /**
- * Whether a nav item points at the page you're on: the paths match exactly,
- * or the current path is inside the link (it starts with `href + "/"`).
- * With `exact`, only a real match counts, so "/app" isn't active on
- * "/app/members"; and "/" only matches itself, or it would be active
- * everywhere. Both boilerplates decide this the same way, through here.
+ * Whether a nav item points at the current page: the paths match exactly, or the current path is
+ * inside the link. With `exact`, only a real match counts ("/app" is not active on "/app/members";
+ * "/" only matches itself).
  */
 export function isActive(href: string, currentPath: string, exact?: boolean): boolean {
 	// "/app/members/" and "/app/members" are the same link.

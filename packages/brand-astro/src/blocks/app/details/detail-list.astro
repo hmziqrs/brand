@@ -1,19 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "$brand/utils";
-import CopyButton from "$brand/components/copy-button.astro";
-import Tag from "$brand/components/tag.astro";
+import { cn } from "#brand/utils.ts";
+import CopyButton from "#brand/components/copy-button.astro";
+import Tag from "#brand/components/tag.astro";
 import type { DetailItem } from "./types";
-
-/*
- * A record's facts as a real definition list: one dt and one dd per fact.
- * A missing value says “Not set” in muted words, machine values (ids, keys)
- * go mono, a `copy` text puts the copy button beside the value, and a `tag`
- * puts a small Tag after it. The list brings no panel and no horizontal
- * padding of its own — DetailSection draws the panel around it, and
- * SkeletonDetails stands exactly where these rows land while the record
- * loads.
- */
 
 interface Props extends HTMLAttributes<"dl"> {
   items: DetailItem[];
@@ -25,8 +15,7 @@ interface Props extends HTMLAttributes<"dl"> {
 
 const { items, layout = "rows", columns = 2, class: className, ...rest } = Astro.props;
 
-// Written out, not assembled: every class name Tailwind needs is whole
-// in the source.
+// Written out, not assembled: every class name Tailwind needs is whole in the source.
 const gridColumns = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" } as const;
 ---
 

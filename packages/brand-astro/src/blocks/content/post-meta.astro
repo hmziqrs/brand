@@ -1,24 +1,58 @@
 ---
-import { cn } from "$brand/utils";
-import Tag from "$brand/components/tag.astro";
+/*
+ * A post's facts in one row: its topic as a colored Tag, the date, the
+ * reading time and when it was updated. Tone, topic label, topic link and
+ * the date's words come from the site config unless the post or a prop
+ * says otherwise.
+ */
+import { isoDate } from "@hmziq/brand-core/format";
+import * as recipes from "@hmziq/brand-core/recipes";
 import type { Tone } from "@hmziq/brand-core/tones";
-import type { PostItem } from "./types";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { DateInput, PostItem, Root } from "#brand/types.ts";
+import Tag from "#brand/components/tag.astro";
 
-/* A post's topic tag and its date, on a card or under the post's own title. */
+type Props = Root<
+  "p",
+  {
+    post: PostItem;
+    /** A topic's page; default the site config's. */
+    topicHref?: (topic: string) => string;
+    /** Link the topic Tag. Off inside a card that is itself a link. */
+    link?: boolean;
+    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
+    tone?: (topic: string) => Tone | undefined;
+  }
+>;
 
-interface Props {
-  post: PostItem;
-  /** The topic's color, looked up from the topic's name. */
-  tone?: (topic: string) => Tone | undefined;
-  class?: string;
-}
+const { post, topicHref, link = true, tone, class: className, ...rest } = Astro.props;
 
-const { post, tone, class: className } = Astro.props;
+const topic = post.topic;
+const topicTone = topic ? (post.tone ?? tone?.(topic) ?? site.topicTone(topic)) : undefined;
+const href = topic && link ? (topicHref ?? site.topicHref)?.(topic) : undefined;
 
-const facts = [post.date, post.readingTime, post.updated && `Updated ${post.updated}`].filter(Boolean).join(" · ");
+/** `datetime` only takes an ISO date; words like "Spring 2026" print without one. */
+const when = (input: DateInput) => {
+  const iso = isoDate(input);
+  return { iso: /^\d{4}-\d{2}(-\d{2})?$/.test(iso) ? iso : undefined, text: site.date(input) };
+};
+const date = when(post.date);
+const updated = post.updated ? when(post.updated) : undefined;
 ---
 
-<p class={cn("relative flex flex-wrap items-center gap-3 text-[0.8125rem] text-muted-foreground", className)}>
-  {post.topic && <Tag tone={tone?.(post.topic)}>{post.topic}</Tag>}
-  <span>{facts}</span>
+<p data-slot="post-meta" class={cn("relative flex flex-wrap items-center gap-x-3 gap-y-2", recipes.type.small, className)} {...rest}>
+  {topic && <Tag tone={topicTone} href={href}>{site.topicLabel(topic)}</Tag>}
+  <span>
+    <time datetime={date.iso}>{date.text}</time>
+    {post.readingTime && <Fragment>{` · ${post.readingTime}`}</Fragment>}
+    {
+      updated && (
+        <Fragment>
+          {" · Updated "}
+          <time datetime={updated.iso}>{updated.text}</time>
+        </Fragment>
+      )
+    }
+  </span>
 </p>

@@ -1,8 +1,3 @@
-<!--
-  Text that decodes into its new value: on a change, letters cycle through
-  random characters and settle left to right. Screen readers get the real
-  text at once. Instant for reduced motion.
--->
 <script lang="ts">
 	let { text, class: className }: { text: string; class?: string } = $props();
 

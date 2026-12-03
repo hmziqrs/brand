@@ -1,5 +1,3 @@
-<!-- A line of a rich answer or document: `code`, **bold** and [links](href) set in the page's own type. Links to
-     a heading on the page stay in the tab; the rest open in a new one. -->
 <script lang="ts">
 	import { changeSegments, type ChangeSegment } from '@hmziq/brand-core/changelog';
 	import { cn } from '$brand/utils.js';

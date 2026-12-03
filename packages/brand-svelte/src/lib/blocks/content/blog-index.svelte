@@ -1,7 +1,5 @@
-<!-- A blog's index inside a product site, on the wide Container: the page intro, a search box and the
-     topic chips in their colors, then the PostList with the newest post featured in its rings. The
-     search (titles, summaries and tags) and the topic narrow the posts as you type and pick. -->
 <script lang="ts">
+	import { brandStrings } from "$brand/site.js";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -10,6 +8,8 @@
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
 	import PostList from "./post-list.svelte";
 	import type { PostItem, TopicTone } from "./types.js";
+
+	const t = brandStrings();
 
 	let {
 		/** Every post, newest first. */
@@ -21,16 +21,16 @@
 		title,
 		lede,
 		/** The search box's label and placeholder. */
-		search = "Search posts",
+		search = t.topics.search,
 		class: className,
 	}: { posts: PostItem[]; topics: string[]; tone?: TopicTone; title: Snippet; lede?: Snippet; search?: string; class?: string } = $props();
 
-	let topic = $state("All");
+	let topic = $state(t.topics.all);
 	let query = $state("");
 
 	const list = $derived(
 		posts.filter(
-			(p) => (topic === "All" || p.topic === topic) && (!query.trim() || `${p.title} ${p.summary ?? ""} ${(p.tags ?? []).join(" ")}`.toLowerCase().includes(query.trim().toLowerCase())),
+			(p) => (topic === t.topics.all || p.topic === topic) && (!query.trim() || `${p.title} ${p.summary ?? ""} ${(p.tags ?? []).join(" ")}`.toLowerCase().includes(query.trim().toLowerCase())),
 		),
 	);
 </script>
@@ -42,7 +42,7 @@
 	<Container size="wide" class="mt-12">
 		<div class="mb-7 flex flex-wrap items-center gap-3">
 			<SearchBox label={search} value={query} onChange={(v) => (query = v)} class="w-auto min-w-64" />
-			<TopicChips items={["All", ...topics]} value={topic} onChange={(v) => (topic = v)} tone={(t) => (t === "All" ? undefined : tone?.(t))} />
+			<TopicChips items={[t.topics.all, ...topics]} value={topic} onChange={(v) => (topic = v)} tone={(k) => (k === t.topics.all ? undefined : tone?.(k))} />
 		</div>
 		<PostList posts={list} {tone} />
 	</Container>

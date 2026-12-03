@@ -1,5 +1,3 @@
-<!-- One tile of a bento grid: a picture or a live piece (media) and the words, in an outline tile.
-     `cols` and `rows` set its size on wide screens; on tablets it takes up to four columns. -->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";

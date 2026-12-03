@@ -1,9 +1,3 @@
-<!--
-  One highlighted shell command: the program, its flags and its quoted text,
-  each in its own --code-* color. Shared by Command, CommandBar, CommandBox
-  and the terminal's command lines. Class names are written out in full so
-  Tailwind can see them.
--->
 <script lang="ts">
 	import { highlightShell, type ShellPart } from "./highlight-shell.svelte.js";
 

@@ -18,7 +18,7 @@
 		<Book title="The discovery doc" eyebrow="oxlabs.dev" note="~1 week · written plan" tone="oxide">
 			{#snippet art()}<span class="relative block aspect-[16/10]"><LineArt kind="plan" /></span>{/snippet}
 			{#snippet back()}
-				<span class="block font-mono text-[max(0.5rem,3.4cqw)] leading-none tracking-[0.14em] uppercase">oxlabs.dev</span>
+				<span class="block text-[max(0.55rem,3.6cqw)] leading-none font-medium">oxlabs.dev</span>
 				<span class="mt-[14%] block text-[max(0.95rem,8cqw)] leading-[1.05] font-medium tracking-[-0.03em] text-balance">We write things down.</span>
 			{/snippet}
 		</Book>

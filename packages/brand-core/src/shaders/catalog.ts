@@ -59,6 +59,12 @@ function mergeNumbers(target: object, patch: Record<string, unknown>, ranges: Re
   }
 }
 
+/** The schema id a material recipe document carries. */
+export const MATERIAL_SCHEMA = "brand-material-v2";
+/** The schema ids a recipe document may carry: the current one, and the old name files saved before it. */
+// neutral-ignore-next-line: reads recipe files saved under the old schema name
+export const MATERIAL_SCHEMAS: readonly string[] = [MATERIAL_SCHEMA, "hmziq-material-v2"];
+
 function copyRecipe(recipe: ShaderRecipe): ShaderRecipe {
   const copy = { ...recipe, a: { ...recipe.a }, b: { ...recipe.b }, palette: [...recipe.palette] };
   if (recipe.weave) copy.weave = { ...recipe.weave };
@@ -67,7 +73,7 @@ function copyRecipe(recipe: ShaderRecipe): ShaderRecipe {
 
 export function normalizeShaderRecipe(input: unknown, current: ShaderRecipe = shaderLooks[0]): ShaderRecipe {
   const wrapper = object(input);
-  if ("schema" in wrapper && wrapper.schema !== "hmziq-material-v2") throw new Error("Choose a hmziq-material-v2 recipe.");
+  if ("schema" in wrapper && !MATERIAL_SCHEMAS.includes(String(wrapper.schema))) throw new Error(`Choose a ${MATERIAL_SCHEMA} recipe.`);
   const patch = object(wrapper.recipe ?? wrapper);
   const known = [...Object.keys(recipeRanges), "a", "b", "palette", "id", "name", "weave"];
   if (!known.some(key => key in patch)) throw new Error("No shader settings found.");
@@ -125,7 +131,7 @@ export function shaderUniforms(recipe: ShaderRecipe, width: number, height: numb
 
 export function shaderRecipeDocument(recipe: ShaderRecipe, width = 2048, height = 1280, output = 0) {
   return {
-    schema: "hmziq-material-v2", name: recipe.name, recipe: copyRecipe(recipe),
+    schema: MATERIAL_SCHEMA, name: recipe.name, recipe: copyRecipe(recipe),
     uniformFloats: Array.from(shaderUniforms(recipe, width, height, output)), uniformBytes: 256,
     outputSize: [width, height], shader: "materials.wgsl", outputMap: output,
     colorSpace: "sRGB-encoded output to a non-sRGB render target", tileable: false,

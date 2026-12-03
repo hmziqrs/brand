@@ -1,27 +1,16 @@
 ---
-import { cn } from "$brand/utils";
+import { cn } from "#brand/utils.ts";
 import BrandIcon from "./brand-icon.astro";
 import Tag from "./tag.astro";
 
-/*
- * One entry in a catalog you pick from: an icon in a ring and a Tag (its
- * command or code) on top, the name and one line, then key and value rows
- * with each value in a mono Tag. A button: picking it rings it in oxide and
- * fills its icon, unpicks the others in its [data-catalog] group (else its
- * parent) and bubbles a `catalog-pick` event with its id.
- */
-
 export type CatalogItem = {
-  /** What picking it reports. */
   id: string;
   title: string;
   line?: string;
-  /** The oxide Tag at the top right: a command, a code. */
   tag?: string;
   rows?: { label: string; value: string }[];
   /** A logo from `simple-icons`, or any `{ path }` in its 24×24 box. */
   icon?: { path: string };
-  /** One letter in place of a logo. */
   letter?: string;
   /** What the button says to screen readers, when the title alone doesn't. */
   label?: string;
@@ -57,7 +46,7 @@ const { item, picked = false, class: className } = Astro.props;
         )
       }
     </span>
-    {item.tag && <Tag tone="orange" class="font-mono">{item.tag}</Tag>}
+    {item.tag && <Tag tone="orange">{item.tag}</Tag>}
   </span>
   <span class="flex flex-col gap-1">
     <span class="text-[1.2rem] leading-tight font-medium tracking-[-0.02em] text-foreground">{item.title}</span>
@@ -69,7 +58,7 @@ const { item, picked = false, class: className } = Astro.props;
         {item.rows.map((row) => (
           <span class="flex items-center justify-between gap-3">
             <span class="text-foreground/75">{row.label}</span>
-            <Tag class="min-w-0 truncate font-mono">{row.value}</Tag>
+            <Tag class="min-w-0 truncate tabular-nums">{row.value}</Tag>
           </span>
         ))}
       </span>

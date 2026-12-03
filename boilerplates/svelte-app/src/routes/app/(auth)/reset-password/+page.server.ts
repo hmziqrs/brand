@@ -1,8 +1,3 @@
-/*
- * The reset-password action (app-blocks.md, phase 5). The link itself is
- * make-believe — the demo reads its health from the `state` param — so the
- * action only checks the new password.
- */
 import { fail } from '@sveltejs/kit';
 import { resetPasswordSchema } from '#lib/auth-schemas.js';
 import { invalid } from '#lib/auth-form.svelte.js';

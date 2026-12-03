@@ -1,26 +1,16 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
-import { cn } from "$brand/utils";
-import { Button } from "$brand/starwind/button";
-import Marker from "$brand/components/marker.astro";
-import Notice from "$brand/components/notice.astro";
-
-/*
- * The foot of a settings form: what state the form is in, on the left, and
- * Cancel plus Save on the right. Save is a real submit button; the page owns
- * the <form> and the submit. With no JavaScript the page can't know the form
- * is dirty, so the server render keeps Save enabled and hides the unsaved
- * line; the script shows that line and stands Save down as soon as it can
- * see the form is dirty, and clears "Saved" after four seconds.
- */
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Marker from "#brand/components/marker.astro";
+import Notice from "#brand/components/notice.astro";
 
 interface Props extends HTMLAttributes<"div"> {
   dirty: boolean;
   pending: boolean;
   /** Shows "Saved" for four seconds after a successful save. */
   saved?: boolean;
-  /** A form-level error from the server. */
   error?: string;
   submitLabel?: string;
   /** The id of the form Save submits, when the footer sits outside it (RecordSheet). */
@@ -48,9 +38,6 @@ const hasCancel = Astro.slots.has("cancel");
           </span>
         ) : null
       }
-      {/* The unsaved line is always in the markup, hidden while the server
-          can't know the form is dirty — the page's script shows it, the
-          same way it shows Cancel and stands Save down. */}
       <span
         data-form-actions-dirty
         class={cn("inline-flex items-center gap-2", !(dirty && !pending) && "hidden")}
@@ -60,8 +47,7 @@ const hasCancel = Astro.slots.has("cancel");
       </span>
     </p>
     <div class="flex flex-wrap items-center gap-2 sm:justify-end">
-      {/* Cancel is always in the markup, hidden while the form is clean —
-          the server can't know dirty, so the page's script shows it. */}
+      {/* Cancel is always in the markup, hidden while the form is clean: the server can't know dirty, so the page's script shows it. */}
       {hasCancel && (
         <span data-cancel-slot class={cn("inline-flex", !(dirty || pending) && "hidden")}>
           <slot name="cancel" />
@@ -91,14 +77,14 @@ const hasCancel = Astro.slots.has("cancel");
 </div>
 
 <script>
-  // The browser can see what the server could not: whether the form is
-  // dirty. Once it can, Save stands down while the form is clean — unless a
-  // server error is showing, so the save can be tried again. The page marks
-  // its form `data-clean` whenever it knows; a form without the mark keeps
-  // the state the server rendered (Save enabled, so a page with no
-  // JavaScript can still save).
-  const watch = (foot: HTMLElement): (() => void) => {
-    const noop = () => {};
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  // The browser can see what the server could not: whether the form is dirty. Once it can, Save stands
+  // down while the form is clean, unless a server error is showing. A form without the page's data-clean mark
+  // keeps the state the server rendered (Save enabled, so a page with no JavaScript can still save).
+  // Returns the sync function and the cleanup that disconnects the observers.
+  const watch = (foot: HTMLElement): { sync: () => void; stop: () => void } => {
+    const noop = { sync: () => {}, stop: () => {} };
     const save = foot.querySelector<HTMLButtonElement>("[data-form-actions-save]");
     if (!save) return noop;
     const formId = save.getAttribute("form");
@@ -113,36 +99,42 @@ const hasCancel = Astro.slots.has("cancel");
         return;
       }
       save.disabled = form.dataset.clean === "true" && save.dataset.error !== "true";
-      // The unsaved line, from what the page knows: the form's data-clean
-      // (the sheets set it on the page's form) or the foot's own data-dirty
-      // (the settings pages set both). "Saved" outranks it while it shows.
       const unsaved = form.dataset.clean === "false" || foot.dataset.dirty === "true";
       const showingSaved = foot.querySelector("[data-form-actions-saved]") !== null;
       dirtyLine?.classList.toggle("hidden", !unsaved || showingSaved);
     };
 
-    new MutationObserver(sync).observe(form, { attributes: true, attributeFilter: ["data-clean"] });
-    new MutationObserver(sync).observe(foot, { attributes: true, attributeFilter: ["data-dirty"] });
+    const onForm = new MutationObserver(sync);
+    const onFoot = new MutationObserver(sync);
+    onForm.observe(form, { attributes: true, attributeFilter: ["data-clean"] });
+    onFoot.observe(foot, { attributes: true, attributeFilter: ["data-dirty"] });
     sync();
-    return sync;
+    return {
+      sync,
+      stop: () => {
+        onForm.disconnect();
+        onFoot.disconnect();
+      },
+    };
   };
 
-  const clearSaved = (foot: HTMLElement, sync: () => void) => {
+  // Returns the cleanup that cancels the pending removal.
+  const clearSaved = (foot: HTMLElement, sync: () => void): (() => void) | undefined => {
     const saved = foot.querySelector<HTMLElement>("[data-form-actions-saved]");
     if (!saved) return;
-    // Once "Saved" goes, the unsaved line may take its place — the form
-    // can have moved on while the four seconds ran.
-    window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       saved.remove();
       sync();
     }, 4000);
+    return () => window.clearTimeout(timer);
   };
 
-  const run = () => {
-    for (const foot of document.querySelectorAll<HTMLElement>("[data-slot='form-actions']")) {
-      clearSaved(foot, watch(foot));
-    }
-  };
-  run();
-  document.addEventListener("astro:page-load", run);
+  mountEach<HTMLElement>("[data-slot='form-actions']", (foot) => {
+    const { sync, stop } = watch(foot);
+    const cancel = clearSaved(foot, sync);
+    return () => {
+      stop();
+      cancel?.();
+    };
+  });
 </script>

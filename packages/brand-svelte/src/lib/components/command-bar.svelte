@@ -1,8 +1,3 @@
-<!--
-  A command to copy, in a thin outline only as wide as the command. Commands
-  that aren't meant to be run as they are (aliases you name yourself,
-  examples) get no copy button.
--->
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Command from "./command.svelte";

@@ -1,7 +1,3 @@
-<!--
-  The checkbox in one row of a selection column. It names the row it picks
-  ("Select Ada Lovelace"), so screen readers say what's being chosen.
--->
 <script lang="ts">
 	import { Checkbox } from "$brand/ui/checkbox/index.js";
 	import { cn } from "$brand/utils.js";
