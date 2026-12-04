@@ -46,7 +46,7 @@ bun run new-project astro ../my-site     # Astro + Starwind UI
 
 Add `--static` for plain files with no server, and `--name "My site"` when the folder's name isn't the project's.
 
-It copies the boilerplate, names it, points `@hmziq/brand-core` at npm, installs the whole kit from its registry into the kit folder (`$lib/brand` for SvelteKit, `src/components/brand` for Astro), points the kit name there (the `$brand` alias in SvelteKit, `"#brand/*"` in `package.json` `imports` in Astro), and runs `bun install`. No import in the boilerplate changes.
+It copies the boilerplate, names it, points `@hmziq/brand-core` at npm, installs the whole kit from its registry into the kit folder (`src/lib/brand` for SvelteKit, `src/components/brand` for Astro), points the kit name there (the `$brand` alias in SvelteKit, `"#brand/*"` in `package.json` `imports` in Astro), and runs `bun install`. No import in the boilerplate changes.
 
 **An existing Astro site** should use the kit as a package (the brand repo as a git submodule, or the workspace) with the Astro integration: next subsection, and `docs/integration.md` in the brand repo for the whole setup.
 
@@ -73,7 +73,7 @@ Pages wear `SiteLayout` (`#brand/blocks/site/site-layout.astro`) with a `head` p
 - Pieces are lowercase kebab names: `wordmark`, `hero`, `pricing-plans`, `notice`. The `kit` item installs everything at once; each piece pulls the pieces it imports.
 - The registries ship the kit's own copies of the stock components (`ui-*` in the Svelte registry, `starwind-*` in the Astro one), with the brand's changes already applied. Use them instead of upstream's.
 - The kit lands under one folder. In SvelteKit, point an alias `$brand` at it (`src/lib/brand`) and import from `$brand/…`. In Astro, map `"#brand/*": "./src/components/brand/*"` in `package.json` `imports` and import `#brand/<path>` with the file's extension. Kit files already import each other that way.
-- In a SvelteKit project, `components.json` reads `"registry": "https://hmziqrs.github.io/brand/r/svelte"`, aliases `$lib/brand/…`, style `vega`. In an Astro project, `components.json` carries `"registries": { "@hmziq": "https://hmziqrs.github.io/brand/r/astro/{name}.json" }` and pieces install as `bunx shadcn@latest add @hmziq/<piece>`.
+- In a SvelteKit project, `components.json` reads `"registry": "https://hmziqrs.github.io/brand/r/svelte"`, aliases point at `$brand` (`$brand/ui`, `$brand/components`, `$brand/utils`, `$brand/hooks`), style `vega`. In an Astro project, `components.json` carries `"registries": { "@hmziq": "https://hmziqrs.github.io/brand/r/astro/{name}.json" }` and pieces install as `bunx shadcn@latest add @hmziq/<piece>`.
 - To update a copied piece, run the add command again and review the diff; the site keeps its own edits.
 - Sites that use neither: fetch `/theme.css` from the Pages site, copy classes by hand from the kit sources.
 
