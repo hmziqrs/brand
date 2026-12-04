@@ -1,10 +1,10 @@
 ---
+import type { CommandBoxProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Command from "./command.astro";
 import CopyButton from "./copy-button.astro";
 
-interface Props {
-  command: string;
+interface Props extends CommandBoxProps {
   class?: string;
 }
 

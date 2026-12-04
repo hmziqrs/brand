@@ -1,16 +1,10 @@
 ---
 import "@fontsource/doto";
+import type { StatTileProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import CornerRings from "./corner-rings.astro";
 
-interface Props {
-  value: string;
-  label: string;
-  detail?: string;
-  tone?: "outline" | "oxide";
-  digits?: "sans" | "dot";
-  accent?: boolean;
-  rings?: string;
+interface Props extends StatTileProps {
   class?: string;
 }
 

@@ -1,14 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { SortableHeadProps } from "@hmziq/brand-core/props";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { TableHead } from "#brand/starwind/table/index.ts";
 
-interface Props extends HTMLAttributes<"th"> {
-  label: string;
-  sorted?: false | "asc" | "desc";
-  href: string;
-}
+type Props = HTMLAttributes<"th"> & SortableHeadProps;
 
 const { label, sorted = false, href, class: className, ...rest } = Astro.props;
 

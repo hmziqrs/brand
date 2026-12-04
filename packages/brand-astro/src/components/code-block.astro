@@ -1,4 +1,5 @@
 ---
+import type { CodeBlockProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize";
@@ -6,21 +7,17 @@ import { nextCodeId } from "./code-id";
 import CodeTokens from "./code-tokens.astro";
 import CopyButton from "./copy-button.astro";
 
-interface Props {
-  code?: string;
+interface Props extends CodeBlockProps {
   lang?: CodeLanguage;
-  label?: string;
   files?: CodeFile[];
-  /** Show a copy button. On by default; turn it off for code people only read. */
-  copy?: boolean;
   class?: string;
 }
 
-const { code = "", lang = "text", label, files, copy = true, class: className } = Astro.props;
+const { code = "", lang = "text", label, files, copy = true, langChip = false, class: className } = Astro.props;
 
 const list: CodeFile[] = files ?? [{ label: label ?? "", code, lang }];
 const id = nextCodeId();
-const bar = Boolean(files || label);
+const bar = Boolean(files || label || langChip);
 const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "text"), panelId: `${id}-panel-${i}` }));
 ---
 
@@ -28,25 +25,28 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
   {
     bar && (
       <div class="flex h-10 items-center justify-between gap-4 border-b pr-2 pl-4">
-        {files ? (
-          <div role="tablist" aria-label={site.strings.code.versions} class="-ml-2 flex gap-1">
-            {panels.map((f, i) => (
-              <button
-                type="button"
-                role="tab"
-                data-slot="code-tab"
-                id={`${id}-tab-${i}`}
-                aria-selected={i === 0}
-                aria-controls={f.panelId}
-                class="h-7 rounded-md px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <span class="text-xs text-muted-foreground">{label}</span>
-        )}
+        <div class="flex min-w-0 items-center gap-3">
+          {files ? (
+            <div role="tablist" aria-label={site.strings.code.versions} class="-ml-2 flex gap-1">
+              {panels.map((f, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  data-slot="code-tab"
+                  id={`${id}-tab-${i}`}
+                  aria-selected={i === 0}
+                  aria-controls={f.panelId}
+                  class="h-7 rounded-md px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          ) : (
+            label && <span class="text-xs text-muted-foreground">{label}</span>
+          )}
+          {langChip && panels[0].lang && <span class="rounded-md border border-border px-2 py-px font-mono text-xs leading-4 text-muted-foreground">{panels[0].lang}</span>}
+        </div>
         {copy && <CopyButton text={panels[0].code} />}
       </div>
     )

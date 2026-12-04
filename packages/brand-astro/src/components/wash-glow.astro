@@ -1,18 +1,10 @@
 ---
+import type { WashGlowProps } from "@hmziq/brand-core/props";
 import { glowMask } from "@hmziq/brand-core/motion/wash-glow";
 import { cn } from "#brand/utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 
-interface Props {
-  preset?: string;
-  /** How much of the material shows at rest in light mode, 0–1. */
-  base?: number;
-  /** Same, in dark mode. */
-  baseDark?: number;
-  /** How much shows under the cursor, 0–1. */
-  glow?: number;
-  /** Pixels. */
-  radius?: number;
+interface Props extends WashGlowProps {
   class?: string;
 }
 

@@ -4,28 +4,21 @@
 	import Play from "@lucide/svelte/icons/play";
 	import { Button } from "$brand/ui/button/index.js";
 	import { canRunScenes } from "@hmziq/brand-core/motion/scenes/support";
-	import type { SceneHandle, SceneKind, SceneOptions } from "@hmziq/brand-core/motion/scenes";
+	import type { SceneHandle, SceneOptions } from "@hmziq/brand-core/motion/scenes";
+	import type { SceneProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** Hero: lattice, network, layers. Thin band: helix, tiles, thread. */
 		kind,
-		/** Same name, same scene. */
 		seed,
 		settings,
 		/** Shown when 3D can't run: no WebGL, a slow device, or data saving. */
 		fallback,
-		/** Motion longer than five seconds needs a pause control; keep it on. */
 		controls = true,
 		still,
 		class: className,
 		...rest
-	}: {
-		kind: SceneKind;
-		seed?: string;
-		settings?: Record<string, unknown>;
+	}: SceneProps & {
 		fallback?: import("svelte").Snippet;
-		controls?: boolean;
-		still?: boolean;
 		class?: string;
 	} & Record<string, unknown> = $props();
 

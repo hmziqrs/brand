@@ -3,19 +3,16 @@
 	import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";
 	import RingCircles from "./ring-circles.svelte";
 	import "@hmziq/brand-core/rings.css";
+	import type { CornerRingsProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** Same seed, same rings. */
 		seed,
 		color = "var(--primary)",
-		quiet = false,
+		quiet,
 		class: className,
 		style,
 		...rest
-	}: {
-		seed: string;
-		color?: string;
-		quiet?: boolean;
+	}: CornerRingsProps & {
 		class?: string;
 		style?: Record<string, string>;
 	} & Record<string, unknown> = $props();

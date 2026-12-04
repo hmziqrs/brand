@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountVoxelField } from "@hmziq/brand-core/motion/voxel-field";
+	import type { VoxelFieldProps } from "@hmziq/brand-core/props";
 
 	let {
 		/** Half a column's width, in pixels. */
@@ -11,7 +12,7 @@
 		lift = 58,
 		quiet = false,
 		class: className,
-	}: { size?: number; reach?: number; lift?: number; quiet?: boolean; class?: string } = $props();
+	}: VoxelFieldProps & { class?: string } = $props();
 
 	let canvas: HTMLCanvasElement | undefined = $state();
 

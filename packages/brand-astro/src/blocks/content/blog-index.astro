@@ -1,4 +1,5 @@
 ---
+import type { BlogIndexProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { PostItem, Root } from "#brand/types.ts";
@@ -11,15 +12,8 @@ import type { TopicTone } from "./types";
 
 type Props = Root<
   "section",
-  {
+  BlogIndexProps & {
     posts: readonly PostItem[];
-    topics: readonly string[];
-    /** The page's h1; the `title` slot still works. */
-    title?: string;
-    /** The paragraph under the title; the `lede` slot still works. */
-    lede?: string;
-    /** The search field's label. Default: the site's `strings.topics.search`. */
-    search?: string;
     /** @deprecated Set `tone` on the post, or topic tones in the site config. */
     tone?: TopicTone;
   }

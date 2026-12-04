@@ -1,16 +1,13 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { StatusRingProps } from "@hmziq/brand-core/props";
 
 	let {
 		state = "on",
 		color = "var(--primary)",
 		class: className,
 		...rest
-	}: {
-		state?: "on" | "off" | "stale";
-		color?: string;
-		class?: string;
-	} & Record<string, unknown> = $props();
+	}: StatusRingProps & { class?: string } & Record<string, unknown> = $props();
 </script>
 
 <svg data-slot="status-ring" data-state={state} viewBox="0 0 20 20" aria-hidden="true" class={cn("size-[1em] shrink-0", className)} style:--status={color} {...rest}>

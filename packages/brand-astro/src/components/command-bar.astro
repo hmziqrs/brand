@@ -1,12 +1,10 @@
 ---
+import type { CommandBarProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Command from "./command.astro";
 import CopyButton from "./copy-button.astro";
 
-interface Props {
-  command: string;
-  /** A Copy button on the right. Leave it off for commands people only read, like examples. */
-  copy?: boolean;
+interface Props extends CommandBarProps {
   class?: string;
 }
 

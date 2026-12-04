@@ -1,17 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { TableSkeletonRowsProps } from "@hmziq/brand-core/props";
 import { Skeleton } from "#brand/starwind/skeleton/index.ts";
 import { TableRow } from "#brand/starwind/table/index.ts";
 
-interface Props extends HTMLAttributes<"tr"> {
-  rows?: number;
-  /** Column widths, e.g. ["40%", "20%", "20%", "20%"]. */
-  columns: string[];
-}
+type Props = TableSkeletonRowsProps & HTMLAttributes<"tr">;
 
 const { rows = 5, columns, class: className, ...rest } = Astro.props;
 
-// Widths are data, so inline: no runtime class names for Tailwind to miss.
 const widths = columns.map((width) => `width: ${width}`);
 ---
 

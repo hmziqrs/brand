@@ -15,6 +15,7 @@
 
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { CatalogCardProps } from "@hmziq/brand-core/props";
 	import BrandIcon from "./brand-icon.svelte";
 	import Tag from "./tag.svelte";
 
@@ -23,7 +24,7 @@
 		picked = false,
 		onpick,
 		class: className,
-	}: { item: CatalogItem; picked?: boolean; onpick?: (id: string) => void; class?: string } = $props();
+	}: CatalogCardProps & { item: CatalogItem; onpick?: (id: string) => void; class?: string } = $props();
 </script>
 
 <button

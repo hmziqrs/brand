@@ -12,13 +12,14 @@
 	import StatTile from "$brand/components/stat-tile.svelte";
 	import type { ContactDirectData } from "./company-types.js";
 	import { brandSite } from "$brand/site.js";
+	import type { ContactDirectProps } from "@hmziq/brand-core/props";
 
 	let {
 		data,
-		/** The two-letter mark beside the person. Default: the site config's author symbol. `false` or none: no mark. */
+		/** `false` or none: no mark. */
 		symbol = brandSite().author?.symbol,
 		class: className,
-	}: { data: ContactDirectData; symbol?: string | false; class?: string } = $props();
+	}: Omit<ContactDirectProps, "symbol"> & { data: ContactDirectData; symbol?: string | false; class?: string } = $props();
 </script>
 
 <div data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>

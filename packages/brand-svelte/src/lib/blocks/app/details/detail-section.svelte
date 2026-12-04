@@ -1,20 +1,19 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { DetailSectionProps } from "@hmziq/brand-core/props";
 
 	let {
 		title,
 		description,
-		/** `default` or `destructive` (outline). */
 		tone = "default",
 		actions,
 		children,
 		class: className,
 		...rest
-	}: {
+	}: Omit<DetailSectionProps, "title" | "description"> & {
 		title: Snippet | string;
 		description?: Snippet | string;
-		tone?: "default" | "destructive";
 		actions?: Snippet;
 		children: Snippet;
 		class?: string;

@@ -1,14 +1,12 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { StatGridProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props extends HTMLAttributes<"div"> {
-  columns?: 2 | 3 | 4;
-}
+type Props = StatGridProps & HTMLAttributes<"div">;
 
 const { columns = 4, class: className, ...rest } = Astro.props;
 
-// Classes written out in full, matching SkeletonStats so the loading grid lands identically.
 const counts: Record<2 | 3 | 4, string> = {
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-3",

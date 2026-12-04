@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { followGlow, glowMask } from "@hmziq/brand-core/motion/wash-glow";
+	import type { WashGlowProps } from "@hmziq/brand-core/props";
 	import ShaderMaterial from "./shader-material.svelte";
 
 	let {
@@ -14,7 +15,7 @@
 		/** The pool's radius in pixels. */
 		radius = 320,
 		class: className,
-	}: { preset?: string; base?: number; baseDark?: number; glow?: number; radius?: number; class?: string } = $props();
+	}: WashGlowProps & { class?: string } = $props();
 
 	let host: HTMLDivElement | undefined = $state();
 	let on = $state(false);

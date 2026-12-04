@@ -1,11 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { StatusRingProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props extends Omit<HTMLAttributes<"svg">, "children"> {
-  state?: "on" | "off" | "stale";
-  color?: string;
-}
+type Props = StatusRingProps & Omit<HTMLAttributes<"svg">, "children" | keyof StatusRingProps>;
 
 const { state = "on", color = "var(--primary)", class: className, ...rest } = Astro.props;
 ---

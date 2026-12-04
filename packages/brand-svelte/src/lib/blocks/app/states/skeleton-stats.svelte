@@ -1,14 +1,12 @@
 <script lang="ts">
+	import type { SkeletonStatsProps } from "@hmziq/brand-core/props";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
 
 	let {
 		count = 4,
 		class: className,
-	}: {
-		count?: number;
-		class?: string;
-	} = $props();
+	}: SkeletonStatsProps & { class?: string } = $props();
 
 	// Written out in full: Tailwind only sees class names that appear whole in source.
 	const columns: Record<number, string> = {

@@ -1,12 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { SkeletonTableProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Skeleton } from "#brand/starwind/skeleton/index.ts";
 
-interface Props extends HTMLAttributes<"div"> {
-  rows?: number;
-  columns?: string[];
-}
+type Props = HTMLAttributes<"div"> & SkeletonTableProps;
 
 const { rows = 5, columns = ["40%", "20%", "20%", "20%"], class: className, ...rest } = Astro.props;
 

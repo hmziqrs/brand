@@ -1,20 +1,14 @@
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { Cell, Row } from "$brand/ui/table/index.js";
+	import type { TableSkeletonRowsProps } from "@hmziq/brand-core/props";
 
 	let {
 		rows = 5,
-		/** Column widths, e.g. ["40%", "20%", "20%", "20%"]. */
 		columns,
 		class: className,
-	}: {
-		rows?: number;
-		columns: string[];
-		class?: string;
-	} = $props();
+	}: TableSkeletonRowsProps & { class?: string } = $props();
 
-	// Widths come as data, so they go inline: no class names are built at render time
-	// for Tailwind to miss.
 	const widths = $derived(columns.map((width) => `width: ${width}`));
 </script>
 

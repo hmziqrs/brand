@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { SceneKind } from "@hmziq/brand-core/motion/scenes";
+	import type { SceneStageProps } from "@hmziq/brand-core/props";
 	import Scene from "./scene.svelte";
 
 	let {
 		kind = "lattice",
-		/** Same name, same scene. */
 		seed,
-		/** The scene's own settings, as exported from its tweaker. */
 		settings,
 		class: className,
-	}: { kind?: SceneKind; seed?: string; settings?: Record<string, unknown>; class?: string } = $props();
+	}: SceneStageProps & { class?: string } = $props();
 </script>
 
 <div data-slot="scene-stage" class={cn("absolute inset-0 overflow-hidden", className)}>

@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Ellipsis } from "@lucide/astro";
+import type { RowActionsProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Dropdown from "#brand/starwind/dropdown/index.ts";
 import { button } from "#brand/starwind/button/variants.ts";
@@ -16,8 +17,7 @@ export type RowAction = {
   disabled?: boolean;
 };
 
-interface Props extends HTMLAttributes<"div"> {
-  label: string;
+interface Props extends RowActionsProps, Omit<HTMLAttributes<"div">, keyof RowActionsProps> {
   items: RowAction[];
 }
 

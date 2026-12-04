@@ -2,8 +2,9 @@
 	import "@hmziq/brand-core/resolve-title.css";
 	import { cn } from "$brand/utils.js";
 	import { glowTitle, revealTitle, titleWords } from "@hmziq/brand-core/motion/resolve-title";
+	import type { ResolveTitleProps } from "@hmziq/brand-core/props";
 
-	let { text, as = "h1", class: className }: { text: string; as?: "h1" | "h2" | "p"; class?: string } = $props();
+	let { text, as = "h1", class: className }: ResolveTitleProps & { class?: string } = $props();
 
 	const words = $derived(titleWords(text));
 

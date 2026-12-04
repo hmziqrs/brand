@@ -24,3 +24,8 @@ export type * from "./props/batch-07";
 export type * from "./props/batch-08";
 export type * from "./props/batch-09";
 export type * from "./props/batch-10";
+export type * from "./props/batch-11";
+export type * from "./props/batch-12";
+export type * from "./props/batch-13";
+export type * from "./props/batch-14";
+export type * from "./props/batch-15";

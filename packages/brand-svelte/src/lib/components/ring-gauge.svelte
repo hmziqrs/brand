@@ -1,17 +1,14 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
+	import type { RingGaugeProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** A share from 0 to 1 fills the ring that far. A whole number above 1 splits it into that many segments. */
 		value,
-		/** `warning` and `destructive` take a threshold (UsageMeter); default is orange. */
 		tone = "primary",
 		class: className,
 		style,
 		...rest
-	}: {
-		value: number;
-		tone?: "primary" | "warning" | "destructive";
+	}: RingGaugeProps & {
 		class?: string;
 		style?: Record<string, string>;
 	} & Record<string, unknown> = $props();

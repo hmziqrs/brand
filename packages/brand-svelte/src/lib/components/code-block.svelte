@@ -5,6 +5,7 @@
 	import { nextCodeId } from "./code-id.js";
 	import CodeTokens from "./code-tokens.svelte";
 	import CopyButton from "./copy-button.svelte";
+	import type { CodeBlockProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -17,15 +18,7 @@
 		copy = true,
 		langChip = false,
 		class: className,
-	}: {
-		code?: string;
-		lang?: CodeLanguage;
-		label?: string;
-		files?: CodeFile[];
-		copy?: boolean;
-		langChip?: boolean;
-		class?: string;
-	} = $props();
+	}: CodeBlockProps & { lang?: CodeLanguage; files?: CodeFile[]; class?: string } = $props();
 
 	const list = $derived(files ?? [{ label: label ?? "", code, lang }]);
 	let index = $state(0);

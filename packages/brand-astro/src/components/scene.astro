@@ -3,20 +3,9 @@ import type { HTMLAttributes } from "astro/types";
 import { Pause, Play } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
-import type { SceneKind } from "@hmziq/brand-core/motion/scenes";
+import type { SceneProps } from "@hmziq/brand-core/props";
 
-interface Props extends Omit<HTMLAttributes<"div">, "children"> {
-  /** Beside the words in a hero: lattice, network, layers. In a thin band: helix, tiles, thread. */
-  kind: SceneKind;
-  /** The site or project name. The same name always draws the same scene. */
-  seed?: string;
-  /** The scene's own settings (lattice: atoms, spacing, sizes…), as exported from its tweaker. */
-  settings?: Record<string, unknown>;
-  /** Pause button. Keep it: motion over five seconds needs a way to stop. */
-  controls?: boolean;
-  /** One still picture. Scenes are already still for visitors who ask for reduced motion. */
-  still?: boolean;
-}
+type Props = SceneProps & Omit<HTMLAttributes<"div">, "children" | keyof SceneProps>;
 
 const { kind, seed, settings, controls = true, still, class: className, ...rest } = Astro.props;
 ---

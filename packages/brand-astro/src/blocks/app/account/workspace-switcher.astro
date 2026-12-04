@@ -1,15 +1,14 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { WorkspaceSwitcherProps } from "@hmziq/brand-core/props";
 import { Check, ChevronsUpDown, Plus } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import Dropdown from "#brand/starwind/dropdown/index.ts";
 import Mark from "#brand/components/mark.astro";
 import type { Workspace } from "./types";
 
-interface Props extends HTMLAttributes<"button"> {
+interface Props extends WorkspaceSwitcherProps, HTMLAttributes<"button"> {
   workspaces: Workspace[];
-  currentId: string;
-  createHref?: string;
 }
 
 const { workspaces, currentId, createHref, class: className, ...rest } = Astro.props;

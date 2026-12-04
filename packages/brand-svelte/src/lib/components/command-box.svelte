@@ -2,8 +2,9 @@
 	import { cn } from "$brand/utils.js";
 	import Command from "./command.svelte";
 	import CopyButton from "./copy-button.svelte";
+	import type { CommandBoxProps } from "@hmziq/brand-core/props";
 
-	let { command, onCopied, class: className }: { command: string; onCopied?: () => void; class?: string } = $props();
+	let { command, onCopied, class: className }: CommandBoxProps & { onCopied?: () => void; class?: string } = $props();
 </script>
 
 <div data-slot="command-box" class={cn("flex max-w-[52rem] min-w-0 items-center gap-2 rounded-md border py-1 pr-1 pl-4 text-sm", className)}>

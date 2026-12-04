@@ -1,15 +1,9 @@
 ---
-import type { SceneKind } from "@hmziq/brand-core/motion/scenes";
+import type { SceneStageProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Scene from "./scene.astro";
 
-interface Props {
-  /** Beside the words in a hero: lattice, network, layers. */
-  kind?: SceneKind;
-  /** The site or project name. The same name always draws the same scene. */
-  seed?: string;
-  /** The scene's own settings, as exported from its tweaker. */
-  settings?: Record<string, unknown>;
+interface Props extends SceneStageProps {
   class?: string;
 }
 

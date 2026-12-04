@@ -6,6 +6,7 @@
 	import AuthField from "./auth-field.svelte";
 	import PasswordInput from "./password-input.svelte";
 	import type { FormResult } from "./types.js";
+	import type { ResetPasswordFormProps } from "@hmziq/brand-core/props";
 
 	let {
 		result,
@@ -13,11 +14,8 @@
 		status = "ready",
 		links,
 		class: className,
-	}: {
+	}: ResetPasswordFormProps & {
 		result?: FormResult;
-		pending?: boolean;
-		status?: "ready" | "expired" | "invalid" | "done";
-		links: { forgotPassword: string; signIn: string };
 		class?: string;
 	} = $props();
 

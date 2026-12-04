@@ -1,14 +1,8 @@
 ---
+import type { VoxelFieldProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props {
-  /** Pixels; half a column's width. */
-  size?: number;
-  /** Pixels. */
-  reach?: number;
-  /** Pixels. */
-  lift?: number;
-  quiet?: boolean;
+interface Props extends VoxelFieldProps {
   class?: string;
 }
 

@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { SignUpFormProps } from "@hmziq/brand-core/props";
 import { LoaderCircle } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -11,12 +12,9 @@ import PasswordInput from "./password-input.astro";
 import ProviderButtons from "./provider-buttons.astro";
 import type { FormResult, PasswordRule, Provider } from "./types";
 
-interface Props extends HTMLAttributes<"div"> {
+interface Props extends HTMLAttributes<"div">, SignUpFormProps {
   result?: FormResult;
-  pending?: boolean;
-  values?: { name?: string; email?: string };
   providers?: Provider[];
-  links: { signIn?: string; terms?: string; privacy?: string };
   passwordRules?: PasswordRule[];
 }
 

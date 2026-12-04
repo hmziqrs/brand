@@ -1,18 +1,15 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { WordmarkProps } from "@hmziq/brand-core/props";
 import { cn, mergeStyle, styleText } from "#brand/utils.ts";
-import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
+import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziq/brand-core/logo";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
 import LogoLetters from "./logo-letters.astro";
 import LogoSquare from "./logo-square.astro";
 import "@hmziq/brand-core/logo.css";
 
-interface Props extends Omit<HTMLAttributes<"span">, "style"> {
-  name: string;
-  /** A look from the logo tweaker: colors, shapes and movement. Leave it out for the brand's own logo. */
-  look?: Partial<LogoLook>;
-  paused?: boolean;
+interface Props extends Omit<HTMLAttributes<"span">, "style">, WordmarkProps {
   style?: string | Record<string, string>;
 }
 

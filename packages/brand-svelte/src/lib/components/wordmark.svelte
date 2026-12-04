@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
+	import { logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziq/brand-core/logo";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
 	import LogoLetters from "./logo-letters.svelte";
 	import LogoSquare from "./logo-square.svelte";
 	import "@hmziq/brand-core/logo.css";
+	import type { WordmarkProps } from "@hmziq/brand-core/props";
 
 	let {
 		name,
@@ -15,13 +16,7 @@
 		class: className,
 		style,
 		...rest
-	}: {
-		name: string;
-		look?: Partial<LogoLook>;
-		paused?: boolean;
-		class?: string;
-		style?: Record<string, string>;
-	} & Record<string, unknown> = $props();
+	}: WordmarkProps & { style?: Record<string, string>; class?: string } & Record<string, unknown> = $props();
 
 	const l = $derived(look ? { ...logoDefaults, ...look } : undefined);
 	const motion = $derived(l ? logoMotion(l, [...name].length) : undefined);

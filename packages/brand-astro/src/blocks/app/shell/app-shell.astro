@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { AppShellProps } from "@hmziq/brand-core/props";
 import { ChevronRight, Menu } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { isActive } from "@hmziq/brand-core/app/nav";
@@ -8,13 +9,9 @@ import Sheet from "#brand/starwind/sheet/index.ts";
 import ShellToggle from "./shell-toggle.astro";
 import type { Crumb, NavGroup, NavItem } from "./types";
 
-interface Props extends HTMLAttributes<"div"> {
+interface Props extends AppShellProps, HTMLAttributes<"div"> {
   nav: NavGroup[];
-  currentPath: string;
-  layout?: "sidebar" | "top";
   breadcrumbs?: Crumb[];
-  /** The sidebar's remembered state, read from the sidebar cookie by the page. */
-  open?: boolean;
 }
 
 const {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { SortableHeadProps } from "@hmziq/brand-core/props";
 	import ArrowDown from "@lucide/svelte/icons/arrow-down";
 	import ArrowUp from "@lucide/svelte/icons/arrow-up";
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
@@ -13,10 +14,7 @@
 		leading,
 		class: className,
 		...rest
-	}: {
-		label: string;
-		sorted?: false | "asc" | "desc";
-		href: string;
+	}: SortableHeadProps & {
 		leading?: Snippet;
 		class?: string;
 	} & Record<string, unknown> = $props();

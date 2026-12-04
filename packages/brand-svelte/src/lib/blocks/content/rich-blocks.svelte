@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { type } from '@hmziq/brand-core/recipes';
-	import type { RichBlock } from '@hmziq/brand-core/rich-blocks';
+	import type { RichBlocksProps } from '@hmziq/brand-core/props';
 	import { cn } from '$brand/utils.js';
 	import Marker from '$brand/components/marker.svelte';
 	import CodeBlock from '$brand/components/code-block.svelte';
 	import RichText from './rich-text.svelte';
 
-	let { blocks, class: className }: { blocks: readonly RichBlock[]; class?: string } = $props();
+	let { blocks, class: className }: RichBlocksProps & { class?: string } = $props();
 </script>
 
 <div data-slot="rich-blocks" class={cn('flex flex-col gap-4 text-base leading-[1.7] text-foreground/85', className)}>

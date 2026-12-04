@@ -1,15 +1,12 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { CornerRingsProps } from "@hmziq/brand-core/props";
 import { cn, styleText } from "#brand/utils.ts";
 import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";
 import RingCircles from "./ring-circles.astro";
 import "@hmziq/brand-core/rings.css";
 
-interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
-  seed: string;
-  /** The accent ring's color, e.g. the project's kind: "var(--teal)". */
-  color?: string;
-  quiet?: boolean;
+interface Props extends CornerRingsProps, Omit<HTMLAttributes<"svg">, "children" | "style" | keyof CornerRingsProps> {
   style?: string | Record<string, string>;
 }
 

@@ -1,14 +1,12 @@
 <script lang="ts">
+	import type { SkeletonTextProps } from "@hmziq/brand-core/props";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
 
 	let {
 		lines = 3,
 		class: className,
-	}: {
-		lines?: number;
-		class?: string;
-	} = $props();
+	}: SkeletonTextProps & { class?: string } = $props();
 </script>
 
 <div data-slot="skeleton-text" class={cn("flex flex-col gap-3", className)} aria-hidden="true">

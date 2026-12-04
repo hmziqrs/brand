@@ -2,13 +2,14 @@
 	import { cn } from "$brand/utils.js";
 	import Command from "./command.svelte";
 	import CopyButton from "./copy-button.svelte";
+	import type { CommandBarProps } from "@hmziq/brand-core/props";
 
 	let {
 		command,
 		copy = true,
 		onCopied,
 		class: className,
-	}: { command: string; copy?: boolean; onCopied?: () => void; class?: string } = $props();
+	}: CommandBarProps & { onCopied?: () => void; class?: string } = $props();
 </script>
 
 <div data-slot="command-bar" class={cn("flex w-fit max-w-full min-w-0 items-center gap-4 rounded-xl border pl-5 text-sm", copy ? "py-2 pr-2" : "py-3 pr-5", className)}>

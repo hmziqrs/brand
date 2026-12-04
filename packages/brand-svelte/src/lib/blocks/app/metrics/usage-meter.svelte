@@ -3,6 +3,7 @@
 	import RingGauge from "$brand/components/ring-gauge.svelte";
 	import { cn, styleText } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { UsageMeterProps } from "@hmziq/brand-core/props";
 
 	let {
 		label,
@@ -20,15 +21,9 @@
 		action,
 		class: className,
 		...rest
-	}: {
+	}: Omit<UsageMeterProps, "label" | "resetsOn" | "limitMessage"> & {
 		label: Snippet | string;
-		used: number;
-		limit: number | null;
-		unit: string;
-		locale?: string;
 		resetsOn?: Snippet | string;
-		variant?: "bar" | "ring";
-		warnAt?: number;
 		limitMessage?: Snippet | string;
 		action?: Snippet;
 		class?: string;

@@ -1,11 +1,11 @@
 ---
 import { cn } from "#brand/utils.ts";
 import ShellParts from "./shell-parts.astro";
+import type { TerminalLineProps } from "@hmziq/brand-core/props";
 import type { TerminalLineData } from "./terminal-line";
 
-interface Props {
+interface Props extends TerminalLineProps {
   line: TerminalLineData;
-  wrap?: boolean;
 }
 
 const { line, wrap = false } = Astro.props;

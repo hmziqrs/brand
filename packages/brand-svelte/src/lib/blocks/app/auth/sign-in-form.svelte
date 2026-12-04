@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { SignInFormProps } from "@hmziq/brand-core/props";
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Notice from "$brand/components/notice.svelte";
 	import { Button } from "$brand/ui/button/index.js";
@@ -16,12 +17,9 @@
 		providers = [],
 		links,
 		class: className,
-	}: {
+	}: SignInFormProps & {
 		result?: FormResult;
-		pending?: boolean;
-		values?: { email?: string };
 		providers?: Provider[];
-		links: { signUp?: string; forgotPassword?: string };
 		class?: string;
 	} = $props();
 

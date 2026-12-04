@@ -1,6 +1,7 @@
 <script lang="ts">
 	import "@fontsource/doto";
 	import { cn } from "$brand/utils.js";
+	import type { StatTileProps } from "@hmziq/brand-core/props";
 	import CornerRings from "./corner-rings.svelte";
 
 	let {
@@ -8,22 +9,11 @@
 		label,
 		detail,
 		tone = "outline",
-		/** Face: sans or dot. */
 		digits = "sans",
 		accent = false,
-		/** Corner rings drawn from this name. */
 		rings,
 		class: className,
-	}: {
-		value: string;
-		label: string;
-		detail?: string;
-		tone?: "outline" | "oxide";
-		digits?: "sans" | "dot";
-		accent?: boolean;
-		rings?: string;
-		class?: string;
-	} = $props();
+	}: StatTileProps & { class?: string } = $props();
 
 	const oxide = $derived(tone === "oxide");
 	const dot = $derived(digits === "dot");

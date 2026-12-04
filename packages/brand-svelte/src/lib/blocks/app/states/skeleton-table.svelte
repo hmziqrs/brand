@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { SkeletonTableProps } from "@hmziq/brand-core/props";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
 
@@ -6,11 +7,7 @@
 		rows = 5,
 		columns = ["40%", "20%", "20%", "20%"],
 		class: className,
-	}: {
-		rows?: number;
-		columns?: string[];
-		class?: string;
-	} = $props();
+	}: SkeletonTableProps & { class?: string } = $props();
 
 	// Widths come as data, so they go inline: no class names are built at render time
 	// for Tailwind to miss.

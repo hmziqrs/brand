@@ -1,11 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { SkeletonStatsProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Skeleton } from "#brand/starwind/skeleton/index.ts";
 
-interface Props extends HTMLAttributes<"div"> {
-  count?: number;
-}
+type Props = HTMLAttributes<"div"> & SkeletonStatsProps;
 
 const { count = 4, class: className, ...rest } = Astro.props;
 

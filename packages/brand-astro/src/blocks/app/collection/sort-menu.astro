@@ -1,17 +1,12 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { SortMenuProps } from "@hmziq/brand-core/props";
 import { ArrowUpDown, Check } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import Dropdown from "#brand/starwind/dropdown/index.ts";
 import { button } from "#brand/starwind/button/variants.ts";
 
-interface Props extends HTMLAttributes<"span"> {
-  options: { value: string; label: string }[];
-  /** The current sort as the URL spells it, e.g. "-last_active". */
-  value: string;
-  label?: string;
-  hrefFor: (sort: string) => string;
-}
+type Props = HTMLAttributes<"span"> & SortMenuProps;
 
 const { options, value, label = "Sort", hrefFor, class: className, ...rest } = Astro.props;
 

@@ -1,16 +1,15 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { StatGridProps } from "@hmziq/brand-core/props";
 
 	let {
 		columns = 4,
 		children,
 		class: className,
 		...rest
-	}: { columns?: 2 | 3 | 4; children: Snippet; class?: string } & Record<string, unknown> = $props();
+	}: StatGridProps & { children: Snippet; class?: string } & Record<string, unknown> = $props();
 
-	// Written out in full, the way the kit writes tone classes, so Tailwind sees each one;
-	// SkeletonStats matches it so a loading grid lands where this one does.
 	const counts: Record<2 | 3 | 4, string> = {
 		2: "sm:grid-cols-2",
 		3: "sm:grid-cols-3",

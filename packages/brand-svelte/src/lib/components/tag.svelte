@@ -1,22 +1,16 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { softTone, type Tone } from "@hmziq/brand-core/tones";
+	import { softTone } from "@hmziq/brand-core/tones";
+	import type { TagProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** Supporting color or status; omit for a plain grey tag. */
 		tone,
 		marker = false,
 		href,
 		class: className,
 		children,
 		...rest
-	}: {
-		tone?: Tone;
-		marker?: boolean;
-		href?: string;
-		class?: string;
-		children?: import("svelte").Snippet;
-	} & Record<string, unknown> = $props();
+	}: TagProps & { class?: string; children?: import("svelte").Snippet } & Record<string, unknown> = $props();
 
 	const cls = $derived(cn(
 		"inline-flex h-5 w-fit shrink-0 items-center gap-2 rounded-4xl px-2 text-xs font-medium whitespace-nowrap underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [a]:hover:underline [&>svg]:pointer-events-none [&>svg]:size-3",

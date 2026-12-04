@@ -1,14 +1,12 @@
 <script lang="ts">
+	import type { SkeletonDetailsProps } from "@hmziq/brand-core/props";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
 
 	let {
 		rows = 4,
 		class: className,
-	}: {
-		rows?: number;
-		class?: string;
-	} = $props();
+	}: SkeletonDetailsProps & { class?: string } = $props();
 </script>
 
 <div data-slot="skeleton-details" class={cn("flex flex-col divide-y divide-border", className)} aria-hidden="true">

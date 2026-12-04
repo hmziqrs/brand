@@ -9,6 +9,7 @@
 	import ShellToggle from "./shell-toggle.svelte";
 	import type { Crumb, NavGroup } from "./types.js";
 	import type { Snippet } from "svelte";
+	import type { AppShellProps } from "@hmziq/brand-core/props";
 
 	let {
 		nav,
@@ -17,20 +18,17 @@
 		brand,
 		account,
 		topbar,
-		breadcrumbs,
+		breadcrumbs = [],
 		/** Read from the `sidebar_state` cookie by the page. */
 		open = true,
 		class: className,
 		children,
-	}: {
+	}: AppShellProps & {
 		nav: NavGroup[];
-		currentPath: string;
-		layout?: "sidebar" | "top";
 		brand?: Snippet;
 		account?: Snippet;
 		topbar?: Snippet;
 		breadcrumbs?: Crumb[];
-		open?: boolean;
 		class?: string;
 		children: Snippet;
 	} = $props();

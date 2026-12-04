@@ -1,4 +1,5 @@
 ---
+import type { CatalogCardProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import BrandIcon from "./brand-icon.astro";
 import Tag from "./tag.astro";
@@ -15,9 +16,8 @@ export type CatalogItem = {
   label?: string;
 };
 
-interface Props {
+interface Props extends CatalogCardProps {
   item: CatalogItem;
-  picked?: boolean;
   class?: string;
 }
 

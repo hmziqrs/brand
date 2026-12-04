@@ -18,7 +18,8 @@
       "astro": "wordmark",
       "svelteFile": "components/wordmark.svelte",
       "svelteItem": "wordmark",
-      "astroItem": "wordmark"
+      "astroItem": "wordmark",
+      "props": "WordmarkProps"
     },
     {
       "name": "Mark",
@@ -76,7 +77,8 @@
       "astro": "corner-rings",
       "svelteFile": "components/corner-rings.svelte",
       "svelteItem": "corner-rings",
-      "astroItem": "corner-rings"
+      "astroItem": "corner-rings",
+      "props": "CornerRingsProps"
     },
     {
       "name": "BandArcs",
@@ -94,7 +96,8 @@
       "astro": "ring-gauge",
       "svelteFile": "components/ring-gauge.svelte",
       "svelteItem": "ring-gauge",
-      "astroItem": "ring-gauge"
+      "astroItem": "ring-gauge",
+      "props": "RingGaugeProps"
     },
     {
       "name": "Scene",
@@ -103,7 +106,8 @@
       "astro": "scene",
       "svelteFile": "components/scene.svelte",
       "svelteItem": "scene",
-      "astroItem": "scene"
+      "astroItem": "scene",
+      "props": "SceneProps"
     },
     {
       "name": "Tag",
@@ -112,7 +116,8 @@
       "astro": "tag",
       "svelteFile": "components/tag.svelte",
       "svelteItem": "tag",
-      "astroItem": "tag"
+      "astroItem": "tag",
+      "props": "TagProps"
     },
     {
       "name": "IconTile",
@@ -141,7 +146,8 @@
       "astro": "code-block",
       "svelteFile": "components/code-block.svelte",
       "svelteItem": "code-block",
-      "astroItem": "code-block"
+      "astroItem": "code-block",
+      "props": "CodeBlockProps"
     },
     {
       "name": "CodeLines",
@@ -198,7 +204,8 @@
       "astro": "command-bar",
       "svelteFile": "components/command-bar.svelte",
       "svelteItem": "command-bar",
-      "astroItem": "command-bar"
+      "astroItem": "command-bar",
+      "props": "CommandBarProps"
     },
     {
       "name": "CommandBox",
@@ -207,7 +214,8 @@
       "astro": "command-box",
       "svelteFile": "components/command-box.svelte",
       "svelteItem": "command-box",
-      "astroItem": "command-box"
+      "astroItem": "command-box",
+      "props": "CommandBoxProps"
     },
     {
       "name": "TerminalWindow",
@@ -225,7 +233,8 @@
       "astro": "terminal-body",
       "svelteFile": "components/terminal-body.svelte",
       "svelteItem": "terminal-body",
-      "astroItem": "terminal-body"
+      "astroItem": "terminal-body",
+      "props": "TerminalBodyProps"
     },
     {
       "name": "TerminalLine",
@@ -234,7 +243,8 @@
       "astro": "terminal-line",
       "svelteFile": "components/terminal-line.svelte",
       "svelteItem": "terminal-line",
-      "astroItem": "terminal-line"
+      "astroItem": "terminal-line",
+      "props": "TerminalLineProps"
     },
     {
       "name": "Segmented",
@@ -270,7 +280,8 @@
       "astro": "toc",
       "svelteFile": "components/toc.svelte",
       "svelteItem": "toc",
-      "astroItem": "toc"
+      "astroItem": "toc",
+      "props": "TocProps"
     },
     {
       "name": "DataTable",
@@ -581,7 +592,8 @@
       "astro": "app-shell",
       "svelteFile": "blocks/app/shell/app-shell.svelte",
       "svelteItem": "app-shell",
-      "astroItem": "app-shell"
+      "astroItem": "app-shell",
+      "props": "AppShellProps"
     },
     {
       "name": "AppPage",
@@ -610,7 +622,8 @@
       "astro": "workspace-switcher",
       "svelteFile": "blocks/app/account/workspace-switcher.svelte",
       "svelteItem": "workspace-switcher",
-      "astroItem": "workspace-switcher"
+      "astroItem": "workspace-switcher",
+      "props": "WorkspaceSwitcherProps"
     },
     {
       "name": "UserMenu",
@@ -694,7 +707,8 @@
       "astro": "skeleton-text",
       "svelteFile": "blocks/app/states/skeleton-text.svelte",
       "svelteItem": "skeleton-text",
-      "astroItem": "skeleton-text"
+      "astroItem": "skeleton-text",
+      "props": "SkeletonTextProps"
     },
     {
       "name": "SkeletonTable",
@@ -703,7 +717,8 @@
       "astro": "skeleton-table",
       "svelteFile": "blocks/app/states/skeleton-table.svelte",
       "svelteItem": "skeleton-table",
-      "astroItem": "skeleton-table"
+      "astroItem": "skeleton-table",
+      "props": "SkeletonTableProps"
     },
     {
       "name": "SkeletonStats",
@@ -712,7 +727,8 @@
       "astro": "skeleton-stats",
       "svelteFile": "blocks/app/states/skeleton-stats.svelte",
       "svelteItem": "skeleton-stats",
-      "astroItem": "skeleton-stats"
+      "astroItem": "skeleton-stats",
+      "props": "SkeletonStatsProps"
     },
     {
       "name": "SkeletonDetails",
@@ -721,7 +737,8 @@
       "astro": "skeleton-details",
       "svelteFile": "blocks/app/states/skeleton-details.svelte",
       "svelteItem": "skeleton-details",
-      "astroItem": "skeleton-details"
+      "astroItem": "skeleton-details",
+      "props": "SkeletonDetailsProps"
     },
     {
       "name": "SkeletonSettings",
@@ -758,7 +775,8 @@
       "astro": "sort-menu",
       "svelteFile": "blocks/app/collection/sort-menu.svelte",
       "svelteItem": "sort-menu",
-      "astroItem": "sort-menu"
+      "astroItem": "sort-menu",
+      "props": "SortMenuProps"
     },
     {
       "name": "BulkActionBar",
@@ -786,7 +804,8 @@
       "astro": "sortable-head",
       "svelteFile": "blocks/app/table/sortable-head.svelte",
       "svelteItem": "sortable-head",
-      "astroItem": "sortable-head"
+      "astroItem": "sortable-head",
+      "props": "SortableHeadProps"
     },
     {
       "name": "SelectAllCheckbox",
@@ -813,7 +832,8 @@
       "astro": "row-actions",
       "svelteFile": "blocks/app/table/row-actions.svelte",
       "svelteItem": "row-actions",
-      "astroItem": "row-actions"
+      "astroItem": "row-actions",
+      "props": "RowActionsProps"
     },
     {
       "name": "TablePagination",
@@ -831,7 +851,8 @@
       "astro": "table-state-row",
       "svelteFile": "blocks/app/table/table-state-row.svelte",
       "svelteItem": "table-state-row",
-      "astroItem": "table-state-row"
+      "astroItem": "table-state-row",
+      "props": "TableStateRowProps"
     },
     {
       "name": "TableSkeletonRows",
@@ -840,7 +861,8 @@
       "astro": "table-skeleton-rows",
       "svelteFile": "blocks/app/table/table-skeleton-rows.svelte",
       "svelteItem": "table-skeleton-rows",
-      "astroItem": "table-skeleton-rows"
+      "astroItem": "table-skeleton-rows",
+      "props": "TableSkeletonRowsProps"
     },
     {
       "name": "TableRecipe",
@@ -869,7 +891,8 @@
       "astro": "sign-in-form",
       "svelteFile": "blocks/app/auth/sign-in-form.svelte",
       "svelteItem": "sign-in-form",
-      "astroItem": "sign-in-form"
+      "astroItem": "sign-in-form",
+      "props": "SignInFormProps"
     },
     {
       "name": "SignUpForm",
@@ -878,7 +901,8 @@
       "astro": "sign-up-form",
       "svelteFile": "blocks/app/auth/sign-up-form.svelte",
       "svelteItem": "sign-up-form",
-      "astroItem": "sign-up-form"
+      "astroItem": "sign-up-form",
+      "props": "SignUpFormProps"
     },
     {
       "name": "ForgotPasswordForm",
@@ -897,7 +921,8 @@
       "astro": "reset-password-form",
       "svelteFile": "blocks/app/auth/reset-password-form.svelte",
       "svelteItem": "reset-password-form",
-      "astroItem": "reset-password-form"
+      "astroItem": "reset-password-form",
+      "props": "ResetPasswordFormProps"
     },
     {
       "name": "VerifyEmail",
@@ -906,7 +931,8 @@
       "astro": "verify-email",
       "svelteFile": "blocks/app/auth/verify-email.svelte",
       "svelteItem": "verify-email",
-      "astroItem": "verify-email"
+      "astroItem": "verify-email",
+      "props": "VerifyEmailProps"
     },
     {
       "name": "ProviderButtons",
@@ -943,7 +969,8 @@
       "astro": "detail-section",
       "svelteFile": "blocks/app/details/detail-section.svelte",
       "svelteItem": "detail-section",
-      "astroItem": "detail-section"
+      "astroItem": "detail-section",
+      "props": "DetailSectionProps"
     },
     {
       "name": "MetricTrend",
@@ -971,7 +998,8 @@
       "astro": "stat-grid",
       "svelteFile": "blocks/app/metrics/stat-grid.svelte",
       "svelteItem": "stat-grid",
-      "astroItem": "stat-grid"
+      "astroItem": "stat-grid",
+      "props": "StatGridProps"
     },
     {
       "name": "UsageMeter",
@@ -980,7 +1008,8 @@
       "astro": "usage-meter",
       "svelteFile": "blocks/app/metrics/usage-meter.svelte",
       "svelteItem": "usage-meter",
-      "astroItem": "usage-meter"
+      "astroItem": "usage-meter",
+      "props": "UsageMeterProps"
     },
     {
       "name": "ConfirmAction",
@@ -1109,7 +1138,8 @@
       "astro": "blog-index",
       "svelteFile": "blocks/content/blog-index.svelte",
       "svelteItem": "blog-index",
-      "astroItem": "blog-index"
+      "astroItem": "blog-index",
+      "props": "BlogIndexProps"
     },
     {
       "name": "DocsSearch",
@@ -1270,7 +1300,8 @@
       "astro": "rich-blocks",
       "svelteFile": "blocks/content/rich-blocks.svelte",
       "svelteItem": "rich-blocks",
-      "astroItem": "rich-blocks"
+      "astroItem": "rich-blocks",
+      "props": "RichBlocksProps"
     },
     {
       "name": "FaqPage",
@@ -2028,7 +2059,8 @@
       "astro": "status-ring",
       "svelteFile": "components/status-ring.svelte",
       "svelteItem": "status-ring",
-      "astroItem": "status-ring"
+      "astroItem": "status-ring",
+      "props": "StatusRingProps"
     },
     {
       "name": "MaterialCard",
@@ -2164,7 +2196,8 @@
       "astro": "scene-stage",
       "svelteFile": "components/scene-stage.svelte",
       "svelteItem": "scene-stage",
-      "astroItem": "scene-stage"
+      "astroItem": "scene-stage",
+      "props": "SceneStageProps"
     },
     {
       "name": "DotName",
@@ -2183,7 +2216,8 @@
       "astro": "resolve-title",
       "svelteFile": "components/resolve-title.svelte",
       "svelteItem": "resolve-title",
-      "astroItem": "resolve-title"
+      "astroItem": "resolve-title",
+      "props": "ResolveTitleProps"
     },
     {
       "name": "FooterColumns",
@@ -2279,7 +2313,8 @@
       "astro": "voxel-field",
       "svelteFile": "components/voxel-field.svelte",
       "svelteItem": "voxel-field",
-      "astroItem": "voxel-field"
+      "astroItem": "voxel-field",
+      "props": "VoxelFieldProps"
     },
     {
       "name": "WashGlow",
@@ -2288,7 +2323,8 @@
       "astro": "wash-glow",
       "svelteFile": "components/wash-glow.svelte",
       "svelteItem": "wash-glow",
-      "astroItem": "wash-glow"
+      "astroItem": "wash-glow",
+      "props": "WashGlowProps"
     },
     {
       "name": "SectionHead",
@@ -2382,7 +2418,8 @@
       "astro": "catalog-card",
       "svelteFile": "components/catalog-card.svelte",
       "svelteItem": "catalog-card",
-      "astroItem": "catalog-card"
+      "astroItem": "catalog-card",
+      "props": "CatalogCardProps"
     },
     {
       "name": "StatTile",
@@ -2391,7 +2428,8 @@
       "astro": "stat-tile",
       "svelteFile": "components/stat-tile.svelte",
       "svelteItem": "stat-tile",
-      "astroItem": "stat-tile"
+      "astroItem": "stat-tile",
+      "props": "StatTileProps"
     },
     {
       "name": "ReleaseLoop",
@@ -2829,7 +2867,8 @@
       "astro": "contact-direct",
       "svelteFile": "blocks/site/contact-direct.svelte",
       "svelteItem": "contact-direct",
-      "astroItem": "contact-direct"
+      "astroItem": "contact-direct",
+      "props": "ContactDirectProps"
     },
     {
       "name": "AboutEssay",

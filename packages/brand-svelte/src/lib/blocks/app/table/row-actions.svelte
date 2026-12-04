@@ -4,6 +4,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 	import type { Icon } from "$brand/blocks/app/shell/types.js";
+	import type { RowActionsProps } from "@hmziq/brand-core/props";
 
 	type Item = {
 		label: string;
@@ -19,8 +20,7 @@
 		items,
 		class: className,
 		...rest
-	}: {
-		label: string;
+	}: RowActionsProps & {
 		items: Item[];
 		class?: string;
 	} & Record<string, unknown> = $props();

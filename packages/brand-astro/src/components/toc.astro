@@ -1,14 +1,11 @@
 ---
+import type { TocProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Marker from "./marker.astro";
 
 export type TocItem = { id: string; label: string };
 
-interface Props {
-  items: TocItem[];
-  current?: string;
-  /** 01, 02… in orange instead of the rings, for numbered documents. */
-  numbered?: boolean;
+interface Props extends TocProps {
   class?: string;
 }
 

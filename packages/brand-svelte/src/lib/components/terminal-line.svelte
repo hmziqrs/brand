@@ -2,8 +2,9 @@
 	import { cn } from "$brand/utils.js";
 	import ShellParts from "./shell-parts.svelte";
 	import type { TerminalLineData } from "./terminal-line.js";
+	import type { TerminalLineProps } from "@hmziq/brand-core/props";
 
-	let { line, wrap = false }: { line: TerminalLineData; wrap?: boolean } = $props();
+	let { line, wrap = false }: TerminalLineProps & { line: TerminalLineData } = $props();
 
 	const cls = $derived(wrap ? "whitespace-pre-wrap" : "whitespace-pre");
 	const [kind, a, b] = $derived(line);

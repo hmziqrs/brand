@@ -5,6 +5,7 @@
 	import { cn } from "$brand/utils.js";
 	import { InputOTP, InputOTPGroup, InputOTPSlot } from "$brand/ui/input-otp/index.js";
 	import type { FormResult } from "./types.js";
+	import type { VerifyEmailProps } from "@hmziq/brand-core/props";
 
 	let {
 		email,
@@ -15,16 +16,7 @@
 		codeLength = 6,
 		continueHref,
 		class: className,
-	}: {
-		email: string;
-		status?: "sent" | "verifying" | "verified" | "expired";
-		result?: FormResult;
-		pending?: boolean;
-		resendAfter?: number;
-		codeLength?: number;
-		continueHref?: string;
-		class?: string;
-	} = $props();
+	}: VerifyEmailProps & { result?: FormResult; class?: string } = $props();
 
 	let code = $state("");
 	let root = $state<HTMLDivElement>(null!);

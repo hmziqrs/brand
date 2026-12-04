@@ -1,14 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "#brand/utils.ts";
-import { softTone, type Tone } from "@hmziq/brand-core/tones";
+import { softTone } from "@hmziq/brand-core/tones";
+import type { TagProps } from "@hmziq/brand-core/props";
 
-interface Props extends Omit<HTMLAttributes<"span">, "children"> {
-  /** A supporting color or a status. Leave it out for a plain grey tag. */
-  tone?: Tone;
-  marker?: boolean;
-  href?: string;
-}
+type Props = TagProps & Omit<HTMLAttributes<"span">, "children" | keyof TagProps>;
 
 const { tone, marker = false, href, class: className, ...rest } = Astro.props;
 

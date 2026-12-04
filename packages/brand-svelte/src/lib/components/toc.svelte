@@ -1,18 +1,14 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Marker from "./marker.svelte";
+	import type { TocProps } from "@hmziq/brand-core/props";
 
 	let {
 		items,
 		current,
 		numbered = false,
 		class: className,
-	}: {
-		items: { id: string; label: string }[];
-		current?: string;
-		numbered?: boolean;
-		class?: string;
-	} = $props();
+	}: TocProps & { class?: string } = $props();
 </script>
 
 <ul data-slot="toc" class={cn("flex flex-col gap-1", className)}>

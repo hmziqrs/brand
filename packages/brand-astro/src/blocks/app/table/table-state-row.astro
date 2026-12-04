@@ -1,11 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { TableStateRowProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { TableRow } from "#brand/starwind/table/index.ts";
 
-interface Props extends HTMLAttributes<"tr"> {
-  colSpan: number;
-}
+type Props = TableStateRowProps & HTMLAttributes<"tr">;
 
 const { colSpan, class: className, ...rest } = Astro.props;
 ---

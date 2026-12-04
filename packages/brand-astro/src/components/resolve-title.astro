@@ -1,11 +1,10 @@
 ---
 import "@hmziq/brand-core/resolve-title.css";
+import type { ResolveTitleProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { titleWords } from "@hmziq/brand-core/motion/resolve-title";
 
-interface Props {
-  text: string;
-  as?: "h1" | "h2" | "p";
+interface Props extends ResolveTitleProps {
   class?: string;
 }
 

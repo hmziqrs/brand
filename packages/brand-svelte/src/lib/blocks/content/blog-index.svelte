@@ -8,6 +8,7 @@
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
 	import PostList from "./post-list.svelte";
 	import type { PostItem, TopicTone } from "./types.js";
+	import type { BlogIndexProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -20,7 +21,7 @@
 		lede,
 		search = t.topics.search,
 		class: className,
-	}: { posts: PostItem[]; topics: string[]; tone?: TopicTone; title: Snippet; lede?: Snippet; search?: string; class?: string } = $props();
+	}: Omit<BlogIndexProps, "title" | "lede"> & { posts: PostItem[]; tone?: TopicTone; title?: Snippet | string; lede?: Snippet | string; class?: string } = $props();
 
 	let topic = $state(t.topics.all);
 	let query = $state("");
@@ -32,9 +33,12 @@
 	);
 </script>
 
+{#snippet headline()}{#if typeof title === "string"}{title}{:else if title}{@render title()}{/if}{/snippet}
+{#snippet intro()}{#if typeof lede === "string"}{lede}{:else if lede}{@render lede()}{/if}{/snippet}
+
 <section data-slot="blog-index" class={cn("pt-14 pb-28 md:pt-20 md:pb-36", className)}>
 	<Container size="wide">
-		<PageIntro class="max-w-2xl" {title} {lede} />
+		<PageIntro class="max-w-2xl" title={headline} lede={lede ? intro : undefined} />
 	</Container>
 	<Container size="wide" class="mt-12">
 		<div class="mb-7 flex flex-wrap items-center gap-3">

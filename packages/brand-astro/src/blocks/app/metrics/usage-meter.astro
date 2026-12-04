@@ -1,23 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { UsageMeterProps } from "@hmziq/brand-core/props";
 import { CircleAlert } from "@lucide/astro";
 import { cn, styleText } from "#brand/utils.ts";
 import RingGauge from "#brand/components/ring-gauge.astro";
 
-interface Props extends HTMLAttributes<"div"> {
-  label: string;
-  used: number;
-  /** null means no limit: just the count, no meter role. */
-  limit: number | null;
-  unit: string;
-  /** For number formatting; fixed so the server and the browser agree. */
-  locale?: string;
-  resetsOn?: string;
-  variant?: "bar" | "ring";
-  /** The share (0–1) the warning color starts at. */
-  warnAt?: number;
-  limitMessage?: string;
-}
+type Props = UsageMeterProps & HTMLAttributes<"div">;
 
 const {
   label,

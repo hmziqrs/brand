@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { VerifyEmailProps } from "@hmziq/brand-core/props";
 import { LoaderCircle } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -7,16 +8,8 @@ import Notice from "#brand/components/notice.astro";
 import { InputOtp, InputOtpGroup, InputOtpSlot, REGEXP_ONLY_DIGITS } from "#brand/starwind/input-otp/index.ts";
 import type { FormResult } from "./types";
 
-interface Props extends HTMLAttributes<"div"> {
-  email: string;
-  status?: "sent" | "verifying" | "verified" | "expired";
+interface Props extends VerifyEmailProps, HTMLAttributes<"div"> {
   result?: FormResult;
-  pending?: boolean;
-  /** Seconds. */
-  resendAfter?: number;
-  /** The code's length; default 6. */
-  codeLength?: number;
-  continueHref?: string;
 }
 
 const {
