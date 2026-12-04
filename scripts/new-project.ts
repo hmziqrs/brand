@@ -340,7 +340,7 @@ function makeStatic(pkgPath: string): void {
       [/from '@sveltejs\/adapter-bun';/, "from '@sveltejs/adapter-static';"],
       [/adapter: adapter\(\)/, "adapter: adapter(),\n\t\t\tprerender: { handleMissingId: 'ignore' }"],
     ]);
-    remove("src/routes/app", "src/routes/live", "src/hooks.server.ts");
+    remove("src/routes/app", "src/routes/kit", "src/routes/live", "src/hooks.server.ts");
     writeFileSync(join(dest, "src/routes/+layout.ts"), "export const prerender = true;\n");
   }
   writeJson(pkgPath, pkg);

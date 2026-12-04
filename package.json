@@ -22,7 +22,7 @@
     "storybook": "bun run --filter @hmziq/brand-svelte storybook",
     "build": "bun run --filter @hmziq/brand-core build && bun run --filter svelte-app build && bun run --filter astro-app build",
     "build-storybook": "bun run --filter @hmziq/brand-svelte build-storybook",
-    "typecheck": "bun run --filter @hmziq/brand-core build && tsc -b && bun run --filter @hmziq/brand-astro typecheck && bun run --filter astro-app typecheck && bun run --filter brand-site typecheck",
+    "typecheck": "bun run --filter @hmziq/brand-core build && tsc -b && tsc -p scripts && bun run --filter @hmziq/brand-astro typecheck && bun run --filter astro-app typecheck && bun run --filter brand-site typecheck",
     "test": "bun run --filter @hmziq/brand-core test && bun run --filter @hmziq/brand-check test && bun scripts/ensure-built.ts && bun run --filter @hmziq/brand-astro test",
     "check:motion": "bun scripts/check-motion.ts",
     "check:colors": "bun scripts/check-colors.ts",

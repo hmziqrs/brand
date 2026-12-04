@@ -220,6 +220,8 @@ Acceptance:
 
 ## Phase 2: shared props contracts
 
+**Status: Phase 2 done 2026-12-04** — `95b601b`, `012cf25`, `83d8091`, `aa60e70`, `c04784e`, `5ec8021`: 224 props contracts in `@hmziq/brand-core/props` (grouped by layer in `src/props/{components,site,content,sections,app}.ts`), shared data shapes in core (`0fa2cc3`), and Step 2.6: `check:parity` fails on any non-stock piece in both kits without `props`.
+
 Contract rules (owner approves before 2.1):
 
 - A piece's shared props type lives in core, in `packages/brand-core/src/props.ts`, exported as `@hmziq/brand-core/props`. It holds data props only.
@@ -339,6 +341,8 @@ Stock ui/starwind pieces are out of scope for props contracts: they come from tw
 
 ## Phase 3: markup contract
 
+**Status: Phase 3 done 2026-12-04** — `9786c80` (`check:markup`), `3e52f41` (every props piece has a fixture in `scripts/markup-fixtures.json`; the gate runs in `bun run check`), `356fcfb` (the last 33 one-kit pieces ported, 0 pending). Stock ui, `UiMarker`/`UiCommand` and Sonner stay Svelte-only by owner decision.
+
 Two spikes first. Each is timeboxed: if it does not work in one agent round plus one follow-up, report and stop.
 
 ### Step 3.1 (spike, scratchpad only): render a Svelte twin
@@ -391,6 +395,8 @@ Then follow-up steps, one per failing piece, using the 2.4 template's edit disci
 
 ## Phase 4: visual parity (manual or nightly)
 
+**Status: Phase 4 done 2026-12-05** — `bun run check:visual` screenshots `/kit/visual/<piece>` in both starters (svelte-app 5173, astro-app 4322; each renders the piece from its `scripts/markup-fixtures.json` fixture with the astro-app site set) at 360 and 1280 px, light and dark, with reduced motion, four pieces at a time. All 222 visual fixtures pass (ratio ≤ 0.02); `SiteHead`, `ThemeInit` and `BrandDevCheck` render nothing to see (`visual: false`). The step 4.1 prompt below is the record; the shipped tool diffs the two starters instead of Storybook against the gallery.
+
 Only after Phase 3, because markup parity removes most visual drift and is cheap. Gate shape: Svelte Storybook is the baseline, the Astro gallery is checked against it.
 
 ```text
@@ -409,6 +415,8 @@ Acceptance: with storybook and astro-gallery running (orchestrator starts them w
 ---
 
 ## Phase 5: clean-up from the audit
+
+**Status: Phase 5 done 2026-12-05** — 5.1 `7d8c8a0`; 5.2 `cd47fff`; 5.3 `797b628` (`@hmziq/brand-core/shaders/mount`); 5.4 `livePageCompositions`, `livePageTitles`, `livePageCarouselTiles` in `@hmziq/brand-core/live-pages`; 5.5 the README layout picture and command table. Also: `scripts/` is type-checked (`tsc -p scripts` in `typecheck`).
 
 Each is one small agent step with its own commit point. Each can run after Phase 1 and in parallel with Phase 2, but only if it touches none of Phase 2's files.
 

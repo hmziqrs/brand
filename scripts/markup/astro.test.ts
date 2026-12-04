@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 type Job = { name: string; file: string; props: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string> };
 type Result = string | { error: string };
+declare const test: (name: string, fn: () => Promise<void>) => void;
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const req = createRequire(join(root, "boilerplates/astro-app/package.json"));

@@ -11,17 +11,22 @@ One brand kit that installs into every hmziq site and app. This repo holds the f
 
 ```text
 brand/
-├── packages/brand-core/   @hmziq/brand-core: theme, colors, logo, rings, code theme
-├── packages/brand-svelte/ the Svelte kit
-├── packages/brand-astro/  the Astro kit and its brand() integration
+├── packages/brand-core/   @hmziq/brand-core: theme.css and the other stylesheets at the package root,
+│                          src/ compiled by tsup to dist/, one entry per package.json export
+│                          (props contracts, site config, page lifecycle, colors, logo, rings, shaders)
+├── packages/brand-svelte/ the Svelte kit (shadcn-svelte stock ui + brand pieces), its Storybook and registry
+├── packages/brand-astro/  the Astro kit (Starwind stock ui + brand pieces), its brand() integration and registry
 ├── packages/brand-check/  the brand rules as a check: `brand check`, for sources and built pages
-├── boilerplates/          the svelte-app and astro-app starters
+├── boilerplates/          svelte-app and astro-app, one starter per kit; both serve /kit/visual/<piece> for check:visual
+├── apps/site/             the landing page, brand.hmziq.rs
 ├── assets/                generated brand assets: fonts, logos, icon packs, social images
 ├── docs/                  the master plan and its plan docs
-├── scripts/               the brand checks and generators
+├── scripts/               the gates and generators; pieces.json is the roster of every piece in both kits
 ├── explorations/          frozen design record
 └── BRAND.md · README.md
 ```
+
+Both kits import core and nothing else is shared by copy. `scripts/pieces.json` names every piece, its file in each kit and its props contract in `@hmziq/brand-core/props`. `bun run check:parity` and `bun run check:markup` hold the kits to it inside `bun run check`. `bun run check:visual` (screenshots of `/kit/visual/<piece>` in both starters) and `bun run compare` need the dev servers up, so they are release-time tools, not gates.
 
 The Svelte and Astro kits (`packages/brand-svelte`, `packages/brand-astro`) and the starters (`boilerplates/svelte-app`, `boilerplates/astro-app`) are built and in the workspace; [`docs/kits.md`](./docs/kits.md) is their plan.
 
@@ -43,7 +48,7 @@ Root commands. The build ones run through the workspace:
 | `bun run storybook` | The Svelte kit's Storybook at http://localhost:6007 |
 | `bun run build-storybook` | Static build of the Svelte kit's Storybook (the Pages site root) |
 | `bun run build` | Production builds of core and both boilerplates (`svelte-app`, `astro-app`) |
-| `bun run typecheck` | TypeScript across core (`tsc`), plus `astro check` on the Astro kit (and `tsc` on its integration), the `astro-app` starter and `apps/site` |
+| `bun run typecheck` | TypeScript across core and `scripts/` (`tsc`), plus `astro check` on the Astro kit (and `tsc` on its integration), the `astro-app` starter and `apps/site` |
 | `bun run test` | Core's Vitest tests and brand-check's tests |
 | `bun run check:assets` | Fails if the generated assets (logos, icon packs, social images) are out of date (`bun run render-assets` fixes them) |
 | `bun run check:motion` | Fails if anything moves on hover, press or focus (brand rule) |
@@ -53,6 +58,9 @@ Root commands. The build ones run through the workspace:
 | `bun run check:exports` | Fails when a kit or core export disappears without a `Breaking:` changeset. A release step, not part of `bun run check` |
 | `bun run check:contrast` | Measures every text/background pair in `theme.css` in both modes; fails below WCAG AA |
 | `bun run check:brand-kit` | Fails if the generated parts of `BRAND.md` (theme copy, colors, contrast) are out of date (`bun run brand-kit:sync` fixes it) |
+| `bun run check:parity` | Fails on any piece missing from a kit without a decision, and on any shared piece without a props contract (`scripts/pieces.json`) |
+| `bun run check:markup` | Renders every shared piece in both kits from one fixture (`scripts/markup-fixtures.json`) and fails when slots, roles, headings or text differ |
+| `bun run check:visual` | Screenshots every shared piece in both starters at 360 and 1280 px, light and dark, and fails above 2% different pixels. Needs svelte-app (5173) and astro-app (4322) running; a release step, not part of `bun run check` |
 | `bun run check` | Everything above, plus lint, the kits' own checks (`check:kit`) and the registries' parity check |
 | `bun run lint` | oxlint, over the whole repo |
 

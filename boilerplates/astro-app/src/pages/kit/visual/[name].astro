@@ -1,0 +1,57 @@
+---
+import roster from "../../../../../../scripts/pieces.json";
+import fixtures from "../../../../../../scripts/markup-fixtures.json";
+import "../../../styles/app.css";
+
+type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string>; skip?: string; wrap?: string };
+const table: Record<string, Fixture> = fixtures.fixtures;
+const pieces: { name: string; svelteFile?: string; astroFile?: string }[] = roster.pieces;
+
+const { name } = Astro.params;
+const piece = pieces.find((entry) => entry.name === name);
+const fixture = name ? table[name] : undefined;
+const file = piece && (piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro"));
+const modules = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>("../../../../../../packages/brand-astro/src/**/*.astro");
+const load = file ? modules[`../../../../../../packages/brand-astro/src/${file}`] : undefined;
+
+if (!load || !fixture || fixture.skip) Astro.response.status = 404;
+const Component = load ? (await load()).default : undefined;
+const functions = Object.fromEntries(Object.entries(fixture?.functions ?? {}).map(([key, source]) => [key, (0, eval)(`(${source})`)]));
+const { default: body, ...named } = fixture?.slots ?? {};
+const wrap = fixture?.wrap;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+  </head>
+  <body>
+    <main>
+      <div data-visual class="mx-auto w-full max-w-3xl p-8">
+        {
+          Component && wrap === "row" && (
+            <table class="w-full"><thead><tr><Component {...fixture?.props} {...functions} /></tr></thead></table>
+          )
+        }
+        {
+          Component && wrap === "body" && (
+            <table class="w-full"><tbody>{body ? <Component {...fixture?.props} {...functions}><Fragment set:html={body} /></Component> : <Component {...fixture?.props} {...functions} />}</tbody></table>
+          )
+        }
+        {
+          Component && !wrap && !body && Object.keys(named).length === 0 && <Component {...fixture?.props} {...functions} />
+        }
+        {
+          Component && !wrap && (body || Object.keys(named).length > 0) && (
+            <Component {...fixture?.props} {...functions}>
+              {body && <Fragment set:html={body} />}
+              {Object.entries(named).map(([slot, html]) => <Fragment slot={slot} set:html={html} />)}
+            </Component>
+          )
+        }
+      </div>
+    </main>
+  </body>
+</html>

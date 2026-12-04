@@ -1132,7 +1132,8 @@
         "label": "Name",
         "sorted": "asc",
         "href": "?sort=name"
-      }
+      },
+      "wrap": "row"
     },
     "SelectAllCheckbox": {
       "props": {
@@ -1185,7 +1186,8 @@
       },
       "slots": {
         "default": "<p>No projects yet.</p>"
-      }
+      },
+      "wrap": "body"
     },
     "TableSkeletonRows": {
       "props": {
@@ -1195,7 +1197,8 @@
           "20%",
           "40%"
         ]
-      }
+      },
+      "wrap": "body"
     },
     "AuthLayout": {
       "props": {
@@ -1379,7 +1382,7 @@
         "successMessage": "Project deleted."
       },
       "slots": {
-        "default": "<span>Delete</span>"
+        "trigger": "<button type=\"button\">Delete</button>"
       }
     },
     "RecordSheet": {
