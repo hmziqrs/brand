@@ -21,9 +21,9 @@ import { el, text } from "./hast.ts"
  */
 
 const blockClass = "relative overflow-hidden rounded-xl border"
-const barClass = "flex h-10 items-center justify-between gap-4 border-b pr-1.5 pl-3.5"
+const barClass = "flex h-10 items-center justify-between gap-4 border-b pr-2 pl-4"
 const preClass =
-  "overflow-x-auto px-4.5 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-[0.8125rem] leading-[1.7] text-(--code-foreground)"
+  "overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-sm leading-[1.7] text-(--code-foreground)"
 
 const defaultLangs = [bash, json, python, rust, toml, typescript]
 

@@ -12,6 +12,7 @@ these rules on the kit, and sites run them on their own code with the
 | `colors` | `.ts`, `.tsx`, `.css`, `.astro`, `.svelte` | A color that isn't a theme token: hex, `bg-white`, a numbered Tailwind palette (`bg-green-500`) |
 | `motion` | the same | Anything that moves on hover, press or focus (`hover:-translate-y-1`, `active:scale-95`, transforms in `:hover` CSS). Feedback is color only |
 | `labels` | the same, and built HTML | A mono or spaced-out uppercase label (`uppercase` with `font-mono` or wide `tracking-*`). Use `type.label`, `type.kicker` or `type.small` from `@hmziq/brand-core/recipes` |
+| `scale` | `.ts`, `.tsx`, `.css`, `.astro`, `.svelte` | Spacing off the 4px grid or text off the type scale: half steps (`p-1.5`, `-mt-0.5`, `size-3.5`), px/rem padding, margin or gap (`gap-[18px]`), px/rem text (`text-[13px]`). em, cqw and % geometry, positioning offsets and layout widths pass |
 | `above-h1` | built HTML | Visible text before the page's `h1` (a kicker, a label, a facts line, a back link). The header and nav don't count |
 
 ## CLI

@@ -6,7 +6,7 @@ export type { Finding, HtmlOptions, HtmlRule, Rule, SourceOptions, SourceRule }
 export declare const sourceRules: readonly SourceRule[]
 /** Rules that run on built .html files. */
 export declare const htmlRules: readonly HtmlRule[]
-export declare const allRules: readonly ["colors", "motion", "labels", "above-h1"]
+export declare const allRules: readonly ["colors", "motion", "labels", "scale", "above-h1"]
 
 /**
  * Runs the source rules on every source file under `roots` (folders or files).

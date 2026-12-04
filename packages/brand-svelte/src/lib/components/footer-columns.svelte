@@ -23,10 +23,10 @@
 	{#each columns as col (col.title)}
 		<div class="min-w-0">
 			<h2 class={footerLabel}>{col.title}</h2>
-			<ul class="mt-4 flex flex-col gap-2.5">
+			<ul class="mt-4 flex flex-col gap-3">
 				{#each col.links as l (l.label)}
 					<li>
-						<a href={l.href} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}>
+						<a href={l.href} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words", linkClass)}>
 							<span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>
 							{#if l.tag}<Tag tone="orange">{l.tag}</Tag>{/if}
 						</a>

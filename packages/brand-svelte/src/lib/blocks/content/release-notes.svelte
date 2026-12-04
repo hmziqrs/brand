@@ -31,7 +31,7 @@
 		class?: string;
 	} = $props();
 
-	const dots = "absolute top-[0.6em] left-0 size-1.5 rounded-full border transition-colors motion-reduce:transition-none";
+	const dots = "absolute top-[0.6em] left-0 size-2 rounded-full border transition-colors motion-reduce:transition-none";
 	const count = $derived(changeCount(release));
 
 	let tab = $state(0);
@@ -45,7 +45,7 @@
 {#snippet body(item: ChangeItem)}
 	{@render words(changeSegments(itemText(item)))}
 	{#if typeof item !== "string"}
-		<ul class="mt-1.5 flex flex-col gap-1 border-l border-border pl-3 text-[0.8125rem] leading-relaxed text-foreground/85">
+		<ul class="mt-2 flex flex-col gap-1 border-l border-border pl-3 text-sm leading-relaxed text-foreground/85">
 			{#each item.sub as line, k (k)}<li>{@render words(changeSegments(line))}</li>{/each}
 		</ul>
 	{/if}
@@ -55,7 +55,7 @@
 	{@const part = partOf(kind, item)}
 	<li
 		data-spot={part ?? undefined}
-		class={cn("relative pl-4 text-[0.9rem] leading-relaxed [overflow-wrap:anywhere]", part && "cursor-default")}
+		class={cn("relative pl-4 text-sm leading-relaxed [overflow-wrap:anywhere]", part && "cursor-default")}
 		onpointerenter={part ? () => (spot = part) : undefined}
 		onpointerleave={part ? () => (spot = null) : undefined}
 	>
@@ -67,7 +67,7 @@
 {#snippet rows(extra?: string)}
 	{#each release.groups as [kind, items] (kind)}
 		<div class={cn("grid items-start gap-x-4 gap-y-2 md:grid-cols-[6rem_minmax(0,1fr)]", extra)}>
-			<span class="pt-0.5">
+			<span class="pt-1">
 				<KindTag {kind} />
 			</span>
 			<ul class="flex max-w-[46rem] min-w-0 flex-col gap-2">
@@ -85,7 +85,7 @@
 	<ul data-slot="release-notes" data-variant={variant} class={cn("mt-4 flex max-w-[46rem] flex-col gap-2", className)}>
 		{#each release.groups as [kind, items] (kind)}
 			{#each items as item, i (i)}
-				<li class="relative grid items-start gap-x-3 gap-y-1 pl-4 text-[0.9rem] leading-relaxed [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
+				<li class="relative grid items-start gap-x-3 gap-y-1 pl-4 text-sm leading-relaxed [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
 					<i aria-hidden="true" class={cn(dots, "border-muted-foreground")}></i>
 					<span class="justify-self-start">
 						<KindTag {kind} />
@@ -108,7 +108,7 @@
 	</div>
 {:else if variant === "tabs"}
 	<div data-slot="release-notes" data-variant={variant} class={cn("mt-4 overflow-hidden rounded-xl border", className)}>
-		<div role="tablist" aria-label={t.changelog.kinds} class="-ml-2 flex h-10 items-center gap-1 border-b pr-1.5 pl-3.5">
+		<div role="tablist" aria-label={t.changelog.kinds} class="-ml-2 flex h-10 items-center gap-1 border-b pr-2 pl-4">
 			{#each release.groups as [kind], i (kind)}
 				<button
 					type="button"
@@ -117,7 +117,7 @@
 					aria-selected={i === tab}
 					aria-controls={`${id}-panel-${i}`}
 					onclick={() => (tab = i)}
-					class="h-7 rounded-md px-2.5 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+					class="h-7 rounded-md px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
 				>
 					{kind}
 				</button>
@@ -136,15 +136,15 @@
 		{#if open}
 			{@render rows("mt-4")}
 		{:else}
-			<p class="max-w-[46rem] text-[0.9rem] leading-relaxed text-foreground/80 [overflow-wrap:anywhere]">{short}</p>
+			<p class="max-w-[46rem] text-sm leading-relaxed text-foreground/80 [overflow-wrap:anywhere]">{short}</p>
 		{/if}
 		<button
 			type="button"
 			aria-expanded={!!open}
 			onclick={() => (open = !open)}
-			class="mt-3.5 inline-flex items-center gap-1.5 rounded-full border py-1.5 pr-3 pl-2 text-[0.8125rem] font-medium transition-colors outline-none hover:border-primary/55 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+			class="mt-4 inline-flex items-center gap-2 rounded-full border py-2 pr-3 pl-2 text-sm font-medium transition-colors outline-none hover:border-primary/55 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
 		>
-			{#if open}<ChevronUp class="lucide size-3.5" />{:else}<ChevronDown class="lucide size-3.5" />{/if}
+			{#if open}<ChevronUp class="lucide size-4" />{:else}<ChevronDown class="lucide size-4" />{/if}
 			{open ? t.changelog.hide : fill(t.changelog.showAll, { count, s: count === 1 ? "" : "s" })}
 		</button>
 	</div>

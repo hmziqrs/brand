@@ -63,11 +63,11 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
       return (
         <div class="-mx-1 overflow-x-auto px-1">
           <div data-slot="data-table">
-            <Table.Root class="text-[0.84rem]">
+            <Table.Root class="text-sm">
               <Table.Header class="[&_tr]:border-foreground">
                 <Table.Row class="hover:bg-transparent">
                   {b.head.map((h) => (
-                    <Table.Head class="h-auto px-3 py-2.5 font-medium text-foreground"><Fragment set:html={h} /></Table.Head>
+                    <Table.Head class="h-auto px-3 py-3 font-medium text-foreground"><Fragment set:html={h} /></Table.Head>
                   ))}
                 </Table.Row>
               </Table.Header>

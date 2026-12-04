@@ -8,7 +8,7 @@
 	const facts = $derived([post.date, post.readingTime, post.updated && `Updated ${post.updated}`].filter(Boolean).join(" · "));
 </script>
 
-<p class={cn("relative flex flex-wrap items-center gap-3 text-[0.8125rem] text-muted-foreground", className)}>
+<p class={cn("relative flex flex-wrap items-center gap-3 text-sm text-muted-foreground", className)}>
 	{#if post.topic}<Tag tone={tone?.(post.topic)}>{post.topic}</Tag>{/if}
 	<span>{facts}</span>
 </p>

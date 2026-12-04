@@ -39,8 +39,8 @@ const ring = 2 * Math.PI * 20;
 
 {
   variant === "inline" ? (
-    <nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-xl border px-5 py-4.5 text-[0.9375rem]", className)} {...rest}>
-      <p class={cn("mb-2.5", recipes.type.label)}>{label}</p>
+    <nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-xl border px-5 py-5 text-sm", className)} {...rest}>
+      <p class={cn("mb-3", recipes.type.label)}>{label}</p>
       <Toc items={items} numbered={numbered} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
     </nav>
   ) : variant === "float" ? (
@@ -61,7 +61,7 @@ const ring = 2 * Math.PI * 20;
         data-float-list
         hidden
         class={cn(
-          "absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border bg-background px-4 py-3 text-[0.8125rem] shadow-xl",
+          "absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border bg-background px-4 py-3 text-sm shadow-xl",
           side === "left" ? "left-0" : "right-0",
         )}
       >
@@ -98,7 +98,7 @@ const ring = 2 * Math.PI * 20;
       data-slot="post-contents"
       data-variant={variant}
       aria-label={label}
-      class={cn("text-[0.9375rem] lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:self-start", className)}
+      class={cn("text-sm lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:self-start", className)}
       {...rest}
     >
       <p class={cn("mb-3", recipes.type.label)}>{label}</p>
@@ -113,8 +113,8 @@ const ring = 2 * Math.PI * 20;
             <a
               href={`#${item.id}`}
               class={cn(
-                "flex items-baseline gap-3 border-l border-border py-1.5 pl-3.5 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none",
-                item.depth === 3 && "pl-6.5 text-[0.875rem]",
+                "flex items-baseline gap-3 border-l border-border py-2 pl-4 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none",
+                item.depth === 3 && "pl-7 text-sm",
               )}
             >
               {numbered && <span class="min-w-6 text-xs font-medium tabular-nums text-primary">{number(i)}</span>}
@@ -129,7 +129,7 @@ const ring = 2 * Math.PI * 20;
       data-slot="post-contents"
       data-variant={variant}
       aria-label={label}
-      class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-[0.8125rem] xl:block", variant === "left" ? "border-l pl-4.5" : "border-r pr-4.5", className)}
+      class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-5" : "border-r pr-5", className)}
       {...rest}
     >
       <p class={cn("mb-2", recipes.type.label)}>{label}</p>

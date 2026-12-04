@@ -1,4 +1,4 @@
-export type SourceRule = "colors" | "motion" | "labels"
+export type SourceRule = "colors" | "motion" | "labels" | "scale"
 export type HtmlRule = "above-h1" | "labels"
 export type Rule = SourceRule | HtmlRule
 

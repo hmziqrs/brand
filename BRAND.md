@@ -708,7 +708,7 @@ Headings use the display scale in `theme.css`. Each token carries its own size, 
 | Body | `text-base leading-relaxed` (secondary: `text-muted-foreground`) |
 | Small print, meta, dates | `text-sm text-muted-foreground` |
 | Wordmark | `text-lg font-semibold tracking-tight` |
-| Code | `font-mono text-sm` (inline: `rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.9em]`) |
+| Code | `font-mono text-sm` (inline: `rounded-sm bg-muted px-1 font-mono text-[0.9em]`) |
 
 Rules:
 
@@ -735,7 +735,7 @@ No other icon sets, no filled or two-tone icons, no emoji as icons.
 | --- | --- |
 | `size-3` (12px) | inside badges and tags |
 | `size-4` (16px) | default: buttons, menus, inputs, next to body text (shadcn sizes these for you) |
-| `size-4.5` (18px) | inside an icon tile |
+| `size-5` (20px) | inside an icon tile |
 | `size-5` (20px) | on its own in a header or toolbar |
 | `size-6` (24px) | empty states; the largest an icon gets |
 
@@ -810,7 +810,7 @@ Tune it on **Custom → Logo → Tweaker**, export the settings as JSON and pass
 
 ### Marker
 
-A small hollow ring is the brand's bullet: `inline-block size-2.25 shrink-0 rounded-full border-[1.75px] border-current`, plus `bg-current` when it's filled. It takes the text color.
+A small hollow ring is the brand's bullet: `inline-block size-2 shrink-0 rounded-full border-[1.75px] border-current`, plus `bg-current` when it's filled. It takes the text color.
 
 - Status tags (`<Tag tone="success" marker>`), the note under the hero (`text-primary`), a project's kind (in the kind's color), list bullets.
 - **Filled** means on, open, done or selected: the current page in a contents list, an open question, a copied step.
@@ -947,7 +947,7 @@ Build pages from shadcn components (Button, Card, Badge, Tabs, Table, Accordion,
 | Cards | shadcn Card as an outline card (`bg-transparent shadow-none`); hover = `hover:ring-primary/50` only. Projects: element cards (section 7). |
 | Stats / facts | Ring gauges: `grid gap-8 sm:grid-cols-3`, each a gauge beside the number and its label (section 7). On an About or Changelog page: big numbers under a strong line. |
 | Steps | Numbered only when the order is real. The stepper: numbered rings (`size-9 rounded-full border-[1.75px]`) joined by a 1px line; a done step fills orange and the line below it turns orange. `StepCards` for numbered cards, `FlowSteps` for a flowchart. |
-| Code block | An outline, no fill: `rounded-xl border`. A bar `h-10 border-b` with the file label (`text-xs text-muted-foreground`) or tabs for versions of the same thing (Terminal / Cargo.toml), and the copy button (ghost `icon-sm`, `Copy` → `Check`) on the right. `pre` with `px-4.5 py-4 font-mono text-[0.8125rem] leading-[1.7]`, highlighted with Shiki (section 2). No copy button on code people only read. |
+| Code block | An outline, no fill: `rounded-xl border`. A bar `h-10 border-b` with the file label (`text-xs text-muted-foreground`) or tabs for versions of the same thing (Terminal / Cargo.toml), and the copy button (ghost `icon-sm`, `Copy` → `Check`) on the right. `pre` with `px-4 py-4 font-mono text-sm leading-[1.7]`, highlighted with Shiki (section 2). No copy button on code people only read. |
 | Command to copy | `CommandBar`: `w-fit max-w-full rounded-xl border`, as wide as the command, `$` prompt in orange, the program in the function color and flags in the keyword color, an outline `sm` Copy button. Commands people shouldn't paste as they are (an alias they name themselves, an example) get no button. |
 | Terminal | `TerminalWindow`: always dark (`dark` class, even on light pages), `rounded-xl border`, a `h-10` title bar with a terminal icon, mono `text-[0.8125rem] leading-[1.9]` lines: `$ command`, `# note` in grey, `▸ step › answer`, `✓ result`. |
 | Tables | `DataTable`. On landing and product pages the accent style: boxed (`rounded-xl border`), the column that matters in a soft orange wash (`bg-primary/7`, heading `text-primary`): the last one, or the one `accent` names, e.g. the recommended plan. In docs the lines style: a strong line under the headings (`border-foreground`), thin lines between rows. Names in the first columns stay in the text color. |
@@ -1094,7 +1094,7 @@ Kit sources in the brand repo: `packages/brand-svelte/src/lib` and `packages/bra
 | Lines | 1px `border`. Between items `divide-y`. Never two borders side by side. |
 | Corners | `rounded-md` controls and icon tiles, `rounded-xl` cards and panels, `rounded-full` rings and tags. Bands are full width with square edges. |
 | Shadows | None on things in the page. Floating things (menus, popovers, dialogs) get shadcn's. |
-| Spacing | Tailwind's 4px steps. Inside a component `gap-1.5`–`gap-3`, `p-4`–`p-6`. Between components `gap-4`–`gap-10`. Between sections `gap-24` / `md:gap-32`. |
+| Spacing | Tailwind's 4px steps, whole steps only (no `1.5`, `2.5` or `[18px]`; `brand check` fails on them). Inside a component `gap-1`–`gap-3`, `p-4`–`p-6`. Between components `gap-4`–`gap-10`. Between sections `gap-24` / `md:gap-32`. |
 | Heights | `h-5` tags, `h-8` small controls, `h-9` default, `h-10` large. Nothing clickable under 32px. |
 | Type | `text-sm` in components, `text-xs` only for tags, captions and file names. Titles `font-medium`; never above `font-semibold`. Sentence case. |
 | Hover | Color change only: `hover:bg-muted`, `hover:text-foreground` or `hover:border-primary/50`. |
@@ -1109,14 +1109,14 @@ React conventions (follow shadcn's shape): a function component that spreads oth
 
 | Piece | Classes |
 | --- | --- |
-| Tag (status or category) | `inline-flex h-5 w-fit items-center gap-1.5 rounded-4xl px-2 text-xs font-medium whitespace-nowrap` + tone `bg-success/10 text-success dark:bg-success/20` (any role or supporting color), or `bg-secondary text-secondary-foreground` for grey. Links: `hover:underline`. |
-| Tag marker | `size-1.75 shrink-0 rounded-full border-[1.5px] border-current`, before the label, for live states |
+| Tag (status or category) | `inline-flex h-5 w-fit items-center gap-2 rounded-4xl px-2 text-xs font-medium whitespace-nowrap` + tone `bg-success/10 text-success dark:bg-success/20` (any role or supporting color), or `bg-secondary text-secondary-foreground` for grey. Links: `hover:underline`. |
+| Tag marker | `size-2 shrink-0 rounded-full border-[1.5px] border-current`, before the label, for live states |
 | Status with text | the marker (section 7) in `text-success` + the words in `text-sm text-muted-foreground` |
-| Icon tile | `flex size-9 items-center justify-center rounded-md [&_svg]:size-4.5` + `border text-primary` (default: a line, no fill), or a tone's soft fill without the border when the color means something |
+| Icon tile | `flex size-9 items-center justify-center rounded-md [&_svg]:size-5` + `border text-primary` (default: a line, no fill), or a tone's soft fill without the border when the color means something |
 | Notice | shadcn Alert with `role="note"` + `bg-transparent border-warning/40 *:[svg]:text-warning` (same for info, success, destructive). A line in the note color, no fill. Icons: `Info`, `CircleCheck`, `TriangleAlert`, `OctagonAlert`. Title and text stay in the normal text colors. |
 | Outline button | shadcn's `outline` variant. `theme.css` keeps it unfilled at rest (shadcn fills it in dark mode); hover still tints it. |
 | Text field | shadcn Input or InputGroup with `shadow-none dark:bg-transparent`: a line, no fill. |
-| TL;DR box | `rounded-xl border border-primary/45 px-5 py-4.5`, a label with a ring in `text-[0.8125rem] font-medium text-primary`. Also "The short version" on legal pages. |
+| TL;DR box | `rounded-xl border border-primary/45 px-5 py-5`, a label with a ring in `text-sm font-medium text-primary`. Also "The short version" on legal pages. |
 | Company logo | inline `<svg viewBox="0 0 24 24" fill="currentColor" class="size-3.5 shrink-0" aria-hidden="true">` with the Simple Icons path |
 | Code block | see section 8 |
 

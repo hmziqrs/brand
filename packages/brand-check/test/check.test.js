@@ -70,6 +70,23 @@ describe("checkSource", () => {
     expect(found.map((f) => f.file.endsWith("keep/b.css"))).toEqual([true])
   })
 
+  test("scale: half steps, px/rem spacing and text", async () => {
+    write(
+      "scale/a.astro",
+      [
+        '<p class="p-4 gap-2 text-sm">ok</p>',
+        '<p class="px-4.5 md:-mt-0.5">x</p>',
+        '<p class="gap-[18px] text-[13px]">x</p>',
+        '<p class="text-[0.42em] ml-[0.07em] text-[33cqw] max-w-[46rem] top-[0.4rem]">ok</p>',
+        '<i class="size-3.5"></i>',
+        "<!-- brand-check-ignore-next-line scale -->",
+        '<i class="size-3.5"></i>',
+      ].join("\n"),
+    )
+    const found = await checkSource([join(dir, "scale")], { rules: ["scale"] })
+    expect(found.map((f) => `${f.line}:${f.snippet}`)).toEqual(["2:px-4.5", "2:-mt-0.5", "3:gap-[18px]", "3:text-[13px]", "5:size-3.5"])
+  })
+
   test("missing roots reject", async () => {
     await expect(checkSource([join(dir, "nope")])).rejects.toMatchObject({ code: "ENOENT" })
   })

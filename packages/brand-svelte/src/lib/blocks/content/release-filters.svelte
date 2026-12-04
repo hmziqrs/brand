@@ -42,9 +42,9 @@
 			type="button"
 			aria-pressed={open}
 			onclick={() => onOpen(!open)}
-			class="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground motion-reduce:transition-none sm:ml-auto"
+			class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground motion-reduce:transition-none sm:ml-auto"
 		>
-			<ChevronsUpDown class="lucide size-3.5" />
+			<ChevronsUpDown class="lucide size-4" />
 			{open ? t.changelog.fold : fill(t.changelog.openOlder, { count: folds })}
 		</button>
 	{/if}

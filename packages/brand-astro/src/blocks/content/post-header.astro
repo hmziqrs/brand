@@ -109,7 +109,7 @@ const band = coverMode === "band" && picture;
             <div class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
               {author && <Byline author={author} socials={false} />}
               {tags.length > 0 && (
-                <p class="flex flex-wrap gap-1.5">
+                <p class="flex flex-wrap gap-2">
                   {tags.map((t) => (
                     <Tag href={t.href}>#{t.label}</Tag>
                   ))}

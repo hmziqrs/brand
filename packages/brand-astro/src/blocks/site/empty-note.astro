@@ -8,7 +8,7 @@ type Props = Root<"p">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<p data-slot="empty-note" class={cn("flex items-center gap-2.5 py-8 text-muted-foreground", className)} {...rest}>
+<p data-slot="empty-note" class={cn("flex items-center gap-3 py-8 text-muted-foreground", className)} {...rest}>
   <Marker class="text-primary" />
   <slot />
 </p>

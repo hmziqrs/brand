@@ -243,7 +243,7 @@ Never write `run(); document.addEventListener("astro:page-load", run)`: it runs 
 
 ### 10. Checks
 
-`@hmziq/brand-check` runs the brand rules: `colors`, `motion` and `labels` on source files, `above-h1` and `labels` on built HTML.
+`@hmziq/brand-check` runs the brand rules: `colors`, `motion`, `labels` and `scale` (whole 4px spacing steps, text on the type scale) on source files, `above-h1` and `labels` on built HTML.
 
 ```sh
 bunx brand check                     # ./src, and ./dist when it holds pages

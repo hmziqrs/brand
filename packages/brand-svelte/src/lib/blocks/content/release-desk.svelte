@@ -4,6 +4,7 @@
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { dateLabel, dateTime, narrowReleases } from "@hmziq/brand-core/changelog";
+	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import ProductHero from "$brand/blocks/sections/product-hero.svelte";
 	import MaterialWash from "$brand/components/material-wash.svelte";
@@ -76,7 +77,7 @@
 
 <div data-slot="release-desk" class={cn("pb-24 md:pb-32", className)}>
 	<ProductHero {title} {accent} {lede}>
-		{#snippet eyebrow()}{#if latest}<p class="text-[0.8125rem] text-muted-foreground">{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
+		{#snippet eyebrow()}{#if latest}<p class={type.small}>{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
 		{#snippet stage()}<MaterialWash {preset} />{/snippet}
 		{#snippet visual()}
 			<DragWindow title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ml-auto lg:max-w-[40rem]">
@@ -97,11 +98,11 @@
 				{@const folded = !searching && i >= open}
 				<li class={cn("grid gap-x-12 gap-y-4 border-t border-border md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)]", folded && !opened[r.v] ? "pt-6 pb-8" : "pt-8 pb-12 md:pb-16")}>
 					<div class="md:sticky md:top-24 md:self-start">
-						{#if top}<p class="mb-2 text-[0.8125rem] font-medium text-primary">{t.changelog.latestRelease}</p>{/if}
+						{#if top}<p class={cn("mb-2", type.kicker)}>{t.changelog.latestRelease}</p>{/if}
 						<ReleaseHead release={r} level={top ? 2 : 3} longDate class="md:flex-col md:items-start md:gap-2" />
 					</div>
 					<div class="min-w-0">
-						{#if r.title}<p class="text-[1.375rem] leading-snug font-medium tracking-[-0.02em] text-balance text-foreground md:text-[1.625rem]">{r.title}</p>{/if}
+						{#if r.title}<p class="text-xl leading-snug font-medium tracking-[-0.02em] text-balance text-foreground md:text-2xl">{r.title}</p>{/if}
 						<ReleaseNotes release={r} variant={folded ? "summary" : "grouped"} full={full(r.v)} spots={linked} bind:spot bind:open={opened[r.v]} class={r.title ? undefined : "mt-0"} />
 					</div>
 				</li>

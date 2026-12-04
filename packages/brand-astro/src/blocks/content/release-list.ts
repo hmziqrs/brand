@@ -7,7 +7,7 @@ const run = (segments: ChangeSegment[]): string =>
   segments
     .map((s) =>
       s.kind === "code"
-        ? `<code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.9em] text-foreground">${escape(s.value)}</code>`
+        ? `<code class="rounded-sm bg-muted px-1 font-mono text-[0.9em] text-foreground">${escape(s.value)}</code>`
         : s.kind === "bold"
           ? `<strong class="font-semibold text-foreground">${run(s.inner ?? [])}</strong>`
           : s.kind === "link"
@@ -21,7 +21,7 @@ export const wordsHtml = (text: string): string => run(changeSegments(text));
 export const changeHtml = (item: string | { text: string; sub: readonly string[] }): string =>
   typeof item === "string"
     ? wordsHtml(item)
-    : `${wordsHtml(item.text)}<ul class="mt-1.5 flex flex-col gap-1 border-l border-border pl-3 text-[0.8125rem] leading-relaxed text-foreground/85">${item.sub.map((line) => `<li>${wordsHtml(line)}</li>`).join("")}</ul>`;
+    : `${wordsHtml(item.text)}<ul class="mt-2 flex flex-col gap-1 border-l border-border pl-3 text-sm leading-relaxed text-foreground/85">${item.sub.map((line) => `<li>${wordsHtml(line)}</li>`).join("")}</ul>`;
 
 export function paintNotes(notes: HTMLElement) {
   const summary = notes.dataset.variant === "summary";

@@ -27,7 +27,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
 <div data-slot="code-block" class={cn("relative overflow-hidden rounded-xl border", className)}>
   {
     bar && (
-      <div class="flex h-10 items-center justify-between gap-4 border-b pr-1.5 pl-3.5">
+      <div class="flex h-10 items-center justify-between gap-4 border-b pr-2 pl-4">
         {files ? (
           <div role="tablist" aria-label={site.strings.code.versions} class="-ml-2 flex gap-1">
             {panels.map((f, i) => (
@@ -38,7 +38,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
                 id={`${id}-tab-${i}`}
                 aria-selected={i === 0}
                 aria-controls={f.panelId}
-                class="h-7 rounded-md px-2.5 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+                class="h-7 rounded-md px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
               >
                 {f.label}
               </button>
@@ -54,7 +54,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
   {
     copy &&
       !bar && (
-        <div class="absolute top-1.5 right-1.5">
+        <div class="absolute top-2 right-2">
           <CopyButton text={panels[0].code} />
         </div>
       )
@@ -73,7 +73,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
         aria-labelledby={files ? `${id}-tab-${i}` : undefined}
         tabindex="0"
         class={cn(
-          "overflow-x-auto px-4.5 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-[0.8125rem] leading-[1.7] text-(--code-foreground)",
+          "overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-sm leading-[1.7] text-(--code-foreground)",
           copy && !bar && "pr-12",
         )}
       ><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>

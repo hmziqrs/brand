@@ -10,7 +10,7 @@ import { el } from "./hast.ts"
  */
 
 const rowClass = "border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent"
-const headCellClass = "text-left align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 h-auto py-2.5 font-medium text-foreground px-3"
+const headCellClass = "text-left align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3"
 const nameCellClass = "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top leading-relaxed px-3 whitespace-nowrap text-foreground"
 const factCellClass = "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top leading-relaxed px-3 min-w-36 whitespace-normal text-muted-foreground"
 
@@ -20,7 +20,7 @@ export const table: Plugin<[], Root> = () => (tree) => {
     const rows = node.children.filter((child): child is Element => child.type === "element" && (child.tagName === "thead" || child.tagName === "tbody"))
     if (!rows.some((row) => row.tagName === "thead")) return
 
-    node.properties = { ...node.properties, dataSlot: "table", class: "w-full caption-bottom text-[0.84rem]" }
+    node.properties = { ...node.properties, dataSlot: "table", class: "w-full caption-bottom text-sm" }
     for (const row of rows) {
       row.properties = {
         dataSlot: row.tagName === "thead" ? "table-header" : "table-body",

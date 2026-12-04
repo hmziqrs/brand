@@ -34,13 +34,13 @@
 	const lines = $derived(tokenize(current.code, current.lang ?? "text"));
 	const bar = $derived(Boolean(files || label || langChip));
 	const chip =
-		"rounded-md border border-border px-1.5 py-px font-mono text-[10px] leading-4 text-muted-foreground";
+		"rounded-md border border-border px-2 py-px font-mono text-xs leading-4 text-muted-foreground";
 </script>
 
 	<div data-slot="code-block" class={cn("relative overflow-hidden rounded-xl border", className)}>
 		{#if bar}
-			<div class="flex h-10 items-center justify-between gap-4 border-b pr-1.5 pl-3.5">
-				<div class="flex min-w-0 items-center gap-2.5">
+			<div class="flex h-10 items-center justify-between gap-4 border-b pr-2 pl-4">
+				<div class="flex min-w-0 items-center gap-3">
 					{#if files}
 						<div role="tablist" aria-label={t.code.versions} class="-ml-2 flex gap-1">
 							{#each files as f, i (f.label)}
@@ -51,7 +51,7 @@
 									aria-selected={i === index}
 									aria-controls={`${id}-panel`}
 									onclick={() => (index = i)}
-									class="h-7 rounded-md px-2.5 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+									class="h-7 rounded-md px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
 								>
 									{f.label}
 								</button>
@@ -68,7 +68,7 @@
 			</div>
 		{/if}
 	{#if copy && !bar}
-		<div class="absolute top-1.5 right-1.5">
+		<div class="absolute top-2 right-2">
 			<CopyButton text={current.code} />
 		</div>
 	{/if}
@@ -78,7 +78,7 @@
 		aria-labelledby={files ? `${id}-tab-${index}` : undefined}
 		tabindex="0"
 		class={cn(
-			"overflow-x-auto px-4.5 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-[0.8125rem] leading-[1.7] text-(--code-foreground)",
+			"overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-sm leading-[1.7] text-(--code-foreground)",
 			copy && !bar && "pr-12",
 		)}
 	><code>{#each lines as line, i (i)}<CodeTokens {line} />{#if i < lines.length - 1}{"\n"}{/if}{/each}</code></pre>

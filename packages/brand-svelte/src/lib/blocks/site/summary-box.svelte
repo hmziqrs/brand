@@ -1,13 +1,14 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import { type } from "@hmziq/brand-core/recipes";
 	import Marker from "$brand/components/marker.svelte";
 	import type { Snippet } from "svelte";
 
 	let { label, children, class: className }: { label: string; children: Snippet; class?: string } = $props();
 </script>
 
-<div class={cn("rounded-xl border border-primary/45 px-5 py-4.5", className)}>
-	<p class="mb-1.5 flex items-center gap-2 text-[0.8125rem] font-medium text-primary">
+<div class={cn("rounded-xl border border-primary/45 px-5 py-5", className)}>
+	<p class={cn("mb-2 flex items-center gap-2", type.kicker)}>
 		<Marker />
 		{label}
 	</p>

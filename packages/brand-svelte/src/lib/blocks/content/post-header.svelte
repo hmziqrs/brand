@@ -60,7 +60,7 @@
 					<div class="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
 						{#if author}<Byline name={author.name} symbol={author.symbol} />{/if}
 						{#if tags?.length}
-							<p class="flex flex-wrap gap-1.5">
+							<p class="flex flex-wrap gap-2">
 								{#each tags as t (t.label)}<Tag href={t.href}>#{t.label}</Tag>{/each}
 							</p>
 						{/if}
@@ -81,7 +81,7 @@
 			{#if summary}<p class="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{summary}</p>{/if}
 			<PostMeta post={meta} {tone} />
 			{#if author}
-				<p class="mt-1 flex items-center gap-2.5 text-sm text-muted-foreground">
+				<p class="mt-1 flex items-center gap-3 text-sm text-muted-foreground">
 					<Mark symbol={author.symbol} size={28} />
 					<span>
 						Written by <b class="font-medium text-foreground">{author.name}</b>

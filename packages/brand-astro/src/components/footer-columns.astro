@@ -22,13 +22,13 @@ const { columns, linkClass, class: className, ...rest } = Astro.props;
     columns.map((col) => (
       <div class="min-w-0">
         <h2 class={footerLabel}>{col.title}</h2>
-        <ul class="mt-4 flex flex-col gap-2.5">
+        <ul class="mt-4 flex flex-col gap-3">
           {col.links.map((l) => (
             <li>
               <a
                 href={l.href}
                 rel={l.external ? "noopener" : undefined}
-                class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-[15px] break-words", linkClass)}
+                class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words", linkClass)}
               >
                 <span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>
                 {l.tag && <Tag tone="orange">{l.tag}</Tag>}

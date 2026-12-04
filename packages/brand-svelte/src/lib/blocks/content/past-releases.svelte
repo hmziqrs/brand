@@ -27,5 +27,5 @@
 </script>
 
 <ReleaseHead {release} {level} {longDate} />
-{#if release.title}<p class="mt-3 text-[1.375rem] leading-snug font-medium tracking-[-0.02em] text-balance text-foreground md:text-[1.625rem]">{release.title}</p>{/if}
+{#if release.title}<p class="mt-3 text-xl leading-snug font-medium tracking-[-0.02em] text-balance text-foreground md:text-2xl">{release.title}</p>{/if}
 <ReleaseNotes {release} variant={fold ? "summary" : "grouped"} {spots} {full} bind:spot bind:open />

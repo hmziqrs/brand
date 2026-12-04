@@ -5,18 +5,19 @@ import { colors } from "./src/rules/colors.js"
 import { checkPage } from "./src/rules/html.js"
 import { labels } from "./src/rules/labels.js"
 import { motion } from "./src/rules/motion.js"
+import { scale } from "./src/rules/scale.js"
 
 /** @typedef {import("./src/types.js").Finding} Finding */
 /** @typedef {import("./src/types.js").SourceRule} SourceRule */
 /** @typedef {import("./src/types.js").HtmlRule} HtmlRule */
 
 /** @type {readonly SourceRule[]} */
-export const sourceRules = ["colors", "motion", "labels"]
+export const sourceRules = ["colors", "motion", "labels", "scale"]
 /** @type {readonly HtmlRule[]} */
 export const htmlRules = ["above-h1", "labels"]
-export const allRules = /** @type {const} */ (["colors", "motion", "labels", "above-h1"])
+export const allRules = /** @type {const} */ (["colors", "motion", "labels", "scale", "above-h1"])
 
-const scanners = { colors, motion, labels }
+const scanners = { colors, motion, labels, scale }
 
 /**
  * @param {readonly string[]} roots

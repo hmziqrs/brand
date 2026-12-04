@@ -30,7 +30,7 @@ const shown = list.filter((s) => s.footer !== false);
 
 {
   shown.length > 0 && (
-    <ul data-slot="footer-socials" aria-label={site.strings.footer.socials} class={cn("-mx-2 flex flex-wrap items-center gap-0.5", className)} {...rest}>
+    <ul data-slot="footer-socials" aria-label={site.strings.footer.socials} class={cn("-mx-2 flex flex-wrap items-center gap-1", className)} {...rest}>
       {shown.map((s) => {
         const label = s.label ?? socialLabel(s.platform);
         const named = socialIcon(s.platform).kind === "name";

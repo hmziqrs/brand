@@ -7,7 +7,7 @@ import { allRules, checkHtml, checkSource, htmlRules, sourceRules } from "../ind
 const usage = `Usage: brand check [paths...] [options]
 
 Checks the hmziq brand rules.
-  Source rules (colors, motion, labels) run on the given paths, default ./src.
+  Source rules (colors, motion, labels, scale) run on the given paths, default ./src.
   HTML rules (above-h1, labels) run on built pages: --html <dir>, default ./dist when it holds .html files.
 
 Options:

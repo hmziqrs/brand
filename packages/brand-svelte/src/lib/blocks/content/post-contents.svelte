@@ -108,8 +108,8 @@
 />
 
 {#if variant === "inline"}
-	<nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-xl border px-5 py-4.5 text-[0.9375rem]", className)}>
-		<h2 class="mt-0! mb-2.5 text-xs! font-medium text-muted-foreground">{label}</h2>
+	<nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-xl border px-5 py-5 text-sm", className)}>
+		<h2 class={cn("mt-0! mb-3", type.label)}>{label}</h2>
 		<Toc items={items} {current} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
 	</nav>
 {:else if variant === "float"}
@@ -128,12 +128,12 @@
 		<div
 			bind:this={list}
 			class={cn(
-				"absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border bg-background px-4 py-3 text-[0.8125rem] shadow-xl",
+				"absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border bg-background px-4 py-3 text-sm shadow-xl",
 				side === "left" ? "left-0" : "right-0",
 			)}
 			hidden={!open}
 		>
-			<h2 class="mb-2 text-xs font-medium text-muted-foreground">{label}</h2>
+			<h2 class={cn("mb-2", type.label)}>{label}</h2>
 			<Toc items={items} {current} />
 		</div>
 		<button
@@ -161,7 +161,7 @@
 		</button>
 	</nav>
 {:else if variant === "rail"}
-	<nav bind:this={nav} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("text-[0.9375rem]", className)}>
+	<nav bind:this={nav} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("text-sm", className)}>
 		<p class={cn("mb-3", type.label)}>{label}</p>
 		<ul class="relative flex flex-col">
 			<span
@@ -178,7 +178,7 @@
 					<a
 						href={`#${item.id}`}
 						aria-current={current === item.id ? "location" : undefined}
-						class="flex items-baseline gap-3 border-l border-border py-1.5 pl-3.5 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none"
+						class="flex items-baseline gap-3 border-l border-border py-2 pl-4 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none"
 					>
 						<span>{item.label}</span>
 					</a>
@@ -191,9 +191,9 @@
 		data-slot="post-contents"
 		data-variant={variant}
 		aria-label={label}
-		class={cn("sticky top-4 hidden self-start text-[0.8125rem] xl:block", variant === "left" ? "border-l pl-4.5" : "border-r pr-4.5", className)}
+		class={cn("sticky top-4 hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-5" : "border-r pr-5", className)}
 	>
-		<h2 class="mb-2 text-xs font-medium text-muted-foreground">{label}</h2>
+		<h2 class={cn("mb-2", type.label)}>{label}</h2>
 		<Toc items={items} {current} />
 	</aside>
 {/if}

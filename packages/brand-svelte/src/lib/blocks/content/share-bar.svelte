@@ -35,11 +35,11 @@
 </script>
 
 {#if variant === "bar"}
-	<div data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-3.5 border-t pt-6", className)}>
+	<div data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
 		<h3 class="text-sm font-medium text-muted-foreground">{label}</h3>
 		<LinkBar {url} />
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="mr-1.5 text-[0.8125rem] text-muted-foreground">{t.share.more}</span>
+			<span class="mr-2 text-sm text-muted-foreground">{t.share.more}</span>
 			{#each networks as n (n.name)}
 				<a
 					href={n.href}
@@ -49,7 +49,7 @@
 					title={fill(t.share.on, { name: n.name })}
 					class={cn("grid size-9 place-items-center rounded-full border text-foreground! no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
 				>
-					<BrandIcon icon={{ path: n.icon }} class="size-3.75" />
+					<BrandIcon icon={{ path: n.icon }} class="size-4" />
 				</a>
 			{/each}
 		</div>
@@ -62,7 +62,7 @@
 				href={n.href}
 				target="_blank"
 				rel="noopener"
-				class={cn("inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-[0.8125rem] font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
+				class={cn("inline-flex h-10 items-center gap-2 rounded-md border px-4 text-sm font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
 			>
 				<BrandIcon icon={{ path: n.icon }} class="size-4" />
 				{n.name}
@@ -80,12 +80,12 @@
 				title={fill(t.share.on, { name: n.name })}
 				class={cn("grid size-9 place-items-center rounded-full border text-foreground! no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
 			>
-				<BrandIcon icon={{ path: n.icon }} class="size-3.75" />
+				<BrandIcon icon={{ path: n.icon }} class="size-4" />
 			</a>
 		{/each}
 	</div>
 {:else}
-	<p data-slot="share-bar" data-variant={variant} class={cn("text-[0.9375rem]", className)}>
+	<p data-slot="share-bar" data-variant={variant} class={cn("text-sm", className)}>
 		Share this page on
 		{#each networks as n, i (n.name)}
 			{i > 0 ? (i === networks.length - 1 ? ", or " : ", ") : ""}
