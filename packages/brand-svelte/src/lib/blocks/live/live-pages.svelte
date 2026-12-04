@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { livePageLinks, type LivePageVariant, type LivePageLink } from "@hmziq/brand-core/live-pages";
-  import { liveTileSnapshot, type LiveTileSnapshot, type LiveTileKind } from "@hmziq/brand-core/live";
+  import { livePageLinks, livePageCompositions as compositions, livePageTitles as titles, livePageCarouselTiles as carouselTiles, type LivePageVariant, type LivePageLink } from "@hmziq/brand-core/live-pages";
+  import { liveTileSnapshot, type LiveTileSnapshot } from "@hmziq/brand-core/live";
   import Container from "$brand/blocks/site/container.svelte";
   import Wordmark from "$brand/components/wordmark.svelte";
   import { brandSite } from "$brand/site.js";
@@ -12,20 +12,11 @@
   import LiveNotification from "$brand/components/live-notification.svelte";
   import CodeBlock from "$brand/components/code-block.svelte";
   let { variant = "overview", autoplay = true, links = livePageLinks, wordmark = brandSite().wordmark }: { variant?: LivePageVariant; autoplay?: boolean; links?: readonly LivePageLink[]; wordmark?: string } = $props();
-  type Tile = { kind: LiveTileKind; cols: 2 | 3 | 4; wide?: boolean };
-  const compositions: Record<LivePageVariant, Tile[]> = {
-    overview: [{ kind: "downloads", cols: 4 }, { kind: "build", cols: 2 }, { kind: "links", cols: 2 }, { kind: "presence", cols: 2 }, { kind: "sync", cols: 2 }],
-    product: [{ kind: "downloads", cols: 4 }, { kind: "build", cols: 2 }, { kind: "links", cols: 3 }, { kind: "sync", cols: 3 }],
-    workspace: [{ kind: "presence", cols: 3 }, { kind: "links", cols: 3 }, { kind: "sync", cols: 4 }, { kind: "build", cols: 2 }],
-    studio: [{ kind: "build", cols: 4, wide: true }, { kind: "downloads", cols: 2 }, { kind: "sync", cols: 3 }, { kind: "presence", cols: 3 }],
-  };
-  const titles = { overview: "Live Bento cards", product: "Your product, in motion.", workspace: "A workspace that stays current.", studio: "Follow the next release." };
   let build = $state.raw(liveTileSnapshot("build"));
   const updateBuild = (snapshot: LiveTileSnapshot) => build = snapshot;
   const widgetSample = `<BentoTile cols={2} rows={2}>\n  {#snippet media()}\n    <LiveWidget kind="sync" class="h-full" />\n  {/snippet}\n</BentoTile>`;
   const carouselSample = `<BentoTile cols={4} rows={2}>\n  {#snippet media()}\n    <LiveBentoCard preset="showcase" class="h-full" />\n  {/snippet}\n</BentoTile>`;
   const sample = $derived(variant === "overview" ? carouselSample : widgetSample);
-  const carouselTiles = [{ preset: "showcase", label: "Product preview", cols: 4, interval: 7500 }, { preset: "words", label: "Typography", cols: 2, interval: 8500 }, { preset: "materials", label: "Material study", cols: 3, interval: 9000 }, { preset: "gallery", label: "Screen gallery", cols: 3, interval: 6500 }] as const;
 </script>
 
 <div class="min-h-screen bg-background text-foreground antialiased">
