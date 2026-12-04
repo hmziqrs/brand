@@ -1,0 +1,116 @@
+import { parseFragment } from "parse5";
+
+type Attr = { name: string; value: string };
+type Node = {
+	nodeName: string;
+	tagName?: string;
+	attrs?: Attr[];
+	childNodes?: Node[];
+	value?: string;
+};
+
+export type Lists = {
+	slots: string[];
+	roles: string[];
+	headings: string[];
+	text: string[];
+};
+
+export const LIST_NAMES = ["slots", "roles", "headings", "text"] as const;
+
+const SKIPPED = new Set(["script", "style", "template"]);
+const DROPPED_ATTRS = new Set(["class", "style", "id"]);
+const CLEARED_ATTRS = new Set(["aria-describedby", "aria-labelledby", "aria-controls"]);
+const GENERATED_ID = /(?:^|[\s:_-])(?:astro|svelte|bits|uid|ssr)-[a-z0-9]{4,}(?=$|[\s:_-])|:r[0-9a-z]+:/i;
+const HEADING = /^h[1-6]$/;
+
+function attributes(attrs: Attr[]): Map<string, string> {
+	const out = new Map<string, string>();
+	for (const { name, value } of attrs) {
+		if (name.startsWith("data-astro-") || name.startsWith("data-svelte-")) continue;
+		if (DROPPED_ATTRS.has(name) || GENERATED_ID.test(value)) continue;
+		out.set(name, CLEARED_ATTRS.has(name) ? "" : value);
+	}
+	return out;
+}
+
+function implicitRole(tag: string, attrs: Map<string, string>): string | undefined {
+	switch (tag) {
+		case "a":
+			return attrs.has("href") ? "link" : undefined;
+		case "button":
+			return "button";
+		case "nav":
+			return "navigation";
+		case "header":
+			return "banner";
+		case "footer":
+			return "contentinfo";
+		case "ul":
+		case "ol":
+			return "list";
+		case "li":
+			return "listitem";
+		case "img":
+			return "img";
+		case "input": {
+			const type = (attrs.get("type") ?? "text").toLowerCase();
+			if (type === "checkbox") return "checkbox";
+			if (type === "radio") return "radio";
+			if (["button", "submit", "reset", "image"].includes(type)) return "button";
+			return type === "hidden" ? undefined : "textbox";
+		}
+	}
+	return HEADING.test(tag) ? "heading" : undefined;
+}
+
+function roleOf(tag: string, attrs: Map<string, string>): string | undefined {
+	const explicit = attrs.get("role")?.trim().split(/\s+/)[0];
+	return explicit || implicitRole(tag, attrs);
+}
+
+function collapse(text: string): string {
+	return text.replace(/\s+/g, " ").trim();
+}
+
+function visitChildren(parent: Node, hidden: boolean, out: Lists): void {
+	let run = "";
+	const flush = () => {
+		const text = collapse(run);
+		if (text) out.text.push(text);
+		run = "";
+	};
+	for (const child of parent.childNodes ?? []) {
+		if (child.nodeName === "#text") {
+			if (!hidden) run += child.value ?? "";
+			continue;
+		}
+		if (child.nodeName === "#comment") continue;
+		flush();
+		visitElement(child, hidden, out);
+	}
+	flush();
+}
+
+function visitElement(node: Node, hidden: boolean, out: Lists): void {
+	const tag = node.tagName ?? node.nodeName;
+	if (SKIPPED.has(tag)) return;
+	const attrs = attributes(node.attrs ?? []);
+
+	const name = attrs.get("data-slot") ?? attrs.get("data-part");
+	if (name !== undefined) {
+		const variant = attrs.get("data-variant");
+		out.slots.push(variant ? `${name}[${variant}]` : name);
+	}
+	const role = roleOf(tag, attrs);
+	if (role) out.roles.push(role);
+	if (HEADING.test(tag)) out.headings.push(tag);
+
+	visitChildren(node, hidden || attrs.get("aria-hidden") === "true", out);
+}
+
+export function normalize(html: string): Lists {
+	const out: Lists = { slots: [], roles: [], headings: [], text: [] };
+	visitChildren(parseFragment(html) as unknown as Node, false, out);
+	return out;
+}

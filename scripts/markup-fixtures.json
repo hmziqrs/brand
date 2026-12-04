@@ -1,0 +1,33 @@
+{
+  "$comment": "Props each piece renders with in check:markup. Keys are roster names from scripts/pieces.json; both kits render the same props. Add a piece by adding its roster name here.",
+  "fixtures": {
+    "Byline": {
+      "props": {
+        "author": {
+          "name": "Ada",
+          "symbol": "Ad",
+          "href": "https://example.com",
+          "socials": [
+            { "platform": "x", "href": "https://x.com/ada" },
+            { "platform": "github", "href": "https://github.com/ada" }
+          ]
+        },
+        "label": "Written by"
+      }
+    },
+    "MaterialWash": {
+      "props": {}
+    },
+    "MaterialText": {
+      "props": {
+        "look": { "text": "Brand" }
+      }
+    },
+    "MaterialGrid": {
+      "props": {}
+    },
+    "ShaderMaterial": {
+      "props": {}
+    }
+  }
+}
