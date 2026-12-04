@@ -18,6 +18,7 @@ type Piece = {
   pending?: "svelte" | "astro";
   decision?: string;
   pattern?: true;
+  props?: string;
 };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -102,6 +103,7 @@ const astroGallery = astroAnchors();
 const svelteRegistry = registryItems("packages/brand-svelte/registry.json");
 const astroRegistry = registryItems("packages/brand-astro/registry.json");
 
+const propsSource = readFileSync(join(root, "packages/brand-core/src/props.ts"), "utf8");
 const seen = new Set<string>();
 const pending = { svelte: 0, astro: 0 };
 for (const piece of roster) {
@@ -125,6 +127,23 @@ for (const piece of roster) {
       const component = join(dirname(piece.svelteFile), `${base}.svelte`);
       if (existsSync(join(root, "packages/brand-svelte/src/lib", component)) && !roster.some((other) => other !== piece && other.svelteFile === component)) {
         problems.push(`${piece.name}: marked pattern but ${base}.svelte exists next to its story`);
+      }
+    }
+  }
+  if (piece.props) {
+    if (svNo || asNo) problems.push(`${piece.name}: a props contract needs both twins`);
+    if (!new RegExp(`export type ${piece.props}\\b`).test(propsSource)) {
+      problems.push(`${piece.name}: ${piece.props} is not exported from packages/brand-core/src/props.ts`);
+    }
+    const svelteTwin = join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
+    const astroTwin = join(root, "packages/brand-astro/src", piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"));
+    for (const [kit, path] of [
+      ["Svelte", svelteTwin],
+      ["Astro", astroTwin],
+    ] as const) {
+      const src = existsSync(path) ? readFileSync(path, "utf8") : "";
+      if (!new RegExp(`\\b${piece.props}\\b`).test(src) || !src.includes("@hmziq/brand-core/props")) {
+        problems.push(`${piece.name}: ${kit} twin does not use ${piece.props} from @hmziq/brand-core/props`);
       }
     }
   }
@@ -222,7 +241,8 @@ if (pending.svelte || pending.astro) {
 }
 const decided = roster.filter((p) => p.decision).length;
 const patterns = roster.filter((p) => p.pattern === true).length;
+const withProps = roster.filter((p) => p.props).length;
 const shared = roster.filter((p) => p.svelteItem !== NOT_YET && p.astroItem !== NOT_YET).length;
 console.log(
-  `Roster: ${roster.length} pieces: ${shared} shared, ${pending.astro} pending astro, ${pending.svelte} pending svelte, ${decided} decided, ${patterns} patterns.`,
+  `Roster: ${roster.length} pieces: ${shared} shared, ${pending.astro} pending astro, ${pending.svelte} pending svelte, ${decided} decided, ${patterns} patterns, ${withProps} with props.`,
 );

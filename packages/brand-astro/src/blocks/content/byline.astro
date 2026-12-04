@@ -6,6 +6,7 @@
  */
 import * as recipes from "@hmziq/brand-core/recipes";
 import { platformOf, socialIcon, socialLabel } from "@hmziq/brand-core/social";
+import type { BylineProps } from "@hmziq/brand-core/props";
 import { fill } from "@hmziq/brand-core/strings";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
@@ -15,23 +16,7 @@ import Mark from "#brand/components/mark.astro";
 import SocialIcon from "#brand/components/social-icon.astro";
 import ThemedImage from "#brand/components/themed-image.astro";
 
-type Props = Root<
-  "div",
-  {
-    /** Default the site config's author. */
-    author?: Author;
-    /** The words over the name; default the site's `strings.post.writtenBy` ("Written by"). */
-    label?: string;
-    /** Show the author's socials. */
-    socials?: boolean;
-    /** @deprecated Use `author`. */
-    name?: string;
-    /** @deprecated Use `author.symbol`. */
-    symbol?: string;
-    /** @deprecated Use `author.socials`. */
-    links?: readonly { label: string; href: string }[];
-  }
->;
+type Props = Root<"div", BylineProps>;
 
 const { author: authorProp, label = site.strings.post.writtenBy, socials: showSocials = true, name, symbol, links, class: className, ...rest } = Astro.props;
 

@@ -1044,7 +1044,8 @@
       "astro": "byline",
       "svelteFile": "blocks/content/byline.svelte",
       "svelteItem": "byline",
-      "astroItem": "byline"
+      "astroItem": "byline",
+      "props": "BylineProps"
     },
     {
       "name": "TopicCards",

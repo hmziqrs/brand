@@ -525,12 +525,12 @@
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
-				"@lucide/svelte@^1.52.0",
-				"simple-icons@16.32.0"
+				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
 				"local:brand-icon",
 				"local:mark",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [

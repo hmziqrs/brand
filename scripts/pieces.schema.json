@@ -125,6 +125,11 @@
         "pattern": {
           "description": "A story-only pattern: svelteFile is a .stories.svelte file and there is no component.",
           "const": true
+        },
+        "props": {
+          "description": "The shared props type in @hmziq/brand-core/props both twins use.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*Props$"
         }
       }
     }
