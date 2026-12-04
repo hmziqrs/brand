@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "4e936a6b302bc3e56d11a3e396f76c8bece89d506cad900bb7a92fc6d0821b4c",
+  "digest": "ed879ef19b3769c7420ad4add18422079dc47ccb1594f7590bc95187172a37c6",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -40,7 +40,7 @@
     },
     {
       "path": "bun.lock",
-      "sha256": "04a1dd2cd09a08f90e8106c414d4b5461c1734ad22f8a02dc984ad47345431cd"
+      "sha256": "6fc12e45060b0968d94b9d8c4271bf2a37c17d538763295182ed48624fb7057f"
     },
     {
       "path": "packages/brand-core/rings.css",
