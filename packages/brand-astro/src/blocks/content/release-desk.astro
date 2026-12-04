@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziq/brand-core/recipes";
+import type { ReleaseDeskProps } from "@hmziq/brand-core/props";
 import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
@@ -14,26 +15,8 @@ import ButtonLink from "#brand/blocks/site/button-link.astro";
 import ReleaseHead from "./release-head.astro";
 import ReleaseNotes from "./release-notes.astro";
 import ReleaseFilters from "./release-filters.astro";
-import type { ChangeSpots, Release, ReleaseLink } from "./types";
 
-type Props = Root<"div", {
-  releases: Release[];
-  title: string;
-  accent?: string;
-  lede: string;
-  preset?: string;
-  windowTitle: string;
-  /** `[value, label]`. */
-  numbers?: [string, string][];
-  filters?: boolean;
-  /** How many releases stay open; the rest fold to their first change. */
-  open?: number;
-  spots?: ChangeSpots;
-  links?: ReleaseLink[];
-  search?: string;
-  /** The "Latest v1.2 · Nov 3, 2026" line under the hero's lede. Default true. */
-  latest?: boolean;
-}>;
+type Props = Root<"div", ReleaseDeskProps>;
 
 const { releases, title, accent, lede, preset = "copper-sweep", windowTitle, numbers, filters = false, open = 4, spots, links, search, latest: latestLine = true, class: className, ...rest } = Astro.props;
 

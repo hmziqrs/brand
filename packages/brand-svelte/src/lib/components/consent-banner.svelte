@@ -3,38 +3,21 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { Switch } from "$brand/ui/switch/index.js";
 	import { brandStrings } from "$brand/site.js";
-
-	type Kind = { id: string; label: string; body: string };
-	/** The button words. Defaults: "Only essential", "Accept all", "Choose", "Save my choices", "Back". */
-	type Labels = { decline?: string; accept?: string; choose?: string; save?: string; back?: string };
+	import type { ConsentBannerProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings().consent;
 
 	let {
-		kinds = [
-			{ id: "analytics", label: t.analytics, body: t.analyticsNote },
-			{ id: "marketing", label: "Marketing", body: "Remembers you across sites to show related ads." },
-		],
-		policy = "#",
+		kinds = [{ id: "analytics", label: t.analytics, body: t.analyticsNote }],
+		policy,
 		title = t.title,
 		lede = t.lede,
 		labels = {},
 		variant = "card",
+		floating = true,
 		onsave,
 		class: className,
-	}: {
-		kinds?: Kind[];
-		policy?: string;
-		/** The heading; default "Cookies". `false` leaves it out and the lede names the banner. */
-		title?: string | false;
-		lede?: string;
-		/** The button words, each optional. */
-		labels?: Labels;
-		/** card sits in a corner; bar runs along the bottom. */
-		variant?: "card" | "bar";
-		onsave?: (allowed: string[]) => void;
-		class?: string;
-	} = $props();
+	}: ConsentBannerProps & { onsave?: (allowed: string[]) => void; class?: string } = $props();
 
 	const words = $derived({
 		decline: labels.decline ?? t.decline,
@@ -53,10 +36,10 @@
 	}
 </script>
 
-<section aria-labelledby={title === false ? `${uid}-lede` : `${uid}-title`} data-slot="consent-banner" data-variant={variant} class={cn("flex flex-col gap-4 bg-background p-5 shadow-xl ring-1 ring-foreground/10", variant === "card" ? "max-w-sm rounded-xl" : "w-full rounded-none border-t sm:flex-row sm:items-center sm:justify-between", className)}>
+<section aria-labelledby={title === false ? `${uid}-lede` : `${uid}-title`} data-slot="consent-banner" data-variant={variant} class={cn("flex flex-col gap-4 bg-background p-5 shadow-xl ring-1 ring-foreground/10", variant === "card" ? "max-w-sm rounded-xl" : "w-full rounded-none border-t sm:flex-row sm:items-center sm:justify-between", floating && (variant === "card" ? "fixed inset-x-4 bottom-4 z-50 sm:inset-x-auto sm:right-6 sm:bottom-6" : "fixed inset-x-0 bottom-0 z-50"), className)}>
 	<div class="flex flex-col gap-2">
 		{#if title !== false}<h2 id={`${uid}-title`} class="text-sm font-medium">{title}</h2>{/if}
-		<p id={`${uid}-lede`} class="text-sm leading-relaxed text-muted-foreground">{lede} <a href={policy} class="text-foreground underline underline-offset-4">{t.policy}</a></p>
+		<p id={`${uid}-lede`} class="text-sm leading-relaxed text-muted-foreground">{lede}{#if policy} <a href={policy} class="text-foreground underline underline-offset-4">{t.policy}</a>{/if}</p>
 	</div>
 	{#if choosing}
 		<ul class="flex flex-col divide-y rounded-lg border">

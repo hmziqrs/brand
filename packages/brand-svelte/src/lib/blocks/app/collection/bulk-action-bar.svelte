@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from "svelte";
 	import { cn } from "$brand/utils.js";
+	import type { BulkActionBarProps } from "@hmziq/brand-core/props";
 
 	let {
 		count,
@@ -10,9 +11,7 @@
 		/** Destructive actions go through ConfirmAction. */
 		actions,
 		class: className,
-	}: {
-		count: number;
-		total?: number;
+	}: BulkActionBarProps & {
 		onSelectAll?: () => void;
 		onClear: () => void;
 		actions: import("svelte").Snippet;

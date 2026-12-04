@@ -2,6 +2,7 @@
 import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";
+import type { ReleaseTimelinePageProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
@@ -13,29 +14,13 @@ import PastReleases from "./past-releases.astro";
 import ReleaseFilters from "./release-filters.astro";
 import ReleasePicture from "./release-picture.astro";
 import ReleaseTimeline from "./release-timeline.astro";
-import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo } from "./types";
+import type { Release } from "./types";
 
 type Props = Root<
   "div",
-  {
-    releases: Release[];
-    /** The page's h1. Leave it out with `bare`. */
-    title?: string;
-    accent?: string;
-    lede?: string;
-    /** `[value, label]`. */
-    numbers?: [string, string][];
-    filters?: boolean;
-    /** How many releases stay open; the rest fold to their first change. */
-    open?: number;
-    spots?: ChangeSpots;
-    pictures?: Record<string, ReleasePictureInfo>;
-    links?: ReleaseLink[];
-    search?: string;
+  ReleaseTimelinePageProps & {
     /** Only the numbers, filters and timeline, with no title or Section of its own: for a page that has its own (SitePage). */
     bare?: boolean;
-    /** The "Latest v1.2 · Nov 3, 2026" line under the lede. Default true. */
-    latest?: boolean;
   }
 >;
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
+	import type { ReleaseTimelineProps } from "@hmziq/brand-core/props";
 	import PastReleases from "./past-releases.svelte";
 	import type { Release } from "./types.js";
 
@@ -11,11 +12,7 @@
 		latest,
 		item,
 		class: className,
-	}: {
-		releases: Release[];
-		skip?: number;
-		rail?: boolean;
-		latest?: string;
+	}: ReleaseTimelineProps & {
 		item?: Snippet<[release: Release, index: number]>;
 		class?: string;
 	} = $props();

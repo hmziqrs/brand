@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
+	import type { SkeletonSettingsProps } from "@hmziq/brand-core/props";
 
 	let {
 		rows = 3,
@@ -10,7 +11,7 @@
 		control,
 		footer = false,
 		class: className,
-	}: {
+	}: Omit<SkeletonSettingsProps, "rows"> & {
 		rows?: number | { description?: [number, number] }[];
 		description?: [number, number];
 		orientation?: "vertical" | "horizontal";

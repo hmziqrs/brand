@@ -10,6 +10,7 @@ import type { HTMLAttributes } from "astro/types";
 import { Cookie } from "@lucide/astro";
 import { CONSENT_KEY } from "@hmziq/brand-core/consent";
 import { focusRing } from "@hmziq/brand-core/recipes";
+import type { ConsentBannerProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -20,23 +21,11 @@ export type ConsentKind = { id: string; label: string; body: string };
 /** The button words. Defaults: the site config's `strings.consent` ("Only essential", "Accept all", "Choose", "Save my choices", "Back"). */
 export type ConsentLabels = { decline?: string; accept?: string; choose?: string; save?: string; back?: string };
 
-type Props = Omit<HTMLAttributes<"section">, "children" | "title"> & {
-  /** What the visitor can allow besides the essentials. */
-  kinds?: readonly ConsentKind[];
-  /** The cookie or privacy policy, linked after the lede. */
-  policy?: string;
-  /** The heading; default the site config's `strings.consent.title` ("Cookies"). `false` leaves it out and the lede names the banner. */
-  title?: string | false;
-  lede?: string;
-  /** The button words, each optional. */
-  labels?: ConsentLabels;
-  /** card sits in a corner; bar runs along the bottom. */
-  variant?: "card" | "bar";
-  /** Fixed over the page. False leaves it in the flow (a gallery, a settings page). */
-  floating?: boolean;
-  /** The localStorage key for the choices. */
-  storageKey?: string;
-};
+type Props = Omit<HTMLAttributes<"section">, "children" | "title" | keyof ConsentBannerProps> &
+  ConsentBannerProps & {
+    /** The localStorage key for the choices. */
+    storageKey?: string;
+  };
 
 const t = site.strings.consent;
 const {

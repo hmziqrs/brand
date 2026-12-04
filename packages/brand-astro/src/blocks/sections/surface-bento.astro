@@ -1,5 +1,6 @@
 ---
 import { cn } from "#brand/utils.ts";
+import type { SurfaceBentoProps } from "@hmziq/brand-core/props";
 import Container from "#brand/blocks/site/container.astro";
 import AppMock from "#brand/components/app-mock.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
@@ -15,18 +16,11 @@ export type Surface = {
   href?: string;
 };
 
-interface Props {
-  kicker?: string;
-  title: string;
-  accent?: string;
-  lede?: string;
-  size?: "lg" | "md";
+type Props = SurfaceBentoProps & {
   /** Exactly four, in order: tall, wide, then two small. */
   surfaces: Surface[];
-  card?: { status?: string; title: string; body?: string; seed?: string };
-  href?: string;
   class?: string;
-}
+};
 
 const { kicker, title, accent, lede, size = "lg", surfaces, card, href = "#", class: className } = Astro.props;
 const place = [

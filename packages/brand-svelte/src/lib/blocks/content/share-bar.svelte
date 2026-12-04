@@ -6,6 +6,7 @@
 	import LinkBar from "$brand/blocks/site/link-bar.svelte";
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import { shareNetworks } from "./share-icons.js";
+	import type { ShareBarProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -13,14 +14,12 @@
 		url,
 		title,
 		variant = "bar",
-		/** `text` (default) or `brand`. */
 		hover = "text",
 		label = t.share.label,
-		/** The X handle to credit in an X share (without @). Left out, the X link credits no one. */
-		/** The X handle credited on X shares. Default: the site config's X handle; none when it has none. */
 		via = brandSite().handle("x"),
+		more = t.share.more,
 		class: className,
-	}: { url: string; title: string; via?: string; variant?: "bar" | "tiles" | "rings" | "sentence"; hover?: "text" | "brand"; label?: string; class?: string } = $props();
+	}: ShareBarProps & { class?: string } = $props();
 
 	const networks = $derived(shareNetworks.map((n) => ({ ...n, href: n.href(url, title, via) })));
 
@@ -39,7 +38,7 @@
 		<h3 class="text-sm font-medium text-muted-foreground">{label}</h3>
 		<LinkBar {url} />
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="mr-2 text-sm text-muted-foreground">{t.share.more}</span>
+			<span class="mr-2 text-sm text-muted-foreground">{more}</span>
 			{#each networks as n (n.name)}
 				<a
 					href={n.href}

@@ -8,39 +8,24 @@
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import DitherName from "$brand/components/dither-name.svelte";
-	import FooterColumns, { type FooterColumn } from "$brand/components/footer-columns.svelte";
+	import FooterColumns from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
+	import type { MaterialFooterProps } from "@hmziq/brand-core/props";
 
 	let {
 		site,
-		/** After the wordmark in small type: "by Acme". */
 		maker,
-		href = "/",
+		href = brandSite().link("/"),
 		tagline,
 		columns,
 		cta,
 		status,
-		/** Default: "© <year> <holder>", the holder from the site config. */
-		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
-		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
-		credit = true,
+		legal = brandSite().legal,
+		credit,
 		aside,
 		preset = "folded-foil",
 		class: className,
-	}: {
-		site: string;
-		maker?: string;
-		href?: string;
-		tagline: string;
-		columns: FooterColumn[];
-		cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
-		status?: string;
-		legal?: string;
-		credit?: boolean;
-		aside?: string;
-		preset?: string;
-		class?: string;
-	} = $props();
+	}: MaterialFooterProps & { class?: string } = $props();
 	const kitCredit = $derived(credit === false ? false : brandSite().credit);
 </script>
 

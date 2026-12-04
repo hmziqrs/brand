@@ -17,6 +17,7 @@
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import SurfaceTile from "$brand/components/surface-tile.svelte";
 	import SectionHead from "./section-head.svelte";
+	import type { SurfaceBentoProps } from "@hmziq/brand-core/props";
 
 	let {
 		kicker,
@@ -30,16 +31,9 @@
 		cardActions,
 		href = "#",
 		class: className,
-	}: {
-		kicker?: string;
-		title: string;
-		accent?: string;
-		lede?: string;
-		size?: "lg" | "md";
+	}: SurfaceBentoProps & {
 		surfaces: Surface[];
-		card?: { status?: string; title: string; body?: string; seed?: string };
 		cardActions?: Snippet;
-		href?: string;
 		class?: string;
 	} = $props();
 

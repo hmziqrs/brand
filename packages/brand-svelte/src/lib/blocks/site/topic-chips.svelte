@@ -1,18 +1,18 @@
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
-	import type { Tone } from "@hmziq/brand-core/tones";
+	import type { TopicChipsProps } from "@hmziq/brand-core/props";
 
 	let {
 		items,
 		value = $bindable(),
 		onChange,
 		tone,
-	}: { items: string[]; value?: string; onChange: (value: string) => void; tone: (item: string) => Tone | undefined } = $props();
+	}: TopicChipsProps & { onChange: (value: string) => void } = $props();
 </script>
 
 <div role="group" aria-label="Topic" class="flex flex-wrap gap-2">
 	{#each items as t (t)}
-		{@const c = tone(t)}
+		{@const c = tone?.(t)}
 		<button
 			type="button"
 			aria-pressed={value === t}

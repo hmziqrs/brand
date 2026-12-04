@@ -2,12 +2,9 @@
 import type { HTMLAttributes } from "astro/types";
 import { Check, Minus } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
+import type { SelectAllCheckboxProps } from "@hmziq/brand-core/props";
 
-interface Props extends Omit<HTMLAttributes<"input">, "type" | "checked"> {
-  checked?: boolean;
-  indeterminate?: boolean;
-  label?: string;
-}
+type Props = Omit<HTMLAttributes<"input">, keyof SelectAllCheckboxProps | "type"> & SelectAllCheckboxProps;
 
 const { checked = false, indeterminate = false, label = "Select all rows on this page", class: className, ...rest } = Astro.props;
 ---

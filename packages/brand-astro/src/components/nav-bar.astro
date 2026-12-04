@@ -12,7 +12,8 @@
  */
 import type { HTMLAttributes } from "astro/types";
 import { isCurrent } from "@hmziq/brand-core/site";
-import type { Link, NavChild, NavCta, NavItem } from "@hmziq/brand-core/vocabulary";
+import type { NavBarProps } from "@hmziq/brand-core/props";
+import type { NavChild, NavItem } from "@hmziq/brand-core/vocabulary";
 import { focusRing } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site as config } from "#brand/site.ts";
@@ -28,39 +29,11 @@ export type { NavChild };
 export type NavLink = NavItem;
 export type NavAnnouncement = { text: string; href: string; preset?: string };
 
-export type Props = Omit<HTMLAttributes<"header">, "children"> & {
+export type Props = NavBarProps & Omit<HTMLAttributes<"header">, "children" | keyof NavBarProps> & {
   /** The page's path, for the current link. Default: this page's URL. */
   currentPath?: string;
   /** Default: the site config's nav. Hrefs given here are used as they are. */
   links?: readonly NavItem[];
-  /** The one primary button; `on` picks the bar, the phone menu or both. Default: the site config's cta. false: none. */
-  cta?: NavCta | false;
-  /** A ghost button before the primary one. */
-  secondary?: Link;
-  /** The outline GitHub button. Default: the site config's github. false: none. */
-  github?: string | false;
-  /** Where the links sit: right after the wordmark, or at the end next to the buttons. */
-  align?: "start" | "end";
-  variant?: "bar" | "floating" | "centered";
-  sticky?: boolean;
-  /** The theme toggle. Default true; false when the deprecated `extra` slot is used, where pages put their own toggle. */
-  toggle?: boolean;
-  /** A strip above the header on a shader poster; closing it is remembered per text. */
-  announcement?: NavAnnouncement | null;
-  /** The localStorage key that remembers a closed announcement. Default: `<site id>-announce-dismissed`. */
-  announcementKey?: string;
-  /** Default: the site config's wordmark. */
-  wordmark?: string;
-  /** The small line after the wordmark ("by Ada"). Default: the site config's maker. false: none. */
-  maker?: string | false;
-  /** The wordmark's link. Default: the site's home. */
-  href?: string;
-  /** @deprecated Use `wordmark`. */
-  site?: string;
-  /** @deprecated The header is always wide, to line up with the footer and wide sections. */
-  size?: "default" | "wide";
-  /** Classes for the inner row (bar and centered variants), merged over its own: `rowClass="h-16"` for a shorter header. */
-  rowClass?: string;
 };
 
 const {

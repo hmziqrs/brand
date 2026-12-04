@@ -1,21 +1,10 @@
 ---
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
+import type { ReleaseTimelineProps } from "@hmziq/brand-core/props";
 import PastReleases from "./past-releases.astro";
-import type { Release } from "./types";
 
-type Props = Root<
-  "ol",
-  {
-    releases: Release[];
-    /** How many releases from the top to leave out (shown elsewhere). */
-    skip?: number;
-    /** A line down the side that fills as you read, with a node per release. */
-    rail?: boolean;
-    /** The version whose node is filled. */
-    latest?: string;
-  }
->;
+type Props = Root<"ol", ReleaseTimelineProps>;
 
 const { releases, skip = 0, rail = false, latest, class: className, ...rest } = Astro.props;
 

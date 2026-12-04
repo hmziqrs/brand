@@ -5,16 +5,12 @@
  * own piece so existing sites keep their import; new sites can use
  * <SiteFooter variant="calm"> directly.
  */
+import type { CalmFooterProps, SiteFooterProps } from "@hmziq/brand-core/props";
 import type { Social } from "@hmziq/brand-core/vocabulary";
 import { platformOf } from "@hmziq/brand-core/social";
-import SiteFooter, { type Props as SiteFooterProps } from "#brand/components/site-footer.astro";
+import SiteFooter, { type Props as SiteFooterAstroProps } from "#brand/components/site-footer.astro";
 
-type LegacySocial = { label: string; href: string };
-
-type Props = Omit<SiteFooterProps, "variant" | "socials"> & {
-  /** Default: the site config's socials. `{ label, href }` items still work (deprecated). */
-  socials?: readonly (Social | LegacySocial)[];
-};
+type Props = CalmFooterProps & Omit<SiteFooterAstroProps, keyof SiteFooterProps | "variant" | "socials">;
 
 // The calm footer always had a signup: with no newsletter config it sends the address to /newsletter.
 const { socials, newsletter = true, ...rest } = Astro.props;

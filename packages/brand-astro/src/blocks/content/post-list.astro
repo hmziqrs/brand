@@ -8,7 +8,7 @@
 import { artFor } from "@hmziq/brand-core/motion/line-art";
 import { isoDate } from "@hmziq/brand-core/format";
 import * as recipes from "@hmziq/brand-core/recipes";
-import type { Tone } from "@hmziq/brand-core/tones";
+import type { PostListProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { HeadingLevel, PostItem, Root } from "#brand/types.ts";
@@ -20,10 +20,8 @@ import PostMeta from "./post-meta.astro";
 
 type Props = Root<
   "div",
-  {
+  PostListProps & {
     posts: readonly PostItem[];
-    /** `cards` (default), `list`, `archive`, `rows` or `pictures`. */
-    variant?: "cards" | "list" | "archive" | "rows" | "pictures";
     /** Pictures: the first post as a wide lead beside its picture. */
     lead?: boolean;
     /** Pictures: how many columns from lg up. */
@@ -32,10 +30,6 @@ type Props = Root<
     as?: HeadingLevel;
     /** Cards: every post can be the featured one, for a search or filter to pick. */
     promote?: boolean;
-    /** What an empty list says. Default: the site's `strings.post.empty`. */
-    empty?: string;
-    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
-    tone?: (topic: string) => Tone | undefined;
   }
 >;
 

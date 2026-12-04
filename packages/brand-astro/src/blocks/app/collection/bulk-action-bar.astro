@@ -1,13 +1,12 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "#brand/utils.ts";
+import type { BulkActionBarProps } from "@hmziq/brand-core/props";
 
-interface Props extends HTMLAttributes<"div"> {
-  count: number;
-  total?: number;
+type Props = Omit<HTMLAttributes<"div">, keyof BulkActionBarProps> & BulkActionBarProps & {
   /** Every selectable id behind `total`, as a comma-separated string. Without it, "Select all N" selects only the rendered rows. */
   "data-all-ids"?: string;
-}
+};
 
 const { count, total, class: className, ...rest } = Astro.props;
 

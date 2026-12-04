@@ -1,23 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { ErrorStateProps } from "@hmziq/brand-core/props";
 import { CircleAlert, LoaderCircle, Lock, SearchX, WifiOff } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import CopyButton from "#brand/components/copy-button.astro";
 import IconTile from "#brand/components/icon-tile.astro";
 
-interface Props extends Omit<HTMLAttributes<"div">, "title"> {
-  kind?: "failed" | "offline" | "denied" | "not-found";
-  title?: string;
-  description?: string;
-  /** With no JavaScript, "Try again" is a link: the same URL, asked for again. */
-  retryHref?: string;
-  /** Adds a "Try again" button the page drives; it bubbles a `retry` event from the root. */
-  retry?: boolean;
-  retrying?: boolean;
-  details?: string;
-  size?: "page" | "section" | "compact";
-}
+interface Props extends ErrorStateProps, Omit<HTMLAttributes<"div">, keyof ErrorStateProps> {}
 
 const {
   kind = "failed",

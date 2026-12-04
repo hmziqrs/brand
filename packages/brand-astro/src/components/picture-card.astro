@@ -6,9 +6,10 @@
  */
 import { ArrowRight } from "@lucide/astro";
 import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
+import type { PictureCardProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
-import type { HeadingLevel, Picture, Root, Side } from "#brand/types.ts";
+import type { Picture, Root } from "#brand/types.ts";
 import LineArt from "./line-art.astro";
 import Tag from "./tag.astro";
 import ThemedImage from "./themed-image.astro";
@@ -28,23 +29,7 @@ export type PictureItem = {
   group?: string;
 };
 
-type Props = Root<
-  "a",
-  Omit<PictureItem, "group"> & {
-    /** The title's heading level; default h3. */
-    as?: HeadingLevel;
-    /** md (default), lg for a pair of leads, xl for the one post a page starts with, row for a list. */
-    size?: "md" | "lg" | "xl" | "row";
-    /** split puts the picture beside the words from lg up. */
-    layout?: "stack" | "split";
-    /** Which side the picture sits on in a split or row. */
-    picture?: Side;
-    /** A "Read the post" line with an arrow. */
-    more?: string;
-    /** Loading for the image: "eager" for the first card on a page. */
-    loading?: "lazy" | "eager";
-  }
->;
+type Props = Root<"a", PictureCardProps>;
 
 const {
   title,

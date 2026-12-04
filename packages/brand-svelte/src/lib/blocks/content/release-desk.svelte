@@ -3,7 +3,7 @@
 	import { brandStrings } from "$brand/site.js";
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import { dateLabel, dateTime, narrowReleases } from "@hmziq/brand-core/changelog";
+	import { dateLabel, dateTime, narrowReleases, type ChangeSpots } from "@hmziq/brand-core/changelog";
 	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import ProductHero from "$brand/blocks/sections/product-hero.svelte";
@@ -15,7 +15,8 @@
 	import ReleaseHead from "./release-head.svelte";
 	import ReleaseNotes from "./release-notes.svelte";
 	import ReleaseFilters from "./release-filters.svelte";
-	import type { ChangeSpots, Release, ReleaseLink, SpotState } from "./types.js";
+	import type { SpotState } from "./types.js";
+	import type { ReleaseDeskProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -33,25 +34,9 @@
 		spots,
 		links,
 		search,
+		latest: latestLine = true,
 		class: className,
-	}: {
-		/** Newest first. */
-		releases: Release[];
-		title: string;
-		accent?: string;
-		lede: string;
-		preset?: string;
-		windowTitle: string;
-		window: Snippet<[spot: SpotState]>;
-		/** `[value, label]` pairs. */
-		numbers?: [string, string][];
-		filters?: boolean;
-		open?: number;
-		spots?: ChangeSpots;
-		links?: ReleaseLink[];
-		search?: string;
-		class?: string;
-	} = $props();
+	}: ReleaseDeskProps & { window: Snippet<[spot: SpotState]>; class?: string } = $props();
 
 	let kind = $state(t.topics.all);
 	let query = $state("");
@@ -77,7 +62,7 @@
 
 <div data-slot="release-desk" class={cn("pb-24 md:pb-32", className)}>
 	<ProductHero {title} {accent} {lede}>
-		{#snippet eyebrow()}{#if latest}<p class={type.small}>{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
+		{#snippet eyebrow()}{#if latestLine && latest}<p class={type.small}>{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
 		{#snippet stage()}<MaterialWash {preset} />{/snippet}
 		{#snippet visual()}
 			<DragWindow title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ml-auto lg:max-w-[40rem]">

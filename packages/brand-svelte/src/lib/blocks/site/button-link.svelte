@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Button, type ButtonSize, type ButtonVariant } from "$brand/ui/button/index.js";
+	import { Button, type ButtonProps } from "$brand/ui/button/index.js";
+	import type { ButtonLinkProps } from "@hmziq/brand-core/props";
 
 	let {
 		href,
@@ -8,13 +9,7 @@
 		class: className,
 		children,
 		...rest
-	}: {
-		href: string;
-		variant?: ButtonVariant;
-		size?: ButtonSize;
-		class?: string;
-		children?: import("svelte").Snippet;
-	} & Record<string, unknown> = $props();
+	}: ButtonLinkProps & Omit<ButtonProps, keyof ButtonLinkProps> = $props();
 </script>
 
 <Button {href} {variant} {size} class={className} {...rest}>

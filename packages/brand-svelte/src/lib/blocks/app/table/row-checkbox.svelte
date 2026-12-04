@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { Checkbox } from "$brand/ui/checkbox/index.js";
 	import { cn } from "$brand/utils.js";
+	import type { RowCheckboxProps } from "@hmziq/brand-core/props";
+	import type { ComponentProps } from "svelte";
 
 	let {
-		checked,
+		checked = false,
 		onCheckedChange,
 		label,
 		class: className,
 		...rest
-	}: {
-		checked: boolean;
+	}: RowCheckboxProps & Omit<ComponentProps<typeof Checkbox>, keyof RowCheckboxProps | "onCheckedChange" | "class"> & {
 		onCheckedChange: (checked: boolean) => void;
-		label: string;
 		class?: string;
-	} & Record<string, unknown> = $props();
+	} = $props();
 </script>
 
 <Checkbox

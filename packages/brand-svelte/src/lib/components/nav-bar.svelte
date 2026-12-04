@@ -21,6 +21,7 @@
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { siGithub } from "simple-icons";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+	import type { NavBarProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import * as NavigationMenu from "$brand/ui/navigation-menu/index.js";
@@ -30,48 +31,41 @@
 	import Wordmark from "./wordmark.svelte";
 	import BrandIcon from "./brand-icon.svelte";
 	import Glass from "./glass.svelte";
+	import ThemeToggle from "./theme-toggle.svelte";
 	import type { Snippet } from "svelte";
 
 	const t = brandSite().strings;
+	const config = brandSite();
 
 	let {
-		/** The wordmark. Default: the site config's wordmark. */
-		site = brandSite().wordmark,
-		/** The small line after the wordmark. Default: the site config's maker. */
-		maker = brandSite().maker,
-		href = "/",
+		site: siteAlias,
+		wordmark: wordmarkProp,
+		maker: makerProp,
+		href = config.link("/"),
 		links = [],
-		cta,
+		cta: ctaProp,
 		secondary,
-		github,
+		github: githubProp,
+		align = "end",
+		size: _size,
 		/** Closing it is remembered per text, under `announcementKey`. */
 		announcement = null,
-		announcementKey = `${brandSite().id}-announce-dismissed`,
+		announcementKey = `${config.id}-announce-dismissed`,
 		variant = "bar",
-		/** Container width: default, or wide to line up with wide page sections. */
-		size = "default",
 		sticky = false,
 		extra,
+		toggle = !extra,
 		/** Classes for the inner row, merged over its own (as in the Astro NavBar). */
 		rowClass,
 		class: className,
-	}: {
-		site?: string;
-		maker?: string;
-		href?: string;
-		links?: NavLink[];
-		cta?: { label: string; href: string };
-		secondary?: { label: string; href: string };
-		github?: string;
-		announcement?: NavAnnouncement | null;
-		announcementKey?: string;
-		variant?: "bar" | "floating" | "centered";
-		size?: "default" | "wide";
-		sticky?: boolean;
-		extra?: Snippet;
-		rowClass?: string;
-		class?: string;
-	} = $props();
+	}: NavBarProps & { links?: NavLink[]; extra?: Snippet; class?: string } = $props();
+
+	const wordmark = $derived(wordmarkProp ?? siteAlias ?? config.wordmark);
+	const maker = $derived(makerProp === false ? undefined : (makerProp ?? config.maker));
+	const github = $derived(githubProp === false ? undefined : (githubProp ?? (config.github ? config.link(config.github) : undefined)));
+	const cta = $derived(ctaProp === false ? undefined : (ctaProp ?? (config.cta ? { ...config.cta, href: config.link(config.cta.href) } : undefined)));
+	const barCta = $derived(cta && (cta.on ?? "both") !== "phone" ? cta : undefined);
+	const phoneCta = $derived(cta && (cta.on ?? "both") !== "desktop" ? cta : undefined);
 
 	let open = $state(false);
 	let phone = $state<HTMLDetailsElement | null>(null);
@@ -113,7 +107,7 @@
 
 {#snippet brand()}
 	<a {href} class="flex shrink-0 items-baseline gap-[0.35em] rounded-sm text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-		<Wordmark name={site} />
+		<Wordmark name={wordmark} />
 		{#if maker}<span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>{/if}
 	</a>
 {/snippet}
@@ -121,7 +115,7 @@
 {#snippet banner()}
 	{#if announcement && showBanner}
 		<div data-slot="nav-bar-announcement" class="relative bg-cover bg-center" style:background-image={`url(${poster})`}>
-			<Container {size} class="relative flex h-10 items-center justify-center pr-14">
+			<Container size="wide" class="relative flex h-10 items-center justify-center pr-14">
 				<a href={announcement.href} class="dark inline-flex max-w-full items-center gap-2 rounded-full bg-background/85 px-3 py-1 text-xs text-foreground backdrop-blur-md hover:underline">
 					<span aria-hidden="true" class="size-2 shrink-0 bg-primary"></span>
 					<span class="truncate">{announcement.text}</span>
@@ -174,7 +168,8 @@
 			<a href={github} aria-label={t.nav.github} class="hidden size-9 place-items-center rounded-md text-muted-foreground hover:text-foreground sm:grid"><BrandIcon icon={siGithub} class="size-4" /></a>
 		{/if}
 		{#if secondary}<ButtonLink href={secondary.href} variant="ghost" size="sm" class="hidden sm:inline-flex">{secondary.label}</ButtonLink>{/if}
-		{#if cta}<ButtonLink href={cta.href} size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}>{cta.label}</ButtonLink>{/if}
+		{#if barCta}<ButtonLink href={barCta.href} size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}>{barCta.label}</ButtonLink>{/if}
+		{#if toggle}<ThemeToggle />{/if}
 		<details bind:this={phone} bind:open data-nav-bar-phone class="group md:hidden">
 			<summary aria-label={t.nav.menu} class={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
 				<Menu class="lucide group-open:hidden" aria-hidden="true" />
@@ -187,7 +182,7 @@
 					variant === "floating" ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-2xl border" : "max-h-[calc(100dvh-4rem)] border-b",
 				)}
 			>
-				<div class={cn("mx-auto w-full", variant === "floating" ? "px-5" : "px-6", variant !== "floating" && (size === "wide" ? "max-w-[82rem]" : "max-w-5xl"))}>
+				<div class={cn("mx-auto w-full", variant === "floating" ? "px-5" : "px-6", variant !== "floating" && "max-w-[82rem]")}>
 					<nav aria-label={t.nav.main} class="-mx-2 flex flex-col gap-5 py-5">
 						{#each links as link (link.label)}
 							{@const items = childrenOf(link)}
@@ -209,10 +204,10 @@
 							<a href={github} onclick={() => (open = false)} class="flex items-center gap-2 rounded-md px-2 py-2 text-sm hover:bg-foreground/8"><BrandIcon icon={siGithub} class="size-4" />{t.nav.github}</a>
 						{/if}
 					</nav>
-					{#if cta || secondary}
+					{#if phoneCta || secondary}
 						<div class="flex flex-col gap-2 border-t py-5">
 							{#if secondary}<ButtonLink href={secondary.href} variant="outline" class="w-full">{secondary.label}</ButtonLink>{/if}
-							{#if cta}<ButtonLink href={cta.href} class="w-full">{cta.label}</ButtonLink>{/if}
+							{#if phoneCta}<ButtonLink href={phoneCta.href} class="w-full">{phoneCta.label}</ButtonLink>{/if}
 						</div>
 					{/if}
 				</div>
@@ -227,7 +222,7 @@
 		<div class="px-4 pt-4">
 			<Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-5">
 				{@render brand()}
-				<div class="ml-auto">{@render nav(links, "end")}</div>
+				<div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>{@render nav(links, align)}</div>
 				{@render actions()}
 			</Glass>
 		</div>
@@ -235,8 +230,8 @@
 {:else if variant === "centered"}
 	{@render banner()}
 	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 border-b bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
-		<Container {size} class={cn("grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
-			<div class="min-w-0">{@render nav(links.slice(0, half))}</div>
+		<Container size="wide" class={cn("grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
+			<div class="min-w-0">{@render nav(links.slice(0, half), align)}</div>
 			{@render brand()}
 			<div class="flex items-center justify-end gap-2">
 				<div class="hidden lg:block">{@render nav(links.slice(half), "end", t.nav.more)}</div>
@@ -247,9 +242,9 @@
 {:else}
 	{@render banner()}
 	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 border-b bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
-		<Container {size} class={cn("flex h-16 items-center gap-6", rowClass)}>
+		<Container size="wide" class={cn("flex h-16 items-center gap-6", rowClass)}>
 			{@render brand()}
-			<div class="ml-auto">{@render nav(links, "end")}</div>
+			<div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>{@render nav(links, align)}</div>
 			{@render actions()}
 		</Container>
 	</header>

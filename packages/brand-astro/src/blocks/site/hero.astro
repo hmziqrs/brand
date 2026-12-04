@@ -1,4 +1,5 @@
 ---
+import type { HeroProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
@@ -9,20 +10,7 @@ import HeroLede from "./hero-lede.astro";
 import HeroActions from "./hero-actions.astro";
 import HeroNotes from "./hero-notes.astro";
 
-type Props = Root<
-  "div",
-  {
-    /** The h1. The `title` slot still works for one release. */
-    title?: string;
-    /** The part of the title in oxide; it must appear in the title. */
-    accent?: string;
-    /** The paragraph under the title. The `lede` slot still works for one release. */
-    lede?: string;
-    /** The hero rings' seed, beside the words from md up; default the site's id. `false` draws none. An `aside` slot takes their place. */
-    rings?: string | false;
-    asideSize?: "half" | "wide";
-  }
->;
+type Props = Root<"div", HeroProps>;
 
 const { title, accent, lede, rings = site.id, asideSize = "half", class: className, ...rest } = Astro.props;
 

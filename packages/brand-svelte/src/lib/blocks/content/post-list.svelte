@@ -7,18 +7,18 @@
 	import LineArt from "$brand/components/line-art.svelte";
 	import PostCard from "./post-card.svelte";
 	import PostMeta from "./post-meta.svelte";
-	import type { TopicTone, PostItem } from "./types.js";
+	import type { PostItem } from "./types.js";
+	import type { PostListProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
 	let {
 		posts,
-		/** `cards` (default), `list`, `archive` or `rows`. */
 		variant = "cards",
 		tone,
 		empty = t.post.empty,
 		class: className,
-	}: { posts: PostItem[]; variant?: "cards" | "list" | "archive" | "rows"; tone?: TopicTone; empty?: string; class?: string } = $props();
+	}: Omit<PostListProps, "variant"> & { posts: PostItem[]; variant?: "cards" | "list" | "archive" | "rows"; class?: string } = $props();
 
 	const searchable = (post: PostItem) => `${post.title} ${post.summary ?? ""}`.toLowerCase();
 

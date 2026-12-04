@@ -1,65 +1,66 @@
 <script lang="ts">
+	import type { PostHeaderProps } from "@hmziq/brand-core/props";
 	import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
 	import { cn } from "$brand/utils.js";
+	import { brandSite } from "$brand/site.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Mark from "$brand/components/mark.svelte";
 	import Tag from "$brand/components/tag.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
 	import Byline from "./byline.svelte";
 	import PostMeta from "./post-meta.svelte";
-	import type { TopicTone, PostItem } from "./types.js";
+	import type { TopicTone } from "./types.js";
 
 	let {
 		title,
+		lede: ledeProp,
 		summary,
 		date,
-		readingTime,
 		updated,
+		readingTime,
+		minutes,
 		topic,
 		tone,
-		author,
+		topicHref,
+		author: authorProp,
+		tags = [],
 		cover,
-		/** `narrow` (default) or `wide`. */
-		layout = "narrow",
-		/**
-		 * @deprecated Ignored: nothing sits above a page's h1, and the header has no body to put it under.
-		 * Render the link back to the posts after the post (PostArticle's `back`). Removed in a later release.
-		 */
-		back: _back,
-		tags,
 		art,
+		width: widthProp,
+		layout,
+		align = "rail",
+		back: _back,
 		class: className,
-	}: {
-		title: string;
-		summary?: string;
-		date: string;
-		readingTime?: string;
-		updated?: string;
-		topic?: string;
-		tone?: TopicTone;
-		author?: { name: string; symbol: string };
-		cover?: { src: string; alt: string; lineArt?: boolean };
-		layout?: "narrow" | "wide";
-		back?: { label: string; href: string };
-		tags?: { label: string; href?: string }[];
-		art?: LineArtKind;
-		class?: string;
-	} = $props();
+	}: PostHeaderProps & { class?: string } = $props();
 
-	const meta: PostItem = $derived({ title, date, readingTime, updated, topic });
+	const lede = $derived(ledeProp ?? summary);
+	const width = $derived(widthProp ?? layout ?? "narrow");
+	const wide = $derived(width === "wide");
+	const rail = $derived(wide && align === "rail");
+	const author = $derived(authorProp === false ? undefined : (authorProp ?? brandSite().author));
+	const markSymbol = $derived(author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : ""));
+	const postTone: TopicTone | undefined = $derived.by(() => {
+		const value = tone;
+		if (typeof value === "function") return value;
+		return value === undefined ? undefined : () => value;
+	});
+	const meta = $derived({ title, date, readingTime, minutes, updated, topic });
+	const coverSrc = $derived(cover ? (typeof cover.src === "string" ? brandSite().link(cover.src) : cover.src.src) : undefined);
+	const coverWidth = $derived(cover ? (cover.width ?? (typeof cover.src === "string" ? 1200 : cover.src.width)) : undefined);
+	const coverHeight = $derived(cover ? (cover.height ?? (typeof cover.src === "string" ? 675 : cover.src.height)) : undefined);
 </script>
 
-{#if layout === "wide"}
+{#if wide}
 	<Container size="wide" class={className}>
-		<div class="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-16">
-			<div class="lg:col-start-2">
+		<div class={cn(rail && "lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-16")}>
+			<div class={cn(rail && "lg:col-start-2")}>
 				<h1 class="max-w-[22ch] text-headline font-medium text-balance text-foreground">{title}</h1>
-				{#if summary}<p class="mt-5 max-w-[44ch] text-lg leading-snug text-foreground md:text-xl">{summary}</p>{/if}
-				<PostMeta post={meta} {tone} class="mt-6" />
-				{#if author || tags?.length}
+				{#if lede}<p class="mt-5 max-w-[44ch] text-lg leading-snug text-foreground md:text-xl">{lede}</p>{/if}
+				<PostMeta post={meta} tone={postTone} {topicHref} class="mt-6" />
+				{#if author || tags.length}
 					<div class="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-						{#if author}<Byline name={author.name} symbol={author.symbol} />{/if}
-						{#if tags?.length}
+						{#if author}<Byline {author} socials={false} />{/if}
+						{#if tags.length}
 							<p class="flex flex-wrap gap-2">
 								{#each tags as t (t.label)}<Tag href={t.href}>#{t.label}</Tag>{/each}
 							</p>
@@ -68,7 +69,11 @@
 				{/if}
 			</div>
 		</div>
-		{#if art}
+		{#if cover}
+			<div class="relative mt-12 overflow-hidden rounded-2xl ring-1 ring-foreground/10 md:mt-16">
+				<img src={coverSrc} alt={cover.alt} width={coverWidth} height={coverHeight} class={cn("block h-auto max-h-[38rem] w-full object-cover", cover.lineArt && "invert dark:invert-0")} />
+			</div>
+		{:else if art}
 			<div class="relative mt-12 aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-foreground/10 sm:aspect-[2/1] md:mt-16 lg:aspect-[5/2]">
 				<LineArt kind={art} fit />
 			</div>
@@ -78,11 +83,11 @@
 	<Container size="narrow" class={className}>
 		<div class="flex flex-col gap-4">
 			<h1 class="text-headline font-medium text-balance">{title}</h1>
-			{#if summary}<p class="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{summary}</p>{/if}
-			<PostMeta post={meta} {tone} />
+			{#if lede}<p class="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{lede}</p>{/if}
+			<PostMeta post={meta} tone={postTone} {topicHref} />
 			{#if author}
 				<p class="mt-1 flex items-center gap-3 text-sm text-muted-foreground">
-					<Mark symbol={author.symbol} size={28} />
+					<Mark symbol={markSymbol} size={28} />
 					<span>
 						Written by <b class="font-medium text-foreground">{author.name}</b>
 					</span>
@@ -94,7 +99,7 @@
 	{#if cover}
 		<Container>
 			<figure class="overflow-hidden rounded-xl border">
-				<img src={cover.src} alt={cover.alt} width={1200} height={675} class={cn("block aspect-video h-auto w-full object-cover", cover.lineArt && "invert dark:invert-0")} />
+				<img src={coverSrc} alt={cover.alt} width={coverWidth} height={coverHeight} class={cn("block aspect-video h-auto w-full object-cover", cover.lineArt && "invert dark:invert-0")} />
 			</figure>
 		</Container>
 	{/if}

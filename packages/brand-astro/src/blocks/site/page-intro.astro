@@ -1,24 +1,11 @@
 ---
 import * as recipes from "@hmziq/brand-core/recipes";
+import type { PageIntroProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 import AccentTitle from "#brand/blocks/sections/accent-title.astro";
 
-type Props = Root<
-  "div",
-  {
-    /** The page's h1. Nothing sits above it. */
-    title?: string;
-    /** The part of the title in oxide; it must appear in the title. */
-    accent?: string;
-    /** The paragraph under the title: counts, dates and versions go here, never above the title. */
-    lede?: string;
-    /** One small line under the lede ("Updated May 20, 2026"). */
-    note?: string;
-    /** "title" for a page (`text-title`, the default), "headline" for a long title people read. */
-    size?: "title" | "headline";
-  }
->;
+type Props = Root<"div", PageIntroProps>;
 
 const { title, accent, lede, note, size = "title", class: className, ...rest } = Astro.props;
 const heading = recipes.type[size];

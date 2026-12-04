@@ -1,11 +1,9 @@
 ---
 import { SquareTerminal } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
+import type { TerminalWindowProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  title: string;
-  class?: string;
-}
+type Props = TerminalWindowProps & { class?: string };
 
 const { title, class: className, ...rest } = Astro.props;
 ---

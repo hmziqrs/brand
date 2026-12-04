@@ -1,12 +1,9 @@
 ---
 import { cn, styleText } from "#brand/utils.ts";
 import Marker from "#brand/components/marker.astro";
-import type { Tone } from "@hmziq/brand-core/tones";
+import type { TopicChipsProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  items: readonly string[];
-  value?: string;
-  tone?: (item: string) => Tone | undefined;
+interface Props extends TopicChipsProps {
   class?: string;
 }
 

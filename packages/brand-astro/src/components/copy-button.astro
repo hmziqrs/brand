@@ -3,16 +3,10 @@ import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Tooltip from "#brand/starwind/tooltip/index.ts";
 import { site } from "#brand/site.ts";
+import type { CopyButtonProps } from "@hmziq/brand-core/props";
 import CopyIcons from "./copy-icons.astro";
 
-interface Props {
-  text: string;
-  /** Show words next to the icon ("Copy", "Copy link"). Without it, an icon button with a tooltip. */
-  label?: string;
-  /** The icon button's word. Default: the site's `strings.code.copy`. */
-  copy?: string;
-  /** The word after a copy. Default: the site's `strings.code.copied`. */
-  copied?: string;
+interface Props extends CopyButtonProps {
   class?: string;
 }
 

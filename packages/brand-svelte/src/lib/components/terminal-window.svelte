@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import SquareTerminal from "@lucide/svelte/icons/square-terminal";
+	import type { TerminalWindowProps } from "@hmziq/brand-core/props";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		title,
@@ -9,13 +11,13 @@
 		class: className,
 		children,
 		...rest
-	}: {
+	}: Omit<TerminalWindowProps, "title"> & Omit<HTMLAttributes<HTMLDivElement>, keyof TerminalWindowProps> & {
 		title: import("svelte").Snippet | string;
 		icon?: import("svelte").Snippet;
 		actions?: import("svelte").Snippet;
 		class?: string;
 		children?: import("svelte").Snippet;
-	} & Record<string, unknown> = $props();
+	} = $props();
 </script>
 
 <div data-slot="terminal" class={cn("dark min-w-0 overflow-hidden rounded-xl border bg-background text-foreground", className)} {...rest}>

@@ -2,18 +2,20 @@
 	import { cn } from "$brand/utils.js";
 	import Search from "@lucide/svelte/icons/search";
 	import * as InputGroup from "$brand/ui/input-group/index.js";
+	import type { SearchBoxProps } from "@hmziq/brand-core/props";
 
 	let {
 		label,
 		value = $bindable(""),
+		name,
 		onChange,
 		class: className,
-	}: { label: string; value?: string; onChange: (value: string) => void; class?: string } = $props();
+	}: SearchBoxProps & { onChange: (value: string) => void; class?: string } = $props();
 </script>
 
 <InputGroup.Root class={cn("h-10 w-full max-w-[26rem] shadow-none dark:bg-transparent", className)}>
 	<InputGroup.Addon>
 		<Search class="lucide" />
 	</InputGroup.Addon>
-	<InputGroup.Input type="search" aria-label={label} placeholder={label} {value} oninput={(e: Event) => onChange((e.currentTarget as HTMLInputElement).value)} />
+	<InputGroup.Input type="search" aria-label={label} placeholder={label} {name} {value} oninput={(e: Event) => onChange((e.currentTarget as HTMLInputElement).value)} />
 </InputGroup.Root>

@@ -13,7 +13,8 @@
 	import ReleaseFilters from "./release-filters.svelte";
 	import ReleasePicture from "./release-picture.svelte";
 	import ReleaseTimeline from "./release-timeline.svelte";
-	import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo, SpotState } from "./types.js";
+	import type { SpotState } from "./types.js";
+	import type { ReleaseTimelinePageProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -30,24 +31,9 @@
 		picture,
 		links,
 		search,
+		latest: showLatest = true,
 		class: className,
-	}: {
-		/** Newest first. */
-		releases: Release[];
-		title: string;
-		accent?: string;
-		lede: string;
-		/** `[value, label]` pairs. */
-		numbers?: [string, string][];
-		filters?: boolean;
-		open?: number;
-		spots?: ChangeSpots;
-		pictures?: Record<string, ReleasePictureInfo>;
-		picture?: Snippet<[v: string, spot: SpotState]>;
-		links?: ReleaseLink[];
-		search?: string;
-		class?: string;
-	} = $props();
+	}: ReleaseTimelinePageProps & { picture?: Snippet<[v: string, spot: SpotState]>; class?: string } = $props();
 
 	let kind = $state(t.topics.all);
 	let query = $state("");
@@ -69,18 +55,21 @@
 	const folds = $derived(searching ? [] : list.slice(open));
 	const allOpen = $derived(folds.length > 0 && folds.every((r) => opened[r.v]));
 	const parts = $derived.by(() => {
-		const at = accent ? heading.indexOf(accent) : -1;
-		return at < 0 || !accent ? [heading, "", ""] : [heading.slice(0, at), accent, heading.slice(at + accent.length)];
+		const text = heading ?? "";
+		const at = accent ? text.indexOf(accent) : -1;
+		return at < 0 || !accent ? [text, "", ""] : [text.slice(0, at), accent, text.slice(at + accent.length)];
 	});
 </script>
 
 <div data-slot="release-timeline-page" class={cn("pt-14 pb-24 md:pt-20 md:pb-32", className)}>
 	<Container size="wide">
-		<PageIntro class="max-w-3xl">
-			{#snippet title()}{parts[0]}{#if parts[1]}<span class="text-primary">{parts[1]}</span>{/if}{parts[2]}{/snippet}
-			{#snippet lede()}<span class="text-foreground/90">{intro}</span>{/snippet}
-			{#if latest}<p class="text-sm text-muted-foreground">{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}
-		</PageIntro>
+		{#if heading !== undefined}
+			<PageIntro class="max-w-3xl">
+				{#snippet title()}{parts[0]}{#if parts[1]}<span class="text-primary">{parts[1]}</span>{/if}{parts[2]}{/snippet}
+				{#snippet lede()}<span class="text-foreground/90">{intro}</span>{/snippet}
+				{#if showLatest && latest}<p class="text-sm text-muted-foreground">{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}
+			</PageIntro>
+		{/if}
 		{#if numbers}<BigNumbers items={numbers} class="mt-14 md:mt-20" />{/if}
 		{#if filters}
 			<ReleaseFilters {releases} bind:kind bind:query {search} folds={folds.length} open={allOpen} onOpen={(v) => folds.forEach((r) => (opened[r.v] = v))} class="mt-14 md:mt-16" />

@@ -7,6 +7,7 @@
 	import { toast } from "svelte-sonner";
 	import type { Snippet } from "svelte";
 	import type { FormResult } from "$brand/blocks/app/auth/types.js";
+	import type { ConfirmActionProps } from "@hmziq/brand-core/props";
 
 	let {
 		open = $bindable(false),
@@ -17,22 +18,16 @@
 		confirmLabel,
 		cancelLabel = "Cancel",
 		tone = "destructive",
-		/** Confirm stays disabled until this text is typed exactly. */
 		confirmText,
 		onConfirm,
 		successMessage,
 		class: className,
-	}: {
+	}: Omit<ConfirmActionProps, "title" | "description"> & {
 		open?: boolean;
 		trigger?: Snippet<[Record<string, unknown>]>;
 		title: Snippet | string;
 		description: Snippet | string;
-		confirmLabel: string;
-		cancelLabel?: string;
-		tone?: "destructive" | "default";
-		confirmText?: string;
 		onConfirm: () => Promise<FormResult>;
-		successMessage?: string;
 		class?: string;
 	} = $props();
 

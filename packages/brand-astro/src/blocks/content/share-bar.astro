@@ -8,6 +8,7 @@ import * as recipes from "@hmziq/brand-core/recipes";
 import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms, type SocialPlatform } from "@hmziq/brand-core/social";
 import { cn } from "#brand/utils.ts";
 import { fill } from "@hmziq/brand-core/strings";
+import type { ShareBarProps } from "@hmziq/brand-core/props";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import LinkBar from "#brand/blocks/site/link-bar.astro";
@@ -16,21 +17,9 @@ import SocialIcon from "#brand/components/social-icon.astro";
 
 type Props = Root<
   "div",
-  {
-    /** The page's absolute URL. */
-    url: string;
-    title: string;
-    variant?: "bar" | "tiles" | "rings" | "sentence";
+  ShareBarProps & {
     /** Which networks, in order; default core's share order. Platforms with no share link are skipped. */
     networks?: readonly SocialPlatform[];
-    /** The X handle to credit; default the site's X handle. */
-    via?: string;
-    /** Default: the site's `strings.share.label`. */
-    label?: string;
-    /** The words before the networks in the bar. Default: the site's `strings.share.more`. */
-    more?: string;
-    /** `text` (the default) or `brand`: the color the logos take on hover. */
-    hover?: "text" | "brand";
   }
 >;
 

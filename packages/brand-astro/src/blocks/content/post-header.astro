@@ -13,12 +13,11 @@
  * element (PostArticle does). Scroll driven, off the main thread; without
  * support, or with reduced motion, the band still pins and nothing drifts.
  */
-import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
+import type { PostHeaderProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
-import type { Tone } from "@hmziq/brand-core/tones";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { Author, DateInput, Picture, Root } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
 import Container from "#brand/blocks/site/container.astro";
 import LineArt from "#brand/components/line-art.astro";
 import Tag from "#brand/components/tag.astro";
@@ -28,38 +27,9 @@ import PostMeta from "./post-meta.astro";
 
 type Props = Root<
   "header",
-  {
-    title: string;
-    /** The paragraph under the title. */
-    lede?: string;
-    date: DateInput;
-    updated?: DateInput;
-    readingTime?: string;
-    minutes?: number;
-    topic?: string;
-    /** The topic's tone; default the site config's. A function is accepted for one release. */
-    tone?: Tone | ((topic: string) => Tone | undefined);
-    /** A topic's page; default the site config's. */
-    topicHref?: (topic: string) => string;
-    /** Default the site config's author; `false` shows none. */
-    author?: Author | false;
-    tags?: readonly { label: string; href?: string }[];
-    /** The post's own image. Wins over `art`. */
-    cover?: Picture;
-    /** The post's line drawing, when it has no cover. */
-    art?: LineArtKind;
-    /** `narrow`: the reading column. `wide` (default for post pages): lined up with the header. */
-    width?: "narrow" | "wide";
-    /** Wide only: `rail` lines the text up with the body beside the contents rail; `start` starts it at the column's left edge. */
-    align?: "rail" | "start";
+  PostHeaderProps & {
     /** `frame` (default): the cover in a rounded frame. `band`: full width, drifting, then pinned as a strip. */
     coverMode?: "frame" | "band";
-    /** @deprecated Use `lede`. */
-    summary?: string;
-    /** @deprecated Use `width`. */
-    layout?: "narrow" | "wide";
-    /** @deprecated Ignored: a post's way back goes under the byline (PostArticle `back`). */
-    back?: { label: string; href: string };
   }
 >;
 

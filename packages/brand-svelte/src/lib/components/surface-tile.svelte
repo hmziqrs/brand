@@ -3,6 +3,7 @@
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+	import type { SurfaceTileProps } from "@hmziq/brand-core/props";
 	import ShaderMaterial from "./shader-material.svelte";
 	import Tag from "./tag.svelte";
 
@@ -15,7 +16,7 @@
 		/** AppMock, window or terminal. */
 		art,
 		class: className,
-	}: { preset: string; title: string; body: string; tag?: string; href?: string; art: Snippet; class?: string } = $props();
+	}: SurfaceTileProps & { art: Snippet; class?: string } = $props();
 
 	let x = $state(0);
 	let y = $state(0);

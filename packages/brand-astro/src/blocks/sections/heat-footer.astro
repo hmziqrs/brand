@@ -1,4 +1,5 @@
 ---
+import type { HeatFooterProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site as siteConfig } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
@@ -7,27 +8,12 @@ import Wordmark from "#brand/components/wordmark.astro";
 import CommandBox from "#brand/components/command-box.astro";
 import HeatField from "#brand/components/heat-field.astro";
 import FitWordmark from "#brand/components/fit-wordmark.astro";
-import FooterColumns, { type FooterColumn } from "#brand/components/footer-columns.astro";
+import FooterColumns from "#brand/components/footer-columns.astro";
 import FooterFamily from "#brand/components/footer-family.astro";
 import FooterSocials from "#brand/components/footer-socials.astro";
-import { toSocials, type FooterSocial, footerCredit } from "#brand/components/footer-ui.ts";
+import { toSocials, footerCredit } from "#brand/components/footer-ui.ts";
 
-interface Props {
-  site: string;
-  maker?: string;
-  /** The wordmark's link. Defaults to the site's home page. */
-  href?: string;
-  tagline: string;
-  columns: FooterColumn[];
-  command?: string;
-  status?: { label: string; href: string };
-  /** Social links: core `Social`s (`{ platform, href }`), or `{ label, href }` with the platform read from the label or the URL. */
-  socials?: readonly FooterSocial[];
-  /** The legal line. Defaults to the site config's, with the year worked out at build time. */
-  legal?: string;
-  /** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
-  credit?: boolean;
-  aside?: string;
+interface Props extends HeatFooterProps {
   class?: string;
 }
 

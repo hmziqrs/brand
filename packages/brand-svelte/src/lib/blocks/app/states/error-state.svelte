@@ -8,32 +8,31 @@
 	import IconTile from "$brand/components/icon-tile.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
+	import type { ErrorStateProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		kind = "failed",
 		title,
 		description,
 		onRetry,
-		/** With no JavaScript, "Try again" is a link: the same URL, asked for again. */
+		retry = false,
+		retrying = false,
 		retryHref,
 		actions,
 		details,
-		/** `page`, `section`, or `compact` (a slot in a card). */
 		size = "page",
 		class: className,
 		...rest
-	}: {
-		kind?: "failed" | "offline" | "denied" | "not-found";
-		title?: Snippet | string;
-		description?: Snippet | string;
-		onRetry?: () => void | Promise<void>;
-		retryHref?: string;
-		actions?: Snippet;
-		details?: string;
-		size?: "page" | "section" | "compact";
-		class?: string;
-	} & Record<string, unknown> = $props();
+	}: Omit<ErrorStateProps, "title" | "description"> &
+		Omit<HTMLAttributes<HTMLDivElement>, keyof ErrorStateProps> & {
+			title?: Snippet | string;
+			description?: Snippet | string;
+			onRetry?: () => void | Promise<void>;
+			actions?: Snippet;
+			class?: string;
+		} = $props();
 
 	const defaults = {
 		failed: {
@@ -64,24 +63,30 @@
 	const d = $derived(defaults[kind]);
 	const Icon = $derived(d.icon);
 
-	let retrying = $state(false);
+	let busy = $state(false);
 	let announced = $state("");
+	let root: HTMLElement | undefined = $state();
+	const pending = $derived(retrying || busy);
 
-	async function retry() {
-		if (retrying || !onRetry) return;
-		retrying = true;
+	async function runRetry() {
+		if (pending) return;
+		if (!onRetry) {
+			root?.dispatchEvent(new CustomEvent("retry", { bubbles: true }));
+			return;
+		}
+		busy = true;
 		try {
 			await onRetry();
 			announced = "Loaded.";
 		} catch {
 			announced = "We couldn't load this. Try again.";
 		} finally {
-			retrying = false;
+			busy = false;
 		}
 	}
 
 	function online() {
-		if (kind === "offline" && onRetry) void retry();
+		if (kind === "offline" && (onRetry || retry)) void runRetry();
 	}
 
 	const sizes = {
@@ -110,18 +115,20 @@
 
 {#if size === "compact"}
 	<div
+		bind:this={root}
 		data-slot="error-state"
+		data-retrying={pending ? "true" : undefined}
 		class={cn("flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2", className)}
 		{...rest}
 	>
 		<Icon class={cn("lucide size-5 shrink-0", d.iconClass)} aria-hidden="true" />
 		{@render titleLine()}
-		{#if onRetry}
-			<Button type="button" variant="link" size="sm" class="h-auto p-0" onclick={retry} disabled={retrying}>
-				{#if retrying}
+		{#if onRetry || retry}
+			<Button type="button" variant="link" size="sm" class="h-auto p-0" onclick={runRetry} disabled={pending}>
+				{#if pending}
 					<Loader2 class="lucide animate-spin motion-reduce:animate-none" aria-hidden="true" />
 				{/if}
-				{retrying ? "Trying again…" : "Try again"}
+				{pending ? "Trying again…" : "Try again"}
 			</Button>
 		{:else if retryHref}
 			<Button variant="link" size="sm" class="h-auto p-0" href={retryHref}>Try again</Button>
@@ -131,7 +138,9 @@
 	</div>
 {:else}
 	<div
+		bind:this={root}
 		data-slot="error-state"
+		data-retrying={pending ? "true" : undefined}
 		class={cn(
 			"flex w-full min-w-0 flex-1 flex-col items-center justify-center text-center",
 			sizes[size],
@@ -148,12 +157,12 @@
 			{@render titleLine()}
 			{@render descriptionLine()}
 			<div class="mt-2 flex flex-wrap items-center justify-center gap-2">
-				{#if onRetry}
-					<Button type="button" onclick={retry} disabled={retrying}>
-						{#if retrying}
+				{#if onRetry || retry}
+					<Button type="button" onclick={runRetry} disabled={pending}>
+						{#if pending}
 							<Loader2 class="lucide animate-spin motion-reduce:animate-none" aria-hidden="true" />
 						{/if}
-						{retrying ? "Trying again…" : "Try again"}
+						{pending ? "Trying again…" : "Try again"}
 					</Button>
 				{:else if retryHref}
 					<Button variant="outline" href={retryHref}>Try again</Button>

@@ -12,7 +12,8 @@
  * the legal text), end (after the socials).
  */
 import type { HTMLAttributes } from "astro/types";
-import type { FooterColumn, Link, Newsletter, Social } from "@hmziq/brand-core/vocabulary";
+import type { SiteFooterProps } from "@hmziq/brand-core/props";
+import type { FooterColumn, Newsletter, Social } from "@hmziq/brand-core/vocabulary";
 import { focusRing, type as typeRole } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site as config } from "#brand/site.ts";
@@ -25,49 +26,11 @@ import FooterSocials from "./footer-socials.astro";
 import NewsletterForm from "./newsletter-form.astro";
 import { footerCredit, footerLink } from "./footer-ui";
 
-export type Props = Omit<HTMLAttributes<"footer">, "children"> & {
+export type Props = SiteFooterProps & Omit<HTMLAttributes<"footer">, "children" | keyof SiteFooterProps> & {
   /** Default: the site config's footer.variant. */
   variant?: "calm" | "columns" | "simple" | "minimal";
-  /** One sentence under the wordmark. Default: the site config's tagline. */
-  lede?: string;
-  /** Default: the site config's footer.columns. */
-  columns?: readonly FooterColumn[];
-  /** The signup in the intro. With a `page` it sends the address there (`?email=`); without one it subscribes in place. Default: the site config's newsletter. false: none. `true` is deprecated. */
-  newsletter?: Newsletter | false | boolean;
   /** Default: the site config's socials. */
   socials?: readonly Social[];
-  /** The family row, from the site config's `family`. Default true (it shows only when the config has one). */
-  family?: boolean;
-  /** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
-  credit?: boolean;
-  /** The giant name the footer signs off with. Default: the site config's signature. false: none. */
-  signature?: string | false;
-  /** A link at the end of the legal line, e.g. "Edit this page". */
-  edit?: Link;
-  /** Default: the site config's wordmark. */
-  wordmark?: string;
-  /** The maker line beside the wordmark in the calm footer. Default: the site config's maker. false: none. */
-  maker?: string | false;
-  /** The wordmark's link. Default: the site's home. */
-  href?: string;
-  /** The line under the newsletter. Default: the newsletter's note. */
-  note?: string;
-  /** The feed offered beside the newsletter. Default: the newsletter's rss, then the site's RSS feed. false: none. */
-  rss?: string | false;
-  /** @deprecated Use `wordmark`. */
-  site?: string;
-  /** @deprecated Use `lede`. */
-  tagline?: string;
-  /** @deprecated Use `socials`. */
-  github?: string;
-  /** @deprecated Use `socials`. */
-  x?: string;
-  /** @deprecated Use the `legal` slot. Default: the site config's legal line. */
-  legal?: string;
-  /** @deprecated Use `family`. */
-  more?: boolean;
-  /** @deprecated The footer is always wide. */
-  size?: "default" | "wide";
 };
 
 const {

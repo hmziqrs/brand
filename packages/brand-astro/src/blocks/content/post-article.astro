@@ -7,11 +7,11 @@
  * read the site config unless props say otherwise.
  */
 import { ArrowUpRight } from "@lucide/astro";
+import type { PostArticleProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
-import type { Tone } from "@hmziq/brand-core/tones";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { Author, Link, PostItem, Root, TocItem } from "#brand/types.ts";
+import type { Link, Root } from "#brand/types.ts";
 import BackLink from "#brand/blocks/site/back-link.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import Section from "#brand/blocks/site/section.astro";
@@ -25,46 +25,17 @@ import PostHeader from "./post-header.astro";
 import PostList from "./post-list.astro";
 import PullQuote from "./pull-quote.astro";
 import ShareBar from "./share-bar.astro";
-import type { PostSection } from "./types";
 
 type Props = Root<
   "article",
-  {
-    post: PostItem;
-    /** The post's absolute URL, for the share bar. */
-    url: string;
-    /** The contents rail. Default the legacy sections' titles. */
-    toc?: readonly TocItem[];
-    /** Default the site config's author; `false` shows no byline. */
-    author?: Author | false;
-    /** A tag's page; default the site config's. */
-    tagHref?: (tag: string) => string;
+  PostArticleProps & {
     /** The header's width, alignment and cover mode; default wide, on the rail, framed. */
     header?: { width?: "narrow" | "wide"; align?: "rail" | "start"; coverMode?: "frame" | "band" };
-    /** Phones: `inline` lists the sections above the body; `float` is a round button at the bottom left whose ring fills as the post is read. */
-    contents?: "inline" | "float";
-    /** The share bar under the body. */
-    share?: boolean;
-    /** The way back, under the byline: "All posts". */
-    back?: Link;
-    related?: readonly PostItem[];
-    /** Default: the site's `strings.post.related`. */
-    relatedTitle?: string;
     /**
      * The newsletter band at the end; default on when the site config has a newsletter. An object
      * keeps it on and passes NewsletterBand's props: `title`, `lede`, `form`, `subscribe`, `rss`.
      */
     newsletter?: boolean | { title?: string; lede?: string; form?: boolean; subscribe?: Link | false; rss?: Link | false };
-    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
-    tone?: (topic: string) => Tone | undefined;
-    /** @deprecated Write the body in the default slot. */
-    intro?: string;
-    /** @deprecated Write the body in the default slot. */
-    tldr?: string;
-    /** @deprecated Write the body in the default slot. Rendered only when the slot is empty. */
-    sections?: readonly PostSection[];
-    /** @deprecated The one line pulled out on an oxide card, after block `after` of the section `section`. */
-    quote?: { text: string; section: string; after: number };
   }
 >;
 

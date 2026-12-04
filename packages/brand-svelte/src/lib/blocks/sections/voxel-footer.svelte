@@ -7,41 +7,26 @@
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import CommandBox from "$brand/components/command-box.svelte";
 	import VoxelField from "$brand/components/voxel-field.svelte";
-	import FooterColumns, { type FooterColumn } from "$brand/components/footer-columns.svelte";
+	import FooterColumns from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
 	import { footerCredit, footerLabel } from "$brand/components/footer-ui.js";
+	import type { VoxelFooterProps } from "@hmziq/brand-core/props";
 
 	let {
 		site,
-		/** After the wordmark in small type: "by Acme". */
 		maker,
-		href = "/",
+		href = brandSite().link("/"),
 		tagline,
 		columns,
 		eyebrow,
 		cta,
 		command,
 		socials = [],
-		/** Default: "© <year> <holder>", the holder from the site config. */
-		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
-		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
-		credit = true,
+		legal = brandSite().legal,
+		credit,
 		class: className,
-	}: {
-		site: string;
-		maker?: string;
-		href?: string;
-		tagline: string;
-		columns: FooterColumn[];
-		eyebrow?: string;
-		cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
-		command?: string;
-		socials?: { label: string; href: string }[];
-		legal?: string;
-		credit?: boolean;
-		class?: string;
-	} = $props();
+	}: VoxelFooterProps & { socials?: { label: string; href: string }[]; class?: string } = $props();
 	const kitCredit = $derived(credit === false ? false : brandSite().credit);
 </script>
 

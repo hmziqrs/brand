@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { ConfirmActionProps } from "@hmziq/brand-core/props";
 import { LoaderCircle } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
@@ -7,16 +8,7 @@ import { Button } from "#brand/starwind/button/index.ts";
 import { Input } from "#brand/starwind/input/index.ts";
 import Notice from "#brand/components/notice.astro";
 
-interface Props extends Omit<HTMLAttributes<"div">, "title"> {
-  title: string;
-  description: string;
-  confirmLabel: string;
-  cancelLabel?: string;
-  tone?: "destructive" | "default";
-  /** The reader must type this exactly to enable the confirm button. */
-  confirmText?: string;
-  successMessage?: string;
-}
+type Props = ConfirmActionProps & Omit<HTMLAttributes<"div">, keyof ConfirmActionProps>;
 
 const {
   title,

@@ -7,26 +7,17 @@
  */
 import * as recipes from "@hmziq/brand-core/recipes";
 import { fill } from "@hmziq/brand-core/strings";
+import type { TopicCardsProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root, TopicShelf } from "#brand/types.ts";
 import Tag from "#brand/components/tag.astro";
-import type { TopicTone } from "./types";
 
 type Props = Root<
   "div",
-  {
-    items: readonly TopicShelf[];
-    /** Link each card to its topic's page instead of filtering. */
-    href?: (topic: string) => string;
-    /** md (default) or sm, a shorter card. */
-    size?: "md" | "sm";
-    /** The topic picked now (filter mode). */
-    value?: string;
+  TopicCardsProps & {
     /** The value a cleared pick sends. Default: the site's `strings.topics.all`. */
     all?: string;
-    /** @deprecated Set `tone` on the item, or topic tones in the site config. */
-    tone?: TopicTone;
   }
 >;
 

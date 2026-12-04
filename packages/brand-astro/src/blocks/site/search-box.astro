@@ -1,12 +1,10 @@
 ---
+import type { SearchBoxProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Search } from "@lucide/astro";
 import InputGroup from "#brand/starwind/input-group/index.ts";
 
-interface Props {
-  label: string;
-  value?: string;
-  name?: string;
+interface Props extends SearchBoxProps {
   class?: string;
 }
 

@@ -6,7 +6,8 @@
 	import { cn } from "$brand/utils.js";
 	import SearchBox from "$brand/blocks/site/search-box.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
-	import { kindTone, type Release } from "./types.js";
+	import { kindTone } from "./types.js";
+	import type { ReleaseFiltersProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -19,17 +20,7 @@
 		onOpen,
 		search = t.changelog.search,
 		class: className,
-	}: {
-		releases: Release[];
-		/** The picked kind, the strings' "All" (topics.all) for every kind. */
-		kind?: string;
-		query?: string;
-		folds?: number;
-		open?: boolean;
-		onOpen?: (open: boolean) => void;
-		search?: string;
-		class?: string;
-	} = $props();
+	}: ReleaseFiltersProps & { onOpen?: (open: boolean) => void; class?: string } = $props();
 
 	const kinds = $derived([t.topics.all, ...kindsOf(releases)]);
 </script>

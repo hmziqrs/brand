@@ -7,37 +7,26 @@
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import DotName from "$brand/components/dot-name.svelte";
 	import DiagonalHatch from "$brand/components/diagonal-hatch.svelte";
-	import FooterColumns, { type FooterColumn } from "$brand/components/footer-columns.svelte";
+	import FooterColumns from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
+	import { socialLabel } from "@hmziq/brand-core/social";
+	import type { HatchFooterProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** The name: the wordmark, and the dot name (lowercase letters, digits, - . > _ and ■). */
 		site,
 		maker,
-		href = "/",
+		href = brandSite().link("/"),
 		tagline,
 		columns,
 		contact,
 		socials = [],
-		/** Default: "© <year> <holder>", the holder from the site config. */
-		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
-		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
-		credit = true,
+		legal = brandSite().legal,
+		credit,
 		class: className,
-	}: {
-		site: string;
-		maker?: string;
-		href?: string;
-		tagline: string;
-		columns: FooterColumn[];
-		contact?: { label: string; href: string };
-		socials?: { label: string; href: string }[];
-		legal?: string;
-		credit?: boolean;
-		class?: string;
-	} = $props();
+	}: HatchFooterProps & { class?: string } = $props();
 	const kitCredit = $derived(credit === false ? false : brandSite().credit);
+	const socialLinks = $derived(socials.map((s) => ("platform" in s ? { label: s.label ?? socialLabel(s.platform), href: s.href } : s)));
 </script>
 
 <footer data-slot="hatch-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
@@ -66,7 +55,7 @@
 	<Container size="wide" class="pb-10">
 		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm">
 			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
-			{#if socials.length}<FooterSocials links={socials} />{/if}
+			{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}
 		</div>
 	</Container>
 </footer>

@@ -5,29 +5,30 @@
 	import Copy from "@lucide/svelte/icons/copy";
 	import { Button } from "$brand/ui/button/index.js";
 	import * as Tooltip from "$brand/ui/tooltip/index.js";
+	import type { CopyButtonProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
 	let {
 		text,
 		label,
+		copy = t.code.copy,
+		copied = t.code.copied,
 		class: className,
 		onCopied,
-	}: {
-		text: string;
-		label?: string;
+	}: CopyButtonProps & {
 		class?: string;
 		onCopied?: () => void;
 	} = $props();
 
-	let copied = $state(false);
+	let done = $state(false);
 
-	function copy() {
+	function copyText() {
 		navigator.clipboard?.writeText(text).then(
 			() => {
-				copied = true;
+				done = true;
 				onCopied?.();
-				window.setTimeout(() => (copied = false), 2000);
+				window.setTimeout(() => (done = false), 2000);
 			},
 			() => {},
 		);
@@ -35,21 +36,21 @@
 </script>
 
 {#if label}
-	<Button variant="outline" size="sm" onclick={copy} class={cn("shrink-0", className)}>
-		{#if copied}<Check class="lucide text-success" />{:else}<Copy class="lucide" />{/if}
-		{copied ? t.code.copied : label}
+	<Button variant="outline" size="sm" onclick={copyText} class={cn("shrink-0", className)}>
+		{#if done}<Check class="lucide text-success" />{:else}<Copy class="lucide" />{/if}
+		{done ? copied : label}
 	</Button>
 {:else}
 	<Tooltip.Provider>
 		<Tooltip.Root>
 			<Tooltip.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="ghost" size="icon-sm" aria-label={copied ? t.code.copied : t.code.copy} onclick={copy} class={cn("text-muted-foreground hover:text-foreground", className)}>
-						{#if copied}<Check class="lucide text-success" />{:else}<Copy class="lucide" />{/if}
+					<Button {...props} variant="ghost" size="icon-sm" aria-label={done ? copied : copy} onclick={copyText} class={cn("text-muted-foreground hover:text-foreground", className)}>
+						{#if done}<Check class="lucide text-success" />{:else}<Copy class="lucide" />{/if}
 					</Button>
 				{/snippet}
 			</Tooltip.Trigger>
-			<Tooltip.Content>{copied ? t.code.copied : t.code.copy}</Tooltip.Content>
+			<Tooltip.Content>{done ? copied : copy}</Tooltip.Content>
 		</Tooltip.Root>
 	</Tooltip.Provider>
 {/if}

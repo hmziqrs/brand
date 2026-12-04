@@ -9,6 +9,7 @@
 import type { ImageMetadata } from "astro";
 import { ClientRouter } from "astro:transitions";
 import { feedList, headTags, imageType, themeColors, type HeadImage, type HeadPage } from "@hmziq/brand-core/head";
+import type { SiteHeadProps } from "@hmziq/brand-core/props";
 import type { ImageMeta, Picture } from "@hmziq/brand-core/vocabulary";
 // Read as text, so the browser-chrome colors come from the theme, not a second copy here.
 import themeCss from "@hmziq/brand-core/theme.css?raw";
@@ -18,24 +19,17 @@ import ThemeInit from "#brand/components/theme-init.astro";
 /** A share image: core's HeadImage, an imported image with its alt, or a Picture. */
 export type SiteHeadImage = HeadImage | { src: ImageMetadata | ImageMeta; alt: string; width?: number; height?: number } | Picture;
 
-export type Props = Omit<HeadPage, "title" | "image" | "xImage"> & {
-  /** The <title>. Default: the site name. */
-  title?: string;
-  /** The share image. Default: the site config's og.image. false: none. A plain string is deprecated (sized 1200×630). */
-  image?: SiteHeadImage | string | false;
-  /** The X card image. Default: `image`, then the site config's og.xImage. false: none. */
-  xImage?: SiteHeadImage | string | false;
-  /** Render the theme runtime (ThemeInit). Default true. */
-  theme?: boolean;
-  /** Icon pack links. Default: whatever the integration serves. */
-  icons?: boolean;
-  /** Astro's ClientRouter: true, or its fallback ("animate", "swap", "none"). Default off. */
-  clientRouter?: boolean | "animate" | "swap" | "none";
-  /** @deprecated The site comes from the site config. A family id here only sets og:site_name. */
-  site?: string;
-  /** @deprecated Use `canonical`. */
-  url?: string;
-};
+export type Props = SiteHeadProps &
+  Omit<HeadPage, keyof SiteHeadProps | "image" | "xImage"> & {
+    /** The share image. Default: the site config's og.image. false: none. A plain string is deprecated (sized 1200×630). */
+    image?: SiteHeadImage | string | false;
+    /** The X card image. Default: `image`, then the site config's og.xImage. false: none. */
+    xImage?: SiteHeadImage | string | false;
+    /** Render the theme runtime (ThemeInit). Default true. */
+    theme?: boolean;
+    /** Astro's ClientRouter: true, or its fallback ("animate", "swap", "none"). Default off. */
+    clientRouter?: boolean | "animate" | "swap" | "none";
+  };
 
 const {
   title = site.name,

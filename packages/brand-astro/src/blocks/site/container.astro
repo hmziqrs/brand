@@ -1,18 +1,11 @@
 ---
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
+import type { ContainerProps } from "@hmziq/brand-core/props";
 
 const widths = { narrow: "max-w-[46rem]", default: "max-w-5xl", wide: "max-w-[82rem]" } as const;
 
-type Props = Root<
-  "div",
-  {
-    /** "wide" lines up with the header and footer; "narrow" is the reading measure. Wins over `size`. */
-    width?: keyof typeof widths;
-    /** Same as `width`. */
-    size?: keyof typeof widths;
-  }
->;
+type Props = Root<"div", ContainerProps>;
 
 const { width, size, class: className, "data-slot": slot = "container", ...rest } = Astro.props as Props & { "data-slot"?: string };
 const w = width ?? size ?? "default";

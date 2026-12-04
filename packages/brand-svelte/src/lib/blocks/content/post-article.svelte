@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { brandStrings } from "$brand/site.js";
+	import { brandSite, brandStrings } from "$brand/site.js";
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
@@ -13,61 +13,48 @@
 	import PostMeta from "./post-meta.svelte";
 	import PullQuote from "./pull-quote.svelte";
 	import ShareBar from "./share-bar.svelte";
-	import type { PostItem, PostSection, TopicTone } from "./types.js";
+	import type { PostArticleProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
 	let {
 		post,
-		tone,
-		author,
-		/** The link back to the posts, after the byline (nothing sits above the h1). */
-		back,
-		tagHref,
-		intro,
-		tldr,
-		sections,
-		/** Placed after block `after` of section `section`. */
-		quote,
 		url,
+		toc: tocProp,
+		contents = "inline",
+		author: authorProp,
+		tagHref,
+		share = true,
+		back,
 		related = [],
 		relatedTitle = t.post.related,
-		/** Phones: a round button at the bottom left whose ring fills as the post is read. */
-		contents = "none",
+		tone,
+		intro,
+		tldr,
+		sections = [],
+		quote,
 		class: className,
-	}: {
-		post: PostItem;
-		tone?: TopicTone;
-		author?: { name: string; symbol: string; links?: { label: string; href: string }[] };
-		back?: { label: string; href: string };
-		tagHref?: (tag: string) => string;
-		intro?: string;
-		tldr?: string;
-		sections: PostSection[];
-		quote?: { text: string; section: string; after: number };
-		url: string;
-		related?: PostItem[];
-		relatedTitle?: string;
-		contents?: "none" | "float";
-		class?: string;
-	} = $props();
+	}: PostArticleProps & { class?: string } = $props();
 
-	const items = $derived(sections.map((s) => ({ id: s.id, label: s.title })));
+	const author = $derived(authorProp === false ? undefined : (authorProp ?? brandSite().author));
+	const items = $derived(tocProp ?? sections.map((s) => ({ id: s.id, label: s.title })));
 	const para = "text-lg leading-[1.75] text-foreground";
 </script>
 
 <article data-slot="post-article" class={cn("pb-28 md:pb-36", className)}>
 	<PostHeader
-		layout="wide"
+		width="wide"
 		title={post.title}
-		summary={post.summary}
+		lede={post.summary}
 		date={post.date}
 		readingTime={post.readingTime}
+		minutes={post.minutes}
 		updated={post.updated}
 		topic={post.topic}
-		{tone}
-		author={author && { name: author.name, symbol: author.symbol }}
+		tone={post.tone ?? (post.topic ? tone?.(post.topic) : undefined)}
+		author={author ?? false}
 		tags={post.tags?.map((t) => ({ label: t, href: tagHref?.(t) }))}
+		cover={post.cover}
 		art={post.art}
 		class="pt-10 md:pt-16"
 	/>
@@ -75,9 +62,10 @@
 	<Container size="wide">
 		<div class={cn("lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-16", post.art ? "mt-12 lg:mt-16" : "mt-14 border-t border-border pt-12 lg:mt-16 lg:pt-14")}>
 			<aside class="hidden lg:block">
-				<PostContents {items} variant="rail" class="sticky top-24" />
+				{#if items.length > 0}<PostContents {items} variant="rail" class="sticky top-24" />{/if}
 			</aside>
 			<div class="max-w-[40rem] min-w-0">
+				{#if contents === "inline" && items.length > 1}<PostContents {items} class="mb-10 lg:hidden" />{/if}
 				{#if contents === "float" && items.length > 1}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
 				{#if intro}<p class={para}>{intro}</p>{/if}
 				{#if tldr}<SummaryBox label="TL;DR" class="mt-8 text-base text-foreground">{tldr}</SummaryBox>{/if}
@@ -110,9 +98,9 @@
 						{#if quote && s.id === quote.section && i === quote.after}<PullQuote variant="oxide" repeated class="my-10 lg:-mx-10">{quote.text}</PullQuote>{/if}
 					{/each}
 				{/each}
-				<ShareBar {url} title={post.title} class="mt-16" />
+				{#if share}<ShareBar {url} title={post.title} class="mt-16" />{/if}
 				{#if author}
-					<div class="mt-10 border-t border-border pt-8"><Byline name={author.name} symbol={author.symbol} links={author.links} /></div>
+					<div class="mt-10 border-t border-border pt-8"><Byline {author} /></div>
 				{/if}
 				{#if back}
 					<p class="mt-10"><a href={back.href} class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"><ArrowLeft class="lucide size-4" />{back.label}</a></p>
@@ -126,7 +114,7 @@
 			<h2 class="text-section font-medium text-foreground">{relatedTitle}</h2>
 			<div class={cn("mt-10 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3", related.some((p) => p.art) ? "gap-y-14" : "gap-y-6")}>
 				{#each related as p (p.title)}
-					<PictureCard title={p.title} dek={p.summary} art={p.art} href={p.href} as="h3">
+					<PictureCard title={p.title} summary={p.summary} art={p.art} href={p.href} as="h3">
 						{#snippet head()}<PostMeta post={{ ...p, updated: undefined }} {tone} />{/snippet}
 					</PictureCard>
 				{/each}

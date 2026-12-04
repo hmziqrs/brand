@@ -1,33 +1,30 @@
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
+	import { focusRing, type } from "@hmziq/brand-core/recipes";
+	import type { SectionHeadProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
+	import ArrowRight from "@lucide/svelte/icons/arrow-right";
+	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 
 	let {
 		kicker,
 		title,
-		/** The part of the title in oxide; it must appear in the title. */
 		accent,
 		lede,
 		size = "lg",
 		layout = "split",
-		/** The heading's level; h2 for lg and h3 for md when left out. */
 		as,
+		id,
+		more,
 		aside,
 		titleClass,
 		class: className,
-	}: {
-		kicker?: string;
-		title: string;
-		accent?: string;
-		lede?: string;
-		size?: "lg" | "md";
-		layout?: "split" | "stack" | "center";
-		as?: "h2" | "h3";
+	}: SectionHeadProps & {
 		aside?: Snippet;
-		titleClass?: string;
 		class?: string;
 	} = $props();
+
+	const Arrow = $derived(more?.external ? ArrowUpRight : ArrowRight);
 
 	const parts = $derived.by(() => {
 		const at = accent ? title.indexOf(accent) : -1;
@@ -49,6 +46,7 @@
 		{#if kicker}<p class={type.kicker}>{kicker}</p>{/if}
 		<svelte:element
 			this={as ?? (size === "lg" ? "h2" : "h3")}
+			{id}
 			class={cn(
 				size === "lg" ? "text-title" : "text-section",
 				"font-medium text-balance",
@@ -60,10 +58,22 @@
 			{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}
 		</svelte:element>
 	</div>
-	{#if lede || aside}
+	{#if lede || aside || more}
 		<div class={cn("flex min-w-0 flex-col items-start gap-5", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
 			{#if lede}<p class={cn("max-w-[46ch] text-lg leading-snug text-foreground", size === "lg" && "md:text-xl")}>{lede}</p>{/if}
 			{@render aside?.()}
+			{#if more}
+				<a
+					href={more.href}
+					target={more.external ? "_blank" : undefined}
+					rel={more.external ? "noopener noreferrer" : undefined}
+					data-slot="section-head-more"
+					class={cn("inline-flex items-center gap-2 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline", focusRing)}
+				>
+					{more.label}
+					<Arrow class="size-4" aria-hidden="true" />
+				</a>
+			{/if}
 		</div>
 	{/if}
 </div>

@@ -2,30 +2,10 @@
 import { ArrowRight, ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
-import type { Link, Root } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
+import type { SectionHeadProps } from "@hmziq/brand-core/props";
 
-type Props = Root<
-  "div",
-  {
-    /** A short line over the h2 in oxide. Only a section's h2 has one, never a page's h1. */
-    kicker?: string;
-    title: string;
-    /** Must appear in the title. */
-    accent?: string;
-    /** One sentence under the title, muted. */
-    lede?: string;
-    /** lg is a section h2 (`text-section`); md a smaller one. */
-    size?: "lg" | "md";
-    layout?: "split" | "stack" | "center";
-    /** Defaults: h2 for lg, h3 for md. */
-    as?: "h2" | "h3";
-    /** The heading's id, so a section can point `aria-labelledby` at it. */
-    id?: string;
-    /** An arrow link in the aside ("All posts"). */
-    more?: Link;
-    titleClass?: string;
-  }
->;
+type Props = Root<"div", SectionHeadProps>;
 
 const { kicker, title, accent, lede, size = "lg", layout = "split", as, id, more, titleClass, class: className, ...rest } = Astro.props;
 const at = accent ? title.indexOf(accent) : -1;

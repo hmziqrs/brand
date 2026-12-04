@@ -4,40 +4,28 @@
 	import Container from "$brand/blocks/site/container.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import PixelName from "$brand/components/pixel-name.svelte";
-	import FooterColumns, { type FooterColumn } from "$brand/components/footer-columns.svelte";
+	import FooterColumns from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
 	import { footerCredit, footerLabel } from "$brand/components/footer-ui.js";
+	import { socialLabel } from "@hmziq/brand-core/social";
+	import type { GlyphFooterProps } from "@hmziq/brand-core/props";
 
 	let {
 		site,
-		/** After the wordmark in small type: "by Acme". */
 		maker,
-		href = "/",
+		href = brandSite().link("/"),
 		tagline,
 		columns,
 		eyebrow,
 		hint = "Run the cursor through the name",
 		socials = [],
-		/** Default: "© <year> <holder>", the holder from the site config. */
-		legal = `© ${new Date().getFullYear()} ${brandSite().copyright.holder}`,
-		/** The kit's credit line after the legal text, from the site config's `credit`. `false` hides it here. */
-		credit = true,
+		legal = brandSite().legal,
+		credit,
 		class: className,
-	}: {
-		site: string;
-		maker?: string;
-		href?: string;
-		tagline: string;
-		columns: FooterColumn[];
-		eyebrow?: string;
-		hint?: string;
-		socials?: { label: string; href: string }[];
-		legal?: string;
-		credit?: boolean;
-		class?: string;
-	} = $props();
+	}: GlyphFooterProps & { class?: string } = $props();
 	const kitCredit = $derived(credit === false ? false : brandSite().credit);
+	const socialLinks = $derived(socials.map((s) => ("platform" in s ? { label: s.label ?? socialLabel(s.platform), href: s.href } : s)));
 </script>
 
 <footer data-slot="glyph-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
@@ -68,7 +56,7 @@
 	<Container size="wide" class="pb-10">
 		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm">
 			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
-			{#if socials.length}<FooterSocials links={socials} />{/if}
+			{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}
 		</div>
 	</Container>
 </footer>
