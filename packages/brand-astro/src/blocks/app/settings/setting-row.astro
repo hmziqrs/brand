@@ -38,7 +38,7 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
 <div data-slot="setting-row" data-status={status} class={cn("group/row px-4 py-4 sm:px-6", className)} {...rest}>
   {
     orientation === "horizontal" ? (
-      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
         <div class="flex min-w-0 flex-col gap-1">
           {htmlFor ? (
             <label for={htmlFor} class="text-sm font-medium">
@@ -79,7 +79,7 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
         </div>
       </div>
     ) : (
-      <div class="flex flex-col gap-1.5">
+      <div class="flex flex-col gap-2">
         {htmlFor ? (
           <label for={htmlFor} class="text-sm font-medium">
             {label}

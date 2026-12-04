@@ -40,7 +40,7 @@ const row = cn("rounded-md px-2 py-2 text-sm text-muted-foreground transition-co
   {
     github && (
       <ButtonLink href={github} variant="outline" size="sm" class={cn("hidden sm:inline-flex", pill && "rounded-full")}>
-        <BrandIcon icon={siGithub} class="size-3.5" />
+        <BrandIcon icon={siGithub} class="size-4" />
         {t.nav.github}
       </ButtonLink>
     )
@@ -70,7 +70,7 @@ const row = cn("rounded-md px-2 py-2 text-sm text-muted-foreground transition-co
                   {link.children.map((child) => (
                     <a href={child.href} data-nav-bar-link aria-current={child.current ? "page" : undefined} class={row}>
                       <span class="block">{child.label}</span>
-                      {child.description && <span class="mt-0.5 block text-xs leading-snug text-muted-foreground">{child.description}</span>}
+                      {child.description && <span class="mt-1 block text-xs leading-snug text-muted-foreground">{child.description}</span>}
                     </a>
                   ))}
                 </div>
@@ -84,7 +84,7 @@ const row = cn("rounded-md px-2 py-2 text-sm text-muted-foreground transition-co
           {
             github && (
               <a href={github} data-nav-bar-link class={cn(row, "flex items-center gap-2")}>
-                <BrandIcon icon={siGithub} class="size-3.5" />
+                <BrandIcon icon={siGithub} class="size-4" />
                 {t.nav.github}
               </a>
             )

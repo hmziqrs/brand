@@ -25,7 +25,7 @@
 </script>
 
 <details data-slot="question" {open} class={cn("group/q border-b", className)} {...rest}>
-	<summary class="flex cursor-pointer list-none items-center gap-3 rounded-sm py-4.5 font-medium transition-colors outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+	<summary class="flex cursor-pointer list-none items-center gap-3 rounded-sm py-5 font-medium transition-colors outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
 		{#if number === undefined}
 			<Marker class="text-muted-foreground group-open/q:bg-current group-open/q:text-primary" />
 		{:else}
@@ -38,5 +38,5 @@
 			<Minus class="lucide hidden size-4 group-open/q:block" />
 		</span>
 	</summary>
-	<div class={cn("max-w-2xl pr-8 pb-5 text-[0.9rem] leading-[1.7] text-muted-foreground", number === undefined ? "pl-5.5" : "pl-11")}>{@render children?.()}</div>
+	<div class={cn("max-w-2xl pr-8 pb-5 text-sm leading-[1.7] text-muted-foreground", number === undefined ? "pl-6" : "pl-11")}>{@render children?.()}</div>
 </details>

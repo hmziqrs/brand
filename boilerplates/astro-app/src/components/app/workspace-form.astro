@@ -51,12 +51,12 @@ const fieldError = (field: string) => (result?.field === field ? result.message 
         error={fieldError("slug")}
       >
         <div class="flex w-full max-w-72 items-center rounded-md border border-border bg-background shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
-          <span class="pl-2.5 text-sm text-muted-foreground">sightline.io/</span>
+          <span class="pl-3 text-sm text-muted-foreground">sightline.io/</span>
           <input
             id="slug"
             name="slug"
             value={form.slug}
-            class="h-9 w-full rounded-md bg-transparent pr-2.5 text-sm outline-none"
+            class="h-9 w-full rounded-md bg-transparent pr-3 text-sm outline-none"
             aria-invalid={fieldError("slug") ? true : undefined}
             aria-describedby="slug-description slug-error"
           />

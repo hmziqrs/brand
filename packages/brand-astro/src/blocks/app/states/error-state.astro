@@ -76,17 +76,17 @@ const headingClass = size === "compact" ? "text-sm font-medium" : titleSizes[siz
       data-slot="error-state"
       data-kind={kind}
       data-retrying={retrying ? "true" : undefined}
-      class={cn("flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5", className)}
+      class={cn("flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2", className)}
       {...rest}
     >
-      <Icon class={cn("lucide size-4.5 shrink-0", d.iconClass)} aria-hidden="true" />
+      <Icon class={cn("lucide size-5 shrink-0", d.iconClass)} aria-hidden="true" />
       <p class={headingClass}>{heading}</p>
       {retry ? (
         <Button type="button" variant="link" size="sm" class="h-auto p-0" data-retry>
           <span data-retry-idle class={retrying ? "hidden" : undefined}>
             Try again
           </span>
-          <span data-retry-busy class={cn("inline-flex items-center gap-1.5", !retrying && "hidden")}>
+          <span data-retry-busy class={cn("inline-flex items-center gap-2", !retrying && "hidden")}>
             Trying again…
           </span>
         </Button>
@@ -120,7 +120,7 @@ const headingClass = size === "compact" ? "text-sm font-medium" : titleSizes[siz
               <span data-retry-idle class={retrying ? "hidden" : undefined}>
                 Try again
               </span>
-              <span data-retry-busy class={cn("inline-flex items-center gap-1.5", !retrying && "hidden")}>
+              <span data-retry-busy class={cn("inline-flex items-center gap-2", !retrying && "hidden")}>
                 <LoaderCircle class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
                 Trying again…
               </span>

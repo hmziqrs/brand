@@ -11,7 +11,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<Prose class="max-w-[46rem] px-6 py-8 text-[0.9375rem]">
+	<Prose class="max-w-[46rem] px-6 py-8 text-sm">
 		<DocsBlocks blocks={gpuiQueryDocs.pages['getting-started/installation'].blocks} prefix="blocks" html={(s) => s} />
 		<DocsBlocks blocks={claudeMultiDocs.pages['getting-started'].blocks} prefix="blocks-install" html={(s) => s} />
 	</Prose>

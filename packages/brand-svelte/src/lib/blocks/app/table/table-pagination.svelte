@@ -43,7 +43,7 @@
 					aria-label="Rows per page"
 					value={String(pageSize)}
 					onchange={(event) => event.currentTarget.form?.requestSubmit()}
-					class="h-8 appearance-none rounded-md border border-border bg-background pr-7 pl-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3"
+					class="h-8 appearance-none rounded-md border border-border bg-background pr-7 pl-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3"
 				>
 					{#each pageSizes as size (size)}
 						<option value={size}>{size} per page</option>

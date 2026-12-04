@@ -70,17 +70,17 @@ pub fn view(users: &Query<Vec<User>>) -> impl IntoElement {
 		installLabel="Clone it"
 	>
 		{#snippet eyebrow()}
-			<a href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange">New</Tag>v0.3.0 released<ArrowRight class="lucide size-3.5" /></a>
+			<a href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange">New</Tag>v0.3.0 released<ArrowRight class="lucide size-4" /></a>
 		{/snippet}
 		{#snippet actions()}
 			<Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
 			<Button href="#" size="lg" variant="outline">Read the docs</Button>
 		{/snippet}
 		{#snippet note()}
-			<div class="flex flex-wrap items-center gap-2.5">
-				<ul aria-label="Platforms" class="flex flex-wrap gap-2.5">
+			<div class="flex flex-wrap items-center gap-3">
+				<ul aria-label="Platforms" class="flex flex-wrap gap-3">
 					{#each platforms as p (p.name)}
-						<Glass as="li" variant="clear" class="flex h-10 items-center gap-2.5 rounded-full px-4 text-[15px] font-medium text-foreground"><BrandIcon icon={p.icon} class="size-4" />{p.name}</Glass>
+						<Glass as="li" variant="clear" class="flex h-10 items-center gap-3 rounded-full px-4 text-sm font-medium text-foreground"><BrandIcon icon={p.icon} class="size-4" />{p.name}</Glass>
 					{/each}
 				</ul>
 				<Button href="#" variant="link" size="sm" class="px-1">Build requirements<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>

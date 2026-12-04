@@ -114,7 +114,7 @@
 				id="edit-role"
 				name="role"
 				bind:value={editRole}
-				class="h-9 rounded-md border border-border bg-background px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+				class="h-9 rounded-md border border-border bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
 			>
 				{#each ROLES as role (role)}
 					<option value={role}>{role}</option>

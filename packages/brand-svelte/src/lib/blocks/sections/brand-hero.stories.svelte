@@ -33,7 +33,7 @@
 	<BrandHero title="Software that ships. Not demos." accent="ships. Not demos." lede="A small studio. We build web, mobile and desktop software, carefully." panel>
 		{#snippet stage()}<MaterialGrid />{/snippet}
 		{#snippet eyebrow()}
-			<span class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-1.5 text-sm font-medium text-foreground"><span class="text-primary">›</span>example.dev · studio</span>
+			<span class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-2 text-sm font-medium text-foreground"><span class="text-primary">›</span>example.dev · studio</span>
 		{/snippet}
 		{#snippet actions()}
 			<Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
@@ -41,7 +41,7 @@
 		{/snippet}
 		{#snippet meta()}
 			<Glass variant="smoke" class="inline-flex max-w-full flex-wrap items-center gap-x-5 gap-y-2 rounded-xl px-4 py-3 font-mono text-xs text-foreground">
-				<span class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-success"></span>Available for new projects</span>
+				<span class="flex items-center gap-2"><span class="size-2 rounded-full bg-success"></span>Available for new projects</span>
 				<span class="hidden h-4 w-px bg-border sm:block"></span>
 				<span class="flex flex-wrap gap-x-3 gap-y-1 text-foreground/75">{#each stack as s (s)}<span>{s}</span>{/each}</span>
 			</Glass>

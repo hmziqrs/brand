@@ -123,12 +123,12 @@
 		<div data-slot="nav-bar-announcement" class="relative bg-cover bg-center" style:background-image={`url(${poster})`}>
 			<Container {size} class="relative flex h-10 items-center justify-center pr-14">
 				<a href={announcement.href} class="dark inline-flex max-w-full items-center gap-2 rounded-full bg-background/85 px-3 py-1 text-xs text-foreground backdrop-blur-md hover:underline">
-					<span aria-hidden="true" class="size-1.5 shrink-0 bg-primary"></span>
+					<span aria-hidden="true" class="size-2 shrink-0 bg-primary"></span>
 					<span class="truncate">{announcement.text}</span>
-					<ArrowRight class="lucide size-3.5 shrink-0" />
+					<ArrowRight class="lucide size-4 shrink-0" />
 				</a>
 				<button type="button" aria-label={t.nav.closeAnnouncement} onclick={dismiss} class="dark absolute right-6 grid size-7 place-items-center rounded-full bg-background/70 text-foreground backdrop-blur-md hover:bg-background/90">
-					<X class="lucide size-3.5" />
+					<X class="lucide size-4" />
 				</button>
 			</Container>
 		</div>
@@ -137,7 +137,7 @@
 
 {#snippet nav(list: NavLink[], align: "start" | "end" = "start", label = t.nav.main)}
 	<NavigationMenu.Root aria-label={label} class="hidden md:flex" viewport={false}>
-		<NavigationMenu.List class={cn("gap-0.5", align === "end" && "justify-end")}>
+		<NavigationMenu.List class={cn("gap-1", align === "end" && "justify-end")}>
 			{#each list as link (link.label)}
 				{@const items = childrenOf(link)}
 				<NavigationMenu.Item>
@@ -149,10 +149,10 @@
 									<li>
 										<NavigationMenu.Link href={item.href} class="block rounded-lg p-3 hover:bg-foreground/5 focus:bg-foreground/5">
 											<span class="flex items-center gap-2 text-sm text-foreground">
-												{#if item.icon}<item.icon class="lucide size-4 shrink-0 text-primary" />{:else}<i class="size-1.5 shrink-0 bg-primary" aria-hidden="true"></i>{/if}
+												{#if item.icon}<item.icon class="lucide size-4 shrink-0 text-primary" />{:else}<i class="size-2 shrink-0 bg-primary" aria-hidden="true"></i>{/if}
 												{item.label}
 											</span>
-											{#if item.description}<span class="mt-1 block text-[0.8125rem] leading-snug text-muted-foreground">{item.description}</span>{/if}
+											{#if item.description}<span class="mt-1 block text-sm leading-snug text-muted-foreground">{item.description}</span>{/if}
 										</NavigationMenu.Link>
 									</li>
 								{/each}
@@ -197,7 +197,7 @@
 									{#each items as item (item.label)}
 										<a href={item.href} onclick={() => (open = false)} class="rounded-md px-2 py-2 hover:bg-foreground/8">
 											<span class="block text-sm">{item.label}</span>
-											{#if item.description}<span class="mt-0.5 block text-xs leading-snug text-muted-foreground">{item.description}</span>{/if}
+											{#if item.description}<span class="mt-1 block text-xs leading-snug text-muted-foreground">{item.description}</span>{/if}
 										</a>
 									{/each}
 								</div>

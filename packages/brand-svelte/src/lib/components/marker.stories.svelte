@@ -10,7 +10,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<p class="flex items-center gap-2.5 text-sm text-muted-foreground">
+	<p class="flex items-center gap-3 text-sm text-muted-foreground">
 		<Marker class="text-primary" />
 		Free and open source. MIT or Apache-2.0.
 	</p>
@@ -18,15 +18,15 @@
 
 <Story name="Filled" asChild>
 	<ul class="flex flex-col gap-2">
-		<li class="flex items-center gap-2.5">
+		<li class="flex items-center gap-3">
 			<Marker filled class="text-primary" />
 			Installation
 		</li>
-		<li class="flex items-center gap-2.5 text-muted-foreground">
+		<li class="flex items-center gap-3 text-muted-foreground">
 			<Marker class="text-border" />
 			Quick start
 		</li>
-		<li class="flex items-center gap-2.5 text-muted-foreground">
+		<li class="flex items-center gap-3 text-muted-foreground">
 			<Marker class="text-border" />
 			Queries
 		</li>

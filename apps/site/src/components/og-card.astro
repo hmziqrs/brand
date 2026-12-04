@@ -25,9 +25,9 @@ const hasGraphic = html.trim().replace(/<!--.*?-->/g, "") !== "";
     <div class:list={["og-card relative isolate flex overflow-hidden bg-background text-foreground", tone === "orange" && "band-orange"]}>
       {tone === "orange" && <BandArcs />}
       <div class="og-words relative flex h-full flex-col justify-between">
-        <Wordmark name="hmziq" class="text-[44px]" />
+        <Wordmark name="hmziq" class="text-5xl" />
         <h1 class="og-headline font-medium text-balance">{title}</h1>
-        <p class="text-[26px] text-muted-foreground">brand.hmziq.rs</p>
+        <p class="text-xl md:text-2xl text-muted-foreground">brand.hmziq.rs</p>
       </div>
       {hasGraphic ? <Fragment set:html={html} /> : <div class="og-rings"><Rings seed={slug} /></div>}
     </div>

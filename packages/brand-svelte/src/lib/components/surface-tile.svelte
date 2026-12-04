@@ -52,7 +52,7 @@
 	<span class="relative flex items-start justify-between gap-4 rounded-xl bg-background p-4">
 		<span class="min-w-0">
 			<span class="block text-lg font-medium tracking-tight text-foreground">{title}</span>
-			<span class="mt-1 block text-[15px] leading-snug text-foreground/80">{body}</span>
+			<span class="mt-1 block text-sm leading-snug text-foreground/80">{body}</span>
 		</span>
 		<span class="flex shrink-0 items-center gap-2">
 			{#if tag}<Tag class="hidden sm:inline-flex">{tag}</Tag>{/if}

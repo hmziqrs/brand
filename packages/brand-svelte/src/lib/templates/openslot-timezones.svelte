@@ -63,7 +63,7 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="border-t px-5 py-3 text-[0.8125rem] text-muted-foreground" aria-live="polite">
+		<p class="border-t px-5 py-3 text-sm text-muted-foreground" aria-live="polite">
 			{hidden ? `${hidden} of ${slots.length} times fall at night in ${city}, so your guest never sees them.` : `Every time works in ${city}. Your guest sees all ${slots.length}.`}
 		</p>
 	</div>

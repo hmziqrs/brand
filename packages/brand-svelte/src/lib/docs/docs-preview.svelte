@@ -19,7 +19,7 @@
 	const lines = $derived(tokenize(code, "svelte"));
 
 	const button =
-		"flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-bold text-muted-foreground transition-colors hover:bg-primary/14 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
+		"flex h-7 items-center gap-2 rounded-md px-3 text-xs font-bold text-muted-foreground transition-colors hover:bg-primary/14 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
 
 	function copy() {
 		navigator.clipboard?.writeText(code).then(
@@ -33,31 +33,31 @@
 </script>
 
 <section data-preview class={cn("flex flex-col", className)}>
-	<div class="mt-[9px] overflow-hidden rounded-[10px] border border-border bg-background shadow-[0_2px_5px_rgba(0,0,0,0.2)]">
+	<div class="mt-2 overflow-hidden rounded-[10px] border border-border bg-background shadow-[0_2px_5px_rgba(0,0,0,0.2)]">
 		{#if story}
-			<div class="flex h-10 items-center justify-between gap-4 border-b border-border px-3.5">
+			<div class="flex h-10 items-center justify-between gap-4 border-b border-border px-4">
 				<span class="text-xs font-medium text-foreground">{story}</span>
-				<span class="rounded-md border border-border px-1.5 py-px font-mono text-[10px] leading-4 text-muted-foreground">
+				<span class="rounded-md border border-border px-2 py-px font-mono text-xs leading-4 text-muted-foreground">
 					svelte
 				</span>
 			</div>
 		{/if}
-		<div class="bg-background p-8 px-[22px]"><div class="p-2">{@render children()}</div></div>
+		<div class="bg-background p-8 px-6"><div class="p-2">{@render children()}</div></div>
 		{#if open}
-			<pre class="overflow-x-auto p-5 font-mono text-[13px] leading-[19px] text-foreground"><code>{#each lines as line, i (i)}<CodeTokens {line} />{#if i < lines.length - 1}{"\n"}{/if}{/each}</code></pre>
+			<pre class="overflow-x-auto p-5 font-mono text-sm leading-[19px] text-foreground"><code>{#each lines as line, i (i)}<CodeTokens {line} />{#if i < lines.length - 1}{"\n"}{/if}{/each}</code></pre>
 		{/if}
 	</div>
-	<div class="mb-[20px] flex h-10 items-center gap-1.5">
+	<div class="mb-5 flex h-10 items-center gap-2">
 		<button type="button" class={button} onclick={() => (open = !open)}>
-			<CodeXml class="lucide size-3.5" />
+			<CodeXml class="lucide size-4" />
 			{open ? "Hide code" : "Show code"}
 		</button>
 		<button type="button" class={button} onclick={copy}>
 			{#if copied}
-				<Check class="lucide size-3.5" />
+				<Check class="lucide size-4" />
 			{:else}
 				<svg
-					class="lucide size-3.5"
+					class="lucide size-4"
 					viewBox="0 0 14 15"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"

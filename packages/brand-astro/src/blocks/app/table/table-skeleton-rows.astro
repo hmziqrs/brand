@@ -19,7 +19,7 @@ const widths = columns.map((width) => `width: ${width}`);
   Array.from({ length: rows }).map(() => (
     <TableRow data-slot="table-skeleton-rows" class={className} aria-hidden="true" {...rest}>
       {widths.map((width) => (
-        <td style={width} class="px-4 py-3.5">
+        <td style={width} class="px-4 py-4">
           <Skeleton class="h-4 w-full" />
         </td>
       ))}

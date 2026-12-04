@@ -8,5 +8,5 @@ const pages = ["wall", "one", "swap", "pairs"] as const;
 ---
 
 <nav aria-label="Versions of this page" class="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 gap-1 rounded-lg border bg-background p-1 text-sm">
-  {pages.map((page, i) => <a href={`/variant/pain/${page}/`} aria-current={page === current ? "page" : undefined} class="rounded-md px-3 py-1.5 whitespace-nowrap text-muted-foreground hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground">{i + 1} {page}</a>)}
+  {pages.map((page, i) => <a href={`/variant/pain/${page}/`} aria-current={page === current ? "page" : undefined} class="rounded-md px-3 py-2 whitespace-nowrap text-muted-foreground hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground">{i + 1} {page}</a>)}
 </nav>

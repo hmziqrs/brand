@@ -35,7 +35,7 @@ const range = (["7", "30", "90"] as Range[]).find((value) => value === Astro.url
                 <SkeletonStats count={4} />
                 <div class="grid gap-3 sm:grid-cols-3">
                   {Array.from({ length: 3 }).map(() => (
-                    <div class="flex flex-col gap-2.5 rounded-xl border border-border px-4 py-4">
+                    <div class="flex flex-col gap-3 rounded-xl border border-border px-4 py-4">
                       <Skeleton class="h-4 w-24" />
                       <Skeleton class="h-4 w-32" />
                     </div>

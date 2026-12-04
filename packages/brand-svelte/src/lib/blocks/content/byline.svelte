@@ -30,7 +30,7 @@
 		<span class="mx-1 h-6 w-px bg-border" aria-hidden="true"></span>
 		{#each links as l (l.href)}
 			<a href={l.href} target="_blank" rel="noopener" aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-full text-foreground/75 hover:text-foreground">
-				{#if logos[l.label]}<BrandIcon icon={logos[l.label]} class={l.label === "X" ? "size-3.5" : "size-4"} />{:else}<Link class="lucide size-4" />{/if}
+				{#if logos[l.label]}<BrandIcon icon={logos[l.label]} class={l.label === "X" ? "size-4" : "size-4"} />{:else}<Link class="lucide size-4" />{/if}
 			</a>
 		{/each}
 	{/if}

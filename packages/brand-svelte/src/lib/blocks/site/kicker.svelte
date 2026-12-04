@@ -4,4 +4,4 @@
 	let { class: className, children }: { class?: string; children?: import("svelte").Snippet } = $props();
 </script>
 
-<p class={cn("text-[0.8125rem] text-muted-foreground", className)}>{@render children?.()}</p>
+<p class={cn("text-sm text-muted-foreground", className)}>{@render children?.()}</p>

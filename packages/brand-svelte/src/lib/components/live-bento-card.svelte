@@ -40,7 +40,7 @@
 </script>
 
 <section bind:this={root} data-slot="live-bento-card" data-preset={preset} data-glass-enabled={glass} data-playback={playback} data-index={index} data-instant={instant} aria-roledescription="carousel" aria-label={label} class={cn(className)}>
-  {#if scenes.length > 0}<div class="live-carousel-top"><Glass variant="frost" class="rounded-full"><Button variant="ghost" size="icon-sm" data-carousel-toggle class="size-11 rounded-full text-foreground" aria-label={playback === "running" || playback === "waiting" ? "Pause carousel" : "Play carousel"} onclick={() => { instant = false; controller?.toggle(); }}>{#if playback === "running" || playback === "waiting"}<Pause class="lucide size-3.5" />{:else}<Play class="lucide size-3.5" />{/if}</Button></Glass></div>{/if}
+  {#if scenes.length > 0}<div class="live-carousel-top"><Glass variant="frost" class="rounded-full"><Button variant="ghost" size="icon-sm" data-carousel-toggle class="size-11 rounded-full text-foreground" aria-label={playback === "running" || playback === "waiting" ? "Pause carousel" : "Play carousel"} onclick={() => { instant = false; controller?.toggle(); }}>{#if playback === "running" || playback === "waiting"}<Pause class="lucide size-4" />{:else}<Play class="lucide size-4" />{/if}</Button></Glass></div>{/if}
   <div class="live-carousel-stage">
     {#each scenes as scene, i (scene.id)}
       <div class="live-carousel-scene" data-type={scene.type} data-surface={glass && scene.type !== "text" ? "glass" : "plain"} data-current={i === index} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${scenes.length}`} aria-hidden={i !== index}>

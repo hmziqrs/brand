@@ -26,7 +26,7 @@
 </script>
 
 <Head data-slot="sortable-head" aria-sort={ariaSort} class={cn("text-foreground", className)} {...rest}>
-	<span class="flex items-center gap-2.5">
+	<span class="flex items-center gap-3">
 		{#if leading}
 			{@render leading()}
 		{/if}
@@ -35,7 +35,7 @@
 			class="inline-flex items-center gap-1 rounded-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			{label}
-			<Icon class="lucide size-3.5 text-muted-foreground" aria-hidden="true" />
+			<Icon class="lucide size-4 text-muted-foreground" aria-hidden="true" />
 		</a>
 	</span>
 </Head>

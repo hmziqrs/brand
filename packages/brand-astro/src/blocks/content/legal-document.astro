@@ -74,7 +74,7 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
             {doc.ask && <p class={cn(recipes.type.body, recipes.measure)}>{doc.ask}</p>}
             {
               (doc.close || Astro.slots.has("aside")) && (
-                <div class="flex flex-wrap gap-2.5">
+                <div class="flex flex-wrap gap-3">
                   {
                     doc.close && (
                       <ButtonLink
@@ -100,7 +100,7 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
                   class={cn("inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
                 >
                   Every change to this page
-                  {external(doc.history) && <ArrowUpRight class="size-3.5" aria-hidden="true" />}
+                  {external(doc.history) && <ArrowUpRight class="size-4" aria-hidden="true" />}
                 </a>
               )
             }

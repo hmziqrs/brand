@@ -36,13 +36,13 @@
 		<ul class="flex flex-col pb-2">
 			{#each items.filter((i) => i.day === day) as n (n.id)}
 				<li>
-					<a href={n.href ?? "#"} class="group flex gap-3 px-4 py-2.5 transition-colors outline-none hover:bg-foreground/5 focus-visible:bg-foreground/5">
-						<span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md border text-muted-foreground [&_svg]:size-4">{#if n.icon}<n.icon class="lucide" />{/if}</span>
-						<span class="flex min-w-0 flex-1 flex-col gap-0.5">
+					<a href={n.href ?? "#"} class="group flex gap-3 px-4 py-3 transition-colors outline-none hover:bg-foreground/5 focus-visible:bg-foreground/5">
+						<span class="mt-1 grid size-7 shrink-0 place-items-center rounded-md border text-muted-foreground [&_svg]:size-4">{#if n.icon}<n.icon class="lucide" />{/if}</span>
+						<span class="flex min-w-0 flex-1 flex-col gap-1">
 							<span class={cn("text-sm", n.unread ? "font-medium text-foreground" : "text-muted-foreground")}>{n.title}</span>
-							{#if n.body}<span class="truncate text-[0.8125rem] text-muted-foreground">{n.body}</span>{/if}
+							{#if n.body}<span class="truncate text-sm text-muted-foreground">{n.body}</span>{/if}
 						</span>
-						<span class="flex shrink-0 flex-col items-end gap-1.5 text-xs text-muted-foreground">
+						<span class="flex shrink-0 flex-col items-end gap-2 text-xs text-muted-foreground">
 							{n.at}
 							{#if n.unread}<Marker filled class="text-primary" /><span class="sr-only">Unread</span>{/if}
 						</span>

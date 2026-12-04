@@ -1884,7 +1884,7 @@ follow-up verification's findings are fixed:
   page actually shows.
 - The members page's confirm dialog had an sr-only trigger button that
   stayed a 22×36 invisible focusable control: Starwind Button's base
-  `h-9`/`px-2.5` utilities override `sr-only`'s 1px sizing in the cascade.
+  `h-9`/`px-3` utilities override `sr-only`'s 1px sizing in the cascade.
   The trigger is a plain button now — truly sr-only, and out of the tab
   order (`tabindex="-1"`), since only the page's own script ever clicks it;
   a keyboard reader reaches the confirm through the row's own visible

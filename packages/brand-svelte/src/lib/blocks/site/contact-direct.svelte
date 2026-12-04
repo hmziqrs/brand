@@ -26,13 +26,13 @@
 		<div class="min-w-0">
 			<h1 class="text-title font-semibold text-foreground">{data.title}</h1>
 			<p class="mt-8 max-w-[34rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{data.lede}</p>
-			<OutlineCard class="mt-10 w-full max-w-[30rem] flex-row items-center gap-4 px-5 py-4.5">
+			<OutlineCard class="mt-10 w-full max-w-[30rem] flex-row items-center gap-4 px-5 py-5">
 				{#if symbol}<Mark {symbol} size={56} />{/if}
-				<div class="flex min-w-0 flex-col gap-1.5">
+				<div class="flex min-w-0 flex-col gap-2">
 					<b class="font-medium">{data.person.name}</b>
-					<span class="text-[0.875rem] text-foreground/80">
+					<span class="text-sm text-foreground/80">
 						{data.person.role} · {data.person.years} ·
-						<a href={data.person.cv} target="_blank" rel="noreferrer" class="inline-flex items-center gap-0.5 text-primary underline underline-offset-3">CV<ArrowUpRight class="lucide size-3.5" /></a>
+						<a href={data.person.cv} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-primary underline underline-offset-3">CV<ArrowUpRight class="lucide size-4" /></a>
 					</span>
 					<Tag tone="green" marker>{data.person.status}</Tag>
 				</div>

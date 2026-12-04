@@ -31,7 +31,7 @@ const parts = !accent || at < 0 ? { lead: title, hit: "", tail: "" } : { lead: t
           <div class="flex flex-wrap gap-2">
             {tags.map((t) => <Tag tone={t.tone}>{t.label}</Tag>)}
           </div>
-          {lede && <p class="max-w-[30rem] text-[1.15rem] leading-snug text-foreground">{lede}</p>}
+          {lede && <p class="max-w-[30rem] text-lg leading-snug text-foreground">{lede}</p>}
         </div>
       )
     }

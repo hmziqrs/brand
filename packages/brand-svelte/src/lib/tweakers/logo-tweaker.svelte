@@ -404,20 +404,20 @@
 {/snippet}
 
 {#snippet materialGroup()}
-	<div class="flex flex-col gap-2.5">
+	<div class="flex flex-col gap-3">
 		<div class="flex items-baseline justify-between gap-4 text-sm">
 			<span class="text-muted-foreground">Material</span>
-			<span class="font-mono text-[0.8125rem]">{look.material}</span>
+			<span class="font-mono text-sm">{look.material}</span>
 		</div>
 		<div class="grid grid-cols-4 gap-2">
 			<button type="button" aria-pressed={look.material === "none"} onclick={() => set({ material: "none" })} class={swatch}>
 				<span class="grid aspect-square w-full place-items-center bg-muted text-xs text-muted-foreground">None</span>
-				<span class="block truncate px-1.5 py-1 text-[0.6875rem]">Plain color</span>
+				<span class="block truncate px-2 py-1 text-xs">Plain color</span>
 			</button>
 			{#each allMaterials ? brandFirst : brandMaterials as id (id)}
 				<button type="button" aria-pressed={look.material === id} title={materialName(id)} onclick={() => set({ material: id })} class={swatch}>
 					<img src={shaderPosters[id]?.src} alt="" width="960" height="600" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
-					<span class="block truncate px-1.5 py-1 text-[0.6875rem]">{materialName(id)}</span>
+					<span class="block truncate px-2 py-1 text-xs">{materialName(id)}</span>
 				</button>
 			{/each}
 		</div>

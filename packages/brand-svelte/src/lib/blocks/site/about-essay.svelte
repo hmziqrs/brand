@@ -65,8 +65,8 @@
 				<div class="flex min-w-0 flex-col gap-6">
 					<p class="text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-foreground">{w.body}</p>
 					<div class="flex flex-wrap gap-3">
-						<ButtonLink {href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-1.5 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
-						<ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-1.5 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
+						<ButtonLink {href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
+						<ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
 					</div>
 				</div>
 			</div>

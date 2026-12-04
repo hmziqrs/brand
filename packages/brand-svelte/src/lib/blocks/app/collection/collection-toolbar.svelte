@@ -79,7 +79,7 @@
 	{#if selection}
 		{@render selection()}
 	{:else}
-		<div class="flex min-h-14 flex-col gap-2.5 rounded-xl border border-border px-3 py-2 sm:flex-row sm:items-center">
+		<div class="flex min-h-14 flex-col gap-3 rounded-xl border border-border px-3 py-2 sm:flex-row sm:items-center">
 			{#if search}
 				<div class="relative w-full sm:w-60">
 					<Search class="lucide pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
@@ -119,10 +119,10 @@
 				{/if}
 				<span class="flex items-center gap-2 sm:ml-auto">
 					{#if count}
-						<span class="flex items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground">
+						<span class="flex items-center gap-2 text-sm whitespace-nowrap text-muted-foreground">
 							{#if busy}
 								<span class="sr-only" role="status">Updating results</span>
-								<Loader2 class="lucide size-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+								<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
 							{/if}
 							{@render count()}
 						</span>

@@ -36,12 +36,12 @@
 					<Sun class="lucide size-4" />ow on
 				</button>
 			</div>
-			<p aria-live="polite" class="flex items-center gap-2.5 text-2xl font-medium tracking-tight">
+			<p aria-live="polite" class="flex items-center gap-3 text-2xl font-medium tracking-tight">
 				<StatusRing state={awake ? "on" : "off"} color="var(--foreground)" />{awake ? "Staying awake" : "Free to sleep"}
 			</p>
 			<dl class="flex flex-col divide-y border-y text-sm">
 				{#each rows as row (row.label)}
-					<div class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-2.5">
+					<div class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-3">
 						<dt class="text-muted-foreground">{row.label}</dt>
 						<dd>{row.value}</dd>
 					</div>

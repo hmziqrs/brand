@@ -24,10 +24,10 @@
 	aria-hidden="true"
 >
 	{#each Array.from({ length: count }) as _, i (i)}
-		<div class="flex flex-col gap-2.5 rounded-xl border border-border px-4 py-4">
+		<div class="flex flex-col gap-3 rounded-xl border border-border px-4 py-4">
 			<Skeleton class="h-5 w-24" />
 			<Skeleton class="h-8 w-20" />
-			<div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+			<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
 				<Skeleton class="h-4 w-14" />
 				<Skeleton class="h-4 w-20" />
 			</div>

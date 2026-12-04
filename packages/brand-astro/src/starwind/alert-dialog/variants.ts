@@ -41,7 +41,7 @@ export const alertDialogAction = tv({
 
 export const alertDialogActionAsChild = tv({
   base: [
-    "inline-flex items-center justify-center gap-1.5 rounded-md font-medium whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "transition-all outline-none focus-visible:ring-3",
     "disabled:pointer-events-none disabled:opacity-50",
@@ -61,11 +61,11 @@ export const alertDialogActionAsChild = tv({
       error: "bg-error/10 text-error hover:bg-error/20 focus-visible:ring-error/20 dark:bg-error/20 dark:hover:bg-error/30 dark:focus-visible:ring-error/40",
     },
     size: {
-      sm: "h-9 px-4 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5",
-      md: "h-11 px-5 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4.5",
+      sm: "h-9 px-4 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-4",
+      md: "h-11 px-5 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-5",
       lg: "h-12 px-8 text-lg has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5",
-      "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-3.5",
-      icon: "size-11 [&_svg:not([class*='size-'])]:size-4.5",
+      "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-4",
+      icon: "size-11 [&_svg:not([class*='size-'])]:size-5",
       "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
     },
   },
@@ -81,7 +81,7 @@ export const alertDialogCancel = tv({
 
 export const alertDialogCancelAsChild = tv({
   base: [
-    "inline-flex items-center justify-center gap-1.5 rounded-md font-medium whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "transition-all outline-none focus-visible:ring-3",
     "disabled:pointer-events-none disabled:opacity-50",
@@ -101,11 +101,11 @@ export const alertDialogCancelAsChild = tv({
       error: "bg-error/10 text-error hover:bg-error/20 focus-visible:ring-error/20 dark:bg-error/20 dark:hover:bg-error/30 dark:focus-visible:ring-error/40",
     },
     size: {
-      sm: "h-9 px-4 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5",
-      md: "h-11 px-5 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4.5",
+      sm: "h-9 px-4 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-4",
+      md: "h-11 px-5 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-5",
       lg: "h-12 px-8 text-lg has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5",
-      "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-3.5",
-      icon: "size-11 [&_svg:not([class*='size-'])]:size-4.5",
+      "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-4",
+      icon: "size-11 [&_svg:not([class*='size-'])]:size-5",
       "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
     },
   },

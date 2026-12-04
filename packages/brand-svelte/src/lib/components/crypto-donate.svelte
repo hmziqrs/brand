@@ -59,8 +59,8 @@
 
 {#snippet head(big = false)}
 	<p class={type.kicker}>{kicker}</p>
-	<h3 class={cn("mt-5 font-medium", big ? "text-4xl leading-[1.02] tracking-[-0.04em] md:text-[3.25rem]" : "text-[1.75rem] leading-tight tracking-[-0.03em]")}>{title}</h3>
-	<p class={cn("mt-3 max-w-[34rem] leading-snug text-foreground/85", big ? "text-lg" : "text-[1rem]")}>{intro}</p>
+	<h3 class={cn("mt-5 font-medium", big ? "text-4xl leading-[1.02] tracking-[-0.04em] md:text-5xl" : "text-3xl leading-tight tracking-[-0.03em]")}>{title}</h3>
+	<p class={cn("mt-3 max-w-[34rem] leading-snug text-foreground/85", big ? "text-lg" : "text-base")}>{intro}</p>
 {/snippet}
 
 {#snippet noteLine()}
@@ -95,7 +95,7 @@
 	<section data-slot="crypto-donate" data-variant="compact" class={cn("flex w-full max-w-[24rem] min-w-0 flex-col gap-5 rounded-2xl p-6 ring-1 ring-foreground/10", className)}>
 		<div>
 			<p class={type.kicker}>{kicker}</p>
-			<h3 class="mt-4 text-[1.375rem] leading-tight font-medium tracking-[-0.02em]">{title}</h3>
+			<h3 class="mt-4 text-xl md:text-2xl leading-tight font-medium tracking-[-0.02em]">{title}</h3>
 		</div>
 		<Popover.Root bind:open={picker}>
 			<Popover.Trigger
@@ -153,22 +153,22 @@
 							rowsOpen = !(rowsOpen && c.id === s.coin.id);
 							s.pick(c.id);
 						}}
-						class="grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-3.5 px-1 py-4 text-left outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:grid-cols-[2.5rem_10rem_minmax(0,1fr)_auto]"
+						class="grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 px-1 py-4 text-left outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:grid-cols-[2.5rem_10rem_minmax(0,1fr)_auto]"
 					>
 						<span class={cn("grid size-10 place-items-center rounded-[22%] border", open && "border-primary/60 text-primary")}><BrandIcon icon={c.icon} class="size-4" /></span>
 						<span class="flex flex-col">
 							<b class="font-medium">{c.name}</b>
 							<span class="font-mono text-xs text-muted-foreground">{c.ticker}</span>
 						</span>
-						<span class="hidden min-w-0 flex-wrap gap-1.5 sm:flex">
+						<span class="hidden min-w-0 flex-wrap gap-2 sm:flex">
 							{#each c.routes as r (r.chain.id)}
-								<span class="inline-flex h-5 items-center gap-1 rounded-4xl bg-secondary px-2 text-xs font-medium whitespace-nowrap text-secondary-foreground"><BrandIcon icon={r.chain.icon} class="size-2.5" />{r.chain.name}</span>
+								<span class="inline-flex h-5 items-center gap-1 rounded-4xl bg-secondary px-2 text-xs font-medium whitespace-nowrap text-secondary-foreground"><BrandIcon icon={r.chain.icon} class="size-3" />{r.chain.name}</span>
 							{/each}
 						</span>
 						<ChevronDown class={cn("lucide size-4 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-180 text-primary")} />
 					</button>
 					{#if open}
-						<div class="grid gap-6 px-1 pt-2 pb-7 sm:grid-cols-[11rem_minmax(0,1fr)] sm:pl-[3.375rem]">
+						<div class="grid gap-6 px-1 pt-2 pb-7 sm:grid-cols-[11rem_minmax(0,1fr)] sm:pl-14">
 							<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrLabel} class="w-44 sm:w-full" />
 							<div class="flex min-w-0 flex-col gap-5">
 								<DonateChains state={s} />

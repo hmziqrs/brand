@@ -29,7 +29,7 @@
 		<ul class="divide-y text-sm">
 			{#each services as s (s.name)}
 				<li class="flex items-center gap-4 px-4 py-3">
-					<span class="font-mono text-[0.8125rem]">{s.name}</span>
+					<span class="font-mono text-sm">{s.name}</span>
 					<span class="text-muted-foreground">{s.what}</span>
 					<span class="ml-auto flex items-center gap-2"><StatusRing state={s.state} />{s.state === 'on' ? 'Live' : 'Stopped answering'}</span>
 				</li>

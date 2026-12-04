@@ -28,16 +28,16 @@
 
 <div data-slot="picture-grid" class={cn("flex min-w-0 flex-col gap-8", className)}>
 	{#if filter}
-		<div role="radiogroup" aria-label={filter} class="flex flex-wrap gap-1.5">
+		<div role="radiogroup" aria-label={filter} class="flex flex-wrap gap-2">
 			{#each groups as g (g)}
 				<button
 					type="button"
 					role="radio"
 					aria-checked={current === g}
 					onclick={() => (picked = g)}
-					class="group/pill inline-flex h-9 items-center gap-2 rounded-full px-4 text-[14px] text-foreground ring-1 ring-foreground/15 transition-colors outline-none not-aria-checked:hover:ring-foreground/35 focus-visible:ring-3 focus-visible:ring-ring/50 aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:ring-primary"
+					class="group/pill inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm text-foreground ring-1 ring-foreground/15 transition-colors outline-none not-aria-checked:hover:ring-foreground/35 focus-visible:ring-3 focus-visible:ring-ring/50 aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:ring-primary"
 				>
-					{g}<span class="font-mono text-[11px] text-muted-foreground group-aria-checked/pill:text-inherit group-aria-checked/pill:opacity-80">{count(g)}</span>
+					{g}<span class="font-mono text-xs text-muted-foreground group-aria-checked/pill:text-inherit group-aria-checked/pill:opacity-80">{count(g)}</span>
 				</button>
 			{/each}
 		</div>

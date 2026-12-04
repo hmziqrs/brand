@@ -36,7 +36,7 @@ const { item, picked = false, class: className } = Astro.props;
   )}
 >
   <span class="flex items-center justify-between gap-3">
-    <span class="grid size-10 shrink-0 place-items-center rounded-full text-[1.1rem] text-foreground ring-1 ring-foreground/15 transition-colors group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground group-aria-pressed:ring-primary">
+    <span class="grid size-10 shrink-0 place-items-center rounded-full text-base text-foreground ring-1 ring-foreground/15 transition-colors group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground group-aria-pressed:ring-primary">
       {
         item.icon ? (
           <BrandIcon icon={item.icon} class="size-[1em]" />
@@ -48,12 +48,12 @@ const { item, picked = false, class: className } = Astro.props;
     {item.tag && <Tag tone="orange">{item.tag}</Tag>}
   </span>
   <span class="flex flex-col gap-1">
-    <span class="text-[1.2rem] leading-tight font-medium tracking-[-0.02em] text-foreground">{item.title}</span>
-    {item.line && <span class="text-[0.875rem] leading-snug text-foreground/80">{item.line}</span>}
+    <span class="text-xl leading-tight font-medium tracking-[-0.02em] text-foreground">{item.title}</span>
+    {item.line && <span class="text-sm leading-snug text-foreground/80">{item.line}</span>}
   </span>
   {
     item.rows?.length ? (
-      <span class="mt-auto flex flex-col gap-2 text-[0.8125rem]">
+      <span class="mt-auto flex flex-col gap-2 text-sm">
         {item.rows.map((row) => (
           <span class="flex items-center justify-between gap-3">
             <span class="text-foreground/75">{row.label}</span>

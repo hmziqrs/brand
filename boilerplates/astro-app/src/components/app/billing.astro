@@ -71,16 +71,16 @@ const price = `$${billing.price.amount} per ${billing.price.per}`;
           {
             billing.invoices.map((invoice) => (
               <TableRow>
-                <TableCell class="px-2 py-3.5">{shortDate.format(new Date(invoice.date))}</TableCell>
-                <TableCell class="px-2 py-3.5">{invoice.amount}</TableCell>
-                <TableCell class="px-2 py-3.5">
+                <TableCell class="px-2 py-4">{shortDate.format(new Date(invoice.date))}</TableCell>
+                <TableCell class="px-2 py-4">{invoice.amount}</TableCell>
+                <TableCell class="px-2 py-4">
                   {invoice.status === "Paid" ? (
                     <Tag tone="success" marker>Paid</Tag>
                   ) : (
                     <Tag tone="warning">Due</Tag>
                   )}
                 </TableCell>
-                <TableCell class="px-2 py-3.5">
+                <TableCell class="px-2 py-4">
                   <Button variant="link" size="sm" class="h-auto p-0" href={`/app/settings/billing/invoices/${invoice.id}`}>
                     Download
                   </Button>

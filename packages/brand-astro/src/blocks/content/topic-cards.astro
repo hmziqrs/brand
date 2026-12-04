@@ -56,11 +56,11 @@ const facts = (s: TopicShelf) => `${s.count === 1 ? t.post : t.posts}${s.minutes
           <span class="flex items-center justify-between gap-3">
             <Tag tone={toneOf(s)}>{site.topicLabel(s.topic)}</Tag>
           </span>
-          <span class="mt-auto flex items-baseline gap-2.5">
+          <span class="mt-auto flex items-baseline gap-3">
             <span class:list={["font-medium text-foreground", size === "sm" ? "text-3xl" : "text-figure"]}>{s.count}</span>
             <span class="text-sm text-muted-foreground">{facts(s)}</span>
           </span>
-          {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-[0.9375rem] leading-[1.3] text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>}
+          {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm leading-[1.3] text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>}
         </a>
       ) : (
         <button type="button" data-topic={s.topic} aria-pressed={value === s.topic ? "true" : "false"} class={cn(card, "aria-pressed:ring-primary/70")}>
@@ -70,11 +70,11 @@ const facts = (s: TopicShelf) => `${s.count === 1 ? t.post : t.posts}${s.minutes
               {t.showing}
             </span>
           </span>
-          <span class="mt-auto flex items-baseline gap-2.5">
+          <span class="mt-auto flex items-baseline gap-3">
             <span class:list={["font-medium text-foreground", size === "sm" ? "text-3xl" : "text-figure"]}>{s.count}</span>
             <span class="text-sm text-muted-foreground">{facts(s)}</span>
           </span>
-          {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-[0.9375rem] leading-[1.3] text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>}
+          {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm leading-[1.3] text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>}
         </button>
       ),
     )

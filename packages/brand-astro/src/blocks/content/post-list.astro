@@ -133,7 +133,7 @@ const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
                 class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
               >
                 <span class={cn("text-sm", recipes.type.number)}>{String(post.number ?? i + 1).padStart(2, "0")}</span>
-                <span class="text-[1.25rem] leading-snug font-medium text-balance text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline sm:text-[1.5rem]">{post.title}</span>
+                <span class="text-xl leading-snug font-medium text-balance text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline sm:text-xl md:text-2xl">{post.title}</span>
                 <PostMeta post={post} tone={tone} link={false} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
               </a>
             </li>
@@ -164,26 +164,26 @@ const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   ) : (
     <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)} {...rest}>
       {!none && (
-        <ul class={cn("flex flex-col border-t", variant === "archive" && "text-[0.9375rem]")}>
+        <ul class={cn("flex flex-col border-t", variant === "archive" && "text-sm")}>
           {posts.map((post) =>
             variant === "list" ? (
               <li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
-                <a href={post.href} class="group grid gap-1.5 py-5 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
+                <a href={post.href} class="group grid gap-2 py-5 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
                   <PostMeta post={post} tone={tone} link={false} />
-                  <span class="flex min-w-0 flex-col gap-1.5">
-                    <span class="text-[1.0625rem] leading-snug font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
-                    {post.summary && <span class="text-[0.9rem] leading-relaxed text-muted-foreground">{post.summary}</span>}
+                  <span class="flex min-w-0 flex-col gap-2">
+                    <span class="text-base leading-snug font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
+                    {post.summary && <span class="text-sm leading-relaxed text-muted-foreground">{post.summary}</span>}
                   </span>
                 </a>
               </li>
             ) : (
               <li data-post data-topic={post.topic} data-search={searchable(post)}>
                 <a href={post.href} class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                  <time datetime={datetime(post)} class="min-w-24 text-[0.8125rem] text-muted-foreground tabular-nums">
+                  <time datetime={datetime(post)} class="min-w-24 text-sm text-muted-foreground tabular-nums">
                     {site.date(post.date)}
                   </time>
                   <span class="font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
-                  {post.topic && <span class="ml-auto text-[0.8125rem] text-muted-foreground">{site.topicLabel(post.topic)}</span>}
+                  {post.topic && <span class="ml-auto text-sm text-muted-foreground">{site.topicLabel(post.topic)}</span>}
                 </a>
               </li>
             ),

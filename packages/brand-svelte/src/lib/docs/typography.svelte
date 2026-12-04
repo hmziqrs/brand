@@ -38,7 +38,7 @@
 {#snippet specimen(set: (typeof sets)[number])}
 	<div data-panel class="flex flex-col">
 		{#each set.sizes as size (size)}
-			<div class="flex items-baseline gap-5 border-b py-2.5 last:border-b-0">
+			<div class="flex items-baseline gap-5 border-b py-3 last:border-b-0">
 				<span class="w-8 shrink-0 font-mono text-xs text-muted-foreground">{size}</span>
 				<p style="font-family: {set.font}; font-size: min({size}px, {((size / 68) * 13).toFixed(2)}vw); font-weight: {set.weight}; line-height: 1.2;">
 					{set.sample}

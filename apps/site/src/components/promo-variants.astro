@@ -87,15 +87,15 @@ const popupItem = slides[0];
           className,
         ]}
       >
-        <div class="relative z-10 flex items-center justify-between gap-2 pt-2.5 pr-2 pl-4">
-          <span class="font-mono text-[10px] tracking-[0.06em] text-muted-foreground uppercase">Also by hmziq</span>
+        <div class="relative z-10 flex items-center justify-between gap-2 pt-3 pr-2 pl-4">
+          <span class="font-mono text-xs tracking-[0.06em] text-muted-foreground uppercase">Also by hmziq</span>
           <button
             type="button"
             data-popup-close
             aria-label="Dismiss"
             class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none"
           >
-            <X class="lucide size-3.5" />
+            <X class="lucide size-4" />
           </button>
         </div>
         <a href={hrefFor(popupItem)} target="_blank" rel="noopener noreferrer" class="group relative z-10 flex flex-col overflow-hidden px-4 pt-1 pb-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
@@ -106,18 +106,18 @@ const popupItem = slides[0];
             class="pointer-events-none absolute -right-4 -bottom-5 -z-10 size-28 object-contain opacity-[0.09] transition-opacity duration-300 select-none group-hover:opacity-[0.16]"
           />
           <span class="inline-flex items-center gap-2">
-            <img src={popupItem.brand.logo} alt="" width="18" height="18" class="size-4.5 shrink-0 object-contain" />
+            <img src={popupItem.brand.logo} alt="" width="18" height="18" class="size-5 shrink-0 object-contain" />
             <PromoWordmark brand={popupItem.brand} class="text-sm" />
           </span>
-          <p class="mt-2.5 text-lg leading-[1.2] font-medium tracking-[-0.03em] text-foreground">
+          <p class="mt-3 text-lg leading-[1.2] font-medium tracking-[-0.03em] text-foreground">
             {copy.headline.lead}{copy.headline.highlight && <span class="pv-accent">{copy.headline.highlight}</span>}{copy.headline.tail}
           </p>
-          <p class="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
           <span class="mt-4 flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
             <span class="font-medium text-foreground">{copy.cta}</span>
-            <span class="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+            <span class="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
               {hostOf(popupItem.url)}
-              <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+              <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
             </span>
           </span>
         </a>
@@ -156,7 +156,7 @@ const popupItem = slides[0];
           );
           const brandRow = (
             <span class="inline-flex min-w-0 items-center gap-2">
-              <img src={item.brand.logo} alt="" width="18" height="18" class="size-4.5 shrink-0 object-contain" />
+              <img src={item.brand.logo} alt="" width="18" height="18" class="size-5 shrink-0 object-contain" />
               <PromoWordmark brand={item.brand} class="text-sm" />
             </span>
           );
@@ -172,12 +172,12 @@ const popupItem = slides[0];
               class="pv-slide"
             >
               {layout === "strip" && (
-                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-11 items-center gap-2.5 px-3.5"]}>
-                  <img src={item.brand.logo} alt="" width="18" height="18" class="size-4.5 shrink-0 object-contain" />
-                  <PromoWordmark brand={item.brand} class="shrink-0 text-[13px]" />
-                  <span class="h-3.5 w-px shrink-0 bg-border" aria-hidden="true" />
-                  <span class="min-w-0 flex-1 truncate text-[13px] text-muted-foreground">{copy.description}</span>
-                  <span class="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-foreground">
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-11 items-center gap-3 px-4"]}>
+                  <img src={item.brand.logo} alt="" width="18" height="18" class="size-5 shrink-0 object-contain" />
+                  <PromoWordmark brand={item.brand} class="shrink-0 text-sm" />
+                  <span class="h-4 w-px shrink-0 bg-border" aria-hidden="true" />
+                  <span class="min-w-0 flex-1 truncate text-sm text-muted-foreground">{copy.description}</span>
+                  <span class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-foreground">
                     <span class="hidden @xl:inline">{copy.cta}</span>
                     <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                   </span>
@@ -194,33 +194,33 @@ const popupItem = slides[0];
                   <div class="flex min-w-0 flex-col gap-2">
                     <div class="flex items-center justify-between gap-3">
                       <PromoWordmark brand={item.brand} class="text-sm" />
-                      <span class="font-mono text-[11px] text-muted-foreground">{host}</span>
+                      <span class="font-mono text-xs text-muted-foreground">{host}</span>
                     </div>
                     <p class="text-lg leading-snug font-medium tracking-[-0.025em] text-foreground">{headline}</p>
                     <p class="max-w-[56ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
                     <span class:list={[ctaText, "mt-1 text-xs"]}>
                       {copy.cta}
-                      <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                      <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                     </span>
                   </div>
                 </a>
               )}
 
               {layout === "sidebar" && design === "emblem" && (
-                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col gap-3.5 p-3.5"]}>
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col gap-4 p-4"]}>
                   <span class="pv-emblem-stage relative grid aspect-[16/9] place-items-center overflow-hidden rounded-lg ring-1 ring-foreground/10">
                     <span class="pointer-events-none absolute size-32 rounded-full border border-foreground/8" aria-hidden="true" />
                     <span class="pv-emblem-ring-inner pointer-events-none absolute size-20 rounded-full border" aria-hidden="true" />
                     <img src={item.brand.logo} alt="" width="40" height="40" class="relative size-10 object-contain" />
                   </span>
-                  <div class="flex flex-col gap-1.5 px-0.5">
+                  <div class="flex flex-col gap-2 px-1">
                     <p class="text-base leading-snug font-medium tracking-[-0.025em] text-foreground">{headline}</p>
-                    <p class="text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
-                    <div class="mt-2 flex items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
+                    <p class="text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+                    <div class="mt-2 flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
                       <span class="font-mono text-muted-foreground">{host}</span>
                       <span class="inline-flex items-center gap-1 font-medium text-foreground">
                         {copy.cta}
-                        <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                        <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                       </span>
                     </div>
                   </div>
@@ -252,14 +252,14 @@ const popupItem = slides[0];
                   <img src={item.brand.logo} alt="" aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-5 -z-10 size-28 object-contain opacity-[0.09] transition-opacity duration-300 select-none group-hover:opacity-[0.16]" />
                   <div class="flex items-center justify-between gap-2">
                     <img src={item.brand.logo} alt="" width="20" height="20" class="size-5 shrink-0 object-contain" />
-                    <span class="font-mono text-[11px] text-muted-foreground">{host}</span>
+                    <span class="font-mono text-xs text-muted-foreground">{host}</span>
                   </div>
-                  <p class="mt-3.5 text-lg leading-[1.18] font-medium tracking-[-0.03em] text-foreground">{headline}</p>
-                  <p class="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+                  <p class="mt-4 text-lg leading-[1.18] font-medium tracking-[-0.03em] text-foreground">{headline}</p>
+                  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
                   <span class="min-h-4 flex-1" aria-hidden="true" />
                   <div class="flex items-center justify-between border-t border-border pt-3 text-xs">
                     <span class="font-medium text-foreground">{copy.cta}</span>
-                    <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                    <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                   </div>
                 </a>
               )}
@@ -270,10 +270,10 @@ const popupItem = slides[0];
                     {brandRow}
                     <span class="font-mono text-xs text-muted-foreground">{host}</span>
                   </div>
-                  <div class="mt-3.5 grid items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
+                  <div class="mt-4 grid items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
                     <div class="min-w-0">
                       <p class="text-xl leading-snug font-medium tracking-[-0.025em] text-foreground">{headline}</p>
-                      <p class="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+                      <p class="mt-2 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
                     </div>
                     <span class:list={[ctaText, "shrink-0 text-sm"]}>
                       {copy.cta}
@@ -286,11 +286,11 @@ const popupItem = slides[0];
               {layout === "sidebar" && design === "quiet" && (
                 <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col p-4"]}>
                   {brandRow}
-                  <p class="mt-3.5 text-lg leading-[1.18] font-medium tracking-[-0.03em] text-foreground">{headline}</p>
-                  <p class="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+                  <p class="mt-4 text-lg leading-[1.18] font-medium tracking-[-0.03em] text-foreground">{headline}</p>
+                  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
                   <div class="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs">
                     <span class="font-medium text-foreground">{copy.cta}</span>
-                    <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                    <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                   </div>
                 </a>
               )}
@@ -298,7 +298,7 @@ const popupItem = slides[0];
               {layout === "banner" && design === "specimen" && (
                 <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "grid items-center gap-5 p-5 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8 md:p-6"]}>
                   <div class="flex min-w-0 flex-col gap-2">
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-3">
                       {brandRow}
                       <span class="font-mono text-xs text-muted-foreground">· {host}</span>
                     </div>
@@ -309,7 +309,7 @@ const popupItem = slides[0];
                       <PromoSpecimen spec={spec} size="compact" />
                       <span class:list={[ctaText, "text-xs"]}>
                         {copy.cta}
-                        <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                        <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                       </span>
                     </div>
                   )}
@@ -317,16 +317,16 @@ const popupItem = slides[0];
               )}
 
               {layout === "sidebar" && design === "specimen" && (
-                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col gap-3.5 p-4"]}>
+                <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col gap-4 p-4"]}>
                   <div class="flex items-center justify-between gap-2">
                     {brandRow}
-                    <span class="font-mono text-[11px] text-muted-foreground">{host}</span>
+                    <span class="font-mono text-xs text-muted-foreground">{host}</span>
                   </div>
                   {spec && <PromoSpecimen spec={spec} size="compact" />}
-                  <p class="text-[0.8125rem] leading-relaxed text-muted-foreground">{copy.description}</p>
+                  <p class="text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
                   <div class="flex items-center justify-between border-t border-border pt-3 text-xs">
                     <span class="font-medium text-foreground">{copy.cta}</span>
-                    <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                    <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                   </div>
                 </a>
               )}
@@ -336,8 +336,8 @@ const popupItem = slides[0];
                   <div class="flex min-w-0 flex-col">
                     {brandRow}
                     <p class="mt-3 text-xl leading-snug font-medium tracking-[-0.025em] text-foreground">{headline}</p>
-                    <p class="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
-                    <span class:list={[ctaText, "mt-3.5 text-sm"]}>
+                    <p class="mt-2 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+                    <span class:list={[ctaText, "mt-4 text-sm"]}>
                       {copy.cta}
                       <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                     </span>
@@ -350,13 +350,13 @@ const popupItem = slides[0];
                 <a href={href} target="_blank" rel="noopener noreferrer" class:list={[link, "flex h-full flex-col p-4"]}>
                   {brandRow}
                   <p class="mt-3 text-lg leading-[1.18] font-medium tracking-[-0.03em] text-foreground">{headline}</p>
-                  {spec && <PromoSpecimen spec={spec} size="compact" class="mt-3.5" />}
+                  {spec && <PromoSpecimen spec={spec} size="compact" class="mt-4" />}
                   <span class="min-h-4 flex-1" aria-hidden="true" />
                   <div class="flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
                     <span class="font-medium text-foreground">{copy.cta}</span>
-                    <span class="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+                    <span class="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
                       {host}
-                      <ArrowUpRight class:list={[ctaIcon, "size-3.5"]} />
+                      <ArrowUpRight class:list={[ctaIcon, "size-4"]} />
                     </span>
                   </div>
                 </a>
@@ -377,8 +377,8 @@ const popupItem = slides[0];
       )}
 
       {isSlider && layout !== "strip" && (
-        <div class="flex items-center justify-between gap-4 border-t border-border px-4 py-2.5 sm:px-5" role="tablist" aria-label="Featured products">
-          <div class:list={["flex items-center", layout === "sidebar" ? "gap-1.5" : "gap-4"]}>
+        <div class="flex items-center justify-between gap-4 border-t border-border px-4 py-3 sm:px-5" role="tablist" aria-label="Featured products">
+          <div class:list={["flex items-center", layout === "sidebar" ? "gap-2" : "gap-4"]}>
             {slides.map((item, idx) => (
               <button
                 type="button"
@@ -408,7 +408,7 @@ const popupItem = slides[0];
           </div>
 
           <div class="inline-flex items-center gap-2">
-            <span data-slide-counter class="font-mono text-[11px] text-muted-foreground tabular-nums">01 / 0{slides.length}</span>
+            <span data-slide-counter class="font-mono text-xs text-muted-foreground tabular-nums">01 / 0{slides.length}</span>
             <button
               type="button"
               data-slide-prev

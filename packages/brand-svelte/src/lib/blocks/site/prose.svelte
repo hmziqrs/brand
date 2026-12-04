@@ -6,7 +6,7 @@
 
 <div
 	class={cn(
-		"flex flex-col gap-4.5 text-[0.9375rem] [&_a:not([data-slot=toc]_a)]:text-primary [&_a:not([data-slot=toc]_a)]:underline [&_a]:underline-offset-3 [&_a]:decoration-primary/45 [&_b]:font-medium [&_h2]:mt-7 [&_h2]:scroll-mt-4 [&_h2]:text-[1.4rem] [&_h2]:font-medium [&_h2]:tracking-[-0.02em] [&_li]:leading-[1.75] [&_p]:leading-[1.75]",
+		"flex flex-col gap-5 text-sm [&_a:not([data-slot=toc]_a)]:text-primary [&_a:not([data-slot=toc]_a)]:underline [&_a]:underline-offset-3 [&_a]:decoration-primary/45 [&_b]:font-medium [&_h2]:mt-7 [&_h2]:scroll-mt-4 [&_h2]:text-xl md:text-2xl [&_h2]:font-medium [&_h2]:tracking-[-0.02em] [&_li]:leading-[1.75] [&_p]:leading-[1.75]",
 		className,
 	)}
 	{...rest}

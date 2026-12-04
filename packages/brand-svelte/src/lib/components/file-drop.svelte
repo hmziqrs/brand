@@ -53,7 +53,7 @@
 	>
 		<span class="grid size-10 place-items-center rounded-lg border text-primary"><CloudUpload class="lucide size-5" /></span>
 		<span class="text-sm"><span class="font-medium">Drop files here</span> <span class="text-muted-foreground">or</span> <span class="font-medium text-primary underline-offset-4">choose them</span></span>
-		{#if hint}<span class="text-[0.8125rem] text-muted-foreground">{hint}</span>{/if}
+		{#if hint}<span class="text-sm text-muted-foreground">{hint}</span>{/if}
 		<input bind:this={input} id={`${uid}-input`} type="file" {accept} {multiple} aria-label={label} class="sr-only" onchange={() => take(input?.files)} />
 	</label>
 	{#if items.length}
@@ -61,7 +61,7 @@
 			{#each items as item (item.id)}
 				<li class="flex items-center gap-3 px-4 py-3">
 					<FileText class="lucide size-4 shrink-0 text-muted-foreground" />
-					<div class="flex min-w-0 flex-1 flex-col gap-1.5">
+					<div class="flex min-w-0 flex-1 flex-col gap-2">
 						<div class="flex items-baseline justify-between gap-3 text-sm">
 							<span class="truncate">{item.name}</span>
 							<span class="shrink-0 text-xs text-muted-foreground tabular-nums">{item.error ? "" : item.progress !== undefined && item.progress < 1 ? `${Math.round(item.progress * 100)}%` : size(item.size)}</span>

@@ -92,7 +92,7 @@ function copyFor(item: PromoFeedItem) {
             class:list={[
               "promo-card block outline-none focus-visible:ring-2 focus-visible:ring-ring",
               variant === "banner" && "grid items-center gap-6 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 md:p-8",
-              variant === "sidebar" && "flex flex-col gap-3.5 p-5",
+              variant === "sidebar" && "flex flex-col gap-4 p-5",
               variant === "inline" && "flex flex-col justify-between gap-5 p-5 sm:flex-row sm:items-center sm:p-6",
               variant === "strip" && "flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5",
             ]}
@@ -101,73 +101,73 @@ function copyFor(item: PromoFeedItem) {
               <>
                 <div class="flex min-w-0 flex-1 flex-wrap items-center gap-3">
                   <span class="inline-flex items-center gap-2">
-                    <img src={item.brand.logo} alt="" width="22" height="22" class="size-5.5 shrink-0 object-contain" />
+                    <img src={item.brand.logo} alt="" width="22" height="22" class="size-6 shrink-0 object-contain" />
                     <span class="promo-wordmark text-sm font-bold tracking-[-0.025em]">
                       <PromoWordmark brand={item.brand} />
                     </span>
                   </span>
                   <span class="promo-ink text-sm">{copy.description}</span>
                 </div>
-                <span class="promo-cta inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold">
+                <span class="promo-cta inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold">
                   {copy.cta}
-                  <ArrowUpRight class="lucide size-3.5" />
+                  <ArrowUpRight class="lucide size-4" />
                 </span>
               </>
             ) : variant === "sidebar" ? (
               <>
                 <div class="flex items-center gap-2">
                   <img src={item.brand.logo} alt="" width="24" height="24" class="size-6 shrink-0 object-contain" />
-                  <span class="promo-wordmark text-[0.95rem] font-bold tracking-[-0.025em]">
+                  <span class="promo-wordmark text-sm font-bold tracking-[-0.025em]">
                     <PromoWordmark brand={item.brand} />
                   </span>
                 </div>
 
-                <span class="promo-eyebrow inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium">
-                  <span class="promo-dot size-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                <span class="promo-eyebrow inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 font-mono text-xs font-medium">
+                  <span class="promo-dot size-2 shrink-0 rounded-full" aria-hidden="true" />
                   {copy.eyebrow}
                 </span>
 
                 <p class="promo-headline text-xl leading-[1.18] font-bold tracking-[-0.03em] text-balance">
-                  {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-md px-1.5 py-0.5">{copy.headline.highlight}</span>}{copy.headline.tail}
+                  {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-md px-2 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
                 </p>
 
-                <p class="promo-muted text-[0.8125rem] leading-relaxed">{copy.description}</p>
+                <p class="promo-muted text-sm leading-relaxed">{copy.description}</p>
 
                 {chips.length > 0 && (
-                  <ul class="flex flex-wrap gap-1.5">
+                  <ul class="flex flex-wrap gap-2">
                     {chips.map((chip) => (
-                      <li class="promo-chip rounded-full px-2.5 py-1 text-xs font-medium">{chip}</li>
+                      <li class="promo-chip rounded-full px-3 py-1 text-xs font-medium">{chip}</li>
                     ))}
                   </ul>
                 )}
 
-                <span class="promo-cta mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold">
+                <span class="promo-cta mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold">
                   {copy.cta}
-                  <ArrowUpRight class="lucide size-3.5" />
+                  <ArrowUpRight class="lucide size-4" />
                 </span>
               </>
             ) : variant === "inline" ? (
               <>
-                <div class="flex min-w-0 flex-col gap-2.5">
-                  <div class="flex flex-wrap items-center gap-2.5">
+                <div class="flex min-w-0 flex-col gap-3">
+                  <div class="flex flex-wrap items-center gap-3">
                     <span class="inline-flex items-center gap-2">
                       <img src={item.brand.logo} alt="" width="24" height="24" class="size-6 shrink-0 object-contain" />
                       <span class="promo-wordmark text-sm font-bold tracking-[-0.025em]">
                         <PromoWordmark brand={item.brand} />
                       </span>
                     </span>
-                    <span class="promo-eyebrow inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium">
-                      <span class="promo-dot size-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                    <span class="promo-eyebrow inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs font-medium">
+                      <span class="promo-dot size-2 shrink-0 rounded-full" aria-hidden="true" />
                       {copy.eyebrow}
                     </span>
                   </div>
                   <p class="promo-headline text-lg leading-snug font-bold tracking-[-0.025em] sm:text-xl">
-                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-md px-1.5 py-0.5">{copy.headline.highlight}</span>}{copy.headline.tail}
+                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-md px-2 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
                   </p>
                   <p class="promo-muted max-w-[56ch] text-sm leading-relaxed">{copy.description}</p>
                 </div>
 
-                <span class="promo-cta inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-5 py-2.5 text-sm font-semibold sm:self-center">
+                <span class="promo-cta inline-flex shrink-0 items-center gap-2 self-start rounded-full px-5 py-3 text-sm font-semibold sm:self-center">
                   {copy.cta}
                   <ArrowUpRight class="lucide size-4" />
                 </span>
@@ -176,23 +176,23 @@ function copyFor(item: PromoFeedItem) {
               <>
                 <div class="flex min-w-0 flex-col gap-4">
                   <div class="flex flex-wrap items-center gap-3">
-                    <span class="inline-flex items-center gap-2.5">
-                      <img src={item.brand.logo} alt="" width="30" height="30" class="size-7.5 shrink-0 object-contain" />
+                    <span class="inline-flex items-center gap-3">
+                      <img src={item.brand.logo} alt="" width="30" height="30" class="size-8 shrink-0 object-contain" />
                       <span class="promo-wordmark text-base font-bold tracking-[-0.025em]">
                         <PromoWordmark brand={item.brand} />
                       </span>
                     </span>
-                    <span class="promo-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-medium">
-                      <span class="promo-dot size-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                    <span class="promo-eyebrow inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs font-medium">
+                      <span class="promo-dot size-2 shrink-0 rounded-full" aria-hidden="true" />
                       {copy.eyebrow}
                     </span>
                   </div>
 
                   <p class="promo-headline text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.12] font-bold tracking-[-0.03em] text-balance">
-                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-lg px-2.5 py-0.5">{copy.headline.highlight}</span>}{copy.headline.tail}
+                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-lg px-3 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
                   </p>
 
-                  <p class="promo-muted max-w-[58ch] text-[0.95rem] leading-relaxed">{copy.description}</p>
+                  <p class="promo-muted max-w-[58ch] text-sm leading-relaxed">{copy.description}</p>
 
                   {chips.length > 0 && (
                     <ul class="flex flex-wrap gap-2">
@@ -224,13 +224,13 @@ function copyFor(item: PromoFeedItem) {
         data-slider-bar
         style={varsFor(slides[0])}
         class:list={[
-          "promo-slider-bar flex items-center justify-between gap-2 border-t px-4 py-2.5",
+          "promo-slider-bar flex items-center justify-between gap-2 border-t px-4 py-3",
           variant === "banner" && "md:px-6",
         ]}
         role="tablist"
         aria-label="Featured products"
       >
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-2">
           {slides.map((item, idx) => (
             <button
               type="button"
@@ -239,7 +239,7 @@ function copyFor(item: PromoFeedItem) {
               data-slide-style={varsFor(item)}
               aria-selected={idx === 0 ? "true" : "false"}
               style={`--tab-l-accent:${item.brand.light.accent};--tab-d-accent:${item.brand.dark.accent}`}
-              class="promo-tab inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="promo-tab inline-flex cursor-pointer items-center gap-2 rounded-full border border-transparent px-3 py-1 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span class="promo-tab-dot size-2 shrink-0 rounded-full" aria-hidden="true" />
               {variant === "sidebar" ? (
@@ -250,14 +250,14 @@ function copyFor(item: PromoFeedItem) {
             </button>
           ))}
         </div>
-        <div class="inline-flex items-center gap-1.5">
+        <div class="inline-flex items-center gap-2">
           <button
             type="button"
             data-slide-prev
             aria-label="Previous product"
             class="promo-arrow inline-flex size-7 cursor-pointer items-center justify-center rounded-full border outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <ArrowLeft class="lucide size-3.5" />
+            <ArrowLeft class="lucide size-4" />
           </button>
           <button
             type="button"
@@ -265,7 +265,7 @@ function copyFor(item: PromoFeedItem) {
             aria-label="Next product"
             class="promo-arrow inline-flex size-7 cursor-pointer items-center justify-center rounded-full border outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <ArrowRight class="lucide size-3.5" />
+            <ArrowRight class="lucide size-4" />
           </button>
         </div>
       </div>

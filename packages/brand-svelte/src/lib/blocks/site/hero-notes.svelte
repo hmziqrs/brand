@@ -4,6 +4,6 @@
 	let { class: className, children, ...rest }: { class?: string; children?: import("svelte").Snippet } & Record<string, unknown> = $props();
 </script>
 
-<div class={cn("flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-muted-foreground", className)} {...rest}>
+<div class={cn("flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground", className)} {...rest}>
 	{@render children?.()}
 </div>

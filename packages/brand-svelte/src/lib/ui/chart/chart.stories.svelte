@@ -177,9 +177,9 @@
 {#snippet row(color: string, label: string, value: number, dashed = false)}
 	<div class="flex w-full flex-wrap gap-2 {dashed ? 'items-stretch' : 'items-center'}">
 		{#if dashed}
-			<div class="my-0.5 w-0 shrink-0 border-[1.5px] border-dashed bg-transparent" style="border-color: {color}"></div>
+			<div class="my-1 w-0 shrink-0 border-[1.5px] border-dashed bg-transparent" style="border-color: {color}"></div>
 		{:else}
-			<div class="h-2.5 w-2.5 shrink-0 rounded-[2px]" style="background: {color}"></div>
+			<div class="h-3 w-3 shrink-0 rounded-[2px]" style="background: {color}"></div>
 		{/if}
 		<div class="flex flex-1 items-center justify-between leading-none">
 			<span class="text-muted-foreground">{label}</span>
@@ -190,11 +190,11 @@
 
 {#snippet tooltip(pt: { i: number; x: number; y: number; w: number }, label: string | null, rows: Snippet)}
 	<div
-		class="pointer-events-none absolute grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl"
+		class="pointer-events-none absolute grid min-w-32 items-start gap-2 rounded-lg border border-border/50 bg-background px-3 py-2 text-xs shadow-xl"
 		style="left: {Math.min(Math.max(pt.x + 14, 4), Math.max(4, pt.w - 168))}px; top: {Math.min(Math.max(pt.y - 28, 4), 120)}px;"
 	>
 		{#if label}<div class="font-medium">{label}</div>{/if}
-		<div class="grid gap-1.5">{@render rows()}</div>
+		<div class="grid gap-2">{@render rows()}</div>
 	</div>
 {/snippet}
 

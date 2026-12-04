@@ -140,13 +140,13 @@
 					style:top="{(s.y / loopHeight) * 100}%"
 				>
 					<p data-active={n === stage.active || undefined} class="text-sm font-medium text-foreground data-active:text-primary">{step.label}</p>
-					<p class="mt-0.5 text-xs text-muted-foreground">{step.detail}</p>
+					<p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
 				</div>
 			{/each}
 			<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[27%] text-center">
 				<p class={type.label}>{label}</p>
 				<p class="mt-1 font-mono text-[clamp(30px,4.2vw,52px)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">v{current}</p>
-				<p class="mt-3 min-h-[2.6em] max-w-[30ch] text-[13px] leading-snug text-foreground/85">{log}</p>
+				<p class="mt-3 min-h-[2.6em] max-w-[30ch] text-sm leading-snug text-foreground/85">{log}</p>
 			</div>
 		</div>
 
@@ -154,7 +154,7 @@
 			<div class="rounded-2xl p-5 text-center ring-1 ring-foreground/10">
 				<p class={type.label}>{label}</p>
 				<p class="mt-1 font-mono text-4xl leading-none font-medium tracking-[-0.04em] tabular-nums">v{current}</p>
-				<p class="mt-3 min-h-[2.6em] text-[13px] text-foreground/85">{log}</p>
+				<p class="mt-3 min-h-[2.6em] text-sm text-foreground/85">{log}</p>
 			</div>
 			<ol class="mt-3 grid grid-cols-2 gap-2">
 				{#each steps as step, n (step.label)}
@@ -178,18 +178,18 @@
 			>
 				<span class="grid size-8 shrink-0 place-items-center rounded-lg ring-1 ring-foreground/10"><BrandIcon icon={icon(r.os)} class="size-4" /></span>
 				<span class="flex min-w-0 flex-1 flex-col gap-1">
-					<span class="truncate font-mono text-[12.5px] text-foreground">{fillVersion(r.file, current, previous)}</span>
+					<span class="truncate font-mono text-sm text-foreground">{fillVersion(r.file, current, previous)}</span>
 					<span class="hidden h-1 overflow-hidden rounded-full bg-foreground/10 group-data-bar/row:block"><span class="block h-full rounded-full bg-primary" style:width={`${st.share * 100}%`}></span></span>
-					<span class="truncate font-mono text-[11px] text-muted-foreground group-data-bar/row:hidden">{r.target}</span>
+					<span class="truncate font-mono text-xs text-muted-foreground group-data-bar/row:hidden">{r.target}</span>
 				</span>
 				<span class="flex shrink-0 flex-col items-end gap-1 text-right">
-					<span class="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
-						<i class="hidden size-1.5 rounded-full bg-green group-data-[state=published]/row:block"></i>
-						<Check class="lucide hidden size-3.5 text-green group-data-[state=signed]/row:block" />
-						<KeyRound class="lucide hidden size-3.5 group-data-[state=signing]/row:block" />
+					<span class="inline-flex items-center gap-2 text-xs text-muted-foreground group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
+						<i class="hidden size-2 rounded-full bg-green group-data-[state=published]/row:block"></i>
+						<Check class="lucide hidden size-4 text-green group-data-[state=signed]/row:block" />
+						<KeyRound class="lucide hidden size-4 group-data-[state=signing]/row:block" />
 						<span>{status(st.state, r.sign)}</span>
 					</span>
-					<span class="font-mono text-[11px] text-muted-foreground">{r.size}</span>
+					<span class="font-mono text-xs text-muted-foreground">{r.size}</span>
 				</span>
 			</li>
 		{/each}

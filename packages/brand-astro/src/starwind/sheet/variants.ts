@@ -63,7 +63,7 @@ export const sheetFooter = tv({
 
 export const sheetHeader = tv({
   base: [
-    "flex flex-col gap-1.5 p-4",
+    "flex flex-col gap-2 p-4",
   ],
 });
 

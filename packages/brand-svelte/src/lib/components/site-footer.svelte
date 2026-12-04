@@ -71,7 +71,7 @@
 {#snippet social()}
 	<div class="flex items-center gap-1">
 		{#if github}<a href={github} aria-label={t.nav.github} class={cn(link, "grid size-8 place-items-center rounded-md")}><BrandIcon icon={siGithub} class="size-4" /></a>{/if}
-		{#if x}<a href={x} aria-label="X" class={cn(link, "grid size-8 place-items-center rounded-md")}><BrandIcon icon={siX} class="size-3.5" /></a>{/if}
+		{#if x}<a href={x} aria-label="X" class={cn(link, "grid size-8 place-items-center rounded-md")}><BrandIcon icon={siX} class="size-4" /></a>{/if}
 	</div>
 {/snippet}
 
@@ -122,7 +122,7 @@
 					<Wordmark name={signature} class="block pb-[0.2em] leading-[0.74] tracking-[-0.05em]" style={{ fontSize: "33cqw" }} />
 				</div>
 			{/if}
-			<div class="flex flex-wrap items-center justify-between gap-4 text-[0.8125rem] text-muted-foreground"><span>{legal}{@render creditLine()}</span>{@render social()}</div>
+			<div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground"><span>{legal}{@render creditLine()}</span>{@render social()}</div>
 		{:else if variant === "simple"}
 			<div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
 				<Wordmark name={site} class="text-lg" />
@@ -131,9 +131,9 @@
 				</ul>
 				{@render social()}
 			</div>
-			<p class="text-[0.8125rem] text-muted-foreground">{legal}{@render creditLine()}</p>
+			<p class="text-sm text-muted-foreground">{legal}{@render creditLine()}</p>
 		{:else}
-			<div class="flex flex-wrap items-center justify-between gap-4 text-[0.8125rem] text-muted-foreground">
+			<div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
 				<span class="flex items-center gap-3"><Wordmark name={site} class="text-sm text-foreground" /><span>{legal}{@render creditLine()}</span></span>
 				{@render social()}
 			</div>

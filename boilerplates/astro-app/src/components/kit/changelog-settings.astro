@@ -35,7 +35,7 @@ const rest = "+ 2 lines from 0.13.2 · point at a marked line";
 ---
 
 <div data-slot="settings-sketch" class="flex flex-col">
-  <div class="min-w-0 overflow-x-auto py-3 font-mono text-[12px] leading-[1.7] sm:text-[12.5px]">
+  <div class="min-w-0 overflow-x-auto py-3 font-mono text-xs leading-[1.7] sm:text-sm">
     <ol class="w-max min-w-full">
       {lines.map((l, i) => (
         <li data-spot={l.spot} class={cn("group/line flex pr-5 transition-colors duration-150 motion-reduce:transition-none", l.spot && "cursor-default", l.add && "bg-primary/5", "data-[lit]:bg-primary/12")}>
@@ -52,7 +52,7 @@ const rest = "+ 2 lines from 0.13.2 · point at a marked line";
       ))}
     </ol>
   </div>
-  <div class="flex h-9 items-center justify-between gap-4 border-t border-foreground/10 px-4 font-mono text-[11px] text-foreground/80">
+  <div class="flex h-9 items-center justify-between gap-4 border-t border-foreground/10 px-4 font-mono text-xs text-foreground/80">
     <span data-note data-notes={JSON.stringify(notes)} data-rest={rest} class="min-w-0 truncate">{rest}</span>
     <span class="shrink-0 text-foreground/60">JSON</span>
   </div>

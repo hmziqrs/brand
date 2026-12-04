@@ -10,7 +10,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<Prose class="max-w-[46rem] gap-3.5 px-6">
+	<Prose class="max-w-[46rem] gap-4 px-6">
 		<LegalSection n={1} title="Data we collect">
 			{#snippet children()}
 				<p>We collect the email you sign up with and the pages you open on this site. Nothing else is stored, and nothing is sold.</p>

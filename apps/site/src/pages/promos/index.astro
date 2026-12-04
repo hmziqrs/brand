@@ -55,7 +55,7 @@ const nutterJsonPreview = JSON.stringify(
 
 const sectionTitle = "text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance";
 const prose = "max-w-[42rem] text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-muted-foreground text-pretty";
-const variantLabel = "mb-3 font-mono text-[11px] tracking-[0.06em] uppercase text-muted-foreground";
+const variantLabel = "mb-3 font-mono text-xs tracking-[0.06em] uppercase text-muted-foreground";
 ---
 
 <Site
@@ -80,7 +80,7 @@ const variantLabel = "mb-3 font-mono text-[11px] tracking-[0.06em] uppercase tex
               type="button"
               data-mode-switch="product"
               aria-pressed="true"
-              class="mode-btn cursor-pointer rounded-md px-3 py-1.5 transition-colors"
+              class="mode-btn cursor-pointer rounded-md px-3 py-2 transition-colors"
             >
               Product accent
             </button>
@@ -88,7 +88,7 @@ const variantLabel = "mb-3 font-mono text-[11px] tracking-[0.06em] uppercase tex
               type="button"
               data-mode-switch="host"
               aria-pressed="false"
-              class="mode-btn cursor-pointer rounded-md px-3 py-1.5 transition-colors"
+              class="mode-btn cursor-pointer rounded-md px-3 py-2 transition-colors"
             >
               Host accent
             </button>
@@ -218,9 +218,9 @@ const variantLabel = "mb-3 font-mono text-[11px] tracking-[0.06em] uppercase tex
         <div class="border-b border-border pb-6">
           <h2 class={sectionTitle}>6. Custom ad data &amp; non-brand themes</h2>
           <p class={`${prose} mt-3`}>
-            Any site not using this brand kit can read <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">brand</code> and
-            <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">custom</code> fields straight from
-            <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">feed.json</code>.
+            Any site not using this brand kit can read <code class="rounded bg-muted px-2 py-1 font-mono text-xs text-foreground">brand</code> and
+            <code class="rounded bg-muted px-2 py-1 font-mono text-xs text-foreground">custom</code> fields straight from
+            <code class="rounded bg-muted px-2 py-1 font-mono text-xs text-foreground">feed.json</code>.
           </p>
         </div>
 
@@ -244,7 +244,7 @@ const variantLabel = "mb-3 font-mono text-[11px] tracking-[0.06em] uppercase tex
                     class="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-foreground/30"
                   >
                     <span>{q.label}</span>
-                    <ArrowUpRight class="lucide size-3.5 shrink-0 text-muted-foreground" />
+                    <ArrowUpRight class="lucide size-4 shrink-0 text-muted-foreground" />
                   </a>
                 ))}
               </div>

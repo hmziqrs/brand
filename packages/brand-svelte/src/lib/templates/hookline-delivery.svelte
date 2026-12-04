@@ -90,8 +90,8 @@
 
 <div class="min-w-0 overflow-hidden rounded-xl border">
 	<div class="flex h-12 items-center justify-between gap-3 border-b pr-2 pl-4">
-		<span class="text-[0.8125rem] font-medium">Deliveries</span>
-		<span class="flex gap-1.5">
+		<span class="text-sm font-medium">Deliveries</span>
+		<span class="flex gap-2">
 			{#if sent}
 				<Button variant="ghost" size="sm" onclick={reset} class="text-muted-foreground">
 					<RotateCcw class="lucide" data-icon="inline-start" />
@@ -113,9 +113,9 @@
 						type="button"
 						aria-pressed={e.id === picked}
 						onclick={() => (picked = e.id)}
-						class="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-l-2 border-transparent py-3 pr-4 pl-3.5 text-left transition-colors outline-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-pressed:border-primary"
+						class="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-l-2 border-transparent py-3 pr-4 pl-4 text-left transition-colors outline-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-pressed:border-primary"
 					>
-						<span class="truncate font-mono text-[0.8125rem]">{e.type}</span>
+						<span class="truncate font-mono text-sm">{e.type}</span>
 						<Tag tone={s.tone} marker={Boolean(s.tone)}>
 							{s.label}
 						</Tag>
@@ -127,11 +127,11 @@
 			{/each}
 		</ul>
 		<div class="flex min-h-0 min-w-0 flex-col">
-			<div class="border-b px-4 py-3.5">
-				<p class="mb-2.5 text-xs text-muted-foreground">Attempts</p>
+			<div class="border-b px-4 py-4">
+				<p class="mb-3 text-xs text-muted-foreground">Attempts</p>
 				<ol class="flex flex-col gap-2" aria-live="polite">
 					{#each event.attempts as a, i (a.at)}
-						<li class={cn("grid grid-cols-[0.55rem_4rem_2rem_minmax(0,1fr)] items-baseline gap-2.5 text-[0.8125rem]", i >= n && "invisible")}>
+						<li class={cn("grid grid-cols-[0.55rem_4rem_2rem_minmax(0,1fr)] items-baseline gap-3 text-sm", i >= n && "invisible")}>
 							<Marker filled={a.code === 200} class={a.code === 200 ? "text-success" : "text-warning"} />
 							<span class="text-muted-foreground tabular-nums">{a.at}</span>
 							{@render codeSpan(a.code)}
@@ -142,7 +142,7 @@
 			</div>
 			<div class="min-h-0 flex-1 overflow-auto pt-3">
 				<p class="px-4 text-xs text-muted-foreground">Body · signed with Hookline-Signature</p>
-				<CodeLines code={payload(event)} lang="json" class="pt-1.5" />
+				<CodeLines code={payload(event)} lang="json" class="pt-2" />
 			</div>
 		</div>
 	</div>

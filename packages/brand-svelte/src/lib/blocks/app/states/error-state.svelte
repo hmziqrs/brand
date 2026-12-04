@@ -111,10 +111,10 @@
 {#if size === "compact"}
 	<div
 		data-slot="error-state"
-		class={cn("flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5", className)}
+		class={cn("flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2", className)}
 		{...rest}
 	>
-		<Icon class={cn("lucide size-4.5 shrink-0", d.iconClass)} aria-hidden="true" />
+		<Icon class={cn("lucide size-5 shrink-0", d.iconClass)} aria-hidden="true" />
 		{@render titleLine()}
 		{#if onRetry}
 			<Button type="button" variant="link" size="sm" class="h-auto p-0" onclick={retry} disabled={retrying}>

@@ -62,7 +62,7 @@
 	<svelte:element this={as ?? "span"} class={cn("font-medium text-balance text-foreground group-hover:underline group-hover:decoration-primary group-hover:underline-offset-4", head && "group-hover:decoration-1", titles[size])}>{title}</svelte:element>
 	{#if dek}<span class={deks[size]}>{dek}</span>{/if}
 	{#if meta}<span class="mt-auto text-sm text-foreground/75">{meta}</span>{/if}
-	{#if more}<span class="mt-2 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-primary">{more} <ArrowRight class="lucide size-4" /></span>{/if}
+	{#if more}<span class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-primary">{more} <ArrowRight class="lucide size-4" /></span>{/if}
 {/snippet}
 
 <a

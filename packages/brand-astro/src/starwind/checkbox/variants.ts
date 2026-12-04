@@ -37,7 +37,7 @@ export const checkbox = tv({
 
 export const checkboxIndicator = tv({
   base: [
-    "pointer-events-none grid place-content-center p-0.5 opacity-0 transition-opacity [&>svg]:size-full",
+    "pointer-events-none grid place-content-center p-1 opacity-0 transition-opacity [&>svg]:size-full",
   ],
   variants: {
     size: {

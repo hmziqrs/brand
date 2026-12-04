@@ -2,7 +2,7 @@
 	import { type VariantProps, tv } from "tailwind-variants";
 
 	export const bubbleReactionsVariants = tv({
-		base: "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm ring-3 ring-card has-[button]:p-0",
+		base: "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-muted px-2 py-1 text-sm ring-3 ring-card has-[button]:p-0",
 		variants: {
 			side: {
 				top: "top-0 -translate-y-3/4",

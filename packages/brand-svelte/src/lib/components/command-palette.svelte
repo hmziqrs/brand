@@ -107,7 +107,7 @@
 		<div bind:this={root} role="presentation" onkeydown={onPaletteKey}>
 			<Command.Root label="Command palette" bind:value={highlighted} loop class="flex flex-col">
 				<div class="flex h-14 items-center gap-3 px-5">
-					<Command.Input bind:ref={input} bind:value={search} {placeholder} class="h-full min-w-0 flex-1 bg-transparent text-[1.0625rem] outline-none placeholder:text-muted-foreground" />
+					<Command.Input bind:ref={input} bind:value={search} {placeholder} class="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground" />
 					{@render keys(["esc"])}
 				</div>
 				<Command.List tabindex={0} class="max-h-[22rem] overflow-y-auto border-t px-2 py-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
@@ -115,7 +115,7 @@
 						<Command.Empty class="px-3 py-10 text-center text-sm text-muted-foreground">Nothing matches “{search}”.</Command.Empty>
 						{#each groups as group (group.heading)}
 							<Command.Group>
-								<Command.GroupHeading class="px-3 pt-2 pb-1.5 text-xs font-medium text-muted-foreground">{group.heading}</Command.GroupHeading>
+								<Command.GroupHeading class="px-3 pt-2 pb-2 text-xs font-medium text-muted-foreground">{group.heading}</Command.GroupHeading>
 								<Command.GroupItems>
 									{#each group.items as item (item.id)}
 										<Command.Item
@@ -145,13 +145,13 @@
 			<div class="flex h-11 items-center gap-3 border-t px-4 text-xs">
 				<span class="flex min-w-0 items-center gap-2 text-muted-foreground">{@render context?.()}</span>
 				{#if current}
-					<button type="button" onclick={() => choose(current)} class="ml-auto flex items-center gap-2 rounded-md px-1.5 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50">
+					<button type="button" onclick={() => choose(current)} class="ml-auto flex items-center gap-2 rounded-md px-2 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50">
 						{current.primary ?? "Open"}<Kbd class="bg-foreground/8"><CornerDownLeft class="lucide" /></Kbd>
 					</button>
 				{/if}
 				{#if actions.length}
 					<span aria-hidden="true" class="h-4 w-px bg-border"></span>
-					<button type="button" aria-expanded={actionsOpen} onclick={toggleActions} class="flex items-center gap-2 rounded-md px-1.5 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground">
+					<button type="button" aria-expanded={actionsOpen} onclick={toggleActions} class="flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground">
 						Actions{@render keys(["⌘", "K"])}
 					</button>
 				{/if}
@@ -160,17 +160,17 @@
 			{#if actionsOpen && current}
 				<Glass variant="smoke" class="absolute right-3 bottom-13 w-72 overflow-hidden rounded-xl shadow-xl">
 					<Command.Root label={`Actions for ${current.title}`} loop>
-						<Command.List class="p-1.5">
-							<p class="px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground">{current.title}</p>
+						<Command.List class="p-2">
+							<p class="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground">{current.title}</p>
 							{#each actions as action (action.label)}
-								<Command.Item value={action.label} onSelect={() => choose(current, action)} class="flex h-9 cursor-default items-center gap-2.5 rounded-md px-2.5 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground">
+								<Command.Item value={action.label} onSelect={() => choose(current, action)} class="flex h-9 cursor-default items-center gap-3 rounded-md px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground">
 									{#if action.icon}<action.icon class="lucide" />{/if}
 									<span class="truncate">{action.label}</span>
 									{#if action.shortcut}<span class="ml-auto">{@render keys(action.shortcut)}</span>{/if}
 								</Command.Item>
 							{/each}
 						</Command.List>
-						<Command.Input bind:ref={actionsInput} placeholder="Search actions…" class="h-10 w-full border-t bg-transparent px-3.5 text-sm outline-none placeholder:text-muted-foreground" />
+						<Command.Input bind:ref={actionsInput} placeholder="Search actions…" class="h-10 w-full border-t bg-transparent px-4 text-sm outline-none placeholder:text-muted-foreground" />
 					</Command.Root>
 				</Glass>
 			{/if}

@@ -10,16 +10,16 @@
 </script>
 
 <div data-slot="donate-address" class={cn("flex min-w-0 flex-col gap-4", className)}>
-	<div class="flex flex-col gap-1.5">
-		<p class="text-[0.8125rem] text-muted-foreground">Your {coin.ticker} address on {route.chain.name}</p>
-		<DonateText text={groupAddress(route.address)} class="font-mono text-[0.9375rem] leading-relaxed break-all" />
-		<p class={cn("text-[0.8125rem] text-muted-foreground", !route.token && "invisible")}>
+	<div class="flex flex-col gap-2">
+		<p class="text-sm text-muted-foreground">Your {coin.ticker} address on {route.chain.name}</p>
+		<DonateText text={groupAddress(route.address)} class="font-mono text-sm leading-relaxed break-all" />
+		<p class={cn("text-sm text-muted-foreground", !route.token && "invisible")}>
 			Token contract <DonateText text={route.token ? shortAddress(route.token) : "—"} class="font-mono text-foreground" />
 		</p>
 	</div>
 	<CopyButton text={route.address} label="Copy address" class="w-full" />
-	<p class="flex gap-2 text-[0.8125rem] leading-snug text-muted-foreground">
-		<TriangleAlert class="lucide mt-px size-3.5 shrink-0 text-warning in-[.band-orange]:text-current" />
+	<p class="flex gap-2 text-sm leading-snug text-muted-foreground">
+		<TriangleAlert class="lucide mt-px size-4 shrink-0 text-warning in-[.band-orange]:text-current" />
 		<span>Send {coin.ticker} on {route.chain.name} only. Sent on another chain, it may be lost.</span>
 	</p>
 </div>

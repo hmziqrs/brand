@@ -21,7 +21,7 @@ const hasSelection = Astro.slots.has("selection");
 ---
 
 <div data-slot="collection-toolbar" class={cn(className)} {...rest}>
-  <div data-toolbar-box class="flex min-h-14 flex-col gap-2.5 rounded-xl border border-border px-3 py-2 sm:flex-row sm:items-center">
+  <div data-toolbar-box class="flex min-h-14 flex-col gap-3 rounded-xl border border-border px-3 py-2 sm:flex-row sm:items-center">
     {
       search && (
         <div class="relative w-full sm:w-60">
@@ -63,10 +63,10 @@ const hasSelection = Astro.slots.has("selection");
       <span class="flex items-center gap-2 sm:ml-auto">
         {
           hasCount && (
-            <span class="flex items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground">
+            <span class="flex items-center gap-2 text-sm whitespace-nowrap text-muted-foreground">
               <span class="hidden" data-busy-spinner>
                 <span class="sr-only" role="status">Updating results</span>
-                <LoaderCircle class="lucide size-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                <LoaderCircle class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
               </span>
               <slot name="count" />
             </span>

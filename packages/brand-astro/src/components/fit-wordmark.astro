@@ -14,7 +14,7 @@ const { name, max = 360, class: className } = Astro.props;
 
 <div data-slot="fit-wordmark" data-max={max} class={cn("relative", className)}>
   <span aria-hidden="true" class="pointer-events-none invisible absolute inset-0 overflow-hidden">
-    <span data-fit-probe class="absolute top-0 left-0 text-[100px]"><Wordmark name={name} class="tracking-[-0.045em]" /></span>
+    <span data-fit-probe class="absolute top-0 left-0 text-8xl"><Wordmark name={name} class="tracking-[-0.045em]" /></span>
   </span>
   <Wordmark data-fit-name name={name} class="block leading-[0.9] tracking-[-0.045em]" style={{ fontSize: "12vw" }} />
 </div>

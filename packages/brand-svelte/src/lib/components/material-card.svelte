@@ -46,16 +46,16 @@
 {/snippet}
 
 {#snippet chip()}
-	{#if named}<Glass variant="clear" as="span" class="pointer-events-none absolute top-3 left-3 rounded-full px-2.5 py-1 text-xs">{materialName}</Glass>{/if}
+	{#if named}<Glass variant="clear" as="span" class="pointer-events-none absolute top-3 left-3 rounded-full px-3 py-1 text-xs">{materialName}</Glass>{/if}
 {/snippet}
 
 {#snippet words()}
-	{#if eyebrow}<p class="flex items-center gap-2 text-[0.8125rem] text-muted-foreground"><Marker class="text-primary" />{eyebrow}</p>{/if}
+	{#if eyebrow}<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />{eyebrow}</p>{/if}
 	<h3 class="text-lg leading-snug font-medium tracking-[-0.01em] text-balance">
 		{#if href}<a {href} class="outline-none group-hover/material:underline group-hover/material:underline-offset-4 after:absolute after:inset-0 after:z-10 after:rounded-[inherit]">{title}</a>{:else}{title}{/if}
 	</h3>
-	{#if body}<p class="text-[0.9rem] leading-relaxed text-foreground/85">{#if typeof body === "string"}{body}{:else}{@render body()}{/if}</p>{/if}
-	{#if footer}<div class="mt-auto pt-2 text-[0.8125rem] text-muted-foreground">{@render footer()}</div>{/if}
+	{#if body}<p class="text-sm leading-relaxed text-foreground/85">{#if typeof body === "string"}{body}{:else}{@render body()}{/if}</p>{/if}
+	{#if footer}<div class="mt-auto pt-2 text-sm text-muted-foreground">{@render footer()}</div>{/if}
 {/snippet}
 
 <article

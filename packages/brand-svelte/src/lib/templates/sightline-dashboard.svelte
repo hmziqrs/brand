@@ -156,18 +156,18 @@
 <AppWindow url={`app.sightline.io/paperplane/${screen}`}>
 	<div class="grid md:h-[33rem] md:grid-cols-[12.5rem_minmax(0,1fr)]">
 		<nav aria-label="Sightline app" class="flex min-w-0 flex-col gap-4 border-b p-3 md:border-r md:border-b-0">
-			<span class="flex items-center gap-2.5 rounded-md px-1.5 py-1 text-sm font-medium"><Mark symbol="Pp" size={24} />Paperplane<ChevronsUpDown class="lucide ml-auto size-3.5 text-muted-foreground" /></span>
+			<span class="flex items-center gap-3 rounded-md px-2 py-1 text-sm font-medium"><Mark symbol="Pp" size={24} />Paperplane<ChevronsUpDown class="lucide ml-auto size-4 text-muted-foreground" /></span>
 			<ul class="flex gap-1 overflow-x-auto md:flex-col">
 				{#each screens as { key, label, icon: Icon } (key)}
 					<li>
-						<button type="button" aria-pressed={screen === key} onclick={() => (screen = key)} class="flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-[0.8125rem] whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-muted aria-pressed:text-foreground">
+						<button type="button" aria-pressed={screen === key} onclick={() => (screen = key)} class="flex h-8 w-full items-center gap-3 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-muted aria-pressed:text-foreground">
 							<Icon class="lucide size-4" />
 							{label}
 						</button>
 					</li>
 				{/each}
 			</ul>
-			<p class="mt-auto hidden items-center gap-2 px-2.5 text-xs text-muted-foreground md:flex"><Marker filled class="text-success" />Tracking is on</p>
+			<p class="mt-auto hidden items-center gap-2 px-3 text-xs text-muted-foreground md:flex"><Marker filled class="text-success" />Tracking is on</p>
 		</nav>
 		<div class="flex min-h-0 min-w-0 flex-col">
 			<div class="flex min-h-13 flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
@@ -182,12 +182,12 @@
 						<ul class="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3">
 							{#each stats as s (s.label)}
 								{@const up = s.delta >= 0}
-								<li class="flex flex-col gap-1 bg-background px-3.5 py-3">
+								<li class="flex flex-col gap-1 bg-background px-4 py-3">
 									<span class="text-xs text-muted-foreground">{s.label}</span>
 									<span class="flex flex-wrap items-baseline gap-x-2">
 										<span class="text-xl font-medium tracking-[-0.02em]">{s.value}</span>
-										<span class={cn("inline-flex items-center gap-0.5 text-xs font-medium", up ? "text-success" : "text-destructive")}>
-											{#if up}<ArrowUpRight class="lucide size-3.5" />{:else}<ArrowDownRight class="lucide size-3.5" />{/if}
+										<span class={cn("inline-flex items-center gap-1 text-xs font-medium", up ? "text-success" : "text-destructive")}>
+											{#if up}<ArrowUpRight class="lucide size-4" />{:else}<ArrowDownRight class="lucide size-4" />{/if}
 											{Math.abs(s.delta)}%<span class="sr-only">{up ? " up" : " down"}</span>
 										</span>
 									</span>
@@ -197,7 +197,7 @@
 						<div class="rounded-lg border px-2 pt-3 pb-1">
 							<div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1">
 								<span class="text-xs font-medium">Visitors a day</span>
-								<span class="flex gap-3 text-xs text-muted-foreground"><span class="inline-flex items-center gap-1.5"><i class="h-0.5 w-3 rounded-full bg-primary" aria-hidden="true"></i>This period</span><span class="inline-flex items-center gap-1.5"><i class="h-0 w-3 border-t-2 border-dashed border-muted-foreground" aria-hidden="true"></i>Previous</span></span>
+								<span class="flex gap-3 text-xs text-muted-foreground"><span class="inline-flex items-center gap-2"><i class="h-1 w-3 rounded-full bg-primary" aria-hidden="true"></i>This period</span><span class="inline-flex items-center gap-2"><i class="h-0 w-3 border-t-2 border-dashed border-muted-foreground" aria-hidden="true"></i>Previous</span></span>
 							</div>
 							<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 							<div class="relative aspect-auto h-36 w-full" bind:clientWidth={width} style="--color-current: var(--chart-1); --color-previous: var(--muted-foreground)" role="application" aria-label="Visitors a day, this period against the previous period" tabindex="0" onkeydown={onKey} onpointermove={onMove} onpointerleave={() => (hover = null)}>
@@ -214,9 +214,9 @@
 									{@const point = data[hover]}
 									{@const left = Math.min(Math.max(mx + 14, 4), Math.max(4, width - 168))}
 									{@const top = Math.min(Math.max(my - 28, 4), 84)}
-									<div class="pointer-events-none absolute grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl" style="left: {left}px; top: {top}px;">
+									<div class="pointer-events-none absolute grid min-w-32 items-start gap-2 rounded-lg border border-border/50 bg-background px-3 py-2 text-xs shadow-xl" style="left: {left}px; top: {top}px;">
 										<div class="font-medium">{point.day}</div>
-										<div class="grid gap-1.5">
+										<div class="grid gap-2">
 											<div class="flex w-full flex-wrap items-stretch gap-2"><div class="w-1 shrink-0 rounded-[2px] bg-(--color-previous)" aria-hidden="true"></div><div class="flex flex-1 items-center justify-between leading-none"><span class="text-muted-foreground">Previous period</span><span class="font-mono font-medium text-foreground tabular-nums">{fmt(point.previous)}</span></div></div>
 											<div class="flex w-full flex-wrap items-stretch gap-2"><div class="w-1 shrink-0 rounded-[2px] bg-(--color-current)" aria-hidden="true"></div><div class="flex flex-1 items-center justify-between leading-none"><span class="text-muted-foreground">This period</span><span class="font-mono font-medium text-foreground tabular-nums">{fmt(point.current)}</span></div></div>
 										</div>
@@ -243,7 +243,7 @@
 							{#each funnel as [step_, n], i (step_)}
 								{@const prev = i ? funnel[i - 1][1] : n}
 								{@const kept = Math.round((n / prev) * 100)}
-								<li class="flex flex-col gap-1.5">
+								<li class="flex flex-col gap-2">
 									<span class="flex items-baseline justify-between gap-3 text-xs">
 										<span><span class="mr-2 text-muted-foreground tabular-nums">{i + 1}</span>{step_}</span>
 										<span class="text-muted-foreground tabular-nums">{fmt(n)}{#if i > 0}<span class="ml-2">{kept}% kept</span>{/if}</span>
@@ -285,7 +285,7 @@
 						<p class="flex items-center gap-2 text-xs text-muted-foreground"><Marker filled class="text-success" />38 people on your site right now</p>
 						<ul class="divide-y rounded-lg border">
 							{#each events as [when, who, what, tone] (when)}
-								<li class="grid grid-cols-[2.5rem_0.55rem_minmax(0,1fr)] items-baseline gap-2.5 px-3.5 py-2.5 text-xs"><span class="text-muted-foreground tabular-nums">{when}</span><Marker filled={Boolean(tone)} class={tone === "success" ? "text-success" : tone === "warning" ? "text-warning" : "text-muted-foreground"} /><span class="truncate">{who} <span class="text-muted-foreground">{what}</span></span></li>
+								<li class="grid grid-cols-[2.5rem_0.55rem_minmax(0,1fr)] items-baseline gap-3 px-4 py-3 text-xs"><span class="text-muted-foreground tabular-nums">{when}</span><Marker filled={Boolean(tone)} class={tone === "success" ? "text-success" : tone === "warning" ? "text-warning" : "text-muted-foreground"} /><span class="truncate">{who} <span class="text-muted-foreground">{what}</span></span></li>
 							{/each}
 						</ul>
 					</div>

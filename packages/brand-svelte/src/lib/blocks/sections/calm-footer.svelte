@@ -60,7 +60,7 @@
 					<Wordmark name={site} />
 					{#if maker}<span class="text-[0.8em] text-foreground/80">{maker}</span>{/if}
 				</a>
-				<p class="text-[15px] leading-relaxed">{tagline}</p>
+				<p class="text-sm leading-relaxed">{tagline}</p>
 				<form
 					class="flex gap-2"
 					action={newsletter?.action}
@@ -73,14 +73,14 @@
 					<Input id={field} name={newsletter?.rename?.email ?? "email"} type="email" required={!!newsletter} placeholder={t.newsletter.placeholder} autocomplete="email" />
 					<Button type="submit" variant="outline">{t.newsletter.submit}</Button>
 				</form>
-				<p class="text-[13px] text-muted-foreground">{note}{#if rss}{` ${t.footer.follow} `}<a href={rss} class={cn(footerLink, "text-foreground decoration-foreground/40")}>{t.footer.rss}</a>.{/if}</p>
+				<p class="text-sm text-muted-foreground">{note}{#if rss}{` ${t.footer.follow} `}<a href={rss} class={cn(footerLink, "text-foreground decoration-foreground/40")}>{t.footer.rss}</a>.{/if}</p>
 			</div>
 			<FooterColumns {columns} />
 		</div>
 
 		<FooterFamily {site} class="mt-14 border-t border-border pt-8" />
 
-		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-[13px]">
+		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm">
 			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 			<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
 				{#if socials.length}<FooterSocials links={socials} />{/if}

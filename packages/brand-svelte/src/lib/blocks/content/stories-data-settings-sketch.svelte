@@ -36,7 +36,7 @@
 </script>
 
 <div data-slot="settings-sketch" class={cn('flex flex-col', className)}>
-	<div class="min-w-0 overflow-x-auto py-3 font-mono text-[12px] leading-[1.7] sm:text-[12.5px]">
+	<div class="min-w-0 overflow-x-auto py-3 font-mono text-xs leading-[1.7] sm:text-sm">
 		<ol class="w-max min-w-full">
 			{#each lines as l, i (i)}
 				{@const lit = !!l.spot && spot === l.spot}
@@ -56,7 +56,7 @@
 			{/each}
 		</ol>
 	</div>
-	<div class="flex h-9 items-center justify-between gap-4 border-t border-foreground/10 px-4 font-mono text-[11px] text-foreground/80">
+	<div class="flex h-9 items-center justify-between gap-4 border-t border-foreground/10 px-4 font-mono text-xs text-foreground/80">
 		<span class="min-w-0 truncate">{spot && notes[spot] ? notes[spot] : '+ 2 lines from 0.13.2 · point at a marked line'}</span>
 		<span class="shrink-0 text-foreground/60">JSON</span>
 	</div>

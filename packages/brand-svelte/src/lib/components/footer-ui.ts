@@ -14,7 +14,7 @@ export const footerLinkText =
 	"underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-[text-decoration-color] duration-150 group-hover:decoration-primary group-focus-visible:decoration-primary motion-reduce:transition-none";
 
 /** A small tag after a link, like New or v0.3. Footer columns render `<Tag tone="orange">`; this stays for custom footers. */
-export const footerTag = "rounded-sm bg-primary/15 px-1.5 py-px text-xs leading-4 font-medium text-primary no-underline";
+export const footerTag = "rounded-sm bg-primary/15 px-2 py-px text-xs leading-4 font-medium text-primary no-underline";
 
 /** The kit's credit link in the legal line: the legal line's size and color, the foreground on hover and focus, nothing moves. */
 export const footerCredit =

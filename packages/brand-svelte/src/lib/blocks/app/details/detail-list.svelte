@@ -60,7 +60,7 @@
 {#if layout === "grid"}
 	<dl data-slot="detail-list" class={cn("grid grid-cols-1 gap-x-8", gridColumns[columns], className)} {...rest}>
 		{#each items as item}
-			<div class="flex flex-col gap-1 py-3.5">
+			<div class="flex flex-col gap-1 py-4">
 				{@render labelOf(item)}
 				{@render valueOf(item)}
 			</div>
@@ -69,7 +69,7 @@
 {:else}
 	<dl data-slot="detail-list" class={cn("flex flex-col divide-y divide-border", className)} {...rest}>
 		{#each items as item}
-			<div class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+			<div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
 				{@render labelOf(item)}
 				{@render valueOf(item)}
 			</div>

@@ -19,12 +19,12 @@
 		<Rings seed={seed} {thin} aria-hidden="true" role={undefined} class="pointer-events-none absolute -top-10 -right-4 w-60 max-w-[40%] opacity-90" />
 	{/if}
 	<div class="relative">
-		<h1 class="text-[2rem] leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-[2.75rem]">{title}</h1>
-		{#if lede}<p class="mt-3.5 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{lede}</p>{/if}
+		<h1 class="text-3xl leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-5xl">{title}</h1>
+		{#if lede}<p class="mt-4 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{lede}</p>{/if}
 		{#if trail.length > 0}
-			<p class="mt-4 flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
+			<p class="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
 				{#each trail as step, i (step)}
-					{#if i > 0}<ChevronRight class="lucide size-3.5" />{/if}
+					{#if i > 0}<ChevronRight class="lucide size-4" />{/if}
 					{step}
 				{/each}
 			</p>

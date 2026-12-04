@@ -390,7 +390,7 @@
 									<AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
 								</Avatar>
 							</ItemMedia>
-							<ItemContent class="gap-0.5">
+							<ItemContent class="gap-1">
 								<ItemTitle>{person.username}</ItemTitle>
 								<ItemDescription>{person.email}</ItemDescription>
 							</ItemContent>

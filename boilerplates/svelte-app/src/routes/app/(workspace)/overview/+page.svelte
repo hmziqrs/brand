@@ -59,7 +59,7 @@
 					<span class="invisible text-muted-foreground">Events this month</span>
 					<Skeleton class="absolute inset-0" />
 				</div>
-				<Skeleton class="h-1.5 w-full" />
+				<Skeleton class="h-2 w-full" />
 				<div class="relative text-sm">
 					<span class="invisible">
 						<span class="font-medium">{eventsWords}</span>
@@ -70,14 +70,14 @@
 			</div>
 			<div class="flex items-center gap-4 rounded-xl border border-border px-4 py-4">
 				<Skeleton class="size-18 rounded-full" />
-				<div class="flex flex-col gap-1.5">
+				<div class="flex flex-col gap-2">
 					<Skeleton class="h-5 w-24" />
 					<Skeleton class="h-5 w-32" />
 				</div>
 			</div>
 			<div class="flex flex-col gap-2 rounded-xl border border-border px-4 py-4">
 				<Skeleton class="h-5 w-24" />
-				<Skeleton class="h-1.5 w-full" />
+				<Skeleton class="h-2 w-full" />
 				<Skeleton class="h-5 w-32" />
 			</div>
 		</div>

@@ -122,13 +122,13 @@
 {#if pending}
 	{@const a = pending.ask}
 	<div role="dialog" aria-modal="false" aria-labelledby="demo-wallet-title" class={cn("fixed top-4 right-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-5 rounded-2xl bg-background p-5 shadow-2xl ring-1 ring-foreground/10", className)}>
-		<div class="flex items-center gap-2.5">
+		<div class="flex items-center gap-3">
 			<img src={icon} alt="" class="size-7 rounded-lg" />
 			<div class="flex min-w-0 flex-col">
 				<span class="text-sm font-medium">{pending.wallet}</span>
 				<span class="truncate font-mono text-xs text-muted-foreground">{location.host}</span>
 			</div>
-			<span class="ml-auto rounded-4xl bg-secondary px-2 py-0.5 font-mono text-[0.6875rem] text-secondary-foreground">{shortAddress(account)}</span>
+			<span class="ml-auto rounded-4xl bg-secondary px-2 py-1 font-mono text-xs text-secondary-foreground">{shortAddress(account)}</span>
 		</div>
 		{#if a.kind === "connect"}
 			<div>
@@ -145,7 +145,7 @@
 		{:else}
 			<div>
 				<p class={type.kicker}>› Approve payment</p>
-				<h4 id="demo-wallet-title" class="mt-3 font-mono text-[1.75rem] leading-none font-medium tracking-[-0.03em]">{a.amount} <span class="text-foreground/60">{a.ticker}</span></h4>
+				<h4 id="demo-wallet-title" class="mt-3 font-mono text-3xl leading-none font-medium tracking-[-0.03em]">{a.amount} <span class="text-foreground/60">{a.ticker}</span></h4>
 			</div>
 			<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t pt-4 text-sm">
 				<dt class="text-muted-foreground">To</dt>

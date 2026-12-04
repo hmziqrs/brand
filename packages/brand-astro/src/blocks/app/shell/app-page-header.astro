@@ -39,7 +39,7 @@ const hasActions = Astro.slots.has("actions");
     back && (
       <a
         href={back.href}
-        class="inline-flex w-fit items-center gap-1.5 rounded-md text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+        class="inline-flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
       >
         <ArrowLeft class="lucide size-4" />
         {back.label}
@@ -50,12 +50,12 @@ const hasActions = Astro.slots.has("actions");
   {
     breadcrumbs && breadcrumbs.length > 0 && (
       <nav aria-label="Breadcrumb" class={back ? "hidden md:block" : undefined}>
-        <ol class="text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm sm:gap-2.5">
+        <ol class="text-muted-foreground flex flex-wrap items-center gap-2 text-sm sm:gap-3">
           {breadcrumbs.map((crumb, at) => {
             const last = at === breadcrumbs.length - 1;
             return (
               <>
-                <li data-slot="breadcrumb-item" class="inline-flex items-center gap-1.5">
+                <li data-slot="breadcrumb-item" class="inline-flex items-center gap-2">
                   {crumb.href && !last ? (
                     <a
                       href={crumb.href}
@@ -71,7 +71,7 @@ const hasActions = Astro.slots.has("actions");
                   )}
                 </li>
                 {!last && (
-                  <li role="presentation" aria-hidden="true" data-slot="breadcrumb-separator" class="[&>svg]:size-3.5">
+                  <li role="presentation" aria-hidden="true" data-slot="breadcrumb-separator" class="[&>svg]:size-4">
                     <ChevronRight class="lucide" />
                   </li>
                 )}
@@ -86,7 +86,7 @@ const hasActions = Astro.slots.has("actions");
   <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
     <div class="min-w-0">
       <h1 class="text-2xl font-medium tracking-tight">{title}</h1>
-      {description && <p class="mt-1.5 max-w-prose text-sm text-muted-foreground">{description}</p>}
+      {description && <p class="mt-2 max-w-prose text-sm text-muted-foreground">{description}</p>}
     </div>
     {hasActions && (
       <div class="flex flex-wrap items-center gap-2 sm:justify-end">
@@ -107,7 +107,7 @@ const hasActions = Astro.slots.has("actions");
                   href={tab.href}
                   aria-current={active ? "page" : undefined}
                   class={cn(
-                    "-mb-px flex items-center gap-1.5 border-b-2 px-3 pt-2 pb-2.5 text-sm whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "-mb-px flex items-center gap-2 border-b-2 px-3 pt-2 pb-3 text-sm whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
                     active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
                   )}
                 >

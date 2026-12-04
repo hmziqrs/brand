@@ -5,7 +5,7 @@
 	let { children }: { children: Snippet } = $props();
 </script>
 
-<span class="inline-flex items-center gap-2.5">
+<span class="inline-flex items-center gap-3">
 	<Marker class="text-primary" />
 	{@render children()}
 </span>

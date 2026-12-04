@@ -160,11 +160,11 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
                 <Wordmark name={wordmark} />
                 {calm && maker && <span class="text-[0.8em] text-muted-foreground">{maker}</span>}
               </a>
-              {lede && <p class={cn(typeRole.body, "text-[15px] text-muted-foreground")}>{lede}</p>}
+              {lede && <p class={cn(typeRole.body, "text-sm text-muted-foreground")}>{lede}</p>}
               {footerForm && <NewsletterForm config={footerForm} variant="inline" uid={`${config.id}-footer-newsletter`} />}
               {
                 footerForm && (note || rss) && (
-                  <p class="text-[13px] text-muted-foreground">
+                  <p class="text-sm text-muted-foreground">
                     {note}
                     {rss && (
                       <Fragment>
@@ -190,7 +190,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
             )
           }
 
-          <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[13px]">
+          <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
             <span class="text-muted-foreground">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
               <FooterSocials socials={socials} />
@@ -223,7 +223,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
               {endHtml && <Fragment set:html={endHtml} />}
             </div>
           </div>
-          <p class="text-[0.8125rem] text-muted-foreground">
+          <p class="text-sm text-muted-foreground">
             {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}
             {edit && <Fragment>{" "}<a href={edit.href} class={footerLink}>{edit.label}</a></Fragment>}
           </p>
@@ -232,7 +232,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
     }
     {
       variant === "minimal" && (
-        <div class="flex flex-wrap items-center justify-between gap-4 text-[0.8125rem] text-muted-foreground">
+        <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
           <span class="flex items-center gap-3">
             <a href={href} class={cn("rounded-sm text-sm text-foreground", focusRing)}><Wordmark name={wordmark} /></a>
             {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{credit && <span>{"· "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></span>}

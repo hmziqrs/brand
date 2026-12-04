@@ -26,7 +26,7 @@
 	{#if !ordered && simple(items)}
 		<Bullets items={items.map((i) => raw(i.html ?? ""))} />
 	{:else}
-		<svelte:element this={ordered ? "ol" : "ul"} class="flex flex-col gap-2.5">
+		<svelte:element this={ordered ? "ol" : "ul"} class="flex flex-col gap-3">
 			{#each items as it, i (i)}
 				<li class={ordered ? "grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-2" : "grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3"}>
 					{#if ordered}
@@ -51,7 +51,7 @@
 	{:else if b.kind === "h2"}
 		<h2 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)">{b.text}</h2>
 	{:else if b.kind === "h3" || b.kind === "h4"}
-		<h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="mt-3 text-[1.0625rem] font-medium tracking-[-0.01em]">{b.text}</h3>
+		<h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="mt-3 text-base font-medium tracking-[-0.01em]">{b.text}</h3>
 	{:else if b.kind === "code"}
 		<div class={codeClass}>
 			{#if b.files.length > 1}

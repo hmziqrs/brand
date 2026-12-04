@@ -14,7 +14,7 @@
 		<SiteHead site="freeoxide" title="freeoxide — Open-source Rust" description="Free Rust tools, finished before they ship." url="https://freeoxide.com/" />
 		<div class="rounded-xl border bg-card p-4">
 			<p class="text-muted-foreground text-xs">freeoxide · https://freeoxide.com/</p>
-			<p class="mt-1.5 font-medium">freeoxide — Open-source Rust</p>
+			<p class="mt-2 font-medium">freeoxide — Open-source Rust</p>
 			<p class="text-muted-foreground mt-1 text-sm">Free Rust tools, finished before they ship.</p>
 		</div>
 		<p class="text-muted-foreground mt-3 text-xs">
@@ -28,7 +28,7 @@
 		<SiteHead site="blog" title="How the rings are drawn — blog.hmziq.rs" description="Every picture comes from a name." url="https://blog.hmziq.rs/rings" card="summary" image="https://blog.hmziq.rs/covers/rings.png" />
 		<div class="rounded-xl border bg-card p-4">
 			<p class="text-muted-foreground text-xs">blog · https://blog.hmziq.rs/rings · summary card</p>
-			<p class="mt-1.5 font-medium">How the rings are drawn — blog.hmziq.rs</p>
+			<p class="mt-2 font-medium">How the rings are drawn — blog.hmziq.rs</p>
 			<p class="text-muted-foreground mt-1 text-sm">Every picture comes from a name.</p>
 			<p class="text-muted-foreground mt-2 truncate text-xs">image: https://blog.hmziq.rs/covers/rings.png</p>
 		</div>

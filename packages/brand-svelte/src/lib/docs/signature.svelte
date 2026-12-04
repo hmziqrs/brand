@@ -50,15 +50,15 @@
 	<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
 </div>`,
 		marker: `<ul class="flex flex-col gap-2">
-	<li class="flex items-center gap-2.5">
+	<li class="flex items-center gap-3">
 		<Marker filled class="text-primary" />
 		Installation
 	</li>
-	<li class="flex items-center gap-2.5 text-muted-foreground">
+	<li class="flex items-center gap-3 text-muted-foreground">
 		<Marker class="text-border" />
 		Quick start
 	</li>
-	<li class="flex items-center gap-2.5 text-muted-foreground">
+	<li class="flex items-center gap-3 text-muted-foreground">
 		<Marker class="text-border" />
 		Queries
 	</li>
@@ -76,7 +76,7 @@
 		<Card.Root class="relative h-44 justify-end gap-2 bg-transparent px-6 shadow-none">
 			<CornerRings seed={p.name} color={p.color} />
 			<h3 class="relative text-lg font-medium">{p.name}</h3>
-			<p class="relative flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
+			<p class="relative flex items-center gap-2 text-sm text-muted-foreground">
 				<Marker style={{ color: p.color }} />
 				{p.kind}
 			</p>
@@ -91,7 +91,7 @@
 	] as s (s.value)}
 		<div class="flex items-center gap-4">
 			<RingGauge value={s.ring} />
-			<span class="text-[1.75rem] font-medium tracking-[-0.03em]">{s.value}</span>
+			<span class="text-3xl font-medium tracking-[-0.03em]">{s.value}</span>
 		</div>
 	{/each}
 </div>`,
@@ -179,15 +179,15 @@
 	</p>
 	<DocsPreview story="Marker" code={code.marker}>
 		<ul class="flex flex-col gap-2">
-			<li class="flex items-center gap-2.5">
+			<li class="flex items-center gap-3">
 				<Marker filled class="text-primary" />
 				Installation
 			</li>
-			<li class="flex items-center gap-2.5 text-muted-foreground">
+			<li class="flex items-center gap-3 text-muted-foreground">
 				<Marker class="text-border" />
 				Quick start
 			</li>
-			<li class="flex items-center gap-2.5 text-muted-foreground">
+			<li class="flex items-center gap-3 text-muted-foreground">
 				<Marker class="text-border" />
 				Queries
 			</li>
@@ -219,7 +219,7 @@
 				<Card.Root class="relative h-44 justify-end gap-2 bg-transparent px-6 shadow-none">
 					<CornerRings seed={p.name} color={p.color} />
 					<h3 class="relative text-lg font-medium">{p.name}</h3>
-					<p class="relative flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
+					<p class="relative flex items-center gap-2 text-sm text-muted-foreground">
 						<Marker style={{ color: p.color }} />
 						{p.kind}
 					</p>
@@ -237,7 +237,7 @@
 			] as s (s.value)}
 				<div class="flex items-center gap-4">
 					<RingGauge value={s.ring} />
-					<span class="text-[1.75rem] font-medium tracking-[-0.03em]">{s.value}</span>
+					<span class="text-3xl font-medium tracking-[-0.03em]">{s.value}</span>
 				</div>
 			{/each}
 		</div>

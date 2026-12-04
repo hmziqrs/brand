@@ -38,14 +38,14 @@
 </Story>
 
 <Story name="With Label" asChild>
-	<div class="grid items-center gap-1.5">
+	<div class="grid items-center gap-2">
 		<Label for="email">Email</Label>
 		<Input class="w-96" type="email" placeholder="Email" id="email" />
 	</div>
 </Story>
 
 <Story name="With Helper Text" asChild>
-	<div class="grid items-center gap-1.5">
+	<div class="grid items-center gap-2">
 		<Label for="email-2">Email</Label>
 		<Input class="w-96" type="email" placeholder="Email" id="email-2" />
 		<p class="text-foreground/60 text-sm">Enter your email address.</p>

@@ -33,7 +33,7 @@
 
 <div data-slot="fit-wordmark" bind:clientWidth={width} class={cn("relative", className)}>
 	<span aria-hidden="true" class="pointer-events-none invisible absolute inset-0 overflow-hidden">
-		<span bind:this={probe} class="absolute top-0 left-0 text-[100px]"><Wordmark {name} class="tracking-[-0.045em]" /></span>
+		<span bind:this={probe} class="absolute top-0 left-0 text-8xl"><Wordmark {name} class="tracking-[-0.045em]" /></span>
 	</span>
 	<Wordmark {name} class="block leading-[0.9] tracking-[-0.045em]" style={{ fontSize: size ? `${size}px` : "12vw" }} />
 </div>

@@ -59,14 +59,14 @@
 			<div class="py-4">
 				<div class="flex flex-col gap-2">
 					<Skeleton class="h-5 w-28" />
-					<Skeleton class="h-1.5 w-full" />
+					<Skeleton class="h-2 w-full" />
 					<Skeleton class="h-10 w-full sm:h-5 sm:w-72" />
 				</div>
 			</div>
 			<div class="py-4">
 				<div class="flex items-center gap-4">
 					<Skeleton class="size-18 rounded-full" />
-					<div class="flex flex-col gap-1.5">
+					<div class="flex flex-col gap-2">
 						<Skeleton class="h-5 w-16" />
 						<Skeleton class="h-5 w-24" />
 					</div>
@@ -75,7 +75,7 @@
 			<div class="py-4">
 				<div class="flex flex-col gap-2">
 					<Skeleton class="h-5 w-24" />
-					<Skeleton class="h-1.5 w-full" />
+					<Skeleton class="h-2 w-full" />
 					<Skeleton class="h-5 w-28" />
 				</div>
 			</div>
@@ -87,10 +87,10 @@
 			<Table.Body>
 				{#each Array.from({ length: billing.invoices.length }) as _}
 					<Table.Row aria-hidden="true">
-						<Table.Cell class="px-2 py-3.5"><Skeleton class="h-5 w-24" /></Table.Cell>
-						<Table.Cell class="px-2 py-3.5"><Skeleton class="h-5 w-16" /></Table.Cell>
-						<Table.Cell class="px-2 py-3.5"><Skeleton class="h-5 w-16" /></Table.Cell>
-						<Table.Cell class="px-2 py-3.5"><Skeleton class="h-5.5 w-16" /></Table.Cell>
+						<Table.Cell class="px-2 py-4"><Skeleton class="h-5 w-24" /></Table.Cell>
+						<Table.Cell class="px-2 py-4"><Skeleton class="h-5 w-16" /></Table.Cell>
+						<Table.Cell class="px-2 py-4"><Skeleton class="h-5 w-16" /></Table.Cell>
+						<Table.Cell class="px-2 py-4"><Skeleton class="h-6 w-16" /></Table.Cell>
 					</Table.Row>
 				{/each}
 			</Table.Body>
@@ -162,10 +162,10 @@
 				<Table.Body>
 					{#each billing.invoices as invoice (invoice.id)}
 						<Table.Row>
-							<Table.Cell class="px-2 py-3.5">{shortDate.format(new Date(invoice.date))}</Table.Cell>
-							<Table.Cell class="px-2 py-3.5">{invoice.amount}</Table.Cell>
-							<Table.Cell class="px-2 py-3.5">{@render statusOf(invoice.status)}</Table.Cell>
-							<Table.Cell class="px-2 py-3.5">
+							<Table.Cell class="px-2 py-4">{shortDate.format(new Date(invoice.date))}</Table.Cell>
+							<Table.Cell class="px-2 py-4">{invoice.amount}</Table.Cell>
+							<Table.Cell class="px-2 py-4">{@render statusOf(invoice.status)}</Table.Cell>
+							<Table.Cell class="px-2 py-4">
 								<Button
 									variant="link"
 									size="sm"

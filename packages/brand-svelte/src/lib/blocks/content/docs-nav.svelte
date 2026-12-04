@@ -28,14 +28,14 @@
 							<a
 								href={go(p.key)}
 								aria-current={p.key === current ? "page" : undefined}
-								class="-ml-px flex border-l border-transparent py-1.5 pl-3.5 text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:font-medium aria-[current=page]:text-foreground motion-reduce:transition-none"
+								class="-ml-px flex border-l border-transparent py-2 pl-4 text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:font-medium aria-[current=page]:text-foreground motion-reduce:transition-none"
 							>
 								{p.title}
 							</a>
 							{#if p.key === current && inside}{@render inside()}{/if}
 						{:else}
-							<a href={p.href} target="_blank" rel="noreferrer" class="-ml-px flex items-center gap-1 border-l border-transparent py-1.5 pl-3.5 text-muted-foreground no-underline transition-colors hover:text-foreground motion-reduce:transition-none">
-								{p.title}<ArrowUpRight class="lucide size-3.5 opacity-70" />
+							<a href={p.href} target="_blank" rel="noreferrer" class="-ml-px flex items-center gap-1 border-l border-transparent py-2 pl-4 text-muted-foreground no-underline transition-colors hover:text-foreground motion-reduce:transition-none">
+								{p.title}<ArrowUpRight class="lucide size-4 opacity-70" />
 							</a>
 						{/if}
 					</li>

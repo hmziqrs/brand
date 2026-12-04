@@ -83,7 +83,7 @@
 			aria-valuetext={words}
 		>
 			<RingGauge value={Math.min(ratio, 1)} {tone} />
-			<div class="flex min-w-0 flex-col gap-1.5">
+			<div class="flex min-w-0 flex-col gap-2">
 				{@render labelSpan(undefined)}
 				{@render wordLine(undefined)}
 			</div>
@@ -99,7 +99,7 @@
 			aria-valuetext={words}
 		>
 			{@render labelSpan(undefined)}
-			<div class="h-1.5 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
+			<div class="h-2 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
 				<div class={cn("h-full rounded-full", fill)} style={styleText({ width: share })}></div>
 			</div>
 			{@render wordLine(undefined)}
@@ -107,8 +107,8 @@
 	{/if}
 
 	{#if limit !== null && ratio >= 1}
-		<div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
-			<span class="inline-flex items-center gap-1.5 text-sm text-destructive">
+		<div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+			<span class="inline-flex items-center gap-2 text-sm text-destructive">
 				<CircleAlert class="lucide size-4 shrink-0" aria-hidden="true" />
 				{#if typeof limitMessage === "string"}{limitMessage}{:else}{@render limitMessage()}{/if}
 			</span>

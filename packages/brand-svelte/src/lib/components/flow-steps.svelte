@@ -76,11 +76,11 @@
 				<header class="flex h-11 items-center gap-2 border-b border-foreground/10 px-4">
 					<s.icon class="lucide size-4 text-primary" />
 					<span class="text-sm font-medium text-foreground">{s.name}</span>
-					<span class="ml-auto font-mono text-[11px] text-foreground/80">{s.when}</span>
+					<span class="ml-auto font-mono text-xs text-foreground/80">{s.when}</span>
 				</header>
 				<div class="p-4">{@render content?.(i)}</div>
 			</article>
-			<p class="mt-4 max-w-[30ch] text-[17px] leading-snug text-foreground">{s.caption}</p>
+			<p class="mt-4 max-w-[30ch] text-base leading-snug text-foreground">{s.caption}</p>
 		</div>
 	{/each}
 </div>

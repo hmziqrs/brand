@@ -52,11 +52,11 @@
 					<Wordmark name={site} />
 					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 				</a>
-				<p class="max-w-[34ch] text-[17px] leading-snug">{tagline}</p>
+				<p class="max-w-[34ch] text-base leading-snug">{tagline}</p>
 				{#if command}<CommandBox {command} class="w-full max-w-sm bg-background" />{/if}
 				{#if status}
-					<a href={status.href} class="inline-flex items-center gap-2 self-start rounded-md border border-border px-2.5 py-1 text-sm font-medium transition-colors hover:border-primary motion-reduce:transition-none">
-						<i class="size-1.5 rounded-full bg-green"></i>{status.label}
+					<a href={status.href} class="inline-flex items-center gap-2 self-start rounded-md border border-border px-3 py-1 text-sm font-medium transition-colors hover:border-primary motion-reduce:transition-none">
+						<i class="size-2 rounded-full bg-green"></i>{status.label}
 					</a>
 				{/if}
 			</div>
@@ -72,7 +72,7 @@
 		<Container size="wide" class="relative -mt-[clamp(52px,9.6vw,136px)]">
 			<FitWordmark name={site} max={250} />
 		</Container>
-		<Container size="wide" class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-8 pb-12 font-mono text-[12px]">
+		<Container size="wide" class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-8 pb-12 font-mono text-xs">
 			<span class="text-muted-foreground">{legal}{#if aside}{` · ${aside}`}{/if}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 			{#if socials.length}<FooterSocials links={socials} />{/if}
 		</Container>

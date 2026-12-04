@@ -27,7 +27,7 @@
 	aria-labelledby={titleId}
 	class={cn("flex flex-col gap-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-10", className)}
 >
-	<div class="flex flex-col gap-1.5 lg:pt-5">
+	<div class="flex flex-col gap-2 lg:pt-5">
 		<h2 id={titleId} class="text-base font-medium">
 			{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 		</h2>

@@ -35,7 +35,7 @@
 	{#if back}
 		<a
 			href={back.href}
-			class="inline-flex w-fit items-center gap-1.5 rounded-md text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+			class="inline-flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
 		>
 			<ArrowLeft class="lucide size-4" />
 			{back.label}
@@ -71,7 +71,7 @@
 				{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 			</h1>
 			{#if description}
-				<p class="mt-1.5 max-w-prose text-sm text-muted-foreground">
+				<p class="mt-2 max-w-prose text-sm text-muted-foreground">
 					{#if typeof description === "string"}{description}{:else}{@render description()}{/if}
 				</p>
 			{/if}
@@ -93,7 +93,7 @@
 							href={tab.href}
 							aria-current={active ? "page" : undefined}
 							class={cn(
-								"-mb-px flex items-center gap-1.5 border-b-2 px-3 pt-2 pb-2.5 text-sm whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+								"-mb-px flex items-center gap-2 border-b-2 px-3 pt-2 pb-3 text-sm whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
 								active
 									? "border-primary text-foreground"
 									: "border-transparent text-muted-foreground hover:text-foreground",

@@ -20,14 +20,14 @@
 </Story>
 
 <Story name="With Label" asChild>
-	<div class="grid w-full gap-1.5">
+	<div class="grid w-full gap-2">
 		<Label for="message">Your message</Label>
 		<Textarea placeholder="Type your message here." id="message" />
 	</div>
 </Story>
 
 <Story name="With Text" asChild>
-	<div class="grid w-full gap-1.5">
+	<div class="grid w-full gap-2">
 		<Label for="message-2">Your Message</Label>
 		<Textarea placeholder="Type your message here." id="message-2" />
 		<p class="text-muted-foreground text-sm">Your message will be copied to the support team.</p>

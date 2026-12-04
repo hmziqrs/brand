@@ -134,7 +134,7 @@ export { Stat }`;
 			<tr><td>Lines</td><td>1px <code>border</code>. Between items, use <code>divide-y</code>, or a <code>gap-px</code> grid on <code>bg-border</code>. Never two borders side by side.</td></tr>
 			<tr><td>Corners</td><td><code>rounded-md</code> for controls and icon tiles, <code>rounded-xl</code> for cards and panels, <code>rounded-full</code> for rings and tags. Bands run full width with square edges.</td></tr>
 			<tr><td>Shadows</td><td>None on things that sit in the page. shadcn already adds them to things that float: menus, popovers and dialogs.</td></tr>
-			<tr><td>Spacing</td><td>Tailwind's 4px steps. Inside a component <code>gap-1.5</code> to <code>gap-3</code> and <code>p-4</code> to <code>p-6</code>. Between components <code>gap-4</code> to <code>gap-10</code>. Between sections, <code>gap-24</code> (<code>gap-32</code> on wide screens).</td></tr>
+			<tr><td>Spacing</td><td>Tailwind's 4px steps. Inside a component <code>gap-2</code> to <code>gap-3</code> and <code>p-4</code> to <code>p-6</code>. Between components <code>gap-4</code> to <code>gap-10</code>. Between sections, <code>gap-24</code> (<code>gap-32</code> on wide screens).</td></tr>
 			<tr><td>Heights</td><td>Match shadcn: <code>h-5</code> tags, <code>h-8</code> small controls, <code>h-9</code> default, <code>h-10</code> large. Nothing clickable under 32px.</td></tr>
 			<tr><td>Type</td><td><code>text-sm</code> inside components; <code>text-xs</code> only for tags, captions and file names. Titles are <code>font-medium</code>, and nothing is ever above <code>font-semibold</code>. Sentence case everywhere.</td></tr>
 			<tr><td>Icons</td><td>Lucide at the brand line weight, sized per the Icons page.</td></tr>

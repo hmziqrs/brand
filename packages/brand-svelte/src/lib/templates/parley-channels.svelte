@@ -23,7 +23,7 @@
 
 {#snippet emailView()}
 	<div class="flex flex-col gap-4 text-sm">
-		<dl class="grid grid-cols-[4rem_minmax(0,1fr)] gap-y-1.5 border-b pb-4 text-[0.8125rem]">
+		<dl class="grid grid-cols-[4rem_minmax(0,1fr)] gap-y-2 border-b pb-4 text-sm">
 			<dt class="text-muted-foreground">From</dt>
 			<dd>Tidewater Supply &lt;help@tidewater.shop&gt;</dd>
 			<dt class="text-muted-foreground">Subject</dt>
@@ -40,7 +40,7 @@
 
 {#snippet whatsAppView()}
 	<div class="mx-auto flex w-full max-w-[22rem] flex-col gap-3 rounded-[1.75rem] border p-4">
-		<span class="flex items-center gap-2 border-b pb-3 text-[0.8125rem] font-medium">
+		<span class="flex items-center gap-2 border-b pb-3 text-sm font-medium">
 			<BrandIcon icon={siWhatsapp} />
 			Tidewater Supply
 		</span>
@@ -66,7 +66,7 @@
 	/>
 	<div class="h-[22rem] overflow-auto rounded-xl border p-5 md:p-6">
 		<p class="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
-			{#if channel === "email"}<Mail class="lucide size-3.5" />{/if}
+			{#if channel === "email"}<Mail class="lucide size-4" />{/if}
 			{channel === "chat" ? "On your website" : channel === "email" ? "In your help desk, sent as an email" : "On WhatsApp Business"}
 		</p>
 		{#if channel === "chat"}

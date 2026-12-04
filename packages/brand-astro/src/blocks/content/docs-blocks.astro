@@ -25,7 +25,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
   blocks.map((b) => {
     if (b.kind === "p") return <p set:html={html(b.html)} />;
     if (b.kind === "h2") return <h2 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)">{b.text}</h2>;
-    if (b.kind === "h3" || b.kind === "h4") return <h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="mt-3 text-[1.0625rem] font-medium tracking-[-0.01em]">{b.text}</h3>;
+    if (b.kind === "h3" || b.kind === "h4") return <h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="mt-3 text-base font-medium tracking-[-0.01em]">{b.text}</h3>;
     if (b.kind === "code")
       return (
         <div class={codeClass}>
@@ -36,7 +36,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
       const ordered = b.ordered;
       const Tag = ordered ? "ol" : "ul";
       return (
-        <Tag class="flex flex-col gap-2.5">
+        <Tag class="flex flex-col gap-3">
           {b.items.map((it, i) => (
             <li class={ordered ? "grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-2" : "grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3"}>
               {ordered ? <span class="text-xs font-medium text-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span> : <Marker class="-translate-y-[0.1em] text-primary" />}
@@ -44,7 +44,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
                 {it.html && <span set:html={html(it.html)} />}
                 {it.blocks && <Self blocks={it.blocks} prefix={prefix} html={html} />}
                 {it.sub && (
-                  <ul class="flex flex-col gap-2.5">
+                  <ul class="flex flex-col gap-3">
                     {it.sub.map((sub) => (
                       <li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">
                         <Marker class="-translate-y-[0.1em] text-primary" />
@@ -94,7 +94,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
       );
     if (b.kind === "install")
       return (
-        <div data-slot="install-block" class="flex max-w-[52rem] flex-col gap-3.5">
+        <div data-slot="install-block" class="flex max-w-[52rem] flex-col gap-4">
           <CodeBlock files={b.commands.map(([manager, command]) => ({ label: manager, lang: "bash" as CodeLanguage, code: command }))} />
           <CheckList items={b.items} />
         </div>

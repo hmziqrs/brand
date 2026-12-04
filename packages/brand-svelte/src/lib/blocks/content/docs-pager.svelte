@@ -10,9 +10,9 @@
 {#if prev || next}
 	<nav aria-label="Previous and next" class={cn("grid grid-cols-2 gap-4", className)}>
 		{#if prev}
-			<OutlineCard href={prev.href} class="gap-1.5 px-5 py-4.5">
+			<OutlineCard href={prev.href} class="gap-2 px-5 py-5">
 				{#snippet children()}
-					<span class="inline-flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
+					<span class="inline-flex items-center gap-2 text-sm text-muted-foreground">
 						<ArrowLeft class="lucide size-3.75" />
 						Previous
 					</span>
@@ -23,9 +23,9 @@
 			<span aria-hidden="true"></span>
 		{/if}
 		{#if next}
-			<OutlineCard href={next.href} class="items-end gap-1.5 px-5 py-4.5 text-right">
+			<OutlineCard href={next.href} class="items-end gap-2 px-5 py-5 text-right">
 				{#snippet children()}
-					<span class="inline-flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
+					<span class="inline-flex items-center gap-2 text-sm text-muted-foreground">
 						Next
 						<ArrowRight class="lucide size-3.75" />
 					</span>

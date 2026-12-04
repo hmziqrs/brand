@@ -41,7 +41,7 @@ const credit = creditProp === false ? false : siteConfig.credit;
           <Wordmark name={site} />
           {maker && <span class="text-base text-foreground/80">{maker}</span>}
         </a>
-        <p class="max-w-[36ch] text-[17px] leading-snug">{tagline}</p>
+        <p class="max-w-[36ch] text-base leading-snug">{tagline}</p>
         {contact && <Button href={contact.href} variant="outline" class="self-start">{contact.label}</Button>}
       </div>
       <FooterColumns columns={columns} />
@@ -57,7 +57,7 @@ const credit = creditProp === false ? false : siteConfig.credit;
   </div>
 
   <Container size="wide" class="pb-10">
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-[13px]">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm">
       <span class="text-muted-foreground">{legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
       {socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}
     </div>

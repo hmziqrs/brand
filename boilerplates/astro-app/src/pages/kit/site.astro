@@ -152,17 +152,17 @@ const personalSocials = [
 
     <section id="piece-site-head" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">SiteHead</h2>
-      <p class="text-[0.9375rem]">The page's head: title, description, canonical URL, the OG and X tags, the icon links and theme-color. It wrote the tags in this page's head.</p>
+      <p class="text-sm">The page's head: title, description, canonical URL, the OG and X tags, the icon links and theme-color. It wrote the tags in this page's head.</p>
     </section>
 
     <section id="piece-site-layout" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">SiteLayout</h2>
-      <p class="max-w-[46rem] text-[0.9375rem]">The page shell this page is built on: the html element in the site's language, SiteHead, NavBar, main with the page rhythm (<code>landing</code>, <code>page</code> or <code>flush</code>), SiteFooter and, in dev, BrandDevCheck. Every part reads the site config; <code>nav</code> and <code>footer</code> take props over it, or <code>false</code>.</p>
+      <p class="max-w-[46rem] text-sm">The page shell this page is built on: the html element in the site's language, SiteHead, NavBar, main with the page rhythm (<code>landing</code>, <code>page</code> or <code>flush</code>), SiteFooter and, in dev, BrandDevCheck. Every part reads the site config; <code>nav</code> and <code>footer</code> take props over it, or <code>false</code>.</p>
     </section>
 
     <section id="piece-theme-init" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ThemeInit</h2>
-      <p class="max-w-[46rem] text-[0.9375rem]">The theme runtime, inline and first in the head: it paints the stored mode before the page shows and keeps it through page swaps. SiteHead renders it; render it yourself only on a page without SiteHead.</p>
+      <p class="max-w-[46rem] text-sm">The theme runtime, inline and first in the head: it paints the stored mode before the page shows and keeps it through page swaps. SiteHead renders it; render it yourself only on a page without SiteHead.</p>
     </section>
 
     <section id="piece-theme-toggle" class="flex flex-col gap-4 border-t pt-8">
@@ -172,7 +172,7 @@ const personalSocials = [
 
     <section id="piece-brand-dev-check" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">BrandDevCheck</h2>
-      <p class="max-w-[46rem] text-[0.9375rem]">Dev only: SiteLayout renders it under <code>astro dev</code>, and it warns in the console about text before the page's h1, a second h1, spaced-out uppercase labels, mono outside code and a second orange band. It renders nothing in a build.</p>
+      <p class="max-w-[46rem] text-sm">Dev only: SiteLayout renders it under <code>astro dev</code>, and it warns in the console about text before the page's h1, a second h1, spaced-out uppercase labels, mono outside code and a second orange band. It renders nothing in a build.</p>
     </section>
 
     <section id="piece-back-link" class="flex flex-col gap-4 border-t pt-8">
@@ -186,7 +186,7 @@ const personalSocials = [
         <ThemedImage image={{ src: "/covers/example.svg", alt: "Example cover: rings on a grid", width: 1200, height: 675, lineArt: true }} class="rounded-xl border" />
         <ThemedImage image={{ src: "/covers/example.svg", alt: "The same cover without lineArt", width: 1200, height: 675 }} class="rounded-xl border" />
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">With <code>lineArt</code> the drawing inverts on light pages; without it the picture stays as it is.</p>
+      <p class="text-sm text-muted-foreground">With <code>lineArt</code> the drawing inverts on light pages; without it the picture stays as it is.</p>
     </section>
 
     <section id="piece-social-icon" class="flex flex-col gap-4 border-t pt-8">
@@ -194,21 +194,21 @@ const personalSocials = [
       <ul class="flex flex-wrap items-center gap-5 text-muted-foreground">
         {(["github", "x", "bluesky", "mastodon", "youtube", "linkedin", "mail", "rss"] as const).map((platform) => <li><SocialIcon platform={platform} label={platform} /></li>)}
       </ul>
-      <p class="text-[0.8125rem] text-muted-foreground">A logo, a line icon or the written name (LinkedIn), from core's social registry.</p>
+      <p class="text-sm text-muted-foreground">A logo, a line icon or the written name (LinkedIn), from core's social registry.</p>
     </section>
 
     <section id="piece-newsletter-form" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">NewsletterForm</h2>
       <NewsletterForm config={demoNewsletter} class="max-w-md" />
       <NewsletterForm variant="stacked" config={demoNewsletter} class="max-w-md" />
-      <p class="text-[0.8125rem] text-muted-foreground">Inline and stacked. The endpoint comes from the site config's <code>newsletter</code>, or the <code>config</code> prop as here.</p>
+      <p class="text-sm text-muted-foreground">Inline and stacked. The endpoint comes from the site config's <code>newsletter</code>, or the <code>config</code> prop as here.</p>
     </section>
 
     <section id="piece-consent-banner" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ConsentBanner</h2>
       <ConsentBanner floating={false} storageKey="kit-consent-demo" policy="/privacy" kinds={[{ id: "analytics", label: "Analytics", body: "Counts visits so we can see which pages help." }, { id: "media", label: "Embeds", body: "Loads videos and posts from other sites." }]} class="max-w-md" />
       <ConsentBanner floating={false} storageKey="kit-consent-demo-plain" title={false} lede="This site counts visits to see which pages help." labels={{ decline: "Decline", accept: "Accept" }} class="max-w-md" />
-      <p class="text-[0.8125rem] text-muted-foreground">In the flow here; on a site it floats in a corner until the visitor chooses, and shows only when nothing is stored. The second one has no title and its own button words (<code>title=&#123;false&#125;</code>, <code>labels</code>).</p>
+      <p class="text-sm text-muted-foreground">In the flow here; on a site it floats in a corner until the visitor chooses, and shows only when nothing is stored. The second one has no title and its own button words (<code>title=&#123;false&#125;</code>, <code>labels</code>).</p>
     </section>
 
     <section id="piece-container" class="flex flex-col gap-4 border-t pt-8">
@@ -275,11 +275,11 @@ const personalSocials = [
       <div class="grid gap-4 sm:grid-cols-2">
         <OutlineCard>
           <h3 class="text-lg font-medium">A card</h3>
-          <p class="text-[0.9rem] leading-relaxed text-muted-foreground">A thin line, no fill.</p>
+          <p class="text-sm leading-relaxed text-muted-foreground">A thin line, no fill.</p>
         </OutlineCard>
         <OutlineCard href="/kit/site">
           <h3 class="text-lg font-medium">A linked card</h3>
-          <p class="text-[0.9rem] leading-relaxed text-muted-foreground">Hovering tints the line orange.</p>
+          <p class="text-sm leading-relaxed text-muted-foreground">Hovering tints the line orange.</p>
         </OutlineCard>
       </div>
     </section>
@@ -361,7 +361,7 @@ const personalSocials = [
     <Section band="gray" title="In numbers" layout="stack">
       <BigNumbers items={[["0", "spinners"], ["1", "request per key"], ["24", "themes"]]} />
     </Section>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Wide with a kicker and a link, then a gray band.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">Wide with a kicker and a link, then a gray band.</p></Container>
   </section>
 
   <section id="piece-site-page" class="flex flex-col gap-4 border-t pt-8">
@@ -378,14 +378,14 @@ const personalSocials = [
   <section id="piece-newsletter-band" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">NewsletterBand</h2></Container>
     <NewsletterBand lede="One email when a post goes out. Example copy." subscribe={{ label: "Subscribe", href: "/kit/site" }} rss={{ label: "RSS", href: "#" }} />
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">The orange closing band, one per page. With the site config's newsletter, <code>form</code> puts the field in the band.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">The orange closing band, one per page. With the site config's newsletter, <code>form</code> puts the field in the band.</p></Container>
   </section>
 
   <section id="piece-accent-title" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide" class="flex flex-col gap-4">
       <h2 class="text-lg font-medium">AccentTitle</h2>
       <AccentTitle as="p" title="Data in, views out. Nothing in between." accent="Nothing in between." class="max-w-[13ch] text-display font-semibold" />
-      <p class="text-[0.8125rem] text-muted-foreground">The headline the heroes use: one phrase in oxide, the display shade inside an h1 or h2.</p>
+      <p class="text-sm text-muted-foreground">The headline the heroes use: one phrase in oxide, the display shade inside an h1 or h2.</p>
     </Container>
   </section>
 
@@ -404,14 +404,14 @@ const personalSocials = [
     </div>
     <div data-hero="split-terminal">
       <ProductHero title="One repo for the whole app." accent="whole" lede="Routing, themes, storage, a tray and signed updates are already wired. Run it, then delete what you don't need." install="git clone https://example.com/starter.git" installLabel="Clone it">
-        <a slot="eyebrow" href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange">New</Tag>v0.3.0 released<ArrowRight class="lucide size-3.5" /></a>
+        <a slot="eyebrow" href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange">New</Tag>v0.3.0 released<ArrowRight class="lucide size-4" /></a>
         <Fragment slot="actions">
           <Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline">Read the docs</Button>
         </Fragment>
-        <div slot="note" class="flex flex-wrap items-center gap-2.5">
-          <ul aria-label="Platforms" class="flex flex-wrap gap-2.5">
-            {platforms.map((p) => <Glass as="li" variant="clear" class="flex h-10 items-center gap-2.5 rounded-full px-4 text-[15px] font-medium text-foreground"><BrandIcon icon={p.icon} class="size-4" />{p.name}</Glass>)}
+        <div slot="note" class="flex flex-wrap items-center gap-3">
+          <ul aria-label="Platforms" class="flex flex-wrap gap-3">
+            {platforms.map((p) => <Glass as="li" variant="clear" class="flex h-10 items-center gap-3 rounded-full px-4 text-sm font-medium text-foreground"><BrandIcon icon={p.icon} class="size-4" />{p.name}</Glass>)}
           </ul>
           <Button href="#" variant="link" size="sm" class="px-1">Build requirements<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>
         </div>
@@ -444,7 +444,7 @@ const personalSocials = [
         </TerminalWindow>
       </ProductHero>
     </div>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Split over chalk, split with a terminal over copper, and centered over silver.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">Split over chalk, split with a terminal over copper, and centered over silver.</p></Container>
   </section>
 
   <section id="piece-brand-hero" class="flex flex-col gap-4 border-t pt-8">
@@ -452,13 +452,13 @@ const personalSocials = [
     <div data-hero="material-grid">
       <BrandHero title="Software that ships. Not demos." accent="ships. Not demos." lede="A small studio. We build web, mobile and desktop software, carefully." panel>
         <MaterialGrid slot="stage" />
-        <span slot="eyebrow" class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-1.5 text-sm font-medium text-foreground">A small studio at example.dev</span>
+        <span slot="eyebrow" class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-2 text-sm font-medium text-foreground">A small studio at example.dev</span>
         <Fragment slot="actions">
           <Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline">What we do</Button>
         </Fragment>
         <Glass slot="meta" variant="smoke" class="inline-flex max-w-full flex-wrap items-center gap-x-5 gap-y-2 rounded-xl px-4 py-3 text-sm text-foreground">
-          <span class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-success"></span>Available for new projects</span>
+          <span class="flex items-center gap-2"><span class="size-2 rounded-full bg-success"></span>Available for new projects</span>
           <span class="hidden h-4 w-px bg-border sm:block"></span>
           <span class="flex flex-wrap gap-x-3 gap-y-1 text-foreground/75">{stack.map((s) => <span>{s}</span>)}</span>
         </Glass>
@@ -495,7 +495,7 @@ const personalSocials = [
         </Fragment>
       </BrandHero>
     </div>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Left over the material grid with a smoke panel, left over a scene with a dot wordmark, left over the hatch, and centered over the rings with a resolving title.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">Left over the material grid with a smoke panel, left over a scene with a dot wordmark, left over the hatch, and centered over the rings with a resolving title.</p></Container>
   </section>
 
   <section id="piece-personal-hero" class="flex flex-col gap-4 border-t pt-8">
@@ -517,7 +517,7 @@ const personalSocials = [
         </Fragment>
       </PersonalHero>
     </div>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">The dot name over the hatch frame, and a plain name.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">The dot name over the hatch frame, and a plain name.</p></Container>
   </section>
   <section id="piece-site-footer" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter</h2></Container>
@@ -530,7 +530,7 @@ const personalSocials = [
         <WashGlow slot="stage" preset="chalk-dunes" />
       </SiteFooter>
     </div>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Columns with a newsletter, simple, minimal and calm (the blog's), then over a faded wash of the hero material that brightens around the cursor.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">Columns with a newsletter, simple, minimal and calm (the blog's), then over a faded wash of the hero material that brightens around the cursor.</p></Container>
   </section>
 
   <section id="piece-material-footer" class="flex flex-col gap-4 border-t pt-8">
@@ -549,7 +549,7 @@ const personalSocials = [
       />
     </div>
     <div data-footer="plain"><MaterialFooter site="example" maker="studio" href="#" tagline="A small studio. We build web, mobile, and desktop software, carefully." columns={studioColumns} legal="© 2026 example. A small studio." /></div>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">With a closing line, and plain. Always dark; the dithered name rusts under the cursor.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">With a closing line, and plain. Always dark; the dithered name rusts under the cursor.</p></Container>
   </section>
 
   <section id="piece-dot-footer" class="flex flex-col gap-4 border-t pt-8">
@@ -644,7 +644,7 @@ const personalSocials = [
     >
       <Fragment slot="legal">© 2026 example. Words CC BY 4.0, code MIT.</Fragment>
     </CalmFooter>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">SiteFooter's calm variant under its old name, so existing imports keep working.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">SiteFooter's calm variant under its old name, so existing imports keep working.</p></Container>
   </section>
   <section id="piece-section-head" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide" class="flex flex-col gap-10">
@@ -656,7 +656,7 @@ const personalSocials = [
       <SectionHead kicker="In numbers" title="Fewer requests. No spinners on the way back." accent="No spinners" lede="Measured in the example inbox app, built twice: once with query-kit, once with a fetch in every render." />
       <SectionHead size="md" kicker="Starting points" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." />
       <SectionHead layout="center" kicker="Release" title="Push a tag. Get five installers." lede="One workflow builds every installer on native runners and signs it with your keys." />
-      <p class="text-[0.8125rem] text-muted-foreground">Split, with an aside, with an oxide phrase, as the md head of a part, and centered.</p>
+      <p class="text-sm text-muted-foreground">Split, with an aside, with an oxide phrase, as the md head of a part, and centered.</p>
     </Container>
   </section>
 
@@ -665,7 +665,7 @@ const personalSocials = [
     <GlassBand preset="etched-silk" kicker="Working from day one" title="Small team, no hand-offs." lede="The people on the first call write the code, and you can reach them the whole way through." points={glassPoints}>
       <Button slot="actions" href="#" size="lg">Book a call<ArrowRight class="lucide" data-icon="inline-end" /></Button>
     </GlassBand>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">A frosted panel on drifting etched silk that shifts under the cursor.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">A frosted panel on drifting etched silk that shifts under the cursor.</p></Container>
   </section>
 
   <section id="piece-steps-section" class="flex flex-col gap-4 border-t pt-8">
@@ -678,7 +678,7 @@ const personalSocials = [
       <SectionHead size="md" kicker="Starting points" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." class="mt-28 md:mt-36" />
       <PictureGrid items={playbooks} filter="Where it runs" class="mt-10" />
     </StepsSection>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Three steps with live demos, then starting points as filterable picture cards.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">Three steps with live demos, then starting points as filterable picture cards.</p></Container>
   </section>
 
   <section id="piece-picture-section" class="flex flex-col gap-4 border-t pt-8">
@@ -686,7 +686,7 @@ const personalSocials = [
     <PictureSection kicker="Work" title="Things I've built lately." lede="Open-source tools, client apps and long notes on how they were made. Run the cursor across a card, then pick a thread and follow it." items={work}>
       <Button slot="actions" href="#" variant="outline" size="lg">All work<ArrowRight class="lucide" data-icon="inline-end" /></Button>
     </PictureSection>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">A body of work: six picture cards whose drawings follow the cursor.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">A body of work: six picture cards whose drawings follow the cursor.</p></Container>
   </section>
 
   <section id="piece-surface-bento" class="flex flex-col gap-4 border-t pt-8">
@@ -694,13 +694,13 @@ const personalSocials = [
     <SurfaceBento kicker="What we build" title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces} card={surfaceCard}>
       <Button slot="card-actions" href="#" variant="outline" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
     </SurfaceBento>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">Four surfaces with real apps on their materials, beside one oxide card.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">Four surfaces with real apps on their materials, beside one oxide card.</p></Container>
   </section>
 
   <section id="piece-projects-section" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">ProjectsSection</h2></Container>
     <ProjectsSection kicker="Open source" title="Every line, in the open." lede="I build the tools I wish I had, finish them properly and give them away. Pick one to see what it does and how it starts." projects={projects} />
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">The rail follows the row in the middle of the screen.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">The rail follows the row in the middle of the screen.</p></Container>
   </section>
 
   <section id="piece-catalog-section" class="flex flex-col gap-4 border-t pt-8">
@@ -713,6 +713,6 @@ const personalSocials = [
       items={providers}
       picked="ds"
     />
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">A mega title with a dot word, Tags beside the lede, then eight cards; click one to pick it.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">A mega title with a dot word, Tags beside the lede, then eight cards; click one to pick it.</p></Container>
   </section>
 </SiteLayout>

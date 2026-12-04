@@ -20,11 +20,11 @@
 	<OutlineCard href={post.href} class={cn(featured && "p-6 sm:p-10")}>
 		{#if featured}<CornerRings seed={post.title} color={topicTone ? `var(--${topicTone})` : undefined} quiet class="w-[38%] [&_circle]:[stroke-width:0.5]" />{/if}
 		<PostMeta post={post} {tone} />
-		<h2 class={cn("relative", featured ? "max-w-xl text-2xl leading-[1.15] font-medium tracking-[-0.03em] sm:text-[2.1rem]" : "text-lg leading-[1.35] font-medium")}>{post.title}</h2>
+		<h2 class={cn("relative", featured ? "max-w-xl text-2xl leading-[1.15] font-medium tracking-[-0.03em] sm:text-4xl" : "text-lg leading-[1.35] font-medium")}>{post.title}</h2>
 		{#if post.summary}
-			<p class={cn("relative", featured ? "max-w-[34rem] text-base leading-relaxed text-muted-foreground" : "text-[0.9rem] leading-relaxed text-muted-foreground")}>{post.summary}</p>
+			<p class={cn("relative", featured ? "max-w-[34rem] text-base leading-relaxed text-muted-foreground" : "text-sm leading-relaxed text-muted-foreground")}>{post.summary}</p>
 		{/if}
-		<span class="relative mt-auto inline-flex items-center gap-1.5 pt-2 text-[0.8125rem] font-medium text-primary">
+		<span class="relative mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-primary">
 			Read the post
 			<ArrowRight class="lucide size-3.75" />
 		</span>

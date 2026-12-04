@@ -39,7 +39,7 @@
 	onclick={() => onpick?.(item.id)}
 >
 	<span class="flex items-center justify-between gap-3">
-		<span class="grid size-10 shrink-0 place-items-center rounded-full text-[1.1rem] text-foreground ring-1 ring-foreground/15 transition-colors group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground group-aria-pressed:ring-primary">
+		<span class="grid size-10 shrink-0 place-items-center rounded-full text-base text-foreground ring-1 ring-foreground/15 transition-colors group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground group-aria-pressed:ring-primary">
 			{#if item.icon}
 				<BrandIcon icon={item.icon} class="size-[1em]" />
 			{:else if item.letter}
@@ -49,11 +49,11 @@
 		{#if item.tag}<Tag tone="orange" class="font-mono">{item.tag}</Tag>{/if}
 	</span>
 	<span class="flex flex-col gap-1">
-		<span class="text-[1.2rem] leading-tight font-medium tracking-[-0.02em] text-foreground">{item.title}</span>
-		{#if item.line}<span class="text-[0.875rem] leading-snug text-foreground/80">{item.line}</span>{/if}
+		<span class="text-xl leading-tight font-medium tracking-[-0.02em] text-foreground">{item.title}</span>
+		{#if item.line}<span class="text-sm leading-snug text-foreground/80">{item.line}</span>{/if}
 	</span>
 	{#if item.rows?.length}
-		<span class="mt-auto flex flex-col gap-2 text-[0.8125rem]">
+		<span class="mt-auto flex flex-col gap-2 text-sm">
 			{#each item.rows as row (row.label)}
 				<span class="flex items-center justify-between gap-3"><span class="text-foreground/75">{row.label}</span><Tag class="min-w-0 truncate font-mono">{row.value}</Tag></span>
 			{/each}

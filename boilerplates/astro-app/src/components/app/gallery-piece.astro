@@ -11,6 +11,6 @@ const { title, note, class: className, ...rest } = Astro.props;
 
 <section class={className ?? "flex flex-col gap-4 border-t pt-8"} {...rest}>
   <h2 class="text-lg font-medium">{title}</h2>
-  <p class="text-[0.9375rem]">{note}</p>
+  <p class="text-sm">{note}</p>
   <slot />
 </section>

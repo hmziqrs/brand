@@ -42,7 +42,7 @@
 				{#if toc.length > 0}<PostContents items={toc} variant="rail" class="sticky top-24" />{/if}
 			</aside>
 			<div class="max-w-[40rem] min-w-0">
-				<Prose class="text-[1.125rem] [&_h2]:mt-14 [&_h2]:text-[1.75rem] [&_p]:leading-[1.75]">
+				<Prose class="text-lg [&_h2]:mt-14 [&_h2]:text-3xl [&_p]:leading-[1.75]">
 					{#snippet children()}<entry.Content />{/snippet}
 				</Prose>
 				<ShareBar {url} title={entry.metadata.title} class="mt-16" />

@@ -11,6 +11,8 @@ interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
 }
 
 const { icon, label, class: className, style, ...rest } = Astro.props;
+// brand-check-ignore-next-line scale
+const logoSize = "size-3.5 shrink-0";
 ---
 
 <svg
@@ -20,7 +22,7 @@ const { icon, label, class: className, style, ...rest } = Astro.props;
   role={label ? "img" : undefined}
   aria-hidden={label ? undefined : true}
   aria-label={label}
-  class={cn("size-3.5 shrink-0", className)}
+  class={cn(logoSize, className)}
   style={styleText(style)}
   {...rest}
 >

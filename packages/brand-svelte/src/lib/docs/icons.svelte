@@ -35,8 +35,7 @@
 	const sizes: [string, string, string][] = [
 		["size-3", "12px", "Inside badges and tags"],
 		["size-4", "16px", "Default: buttons, menus, inputs, next to body text"],
-		["size-4.5", "18px", "Inside an icon tile"],
-		["size-5", "20px", "On its own in a header or toolbar"],
+		["size-5", "20px", "Inside an icon tile, or on its own in a header or toolbar"],
 		["size-6", "24px", "Empty states. The largest an icon gets."],
 	];
 	const glossary: [string, Icon, string][] = [
@@ -77,7 +76,7 @@ const strokeDemo = `{#each [1.5, 1.75, 2] as stroke (stroke)}
 	<div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
 		<span class="w-28 text-sm text-muted-foreground">{stroke}</span>
 		{#each strokeIcons as Icon, i (i)}
-			<span class="flex items-center gap-1.5 text-sm">
+			<span class="flex items-center gap-2 text-sm">
 				<Icon class="lucide size-4" style="stroke-width: {stroke}" />
 				Label
 			</span>
@@ -122,7 +121,7 @@ const inUse = `<TooltipProvider>
 
 <div class="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
 	{#each socials as s (s.name)}
-		<a href="#" class="flex items-center gap-1.5 hover:text-foreground">
+		<a href="#" class="flex items-center gap-2 hover:text-foreground">
 			<BrandIcon icon={s.icon} />
 			{s.name}
 		</a>
@@ -164,7 +163,7 @@ const inUse = `<TooltipProvider>
 						{#if stroke === 1.75}<span class="font-medium text-foreground">1.75 (brand)</span>{:else}{stroke}{/if}
 					</span>
 					{#each strokeIcons as Icon, i (i)}
-						<span class="flex items-center gap-1.5 text-sm">
+						<span class="flex items-center gap-2 text-sm">
 							<Icon class="lucide size-4" style={`stroke-width: ${stroke}`} />
 							Label
 						</span>
@@ -279,12 +278,12 @@ const inUse = `<TooltipProvider>
 		</TooltipProvider>
 		<div class="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
 			{#each socials as s (s.name)}
-				<a href="#" class="flex items-center gap-1.5 hover:text-foreground">
+				<a href="#" class="flex items-center gap-2 hover:text-foreground">
 					<BrandIcon icon={s.icon} />
 					{s.name}
 				</a>
 			{/each}
-			<a href="#" class="flex items-center gap-1.5 hover:text-foreground">
+			<a href="#" class="flex items-center gap-2 hover:text-foreground">
 				<Mail class="lucide size-4" />
 				Email
 			</a>

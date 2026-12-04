@@ -12,7 +12,7 @@
 	<Tabs.List aria-label={label} class="flex gap-6 overflow-x-auto border-b">
 		{#each tabs as t (t.value)}
 			<Tabs.Trigger value={t.value} class="-mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent py-3 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=active]:border-primary data-[state=active]:text-foreground">
-				{t.label}{#if t.count !== undefined}<span class="rounded-full bg-foreground/8 px-1.5 py-0.5 text-xs leading-none tabular-nums">{t.count}</span>{/if}
+				{t.label}{#if t.count !== undefined}<span class="rounded-full bg-foreground/8 px-2 py-1 text-xs leading-none tabular-nums">{t.count}</span>{/if}
 			</Tabs.Trigger>
 		{/each}
 	</Tabs.List>

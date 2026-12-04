@@ -48,7 +48,7 @@
 					<Wordmark name={site} />
 					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 				</a>
-				<p class="max-w-[36ch] text-[17px] leading-snug">{tagline}</p>
+				<p class="max-w-[36ch] text-base leading-snug">{tagline}</p>
 				{#if contact}<Button href={contact.href} variant="outline" class="self-start">{contact.label}</Button>{/if}
 			</div>
 			<FooterColumns {columns} />
@@ -64,7 +64,7 @@
 	</div>
 
 	<Container size="wide" class="pb-10">
-		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-[13px]">
+		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm">
 			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 			{#if socials.length}<FooterSocials links={socials} />{/if}
 		</div>

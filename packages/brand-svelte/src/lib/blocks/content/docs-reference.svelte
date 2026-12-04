@@ -55,7 +55,7 @@
 					type="button"
 					aria-expanded={open}
 					onclick={() => (open = !open)}
-					class="mb-4 inline-flex h-8.5 items-center gap-2 rounded-md border pr-3 pl-3 text-[0.8125rem] text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+					class="mb-4 inline-flex h-9 items-center gap-2 rounded-md border pr-3 pl-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
 				>
 					<PanelLeft class="lucide size-3.75" />
 					Pages
@@ -69,12 +69,12 @@
 			<article class="max-w-[46rem] min-w-0">
 				<DocsTitle title={page.title} lede={page.desc} trail={["Docs", ...(page.group ? [page.group] : [])]} seed={site.product} thin />
 				{#if page.applies}<Tag marker tone="orange" class="relative mt-5">{page.applies}</Tag>{/if}
-				<Prose class="docs-prose mt-9 text-[0.9375rem] [&_h2]:mt-9 [&>h2:first-child]:mt-0">
+				<Prose class="docs-prose mt-9 text-sm [&_h2]:mt-9 [&>h2:first-child]:mt-0">
 					<DocsBlocks blocks={page.blocks} {prefix} html={link.html} />
 				</Prose>
-				<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-5 text-[0.8125rem] text-muted-foreground">
+				<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-5 text-sm text-muted-foreground">
 					<a href={page.edit ?? site.github} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 transition-colors hover:text-foreground">
-						<Pencil class="lucide size-3.5" />
+						<Pencil class="lucide size-4" />
 						{page.edit ? "Edit this page on GitHub" : `${site.product} on GitHub`}
 					</a>
 					{#if stamp}<span>{stamp}</span>{/if}

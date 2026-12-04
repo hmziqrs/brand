@@ -52,7 +52,7 @@
 				<div class="flex flex-wrap gap-2">
 					{#each tags as t (t.label)}<Tag tone={t.tone}>{t.label}</Tag>{/each}
 				</div>
-				{#if lede}<p class="max-w-[30rem] text-[1.15rem] leading-snug text-foreground">{lede}</p>{/if}
+				{#if lede}<p class="max-w-[30rem] text-lg leading-snug text-foreground">{lede}</p>{/if}
 			</div>
 		{/if}
 		<div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

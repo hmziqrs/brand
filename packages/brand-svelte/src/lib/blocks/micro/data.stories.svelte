@@ -42,7 +42,7 @@
 		<div class="flex items-baseline justify-between text-sm"><span class="text-muted-foreground">Traffic</span><span class="font-mono tabular-nums">{hovered === undefined ? "—" : bars[hovered].reduce((a, b) => a + b)}k</span></div>
 		<div class="flex h-40 items-end gap-3">
 			{#each bars as stack, i (i)}
-				<button aria-label={`Month ${i + 1}`} onpointerenter={() => (hovered = i)} class="flex h-full flex-1 flex-col-reverse gap-0.5 {hovered === undefined || hovered === i ? '' : 'opacity-40'}">
+				<button aria-label={`Month ${i + 1}`} onpointerenter={() => (hovered = i)} class="flex h-full flex-1 flex-col-reverse gap-1 {hovered === undefined || hovered === i ? '' : 'opacity-40'}">
 					{#each stack as v, j (j)}<span class="rounded-sm {['bg-primary', 'bg-primary/60', 'bg-primary/30'][j]}" style:height={`${v}%`}></span>{/each}
 				</button>
 			{/each}
@@ -53,7 +53,7 @@
 
 <Story name="Heat map" asChild>
 	<div class="flex flex-col gap-2 rounded-xl border bg-card p-4">
-		<div class="grid grid-flow-col grid-rows-7 gap-[3px]">
+		<div class="grid grid-flow-col grid-rows-7 gap-1">
 			{#each weeks as v, i (i)}<span class="size-3 rounded-[3px] {['bg-muted', 'bg-primary/20', 'bg-primary/40', 'bg-primary/70', 'bg-primary'][v]}"></span>{/each}
 		</div>
 		<div class="flex items-center justify-end gap-1 text-xs text-muted-foreground">Less{#each ["bg-muted", "bg-primary/20", "bg-primary/40", "bg-primary/70", "bg-primary"] as c (c)}<span class="size-3 rounded-[3px] {c}"></span>{/each}More</div>
@@ -95,12 +95,12 @@
 
 {#snippet node(id: string, label: string, children?: [string, string][])}
 	<li>
-		<button onclick={() => children && toggle(id)} class="flex w-full items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-muted/60">
-			{#if children}<ChevronRight class="lucide size-3.5 text-muted-foreground {open.includes(id) ? 'rotate-90' : ''}" /><Folder class="lucide size-4 text-primary" />{:else}<span class="w-3.5"></span><FileCode class="lucide size-4 text-muted-foreground" />{/if}
+		<button onclick={() => children && toggle(id)} class="flex w-full items-center gap-2 rounded-md px-2 py-1 hover:bg-muted/60">
+			{#if children}<ChevronRight class="lucide size-4 text-muted-foreground {open.includes(id) ? 'rotate-90' : ''}" /><Folder class="lucide size-4 text-primary" />{:else}<span class="w-4"></span><FileCode class="lucide size-4 text-muted-foreground" />{/if}
 			{label}
 		</button>
 		{#if children && open.includes(id)}
-			<ul class="ml-3.5 border-l pl-2">{#each children as [cid, clabel] (cid)}{@render node(cid, clabel)}{/each}</ul>
+			<ul class="ml-4 border-l pl-2">{#each children as [cid, clabel] (cid)}{@render node(cid, clabel)}{/each}</ul>
 		{/if}
 	</li>
 {/snippet}
@@ -118,7 +118,7 @@
 			<line x1="150" y1="110" x2={x} y2={y} class={hub === i ? "stroke-primary" : "stroke-border"} stroke-width="1.5" stroke-dasharray={hub === i ? "" : "4 4"} />
 		{/each}
 		<circle cx="150" cy="110" r="28" class="fill-primary" />
-		<text x="150" y="115" text-anchor="middle" class="fill-primary-foreground text-[13px] font-semibold">hub</text>
+		<text x="150" y="115" text-anchor="middle" class="fill-primary-foreground text-sm font-semibold">hub</text>
 		{#each [[60, 40, Github], [240, 40, Slack], [30, 130, Figma], [270, 130, Database], [150, 200, Mail]] as const as [x, y, Icon], i (i)}
 			<foreignObject x={x - 18} y={y - 18} width="36" height="36">
 				<button aria-label={`Service ${i + 1}`} onpointerenter={() => (hub = i)} onpointerleave={() => (hub = undefined)} class="grid size-9 place-items-center rounded-full border {hub === i ? 'border-primary bg-primary/15 text-primary' : 'bg-card text-muted-foreground'}"><Icon class="lucide size-4" /></button>
@@ -142,8 +142,8 @@
 	<div class="flex w-96 flex-col gap-4 rounded-xl border bg-card p-5">
 		<div class="flex items-center justify-between">
 			<span class="font-medium">Plan</span>
-			<button onclick={() => (yearly = !yearly)} class="flex rounded-full border p-0.5 text-xs">
-				<span class="rounded-full px-2.5 py-1 {yearly ? '' : 'bg-muted'}">Monthly</span><span class="rounded-full px-2.5 py-1 {yearly ? 'bg-muted' : ''}">Yearly −20%</span>
+			<button onclick={() => (yearly = !yearly)} class="flex rounded-full border p-1 text-xs">
+				<span class="rounded-full px-3 py-1 {yearly ? '' : 'bg-muted'}">Monthly</span><span class="rounded-full px-3 py-1 {yearly ? 'bg-muted' : ''}">Yearly −20%</span>
 			</button>
 		</div>
 		{#each [["starter", "Starter", 0], ["pro", "Pro", 24], ["team", "Team", 64]] as const as [id, name, price] (id)}
@@ -163,7 +163,7 @@
 			<div class="flex justify-between"><span class="text-muted-foreground">{k}</span><span class="font-mono tabular-nums">{v}</span></div>
 		{/each}
 		<div class="mt-1 flex justify-between border-t pt-3 font-medium"><span>Total today</span><span class="font-mono text-lg tabular-nums">$62.21</span></div>
-		<p class="flex items-center gap-1.5 text-xs text-muted-foreground"><Check class="lucide size-3.5 text-primary" />Cancel any time before Nov 20</p>
+		<p class="flex items-center gap-2 text-xs text-muted-foreground"><Check class="lucide size-4 text-primary" />Cancel any time before Nov 20</p>
 	</div>
 </Story>
 
@@ -175,8 +175,8 @@
 			<div class="grid grid-cols-3 text-xs"><span><span class="block text-muted-foreground">Gate</span>B12</span><span><span class="block text-muted-foreground">Seat</span>14A</span><span><span class="block text-muted-foreground">Group</span>2</span></div>
 		</div>
 		<div class="flex w-24 flex-col items-center justify-center gap-1 border-l border-dashed bg-muted/40 p-3">
-			<div class="grid grid-cols-5 gap-0.5">{#each Array(25) as _, i (i)}<span class="size-2 {(i * 7) % 3 ? 'bg-foreground' : ''}"></span>{/each}</div>
-			<span class="font-mono text-[0.625rem] text-muted-foreground">PK 757</span>
+			<div class="grid grid-cols-5 gap-1">{#each Array(25) as _, i (i)}<span class="size-2 {(i * 7) % 3 ? 'bg-foreground' : ''}"></span>{/each}</div>
+			<span class="font-mono text-xs text-muted-foreground">PK 757</span>
 		</div>
 	</div>
 </Story>

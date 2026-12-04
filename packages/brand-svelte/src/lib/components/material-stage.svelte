@@ -36,13 +36,13 @@
 </script>
 
 {#snippet frame()}
-	{#if title}<div class="flex items-center border-b px-4 py-2.5 text-xs text-muted-foreground">{title}</div>{/if}
+	{#if title}<div class="flex items-center border-b px-4 py-3 text-xs text-muted-foreground">{title}</div>{/if}
 	<div class="min-w-0">{@render children()}</div>
 {/snippet}
 
 <div data-slot="material-stage" class={cn("relative isolate overflow-hidden rounded-xl ring-1 ring-foreground/10", pad[padding], className)}>
 	<ShaderMaterial preset={material} rendering={animated ? "live" : "image"} {animated} controls={animated} {sizes} class="absolute inset-0 -z-10" />
-	{#if named}<span class="absolute top-3 left-3 rounded-full border bg-background px-2.5 py-1 text-xs">{materialName}</span>{/if}
+	{#if named}<span class="absolute top-3 left-3 rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span>{/if}
 	{#if window === "none"}
 		{@render children()}
 	{:else}

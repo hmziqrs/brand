@@ -40,9 +40,9 @@
 </script>
 
 <div class={cn("min-w-0 overflow-hidden rounded-xl border bg-background", className)}>
-	<div class="flex flex-col gap-2.5 border-b px-4 py-3.5">
+	<div class="flex flex-col gap-3 border-b px-4 py-4">
 		<Progress value={(done / tasks.length) * 100} class="gap-2">
-			<ProgressLabel class="text-[0.8125rem] font-medium">Launch week</ProgressLabel>
+			<ProgressLabel class="text-sm font-medium">Launch week</ProgressLabel>
 			<ProgressValue class="ml-auto text-xs text-muted-foreground">{done} of {tasks.length} done</ProgressValue>
 		</Progress>
 	</div>
@@ -56,7 +56,7 @@
 				</p>
 				<ul class="flex h-[21rem] flex-col gap-2 overflow-auto px-2 pb-3">
 					{#each list as t (t.id)}
-						<li class="flex flex-col gap-2.5 rounded-lg border p-2.5">
+						<li class="flex flex-col gap-3 rounded-lg border p-3">
 							<span class="flex items-start gap-2">
 								<button
 									type="button"
@@ -67,14 +67,14 @@
 								>
 									<Marker filled={t.column === "done"} class={t.column === "done" ? "text-success" : t.column === "doing" ? "text-primary" : "text-muted-foreground"} />
 								</button>
-								<span class={cn("text-[0.8125rem] leading-snug", t.column === "done" && "text-muted-foreground line-through decoration-muted-foreground/60")}>{t.title}</span>
+								<span class={cn("text-sm leading-snug", t.column === "done" && "text-muted-foreground line-through decoration-muted-foreground/60")}>{t.title}</span>
 							</span>
-							<span class="flex flex-wrap items-center justify-between gap-1.5">
+							<span class="flex flex-wrap items-center justify-between gap-2">
 								<Tag tone={teams[t.team]}>{t.team}</Tag>
-								<span class="flex items-center gap-1.5 text-xs text-muted-foreground">
+								<span class="flex items-center gap-2 text-xs text-muted-foreground">
 									{t.due}
 									<Avatar size="sm">
-										<AvatarFallback class="bg-transparent text-[0.625rem] text-foreground">{t.who}</AvatarFallback>
+										<AvatarFallback class="bg-transparent text-xs text-foreground">{t.who}</AvatarFallback>
 									</Avatar>
 								</span>
 							</span>

@@ -70,7 +70,7 @@
 				</a>
 				<p class="max-w-[34ch] text-lg leading-snug">{tagline}</p>
 				{#if status}
-					<p class="inline-flex items-center gap-2 self-start text-sm font-medium"><i class="size-1.5 shrink-0 rounded-full bg-green"></i>{status}</p>
+					<p class="inline-flex items-center gap-2 self-start text-sm font-medium"><i class="size-2 shrink-0 rounded-full bg-green"></i>{status}</p>
 				{/if}
 			</div>
 			<FooterColumns {columns} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" />
@@ -82,7 +82,7 @@
 		<DitherName name={site} block={6} animate />
 	</Container>
 
-	<Container size="wide" class="flex flex-wrap items-center justify-between gap-3 pt-4 pb-8 text-[13px]">
+	<Container size="wide" class="flex flex-wrap items-center justify-between gap-3 pt-4 pb-8 text-sm">
 		<span>{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 		{#if aside}<span class="font-medium">{aside}</span>{/if}
 	</Container>

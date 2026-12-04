@@ -43,7 +43,7 @@ const menuButton =
   "inline-flex size-8 shrink-0 items-center justify-center rounded-md outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50";
 
 const topLink =
-  "inline-flex h-8 items-center gap-1.5 px-2.5 text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground";
+  "inline-flex h-8 items-center gap-2 px-3 text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground";
 
 const hasBrand = Astro.slots.has("brand");
 const hasAccount = Astro.slots.has("account");
@@ -84,7 +84,7 @@ const hasTopbar = Astro.slots.has("topbar");
                       data-shell-link
                       aria-current={active ? "page" : undefined}
                       class={cn(
-                        "flex h-9 w-full shrink-0 items-center gap-2 rounded-md px-2.5 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "flex h-9 w-full shrink-0 items-center gap-2 rounded-md px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
                         active ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
                       )}
                     >
@@ -202,12 +202,12 @@ const hasTopbar = Astro.slots.has("topbar");
           <ShellToggle />
           {breadcrumbs.length > 0 && (
             <nav aria-label="Breadcrumb" class="hidden min-w-0 flex-1 overflow-hidden md:block">
-              <ol class="text-muted-foreground flex flex-nowrap items-center gap-1.5 text-sm sm:gap-2.5 whitespace-nowrap">
+              <ol class="text-muted-foreground flex flex-nowrap items-center gap-2 text-sm sm:gap-3 whitespace-nowrap">
                 {breadcrumbs.map((crumb, at) => {
                   const last = at === breadcrumbs.length - 1;
                   return (
                     <>
-                      <li class="inline-flex min-w-0 items-center gap-1.5">
+                      <li class="inline-flex min-w-0 items-center gap-2">
                         {crumb.href && !last ? (
                           <a
                             href={crumb.href}
@@ -222,7 +222,7 @@ const hasTopbar = Astro.slots.has("topbar");
                         )}
                       </li>
                       {!last && (
-                        <li role="presentation" aria-hidden="true" class="[&>svg]:size-3.5">
+                        <li role="presentation" aria-hidden="true" class="[&>svg]:size-4">
                           <ChevronRight class="lucide" />
                         </li>
                       )}

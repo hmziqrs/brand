@@ -23,14 +23,14 @@ interface Props {
 const { links, align = "start", label = site.strings.nav.main } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
 const linkClass = cn(
-  "flex h-8 items-center justify-center gap-1.5 rounded-md bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none",
+  "flex h-8 items-center justify-center gap-2 rounded-md bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none",
   focusRing,
 );
 const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPiece) : undefined);
 ---
 
 <nav data-slot="navigation-menu" aria-label={label} class="group/navigation-menu relative hidden max-w-max flex-1 items-center justify-center md:flex">
-  <ul class={cn("group flex flex-1 list-none items-center gap-0.5", align === "end" ? "justify-end" : "justify-start")}>
+  <ul class={cn("group flex flex-1 list-none items-center gap-1", align === "end" ? "justify-end" : "justify-start")}>
     {
       links.map((link, i) => (
         <li data-slot="navigation-menu-item" data-nav-bar-item class="relative">
@@ -70,10 +70,10 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                           class={cn("block rounded-sm p-3 text-sm transition-colors hover:bg-foreground/5 focus:bg-foreground/5 motion-reduce:transition-none", focusRing)}
                         >
                           <span class="flex items-center gap-2 text-sm text-foreground">
-                            {Icon ? <Icon class="lucide size-4 shrink-0 text-primary" /> : <i class="size-1.5 shrink-0 bg-primary" aria-hidden="true" />}
+                            {Icon ? <Icon class="lucide size-4 shrink-0 text-primary" /> : <i class="size-2 shrink-0 bg-primary" aria-hidden="true" />}
                             {child.label}
                           </span>
-                          {child.description && <span class="mt-1 block text-[0.8125rem] leading-snug text-muted-foreground">{child.description}</span>}
+                          {child.description && <span class="mt-1 block text-sm leading-snug text-muted-foreground">{child.description}</span>}
                         </a>
                       </li>
                     );

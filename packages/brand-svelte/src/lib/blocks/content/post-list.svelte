@@ -73,7 +73,7 @@
 						class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
 					>
 						<span class={cn("text-sm", type.number)}>{String(post.number ?? i + 1).padStart(2, "0")}</span>
-						<span class="text-[1.25rem] leading-snug font-medium tracking-[-0.02em] text-balance text-foreground group-hover:underline group-hover:decoration-primary group-hover:decoration-1 group-hover:underline-offset-4 sm:text-[1.5rem]">{post.title}</span>
+						<span class="text-xl leading-snug font-medium tracking-[-0.02em] text-balance text-foreground group-hover:underline group-hover:decoration-primary group-hover:decoration-1 group-hover:underline-offset-4 sm:text-xl md:text-2xl">{post.title}</span>
 						<PostMeta {post} {tone} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
 					</a>
 				</li>
@@ -93,24 +93,24 @@
 	</div>
 {:else}
 	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-		<ul class={cn("flex flex-col border-t", variant === "archive" && "text-[0.9375rem]")}>
+		<ul class={cn("flex flex-col border-t", variant === "archive" && "text-sm")}>
 			{#each posts as post (post.title)}
 				{#if variant === "list"}
 					<li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
-						<a href={post.href} class="grid gap-1.5 py-5 no-underline outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
+						<a href={post.href} class="grid gap-2 py-5 no-underline outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
 							<PostMeta post={post} {tone} />
-							<span class="flex min-w-0 flex-col gap-1.5">
-								<span class="text-[1.0625rem] leading-snug font-medium">{post.title}</span>
-								{#if post.summary}<span class="text-[0.9rem] leading-relaxed text-muted-foreground">{post.summary}</span>{/if}
+							<span class="flex min-w-0 flex-col gap-2">
+								<span class="text-base leading-snug font-medium">{post.title}</span>
+								{#if post.summary}<span class="text-sm leading-relaxed text-muted-foreground">{post.summary}</span>{/if}
 							</span>
 						</a>
 					</li>
 				{:else}
 					<li data-post data-topic={post.topic} data-search={searchable(post)}>
 						<a href={post.href} class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
-							<span class="min-w-24 text-[0.8125rem] tabular-nums text-muted-foreground">{post.date}</span>
+							<span class="min-w-24 text-sm tabular-nums text-muted-foreground">{post.date}</span>
 							<span class="font-medium">{post.title}</span>
-							{#if post.topic}<span class="ml-auto text-[0.8125rem] text-muted-foreground">{post.topic}</span>{/if}
+							{#if post.topic}<span class="ml-auto text-sm text-muted-foreground">{post.topic}</span>{/if}
 						</a>
 					</li>
 				{/if}

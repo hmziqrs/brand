@@ -103,7 +103,7 @@
 
 <div data-slot="setting-row" class={cn("px-4 py-4 sm:px-6", className)}>
 	{#if orientation === "horizontal"}
-		<div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+		<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
 			<div class="flex min-w-0 flex-col gap-1">
 				{@render labelElement()}
 				{@render descriptionElement()}
@@ -120,7 +120,7 @@
 			</div>
 		</div>
 	{:else}
-		<div class="flex flex-col gap-1.5">
+		<div class="flex flex-col gap-2">
 			{@render labelElement()}
 			{@render children()}
 			{@render descriptionElement()}

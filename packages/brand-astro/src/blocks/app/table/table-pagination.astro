@@ -34,7 +34,7 @@ const range = total === 0 ? "0 of 0" : `${(page - 1) * pageSize + 1}–${shown} 
           <select
             name="per_page"
             aria-label="Rows per page"
-            class="h-8 appearance-none rounded-md border border-border bg-background pr-7 pl-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3"
+            class="h-8 appearance-none rounded-md border border-border bg-background pr-7 pl-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3"
           >
             {pageSizes.map((size) => (
               <option value={size} selected={size === pageSize}>

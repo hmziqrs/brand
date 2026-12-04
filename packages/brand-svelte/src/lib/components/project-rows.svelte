@@ -101,11 +101,11 @@
 						type="button"
 						aria-current={active === i ? "true" : undefined}
 						onclick={() => pick(i)}
-						class="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[0.95rem] text-muted-foreground ring-1 ring-foreground/10 transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:ring-0 aria-[current=true]:text-foreground aria-[current=true]:ring-primary/60 lg:aria-[current=true]:bg-transparent lg:aria-[current=true]:ring-1 lg:aria-[current=true]:ring-foreground/15"
+						class="group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-muted-foreground ring-1 ring-foreground/10 transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:ring-0 aria-[current=true]:text-foreground aria-[current=true]:ring-primary/60 lg:aria-[current=true]:bg-transparent lg:aria-[current=true]:ring-1 lg:aria-[current=true]:ring-foreground/15"
 					>
 						<Mark symbol={p.symbol} size={28} class="opacity-60 transition-opacity group-hover:opacity-100 group-aria-[current=true]:opacity-100" />
 						<span class="font-medium">{p.name}</span>
-						<span aria-hidden="true" class="ml-auto hidden size-1.5 bg-mark-square lg:group-aria-[current=true]:block"></span>
+						<span aria-hidden="true" class="ml-auto hidden size-2 bg-mark-square lg:group-aria-[current=true]:block"></span>
 					</button>
 				</li>
 			{/each}
@@ -122,10 +122,10 @@
 			>
 				<div class="flex flex-col gap-5 p-6 sm:p-8">
 					<p class="font-mono text-xs text-muted-foreground">{p.name} · {p.kicker}</p>
-					<h3 class="text-3xl leading-[1.06] font-medium tracking-[-0.03em] text-balance sm:text-[2.4rem]">{p.title}</h3>
+					<h3 class="text-3xl leading-[1.06] font-medium tracking-[-0.03em] text-balance sm:text-4xl">{p.title}</h3>
 					<p class="max-w-[46ch] text-lg leading-relaxed text-foreground/85">{p.body}</p>
 					<div><Button {href} variant="outline" size="lg">{explore} {p.name}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button></div>
-					<ul class="mt-auto flex flex-wrap gap-1.5 pt-4">
+					<ul class="mt-auto flex flex-wrap gap-2 pt-4">
 						{#each p.facts as f (f)}<li><Tag>{f}</Tag></li>{/each}
 					</ul>
 				</div>

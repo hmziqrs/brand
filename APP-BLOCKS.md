@@ -332,7 +332,7 @@ type WorkspaceSwitcherProps = {
 
 **States.** The trigger shows the workspace's `Mark` (24px), its name and `ChevronsUpDown`; its accessible name is the workspace's name (the Mark is decorative). The current workspace has a check in the menu; the others are links. With `createHref`, the menu ends with a `Plus` and "Create a workspace", after a separator. The menu is labelled "Workspaces".
 
-**Look.** The trigger is `h-12 w-full gap-2.5 rounded-md p-2 text-left text-sm`, `hover:bg-muted`; the name is `truncate font-medium`; menu items carry the workspace's Mark at 16px.
+**Look.** The trigger is `h-12 w-full gap-3 rounded-md p-2 text-left text-sm`, `hover:bg-muted`; the name is `truncate font-medium`; menu items carry the workspace's Mark at 16px.
 
 **Keyboard.** Opens with Enter or Space, moves with the arrow keys, closes with Escape and returns focus to the trigger (bits-ui's dropdown).
 **Mobile.** Unchanged; the trigger shrinks with the sidebar. Inside a collapsed sidebar only the Mark stays (`group-data-[collapsible=icon]`), and the button keeps its name.
@@ -567,7 +567,7 @@ type SkeletonTextProps = { lines?: number; class?: string }   // default 3
 
 **States.** None of its own — it is a state: the `loading` snippet `Async` and `DataState` show while the text waits.
 
-**Look.** `lines` rows (`gap-2.5`), each `h-4` on the stock `Skeleton`; the last row `w-2/3` when there's more than one.
+**Look.** `lines` rows (`gap-3`), each `h-4` on the stock `Skeleton`; the last row `w-2/3` when there's more than one.
 **Keyboard**: decorative (`aria-hidden`). **Mobile**: unchanged.
 **Astro**: static, no JS.
 
@@ -601,7 +601,7 @@ type SkeletonStatsProps = { count?: number; class?: string }   // default 4
 
 **States.** None of its own — it is a state: the pending face of a `StatGrid`, its cells standing for the cards that haven't landed.
 
-**Look.** `grid grid-cols-2 gap-3`, `sm:grid-cols-2/3/4` by count (counts beyond 4 use 4). Each cell is an outline card, `flex flex-col gap-2.5 rounded-xl border border-border px-4 py-4` with no fill, standing for the card's three landed lines — the label's `h-5 w-24`, the number's `h-8 w-20` and the trend's bars `h-4 w-14` and `h-4 w-20` in a `flex-wrap` row, the same number-and-trend bars `StatCard`'s own pending draws — so a landing card is exactly as tall as the cell that waits for it, on wide cards and narrow ones alike.
+**Look.** `grid grid-cols-2 gap-3`, `sm:grid-cols-2/3/4` by count (counts beyond 4 use 4). Each cell is an outline card, `flex flex-col gap-3 rounded-xl border border-border px-4 py-4` with no fill, standing for the card's three landed lines — the label's `h-5 w-24`, the number's `h-8 w-20` and the trend's bars `h-4 w-14` and `h-4 w-20` in a `flex-wrap` row, the same number-and-trend bars `StatCard`'s own pending draws — so a landing card is exactly as tall as the cell that waits for it, on wide cards and narrow ones alike.
 **Keyboard**: decorative (`aria-hidden`). **Mobile**: two columns, as the real grid.
 **Astro**: static, no JS.
 
@@ -616,7 +616,7 @@ type SkeletonDetailsProps = { rows?: number; class?: string }   // default 4
 
 **States.** None of its own — it is a state: the pending face of a `DetailList`, already the size the record will make it at every width.
 
-**Look.** `divide-y` rows, each carrying `DetailList`'s own row classes — `flex flex-col gap-1 py-3.5` (`sm:flex-row sm:items-center sm:justify-between sm:gap-6`) — with an `h-5 w-40` label and an `h-5 w-44` value: the bars carry the real rows' own sizes (`h-5` is `text-sm`'s line box, `w-40` the label's width) and the rows the real rows' own shape, so a panel is already the size the record will make it at every width. No panel — the `DetailSection` around it draws that.
+**Look.** `divide-y` rows, each carrying `DetailList`'s own row classes — `flex flex-col gap-1 py-4` (`sm:flex-row sm:items-center sm:justify-between sm:gap-6`) — with an `h-5 w-40` label and an `h-5 w-44` value: the bars carry the real rows' own sizes (`h-5` is `text-sm`'s line box, `w-40` the label's width) and the rows the real rows' own shape, so a panel is already the size the record will make it at every width. No panel — the `DetailSection` around it draws that.
 **Keyboard**: decorative (`aria-hidden`). **Mobile**: the rows stack label over value, as the real rows.
 **Astro**: static, no JS.
 
@@ -637,7 +637,7 @@ type SkeletonSettingsProps = {
 
 **States.** None of its own — it is a state: the pending face of a settings section, every bar the size of the thing it stands for so the section is already the size its content will make it.
 
-**Look.** `SettingsSection`'s grid: title (`h-6 w-32`) and description (`h-10 w-full max-w-72 sm:h-5 lg:h-10` — the lines the copy takes) left from `lg`, an outlined panel right holding `rows` divided like the real rows. A vertical row is `SettingRow`'s stack — a label (`h-5 w-24`) over a field-height box (`h-9 w-full max-w-72`, the height Input, Combobox and InputGroup all draw) over its description (`h-5 w-64`); a horizontal one is the label (`h-5 w-44`) and description (`h-5 w-64`) beside the control: a switch (`h-[18.4px] w-8 rounded-full`), a button (`h-9 w-36`) or the field box. With `footer`, a `border-t` foot holds FormActions' line — the left side only its height (empty while the form is clean) beside a Save-height bar (`h-9 w-28`).
+**Look.** `SettingsSection`'s grid: title (`h-6 w-32`) and description (`h-10 w-full max-w-72 sm:h-5 lg:h-10` — the lines the copy takes) left from `lg`, an outlined panel right holding `rows` divided like the real rows. A vertical row is `SettingRow`'s stack — a label (`h-5 w-24`) over a field-height box (`h-9 w-full max-w-72`, the height Input, Combobox and InputGroup all draw) over its description (`h-5 w-64`); a horizontal one is the label (`h-5 w-44`) and description (`h-5 w-64`) beside the control: a switch (`h-5 w-8 rounded-full`), a button (`h-9 w-36`) or the field box. With `footer`, a `border-t` foot holds FormActions' line — the left side only its height (empty while the form is clean) beside a Save-height bar (`h-9 w-28`).
 **Keyboard**: decorative (`aria-hidden`). **Mobile**: the columns stack below `lg`, as the real section.
 **Astro**: static, no JS (`rows` only).
 
@@ -691,7 +691,7 @@ type FilterChipProps = {
 
 **States.** An empty chip is a dashed outline button with a `Plus` and the label, `text-muted-foreground hover:text-foreground`. An active one is `border-primary/60 bg-primary/10 text-primary` and reads "Role: Admin" with one value, "Role: 2 selected" with more; beside it sits a separate remove link, an X whose accessible name is "Remove Role filter". The popover holds the options as checkbox rows (radio rows when single), counts in `text-muted-foreground`, and an "Apply" submit button at the foot under a divider. Picking a single-choice option closes the popover and puts focus back on the trigger; a checkbox list stays open. With nothing to pick, the searchable list says "Nothing matches."
 
-**Look.** Chips are `h-8 rounded-md border px-2.5 text-sm font-medium`; the active trigger and its remove link draw one joined pill (`rounded-r-none` / `rounded-l-none`). The popover is `w-52`; rows are `rounded-sm px-2 py-1.5 text-sm hover:bg-muted` with the box or radio at the left.
+**Look.** Chips are `h-8 rounded-md border px-3 text-sm font-medium`; the active trigger and its remove link draw one joined pill (`rounded-r-none` / `rounded-l-none`). The popover is `w-52`; rows are `rounded-sm px-2 py-2 text-sm hover:bg-muted` with the box or radio at the left.
 
 **Keyboard.** The trigger opens with Enter or Space; the rows are real checkbox or radio inputs, so Tab reaches them and Space turns them; Escape closes with focus back on the trigger; the searchable list takes typing and filters the rows.
 
@@ -785,7 +785,7 @@ Beyond the sketch: `leading`, for the selection column's checkbox (the plan's de
 
 **States.** `aria-sort` is "ascending", "descending" or "none". The arrow follows: `ArrowUp`, `ArrowDown`, or the both-ways `ChevronsUpDown` in `text-muted-foreground` when off.
 
-**Look.** The stock head's, its content one row (`gap-2.5`); the link is `rounded-sm` with the brand focus ring.
+**Look.** The stock head's, its content one row (`gap-3`); the link is `rounded-sm` with the brand focus ring.
 
 **Keyboard.** It's a link: Enter activates it, Tab reaches it.
 
@@ -1141,7 +1141,7 @@ type DetailListProps = {
 
 **States.** A value is content, not only words: the two-step row passes a `Tag` (success with a marker reading “On”, a grey “Off”), the price row words with a grey `Tag` “Example price” after them. With `copy`, the value sits beside the icon copy button (the kit's `CopyButton`, “Copy” → “Copied”); with `mono`, the value is `font-mono` at `text-sm`. A value left out reads “Not set” in `text-muted-foreground`.
 
-**Look.** The list brings no panel and no horizontal padding of its own: `DetailSection` draws the panel around it, and `SkeletonDetails` stands exactly where these rows land while the record loads. Rows: a `divide-y` stack, each row `flex flex-col gap-1 py-3.5` (`sm:flex-row sm:items-center sm:justify-between sm:gap-6`), the label `w-40 shrink-0 text-sm text-muted-foreground` and the value `text-sm` with `min-w-0`. Grid: the label over the value, `grid grid-cols-1 gap-x-8` (`sm:grid-cols-2` or `sm:grid-cols-3`, one column below `sm`), each cell `flex flex-col gap-1 py-3.5`.
+**Look.** The list brings no panel and no horizontal padding of its own: `DetailSection` draws the panel around it, and `SkeletonDetails` stands exactly where these rows land while the record loads. Rows: a `divide-y` stack, each row `flex flex-col gap-1 py-4` (`sm:flex-row sm:items-center sm:justify-between sm:gap-6`), the label `w-40 shrink-0 text-sm text-muted-foreground` and the value `text-sm` with `min-w-0`. Grid: the label over the value, `grid grid-cols-1 gap-x-8` (`sm:grid-cols-2` or `sm:grid-cols-3`, one column below `sm`), each cell `flex flex-col gap-1 py-4`.
 
 **Keyboard.** Nothing of its own; the copy button keeps its own (Tab reaches it, Enter or Space copies).
 **Mobile.** Rows stack the label over the value; the grid falls to one column; nothing scrolls sideways.
@@ -1217,7 +1217,7 @@ Beyond the sketch: `retryHref` (the compact ErrorState's no-JavaScript retry, as
 
 **States.** Pending holds the card's exact size: the label stays, and skeletons stand where the number and the trend land — the same number and trend bars `SkeletonStats` draws. Error keeps the card (and its label) and shows a compact `ErrorState` under it, while the other cards in the grid go on. The number is `text-2xl font-medium tracking-[-0.02em]` with proportional digits; `tabular-nums` only where numbers line up in columns, which a lone card never does.
 
-**Look.** `flex min-w-0 flex-col gap-2.5 rounded-xl border border-border px-4 py-4`, no fill: an outline card with the same border on all four sides. The label `text-sm text-muted-foreground`, truncating rather than wrapping. A linked card is an `<a>` whose border turns `border-primary/50` on hover, and `focus-visible:ring-3 focus-visible:ring-ring/50`. Only colors change; nothing moves.
+**Look.** `flex min-w-0 flex-col gap-3 rounded-xl border border-border px-4 py-4`, no fill: an outline card with the same border on all four sides. The label `text-sm text-muted-foreground`, truncating rather than wrapping. A linked card is an `<a>` whose border turns `border-primary/50` on hover, and `focus-visible:ring-3 focus-visible:ring-ring/50`. Only colors change; nothing moves.
 **Keyboard.** A linked card is one Tab stop; Enter follows it. The error's "Try again" is reachable and announces its result (ErrorState's).
 **Mobile.** The card is fluid; the label truncates, and on narrow cards the trend's comparison ("vs last 30 days") wraps to a second line rather than running past the border.
 **Astro**: static, no JS.

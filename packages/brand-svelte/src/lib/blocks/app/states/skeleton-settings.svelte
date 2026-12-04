@@ -53,7 +53,7 @@
 	class={cn("flex flex-col gap-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-10", className)}
 	aria-hidden="true"
 >
-	<div class="flex flex-col gap-1.5 lg:pt-5">
+	<div class="flex flex-col gap-2 lg:pt-5">
 		<Skeleton class="h-6 w-32" />
 		<Skeleton class={cn("w-full max-w-72", shapeOf(sectionDescription, description))} />
 	</div>
@@ -62,7 +62,7 @@
 			{#each rowList as row, i (`${row.description.join()}-${i}`)}
 				{#if orientation === "vertical"}
 					<div class="px-4 py-4 sm:px-6">
-						<div class="flex flex-col gap-1.5">
+						<div class="flex flex-col gap-2">
 							<Skeleton class="h-5 w-24" />
 							<Skeleton class="h-9 w-full max-w-72" />
 							<Skeleton class={cn("w-64", shapeOf(rowDescription, row.description))} />
@@ -70,7 +70,7 @@
 					</div>
 				{:else}
 					<div class="px-4 py-4 sm:px-6">
-						<div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+						<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
 							<div class="flex min-w-0 flex-col gap-1">
 								<Skeleton class="h-5 w-44" />
 								<Skeleton class={cn("w-64", shapeOf(rowDescription, row.description))} />

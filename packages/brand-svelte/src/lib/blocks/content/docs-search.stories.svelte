@@ -8,6 +8,6 @@
 <Story name="Default" asChild>
 	<div class="flex items-center gap-4 px-6 py-4">
 		<DocsSearch />
-		<span class="text-[0.8125rem] text-muted-foreground">Filters the docs menu's pages as you type; ⌘K focuses it.</span>
+		<span class="text-sm text-muted-foreground">Filters the docs menu's pages as you type; ⌘K focuses it.</span>
 	</div>
 </Story>

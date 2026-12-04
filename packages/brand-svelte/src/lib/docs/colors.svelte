@@ -111,7 +111,7 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 						{@const key = `${hue}-${mode}`}
 						<button
 							type="button"
-							class="flex flex-col items-start gap-1.5 text-left"
+							class="flex flex-col items-start gap-2 text-left"
 							aria-label={`Copy ${hue} ${mode} mode value, ${value}`}
 							onclick={() => copyHex(key, value)}
 						>
@@ -129,7 +129,7 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 							</span>
 						</button>
 					{/each}
-				<div class="flex flex-col items-start gap-2 pt-1.5">
+				<div class="flex flex-col items-start gap-2 pt-2">
 					<Tag tone={hue}>{hue[0].toUpperCase() + hue.slice(1)}</Tag>
 					<span class="text-sm" style={`color: var(--${hue}-ink, var(--${hue}))`}>Text in {hue}</span>
 				</div>

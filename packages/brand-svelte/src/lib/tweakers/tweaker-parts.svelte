@@ -127,12 +127,12 @@
 	{@const custom = !options.includes(value)}
 	<!-- The picker only takes #rrggbb, so it starts from whatever the current color looks like. -->
 	{@const start = custom && /^#[0-9a-f]{6}$/i.test(value) ? value : toHex(paint(value))}
-	<div class="flex flex-col gap-2.5">
+	<div class="flex flex-col gap-3">
 		<div class="flex items-baseline justify-between gap-4 text-sm">
 			<span id={id} class="text-muted-foreground">{label}</span>
-			<span class="font-mono text-[0.8125rem]">{value}</span>
+			<span class="font-mono text-sm">{value}</span>
 		</div>
-		<div role="group" aria-labelledby={id} class="flex flex-wrap gap-1.5">
+		<div role="group" aria-labelledby={id} class="flex flex-wrap gap-2">
 			{#each options as o (o)}
 				<button
 					type="button"
@@ -143,7 +143,7 @@
 					style:background={o === "none" ? undefined : paint(o)}
 					class="grid size-6 place-items-center rounded-md border ring-offset-2 ring-offset-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-2 aria-pressed:ring-foreground"
 				>
-					{#if o === "none"}<Ban class="lucide size-3.5 text-muted-foreground" />{/if}
+					{#if o === "none"}<Ban class="lucide size-4 text-muted-foreground" />{/if}
 				</button>
 			{/each}
 			<label
@@ -154,7 +154,7 @@
 					custom && "ring-2 ring-foreground",
 				)}
 			>
-				{#if !custom}<Pipette class="lucide size-3.5 text-muted-foreground" />{/if}
+				{#if !custom}<Pipette class="lucide size-4 text-muted-foreground" />{/if}
 				{#if start}
 					<input type="color" aria-label={`${label}: any color`} value={start} onchange={(e) => onChange(e.currentTarget.value)} class="sr-only" />
 				{/if}
@@ -193,7 +193,7 @@
 		</Button>
 	</div>
 	<CodeBlock files={[{ label: "Settings", code: json, lang: "json" }, { label: "Code", code, lang: "typescript" }]} />
-	<div class="flex flex-col gap-2.5">
+	<div class="flex flex-col gap-3">
 		<Label for={pasteId}>Load settings</Label>
 		<Textarea
 			id={pasteId}
@@ -202,7 +202,7 @@
 			rows={3}
 			aria-describedby={message ? messageId : undefined}
 			aria-invalid={message ? !message.ok : undefined}
-			class="font-mono text-[0.8125rem]"
+			class="font-mono text-sm"
 		/>
 		<div class="flex items-center gap-3">
 			<Button variant="outline" size="sm" onclick={load} disabled={!pasted.trim()}>Load</Button>

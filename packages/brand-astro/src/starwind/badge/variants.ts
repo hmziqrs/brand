@@ -6,7 +6,7 @@ import { tv } from "tailwind-variants";
    in dark mode. `primary` (orange) and the greys keep their solid fills. */
 export const badge = tv({
   base: [
-    "inline-flex items-center gap-1.5 rounded-full font-medium whitespace-nowrap",
+    "inline-flex items-center gap-2 rounded-full font-medium whitespace-nowrap",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "transition-all outline-none focus-visible:ring-3",
     "aria-invalid:border-error aria-invalid:focus-visible:ring-error/40",
@@ -46,9 +46,9 @@ export const badge = tv({
       false: "",
     },
     size: {
-      sm: "px-2.5 py-0.5 text-xs [&_svg:not([class*='size-'])]:size-3",
-      md: "px-3 py-0.5 text-sm [&_svg:not([class*='size-'])]:size-4",
-      lg: "px-4 py-1 text-base [&_svg:not([class*='size-'])]:size-4.5",
+      sm: "px-3 py-1 text-xs [&_svg:not([class*='size-'])]:size-3",
+      md: "px-3 py-1 text-sm [&_svg:not([class*='size-'])]:size-4",
+      lg: "px-4 py-1 text-base [&_svg:not([class*='size-'])]:size-5",
     },
     isLink: {
       true: "cursor-pointer",

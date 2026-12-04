@@ -28,7 +28,7 @@ const pic = multiChangelog.pictures["0.13.2"];
     <ReleaseDesk releases={blogReleases} {...blogChangelog}>
       <ChangelogEndpoints />
     </ReleaseDesk>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">blog.acme.test: drag the window by its title bar (a double click sends it home); point at a 0.0.2 change to open its address, or at a tab to light its change; each head stays beside its changes.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">blog.acme.test: drag the window by its title bar (a double click sends it home); point at a 0.0.2 change to open its address, or at a tab to light its change; each head stays beside its changes.</p></Container>
   </section>
 
   <section id="piece-release-timeline-page" class="flex flex-col gap-4 border-t pt-8">
@@ -36,14 +36,14 @@ const pic = multiChangelog.pictures["0.13.2"];
     <ReleaseTimelinePage releases={multiReleases} {...multiChangelog} filters>
       {(v: string) => (v === "0.13.2" ? <ChangelogSettings /> : <ChangelogTemplates />)}
     </ReleaseTimelinePage>
-    <Container size="wide"><p class="text-[0.8125rem] text-muted-foreground">relay: search the changes, pick a kind, open the folded releases; the rail fills as you read, and the pictures stay beside their release.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">relay: search the changes, pick a kind, open the folded releases; the rail fills as you read, and the pictures stay beside their release.</p></Container>
   </section>
 
   <section id="piece-release-filters" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide">
       <h2 class="text-lg font-medium">ReleaseFilters</h2>
       <ReleaseFilters releases={multiReleases} folds={26} class="mt-4" />
-      <p class="mt-4 text-[0.8125rem] text-muted-foreground">On its own; inside a changelog block it narrows the releases.</p>
+      <p class="mt-4 text-sm text-muted-foreground">On its own; inside a changelog block it narrows the releases.</p>
     </Container>
   </section>
 

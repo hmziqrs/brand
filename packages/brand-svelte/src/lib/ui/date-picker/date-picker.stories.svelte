@@ -214,7 +214,7 @@
 							variant="ghost"
 							class="absolute top-1/2 right-2 size-6 -translate-y-1/2"
 						>
-							<CalendarIcon class="lucide size-3.5" aria-hidden="true" />
+							<CalendarIcon class="lucide size-4" aria-hidden="true" />
 							<span class="sr-only">Select date</span>
 						</Button>
 					{/snippet}

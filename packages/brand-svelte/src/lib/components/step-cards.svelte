@@ -29,7 +29,7 @@
 			<div class="relative flex flex-1 items-center justify-center px-6 py-8">{@render demo?.(i)}</div>
 			<div class="px-6 pb-6">
 				<p class="text-xl font-medium tracking-[-0.015em] text-foreground">{s.title}</p>
-				<p class="mt-1.5 text-[15px] leading-snug text-foreground/80">{s.body}</p>
+				<p class="mt-2 text-sm leading-snug text-foreground/80">{s.body}</p>
 			</div>
 		</article>
 	{/each}

@@ -60,7 +60,7 @@
 		<svg viewBox="0 0 100 100" class="size-44" role="img" aria-label={`${dial}%`}>
 			<path d={arc(100, 40)} class="fill-none stroke-muted" stroke-width="8" stroke-linecap="round" />
 			<path d={arc(Math.max(dial, 0.5), 40)} class="fill-none stroke-primary" stroke-width="8" stroke-linecap="round" />
-			<text x="50" y="54" text-anchor="middle" class="fill-foreground font-mono text-[14px] font-semibold">{dial}%</text>
+			<text x="50" y="54" text-anchor="middle" class="fill-foreground font-mono text-sm font-semibold">{dial}%</text>
 		</svg>
 		<input type="range" bind:value={dial} min="0" max="100" class="w-40 accent-primary" aria-label="Level" />
 	</div>
@@ -79,9 +79,9 @@
 </Story>
 
 <Story name="Tab bar" asChild>
-	<nav class="flex gap-1 rounded-2xl border bg-card p-1.5">
+	<nav class="flex gap-1 rounded-2xl border bg-card p-2">
 		{#each [["home", House], ["explore", Compass], ["alerts", Bell], ["me", User]] as const as [id, Icon] (id)}
-			<button onclick={() => (tab = id)} aria-label={id} class="flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm capitalize {tab === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}">
+			<button onclick={() => (tab = id)} aria-label={id} class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm capitalize {tab === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}">
 				<Icon class="lucide size-4" />{#if tab === id}{id}{/if}
 			</button>
 		{/each}
@@ -89,7 +89,7 @@
 </Story>
 
 <Story name="Icon bar" asChild>
-	<div class="flex items-center gap-0.5 rounded-lg border bg-card p-1">
+	<div class="flex items-center gap-1 rounded-lg border bg-card p-1">
 		{#each [["bold", Bold], ["italic", Italic], ["underline", Underline], ["link", Link]] as const as [id, Icon] (id)}
 			<button
 				aria-label={id}
@@ -109,7 +109,7 @@
 </Story>
 
 <Story name="Slide to confirm" asChild>
-	<div class="relative flex h-14 w-80 items-center rounded-full border bg-card p-1.5">
+	<div class="relative flex h-14 w-80 items-center rounded-full border bg-card p-2">
 		<span class="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground"><ChevronsRight class="lucide" /></span>
 		<span class="absolute inset-0 grid place-items-center text-sm text-muted-foreground">Slide to send $240</span>
 	</div>
@@ -144,11 +144,11 @@
 </Story>
 
 <Story name="Assignees" asChild>
-	<div class="w-64 rounded-xl border bg-card p-1.5 text-sm">
+	<div class="w-64 rounded-xl border bg-card p-2 text-sm">
 		{#each ["Ada", "Grace", "Linus", "Margaret"] as name (name)}
 			{@const on = picked.includes(name)}
-			<button onclick={() => (picked = on ? picked.filter((p) => p !== name) : [...picked, name])} class="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 {on ? 'bg-muted' : 'hover:bg-muted/60'}">
-				<span class="grid size-6 place-items-center rounded-full bg-primary/20 text-[0.6875rem] font-semibold text-primary">{name[0]}</span>
+			<button onclick={() => (picked = on ? picked.filter((p) => p !== name) : [...picked, name])} class="flex w-full items-center gap-3 rounded-md px-2 py-2 {on ? 'bg-muted' : 'hover:bg-muted/60'}">
+				<span class="grid size-6 place-items-center rounded-full bg-primary/20 text-xs font-semibold text-primary">{name[0]}</span>
 				<span class="flex-1 text-left">{name}</span>
 				{#if on}<Check class="lucide size-4 text-primary" />{/if}
 			</button>
@@ -164,7 +164,7 @@
 	<div class="flex w-80 items-center justify-between rounded-lg border bg-card p-3 text-sm">
 		<span>Delete “Q3 roadmap”?</span>
 		{#if confirming}
-			<span class="flex gap-1.5"><Button size="sm" variant="ghost" onclick={() => (confirming = false)}>Cancel</Button><Button size="sm" variant="destructive">Delete</Button></span>
+			<span class="flex gap-2"><Button size="sm" variant="ghost" onclick={() => (confirming = false)}>Cancel</Button><Button size="sm" variant="destructive">Delete</Button></span>
 		{:else}
 			<Button size="icon-sm" variant="ghost" aria-label="Delete" onclick={() => (confirming = true)}><Trash2 class="lucide" /></Button>
 		{/if}
@@ -173,10 +173,10 @@
 
 <Story name="Like and share" asChild>
 	<div class="flex items-center gap-2">
-		<button onclick={() => (liked = !liked)} class="flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm {liked ? 'border-primary bg-primary/10 text-primary' : 'bg-card text-muted-foreground hover:bg-muted'}">
+		<button onclick={() => (liked = !liked)} class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm {liked ? 'border-primary bg-primary/10 text-primary' : 'bg-card text-muted-foreground hover:bg-muted'}">
 			<Heart class="lucide size-4 {liked ? 'fill-current' : ''}" />{liked ? 129 : 128}
 		</button>
-		<button class="flex items-center gap-1.5 rounded-full border bg-card px-3.5 py-1.5 text-sm text-muted-foreground hover:bg-muted"><Share2 class="lucide size-4" />Share</button>
+		<button class="flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm text-muted-foreground hover:bg-muted"><Share2 class="lucide size-4" />Share</button>
 	</div>
 </Story>
 

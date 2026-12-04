@@ -15,6 +15,9 @@
 		class?: string;
 		style?: Record<string, string>;
 	} & Record<string, unknown> = $props();
+
+	// brand-check-ignore-next-line scale
+	const logoSize = "size-3.5 shrink-0";
 </script>
 
 <svg
@@ -24,7 +27,7 @@
 	role={label ? "img" : undefined}
 	aria-hidden={label ? undefined : true}
 	aria-label={label}
-	class={cn("size-3.5 shrink-0", className)}
+	class={cn(logoSize, className)}
 	style={styleText(style)}
 	{...rest}
 >

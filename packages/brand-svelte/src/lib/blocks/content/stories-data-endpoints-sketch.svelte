@@ -68,7 +68,7 @@
 </script>
 
 <div data-slot="endpoints-sketch" class={cn('flex flex-col', className)}>
-	<div role="tablist" aria-label="Endpoints added in 0.0.2" class="flex gap-1 overflow-x-auto border-b border-foreground/10 px-2 py-1.5">
+	<div role="tablist" aria-label="Endpoints added in 0.0.2" class="flex gap-1 overflow-x-auto border-b border-foreground/10 px-2 py-2">
 		{#each tabs as t, i (t.path)}
 			<button
 				type="button"
@@ -79,15 +79,15 @@
 				onclick={() => (picked = i)}
 				onpointerenter={() => ((hovered = i), (spot = t.spot))}
 				onpointerleave={() => ((hovered = null), (spot = null))}
-				class="h-7 shrink-0 rounded-md px-2.5 font-mono text-[11.5px] whitespace-nowrap text-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
+				class="h-7 shrink-0 rounded-md px-3 font-mono text-xs whitespace-nowrap text-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
 			>{label(t)}</button>
 		{/each}
 	</div>
-	<div class="flex items-center gap-2 border-b border-foreground/10 px-4 py-2 font-mono text-[11.5px]">
-		<span class="rounded-sm bg-green/15 px-1.5 py-px text-[10.5px] font-medium text-green">GET</span>
+	<div class="flex items-center gap-2 border-b border-foreground/10 px-4 py-2 font-mono text-xs">
+		<span class="rounded-sm bg-green/15 px-2 py-px text-xs font-medium text-green">GET</span>
 		<span class="min-w-0 truncate text-foreground">blog.hmziq.rs{tab.path}</span>
 	</div>
-	<div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${showing}`} class="relative h-[19rem] overflow-hidden px-4 py-3.5 font-mono text-[12px] leading-[1.7] sm:h-[20rem] sm:text-[12.5px]">
+	<div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${showing}`} class="relative h-[19rem] overflow-hidden px-4 py-4 font-mono text-xs leading-[1.7] sm:h-[20rem] sm:text-sm">
 		{#if tab.kind === 'md'}
 			{#each tab.path === '/readme.md' ? readme : post as line, i (i)}
 				{#if line === ''}<div class="h-[0.85em]"></div>
@@ -101,16 +101,16 @@
 			<p class="text-foreground/60">{'}'}</p>
 		{:else}
 			<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-sans">
-				<p class="text-[1.05rem] font-semibold tracking-[-0.01em] text-foreground">Hmziq blog API</p>
-				<span class="font-mono text-[11px] text-foreground/70">1.0.0 · OAS 3.1</span>
+				<p class="text-base font-semibold tracking-[-0.01em] text-foreground">Hmziq blog API</p>
+				<span class="font-mono text-xs text-foreground/70">1.0.0 · OAS 3.1</span>
 			</div>
-			<p class="mt-1.5 font-sans text-[0.8125rem] leading-snug text-foreground/85">JSON API for Hmziq blog. All endpoints are statically generated at build time.</p>
-			<ul class="mt-3 flex flex-col gap-1.5">
+			<p class="mt-2 font-sans text-sm leading-snug text-foreground/85">JSON API for Hmziq blog. All endpoints are statically generated at build time.</p>
+			<ul class="mt-3 flex flex-col gap-2">
 				{#each api as [path, what] (path)}
-					<li class="flex min-w-0 items-baseline gap-2.5">
-						<span class="w-8 shrink-0 text-[10.5px] font-medium text-green">GET</span>
+					<li class="flex min-w-0 items-baseline gap-3">
+						<span class="w-8 shrink-0 text-xs font-medium text-green">GET</span>
 						<span class="min-w-0 flex-1 truncate text-foreground">{path}</span>
-						<span class="hidden shrink-0 font-sans text-[12px] text-foreground/75 sm:inline">{what}</span>
+						<span class="hidden shrink-0 font-sans text-xs text-foreground/75 sm:inline">{what}</span>
 					</li>
 				{/each}
 			</ul>

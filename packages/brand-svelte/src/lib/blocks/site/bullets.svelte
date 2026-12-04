@@ -6,7 +6,7 @@
 	let { items, class: className }: { items: (Snippet | string)[]; class?: string } = $props();
 </script>
 
-<ul class={cn("flex flex-col gap-2.5", className)}>
+<ul class={cn("flex flex-col gap-3", className)}>
 	{#each items as item, i (i)}
 		<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">
 			<Marker class="-translate-y-[0.1em] text-primary" />

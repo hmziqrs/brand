@@ -21,12 +21,12 @@ const poster = (shaderPosters[announcement.preset ?? "copper-sweep"] ?? shaderPo
 <div data-slot="nav-bar-announcement" data-key={storageKey} data-text={announcement.text} class="relative bg-cover bg-center" style={`background-image: url(${poster})`}>
   <Container size="wide" class="relative flex h-10 items-center justify-center pr-14">
     <a href={announcement.href} class={cn("dark inline-flex max-w-full items-center gap-2 rounded-full bg-background/85 px-3 py-1 text-xs text-foreground backdrop-blur-md hover:underline", focusRing)}>
-      <span aria-hidden="true" class="size-1.5 shrink-0 bg-primary"></span>
+      <span aria-hidden="true" class="size-2 shrink-0 bg-primary"></span>
       <span class="truncate">{announcement.text}</span>
-      <ArrowRight class="lucide size-3.5 shrink-0" />
+      <ArrowRight class="lucide size-4 shrink-0" />
     </a>
     <button type="button" aria-label={site.strings.nav.closeAnnouncement} data-nav-bar-dismiss class={cn("dark absolute right-6 grid size-7 place-items-center rounded-full bg-background/70 text-foreground backdrop-blur-md hover:bg-background/90", focusRing)}>
-      <X class="lucide size-3.5" />
+      <X class="lucide size-4" />
     </button>
   </Container>
 </div>

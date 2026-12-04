@@ -9,7 +9,7 @@ export const sliderControl = tv({
 });
 
 export const sliderTrack = tv({
-  base: "bg-muted relative overflow-hidden rounded-full data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
+  base: "bg-muted relative overflow-hidden rounded-full data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2",
 });
 
 export const sliderRange = tv({

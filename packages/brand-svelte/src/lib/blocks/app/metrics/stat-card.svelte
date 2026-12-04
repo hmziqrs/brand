@@ -35,7 +35,7 @@
 
 	const root = $derived(
 		cn(
-			"flex min-w-0 flex-col gap-2.5 rounded-xl border border-border px-4 py-4",
+			"flex min-w-0 flex-col gap-3 rounded-xl border border-border px-4 py-4",
 			href && "outline-none transition-colors hover:border-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50",
 			className,
 		),
@@ -48,7 +48,7 @@
 	</span>
 	{#if status === "pending"}
 		<Skeleton class="h-8 w-20" />
-		<div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+		<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
 			<Skeleton class="h-4 w-14" />
 			<Skeleton class="h-4 w-20" />
 		</div>

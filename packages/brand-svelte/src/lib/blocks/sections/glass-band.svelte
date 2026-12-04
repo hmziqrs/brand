@@ -60,7 +60,7 @@
 			{#if points?.length}
 				<ul class="mt-7 space-y-3 text-lg text-foreground">
 					{#each points as l (l)}
-						<li class="flex items-start gap-3"><span class="mt-2.5 size-2.5 shrink-0 bg-primary"></span>{l}</li>
+						<li class="flex items-start gap-3"><span class="mt-3 size-3 shrink-0 bg-primary"></span>{l}</li>
 					{/each}
 				</ul>
 			{/if}

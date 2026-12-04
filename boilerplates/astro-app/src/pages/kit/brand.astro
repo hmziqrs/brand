@@ -153,9 +153,9 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-marker" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Marker</h2>
       <p class="flex flex-wrap items-center gap-6">
-        <span class="flex items-center gap-2.5"><Marker class="text-primary" /> A ring in orange</span>
-        <span class="flex items-center gap-2.5"><Marker class="text-muted-foreground" /> A ring in grey</span>
-        <span class="flex items-center gap-2.5"><Marker filled class="text-success" /> A filled ring</span>
+        <span class="flex items-center gap-3"><Marker class="text-primary" /> A ring in orange</span>
+        <span class="flex items-center gap-3"><Marker class="text-muted-foreground" /> A ring in grey</span>
+        <span class="flex items-center gap-3"><Marker filled class="text-success" /> A filled ring</span>
       </p>
     </section>
 
@@ -191,9 +191,9 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-ring-gauge" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">RingGauge</h2>
       <p class="flex flex-wrap items-center gap-8">
-        <span class="flex items-center gap-4.5"><RingGauge value={1} /><span class="text-sm text-muted-foreground">100%</span></span>
-        <span class="flex items-center gap-4.5"><RingGauge value={0.9} /><span class="text-sm text-muted-foreground">90%</span></span>
-        <span class="flex items-center gap-4.5"><RingGauge value={5} /><span class="text-sm text-muted-foreground">5 segments</span></span>
+        <span class="flex items-center gap-5"><RingGauge value={1} /><span class="text-sm text-muted-foreground">100%</span></span>
+        <span class="flex items-center gap-5"><RingGauge value={0.9} /><span class="text-sm text-muted-foreground">90%</span></span>
+        <span class="flex items-center gap-5"><RingGauge value={5} /><span class="text-sm text-muted-foreground">5 segments</span></span>
       </p>
     </section>
 
@@ -203,7 +203,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <Scene kind="lattice" seed="example" still />
         <Scene kind="network" seed="acme" still />
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Still here; a moving scene carries its own pause button.</p>
+      <p class="text-sm text-muted-foreground">Still here; a moving scene carries its own pause button.</p>
     </section>
 
     <section id="piece-glass" class="flex flex-col gap-4 border-t pt-8">
@@ -247,7 +247,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">BrandIcon</h2>
       <p class="flex flex-wrap items-center gap-6">
         <BrandIcon icon={siGithub} class="size-4" />
-        <BrandIcon icon={siGithub} class="size-4.5" />
+        <BrandIcon icon={siGithub} class="size-5" />
         <span class="flex items-center gap-2 text-sm"><BrandIcon icon={siGithub} /> Next to text</span>
       </p>
     </section>
@@ -333,7 +333,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-inline-code" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">InlineCode</h2>
-      <p class="text-[0.9375rem]">Run <InlineCode code="example-tool --version" /> to check what you have.</p>
+      <p class="text-sm">Run <InlineCode code="example-tool --version" /> to check what you have.</p>
     </section>
 
     <section id="piece-data-table" class="flex flex-col gap-4 border-t pt-8">
@@ -359,12 +359,12 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-terminal-body" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">TerminalBody</h2>
-      <p class="text-[0.8125rem] text-muted-foreground">The inside of a terminal; shown above inside TerminalWindow.</p>
+      <p class="text-sm text-muted-foreground">The inside of a terminal; shown above inside TerminalWindow.</p>
     </section>
 
     <section id="piece-terminal-line" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">TerminalLine</h2>
-      <p class="text-[0.8125rem] text-muted-foreground">One line of a terminal: the five kinds are shown above.</p>
+      <p class="text-sm text-muted-foreground">One line of a terminal: the five kinds are shown above.</p>
     </section>
 
     <section id="piece-segmented" class="flex flex-col gap-4 border-t pt-8">
@@ -386,7 +386,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-questions" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Questions</h2>
-      <p class="text-[0.8125rem] text-muted-foreground">The list around the questions; shown above as the border-t wrapper.</p>
+      <p class="text-sm text-muted-foreground">The list around the questions; shown above as the border-t wrapper.</p>
     </section>
 
     <section id="piece-nav-bar" class="flex flex-col gap-4 border-t pt-8">
@@ -402,7 +402,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           <NavBar wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" announcement={announcement} announcementKey="acme-announce-gallery" />
         </div>
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Plain, with hover menus, and with a closable announcement. Below md the links fold into a menu panel under the header.</p>
+      <p class="text-sm text-muted-foreground">Plain, with hover menus, and with a closable announcement. Below md the links fold into a menu panel under the header.</p>
     </section>
 
     <section id="piece-product-window" class="flex flex-col gap-4 border-t pt-8">
@@ -420,7 +420,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           <ProductWindow panel title="src/users.rs" class="mx-auto max-w-2xl"><CodeLines code={windowCode} /></ProductWindow>
         </div>
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">With its title bar and a Live mark over a stage, bare over a stage, and on its own still material panel.</p>
+      <p class="text-sm text-muted-foreground">With its title bar and a Live mark over a stage, bare over a stage, and on its own still material panel.</p>
     </section>
 
     <section id="piece-material-wash" class="flex flex-col gap-4 border-t pt-8">
@@ -438,7 +438,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           ))
         }
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Copper, chalk and silver: a still poster under a veil of the page color. No canvas, no animation.</p>
+      <p class="text-sm text-muted-foreground">Copper, chalk and silver: a still poster under a veil of the page color. No canvas, no animation.</p>
     </section>
 
     <section id="piece-material-grid" class="flex flex-col gap-4 border-t pt-8">
@@ -453,7 +453,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           <div class="pointer-events-none relative px-6 py-28"><p data-display class="max-w-[14ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">A still material under the <span class="text-primary">grid.</span></p></div>
         </div>
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Live and still. Dark: oxide-bloom under a 0.8 veil with teal stains; light: copper-sweep under a 0.95 veil with oxide stains.</p>
+      <p class="text-sm text-muted-foreground">Live and still. Dark: oxide-bloom under a 0.8 veil with teal stains; light: copper-sweep under a 0.95 veil with oxide stains.</p>
     </section>
 
     <section id="piece-diagonal-hatch" class="flex flex-col gap-4 border-t pt-8">
@@ -468,7 +468,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           <p data-display class="max-w-[16ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">Two corners, a clear <span class="text-primary">middle.</span></p>
         </div>
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">corner and frame. The lines bend toward the cursor inside the frame around them.</p>
+      <p class="text-sm text-muted-foreground">corner and frame. The lines bend toward the cursor inside the frame around them.</p>
     </section>
 
     <section id="piece-ring-field" class="flex flex-col gap-4 border-t pt-8">
@@ -493,7 +493,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <div data-display class="w-full"><DotName word="acme" class="mx-auto w-[min(100%,560px)]" /></div>
         <div data-display class="w-full"><DotName word="example■" label="example" class="mx-auto w-[min(100%,560px)]" /></div>
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">A word, and a word with the mark. The dots fly in when the name scrolls into view.</p>
+      <p class="text-sm text-muted-foreground">A word, and a word with the mark. The dots fly in when the name scrolls into view.</p>
     </section>
 
     <section id="piece-resolve-title" class="flex flex-col gap-4 border-t pt-8">
@@ -506,26 +506,26 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-footer-columns" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">FooterColumns</h2>
       <div class="py-16"><FooterColumns columns={footerColumns} /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">A sentence-case label over each column, an oxide underline on hover, and a small tag after a link.</p>
+      <p class="text-sm text-muted-foreground">A sentence-case label over each column, an oxide underline on hover, and a small tag after a link.</p>
     </section>
 
     <section id="piece-footer-family" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">FooterFamily</h2>
       <div class="py-16"><FooterFamily site="acme" /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">Every other site in the family with its mark; this one, acme, is left out.</p>
+      <p class="text-sm text-muted-foreground">Every other site in the family with its mark; this one, acme, is left out.</p>
     </section>
 
     <section id="piece-footer-socials" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">FooterSocials</h2>
       <div class="py-16"><FooterSocials socials={socials} /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">Logos for GitHub, X and YouTube, line icons for the feed and mail, and LinkedIn written out.</p>
+      <p class="text-sm text-muted-foreground">Logos for GitHub, X and YouTube, line icons for the feed and mail, and LinkedIn written out.</p>
     </section>
 
     <section id="piece-pixel-name" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">PixelName</h2>
       <div data-pointer-host class="py-16"><PixelName text="example" look="dots" pitch={9} min={5} cols={140} reach={130} class="aspect-[5.4/1]" /></div>
       <div data-pointer-host class="py-16"><PixelName text="example" look="glyphs" pitch={14} min={6} cols={90} reach={120} class="aspect-[2.4/1] sm:aspect-[3.6/1]" /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">dots and glyphs. Run the cursor through the name.</p>
+      <p class="text-sm text-muted-foreground">dots and glyphs. Run the cursor through the name.</p>
     </section>
 
     <section id="piece-heat-field" class="flex flex-col gap-4 border-t pt-8">
@@ -534,20 +534,20 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <div class="relative h-[clamp(150px,21vw,300px)]"><HeatField class="[mask-image:linear-gradient(to_bottom,black_58%,transparent)]" /></div>
         <div class="relative -mt-[clamp(52px,9.6vw,136px)] px-6 pb-16"><FitWordmark name="example" max={250} /></div>
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Rising from the bottom edge with a name standing in it. The cursor heats it from anywhere within reach.</p>
+      <p class="text-sm text-muted-foreground">Rising from the bottom edge with a name standing in it. The cursor heats it from anywhere within reach.</p>
     </section>
 
     <section id="piece-fit-wordmark" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">FitWordmark</h2>
       <div class="py-16"><FitWordmark name="example" max={250} /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">The wordmark across the box's width, up to 250px type.</p>
+      <p class="text-sm text-muted-foreground">The wordmark across the box's width, up to 250px type.</p>
     </section>
 
     <section id="piece-dither-name" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">DitherName</h2>
       <div class="py-16"><DitherName name="example" animate /></div>
       <div class="py-16"><DitherName name="example" /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">Drifting and still. The cursor rusts the blocks near it.</p>
+      <p class="text-sm text-muted-foreground">Drifting and still. The cursor rusts the blocks near it.</p>
     </section>
 
     <section id="piece-voxel-field" class="flex flex-col gap-4 border-t pt-8">
@@ -556,7 +556,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <div data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden rounded-xl border"><VoxelField size={22} reach={150} lift={72} quiet class="-z-10" /></div>
         <div data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden rounded-xl border"><VoxelField class="-z-10" /></div>
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Quiet and edged. The columns rise into an oxide ridge under the cursor.</p>
+      <p class="text-sm text-muted-foreground">Quiet and edged. The columns rise into an oxide ridge under the cursor.</p>
     </section>
 
     <section id="piece-wash-glow" class="flex flex-col gap-4 border-t pt-8">
@@ -571,7 +571,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           ))
         }
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Chalk and copper, faded almost to the page and brighter around the cursor.</p>
+      <p class="text-sm text-muted-foreground">Chalk and copper, faded almost to the page and brighter around the cursor.</p>
     </section>
 
     <section id="piece-line-art" class="flex flex-col gap-4 border-t pt-8">
@@ -586,9 +586,9 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           ))
         }
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">The twenty drawings at rest; the part nearest the cursor lights in oxide. The last eight are the post drawings, whose line stays 1.25px at any size.</p>
+      <p class="text-sm text-muted-foreground">The twenty drawings at rest; the part nearest the cursor lights in oxide. The last eight are the post drawings, whose line stays 1.25px at any size.</p>
       <div class="relative aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-foreground/10 sm:aspect-[2/1] lg:aspect-[5/2]"><LineArt kind="laptop" fit /></div>
-      <p class="text-[0.8125rem] text-muted-foreground">A post drawing as a cover, letterboxed in a wider frame: with fit, the cursor maps onto the drawing itself.</p>
+      <p class="text-sm text-muted-foreground">A post drawing as a cover, letterboxed in a wider frame: with fit, the cursor maps onto the drawing itself.</p>
     </section>
 
     <section id="piece-picture-card" class="flex flex-col gap-4 border-t pt-8">
@@ -597,7 +597,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <PictureCard title="query-kit" tag="Library" summary="Data loading for Weave apps: typed keys, one shared cache and refetch in the background." meta="Acme · Rust" art="lanes" />
         <PictureCard title="Command-line tool" tag="Terminal" summary="A Rust binary your team installs with one command." meta="Rust" art="terminal" />
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">A line drawing with a Tag, the title, a summary and the meta; the drawing follows the cursor across the card.</p>
+      <p class="text-sm text-muted-foreground">A line drawing with a Tag, the title, a summary and the meta; the drawing follows the cursor across the card.</p>
       <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {
           blogPosts.slice(2, 5).map((p) => (
@@ -607,14 +607,14 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           ))
         }
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">The post card: the post's PostMeta in the head slot over a heading title.</p>
+      <p class="text-sm text-muted-foreground">The post card: the post's PostMeta in the head slot over a heading title.</p>
       <PictureCard title={blogPosts[7].title} summary={blogPosts[7].summary} art={blogPosts[7].art} as="h2" size="xl" layout="split" more="Read the post">
         <Fragment slot="head">
           <span class="text-sm font-medium text-primary">Start here</span>
           <PostMeta post={blogPosts[7]} />
         </Fragment>
       </PictureCard>
-      <p class="text-[0.8125rem] text-muted-foreground">The lead: xl, split beside its drawing from lg up, with a Read the post line.</p>
+      <p class="text-sm text-muted-foreground">The lead: xl, split beside its drawing from lg up, with a Read the post line.</p>
       <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
         {
           blogPosts.slice(0, 2).map((p) => (
@@ -624,7 +624,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           ))
         }
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">A pair of leads at lg.</p>
+      <p class="text-sm text-muted-foreground">A pair of leads at lg.</p>
       <div class="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {
           productPosts.slice(1, 4).map((p) => (
@@ -634,7 +634,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           ))
         }
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Without a drawing, the card wears the thin ring itself.</p>
+      <p class="text-sm text-muted-foreground">Without a drawing, the card wears the thin ring itself.</p>
     </section>
 
     <section id="piece-picture-grid" class="flex flex-col gap-4 border-t pt-8">
@@ -643,7 +643,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <PictureGrid items={work} />
         <PictureGrid items={playbooks} filter="Where it runs" />
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">A body of work, then starting points with filter pills.</p>
+      <p class="text-sm text-muted-foreground">A body of work, then starting points with filter pills.</p>
     </section>
 
     <section id="piece-step-cards" class="flex flex-col gap-4 border-t pt-8">
@@ -653,7 +653,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <StepDemo slot="demo-2" i={1} />
         <StepDemo slot="demo-3" i={2} />
       </StepCards>
-      <p class="text-[0.8125rem] text-muted-foreground">Three steps, each with a live demo: a picker you point at, a build with comments, one repo fanning out to six platforms.</p>
+      <p class="text-sm text-muted-foreground">Three steps, each with a live demo: a picker you point at, a build with comments, one repo fanning out to six platforms.</p>
     </section>
 
     <section id="piece-flow-steps" class="flex flex-col gap-4 border-t pt-8">
@@ -664,7 +664,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <FlowContent slot="content-3" i={2} />
         <FlowContent slot="content-4" i={3} />
       </FlowSteps>
-      <p class="text-[0.8125rem] text-muted-foreground">Brief to ship, joined by running wires; point at a step to light it and its neighbours.</p>
+      <p class="text-sm text-muted-foreground">Brief to ship, joined by running wires; point at a step to light it and its neighbours.</p>
     </section>
 
     <section id="piece-app-mock" class="flex flex-col gap-4 border-t pt-8">
@@ -675,7 +675,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <AppMock kind="web" class="mx-auto max-w-[300px] bg-background" />
         <AppMock kind="terminal" class="mx-auto max-w-[300px]" />
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Phone, desktop, web and terminal, each showing real UI.</p>
+      <p class="text-sm text-muted-foreground">Phone, desktop, web and terminal, each showing real UI.</p>
     </section>
 
     <section id="piece-surface-tile" class="flex flex-col gap-4 border-t pt-8">
@@ -688,13 +688,13 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           <AppMock kind="terminal" class="mx-auto max-w-[300px]" />
         </SurfaceTile>
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">The app tips toward the cursor and the material shifts under it.</p>
+      <p class="text-sm text-muted-foreground">The app tips toward the cursor and the material shifts under it.</p>
     </section>
 
     <section id="piece-project-rows" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ProjectRows</h2>
       <ProjectRows projects={projects} />
-      <p class="text-[0.8125rem] text-muted-foreground">A sticky rail of Marks beside one row per tool, its terminal or code on its material.</p>
+      <p class="text-sm text-muted-foreground">A sticky rail of Marks beside one row per tool, its terminal or code on its material.</p>
     </section>
 
     <section id="piece-catalog-card" class="flex flex-col gap-4 border-t pt-8">
@@ -702,7 +702,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <div data-catalog class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {providers.slice(0, 4).map((item) => <CatalogCard item={item} picked={item.id === "ds"} />)}
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Four entries, one picked; click another to pick it.</p>
+      <p class="text-sm text-muted-foreground">Four entries, one picked; click another to pick it.</p>
     </section>
 
     <section id="piece-stat-tile" class="flex flex-col gap-4 border-t pt-8">
@@ -717,23 +717,23 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <StatTile digits="dot" value="1" label="Command per provider" detail="claude-glm, claude-ds, claude-kimi, each with its own folder." />
         <StatTile digits="dot" accent value="8" label="Provider templates" detail="Anthropic, GLM, Kimi, DeepSeek, Qwen, MiniMax, MiMo and local." />
       </div>
-      <p class="text-[0.8125rem] text-muted-foreground">Oxide and outline, then the dot digits.</p>
+      <p class="text-sm text-muted-foreground">Oxide and outline, then the dot digits.</p>
     </section>
 
     <section id="piece-release-loop" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ReleaseLoop</h2>
       <ReleaseLoop />
-      <p class="text-[0.8125rem] text-muted-foreground">Point at the loop to steer the dot; the installers follow the stop it last passed.</p>
+      <p class="text-sm text-muted-foreground">Point at the loop to steer the dot; the installers follow the stop it last passed.</p>
     </section>
 
     <section id="piece-toc" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Toc</h2>
       <div class="flex flex-col gap-8">
-        <div class="text-[0.8125rem]">
+        <div class="text-sm">
           <h3 class="mb-2 text-xs font-medium text-muted-foreground">On this page</h3>
           <Toc items={[{ id: "piece-toc", label: "The one you are reading" }, { id: "piece-wordmark", label: "The wordmark" }]} current="piece-toc" />
         </div>
-        <div class="text-[0.8125rem]">
+        <div class="text-sm">
           <h3 class="mb-2 text-xs font-medium text-muted-foreground">Numbered</h3>
           <Toc items={[{ id: "a", label: "Scope" }, { id: "b", label: "Data we collect" }]} numbered />
         </div>

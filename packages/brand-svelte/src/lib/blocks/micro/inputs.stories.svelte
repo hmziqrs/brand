@@ -46,7 +46,7 @@
 </script>
 
 <Story name="Copy field" asChild>
-	<div class="flex w-80 items-center gap-2 rounded-lg border bg-card p-1.5 pl-3">
+	<div class="flex w-80 items-center gap-2 rounded-lg border bg-card p-2 pl-3">
 		<code class="min-w-0 flex-1 truncate font-mono text-sm">bun add @hmziq/brand</code>
 		<Button size="sm" variant={copied ? "default" : "outline"} onclick={() => (copied = true)}>
 			{#if copied}<Check class="lucide" />Copied{:else}<Copy class="lucide" />Copy{/if}
@@ -76,11 +76,11 @@
 
 <Story name="Label input" asChild>
 	<div class="flex w-80 flex-col gap-3">
-		<label class="flex flex-col rounded-lg border bg-card px-3 pt-2 pb-2.5 focus-within:border-primary">
+		<label class="flex flex-col rounded-lg border bg-card px-3 pt-2 pb-3 focus-within:border-primary">
 			<span class="text-xs font-medium text-muted-foreground">Work email</span>
 			<input value="ada@hmziq.dev" class="bg-transparent text-sm outline-none" />
 		</label>
-		<label class="flex flex-col rounded-lg border border-destructive/60 bg-card px-3 pt-2 pb-2.5">
+		<label class="flex flex-col rounded-lg border border-destructive/60 bg-card px-3 pt-2 pb-3">
 			<span class="text-xs font-medium text-destructive">Company</span>
 			<input placeholder="Required" class="bg-transparent text-sm outline-none" />
 		</label>
@@ -92,7 +92,7 @@
 		<Input type="text" bind:value={password} aria-label="Password" />
 		<div class="grid grid-cols-4 gap-1">
 			{#each [0, 1, 2, 3] as i (i)}
-				<span class="h-1.5 rounded-full {i < strength ? (strength < 2 ? 'bg-destructive' : strength < 4 ? 'bg-primary/60' : 'bg-primary') : 'bg-muted'}"></span>
+				<span class="h-2 rounded-full {i < strength ? (strength < 2 ? 'bg-destructive' : strength < 4 ? 'bg-primary/60' : 'bg-primary') : 'bg-muted'}"></span>
 			{/each}
 		</div>
 		<p class="text-xs text-muted-foreground">{["Too short", "Weak", "Okay", "Good", "Strong"][strength]} · add a capital, a number and a symbol</p>
@@ -104,7 +104,7 @@
 		<textarea rows="2" placeholder="Ask about your project…" class="resize-none bg-transparent text-sm outline-none"></textarea>
 		<div class="flex items-center gap-2">
 			<Button size="icon-sm" variant="ghost" aria-label="Attach"><Paperclip class="lucide" /></Button>
-			<span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs text-muted-foreground"><Sparkles class="lucide size-3" />Deep think</span>
+			<span class="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs text-muted-foreground"><Sparkles class="lucide size-3" />Deep think</span>
 			<span class="ml-auto text-xs text-muted-foreground">Opus</span>
 			<Button size="icon-sm" aria-label="Send"><ArrowUp class="lucide" /></Button>
 		</div>
@@ -113,14 +113,14 @@
 
 <Story name="Command bar" asChild>
 	<div class="w-[28rem] overflow-hidden rounded-xl border bg-card">
-		<div class="flex items-center gap-2 border-b px-3 py-2.5">
+		<div class="flex items-center gap-2 border-b px-3 py-3">
 			<Search class="lucide size-4 text-muted-foreground" />
 			<input placeholder="Type a command" value="dep" class="flex-1 bg-transparent text-sm outline-none" />
 			<Kbd>esc</Kbd>
 		</div>
-		<ul class="p-1.5 text-sm">
+		<ul class="p-2 text-sm">
 			{#each [["Deploy to production", "⌘D"], ["Dependencies", "⌘J"], ["Open deploy logs", ""]] as [label, key], i (label)}
-				<li class="flex items-center justify-between rounded-md px-2.5 py-2 {i === 0 ? 'bg-muted' : 'hover:bg-muted/60'}">
+				<li class="flex items-center justify-between rounded-md px-3 py-2 {i === 0 ? 'bg-muted' : 'hover:bg-muted/60'}">
 					<span>{label}</span>
 					{#if key}<Kbd>{key}</Kbd>{:else if i === 0}<CornerDownLeft class="lucide size-4" />{/if}
 				</li>
@@ -138,10 +138,10 @@
 </Story>
 
 <Story name="Form error" asChild>
-	<div class="flex w-80 flex-col gap-1.5">
+	<div class="flex w-80 flex-col gap-2">
 		<label for="m-card" class="text-sm font-medium">Card number</label>
 		<Input id="m-card" value="4242 4242 4242" aria-invalid="true" class="border-destructive" />
-		<p class="flex items-center gap-1.5 text-xs text-destructive"><CircleAlert class="lucide size-3.5" />That number is missing four digits.</p>
+		<p class="flex items-center gap-2 text-xs text-destructive"><CircleAlert class="lucide size-4" />That number is missing four digits.</p>
 	</div>
 </Story>
 
@@ -153,7 +153,7 @@
 			<span class="text-xs text-muted-foreground">PNG, SVG or PDF up to 10 MB</span>
 			<input type="file" class="sr-only" />
 		</label>
-		<div class="flex items-center gap-3 rounded-lg border bg-card p-2.5">
+		<div class="flex items-center gap-3 rounded-lg border bg-card p-3">
 			<FileText class="lucide size-5 text-muted-foreground" />
 			<div class="min-w-0 flex-1">
 				<p class="truncate text-sm">brand-guide.pdf</p>

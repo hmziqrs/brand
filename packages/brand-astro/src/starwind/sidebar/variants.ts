@@ -82,7 +82,7 @@ export const sidebarGroupLabel = tv({
     "flex h-10 shrink-0 items-center rounded-md px-2 text-sm font-medium",
     "outline-hidden transition-[margin,opacity] duration-200 ease-linear",
     "focus-visible:ring-2",
-    "[&>svg]:size-4.5 [&>svg]:shrink-0",
+    "[&>svg]:size-5 [&>svg]:shrink-0",
     "group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:-mt-10 group-data-[collapsible=icon]:opacity-0",
   ],
 });
@@ -163,7 +163,7 @@ export const sidebarMenuBadge = tv({
 
 export const sidebarMenuButton = tv({
   base: [
-    "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded-md p-2.5 text-left",
+    "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded-md p-3 text-left",
     "ring-sidebar-outline outline-hidden transition-[width,height,padding]",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",
@@ -173,8 +173,8 @@ export const sidebarMenuButton = tv({
     "group-has-data-[sidebar=menu-action]/menu-item:pr-8",
     "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground data-[active=true]:font-medium",
     "data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground",
-    "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-2.5!",
-    "[&>span:last-child]:truncate [&>svg]:size-4.5 [&>svg]:shrink-0",
+    "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-3!",
+    "[&>span:last-child]:truncate [&>svg]:size-5 [&>svg]:shrink-0",
   ],
   variants: {
     variant: {
@@ -206,7 +206,7 @@ export const sidebarMenuSkeleton = tv({
 
 export const sidebarMenuSub = tv({
   base: [
-    "border-sidebar-border mx-4.5 flex min-w-0 translate-x-px flex-col gap-1 border-l px-2.5 py-0.5",
+    "border-sidebar-border mx-5 flex min-w-0 translate-x-px flex-col gap-1 border-l px-3 py-1",
     "group-data-[collapsible=icon]:hidden",
   ],
 });
@@ -214,7 +214,7 @@ export const sidebarMenuSub = tv({
 export const sidebarMenuSubButton = tv({
   base: [
     "text-sidebar-foreground ring-sidebar-outline",
-    "flex h-8 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2.5",
+    "flex h-8 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-3",
     "outline-hidden",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",

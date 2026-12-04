@@ -46,10 +46,10 @@
 					<Wordmark name={site} />
 					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 				</a>
-				<p class="max-w-[36ch] text-[17px] leading-snug">{tagline}</p>
+				<p class="max-w-[36ch] text-base leading-snug">{tagline}</p>
 				{#if status}
-					<span class="inline-flex items-center gap-2 self-start rounded-md border border-border px-2.5 py-1 text-sm font-medium">
-						<i class="size-1.5 rounded-full bg-green motion-safe:animate-pulse"></i>{status}
+					<span class="inline-flex items-center gap-2 self-start rounded-md border border-border px-3 py-1 text-sm font-medium">
+						<i class="size-2 rounded-full bg-green motion-safe:animate-pulse"></i>{status}
 					</span>
 				{/if}
 			</div>
@@ -64,7 +64,7 @@
 		</div>
 	</Container>
 
-	<Container size="wide" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 pb-10 font-mono text-[12px]">
+	<Container size="wide" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 pb-10 font-mono text-xs">
 		<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 		{#if socials.length}<FooterSocials links={socials} />{/if}
 	</Container>

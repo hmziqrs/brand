@@ -115,7 +115,7 @@
 	</AuthField>
 
 	{#if passwordRules.length > 0}
-		<ul id="password-rules" class="flex flex-col gap-1.5" aria-label="Password rules">
+		<ul id="password-rules" class="flex flex-col gap-2" aria-label="Password rules">
 			{#each passwordRules as rule, at (rule.label)}
 				<li class={cn("flex items-center gap-2 text-sm", met[at] ? "text-foreground" : "text-muted-foreground")}>
 					<Marker filled={met[at]} class={met[at] ? "text-success" : undefined} />

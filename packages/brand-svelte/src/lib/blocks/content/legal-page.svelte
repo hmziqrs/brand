@@ -48,15 +48,15 @@
 	</div>
 
 	<div class="mt-16 grid gap-12 md:mt-20 lg:grid-cols-[13rem_minmax(0,46rem)] xl:grid-cols-[12rem_minmax(0,46rem)_minmax(13rem,1fr)] xl:gap-14">
-		<aside aria-label={t.legal.contents} class="sticky top-[calc(var(--pages-top,0px)+2rem)] hidden self-start text-[0.875rem] lg:block">
+		<aside aria-label={t.legal.contents} class="sticky top-[calc(var(--pages-top,0px)+2rem)] hidden self-start text-sm lg:block">
 			<p class={cn('mb-3', type.label)}>{t.legal.contents}</p>
 			<Toc items={legalIds(p)} {current} numbered />
 		</aside>
 
 		<article class="flex min-w-0 flex-col gap-10">
 			{#each p.sections as s, i (s.id)}
-				<LegalSection n={i + 1} title={s.title} prefix={p.id} class="scroll-mt-28 [&>h2]:text-[1.5rem]! [&>h2]:font-medium [&>h2]:tracking-[-0.02em] [&>h2]:text-foreground">
-					<RichBlocks blocks={s.blocks} class="text-[1.0625rem]" />
+				<LegalSection n={i + 1} title={s.title} prefix={p.id} class="scroll-mt-28 [&>h2]:text-xl md:text-2xl! [&>h2]:font-medium [&>h2]:tracking-[-0.02em] [&>h2]:text-foreground">
+					<RichBlocks blocks={s.blocks} class="text-base" />
 				</LegalSection>
 			{/each}
 		</article>
@@ -64,11 +64,11 @@
 		<aside aria-label={t.legal.questions} class="flex min-w-0 flex-col gap-5 self-start border-t border-border pt-8 lg:col-start-2 xl:sticky xl:top-[calc(var(--pages-top,0px)+2rem)] xl:col-start-auto xl:border-t-0 xl:pt-0">
 			<p class={type.label}>{t.legal.questions}</p>
 			<p class="text-base leading-snug text-foreground">{p.ask}</p>
-			<div class="flex flex-wrap gap-2.5 xl:flex-col xl:items-start">
+			<div class="flex flex-wrap gap-3 xl:flex-col xl:items-start">
 				<ButtonLink href={p.close.href} target="_blank" rel="noreferrer"><BrandIcon icon={siGithub} data-icon="inline-start" />{p.close.label}</ButtonLink>
 				<Button variant="outline" onclick={() => swap(legalOther(docs, p.id).id)}>{p.other}</Button>
 			</div>
-			<a href={p.history} target="_blank" rel="noreferrer" class="text-sm text-foreground/75 hover:text-foreground hover:underline">{t.legal.history}<ArrowUpRight class="lucide ml-1 inline size-3.5 align-[-2px]" /></a>
+			<a href={p.history} target="_blank" rel="noreferrer" class="text-sm text-foreground/75 hover:text-foreground hover:underline">{t.legal.history}<ArrowUpRight class="lucide ml-1 inline size-4 align-[-2px]" /></a>
 		</aside>
 	</div>
 {/snippet}

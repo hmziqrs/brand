@@ -18,9 +18,9 @@
 </script>
 
 <div data-slot="skeleton-table" class={cn("overflow-hidden rounded-xl border border-border", className)} aria-hidden="true">
-	<div class="grid gap-4 border-b border-border px-4 py-2.5" style={tracks}>
+	<div class="grid gap-4 border-b border-border px-4 py-3" style={tracks}>
 		{#each columns as _}
-			<Skeleton class="h-3.5" />
+			<Skeleton class="h-4" />
 		{/each}
 	</div>
 	{#each Array.from({ length: rows }) as _}

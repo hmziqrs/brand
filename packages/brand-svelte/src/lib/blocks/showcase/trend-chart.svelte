@@ -61,7 +61,7 @@
 	<figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs">
 		<span class="font-medium">{label}</span>
 		{#if hasPrev}
-			<span class="flex gap-3 text-muted-foreground"><span class="inline-flex items-center gap-1.5"><i aria-hidden="true" class="h-0.5 w-3 rounded-full bg-primary"></i>{names[0]}</span><span class="inline-flex items-center gap-1.5"><i aria-hidden="true" class="w-3 border-t-2 border-dashed border-muted-foreground"></i>{names[1]}</span></span>
+			<span class="flex gap-3 text-muted-foreground"><span class="inline-flex items-center gap-2"><i aria-hidden="true" class="h-1 w-3 rounded-full bg-primary"></i>{names[0]}</span><span class="inline-flex items-center gap-2"><i aria-hidden="true" class="w-3 border-t-2 border-dashed border-muted-foreground"></i>{names[1]}</span></span>
 		{/if}
 	</figcaption>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
@@ -92,7 +92,7 @@
 		</svg>
 		{#if hover !== null}
 			{@const p = points[hover]}
-			<div class="pointer-events-none absolute top-1 min-w-32 rounded-lg border bg-background px-2.5 py-1.5 text-xs shadow-xl" style:left={`${Math.min(Math.max(xAt(hover) + 12, 4), Math.max(4, width - 150))}px`}>
+			<div class="pointer-events-none absolute top-1 min-w-32 rounded-lg border bg-background px-3 py-2 text-xs shadow-xl" style:left={`${Math.min(Math.max(xAt(hover) + 12, 4), Math.max(4, width - 150))}px`}>
 				<p class="font-medium">{p.label}</p>
 				<p class="flex justify-between gap-4"><span class="text-muted-foreground">{names[0]}</span><span class="font-medium tabular-nums">{format(p.value)}</span></p>
 				{#if p.previous !== undefined}<p class="flex justify-between gap-4"><span class="text-muted-foreground">{names[1]}</span><span class="tabular-nums">{format(p.previous)}</span></p>{/if}

@@ -108,7 +108,7 @@
 			<p class="flex items-center gap-2 font-mono text-xs text-primary"><Marker class="text-primary" />Test network · these coins are worth nothing</p>
 		{/if}
 		{#if wallets.length > 1}
-			<div role="radiogroup" aria-label="Wallet" class="flex flex-wrap gap-1.5">
+			<div role="radiogroup" aria-label="Wallet" class="flex flex-wrap gap-2">
 				{#each wallets as w (w.id)}
 					<button
 						type="button"
@@ -117,7 +117,7 @@
 						disabled={busy}
 						onclick={() => (walletId = w.id)}
 						class={cn(
-							"inline-flex h-8 items-center gap-2 rounded-lg px-2.5 text-[0.8125rem] font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 disabled:opacity-50 motion-reduce:transition-none",
+							"inline-flex h-8 items-center gap-2 rounded-lg px-3 text-sm font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 disabled:opacity-50 motion-reduce:transition-none",
 							w.id === wallet.id && "text-primary ring-primary/70",
 						)}
 					>
@@ -134,7 +134,7 @@
 			<div class="flex flex-col gap-3 rounded-xl p-4 ring-1 ring-foreground/10" aria-live="polite">
 				<ol class="flex flex-col gap-2">
 					{#each steps as s, i (s.id)}
-						<li class={cn("flex items-center gap-2.5 text-sm", i > at && "text-muted-foreground", i === at && "font-medium")}>
+						<li class={cn("flex items-center gap-3 text-sm", i > at && "text-muted-foreground", i === at && "font-medium")}>
 							<Marker filled={i < at} class={cn(i < at ? "text-success" : i === at ? "text-primary" : "text-foreground/30")} />
 							{s.label}
 							{#if i === at}<span class="ml-auto font-mono text-xs text-primary">{s.id === "chain" ? "pending" : "waiting"}</span>{/if}
@@ -145,9 +145,9 @@
 			</div>
 		{:else if status.kind === "sent"}
 			<div class="flex flex-col gap-3 rounded-xl p-4 ring-1 ring-success/40" aria-live="polite">
-				<p class="flex items-center gap-2.5 text-sm font-medium"><Marker filled class="text-success" />Sent {status.amount} {coin.ticker} on {route.chain.name}. Thank you!</p>
+				<p class="flex items-center gap-3 text-sm font-medium"><Marker filled class="text-success" />Sent {status.amount} {coin.ticker} on {route.chain.name}. Thank you!</p>
 				{#if status.confirmed === undefined}
-					<p class="text-[0.8125rem] text-foreground/75">{family === "bitcoin" ? "Bitcoin takes about 10 minutes to include it." : `${route.chain.name} hasn't included it yet; the explorer shows when it does.`}</p>
+					<p class="text-sm text-foreground/75">{family === "bitcoin" ? "Bitcoin takes about 10 minutes to include it." : `${route.chain.name} hasn't included it yet; the explorer shows when it does.`}</p>
 				{/if}
 				<p class="truncate font-mono text-xs text-muted-foreground">{status.hash}</p>
 				<div class="flex flex-wrap items-center gap-2">
@@ -167,7 +167,7 @@
 				</Button>
 			</div>
 			{#if holder}
-				<p class="flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-foreground">
+				<p class="flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground">
 					<span class="truncate">From {shortAddress(holder.account)}</span>
 					{#if holder.balance !== undefined}
 						{@const held = `${fromUnits(holder.balance, route.decimals)} ${coin.ticker} available`}
@@ -181,12 +181,12 @@
 				</p>
 			{/if}
 			{#if status.kind === "error"}
-				<p class="text-[0.8125rem] text-destructive" role="alert">{status.text}</p>
+				<p class="text-sm text-destructive" role="alert">{status.text}</p>
 			{/if}
 		{/if}
 	</form>
 {:else if family || link}
-	<div data-slot="donate-wallet" class={cn("flex flex-col gap-2.5", className)}>
+	<div data-slot="donate-wallet" class={cn("flex flex-col gap-3", className)}>
 		{#if family}
 			<p class="text-sm text-foreground/85">
 				No {familyName[family]} wallet that reaches {route.chain.name} in this browser. Send from

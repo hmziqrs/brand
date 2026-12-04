@@ -59,7 +59,7 @@ parts are in `components/`: `FooterColumns`, `FooterFamily`, `FooterSocials`
 and the fields `PixelName`, `HeatField`, `FitWordmark`, `DitherName`,
 `VoxelField` and `WashGlow`, which mount the same way as the hero fields.
 The newsletter inputs take the Svelte kit's input size through classes on
-Starwind's `Input` (h-9, px-2.5, text-sm from md).
+Starwind's `Input` (h-9, px-3, text-sm from md).
 
 The feature sections (`StepsSection`, `PictureSection`, `SurfaceBento`,
 `ProjectsSection`, `CatalogSection`) and `SectionHead` and `GlassBand` sit in
@@ -87,7 +87,7 @@ feature the first post its search and topic leave. `TopicCards` bubble the
 same `topic-change` event as `TopicChips`. `PostList`'s `rows` keep one
 `held` `LineArt` per post in the floating preview, all following the list,
 and show the one you point at. `SearchBox` takes the Svelte kit's input size
-through classes on Starwind's input (h-9, px-2.5, text-sm from md) and a
+through classes on Starwind's input (h-9, px-3, text-sm from md) and a
 rounded-md frame.
 
 The changelog pages (`ReleaseDesk`, `ReleaseTimelinePage`) and their parts

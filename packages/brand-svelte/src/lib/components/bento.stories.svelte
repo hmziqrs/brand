@@ -42,7 +42,7 @@
 		</BentoTile>
 
 		<BentoTile cols={2} rows={2} title="Three functions" body="Loading, saving and paging all work the same way.">
-			{#snippet media()}<div class="p-3 pb-0"><CodeBlock lang="rust" label="Load data" code={querySamples[0].code} copy={false} class="text-[0.75rem]" /></div>{/snippet}
+			{#snippet media()}<div class="p-3 pb-0"><CodeBlock lang="rust" label="Load data" code={querySamples[0].code} copy={false} class="text-xs" /></div>{/snippet}
 		</BentoTile>
 
 		<BentoTile cols={2} title="Downloads a week" eyebrow="Example numbers">
@@ -61,7 +61,7 @@
 			{#snippet media()}
 				<div class="flex h-full flex-col justify-end gap-3 p-5">
 					<HorizonRings seed="oxiwake" {awake} />
-					<button type="button" aria-pressed={awake} onclick={() => (awake = !awake)} class="self-start rounded-md border px-3 py-1.5 font-mono text-xs transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50">{awake ? 'ow off' : 'ow on'}</button>
+					<button type="button" aria-pressed={awake} onclick={() => (awake = !awake)} class="self-start rounded-md border px-3 py-2 font-mono text-xs transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50">{awake ? 'ow off' : 'ow on'}</button>
 				</div>
 			{/snippet}
 		</BentoTile>

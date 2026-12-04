@@ -60,11 +60,11 @@
             const retained = existing.get(person.id);
             if (retained) return retained;
             const row = document.createElement("li"); row.className = "flex min-w-0 items-center gap-3"; row.dataset.person = person.id;
-            const avatar = document.createElement("span"); avatar.className = "relative grid size-8 shrink-0 place-items-center rounded-full bg-muted text-[0.625rem] font-medium"; avatar.textContent = person.initials;
-            const dot = document.createElement("span"); dot.className = "absolute right-0 bottom-0 size-1.5 rounded-full bg-success ring-2 ring-card"; avatar.append(dot);
+            const avatar = document.createElement("span"); avatar.className = "relative grid size-8 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium"; avatar.textContent = person.initials;
+            const dot = document.createElement("span"); dot.className = "absolute right-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-card"; avatar.append(dot);
             const copy = document.createElement("div"); copy.className = "min-w-0";
             const name = document.createElement("p"); name.className = "truncate text-xs font-medium"; name.textContent = person.name;
-            const action = document.createElement("p"); action.className = "truncate text-[0.6875rem] text-muted-foreground"; action.textContent = person.action;
+            const action = document.createElement("p"); action.className = "truncate text-xs text-muted-foreground"; action.textContent = person.action;
             copy.append(name, action); row.append(avatar, copy); return row;
           });
           people.replaceChildren(...children); people.dataset.people = snapshot.people.map((person) => person.id).join(",");

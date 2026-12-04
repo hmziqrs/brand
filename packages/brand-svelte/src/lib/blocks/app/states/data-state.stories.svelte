@@ -114,11 +114,11 @@
 
 <Story name="Skeleton text" asChild>
 	<div class="grid gap-8 bg-background md:grid-cols-2">
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Content</p>
 			{@render textContent()}
 		</div>
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Skeleton</p>
 			<SkeletonText lines={3} />
 		</div>
@@ -127,7 +127,7 @@
 
 <Story name="Skeleton table" asChild>
 	<div class="grid gap-8 bg-background md:grid-cols-2">
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Content</p>
 			<Table.Root>
 				<Table.Header>
@@ -148,7 +148,7 @@
 				</Table.Body>
 			</Table.Root>
 		</div>
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Skeleton</p>
 			<SkeletonTable rows={5} columns={['40%', '20%', '20%', '20%']} />
 		</div>
@@ -157,7 +157,7 @@
 
 <Story name="Skeleton stats" asChild>
 	<div class="grid gap-8 bg-background md:grid-cols-2">
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Content</p>
 			<dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
 				{@render stat('Visitors', '48,210', '+12%')}
@@ -166,7 +166,7 @@
 				{@render stat('Page load', '1.2 s', '−0.1 s')}
 			</dl>
 		</div>
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Skeleton</p>
 			<SkeletonStats count={4} />
 		</div>
@@ -175,18 +175,18 @@
 
 <Story name="Skeleton details" asChild>
 	<div class="grid gap-8 bg-background md:grid-cols-2">
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Content</p>
 			<dl class="flex flex-col divide-y divide-border">
 				{#each [['Name', 'Ada Lovelace'], ['Email', 'ada@paperplane.app'], ['Role', 'Admin'], ['Joined', '12 March 2024']] as [label, value] (label)}
-					<div class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+					<div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
 						<dt class="w-40 shrink-0 text-sm text-muted-foreground">{label}</dt>
 						<dd class="text-sm">{value}</dd>
 					</div>
 				{/each}
 			</dl>
 		</div>
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Skeleton</p>
 			<SkeletonDetails rows={4} />
 		</div>
@@ -195,7 +195,7 @@
 
 <Story name="Skeleton settings" asChild>
 	<div class="grid gap-8 bg-background lg:grid-cols-2">
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Content</p>
 			<SettingsSection title="Profile" description="How you appear in the workspace.">
 				{@render plainRow('Name')}
@@ -203,7 +203,7 @@
 				{@render plainRow('Time zone')}
 			</SettingsSection>
 		</div>
-		<div class="flex flex-col gap-2.5">
+		<div class="flex flex-col gap-3">
 			<p class="text-sm font-medium">Skeleton</p>
 			<SkeletonSettings rows={3} description={[1, 1]} />
 		</div>

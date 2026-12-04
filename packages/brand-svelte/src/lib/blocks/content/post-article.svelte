@@ -50,7 +50,7 @@
 	} = $props();
 
 	const items = $derived(sections.map((s) => ({ id: s.id, label: s.title })));
-	const para = "text-[1.125rem] leading-[1.75] text-foreground";
+	const para = "text-lg leading-[1.75] text-foreground";
 </script>
 
 <article data-slot="post-article" class={cn("pb-28 md:pb-36", className)}>
@@ -76,15 +76,15 @@
 			</aside>
 			<div class="max-w-[40rem] min-w-0">
 				{#if intro}<p class={para}>{intro}</p>{/if}
-				{#if tldr}<SummaryBox label="TL;DR" class="mt-8 text-[1.0625rem] text-foreground">{tldr}</SummaryBox>{/if}
+				{#if tldr}<SummaryBox label="TL;DR" class="mt-8 text-base text-foreground">{tldr}</SummaryBox>{/if}
 				{#each sections as s (s.id)}
-					<h2 id={s.id} class="mt-14 scroll-mt-28 text-[1.75rem] leading-tight font-medium tracking-[-0.025em] text-balance text-foreground">{s.title}</h2>
+					<h2 id={s.id} class="mt-14 scroll-mt-28 text-3xl leading-tight font-medium tracking-[-0.025em] text-balance text-foreground">{s.title}</h2>
 					{#each s.blocks as b, i (i)}
 						{#if b.kind === "p"}
 							<p class={cn(para, "mt-5")}>{b.text}</p>
 						{:else if b.kind === "list"}
 							<ul class={cn(para, "mt-5 flex flex-col gap-2")}>
-								{#each b.items as li (li)}<li class="flex gap-3"><span aria-hidden="true" class="mt-[0.7em] size-1.5 shrink-0 bg-primary"></span>{li}</li>{/each}
+								{#each b.items as li (li)}<li class="flex gap-3"><span aria-hidden="true" class="mt-[0.7em] size-2 shrink-0 bg-primary"></span>{li}</li>{/each}
 							</ul>
 						{:else if b.kind === "code"}
 							<CodeBlock code={b.text} lang={b.lang ?? "bash"} class="mt-6" />
@@ -93,7 +93,7 @@
 								{#each b.items as l (l.label)}
 									<li class="border-b border-border">
 										<a href={l.href} target="_blank" rel="noopener" class="group flex items-start gap-4 py-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-											<span class="min-w-0 flex-1 text-[1.0625rem] leading-snug">
+											<span class="min-w-0 flex-1 text-base leading-snug">
 												<span class="font-medium text-foreground underline decoration-primary/50 underline-offset-4 group-hover:decoration-primary">{l.label}</span>
 												<span class="text-foreground/85"> — {l.text}</span>
 											</span>
@@ -111,7 +111,7 @@
 					<div class="mt-10 border-t border-border pt-8"><Byline name={author.name} symbol={author.symbol} links={author.links} /></div>
 				{/if}
 				{#if back}
-					<p class="mt-10"><a href={back.href} class="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"><ArrowLeft class="lucide size-4" />{back.label}</a></p>
+					<p class="mt-10"><a href={back.href} class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"><ArrowLeft class="lucide size-4" />{back.label}</a></p>
 				{/if}
 			</div>
 		</div>

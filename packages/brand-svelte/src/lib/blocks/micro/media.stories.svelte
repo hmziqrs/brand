@@ -30,7 +30,7 @@
 		</div>
 		<div class="flex flex-col gap-1">
 			<div class="h-1 rounded-full bg-muted"><div class="h-full w-2/5 rounded-full bg-foreground"></div></div>
-			<div class="flex justify-between font-mono text-[0.6875rem] text-muted-foreground"><span>1:24</span><span>−2:10</span></div>
+			<div class="flex justify-between font-mono text-xs text-muted-foreground"><span>1:24</span><span>−2:10</span></div>
 		</div>
 		<div class="flex items-center justify-center gap-6">
 			<button aria-label="Previous" class="text-muted-foreground hover:text-foreground"><SkipBack class="lucide size-5" /></button>
@@ -41,9 +41,9 @@
 </Story>
 
 <Story name="Voice note" asChild>
-	<div class="flex w-80 items-center gap-3 rounded-full border bg-card p-1.5 pr-4">
+	<div class="flex w-80 items-center gap-3 rounded-full border bg-card p-2 pr-4">
 		<button aria-label="Play" class="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground"><Play class="lucide size-4" /></button>
-		<div class="flex h-8 flex-1 items-center gap-[2px]">
+		<div class="flex h-8 flex-1 items-center gap-1">
 			{#each wave as h, i (i)}<span class="w-[3px] rounded-full {i < 14 ? 'bg-primary' : 'bg-muted-foreground/40'}" style:height={`${h}%`}></span>{/each}
 		</div>
 		<span class="font-mono text-xs text-muted-foreground">0:42</span>
@@ -61,10 +61,10 @@
 <Story name="Album shelf" asChild>
 	<div class="flex gap-3">
 		{#each art as a, i (i)}
-			<div class="flex w-28 flex-col gap-1.5">
+			<div class="flex w-28 flex-col gap-2">
 				<span class="aspect-square rounded-lg bg-gradient-to-br {a}"></span>
 				<span class="text-xs font-medium">Album {i + 1}</span>
-				<span class="-mt-1 text-[0.6875rem] text-muted-foreground">Artist</span>
+				<span class="-mt-1 text-xs text-muted-foreground">Artist</span>
 			</div>
 		{/each}
 	</div>
@@ -74,9 +74,9 @@
 	<div class="relative h-64 w-[28rem] overflow-hidden rounded-xl border">
 		<div class="absolute inset-0 bg-gradient-to-br from-muted-foreground/40 to-muted grayscale"></div>
 		<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary/20" style:clip-path={`inset(0 ${100 - split}% 0 0)`}></div>
-		<div class="absolute inset-y-0 w-0.5 bg-background" style:left={`${split}%`}></div>
-		<span class="absolute top-3 left-3 rounded-full bg-background/80 px-2 py-0.5 text-xs">After</span>
-		<span class="absolute top-3 right-3 rounded-full bg-background/80 px-2 py-0.5 text-xs">Before</span>
+		<div class="absolute inset-y-0 w-1 bg-background" style:left={`${split}%`}></div>
+		<span class="absolute top-3 left-3 rounded-full bg-background/80 px-2 py-1 text-xs">After</span>
+		<span class="absolute top-3 right-3 rounded-full bg-background/80 px-2 py-1 text-xs">Before</span>
 		<input type="range" bind:value={split} min="0" max="100" aria-label="Compare" class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
 	</div>
 </Story>
@@ -123,7 +123,7 @@
   key: "sk_live_51H…9fQ",
 });`}</pre>
 		{#if !revealed}
-			<button onclick={() => (revealed = true)} class="absolute inset-0 grid place-items-center bg-background/30 text-sm font-medium"><span class="flex items-center gap-2 rounded-full border bg-card px-3 py-1.5"><Eye class="lucide size-4" />Reveal key</span></button>
+			<button onclick={() => (revealed = true)} class="absolute inset-0 grid place-items-center bg-background/30 text-sm font-medium"><span class="flex items-center gap-2 rounded-full border bg-card px-3 py-2"><Eye class="lucide size-4" />Reveal key</span></button>
 		{/if}
 	</div>
 </Story>

@@ -35,13 +35,13 @@
 						<span class="mb-auto flex items-start justify-between gap-3 pb-6 sm:pb-8">
 							<IconTile class="size-11 rounded-lg">
 								{#if c.icon}
-									{#if typeof c.icon === "object"}<BrandIcon icon={c.icon} class="size-4.5" />{:else}<c.icon class="lucide size-5" />{/if}
+									{#if typeof c.icon === "object"}<BrandIcon icon={c.icon} class="size-5" />{:else}<c.icon class="lucide size-5" />{/if}
 								{/if}
 							</IconTile>
-							<span class="inline-flex items-center gap-1 text-sm font-medium text-foreground/75 group-hover/channel:text-foreground">open <ArrowUpRight class="lucide size-3.5" /></span>
+							<span class="inline-flex items-center gap-1 text-sm font-medium text-foreground/75 group-hover/channel:text-foreground">open <ArrowUpRight class="lucide size-4" /></span>
 						</span>
-						<span class="text-[1.375rem] leading-tight font-medium tracking-[-0.02em] text-foreground group-hover/channel:underline group-hover/channel:underline-offset-4">{c.name}</span>
-						<span class="text-[1rem] leading-snug text-foreground/85">{c.note}</span>
+						<span class="text-xl md:text-2xl leading-tight font-medium tracking-[-0.02em] text-foreground group-hover/channel:underline group-hover/channel:underline-offset-4">{c.name}</span>
+						<span class="text-base leading-snug text-foreground/85">{c.note}</span>
 						{#if c.handle && external(c.href)}<span class="truncate text-sm text-foreground">{c.handle}</span>{/if}
 					</a>
 				</li>
@@ -56,7 +56,7 @@
 			<li>
 				<a
 					href={channel.href}
-					class="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] grid-rows-[auto_auto] items-center gap-x-3.5 border-b px-1 py-4 no-underline outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50"
+					class="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] grid-rows-[auto_auto] items-center gap-x-4 border-b px-1 py-4 no-underline outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50"
 				>
 					<span class="row-span-2 grid size-10 place-items-center rounded-[22%] border">
 						{#if channel.icon}
@@ -68,17 +68,17 @@
 						{/if}
 					</span>
 					<b class="font-medium">{channel.name}</b>
-					<span class="row-span-2 inline-flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
+					<span class="row-span-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
 						Open
-						<ArrowUpRight class="lucide size-3.5" />
+						<ArrowUpRight class="lucide size-4" />
 					</span>
-					<span class="col-start-2 text-[0.8125rem] text-muted-foreground">{channel.note}</span>
+					<span class="col-start-2 text-sm text-muted-foreground">{channel.note}</span>
 				</a>
 			</li>
 		{/each}
 	</ul>
 	{#if note}
-		<p class="mt-4 flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
+		<p class="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
 			<Marker class="text-primary" />
 			{note}
 		</p>

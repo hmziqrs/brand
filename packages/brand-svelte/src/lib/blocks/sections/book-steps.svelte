@@ -56,8 +56,8 @@
 					>
 						<span class={type.kicker}>{s.n} / {s.label}</span>
 						<span class="text-[clamp(1.35rem,2vw,1.75rem)] leading-tight font-medium tracking-[-0.025em] text-foreground">{s.title}</span>
-						<span class="text-[1.0625rem] leading-snug text-foreground/85">{s.body}</span>
-						<span class="mt-1 flex flex-wrap items-center gap-1.5">
+						<span class="text-base leading-snug text-foreground/85">{s.body}</span>
+						<span class="mt-1 flex flex-wrap items-center gap-2">
 							{#each s.meta as m (m)}<Tag tone={i === at ? "orange" : undefined}>{m}</Tag>{/each}
 							<span class="ml-auto text-sm text-muted-foreground">{s.doc.title}</span>
 						</span>

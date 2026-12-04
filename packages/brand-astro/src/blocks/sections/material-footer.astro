@@ -72,7 +72,7 @@ const credit = creditProp === false ? false : siteConfig.credit;
     <DitherName name={site} block={6} animate />
   </Container>
 
-  <Container size="wide" class="flex flex-wrap items-center justify-between gap-3 pt-4 pb-8 text-[13px]">
+  <Container size="wide" class="flex flex-wrap items-center justify-between gap-3 pt-4 pb-8 text-sm">
     <span>{legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
     {aside && <span>{aside}</span>}
   </Container>

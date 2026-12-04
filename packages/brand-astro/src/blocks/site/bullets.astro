@@ -10,7 +10,7 @@ interface Props {
 const { items, class: className } = Astro.props;
 ---
 
-<ul class={cn("flex flex-col gap-2.5", className)}>
+<ul class={cn("flex flex-col gap-3", className)}>
   {
     items.map((item) => (
       <li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">

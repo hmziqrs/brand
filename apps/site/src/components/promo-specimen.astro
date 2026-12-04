@@ -20,13 +20,13 @@ const compact = size === "compact";
 >
   {
     !compact && (host || spec.note) && (
-      <div class="flex items-center justify-between gap-3 border-b border-border px-3.5 py-2 font-mono text-[11px] text-muted-foreground">
+      <div class="flex items-center justify-between gap-3 border-b border-border px-4 py-2 font-mono text-xs text-muted-foreground">
         <span class="truncate">{host}</span>
         {spec.note && <span class="shrink-0">{spec.note}</span>}
       </div>
     )
   }
-  <div class:list={["flex items-center font-mono", compact ? "gap-1.5 px-3 py-2.5 text-[11px]" : "gap-2.5 px-3.5 py-4 text-[13px]"]}>
+  <div class:list={["flex items-center font-mono", compact ? "gap-2 px-3 py-3 text-xs" : "gap-3 px-4 py-4 text-sm"]}>
     {
       spec.kind === "convert" ? (
         <>
@@ -43,7 +43,7 @@ const compact = size === "compact";
       )
     }
   </div>
-  {compact && spec.note && <div class="border-t border-border px-3 py-1.5 font-mono text-[10px] text-muted-foreground">{spec.note}</div>}
+  {compact && spec.note && <div class="border-t border-border px-3 py-2 font-mono text-xs text-muted-foreground">{spec.note}</div>}
   <span class="ps-run pointer-events-none absolute inset-x-0 bottom-0 h-px bg-foreground/60" aria-hidden="true" />
 </div>
 

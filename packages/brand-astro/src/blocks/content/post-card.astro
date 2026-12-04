@@ -46,8 +46,8 @@ const topicTone = post.topic !== undefined ? (post.tone ?? tone?.(post.topic) ??
     {featured && <CornerRings seed={post.title} color={topicTone ? `var(--${topicTone})` : undefined} quiet class="w-[38%] [&_circle]:[stroke-width:0.5]" />}
     <PostMeta post={post} tone={tone} link={false} />
     <Title class:list={["relative text-foreground decoration-primary underline-offset-4 group-hover:underline", featured ? ["max-w-xl", recipes.type.section] : ["leading-[1.35]", recipes.type.item]]}>{post.title}</Title>
-    {post.summary && <p class={cn("relative", featured ? "max-w-[34rem] text-base leading-relaxed text-muted-foreground" : "text-[0.9rem] leading-relaxed text-muted-foreground")}>{post.summary}</p>}
-    <span class="relative mt-auto inline-flex items-center gap-1.5 pt-2 text-[0.8125rem] font-medium text-primary">
+    {post.summary && <p class={cn("relative", featured ? "max-w-[34rem] text-base leading-relaxed text-muted-foreground" : "text-sm leading-relaxed text-muted-foreground")}>{post.summary}</p>}
+    <span class="relative mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-primary">
       {more}
       <ArrowRight class="size-3.75" />
     </span>

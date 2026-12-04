@@ -47,7 +47,7 @@
 </Story>
 
 <Story name="Lines" asChild>
-	<div class="max-w-xl font-mono text-[0.8125rem]">
+	<div class="max-w-xl font-mono text-sm">
 		<TerminalLine line={['cmd', 'cargo publish --dry-run']} />
 		<TerminalLine line={['note', 'A note in grey, for what the command is about']} />
 		<TerminalLine line={['step', 'A step', 'and its answer']} />

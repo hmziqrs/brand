@@ -50,7 +50,7 @@
 			{#if island === "music"}
 				<span class="size-10 rounded-lg bg-gradient-to-br from-primary to-primary/30"></span>
 				<div class="flex-1 text-sm"><p class="font-medium">Rust and Rain</p><p class="text-xs opacity-60">The Oxides</p></div>
-				<div class="flex h-5 items-end gap-0.5">{#each [60, 100, 40, 80] as h, i (i)}<span class="w-1 rounded-full bg-primary" style:height={`${h}%`}></span>{/each}</div>
+				<div class="flex h-5 items-end gap-1">{#each [60, 100, 40, 80] as h, i (i)}<span class="w-1 rounded-full bg-primary" style:height={`${h}%`}></span>{/each}</div>
 			{:else if island === "call"}
 				<span class="grid size-10 place-items-center rounded-full bg-background/15 text-sm font-semibold">GH</span>
 				<div class="flex-1 text-sm"><p class="font-medium">Grace</p><p class="font-mono text-xs opacity-60">04:12</p></div>
@@ -66,7 +66,7 @@
 		</div>
 		<div class="flex gap-1 text-xs">
 			{#each ["idle", "music", "call", "flight"] as const as s (s)}
-				<button onclick={() => (island = s)} class="rounded-full border px-2.5 py-1 capitalize {island === s ? 'bg-muted' : 'hover:bg-muted/60'}">{s}</button>
+				<button onclick={() => (island = s)} class="rounded-full border px-3 py-1 capitalize {island === s ? 'bg-muted' : 'hover:bg-muted/60'}">{s}</button>
 			{/each}
 		</div>
 	</div>
@@ -98,8 +98,8 @@
 	<aside class="flex h-80 flex-col gap-1 rounded-xl border bg-card p-2 {collapsed ? 'w-14' : 'w-56'}">
 		<button aria-label="Toggle sidebar" onclick={() => (collapsed = !collapsed)} class="mb-2 grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted"><PanelLeft class="lucide size-4" /></button>
 		{#each nav as [label, Icon] (label)}
-			<button onclick={() => (active = label)} class="relative flex h-9 items-center gap-3 rounded-md px-2.5 text-sm {active === label ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}">
-				{#if active === label}<span class="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-primary"></span>{/if}
+			<button onclick={() => (active = label)} class="relative flex h-9 items-center gap-3 rounded-md px-3 text-sm {active === label ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}">
+				{#if active === label}<span class="absolute top-2 bottom-2 left-0 w-1 rounded-full bg-primary"></span>{/if}
 				<Icon class="lucide size-4 shrink-0" />{#if !collapsed}{label}{/if}
 			</button>
 		{/each}
@@ -110,9 +110,9 @@
 	<div class="flex flex-col items-start gap-2">
 		<button onclick={() => (created = !created)} class="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus class="lucide size-4" />New</button>
 		{#if created}
-			<div class="w-56 rounded-xl border bg-card p-1.5 text-sm">
+			<div class="w-56 rounded-xl border bg-card p-2 text-sm">
 				{#each [["Document", FileText, "D"], ["Image", Image, "I"], ["Folder", Folder, "F"], ["Link", Link, "L"]] as const as [label, Icon, key] (label)}
-					<button class="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 hover:bg-muted"><Icon class="lucide size-4 text-muted-foreground" /><span class="flex-1 text-left">{label}</span><span class="font-mono text-xs text-muted-foreground">{key}</span></button>
+					<button class="flex w-full items-center gap-3 rounded-md px-2 py-2 hover:bg-muted"><Icon class="lucide size-4 text-muted-foreground" /><span class="flex-1 text-left">{label}</span><span class="font-mono text-xs text-muted-foreground">{key}</span></button>
 				{/each}
 			</div>
 		{/if}
@@ -143,7 +143,7 @@
 </Story>
 
 <Story name="Canvas toolbar" asChild>
-	<div class="flex items-center gap-0.5 rounded-xl border bg-card p-1 shadow-sm">
+	<div class="flex items-center gap-1 rounded-xl border bg-card p-1 shadow-sm">
 		{#each [["select", MousePointer2], ["hand", Hand], ["frame", Square], ["text", Type], ["pen", Pen]] as const as [id, Icon] (id)}
 			<button aria-label={id} onclick={() => (tool = id)} class="grid size-9 place-items-center rounded-lg {tool === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}"><Icon class="lucide size-4" /></button>
 		{/each}
@@ -155,6 +155,6 @@
 <Story name="Music island" asChild>
 	<div class="flex w-80 items-center gap-3 rounded-full bg-foreground p-2 pr-4 text-background">
 		<span class="grid size-10 place-items-center rounded-full bg-primary"><Music class="lucide size-4 text-primary-foreground" /></span>
-		<div class="flex-1 text-sm"><p class="font-medium">Rust and Rain</p><div class="mt-1 h-0.5 rounded-full bg-background/20"><div class="h-full w-1/3 rounded-full bg-background"></div></div></div>
+		<div class="flex-1 text-sm"><p class="font-medium">Rust and Rain</p><div class="mt-1 h-1 rounded-full bg-background/20"><div class="h-full w-1/3 rounded-full bg-background"></div></div></div>
 	</div>
 </Story>

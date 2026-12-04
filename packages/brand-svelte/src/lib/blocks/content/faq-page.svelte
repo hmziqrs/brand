@@ -55,7 +55,7 @@
 
 	<Container size="wide" class="mt-16 md:mt-20">
 		<div class="grid gap-12 lg:grid-cols-[13rem_minmax(0,1fr)] xl:gap-16">
-			<aside aria-label={t.faq.topics} class="sticky top-[calc(var(--pages-top,0px)+2rem)] hidden self-start text-[0.875rem] lg:block">
+			<aside aria-label={t.faq.topics} class="sticky top-[calc(var(--pages-top,0px)+2rem)] hidden self-start text-sm lg:block">
 				<p class={cn("mb-3", type.label)}>{t.faq.topics}</p>
 				<Toc items={topics.map((t) => ({ id: t.id, label: t.topic }))} {current} />
 			</aside>
@@ -67,7 +67,7 @@
 						<Questions class="max-w-none">
 							{#each g.items as e (e.id)}
 								<Question id={e.id} number={faqNumber(entries, e.id)} open={!!needle || e.id === entries[0].id} class="scroll-mt-28 [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
-									{#snippet question()}<span class="text-[1.125rem] leading-snug text-foreground">{e.q}</span>{/snippet}
+									{#snippet question()}<span class="text-lg leading-snug text-foreground">{e.q}</span>{/snippet}
 									<RichBlocks blocks={e.blocks} class="pt-1" />
 								</Question>
 							{/each}

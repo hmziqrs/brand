@@ -15,7 +15,7 @@ export const field = tv({
 });
 
 export const fieldContent = tv({
-  base: "flex min-w-0 flex-col gap-1.5",
+  base: "flex min-w-0 flex-col gap-2",
 });
 
 export const fieldControl = tv({

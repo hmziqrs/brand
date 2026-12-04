@@ -14,7 +14,7 @@
 			{#each faq.items as item, i (item.q)}
 				<Question number={i + 1} open={i === 0}>
 					{#snippet question()}{item.q}{/snippet}
-					<p class="text-[0.95rem] leading-relaxed text-foreground/85">{item.a}</p>
+					<p class="text-sm leading-relaxed text-foreground/85">{item.a}</p>
 				</Question>
 			{/each}
 		</Questions>

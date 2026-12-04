@@ -65,15 +65,15 @@ const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 
         <div class="flex min-w-0 flex-col gap-6">
           <p class="text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-foreground">{w.body}</p>
           <div class="flex flex-wrap gap-3">
-            <ButtonLink href={href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-1.5 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
-            <ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-1.5 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight data-icon="inline-end" /></ButtonLink>
+            <ButtonLink href={href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
+            <ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight data-icon="inline-end" /></ButtonLink>
           </div>
         </div>
       </div>
       <div class="mt-16 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
         <article data-slot="person-card" class="flex flex-col gap-4 rounded-xl p-6 ring-1 ring-foreground/10 lg:self-start">
           <span class="grid size-14 place-items-center rounded-full text-sm font-medium uppercase ring-1 ring-foreground/15">{initials}</span>
-          <div class="flex flex-col gap-0.5">
+          <div class="flex flex-col gap-1">
             <h3 class="font-medium">{data.person.name}</h3>
             <p class="text-sm text-muted-foreground">{data.person.role} · {data.person.years}</p>
           </div>

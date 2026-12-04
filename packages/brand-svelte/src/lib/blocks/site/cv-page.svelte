@@ -28,21 +28,21 @@
 
 {#snippet role(r: Release, i: number)}
 	{@const x = cv.roles[i]}
-	<div class="flex min-w-0 flex-col gap-3 print:gap-1.5">
-		<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+	<div class="flex min-w-0 flex-col gap-3 print:gap-2">
+		<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
 			<h3 class="text-[clamp(1.5rem,2.2vw,1.875rem)] leading-tight font-semibold tracking-[-0.03em] text-foreground print:text-[13pt]">{x.org}</h3>
 			<Tag tone={x.tone}>{x.type}</Tag>
 		</div>
-		<p class="-mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-			<span class="text-[1.0625rem] font-medium text-foreground">{x.role}</span>
+		<p class="-mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+			<span class="text-base font-medium text-foreground">{x.role}</span>
 			<span class={x.now ? type.kicker : type.small}>{x.dates}</span>
 		</p>
-		<ul class="mt-1 flex max-w-[52rem] flex-col gap-2.5 print:gap-1">
+		<ul class="mt-1 flex max-w-[52rem] flex-col gap-3 print:gap-1">
 			{#each x.lines as line (line)}
-				<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3 text-[1.0625rem] leading-[1.6] text-foreground/90 print:text-[9.5pt] print:leading-[1.45]"><Marker class="-translate-y-[0.1em] text-primary" /><span>{line}</span></li>
+				<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3 text-base leading-[1.6] text-foreground/90 print:text-[9.5pt] print:leading-[1.45]"><Marker class="-translate-y-[0.1em] text-primary" /><span>{line}</span></li>
 			{/each}
 		</ul>
-		<ul class="mt-1 flex flex-wrap gap-1.5" aria-label={`${x.org} stack`}>
+		<ul class="mt-1 flex flex-wrap gap-2" aria-label={`${x.org} stack`}>
 			{#each x.stack as s (s)}<li><Tag>{s}</Tag></li>{/each}
 		</ul>
 	</div>
@@ -53,7 +53,7 @@
 		<header class="min-w-0">
 			<h1 class="text-title font-semibold text-foreground print:text-[30pt]">{cv.name}</h1>
 			<p class="mt-6 text-lg font-medium text-foreground print:mt-2 print:text-[9pt]">{cv.role}</p>
-			<div class="mt-8 flex max-w-[44rem] flex-col gap-4 print:mt-3 print:gap-1.5">
+			<div class="mt-8 flex max-w-[44rem] flex-col gap-4 print:mt-3 print:gap-2">
 				{#each cv.about as p, i (i)}
 					<p class={cn('text-[clamp(1.125rem,1.5vw,1.3125rem)] leading-snug text-pretty print:text-[10pt]', i ? 'text-foreground/80' : 'text-foreground')}>{p}</p>
 				{/each}
@@ -66,7 +66,7 @@
 				{#each cv.contact as c (c.id)}
 					{@const glyph = glyphFor(c.id)}
 					<li>
-						<a href={c.href} target={c.id === 'email' ? undefined : '_blank'} rel="noreferrer" class="group flex items-center gap-3 border-b border-border py-3 text-[1.0625rem] text-foreground transition-colors hover:text-primary motion-reduce:transition-none print:py-1 print:text-[9.5pt]">
+						<a href={c.href} target={c.id === 'email' ? undefined : '_blank'} rel="noreferrer" class="group flex items-center gap-3 border-b border-border py-3 text-base text-foreground transition-colors hover:text-primary motion-reduce:transition-none print:py-1 print:text-[9.5pt]">
 							{#if glyph.kind === 'name'}
 								<span aria-hidden="true" class="size-8 shrink-0 print:size-5"></span>
 							{:else}
@@ -108,8 +108,8 @@
 				{#each cv.skills as g (g.group)}
 					<div class="min-w-0">
 						<h3 class={cn('border-b border-border pb-3 print:pb-1', type.label)}>{g.group}</h3>
-						<ul class="mt-4 flex flex-wrap gap-1.5 print:mt-2">
-							{#each g.items as s (s)}<li><Tag class="h-7 px-3 text-[13px] print:h-5 print:px-2 print:text-[8pt]">{s}</Tag></li>{/each}
+						<ul class="mt-4 flex flex-wrap gap-2 print:mt-2">
+							{#each g.items as s (s)}<li><Tag class="h-7 px-3 text-sm print:h-5 print:px-2 print:text-[8pt]">{s}</Tag></li>{/each}
 						</ul>
 					</div>
 				{/each}

@@ -87,7 +87,7 @@
 		<summary
 			bind:this={triggerRef}
 			class={cn(
-				"inline-flex h-8 cursor-pointer list-none items-center gap-1.5 rounded-md border px-2.5 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden",
+				"inline-flex h-8 cursor-pointer list-none items-center gap-2 rounded-md border px-3 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden",
 				active
 					? "rounded-r-none border-r-0 border-primary/60 bg-primary/10 text-primary hover:bg-primary/15"
 					: "border-border border-dashed text-muted-foreground hover:text-foreground",
@@ -97,7 +97,7 @@
 			<span class="truncate">{active ? summary : label}</span>
 		</summary>
 		<div
-			class="absolute top-full left-0 z-20 mt-1.5 w-52 rounded-lg border border-border bg-popover p-1.5 shadow-md max-sm:fixed max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:z-50 max-sm:mt-0 max-sm:w-auto"
+			class="absolute top-full left-0 z-20 mt-2 w-52 rounded-lg border border-border bg-popover p-2 shadow-md max-sm:fixed max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:z-50 max-sm:mt-0 max-sm:w-auto"
 			data-filter-popover
 		>
 			{#if search}
@@ -106,11 +106,11 @@
 					aria-label={`Filter by ${label.toLowerCase()}`}
 					placeholder="Filter…"
 					bind:value={needle}
-					class="mb-1.5 h-8 w-full rounded-md border border-border bg-background px-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+					class="mb-2 h-8 w-full rounded-md border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 				/>
 			{/if}
 			<div
-				class="flex max-h-72 flex-col gap-0.5 overflow-y-auto"
+				class="flex max-h-72 flex-col gap-1 overflow-y-auto"
 				role={multiple ? "group" : "radiogroup"}
 				aria-label={label}
 			>
@@ -118,7 +118,7 @@
 					<label
 						data-filter-option
 						data-value={option.value}
-						class="flex w-full cursor-default items-center gap-2.5 rounded-sm px-2 py-1.5 text-left text-sm outline-none transition-colors hover:bg-muted has-checked:bg-muted"
+						class="flex w-full cursor-default items-center gap-3 rounded-sm px-2 py-2 text-left text-sm outline-none transition-colors hover:bg-muted has-checked:bg-muted"
 					>
 						{#if multiple}
 							<input
@@ -146,10 +146,10 @@
 					</label>
 				{/each}
 				{#if visible.length === 0}
-					<p data-filter-empty class="px-2 py-1.5 text-sm text-muted-foreground">Nothing matches.</p>
+					<p data-filter-empty class="px-2 py-2 text-sm text-muted-foreground">Nothing matches.</p>
 				{/if}
 			</div>
-			<div class="border-t border-border p-2 pt-1.5">
+			<div class="border-t border-border p-2 pt-2">
 				<button
 					type="submit"
 					class="h-7 w-full rounded-md text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -164,7 +164,7 @@
 		<a
 			href={removeHref}
 			aria-label={`Remove ${label} filter`}
-			class="inline-flex items-center rounded-l-none border border-primary/60 bg-primary/10 px-1.5 text-primary outline-none transition-colors hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="inline-flex items-center rounded-l-none border border-primary/60 bg-primary/10 px-2 text-primary outline-none transition-colors hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			<X class="lucide" aria-hidden="true" />
 		</a>

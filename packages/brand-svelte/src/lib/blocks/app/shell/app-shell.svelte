@@ -40,7 +40,7 @@
 	let menuOpen = $state(false);
 
 	const topLink = cn(
-		"inline-flex h-8 items-center gap-1.5 px-2.5",
+		"inline-flex h-8 items-center gap-2 px-3",
 		"text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground",
 	);
 </script>
@@ -109,7 +109,7 @@
 						aria-current={active ? "page" : undefined}
 						onclick={() => (menuOpen = false)}
 						class={cn(
-							"flex h-9 w-full shrink-0 items-center gap-2 rounded-md px-2.5 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+							"flex h-9 w-full shrink-0 items-center gap-2 rounded-md px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
 							active ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
 						)}
 					>

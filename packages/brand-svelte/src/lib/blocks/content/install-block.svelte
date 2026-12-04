@@ -14,7 +14,7 @@
 	const current = $derived(commands.find(([manager]) => manager === pm) ?? commands[0]);
 </script>
 
-<div data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-3.5", className)}>
+<div data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-4", className)}>
 	<Segmented
 		label="Package manager"
 		value={current[0]}

@@ -71,13 +71,13 @@
 				aria-controls={`${id}-panel`}
 				tabindex={i === index ? 0 : -1}
 				onclick={() => (index = i)}
-				class="group/v -ml-px flex flex-col gap-1.5 border-l-2 border-transparent py-3.5 pr-2 pl-5 text-left transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:border-primary"
+				class="group/v -ml-px flex flex-col gap-2 border-l-2 border-transparent py-4 pr-2 pl-5 text-left transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:border-primary"
 			>
-				<span class="flex items-center gap-2.5 font-medium text-muted-foreground transition-colors group-hover/v:text-foreground group-aria-selected/v:text-foreground [&_svg]:size-4.5 group-aria-selected/v:[&_svg]:text-primary">
+				<span class="flex items-center gap-3 font-medium text-muted-foreground transition-colors group-hover/v:text-foreground group-aria-selected/v:text-foreground [&_svg]:size-5 group-aria-selected/v:[&_svg]:text-primary">
 					{@render v.icon()}
 					{v.title}
 				</span>
-				<span class="text-[0.9rem] leading-relaxed text-muted-foreground">{v.body}</span>
+				<span class="text-sm leading-relaxed text-muted-foreground">{v.body}</span>
 			</button>
 		{/each}
 	</div>
@@ -97,7 +97,7 @@
 			<div class="flex flex-col gap-2">
 				<span class="text-xs text-muted-foreground">{name}</span>
 				{#each items as t (t)}
-					<span class="flex items-start gap-2 rounded-lg border p-2.5 text-[0.8125rem] leading-snug">
+					<span class="flex items-start gap-2 rounded-lg border p-3 text-sm leading-snug">
 						<Marker filled={c === 2} class={cn("mt-1", c === 2 ? "text-success" : c === 1 ? "text-primary" : "text-muted-foreground")} />
 						{t}
 					</span>
@@ -115,13 +115,13 @@
 				<span class="truncate">{w}</span>
 			{/each}
 		</div>
-		<div class="relative flex flex-col gap-2.5 border-t pt-3">
+		<div class="relative flex flex-col gap-3 border-t pt-3">
 			<i class="absolute top-0 bottom-0 w-px bg-primary" style="left: calc(5.5rem + (100% - 5.5rem) * 3.4 / 7)" aria-hidden="true"></i>
 			{#each rows as [name, from, to, now] (name)}
 				<div class="grid grid-cols-[5.5rem_repeat(7,minmax(0,1fr))] items-center">
 					<span>{name}</span>
 					<span
-						class={cn("flex h-7 items-center rounded-md border px-2 text-[0.6875rem]", now ? "border-primary/60 bg-primary/10 text-foreground dark:bg-primary/20" : "text-muted-foreground")}
+						class={cn("flex h-7 items-center rounded-md border px-2 text-xs", now ? "border-primary/60 bg-primary/10 text-foreground dark:bg-primary/20" : "text-muted-foreground")}
 						style={styleText({ gridColumn: `${from + 2} / ${to + 2}` })}
 					>
 						{to - from} {to - from === 1 ? "week" : "weeks"}
@@ -137,7 +137,7 @@
 {/snippet}
 
 {#snippet doc()}
-	<div class="flex h-full flex-col gap-3.5 text-[0.8125rem] leading-relaxed">
+	<div class="flex h-full flex-col gap-4 text-sm leading-relaxed">
 		<span class="text-xs text-muted-foreground">Launch week · edited 4 minutes ago by Ana</span>
 		<p class="text-xl font-medium tracking-[-0.02em]">Launch plan</p>
 		<p class="text-muted-foreground">We launch the new pricing on Friday at 10:00. Everything that has to happen before then is linked below, so this page is always up to date.</p>
@@ -158,9 +158,9 @@
 		<span class="text-xs text-muted-foreground">Friday check-in · What did you get done this week?</span>
 		<ul class="flex flex-col divide-y rounded-lg border">
 			{#each answers as [name, role, text] (name)}
-				<li class="flex flex-col gap-2 p-3.5">
+				<li class="flex flex-col gap-2 p-4">
 					<Person {name} {role} />
-					<p class="text-[0.8125rem] leading-relaxed text-muted-foreground">{text}</p>
+					<p class="text-sm leading-relaxed text-muted-foreground">{text}</p>
 				</li>
 			{/each}
 		</ul>

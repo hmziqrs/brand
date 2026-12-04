@@ -46,14 +46,14 @@
 {#if variant === "card"}
 	<article data-slot="person-card" class={cn("flex flex-col gap-4 rounded-xl p-6 ring-1 ring-foreground/10", className)}>
 		{@render avatar("lg")}
-		<div class="flex flex-col gap-0.5"><h3 class="font-medium">{name}</h3><p class="text-sm text-muted-foreground">{role}</p></div>
+		<div class="flex flex-col gap-1"><h3 class="font-medium">{name}</h3><p class="text-sm text-muted-foreground">{role}</p></div>
 		{#if bio}<p class="text-sm leading-relaxed text-muted-foreground">{bio}</p>{/if}
 		<div class="mt-auto">{@render socials()}</div>
 	</article>
 {:else}
 	<div data-slot="person-card" class={cn("flex items-center gap-3", className)}>
 		{@render avatar("default")}
-		<div class="flex min-w-0 flex-1 flex-col"><span class="truncate text-sm font-medium">{name}</span><span class="truncate text-[0.8125rem] text-muted-foreground">{role}</span></div>
+		<div class="flex min-w-0 flex-1 flex-col"><span class="truncate text-sm font-medium">{name}</span><span class="truncate text-sm text-muted-foreground">{role}</span></div>
 		{@render socials()}
 	</div>
 {/if}

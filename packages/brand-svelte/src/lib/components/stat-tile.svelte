@@ -48,7 +48,7 @@
 		)}
 	>{value}</p>
 	<div class="flex flex-col gap-1">
-		<p class={cn("text-[0.95rem]", detail ? "font-medium" : !oxide && "text-foreground/85")}>{label}</p>
-		{#if detail}<p class={cn("text-[0.8125rem] leading-snug", oxide ? "opacity-85" : "text-muted-foreground")}>{detail}</p>{/if}
+		<p class={cn("text-sm", detail ? "font-medium" : !oxide && "text-foreground/85")}>{label}</p>
+		{#if detail}<p class={cn("text-sm leading-snug", oxide ? "opacity-85" : "text-muted-foreground")}>{detail}</p>{/if}
 	</div>
 </article>

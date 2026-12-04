@@ -21,7 +21,7 @@
 {#each Array.from({ length: rows }) as _, row (row)}
 	<Row data-slot="table-skeleton-rows" class={className} aria-hidden="true">
 		{#each widths as width, column (column)}
-			<Cell style={width} class="px-4 py-3.5">
+			<Cell style={width} class="px-4 py-4">
 				<Skeleton class="h-4 w-full" />
 			</Cell>
 		{/each}

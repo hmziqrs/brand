@@ -18,6 +18,6 @@
 	</Avatar>
 	<span class="flex flex-col">
 		<span class="text-sm font-medium">{name}</span>
-		<span class="text-[0.8125rem] text-muted-foreground">{role}</span>
+		<span class="text-sm text-muted-foreground">{role}</span>
 	</span>
 </span>

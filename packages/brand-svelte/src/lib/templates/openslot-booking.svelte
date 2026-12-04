@@ -67,24 +67,24 @@
 		<Person name="Lena Fischer" role="Head of sales, Oakly" />
 		<div class="flex flex-col gap-1">
 			<p class="text-xl font-medium tracking-[-0.02em]">Intro call</p>
-			<p class="text-[0.8125rem] leading-relaxed text-muted-foreground">A short call to see if Oakly fits your team. Bring your questions.</p>
+			<p class="text-sm leading-relaxed text-muted-foreground">A short call to see if Oakly fits your team. Bring your questions.</p>
 		</div>
-		<ul class="flex flex-col gap-2.5 text-[0.8125rem] text-muted-foreground [&_svg]:size-4">
-			<li class="flex items-center gap-2.5">
+		<ul class="flex flex-col gap-3 text-sm text-muted-foreground [&_svg]:size-4">
+			<li class="flex items-center gap-3">
 				<Clock class="lucide" />
 				30 minutes
 			</li>
-			<li class="flex items-center gap-2.5">
+			<li class="flex items-center gap-3">
 				<Video class="lucide" />
 				Google Meet, link sent after booking
 			</li>
-			<li class="flex items-center gap-2.5">
+			<li class="flex items-center gap-3">
 				<Globe class="lucide" />
 				Times shown in Lisbon time
 			</li>
 		</ul>
 		{#if step !== "pick" && day && time}
-			<p class="mt-auto rounded-lg border border-primary/45 px-3 py-2.5 text-[0.8125rem]">
+			<p class="mt-auto rounded-lg border border-primary/45 px-3 py-3 text-sm">
 				{long(day)}
 				<br />
 				<span class="text-muted-foreground">{time} to {add30(time)}</span>
@@ -109,7 +109,7 @@
 				/>
 			</div>
 			<div class="flex min-h-0 flex-col">
-				<p class="border-b px-4 py-3 text-[0.8125rem] font-medium">{day ? long(day) : "Pick a day"}</p>
+				<p class="border-b px-4 py-3 text-sm font-medium">{day ? long(day) : "Pick a day"}</p>
 				<ul class="flex h-56 flex-col gap-2 overflow-y-auto p-4 md:h-auto md:flex-1" aria-label="Free times">
 					{#if day}
 						{#each times as t (t)}

@@ -27,7 +27,7 @@ const groups = [
       {groups.map((group) => (
         <a href={group.href} class="relative flex flex-col gap-3 overflow-hidden rounded-xl p-6 text-sm text-foreground ring-1 ring-foreground/10 no-underline transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
           <h2 class="text-lg font-medium tracking-[-0.01em]">{group.title}</h2>
-          <p class="text-[0.9rem] leading-relaxed text-muted-foreground">{group.body}</p>
+          <p class="text-sm leading-relaxed text-muted-foreground">{group.body}</p>
         </a>
       ))}
     </div>

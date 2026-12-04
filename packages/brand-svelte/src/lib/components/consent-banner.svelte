@@ -54,15 +54,15 @@
 </script>
 
 <section aria-labelledby={title === false ? `${uid}-lede` : `${uid}-title`} data-slot="consent-banner" data-variant={variant} class={cn("flex flex-col gap-4 bg-background p-5 shadow-xl ring-1 ring-foreground/10", variant === "card" ? "max-w-sm rounded-xl" : "w-full rounded-none border-t sm:flex-row sm:items-center sm:justify-between", className)}>
-	<div class="flex flex-col gap-1.5">
+	<div class="flex flex-col gap-2">
 		{#if title !== false}<h2 id={`${uid}-title`} class="text-sm font-medium">{title}</h2>{/if}
 		<p id={`${uid}-lede`} class="text-sm leading-relaxed text-muted-foreground">{lede} <a href={policy} class="text-foreground underline underline-offset-4">{t.policy}</a></p>
 	</div>
 	{#if choosing}
 		<ul class="flex flex-col divide-y rounded-lg border">
-			<li class="flex items-center justify-between gap-4 px-3 py-2.5"><span class="flex flex-col"><span class="text-sm font-medium">{t.essential}</span><span class="text-xs text-muted-foreground">{t.essentialNote}</span></span><Switch checked disabled aria-label={t.essentialLabel} /></li>
+			<li class="flex items-center justify-between gap-4 px-3 py-3"><span class="flex flex-col"><span class="text-sm font-medium">{t.essential}</span><span class="text-xs text-muted-foreground">{t.essentialNote}</span></span><Switch checked disabled aria-label={t.essentialLabel} /></li>
 			{#each kinds as k (k.id)}
-				<li class="flex items-center justify-between gap-4 px-3 py-2.5"><span class="flex flex-col"><span class="text-sm font-medium">{k.label}</span><span class="text-xs text-muted-foreground">{k.body}</span></span><Switch bind:checked={allowed[k.id]} aria-label={k.label} /></li>
+				<li class="flex items-center justify-between gap-4 px-3 py-3"><span class="flex flex-col"><span class="text-sm font-medium">{k.label}</span><span class="text-xs text-muted-foreground">{k.body}</span></span><Switch bind:checked={allowed[k.id]} aria-label={k.label} /></li>
 			{/each}
 		</ul>
 		<div class="flex gap-2"><Button size="sm" onclick={() => save(kinds.filter((k) => allowed[k.id]).map((k) => k.id))}>{words.save}</Button><Button size="sm" variant="ghost" onclick={() => (choosing = false)}>{words.back}</Button></div>

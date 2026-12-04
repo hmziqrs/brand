@@ -93,7 +93,7 @@
 			<InputGroupAddon>
 				<InputGroupText>https://</InputGroupText>
 			</InputGroupAddon>
-			<InputGroupInput placeholder="example.com" class="pl-0.5!" />
+			<InputGroupInput placeholder="example.com" class="pl-1!" />
 			<InputGroupAddon align="inline-end">
 				<InputGroupText>.com</InputGroupText>
 			</InputGroupAddon>
@@ -145,7 +145,7 @@
 					<p>You should not enter any sensitive information on this site.</p>
 				</PopoverContent>
 			</Popover>
-			<InputGroupAddon class="pl-1.5 text-muted-foreground">https://</InputGroupAddon>
+			<InputGroupAddon class="pl-2 text-muted-foreground">https://</InputGroupAddon>
 			<InputGroupInput id="input-secure-19" aria-label="Website URL" />
 				<InputGroupAddon align="inline-end">
 					<InputGroupButton onclick={() => (isFavorite = !isFavorite)} size="icon-xs" aria-label="Favorite">
@@ -332,7 +332,7 @@
 				<DropdownMenu>
 					<DropdownMenuTrigger>
 						{#snippet child({ props })}
-							<InputGroupButton {...props} variant="ghost" class="pr-1.5! text-xs">
+							<InputGroupButton {...props} variant="ghost" class="pr-2! text-xs">
 								Search In... <ChevronDown class="lucide size-3" />
 							</InputGroupButton>
 						{/snippet}

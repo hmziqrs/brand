@@ -274,7 +274,7 @@
 	{:else if title === "Brand"}
 		<div class="flex flex-wrap items-center gap-5"><Wordmark name="acme" class="text-2xl" /><Mark symbol="Ac" material="copper-sweep" size={32} /><Tag tone="green" marker>Shipped</Tag><Tag>New</Tag></div>
 	{:else if title === "Navigation"}
-		<div class="flex flex-wrap items-center gap-3 rounded-full border py-1.5 pr-1.5 pl-4 text-sm"><Wordmark name="acme" /><span class="ml-4 text-muted-foreground">Projects</span><span class="text-muted-foreground">Writing</span><span class="ml-auto flex items-center gap-1 text-muted-foreground"><Kbd>⌘</Kbd><Kbd>K</Kbd></span><Button size="sm" class="rounded-full">Browse</Button></div>
+		<div class="flex flex-wrap items-center gap-3 rounded-full border py-2 pr-2 pl-4 text-sm"><Wordmark name="acme" /><span class="ml-4 text-muted-foreground">Projects</span><span class="text-muted-foreground">Writing</span><span class="ml-auto flex items-center gap-1 text-muted-foreground"><Kbd>⌘</Kbd><Kbd>K</Kbd></span><Button size="sm" class="rounded-full">Browse</Button></div>
 	{:else if title === "Cards"}
 		<div class="grid max-w-md grid-cols-2 gap-3"><MaterialCard title="tunnel" preset="copper-sweep" body="A public link." class="min-h-0" sizes="200px" /><MaterialCard title="oxiwake" preset="liquid-chrome" class="min-h-0" sizes="200px" /></div>
 	{:else if title === "Data and status"}
@@ -293,7 +293,7 @@
 <div class="py-14 md:py-20">
 	<Container size="wide" class="flex flex-col gap-16">
 		<header class="flex max-w-3xl flex-col gap-4">
-			<p class="flex items-center gap-2 text-[0.8125rem] text-muted-foreground"><Marker class="text-primary" />The component system</p>
+			<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />The component system</p>
 			<h1 class="text-4xl leading-[1.02] font-medium tracking-[-0.035em] text-balance sm:text-5xl">Everything a page can be made of, in one place.</h1>
 			<p class="text-lg leading-relaxed text-muted-foreground">{total} brand pieces in {groups.length} groups, on top of {stock.length} stock controls. Each one follows the same six rules, so anything here sits next to anything else. <span class="text-foreground">{fresh}</span> are new this week and marked.</p>
 		</header>
@@ -302,7 +302,7 @@
 			<h2 class="text-xl font-medium tracking-tight">Rules every piece follows</h2>
 			<ul class="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
 				{#each rules as [title, body] (title)}
-					<li class="flex flex-col gap-1.5 border-t pt-4"><span class="flex items-center gap-2 font-medium"><Marker filled class="text-primary" />{title}</span><span class="text-sm leading-relaxed text-muted-foreground">{body}</span></li>
+					<li class="flex flex-col gap-2 border-t pt-4"><span class="flex items-center gap-2 font-medium"><Marker filled class="text-primary" />{title}</span><span class="text-sm leading-relaxed text-muted-foreground">{body}</span></li>
 				{/each}
 			</ul>
 		</section>
@@ -321,7 +321,7 @@
 						<li>
 							<a href={href(item.id)} target="_top" class="group flex h-full flex-col gap-1 rounded-lg p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
 								<span class="flex items-center gap-2 text-sm font-medium">{item.name}{#if item.fresh}{/if}<ArrowUpRight class="lucide ml-auto size-4 text-muted-foreground transition-colors group-hover:text-foreground" /></span>
-								<span class="text-[0.8125rem] leading-relaxed text-muted-foreground">{item.use}</span>
+								<span class="text-sm leading-relaxed text-muted-foreground">{item.use}</span>
 							</a>
 						</li>
 					{/each}
@@ -332,7 +332,7 @@
 		<section class="flex flex-col gap-6 border-t pt-10">
 			<div class="flex flex-col gap-2"><h2 class="text-2xl font-medium tracking-tight">Stock controls <span class="text-muted-foreground tabular-nums">{stock.length}</span></h2><p class="text-muted-foreground">shadcn-svelte underneath, with the brand's changes: nothing moves, outline buttons stay unfilled, icons at the brand weight.</p></div>
 			<ul class="flex flex-wrap gap-2">
-				{#each stock as s (s.id)}<li><a href={href(s.id)} target="_top" class="inline-flex rounded-md border px-2.5 py-1 text-[0.8125rem] text-muted-foreground transition-colors outline-none hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{s.name}</a></li>{/each}
+				{#each stock as s (s.id)}<li><a href={href(s.id)} target="_top" class="inline-flex rounded-md border px-3 py-1 text-sm text-muted-foreground transition-colors outline-none hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{s.name}</a></li>{/each}
 			</ul>
 		</section>
 	</Container>

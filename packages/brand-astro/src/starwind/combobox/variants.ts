@@ -43,7 +43,7 @@ export const comboboxGroup = tv({
 });
 
 export const comboboxGroupLabel = tv({
-  base: "text-muted-foreground px-2 py-1.5 font-medium",
+  base: "text-muted-foreground px-2 py-2 font-medium",
 });
 
 export const comboboxInput = tv({
@@ -58,7 +58,7 @@ export const comboboxInputGroup = tv({
   base: [
     "w-auto transition-[color,box-shadow] focus-within:border-outline focus-within:ring-outline/50 focus-within:transition-none focus-within:ring-3",
     "has-[[data-slot=combobox-input][data-error-visible]]:border-error has-[[data-slot=combobox-input][data-error-visible]]:ring-error/40",
-    "[&>[data-align=inline-end]:has(>div>button)]:mr-[-0.3rem]",
+    "[&>[data-align=inline-end]:has(>div>button)]:-mr-1",
   ],
   variants: {
     size: {
@@ -74,7 +74,7 @@ export const comboboxInputGroup = tv({
 
 export const comboboxItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm py-2 pr-8 pl-2 outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/combobox-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],

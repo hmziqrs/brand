@@ -43,7 +43,7 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
 
   <Section>
     <div class="grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] xl:gap-16">
-      <aside aria-label={words.topics} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-[0.875rem] lg:block">
+      <aside aria-label={words.topics} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-sm lg:block">
         <p class={cn("mb-3", recipes.type.label)}>{words.topics}</p>
         <Toc items={topics.map((t) => ({ id: t.id, label: t.topic }))} current={topics[0]?.id} />
       </aside>
@@ -60,7 +60,7 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
                 {t.items.map((e) => (
                   <div data-faq-question data-words={faqWords(e)} data-first={e.id === entries[0].id ? "" : undefined}>
                     <Question id={e.id} number={faqNumber(entries, e.id)} open={e.id === entries[0].id} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
-                      <span slot="question" class="text-[1.125rem] leading-snug text-foreground">{e.q}</span>
+                      <span slot="question" class="text-lg leading-snug text-foreground">{e.q}</span>
                       <RichBlocks blocks={e.blocks} class="pt-1" />
                     </Question>
                   </div>

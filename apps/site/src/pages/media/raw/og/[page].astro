@@ -35,14 +35,14 @@ const walls = [
   {
     card.graphic === "rules" && (
       <ul class="og-list flex flex-col justify-center gap-5">
-        {rules.map((rule) => <li class="border-t border-foreground/40 pt-5 text-[32px] leading-tight font-medium tracking-[-0.02em]">{rule}</li>)}
+        {rules.map((rule) => <li class="border-t border-foreground/40 pt-5 text-3xl leading-tight font-medium tracking-[-0.02em]">{rule}</li>)}
       </ul>
     )
   }
   {
     card.graphic === "dropped" && (
       <ul class="og-list flex flex-col justify-center gap-4">
-        {["Flutter", "React", "pnpm"].map((tool) => <li class="text-[76px] leading-none font-medium tracking-[-0.04em] text-muted-foreground line-through decoration-primary decoration-[5px]">{tool}</li>)}
+        {["Flutter", "React", "pnpm"].map((tool) => <li class="text-7xl leading-none font-medium tracking-[-0.04em] text-muted-foreground line-through decoration-primary decoration-[5px]">{tool}</li>)}
       </ul>
     )
   }
