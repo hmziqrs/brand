@@ -26,8 +26,8 @@
 		children,
 		...rest
 	}: SectionProps & {
-		id?: string;
-		"aria-labelledby"?: string;
+		id?: string | null;
+		"aria-labelledby"?: string | null;
 		"data-slot"?: string;
 		aside?: Snippet;
 		class?: string;

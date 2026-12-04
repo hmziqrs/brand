@@ -8,9 +8,7 @@
 
 	const sidebar = useSidebar();
 
-	const label = $derived(
-		sidebar.state === "expanded" && !sidebar.isMobile ? "Collapse menu" : "Open menu",
-	);
+	const collapse = $derived(sidebar.state === "expanded" && !sidebar.isMobile);
 </script>
 
 <Button
@@ -20,6 +18,7 @@
 	class={cn("shrink-0", className)}
 	onclick={() => sidebar.toggle()}
 >
-	<PanelLeft class="lucide cn-rtl-flip" />
-	<span class="sr-only">{label}</span>
+	<PanelLeft class="lucide cn-rtl-flip" aria-hidden="true" />
+	<span class="sr-only" hidden={collapse}>Open menu</span>
+	<span class="sr-only" hidden={!collapse}>Collapse menu</span>
 </Button>

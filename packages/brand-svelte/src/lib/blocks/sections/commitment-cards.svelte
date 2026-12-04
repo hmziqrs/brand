@@ -16,7 +16,7 @@
 			<li class={cn("relative isolate flex min-h-[14rem] min-w-0 flex-col overflow-hidden rounded-2xl p-6 sm:min-h-[17rem] sm:p-7", i === 0 ? "band-orange" : "ring-1 ring-foreground/10")}>
 				{#if i === 0}<CornerRings seed={data.seed} color="var(--on-orange)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
 				<span class="flex items-center justify-between gap-3">
-					<IconTile class="size-11 rounded-lg"><item.icon class="lucide size-5" /></IconTile>
+					{#if item.icon}<IconTile class="size-11 rounded-lg"><item.icon class="lucide size-5" /></IconTile>{/if}
 					<span class="text-sm font-medium text-foreground/75 tabular-nums">{item.n}</span>
 				</span>
 				<h3 class="mt-auto pt-10 text-xl md:text-2xl leading-tight font-medium tracking-[-0.025em] text-foreground">{item.title}</h3>

@@ -104,7 +104,7 @@
 
 {#if variant === "inline"}
 	<nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-xl border px-5 py-5 text-sm", className)}>
-		<h2 class={cn("mt-0! mb-3", type.label)}>{label}</h2>
+		<p class={cn("mb-3", type.label)}>{label}</p>
 		<Toc items={toc} {current} {numbered} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
 	</nav>
 {:else if variant === "float"}
@@ -128,7 +128,7 @@
 			)}
 			hidden={!open}
 		>
-			<h2 class={cn("mb-2", type.label)}>{label}</h2>
+			<p class={cn("mb-2", type.label)}>{label}</p>
 			<Toc items={toc} {current} {numbered} />
 		</div>
 		<button
@@ -156,7 +156,7 @@
 		</button>
 	</nav>
 {:else if variant === "rail"}
-	<nav bind:this={nav} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("text-sm", className)}>
+	<nav bind:this={nav} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("text-sm lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:self-start", className)}>
 		<p class={cn("mb-3", type.label)}>{label}</p>
 		<ul class="relative flex flex-col">
 			<span
@@ -168,13 +168,17 @@
 				style:transform={marker ? `translateY(${marker.top}px)` : undefined}
 				style:height={marker ? `${marker.height}px` : undefined}
 			></span>
-			{#each items as item (item.id)}
+			{#each items as item, i (item.id)}
 				<li>
 					<a
 						href={`#${item.id}`}
 						aria-current={current === item.id ? "location" : undefined}
-						class="flex items-baseline gap-3 border-l border-border py-2 pl-4 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none"
+						class={cn(
+							"flex items-baseline gap-3 border-l border-border py-2 pl-4 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none",
+							item.depth === 3 && "pl-7 text-sm",
+						)}
 					>
+						{#if numbered}<span class="min-w-6 text-xs font-medium tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>{/if}
 						<span>{item.label}</span>
 					</a>
 				</li>
@@ -182,13 +186,13 @@
 		</ul>
 	</nav>
 {:else}
-	<aside
+	<nav
 		data-slot="post-contents"
 		data-variant={variant}
 		aria-label={label}
-		class={cn("sticky top-4 hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-5" : "border-r pr-5", className)}
+		class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-5" : "border-r pr-5", className)}
 	>
-		<h2 class={cn("mb-2", type.label)}>{label}</h2>
+		<p class={cn("mb-2", type.label)}>{label}</p>
 		<Toc items={toc} {current} {numbered} />
-	</aside>
+	</nav>
 {/if}

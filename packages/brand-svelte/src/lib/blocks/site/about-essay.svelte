@@ -8,7 +8,7 @@
 	import MaterialGrid from "$brand/components/material-grid.svelte";
 	import Glass from "$brand/components/glass.svelte";
 	import PictureCard from "$brand/components/picture-card.svelte";
-	import PersonCard from "$brand/components/person-card.svelte";
+	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import ExperienceRail from "$brand/components/experience-rail.svelte";
 	import type { AboutEssayData } from "./company-types.js";
 	import type { AboutEssayProps } from "@hmziq/brand-core/props";
@@ -22,6 +22,7 @@
 	const lead = $derived(data.title.slice(0, data.title.indexOf(data.accent)));
 	const b = $derived(data.believe);
 	const w = $derived(data.who);
+	const initials = $derived(data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 2));
 </script>
 
 <div data-slot="about-essay" class={cn("pb-24 md:pb-32", className)}>
@@ -72,7 +73,21 @@
 				</div>
 			</div>
 			<div class="mt-16 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
-				<PersonCard name={data.person.name} role={`${data.person.role} · ${data.person.years}`} bio={w.bio} links={data.person.links} class="lg:self-start [&_[data-slot=avatar-fallback]]:uppercase" />
+				<article data-slot="person-card" class="flex flex-col gap-4 rounded-xl p-6 ring-1 ring-foreground/10 lg:self-start">
+					<span class="grid size-14 place-items-center rounded-full text-sm font-medium uppercase ring-1 ring-foreground/15">{initials}</span>
+					<div class="flex flex-col gap-1">
+						<h3 class="font-medium">{data.person.name}</h3>
+						<p class="text-sm text-muted-foreground">{data.person.role} · {data.person.years}</p>
+					</div>
+					<p class="text-sm leading-relaxed text-muted-foreground">{w.bio}</p>
+					<div class="mt-auto flex gap-1">
+						{#each data.person.links ?? [] as l (l.href)}
+							<a href={l.href} aria-label={`${data.person.name} on ${l.label}`} class="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+								<BrandIcon icon={l.icon} class="size-4" />
+							</a>
+						{/each}
+					</div>
+				</article>
 				<ExperienceRail roles={w.roles} kicker={w.rail.kicker} class="min-w-0 lg:pl-6" />
 			</div>
 		</section>

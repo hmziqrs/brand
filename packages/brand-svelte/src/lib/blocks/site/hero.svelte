@@ -8,6 +8,7 @@
 	import HeroActions from "./hero-actions.svelte";
 	import HeroNotes from "./hero-notes.svelte";
 	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { HeroProps } from "@hmziq/brand-core/props";
 
 	let {
@@ -20,14 +21,18 @@
 		aside,
 		asideSize = "half",
 		below,
-	}: Omit<HeroProps, "title" | "lede"> & {
-		title?: Snippet | string;
-		lede?: Snippet | string;
-		actions?: Snippet;
-		note?: Snippet;
-		aside?: Snippet;
-		below?: Snippet;
-	} = $props();
+		class: className,
+		...rest
+	}: Omit<HeroProps, "title" | "lede"> &
+		Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
+			class?: string;
+			title?: Snippet | string;
+			lede?: Snippet | string;
+			actions?: Snippet;
+			note?: Snippet;
+			aside?: Snippet;
+			below?: Snippet;
+		} = $props();
 
 	const wide = $derived(Boolean(aside) && asideSize === "wide");
 	const ringSeed = $derived(!aside && rings ? rings : undefined);
@@ -40,7 +45,7 @@
 	});
 </script>
 
-<Container class={cn("grid items-center gap-10 md:gap-12", hasAside && !wide && "md:grid-cols-2", wide && "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]")}>
+<Container width="wide" data-slot="hero" class={cn("grid items-center gap-10 md:gap-12", hasAside && !wide && "md:grid-cols-2", wide && "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]", className)} {...rest}>
 	<div class="flex max-w-xl flex-col gap-6">
 		<HeroTitle size={wide ? "compact" : "default"}>{#if typeof title === "string"}{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}{:else if title}{@render title()}{/if}</HeroTitle>
 		{#if lede}{#if typeof lede === "string"}<HeroLede>{lede}</HeroLede>{:else}<HeroLede>{@render lede()}</HeroLede>{/if}{/if}

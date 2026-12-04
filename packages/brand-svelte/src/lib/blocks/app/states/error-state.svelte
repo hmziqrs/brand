@@ -141,10 +141,11 @@
 		{@render titleLine()}
 		{#if onRetry || retry}
 			<Button type="button" variant="link" size="sm" class="h-auto p-0" onclick={runRetry} disabled={pending}>
-				{#if pending}
+				<span data-retry-idle class={pending ? "hidden" : undefined}>Try again</span>
+				<span data-retry-busy class={cn("inline-flex items-center gap-2", !pending && "hidden")}>
 					<Loader2 class="lucide animate-spin motion-reduce:animate-none" aria-hidden="true" />
-				{/if}
-				{pending ? "Trying again…" : "Try again"}
+					Trying again…
+				</span>
 			</Button>
 		{:else if retryHref}
 			<Button variant="link" size="sm" class="h-auto p-0" href={retryHref}>Try again</Button>
@@ -176,10 +177,11 @@
 			<div class="mt-2 flex flex-wrap items-center justify-center gap-2">
 				{#if onRetry || retry}
 					<Button type="button" onclick={runRetry} disabled={pending}>
-						{#if pending}
-							<Loader2 class="lucide animate-spin motion-reduce:animate-none" aria-hidden="true" />
-						{/if}
-						{pending ? "Trying again…" : "Try again"}
+						<span data-retry-idle class={pending ? "hidden" : undefined}>Try again</span>
+						<span data-retry-busy class={cn("inline-flex items-center gap-2", !pending && "hidden")}>
+							<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+							Trying again…
+						</span>
 					</Button>
 				{:else if retryHref}
 					<Button variant="outline" href={retryHref}>Try again</Button>

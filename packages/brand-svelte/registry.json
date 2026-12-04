@@ -20,13 +20,13 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:brand-icon",
 				"local:button-link",
 				"local:commitment-cards",
 				"local:container",
 				"local:experience-rail",
 				"local:glass",
 				"local:material-grid",
-				"local:person-card",
 				"local:picture-card",
 				"local:section-head",
 				"local:site-blocks-shared",
@@ -975,9 +975,11 @@
 			"title": "consent-banner",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:icon-tile",
 				"local:mark",
 				"local:ui-button",
 				"local:ui-switch",
@@ -1250,13 +1252,13 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:brand-icon",
 				"local:button-link",
 				"local:container",
 				"local:content-blocks-shared",
 				"local:marker",
 				"local:picture-grid",
 				"local:release-timeline",
+				"local:social-icon",
 				"local:tag",
 				"local:ui-button",
 				"local:utils"
@@ -1538,6 +1540,7 @@
 				"local:docs-pager",
 				"local:docs-search",
 				"local:docs-title",
+				"local:mark",
 				"local:post-contents",
 				"local:prose",
 				"local:tag",
@@ -1647,6 +1650,7 @@
 				"local:footer-socials",
 				"local:mark",
 				"local:pixel-name",
+				"local:tag",
 				"local:utils",
 				"local:wordmark"
 			],
@@ -1796,13 +1800,13 @@
 			"registryDependencies": [
 				"local:brand-icon",
 				"local:button-link",
-				"local:container",
 				"local:empty-note",
 				"local:mark",
 				"local:question",
 				"local:questions",
 				"local:rich-blocks",
 				"local:search-box",
+				"local:section",
 				"local:toc",
 				"local:utils"
 			],
@@ -2162,6 +2166,7 @@
 				"local:footer-socials",
 				"local:heat-field",
 				"local:mark",
+				"local:tag",
 				"local:utils",
 				"local:wordmark"
 			],
@@ -2575,6 +2580,7 @@
 				"local:kicker",
 				"local:kind-tag",
 				"local:lattice-tweaker",
+				"local:legal-document",
 				"local:legal-page",
 				"local:legal-section",
 				"local:line-art",
@@ -2830,24 +2836,45 @@
 			]
 		},
 		{
+			"name": "legal-document",
+			"type": "registry:lib",
+			"title": "legal-document",
+			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:button-link",
+				"local:legal-section",
+				"local:mark",
+				"local:page-intro",
+				"local:post-contents",
+				"local:prose",
+				"local:rich-blocks",
+				"local:section",
+				"local:summary-box",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/legal-document.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/legal-document.svelte"
+				}
+			]
+		},
+		{
 			"name": "legal-page",
 			"type": "registry:lib",
 			"title": "legal-page",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/svelte@^1.52.0",
-				"simple-icons@16.32.0"
+				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"local:brand-icon",
-				"local:button-link",
-				"local:container",
-				"local:legal-section",
-				"local:line-tabs",
+				"local:legal-document",
 				"local:mark",
-				"local:rich-blocks",
-				"local:toc",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -3230,6 +3257,7 @@
 				"local:footer-family",
 				"local:mark",
 				"local:shader-material",
+				"local:tag",
 				"local:ui-button",
 				"local:utils",
 				"local:wordmark"
@@ -3512,12 +3540,13 @@
 			],
 			"registryDependencies": [
 				"local:button-link",
-				"local:container",
 				"local:dot-name",
 				"local:inline-code",
 				"local:mark",
+				"local:page-intro",
 				"local:picture-card",
 				"local:rings",
+				"local:section",
 				"local:utils"
 			],
 			"files": [
@@ -4125,6 +4154,7 @@
 			],
 			"registryDependencies": [
 				"local:auth-app-blocks-shared",
+				"local:brand-icon",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -4398,7 +4428,6 @@
 			"registryDependencies": [
 				"local:big-numbers",
 				"local:button-link",
-				"local:container",
 				"local:content-blocks-shared",
 				"local:mark",
 				"local:page-intro",
@@ -4406,6 +4435,7 @@
 				"local:release-filters",
 				"local:release-picture",
 				"local:release-timeline",
+				"local:section",
 				"local:utils"
 			],
 			"files": [

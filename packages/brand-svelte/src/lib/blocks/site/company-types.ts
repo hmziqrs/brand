@@ -5,7 +5,7 @@ import type { Channel } from "$brand/blocks/content/types.js";
 
 export type CompanyIcon = Component<{ class?: string }>;
 
-export type Commitment = CoreCommitment & { icon: CompanyIcon };
+export type Commitment = CoreCommitment & { icon?: CompanyIcon };
 
 export type CommitmentsData = Omit<CoreCommitmentsData, "items"> & { items: Commitment[] };
 

@@ -1,11 +1,26 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { BigNumbersProps } from "@hmziq/brand-core/props";
 
-	let { items, class: className }: BigNumbersProps & { class?: string } = $props();
+	let {
+		items,
+		class: className,
+		...rest
+	}: BigNumbersProps & Omit<HTMLAttributes<HTMLUListElement>, keyof BigNumbersProps | "class"> & { class?: string } = $props();
+
+	const columns: Record<number, string> = {
+		1: "",
+		2: "sm:grid-cols-2",
+		3: "sm:grid-cols-3",
+		4: "grid-cols-2 md:grid-cols-4",
+		5: "grid-cols-2 md:grid-cols-3 lg:grid-cols-5",
+		6: "grid-cols-2 md:grid-cols-3",
+	};
+	const cols = $derived(columns[items.length] ?? "grid-cols-2 md:grid-cols-4");
 </script>
 
-<ul class={cn("grid gap-8", items.length === 4 ? "grid-cols-2 md:grid-cols-4" : "sm:grid-cols-3", className)}>
+<ul data-slot="big-numbers" class={cn("grid gap-8", cols, className)} {...rest}>
 	{#each items as [value, label] (label)}
 		<li class="flex flex-col gap-2 border-t border-foreground pt-4">
 			<span class="text-figure font-medium">{value}</span>

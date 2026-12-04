@@ -10,6 +10,7 @@ const req = createRequire(join(svelteRoot, "package.json"));
 
 const { compile, compileModule } = await import(req.resolve("svelte/compiler"));
 const { render } = await import(req.resolve("svelte/server"));
+const { createRawSnippet } = await import(req.resolve("svelte"));
 
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();
 
@@ -63,8 +64,14 @@ Bun.plugin({
 	},
 });
 
-export async function renderSvelte(file: string, props: Record<string, unknown>): Promise<string> {
+const { setBrandSite } = await import(join(lib, "site.ts"));
+setBrandSite((await import(join(root, "boilerplates/astro-app/src/site.ts"))).default);
+
+export async function renderSvelte(file: string, props: Record<string, unknown>, slots: Record<string, string> = {}): Promise<string> {
 	const mod = await import(resolve(file));
-	const { body } = render(mod.default, { props });
-	return body;
+	const snippets = Object.fromEntries(
+		Object.entries(slots).map(([name, html]) => [name === "default" ? "children" : name, createRawSnippet(() => ({ render: () => `<span>${html}</span>` }))]),
+	);
+	const { head, body } = render(mod.default, { props: { ...props, ...snippets } });
+	return head + body;
 }

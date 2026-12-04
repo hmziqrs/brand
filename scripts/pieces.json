@@ -3085,13 +3085,13 @@
     {
       "name": "LegalDocument",
       "group": "content",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "legal-document",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/content/legal-document.svelte",
+      "svelteItem": "legal-document",
       "astroItem": "legal-document",
       "astroFile": "blocks/content/legal-document.astro",
-      "pending": "svelte"
+      "props": "LegalDocumentProps"
     },
     {
       "name": "NewsletterForm",

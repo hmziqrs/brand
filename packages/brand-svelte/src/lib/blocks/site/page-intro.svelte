@@ -21,7 +21,7 @@
 	} = $props();
 </script>
 
-<div class={cn("flex max-w-xl flex-col gap-6", className)}>
+<div data-slot="page-intro" class={cn("flex max-w-[46rem] flex-col gap-6", className)}>
 	{#if typeof title === "string"}
 		<AccentTitle as="h1" {title} {accent} class={type[size]} />
 	{:else}

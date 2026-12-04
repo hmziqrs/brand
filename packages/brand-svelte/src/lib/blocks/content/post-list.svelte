@@ -35,6 +35,7 @@
 	};
 	const art = (post: PostItem) => post.art ?? artFor(post.href ?? post.title);
 	const first = $derived<PostItem | undefined>(posts[0]);
+	const none = $derived(posts.length === 0);
 	const others = $derived(lead ? posts.slice(1) : posts);
 	const grid = $derived(columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3");
 
@@ -60,18 +61,16 @@
 	const current = $derived(posts.find((p) => p.title === active));
 </script>
 
-{#if !first}
-	<EmptyNote>{empty}</EmptyNote>
-{:else if variant === "pictures"}
+{#if variant === "pictures"}
 	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-14", className)}>
-		{#if lead}
+		{#if lead && first}
 			<div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
 				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} {as} size="xl" layout="split" picture="end" more={t.post.read} loading="eager" class="w-full">
 					{#snippet head()}<PostMeta post={first} {tone} link={false} />{/snippet}
 				</PictureCard>
 			</div>
 		{/if}
-		{#if others.length}
+		{#if others.length > 0}
 			<div class={cn("grid gap-x-6 gap-y-12", grid)}>
 				{#each others as post (post.title)}
 					<div data-post data-topic={post.topic} data-search={searchable(post)} class="flex min-w-0">
@@ -82,10 +81,31 @@
 				{/each}
 			</div>
 		{/if}
+		<div data-empty hidden={!none}>
+			<EmptyNote>{empty}</EmptyNote>
+		</div>
+	</div>
+{:else if variant === "cards" && promote}
+	<div data-slot="post-list" data-variant={variant} data-promote class={cn("flex flex-col", className)}>
+		{#each posts as post, i (post.title)}
+			<div data-lead={i} data-topic={post.topic} data-search={searchable(post)} hidden={i !== 0} class="contents">
+				<PostCard {post} featured {tone} />
+			</div>
+		{/each}
+		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{#each posts as post, i (post.title)}
+				<div data-rest={i} hidden={i === 0} class="contents">
+					<PostCard {post} {tone} />
+				</div>
+			{/each}
+		</div>
+		<div data-empty hidden={!none}>
+			<EmptyNote>{empty}</EmptyNote>
+		</div>
 	</div>
 {:else if variant === "cards"}
-	<div data-slot="post-list" data-variant={variant} data-promote={promote ? "" : undefined} class={cn("flex flex-col", className)}>
-		<PostCard post={first} featured {tone} />
+	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
+		{#if first}<PostCard post={first} featured {tone} />{/if}
 		{#if posts.length > 1}
 			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each posts.slice(1) as post (post.title)}
@@ -93,63 +113,76 @@
 				{/each}
 			</div>
 		{/if}
+		<div data-empty hidden={!none}>
+			<EmptyNote>{empty}</EmptyNote>
+		</div>
 	</div>
 {:else if variant === "rows"}
-	<div bind:this={box} role="presentation" data-slot="post-list" data-variant={variant} data-line-art-host class={cn("relative", className)} onpointermove={move} onpointerleave={() => (active = undefined)}>
-		<ul class="border-t border-border">
-			{#each posts as post, i (post.title)}
-				<li data-post data-topic={post.topic} data-search={searchable(post)}>
-					<a
-						href={post.href}
-						data-row={i}
-						onpointerenter={() => (active = post.title)}
-						onfocus={() => (active = post.title)}
-						onblur={() => (active = undefined)}
-						class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
-					>
-						<span class={cn("text-sm", type.number)}>{String(post.number ?? i + 1).padStart(2, "0")}</span>
-						<span class="text-xl leading-snug font-medium text-balance text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline sm:text-xl md:text-2xl">{post.title}</span>
-						<PostMeta {post} {tone} link={false} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
-					</a>
-				</li>
-			{/each}
-		</ul>
-		<div
-			aria-hidden="true"
-			hidden={!fine || !current?.art}
-			class="pointer-events-none absolute top-0 left-0 z-10 hidden aspect-[16/10] w-72 overflow-hidden rounded-xl bg-background shadow-xl ring-1 ring-foreground/15 md:block"
-			style:transform={`translate3d(${px}px, ${py}px, 0)`}
-			style:transition={still ? "none" : "transform 240ms cubic-bezier(0.2, 0.7, 0.1, 1)"}
-		>
-			{#each posts as post (post.title)}
-				{#if post.art}<span hidden={post.title !== active}><LineArt kind={post.art} held /></span>{/if}
-			{/each}
+	<div bind:this={box} data-slot="post-list" data-variant={variant} data-line-art-host class={cn("relative", className)} onpointermove={move} onpointerleave={() => (active = undefined)}>
+		{#if !none}
+			<ul class="border-t border-border">
+				{#each posts as post, i (post.title)}
+					<li data-post data-topic={post.topic} data-search={searchable(post)}>
+						<a
+							href={post.href}
+							data-row={i}
+							onpointerenter={() => (active = post.title)}
+							onfocus={() => (active = post.title)}
+							onblur={() => (active = undefined)}
+							class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
+						>
+							<span class={cn("text-sm", type.number)}>{String(post.number ?? i + 1).padStart(2, "0")}</span>
+							<span class="text-xl leading-snug font-medium text-balance text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline sm:text-xl md:text-2xl">{post.title}</span>
+							<PostMeta {post} {tone} link={false} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
+						</a>
+					</li>
+				{/each}
+			</ul>
+			<div
+				aria-hidden="true"
+				hidden={!fine || !current?.art}
+				class="pointer-events-none absolute top-0 left-0 z-10 hidden aspect-[16/10] w-72 overflow-hidden rounded-xl bg-background shadow-xl ring-1 ring-foreground/15 md:block"
+				style:transform={`translate3d(${px}px, ${py}px, 0)`}
+				style:transition={still ? "none" : "transform 240ms cubic-bezier(0.2, 0.7, 0.1, 1)"}
+			>
+				{#each posts as post (post.title)}
+					{#if post.art}<span hidden={post.title !== active}><LineArt kind={post.art} held /></span>{/if}
+				{/each}
+			</div>
+		{/if}
+		<div data-empty hidden={!none}>
+			<EmptyNote>{empty}</EmptyNote>
 		</div>
 	</div>
 {:else}
 	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
-		<ul class={cn("flex flex-col border-t", variant === "archive" && "text-sm")}>
-			{#each posts as post (post.title)}
-				{#if variant === "list"}
-					<li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
-						<a href={post.href} class="group grid gap-2 py-5 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
-							<PostMeta {post} {tone} link={false} />
-							<span class="flex min-w-0 flex-col gap-2">
-								<span class="text-base leading-snug font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
-								{#if post.summary}<span class="text-sm leading-relaxed text-muted-foreground">{post.summary}</span>{/if}
-							</span>
-						</a>
-					</li>
-				{:else}
-					<li data-post data-topic={post.topic} data-search={searchable(post)}>
-						<a href={post.href} class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-							<time datetime={datetime(post)} class="min-w-24 text-sm text-muted-foreground tabular-nums">{site.date(post.date)}</time>
-							<span class="font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
-							{#if post.topic}<span class="ml-auto text-sm text-muted-foreground">{site.topicLabel(post.topic)}</span>{/if}
-						</a>
-					</li>
-				{/if}
-			{/each}
-		</ul>
+		{#if !none}
+			<ul class={cn("flex flex-col border-t", variant === "archive" && "text-sm")}>
+				{#each posts as post (post.title)}
+					{#if variant === "list"}
+						<li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
+							<a href={post.href} class="group grid gap-2 py-5 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
+								<PostMeta {post} {tone} link={false} />
+								<span class="flex min-w-0 flex-col gap-2">
+									<span class="text-base leading-snug font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
+									{#if post.summary}<span class="text-sm leading-relaxed text-muted-foreground">{post.summary}</span>{/if}
+								</span>
+							</a>
+						</li>
+					{:else}
+						<li data-post data-topic={post.topic} data-search={searchable(post)}>
+							<a href={post.href} class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+								<time datetime={datetime(post)} class="min-w-24 text-sm text-muted-foreground tabular-nums">{site.date(post.date)}</time>
+								<span class="font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
+								{#if post.topic}<span class="ml-auto text-sm text-muted-foreground">{site.topicLabel(post.topic)}</span>{/if}
+							</a>
+						</li>
+					{/if}
+				{/each}
+			</ul>
+		{/if}
+		<div data-empty hidden={!none}>
+			<EmptyNote>{empty}</EmptyNote>
+		</div>
 	</div>
 {/if}

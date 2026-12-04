@@ -139,9 +139,7 @@
 						{/if}
 					</label>
 				{/each}
-				{#if visible.length === 0}
-					<p data-filter-empty class="px-2 py-2 text-sm text-muted-foreground">Nothing matches.</p>
-				{/if}
+									<p data-filter-empty class={visible.length === 0 ? "px-2 py-2 text-sm text-muted-foreground" : "hidden px-2 py-2 text-sm text-muted-foreground"}>Nothing matches.</p>
 			</div>
 			<div class="border-t border-border p-2 pt-2">
 				<button

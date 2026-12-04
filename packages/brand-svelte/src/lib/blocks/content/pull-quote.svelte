@@ -44,7 +44,7 @@
 {:else if variant === "oxide"}
 	<figure aria-hidden={repeated || undefined} class={cn("rounded-2xl bg-primary px-6 py-7 text-primary-foreground sm:px-9 sm:py-9", className)}>
 		<blockquote class="text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance">{@render children()}</blockquote>
-		<figcaption class="mt-5 flex items-center gap-2 text-sm font-medium"><i class="size-2 bg-current"></i>{sign ?? "From this post"}</figcaption>
+		<figcaption class="mt-5 flex items-center gap-2 text-sm font-medium text-primary-foreground/85"><Marker class="size-2" />{sign ?? "From this post"}</figcaption>
 	</figure>
 {:else}
 	<div aria-hidden={repeated || undefined} class={cn("rounded-xl border border-primary/45 px-5 py-5", className)}>

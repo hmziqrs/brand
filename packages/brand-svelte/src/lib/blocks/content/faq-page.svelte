@@ -8,7 +8,7 @@
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { siGithub } from 'simple-icons';
 	import { cn } from '$brand/utils.js';
-	import Container from '$brand/blocks/site/container.svelte';
+	import Section from '$brand/blocks/site/section.svelte';
 	import ButtonLink from '$brand/blocks/site/button-link.svelte';
 	import SearchBox from '$brand/blocks/site/search-box.svelte';
 	import EmptyNote from '$brand/blocks/site/empty-note.svelte';
@@ -41,47 +41,50 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div data-slot="faq-page" class={cn('pt-14 pb-24 md:pt-20 md:pb-32', className)} onclick={(e) => inPage(e, top)}>
-	<Container size="wide">
-		<h1 class="max-w-[14ch] text-title font-semibold text-foreground">{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>
-		<div class="mt-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-			<p class="max-w-[38rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground"><RichText text={intro.lede} /></p>
-			<div class="flex w-full max-w-[26rem] flex-col gap-2">
-				<SearchBox label={t.faq.search} value={query} onChange={(v) => (query = v)} class="h-11" />
-				<p class={cn("tabular-nums", type.small)} aria-live="polite">{faqCount(entries, shown.length, query)}</p>
+<div data-slot="faq-page" class={cn('flex flex-col gap-16 md:gap-20', className)} onclick={(e) => inPage(e, top)}>
+	<Section>
+		<div class="flex flex-col gap-6">
+			<h1 class={cn("max-w-[14ch]", type.title)}>{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>
+			<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+				<p class={cn(type.lede, "max-w-[38rem]")}><RichText text={intro.lede} /></p>
+				<div class="flex w-full max-w-[26rem] flex-col gap-2">
+					<SearchBox label={t.faq.search} value={query} onChange={(v) => (query = v)} class="h-11" />
+					<p class={type.small} aria-live="polite">{faqCount(entries, shown.length, query)}</p>
+				</div>
 			</div>
+			<p class={type.small}>{t.faq.reviewed} <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
 		</div>
-		<p class="mt-6 text-sm text-foreground/70">{t.faq.reviewed} <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
-	</Container>
+	</Section>
 
-	<Container size="wide" class="mt-16 md:mt-20">
-		<div class="grid gap-12 lg:grid-cols-[13rem_minmax(0,1fr)] xl:gap-16">
-			<aside aria-label={t.faq.topics} class="sticky top-[calc(var(--pages-top,0px)+2rem)] hidden self-start text-sm lg:block">
+	<Section>
+		<div class="grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] xl:gap-16">
+			<aside aria-label={t.faq.topics} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-sm lg:block">
 				<p class={cn("mb-3", type.label)}>{t.faq.topics}</p>
 				<Toc items={topics.map((t) => ({ id: t.id, label: t.topic }))} {current} />
 			</aside>
 
 			<div class="flex min-w-0 flex-col gap-14">
 				{#each topics as g (g.id)}
-					<section id={g.id} aria-labelledby={`${g.id}-h`} class="scroll-mt-28">
+					<section id={g.id} aria-labelledby={`${g.id}-h`} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)]">
 						<h2 id={`${g.id}-h`} class={cn("flex items-baseline gap-3 border-b border-border pb-3", type.kicker)}>{g.topic}<span class="text-muted-foreground tabular-nums">{g.items.length}</span></h2>
 						<Questions class="max-w-none">
 							{#each g.items as e (e.id)}
-								<Question id={e.id} number={faqNumber(entries, e.id)} open={!!needle || e.id === entries[0].id} class="scroll-mt-28 [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
+								<Question id={e.id} number={faqNumber(entries, e.id)} open={!!needle || e.id === entries[0].id} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
 									{#snippet question()}<span class="text-lg leading-snug text-foreground">{e.q}</span>{/snippet}
 									<RichBlocks blocks={e.blocks} class="pt-1" />
 								</Question>
 							{/each}
 						</Questions>
 					</section>
-				{:else}
-					<EmptyNote>{t.faq.empty} “{query.trim()}”. {t.faq.emptyEnd}</EmptyNote>
 				{/each}
+				<div data-faq-empty hidden={shown.length > 0}>
+					<EmptyNote>{t.faq.empty} “<span data-faq-query>{query.trim()}</span>”. {t.faq.emptyEnd}</EmptyNote>
+				</div>
 
 				<div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-2xl p-6 ring-1 ring-foreground/10 sm:p-10">
 					<div class="max-w-[34rem]">
-						<h2 class="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] font-medium tracking-[-0.035em] text-foreground">{intro.close.title}</h2>
-						<p class="mt-3 text-lg leading-snug text-foreground/85">{intro.close.line}</p>
+						<h2 class={type.section}>{intro.close.title}</h2>
+						<p class={cn("mt-3", type.lede)}>{intro.close.line}</p>
 					</div>
 					<div class="flex flex-wrap gap-3">
 						<ButtonLink href={intro.close.primary.href} size="lg" class="px-5" target="_blank" rel="noreferrer"><BrandIcon icon={siGithub} data-icon="inline-start" />{intro.close.primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
@@ -90,5 +93,5 @@
 				</div>
 			</div>
 		</div>
-	</Container>
+	</Section>
 </div>

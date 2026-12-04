@@ -36,17 +36,20 @@
 </script>
 
 {#if label}
-	<Button variant="outline" size="sm" onclick={copyText} class={cn("shrink-0", className)}>
-		{#if done}<Check class="lucide text-success" />{:else}<Copy class="lucide" />{/if}
-		{done ? copied : label}
+	<Button variant="outline" size="sm" data-slot="copy-button" data-copy-text={text} data-copied={done ? "" : undefined} onclick={copyText} class={cn("shrink-0", className)}>
+		<Copy class="lucide group-data-[copied]/button:hidden" />
+		<Check class="lucide hidden text-success group-data-[copied]/button:block" />
+		<span class="group-data-[copied]/button:hidden">{label}</span>
+		<span class="hidden group-data-[copied]/button:block">{copied}</span>
 	</Button>
 {:else}
 	<Tooltip.Provider>
 		<Tooltip.Root>
 			<Tooltip.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="ghost" size="icon-sm" aria-label={done ? copied : copy} onclick={copyText} class={cn("text-muted-foreground hover:text-foreground", className)}>
-						{#if done}<Check class="lucide text-success" />{:else}<Copy class="lucide" />{/if}
+					<Button {...props} data-slot="copy-button" data-copy-text={text} data-copied={done ? "" : undefined} variant="ghost" size="icon-sm" aria-label={done ? copied : copy} onclick={copyText} class={cn("text-muted-foreground hover:text-foreground", className)}>
+						<Copy class="lucide group-data-[copied]/button:hidden" />
+						<Check class="lucide hidden text-success group-data-[copied]/button:block" />
 					</Button>
 				{/snippet}
 			</Tooltip.Trigger>

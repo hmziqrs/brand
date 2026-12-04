@@ -5,6 +5,7 @@
 	import { footerCredit } from "$brand/components/footer-ui.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import Container from "$brand/blocks/site/container.svelte";
+	import Tag from "$brand/components/tag.svelte";
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import DitherName from "$brand/components/dither-name.svelte";
@@ -54,9 +55,7 @@
 					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 				</a>
 				<p class="max-w-[34ch] text-lg leading-snug">{tagline}</p>
-				{#if status}
-					<p class="inline-flex items-center gap-2 self-start text-sm font-medium"><i class="size-2 shrink-0 rounded-full bg-green"></i>{status}</p>
-				{/if}
+				{#if status}<Tag tone="green" marker class="self-start">{status}</Tag>{/if}
 			</div>
 			<FooterColumns {columns} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" />
 		</div>

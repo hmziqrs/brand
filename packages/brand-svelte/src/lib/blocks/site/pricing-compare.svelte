@@ -67,8 +67,8 @@
 						<div class="min-w-0 flex-1 md:flex-none">
 							<span class="block truncate text-sm font-medium">{t.name}</span>
 							<span class="mt-2 flex min-w-0 items-baseline gap-2 md:block">
-								<span class="text-2xl leading-none font-medium tracking-[-0.03em] tabular-nums">{t.amount[mode]}</span>
-								<span class="truncate text-xs text-muted-foreground md:mt-1 md:block">{t.short[mode]}</span>
+								<span class="text-2xl leading-none font-medium tracking-[-0.03em] tabular-nums">{#each t.amount as a, m (m)}<span data-at={String(m)} hidden={m !== mode}>{a}</span>{/each}</span>
+								<span class="truncate text-xs text-muted-foreground md:mt-1 md:block">{#each t.short as s, m (m)}<span data-at={String(m)} hidden={m !== mode}>{s}</span>{/each}</span>
 							</span>
 						</div>
 						<ButtonLink {href} size="sm" variant={t.pick ? "default" : "outline"} class="shrink-0 md:mt-3 md:w-full">{t.act}</ButtonLink>

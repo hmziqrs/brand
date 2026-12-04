@@ -13,7 +13,7 @@
 </script>
 
 {#if href}
-	<a {href} class={cls}>{@render children?.()}</a>
+	<a {href} data-slot="outline-card" class={cls}>{@render children?.()}</a>
 {:else}
-	<div class={cls} {...rest}>{@render children?.()}</div>
+	<div data-slot="outline-card" class={cls} {...rest}>{@render children?.()}</div>
 {/if}

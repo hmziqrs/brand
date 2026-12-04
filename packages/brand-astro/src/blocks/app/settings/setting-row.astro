@@ -50,7 +50,7 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
         <div class="flex min-w-0 flex-col items-start gap-2 sm:items-end">
           <div class={faces}>
             <slot />
-            <span data-save-status="saving" class={saving}>
+            <span data-save-status="saving" role="status" class={saving}>
               <LoaderCircle class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
               <span class="sr-only">Saving</span>
             </span>
@@ -93,7 +93,7 @@ const failed = "hidden group-data-[status=error]/row:inline-flex flex-wrap items
           </p>
         )}
         <div class={faces}>
-          <span data-save-status="saving" class={saving}>
+          <span data-save-status="saving" role="status" class={saving}>
             <LoaderCircle class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
             <span class="sr-only">Saving</span>
           </span>

@@ -3,6 +3,7 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
+	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import type { ProviderButtonsProps } from "@hmziq/brand-core/props";
 	import type { Provider } from "./types.js";
 
@@ -30,7 +31,7 @@
 			class={cn("w-full data-[chosen]:hover:bg-transparent", others && "pointer-events-none opacity-50")}
 			onclick={() => (chosen = provider.id)}
 		>
-			<span data-provider-icon class={picked ? "hidden" : undefined}>{@render provider.icon()}</span>
+			<span data-provider-icon class={picked ? "hidden" : undefined}>{#if typeof provider.icon === "function"}{@render provider.icon()}{:else}<BrandIcon icon={provider.icon} />{/if}</span>
 			<span data-provider-spinner class={picked ? undefined : "hidden"}>
 				<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
 			</span>

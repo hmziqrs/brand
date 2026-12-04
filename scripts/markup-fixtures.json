@@ -1,6 +1,1419 @@
 {
-  "$comment": "Props each piece renders with in check:markup. Keys are roster names from scripts/pieces.json; both kits render the same props. Add a piece by adding its roster name here.",
+  "$comment": "Props each piece renders with in check:markup and check:visual. Keys are roster names from scripts/pieces.json; both kits render the same props. `slots` holds HTML for the default slot (Svelte children) and named slots (Svelte snippets); `functions` holds JavaScript sources for function props. Every piece with a shared props type needs an entry.",
   "fixtures": {
+    "Wordmark": {
+      "props": {
+        "name": "Brand",
+        "look": {
+          "font": "sans"
+        }
+      }
+    },
+    "Mark": {
+      "props": {
+        "symbol": "Ac",
+        "size": 32,
+        "material": null
+      }
+    },
+    "Marker": {
+      "props": {
+        "filled": true
+      }
+    },
+    "Rings": {
+      "props": {
+        "seed": "fieldnotes",
+        "label": "Rings like layers of oxide, one of them orange",
+        "motion": "still"
+      }
+    },
+    "CornerRings": {
+      "props": {
+        "seed": "brand"
+      }
+    },
+    "BandArcs": {
+      "props": {}
+    },
+    "RingGauge": {
+      "props": {
+        "value": 0.6,
+        "tone": "primary"
+      }
+    },
+    "Scene": {
+      "props": {
+        "kind": "lattice",
+        "seed": "fieldnotes",
+        "controls": true
+      }
+    },
+    "Tag": {
+      "props": {
+        "tone": "green",
+        "marker": true,
+        "href": "/changelog"
+      }
+    },
+    "IconTile": {
+      "props": {
+        "tone": "orange"
+      },
+      "slots": {
+        "default": "<svg viewBox=\"0 0 10 10\"></svg>"
+      }
+    },
+    "Notice": {
+      "props": {
+        "tone": "success",
+        "title": "Saved"
+      },
+      "slots": {
+        "default": "<p>Your changes are in the library.</p>"
+      }
+    },
+    "CodeBlock": {
+      "props": {
+        "code": "const total = 3 + 4;",
+        "label": "example.ts",
+        "copy": true,
+        "langChip": true
+      }
+    },
+    "CodeLines": {
+      "props": {
+        "code": "const greeting = \"hello\";\nconsole.log(greeting);",
+        "lang": "typescript"
+      }
+    },
+    "CopyButton": {
+      "props": {
+        "text": "bun install",
+        "label": "Copy"
+      }
+    },
+    "InlineCode": {
+      "props": {},
+      "slots": {
+        "default": "npm install"
+      }
+    },
+    "Command": {
+      "props": {
+        "command": "bun install"
+      }
+    },
+    "CommandBar": {
+      "props": {
+        "command": "bun add @hmziq/brand-core",
+        "copy": true
+      }
+    },
+    "CommandBox": {
+      "props": {
+        "command": "bun run check"
+      }
+    },
+    "TerminalWindow": {
+      "props": {
+        "title": "Terminal"
+      }
+    },
+    "TerminalBody": {
+      "props": {}
+    },
+    "TerminalLine": {
+      "props": {
+        "line": [
+          "cmd",
+          "bun run check"
+        ]
+      }
+    },
+    "Segmented": {
+      "props": {
+        "label": "Billing period",
+        "options": [
+          {
+            "value": "month",
+            "label": "Monthly"
+          },
+          {
+            "value": "year",
+            "label": "Yearly"
+          }
+        ],
+        "value": "month"
+      }
+    },
+    "Question": {
+      "props": {
+        "question": "Is it free?",
+        "open": true,
+        "number": 1,
+        "topic": "Pricing"
+      }
+    },
+    "Questions": {
+      "props": {}
+    },
+    "Toc": {
+      "props": {
+        "items": [
+          {
+            "id": "overview",
+            "label": "Overview"
+          },
+          {
+            "id": "setup",
+            "label": "Setup"
+          },
+          {
+            "id": "usage",
+            "label": "Usage"
+          }
+        ],
+        "current": "setup"
+      }
+    },
+    "DataTable": {
+      "props": {
+        "columns": [
+          "Name",
+          "Role",
+          "Year"
+        ],
+        "rows": [
+          [
+            "Ada",
+            "Engineer",
+            "1843"
+          ],
+          [
+            "Grace",
+            "Admiral",
+            "1952"
+          ]
+        ],
+        "names": 1
+      }
+    },
+    "BrandIcon": {
+      "props": {
+        "icon": {
+          "path": "M12 2 2 22h20z"
+        },
+        "label": "Brand"
+      }
+    },
+    "SiteHead": {
+      "props": {
+        "title": "Pricing",
+        "description": "Plans for every team.",
+        "url": "https://example.com/pricing",
+        "pathname": "/pricing",
+        "image": "/images/share.png"
+      }
+    },
+    "Container": {
+      "props": {
+        "width": "narrow"
+      },
+      "slots": {
+        "default": "<p>Three projects are live.</p>"
+      }
+    },
+    "ButtonLink": {
+      "props": {
+        "href": "/contact"
+      },
+      "slots": {
+        "default": "Contact us"
+      }
+    },
+    "Hero": {
+      "props": {
+        "title": "Build calm products",
+        "accent": "calm",
+        "lede": "Short sentences, plain words, and a layout that stays out of the way.",
+        "rings": "brand-demo",
+        "asideSize": "half"
+      }
+    },
+    "HeroTitle": {
+      "props": {
+        "size": "default"
+      },
+      "slots": {
+        "default": "Build calm products"
+      }
+    },
+    "HeroLede": {
+      "props": {},
+      "slots": {
+        "default": "Short sentences, plain words."
+      }
+    },
+    "HeroActions": {
+      "props": {},
+      "slots": {
+        "default": "<a href=\"/contact\">Contact us</a>"
+      }
+    },
+    "HeroNotes": {
+      "props": {},
+      "slots": {
+        "default": "<span>Free to start.</span><span>No card needed.</span>"
+      }
+    },
+    "HeroNote": {
+      "props": {},
+      "slots": {
+        "default": "Free to start."
+      }
+    },
+    "PageIntro": {
+      "props": {
+        "title": "Plans for every team",
+        "accent": "every team",
+        "lede": "Start free and pay only when your team grows. No setup fees.",
+        "note": "Updated May 20, 2026",
+        "size": "title"
+      }
+    },
+    "OutlineCard": {
+      "props": {
+        "href": "/guides/first-steps"
+      },
+      "slots": {
+        "default": "<p>Read the first steps.</p>"
+      }
+    },
+    "PricingPage": {
+      "props": {
+        "hero": {
+          "title": "Plain pricing for every team",
+          "accent": "every team",
+          "lede": "Start free. Pay when your team grows."
+        },
+        "billing": {
+          "label": "Billing period",
+          "options": [
+            "Monthly",
+            "Yearly",
+            "Lifetime"
+          ]
+        },
+        "example": "Prices shown for five seats.",
+        "tiers": [
+          {
+            "name": "Starter",
+            "tab": "Starter",
+            "for": "For one person trying things out.",
+            "art": "rings",
+            "amount": [
+              "$0",
+              "$0",
+              "$0"
+            ],
+            "unit": [
+              "free forever",
+              "free forever",
+              "free forever"
+            ],
+            "short": [
+              "Free",
+              "Free",
+              "Free"
+            ],
+            "note": [
+              "No card needed",
+              "No card needed",
+              "No card needed"
+            ],
+            "cta": "Start free",
+            "act": "Choose",
+            "items": [
+              "Three projects",
+              "Basic exports"
+            ]
+          },
+          {
+            "name": "Team",
+            "tab": "Team",
+            "for": "For small teams that ship together.",
+            "art": "lanes",
+            "amount": [
+              "$12",
+              "$10",
+              "$120"
+            ],
+            "unit": [
+              "per seat, monthly",
+              "per seat, yearly",
+              "one time"
+            ],
+            "short": [
+              "$12 a month",
+              "$10 a month",
+              "$120 once"
+            ],
+            "note": [
+              "Billed monthly",
+              "Billed yearly",
+              "Pay once"
+            ],
+            "cta": "Start a trial",
+            "act": "Choose",
+            "pick": true,
+            "badge": "Most picked",
+            "items": [
+              "Unlimited projects",
+              "Shared libraries",
+              "Priority support"
+            ]
+          },
+          {
+            "name": "Company",
+            "tab": "Company",
+            "for": "For teams with rules to follow.",
+            "art": "fan",
+            "amount": [
+              "$30",
+              "$25",
+              "$300"
+            ],
+            "unit": [
+              "per seat, monthly",
+              "per seat, yearly",
+              "one time"
+            ],
+            "short": [
+              "$30 a month",
+              "$25 a month",
+              "$300 once"
+            ],
+            "note": [
+              "Billed monthly",
+              "Billed yearly",
+              "Pay once"
+            ],
+            "cta": "Talk to us",
+            "act": "Choose",
+            "items": [
+              "Everything in Team",
+              "Single sign-on",
+              "Audit log"
+            ]
+          }
+        ],
+        "compare": {
+          "title": "Compare plans",
+          "accent": "plans",
+          "lede": "Every difference between the plans, in one table.",
+          "corner": "Feature",
+          "groups": [
+            {
+              "name": "Limits",
+              "rows": [
+                [
+                  "Projects",
+                  "3",
+                  "Unlimited",
+                  "Unlimited"
+                ],
+                [
+                  "Seats",
+                  "1",
+                  "Up to 10",
+                  "Unlimited"
+                ]
+              ]
+            },
+            {
+              "name": "Features",
+              "rows": [
+                [
+                  "Shared libraries",
+                  false,
+                  true,
+                  true
+                ],
+                [
+                  "Single sign-on",
+                  false,
+                  false,
+                  true
+                ]
+              ]
+            }
+          ],
+          "foot": "Prices in USD. Taxes are added at checkout."
+        },
+        "faq": {
+          "title": "Questions about pricing",
+          "lede": "The short answers.",
+          "items": [
+            {
+              "q": "Can I change plans later?",
+              "a": "Yes. Changes apply on your next bill."
+            },
+            {
+              "q": "Do you offer refunds?",
+              "a": "Yes, within 30 days."
+            }
+          ]
+        },
+        "href": "/signup",
+        "mode": 0,
+        "id": "pricing"
+      }
+    },
+    "PricingCard": {
+      "props": {
+        "tier": {
+          "name": "Team",
+          "tab": "Team",
+          "for": "For small teams that ship together.",
+          "art": "lanes",
+          "amount": [
+            "$12",
+            "$10",
+            "$120"
+          ],
+          "unit": [
+            "per seat, monthly",
+            "per seat, yearly",
+            "one time"
+          ],
+          "short": [
+            "$12 a month",
+            "$10 a month",
+            "$120 once"
+          ],
+          "note": [
+            "Billed monthly",
+            "Billed yearly",
+            "Pay once"
+          ],
+          "cta": "Start a trial",
+          "act": "Choose",
+          "pick": true,
+          "badge": "Most picked",
+          "items": [
+            "Unlimited projects",
+            "Shared libraries",
+            "Priority support"
+          ]
+        },
+        "mode": 1,
+        "href": "/signup"
+      }
+    },
+    "PricingCompare": {
+      "props": {
+        "tiers": [
+          {
+            "name": "Starter",
+            "tab": "Starter",
+            "for": "For one person trying things out.",
+            "art": "rings",
+            "amount": [
+              "$0",
+              "$0",
+              "$0"
+            ],
+            "unit": [
+              "free forever",
+              "free forever",
+              "free forever"
+            ],
+            "short": [
+              "Free",
+              "Free",
+              "Free"
+            ],
+            "note": [
+              "No card needed",
+              "No card needed",
+              "No card needed"
+            ],
+            "cta": "Start free",
+            "act": "Choose",
+            "items": [
+              "Three projects",
+              "Basic exports"
+            ]
+          },
+          {
+            "name": "Team",
+            "tab": "Team",
+            "for": "For small teams that ship together.",
+            "art": "lanes",
+            "amount": [
+              "$12",
+              "$10",
+              "$120"
+            ],
+            "unit": [
+              "per seat, monthly",
+              "per seat, yearly",
+              "one time"
+            ],
+            "short": [
+              "$12 a month",
+              "$10 a month",
+              "$120 once"
+            ],
+            "note": [
+              "Billed monthly",
+              "Billed yearly",
+              "Pay once"
+            ],
+            "cta": "Start a trial",
+            "act": "Choose",
+            "pick": true,
+            "badge": "Most picked",
+            "items": [
+              "Unlimited projects",
+              "Shared libraries",
+              "Priority support"
+            ]
+          },
+          {
+            "name": "Company",
+            "tab": "Company",
+            "for": "For teams with rules to follow.",
+            "art": "fan",
+            "amount": [
+              "$30",
+              "$25",
+              "$300"
+            ],
+            "unit": [
+              "per seat, monthly",
+              "per seat, yearly",
+              "one time"
+            ],
+            "short": [
+              "$30 a month",
+              "$25 a month",
+              "$300 once"
+            ],
+            "note": [
+              "Billed monthly",
+              "Billed yearly",
+              "Pay once"
+            ],
+            "cta": "Talk to us",
+            "act": "Choose",
+            "items": [
+              "Everything in Team",
+              "Single sign-on",
+              "Audit log"
+            ]
+          }
+        ],
+        "compare": {
+          "title": "Compare plans",
+          "accent": "plans",
+          "lede": "Every difference between the plans, in one table.",
+          "corner": "Feature",
+          "groups": [
+            {
+              "name": "Limits",
+              "rows": [
+                [
+                  "Projects",
+                  "3",
+                  "Unlimited",
+                  "Unlimited"
+                ],
+                [
+                  "Seats",
+                  "1",
+                  "Up to 10",
+                  "Unlimited"
+                ]
+              ]
+            },
+            {
+              "name": "Features",
+              "rows": [
+                [
+                  "Shared libraries",
+                  false,
+                  true,
+                  true
+                ],
+                [
+                  "Single sign-on",
+                  false,
+                  false,
+                  true
+                ]
+              ]
+            }
+          ],
+          "foot": "Prices in USD. Taxes are added at checkout."
+        },
+        "mode": 0,
+        "href": "/signup",
+        "id": "compare"
+      }
+    },
+    "FaqSection": {
+      "props": {
+        "kicker": "Questions",
+        "faq": {
+          "title": "Common questions",
+          "lede": "Short answers to what people ask first.",
+          "items": [
+            {
+              "q": "Is it free?",
+              "a": "The first call is free."
+            },
+            {
+              "q": "Where are you based?",
+              "a": "We work remotely."
+            }
+          ]
+        }
+      }
+    },
+    "Prose": {
+      "props": {
+        "size": "page"
+      },
+      "slots": {
+        "default": "<h2>Setup</h2><p>Install the kit and run it.</p><ul><li>One step</li></ul>"
+      }
+    },
+    "Bullets": {
+      "props": {
+        "items": [
+          "Plain English first.",
+          "Short sentences.",
+          "One idea per line."
+        ]
+      }
+    },
+    "CheckList": {
+      "props": {
+        "items": [
+          "Free to start.",
+          "No card needed."
+        ]
+      }
+    },
+    "LinkBar": {
+      "props": {
+        "url": "https://example.com/docs/install"
+      }
+    },
+    "SummaryBox": {
+      "props": {
+        "label": "The short version"
+      },
+      "slots": {
+        "default": "<p>Three projects are live, and the team ships on Fridays.</p>"
+      }
+    },
+    "BigNumbers": {
+      "props": {
+        "items": [
+          [
+            "12",
+            "releases"
+          ],
+          [
+            "4.8k",
+            "stars on GitHub"
+          ],
+          [
+            "3",
+            "countries"
+          ]
+        ]
+      }
+    },
+    "SearchBox": {
+      "props": {
+        "label": "Search docs",
+        "value": "",
+        "name": "q"
+      }
+    },
+    "TopicChips": {
+      "props": {
+        "items": [
+          "Design",
+          "Engineering",
+          "Product"
+        ],
+        "value": "Design"
+      }
+    },
+    "EmptyNote": {
+      "props": {},
+      "slots": {
+        "default": "No results yet."
+      }
+    },
+    "Kicker": {
+      "props": {},
+      "slots": {
+        "default": "Updated this week"
+      }
+    },
+    "AppShell": {
+      "props": {
+        "currentPath": "/app/projects",
+        "layout": "sidebar",
+        "open": true,
+        "nav": [
+          {
+            "label": "Workspace",
+            "items": [
+              {
+                "label": "Projects",
+                "href": "/app/projects"
+              },
+              {
+                "label": "Members",
+                "href": "/app/members"
+              }
+            ]
+          }
+        ]
+      },
+      "slots": {
+        "default": "<p>Your projects.</p>",
+        "brand": "<span>Acme</span>",
+        "account": "<span>Ada</span>"
+      }
+    },
+    "AppPage": {
+      "props": {
+        "width": "default"
+      },
+      "slots": {
+        "default": "<h2>Projects</h2><p>Three projects are live.</p>"
+      }
+    },
+    "AppPageHeader": {
+      "props": {
+        "title": "Projects",
+        "description": "Everything your team is working on.",
+        "breadcrumbs": [
+          {
+            "label": "Home",
+            "href": "/app"
+          },
+          {
+            "label": "Projects"
+          }
+        ],
+        "tabs": [
+          {
+            "label": "All",
+            "href": "/app/projects",
+            "count": 12
+          },
+          {
+            "label": "Archived",
+            "href": "/app/projects/archived"
+          }
+        ],
+        "currentPath": "/app/projects",
+        "tabsLabel": "Project views"
+      }
+    },
+    "WorkspaceSwitcher": {
+      "props": {
+        "currentId": "studio",
+        "createHref": "/workspaces/new",
+        "workspaces": [
+          {
+            "id": "studio",
+            "name": "Studio",
+            "symbol": "S",
+            "href": "/workspaces/studio"
+          },
+          {
+            "id": "labs",
+            "name": "Labs",
+            "symbol": "L",
+            "href": "/workspaces/labs"
+          }
+        ]
+      }
+    },
+    "UserMenu": {
+      "props": {
+        "user": {
+          "name": "Ada Lovelace",
+          "email": "ada@example.com"
+        },
+        "theme": "system",
+        "themeChoice": true
+      }
+    },
+    "SettingsSection": {
+      "props": {
+        "title": "Notifications",
+        "description": "Choose what we send you.",
+        "tone": "default"
+      },
+      "slots": {
+        "default": "<p>Email and in-app alerts.</p>",
+        "footer": "<p>Changes save when you press Save.</p>"
+      }
+    },
+    "SettingRow": {
+      "props": {
+        "label": "Email notifications",
+        "description": "Get a message when a teammate comments.",
+        "for": "email-notifications",
+        "orientation": "horizontal",
+        "status": "idle"
+      },
+      "slots": {
+        "default": "<input id=\"email-notifications\" type=\"checkbox\" checked>"
+      }
+    },
+    "FormActions": {
+      "props": {
+        "dirty": true,
+        "pending": false,
+        "saved": false,
+        "submitLabel": "Save changes"
+      }
+    },
+    "EmptyState": {
+      "props": {
+        "title": "No projects yet",
+        "lede": "Create a project to start tracking work.",
+        "size": "page",
+        "art": "icon",
+        "as": "p"
+      }
+    },
+    "NoResults": {
+      "props": {
+        "query": "invoice",
+        "filtered": false,
+        "clearHref": "/app/invoices",
+        "noun": "invoices"
+      }
+    },
+    "ErrorState": {
+      "props": {
+        "kind": "failed",
+        "title": "We couldn't load this",
+        "description": "Something went wrong on our side. Try again in a moment.",
+        "retry": true,
+        "size": "page"
+      }
+    },
+    "DataState": {
+      "props": {
+        "status": "success",
+        "isEmpty": false,
+        "delay": 300,
+        "loadingLabel": "Loading"
+      },
+      "slots": {
+        "default": "<p>Three projects are live.</p>",
+        "loading": "<p>Loading projects</p>",
+        "error": "<p>Could not load projects.</p>",
+        "empty": "<p>No projects yet.</p>"
+      }
+    },
+    "SkeletonText": {
+      "props": {
+        "lines": 3
+      }
+    },
+    "SkeletonTable": {
+      "props": {
+        "rows": 3,
+        "columns": [
+          "40%",
+          "20%",
+          "20%",
+          "20%"
+        ]
+      }
+    },
+    "SkeletonStats": {
+      "props": {
+        "count": 3
+      }
+    },
+    "SkeletonDetails": {
+      "props": {
+        "rows": 4
+      }
+    },
+    "SkeletonSettings": {
+      "props": {
+        "rows": 3,
+        "description": [
+          2,
+          2
+        ],
+        "orientation": "vertical",
+        "footer": true
+      }
+    },
+    "CollectionToolbar": {
+      "props": {
+        "search": {
+          "value": "",
+          "label": "Search projects",
+          "placeholder": "Search projects"
+        },
+        "clearFiltersHref": "/projects",
+        "busy": false
+      },
+      "slots": {
+        "count": "<span>12 projects</span>",
+        "sort": "<button>Sort: Newest</button>",
+        "actions": "<a href=\"/projects/new\">New project</a>"
+      }
+    },
+    "FilterChip": {
+      "props": {
+        "label": "Role",
+        "name": "role",
+        "options": [
+          {
+            "value": "admin",
+            "label": "Admin",
+            "count": 3
+          },
+          {
+            "value": "editor",
+            "label": "Editor",
+            "count": 5
+          },
+          {
+            "value": "viewer",
+            "label": "Viewer",
+            "count": 12
+          }
+        ],
+        "value": [
+          "admin"
+        ],
+        "multiple": true,
+        "removeHref": "/people"
+      }
+    },
+    "SortMenu": {
+      "props": {
+        "options": [
+          {
+            "value": "name",
+            "label": "Name"
+          },
+          {
+            "value": "-last_active",
+            "label": "Last active"
+          }
+        ],
+        "value": "name",
+        "label": "Sort"
+      },
+      "functions": {
+        "hrefFor": "(sort) => `?sort=${sort}`"
+      }
+    },
+    "BulkActionBar": {
+      "props": {
+        "count": 3,
+        "total": 12
+      },
+      "slots": {
+        "actions": "<button type=\"button\">Export</button>"
+      }
+    },
+    "AppTableFrame": {
+      "props": {
+        "stickyFirstColumn": true
+      }
+    },
+    "SortableHead": {
+      "props": {
+        "label": "Name",
+        "sorted": "asc",
+        "href": "?sort=name"
+      }
+    },
+    "SelectAllCheckbox": {
+      "props": {
+        "checked": false,
+        "indeterminate": true
+      }
+    },
+    "RowCheckbox": {
+      "props": {
+        "checked": false,
+        "label": "Select Ada Lovelace"
+      }
+    },
+    "RowActions": {
+      "props": {
+        "label": "Row actions",
+        "items": [
+          {
+            "label": "View",
+            "href": "/people/ada"
+          },
+          {
+            "label": "Rename",
+            "action": "rename"
+          },
+          {
+            "label": "Delete",
+            "action": "delete",
+            "tone": "destructive"
+          }
+        ]
+      }
+    },
+    "TablePagination": {
+      "props": {
+        "page": 1,
+        "pageSize": 10,
+        "total": 7,
+        "pageSizes": [
+          10,
+          25,
+          50
+        ],
+        "navLabel": "Pages"
+      }
+    },
+    "TableStateRow": {
+      "props": {
+        "colSpan": 3
+      },
+      "slots": {
+        "default": "<p>No projects yet.</p>"
+      }
+    },
+    "TableSkeletonRows": {
+      "props": {
+        "rows": 2,
+        "columns": [
+          "40%",
+          "20%",
+          "40%"
+        ]
+      }
+    },
+    "AuthLayout": {
+      "props": {
+        "variant": "centered",
+        "title": "Sign in",
+        "description": "Use your work email to continue."
+      },
+      "slots": {
+        "default": "<p>Sign-in form goes here.</p>",
+        "brand": "<p>Brand mark</p>",
+        "footer": "<p>Need help? Contact support.</p>"
+      }
+    },
+    "SignInForm": {
+      "props": {
+        "values": {
+          "email": "ada@example.com"
+        },
+        "links": {
+          "signUp": "/sign-up",
+          "forgotPassword": "/forgot-password"
+        }
+      }
+    },
+    "SignUpForm": {
+      "props": {
+        "links": {
+          "signIn": "/sign-in",
+          "terms": "/terms",
+          "privacy": "/privacy"
+        },
+        "passwordRules": [
+          {
+            "label": "At least 8 characters",
+            "pattern": ".{8,}"
+          },
+          {
+            "label": "One number",
+            "pattern": "[0-9]"
+          }
+        ]
+      }
+    },
+    "ForgotPasswordForm": {
+      "props": {
+        "sentTo": "ada@example.com",
+        "resendAfter": 30,
+        "links": {
+          "signIn": "/sign-in"
+        }
+      }
+    },
+    "ResetPasswordForm": {
+      "props": {
+        "status": "ready",
+        "links": {
+          "forgotPassword": "/forgot-password",
+          "signIn": "/sign-in"
+        }
+      }
+    },
+    "VerifyEmail": {
+      "props": {
+        "email": "ada@example.com",
+        "status": "sent",
+        "resendAfter": 30,
+        "codeLength": 6
+      }
+    },
+    "ProviderButtons": {
+      "props": {
+        "providers": [
+          {
+            "id": "github",
+            "label": "Continue with GitHub",
+            "icon": {
+              "path": "M12 2a10 10 0 100 20 10 10 0 000-20z"
+            },
+            "href": "/auth/github"
+          },
+          {
+            "id": "google",
+            "label": "Continue with Google",
+            "icon": {
+              "path": "M2 2h20v20H2z"
+            },
+            "href": "/auth/google"
+          }
+        ]
+      }
+    },
+    "PasswordInput": {
+      "props": {}
+    },
+    "DetailList": {
+      "props": {
+        "layout": "rows",
+        "columns": 2,
+        "items": [
+          {
+            "label": "Owner",
+            "value": "Ada Lovelace"
+          },
+          {
+            "label": "Plan",
+            "value": "Pro"
+          },
+          {
+            "label": "Project ID",
+            "value": "prj_8f3k2",
+            "mono": true,
+            "copy": "prj_8f3k2"
+          },
+          {
+            "label": "Region"
+          }
+        ]
+      }
+    },
+    "DetailSection": {
+      "props": {
+        "title": "Billing",
+        "description": "Your plan and payment details.",
+        "tone": "default"
+      },
+      "slots": {
+        "default": "<p>Your plan renews on 1 January.</p>",
+        "actions": "<button type=\"button\">Manage plan</button>"
+      }
+    },
+    "MetricTrend": {
+      "props": {
+        "change": 0.12,
+        "good": "up",
+        "format": "percent",
+        "comparison": "vs last month"
+      }
+    },
+    "StatCard": {
+      "props": {
+        "label": "Active users",
+        "value": "48,210",
+        "hint": "Across all workspaces.",
+        "status": "success",
+        "trend": {
+          "change": 0.12,
+          "good": "up",
+          "format": "percent",
+          "comparison": "vs last month"
+        }
+      }
+    },
+    "StatGrid": {
+      "props": {
+        "columns": 3
+      },
+      "slots": {
+        "default": "<p>Three projects are live.</p>"
+      }
+    },
+    "UsageMeter": {
+      "props": {
+        "label": "Seats",
+        "used": 8,
+        "limit": 10,
+        "unit": "seats",
+        "resetsOn": "Resets on 1 January",
+        "variant": "bar",
+        "warnAt": 0.8,
+        "limitMessage": "You've reached your limit."
+      }
+    },
+    "ConfirmAction": {
+      "props": {
+        "title": "Delete project?",
+        "description": "This cannot be undone.",
+        "confirmLabel": "Delete project",
+        "cancelLabel": "Keep it",
+        "tone": "destructive",
+        "confirmText": "acme",
+        "successMessage": "Project deleted."
+      },
+      "slots": {
+        "default": "<span>Delete</span>"
+      }
+    },
+    "RecordSheet": {
+      "props": {
+        "title": "Edit project",
+        "description": "Change the name and the owner of this project.",
+        "dirty": false,
+        "pending": false,
+        "submitLabel": "Save changes",
+        "formId": "project-form"
+      },
+      "slots": {
+        "default": "<p>Name and owner fields go here.</p>"
+      }
+    },
+    "PostHeader": {
+      "props": {
+        "title": "Shipping the Svelte kit",
+        "lede": "What changed when the kit moved to Svelte 5.",
+        "date": "2026-06-02",
+        "readingTime": "6 min read",
+        "minutes": 6,
+        "topic": "Engineering",
+        "tags": [
+          {
+            "label": "svelte",
+            "href": "/tags/svelte"
+          },
+          {
+            "label": "kit"
+          }
+        ]
+      }
+    },
+    "PostContents": {
+      "props": {
+        "items": [
+          {
+            "id": "what-changed",
+            "label": "What changed"
+          },
+          {
+            "id": "what-is-next",
+            "label": "What is next"
+          },
+          {
+            "id": "credits",
+            "label": "Credits"
+          }
+        ],
+        "variant": "inline"
+      }
+    },
+    "PullQuote": {
+      "props": {
+        "variant": "oxide",
+        "sign": "From this post"
+      },
+      "slots": {
+        "default": "<span>Ship the parts you can explain.</span>"
+      }
+    },
+    "ShareBar": {
+      "props": {
+        "url": "https://example.com/posts/faster-builds",
+        "title": "Faster builds"
+      }
+    },
+    "PostList": {
+      "props": {
+        "posts": [
+          {
+            "title": "Tokens for every surface",
+            "summary": "How one set of tokens drives the kit.",
+            "date": "2026-05-10",
+            "readingTime": "4 min read",
+            "topic": "Design",
+            "href": "/blog/tokens"
+          },
+          {
+            "title": "Shipping the Svelte kit",
+            "summary": "What changed when the kit moved to Svelte 5.",
+            "date": "2026-06-02",
+            "readingTime": "6 min read",
+            "topic": "Engineering",
+            "href": "/blog/svelte-kit"
+          }
+        ],
+        "variant": "cards"
+      }
+    },
+    "PostCard": {
+      "props": {
+        "post": {
+          "title": "Tokens for every surface",
+          "summary": "How one set of tokens drives the kit.",
+          "date": "2026-05-10",
+          "readingTime": "4 min read",
+          "topic": "Design",
+          "href": "/blog/tokens"
+        },
+        "featured": true
+      }
+    },
+    "PostMeta": {
+      "props": {
+        "post": {
+          "title": "Shipping the Svelte kit",
+          "date": "2026-06-02",
+          "updated": "2026-06-20",
+          "readingTime": "6 min read",
+          "topic": "Engineering",
+          "href": "/blog/svelte-kit"
+        }
+      }
+    },
     "Byline": {
       "props": {
         "author": {
@@ -8,25 +1421,2753 @@
           "symbol": "Ad",
           "href": "https://example.com",
           "socials": [
-            { "platform": "x", "href": "https://x.com/ada" },
-            { "platform": "github", "href": "https://github.com/ada" }
+            {
+              "platform": "x",
+              "href": "https://x.com/ada"
+            },
+            {
+              "platform": "github",
+              "href": "https://github.com/ada"
+            }
           ]
         },
         "label": "Written by"
       }
     },
-    "MaterialWash": {
+    "TopicCards": {
+      "props": {
+        "items": [
+          {
+            "topic": "Design",
+            "count": 4,
+            "minutes": 12,
+            "latest": "2026-11-03"
+          },
+          {
+            "topic": "Code",
+            "count": 2,
+            "minutes": 5
+          }
+        ],
+        "size": "md"
+      }
+    },
+    "MagazineIndex": {
+      "props": {
+        "posts": [
+          {
+            "title": "Tokens for every surface",
+            "summary": "How one set of tokens drives the kit.",
+            "date": "2026-05-10",
+            "readingTime": "4 min read",
+            "minutes": 4,
+            "topic": "Design",
+            "href": "/blog/tokens",
+            "tags": [
+              "tokens"
+            ]
+          },
+          {
+            "title": "Shipping the Svelte kit",
+            "summary": "What changed when the kit moved to Svelte 5.",
+            "date": "2026-06-02",
+            "readingTime": "6 min read",
+            "minutes": 6,
+            "topic": "Engineering",
+            "href": "/blog/svelte-kit"
+          },
+          {
+            "title": "Notes on motion",
+            "summary": "Why nothing moves on hover.",
+            "date": "2026-07-14",
+            "readingTime": "3 min read",
+            "minutes": 3,
+            "topic": "Notes",
+            "href": "/blog/motion"
+          },
+          {
+            "title": "Page lifecycle",
+            "summary": "How pages mount and unmount their scripts.",
+            "date": "2026-08-01",
+            "readingTime": "5 min read",
+            "minutes": 5,
+            "topic": "Engineering",
+            "href": "/blog/lifecycle"
+          },
+          {
+            "title": "Old notes on type",
+            "summary": "Why the type scale is short.",
+            "date": "2026-02-18",
+            "readingTime": "2 min read",
+            "minutes": 2,
+            "topic": "Design",
+            "href": "/blog/type"
+          },
+          {
+            "title": "Writing release notes",
+            "summary": "A small format that people read.",
+            "date": "2025-12-05",
+            "readingTime": "3 min read",
+            "minutes": 3,
+            "topic": "Notes",
+            "href": "/blog/release-notes"
+          }
+        ],
+        "lead": "Shipping the Svelte kit",
+        "topics": [
+          "Engineering",
+          "Design",
+          "Notes"
+        ],
+        "title": "Notes from the kit",
+        "accent": "kit",
+        "lede": "Posts about building and using the kit."
+      }
+    },
+    "PostArticle": {
+      "props": {
+        "post": {
+          "title": "Shipping the Svelte kit",
+          "summary": "What changed when the kit moved to Svelte 5.",
+          "date": "2026-06-02",
+          "readingTime": "6 min read",
+          "minutes": 6,
+          "topic": "Engineering",
+          "tags": [
+            "svelte",
+            "kit"
+          ]
+        },
+        "url": "https://example.com/blog/svelte-kit",
+        "intro": "The kit now runs on Svelte 5 and keeps the same pieces.",
+        "tldr": "Svelte 5 is in. The pieces did not change.",
+        "sections": [
+          {
+            "id": "what-changed",
+            "title": "What changed",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Runes replace the old store helpers."
+              },
+              {
+                "kind": "list",
+                "items": [
+                  "Props use $props.",
+                  "State uses $state."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What is next",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "The next step is the Astro port of the shared pieces."
+              }
+            ]
+          }
+        ],
+        "share": true,
+        "back": {
+          "label": "All posts",
+          "href": "/blog"
+        },
+        "newsletter": false
+      }
+    },
+    "BlogIndex": {
+      "props": {
+        "title": "Blog",
+        "lede": "Notes on building and shipping the brand kit.",
+        "topics": [
+          "Design",
+          "Engineering"
+        ],
+        "posts": [
+          {
+            "title": "Why one kit",
+            "summary": "One set of pieces for every site.",
+            "date": "2026-05-10",
+            "href": "/blog/why-one-kit",
+            "topic": "Design",
+            "readingTime": "4 min read"
+          },
+          {
+            "title": "Testing markup",
+            "summary": "How we keep two kits in step.",
+            "date": "2026-04-02",
+            "href": "/blog/testing-markup",
+            "topic": "Engineering",
+            "readingTime": "6 min read"
+          }
+        ]
+      }
+    },
+    "DocsSearch": {
+      "props": {
+        "label": "Search the docs"
+      }
+    },
+    "DocsTitle": {
+      "props": {
+        "title": "Getting started",
+        "lede": "Install the kit and render your first page in a few minutes.",
+        "trail": [
+          "Docs",
+          "Getting started"
+        ]
+      }
+    },
+    "DocsPager": {
+      "props": {
+        "prev": {
+          "title": "Install",
+          "href": "/docs/install"
+        },
+        "next": {
+          "title": "Theme",
+          "href": "/docs/theme"
+        }
+      }
+    },
+    "ReleaseTimeline": {
+      "props": {
+        "releases": [
+          {
+            "v": "1.2.0",
+            "date": "2026-11-03",
+            "title": "Faster builds",
+            "groups": [
+              [
+                "Added",
+                [
+                  "Cache for CI runs",
+                  {
+                    "text": "Keep dependencies between jobs",
+                    "sub": [
+                      "Works on every runner"
+                    ]
+                  }
+                ]
+              ],
+              [
+                "Fixed",
+                [
+                  "Login loop on Safari"
+                ]
+              ]
+            ]
+          },
+          {
+            "v": "1.1.0",
+            "date": "2026-10-01",
+            "groups": [
+              [
+                "Changed",
+                [
+                  "New settings page"
+                ]
+              ]
+            ]
+          }
+        ],
+        "skip": 0,
+        "rail": true,
+        "latest": "1.2.0"
+      }
+    },
+    "ReleaseHead": {
+      "props": {
+        "level": 2,
+        "longDate": true,
+        "release": {
+          "v": "1.2.0",
+          "date": "2026-11-03",
+          "title": "Faster builds",
+          "groups": [
+            [
+              "Added",
+              [
+                "Cache for CI runs",
+                {
+                  "text": "Keep dependencies between jobs",
+                  "sub": [
+                    "Works on every runner"
+                  ]
+                }
+              ]
+            ],
+            [
+              "Fixed",
+              [
+                "Login loop on Safari"
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "KindTag": {
+      "props": {
+        "kind": "Added",
+        "count": 3
+      }
+    },
+    "ReleaseNotes": {
+      "props": {
+        "release": {
+          "v": "1.2.0",
+          "date": "2026-11-03",
+          "title": "Faster builds",
+          "groups": [
+            [
+              "Added",
+              [
+                "Cache for CI runs",
+                {
+                  "text": "Keep dependencies between jobs",
+                  "sub": [
+                    "Works on every runner"
+                  ]
+                }
+              ]
+            ],
+            [
+              "Fixed",
+              [
+                "Login loop on Safari"
+              ]
+            ]
+          ]
+        },
+        "variant": "grouped"
+      }
+    },
+    "PastReleases": {
+      "props": {
+        "release": {
+          "v": "1.2.0",
+          "date": "2026-11-03",
+          "title": "Faster search",
+          "groups": [
+            [
+              "Added",
+              [
+                "Search across every doc",
+                "Keyboard shortcut for search"
+              ]
+            ],
+            [
+              "Fixed",
+              [
+                "Focus ring on dark themes"
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "ReleaseFilters": {
+      "props": {
+        "releases": [
+          {
+            "v": "1.2.0",
+            "date": "2026-11-03",
+            "title": "Faster builds",
+            "groups": [
+              [
+                "Added",
+                [
+                  "Cache for CI runs",
+                  {
+                    "text": "Keep dependencies between jobs",
+                    "sub": [
+                      "Works on every runner"
+                    ]
+                  }
+                ]
+              ],
+              [
+                "Fixed",
+                [
+                  "Login loop on Safari"
+                ]
+              ]
+            ]
+          },
+          {
+            "v": "1.1.0",
+            "date": "2026-10-01",
+            "groups": [
+              [
+                "Changed",
+                [
+                  "New settings page"
+                ]
+              ]
+            ]
+          }
+        ],
+        "folds": 1
+      }
+    },
+    "ReleasePicture": {
+      "props": {
+        "tag": "Release 1.2",
+        "caption": "The new build view.",
+        "drawing": false
+      },
+      "slots": {
+        "default": "<p>The build view, live.</p>"
+      }
+    },
+    "ReleaseDesk": {
+      "props": {
+        "releases": [
+          {
+            "v": "1.2.0",
+            "date": "2026-11-03",
+            "title": "Faster search",
+            "groups": [
+              [
+                "Added",
+                [
+                  "Search across every doc"
+                ]
+              ]
+            ]
+          },
+          {
+            "v": "1.1.0",
+            "date": "2026-09-14",
+            "title": "Dark mode",
+            "groups": [
+              [
+                "Changed",
+                [
+                  "Darker surfaces in dark mode"
+                ]
+              ]
+            ]
+          }
+        ],
+        "title": "Release notes",
+        "accent": "notes",
+        "lede": "Every change to the kit, newest first.",
+        "windowTitle": "Changelog",
+        "numbers": [
+          [
+            "2",
+            "Releases this quarter"
+          ]
+        ],
+        "open": 1
+      },
+      "slots": {
+        "default": "<p>v1.2.0 notes</p>",
+        "window": "<p>v1.2.0 notes</p>"
+      }
+    },
+    "ReleaseTimelinePage": {
+      "props": {
+        "releases": [
+          {
+            "v": "1.2.0",
+            "date": "2026-11-03",
+            "title": "Faster builds",
+            "groups": [
+              [
+                "Added",
+                [
+                  "Cache for CI runs",
+                  {
+                    "text": "Keep dependencies between jobs",
+                    "sub": [
+                      "Works on every runner"
+                    ]
+                  }
+                ]
+              ],
+              [
+                "Fixed",
+                [
+                  "Login loop on Safari"
+                ]
+              ]
+            ]
+          },
+          {
+            "v": "1.1.0",
+            "date": "2026-10-01",
+            "groups": [
+              [
+                "Changed",
+                [
+                  "New settings page"
+                ]
+              ]
+            ]
+          }
+        ],
+        "title": "Changelog",
+        "accent": "Changelog",
+        "lede": "Every change we ship, newest first.",
+        "numbers": [
+          [
+            "12",
+            "Releases"
+          ],
+          [
+            "84",
+            "Changes"
+          ]
+        ],
+        "filters": true,
+        "open": 1,
+        "pictures": {
+          "1.2.0": {
+            "tag": "Release 1.2",
+            "caption": "The new build view.",
+            "drawing": false
+          }
+        },
+        "links": [
+          {
+            "label": "Subscribe to the feed",
+            "href": "/feed.xml"
+          }
+        ],
+        "search": "Search releases",
+        "latest": true
+      }
+    },
+    "LegalSection": {
+      "props": {
+        "n": 1,
+        "title": "Scope",
+        "prefix": "privacy"
+      },
+      "slots": {
+        "default": "<p>This policy covers the kit's website and docs.</p>"
+      }
+    },
+    "ContactChannels": {
+      "props": {
+        "note": "We reply within two working days.",
+        "variant": "list",
+        "channels": [
+          {
+            "name": "Email",
+            "summary": "For anything about the kit.",
+            "href": "mailto:hello@example.com",
+            "handle": "hello@example.com"
+          },
+          {
+            "name": "GitHub",
+            "summary": "For bugs and feature requests.",
+            "href": "https://github.com/example/kit",
+            "platform": "github",
+            "handle": "example/kit"
+          }
+        ]
+      }
+    },
+    "RichBlocks": {
+      "props": {
+        "blocks": [
+          [
+            "h",
+            "Setup"
+          ],
+          [
+            "p",
+            "Install the **package** with `bun add`."
+          ],
+          [
+            "ul",
+            [
+              "Run the tests",
+              "Read the docs"
+            ]
+          ],
+          [
+            "code",
+            "typescript",
+            "const size = 16;"
+          ],
+          [
+            "caps",
+            "Note",
+            "Read this first"
+          ],
+          [
+            "defs",
+            [
+              [
+                "Term",
+                "What it means",
+                "https://example.com"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "FaqPage": {
+      "props": {
+        "data": {
+          "intro": {
+            "reviewed": "2026-10-31",
+            "title": [
+              "Questions",
+              " and answers"
+            ],
+            "lede": "Short answers to the questions people ask most.",
+            "close": {
+              "title": "Still stuck?",
+              "line": "Open an issue and we will reply.",
+              "primary": {
+                "label": "Open an issue",
+                "href": "https://github.com/example/kit/issues"
+              },
+              "secondary": {
+                "label": "Read the docs",
+                "href": "/docs"
+              }
+            }
+          },
+          "entries": [
+            {
+              "id": "install-node",
+              "topic": "Setup",
+              "q": "Which Node version do I need?",
+              "blocks": [
+                [
+                  "p",
+                  "Use the current LTS release. The kit tests on the two newest LTS lines."
+                ]
+              ]
+            },
+            {
+              "id": "install-bun",
+              "topic": "Setup",
+              "q": "Can I use Bun instead?",
+              "blocks": [
+                [
+                  "p",
+                  "Yes. Run `bun install` in the project root."
+                ]
+              ]
+            },
+            {
+              "id": "theme-dark",
+              "topic": "Theming",
+              "q": "How do I turn on dark mode?",
+              "blocks": [
+                [
+                  "ul",
+                  [
+                    "Set the theme in the site config.",
+                    "Or let the visitor choose it in the nav."
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NotFoundPage": {
+      "props": {
+        "data": {
+          "title": "Page not found",
+          "lede": "The page may have moved or never existed.",
+          "status": "404",
+          "home": {
+            "label": "Go home",
+            "href": "/"
+          },
+          "docs": {
+            "label": "Read the docs",
+            "href": "/docs"
+          },
+          "hint": "Check the address for typos.",
+          "next": {
+            "title": "Try one of these",
+            "command": "kit init",
+            "line": "starts a new project.",
+            "pages": [
+              {
+                "title": "Getting started",
+                "dek": "Install and render a page.",
+                "meta": "5 min read",
+                "href": "/docs/getting-started"
+              },
+              {
+                "title": "Theming",
+                "dek": "Colors, type and radius.",
+                "meta": "4 min read",
+                "href": "/docs/theming"
+              }
+            ]
+          }
+        },
+        "art": "dots"
+      }
+    },
+    "ShaderMaterial": {
       "props": {}
     },
-    "MaterialText": {
+    "Glass": {
       "props": {
-        "look": { "text": "Brand" }
+        "variant": "frost",
+        "as": "div"
+      },
+      "slots": {
+        "default": "<p>Plain words on frosted glass.</p>"
       }
+    },
+    "HorizonRings": {
+      "props": {
+        "seed": "ring-sun",
+        "awake": true,
+        "label": "A sun rising over a horizon, with rings of light"
+      }
+    },
+    "StatusRing": {
+      "props": {
+        "state": "on",
+        "color": "var(--primary)"
+      }
+    },
+    "ThemeToggle": {
+      "props": {
+        "label": "Switch to dark mode"
+      }
+    },
+    "NavBar": {
+      "props": {
+        "currentPath": "/work"
+      }
+    },
+    "ProductWindow": {
+      "props": {
+        "title": "Fieldnotes",
+        "chrome": true,
+        "live": true,
+        "preset": "chalk-dunes"
+      },
+      "slots": {
+        "default": "<p>Three projects are live.</p>"
+      }
+    },
+    "DragWindow": {
+      "props": {
+        "title": "notes.md"
+      },
+      "slots": {
+        "default": "<p>Drag the window by its bar.</p>"
+      }
+    },
+    "MaterialWash": {
+      "props": {}
     },
     "MaterialGrid": {
       "props": {}
     },
-    "ShaderMaterial": {
+    "DiagonalHatch": {
+      "props": {}
+    },
+    "RingField": {
+      "props": {}
+    },
+    "SceneStage": {
+      "props": {
+        "kind": "lattice",
+        "seed": "fieldnotes"
+      }
+    },
+    "DotName": {
+      "props": {
+        "word": "brand",
+        "label": "Brand"
+      }
+    },
+    "ResolveTitle": {
+      "props": {
+        "text": "Hello there",
+        "as": "h1"
+      }
+    },
+    "FooterColumns": {
+      "props": {
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog",
+                "tag": "New"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "FooterFamily": {
+      "props": {
+        "title": "More from us",
+        "sites": [
+          {
+            "id": "notes",
+            "name": "Notes",
+            "symbol": "No",
+            "href": "https://notes.example.com",
+            "note": "Plain notes",
+            "material": null
+          },
+          {
+            "id": "mail",
+            "name": "Mail",
+            "symbol": "Ma",
+            "href": "https://mail.example.com",
+            "note": "Plain mail",
+            "material": null
+          }
+        ]
+      }
+    },
+    "FooterSocials": {
+      "props": {
+        "socials": [
+          {
+            "platform": "github",
+            "href": "https://github.com/example"
+          },
+          {
+            "platform": "mail",
+            "href": "mailto:hello@example.com"
+          }
+        ]
+      }
+    },
+    "SiteFooter": {
+      "props": {
+        "wordmark": "Fieldnotes",
+        "lede": "Notes on making things.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              }
+            ]
+          }
+        ],
+        "legal": "Made by a small team."
+      }
+    },
+    "PixelName": {
+      "props": {
+        "text": "Fieldnotes",
+        "label": "Fieldnotes",
+        "look": "dots"
+      }
+    },
+    "DotField": {
+      "props": {}
+    },
+    "HeatField": {
+      "props": {}
+    },
+    "FitWordmark": {
+      "props": {
+        "name": "Brand",
+        "max": 360
+      }
+    },
+    "DitherName": {
+      "props": {
+        "name": "brand"
+      }
+    },
+    "VoxelField": {
+      "props": {
+        "size": 22,
+        "reach": 115,
+        "lift": 58
+      }
+    },
+    "WashGlow": {
+      "props": {
+        "preset": "chalk-dunes",
+        "base": 0.1,
+        "baseDark": 0.14,
+        "glow": 0.3,
+        "radius": 320
+      }
+    },
+    "SectionHead": {
+      "props": {
+        "kicker": "About",
+        "title": "How we work",
+        "accent": "work",
+        "lede": "We keep the process short and the feedback close.",
+        "more": {
+          "label": "All posts",
+          "href": "/blog"
+        }
+      }
+    },
+    "LineArt": {
+      "props": {
+        "kind": "rings"
+      }
+    },
+    "PictureCard": {
+      "props": {
+        "title": "Field notes on the lattice",
+        "summary": "How the grid settles after a long run.",
+        "meta": "Nov 3, 2026",
+        "tag": "Essay",
+        "href": "/notes/lattice",
+        "size": "lg",
+        "more": "Read the post",
+        "image": {
+          "src": "/images/example.png",
+          "alt": "A lattice of oxide dots",
+          "width": 1600,
+          "height": 1000
+        }
+      }
+    },
+    "PictureGrid": {
+      "props": {
+        "items": [
+          {
+            "title": "Field notes on the lattice",
+            "summary": "How the grid settles after a long run.",
+            "meta": "Nov 3, 2026",
+            "tag": "Essay",
+            "href": "/notes/lattice",
+            "group": "Essays"
+          },
+          {
+            "title": "Shipping the first release",
+            "summary": "What we changed before v1.",
+            "meta": "Oct 12, 2026",
+            "tag": "Notes",
+            "href": "/notes/release",
+            "group": "Notes"
+          }
+        ],
+        "filter": "Kind of post",
+        "all": "All"
+      }
+    },
+    "StepCards": {
+      "props": {
+        "steps": [
+          {
+            "word": "Pick",
+            "title": "Pick a look",
+            "body": "Choose a color and a shape for your site."
+          },
+          {
+            "word": "Place",
+            "title": "Place it",
+            "body": "Drop the look into any section of the page."
+          },
+          {
+            "word": "Ship",
+            "title": "Ship it",
+            "body": "Publish, and the rest of the site matches."
+          }
+        ]
+      }
+    },
+    "FlowSteps": {
+      "props": {
+        "steps": [
+          {
+            "name": "Write",
+            "when": "Monday",
+            "caption": "A short note on what changed."
+          },
+          {
+            "name": "Check",
+            "when": "Tuesday",
+            "caption": "The checks run on every change."
+          },
+          {
+            "name": "Ship",
+            "when": "Wednesday",
+            "caption": "The release goes out to every site."
+          }
+        ]
+      }
+    },
+    "AppMock": {
+      "props": {
+        "kind": "desktop",
+        "title": "Ledgerline"
+      }
+    },
+    "SurfaceTile": {
+      "props": {
+        "preset": "copper-sweep",
+        "title": "Glass",
+        "body": "Frosted panes over a band.",
+        "tag": "New"
+      },
+      "slots": {
+        "default": "<svg viewBox=\"0 0 10 10\"></svg>",
+        "art": "<svg viewBox=\"0 0 10 10\"></svg>"
+      }
+    },
+    "ProjectRows": {
+      "props": {
+        "projects": [
+          {
+            "id": "fieldnotes",
+            "name": "Fieldnotes",
+            "symbol": "FN",
+            "preset": "chalk-dunes",
+            "kicker": "Notes app",
+            "title": "Write it down before it slips.",
+            "body": "A quiet notes app for the things you keep meaning to remember.",
+            "facts": [
+              "Offline",
+              "Synced"
+            ],
+            "panel": {
+              "kind": "terminal",
+              "title": "zsh",
+              "lines": [
+                [
+                  "cmd",
+                  "brew install fieldnotes"
+                ],
+                [
+                  "ok",
+                  "Installed fieldnotes 0.3.1"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "ringsync",
+            "name": "Ringsync",
+            "symbol": "RS",
+            "preset": "turn",
+            "kicker": "Sync tool",
+            "title": "Keep two folders the same.",
+            "body": "A small tool that copies only what changed.",
+            "facts": [
+              "Fast",
+              "Open source"
+            ],
+            "panel": {
+              "kind": "code",
+              "title": "sync.rs",
+              "code": "fn main() {\n    println!(\"synced\");\n}"
+            }
+          }
+        ],
+        "href": "/projects",
+        "explore": "Explore",
+        "label": "Projects"
+      }
+    },
+    "CatalogCard": {
+      "props": {
+        "item": {
+          "id": "github",
+          "title": "GitHub",
+          "line": "Sync repos and pull requests.",
+          "tag": "New",
+          "rows": [
+            {
+              "label": "Plan",
+              "value": "Free"
+            }
+          ],
+          "icon": {
+            "path": "M12 2 2 22h20z"
+          },
+          "label": "GitHub"
+        },
+        "picked": false
+      }
+    },
+    "StatTile": {
+      "props": {
+        "value": "1,284",
+        "label": "Active users",
+        "detail": "Up 12% from last month",
+        "tone": "oxide",
+        "digits": "dot",
+        "accent": true,
+        "rings": "brand"
+      }
+    },
+    "ReleaseLoop": {
+      "props": {
+        "version": "0.3.1",
+        "label": "Release",
+        "listLabel": "Installers for this release"
+      }
+    },
+    "GlassBand": {
+      "props": {
+        "kicker": "Our approach",
+        "title": "Plain tools that last",
+        "lede": "We make small things, carefully, and keep them working.",
+        "points": [
+          "Clear words, clear screens",
+          "Tested in real use",
+          "Easy to change later"
+        ],
+        "align": "right"
+      }
+    },
+    "ConsentBanner": {
+      "props": {
+        "title": "Cookies",
+        "lede": "We use cookies to measure visits.",
+        "policy": "/privacy",
+        "kinds": [
+          {
+            "id": "analytics",
+            "label": "Analytics",
+            "body": "Counts visits and page views."
+          },
+          {
+            "id": "marketing",
+            "label": "Marketing",
+            "body": "Shows relevant offers."
+          }
+        ],
+        "variant": "card",
+        "floating": true,
+        "storageKey": "fixture-consent"
+      }
+    },
+    "ProductHero": {
+      "props": {
+        "title": "Ship faster with Acme",
+        "accent": "faster",
+        "lede": "Acme gives you a clean base for sites and tools, so you can start building on day one.",
+        "install": "npm install acme",
+        "installLabel": "Install",
+        "layout": "split"
+      }
+    },
+    "BrandHero": {
+      "props": {
+        "title": "Software for the long run",
+        "accent": "long run",
+        "lede": "Plain tools that stay useful for years.",
+        "align": "left",
+        "panel": false
+      }
+    },
+    "PersonalHero": {
+      "props": {
+        "name": "Hamza",
+        "treatment": "plain",
+        "role": "Designer and developer",
+        "line": "I build small, careful tools for the web."
+      }
+    },
+    "AccentTitle": {
+      "props": {
+        "title": "Build calm software",
+        "accent": "calm"
+      }
+    },
+    "MaterialFooter": {
+      "props": {
+        "site": "acme",
+        "maker": "by Acme Labs",
+        "tagline": "Small, plain tools for people who build things.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              },
+              {
+                "label": "Contact",
+                "href": "/contact"
+              }
+            ]
+          }
+        ],
+        "cta": {
+          "title": "Start a project with us",
+          "primary": {
+            "label": "Contact us",
+            "href": "/contact"
+          },
+          "secondary": {
+            "label": "Read the docs",
+            "href": "/docs"
+          }
+        },
+        "status": "All systems normal",
+        "aside": "Built with care"
+      }
+    },
+    "DotFooter": {
+      "props": {
+        "site": "acme",
+        "maker": "by Acme Labs",
+        "tagline": "Small, plain tools for people who build things.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              },
+              {
+                "label": "Contact",
+                "href": "/contact"
+              }
+            ]
+          }
+        ],
+        "status": "All systems normal",
+        "socials": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/example"
+          }
+        ]
+      }
+    },
+    "GlyphFooter": {
+      "props": {
+        "site": "acme",
+        "maker": "by Acme Labs",
+        "tagline": "Small, plain tools for people who build things.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              },
+              {
+                "label": "Contact",
+                "href": "/contact"
+              }
+            ]
+          }
+        ],
+        "eyebrow": "Get in touch",
+        "socials": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/example"
+          }
+        ]
+      }
+    },
+    "HeatFooter": {
+      "props": {
+        "site": "acme",
+        "maker": "by Acme Labs",
+        "tagline": "Small, plain tools for people who build things.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              },
+              {
+                "label": "Contact",
+                "href": "/contact"
+              }
+            ]
+          }
+        ],
+        "command": "npm install acme",
+        "status": {
+          "label": "All systems normal",
+          "href": "/status"
+        },
+        "socials": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/example"
+          }
+        ],
+        "aside": "Made in one place"
+      }
+    },
+    "VoxelFooter": {
+      "props": {
+        "site": "acme",
+        "maker": "by Acme Labs",
+        "tagline": "Small, plain tools for people who build things.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              },
+              {
+                "label": "Contact",
+                "href": "/contact"
+              }
+            ]
+          }
+        ],
+        "eyebrow": "Start here",
+        "cta": {
+          "title": "Ready to build something?",
+          "primary": {
+            "label": "Contact us",
+            "href": "/contact"
+          },
+          "secondary": {
+            "label": "Read the docs",
+            "href": "/docs"
+          }
+        },
+        "command": "npm create acme"
+      }
+    },
+    "HatchFooter": {
+      "props": {
+        "site": "acme",
+        "maker": "by Acme Labs",
+        "tagline": "Small, plain tools for people who build things.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Docs",
+                "href": "/docs"
+              },
+              {
+                "label": "Changelog",
+                "href": "/changelog"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              },
+              {
+                "label": "Contact",
+                "href": "/contact"
+              }
+            ]
+          }
+        ],
+        "contact": {
+          "label": "Get in touch",
+          "href": "/contact"
+        },
+        "socials": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/example"
+          }
+        ]
+      }
+    },
+    "CalmFooter": {
+      "props": {
+        "wordmark": "Brand",
+        "lede": "Plain tools that stay useful for years.",
+        "columns": [
+          {
+            "title": "Product",
+            "links": [
+              {
+                "label": "Features",
+                "href": "/features"
+              },
+              {
+                "label": "Pricing",
+                "href": "/pricing"
+              }
+            ]
+          },
+          {
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "/about"
+              }
+            ]
+          }
+        ],
+        "newsletter": false
+      }
+    },
+    "StepsSection": {
+      "props": {
+        "kicker": "Process",
+        "title": "Three steps to ship",
+        "accent": "ship",
+        "lede": "A simple path from idea to launch.",
+        "steps": [
+          {
+            "word": "Plan",
+            "title": "Write the plan",
+            "body": "Say what the thing is for, and what it is not for."
+          },
+          {
+            "word": "Build",
+            "title": "Build the first version",
+            "body": "Make the smallest version that works, then test it with people."
+          },
+          {
+            "word": "Launch",
+            "title": "Launch and listen",
+            "body": "Ship it, read the feedback, and change what is not working."
+          }
+        ]
+      }
+    },
+    "PictureSection": {
+      "props": {
+        "kicker": "Work",
+        "title": "Selected pictures",
+        "accent": "pictures",
+        "lede": "A few things we made, shown as cards.",
+        "items": [
+          {
+            "title": "First card",
+            "summary": "A short line about the first card.",
+            "meta": "2026",
+            "tag": "Design",
+            "art": "rings",
+            "href": "/work/first",
+            "group": "design"
+          },
+          {
+            "title": "Second card",
+            "summary": "A short line about the second card.",
+            "meta": "2025",
+            "tag": "Code",
+            "art": "lanes",
+            "href": "/work/second",
+            "group": "code"
+          }
+        ],
+        "href": "/work"
+      }
+    },
+    "SurfaceBento": {
+      "props": {
+        "kicker": "Products",
+        "title": "Four surfaces, one system",
+        "accent": "one system",
+        "lede": "Each product has its own surface, built from the same parts.",
+        "size": "lg",
+        "surfaces": [
+          {
+            "title": "Mobile app",
+            "body": "A phone app for daily notes.",
+            "tag": "New",
+            "preset": "etched-silk",
+            "mock": {
+              "kind": "phone",
+              "title": "Notes"
+            },
+            "href": "/products/app"
+          },
+          {
+            "title": "Desktop tool",
+            "body": "A desktop app for longer work.",
+            "preset": "folded-foil",
+            "mock": {
+              "kind": "desktop",
+              "title": "Desk"
+            },
+            "href": "/products/desktop"
+          },
+          {
+            "title": "Website",
+            "body": "A site builder for small teams.",
+            "preset": "ripple",
+            "mock": {
+              "kind": "web",
+              "title": "Site"
+            },
+            "href": "/products/web"
+          },
+          {
+            "title": "Command line",
+            "body": "A terminal tool for builders.",
+            "preset": "etched-silk",
+            "mock": {
+              "kind": "terminal",
+              "title": "shell"
+            },
+            "href": "/products/cli"
+          }
+        ],
+        "card": {
+          "status": "Available now",
+          "title": "Try it free",
+          "body": "No card needed to start.",
+          "seed": "try-it-free"
+        },
+        "href": "/products"
+      }
+    },
+    "ProjectsSection": {
+      "props": {
+        "kicker": "Projects",
+        "title": "Things we built",
+        "accent": "built",
+        "lede": "A few projects we are proud of.",
+        "projects": [
+          {
+            "id": "alpha",
+            "name": "Alpha",
+            "symbol": "AL",
+            "preset": "etched-silk",
+            "kicker": "Tool",
+            "title": "A small editor for notes",
+            "body": "Alpha is a quiet place to write and keep notes in plain text.",
+            "facts": [
+              "Open source",
+              "Runs offline"
+            ],
+            "panel": {
+              "kind": "code",
+              "title": "alpha.ts",
+              "code": "export const note = \"hello\";"
+            }
+          },
+          {
+            "id": "beta",
+            "name": "Beta",
+            "symbol": "BE",
+            "preset": "folded-foil",
+            "kicker": "Site",
+            "title": "A site kit for small teams",
+            "body": "Beta is a starter kit that gives a small team a site in an afternoon.",
+            "facts": [
+              "Fast by default",
+              "Accessible"
+            ],
+            "panel": {
+              "kind": "code",
+              "title": "beta.ts",
+              "code": "export const site = \"beta\";"
+            }
+          }
+        ],
+        "href": "/projects"
+      }
+    },
+    "CatalogSection": {
+      "props": {
+        "title": "Our catalog",
+        "accent": "catalog",
+        "tags": [
+          {
+            "label": "Mail"
+          },
+          {
+            "label": "New",
+            "tone": "green"
+          }
+        ],
+        "lede": "Pick an item to see its details.",
+        "items": [
+          {
+            "id": "mail",
+            "title": "Mail",
+            "line": "Send and read email.",
+            "tag": "New",
+            "rows": [
+              {
+                "label": "Price",
+                "value": "Free"
+              }
+            ],
+            "letter": "M"
+          },
+          {
+            "id": "notes",
+            "title": "Notes",
+            "line": "Write things down.",
+            "rows": [
+              {
+                "label": "Price",
+                "value": "Paid"
+              }
+            ],
+            "letter": "N"
+          }
+        ],
+        "picked": "mail"
+      }
+    },
+    "LiveActivity": {
+      "props": {
+        "snapshot": {
+          "kind": "build",
+          "seconds": 12,
+          "title": "Build",
+          "project": "app-starter",
+          "number": 60,
+          "unit": "%",
+          "status": "Compiling",
+          "detail": "Release v0.8.2",
+          "progress": 60,
+          "stage": 1,
+          "complete": false,
+          "points": [
+            28,
+            34,
+            31,
+            44,
+            39,
+            52,
+            48,
+            57,
+            62,
+            59,
+            73,
+            78,
+            74,
+            86,
+            91
+          ],
+          "people": [],
+          "rows": [
+            {
+              "id": "types",
+              "label": "Types",
+              "value": "Passed",
+              "active": true
+            },
+            {
+              "id": "build",
+              "label": "Build",
+              "value": "Running",
+              "active": true
+            },
+            {
+              "id": "tests",
+              "label": "Tests",
+              "value": "Queued",
+              "active": false
+            }
+          ]
+        },
+        "kind": "build",
+        "group": "builds"
+      }
+    },
+    "LiveNotification": {
+      "props": {
+        "snapshot": {
+          "kind": "sync",
+          "seconds": 6,
+          "title": "Everything in sync",
+          "project": "Brand library",
+          "number": 24,
+          "unit": "files synced",
+          "status": "Syncing your changes",
+          "detail": "Across your workspace.",
+          "progress": 50,
+          "stage": 0,
+          "complete": false,
+          "points": [
+            28,
+            34,
+            31,
+            44,
+            39,
+            52,
+            48,
+            57,
+            62,
+            59,
+            73,
+            78,
+            74,
+            86,
+            91
+          ],
+          "people": [],
+          "rows": [
+            {
+              "id": "tokens",
+              "label": "theme.css",
+              "value": "Updated",
+              "active": true
+            },
+            {
+              "id": "marks",
+              "label": "logo.svg",
+              "value": "Saved",
+              "active": false
+            }
+          ]
+        },
+        "kind": "sync",
+        "autoplay": false
+      }
+    },
+    "LiveWidget": {
+      "props": {
+        "snapshot": {
+          "kind": "build",
+          "seconds": 12,
+          "title": "Build",
+          "project": "app-starter",
+          "number": 60,
+          "unit": "%",
+          "status": "Compiling",
+          "detail": "Release v0.8.2",
+          "progress": 60,
+          "stage": 1,
+          "complete": false,
+          "points": [
+            28,
+            34,
+            31,
+            44,
+            39,
+            52,
+            48,
+            57,
+            62,
+            59,
+            73,
+            78,
+            74,
+            86,
+            91
+          ],
+          "people": [],
+          "rows": [
+            {
+              "id": "types",
+              "label": "Types",
+              "value": "Passed",
+              "active": true
+            },
+            {
+              "id": "build",
+              "label": "Build",
+              "value": "Running",
+              "active": true
+            },
+            {
+              "id": "tests",
+              "label": "Tests",
+              "value": "Queued",
+              "active": false
+            }
+          ]
+        },
+        "kind": "build",
+        "presentation": "widget"
+      }
+    },
+    "LiveDemo": {
+      "props": {
+        "kind": "build",
+        "placement": "all",
+        "autoplay": false
+      }
+    },
+    "LivePages": {
+      "props": {
+        "variant": "overview",
+        "autoplay": false,
+        "links": [
+          {
+            "label": "Live cards",
+            "href": "/live",
+            "value": "overview"
+          },
+          {
+            "label": "Product page",
+            "href": "/live/product",
+            "value": "product"
+          }
+        ],
+        "wordmark": "Brand"
+      }
+    },
+    "LiveBentoCard": {
+      "props": {
+        "items": [
+          {
+            "id": "one",
+            "type": "text",
+            "title": "Ship faster",
+            "body": "Plain words about the first scene."
+          },
+          {
+            "id": "two",
+            "type": "text",
+            "title": "Stay in sync",
+            "body": "Plain words about the second scene.",
+            "detail": "Two lines of detail"
+          }
+        ],
+        "label": "Highlights",
+        "autoplay": false
+      }
+    },
+    "MaterialText": {
+      "props": {
+        "look": {
+          "text": "Brand"
+        }
+      }
+    },
+    "DocsReference": {
+      "props": {
+        "prefix": "docs",
+        "here": "",
+        "offset": 0,
+        "site": {
+          "product": "Example kit",
+          "base": "https://example.com",
+          "github": "https://github.com/example/kit",
+          "start": "index",
+          "order": [
+            "index",
+            "install"
+          ],
+          "menu": [
+            {
+              "group": null,
+              "pages": [
+                {
+                  "title": "Welcome",
+                  "key": "index"
+                }
+              ]
+            },
+            {
+              "group": "Setup",
+              "pages": [
+                {
+                  "title": "Install",
+                  "key": "install"
+                }
+              ]
+            }
+          ],
+          "pages": {
+            "index": {
+              "key": "index",
+              "title": "Welcome",
+              "group": null,
+              "desc": "What the kit is and who it is for.",
+              "blocks": [
+                {
+                  "kind": "p",
+                  "html": "The kit gives every site one set of pieces."
+                },
+                {
+                  "kind": "h2",
+                  "id": "start",
+                  "text": "Start here"
+                }
+              ]
+            },
+            "install": {
+              "key": "install",
+              "title": "Install",
+              "group": "Setup",
+              "desc": "Add the kit to a project.",
+              "blocks": [
+                {
+                  "kind": "h2",
+                  "id": "steps",
+                  "text": "Steps"
+                },
+                {
+                  "kind": "p",
+                  "html": "Run the install command."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "DocsNav": {
+      "props": {
+        "current": "install",
+        "query": "",
+        "menu": [
+          {
+            "group": null,
+            "pages": [
+              {
+                "title": "Changelog",
+                "href": "https://example.com/changelog"
+              }
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              {
+                "title": "Discussions",
+                "href": "https://example.com/discussions"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "DocsBlocks": {
+      "props": {
+        "prefix": "docs",
+        "blocks": [
+          {
+            "kind": "h2",
+            "id": "install",
+            "text": "Install"
+          },
+          {
+            "kind": "code",
+            "files": [
+              {
+                "label": "Terminal",
+                "lang": "bash",
+                "code": "bun add example"
+              }
+            ]
+          },
+          {
+            "kind": "h3",
+            "id": "usage",
+            "text": "Usage"
+          },
+          {
+            "kind": "hr"
+          },
+          {
+            "kind": "aside",
+            "tone": "note",
+            "title": "Note",
+            "blocks": [
+              {
+                "kind": "h3",
+                "id": "note",
+                "text": "Heads up"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ContactDirect": {
+      "props": {
+        "data": {
+          "title": "Talk to us",
+          "lede": "Send a short note and we reply within two working days.",
+          "pick": "Pick the channel that suits you.",
+          "replies": "We reply within two working days.",
+          "person": {
+            "name": "Ada Lovelace",
+            "role": "Founder",
+            "years": "12 years",
+            "cv": "/cv",
+            "status": "Available for new work"
+          },
+          "channels": [
+            {
+              "name": "Email",
+              "summary": "For longer questions.",
+              "href": "mailto:hello@example.com",
+              "platform": "mail",
+              "handle": "hello@example.com"
+            },
+            {
+              "name": "X",
+              "summary": "For quick replies.",
+              "href": "https://x.com/example",
+              "platform": "x",
+              "handle": "@example",
+              "oxide": true
+            }
+          ],
+          "how": {
+            "kicker": "How it works",
+            "title": "Three steps",
+            "accent": "steps",
+            "eyebrow": "Booking",
+            "seed": "book",
+            "back": {
+              "title": "Back to the start",
+              "body": "Start again from the first step."
+            },
+            "steps": [
+              {
+                "n": "01",
+                "label": "Step one",
+                "title": "Write a note",
+                "body": "Tell us what you need.",
+                "meta": [
+                  "2 minutes",
+                  "Any time"
+                ],
+                "doc": {
+                  "title": "Note",
+                  "art": "lanes",
+                  "tone": "oxide"
+                }
+              },
+              {
+                "n": "02",
+                "label": "Step two",
+                "title": "Get a reply",
+                "body": "We answer with a plan.",
+                "meta": [
+                  "2 days",
+                  "Email"
+                ],
+                "doc": {
+                  "title": "Reply",
+                  "art": "rings",
+                  "tone": "ink"
+                }
+              }
+            ]
+          },
+          "facts": {
+            "kicker": "Facts",
+            "seed": "facts",
+            "items": [
+              {
+                "value": "2 days",
+                "label": "Typical reply time",
+                "oxide": true
+              },
+              {
+                "value": "40+",
+                "label": "Projects shipped"
+              }
+            ]
+          },
+          "faq": {
+            "kicker": "Questions",
+            "title": "Common questions",
+            "lede": "Short answers to what people ask first.",
+            "items": [
+              {
+                "q": "Is it free?",
+                "a": "The first call is free."
+              },
+              {
+                "q": "Where are you based?",
+                "a": "We work remotely."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "AboutEssay": {
+      "props": {
+        "data": {
+          "title": "An example, deliberately small.",
+          "accent": "deliberately small.",
+          "lede": "Example copy: one honest paragraph on what this is, who it is for, and what it is not. Replace every word on this page.",
+          "believe": {
+            "kicker": "› What we believe",
+            "title": "A small philosophy, repeated daily.",
+            "lead": {
+              "before": "Example copy: the shortest path to good software is ",
+              "hit": "a few people who care, on real problems, long enough to see the work through.",
+              "after": " Everything else follows."
+            },
+            "paragraphs": [
+              "We stay small on purpose. Example copy: what that costs, and why it is worth it.",
+              "We pick tools for the job, not for the brand. Example copy: one tool you chose and one you did not.",
+              "We write things down. Example copy: the document that outlives whoever wrote it."
+            ]
+          },
+          "commitments": {
+            "kicker": "› Principles",
+            "title": "Six commitments, in priority order.",
+            "seed": "example commitments",
+            "items": [
+              {
+                "n": "01",
+                "title": "Ship it for real.",
+                "body": "Example copy: one sentence on what this commitment means in practice."
+              },
+              {
+                "n": "02",
+                "title": "The boring choice, usually.",
+                "body": "Example copy: one sentence on what this commitment means in practice."
+              },
+              {
+                "n": "03",
+                "title": "Types at every boundary.",
+                "body": "Example copy: one sentence on what this commitment means in practice."
+              },
+              {
+                "n": "04",
+                "title": "Performance is a feature.",
+                "body": "Example copy: one sentence on what this commitment means in practice."
+              },
+              {
+                "n": "05",
+                "title": "Async by default.",
+                "body": "Example copy: one sentence on what this commitment means in practice."
+              },
+              {
+                "n": "06",
+                "title": "Leave it better.",
+                "body": "Example copy: one sentence on what this commitment means in practice."
+              }
+            ]
+          },
+          "stack": {
+            "kicker": "› Stack",
+            "title": "What we work in.",
+            "aside": "example list, the tools used daily",
+            "foot": "Example copy: if a project needs something outside this list, say so.",
+            "items": [
+              {
+                "n": "01",
+                "name": "Front end",
+                "title": "Example UIs that last.",
+                "dek": "Example copy: one sentence on how this part is done.",
+                "art": "webview",
+                "tools": [
+                  "Svelte",
+                  "Astro",
+                  "TypeScript",
+                  "Tailwind"
+                ]
+              },
+              {
+                "n": "02",
+                "name": "Back end",
+                "title": "Example systems that stay boring.",
+                "dek": "Example copy: one sentence on how this part is done.",
+                "art": "database",
+                "tools": [
+                  "Rust",
+                  "Bun",
+                  "Postgres",
+                  "SQLite"
+                ]
+              },
+              {
+                "n": "03",
+                "name": "Desktop",
+                "title": "Example apps that respect the OS.",
+                "dek": "Example copy: one sentence on how this part is done.",
+                "art": "native",
+                "tools": [
+                  "Tauri",
+                  "Rust"
+                ]
+              }
+            ]
+          },
+          "who": {
+            "kicker": "› Who",
+            "title": "Named, accountable, reachable.",
+            "body": "Example copy: who is behind this, in their own words, and why the person you talk to is the person who does the work.",
+            "bio": "Example copy: one line about the person.",
+            "links": {
+              "work": "See the code shipped",
+              "cv": "Read the long version on the CV"
+            },
+            "rail": {
+              "kicker": "› Experience"
+            },
+            "roles": [
+              {
+                "org": "Example Co",
+                "role": "Example role",
+                "dates": "2018 – 2021",
+                "year": "2018",
+                "line": "Example copy: one line on what the role was."
+              },
+              {
+                "org": "Example Studio",
+                "role": "Example role",
+                "dates": "2021 – 2024",
+                "year": "2021",
+                "line": "Example copy: one line on what the role was."
+              },
+              {
+                "org": "Example Labs",
+                "role": "Example role",
+                "dates": "2024 – Present",
+                "year": "2024",
+                "line": "Example copy: one line on what the role is.",
+                "now": true
+              }
+            ]
+          },
+          "person": {
+            "name": "Example author",
+            "role": "Example role",
+            "years": "Example years",
+            "cv": "https://example.com",
+            "status": "Available · example status",
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com",
+                "icon": {
+                  "title": "GitHub",
+                  "slug": "github",
+                  "svg": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>GitHub</title><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>",
+                  "path": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
+                  "source": "https://github.com/logos",
+                  "hex": "181717",
+                  "guidelines": "https://github.com/logos"
+                }
+              },
+              {
+                "label": "X",
+                "href": "https://x.com",
+                "icon": {
+                  "title": "X",
+                  "slug": "x",
+                  "svg": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>X</title><path d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg>",
+                  "path": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
+                  "source": "https://x.com",
+                  "hex": "000000",
+                  "guidelines": "https://about.x.com/en/who-we-are/brand-toolkit"
+                }
+              },
+              {
+                "label": "LinkedIn",
+                "href": "https://linkedin.com",
+                "icon": {
+                  "path": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "BookSteps": {
+      "props": {
+        "data": {
+          "kicker": "How it works",
+          "title": "Three steps to ship",
+          "accent": "ship",
+          "eyebrow": "Start here",
+          "seed": "book-steps-example",
+          "back": {
+            "title": "Why it works",
+            "body": "Each step builds on the last one."
+          },
+          "steps": [
+            {
+              "n": "01",
+              "label": "Plan",
+              "title": "Plan the work",
+              "body": "Write down what the release needs.",
+              "meta": [
+                "Day 1",
+                "Short"
+              ],
+              "doc": {
+                "title": "Plan",
+                "art": "lanes",
+                "tone": "oxide"
+              }
+            },
+            {
+              "n": "02",
+              "label": "Build",
+              "title": "Build it",
+              "body": "Ship the change behind a flag.",
+              "meta": [
+                "Day 2",
+                "Medium"
+              ],
+              "doc": {
+                "title": "Build",
+                "art": "bars",
+                "tone": "ink"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "CommitmentCards": {
+      "props": {
+        "data": {
+          "kicker": "› Principles",
+          "title": "Six commitments, in priority order.",
+          "seed": "example commitments",
+          "items": [
+            {
+              "n": "01",
+              "title": "Ship it for real.",
+              "body": "Example copy: one sentence on what this commitment means in practice."
+            },
+            {
+              "n": "02",
+              "title": "The boring choice, usually.",
+              "body": "Example copy: one sentence on what this commitment means in practice."
+            },
+            {
+              "n": "03",
+              "title": "Types at every boundary.",
+              "body": "Example copy: one sentence on what this commitment means in practice."
+            },
+            {
+              "n": "04",
+              "title": "Performance is a feature.",
+              "body": "Example copy: one sentence on what this commitment means in practice."
+            },
+            {
+              "n": "05",
+              "title": "Async by default.",
+              "body": "Example copy: one sentence on what this commitment means in practice."
+            },
+            {
+              "n": "06",
+              "title": "Leave it better.",
+              "body": "Example copy: one sentence on what this commitment means in practice."
+            }
+          ]
+        }
+      }
+    },
+    "Book": {
+      "props": {
+        "title": "Field notes",
+        "eyebrow": "Guide",
+        "note": "2026 edition",
+        "tone": "oxide",
+        "depth": 11,
+        "rest": [
+          5,
+          28
+        ],
+        "turned": false,
+        "label": "Turn the book over"
+      }
+    },
+    "ExperienceRail": {
+      "props": {
+        "kicker": "Experience",
+        "roles": [
+          {
+            "org": "Acme",
+            "role": "Engineer",
+            "dates": "2020 to 2023",
+            "year": "2020",
+            "line": "Built the design system.",
+            "now": false
+          },
+          {
+            "org": "Brand",
+            "role": "Lead",
+            "dates": "2024 to now",
+            "year": "2024",
+            "line": "Runs the kit.",
+            "now": true
+          }
+        ]
+      }
+    },
+    "LegalPage": {
+      "props": {
+        "docs": [
+          {
+            "id": "privacy",
+            "tab": "Privacy",
+            "title": [
+              "Privacy",
+              " policy"
+            ],
+            "updated": "2026-05-20",
+            "short": "What we collect, why, and how to ask about it.",
+            "sections": [
+              {
+                "id": "scope",
+                "title": "Scope",
+                "blocks": [
+                  [
+                    "p",
+                    "This policy covers the kit's website and docs."
+                  ]
+                ]
+              },
+              {
+                "id": "data",
+                "title": "Data we collect",
+                "blocks": [
+                  [
+                    "ul",
+                    [
+                      "Page views, counted without cookies.",
+                      "Email, only if you send it."
+                    ]
+                  ]
+                ]
+              }
+            ],
+            "other": "Read the terms",
+            "history": "https://github.com/example/kit/commits/main/PRIVACY.md",
+            "close": {
+              "label": "Ask on GitHub",
+              "href": "https://github.com/example/kit/issues"
+            },
+            "ask": "Questions about this policy?"
+          },
+          {
+            "id": "terms",
+            "tab": "Terms",
+            "title": [
+              "Terms",
+              " of use"
+            ],
+            "updated": "2026-05-20",
+            "short": "The rules for using the kit and its docs.",
+            "sections": [
+              {
+                "id": "use",
+                "title": "Use",
+                "blocks": [
+                  [
+                    "p",
+                    "Use the kit under its license."
+                  ]
+                ]
+              }
+            ],
+            "other": "Read the privacy policy",
+            "history": "https://github.com/example/kit/commits/main/TERMS.md",
+            "close": {
+              "label": "Ask on GitHub",
+              "href": "https://github.com/example/kit/issues"
+            },
+            "ask": "Questions about these terms?"
+          }
+        ]
+      }
+    },
+    "CvPage": {
+      "props": {
+        "data": {
+          "site": "example.com",
+          "updated": "Updated December 2026",
+          "name": "Ada Lovelace",
+          "role": "Designer and engineer",
+          "about": [
+            "I design and build small, calm products.",
+            "I work with teams that ship every week."
+          ],
+          "contact": [
+            {
+              "id": "email",
+              "label": "hello@example.com",
+              "href": "mailto:hello@example.com"
+            },
+            {
+              "id": "linkedin",
+              "label": "LinkedIn",
+              "href": "https://www.linkedin.com/in/example"
+            }
+          ],
+          "download": {
+            "title": "Download",
+            "files": [
+              [
+                "PDF",
+                "/cv.pdf"
+              ]
+            ]
+          },
+          "skills": [
+            {
+              "group": "Design",
+              "items": [
+                "Layout",
+                "Type"
+              ]
+            },
+            {
+              "group": "Code",
+              "items": [
+                "TypeScript",
+                "Astro"
+              ]
+            }
+          ],
+          "span": "2018 to 2026",
+          "roles": [
+            {
+              "org": "Example Labs",
+              "type": "Full time",
+              "tone": "blue",
+              "role": "Lead engineer",
+              "dates": "2023 to now",
+              "now": true,
+              "stack": [
+                "TypeScript",
+                "Astro"
+              ],
+              "lines": [
+                "Led the move to a shared design kit.",
+                "Cut page weight by half."
+              ]
+            }
+          ],
+          "counts": [
+            [
+              "Open Source",
+              "open source"
+            ]
+          ],
+          "projects": [
+            {
+              "title": "Notes app",
+              "kind": "Open Source",
+              "category": "Product",
+              "art": "lanes",
+              "links": [
+                [
+                  "Web",
+                  "https://example.com/notes"
+                ]
+              ]
+            }
+          ],
+          "legal": "Printed from example.com."
+        }
+      }
+    },
+    "Section": {
+      "props": {
+        "width": "wide",
+        "band": "gray",
+        "title": "Plans for every team",
+        "accent": "every team",
+        "kicker": "Pricing",
+        "lede": "Pick the plan that fits how you work.",
+        "layout": "split",
+        "more": {
+          "label": "See all plans",
+          "href": "/pricing"
+        },
+        "rule": true
+      }
+    },
+    "BackLink": {
+      "props": {
+        "href": "/blog"
+      }
+    },
+    "ThemedImage": {
+      "props": {
+        "image": {
+          "src": "/images/example.png",
+          "alt": "A sketch of the product",
+          "width": 640,
+          "height": 400
+        }
+      }
+    },
+    "NewsletterBand": {
+      "props": {
+        "lede": "One short letter a month, with what we shipped and what we learned.",
+        "form": false
+      }
+    },
+    "LegalDocument": {
+      "props": {
+        "doc": {
+          "id": "privacy",
+          "title": "Privacy",
+          "accent": "policy",
+          "updated": "2026-05-20",
+          "lede": "What we collect, why, and how to ask about it.",
+          "sections": [
+            {
+              "id": "scope",
+              "title": "Scope",
+              "blocks": [
+                [
+                  "p",
+                  "This policy covers the kit's website and docs."
+                ]
+              ]
+            },
+            {
+              "id": "data-we-collect",
+              "title": "Data we collect",
+              "blocks": [
+                [
+                  "ul",
+                  [
+                    "Page views, counted without cookies.",
+                    "Email, only if you send it."
+                  ]
+                ]
+              ]
+            }
+          ],
+          "history": "https://github.com/example/kit/commits/main/PRIVACY.md",
+          "ask": "Questions about this policy?",
+          "close": {
+            "label": "Ask on GitHub",
+            "href": "https://github.com/example/kit/issues"
+          }
+        }
+      }
+    },
+    "NewsletterForm": {
+      "props": {
+        "variant": "stacked",
+        "label": "Email address",
+        "submit": "Subscribe",
+        "config": {
+          "action": "/api/subscribe",
+          "mode": "json",
+          "note": "One email a month. Unsubscribe at any time."
+        }
+      }
+    },
+    "SocialIcon": {
+      "props": {
+        "platform": "github",
+        "label": "GitHub"
+      }
+    },
+    "ThemeInit": {
       "props": {}
     }
   }

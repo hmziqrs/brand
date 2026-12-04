@@ -45,8 +45,8 @@ const providerStyle = typeof style === "string" ? style : { "--sidebar-width": s
   persistenceStorage={persistenceStorage}
   persistenceMaxAge={persistenceMaxAge}
   style={providerStyle}
-  {...rest}
   data-slot="sidebar-provider"
+  {...rest}
 >
   <slot />
 </SidebarPrimitive.Provider>

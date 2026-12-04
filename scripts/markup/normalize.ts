@@ -24,6 +24,10 @@ const CLEARED_ATTRS = new Set(["aria-describedby", "aria-labelledby", "aria-cont
 const GENERATED_ID = /(?:^|[\s:_-])(?:astro|svelte|bits|uid|ssr)-[a-z0-9]{4,}(?=$|[\s:_-])|:r[0-9a-z]+:/i;
 const HEADING = /^h[1-6]$/;
 
+const STOCK_CLOSED = /^(tooltip-(portal|positioner|content|arrow)|dropdown(-menu)?-(portal|content|sub-portal|sub-content)|sidebar-mobile(-content)?|sheet|alert-dialog-(backdrop|content))$/;
+const STOCK_WRAPPER = /^(tooltip|tooltip-trigger|dropdown|dropdown-trigger|dropdown-menu-trigger|sidebar-provider|navigation-menu-list|checkbox-indicator|sidebar-menu-button|floating-root|alert-dialog|alert-dialog-trigger|input-otp-(group|slot|separator))$/;
+const STOCK_CONTROL: Record<string, string> = { switch: "switch", "switch-wrapper": "switch", checkbox: "checkbox", "checkbox-wrapper": "checkbox" };
+
 function attributes(attrs: Attr[]): Map<string, string> {
 	const out = new Map<string, string>();
 	for (const { name, value } of attrs) {
@@ -98,15 +102,23 @@ function visitElement(node: Node, hidden: boolean, out: Lists): void {
 	const attrs = attributes(node.attrs ?? []);
 
 	const name = attrs.get("data-slot") ?? attrs.get("data-part");
-	if (name !== undefined) {
-		const variant = attrs.get("data-variant");
+	if (name !== undefined && STOCK_CLOSED.test(name)) return;
+	if (name !== undefined && STOCK_CONTROL[name]) {
+		out.slots.push(STOCK_CONTROL[name]);
+		out.roles.push(STOCK_CONTROL[name]);
+		return;
+	}
+	if (name !== undefined && !STOCK_WRAPPER.test(name)) {
+		const raw = attrs.get("data-variant");
+		const variant = name === "button" && raw === "default" ? "primary" : raw;
 		out.slots.push(variant ? `${name}[${variant}]` : name);
 	}
+	const inert = hidden || attrs.get("aria-hidden") === "true";
 	const role = roleOf(tag, attrs);
-	if (role) out.roles.push(role);
-	if (HEADING.test(tag)) out.headings.push(tag);
+	if (role && !inert) out.roles.push(role);
+	if (HEADING.test(tag) && !inert) out.headings.push(tag);
 
-	visitChildren(node, hidden || attrs.get("aria-hidden") === "true", out);
+	visitChildren(node, inert, out);
 }
 
 export function normalize(html: string): Lists {

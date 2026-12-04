@@ -2,7 +2,8 @@
 import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { isoDate } from "@hmziq/brand-core/format";
-import { legalContents, legalSectionId, type LegalDocument } from "@hmziq/brand-core/legal-page";
+import { legalContents, legalSectionId } from "@hmziq/brand-core/legal-page";
+import type { LegalDocumentProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
@@ -15,20 +16,7 @@ import PostContents from "./post-contents.astro";
 import LegalSection from "./legal-section.astro";
 import RichBlocks from "./rich-blocks.astro";
 
-type Props = Omit<
-  Root<
-    "section",
-    {
-      /** The document: title, when it changed, the short version, its sections and closing lines. */
-      doc: LegalDocument;
-      /** The paragraph under the title (the page's description). The document's own `doc.lede` is the short version box. */
-      lede?: string;
-      /** The line under the title; default the site's `strings.legal.updated` ("Last updated") and the date. */
-      note?: string;
-    }
-  >,
-  "title"
->;
+type Props = Omit<Root<"section", LegalDocumentProps>, "title">;
 
 const { doc, lede, note, class: className, ...rest } = Astro.props;
 

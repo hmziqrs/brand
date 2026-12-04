@@ -182,7 +182,7 @@
 	<div class="ml-auto flex items-center gap-2 md:ml-0">
 		{@render extra?.()}
 		{#if github}
-			<a href={github} aria-label={t.nav.github} class="hidden size-9 place-items-center rounded-md text-muted-foreground hover:text-foreground sm:grid"><BrandIcon icon={siGithub} class="size-4" /></a>
+			<ButtonLink href={github} variant="outline" size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}><BrandIcon icon={siGithub} class="size-4" />{t.nav.github}</ButtonLink>
 		{/if}
 		{#if secondary}<ButtonLink href={secondary.href} variant="ghost" size="sm" class="hidden sm:inline-flex">{secondary.label}</ButtonLink>{/if}
 		{#if barCta}<ButtonLink href={barCta.href} size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}>{barCta.label}</ButtonLink>{/if}
@@ -196,7 +196,7 @@
 				data-slot="nav-bar-phone"
 				class={cn(
 					"absolute inset-x-0 top-full overflow-y-auto bg-background text-foreground",
-					variant === "floating" ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-2xl border" : "max-h-[calc(100dvh-4rem)] border-b",
+					variant === "floating" ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-2xl border" : "max-h-[calc(100dvh-4.75rem)] border-b",
 				)}
 			>
 				<div class={cn("mx-auto w-full", variant === "floating" ? "px-5" : "px-6", variant !== "floating" && "max-w-[82rem]")}>
@@ -246,8 +246,8 @@
 	</div>
 {:else if variant === "centered"}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 border-b bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
-		<Container size="wide" class={cn("grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
+	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
+		<Container size="wide" class={cn("grid h-19 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
 			<div class="min-w-0">{@render nav(links.slice(0, half), align)}</div>
 			{@render brand()}
 			<div class="flex items-center justify-end gap-2">
@@ -258,8 +258,8 @@
 	</header>
 {:else}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 border-b bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
-		<Container size="wide" class={cn("flex h-16 items-center gap-6", rowClass)}>
+	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
+		<Container size="wide" class={cn("flex h-19 items-center gap-6", rowClass)}>
 			{@render brand()}
 			<div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>{@render nav(links, align)}</div>
 			{@render actions()}

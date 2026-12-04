@@ -28,8 +28,8 @@
 	<div class="flex flex-1 flex-col p-6">
 		<h3 class="text-xl md:text-2xl leading-tight font-medium tracking-[-0.02em]">{tier.name}</h3>
 		<p class="mt-2 text-sm leading-snug text-foreground/85 lg:min-h-[4.1em]">{tier.for}</p>
-		<p class="mt-6 text-5xl leading-none font-medium tracking-[-0.045em] tabular-nums">{tier.amount[mode]}</p>
-		<p class="mt-3 text-sm leading-snug lg:min-h-[2.7em]"><span class="text-foreground">{tier.unit[mode]}</span> <span class="text-muted-foreground">· {tier.note[mode]}</span></p>
+		<p class="mt-6 text-5xl leading-none font-medium tracking-[-0.045em] tabular-nums">{#each tier.amount as a, i (i)}<span data-at={String(i)} hidden={i !== mode}>{a}</span>{/each}</p>
+		<p class="mt-3 text-sm leading-snug lg:min-h-[2.7em]">{#each tier.unit as u, i (i)}<span data-at={String(i)} hidden={i !== mode}><span class="text-foreground">{u}</span> <span class="text-muted-foreground">· {tier.note[i]}</span></span>{/each}</p>
 		<ButtonLink {href} size="lg" variant={tier.pick ? "default" : "outline"} class="mt-6 w-full">{tier.cta}</ButtonLink>
 		<CheckList items={tier.items} class="mt-6 border-t border-border pt-6 [&>li]:text-sm [&>li]:text-foreground/85" />
 	</div>

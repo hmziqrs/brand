@@ -62,7 +62,7 @@
 
 <div data-slot="release-desk" class={cn("pb-24 md:pb-32", className)}>
 	<ProductHero {title} {accent} {lede}>
-		{#snippet eyebrow()}{#if latestLine && latest}<p class={type.small}>{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
+		{#snippet eyebrow()}{#if latestLine && latest}<p data-slot="release-latest" class={type.small}>{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
 		{#snippet stage()}<MaterialWash {preset} />{/snippet}
 		{#snippet visual()}
 			<DragWindow title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ml-auto lg:max-w-[40rem]">
@@ -93,9 +93,7 @@
 				</li>
 			{/each}
 		</ol>
-		{#if !list.length}
-			<p class="border-t border-border pt-8 text-lg text-foreground">{t.changelog.empty} “{query}”{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}.</p>
-		{/if}
+		<p data-release-empty data-in-words={t.changelog.in} hidden={list.length > 0} class="border-t border-border pt-8 text-lg text-foreground">{t.changelog.empty} “<span data-q>{query}</span>”<span data-in>{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}</span>.</p>
 
 		{#if links?.length}
 			<div class="flex flex-wrap gap-3 border-t border-border pt-10">

@@ -1,6 +1,7 @@
 import type { ChangeRelease, ChangeSpots } from "../changelog";
 import type { AboutEssayData, AuthProvider, BookStepsData, BookTone, CatalogItem, ChangeKind, ChannelData, CodeLanguage, CommitmentsData, ContactDirectData, Crumb, ExperienceRole, FlowStepData, NewsletterMessage, PersonalSocialLink, PictureItem, PostSection, PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier, ProjectRow, ReleaseInstaller, ReleasePictureInfo, ReleaseStep, RowActionItem, SiteHeadImage, StepCard, Surface, TerminalLineData, TopicTone } from "../data";
 import type { HeadPage, HeadTwitter } from "../head";
+import type { LegalDocument } from "../legal-page";
 import type { LineArtKind } from "../motion/line-art";
 import type { ShaderRecipe } from "../shaders/catalog";
 import type { SocialPlatform } from "../social";
@@ -689,4 +690,13 @@ export type ThemedImageProps = {
 
 export type FlowStepsProps = {
   steps: FlowStepData[];
+};
+
+export type LegalDocumentProps = {
+  /** The document: title, when it changed, the short version, its sections and closing lines. */
+  doc: LegalDocument;
+  /** The paragraph under the title (the page's description). The document's own `doc.lede` is the short version box. */
+  lede?: string;
+  /** The line under the title; default the site's `strings.legal.updated` ("Last updated") and the date. */
+  note?: string;
 };

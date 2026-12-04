@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fill } from "@hmziq/brand-core/strings";
 	import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms } from "@hmziq/brand-core/social";
-	import { focusRing } from "@hmziq/brand-core/recipes";
+	import { focusRing, type } from "@hmziq/brand-core/recipes";
 	import { brandSite, brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
 	import LinkBar from "$brand/blocks/site/link-bar.svelte";
@@ -52,10 +52,10 @@
 
 {#if variant === "bar"}
 	<div data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
-		<h3 class="text-sm font-medium text-muted-foreground">{label}</h3>
+		<p class={type.label}>{label}</p>
 		<LinkBar {url} />
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="mr-2 text-sm text-muted-foreground">{more}</span>
+			<span class={cn("mr-2", type.small)}>{more}</span>
 			{#each networks as n (n.platform)}
 				<a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
 					<SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />

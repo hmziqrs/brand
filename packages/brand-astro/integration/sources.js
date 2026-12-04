@@ -35,6 +35,7 @@ export function createSources({ root, srcDir, codegenDir, css, extra, roots, ali
   const save = (/** @type {string[]} */ lines) => {
     const text = `${HEADER}\n${lines.join("\n")}\n`;
     if (existsSync(file) && readFileSync(file, "utf8") === text) return false;
+    mkdirSync(codegenDir, { recursive: true });
     writeFileSync(file, text);
     return true;
   };
@@ -108,6 +109,10 @@ export function sourcesPlugin({ state, srcDir, command }) {
       server.watcher.on("add", rescan);
       server.watcher.on("change", rescan);
       server.watcher.on("unlink", rescan);
+      server.middlewares.use((/** @type {unknown} */ _req, /** @type {unknown} */ _res, /** @type {() => void} */ next) => {
+        if (!existsSync(state.file)) state.write();
+        next();
+      });
     },
   };
 }

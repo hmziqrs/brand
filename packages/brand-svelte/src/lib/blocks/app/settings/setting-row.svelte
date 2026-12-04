@@ -42,6 +42,8 @@
 		const timer = setTimeout(() => (savedVisible = false), 2000);
 		return () => clearTimeout(timer);
 	});
+
+	const shown = $derived(status === "saved" && !savedVisible ? "idle" : status);
 </script>
 
 {#snippet labelContent()}
@@ -73,31 +75,24 @@
 {/snippet}
 
 {#snippet saveStatus()}
-	{#if status === "saving"}
-		<span role="status" class="inline-flex items-center gap-2 text-sm text-muted-foreground">
-			<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-			<span class="sr-only">Saving</span>
-		</span>
-	{:else if status === "saved" && savedVisible}
-		<span role="status" class="inline-flex items-center gap-2 text-sm text-success">
-			<Marker filled class="text-success" />
-			Saved
-		</span>
-	{/if}
+	<span data-save-status="saving" role="status" class="hidden group-data-[status=saving]/row:inline-flex items-center gap-2 text-sm text-muted-foreground">
+		<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+		<span class="sr-only">Saving</span>
+	</span>
+	<span data-save-status="saved" role="status" class="hidden group-data-[status=saved]/row:inline-flex items-center gap-2 text-sm text-success">
+		<Marker filled class="text-success" />
+		Saved
+	</span>
 {/snippet}
 
 {#snippet saveError()}
-	<p class="inline-flex flex-wrap items-center gap-2 text-sm text-destructive">
+	<p data-save-status="error" class="hidden group-data-[status=error]/row:inline-flex flex-wrap items-center gap-2 text-sm text-destructive">
 		Couldn't save.
-		{#if onRetry}
-			<Button type="button" variant="link" size="sm" class="h-auto p-0" onclick={onRetry}>
-				Try again
-			</Button>
-		{/if}
+		<Button type="button" variant="link" size="sm" class="h-auto p-0" onclick={onRetry}>Try again</Button>
 	</p>
 {/snippet}
 
-<div data-slot="setting-row" class={cn("px-4 py-4 sm:px-6", className)}>
+<div data-slot="setting-row" data-status={shown} class={cn("group/row px-4 py-4 sm:px-6", className)}>
 	{#if orientation === "horizontal"}
 		<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
 			<div class="flex min-w-0 flex-col gap-1">
@@ -105,14 +100,12 @@
 				{@render descriptionElement()}
 			</div>
 			<div class="flex min-w-0 flex-col items-start gap-2 sm:items-end">
-				<div class="flex flex-wrap items-center gap-3">
+				<div class="flex flex-wrap items-center">
 					{@render children()}
-					{#if status === "saving" || (status === "saved" && savedVisible)}
-						{@render saveStatus()}
-					{/if}
+					{@render saveStatus()}
 				</div>
 				{@render errorElement()}
-				{#if status === "error"}{@render saveError()}{/if}
+				{@render saveError()}
 			</div>
 		</div>
 	{:else}
@@ -121,11 +114,10 @@
 			{@render children()}
 			{@render descriptionElement()}
 			{@render errorElement()}
-			{#if status === "saving" || (status === "saved" && savedVisible)}
+			<div class="flex flex-wrap items-center">
 				{@render saveStatus()}
-			{:else if status === "error"}
 				{@render saveError()}
-			{/if}
+			</div>
 		</div>
 	{/if}
 </div>

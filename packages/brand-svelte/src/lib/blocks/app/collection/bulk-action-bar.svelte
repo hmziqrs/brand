@@ -54,10 +54,11 @@
 	<!-- Choosing everything hides the "Select all" button, so the focus it held would fall out of the
 	     bar; "Clear selection" takes it over.
 	-->
-	{#if total !== undefined && count < total && onSelectAll}
+	{#if total !== undefined}
 		<button
 			type="button"
 			onclick={selectAll}
+			hidden={count >= total}
 			class="rounded-md text-sm whitespace-nowrap text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			Select all {total}

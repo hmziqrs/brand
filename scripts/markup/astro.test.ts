@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-type Job = { name: string; file: string; props: Record<string, unknown> };
+type Job = { name: string; file: string; props: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string> };
 type Result = string | { error: string };
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -17,7 +17,8 @@ test("renders every markup job with the Astro container", async () => {
 	for (const job of jobs) {
 		try {
 			const { default: Component } = await import(job.file);
-			out[job.name] = await container.renderToString(Component, { props: job.props });
+			const functions = Object.fromEntries(Object.entries(job.functions ?? {}).map(([key, source]) => [key, (0, eval)(`(${source})`)]));
+			out[job.name] = await container.renderToString(Component, { props: { ...job.props, ...functions }, slots: job.slots ?? {} });
 		} catch (error) {
 			out[job.name] = { error: error instanceof Error ? error.message : String(error) };
 		}

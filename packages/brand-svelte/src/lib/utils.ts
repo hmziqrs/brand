@@ -19,8 +19,9 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?:
  * Turns a style object into the text Svelte's `style` attribute takes;
  * Svelte's element typings allow only a string there.
  */
-export function styleText(style: Record<string, string | undefined> | undefined): string | undefined {
+export function styleText(style: Record<string, string | undefined> | string | null | undefined): string | undefined {
 	if (!style) return undefined;
+	if (typeof style === "string") return style;
 	const kebab = (name: string) => (name.startsWith("--") ? name : name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`));
 	const text = Object.entries(style)
 		.filter(([, value]) => value !== undefined && value !== null && value !== "")

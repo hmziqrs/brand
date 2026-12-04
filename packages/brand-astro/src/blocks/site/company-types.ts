@@ -4,7 +4,7 @@ import type { Channel } from "#brand/blocks/content/types.ts";
 
 export type CompanyIcon = (props: Record<string, unknown>) => unknown;
 
-export type Commitment = CoreCommitment & { icon: CompanyIcon };
+export type Commitment = CoreCommitment & { icon?: CompanyIcon };
 
 export type CommitmentsData = Omit<CoreCommitmentsData, "items"> & { items: Commitment[] };
 

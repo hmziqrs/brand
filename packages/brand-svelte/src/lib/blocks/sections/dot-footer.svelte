@@ -3,6 +3,7 @@
 	import { brandSite } from "$brand/site.js";
 	import { footerCredit } from "$brand/components/footer-ui.js";
 	import Container from "$brand/blocks/site/container.svelte";
+	import Tag from "$brand/components/tag.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import PixelName from "$brand/components/pixel-name.svelte";
 	import FooterColumns from "$brand/components/footer-columns.svelte";
@@ -36,11 +37,7 @@
 					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 				</a>
 				<p class="max-w-[36ch] text-base leading-snug">{tagline}</p>
-				{#if status}
-					<span class="inline-flex items-center gap-2 self-start rounded-md border border-border px-3 py-1 text-sm font-medium">
-						<i class="size-2 rounded-full bg-green motion-safe:animate-pulse"></i>{status}
-					</span>
-				{/if}
+				{#if status}<Tag tone="green" marker class="self-start">{status}</Tag>{/if}
 			</div>
 			<FooterColumns {columns} />
 		</div>

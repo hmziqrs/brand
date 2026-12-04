@@ -75,8 +75,8 @@
 <div data-slot="scene" class={cn("relative", className)} {...rest}>
 	<div bind:this={host} aria-hidden="true" class="absolute inset-0"></div>
 	{#if sceneState === "off"}{@render fallback?.()}{/if}
-	{#if controls && sceneState === "moving"}
-		<Button variant="ghost" size="icon-sm" onclick={toggle} aria-label={paused ? "Play the animation" : "Pause the animation"} class="absolute right-0 bottom-0 text-muted-foreground">
+	{#if controls && !still}
+		<Button hidden={sceneState !== "moving"} variant="ghost" size="icon-sm" onclick={toggle} aria-label={paused ? "Play the animation" : "Pause the animation"} class="absolute right-0 bottom-0 text-muted-foreground">
 			{#if paused}<Play class="lucide" />{:else}<Pause class="lucide" />{/if}
 		</Button>
 	{/if}

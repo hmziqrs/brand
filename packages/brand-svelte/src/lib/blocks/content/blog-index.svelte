@@ -40,7 +40,7 @@
 
 <section data-slot="blog-index" data-all={all} class={cn("pt-14 pb-28 md:pt-20 md:pb-36", className)}>
 	<Container size="wide">
-		<PageIntro class="max-w-2xl" title={headline} lede={lede ? intro : undefined} />
+		<PageIntro title={typeof title === "string" ? title : headline} lede={typeof lede === "string" ? lede : lede ? intro : undefined} />
 	</Container>
 	<Container size="wide" class="mt-12">
 		<div class="mb-7 flex flex-wrap items-center gap-3">

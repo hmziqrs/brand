@@ -3,6 +3,7 @@
 	import { brandSite } from "$brand/site.js";
 	import { footerCredit } from "$brand/components/footer-ui.js";
 	import Container from "$brand/blocks/site/container.svelte";
+	import Tag from "$brand/components/tag.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import CommandBox from "$brand/components/command-box.svelte";
 	import HeatField from "$brand/components/heat-field.svelte";
@@ -41,11 +42,7 @@
 				</a>
 				<p class="max-w-[34ch] text-base leading-snug">{tagline}</p>
 				{#if command}<CommandBox {command} class="w-full max-w-sm bg-background" />{/if}
-				{#if status}
-					<a href={status.href} class="inline-flex items-center gap-2 self-start rounded-md border border-border px-3 py-1 text-sm font-medium transition-colors hover:border-primary motion-reduce:transition-none">
-						<i class="size-2 rounded-full bg-green"></i>{status.label}
-					</a>
-				{/if}
+				{#if status}<Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>{/if}
 			</div>
 			<FooterColumns {columns} />
 		</div>

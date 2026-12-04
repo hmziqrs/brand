@@ -89,19 +89,17 @@
 						aria-label={search.label}
 						placeholder={search.placeholder ?? "Search…"}
 						enterkeyhint="search"
-						class="pl-8 pr-8"
+						class="peer pl-8 pr-8"
 						onkeydown={onInputKeydown}
 					/>
-					{#if text}
-						<button
+					<button
 							type="button"
 							aria-label="Clear search"
 							onclick={() => applyNow("")}
-							class="absolute top-1/2 right-2 flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+							class="absolute top-1/2 right-2 flex size-5 peer-placeholder-shown:hidden -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
 						>
 							<X class="lucide size-4" aria-hidden="true" />
 						</button>
-					{/if}
 				</div>
 			{/if}
 			<div class="flex min-w-0 items-center gap-2 sm:flex-wrap max-sm:-mx-3 max-sm:overflow-x-auto max-sm:px-3">
@@ -118,10 +116,10 @@
 				<span class="flex items-center gap-2 sm:ml-auto">
 					{#if count}
 						<span class="flex items-center gap-2 text-sm whitespace-nowrap text-muted-foreground">
-							{#if busy}
+							<span class={busy ? undefined : "hidden"} data-busy-spinner>
 								<span class="sr-only" role="status">Updating results</span>
 								<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-							{/if}
+							</span>
 							{@render count()}
 						</span>
 					{/if}

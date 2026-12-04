@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { type } from '@hmziq/brand-core/recipes';
 	import { cvLatest, cvProjectItems, cvProjectsLine, cvRoleKey, type CvData } from '@hmziq/brand-core/cv-page';
-	import Mail from '@lucide/svelte/icons/mail';
 	import Printer from '@lucide/svelte/icons/printer';
 	import Download from '@lucide/svelte/icons/download';
 	import { socialIcon, type SocialPlatform } from '@hmziq/brand-core/social';
@@ -11,7 +10,7 @@
 	import { Button } from '$brand/ui/button/index.js';
 	import Tag from '$brand/components/tag.svelte';
 	import Marker from '$brand/components/marker.svelte';
-	import BrandIcon from '$brand/components/brand-icon.svelte';
+	import SocialIcon from '$brand/components/social-icon.svelte';
 	import PictureGrid from '$brand/components/picture-grid.svelte';
 	import ReleaseTimeline from '$brand/blocks/content/release-timeline.svelte';
 	import type { Release } from '$brand/blocks/content/types.js';
@@ -19,7 +18,8 @@
 
 	let { data: cv, class: className }: CvPageProps & { class?: string } = $props();
 
-	const glyphFor = (id: CvData['contact'][number]['id']) => socialIcon((id === 'email' ? 'mail' : id) as SocialPlatform);
+	const platformFor = (id: CvData['contact'][number]['id']): SocialPlatform => (id === 'email' ? 'mail' : id);
+	const named = (id: CvData['contact'][number]['id']) => socialIcon(platformFor(id)).kind === 'name';
 	const rail = $derived<Release[]>(cv.roles.map((r) => ({ v: cvRoleKey(r), date: '', groups: [] })));
 	const latest = $derived(cvLatest(cv.roles));
 	const projects = $derived(cvProjectItems(cv.projects));
@@ -35,7 +35,7 @@
 		</div>
 		<p class="-mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
 			<span class="text-base font-medium text-foreground">{x.role}</span>
-			<span class={x.now ? type.kicker : type.small}>{x.dates}</span>
+			<span class={cn('text-sm', x.now ? 'text-primary' : 'text-muted-foreground')}>{x.dates}</span>
 		</p>
 		<ul class="mt-1 flex max-w-[52rem] flex-col gap-3 print:gap-1">
 			{#each x.lines as line (line)}
@@ -51,27 +51,26 @@
 <div data-slot="cv-page" class={cn('cv pb-24 md:pb-32 print:pb-0', className)}>
 	<Container size="wide" class="grid items-start gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] print:grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)] print:gap-x-8 print:pt-0">
 		<header class="min-w-0">
-			<h1 class="text-title font-semibold text-foreground print:text-[30pt]">{cv.name}</h1>
+			<h1 class="text-title font-semibold text-foreground print:mt-2 print:text-[30pt]">{cv.name}</h1>
 			<p class="mt-6 text-lg font-medium text-foreground print:mt-2 print:text-[9pt]">{cv.role}</p>
+			<p class={cn(type.small, 'mt-2 print:mt-1 print:text-[8pt]')}>{cv.updated}</p>
 			<div class="mt-8 flex max-w-[44rem] flex-col gap-4 print:mt-3 print:gap-2">
 				{#each cv.about as p, i (i)}
 					<p class={cn('text-[clamp(1.125rem,1.5vw,1.3125rem)] leading-snug text-pretty print:text-[10pt]', i ? 'text-foreground/80' : 'text-foreground')}>{p}</p>
 				{/each}
 			</div>
-			<p class={cn('mt-6 print:mt-2', type.small)}>{cv.site} · {cv.updated}</p>
 		</header>
 
 		<aside aria-label="Contact" class="flex min-w-0 flex-col gap-8 lg:pt-10 print:gap-3 print:pt-6">
 			<ul class="flex flex-col">
 				{#each cv.contact as c (c.id)}
-					{@const glyph = glyphFor(c.id)}
 					<li>
 						<a href={c.href} target={c.id === 'email' ? undefined : '_blank'} rel="noreferrer" class="group flex items-center gap-3 border-b border-border py-3 text-base text-foreground transition-colors hover:text-primary motion-reduce:transition-none print:py-1 print:text-[9.5pt]">
-							{#if glyph.kind === 'name'}
+							{#if named(c.id)}
 								<span aria-hidden="true" class="size-8 shrink-0 print:size-5"></span>
 							{:else}
 								<span class="grid size-8 place-items-center rounded-full ring-1 ring-foreground/15 transition-shadow group-hover:ring-primary/60 motion-reduce:transition-none print:size-5 print:ring-0">
-									{#if glyph.kind === 'line'}<Mail class="lucide size-4" />{:else}<BrandIcon icon={{ path: glyph.path }} class={glyph.size} />{/if}
+									<SocialIcon platform={platformFor(c.id)} />
 								</span>
 							{/if}
 							{c.label}

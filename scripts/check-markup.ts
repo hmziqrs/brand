@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 import { renderSvelte } from "./markup/render-svelte.ts";
 import { LIST_NAMES, normalize, type Lists } from "./markup/normalize.ts";
 
-type Piece = { name: string; svelteFile: string; astroFile?: string };
-type Fixture = { props: Record<string, unknown> };
+type Piece = { name: string; svelteFile: string; astroFile?: string; props?: string };
+type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string>; skip?: string };
 type Rendered = string | { error: string };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -26,8 +26,12 @@ const MAX_DIFF_LINES = 60;
 
 const requested = args;
 const names = requested.length > 0 ? requested : Object.keys(fixtures);
+const skipped = new Map<string, string>();
+if (requested.length === 0) {
+	for (const piece of roster) if (piece.props && !fixtures[piece.name]) names.push(piece.name);
+}
 
-type Target = { name: string; svelte: string; astro: string; props: Record<string, unknown> };
+type Target = { name: string; svelte: string; astro: string; props: Record<string, unknown>; slots: Record<string, string>; functions: Record<string, string> };
 
 const failures = new Map<string, string>();
 const targets: Target[] = [];
@@ -43,11 +47,15 @@ for (const name of names) {
 		failures.set(name, "no fixture in scripts/markup-fixtures.json");
 		continue;
 	}
+	if (fixture.skip) {
+		skipped.set(name, fixture.skip);
+		continue;
+	}
 	const svelte = join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
 	const astro = join(root, "packages/brand-astro/src", piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"));
 	if (!existsSync(svelte)) failures.set(name, `missing svelte file ${svelte}`);
 	else if (!existsSync(astro)) failures.set(name, `missing astro file ${astro}`);
-	else targets.push({ name, svelte, astro, props: fixture.props });
+	else targets.push({ name, svelte, astro, props: fixture.props ?? {}, slots: fixture.slots ?? {}, functions: fixture.functions ?? {} });
 }
 
 async function renderAstro(all: Target[]): Promise<Map<string, Rendered>> {
@@ -58,7 +66,7 @@ async function renderAstro(all: Target[]): Promise<Map<string, Rendered>> {
 	try {
 		const jobs = join(dir, "jobs.json");
 		const out = join(dir, "out.json");
-		writeFileSync(jobs, JSON.stringify(all.map(({ name, astro, props }) => ({ name, file: astro, props }))));
+		writeFileSync(jobs, JSON.stringify(all.map(({ name, astro, props, slots, functions }) => ({ name, file: astro, props, slots, functions }))));
 		const proc = Bun.spawn(["bunx", "vitest@5.0.3", "run", "--config", vitestConfig], {
 			cwd: astroApp,
 			env: { ...process.env, MARKUP_JOBS: jobs, MARKUP_OUT: out },
@@ -77,6 +85,10 @@ async function renderAstro(all: Target[]): Promise<Map<string, Rendered>> {
 		rmSync(dir, { recursive: true, force: true });
 	}
 	return rendered;
+}
+
+function withFunctions(sources: Record<string, string>): Record<string, unknown> {
+	return Object.fromEntries(Object.entries(sources).map(([name, source]) => [name, (0, eval)(`(${source})`)]));
 }
 
 function lineDiff(svelte: string[], astro: string[]): string[] {
@@ -126,8 +138,12 @@ const astroRendered = await renderAstro(targets).catch((error: Error) => {
 });
 
 let ok = 0;
-const total = names.length;
+const total = names.length - skipped.size;
 for (const name of names) {
+	if (skipped.has(name)) {
+		console.log(`skip ${name}: ${skipped.get(name)}`);
+		continue;
+	}
 	if (failures.has(name)) {
 		console.log(`error ${name}: ${failures.get(name)}`);
 		continue;
@@ -136,7 +152,7 @@ for (const name of names) {
 	if (!target) continue;
 	let svelteHtml: Rendered;
 	try {
-		svelteHtml = await renderSvelte(target.svelte, target.props);
+		svelteHtml = await renderSvelte(target.svelte, { ...target.props, ...withFunctions(target.functions) }, target.slots);
 	} catch (error) {
 		svelteHtml = { error: error instanceof Error ? error.message : String(error) };
 	}
@@ -159,5 +175,5 @@ for (const name of names) {
 	for (const line of body) console.log(line);
 }
 
-console.log(`markup: ${ok}/${total} pieces match`);
+console.log(`markup: ${ok}/${total} pieces match${skipped.size ? `, ${skipped.size} skipped` : ""}`);
 process.exitCode = ok === total ? 0 : 1;

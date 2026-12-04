@@ -41,7 +41,9 @@
 			{@render children()}
 		</div>
 		{#if footer}
-			{@render footer()}
+			<div data-slot="settings-section-footer">
+				{@render footer()}
+			</div>
 		{/if}
 	</div>
 </section>

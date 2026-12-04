@@ -63,7 +63,7 @@ const {
 
 <AlertDialog.Root data-slot-wrap="record-sheet-discard">
   {/* The page never renders this trigger visible; the script clicks it to ask the discard question over the sheet it guards. */}
-  <AlertDialog.Trigger class="sr-only" data-discard-trigger>Discard your changes?</AlertDialog.Trigger>
+  <AlertDialog.Trigger class="sr-only" aria-hidden="true" tabindex="-1" data-discard-trigger>Discard your changes?</AlertDialog.Trigger>
   <AlertDialog.Content data-slot="record-sheet-discard" class="max-w-sm">
     <AlertDialog.Header>
       <AlertDialog.Title>Discard your changes?</AlertDialog.Title>

@@ -30,7 +30,7 @@
 		{:else if b[0] === 'caps'}
 			<div class="rounded-xl px-5 py-4 ring-1 ring-primary/45">
 				<p class={type.label}>{b[1]}</p>
-				<p class="mt-2 text-sm leading-[1.7] tracking-[0.02em] text-foreground/85">{b[2]}</p>
+				<p class="mt-2 text-sm leading-[1.7] text-foreground/85">{b[2]}</p>
 			</div>
 		{:else if b[0] === 'defs'}
 			<dl class="grid gap-3 sm:grid-cols-2">

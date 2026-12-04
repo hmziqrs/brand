@@ -5,7 +5,8 @@
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { dateLabel, dateTime, narrowReleases } from "@hmziq/brand-core/changelog";
 	import { cn } from "$brand/utils.js";
-	import Container from "$brand/blocks/site/container.svelte";
+	import Section from "$brand/blocks/site/section.svelte";
+	import { type } from "@hmziq/brand-core/recipes";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import BigNumbers from "$brand/blocks/site/big-numbers.svelte";
 	import ButtonLink from "$brand/blocks/site/button-link.svelte";
@@ -55,19 +56,12 @@
 	const full = (v: string) => releases.find((r) => r.v === v);
 	const folds = $derived(searching ? [] : list.slice(open));
 	const allOpen = $derived(folds.length > 0 && folds.every((r) => opened[r.v]));
-	const parts = $derived.by(() => {
-		const text = heading ?? "";
-		const at = accent ? text.indexOf(accent) : -1;
-		return at < 0 || !accent ? [text, "", ""] : [text.slice(0, at), accent, text.slice(at + accent.length)];
-	});
 </script>
 
 {#snippet top()}
 	{#if heading !== undefined && !bare}
-		<PageIntro class="max-w-3xl">
-			{#snippet title()}{parts[0]}{#if parts[1]}<span class="text-primary">{parts[1]}</span>{/if}{parts[2]}{/snippet}
-			{#snippet lede()}<span class="text-foreground/90">{intro}</span>{/snippet}
-			{#if showLatest && latest}<p class="text-sm text-muted-foreground">{t.changelog.latest} <span class="font-mono font-semibold text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}
+		<PageIntro title={heading} {accent} lede={intro}>
+			{#if showLatest && latest}<p data-slot="release-latest" class={type.small}>{t.changelog.latest} <span class="font-medium text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}
 		</PageIntro>
 	{/if}
 	{#if numbers}<BigNumbers items={numbers} class={bare ? undefined : "mt-14 md:mt-20"} />{/if}
@@ -93,9 +87,7 @@
 			</div>
 		{/snippet}
 	</ReleaseTimeline>
-	{#if !list.length}
-		<p class="text-lg text-foreground">{t.changelog.empty} “{query}”{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}.</p>
-	{/if}
+	<p data-release-empty data-in-words={t.changelog.in} hidden={list.length > 0} class="text-lg text-foreground">{t.changelog.empty} “<span data-q>{query}</span>”<span data-in>{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}</span>.</p>
 
 	{#if links?.length}
 		<div class="mt-16 flex flex-wrap gap-3 pl-9 md:mt-20 md:pl-12">
@@ -112,13 +104,10 @@
 		{@render timeline()}
 	</div>
 {:else}
-	<div data-slot="release-timeline-page" class={cn("pt-14 pb-24 md:pt-20 md:pb-32", className)}>
-		<Container size="wide">
-			{@render top()}
-		</Container>
-
-		<Container size="wide" class={filters ? "mt-12" : "mt-14 md:mt-20"}>
+	<Section data-slot="release-timeline-page" class={cn("pt-14 pb-24 md:pt-20 md:pb-32", className)}>
+		{@render top()}
+		<div class={filters ? "mt-12" : "mt-14 md:mt-20"}>
 			{@render timeline()}
-		</Container>
-	</div>
+		</div>
+	</Section>
 {/if}

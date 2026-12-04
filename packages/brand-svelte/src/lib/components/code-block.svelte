@@ -40,6 +40,7 @@
 								<button
 									type="button"
 									role="tab"
+									data-slot="code-tab"
 									id={`${id}-tab-${i}`}
 									aria-selected={i === index}
 									aria-controls={`${id}-panel`}
@@ -67,6 +68,8 @@
 	{/if}
 	<pre
 		id={`${id}-panel`}
+		data-slot="code-panel"
+		data-code={current.code}
 		role={files ? "tabpanel" : undefined}
 		aria-labelledby={files ? `${id}-tab-${index}` : undefined}
 		tabindex="0"

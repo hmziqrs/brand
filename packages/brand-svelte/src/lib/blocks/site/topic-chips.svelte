@@ -10,12 +10,14 @@
 	}: TopicChipsProps & { onChange: (value: string) => void } = $props();
 </script>
 
-<div role="group" aria-label="Topic" class="flex flex-wrap gap-2">
+<div data-slot="topic-chips" role="group" aria-label="Topic" class="flex flex-wrap gap-2">
 	{#each items as t (t)}
 		{@const c = tone?.(t)}
 		<button
 			type="button"
 			aria-pressed={value === t}
+			data-topic-chip
+			data-value={t}
 			onclick={() => onChange(t)}
 			class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground"
 		>
