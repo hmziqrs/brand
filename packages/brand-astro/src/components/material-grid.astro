@@ -1,20 +1,9 @@
 ---
+import type { MaterialGridProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 
-interface Props {
-  preset?: string;
-  presetLight?: string;
-  /** A moving material; off shows its still poster. */
-  live?: boolean;
-  /** How opaque the veil is in dark mode, 0–1. */
-  veil?: number;
-  veilLight?: number;
-  /** The theme token the visited cells stain with, per mode. */
-  stain?: string;
-  stainLight?: string;
-  /** Pixels. */
-  cell?: number;
+interface Props extends MaterialGridProps {
   class?: string;
 }
 

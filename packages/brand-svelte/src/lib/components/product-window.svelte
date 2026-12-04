@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { type } from "@hmziq/brand-core/recipes";
+	import type { ProductWindowProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import ShaderMaterial from "./shader-material.svelte";
@@ -13,7 +14,7 @@
 		live = false,
 		children,
 		class: className,
-	}: { preset?: string; panel?: boolean; chrome?: boolean; title?: string; live?: boolean; children: Snippet; class?: string } = $props();
+	}: ProductWindowProps & { children: Snippet; class?: string } = $props();
 </script>
 
 <div data-slot="product-window" class={cn("relative isolate", panel && "overflow-hidden rounded-2xl p-3 sm:p-7", className)}>

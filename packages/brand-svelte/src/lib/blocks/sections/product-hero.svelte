@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
+	import type { ProductHeroProps } from "@hmziq/brand-core/props";
 	import CommandBox from "$brand/components/command-box.svelte";
 	import Container from "$brand/blocks/site/container.svelte";
 	import AccentTitle from "./accent-title.svelte";
@@ -9,7 +10,6 @@
 		title,
 		accent,
 		lede,
-		/** Under the lede: a tag, a release link. Nothing sits above the page's h1. */
 		eyebrow,
 		actions,
 		install,
@@ -19,16 +19,11 @@
 		visual,
 		stage,
 		class: className,
-	}: {
-		title: string;
-		accent?: string;
-		lede: string;
+	}: ProductHeroProps & {
+		/** Under the lede: a tag, a release link. Nothing sits above the page's h1. */
 		eyebrow?: Snippet;
 		actions?: Snippet;
-		install?: string;
-		installLabel?: string;
 		note?: Snippet;
-		layout?: "split" | "centered";
 		visual?: Snippet;
 		stage?: Snippet;
 		class?: string;

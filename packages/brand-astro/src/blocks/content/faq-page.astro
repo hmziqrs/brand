@@ -1,7 +1,8 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import { siGithub } from "simple-icons";
-import { faqCount, faqNumber, faqTopics, faqWords, type FaqPageData } from "@hmziq/brand-core/faq-search";
+import type { FaqPageProps } from "@hmziq/brand-core/props";
+import { faqCount, faqNumber, faqTopics, faqWords } from "@hmziq/brand-core/faq-search";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
@@ -17,7 +18,7 @@ import BrandIcon from "#brand/components/brand-icon.astro";
 import RichText from "./rich-text.astro";
 import RichBlocks from "./rich-blocks.astro";
 
-type Props = Root<"div", { data: FaqPageData }>;
+type Props = Root<"div", FaqPageProps>;
 
 const { data, class: className, ...rest } = Astro.props;
 const { intro, entries } = data;

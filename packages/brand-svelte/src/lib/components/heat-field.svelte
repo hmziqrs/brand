@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { HeatFieldProps } from "@hmziq/brand-core/props";
 	import { mountHeatField } from "@hmziq/brand-core/motion/heat-field";
 
 	let {
-		/** Cell size in pixels. */
 		cell = 8,
-		/** The cursor's reach in pixels. */
 		lens = 170,
-		/** How much the cursor lifts the field, 0–1. */
 		lift = 0.9,
 		class: className,
-	}: { cell?: number; lens?: number; lift?: number; class?: string } = $props();
+	}: HeatFieldProps & { class?: string } = $props();
 
 	let canvas: HTMLCanvasElement | undefined = $state();
 	let base: HTMLSpanElement | undefined = $state();

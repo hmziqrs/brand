@@ -1,14 +1,10 @@
 ---
+import type { PullQuoteProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import Marker from "#brand/components/marker.astro";
 
-interface Props {
-  variant?: "margin" | "left" | "ring" | "signed" | "tldr" | "oxide";
-  /** The quote repeats a line from the text, so screen readers skip it. */
-  repeated?: boolean;
-  /** For `signed` and `tldr`: who said it, e.g. "the lab's README". For `oxide`: the caption, From this post when left out. */
-  sign?: string;
+interface Props extends PullQuoteProps {
   class?: string;
 }
 

@@ -10,22 +10,17 @@ import Marker from "#brand/components/marker.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import SocialIcon from "#brand/components/social-icon.astro";
 import type { Channel } from "./types";
+import type { ContactChannelsProps } from "@hmziq/brand-core/props";
 
 type Props = Root<
   "div",
-  {
-    /** Each channel: its name, a one-line `summary`, the link, and an `icon` or a `platform` for its glyph. A mailto: link never shows its handle. */
+  ContactChannelsProps & {
     channels: Channel[];
-    /** One line under the channels, with a ring. */
-    note?: string;
-    variant?: "list" | "cards";
-    cols?: 2 | 4;
   }
 >;
 
 const { channels, note, variant = "list", cols = 2, class: className, ...rest } = Astro.props;
 
-/** Opens in a new tab: an address on another site. Email and the site's own pages stay. */
 const newTab = (href: string) => /^https?:\/\//i.test(href) && site.isExternal(href);
 const mail = (href: string) => href.toLowerCase().startsWith("mailto:");
 const view = channels.map((c) => ({
@@ -35,7 +30,6 @@ const view = channels.map((c) => ({
   tab: newTab(c.href),
   logo: typeof c.icon === "object" && c.icon ? (c.icon as { path: string }) : undefined,
   Icon: typeof c.icon === "function" ? (c.icon as (props: Record<string, unknown>) => unknown) : undefined,
-  /** The platform is written as its name (LinkedIn): its box grows to fit the word. */
   word: !c.icon && c.platform ? socialIcon(c.platform).kind === "name" : false,
 }));
 ---
@@ -75,8 +69,6 @@ const view = channels.map((c) => ({
       </ul>
     ) : (
       <ul class="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 border-t">
-        {/* One column grid for the whole list (each row a subgrid), so a written name in the first
-            column widens it for every row and the names still line up. */}
         {view.map(({ Icon, ...c }) => (
           <li class="col-span-3 grid grid-cols-subgrid">
             <a

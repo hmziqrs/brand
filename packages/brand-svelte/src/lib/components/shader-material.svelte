@@ -4,21 +4,18 @@
 	import Play from "@lucide/svelte/icons/play";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
-	import { shaderLooks, normalizeShaderRecipe, type ShaderRecipe } from "@hmziq/brand-core/shaders/catalog";
+	import { shaderLooks, normalizeShaderRecipe } from "@hmziq/brand-core/shaders/catalog";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import type { ShaderHandle } from "@hmziq/brand-core/shaders/renderer";
+	import type { ShaderMaterialProps } from "@hmziq/brand-core/props";
 
 	let {
 		preset = "oxide-bloom", recipe, animated = false, time, output = 0, quality = .75,
 		compare = -1, controls = true, class: className, onstatus, ontime,
 		rendering = "live", poster, posterSrcset, sizes = "100vw", loading = "lazy", fetchpriority = "auto",
 		opacity = 1, transparent = false, blend = "normal", exportPng = $bindable(),
-	}: {
-		preset?: string; recipe?: ShaderRecipe; animated?: boolean; time?: number;
-		output?: 0 | 1 | 2 | 3; quality?: number; compare?: number; controls?: boolean; class?: string;
-		rendering?: "image" | "live"; poster?: string; posterSrcset?: string; sizes?: string;
-		loading?: "eager" | "lazy"; fetchpriority?: "high" | "low" | "auto";
-		opacity?: number; transparent?: boolean; blend?: "normal" | "multiply" | "screen";
+	}: ShaderMaterialProps & {
+		class?: string;
 		onstatus?: (status: "loading" | "ready" | "fallback", message: string) => void;
 		ontime?: (time: number) => void;
 		exportPng?: (width: number) => Promise<Blob>;

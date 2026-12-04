@@ -15,10 +15,10 @@
 	import PictureGrid from '$brand/components/picture-grid.svelte';
 	import ReleaseTimeline from '$brand/blocks/content/release-timeline.svelte';
 	import type { Release } from '$brand/blocks/content/types.js';
+	import type { CvPageProps } from '@hmziq/brand-core/props';
 
-	let { data: cv, class: className }: { data: CvData; class?: string } = $props();
+	let { data: cv, class: className }: CvPageProps & { class?: string } = $props();
 
-	// Glyphs from core's social registry. A platform it writes out (LinkedIn) gets no tile: its label names it.
 	const glyphFor = (id: CvData['contact'][number]['id']) => socialIcon((id === 'email' ? 'mail' : id) as SocialPlatform);
 	const rail = $derived<Release[]>(cv.roles.map((r) => ({ v: cvRoleKey(r), date: '', groups: [] })));
 	const latest = $derived(cvLatest(cv.roles));

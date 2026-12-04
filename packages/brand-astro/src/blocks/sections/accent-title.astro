@@ -1,17 +1,9 @@
 ---
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
+import type { AccentTitleProps } from "@hmziq/brand-core/props";
 
-type Props = Root<
-  "h1",
-  {
-    title: string;
-    /** Must appear in the title. */
-    accent?: string;
-    /** The element: h1 for a page's title (the default), h2/h3 under it, p for a title that isn't a heading. */
-    as?: "h1" | "h2" | "h3" | "p";
-  }
->;
+type Props = Root<"h1", AccentTitleProps>;
 
 const { title, accent, as: Tag = "h1", class: className, ...rest } = Astro.props;
 const at = accent ? title.indexOf(accent) : -1;

@@ -1,14 +1,13 @@
 <script lang="ts">
+	import type { DotNameProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { dotNameGrid, mountDotName } from "@hmziq/brand-core/motion/dot-name";
 
 	let {
-		/** Lowercase letters, digits, - . > _ and ■. */
 		word,
-		/** What screen readers hear; the word itself by default. */
 		label,
 		class: className,
-	}: { word: string; label?: string; class?: string } = $props();
+	}: DotNameProps & { class?: string } = $props();
 
 	const grid = $derived(dotNameGrid(word));
 

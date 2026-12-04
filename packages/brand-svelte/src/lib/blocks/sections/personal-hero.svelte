@@ -6,6 +6,7 @@
 
 <script lang="ts">
 	import { type } from "@hmziq/brand-core/recipes";
+	import type { PersonalHeroProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import DotName from "$brand/components/dot-name.svelte";
@@ -19,11 +20,7 @@
 		socials = [],
 		stage,
 		class: className,
-	}: {
-		name: string;
-		treatment?: "plain" | "dot";
-		role: string;
-		line: string;
+	}: PersonalHeroProps & {
 		actions?: Snippet;
 		socials?: PersonalSocial[];
 		stage?: Snippet;

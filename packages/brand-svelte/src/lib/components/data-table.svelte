@@ -2,22 +2,18 @@
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
 	import * as Table from "$brand/ui/table/index.js";
+	import type { DataTableProps } from "@hmziq/brand-core/props";
 
 	let {
 		columns,
 		rows,
 		variant = "accent",
-		/** Leading columns kept on one line. */
 		names = 1,
-		/** Column highlighted in the accent variant; defaults to the last. */
 		accent: accentColumn,
 		class: className,
-	}: {
+	}: Omit<DataTableProps, "columns" | "rows"> & {
 		columns: (Snippet | string)[];
 		rows: (Snippet | string)[][];
-		variant?: "accent" | "lines";
-		names?: number;
-		accent?: number;
 		class?: string;
 	} = $props();
 

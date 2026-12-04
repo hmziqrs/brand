@@ -1,19 +1,16 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountDiagonalHatch, type HatchOptions } from "@hmziq/brand-core/motion/diagonal-hatch";
+	import type { DiagonalHatchProps } from "@hmziq/brand-core/props";
 
 	let {
 		variant = "corner",
-		/** Pixels between lines. */
 		spacing = 9,
-		/** The lines' angle in degrees. */
 		angle = -38,
-		/** Cursor pull radius in pixels. */
 		reach,
-		/** Bend toward the cursor, 0–1. */
 		bend,
 		class: className,
-	}: { variant?: "corner" | "frame"; spacing?: number; angle?: number; reach?: number; bend?: number; class?: string } = $props();
+	}: DiagonalHatchProps & { class?: string } = $props();
 
 	const frame = $derived(variant === "frame");
 	const corners = $derived<NonNullable<HatchOptions["from"]>[]>(frame ? ["top-right", "bottom-left"] : ["top-right"]);

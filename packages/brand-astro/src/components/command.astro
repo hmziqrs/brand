@@ -1,9 +1,8 @@
 ---
 import ShellParts from "./shell-parts.astro";
+import type { CommandProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  command: string;
-}
+type Props = CommandProps;
 
 const { command } = Astro.props;
 ---

@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import type { FooterColumn } from "@hmziq/brand-core/vocabulary";
+import type { FooterColumnsProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site as config } from "#brand/site.ts";
 import Tag from "./tag.astro";
@@ -8,11 +8,7 @@ import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui";
 
 export type { FooterColumn, FooterLink } from "@hmziq/brand-core/vocabulary";
 
-type Props = Omit<HTMLAttributes<"nav">, "children"> & {
-  columns: readonly FooterColumn[];
-  /** Classes for every link, after the defaults: a text shadow over a busy stage. */
-  linkClass?: string;
-};
+type Props = Omit<HTMLAttributes<"nav">, "children"> & FooterColumnsProps;
 
 const { columns, linkClass, class: className, ...rest } = Astro.props;
 ---

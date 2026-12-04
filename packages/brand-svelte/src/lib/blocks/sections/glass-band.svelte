@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { type } from "@hmziq/brand-core/recipes";
+	import type { GlassBandProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
@@ -17,17 +18,7 @@
 		actions,
 		children,
 		class: className,
-	}: {
-		preset?: string;
-		align?: "left" | "right";
-		kicker?: string;
-		title?: string;
-		lede?: string;
-		points?: string[];
-		actions?: Snippet;
-		children?: Snippet;
-		class?: string;
-	} = $props();
+	}: GlassBandProps & { actions?: Snippet; children?: Snippet; class?: string } = $props();
 
 	let x = $state(0);
 	let y = $state(0);

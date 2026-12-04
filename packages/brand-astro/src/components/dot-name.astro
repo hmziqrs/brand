@@ -1,11 +1,9 @@
 ---
+import type { DotNameProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { dotNameGrid } from "@hmziq/brand-core/motion/dot-name";
 
-interface Props {
-  /** Lowercase letters, digits, - . > _ and ■. */
-  word: string;
-  label?: string;
+interface Props extends DotNameProps {
   class?: string;
 }
 

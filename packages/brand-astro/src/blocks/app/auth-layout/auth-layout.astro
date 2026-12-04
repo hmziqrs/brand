@@ -1,12 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "#brand/utils.ts";
+import type { AuthLayoutProps } from "@hmziq/brand-core/props";
 
-interface Props extends HTMLAttributes<"main"> {
-  variant?: "centered" | "split";
-  title: string;
-  description?: string;
-}
+type Props = AuthLayoutProps & Omit<HTMLAttributes<"main">, keyof AuthLayoutProps>;
 
 const { variant = "centered", title, description, class: className, ...rest } = Astro.props;
 

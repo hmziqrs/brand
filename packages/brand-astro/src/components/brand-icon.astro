@@ -1,12 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn, styleText } from "#brand/utils.ts";
+import type { BrandIconProps } from "@hmziq/brand-core/props";
 
-interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
-  /** An icon from `simple-icons`, e.g. `siGithub`, or any `{ path }` in its 24×24 box. */
-  icon: { path: string };
-  /** Give a label when the logo stands alone; leave it out next to text. */
-  label?: string;
+interface Props extends BrandIconProps, Omit<HTMLAttributes<"svg">, "children" | "style" | keyof BrandIconProps> {
   style?: string | Record<string, string>;
 }
 

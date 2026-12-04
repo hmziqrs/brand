@@ -4,14 +4,9 @@ import { nextCodeId } from "./code-id";
 import { cn, styleText } from "#brand/utils.ts";
 import { hash, rng } from "@hmziq/brand-core/motion/rings";
 import { horizonArcs } from "@hmziq/brand-core/motion/ring-shapes";
+import type { HorizonRingsProps } from "@hmziq/brand-core/props";
 
-interface Props extends Omit<HTMLAttributes<"svg">, "children"> {
-  seed: string;
-  awake?: boolean;
-  label?: string;
-  ripple?: boolean;
-  paused?: boolean;
-}
+type Props = HorizonRingsProps & Omit<HTMLAttributes<"svg">, "children" | keyof HorizonRingsProps>;
 
 const { seed, awake = true, label, ripple = false, paused = false, class: className, ...rest } = Astro.props;
 

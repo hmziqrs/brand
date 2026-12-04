@@ -1,15 +1,10 @@
 ---
+import type { OutlineCardProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 
-type Props = Root<
-  "div",
-  {
-    /** Makes the whole card a link. */
-    href?: string;
-  }
->;
+type Props = Root<"div", OutlineCardProps>;
 
 const { href, class: className, ...rest } = Astro.props;
 

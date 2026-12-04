@@ -1,30 +1,19 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountPixelName } from "@hmziq/brand-core/motion/pixel-name";
+	import type { PixelNameProps } from "@hmziq/brand-core/props";
 
 	let {
 		text,
-		/** Screen-reader text; defaults to the text itself. */
 		label,
 		look = "dots",
-		/** The largest cell, in pixels. */
 		pitch = 9,
-		/** The smallest cell, in pixels. */
 		min = 5,
-		/** How many cells across at most, before the cells shrink toward `min`. */
 		cols = 140,
-		/** How far the cursor reaches, in pixels. */
 		reach = 120,
-		/** The box's shape: an aspect ratio, a height. */
 		class: className = "aspect-[5/1]",
-	}: {
-		text: string;
-		label?: string;
-		look?: "dots" | "glyphs";
-		pitch?: number;
-		min?: number;
-		cols?: number;
-		reach?: number;
+	}: PixelNameProps & {
+		/** The box's shape: an aspect ratio, a height. */
 		class?: string;
 	} = $props();
 

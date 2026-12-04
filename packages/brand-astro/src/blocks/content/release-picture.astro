@@ -1,12 +1,9 @@
 ---
+import type { ReleasePictureProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Tag from "#brand/components/tag.astro";
 
-interface Props {
-  tag: string;
-  caption: string;
-  /** A line drawing that fills a 16:10 frame. */
-  drawing?: boolean;
+interface Props extends ReleasePictureProps {
   class?: string;
 }
 

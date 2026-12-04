@@ -3,13 +3,9 @@ import type { HTMLAttributes } from "astro/types";
 import { FunnelX, SearchX } from "@lucide/astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import EmptyState from "./empty-state.astro";
+import type { NoResultsProps } from "@hmziq/brand-core/props";
 
-interface Props extends Omit<HTMLAttributes<"div">, "title"> {
-  query?: string;
-  filtered?: boolean;
-  clearHref: string;
-  noun?: string;
-}
+interface Props extends Omit<HTMLAttributes<"div">, "title">, NoResultsProps {}
 
 const { query = "", filtered = false, clearHref, noun = "results", class: className, ...rest } = Astro.props;
 

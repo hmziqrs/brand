@@ -1,32 +1,16 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Pause, Play } from "@lucide/astro";
-import { shaderLooks, type ShaderRecipe } from "@hmziq/brand-core/shaders/catalog";
+import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+import type { ShaderMaterialProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 
-interface Props extends Omit<HTMLAttributes<"div">, "children"> {
-  preset?: string;
-  recipe?: ShaderRecipe;
-  animated?: boolean;
-  time?: number;
-  output?: 0 | 1 | 2 | 3;
-  quality?: number;
-  compare?: number;
-  controls?: boolean;
+interface Props extends ShaderMaterialProps, Omit<HTMLAttributes<"div">, "children" | keyof ShaderMaterialProps> {
   class?: string;
-  rendering?: "image" | "live";
-  poster?: string;
-  posterSrcset?: string;
   /** Other presets this element may switch to at run time (a changed `data-preset`), so their posters ship too. */
   posters?: readonly string[];
-  sizes?: string;
-  loading?: "eager" | "lazy";
-  fetchpriority?: "high" | "low" | "auto";
-  opacity?: number;
-  transparent?: boolean;
-  blend?: "normal" | "multiply" | "screen";
 }
 
 const {

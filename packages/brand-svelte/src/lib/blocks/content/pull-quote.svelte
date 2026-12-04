@@ -1,16 +1,15 @@
 <script lang="ts">
+	import type { PullQuoteProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";
 
 	let {
 		variant = "margin",
-		/** Hidden from screen readers: repeats a line already in the text. */
 		repeated = false,
-		/** Speaker for `signed`/`tldr`; caption for `oxide`. */
 		sign,
 		class: className,
 		children,
-	}: { variant?: "margin" | "left" | "ring" | "signed" | "tldr" | "oxide"; repeated?: boolean; sign?: string; class?: string; children: import("svelte").Snippet } = $props();
+	}: PullQuoteProps & { class?: string; children: import("svelte").Snippet } = $props();
 
 	const margins = {
 		right: "xl:absolute xl:top-1.5 xl:-right-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-4 xl:pl-0 xl:text-sm xl:before:static xl:before:mb-3 xl:before:block",

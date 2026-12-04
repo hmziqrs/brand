@@ -10,11 +10,11 @@ import Glass from "#brand/components/glass.astro";
 import PictureCard from "#brand/components/picture-card.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import ExperienceRail from "#brand/components/experience-rail.astro";
+import type { AboutEssayProps } from "@hmziq/brand-core/props";
 import type { AboutEssayData } from "./company-types";
 
-interface Props {
+interface Props extends AboutEssayProps {
   data: AboutEssayData;
-  href?: string;
   class?: string;
 }
 

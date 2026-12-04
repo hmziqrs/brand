@@ -3,22 +3,15 @@ import type { HTMLAttributes } from "astro/types";
 import { cn, mergeStyle, styleText } from "#brand/utils.ts";
 import { familyMaterial } from "@hmziq/brand-core/site";
 import { site } from "#brand/site.ts";
-import { ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial, type LogoLook } from "@hmziq/brand-core/logo";
+import { ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziq/brand-core/logo";
+import type { MarkProps } from "@hmziq/brand-core/props";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
 import LogoLetters from "./logo-letters.astro";
 import LogoSquare from "./logo-square.astro";
 import "@hmziq/brand-core/logo.css";
 
-interface Props extends Omit<HTMLAttributes<"span">, "children" | "style"> {
-  /** The site's two-letter symbol, like Ac for Acme. */
-  symbol: string;
-  /** Pixels. */
-  size?: number;
-  /** The shader material the tile wears (`null`: a bare tile). Default: the material of the site config's family entry with this symbol, else bare. */
-  material?: string | null;
-  look?: Partial<LogoLook>;
-  paused?: boolean;
+interface Props extends Omit<HTMLAttributes<"span">, "children" | "style">, MarkProps {
   style?: string | Record<string, string>;
 }
 

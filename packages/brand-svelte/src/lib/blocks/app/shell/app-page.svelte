@@ -1,16 +1,13 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { AppPageProps } from "@hmziq/brand-core/props";
 
 	let {
 		width = "default",
 		class: className,
 		children,
-	}: {
-		width?: "default" | "narrow";
-		class?: string;
-		children: Snippet;
-	} = $props();
+	}: AppPageProps & { class?: string; children: Snippet } = $props();
 </script>
 
 <div

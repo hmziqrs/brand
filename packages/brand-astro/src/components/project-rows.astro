@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, FileCode } from "@lucide/astro";
+import type { ProjectRowsProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import CodeBlock from "./code-block.astro";
@@ -23,11 +24,8 @@ export type ProjectRow = {
   panel: { kind: "terminal"; title: string; lines: TerminalLineData[] } | { kind: "code"; title: string; code: string };
 };
 
-interface Props {
+interface Props extends ProjectRowsProps {
   projects: ProjectRow[];
-  href?: string;
-  explore?: string;
-  label?: string;
   class?: string;
 }
 

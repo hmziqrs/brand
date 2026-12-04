@@ -2,8 +2,9 @@
 	import { cn } from "$brand/utils.js";
 	import { tokenize, type CodeLanguage } from "./code-tokenize.js";
 	import CodeTokens from "./code-tokens.svelte";
+	import type { CodeLinesProps } from "@hmziq/brand-core/props";
 
-	let { code, lang = "rust", class: className }: { code: string; lang?: CodeLanguage; class?: string } = $props();
+	let { code, lang = "rust", class: className }: CodeLinesProps & { lang?: CodeLanguage; class?: string } = $props();
 
 	const lines = $derived(tokenize(code, lang));
 </script>

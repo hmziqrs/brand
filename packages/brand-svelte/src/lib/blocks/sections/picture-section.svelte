@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
+	import type { PictureSectionProps } from "@hmziq/brand-core/props";
 	import Container from "$brand/blocks/site/container.svelte";
 	import PictureGrid from "$brand/components/picture-grid.svelte";
 	import type { PictureItem } from "$brand/components/picture-card.svelte";
@@ -17,15 +18,9 @@
 		filter,
 		children,
 		class: className,
-	}: {
-		kicker?: string;
-		title: string;
-		accent?: string;
-		lede?: string;
+	}: PictureSectionProps & {
 		actions?: Snippet;
 		items: PictureItem[];
-		href?: string;
-		filter?: string;
 		children?: Snippet;
 		class?: string;
 	} = $props();

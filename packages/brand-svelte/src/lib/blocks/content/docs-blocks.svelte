@@ -8,14 +8,15 @@
 	import InstallBlock from "./install-block.svelte";
 	import Self from "./docs-blocks.svelte";
 	import type { CodeLanguage } from "$brand/components/code-tokenize.js";
-	import type { DocsBlock, DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
+	import type { DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
+	import type { DocsBlocksProps } from "@hmziq/brand-core/props";
 
 	let {
 		blocks,
 		prefix,
 		html,
 		codeClass,
-	}: { blocks: DocsBlock[]; prefix: string; html: (s: string) => string; codeClass?: string } = $props();
+	}: DocsBlocksProps = $props();
 
 	const raw = (s: string) => createRawSnippet(() => ({ render: () => `<span>${html(s)}</span>` }));
 	const tones: Record<DocsTone, "info" | "success" | "warning" | "destructive"> = { note: "info", tip: "success", caution: "warning", danger: "destructive" };

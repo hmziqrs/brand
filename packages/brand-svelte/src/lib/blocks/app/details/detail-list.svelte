@@ -2,19 +2,16 @@
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import { cn } from "$brand/utils.js";
 	import type { DetailItem } from "./types.js";
+	import type { DetailListProps } from "@hmziq/brand-core/props";
 
 	let {
 		items,
-		/** `rows`: label left of value, stacked below sm. `grid`: label above value. */
 		layout = "rows",
-		/** The grid's columns from sm: 2 (default) or 3. */
 		columns = 2,
 		class: className,
 		...rest
-	}: {
+	}: DetailListProps & {
 		items: DetailItem[];
-		layout?: "rows" | "grid";
-		columns?: 2 | 3;
 		class?: string;
 	} & Record<string, unknown> = $props();
 

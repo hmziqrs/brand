@@ -3,13 +3,9 @@ import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle, Search, X } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { Input } from "#brand/starwind/input/index.ts";
+import type { CollectionToolbarProps } from "@hmziq/brand-core/props";
 
-interface Props extends HTMLAttributes<"div"> {
-  /** The search: its input is named "q". Typing navigates once it pauses. */
-  search?: { value: string; label: string; placeholder?: string };
-  clearFiltersHref?: string;
-  busy?: boolean;
-}
+interface Props extends HTMLAttributes<"div">, CollectionToolbarProps {}
 
 const { search, clearFiltersHref, busy = false, class: className, ...rest } = Astro.props;
 
@@ -142,7 +138,6 @@ const hasSelection = Astro.slots.has("selection");
     };
   });
 
-  // "/" focuses the search, from anywhere but a field.
   document.addEventListener("keydown", (event) => {
     if (event.key !== "/" || event.defaultPrevented) return;
     const target = event.target as HTMLElement | null;

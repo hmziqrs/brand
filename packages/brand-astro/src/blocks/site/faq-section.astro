@@ -1,12 +1,12 @@
 ---
+import type { FaqSectionProps } from "@hmziq/brand-core/props";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import Questions from "#brand/components/questions.astro";
 import Question from "#brand/components/question.astro";
 import type { PricingFaqData } from "./pricing-types";
 
-interface Props {
+interface Props extends FaqSectionProps {
   faq: PricingFaqData;
-  kicker?: string;
   class?: string;
 }
 

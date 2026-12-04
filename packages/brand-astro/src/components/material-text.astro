@@ -1,9 +1,10 @@
 ---
-import { materialTextDefaults, normalizeMaterialText, materialTextStyle, type MaterialTextLook } from "@hmziq/brand-core/material-text";
+import { materialTextDefaults, normalizeMaterialText, materialTextStyle } from "@hmziq/brand-core/material-text";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+import type { MaterialTextProps } from "@hmziq/brand-core/props";
 import "@hmziq/brand-core/material-text.css";
 import { cn } from "#brand/utils.ts";
-interface Props { time?: number; look?: Partial<MaterialTextLook>; paused?: boolean; class?: string }
+interface Props extends MaterialTextProps { class?: string }
 const { look, time, paused = false, class: className } = Astro.props;
 const settings = normalizeMaterialText({ ...materialTextDefaults, ...look });
 ---

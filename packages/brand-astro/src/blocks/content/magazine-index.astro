@@ -1,6 +1,7 @@
 ---
 import * as recipes from "@hmziq/brand-core/recipes";
 import { fill } from "@hmziq/brand-core/strings";
+import type { MagazineIndexProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
@@ -15,15 +16,8 @@ import type { TopicTone } from "./types";
 
 type Props = Root<
   "div",
-  {
+  MagazineIndexProps & {
     posts: readonly PostItem[];
-    /** The title of the post to start with, as a split lead under the title. */
-    lead?: string;
-    topics: readonly string[];
-    title: string;
-    /** Must appear in the title. */
-    accent?: string;
-    lede?: string;
     /** @deprecated Set `tone` on the post, or topic tones in the site config. */
     tone?: TopicTone;
   }

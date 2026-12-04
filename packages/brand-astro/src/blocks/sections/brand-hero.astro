@@ -3,16 +3,9 @@ import { cn } from "#brand/utils.ts";
 import Glass from "#brand/components/glass.astro";
 import Container from "#brand/blocks/site/container.astro";
 import AccentTitle from "./accent-title.astro";
+import type { BrandHeroProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  title: string;
-  accent?: string;
-  lede: string;
-  align?: "left" | "center";
-  panel?: boolean;
-  /** On with `panel`. */
-  scrim?: boolean;
-  titleClass?: string;
+interface Props extends BrandHeroProps {
   class?: string;
 }
 

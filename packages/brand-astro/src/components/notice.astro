@@ -1,4 +1,5 @@
 ---
+import type { NoticeProps } from "@hmziq/brand-core/props";
 import type { HTMLAttributes } from "astro/types";
 import { CircleCheck, Info, OctagonAlert, TriangleAlert } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
@@ -14,10 +15,7 @@ const tones: Record<NoticeTone, { icon: typeof Info; className: string }> = {
   destructive: { icon: OctagonAlert, className: "border-destructive/40 *:[svg]:text-destructive" },
 };
 
-interface Props extends Omit<HTMLAttributes<"div">, "title" | "children"> {
-  tone?: NoticeTone;
-  title: string;
-}
+type Props = NoticeProps & Omit<HTMLAttributes<"div">, "title" | "children">;
 
 const { tone = "info", title, class: className, ...rest } = Astro.props;
 

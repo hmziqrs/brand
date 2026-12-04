@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { brandStrings } from "$brand/site.js";
 	import { type } from '@hmziq/brand-core/recipes';
+	import type { LegalPageProps } from '@hmziq/brand-core/props';
 	import { inPage } from '@hmziq/brand-core/rich-blocks';
 	import { legalIds, legalOther, type LegalDoc } from '@hmziq/brand-core/legal-page';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
@@ -18,7 +19,7 @@
 
 	const t = brandStrings();
 
-	let { docs, class: className }: { docs: LegalDoc[]; class?: string } = $props();
+	let { docs, class: className }: LegalPageProps & { class?: string } = $props();
 
 	// svelte-ignore state_referenced_locally
 	let value = $state<string>(docs[0].id);

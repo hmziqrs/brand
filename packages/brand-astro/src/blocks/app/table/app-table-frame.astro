@@ -1,10 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "#brand/utils.ts";
+import type { AppTableFrameProps } from "@hmziq/brand-core/props";
 
-interface Props extends HTMLAttributes<"div"> {
-  stickyFirstColumn?: boolean;
-}
+type Props = AppTableFrameProps & Omit<HTMLAttributes<"div">, keyof AppTableFrameProps>;
 
 const { stickyFirstColumn = false, class: className, ...rest } = Astro.props;
 ---

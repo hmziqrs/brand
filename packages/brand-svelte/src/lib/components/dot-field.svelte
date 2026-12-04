@@ -1,14 +1,13 @@
 <script lang="ts">
+	import type { DotFieldProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { mountDotField } from "@hmziq/brand-core/motion/dot-field";
 
 	let {
-		/** Distance between dots in pixels. */
 		gap = 22,
-		/** The cursor's reach in pixels. */
 		reach = 140,
 		class: className,
-	}: { gap?: number; reach?: number; class?: string } = $props();
+	}: DotFieldProps & { class?: string } = $props();
 
 	let host: HTMLDivElement | undefined = $state();
 	let canvas: HTMLCanvasElement | undefined = $state();

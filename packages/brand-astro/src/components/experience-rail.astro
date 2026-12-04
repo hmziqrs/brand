@@ -1,11 +1,11 @@
 ---
+import type { ExperienceRailProps } from "@hmziq/brand-core/props";
 import { type } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import type { ExperienceRole } from "#brand/blocks/site/company-types.ts";
 
-interface Props {
+interface Props extends ExperienceRailProps {
   roles: ExperienceRole[];
-  kicker?: string;
   class?: string;
 }
 

@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { brandStrings } from "$brand/site.js";
+	import type { FaqPageProps } from "@hmziq/brand-core/props";
 	import { type } from "@hmziq/brand-core/recipes";
 	import { scrollSpy } from '@hmziq/brand-core/scroll-spy';
 	import { inPage } from '@hmziq/brand-core/rich-blocks';
-	import { faqCount, faqMatches, faqNeedle, faqNumber, faqTopics, type FaqPageData } from '@hmziq/brand-core/faq-search';
+	import { faqCount, faqMatches, faqNeedle, faqNumber, faqTopics } from '@hmziq/brand-core/faq-search';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { siGithub } from 'simple-icons';
 	import { cn } from '$brand/utils.js';
@@ -20,7 +21,7 @@
 
 	const t = brandStrings();
 
-	let { data, class: className }: { data: FaqPageData; class?: string } = $props();
+	let { data, class: className }: FaqPageProps & { class?: string } = $props();
 
 	let query = $state('');
 	let current = $state<string>();

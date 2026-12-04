@@ -1,11 +1,9 @@
 ---
+import type { FitWordmarkProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Wordmark from "./wordmark.astro";
 
-interface Props {
-  name: string;
-  /** Pixels. */
-  max?: number;
+interface Props extends FitWordmarkProps {
   class?: string;
 }
 

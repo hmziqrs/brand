@@ -1,17 +1,12 @@
 ---
 import { type } from "@hmziq/brand-core/recipes";
+import type { GlassBandProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Glass from "#brand/components/glass.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 
-interface Props {
-  preset?: string;
-  align?: "left" | "right";
-  kicker?: string;
-  title?: string;
-  lede?: string;
-  points?: string[];
+interface Props extends GlassBandProps {
   class?: string;
 }
 

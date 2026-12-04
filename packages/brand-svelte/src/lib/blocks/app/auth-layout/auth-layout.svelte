@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { AuthLayoutProps } from "@hmziq/brand-core/props";
 
 	let {
 		variant = "centered",
@@ -12,8 +13,7 @@
 		footer,
 		class: className,
 		children,
-	}: {
-		variant?: "centered" | "split";
+	}: Omit<AuthLayoutProps, "title" | "description"> & {
 		brand: Snippet;
 		title: Snippet | string;
 		description?: Snippet | string;

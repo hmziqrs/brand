@@ -12,6 +12,7 @@
 	import PostMeta from "./post-meta.svelte";
 	import TopicCards from "./topic-cards.svelte";
 	import type { PostItem, TopicShelf, TopicTone } from "./types.js";
+	import type { MagazineIndexProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -22,11 +23,10 @@
 		topics,
 		tone,
 		title,
-		/** Must appear in `title`. */
 		accent,
 		lede,
 		class: className,
-	}: { posts: PostItem[]; lead?: string; topics: string[]; tone?: TopicTone; title: string; accent?: string; lede?: string; class?: string } = $props();
+	}: MagazineIndexProps & { posts: PostItem[]; tone?: TopicTone; class?: string } = $props();
 
 	const uid = $props.id();
 	let topic = $state(t.topics.all);

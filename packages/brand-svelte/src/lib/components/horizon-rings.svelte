@@ -2,24 +2,17 @@
 	import { cn, styleText } from "$brand/utils.js";
 	import { hash, rng } from "@hmziq/brand-core/motion/rings";
 	import { horizonArcs } from "@hmziq/brand-core/motion/ring-shapes";
+	import type { HorizonRingsProps } from "@hmziq/brand-core/props";
 
 	let {
 		seed,
 		awake = true,
 		label,
-		/** Ripples only while awake; CSS turns it off under reduced motion. */
 		ripple = false,
 		paused = false,
 		class: className,
 		...rest
-	}: {
-		seed: string;
-		awake?: boolean;
-		label?: string;
-		ripple?: boolean;
-		paused?: boolean;
-		class?: string;
-	} & Record<string, unknown> = $props();
+	}: HorizonRingsProps & { class?: string } & Record<string, unknown> = $props();
 
 	const cx = 300;
 	const cy = 262;

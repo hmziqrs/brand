@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { AppTableFrameProps } from "@hmziq/brand-core/props";
 
 	let {
 		stickyFirstColumn = false,
 		class: className,
 		children,
 		...rest
-	}: {
-		stickyFirstColumn?: boolean;
+	}: AppTableFrameProps & {
 		class?: string;
 		children?: import("svelte").Snippet;
 	} & Record<string, unknown> = $props();

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { NoticeProps } from "@hmziq/brand-core/props";
 	import CircleCheck from "@lucide/svelte/icons/circle-check";
 	import Info from "@lucide/svelte/icons/info";
 	import OctagonAlert from "@lucide/svelte/icons/octagon-alert";
@@ -13,8 +14,7 @@
 		class: className,
 		children,
 		...rest
-	}: {
-		tone?: "info" | "success" | "warning" | "destructive";
+	}: Omit<NoticeProps, "title"> & {
 		title: import("svelte").Snippet | string;
 		icon?: import("svelte").Snippet;
 		class?: string;

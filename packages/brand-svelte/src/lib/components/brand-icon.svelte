@@ -1,17 +1,14 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
+	import type { BrandIconProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** Path data in a 24×24 box, e.g. from `simple-icons`. */
 		icon,
-		/** Without a label the SVG is aria-hidden; set it when the icon stands alone. */
 		label,
 		class: className,
 		style,
 		...rest
-	}: {
-		icon: { path: string };
-		label?: string;
+	}: BrandIconProps & {
 		class?: string;
 		style?: Record<string, string>;
 	} & Record<string, unknown> = $props();

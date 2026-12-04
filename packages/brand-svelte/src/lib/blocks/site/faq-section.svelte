@@ -1,10 +1,11 @@
 <script lang="ts">
+	import type { FaqSectionProps } from "@hmziq/brand-core/props";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
 	import Questions from "$brand/components/questions.svelte";
 	import Question from "$brand/components/question.svelte";
 	import type { PricingFaqData } from "./pricing-types.js";
 
-	let { faq, kicker = "Questions", class: className }: { faq: PricingFaqData; kicker?: string; class?: string } = $props();
+	let { faq, kicker = "Questions", class: className }: FaqSectionProps & { faq: PricingFaqData; class?: string } = $props();
 </script>
 
 <section data-slot="faq-section" class={className}>

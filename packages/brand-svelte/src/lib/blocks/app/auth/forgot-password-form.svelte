@@ -4,6 +4,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
 	import { cn } from "$brand/utils.js";
+	import type { ForgotPasswordFormProps } from "@hmziq/brand-core/props";
 	import AuthField from "./auth-field.svelte";
 	import type { FormResult } from "./types.js";
 
@@ -14,14 +15,7 @@
 		resendAfter,
 		links,
 		class: className,
-	}: {
-		result?: FormResult;
-		pending?: boolean;
-		sentTo?: string;
-		resendAfter?: number;
-		links: { signIn: string };
-		class?: string;
-	} = $props();
+	}: ForgotPasswordFormProps & { result?: FormResult; class?: string } = $props();
 
 	let email = $derived(sentTo ?? "");
 

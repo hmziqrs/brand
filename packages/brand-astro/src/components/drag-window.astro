@@ -1,13 +1,10 @@
 ---
+import type { DragWindowProps } from "@hmziq/brand-core/props";
 import { Move } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import Glass from "./glass.astro";
 
-interface Props {
-  title: string;
-  drag?: boolean;
-  /** A selector for the element the window stays inside; its parent when none matches. */
-  bounds?: string;
+interface Props extends DragWindowProps {
   class?: string;
 }
 

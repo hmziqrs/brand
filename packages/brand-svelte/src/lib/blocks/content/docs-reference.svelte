@@ -12,17 +12,16 @@
 	import DocsNav from "./docs-nav.svelte";
 	import DocsBlocks from "./docs-blocks.svelte";
 	import DocsPager from "./docs-pager.svelte";
-	import { docsFollow, docsHeadings, docsJump, docsLinker, docsNeighbours, type DocsSiteData } from "@hmziq/brand-core/docs-reference";
+	import { docsFollow, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziq/brand-core/docs-reference";
+	import type { DocsReferenceProps } from "@hmziq/brand-core/props";
 
 	let {
 		site,
-		/** Where the docs sit: links between pages are `<here>#~<key>`. */
 		here = "",
 		prefix = "docs",
-		/** Px height of a sticky header above the docs. */
 		offset = 0,
 		class: className,
-	}: { site: DocsSiteData; here?: string; prefix?: string; offset?: number; class?: string } = $props();
+	}: DocsReferenceProps & { class?: string } = $props();
 
 	// svelte-ignore state_referenced_locally
 	let key = $state(site.start);

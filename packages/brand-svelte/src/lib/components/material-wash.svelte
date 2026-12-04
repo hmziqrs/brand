@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { MaterialWashProps } from "@hmziq/brand-core/props";
 	import ShaderMaterial from "./shader-material.svelte";
 
-	let { preset = "copper-sweep", class: className }: { preset?: string; class?: string } = $props();
+	let { preset = "copper-sweep", class: className }: MaterialWashProps & { class?: string } = $props();
 </script>
 
 <div data-slot="material-wash" class={cn("absolute inset-0 overflow-hidden", className)}>

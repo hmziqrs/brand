@@ -1,11 +1,8 @@
 ---
+import type { DotFieldProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props {
-  /** Pixels. */
-  gap?: number;
-  /** Pixels. */
-  reach?: number;
+interface Props extends DotFieldProps {
   class?: string;
 }
 

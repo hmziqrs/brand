@@ -103,7 +103,10 @@ const astroGallery = astroAnchors();
 const svelteRegistry = registryItems("packages/brand-svelte/registry.json");
 const astroRegistry = registryItems("packages/brand-astro/registry.json");
 
-const propsSource = readFileSync(join(root, "packages/brand-core/src/props.ts"), "utf8");
+const propsDir = join(root, "packages/brand-core/src/props");
+const propsSource = [join(root, "packages/brand-core/src/props.ts"), ...(existsSync(propsDir) ? readdirSync(propsDir).filter((f) => f.endsWith(".ts")).map((f) => join(propsDir, f)) : [])]
+  .map((f) => readFileSync(f, "utf8"))
+  .join("\n");
 const seen = new Set<string>();
 const pending = { svelte: 0, astro: 0 };
 for (const piece of roster) {
@@ -133,7 +136,7 @@ for (const piece of roster) {
   if (piece.props) {
     if (svNo || asNo) problems.push(`${piece.name}: a props contract needs both twins`);
     if (!new RegExp(`export type ${piece.props}\\b`).test(propsSource)) {
-      problems.push(`${piece.name}: ${piece.props} is not exported from packages/brand-core/src/props.ts`);
+      problems.push(`${piece.name}: ${piece.props} is not exported from packages/brand-core/src/props.ts or src/props/`);
     }
     const svelteTwin = join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
     const astroTwin = join(root, "packages/brand-astro/src", piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"));

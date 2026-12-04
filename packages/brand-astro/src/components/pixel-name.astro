@@ -1,18 +1,8 @@
 ---
+import type { PixelNameProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props {
-  text: string;
-  label?: string;
-  look?: "dots" | "glyphs";
-  /** Pixels. */
-  pitch?: number;
-  /** Pixels. */
-  min?: number;
-  /** How many cells across at most, before the cells shrink toward `min`. */
-  cols?: number;
-  /** Pixels. */
-  reach?: number;
+interface Props extends PixelNameProps {
   /** The box's shape: an aspect ratio, a height. */
   class?: string;
 }

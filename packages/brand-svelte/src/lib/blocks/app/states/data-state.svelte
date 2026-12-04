@@ -2,6 +2,7 @@
 	import { delayed } from "$brand/blocks/app/state.svelte.js";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { DataStateProps } from "@hmziq/brand-core/props";
 
 	let {
 		status,
@@ -9,19 +10,14 @@
 		loading,
 		error,
 		empty,
-		/** Nothing shows while pending has lasted under this long. */
 		delay = 300,
 		loadingLabel = "Loading",
 		children,
 		class: className,
-	}: {
-		status: "pending" | "error" | "success";
-		isEmpty?: boolean;
+	}: DataStateProps & {
 		loading: Snippet;
 		error: Snippet;
 		empty?: Snippet;
-		delay?: number;
-		loadingLabel?: string;
 		children: Snippet;
 		class?: string;
 	} = $props();

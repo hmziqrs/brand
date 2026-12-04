@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { OutlineCardProps } from "@hmziq/brand-core/props";
 
-	let { href, class: className, children, ...rest }: { href?: string; class?: string; children?: Snippet } & Record<string, unknown> = $props();
+	let { href, class: className, children, ...rest }: OutlineCardProps & { class?: string; children?: Snippet } & Record<string, unknown> = $props();
 
 	const cls = $derived(cn(
 		"relative flex flex-col gap-3 overflow-hidden rounded-xl p-6 text-sm text-foreground ring-1 ring-foreground/10",

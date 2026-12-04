@@ -1,10 +1,9 @@
 ---
 import { Folder, Inbox, Lock, MapPin, Plus, Search, Settings, SquareTerminal } from "@lucide/astro";
+import type { AppMockProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props {
-  kind?: "phone" | "desktop" | "web" | "terminal";
-  title?: string;
+interface Props extends AppMockProps {
   class?: string;
 }
 

@@ -1,16 +1,8 @@
 ---
+import type { DiagonalHatchProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props {
-  variant?: "corner" | "frame";
-  /** Pixels. */
-  spacing?: number;
-  /** Degrees. */
-  angle?: number;
-  /** Pixels (corner 190, frame 200). */
-  reach?: number;
-  /** 0–1 (corner 0.38, frame 0.4). */
-  bend?: number;
+interface Props extends DiagonalHatchProps {
   class?: string;
 }
 

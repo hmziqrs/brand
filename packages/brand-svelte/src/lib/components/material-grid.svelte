@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { MaterialGridProps } from "@hmziq/brand-core/props";
 	import { isDark, onThemeChange } from "@hmziq/brand-core/motion/canvas";
 	import { mountHoverGrid } from "@hmziq/brand-core/motion/hover-grid";
 	import ShaderMaterial from "./shader-material.svelte";
@@ -7,28 +8,14 @@
 	let {
 		preset = "oxide-bloom",
 		presetLight = "copper-sweep",
-		/** Off shows the still poster. */
 		live = true,
-		/** Veil opacity in dark mode, 0–1. */
 		veil = 0.8,
 		veilLight = 0.95,
-		/** The theme token the visited cells stain with, per mode. */
 		stain = "--teal",
 		stainLight = "--orange",
-		/** Cell size in pixels. */
 		cell = 56,
 		class: className,
-	}: {
-		preset?: string;
-		presetLight?: string;
-		live?: boolean;
-		veil?: number;
-		veilLight?: number;
-		stain?: string;
-		stainLight?: string;
-		cell?: number;
-		class?: string;
-	} = $props();
+	}: MaterialGridProps & { class?: string } = $props();
 
 	let root: HTMLDivElement | undefined = $state();
 	let grid: HTMLDivElement | undefined = $state();

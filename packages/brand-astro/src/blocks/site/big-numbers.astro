@@ -1,14 +1,9 @@
 ---
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
+import type { BigNumbersProps } from "@hmziq/brand-core/props";
 
-type Props = Root<
-  "ul",
-  {
-    /** Each number and its label: `["12", "releases"]`. */
-    items: readonly (readonly [value: string, label: string])[];
-  }
->;
+type Props = Root<"ul", BigNumbersProps>;
 
 const { items, class: className, ...rest } = Astro.props;
 

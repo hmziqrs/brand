@@ -1,9 +1,9 @@
 ---
 import { cn } from "#brand/utils.ts";
 import Marker from "#brand/components/marker.astro";
+import type { BulletsProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  items: string[];
+interface Props extends BulletsProps {
   class?: string;
 }
 

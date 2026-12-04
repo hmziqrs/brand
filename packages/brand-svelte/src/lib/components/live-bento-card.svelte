@@ -7,18 +7,10 @@
   import { cn } from "$brand/utils.js";
   import { liveBentoPresets } from "@hmziq/brand-core/live-carousel-scenes";
   import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-  import { carouselIndex, startLiveCarousel, type LiveBentoPreset, type LiveBentoScene, type LiveCarouselState } from "@hmziq/brand-core/live-carousel";
+  import { carouselIndex, startLiveCarousel, type LiveCarouselState } from "@hmziq/brand-core/live-carousel";
+  import type { LiveBentoCardProps } from "@hmziq/brand-core/props";
   import "@hmziq/brand-core/live-carousel.css";
-  let { preset = "showcase", items, label = "Live Bento", autoplay = true, glass = true, interval = 6500, initial = 0, class: className }: {
-    preset?: LiveBentoPreset;
-    items?: readonly LiveBentoScene[];
-    label?: string;
-    autoplay?: boolean;
-    glass?: boolean;
-    interval?: number;
-    initial?: number;
-    class?: string;
-  } = $props();
+  let { preset = "showcase", items, label = "Live Bento", autoplay = true, glass = true, interval = 6500, initial = 0, class: className }: LiveBentoCardProps & { class?: string } = $props();
   let root: HTMLElement;
   let index = $state(untrack(() => carouselIndex(initial, (items ?? liveBentoPresets[preset]).length)));
   let playback = $state<LiveCarouselState>("waiting");

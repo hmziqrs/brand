@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { ReleaseHeadProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";
 	import Kicker from "$brand/blocks/site/kicker.svelte";
@@ -10,13 +11,7 @@
 		level = 3,
 		longDate = false,
 		class: className,
-	}: {
-		release: Release;
-		level?: 2 | 3;
-		/** Date text like "Nov 3, 2026". */
-		longDate?: boolean;
-		class?: string;
-	} = $props();
+	}: ReleaseHeadProps & { release: Release; class?: string } = $props();
 </script>
 
 <div data-slot="release-head" class={cn("flex flex-wrap items-baseline gap-x-4 gap-y-2", className)}>

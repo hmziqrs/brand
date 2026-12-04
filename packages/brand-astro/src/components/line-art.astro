@@ -1,13 +1,9 @@
 ---
-import { lineArt, lineArtStroke, type LineArtKind } from "@hmziq/brand-core/motion/line-art";
+import { lineArt, lineArtStroke } from "@hmziq/brand-core/motion/line-art";
+import type { LineArtProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props {
-  kind: LineArtKind;
-  /** Map the cursor onto the drawing itself, not its whole host: for a drawing letterboxed in a wider frame, like a post's cover. */
-  fit?: boolean;
-  /** Answer the cursor's last place even when it is off the host: for a preview that only shows while you point. */
-  held?: boolean;
+interface Props extends LineArtProps {
   class?: string;
 }
 

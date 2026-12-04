@@ -5,6 +5,7 @@
 	import Marker from "$brand/components/marker.svelte";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import type { Channel } from "./types.js";
+	import type { ContactChannelsProps } from "@hmziq/brand-core/props";
 
 	let {
 		channels,
@@ -12,9 +13,8 @@
 		variant = "list",
 		cols = 2,
 		class: className,
-	}: { channels: Channel[]; note?: string; variant?: "list" | "cards"; cols?: 2 | 4; class?: string } = $props();
+	}: ContactChannelsProps & { channels: Channel[]; class?: string } = $props();
 
-	/** Mail links open in place and never show their address or handle. */
 	const external = (href: string) => !href.startsWith("mailto:");
 </script>
 

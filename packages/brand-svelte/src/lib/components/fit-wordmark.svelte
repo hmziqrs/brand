@@ -1,13 +1,13 @@
 <script lang="ts">
+	import type { FitWordmarkProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Wordmark from "./wordmark.svelte";
 
 	let {
 		name,
-		/** The largest font size, in pixels. */
 		max = 360,
 		class: className,
-	}: { name: string; max?: number; class?: string } = $props();
+	}: FitWordmarkProps & { class?: string } = $props();
 
 	let probe: HTMLSpanElement | undefined = $state();
 	let width = $state(0);

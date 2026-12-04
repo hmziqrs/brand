@@ -1,9 +1,9 @@
 ---
+import type { MaterialWashProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 
-interface Props {
-  preset?: string;
+interface Props extends MaterialWashProps {
   class?: string;
 }
 

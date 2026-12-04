@@ -1,13 +1,12 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn, styleText } from "#brand/utils.ts";
-import { softTone, type Tone } from "@hmziq/brand-core/tones";
+import { softTone } from "@hmziq/brand-core/tones";
+import type { IconTileProps } from "@hmziq/brand-core/props";
 
-interface Props extends Omit<HTMLAttributes<"div">, "style" | "children"> {
-  /** Leave it out for the default: an orange icon in a thin outline, no fill. */
-  tone?: Tone;
+type Props = IconTileProps & Omit<HTMLAttributes<"div">, "style" | "children" | keyof IconTileProps> & {
   style?: string | Record<string, string>;
-}
+};
 
 const { tone, class: className, style, ...rest } = Astro.props;
 ---

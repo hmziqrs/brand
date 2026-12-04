@@ -1,10 +1,11 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { materialTextDefaults, normalizeMaterialText, materialTextStyle, mountMaterialText, type MaterialTextLook } from "@hmziq/brand-core/material-text";
+  import { materialTextDefaults, normalizeMaterialText, materialTextStyle, mountMaterialText } from "@hmziq/brand-core/material-text";
   import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
   import "@hmziq/brand-core/material-text.css";
   import { cn } from "$brand/utils.js";
-  let { look, paused = false, class: className, onstatus, ontime, time }: { onstatus?: (status: string, message: string) => void; ontime?: (time: number) => void; time?: number; look?: Partial<MaterialTextLook>; paused?: boolean; class?: string } = $props();
+  import type { MaterialTextProps } from "@hmziq/brand-core/props";
+  let { look, paused = false, class: className, onstatus, ontime, time }: MaterialTextProps & { onstatus?: (status: string, message: string) => void; ontime?: (time: number) => void; class?: string } = $props();
   const settings = $derived(normalizeMaterialText({ ...materialTextDefaults, ...look }));
   let root: HTMLSpanElement;
   onMount(() => {

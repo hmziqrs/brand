@@ -1,21 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
+import type { FormActionsProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Marker from "#brand/components/marker.astro";
 import Notice from "#brand/components/notice.astro";
 
-interface Props extends HTMLAttributes<"div"> {
-  dirty: boolean;
-  pending: boolean;
-  /** Shows "Saved" for four seconds after a successful save. */
-  saved?: boolean;
-  error?: string;
-  submitLabel?: string;
-  /** The id of the form Save submits, when the footer sits outside it (RecordSheet). */
-  form?: string;
-}
+type Props = FormActionsProps & HTMLAttributes<"div">;
 
 const { dirty, pending, saved = false, error, submitLabel = "Save changes", form, class: className, ...rest } = Astro.props;
 

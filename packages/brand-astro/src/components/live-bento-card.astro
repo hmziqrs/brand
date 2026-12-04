@@ -5,9 +5,10 @@ import Button from "#brand/starwind/button/Button.astro";
 import { cn } from "#brand/utils.ts";
 import { liveBentoPresets } from "@hmziq/brand-core/live-carousel-scenes";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-import { carouselIndex, type LiveBentoPreset, type LiveBentoScene } from "@hmziq/brand-core/live-carousel";
+import { carouselIndex } from "@hmziq/brand-core/live-carousel";
+import type { LiveBentoCardProps } from "@hmziq/brand-core/props";
 import "@hmziq/brand-core/live-carousel.css";
-interface Props { preset?: LiveBentoPreset; items?: readonly LiveBentoScene[]; label?: string; autoplay?: boolean; glass?: boolean; interval?: number; initial?: number; class?: string }
+interface Props extends LiveBentoCardProps { class?: string }
 const { preset = "showcase", items, label = "Live Bento", autoplay = true, glass = true, interval = 6500, initial = 0, class: className } = Astro.props;
 const scenes = items ?? liveBentoPresets[preset];
 const index = carouselIndex(initial, scenes.length);

@@ -4,6 +4,7 @@
 	import Tag from "$brand/components/tag.svelte";
 	import { cn } from "$brand/utils.js";
 	import { isActive } from "@hmziq/brand-core/app/nav";
+	import type { AppPageHeaderProps } from "@hmziq/brand-core/props";
 	import type { Crumb } from "./types.js";
 	import type { Snippet } from "svelte";
 
@@ -17,16 +18,12 @@
 		currentPath,
 		tabsLabel = "Tabs",
 		class: className,
-	}: {
+	}: Omit<AppPageHeaderProps, "title" | "description"> & {
 		title: Snippet | string;
 		description?: Snippet | string;
 		/** The last crumb is the current page, with no href. */
 		breadcrumbs?: Crumb[];
-		back?: { label: string; href: string };
 		actions?: Snippet;
-		tabs?: { label: string; href: string; count?: number }[];
-		currentPath?: string;
-		tabsLabel?: string;
 		class?: string;
 	} = $props();
 </script>

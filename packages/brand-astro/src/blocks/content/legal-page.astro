@@ -1,18 +1,13 @@
 ---
-import { legalOther, toLegalDocument, type LegalDoc } from "@hmziq/brand-core/legal-page";
+import { legalOther, toLegalDocument } from "@hmziq/brand-core/legal-page";
+import type { LegalPageProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import LegalDocument from "./legal-document.astro";
 
-type Props = Root<
-  "div",
-  {
-    /** One or more documents. With more than one, a row of buttons under the title switches between them. */
-    docs: LegalDoc[];
-  }
->;
+type Props = Root<"div", LegalPageProps>;
 
 const { docs, class: className, ...rest } = Astro.props;
 const many = docs.length > 1;

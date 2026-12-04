@@ -7,14 +7,10 @@ import Table from "#brand/starwind/table/index.ts";
 import { cn } from "#brand/utils.ts";
 import Self from "./docs-blocks.astro";
 import type { CodeLanguage } from "#brand/components/code-tokenize.ts";
-import type { DocsBlock, DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
+import type { DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
+import type { DocsBlocksProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  blocks: DocsBlock[];
-  prefix: string;
-  html: (s: string) => string;
-  codeClass?: string;
-}
+type Props = DocsBlocksProps;
 
 const { blocks, prefix, html, codeClass } = Astro.props;
 const tones: Record<DocsTone, "info" | "success" | "warning" | "destructive"> = { note: "info", tip: "success", caution: "warning", danger: "destructive" };

@@ -1,18 +1,13 @@
 ---
+import type { PictureSectionProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import PictureGrid from "#brand/components/picture-grid.astro";
 import type { PictureItem } from "#brand/components/picture-card.astro";
 import SectionHead from "./section-head.astro";
 
-interface Props {
-  kicker?: string;
-  title: string;
-  accent?: string;
-  lede?: string;
+interface Props extends PictureSectionProps {
   items: PictureItem[];
-  href?: string;
-  filter?: string;
   class?: string;
 }
 

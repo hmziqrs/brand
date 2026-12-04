@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { ProjectsSectionProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -15,14 +16,9 @@
 		href = "#",
 		children,
 		class: className,
-	}: {
-		kicker?: string;
-		title: string;
-		accent?: string;
-		lede?: string;
+	}: ProjectsSectionProps & {
 		actions?: Snippet;
 		projects: ProjectRow[];
-		href?: string;
 		children?: Snippet;
 		class?: string;
 	} = $props();

@@ -1,15 +1,11 @@
 ---
+import type { ProductWindowProps } from "@hmziq/brand-core/props";
 import { type } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 import Glass from "./glass.astro";
 
-interface Props {
-  preset?: string;
-  panel?: boolean;
-  chrome?: boolean;
-  title?: string;
-  live?: boolean;
+interface Props extends ProductWindowProps {
   class?: string;
 }
 

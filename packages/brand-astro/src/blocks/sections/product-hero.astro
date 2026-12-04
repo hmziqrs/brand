@@ -1,23 +1,18 @@
 ---
+import type { ProductHeroProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import CommandBox from "#brand/components/command-box.astro";
 import Container from "#brand/blocks/site/container.astro";
 import AccentTitle from "./accent-title.astro";
 
-interface Props {
-  title: string;
-  accent?: string;
-  lede: string;
-  install?: string;
-  installLabel?: string;
-  layout?: "split" | "centered";
-  class?: string;
-}
-
 /**
  * Slots: stage, eyebrow, actions, note, visual. `eyebrow` renders under the lede (a tag, a release
  * link): nothing sits above the page's h1.
  */
+interface Props extends ProductHeroProps {
+  class?: string;
+}
+
 const { title, accent, lede, install, installLabel, layout = "split", class: className } = Astro.props;
 const centered = layout === "centered";
 const stage = Astro.slots.has("stage");

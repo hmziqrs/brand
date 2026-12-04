@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { ReleasePictureProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import Tag from "$brand/components/tag.svelte";
@@ -9,14 +10,7 @@
 		drawing = false,
 		class: className,
 		children,
-	}: {
-		tag: string;
-		caption: string;
-		/** Fills a 16:10 frame. */
-		drawing?: boolean;
-		class?: string;
-		children: Snippet;
-	} = $props();
+	}: ReleasePictureProps & { class?: string; children: Snippet } = $props();
 </script>
 
 <figure data-slot="release-picture" class={cn("m-0 min-w-0", className)}>

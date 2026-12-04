@@ -1,12 +1,8 @@
 ---
+import type { DitherNameProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props {
-  name: string;
-  /** The largest block, in pixels; narrow boxes get smaller blocks. */
-  block?: number;
-  animate?: boolean;
-  hover?: boolean;
+interface Props extends DitherNameProps {
   class?: string;
 }
 

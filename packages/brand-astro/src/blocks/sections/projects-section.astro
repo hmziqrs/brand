@@ -1,16 +1,12 @@
 ---
+import type { ProjectsSectionProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import ProjectRows, { type ProjectRow } from "#brand/components/project-rows.astro";
 import SectionHead from "./section-head.astro";
 
-interface Props {
-  kicker?: string;
-  title: string;
-  accent?: string;
-  lede?: string;
+interface Props extends ProjectsSectionProps {
   projects: ProjectRow[];
-  href?: string;
   class?: string;
 }
 

@@ -4,30 +4,20 @@
 	import Notice from "$brand/components/notice.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
+	import type { FormActionsProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
 
 	let {
 		dirty,
 		pending,
-		/** Shows "Saved" for four seconds after a successful save. */
 		saved = false,
 		error,
 		/** Receives `pending` as `disabled`, so Cancel holds still during a save. */
 		cancel,
 		submitLabel = "Save changes",
-		/** The id of the form Save submits, when the footer sits outside it (RecordSheet). */
 		form,
 		class: className,
-	}: {
-		dirty: boolean;
-		pending: boolean;
-		saved?: boolean;
-		error?: string;
-		cancel?: Snippet<[disabled: boolean]>;
-		submitLabel?: string;
-		form?: string;
-		class?: string;
-	} = $props();
+	}: FormActionsProps & { cancel?: Snippet<[disabled: boolean]>; class?: string } = $props();
 
 	// Effects run in the browser only: the server render (and a page with no JavaScript) keeps Save
 	// enabled, and hydration disables it when the form is clean. An error keeps it enabled.

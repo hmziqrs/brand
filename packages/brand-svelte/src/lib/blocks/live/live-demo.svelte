@@ -2,8 +2,8 @@
   import LiveWidget from "$brand/components/live-widget.svelte";
   import LiveActivity from "$brand/components/live-activity.svelte";
   import LiveNotification from "$brand/components/live-notification.svelte";
-  import type { LiveTileKind } from "@hmziq/brand-core/live";
-  let { kind = "downloads", placement = "widget", autoplay = true }: { kind?: LiveTileKind; placement?: "all" | "activity" | "notification" | "widget"; autoplay?: boolean } = $props();
+  import type { LiveDemoProps } from "@hmziq/brand-core/props";
+  let { kind = "downloads", placement = "widget", autoplay = true }: LiveDemoProps = $props();
 </script>
 
 <div data-slot="live-demo" class="min-w-0">

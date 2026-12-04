@@ -8,8 +8,9 @@
 	import SquareTerminal from "@lucide/svelte/icons/square-terminal";
 	import MapPin from "@lucide/svelte/icons/map-pin";
 	import { cn } from "$brand/utils.js";
+	import type { AppMockProps } from "@hmziq/brand-core/props";
 
-	let { kind = "desktop", title, class: className }: { kind?: "phone" | "desktop" | "web" | "terminal"; title?: string; class?: string } = $props();
+	let { kind = "desktop", title, class: className }: AppMockProps & { class?: string } = $props();
 
 	const shadow =
 		"shadow-[0_1px_0_0_color-mix(in_oklab,var(--foreground)_8%,transparent)_inset,0_40px_80px_-40px_color-mix(in_oklab,black_70%,transparent),0_12px_24px_-12px_color-mix(in_oklab,black_40%,transparent)]";

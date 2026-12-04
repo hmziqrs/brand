@@ -13,14 +13,13 @@ import SocialIcon from "#brand/components/social-icon.astro";
 import PictureGrid from "#brand/components/picture-grid.astro";
 import ReleaseTimeline from "#brand/blocks/content/release-timeline.astro";
 import type { Release } from "#brand/blocks/content/types.ts";
+import type { CvPageProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  data: CvData;
+interface Props extends CvPageProps {
   class?: string;
 }
 
 const { data: cv, class: className } = Astro.props;
-// Glyphs from core's social registry. A platform it writes out (LinkedIn) gets no tile: its label names it.
 const platformFor = (id: CvData["contact"][number]["id"]): SocialPlatform => (id === "email" ? "mail" : id);
 const named = (id: CvData["contact"][number]["id"]) => socialIcon(platformFor(id)).kind === "name";
 const rail: Release[] = cv.roles.map((r) => ({ v: cvRoleKey(r), date: "", groups: [] }));

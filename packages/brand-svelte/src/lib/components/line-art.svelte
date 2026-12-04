@@ -1,16 +1,15 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import { followLineArt, lineArt, lineArtStroke, type LineArtKind } from "@hmziq/brand-core/motion/line-art";
+	import { followLineArt, lineArt, lineArtStroke } from "@hmziq/brand-core/motion/line-art";
+	import type { LineArtProps } from "@hmziq/brand-core/props";
 
 	let {
 		kind,
-		/** Track the cursor over the drawing, not the whole host; for letterboxed art. */
 		fit = false,
-		/** Keep answering the last cursor position after it leaves the host. */
 		held = false,
 		class: className,
-	}: { kind: LineArtKind; fit?: boolean; held?: boolean; class?: string } = $props();
+	}: LineArtProps & { class?: string } = $props();
 
 	let svg: SVGSVGElement | undefined = $state();
 	let x = $state(0.5);

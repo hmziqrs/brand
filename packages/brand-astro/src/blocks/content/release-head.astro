@@ -1,16 +1,13 @@
 ---
+import type { ReleaseHeadProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";
 import Kicker from "#brand/blocks/site/kicker.astro";
 import KindTag from "./kind-tag.astro";
 import type { Release } from "./types";
 
-interface Props {
+interface Props extends ReleaseHeadProps {
   release: Release;
-  /** h3 inside a timeline item; h2 for the latest release, on its own. */
-  level?: 2 | 3;
-  /** Written out ("Nov 3, 2026") in a `<time>`. */
-  longDate?: boolean;
   class?: string;
 }
 

@@ -4,6 +4,7 @@
 	import Glass from "$brand/components/glass.svelte";
 	import Container from "$brand/blocks/site/container.svelte";
 	import AccentTitle from "./accent-title.svelte";
+	import type { BrandHeroProps } from "@hmziq/brand-core/props";
 
 	let {
 		title,
@@ -21,20 +22,13 @@
 		stage,
 		titleClass,
 		class: className,
-	}: {
-		title: string;
-		accent?: string;
-		lede: string;
+	}: BrandHeroProps & {
 		eyebrow?: Snippet;
 		actions?: Snippet;
 		meta?: Snippet;
-		align?: "left" | "center";
-		panel?: boolean;
-		scrim?: boolean;
 		wordmark?: Snippet;
 		heading?: Snippet;
 		stage?: Snippet;
-		titleClass?: string;
 		class?: string;
 	} = $props();
 

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { AccentTitleProps } from "@hmziq/brand-core/props";
 
 	let {
 		title,
-		/** The part of the title to color; it must appear in the title. */
 		accent,
 		as = "h1",
 		class: className,
-	}: { title: string; accent?: string; as?: "h1" | "h2" | "p"; class?: string } = $props();
+	}: AccentTitleProps & { class?: string } = $props();
 
 	const parts = $derived.by(() => {
 		const at = accent ? title.indexOf(accent) : -1;

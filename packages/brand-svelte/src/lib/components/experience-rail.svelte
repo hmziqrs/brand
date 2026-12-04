@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { ExperienceRailProps } from "@hmziq/brand-core/props";
 	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import type { ExperienceRole } from "$brand/blocks/site/company-types.js";
@@ -7,7 +8,7 @@
 		roles,
 		kicker,
 		class: className,
-	}: { roles: ExperienceRole[]; kicker?: string; class?: string } = $props();
+	}: ExperienceRailProps & { roles: ExperienceRole[]; class?: string } = $props();
 </script>
 
 <div data-slot="experience-rail" class={className}>

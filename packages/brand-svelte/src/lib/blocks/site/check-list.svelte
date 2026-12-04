@@ -2,8 +2,9 @@
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";
 	import type { Snippet } from "svelte";
+	import type { CheckListProps } from "@hmziq/brand-core/props";
 
-	let { items, class: className }: { items: (Snippet | string)[]; class?: string } = $props();
+	let { items, class: className }: Omit<CheckListProps, "items"> & { items: (Snippet | string)[]; class?: string } = $props();
 </script>
 
 <ul class={cn("flex flex-col gap-3", className)}>

@@ -2,10 +2,9 @@
 import { ArrowLeft, ArrowRight } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
+import type { DocsPagerProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  prev?: { title: string; href: string };
-  next?: { title: string; href: string };
+interface Props extends DocsPagerProps {
   class?: string;
 }
 

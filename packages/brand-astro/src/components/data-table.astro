@@ -1,15 +1,9 @@
 ---
+import type { DataTableProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Table from "#brand/starwind/table/index.ts";
 
-interface Props {
-  columns: string[];
-  rows: string[][];
-  variant?: "accent" | "lines";
-  /** Leading columns that hold names: text color, one line. */
-  names?: number;
-  /** The column that matters, washed in orange in the accent style. The last one by default. */
-  accent?: number;
+interface Props extends DataTableProps {
   class?: string;
 }
 

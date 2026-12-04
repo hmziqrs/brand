@@ -1,5 +1,6 @@
 ---
 import { type } from "@hmziq/brand-core/recipes";
+import type { PersonalHeroProps } from "@hmziq/brand-core/props";
 import { cn, type AstroPiece } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
@@ -7,11 +8,7 @@ import DotName from "#brand/components/dot-name.astro";
 
 export type PersonalSocial = { label: string; href: string; icon: AstroPiece | { path: string } };
 
-interface Props {
-  name: string;
-  treatment?: "plain" | "dot";
-  role: string;
-  line: string;
+interface Props extends PersonalHeroProps {
   socials?: PersonalSocial[];
   class?: string;
 }

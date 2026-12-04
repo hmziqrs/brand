@@ -5,9 +5,9 @@
 	import { Input } from "$brand/ui/input/index.js";
 	import { cn } from "$brand/utils.js";
 	import { debounced } from "$brand/blocks/app/state.svelte.js";
+	import type { CollectionToolbarProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** The search: its input is named "q". `onChange` fires once typing pauses. */
 		search,
 		filters,
 		clearFiltersHref,
@@ -17,13 +17,11 @@
 		actions,
 		selection,
 		class: className,
-	}: {
-		search?: { value: string; label: string; placeholder?: string; onChange?: (value: string) => void };
+	}: CollectionToolbarProps & {
+		search?: { onChange?: (value: string) => void };
 		filters?: import("svelte").Snippet;
-		clearFiltersHref?: string;
 		sort?: import("svelte").Snippet;
 		count?: import("svelte").Snippet;
-		busy?: boolean;
 		actions?: import("svelte").Snippet;
 		selection?: import("svelte").Snippet;
 		class?: string;

@@ -11,12 +11,13 @@
 	import PersonCard from "$brand/components/person-card.svelte";
 	import ExperienceRail from "$brand/components/experience-rail.svelte";
 	import type { AboutEssayData } from "./company-types.js";
+	import type { AboutEssayProps } from "@hmziq/brand-core/props";
 
 	let {
 		data,
 		href = "#",
 		class: className,
-	}: { data: AboutEssayData; href?: string; class?: string } = $props();
+	}: AboutEssayProps & { data: AboutEssayData; class?: string } = $props();
 
 	const lead = $derived(data.title.slice(0, data.title.indexOf(data.accent)));
 	const b = $derived(data.believe);

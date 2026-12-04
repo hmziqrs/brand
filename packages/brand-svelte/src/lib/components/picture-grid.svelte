@@ -2,16 +2,16 @@
 	import { flip } from "svelte/animate";
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+	import type { PictureGridProps } from "@hmziq/brand-core/props";
 	import PictureCard, { type PictureItem } from "./picture-card.svelte";
 
 	let {
 		items,
 		href = "#",
-		/** Setting it shows the filter pills; it is their screen-reader label. */
 		filter,
 		all = "All",
 		class: className,
-	}: { items: PictureItem[]; href?: string; filter?: string; all?: string; class?: string } = $props();
+	}: PictureGridProps & { items: PictureItem[]; class?: string } = $props();
 
 	let picked = $state("");
 	let still = $state(false);

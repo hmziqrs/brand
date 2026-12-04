@@ -1,15 +1,10 @@
 ---
+import type { DocsTitleProps } from "@hmziq/brand-core/props";
 import { ChevronRight } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import Rings from "#brand/components/rings.astro";
 
-interface Props {
-  title: string;
-  lede?: string;
-  /** The sections this page sits in: ["Docs", "Getting Started"]. Shown under the title (nothing sits above a page's h1). */
-  trail?: string[];
-  seed?: string;
-  thin?: boolean;
+interface Props extends DocsTitleProps {
   class?: string;
 }
 

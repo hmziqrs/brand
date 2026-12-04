@@ -3,20 +3,15 @@ import type { HTMLAttributes } from "astro/types";
 import { ArrowLeft, ChevronRight } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { isActive } from "@hmziq/brand-core/app/nav";
+import type { AppPageHeaderProps } from "@hmziq/brand-core/props";
 import Tag from "#brand/components/tag.astro";
 import type { Crumb } from "./types";
 
-interface Props extends HTMLAttributes<"header"> {
-  title: string;
-  description?: string;
+interface Props extends AppPageHeaderProps, Omit<HTMLAttributes<"header">, keyof AppPageHeaderProps> {
   /** The last crumb is the current page, with no href. */
   breadcrumbs?: Crumb[];
-  back?: { label: string; href: string };
   /** At most one primary button. */
   actions?: boolean;
-  tabs?: { label: string; href: string; count?: number }[];
-  currentPath?: string;
-  tabsLabel?: string;
 }
 
 const {

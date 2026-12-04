@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { DocsTitleProps } from "@hmziq/brand-core/props";
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
 	import { cn } from "$brand/utils.js";
 	import Rings from "$brand/components/rings.svelte";
@@ -6,12 +7,11 @@
 	let {
 		title,
 		lede,
-		/** The sections this page sits in: ["Docs", "Getting Started"]. Shown under the title (nothing sits above a page's h1). */
 		trail = [],
 		seed,
 		thin = false,
 		class: className,
-	}: { title: string; lede?: string; trail?: string[]; seed?: string; thin?: boolean; class?: string } = $props();
+	}: DocsTitleProps & { class?: string } = $props();
 </script>
 
 <div data-slot="docs-title" class={cn("relative", className)}>

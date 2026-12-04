@@ -1,15 +1,10 @@
 ---
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
+import type { HeroTitleProps } from "@hmziq/brand-core/props";
 import type { Root } from "#brand/types.ts";
 
-type Props = Root<
-  "h1",
-  {
-    /** "default" is the home page's `text-display`; "compact" a page title's `text-title`. */
-    size?: "default" | "compact";
-  }
->;
+type Props = Root<"h1", HeroTitleProps>;
 
 const { size = "default", class: className, ...rest } = Astro.props;
 ---

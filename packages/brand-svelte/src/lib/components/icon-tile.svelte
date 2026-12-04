@@ -1,16 +1,15 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { softTone, type Tone } from "@hmziq/brand-core/tones";
+	import { softTone } from "@hmziq/brand-core/tones";
+	import type { IconTileProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** Omit for the default outlined tile. */
 		tone,
 		class: className,
 		style,
 		children,
 		...rest
-	}: {
-		tone?: Tone;
+	}: IconTileProps & {
 		class?: string;
 		style?: Record<string, string>;
 		children?: import("svelte").Snippet;

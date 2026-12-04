@@ -20,6 +20,7 @@
 	import FileCode from "@lucide/svelte/icons/file-code";
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+	import type { ProjectRowsProps } from "@hmziq/brand-core/props";
 	import { Button } from "$brand/ui/button/index.js";
 	import CodeBlock from "./code-block.svelte";
 	import Mark from "./mark.svelte";
@@ -35,7 +36,7 @@
 		explore = "Explore",
 		label = "Projects",
 		class: className,
-	}: { projects: ProjectRow[]; href?: string; explore?: string; label?: string; class?: string } = $props();
+	}: ProjectRowsProps & { projects: ProjectRow[]; class?: string } = $props();
 
 	let active = $state(0);
 	let seen = $state<boolean[]>([true]);

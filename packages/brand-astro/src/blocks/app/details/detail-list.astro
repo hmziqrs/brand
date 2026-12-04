@@ -4,12 +4,10 @@ import { cn } from "#brand/utils.ts";
 import CopyButton from "#brand/components/copy-button.astro";
 import Tag from "#brand/components/tag.astro";
 import type { DetailItem } from "./types";
+import type { DetailListProps } from "@hmziq/brand-core/props";
 
-interface Props extends HTMLAttributes<"dl"> {
+interface Props extends DetailListProps, HTMLAttributes<"dl"> {
   items: DetailItem[];
-  layout?: "rows" | "grid";
-  /** The grid's columns from sm: 2 (default) or 3. */
-  columns?: 2 | 3;
 }
 
 const { items, layout = "rows", columns = 2, class: className, ...rest } = Astro.props;

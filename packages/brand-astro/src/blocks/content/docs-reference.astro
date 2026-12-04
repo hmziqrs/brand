@@ -13,16 +13,10 @@ import DocsNav from "./docs-nav.astro";
 import DocsBlocks from "./docs-blocks.astro";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
-import { docsHeadings, docsLinker, docsNeighbours, type DocsSiteData } from "@hmziq/brand-core/docs-reference";
+import { docsHeadings, docsLinker, docsNeighbours } from "@hmziq/brand-core/docs-reference";
+import type { DocsReferenceProps } from "@hmziq/brand-core/props";
 
-type Props = Root<"div", {
-  site: DocsSiteData;
-  /** Links between pages are `<here>#~<key>`. */
-  here?: string;
-  prefix?: string;
-  /** Sticky header height above the docs; the menu and rail sit under it. */
-  offset?: number;
-}>;
+type Props = Root<"div", DocsReferenceProps>;
 
 const { site, here = "", prefix = "docs", offset = 0, class: className, ...rest } = Astro.props;
 const t = config.strings;

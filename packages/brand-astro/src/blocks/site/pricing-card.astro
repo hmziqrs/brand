@@ -1,4 +1,5 @@
 ---
+import type { PricingCardProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Tag from "#brand/components/tag.astro";
 import LineArt from "#brand/components/line-art.astro";
@@ -7,11 +8,8 @@ import ButtonLink from "./button-link.astro";
 import CheckList from "./check-list.astro";
 import type { PricingTier } from "./pricing-types";
 
-interface Props {
+interface Props extends PricingCardProps {
   tier: PricingTier;
-  /** Index into the tier's lists. Every mode is rendered; the page's switch picks which shows. */
-  mode?: number;
-  href?: string;
   class?: string;
 }
 

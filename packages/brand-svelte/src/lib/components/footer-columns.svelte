@@ -6,6 +6,7 @@
 <script lang="ts">
 	import { brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
+	import type { FooterColumnsProps } from "@hmziq/brand-core/props";
 	import Tag from "./tag.svelte";
 	import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui.js";
 
@@ -13,10 +14,9 @@
 
 	let {
 		columns,
-		/** Extra classes for every link, appended after the defaults. */
 		linkClass,
 		class: className,
-	}: { columns: FooterColumn[]; linkClass?: string; class?: string } = $props();
+	}: FooterColumnsProps & { class?: string } = $props();
 </script>
 
 <nav data-slot="footer-columns" aria-label={t.footer.columns} class={cn("grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3", className)}>
@@ -26,7 +26,7 @@
 			<ul class="mt-4 flex flex-col gap-3">
 				{#each col.links as l (l.label)}
 					<li>
-						<a href={l.href} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words", linkClass)}>
+						<a href={l.href} rel={l.external ? "noopener" : undefined} class={cn(footerLinkBox, "inline-flex max-w-full items-center gap-2 text-sm break-words", linkClass)}>
 							<span class={cn(footerLinkText, "min-w-0")}>{l.label}</span>
 							{#if l.tag}<Tag tone="orange">{l.tag}</Tag>{/if}
 						</a>

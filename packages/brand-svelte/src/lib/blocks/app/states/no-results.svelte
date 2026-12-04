@@ -3,6 +3,7 @@
 	import SearchX from "@lucide/svelte/icons/search-x";
 	import { Button } from "$brand/ui/button/index.js";
 	import EmptyState from "./empty-state.svelte";
+	import type { NoResultsProps } from "@hmziq/brand-core/props";
 
 	let {
 		query = "",
@@ -10,13 +11,7 @@
 		clearHref,
 		noun = "results",
 		class: className,
-	}: {
-		query?: string;
-		filtered?: boolean;
-		clearHref: string;
-		noun?: string;
-		class?: string;
-	} = $props();
+	}: NoResultsProps & { class?: string } = $props();
 
 	const title = $derived(
 		filtered

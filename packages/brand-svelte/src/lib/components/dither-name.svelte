@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { mountDitherName } from "@hmziq/brand-core/motion/dither-name";
+	import type { DitherNameProps } from "@hmziq/brand-core/props";
 
 	let {
 		name,
-		/** The largest block, in pixels; narrow boxes get smaller blocks. */
 		block = 6,
 		animate = false,
 		hover = true,
 		class: className,
-	}: { name: string; block?: number; animate?: boolean; hover?: boolean; class?: string } = $props();
+	}: DitherNameProps & { class?: string } = $props();
 
 	let host: HTMLDivElement | undefined = $state();
 	let canvas: HTMLCanvasElement | undefined = $state();

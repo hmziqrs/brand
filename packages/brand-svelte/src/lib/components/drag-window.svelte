@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import type { DragWindowProps } from "@hmziq/brand-core/props";
 	import Move from "@lucide/svelte/icons/move";
 	import { dragClamp, dragRoom } from "@hmziq/brand-core/changelog";
 	import { cn } from "$brand/utils.js";
@@ -11,14 +12,7 @@
 		bounds = "[data-window-bounds]",
 		class: className,
 		children,
-	}: {
-		title: string;
-		drag?: boolean;
-		/** A selector for the element the window stays inside; its parent when none matches. */
-		bounds?: string;
-		class?: string;
-		children: Snippet;
-	} = $props();
+	}: DragWindowProps & { class?: string; children: Snippet } = $props();
 
 	let box: HTMLElement | undefined = $state();
 	let x = $state(0);

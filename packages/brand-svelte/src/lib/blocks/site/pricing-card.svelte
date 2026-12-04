@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { PricingCardProps } from "@hmziq/brand-core/props";
 	import Tag from "$brand/components/tag.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
 	import CornerRings from "$brand/components/corner-rings.svelte";
@@ -9,11 +10,10 @@
 
 	let {
 		tier,
-		/** Which billing mode's price shows: an index into the tier's lists. */
 		mode = 0,
 		href = "#",
 		class: className,
-	}: { tier: PricingTier; mode?: number; href?: string; class?: string } = $props();
+	}: PricingCardProps & { tier: PricingTier; class?: string } = $props();
 </script>
 
 <article

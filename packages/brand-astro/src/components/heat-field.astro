@@ -1,13 +1,8 @@
 ---
+import type { HeatFieldProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props {
-  /** Pixels. */
-  cell?: number;
-  /** Pixels. */
-  lens?: number;
-  /** 0–1. */
-  lift?: number;
+interface Props extends HeatFieldProps {
   class?: string;
 }
 

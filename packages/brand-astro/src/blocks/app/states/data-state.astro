@@ -1,14 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { DataStateProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props extends HTMLAttributes<"div"> {
-  status: "pending" | "error" | "success";
-  isEmpty?: boolean;
-  /** Nothing shows while pending has lasted under this long. */
-  delay?: number;
-  loadingLabel?: string;
-}
+type Props = DataStateProps & HTMLAttributes<"div">;
 
 const { status, isEmpty = false, delay = 300, loadingLabel = "Loading", class: className, ...rest } = Astro.props;
 ---
