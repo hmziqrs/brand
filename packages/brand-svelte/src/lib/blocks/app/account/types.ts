@@ -1,12 +1,5 @@
+export type { Workspace } from "@hmziq/brand-core/data";
 import type { Icon } from "$brand/blocks/app/shell/types.js";
-
-/** `symbol` is two letters, shown by the Mark. */
-export type Workspace = {
-	id: string;
-	name: string;
-	symbol: string;
-	href: string;
-};
 
 export type Theme = "light" | "dark" | "system";
 

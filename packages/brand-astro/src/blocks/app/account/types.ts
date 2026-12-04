@@ -1,12 +1,5 @@
+export type { Workspace } from "@hmziq/brand-core/data";
 import type { AstroPiece } from "#brand/utils.ts";
-
-/** `symbol` is the two letters the Mark shows. */
-export type Workspace = {
-  id: string;
-  name: string;
-  symbol: string;
-  href: string;
-};
 
 export type Theme = "light" | "dark" | "system";
 

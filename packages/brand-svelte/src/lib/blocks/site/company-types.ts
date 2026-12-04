@@ -1,31 +1,11 @@
+export type { BookStep, BookStepsData, BookTone, ExperienceRole, StackDiscipline } from "@hmziq/brand-core/data";
+import type { BookStepsData, ExperienceRole, StackDiscipline } from "@hmziq/brand-core/data";
 import type { Component } from "svelte";
-import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
 import type { PersonLink } from "$brand/components/person-card.svelte";
 import type { Channel } from "$brand/blocks/content/types.js";
 import type { PricingFaqData } from "./pricing-types.js";
 
 export type CompanyIcon = Component<{ class?: string }>;
-
-export type BookTone = "oxide" | "ink" | "paper";
-
-export type BookStep = {
-	n: string;
-	label: string;
-	title: string;
-	body: string;
-	meta: [string, string];
-	doc: { title: string; art: LineArtKind; tone: BookTone };
-};
-
-export type BookStepsData = {
-	kicker: string;
-	title: string;
-	accent?: string;
-	eyebrow: string;
-	seed: string;
-	back: { title: string; body: string };
-	steps: BookStep[];
-};
 
 export type Commitment = { n: string; title: string; body: string; icon: CompanyIcon };
 
@@ -35,8 +15,6 @@ export type CommitmentsData = {
 	seed: string;
 	items: Commitment[];
 };
-
-export type ExperienceRole = { org: string; role: string; dates: string; year: string; line: string; now?: boolean };
 
 export type ContactPerson = { name: string; role: string; years: string; cv: string; status: string; links?: PersonLink[] };
 
@@ -51,8 +29,6 @@ export type ContactDirectData = {
 	facts: { kicker: string; seed: string; items: { value: string; label: string; oxide?: boolean }[] };
 	faq: PricingFaqData & { kicker: string };
 };
-
-export type StackDiscipline = { n: string; name: string; title: string; dek: string; art: LineArtKind; tools: string[] };
 
 export type AboutEssayData = {
 	title: string;

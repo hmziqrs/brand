@@ -1,6 +1,6 @@
+import type { ShellPart } from "@hmziq/brand-core/data";
+export type { ShellPart };
 const shellToken = /("(?:[^"\\]|\\.)*")|(\s--?[\w-]+)/g;
-
-export type ShellPart = { text: string; tone?: "function" | "string" | "keyword" };
 
 export function highlightShell(command: string): ShellPart[] {
 	const [program, ...rest] = command.split(/(?=\s)/);

@@ -1,6 +1,2 @@
-export type TerminalLineData =
-	| ["cmd", string]
-	| ["note", string]
-	| ["step", string, string?]
-	| ["ok", string]
-	| ["kv", string, string];
+export type { TerminalLineData } from "@hmziq/brand-core/data";
+

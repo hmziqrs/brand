@@ -1,3 +1,4 @@
+export type { Crumb } from "@hmziq/brand-core/data";
 import type { Component, Snippet } from "svelte";
 
 export type Icon = Component<{ class?: string }>;
@@ -16,6 +17,3 @@ export type NavGroup = {
 	label?: string;
 	items: NavItem[];
 };
-
-/** A crumb of where the page sits: the last one is the page itself, with no href. */
-export type Crumb = { label: string; href?: string };
