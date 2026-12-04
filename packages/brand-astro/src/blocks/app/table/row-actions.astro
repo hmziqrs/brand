@@ -2,19 +2,14 @@
 import type { HTMLAttributes } from "astro/types";
 import { Ellipsis } from "@lucide/astro";
 import type { RowActionsProps } from "@hmziq/brand-core/props";
+import type { RowActionItem } from "@hmziq/brand-core/data";
 import { cn } from "#brand/utils.ts";
 import Dropdown from "#brand/starwind/dropdown/index.ts";
 import { button } from "#brand/starwind/button/variants.ts";
 import type { AstroPiece } from "#brand/utils.ts";
 
-export type RowAction = {
-  label: string;
-  href?: string;
-  /** Marks the item as one that acts; the `row-action` event carries the name. */
-  action?: string;
+export type RowAction = RowActionItem & {
   icon?: AstroPiece;
-  tone?: "destructive";
-  disabled?: boolean;
 };
 
 interface Props extends RowActionsProps, Omit<HTMLAttributes<"div">, keyof RowActionsProps> {

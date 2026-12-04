@@ -1,8 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn, styleText } from "#brand/utils.ts";
+import type { BandArcsProps } from "@hmziq/brand-core/props";
 
-interface Props extends Omit<HTMLAttributes<"svg">, "children" | "style"> {
+interface Props extends BandArcsProps, Omit<HTMLAttributes<"svg">, "children" | "style" | keyof BandArcsProps> {
   style?: string | Record<string, string>;
 }
 

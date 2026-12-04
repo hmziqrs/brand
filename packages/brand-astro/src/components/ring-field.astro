@@ -1,10 +1,9 @@
 ---
 import { cn } from "#brand/utils.ts";
+import type { RingFieldProps } from "@hmziq/brand-core/props";
 import { isAccentRing, ringFieldSets, ringFieldStars, setTransform, starAt } from "@hmziq/brand-core/motion/ring-field";
 
-interface Props {
-  class?: string;
-}
+type Props = RingFieldProps & { class?: string };
 
 const { class: className } = Astro.props;
 ---

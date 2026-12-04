@@ -1,12 +1,7 @@
 <script lang="ts" module>
-	export type Surface = {
-		title: string;
-		body: string;
-		tag?: string;
-		preset: string;
-		mock: { kind: "phone" | "desktop" | "web" | "terminal"; title?: string };
-		href?: string;
-	};
+	import type { Surface } from "@hmziq/brand-core/data";
+
+	export type { Surface };
 </script>
 
 <script lang="ts">
@@ -25,14 +20,12 @@
 		accent,
 		lede,
 		size = "lg",
-		/** Exactly four, in order: the tall one, the wide one, then two small ones. */
 		surfaces,
 		card,
 		cardActions,
 		href = "#",
 		class: className,
 	}: SurfaceBentoProps & {
-		surfaces: Surface[];
 		cardActions?: Snippet;
 		class?: string;
 	} = $props();

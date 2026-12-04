@@ -1,3 +1,6 @@
+import type { Picture } from "./vocabulary";
+import type { HeadImage } from "./head";
+import type { Channel } from "./vocabulary";
 import type { LineArtKind } from "./motion/line-art";
 import type { Tone } from "./tones";
 
@@ -121,4 +124,174 @@ export type Workspace = {
 	name: string;
 	symbol: string;
 	href: string;
+};
+
+/** The languages both kits highlight with shiki; `text` is unhighlighted. */
+export type CodeLanguage = "bash" | "css" | "html" | "json" | "python" | "rust" | "svelte" | "toml" | "typescript" | "text";
+
+/** A row menu item: a link with `href`, or an item that acts. */
+export type RowActionItem = {
+  label: string;
+  href?: string;
+  /** Marks the item as one that acts; the `row-action` event carries the name. Ignored on links. */
+  action?: string;
+  tone?: "destructive";
+  disabled?: boolean;
+};
+
+/** One numbered step: its number, a word, a title and a body. */
+export type StepCard = {
+	/** The step's number; two digits from the order when left out. */
+	n?: string;
+	word: string;
+	title: string;
+	body: string;
+};
+
+export type CatalogItem = {
+	id: string;
+	title: string;
+	line?: string;
+	tag?: string;
+	rows?: { label: string; value: string }[];
+	/** A logo from `simple-icons`, or any `{ path }` in its 24×24 box. */
+	icon?: { path: string };
+	/** Shown only when `icon` is absent. */
+	letter?: string;
+	label?: string;
+};
+
+/** One tile of a surface bento: its art is an AppMock of `mock.kind`. */
+export type Surface = {
+	title: string;
+	body: string;
+	tag?: string;
+	preset: string;
+	mock: { kind: "phone" | "desktop" | "web" | "terminal"; title?: string };
+	href?: string;
+};
+
+export type ProjectRow = {
+	id: string;
+	name: string;
+	/** Two letters. */
+	symbol: string;
+	preset: string;
+	kicker: string;
+	title: string;
+	body: string;
+	facts: string[];
+	panel: { kind: "terminal"; title: string; lines: TerminalLineData[] } | { kind: "code"; title: string; code: string };
+};
+
+export type ReleaseStep = {
+	label: string;
+	detail: string;
+	/** What happened, under the version; {version} and {previous} are filled in. */
+	log: string;
+};
+
+export type ReleaseInstaller = {
+	os: "mac" | "windows" | "linux";
+	target: string;
+	/** The file name; {version} is filled in. */
+	file: string;
+	sign: string;
+	size: string;
+};
+
+export type PersonLink = { label: string; href: string; icon: { path: string } };
+
+export type ContactPerson = { name: string; role: string; years: string; cv: string; status: string; links?: PersonLink[] };
+
+export type Commitment = { n: string; title: string; body: string };
+
+export type CommitmentsData = {
+	kicker: string;
+	title: string;
+	seed: string;
+	items: Commitment[];
+};
+
+/** A contact channel's data. A kit adds its icon: a Lucide component or a `{ path }` logo. */
+export type ChannelData = Omit<Channel, "icon">;
+
+export type ContactDirectData = {
+	title: string;
+	lede: string;
+	pick: string;
+	replies: string;
+	person: ContactPerson;
+	channels: ChannelData[];
+	how: BookStepsData;
+	facts: { kicker: string; seed: string; items: { value: string; label: string; oxide?: boolean }[] };
+	faq: PricingFaqData & { kicker: string };
+};
+
+export type AboutEssayData = {
+	title: string;
+	/** The part of the title in oxide; it must end the title. */
+	accent: string;
+	lede: string;
+	believe: {
+		kicker: string;
+		title: string;
+		lead: { before: string; hit: string; after: string };
+		paragraphs: string[];
+	};
+	commitments: CommitmentsData;
+	stack: { kicker: string; title: string; aside: string; foot: string; items: StackDiscipline[] };
+	who: {
+		kicker: string;
+		title: string;
+		body: string;
+		bio: string;
+		links: { work: string; cv: string };
+		rail: { kicker: string };
+		roles: ExperienceRole[];
+	};
+	person: ContactPerson;
+};
+
+/** A profile link in a personal hero: its name and its address. Each kit adds the icon. */
+export type PersonalSocialLink = {
+  label: string;
+  href: string;
+};
+
+/** A share image: core's HeadImage, or a picture (an imported image's src with its alt, width and height). */
+export type SiteHeadImage = HeadImage | Picture;
+
+/** A picture card's words, its own picture or line drawing, and the PictureGrid filter group it sits in. */
+export type PictureItem = {
+  title: string;
+  /** One line under the title. */
+  summary?: string;
+  /** @deprecated Use `summary`. */
+  dek?: string;
+  meta?: string;
+  tag?: string;
+  /** The item's own picture; wins over `art`. */
+  image?: Picture;
+  art?: LineArtKind;
+  href?: string;
+  /** Must match one of the PictureGrid filter values. */
+  group?: string;
+};
+
+/** The message a newsletter form shows: its own state, or the reason it failed. */
+export type NewsletterMessage = "invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline";
+
+/** `href` starts that provider's sign-in. */
+export type AuthProvider = {
+  id: string;
+  label: string;
+  href: string;
+};
+
+/** One FlowSteps card's words; each kit adds its own `icon`. */
+export type FlowStepData = {
+  name: string;
+  when: string;
+  caption: string;
 };

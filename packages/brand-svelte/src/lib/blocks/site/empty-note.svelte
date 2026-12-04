@@ -1,11 +1,14 @@
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
 	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/utils.js";
+	import type { EmptyNoteProps } from "@hmziq/brand-core/props";
 
-	let { children }: { children: Snippet } = $props();
+	let { class: className, children, ...rest }: EmptyNoteProps & Omit<HTMLAttributes<HTMLParagraphElement>, keyof EmptyNoteProps | "class"> & { class?: string; children?: Snippet } = $props();
 </script>
 
-<p class="flex items-center gap-3 py-8 text-muted-foreground">
+<p data-slot="empty-note" class={cn("flex items-center gap-3 py-8 text-muted-foreground", className)} {...rest}>
 	<Marker class="text-primary" />
-	{@render children()}
+	{@render children?.()}
 </p>

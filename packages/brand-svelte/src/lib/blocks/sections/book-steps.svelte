@@ -8,9 +8,9 @@
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import Book from "$brand/components/book.svelte";
 	import SectionHead from "./section-head.svelte";
-	import type { BookStepsData } from "$brand/blocks/site/company-types.js";
+	import type { BookStepsProps } from "@hmziq/brand-core/props";
 
-	let { data, class: className }: { data: BookStepsData; class?: string } = $props();
+	let { data, class: className }: BookStepsProps & { class?: string } = $props();
 
 	let at = $state(0);
 	let turned = $state(false);
@@ -31,7 +31,7 @@
 				<Book title={step.doc.title} eyebrow={data.eyebrow} note={step.meta.join(" · ")} tone={step.doc.tone} bind:turned label="Turn it over">
 					{#snippet art()}<span class="relative block aspect-[16/10]"><LineArt kind={step.doc.art} /></span>{/snippet}
 					{#snippet back()}
-						<span class="block text-[max(0.55rem,3.6cqw)] leading-none font-medium">{data.eyebrow}</span>
+						<span class="block text-[max(0.6rem,4cqw)] leading-none font-medium">{data.eyebrow}</span>
 						<span class="mt-[14%] block text-[max(0.95rem,8cqw)] leading-[1.05] font-medium tracking-[-0.03em] text-balance">{data.back.title}</span>
 						<span class="mt-[8%] block text-[max(0.7rem,4.6cqw)] leading-snug opacity-90">{data.back.body}</span>
 					{/snippet}

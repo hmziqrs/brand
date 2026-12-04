@@ -13,13 +13,7 @@ import { site } from "#brand/site.ts";
 import type { Root, TopicShelf } from "#brand/types.ts";
 import Tag from "#brand/components/tag.astro";
 
-type Props = Root<
-  "div",
-  TopicCardsProps & {
-    /** The value a cleared pick sends. Default: the site's `strings.topics.all`. */
-    all?: string;
-  }
->;
+type Props = Root<"div", TopicCardsProps>;
 
 const t = site.strings.topics;
 const { items, href, size = "md", value, all = t.all, tone, class: className, ...rest } = Astro.props;

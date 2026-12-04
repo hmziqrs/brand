@@ -1,11 +1,12 @@
 ---
+import type { CommitmentCardsProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import IconTile from "#brand/components/icon-tile.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
 import SectionHead from "./section-head.astro";
 import type { CommitmentsData } from "#brand/blocks/site/company-types.ts";
 
-interface Props {
+interface Props extends CommitmentCardsProps {
   data: CommitmentsData;
   class?: string;
 }

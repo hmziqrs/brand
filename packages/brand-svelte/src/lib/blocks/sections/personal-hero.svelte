@@ -1,7 +1,8 @@
 <script lang="ts" module>
 	import type { Snippet } from "svelte";
+	import type { PersonalSocialLink } from "@hmziq/brand-core/data";
 
-	export type PersonalSocial = { label: string; href: string; icon: Snippet };
+	export type PersonalSocial = PersonalSocialLink & { icon: Snippet };
 </script>
 
 <script lang="ts">
@@ -20,7 +21,7 @@
 		socials = [],
 		stage,
 		class: className,
-	}: PersonalHeroProps & {
+	}: Omit<PersonalHeroProps, "socials"> & {
 		actions?: Snippet;
 		socials?: PersonalSocial[];
 		stage?: Snippet;

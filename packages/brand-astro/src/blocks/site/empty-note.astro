@@ -2,8 +2,9 @@
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 import Marker from "#brand/components/marker.astro";
+import type { EmptyNoteProps } from "@hmziq/brand-core/props";
 
-type Props = Root<"p">;
+type Props = Root<"p", EmptyNoteProps>;
 
 const { class: className, ...rest } = Astro.props;
 ---

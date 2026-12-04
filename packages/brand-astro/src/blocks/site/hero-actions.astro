@@ -1,8 +1,9 @@
 ---
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
+import type { HeroActionsProps } from "@hmziq/brand-core/props";
 
-type Props = Root<"div">;
+type Props = Root<"div", HeroActionsProps>;
 
 const { class: className, ...rest } = Astro.props;
 ---

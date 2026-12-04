@@ -1,25 +1,13 @@
 ---
 import * as recipes from "@hmziq/brand-core/recipes";
 import { site } from "#brand/site.ts";
+import type { NewsletterBandProps } from "@hmziq/brand-core/props";
 import type { Link, Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
 import ButtonLink from "#brand/blocks/site/button-link.astro";
 import NewsletterForm from "#brand/components/newsletter-form.astro";
 
-type Props = Root<
-  "section",
-  {
-    /** Default: the site's `strings.newsletter.title`. */
-    title?: string;
-    lede?: string;
-    /** An email field that signs up right here, from the site's newsletter config, in place of the Subscribe button. */
-    form?: boolean;
-    /** The main button; default the site's `strings.newsletter.submit` ("Subscribe") to its newsletter page. `false` hides it. */
-    subscribe?: Link | false;
-    /** The outline button; default the site's `strings.newsletter.rss` ("RSS") to its feed. `false` hides it. */
-    rss?: Link | false;
-  }
->;
+type Props = Root<"section", NewsletterBandProps>;
 
 const newsletter = site.newsletter;
 const rssPath = newsletter?.rss ?? site.feeds.rss;

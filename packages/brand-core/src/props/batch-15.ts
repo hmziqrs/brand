@@ -1,17 +1,3 @@
-export type BlogIndexProps = {
-  topics: readonly string[];
-  /** The page's h1; the `title` slot still works. */
-  title?: string;
-  /** The paragraph under the title; the `lede` slot still works. */
-  lede?: string;
-  /** The search field's label. Default: the site's `strings.topics.search`. */
-  search?: string;
-};
-
-export type CatalogCardProps = {
-  picked?: boolean;
-};
-
 export type CodeBlockProps = {
   code?: string;
   label?: string;
@@ -28,11 +14,6 @@ export type CommandBarProps = {
 
 export type CommandBoxProps = {
   command: string;
-};
-
-export type ContactDirectProps = {
-  /** The person's two-letter mark. Default: the site config's author symbol; none shows no mark. */
-  symbol?: string;
 };
 
 export type CornerRingsProps = {

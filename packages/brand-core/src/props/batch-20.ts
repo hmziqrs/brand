@@ -1,5 +1,5 @@
 import type { ChangeRelease, ChangeSpots } from "../changelog";
-import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier, TopicTone } from "../data";
+import type { TopicTone } from "../data";
 import type { HeadingLevel, PostItem, TocItem } from "../vocabulary";
 
 export type PastReleasesProps = {
@@ -45,23 +45,6 @@ export type PostMetaProps = {
   link?: boolean;
   /** @deprecated Set `tone` on the post, or topic tones in the site config. */
   tone?: TopicTone;
-};
-
-export type PricingPageProps = {
-  hero: PricingHeroData;
-  billing: PricingBilling;
-  example?: string;
-  tiers: PricingTier[];
-  compare: PricingCompareData;
-  faq: PricingFaqData;
-  href?: string;
-};
-
-export type ReleaseLoopProps = {
-  /** The version the loop starts on; each lap adds one to its last number. */
-  version?: string;
-  label?: string;
-  listLabel?: string;
 };
 
 export type ReleaseNotesProps = {

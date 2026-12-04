@@ -5,29 +5,15 @@
  * (rounded-xl, never a grey fill); hover underlines the title, nothing moves.
  */
 import { ArrowRight } from "@lucide/astro";
-import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
 import type { PictureCardProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
-import type { Picture, Root } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
 import LineArt from "./line-art.astro";
 import Tag from "./tag.astro";
 import ThemedImage from "./themed-image.astro";
 
-export type PictureItem = {
-  title: string;
-  /** One line under the title. */
-  summary?: string;
-  /** @deprecated Use `summary`. */
-  dek?: string;
-  meta?: string;
-  tag?: string;
-  /** The item's own picture; wins over `art`. */
-  image?: Picture;
-  art?: LineArtKind;
-  href?: string;
-  group?: string;
-};
+export type { PictureItem } from "@hmziq/brand-core/data";
 
 type Props = Root<"a", PictureCardProps>;
 

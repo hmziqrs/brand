@@ -1,16 +1,13 @@
 <script lang="ts" module>
 	import type { Component, Snippet } from "svelte";
+	import type { FlowStepData } from "@hmziq/brand-core/data";
 
-	export type FlowStep = {
-		name: string;
-		when: string;
-		icon: Component<{ class?: string }>;
-		caption: string;
-	};
+	export type FlowStep = FlowStepData & { icon: Component<{ class?: string }> };
 </script>
 
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import type { FlowStepsProps } from "@hmziq/brand-core/props";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
 	import { observeFlowWires, type FlowWire } from "@hmziq/brand-core/motion/flow-wires";
 
@@ -19,7 +16,7 @@
 		/** Rendered in each card's body; receives the step index. */
 		content,
 		class: className,
-	}: { steps: FlowStep[]; content?: Snippet<[number]>; class?: string } = $props();
+	}: Omit<FlowStepsProps, "steps"> & { steps: FlowStep[]; content?: Snippet<[number]>; class?: string } = $props();
 
 	const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
 

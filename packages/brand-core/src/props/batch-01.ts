@@ -1,5 +1,4 @@
 import type { MaterialTextLook } from "../material-text";
-import type { ShaderRecipe } from "../shaders/catalog";
 
 export type MaterialGridProps = {
   preset?: string;
@@ -24,30 +23,6 @@ export type MaterialTextProps = {
   time?: number;
   look?: Partial<MaterialTextLook>;
   paused?: boolean;
-};
-
-export type ShaderMaterialProps = {
-  preset?: string;
-  recipe?: ShaderRecipe;
-  animated?: boolean;
-  time?: number;
-  output?: 0 | 1 | 2 | 3;
-  quality?: number;
-  compare?: number;
-  controls?: boolean;
-  rendering?: "image" | "live";
-  poster?: string;
-  posterSrcset?: string;
-  sizes?: string;
-  loading?: "eager" | "lazy";
-  fetchpriority?: "high" | "low" | "auto";
-  opacity?: number;
-  transparent?: boolean;
-  blend?: "normal" | "multiply" | "screen";
-};
-
-export type AboutEssayProps = {
-  href?: string;
 };
 
 export type AccentTitleProps = {

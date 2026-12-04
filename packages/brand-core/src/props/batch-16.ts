@@ -12,11 +12,6 @@ export type FilterChipProps = {
   removeHref: string;
 };
 
-export type FooterSocialsProps = {
-  /** @deprecated Use `socials`. The platform comes from the label or the URL. */
-  links?: readonly { label: string; href: string }[];
-};
-
 export type LegalSectionProps = {
   /** The section's number in the document, 1-based, written 01, 02… in oxide. */
   n: number;

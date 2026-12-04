@@ -81,17 +81,6 @@ export type VoxelFooterProps = {
   credit?: boolean;
 };
 
-export type ConfirmActionProps = {
-  title: string;
-  description: string;
-  confirmLabel: string;
-  cancelLabel?: string;
-  tone?: "destructive" | "default";
-  /** The reader must type this exactly to enable the confirm button. */
-  confirmText?: string;
-  successMessage?: string;
-};
-
 export type PageIntroProps = {
   /** The page's h1. Nothing sits above it. */
   title?: string;

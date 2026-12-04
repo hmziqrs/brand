@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	export type PersonLink = { label: string; href: string; icon: { path: string } };
+	import type { PersonLink } from "@hmziq/brand-core/data";
+	export type { PersonLink };
 </script>
 
 <script lang="ts">

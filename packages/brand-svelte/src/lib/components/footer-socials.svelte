@@ -1,38 +1,49 @@
 <script lang="ts">
-	import { brandStrings } from "$brand/site.js";
-	import { siGithub, siRss, siX, siYoutube } from "simple-icons";
-	import Mail from "@lucide/svelte/icons/mail";
-	import { cn } from "$brand/utils.js";
-	import { shareIcons } from "$brand/blocks/content/share-icons.js";
-	import BrandIcon from "./brand-icon.svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { FooterSocialsProps } from "@hmziq/brand-core/props";
+	import type { Social } from "@hmziq/brand-core/vocabulary";
+	import { platformOf, socialIcon, socialLabel } from "@hmziq/brand-core/social";
+	import { focusRing } from "@hmziq/brand-core/recipes";
+	import { cn } from "$brand/utils.js";
+	import { brandSite, brandStrings } from "$brand/site.js";
+	import SocialIcon from "./social-icon.svelte";
 
-	let { links = [], class: className }: FooterSocialsProps & { class?: string } = $props();
+	type Props = Omit<HTMLAttributes<HTMLUListElement>, keyof FooterSocialsProps | "children" | "class"> &
+		FooterSocialsProps & {
+			class?: string;
+		};
 
-	const logos: Record<string, { path: string }> = {
-		GitHub: siGithub,
-		X: siX,
-		YouTube: siYoutube,
-		RSS: siRss,
-		LinkedIn: { path: shareIcons.linkedin },
-	};
+	let { socials, links, class: className, ...rest }: Props = $props();
+
+	const config = brandSite();
+	const list: readonly Social[] = $derived(
+		socials ??
+			links?.map((l): Social => ({ platform: platformOf(l.label) ?? platformOf(l.href) ?? "link", href: l.href, label: l.label })) ??
+			config.socials.map((s) => ({ ...s, href: config.link(s.href) })),
+	);
+	const shown = $derived(list.filter((s) => s.footer !== false));
 </script>
 
-<ul data-slot="footer-socials" aria-label={brandStrings().footer.socials} class={cn("-mx-2 flex flex-wrap items-center gap-1", className)}>
-	{#each links as l (l.label)}
-		<li>
-			<a
-				href={l.href}
-				aria-label={l.label}
-				title={l.label}
-				class="grid size-9 place-items-center rounded-md text-foreground transition-colors outline-none hover:bg-foreground/6 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
-			>
-				{#if logos[l.label]}
-					<BrandIcon icon={logos[l.label]} class={l.label === "X" ? "size-4" : "size-4"} />
-				{:else}
-					<Mail class="lucide size-4" />
-				{/if}
-			</a>
-		</li>
-	{/each}
-</ul>
+{#if shown.length > 0}
+	<ul data-slot="footer-socials" aria-label={brandStrings().footer.socials} class={cn("-mx-2 flex flex-wrap items-center gap-1", className)} {...rest}>
+		{#each shown as s (s.href)}
+			{@const label = s.label ?? socialLabel(s.platform)}
+			{@const named = socialIcon(s.platform).kind === "name"}
+			<li>
+				<a
+					href={s.href}
+					aria-label={named ? undefined : label}
+					title={label}
+					rel={s.platform === "mail" || s.platform === "rss" ? undefined : "me noopener"}
+					class={cn(
+						"inline-flex h-9 min-w-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-foreground/6 hover:text-primary motion-reduce:transition-none",
+						named && "px-2",
+						focusRing,
+					)}
+				>
+					<SocialIcon platform={s.platform} />
+				</a>
+			</li>
+		{/each}
+	</ul>
+{/if}

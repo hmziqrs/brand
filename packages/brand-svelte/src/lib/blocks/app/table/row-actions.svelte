@@ -4,15 +4,13 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 	import type { Icon } from "$brand/blocks/app/shell/types.js";
+	import type { RowActionItem } from "@hmziq/brand-core/data";
 	import type { RowActionsProps } from "@hmziq/brand-core/props";
+	import type { HTMLAttributes } from "svelte/elements";
 
-	type Item = {
-		label: string;
-		href?: string;
-		onSelect?: () => void;
+	type Item = RowActionItem & {
 		icon?: Icon;
-		tone?: "destructive";
-		disabled?: boolean;
+		onSelect?: () => void;
 	};
 
 	let {
@@ -20,13 +18,20 @@
 		items,
 		class: className,
 		...rest
-	}: RowActionsProps & {
+	}: Omit<RowActionsProps, "items"> & {
 		items: Item[];
 		class?: string;
-	} & Record<string, unknown> = $props();
+	} & Omit<HTMLAttributes<HTMLDivElement>, keyof RowActionsProps | "class"> = $props();
+
+	let root: HTMLDivElement | undefined = $state();
 
 	const plain = $derived(items.filter((item) => item.tone !== "destructive"));
 	const destructive = $derived(items.filter((item) => item.tone === "destructive"));
+
+	const select = (item: Item) => {
+		item.onSelect?.();
+		if (item.action) root?.dispatchEvent(new CustomEvent("row-action", { detail: { action: item.action }, bubbles: true }));
+	};
 
 	// The stock item's classes, written out because a child snippet takes the styling with it
 	// (as the workspace switcher does). Tailwind needs each class whole in source.
@@ -34,7 +39,7 @@
 		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-2 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 </script>
 
-<div data-slot="row-actions" class={cn("flex justify-end", className)} {...rest}>
+<div bind:this={root} data-slot="row-actions" class={cn("flex justify-end", className)} {...rest}>
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
@@ -57,7 +62,7 @@
 						{/snippet}
 					</DropdownMenu.Item>
 				{:else}
-					<DropdownMenu.Item disabled={item.disabled} onclick={item.onSelect}>
+					<DropdownMenu.Item disabled={item.disabled} onclick={() => select(item)}>
 						{#if item.icon}
 							<item.icon class="lucide" />
 						{/if}
@@ -80,7 +85,7 @@
 							{/snippet}
 						</DropdownMenu.Item>
 					{:else}
-						<DropdownMenu.Item variant="destructive" disabled={item.disabled} onclick={item.onSelect}>
+						<DropdownMenu.Item variant="destructive" disabled={item.disabled} onclick={() => select(item)}>
 							{#if item.icon}
 								<item.icon class="lucide" />
 							{/if}

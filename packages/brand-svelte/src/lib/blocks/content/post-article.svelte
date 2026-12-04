@@ -1,21 +1,23 @@
 <script lang="ts">
-	import { brandSite, brandStrings } from "$brand/site.js";
-	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
+	import { brandSite } from "$brand/site.js";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
-	import Container from "$brand/blocks/site/container.svelte";
+	import * as recipes from "@hmziq/brand-core/recipes";
+	import Section from "$brand/blocks/site/section.svelte";
 	import SummaryBox from "$brand/blocks/site/summary-box.svelte";
+	import BackLink from "$brand/blocks/site/back-link.svelte";
+	import NewsletterBand from "$brand/blocks/sections/newsletter-band.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
-	import PictureCard from "$brand/components/picture-card.svelte";
+	import Marker from "$brand/components/marker.svelte";
 	import Byline from "./byline.svelte";
 	import PostContents from "./post-contents.svelte";
 	import PostHeader from "./post-header.svelte";
-	import PostMeta from "./post-meta.svelte";
+	import PostList from "./post-list.svelte";
 	import PullQuote from "./pull-quote.svelte";
 	import ShareBar from "./share-bar.svelte";
 	import type { PostArticleProps } from "@hmziq/brand-core/props";
 
-	const t = brandStrings();
+	const site = brandSite();
 
 	let {
 		post,
@@ -24,10 +26,12 @@
 		contents = "inline",
 		author: authorProp,
 		tagHref,
+		header = {},
 		share = true,
 		back,
 		related = [],
-		relatedTitle = t.post.related,
+		relatedTitle = site.strings.post.related,
+		newsletter = Boolean(site.newsletter),
 		tone,
 		intro,
 		tldr,
@@ -36,89 +40,97 @@
 		class: className,
 	}: PostArticleProps & { class?: string } = $props();
 
-	const author = $derived(authorProp === false ? undefined : (authorProp ?? brandSite().author));
+	const band = typeof newsletter === "object" ? newsletter : {};
+	const author = $derived(authorProp === false ? undefined : (authorProp ?? site.author));
+	const tagLink = $derived(tagHref ?? site.tagHref);
+	const tags = $derived(post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t) })));
 	const items = $derived(tocProp ?? sections.map((s) => ({ id: s.id, label: s.title })));
-	const para = "text-lg leading-[1.75] text-foreground";
+	const picture = $derived(Boolean(post.cover || post.art));
+	const legacy = $derived(Boolean(intro) || Boolean(tldr) || sections.length > 0);
+	const para = "text-base leading-[1.75] text-foreground";
 </script>
 
-<article data-slot="post-article" class={cn("pb-28 md:pb-36", className)}>
-	<PostHeader
-		width="wide"
-		title={post.title}
-		lede={post.summary}
-		date={post.date}
-		readingTime={post.readingTime}
-		minutes={post.minutes}
-		updated={post.updated}
-		topic={post.topic}
-		tone={post.tone ?? (post.topic ? tone?.(post.topic) : undefined)}
-		author={author ?? false}
-		tags={post.tags?.map((t) => ({ label: t, href: tagHref?.(t) }))}
-		cover={post.cover}
-		art={post.art}
-		class="pt-10 md:pt-16"
-	/>
+<article data-slot="post-article" class={cn(!newsletter && "pb-28 md:pb-36", className)}>
+	<div data-post-stage>
+		<PostHeader
+			width={header.width ?? "wide"}
+			align={header.align ?? "rail"}
+			coverMode={header.coverMode ?? "frame"}
+			title={post.title}
+			lede={post.summary}
+			date={post.date}
+			updated={post.updated}
+			readingTime={post.readingTime}
+			minutes={post.minutes}
+			topic={post.topic}
+			tone={post.tone ?? (post.topic ? tone?.(post.topic) : undefined)}
+			author={author ?? false}
+			{tags}
+			cover={post.cover}
+			art={post.art}
+			class="pt-10 md:pt-16"
+		/>
 
-	<Container size="wide">
-		<div class={cn("lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-16", post.art ? "mt-12 lg:mt-16" : "mt-14 border-t border-border pt-12 lg:mt-16 lg:pt-14")}>
-			<aside class="hidden lg:block">
-				{#if items.length > 0}<PostContents {items} variant="rail" class="sticky top-24" />{/if}
-			</aside>
-			<div class="max-w-[40rem] min-w-0">
-				{#if contents === "inline" && items.length > 1}<PostContents {items} class="mb-10 lg:hidden" />{/if}
-				{#if contents === "float" && items.length > 1}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
-				{#if intro}<p class={para}>{intro}</p>{/if}
-				{#if tldr}<SummaryBox label="TL;DR" class="mt-8 text-base text-foreground">{tldr}</SummaryBox>{/if}
-				{#each sections as s (s.id)}
-					<h2 id={s.id} class="mt-14 scroll-mt-28 text-3xl leading-tight font-medium tracking-[-0.025em] text-balance text-foreground">{s.title}</h2>
-					{#each s.blocks as b, i (i)}
-						{#if b.kind === "p"}
-							<p class={cn(para, "mt-5")}>{b.text}</p>
-						{:else if b.kind === "list"}
-							<ul class={cn(para, "mt-5 flex flex-col gap-2")}>
-								{#each b.items as li (li)}<li class="flex gap-3"><span aria-hidden="true" class="mt-[0.7em] size-2 shrink-0 bg-primary"></span>{li}</li>{/each}
-							</ul>
-						{:else if b.kind === "code"}
-							<CodeBlock code={b.text} lang={b.lang ?? "bash"} class="mt-6" />
-						{:else}
-							<ul class="mt-6 flex flex-col border-t border-border">
-								{#each b.items as l (l.label)}
-									<li class="border-b border-border">
-										<a href={l.href} target="_blank" rel="noopener" class="group flex items-start gap-4 py-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-											<span class="min-w-0 flex-1 text-base leading-snug">
-												<span class="font-medium text-foreground underline decoration-primary/50 underline-offset-4 group-hover:decoration-primary">{l.label}</span>
-												<span class="text-foreground/85"> — {l.text}</span>
-											</span>
-											<ArrowUpRight class="lucide mt-1 size-4 shrink-0 text-primary" />
-										</a>
-									</li>
+		<Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-14 lg:mt-16")} rule={!picture}>
+			<div class={recipes.rail}>
+				<aside class="hidden lg:block">
+					{#if items.length > 0}<PostContents {items} variant="rail" />{/if}
+				</aside>
+				<div class="min-w-0">
+					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-10 lg:hidden" />{/if}
+					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
+					{#if legacy}
+						<div class={recipes.measure}>
+							{#if intro}<p class={para}>{intro}</p>{/if}
+							{#if tldr}
+								<SummaryBox label="TL;DR" class="mt-8 text-base text-foreground">{tldr}</SummaryBox>
+							{/if}
+							{#each sections as s (s.id)}
+								<h2 id={s.id} class="mt-14 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-3xl leading-tight font-medium text-balance text-foreground">{s.title}</h2>
+								{#each s.blocks as b, i (i)}
+									{#if b.kind === "p"}
+										<p class={cn(para, "mt-5")}>{b.text}</p>
+									{:else if b.kind === "list"}
+										<ul class={cn(para, "mt-5 flex flex-col gap-2")}>
+											{#each b.items as li (li)}<li class="flex gap-3"><Marker class="mt-[0.6em] text-primary" />{li}</li>{/each}
+										</ul>
+									{:else if b.kind === "code"}
+										<CodeBlock code={b.text} lang={b.lang ?? "bash"} class="mt-6" />
+									{:else}
+										<ul class="mt-6 flex flex-col border-t border-border">
+											{#each b.items as l (l.label)}
+												<li class="border-b border-border">
+													<a href={l.href} target="_blank" rel="noopener noreferrer" class={cn("group flex items-start gap-4 py-4", recipes.focusRing)}>
+														<span class="min-w-0 flex-1 text-base leading-snug">
+															<span class="font-medium text-foreground underline decoration-primary/50 underline-offset-4 group-hover:decoration-primary">{l.label}</span>
+															<span class="text-muted-foreground">{`: ${l.text}`}</span>
+														</span>
+														<ArrowUpRight class="lucide mt-1 size-4 shrink-0 text-primary" />
+													</a>
+												</li>
+											{/each}
+										</ul>
+									{/if}
+									{#if quote && s.id === quote.section && i === quote.after}<PullQuote variant="oxide" repeated class="my-10 lg:-mx-10">{quote.text}</PullQuote>{/if}
 								{/each}
-							</ul>
-						{/if}
-						{#if quote && s.id === quote.section && i === quote.after}<PullQuote variant="oxide" repeated class="my-10 lg:-mx-10">{quote.text}</PullQuote>{/if}
-					{/each}
-				{/each}
-				{#if share}<ShareBar {url} title={post.title} class="mt-16" />{/if}
-				{#if author}
-					<div class="mt-10 border-t border-border pt-8"><Byline {author} /></div>
-				{/if}
-				{#if back}
-					<p class="mt-10"><a href={back.href} class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"><ArrowLeft class="lucide size-4" />{back.label}</a></p>
-				{/if}
+							{/each}
+						</div>
+					{/if}
+					<div class={recipes.measure}>
+						{#if share}<ShareBar {url} title={post.title} class="mt-16" />{/if}
+						{#if author}<Byline {author} class="mt-10 border-t border-border pt-8" />{/if}
+						{#if back}<BackLink href={back.href} label={back.label} class={author ? "mt-8" : "mt-10"} />{/if}
+					</div>
+				</div>
 			</div>
-		</div>
-	</Container>
+		</Section>
+	</div>
 
-	{#if related.length}
-		<Container size="wide" class="mt-24 md:mt-32">
-			<h2 class="text-section font-medium text-foreground">{relatedTitle}</h2>
-			<div class={cn("mt-10 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3", related.some((p) => p.art) ? "gap-y-14" : "gap-y-6")}>
-				{#each related as p (p.title)}
-					<PictureCard title={p.title} summary={p.summary} art={p.art} href={p.href} as="h3">
-						{#snippet head()}<PostMeta post={{ ...p, updated: undefined }} {tone} />{/snippet}
-					</PictureCard>
-				{/each}
-			</div>
-		</Container>
+	{#if related.length > 0}
+		<Section width="wide" title={relatedTitle} rule class="mt-24 md:mt-32">
+			<PostList posts={related} variant="pictures" {tone} />
+		</Section>
 	{/if}
+
+	{#if newsletter}<NewsletterBand {...band} class="mt-24 md:mt-32" />{/if}
 </article>

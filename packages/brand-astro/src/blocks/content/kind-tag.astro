@@ -3,15 +3,8 @@ import { KIND_TONE } from "@hmziq/brand-core/changelog";
 import type { KindTagProps } from "@hmziq/brand-core/props";
 import type { Root } from "#brand/types.ts";
 import Tag from "#brand/components/tag.astro";
-import type { ChangeKind } from "./types";
 
-type Props = Root<
-  "span",
-  KindTagProps & {
-    /** A Keep a Changelog kind (Added, Changed, Deprecated, Removed, Fixed, Security) or the kit's own; each keeps one color everywhere. */
-    kind: ChangeKind;
-  }
->;
+type Props = Root<"span", KindTagProps>;
 
 const { kind, count, tone, ...rest } = Astro.props;
 ---

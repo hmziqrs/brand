@@ -29,12 +29,7 @@ export type { NavChild };
 export type NavLink = NavItem;
 export type NavAnnouncement = { text: string; href: string; preset?: string };
 
-export type Props = NavBarProps & Omit<HTMLAttributes<"header">, "children" | keyof NavBarProps> & {
-  /** The page's path, for the current link. Default: this page's URL. */
-  currentPath?: string;
-  /** Default: the site config's nav. Hrefs given here are used as they are. */
-  links?: readonly NavItem[];
-};
+export type Props = NavBarProps & Omit<HTMLAttributes<"header">, "children" | keyof NavBarProps>;
 
 const {
   currentPath = Astro.url.pathname,

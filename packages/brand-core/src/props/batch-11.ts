@@ -23,10 +23,6 @@ export type RingGaugeProps = {
   tone?: "primary" | "warning" | "destructive";
 };
 
-export type RowActionsProps = {
-  label: string;
-};
-
 export type SceneProps = {
   /** Beside the words in a hero: lattice, network, layers. In a thin band: helix, tiles, thread. */
   kind: SceneKind;

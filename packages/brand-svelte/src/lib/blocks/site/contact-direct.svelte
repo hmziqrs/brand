@@ -16,10 +16,9 @@
 
 	let {
 		data,
-		/** `false` or none: no mark. */
 		symbol = brandSite().author?.symbol,
 		class: className,
-	}: Omit<ContactDirectProps, "symbol"> & { data: ContactDirectData; symbol?: string | false; class?: string } = $props();
+	}: ContactDirectProps & { data: ContactDirectData; class?: string } = $props();
 </script>
 
 <div data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>

@@ -1,7 +1,9 @@
 <script lang="ts">
+	import type { SVGAttributes } from "svelte/elements";
 	import { cn, styleText } from "$brand/utils.js";
+	import type { BandArcsProps } from "@hmziq/brand-core/props";
 
-	let { class: className, style, ...rest }: { class?: string; style?: Record<string, string> } & Record<string, unknown> = $props();
+	let { class: className, style, ...rest }: BandArcsProps & Omit<SVGAttributes<SVGSVGElement>, keyof BandArcsProps | "class" | "style"> & { class?: string; style?: Record<string, string> } = $props();
 
 	const arcsList = Array.from({ length: 8 }, (_, i) => {
 		const r = 60 + i * 44;

@@ -4,15 +4,11 @@
  * before the page shows and keeps it through ClientRouter swaps. SiteHead
  * renders it; render it yourself only when you skip SiteHead.
  */
-import { themeInitScript, type ThemeMode } from "@hmziq/brand-core/theme";
+import { themeInitScript } from "@hmziq/brand-core/theme";
+import type { ThemeInitProps } from "@hmziq/brand-core/props";
 import { site } from "#brand/site.ts";
 
-interface Props {
-  /** The mode when nothing is stored. Default: the site config's theme.default. */
-  fallback?: ThemeMode;
-  /** The localStorage key. Default: the site config's theme.storageKey. */
-  key?: string;
-}
+type Props = ThemeInitProps;
 
 const { fallback = site.theme.default, key = site.theme.storageKey } = Astro.props;
 ---

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import * as Breadcrumb from "$brand/ui/breadcrumb/index.js";
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
+	import ChevronRight from "@lucide/svelte/icons/chevron-right";
 	import Tag from "$brand/components/tag.svelte";
 	import { cn } from "$brand/utils.js";
 	import { isActive } from "@hmziq/brand-core/app/nav";
 	import type { AppPageHeaderProps } from "@hmziq/brand-core/props";
-	import type { Crumb } from "./types.js";
 	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		title,
@@ -18,17 +18,16 @@
 		currentPath,
 		tabsLabel = "Tabs",
 		class: className,
+		...rest
 	}: Omit<AppPageHeaderProps, "title" | "description"> & {
 		title: Snippet | string;
 		description?: Snippet | string;
-		/** The last crumb is the current page, with no href. */
-		breadcrumbs?: Crumb[];
 		actions?: Snippet;
 		class?: string;
-	} = $props();
+	} & Omit<HTMLAttributes<HTMLElement>, keyof AppPageHeaderProps | "title" | "description" | "class"> = $props();
 </script>
 
-<header data-slot="app-page-header" class={cn("flex flex-col gap-4", className)}>
+<header data-slot="app-page-header" class={cn("flex flex-col gap-4", className)} {...rest}>
 	{#if back}
 		<a
 			href={back.href}
@@ -38,28 +37,34 @@
 			{back.label}
 		</a>
 	{/if}
-	{#if breadcrumbs?.length}
-		<Breadcrumb.Root class={back ? "hidden md:block" : undefined}>
-			<Breadcrumb.List>
-				{#each breadcrumbs as crumb, i (crumb.label)}
-					<Breadcrumb.Item>
-						{#if crumb.href && i < breadcrumbs.length - 1}
-							<Breadcrumb.Link
+	{#if breadcrumbs && breadcrumbs.length > 0}
+		<nav aria-label="Breadcrumb" class={back ? "hidden md:block" : undefined}>
+			<ol class="text-muted-foreground flex flex-wrap items-center gap-2 text-sm sm:gap-3">
+				{#each breadcrumbs as crumb, at (crumb.label)}
+					{@const last = at === breadcrumbs.length - 1}
+					<li data-slot="breadcrumb-item" class="inline-flex items-center gap-2">
+						{#if crumb.href && !last}
+							<a
 								href={crumb.href}
-								class="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+								data-slot="breadcrumb-link"
+								class="rounded-sm outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
 							>
 								{crumb.label}
-							</Breadcrumb.Link>
+							</a>
 						{:else}
-							<Breadcrumb.Page>{crumb.label}</Breadcrumb.Page>
+							<span data-slot="breadcrumb-page" aria-current="page" class="text-foreground font-normal">
+								{crumb.label}
+							</span>
 						{/if}
-					</Breadcrumb.Item>
-					{#if i < breadcrumbs.length - 1}
-						<Breadcrumb.Separator />
+					</li>
+					{#if !last}
+						<li role="presentation" aria-hidden="true" data-slot="breadcrumb-separator" class="[&>svg]:size-4">
+							<ChevronRight class="lucide" />
+						</li>
 					{/if}
 				{/each}
-			</Breadcrumb.List>
-		</Breadcrumb.Root>
+			</ol>
+		</nav>
 	{/if}
 
 	<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

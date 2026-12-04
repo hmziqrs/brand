@@ -1,11 +1,16 @@
 <script lang="ts">
+	import * as recipes from "@hmziq/brand-core/recipes";
+	import { socialIcon } from "@hmziq/brand-core/social";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
+	import { brandSite } from "$brand/site.js";
 	import IconTile from "$brand/components/icon-tile.svelte";
 	import Marker from "$brand/components/marker.svelte";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
+	import SocialIcon from "$brand/components/social-icon.svelte";
 	import type { Channel } from "./types.js";
 	import type { ContactChannelsProps } from "@hmziq/brand-core/props";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		channels,
@@ -13,75 +18,89 @@
 		variant = "list",
 		cols = 2,
 		class: className,
-	}: ContactChannelsProps & { channels: Channel[]; class?: string } = $props();
+		...rest
+	}: Omit<ContactChannelsProps, "channels"> & Omit<HTMLAttributes<HTMLDivElement>, keyof ContactChannelsProps> & {
+		channels: Channel[];
+		class?: string;
+	} = $props();
 
-	const external = (href: string) => !href.startsWith("mailto:");
+	const newTab = (href: string) => /^https?:\/\//i.test(href) && brandSite().isExternal(href);
+	const mail = (href: string) => href.toLowerCase().startsWith("mailto:");
+	const view = $derived(
+		channels.map((c) => ({
+			...c,
+			summary: c.summary ?? c.note,
+			handle: mail(c.href) ? undefined : c.handle,
+			tab: newTab(c.href),
+			logo: typeof c.icon === "object" && c.icon ? c.icon : undefined,
+			Icon: typeof c.icon === "function" ? c.icon : undefined,
+			word: !c.icon && c.platform ? socialIcon(c.platform).kind === "name" : false,
+		})),
+	);
 </script>
 
-<div data-slot="contact-channels" class={className}>
+<div data-slot="contact-channels" data-variant={variant} class={className} {...rest}>
 	{#if variant === "cards"}
 		<ul class={cn("grid gap-4 sm:grid-cols-2", cols === 4 && "lg:grid-cols-4")}>
-			{#each channels as c (c.name)}
+			{#each view as { Icon, ...c } (c.name)}
 				<li class="min-w-0">
 					<a
 						href={c.href}
-						target={external(c.href) ? "_blank" : undefined}
-						rel={external(c.href) ? "noreferrer" : undefined}
+						target={c.tab ? "_blank" : undefined}
+						rel={c.tab ? "noopener noreferrer" : undefined}
 						class={cn(
-							"group/channel relative isolate flex h-full min-h-[11rem] flex-col gap-2 overflow-hidden rounded-2xl p-6 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/60 sm:min-h-[13.5rem]",
+							"group/channel relative isolate flex h-full min-h-[11rem] flex-col gap-2 overflow-hidden rounded-2xl p-6 no-underline sm:min-h-[13.5rem]",
+							recipes.focusRing,
 							c.oxide ? "band-orange" : "ring-1 ring-foreground/10 transition-shadow hover:ring-primary/50 motion-reduce:transition-none",
 						)}
 					>
 						<span class="mb-auto flex items-start justify-between gap-3 pb-6 sm:pb-8">
-							<IconTile class="size-11 rounded-lg">
-								{#if c.icon}
-									{#if typeof c.icon === "object"}<BrandIcon icon={c.icon} class="size-5" />{:else}<c.icon class="lucide size-5" />{/if}
-								{/if}
+							<IconTile class={cn("rounded-lg", c.word ? "size-auto min-h-11 px-3" : "size-11")}>
+								{#if c.logo}<BrandIcon icon={c.logo} class="size-5" />{:else if Icon}<Icon class="lucide size-5" />{:else if c.platform}<SocialIcon platform={c.platform} />{/if}
 							</IconTile>
-							<span class="inline-flex items-center gap-1 text-sm font-medium text-foreground/75 group-hover/channel:text-foreground">open <ArrowUpRight class="lucide size-4" /></span>
+							<span class={cn("inline-flex items-center gap-1 group-hover/channel:text-foreground", recipes.type.small)}>
+								Open
+								{#if c.tab}<ArrowUpRight class="lucide size-4" aria-hidden="true" />{/if}
+								{#if c.tab}<span class="sr-only">(opens in a new tab)</span>{/if}
+							</span>
 						</span>
 						<span class="text-xl md:text-2xl leading-tight font-medium tracking-[-0.02em] text-foreground group-hover/channel:underline group-hover/channel:underline-offset-4">{c.name}</span>
-						<span class="text-base leading-snug text-foreground/85">{c.note}</span>
-						{#if c.handle && external(c.href)}<span class="truncate text-sm text-foreground">{c.handle}</span>{/if}
+						{#if c.summary}<span class="text-base leading-snug text-muted-foreground">{c.summary}</span>{/if}
+						{#if c.handle}<span class="truncate text-sm text-foreground">{c.handle}</span>{/if}
 					</a>
 				</li>
 			{/each}
 		</ul>
-		{#if note}
-			<p class="mt-5 flex items-center gap-2 text-sm text-foreground/80"><Marker class="text-primary" />{note}</p>
-		{/if}
 	{:else}
-	<ul class="border-t">
-		{#each channels as channel (channel.name)}
-			<li>
-				<a
-					href={channel.href}
-					class="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] grid-rows-[auto_auto] items-center gap-x-4 border-b px-1 py-4 no-underline outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50"
-				>
-					<span class="row-span-2 grid size-10 place-items-center rounded-[22%] border">
-						{#if channel.icon}
-							{#if typeof channel.icon === "object"}
-								<BrandIcon icon={channel.icon} class="size-4" />
-							{:else}
-								<channel.icon class="lucide size-4" />
-							{/if}
-						{/if}
-					</span>
-					<b class="font-medium">{channel.name}</b>
-					<span class="row-span-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
-						Open
-						<ArrowUpRight class="lucide size-4" />
-					</span>
-					<span class="col-start-2 text-sm text-muted-foreground">{channel.note}</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
+		<ul class="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 border-t">
+			{#each view as { Icon, ...c } (c.name)}
+				<li class="col-span-3 grid grid-cols-subgrid">
+					<a
+						href={c.href}
+						target={c.tab ? "_blank" : undefined}
+						rel={c.tab ? "noopener noreferrer" : undefined}
+						class={cn("col-span-3 grid grid-cols-subgrid items-center gap-y-1 border-b px-1 py-4 no-underline transition-colors hover:bg-muted motion-reduce:transition-none", recipes.focusRing)}
+					>
+						<span class={cn("row-span-3 grid h-10 min-w-10 place-items-center justify-self-start rounded-md border", c.word && "px-3")}>
+							{#if c.logo}<BrandIcon icon={c.logo} class="size-4" />{:else if Icon}<Icon class="lucide size-4" />{:else if c.platform}<SocialIcon platform={c.platform} />{/if}
+						</span>
+						<b class="col-start-2 font-medium">{c.name}</b>
+						<span class={cn("col-start-3 row-span-3 row-start-1 inline-flex items-center gap-2", recipes.type.small)}>
+							Open
+							{#if c.tab}<ArrowUpRight class="lucide size-4" aria-hidden="true" />{/if}
+							{#if c.tab}<span class="sr-only">(opens in a new tab)</span>{/if}
+						</span>
+						{#if c.summary}<span class={cn("col-start-2", recipes.type.small)}>{c.summary}</span>{/if}
+						{#if c.handle}<span class="col-start-2 truncate text-sm text-foreground">{c.handle}</span>{/if}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	{/if}
 	{#if note}
-		<p class="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+		<p class={cn("mt-4 flex items-center gap-2", recipes.type.small)}>
 			<Marker class="text-primary" />
 			{note}
 		</p>
-	{/if}
 	{/if}
 </div>

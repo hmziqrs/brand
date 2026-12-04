@@ -3,23 +3,11 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { Picture, Root } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
+import type { ThemedImageProps } from "@hmziq/brand-core/props";
 
 type Props = Omit<
-  Root<
-    "img",
-    {
-      /** The picture. `lineArt` marks a drawing made for dark pages: it inverts on light ones. */
-      image: Picture;
-      loading?: "lazy" | "eager";
-      fetchpriority?: "high" | "low" | "auto";
-      sizes?: string;
-      /** Overrides the picture's own width. */
-      width?: number;
-      /** Overrides the picture's own height. */
-      height?: number;
-    }
-  >,
+  Root<"img", ThemedImageProps>,
   "src" | "alt"
 >;
 

@@ -1,12 +1,3 @@
-export type AppPageHeaderProps = {
-  title: string;
-  description?: string;
-  back?: { label: string; href: string };
-  tabs?: { label: string; href: string; count?: number }[];
-  currentPath?: string;
-  tabsLabel?: string;
-};
-
 export type AppTableFrameProps = {
   stickyFirstColumn?: boolean;
 };

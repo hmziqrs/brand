@@ -7,21 +7,9 @@ import type { ReleaseLoopProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import BrandIcon from "./brand-icon.astro";
 
-export type ReleaseStep = {
-  label: string;
-  detail: string;
-  /** What happened, under the version; {version} and {previous} are filled in. */
-  log: string;
-};
+import type { ReleaseInstaller, ReleaseStep } from "@hmziq/brand-core/data";
 
-export type ReleaseInstaller = {
-  os: "mac" | "windows" | "linux";
-  target: string;
-  /** The file name; {version} is filled in. */
-  file: string;
-  sign: string;
-  size: string;
-};
+export type { ReleaseInstaller, ReleaseStep };
 
 export const releaseSteps: ReleaseStep[] = [
   { label: "tag", detail: "git push --tags", log: "Tagged v{version} on main." },
@@ -39,8 +27,6 @@ export const releaseInstallers: ReleaseInstaller[] = [
 ];
 
 interface Props extends ReleaseLoopProps {
-  steps?: ReleaseStep[];
-  installers?: ReleaseInstaller[];
   class?: string;
 }
 

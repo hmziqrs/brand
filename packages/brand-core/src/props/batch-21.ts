@@ -42,16 +42,6 @@ export type SelectAllCheckboxProps = {
   label?: string;
 };
 
-export type SurfaceBentoProps = {
-  kicker?: string;
-  title: string;
-  accent?: string;
-  lede?: string;
-  size?: "lg" | "md";
-  card?: { status?: string; title: string; body?: string; seed?: string };
-  href?: string;
-};
-
 export type SurfaceTileProps = {
   preset: string;
   title: string;
@@ -64,7 +54,3 @@ export type TerminalWindowProps = {
   title: string;
 };
 
-export type BulkActionBarProps = {
-  count: number;
-  total?: number;
-};

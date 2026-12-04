@@ -10,10 +10,6 @@ import FaqSection from "./faq-section.astro";
 import type { PricingPageProps } from "@hmziq/brand-core/props";
 
 interface Props extends PricingPageProps {
-  /** The billing mode shown first, an index into the options. */
-  mode?: number;
-  /** Names the differences switch, `${id}-only`; give each pricing page on a page its own. */
-  id?: string;
   class?: string;
 }
 

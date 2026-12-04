@@ -71,6 +71,7 @@
 	async function runRetry() {
 		if (pending) return;
 		if (!onRetry) {
+			busy = true;
 			root?.dispatchEvent(new CustomEvent("retry", { bubbles: true }));
 			return;
 		}
@@ -85,8 +86,22 @@
 		}
 	}
 
+	$effect(() => {
+		const el = root;
+		if (!el || onRetry) return;
+		const settle = (event: Event) => {
+			if (!(event instanceof CustomEvent)) return;
+			busy = false;
+			announced = event.detail?.ok ? "Loaded." : "We couldn't load this. Try again.";
+		};
+		el.addEventListener("retry-settle", settle);
+		return () => el.removeEventListener("retry-settle", settle);
+	});
+
 	function online() {
-		if (kind === "offline" && (onRetry || retry)) void runRetry();
+		if (kind !== "offline") return;
+		if (onRetry || retry) void runRetry();
+		else window.location.reload();
 	}
 
 	const sizes = {
@@ -117,6 +132,7 @@
 	<div
 		bind:this={root}
 		data-slot="error-state"
+		data-kind={kind}
 		data-retrying={pending ? "true" : undefined}
 		class={cn("flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2", className)}
 		{...rest}
@@ -140,6 +156,7 @@
 	<div
 		bind:this={root}
 		data-slot="error-state"
+		data-kind={kind}
 		data-retrying={pending ? "true" : undefined}
 		class={cn(
 			"flex w-full min-w-0 flex-1 flex-col items-center justify-center text-center",

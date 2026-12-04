@@ -16,13 +16,7 @@ import ReleasePicture from "./release-picture.astro";
 import ReleaseTimeline from "./release-timeline.astro";
 import type { Release } from "./types";
 
-type Props = Root<
-  "div",
-  ReleaseTimelinePageProps & {
-    /** Only the numbers, filters and timeline, with no title or Section of its own: for a page that has its own (SitePage). */
-    bare?: boolean;
-  }
->;
+type Props = Root<"div", ReleaseTimelinePageProps>;
 
 const {
   releases,

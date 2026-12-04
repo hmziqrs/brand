@@ -6,20 +6,6 @@ export type ProductWindowProps = {
   live?: boolean;
 };
 
-export type ProjectRowsProps = {
-  href?: string;
-  explore?: string;
-  label?: string;
-};
-
-export type ProjectsSectionProps = {
-  kicker?: string;
-  title: string;
-  accent?: string;
-  lede?: string;
-  href?: string;
-};
-
 export type PullQuoteProps = {
   variant?: "margin" | "left" | "ring" | "signed" | "tldr" | "oxide";
   /** The quote repeats a line from the text, so screen readers skip it. */

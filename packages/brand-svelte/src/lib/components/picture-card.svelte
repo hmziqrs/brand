@@ -1,16 +1,5 @@
 <script lang="ts" module>
-	import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
-
-	export type PictureItem = {
-		title: string;
-		dek?: string;
-		meta?: string;
-		tag?: string;
-		art: LineArtKind;
-		href?: string;
-		/** Must match one of the PictureGrid filter values. */
-		group?: string;
-	};
+	export type { PictureItem } from "@hmziq/brand-core/data";
 </script>
 
 <script lang="ts">
@@ -19,6 +8,7 @@
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
+	import { type } from "@hmziq/brand-core/recipes";
 	import LineArt from "./line-art.svelte";
 	import Tag from "./tag.svelte";
 
@@ -51,33 +41,28 @@
 	const imageHeight = $derived(image ? (image.height ?? (typeof image.src === "string" ? undefined : image.src.height)) : undefined);
 
 	const titles = {
-		md: "text-xl leading-snug tracking-[-0.015em]",
-		row: "text-lg font-medium",
-		lg: "text-[clamp(1.375rem,1.8vw,1.625rem)] leading-[1.15] tracking-[-0.02em]",
-		xl: "text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] tracking-[-0.03em]",
+		md: type.item,
+		row: type.item,
+		lg: "text-[clamp(1.375rem,1.8vw,1.625rem)] leading-[1.15] font-medium text-balance",
+		xl: type.section,
 	};
-	const deks = {
-		md: "line-clamp-3 text-base leading-snug text-foreground/85",
-		row: "line-clamp-2 text-sm leading-snug text-foreground/85",
-		lg: "max-w-[52ch] text-lg leading-snug text-foreground/85",
-		xl: "max-w-[40ch] text-xl leading-snug text-foreground",
+	const summaries = {
+		md: "line-clamp-3 text-base leading-relaxed text-muted-foreground",
+		row: "line-clamp-2 text-sm leading-relaxed text-muted-foreground",
+		lg: "max-w-[52ch] text-lg leading-relaxed text-muted-foreground",
+		xl: "max-w-[46ch] text-lg leading-relaxed text-muted-foreground",
 	};
+	const titleClass = $derived(["text-foreground decoration-primary underline-offset-4 group-hover:underline", head && "group-hover:decoration-1", titles[size]].filter(Boolean).join(" "));
 </script>
-
-{#snippet words()}
-	<svelte:element this={as} class={cn("font-medium text-balance text-foreground group-hover:underline group-hover:decoration-primary group-hover:underline-offset-4", head && "group-hover:decoration-1", titles[size])}>{title}</svelte:element>
-	{#if summary}<span class={deks[size]}>{summary}</span>{/if}
-	{#if meta}<span class="mt-auto text-sm text-foreground/75">{meta}</span>{/if}
-	{#if more}<span class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-primary">{more} <ArrowRight class="lucide size-4" /></span>{/if}
-{/snippet}
 
 <a
 	{href}
 	data-slot="picture-card"
+	data-size={size}
 	data-line-art-host
 	class={cn(
 		"group flex min-w-0 flex-col gap-4 outline-none",
-		!hasPicture && "rounded-2xl p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none",
+		!hasPicture && "rounded-xl p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
 		split && (end ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-14" : "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14"),
 		row && hasPicture && "grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[9rem_minmax(0,1fr)]",
 		row && hasPicture && end && "grid-cols-[minmax(0,1fr)_7rem] sm:grid-cols-[minmax(0,1fr)_9rem]",
@@ -85,7 +70,13 @@
 	)}
 >
 	{#if hasPicture}
-		<span class={cn("relative isolate block aspect-[16/10] overflow-hidden ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/60 motion-reduce:transition-none", size === "xl" ? "rounded-2xl" : "rounded-xl", (split || row) && end && "order-last")}>
+		<span
+			data-picture
+			class={cn(
+				"relative isolate block aspect-[16/10] overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50 motion-reduce:transition-none",
+				(split || row) && end && "order-last",
+			)}
+		>
 			{#if image}
 				<img
 					data-slot="themed-image"
@@ -103,12 +94,11 @@
 			{#if tag}<Tag class="absolute bottom-3 left-3">{tag}</Tag>{/if}
 		</span>
 	{/if}
-	{#if head}
-		<span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-5" : "gap-3")}>
-			{@render head()}
-			{@render words()}
-		</span>
-	{:else}
-		{@render words()}
-	{/if}
+	<span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-5" : "gap-3")}>
+		{@render head?.()}
+		<svelte:element this={as} class={titleClass}>{title}</svelte:element>
+		{#if summary}<span class={summaries[size]}>{summary}</span>{/if}
+		{#if meta}<span class="mt-auto text-sm text-muted-foreground">{meta}</span>{/if}
+		{#if more}<span class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-primary">{more} <ArrowRight class="lucide size-4" /></span>{/if}
+	</span>
 </a>

@@ -4,11 +4,11 @@ import { cn } from "#brand/utils.ts";
 import type { BulkActionBarProps } from "@hmziq/brand-core/props";
 
 type Props = Omit<HTMLAttributes<"div">, keyof BulkActionBarProps> & BulkActionBarProps & {
-  /** Every selectable id behind `total`, as a comma-separated string. Without it, "Select all N" selects only the rendered rows. */
+  /** @deprecated Pass `allIds`. */
   "data-all-ids"?: string;
 };
 
-const { count, total, class: className, ...rest } = Astro.props;
+const { count, total, allIds, class: className, "data-all-ids": legacyAllIds, ...rest } = Astro.props;
 
 const hasActions = Astro.slots.has("actions");
 ---
@@ -16,6 +16,7 @@ const hasActions = Astro.slots.has("actions");
 <div
   data-slot="bulk-action-bar"
   data-total={total}
+  data-all-ids={allIds ? allIds.join(",") : legacyAllIds}
   role="toolbar"
   aria-label="Actions for the selected rows"
   class={cn("flex min-h-14 flex-wrap items-center gap-2 rounded-xl border border-border bg-muted px-3 py-2", className)}

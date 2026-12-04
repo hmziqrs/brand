@@ -26,12 +26,7 @@ import FooterSocials from "./footer-socials.astro";
 import NewsletterForm from "./newsletter-form.astro";
 import { footerCredit, footerLink } from "./footer-ui";
 
-export type Props = SiteFooterProps & Omit<HTMLAttributes<"footer">, "children" | keyof SiteFooterProps> & {
-  /** Default: the site config's footer.variant. */
-  variant?: "calm" | "columns" | "simple" | "minimal";
-  /** Default: the site config's socials. */
-  socials?: readonly Social[];
-};
+export type Props = SiteFooterProps & Omit<HTMLAttributes<"footer">, "children" | keyof SiteFooterProps>;
 
 const {
   variant = config.footer.variant,

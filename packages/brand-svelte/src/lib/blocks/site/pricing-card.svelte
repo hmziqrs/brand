@@ -6,14 +6,13 @@
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import ButtonLink from "./button-link.svelte";
 	import CheckList from "./check-list.svelte";
-	import type { PricingTier } from "./pricing-types.js";
 
 	let {
 		tier,
 		mode = 0,
 		href = "#",
 		class: className,
-	}: PricingCardProps & { tier: PricingTier; class?: string } = $props();
+	}: PricingCardProps & { class?: string } = $props();
 </script>
 
 <article

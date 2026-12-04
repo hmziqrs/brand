@@ -5,7 +5,7 @@
  * own handle. LinkedIn is written as its name (no logo, BRAND.md icons).
  */
 import * as recipes from "@hmziq/brand-core/recipes";
-import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms, type SocialPlatform } from "@hmziq/brand-core/social";
+import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms } from "@hmziq/brand-core/social";
 import { cn } from "#brand/utils.ts";
 import { fill } from "@hmziq/brand-core/strings";
 import type { ShareBarProps } from "@hmziq/brand-core/props";
@@ -15,13 +15,7 @@ import LinkBar from "#brand/blocks/site/link-bar.astro";
 import CopyButton from "#brand/components/copy-button.astro";
 import SocialIcon from "#brand/components/social-icon.astro";
 
-type Props = Root<
-  "div",
-  ShareBarProps & {
-    /** Which networks, in order; default core's share order. Platforms with no share link are skipped. */
-    networks?: readonly SocialPlatform[];
-  }
->;
+type Props = Root<"div", ShareBarProps>;
 
 const {
   url,

@@ -2,13 +2,14 @@
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
+import type { KickerProps } from "@hmziq/brand-core/props";
 
 /**
  * A small muted caption: the date beside a release, the line over a demo.
  * It is never a page's eyebrow: nothing sits above an h1. For a line over a
  * section's h2, use SectionHead's `kicker`.
  */
-type Props = Root<"p">;
+type Props = Root<"p", KickerProps>;
 
 const { class: className, ...rest } = Astro.props;
 ---

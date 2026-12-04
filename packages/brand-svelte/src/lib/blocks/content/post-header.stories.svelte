@@ -11,7 +11,7 @@
 
 	const main = blogPosts[7]
 	const product = productPosts[0]
-	const tags = (list: string[] = []) => list.map((label) => ({ label, href: '#' }))
+	const tags = (list: readonly string[] = []) => list.map((label) => ({ label, href: '#' }))
 </script>
 
 <Story name="With cover" asChild>

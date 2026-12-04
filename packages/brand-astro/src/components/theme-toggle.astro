@@ -9,11 +9,9 @@ import { Moon, Sun } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { button } from "#brand/starwind/button/variants.ts";
 import { site } from "#brand/site.ts";
+import type { ThemeToggleProps } from "@hmziq/brand-core/props";
 
-type Props = Omit<HTMLAttributes<"button">, "children" | "type"> & {
-  /** The button's name for screen readers. aria-pressed says whether dark is on. */
-  label?: string;
-};
+type Props = ThemeToggleProps & Omit<HTMLAttributes<"button">, keyof ThemeToggleProps | "children" | "type">;
 
 const { label = site.strings.theme.toggle, class: className, ...rest } = Astro.props;
 const pressed = site.theme.default !== "light";

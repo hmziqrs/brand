@@ -2,22 +2,14 @@
 import type { BlogIndexProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { PostItem, Root } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SearchBox from "#brand/blocks/site/search-box.astro";
 import TopicChips from "#brand/blocks/site/topic-chips.astro";
 import PostList from "./post-list.astro";
-import type { TopicTone } from "./types";
 
-type Props = Root<
-  "section",
-  BlogIndexProps & {
-    posts: readonly PostItem[];
-    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
-    tone?: TopicTone;
-  }
->;
+type Props = Root<"section", BlogIndexProps>;
 
 const { posts, topics, title, lede, tone, search = site.strings.topics.search, class: className, ...rest } = Astro.props;
 const toneOf = (topic: string) => tone?.(topic) ?? site.topicTone(topic);

@@ -1,16 +1,5 @@
 <script lang="ts" module>
-	export type CatalogItem = {
-		id: string;
-		title: string;
-		line?: string;
-		tag?: string;
-		rows?: { label: string; value: string }[];
-		/** 24×24 path data, as for `BrandIcon`. */
-		icon?: { path: string };
-		/** Shown only when `icon` is absent. */
-		letter?: string;
-		label?: string;
-	};
+	export type { CatalogItem } from "@hmziq/brand-core/data";
 </script>
 
 <script lang="ts">
@@ -24,14 +13,14 @@
 		picked = false,
 		onpick,
 		class: className,
-	}: CatalogCardProps & { item: CatalogItem; onpick?: (id: string) => void; class?: string } = $props();
+	}: CatalogCardProps & { onpick?: (id: string) => void; class?: string } = $props();
 </script>
 
 <button
 	type="button"
 	data-slot="catalog-card"
 	data-value={item.id}
-	aria-pressed={picked}
+	aria-pressed={picked ? "true" : "false"}
 	aria-label={item.label}
 	class={cn(
 		"group flex min-h-[13.5rem] min-w-0 flex-col gap-5 rounded-2xl p-5 text-left ring-1 ring-foreground/10 transition-shadow duration-200 outline-none hover:ring-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:not-focus-visible:ring-2 aria-pressed:not-focus-visible:ring-primary motion-reduce:transition-none",
@@ -47,7 +36,7 @@
 				<span aria-hidden="true" class="inline-grid size-[1em] shrink-0 place-items-center font-mono text-[0.9em] leading-none font-bold">{item.letter}</span>
 			{/if}
 		</span>
-		{#if item.tag}<Tag tone="orange" class="font-mono">{item.tag}</Tag>{/if}
+		{#if item.tag}<Tag tone="orange">{item.tag}</Tag>{/if}
 	</span>
 	<span class="flex flex-col gap-1">
 		<span class="text-xl leading-tight font-medium tracking-[-0.02em] text-foreground">{item.title}</span>
@@ -56,7 +45,7 @@
 	{#if item.rows?.length}
 		<span class="mt-auto flex flex-col gap-2 text-sm">
 			{#each item.rows as row (row.label)}
-				<span class="flex items-center justify-between gap-3"><span class="text-foreground/75">{row.label}</span><Tag class="min-w-0 truncate font-mono">{row.value}</Tag></span>
+				<span class="flex items-center justify-between gap-3"><span class="text-foreground/75">{row.label}</span><Tag class="min-w-0 truncate tabular-nums">{row.value}</Tag></span>
 			{/each}
 		</span>
 	{/if}

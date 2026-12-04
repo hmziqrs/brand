@@ -11,27 +11,14 @@ import * as recipes from "@hmziq/brand-core/recipes";
 import type { PostListProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { HeadingLevel, PostItem, Root } from "#brand/types.ts";
+import type { PostItem, Root } from "#brand/types.ts";
 import EmptyNote from "#brand/blocks/site/empty-note.astro";
 import LineArt from "#brand/components/line-art.astro";
 import PictureCard from "#brand/components/picture-card.astro";
 import PostCard from "./post-card.astro";
 import PostMeta from "./post-meta.astro";
 
-type Props = Root<
-  "div",
-  PostListProps & {
-    posts: readonly PostItem[];
-    /** Pictures: the first post as a wide lead beside its picture. */
-    lead?: boolean;
-    /** Pictures: how many columns from lg up. */
-    columns?: 2 | 3;
-    /** Pictures: the cards' heading level; default h3. */
-    as?: HeadingLevel;
-    /** Cards: every post can be the featured one, for a search or filter to pick. */
-    promote?: boolean;
-  }
->;
+type Props = Root<"div", PostListProps>;
 
 const {
   posts,

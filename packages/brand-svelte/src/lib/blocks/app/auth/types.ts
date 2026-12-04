@@ -1,10 +1,7 @@
 export type { FormResult, PasswordRule } from "@hmziq/brand-core/data";
 import type { Snippet } from "svelte";
+import type { AuthProvider } from "@hmziq/brand-core/data";
 
-/** `href` starts that provider's sign-in. */
-export type Provider = {
-	id: string;
-	label: string;
+export type Provider = AuthProvider & {
 	icon: Snippet;
-	href: string;
 };

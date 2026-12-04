@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { brandStrings } from "$brand/site.js";
+	import { brandSite, brandStrings } from "$brand/site.js";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -7,13 +7,13 @@
 	import SearchBox from "$brand/blocks/site/search-box.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
 	import PostList from "./post-list.svelte";
-	import type { PostItem, TopicTone } from "./types.js";
 	import type { BlogIndexProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
+	const site = brandSite();
+	const all = t.topics.all;
 
 	let {
-		/** Newest first. */
 		posts,
 		topics,
 		tone,
@@ -21,14 +21,16 @@
 		lede,
 		search = t.topics.search,
 		class: className,
-	}: Omit<BlogIndexProps, "title" | "lede"> & { posts: PostItem[]; tone?: TopicTone; title?: Snippet | string; lede?: Snippet | string; class?: string } = $props();
+	}: Omit<BlogIndexProps, "title" | "lede"> & { title?: Snippet | string; lede?: Snippet | string; class?: string } = $props();
 
-	let topic = $state(t.topics.all);
+	const toneOf = (topic: string) => tone?.(topic) ?? site.topicTone(topic);
+
+	let topic = $state(all);
 	let query = $state("");
 
 	const list = $derived(
 		posts.filter(
-			(p) => (topic === t.topics.all || p.topic === topic) && (!query.trim() || `${p.title} ${p.summary ?? ""} ${(p.tags ?? []).join(" ")}`.toLowerCase().includes(query.trim().toLowerCase())),
+			(p) => (topic === all || p.topic === topic) && (!query.trim() || `${p.title} ${p.summary ?? ""} ${(p.tags ?? []).join(" ")}`.toLowerCase().includes(query.trim().toLowerCase())),
 		),
 	);
 </script>
@@ -36,15 +38,15 @@
 {#snippet headline()}{#if typeof title === "string"}{title}{:else if title}{@render title()}{/if}{/snippet}
 {#snippet intro()}{#if typeof lede === "string"}{lede}{:else if lede}{@render lede()}{/if}{/snippet}
 
-<section data-slot="blog-index" class={cn("pt-14 pb-28 md:pt-20 md:pb-36", className)}>
+<section data-slot="blog-index" data-all={all} class={cn("pt-14 pb-28 md:pt-20 md:pb-36", className)}>
 	<Container size="wide">
 		<PageIntro class="max-w-2xl" title={headline} lede={lede ? intro : undefined} />
 	</Container>
 	<Container size="wide" class="mt-12">
 		<div class="mb-7 flex flex-wrap items-center gap-3">
 			<SearchBox label={search} value={query} onChange={(v) => (query = v)} class="w-auto min-w-64" />
-			<TopicChips items={[t.topics.all, ...topics]} value={topic} onChange={(v) => (topic = v)} tone={(k) => (k === t.topics.all ? undefined : tone?.(k))} />
+			<TopicChips items={[all, ...topics]} value={topic} onChange={(v) => (topic = v)} tone={(k) => (k === all ? undefined : toneOf(k))} />
 		</div>
-		<PostList posts={list} {tone} />
+		<PostList posts={list} {tone} promote />
 	</Container>
 </section>

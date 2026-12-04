@@ -8,10 +8,9 @@ import LineArt from "#brand/components/line-art.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
 import Book from "#brand/components/book.astro";
 import SectionHead from "./section-head.astro";
-import type { BookStepsData } from "#brand/blocks/site/company-types.ts";
+import type { BookStepsProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  data: BookStepsData;
+interface Props extends BookStepsProps {
   class?: string;
 }
 

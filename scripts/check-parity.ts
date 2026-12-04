@@ -133,6 +133,10 @@ for (const piece of roster) {
       }
     }
   }
+  const stock = piece.svelteFile.startsWith("ui/") && (piece.astroFile ?? "").startsWith("starwind/");
+  if (!piece.props && !svNo && !asNo && !stock) {
+    problems.push(`${piece.name}: a piece in both kits needs a shared props type in @hmziq/brand-core/props ("props" in the roster)`);
+  }
   if (piece.props) {
     if (svNo || asNo) problems.push(`${piece.name}: a props contract needs both twins`);
     if (!new RegExp(`export type ${piece.props}\\b`).test(propsSource)) {

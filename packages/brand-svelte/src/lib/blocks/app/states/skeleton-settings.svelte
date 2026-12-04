@@ -5,20 +5,12 @@
 
 	let {
 		rows = 3,
-		/** [lines below sm, lines from lg]. */
 		description = [2, 2],
 		orientation = "vertical",
 		control,
 		footer = false,
 		class: className,
-	}: Omit<SkeletonSettingsProps, "rows"> & {
-		rows?: number | { description?: [number, number] }[];
-		description?: [number, number];
-		orientation?: "vertical" | "horizontal";
-		control?: "field" | "switch" | "button";
-		footer?: boolean;
-		class?: string;
-	} = $props();
+	}: SkeletonSettingsProps & { class?: string } = $props();
 
 	const rowList = $derived(
 		(typeof rows === "number"

@@ -1,14 +1,13 @@
 <script lang="ts" module>
 	import type { Component } from "svelte";
+	import type { NavChild as CoreNavChild, NavItem } from "@hmziq/brand-core/vocabulary";
 
-	export type NavChild = { label: string; href: string; description?: string; icon?: Component };
+	/** A dropdown link: core's NavChild with the Svelte icon component. */
+	export type NavChild = CoreNavChild & { icon?: Component };
 	/** @deprecated Use NavChild: `body` is now `description`. */
 	export type NavMenuLink = { label: string; body?: string; href: string; icon?: Component };
-	export type NavLink = {
-		label: string;
-		href?: string;
-		current?: boolean;
-		children?: NavChild[];
+	export type NavLink = Omit<NavItem, "children"> & {
+		children?: readonly NavChild[];
 		/** @deprecated Use `children`. */
 		menu?: NavMenuLink[];
 	};
@@ -22,6 +21,7 @@
 	import { siGithub } from "simple-icons";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import type { NavBarProps } from "@hmziq/brand-core/props";
+	import { isCurrent } from "@hmziq/brand-core/site";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import * as NavigationMenu from "$brand/ui/navigation-menu/index.js";
@@ -42,7 +42,8 @@
 		wordmark: wordmarkProp,
 		maker: makerProp,
 		href = config.link("/"),
-		links = [],
+		links: linksProp,
+		currentPath,
 		cta: ctaProp,
 		secondary,
 		github: githubProp,
@@ -58,7 +59,26 @@
 		/** Classes for the inner row, merged over its own (as in the Astro NavBar). */
 		rowClass,
 		class: className,
-	}: NavBarProps & { links?: NavLink[]; extra?: Snippet; class?: string } = $props();
+	}: Omit<NavBarProps, "links"> & { links?: readonly NavLink[]; extra?: Snippet; class?: string } = $props();
+
+	type Shown = { label: string; href?: string; current: boolean; children: (NavChild & { current: boolean })[] };
+
+	const based = $derived(linksProp === undefined);
+	const matches = (item: Pick<NavItem, "href" | "match">) => currentPath !== undefined && (config.isCurrent(item, currentPath) || isCurrent(item, currentPath, "/"));
+	const resolve = (path: string | undefined) => (path && based ? config.link(path) : path);
+	const menuLinks = (link: NavLink): readonly NavChild[] =>
+		link.children ?? link.menu?.map((m) => ({ label: m.label, href: m.href, description: m.body, icon: m.icon })) ?? [];
+	const links: Shown[] = $derived(
+		((linksProp ?? config.nav) as readonly NavLink[]).map((item) => {
+			const children = menuLinks(item).map((child) => ({ ...child, href: resolve(child.href) ?? child.href, current: matches(child) }));
+			return {
+				...item,
+				href: resolve(item.href),
+				children,
+				current: item.current ?? (matches(item) || children.some((c) => c.current)),
+			};
+		}),
+	);
 
 	const wordmark = $derived(wordmarkProp ?? siteAlias ?? config.wordmark);
 	const maker = $derived(makerProp === false ? undefined : (makerProp ?? config.maker));
@@ -73,9 +93,6 @@
 	const half = $derived(Math.ceil(links.length / 2));
 	const showBanner = $derived(!!announcement && dismissed !== announcement.text);
 	const poster = $derived(announcement ? (shaderPosters[announcement.preset ?? "copper-sweep"] ?? shaderPosters["copper-sweep"]).src : "");
-
-	const childrenOf = (link: NavLink): NavChild[] =>
-		link.children ?? link.menu?.map((m) => ({ label: m.label, href: m.href, description: m.body, icon: m.icon })) ?? [];
 
 	$effect(() => {
 		try {
@@ -129,11 +146,11 @@
 	{/if}
 {/snippet}
 
-{#snippet nav(list: NavLink[], align: "start" | "end" = "start", label = t.nav.main)}
+{#snippet nav(list: Shown[], align: "start" | "end" = "start", label = t.nav.main)}
 	<NavigationMenu.Root aria-label={label} class="hidden md:flex" viewport={false}>
 		<NavigationMenu.List class={cn("gap-1", align === "end" && "justify-end")}>
 			{#each list as link (link.label)}
-				{@const items = childrenOf(link)}
+				{@const items = link.children}
 				<NavigationMenu.Item>
 					{#if items.length}
 						<NavigationMenu.Trigger class={linkClass}>{link.label}</NavigationMenu.Trigger>
@@ -185,7 +202,7 @@
 				<div class={cn("mx-auto w-full", variant === "floating" ? "px-5" : "px-6", variant !== "floating" && "max-w-[82rem]")}>
 					<nav aria-label={t.nav.main} class="-mx-2 flex flex-col gap-5 py-5">
 						{#each links as link (link.label)}
-							{@const items = childrenOf(link)}
+							{@const items = link.children}
 							{#if items.length}
 								<div class="flex flex-col gap-1">
 									<p class="px-2 text-xs font-medium text-muted-foreground">{link.label}</p>

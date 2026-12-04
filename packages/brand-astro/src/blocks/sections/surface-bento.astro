@@ -7,18 +7,9 @@ import CornerRings from "#brand/components/corner-rings.astro";
 import SurfaceTile from "#brand/components/surface-tile.astro";
 import SectionHead from "./section-head.astro";
 
-export type Surface = {
-  title: string;
-  body: string;
-  tag?: string;
-  preset: string;
-  mock: { kind: "phone" | "desktop" | "web" | "terminal"; title?: string };
-  href?: string;
-};
+export type { Surface } from "@hmziq/brand-core/data";
 
 type Props = SurfaceBentoProps & {
-  /** Exactly four, in order: tall, wide, then two small. */
-  surfaces: Surface[];
   class?: string;
 };
 

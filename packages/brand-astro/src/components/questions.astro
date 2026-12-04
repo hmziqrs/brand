@@ -1,9 +1,9 @@
 ---
 import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import type { QuestionsProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  class?: string;
-}
+type Props = Root<"div", QuestionsProps>;
 
 const { class: className, ...rest } = Astro.props;
 ---

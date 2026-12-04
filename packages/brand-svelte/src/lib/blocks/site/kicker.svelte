@@ -1,7 +1,11 @@
 <script lang="ts">
+	import { type } from "@hmziq/brand-core/recipes";
+	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$brand/utils.js";
+	import type { KickerProps } from "@hmziq/brand-core/props";
 
-	let { class: className, children }: { class?: string; children?: import("svelte").Snippet } = $props();
+	let { class: className, children, ...rest }: KickerProps & Omit<HTMLAttributes<HTMLParagraphElement>, keyof KickerProps | "class"> & { class?: string; children?: Snippet } = $props();
 </script>
 
-<p class={cn("text-sm text-muted-foreground", className)}>{@render children?.()}</p>
+<p data-slot="kicker" class={cn(type.small, className)} {...rest}>{@render children?.()}</p>

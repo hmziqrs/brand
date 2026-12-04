@@ -5,19 +5,16 @@
 	import type { BylineProps } from "@hmziq/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { focusRing, type } from "@hmziq/brand-core/recipes";
-	import Link from "@lucide/svelte/icons/link";
-	import Mail from "@lucide/svelte/icons/mail";
-	import Rss from "@lucide/svelte/icons/rss";
 	import { cn } from "$brand/utils.js";
 	import Mark from "$brand/components/mark.svelte";
-	import BrandIcon from "$brand/components/brand-icon.svelte";
+	import SocialIcon from "$brand/components/social-icon.svelte";
+	import ThemedImage from "$brand/components/themed-image.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 
 	type Author = NonNullable<BylineProps["author"]>;
 	type Social = NonNullable<Author["socials"]>[number];
 
 	const t = brandStrings();
-	const lines = { mail: Mail, rss: Rss, link: Link } as const;
 
 	let {
 		author: authorProp,
@@ -43,23 +40,13 @@
 	const markSymbol = $derived(author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : ""));
 	const socials: readonly Social[] = $derived(showSocials ? (author?.socials ?? []) : []);
 	const avatar = $derived(author?.avatar);
-	const avatarSrc = $derived(avatar ? (typeof avatar.src === "string" ? brandSite().link(avatar.src) : avatar.src.src) : undefined);
 </script>
 
 {#if author}
 	<div data-slot="byline" class={cn("flex flex-wrap items-center gap-x-3 gap-y-3", className)} {...rest}>
 		<span class="flex min-w-0 items-center gap-3">
-			{#if avatar && avatarSrc}
-				<img
-					data-slot="themed-image"
-					src={avatarSrc}
-					alt={avatar.alt}
-					width={36}
-					height={36}
-					loading="lazy"
-					decoding="async"
-					class={cn("size-9 shrink-0 rounded-full object-cover ring-1 ring-border", avatar.lineArt && "invert dark:invert-0")}
-				/>
+			{#if avatar}
+				<ThemedImage image={avatar} width={36} height={36} class="size-9 shrink-0 rounded-full object-cover ring-1 ring-border" />
 			{:else}
 				<Mark symbol={markSymbol} size={36} />
 			{/if}
@@ -90,22 +77,7 @@
 						title={words}
 						class="text-muted-foreground hover:text-foreground"
 					>
-						<span
-							data-slot="social-icon"
-							data-platform={s.platform}
-							data-kind={glyph.kind}
-							aria-hidden="true"
-							class={cn("inline-flex shrink-0 items-center", glyph.kind === "name" && "text-sm font-medium")}
-						>
-							{#if glyph.kind === "logo"}
-								<BrandIcon icon={{ path: glyph.path }} class={glyph.size} />
-							{:else if glyph.kind === "line"}
-								{@const Line = lines[glyph.icon]}
-								<Line class={cn("lucide", glyph.size)} aria-hidden="true" />
-							{:else}
-								{glyph.text}
-							{/if}
-						</span>
+						<SocialIcon platform={s.platform} />
 					</Button>
 				{/each}
 			</span>

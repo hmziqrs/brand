@@ -13,7 +13,8 @@ interface Props extends PricingCompareProps {
   class?: string;
 }
 
-const { tiers, compare, mode = 0, href = "#", id = "pricing-only", class: className } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const { tiers, compare, mode = 0, href = "#", id = `pricing-only-${uid}`, class: className } = Astro.props;
 
 const pick = Math.max(0, tiers.findIndex((t) => t.pick));
 const cols = `minmax(0,1.45fr) repeat(${tiers.length}, minmax(0,1fr))`;

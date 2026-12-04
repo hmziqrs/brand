@@ -15,6 +15,7 @@
 		tone,
 		href,
 		size = "md",
+		all = t.topics.all,
 		class: className,
 	}: TopicCardsProps & { onChange: (topic: string) => void; class?: string } = $props();
 
@@ -45,7 +46,7 @@
 				{@render body(s)}
 			</a>
 		{:else}
-			<button type="button" aria-pressed={value === s.topic} onclick={() => onChange(s.topic)} class={card}>
+			<button type="button" aria-pressed={value === s.topic} onclick={() => onChange(value === s.topic ? all : s.topic)} class={card}>
 				{@render body(s)}
 			</button>
 		{/if}

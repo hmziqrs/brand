@@ -1,14 +1,13 @@
 ---
-import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
+import type { Root } from "#brand/types.ts";
+import type { ProviderButtonsProps } from "@hmziq/brand-core/props";
 import type { Provider } from "./types";
 
-interface Props extends HTMLAttributes<"div"> {
-  providers: Provider[];
-}
+type Props = Root<"div", Omit<ProviderButtonsProps, "providers"> & { providers: Provider[] }>;
 
 const { providers, class: className, ...rest } = Astro.props;
 ---

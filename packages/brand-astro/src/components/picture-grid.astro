@@ -2,9 +2,9 @@
 import type { PictureGridProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
-import PictureCard, { type PictureItem } from "./picture-card.astro";
+import PictureCard from "./picture-card.astro";
 
-type Props = Root<"div", PictureGridProps & { items: readonly PictureItem[] }>;
+type Props = Root<"div", PictureGridProps>;
 
 const { items, href = "#", filter, all = "All", class: className, ...rest } = Astro.props;
 const groups = [all, ...new Set(items.map((p) => p.group).filter((g): g is string => !!g))];

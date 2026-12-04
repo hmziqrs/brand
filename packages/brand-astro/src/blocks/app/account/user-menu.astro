@@ -9,7 +9,7 @@ import type { Theme, UserMenuItem } from "./types";
 
 interface Props extends UserMenuProps, Omit<HTMLAttributes<"button">, keyof UserMenuProps> {
   items?: UserMenuItem[];
-  /** Adds a theme choice when set; picking one bubbles a `theme-change` event with the value. */
+  /** @deprecated Use `themeChoice`. Adds a theme choice when set; picking one bubbles a `theme-change` event with the value. */
   onThemeChange?: boolean;
   class?: string;
 }
@@ -18,7 +18,8 @@ const {
   user,
   items = [],
   theme = "system",
-  onThemeChange = false,
+  themeChoice = false,
+  onThemeChange: legacyThemeChoice = false,
   class: className,
   ...rest
 } = Astro.props;
@@ -32,6 +33,7 @@ const initials = user.name
   .toUpperCase();
 
 const choices: Theme[] = ["light", "dark", "system"];
+const showTheme = themeChoice || legacyThemeChoice;
 const hasSignOut = Astro.slots.has("signOut");
 ---
 
@@ -67,9 +69,9 @@ const hasSignOut = Astro.slots.has("signOut");
         {entry.label}
       </Dropdown.LinkItem>
     ))}
-    {items.length > 0 && onThemeChange && <Dropdown.Separator />}
+    {items.length > 0 && showTheme && <Dropdown.Separator />}
     {
-      onThemeChange && (
+      showTheme && (
         <Dropdown.Sub>
           <Dropdown.SubTrigger>Theme</Dropdown.SubTrigger>
           <Dropdown.SubContent class="w-36">

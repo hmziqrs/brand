@@ -10,12 +10,14 @@
 	import ButtonLink from "./button-link.svelte";
 	import type { PricingCell } from "./pricing-types.js";
 
+	const uid = $props.id();
+
 	let {
 		tiers,
 		compare,
 		mode = 0,
 		href = "#",
-		id = "pricing-only",
+		id = `pricing-only-${uid}`,
 		class: className,
 	}: PricingCompareProps & { class?: string } = $props();
 

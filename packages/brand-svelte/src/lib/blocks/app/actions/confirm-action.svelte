@@ -23,7 +23,6 @@
 		successMessage,
 		class: className,
 	}: Omit<ConfirmActionProps, "title" | "description"> & {
-		open?: boolean;
 		trigger?: Snippet<[Record<string, unknown>]>;
 		title: Snippet | string;
 		description: Snippet | string;

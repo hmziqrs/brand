@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import ShellParts from "./shell-parts.svelte";
-	import type { TerminalLineData } from "./terminal-line.js";
 	import type { TerminalLineProps } from "@hmziq/brand-core/props";
 
-	let { line, wrap = false }: TerminalLineProps & { line: TerminalLineData } = $props();
+	let { line, wrap = false }: TerminalLineProps = $props();
 
 	const cls = $derived(wrap ? "whitespace-pre-wrap" : "whitespace-pre");
 	const [kind, a, b] = $derived(line);
@@ -29,7 +28,7 @@
 	<div class={cls}>
 		<span class="text-primary">▸</span> {a}
 		{#if b}
-			{" "}
+			{"   "}
 			<span class="text-muted-foreground">›</span> <span class="text-(--code-token-string)">{b}</span>
 		{/if}
 	</div>

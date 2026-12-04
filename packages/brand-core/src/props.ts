@@ -39,3 +39,4 @@ export type * from "./props/batch-22";
 export type * from "./props/batch-23";
 export type * from "./props/batch-24";
 export type * from "./props/batch-25";
+export type * from "./props/drift";

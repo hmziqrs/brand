@@ -1,17 +1,14 @@
 ---
 import { cn, type AstroPiece } from "#brand/utils.ts";
+import type { FlowStepData } from "@hmziq/brand-core/data";
+import type { FlowStepsProps } from "@hmziq/brand-core/props";
 
-export type FlowStep = {
-  name: string;
-  when: string;
-  icon: AstroPiece;
-  caption: string;
-};
+export type FlowStep = FlowStepData & { icon: AstroPiece };
 
-interface Props {
+type Props = Omit<FlowStepsProps, "steps"> & {
   steps: FlowStep[];
   class?: string;
-}
+};
 
 const { steps, class: className } = Astro.props;
 const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];

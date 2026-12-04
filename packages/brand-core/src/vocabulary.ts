@@ -85,6 +85,7 @@ export type HeadingLevel = "h2" | "h3" | "p"
 export type PostItem = {
   title: string
   summary?: string
+  /** A Date or a date string; shown as "May 10, 2026". */
   date: DateInput
   /** When the post changed after publishing. */
   updated?: DateInput

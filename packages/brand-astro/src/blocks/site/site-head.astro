@@ -6,30 +6,21 @@
  * optionally Astro's ClientRouter. Defaults come from the site config.
  * The default slot adds more tags at the end.
  */
-import type { ImageMetadata } from "astro";
 import { ClientRouter } from "astro:transitions";
-import { feedList, headTags, imageType, themeColors, type HeadImage, type HeadPage } from "@hmziq/brand-core/head";
+import { feedList, headTags, imageType, themeColors, type HeadImage } from "@hmziq/brand-core/head";
+import type { SiteHeadImage } from "@hmziq/brand-core/data";
 import type { SiteHeadProps } from "@hmziq/brand-core/props";
-import type { ImageMeta, Picture } from "@hmziq/brand-core/vocabulary";
 // Read as text, so the browser-chrome colors come from the theme, not a second copy here.
 import themeCss from "@hmziq/brand-core/theme.css?raw";
 import { icons as servedIcons, site } from "#brand/site.ts";
 import ThemeInit from "#brand/components/theme-init.astro";
 
-/** A share image: core's HeadImage, an imported image with its alt, or a Picture. */
-export type SiteHeadImage = HeadImage | { src: ImageMetadata | ImageMeta; alt: string; width?: number; height?: number } | Picture;
+export type { SiteHeadImage };
 
-export type Props = SiteHeadProps &
-  Omit<HeadPage, keyof SiteHeadProps | "image" | "xImage"> & {
-    /** The share image. Default: the site config's og.image. false: none. A plain string is deprecated (sized 1200×630). */
-    image?: SiteHeadImage | string | false;
-    /** The X card image. Default: `image`, then the site config's og.xImage. false: none. */
-    xImage?: SiteHeadImage | string | false;
-    /** Render the theme runtime (ThemeInit). Default true. */
-    theme?: boolean;
-    /** Astro's ClientRouter: true, or its fallback ("animate", "swap", "none"). Default off. */
-    clientRouter?: boolean | "animate" | "swap" | "none";
-  };
+export type Props = SiteHeadProps & {
+  /** Astro's ClientRouter: true, or its fallback ("animate", "swap", "none"). Default off. */
+  clientRouter?: boolean | "animate" | "swap" | "none";
+};
 
 const {
   title = site.name,
@@ -41,13 +32,15 @@ const {
   site: siteAlias,
   url,
   canonical,
+  pathname = Astro.url.pathname,
+  base = import.meta.env.BASE_URL,
   ...page
 } = Astro.props;
 
 const mime = (format: string | undefined) => (format ? `image/${format === "jpg" ? "jpeg" : format}` : undefined);
 
 function headImage(input: SiteHeadImage | string | false | undefined): HeadImage | false | undefined {
-  if (input === undefined || input === false) return input;
+  if (input === undefined || input === false) return input === false ? false : undefined;
   if (typeof input === "string") return { src: input, width: 1200, height: 630, alt: title };
   const src = input.src;
   if (typeof src === "string") {
@@ -74,8 +67,8 @@ const result = headTags(
   },
   {
     origin: site.url,
-    base: import.meta.env.BASE_URL,
-    pathname: Astro.url.pathname,
+    base,
+    pathname,
     colors: themeColors(themeCss),
     icons: icons ? servedIcons : false,
   },

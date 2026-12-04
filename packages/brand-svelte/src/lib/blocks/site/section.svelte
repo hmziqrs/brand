@@ -1,0 +1,60 @@
+<script lang="ts">
+	import { slug } from "@hmziq/brand-core/scroll-spy";
+	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/utils.js";
+	import type { SectionProps } from "@hmziq/brand-core/props";
+	import BandArcs from "$brand/components/band-arcs.svelte";
+	import SectionHead from "$brand/blocks/sections/section-head.svelte";
+	import Container from "./container.svelte";
+
+	let {
+		width = "wide",
+		band,
+		title,
+		accent,
+		kicker,
+		lede,
+		layout = "split",
+		more,
+		rule = false,
+		id,
+		"aria-labelledby": labelledBy,
+		"data-slot": slot = "section",
+		aside,
+		class: className,
+		children,
+		...rest
+	}: SectionProps & {
+		id?: string;
+		"aria-labelledby"?: string;
+		"data-slot"?: string;
+		aside?: Snippet;
+		class?: string;
+		children?: Snippet;
+	} & Omit<HTMLAttributes<HTMLElement>, keyof SectionProps | "class" | "id" | "aria-labelledby" | "data-slot"> = $props();
+
+	const headId = $derived(title ? (id ? `${id}-title` : slug(title)) : undefined);
+	const labelled = $derived(labelledBy ?? headId);
+</script>
+
+<section
+	data-slot={slot}
+	data-band={band}
+	{id}
+	aria-labelledby={labelled}
+	class={cn(band === "orange" && "band-orange relative overflow-hidden py-16 md:py-24", band === "gray" && "band-gray py-16 md:py-24", className)}
+	{...rest}
+>
+	{#if band === "orange"}<BandArcs />{/if}
+	<Container size={width === "narrow" ? "narrow" : "wide"} class={cn(band === "orange" && "relative")}>
+		<div class={cn("flex flex-col gap-10", rule && "border-t pt-10")}>
+			{#if title}
+				<SectionHead id={headId} {title} {accent} {kicker} {lede} {layout} {more} {aside} />
+			{:else if aside}
+				<div class="min-w-0">{@render aside()}</div>
+			{/if}
+			{@render children?.()}
+		</div>
+	</Container>
+</section>

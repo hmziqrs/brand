@@ -42,6 +42,3 @@ export type TerminalBodyProps = {
   style?: string | Record<string, string>;
 };
 
-export type TerminalLineProps = {
-  wrap?: boolean;
-};

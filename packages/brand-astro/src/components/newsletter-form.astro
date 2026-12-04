@@ -17,6 +17,8 @@
  * named field with a value (it fails closed while the widget is still loading).
  */
 import type { HTMLAttributes } from "astro/types";
+import type { NewsletterMessage } from "@hmziq/brand-core/data";
+import type { NewsletterFormProps } from "@hmziq/brand-core/props";
 import type { Newsletter } from "@hmziq/brand-core/vocabulary";
 import { type as typeRole } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
@@ -24,30 +26,9 @@ import { site } from "#brand/site.ts";
 import { Input } from "#brand/starwind/input/index.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 
-export type NewsletterMessage = "invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline";
+export type { NewsletterMessage };
 
-type Props = Omit<HTMLAttributes<"form">, "children" | "action" | "method"> & {
-  /** inline: field and button in a row, the label for screen readers only. stacked: a visible label over the field. */
-  variant?: "inline" | "stacked";
-  /** Where and how to subscribe. Default: the site config's newsletter. */
-  config?: Newsletter;
-  /** The field's label. */
-  label?: string;
-  /** The button's words. */
-  submit?: string;
-  /** The address to start with. */
-  value?: string;
-  /** Fill the field from the page's `?email=` on load (the footer's short form sends it). */
-  prefill?: boolean;
-  /** Prefix for the element ids. */
-  uid?: string;
-  /** Replace any message. `{time}` in "busy" is the time left. */
-  messages?: Partial<Record<NewsletterMessage, string>>;
-  /** False leaves out the note under the form (the config's `note` and the `note` slot): for a card that already says it. */
-  note?: boolean;
-  /** Seconds to wait after a 429 that names no wait. Default: the config's `retryAfter`, else 600 (10 minutes). */
-  retryAfter?: number;
-};
+type Props = Omit<HTMLAttributes<"form">, "children" | "action" | "method"> & NewsletterFormProps;
 
 /** The wait after a 429 that names none: ten minutes, long enough for most rate-limit windows to pass. */
 const RETRY_AFTER = 600;

@@ -4,7 +4,7 @@
 	import type { CatalogSectionProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
-	import CatalogCard, { type CatalogItem } from "$brand/components/catalog-card.svelte";
+	import CatalogCard from "$brand/components/catalog-card.svelte";
 	import Tag from "$brand/components/tag.svelte";
 
 	let {
@@ -18,8 +18,6 @@
 		children,
 		class: className,
 	}: CatalogSectionProps & {
-		items: CatalogItem[];
-		picked?: string;
 		onpick?: (id: string) => void;
 		children?: Snippet;
 		class?: string;
@@ -50,7 +48,7 @@
 				{#if lede}<p class="max-w-[30rem] text-lg leading-snug text-foreground">{lede}</p>{/if}
 			</div>
 		{/if}
-		<div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+		<div data-catalog class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 			{#each items as item (item.id)}<CatalogCard {item} picked={picked === item.id} onpick={pick} />{/each}
 		</div>
 		{@render children?.()}

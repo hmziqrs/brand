@@ -1,12 +1,13 @@
 ---
 import { type } from "@hmziq/brand-core/recipes";
 import type { PersonalHeroProps } from "@hmziq/brand-core/props";
+import type { PersonalSocialLink } from "@hmziq/brand-core/data";
 import { cn, type AstroPiece } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import DotName from "#brand/components/dot-name.astro";
 
-export type PersonalSocial = { label: string; href: string; icon: AstroPiece | { path: string } };
+export type PersonalSocial = PersonalSocialLink & { icon: AstroPiece | { path: string } };
 
 interface Props extends PersonalHeroProps {
   socials?: PersonalSocial[];

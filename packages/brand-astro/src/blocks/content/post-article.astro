@@ -11,7 +11,7 @@ import type { PostArticleProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { Link, Root } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
 import BackLink from "#brand/blocks/site/back-link.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import Section from "#brand/blocks/site/section.astro";
@@ -26,18 +26,7 @@ import PostList from "./post-list.astro";
 import PullQuote from "./pull-quote.astro";
 import ShareBar from "./share-bar.astro";
 
-type Props = Root<
-  "article",
-  PostArticleProps & {
-    /** The header's width, alignment and cover mode; default wide, on the rail, framed. */
-    header?: { width?: "narrow" | "wide"; align?: "rail" | "start"; coverMode?: "frame" | "band" };
-    /**
-     * The newsletter band at the end; default on when the site config has a newsletter. An object
-     * keeps it on and passes NewsletterBand's props: `title`, `lede`, `form`, `subscribe`, `rss`.
-     */
-    newsletter?: boolean | { title?: string; lede?: string; form?: boolean; subscribe?: Link | false; rss?: Link | false };
-  }
->;
+type Props = Root<"article", PostArticleProps>;
 
 const {
   post,

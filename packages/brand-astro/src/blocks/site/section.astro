@@ -1,33 +1,13 @@
 ---
 import { slug } from "@hmziq/brand-core/scroll-spy";
 import { cn } from "#brand/utils.ts";
-import type { Layout, Link, Root, Width } from "#brand/types.ts";
+import type { SectionProps } from "@hmziq/brand-core/props";
+import type { Root } from "#brand/types.ts";
 import BandArcs from "#brand/components/band-arcs.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import Container from "./container.astro";
 
-type Props = Root<
-  "section",
-  {
-    /** "wide" lines up with the header and footer (the default); "narrow" is the reading measure. */
-    width?: Width;
-    /** A full-width band: "orange" for the closing call to action (band arcs on the right, one per page), "gray" for numbers or cards. */
-    band?: "orange" | "gray";
-    /** The section's h2, through SectionHead. */
-    title?: string;
-    /** The part of the title in oxide. */
-    accent?: string;
-    /** A short line over the h2. */
-    kicker?: string;
-    lede?: string;
-    /** How the head sits: title and lede side by side ("split"), stacked or centered. */
-    layout?: Layout;
-    /** An arrow link in the head's aside. */
-    more?: Link;
-    /** A thin line over the section's content. */
-    rule?: boolean;
-  }
->;
+type Props = Root<"section", SectionProps>;
 
 const { width = "wide", band, title, accent, kicker, lede, layout = "split", more, rule = false, id, class: className, "data-slot": slot = "section", "aria-labelledby": labelledBy, ...rest } = Astro.props as Props & { "data-slot"?: string };
 

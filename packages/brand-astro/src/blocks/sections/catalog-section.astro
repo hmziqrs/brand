@@ -3,12 +3,10 @@ import "@fontsource/doto";
 import type { CatalogSectionProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Container from "#brand/blocks/site/container.astro";
-import CatalogCard, { type CatalogItem } from "#brand/components/catalog-card.astro";
+import CatalogCard from "#brand/components/catalog-card.astro";
 import Tag from "#brand/components/tag.astro";
 
 interface Props extends CatalogSectionProps {
-  items: CatalogItem[];
-  picked?: string;
   class?: string;
 }
 

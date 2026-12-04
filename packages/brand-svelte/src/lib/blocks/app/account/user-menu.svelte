@@ -7,11 +7,13 @@
 	import type { Theme, UserMenuItem } from "./types.js";
 	import type { Snippet } from "svelte";
 	import type { UserMenuProps } from "@hmziq/brand-core/props";
+	import { getTheme, setTheme } from "@hmziq/brand-core/theme";
 
 	let {
 		user,
 		items = [],
 		theme = "system",
+		themeChoice = false,
 		onThemeChange,
 		signOut,
 		class: className,
@@ -26,6 +28,21 @@
 	// are portaled outside the sheet, so only a component inside the provider can reach its context.
 	const sidebar = useSidebar();
 	const closeMobile = () => sidebar?.setOpenMobile(false);
+
+	let picked = $state<Theme>(theme);
+
+	$effect(() => {
+		picked = themeChoice ? getTheme().mode : theme;
+	});
+
+	const pickTheme = (value: Theme) => {
+		picked = value;
+		if (themeChoice) {
+			setTheme(value);
+			document.dispatchEvent(new CustomEvent("theme-change", { detail: { theme: value } }));
+		}
+		onThemeChange?.(value);
+	};
 
 	const initials = $derived(
 		user.name
@@ -89,14 +106,14 @@
 				{/snippet}
 			</DropdownMenu.Item>
 		{/each}
-		{#if items.length && onThemeChange}
+		{#if items.length && (themeChoice || onThemeChange)}
 			<DropdownMenu.Separator />
 		{/if}
-		{#if onThemeChange}
+		{#if themeChoice || onThemeChange}
 			<DropdownMenu.Sub>
 				<DropdownMenu.SubTrigger>Theme</DropdownMenu.SubTrigger>
 				<DropdownMenu.SubContent class="w-36">
-					<DropdownMenu.RadioGroup value={theme} onValueChange={(value) => onThemeChange(value as Theme)}>
+					<DropdownMenu.RadioGroup value={picked} onValueChange={(value) => pickTheme(value as Theme)}>
 						<DropdownMenu.RadioItem value="light">Light</DropdownMenu.RadioItem>
 						<DropdownMenu.RadioItem value="dark">Dark</DropdownMenu.RadioItem>
 						<DropdownMenu.RadioItem value="system">System</DropdownMenu.RadioItem>

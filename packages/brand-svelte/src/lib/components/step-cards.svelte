@@ -1,15 +1,10 @@
 <script lang="ts" module>
-	export type StepCard = {
-		/** The step's number; two digits from the order when left out. */
-		n?: string;
-		word: string;
-		title: string;
-		body: string;
-	};
+	export type { StepCard } from "@hmziq/brand-core/data";
 </script>
 
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import type { StepCardsProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 
 	let {
@@ -17,7 +12,7 @@
 		/** The step's demo, by index: real UI, never a material. */
 		demo,
 		class: className,
-	}: { steps: StepCard[]; demo?: Snippet<[number]>; class?: string } = $props();
+	}: StepCardsProps & { demo?: Snippet<[number]>; class?: string } = $props();
 </script>
 
 <div data-slot="step-cards" class={cn("grid gap-3 md:grid-cols-3", className)}>

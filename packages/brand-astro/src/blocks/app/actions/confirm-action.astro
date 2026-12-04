@@ -11,6 +11,7 @@ import Notice from "#brand/components/notice.astro";
 type Props = ConfirmActionProps & Omit<HTMLAttributes<"div">, keyof ConfirmActionProps>;
 
 const {
+  open = false,
   title,
   description,
   confirmLabel,
@@ -23,7 +24,7 @@ const {
 } = Astro.props;
 ---
 
-<AlertDialog.Root data-slot-wrap="confirm-action" data-success-message={successMessage}>
+<AlertDialog.Root data-slot-wrap="confirm-action" data-success-message={successMessage} defaultOpen={open}>
   {/* asChild, so the page's own button is the trigger rather than a button nested inside one (which HTML refuses to keep). */}
   <AlertDialog.Trigger asChild class={cn("inline-flex", className)} data-confirm-trigger {...rest}>
     <slot name="trigger" />

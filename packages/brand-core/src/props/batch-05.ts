@@ -30,16 +30,8 @@ export type DragWindowProps = {
   bounds?: string;
 };
 
-export type ExperienceRailProps = {
-  kicker?: string;
-};
-
 export type FaqPageProps = {
   data: FaqPageData;
-};
-
-export type FaqSectionProps = {
-  kicker?: string;
 };
 
 export type FitWordmarkProps = {

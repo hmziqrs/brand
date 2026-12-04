@@ -1,9 +1,12 @@
 <script lang="ts">
+	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$brand/utils.js";
+	import type { HeroActionsProps } from "@hmziq/brand-core/props";
 
-	let { class: className, children, ...rest }: { class?: string; children?: import("svelte").Snippet } & Record<string, unknown> = $props();
+	let { class: className, children, ...rest }: HeroActionsProps & Omit<HTMLAttributes<HTMLDivElement>, keyof HeroActionsProps | "class"> & { class?: string; children?: Snippet } = $props();
 </script>
 
-<div class={cn("flex flex-wrap gap-3 pt-2", className)} {...rest}>
+<div data-slot="hero-actions" class={cn("flex flex-wrap gap-3 pt-2", className)} {...rest}>
 	{@render children?.()}
 </div>

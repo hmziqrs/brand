@@ -6,15 +6,12 @@
  */
 import type { HTMLAttributes } from "astro/types";
 import { Link as LinkIcon, Mail, Rss } from "@lucide/astro";
-import { socialIcon, type SocialPlatform } from "@hmziq/brand-core/social";
+import { socialIcon } from "@hmziq/brand-core/social";
+import type { SocialIconProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import BrandIcon from "./brand-icon.astro";
 
-type Props = Omit<HTMLAttributes<"span">, "children"> & {
-  platform: SocialPlatform;
-  /** A name for screen readers when the glyph stands alone. A written name needs none. */
-  label?: string;
-};
+type Props = SocialIconProps & Omit<HTMLAttributes<"span">, "children" | keyof SocialIconProps>;
 
 const { platform, label, class: className, ...rest } = Astro.props;
 const glyph = socialIcon(platform);

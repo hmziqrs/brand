@@ -21,11 +21,7 @@ export type ConsentKind = { id: string; label: string; body: string };
 /** The button words. Defaults: the site config's `strings.consent` ("Only essential", "Accept all", "Choose", "Save my choices", "Back"). */
 export type ConsentLabels = { decline?: string; accept?: string; choose?: string; save?: string; back?: string };
 
-type Props = Omit<HTMLAttributes<"section">, "children" | "title" | keyof ConsentBannerProps> &
-  ConsentBannerProps & {
-    /** The localStorage key for the choices. */
-    storageKey?: string;
-  };
+type Props = Omit<HTMLAttributes<"section">, "children" | "title" | keyof ConsentBannerProps> & ConsentBannerProps;
 
 const t = site.strings.consent;
 const {

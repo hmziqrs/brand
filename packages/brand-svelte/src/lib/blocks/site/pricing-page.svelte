@@ -19,11 +19,9 @@
 		href = "#",
 		/** The billing mode shown, an index into the options; bind it to keep it. */
 		mode = $bindable(0),
+		id = "pricing",
 		class: className,
-	}: PricingPageProps & {
-		mode?: number;
-		class?: string;
-	} = $props();
+	}: PricingPageProps & { class?: string } = $props();
 
 	const lead = $derived(hero.title.slice(0, hero.title.indexOf(hero.accent)));
 </script>
@@ -53,7 +51,7 @@
 	</section>
 
 	<Container size="wide" class="mt-8 md:mt-16">
-		<PricingCompare {tiers} {compare} {mode} {href} />
+		<PricingCompare {tiers} {compare} {mode} {href} id={`${id}-only`} />
 	</Container>
 
 	<Container size="wide" class="mt-24 md:mt-32">

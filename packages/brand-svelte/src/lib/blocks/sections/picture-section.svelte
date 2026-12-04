@@ -4,7 +4,6 @@
 	import type { PictureSectionProps } from "@hmziq/brand-core/props";
 	import Container from "$brand/blocks/site/container.svelte";
 	import PictureGrid from "$brand/components/picture-grid.svelte";
-	import type { PictureItem } from "$brand/components/picture-card.svelte";
 	import SectionHead from "./section-head.svelte";
 
 	let {
@@ -20,7 +19,6 @@
 		class: className,
 	}: PictureSectionProps & {
 		actions?: Snippet;
-		items: PictureItem[];
 		children?: Snippet;
 		class?: string;
 	} = $props();

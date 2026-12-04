@@ -5,17 +5,14 @@
 	import { Input } from "$brand/ui/input/index.js";
 	import { cn } from "$brand/utils.js";
 	import type { HTMLInputAttributes } from "svelte/elements";
+	import type { PasswordInputProps } from "@hmziq/brand-core/props";
 
 	let {
 		ref = $bindable(null),
 		value = $bindable(""),
 		class: className,
 		...rest
-	}: {
-		ref?: HTMLInputElement | null;
-		value?: string;
-		class?: string;
-	} & Omit<HTMLInputAttributes, "ref" | "value" | "type" | "files"> = $props();
+	}: PasswordInputProps & Omit<HTMLInputAttributes, keyof PasswordInputProps | "ref" | "class" | "type" | "files"> & { ref?: HTMLInputElement | null; class?: string } = $props();
 
 	let shown = $state(false);
 </script>
@@ -32,9 +29,9 @@
 		onclick={() => (shown = !shown)}
 	>
 		{#if shown}
-			<Eye class="lucide" aria-hidden="true" />
-		{:else}
 			<EyeOff class="lucide" aria-hidden="true" />
+		{:else}
+			<Eye class="lucide" aria-hidden="true" />
 		{/if}
 	</Button>
 </div>

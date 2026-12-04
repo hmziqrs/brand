@@ -13,11 +13,7 @@ import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import SocialIcon from "./social-icon.astro";
 
-type Props = Omit<HTMLAttributes<"ul">, keyof FooterSocialsProps | "children"> &
-  FooterSocialsProps & {
-    /** The profiles to link. Default: the site config's socials. */
-    socials?: readonly Social[];
-  };
+type Props = Omit<HTMLAttributes<"ul">, keyof FooterSocialsProps | "children"> & FooterSocialsProps;
 
 const { socials, links, class: className, ...rest } = Astro.props;
 

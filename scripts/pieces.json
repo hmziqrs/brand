@@ -88,7 +88,8 @@
       "astro": "band-arcs",
       "svelteFile": "components/band-arcs.svelte",
       "svelteItem": "band-arcs",
-      "astroItem": "band-arcs"
+      "astroItem": "band-arcs",
+      "props": "BandArcsProps"
     },
     {
       "name": "RingGauge",
@@ -187,7 +188,8 @@
       "astro": "inline-code",
       "svelteFile": "components/inline-code.svelte",
       "svelteItem": "inline-code",
-      "astroItem": "inline-code"
+      "astroItem": "inline-code",
+      "props": "InlineCodeProps"
     },
     {
       "name": "Command",
@@ -276,7 +278,8 @@
       "astro": "questions",
       "svelteFile": "components/questions.svelte",
       "svelteItem": "questions",
-      "astroItem": "questions"
+      "astroItem": "questions",
+      "props": "QuestionsProps"
     },
     {
       "name": "Toc",
@@ -395,7 +398,8 @@
       "astro": "hero-lede",
       "svelteFile": "blocks/site/hero-lede.svelte",
       "svelteItem": "hero-lede",
-      "astroItem": "hero-lede"
+      "astroItem": "hero-lede",
+      "props": "HeroLedeProps"
     },
     {
       "name": "HeroActions",
@@ -404,7 +408,8 @@
       "astro": "hero-actions",
       "svelteFile": "blocks/site/hero-actions.svelte",
       "svelteItem": "hero-actions",
-      "astroItem": "hero-actions"
+      "astroItem": "hero-actions",
+      "props": "HeroActionsProps"
     },
     {
       "name": "HeroNotes",
@@ -413,7 +418,8 @@
       "astro": "hero-notes",
       "svelteFile": "blocks/site/hero-notes.svelte",
       "svelteItem": "hero-notes",
-      "astroItem": "hero-notes"
+      "astroItem": "hero-notes",
+      "props": "HeroNotesProps"
     },
     {
       "name": "HeroNote",
@@ -422,7 +428,8 @@
       "astro": "hero-note",
       "svelteFile": "blocks/site/hero-note.svelte",
       "svelteItem": "hero-note",
-      "astroItem": "hero-note"
+      "astroItem": "hero-note",
+      "props": "HeroNoteProps"
     },
     {
       "name": "PageIntro",
@@ -491,7 +498,8 @@
       "astro": "prose",
       "svelteFile": "blocks/site/prose.svelte",
       "svelteItem": "prose",
-      "astroItem": "prose"
+      "astroItem": "prose",
+      "props": "ProseProps"
     },
     {
       "name": "Bullets",
@@ -570,7 +578,8 @@
       "astro": "empty-note",
       "svelteFile": "blocks/site/empty-note.svelte",
       "svelteItem": "empty-note",
-      "astroItem": "empty-note"
+      "astroItem": "empty-note",
+      "props": "EmptyNoteProps"
     },
     {
       "name": "Kicker",
@@ -579,7 +588,8 @@
       "astro": "kicker",
       "svelteFile": "blocks/site/kicker.svelte",
       "svelteItem": "kicker",
-      "astroItem": "kicker"
+      "astroItem": "kicker",
+      "props": "KickerProps"
     },
     {
       "name": "Typeset",
@@ -968,7 +978,8 @@
       "astro": "provider-buttons",
       "svelteFile": "blocks/app/auth/provider-buttons.svelte",
       "svelteItem": "provider-buttons",
-      "astroItem": "provider-buttons"
+      "astroItem": "provider-buttons",
+      "props": "ProviderButtonsProps"
     },
     {
       "name": "PasswordInput",
@@ -977,7 +988,8 @@
       "astro": "password-input",
       "svelteFile": "blocks/app/auth/password-input.svelte",
       "svelteItem": "password-input",
-      "astroItem": "password-input"
+      "astroItem": "password-input",
+      "props": "PasswordInputProps"
     },
     {
       "name": "DetailList",
@@ -2166,7 +2178,8 @@
       "astro": "theme-toggle",
       "svelteFile": "components/theme-toggle.svelte",
       "svelteItem": "theme-toggle",
-      "astroItem": "theme-toggle"
+      "astroItem": "theme-toggle",
+      "props": "ThemeToggleProps"
     },
     {
       "name": "NavBar",
@@ -2235,7 +2248,8 @@
       "astro": "ring-field",
       "svelteFile": "components/ring-field.svelte",
       "svelteItem": "ring-field",
-      "astroItem": "ring-field"
+      "astroItem": "ring-field",
+      "props": "RingFieldProps"
     },
     {
       "name": "SceneStage",
@@ -2424,7 +2438,8 @@
       "astro": "step-cards",
       "svelteFile": "components/step-cards.svelte",
       "svelteItem": "step-cards",
-      "astroItem": "step-cards"
+      "astroItem": "step-cards",
+      "props": "StepCardsProps"
     },
     {
       "name": "FlowSteps",
@@ -2433,7 +2448,8 @@
       "astro": "flow-steps",
       "svelteFile": "components/flow-steps.svelte",
       "svelteItem": "flow-steps",
-      "astroItem": "flow-steps"
+      "astroItem": "flow-steps",
+      "props": "FlowStepsProps"
     },
     {
       "name": "AppMock",
@@ -2958,7 +2974,8 @@
       "astro": "book-steps",
       "svelteFile": "blocks/sections/book-steps.svelte",
       "svelteItem": "book-steps",
-      "astroItem": "book-steps"
+      "astroItem": "book-steps",
+      "props": "BookStepsProps"
     },
     {
       "name": "CommitmentCards",
@@ -2967,7 +2984,8 @@
       "astro": "commitment-cards",
       "svelteFile": "blocks/sections/commitment-cards.svelte",
       "svelteItem": "commitment-cards",
-      "astroItem": "commitment-cards"
+      "astroItem": "commitment-cards",
+      "props": "CommitmentCardsProps"
     },
     {
       "name": "Book",
@@ -3012,13 +3030,13 @@
     {
       "name": "Section",
       "group": "site",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "section",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/site/section.svelte",
+      "svelteItem": "section",
       "astroItem": "section",
       "astroFile": "blocks/site/section.astro",
-      "pending": "svelte"
+      "props": "SectionProps"
     },
     {
       "name": "SitePage",
@@ -3034,35 +3052,35 @@
     {
       "name": "BackLink",
       "group": "site",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "back-link",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/site/back-link.svelte",
+      "svelteItem": "back-link",
       "astroItem": "back-link",
       "astroFile": "blocks/site/back-link.astro",
-      "pending": "svelte"
+      "props": "BackLinkProps"
     },
     {
       "name": "ThemedImage",
       "group": "brand",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "themed-image",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "components/themed-image.svelte",
+      "svelteItem": "themed-image",
       "astroItem": "themed-image",
       "astroFile": "components/themed-image.astro",
-      "pending": "svelte"
+      "props": "ThemedImageProps"
     },
     {
       "name": "NewsletterBand",
       "group": "site",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "newsletter-band",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/sections/newsletter-band.svelte",
+      "svelteItem": "newsletter-band",
       "astroItem": "newsletter-band",
       "astroFile": "blocks/sections/newsletter-band.astro",
-      "pending": "svelte"
+      "props": "NewsletterBandProps"
     },
     {
       "name": "LegalDocument",
@@ -3078,35 +3096,35 @@
     {
       "name": "NewsletterForm",
       "group": "brand",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "newsletter-form",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "components/newsletter-form.svelte",
+      "svelteItem": "newsletter-form",
       "astroItem": "newsletter-form",
       "astroFile": "components/newsletter-form.astro",
-      "pending": "svelte"
+      "props": "NewsletterFormProps"
     },
     {
       "name": "SocialIcon",
       "group": "brand",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "social-icon",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "components/social-icon.svelte",
+      "svelteItem": "social-icon",
       "astroItem": "social-icon",
       "astroFile": "components/social-icon.astro",
-      "pending": "svelte"
+      "props": "SocialIconProps"
     },
     {
       "name": "ThemeInit",
       "group": "brand",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "theme-init",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "components/theme-init.svelte",
+      "svelteItem": "theme-init",
       "astroItem": "theme-init",
       "astroFile": "components/theme-init.astro",
-      "pending": "svelte"
+      "props": "ThemeInitProps"
     },
     {
       "name": "BrandDevCheck",

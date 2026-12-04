@@ -6,6 +6,7 @@
 	let {
 		count,
 		total,
+		allIds,
 		onSelectAll,
 		onClear,
 		/** Destructive actions go through ConfirmAction. */
@@ -43,6 +44,8 @@
 <div
 	bind:this={barRef}
 	data-slot="bulk-action-bar"
+	data-total={total}
+	data-all-ids={allIds?.join(",")}
 	role="toolbar"
 	aria-label="Actions for the selected rows"
 	class={cn("flex min-h-14 flex-wrap items-center gap-2 rounded-xl border border-border bg-muted px-3 py-2", className)}

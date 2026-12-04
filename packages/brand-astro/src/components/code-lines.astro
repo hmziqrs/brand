@@ -1,11 +1,10 @@
 ---
 import { cn } from "#brand/utils.ts";
-import { tokenize, type CodeLanguage } from "./code-tokenize";
+import { tokenize } from "./code-tokenize";
 import CodeTokens from "./code-tokens.astro";
 import type { CodeLinesProps } from "@hmziq/brand-core/props";
 
 interface Props extends CodeLinesProps {
-  lang?: CodeLanguage;
   class?: string;
 }
 

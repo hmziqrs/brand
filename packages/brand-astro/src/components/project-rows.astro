@@ -10,22 +10,10 @@ import Tag from "./tag.astro";
 import TerminalBody from "./terminal-body.astro";
 import TerminalLine from "./terminal-line.astro";
 import TerminalWindow from "./terminal-window.astro";
-import type { TerminalLineData } from "./terminal-line";
 
-export type ProjectRow = {
-  id: string;
-  name: string;
-  symbol: string;
-  preset: string;
-  kicker: string;
-  title: string;
-  body: string;
-  facts: string[];
-  panel: { kind: "terminal"; title: string; lines: TerminalLineData[] } | { kind: "code"; title: string; code: string };
-};
+export type { ProjectRow } from "@hmziq/brand-core/data";
 
 interface Props extends ProjectRowsProps {
-  projects: ProjectRow[];
   class?: string;
 }
 

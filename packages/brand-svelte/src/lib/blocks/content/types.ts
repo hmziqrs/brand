@@ -1,6 +1,6 @@
 export type { ChangeKind, DocsMenu, DocsPage, FaqItem, InstallStep, PostBlock, PostSection, ReleasePictureInfo, SpotState, TopicTone } from "@hmziq/brand-core/data";
 import type { Component } from "svelte";
-import type { Channel as CoreChannel, PostItem as CorePostItem } from "@hmziq/brand-core/vocabulary";
+import type { Channel as CoreChannel } from "@hmziq/brand-core/vocabulary";
 
 /*
  * The content blocks' types. Shapes shared with other blocks come from core's
@@ -14,18 +14,8 @@ export type { ChangeItem, ChangeSpots, ChangeRelease as Release } from "@hmziq/b
 /** @deprecated Use `KIND_TONE` from `@hmziq/brand-core/changelog`. */
 export { KIND_TONE as kindTone } from "@hmziq/brand-core/changelog";
 
-/**
- * One post in a list, or the post a post page is about: core's `PostItem`
- * with `date` and `updated` as display strings ("May 10, 2026") and mutable `tags`.
- */
-export type PostItem = Omit<CorePostItem, "date" | "updated" | "tags"> & {
-	/** Format: "May 10, 2026". */
-	date: string;
-	/** Shown only when edited after publishing; same format as `date`. */
-	updated?: string;
-	/** Without the `#`. */
-	tags?: string[];
-};
+/** One post in a list, or the post a post page is about: core's `PostItem`. */
+export type { PostItem } from "@hmziq/brand-core/vocabulary";
 
 export type LegalBlock = readonly ["p" | "caps", string] | readonly ["ul", string[]] | readonly ["defs", [term: string, text: string][]];
 

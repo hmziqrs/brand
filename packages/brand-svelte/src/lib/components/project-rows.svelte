@@ -1,18 +1,5 @@
 <script lang="ts" module>
-	import type { TerminalLineData } from "./terminal-line.js";
-
-	export type ProjectRow = {
-		id: string;
-		name: string;
-		/** Two letters. */
-		symbol: string;
-		preset: string;
-		kicker: string;
-		title: string;
-		body: string;
-		facts: string[];
-		panel: { kind: "terminal"; title: string; lines: TerminalLineData[] } | { kind: "code"; title: string; code: string };
-	};
+	export type { ProjectRow } from "@hmziq/brand-core/data";
 </script>
 
 <script lang="ts">
@@ -36,7 +23,7 @@
 		explore = "Explore",
 		label = "Projects",
 		class: className,
-	}: ProjectRowsProps & { projects: ProjectRow[]; class?: string } = $props();
+	}: ProjectRowsProps & { class?: string } = $props();
 
 	let active = $state(0);
 	let seen = $state<boolean[]>([true]);
@@ -122,7 +109,7 @@
 				class="group/row grid min-w-0 overflow-hidden rounded-2xl ring-1 ring-foreground/10 transition-shadow duration-500 data-active:ring-foreground/25 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
 			>
 				<div class="flex flex-col gap-5 p-6 sm:p-8">
-					<p class="font-mono text-xs text-muted-foreground">{p.name} · {p.kicker}</p>
+					<p class="text-sm text-muted-foreground">{p.name} · {p.kicker}</p>
 					<h3 class="text-3xl leading-[1.06] font-medium tracking-[-0.03em] text-balance sm:text-4xl">{p.title}</h3>
 					<p class="max-w-[46ch] text-lg leading-relaxed text-foreground/85">{p.body}</p>
 					<div><Button {href} variant="outline" size="lg">{explore} {p.name}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button></div>

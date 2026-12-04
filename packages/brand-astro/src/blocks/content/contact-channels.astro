@@ -14,7 +14,7 @@ import type { ContactChannelsProps } from "@hmziq/brand-core/props";
 
 type Props = Root<
   "div",
-  ContactChannelsProps & {
+  Omit<ContactChannelsProps, "channels"> & {
     channels: Channel[];
   }
 >;

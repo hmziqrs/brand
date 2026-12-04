@@ -3,7 +3,7 @@
 	import type { StepsSectionProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
-	import StepCards, { type StepCard } from "$brand/components/step-cards.svelte";
+	import StepCards from "$brand/components/step-cards.svelte";
 	import SectionHead from "./section-head.svelte";
 
 	let {
@@ -18,7 +18,6 @@
 		class: className,
 	}: StepsSectionProps & {
 		actions?: Snippet;
-		steps: StepCard[];
 		demo?: Snippet<[number]>;
 		children?: Snippet;
 		class?: string;

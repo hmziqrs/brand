@@ -3,9 +3,10 @@
 	import IconTile from "$brand/components/icon-tile.svelte";
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import SectionHead from "./section-head.svelte";
+	import type { CommitmentCardsProps } from "@hmziq/brand-core/props";
 	import type { CommitmentsData } from "$brand/blocks/site/company-types.js";
 
-	let { data, class: className }: { data: CommitmentsData; class?: string } = $props();
+	let { data, class: className }: CommitmentCardsProps & { data: CommitmentsData; class?: string } = $props();
 </script>
 
 <section data-slot="commitment-cards" class={className}>

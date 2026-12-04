@@ -1,15 +1,13 @@
 <script lang="ts">
 	import type { PostHeaderProps } from "@hmziq/brand-core/props";
-	import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
+	import * as recipes from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import Container from "$brand/blocks/site/container.svelte";
-	import Mark from "$brand/components/mark.svelte";
-	import Tag from "$brand/components/tag.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
+	import Tag from "$brand/components/tag.svelte";
 	import Byline from "./byline.svelte";
 	import PostMeta from "./post-meta.svelte";
-	import type { TopicTone } from "./types.js";
 
 	let {
 		title,
@@ -29,38 +27,37 @@
 		width: widthProp,
 		layout,
 		align = "rail",
+		coverMode = "frame",
 		back: _back,
 		class: className,
 	}: PostHeaderProps & { class?: string } = $props();
 
+	const join = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(" ");
 	const lede = $derived(ledeProp ?? summary);
 	const width = $derived(widthProp ?? layout ?? "narrow");
 	const wide = $derived(width === "wide");
 	const rail = $derived(wide && align === "rail");
 	const author = $derived(authorProp === false ? undefined : (authorProp ?? brandSite().author));
-	const markSymbol = $derived(author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : ""));
-	const postTone: TopicTone | undefined = $derived.by(() => {
-		const value = tone;
-		if (typeof value === "function") return value;
-		return value === undefined ? undefined : () => value;
-	});
-	const meta = $derived({ title, date, readingTime, minutes, updated, topic });
+	const postTone = $derived(typeof tone === "function" ? (topic ? tone(topic) : undefined) : tone);
+	const picture = $derived(Boolean(cover || art));
+	const band = $derived(coverMode === "band" && picture);
+	const meta = $derived({ title, date, updated, readingTime, minutes, topic, tone: postTone });
 	const coverSrc = $derived(cover ? (typeof cover.src === "string" ? brandSite().link(cover.src) : cover.src.src) : undefined);
 	const coverWidth = $derived(cover ? (cover.width ?? (typeof cover.src === "string" ? 1200 : cover.src.width)) : undefined);
 	const coverHeight = $derived(cover ? (cover.height ?? (typeof cover.src === "string" ? 675 : cover.src.height)) : undefined);
 </script>
 
-{#if wide}
-	<Container size="wide" class={className}>
-		<div class={cn(rail && "lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-16")}>
-			<div class={cn(rail && "lg:col-start-2")}>
-				<h1 class="max-w-[22ch] text-headline font-medium text-balance text-foreground">{title}</h1>
-				{#if lede}<p class="mt-5 max-w-[44ch] text-lg leading-snug text-foreground md:text-xl">{lede}</p>{/if}
-				<PostMeta post={meta} tone={postTone} {topicHref} class="mt-6" />
-				{#if author || tags.length}
-					<div class="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+<header data-slot="post-header" data-width={width} data-align={wide ? align : undefined} data-cover-mode={picture ? coverMode : undefined} class={className}>
+	<Container size={wide ? "wide" : "narrow"}>
+		<div class={cn(rail && recipes.rail)}>
+			<div class={cn("flex min-w-0 flex-col", rail && "lg:col-start-2")}>
+				<h1 class={join(recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]")}>{title}</h1>
+				{#if lede}<p class={join("mt-5", recipes.type.lede, wide && !rail && "max-w-[62ch]")}>{lede}</p>{/if}
+				<PostMeta post={meta} {topicHref} class="mt-6" />
+				{#if author || tags.length > 0}
+					<div class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
 						{#if author}<Byline {author} socials={false} />{/if}
-						{#if tags.length}
+						{#if tags.length > 0}
 							<p class="flex flex-wrap gap-2">
 								{#each tags as t (t.label)}<Tag href={t.href}>#{t.label}</Tag>{/each}
 							</p>
@@ -69,38 +66,123 @@
 				{/if}
 			</div>
 		</div>
-		{#if cover}
-			<div class="relative mt-12 overflow-hidden rounded-2xl ring-1 ring-foreground/10 md:mt-16">
-				<img src={coverSrc} alt={cover.alt} width={coverWidth} height={coverHeight} class={cn("block h-auto max-h-[38rem] w-full object-cover", cover.lineArt && "invert dark:invert-0")} />
-			</div>
-		{:else if art}
-			<div class="relative mt-12 aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-foreground/10 sm:aspect-[2/1] md:mt-16 lg:aspect-[5/2]">
-				<LineArt kind={art} fit />
-			</div>
+		{#if picture && !band}
+			<figure data-slot="post-cover" class={cn("relative mt-12 overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10 md:mt-16", !cover && "aspect-[16/10] sm:aspect-[2/1]", !cover && wide && "lg:aspect-[5/2]")}>
+				{#if cover}
+					<img
+						data-slot="themed-image"
+						src={coverSrc}
+						alt={cover.alt}
+						width={coverWidth}
+						height={coverHeight}
+						loading="eager"
+						fetchpriority="high"
+						class={cn("block h-auto max-h-[38rem] w-full object-cover", cover.lineArt && "invert dark:invert-0")}
+					/>
+				{:else if art}
+					<LineArt kind={art} fit />
+				{/if}
+			</figure>
 		{/if}
 	</Container>
-{:else}
-	<Container size="narrow" class={className}>
-		<div class="flex flex-col gap-4">
-			<h1 class="text-headline font-medium text-balance">{title}</h1>
-			{#if lede}<p class="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{lede}</p>{/if}
-			<PostMeta post={meta} tone={postTone} {topicHref} />
-			{#if author}
-				<p class="mt-1 flex items-center gap-3 text-sm text-muted-foreground">
-					<Mark symbol={markSymbol} size={28} />
-					<span>
-						Written by <b class="font-medium text-foreground">{author.name}</b>
-					</span>
-				</p>
-			{/if}
+</header>
+{#if band}
+	<div data-post-cover-sentinel aria-hidden="true" class="mt-10 md:mt-16"></div>
+	<figure data-slot="post-cover" data-cover-mode="band" data-line-art-host class="border-y border-border bg-background">
+		<div class="absolute inset-0 overflow-clip">
+			<div data-post-cover-media class="absolute inset-0">
+				{#if cover}
+					<img
+						data-slot="themed-image"
+						src={coverSrc}
+						alt={cover.alt}
+						width={coverWidth}
+						height={coverHeight}
+						loading="eager"
+						fetchpriority="high"
+						class={cn("block size-full object-cover", cover.lineArt && "invert dark:invert-0")}
+					/>
+				{:else if art}
+					<LineArt kind={art} fit />
+				{/if}
+			</div>
 		</div>
-	</Container>
-
-	{#if cover}
-		<Container>
-			<figure class="overflow-hidden rounded-xl border">
-				<img src={coverSrc} alt={cover.alt} width={coverWidth} height={coverHeight} class={cn("block aspect-video h-auto w-full object-cover", cover.lineArt && "invert dark:invert-0")} />
-			</figure>
-		</Container>
-	{/if}
+		<div data-post-cover-strip aria-hidden="true" class="absolute inset-x-0 bottom-0 h-(--cover-keep) bg-background">
+			<div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
+				<p class="truncate text-sm font-medium text-foreground">{title}</p>
+			</div>
+		</div>
+	</figure>
 {/if}
+
+<style>
+	:global(:where(:has(> [data-slot="post-cover"][data-cover-mode="band"]))) {
+		--cover-h: clamp(11rem, 60vw, 20rem);
+		--cover-keep: 3.5rem;
+		--cover-travel: calc(var(--cover-h) - var(--cover-keep));
+		--post-pin: var(--cover-keep);
+		timeline-scope: --post-cover;
+	}
+	@media (min-width: 768px) {
+		:global(:where(:has(> [data-slot="post-cover"][data-cover-mode="band"]))) {
+			--cover-h: clamp(15rem, 56vh, 38rem);
+		}
+	}
+	:global(html:has([data-slot="post-cover"][data-cover-mode="band"])) {
+		scroll-padding-top: 3.5rem;
+	}
+
+	[data-post-cover-sentinel] {
+		height: var(--cover-travel);
+		margin-bottom: calc(var(--cover-travel) * -1);
+		pointer-events: none;
+		view-timeline: --post-cover block;
+		view-timeline-inset: var(--nav-h, 0px) 0px;
+	}
+
+	[data-slot="post-cover"][data-cover-mode="band"] {
+		position: sticky;
+		top: calc(var(--nav-h, 0px) - var(--cover-travel));
+		z-index: 20;
+		height: var(--cover-h);
+	}
+
+	[data-post-cover-strip] {
+		opacity: 0;
+	}
+
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			[data-post-cover-media],
+			[data-post-cover-strip] {
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --post-cover;
+				animation-range: exit 0% exit 100%;
+			}
+			[data-post-cover-media] {
+				animation-name: post-cover-drift;
+				will-change: transform;
+			}
+			[data-post-cover-strip] {
+				animation-name: post-cover-strip;
+			}
+		}
+	}
+
+	@keyframes post-cover-drift {
+		to {
+			transform: translateY(calc(var(--cover-travel) / 2));
+		}
+	}
+
+	@keyframes post-cover-strip {
+		0%,
+		55% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 1;
+		}
+	}
+</style>

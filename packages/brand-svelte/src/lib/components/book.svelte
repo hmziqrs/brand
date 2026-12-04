@@ -19,7 +19,6 @@
 		back,
 		class: className,
 	}: BookProps & {
-		turned?: boolean;
 		art?: Snippet;
 		back?: Snippet;
 		class?: string;

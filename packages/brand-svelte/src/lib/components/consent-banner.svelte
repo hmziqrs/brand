@@ -3,6 +3,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { Switch } from "$brand/ui/switch/index.js";
 	import { brandStrings } from "$brand/site.js";
+	import { CONSENT_EVENT, CONSENT_KEY, readConsent, writeConsent } from "@hmziq/brand-core/consent";
 	import type { ConsentBannerProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings().consent;
@@ -15,6 +16,7 @@
 		labels = {},
 		variant = "card",
 		floating = true,
+		storageKey = CONSENT_KEY,
 		onsave,
 		class: className,
 	}: ConsentBannerProps & { onsave?: (allowed: string[]) => void; class?: string } = $props();
@@ -27,21 +29,43 @@
 		back: labels.back ?? t.back,
 	});
 	const uid = $props.id();
+	const choose = $derived(kinds.length > 1);
 
+	let shown = $state(false);
 	let choosing = $state(false);
 	let allowed = $state<Record<string, boolean>>({});
 
+	$effect(() => {
+		const key = storageKey;
+		if (readConsent(key) !== null) return;
+		shown = true;
+		const hide = () => {
+			if (readConsent(key) !== null) shown = false;
+		};
+		const onStorage = (event: StorageEvent) => {
+			if (event.key === key) hide();
+		};
+		window.addEventListener(CONSENT_EVENT, hide);
+		window.addEventListener("storage", onStorage);
+		return () => {
+			window.removeEventListener(CONSENT_EVENT, hide);
+			window.removeEventListener("storage", onStorage);
+		};
+	});
+
 	function save(list: string[]) {
+		writeConsent(Object.fromEntries(kinds.map((k) => [k.id, list.includes(k.id)])), storageKey);
+		shown = false;
 		onsave?.(list);
 	}
 </script>
 
-<section aria-labelledby={title === false ? `${uid}-lede` : `${uid}-title`} data-slot="consent-banner" data-variant={variant} class={cn("flex flex-col gap-4 bg-background p-5 shadow-xl ring-1 ring-foreground/10", variant === "card" ? "max-w-sm rounded-xl" : "w-full rounded-none border-t sm:flex-row sm:items-center sm:justify-between", floating && (variant === "card" ? "fixed inset-x-4 bottom-4 z-50 sm:inset-x-auto sm:right-6 sm:bottom-6" : "fixed inset-x-0 bottom-0 z-50"), className)}>
+<section aria-labelledby={title === false ? `${uid}-lede` : `${uid}-title`} data-slot="consent-banner" data-variant={variant} data-key={storageKey} hidden={!shown} class={cn("flex flex-col gap-4 bg-background p-5 shadow-xl ring-1 ring-foreground/10", variant === "card" ? "max-w-sm rounded-xl" : "w-full rounded-none border-t sm:flex-row sm:items-center sm:justify-between", floating && (variant === "card" ? "fixed inset-x-4 bottom-4 z-50 sm:inset-x-auto sm:right-6 sm:bottom-6" : "fixed inset-x-0 bottom-0 z-50"), className)}>
 	<div class="flex flex-col gap-2">
 		{#if title !== false}<h2 id={`${uid}-title`} class="text-sm font-medium">{title}</h2>{/if}
 		<p id={`${uid}-lede`} class="text-sm leading-relaxed text-muted-foreground">{lede}{#if policy} <a href={policy} class="text-foreground underline underline-offset-4">{t.policy}</a>{/if}</p>
 	</div>
-	{#if choosing}
+	{#if choosing && choose}
 		<ul class="flex flex-col divide-y rounded-lg border">
 			<li class="flex items-center justify-between gap-4 px-3 py-3"><span class="flex flex-col"><span class="text-sm font-medium">{t.essential}</span><span class="text-xs text-muted-foreground">{t.essentialNote}</span></span><Switch checked disabled aria-label={t.essentialLabel} /></li>
 			{#each kinds as k (k.id)}
@@ -53,7 +77,7 @@
 		<div class="flex shrink-0 flex-wrap gap-2">
 			<Button size="sm" variant="outline" onclick={() => save([])}>{words.decline}</Button>
 			<Button size="sm" variant="outline" onclick={() => save(kinds.map((k) => k.id))}>{words.accept}</Button>
-			<Button size="sm" variant="ghost" onclick={() => (choosing = true)}>{words.choose}</Button>
+			{#if choose}<Button size="sm" variant="ghost" onclick={() => (choosing = true)}>{words.choose}</Button>{/if}
 		</div>
 	{/if}
 </section>

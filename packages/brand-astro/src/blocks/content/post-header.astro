@@ -25,13 +25,7 @@ import ThemedImage from "#brand/components/themed-image.astro";
 import Byline from "./byline.astro";
 import PostMeta from "./post-meta.astro";
 
-type Props = Root<
-  "header",
-  PostHeaderProps & {
-    /** `frame` (default): the cover in a rounded frame. `band`: full width, drifting, then pinned as a strip. */
-    coverMode?: "frame" | "band";
-  }
->;
+type Props = Root<"header", PostHeaderProps>;
 
 const {
   title,

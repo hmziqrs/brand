@@ -38,7 +38,7 @@
 <Story name="Colors" asChild>
 	<div class="flex flex-wrap gap-2">
 		{#each hues as hue (hue)}
-			<Tag {hue}>{hue[0].toUpperCase() + hue.slice(1)}</Tag>
+			<Tag tone={hue}>{hue[0].toUpperCase() + hue.slice(1)}</Tag>
 		{/each}
 	</div>
 </Story>

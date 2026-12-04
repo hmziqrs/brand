@@ -6,18 +6,11 @@
  */
 import "@hmziq/brand-core/prose.css";
 import { cn } from "#brand/utils.ts";
+import type { ProseProps } from "@hmziq/brand-core/props";
 import type { Root } from "#brand/types.ts";
 import CopyButton from "#brand/components/copy-button.astro";
 
-type Props = Root<
-  "div",
-  {
-    /** `post` for articles, `page` for docs and legal text, `compact` (the default) for text inside a page. */
-    size?: "post" | "page" | "compact";
-    /** A copy button on every code block that has none. */
-    copy?: boolean;
-  }
->;
+type Props = Root<"div", ProseProps>;
 
 const { size = "compact", copy = false, class: className, ...rest } = Astro.props;
 ---

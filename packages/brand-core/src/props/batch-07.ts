@@ -20,12 +20,6 @@ export type IconTileProps = {
   tone?: Tone;
 };
 
-export type KindTagProps = {
-  count?: number;
-  /** Overrides the kind's color. */
-  tone?: Tone;
-};
-
 export type LegalPageProps = {
   /** One or more documents. With more than one, a row of buttons under the title switches between them. */
   docs: LegalDoc[];

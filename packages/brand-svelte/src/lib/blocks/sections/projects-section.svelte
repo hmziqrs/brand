@@ -3,7 +3,7 @@
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
-	import ProjectRows, { type ProjectRow } from "$brand/components/project-rows.svelte";
+	import ProjectRows from "$brand/components/project-rows.svelte";
 	import SectionHead from "./section-head.svelte";
 
 	let {
@@ -18,7 +18,6 @@
 		class: className,
 	}: ProjectsSectionProps & {
 		actions?: Snippet;
-		projects: ProjectRow[];
 		children?: Snippet;
 		class?: string;
 	} = $props();

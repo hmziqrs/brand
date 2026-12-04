@@ -1,19 +1,7 @@
 <script lang="ts" module>
-	export type ReleaseStep = {
-		label: string;
-		detail: string;
-		/** {version} and {previous} are filled in. */
-		log: string;
-	};
+	import type { ReleaseInstaller, ReleaseStep } from "@hmziq/brand-core/data";
 
-	export type ReleaseInstaller = {
-		os: "mac" | "windows" | "linux";
-		target: string;
-		/** {version} is filled in. */
-		file: string;
-		sign: string;
-		size: string;
-	};
+	export type { ReleaseInstaller, ReleaseStep };
 
 	export const releaseSteps: ReleaseStep[] = [
 		{ label: "tag", detail: "git push --tags", log: "Tagged v{version} on main." },
@@ -50,7 +38,7 @@
 		label = "Release",
 		listLabel = "Installers for this release",
 		class: className,
-	}: ReleaseLoopProps & { steps?: ReleaseStep[]; installers?: ReleaseInstaller[]; class?: string } = $props();
+	}: ReleaseLoopProps & { class?: string } = $props();
 
 	const siWindows = { path: "M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" };
 	const icon = (os: string) => (os === "mac" ? siApple : os === "linux" ? siLinux : siWindows);
@@ -145,7 +133,7 @@
 			{/each}
 			<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[27%] text-center">
 				<p class={type.label}>{label}</p>
-				<p class="mt-1 font-mono text-[clamp(30px,4.2vw,52px)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">v{current}</p>
+				<p class="mt-1 text-[clamp(30px,4.2vw,52px)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">v{current}</p>
 				<p class="mt-3 min-h-[2.6em] max-w-[30ch] text-sm leading-snug text-foreground/85">{log}</p>
 			</div>
 		</div>
@@ -153,7 +141,7 @@
 		<div class="sm:hidden">
 			<div class="rounded-2xl p-5 text-center ring-1 ring-foreground/10">
 				<p class={type.label}>{label}</p>
-				<p class="mt-1 font-mono text-4xl leading-none font-medium tracking-[-0.04em] tabular-nums">v{current}</p>
+				<p class="mt-1 text-4xl leading-none font-medium tracking-[-0.04em] tabular-nums">v{current}</p>
 				<p class="mt-3 min-h-[2.6em] text-sm text-foreground/85">{log}</p>
 			</div>
 			<ol class="mt-3 grid grid-cols-2 gap-2">
@@ -189,7 +177,7 @@
 						<KeyRound class="lucide hidden size-4 group-data-[state=signing]/row:block" />
 						<span>{status(st.state, r.sign)}</span>
 					</span>
-					<span class="font-mono text-xs text-muted-foreground">{r.size}</span>
+					<span class="text-xs text-muted-foreground tabular-nums">{r.size}</span>
 				</span>
 			</li>
 		{/each}
