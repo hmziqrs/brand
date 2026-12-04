@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	export type ThreadComment = { id: string; name: string; at: string; body: string; author?: boolean; replies?: ThreadComment[] };
+	import type { ThreadComment } from "@hmziq/brand-core/data";
+	export type { ThreadComment };
 </script>
 
 <script lang="ts">
@@ -8,15 +9,14 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { Textarea } from "$brand/ui/textarea/index.js";
 	import Tag from "./tag.svelte";
+	import type { CommentThreadProps } from "@hmziq/brand-core/props";
 
 	let {
 		comments,
 		label = "Comments",
 		onpost,
 		class: className,
-	}: {
-		comments: ThreadComment[];
-		label?: string;
+	}: CommentThreadProps & {
 		onpost?: (body: string, replyTo?: ThreadComment) => void;
 		class?: string;
 	} = $props();

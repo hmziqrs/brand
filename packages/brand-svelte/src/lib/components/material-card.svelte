@@ -7,34 +7,21 @@
 	import Marker from "./marker.svelte";
 	import type { Snippet } from "svelte";
 
+	import type { MaterialCardProps } from "@hmziq/brand-core/props";
+
 	let {
 		title,
-		/** Shader preset id; omit to pick one from `seed` or the title. */
 		preset,
 		seed,
 		eyebrow,
 		body,
 		footer,
-		/** Makes the card a link; hover changes only color and underline. */
 		href,
 		named = false,
-		/** Live shader with a pause control; still image otherwise. */
 		animated = false,
 		sizes = "(min-width: 1024px) 33vw, 100vw",
 		class: className,
-	}: {
-		title: string;
-		preset?: string;
-		seed?: string;
-		eyebrow?: string;
-		body?: Snippet | string;
-		footer?: Snippet;
-		href?: string;
-		named?: boolean;
-		animated?: boolean;
-		sizes?: string;
-		class?: string;
-	} = $props();
+	}: MaterialCardProps & { body?: Snippet | string; footer?: Snippet; class?: string } = $props();
 
 	const material = $derived(preset ?? materialFor(seed ?? title));
 	const materialName = $derived(shaderLooks.find((look) => look.id === material)?.name ?? material);

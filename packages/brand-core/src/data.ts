@@ -295,3 +295,61 @@ export type FlowStepData = {
   when: string;
   caption: string;
 };
+
+export type DropItem = {
+	id: string;
+	name: string;
+	size: number;
+	progress?: number;
+	error?: string;
+};
+
+export type ThreadComment = {
+	id: string;
+	name: string;
+	at: string;
+	body: string;
+	author?: boolean;
+	replies?: ThreadComment[];
+};
+
+export type NotificationItem = {
+	id: string;
+	title: string;
+	body?: string;
+	at: string;
+	day: string;
+	unread?: boolean;
+	href?: string;
+};
+
+export type LineTab = {
+	value: string;
+	label: string;
+	count?: number;
+};
+
+export type InstallCommand = readonly [manager: string, command: string];
+
+export type CommandPaletteAction = {
+  label: string;
+  shortcut?: string[];
+  href?: string;
+};
+
+export type CommandPaletteItem = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  kind?: string;
+  shortcut?: string[];
+  keywords?: string[];
+  primary?: string;
+  href?: string;
+  actions?: CommandPaletteAction[];
+};
+
+export type CommandPaletteGroup = {
+  heading: string;
+  items: CommandPaletteItem[];
+};

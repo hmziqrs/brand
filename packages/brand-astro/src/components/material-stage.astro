@@ -1,0 +1,42 @@
+---
+import type { MaterialStageProps } from "@hmziq/brand-core/props";
+import type { Root } from "#brand/types.ts";
+import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
+import { materialFor } from "@hmziq/brand-core/shaders/materials";
+import { cn } from "#brand/utils.ts";
+import ShaderMaterial from "#brand/components/shader-material.astro";
+
+type Props = Root<"div", MaterialStageProps>;
+
+const {
+  preset,
+  seed = "",
+  window = "solid",
+  title,
+  padding = "md",
+  named = false,
+  animated = false,
+  sizes = "(min-width: 1024px) 60vw, 100vw",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const material = preset ?? materialFor(seed);
+const materialName = shaderLooks.find((look) => look.id === material)?.name ?? material;
+const pad = { sm: "p-3 sm:p-5", md: "p-4 sm:p-8 md:p-10", lg: "p-5 sm:p-12 md:p-16" } as const;
+---
+
+<div data-slot="material-stage" class={cn("relative isolate overflow-hidden rounded-xl ring-1 ring-foreground/10", pad[padding], className)} {...rest}>
+  <ShaderMaterial preset={material} rendering={animated ? "live" : "image"} animated={animated} controls={animated} sizes={sizes} class="absolute inset-0 -z-10" />
+  {named && <span class="absolute top-3 left-3 rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span>}
+  {
+    window === "none" ? (
+      <slot />
+    ) : (
+      <div class={cn("overflow-hidden rounded-lg border bg-background shadow-xl", animated && "mb-10")}>
+        {title && <div class="flex items-center border-b px-4 py-3 text-xs text-muted-foreground">{title}</div>}
+        <div class="min-w-0"><slot /></div>
+      </div>
+    )
+  }
+</div>

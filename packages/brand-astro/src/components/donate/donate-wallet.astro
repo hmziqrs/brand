@@ -1,0 +1,46 @@
+---
+import { ArrowUpRight, Wallet } from "@lucide/astro";
+import { cn } from "#brand/utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import type { DonateOption, DonateRoute } from "@hmziq/brand-core/donate/chains";
+import { famousWallets } from "@hmziq/brand-core/donate/wallets";
+import { familyName, payLink } from "@hmziq/brand-core/donate/state";
+
+interface Props {
+  coin: DonateOption;
+  route: DonateRoute;
+  class?: string;
+}
+
+const { route, class: className } = Astro.props;
+const family = route.chain.family;
+const link = payLink(route);
+---
+
+<template data-donate-wallet-anchor data-class={className}></template>
+{
+  (family || link) && (
+    <div data-slot="donate-wallet" class={cn("flex flex-col gap-3", className)}>
+      {family ? (
+        <p class="text-sm text-foreground/85">
+          No {familyName[family]} wallet that reaches {route.chain.name} in this browser. Send from
+          {famousWallets[family].map((f, i, all) => (
+            <>
+              {i ? (i === all.length - 1 ? " or " : ", ") : ""}
+              <a href={f.url} target="_blank" rel="noreferrer" class="text-primary underline underline-offset-3">{f.name}</a>
+            </>
+          ))}
+          , or scan the code with a phone wallet.
+        </p>
+      ) : (
+        <p class="text-sm text-foreground/85">Pay from a wallet app on this device, or scan the code with your phone.</p>
+      )}
+      {link && (
+        <Button href={link} variant="outline" size="sm" class="self-start">
+          <Wallet class="lucide" />
+          Open in wallet app
+        </Button>
+      )}
+    </div>
+  )
+}

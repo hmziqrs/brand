@@ -5,11 +5,12 @@
 	import ShaderMaterial from "./shader-material.svelte";
 	import type { Snippet } from "svelte";
 
+	import type { MaterialStageProps } from "@hmziq/brand-core/props";
+
 	let {
 		preset,
 		seed = "",
 		window = "solid",
-		/** Shows a title bar; omit for none. */
 		title,
 		padding = "md",
 		named = false,
@@ -17,18 +18,7 @@
 		sizes = "(min-width: 1024px) 60vw, 100vw",
 		class: className,
 		children,
-	}: {
-		preset?: string;
-		seed?: string;
-		window?: "solid" | "none";
-		title?: string;
-		padding?: "sm" | "md" | "lg";
-		named?: boolean;
-		animated?: boolean;
-		sizes?: string;
-		class?: string;
-		children: Snippet;
-	} = $props();
+	}: MaterialStageProps & { class?: string; children: Snippet } = $props();
 
 	const material = $derived(preset ?? materialFor(seed));
 	const materialName = $derived(shaderLooks.find((look) => look.id === material)?.name ?? material);

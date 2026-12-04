@@ -1,18 +1,9 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 
-	let {
-		value,
-		/** Intl.NumberFormat options, e.g. { style: "currency", currency: "USD" }. */
-		format = {},
-		locale = "en-US",
-		class: className,
-	}: {
-		value: number;
-		format?: Intl.NumberFormatOptions;
-		locale?: string;
-		class?: string;
-	} = $props();
+	import type { RollingNumberProps } from "@hmziq/brand-core/props";
+
+	let { value, format = {}, locale = "en-US", class: className }: RollingNumberProps & { class?: string } = $props();
 
 	const text = $derived(new Intl.NumberFormat(locale, format).format(value));
 	const chars = $derived([...text].reverse().map((c, i) => ({ c, key: i })).reverse());

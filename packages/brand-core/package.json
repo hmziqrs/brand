@@ -379,7 +379,23 @@
       "types": "./dist/material-text.d.ts",
       "default": "./dist/material-text.js"
     },
-    "./material-text.css": "./material-text.css"
+    "./material-text.css": "./material-text.css",
+    "./command-score": {
+      "types": "./dist/command-score.d.ts",
+      "default": "./dist/command-score.js"
+    },
+    "./donate/chains": {
+      "types": "./dist/donate/chains.d.ts",
+      "default": "./dist/donate/chains.js"
+    },
+    "./donate/state": {
+      "types": "./dist/donate/state.d.ts",
+      "default": "./dist/donate/state.js"
+    },
+    "./donate/wallets": {
+      "types": "./dist/donate/wallets.d.ts",
+      "default": "./dist/donate/wallets.js"
+    }
   },
   "scripts": {
     "test": "vitest run",
@@ -390,13 +406,26 @@
   "dependencies": {
     "shiki": "4.4.3",
     "simple-icons": "16.32.0",
-    "unist-util-visit": "^5.1.0"
+    "unist-util-visit": "^5.1.0",
+    "uqr": "^0.1.3"
   },
   "peerDependencies": {
-    "three": "^0.184.0"
+    "three": "^0.184.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.98.4",
+    "buffer": "^6.0.3"
   },
   "peerDependenciesMeta": {
     "three": {
+      "optional": true
+    },
+    "@solana/spl-token": {
+      "optional": true
+    },
+    "@solana/web3.js": {
+      "optional": true
+    },
+    "buffer": {
       "optional": true
     }
   },

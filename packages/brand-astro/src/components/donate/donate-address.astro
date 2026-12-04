@@ -1,0 +1,31 @@
+---
+import { TriangleAlert } from "@lucide/astro";
+import { cn } from "#brand/utils.ts";
+import CopyButton from "#brand/components/copy-button.astro";
+import DonateText from "#brand/components/donate/donate-text.astro";
+import type { DonateOption, DonateRoute } from "@hmziq/brand-core/donate/chains";
+import { groupAddress, shortAddress } from "@hmziq/brand-core/donate/state";
+
+interface Props {
+  coin: DonateOption;
+  route: DonateRoute;
+  class?: string;
+}
+
+const { coin, route, class: className } = Astro.props;
+---
+
+<div data-slot="donate-address" class={cn("flex min-w-0 flex-col gap-4", className)}>
+  <div class="flex flex-col gap-2">
+    <p class="text-sm text-muted-foreground" data-donate-set="address-label">Your {coin.ticker} address on {route.chain.name}</p>
+    <DonateText text={groupAddress(route.address)} class="font-mono text-sm leading-relaxed break-all" data-donate-value="address" />
+    <p class={cn("text-sm text-muted-foreground", !route.token && "invisible")} data-donate-set="token-line">
+      Token contract <DonateText text={route.token ? shortAddress(route.token) : "—"} class="font-mono text-foreground" data-donate-value="token" />
+    </p>
+  </div>
+  <CopyButton text={route.address} label="Copy address" class="w-full" />
+  <p class="flex gap-2 text-sm leading-snug text-muted-foreground">
+    <TriangleAlert class="lucide mt-px size-4 shrink-0 text-warning in-[.band-orange]:text-current" />
+    <span data-donate-set="warning">Send {coin.ticker} on {route.chain.name} only. Sent on another chain, it may be lost.</span>
+  </p>
+</div>

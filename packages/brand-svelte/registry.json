@@ -364,7 +364,9 @@
 			"type": "registry:lib",
 			"title": "bento",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"local:utils"
 			],
@@ -462,6 +464,23 @@
 					"path": "src/lib/blocks/sections/book-steps.svelte",
 					"type": "registry:file",
 					"target": "blocks/sections/book-steps.svelte"
+				}
+			]
+		},
+		{
+			"name": "brand-dev-check",
+			"type": "registry:lib",
+			"title": "brand-dev-check",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/blocks/site/brand-dev-check.svelte",
+					"type": "registry:file",
+					"target": "blocks/site/brand-dev-check.svelte"
 				}
 			]
 		},
@@ -698,7 +717,9 @@
 			"type": "registry:lib",
 			"title": "checks",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"local:marker"
 			],
@@ -884,6 +905,7 @@
 			"title": "command-palette",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0",
 				"bits-ui@^2.18.0"
 			],
@@ -905,7 +927,9 @@
 			"type": "registry:lib",
 			"title": "comment-thread",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"local:tag",
 				"local:ui-avatar",
@@ -1139,12 +1163,7 @@
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
-				"@lucide/svelte@^1.52.0",
-				"@solana/spl-token@^0.4.15",
-				"@solana/web3.js@^1.98.4",
-				"buffer@^6.0.3",
-				"simple-icons@16.32.0",
-				"uqr@^0.1.3"
+				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
 				"local:brand-icon",
@@ -1845,6 +1864,7 @@
 			"title": "file-drop",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -2406,7 +2426,9 @@
 			"type": "registry:lib",
 			"title": "install-block",
 			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"local:checks",
 				"local:command-bar",
@@ -2491,6 +2513,7 @@
 				"local:blog-index",
 				"local:book",
 				"local:book-steps",
+				"local:brand-dev-check",
 				"local:brand-hero",
 				"local:brand-icon",
 				"local:bulk-action-bar",
@@ -2682,6 +2705,8 @@
 				"local:site-blocks-shared",
 				"local:site-footer",
 				"local:site-head",
+				"local:site-layout",
+				"local:site-page",
 				"local:skeleton-details",
 				"local:skeleton-settings",
 				"local:skeleton-stats",
@@ -2930,6 +2955,7 @@
 			"title": "line-tabs",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
@@ -3583,7 +3609,9 @@
 			"type": "registry:lib",
 			"title": "notification-list",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"local:marker",
 				"local:ui-button",
@@ -4613,7 +4641,9 @@
 			"type": "registry:lib",
 			"title": "rolling-number",
 			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
 			"registryDependencies": [
 				"local:utils"
 			],
@@ -5160,6 +5190,52 @@
 					"path": "src/lib/blocks/site/site-head.svelte",
 					"type": "registry:file",
 					"target": "blocks/site/site-head.svelte"
+				}
+			]
+		},
+		{
+			"name": "site-layout",
+			"type": "registry:lib",
+			"title": "site-layout",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
+			"registryDependencies": [
+				"local:brand-dev-check",
+				"local:mark",
+				"local:nav-bar",
+				"local:site-footer",
+				"local:site-head",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/site/site-layout.svelte",
+					"type": "registry:file",
+					"target": "blocks/site/site-layout.svelte"
+				}
+			]
+		},
+		{
+			"name": "site-page",
+			"type": "registry:lib",
+			"title": "site-page",
+			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0"
+			],
+			"registryDependencies": [
+				"local:back-link",
+				"local:page-intro",
+				"local:section",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/site/site-page.svelte",
+					"type": "registry:file",
+					"target": "blocks/site/site-page.svelte"
 				}
 			]
 		},

@@ -1,0 +1,53 @@
+---
+import type { MaterialCardProps } from "@hmziq/brand-core/props";
+import type { Root } from "#brand/types.ts";
+import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
+import { materialFor } from "@hmziq/brand-core/shaders/materials";
+import { cn } from "#brand/utils.ts";
+import ShaderMaterial from "#brand/components/shader-material.astro";
+import Glass from "#brand/components/glass.astro";
+import Marker from "#brand/components/marker.astro";
+
+type Props = Root<"article", MaterialCardProps & { body?: string }>;
+
+const {
+  title,
+  preset,
+  seed,
+  eyebrow,
+  body,
+  href,
+  named = false,
+  animated = false,
+  sizes = "(min-width: 1024px) 33vw, 100vw",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const material = preset ?? materialFor(seed ?? title);
+const materialName = shaderLooks.find((look) => look.id === material)?.name ?? material;
+const rendering = animated ? "live" : "image";
+const hasBody = Boolean(body) || Astro.slots.has("body");
+const hasFooter = Astro.slots.has("footer");
+---
+
+<article
+  data-slot="material-card"
+  class={cn(
+    "group/material relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-xl p-3 ring-1 ring-foreground/10 transition-[box-shadow] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring",
+    href && "hover:ring-primary/50",
+    className,
+  )}
+  {...rest}
+>
+  <ShaderMaterial preset={material} rendering={rendering} animated={rendering === "live"} sizes={sizes} controls={rendering === "live"} class="absolute inset-0 -z-10" />
+  {named && <Glass variant="clear" as="span" class="pointer-events-none absolute top-3 left-3 rounded-full px-3 py-1 text-xs">{materialName}</Glass>}
+  <Glass variant="smoke" class={cn("flex flex-col gap-2 rounded-lg p-5", animated && "mb-12")}>
+    {eyebrow && <p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />{eyebrow}</p>}
+    <h3 class="text-lg leading-snug font-medium tracking-[-0.01em] text-balance">
+      {href ? <a href={href} class="outline-none group-hover/material:underline group-hover/material:underline-offset-4 after:absolute after:inset-0 after:z-10 after:rounded-[inherit]">{title}</a> : title}
+    </h3>
+    {hasBody && <p class="text-sm leading-relaxed text-foreground/85">{body ? body : <slot name="body" />}</p>}
+    {hasFooter && <div class="mt-auto pt-2 text-sm text-muted-foreground"><slot name="footer" /></div>}
+  </Glass>
+</article>

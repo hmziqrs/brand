@@ -8,23 +8,9 @@
 	import * as Avatar from "$brand/ui/avatar/index.js";
 	import BrandIcon from "./brand-icon.svelte";
 
-	let {
-		name,
-		role,
-		bio,
-		src,
-		links = [],
-		variant = "card",
-		class: className,
-	}: {
-		name: string;
-		role: string;
-		bio?: string;
-		src?: string;
-		links?: PersonLink[];
-		variant?: "card" | "row";
-		class?: string;
-	} = $props();
+	import type { PersonCardProps } from "@hmziq/brand-core/props";
+
+	let { name, role, bio, src, links = [], variant = "card", class: className }: PersonCardProps & { class?: string } = $props();
 
 	const initials = $derived(name.split(" ").map((w) => w[0]).join("").slice(0, 2));
 </script>

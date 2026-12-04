@@ -1,0 +1,457 @@
+---
+import type { CommandPaletteAction, CommandPaletteItem } from "@hmziq/brand-core/data";
+import type { CommandPaletteProps } from "@hmziq/brand-core/props";
+import { CornerDownLeft } from "@lucide/astro";
+import { cn, type AstroPiece } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import { Kbd } from "#brand/starwind/kbd/index.ts";
+import Glass from "#brand/components/glass.astro";
+
+export type PaletteAction = CommandPaletteAction & { icon?: AstroPiece };
+export type PaletteItem = Omit<CommandPaletteItem, "actions"> & { icon?: AstroPiece; actions?: PaletteAction[] };
+export type PaletteGroup = { heading: string; items: PaletteItem[] };
+
+type Props = Root<"div", Omit<CommandPaletteProps, "groups"> & { groups: PaletteGroup[] }>;
+
+const { groups, open = false, modal = true, placeholder = "Search pages, projects and commands…", class: className, ...rest } = Astro.props;
+
+const items = groups.flatMap((group) => group.items);
+const current = items[0];
+const currentActions = current?.actions ?? [];
+const Host = modal ? "dialog" : "div";
+const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<Host
+  data-command-dialog={modal || undefined}
+  aria-label={modal ? "Command palette" : undefined}
+  class={modal ? "fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none" : "contents"}
+>
+  <Glass
+    data-command-palette
+    data-open={open && modal ? "" : undefined}
+    variant="smoke"
+    class={cn("relative flex flex-col overflow-hidden rounded-2xl shadow-2xl", className)}
+    {...rest}
+  >
+    <div role="presentation" data-command-body>
+      <div role="application" data-command-root tabindex="-1" class="flex flex-col">
+        <label for={`${uid}-input`} data-command-input-label class="sr-only">Command palette</label>
+        <div class="flex h-14 items-center gap-3 px-5">
+          <input
+            id={`${uid}-input`}
+            type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            aria-controls={`${uid}-list`}
+            data-command-input
+            placeholder={placeholder}
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            value=""
+            class="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+          />
+          <span class="flex gap-1"><Kbd class="bg-foreground/8">esc</Kbd></span>
+        </div>
+        <div
+          id={`${uid}-list`}
+          tabindex="0"
+          role="listbox"
+          aria-label="Suggestions..."
+          data-command-list
+          class="max-h-[22rem] overflow-y-auto border-t px-2 py-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+        >
+          <div data-command-viewport>
+            {
+              groups.map((group) => (
+                <div role="presentation" data-command-group>
+                  <div data-command-group-heading class="px-3 pt-2 pb-2 text-xs font-medium text-muted-foreground">{group.heading}</div>
+                  <div role="group" data-command-group-items>
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                      <div
+                        id={`${uid}-option-${items.indexOf(item)}`}
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="false"
+                        data-command-item
+                        data-value={item.id}
+                        data-group=""
+                        data-title={item.title}
+                        data-primary={item.primary}
+                        data-href={item.href}
+                        data-keywords={JSON.stringify([item.title, item.subtitle ?? "", item.kind ?? "", ...(item.keywords ?? [])])}
+                        data-actions={JSON.stringify((item.actions ?? []).map((action) => ({ label: action.label, shortcut: action.shortcut, href: action.href })))}
+                        class="group/item flex h-11 cursor-default items-center gap-3 rounded-lg px-3 text-sm outline-none data-selected:bg-foreground/8"
+                      >
+                        <span class="grid size-7 shrink-0 place-items-center rounded-md border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-primary [&_svg]:size-4">
+                          {Icon && <Icon class="lucide" />}
+                        </span>
+                        <span class="truncate">{item.title}</span>
+                        {item.subtitle && <span class="truncate text-muted-foreground">{item.subtitle}</span>}
+                        <span class="ml-auto flex shrink-0 items-center gap-3 pl-3 text-xs text-muted-foreground">
+                          {item.shortcut && <span class="flex gap-1">{item.shortcut.map((key) => <Kbd class="bg-foreground/8">{key}</Kbd>)}</span>}
+                          {item.kind && <span>{item.kind}</span>}
+                        </span>
+                        {(item.actions ?? []).map((action, j) => {
+                          const ActionIcon = action.icon;
+                          return ActionIcon && <template data-action-icon={j}><ActionIcon class="lucide" /></template>;
+                        })}
+                      </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))
+            }
+            <template data-command-empty-template>
+              <div class="px-3 py-10 text-center text-sm text-muted-foreground" data-command-empty></div>
+            </template>
+          </div>
+        </div>
+
+        <div class="flex h-11 items-center gap-3 border-t px-4 text-xs">
+          <span class="flex min-w-0 items-center gap-2 text-muted-foreground"><slot name="context" /></span>
+          {
+            current && (
+              <button
+                type="button"
+                data-command-open
+                class="ml-auto flex items-center gap-2 rounded-md px-2 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <span data-command-primary>{current.primary ?? "Open"}</span>
+                <Kbd class="bg-foreground/8"><CornerDownLeft class="lucide" /></Kbd>
+              </button>
+            )
+          }
+          <span data-command-actions class="contents">
+            {
+              currentActions.length > 0 && (
+                <>
+                  <span aria-hidden="true" class="h-4 w-px bg-border"></span>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    data-command-actions-toggle
+                    class="flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
+                  >
+                    Actions<span class="flex gap-1"><Kbd class="bg-foreground/8">⌘</Kbd><Kbd class="bg-foreground/8">K</Kbd></span>
+                  </button>
+                </>
+              )
+            }
+          </span>
+          <template data-command-actions-template>
+            <span aria-hidden="true" class="h-4 w-px bg-border"></span>
+            <button
+              type="button"
+              aria-expanded="false"
+              data-command-actions-toggle
+              class="flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
+            >
+              Actions<span class="flex gap-1"><Kbd class="bg-foreground/8">⌘</Kbd><Kbd class="bg-foreground/8">K</Kbd></span>
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <template data-command-actions-panel>
+        <Glass variant="smoke" class="absolute right-3 bottom-13 w-72 overflow-hidden rounded-xl shadow-xl">
+          <div role="application" data-command-actions-root>
+            <div role="listbox" data-command-actions-list class="p-2">
+              <p data-command-actions-title class="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground"></p>
+              <div data-command-actions-items></div>
+            </div>
+            <input
+              type="text"
+              role="combobox"
+              aria-expanded="true"
+              aria-autocomplete="list"
+              data-command-actions-input
+              placeholder="Search actions…"
+              class="h-10 w-full border-t bg-transparent px-4 text-sm outline-none placeholder:text-muted-foreground"
+            />
+          </div>
+        </Glass>
+      </template>
+      <template data-command-key><Kbd class="bg-foreground/8"></Kbd></template>
+    </div>
+  </Glass>
+</Host>
+
+<script>
+  import { mountEach } from "@hmziq/brand-core/page";
+  import { computeCommandScore } from "@hmziq/brand-core/command-score";
+
+  type Action = { label: string; shortcut?: string[]; href?: string };
+
+  const parseActions = (el: HTMLElement): Action[] => JSON.parse(el.dataset.actions ?? "[]");
+
+  const mark = (all: HTMLElement[], el: HTMLElement | null) => {
+    for (const option of all) {
+      option.removeAttribute("data-selected");
+      option.setAttribute("aria-selected", "false");
+    }
+    if (el) {
+      el.setAttribute("data-selected", "");
+      el.setAttribute("aria-selected", "true");
+      el.scrollIntoView({ block: "nearest" });
+    }
+  };
+
+  const step = (all: HTMLElement[], current: HTMLElement | null, dir: 1 | -1): HTMLElement | null => {
+    if (!all.length) return null;
+    const i = current ? all.indexOf(current) : -1;
+    if (i < 0) return dir > 0 ? all[0] : all[all.length - 1];
+    return all[(i + dir + all.length) % all.length];
+  };
+
+  mountEach<HTMLElement>("[data-command-palette]", (palette) => {
+    const ac = new AbortController();
+    const { signal } = ac;
+    const body = palette.querySelector<HTMLElement>("[data-command-body]")!;
+    const input = palette.querySelector<HTMLInputElement>("[data-command-input]")!;
+    const list = palette.querySelector<HTMLElement>("[data-command-list]")!;
+    const viewport = list.querySelector<HTMLElement>("[data-command-viewport]")!;
+    const dialog = palette.closest<HTMLDialogElement>("[data-command-dialog]");
+    const primary = palette.querySelector<HTMLElement>("[data-command-primary]");
+    const actionsGroup = palette.querySelector<HTMLElement>("[data-command-actions]");
+    const actionsTemplate = palette.querySelector<HTMLTemplateElement>("[data-command-actions-template]")!;
+    const panelTemplate = palette.querySelector<HTMLTemplateElement>("[data-command-actions-panel]")!;
+    const emptyTemplate = palette.querySelector<HTMLTemplateElement>("[data-command-empty-template]")!;
+    const keyTemplate = palette.querySelector<HTMLTemplateElement>("[data-command-key]")!;
+
+    const options = () => [...list.querySelectorAll<HTMLElement>("[data-command-item]")];
+    const visible = () => options().filter((el) => !el.hidden);
+    const groups = () => [...list.querySelectorAll<HTMLElement>("[data-command-group]")];
+    const order = new Map<HTMLElement, number>(options().map((el, i): [HTMLElement, number] => [el, i]));
+    const groupOrder = new Map<HTMLElement, number>(groups().map((el, i): [HTMLElement, number] => [el, i]));
+    const key = (label: string) => {
+      const el = keyTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      el.textContent = label;
+      return el;
+    };
+
+    let highlighted: HTMLElement | null = null;
+    let returnFocus: HTMLElement | null = null;
+    let panel: HTMLElement | null = null;
+    let panelHighlighted: HTMLElement | null = null;
+    let panelInput: HTMLInputElement | null = null;
+    let panelActions: { action: Action; icon: HTMLTemplateElement | null }[] = [];
+    const panelActionFor = new WeakMap<HTMLElement, Action>();
+
+    const currentEl = (): HTMLElement | null => highlighted ?? options()[0] ?? null;
+
+    const syncFooter = () => {
+      const el = currentEl();
+      if (primary) primary.textContent = el?.dataset.primary ?? "Open";
+      if (actionsGroup) actionsGroup.replaceChildren(...(el && parseActions(el).length ? [actionsTemplate.content.cloneNode(true)] : []));
+    };
+
+    const highlight = (el: HTMLElement | null) => {
+      highlighted = el;
+      mark(options(), el);
+      if (el) input.setAttribute("aria-activedescendant", el.id);
+      else input.removeAttribute("aria-activedescendant");
+      syncFooter();
+    };
+
+    const filter = () => {
+      const search = input.value;
+      const scores = new Map<HTMLElement, number>(
+        options().map((el): [HTMLElement, number] => [el, search && el.dataset.value ? computeCommandScore(el.dataset.value, search, JSON.parse(el.dataset.keywords ?? "[]") as string[]) : 0]),
+      );
+      const score = (el: HTMLElement) => scores.get(el) ?? 0;
+      for (const el of options()) el.hidden = !!search && !(score(el) > 0);
+      const sorted = [...options()].sort((a, b) => score(b) - score(a) || order.get(a)! - order.get(b)!);
+      for (const el of sorted) el.parentElement!.append(el);
+      const groupScore = (group: HTMLElement) => Math.max(0, ...[...group.querySelectorAll<HTMLElement>("[data-command-item]")].map(score));
+      const sortedGroups = [...groups()].sort((a, b) => groupScore(b) - groupScore(a) || groupOrder.get(a)! - groupOrder.get(b)!);
+      for (const group of sortedGroups) {
+        group.hidden = !!search && !group.querySelector("[data-command-item]:not([hidden])");
+        viewport.append(group);
+      }
+      viewport.querySelector("[data-command-empty]")?.remove();
+      if (options().length && !visible().length) {
+        const empty = emptyTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        empty.textContent = `Nothing matches “${search}”.`;
+        viewport.prepend(empty);
+      }
+      highlight(visible()[0] ?? null);
+    };
+
+    const actionOption = ({ action, icon }: { action: Action; icon: HTMLTemplateElement | null }) => {
+      const el = document.createElement("div");
+      el.setAttribute("role", "option");
+      el.setAttribute("aria-selected", "false");
+      el.setAttribute("aria-disabled", "false");
+      el.setAttribute("data-command-item", "");
+      el.setAttribute("data-value", action.label);
+      el.className = "flex h-9 cursor-default items-center gap-3 rounded-md px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground";
+      panelActionFor.set(el, action);
+      if (icon) el.append(icon.content.cloneNode(true));
+      const label = document.createElement("span");
+      label.className = "truncate";
+      label.textContent = action.label;
+      el.append(label);
+      if (action.shortcut?.length) {
+        const wrap = document.createElement("span");
+        wrap.className = "ml-auto";
+        const keys = document.createElement("span");
+        keys.className = "flex gap-1";
+        keys.append(...action.shortcut.map(key));
+        wrap.append(keys);
+        el.append(wrap);
+      }
+      return el;
+    };
+
+    const panelOptions = () => (panel ? [...panel.querySelectorAll<HTMLElement>("[data-command-item]")] : []);
+
+    const highlightPanel = (el: HTMLElement | null) => {
+      panelHighlighted = el;
+      mark(panelOptions(), el);
+    };
+
+    const filterPanel = () => {
+      if (!panel || !panelInput) return;
+      const q = panelInput.value.trim().toLowerCase();
+      const target = panel.querySelector<HTMLElement>("[data-command-actions-items]")!;
+      target.replaceChildren(...panelActions.filter(({ action }) => action.label.toLowerCase().includes(q)).map(actionOption));
+      highlightPanel(target.querySelector<HTMLElement>("[data-command-item]"));
+    };
+
+    const removePanel = () => {
+      panel?.remove();
+      panel = null;
+      panelInput = null;
+      panelHighlighted = null;
+    };
+
+    const closePanel = () => {
+      removePanel();
+      input.focus();
+    };
+
+    const openPanel = () => {
+      const el = currentEl();
+      if (!el || panel) return;
+      const actions = parseActions(el);
+      if (!actions.length) return;
+      panel = panelTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      panel.querySelector("[data-command-actions-title]")!.textContent = el.dataset.title ?? "";
+      panelInput = panel.querySelector<HTMLInputElement>("[data-command-actions-input]");
+      panelActions = actions.map((action, j) => ({ action, icon: el.querySelector<HTMLTemplateElement>(`:scope > template[data-action-icon="${j}"]`) }));
+      body.append(panel);
+      panelInput?.addEventListener("input", filterPanel, { signal });
+      filterPanel();
+      panelInput?.focus();
+    };
+
+    const togglePanel = () => (panel ? closePanel() : openPanel());
+
+    const choose = (el: HTMLElement, action?: Action) => {
+      const href = action ? action.href : el.dataset.href;
+      palette.dispatchEvent(new CustomEvent("select", { bubbles: true, detail: { id: el.dataset.value, action: action?.label } }));
+      removePanel();
+      if (dialog?.open) dialog.close();
+      if (href) location.assign(href);
+    };
+
+    const openDialog = () => {
+      if (!dialog || dialog.open) return;
+      returnFocus = document.activeElement as HTMLElement | null;
+      dialog.showModal();
+      input.value = "";
+      filter();
+      input.focus();
+    };
+
+    input.addEventListener("input", filter, { signal });
+    list.addEventListener("pointermove", (event) => {
+      const el = (event.target as Element).closest<HTMLElement>("[data-command-item]");
+      if (el && el !== highlighted && !el.hidden) highlight(el);
+    }, { signal });
+
+    body.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      const option = target.closest<HTMLElement>("[data-command-item]");
+      if (option) {
+        if (panel?.contains(option)) choose(currentEl()!, panelActionFor.get(option));
+        else choose(option);
+        return;
+      }
+      if (target.closest("[data-command-open]")) {
+        const el = currentEl();
+        if (el) choose(el);
+        return;
+      }
+      if (target.closest("[data-command-actions-toggle]")) togglePanel();
+    }, { signal });
+
+    body.addEventListener("keydown", (event) => {
+      const inPanel = !!panel && panel.contains(event.target as Node);
+      if (event.key === "Escape" && panel) {
+        event.preventDefault();
+        event.stopPropagation();
+        closePanel();
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const dir = event.key === "ArrowDown" ? 1 : -1;
+        if (inPanel) highlightPanel(step(panelOptions(), panelHighlighted, dir));
+        else highlight(step(visible(), highlighted, dir));
+        return;
+      }
+      if (event.key === "Enter" && event.target instanceof HTMLInputElement) {
+        event.preventDefault();
+        if (inPanel) {
+          const action = panelHighlighted ? panelActionFor.get(panelHighlighted) : undefined;
+          const el = currentEl();
+          if (action && el) choose(el, action);
+        } else if (highlighted) choose(highlighted);
+      }
+    }, { signal });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
+      const isOpen = dialog?.open ?? false;
+      if (dialog && !isOpen) {
+        event.preventDefault();
+        openDialog();
+      } else if (isOpen || body.contains(document.activeElement)) {
+        event.preventDefault();
+        togglePanel();
+      }
+    }, { signal });
+
+    dialog?.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    }, { signal });
+
+    dialog?.addEventListener("close", () => {
+      removePanel();
+      input.value = "";
+      filter();
+      returnFocus?.focus();
+      returnFocus = null;
+    }, { signal });
+
+    dialog?.addEventListener("cancel", (event) => {
+      if (panel) event.preventDefault();
+    }, { signal });
+
+    filter();
+    if (palette.hasAttribute("data-open")) openDialog();
+
+    return () => {
+      ac.abort();
+      removePanel();
+      if (dialog?.open) dialog.close();
+    };
+  });
+</script>

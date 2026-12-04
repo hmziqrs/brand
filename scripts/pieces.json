@@ -178,8 +178,9 @@
       "astro": "not yet",
       "svelteFile": "components/crypto-donate.svelte",
       "svelteItem": "crypto-donate",
-      "astroItem": "not yet",
-      "pending": "astro"
+      "astroItem": "crypto-donate",
+      "astroFile": "components/crypto-donate.astro",
+      "props": "CryptoDonateProps"
     },
     {
       "name": "InlineCode",
@@ -1334,22 +1335,24 @@
     {
       "name": "Checks",
       "group": "content",
-      "pending": "astro",
       "svelte": "content-checks--default",
       "astro": "not yet",
       "svelteFile": "blocks/content/checks.svelte",
       "svelteItem": "checks",
-      "astroItem": "not yet"
+      "astroItem": "checks",
+      "astroFile": "blocks/content/checks.astro",
+      "props": "ChecksProps"
     },
     {
       "name": "InstallBlock",
       "group": "content",
-      "pending": "astro",
       "svelte": "content-docs-install-block--default",
       "astro": "not yet",
       "svelteFile": "blocks/content/install-block.svelte",
       "svelteItem": "install-block",
-      "astroItem": "not yet"
+      "astroItem": "install-block",
+      "astroFile": "blocks/content/install-block.astro",
+      "props": "InstallBlockProps"
     },
     {
       "name": "RichBlocks",
@@ -2124,52 +2127,57 @@
     {
       "name": "MaterialCard",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-material-card--default",
       "astro": "not yet",
       "svelteFile": "components/material-card.svelte",
       "svelteItem": "material-card",
-      "astroItem": "not yet"
+      "astroItem": "material-card",
+      "astroFile": "components/material-card.astro",
+      "props": "MaterialCardProps"
     },
     {
       "name": "MaterialStage",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-material-stage--product-screen",
       "astro": "not yet",
       "svelteFile": "components/material-stage.svelte",
       "svelteItem": "material-stage",
-      "astroItem": "not yet"
+      "astroItem": "material-stage",
+      "astroFile": "components/material-stage.astro",
+      "props": "MaterialStageProps"
     },
     {
       "name": "CommandPalette",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-command-palette--inline",
       "astro": "not yet",
       "svelteFile": "components/command-palette.svelte",
       "svelteItem": "command-palette",
-      "astroItem": "not yet"
+      "astroItem": "command-palette",
+      "astroFile": "components/command-palette.astro",
+      "props": "CommandPaletteProps"
     },
     {
       "name": "Bento",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-bento--freeoxide",
       "astro": "not yet",
       "svelteFile": "components/bento.svelte",
       "svelteItem": "bento",
-      "astroItem": "not yet"
+      "astroItem": "bento",
+      "astroFile": "components/bento.astro",
+      "props": "BentoProps"
     },
     {
       "name": "RollingNumber",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-rolling-number--price",
       "astro": "not yet",
       "svelteFile": "components/rolling-number.svelte",
       "svelteItem": "rolling-number",
-      "astroItem": "not yet"
+      "astroItem": "rolling-number",
+      "astroFile": "components/rolling-number.astro",
+      "props": "RollingNumberProps"
     },
     {
       "name": "ThemeToggle",
@@ -2524,22 +2532,24 @@
     {
       "name": "PersonCard",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-person-card--team",
       "astro": "not yet",
       "svelteFile": "components/person-card.svelte",
       "svelteItem": "person-card",
-      "astroItem": "not yet"
+      "astroItem": "person-card",
+      "astroFile": "components/person-card.astro",
+      "props": "PersonCardProps"
     },
     {
       "name": "FileDrop",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-file-drop--default",
       "astro": "not yet",
       "svelteFile": "components/file-drop.svelte",
       "svelteItem": "file-drop",
-      "astroItem": "not yet"
+      "astroItem": "file-drop",
+      "astroFile": "components/file-drop.astro",
+      "props": "FileDropProps"
     },
     {
       "name": "ConsentBanner",
@@ -2554,32 +2564,35 @@
     {
       "name": "CommentThread",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-comment-thread--default",
       "astro": "not yet",
       "svelteFile": "components/comment-thread.svelte",
       "svelteItem": "comment-thread",
-      "astroItem": "not yet"
+      "astroItem": "comment-thread",
+      "astroFile": "components/comment-thread.astro",
+      "props": "CommentThreadProps"
     },
     {
       "name": "NotificationList",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-notification-list--default",
       "astro": "not yet",
       "svelteFile": "components/notification-list.svelte",
       "svelteItem": "notification-list",
-      "astroItem": "not yet"
+      "astroItem": "notification-list",
+      "astroFile": "components/notification-list.astro",
+      "props": "NotificationListProps"
     },
     {
       "name": "LineTabs",
       "group": "brand",
-      "pending": "astro",
       "svelte": "custom-line-tabs--default",
       "astro": "not yet",
       "svelteFile": "components/line-tabs.svelte",
       "svelteItem": "line-tabs",
-      "astroItem": "not yet"
+      "astroItem": "line-tabs",
+      "astroFile": "components/line-tabs.astro",
+      "props": "LineTabsProps"
     },
     {
       "name": "SystemOverview",
@@ -3041,13 +3054,13 @@
     {
       "name": "SitePage",
       "group": "site",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "site-page",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/site/site-page.svelte",
+      "svelteItem": "site-page",
       "astroItem": "site-page",
       "astroFile": "blocks/site/site-page.astro",
-      "pending": "svelte"
+      "props": "SitePageProps"
     },
     {
       "name": "BackLink",
@@ -3129,24 +3142,24 @@
     {
       "name": "BrandDevCheck",
       "group": "site",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "brand-dev-check",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/site/brand-dev-check.svelte",
+      "svelteItem": "brand-dev-check",
       "astroItem": "brand-dev-check",
       "astroFile": "blocks/site/brand-dev-check.astro",
-      "pending": "svelte"
+      "props": "BrandDevCheckProps"
     },
     {
       "name": "SiteLayout",
       "group": "site",
-      "svelte": "not yet",
+      "svelte": null,
       "astro": "site-layout",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/site/site-layout.svelte",
+      "svelteItem": "site-layout",
       "astroItem": "site-layout",
       "astroFile": "blocks/site/site-layout.astro",
-      "pending": "svelte"
+      "props": "SiteLayoutProps"
     }
   ]
 }

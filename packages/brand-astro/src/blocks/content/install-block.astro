@@ -1,0 +1,46 @@
+---
+import type { InstallBlockProps } from "@hmziq/brand-core/props";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import Segmented from "#brand/components/segmented.astro";
+import CommandBar from "#brand/components/command-bar.astro";
+import Checks from "./checks.astro";
+
+type Props = Root<"div", InstallBlockProps>;
+
+const { commands, items, class: className, ...rest } = Astro.props;
+const [first] = commands;
+---
+
+<div data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-4", className)} {...rest}>
+  <Segmented label="Package manager" value={first[0]} options={commands.map(([manager]) => ({ value: manager, label: manager }))} />
+  <div data-install-command class="contents">
+    <CommandBar command={first[1]} />
+  </div>
+  {
+    commands.map(([manager, command]) => (
+      <template data-install-template={manager}>
+        <CommandBar command={command} />
+      </template>
+    ))
+  }
+  <Checks items={items} />
+</div>
+
+<script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='install-block']", (root) => {
+    const slot = root.querySelector<HTMLElement>("[data-install-command]");
+    if (!slot) return;
+    const onChange = (event: Event) => {
+      const manager = (event as CustomEvent<{ value: string }>).detail.value;
+      const template = [...root.querySelectorAll<HTMLTemplateElement>("template[data-install-template]")].find(
+        (t) => t.dataset.installTemplate === manager,
+      );
+      if (template) slot.replaceChildren(template.content.cloneNode(true));
+    };
+    root.addEventListener("segmented-change", onChange);
+    return () => root.removeEventListener("segmented-change", onChange);
+  });
+</script>

@@ -1,0 +1,9 @@
+---
+import type { Root } from "#brand/types.ts";
+
+type Props = Root<"span", { text: string; class?: string }>;
+
+const { text, class: className, ...rest } = Astro.props;
+---
+
+<span class={className} data-donate-text {...rest}><span class="sr-only">{text}</span><span aria-hidden="true">{text}</span></span>

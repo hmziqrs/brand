@@ -1,22 +1,23 @@
 <script lang="ts" module>
 	import type { Component } from "svelte";
+	import type { NotificationItem } from "@hmziq/brand-core/data";
 
-	export type Notice = { id: string; title: string; body?: string; at: string; day: string; unread?: boolean; icon?: Component; href?: string };
+	export type Notice = NotificationItem & { icon?: Component };
 </script>
 
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import Marker from "./marker.svelte";
+	import type { NotificationListProps } from "@hmziq/brand-core/props";
 
 	let {
 		items,
 		label = "Notifications",
 		onread,
 		class: className,
-	}: {
+	}: Omit<NotificationListProps, "items"> & {
 		items: Notice[];
-		label?: string;
 		/** Called with the ids marked as read. */
 		onread?: (ids: string[]) => void;
 		class?: string;

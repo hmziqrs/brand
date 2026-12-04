@@ -1,5 +1,6 @@
 import type { ChangeRelease, ChangeSpots } from "../changelog";
-import type { AboutEssayData, AuthProvider, BookStepsData, BookTone, CatalogItem, ChangeKind, ChannelData, CodeLanguage, CommitmentsData, ContactDirectData, Crumb, ExperienceRole, FlowStepData, NewsletterMessage, PersonalSocialLink, PictureItem, PostSection, PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier, ProjectRow, ReleaseInstaller, ReleasePictureInfo, ReleaseStep, RowActionItem, SiteHeadImage, StepCard, Surface, TerminalLineData, TopicTone } from "../data";
+import type { AboutEssayData, AuthProvider, BookStepsData, BookTone, CatalogItem, ChangeKind, ChannelData, CodeLanguage, CommandPaletteGroup, CommitmentsData, ContactDirectData, Crumb, DropItem, ExperienceRole, FlowStepData, InstallCommand, LineTab, NewsletterMessage, NotificationItem, PersonLink, PersonalSocialLink, PictureItem, PostSection, PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier, ProjectRow, ReleaseInstaller, ReleasePictureInfo, ReleaseStep, RowActionItem, SiteHeadImage, StepCard, Surface, TerminalLineData, ThreadComment, TopicTone } from "../data";
+import type { DonateOption } from "../donate/chains";
 import type { HeadPage, HeadTwitter } from "../head";
 import type { LegalDocument } from "../legal-page";
 import type { LineArtKind } from "../motion/line-art";
@@ -700,3 +701,139 @@ export type LegalDocumentProps = {
   /** The line under the title; default the site's `strings.legal.updated` ("Last updated") and the date. */
   note?: string;
 };
+export type FileDropProps = {
+	label?: string;
+	accept?: string;
+	/** Display text only; files are not checked against it. */
+	hint?: string;
+	multiple?: boolean;
+	items?: DropItem[];
+};
+
+export type CommentThreadProps = {
+	comments: ThreadComment[];
+	label?: string;
+};
+
+export type NotificationListProps = {
+	items: NotificationItem[];
+	label?: string;
+};
+
+export type LineTabsProps = {
+	tabs: LineTab[];
+	value?: string;
+	label: string;
+};
+
+export type ChecksProps = {
+	items: string[];
+};
+
+export type InstallBlockProps = {
+	commands: readonly InstallCommand[];
+	items: string[];
+};
+
+export type CryptoDonateProps = {
+  options: readonly DonateOption[];
+  variant?: "panel" | "compact" | "rows" | "band";
+  coin?: string;
+  /** Ignored when the coin is not on this chain. */
+  chain?: string;
+  kicker?: string;
+  title?: string;
+  intro?: string;
+  note?: string;
+};
+
+export type CommandPaletteProps = {
+  groups: CommandPaletteGroup[];
+  open?: boolean;
+  /** Opens with ⌘K / Ctrl+K; `false` renders the palette inline. */
+  modal?: boolean;
+  placeholder?: string;
+};
+
+export type SitePageProps = {
+  /** The page's h1, first on the page: nothing sits above it. */
+  title: string;
+  /** The part of the title in oxide. */
+  accent?: string;
+  /** The paragraph under the title. */
+  lede?: string;
+  /** One small line under the lede ("Updated May 20, 2026"). */
+  note?: string;
+  size?: "title" | "headline";
+  /** "stack": the words, then the body. "split": the words and body on the left, the aside on the right from lg up (a contact page). */
+  layout?: "stack" | "split";
+  /** A link back, at the end of the body over a line. */
+  back?: Link;
+};
+
+export type SiteLayoutProps = {
+  /** The page's head: title, description, image and the rest of SiteHead's props. */
+  head: SiteHeadProps;
+  /** The page's path, for the current nav link. Default: this page's URL (Astro). Svelte has no URL to read, so pass it or no link is current. */
+  path?: string;
+  /** Space between sections: landing (the most), page (inner pages), flush (none: the page sets it). */
+  rhythm?: "landing" | "page" | "flush";
+  /** NavBar props over the site config. false: no header. */
+  nav?: Partial<NavBarProps> | false;
+  /** SiteFooter props over the site config. false: no footer. */
+  footer?: Partial<SiteFooterProps> | false;
+  /** @deprecated Use `nav.wordmark`. */
+  site?: string;
+  /** @deprecated Use `nav.maker`. */
+  maker?: string;
+  /** @deprecated Use `rhythm`. */
+  layout?: "landing" | "page";
+  /** @deprecated Classes for <main>; prefer `rhythm`. */
+  mainClassName?: string;
+};
+
+export type MaterialCardProps = {
+  title: string;
+  /** Shader preset id; omit to pick one from `seed` or the title. */
+  preset?: string;
+  seed?: string;
+  eyebrow?: string;
+  /** Makes the card a link; hover changes only color and underline. */
+  href?: string;
+  named?: boolean;
+  /** Live shader with a pause control; still image otherwise. */
+  animated?: boolean;
+  sizes?: string;
+};
+
+export type MaterialStageProps = {
+  preset?: string;
+  seed?: string;
+  window?: "solid" | "none";
+  /** Shows a title bar; omit for none. */
+  title?: string;
+  padding?: "sm" | "md" | "lg";
+  named?: boolean;
+  animated?: boolean;
+  sizes?: string;
+};
+
+export type BentoProps = Record<never, never>;
+
+export type RollingNumberProps = {
+  value: number;
+  /** Intl.NumberFormat options, e.g. { style: "currency", currency: "USD" }. */
+  format?: Intl.NumberFormatOptions;
+  locale?: string;
+};
+
+export type PersonCardProps = {
+  name: string;
+  role: string;
+  bio?: string;
+  src?: string;
+  links?: PersonLink[];
+  variant?: "card" | "row";
+};
+
+export type BrandDevCheckProps = Record<never, never>;

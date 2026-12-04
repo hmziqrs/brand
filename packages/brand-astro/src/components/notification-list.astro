@@ -1,0 +1,80 @@
+---
+import type { NotificationItem } from "@hmziq/brand-core/data";
+import type { NotificationListProps } from "@hmziq/brand-core/props";
+import { cn, type AstroPiece } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Marker from "#brand/components/marker.astro";
+
+export type Notice = NotificationItem & { icon?: AstroPiece };
+
+type Props = Root<"section", Omit<NotificationListProps, "items"> & { items: Notice[] }>;
+
+const { items, label = "Notifications", class: className, ...rest } = Astro.props;
+
+const days = [...new Set(items.map((i) => i.day))];
+const unread = items.filter((i) => i.unread);
+---
+
+<section data-slot="notification-list" aria-label={label} class={cn("flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10", className)} {...rest}>
+  <header class="flex items-center justify-between gap-3 border-b px-4 py-3">
+    <h2 class="text-sm font-medium">
+      {label}
+      {unread.length > 0 && <span class="ml-2 text-muted-foreground tabular-nums">{unread.length} new</span>}
+    </h2>
+    <Button variant="ghost" size="sm" disabled={unread.length === 0} data-notice-read>Mark all as read</Button>
+  </header>
+  {
+    days.map((day) => (
+      <>
+        <h3 class="px-4 pt-3 pb-1 text-xs font-medium text-muted-foreground">{day}</h3>
+        <ul class="flex flex-col pb-2">
+          {items
+            .filter((i) => i.day === day)
+            .map((n) => (
+              <li>
+                <a
+                  href={n.href ?? "#"}
+                  data-notice-id={n.id}
+                  data-unread={n.unread ? "" : undefined}
+                  class="group flex gap-3 px-4 py-3 transition-colors outline-none hover:bg-foreground/5 focus-visible:bg-foreground/5"
+                >
+                  <span class="mt-1 grid size-7 shrink-0 place-items-center rounded-md border text-muted-foreground [&_svg]:size-4">
+                    {n.icon && <n.icon class="lucide" />}
+                  </span>
+                  <span class="flex min-w-0 flex-1 flex-col gap-1">
+                    <span class={cn("text-sm", n.unread ? "font-medium text-foreground" : "text-muted-foreground")}>{n.title}</span>
+                    {n.body && <span class="truncate text-sm text-muted-foreground">{n.body}</span>}
+                  </span>
+                  <span class="flex shrink-0 flex-col items-end gap-2 text-xs text-muted-foreground">
+                    {n.at}
+                    {n.unread && (
+                      <>
+                        <Marker filled class="text-primary" />
+                        <span class="sr-only">Unread</span>
+                      </>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </>
+    ))
+  }
+</section>
+
+<script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='notification-list']", (root) => {
+    const button = root.querySelector<HTMLButtonElement>("[data-notice-read]");
+    if (!button) return;
+    const onClick = () => {
+      const ids = [...root.querySelectorAll<HTMLElement>("[data-notice-id][data-unread]")].map((el) => el.dataset.noticeId ?? "");
+      root.dispatchEvent(new CustomEvent("notification-read", { bubbles: true, detail: { ids } }));
+    };
+    button.addEventListener("click", onClick);
+    return () => button.removeEventListener("click", onClick);
+  });
+</script>

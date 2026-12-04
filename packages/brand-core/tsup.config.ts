@@ -16,6 +16,6 @@ export default defineConfig({
   splitting: true,
   clean: true,
   sourcemap: true,
-  external: ["shiki", "simple-icons", "unist-util-visit", "three"],
+  external: ["shiki", "simple-icons", "unist-util-visit", "three", "uqr", "buffer", "@solana/web3.js", "@solana/spl-token"],
   outDir: "dist",
 });

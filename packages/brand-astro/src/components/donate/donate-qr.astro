@@ -1,0 +1,29 @@
+---
+import { cn } from "#brand/utils.ts";
+import BrandIcon from "#brand/components/brand-icon.astro";
+import { qrPath } from "@hmziq/brand-core/donate/state";
+
+interface Props {
+  value: string;
+  icon: { path: string };
+  label: string;
+  paper?: string;
+  class?: string;
+}
+
+const { value, icon, label, paper = "var(--background)", class: className } = Astro.props;
+
+const qr = qrPath(value);
+const hole = Math.round(qr.size * 0.26);
+---
+
+<div data-slot="donate-qr" role="img" aria-label={label} class={cn("aspect-square rounded-xl p-[7%]", className)} style={`background-color: ${paper}`}>
+  <div class="relative size-full">
+    <svg viewBox={`-1 -1 ${qr.size + 2} ${qr.size + 2}`} shape-rendering="crispEdges" aria-hidden="true" class="size-full" data-donate-svg>
+      <path d={qr.d} fill="currentColor"></path>
+      <rect x={(qr.size - hole) / 2} y={(qr.size - hole) / 2} width={hole} height={hole} rx="1.5" fill={paper}></rect>
+    </svg>
+    <canvas aria-hidden="true" class="absolute inset-0 size-full invisible" data-donate-canvas></canvas>
+    <span class="absolute inset-0 grid place-items-center" data-donate-center><BrandIcon icon={icon} class="size-[16%]" /></span>
+  </div>
+</div>

@@ -8,7 +8,7 @@
 	import Marker from "./marker.svelte";
 	import * as Command from "$brand/ui/command/index.js";
 	import * as Popover from "$brand/ui/popover/index.js";
-	import type { DonateOption } from "./crypto-chains.js";
+	import type { CryptoDonateProps } from "@hmziq/brand-core/props";
 	import { DonateState } from "./crypto-donate.svelte.js";
 	import DonateAddress from "./donate/donate-address.svelte";
 	import DonateChains from "./donate/donate-chains.svelte";
@@ -32,14 +32,7 @@
 		/** Called with coin and chain ids on mount and on every change. */
 		onPick,
 		class: className,
-	}: {
-		options: readonly DonateOption[];
-		variant?: "panel" | "compact" | "rows" | "band";
-		coin?: string;
-		chain?: string;
-		kicker?: string;
-		title?: string;
-		intro?: string;
+	}: Omit<CryptoDonateProps, "note"> & {
 		note?: Snippet | string;
 		onPick?: (coin: string, chain: string) => void;
 		class?: string;

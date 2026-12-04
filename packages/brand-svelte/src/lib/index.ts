@@ -36,6 +36,7 @@ export type { TerminalLineData } from "./components/terminal-line.js";
 export type { CodeFile, CodeLanguage } from "./components/code-tokenize.js";
 
 export { default as BigNumbers } from "./blocks/site/big-numbers.svelte";
+export { default as BrandDevCheck } from "./blocks/site/brand-dev-check.svelte";
 export { default as Bullets } from "./blocks/site/bullets.svelte";
 export { default as ButtonLink } from "./blocks/site/button-link.svelte";
 export { default as CheckList } from "./blocks/site/check-list.svelte";
@@ -63,6 +64,8 @@ export { default as Section } from "./blocks/site/section.svelte";
 export { default as BackLink } from "./blocks/site/back-link.svelte";
 export { default as SearchBox } from "./blocks/site/search-box.svelte";
 export { default as SiteHead } from "./blocks/site/site-head.svelte";
+export { default as SiteLayout } from "./blocks/site/site-layout.svelte";
+export { default as SitePage } from "./blocks/site/site-page.svelte";
 export { default as SummaryBox } from "./blocks/site/summary-box.svelte";
 export { default as TopicChips } from "./blocks/site/topic-chips.svelte";
 export type { AboutEssayData, BookStep, BookStepsData, BookTone, Commitment, CommitmentsData, CompanyIcon, ContactDirectData, ContactPerson, ExperienceRole, StackDiscipline } from "./blocks/site/company-types.js";

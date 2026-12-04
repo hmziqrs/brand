@@ -1,0 +1,97 @@
+---
+import type { DropItem } from "@hmziq/brand-core/data";
+import type { FileDropProps } from "@hmziq/brand-core/props";
+import { CloudUpload, FileText, X } from "@lucide/astro";
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Progress } from "#brand/starwind/progress/index.ts";
+
+type Props = Root<"div", FileDropProps>;
+
+const { label = "Upload files", accept, hint, multiple = true, items = [], class: className, ...rest } = Astro.props;
+
+const size = (bytes: number) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+const status = (item: DropItem) =>
+  item.error ? "" : item.progress !== undefined && item.progress < 1 ? `${Math.round(item.progress * 100)}%` : size(item.size);
+---
+
+<div data-slot="file-drop" class={cn("flex flex-col gap-3", className)} {...rest}>
+  <label
+    data-file-zone
+    class="flex cursor-pointer flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-10 text-center transition-colors hover:border-foreground/30 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 data-over:border-primary data-over:bg-primary/5"
+  >
+    <span class="grid size-10 place-items-center rounded-lg border text-primary"><CloudUpload class="lucide size-5" /></span>
+    <span class="text-sm"><span class="font-medium">Drop files here</span> <span class="text-muted-foreground">or</span> <span class="font-medium text-primary underline-offset-4">choose them</span></span>
+    {hint && <span class="text-sm text-muted-foreground">{hint}</span>}
+    <input data-file-input type="file" accept={accept} multiple={multiple} aria-label={label} class="sr-only" />
+  </label>
+  {
+    items.length > 0 && (
+      <ul class="flex flex-col divide-y rounded-xl ring-1 ring-foreground/10">
+        {items.map((item) => (
+          <li class="flex items-center gap-3 px-4 py-3" data-file-item={JSON.stringify(item)}>
+            <FileText class="lucide size-4 shrink-0 text-muted-foreground" />
+            <div class="flex min-w-0 flex-1 flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3 text-sm">
+                <span class="truncate">{item.name}</span>
+                <span class="shrink-0 text-xs text-muted-foreground tabular-nums">{status(item)}</span>
+              </div>
+              {item.error ? (
+                <p class="text-xs text-destructive">{item.error}</p>
+              ) : item.progress !== undefined && item.progress < 1 ? (
+                <Progress value={item.progress * 100} class="h-1" aria-label={`Uploading ${item.name}`} />
+              ) : null}
+            </div>
+            <Button variant="ghost" size="icon-sm" aria-label={`Remove ${item.name}`} data-file-remove>
+              <X class="lucide" />
+            </Button>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>
+
+<script>
+  import { mountEach } from "@hmziq/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='file-drop']", (root) => {
+    const zone = root.querySelector<HTMLLabelElement>("[data-file-zone]");
+    const input = root.querySelector<HTMLInputElement>("[data-file-input]");
+    if (!zone || !input) return;
+
+    const take = (list: FileList | null | undefined) => {
+      if (list?.length) root.dispatchEvent(new CustomEvent("file-drop", { bubbles: true, detail: { files: [...list] } }));
+    };
+    const onDragOver = (event: DragEvent) => {
+      event.preventDefault();
+      zone.toggleAttribute("data-over", true);
+    };
+    const onDragLeave = () => zone.toggleAttribute("data-over", false);
+    const onDrop = (event: DragEvent) => {
+      event.preventDefault();
+      zone.toggleAttribute("data-over", false);
+      take(event.dataTransfer?.files);
+    };
+    const onChange = () => take(input.files);
+    const onClick = (event: Event) => {
+      const row = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-file-item]");
+      if (!row || !(event.target as HTMLElement).closest("[data-file-remove]")) return;
+      root.dispatchEvent(new CustomEvent("file-remove", { bubbles: true, detail: { item: JSON.parse(row.dataset.fileItem ?? "null") } }));
+    };
+
+    zone.addEventListener("dragover", onDragOver);
+    zone.addEventListener("dragleave", onDragLeave);
+    zone.addEventListener("drop", onDrop);
+    input.addEventListener("change", onChange);
+    root.addEventListener("click", onClick);
+    return () => {
+      zone.removeEventListener("dragover", onDragOver);
+      zone.removeEventListener("dragleave", onDragLeave);
+      zone.removeEventListener("drop", onDrop);
+      input.removeEventListener("change", onChange);
+      root.removeEventListener("click", onClick);
+    };
+  });
+</script>

@@ -1,5 +1,5 @@
 {
-  "$comment": "Props each piece renders with in check:markup and check:visual. Keys are roster names from scripts/pieces.json; both kits render the same props. `slots` holds HTML for the default slot (Svelte children) and named slots (Svelte snippets); `functions` holds JavaScript sources for function props. Every piece with a shared props type needs an entry.",
+  "$comment": "Props each piece renders with in check:markup and check:visual. Keys are roster names from scripts/pieces.json; both kits render the same props. `slots` holds HTML for the default slot (Svelte children) and named slots (Svelte snippets); `functions` holds JavaScript sources for function props. `visual: false` leaves a piece that renders only into <head> out of check:visual. Every piece with a shared props type needs an entry.",
   "fixtures": {
     "Wordmark": {
       "props": {
@@ -91,6 +91,87 @@
       "props": {
         "text": "bun install",
         "label": "Copy"
+      }
+    },
+    "CryptoDonate": {
+      "props": {
+        "options": [
+          {
+            "id": "btc",
+            "name": "Bitcoin",
+            "ticker": "BTC",
+            "icon": {
+              "path": "M3 3h18v18H3z"
+            },
+            "routes": [
+              {
+                "chain": {
+                  "id": "bitcoin",
+                  "name": "Bitcoin",
+                  "icon": {
+                    "path": "M3 3h18v18H3z"
+                  },
+                  "family": "bitcoin",
+                  "network": "bitcoin:mainnet",
+                  "explorer": "https://mempool.space/tx/"
+                },
+                "address": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+                "decimals": 8,
+                "uri": "bitcoin:bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq"
+              }
+            ]
+          },
+          {
+            "id": "usdt",
+            "name": "Tether",
+            "ticker": "USDT",
+            "icon": {
+              "path": "M2 2h20v20H2z"
+            },
+            "routes": [
+              {
+                "chain": {
+                  "id": "ethereum",
+                  "name": "Ethereum",
+                  "icon": {
+                    "path": "M4 4h16v16H4z"
+                  },
+                  "family": "evm",
+                  "chainId": 1,
+                  "native": "ETH",
+                  "explorer": "https://etherscan.io/tx/",
+                  "rpc": [
+                    "https://ethereum-rpc.publicnode.com"
+                  ]
+                },
+                "address": "0x52908400098527886E0F7030069857D2E4169EE7",
+                "token": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                "decimals": 6,
+                "uri": "ethereum:0xdAC17F958D2ee523a2206206994597C13D831ec7@1/transfer?address=0x52908400098527886E0F7030069857D2E4169EE7"
+              },
+              {
+                "chain": {
+                  "id": "tron",
+                  "name": "Tron",
+                  "icon": {
+                    "path": "M5 5h14v14H5z"
+                  },
+                  "family": "tron",
+                  "network": "mainnet",
+                  "native": "TRX",
+                  "explorer": "https://tronscan.org/#/transaction/"
+                },
+                "address": "TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7",
+                "token": "TR7NHqjeKQxGTCi8q8ZLpbmXQSsZhvYp6r",
+                "decimals": 6,
+                "uri": "TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7"
+              }
+            ]
+          }
+        ],
+        "coin": "usdt",
+        "chain": "tron",
+        "note": "Coin not listed? Email hello@example.com."
       }
     },
     "InlineCode": {
@@ -214,7 +295,8 @@
         "url": "https://example.com/pricing",
         "pathname": "/pricing",
         "image": "/images/share.png"
-      }
+      },
+      "visual": false
     },
     "Container": {
       "props": {
@@ -1975,6 +2057,37 @@
         ]
       }
     },
+    "Checks": {
+      "props": {
+        "items": [
+          "No account needed",
+          "Works offline",
+          "Free for teams under ten"
+        ]
+      }
+    },
+    "InstallBlock": {
+      "props": {
+        "commands": [
+          [
+            "npm",
+            "npm install @hmziq/brand-svelte"
+          ],
+          [
+            "pnpm",
+            "pnpm add @hmziq/brand-svelte"
+          ],
+          [
+            "bun",
+            "bun add @hmziq/brand-svelte"
+          ]
+        ],
+        "items": [
+          "Svelte 5 runes",
+          "Tree-shaken per component"
+        ]
+      }
+    },
     "RichBlocks": {
       "props": {
         "blocks": [
@@ -2141,6 +2254,101 @@
       "props": {
         "state": "on",
         "color": "var(--primary)"
+      }
+    },
+    "MaterialCard": {
+      "props": {
+        "title": "Copper sweep finish",
+        "eyebrow": "Material",
+        "href": "/materials/copper-sweep",
+        "named": true
+      },
+      "slots": {
+        "body": "<span>Warm metal with a slow sweep of light across the surface.</span>",
+        "footer": "<span>Read the finish notes</span>"
+      }
+    },
+    "MaterialStage": {
+      "props": {
+        "preset": "copper-sweep",
+        "title": "Product screen",
+        "padding": "md",
+        "named": true
+      },
+      "slots": {
+        "default": "<p>Ship notes stay inside the frame.</p><ul><li>Lattice</li><li>Ring</li></ul>"
+      }
+    },
+    "CommandPalette": {
+      "props": {
+        "modal": false,
+        "groups": [
+          {
+            "heading": "Pages",
+            "items": [
+              {
+                "id": "home",
+                "title": "Home",
+                "subtitle": "Landing page",
+                "kind": "Page",
+                "shortcut": [
+                  "g",
+                  "h"
+                ],
+                "keywords": [
+                  "start"
+                ],
+                "primary": "Open",
+                "href": "/",
+                "actions": [
+                  {
+                    "label": "Copy link",
+                    "shortcut": [
+                      "⌘",
+                      "C"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "docs",
+                "title": "Docs",
+                "subtitle": "Guides and reference",
+                "kind": "Page",
+                "href": "/docs"
+              }
+            ]
+          },
+          {
+            "heading": "Commands",
+            "items": [
+              {
+                "id": "theme",
+                "title": "Toggle theme",
+                "kind": "Command"
+              }
+            ]
+          }
+        ]
+      },
+      "slots": {
+        "context": "<p>Press <kbd>esc</kbd> to close.</p>"
+      }
+    },
+    "Bento": {
+      "props": {},
+      "slots": {
+        "default": "<div>Sync</div><div>Billing</div><div>Support</div>"
+      }
+    },
+    "RollingNumber": {
+      "props": {
+        "value": 1249.5,
+        "format": {
+          "style": "currency",
+          "currency": "USD"
+        },
+        "locale": "en-US"
       }
     },
     "ThemeToggle": {
@@ -2563,6 +2771,48 @@
         "align": "right"
       }
     },
+    "PersonCard": {
+      "props": {
+        "name": "Ada Lovelace",
+        "role": "Engineer",
+        "bio": "Writes notes on the analytical engine.",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/ada",
+            "icon": {
+              "path": "M0 0h24v24H0z"
+            }
+          }
+        ]
+      }
+    },
+    "FileDrop": {
+      "props": {
+        "label": "Upload files",
+        "hint": "PDF or PNG, up to 10 MB",
+        "accept": "application/pdf,image/png",
+        "items": [
+          {
+            "id": "a",
+            "name": "brand-guide.pdf",
+            "size": 2411520
+          },
+          {
+            "id": "b",
+            "name": "logo-mark.png",
+            "size": 48210,
+            "progress": 0.4
+          },
+          {
+            "id": "c",
+            "name": "invoice-2026.pdf",
+            "size": 90112,
+            "error": "This file is too large for this upload."
+          }
+        ]
+      }
+    },
     "ConsentBanner": {
       "props": {
         "title": "Cookies",
@@ -2583,6 +2833,77 @@
         "variant": "card",
         "floating": true,
         "storageKey": "fixture-consent"
+      }
+    },
+    "CommentThread": {
+      "props": {
+        "label": "Comments",
+        "comments": [
+          {
+            "id": "1",
+            "name": "Ada Lovelace",
+            "at": "2 days ago",
+            "body": "The launch notes read well. Can we link the changelog?",
+            "author": true,
+            "replies": [
+              {
+                "id": "2",
+                "name": "Grace Hopper",
+                "at": "1 day ago",
+                "body": "Added it to the second paragraph."
+              }
+            ]
+          },
+          {
+            "id": "3",
+            "name": "Alan Turing",
+            "at": "3 hours ago",
+            "body": "Short and clear. Ship it."
+          }
+        ]
+      }
+    },
+    "NotificationList": {
+      "props": {
+        "label": "Notifications",
+        "items": [
+          {
+            "id": "n1",
+            "title": "Release 2.4 is live",
+            "body": "Faster builds and a new theme token set.",
+            "at": "09:12",
+            "day": "Today",
+            "unread": true,
+            "href": "/releases/2-4"
+          },
+          {
+            "id": "n2",
+            "title": "Your export is ready",
+            "at": "08:40",
+            "day": "Today",
+            "unread": true
+          },
+          {
+            "id": "n3",
+            "title": "Ada Lovelace replied to your comment",
+            "body": "Thanks, that helps.",
+            "at": "17:05",
+            "day": "Yesterday"
+          }
+        ]
+      }
+    },
+    "LineTabs": {
+      "props": {
+        "label": "Project sections",
+        "value": "overview"
+      },
+      "functions": {
+        "tabs": "[{ value: \"overview\", label: \"Overview\", count: 3, content: ($$renderer) => { $$renderer.push(\"<p>Shipping notes for this release.</p>\"); } }, { value: \"activity\", label: \"Activity\", content: ($$renderer) => { $$renderer.push(\"<p>Two people reviewed the draft today.</p>\"); } }]"
+      },
+      "slots": {
+        "overview": "<p>Shipping notes for this release.</p>",
+        "activity": "<p>Two people reviewed the draft today.</p>"
       }
     },
     "ProductHero": {
@@ -4086,6 +4407,25 @@
         "rule": true
       }
     },
+    "SitePage": {
+      "props": {
+        "title": "Plans for every team",
+        "accent": "every team",
+        "lede": "Pick a plan, then talk to us if you need more.",
+        "note": "Updated May 20, 2026",
+        "layout": "split",
+        "back": {
+          "label": "Back to home",
+          "href": "/"
+        }
+      },
+      "slots": {
+        "default": "<p>Every plan includes the full kit and updates.</p><ul><li>Small teams</li><li>Large teams</li></ul>",
+        "aside": "<h2>Questions</h2><p>See the <a href=\"/faq\">FAQ</a> first.</p>",
+        "actions": "<a href=\"/contact\">Talk to us</a>",
+        "after": "<p>Prices exclude tax.</p>"
+      }
+    },
     "BackLink": {
       "props": {
         "href": "/blog"
@@ -4168,7 +4508,27 @@
       }
     },
     "ThemeInit": {
+      "props": {},
+      "visual": false
+    },
+    "BrandDevCheck": {
       "props": {}
+    },
+    "SiteLayout": {
+      "props": {
+        "head": {
+          "title": "Pricing",
+          "description": "Plans for every team.",
+          "url": "https://example.com/pricing",
+          "pathname": "/pricing"
+        },
+        "path": "/pricing",
+        "rhythm": "page"
+      },
+      "slots": {
+        "default": "<h1>Pricing</h1><p>Plans for every team.</p><a href=\"/contact\">Contact</a>",
+        "after": "<p>Consent placeholder.</p>"
+      }
     }
   }
 }

@@ -1,28 +1,12 @@
 ---
 import { cn } from "#brand/utils.ts";
-import type { Link, Root } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
+import type { SitePageProps } from "@hmziq/brand-core/props";
 import Section from "./section.astro";
 import PageIntro from "./page-intro.astro";
 import BackLink from "./back-link.astro";
 
-type Props = Root<
-  "section",
-  {
-    /** The page's h1, first on the page: nothing sits above it. */
-    title: string;
-    /** The part of the title in oxide. */
-    accent?: string;
-    /** The paragraph under the title. */
-    lede?: string;
-    /** One small line under the lede ("Updated May 20, 2026"). */
-    note?: string;
-    size?: "title" | "headline";
-    /** "stack": the words, then the body. "split": the words and body on the left, the aside on the right from lg up (a contact page). */
-    layout?: "stack" | "split";
-    /** A link back, at the end of the body over a line. */
-    back?: Link;
-  }
->;
+type Props = Root<"section", SitePageProps>;
 
 const { title, accent, lede, note, size = "title", layout = "stack", back, class: className, ...rest } = Astro.props;
 

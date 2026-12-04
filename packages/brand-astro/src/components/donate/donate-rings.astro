@@ -1,0 +1,34 @@
+---
+import { cn } from "#brand/utils.ts";
+import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";
+
+interface Props {
+  seed: string;
+  color?: string;
+  class?: string;
+}
+
+const { seed, color = "var(--primary)", class: className } = Astro.props;
+
+const list = arcs(rng(hash(seed) + 23), {
+  cx: 100,
+  cy: 0,
+  radii: Array.from({ length: 9 }, (_, i) => 11 + i * 11),
+  accent: 3 + (hash(seed) % 3),
+  accentGap: 0.5,
+  gap: [0.1, 0.3],
+}).map((a) => ({ ...a, angle: a.rotate, head: ((Number(a.dash.split(" ")[0]) / a.r) * 180) / Math.PI }));
+---
+
+<svg data-slot="donate-rings" viewBox="0 0 100 100" aria-hidden="true" class={cn("pointer-events-none absolute top-0 right-0 h-auto w-[70%] [&_*]:transition-[transform,stroke-dasharray,stroke,stroke-width,opacity] [&_*]:duration-700 [&_*]:ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:[&_*]:transition-none", className)}>
+  {
+    list.map((a) => (
+      <g style={`transform: rotate(${a.angle}deg); transform-origin: 100px 0px`}>
+        <circle cx="100" cy="0" r={a.r} fill="none" stroke-linecap="round" style={`stroke: ${a.accent ? color : "var(--line)"}; stroke-width: ${a.accent ? 1 : 0.5}; stroke-dasharray: ${a.dash}`}></circle>
+        <g style={`transform: rotate(${a.head}deg); transform-origin: 100px 0px`}>
+          <circle cx={100 + a.r} cy="0" r="1.8" fill={color} style={`opacity: ${a.accent ? 1 : 0}`}></circle>
+        </g>
+      </g>
+    ))
+  }
+</svg>

@@ -11,6 +11,7 @@
  */
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
+import type { SiteLayoutProps } from "@hmziq/brand-core/props";
 import NavBar, { type Props as NavBarProps } from "#brand/components/nav-bar.astro";
 import SiteFooter, { type Props as SiteFooterProps } from "#brand/components/site-footer.astro";
 import SiteHead, { type Props as SiteHeadProps } from "./site-head.astro";
@@ -22,27 +23,9 @@ const rhythms = {
   flush: "flex flex-col",
 } as const;
 
-export type Props = {
-  /** The page's head: title, description, image and the rest of SiteHead's props. */
-  head: SiteHeadProps;
-  /** The page's path, for the current nav link. Default: this page's URL. */
-  path?: string;
-  /** Space between sections: landing (the most), page (inner pages), flush (none: the page sets it). */
-  rhythm?: keyof typeof rhythms;
-  /** NavBar props over the site config. false: no header. */
-  nav?: Partial<NavBarProps> | false;
-  /** SiteFooter props over the site config. false: no footer. */
-  footer?: Partial<SiteFooterProps> | false;
+export type Props = SiteLayoutProps & {
   /** The theme class the page is served with, before the runtime applies the stored choice. Default: the site config's. */
   theme?: "dark" | "light";
-  /** @deprecated Use `nav.wordmark`. */
-  site?: string;
-  /** @deprecated Use `nav.maker`. */
-  maker?: string;
-  /** @deprecated Use `rhythm`. */
-  layout?: "landing" | "page";
-  /** @deprecated Classes for <main>; prefer `rhythm`. */
-  mainClassName?: string;
 };
 
 const {

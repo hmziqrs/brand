@@ -101,6 +101,7 @@ function visitElement(node: Node, hidden: boolean, out: Lists): void {
 	if (SKIPPED.has(tag)) return;
 	const attrs = attributes(node.attrs ?? []);
 
+	if (tag === "dialog" && !attrs.has("open")) return;
 	const name = attrs.get("data-slot") ?? attrs.get("data-part");
 	if (name !== undefined && STOCK_CLOSED.test(name)) return;
 	if (name !== undefined && STOCK_CONTROL[name]) {

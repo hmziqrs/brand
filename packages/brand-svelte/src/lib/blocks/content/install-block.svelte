@@ -3,12 +3,13 @@
 	import Segmented from "$brand/components/segmented.svelte";
 	import CommandBar from "$brand/components/command-bar.svelte";
 	import Checks from "./checks.svelte";
+	import type { InstallBlockProps } from "@hmziq/brand-core/props";
 
 	let {
 		commands,
 		items,
 		class: className,
-	}: { commands: readonly (readonly [manager: string, command: string])[]; items: string[]; class?: string } = $props();
+	}: InstallBlockProps & { class?: string } = $props();
 
 	let pm = $state<string | null>(null);
 	const current = $derived(commands.find(([manager]) => manager === pm) ?? commands[0]);

@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	export type DropItem = { id: string; name: string; size: number; progress?: number; error?: string };
+	import type { DropItem } from "@hmziq/brand-core/data";
+	export type { DropItem };
 </script>
 
 <script lang="ts">
@@ -9,6 +10,7 @@
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Progress } from "$brand/ui/progress/index.js";
+	import type { FileDropProps } from "@hmziq/brand-core/props";
 
 	let {
 		label = "Upload files",
@@ -20,12 +22,7 @@
 		onfiles,
 		onremove,
 		class: className,
-	}: {
-		label?: string;
-		accept?: string;
-		hint?: string;
-		multiple?: boolean;
-		items?: DropItem[];
+	}: FileDropProps & {
 		onfiles?: (files: File[]) => void;
 		onremove?: (item: DropItem) => void;
 		class?: string;

@@ -8,6 +8,7 @@
 	import { Input } from "$brand/ui/input/index.js";
 	import type { DonateOption, DonateRoute } from "../crypto-chains.js";
 	import { shortAddress } from "../crypto-donate.svelte.js";
+	import { familyName, payLink, sendSteps } from "@hmziq/brand-core/donate/state";
 	import { discoverWallets, famousWallets, fromUnits, toUnits, txUrl, walletError, type DonateWallet, type SendStep } from "../crypto-wallets.js";
 
 	let { coin, route, class: className }: { coin: DonateOption; route: DonateRoute; class?: string } = $props();
@@ -17,8 +18,6 @@
 		| { kind: "busy"; step: SendStep; hash?: string }
 		| { kind: "sent"; hash: string; amount: string; confirmed?: boolean }
 		| { kind: "error"; text: string };
-
-	const familyName = { evm: "EVM", solana: "Solana", tron: "Tron", bitcoin: "Bitcoin" } as const;
 
 	let all = $state<DonateWallet[]>([]);
 	let walletId = $state<string>();
@@ -30,15 +29,8 @@
 	const wallets = $derived(all.filter((w) => w.family === family && w.supports(route)));
 	const wallet = $derived(wallets.find((w) => w.id === walletId) ?? wallets[0]);
 	const busy = $derived(status.kind === "busy");
-	const link = $derived(/^[a-z][a-z0-9+.-]*:/i.test(route.uri) ? route.uri : undefined);
-	const steps = $derived(
-		[
-			{ id: "connect" as const, label: `Connect ${wallet?.name ?? "your wallet"}` },
-			family === "evm" && { id: "network" as const, label: `Switch to ${route.chain.name}` },
-			{ id: "confirm" as const, label: "Approve the payment in the wallet" },
-			wallet?.confirm && { id: "chain" as const, label: `Wait for ${route.chain.name} to include it` },
-		].filter((s) => !!s),
-	);
+	const link = $derived(payLink(route));
+	const steps = $derived(sendSteps(family, wallet, route.chain.name));
 
 	$effect(() => discoverWallets((list) => (all = list)));
 

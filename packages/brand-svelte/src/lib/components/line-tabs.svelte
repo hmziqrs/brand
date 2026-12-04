@@ -2,10 +2,10 @@
 	import { Tabs } from "bits-ui";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { LineTab } from "@hmziq/brand-core/data";
+	import type { LineTabsProps } from "@hmziq/brand-core/props";
 
-	type Tab = { value: string; label: string; count?: number; content: Snippet };
-
-	let { tabs, value = $bindable(tabs[0]?.value ?? ""), label, class: className }: { tabs: Tab[]; value?: string; label: string; class?: string } = $props();
+	let { tabs, value = $bindable(tabs[0]?.value ?? ""), label, class: className }: Omit<LineTabsProps, "tabs"> & { tabs: (LineTab & { content: Snippet })[]; class?: string } = $props();
 </script>
 
 <Tabs.Root bind:value data-slot="line-tabs" class={cn("flex flex-col gap-6", className)}>

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
+	import type { ChecksProps } from "@hmziq/brand-core/props";
 
-	let { items }: { items: string[] } = $props();
+	let { items }: ChecksProps = $props();
 </script>
 
 <ul data-slot="checks" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
