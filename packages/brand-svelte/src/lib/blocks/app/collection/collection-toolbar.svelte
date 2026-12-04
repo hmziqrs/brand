@@ -89,7 +89,7 @@
 						aria-label={search.label}
 						placeholder={search.placeholder ?? "Search…"}
 						enterkeyhint="search"
-						class="peer pl-8 pr-8"
+						class="peer pl-8 pr-8 h-11 md:text-base text-foreground focus-visible:border-outline focus-visible:ring-outline/50 focus-visible:transition-none"
 						onkeydown={onInputKeydown}
 					/>
 					<button

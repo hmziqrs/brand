@@ -94,6 +94,7 @@ const hasActions = Astro.slots.has("actions");
   };
 
   const paint = (parts: Parts) => {
+    if (parts.rows.length === 0) return;
     const selection = selectionOf(parts);
     const count = selection.length;
     if (parts.count) parts.count.textContent = `${count} selected`;

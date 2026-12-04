@@ -81,7 +81,7 @@
 			{@const rows = g.rows.filter(([, ...cells]) => !only || differs(cells))}
 			{#if rows.length}
 				<div role="rowgroup" class="mt-10">
-					<div role="row" class={cn("flex items-center gap-3 border-b border-foreground/70 pb-3", type.label)}>
+					<div role="row" class={cn("flex items-center gap-3 border-b border-foreground/70 pb-3", type.label, "text-foreground")}>
 						<span role="rowheader" class="flex items-center gap-3"><span aria-hidden="true" class="size-2 bg-primary"></span>{g.name}</span>
 					</div>
 					{#each rows as [label, ...cells] (label)}

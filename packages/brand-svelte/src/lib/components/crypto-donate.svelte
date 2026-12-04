@@ -53,7 +53,7 @@
 {#snippet head(big = false)}
 	<p class={type.kicker}>{kicker}</p>
 	<h3 class={cn("mt-5 font-medium", big ? "text-4xl leading-[1.02] tracking-[-0.04em] md:text-5xl" : "text-3xl leading-tight tracking-[-0.03em]")}>{title}</h3>
-	<p class={cn("mt-3 max-w-[34rem] leading-snug text-foreground/85", big ? "text-lg" : "text-base")}>{intro}</p>
+	<p class={cn("mt-3 max-w-[34rem] text-foreground/85", big ? "text-lg" : "text-base", "leading-snug")}>{intro}</p>
 {/snippet}
 
 {#snippet noteLine()}

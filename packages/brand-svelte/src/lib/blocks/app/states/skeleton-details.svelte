@@ -11,11 +11,9 @@
 
 <div data-slot="skeleton-details" class={cn("flex flex-col divide-y divide-border", className)} aria-hidden="true">
 	{#each Array.from({ length: rows }) as _}
-		<!-- DetailList's own row classes, so the skeleton stacks below `sm` exactly where the real rows will.
-		-->
-		<div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-			<Skeleton class="h-5 w-40 shrink-0" />
-			<Skeleton class="h-5 w-44" />
+		<div class="flex items-center justify-between gap-6 py-4">
+			<Skeleton class="h-4 w-28 shrink-0" />
+			<Skeleton class="h-4 w-44" />
 		</div>
 	{/each}
 </div>

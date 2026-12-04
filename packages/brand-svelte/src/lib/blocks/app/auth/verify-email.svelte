@@ -90,7 +90,7 @@
 					{#snippet children({ cells })}
 						<InputOTPGroup>
 							{#each cells as cell, at (at)}
-								<InputOTPSlot {cell} />
+								<InputOTPSlot {cell} class="size-11 text-base" />
 							{/each}
 						</InputOTPGroup>
 					{/snippet}

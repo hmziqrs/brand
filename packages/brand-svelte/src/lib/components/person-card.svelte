@@ -5,7 +5,7 @@
 
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import * as Avatar from "$brand/ui/avatar/index.js";
+	import { Avatar as AvatarPrimitive } from "bits-ui";
 	import BrandIcon from "./brand-icon.svelte";
 
 	import type { PersonCardProps } from "@hmziq/brand-core/props";
@@ -15,11 +15,15 @@
 	const initials = $derived(name.split(" ").map((w) => w[0]).join("").slice(0, 2));
 </script>
 
-{#snippet avatar(size: "default" | "lg")}
-	<Avatar.Root {size} class={size === "lg" ? "size-14" : undefined}>
-		{#if src}<Avatar.Image {src} alt={name} />{/if}
-		<Avatar.Fallback class="bg-transparent font-medium ring-1 ring-foreground/15">{initials}</Avatar.Fallback>
-	</Avatar.Root>
+{#snippet avatar(size: "sm" | "lg")}
+	<AvatarPrimitive.Root>
+		{#snippet child({ props })}
+			<span {...props} data-slot="avatar" class={size === "lg" ? "relative inline-flex size-14 overflow-hidden rounded-full border-2 border-border bg-muted text-base text-foreground" : "relative inline-flex h-8 w-8 overflow-hidden rounded-full border-2 border-border bg-muted text-xs text-foreground"}>
+				{#if src}<AvatarPrimitive.Image data-slot="avatar-image" class="relative z-1 h-full w-full object-cover" {src} alt={name} />{/if}
+				<AvatarPrimitive.Fallback data-slot="avatar-fallback" class="absolute inset-0.5 flex items-center justify-center rounded-full bg-transparent font-medium ring-1 ring-foreground/15">{initials}</AvatarPrimitive.Fallback>
+			</span>
+		{/snippet}
+	</AvatarPrimitive.Root>
 {/snippet}
 
 {#snippet socials()}
@@ -39,7 +43,7 @@
 	</article>
 {:else}
 	<div data-slot="person-card" class={cn("flex items-center gap-3", className)}>
-		{@render avatar("default")}
+		{@render avatar("sm")}
 		<div class="flex min-w-0 flex-1 flex-col"><span class="truncate text-sm font-medium">{name}</span><span class="truncate text-sm text-muted-foreground">{role}</span></div>
 		{@render socials()}
 	</div>

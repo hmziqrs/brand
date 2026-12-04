@@ -6,6 +6,7 @@
 	import { cn } from "$brand/utils.js";
 	import type { ForgotPasswordFormProps } from "@hmziq/brand-core/props";
 	import AuthField from "./auth-field.svelte";
+	import { authFieldClass } from "./field-class.js";
 	import type { FormResult } from "./types.js";
 
 	let {
@@ -63,6 +64,7 @@
 
 	<AuthField label="Email" for="email" error={emailError}>
 		<Input
+			class={authFieldClass}
 			id="email"
 			name="email"
 			type="email"

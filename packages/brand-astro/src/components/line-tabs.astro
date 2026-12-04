@@ -43,7 +43,7 @@ const items = tabs.map((t, i) => ({ ...t, tab: `${uid}-tab-${i}`, panel: `${uid}
         tabindex="0"
         data-value={t.value}
         data-state={t.selected ? "active" : "inactive"}
-        class="text-sm flex-1 outline-none"
+        class="outline-none"
       >
         <slot name={t.value} />
       </div>

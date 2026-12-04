@@ -62,9 +62,9 @@
 	</li>
 {/snippet}
 
-{#snippet rows(extra?: string)}
+{#snippet rows()}
 	{#each release.groups as [kind, items] (kind)}
-		<div data-group={kind} class={cn("grid items-start gap-x-4 gap-y-2 md:grid-cols-[6rem_minmax(0,1fr)]", extra)}>
+		<div data-group={kind} class="grid items-start gap-x-4 gap-y-2 group-data-[variant=summary]/notes:mt-4 md:grid-cols-[6rem_minmax(0,1fr)]">
 			<span class="pt-1">
 				<KindTag {kind} />
 			</span>
@@ -79,7 +79,7 @@
 	<div data-slot="release-notes" data-variant={variant} data-open={open || undefined} class={cn(summary ? "group/notes mt-3" : "group/notes mt-4 flex flex-col gap-4", className)}>
 		<p data-release-summary hidden={!summary || open} class="max-w-[46rem] text-sm leading-relaxed text-foreground/80 [overflow-wrap:anywhere]">{short}</p>
 		<div data-release-rest hidden={summary && !open} class="contents">
-			{@render rows(summary ? "mt-4" : undefined)}
+			{@render rows()}
 		</div>
 		<button
 			type="button"

@@ -6,6 +6,7 @@
 	import { cn } from "$brand/utils.js";
 	import type { HTMLInputAttributes } from "svelte/elements";
 	import type { PasswordInputProps } from "@hmziq/brand-core/props";
+	import { authFieldClass } from "./field-class.js";
 
 	let {
 		ref = $bindable(null),
@@ -18,7 +19,13 @@
 </script>
 
 <div data-slot="password-input" class={cn("relative", className)}>
-	<Input bind:ref bind:value type={shown ? "text" : "password"} class="pr-10" {...rest} />
+	<Input
+		bind:ref
+		bind:value
+		type={shown ? "text" : "password"}
+		class={`pr-10 ${authFieldClass}`}
+		{...rest}
+	/>
 	<Button
 		type="button"
 		variant="ghost"

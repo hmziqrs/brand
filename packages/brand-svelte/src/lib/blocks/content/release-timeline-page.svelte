@@ -77,7 +77,7 @@
 			{@const pic = folded || !picture ? undefined : pictures[r.v]}
 			<div class={cn(pic && "grid items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]")}>
 				<div class="min-w-0">
-					<PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate fold={folded} bind:open={opened[r.v]} {spots} full={full(r.v)} bind:spot />
+					<PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate fold={folded} bind:open={() => opened[r.v] ?? false, (value) => (opened[r.v] = value)} {spots} full={full(r.v)} bind:spot />
 				</div>
 				{#if pic && picture}
 					<ReleasePicture tag={pic.tag} caption={pic.caption} drawing={pic.drawing} class="lg:sticky lg:top-24">

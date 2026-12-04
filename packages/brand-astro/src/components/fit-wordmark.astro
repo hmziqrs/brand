@@ -19,6 +19,7 @@ const { name, max = 360, class: className } = Astro.props;
 
 <script>
   import { mountEach } from "@hmziq/brand-core/page";
+  import { onThemeChange } from "@hmziq/brand-core/motion/canvas";
 
   mountEach<HTMLElement>("[data-slot='fit-wordmark']", (root) => {
     const probe = root.querySelector<HTMLElement>("[data-fit-probe]");
@@ -40,9 +41,11 @@ const { name, max = 360, class: className } = Astro.props;
     document.fonts?.ready.then(measure);
     const ro = new ResizeObserver(apply);
     ro.observe(root);
+    const offTheme = onThemeChange(measure);
     return () => {
       alive = false;
       ro.disconnect();
+      offTheme();
     };
   });
 </script>

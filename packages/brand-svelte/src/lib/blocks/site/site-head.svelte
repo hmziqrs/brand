@@ -62,8 +62,8 @@
 	);
 </script>
 
+{#if theme}<ThemeInit />{/if}
 <svelte:head>
-	{#if theme}<ThemeInit />{/if}
 	<title>{head.title}</title>
 	{#each head.tags as item, i (i)}
 		<svelte:element this={item.tag} {...item.attrs} />

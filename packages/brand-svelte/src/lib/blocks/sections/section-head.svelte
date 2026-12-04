@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as recipes from "@hmziq/brand-core/recipes";
 	import { focusRing, type } from "@hmziq/brand-core/recipes";
 	import type { SectionHeadProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
@@ -42,25 +43,24 @@
 		className,
 	)}
 >
-	<div class={cn("min-w-0", layout === "center" && "flex flex-col items-center")}>
+	<div class={cn("flex min-w-0 flex-col gap-4", layout === "center" && "items-center")}>
 		{#if kicker}<p class={type.kicker}>{kicker}</p>{/if}
 		<svelte:element
 			this={as ?? (size === "lg" ? "h2" : "h3")}
 			{id}
 			class={cn(
-				size === "lg" ? "text-title" : "text-section",
-				"font-medium text-balance",
-				kicker && "mt-4",
+				size === "lg" ? recipes.type.section : "text-2xl font-medium text-balance",
 				layout === "center" && "max-w-[18ch]",
 				titleClass,
 			)}
 		>
 			{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}
 		</svelte:element>
+		{#if lede && layout !== "split"}<p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
 	</div>
-	{#if lede || aside || more}
+	{#if (lede && layout === "split") || aside || more}
 		<div class={cn("flex min-w-0 flex-col items-start gap-5", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
-			{#if lede}<p class={cn("max-w-[46ch] text-lg leading-snug text-foreground", size === "lg" && "md:text-xl")}>{lede}</p>{/if}
+			{#if lede && layout === "split"}<p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
 			{@render aside?.()}
 			{#if more}
 				<a

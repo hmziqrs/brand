@@ -28,7 +28,7 @@
 			<CornerRings seed={data.seed} quiet class="-z-10 w-[55%] opacity-70" />
 			<div class="my-auto w-[min(62%,17rem)]" data-line-art-host>
 				{#each data.steps as s, i (s.n)}
-					<div data-book-step={i} hidden={i !== at}>
+					<div data-book-step={i} class={i !== at ? "hidden" : undefined}>
 						<Book title={s.doc.title} eyebrow={data.eyebrow} note={s.meta.join(" · ")} tone={s.doc.tone} bind:turned label="Turn it over">
 							{#snippet art()}<span class="relative block aspect-[16/10]"><LineArt kind={s.doc.art} /></span>{/snippet}
 							{#snippet back()}

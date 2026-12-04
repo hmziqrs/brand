@@ -45,7 +45,7 @@ const intro = !bare && title !== undefined;
 const Wrap = bare ? "div" : Section;
 ---
 
-<Wrap data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn(bare && "flex flex-col gap-10", className)} {...rest}>
+<Wrap data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn(bare ? "flex flex-col gap-10" : "pt-14 pb-24 md:pt-20 md:pb-32", className)} {...rest}>
   {
     intro && (
       <PageIntro title={title} accent={accent} lede={lede}>
@@ -57,10 +57,10 @@ const Wrap = bare ? "div" : Section;
       </PageIntro>
     )
   }
-  {numbers && <BigNumbers items={numbers} />}
-  {filters && <ReleaseFilters releases={releases} folds={folds} search={search} />}
+  {numbers && <BigNumbers items={numbers} class={bare ? undefined : "mt-14 md:mt-20"} />}
+  {filters && <ReleaseFilters releases={releases} folds={folds} search={search} class={bare ? undefined : "mt-14 md:mt-16"} />}
 
-  <div class="flex flex-col">
+  <div class={bare ? undefined : filters ? "mt-12" : "mt-14 md:mt-20"}>
     <ReleaseTimeline releases={releases} rail latest={latest?.v}>
       {(r: Release, i: number) => {
         const folded = i >= open;

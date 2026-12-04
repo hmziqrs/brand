@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { FitWordmarkProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
+	import { onThemeChange } from "@hmziq/brand-core/motion/canvas";
 	import Wordmark from "./wordmark.svelte";
 
 	let {
@@ -23,8 +24,10 @@
 		};
 		measure();
 		document.fonts?.ready.then(measure);
+		const offTheme = onThemeChange(measure);
 		return () => {
 			alive = false;
+			offTheme();
 		};
 	});
 

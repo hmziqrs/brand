@@ -107,7 +107,7 @@
 							<span class="text-sm font-medium">{k.label}</span>
 							<span class="text-xs text-muted-foreground">{k.body}</span>
 						</span>
-						<Switch bind:checked={allowed[k.id]} size="sm" aria-label={k.label} />
+						<Switch bind:checked={() => allowed[k.id] ?? false, (value) => (allowed[k.id] = value)} size="sm" aria-label={k.label} />
 					</li>
 				{/each}
 			</ul>

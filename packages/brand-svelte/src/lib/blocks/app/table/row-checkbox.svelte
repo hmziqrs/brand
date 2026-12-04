@@ -16,11 +16,13 @@
 	} = $props();
 </script>
 
-<Checkbox
-	data-slot="row-checkbox"
-	{checked}
-	onCheckedChange={(next) => onCheckedChange(next)}
-	aria-label={label}
-	class={cn(className)}
-	{...rest}
-/>
+<span class="relative inline-flex align-middle">
+	<Checkbox
+		data-slot="row-checkbox"
+		{checked}
+		onCheckedChange={(next) => onCheckedChange(next)}
+		aria-label={label}
+		class={cn("bg-background dark:bg-background transition-colors", className)}
+		{...rest}
+	/>
+</span>

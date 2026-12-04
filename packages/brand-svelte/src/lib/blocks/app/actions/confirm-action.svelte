@@ -7,6 +7,7 @@
 	import { toast } from "svelte-sonner";
 	import type { Snippet } from "svelte";
 	import type { FormResult } from "$brand/blocks/app/auth/types.js";
+	import { authFieldClass } from "$brand/blocks/app/auth/field-class.js";
 	import type { ConfirmActionProps } from "@hmziq/brand-core/props";
 
 	let {
@@ -109,6 +110,7 @@
 					</label>
 					<Input
 						bind:ref={inputRef}
+						class={authFieldClass}
 						id="confirm-action-word"
 						bind:value={typed}
 						autocomplete="off"

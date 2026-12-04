@@ -7,6 +7,7 @@
 	import { Input } from "$brand/ui/input/index.js";
 	import { cn } from "$brand/utils.js";
 	import AuthField from "./auth-field.svelte";
+	import { authFieldClass } from "./field-class.js";
 	import PasswordInput from "./password-input.svelte";
 	import ProviderButtons from "./provider-buttons.svelte";
 	import type { FormResult, PasswordRule, Provider } from "./types.js";
@@ -75,6 +76,7 @@
 
 	<AuthField label="Name" for="name" error={nameError}>
 		<Input
+			class={authFieldClass}
 			id="name"
 			name="name"
 			bind:value={name}
@@ -88,6 +90,7 @@
 
 	<AuthField label="Email" for="email" error={emailError}>
 		<Input
+			class={authFieldClass}
 			id="email"
 			name="email"
 			type="email"
