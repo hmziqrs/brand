@@ -116,6 +116,15 @@
             { "$ref": "#/$defs/astroFile" },
             { "$ref": "#/$defs/notYet" }
           ]
+        },
+        "decision": {
+          "description": "Why this piece stays in one kit on purpose.",
+          "type": "string",
+          "minLength": 1
+        },
+        "pattern": {
+          "description": "A story-only pattern: svelteFile is a .stories.svelte file and there is no component.",
+          "const": true
         }
       }
     }

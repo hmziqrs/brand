@@ -32,15 +32,17 @@
     {
       "name": "LogoTweaker",
       "group": "brand",
+      "decision": "Storybook tweaker, Svelte only.",
       "svelte": "custom-logo--tweaker",
       "astro": "not yet",
-      "svelteFile": "components/wordmark.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "tweakers/logo-tweaker.svelte",
+      "svelteItem": "logo-tweaker",
       "astroItem": "not yet"
     },
     {
       "name": "PresetWall",
       "group": "brand",
+      "pattern": true,
       "svelte": "custom-logo--preset-wall",
       "astro": "not yet",
       "svelteFile": "components/wordmark.stories.svelte",
@@ -285,24 +287,27 @@
     {
       "name": "LatticeTweaker",
       "group": "brand",
+      "decision": "Storybook tweaker, Svelte only.",
       "svelte": "custom-lattice--tweaker",
       "astro": "not yet",
-      "svelteFile": "tweakers/lattice.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "tweakers/lattice-tweaker.svelte",
+      "svelteItem": "lattice-tweaker",
       "astroItem": "not yet"
     },
     {
       "name": "RingTweaker",
       "group": "brand",
+      "decision": "Storybook tweaker, Svelte only.",
       "svelte": "custom-ring-motion--tweaker",
       "astro": "not yet",
-      "svelteFile": "tweakers/ring-motion.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "tweakers/ring-tweaker.svelte",
+      "svelteItem": "ring-tweaker",
       "astroItem": "not yet"
     },
     {
       "name": "RingPresets",
       "group": "brand",
+      "pattern": true,
       "svelte": "custom-ring-motion--side-by-side",
       "astro": "not yet",
       "svelteFile": "tweakers/ring-motion.stories.svelte",
@@ -537,6 +542,7 @@
     {
       "name": "Typeset",
       "group": "content",
+      "pattern": true,
       "svelte": "design-base-typeset--documentation",
       "astro": "not yet",
       "svelteFile": "styles/typeset.stories.svelte",
@@ -817,6 +823,7 @@
     {
       "name": "TableRecipe",
       "group": "app",
+      "pattern": true,
       "svelte": "app-table-recipe--recipe",
       "astro": "table-recipe",
       "svelteFile": "blocks/app/table/table-recipe.stories.svelte",
@@ -1204,19 +1211,21 @@
     {
       "name": "Checks",
       "group": "content",
+      "pending": "astro",
       "svelte": "content-checks--default",
       "astro": "not yet",
-      "svelteFile": "blocks/content/checks.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/content/checks.svelte",
+      "svelteItem": "checks",
       "astroItem": "not yet"
     },
     {
       "name": "InstallBlock",
       "group": "content",
+      "pending": "astro",
       "svelte": "content-docs-install-block--default",
       "astro": "not yet",
-      "svelteFile": "blocks/content/install-block.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "blocks/content/install-block.svelte",
+      "svelteItem": "install-block",
       "astroItem": "not yet"
     },
     {
@@ -1249,6 +1258,7 @@
     {
       "name": "Radius",
       "group": "content",
+      "pattern": true,
       "svelte": "design-base-tokens--radius",
       "astro": "not yet",
       "svelteFile": "styles/tokens.stories.svelte",
@@ -1258,6 +1268,7 @@
     {
       "name": "Shadow",
       "group": "content",
+      "pattern": true,
       "svelte": "design-base-tokens--shadow",
       "astro": "not yet",
       "svelteFile": "styles/tokens.stories.svelte",
@@ -1267,6 +1278,7 @@
     {
       "name": "Spacing",
       "group": "content",
+      "pattern": true,
       "svelte": "design-base-tokens--spacing",
       "astro": "not yet",
       "svelteFile": "styles/tokens.stories.svelte",
@@ -1276,6 +1288,7 @@
     {
       "name": "Color",
       "group": "content",
+      "pattern": true,
       "svelte": "design-base-tokens--color-functional",
       "astro": "not yet",
       "svelteFile": "styles/tokens.stories.svelte",
@@ -1285,15 +1298,17 @@
     {
       "name": "Typography",
       "group": "content",
+      "decision": "Storybook docs page, Svelte only.",
       "svelte": "design-base-tokens--typography-font-family",
       "astro": "not yet",
-      "svelteFile": "styles/tokens.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "docs/typography.svelte",
+      "svelteItem": "typography",
       "astroItem": "not yet"
     },
     {
       "name": "BrandDocs",
       "group": "brand",
+      "pattern": true,
       "svelte": "brand--introduction",
       "astro": "not yet",
       "svelteFile": "docs/brand.stories.svelte",
@@ -1303,6 +1318,7 @@
     {
       "name": "AspectRatio",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-aspectratio--default",
       "astro": "not yet",
       "svelteFile": "ui/aspect-ratio/aspect-ratio.stories.svelte",
@@ -1322,6 +1338,7 @@
     {
       "name": "Collapsible",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-collapsible--default",
       "astro": "not yet",
       "svelteFile": "ui/collapsible/collapsible.stories.svelte",
@@ -1331,6 +1348,7 @@
     {
       "name": "Empty",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-empty--default",
       "astro": "not yet",
       "svelteFile": "ui/empty/empty.stories.svelte",
@@ -1360,6 +1378,7 @@
     {
       "name": "Spinner",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-spinner--with-button",
       "astro": "not yet",
       "svelteFile": "ui/spinner/spinner.stories.svelte",
@@ -1369,6 +1388,7 @@
     {
       "name": "Toggle",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-toggle--default",
       "astro": "not yet",
       "svelteFile": "ui/toggle/toggle.stories.svelte",
@@ -1378,6 +1398,7 @@
     {
       "name": "ToggleGroup",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-togglegroup--default",
       "astro": "not yet",
       "svelteFile": "ui/toggle-group/toggle-group.stories.svelte",
@@ -1387,6 +1408,7 @@
     {
       "name": "Accordion",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-accordion--default",
       "astro": "not yet",
       "svelteFile": "ui/accordion/accordion.stories.svelte",
@@ -1396,6 +1418,7 @@
     {
       "name": "Carousel",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-carousel--default",
       "astro": "not yet",
       "svelteFile": "ui/carousel/carousel.stories.svelte",
@@ -1405,6 +1428,7 @@
     {
       "name": "HoverCard",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-hovercard--default",
       "astro": "not yet",
       "svelteFile": "ui/hover-card/hover-card.stories.svelte",
@@ -1414,6 +1438,7 @@
     {
       "name": "NavigationMenu",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-navigationmenu--default",
       "astro": "not yet",
       "svelteFile": "ui/navigation-menu/navigation-menu.stories.svelte",
@@ -1423,6 +1448,7 @@
     {
       "name": "Pagination",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-pagination--default",
       "astro": "not yet",
       "svelteFile": "ui/pagination/pagination.stories.svelte",
@@ -1432,6 +1458,7 @@
     {
       "name": "ResizablePanelGroup",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-resizablepanelgroup--default",
       "astro": "not yet",
       "svelteFile": "ui/resizable/resizable.stories.svelte",
@@ -1441,6 +1468,7 @@
     {
       "name": "ScrollArea",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-scrollarea--default",
       "astro": "not yet",
       "svelteFile": "ui/scroll-area/scroll-area.stories.svelte",
@@ -1460,6 +1488,7 @@
     {
       "name": "Calendar",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-calendar--default",
       "astro": "not yet",
       "svelteFile": "ui/calendar/calendar.stories.svelte",
@@ -1469,6 +1498,7 @@
     {
       "name": "ContextMenu",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-contextmenu--default",
       "astro": "not yet",
       "svelteFile": "ui/context-menu/context-menu.stories.svelte",
@@ -1478,6 +1508,7 @@
     {
       "name": "Drawer",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-drawer--default",
       "astro": "not yet",
       "svelteFile": "ui/drawer/drawer.stories.svelte",
@@ -1487,6 +1518,7 @@
     {
       "name": "Menubar",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-menubar--default",
       "astro": "not yet",
       "svelteFile": "ui/menubar/menubar.stories.svelte",
@@ -1506,6 +1538,7 @@
     {
       "name": "Form",
       "group": "app",
+      "pattern": true,
       "svelte": "ui-base-form--default",
       "astro": "not yet",
       "svelteFile": "ui/form/form.stories.svelte",
@@ -1515,6 +1548,7 @@
     {
       "name": "ButtonGroup",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-buttongroup--default",
       "astro": "not yet",
       "svelteFile": "ui/button-group/button-group.stories.svelte",
@@ -1524,6 +1558,7 @@
     {
       "name": "Bubble",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-bubble--default",
       "astro": "not yet",
       "svelteFile": "ui/bubble/bubble.stories.svelte",
@@ -1533,6 +1568,7 @@
     {
       "name": "Item",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-item--default",
       "astro": "not yet",
       "svelteFile": "ui/item/item.stories.svelte",
@@ -1542,6 +1578,7 @@
     {
       "name": "DatePicker",
       "group": "app",
+      "pattern": true,
       "svelte": "ui-base-datepicker--with-popover",
       "astro": "not yet",
       "svelteFile": "ui/date-picker/date-picker.stories.svelte",
@@ -1551,28 +1588,31 @@
     {
       "name": "Icons",
       "group": "brand",
+      "decision": "Storybook docs page, Svelte only.",
       "svelte": "brand--icons",
       "astro": "not yet",
-      "svelteFile": "docs/brand.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "docs/icons.svelte",
+      "svelteItem": "icons",
       "astroItem": "not yet"
     },
     {
       "name": "Signature",
       "group": "brand",
+      "decision": "Storybook docs page, Svelte only.",
       "svelte": "brand--signature",
       "astro": "not yet",
-      "svelteFile": "docs/brand.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "docs/signature.svelte",
+      "svelteItem": "signature",
       "astroItem": "not yet"
     },
     {
       "name": "CustomComponents",
       "group": "brand",
+      "decision": "Storybook docs page, Svelte only.",
       "svelte": "brand--custom-components",
       "astro": "not yet",
-      "svelteFile": "docs/brand.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "docs/custom-components.svelte",
+      "svelteItem": "custom-components",
       "astroItem": "not yet"
     },
     {
@@ -1598,6 +1638,7 @@
     {
       "name": "Attachment",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-attachment--default",
       "astro": "not yet",
       "svelteFile": "ui/attachment/attachment.stories.svelte",
@@ -1607,6 +1648,7 @@
     {
       "name": "UiMarker",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; the Astro kit covers it with the custom Marker piece.",
       "svelte": "ui-base-marker--default",
       "astro": "not yet",
       "svelteFile": "ui/marker/marker.stories.svelte",
@@ -1616,6 +1658,7 @@
     {
       "name": "Message",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-message--default",
       "astro": "not yet",
       "svelteFile": "ui/message/message.stories.svelte",
@@ -1625,6 +1668,7 @@
     {
       "name": "MessageScroller",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-messagescroller--default",
       "astro": "not yet",
       "svelteFile": "ui/message-scroller/message-scroller.stories.svelte",
@@ -1634,6 +1678,7 @@
     {
       "name": "Questionnaire",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-questionnaire--default",
       "astro": "not yet",
       "svelteFile": "ui/questionnaire/questionnaire.stories.svelte",
@@ -1653,6 +1698,7 @@
     {
       "name": "Breadcrumb",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-breadcrumb--default",
       "astro": "not yet",
       "svelteFile": "ui/breadcrumb/breadcrumb.stories.svelte",
@@ -1682,6 +1728,7 @@
     {
       "name": "Chart",
       "group": "app",
+      "pattern": true,
       "svelte": "ui-base-chart--stacked-area-chart",
       "astro": "not yet",
       "svelteFile": "ui/chart/chart.stories.svelte",
@@ -1721,6 +1768,7 @@
     {
       "name": "Popover",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-popover--default",
       "astro": "not yet",
       "svelteFile": "ui/popover/popover.stories.svelte",
@@ -1730,6 +1778,7 @@
     {
       "name": "RadioGroup",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-radiogroup--default",
       "astro": "not yet",
       "svelteFile": "ui/radio-group/radio-group.stories.svelte",
@@ -1739,6 +1788,7 @@
     {
       "name": "Select",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-select--default",
       "astro": "not yet",
       "svelteFile": "ui/select/select.stories.svelte",
@@ -1788,6 +1838,7 @@
     {
       "name": "Sonner",
       "group": "app",
+      "decision": "Stock sonner wrapper; the Astro toast is Starwind's own component, no provable twin.",
       "svelte": "ui-base-sonner--default",
       "astro": "not yet",
       "svelteFile": "ui/sonner/sonner.stories.svelte",
@@ -1827,6 +1878,7 @@
     {
       "name": "Dialog",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-dialog--default",
       "astro": "not yet",
       "svelteFile": "ui/dialog/dialog.stories.svelte",
@@ -1886,6 +1938,7 @@
     {
       "name": "UiCommand",
       "group": "app",
+      "decision": "Stock shadcn-svelte piece; the Astro kit covers it with the custom Command piece.",
       "svelte": "ui-base-command--default",
       "astro": "not yet",
       "svelteFile": "ui/command/command.stories.svelte",
@@ -1904,10 +1957,11 @@
     {
       "name": "ShaderStudio",
       "group": "brand",
+      "decision": "Storybook tweaker, Svelte only.",
       "svelte": "tweakers-shader-studio--page",
       "astro": "not yet",
-      "svelteFile": "tweakers/shader-studio.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "tweakers/shader-studio.svelte",
+      "svelteItem": "shader-studio",
       "astroItem": "not yet"
     },
     {
@@ -1940,46 +1994,51 @@
     {
       "name": "MaterialCard",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-material-card--default",
       "astro": "not yet",
-      "svelteFile": "components/material-card.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/material-card.svelte",
+      "svelteItem": "material-card",
       "astroItem": "not yet"
     },
     {
       "name": "MaterialStage",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-material-stage--product-screen",
       "astro": "not yet",
-      "svelteFile": "components/material-stage.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/material-stage.svelte",
+      "svelteItem": "material-stage",
       "astroItem": "not yet"
     },
     {
       "name": "CommandPalette",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-command-palette--inline",
       "astro": "not yet",
-      "svelteFile": "components/command-palette.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/command-palette.svelte",
+      "svelteItem": "command-palette",
       "astroItem": "not yet"
     },
     {
       "name": "Bento",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-bento--freeoxide",
       "astro": "not yet",
-      "svelteFile": "components/bento.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/bento.svelte",
+      "svelteItem": "bento",
       "astroItem": "not yet"
     },
     {
       "name": "RollingNumber",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-rolling-number--price",
       "astro": "not yet",
-      "svelteFile": "components/rolling-number.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/rolling-number.svelte",
+      "svelteItem": "rolling-number",
       "astroItem": "not yet"
     },
     {
@@ -1996,9 +2055,9 @@
       "group": "brand",
       "svelte": "custom-nav-bar--with-dropdowns",
       "astro": "nav-bar",
-      "svelteFile": "components/nav-bar.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
+      "svelteFile": "components/nav-bar.svelte",
+      "svelteItem": "nav-bar",
+      "astroItem": "nav-bar"
     },
     {
       "name": "ProductWindow",
@@ -2300,19 +2359,21 @@
     {
       "name": "PersonCard",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-person-card--team",
       "astro": "not yet",
-      "svelteFile": "components/person-card.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/person-card.svelte",
+      "svelteItem": "person-card",
       "astroItem": "not yet"
     },
     {
       "name": "FileDrop",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-file-drop--default",
       "astro": "not yet",
-      "svelteFile": "components/file-drop.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/file-drop.svelte",
+      "svelteItem": "file-drop",
       "astroItem": "not yet"
     },
     {
@@ -2327,42 +2388,47 @@
     {
       "name": "CommentThread",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-comment-thread--default",
       "astro": "not yet",
-      "svelteFile": "components/comment-thread.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/comment-thread.svelte",
+      "svelteItem": "comment-thread",
       "astroItem": "not yet"
     },
     {
       "name": "NotificationList",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-notification-list--default",
       "astro": "not yet",
-      "svelteFile": "components/notification-list.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/notification-list.svelte",
+      "svelteItem": "notification-list",
       "astroItem": "not yet"
     },
     {
       "name": "LineTabs",
       "group": "brand",
+      "pending": "astro",
       "svelte": "custom-line-tabs--default",
       "astro": "not yet",
-      "svelteFile": "components/line-tabs.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "components/line-tabs.svelte",
+      "svelteItem": "line-tabs",
       "astroItem": "not yet"
     },
     {
       "name": "SystemOverview",
       "group": "site",
+      "decision": "Storybook overview template, Svelte only.",
       "svelte": "system-overview--all-components",
       "astro": "not yet",
-      "svelteFile": "templates/system.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "templates/system-overview.svelte",
+      "svelteItem": "system-overview",
       "astroItem": "not yet"
     },
     {
       "name": "ProductVisuals",
       "group": "site",
+      "pattern": true,
       "svelte": "showcase-product-visuals--trend-chart",
       "astro": "not yet",
       "svelteFile": "blocks/showcase/showcase.stories.svelte",
@@ -2585,24 +2651,27 @@
     {
       "name": "CarbonTweaker",
       "group": "brand",
+      "decision": "Storybook tweaker, Svelte only.",
       "svelte": "tweakers-carbon-twill--page",
       "astro": "not yet",
-      "svelteFile": "tweakers/carbon.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "tweakers/carbon-tweaker.svelte",
+      "svelteItem": "carbon-tweaker",
       "astroItem": "not yet"
     },
     {
       "name": "MaterialTextTweaker",
       "group": "brand",
+      "decision": "Storybook tweaker, Svelte only.",
       "svelte": "tweakers-material-text--page",
       "astro": "not yet",
-      "svelteFile": "tweakers/material-text.stories.svelte",
-      "svelteItem": "not yet",
+      "svelteFile": "tweakers/material-text-tweaker.svelte",
+      "svelteItem": "material-text-tweaker",
       "astroItem": "not yet"
     },
     {
       "name": "MicroInputs",
       "group": "app",
+      "pattern": true,
       "svelte": "micro-inputs--copy-field",
       "astro": "not yet",
       "svelteFile": "blocks/micro/inputs.stories.svelte",
@@ -2612,6 +2681,7 @@
     {
       "name": "MicroControls",
       "group": "app",
+      "pattern": true,
       "svelte": "micro-controls--budget-slider",
       "astro": "not yet",
       "svelteFile": "blocks/micro/controls.stories.svelte",
@@ -2621,6 +2691,7 @@
     {
       "name": "MicroFeedback",
       "group": "app",
+      "pattern": true,
       "svelte": "micro-feedback--toast-stack",
       "astro": "not yet",
       "svelteFile": "blocks/micro/feedback.stories.svelte",
@@ -2630,6 +2701,7 @@
     {
       "name": "MicroData",
       "group": "app",
+      "pattern": true,
       "svelte": "micro-data--stacked-bars",
       "astro": "not yet",
       "svelteFile": "blocks/micro/data.stories.svelte",
@@ -2639,6 +2711,7 @@
     {
       "name": "MicroMedia",
       "group": "app",
+      "pattern": true,
       "svelte": "micro-media--now-playing",
       "astro": "not yet",
       "svelteFile": "blocks/micro/media.stories.svelte",
@@ -2648,6 +2721,7 @@
     {
       "name": "MicroSurfaces",
       "group": "app",
+      "pattern": true,
       "svelte": "micro-surfaces--dynamic-island",
       "astro": "not yet",
       "svelteFile": "blocks/micro/surfaces.stories.svelte",

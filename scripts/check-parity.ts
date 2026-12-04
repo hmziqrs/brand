@@ -2,7 +2,7 @@
 // `not yet` pieces are skipped; pieces with a null story are checked by file only.
 // `pending: "svelte" | "astro"` pieces exist in one kit only for now: the pending kit's side is skipped and counted.
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blankTemplateLiterals, stripBlockComments } from "./registry-lib.ts";
 
@@ -16,6 +16,8 @@ type Piece = {
   astroItem: string;
   astroFile?: string;
   pending?: "svelte" | "astro";
+  decision?: string;
+  pattern?: true;
 };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -106,11 +108,32 @@ for (const piece of roster) {
   if (seen.has(piece.name)) problems.push(`${piece.name}: listed twice in the roster`);
   seen.add(piece.name);
 
+  const svNo = piece.svelteItem === NOT_YET;
+  const asNo = piece.astroItem === NOT_YET;
+  if (svNo !== asNo && !piece.pending && !piece.decision) {
+    problems.push(`${piece.name}: in one kit only; add "pending" (port owed) or "decision" (on purpose)`);
+  }
+  if (piece.pending && piece.decision) problems.push(`${piece.name}: has both "pending" and "decision"; pick one`);
+  if (svNo && asNo && piece.svelteFile?.endsWith(".stories.svelte") && piece.pattern !== true) {
+    problems.push(`${piece.name}: svelteFile is a story; point it at the component or mark "pattern": true`);
+  }
+  if (piece.pattern === true) {
+    if (!piece.svelteFile?.endsWith(".stories.svelte")) {
+      problems.push(`${piece.name}: marked pattern but svelteFile is not a story`);
+    } else {
+      const base = basename(piece.svelteFile, ".stories.svelte");
+      const component = join(dirname(piece.svelteFile), `${base}.svelte`);
+      if (existsSync(join(root, "packages/brand-svelte/src/lib", component)) && !roster.some((other) => other !== piece && other.svelteFile === component)) {
+        problems.push(`${piece.name}: marked pattern but ${base}.svelte exists next to its story`);
+      }
+    }
+  }
+
   // `not yet` pieces list every field as "not yet"; nothing to check. A piece pending in Svelte has no Svelte file yet.
   if (piece.svelteFile === NOT_YET && piece.pending !== "svelte") continue;
   if (piece.pending) pending[piece.pending]++;
-  const svelteSide = piece.pending !== "svelte";
-  const astroSide = piece.pending !== "astro";
+  const svelteSide = piece.pending !== "svelte" && !(piece.decision && svNo);
+  const astroSide = piece.pending !== "astro" && !(piece.decision && asNo);
 
   if (svelteSide) {
     const file = join(root, "packages/brand-svelte/src/lib", piece.svelteFile ?? "");
@@ -197,3 +220,9 @@ console.log(
 if (pending.svelte || pending.astro) {
   console.log(`Pending: ${pending.svelte} Astro-only (Svelte side skipped), ${pending.astro} Svelte-only (Astro side skipped).`);
 }
+const decided = roster.filter((p) => p.decision).length;
+const patterns = roster.filter((p) => p.pattern === true).length;
+const shared = roster.filter((p) => p.svelteItem !== NOT_YET && p.astroItem !== NOT_YET).length;
+console.log(
+  `Roster: ${roster.length} pieces: ${shared} shared, ${pending.astro} pending astro, ${pending.svelte} pending svelte, ${decided} decided, ${patterns} patterns.`,
+);

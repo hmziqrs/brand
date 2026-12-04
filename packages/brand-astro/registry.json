@@ -2030,6 +2030,7 @@
 				"@hmziq/material-wash",
 				"@hmziq/metric-trend",
 				"@hmziq/metrics-app-blocks-shared",
+				"@hmziq/nav-bar",
 				"@hmziq/newsletter-band",
 				"@hmziq/newsletter-form",
 				"@hmziq/no-results",
@@ -2623,6 +2624,49 @@
 				{
 					"path": "src/blocks/app/metrics/types.ts",
 					"target": "src/components/brand/blocks/app/metrics/types.ts",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "nav-bar",
+			"type": "registry:file",
+			"title": "nav-bar",
+			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
+				"@lucide/astro@^1.48.0",
+				"simple-icons@16.32.0"
+			],
+			"registryDependencies": [
+				"@hmziq/brand-icon",
+				"@hmziq/button-link",
+				"@hmziq/container",
+				"@hmziq/glass",
+				"@hmziq/starwind-button",
+				"@hmziq/theme-toggle",
+				"@hmziq/utils",
+				"@hmziq/wordmark"
+			],
+			"files": [
+				{
+					"path": "src/components/nav-bar-actions.astro",
+					"target": "src/components/brand/components/nav-bar-actions.astro",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/components/nav-bar-announcement.astro",
+					"target": "src/components/brand/components/nav-bar-announcement.astro",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/components/nav-bar-menu.astro",
+					"target": "src/components/brand/components/nav-bar-menu.astro",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/components/nav-bar.astro",
+					"target": "src/components/brand/components/nav-bar.astro",
 					"type": "registry:file"
 				}
 			]
@@ -4102,48 +4146,18 @@
 			"type": "registry:file",
 			"title": "site-layout",
 			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0",
-				"simple-icons@16.32.0"
-			],
+			"dependencies": [],
 			"registryDependencies": [
 				"@hmziq/brand-dev-check",
-				"@hmziq/brand-icon",
-				"@hmziq/button-link",
-				"@hmziq/container",
-				"@hmziq/glass",
+				"@hmziq/nav-bar",
 				"@hmziq/site-footer",
 				"@hmziq/site-head",
-				"@hmziq/starwind-button",
-				"@hmziq/theme-toggle",
-				"@hmziq/utils",
-				"@hmziq/wordmark"
+				"@hmziq/utils"
 			],
 			"files": [
 				{
 					"path": "src/blocks/site/site-layout.astro",
 					"target": "src/components/brand/blocks/site/site-layout.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar-actions.astro",
-					"target": "src/components/brand/components/nav-bar-actions.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar-announcement.astro",
-					"target": "src/components/brand/components/nav-bar-announcement.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar-menu.astro",
-					"target": "src/components/brand/components/nav-bar-menu.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar.astro",
-					"target": "src/components/brand/components/nav-bar.astro",
 					"type": "registry:file"
 				}
 			]
