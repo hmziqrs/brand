@@ -3,24 +3,11 @@ import { List } from "@lucide/astro";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { Root, TocItem } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
+import type { PostContentsProps } from "@hmziq/brand-core/props";
 import Toc from "#brand/components/toc.astro";
 
-type Props = Root<
-  "nav",
-  {
-    items: readonly TocItem[];
-    variant?: "inline" | "float" | "left" | "right" | "rail";
-    /** Default: the site's `strings.post.contents`. */
-    label?: string;
-    /** 01, 02… in oxide instead of the rings, for numbered documents. */
-    numbered?: boolean;
-    /** `float`: the corner it sits in. */
-    side?: "left" | "right";
-    /** `float`: the element whose reading fills the button's ring. The button steps aside while it is off screen. */
-    progress?: string;
-  }
->;
+type Props = Root<"nav", PostContentsProps>;
 
 const {
   items: list,

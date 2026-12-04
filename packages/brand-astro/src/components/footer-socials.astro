@@ -6,18 +6,18 @@
  */
 import type { HTMLAttributes } from "astro/types";
 import type { Social } from "@hmziq/brand-core/vocabulary";
+import type { FooterSocialsProps } from "@hmziq/brand-core/props";
 import { platformOf, socialIcon, socialLabel } from "@hmziq/brand-core/social";
 import { focusRing } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import SocialIcon from "./social-icon.astro";
 
-type Props = Omit<HTMLAttributes<"ul">, "children"> & {
-  /** The profiles to link. Default: the site config's socials. */
-  socials?: readonly Social[];
-  /** @deprecated Use `socials`. The platform comes from the label or the URL. */
-  links?: readonly { label: string; href: string }[];
-};
+type Props = Omit<HTMLAttributes<"ul">, keyof FooterSocialsProps | "children"> &
+  FooterSocialsProps & {
+    /** The profiles to link. Default: the site config's socials. */
+    socials?: readonly Social[];
+  };
 
 const { socials, links, class: className, ...rest } = Astro.props;
 

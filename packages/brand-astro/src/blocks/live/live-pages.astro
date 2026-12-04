@@ -1,5 +1,6 @@
 ---
-import { livePageLinks, type LivePageVariant, type LivePageLink } from "@hmziq/brand-core/live-pages";
+import { livePageLinks, type LivePageVariant } from "@hmziq/brand-core/live-pages";
+import type { LivePagesProps } from "@hmziq/brand-core/props";
 import { liveTileSnapshot, type LiveTileKind } from "@hmziq/brand-core/live";
 import Container from "#brand/blocks/site/container.astro";
 import Wordmark from "#brand/components/wordmark.astro";
@@ -10,7 +11,7 @@ import LiveWidget from "#brand/components/live-widget.astro";
 import LiveActivity from "#brand/components/live-activity.astro";
 import LiveNotification from "#brand/components/live-notification.astro";
 import CodeBlock from "#brand/components/code-block.astro";
-interface Props { variant?: LivePageVariant; autoplay?: boolean; links?: readonly LivePageLink[]; /** The header's wordmark. Default: the site config's. */ wordmark?: string }
+type Props = LivePagesProps;
 const { variant = "overview", autoplay = true, links = livePageLinks, wordmark = site.wordmark } = Astro.props;
 type Tile = { kind: LiveTileKind; cols: 2 | 3 | 4; wide?: boolean };
 const compositions: Record<LivePageVariant, Tile[]> = {

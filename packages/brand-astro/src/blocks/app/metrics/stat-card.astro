@@ -1,21 +1,14 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { StatCardProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Skeleton } from "#brand/starwind/skeleton/index.ts";
 import ErrorState from "#brand/blocks/app/states/error-state.astro";
 import MetricTrend from "./metric-trend.astro";
 import type { MetricTrendProps } from "./types";
 
-interface Props extends HTMLAttributes<"div"> {
-  label: string;
-  /** Already formatted: "48,210", "42.1%", "1.8 s". */
-  value: string;
+interface Props extends StatCardProps, Omit<HTMLAttributes<"div">, keyof StatCardProps> {
   trend?: MetricTrendProps;
-  hint?: string;
-  href?: string;
-  status?: "pending" | "error" | "success";
-  /** With no JavaScript, "Try again" is a link: the same URL, asked for again. */
-  retryHref?: string;
 }
 
 const {

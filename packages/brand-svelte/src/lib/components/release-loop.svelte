@@ -34,6 +34,7 @@
 <script lang="ts">
 	import { type } from "@hmziq/brand-core/recipes";
 	import { untrack } from "svelte";
+	import type { ReleaseLoopProps } from "@hmziq/brand-core/props";
 	import Check from "@lucide/svelte/icons/check";
 	import KeyRound from "@lucide/svelte/icons/key-round";
 	import { siApple, siLinux } from "simple-icons";
@@ -43,14 +44,13 @@
 	import BrandIcon from "./brand-icon.svelte";
 
 	let {
-		/** Starting version; each lap adds one to its last number. */
 		version = "0.3.1",
 		steps = releaseSteps,
 		installers = releaseInstallers,
 		label = "Release",
 		listLabel = "Installers for this release",
 		class: className,
-	}: { version?: string; steps?: ReleaseStep[]; installers?: ReleaseInstaller[]; label?: string; listLabel?: string; class?: string } = $props();
+	}: ReleaseLoopProps & { steps?: ReleaseStep[]; installers?: ReleaseInstaller[]; class?: string } = $props();
 
 	const siWindows = { path: "M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" };
 	const icon = (os: string) => (os === "mac" ? siApple : os === "linux" ? siLinux : siWindows);

@@ -6,27 +6,15 @@
  */
 import { ArrowRight } from "@lucide/astro";
 import * as recipes from "@hmziq/brand-core/recipes";
-import type { Tone } from "@hmziq/brand-core/tones";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { HeadingLevel, PostItem, Root } from "#brand/types.ts";
+import type { Root } from "#brand/types.ts";
+import type { PostCardProps } from "@hmziq/brand-core/props";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
 import PostMeta from "./post-meta.astro";
 
-type Props = Root<
-  "article",
-  {
-    post: PostItem;
-    featured?: boolean;
-    /** The title's heading level; default h2. */
-    as?: HeadingLevel;
-    /** The link's words; default the site's `strings.post.read` ("Read the post"). */
-    more?: string;
-    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
-    tone?: (topic: string) => Tone | undefined;
-  }
->;
+type Props = Root<"article", PostCardProps>;
 
 const { post, featured = false, as = "h2", more = site.strings.post.read, tone, class: className, ...rest } = Astro.props;
 

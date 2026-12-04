@@ -2,27 +2,21 @@
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
 	import ChevronLeft from "@lucide/svelte/icons/chevron-left";
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
+	import type { HTMLAttributes } from "svelte/elements";
+	import type { TablePaginationProps } from "@hmziq/brand-core/props";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 
 	let {
-		/** 1-based. */
 		page,
 		pageSize,
 		total,
 		pageHref,
-		/** Offered as the page size, submitted as per_page. */
 		pageSizes,
+		navLabel = "Pages",
 		class: className,
 		...rest
-	}: {
-		page: number;
-		pageSize: number;
-		total: number;
-		pageHref: (page: number) => string;
-		pageSizes?: number[];
-		class?: string;
-	} & Record<string, unknown> = $props();
+	}: TablePaginationProps & { class?: string } & Omit<HTMLAttributes<HTMLDivElement>, keyof TablePaginationProps> = $props();
 
 	const lastPage = $derived(Math.max(1, Math.ceil(total / pageSize)));
 	const shown = $derived(Math.min(page * pageSize, total));
@@ -55,7 +49,7 @@
 				/>
 			</div>
 		{/if}
-		<nav aria-label="Pages" class="flex items-center gap-2">
+		<nav aria-label={navLabel} class="flex items-center gap-2">
 			{#if page > 1}
 				<Button variant="outline" size="sm" href={pageHref(page - 1)} aria-label="Previous page">
 					<ChevronLeft class="lucide" aria-hidden="true" />

@@ -4,31 +4,31 @@
 	import Rings from "$brand/components/rings.svelte";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
+	import type { EmptyStateProps } from "@hmziq/brand-core/props";
 	import type { Icon } from "$brand/blocks/app/shell/types.js";
 
 	let {
 		/** Defaults to Inbox. */
 		icon,
-		/** `icon` or `rings`. */
 		art = "icon",
 		seed = "sightline",
 		title,
+		as: Title = "p",
+		lede,
 		description,
 		actions,
-		/** `page`, `section`, or `compact`. */
 		size = "page",
 		class: className,
 		...rest
-	}: {
-		icon?: Icon;
-		art?: "icon" | "rings";
-		seed?: string;
-		title: Snippet | string;
-		description?: Snippet | string;
-		actions?: Snippet;
-		size?: "page" | "section" | "compact";
-		class?: string;
-	} & Record<string, unknown> = $props();
+	}: Omit<EmptyStateProps, "title" | "description"> &
+		Omit<HTMLAttributes<HTMLDivElement>, keyof EmptyStateProps> & {
+			icon?: Icon;
+			title: string | Snippet;
+			description?: string | Snippet;
+			actions?: Snippet;
+			class?: string;
+		} = $props();
 
 	const Art = $derived(icon ?? Inbox);
 
@@ -64,10 +64,12 @@
 		</IconTile>
 	{/if}
 	<div class={cn("flex min-w-0 max-w-sm flex-col gap-2", art === "rings" && "items-start")}>
-		<p class={titleSizes[size]}>
+		<svelte:element this={Title} class={titleSizes[size]}>
 			{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
-		</p>
-		{#if description}
+		</svelte:element>
+		{#if lede}
+			<p class="text-sm/relaxed text-muted-foreground">{lede}</p>
+		{:else if description}
 			<p class="text-sm/relaxed text-muted-foreground">
 				{#if typeof description === "string"}{description}{:else}{@render description()}{/if}
 			</p>

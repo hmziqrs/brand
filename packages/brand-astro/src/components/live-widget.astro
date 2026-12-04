@@ -7,9 +7,10 @@ import Button from "#brand/starwind/button/Button.astro";
 import LiveNumber from "#brand/blocks/live/live-number.astro";
 import LiveRuntime from "#brand/blocks/live/live-runtime.astro";
 import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-import { liveTileSnapshot, liveChartPath, previewPackets, type LiveTileSnapshot, type LiveTileKind } from "@hmziq/brand-core/live";
+import { liveTileSnapshot, liveChartPath, previewPackets } from "@hmziq/brand-core/live";
+import type { LiveWidgetProps } from "@hmziq/brand-core/props";
 import "@hmziq/brand-core/materials.css";
-interface Props { snapshot?: LiveTileSnapshot; kind?: LiveTileKind; autoplay?: boolean; presentation?: "widget" | "activity" | "notification"; group?: string; class?: string }
+interface Props extends LiveWidgetProps { class?: string }
 const { snapshot: supplied, kind = "downloads", autoplay = true, presentation = "widget", group, class: className } = Astro.props;
 const snapshot = supplied ?? liveTileSnapshot(kind);
 const chart = liveChartPath(snapshot.points);

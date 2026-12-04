@@ -1,18 +1,10 @@
 ---
+import type { BookProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import "@hmziq/brand-core/book.css";
 
-interface Props {
-  title: string;
-  eyebrow?: string;
-  note?: string;
-  tone?: "oxide" | "ink" | "paper";
-  /** The thickness, as a share of the book's width. */
-  depth?: number;
-  /** How it sits with the pointer away: turned this many degrees down, then across. */
-  rest?: [number, number];
+interface Props extends BookProps {
   turned?: boolean;
-  label?: string;
   class?: string;
 }
 

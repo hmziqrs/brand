@@ -4,12 +4,12 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { SettingRowProps } from "@hmziq/brand-core/props";
 
 	let {
 		label,
 		description,
 		for: htmlFor,
-		/** `horizontal` puts the label beside the control; `vertical` stacks it above. */
 		orientation = "vertical",
 		error,
 		status = "idle",
@@ -17,13 +17,9 @@
 		onRetry,
 		children,
 		class: className,
-	}: {
+	}: Omit<SettingRowProps, "label" | "description"> & {
 		label: Snippet | string;
 		description?: Snippet | string;
-		for?: string;
-		orientation?: "horizontal" | "vertical";
-		error?: string;
-		status?: "idle" | "saving" | "saved" | "error";
 		onRetry?: () => void;
 		children: Snippet;
 		class?: string;

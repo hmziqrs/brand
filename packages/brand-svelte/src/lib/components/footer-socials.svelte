@@ -5,8 +5,9 @@
 	import { cn } from "$brand/utils.js";
 	import { shareIcons } from "$brand/blocks/content/share-icons.js";
 	import BrandIcon from "./brand-icon.svelte";
+	import type { FooterSocialsProps } from "@hmziq/brand-core/props";
 
-	let { links, class: className }: { links: { label: string; href: string }[]; class?: string } = $props();
+	let { links = [], class: className }: FooterSocialsProps & { class?: string } = $props();
 
 	const logos: Record<string, { path: string }> = {
 		GitHub: siGithub,

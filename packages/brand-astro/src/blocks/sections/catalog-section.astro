@@ -1,17 +1,12 @@
 ---
 import "@fontsource/doto";
-import type { Tone } from "@hmziq/brand-core/tones";
+import type { CatalogSectionProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import CatalogCard, { type CatalogItem } from "#brand/components/catalog-card.astro";
 import Tag from "#brand/components/tag.astro";
 
-interface Props {
-  title: string;
-  /** Must appear in the title. */
-  accent?: string;
-  tags?: { label: string; tone?: Tone }[];
-  lede?: string;
+interface Props extends CatalogSectionProps {
   items: CatalogItem[];
   picked?: string;
   class?: string;

@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { slug } from "@hmziq/brand-core/scroll-spy";
+	import type { LegalSectionProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** 1-based. */
 		n,
 		title,
-		/** Id prefix; keeps section ids clear of anchored headings. */
 		prefix = "l",
+		headingId,
 		class: className,
 		children,
-	}: { n: number; title: string; prefix?: string; class?: string; children: import("svelte").Snippet } = $props();
+	}: LegalSectionProps & { class?: string; children: import("svelte").Snippet } = $props();
 
-	const id = $derived(`${prefix}-${slug(title)}`);
+	const id = $derived(headingId ?? (prefix ? `${prefix}-${slug(title)}` : slug(title)));
 </script>
 
 <section class={cn("flex flex-col gap-4 border-t pt-5", className)}>

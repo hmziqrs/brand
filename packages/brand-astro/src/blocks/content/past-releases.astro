@@ -1,18 +1,10 @@
 ---
 import ReleaseHead from "./release-head.astro";
 import ReleaseNotes from "./release-notes.astro";
-import type { ChangeSpots, Release } from "./types";
+import type { PastReleasesProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  release: Release;
-  /** Folded to its first change; off shows every change, grouped by kind. */
-  fold?: boolean;
+interface Props extends PastReleasesProps {
   open?: boolean;
-  level?: 2 | 3;
-  /** The date written out ("Nov 3, 2026"). */
-  longDate?: boolean;
-  spots?: ChangeSpots;
-  full?: Release;
 }
 
 const { release, fold = true, open = false, level = 3, longDate = false, spots, full } = Astro.props;

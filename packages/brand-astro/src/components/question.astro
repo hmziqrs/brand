@@ -1,16 +1,12 @@
 ---
 import { Minus, Plus } from "@lucide/astro";
+import type { QuestionProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Marker from "./marker.astro";
 import Tag from "./tag.astro";
 
-interface Props {
+interface Props extends QuestionProps {
   id?: string;
-  question?: string;
-  open?: boolean;
-  /** Numbered lists show 01, 02… in orange instead of the ring. */
-  number?: number;
-  topic?: string;
   class?: string;
 }
 

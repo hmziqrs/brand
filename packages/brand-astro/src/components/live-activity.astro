@@ -1,7 +1,7 @@
 ---
 import LiveWidget from "#brand/components/live-widget.astro";
-import type { LiveTileSnapshot, LiveTileKind } from "@hmziq/brand-core/live";
-interface Props { snapshot?: LiveTileSnapshot; kind?: LiveTileKind; autoplay?: boolean; group?: string; class?: string }
+import type { LiveActivityProps } from "@hmziq/brand-core/props";
+interface Props extends LiveActivityProps { class?: string }
 const { kind = "build" } = Astro.props;
 ---
 {Astro.slots.has("controls") ? (

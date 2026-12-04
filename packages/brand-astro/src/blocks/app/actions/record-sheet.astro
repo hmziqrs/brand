@@ -1,20 +1,12 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { RecordSheetProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Sheet from "#brand/starwind/sheet/index.ts";
 import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
 import FormActions from "#brand/blocks/app/settings/form-actions.astro";
 
-interface Props extends Omit<HTMLAttributes<"div">, "title"> {
-  title: string;
-  description?: string;
-  dirty: boolean;
-  pending: boolean;
-  error?: string;
-  submitLabel?: string;
-  /** The id of the page's <form> in the body; the footer's Save submits it. */
-  formId: string;
-}
+type Props = RecordSheetProps & Omit<HTMLAttributes<"div">, keyof RecordSheetProps>;
 
 const {
   title,

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import type { StepsSectionProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import StepCards, { type StepCard } from "$brand/components/step-cards.svelte";
@@ -15,11 +16,7 @@
 		demo,
 		children,
 		class: className,
-	}: {
-		kicker?: string;
-		title: string;
-		accent?: string;
-		lede?: string;
+	}: StepsSectionProps & {
 		actions?: Snippet;
 		steps: StepCard[];
 		demo?: Snippet<[number]>;

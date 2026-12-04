@@ -6,13 +6,10 @@ import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import KindTag from "./kind-tag.astro";
 import { changeHtml } from "./release-list";
-import type { ChangeItem, ChangeSpots, Release } from "./types";
+import type { ChangeItem } from "./types";
+import type { ReleaseNotesProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  release: Release;
-  variant?: "grouped" | "tagged" | "columns" | "tabs" | "summary";
-  spots?: ChangeSpots;
-  full?: Release;
+interface Props extends ReleaseNotesProps {
   open?: boolean;
   class?: string;
 }

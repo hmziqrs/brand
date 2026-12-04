@@ -1,7 +1,7 @@
 ---
 import { ArrowLeft } from "@lucide/astro";
 import * as recipes from "@hmziq/brand-core/recipes";
-import type { NotFoundPageData } from "@hmziq/brand-core/not-found-page";
+import type { NotFoundPageProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
@@ -13,17 +13,7 @@ import Rings from "#brand/components/rings.astro";
 import PictureCard from "#brand/components/picture-card.astro";
 import InlineCode from "#brand/components/inline-code.astro";
 
-type Props = Root<
-  "div",
-  {
-    /** The page's words. Only `title` and `lede` are required; every other part shows when given. */
-    data: NotFoundPageData;
-    /** Beside the words: the status drawn in dots (the default), the site's rings, or nothing. */
-    art?: "dots" | "rings" | false;
-    /** What the rings are drawn from (`art="rings"`); default the site's id. */
-    seed?: string;
-  }
->;
+type Props = Root<"div", NotFoundPageProps>;
 
 const { data, art = "dots", seed = site.id, class: className, ...rest } = Astro.props;
 

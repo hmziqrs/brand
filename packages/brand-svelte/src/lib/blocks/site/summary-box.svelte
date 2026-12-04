@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import { type } from "@hmziq/brand-core/recipes";
+	import type { SummaryBoxProps } from "@hmziq/brand-core/props";
 	import Marker from "$brand/components/marker.svelte";
 	import type { Snippet } from "svelte";
 
-	let { label, children, class: className }: { label: string; children: Snippet; class?: string } = $props();
+	let { label = "The short version", children, class: className }: SummaryBoxProps & { children: Snippet; class?: string } = $props();
 </script>
 
 <div class={cn("rounded-xl border border-primary/45 px-5 py-5", className)}>

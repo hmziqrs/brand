@@ -1,32 +1,25 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import { cn, styleText } from "$brand/utils.js";
-	import { arcs, hash, ringMoves, ringPresets, rng, type RingMotion, type RingPreset } from "@hmziq/brand-core/motion/rings";
+	import { arcs, hash, ringMoves, ringPresets, rng } from "@hmziq/brand-core/motion/rings";
+	import type { RingsProps } from "@hmziq/brand-core/props";
 	import RingCircles from "./ring-circles.svelte";
 	import "@hmziq/brand-core/rings.css";
 
 	let {
-		/** Same name, same rings. */
 		seed,
 		label = "Rings like layers of oxide, one of them orange",
-		/** Preset ("ripple-turn", "turn", …) or a mix of orange and gray ring motion. Still by default; always still under reduced motion. */
 		motion = "still",
-		paused = false,
+		paused,
 		thin = false,
-		/** 1 as designed; 2 takes twice as long, 0.5 half as long. */
 		speed = 1,
 		class: className,
 		style,
 		...rest
-	}: {
-		seed: string;
-		label?: string;
-		motion?: RingPreset | RingMotion;
-		paused?: boolean;
-		thin?: boolean;
-		speed?: number;
-		class?: string;
+	}: RingsProps & Omit<HTMLAttributes<SVGSVGElement>, keyof RingsProps | "style"> & {
 		style?: Record<string, string>;
-	} & Record<string, unknown> = $props();
+		class?: string;
+	} = $props();
 
 	const list = $derived.by(() => {
 		const random = rng(hash(seed) + 7);

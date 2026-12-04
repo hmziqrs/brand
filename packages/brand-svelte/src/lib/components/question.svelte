@@ -1,4 +1,6 @@
 <script lang="ts">
+	import type { QuestionProps } from "@hmziq/brand-core/props";
+	import type { HTMLAttributes } from "svelte/elements";
 	import Minus from "@lucide/svelte/icons/minus";
 	import Plus from "@lucide/svelte/icons/plus";
 	import { cn } from "$brand/utils.js";
@@ -7,21 +9,17 @@
 
 	let {
 		question,
-		/** Open by default; the reader can close it. */
 		open = false,
 		number,
 		topic,
 		class: className,
 		children,
 		...rest
-	}: {
-		question: import("svelte").Snippet;
-		open?: boolean;
-		number?: number;
-		topic?: string;
-		class?: string;
+	}: Omit<QuestionProps, "question"> & Omit<HTMLAttributes<HTMLDetailsElement>, keyof QuestionProps | "children"> & {
+		question?: string | import("svelte").Snippet;
 		children?: import("svelte").Snippet;
-	} & Record<string, unknown> = $props();
+		class?: string;
+	} = $props();
 </script>
 
 <details data-slot="question" {open} class={cn("group/q border-b", className)} {...rest}>
@@ -31,7 +29,7 @@
 		{:else}
 			<span class="min-w-8 tabular-nums text-primary">{String(number).padStart(2, "0")}</span>
 		{/if}
-		<span>{@render question()}</span>
+		<span>{#if typeof question === "string"}{question}{:else if question}{@render question()}{/if}</span>
 		{#if topic}<Tag class="ml-auto">{topic}</Tag>{/if}
 		<span class={cn("text-muted-foreground", topic ? "ml-3" : "ml-auto")} aria-hidden="true">
 			<Plus class="lucide size-4 group-open/q:hidden" />

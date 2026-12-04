@@ -1,9 +1,9 @@
 ---
 import { Search } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
+import type { DocsSearchProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  label?: string;
+interface Props extends DocsSearchProps {
   class?: string;
 }
 

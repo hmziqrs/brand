@@ -3,6 +3,7 @@ import { Check, KeyRound } from "@lucide/astro";
 import { siApple, siLinux } from "simple-icons";
 import { bumpPatch, fillVersion, installerState, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth } from "@hmziq/brand-core/motion/release-loop";
 import { type } from "@hmziq/brand-core/recipes";
+import type { ReleaseLoopProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import BrandIcon from "./brand-icon.astro";
 
@@ -37,13 +38,9 @@ export const releaseInstallers: ReleaseInstaller[] = [
   { os: "linux", target: "x86_64-unknown-linux-gnu", file: "fieldnotes_{version}_amd64.deb", sign: "detached .sig", size: "10.2 MB" },
 ];
 
-interface Props {
-  /** The version the loop starts on; each lap adds one to its last number. */
-  version?: string;
+interface Props extends ReleaseLoopProps {
   steps?: ReleaseStep[];
   installers?: ReleaseInstaller[];
-  label?: string;
-  listLabel?: string;
   class?: string;
 }
 

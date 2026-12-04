@@ -1,12 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { SettingsSectionProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props extends Omit<HTMLAttributes<"section">, "title"> {
-  title: string;
-  description?: string;
-  tone?: "default" | "destructive";
-}
+type Props = SettingsSectionProps & Omit<HTMLAttributes<"section">, keyof SettingsSectionProps>;
 
 const { title, description, tone = "default", class: className, "aria-labelledby": labelledBy, ...rest } = Astro.props;
 

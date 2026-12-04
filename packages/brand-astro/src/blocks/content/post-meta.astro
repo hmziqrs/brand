@@ -7,24 +7,13 @@
  */
 import { isoDate } from "@hmziq/brand-core/format";
 import * as recipes from "@hmziq/brand-core/recipes";
-import type { Tone } from "@hmziq/brand-core/tones";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { DateInput, PostItem, Root } from "#brand/types.ts";
+import type { DateInput, Root } from "#brand/types.ts";
+import type { PostMetaProps } from "@hmziq/brand-core/props";
 import Tag from "#brand/components/tag.astro";
 
-type Props = Root<
-  "p",
-  {
-    post: PostItem;
-    /** A topic's page; default the site config's. */
-    topicHref?: (topic: string) => string;
-    /** Link the topic Tag. Off inside a card that is itself a link. */
-    link?: boolean;
-    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
-    tone?: (topic: string) => Tone | undefined;
-  }
->;
+type Props = Root<"p", PostMetaProps>;
 
 const { post, topicHref, link = true, tone, class: className, ...rest } = Astro.props;
 

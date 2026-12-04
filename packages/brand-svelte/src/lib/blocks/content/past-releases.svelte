@@ -1,27 +1,19 @@
 <script lang="ts">
 	import ReleaseHead from "./release-head.svelte";
 	import ReleaseNotes from "./release-notes.svelte";
-	import type { ChangeSpots, Release } from "./types.js";
+	import type { PastReleasesProps } from "@hmziq/brand-core/props";
 
 	let {
 		release,
 		fold = true,
-		open = $bindable(),
+		open = $bindable(false),
 		level = 3,
 		longDate = false,
 		spots,
 		full,
 		spot = $bindable(null),
-	}: {
-		release: Release;
-		/** Folded to its first change; off shows every change, grouped by kind. */
-		fold?: boolean;
+	}: PastReleasesProps & {
 		open?: boolean;
-		level?: 2 | 3;
-		/** Date text like "Nov 3, 2026". */
-		longDate?: boolean;
-		spots?: ChangeSpots;
-		full?: Release;
 		spot?: string | null;
 	} = $props();
 </script>

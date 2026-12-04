@@ -1,14 +1,11 @@
 ---
+import type { StepsSectionProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import StepCards, { type StepCard } from "#brand/components/step-cards.astro";
 import SectionHead from "./section-head.astro";
 
-interface Props {
-  kicker?: string;
-  title: string;
-  accent?: string;
-  lede?: string;
+interface Props extends StepsSectionProps {
   steps: StepCard[];
   class?: string;
 }

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import "@fontsource/doto";
 	import type { Snippet } from "svelte";
-	import type { Tone } from "@hmziq/brand-core/tones";
+	import type { CatalogSectionProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import CatalogCard, { type CatalogItem } from "$brand/components/catalog-card.svelte";
@@ -9,7 +9,6 @@
 
 	let {
 		title,
-		/** The word of the title set in oxide dots; it must appear in the title. */
 		accent,
 		tags = [],
 		lede,
@@ -18,11 +17,7 @@
 		onpick,
 		children,
 		class: className,
-	}: {
-		title: string;
-		accent?: string;
-		tags?: { label: string; tone?: Tone }[];
-		lede?: string;
+	}: CatalogSectionProps & {
 		items: CatalogItem[];
 		picked?: string;
 		onpick?: (id: string) => void;

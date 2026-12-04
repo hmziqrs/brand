@@ -5,6 +5,7 @@
 	import { cn } from "$brand/utils.js";
 	import Toc from "$brand/components/toc.svelte";
 	import { scrollSpy } from "@hmziq/brand-core/scroll-spy";
+	import type { PostContentsProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -12,19 +13,13 @@
 		items,
 		variant = "inline",
 		label = t.post.contents,
-		/** `float`: the corner it sits in. */
+		numbered = false,
 		side = "right",
-		/** `float`: the element whose reading fills the button's ring. The button steps aside while it is off screen. */
 		progress = "article",
 		class: className,
-	}: {
-		items: { id: string; label: string }[];
-		variant?: "inline" | "float" | "left" | "right" | "rail";
-		label?: string;
-		side?: "left" | "right";
-		progress?: string;
-		class?: string;
-	} = $props();
+	}: PostContentsProps & { class?: string } = $props();
+
+	const toc = $derived([...items]);
 
 	let current = $state<string>();
 	let open = $state(false);
@@ -110,7 +105,7 @@
 {#if variant === "inline"}
 	<nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-xl border px-5 py-5 text-sm", className)}>
 		<h2 class={cn("mt-0! mb-3", type.label)}>{label}</h2>
-		<Toc items={items} {current} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
+		<Toc items={toc} {current} {numbered} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
 	</nav>
 {:else if variant === "float"}
 	<nav
@@ -134,7 +129,7 @@
 			hidden={!open}
 		>
 			<h2 class={cn("mb-2", type.label)}>{label}</h2>
-			<Toc items={items} {current} />
+			<Toc items={toc} {current} {numbered} />
 		</div>
 		<button
 			type="button"
@@ -194,6 +189,6 @@
 		class={cn("sticky top-4 hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-5" : "border-r pr-5", className)}
 	>
 		<h2 class={cn("mb-2", type.label)}>{label}</h2>
-		<Toc items={items} {current} />
+		<Toc items={toc} {current} {numbered} />
 	</aside>
 {/if}

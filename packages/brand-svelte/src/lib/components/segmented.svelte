@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
+	import type { SegmentedProps } from "@hmziq/brand-core/props";
 
 	let {
 		label,
@@ -8,10 +9,8 @@
 		value,
 		onValueChange,
 		class: className,
-	}: {
-		label: string;
+	}: Omit<SegmentedProps, "options"> & {
 		options: readonly { value: string; label: Snippet | string }[];
-		value: string;
 		onValueChange: (value: string) => void;
 		class?: string;
 	} = $props();

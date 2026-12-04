@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
-	import type { DocsMenuGroup } from "@hmziq/brand-core/docs-reference";
+	import type { DocsNavProps } from "@hmziq/brand-core/props";
 
 	let {
 		menu,
@@ -11,7 +11,7 @@
 		query = "",
 		inside,
 		class: className,
-	}: { menu: DocsMenuGroup[]; current: string; go: (key: string) => string; query?: string; inside?: Snippet; class?: string } = $props();
+	}: DocsNavProps & { inside?: Snippet; class?: string } = $props();
 
 	const q = $derived(query.trim().toLowerCase());
 	const groups = $derived(menu.map((g) => ({ ...g, pages: g.pages.filter((p) => !q || p.title.toLowerCase().includes(q)) })).filter((g) => g.pages.length > 0));

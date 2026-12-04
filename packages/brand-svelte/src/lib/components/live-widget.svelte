@@ -12,17 +12,13 @@
   import RollingNumber from "$brand/components/rolling-number.svelte";
   import { Button } from "$brand/ui/button/index.js";
   import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-  import { liveTileSnapshot, liveChartPath, previewPackets, startLiveDemo, playbackLabels, type LiveTileSnapshot, type LiveTileKind, type LivePlayback } from "@hmziq/brand-core/live";
+  import { liveTileSnapshot, liveChartPath, previewPackets, startLiveDemo, playbackLabels, type LiveTileSnapshot, type LivePlayback } from "@hmziq/brand-core/live";
+  import type { LiveWidgetProps } from "@hmziq/brand-core/props";
   import "@hmziq/brand-core/materials.css";
 
-  let { snapshot: supplied, kind = "downloads", autoplay = true, presentation = "widget", controls, onupdate, group, class: className }: {
-    snapshot?: LiveTileSnapshot;
-    kind?: LiveTileKind;
-    autoplay?: boolean;
-    presentation?: "widget" | "activity" | "notification";
+  let { snapshot: supplied, kind = "downloads", autoplay = true, presentation = "widget", controls, onupdate, group, class: className }: LiveWidgetProps & {
     controls?: Snippet;
     onupdate?: (snapshot: LiveTileSnapshot) => void;
-    group?: string;
     class?: string;
   } = $props();
   let root: HTMLElement;

@@ -6,6 +6,7 @@
 	import { cn } from "$brand/utils.js";
 	import type { Theme, UserMenuItem } from "./types.js";
 	import type { Snippet } from "svelte";
+	import type { UserMenuProps } from "@hmziq/brand-core/props";
 
 	let {
 		user,
@@ -14,10 +15,8 @@
 		onThemeChange,
 		signOut,
 		class: className,
-	}: {
-		user: { name: string; email: string; avatarUrl?: string };
+	}: UserMenuProps & {
 		items?: UserMenuItem[];
-		theme?: Theme;
 		onThemeChange?: (theme: Theme) => void;
 		signOut?: Snippet;
 		class?: string;

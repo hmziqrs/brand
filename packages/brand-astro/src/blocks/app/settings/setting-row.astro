@@ -1,18 +1,12 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { LoaderCircle } from "@lucide/astro";
+import type { SettingRowProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Marker from "#brand/components/marker.astro";
 
-interface Props extends HTMLAttributes<"div"> {
-  label: string;
-  description?: string;
-  for?: string;
-  orientation?: "horizontal" | "vertical";
-  error?: string;
-  status?: "idle" | "saving" | "saved" | "error";
-}
+type Props = SettingRowProps & Omit<HTMLAttributes<"div">, keyof SettingRowProps>;
 
 const {
   label,

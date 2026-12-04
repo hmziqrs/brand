@@ -7,7 +7,7 @@
 	import PricingCard from "./pricing-card.svelte";
 	import PricingCompare from "./pricing-compare.svelte";
 	import FaqSection from "./faq-section.svelte";
-	import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from "./pricing-types.js";
+	import type { PricingPageProps } from "@hmziq/brand-core/props";
 
 	let {
 		hero,
@@ -20,14 +20,7 @@
 		/** The billing mode shown, an index into the options; bind it to keep it. */
 		mode = $bindable(0),
 		class: className,
-	}: {
-		hero: PricingHeroData;
-		billing: PricingBilling;
-		example?: string;
-		tiers: PricingTier[];
-		compare: PricingCompareData;
-		faq: PricingFaqData;
-		href?: string;
+	}: PricingPageProps & {
 		mode?: number;
 		class?: string;
 	} = $props();

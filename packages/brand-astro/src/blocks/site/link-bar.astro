@@ -2,12 +2,9 @@
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import CopyButton from "#brand/components/copy-button.astro";
+import type { LinkBarProps } from "@hmziq/brand-core/props";
 
-
-interface Props {
-  url: string;
-  /** The button's words. Default: the site's `strings.share.copy`. */
-  label?: string;
+interface Props extends LinkBarProps {
   class?: string;
 }
 

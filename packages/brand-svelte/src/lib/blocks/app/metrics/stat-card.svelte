@@ -2,7 +2,9 @@
 	import ErrorState from "$brand/blocks/app/states/error-state.svelte";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
+	import type { StatCardProps } from "@hmziq/brand-core/props";
 	import MetricTrend from "./metric-trend.svelte";
 	import type { MetricTrendProps } from "./types.js";
 
@@ -15,23 +17,18 @@
 		chart,
 		status = "success",
 		onRetry,
-		/** With no JavaScript, "Try again" is a link: the same URL, asked for again. */
 		retryHref,
 		class: className,
 		...rest
-	}: {
+	}: Omit<StatCardProps, "label" | "value" | "hint"> & {
 		label: Snippet | string;
-		/** Pre-formatted, e.g. "42.1%". */
 		value: Snippet | string;
-		trend?: MetricTrendProps;
 		hint?: Snippet | string;
-		href?: string;
+		trend?: MetricTrendProps;
 		chart?: Snippet;
-		status?: "pending" | "error" | "success";
 		onRetry?: () => void | Promise<void>;
-		retryHref?: string;
 		class?: string;
-	} & Record<string, unknown> = $props();
+	} & Omit<HTMLAttributes<HTMLElement>, keyof StatCardProps> = $props();
 
 	const root = $derived(
 		cn(

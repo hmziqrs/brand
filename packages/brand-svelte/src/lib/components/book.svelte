@@ -1,35 +1,25 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import type { BookProps } from "@hmziq/brand-core/props";
 	import "@hmziq/brand-core/book.css";
 	import { cn } from "$brand/utils.js";
-	import { bookPose, bookRest, bookTilt } from "@hmziq/brand-core/motion/book";
+	import { bookPose, bookTilt } from "@hmziq/brand-core/motion/book";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import type { BookTone } from "$brand/blocks/site/company-types.js";
 
 	let {
 		title,
 		eyebrow,
 		note,
 		tone = "oxide",
-		/** Thickness in cqw (percent of the container width). */
 		depth = 11,
-		/** Resting pose in degrees: [tilt down, turn across]. */
-		rest = [bookRest[0], bookRest[1]],
+		rest = [5, 28],
 		turned = $bindable(false),
-		/** Appended to the title in the button's aria-label. */
 		label = "Turn the book over",
 		art,
 		back,
 		class: className,
-	}: {
-		title: string;
-		eyebrow?: string;
-		note?: string;
-		tone?: BookTone;
-		depth?: number;
-		rest?: [number, number];
+	}: BookProps & {
 		turned?: boolean;
-		label?: string;
 		art?: Snippet;
 		back?: Snippet;
 		class?: string;

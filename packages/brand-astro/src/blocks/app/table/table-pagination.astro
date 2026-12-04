@@ -1,18 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { TablePaginationProps } from "@hmziq/brand-core/props";
 import { ChevronDown, ChevronLeft, ChevronRight } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 
-interface Props extends HTMLAttributes<"div"> {
-  page: number;
-  pageSize: number;
-  total: number;
-  pageHref: (page: number) => string;
-  /** Offered as the page size, submitted as per_page. */
-  pageSizes?: number[];
-  navLabel?: string;
-}
+type Props = TablePaginationProps & Omit<HTMLAttributes<"div">, keyof TablePaginationProps>;
 
 const { page, pageSize, total, pageHref, pageSizes, navLabel = "Pages", class: className, ...rest } = Astro.props;
 

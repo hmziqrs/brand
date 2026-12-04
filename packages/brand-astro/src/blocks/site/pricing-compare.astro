@@ -1,21 +1,15 @@
 ---
 import { Check, Minus } from "@lucide/astro";
 import { type } from "@hmziq/brand-core/recipes";
+import type { PricingCompareProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Switch } from "#brand/starwind/switch/index.ts";
 import Segmented from "#brand/components/segmented.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import ButtonLink from "./button-link.astro";
-import type { PricingCell, PricingCompareData, PricingTier } from "./pricing-types";
+import type { PricingCell } from "./pricing-types";
 
-interface Props {
-  tiers: PricingTier[];
-  compare: PricingCompareData;
-  /** Index into the tier's lists. Every mode is rendered; the page's switch picks which shows. */
-  mode?: number;
-  href?: string;
-  /** The id of the differences switch; give each table on a page its own. */
-  id?: string;
+interface Props extends PricingCompareProps {
   class?: string;
 }
 

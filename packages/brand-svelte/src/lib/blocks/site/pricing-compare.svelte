@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { type } from "@hmziq/brand-core/recipes";
+	import type { PricingCompareProps } from "@hmziq/brand-core/props";
 	import Check from "@lucide/svelte/icons/check";
 	import Minus from "@lucide/svelte/icons/minus";
 	import { cn } from "$brand/utils.js";
@@ -7,19 +8,18 @@
 	import Segmented from "$brand/components/segmented.svelte";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
 	import ButtonLink from "./button-link.svelte";
-	import type { PricingCell, PricingCompareData, PricingTier } from "./pricing-types.js";
+	import type { PricingCell } from "./pricing-types.js";
 
 	let {
 		tiers,
 		compare,
-		/** Which billing mode's prices the plan headers show: an index into the tier's lists. */
 		mode = 0,
 		href = "#",
+		id = "pricing-only",
 		class: className,
-	}: { tiers: PricingTier[]; compare: PricingCompareData; mode?: number; href?: string; class?: string } = $props();
+	}: PricingCompareProps & { class?: string } = $props();
 
 	const pick = $derived(Math.max(0, tiers.findIndex((t) => t.pick)));
-	const uid = $props.id();
 
 	let only = $state(false);
 	let chosen = $state<number | null>(null);
@@ -38,8 +38,8 @@
 <section data-slot="pricing-compare" class={className}>
 	<SectionHead kicker="Compare" title={compare.title} accent={compare.accent} lede={compare.lede}>
 		{#snippet aside()}
-			<label for={`${uid}-only`} class="inline-flex cursor-pointer items-center gap-3 text-sm text-foreground">
-				<Switch id={`${uid}-only`} bind:checked={only} />
+			<label for={id} class="inline-flex cursor-pointer items-center gap-3 text-sm text-foreground">
+				<Switch {id} bind:checked={only} />
 				Only show differences
 			</label>
 		{/snippet}

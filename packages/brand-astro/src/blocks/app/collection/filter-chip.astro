@@ -1,19 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Plus, X } from "@lucide/astro";
+import type { FilterChipProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props extends HTMLAttributes<"span"> {
-  label: string;
-  /** The URL param the filter writes: "role". */
-  name: string;
-  options: { value: string; label: string; count?: number }[];
-  value: string[];
-  multiple?: boolean;
-  /** A searchable list; defaults to on over eight options. */
-  searchable?: boolean;
-  removeHref: string;
-}
+interface Props extends FilterChipProps, Omit<HTMLAttributes<"span">, keyof FilterChipProps> {}
 
 const {
   label,

@@ -7,6 +7,7 @@
 	import { cn } from "$brand/utils.js";
 	import { createSubscriber } from "svelte/reactivity";
 	import type { Snippet } from "svelte";
+	import type { RecordSheetProps } from "@hmziq/brand-core/props";
 
 	let {
 		open = $bindable(false),
@@ -16,19 +17,13 @@
 		pending,
 		error,
 		submitLabel = "Save changes",
-		/** Must match the id of the page's <form> in the body. */
 		formId,
 		children,
 		class: className,
-	}: {
+	}: Omit<RecordSheetProps, "title" | "description"> & {
 		open?: boolean;
 		title: Snippet | string;
 		description?: Snippet | string;
-		dirty: boolean;
-		pending: boolean;
-		error?: string;
-		submitLabel?: string;
-		formId: string;
 		children: Snippet;
 		class?: string;
 	} = $props();

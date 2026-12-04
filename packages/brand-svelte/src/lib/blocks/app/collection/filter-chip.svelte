@@ -1,32 +1,26 @@
 <script lang="ts">
 	import Plus from "@lucide/svelte/icons/plus";
 	import X from "@lucide/svelte/icons/x";
+	import type { HTMLAttributes } from "svelte/elements";
+	import type { FilterChipProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 
 	let {
 		label,
-		/** URL param this filter writes, e.g. "role". */
 		name,
 		options,
 		value,
 		onChange,
 		multiple = true,
-		/** Defaults to a search box for more than eight options. */
 		searchable,
 		removeHref,
 		class: className,
 		...rest
-	}: {
-		label: string;
-		name: string;
-		options: { value: string; label: string; count?: number }[];
-		value: string[];
-		onChange?: (value: string[]) => void;
-		multiple?: boolean;
-		searchable?: boolean;
-		removeHref: string;
-		class?: string;
-	} & Record<string, unknown> = $props();
+	}: FilterChipProps &
+		Omit<HTMLAttributes<HTMLSpanElement>, keyof FilterChipProps> & {
+			onChange?: (value: string[]) => void;
+			class?: string;
+		} = $props();
 
 	const search = $derived(searchable ?? options.length > 8);
 	const active = $derived(value.length > 0);

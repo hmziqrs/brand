@@ -7,16 +7,9 @@ import Container from "./container.astro";
 import PricingCard from "./pricing-card.astro";
 import PricingCompare from "./pricing-compare.astro";
 import FaqSection from "./faq-section.astro";
-import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from "./pricing-types";
+import type { PricingPageProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  hero: PricingHeroData;
-  billing: PricingBilling;
-  example?: string;
-  tiers: PricingTier[];
-  compare: PricingCompareData;
-  faq: PricingFaqData;
-  href?: string;
+interface Props extends PricingPageProps {
   /** The billing mode shown first, an index into the options. */
   mode?: number;
   /** Names the differences switch, `${id}-only`; give each pricing page on a page its own. */

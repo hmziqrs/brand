@@ -1,21 +1,21 @@
 <script lang="ts">
-	import type { NotFoundPageData } from '@hmziq/brand-core/not-found-page';
 	import { type } from '@hmziq/brand-core/recipes';
+	import type { NotFoundPageProps } from '@hmziq/brand-core/props';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import { cn } from '$brand/utils.js';
+	import { brandSite } from '$brand/site.js';
 	import Container from '$brand/blocks/site/container.svelte';
 	import ButtonLink from '$brand/blocks/site/button-link.svelte';
 	import DotName from '$brand/components/dot-name.svelte';
+	import Rings from '$brand/components/rings.svelte';
 	import PictureCard from '$brand/components/picture-card.svelte';
 	import InlineCode from '$brand/components/inline-code.svelte';
 
-	/** Only the title and lede are required: the buttons, the art, the hint and the next pages each show when given. */
-	type Data = Pick<NotFoundPageData, 'title' | 'lede'> & Partial<Omit<NotFoundPageData, 'title' | 'lede'>>;
-
-	let { data, class: className }: { data: Data; class?: string } = $props();
+	let { data, art = 'dots', seed = brandSite().id, class: className }: NotFoundPageProps & { class?: string } = $props();
 
 	const pages = $derived(data.next?.pages ?? []);
-	const art = $derived(!!data.status);
+	const rings = $derived(art === 'rings');
+	const status = $derived(data.status ?? '404');
 </script>
 
 <div data-slot="not-found-page" class={cn('pb-24 md:pb-32', className)}>
@@ -30,14 +30,17 @@
 						{#if data.docs}<ButtonLink href={data.docs.href} size="lg" variant="outline" class="px-5">{data.docs.label}</ButtonLink>{/if}
 					</div>
 				{/if}
+				{#if (!art || rings) && data.hint}<p class={type.small}>{data.hint}</p>{/if}
 			</div>
-			{#if data.status}
-				<div class="min-w-0">
-					<DotName word={data.status} label={`${data.status}, ${data.title}`} class="mx-auto w-[min(100%,620px)] cursor-crosshair" />
-					{#if data.hint}<p class={cn('relative -mt-[10%] text-center', type.small)}>{data.hint}</p>{/if}
+			{#if art}
+				<div data-slot="not-found-art" class={cn('min-w-0', rings && 'hidden lg:block')}>
+					{#if rings}
+						<Rings {seed} class="mx-auto w-[min(100%,520px)]" />
+					{:else}
+						<DotName word={status} label={`${status}, ${data.title}`} class="mx-auto w-[min(100%,620px)] cursor-crosshair" />
+					{/if}
+					{#if !rings && data.hint}<p class={cn('relative -mt-[10%] text-center', type.small)}>{data.hint}</p>{/if}
 				</div>
-			{:else if data.hint}
-				<p class={type.small}>{data.hint}</p>
 			{/if}
 		</Container>
 	</section>

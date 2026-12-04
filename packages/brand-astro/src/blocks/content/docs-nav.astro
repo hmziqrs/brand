@@ -1,21 +1,20 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
-import type { DocsMenuGroup } from "@hmziq/brand-core/docs-reference";
+import type { DocsNavProps } from "@hmziq/brand-core/props";
 
-interface Props {
-  menu: DocsMenuGroup[];
-  current: string;
-  go: (key: string) => string;
+interface Props extends DocsNavProps {
   class?: string;
 }
 
-const { menu, current, go, class: className } = Astro.props;
+const { menu, current, go, query = "", class: className } = Astro.props;
+const q = query.trim().toLowerCase();
+const groups = menu.map((g) => ({ ...g, pages: g.pages.filter((p) => !q || p.title.toLowerCase().includes(q)) })).filter((g) => g.pages.length > 0);
 ---
 
 <nav data-slot="docs-menu" aria-label="Docs" class={cn("flex flex-col gap-6 text-sm", className)}>
   {
-    menu.map((g) => (
+    groups.map((g) => (
       <div data-docs-group class="flex flex-col gap-2">
         {g.group && <h2 class="text-xs font-medium text-muted-foreground">{g.group}</h2>}
         <ul class="flex flex-col border-l">
@@ -42,4 +41,5 @@ const { menu, current, go, class: className } = Astro.props;
       </div>
     ))
   }
+  {groups.length === 0 && <p class="text-sm text-muted-foreground">No page matches “{query}”.</p>}
 </nav>

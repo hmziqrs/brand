@@ -1,8 +1,9 @@
 <script lang="ts">
   import LiveWidget from "$brand/components/live-widget.svelte";
-  import type { LiveTileSnapshot, LiveTileKind } from "@hmziq/brand-core/live";
+  import type { LiveTileSnapshot } from "@hmziq/brand-core/live";
+  import type { LiveActivityProps } from "@hmziq/brand-core/props";
   import type { Snippet } from "svelte";
-  let { snapshot, kind = "build", autoplay = true, controls, onupdate, group, class: className }: { snapshot?: LiveTileSnapshot; kind?: LiveTileKind; autoplay?: boolean; controls?: Snippet; onupdate?: (snapshot: LiveTileSnapshot) => void; group?: string; class?: string } = $props();
+  let { snapshot, kind = "build", autoplay, controls, onupdate, group, class: className }: LiveActivityProps & { controls?: Snippet; onupdate?: (snapshot: LiveTileSnapshot) => void; class?: string } = $props();
 </script>
 
 <LiveWidget {snapshot} {kind} {autoplay} {controls} {onupdate} {group} class={className} presentation="activity" />

@@ -1,21 +1,11 @@
 ---
 import * as recipes from "@hmziq/brand-core/recipes";
 import { slug } from "@hmziq/brand-core/scroll-spy";
+import type { LegalSectionProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 
-type Props = Root<
-  "section",
-  {
-    /** The section's number in the document, 1-based, written 01, 02… in oxide. */
-    n: number;
-    title: string;
-    /** Put before the title's slug in the heading's id ("privacy-scope"). "" leaves the slug bare. */
-    prefix?: string;
-    /** The heading's id in full, in place of the prefix and slug. */
-    headingId?: string;
-  }
->;
+type Props = Root<"section", LegalSectionProps>;
 
 const { n, title, prefix = "l", headingId, class: className, ...rest } = Astro.props;
 

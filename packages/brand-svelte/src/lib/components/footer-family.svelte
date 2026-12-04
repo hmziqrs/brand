@@ -3,18 +3,18 @@
 	import { brandSite } from "$brand/site.js";
 	import Mark from "./mark.svelte";
 	import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui.js";
+	import type { FooterFamilyProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** This site's family id or name, left out of the row. Default: the site config's id. */
 		site,
-		/** The row's name. Default: the site config's family title. */
 		title,
+		sites,
 		class: className,
-	}: { site?: string; title?: string; class?: string } = $props();
+	}: FooterFamilyProps & { class?: string } = $props();
 
 	const config = brandSite();
 	const leaveOut = $derived(site ?? config.id);
-	const others = $derived(config.family.sites.filter((f) => f.id !== leaveOut && f.name !== leaveOut));
+	const others = $derived(sites ?? config.family.sites.filter((f) => f.id !== leaveOut && f.name !== leaveOut));
 </script>
 
 {#if others.length}

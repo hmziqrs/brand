@@ -1,12 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { SegmentedProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
-interface Props extends Omit<HTMLAttributes<"div">, "children"> {
-  label: string;
-  options: readonly { value: string; label: string }[];
-  value: string;
-}
+type Props = SegmentedProps & Omit<HTMLAttributes<"div">, "children" | keyof SegmentedProps>;
 
 const { label, options, value, class: className, ...rest } = Astro.props;
 ---

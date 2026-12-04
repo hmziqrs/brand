@@ -68,7 +68,8 @@
       "astro": "rings",
       "svelteFile": "components/rings.svelte",
       "svelteItem": "rings",
-      "astroItem": "rings"
+      "astroItem": "rings",
+      "props": "RingsProps"
     },
     {
       "name": "CornerRings",
@@ -253,7 +254,8 @@
       "astro": "segmented",
       "svelteFile": "components/segmented.svelte",
       "svelteItem": "segmented",
-      "astroItem": "segmented"
+      "astroItem": "segmented",
+      "props": "SegmentedProps"
     },
     {
       "name": "Question",
@@ -262,7 +264,8 @@
       "astro": "question",
       "svelteFile": "components/question.svelte",
       "svelteItem": "question",
-      "astroItem": "question"
+      "astroItem": "question",
+      "props": "QuestionProps"
     },
     {
       "name": "Questions",
@@ -441,7 +444,8 @@
       "astro": "pricing-page",
       "svelteFile": "blocks/site/pricing-page.svelte",
       "svelteItem": "pricing-page",
-      "astroItem": "pricing-page"
+      "astroItem": "pricing-page",
+      "props": "PricingPageProps"
     },
     {
       "name": "PricingCard",
@@ -460,7 +464,8 @@
       "astro": "pricing-compare",
       "svelteFile": "blocks/site/pricing-compare.svelte",
       "svelteItem": "pricing-compare",
-      "astroItem": "pricing-compare"
+      "astroItem": "pricing-compare",
+      "props": "PricingCompareProps"
     },
     {
       "name": "FaqSection",
@@ -508,7 +513,8 @@
       "astro": "link-bar",
       "svelteFile": "blocks/site/link-bar.svelte",
       "svelteItem": "link-bar",
-      "astroItem": "link-bar"
+      "astroItem": "link-bar",
+      "props": "LinkBarProps"
     },
     {
       "name": "SummaryBox",
@@ -517,7 +523,8 @@
       "astro": "summary-box",
       "svelteFile": "blocks/site/summary-box.svelte",
       "svelteItem": "summary-box",
-      "astroItem": "summary-box"
+      "astroItem": "summary-box",
+      "props": "SummaryBoxProps"
     },
     {
       "name": "BigNumbers",
@@ -632,7 +639,8 @@
       "astro": "user-menu",
       "svelteFile": "blocks/app/account/user-menu.svelte",
       "svelteItem": "user-menu",
-      "astroItem": "user-menu"
+      "astroItem": "user-menu",
+      "props": "UserMenuProps"
     },
     {
       "name": "SettingsSection",
@@ -641,7 +649,8 @@
       "astro": "settings-section",
       "svelteFile": "blocks/app/settings/settings-section.svelte",
       "svelteItem": "settings-section",
-      "astroItem": "settings-section"
+      "astroItem": "settings-section",
+      "props": "SettingsSectionProps"
     },
     {
       "name": "SettingRow",
@@ -650,7 +659,8 @@
       "astro": "setting-row",
       "svelteFile": "blocks/app/settings/setting-row.svelte",
       "svelteItem": "setting-row",
-      "astroItem": "setting-row"
+      "astroItem": "setting-row",
+      "props": "SettingRowProps"
     },
     {
       "name": "FormActions",
@@ -669,7 +679,8 @@
       "astro": "empty-state",
       "svelteFile": "blocks/app/states/empty-state.svelte",
       "svelteItem": "empty-state",
-      "astroItem": "empty-state"
+      "astroItem": "empty-state",
+      "props": "EmptyStateProps"
     },
     {
       "name": "NoResults",
@@ -766,7 +777,8 @@
       "astro": "filter-chip",
       "svelteFile": "blocks/app/collection/filter-chip.svelte",
       "svelteItem": "filter-chip",
-      "astroItem": "filter-chip"
+      "astroItem": "filter-chip",
+      "props": "FilterChipProps"
     },
     {
       "name": "SortMenu",
@@ -842,7 +854,8 @@
       "astro": "table-pagination",
       "svelteFile": "blocks/app/table/table-pagination.svelte",
       "svelteItem": "table-pagination",
-      "astroItem": "table-pagination"
+      "astroItem": "table-pagination",
+      "props": "TablePaginationProps"
     },
     {
       "name": "TableStateRow",
@@ -989,7 +1002,8 @@
       "astro": "stat-card",
       "svelteFile": "blocks/app/metrics/stat-card.svelte",
       "svelteItem": "stat-card",
-      "astroItem": "stat-card"
+      "astroItem": "stat-card",
+      "props": "StatCardProps"
     },
     {
       "name": "StatGrid",
@@ -1027,7 +1041,8 @@
       "astro": "record-sheet",
       "svelteFile": "blocks/app/actions/record-sheet.svelte",
       "svelteItem": "record-sheet",
-      "astroItem": "record-sheet"
+      "astroItem": "record-sheet",
+      "props": "RecordSheetProps"
     },
     {
       "name": "PostHeader",
@@ -1045,7 +1060,8 @@
       "astro": "post-contents",
       "svelteFile": "blocks/content/post-contents.svelte",
       "svelteItem": "post-contents",
-      "astroItem": "post-contents"
+      "astroItem": "post-contents",
+      "props": "PostContentsProps"
     },
     {
       "name": "PullQuote",
@@ -1082,7 +1098,8 @@
       "astro": "post-card",
       "svelteFile": "blocks/content/post-card.svelte",
       "svelteItem": "post-card",
-      "astroItem": "post-card"
+      "astroItem": "post-card",
+      "props": "PostCardProps"
     },
     {
       "name": "PostMeta",
@@ -1091,7 +1108,8 @@
       "astro": "post-meta",
       "svelteFile": "blocks/content/post-meta.svelte",
       "svelteItem": "post-meta",
-      "astroItem": "post-meta"
+      "astroItem": "post-meta",
+      "props": "PostMetaProps"
     },
     {
       "name": "Byline",
@@ -1148,7 +1166,8 @@
       "astro": "docs-search",
       "svelteFile": "blocks/content/docs-search.svelte",
       "svelteItem": "docs-search",
-      "astroItem": "docs-search"
+      "astroItem": "docs-search",
+      "props": "DocsSearchProps"
     },
     {
       "name": "DocsTitle",
@@ -1206,7 +1225,8 @@
       "astro": "release-notes",
       "svelteFile": "blocks/content/release-notes.svelte",
       "svelteItem": "release-notes",
-      "astroItem": "release-notes"
+      "astroItem": "release-notes",
+      "props": "ReleaseNotesProps"
     },
     {
       "name": "PastReleases",
@@ -1215,7 +1235,8 @@
       "astro": "past-releases",
       "svelteFile": "blocks/content/past-releases.svelte",
       "svelteItem": "past-releases",
-      "astroItem": "past-releases"
+      "astroItem": "past-releases",
+      "props": "PastReleasesProps"
     },
     {
       "name": "ReleaseFilters",
@@ -1261,7 +1282,8 @@
       "astro": "legal-section",
       "svelteFile": "blocks/content/legal-section.svelte",
       "svelteItem": "legal-section",
-      "astroItem": "legal-section"
+      "astroItem": "legal-section",
+      "props": "LegalSectionProps"
     },
     {
       "name": "ContactChannels",
@@ -1320,7 +1342,8 @@
       "astro": "not-found-page",
       "svelteFile": "blocks/content/not-found-page.svelte",
       "svelteItem": "not-found-page",
-      "astroItem": "not-found-page"
+      "astroItem": "not-found-page",
+      "props": "NotFoundPageProps"
     },
     {
       "name": "Radius",
@@ -2236,7 +2259,8 @@
       "astro": "footer-family",
       "svelteFile": "components/footer-family.svelte",
       "svelteItem": "footer-family",
-      "astroItem": "footer-family"
+      "astroItem": "footer-family",
+      "props": "FooterFamilyProps"
     },
     {
       "name": "FooterSocials",
@@ -2245,7 +2269,8 @@
       "astro": "footer-socials",
       "svelteFile": "components/footer-socials.svelte",
       "svelteItem": "footer-socials",
-      "astroItem": "footer-socials"
+      "astroItem": "footer-socials",
+      "props": "FooterSocialsProps"
     },
     {
       "name": "SiteFooter",
@@ -2438,7 +2463,8 @@
       "astro": "release-loop",
       "svelteFile": "components/release-loop.svelte",
       "svelteItem": "release-loop",
-      "astroItem": "release-loop"
+      "astroItem": "release-loop",
+      "props": "ReleaseLoopProps"
     },
     {
       "name": "GlassBand",
@@ -2639,7 +2665,8 @@
       "astro": "steps-section",
       "svelteFile": "blocks/sections/steps-section.svelte",
       "svelteItem": "steps-section",
-      "astroItem": "steps-section"
+      "astroItem": "steps-section",
+      "props": "StepsSectionProps"
     },
     {
       "name": "PictureSection",
@@ -2677,7 +2704,8 @@
       "astro": "catalog-section",
       "svelteFile": "blocks/sections/catalog-section.svelte",
       "svelteItem": "catalog-section",
-      "astroItem": "catalog-section"
+      "astroItem": "catalog-section",
+      "props": "CatalogSectionProps"
     },
     {
       "name": "LiveActivity",
@@ -2687,7 +2715,8 @@
       "svelteFile": "components/live-activity.svelte",
       "astroFile": "components/live-activity.astro",
       "svelteItem": "live-activity",
-      "astroItem": "live-activity"
+      "astroItem": "live-activity",
+      "props": "LiveActivityProps"
     },
     {
       "name": "LiveNotification",
@@ -2697,7 +2726,8 @@
       "svelteFile": "components/live-notification.svelte",
       "astroFile": "components/live-notification.astro",
       "svelteItem": "live-notification",
-      "astroItem": "live-notification"
+      "astroItem": "live-notification",
+      "props": "LiveNotificationProps"
     },
     {
       "name": "LiveWidget",
@@ -2707,7 +2737,8 @@
       "svelteFile": "components/live-widget.svelte",
       "astroFile": "components/live-widget.astro",
       "svelteItem": "live-widget",
-      "astroItem": "live-widget"
+      "astroItem": "live-widget",
+      "props": "LiveWidgetProps"
     },
     {
       "name": "LiveDemo",
@@ -2728,7 +2759,8 @@
       "svelteFile": "templates/live-pages.svelte",
       "astroFile": "blocks/live/live-pages.astro",
       "svelteItem": "live-pages",
-      "astroItem": "live-pages"
+      "astroItem": "live-pages",
+      "props": "LivePagesProps"
     },
     {
       "name": "LiveBentoCard",
@@ -2848,7 +2880,8 @@
       "astro": "docs-nav",
       "svelteFile": "blocks/content/docs-nav.svelte",
       "svelteItem": "docs-nav",
-      "astroItem": "docs-nav"
+      "astroItem": "docs-nav",
+      "props": "DocsNavProps"
     },
     {
       "name": "DocsBlocks",
@@ -2905,7 +2938,8 @@
       "astro": "book",
       "svelteFile": "components/book.svelte",
       "svelteItem": "book",
-      "astroItem": "book"
+      "astroItem": "book",
+      "props": "BookProps"
     },
     {
       "name": "ExperienceRail",

@@ -1,15 +1,14 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { UserMenuProps } from "@hmziq/brand-core/props";
 import { ChevronsUpDown } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import Dropdown from "#brand/starwind/dropdown/index.ts";
 import Avatar from "#brand/starwind/avatar/index.ts";
 import type { Theme, UserMenuItem } from "./types";
 
-interface Props extends HTMLAttributes<"button"> {
-  user: { name: string; email: string; avatarUrl?: string };
+interface Props extends UserMenuProps, Omit<HTMLAttributes<"button">, keyof UserMenuProps> {
   items?: UserMenuItem[];
-  theme?: Theme;
   /** Adds a theme choice when set; picking one bubbles a `theme-change` event with the value. */
   onThemeChange?: boolean;
   class?: string;

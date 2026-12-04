@@ -8,7 +8,8 @@
 	import InlineCode from "$brand/components/inline-code.svelte";
 	import KindTag from "./kind-tag.svelte";
 	import { nextCodeId } from "$brand/components/code-id.js";
-	import type { ChangeItem, ChangeSpots, Release } from "./types.js";
+	import type { ChangeItem } from "./types.js";
+	import type { ReleaseNotesProps } from "@hmziq/brand-core/props";
 
 	const t = brandStrings();
 
@@ -18,14 +19,9 @@
 		spots,
 		full,
 		spot = $bindable(null),
-		open = $bindable(),
+		open = $bindable(false),
 		class: className,
-	}: {
-		release: Release;
-		variant?: "grouped" | "tagged" | "columns" | "tabs" | "summary";
-		spots?: ChangeSpots;
-		/** Unfiltered release, so filtered changes keep their spot. */
-		full?: Release;
+	}: ReleaseNotesProps & {
 		spot?: string | null;
 		open?: boolean;
 		class?: string;

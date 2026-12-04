@@ -1,13 +1,14 @@
 <script lang="ts">
 	import Search from "@lucide/svelte/icons/search";
 	import { cn } from "$brand/utils.js";
+	import type { DocsSearchProps } from "@hmziq/brand-core/props";
 
 	let {
 		label = "Search the docs",
 		value = $bindable(""),
 		onChange,
 		class: className,
-	}: { label?: string; value?: string; onChange?: (value: string) => void; class?: string } = $props();
+	}: DocsSearchProps & { value?: string; onChange?: (value: string) => void; class?: string } = $props();
 
 	let field = $state<HTMLInputElement>();
 
