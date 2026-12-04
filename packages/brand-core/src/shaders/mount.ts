@@ -1,0 +1,215 @@
+import { normalizeShaderRecipe, shaderLooks, type ShaderRecipe } from "./catalog.ts"
+import type { ShaderHandle, ShaderRenderOptions } from "./renderer.ts"
+
+export type ShaderStatus = "loading" | "ready" | "fallback"
+export type ShaderExport = (width: number) => Promise<Blob>
+export type ShaderMountOptions = {
+  onStatus?: (status: ShaderStatus, message: string) => void
+  onTime?: (time: number) => void
+  onExport?: (exportPng: ShaderExport | undefined) => void
+}
+
+type ShaderRoot = HTMLElement & { exportPng?: ShaderExport }
+type Posters = Record<string, [string, string]>
+
+const REDUCED = "(prefers-reduced-motion: reduce)"
+const WATCHED = ["data-preset", "data-recipe", "data-time", "data-animated", "data-quality", "data-output", "data-compare"]
+const detail = (error: unknown, fallback: string): string => (error instanceof Error ? error.message : fallback)
+
+function recipeOf(root: HTMLElement): ShaderRecipe {
+  const look = shaderLooks.find((entry) => entry.id === root.dataset.preset) ?? shaderLooks[0]
+  const recipe = normalizeShaderRecipe(root.dataset.recipe ? JSON.parse(root.dataset.recipe) : look)
+  if (root.dataset.time !== undefined) recipe.time = Number(root.dataset.time)
+  return recipe
+}
+
+function readPosters(root: HTMLElement): Posters {
+  const map: Posters = root.dataset.posterFallback ? JSON.parse(root.dataset.posterFallback) : {}
+  const first = root.dataset.posterPreset
+  if (first && root.dataset.posterSrc && !map[first]) map[first] = [root.dataset.posterSrc, root.dataset.posterSrcset ?? ""]
+  return map
+}
+
+export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptions = {}): () => void {
+  const shader = root as ShaderRoot
+  const image = shader.querySelector<HTMLImageElement>("[data-shader-poster]")
+  const canvas = shader.querySelector<HTMLCanvasElement>("[data-shader-canvas]")
+  const button = shader.querySelector<HTMLButtonElement>("[data-shader-pause]")
+  const badge = shader.querySelector<HTMLElement>("[data-shader-static]")
+  const posters = readPosters(shader)
+  const controller = new AbortController()
+  const { signal } = controller
+  const media = matchMedia(REDUCED)
+  let handle: ShaderHandle | undefined
+  let observer: IntersectionObserver | undefined
+  let paused = false
+  let started = false
+
+  const setExport = (next: ShaderExport | undefined) => {
+    shader.exportPng = next
+    options.onExport?.(next)
+  }
+
+  const report = (next: ShaderStatus, text: string) => {
+    if (signal.aborted) return
+    shader.dataset.status = shader.dataset.rendering === "image" && next === "ready" ? "image" : next
+    shader.dataset.imageStatus = next
+    shader.dataset.imageMessage = text
+    shader.dispatchEvent(new CustomEvent("shader:status", { bubbles: true, detail: { status: next, message: text } }))
+    options.onStatus?.(next, text)
+    if (canvas) canvas.style.visibility = next === "ready" ? "visible" : "hidden"
+    if (image) image.hidden = next === "ready" && shader.dataset.rendering === "live"
+    if (button) button.hidden = next !== "ready" || shader.dataset.animated !== "true" || media.matches
+    if (badge) {
+      badge.hidden = next !== "fallback"
+      badge.title = text
+    }
+  }
+
+  const fail = (text: string) => {
+    if (signal.aborted) return
+    handle?.dispose()
+    handle = undefined
+    setExport(undefined)
+    report("fallback", text)
+  }
+
+  const setPauseUi = () => {
+    if (!button) return
+    button.setAttribute("aria-label", paused ? "Play shader animation" : "Pause shader animation")
+    button.setAttribute("aria-pressed", String(paused))
+    button.querySelector<SVGElement>("svg:first-of-type")?.classList.toggle("hidden", paused)
+    button.querySelector<SVGElement>("svg:last-of-type")?.classList.toggle("hidden", !paused)
+    const label = button.querySelector<HTMLElement>("[data-shader-label]")
+    if (label) label.textContent = paused ? "Play" : "Pause"
+  }
+
+  const renderOptions = (): ShaderRenderOptions => ({
+    recipe: recipeOf(shader),
+    animated: shader.dataset.animated === "true" && !paused,
+    quality: Number(shader.dataset.quality ?? 0.75),
+    output: Number(shader.dataset.output ?? 0),
+    compare: Number(shader.dataset.compare ?? -1),
+  })
+
+  const push = () => {
+    if (!handle) return
+    try {
+      handle.update(renderOptions())
+    } catch (error) {
+      fail(detail(error, "Invalid shader recipe."))
+    }
+  }
+
+  const swapPoster = () => {
+    const look = shaderLooks.find((entry) => entry.id === shader.dataset.preset) ?? shaderLooks[0]
+    const next = posters[look.id]
+    shader.dataset.posterPreset = look.id
+    if (!next) return
+    shader.dataset.posterSrc = next[0]
+    shader.dataset.posterSrcset = next[1]
+    if (image && shader.dataset.posterCustom !== "true") {
+      image.srcset = next[1]
+      image.src = next[0]
+    }
+  }
+
+  const posterFailed = () => {
+    if (!image || shader.dataset.posterState === "failed") return
+    const src = shader.dataset.posterSrc ?? ""
+    if (shader.dataset.posterCustom === "true" && shader.dataset.posterState === "source" && src) {
+      shader.dataset.posterState = "fallback"
+      image.srcset = shader.dataset.posterSrcset ?? ""
+      image.src = src
+      return
+    }
+    shader.dataset.posterState = "failed"
+    report("fallback", "The preset image could not be loaded. The page content is still available.")
+  }
+
+  const togglePause = () => {
+    if (!handle) return
+    paused = !paused
+    push()
+    setPauseUi()
+  }
+
+  const motionChanged = () => {
+    push()
+    report((shader.dataset.imageStatus as ShaderStatus | undefined) ?? "loading", shader.dataset.imageMessage ?? "")
+  }
+
+  const start = () => {
+    if (started || signal.aborted || !canvas) return
+    started = true
+    observer?.disconnect()
+    report("loading", "Starting WebGPU.")
+    let initial: ShaderRenderOptions
+    try {
+      initial = renderOptions()
+    } catch (error) {
+      fail(detail(error, "Invalid shader recipe."))
+      return
+    }
+    import("./renderer.js")
+      .then(({ mountShader }) =>
+        mountShader(canvas, initial, signal, fail, (time) => {
+          shader.dispatchEvent(new CustomEvent("shader:time", { bubbles: true, detail: { time } }))
+          options.onTime?.(time)
+        }),
+      )
+      .then((mounted) => {
+        if (signal.aborted || !shader.isConnected) {
+          mounted.dispose()
+          return
+        }
+        handle = mounted
+        push()
+        setExport((width) => mounted.png(width))
+        report("ready", "WebGPU ready.")
+        setPauseUi()
+      })
+      .catch((error: unknown) => {
+        fail(detail(error, "GPU unavailable. Showing the preset snapshot."))
+      })
+  }
+
+  const watched = new MutationObserver((records) => {
+    if (records.some((record) => record.attributeName === "data-preset")) swapPoster()
+    if (records.some((record) => record.attributeName === "data-animated" && record.oldValue !== "true" && shader.dataset.animated === "true")) {
+      paused = false
+      setPauseUi()
+    }
+    push()
+  })
+
+  media.addEventListener("change", motionChanged)
+  button?.addEventListener("click", togglePause)
+  image?.addEventListener("error", posterFailed)
+  watched.observe(shader, { attributes: true, attributeOldValue: true, attributeFilter: WATCHED })
+
+  if (shader.dataset.rendering === "image") report("ready", "Static image. No shader device or animation loop.")
+  else if (canvas) {
+    report("loading", "Waiting for the shader preview to enter view.")
+    if (shader.dataset.loading === "eager") start()
+    else {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) start()
+      }, { rootMargin: "200px" })
+      observer.observe(shader)
+    }
+  }
+  if (image && image.complete && image.naturalWidth === 0 && image.getAttribute("src")) posterFailed()
+
+  return () => {
+    controller.abort()
+    observer?.disconnect()
+    watched.disconnect()
+    media.removeEventListener("change", motionChanged)
+    button?.removeEventListener("click", togglePause)
+    image?.removeEventListener("error", posterFailed)
+    handle?.dispose()
+    handle = undefined
+    setExport(undefined)
+  }
+}

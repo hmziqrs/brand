@@ -328,6 +328,10 @@
       "types": "./dist/shaders/renderer.d.ts",
       "default": "./dist/shaders/renderer.js"
     },
+    "./shaders/mount": {
+      "types": "./dist/shaders/mount.d.ts",
+      "default": "./dist/shaders/mount.js"
+    },
     "./shaders/catalog": {
       "types": "./dist/shaders/catalog.d.ts",
       "default": "./dist/shaders/catalog.js"
