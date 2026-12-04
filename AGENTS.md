@@ -4,12 +4,11 @@ Read this file first. These rules bind every task here; the skills below bind on
 
 ## Mandatory skills (every agent, every role)
 
-Before doing any work, read and follow both of these:
+Before doing any work, read and follow this one:
 
-- `/Users/hmziq/.agents/skills/caveman/SKILL.md` — terse communication; all technical substance stays, fluff dies.
 - `/Users/hmziq/.agents/skills/code-comments/SKILL.md` — zero comments by default; only public-API contract docs, SAFETY blocks, or a proven ≤2-line upstream-constraint note.
 
-When driving a browser, also read and follow `/Users/hmziq/.zcode/skills/agent-browser/SKILL.md`.
+When driving a browser, also read and follow `/Users/hmziq/.agents/skills/agent-browser/SKILL.md`.
 
 ## Bun only (hard rule)
 
