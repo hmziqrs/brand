@@ -49,7 +49,7 @@
 					title={fill(t.share.on, { name: n.name })}
 					class={cn("grid size-9 place-items-center rounded-full border text-foreground! no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
 				>
-					<BrandIcon icon={{ path: n.icon }} class="size-4" />
+					<BrandIcon icon={{ path: n.icon }} />
 				</a>
 			{/each}
 		</div>
@@ -80,7 +80,7 @@
 				title={fill(t.share.on, { name: n.name })}
 				class={cn("grid size-9 place-items-center rounded-full border text-foreground! no-underline transition-colors hover:border-foreground/45", hoverClass(n.tone))}
 			>
-				<BrandIcon icon={{ path: n.icon }} class="size-4" />
+				<BrandIcon icon={{ path: n.icon }} />
 			</a>
 		{/each}
 	</div>

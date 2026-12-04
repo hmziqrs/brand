@@ -13,7 +13,7 @@ interface Props {
 const { items, value, tone, class: className } = Astro.props;
 ---
 
-<div data-slot="topic-chips" role="group" aria-label="Topic" class={cn("flex flex-wrap gap-1.5", className)}>
+<div data-slot="topic-chips" role="group" aria-label="Topic" class={cn("flex flex-wrap gap-2", className)}>
   {
     items.map((t) => {
       const c = tone?.(t);
@@ -23,7 +23,7 @@ const { items, value, tone, class: className } = Astro.props;
           data-topic-chip
           data-value={t}
           aria-pressed={value === t}
-          class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[0.8125rem] font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground"
+          class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground"
         >
           {c && <Marker class="size-1.75 border-[1.5px]" style={styleText({ color: `var(--${c})` })} />}
           {t}

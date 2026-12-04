@@ -1094,7 +1094,7 @@ Kit sources in the brand repo: `packages/brand-svelte/src/lib` and `packages/bra
 | Lines | 1px `border`. Between items `divide-y`. Never two borders side by side. |
 | Corners | `rounded-md` controls and icon tiles, `rounded-xl` cards and panels, `rounded-full` rings and tags. Bands are full width with square edges. |
 | Shadows | None on things in the page. Floating things (menus, popovers, dialogs) get shadcn's. |
-| Spacing | Tailwind's 4px steps, whole steps only (no `1.5`, `2.5` or `[18px]`; `brand check` fails on them). Inside a component `gap-1`–`gap-3`, `p-4`–`p-6`. Between components `gap-4`–`gap-10`. Between sections `gap-24` / `md:gap-32`. |
+| Spacing | Tailwind's 4px steps, whole steps only (no `1.5`, `2.5` or `[18px]`; `brand check` fails on them). The one half step is a company logo's `size-3.5` (14px beside 16px line icons): leave it to `BrandIcon`'s default rather than writing it. Inside a component `gap-1`–`gap-3`, `p-4`–`p-6`. Between components `gap-4`–`gap-10`. Between sections `gap-24` / `md:gap-32`. |
 | Heights | `h-5` tags, `h-8` small controls, `h-9` default, `h-10` large. Nothing clickable under 32px. |
 | Type | `text-sm` in components, `text-xs` only for tags, captions and file names. Titles `font-medium`; never above `font-semibold`. Sentence case. |
 | Hover | Color change only: `hover:bg-muted`, `hover:text-foreground` or `hover:border-primary/50`. |

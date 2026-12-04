@@ -26,7 +26,7 @@
 		<h3 class="text-lg leading-[1.4] font-medium tabular-nums">v{release.v}</h3>
 	{/if}
 	<Kicker>{#if longDate}<time datetime={dateTime(release.date)}>{dateLabel(release.date)}</time>{:else}{release.date}{/if}</Kicker>
-	<span class="inline-flex flex-wrap gap-1.5">
+	<span class="inline-flex flex-wrap gap-2">
 		{#each release.groups as [kind, items] (kind)}
 			<KindTag {kind} count={items.length} />
 		{/each}

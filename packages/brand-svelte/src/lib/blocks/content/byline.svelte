@@ -24,7 +24,7 @@
 	<Mark {symbol} size={36} />
 	<div class="flex min-w-0 flex-col leading-tight">
 		<span class={type.label}>{label}</span>
-		<span class="mt-1 text-[0.9375rem] font-medium text-foreground">{name}</span>
+		<span class="mt-1 text-sm font-medium text-foreground">{name}</span>
 	</div>
 	{#if links.length}
 		<span class="mx-1 h-6 w-px bg-border" aria-hidden="true"></span>

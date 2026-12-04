@@ -27,7 +27,7 @@
 				class="grid size-9 place-items-center rounded-md text-foreground transition-colors outline-none hover:bg-foreground/6 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
 			>
 				{#if logos[l.label]}
-					<BrandIcon icon={logos[l.label]} class="size-4" />
+					<BrandIcon icon={logos[l.label]} class={l.label === "X" ? "size-3.5" : "size-4"} />
 				{:else}
 					<Mail class="lucide size-4" />
 				{/if}

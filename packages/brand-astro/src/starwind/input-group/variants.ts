@@ -11,8 +11,8 @@ export const inputGroup = tv({
     "has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col",
     "has-[>[data-align=block-end]]:[&>[data-slot=input-group-control]]:pt-3",
     "has-[>[data-align=block-start]]:[&>[data-slot=input-group-control]]:pb-3",
-    "has-[>[data-align=inline-end]]:[&>[data-slot=input-group-control]]:pr-1.5",
-    "has-[>[data-align=inline-start]]:[&>[data-slot=input-group-control]]:pl-1.5",
+    "has-[>[data-align=inline-end]]:[&>[data-slot=input-group-control]]:pr-2",
+    "has-[>[data-align=inline-start]]:[&>[data-slot=input-group-control]]:pl-2",
   ],
 });
 
@@ -23,10 +23,10 @@ export const inputGroupAddon = tv({
   ],
   variants: {
     align: {
-      "inline-start": "order-first pl-2.5 has-[>button]:ml-[-0.3rem]",
-      "inline-end": "order-last pr-2.5 has-[>button]:mr-[-0.3rem]",
-      "block-start": "order-first w-full justify-start px-3 pt-2 group-has-[>input]/input-group:pt-2.5 [.border-b]:pb-2.5",
-      "block-end": "order-last w-full justify-start px-3 pb-2 group-has-[>input]/input-group:pb-2.5 [.border-t]:pt-2.5",
+      "inline-start": "order-first pl-3 has-[>button]:-ml-1",
+      "inline-end": "order-last pr-3 has-[>button]:-mr-1",
+      "block-start": "order-first w-full justify-start px-3 pt-2 group-has-[>input]/input-group:pt-3 [.border-b]:pb-3",
+      "block-end": "order-last w-full justify-start px-3 pb-2 group-has-[>input]/input-group:pb-3 [.border-t]:pt-3",
     },
   },
   defaultVariants: {
@@ -53,7 +53,7 @@ export const inputGroupInput = tv({
 
 export const inputGroupText = tv({
   base: [
-    "text-muted-foreground flex items-center gap-2 text-sm [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4.5",
+    "text-muted-foreground flex items-center gap-2 text-sm [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
   ],
 });
 
