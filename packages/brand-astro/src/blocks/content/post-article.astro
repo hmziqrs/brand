@@ -41,6 +41,8 @@ type Props = Root<
     tagHref?: (tag: string) => string;
     /** The header's width, alignment and cover mode; default wide, on the rail, framed. */
     header?: { width?: "narrow" | "wide"; align?: "rail" | "start"; coverMode?: "frame" | "band" };
+    /** Phones: `inline` lists the sections above the body; `float` is a round button at the bottom left whose ring fills as the post is read. */
+    contents?: "inline" | "float";
     /** The share bar under the body. */
     share?: boolean;
     /** The way back, under the byline: "All posts". */
@@ -70,6 +72,7 @@ const {
   post,
   url,
   toc: tocProp,
+  contents = "inline",
   author: authorProp,
   tagHref,
   header = {},
@@ -126,7 +129,8 @@ const relatedSlot = Astro.slots.has("related");
           {toc.length > 0 && <PostContents items={toc} variant="rail" />}
         </aside>
         <div class="min-w-0">
-          {toc.length > 1 && <PostContents items={toc} class="mb-10 lg:hidden" />}
+          {toc.length > 1 && contents === "inline" && <PostContents items={toc} class="mb-10 lg:hidden" />}
+          {toc.length > 1 && contents === "float" && <PostContents items={toc} variant="float" side="left" progress="[data-slot='post-article'] [data-slot='prose']" class="lg:hidden" />}
           <slot name="before" />
           {
             body && (

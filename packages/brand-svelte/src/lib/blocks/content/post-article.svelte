@@ -32,6 +32,8 @@
 		url,
 		related = [],
 		relatedTitle = t.post.related,
+		/** Phones: a round button at the bottom left whose ring fills as the post is read. */
+		contents = "none",
 		class: className,
 	}: {
 		post: PostItem;
@@ -46,6 +48,7 @@
 		url: string;
 		related?: PostItem[];
 		relatedTitle?: string;
+		contents?: "none" | "float";
 		class?: string;
 	} = $props();
 
@@ -75,6 +78,7 @@
 				<PostContents {items} variant="rail" class="sticky top-24" />
 			</aside>
 			<div class="max-w-[40rem] min-w-0">
+				{#if contents === "float" && items.length > 1}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
 				{#if intro}<p class={para}>{intro}</p>{/if}
 				{#if tldr}<SummaryBox label="TL;DR" class="mt-8 text-base text-foreground">{tldr}</SummaryBox>{/if}
 				{#each sections as s (s.id)}
