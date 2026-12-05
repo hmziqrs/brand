@@ -120,13 +120,16 @@
 <style>
 	:global(:where(:has(> [data-slot="post-cover"][data-cover-mode="band"]))) {
 		--cover-h: clamp(11rem, 60vw, 20rem);
-		--cover-keep: 3.5rem;
+		--cover-keep: 2.75rem;
 		--cover-travel: calc(var(--cover-h) - var(--cover-keep));
 		--post-pin: var(--cover-keep);
+		/* Ends the moment the band lets go of the nav, at the end of the stage. */
+		view-timeline: --post-stage block;
+		view-timeline-inset: calc(var(--nav-h, 0px) + var(--cover-keep)) 0px;
 	}
 	/* Scoped at the root so the sticky nav can follow the band too. */
 	:global(html:has([data-slot="post-cover"][data-cover-mode="band"])) {
-		timeline-scope: --post-cover;
+		timeline-scope: --post-cover, --post-stage;
 	}
 	@media (min-width: 768px) {
 		:global(:where(:has(> [data-slot="post-cover"][data-cover-mode="band"]))) {
@@ -134,7 +137,7 @@
 		}
 	}
 	:global(html:has([data-slot="post-cover"][data-cover-mode="band"])) {
-		scroll-padding-top: 3.5rem;
+		scroll-padding-top: 2.75rem;
 	}
 
 	[data-post-cover-sentinel] {
@@ -180,9 +183,13 @@
 			/* Pinned, the strip's glass runs up under the nav and the nav's own glass
 			   clears: one blurred surface, no seam where two blurs would meet. */
 			:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"])) {
-				animation: -global-post-nav-clear linear both;
-				animation-timeline: --post-cover;
-				animation-range: exit 55% exit 100%;
+				animation-name: post-nav-clear, post-nav-glass;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --post-cover, --post-stage;
+				animation-range:
+					exit 55% exit 100%,
+					exit 97% exit 100%;
 			}
 		}
 	}
@@ -205,6 +212,15 @@
 		}
 		100% {
 			background-color: transparent;
+		}
+	}
+
+	/* The band has scrolled away: the nav takes its own glass back. */
+	@keyframes -global-post-nav-glass {
+		to {
+			background-color: color-mix(in oklab, var(--background) 40%, transparent);
+			-webkit-backdrop-filter: blur(var(--blur-md, 12px)) saturate(1.5);
+			backdrop-filter: blur(var(--blur-md, 12px)) saturate(1.5);
 		}
 	}
 

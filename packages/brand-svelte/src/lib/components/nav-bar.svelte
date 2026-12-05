@@ -196,7 +196,7 @@
 				data-slot="nav-bar-phone"
 				class={cn(
 					"absolute inset-x-0 top-full overflow-y-auto bg-background text-foreground",
-					variant === "floating" ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-2xl border" : "max-h-[calc(100dvh-4.75rem)] border-b",
+					variant === "floating" ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-2xl border" : "max-h-[calc(100dvh-3.5rem)] border-b",
 				)}
 			>
 				<div class={cn("mx-auto w-full", variant === "floating" ? "px-5" : "px-6", variant !== "floating" && "max-w-[82rem]")}>
@@ -247,7 +247,7 @@
 {:else if variant === "centered"}
 	{@render banner()}
 	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
-		<Container size="wide" class={cn("grid h-19 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
+		<Container size="wide" class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
 			<div class="min-w-0">{@render nav(links.slice(0, half), align)}</div>
 			{@render brand()}
 			<div class="flex items-center justify-end gap-2">
@@ -259,7 +259,7 @@
 {:else}
 	{@render banner()}
 	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
-		<Container size="wide" class={cn("flex h-19 items-center gap-6", rowClass)}>
+		<Container size="wide" class={cn("flex h-14 items-center gap-6", rowClass)}>
 			{@render brand()}
 			<div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>{@render nav(links, align)}</div>
 			{@render actions()}
