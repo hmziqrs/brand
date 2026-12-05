@@ -276,24 +276,27 @@ const band = coverMode === "band" && picture;
 <script>
   import { onPage } from "@hmziq/brand-core/page";
 
-  // The band is pinned exactly while it sits at its sticky offset: below it, it
-  // is still travelling up; above it, the end of its stage is pulling it away.
-  // Read on scroll (one rAF a frame), written only on change.
+  // Below its sticky offset the band is still travelling up; at it, it is
+  // pinned; above it, the end of its stage is pulling it away. The band keeps
+  // its pinned look (glass strip, title, no picture) from the pin on, so it
+  // leaves as the bar it became; the nav's glass hands over only while it sits
+  // at the offset. Read on scroll (one rAF a frame), written only on change.
   onPage(() => {
     const band = document.querySelector<HTMLElement>('[data-slot="post-cover"][data-cover-mode="band"]');
     if (!band) return;
     const root = document.documentElement;
     let frame = 0;
+    let reached: boolean | undefined;
     let pinned: boolean | undefined;
 
     const update = () => {
       frame = 0;
       const offset = parseFloat(getComputedStyle(band).top) || 0;
-      const next = Math.abs(band.getBoundingClientRect().top - offset) < 1;
-      if (next === pinned) return;
-      pinned = next;
-      band.toggleAttribute("data-pinned", next);
-      root.toggleAttribute("data-post-band-pinned", next);
+      const top = band.getBoundingClientRect().top;
+      const nextReached = top <= offset + 1;
+      const nextPinned = nextReached && top >= offset - 1;
+      if (nextReached !== reached) band.toggleAttribute("data-pinned", (reached = nextReached));
+      if (nextPinned !== pinned) root.toggleAttribute("data-post-band-pinned", (pinned = nextPinned));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
