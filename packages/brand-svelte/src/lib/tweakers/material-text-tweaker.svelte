@@ -15,7 +15,7 @@
   import { Textarea } from "$brand/ui/textarea/index.js";
   import * as Select from "$brand/ui/select/index.js";
   import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
-  import { save } from "./saved.js";
+  import { onSaved, save } from "./saved.js";
   const STORE = "brand-material-text-tweaks";
   // neutral-ignore-next-line
   const LEGACY = "hmziq-material-text-tweaks";
@@ -39,7 +39,8 @@
       let stored = localStorage.getItem(STORE);
       if (stored === null) {
         stored = localStorage.getItem(LEGACY);
-        if (stored !== null) { localStorage.setItem(STORE, stored); localStorage.removeItem(LEGACY); }
+        if (stored === null) stored = localStorage.getItem(STORE);
+        else { localStorage.setItem(STORE, stored); localStorage.removeItem(LEGACY); }
       }
       if (stored) {
         const saved = JSON.parse(stored);
@@ -57,6 +58,12 @@
     return () => media.removeEventListener("change", update);
   });
   $effect(() => { if (initialized) save(STORE, { version: 3, materialText: look, backdrop }); });
+  $effect(() => onSaved(STORE, (value) => {
+    look = normalizeMaterialText(value);
+    frameTime = look.time;
+    const next = (value as { backdrop?: unknown }).backdrop;
+    if (typeof next === "string" && ["page", "muted", "orange"].includes(next)) backdrop = next;
+  }));
   function update(patch: Partial<MaterialTextLook>) { look = normalizeMaterialText(patch, look); if (patch.time !== undefined) frameTime = look.time; }
   function reset() { look = { ...materialTextDefaults }; frameTime = look.time; paused = false; message = ""; }
   function startingLook(material: string, background: string) {

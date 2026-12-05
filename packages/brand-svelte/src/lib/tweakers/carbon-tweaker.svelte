@@ -7,7 +7,7 @@
 	import Mark from "$brand/components/mark.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import ExportBox, { ColorSetting, Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
-	import { save } from "./saved.js";
+	import { onSaved, save } from "./saved.js";
 
 	type LayerKey = "scale" | "density" | "angle" | "warp" | "contrast" | "balance" | "grain";
 	type FinishKey = "relief" | "roughness" | "lightAngle" | "lightIntensity" | "exposure" | "grain" | "vignette" | "zoom";
@@ -82,6 +82,7 @@
 	});
 
 	$effect(() => { if (initialized) save(STORE, recipe); });
+	$effect(() => onSaved(STORE, (value) => { recipe = normalizeShaderRecipe(value, start); }));
 
 	$effect(() => {
 		const draw = exportPng;

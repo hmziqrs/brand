@@ -157,7 +157,7 @@
 	import { Input } from "$brand/ui/input/index.js";
 	import { Label } from "$brand/ui/label/index.js";
 	import { cn } from "$brand/utils.js";
-	import { loadSaved, save, within } from "./saved.js";
+	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
 	import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
 
 	let look = $state(loadSaved(STORE, logoDefaults, LEGACY));
@@ -176,6 +176,7 @@
 	let round = $state(0);
 
 	$effect(() => save(STORE, look));
+	$effect(() => onSaved(STORE, (value) => (look = mergeSaved(logoDefaults, value))));
 
 	const set = (patch: Partial<LogoLook>) => (look = { ...look, ...patch });
 	const moving = $derived(look.squareMove !== "still" || look.textMove !== "still" || look.surfaceMove !== "still");

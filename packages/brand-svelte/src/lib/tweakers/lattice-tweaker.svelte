@@ -11,7 +11,7 @@
 	import HeroNote from "$brand/blocks/site/hero-note.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { latticeDefaults, latticeModel, type LatticeSettings } from "@hmziq/brand-core/motion/scenes/lattice";
-	import { loadSaved, save, within } from "./saved";
+	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
 
 	type Key = keyof LatticeSettings;
@@ -67,6 +67,7 @@
 	let view = $state<"lattice" | "hero">("lattice");
 
 	$effect(() => save(STORE, s));
+	$effect(() => onSaved(STORE, (value) => (s = mergeSaved(latticeDefaults, value))));
 
 	function set(patch: Partial<LatticeSettings>) {
 		s = { ...s, ...patch };

@@ -6,7 +6,7 @@ Choose a material from the library or the Material selector. Edit text, font, al
 
 Animation uses the same shader recipes and renderer as Shader Studio. Speed controls playback, Time selects a frame and pauses, and Seed changes the material variation. The material is rendered once across the lettering and clipped with a text mask. There are no repeating poster tiles or CSS shimmer overlays.
 
-Settings persist under `brand-material-text-tweaks`. Settings saved under the old key `hmziq-material-text-tweaks` carry over once: the first load moves them to the new key. Reset restores defaults. Download exports JSON; Load settings accepts either that document or a partial settings object. Partial loads preserve other values, clamp finite numbers, and ignore unsupported materials, fonts, alignments, and colors. Invalid documents show an error without changing the preview.
+Settings persist under `brand-material-text-tweaks`. Settings saved under the old key `hmziq-material-text-tweaks` carry over once: the first load moves them to the new key. Open tweakers, on the page and in other tabs, follow each other's saves. Reset restores defaults. Download exports JSON; Load settings accepts either that document or a partial settings object. Partial loads preserve other values, clamp finite numbers, and ignore unsupported materials, fonts, alignments, and colors. Invalid documents show an error without changing the preview.
 
 ```svelte
 <script lang="ts">

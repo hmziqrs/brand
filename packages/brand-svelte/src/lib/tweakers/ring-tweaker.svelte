@@ -20,7 +20,7 @@
 		type RingMotion,
 		type RingPreset,
 	} from "@hmziq/brand-core/motion/rings";
-	import { loadSaved, save, within } from "./saved.js";
+	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
 
 	type OrangeKind = OrangeMotion["kind"];
@@ -129,6 +129,7 @@
 	let view = $state<"rings" | "hero">("rings");
 
 	$effect(() => save(STORE, t));
+	$effect(() => onSaved(STORE, (value) => (t = mergeSaved(start, value))));
 
 	function set<K extends keyof Tweaks>(key: K, value: Partial<Tweaks[K]> | Tweaks[K]) {
 		t = { ...t, [key]: typeof value === "object" ? { ...(t[key] as object), ...value } : value } as Tweaks;
