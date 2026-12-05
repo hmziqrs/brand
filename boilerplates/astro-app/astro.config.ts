@@ -3,7 +3,7 @@ import node from "@astrojs/node";
 import brand from "@hmziq/brand-astro/integration";
 
 export default defineConfig({
-  // astro-app renders on demand, so Astro Actions, URL params
+  // astro-app renders on demand, so URL params
   // and server islands all work in the starter.
   adapter: node({ mode: "standalone" }),
   output: "server",

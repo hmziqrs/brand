@@ -53,25 +53,6 @@
 			]
 		},
 		{
-			"name": "account-app-blocks-shared",
-			"type": "registry:file",
-			"title": "account-app-blocks-shared",
-			"description": "Files from \"account-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/account/types.ts",
-					"target": "src/components/brand/blocks/app/account/types.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "app-mock",
 			"type": "registry:file",
 			"title": "app-mock",
@@ -87,130 +68,6 @@
 				{
 					"path": "src/components/app-mock.astro",
 					"target": "src/components/brand/components/app-mock.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "app-page",
-			"type": "registry:file",
-			"title": "app-page",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/shell/app-page.astro",
-					"target": "src/components/brand/blocks/app/shell/app-page.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "app-page-header",
-			"type": "registry:file",
-			"title": "app-page-header",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/tag",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/shell/app-page-header.astro",
-					"target": "src/components/brand/blocks/app/shell/app-page-header.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "app-shell",
-			"type": "registry:file",
-			"title": "app-shell",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/shell-app-blocks-shared",
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-sheet",
-				"@hmziq/starwind-sidebar",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/shell/app-shell.astro",
-					"target": "src/components/brand/blocks/app/shell/app-shell.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/blocks/app/shell/shell-toggle.astro",
-					"target": "src/components/brand/blocks/app/shell/shell-toggle.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "app-table-frame",
-			"type": "registry:file",
-			"title": "app-table-frame",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/table/app-table-frame.astro",
-					"target": "src/components/brand/blocks/app/table/app-table-frame.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "auth-app-blocks-shared",
-			"type": "registry:file",
-			"title": "auth-app-blocks-shared",
-			"description": "Files from \"auth-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/blocks/app/auth/types.ts",
-					"target": "src/components/brand/blocks/app/auth/types.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "auth-layout",
-			"type": "registry:file",
-			"title": "auth-layout",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/auth-layout/auth-layout.astro",
-					"target": "src/components/brand/blocks/app/auth-layout/auth-layout.astro",
 					"type": "registry:file"
 				}
 			]
@@ -415,25 +272,6 @@
 				{
 					"path": "src/components/brand-icon.astro",
 					"target": "src/components/brand/components/brand-icon.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "bulk-action-bar",
-			"type": "registry:file",
-			"title": "bulk-action-bar",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/collection/bulk-action-bar.astro",
-					"target": "src/components/brand/blocks/app/collection/bulk-action-bar.astro",
 					"type": "registry:file"
 				}
 			]
@@ -660,27 +498,6 @@
 			]
 		},
 		{
-			"name": "collection-toolbar",
-			"type": "registry:file",
-			"title": "collection-toolbar",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-input",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/collection/collection-toolbar.astro",
-					"target": "src/components/brand/blocks/app/collection/collection-toolbar.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "command",
 			"type": "registry:file",
 			"title": "command",
@@ -812,31 +629,6 @@
 				{
 					"path": "src/blocks/sections/commitment-cards.astro",
 					"target": "src/components/brand/blocks/sections/commitment-cards.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "confirm-action",
-			"type": "registry:file",
-			"title": "confirm-action",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0",
-				"@starwind-ui/astro@^1.2.1"
-			],
-			"registryDependencies": [
-				"@hmziq/notice",
-				"@hmziq/starwind-alert-dialog",
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-input",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/actions/confirm-action.astro",
-					"target": "src/components/brand/blocks/app/actions/confirm-action.astro",
 					"type": "registry:file"
 				}
 			]
@@ -1108,25 +900,6 @@
 			]
 		},
 		{
-			"name": "data-state",
-			"type": "registry:file",
-			"title": "data-state",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/data-state.astro",
-					"target": "src/components/brand/blocks/app/states/data-state.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "data-table",
 			"type": "registry:file",
 			"title": "data-table",
@@ -1142,64 +915,6 @@
 				{
 					"path": "src/components/data-table.astro",
 					"target": "src/components/brand/components/data-table.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "detail-list",
-			"type": "registry:file",
-			"title": "detail-list",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/copy-button",
-				"@hmziq/details-app-blocks-shared",
-				"@hmziq/tag",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/details/detail-list.astro",
-					"target": "src/components/brand/blocks/app/details/detail-list.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "detail-section",
-			"type": "registry:file",
-			"title": "detail-section",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/details/detail-section.astro",
-					"target": "src/components/brand/blocks/app/details/detail-section.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "details-app-blocks-shared",
-			"type": "registry:file",
-			"title": "details-app-blocks-shared",
-			"description": "Files from \"details-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/blocks/app/details/types.ts",
-					"target": "src/components/brand/blocks/app/details/types.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1483,51 +1198,6 @@
 			]
 		},
 		{
-			"name": "empty-state",
-			"type": "registry:file",
-			"title": "empty-state",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/icon-tile",
-				"@hmziq/rings",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/empty-state.astro",
-					"target": "src/components/brand/blocks/app/states/empty-state.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "error-state",
-			"type": "registry:file",
-			"title": "error-state",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/copy-button",
-				"@hmziq/icon-tile",
-				"@hmziq/starwind-button",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/error-state.astro",
-					"target": "src/components/brand/blocks/app/states/error-state.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "experience-rail",
 			"type": "registry:file",
 			"title": "experience-rail",
@@ -1615,26 +1285,6 @@
 				{
 					"path": "src/components/file-drop.astro",
 					"target": "src/components/brand/components/file-drop.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "filter-chip",
-			"type": "registry:file",
-			"title": "filter-chip",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/collection/filter-chip.astro",
-					"target": "src/components/brand/blocks/app/collection/filter-chip.astro",
 					"type": "registry:file"
 				}
 			]
@@ -1740,54 +1390,6 @@
 				{
 					"path": "src/components/footer-socials.astro",
 					"target": "src/components/brand/components/footer-socials.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "forgot-password-form",
-			"type": "registry:file",
-			"title": "forgot-password-form",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/auth-app-blocks-shared",
-				"@hmziq/notice",
-				"@hmziq/sign-in-form",
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-input",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/auth/forgot-password-form.astro",
-					"target": "src/components/brand/blocks/app/auth/forgot-password-form.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "form-actions",
-			"type": "registry:file",
-			"title": "form-actions",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/marker",
-				"@hmziq/notice",
-				"@hmziq/starwind-button",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/settings/form-actions.astro",
-					"target": "src/components/brand/blocks/app/settings/form-actions.astro",
 					"type": "registry:file"
 				}
 			]
@@ -2184,14 +1786,7 @@
 			"registryDependencies": [
 				"@hmziq/about-essay",
 				"@hmziq/accent-title",
-				"@hmziq/account-app-blocks-shared",
 				"@hmziq/app-mock",
-				"@hmziq/app-page",
-				"@hmziq/app-page-header",
-				"@hmziq/app-shell",
-				"@hmziq/app-table-frame",
-				"@hmziq/auth-app-blocks-shared",
-				"@hmziq/auth-layout",
 				"@hmziq/back-link",
 				"@hmziq/band-arcs",
 				"@hmziq/bento",
@@ -2202,7 +1797,6 @@
 				"@hmziq/brand-dev-check",
 				"@hmziq/brand-hero",
 				"@hmziq/brand-icon",
-				"@hmziq/bulk-action-bar",
 				"@hmziq/bullets",
 				"@hmziq/button-link",
 				"@hmziq/byline",
@@ -2213,14 +1807,12 @@
 				"@hmziq/checks",
 				"@hmziq/code-block",
 				"@hmziq/code-lines",
-				"@hmziq/collection-toolbar",
 				"@hmziq/command",
 				"@hmziq/command-bar",
 				"@hmziq/command-box",
 				"@hmziq/command-palette",
 				"@hmziq/comment-thread",
 				"@hmziq/commitment-cards",
-				"@hmziq/confirm-action",
 				"@hmziq/consent-banner",
 				"@hmziq/contact-channels",
 				"@hmziq/contact-direct",
@@ -2230,11 +1822,7 @@
 				"@hmziq/corner-rings",
 				"@hmziq/crypto-donate",
 				"@hmziq/cv-page",
-				"@hmziq/data-state",
 				"@hmziq/data-table",
-				"@hmziq/detail-list",
-				"@hmziq/detail-section",
-				"@hmziq/details-app-blocks-shared",
 				"@hmziq/diagonal-hatch",
 				"@hmziq/dither-name",
 				"@hmziq/docs-blocks",
@@ -2248,20 +1836,15 @@
 				"@hmziq/dot-name",
 				"@hmziq/drag-window",
 				"@hmziq/empty-note",
-				"@hmziq/empty-state",
-				"@hmziq/error-state",
 				"@hmziq/experience-rail",
 				"@hmziq/faq-page",
 				"@hmziq/faq-section",
 				"@hmziq/file-drop",
-				"@hmziq/filter-chip",
 				"@hmziq/fit-wordmark",
 				"@hmziq/flow-steps",
 				"@hmziq/footer-columns",
 				"@hmziq/footer-family",
 				"@hmziq/footer-socials",
-				"@hmziq/forgot-password-form",
-				"@hmziq/form-actions",
 				"@hmziq/glass",
 				"@hmziq/glass-band",
 				"@hmziq/glyph-footer",
@@ -2301,18 +1884,14 @@
 				"@hmziq/material-stage",
 				"@hmziq/material-text",
 				"@hmziq/material-wash",
-				"@hmziq/metric-trend",
-				"@hmziq/metrics-app-blocks-shared",
 				"@hmziq/nav-bar",
 				"@hmziq/newsletter-band",
 				"@hmziq/newsletter-form",
-				"@hmziq/no-results",
 				"@hmziq/not-found-page",
 				"@hmziq/notice",
 				"@hmziq/notification-list",
 				"@hmziq/outline-card",
 				"@hmziq/page-intro",
-				"@hmziq/password-input",
 				"@hmziq/past-releases",
 				"@hmziq/person-card",
 				"@hmziq/personal-hero",
@@ -2334,11 +1913,9 @@
 				"@hmziq/project-rows",
 				"@hmziq/projects-section",
 				"@hmziq/prose",
-				"@hmziq/provider-buttons",
 				"@hmziq/pull-quote",
 				"@hmziq/question",
 				"@hmziq/questions",
-				"@hmziq/record-sheet",
 				"@hmziq/release-desk",
 				"@hmziq/release-filters",
 				"@hmziq/release-head",
@@ -2347,43 +1924,27 @@
 				"@hmziq/release-picture",
 				"@hmziq/release-timeline",
 				"@hmziq/release-timeline-page",
-				"@hmziq/reset-password-form",
 				"@hmziq/resolve-title",
 				"@hmziq/rich-blocks",
 				"@hmziq/ring-field",
 				"@hmziq/ring-gauge",
 				"@hmziq/rings",
 				"@hmziq/rolling-number",
-				"@hmziq/row-actions",
-				"@hmziq/row-checkbox",
 				"@hmziq/scene",
 				"@hmziq/scene-stage",
 				"@hmziq/search-box",
 				"@hmziq/section",
 				"@hmziq/section-head",
 				"@hmziq/segmented",
-				"@hmziq/select-all-checkbox",
-				"@hmziq/setting-row",
-				"@hmziq/settings-section",
 				"@hmziq/shader-material",
 				"@hmziq/share-bar",
-				"@hmziq/shell-app-blocks-shared",
-				"@hmziq/sign-in-form",
-				"@hmziq/sign-up-form",
 				"@hmziq/site-blocks",
 				"@hmziq/site-blocks-shared",
 				"@hmziq/site-footer",
 				"@hmziq/site-head",
 				"@hmziq/site-layout",
 				"@hmziq/site-page",
-				"@hmziq/skeleton-details",
-				"@hmziq/skeleton-settings",
-				"@hmziq/skeleton-stats",
-				"@hmziq/skeleton-table",
-				"@hmziq/skeleton-text",
 				"@hmziq/social-icon",
-				"@hmziq/sort-menu",
-				"@hmziq/sortable-head",
 				"@hmziq/starwind-alert",
 				"@hmziq/starwind-alert-dialog",
 				"@hmziq/starwind-avatar",
@@ -2411,8 +1972,6 @@
 				"@hmziq/starwind-textarea",
 				"@hmziq/starwind-toast",
 				"@hmziq/starwind-tooltip",
-				"@hmziq/stat-card",
-				"@hmziq/stat-grid",
 				"@hmziq/stat-tile",
 				"@hmziq/status-ring",
 				"@hmziq/step-cards",
@@ -2420,9 +1979,6 @@
 				"@hmziq/summary-box",
 				"@hmziq/surface-bento",
 				"@hmziq/surface-tile",
-				"@hmziq/table-pagination",
-				"@hmziq/table-skeleton-rows",
-				"@hmziq/table-state-row",
 				"@hmziq/tag",
 				"@hmziq/terminal-body",
 				"@hmziq/terminal-line",
@@ -2433,15 +1989,11 @@
 				"@hmziq/toc",
 				"@hmziq/topic-cards",
 				"@hmziq/topic-chips",
-				"@hmziq/usage-meter",
-				"@hmziq/user-menu",
 				"@hmziq/utils",
-				"@hmziq/verify-email",
 				"@hmziq/voxel-field",
 				"@hmziq/voxel-footer",
 				"@hmziq/wash-glow",
-				"@hmziq/wordmark",
-				"@hmziq/workspace-switcher"
+				"@hmziq/wordmark"
 			],
 			"files": [
 				{
@@ -2943,43 +2495,6 @@
 			]
 		},
 		{
-			"name": "metric-trend",
-			"type": "registry:file",
-			"title": "metric-trend",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/metrics/metric-trend.astro",
-					"target": "src/components/brand/blocks/app/metrics/metric-trend.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "metrics-app-blocks-shared",
-			"type": "registry:file",
-			"title": "metrics-app-blocks-shared",
-			"description": "Files from \"metrics-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/blocks/app/metrics/types.ts",
-					"target": "src/components/brand/blocks/app/metrics/types.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "nav-bar",
 			"type": "registry:file",
 			"title": "nav-bar",
@@ -3061,27 +2576,6 @@
 				{
 					"path": "src/components/newsletter-form.astro",
 					"target": "src/components/brand/components/newsletter-form.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "no-results",
-			"type": "registry:file",
-			"title": "no-results",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/empty-state",
-				"@hmziq/starwind-button"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/no-results.astro",
-					"target": "src/components/brand/blocks/app/states/no-results.astro",
 					"type": "registry:file"
 				}
 			]
@@ -3190,28 +2684,6 @@
 				{
 					"path": "src/blocks/site/page-intro.astro",
 					"target": "src/components/brand/blocks/site/page-intro.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "password-input",
-			"type": "registry:file",
-			"title": "password-input",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-input",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/auth/password-input.astro",
-					"target": "src/components/brand/blocks/app/auth/password-input.astro",
 					"type": "registry:file"
 				}
 			]
@@ -3700,29 +3172,6 @@
 			]
 		},
 		{
-			"name": "provider-buttons",
-			"type": "registry:file",
-			"title": "provider-buttons",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/auth-app-blocks-shared",
-				"@hmziq/brand-icon",
-				"@hmziq/starwind-button",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/auth/provider-buttons.astro",
-					"target": "src/components/brand/blocks/app/auth/provider-buttons.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "pull-quote",
 			"type": "registry:file",
 			"title": "pull-quote",
@@ -3779,28 +3228,6 @@
 				{
 					"path": "src/components/questions.astro",
 					"target": "src/components/brand/components/questions.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "record-sheet",
-			"type": "registry:file",
-			"title": "record-sheet",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/form-actions",
-				"@hmziq/starwind-alert-dialog",
-				"@hmziq/starwind-sheet",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/actions/record-sheet.astro",
-					"target": "src/components/brand/blocks/app/actions/record-sheet.astro",
 					"type": "registry:file"
 				}
 			]
@@ -3994,31 +3421,6 @@
 			]
 		},
 		{
-			"name": "reset-password-form",
-			"type": "registry:file",
-			"title": "reset-password-form",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/auth-app-blocks-shared",
-				"@hmziq/notice",
-				"@hmziq/password-input",
-				"@hmziq/sign-in-form",
-				"@hmziq/starwind-button",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/auth/reset-password-form.astro",
-					"target": "src/components/brand/blocks/app/auth/reset-password-form.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "resolve-title",
 			"type": "registry:file",
 			"title": "resolve-title",
@@ -4140,48 +3542,6 @@
 				{
 					"path": "src/components/rolling-number.astro",
 					"target": "src/components/brand/components/rolling-number.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "row-actions",
-			"type": "registry:file",
-			"title": "row-actions",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-dropdown",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/table/row-actions.astro",
-					"target": "src/components/brand/blocks/app/table/row-actions.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "row-checkbox",
-			"type": "registry:file",
-			"title": "row-checkbox",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/table/row-checkbox.astro",
-					"target": "src/components/brand/blocks/app/table/row-checkbox.astro",
 					"type": "registry:file"
 				}
 			]
@@ -4311,67 +3671,6 @@
 			]
 		},
 		{
-			"name": "select-all-checkbox",
-			"type": "registry:file",
-			"title": "select-all-checkbox",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/table/select-all-checkbox.astro",
-					"target": "src/components/brand/blocks/app/table/select-all-checkbox.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "setting-row",
-			"type": "registry:file",
-			"title": "setting-row",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/marker",
-				"@hmziq/starwind-button",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/settings/setting-row.astro",
-					"target": "src/components/brand/blocks/app/settings/setting-row.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "settings-section",
-			"type": "registry:file",
-			"title": "settings-section",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/settings/settings-section.astro",
-					"target": "src/components/brand/blocks/app/settings/settings-section.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "shader-material",
 			"type": "registry:file",
 			"title": "shader-material",
@@ -4410,84 +3709,6 @@
 				{
 					"path": "src/blocks/content/share-bar.astro",
 					"target": "src/components/brand/blocks/content/share-bar.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "shell-app-blocks-shared",
-			"type": "registry:file",
-			"title": "shell-app-blocks-shared",
-			"description": "Files from \"shell-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/shell/types.ts",
-					"target": "src/components/brand/blocks/app/shell/types.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "sign-in-form",
-			"type": "registry:file",
-			"title": "sign-in-form",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/auth-app-blocks-shared",
-				"@hmziq/notice",
-				"@hmziq/password-input",
-				"@hmziq/provider-buttons",
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-input",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/auth/auth-field.astro",
-					"target": "src/components/brand/blocks/app/auth/auth-field.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/blocks/app/auth/sign-in-form.astro",
-					"target": "src/components/brand/blocks/app/auth/sign-in-form.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "sign-up-form",
-			"type": "registry:file",
-			"title": "sign-up-form",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/auth-app-blocks-shared",
-				"@hmziq/marker",
-				"@hmziq/notice",
-				"@hmziq/password-input",
-				"@hmziq/provider-buttons",
-				"@hmziq/sign-in-form",
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-input",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/auth/sign-up-form.astro",
-					"target": "src/components/brand/blocks/app/auth/sign-up-form.astro",
 					"type": "registry:file"
 				}
 			]
@@ -4630,106 +3851,6 @@
 			]
 		},
 		{
-			"name": "skeleton-details",
-			"type": "registry:file",
-			"title": "skeleton-details",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-skeleton",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/skeleton-details.astro",
-					"target": "src/components/brand/blocks/app/states/skeleton-details.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "skeleton-settings",
-			"type": "registry:file",
-			"title": "skeleton-settings",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-skeleton",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/skeleton-settings.astro",
-					"target": "src/components/brand/blocks/app/states/skeleton-settings.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "skeleton-stats",
-			"type": "registry:file",
-			"title": "skeleton-stats",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-skeleton",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/skeleton-stats.astro",
-					"target": "src/components/brand/blocks/app/states/skeleton-stats.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "skeleton-table",
-			"type": "registry:file",
-			"title": "skeleton-table",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-skeleton",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/skeleton-table.astro",
-					"target": "src/components/brand/blocks/app/states/skeleton-table.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "skeleton-text",
-			"type": "registry:file",
-			"title": "skeleton-text",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-skeleton",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/states/skeleton-text.astro",
-					"target": "src/components/brand/blocks/app/states/skeleton-text.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "social-icon",
 			"type": "registry:file",
 			"title": "social-icon",
@@ -4746,49 +3867,6 @@
 				{
 					"path": "src/components/social-icon.astro",
 					"target": "src/components/brand/components/social-icon.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "sort-menu",
-			"type": "registry:file",
-			"title": "sort-menu",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-dropdown",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/collection/sort-menu.astro",
-					"target": "src/components/brand/blocks/app/collection/sort-menu.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "sortable-head",
-			"type": "registry:file",
-			"title": "sortable-head",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-table",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/table/sortable-head.astro",
-					"target": "src/components/brand/blocks/app/table/sortable-head.astro",
 					"type": "registry:file"
 				}
 			]
@@ -6166,48 +5244,6 @@
 			]
 		},
 		{
-			"name": "stat-card",
-			"type": "registry:file",
-			"title": "stat-card",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/error-state",
-				"@hmziq/metric-trend",
-				"@hmziq/metrics-app-blocks-shared",
-				"@hmziq/starwind-skeleton",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/metrics/stat-card.astro",
-					"target": "src/components/brand/blocks/app/metrics/stat-card.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "stat-grid",
-			"type": "registry:file",
-			"title": "stat-grid",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/metrics/stat-grid.astro",
-					"target": "src/components/brand/blocks/app/metrics/stat-grid.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "stat-tile",
 			"type": "registry:file",
 			"title": "stat-tile",
@@ -6350,67 +5386,6 @@
 				{
 					"path": "src/components/surface-tile.astro",
 					"target": "src/components/brand/components/surface-tile.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "table-pagination",
-			"type": "registry:file",
-			"title": "table-pagination",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-button",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/table/table-pagination.astro",
-					"target": "src/components/brand/blocks/app/table/table-pagination.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "table-skeleton-rows",
-			"type": "registry:file",
-			"title": "table-skeleton-rows",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-skeleton",
-				"@hmziq/starwind-table"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/table/table-skeleton-rows.astro",
-					"target": "src/components/brand/blocks/app/table/table-skeleton-rows.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "table-state-row",
-			"type": "registry:file",
-			"title": "table-state-row",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"@hmziq/starwind-table",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/table/table-state-row.astro",
-					"target": "src/components/brand/blocks/app/table/table-state-row.astro",
 					"type": "registry:file"
 				}
 			]
@@ -6613,50 +5588,6 @@
 			]
 		},
 		{
-			"name": "usage-meter",
-			"type": "registry:file",
-			"title": "usage-meter",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/ring-gauge",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/metrics/usage-meter.astro",
-					"target": "src/components/brand/blocks/app/metrics/usage-meter.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "user-menu",
-			"type": "registry:file",
-			"title": "user-menu",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/account-app-blocks-shared",
-				"@hmziq/starwind-avatar",
-				"@hmziq/starwind-dropdown",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/account/user-menu.astro",
-					"target": "src/components/brand/blocks/app/account/user-menu.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "utils",
 			"type": "registry:file",
 			"title": "utils",
@@ -6690,30 +5621,6 @@
 				{
 					"path": "src/utils.ts",
 					"target": "src/components/brand/utils.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "verify-email",
-			"type": "registry:file",
-			"title": "verify-email",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/auth-app-blocks-shared",
-				"@hmziq/notice",
-				"@hmziq/starwind-button",
-				"@hmziq/starwind-input-otp",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/auth/verify-email.astro",
-					"target": "src/components/brand/blocks/app/auth/verify-email.astro",
 					"type": "registry:file"
 				}
 			]
@@ -6815,29 +5722,6 @@
 				{
 					"path": "src/components/wordmark.astro",
 					"target": "src/components/brand/components/wordmark.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "workspace-switcher",
-			"type": "registry:file",
-			"title": "workspace-switcher",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/account-app-blocks-shared",
-				"@hmziq/mark",
-				"@hmziq/starwind-dropdown",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/app/account/workspace-switcher.astro",
-					"target": "src/components/brand/blocks/app/account/workspace-switcher.astro",
 					"type": "registry:file"
 				}
 			]

@@ -16,7 +16,7 @@ One brand kit that installs into every hmziq site and app, built for **SvelteKit
 | oxlabs.dev | SvelteKit with shadcn-svelte |
 | hmziq.rs | React today; moves to SvelteKit or Astro |
 | hmziq.xyz (labs) | Dioxus: `theme.css` only, classes copied by hand |
-| App sites (admin panels) | SvelteKit or Astro |
+| App sites (admin panels) | SvelteKit (app UI is Svelte-only) |
 | New projects | Start from `svelte-app` or `astro-app` |
 
 Every consumer lives in its own repo. So the brand has to install from outside this one.
@@ -29,7 +29,7 @@ Every consumer lives in its own repo. So the brand has to install from outside t
 | Svelte kit (`brand-svelte`) | Svelte 5 components on shadcn-svelte: brand pieces, site blocks, content-page blocks, app blocks | Copied in from its registry |
 | Astro kit (`brand-astro`) | Astro components on Starwind UI: the same pieces and blocks, plus the `brand()` integration and one site config per site | A workspace package or git submodule with the integration, or copied in from its registry ([integration.md](./integration.md)) |
 | `@hmziq/brand-check` | The brand rules (colors, motion, labels, nothing above the h1) as a CLI and API, for sources and built pages | Workspace package or submodule; the Astro integration runs it on every build |
-| `svelte-app`, `astro-app` | Starters with the theme, the kit, a landing page, content pages and the app demo | `bun run new-project` |
+| `svelte-app`, `astro-app` | Starters with the theme, the kit, a landing page and content pages; `svelte-app` also has the app demo | `bun run new-project` |
 | `apps/site` | brand.hmziq.rs, the brand's own landing page, built from the Astro kit | Static build in `apps/site/dist` |
 | `apps/site-deploy` | Static deploy of brand.hmziq.rs on Cloudflare Workers: the site at `/`, Storybook at `/storybook/`. `bun run deploy:check` is the dry run, `bun run deploy` goes live; run both in this folder | `apps/site-deploy/dist` |
 | Generated assets | Logos, icons, social images, later video | Files per site |
@@ -45,7 +45,7 @@ Each kit is built on the library its sites already use: shadcn-svelte for Svelte
 | [structure.md](./structure.md) | The repo layout, `brand-core`, and moving the React code into `apps/lab` |
 | [kits.md](./kits.md) | The Svelte kit, the Astro kit, the boilerplates, the pieces roster, the registries and publishing |
 | [content-blocks.md](./content-blocks.md) | Blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the shared Markdown setup |
-| [app-blocks.md](./app-blocks.md) | Blocks for app screens (shell, settings, tables, sign-in, metrics), built in Svelte first, then in Astro from the contract |
+| [app-blocks.md](./app-blocks.md) | Blocks for app screens (shell, settings, tables, sign-in, metrics), built in Svelte only (the Astro kit has no app layer) |
 | [assets.md](./assets.md) | Generated logos, icons, social images and video |
 | [integration.md](./integration.md) | How an Astro site uses the kit: `brand()`, the site module, the two CSS lines, `#brand` imports, SiteLayout, icons, theme, the page lifecycle, `brand check`, updating. Its build plan is [integration/PLAN.md](./integration/PLAN.md) |
 
@@ -61,7 +61,7 @@ Reference documents at the repo root: `BRAND.md` (the brand rules) and `APP-BLOC
 | 4 | Publish `brand-core` and both registries; release both boilerplates | kits.md, step 3 | 2 and 3 |
 | 5 | Content-page blocks and Markdown in both kits | content-blocks.md | 2 and 3 |
 | 6 | App blocks in Svelte, the contract, and the demo in `svelte-app` | app-blocks.md, phases 0–9 | 2 |
-| 7 | App blocks in Astro, and the same demo in `astro-app` | app-blocks.md, phase 10 | 3 and 6 |
+| 7 | App blocks in Astro, and the same demo in `astro-app`. Dropped 2026-12-05: the Astro kit has no app layer; app UI is Svelte-only. | app-blocks.md, phase 10 | 3 and 6 |
 | 8 | Generated assets | assets.md | 1 (any time after) |
 | 9 | Decide the lab's future (see "Decisions") | — | 5 and 7 |
 
@@ -92,7 +92,7 @@ bunx skills add dalestudy/skills@storybook -g
 
 | Skill | Needed for |
 | --- | --- |
-| `astro` | The Astro kit, `astro-app`, content collections, Astro Actions and `server:defer` (kits.md step 2, content-blocks.md step 3, app-blocks.md phase 10) |
+| `astro` | The Astro kit, `astro-app`, content collections and `server:defer` (kits.md step 2, content-blocks.md step 3) |
 | `starwind-ui` | Starwind UI: the base library of the Astro kit, its CLI, its components and its registry |
 | `shadcn-svelte` | shadcn-svelte: the base library of the Svelte kit, its CLI, `components.json` and the registry (kits.md step 1, app-blocks.md phases 0–9) |
 | `playwright-testing` | Playwright, used by `bun run compare` and the fresh-copy checks (kits.md) |

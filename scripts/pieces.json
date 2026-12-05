@@ -606,7 +606,7 @@
       "name": "Combobox",
       "group": "app",
       "svelte": "app-combobox--default",
-      "astro": "combobox",
+      "astro": "not yet",
       "svelteFile": "ui/combobox/combobox.svelte",
       "svelteItem": "ui-combobox",
       "astroItem": "starwind-combobox",
@@ -615,299 +615,299 @@
     {
       "name": "AppShell",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-shell--sidebar",
-      "astro": "app-shell",
+      "astro": "not yet",
       "svelteFile": "blocks/app/shell/app-shell.svelte",
       "svelteItem": "app-shell",
-      "astroItem": "app-shell",
-      "props": "AppShellProps"
+      "astroItem": "not yet"
     },
     {
       "name": "AppPage",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-shell--page",
-      "astro": "app-page",
+      "astro": "not yet",
       "svelteFile": "blocks/app/shell/app-page.svelte",
       "svelteItem": "app-page",
-      "astroItem": "app-page",
-      "props": "AppPageProps"
+      "astroItem": "not yet"
     },
     {
       "name": "AppPageHeader",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-shell--header",
-      "astro": "app-page-header",
+      "astro": "not yet",
       "svelteFile": "blocks/app/shell/app-page-header.svelte",
       "svelteItem": "app-page-header",
-      "astroItem": "app-page-header",
-      "props": "AppPageHeaderProps"
+      "astroItem": "not yet"
     },
     {
       "name": "WorkspaceSwitcher",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-account--workspace-switcher",
-      "astro": "workspace-switcher",
+      "astro": "not yet",
       "svelteFile": "blocks/app/account/workspace-switcher.svelte",
       "svelteItem": "workspace-switcher",
-      "astroItem": "workspace-switcher",
-      "props": "WorkspaceSwitcherProps"
+      "astroItem": "not yet"
     },
     {
       "name": "UserMenu",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-account--user-menu",
-      "astro": "user-menu",
+      "astro": "not yet",
       "svelteFile": "blocks/app/account/user-menu.svelte",
       "svelteItem": "user-menu",
-      "astroItem": "user-menu",
-      "props": "UserMenuProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SettingsSection",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--section",
-      "astro": "settings-section",
+      "astro": "not yet",
       "svelteFile": "blocks/app/settings/settings-section.svelte",
       "svelteItem": "settings-section",
-      "astroItem": "settings-section",
-      "props": "SettingsSectionProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SettingRow",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--row",
-      "astro": "setting-row",
+      "astro": "not yet",
       "svelteFile": "blocks/app/settings/setting-row.svelte",
       "svelteItem": "setting-row",
-      "astroItem": "setting-row",
-      "props": "SettingRowProps"
+      "astroItem": "not yet"
     },
     {
       "name": "FormActions",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--form-actions",
-      "astro": "form-actions",
+      "astro": "not yet",
       "svelteFile": "blocks/app/settings/form-actions.svelte",
       "svelteItem": "form-actions",
-      "astroItem": "form-actions",
-      "props": "FormActionsProps"
+      "astroItem": "not yet"
     },
     {
       "name": "EmptyState",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--empty-first-use",
-      "astro": "empty-state",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/empty-state.svelte",
       "svelteItem": "empty-state",
-      "astroItem": "empty-state",
-      "props": "EmptyStateProps"
+      "astroItem": "not yet"
     },
     {
       "name": "NoResults",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--empty-no-results",
-      "astro": "no-results",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/no-results.svelte",
       "svelteItem": "no-results",
-      "astroItem": "no-results",
-      "props": "NoResultsProps"
+      "astroItem": "not yet"
     },
     {
       "name": "ErrorState",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--error-failed",
-      "astro": "error-state",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/error-state.svelte",
       "svelteItem": "error-state",
-      "astroItem": "error-state",
-      "props": "ErrorStateProps"
+      "astroItem": "not yet"
     },
     {
       "name": "DataState",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--data-pending",
-      "astro": "data-state",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/data-state.svelte",
       "svelteItem": "data-state",
-      "astroItem": "data-state",
-      "props": "DataStateProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SkeletonText",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-text",
-      "astro": "skeleton-text",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/skeleton-text.svelte",
       "svelteItem": "skeleton-text",
-      "astroItem": "skeleton-text",
-      "props": "SkeletonTextProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SkeletonTable",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-table",
-      "astro": "skeleton-table",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/skeleton-table.svelte",
       "svelteItem": "skeleton-table",
-      "astroItem": "skeleton-table",
-      "props": "SkeletonTableProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SkeletonStats",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-stats",
-      "astro": "skeleton-stats",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/skeleton-stats.svelte",
       "svelteItem": "skeleton-stats",
-      "astroItem": "skeleton-stats",
-      "props": "SkeletonStatsProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SkeletonDetails",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-details",
-      "astro": "skeleton-details",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/skeleton-details.svelte",
       "svelteItem": "skeleton-details",
-      "astroItem": "skeleton-details",
-      "props": "SkeletonDetailsProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SkeletonSettings",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-settings",
-      "astro": "skeleton-settings",
+      "astro": "not yet",
       "svelteFile": "blocks/app/states/skeleton-settings.svelte",
       "svelteItem": "skeleton-settings",
-      "astroItem": "skeleton-settings",
-      "props": "SkeletonSettingsProps"
+      "astroItem": "not yet"
     },
     {
       "name": "CollectionToolbar",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-collection--toolbar",
-      "astro": "collection-toolbar",
+      "astro": "not yet",
       "svelteFile": "blocks/app/collection/collection-toolbar.svelte",
       "svelteItem": "collection-toolbar",
-      "astroItem": "collection-toolbar",
-      "props": "CollectionToolbarProps"
+      "astroItem": "not yet"
     },
     {
       "name": "FilterChip",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-collection--filter-chip",
-      "astro": "filter-chip",
+      "astro": "not yet",
       "svelteFile": "blocks/app/collection/filter-chip.svelte",
       "svelteItem": "filter-chip",
-      "astroItem": "filter-chip",
-      "props": "FilterChipProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SortMenu",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-collection--sort-menu",
-      "astro": "sort-menu",
+      "astro": "not yet",
       "svelteFile": "blocks/app/collection/sort-menu.svelte",
       "svelteItem": "sort-menu",
-      "astroItem": "sort-menu",
-      "props": "SortMenuProps"
+      "astroItem": "not yet"
     },
     {
       "name": "BulkActionBar",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-collection--bulk-action-bar",
-      "astro": "bulk-action-bar",
+      "astro": "not yet",
       "svelteFile": "blocks/app/collection/bulk-action-bar.svelte",
       "svelteItem": "bulk-action-bar",
-      "astroItem": "bulk-action-bar",
-      "props": "BulkActionBarProps"
+      "astroItem": "not yet"
     },
     {
       "name": "AppTableFrame",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--frame",
-      "astro": "app-table-frame",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/app-table-frame.svelte",
       "svelteItem": "app-table-frame",
-      "astroItem": "app-table-frame",
-      "props": "AppTableFrameProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SortableHead",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--sortable-head",
-      "astro": "sortable-head",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/sortable-head.svelte",
       "svelteItem": "sortable-head",
-      "astroItem": "sortable-head",
-      "props": "SortableHeadProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SelectAllCheckbox",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--select-all-checkbox",
-      "astro": "select-all-checkbox",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/select-all-checkbox.svelte",
       "svelteItem": "select-all-checkbox",
-      "astroItem": "select-all-checkbox",
-      "props": "SelectAllCheckboxProps"
+      "astroItem": "not yet"
     },
     {
       "name": "RowCheckbox",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--row-checkbox",
-      "astro": "row-checkbox",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/row-checkbox.svelte",
       "svelteItem": "row-checkbox",
-      "astroItem": "row-checkbox",
-      "props": "RowCheckboxProps"
+      "astroItem": "not yet"
     },
     {
       "name": "RowActions",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--row-actions",
-      "astro": "row-actions",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/row-actions.svelte",
       "svelteItem": "row-actions",
-      "astroItem": "row-actions",
-      "props": "RowActionsProps"
+      "astroItem": "not yet"
     },
     {
       "name": "TablePagination",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--pagination",
-      "astro": "table-pagination",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/table-pagination.svelte",
       "svelteItem": "table-pagination",
-      "astroItem": "table-pagination",
-      "props": "TablePaginationProps"
+      "astroItem": "not yet"
     },
     {
       "name": "TableStateRow",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--state-row",
-      "astro": "table-state-row",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/table-state-row.svelte",
       "svelteItem": "table-state-row",
-      "astroItem": "table-state-row",
-      "props": "TableStateRowProps"
+      "astroItem": "not yet"
     },
     {
       "name": "TableSkeletonRows",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--skeleton-rows",
-      "astro": "table-skeleton-rows",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/table-skeleton-rows.svelte",
       "svelteItem": "table-skeleton-rows",
-      "astroItem": "table-skeleton-rows",
-      "props": "TableSkeletonRowsProps"
+      "astroItem": "not yet"
     },
     {
       "name": "TableRecipe",
       "group": "app",
       "pattern": true,
       "svelte": "app-table-recipe--recipe",
-      "astro": "table-recipe",
+      "astro": "not yet",
       "svelteFile": "blocks/app/table/table-recipe.stories.svelte",
       "svelteItem": "not yet",
       "astroItem": "not yet"
@@ -915,162 +915,162 @@
     {
       "name": "AuthLayout",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth-layout--centered",
-      "astro": "auth-layout",
+      "astro": "not yet",
       "svelteFile": "blocks/app/auth-layout/auth-layout.svelte",
       "svelteItem": "auth-layout",
-      "astroItem": "auth-layout",
-      "props": "AuthLayoutProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SignInForm",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--sign-in-form",
-      "astro": "sign-in-form",
+      "astro": "not yet",
       "svelteFile": "blocks/app/auth/sign-in-form.svelte",
       "svelteItem": "sign-in-form",
-      "astroItem": "sign-in-form",
-      "props": "SignInFormProps"
+      "astroItem": "not yet"
     },
     {
       "name": "SignUpForm",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--sign-up-form",
-      "astro": "sign-up-form",
+      "astro": "not yet",
       "svelteFile": "blocks/app/auth/sign-up-form.svelte",
       "svelteItem": "sign-up-form",
-      "astroItem": "sign-up-form",
-      "props": "SignUpFormProps"
+      "astroItem": "not yet"
     },
     {
       "name": "ForgotPasswordForm",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--forgot-password-form",
-      "astro": "forgot-password-form",
+      "astro": "not yet",
       "svelteFile": "blocks/app/auth/forgot-password-form.svelte",
       "svelteItem": "forgot-password-form",
-      "astroItem": "forgot-password-form",
-      "props": "ForgotPasswordFormProps"
+      "astroItem": "not yet"
     },
     {
       "name": "ResetPasswordForm",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--reset-password-form",
-      "astro": "reset-password-form",
+      "astro": "not yet",
       "svelteFile": "blocks/app/auth/reset-password-form.svelte",
       "svelteItem": "reset-password-form",
-      "astroItem": "reset-password-form",
-      "props": "ResetPasswordFormProps"
+      "astroItem": "not yet"
     },
     {
       "name": "VerifyEmail",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--verify-email",
-      "astro": "verify-email",
+      "astro": "not yet",
       "svelteFile": "blocks/app/auth/verify-email.svelte",
       "svelteItem": "verify-email",
-      "astroItem": "verify-email",
-      "props": "VerifyEmailProps"
+      "astroItem": "not yet"
     },
     {
       "name": "ProviderButtons",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--provider-buttons",
-      "astro": "provider-buttons",
+      "astro": "not yet",
       "svelteFile": "blocks/app/auth/provider-buttons.svelte",
       "svelteItem": "provider-buttons",
-      "astroItem": "provider-buttons",
-      "props": "ProviderButtonsProps"
+      "astroItem": "not yet"
     },
     {
       "name": "PasswordInput",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--password-input",
-      "astro": "password-input",
+      "astro": "not yet",
       "svelteFile": "blocks/app/auth/password-input.svelte",
       "svelteItem": "password-input",
-      "astroItem": "password-input",
-      "props": "PasswordInputProps"
+      "astroItem": "not yet"
     },
     {
       "name": "DetailList",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-details--list-rows",
-      "astro": "detail-list",
+      "astro": "not yet",
       "svelteFile": "blocks/app/details/detail-list.svelte",
       "svelteItem": "detail-list",
-      "astroItem": "detail-list",
-      "props": "DetailListProps"
+      "astroItem": "not yet"
     },
     {
       "name": "DetailSection",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-details--section",
-      "astro": "detail-section",
+      "astro": "not yet",
       "svelteFile": "blocks/app/details/detail-section.svelte",
       "svelteItem": "detail-section",
-      "astroItem": "detail-section",
-      "props": "DetailSectionProps"
+      "astroItem": "not yet"
     },
     {
       "name": "MetricTrend",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics--trend-rising",
-      "astro": "metric-trend",
+      "astro": "not yet",
       "svelteFile": "blocks/app/metrics/metric-trend.svelte",
       "svelteItem": "metric-trend",
-      "astroItem": "metric-trend",
-      "props": "MetricTrendProps"
+      "astroItem": "not yet"
     },
     {
       "name": "StatCard",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics--card",
-      "astro": "stat-card",
+      "astro": "not yet",
       "svelteFile": "blocks/app/metrics/stat-card.svelte",
       "svelteItem": "stat-card",
-      "astroItem": "stat-card",
-      "props": "StatCardProps"
+      "astroItem": "not yet"
     },
     {
       "name": "StatGrid",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics--grid-demo-cards",
-      "astro": "stat-grid",
+      "astro": "not yet",
       "svelteFile": "blocks/app/metrics/stat-grid.svelte",
       "svelteItem": "stat-grid",
-      "astroItem": "stat-grid",
-      "props": "StatGridProps"
+      "astroItem": "not yet"
     },
     {
       "name": "UsageMeter",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics--meter-below-the-warning-level",
-      "astro": "usage-meter",
+      "astro": "not yet",
       "svelteFile": "blocks/app/metrics/usage-meter.svelte",
       "svelteItem": "usage-meter",
-      "astroItem": "usage-meter",
-      "props": "UsageMeterProps"
+      "astroItem": "not yet"
     },
     {
       "name": "ConfirmAction",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-actions--confirm-destructive",
-      "astro": "confirm-action",
+      "astro": "not yet",
       "svelteFile": "blocks/app/actions/confirm-action.svelte",
       "svelteItem": "confirm-action",
-      "astroItem": "confirm-action",
-      "props": "ConfirmActionProps"
+      "astroItem": "not yet"
     },
     {
       "name": "RecordSheet",
       "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-actions--record-sheet",
-      "astro": "record-sheet",
+      "astro": "not yet",
       "svelteFile": "blocks/app/actions/record-sheet.svelte",
       "svelteItem": "record-sheet",
-      "astroItem": "record-sheet",
-      "props": "RecordSheetProps"
+      "astroItem": "not yet"
     },
     {
       "name": "PostHeader",

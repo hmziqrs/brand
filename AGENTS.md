@@ -25,6 +25,7 @@ When driving a browser, also read and follow `/Users/hmziq/.agents/skills/agent-
 ## Kit conventions
 
 - Svelte 5 runes; stock ui comes from the shadcn-svelte CLI (Bits UI); lucide class on icons; `motion-reduce` on animations; the kit is never published (registry only).
+- The Astro kit is for content and marketing sites. It has no app layer: no dashboard, settings, table or auth blocks, and no `/app` pages in astro-app. App UI is Svelte-only; roster app pieces carry a `decision` saying so. Don't port app blocks (roster pieces whose `svelteFile` is under `blocks/app/`) to Astro; stock ui in the app group (Button, Tabs, Input…) keeps its Starwind twin. `bun run check:parity` fails if the Astro app layer comes back: `packages/brand-astro/src/blocks/app/`, or `/app` pages, app components, app actions or the `/kit/app` page in astro-app (docs/kits.md, porting rule 8).
 - `packages/brand-svelte/src/lib/ui/button/button.svelte` must keep both brand changes: `data-variant` present, no `translate-y-px`. The CLI can revert them — re-verify after any CLI add.
 - Materials are surfaces, never pictures: behind a real product visual, a full-width band behind frosted glass, or a whole `MaterialCard` with words on glass. Never a material cover, thumbnail or fake screen; a card that needs a picture gets a real one (UI sketch, line drawing, icon) or none.
 - Every Svelte story file must belong to a roster entry in `scripts/pieces.json` (`scripts/check-parity.ts` fails on any story outside the roster). Read `scripts/pieces.schema.json` before editing the roster.

@@ -130,7 +130,7 @@ Dark is the default. A theme toggle removes or adds the `dark` class and remembe
 - **Astro:** use the kit as a package with the integration ("Astro: the integration" above), or install pieces from the Astro registry. Starwind UI (Astro-native, shadcn-style), no React, Svelte or Vue islands. Starwind needs a few extra tokens; see section 3.1.
 - **Dioxus or anything else with Tailwind v4:** load the same stylesheet (`/theme.css` from the Pages site works without npm) and use the same utility classes (`bg-primary`, `text-muted-foreground`, …). Rebuild components by copying the classes from the kit sources (`packages/brand-svelte/src/lib`, `packages/brand-astro/src`).
 
-App screens — admin panels, dashboards, settings, sign-in, the signed-in side of a product — have their own blocks and their own contract: **`APP-BLOCKS.md`** in the brand repo. It lists every app block with its props, states, copy, keyboard behavior and how each one is built in Astro, and it's the reference for both kits. Install the blocks from either registry (`app-shell`, `settings-section`, `collection-toolbar`, …) and follow that document for anything it doesn't cover as a piece.
+App screens — admin panels, dashboards, settings, sign-in, the signed-in side of a product — have their own blocks and their own contract: **`APP-BLOCKS.md`** in the brand repo. It lists every app block with its props, states, copy and keyboard behavior. App blocks are Svelte-only: build app screens with the Svelte kit. Install the blocks from the Svelte registry (`app-shell`, `settings-section`, `collection-toolbar`, …) and follow that document for anything it doesn't cover as a piece.
 
 ### Code highlighting
 

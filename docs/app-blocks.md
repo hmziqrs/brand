@@ -1,5 +1,7 @@
 # App blocks plan
 
+Update 2026-12-05: app blocks are Svelte-only. The Astro kit is for content sites and has no app or auth blocks; the Astro parts of this plan (phase 10, astro-app's /app demo) were removed.
+
 **Part of the [master plan](./README.md). Work items 6 and 7.**
 
 **Done 2026-10-09. Historical plan: the React lab (`apps/lab`) it ports from was deleted after the port finished. The kits and `boilerplates/` are the living reference.** Phases 0–9 start after [kits.md](./kits.md) step 1 (the Svelte kit and `svelte-app` exist). Phase 10 also needs kits.md step 2 (the Astro kit and `astro-app`).

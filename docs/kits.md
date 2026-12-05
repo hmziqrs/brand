@@ -43,6 +43,7 @@ The lab's SaaS-only blocks AppWindow and Person were ported too, with the rest o
    Every kit's buttons must carry those two attributes, and every icon must have the `lucide` class. Add them where the library or the Lucide package doesn't.
 6. **The lab's changes to stock components apply here too.** Before porting, list every change the lab made to stock shadcn components: compare `apps/lab/src/components/ui` with a fresh `shadcn add` of each one. Apply the same changes to the shadcn-svelte and Starwind copies, and keep the list in the kit's README. Hover and press movement is always removed.
 7. Blocks never read the URL or navigate by themselves. The page passes in the current path and handles navigation.
+8. **App UI is Svelte-only.** The Astro kit is for content and marketing sites: no app, dashboard, settings, table or auth blocks in `packages/brand-astro/src/blocks/app/`, and no `/app` pages in `astro-app`. Roster pieces whose `svelteFile` is under `blocks/app/` have no Astro twin and carry a `decision`; stock ui in the app group keeps its Starwind twin. `bun run check:parity` fails if any of this comes back. Decided by the owner on 2026-12-05.
 
 ### brand-svelte
 
@@ -75,7 +76,6 @@ packages/brand-astro/
 │   ├── components/              brand pieces
 │   ├── blocks/site/             site blocks, content pieces, SiteLayout, SiteHead
 │   ├── blocks/content/          content-page blocks (content-blocks.md)
-│   ├── blocks/app/              app blocks (app-blocks.md, phase 10)
 │   └── styles/kit.css           Starwind's stylesheet and the BRAND.md 3.1 adapter; never theme.css
 ├── starwind.config.json · README.md
 └── package.json
@@ -118,9 +118,11 @@ Every plan adds its own pieces to the roster. Two tools read it:
 - has `SiteHead` in its layout and a placeholder icon pack (assets.md) until the project gets its own;
 - has a landing page built from the site blocks, with example content marked as example;
 - has a 404 page with the kit's not-found block;
-- has the content pages from content-blocks.md and the app demo from app-blocks.md.
+- has the content pages from content-blocks.md.
 
-`astro-app` also has a `/kit` gallery: one page per group, showing every piece in every state. It stands in for Storybook, which doesn't support Astro components. `astro-app` renders on demand with the `@astrojs/node` adapter, so Astro Actions, URL params and server islands work.
+`svelte-app` also has the app demo from app-blocks.md. The Astro kit has no app layer, so `astro-app` has no app demo.
+
+`astro-app` also has a `/kit` gallery: one page per group, showing every piece in every state. It stands in for Storybook, which doesn't support Astro components. `astro-app` renders on demand with the `@astrojs/node` adapter, so URL params and server islands work.
 
 **Starting a new project:** `bun run new-project <svelte|astro> <folder>` (`scripts/new-project.ts`), with the folder outside this repo:
 
@@ -279,8 +281,9 @@ Needs only structure.md, so it can run alongside step 1.
 - No Starwind component fills a status color solid behind text. The Progress and Slider indicators keep their solid fills — nothing is printed on them; the kit's README records that exception.
 
 **Step 2 status (updated 2026-10-02).** The foundation is built; the pieces
-are ported (2.5 below) and the boilerplate exists (content-blocks.md step 3,
-app-blocks.md phase 10). Done:
+are ported (2.5 below) and the boilerplate exists (content-blocks.md step 3).
+The Astro kit has no app layer; the `/kit/app` page and the app blocks named
+below were removed on 2026-12-05, so the notes about them are history. Done:
 
 - Step 2.1's tests, in a scratch Astro 7 app. Starwind 3.3 / registry 2.2 /
   runtime 1.2.1. Findings, kept in `packages/brand-astro/README.md`:
@@ -351,8 +354,8 @@ each Astro URL from the piece's roster group, so the ten content pieces
 that live in the site gallery (Prose … Kicker) were shot on `/kit/content`,
 a page that never carries their anchors; compare now reads each anchor's
 gallery page from the gallery pages themselves, the way `check:parity`
-does, and those ten were re-shot on `/kit/site` and re-checked. Since
-`/kit/app` put on the shell, the app group's Astro views have been re-shot
+does, and those ten were re-shot on `/kit/site` and re-checked. Before
+2026-12-05, since `/kit/app` put on the shell, the app group's Astro views were re-shot
 (the page's chrome changed, not the pieces), and the report now relays
 every shot in the folder — a later `--pages` run had been laying its 21
 page pairs over the per-piece rows, which no longer happens.
@@ -381,10 +384,11 @@ InlineCode's roster entry pointed its lab half at `custom-code-block--rust`
 — CodeBlock's story — so that row could never match; it now points at
 `custom-code-block--inline`. The whole report was then re-shot once more,
 from five servers started after every fix commit: the 12 content pairs,
-the landing pair, the 22 `/app` and `/blog` pairs (the re-keyed demo
-pages), and the ten roster pieces the shell/states/tables/logo-story
-commit touched (Wordmark, Scene, AppShell, AppPageHeader, SettingRow,
-ErrorState, FilterChip, AppTableFrame, AuthLayout, UsageMeter). No shot in
+the landing pair, the `/blog` pairs (the re-keyed demo pages; the `/app` pairs were
+removed 2026-12-05), and the ten roster pieces the shell/states/tables/logo-story
+commit touched (Wordmark, Scene, FilterChip, and the app pieces, which are
+Svelte-only now: AppShell, AppPageHeader, SettingRow, ErrorState, AppTableFrame,
+AuthLayout, UsageMeter). No shot in
 `compare/` predates the 14:06 commits any more (1516 shots, 171 subjects),
 and the byte-identity read is now **thirteen** lab↔Svelte pairs — every
 brand piece with a lab story but `Scene`, which animates (Wordmark's
@@ -438,7 +442,7 @@ Needs steps 1 and 2.
    - section 9, "Where things live": the Svelte and Astro kit folders instead of the React ones;
    - section 14, the migration checklist: which kit and registry to use.
 
-Content blocks and app blocks are added to the registries as their plans finish them.
+Content blocks are added to both registries as their plan finishes them. App blocks are Svelte-only and go in the Svelte registry alone.
 
 **Done when:**
 
@@ -448,8 +452,9 @@ Content blocks and app blocks are added to the registries as their plans finish 
 
 **Step 3 status (updated 2026-10-02).** The machinery is built and both
 fresh-copy checks pass against a locally served registry — re-run 2026-10-02
-after the content and app blocks landed in the registries (181 Svelte items,
-170 Astro items, each check installs every item and builds the copy); the
+after the content and app blocks landed in the registries (the Svelte registry
+has every piece, the Astro registry the brand, site and content pieces; each
+check installs every item and builds the copy); the
 actual npm publish and the first Pages deploy of the registries are the
 by-hand release steps below. Done:
 

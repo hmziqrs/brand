@@ -277,6 +277,11 @@
 			"registryDependencies": [],
 			"files": [
 				{
+					"path": "src/lib/blocks/app/auth/field-class.ts",
+					"type": "registry:file",
+					"target": "blocks/app/auth/field-class.ts"
+				},
+				{
 					"path": "src/lib/blocks/app/auth/types.ts",
 					"type": "registry:file",
 					"target": "blocks/app/auth/types.ts"
@@ -3674,6 +3679,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:auth-app-blocks-shared",
 				"local:ui-button",
 				"local:ui-input",
 				"local:utils"

@@ -107,12 +107,18 @@ const propsDir = join(root, "packages/brand-core/src/props");
 const propsSource = [join(root, "packages/brand-core/src/props.ts"), ...(existsSync(propsDir) ? readdirSync(propsDir).filter((f) => f.endsWith(".ts")).map((f) => join(propsDir, f)) : [])]
   .map((f) => readFileSync(f, "utf8"))
   .join("\n");
+for (const dir of ["packages/brand-astro/src/blocks/app", "boilerplates/astro-app/src/pages/app", "boilerplates/astro-app/src/components/app", "boilerplates/astro-app/src/lib/app", "boilerplates/astro-app/src/actions", "boilerplates/astro-app/src/pages/kit/app.astro"]) {
+  if (existsSync(join(root, dir))) problems.push(`${dir}: the Astro kit has no app layer; app UI is Svelte-only (docs/kits.md, porting rule 8)`);
+}
 const seen = new Set<string>();
 const pending = { svelte: 0, astro: 0 };
 for (const piece of roster) {
   if (seen.has(piece.name)) problems.push(`${piece.name}: listed twice in the roster`);
   seen.add(piece.name);
 
+  if (piece.group === "app" && (piece.astroFile ?? piece.svelteFile ?? "").startsWith("blocks/app/") && piece.astroItem !== NOT_YET) {
+    problems.push(`${piece.name}: an app block cannot have an Astro twin; app UI is Svelte-only (docs/kits.md, porting rule 8)`);
+  }
   const svNo = piece.svelteItem === NOT_YET;
   const asNo = piece.astroItem === NOT_YET;
   if (svNo !== asNo && !piece.pending && !piece.decision) {

@@ -255,8 +255,8 @@ first — the pages import them through `$brand/blocks/content/…`, and the
 barrel belonged to the kits area (the Astro side made the same call then).
 Round 3 closed the gap the round-2 review caught: both barrels export the
 full 27 now, under the same "Content-page blocks" section (the step 3
-note below records the Astro half), and the app blocks match on both
-sides too — the same 45 names under an "App blocks" section in each
+note below records the Astro half), and until 2026-12-05, when the Astro
+kit dropped its app layer, the app blocks matched on both sides too — the same 45 names under an "App blocks" section in each
 barrel, with the folder's small sub-parts (`AuthField`, `ShellNav`,
 `ShellToggle`) staying internal as the Astro barrel already kept them.
 

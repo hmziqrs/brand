@@ -39,5 +39,5 @@ export const measure = "max-w-[46rem]"
 /** The contents rail beside a reading column (legal, posts, docs). */
 export const rail = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16"
 
-/** Icon sizes: logos one step under line icons. */
-export const iconSize = { logo: "size-3.5", line: "size-4", tile: "size-4.5", lone: "size-5" } as const
+/** Icon sizes on the 4px grid: logos and line icons size-4, tiles and lone icons size-5. */
+export const iconSize = { logo: "size-4", line: "size-4", tile: "size-5", lone: "size-5" } as const

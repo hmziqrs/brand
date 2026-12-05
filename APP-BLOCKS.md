@@ -4,7 +4,7 @@
 
 The blocks for app screens: admin panels, dashboards, settings, sign-in. The kit already covers landing, docs and blog pages (BRAND.md, the site blocks); this document covers the signed-in side.
 
-The **Svelte blocks are the reference**: `packages/brand-svelte/src/lib/blocks/app/`, shown in the Svelte Storybook under `App/<Group>` and used by a working demo in `boilerplates/svelte-app/src/routes/app/`. The Astro blocks (`packages/brand-astro/src/blocks/app/`, the same demo in `boilerplates/astro-app`) are built from this contract, never the other way round. Where the two differ, Svelte is right until this contract says otherwise.
+The **Svelte blocks are the reference**: `packages/brand-svelte/src/lib/blocks/app/`, shown in the Svelte Storybook under `App/<Group>` and used by a working demo in `boilerplates/svelte-app/src/routes/app/`. Since 2026-12-05 app blocks are Svelte-only: the Astro kit is for content sites and has no app or auth blocks, and `astro-app` has no app demo. The Astro notes below are history; don't build from them.
 
 The plan behind this document is [docs/app-blocks.md](./docs/app-blocks.md), which also holds the phase order.
 
@@ -95,7 +95,7 @@ Shared logic both apps import from `@hmziq/brand-core`: `app/nav.ts` (`isActive`
 
 ## The demo app
 
-Every block is used in one realistic admin app, so it can be judged in context. The demo is part of this contract: `astro-app` builds the same demo, with the same routes, states, data and scripted failures, so any page can be compared side by side.
+Every block is used in one realistic admin app, so it can be judged in context. The demo is part of this contract: `svelte-app` builds it in `boilerplates/svelte-app/src/routes/app/`. `astro-app` has no app demo.
 
 It is the signed-in side of **Sightline**, the analytics product from the lab's SaaS templates, in the workspace **Paperplane** (Mark symbol `Pp`). All data is example data.
 
@@ -139,7 +139,7 @@ All of it comes from `@hmziq/brand-core/app/demo-data`, so both apps read the sa
 - Usage: events 7,420 of 10,000; seats 8 of 10; data kept 12 of 13 months.
 - The overview's four stat cards, one set per date range (`7`, `30`, `90`): Visitors and Sign-ups (up is good), Bounce rate (down is good, shown in points) and Page load time (down is good — and rising in every range, so it shows red with an up arrow).
 - `fakeRequest<T>(value, { ms = 600 })` stands in for a network call: it resolves after a delay and never rejects.
-- The member roster also has a working copy the demo's actions edit, so removals, invites and role changes survive its navigations the way a real app's database would: the Astro app holds it in its server's memory (`astro-app/src/lib/app/roster.ts`), the Svelte app in the tab (`svelte-app/src/lib/app/roster.svelte.ts`, mirrored into sessionStorage for its full navigations). Core's example data stays untouched.
+- The member roster also has a working copy the demo's actions edit, so removals, invites and role changes survive its navigations the way a real app's database would: the Svelte app holds it in the tab (`svelte-app/src/lib/app/roster.svelte.ts`, mirrored into sessionStorage for its full navigations). Core's example data stays untouched.
 
 ### Scripted failures
 

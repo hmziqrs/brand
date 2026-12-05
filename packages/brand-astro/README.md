@@ -4,6 +4,7 @@ The hmziq brand kit for Astro. Starwind UI stock components with the brand's
 changes, plus the brand pieces and blocks ported from the React design lab
 (`apps/lab`, since deleted). Built on Starwind UI because the hmziq Astro
 sites already use it. Part of [docs/kits.md](../../docs/kits.md) step 2.
+The kit covers brand, site and content pieces. App UI lives in the Svelte kit only.
 
 Two ways in ([docs/integration.md](../../docs/integration.md) is the guide):
 
@@ -27,7 +28,6 @@ packages/brand-astro/
 │   ├── blocks/site/             site blocks, content pieces, Section, SitePage, SiteLayout, SiteHead
 │   ├── blocks/sections/         the heroes (ProductHero, BrandHero, PersonalHero, AccentTitle), the footers and the feature sections
 │   ├── blocks/content/          content-page blocks (content-blocks.md)
-│   ├── blocks/app/              app blocks (app-blocks.md, phase 10)
 │   ├── styles/index.css         the one entry a site imports: fonts, core theme, kit.css, class sources
 │   ├── styles/kit.css           Starwind's stylesheet + the BRAND.md 3.1 adapter
 │   ├── site.ts · paths.ts       the site config (served by the integration) and base helpers
@@ -199,8 +199,8 @@ The reference is the lab. Every stock file in `apps/lab/src/components/ui`
 was diffed against a fresh `shadcn add` of the same component (shadcn 4.21,
 style `base-vega`, 2026-10-01). The lab changes exactly two things, and the
 same two are applied here to the Starwind copies (sidebar, sheet, skeleton,
-dropdown, alert-dialog, checkbox, combobox, input-otp and toast joined with
-the app blocks, and carry the changes below too):
+dropdown, alert-dialog, checkbox, combobox, input-otp and toast carry the
+changes below too):
 
 | Change | In the lab | In this kit |
 | --- | --- | --- |
@@ -317,34 +317,6 @@ is one of these:
   theme come from the site config; `nav` and `footer` props override them,
   and the page passes its `path` for the current link (porting rule 7).
 - `SearchBox` ships no script; the page that filters listens to the input.
-
-## The app blocks (phase 10)
-
-`src/blocks/app/` mirrors the Svelte kit's folder shape, one `.astro` file
-per block with a `types.ts` where the Svelte kit has one, so the registry's
-folder-shared items line up across the kits. Static blocks ship no JavaScript.
-The interactive ones follow the entry's **Astro** line in `APP-BLOCKS.md`:
-
-- Starwind's runtime owns the overlays: the sidebar (collapsing, the mobile
-  sheet, Ctrl/Cmd+B, its cookie), the dropdowns, the sheet and the alert
-  dialog open, move and close by themselves.
-- A block's own `<script>` is small and delegated — it finds elements by
-  `data-slot`, listens at `document` at the top level, and wires elements
-  through `mountEach` / `onPage`.
-  Pages talk to blocks through CustomEvents (`row-action`, `confirm`,
-  `confirm-settle`, `setting-retry`, `theme-change`, `record-sheet-close`).
-- Where the block's root is one of Starwind's popups, the stock keeps its
-  own `data-slot` (the sheet's and dialog's content), so the block's name
-  rides on a `data-slot-wrap` wrapper around it.
-- The Combobox is Starwind's own `starwind/combobox`, as its contract entry
-  says; the settings demo's time zone field wears it.
-- Two blocks grew a hook for pages that stack same-named landmarks (the
-  `/kit` gallery does): `TablePagination` takes `navLabel` (default
-  "Pages"), and `DetailSection` accepts an `aria-labelledby` override — a
-  literal beside `{...rest}` rendered the attribute twice and the browser
-  kept the block's own. The Svelte kit's TablePagination has no `navLabel`
-  yet; its stories show the states one per story, so nothing needs it there
-  today.
 
 ## Installing the kit's own files (registry test, 2026-10-01)
 
