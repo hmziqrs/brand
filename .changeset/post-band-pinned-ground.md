@@ -3,4 +3,4 @@
 "@hmziq/brand-svelte": patch
 ---
 
-Fix: PostHeader `coverMode="band"`: once the band pins, the whole band fades to the page ground, not only the title strip. Before, the picture stayed behind the sticky nav, so the nav's glass showed a blurred image above a solid title strip and the two read as separate bars. Now the nav and the title strip sit on one plain surface.
+Fix: PostHeader `coverMode="band"`: pinned, the nav and the title strip are one glass. The picture fades out as the band pins, the strip's blur runs up under the nav and the nav's own glass clears, so the body blurs through both as a single bar with no seam where two blurs meet. Before, the picture stayed blurred in the nav above a solid title strip.
