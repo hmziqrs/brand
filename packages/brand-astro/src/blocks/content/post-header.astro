@@ -147,7 +147,7 @@ const band = coverMode === "band" && picture;
             {cover ? <ThemedImage image={cover} loading="eager" fetchpriority="high" class="block size-full object-cover" /> : art && <LineArt kind={art} fit />}
           </div>
         </div>
-        <div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background/40 backdrop-blur-md backdrop-saturate-150">
+        <div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background/40 backdrop-blur-sm backdrop-saturate-150">
           <div class="h-(--cover-keep) w-full">
             <div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
               <p data-post-cover-title class="truncate text-sm font-medium text-foreground">{title}</p>
