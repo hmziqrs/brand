@@ -5,7 +5,7 @@
 **Supersedes:** v1 of this file. Section 5 lists what v1 got wrong.
 **Purpose:** a hand-off spec for a coding agent. It says how the monorepo divides into products, what is broken or drifting in each, and the smallest re-order that makes the tree walkable by a cold agent without breaking anything that points into it from outside.
 
-**Implemented:** 2026-12-05 in the working tree (not committed). Section 10 records what was done, how the owner decisions were taken, and the corrections found while implementing; nothing is deferred.
+**Implemented:** 2026-12-05, committed on master in six commits (0cf69f55 kit, d8e6df90 generator, 177250dc website, ba5cd6ee assets, de4496ed docs, 85aef9f6 config). Section 10 records what was done, how the owner decisions were taken, and the corrections found while implementing; nothing is deferred.
 
 ---
 
@@ -355,7 +355,7 @@ Gates verified against the scripts. "none" means no gate: run the step by hand.
 10. Other outside consumers to add to section 2?
    **Taken as:** none added.
 11. `docs/icm-audit-plan.md`: commit it, or keep it local?
-   **Taken as:** kept in the working tree, uncommitted.
+   **Taken as:** committed in de4496ed with the rest of the docs.
 
    Owner confirmed all eleven answers on 2026-12-05.
 
@@ -411,7 +411,7 @@ process.exit(broken.length ? 1 : 0);
 
 ## 10. Implementation record
 
-Working tree only, not committed. Sections 1 to 9 describe the audited state at `b57f40ec`. This section records what changed after that.
+Committed on master in the six commits named in the header. Sections 1 to 9 describe the audited state at `b57f40ec`. This section records what changed after that.
 
 ### Done
 
@@ -501,9 +501,9 @@ Working tree only, not committed. Sections 1 to 9 describe the audited state at 
 
 ### Release notes for the owner
 
-- Nothing is committed. Everything is in the working tree (`git status`). Commit only after the owner confirms.
-- `.changeset/` holds 117 files other than `README.md`: 107 tracked and 10 untracked (`??` in `git status`), including `core-scale-grid.md`, `svelte-signature-storybook-only.md` (Breaking) and `check-bun-shebang.md`.
-- Video and motion exports were re-rendered. Review the LFS media diff before committing.
+- Everything is committed on master in the six commits named in the header. Nothing is pushed: master is 6 commits ahead of origin/master.
+- `.changeset/` holds 117 files other than `README.md`, all committed, including `core-scale-grid.md`, `svelte-signature-storybook-only.md` (Breaking) and `check-bun-shebang.md`.
+- Video and motion exports were re-rendered. Review the LFS media diff in ba5cd6ee.
 - `packages/brand-astro/exports.snapshot.txt` and the other snapshots regenerate at release: `bun run check:exports --update`, in the same step as `changeset version`.
 - Release order is in `.changeset/README.md`: `check:changesets`, `check:exports`, `changeset version`, `check:exports --update`, `registry:generate`, the fresh copies, `check:visual`, `check:media`, `changeset publish`, then push with tags.
 
