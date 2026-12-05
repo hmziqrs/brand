@@ -1,6 +1,6 @@
 ---
 /*
- * The site header (BRAND.md section 8): no line under it, h-19, in the wide
+ * The site header (BRAND.md section 8): no line under it, h-14, in the wide
  * Container. The wordmark and maker line, ghost links in the muted color
  * (the current page in the text color, on desktop and in the phone menu),
  * GitHub as a labelled outline button, one primary button, the theme toggle.
@@ -142,7 +142,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-sm text
       {...rest}
     >
       {variant === "centered" ? (
-        <Container size="wide" class={cn("grid h-19 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
+        <Container size="wide" class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
           <div class="flex min-w-0 items-center gap-2">
             {hasStart && <slot name="start" />}
             <NavBarMenu links={links.slice(0, half)} />
@@ -162,7 +162,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-sm text
           </div>
         </Container>
       ) : (
-        <Container size="wide" class={cn("flex h-19 items-center gap-6", rowClass)}>
+        <Container size="wide" class={cn("flex h-14 items-center gap-6", rowClass)}>
           <a href={href} class={brandClass}>
             <Wordmark name={wordmark} />
             {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
@@ -184,7 +184,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-sm text
 <style is:global>
   /* Sticky headers publish their height, so anchors and sticky pieces clear them: var(--nav-h, 0px). */
   :root:has([data-slot="nav-bar"][data-sticky]) {
-    --nav-h: 4.75rem;
+    --nav-h: 3.5rem;
   }
   :root:has([data-slot="nav-bar"][data-sticky][data-variant="floating"]) {
     --nav-h: 4.5rem;

@@ -940,7 +940,7 @@ Build pages from shadcn components (Button, Card, Badge, Tabs, Table, Accordion,
 | --- | --- |
 | Container | `Container`: `mx-auto w-full px-6`, `narrow` (`max-w-[46rem]`) for reading, `default` (`max-w-5xl`), `wide` (`max-w-[82rem]`) for the header, hero, full-width sections and footer so their edges line up |
 | Page rhythm | `main`: `flex flex-col gap-24 md:gap-32 py-16 md:py-24` |
-| Header | Clean: no line under it, `h-19`. The wordmark (section 7) + small maker line (`by hmziq` / `by freeoxide`), ghost `sm` nav buttons in `text-muted-foreground`, one primary `sm` button |
+| Header | Clean: no line under it, `h-14`. The wordmark (section 7) + small maker line (`by hmziq` / `by freeoxide`), ghost `sm` nav buttons in `text-muted-foreground`, one primary `sm` button |
 | Hero | h1 (`leading-[1.02] font-medium tracking-[-0.035em]`) + lede + primary `lg` button + outline `lg` button + optional one-line note with a ring marker. Hero rings on the right from `md` (a product page may show its product there instead). No code in the hero. |
 | Section | `SectionHead` (kicker, big title and one-sentence lede in `text-muted-foreground`; split, stacked or centered), then content, `gap-10` |
 | Feature grid | 2–3 columns; each item: an icon tile (section 9), `font-medium` title, `text-sm text-muted-foreground` body. All tiles in a grid are the same color. |
