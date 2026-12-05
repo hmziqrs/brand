@@ -12,12 +12,12 @@ type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>
 type Rendered = string | { error: string };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const roster: Piece[] = JSON.parse(readFileSync(join(root, "scripts/pieces.json"), "utf8")).pieces;
+const roster: Piece[] = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8")).pieces;
 const args = process.argv.slice(2);
 const extraAt = args.indexOf("--fixtures");
 const extraPath = extraAt >= 0 ? args.splice(extraAt, 2)[1] : undefined;
 const fixtures: Record<string, Fixture> = {
-  ...JSON.parse(readFileSync(join(root, "scripts/markup-fixtures.json"), "utf8")).fixtures,
+  ...JSON.parse(readFileSync(join(root, "packages/brand-roster/markup-fixtures.json"), "utf8")).fixtures,
   ...(extraPath ? JSON.parse(readFileSync(extraPath, "utf8")).fixtures : {}),
 };
 const astroApp = join(root, "boilerplates/astro-app");
@@ -40,11 +40,11 @@ for (const name of names) {
 	const piece = roster.find((entry) => entry.name === name);
 	const fixture = fixtures[name];
 	if (!piece) {
-		failures.set(name, "not in scripts/pieces.json");
+		failures.set(name, "not in packages/brand-roster/pieces.json");
 		continue;
 	}
 	if (!fixture) {
-		failures.set(name, "no fixture in scripts/markup-fixtures.json");
+		failures.set(name, "no fixture in packages/brand-roster/markup-fixtures.json");
 		continue;
 	}
 	if (fixture.skip) {

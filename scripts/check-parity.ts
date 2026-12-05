@@ -1,4 +1,4 @@
-// Fails when a scripts/pieces.json piece is missing from either kit (source, stories or gallery) or either registry.
+// Fails when a packages/brand-roster/pieces.json piece is missing from either kit (source, stories or gallery) or either registry.
 // `not yet` pieces are skipped; pieces with a null story are checked by file only.
 // `pending: "svelte" | "astro"` pieces exist in one kit only for now: the pending kit's side is skipped and counted.
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
@@ -22,7 +22,8 @@ type Piece = {
 };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const roster: Piece[] = JSON.parse(readFileSync(join(root, "scripts/pieces.json"), "utf8")).pieces;
+const rosterDoc = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8"));
+const roster: Piece[] = rosterDoc.pieces;
 const NOT_YET = "not yet";
 
 // Storybook id = sanitize(title) + "--" + sanitize(story name), as the built Storybooks serve it.
@@ -60,6 +61,95 @@ function registryItems(path: string): Set<string> {
 }
 
 const problems: string[] = [];
+
+type SchemaNode = Record<string, any>;
+type Problem = { path: string; message: string };
+
+const ANNOTATION_KEYWORDS = ["$schema", "$id", "$comment", "$defs", "title", "description"];
+const VALIDATED_KEYWORDS = ["$ref", "type", "required", "properties", "additionalProperties", "enum", "const", "pattern", "minLength", "minItems", "items", "anyOf", "if", "then"];
+const DATA_KEYWORDS = ["enum", "const", "default", "examples"];
+const KNOWN_KEYWORDS = new Set([...ANNOTATION_KEYWORDS, ...VALIDATED_KEYWORDS]);
+
+function unsupportedKeywords(node: unknown, found = new Set<string>()): Set<string> {
+  if (Array.isArray(node)) {
+    for (const item of node) unsupportedKeywords(item, found);
+  } else if (node && typeof node === "object") {
+    for (const [key, value] of Object.entries(node)) {
+      if (key === "properties" || key === "$defs") {
+        for (const sub of Object.values(value as object)) unsupportedKeywords(sub, found);
+      } else if (!DATA_KEYWORDS.includes(key)) {
+        if (!KNOWN_KEYWORDS.has(key)) found.add(key);
+        unsupportedKeywords(value, found);
+      }
+    }
+  }
+  return found;
+}
+
+const typeName = (value: unknown): string =>
+  value === null ? "null" : Array.isArray(value) ? "array" : Number.isInteger(value) ? "integer" : typeof value;
+const hasType = (type: string, value: unknown): boolean =>
+  type === "number" ? typeof value === "number" : typeName(value) === type;
+const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+function resolveRef(ref: string, schemaRoot: SchemaNode): SchemaNode {
+  if (!ref.startsWith("#/")) throw new Error(`unsupported schema $ref ${ref}`);
+  const target = ref.slice(2).split("/").reduce<any>((node, key) => node?.[key], schemaRoot);
+  if (target === undefined) throw new Error(`schema $ref ${ref} does not resolve`);
+  return target;
+}
+
+function validate(schema: SchemaNode, value: unknown, schemaRoot: SchemaNode, path: string): Problem[] {
+  const out: Problem[] = [];
+  const fail = (message: string) => out.push({ path, message });
+  if (schema.$ref !== undefined) out.push(...validate(resolveRef(schema.$ref, schemaRoot), value, schemaRoot, path));
+  if (schema.type !== undefined && ![schema.type].flat().some((type: string) => hasType(type, value))) {
+    fail(`must be ${[schema.type].flat().join(" or ")}`);
+    return out;
+  }
+  if (schema.enum !== undefined && !schema.enum.some((option: unknown) => same(option, value))) fail(`must be one of ${JSON.stringify(schema.enum)}`);
+  if ("const" in schema && !same(schema.const, value)) fail(`must be ${JSON.stringify(schema.const)}`);
+  if (schema.anyOf !== undefined && !schema.anyOf.some((branch: SchemaNode) => validate(branch, value, schemaRoot, path).length === 0)) {
+    fail("matches none of the allowed forms");
+  }
+  if (typeof value === "string") {
+    if (schema.minLength !== undefined && value.length < schema.minLength) fail(`must be at least ${schema.minLength} characters`);
+    if (schema.pattern !== undefined && !new RegExp(schema.pattern).test(value)) fail(`must match ${schema.pattern}`);
+  }
+  if (Array.isArray(value)) {
+    if (schema.minItems !== undefined && value.length < schema.minItems) fail(`needs at least ${schema.minItems} items`);
+    if (schema.items !== undefined) value.forEach((item, i) => out.push(...validate(schema.items, item, schemaRoot, `${path}[${i}]`)));
+  } else if (value !== null && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const properties: SchemaNode = schema.properties ?? {};
+    for (const key of schema.required ?? []) if (!(key in record)) out.push({ path: `${path}.${key}`, message: "is required" });
+    for (const [key, sub] of Object.entries(properties)) {
+      if (key in record) out.push(...validate(sub, record[key], schemaRoot, `${path}.${key}`));
+    }
+    if (schema.additionalProperties === false) {
+      for (const key of Object.keys(record)) if (!(key in properties)) out.push({ path: `${path}.${key}`, message: "is not a known key" });
+    }
+    if (schema.if !== undefined && validate(schema.if, value, schemaRoot, path).length === 0) {
+      out.push(...validate(schema.then ?? {}, value, schemaRoot, path));
+    }
+  }
+  return out;
+}
+
+const rosterSchema: SchemaNode = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.schema.json"), "utf8"));
+for (const keyword of unsupportedKeywords(rosterSchema)) {
+  problems.push(`packages/brand-roster/pieces.schema.json: unsupported schema keyword ${keyword}`);
+}
+for (const problem of validate(rosterSchema, rosterDoc, rosterSchema, "$")) {
+  const index = /^\$\.pieces\[(\d+)\]/.exec(problem.path);
+  const name = index ? (roster[Number(index[1])]?.name ?? `pieces[${index[1]}]`) : "pieces.json";
+  problems.push(`${name}: ${problem.path} ${problem.message}`);
+}
+
+const buttonPath = "packages/brand-svelte/src/lib/ui/button/button.svelte";
+const button = readFileSync(join(root, buttonPath), "utf8");
+if (!button.includes("data-variant")) problems.push(`${buttonPath}: no data-variant; the shadcn CLI reverted the brand change, restore it (AGENTS.md)`);
+if (button.includes("translate-y-px")) problems.push(`${buttonPath}: translate-y-px is back; the shadcn CLI reverted the brand change, remove it (AGENTS.md)`);
 
 /** Meta title of a stories file: an inline literal, or a const passed to defineMeta by shorthand. */
 function metaTitle(source: string): string | undefined {
@@ -128,6 +218,9 @@ for (const piece of roster) {
   if (svNo && asNo && piece.svelteFile?.endsWith(".stories.svelte") && piece.pattern !== true) {
     problems.push(`${piece.name}: svelteFile is a story; point it at the component or mark "pattern": true`);
   }
+  if (piece.svelteFile?.endsWith(".stories.svelte") && !svNo) {
+    problems.push(`${piece.name}: svelteFile points at a story but the piece ships as ${piece.svelteItem}; point it at the component`);
+  }
   if (piece.pattern === true) {
     if (!piece.svelteFile?.endsWith(".stories.svelte")) {
       problems.push(`${piece.name}: marked pattern but svelteFile is not a story`);
@@ -164,7 +257,7 @@ for (const piece of roster) {
   // `not yet` pieces list every field as "not yet"; nothing to check. A piece pending in Svelte has no Svelte file yet.
   if (piece.svelteFile === NOT_YET && piece.pending !== "svelte") continue;
   if (piece.pending) pending[piece.pending]++;
-  const svelteSide = piece.pending !== "svelte" && !(piece.decision && svNo);
+  const svelteSide = piece.pending !== "svelte";
   const astroSide = piece.pending !== "astro" && !(piece.decision && asNo);
 
   if (svelteSide) {

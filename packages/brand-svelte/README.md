@@ -2,20 +2,33 @@
 
 The hmziq brand kit for SvelteKit: the brand pieces (BRAND.md section 9), the
 site blocks and the content pieces, on [shadcn-svelte](https://shadcn-svelte.com).
-Ported from the React lab in `apps/lab`, which stays the picture this kit has
-to match. Never published to npm — only its registry is.
+First ported from the React design lab (`apps/lab`, deleted after the port on
+2026-10-09). This kit and its Storybook are the reference now. Never published
+to npm — only its registry is.
 
 ## Layout
 
 ```text
 src/lib/
+├── index.ts            the kit's exports (the barrel)
+├── site.ts             the site config: defaults for the pieces, props win
+├── utils.ts            cn(), styleText() and the shared prop helpers
 ├── ui/                 shadcn-svelte stock, with the brand's changes (below)
-├── components/         brand pieces + their .stories.svelte
-├── blocks/site/        site blocks, content pieces and SiteHead
-├── blocks/content/     content-page blocks (content-blocks.md, later)
-├── blocks/app/         app blocks (app-blocks.md; `state.svelte.ts` now, blocks from phase 1)
-├── styles/kit.css      the stylesheet the shadcn-svelte CLI edits; never theme.css
-└── utils.ts            cn(), styleText() and the shared prop helpers
+├── components/         brand pieces + their .stories.svelte; donate/ is the crypto donate card
+├── blocks/
+│   ├── site/           site blocks, SiteHead and SiteLayout
+│   ├── sections/       heroes, feature sections and footers
+│   ├── content/        content-page blocks (../../docs/content-blocks.md)
+│   ├── app/            app blocks (../../docs/app-blocks.md); state.svelte.ts holds the shared state helpers
+│   ├── live/           the /live demos and pages
+│   ├── saas/           app window and person blocks
+│   ├── showcase/       the showcase block and its trend chart
+│   └── micro/          Storybook stories for the small pieces (controls, data, feedback, inputs, media, surfaces)
+├── templates/          whole pages built from the blocks (groundwork-board, system-overview, ...)
+├── tweakers/           Storybook tweakers (lattice, ring, logo, carbon, material text, shader studio); saved.ts stores their settings
+├── docs/               the kit's own docs pages in Storybook (brand kit, colors, typography, icons, ...)
+├── hooks/              Svelte hooks: IsMobile and the page mode
+└── styles/             kit.css, the stylesheet the shadcn-svelte CLI edits (never theme.css); typeset.css
 ```
 
 - Kit files import each other through the `$brand` alias (components.json
@@ -40,9 +53,9 @@ src/lib/
 
 `bun run storybook` (port 6007). Stories are `*.stories.svelte` files next to each
 component, written with [addon-svelte-csf](https://github.com/storybookjs/addon-svelte-csf)
-(`defineMeta` + `<Story>`), one file per piece, with the same states as the
-piece's React story. The manager theme, fonts and heads are the lab's, so the
-two Storybooks look the same; the sidebar lists the lab as a ref.
+(`defineMeta` + `<Story>`), one file per piece, with the piece's own states.
+The manager theme (`.storybook/brand-theme.ts`) and the fonts and heads in
+`.storybook/` set the look.
 
 Two things to know when writing stories:
 
@@ -52,19 +65,20 @@ Two things to know when writing stories:
 - Nothing may sit between `<pre>` and `<code>` (see `code-block.svelte`):
   inside a pre, whitespace renders.
 
-## The lab's changes to stock shadcn-svelte
+## The brand's changes to stock shadcn-svelte
 
-Porting rule 6 in `docs/kits.md`: the lab's changes to stock shadcn/ui apply
-here too. Comparing `apps/lab/src/components/ui` against a fresh
-`shadcn add --base base --preset vega` of each one (checked 2026-10-01), the
-lab changes exactly two things, and both are applied to the copies in `ui/`:
+Porting rule 6 in `../../docs/kits.md`: the brand's changes to stock shadcn/ui
+apply here too. Comparing the React lab's `ui` folder against a fresh
+`shadcn add --base base --preset vega` of each one (checked 2026-10-01, while
+the lab still existed), the brand changes exactly two things, and both are
+applied to the copies in `ui/`:
 
 | Change | Why | Where |
 | --- | --- | --- |
 | `active:not-aria-[haspopup]:translate-y-px` removed | The brand rule: nothing moves on hover, press or focus (BRAND.md section 10) | `ui/button/button.svelte` |
 | `data-variant={variant}` added next to `data-slot="button"` | `theme.css` keeps outline buttons unfilled through `[data-slot="button"][data-variant="outline"]` | `ui/button/button.svelte` |
 
-Everything else in the lab's `button.tsx`, `card.tsx`, `alert.tsx`,
+Everything else in the checked `button.tsx`, `card.tsx`, `alert.tsx`,
 `table.tsx`, `tooltip.tsx` and `input-group.tsx` is stock base-vega, and so are
 the shadcn-svelte copies here (the Vega preset ships the same variants,
 including the soft `destructive` fill and the `xs` / `icon-xs` / `icon-sm` /
@@ -109,11 +123,10 @@ dependencies, and both Vite configs keep them in `ssr.noExternal` next to
 - `bun run check:a11y` (in the kit, with `bun run storybook` already running) runs
   axe over every story. The two page-scope rules (`landmark-one-main`,
   `page-has-heading-one`) are off in the preview config: a story is a
-  component in an iframe, not a page, and the lab's stories report exactly
-  those two and nothing else.
+  component in an iframe, not a page, and nothing else is turned off.
 - `bun run check:parity` (repo root) keeps the roster, the stories and the
-  registries in step; `bun run compare <piece>` screenshots a piece next to its
-  lab story in light and dark, at 360px and 1280px.
+  registries in step; `bun run compare <piece>` shoots a piece's Svelte story and its
+  Astro gallery entry in light and dark, at 360px and 1280px, into `compare/`.
 
 ## Shaders
 
@@ -195,11 +208,13 @@ mode, never hover: `RollingNumber`, `ThemeToggle` (view-transition reveal).
 
 Pages and navigation: `NavBar` (the default header: bar, floating,
 centered; hover menus with a line per page; a closable shader-poster
-announcement; a full-width phone menu panel under the header; also in the Astro kit), `SiteFooter` (columns, simple, minimal, over an optional `stage`),
-`LineTabs`, `PersonCard`, `CommentThread`, `NotificationList`, `FileDrop`, `ConsentBanner`.
+announcement; a full-width phone menu panel under the header; also in the Astro kit), `SiteFooter` (columns, simple, minimal, over an optional `stage`;
+also in the Astro kit), `LineTabs`, `PersonCard`, `CommentThread`, `NotificationList`,
+`FileDrop`, `ConsentBanner` (also in the Astro kit).
 `System/Overview` in Storybook lists every piece by what it's for.
 
-These pieces are Svelte-only until picked (roster: `astro: "not yet"`).
+`LineTabs`, `PersonCard`, `CommentThread`, `NotificationList` and `FileDrop` are
+also in the Astro kit now: the Astro gallery shows them (roster: `astro` set).
 
 Heroes (also in the Astro kit): `ProductHero` (one tool: words, an install
 command and the product working, split or centered), `BrandHero` (a studio
@@ -225,13 +240,13 @@ blurred copper material, a closing line and a dithered name), `DotFooter`
 standing in it), `VoxelFooter` (a voxel ridge carrying the last call to
 install), `HatchFooter` (the hatch frame around a dot name) and `CalmFooter`
 (an email box over a faint hatch, for reading). They share `FooterColumns`
-(mono oxide labels, optional tags), `FooterFamily` (the "More from hmziq"
+(sentence-case labels from `type.label`, optional tags), `FooterFamily` (the "More from hmziq"
 row) and `FooterSocials` (logo icon links), and the fields `PixelName`,
 `HeatField`, `FitWordmark`, `DitherName`, `VoxelField` and `WashGlow`, whose
 framework-free halves live in `@hmziq/brand-core/motion/*` too.
 
 Feature sections (also in the Astro kit), the parts between a hero and a
-footer, each on the wide Container: `SectionHead` (a mono oxide kicker, a big
+footer, each on the wide Container: `SectionHead` (a small primary-colored kicker, a big
 title with an optional oxide phrase and a lede; split, stack or center, lg or
 the md head of a part), `StepsSection` (numbered `StepCards`, each step's demo
 a snippet), `PictureSection` (a `PictureGrid` of `PictureCard`s: one card
@@ -336,7 +351,7 @@ answers are `RichBlocks` (paragraphs, lists, code, caps notes, definitions;
 `registry.json` is generated, never hand-edited: `bun run registry:generate`
 (scripts/generate-registries.ts + scripts/registry-lib.ts) builds it from
 the pieces roster and the kit's source tree — one item per roster piece
-(named by its `svelteItem` in `scripts/pieces.json`), one per vendored stock
+(named by its `svelteItem` in `packages/brand-roster/pieces.json`), one per vendored stock
 folder (`ui-*`), plus `utils`, a `kit` item that depends on everything, and a
 catch-all per blocks folder the roster doesn't list yet. `bun run check:parity`
 fails when a roster piece has no registry item; `bun run registry:build` writes

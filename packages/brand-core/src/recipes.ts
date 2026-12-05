@@ -9,7 +9,7 @@ export const type = {
   title: "text-title font-medium text-balance",
   headline: "text-headline font-medium text-balance",
   section: "text-section font-medium text-balance",
-  band: "text-4xl md:text-[3.25rem] leading-[1.02] font-medium tracking-[-0.04em] text-balance",
+  band: "text-4xl md:text-title leading-[1.02] font-medium tracking-[-0.04em] text-balance",
   item: "text-lg font-medium",
   lede: "text-lg leading-relaxed text-muted-foreground max-w-prose",
   body: "text-base leading-relaxed",

@@ -11,7 +11,7 @@ type Theme = "dark" | "light";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(root, "compare/visual");
-const fixtures: Record<string, Fixture> = JSON.parse(readFileSync(join(root, "scripts/markup-fixtures.json"), "utf8")).fixtures;
+const fixtures: Record<string, Fixture> = JSON.parse(readFileSync(join(root, "packages/brand-roster/markup-fixtures.json"), "utf8")).fixtures;
 
 const SVELTE = process.env.SVELTE_URL ?? "http://localhost:5173";
 const ASTRO = process.env.ASTRO_URL ?? "http://localhost:4322";
@@ -25,11 +25,11 @@ const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$
 const names = process.argv.slice(2).map((arg) => {
   const name = Object.keys(fixtures).find((key) => key.toLowerCase() === arg.toLowerCase());
   if (!name) {
-    console.error(`No fixture "${arg}" in scripts/markup-fixtures.json.`);
+    console.error(`No fixture "${arg}" in packages/brand-roster/markup-fixtures.json.`);
     process.exit(1);
   }
   if (fixtures[name].skip) {
-    console.error(`${name} is skipped in scripts/markup-fixtures.json: ${fixtures[name].skip}`);
+    console.error(`${name} is skipped in packages/brand-roster/markup-fixtures.json: ${fixtures[name].skip}`);
     process.exit(1);
   }
   return name;

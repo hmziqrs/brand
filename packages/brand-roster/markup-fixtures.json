@@ -1,5 +1,5 @@
 {
-  "$comment": "Props each piece renders with in check:markup and check:visual. Keys are roster names from scripts/pieces.json; both kits render the same props. `slots` holds HTML for the default slot (Svelte children) and named slots (Svelte snippets); `functions` holds JavaScript sources for function props. `visual: false` leaves a piece that renders only into <head> out of check:visual. Every piece with a shared props type needs an entry.",
+  "$comment": "Props each piece renders with in check:markup and check:visual. Keys are roster names from packages/brand-roster/pieces.json; both kits render the same props. `slots` holds HTML for the default slot (Svelte children) and named slots (Svelte snippets); `functions` holds JavaScript sources for function props. `visual: false` leaves a piece that renders only into <head> out of check:visual. Every piece with a shared props type needs an entry.",
   "fixtures": {
     "Wordmark": {
       "props": {

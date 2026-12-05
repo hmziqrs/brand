@@ -14,6 +14,7 @@
   import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
   import { liveTileSnapshot, liveChartPath, previewPackets, startLiveDemo, playbackLabels, type LiveTileSnapshot, type LivePlayback } from "@hmziq/brand-core/live";
   import type { LiveWidgetProps } from "@hmziq/brand-core/props";
+  import { type } from "@hmziq/brand-core/recipes";
   import "@hmziq/brand-core/materials.css";
 
   let { snapshot: supplied, kind = "downloads", autoplay = true, presentation = "widget", controls, onupdate, group, class: className }: LiveWidgetProps & {
@@ -76,7 +77,7 @@
     {:else}
       <div class="relative isolate mx-6 mt-5 flex flex-1 flex-col justify-center pb-5">
         <ShaderMaterial rendering="image" preset="copper-sweep" controls={false} opacity={0.22} class="absolute inset-x-0 bottom-0 -z-10 h-36 rounded-xl" />
-        <Glass variant="frost" class="flex flex-col gap-5 rounded-xl p-5"><div class="flex items-center gap-3"><FileText class="lucide size-7 text-primary" /><div><span data-live-number class="text-2xl leading-none font-medium tracking-tight"><RollingNumber value={snapshot.number} /></span><p data-live-field="unit" class="mt-1 text-xs text-muted-foreground">{snapshot.unit}</p></div><Check class="lucide ml-auto size-4 text-success" /></div><ul class="flex flex-col gap-3">{#each snapshot.rows as row (row.id)}<li class="flex items-center justify-between gap-3 text-xs"><span class="font-mono text-xs text-muted-foreground">{row.label}</span><span data-live-row={row.id} class={row.active ? "text-success" : "text-muted-foreground"}>{row.active ? row.value : "Syncing"}</span></li>{/each}</ul></Glass>
+        <Glass variant="frost" class="flex flex-col gap-5 rounded-xl p-5"><div class="flex items-center gap-3"><FileText class="lucide size-7 text-primary" /><div><span data-live-number class="text-2xl leading-none font-medium tracking-tight"><RollingNumber value={snapshot.number} /></span><p data-live-field="unit" class="mt-1 text-xs text-muted-foreground">{snapshot.unit}</p></div><Check class="lucide ml-auto size-4 text-success" /></div><ul class="flex flex-col gap-3">{#each snapshot.rows as row (row.id)}<li class="flex items-center justify-between gap-3 text-xs"><span class={type.small}>{row.label}</span><span data-live-row={row.id} class={row.active ? "text-success" : "text-muted-foreground"}>{row.active ? row.value : "Syncing"}</span></li>{/each}</ul></Glass>
       </div>
     {/if}
     <footer class="mt-auto flex items-center justify-between gap-3 border-t border-border/60 px-6 py-3 text-xs text-muted-foreground"><span data-live-field="project">{snapshot.project}</span><span class="flex items-center gap-2"><span class="size-1 rounded-full bg-success"></span><span data-live-badge>{snapshot.complete ? "Complete" : "Live"}</span></span></footer>

@@ -634,7 +634,7 @@
 			"name": "carbon-tweaker",
 			"type": "registry:lib",
 			"title": "carbon-tweaker",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand tool from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0"
@@ -2706,7 +2706,6 @@
 				"local:shell-app-blocks-shared",
 				"local:sign-in-form",
 				"local:sign-up-form",
-				"local:signature",
 				"local:site-blocks-shared",
 				"local:site-footer",
 				"local:site-head",
@@ -2838,7 +2837,7 @@
 			"name": "lattice-tweaker",
 			"type": "registry:lib",
 			"title": "lattice-tweaker",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand tool from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0",
@@ -3142,7 +3141,7 @@
 			"name": "logo-tweaker",
 			"type": "registry:lib",
 			"title": "logo-tweaker",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand tool from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0"
@@ -3364,7 +3363,7 @@
 			"name": "material-text-tweaker",
 			"type": "registry:lib",
 			"title": "material-text-tweaker",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand tool from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0"
@@ -4592,7 +4591,7 @@
 			"name": "ring-tweaker",
 			"type": "registry:lib",
 			"title": "ring-tweaker",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand tool from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0",
@@ -4958,7 +4957,7 @@
 			"name": "shader-studio",
 			"type": "registry:lib",
 			"title": "shader-studio",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand tool from the hmziq brand kit (BRAND.md section 9).",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0"
@@ -5096,34 +5095,6 @@
 					"path": "src/lib/blocks/app/auth/sign-up-form.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/auth/sign-up-form.svelte"
-				}
-			]
-		},
-		{
-			"name": "signature",
-			"type": "registry:lib",
-			"title": "signature",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
-			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
-			],
-			"registryDependencies": [
-				"local:band-arcs",
-				"local:corner-rings",
-				"local:icons",
-				"local:mark",
-				"local:marker",
-				"local:ring-gauge",
-				"local:rings",
-				"local:typography",
-				"local:ui-card",
-				"local:wordmark"
-			],
-			"files": [
-				{
-					"path": "src/lib/docs/signature.svelte",
-					"type": "registry:file",
-					"target": "docs/signature.svelte"
 				}
 			]
 		},

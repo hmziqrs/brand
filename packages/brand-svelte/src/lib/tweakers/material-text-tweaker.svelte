@@ -17,6 +17,8 @@
   import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
   import { save } from "./saved.js";
   const STORE = "brand-material-text-tweaks";
+  // neutral-ignore-next-line
+  const LEGACY = "hmziq-material-text-tweaks";
   const id = $props.id();
   let look = $state<MaterialTextLook>({ ...materialTextDefaults });
   let initialized = $state(false);
@@ -34,7 +36,11 @@
   const settings = $derived({ materialText: look });
   onMount(() => {
     try {
-      const stored = localStorage.getItem(STORE);
+      let stored = localStorage.getItem(STORE);
+      if (stored === null) {
+        stored = localStorage.getItem(LEGACY);
+        if (stored !== null) { localStorage.setItem(STORE, stored); localStorage.removeItem(LEGACY); }
+      }
       if (stored) {
         const saved = JSON.parse(stored);
         look = normalizeMaterialText(saved);

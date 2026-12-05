@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { family } from "../src/family"
+import { hmziqSites as family } from "../src/presets/hmziq"
 import { iconContentType, iconPackFiles, webManifest } from "../src/icon-pack"
 
 const iconsDir = (id: string) => fileURLToPath(new URL(`../icons/${id}/`, import.meta.url))

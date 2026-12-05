@@ -35,10 +35,12 @@ export type SocialPlatform =
 export type LineIcon = "mail" | "rss" | "link"
 
 /**
+ * brand-check-ignore-next-line scale
  * How a platform is drawn: a Simple Icons `logo` path (`size-3.5`, filled in
  * the text color), a Lucide `line` icon (`size-4`), or its `name` written out.
  */
 export type SocialGlyph =
+  // brand-check-ignore-next-line scale
   | { kind: "logo"; path: string; size: "size-3.5" }
   | { kind: "line"; icon: LineIcon; size: "size-4" }
   | { kind: "name"; text: string }
@@ -58,6 +60,7 @@ export type SocialPlatformInfo = {
   share?: (input: ShareInput) => string
 }
 
+// brand-check-ignore-next-line scale
 const logo = (path: string): SocialGlyph => ({ kind: "logo", path, size: "size-3.5" })
 const line = (icon: LineIcon): SocialGlyph => ({ kind: "line", icon, size: "size-4" })
 const e = encodeURIComponent

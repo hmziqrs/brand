@@ -19,7 +19,8 @@ A site without a kit imports the theme straight from here:
 
 `tones.ts`, `recipes.ts`, `site.ts` and `social.ts` hold class names Tailwind
 has to see, which is what the `@source` line is for. Sites that don't use npm
-can fetch the same file from `/theme.css` on the brand's Pages site.
+can fetch the same file from `/theme.css` on the brand's Pages site. That URL appears with core's first release: until then the Pages workflow
+(`.github/workflows/storybook.yml`) copies it only once core's version is not `0.0.0`.
 [BRAND.md](../../BRAND.md) is the rulebook; `three` is an optional peer for
 the 3D scenes.
 
@@ -48,6 +49,26 @@ the 3D scenes.
 
 Every module has its own export; there is no barrel. The full list is the
 `exports` map in `package.json`.
+
+## Stylesheets
+
+The package root holds the stylesheets a kit or a site imports by file name.
+
+| File | What it holds | Imported by |
+| --- | --- | --- |
+| `theme.css` | The tokens every site shares: semantic colors as CSS variables for light and dark, mapped to Tailwind utilities. Tokens only | The Astro kit (`src/styles/index.css`), the Svelte kit (`src/app.css`), both site heads (as text), the svelte-app boilerplate |
+| `rings.css` | Movement for `data-move` rings in an SVG; `data-paused` and reduced motion stop it | Both kits' `rings` and `corner-rings` components |
+| `logo.css` | Movement for a Wordmark or Mark with a look (`data-look`); the brand's own logo never moves | Both kits' `mark` and `wordmark` components |
+| `book.css` | The closed 3D book (`data-slot="book"`), its faces and edges | Both kits' `book` components |
+| `glass.css` | The frosted surface (`data-slot="glass"`) and its frost, smoke, tint and clear looks | Both kits' `glass` components |
+| `materials.css` | Metal drawn into shapes: a floor under the material keeps dark or light patches readable (`data-material-sheet`) | Both kits' `live-widget` components |
+| `resolve-title.css` | Letters of a resolve title (`data-slot="resolve-title"`) resolving in from a blur | Both kits' `resolve-title` components |
+| `live.css` | The rolling number digits (`data-slot="rolling-number"`) | The Astro kit's `live-number` only |
+| `live-carousel.css` | The live bento card (`data-slot="live-bento-card"`) | Both kits' `live-bento-card` components |
+| `material-text.css` | Text set in a material (`data-slot="material-text"`) | Both kits' `material-text` components |
+| `prose.css` | Long-form text under `[data-slot="prose"]`, in the post, page and compact sizes | Both kits' `prose` blocks |
+
+`live-carousel-scenes.js` is a Vite-only module: it imports its pictures as `./live-media/*.png?url`, which only Vite resolves.
 
 ## Built, not source
 

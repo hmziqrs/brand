@@ -24,7 +24,7 @@ packages/brand-astro/
 ├── integration/                 brand(): the Astro integration (plain ESM + JSDoc, index.d.ts by hand)
 ├── src/
 │   ├── starwind/                Starwind stock components, with the brand's changes
-│   ├── components/              brand pieces (ported from apps/lab/src/components/brand)
+│   ├── components/              brand pieces
 │   ├── blocks/site/             site blocks, content pieces, Section, SitePage, SiteLayout, SiteHead
 │   ├── blocks/sections/         the heroes (ProductHero, BrandHero, PersonalHero, AccentTitle), the footers and the feature sections
 │   ├── blocks/content/          content-page blocks (content-blocks.md)
@@ -195,16 +195,16 @@ Each piece sits on one layer, and the layer says what it may render
 
 ## The brand's changes to stock
 
-The reference is the lab. Every stock file in `apps/lab/src/components/ui`
-was diffed against a fresh `shadcn add` of the same component (shadcn 4.21,
-style `base-vega`, 2026-10-01). The lab changes exactly two things, and the
-same two are applied here to the Starwind copies (sidebar, sheet, skeleton,
+The reference is the Svelte kit. Before the React lab was deleted, every
+stock file in `apps/lab/src/components/ui` was diffed against a fresh `shadcn add` of the same component
+(shadcn 4.21, style `base-vega`, 2026-10-01). The lab changed exactly two things, and the Svelte kit keeps the same
+two. The same two are applied here to the Starwind copies (sidebar, sheet, skeleton,
 dropdown, alert-dialog, checkbox, combobox, input-otp and toast carry the
 changes below too):
 
-| Change | In the lab | In this kit |
+| Change | In the Svelte kit | In this kit |
 | --- | --- | --- |
-| No movement on press | Button drops `active:not-aria-[haspopup]:translate-y-px` | Starwind ships no movement classes, so nothing to remove; `check-motion` guards it |
+| No movement on press | Button has no `active:not-aria-[haspopup]:translate-y-px` | Starwind ships no movement classes, so nothing to remove; `check-motion` guards it |
 | Buttons carry their variant | Button adds `data-variant={variant}` on the root, for `theme.css`'s outline rule | `Button.astro` sets `data-variant` on both the button and the link branch |
 
 Everything else the diff showed (`"use client"` lines, one unused `React`
@@ -212,18 +212,18 @@ import) is drift between the lab's snapshot and today's shadcn registry, not
 a brand decision, and has no Astro equivalent.
 
 On top of those, the kit makes six changes of its own, all forced by a
-brand rule or by "the lab is right":
+brand rule or by the lab's behavior before it was deleted:
 
 1. **The default button is the primary one.** Starwind's default variant is a
-   black button and `primary` is separate; in the lab the default variant is
+   black button and `primary` is separate; in the Svelte kit the default variant is
    `bg-primary`. `Button.astro` resolves a bare `<Button>` to `variant:
-   "primary"`, and `button/variants.ts` uses the lab's base, variant and size
+   "primary"`, and `button/variants.ts` uses the Svelte kit's base, variant and size
    classes (h-8 small, h-9 default, h-10 large, `text-sm`, `link` included).
    Starwind's `default` (black) variant still exists under its own name.
 2. **Status colors never fill solid behind text** (BRAND.md section 4). The
    `info`, `success`, `warning` and `error` variants of Button and Badge use
    the soft recipe (`bg-success/10 text-success dark:bg-success/20`), like
-   the lab's destructive button. Progress and slider indicators keep their
+   the Svelte kit's destructive button. Progress and slider indicators keep their
    solid fills: nothing is printed on them. Orange (`primary`) and the
    greys keep theirs.
 3. **One icon set.** Starwind ships its icons as Tabler SVGs; the kit
@@ -235,10 +235,9 @@ brand rule or by "the lab is right":
 4. **Spinners and pulses respect reduced motion**: the skeleton's pulse and
    every spinner the stock animates (the toast's loader) carry
    `motion-reduce:animate-none`, as BRAND.md section 10 asks.
-5. **`AlertTitle` renders a `<div>`, not Starwind's `<h5>`.** The lab's
-   AlertTitle is a plain `<div data-slot="alert-title">` (porting rule 1,
-   "where the two differ, React is right"), and the Svelte kit's alert
-   carries the same div. The h5 also broke heading order wherever a Notice
+5. **`AlertTitle` renders a `<div>`, not Starwind's `<h5>`.** The Svelte kit's
+   AlertTitle is a plain `<div data-slot="alert-title">`, and this kit's
+   AlertTitle keeps that div. The h5 also broke heading order wherever a Notice
    sat under h2/h3 headings.
 6. **The combobox's icon-only trigger names itself**
    (`aria-label="Toggle suggestions"`), the way its Clear twin always has
@@ -261,21 +260,29 @@ component files and `starwind.config.json` — it leaves `kit.css` alone (only
 
 ## Known stock differences to override per piece
 
-Starwind's stock is one size step up from the lab's. Stock files keep
-Starwind's own anatomy, so when a ported piece must match the lab exactly,
+Starwind's stock is one size step up from the Svelte kit's. Stock files keep
+Starwind's own anatomy, so when a ported piece must match the Svelte kit exactly,
 give the piece its own classes rather than editing stock:
 
 - Inputs default to `h-11` `text-base` (Starwind) against `h-9` `text-sm`
-  (the lab). Same for `field`, `textarea` and `select`.
-- Card draws a `ring-1` instead of the lab's `border`, and its description is
+  (the Svelte kit). Same for `field`, `textarea` and `select`.
+- Card draws a `ring-1` as the Svelte kit's card does, and its description is
   `text-base`.
-- Table head cells use `text-muted-foreground` (Starwind) where the lab uses
+- Table head cells use `text-muted-foreground` (Starwind) where the Svelte kit uses
   `text-foreground`; the height is `h-10` in both.
 - Badge defaults to `text-sm` `px-3` (md); the brand's Tag recipe
   (`h-5 px-2 text-xs rounded-4xl`) is carried by the Tag piece itself.
-- Alert is `p-4` with a `text-lg` title (Starwind) against the lab's
-  `px-4 py-3` `text-sm` grid; Notice carries the lab's layout on the piece,
-  and the title element is the lab's div now (change 5 above).
+- Alert is `p-4` with a `text-lg` title (Starwind) against the Svelte kit's
+  `px-4 py-3` `text-sm` grid; Notice carries that layout on the piece,
+  and the title element is a div now (change 5 above).
+
+## Stock with no kit consumer yet
+
+These Starwind folders have no import from a kit piece, block, `apps/site` or
+`boilerplates/astro-app`: `sidebar`, `sheet`, `skeleton`, `combobox`,
+`dropdown`, `input-otp`, `alert-dialog`, `field`, `slider`, `tabs`,
+`toast`, `card`, `badge`, `label`, `separator` and `checkbox`. They stay
+until the sites migrate; then the unused ones are removed.
 
 ## The pieces (step 2.5)
 
@@ -284,8 +291,7 @@ Everything in the kits.md table is ported: the brand pieces in
 and `SiteLayout` + `SiteHead`. `src/index.ts` names every piece, but
 sites import pieces by path (`#brand/components/mark.astro`): importing the
 index pulls the whole kit into the generated Tailwind sources. The rules and
-the shape of each piece are the lab's (`apps/lab/src/components/brand`,
-`apps/lab/src/sites/shared`); where Astro works differently, the difference
+the shape of each piece are the Svelte kit's (`packages/brand-svelte/src/lib`); where Astro works differently, the difference
 is one of these:
 
 - **Props and slots.** ReactNode props became named slots (`Hero`'s `actions`,
@@ -304,11 +310,11 @@ is one of these:
     hides them; the raw code rides along in `data-code` for the copy button.
   - `Segmented` and `TopicChips` set `aria-pressed` in their group and
     bubble a `segmented-change` / `topic-change` CustomEvent with the value
-    (the Astro stand-in for the lab's `onValueChange` / `onChange` props).
+    (the Astro stand-in for the Svelte kit's `onValueChange` / `onChange` props).
   - `Scene` mounts through core's `mountScene` in a dynamic import, so
     three.js only downloads when a scene is on the page. **A project using
-    Scene installs `three` itself** (core's optional peer; the lab and the
-    boilerplates carry it).
+    Scene installs `three` itself** (core's optional peer; the astro-app
+    boilerplate carries it).
 - **Item props take components.** `DataTable` cells are strings.
 - **`SiteLayout` is the page shell here**: it renders the whole document
   (`<html lang>` from the site config, `SiteHead` through the `head` prop,

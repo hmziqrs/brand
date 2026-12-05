@@ -7,7 +7,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
-import { dimensions, exportFiles, exportsDir, manifestPath, publicCopies, rendererVersions, root, targetDigest, targets, type Target } from "./assets-lib.ts"
+import { dimensions, exportFiles, exportsDir, manifestPath, publicCopies, rendererVersions, root, targetDigest, targets, type Target } from "./assets/assets-lib.ts"
+import { inputs as mediaInputs, rendererVersions as mediaRenderers } from "../assets/video/source/scripts/manifest.ts"
 
 type Manifest = {
   digest: string
@@ -21,13 +22,14 @@ type PublicCopy = { id: string; from: string; to: string; files: string[] }
 const sha256 = (bytes: Uint8Array | string): string => createHash("sha256").update(bytes).digest("hex")
 const problems: string[] = []
 const bytesMode = process.argv.includes("--bytes")
+const mediaMode = process.argv.includes("--media")
 
 /** Renders into a temp folder and compares fresh bytes with the committed exports; never writes in the repo. */
 function bytesProblems(target: Target, dir: string, fix: string): string[] {
   const found: string[] = []
   const tmp = mkdtempSync(join(tmpdir(), "check-assets-"))
   try {
-    const run = spawnSync(process.execPath, [join(root, "scripts/render-assets.ts"), "--only", target.id, "--emit", tmp], { encoding: "utf8" })
+    const run = spawnSync(process.execPath, [join(root, "scripts/assets/render-assets.ts"), "--only", target.id, "--emit", tmp], { encoding: "utf8" })
     if (run.status !== 0) {
       found.push(`${target.id}: the byte-compare re-render failed — ${run.stderr.trim() || run.stdout.trim() || "no output"}`)
       return found
@@ -49,7 +51,7 @@ function bytesProblems(target: Target, dir: string, fix: string): string[] {
   }
 }
 
-for (const target of targets) {
+for (const target of mediaMode ? [] : targets) {
   const fix = `run bun run render-assets --only ${target.id}`
   const dir = exportsDir(target)
 
@@ -109,7 +111,38 @@ for (const target of targets) {
   if (bytesMode) problems.push(...bytesProblems(target, dir, fix))
 }
 
-for (const copy of publicCopies as PublicCopy[]) {
+const mediaTargets = [
+  { id: "video", dir: "assets/video/exports", command: "render:video" },
+  { id: "motion", dir: "assets/motion/exports", command: "render:motion" },
+]
+
+for (const media of mediaMode ? mediaTargets : []) {
+  const fix = `run bun run ${media.command}`
+  const path = join(root, media.dir, "manifest.json")
+  if (!existsSync(path)) {
+    problems.push(`${media.id}: no manifest.json in ${join(root, media.dir)} — ${fix}`)
+    continue
+  }
+  const manifest: { inputs: { path: string; sha256: string }[]; renderers: Record<string, string> } = JSON.parse(readFileSync(path, "utf8"))
+  const current = mediaInputs()
+  const changed = current
+    .filter((input) => !manifest.inputs.some((m) => m.path === input.path && m.sha256 === input.sha256))
+    .map((input) => input.path)
+  const gone = manifest.inputs.filter((m) => !current.some((input) => input.path === m.path)).map((m) => m.path)
+  const renderersChanged = JSON.stringify(manifest.renderers) !== JSON.stringify(mediaRenderers)
+  if (changed.length || gone.length || renderersChanged) {
+    const why = [
+      changed.length && `changed: ${changed.join(", ")}`,
+      gone.length && `no longer an input: ${gone.join(", ")}`,
+      renderersChanged && "renderer versions changed",
+    ]
+      .filter(Boolean)
+      .join("; ")
+    problems.push(`${media.id}: inputs changed since the last render — ${why} — ${fix}`)
+  }
+}
+
+for (const copy of mediaMode ? [] : (publicCopies as PublicCopy[])) {
   const fix = `run bun run render-assets`
   for (const file of copy.files) {
     const from = join(root, copy.from, file)
@@ -134,5 +167,7 @@ if (problems.length) {
   process.exit(1)
 }
 console.log(
-  `All ${targets.length} asset target(s) match their manifests and inputs, and every public copy matches${bytesMode ? ", and a fresh render matches every committed export byte for byte" : ""}.`,
+  mediaMode
+    ? `All ${mediaTargets.length} media target(s) match their manifests and inputs.`
+    : `All ${targets.length} asset target(s) match their manifests and inputs, and every public copy matches${bytesMode ? ", and a fresh render matches every committed export byte for byte" : ""}.`,
 )

@@ -1,0 +1,17 @@
+{
+  "name": "@hmziq/brand-roster",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The roster of every kit piece (pieces.json), its schema and the shared markup fixtures. Read by the gates, the registry generator, the website and the starters' check:visual harness. Never published.",
+  "exports": {
+    "./pieces.json": "./pieces.json",
+    "./pieces.schema.json": "./pieces.schema.json",
+    "./markup-fixtures.json": "./markup-fixtures.json"
+  },
+  "files": [
+    "pieces.json",
+    "pieces.schema.json",
+    "markup-fixtures.json"
+  ]
+}

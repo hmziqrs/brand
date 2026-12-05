@@ -133,6 +133,8 @@
 	}
 
 	const STORE = "brand-logo-tweaks"
+	// neutral-ignore-next-line
+	const LEGACY = "hmziq-logo-tweaks"
 
 	const em = (v: number) => `${Number(v.toFixed(3))} em`
 	const seconds = (v: number) => (v === 0 ? "None" : `${Number(v.toFixed(1))} s`)
@@ -158,7 +160,7 @@
 	import { loadSaved, save, within } from "./saved.js";
 	import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
 
-	let look = $state(loadSaved(STORE, logoDefaults));
+	let look = $state(loadSaved(STORE, logoDefaults, LEGACY));
 	/** The site config's family to pick from, else just this site. */
 	const config = brandSite();
 	const family = config.family.sites.length ? config.family.sites : [{ id: config.id, name: config.wordmark, symbol: config.author?.symbol ?? config.wordmark.slice(0, 2).replace(/^./, (c) => c.toUpperCase()), href: "/", note: "", material: null }];

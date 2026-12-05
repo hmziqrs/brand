@@ -4,19 +4,19 @@
 import { existsSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildItems, kebab, readJson, walkFiles, writeJson, abs, rel, type Seed } from "./registry-lib.ts";
+import { buildItems, kebab, readJson, REGISTRY_BASE, walkFiles, writeJson, abs, rel, type Seed } from "./registry-lib.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
-type Piece = { name: string; group: string; svelteFile?: string; astroFile?: string | null; pending?: "svelte" | "astro" };
+type Piece = { name: string; group: string; svelteFile?: string; svelteItem?: string; astroFile?: string | null; pending?: "svelte" | "astro"; decision?: string };
 type PieceSeed = Seed & { piece: Piece };
 type StockSeed = Seed & { dir: string; kind: "stock-svelte" | "stock-astro" };
 type Label = { kind?: string; group?: string; dir?: string; folder?: string };
 type PkgJson = { version?: string; dependencies?: Record<string, string>; devDependencies?: Record<string, string>; peerDependencies?: Record<string, string> };
 
-const roster: Piece[] = readJson<{ pieces: Piece[] }>(`${root}/scripts/pieces.json`).pieces;
+const roster: Piece[] = readJson<{ pieces: Piece[] }>(`${root}/packages/brand-roster/pieces.json`).pieces;
 const coreVersion: string = readJson<PkgJson>(`${root}/packages/brand-core/package.json`).version ?? "";
-const HOMEPAGE = "https://hmziqrs.github.io/brand/";
+const HOMEPAGE = `${REGISTRY_BASE}/`;
 
 const GROUP_LABEL: Record<string, string> = { brand: "Brand piece", site: "Site block", content: "Content piece", app: "App block" };
 
@@ -26,13 +26,14 @@ function versionsFor(pkgPath: string): Record<string, string | undefined> {
   return { ...pkg.devDependencies, ...pkg.dependencies, core: coreVersion, three: core.peerDependencies?.three };
 }
 
-// `kit` names which kit this is: a piece pending there (scripts/pieces.json `pending`) gets no item yet.
+// `kit` names which kit this is: a piece pending there (packages/brand-roster/pieces.json `pending`) gets no item yet.
 function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefined, stockDir: string, kit: "svelte" | "astro"): PieceSeed[] {
   const skipped = roster.filter((piece) => piece.pending === kit).length;
   if (skipped) console.log(`${kit}: ${skipped} piece${skipped === 1 ? "" : "s"} pending, no item yet`);
   return roster
     .filter((piece) => piece.pending !== kit)
     .filter((piece) => piece.pending === "svelte" || (piece.svelteFile && piece.svelteFile !== "not yet"))
+    .filter((piece) => kit !== "svelte" || piece.svelteItem !== "not yet")
     .flatMap((piece): PieceSeed[] => {
       const file = fileOf(piece);
       if (!file || file === "not yet") return [];
@@ -43,7 +44,7 @@ function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefi
         return [];
       }
       if (!existsSync(abs(kitSrc, file))) {
-        console.warn(`! ${piece.name}: ${file} missing in this kit; item skipped`);
+        if (!piece.decision) console.warn(`! ${piece.name}: ${file} missing in this kit; item skipped`);
         return [];
       }
       return [{ name: kebab(piece.name), files: [abs(kitSrc, file)], piece }];
@@ -96,6 +97,8 @@ function describe(kind: string | undefined, info: Label): string {
       return "The kit's shared utilities: cn() and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).";
     case "kit":
       return "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.";
+    case "tool":
+      return `Brand tool from the hmziq brand kit (BRAND.md section 9).`;
     case "piece":
       if (info.group === "app") return `${GROUP_LABEL.app} from the hmziq brand kit (BRAND.md section 9).`;
       return `${GROUP_LABEL[info.group] ?? "Piece"} from the hmziq brand kit (BRAND.md section 9).`;
@@ -106,7 +109,7 @@ function describe(kind: string | undefined, info: Label): string {
 
 function labelItems(_items: { name: string }[], pieceSeeds: PieceSeed[], stockSeeds: StockSeed[]): Map<string, Label> {
   const labels = new Map<string, Label>();
-  for (const seed of pieceSeeds) labels.set(seed.name, { kind: "piece", group: seed.piece.group });
+  for (const seed of pieceSeeds) labels.set(seed.name, { kind: seed.piece.svelteFile?.startsWith("tweakers/") ? "tool" : "piece", group: seed.piece.group });
   for (const seed of stockSeeds) labels.set(seed.name, { kind: seed.kind, dir: seed.dir });
   labels.set("utils", { kind: "utils" });
   labels.set("kit", { kind: "kit" });
@@ -119,7 +122,9 @@ function generateSvelte(): number {
   const stockSeeds: StockSeed[] = stockSeedsFor(src, "ui", "ui-").map((s) => ({ ...s, kind: "stock-svelte" }));
   const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.svelteFile, "ui", "svelte");
   // blocks/**/stories-data.ts ships in no registry item: only stories import it.
-  const exclude = (file: string): boolean => file.endsWith(".stories.svelte") || basename(file).startsWith("stories-data");
+  const unshipped = new Set(roster.filter((piece) => piece.svelteItem === "not yet").map((piece) => piece.svelteFile));
+  const exclude = (file: string): boolean =>
+    file.endsWith(".stories.svelte") || basename(file).startsWith("stories-data") || unshipped.has(rel(src, file));
   const helperSeeds = folderHelperSeedsFor(
     src,
     new Set(pieceSeeds.map((seed) => rel(src, seed.files[0]))),

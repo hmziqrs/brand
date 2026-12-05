@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { family } from "@hmziq/brand-core/family";
+	import { hmziqSites as family } from "@hmziq/brand-core/presets/hmziq";
 	import BandArcs from "$brand/components/band-arcs.svelte";
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import Mark from "$brand/components/mark.svelte";

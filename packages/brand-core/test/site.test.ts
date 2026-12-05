@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { defineSite, familyMaterial, isCurrent, mergeSite } from "../src/site"
-import { family, materialForSymbol } from "../src/family"
-import { hmziq, hmziqSites } from "../src/presets/hmziq"
+import { hmziq, hmziqMaterial, hmziqSites } from "../src/presets/hmziq"
 import { kitStrings } from "../src/strings"
 import { CREDIT_LABEL, KIT_URL } from "../src/credit"
 
@@ -103,11 +102,10 @@ describe("the hmziq preset", () => {
 		expect(maker("hmziq")).toBeUndefined()
 	})
 
-	it("keeps the deprecated family exports", () => {
-		expect(family).toBe(hmziqSites)
-		expect(materialForSymbol("Fx")).toBe("copper-sweep")
-		expect(materialForSymbol("Sn")).toBe("brushed-alloy")
-		expect(materialForSymbol("Bl")).toBeNull()
+	it("maps marks to their initiative's metal", () => {
+		expect(hmziqMaterial("Fx")).toBe("copper-sweep")
+		expect(hmziqMaterial("Sn")).toBe("brushed-alloy")
+		expect(hmziqMaterial("Bl")).toBeNull()
 	})
 
 	it("leaves itself out of others", () => {

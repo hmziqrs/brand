@@ -1,7 +1,7 @@
 {
   "name": "@hmziq/brand-core",
   "version": "0.0.0",
-  "description": "The hmziq brand, framework-free: theme tokens, color math, the logo recipe, ring art, the Shiki code theme, the Markdown plugins, shared app logic, the site config and opt-in presets. Shared by the Svelte kit, the Astro kit and the design lab.",
+  "description": "The hmziq brand, framework-free: theme tokens, color math, the logo recipe, ring art, the Shiki code theme, the Markdown plugins, shared app logic, the site config and opt-in presets. Shared by the Svelte kit and the Astro kit.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
@@ -20,6 +20,7 @@
     "dist",
     "README.md",
     "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
     "shader-textures",
     "shader-posters.js",
     "shader-posters.d.ts",
@@ -139,10 +140,6 @@
     "./charts": {
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
-    },
-    "./family": {
-      "types": "./dist/family.d.ts",
-      "default": "./dist/family.js"
     },
     "./logo": {
       "types": "./dist/logo.d.ts",
@@ -432,7 +429,7 @@
   "devDependencies": {
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.5",
     "@types/three": "^0.184.1",
     "@types/unist": "^3.0.3",
     "@webgpu/types": "^0.1.74",

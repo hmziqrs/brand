@@ -18,7 +18,7 @@ const roots = [
   "boilerplates/astro-app/src",
   "packages/brand-svelte/src/lib",
   "boilerplates/svelte-app/src",
-  // apps/site (the brand's own landing site) is not scanned: kit rules never force edits to it.
+  "apps/site/src",
 ].map((path) => join(root, path))
 // Stock Starwind and shadcn-svelte are exempt, as in check-colors; the Svelte kit's own ui/combobox is scanned.
 const exempt = [

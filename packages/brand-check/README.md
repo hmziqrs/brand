@@ -56,4 +56,4 @@ Each finding is `{ rule, file, line?, message, snippet, slot? }`; `slot` is the 
 
 `brand()` from `@hmziq/brand-astro/integration` runs the HTML rules after every build when this package is installed: `check: "warn"` (the default) logs the findings, `"error"` fails the build, `false` skips it. In dev, `SiteLayout` renders `BrandDevCheck`, which warns about the same things in the browser console. See [docs/integration.md](../../docs/integration.md).
 
-Private for now: sites use it from the workspace or the brand submodule. Node 22.12 or newer.
+Private for now: sites use it from the workspace or the brand submodule. The `brand` command starts with `#!/usr/bin/env bun`, so run it with bun.

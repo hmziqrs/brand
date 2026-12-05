@@ -5,7 +5,6 @@
  */
 
 import { resolveCredit, type Credit, type CreditInput } from "./credit"
-import type { SiteId } from "./family"
 import { formatDate, type MonthStyle } from "./format"
 import { joinBase, stripBase } from "./paths"
 import type { SocialPlatform } from "./social"
@@ -13,7 +12,9 @@ import { deepMerge, resolveStrings, type DeepPartial, type KitStrings } from "./
 import { toneFor, type CategoryTone } from "./tones"
 import type { Author, DateInput, FamilyEntry, FooterColumn, HeadImage, NavCta, NavItem, Newsletter, Social, ThemeMode } from "./vocabulary"
 
-export type { Credit, CreditInput, DeepPartial, FamilyEntry, KitStrings, SiteId }
+export type { Credit, CreditInput, DeepPartial, FamilyEntry, KitStrings }
+
+export type SiteId = string
 
 /** The family row: its name and the sites in it (this site is left out of the row). */
 export type FamilyInput = readonly FamilyEntry[] | { title?: string; sites: readonly FamilyEntry[] }

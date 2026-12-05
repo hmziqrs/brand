@@ -1,9 +1,10 @@
-// Engine behind both kit registries. The roster (scripts/pieces.json) is the source of truth for pieces.
+// Engine behind both kit registries. The roster (packages/brand-roster/pieces.json) is the source of truth for pieces.
 
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, dirname, relative, resolve } from "node:path";
 
 export const NOT_YET = "not yet";
+export const REGISTRY_BASE = "https://hmziqrs.github.io/brand";
 
 export type Seed = { name: string; files: string[] };
 export type Versions = Record<string, string | undefined>;
@@ -294,7 +295,7 @@ export function buildItems(config: BuildConfig): Item[] {
       }
       return `  ${from} -> ${to}: ${edges.join(", ")}`;
     });
-    throw new Error(`registry dependency cycle: ${cycle.join(" -> ")}\n${why.join("\n")}\nThe registry CLIs never finish installing a cycle; move the piece that owns the shared file earlier in scripts/pieces.json, or roster the shared file as its own piece.`);
+    throw new Error(`registry dependency cycle: ${cycle.join(" -> ")}\n${why.join("\n")}\nThe registry CLIs never finish installing a cycle; move the piece that owns the shared file earlier in packages/brand-roster/pieces.json, or roster the shared file as its own piece.`);
   }
   return built;
 }

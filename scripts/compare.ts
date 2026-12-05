@@ -12,7 +12,7 @@ type Shot = { subject: string; theme: string; width: number; label: string; file
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(root, "compare");
-const roster: Piece[] = JSON.parse(readFileSync(join(root, "scripts/pieces.json"), "utf8")).pieces;
+const roster: Piece[] = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8")).pieces;
 
 const SVELTE = process.env.SVELTE_URL ?? "http://localhost:6007";
 const ASTRO = process.env.ASTRO_URL ?? "http://localhost:4321";
@@ -69,7 +69,7 @@ if (reportOnly) {
 } else {
   subjects = roster.filter((p) => p.name.toLowerCase() === argument.toLowerCase() || p.group === argument.toLowerCase());
   if (!subjects.length) {
-    console.error(`No piece or group "${argument}" in scripts/pieces.json. Groups: ${[...new Set(roster.map((p) => p.group))].join(", ")}.`);
+    console.error(`No piece or group "${argument}" in packages/brand-roster/pieces.json. Groups: ${[...new Set(roster.map((p) => p.group))].join(", ")}.`);
     process.exit(1);
   }
 }

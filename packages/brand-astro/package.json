@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
-  "description": "The hmziq brand kit for Astro: Starwind UI stock components with the brand's changes, plus the brand pieces and blocks ported from the React design lab. Used as a workspace package or copied into projects from the Astro registry; not on npm yet.",
+  "description": "The hmziq brand kit for Astro: Starwind UI stock components with the brand's changes, plus the brand pieces, blocks and the brand() integration. Used as a workspace package or copied into projects from the Astro registry; not on npm yet.",
   "type": "module",
   "keywords": [
     "astro-component"
@@ -55,6 +55,7 @@
     "@axe-core/playwright": "^4.13.0",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.3.5",
+    "playwright": "^1.63.0",
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.3"
   },

@@ -41,6 +41,8 @@
 	];
 
 	const STORE = "brand-lattice-tweaks";
+	// neutral-ignore-next-line
+	const LEGACY = "hmziq-lattice-tweaks";
 
 	const size = (v: number) => (v === 0 ? "Hidden" : v.toFixed(3));
 	const px = (v: number) => (v === 0 ? "Hidden" : `${v} px`);
@@ -58,7 +60,7 @@
   className="aspect-[520/440] w-full"
 />`;
 
-	let s = $state(loadSaved(STORE, latticeDefaults));
+	let s = $state(loadSaved(STORE, latticeDefaults, LEGACY));
 	// svelte-ignore state_referenced_locally
 	let lastTurn = $state(s.turn || latticeDefaults.turn);
 	let mode = $state<"dark" | "light">("dark");

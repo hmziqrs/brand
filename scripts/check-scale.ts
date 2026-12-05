@@ -8,6 +8,7 @@ import { checkSource } from "../packages/brand-check/index.js"
 const root = fileURLToPath(new URL("..", import.meta.url))
 const roots = [
   "packages/brand-astro/src",
+  "packages/brand-core/src",
   "packages/brand-svelte/src/lib",
   "boilerplates",
   "apps/site/src",

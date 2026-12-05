@@ -1,8 +1,19 @@
 // Storage can be refused (private windows); the tweakers work without it.
 
-export function loadSaved<T extends object>(key: string, start: T): T {
+function migrated(key: string, legacy?: string) {
+  const current = localStorage.getItem(key)
+  if (current !== null || !legacy) return current
+  const old = localStorage.getItem(legacy)
+  if (old !== null) {
+    localStorage.setItem(key, old)
+    localStorage.removeItem(legacy)
+  }
+  return old
+}
+
+export function loadSaved<T extends object>(key: string, start: T, legacy?: string): T {
   try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? "null") as Partial<T> | null
+    const saved = JSON.parse(migrated(key, legacy) ?? "null") as Partial<T> | null
     return saved ? { ...start, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in start)) } : start
   } catch {
     return start
