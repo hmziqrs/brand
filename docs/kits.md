@@ -9,7 +9,7 @@ This plan builds the Svelte kit and the Astro kit, and their two boilerplates, t
 - **SvelteKit sites use shadcn-svelte** (Bits UI).
 - **Astro sites use Starwind UI**, an Astro-native library in the style of shadcn.
 
-The two kits are separate ports of the lab's React pieces. Neither depends on the other; both share `@hmziq/brand-core`. Content-page blocks ([content-blocks.md](./content-blocks.md)) and app blocks ([app-blocks.md](./app-blocks.md)) come later, on top of this foundation.
+The two kits are separate ports of the lab's React pieces. Neither depends on the other; both share `@hmziq/brand-core`. Content-page blocks ([content-blocks.md](./content-blocks.md)) come later, on top of this foundation. App blocks ([app-blocks.md](./app-blocks.md)) exist in the Svelte kit only.
 
 ## The two kits
 
@@ -24,7 +24,7 @@ The two kits are separate ports of the lab's React pieces. Neither depends on th
 | Previewed in | Its own Storybook | A `/kit` gallery in `astro-app` |
 | Matched against | — (the reference) | The Svelte kit's Storybook |
 
-**SiteHead** is new (the lab was a single-page app, so it had none). It renders the page head for one site: title, description, canonical URL, OG and X tags, icon links and `theme-color`. It uses the same tags as the `head.html` in assets.md, from the site's id in `family.ts`. Since the integration work, the Astro SiteHead reads the site config (`defineSite`) instead of a roster id, builds every tag with core's `headTags()` on one origin, adds JSON-LD and runs the theme runtime.
+**SiteHead** is new (the lab was a single-page app, so it had none). It renders the page head for one site: title, description, canonical URL, OG and X tags, icon links and `theme-color`. It uses the same tags as the `head.html` in assets.md, from the site's id in its family row (the hmziq preset, `@hmziq/brand-core/presets/hmziq`, holds hmziq's own rows). Since the integration work, the Astro SiteHead reads the site config (`defineSite`) instead of a roster id, builds every tag with core's `headTags()` on one origin, adds JSON-LD and runs the theme runtime.
 
 The lab's SaaS-only blocks AppWindow and Person were ported too, with the rest of the lab content (see [lab-to-svelte-migration-plan.md](./lab-to-svelte-migration-plan.md)).
 
@@ -32,7 +32,7 @@ The lab's SaaS-only blocks AppWindow and Person were ported too, with the rest o
 
 (The React lab these rules ported from is gone; rules 4, 5 and 7 still govern kit code, and the Svelte kit is the reference the Astro kit is matched against.)
 
-1. **Same as the lab.** Component names, prop names, `data-slot` names, classes, copy and motion match the lab's React version. Motion includes the ring motion, the scene's pause button, reduced motion, and three.js loading only when a scene is on the page. Where the two differ, React is right.
+1. **Same as the Svelte kit.** Component names, prop names, `data-slot` names, classes, copy and motion match the Svelte kit, whose Storybook is the reference. Motion includes the ring motion, the scene's pause button, reduced motion, and three.js loading only when a scene is on the page. Where the two differ, the Svelte kit is right.
 2. Framework-free logic (tones, rings, logo recipe, scroll spy, code theme) is imported from `@hmziq/brand-core`, never copied.
 3. **Kit files import each other through one kit name**, never through long relative paths. The Svelte kit uses the `$brand` alias (a SvelteKit `kit.alias`). The Astro kit uses the package import `#brand/<path>` with the file's extension, mapped by the kit's own `package.json` `imports` (`"#brand/*": "./src/*"`); a site maps `#brand/*` to `@hmziq/brand-astro/*` (package mode) or to the folder the kit is copied into (copy mode). See [integration.md](./integration.md).
 4. Colors come only from core's `theme.css`. Delete the default color variables each library's CLI writes.
@@ -41,7 +41,7 @@ The lab's SaaS-only blocks AppWindow and Person were ported too, with the rest o
    - Icons get the brand stroke through the `.lucide` class.
 
    Every kit's buttons must carry those two attributes, and every icon must have the `lucide` class. Add them where the library or the Lucide package doesn't.
-6. **The lab's changes to stock components apply here too.** Before porting, list every change the lab made to stock shadcn components: compare `apps/lab/src/components/ui` with a fresh `shadcn add` of each one. Apply the same changes to the shadcn-svelte and Starwind copies, and keep the list in the kit's README. Hover and press movement is always removed.
+6. **Brand changes to stock components apply to both kits.** The brand's changes to stock components (listed in each kit's README) apply to both kits. Hover and press movement is always removed.
 7. Blocks never read the URL or navigate by themselves. The page passes in the current path and handles navigation.
 8. **App UI is Svelte-only.** The Astro kit is for content and marketing sites: no app, dashboard, settings, table or auth blocks in `packages/brand-astro/src/blocks/app/`, and no `/app` pages in `astro-app`. Roster pieces whose `svelteFile` is under `blocks/app/` have no Astro twin and carry a `decision`; stock ui in the app group keeps its Starwind twin. `bun run check:parity` fails if any of this comes back. Decided by the owner on 2026-12-05.
 
@@ -95,7 +95,7 @@ packages/brand-astro/
 
 ## The pieces roster
 
-`scripts/pieces.json` lists every piece once. For each one it records:
+`packages/brand-roster/pieces.json` lists every piece once. For each one it records:
 
 - its name and group (brand, site, content page, app);
 - its Svelte story id;
@@ -124,7 +124,7 @@ Every plan adds its own pieces to the roster. Two tools read it:
 
 `astro-app` also has a `/kit` gallery: one page per group, showing every piece in every state. It stands in for Storybook, which doesn't support Astro components. `astro-app` renders on demand with the `@astrojs/node` adapter, so URL params and server islands work.
 
-**Starting a new project:** `bun run new-project <svelte|astro> <folder>` (`scripts/new-project.ts`), with the folder outside this repo:
+**Starting a new project:** `bun run new-project <svelte|astro> <folder>` (`scripts/generator/new-project.ts`), with the folder outside this repo:
 
 1. Checks the kit's sources are there, and stops before writing anything if they aren't. Until core is released they aren't, so use `--local`.
 2. Copies the boilerplate and names it from `--name` or the folder: package, README, page titles and a rendered icon pack (`--symbol` sets its two letters).
@@ -185,7 +185,7 @@ Everything is served from the existing GitHub Pages site:
 2. Run `shadcn-svelte init` with the CSS file set to `src/lib/styles/kit.css` and the aliases set to `$brand/…`. Delete the color variables it writes.
 3. Add Storybook (`@storybook/sveltekit`) with the a11y and themes addons, dark first, reusing the lab's manager theme and heads. Stories are `*.stories.svelte` files next to each component.
 4. Extend `check-colors` and `check-motion` to `.svelte` files (markup and `<style>`), scanning `packages/brand-svelte/src/lib` and `boilerplates/svelte-app`. Stock `ui/` is exempt from the color check but not the motion check. Add one passing and one failing example file for each check.
-5. Write `scripts/pieces.json`, `check:parity` and `scripts/compare.ts`.
+5. Write `packages/brand-roster/pieces.json`, `check:parity` and `scripts/compare.ts`.
 6. List the lab's changes to stock components (porting rule 6).
 7. Add shadcn-svelte components as the ported pieces need them, with the brand's changes.
 8. Port every brand piece from `apps/lab/src/components/brand`, each with stories for the same states as its React stories.
@@ -196,7 +196,7 @@ Everything is served from the existing GitHub Pages site:
 
 **Done when:**
 
-- `bun run compare` shows every piece in the table above matching its lab story, in light and dark, at 360px and 1280px.
+- The pieces in the table above match across kits: `bun run compare` shoots each one's Svelte story and Astro gallery entry in light and dark at 360px and 1280px.
 - Buttons carry `data-slot`/`data-variant`, and icons render at the brand stroke.
 - axe shows zero violations.
 - The checks pass (including `check:parity` for this step's pieces), and each failing example file fails.
@@ -222,7 +222,7 @@ Everything is served from the existing GitHub Pages site:
   load `kit.css` first, then the fonts, then the theme.
 - Every brand piece, site block and content piece from the table is ported, each with a
   `*.stories.svelte` next to it (96 stories). `SiteHead` is new: the tags a site's
-  `head.html` will hold, for a site's id in `family.ts`, with the theme-color hexes
+  `head.html` will hold, for a site's id in its site config's family row, with the theme-color hexes
   derived from core's `theme.css` at build time (`readTheme` + `toHex`) rather than
   typed in.
 - `bun run compare` (new, `scripts/compare.ts`, Playwright) lays each piece next to its
@@ -232,7 +232,7 @@ Everything is served from the existing GitHub Pages site:
   Two real bugs it caught are fixed: a button rendered inside a button (the tooltip
   trigger now renders through bits-ui's `child` snippet) and a whitespace text node
   inside `<pre>` adding a line.
-- `scripts/pieces.json` (61 pieces), `check:parity` and the failing/passing example
+- `packages/brand-roster/pieces.json` (every piece in it), `check:parity` and the failing/passing example
   files for `check:colors` and `check:motion` on `.svelte` are in. Astro fields are
   "not yet" until step 2's gallery exists.
 - axe: 96 stories, 0 violations (`bun run check:a11y` in the kit, with Storybook running).
@@ -274,7 +274,7 @@ Needs only structure.md, so it can run alongside step 1.
 
 **Done when:**
 
-- `bun run compare` shows every piece in the table above matching its lab story, in light and dark, at 360px and 1280px.
+- The pieces in the table above match across kits: `bun run compare` shoots each one's Svelte story and Astro gallery entry in light and dark at 360px and 1280px.
 - axe (the browser extension or `@axe-core/cli`) shows zero violations on each `/kit` page.
 - The checks pass (including `check:parity`), and each failing example file fails.
 - `astro-app`'s landing page ships no JS apart from interactive pieces, with no theme flash on load.
@@ -312,7 +312,7 @@ below were removed on 2026-12-05, so the notes about them are history. Done:
   `scripts/examples/`. A scan folder that doesn't exist yet is warned about,
   not fatal, so the checks pass before the boilerplate exists.
 
-The `/kit` axe pass has run and is clear: `bun run --filter @hmziq/brand-astro
+Written before the Astro app layer was removed on 2026-12-05: the `/kit/app` page and the `/app` pages named below are history. The `/kit` axe pass has run and is clear: `bun run --filter @hmziq/brand-astro
 check:a11y` (`packages/brand-astro/scripts/axe.ts`, with the gallery server
 running) reports 0 violations across the five gallery pages (2026-10-02;
 it reported 7 before the fixes; re-run in round 3 from a gallery server
@@ -435,7 +435,7 @@ Needs steps 1 and 2.
 2. Write `packages/brand-svelte/registry.json` for every piece in the roster so far, each with its npm dependencies (including core) and the other registry items it needs. Build it into the Pages deploy at `/r/svelte/`.
 3. Build the Astro registry at `/r/astro/`, using the install method from step 2's test.
 4. Install one component into a fresh SvelteKit app and one into a fresh Astro app. Then install all of them.
-5. Write `scripts/new-project.ts` and `check:fresh-copy` for both.
+5. Write `scripts/generator/new-project.ts` and `check:fresh-copy` for both.
 6. Serve `/theme.css` from the Pages deploy.
 7. Update BRAND.md:
    - section 2: installing from npm and the registries, and `bun run new-project`;
@@ -458,7 +458,7 @@ check installs every item and builds the copy); the
 actual npm publish and the first Pages deploy of the registries are the
 by-hand release steps below. Done:
 
-- LICENSE (MIT) at the root, and `@hmziq/brand-core` is publishable:
+- LICENSE at the root (the custom "hmziq Brand Kit License 1.0", not MIT), and `@hmziq/brand-core` is publishable:
   `license`/`repository` fields, its own README and LICENSE, and a tsup build
   to `dist/` that the export map points at. Shipping TypeScript source broke
   the moment a real project imported it: a site's `vite.config.ts` loads
@@ -495,14 +495,14 @@ by-hand release steps below. Done:
     resolved through the project's `registries` map.
   - The Scene items carry `three` (core's optional peer): the kit barrel
     exports Scene, so every whole-kit install has to build it.
-- `bun run registry:build` (scripts/build-registries.ts) writes the Pages
+- `bun run registry:build` (scripts/generator/build-registries.ts) writes the Pages
   layout — `r/svelte/`, `r/astro/`, `theme.css` — into `dist/registries/`
   (git-ignored), including the `styles/vega/index.json` the shadcn-svelte
   CLI fetches before every add. The Storybook workflow copies it into the
   Pages artifact, but only once core's version is not 0.0.0: an unreleased
   version would send installs to npm for a package that isn't there.
 - `bun run new-project <svelte|astro> <folder>`
-  (scripts/new-project.ts): copies the boilerplate, points
+  (scripts/generator/new-project.ts): copies the boilerplate, points
   `@hmziq/brand-core` at the published version (`--core` overrides, e.g. a
   `bun pm pack` tarball before a release), writes the `components.json` the
   CLIs need, points the kit name (`$brand` / `#brand/*`) at the installed kit folder, rewrites the
@@ -513,8 +513,8 @@ by-hand release steps below. Done:
   installs, and adds the whole kit from the registry. No import in the
   boilerplate changes. `--local` and `--static` are described under
   "Starting a new project".
-- `bun run check:fresh-copy <svelte|astro>` (scripts/check-fresh-copy.ts):
-  builds the registries, serves them from `scripts/serve-registries.ts`
+- `bun run check:fresh-copy <svelte|astro>` (scripts/generator/check-fresh-copy.ts):
+  builds the registries, serves them from `scripts/generator/serve-registries.ts`
   (a separate process — the installs run under `spawnSync`), runs
   `new-project` into a temp folder outside the repo, then builds and
   type-checks the copy.
@@ -538,7 +538,7 @@ plan's "Decisions"):
   install core from the `bun pm pack` tarball and the kits from a served
   `dist/registries` build. Re-run both fresh-copy checks against the public
   npm package and registry URLs once the release is out.
-- The "look like the references" half of the done-when is verified on that
+- (Written before the Astro app layer was removed on 2026-12-05: the `/app` pages named here are history.) The "look like the references" half of the done-when is verified on that
   same pre-release path (2026-10-02, round 3). The `--keep` copies both
   fresh-copy checks built — core from the pack tarball, the whole kit from
   the served registry — were previewed beside the built in-repo

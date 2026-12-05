@@ -2,7 +2,7 @@
 
 This document is the single source of truth for how every hmziq site looks, reads and behaves. It is written for AI agents and people doing migrations or redesigns. Follow it exactly. When something here conflicts with a site's existing code, this document wins.
 
-Live reference: the Storybook in the `hmziq/brand` repo (`bun run storybook`), which shows every component and a finished landing page for each site. The kit sources under `packages/` and the starters under `boilerplates/` are the code to copy from.
+Live reference: the Storybook in the `hmziqrs/brand` repo (`bun run storybook`), which shows every component and a finished landing page for each site. The kit sources under `packages/` and the starters under `boilerplates/` are the code to copy from.
 
 ---
 
@@ -1046,7 +1046,7 @@ A post's cover image and whether it is line art (so it inverts on light pages) c
 
 ### App screens
 
-The signed-in side of a product — the shell and navigation, settings forms, members tables, metrics, sign-in — has its own blocks in the kit's `blocks/app` folder, and its own document: **`APP-BLOCKS.md`** in the brand repo is the contract for every one of them, in both kits. Build app screens from those blocks and that document; this section only adds what they sit on top of.
+The signed-in side of a product — the shell and navigation, settings forms, members tables, metrics, sign-in — has its own blocks in the Svelte kit's `blocks/app` folder, and its own document: **`APP-BLOCKS.md`** in the brand repo is the contract for every one of them. The Astro kit has no app blocks. Build app screens from those blocks and that document; this section only adds what they sit on top of.
 
 App screens run a step smaller and quieter than landing pages, so more fits on screen:
 
@@ -1081,10 +1081,10 @@ The kits are the source. In a SvelteKit site the `$brand` alias points at the ki
 | `components` | small brand pieces (Wordmark, Mark, Marker, Rings, Scene, Tag, IconTile, Notice, CodeBlock, CodeLines, CopyButton, CommandBar, TerminalWindow, Segmented, Question, Toc, DataTable, BrandIcon) | Tokens only. Install from the registry; the logic (tones, logo recipe, rings, scroll spy, code theme) comes from `@hmziq/brand-core`, never copied. A site using Scene adds `three` itself. |
 | `blocks/site` | page blocks (SiteLayout, SiteHead, Section, SitePage, BackLink, Hero and its parts HeroTitle, HeroLede, HeroActions, HeroNotes, HeroNote, PageIntro, OutlineCard) and content pieces (Prose, Bullets, CheckList, LinkBar, SummaryBox, BigNumbers, SearchBox, TopicChips, EmptyNote) | Same on every site. |
 | `blocks/content` | content-page blocks (blog, docs, changelog, FAQ, legal, contact, 404) | Same on every site; pages pass the content in. |
-| `blocks/app` | app blocks: the shell (AppShell, AppPage, AppPageHeader, WorkspaceSwitcher, UserMenu), settings (SettingsSection, SettingRow, FormActions), states (EmptyState, NoResults, ErrorState, DataState, the skeletons), lists and tables (CollectionToolbar, FilterChip, SortMenu, BulkActionBar, the table parts), sign-in (AuthLayout, the forms, ProviderButtons, PasswordInput), records (DetailList, DetailSection), metrics (MetricTrend, StatCard, StatGrid, UsageMeter) and actions (ConfirmAction, RecordSheet) | For app screens, on both kits. Their contract is `APP-BLOCKS.md`; follow it. |
+| `blocks/app` | app blocks: the shell (AppShell, AppPage, AppPageHeader, WorkspaceSwitcher, UserMenu), settings (SettingsSection, SettingRow, FormActions), states (EmptyState, NoResults, ErrorState, DataState, the skeletons), lists and tables (CollectionToolbar, FilterChip, SortMenu, BulkActionBar, the table parts), sign-in (AuthLayout, the forms, ProviderButtons, PasswordInput), records (DetailList, DetailSection), metrics (MetricTrend, StatCard, StatGrid, UsageMeter) and actions (ConfirmAction, RecordSheet) | For app screens, in the Svelte kit only. Their contract is `APP-BLOCKS.md`; follow it. |
 | pages / routes | one per route | Put blocks together; no new styles. |
 
-Kit sources in the brand repo: `packages/brand-svelte/src/lib` and `packages/brand-astro/src` — port new pieces to both, add them to `scripts/pieces.json`, and re-run `bun run registry:generate` (docs/kits.md).
+Kit sources in the brand repo: `packages/brand-svelte/src/lib` and `packages/brand-astro/src` — port new pieces to both, add them to `packages/brand-roster/pieces.json`, and re-run `bun run registry:generate` (docs/kits.md).
 
 ### The rules
 

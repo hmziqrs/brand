@@ -1,6 +1,8 @@
 # Astro integration v2: build plan
 
-Branch `feat/astro-integration`. This file is the contract every builder follows. When a builder's own judgment conflicts with this file, this file wins; when this file is silent, follow BRAND.md, then docs/kits.md.
+Status: done (2026-12-03). Historical record; don't execute it as a plan. Live docs: [docs/README.md](../README.md).
+
+Built on master (merged in commit 9a48e957). This file is the contract every builder follows. When a builder's own judgment conflicts with this file, this file wins; when this file is silent, follow BRAND.md, then docs/kits.md.
 
 Source: a brand audit of the blog and three design passes (packaging, components, runtime), reconciled here.
 

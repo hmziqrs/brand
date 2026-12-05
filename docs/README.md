@@ -38,6 +38,26 @@ Each kit is built on the library its sites already use: shadcn-svelte for Svelte
 
 **React is not shipped.** The brand was worked out in a React design lab (`apps/lab`, deleted once both kits matched it piece for piece); the kits were ported from it and the git history keeps it.
 
+## Change-impact index
+
+What else to update when you edit something, and the gate that catches drift. "none" means no gate: run the step by hand.
+
+| Product | If you edit… | Also update / run | Gate that catches drift |
+| --- | --- | --- | --- |
+| Kit | `packages/brand-core/theme.css` | `bun run brand-kit:sync`; the hmziq.xyz labs copy classes by hand (see "Who uses the brand") | `check:contrast`, `check:brand-kit` |
+| Kit | add or rename a shared piece | roster entry, both kit files, the Svelte story, the props type in `@hmziq/brand-core/props`, a fixture in `markup-fixtures.json`, the `/kit` anchor in `boilerplates/astro-app/src/pages/kit`, `bun run registry:generate`, a changeset | `check:parity`, `check:markup` (in `check`); `check:visual` (release). **Not caught:** a missing changeset (`check:changesets` checks format only) |
+| Kit | remove or rename any export | `Breaking:` changeset with `Migrate:` | `check:exports` (CI and release) |
+| Kit | `packages/brand-svelte/src/lib/ui/button/button.svelte` or any shadcn CLI add | re-check `data-variant` present and no `translate-y-px` (AGENTS.md) | `check:parity` (button invariants) |
+| Kit | shader sources or `shader-posters-manifest.json` | `bun scripts/generate-shader-posters.ts` | `check:shader-posters` |
+| Kit | `packages/brand-check/src/rules/*` | `bun run test` | `check:colors`, `check:motion`, `check:labels`, `check:scale` self-tests |
+| Kit | a tweaker | keep the `brand-*-tweaks` key and the paste semantics (AGENTS.md) | **none** |
+| Website | `apps/site/**` | `bun run --filter brand-site build`; `bun run --filter brand-site render:og` when titles change; deploy by hand from `apps/site-deploy` | `typecheck`, `check:labels`, `check:colors`, `check:motion`, `check:scale`; CI builds it |
+| Generator | `boilerplates/*` or `scripts/generator/new-project.ts` | `bun run check:fresh-copy svelte` and `astro`, with and without `--static` | `check:fresh-copy` (release only) |
+| Assets | logo recipe, site roster in `presets/hmziq.ts`, icon pack, social source | `bun run render-assets` | `check:assets` (not video or motion) |
+| Assets | Remotion sources | `bun run render:video` / `render:motion` | `check:media` (release) |
+| Release | any kit package | a `.changeset/*.md` | `check:changesets` (format only) |
+| Consumers | a site's kit version | `bun vendor/brand/scripts/consumer-update.ts` in the site repo | none in this repo |
+
 ## The plans
 
 | Plan | Covers |
@@ -48,8 +68,12 @@ Each kit is built on the library its sites already use: shadcn-svelte for Svelte
 | [app-blocks.md](./app-blocks.md) | Blocks for app screens (shell, settings, tables, sign-in, metrics), built in Svelte only (the Astro kit has no app layer) |
 | [assets.md](./assets.md) | Generated logos, icons, social images and video |
 | [integration.md](./integration.md) | How an Astro site uses the kit: `brand()`, the site module, the two CSS lines, `#brand` imports, SiteLayout, icons, theme, the page lifecycle, `brand check`, updating. Its build plan is [integration/PLAN.md](./integration/PLAN.md) |
+| [live-components.md](./live-components.md) | `LiveBentoCard`: image, text and material scenes inside a Bento tile |
+| [material-text.md](./material-text.md) | The material text tweaker: its controls, materials and saved settings |
+| [lab-to-svelte-migration-plan.md](./lab-to-svelte-migration-plan.md) | Porting the React lab into the Svelte kit. Done 2026-10-09; historical |
+| [parity/PLAN.md](./parity/PLAN.md) | One-to-one parity between the two kits: same API, markup contract and look, with a gate on drift. Historical |
 
-Reference documents at the repo root: `BRAND.md` (the brand rules) and `APP-BLOCKS.md` (the app-block contract, written during app-blocks.md). `scripts/pieces.json` lists every piece and where it lives in each kit (kits.md).
+Reference documents at the repo root: `BRAND.md` (the brand rules) and `APP-BLOCKS.md` (the app-block contract, written during app-blocks.md). `packages/brand-roster/pieces.json` lists every piece and where it lives in each kit (kits.md).
 
 ## Order of work
 
@@ -72,7 +96,7 @@ Content blocks come before app blocks because most of the sites are content site
 - The brand rules are in `BRAND.md`. Plans don't repeat them unless a step depends on one.
 - A step is finished when its "Done when" list passes. The next step starts after that.
 - "Matches" means side by side in the `bun run compare` report, in light and dark, at 360px and 1280px.
-- Every new piece goes into `scripts/pieces.json`; `check:parity` keeps the two kits and their registries in step.
+- Every new piece goes into `packages/brand-roster/pieces.json`; `check:parity` keeps the two kits and their registries in step.
 - Work on a branch per plan (`structure`, `kits`, `content-blocks`, `app-blocks`, `assets`), with one commit per step.
 - Before starting, commit or set aside any unrelated work, and merge any open branch. That's the user's call: ask, don't do it yourself.
 - Write the way BRAND.md section 11 says: plain words, short sentences.
@@ -106,9 +130,9 @@ Asset decisions are in [assets.md](./assets.md). All others:
 
 | Decision | Default | Needed before |
 | --- | --- | --- |
-| Open work before the restructure | Commit the logo tweaker work and merge the `tweakers` branch into `master` | Work item 1 |
+| Open work before the restructure | Done: the tweaker work is on `master`, and no `tweakers` branch is left | — |
 | npm scope for `brand-core` | `@hmziq`, public; confirm the scope is available | Work item 4 |
-| License for core and the kits | MIT | Work item 4 |
+| License for core and the kits | hmziq Brand Kit License 1.0 ([LICENSE](../LICENSE)) | Work item 4 |
 | How releases run | By hand: `changeset version`, the fresh-copy checks, `changeset publish`, deploy | Work item 4 |
 | Interaction in the Astro kit | Starwind's own way; no React, Svelte or Vue islands | Work item 3 |
 | Forms in `svelte-app` | Plain SvelteKit form actions with `use:enhance` and zod | Work item 6 |
@@ -117,13 +141,9 @@ Asset decisions are in [assets.md](./assets.md). All others:
 | The lab once both kits cover everything | Decided 2026-10-09: delete React once the kits cover everything | — |
 | Deploying sites from this repo | Only `apps/site`, with the kit's Storybook at `/storybook/`, through `apps/site-deploy`. Otherwise only the Storybooks, the registries and the reference documents deploy from here | — |
 
-## Status
+## Live and historical docs
 
-| Plan | Status |
+| Kind | Docs |
 | --- | --- |
-| structure.md | Done — `docs-implementation` |
-| kits.md | Done — `docs-implementation` |
-| content-blocks.md | Done — `docs-implementation` |
-| app-blocks.md | Done — `docs-implementation` |
-| assets.md | Done — `docs-implementation` |
-| integration/PLAN.md | Built on `feat/astro-integration` (2026-12); guide in integration.md |
+| Live | [BRAND.md](../BRAND.md), [APP-BLOCKS.md](../APP-BLOCKS.md) (Svelte only), [integration.md](./integration.md), [kits.md](./kits.md) (its Step 1–3 sections are history), [assets.md](./assets.md), [live-components.md](./live-components.md), [material-text.md](./material-text.md), [.changeset/README.md](../.changeset/README.md), package and starter READMEs ([brand-core](../packages/brand-core/README.md), [brand-svelte](../packages/brand-svelte/README.md), [brand-astro](../packages/brand-astro/README.md), [brand-check](../packages/brand-check/README.md), [svelte-app](../boilerplates/svelte-app/README.md), [astro-app](../boilerplates/astro-app/README.md)), [apps/site/README.md](../apps/site/README.md), [boilerplates/README.md](../boilerplates/README.md), [icm-audit-plan.md](./icm-audit-plan.md) |
+| Historical (done; don't execute) | [structure.md](./structure.md), [content-blocks.md](./content-blocks.md), [app-blocks.md](./app-blocks.md), [lab-to-svelte-migration-plan.md](./lab-to-svelte-migration-plan.md), [integration/PLAN.md](./integration/PLAN.md), [parity/PLAN.md](./parity/PLAN.md) |

@@ -1,5 +1,7 @@
 # One-to-one parity plan
 
+Status: done (2026-12-05). Historical record; don't execute it as a plan. Live docs: [docs/README.md](../README.md).
+
 Goal: every piece the two kits share has the same public API, the same markup contract and the same look, and a gate fails the moment they drift. Haiku sub-agents do the work; the orchestrator (you, or the main Claude session) launches them, verifies each result, and asks the owner before any commit.
 
 ## Where we start (measured 2026-12-04)

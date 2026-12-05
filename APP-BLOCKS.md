@@ -12,7 +12,7 @@ The plan behind this document is [docs/app-blocks.md](./docs/app-blocks.md), whi
 
 ## Shared rules
 
-These hold for every block, in both kits.
+These hold for every block, in the Svelte kit.
 
 **Props are plain data.** A block takes data, content and callbacks — nothing else. No `$app/*` imports, no context the page has to set up, no stores the block reads by itself, no reading the URL, no fetching, no auth. The page owns routing and data; actions go out as callbacks, links or form posts.
 
@@ -226,7 +226,7 @@ What it's for, in one or two sentences.
 **Astro**: the Starwind component it's built on, and whether it's static or needs a script
 ```
 
-*(The entries arrive with their phases; the roster in `scripts/pieces.json` lists every block and marks the ones not built yet.)*
+*(The entries arrive with their phases; the roster in `packages/brand-roster/pieces.json` lists every block and marks the ones not built yet.)*
 
 ### AppShell
 `data-slot="app-shell"` · Svelte: `packages/brand-svelte/src/lib/blocks/app/shell/app-shell.svelte` · Story: `App/Shell/Sidebar`

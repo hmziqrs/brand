@@ -1,5 +1,7 @@
 # Lab → Svelte migration plan
 
+Status: done (2026-10-09). Historical record; don't execute it as a plan. Live docs: [docs/README.md](./README.md).
+
 **DONE. The port finished and `apps/lab` was deleted on 2026-10-09; everything below is the historical record of the migration. The Svelte kit (`packages/brand-svelte` + `boilerplates/svelte-app`) is the surviving reference.**
 
 Goal: the React lab (apps/lab) hands everything worth keeping to the Svelte kit (packages/brand-svelte + boilerplates). After this plan, React retires from use — no hmziq work happens in React.

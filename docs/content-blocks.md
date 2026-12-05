@@ -1,5 +1,7 @@
 # Content blocks plan
 
+Status: done (2026-10-09). Historical record; don't execute it as a plan. Live docs: [docs/README.md](./README.md).
+
 **Part of the [master plan](./README.md). Work item 5.**
 
 **Done 2026-10-09. Historical plan: the React lab (`apps/lab`) it ports from was deleted after the port finished. The kits and `boilerplates/` are the living reference.** Starts after [kits.md](./kits.md) steps 1 and 2 (both kits exist).
