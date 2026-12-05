@@ -1,6 +1,6 @@
 // The kit's import surface: every file under packages/brand-astro/src, brand-astro's other export keys and every
 // @hmziq/brand-core export key, recorded in packages/brand-astro/exports.snapshot.txt. A path that disappears fails
-// until the removal is recorded with `--update`; new paths are fine.
+// until the removal is recorded with `--update`, and so does a new path until it is recorded.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -63,5 +63,10 @@ if (removed.length) {
   console.error("Restore them, or record the breaking removal with `bun run check:exports --update`.")
   process.exit(1)
 }
-const note = added.length ? ` ${added.length} new path${added.length === 1 ? "" : "s"} not recorded yet; run \`bun run check:exports --update\`.` : ""
-console.log(`No export path disappeared (${current.length} paths).${note}`)
+if (added.length) {
+  console.error("Export paths not recorded in the snapshot:")
+  for (const path of added) console.error(`  ${path}`)
+  console.error("Record them with `bun run check:exports --update`.")
+  process.exit(1)
+}
+console.log(`Export snapshot matches (${current.length} paths).`)

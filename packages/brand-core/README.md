@@ -8,7 +8,7 @@ names a person or a site by default; the maker's own identity is the opt-in
 `/presets/hmziq`.
 
 The Svelte kit and the Astro kit are built on it. An Astro site on the kit never imports the theme by hand:
-`@import "#brand/styles/index.css"` loads it ([docs/integration.md](../../docs/integration.md)).
+`@import "#brand/styles/index.css"` loads it.
 A site without a kit imports the theme straight from here:
 
 ```css

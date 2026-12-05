@@ -5,7 +5,7 @@ changes, plus the brand pieces and blocks ported from the React design lab
 (`apps/lab`, since deleted). Built on Starwind UI because the hmziq Astro
 sites already use it.The kit covers brand, site and content pieces. App UI lives in the Svelte kit only.
 
-Two ways in ([docs/integration.md](../../docs/integration.md) is the guide):
+Two ways in:
 
 - **Package mode.** The site depends on `@hmziq/brand-astro` (a workspace
   package here, the brand repo as a git submodule in a site repo), maps
@@ -148,9 +148,6 @@ Without the integration, `sources.css` scans the whole kit and core.
 
 Kit classes are found through those `@source` lines, never through the
 module graph: Tailwind does not follow imports into packages.
-
-The integration's options, the site module, the layout, icons, theme and the
-lifecycle rule are in [docs/integration.md](../../docs/integration.md).
 
 Colors come only from core's `theme.css`. `kit.css` carries Starwind's own
 CSS with Starwind's default palette deleted, and points Starwind's extra

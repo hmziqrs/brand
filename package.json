@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
-  "description": "The hmziq brand, one kit that installs into every hmziq site and app: a framework-free core, a Svelte kit and an Astro kit. See README.md.",
+  "description": "The hmziq brand, one kit that installs into every hmziq site and app: a framework-free core, a Svelte kit and an Astro kit.",
   "packageManager": "bun@1.4.3",
   "workspaces": [
     "packages/*",
@@ -42,7 +42,7 @@
     "render:video": "bun run --filter @hmziq/brand-video render:video",
     "render:motion": "bun run --filter @hmziq/brand-video render:motion",
     "lint": "oxlint && bun run check:colors && bun run check:motion && bun run check:labels && bun run check:scale && bun run check:classes && bun run check:conventions",
-    "check": "bun run lint && bun run typecheck && bun run test && bun run check:kit && bun run check:contrast && bun run check:assets && bun run check:parity && bun run check:markup && bun run check:fresh-package && bun run check:neutral && bun run check:shader-posters",
+    "check": "bun run lint && bun run typecheck && bun run test && bun run check:kit && bun run check:contrast && bun run check:assets && bun run check:parity && bun run check:markup && bun run check:fresh-package && bun run check:neutral && bun run check:shader-posters && bun run check:exports",
     "check:kit": "bun run --filter @hmziq/brand-svelte check && bun run --filter svelte-app check",
     "check:parity": "bun scripts/check-parity.ts",
     "check:markup": "bun --conditions=svelte scripts/check-markup.ts",
