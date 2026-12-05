@@ -1,5 +1,5 @@
 // Ring-free, like every social image.
-import { family } from "../../../packages/brand-core/src/family.ts"
+import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 import { background, type Ctx, mark, measure, png, symbolAndSquare, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"

@@ -1,6 +1,6 @@
 // YouTube thumbnail template: 16:9 at 3840×2160.
 // The bottom-right corner stays empty for the duration badge, and edges stay clear of the progress bar.
-import { family } from "../../../packages/brand-core/src/family.ts"
+import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
 

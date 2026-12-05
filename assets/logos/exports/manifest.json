@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "c63dc055fecdf54772c83416f444a7d6c3911799cd510dec514e7156c00bce5b",
+  "digest": "8cea9952eaa0cb79f64c79959bbb538fd89adbc4dd018142739ae78e925889a5",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -86,7 +86,7 @@
     },
     {
       "path": "bun.lock",
-      "sha256": "434d897fc60e40c11afbd483a588a7271a0737e7cec795506317e9df63316655"
+      "sha256": "2682174502b6a6ea5b51c18958ed6bcd5685bc75140e8d6d46227b6bad658cb5"
     },
     {
       "path": "packages/brand-core/rings.css",
@@ -241,12 +241,12 @@
       "sha256": "1485aec4d10845c878fcd7853c05b72c407e4b772d8fd235fe2bc8735454eaeb"
     },
     {
-      "path": "scripts/assets-lib.ts",
-      "sha256": "144c1abed9603c44008ece05b8013fe3ca0d2d47caf64beeb5fd4a6937b39a4c"
+      "path": "scripts/assets/assets-lib.ts",
+      "sha256": "e81a0d1cbb34d9955e8408e1bc391338e54afa95e64ced2f26900c195716952e"
     },
     {
-      "path": "scripts/render-assets.ts",
-      "sha256": "1ee7033a88533df9a05985e8b493b55efac4d5c31545b420a0174c7bc1cc6a8f"
+      "path": "scripts/assets/render-assets.ts",
+      "sha256": "7ff2fea9732aa9a5d691a4745fb5f17beead390e8b934822200c5b7471396486"
     }
   ],
   "files": [

@@ -4,7 +4,7 @@
 // render from each post's own title, date and cover.
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { family } from "../../../packages/brand-core/src/family.ts"
+import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import type { Ctx } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
 import { signedCard, type SignedCard } from "./signed.ts"

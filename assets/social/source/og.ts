@@ -1,5 +1,5 @@
 // Site cards: 1200×630 og:image, 1200×675 X card per roster site, and 1280×640 GitHub previews for confirmed repos.
-import { family } from "../../../packages/brand-core/src/family.ts"
+import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
 

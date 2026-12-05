@@ -6,17 +6,17 @@ import { createRequire } from "node:module"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import * as testCard from "../assets/test/source/test-card.ts"
-import * as socialBanners from "../assets/social/source/banners.ts"
-import * as socialOg from "../assets/social/source/og.ts"
-import * as socialPostCover from "../assets/social/source/post-cover.ts"
-import * as socialThumbnail from "../assets/social/source/thumbnail.ts"
-import { settings as socialSettings } from "../assets/social/source/settings.ts"
-import { render as logosRender } from "../assets/logos/source/logos.ts"
-import { hmziqSites as family } from "../packages/brand-core/src/presets/hmziq.ts"
-import { settings as logosSettings } from "../assets/logos/source/settings.ts"
+import * as testCard from "../../assets/test/source/test-card.ts"
+import * as socialBanners from "../../assets/social/source/banners.ts"
+import * as socialOg from "../../assets/social/source/og.ts"
+import * as socialPostCover from "../../assets/social/source/post-cover.ts"
+import * as socialThumbnail from "../../assets/social/source/thumbnail.ts"
+import { settings as socialSettings } from "../../assets/social/source/settings.ts"
+import { render as logosRender } from "../../assets/logos/source/logos.ts"
+import { hmziqSites as family } from "../../packages/brand-core/src/presets/hmziq.ts"
+import { settings as logosSettings } from "../../assets/logos/source/settings.ts"
 
-export const root = fileURLToPath(new URL("..", import.meta.url))
+export const root = fileURLToPath(new URL("../..", import.meta.url))
 
 type Color = { rgb: [number, number, number]; alpha: number }
 type OutlinePath = { toPathData(decimalPlaces: number): string; getBoundingBox(): { x1: number; y1: number; x2: number; y2: number } }
@@ -64,8 +64,8 @@ const baseInputs: string[] = [
   "packages/brand-core/shader-textures/brushed-alloy-480.webp",
   "packages/brand-core/shader-textures/oxide-bloom-480.webp",
   "packages/brand-core/shader-textures/carbon-twill-480.webp",
-  "scripts/assets-lib.ts",
-  "scripts/render-assets.ts",
+  "scripts/assets/assets-lib.ts",
+  "scripts/assets/render-assets.ts",
   "bun.lock",
 ]
 const baseInputDirs: string[] = [
@@ -113,12 +113,15 @@ export const servedIconFiles = (material: string | null): string[] => [
 
 /** Public copies render-assets keeps in step; check:assets proves they match.
  *  Each roster site's served icons ship in core at icons/<id>/ for the integration to serve. */
-export const publicCopies: PublicCopy[] = family.map((site) => ({
-  id: `icons/${site.id}`,
-  from: `assets/logos/exports/${site.id}`,
-  to: `packages/brand-core/icons/${site.id}`,
-  files: servedIconFiles(site.material),
-}))
+export const publicCopies: PublicCopy[] = [
+  ...family.map((site) => ({
+    id: `icons/${site.id}`,
+    from: `assets/logos/exports/${site.id}`,
+    to: `packages/brand-core/icons/${site.id}`,
+    files: servedIconFiles(site.material),
+  })),
+  { id: "svelte-static", from: "assets/logos/exports/hmziq", to: "packages/brand-svelte/static", files: ["favicon.svg"] },
+]
 
 export const exportsDir = (target: Target): string => join(root, target.dir, "exports")
 export const manifestPath = (target: Target): string => join(exportsDir(target), "manifest.json")

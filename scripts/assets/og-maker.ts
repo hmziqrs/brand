@@ -3,11 +3,11 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { basename, extname, join, resolve } from "node:path"
 import { Resvg } from "@resvg/resvg-js"
-import { color, readTheme, svgPaint } from "../packages/brand-core/src/color.ts"
-import type { Ctx } from "../assets/social/source/parts.ts"
-import { blogSite } from "../assets/social/source/post-cover.ts"
-import { settings, sizes } from "../assets/social/source/settings.ts"
-import { coverLook, signed, signedCard } from "../assets/social/source/signed.ts"
+import { color, readTheme, svgPaint } from "../../packages/brand-core/src/color.ts"
+import type { Ctx } from "../../assets/social/source/parts.ts"
+import { blogSite } from "../../assets/social/source/post-cover.ts"
+import { settings, sizes } from "../../assets/social/source/settings.ts"
+import { coverLook, signed, signedCard } from "../../assets/social/source/signed.ts"
 import { root } from "./assets-lib.ts"
 
 const arg = (name: string) => {

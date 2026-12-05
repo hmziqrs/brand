@@ -14,7 +14,7 @@ const inputFiles = [
   "packages/brand-core/theme.css",
   "packages/brand-core/rings.css",
   "packages/brand-core/src/color.ts",
-  "packages/brand-core/src/family.ts",
+  "packages/brand-core/src/presets/hmziq.ts",
   "packages/brand-core/src/logo.ts",
   "assets/video/source/package.json",
   "assets/video/source/remotion.config.ts",
