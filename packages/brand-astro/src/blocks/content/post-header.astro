@@ -7,8 +7,9 @@
  * `coverMode="frame"` (the default) puts the cover in a rounded frame in the
  * column. `"band"` runs it full width under the header: while it travels up
  * to the nav it drifts at half the scroll speed, then it pins under the nav
- * as a slim solid strip (`--cover-keep`) with the post's title on it (the
- * picture fades out, so the nav's glass sits on plain ground), and
+ * as a slim strip (`--cover-keep`) with the post's title on it. The picture
+ * fades out and one glass runs under both the nav and the strip (the nav's own
+ * glass clears), so they blur as a single bar, and
  * the body scrolls under it. The band is a sibling of the header, so it
  * stays pinned until its parent ends: wrap the header and the body in one
  * element (PostArticle does). Scroll driven, off the main thread; without
@@ -102,15 +103,17 @@ const band = coverMode === "band" && picture;
   band && (
     <Fragment>
       <div data-post-cover-sentinel aria-hidden="true" class="mt-10 md:mt-16" />
-      <figure data-slot="post-cover" data-cover-mode="band" data-line-art-host class="border-y border-border bg-background">
+      <figure data-slot="post-cover" data-cover-mode="band" data-line-art-host class="border-y border-border">
         <div class="absolute inset-0 overflow-clip">
           <div data-post-cover-media class="absolute inset-0">
             {cover ? <ThemedImage image={cover} loading="eager" fetchpriority="high" class="block size-full object-cover" /> : art && <LineArt kind={art} fit />}
           </div>
         </div>
-        <div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background">
-          <div class="mx-auto flex h-(--cover-keep) w-full max-w-[82rem] items-center px-6">
-            <p class="truncate text-sm font-medium text-foreground">{title}</p>
+        <div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background/40 backdrop-blur-md backdrop-saturate-150">
+          <div class="h-(--cover-keep) w-full">
+            <div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
+              <p class="truncate text-sm font-medium text-foreground">{title}</p>
+            </div>
           </div>
         </div>
       </figure>
@@ -126,6 +129,9 @@ const band = coverMode === "band" && picture;
     --cover-keep: 3.5rem;
     --cover-travel: calc(var(--cover-h) - var(--cover-keep));
     --post-pin: var(--cover-keep);
+  }
+  /* Scoped at the root so the sticky nav can follow the band too. */
+  html:has([data-slot="post-cover"][data-cover-mode="band"]) {
     timeline-scope: --post-cover;
   }
   @media (min-width: 768px) {
@@ -148,6 +154,7 @@ const band = coverMode === "band" && picture;
   }
 
   [data-slot="post-cover"][data-cover-mode="band"] {
+    background-color: var(--background);
     position: sticky;
     top: calc(var(--nav-h, 0px) - var(--cover-travel));
     z-index: 20;
@@ -160,6 +167,7 @@ const band = coverMode === "band" && picture;
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
+      [data-slot="post-cover"][data-cover-mode="band"],
       [data-post-cover-media],
       [data-post-cover-strip] {
         animation-timing-function: linear;
@@ -174,12 +182,45 @@ const band = coverMode === "band" && picture;
       [data-post-cover-strip] {
         animation-name: post-cover-strip;
       }
+      [data-slot="post-cover"][data-cover-mode="band"] {
+        animation-name: post-cover-ground;
+      }
+      /* Pinned, the strip's glass runs up under the nav and the nav's own glass
+         clears: one blurred surface, no seam where two blurs would meet. */
+      html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"]) {
+        animation: post-nav-clear linear both;
+        animation-timeline: --post-cover;
+        animation-range: exit 55% exit 100%;
+      }
     }
   }
 
   @keyframes post-cover-drift {
+    55% {
+      opacity: 1;
+    }
     to {
+      opacity: 0;
       transform: translateY(calc(var(--cover-travel) / 2));
+    }
+  }
+
+  /* Pinned, the band is clear: the nav and the title strip are one glass over the body. */
+  @keyframes post-cover-ground {
+    0%,
+    55% {
+      background-color: var(--background);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
+  @keyframes post-nav-clear {
+    to {
+      background-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
   }
 

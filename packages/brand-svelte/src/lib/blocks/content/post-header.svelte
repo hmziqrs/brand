@@ -88,7 +88,7 @@
 </header>
 {#if band}
 	<div data-post-cover-sentinel aria-hidden="true" class="mt-10 md:mt-16"></div>
-	<figure data-slot="post-cover" data-cover-mode="band" data-line-art-host class="border-y border-border bg-background">
+	<figure data-slot="post-cover" data-cover-mode="band" data-line-art-host class="border-y border-border">
 		<div class="absolute inset-0 overflow-clip">
 			<div data-post-cover-media class="absolute inset-0">
 				{#if cover}
@@ -107,9 +107,11 @@
 				{/if}
 			</div>
 		</div>
-		<div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background">
-			<div class="mx-auto flex h-(--cover-keep) w-full max-w-[82rem] items-center px-6">
-				<p class="truncate text-sm font-medium text-foreground">{title}</p>
+		<div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background/40 backdrop-blur-md backdrop-saturate-150">
+			<div class="h-(--cover-keep) w-full">
+				<div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
+					<p class="truncate text-sm font-medium text-foreground">{title}</p>
+				</div>
 			</div>
 		</div>
 	</figure>
@@ -121,6 +123,9 @@
 		--cover-keep: 3.5rem;
 		--cover-travel: calc(var(--cover-h) - var(--cover-keep));
 		--post-pin: var(--cover-keep);
+	}
+	/* Scoped at the root so the sticky nav can follow the band too. */
+	:global(html:has([data-slot="post-cover"][data-cover-mode="band"])) {
 		timeline-scope: --post-cover;
 	}
 	@media (min-width: 768px) {
@@ -141,6 +146,7 @@
 	}
 
 	[data-slot="post-cover"][data-cover-mode="band"] {
+		background-color: var(--background);
 		position: sticky;
 		top: calc(var(--nav-h, 0px) - var(--cover-travel));
 		z-index: 20;
@@ -153,6 +159,7 @@
 
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {
+			[data-slot="post-cover"][data-cover-mode="band"],
 			[data-post-cover-media],
 			[data-post-cover-strip] {
 				animation-timing-function: linear;
@@ -167,12 +174,45 @@
 			[data-post-cover-strip] {
 				animation-name: post-cover-strip;
 			}
+			[data-slot="post-cover"][data-cover-mode="band"] {
+				animation-name: post-cover-ground;
+			}
+			/* Pinned, the strip's glass runs up under the nav and the nav's own glass
+			   clears: one blurred surface, no seam where two blurs would meet. */
+			:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"])) {
+				animation: -global-post-nav-clear linear both;
+				animation-timeline: --post-cover;
+				animation-range: exit 55% exit 100%;
+			}
 		}
 	}
 
 	@keyframes post-cover-drift {
+		55% {
+			opacity: 1;
+		}
 		to {
+			opacity: 0;
 			transform: translateY(calc(var(--cover-travel) / 2));
+		}
+	}
+
+	/* Pinned, the band is clear: the nav and the title strip are one glass over the body. */
+	@keyframes post-cover-ground {
+		0%,
+		55% {
+			background-color: var(--background);
+		}
+		100% {
+			background-color: transparent;
+		}
+	}
+
+	@keyframes -global-post-nav-clear {
+		to {
+			background-color: transparent;
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
 		}
 	}
 
