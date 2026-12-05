@@ -46,23 +46,27 @@
 	const coverWidth = $derived(cover ? (cover.width ?? (typeof cover.src === "string" ? 1200 : cover.src.width)) : undefined);
 	const coverHeight = $derived(cover ? (cover.height ?? (typeof cover.src === "string" ? 675 : cover.src.height)) : undefined);
 
-	// The band is pinned exactly while it sits at its sticky offset: below it, it
-	// is still travelling up; above it, the end of its stage is pulling it away.
-	// Read on scroll (one rAF a frame), written only on change.
+	// Below its sticky offset the band is still travelling up; at it, it is
+	// pinned; above it, the end of its stage is pulling it away. The band keeps
+	// its pinned look (glass strip, title, no picture) from the pin on, so it
+	// leaves as the bar it became; the nav's glass hands over only while it sits
+	// at the offset. Read on scroll (one rAF a frame), written only on change.
 	let bandEl = $state<HTMLElement>();
-	let pinned = $state(false);
+	let reached = $state(false);
 	$effect(() => {
 		const el = bandEl;
 		if (!el) return;
 		const root = document.documentElement;
 		let frame = 0;
+		let pinned: boolean | undefined;
 		const update = () => {
 			frame = 0;
 			const offset = parseFloat(getComputedStyle(el).top) || 0;
-			const next = Math.abs(el.getBoundingClientRect().top - offset) < 1;
-			if (next === pinned) return;
-			pinned = next;
-			root.toggleAttribute("data-post-band-pinned", next);
+			const top = el.getBoundingClientRect().top;
+			const nextReached = top <= offset + 1;
+			const nextPinned = nextReached && top >= offset - 1;
+			if (nextReached !== reached) reached = nextReached;
+			if (nextPinned !== pinned) root.toggleAttribute("data-post-band-pinned", (pinned = nextPinned));
 		};
 		const schedule = () => {
 			if (!frame) frame = requestAnimationFrame(update);
@@ -120,7 +124,7 @@
 </header>
 {#if band}
 	<div data-post-cover-sentinel aria-hidden="true" class="mt-10 md:mt-16"></div>
-	<figure bind:this={bandEl} data-slot="post-cover" data-cover-mode="band" data-pinned={pinned ? "" : undefined} data-line-art-host class="border-y border-border">
+	<figure bind:this={bandEl} data-slot="post-cover" data-cover-mode="band" data-pinned={reached ? "" : undefined} data-line-art-host class="border-y border-border">
 		<div class="absolute inset-0 overflow-clip">
 			<div data-post-cover-media class="absolute inset-0">
 				{#if cover}
