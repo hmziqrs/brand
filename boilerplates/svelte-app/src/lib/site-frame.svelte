@@ -3,7 +3,6 @@
 	import type { Snippet } from 'svelte';
 	import NavBar from '$brand/components/nav-bar.svelte';
 	import HeatFooter from '$brand/blocks/sections/heat-footer.svelte';
-	import ThemeToggle from '#lib/theme-toggle.svelte';
 	import { announcement, footerColumns, footerSocials, navLinks, site } from '#lib/example.js';
 
 	let { children }: { children: Snippet } = $props();
@@ -23,9 +22,7 @@
 		{announcement}
 		size="wide"
 		sticky
-	>
-		{#snippet extra()}<ThemeToggle />{/snippet}
-	</NavBar>
+	/>
 	<main class="flex-1">{@render children()}</main>
 	<HeatFooter
 		site={site.name}
@@ -35,7 +32,7 @@
 		command={site.install}
 		status={{ label: 'Latest release 0.4.0', href: '/changelog' }}
 		socials={footerSocials}
-		legal="© 2026 example · MIT licensed"
+		legal="© 2026 example. MIT licensed."
 		aside="Example footer"
 	/>
 </div>

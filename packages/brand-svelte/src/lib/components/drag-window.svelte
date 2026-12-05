@@ -52,7 +52,7 @@
 			ondblclick={() => ((x = 0), (y = 0))}
 			class={cn("relative flex h-11 items-center border-b border-foreground/10 px-4 select-none", drag && "cursor-grab touch-none active:cursor-grabbing")}
 		>
-			<span aria-hidden="true" class="flex gap-2"><i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow"></i><i class="size-3 rounded-full bg-green"></i></span>
+			<span aria-hidden="true" class="flex gap-2"><i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow-fill"></i><i class="size-3 rounded-full bg-green"></i></span>
 			<span class="absolute inset-x-20 truncate text-center font-mono text-sm text-foreground/75 sm:inset-x-24">{title}</span>
 			{#if drag}<span class="ml-auto inline-flex items-center gap-2 font-mono text-xs text-foreground/70"><Move class="lucide size-4" /><span class="hidden sm:inline">drag</span></span>{/if}
 		</div>

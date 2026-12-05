@@ -48,7 +48,7 @@ export const footerColumns: FooterColumn[] = [
 		links: [
 			{ label: 'Introduction', href: '/docs/introduction' },
 			{ label: 'Installation', href: '/docs/installation' },
-			{ label: 'Quick Start', href: '/docs/quick-start' },
+			{ label: 'Quick start', href: '/docs/quick-start' },
 			{ label: 'Pricing', href: '/pricing' }
 		]
 	},
@@ -72,9 +72,9 @@ export const footerColumns: FooterColumn[] = [
 ];
 
 export const footerSocials = [
-	{ label: 'GitHub', href: 'https://github.com' },
-	{ label: 'X', href: 'https://x.com' },
-	{ label: 'RSS', href: '/blog' }
+	{ label: 'GitHub', href: 'https://github.com/example' },
+	{ label: 'X', href: 'https://x.com/example' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/example' }
 ];
 
 export const landing = {

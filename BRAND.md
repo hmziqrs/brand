@@ -281,6 +281,7 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --orange-ink: oklch(0.42 0.11 48);
   --orange-display: oklch(0.66 0.18 48);
   --yellow: oklch(0.53 0.11 75);
+  --yellow-fill: oklch(0.82 0.16 85);
   --green: oklch(0.51 0.14 150);
   --teal: oklch(0.515 0.09 185);
   --blue: oklch(0.53 0.175 255);
@@ -297,6 +298,7 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --orange-ink: var(--orange);
   --orange-display: var(--orange);
   --yellow: oklch(0.8 0.14 85);
+  --yellow-fill: var(--yellow);
   --green: oklch(0.75 0.15 150);
   --teal: oklch(0.75 0.12 185);
   --blue: oklch(0.72 0.15 255);
@@ -304,6 +306,15 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --pink: oklch(0.73 0.16 350);
   --band: oklch(0.205 0 0);
   --on-orange: oklch(0.145 0 0);
+}
+
+/* Depth follows the page's mode, so a dark island on a light page keeps the light shadow. */
+:root {
+  --elevation-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+:root.dark {
+  --elevation-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
 }
 
 /*
@@ -399,7 +410,7 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --radius-pill: calc(infinity * 1px);
 
   --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-overlay: var(--elevation-overlay);
   --shadow: var(--shadow-raised);
   --shadow-2xs: var(--shadow-raised);
   --shadow-xs: var(--shadow-raised);
@@ -485,6 +496,7 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --color-red: var(--red);
   --color-orange: var(--orange);
   --color-yellow: var(--yellow);
+  --color-yellow-fill: var(--yellow-fill);
   --color-green: var(--green);
   --color-teal: var(--teal);
   --color-blue: var(--blue);

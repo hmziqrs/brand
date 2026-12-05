@@ -1,7 +1,7 @@
 ---
 import Badge from "#brand/starwind/badge/Badge.astro";
 import { type } from "@hmziq/brand-core/recipes";
-import type { Use } from "../../lib/type-usage";
+import type { Allowance, Status, Use } from "../../lib/type-usage";
 import UsesList from "./uses-list.astro";
 
 interface Props {
@@ -10,33 +10,46 @@ interface Props {
   specimenStyle: string;
   specimenClass?: string;
   specimen: string;
-  defined?: boolean;
-  onScale?: boolean;
+  swatch?: "box" | "bar";
+  status?: Status;
+  allowances?: Allowance[];
+  offCount?: number;
   componentCount: number;
   demoCount: number;
   count: number;
   uses: Use[];
 }
 
-const { name, value, specimenStyle, specimenClass, specimen, defined, onScale, componentCount, demoCount, count, uses } = Astro.props;
+const { name, value, specimenStyle, specimenClass, specimen, swatch, status, allowances = [], offCount = 0, componentCount, demoCount, count, uses } = Astro.props;
 const boxed = specimenStyle.includes("cqw");
 const hidden = [componentCount === 0 && "group-data-[scope=component]/scope:hidden", demoCount === 0 && "group-data-[scope=demo]/scope:hidden"];
+const why: Record<Allowance, string> = {
+  geometry: "Recipe geometry (em, cqw, pt or %)",
+  ignored: "Excepted with brand-check-ignore",
+  stock: "Stock ui alias",
+  reset: "Reset value",
+  hairline: "1px margin or gap",
+  variable: "Reads a variable",
+};
 ---
 
-<li class:list={["border-t py-6", hidden]}>
+<li class:list={["border-t py-6", hidden]} data-token-status={status}>
   <div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12">
   <div class:list={["min-w-0 overflow-hidden", boxed && "@container w-80 max-w-full rounded-card p-4 ring-1 ring-foreground/10"]}>
-    <p class:list={["break-words", specimenClass]} style={specimenStyle}>{specimen}</p>
+    {swatch === "box" && <div class="size-16 bg-card ring-1 ring-foreground/10" style={specimenStyle} />}
+    {swatch === "bar" && <div class="h-4 max-w-full rounded-pill bg-primary" style={specimenStyle} />}
+    {!swatch && <p class:list={["break-words", specimenClass]} style={specimenStyle}>{specimen}</p>}
     {boxed && <p class:list={[type.small, "mt-3"]}>Sized against a 288px container.</p>}
   </div>
   <div class="min-w-0">
     <code class="font-mono text-sm break-all text-foreground">{name}</code>
     {value && <p class="mt-1 text-sm break-words text-muted-foreground">{value}</p>}
     {
-      (onScale !== undefined || defined === false) && (
+      status && (
         <div class="mt-3 flex flex-wrap gap-2">
-          {onScale !== undefined && <Badge variant={onScale ? "success" : "warning"}>{onScale ? "On the scale" : "Off the scale"}</Badge>}
-          {defined === false && <Badge variant="outline">Not a theme token</Badge>}
+          {status === "scale" && <Badge variant="success">On the scale</Badge>}
+          {status === "off" && <Badge variant="warning">Off the scale · {offCount}</Badge>}
+          {allowances.map((allowance) => <Badge variant="outline">{why[allowance]}</Badge>)}
         </div>
       )
     }
@@ -45,5 +58,5 @@ const hidden = [componentCount === 0 && "group-data-[scope=component]/scope:hidd
     </p>
   </div>
   </div>
-  <UsesList uses={uses} />
+  {count > 0 && <UsesList uses={uses} />}
 </li>

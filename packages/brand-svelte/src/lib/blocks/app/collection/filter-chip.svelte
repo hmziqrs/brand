@@ -91,7 +91,7 @@
 			<span class="truncate">{active ? summary : label}</span>
 		</summary>
 		<div
-			class="absolute top-full left-0 z-20 mt-2 w-52 rounded-overlay border border-border bg-popover p-2 shadow-none max-sm:fixed max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:z-50 max-sm:mt-0 max-sm:w-auto"
+			class="absolute top-full left-0 z-20 mt-2 w-52 rounded-overlay border border-border bg-popover p-2 shadow-overlay max-sm:fixed max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:z-50 max-sm:mt-0 max-sm:w-auto"
 			data-filter-popover
 		>
 			{#if search}
@@ -156,7 +156,7 @@
 		<a
 			href={removeHref}
 			aria-label={`Remove ${label} filter`}
-			class="inline-flex items-center rounded-l-none border border-primary/60 bg-primary/10 px-2 text-primary outline-none transition-colors hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="inline-flex items-center rounded-l-none rounded-r-control border border-primary/60 bg-primary/10 px-2 text-primary outline-none transition-colors hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			<X class="lucide" aria-hidden="true" />
 		</a>

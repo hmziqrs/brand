@@ -15,7 +15,7 @@ export const comboboxClear = tv({
 
 export const comboboxContent = tv({
   base: [
-    "bg-popover text-popover-foreground z-50 min-w-[8rem] overflow-hidden rounded-md border shadow-md",
+    "bg-popover text-popover-foreground z-50 min-w-[8rem] overflow-hidden rounded-overlay border shadow-overlay",
     "data-[state=open]:animate-in fade-in zoom-in-95 outline-none",
     "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out zoom-out-95",
     "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",

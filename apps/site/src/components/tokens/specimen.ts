@@ -1,5 +1,5 @@
 import themeCss from "@hmziq/brand-core/theme.css?raw";
-import type { TokenKind } from "../../lib/type-usage";
+import { brandScale, type TokenKind } from "../../lib/type-usage";
 
 const themeVar = (name: string): string | undefined => themeCss.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1].trim();
 
@@ -18,7 +18,6 @@ const namedSizes: Record<string, [string, string]> = {
   "8xl": ["6rem", "1"],
   "9xl": ["8rem", "1"],
 };
-const themeSizes = ["section", "headline", "title", "figure", "display"];
 const namedWeights: Record<string, string> = {
   thin: "100",
   extralight: "200",
@@ -39,13 +38,7 @@ const namedFamilies: Record<string, string> = {
   serif: 'ui-serif, Georgia, Cambria, "Times New Roman", serif',
 };
 
-export const scaleOrder: Record<TokenKind, string[]> = {
-  size: [...["xs", "sm", "base", "lg", "xl"].map((s) => `text-${s}`), ...themeSizes.map((s) => `text-${s}`), ...["2xl", "3xl", "4xl", "5xl", "6xl", "7xl", "8xl", "9xl"].map((s) => `text-${s}`)],
-  weight: ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black"].map((s) => `font-${s}`),
-  tracking: Object.keys(namedTracking).map((s) => `tracking-${s}`),
-  leading: Object.keys(namedLeading).map((s) => `leading-${s}`),
-  family: ["sans", "heading", "mono", "serif"].map((s) => `font-${s}`),
-};
+export const scaleOrder: Record<TokenKind, string[]> = brandScale;
 
 const arbitrary = (token: string): string | undefined => {
   const bracket = token.match(/-\[(.+)\]$/);
@@ -76,7 +69,7 @@ export function styleFor(kind: TokenKind, token: string, value: string): Record<
     const name = suffix(token, "text-");
     const named = namedSizes[name];
     if (named) return { "font-size": named[0], "line-height": named[1] };
-    if (themeSizes.includes(name)) {
+    if (themeVar(`text-${name}`)) {
       return {
         "font-size": themeVar(`text-${name}`) ?? clampIn(value) ?? `var(--text-${name})`,
         "line-height": themeVar(`text-${name}--line-height`) ?? "1.1",
@@ -85,6 +78,20 @@ export function styleFor(kind: TokenKind, token: string, value: string): Record<
     }
     const size = arbitrary(token) ?? clampIn(value) ?? firstLength(value);
     return size ? { "font-size": size, "line-height": "1.15" } : {};
+  }
+  if (kind === "radius") {
+    const name = token.replace(/^rounded-?/, "");
+    const radius = arbitrary(token) ?? ({ none: "0", full: "9999px" } as Record<string, string>)[name] ?? `var(--radius-${name || "sm"})`;
+    return { "border-radius": radius };
+  }
+  if (kind === "shadow") {
+    const name = token.replace(/^shadow-?/, "");
+    return { "box-shadow": name === "none" ? "none" : (arbitrary(token) ?? `var(--shadow-${name || "sm"})`) };
+  }
+  if (kind === "spacing") {
+    const length = token.match(/^\[(-?[\d.]+(?:px|rem|em|%))\]$/)?.[1];
+    const width = token === "px" ? "1px" : /^\d/.test(token) ? `calc(${themeVar("spacing") ?? "0.25rem"} * ${token})` : (length ?? "0");
+    return { width };
   }
   if (kind === "weight") {
     const weight = namedWeights[suffix(token, "font-")] ?? arbitrary(token) ?? firstNumber(value);

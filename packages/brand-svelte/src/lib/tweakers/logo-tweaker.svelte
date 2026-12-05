@@ -255,7 +255,8 @@
 
 {#snippet signatureView()}
 	<div class="@container overflow-hidden border-t pt-12">
-		{@render wordmarkPart("block pb-[0.2em] text-[33cqw]", { letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
+		<!-- brand-check-ignore-next-line scale -->
+		{@render wordmarkPart("block pb-[0.2em] text-[33cqw] leading-[0.74]", { letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
 	</div>
 {/snippet}
 

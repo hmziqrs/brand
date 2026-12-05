@@ -34,7 +34,7 @@ export const dropdownCheckboxItemIndicator = tv({
 
 export const dropdownContent = tv({
   base: [
-    "bg-popover text-popover-foreground z-50 min-w-[9rem] overflow-x-hidden overflow-y-auto rounded-md border p-1 shadow-md",
+    "bg-popover text-popover-foreground z-50 min-w-[9rem] overflow-x-hidden overflow-y-auto rounded-overlay border p-1 shadow-overlay",
     "data-[state=open]:animate-in fade-in zoom-in-95 outline-none",
     "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out zoom-out-95",
     "data-[side=bottom]:slide-in-from-top-2 data-[side=bottom]:slide-out-to-top-2 data-[side=top]:slide-in-from-bottom-2 data-[side=top]:slide-out-to-bottom-2",

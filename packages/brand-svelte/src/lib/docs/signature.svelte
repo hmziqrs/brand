@@ -47,7 +47,8 @@
 	</ul>
 </div>`,
 		signature: `<div class="@container max-w-3xl overflow-hidden border-t pt-12">
-	<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw]" />
+	<!-- brand-check-ignore-next-line scale -->
+	<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
 </div>`,
 		marker: `<ul class="flex flex-col gap-2">
 	<li class="flex items-center gap-3">
@@ -168,7 +169,8 @@
 	<p>Every footer ends with a giant <code>hmziq■</code> that fills the width.</p>
 	<DocsPreview story="Footer" code={code.signature}>
 		<div class="@container max-w-3xl overflow-hidden border-t pt-12">
-			<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw]" />
+			<!-- brand-check-ignore-next-line scale -->
+			<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
 		</div>
 	</DocsPreview>
 

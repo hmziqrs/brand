@@ -40,4 +40,7 @@ export const measure = "max-w-[46rem]"
 export const rail = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16"
 
 /** Icon sizes on the 4px grid: logos and line icons size-4, tiles and lone icons size-5. */
+/** The footer signature's font size: fits the name and its square to the container width (cqw), never above 33cqw. */
+export const signatureSize = (name: string): string => `${Math.min(33, 100 / (0.52 * name.length + 0.43)).toFixed(2)}cqw`
+
 export const iconSize = { logo: "size-4", line: "size-4", tile: "size-5", lone: "size-5" } as const

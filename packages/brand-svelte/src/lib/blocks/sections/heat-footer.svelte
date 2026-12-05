@@ -56,7 +56,7 @@
 		<Container size="wide" class="relative -mt-[clamp(52px,9.6vw,136px)]">
 			<FitWordmark name={site} max={250} />
 		</Container>
-		<Container size="wide" class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-8 pb-12 font-mono text-xs">
+		<Container size="wide" class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-8 pb-12 text-sm">
 			<span class="text-muted-foreground">{legal}{#if aside}{` · ${aside}`}{/if}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 			{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}
 		</Container>

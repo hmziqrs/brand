@@ -7,17 +7,22 @@ interface Props {
 }
 
 const { uses } = Astro.props;
+const limit = 60;
 const hide = {
   component: "group-data-[scope=demo]/scope:hidden",
   demo: "group-data-[scope=component]/scope:hidden",
 };
+const components = uses.filter((use) => use.scope === "component");
+const demos = uses.filter((use) => use.scope === "demo");
+const shown = [...components.slice(0, limit), ...demos.slice(0, limit)];
+const more = { component: Math.max(0, components.length - limit), demo: Math.max(0, demos.length - limit) };
 ---
 
 <details class="mt-4">
   <summary class:list={[type.label, "cursor-pointer select-none hover:text-foreground"]}>Where it's used ({uses.length})</summary>
   <ul class="mt-3 max-h-96 overflow-y-auto border-t">
     {
-      uses.map((use) => (
+      shown.map((use) => (
         <li data-scope={use.scope} class:list={["grid gap-1 border-b py-3 md:grid-cols-2 md:gap-6", hide[use.scope]]}>
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <a href={use.source} class="font-mono text-xs break-all text-foreground underline-offset-4 hover:text-primary hover:underline">
@@ -34,5 +39,10 @@ const hide = {
         </li>
       ))
     }
+    {(["component", "demo"] as const).filter((scope) => more[scope] > 0).map((scope) => (
+      <li class:list={[type.small, "py-3", hide[scope]]}>
+        {more[scope]} more in {scope === "component" ? "components" : "demos"}
+      </li>
+    ))}
   </ul>
 </details>

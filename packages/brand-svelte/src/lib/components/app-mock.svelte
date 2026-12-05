@@ -54,7 +54,7 @@
 {:else if kind === "desktop"}
 	<div data-slot="app-mock" data-kind={kind} aria-hidden="true" class={cn("w-full overflow-hidden rounded-card border border-border bg-card", shadow, className)}>
 		<div class="flex h-8 items-center gap-2 border-b border-border px-3">
-			<span class="size-3 rounded-full bg-red"></span><span class="size-3 rounded-full bg-yellow"></span><span class="size-3 rounded-full bg-green"></span>
+			<span class="size-3 rounded-full bg-red"></span><span class="size-3 rounded-full bg-yellow-fill"></span><span class="size-3 rounded-full bg-green"></span>
 			<span class="ml-3 text-xs font-medium text-foreground">{title ?? "Ledgerline"}</span>
 		</div>
 		<div class="grid grid-cols-[110px_1fr]">

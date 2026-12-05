@@ -11,13 +11,16 @@ export type Use = {
   source: string;
   preview?: { label: string; href: string };
 };
-export type TokenKind = "size" | "weight" | "tracking" | "leading" | "family";
+export type TokenKind = "size" | "weight" | "tracking" | "leading" | "family" | "radius" | "shadow" | "spacing";
+export type Status = "scale" | "allowed" | "off";
+export type Allowance = "geometry" | "ignored" | "stock" | "reset" | "hairline" | "variable";
 export type TokenRow = {
   kind: TokenKind;
   token: string;
   value: string;
-  defined: boolean;
-  onScale: boolean;
+  status: Status;
+  allowances: Allowance[];
+  offCount: number;
   count: number;
   componentCount: number;
   demoCount: number;
@@ -38,7 +41,7 @@ export type TypeUsage = {
   generatedFrom: string[];
   rows: TokenRow[];
   combos: Combo[];
-  totals: { files: number; elements: number };
+  totals: { files: number; elements: number; off: number };
 };
 
 type Piece = {
@@ -51,7 +54,7 @@ type Piece = {
   astroFile?: string;
 };
 type Root = { dir: string; scope: Scope };
-type Element = { line: number; classes: string; tokens: Map<TokenKind, string[]> };
+type Element = { line: number; lastLine: number; classes: string; tokens: Map<TokenKind, [token: string, utility: string][]> };
 type Preview = Use["preview"];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../../..");
@@ -70,9 +73,22 @@ const roots: Root[] = [
   { dir: "boilerplates/astro-app/src", scope: "demo" },
   { dir: "apps/site/src", scope: "demo" },
 ];
-const excluded = ["apps/site/src/lib/type-usage.ts", "apps/site/src/pages/tokens/"];
+const excluded = ["apps/site/src/lib/type-usage.ts", "apps/site/src/pages/tokens/", "apps/site/src/components/tokens/"];
+const stockUi = ["packages/brand-astro/src/starwind/", "packages/brand-svelte/src/lib/ui/"];
 const extensions = [".svelte", ".astro", ".ts", ".css"];
-const kinds: TokenKind[] = ["size", "weight", "leading", "tracking", "family"];
+const kinds: TokenKind[] = ["size", "weight", "leading", "tracking", "family", "radius", "shadow", "spacing"];
+const spacingSteps = ["0", "1", "2", "3", "4", "6", "8", "12", "16", "24", "32"];
+
+export const brandScale: Record<TokenKind, string[]> = {
+  size: ["xs", "sm", "code", "base", "body", "lg", "lede", "xl", "section", "headline", "title", "figure", "display"].map((s) => "text-" + s),
+  weight: ["normal", "medium", "semibold"].map((s) => "font-" + s),
+  leading: ["leading-none"],
+  tracking: [],
+  family: ["sans", "heading", "mono"].map((s) => "font-" + s),
+  radius: ["button", "control", "card", "overlay", "pill"].map((s) => "rounded-" + s),
+  shadow: ["none", "raised", "overlay"].map((s) => "shadow-" + s),
+  spacing: spacingSteps,
+};
 
 const px = (rem: number) => +(rem * 16).toFixed(2);
 const tailwindSizes: Record<string, [number, string]> = {
@@ -90,7 +106,6 @@ const tailwindSizes: Record<string, [number, string]> = {
   "8xl": [6, "1"],
   "9xl": [8, "1"],
 };
-const brandSizes = ["xs", "sm", "base", "lg", "xl"];
 const tailwindWeights: Record<string, number> = {
   thin: 100,
   extralight: 200,
@@ -102,7 +117,6 @@ const tailwindWeights: Record<string, number> = {
   extrabold: 800,
   black: 900,
 };
-const brandWeights = ["light", "normal", "medium", "semibold"];
 const tailwindTracking: Record<string, string> = {
   tighter: "-0.05em",
   tight: "-0.025em",
@@ -130,11 +144,17 @@ type Theme = {
   weights: Map<string, { dark?: string; light?: string }>;
   tracking: Map<string, string>;
   fonts: Map<string, string>;
+  radii: Map<string, string>;
+  shadows: Map<string, string>;
+  spacing: string;
 };
 
 function readTheme(): Theme {
   const css = readFileSync(join(root, "packages/brand-core/theme.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  const theme: Theme = { sizes: new Map(), weights: new Map(), tracking: new Map(), fonts: new Map() };
+  const theme: Theme = { sizes: new Map(), weights: new Map(), tracking: new Map(), fonts: new Map(), radii: new Map(), shadows: new Map(), spacing: "0.25rem" };
+  for (const [, name, value] of css.matchAll(/--radius-([a-z0-9]+):\s*([^;]+);/g)) theme.radii.set(name, value.trim());
+  for (const [, name, value] of css.matchAll(/--shadow-([a-z0-9]+):\s*([^;]+);/g)) theme.shadows.set(name, value.trim());
+  theme.spacing = css.match(/--spacing:\s*([^;]+);/)?.[1].trim() ?? theme.spacing;
   for (const [, name, prop, value] of css.matchAll(/--text-([a-z0-9]+)(--line-height|--letter-spacing)?:\s*([^;]+);/g)) {
     if (name === "color") continue;
     const entry = theme.sizes.get(name) ?? { size: "" };
@@ -180,8 +200,17 @@ function sizeValue(raw: string): string {
   return value;
 }
 
+const rhythm = /^-?(?:p|px|py|ps|pe|pt|pr|pb|pl|m|mx|my|ms|me|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y)-(\d*\.?\d+|px|\[[^\]]+\]|\([^)]+\))$/;
+const side = "(?:-(?:t|b|l|r|s|e|tl|tr|bl|br|ss|se|es|ee))?";
+const rounded = new RegExp("^rounded" + side + "(?:-(.+))?$");
+
 function classify(utility: string): [TokenKind, string][] {
   const u = utility.replace(/^!|!$/g, "");
+  const step = u.match(rhythm);
+  if (step) return [["spacing", step[1]]];
+  const corner = u.match(rounded);
+  if (corner) return [["radius", corner[1] ? "rounded-" + corner[1] : "rounded"]];
+  if (/^shadow(?:-[\w[(].*)?$/.test(u)) return [["shadow", u]];
   let m = u.match(/^text-([a-z0-9]+)(?:\/(.+))?$/);
   if (m && (m[1] in tailwindSizes || theme.sizes.has(m[1]))) {
     const out: [TokenKind, string][] = [["size", "text-" + m[1]]];
@@ -224,25 +253,26 @@ const utilityShape = (token: string) =>
 
 function parseElement(text: string): Element | undefined {
   const classes = text.trim().split(/\s+/).filter(Boolean);
-  if (!classes.length) return undefined;
-  const tokens = new Map<TokenKind, string[]>();
+  if (!classes.length || (classes.length === 1 && !/[-[]/.test(classes[0]))) return undefined;
+  const tokens = new Map<TokenKind, [string, string][]>();
   const typographic: string[] = [];
   for (const cls of classes) {
     const found = classify(stripVariants(cls));
     if (!found.length) continue;
     typographic.push(cls);
+    const utility = stripVariants(cls).replace(/^!|!$/g, "");
     for (const [kind, token] of found) {
       const list = tokens.get(kind) ?? [];
       const variant = cls !== stripVariants(cls);
-      if (list.includes(token)) continue;
-      if (variant) list.push(token);
-      else list.unshift(token);
+      if (list.some(([seen]) => seen === token)) continue;
+      if (variant) list.push([token, utility]);
+      else list.unshift([token, utility]);
       tokens.set(kind, list);
     }
   }
   if (!typographic.length) return undefined;
   if (classes.filter(utilityShape).length / classes.length < 0.75) return undefined;
-  return { line: 0, classes: typographic.join(" "), tokens };
+  return { line: 0, lastLine: 0, classes: typographic.join(" "), tokens };
 }
 
 function blank(text: string, pattern: RegExp): string {
@@ -275,7 +305,7 @@ function extract(file: string, raw: string): Element[] {
   const elements: Element[] = [];
   const push = (start: number, classes: string) => {
     const element = parseElement(classes);
-    if (element) elements.push({ ...element, line: lineAt(text, start) });
+    if (element) elements.push({ ...element, line: lineAt(text, start), lastLine: lineAt(text, start + classes.length) });
   };
   if (file.endsWith(".css")) {
     for (const m of text.matchAll(/@apply\s+([^;}]+)/g)) push(m.index ?? 0, m[1]);
@@ -417,71 +447,136 @@ function previewFor(file: string): Preview {
   return undefined;
 }
 
-function tokenValue(kind: TokenKind, token: string): { value: string; defined: boolean; onScale: boolean } {
+const remPx = (value: string): string => {
+  const length = lengthPx(value);
+  return length === undefined ? value : length + "px / " + value;
+};
+
+function tokenValue(kind: TokenKind, token: string): string {
   const arbitrary = /\[.+\]|\(.+\)/.test(token);
   if (kind === "size") {
     const name = token.slice("text-".length);
-    if (arbitrary) return { value: sizeValue(name.slice(1, -1)), defined: false, onScale: false };
+    if (arbitrary) return sizeValue(name.slice(1, -1));
     const themed = theme.sizes.get(name);
     if (themed) {
       const parts = [sizeValue(themed.size)];
       if (themed.lineHeight) parts.push("leading " + themed.lineHeight);
       if (themed.tracking) parts.push("tracking " + themed.tracking);
-      return { value: parts.join(" · "), defined: true, onScale: true };
+      return parts.join(" · ");
     }
     const [rem, lineHeight] = tailwindSizes[name];
-    return {
-      value: px(rem) + "px / " + rem + "rem · leading " + lineHeight,
-      defined: true,
-      onScale: brandSizes.includes(name),
-    };
+    return px(rem) + "px / " + rem + "rem · leading " + lineHeight;
   }
   if (kind === "weight") {
     const name = token.slice("font-".length);
-    if (arbitrary) return { value: name.slice(1, -1).replace(/^weight:/, ""), defined: false, onScale: false };
+    if (arbitrary) return name.slice(1, -1).replace(/^weight:/, "");
     const themed = theme.weights.get(name);
-    const value = themed?.dark && themed.light ? themed.dark + " dark · " + themed.light + " light" : String(tailwindWeights[name]);
-    return { value, defined: true, onScale: brandWeights.includes(name) };
+    return themed?.dark && themed.light ? themed.dark + " dark · " + themed.light + " light" : String(tailwindWeights[name]);
   }
   if (kind === "tracking") {
     const negative = token.startsWith("-");
     const name = token.replace(/^-?tracking-/, "");
     const value = arbitrary ? name.slice(1, -1) : (theme.tracking.get(name) ?? tailwindTracking[name] ?? "unknown");
-    return {
-      value: negative ? "-(" + value + ")" : value,
-      defined: !arbitrary && value !== "unknown",
-      onScale: !arbitrary && theme.tracking.has(name),
-    };
+    return negative ? "-(" + value + ")" : value;
   }
   if (kind === "leading") {
     const name = token.slice("leading-".length);
-    if (arbitrary) return { value: name.slice(1, -1), defined: false, onScale: false };
-    if (name in tailwindLeading) return { value: tailwindLeading[name], defined: true, onScale: true };
+    if (arbitrary) return name.slice(1, -1);
+    if (name in tailwindLeading) return tailwindLeading[name];
     const n = Number(name);
-    return Number.isFinite(n)
-      ? { value: px(n * 0.25) + "px / " + n * 0.25 + "rem", defined: true, onScale: false }
-      : { value: "unknown", defined: false, onScale: false };
+    return Number.isFinite(n) ? px(n * 0.25) + "px / " + n * 0.25 + "rem" : "unknown";
+  }
+  if (kind === "radius") {
+    const name = token.replace(/^rounded-?/, "");
+    if (arbitrary) return name.slice(1, -1).replace(/_/g, " ");
+    if (name === "none") return "0";
+    if (name === "full") return "9999px";
+    const value = theme.radii.get(name || "sm");
+    if (!value) return "unknown";
+    const role = value.match(/^var\(--radius-([a-z]+)\)$/)?.[1];
+    return role ? "alias of rounded-" + role + " · " + (theme.radii.get(role) ?? "") : value.includes("infinity") ? "fully round" : remPx(value);
+  }
+  if (kind === "shadow") {
+    const name = token.replace(/^shadow-?/, "");
+    if (arbitrary) return name.slice(1, -1).replace(/_/g, " ");
+    if (name === "none") return "none";
+    const value = theme.shadows.get(name) ?? (name ? undefined : "var(--shadow-raised)");
+    const role = value?.match(/^var\(--shadow-([a-z]+)\)$/)?.[1];
+    return role ? "alias of shadow-" + role : (value ?? "not a theme shadow");
+  }
+  if (kind === "spacing") {
+    if (arbitrary) return token.slice(1, -1).replace(/_/g, " ");
+    if (token === "px") return "1px";
+    const unit = Number(theme.spacing.replace(/rem$/, ""));
+    const rem = +(Number(token) * unit).toFixed(4);
+    return px(rem) + "px / " + rem + "rem";
   }
   const name = token.slice("font-".length);
-  if (arbitrary) return { value: name.slice(1, -1).replace(/_/g, " "), defined: false, onScale: false };
-  const themed = theme.fonts.get(name);
-  return {
-    value: themed ?? tailwindFamilies[name] ?? "unknown",
-    defined: true,
-    onScale: themed !== undefined,
-  };
+  if (arbitrary) return name.slice(1, -1).replace(/_/g, " ");
+  return theme.fonts.get(name) ?? tailwindFamilies[name] ?? "unknown";
 }
 
-const theme = readTheme();
+const geometry = (value: string): boolean => /\d(?:em|cqw|cqi|cqh|pt|%)(?![\w])/.test(value.replace(/rem/g, ""));
+const stockRadius = /^rounded(?:-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)|-\[.*var\(--radius-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)\).*\])?$/;
+const stockShadow = /^shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?$/;
+
+function verdict(kind: TokenKind, token: string, utility: string, file: string): { status: Status; allowance?: Allowance } {
+  if (brandScale[kind].includes(token)) return { status: "scale" };
+  const off = { status: "off" as const };
+  const allow = (allowance: Allowance) => ({ status: "allowed" as const, allowance });
+  const stock = stockUi.some((dir) => file.startsWith(dir)) && !file.startsWith(stockUi[1] + "combobox/") && !file.endsWith(".stories.svelte");
+  const paren = /\(.+\)$/.test(token);
+  const bracket = token.match(/\[(.+)\]$/)?.[1];
+  if (kind === "size") {
+    if (paren) return allow("variable");
+    if (bracket === undefined) return off;
+    if (geometry(bracket)) return allow("geometry");
+    return /\d/.test(bracket) ? off : allow("variable");
+  }
+  if (kind === "radius") {
+    if (token === "rounded-none" || token === "rounded-full") return allow("reset");
+    if (paren) return allow("variable");
+    if (stockRadius.test(token)) return stock ? allow("stock") : off;
+    if (bracket !== undefined && (/^(?:inherit|[\d.]+%|[\d.]+em)$/.test(bracket) || /var\(--radius-(?:button|control|card|overlay|pill)\)/.test(bracket))) return allow("geometry");
+    return off;
+  }
+  if (kind === "shadow") return stockShadow.test(token) && stock ? allow("stock") : off;
+  if (kind === "spacing") {
+    if (paren) return allow("variable");
+    if (token === "px") return /^-?p/.test(utility) ? off : allow("hairline");
+    if (bracket !== undefined) return /^-?\d*\.?\d+(?:px|rem)$/.test(bracket) ? off : allow("geometry");
+    return off;
+  }
+  return off;
+}
+
+function ignoredScaleLines(source: string): Set<number> {
+  const lines = new Set<number>();
+  source.split("\n").forEach((line, i) => {
+    const names = line.match(/brand-check-ignore-next-line\b([^\n]*)/)?.[1];
+    if (names === undefined) return;
+    const rules = names.replace(/(\*\/|-->|\}).*$/, "").split(/[\s,]+/).filter((name) => /^[a-z][a-z0-9-]*$/.test(name));
+    if (!rules.length || rules.includes("scale")) lines.add(i + 2);
+  });
+  return lines;
+}
+
+let theme = readTheme();
 let memo: TypeUsage | undefined;
 
 export function typeUsage(): TypeUsage {
-  if (memo) return memo;
+  if (memo && !dev) return memo;
+  theme = readTheme();
+  recipes = undefined;
+  previewData = undefined;
   const rows = new Map<string, TokenRow>();
   const combos = new Map<string, Combo>();
   const seen = new Set<string>();
   const filesWithUses = new Set<string>();
   let elements = 0;
+  for (const kind of kinds)
+    for (const token of brandScale[kind])
+      rows.set(kind + " " + token, { kind, token, value: tokenValue(kind, token), status: "scale", allowances: [], offCount: 0, count: 0, componentCount: 0, demoCount: 0, uses: [] });
   for (const { dir, scope: rootScope } of roots) {
     const files: string[] = [];
     walk(join(root, dir), files);
@@ -490,18 +585,29 @@ export function typeUsage(): TypeUsage {
       if (seen.has(file) || excluded.some((x) => file === x || file.startsWith(x))) continue;
       seen.add(file);
       const scope: Scope = /\.stories\./.test(file) ? "demo" : rootScope;
-      const found = extract(file, readFileSync(path, "utf8"));
+      const source = readFileSync(path, "utf8");
+      const found = extract(file, source);
       if (!found.length) continue;
+      const ignored = ignoredScaleLines(source);
       filesWithUses.add(file);
       const preview = previewFor(file);
       for (const element of found) {
         elements++;
         const use: Use = { file, line: element.line, scope, classes: element.classes, source: "vscode://file/" + path + ":" + element.line };
         if (preview) use.preview = preview;
+        let excepted = false;
+        for (let line = element.line; line <= element.lastLine; line++) excepted ||= ignored.has(line);
         for (const [kind, tokens] of element.tokens) {
-          for (const token of tokens) {
+          for (const [token, utility] of tokens) {
             const id = kind + " " + token;
-            const row = rows.get(id) ?? { kind, token, ...tokenValue(kind, token), count: 0, componentCount: 0, demoCount: 0, uses: [] };
+            const row = rows.get(id) ?? { kind, token, value: tokenValue(kind, token), status: "allowed", allowances: [], offCount: 0, count: 0, componentCount: 0, demoCount: 0, uses: [] };
+            const judged = verdict(kind, token, utility, file);
+            const allowance = judged.status === "off" && excepted ? "ignored" : judged.allowance;
+            if (judged.status === "off" && !excepted) {
+              row.offCount++;
+              row.status = "off";
+            }
+            if (allowance && !row.allowances.includes(allowance)) row.allowances.push(allowance);
             row.count++;
             if (scope === "component") row.componentCount++;
             else row.demoCount++;
@@ -510,10 +616,10 @@ export function typeUsage(): TypeUsage {
           }
         }
         const parts = {
-          size: element.tokens.get("size")?.[0],
-          weight: element.tokens.get("weight")?.[0],
-          leading: element.tokens.get("leading")?.[0],
-          tracking: element.tokens.get("tracking")?.[0],
+          size: element.tokens.get("size")?.[0]?.[0],
+          weight: element.tokens.get("weight")?.[0]?.[0],
+          leading: element.tokens.get("leading")?.[0]?.[0],
+          tracking: element.tokens.get("tracking")?.[0]?.[0],
         };
         const keyParts = [parts.size, parts.weight, parts.leading, parts.tracking].filter((p): p is string => Boolean(p));
         if (keyParts.length < 2) continue;
@@ -528,11 +634,12 @@ export function typeUsage(): TypeUsage {
       }
     }
   }
+  const sorted = [...rows.values()].sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || b.count - a.count || a.token.localeCompare(b.token));
   memo = {
     generatedFrom: roots.map((r) => r.dir),
-    rows: [...rows.values()].sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || b.count - a.count || a.token.localeCompare(b.token)),
+    rows: sorted,
     combos: [...combos.values()].sort((a, b) => b.count - a.count || a.key.localeCompare(b.key)),
-    totals: { files: filesWithUses.size, elements },
+    totals: { files: filesWithUses.size, elements, off: sorted.filter((row) => row.status === "off").length },
   };
   return memo;
 }

@@ -17,8 +17,6 @@ new project from it with `bun run new-project svelte <folder>` (repo root).
   no import in the app changes.
 - `src/app.html` — dark by default, with the remembered light choice applied
   before first paint so the wrong theme never flashes.
-- `src/lib/theme-toggle.svelte` — the light / dark switch (colors only,
-  nothing moves).
 - `src/routes/(site)/+page.svelte` — the landing page, built from the site blocks.
   Every word on it is example copy: replace it with the project's own.
 - `src/routes/+error.svelte` — the 404 and the other errors, through the kit's

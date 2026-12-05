@@ -22,7 +22,7 @@
 	<Glass variant="frost" class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay dark:border-foreground/25">
 		{#if chrome}<div class="relative flex h-11 items-center border-b border-foreground/10 px-4">
 			<span aria-hidden="true" class="flex gap-2">
-				<i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow"></i><i class="size-3 rounded-full bg-green"></i>
+				<i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow-fill"></i><i class="size-3 rounded-full bg-green"></i>
 			</span>
 			<span class="absolute inset-x-24 truncate text-center font-mono text-sm text-foreground/70">{title}</span>
 			{#if live}

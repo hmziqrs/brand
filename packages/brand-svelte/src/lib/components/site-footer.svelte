@@ -3,7 +3,7 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { SiteFooterProps } from "@hmziq/brand-core/props";
 	import type { Newsletter, Social } from "@hmziq/brand-core/vocabulary";
-	import { focusRing, type as typeRole } from "@hmziq/brand-core/recipes";
+	import { focusRing, signatureSize, type as typeRole } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import { footerCredit, footerLink } from "./footer-ui.js";
@@ -124,7 +124,8 @@
 			{/if}
 			{#if signature}
 				<div class="@container overflow-hidden border-t border-border pt-12">
-					<Wordmark name={signature} class="block pb-[0.2em] text-[33cqw]" />
+					<!-- brand-check-ignore-next-line scale -->
+					<Wordmark name={signature} class="block pb-[0.2em] leading-[0.74] tracking-[-0.05em]" style={{ fontSize: signatureSize(signature) }} />
 				</div>
 			{/if}
 			<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">

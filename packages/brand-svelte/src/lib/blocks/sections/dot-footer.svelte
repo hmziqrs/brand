@@ -50,7 +50,7 @@
 		</div>
 	</Container>
 
-	<Container size="wide" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 pb-12 font-mono text-xs">
+	<Container size="wide" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 pb-12 text-sm">
 		<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 		{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}
 	</Container>

@@ -61,7 +61,8 @@
 
 <Story name="Signature" asChild>
 	<div class="@container max-w-3xl overflow-hidden border-t pt-12">
-		<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw]" />
+		<!-- brand-check-ignore-next-line scale -->
+		<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
 	</div>
 </Story>
 

@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "f0d7aaa7cfb097a8e7107ad4760a054575b30ceebe9e2976fb986c61c939ce16",
+  "digest": "43ad2a10b6cefa0a6e7edb30798cb348e830f812004a24cde89993d7536c0bd1",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -114,7 +114,7 @@
     },
     {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "f51b7248f555d765319ae1eb5ee815bc379ad6d9b7cf8ade6b7442c4effecb24"
+      "sha256": "8a665382ed2de1b518dca46ca72dc1fd3a5879e08178e8ce199e7a630b487897"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
@@ -130,7 +130,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/dither-name.ts",
-      "sha256": "9d7bf9f7d79694c332c23bf7e5af4337bb0e8c9f7ce57b81114c862c77035061"
+      "sha256": "f522fa3b52164cfc6b1b65efaea562c86a3daab726c8786587126b6abcff2a96"
     },
     {
       "path": "packages/brand-core/src/motion/dot-field.ts",
@@ -238,7 +238,7 @@
     },
     {
       "path": "packages/brand-core/theme.css",
-      "sha256": "4857d4fd0252ea96606d42bc5f3058deacd27dffb01cbd200978e2c0b63b04a0"
+      "sha256": "5a5de4bcb60ca79249d74a2331f8a8a3c6a6c12d65615bc8b3d7e8a44bf46897"
     },
     {
       "path": "scripts/assets/assets-lib.ts",

@@ -8,6 +8,7 @@
 	import DialogHeader from './dialog-header.svelte'
 	import DialogTitle from './dialog-title.svelte'
 	import DialogTrigger from './dialog-trigger.svelte'
+	import { buttonVariants } from '../button/index.js'
 
 	const { Story } = defineMeta({
 		title: 'ui/base/Dialog',
@@ -63,10 +64,8 @@
 			</DialogDescription>
 		</DialogHeader>
 		<DialogFooter class="gap-4">
-			<DialogClose class="hover:underline">Cancel</DialogClose>
-			<DialogClose class="rounded-button bg-primary px-4 py-2 text-primary-foreground">
-				Continue
-			</DialogClose>
+			<DialogClose class={buttonVariants({ variant: 'outline' })}>Cancel</DialogClose>
+			<DialogClose class={buttonVariants()}>Continue</DialogClose>
 		</DialogFooter>
 	</DialogContent>
 {/snippet}
