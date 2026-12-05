@@ -357,7 +357,7 @@
 							alt={model.name}
 							width={128}
 							height={128}
-							class="aspect-square w-full rounded-sm object-cover"
+							class="aspect-square w-full rounded-control object-cover"
 						/>
 					</ItemHeader>
 					<ItemContent>

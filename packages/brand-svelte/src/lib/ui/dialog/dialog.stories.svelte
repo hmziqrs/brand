@@ -64,7 +64,7 @@
 		</DialogHeader>
 		<DialogFooter class="gap-4">
 			<DialogClose class="hover:underline">Cancel</DialogClose>
-			<DialogClose class="rounded bg-primary px-4 py-2 text-primary-foreground">
+			<DialogClose class="rounded-button bg-primary px-4 py-2 text-primary-foreground">
 				Continue
 			</DialogClose>
 		</DialogFooter>

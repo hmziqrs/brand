@@ -22,7 +22,7 @@
 	// The stock item's classes, written out because a child snippet takes the styling with it
 	// (as the workspace switcher does). Tailwind needs each class whole in source.
 	const itemClass =
-		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-2 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control px-2 py-2 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 </script>
 
 <span data-slot="sort-menu" class={cn("inline-flex", className)} {...rest}>

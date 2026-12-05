@@ -67,7 +67,7 @@
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 	<div
 		bind:clientWidth={width}
-		class="relative w-full rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+		class="relative w-full rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		style:height={`${height}px`}
 		role="application"
 		aria-label={`${label}: ${points.length} points, ${format(total)} in all, from ${format(points[0]?.value ?? 0)} to ${format(points.at(-1)?.value ?? 0)}. Use the arrow keys for each point.`}
@@ -92,7 +92,7 @@
 		</svg>
 		{#if hover !== null}
 			{@const p = points[hover]}
-			<div class="pointer-events-none absolute top-1 min-w-32 rounded-lg border bg-background px-3 py-2 text-xs shadow-xl" style:left={`${Math.min(Math.max(xAt(hover) + 12, 4), Math.max(4, width - 150))}px`}>
+			<div class="pointer-events-none absolute top-1 min-w-32 rounded-overlay border bg-background px-3 py-2 text-xs shadow-overlay" style:left={`${Math.min(Math.max(xAt(hover) + 12, 4), Math.max(4, width - 150))}px`}>
 				<p class="font-medium">{p.label}</p>
 				<p class="flex justify-between gap-4"><span class="text-muted-foreground">{names[0]}</span><span class="font-medium tabular-nums">{format(p.value)}</span></p>
 				{#if p.previous !== undefined}<p class="flex justify-between gap-4"><span class="text-muted-foreground">{names[1]}</span><span class="tabular-nums">{format(p.previous)}</span></p>{/if}

@@ -40,6 +40,7 @@
 		aria-hidden="true"
 		style={styleText({ fontSize: `${size}px`, ...ingot, ...style })}
 		class={cn(
+			// brand-check-ignore-next-line scale
 			"inline-grid size-[1em] shrink-0 place-items-center rounded-[22%] leading-none font-semibold tracking-[-0.02em]",
 			!ingot && "bg-foreground text-background",
 			className,

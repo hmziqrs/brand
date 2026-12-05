@@ -156,11 +156,11 @@
 <AppWindow url={`app.sightline.io/paperplane/${screen}`}>
 	<div class="grid md:h-[33rem] md:grid-cols-[12.5rem_minmax(0,1fr)]">
 		<nav aria-label="Sightline app" class="flex min-w-0 flex-col gap-4 border-b p-3 md:border-r md:border-b-0">
-			<span class="flex items-center gap-3 rounded-md px-2 py-1 text-sm font-medium"><Mark symbol="Pp" size={24} />Paperplane<ChevronsUpDown class="lucide ml-auto size-4 text-muted-foreground" /></span>
+			<span class="flex items-center gap-3 rounded-control px-2 py-1 text-sm font-medium"><Mark symbol="Pp" size={24} />Paperplane<ChevronsUpDown class="lucide ml-auto size-4 text-muted-foreground" /></span>
 			<ul class="flex gap-1 overflow-x-auto md:flex-col">
 				{#each screens as { key, label, icon: Icon } (key)}
 					<li>
-						<button type="button" aria-pressed={screen === key} onclick={() => (screen = key)} class="flex h-8 w-full items-center gap-3 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-muted aria-pressed:text-foreground">
+						<button type="button" aria-pressed={screen === key} onclick={() => (screen = key)} class="flex h-8 w-full items-center gap-3 rounded-control px-3 text-sm whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-muted aria-pressed:text-foreground">
 							<Icon class="lucide size-4" />
 							{label}
 						</button>
@@ -179,13 +179,13 @@
 			<div class="min-h-0 flex-1 overflow-auto p-4">
 				{#if screen === "overview"}
 					<div class="flex flex-col gap-4">
-						<ul class="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3">
+						<ul class="grid gap-px overflow-hidden rounded-card border bg-border sm:grid-cols-3">
 							{#each stats as s (s.label)}
 								{@const up = s.delta >= 0}
 								<li class="flex flex-col gap-1 bg-background px-4 py-3">
 									<span class="text-xs text-muted-foreground">{s.label}</span>
 									<span class="flex flex-wrap items-baseline gap-x-2">
-										<span class="text-xl font-medium tracking-[-0.02em]">{s.value}</span>
+										<span class="text-xl font-medium">{s.value}</span>
 										<span class={cn("inline-flex items-center gap-1 text-xs font-medium", up ? "text-success" : "text-destructive")}>
 											{#if up}<ArrowUpRight class="lucide size-4" />{:else}<ArrowDownRight class="lucide size-4" />{/if}
 											{Math.abs(s.delta)}%<span class="sr-only">{up ? " up" : " down"}</span>
@@ -194,7 +194,7 @@
 								</li>
 							{/each}
 						</ul>
-						<div class="rounded-lg border px-2 pt-3 pb-1">
+						<div class="rounded-control border px-2 pt-3 pb-1">
 							<div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1">
 								<span class="text-xs font-medium">Visitors a day</span>
 								<span class="flex gap-3 text-xs text-muted-foreground"><span class="inline-flex items-center gap-2"><i class="h-1 w-3 rounded-full bg-primary" aria-hidden="true"></i>This period</span><span class="inline-flex items-center gap-2"><i class="h-0 w-3 border-t-2 border-dashed border-muted-foreground" aria-hidden="true"></i>Previous</span></span>
@@ -214,11 +214,11 @@
 									{@const point = data[hover]}
 									{@const left = Math.min(Math.max(mx + 14, 4), Math.max(4, width - 168))}
 									{@const top = Math.min(Math.max(my - 28, 4), 84)}
-									<div class="pointer-events-none absolute grid min-w-32 items-start gap-2 rounded-lg border border-border/50 bg-background px-3 py-2 text-xs shadow-xl" style="left: {left}px; top: {top}px;">
+									<div class="pointer-events-none absolute grid min-w-32 items-start gap-2 rounded-overlay border border-border/50 bg-background px-3 py-2 text-xs shadow-overlay" style="left: {left}px; top: {top}px;">
 										<div class="font-medium">{point.day}</div>
 										<div class="grid gap-2">
-											<div class="flex w-full flex-wrap items-stretch gap-2"><div class="w-1 shrink-0 rounded-[2px] bg-(--color-previous)" aria-hidden="true"></div><div class="flex flex-1 items-center justify-between leading-none"><span class="text-muted-foreground">Previous period</span><span class="font-mono font-medium text-foreground tabular-nums">{fmt(point.previous)}</span></div></div>
-											<div class="flex w-full flex-wrap items-stretch gap-2"><div class="w-1 shrink-0 rounded-[2px] bg-(--color-current)" aria-hidden="true"></div><div class="flex flex-1 items-center justify-between leading-none"><span class="text-muted-foreground">This period</span><span class="font-mono font-medium text-foreground tabular-nums">{fmt(point.current)}</span></div></div>
+											<div class="flex w-full flex-wrap items-stretch gap-2"><div class="w-1 shrink-0 rounded-full bg-(--color-previous)" aria-hidden="true"></div><div class="flex flex-1 items-center justify-between leading-none"><span class="text-muted-foreground">Previous period</span><span class="font-mono font-medium text-foreground tabular-nums">{fmt(point.previous)}</span></div></div>
+											<div class="flex w-full flex-wrap items-stretch gap-2"><div class="w-1 shrink-0 rounded-full bg-(--color-current)" aria-hidden="true"></div><div class="flex flex-1 items-center justify-between leading-none"><span class="text-muted-foreground">This period</span><span class="font-mono font-medium text-foreground tabular-nums">{fmt(point.current)}</span></div></div>
 										</div>
 									</div>
 								{/if}
@@ -229,7 +229,7 @@
 							<ul class="flex flex-col gap-2">
 								{#each pages as [path, share] (path)}
 									<li class="grid grid-cols-[minmax(0,1fr)_3rem] items-center gap-3 text-xs">
-										<span class="relative flex h-6 items-center overflow-hidden rounded-sm px-2"><i class="absolute inset-y-0 left-0 rounded-sm bg-primary/10 dark:bg-primary/20" style="width: {share * 250}%" aria-hidden="true"></i><span class="relative truncate font-mono">{path}</span></span>
+										<span class="relative flex h-6 items-center overflow-hidden rounded-control px-2"><i class="absolute inset-y-0 left-0 rounded-control bg-primary/10 dark:bg-primary/20" style="width: {share * 250}%" aria-hidden="true"></i><span class="relative truncate font-mono">{path}</span></span>
 										<span class="text-right text-muted-foreground tabular-nums">{fmt(Math.round(total * share))}</span>
 									</li>
 								{/each}
@@ -248,7 +248,7 @@
 										<span><span class="mr-2 text-muted-foreground tabular-nums">{i + 1}</span>{step_}</span>
 										<span class="text-muted-foreground tabular-nums">{fmt(n)}{#if i > 0}<span class="ml-2">{kept}% kept</span>{/if}</span>
 									</span>
-									<span class="h-7 overflow-hidden rounded-sm bg-foreground/5" aria-hidden="true"><i class="block h-full rounded-sm bg-primary" style="width: {(n / funnel[0][1]) * 100}%"></i></span>
+									<span class="h-7 overflow-hidden rounded-control bg-foreground/5" aria-hidden="true"><i class="block h-full rounded-control bg-primary" style="width: {(n / funnel[0][1]) * 100}%"></i></span>
 								</li>
 							{/each}
 						</ol>
@@ -272,7 +272,7 @@
 											<th scope="row" class="pr-2 text-left font-normal whitespace-nowrap text-muted-foreground">{week}</th>
 											{#each Array.from({ length: 7 }, (_, i) => i) as i (i)}
 												{@const v = values[i]}
-												<td class={cn("h-8 min-w-10 rounded-sm", v === undefined ? "" : heat(v))}>{v === undefined ? "" : `${v}%`}</td>
+												<td class={cn("h-8 min-w-10 rounded-control", v === undefined ? "" : heat(v))}>{v === undefined ? "" : `${v}%`}</td>
 											{/each}
 										</tr>
 									{/each}
@@ -283,7 +283,7 @@
 				{:else}
 					<div class="flex flex-col gap-3">
 						<p class="flex items-center gap-2 text-xs text-muted-foreground"><Marker filled class="text-success" />38 people on your site right now</p>
-						<ul class="divide-y rounded-lg border">
+						<ul class="divide-y rounded-control border">
 							{#each events as [when, who, what, tone] (when)}
 								<li class="grid grid-cols-[2.5rem_0.55rem_minmax(0,1fr)] items-baseline gap-3 px-4 py-3 text-xs"><span class="text-muted-foreground tabular-nums">{when}</span><Marker filled={Boolean(tone)} class={tone === "success" ? "text-success" : tone === "warning" ? "text-warning" : "text-muted-foreground"} /><span class="truncate">{who} <span class="text-muted-foreground">{what}</span></span></li>
 							{/each}

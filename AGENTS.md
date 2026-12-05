@@ -15,9 +15,9 @@ When driving a browser, also read and follow `/Users/hmziq/.agents/skills/agent-
 | --- | --- | --- |
 | Design kit tokens or rules | `packages/brand-core` (`theme.css`), `BRAND.md` | `check:contrast`, `check:brand-kit` |
 | A shared piece (both kits) | `packages/brand-roster/pieces.json`, `@hmziq/brand-core/props` | `check:parity`, `check:markup` |
-| Brand lint rules | `packages/brand-check/src/rules/` | `bun run test`, `check:colors`, `check:motion`, `check:labels`, `check:scale` |
+| Brand lint rules | `packages/brand-check/src/rules/` | `bun run test`, `bun run lint` (oxlint plus `check:colors`, `check:motion`, `check:labels`, `check:scale`, `check:classes`) |
 | Astro integration for sites | `docs/integration.md` | `check:fresh-package` |
-| Website, brand.hmziq.rs | `apps/site/README.md` | `typecheck`, `check:labels`, `check:colors`, `check:motion`, `check:scale` |
+| Website, brand.hmziq.rs | `apps/site/README.md` | `typecheck`, `lint` |
 | New project and starters | `boilerplates/README.md`, `scripts/generator/new-project.ts` | `check:fresh-copy svelte` and `astro` (release) |
 | Generated assets | `docs/assets.md`, `assets/*/source` | `check:assets` |
 | Releases | `.changeset/README.md` | `check:changesets`, `check:exports` (CI and release) |
@@ -62,6 +62,7 @@ When driving a browser, also read and follow `/Users/hmziq/.agents/skills/agent-
 ## Verification
 
 - Gates live in the root `package.json`; `bun run check` chains them. Never invent a gate; never pass `--fix`/`--write` to a gate.
+- `bun run lint` runs the brand token gates (colors, motion, labels, scale, classes). `.claude/settings.json` runs `scripts/brand-hook.ts` after every Edit/Write on a scanned file and hands its findings back; fix them, don't ignore them. A `brand-check-ignore-next-line <rule>` comment needs a reason the brand allows.
 - `bun run compare` needs all four servers up: kit Storybook 6007, astro gallery 4321, svelte-app 5173, astro-app 4322.
 
 ## Presentation parity rules (learned from the brand-docs drift)

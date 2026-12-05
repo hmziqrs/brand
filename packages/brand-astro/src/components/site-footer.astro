@@ -97,7 +97,7 @@ const full = calm || variant === "columns";
 const filled = async (name: string) => (Astro.slots.has(name) ? (await Astro.slots.render(name)).trim() : "");
 const [stageHtml, introHtml, endHtml, legalHtml] = await Promise.all([filled("stage"), filled("intro"), filled("end"), filled("legal")]);
 const stage = Boolean(stageHtml);
-const quiet = cn("text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none rounded-sm", focusRing);
+const quiet = cn("text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none rounded-control", focusRing);
 ---
 
 <footer
@@ -108,13 +108,13 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
   {...rest}
 >
   {stage ? <div class="absolute inset-0 -z-10" set:html={stageHtml} /> : calm && <DiagonalHatch class="-z-10 opacity-35" />}
-  <Container size="wide" class={cn("flex flex-col", full ? "gap-12 pt-14 pb-10 sm:pt-16" : "gap-6 py-10")}>
+  <Container size="wide" class={cn("flex flex-col", full ? "gap-12 pt-16 pb-12" : "gap-6 py-12")}>
     {
       full && (
         <>
           <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)]">
-            <div class="flex max-w-md flex-col gap-5">
-              <a href={href} class={cn("inline-flex items-baseline gap-2 self-start rounded-sm text-xl", focusRing)}>
+            <div class="flex max-w-md flex-col gap-6">
+              <a href={href} class={cn("inline-flex items-baseline gap-2 self-start rounded-control text-xl", focusRing)}>
                 <Wordmark name={wordmark} />
                 {calm && maker && <span class="text-[0.8em] text-muted-foreground">{maker}</span>}
               </a>
@@ -142,15 +142,15 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
 
           {
             signature && (
-              <div class="@container overflow-hidden border-t border-border pt-10">
-                <Wordmark name={signature} class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
+              <div class="@container overflow-hidden border-t border-border pt-12">
+                <Wordmark name={signature} class="block pb-[0.2em] text-[33cqw]" />
               </div>
             )
           }
 
           <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
             <span class="text-muted-foreground">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
               <FooterSocials socials={socials} />
               {edit && <a href={edit.href} class={footerLink}>{edit.label}</a>}
               {endHtml && <Fragment set:html={endHtml} />}
@@ -163,7 +163,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
       variant === "simple" && (
         <>
           <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <a href={href} class={cn("self-start rounded-sm text-lg", focusRing)}><Wordmark name={wordmark} /></a>
+            <a href={href} class={cn("self-start rounded-control text-lg", focusRing)}><Wordmark name={wordmark} /></a>
             {columns.length > 0 && (
               <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 {columns
@@ -192,7 +192,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
       variant === "minimal" && (
         <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
           <span class="flex items-center gap-3">
-            <a href={href} class={cn("rounded-sm text-sm text-foreground", focusRing)}><Wordmark name={wordmark} /></a>
+            <a href={href} class={cn("rounded-control text-sm text-foreground", focusRing)}><Wordmark name={wordmark} /></a>
             {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{credit && <span>{"· "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></span>}
           </span>
           <div class="flex items-center gap-3">

@@ -29,7 +29,7 @@
 			<dt class="text-muted-foreground">Subject</dt>
 			<dd>Re: Shipping to Toronto</dd>
 		</dl>
-		<div class="flex max-w-prose flex-col gap-3 leading-relaxed">
+		<div class="flex max-w-prose flex-col gap-3 text-body">
 			<p>Hi Jordan,</p>
 			<p>Yes, we ship to Canada. Shipping is $12, and free on orders over $150. Orders arrive in 4 to 7 working days, and duties are already included in the price you see at checkout, so there's nothing extra to pay at the door.</p>
 			<p>If you'd like, reply with the items you have in mind and I'll check they're in stock at our Vancouver warehouse.</p>
@@ -39,7 +39,7 @@
 {/snippet}
 
 {#snippet whatsAppView()}
-	<div class="mx-auto flex w-full max-w-[22rem] flex-col gap-3 rounded-[1.75rem] border p-4">
+	<div class="mx-auto flex w-full max-w-[22rem] flex-col gap-3 rounded-card border p-4">
 		<span class="flex items-center gap-2 border-b pb-3 text-sm font-medium">
 			<BrandIcon icon={siWhatsapp} />
 			Tidewater Supply
@@ -64,7 +64,7 @@
 			{ value: "whatsapp", label: "WhatsApp" },
 		]}
 	/>
-	<div class="h-[22rem] overflow-auto rounded-xl border p-5 md:p-6">
+	<div class="h-[22rem] overflow-auto rounded-card border p-6">
 		<p class="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
 			{#if channel === "email"}<Mail class="lucide size-4" />{/if}
 			{channel === "chat" ? "On your website" : channel === "email" ? "In your help desk, sent as an email" : "On WhatsApp Business"}

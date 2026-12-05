@@ -24,7 +24,7 @@
 <section data-slot="book-steps" class={className}>
 	<SectionHead kicker={data.kicker} title={data.title} accent={data.accent} layout="stack" />
 	<div class="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6">
-		<div class="relative isolate flex min-h-[30rem] flex-col items-center justify-center overflow-hidden rounded-2xl px-6 pt-12 pb-6 ring-1 ring-foreground/10 sm:min-h-[36rem]">
+		<div class="relative isolate flex min-h-[30rem] flex-col items-center justify-center overflow-hidden rounded-card px-6 pt-12 pb-6 ring-1 ring-foreground/10 sm:min-h-[36rem]">
 			<CornerRings seed={data.seed} quiet class="-z-10 w-[55%] opacity-70" />
 			<div class="my-auto w-[min(62%,17rem)]" data-line-art-host>
 				{#each data.steps as s, i (s.n)}
@@ -33,14 +33,14 @@
 							{#snippet art()}<span class="relative block aspect-[16/10]"><LineArt kind={s.doc.art} /></span>{/snippet}
 							{#snippet back()}
 								<span class="block text-[max(0.6rem,4cqw)] leading-none font-medium">{data.eyebrow}</span>
-								<span class="mt-[14%] block text-[max(0.95rem,8cqw)] leading-[1.05] font-medium tracking-[-0.03em] text-balance">{data.back.title}</span>
-								<span class="mt-[8%] block text-[max(0.7rem,4.6cqw)] leading-snug opacity-90">{data.back.body}</span>
+								<span class="mt-[14%] block text-[max(0.95rem,8cqw)] font-medium text-balance">{data.back.title}</span>
+								<span class="mt-[8%] block text-[max(0.7rem,4.6cqw)] opacity-90">{data.back.body}</span>
 							{/snippet}
 						</Book>
 					</div>
 				{/each}
 			</div>
-			<div class="flex w-full flex-wrap items-center justify-between gap-3 pt-14">
+			<div class="flex w-full flex-wrap items-center justify-between gap-3 pt-16">
 				{#each data.steps as s, i (s.n)}
 					<p data-book-line={i} class={cn(type.small, i !== at && "hidden")}>{s.n} / {s.label} · {s.doc.title}</p>
 				{/each}
@@ -55,11 +55,11 @@
 						data-book-pick={i}
 						aria-pressed={i === at}
 						onclick={() => pick(i)}
-						class="group/pick flex h-full w-full flex-col gap-3 rounded-2xl p-6 text-left ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 aria-pressed:ring-primary aria-pressed:hover:ring-primary motion-reduce:transition-none sm:p-7"
+						class="group/pick flex h-full w-full flex-col gap-3 rounded-card p-6 text-left ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 aria-pressed:ring-primary aria-pressed:hover:ring-primary motion-reduce:transition-none sm:p-8"
 					>
 						<span class={type.kicker}>{s.n} / {s.label}</span>
-						<span class="text-[clamp(1.35rem,2vw,1.75rem)] leading-tight font-medium tracking-[-0.025em] text-foreground">{s.title}</span>
-						<span class="text-base leading-snug text-foreground/85">{s.body}</span>
+						<span class="text-xl font-medium text-foreground">{s.title}</span>
+						<span class="text-base text-foreground/85">{s.body}</span>
 						<span class="mt-1 flex flex-wrap items-center gap-2">
 							{#each s.meta as m (m)}
 								<Tag class="group-aria-pressed/pick:hidden">{m}</Tag>

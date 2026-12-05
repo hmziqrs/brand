@@ -9,7 +9,7 @@
 	<div class="max-w-sm">
 		<OutlineCard>
 			<h3 class="text-lg font-medium">gpui-query</h3>
-			<p class="text-sm leading-relaxed text-muted-foreground">Data loading for GPUI apps, cached and keyed.</p>
+			<p class="text-sm text-muted-foreground">Data loading for GPUI apps, cached and keyed.</p>
 		</OutlineCard>
 	</div>
 </Story>
@@ -18,7 +18,7 @@
 	<div class="max-w-sm">
 		<OutlineCard href="#">
 			<h3 class="text-lg font-medium">gpui-query</h3>
-			<p class="text-sm leading-relaxed text-muted-foreground">Data loading for GPUI apps, cached and keyed.</p>
+			<p class="text-sm text-muted-foreground">Data loading for GPUI apps, cached and keyed.</p>
 		</OutlineCard>
 	</div>
 </Story>

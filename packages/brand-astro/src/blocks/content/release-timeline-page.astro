@@ -45,7 +45,7 @@ const intro = !bare && title !== undefined;
 const Wrap = bare ? "div" : Section;
 ---
 
-<Wrap data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn(bare ? "flex flex-col gap-10" : "pt-14 pb-24 md:pt-20 md:pb-32", className)} {...rest}>
+<Wrap data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn(bare ? "flex flex-col gap-12" : "pt-16 pb-24 md:pt-24 md:pb-32", className)} {...rest}>
   {
     intro && (
       <PageIntro title={title} accent={accent} lede={lede}>
@@ -57,16 +57,16 @@ const Wrap = bare ? "div" : Section;
       </PageIntro>
     )
   }
-  {numbers && <BigNumbers items={numbers} class={bare ? undefined : "mt-14 md:mt-20"} />}
-  {filters && <ReleaseFilters releases={releases} folds={folds} search={search} class={bare ? undefined : "mt-14 md:mt-16"} />}
+  {numbers && <BigNumbers items={numbers} class={bare ? undefined : "mt-16 md:mt-24"} />}
+  {filters && <ReleaseFilters releases={releases} folds={folds} search={search} class={bare ? undefined : "mt-16"} />}
 
-  <div class={bare ? undefined : filters ? "mt-12" : "mt-14 md:mt-20"}>
+  <div class={bare ? undefined : filters ? "mt-12" : "mt-16 md:mt-24"}>
     <ReleaseTimeline releases={releases} rail latest={latest?.v}>
       {(r: Release, i: number) => {
         const folded = i >= open;
         const pic = art[r.v] !== undefined ? pictures[r.v] : undefined;
         return (
-          <div class={cn(pic && "grid items-start gap-x-14 gap-y-8 group-data-[folded]/release:block lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]")}>
+          <div class={cn(pic && "grid items-start gap-x-16 gap-y-8 group-data-[folded]/release:block lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]")}>
             <div class="min-w-0">
               <PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate fold={folded} spots={spots} full={r} />
             </div>
@@ -85,7 +85,7 @@ const Wrap = bare ? "div" : Section;
 
     {
       links && links.length > 0 && (
-        <div class="mt-16 flex flex-wrap gap-3 pl-9 md:mt-20 md:pl-12">
+        <div class="mt-16 flex flex-wrap gap-3 pl-8 md:mt-24 md:pl-12">
           {links.map((l, i) => (
             <ButtonLink href={l.href} size="lg" variant={i ? "outline" : undefined} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}>
               {l.label}

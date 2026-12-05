@@ -21,7 +21,7 @@
 		<a
 			href="/"
 			aria-label="Sightline home"
-			class="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			<Wordmark name="Sightline" class="text-lg" />
 		</a>

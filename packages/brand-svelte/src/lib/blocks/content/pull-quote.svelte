@@ -21,7 +21,7 @@
 	<span
 		aria-hidden={repeated || undefined}
 		class={cn(
-			"relative mb-4 block pl-5 text-base leading-normal font-medium",
+			"relative mb-4 block pl-6 text-base font-medium",
 			"before:absolute before:top-[0.45em] before:left-0 before:size-2.25 before:rounded-full before:border-[1.75px] before:border-primary",
 			margins[variant === "margin" ? "right" : "left"],
 			className,
@@ -30,25 +30,25 @@
 		{@render children()}
 	</span>
 {:else if variant === "ring"}
-	<p aria-hidden={repeated || undefined} class={cn("relative pl-5 text-base leading-normal font-medium", className)}>
+	<p aria-hidden={repeated || undefined} class={cn("relative pl-6 text-base font-medium", className)}>
 		<Marker class="absolute top-[0.45em] left-0 size-2.25 text-primary" />
 		{@render children()}
 	</p>
 {:else if variant === "signed"}
-	<figure aria-hidden={repeated || undefined} class={cn("border-l-2 border-primary pl-5", className)}>
-		<blockquote class="text-base leading-normal font-medium">
+	<figure aria-hidden={repeated || undefined} class={cn("border-l-2 border-primary pl-6", className)}>
+		<blockquote class="text-base font-medium">
 			{@render children()}
 		</blockquote>
 		{#if sign}<figcaption class="mt-2 text-sm text-muted-foreground">— {sign}</figcaption>{/if}
 	</figure>
 {:else if variant === "oxide"}
-	<figure aria-hidden={repeated || undefined} class={cn("rounded-2xl bg-primary px-6 py-7 text-primary-foreground sm:px-9 sm:py-9", className)}>
-		<blockquote class="text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance">{@render children()}</blockquote>
-		<figcaption class="mt-5 flex items-center gap-2 text-sm font-medium text-primary-foreground/85"><Marker class="size-2" />{sign ?? "From this post"}</figcaption>
+	<figure aria-hidden={repeated || undefined} class={cn("rounded-card bg-primary px-6 py-8 text-primary-foreground sm:px-8", className)}>
+		<blockquote class="text-section font-medium text-balance">{@render children()}</blockquote>
+		<figcaption class="mt-6 flex items-center gap-2 text-sm font-medium text-primary-foreground/85"><Marker class="size-2" />{sign ?? "From this post"}</figcaption>
 	</figure>
 {:else}
-	<div aria-hidden={repeated || undefined} class={cn("rounded-xl border border-primary/45 px-5 py-5", className)}>
-		<p class="leading-[1.7] font-medium">
+	<div aria-hidden={repeated || undefined} class={cn("rounded-card border border-primary/45 px-6 py-6", className)}>
+		<p class="text-body font-medium">
 			{@render children()}
 		</p>
 		{#if sign}<p class="mt-2 text-sm text-muted-foreground">— {sign}</p>{/if}

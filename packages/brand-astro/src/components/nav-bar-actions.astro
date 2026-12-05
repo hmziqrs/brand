@@ -32,7 +32,7 @@ const on = cta?.on ?? "both";
 const ctaDesktop = cta && on !== "phone" ? cta : undefined;
 const ctaPhone = cta && on !== "desktop" ? cta : undefined;
 const hasMenu = Astro.slots.has("menu");
-const row = cn("rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none", focusRing);
+const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none", focusRing);
 ---
 
 <div class="ml-auto flex items-center gap-2 md:ml-0">
@@ -57,11 +57,11 @@ const row = cn("rounded-md px-2 py-2 text-sm text-muted-foreground transition-co
       data-slot="nav-bar-phone"
       class={cn(
         "absolute inset-x-0 top-full overflow-y-auto bg-background text-foreground",
-        pill ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-2xl border" : "max-h-[calc(100dvh-3.5rem)] border-b",
+        pill ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-card border" : "max-h-[calc(100dvh-3.5rem)] border-b",
       )}
     >
-      <div class={cn("mx-auto w-full", pill ? "px-5" : "max-w-[82rem] px-6")}>
-        <nav aria-label={t.nav.menu} class="-mx-2 flex flex-col gap-5 py-5">
+      <div class={cn("mx-auto w-full", pill ? "px-6" : "max-w-[82rem] px-6")}>
+        <nav aria-label={t.nav.menu} class="-mx-2 flex flex-col gap-6 py-6">
           {
             links.map((link) =>
               link.children?.length ? (
@@ -70,7 +70,7 @@ const row = cn("rounded-md px-2 py-2 text-sm text-muted-foreground transition-co
                   {link.children.map((child) => (
                     <a href={child.href} data-nav-bar-link aria-current={child.current ? "page" : undefined} class={row}>
                       <span class="block">{child.label}</span>
-                      {child.description && <span class="mt-1 block text-xs leading-snug text-muted-foreground">{child.description}</span>}
+                      {child.description && <span class="mt-1 block text-xs text-muted-foreground">{child.description}</span>}
                     </a>
                   ))}
                 </div>
@@ -93,7 +93,7 @@ const row = cn("rounded-md px-2 py-2 text-sm text-muted-foreground transition-co
         </nav>
         {
           (ctaPhone || secondary) && (
-            <div class="flex flex-col gap-2 border-t py-5">
+            <div class="flex flex-col gap-2 border-t py-6">
               {secondary && <ButtonLink href={secondary.href} variant="outline" class="w-full">{secondary.label}</ButtonLink>}
               {ctaPhone && <ButtonLink href={ctaPhone.href} class="w-full">{ctaPhone.label}</ButtonLink>}
             </div>

@@ -96,7 +96,7 @@
 	}
 </script>
 
-<div bind:this={root} data-slot="release-loop" class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-10", className)}>
+<div bind:this={root} data-slot="release-loop" class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12", className)}>
 	<div class="min-w-0">
 		<div
 			bind:this={box}
@@ -133,20 +133,20 @@
 			{/each}
 			<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[27%] text-center">
 				<p class={type.label}>{label}</p>
-				<p class="mt-1 text-[clamp(30px,4.2vw,52px)] leading-none font-medium tracking-[-0.04em] text-foreground tabular-nums">v{current}</p>
-				<p class="mt-3 min-h-[2.6em] max-w-[30ch] text-sm leading-snug text-foreground/85">{log}</p>
+				<p class="mt-1 text-figure leading-none font-medium text-foreground tabular-nums">v{current}</p>
+				<p class="mt-3 min-h-[2.6em] max-w-[30ch] text-sm text-foreground/85">{log}</p>
 			</div>
 		</div>
 
 		<div class="sm:hidden">
-			<div class="rounded-2xl p-5 text-center ring-1 ring-foreground/10">
+			<div class="rounded-card p-6 text-center ring-1 ring-foreground/10">
 				<p class={type.label}>{label}</p>
-				<p class="mt-1 text-4xl leading-none font-medium tracking-[-0.04em] tabular-nums">v{current}</p>
+				<p class="mt-1 text-section leading-none font-medium tabular-nums">v{current}</p>
 				<p class="mt-3 min-h-[2.6em] text-sm text-foreground/85">{log}</p>
 			</div>
 			<ol class="mt-3 grid grid-cols-2 gap-2">
 				{#each steps as step, n (step.label)}
-					<li data-active={n === stage.active || undefined} class="group/step rounded-xl p-3 ring-1 ring-foreground/10 transition-shadow data-active:ring-primary">
+					<li data-active={n === stage.active || undefined} class="group/step rounded-card p-3 ring-1 ring-foreground/10 transition-shadow data-active:ring-primary">
 						<p class="text-sm font-medium text-foreground group-data-active/step:text-primary"><span class="text-muted-foreground tabular-nums">0{n + 1}</span> {step.label}</p>
 						<p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
 					</li>
@@ -162,9 +162,9 @@
 				data-state={st.state}
 				data-busy={st.busy || undefined}
 				data-bar={st.bar || undefined}
-				class="group/row flex min-w-0 items-center gap-3 rounded-xl px-4 py-3 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-primary/60 data-busy:not-hover:ring-primary/40 motion-reduce:transition-none"
+				class="group/row flex min-w-0 items-center gap-3 rounded-card px-4 py-3 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-primary/60 data-busy:not-hover:ring-primary/40 motion-reduce:transition-none"
 			>
-				<span class="grid size-8 shrink-0 place-items-center rounded-lg ring-1 ring-foreground/10"><BrandIcon icon={icon(r.os)} class="size-4" /></span>
+				<span class="grid size-8 shrink-0 place-items-center rounded-control ring-1 ring-foreground/10"><BrandIcon icon={icon(r.os)} class="size-4" /></span>
 				<span class="flex min-w-0 flex-1 flex-col gap-1">
 					<span class="truncate font-mono text-sm text-foreground">{fillVersion(r.file, current, previous)}</span>
 					<span class="hidden h-1 overflow-hidden rounded-full bg-foreground/10 group-data-bar/row:block"><span class="block h-full rounded-full bg-primary" style:width={`${st.share * 100}%`}></span></span>

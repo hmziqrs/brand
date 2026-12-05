@@ -48,7 +48,7 @@
 >
 	{#if band === "orange"}<BandArcs />{/if}
 	<Container size={width === "narrow" ? "narrow" : "wide"} class={cn(band === "orange" && "relative")}>
-		<div class={cn("flex flex-col gap-10", rule && "border-t pt-10")}>
+		<div class={cn("flex flex-col gap-12", rule && "border-t pt-12")}>
 			{#if title}
 				<SectionHead id={headId} {title} {accent} {kicker} {lede} {layout} {more} {aside} />
 			{:else if aside}

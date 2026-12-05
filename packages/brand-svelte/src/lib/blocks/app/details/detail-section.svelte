@@ -38,7 +38,7 @@
 			{#if typeof description === "string"}{description}{:else}{@render description()}{/if}
 		</p>
 	{/if}
-	<div class={cn("rounded-xl border border-border px-4 sm:px-6", tone === "destructive" && "border-destructive/40")}>
+	<div class={cn("rounded-card border border-border px-4 sm:px-6", tone === "destructive" && "border-destructive/40")}>
 		{@render children()}
 	</div>
 </section>

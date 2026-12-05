@@ -16,7 +16,7 @@
 <div
 	data-slot="app-table-frame"
 	class={cn(
-		"overflow-hidden rounded-xl border border-border",
+		"overflow-hidden rounded-card border border-border",
 		stickyFirstColumn &&
 			cn(
 				// `tr > :first-child` pins only each row's first cell — a child

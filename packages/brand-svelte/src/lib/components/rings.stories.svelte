@@ -55,7 +55,7 @@
 </Story>
 
 <Story name="Gauges" asChild>
-	<div class="flex flex-wrap gap-10">
+	<div class="flex flex-wrap gap-12">
 		{#each [
 			{ value: '100%', ring: 1 },
 			{ value: '90%+', ring: 0.9 },
@@ -63,17 +63,17 @@
 		] as s (s.value)}
 			<div class="flex items-center gap-4">
 				<RingGauge value={s.ring} />
-				<span class="text-3xl font-medium tracking-[-0.03em]">{s.value}</span>
+				<span class="text-section font-medium">{s.value}</span>
 			</div>
 		{/each}
 	</div>
 </Story>
 
 <Story name="On the band" asChild>
-	<section class="band-orange relative overflow-hidden rounded-xl">
+	<section class="band-orange relative overflow-hidden rounded-card">
 		<BandArcs />
 		<div class="relative p-12">
-			<h2 class="text-4xl font-medium tracking-[-0.04em]">One person. All of it.</h2>
+			<h2 class="text-section font-medium">One person. All of it.</h2>
 		</div>
 	</section>
 </Story>

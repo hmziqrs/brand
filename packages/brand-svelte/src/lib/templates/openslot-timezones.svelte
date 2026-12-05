@@ -39,8 +39,8 @@
 		onValueChange={(c) => (city = c as City)}
 		options={(Object.keys(cities) as City[]).map((c) => ({ value: c, label: c }))}
 	/>
-	<div class="overflow-hidden rounded-xl border">
-		<div class="grid grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] gap-3 border-b px-5 py-3 text-xs text-muted-foreground">
+	<div class="overflow-hidden rounded-card border">
+		<div class="grid grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] gap-3 border-b px-6 py-3 text-xs text-muted-foreground">
 			<span>Lena, in Lisbon</span>
 			<span></span>
 			<span>Your guest, in {city}</span>
@@ -48,7 +48,7 @@
 		<ul class="divide-y">
 			{#each slots as s (s)}
 				{@const g = shift(s, offset)}
-				<li class="grid grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] items-center gap-3 px-5 py-3 text-sm">
+				<li class="grid grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] items-center gap-3 px-6 py-3 text-sm">
 					<span class="tabular-nums">Tue {s}</span>
 					<ArrowRight class="lucide size-3.75 text-muted-foreground" aria-hidden="true" />
 					<span class={cn("flex items-center gap-2 tabular-nums", g.night && "text-muted-foreground")}>
@@ -63,7 +63,7 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="border-t px-5 py-3 text-sm text-muted-foreground" aria-live="polite">
+		<p class="border-t px-6 py-3 text-sm text-muted-foreground" aria-live="polite">
 			{hidden ? `${hidden} of ${slots.length} times fall at night in ${city}, so your guest never sees them.` : `Every time works in ${city}. Your guest sees all ${slots.length}.`}
 		</p>
 	</div>

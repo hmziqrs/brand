@@ -118,7 +118,7 @@
 	<span
 		aria-hidden="true"
 		data-slot="questionnaire-choice-indicator"
-		class="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border border-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground dark:bg-input/30 dark:group-data-checked/questionnaire-choice:bg-primary"
+		class="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[25%] border border-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground dark:bg-input/30 dark:group-data-checked/questionnaire-choice:bg-primary"
 	>
 		<span
 			data-slot="questionnaire-choice-indicator-dot"
@@ -129,7 +129,7 @@
 			class="lucide hidden size-4 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
 		/>
 	</span>
-	<span data-slot="questionnaire-choice-label" class="flex min-w-0 flex-1 flex-col gap-1 leading-snug">
+	<span data-slot="questionnaire-choice-label" class="flex min-w-0 flex-1 flex-col gap-1">
 		{@render children?.()}
 	</span>
 	<span

@@ -31,7 +31,7 @@ const aside = Astro.slots.has("aside");
 >
   {band === "orange" && <BandArcs />}
   <Container size={width === "narrow" ? "narrow" : "wide"} class={cn(band === "orange" && "relative")}>
-    <div class={cn("flex flex-col gap-10", rule && "border-t pt-10")}>
+    <div class={cn("flex flex-col gap-12", rule && "border-t pt-12")}>
       {
         title ? (
           <SectionHead id={headId} title={title} accent={accent} kicker={kicker} lede={lede} layout={layout} more={more}>

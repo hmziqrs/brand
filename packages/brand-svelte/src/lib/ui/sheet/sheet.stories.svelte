@@ -64,7 +64,7 @@
 		</SheetHeader>
 		<SheetFooter>
 			<SheetClose class="hover:underline">Cancel</SheetClose>
-			<SheetClose class="rounded bg-primary px-4 py-2 text-primary-foreground">
+			<SheetClose class="rounded-button bg-primary px-4 py-2 text-primary-foreground">
 				Submit
 			</SheetClose>
 		</SheetFooter>

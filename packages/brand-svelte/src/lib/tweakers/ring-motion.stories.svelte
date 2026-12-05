@@ -54,12 +54,12 @@
 			<Segmented label="Site" options={sites.map((s) => ({ value: s, label: s }))} value={seed} onValueChange={(v) => (seed = v)} />
 			{@render PlayButton({ paused: allPaused, onClick: toggleAll, label: allPaused ? 'Play all' : 'Pause all' })}
 		</div>
-		<div class="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+		<div class="grid gap-x-12 gap-y-12 sm:grid-cols-2">
 			{#each presets as p (p.preset)}
 				<figure class="flex flex-col gap-4">
 					<Rings {seed} motion={p.preset} paused={galleryPaused[p.preset]} label={`Rings drawn from “${seed}”: ${p.name}`} />
 					<figcaption class="flex items-start justify-between gap-4">
-						<span class="text-sm leading-relaxed">
+						<span class="text-sm">
 							<span class="font-medium">{p.name}</span> <span class="text-muted-foreground">{p.note}</span>
 						</span>
 						{#if p.preset !== 'still'}

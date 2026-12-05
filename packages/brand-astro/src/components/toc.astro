@@ -20,7 +20,7 @@ const { items, current, numbered = false, class: className } = Astro.props;
           href={`#${item.id}`}
           aria-current={item.id === current ? "location" : undefined}
           class={cn(
-            "flex items-center gap-2 rounded-sm py-1 no-underline transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+            "flex items-center gap-2 rounded-control py-1 no-underline transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
             "text-muted-foreground aria-[current=location]:text-foreground aria-[current=location]:[&>[data-slot=marker]]:text-primary",
           )}
         >

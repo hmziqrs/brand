@@ -25,16 +25,16 @@
 {#snippet socials()}
 	{#if links.length}
 		<div class="flex gap-1">
-			{#each links as l (l.label)}<a href={l.href} aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"><BrandIcon icon={l.icon} class="size-4" /></a>{/each}
+			{#each links as l (l.label)}<a href={l.href} aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"><BrandIcon icon={l.icon} class="size-4" /></a>{/each}
 		</div>
 	{/if}
 {/snippet}
 
 {#if variant === "card"}
-	<article data-slot="person-card" class={cn("flex flex-col gap-4 rounded-xl p-6 ring-1 ring-foreground/10", className)}>
+	<article data-slot="person-card" class={cn("flex flex-col gap-4 rounded-card p-6 ring-1 ring-foreground/10", className)}>
 		{@render avatar("lg")}
 		<div class="flex flex-col gap-1"><h3 class="font-medium">{name}</h3><p class="text-sm text-muted-foreground">{role}</p></div>
-		{#if bio}<p class="text-sm leading-relaxed text-muted-foreground">{bio}</p>{/if}
+		{#if bio}<p class="text-sm text-muted-foreground">{bio}</p>{/if}
 		<div class="mt-auto">{@render socials()}</div>
 	</article>
 {:else}

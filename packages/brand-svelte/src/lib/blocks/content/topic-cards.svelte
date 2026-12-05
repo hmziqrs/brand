@@ -23,8 +23,8 @@
 
 	const card = $derived(
 		cn(
-			"group flex flex-col rounded-xl text-left ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-primary/70 motion-reduce:transition-none",
-			size === "sm" ? "gap-4 p-5" : "min-h-52 gap-5 p-6",
+			"group flex flex-col rounded-card text-left ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-primary/70 motion-reduce:transition-none",
+			size === "sm" ? "gap-4 p-6" : "min-h-52 gap-6 p-6",
 		),
 	);
 </script>
@@ -35,10 +35,10 @@
 		{#if !href}<span data-showing hidden={value !== s.topic} class={type.kicker}>{t.showing}</span>{/if}
 	</span>
 	<span class="mt-auto flex items-baseline gap-3">
-		<span class={cn("font-medium text-foreground tabular-nums", size === "sm" ? "text-3xl" : "text-figure")}>{s.count}</span>
+		<span class={cn("font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure")}>{s.count}</span>
 		<span class="text-sm text-muted-foreground">{s.count === 1 ? t.post : t.posts}{s.minutes === undefined ? "" : ` · ${fill(t.minutes, { minutes: s.minutes })}`}</span>
 	</span>
-	{#if s.latest}<span class="line-clamp-2 min-h-[2.6em] text-sm leading-[1.3] text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>{/if}
+	{#if s.latest}<span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>{/if}
 {/snippet}
 
 <div data-slot="topic-cards" data-mode={href ? "link" : "filter"} data-all={href ? undefined : all} data-value={href ? undefined : value} class={cn("grid gap-4", size === "sm" ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-3", className)}>

@@ -84,7 +84,7 @@
 	});
 </script>
 
-<div data-slot="donate-qr" role="img" aria-label={label} class={cn("aspect-square rounded-xl p-[7%]", className)} style:background-color={paper}>
+<div data-slot="donate-qr" role="img" aria-label={label} class={cn("aspect-square rounded-card p-[7%]", className)} style:background-color={paper}>
 	<div class="relative size-full">
 		<svg viewBox="-1 -1 {qr.size + 2} {qr.size + 2}" shape-rendering="crispEdges" aria-hidden="true" class={cn("size-full", morphing && "invisible")}>
 			<path d={qr.d} fill="currentColor" />

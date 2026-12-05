@@ -30,13 +30,13 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
     {kicker && <p class={recipes.type.kicker}>{kicker}</p>}
     <Heading
       id={id}
-      class={cn(size === "lg" ? recipes.type.section : "text-2xl font-medium text-balance", layout === "center" && "max-w-[18ch]", titleClass)}
+      class={cn(size === "lg" ? recipes.type.section : "text-xl font-medium text-balance", layout === "center" && "max-w-[18ch]", titleClass)}
     >{parts.lead}{parts.hit && <span class="text-primary">{parts.hit}</span>}{parts.tail}</Heading>
     {lede && layout !== "split" && <p class={recipes.type.lede}>{lede}</p>}
   </div>
   {
     ((lede && layout === "split") || aside || more) && (
-      <div class={cn("flex min-w-0 flex-col items-start gap-5", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
+      <div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
         {lede && layout === "split" && <p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>}
         <slot name="aside" />
         {
@@ -46,7 +46,7 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
               data-slot="section-head-more"
-              class={cn("inline-flex items-center gap-2 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline", recipes.focusRing)}
+              class={cn("inline-flex items-center gap-2 rounded-control text-sm font-medium text-primary underline-offset-4 hover:underline", recipes.focusRing)}
             >
               {more.label}
               <Arrow class="size-4" aria-hidden="true" />

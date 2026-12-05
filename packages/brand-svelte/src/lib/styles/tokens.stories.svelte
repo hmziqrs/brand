@@ -18,27 +18,11 @@
 	type Token = { name: string; value: string }
 	type Swatch = { name: string; colors: Record<string, string> }
 
-	const radius: Token[] = [
-		{ name: 'xs', value: '--radius-xs' },
-		{ name: 'sm', value: '--radius-sm' },
-		{ name: 'md', value: '--radius-md' },
-		{ name: 'lg', value: '--radius-lg' },
-	]
+	const radius: Token[] = ['button', 'control', 'card', 'overlay', 'pill'].map((name) => ({ name, value: `--radius-${name}` }))
 
-	const shadow: Token[] = [
-		{ name: 'xxs', value: '--shadow-2xs' },
-		{ name: 'xs', value: '--shadow-xs' },
-		{ name: 'sm', value: '--shadow-sm' },
-		{ name: 'md', value: '--shadow-md' },
-		{ name: 'lg', value: '--shadow-lg' },
-		{ name: 'xl', value: '--shadow-xl' },
-		{ name: '2xl', value: '--shadow-2xl' },
-	]
+	const shadow: Token[] = ['raised', 'overlay'].map((name) => ({ name, value: `--shadow-${name}` }))
 
-	const scale = [
-		{ name: 'x-1', value: 1 },
-		...Array.from({ length: 20 }, (_, idx) => ({ name: `x-${(idx + 1) * 4}`, value: (idx + 1) * 4 })),
-	]
+	const scale = [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128].map((px) => ({ name: String(px / 4), value: px / 4 }))
 
 	const functional: Swatch[] = [
 		{ name: 'Background', colors: { default: '--background', foreground: '--foreground' } },
@@ -79,30 +63,12 @@
 		{ name: 'mono', value: '--font-mono' },
 	]
 
-	const sizes: Token[] = [
-		{ name: 'xs', value: '--text-xs' },
-		{ name: 'sm', value: '--text-sm' },
-		{ name: 'base', value: '--text-base' },
-		{ name: 'lg', value: '--text-lg' },
-		{ name: 'xl', value: '--text-xl' },
-		{ name: '2xl', value: '--text-2xl' },
-		{ name: '3xl', value: '--text-3xl' },
-		{ name: '4xl', value: '--text-4xl' },
-		{ name: '5xl', value: '--text-5xl' },
-		{ name: '6xl', value: '--text-6xl' },
-	]
+	const sizes: Token[] = ['xs', 'sm', 'base', 'lg', 'xl', 'code', 'body', 'lede', 'section', 'headline', 'title', 'figure', 'display'].map((name) => ({
+		name,
+		value: `--text-${name}`,
+	}))
 
-	const weights: Token[] = [
-		{ name: 'thin', value: '--font-weight-thin' },
-		{ name: 'extralight', value: '--font-weight-extralight' },
-		{ name: 'light', value: '--font-weight-light' },
-		{ name: 'normal', value: '--font-weight-normal' },
-		{ name: 'medium', value: '--font-weight-medium' },
-		{ name: 'semibold', value: '--font-weight-semibold' },
-		{ name: 'bold', value: '--font-weight-bold' },
-		{ name: 'extrabold', value: '--font-weight-extrabold' },
-		{ name: 'black', value: '--font-weight-black' },
-	]
+	const weights: Token[] = ['normal', 'medium', 'semibold'].map((name) => ({ name, value: `--font-weight-${name}` }))
 
 	const tracking: Token[] = [
 		{ name: 'tighter', value: '--tracking-tighter' },
@@ -142,14 +108,14 @@
 
 {#snippet shadowTile(value: string)}
 	<div class="flex flex-col items-center gap-2">
-		<div class="size-20 rounded-md bg-card" style:box-shadow={fromBody(value)}></div>
+		<div class="size-20 rounded-control bg-card" style:box-shadow={fromBody(value)}></div>
 		<p class="text-center text-xs opacity-70">{value}</p>
 		<p class="text-center text-xs">{fromBody(value)}</p>
 	</div>
 {/snippet}
 
 {#snippet swatchList(colors: Record<string, string>)}
-	<div class="flex overflow-clip rounded-md border shadow">
+	<div class="flex overflow-clip rounded-control border shadow-raised">
 		{#each Object.entries(colors) as [name, value] (value)}
 			<div class="flex w-full flex-col gap-1 bg-background pb-3">
 				<div class="h-16 w-full" style:background-color={fromRoot(value)}></div>
@@ -229,7 +195,7 @@
 
 <Story name="Shadow" asChild>
 	<Table>
-		{@render twoColumnHead('Preview', 'sr-only shadow-2xl')}
+		{@render twoColumnHead('Preview', 'sr-only shadow-overlay')}
 		{@render tokenRows(shadow, shadowTile)}
 	</Table>
 </Story>
@@ -281,19 +247,19 @@
 	<Table>
 		<TableHeader>
 			<TableRow>
-				<TableHead class="pl-5">Pair</TableHead>
+				<TableHead class="pl-6">Pair</TableHead>
 				<TableHead class="text-right">Dark</TableHead>
 				<TableHead class="text-right">Light</TableHead>
-				<TableHead class="pr-5 text-right">Needs</TableHead>
+				<TableHead class="pr-6 text-right">Needs</TableHead>
 			</TableRow>
 		</TableHeader>
 		<TableBody>
 			{#each contrast as result (result.label)}
 				<TableRow>
-					<TableCell class="pl-5">{result.label}</TableCell>
+					<TableCell class="pl-6">{result.label}</TableCell>
 					<TableCell class="text-right tabular-nums">{result.ratio.dark.toFixed(1)}:1</TableCell>
 					<TableCell class="text-right tabular-nums">{result.ratio.light.toFixed(1)}:1</TableCell>
-					<TableCell class="pr-5 text-right">
+					<TableCell class="pr-6 text-right">
 						<Tag tone={result.pass ? 'success' : 'destructive'}>{result.min}:1</Tag>
 					</TableCell>
 				</TableRow>

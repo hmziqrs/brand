@@ -77,7 +77,7 @@
 	{#if selection}
 		{@render selection()}
 	{:else}
-		<div class="flex min-h-14 flex-col gap-3 rounded-xl border border-border px-3 py-2 sm:flex-row sm:items-center">
+		<div class="flex min-h-14 flex-col gap-3 rounded-card border border-border px-3 py-2 sm:flex-row sm:items-center">
 			{#if search}
 				<div class="relative w-full sm:w-60">
 					<Search class="lucide pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
@@ -89,14 +89,14 @@
 						aria-label={search.label}
 						placeholder={search.placeholder ?? "Search…"}
 						enterkeyhint="search"
-						class="peer pl-8 pr-8 h-11 md:text-base text-foreground focus-visible:border-outline focus-visible:ring-outline/50 focus-visible:transition-none"
+						class="peer pl-8 pr-8 h-11 md:text-base text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:transition-none"
 						onkeydown={onInputKeydown}
 					/>
 					<button
 							type="button"
 							aria-label="Clear search"
 							onclick={() => applyNow("")}
-							class="absolute top-1/2 right-2 flex size-5 peer-placeholder-shown:hidden -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+							class="absolute top-1/2 right-2 flex size-5 peer-placeholder-shown:hidden -translate-y-1/2 items-center justify-center rounded-control text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
 						>
 							<X class="lucide size-4" aria-hidden="true" />
 						</button>
@@ -108,7 +108,7 @@
 				{#if clearFiltersHref}
 					<a
 						href={clearFiltersHref}
-						class="rounded-md text-sm whitespace-nowrap text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+						class="rounded-control text-sm whitespace-nowrap text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
 					>
 						Clear filters
 					</a>

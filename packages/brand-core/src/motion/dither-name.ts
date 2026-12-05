@@ -100,9 +100,11 @@ export function mountDitherName(host: HTMLElement, canvas: HTMLCanvasElement, { 
     o.textBaseline = "alphabetic"
     const x0 = (w - ((m.width + sq) / 100) * fs) / 2 / size
     const base = (asc + size * 2) / size
+    // brand-check-ignore-next-line colors
     o.fillStyle = "rgb(255,0,0)"
     o.fillText(name, x0, base)
     const q = s * 0.36
+    // brand-check-ignore-next-line colors
     o.fillStyle = "rgb(0,255,0)"
     o.fillRect(x0 + (m.width / 100) * s + s * 0.07, base - q, q, q)
     const data = o.getImageData(0, 0, cols, rows).data

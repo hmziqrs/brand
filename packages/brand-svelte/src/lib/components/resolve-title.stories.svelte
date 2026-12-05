@@ -11,6 +11,6 @@
 
 <Story name="Default" asChild>
 	<section data-pointer-host class="flex min-h-[24rem] items-center justify-center px-6 text-center">
-		<ResolveTitle text="EXAMPLE LABS" class="text-display font-light tracking-[0.16em] text-foreground [text-indent:0.16em]" />
+		<ResolveTitle text="EXAMPLE LABS" class="text-display font-normal text-foreground [text-indent:0.16em]" />
 	</section>
 </Story>

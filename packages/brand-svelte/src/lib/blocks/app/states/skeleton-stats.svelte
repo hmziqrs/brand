@@ -22,7 +22,7 @@
 	aria-hidden="true"
 >
 	{#each Array.from({ length: count }) as _, i (i)}
-		<div class="flex flex-col gap-3 rounded-xl border border-border px-4 py-4">
+		<div class="flex flex-col gap-3 rounded-card border border-border px-4 py-4">
 			<Skeleton class="h-5 w-24" />
 			<Skeleton class="h-8 w-20" />
 			<div class="flex flex-wrap items-center gap-x-2 gap-y-1">

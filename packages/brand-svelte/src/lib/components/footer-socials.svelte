@@ -36,7 +36,7 @@
 					title={label}
 					rel={s.platform === "mail" || s.platform === "rss" ? undefined : "me noopener"}
 					class={cn(
-						"inline-flex h-9 min-w-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-foreground/6 hover:text-primary motion-reduce:transition-none",
+						"inline-flex h-9 min-w-9 items-center justify-center rounded-button text-foreground transition-colors hover:bg-foreground/6 hover:text-primary motion-reduce:transition-none",
 						named && "px-2",
 						focusRing,
 					)}

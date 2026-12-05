@@ -44,7 +44,7 @@
 			{/each}
 		</div>
 	{/if}
-	<div class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+	<div class="grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
 		{#each shown as p (p.title)}
 			<div animate:flip={{ duration: still ? 0 : 300 }} data-picture-item data-group={p.group} class="flex min-w-0">
 				<PictureCard title={p.title} summary={p.summary ?? p.dek} meta={p.meta} tag={p.tag} image={p.image} art={p.art} href={p.href ?? href} class="w-full" />

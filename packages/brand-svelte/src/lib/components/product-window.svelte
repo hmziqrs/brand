@@ -17,9 +17,9 @@
 	}: ProductWindowProps & { children: Snippet; class?: string } = $props();
 </script>
 
-<div data-slot="product-window" class={cn("relative isolate", panel && "overflow-hidden rounded-2xl p-3 sm:p-7", className)}>
+<div data-slot="product-window" class={cn("relative isolate", panel && "overflow-hidden rounded-card p-3 sm:p-8", className)}>
 	{#if panel}<ShaderMaterial {preset} rendering="image" animated={false} controls={false} sizes="(min-width: 1024px) 50vw, 100vw" class="absolute inset-0 -z-10 bg-transparent" />{/if}
-	<Glass variant="frost" class="overflow-hidden rounded-xl border border-background/25 shadow-[0_1px_0_0_color-mix(in_oklab,white_30%,transparent)_inset,0_30px_70px_-28px_color-mix(in_oklab,black_55%,transparent)] dark:border-foreground/25">
+	<Glass variant="frost" class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay dark:border-foreground/25">
 		{#if chrome}<div class="relative flex h-11 items-center border-b border-foreground/10 px-4">
 			<span aria-hidden="true" class="flex gap-2">
 				<i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow"></i><i class="size-3 rounded-full bg-green"></i>

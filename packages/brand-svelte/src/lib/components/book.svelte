@@ -48,30 +48,30 @@
 	aria-pressed={turned}
 	aria-label={`${title}. ${label}`}
 	data-slot="book"
-	class={cn("relative mx-auto block w-full cursor-pointer rounded-md outline-none [perspective:1400px] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-8 focus-visible:ring-offset-background", className)}
+	class={cn("relative mx-auto block w-full cursor-pointer rounded-control outline-none [perspective:1400px] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-8 focus-visible:ring-offset-background", className)}
 	style:--d="{depth}cqw"
 >
 	<span aria-hidden="true" data-part="shadow" class="absolute -bottom-[6%] left-[10%] block h-[6%] w-[80%] rounded-[50%] blur-lg transition-transform duration-500 ease-out motion-reduce:transition-none" style:transform="translateX({pose.shadowX}%) scaleX({pose.shadowScale})"></span>
 	<span class="relative block aspect-[3/4] transition-transform duration-700 ease-out [transform-style:preserve-3d] motion-reduce:transition-none" style:transform="rotateX({pose.x}deg) rotateY({pose.y}deg)">
-		<span aria-hidden="true" data-face={faceData} class={cn("absolute inset-0 block overflow-hidden rounded-l-md rounded-r-sm p-[9%] text-left [backface-visibility:hidden]", face)} style:transform="rotateY(180deg) translateZ(calc(var(--d) / 2))">
+		<span aria-hidden="true" data-face={faceData} class={cn("absolute inset-0 block overflow-hidden rounded-l-control rounded-r-control p-[9%] text-left [backface-visibility:hidden]", face)} style:transform="rotateY(180deg) translateZ(calc(var(--d) / 2))">
 			<span data-part="back-edge" class="absolute inset-y-0 right-0 block w-[4%]"></span>
 			<span class="relative flex h-full flex-col">{@render back?.()}</span>
 		</span>
 		<span aria-hidden="true" data-part="pages" class="absolute top-[1.2%] right-[calc(var(--d)/-2)] bottom-[1.2%] block w-[var(--d)]" style:transform="rotateY(90deg) translateZ(-0.6cqw)"></span>
 		<span aria-hidden="true" data-part="pages-h" class="absolute top-[calc(var(--d)/-2)] right-[1.2%] left-[1%] block h-[var(--d)]" style:transform="rotateX(90deg) translateZ(-0.4cqw)"></span>
 		<span aria-hidden="true" data-part="pages-h" class="absolute right-[1.2%] bottom-[calc(var(--d)/-2)] left-[1%] block h-[var(--d)]" style:transform="rotateX(-90deg) translateZ(-0.4cqw)"></span>
-		<span aria-hidden="true" data-face={faceData} class={cn("absolute top-0 bottom-0 left-[calc(var(--d)/-2)] block w-[var(--d)] rounded-sm", face)} style:transform="rotateY(-90deg)">
+		<span aria-hidden="true" data-face={faceData} class={cn("absolute top-0 bottom-0 left-[calc(var(--d)/-2)] block w-[var(--d)] rounded-control", face)} style:transform="rotateY(-90deg)">
 			<span data-part="spine" class="absolute inset-0 block"></span>
 		</span>
-		<span data-face={faceData} class={cn("absolute inset-0 block overflow-hidden rounded-l-sm rounded-r-md p-[9%] text-left [backface-visibility:hidden]", face)} style:transform="translateZ(calc(var(--d) / 2))">
+		<span data-face={faceData} class={cn("absolute inset-0 block overflow-hidden rounded-l-control rounded-r-control p-[9%] text-left [backface-visibility:hidden]", face)} style:transform="translateZ(calc(var(--d) / 2))">
 			<span aria-hidden="true" data-part="crease" class="absolute inset-y-0 left-[4%] block w-px"></span>
 			<span aria-hidden="true" data-part="hinge" class="absolute inset-y-0 left-0 block w-[4%]"></span>
 			<span aria-hidden="true" data-part="gloss" class="absolute inset-0 block opacity-70"></span>
 			<span class="relative flex h-full flex-col">
 				{#if eyebrow}<span class="block text-[max(0.6rem,4cqw)] leading-none font-medium">{eyebrow}</span>{/if}
-				<span class="mt-[14%] block text-[max(1rem,10cqw)] leading-[1.02] font-medium tracking-[-0.035em] text-balance">{title}</span>
+				<span class="mt-[14%] block text-[max(1rem,10cqw)] font-medium text-balance">{title}</span>
 				{#if art}<span class="mt-auto block">{@render art()}</span>{/if}
-				{#if note}<span class={cn("block text-[max(0.55rem,3.4cqw)] leading-snug opacity-80", art ? "mt-[8%]" : "mt-auto")}>{note}</span>{/if}
+				{#if note}<span class={cn("block text-[max(0.55rem,3.4cqw)] opacity-80", art ? "mt-[8%]" : "mt-auto")}>{note}</span>{/if}
 			</span>
 		</span>
 	</span>

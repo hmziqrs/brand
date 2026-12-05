@@ -35,7 +35,7 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
     <div class="hidden min-w-0 lg:block">
       <PostContents items={contents} variant="rail" numbered label={t.contents} class="sticky top-[calc(var(--nav-h,0px)+2rem)]" />
     </div>
-    <div class="flex min-w-0 flex-col gap-10">
+    <div class="flex min-w-0 flex-col gap-12">
       {doc.lede && <SummaryBox label={t.summary}>{doc.lede}</SummaryBox>}
       {
         doc.preamble && doc.preamble.length > 0 && (
@@ -44,7 +44,7 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
           </Prose>
         )
       }
-      <article class="flex min-w-0 flex-col gap-10">
+      <article class="flex min-w-0 flex-col gap-12">
         {
           doc.sections.map((s, i) => (
             <LegalSection n={i + 1} title={s.title} headingId={legalSectionId(doc, s)}>
@@ -85,7 +85,7 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
                   href={doc.history}
                   target={external(doc.history) ? "_blank" : undefined}
                   rel={external(doc.history) ? "noopener noreferrer" : undefined}
-                  class={cn("inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
+                  class={cn("inline-flex items-center gap-1 rounded-control text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
                 >
                   Every change to this page
                   {external(doc.history) && <ArrowUpRight class="size-4" aria-hidden="true" />}

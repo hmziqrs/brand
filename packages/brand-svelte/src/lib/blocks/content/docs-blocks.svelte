@@ -52,7 +52,7 @@
 	{:else if b.kind === "h2"}
 		<h2 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)">{b.text}</h2>
 	{:else if b.kind === "h3" || b.kind === "h4"}
-		<h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="mt-3 text-base font-medium tracking-[-0.01em]">{b.text}</h3>
+		<h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="mt-3 text-base font-medium">{b.text}</h3>
 	{:else if b.kind === "code"}
 		<div class={codeClass}>
 			{#if b.files.length > 1}

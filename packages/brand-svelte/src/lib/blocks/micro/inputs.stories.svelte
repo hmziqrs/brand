@@ -46,7 +46,7 @@
 </script>
 
 <Story name="Copy field" asChild>
-	<div class="flex w-80 items-center gap-2 rounded-lg border bg-card p-2 pl-3">
+	<div class="flex w-80 items-center gap-2 rounded-control border bg-card p-2 pl-3">
 		<code class="min-w-0 flex-1 truncate font-mono text-sm">bun add @hmziq/brand</code>
 		<Button size="sm" variant={copied ? "default" : "outline"} onclick={() => (copied = true)}>
 			{#if copied}<Check class="lucide" />Copied{:else}<Copy class="lucide" />Copy{/if}
@@ -65,7 +65,7 @@
 					inputmode="numeric"
 					value={digit}
 					oninput={(e) => (code[i] = e.currentTarget.value)}
-					class="size-12 rounded-lg border bg-card text-center font-mono text-xl outline-none focus:border-primary {i === 3 ? 'border-primary' : ''}"
+					class="size-12 rounded-control border bg-card text-center font-mono text-xl outline-none focus:border-primary {i === 3 ? 'border-primary' : ''}"
 				/>
 				{#if i === 2}<span class="self-center text-muted-foreground">–</span>{/if}
 			{/each}
@@ -76,11 +76,11 @@
 
 <Story name="Label input" asChild>
 	<div class="flex w-80 flex-col gap-3">
-		<label class="flex flex-col rounded-lg border bg-card px-3 pt-2 pb-3 focus-within:border-primary">
+		<label class="flex flex-col rounded-control border bg-card px-3 pt-2 pb-3 focus-within:border-primary">
 			<span class="text-xs font-medium text-muted-foreground">Work email</span>
 			<input value="ada@hmziq.dev" class="bg-transparent text-sm outline-none" />
 		</label>
-		<label class="flex flex-col rounded-lg border border-destructive/60 bg-card px-3 pt-2 pb-3">
+		<label class="flex flex-col rounded-control border border-destructive/60 bg-card px-3 pt-2 pb-3">
 			<span class="text-xs font-medium text-destructive">Company</span>
 			<input placeholder="Required" class="bg-transparent text-sm outline-none" />
 		</label>
@@ -100,7 +100,7 @@
 </Story>
 
 <Story name="AI chat input" asChild>
-	<div class="flex w-[28rem] flex-col gap-2 rounded-2xl border bg-card p-3">
+	<div class="flex w-[28rem] flex-col gap-2 rounded-card border bg-card p-3">
 		<textarea rows="2" placeholder="Ask about your project…" class="resize-none bg-transparent text-sm outline-none"></textarea>
 		<div class="flex items-center gap-2">
 			<Button size="icon-sm" variant="ghost" aria-label="Attach"><Paperclip class="lucide" /></Button>
@@ -112,7 +112,7 @@
 </Story>
 
 <Story name="Command bar" asChild>
-	<div class="w-[28rem] overflow-hidden rounded-xl border bg-card">
+	<div class="w-[28rem] overflow-hidden rounded-card border bg-card">
 		<div class="flex items-center gap-2 border-b px-3 py-3">
 			<Search class="lucide size-4 text-muted-foreground" />
 			<input placeholder="Type a command" value="dep" class="flex-1 bg-transparent text-sm outline-none" />
@@ -120,7 +120,7 @@
 		</div>
 		<ul class="p-2 text-sm">
 			{#each [["Deploy to production", "⌘D"], ["Dependencies", "⌘J"], ["Open deploy logs", ""]] as [label, key], i (label)}
-				<li class="flex items-center justify-between rounded-md px-3 py-2 {i === 0 ? 'bg-muted' : 'hover:bg-muted/60'}">
+				<li class="flex items-center justify-between rounded-control px-3 py-2 {i === 0 ? 'bg-muted' : 'hover:bg-muted/60'}">
 					<span>{label}</span>
 					{#if key}<Kbd>{key}</Kbd>{:else if i === 0}<CornerDownLeft class="lucide size-4" />{/if}
 				</li>
@@ -147,13 +147,13 @@
 
 <Story name="Upload dropzone" asChild>
 	<div class="flex w-96 flex-col gap-3">
-		<label class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed bg-card px-6 py-10 text-center hover:border-primary hover:bg-primary/5">
+		<label class="flex cursor-pointer flex-col items-center gap-2 rounded-card border border-dashed bg-card px-6 py-12 text-center hover:border-primary hover:bg-primary/5">
 			<span class="grid size-10 place-items-center rounded-full bg-muted"><Upload class="lucide size-5" /></span>
 			<span class="text-sm font-medium">Drop files or browse</span>
 			<span class="text-xs text-muted-foreground">PNG, SVG or PDF up to 10 MB</span>
 			<input type="file" class="sr-only" />
 		</label>
-		<div class="flex items-center gap-3 rounded-lg border bg-card p-3">
+		<div class="flex items-center gap-3 rounded-control border bg-card p-3">
 			<FileText class="lucide size-5 text-muted-foreground" />
 			<div class="min-w-0 flex-1">
 				<p class="truncate text-sm">brand-guide.pdf</p>
@@ -170,7 +170,7 @@
 			bind:this={pad}
 			width="768"
 			height="320"
-			class="h-40 w-full touch-none rounded-xl border bg-card text-foreground"
+			class="h-40 w-full touch-none rounded-card border bg-card text-foreground"
 			onpointerdown={(e) => stroke(e, true)}
 			onpointermove={(e) => stroke(e)}
 			onpointerup={() => (drawing = false)}

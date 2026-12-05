@@ -10,21 +10,21 @@
 </script>
 
 {#if i === 0}
-	<p class="text-sm leading-snug font-medium text-foreground">Field app for site inspectors</p>
+	<p class="text-sm font-medium text-foreground">Field app for site inspectors</p>
 	<ul class="mt-3 space-y-2 text-sm text-foreground/90">
 		{#each ["Who it is for", "What done means", "Phone, desktop, web or terminal"] as l (l)}
 			<li class="flex items-start gap-2"><Check class="lucide mt-1 size-4 shrink-0 text-primary" />{l}</li>
 		{/each}
 	</ul>
-	<p class="mt-4 inline-flex rounded-md px-2 py-1 font-mono text-xs text-foreground ring-1 ring-foreground/15">Signed off by both sides</p>
+	<p class="mt-4 inline-flex rounded-control px-2 py-1 font-mono text-xs text-foreground ring-1 ring-foreground/15">Signed off by both sides</p>
 {:else if i === 1}
-	<div class="grid h-24 grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-lg px-4 ring-1 ring-foreground/10">
-		<span class="text-5xl leading-none font-medium tracking-[-0.04em] text-foreground">Aa</span>
+	<div class="grid h-24 grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-control px-4 ring-1 ring-foreground/10">
+		<span class="text-figure leading-none font-medium text-foreground">Aa</span>
 		<span class="flex flex-col gap-2" aria-hidden="true">
 			<span class="h-2 w-4/5 rounded-full bg-foreground/60"></span>
 			<span class="h-2 w-full rounded-full bg-foreground/25"></span>
 			<span class="h-2 w-3/5 rounded-full bg-foreground/25"></span>
-			<span class="mt-1 h-3 w-12 rounded-sm bg-primary"></span>
+			<span class="mt-1 h-3 w-12 rounded-control bg-primary"></span>
 		</span>
 	</div>
 	<div class="mt-3 flex items-center gap-2">
@@ -34,7 +34,7 @@
 		<span class="ml-auto font-mono text-xs text-foreground">12 screens</span>
 	</div>
 {:else if i === 2}
-	<pre class="overflow-hidden rounded-lg p-3 font-mono text-xs leading-relaxed text-foreground ring-1 ring-foreground/10"><span class="text-primary">fn</span> sync(queue: &amp;<span class="text-primary">mut</span> Queue) {"{"}
+	<pre class="overflow-hidden rounded-card p-3 font-mono text-xs text-foreground ring-1 ring-foreground/10"><span class="text-primary">fn</span> sync(queue: &amp;<span class="text-primary">mut</span> Queue) {"{"}
   <span class="text-blue">for</span> photo <span class="text-blue">in</span> queue.drain() {"{"}
     upload(photo)?;
   {"}"}
@@ -46,7 +46,7 @@
 {:else}
 	<div class="grid grid-cols-4 gap-2">
 		{#each [Smartphone, Monitor, Globe, SquareTerminal] as P, k (k)}
-			<span class="grid aspect-square place-items-center rounded-lg text-foreground ring-1 ring-foreground/15"><P class="lucide size-4" /></span>
+			<span class="grid aspect-square place-items-center rounded-card text-foreground ring-1 ring-foreground/15"><P class="lucide size-4" /></span>
 		{/each}
 	</div>
 	<p class="mt-3 text-sm font-medium text-foreground">Version 1.0, signed</p>

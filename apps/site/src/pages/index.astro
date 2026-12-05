@@ -22,24 +22,24 @@ const businesses = [
   ["gardening", "brutal"],
 ] as const;
 
-const title = "text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance";
-const prose = "max-w-[40rem] text-[clamp(18px,1.4vw,20px)] leading-[1.6] text-pretty";
+const title = "text-section font-medium text-balance";
+const prose = "max-w-[40rem] text-lede text-pretty";
 ---
 
 <Site title="brand by hmziq: a brand identity for my websites, apps, posts and videos" description="One look for everything I make: websites, apps, images, social media posts, changelogs, press releases, blogs and videos. See it, and build your own.">
-  <article class="flex flex-col gap-32 pb-32 md:gap-48 md:pb-48">
+  <article class="flex flex-col gap-32 pb-32">
     <header class="relative -mt-16 flex min-h-svh flex-col pt-16">
       <StringField />
-      <Container size="wide" class="relative flex flex-1 flex-col items-center justify-center py-20 text-center">
+      <Container size="wide" class="relative flex flex-1 flex-col items-center justify-center py-24 text-center">
         <h1 class="text-display font-medium text-balance">No more slop<span class="text-primary">.</span></h1>
-        <p class="mt-5 max-w-[34rem] text-[clamp(18px,1.4vw,20px)] leading-[1.55] text-pretty">Learn to make a design identity.<br />Stop getting generic slop from AI.</p>
+        <p class="mt-6 max-w-[34rem] text-lede text-pretty">Learn to make a design identity.<br />Stop getting generic slop from AI.</p>
       </Container>
     </header>
 
     <section>
       <Container size="wide">
         <h2 class={cn(title, "text-center")}>You must've come across sites like these.</h2>
-        <div class="mt-16 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5" role="img" aria-label="Six made-up websites for six different businesses, in different colors and layouts, all saying the same things.">
+        <div class="mt-16 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-6" role="img" aria-label="Six made-up websites for six different businesses, in different colors and layouts, all saying the same things.">
           {businesses.map(([business, skin]) => <SlopPage business={business} skin={skin} />)}
         </div>
       </Container>
@@ -51,15 +51,15 @@ const prose = "max-w-[40rem] text-[clamp(18px,1.4vw,20px)] leading-[1.6] text-pr
         <p class={`${prose} mt-6`}>Websites, images, social media posts, changelogs, press releases, blogs, video intros and outros. They all get the same components and graphics, so if you come across two of them, you'll see the similarities.</p>
         <div class="same-look mt-16 grid items-end gap-6">
           <figure class="min-w-0">
-            <img src="/og.png" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-xl ring-1 ring-foreground/10" />
+            <img src="/og.png" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-card ring-1 ring-foreground/10" />
             <figcaption class="mt-2 text-sm text-muted-foreground">An image for a social media post</figcaption>
           </figure>
           <figure class="min-w-0">
-            <div class="overflow-hidden rounded-xl ring-1 ring-foreground/10"><Splash layout="wide" /></div>
+            <div class="overflow-hidden rounded-card ring-1 ring-foreground/10"><Splash layout="wide" /></div>
             <figcaption class="mt-2 text-sm text-muted-foreground">A video intro</figcaption>
           </figure>
           <figure class="min-w-0">
-            <div class="overflow-hidden rounded-xl ring-1 ring-foreground/10"><Splash layout="tall" /></div>
+            <div class="overflow-hidden rounded-card ring-1 ring-foreground/10"><Splash layout="tall" /></div>
             <figcaption class="mt-2 text-sm text-muted-foreground">A short</figcaption>
           </figure>
         </div>

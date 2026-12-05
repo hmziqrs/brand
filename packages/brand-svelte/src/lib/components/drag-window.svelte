@@ -41,10 +41,7 @@
 <figure bind:this={box} data-slot="drag-window" class={cn("relative m-0", held && "z-30", className)} style:translate={x || y ? `${x}px ${y}px` : undefined}>
 	<Glass
 		variant="frost"
-		class={cn(
-			"overflow-hidden rounded-xl border border-background/25 shadow-[0_1px_0_0_color-mix(in_oklab,white_30%,transparent)_inset,0_30px_70px_-28px_color-mix(in_oklab,black_55%,transparent)] transition-shadow duration-200 motion-reduce:transition-none dark:border-foreground/25",
-			held && "shadow-[0_1px_0_0_color-mix(in_oklab,white_30%,transparent)_inset,0_44px_90px_-30px_color-mix(in_oklab,black_70%,transparent)]",
-		)}
+		class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay transition-shadow duration-200 motion-reduce:transition-none dark:border-foreground/25"
 	>
 		<div
 			role="presentation"

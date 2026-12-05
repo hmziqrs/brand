@@ -72,7 +72,7 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				class={cn(
-					"inline-flex h-10 items-center gap-2 rounded-md border px-4 text-sm font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45 motion-reduce:transition-none",
+					"inline-flex h-10 items-center gap-2 rounded-button border px-4 text-sm font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45 motion-reduce:transition-none",
 					focusRing,
 					hoverClass(n.tone),
 				)}
@@ -94,7 +94,7 @@
 	<p data-slot="share-bar" data-variant={variant} class={cn("text-sm", className)}>
 		{t.share.sentence}
 		{#each networks as n, i (n.platform)}
-			{#if i > 0}{i === networks.length - 1 ? `, ${t.share.or} ` : ", "}{/if}<a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-sm font-medium text-primary underline underline-offset-3 transition-colors motion-reduce:transition-none", focusRing, hoverClass(n.tone))}>{n.name}</a>
+			{#if i > 0}{i === networks.length - 1 ? `, ${t.share.or} ` : ", "}{/if}<a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-primary underline underline-offset-3 transition-colors motion-reduce:transition-none", focusRing, hoverClass(n.tone))}>{n.name}</a>
 		{/each}
 		.
 	</p>

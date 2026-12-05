@@ -29,7 +29,7 @@ const summary = variant === "summary";
 {
   foldable ? (
     <div data-slot="release-notes" data-variant={variant} data-open={open || undefined} data-grouped-class={grouped} data-summary-class={folded} class={summary ? folded : grouped}>
-      <p data-release-summary hidden={!summary || open} class="max-w-[46rem] text-sm leading-relaxed text-foreground/80 [overflow-wrap:anywhere]">{releaseSummary(release)}</p>
+      <p data-release-summary hidden={!summary || open} class="max-w-[46rem] text-sm text-foreground/80 [overflow-wrap:anywhere]">{releaseSummary(release)}</p>
       <div data-release-rest hidden={summary && !open} class="contents">
         {release.groups.map(([kind, items]) => (
           <div data-group={kind} class="grid items-start gap-x-4 gap-y-2 group-data-[variant=summary]/notes:mt-4 md:grid-cols-[6rem_minmax(0,1fr)]">
@@ -40,7 +40,7 @@ const summary = variant === "summary";
               {items.map((item) => {
                 const part = partOf(kind, item);
                 return (
-                  <li data-change data-words={itemWords(item).toLowerCase()} data-plain={plainText(itemText(item))} data-spot={part ?? undefined} class={cn("group/change relative pl-4 text-sm leading-relaxed [overflow-wrap:anywhere]", part && "cursor-default")}>
+                  <li data-change data-words={itemWords(item).toLowerCase()} data-plain={plainText(itemText(item))} data-spot={part ?? undefined} class={cn("group/change relative pl-4 text-sm [overflow-wrap:anywhere]", part && "cursor-default")}>
                     <i aria-hidden="true" class={cn(dots, "border-muted-foreground group-data-[lit]/change:border-primary group-data-[lit]/change:bg-primary")} />
                     <Fragment set:html={changeHtml(item)} />
                   </li>
@@ -68,7 +68,7 @@ const summary = variant === "summary";
     <ul data-slot="release-notes" data-variant={variant} class={cn("mt-4 flex max-w-[46rem] flex-col gap-2", className)}>
       {release.groups.flatMap(([kind, items]) =>
         items.map((item) => (
-          <li class="relative grid items-start gap-x-3 gap-y-1 pl-4 text-sm leading-relaxed [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
+          <li class="relative grid items-start gap-x-3 gap-y-1 pl-4 text-sm [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
             <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
             <span class="justify-self-start">
               <KindTag kind={kind} />
@@ -85,7 +85,7 @@ const summary = variant === "summary";
           <KindTag kind={kind} count={items.length} />
           <ul class="flex flex-col gap-2">
             {items.map((item) => (
-              <li class="relative pl-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
+              <li class="relative pl-4 text-sm [overflow-wrap:anywhere]">
                 <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
                 <Fragment set:html={changeHtml(item)} />
               </li>
@@ -95,7 +95,7 @@ const summary = variant === "summary";
       ))}
     </div>
   ) : (
-    <div data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-xl border", className)}>
+    <div data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-card border", className)}>
       <div role="tablist" aria-label={t.kinds} class="-ml-2 flex h-10 items-center gap-1 border-b pr-2 pl-4">
         {release.groups.map(([kind], i) => (
           <button
@@ -103,16 +103,16 @@ const summary = variant === "summary";
             role="tab"
             data-release-tab
             aria-selected={i === 0}
-            class="h-7 rounded-md px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+            class="h-7 rounded-control px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
           >
             {kind}
           </button>
         ))}
       </div>
       {release.groups.map(([, items], i) => (
-        <ul data-release-panel hidden={i !== 0} class="flex flex-col gap-2 px-5 py-4">
+        <ul data-release-panel hidden={i !== 0} class="flex flex-col gap-2 px-6 py-4">
           {items.map((item) => (
-            <li class="relative pl-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
+            <li class="relative pl-4 text-sm [overflow-wrap:anywhere]">
               <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
               <Fragment set:html={changeHtml(item)} />
             </li>

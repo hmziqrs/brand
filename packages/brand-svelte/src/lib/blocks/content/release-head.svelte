@@ -16,9 +16,9 @@
 
 <div data-slot="release-head" class={cn("flex flex-wrap items-baseline gap-x-4 gap-y-2", className)}>
 	{#if level === 2}
-		<h2 class="text-lg leading-[1.4] font-medium tabular-nums">v{release.v}</h2>
+		<h2 class="text-lg font-medium tabular-nums">v{release.v}</h2>
 	{:else}
-		<h3 class="text-lg leading-[1.4] font-medium tabular-nums">v{release.v}</h3>
+		<h3 class="text-lg font-medium tabular-nums">v{release.v}</h3>
 	{/if}
 	<Kicker>{#if longDate}<time datetime={dateTime(release.date)}>{dateLabel(release.date)}</time>{:else}{release.date}{/if}</Kicker>
 	<span class="inline-flex flex-wrap gap-2">

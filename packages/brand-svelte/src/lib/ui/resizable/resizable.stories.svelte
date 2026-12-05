@@ -12,7 +12,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<ResizablePaneGroup direction="horizontal" class="max-w-96 rounded-lg border">
+	<ResizablePaneGroup direction="horizontal" class="max-w-96 rounded-control border">
 		<ResizablePane defaultSize={50}>
 			<div class="flex h-[200px] items-center justify-center p-6">
 				<span class="font-semibold">One</span>

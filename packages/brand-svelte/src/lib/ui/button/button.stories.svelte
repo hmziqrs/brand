@@ -71,10 +71,10 @@
 </Story>
 
 <Story name="Glass In A Hero" asChild parameters={{ layout: 'fullscreen' }}>
-	<div class="relative isolate flex min-h-[32rem] items-center overflow-hidden px-6 py-20 md:px-16">
+	<div class="relative isolate flex min-h-[32rem] items-center overflow-hidden px-6 py-24 md:px-16">
 		<ShaderMaterial rendering="image" preset="copper-sweep" controls={false} class="absolute inset-0 -z-10" />
 		<div class="flex max-w-xl flex-col gap-6">
-			<h1 class="text-4xl font-medium tracking-[-0.03em] text-balance md:text-5xl">One look for every site.</h1>
+			<h1 class="text-title font-medium text-balance">One look for every site.</h1>
 			<div class="flex flex-wrap gap-3">
 				<Button size="lg">Get started</Button>
 				<Button variant="glass" size="lg">Read the story</Button>

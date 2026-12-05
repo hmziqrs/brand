@@ -88,7 +88,7 @@
 	<span class={cn("font-mono text-xs tabular-nums", code === 200 ? "text-success" : "text-warning")}>{code ?? "—"}</span>
 {/snippet}
 
-<div class="min-w-0 overflow-hidden rounded-xl border">
+<div class="min-w-0 overflow-hidden rounded-card border">
 	<div class="flex h-12 items-center justify-between gap-3 border-b pr-2 pl-4">
 		<span class="text-sm font-medium">Deliveries</span>
 		<span class="flex gap-2">

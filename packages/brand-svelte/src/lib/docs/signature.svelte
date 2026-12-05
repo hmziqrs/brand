@@ -46,8 +46,8 @@
 		{/each}
 	</ul>
 </div>`,
-		signature: `<div class="@container max-w-3xl overflow-hidden border-t pt-10">
-	<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
+		signature: `<div class="@container max-w-3xl overflow-hidden border-t pt-12">
+	<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw]" />
 </div>`,
 		marker: `<ul class="flex flex-col gap-2">
 	<li class="flex items-center gap-3">
@@ -83,7 +83,7 @@
 		</Card.Root>
 	{/each}
 </div>`,
-		gauges: `<div class="flex flex-wrap gap-10">
+		gauges: `<div class="flex flex-wrap gap-12">
 	{#each [
 		{ value: "100%", ring: 1 },
 		{ value: "90%+", ring: 0.9 },
@@ -91,14 +91,14 @@
 	] as s (s.value)}
 		<div class="flex items-center gap-4">
 			<RingGauge value={s.ring} />
-			<span class="text-3xl font-medium tracking-[-0.03em]">{s.value}</span>
+			<span class="text-section font-medium">{s.value}</span>
 		</div>
 	{/each}
 </div>`,
-		band: `<section class="band-orange relative overflow-hidden rounded-xl">
+		band: `<section class="band-orange relative overflow-hidden rounded-card">
 	<BandArcs />
 	<div class="relative p-12">
-		<h2 class="text-4xl font-medium tracking-[-0.04em]">One person. All of it.</h2>
+		<h2 class="text-section font-medium">One person. All of it.</h2>
 	</div>
 </section>`,
 	};
@@ -167,8 +167,8 @@
 	<h2>Signature</h2>
 	<p>Every footer ends with a giant <code>hmziq■</code> that fills the width.</p>
 	<DocsPreview story="Footer" code={code.signature}>
-		<div class="@container max-w-3xl overflow-hidden border-t pt-10">
-			<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
+		<div class="@container max-w-3xl overflow-hidden border-t pt-12">
+			<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw]" />
 		</div>
 	</DocsPreview>
 
@@ -229,7 +229,7 @@
 	</DocsPreview>
 	<p>Key numbers get a ring that draws them.</p>
 	<DocsPreview story="RingGauge" code={code.gauges}>
-		<div class="flex flex-wrap gap-10">
+		<div class="flex flex-wrap gap-12">
 			{#each [
 				{ value: "100%", ring: 1 },
 				{ value: "90%+", ring: 0.9 },
@@ -237,7 +237,7 @@
 			] as s (s.value)}
 				<div class="flex items-center gap-4">
 					<RingGauge value={s.ring} />
-					<span class="text-3xl font-medium tracking-[-0.03em]">{s.value}</span>
+					<span class="text-section font-medium">{s.value}</span>
 				</div>
 			{/each}
 		</div>
@@ -267,10 +267,10 @@
 		</tbody>
 	</table>
 	<DocsPreview story="Band" code={code.band}>
-		<section class="band-orange relative overflow-hidden rounded-xl">
+		<section class="band-orange relative overflow-hidden rounded-card">
 			<BandArcs />
 			<div class="relative p-12">
-				<h2 class="text-4xl font-medium tracking-[-0.04em]">One person. All of it.</h2>
+				<h2 class="text-section font-medium">One person. All of it.</h2>
 			</div>
 		</section>
 	</DocsPreview>

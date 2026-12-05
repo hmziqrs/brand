@@ -30,18 +30,18 @@ const fallback = "bg-muted text-muted-foreground rounded-full flex size-full ite
           {comment.author && <Tag>Author</Tag>}
           <span class="text-muted-foreground">{comment.at}</span>
         </p>
-        <p class="text-sm leading-relaxed">{comment.body}</p>
+        <p class="text-sm">{comment.body}</p>
         <div>
           <button
             type="button"
             data-comment-reply={JSON.stringify(comment)}
-            class="rounded-sm text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+            class="rounded-control text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             Reply
           </button>
         </div>
         {comment.replies?.length ? (
-          <ul class="mt-3 flex flex-col gap-5 border-l pl-4">
+          <ul class="mt-3 flex flex-col gap-6 border-l pl-4">
             {comment.replies.map((reply) => <Astro.self comment={reply} nested />)}
           </ul>
         ) : null}
@@ -52,12 +52,12 @@ const fallback = "bg-muted text-muted-foreground rounded-full flex size-full ite
       <h2 id={`${uid}-title`} class="text-lg font-medium">
         {label} <span class="text-muted-foreground tabular-nums">{count}</span>
       </h2>
-      <ul class="flex flex-col gap-7">
+      <ul class="flex flex-col gap-8">
         {comments.map((c) => <Astro.self comment={c} />)}
       </ul>
-      <form class="flex flex-col gap-3 rounded-xl p-4 ring-1 ring-foreground/10">
+      <form class="flex flex-col gap-3 rounded-card p-4 ring-1 ring-foreground/10">
         <label for={`${uid}-box`} class="text-sm font-medium">Add a comment</label>
-        <Textarea id={`${uid}-box`} rows={3} placeholder="Say something kind and useful" class="flex field-sizing-content min-h-16 border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] md:text-sm placeholder:text-muted-foreground dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 rounded-md outline-none disabled:cursor-not-allowed disabled:opacity-50" />
+        <Textarea id={`${uid}-box`} rows={3} placeholder="Say something kind and useful" class="flex field-sizing-content min-h-16 border-input bg-transparent px-3 py-2 text-base shadow-raised transition-[color,box-shadow] md:text-sm placeholder:text-muted-foreground dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 rounded-control outline-none disabled:cursor-not-allowed disabled:opacity-50" />
         <div class="flex items-center justify-between gap-3">
           <span class="text-xs text-muted-foreground">Markdown works.</span>
           <Button type="submit" size="sm" disabled>Post</Button>

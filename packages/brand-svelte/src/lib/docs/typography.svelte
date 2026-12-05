@@ -28,9 +28,9 @@
 		["Post or doc title", "500", "text-headline font-medium"],
 		["Section heading", "500", "text-section font-medium"],
 		["Big number", "500", "text-figure font-medium tabular-nums"],
-		["Body text", "400", "text-base or text-lg, leading-relaxed"],
+		["Body text", "400", "text-body or text-lg,"],
 		["Secondary text", "400", "text-sm text-muted-foreground"],
-		["Wordmark", "600", "text-lg font-semibold tracking-tight"],
+		["Wordmark", "600", "text-lg font-semibold"],
 		["Code", "400", "font-mono text-sm"],
 	];
 </script>
@@ -38,7 +38,7 @@
 {#snippet specimen(set: (typeof sets)[number])}
 	<div data-panel class="flex flex-col">
 		{#each set.sizes as size (size)}
-			<div class="flex items-baseline gap-5 border-b py-3 last:border-b-0">
+			<div class="flex items-baseline gap-6 border-b py-3 last:border-b-0">
 				<span class="w-8 shrink-0 font-mono text-xs text-muted-foreground">{size}</span>
 				<p style="font-family: {set.font}; font-size: min({size}px, {((size / 68) * 13).toFixed(2)}vw); font-weight: {set.weight}; line-height: 1.2;">
 					{set.sample}

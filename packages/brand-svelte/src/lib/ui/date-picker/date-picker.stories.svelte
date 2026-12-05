@@ -196,7 +196,7 @@
 				id="date"
 				bind:value={inputValue}
 				placeholder="June 01, 2025"
-				class="bg-background pr-10"
+				class="bg-background pr-12"
 				oninput={onDateInput}
 				onkeydown={(event) => {
 					if (event.key === 'ArrowDown') {

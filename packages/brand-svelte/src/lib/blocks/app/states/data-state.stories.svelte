@@ -52,7 +52,7 @@
 {/snippet}
 
 {#snippet textContent()}
-	<p class="text-sm leading-relaxed">
+	<p class="text-sm">
 		Members are everyone who can see this workspace. Owners and admins invite people and change
 		what they can see; members add their own reports; viewers read them. Invite links expire after
 		seven days.
@@ -60,16 +60,16 @@
 {/snippet}
 
 {#snippet stat(label: string, value: string, hint: string)}
-	<div class="flex flex-col gap-1 rounded-xl border border-border px-4 py-4">
+	<div class="flex flex-col gap-1 rounded-card border border-border px-4 py-4">
 		<dt class="text-sm text-muted-foreground">{label}</dt>
-		<dd class="text-2xl font-medium tracking-[-0.02em]">{value}</dd>
+		<dd class="text-xl font-medium">{value}</dd>
 		<dd class="text-sm text-muted-foreground">{hint}</dd>
 	</div>
 {/snippet}
 
 {#snippet plainRow(label: string)}
 	<SettingRow {label} description="A description of the setting.">
-		<div class="h-9 w-full max-w-72 rounded-md border border-border"></div>
+		<div class="h-9 w-full max-w-72 rounded-control border border-border"></div>
 	</SettingRow>
 {/snippet}
 

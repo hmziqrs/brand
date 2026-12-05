@@ -19,8 +19,8 @@
 		<Rings seed={seed} {thin} aria-hidden="true" role={undefined} class="pointer-events-none absolute -top-10 -right-4 w-60 max-w-[40%] opacity-90" />
 	{/if}
 	<div class="relative">
-		<h1 class="text-3xl leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-5xl">{title}</h1>
-		{#if lede}<p class="mt-4 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{lede}</p>{/if}
+		<h1 class="text-headline font-medium text-balance">{title}</h1>
+		{#if lede}<p class="mt-4 max-w-[34rem] text-lede text-muted-foreground">{lede}</p>{/if}
 		{#if trail.length > 0}
 			<p class="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
 				{#each trail as step, i (step)}

@@ -148,7 +148,7 @@ const personalSocials = [
     <PageIntro class="max-w-2xl" title="Site blocks" lede="The hero and its parts, the summary and link blocks, then the content pieces that dress long-form text. Example content throughout." />
   </Container>
 
-  <Container size="wide" class="flex flex-col gap-14">
+  <Container size="wide" class="flex flex-col gap-16">
 
     <section id="piece-site-head" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">SiteHead</h2>
@@ -183,15 +183,15 @@ const personalSocials = [
     <section id="piece-themed-image" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ThemedImage</h2>
       <div class="grid gap-4 sm:grid-cols-2">
-        <ThemedImage image={{ src: "/covers/example.svg", alt: "Example cover: rings on a grid", width: 1200, height: 675, lineArt: true }} class="rounded-xl border" />
-        <ThemedImage image={{ src: "/covers/example.svg", alt: "The same cover without lineArt", width: 1200, height: 675 }} class="rounded-xl border" />
+        <ThemedImage image={{ src: "/covers/example.svg", alt: "Example cover: rings on a grid", width: 1200, height: 675, lineArt: true }} class="rounded-card border" />
+        <ThemedImage image={{ src: "/covers/example.svg", alt: "The same cover without lineArt", width: 1200, height: 675 }} class="rounded-card border" />
       </div>
       <p class="text-sm text-muted-foreground">With <code>lineArt</code> the drawing inverts on light pages; without it the picture stays as it is.</p>
     </section>
 
     <section id="piece-social-icon" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">SocialIcon</h2>
-      <ul class="flex flex-wrap items-center gap-5 text-muted-foreground">
+      <ul class="flex flex-wrap items-center gap-6 text-muted-foreground">
         {(["github", "x", "bluesky", "mastodon", "youtube", "linkedin", "mail", "rss"] as const).map((platform) => <li><SocialIcon platform={platform} label={platform} /></li>)}
       </ul>
       <p class="text-sm text-muted-foreground">A logo, a line icon or the written name (LinkedIn), from core's social registry.</p>
@@ -214,19 +214,19 @@ const personalSocials = [
     <section id="piece-container" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Container</h2>
       <div class="flex flex-col gap-2">
-        <Container size="narrow" class="rounded-lg border py-3 text-sm">narrow (max-w-[46rem])</Container>
-        <Container class="rounded-lg border py-3 text-sm">default (max-w-5xl)</Container>
-        <Container size="wide" class="rounded-lg border py-3 text-sm">wide (max-w-[82rem])</Container>
+        <Container size="narrow" class="rounded-control border py-3 text-sm">narrow (max-w-[46rem])</Container>
+        <Container class="rounded-control border py-3 text-sm">default (max-w-5xl)</Container>
+        <Container size="wide" class="rounded-control border py-3 text-sm">wide (max-w-[82rem])</Container>
       </div>
     </section>
 
     <section id="piece-hero" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Hero</h2>
-      <div class="rounded-xl border py-8">
+      <div class="rounded-card border py-8">
         <Hero title="Example headline, finished before it ships." accent="finished before it ships." lede="One sentence on what this is and who it is for." rings="example">
           <Fragment slot="actions">
-            <ButtonLink href="/kit/site" size="lg" class="px-5">Main action</ButtonLink>
-            <ButtonLink href="/kit/site" size="lg" variant="outline" class="px-5">Second action</ButtonLink>
+            <ButtonLink href="/kit/site" size="lg" class="px-6">Main action</ButtonLink>
+            <ButtonLink href="/kit/site" size="lg" variant="outline" class="px-6">Second action</ButtonLink>
           </Fragment>
           <Fragment slot="note"><HeroNote>A note under the buttons, with an orange ring.</HeroNote></Fragment>
         </Hero>
@@ -247,8 +247,8 @@ const personalSocials = [
     <section id="piece-hero-actions" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">HeroActions</h2>
       <HeroActions>
-        <ButtonLink href="/kit/site" size="lg" class="px-5">Main action</ButtonLink>
-        <ButtonLink href="/kit/site" size="lg" variant="outline" class="px-5">Second action</ButtonLink>
+        <ButtonLink href="/kit/site" size="lg" class="px-6">Main action</ButtonLink>
+        <ButtonLink href="/kit/site" size="lg" variant="outline" class="px-6">Second action</ButtonLink>
       </HeroActions>
     </section>
 
@@ -275,11 +275,11 @@ const personalSocials = [
       <div class="grid gap-4 sm:grid-cols-2">
         <OutlineCard>
           <h3 class="text-lg font-medium">A card</h3>
-          <p class="text-sm leading-relaxed text-muted-foreground">A thin line, no fill.</p>
+          <p class="text-sm text-muted-foreground">A thin line, no fill.</p>
         </OutlineCard>
         <OutlineCard href="/kit/site">
           <h3 class="text-lg font-medium">A linked card</h3>
-          <p class="text-sm leading-relaxed text-muted-foreground">Hovering tints the line orange.</p>
+          <p class="text-sm text-muted-foreground">Hovering tints the line orange.</p>
         </OutlineCard>
       </div>
     </section>
@@ -348,7 +348,7 @@ const personalSocials = [
         <ButtonLink href="/kit/site">Default</ButtonLink>
         <ButtonLink href="/kit/site" variant="outline">Outline</ButtonLink>
         <ButtonLink href="/kit/site" variant="ghost">Ghost</ButtonLink>
-        <ButtonLink href="/kit/site" size="lg" class="px-5">Large</ButtonLink>
+        <ButtonLink href="/kit/site" size="lg" class="px-6">Large</ButtonLink>
       </p>
     </section>
   </Container>
@@ -452,12 +452,12 @@ const personalSocials = [
     <div data-hero="material-grid">
       <BrandHero title="Software that ships. Not demos." accent="ships. Not demos." lede="A small studio. We build web, mobile and desktop software, carefully." panel>
         <MaterialGrid slot="stage" />
-        <span slot="eyebrow" class="inline-flex items-center gap-2 rounded-md bg-background px-3 py-2 text-sm font-medium text-foreground">A small studio at example.dev</span>
+        <span slot="eyebrow" class="inline-flex items-center gap-2 rounded-control bg-background px-3 py-2 text-sm font-medium text-foreground">A small studio at example.dev</span>
         <Fragment slot="actions">
           <Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline">What we do</Button>
         </Fragment>
-        <Glass slot="meta" variant="smoke" class="inline-flex max-w-full flex-wrap items-center gap-x-5 gap-y-2 rounded-xl px-4 py-3 text-sm text-foreground">
+        <Glass slot="meta" variant="smoke" class="inline-flex max-w-full flex-wrap items-center gap-x-6 gap-y-2 rounded-card px-4 py-3 text-sm text-foreground">
           <span class="flex items-center gap-2"><span class="size-2 rounded-full bg-success"></span>Available for new projects</span>
           <span class="hidden h-4 w-px bg-border sm:block"></span>
           <span class="flex flex-wrap gap-x-3 gap-y-1 text-foreground/75">{stack.map((s) => <span>{s}</span>)}</span>
@@ -647,7 +647,7 @@ const personalSocials = [
     <Container size="wide"><p class="text-sm text-muted-foreground">SiteFooter's calm variant under its old name, so existing imports keep working.</p></Container>
   </section>
   <section id="piece-section-head" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide" class="flex flex-col gap-10">
+    <Container size="wide" class="flex flex-col gap-12">
       <h2 class="text-lg font-medium">SectionHead</h2>
       <SectionHead kicker="What it does" title="Four chores your app stops doing by hand." lede="Every tile runs the real state machine. Drag across the timeline, point at the refetch rings, approve the pull request and click through the cache." />
       <SectionHead kicker="Work" title="Things I've built lately." lede="Open-source tools, client apps and long notes on how they were made. Run the cursor across a card, then pick a thread and follow it.">
@@ -675,8 +675,8 @@ const personalSocials = [
       <StepDemo slot="demo-1" i={0} />
       <StepDemo slot="demo-2" i={1} />
       <StepDemo slot="demo-3" i={2} />
-      <SectionHead size="md" kicker="Starting points" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." class="mt-28 md:mt-36" />
-      <PictureGrid items={playbooks} filter="Where it runs" class="mt-10" />
+      <SectionHead size="md" kicker="Starting points" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." class="mt-32" />
+      <PictureGrid items={playbooks} filter="Where it runs" class="mt-12" />
     </StepsSection>
     <Container size="wide"><p class="text-sm text-muted-foreground">Three steps with live demos, then starting points as filterable picture cards.</p></Container>
   </section>

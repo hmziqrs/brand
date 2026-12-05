@@ -12,7 +12,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<div class="mx-auto grid max-w-[82rem] gap-x-6 gap-y-14 px-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
+	<div class="mx-auto grid max-w-[82rem] gap-x-6 gap-y-16 px-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
 		<PictureCard title="gpui-query" tag="Library" dek="Data loading for GPUI apps: typed keys, one shared cache and refetch in the background." meta="freeoxide · Rust" art="lanes" />
 		<PictureCard title="Command-line tool" tag="Terminal" dek="A Rust binary your team installs with one command." meta="Rust" art="terminal" />
 	</div>
@@ -37,7 +37,7 @@
 </Story>
 
 <Story name="Pair" asChild>
-	<div class="mx-auto grid max-w-[82rem] gap-x-8 gap-y-14 px-6 py-12 md:grid-cols-2">
+	<div class="mx-auto grid max-w-[82rem] gap-x-8 gap-y-16 px-6 py-12 md:grid-cols-2">
 		{#each blogPosts.slice(0, 2) as p (p.title)}
 			<PictureCard title={p.title} dek={p.summary} art={p.art} as="h3" size="lg">
 				{#snippet head()}<PostMeta post={p} tone={blogTone} />{/snippet}

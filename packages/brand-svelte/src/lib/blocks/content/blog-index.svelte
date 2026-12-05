@@ -38,12 +38,12 @@
 {#snippet headline()}{#if typeof title === "string"}{title}{:else if title}{@render title()}{/if}{/snippet}
 {#snippet intro()}{#if typeof lede === "string"}{lede}{:else if lede}{@render lede()}{/if}{/snippet}
 
-<section data-slot="blog-index" data-all={all} class={cn("pt-14 pb-28 md:pt-20 md:pb-36", className)}>
+<section data-slot="blog-index" data-all={all} class={cn("pt-16 pb-32 md:pt-24", className)}>
 	<Container size="wide">
 		<PageIntro title={typeof title === "string" ? title : headline} lede={typeof lede === "string" ? lede : lede ? intro : undefined} />
 	</Container>
 	<Container size="wide" class="mt-12">
-		<div class="mb-7 flex flex-wrap items-center gap-3">
+		<div class="mb-8 flex flex-wrap items-center gap-3">
 			<SearchBox label={search} value={query} onChange={(v) => (query = v)} class="w-auto min-w-64" />
 			<TopicChips items={[all, ...topics]} value={topic} onChange={(v) => (topic = v)} tone={(k) => (k === all ? undefined : toneOf(k))} />
 		</div>

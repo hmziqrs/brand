@@ -5,4 +5,4 @@
 	let { children }: InlineCodeProps & { children?: Snippet } = $props();
 </script>
 
-<code class="rounded-sm bg-muted px-1 font-mono text-[0.9em] text-foreground">{@render children?.()}</code>
+<code class="rounded-control bg-muted px-1 font-mono text-[0.9em] text-foreground">{@render children?.()}</code>

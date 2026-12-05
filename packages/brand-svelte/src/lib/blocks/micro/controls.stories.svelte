@@ -45,10 +45,10 @@
 </script>
 
 <Story name="Budget slider" asChild>
-	<div class="flex w-80 flex-col gap-4 rounded-xl border bg-card p-5">
+	<div class="flex w-80 flex-col gap-4 rounded-card border bg-card p-6">
 		<div class="flex items-baseline justify-between">
 			<span class="text-sm text-muted-foreground">Monthly budget</span>
-			<span class="font-mono text-2xl font-semibold tabular-nums">${budget.toLocaleString()}</span>
+			<span class="font-mono text-xl font-semibold tabular-nums">${budget.toLocaleString()}</span>
 		</div>
 		<Slider type="single" bind:value={budget} min={500} max={10000} step={100} aria-label="Monthly budget" />
 		<div class="flex justify-between text-xs text-muted-foreground"><span>$500</span><span>$10k</span></div>
@@ -73,15 +73,15 @@
 				<circle cx="50" cy="50" r="40" pathLength="120" stroke-dasharray="8 112" stroke-dashoffset={-i * 10} stroke-width="10" class="fill-none {i < Math.round(minutes / 5) ? 'stroke-primary' : 'stroke-muted'}" />
 			{/each}
 		</svg>
-		<p class="-mt-28 mb-14 font-mono text-2xl font-semibold tabular-nums">{minutes}:00</p>
+		<p class="-mt-32 mb-16 font-mono text-xl font-semibold tabular-nums">{minutes}:00</p>
 		<input type="range" bind:value={minutes} min="5" max="60" step="5" class="w-40 accent-primary" aria-label="Minutes" />
 	</div>
 </Story>
 
 <Story name="Tab bar" asChild>
-	<nav class="flex gap-1 rounded-2xl border bg-card p-2">
+	<nav class="flex gap-1 rounded-card border bg-card p-2">
 		{#each [["home", House], ["explore", Compass], ["alerts", Bell], ["me", User]] as const as [id, Icon] (id)}
-			<button onclick={() => (tab = id)} aria-label={id} class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm capitalize {tab === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}">
+			<button onclick={() => (tab = id)} aria-label={id} class="flex items-center gap-2 rounded-card px-4 py-2 text-sm capitalize {tab === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}">
 				<Icon class="lucide size-4" />{#if tab === id}{id}{/if}
 			</button>
 		{/each}
@@ -89,20 +89,20 @@
 </Story>
 
 <Story name="Icon bar" asChild>
-	<div class="flex items-center gap-1 rounded-lg border bg-card p-1">
+	<div class="flex items-center gap-1 rounded-control border bg-card p-1">
 		{#each [["bold", Bold], ["italic", Italic], ["underline", Underline], ["link", Link]] as const as [id, Icon] (id)}
 			<button
 				aria-label={id}
 				aria-pressed={marks.includes(id)}
 				onclick={() => (marks = marks.includes(id) ? marks.filter((m) => m !== id) : [...marks, id])}
-				class="grid size-8 place-items-center rounded-md {marks.includes(id) ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}"
+				class="grid size-8 place-items-center rounded-control {marks.includes(id) ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}"
 			><Icon class="lucide size-4" /></button>
 		{/each}
 	</div>
 </Story>
 
 <Story name="Big toggle" asChild>
-	<label class="flex w-72 items-center justify-between rounded-xl border bg-card p-4">
+	<label class="flex w-72 items-center justify-between rounded-card border bg-card p-4">
 		<span class="flex flex-col"><span class="text-sm font-medium">Focus mode</span><span class="text-xs text-muted-foreground">{on ? "Notifications held" : "Off"}</span></span>
 		<Switch bind:checked={on} class="scale-125" />
 	</label>
@@ -126,8 +126,8 @@
 <Story name="Aspect ratio" asChild>
 	<div class="flex gap-2">
 		{#each [["1:1", "size-8"], ["4:3", "h-7 w-9"], ["16:9", "h-6 w-10"], ["9:16", "h-10 w-6"]] as [r, box] (r)}
-			<button onclick={() => (ratio = r)} class="flex w-20 flex-col items-center gap-2 rounded-lg border p-3 text-xs {ratio === r ? 'border-primary bg-primary/10 text-primary' : 'bg-card text-muted-foreground hover:bg-muted'}">
-				<span class="h-10 grid place-items-center"><span class="rounded-sm border-2 border-current {box}"></span></span>{r}
+			<button onclick={() => (ratio = r)} class="flex w-20 flex-col items-center gap-2 rounded-control border p-3 text-xs {ratio === r ? 'border-primary bg-primary/10 text-primary' : 'bg-card text-muted-foreground hover:bg-muted'}">
+				<span class="h-10 grid place-items-center"><span class="rounded-control border-2 border-current {box}"></span></span>{r}
 			</button>
 		{/each}
 	</div>
@@ -144,10 +144,10 @@
 </Story>
 
 <Story name="Assignees" asChild>
-	<div class="w-64 rounded-xl border bg-card p-2 text-sm">
+	<div class="w-64 rounded-card border bg-card p-2 text-sm">
 		{#each ["Ada", "Grace", "Linus", "Margaret"] as name (name)}
 			{@const on = picked.includes(name)}
-			<button onclick={() => (picked = on ? picked.filter((p) => p !== name) : [...picked, name])} class="flex w-full items-center gap-3 rounded-md px-2 py-2 {on ? 'bg-muted' : 'hover:bg-muted/60'}">
+			<button onclick={() => (picked = on ? picked.filter((p) => p !== name) : [...picked, name])} class="flex w-full items-center gap-3 rounded-control px-2 py-2 {on ? 'bg-muted' : 'hover:bg-muted/60'}">
 				<span class="grid size-6 place-items-center rounded-full bg-primary/20 text-xs font-semibold text-primary">{name[0]}</span>
 				<span class="flex-1 text-left">{name}</span>
 				{#if on}<Check class="lucide size-4 text-primary" />{/if}
@@ -157,11 +157,11 @@
 </Story>
 
 <Story name="Pay button" asChild>
-	<Button size="lg" class="h-12 w-72 rounded-xl text-base"><Lock class="lucide" />Pay $49.00</Button>
+	<Button size="lg" class="h-12 w-72 rounded-card text-base"><Lock class="lucide" />Pay $49.00</Button>
 </Story>
 
 <Story name="Inline confirm" asChild>
-	<div class="flex w-80 items-center justify-between rounded-lg border bg-card p-3 text-sm">
+	<div class="flex w-80 items-center justify-between rounded-control border bg-card p-3 text-sm">
 		<span>Delete “Q3 roadmap”?</span>
 		{#if confirming}
 			<span class="flex gap-2"><Button size="sm" variant="ghost" onclick={() => (confirming = false)}>Cancel</Button><Button size="sm" variant="destructive">Delete</Button></span>

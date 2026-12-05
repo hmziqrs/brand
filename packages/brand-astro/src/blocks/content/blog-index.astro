@@ -16,7 +16,7 @@ const toneOf = (topic: string) => tone?.(topic) ?? site.topicTone(topic);
 const all = site.strings.topics.all;
 ---
 
-<section data-slot="blog-index" data-all={all} class={cn("pt-14 pb-28 md:pt-20 md:pb-36", className)} {...rest}>
+<section data-slot="blog-index" data-all={all} class={cn("pt-16 pb-32 md:pt-24", className)} {...rest}>
   <Container size="wide">
     {
       title !== undefined ? (
@@ -30,7 +30,7 @@ const all = site.strings.topics.all;
     }
   </Container>
   <Container size="wide" class="mt-12">
-    <div class="mb-7 flex flex-wrap items-center gap-3">
+    <div class="mb-8 flex flex-wrap items-center gap-3">
       <div data-blog-index-search class="contents">
         <SearchBox label={search} class="w-auto min-w-64" />
       </div>

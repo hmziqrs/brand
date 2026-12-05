@@ -31,7 +31,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<Wordmark name="freeoxide" class="text-5xl" />
+	<Wordmark name="freeoxide" class="text-title" />
 </Story>
 
 <Story name="With maker" asChild>
@@ -60,8 +60,8 @@
 </Story>
 
 <Story name="Signature" asChild>
-	<div class="@container max-w-3xl overflow-hidden border-t pt-10">
-		<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
+	<div class="@container max-w-3xl overflow-hidden border-t pt-12">
+		<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw]" />
 	</div>
 </Story>
 
@@ -70,11 +70,11 @@
 </Story>
 
 <Story name="Preset wall" parameters={{ layout: 'fullscreen' }} asChild>
-	<div class="flex flex-col gap-10 p-6 sm:p-10">
+	<div class="flex flex-col gap-12 p-6 sm:p-12">
 		{#each presets as p (p.name)}
 			<div class="flex flex-col gap-3">
 				<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-					<Wordmark name="freeoxide" look={p.look} class="text-4xl sm:text-5xl" />
+					<Wordmark name="freeoxide" look={p.look} class="text-title" />
 					<Mark symbol="Fx" size={44} look={p.look} />
 				</div>
 				<p class="text-sm text-muted-foreground">{p.name} — {p.note}</p>
@@ -82,7 +82,7 @@
 		{/each}
 		<div class="flex flex-col gap-3">
 			<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-				<Wordmark name="freeoxide" look={wave} paused class="text-4xl sm:text-5xl" />
+				<Wordmark name="freeoxide" look={wave} paused class="text-title" />
 				<Mark symbol="Fx" size={44} look={wave} paused />
 			</div>
 			<p class="text-sm text-muted-foreground">Wave, paused — a moving look held still where it is.</p>

@@ -32,7 +32,7 @@
 
 	const root = $derived(
 		cn(
-			"flex min-w-0 flex-col gap-3 rounded-xl border border-border px-4 py-4",
+			"flex min-w-0 flex-col gap-3 rounded-card border border-border px-4 py-4",
 			href && "outline-none transition-colors hover:border-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50",
 			className,
 		),
@@ -52,7 +52,7 @@
 	{:else if status === "error"}
 		<ErrorState size="compact" {onRetry} {retryHref} />
 	{:else}
-		<span class="text-2xl font-medium tracking-[-0.02em]">{#if typeof value === "string"}{value}{:else}{@render value()}{/if}</span>
+		<span class="text-xl font-medium">{#if typeof value === "string"}{value}{:else}{@render value()}{/if}</span>
 		{#if trend}<MetricTrend {...trend} />{/if}
 		{#if hint}
 			<p class="text-sm text-muted-foreground">

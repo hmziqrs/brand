@@ -391,6 +391,25 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   color: var(--foreground);
 }
 
+@theme static {
+  --radius-button: 0.5rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-overlay: 0.875rem;
+  --radius-pill: calc(infinity * 1px);
+
+  --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow: var(--shadow-raised);
+  --shadow-2xs: var(--shadow-raised);
+  --shadow-xs: var(--shadow-raised);
+  --shadow-sm: var(--shadow-raised);
+  --shadow-md: var(--shadow-overlay);
+  --shadow-lg: var(--shadow-overlay);
+  --shadow-xl: var(--shadow-overlay);
+  --shadow-2xl: var(--shadow-overlay);
+}
+
 @theme inline {
   --font-sans: "Onest Variable", "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-heading: var(--font-sans);
@@ -412,14 +431,21 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
   --text-figure: clamp(2.25rem, 3.8vw, 3.5rem);
   --text-figure--line-height: 1;
   --text-figure--letter-spacing: -0.04em;
+  --text-lede: 1.125rem;
+  --text-lede--line-height: 1.625;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625;
+  --text-code: 0.875rem;
+  --text-code--line-height: 1.7;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xs: var(--radius-control);
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-control);
+  --radius-xl: var(--radius-card);
+  --radius-2xl: var(--radius-card);
+  --radius-3xl: var(--radius-card);
+  --radius-4xl: var(--radius-pill);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -523,7 +549,7 @@ The real file lives at `packages/brand-core/theme.css` in the brand repo. This b
 
 ### 3.1 Starwind UI adapter (Astro)
 
-Starwind uses shadcn's names plus a few of its own. Add this after `theme.css`. It has been tested in a real Starwind build (the `brand-astro` kit) and is correct as written. Two lines of Starwind's own stylesheet must be deleted along with its default colors, or they override `theme.css`: the `@custom-variant dark` line (core's keeps `.light` bands working inside dark pages, section 3 part 4) and the `--radius-*` scale above `xs` (core's values differ above `--radius-xl`, and the corner rules use them). Only `--radius-xs` stays — core has no equivalent.
+Starwind uses shadcn's names plus a few of its own. Add this after `theme.css`. It has been tested in a real Starwind build (the `brand-astro` kit) and is correct as written. Two lines of Starwind's own stylesheet must be deleted along with its default colors, or they override `theme.css`: the `@custom-variant dark` line (core's keeps `.light` bands working inside dark pages, section 3 part 4) and the whole `--radius-*` scale, `--radius-xs` included (core maps every stock radius name onto its corner roles, section 9).
 
 ```css
 :root,
@@ -686,15 +712,25 @@ Do not add: background tints, gradients, glows, per-site color schemes, colored 
 
 ## 5. Typography
 
-Headings use the display scale in `theme.css`. Each token carries its own size, line height and letter spacing, so add no `leading-*` or `tracking-*` beside it, and never write your own `text-[clamp(…)]` or `text-5xl`+ for a heading. Nothing on any page is bigger than `text-display` (68px at most).
+Type is 13 styles and nothing else. Each one carries its own size, line height and letter spacing, so add no `leading-*` or `tracking-*` beside it, and never write your own `text-[clamp(…)]`, `text-[13px]` or `text-2xl`+. Nothing on any page is bigger than `text-display` (68px at most). `brand check` fails on anything off the list.
 
-| Token | Size | Use it for |
-| --- | --- | --- |
-| `text-display` | 40 → 68px | The landing-page hero headline. One per site, home page only. |
-| `text-title` | 36 → 52px | A page's h1: about, contact, pricing, FAQ, legal, 404, lists. |
-| `text-headline` | 32 → 48px | Long titles people read: a post, a doc, a newsletter issue. |
-| `text-section` | 28 → 36px | Section h2s and the big titles on lead cards. |
-| `text-figure` | 36 → 56px | Big numbers: stats, prices, counters. |
+| Style | Size | Line height | Use it for |
+| --- | --- | --- | --- |
+| `text-display` | 40 → 68px | 1.02 | The landing-page hero headline. One per site, home page only. |
+| `text-title` | 36 → 52px | 1.05 | A page's h1: about, contact, pricing, FAQ, legal, 404, lists. The closing band's heading. |
+| `text-headline` | 32 → 48px | 1.08 | Long titles people read: a post, a doc, a newsletter issue. |
+| `text-section` | 28 → 36px | 1.1 | Section h2s and the big titles on lead cards. |
+| `text-figure` | 36 → 56px | 1 | Big numbers: stats, prices, counters, symbols. |
+| `text-xl` | 20px | 28px | Sub-headings inside a component. |
+| `text-lg` | 18px | 28px | Card and item titles. |
+| `text-lede` | 18px | 1.625 | The lede under an h1. |
+| `text-base` | 16px | 24px | Body text in UI. |
+| `text-body` | 16px | 1.625 | Reading text: posts, essays, docs. |
+| `text-sm` | 14px | 20px | Text in components, labels, meta. |
+| `text-code` | 14px | 1.7 | Code blocks and terminal lines. |
+| `text-xs` | 12px | 16px | Tags, captions, file names. |
+
+Recipe geometry is the one exception: sizes in `em` (inside a parent's text), `cqw` (scaled to a container) or `pt` (print pages), and `leading-none` on glyph boxes.
 
 | Element | Classes |
 | --- | --- |
@@ -704,14 +740,15 @@ Headings use the display scale in `theme.css`. Each token carries its own size, 
 | Section heading (h2) | `text-section font-medium text-balance` |
 | Heading inside long text (`Prose` h2 / h3 / h4) | `1.75rem` / `1.3rem` / `1.075rem`, `font-medium` |
 | Card / item title | `text-lg font-medium` |
-| Lede under h1 | `text-lg leading-relaxed text-muted-foreground max-w-prose` |
-| Body | `text-base leading-relaxed` (secondary: `text-muted-foreground`) |
+| Lede under h1 | `text-lede text-muted-foreground max-w-prose` |
+| Body | `text-body` (secondary: `text-muted-foreground`) |
 | Small print, meta, dates | `text-sm text-muted-foreground` |
-| Wordmark | `text-lg font-semibold tracking-tight` |
-| Code | `font-mono text-sm` (inline: `rounded-sm bg-muted px-1 font-mono text-[0.9em]`) |
+| Wordmark | `text-lg font-semibold`; the `Wordmark` component owns its letter spacing |
+| Code | `font-mono text-sm`, blocks `font-mono text-code` (inline: `rounded-control bg-muted px-1 font-mono text-[0.9em]`) |
 
 Rules:
 
+- Weights are `font-normal`, `font-medium` and `font-semibold` only: no `font-light`, `font-bold` or `font-[500]`.
 - Nothing above weight 600. Headings are 500. Light mode maps each weight a step heavier (`--font-weight-normal` 450, `-medium` 600, `-semibold` 680); write the same classes, the theme does the rest.
 - Normal-width type only. No wide, condensed, stencil, display or handwriting fonts.
 - **No spaced-out uppercase labels, ever** (uppercase, wide tracking or mono). A small label (a footer column's name, "On this page", "Written by", "Contents") is sentence case: `text-sm font-medium text-muted-foreground`.
@@ -848,7 +885,7 @@ Projects are drawn like elements of the periodic table. The hmziq sites are numb
 - shadcn Card as an outline card: `relative gap-3 bg-transparent px-6 shadow-none hover:ring-primary/50`.
 - Corner rings first, in the kind's color. Everything else gets `relative` so it sits above them.
 - Top row: the number (`text-sm text-muted-foreground tabular-nums`, two digits) and the status tag.
-- The symbol in the kind's color: `text-5xl leading-none font-medium tracking-[-0.04em]`.
+- The symbol in the kind's color: `text-figure leading-none font-medium`.
 - The name (`text-lg font-medium`), one or two sentences (`text-sm leading-relaxed text-muted-foreground`), then a marker and the kind at the bottom (`mt-auto text-sm text-muted-foreground`).
 
 Cards and icon tiles have **no grey fill**: a thin line only.
@@ -947,14 +984,14 @@ Build pages from shadcn components (Button, Card, Badge, Tabs, Table, Accordion,
 | Cards | shadcn Card as an outline card (`bg-transparent shadow-none`); hover = `hover:ring-primary/50` only. Projects: element cards (section 7). |
 | Stats / facts | Ring gauges: `grid gap-8 sm:grid-cols-3`, each a gauge beside the number and its label (section 7). On an About or Changelog page: big numbers under a strong line. |
 | Steps | Numbered only when the order is real. The stepper: numbered rings (`size-9 rounded-full border-[1.75px]`) joined by a 1px line; a done step fills orange and the line below it turns orange. `StepCards` for numbered cards, `FlowSteps` for a flowchart. |
-| Code block | An outline, no fill: `rounded-xl border`. A bar `h-10 border-b` with the file label (`text-xs text-muted-foreground`) or tabs for versions of the same thing (Terminal / Cargo.toml), and the copy button (ghost `icon-sm`, `Copy` → `Check`) on the right. `pre` with `px-4 py-4 font-mono text-sm leading-[1.7]`, highlighted with Shiki (section 2). No copy button on code people only read. |
-| Command to copy | `CommandBar`: `w-fit max-w-full rounded-xl border`, as wide as the command, `$` prompt in orange, the program in the function color and flags in the keyword color, an outline `sm` Copy button. Commands people shouldn't paste as they are (an alias they name themselves, an example) get no button. |
-| Terminal | `TerminalWindow`: always dark (`dark` class, even on light pages), `rounded-xl border`, a `h-10` title bar with a terminal icon, mono `text-sm leading-[1.9]` lines: `$ command`, `# note` in grey, `▸ step › answer`, `✓ result`. |
-| Tables | `DataTable`. On landing and product pages the accent style: boxed (`rounded-xl border`), the column that matters in a soft orange wash (`bg-primary/7`, heading `text-primary`): the last one, or the one `accent` names, e.g. the recommended plan. In docs the lines style: a strong line under the headings (`border-foreground`), thin lines between rows. Names in the first columns stay in the text color. |
+| Code block | An outline, no fill: `rounded-card border`. A bar `h-10 border-b` with the file label (`text-xs text-muted-foreground`) or tabs for versions of the same thing (Terminal / Cargo.toml), and the copy button (ghost `icon-sm`, `Copy` → `Check`) on the right. `pre` with `px-4 py-4 font-mono text-code`, highlighted with Shiki (section 2). No copy button on code people only read. |
+| Command to copy | `CommandBar`: `w-fit max-w-full rounded-card border`, as wide as the command, `$` prompt in orange, the program in the function color and flags in the keyword color, an outline `sm` Copy button. Commands people shouldn't paste as they are (an alias they name themselves, an example) get no button. |
+| Terminal | `TerminalWindow`: always dark (`dark` class, even on light pages), `rounded-card border`, a `h-10` title bar with a terminal icon, mono `text-code` lines: `$ command`, `# note` in grey, `▸ step › answer`, `✓ result`. |
+| Tables | `DataTable`. On landing and product pages the accent style: boxed (`rounded-card border`), the column that matters in a soft orange wash (`bg-primary/7`, heading `text-primary`): the last one, or the one `accent` names, e.g. the recommended plan. In docs the lines style: a strong line under the headings (`border-foreground`), thin lines between rows. Names in the first columns stay in the text color. |
 | Switches | `Segmented`: a thin outline around a few buttons; the picked one gets a soft orange fill (`bg-primary/10 text-primary`, `/20` in dark). For package managers, billing periods, notes. |
 | Questions | `Question` in `Questions`: `<details>` rows with a line between them; a grey ring that fills orange when open, a plus that turns to a minus. FAQ pages number them 01, 02… in orange with the topic as a grey tag. |
 | Interactive demos | A fixed height, so clicking around never moves the page. |
-| Closing call to action | The orange band: `band-orange relative overflow-hidden`, band arcs, then in the container a heading (`text-4xl md:text-5xl leading-[1.02] font-medium tracking-[-0.04em]`) + one sentence + two `lg` buttons, `py-16 md:py-24` |
+| Closing call to action | The orange band: `band-orange relative overflow-hidden`, band arcs, then in the container a heading (`text-title font-medium`, `type.band`) + one sentence + two `lg` buttons, `py-16 md:py-24` |
 | Footer | `border-t`, no fill. Optional link columns, then **"More from hmziq"**: each other hmziq site with its 20px mark (section 12), then the giant `hmziq■` signature, then `© 2026 hmziq.` |
 
 Buttons: one `default` (primary) button per view for the main action; `outline` for the second; `ghost` for navigation; `link` inside text. Labels say what happens ("Get started", "Read the blog", "Subscribe"). A link that looks like a button is a Base UI Button with `nativeButton={false} render={<a href="…" />}`.
@@ -1092,11 +1129,11 @@ Kit sources in the brand repo: `packages/brand-svelte/src/lib` and `packages/bra
 | --- | --- |
 | Color | Tokens only. Surfaces: `bg-background` page, `bg-card` for things that float over it, `bg-muted` for hover and selected. Cards and tiles in the page have no fill. Supporting colors per section 4. |
 | Lines | 1px `border`. Between items `divide-y`. Never two borders side by side. |
-| Corners | `rounded-md` controls and icon tiles, `rounded-xl` cards and panels, `rounded-full` rings and tags. Bands are full width with square edges. |
-| Shadows | None on things in the page. Floating things (menus, popovers, dialogs) get shadcn's. |
-| Spacing | Tailwind's 4px steps, whole steps only (no `1.5`, `2.5` or `[18px]`; `brand check` fails on them). The one half step is a company logo's `size-3.5` (14px beside 16px line icons): leave it to `BrandIcon`'s default rather than writing it. Inside a component `gap-1`–`gap-3`, `p-4`–`p-6`. Between components `gap-4`–`gap-10`. Between sections `gap-24` / `md:gap-32`. |
+| Corners | Five roles: `rounded-button` buttons, `rounded-control` controls and icon tiles, `rounded-card` cards and panels, `rounded-overlay` dialogs, menus and popovers, `rounded-pill` (or `rounded-full`) rings and tags. Bands are `rounded-none`, full width with square edges. Percent radii only for drawn shapes (`rounded-[22%]` tiles). `theme.css` maps the stock names (`rounded-sm` … `rounded-4xl`) onto the roles for shadcn and Starwind files; kit code writes the roles. |
+| Shadows | Three levels: `shadow-none` on things in the page, `shadow-raised` for raised controls, `shadow-overlay` for floating things (menus, popovers, dialogs) and window frames. No custom `shadow-[…]`; a 1px line is a `border` or `ring`. `drop-shadow` and `text-shadow` are legibility filters, not elevation. |
+| Spacing | Eleven steps for padding, margin and gaps: `0 1 2 3 4 6 8 12 16 24 32` (0 to 128px). No `5`, `7`, `10`, `20`, `28`, no half steps (`1.5`, `2.5`) and no `[18px]`; `brand check` fails on them. A value between two steps goes to the larger one. Margins may use `-px` to overlap borders; padding never uses `px`. The one half step is a company logo's `size-3.5` (14px beside 16px line icons): leave it to `BrandIcon`'s default rather than writing it. Inside a component `gap-1`–`gap-3`, `p-4`–`p-6`. Between components `gap-4`–`gap-12`. Between sections `gap-24` / `md:gap-32`. |
 | Heights | `h-5` tags, `h-8` small controls, `h-9` default, `h-10` large. Nothing clickable under 32px. |
-| Type | `text-sm` in components, `text-xs` only for tags, captions and file names. Titles `font-medium`; never above `font-semibold`. Sentence case. |
+| Type | The 13 styles of section 5. `text-sm` in components, `text-xs` only for tags, captions and file names. Titles `font-medium`; never above `font-semibold`. Sentence case. |
 | Hover | Color change only: `hover:bg-muted`, `hover:text-foreground` or `hover:border-primary/50`. |
 | Focus | `outline-none focus-visible:ring-3 focus-visible:ring-ring/50`. |
 | Selected | `bg-muted`, or `border-primary/60 bg-primary/10` when it must stand out. |
@@ -1109,14 +1146,14 @@ React conventions (follow shadcn's shape): a function component that spreads oth
 
 | Piece | Classes |
 | --- | --- |
-| Tag (status or category) | `inline-flex h-5 w-fit items-center gap-2 rounded-4xl px-2 text-xs font-medium whitespace-nowrap` + tone `bg-success/10 text-success dark:bg-success/20` (any role or supporting color), or `bg-secondary text-secondary-foreground` for grey. Links: `hover:underline`. |
+| Tag (status or category) | `inline-flex h-5 w-fit items-center gap-2 rounded-pill px-2 text-xs font-medium whitespace-nowrap` + tone `bg-success/10 text-success dark:bg-success/20` (any role or supporting color), or `bg-secondary text-secondary-foreground` for grey. Links: `hover:underline`. |
 | Tag marker | `size-2 shrink-0 rounded-full border-[1.5px] border-current`, before the label, for live states |
 | Status with text | the marker (section 7) in `text-success` + the words in `text-sm text-muted-foreground` |
-| Icon tile | `flex size-9 items-center justify-center rounded-md [&_svg]:size-5` + `border text-primary` (default: a line, no fill), or a tone's soft fill without the border when the color means something |
+| Icon tile | `flex size-9 items-center justify-center rounded-control [&_svg]:size-5` + `border text-primary` (default: a line, no fill), or a tone's soft fill without the border when the color means something |
 | Notice | shadcn Alert with `role="note"` + `bg-transparent border-warning/40 *:[svg]:text-warning` (same for info, success, destructive). A line in the note color, no fill. Icons: `Info`, `CircleCheck`, `TriangleAlert`, `OctagonAlert`. Title and text stay in the normal text colors. |
 | Outline button | shadcn's `outline` variant. `theme.css` keeps it unfilled at rest (shadcn fills it in dark mode); hover still tints it. |
 | Text field | shadcn Input or InputGroup with `shadow-none dark:bg-transparent`: a line, no fill. |
-| TL;DR box | `rounded-xl border border-primary/45 px-5 py-5`, a label with a ring in `text-sm font-medium text-primary`. Also "The short version" on legal pages. |
+| TL;DR box | `rounded-card border border-primary/45 px-6 py-6`, a label with a ring in `text-sm font-medium text-primary`. Also "The short version" on legal pages. |
 | Company logo | inline `<svg viewBox="0 0 24 24" fill="currentColor" class="size-3.5 shrink-0" aria-hidden="true">` with the Simple Icons path |
 | Code block | see section 8 |
 
@@ -1213,6 +1250,7 @@ These made the old sites look like every other developer site. The kit's own her
 - Rings in a logo or mark, or rings behind text. A solid dot as a bullet.
 - Rings stacked under a hero's words on narrow screens. Rings sit beside the words; when the layout has no room for "beside" (below md), they sit out instead of taking vertical space.
 - Tailwind's numbered palette (`bg-green-500`) or hex values in components.
+- Off-scale tokens: `text-2xl` and up, `font-bold`, `leading-*`, `tracking-*`, `rounded-lg`, `shadow-xl`, custom `shadow-[…]`, `p-5`, `gap-10`.
 
 ---
 

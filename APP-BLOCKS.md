@@ -63,11 +63,11 @@ The app type scale (smaller than landing pages):
 
 | Element | Classes |
 | --- | --- |
-| Page title (h1) | `text-2xl font-medium tracking-tight` |
+| Page title (h1) | `text-xl font-medium` |
 | Section title (h2) | `text-base font-medium` |
 | Body, table cells, form labels | `text-sm` |
 | Descriptions, meta | `text-sm text-muted-foreground` |
-| Big stat number | `text-2xl font-medium tracking-[-0.02em]` |
+| Big stat number | `text-xl font-medium` |
 
 ---
 
@@ -309,7 +309,7 @@ type AppPageHeaderProps = {
 
 **States.** The active tab is `text-foreground` with a 2px `bg-primary` line under it and `aria-current="page"`; the others are `text-muted-foreground hover:text-foreground`. A count shows as a grey `Tag` after the label. The current breadcrumb is not a link (`aria-current="page"`).
 
-**Look.** Breadcrumbs sit above the title, `text-sm text-muted-foreground` (`gap-1.5`, chevrons between). The title is the page's `h1`, `text-2xl font-medium tracking-tight`, the description under it `max-w-prose text-sm text-muted-foreground`. Actions sit right of the title from `sm`; below `sm` they go under the description, left-aligned. Tabs are links in a `nav` (with the `aria-label` above) inside one row that scrolls sideways within itself on mobile, over a `border-b`; each link is `px-3 pt-2 pb-2.5 text-sm whitespace-nowrap` with `border-b-2` (`border-transparent`, or `border-primary` when active). The back link is `text-sm text-muted-foreground hover:text-foreground` with an arrow before its label.
+**Look.** Breadcrumbs sit above the title, `text-sm text-muted-foreground` (`gap-2`, chevrons between). The title is the page's `h1`, `text-xl font-medium`, the description under it `max-w-prose text-sm text-muted-foreground`. Actions sit right of the title from `sm`; below `sm` they go under the description, left-aligned. Tabs are links in a `nav` (with the `aria-label` above) inside one row that scrolls sideways within itself on mobile, over a `border-b`; each link is `px-3 pt-2 pb-3 text-sm whitespace-nowrap` with `border-b-2` (`border-transparent`, or `border-primary` when active). The back link is `text-sm text-muted-foreground hover:text-foreground` with an arrow before its label.
 
 **Keyboard.** Everything in it is a link or page content, so Tab covers it; links show `focus-visible:ring-3 focus-visible:ring-ring/50`.
 **Mobile.** Breadcrumbs hide below `md` when `back` is set (the back link shows instead); tabs scroll within their row; actions wrap under the description.
@@ -332,7 +332,7 @@ type WorkspaceSwitcherProps = {
 
 **States.** The trigger shows the workspace's `Mark` (24px), its name and `ChevronsUpDown`; its accessible name is the workspace's name (the Mark is decorative). The current workspace has a check in the menu; the others are links. With `createHref`, the menu ends with a `Plus` and "Create a workspace", after a separator. The menu is labelled "Workspaces".
 
-**Look.** The trigger is `h-12 w-full gap-3 rounded-md p-2 text-left text-sm`, `hover:bg-muted`; the name is `truncate font-medium`; menu items carry the workspace's Mark at 16px.
+**Look.** The trigger is `h-12 w-full gap-3 rounded-control p-2 text-left text-sm`, `hover:bg-muted`; the name is `truncate font-medium`; menu items carry the workspace's Mark at 16px.
 
 **Keyboard.** Opens with Enter or Space, moves with the arrow keys, closes with Escape and returns focus to the trigger (bits-ui's dropdown).
 **Mobile.** Unchanged; the trigger shrinks with the sidebar. Inside a collapsed sidebar only the Mark stays (`group-data-[collapsible=icon]`), and the button keeps its name.
@@ -379,7 +379,7 @@ type SettingsSectionProps = {
 
 **States.** The destructive tone draws the panel's outline in `border-destructive/40`; nothing else changes.
 
-**Look.** From `lg` two columns — `lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-10` — with the title (`text-base font-medium`, an `h2` the section names itself to through `aria-labelledby`) and the description (`max-w-prose text-sm text-muted-foreground`) on the left, the content on the right. Below `lg` they stack, title first. The panel is `rounded-xl border`, its rows separated by `divide-y divide-border`; the foot (`footer`) sits inside the panel under a `border-t` that FormActions brings with it.
+**Look.** From `lg` two columns — `lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-12` — with the title (`text-base font-medium`, an `h2` the section names itself to through `aria-labelledby`) and the description (`max-w-prose text-sm text-muted-foreground`) on the left, the content on the right. Below `lg` they stack, title first. The panel is `rounded-card border`, its rows separated by `divide-y divide-border`; the foot (`footer`) sits inside the panel under a `border-t` that FormActions brings with it.
 
 **Keyboard**, **States** beyond the tone: nothing of its own — it's layout.
 **Mobile**: the columns stack; the panel takes the full width.
@@ -466,7 +466,7 @@ type EmptyStateProps = {
 | No results | "Nothing matches “ada”" | "Check the spelling or search for something else." | Outline "Clear search" (NoResults) |
 | Filtered | "No members match these filters" | "Try removing a filter." | Outline "Clear filters" (NoResults) |
 
-**Look.** A centered column (`flex-1`, `text-center`): the `IconTile`, then a `max-w-sm` column with the title (`text-lg font-medium tracking-tight` on page, `text-base font-medium` on section, `text-sm font-medium` on compact), the description (`text-sm/relaxed text-muted-foreground`) and the actions (`mt-2`, wrapping). Padding `py-16` / `py-10` / `py-6` by size. With `art="rings"` the Rings (`w-20`, `opacity-50`, decorative) sit to the left of a left-aligned column — beside the text, never behind it (BRAND.md section 13).
+**Look.** A centered column (`flex-1`, `text-center`): the `IconTile`, then a `max-w-sm` column with the title (`text-lg font-medium` on page, `text-base font-medium` on section, `text-sm font-medium` on compact), the description (`text-sm/relaxed text-muted-foreground`) and the actions (`mt-2`, wrapping). Padding `py-16` / `py-12` / `py-6` by size. With `art="rings"` the Rings (`w-20`, `opacity-50`, decorative) sit to the left of a left-aligned column — beside the text, never behind it (BRAND.md section 13).
 
 **Keyboard.** Nothing of its own; the action is a button or link like any other.
 **Mobile**: the column narrows; with rings art the picture stays beside the text at 360px.
@@ -586,7 +586,7 @@ type SkeletonTableProps = {
 
 **States.** None of its own — it is a state: the `loading` snippet that stands for the whole table while the rows wait.
 
-**Look.** `rounded-xl border border-border`, a header row (`py-2.5`, `h-3.5` cells) and `rows` body rows (`py-4`, `h-4` cells) divided by `border-b` (the last without), each a grid over the given widths — the widths go inline, so no class names are built at render time.
+**Look.** `rounded-card border border-border`, a header row (`py-3`, `h-4` cells) and `rows` body rows (`py-4`, `h-4` cells) divided by `border-b` (the last without), each a grid over the given widths — the widths go inline, so no class names are built at render time.
 **Keyboard**: decorative (`aria-hidden`). **Mobile**: the frame scrolls like the real one.
 **Astro**: static, no JS.
 
@@ -601,7 +601,7 @@ type SkeletonStatsProps = { count?: number; class?: string }   // default 4
 
 **States.** None of its own — it is a state: the pending face of a `StatGrid`, its cells standing for the cards that haven't landed.
 
-**Look.** `grid grid-cols-2 gap-3`, `sm:grid-cols-2/3/4` by count (counts beyond 4 use 4). Each cell is an outline card, `flex flex-col gap-3 rounded-xl border border-border px-4 py-4` with no fill, standing for the card's three landed lines — the label's `h-5 w-24`, the number's `h-8 w-20` and the trend's bars `h-4 w-14` and `h-4 w-20` in a `flex-wrap` row, the same number-and-trend bars `StatCard`'s own pending draws — so a landing card is exactly as tall as the cell that waits for it, on wide cards and narrow ones alike.
+**Look.** `grid grid-cols-2 gap-3`, `sm:grid-cols-2/3/4` by count (counts beyond 4 use 4). Each cell is an outline card, `flex flex-col gap-3 rounded-card border border-border px-4 py-4` with no fill, standing for the card's three landed lines — the label's `h-5 w-24`, the number's `h-8 w-20` and the trend's bars `h-4 w-14` and `h-4 w-20` in a `flex-wrap` row, the same number-and-trend bars `StatCard`'s own pending draws — so a landing card is exactly as tall as the cell that waits for it, on wide cards and narrow ones alike.
 **Keyboard**: decorative (`aria-hidden`). **Mobile**: two columns, as the real grid.
 **Astro**: static, no JS.
 
@@ -662,7 +662,7 @@ type CollectionToolbarProps = {
 
 **States.** The search box keeps what's typed in local state and calls `onChange` once the typing pauses for 250 ms (the kit's `debounced`); a `value` that changes elsewhere — the "Clear search" action, a pasted link — is recognized as outside and the box follows it. Escape clears the box while it holds focus, and the "Clear search" button (an X, shown once there's text) clears it at once. While `busy`, a small spinner (`motion-reduce:animate-none`) turns beside the count with a visually hidden "Updating results".
 
-**Look.** One outlined box, `min-h-14 rounded-xl border border-border px-3 py-2`, the search `w-full` up to `sm` and `w-60` from it, with a search icon at the left. The count is `text-sm text-muted-foreground`.
+**Look.** One outlined box, `min-h-14 rounded-card border border-border px-3 py-2`, the search `w-full` up to `sm` and `w-60` from it, with a search icon at the left. The count is `text-sm text-muted-foreground`.
 
 **Keyboard.** `/` moves focus to the search from anywhere except a field the reader is typing in. Everything else is links and inputs; Tab covers it.
 
@@ -691,7 +691,7 @@ type FilterChipProps = {
 
 **States.** An empty chip is a dashed outline button with a `Plus` and the label, `text-muted-foreground hover:text-foreground`. An active one is `border-primary/60 bg-primary/10 text-primary` and reads "Role: Admin" with one value, "Role: 2 selected" with more; beside it sits a separate remove link, an X whose accessible name is "Remove Role filter". The popover holds the options as checkbox rows (radio rows when single), counts in `text-muted-foreground`, and an "Apply" submit button at the foot under a divider. Picking a single-choice option closes the popover and puts focus back on the trigger; a checkbox list stays open. With nothing to pick, the searchable list says "Nothing matches."
 
-**Look.** Chips are `h-8 rounded-md border px-3 text-sm font-medium`; the active trigger and its remove link draw one joined pill (`rounded-r-none` / `rounded-l-none`). The popover is `w-52`; rows are `rounded-sm px-2 py-2 text-sm hover:bg-muted` with the box or radio at the left.
+**Look.** Chips are `h-8 rounded-control border px-3 text-sm font-medium`; the active trigger and its remove link draw one joined pill (`rounded-r-none` / `rounded-l-none`). The popover is `w-52`; rows are `rounded-control px-2 py-2 text-sm hover:bg-muted` with the box or radio at the left.
 
 **Keyboard.** The trigger opens with Enter or Space; the rows are real checkbox or radio inputs, so Tab reaches them and Space turns them; Escape closes with focus back on the trigger; the searchable list takes typing and filters the rows.
 
@@ -742,7 +742,7 @@ type BulkActionBarProps = {
 
 **States.** "3 selected" as a `role="status"` line, announced politely as the count changes; "Select all 60" while fewer than that are on (choosing everything hides the button and hands its focus to "Clear selection", so focus never leaves the bar); the `actions` snippet right of `sm`; "Clear selection" at the end. The root is a `role="toolbar"` labelled "Actions for the selected rows".
 
-**Look.** `min-h-14 rounded-xl border border-border bg-muted px-3 py-2`, the count `text-sm font-medium`, the two text actions muted links that darken on hover.
+**Look.** `min-h-14 rounded-card border border-border bg-muted px-3 py-2`, the count `text-sm font-medium`, the two text actions muted links that darken on hover.
 
 **Keyboard.** Escape ends the selection while focus is inside the bar or inside the table it belongs to (found through the frame's `data-slot`); a menu open over either takes the key itself and closes first. Tab covers the rest.
 
@@ -761,7 +761,7 @@ type AppTableFrameProps = { stickyFirstColumn?: boolean; class?: string; childre
 
 **States.** With `stickyFirstColumn`, the first cell of every row pins to the left while the rest scroll under it: `sticky left-0 z-10`, an opaque `bg-background` (the stock rows are transparent), a selected row's cell `bg-muted`, hovered rows' `bg-muted/50`. The rules live on the frame because the cells themselves are stock.
 
-**Look.** `overflow-hidden rounded-xl border border-border`.
+**Look.** `overflow-hidden rounded-card border border-border`.
 
 **Keyboard**, **Mobile**: nothing of its own; inside is stock table semantics. The frame scrolls sideways at 360px with the pinned column readable — below `sm` the pinned cell is also capped (`max-w-52`, the host column's own `min-w` lifted) so the columns beside it scroll into view instead of staying hidden behind it.
 **Astro**: static, no JS.
@@ -785,7 +785,7 @@ Beyond the sketch: `leading`, for the selection column's checkbox (the plan's de
 
 **States.** `aria-sort` is "ascending", "descending" or "none". The arrow follows: `ArrowUp`, `ArrowDown`, or the both-ways `ChevronsUpDown` in `text-muted-foreground` when off.
 
-**Look.** The stock head's, its content one row (`gap-3`); the link is `rounded-sm` with the brand focus ring.
+**Look.** The stock head's, its content one row (`gap-3`); the link is `rounded-control` with the brand focus ring.
 
 **Keyboard.** It's a link: Enter activates it, Tab reaches it.
 
@@ -961,7 +961,7 @@ type AuthLayoutProps = {
 
 **States.** The `variant` is the only state: centered by default; split — and below `md` the aside hides and the page is the centered one.
 
-**Look.** Centered: `min-h-dvh`, one `max-w-sm` column (`px-4 py-10 md:py-14`), the footer at the foot (`mt-auto`). Split: `md:grid md:grid-cols-2`, the same column on the left (`md:justify-center`), the aside on the right behind a `border-l`, centered, `max-w-md`. The title is `text-2xl font-medium tracking-tight`, the description `text-sm text-muted-foreground` under it.
+**Look.** Centered: `min-h-dvh`, one `max-w-sm` column (`px-4 py-12 md:py-16`), the footer at the foot (`mt-auto`). Split: `md:grid md:grid-cols-2`, the same column on the left (`md:justify-center`), the aside on the right behind a `border-l`, centered, `max-w-md`. The title is `text-xl font-medium`, the description `text-sm text-muted-foreground` under it.
 
 **Keyboard.** Nothing of its own: the brand link and the footer links are links; the form inside keeps its own focus handling.
 **Mobile.** One column at 360px; the split's aside is gone; nothing scrolls sideways.
@@ -1167,7 +1167,7 @@ Beyond the sketch: `tone`, mirroring SettingsSection's destructive outline for t
 
 **States.** The destructive tone draws the panel's outline in `border-destructive/40`; nothing else changes. The section works inside `DataState`: the page's loading snippet renders the same sections with `SkeletonDetails` in their panels, so the panels keep their shape through a load and nothing shifts when the record arrives.
 
-**Look.** `gap-3` between the head, the description and the panel. The title is the section's `h2` (`text-base font-medium`, the section named through `aria-labelledby`), the `actions` to its right (wrapping under on narrow widths), the description `max-w-prose text-sm text-muted-foreground`. The panel is `rounded-xl border border-border px-4 sm:px-6` — it brings the padding, so a `DetailList` lands flush inside it. Content that isn't a list brings its own vertical padding (the demo's remove panel is a `py-4` row: the line left, the button right from `sm`).
+**Look.** `gap-3` between the head, the description and the panel. The title is the section's `h2` (`text-base font-medium`, the section named through `aria-labelledby`), the `actions` to its right (wrapping under on narrow widths), the description `max-w-prose text-sm text-muted-foreground`. The panel is `rounded-card border border-border px-4 sm:px-6` — it brings the padding, so a `DetailList` lands flush inside it. Content that isn't a list brings its own vertical padding (the demo's remove panel is a `py-4` row: the line left, the button right from `sm`).
 
 **Keyboard.** Nothing of its own; it's layout.
 **Mobile.** The actions wrap under the title; the panel takes the full width.
@@ -1189,7 +1189,7 @@ type MetricTrendProps = {
 
 **States.** Up draws `ArrowUpRight`, down `ArrowDownRight`, no change a `Minus` with the words "No change". Moving the good way is `text-success`, the wrong way `text-destructive`; `neither`, and no change, are `text-muted-foreground`. The text always shows a sign: "+12%", "−3%" (a true typographic minus), "No change". `percent` scales by 100 and adds "%", `points` appends " points" (−2.8 for a bounce rate that fell), `number` formats the raw value ("+1,234"). The `comparison` follows in `text-muted-foreground`. Screen readers hear the direction spelled out — "Up 12% vs last 30 days", "No change vs last 30 days" — from a visually hidden twin of the visible line.
 
-**Look.** `inline-flex items-center gap-1.5`; the trend and its icon `text-xs font-medium` and `size-3.5`; each part `whitespace-nowrap`.
+**Look.** `inline-flex items-center gap-2`; the trend and its icon `text-xs font-medium` and `size-4`; each part `whitespace-nowrap`.
 **Keyboard.** Nothing of its own; it's words.
 **Mobile.** One short line; nothing wraps or scrolls.
 **Astro**: static, no JS.
@@ -1215,9 +1215,9 @@ type StatCardProps = {
 
 Beyond the sketch: `retryHref` (the compact ErrorState's no-JavaScript retry, as on ErrorState itself), and `value` takes a plain string — a snippet only when the number is richer than words.
 
-**States.** Pending holds the card's exact size: the label stays, and skeletons stand where the number and the trend land — the same number and trend bars `SkeletonStats` draws. Error keeps the card (and its label) and shows a compact `ErrorState` under it, while the other cards in the grid go on. The number is `text-2xl font-medium tracking-[-0.02em]` with proportional digits; `tabular-nums` only where numbers line up in columns, which a lone card never does.
+**States.** Pending holds the card's exact size: the label stays, and skeletons stand where the number and the trend land — the same number and trend bars `SkeletonStats` draws. Error keeps the card (and its label) and shows a compact `ErrorState` under it, while the other cards in the grid go on. The number is `text-xl font-medium` with proportional digits; `tabular-nums` only where numbers line up in columns, which a lone card never does.
 
-**Look.** `flex min-w-0 flex-col gap-3 rounded-xl border border-border px-4 py-4`, no fill: an outline card with the same border on all four sides. The label `text-sm text-muted-foreground`, truncating rather than wrapping. A linked card is an `<a>` whose border turns `border-primary/50` on hover, and `focus-visible:ring-3 focus-visible:ring-ring/50`. Only colors change; nothing moves.
+**Look.** `flex min-w-0 flex-col gap-3 rounded-card border border-border px-4 py-4`, no fill: an outline card with the same border on all four sides. The label `text-sm text-muted-foreground`, truncating rather than wrapping. A linked card is an `<a>` whose border turns `border-primary/50` on hover, and `focus-visible:ring-3 focus-visible:ring-ring/50`. Only colors change; nothing moves.
 **Keyboard.** A linked card is one Tab stop; Enter follows it. The error's "Try again" is reachable and announces its result (ErrorState's).
 **Mobile.** The card is fluid; the label truncates, and on narrow cards the trend's comparison ("vs last 30 days") wraps to a second line rather than running past the border.
 **Astro**: static, no JS.

@@ -15,7 +15,7 @@ const { prev, next, class: className } = Astro.props;
   (prev || next) && (
     <nav aria-label="Previous and next" class={cn("grid grid-cols-2 gap-4", className)}>
       {prev ? (
-        <OutlineCard href={prev.href} class="gap-2 px-5 py-5">
+        <OutlineCard href={prev.href} class="gap-2 px-6 py-6">
           <span class="inline-flex items-center gap-2 text-sm text-muted-foreground">
             <ArrowLeft class="size-3.75" />
             Previous
@@ -26,7 +26,7 @@ const { prev, next, class: className } = Astro.props;
         <span aria-hidden="true" />
       )}
       {next ? (
-        <OutlineCard href={next.href} class="items-end gap-2 px-5 py-5 text-right">
+        <OutlineCard href={next.href} class="items-end gap-2 px-6 py-6 text-right">
           <span class="inline-flex items-center gap-2 text-sm text-muted-foreground">
             Next
             <ArrowRight class="size-3.75" />

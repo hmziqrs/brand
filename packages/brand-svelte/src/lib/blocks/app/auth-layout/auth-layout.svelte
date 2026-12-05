@@ -23,13 +23,13 @@
 		children: Snippet;
 	} = $props();
 
-	const column = "flex w-full max-w-sm flex-col px-4 py-10 md:py-14";
+	const column = "flex w-full max-w-sm flex-col px-4 py-12 md:py-16";
 </script>
 
 {#snippet columnBody()}
 	{@render brand()}
-	<header class="mt-10 flex flex-col gap-2">
-		<h1 class="text-2xl font-medium tracking-tight">
+	<header class="mt-12 flex flex-col gap-2">
+		<h1 class="text-xl font-medium">
 			{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 		</h1>
 		{#if description}
@@ -42,7 +42,7 @@
 		{@render children()}
 	</div>
 	{#if footer}
-		<div class="mt-auto pt-10">
+		<div class="mt-auto pt-12">
 			{@render footer()}
 		</div>
 	{/if}

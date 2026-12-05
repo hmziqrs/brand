@@ -27,7 +27,7 @@
 	const unread = $derived(items.filter((i) => i.unread));
 </script>
 
-<section data-slot="notification-list" aria-label={label} class={cn("flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10", className)}>
+<section data-slot="notification-list" aria-label={label} class={cn("flex flex-col overflow-hidden rounded-card ring-1 ring-foreground/10", className)}>
 	<header class="flex items-center justify-between gap-3 border-b px-4 py-3">
 		<h2 class="text-sm font-medium">{label}{#if unread.length}<span class="ml-2 text-muted-foreground tabular-nums">{unread.length} new</span>{/if}</h2>
 		<Button variant="ghost" size="sm" disabled={!unread.length} onclick={() => onread?.(unread.map((i) => i.id))}>Mark all as read</Button>
@@ -38,7 +38,7 @@
 			{#each items.filter((i) => i.day === day) as n (n.id)}
 				<li>
 					<a href={n.href ?? "#"} class="group flex gap-3 px-4 py-3 transition-colors outline-none hover:bg-foreground/5 focus-visible:bg-foreground/5">
-						<span class="mt-1 grid size-7 shrink-0 place-items-center rounded-md border text-muted-foreground [&_svg]:size-4">{#if n.icon}<n.icon class="lucide" />{/if}</span>
+						<span class="mt-1 grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground [&_svg]:size-4">{#if n.icon}<n.icon class="lucide" />{/if}</span>
 						<span class="flex min-w-0 flex-1 flex-col gap-1">
 							<span class={cn("text-sm", n.unread ? "font-medium text-foreground" : "text-muted-foreground")}>{n.title}</span>
 							{#if n.body}<span class="truncate text-sm text-muted-foreground">{n.body}</span>{/if}

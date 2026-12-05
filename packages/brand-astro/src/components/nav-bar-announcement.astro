@@ -19,7 +19,7 @@ const poster = (shaderPosters[announcement.preset ?? "copper-sweep"] ?? shaderPo
 ---
 
 <div data-slot="nav-bar-announcement" data-key={storageKey} data-text={announcement.text} class="relative bg-cover bg-center" style={`background-image: url(${poster})`}>
-  <Container size="wide" class="relative flex h-10 items-center justify-center pr-14">
+  <Container size="wide" class="relative flex h-10 items-center justify-center pr-16">
     <a href={announcement.href} class={cn("dark inline-flex max-w-full items-center gap-2 rounded-full bg-background/85 px-3 py-1 text-xs text-foreground backdrop-blur-md hover:underline", focusRing)}>
       <span aria-hidden="true" class="size-2 shrink-0 bg-primary"></span>
       <span class="truncate">{announcement.text}</span>

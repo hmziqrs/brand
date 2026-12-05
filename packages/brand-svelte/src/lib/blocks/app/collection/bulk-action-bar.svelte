@@ -48,7 +48,7 @@
 	data-all-ids={allIds?.join(",")}
 	role="toolbar"
 	aria-label="Actions for the selected rows"
-	class={cn("flex min-h-14 flex-wrap items-center gap-2 rounded-xl border border-border bg-muted px-3 py-2", className)}
+	class={cn("flex min-h-14 flex-wrap items-center gap-2 rounded-card border border-border bg-muted px-3 py-2", className)}
 >
 	<p class="text-sm font-medium whitespace-nowrap" role="status">{count} selected</p>
 	<!-- Choosing everything hides the "Select all" button, so the focus it held would fall out of the
@@ -59,7 +59,7 @@
 			type="button"
 			onclick={selectAll}
 			hidden={count >= total}
-			class="rounded-md text-sm whitespace-nowrap text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="rounded-control text-sm whitespace-nowrap text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			Select all {total}
 		</button>
@@ -71,7 +71,7 @@
 		bind:this={clearRef}
 		type="button"
 		onclick={onClear}
-		class="rounded-md text-sm whitespace-nowrap text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+		class="rounded-control text-sm whitespace-nowrap text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
 	>
 		Clear selection
 	</button>

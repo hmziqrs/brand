@@ -18,7 +18,7 @@ let again = client.query("user", |cx| fetch_user(cx))?;`
 </script>
 
 <Story name="Default" asChild>
-	<div class="max-w-2xl overflow-hidden rounded-xl border">
+	<div class="max-w-2xl overflow-hidden rounded-card border">
 		<CodeLines {code} lang="rust" />
 	</div>
 </Story>

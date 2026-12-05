@@ -16,10 +16,12 @@ const roots = [
   "apps/site/src",
 ].map((path) => join(root, path))
 // The Svelte kit's ui/combobox is this repo's own code (shadcn-svelte ships none), so it is scanned.
+// own-page draws other sites in their own colors.
 const exempt = [
   "packages/brand-astro/src/starwind/**",
   "packages/brand-svelte/src/lib/ui/**",
   "!packages/brand-svelte/src/lib/ui/combobox/**",
+  "apps/site/src/components/own-page.astro",
 ]
 
 // A missing scan folder is an error, not a silent skip: the repo moved under the check.

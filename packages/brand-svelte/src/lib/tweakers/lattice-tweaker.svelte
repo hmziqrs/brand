@@ -127,7 +127,7 @@
 				onValueChange={(v) => (mode = v as "dark" | "light")}
 			/>
 		</div>
-		<div class={cn(mode, "overflow-hidden rounded-xl border", view === "lattice" ? "p-6 sm:p-10" : "py-12")}>
+		<div class={cn(mode, "overflow-hidden rounded-card border", view === "lattice" ? "p-6 sm:p-12" : "py-12")}>
 			{#if view === "lattice"}
 				<div class="mx-auto max-w-xl">
 					{@render scene()}
@@ -137,8 +137,8 @@
 					{#snippet title()}Free Rust tools, finished before they ship.{/snippet}
 					{#snippet lede()}Open-source software made by one person. I build the tools I wish existed, test them properly, and give them away.{/snippet}
 					{#snippet actions()}
-						<ButtonLink href="#" size="lg" class="px-5">Browse the projects</ButtonLink>
-						<ButtonLink href="#" size="lg" variant="outline" class="px-5">
+						<ButtonLink href="#" size="lg" class="px-6">Browse the projects</ButtonLink>
+						<ButtonLink href="#" size="lg" variant="outline" class="px-6">
 							<BrandIcon icon={siGithub} data-icon="inline-start" />
 							View on GitHub
 						</ButtonLink>

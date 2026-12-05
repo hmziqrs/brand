@@ -36,7 +36,7 @@
 	data-slot="bento-tile"
 	data-layout={layout}
 	class={cn(
-		"group/tile relative flex min-w-0 overflow-hidden rounded-xl ring-1 ring-foreground/10 transition-[box-shadow] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring",
+		"group/tile relative flex min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10 transition-[box-shadow] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring",
 		href && "hover:ring-primary/50",
 		layout === "side" ? "flex-col lg:flex-row" : "flex-col",
 		layout === "bottom" && "flex-col-reverse",
@@ -48,14 +48,14 @@
 >
 	{#if media}<div class={cn("relative min-h-0 min-w-0 flex-1", layout === "side" && "lg:order-2")}>{@render media()}</div>{/if}
 	{#if title || body || eyebrow || children}
-		<div class={cn("flex flex-col gap-2 p-5", layout === "side" && "lg:w-1/2 lg:justify-center lg:p-7")}>
+		<div class={cn("flex flex-col gap-2 p-6", layout === "side" && "lg:w-1/2 lg:justify-center lg:p-8")}>
 			{#if eyebrow}<p class="text-sm text-muted-foreground">{eyebrow}</p>{/if}
 			{#if title}
-				<h3 class="font-medium tracking-[-0.01em]">
+				<h3 class="font-medium">
 					{#if href}<a {href} class="outline-none group-hover/tile:underline group-hover/tile:underline-offset-4 after:absolute after:inset-0 after:z-10">{title}</a>{:else}{title}{/if}
 				</h3>
 			{/if}
-			{#if body}<p class="text-sm leading-relaxed text-muted-foreground">{body}</p>{/if}
+			{#if body}<p class="text-sm text-muted-foreground">{body}</p>{/if}
 			{@render children?.()}
 		</div>
 	{/if}

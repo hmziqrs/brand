@@ -70,11 +70,11 @@ const band = coverMode === "band" && picture;
     <div class={cn(rail && recipes.rail)}>
       <div class={cn("flex min-w-0 flex-col", rail && "lg:col-start-2")}>
         <h1 class:list={[recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]"]}>{title}</h1>
-        {lede && <p class={cn("mt-5", recipes.type.lede, wide && !rail && "max-w-[62ch]")}>{lede}</p>}
+        {lede && <p class={cn("mt-6", recipes.type.lede, wide && !rail && "max-w-[62ch]")}>{lede}</p>}
         <PostMeta post={{ title, date, updated, readingTime, minutes, topic, tone: postTone }} topicHref={topicHref} class="mt-6" />
         {
           (author || tags.length > 0) && (
-            <div class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
               {author && <Byline author={author} socials={false} />}
               {tags.length > 0 && (
                 <p class="flex flex-wrap gap-2">
@@ -90,7 +90,7 @@ const band = coverMode === "band" && picture;
     </div>
     {
       picture && !band && (
-        <figure data-slot="post-cover" class={cn("relative mt-12 overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10 md:mt-16", !cover && "aspect-[16/10] sm:aspect-[2/1]", !cover && wide && "lg:aspect-[5/2]")}>
+        <figure data-slot="post-cover" class={cn("relative mt-12 overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 md:mt-16", !cover && "aspect-[16/10] sm:aspect-[2/1]", !cover && wide && "lg:aspect-[5/2]")}>
           {cover ? (
             <ThemedImage image={cover} loading="eager" fetchpriority="high" class="block h-auto max-h-[38rem] w-full object-cover" />
           ) : (
@@ -104,7 +104,7 @@ const band = coverMode === "band" && picture;
 {
   band && (
     <Fragment>
-      <div data-post-cover-sentinel aria-hidden="true" class="mt-10 md:mt-16" />
+      <div data-post-cover-sentinel aria-hidden="true" class="mt-12 md:mt-16" />
       <figure data-slot="post-cover" data-cover-mode="band" data-line-art-host class="border-y border-border">
         <div class="absolute inset-0 overflow-clip">
           <div data-post-cover-media class="absolute inset-0">

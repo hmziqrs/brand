@@ -172,7 +172,7 @@
 	let backdrop = $state<Backdrop>("page");
 	let paused = $state(false);
 	let allMaterials = $state(look.material !== "none" && !(brandMaterials as readonly string[]).includes(look.material));
-	const swatch = "min-w-0 overflow-hidden rounded-md border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
+	const swatch = "min-w-0 overflow-hidden rounded-control border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 	let round = $state(0);
 
 	$effect(() => save(STORE, look));
@@ -228,11 +228,11 @@
 {/snippet}
 
 {#snippet wordmarkView()}
-	<div class="py-6 text-center">{@render wordmarkPart("text-6xl sm:text-7xl")}</div>
+	<div class="py-6 text-center">{@render wordmarkPart("text-display")}</div>
 {/snippet}
 
 {#snippet markView()}
-	<div class="flex flex-wrap items-end justify-center gap-5 py-4">
+	<div class="flex flex-wrap items-end justify-center gap-6 py-4">
 		{#each [16, 24, 32, 48, 72, 120] as size (size)}
 			<span>{@render markPart(size)}</span>
 		{/each}
@@ -245,7 +245,7 @@
 			{@render wordmarkPart("")}
 			{#if config.maker}<span class="text-[0.78em] text-muted-foreground">{config.maker}</span>{/if}
 		</span>
-		<span class="hidden gap-5 text-sm text-muted-foreground sm:flex">
+		<span class="hidden gap-6 text-sm text-muted-foreground sm:flex">
 			<span>Projects</span>
 			<span>Writing</span>
 			<span>About</span>
@@ -254,8 +254,8 @@
 {/snippet}
 
 {#snippet signatureView()}
-	<div class="@container overflow-hidden border-t pt-10">
-		{@render wordmarkPart("block pb-[0.2em] text-[33cqw] leading-[0.74]", { letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
+	<div class="@container overflow-hidden border-t pt-12">
+		{@render wordmarkPart("block pb-[0.2em] text-[33cqw]", { letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
 	</div>
 {/snippet}
 
@@ -304,7 +304,7 @@
 				</Button>
 			{/if}
 		</div>
-		<div class={cn(mode, "overflow-hidden rounded-xl border bg-background p-6 sm:p-10", backdrop === "gray" && "band-gray", backdrop === "orange" && "band-orange")}>
+		<div class={cn(mode, "overflow-hidden rounded-card border bg-background p-6 sm:p-12", backdrop === "gray" && "band-gray", backdrop === "orange" && "band-orange")}>
 			{#if show === "all"}
 				<div class="flex flex-col gap-12">
 					{@render headerView()}

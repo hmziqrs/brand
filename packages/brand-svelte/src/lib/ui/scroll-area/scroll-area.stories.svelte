@@ -31,7 +31,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<ScrollArea class="h-32 w-80 rounded-md border p-4">
+	<ScrollArea class="h-32 w-80 rounded-control border p-4">
 		Jokester began sneaking into the castle in the middle of the night and leaving jokes
 		all over the place: under the king's pillow, in his soup, even in the royal toilet. The
 		king was furious, but he couldn't seem to stop Jokester. And then, one day, the people of
@@ -45,7 +45,7 @@
 <!-- bits-ui lacks Base UI's overflowEdgeThreshold, so the story reads the bound viewport
 	itself and shows the edge lines by the same 12px threshold the lab passes to Base UI. -->
 <Story name="With Edge Threshold" asChild>
-	<div data-testid="edge-scroll" class="relative h-32 w-80 rounded-md border">
+	<div data-testid="edge-scroll" class="relative h-32 w-80 rounded-control border">
 		<ScrollArea bind:viewportRef={viewport} class="size-full p-4">
 			Jokester began sneaking into the castle in the middle of the night and leaving jokes
 			all over the place: under the king's pillow, in his soup, even in the royal toilet. The

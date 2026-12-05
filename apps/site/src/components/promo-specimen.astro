@@ -14,7 +14,7 @@ const compact = size === "compact";
 
 <div
   class:list={[
-    "ps-panel relative overflow-hidden rounded-lg bg-background ring-1 ring-foreground/10 transition-[box-shadow] duration-300",
+    "ps-panel relative overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 transition-[box-shadow] duration-300",
     className,
   ]}
 >
@@ -32,12 +32,12 @@ const compact = size === "compact";
         <>
           <span class="text-muted-foreground">{spec.from}</span>
           <span class="text-muted-foreground/70" aria-hidden="true">&rarr;</span>
-          <span class="ps-out font-medium text-foreground">{spec.to}</span>
+          <span class="font-medium text-foreground">{spec.to}</span>
         </>
       ) : (
         <>
           <span class="text-muted-foreground/70 select-none" aria-hidden="true">$</span>
-          <span class="ps-out truncate text-foreground">{spec.cmd}</span>
+          <span class="truncate text-foreground">{spec.cmd}</span>
           <span class="ps-caret h-[1.1em] w-[0.5em] shrink-0 bg-foreground/70" aria-hidden="true" />
         </>
       )

@@ -71,7 +71,7 @@ function copyFor(item: PromoFeedItem) {
   data-promo-slider={slider && slides.length > 1 ? "true" : undefined}
   data-promo-interval={String(interval)}
   data-appearance={appearance}
-  class:list={["promo-shell relative overflow-hidden rounded-2xl border", className]}
+  class:list={["promo-shell relative overflow-hidden rounded-card border", className]}
 >
   {
     slides.map((item, index) => {
@@ -92,10 +92,10 @@ function copyFor(item: PromoFeedItem) {
             rel="noopener noreferrer"
             class:list={[
               "promo-card block outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              variant === "banner" && "grid items-center gap-6 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 md:p-8",
-              variant === "sidebar" && "flex flex-col gap-4 p-5",
-              variant === "inline" && "flex flex-col justify-between gap-5 p-5 sm:flex-row sm:items-center sm:p-6",
-              variant === "strip" && "flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5",
+              variant === "banner" && "grid items-center gap-6 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 md:p-8",
+              variant === "sidebar" && "flex flex-col gap-4 p-6",
+              variant === "inline" && "flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-6",
+              variant === "strip" && "flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6",
             ]}
           >
             {variant === "strip" ? (
@@ -103,7 +103,7 @@ function copyFor(item: PromoFeedItem) {
                 <div class="flex min-w-0 flex-1 flex-wrap items-center gap-3">
                   <span class="inline-flex items-center gap-2">
                     <img src={item.brand.logo} alt="" width="22" height="22" class="size-6 shrink-0 object-contain" />
-                    <span class="promo-wordmark text-sm font-bold tracking-[-0.025em]">
+                    <span class="promo-wordmark text-sm font-semibold">
                       <PromoWordmark brand={item.brand} />
                     </span>
                   </span>
@@ -118,7 +118,7 @@ function copyFor(item: PromoFeedItem) {
               <>
                 <div class="flex items-center gap-2">
                   <img src={item.brand.logo} alt="" width="24" height="24" class="size-6 shrink-0 object-contain" />
-                  <span class="promo-wordmark text-sm font-bold tracking-[-0.025em]">
+                  <span class="promo-wordmark text-sm font-semibold">
                     <PromoWordmark brand={item.brand} />
                   </span>
                 </div>
@@ -128,11 +128,11 @@ function copyFor(item: PromoFeedItem) {
                   {copy.eyebrow}
                 </span>
 
-                <p class="promo-headline text-xl leading-[1.18] font-bold tracking-[-0.03em] text-balance">
-                  {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-md px-2 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
+                <p class="promo-headline text-xl font-semibold text-balance">
+                  {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-control px-2 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
                 </p>
 
-                <p class="promo-muted text-sm leading-relaxed">{copy.description}</p>
+                <p class="promo-muted text-sm">{copy.description}</p>
 
                 {chips.length > 0 && (
                   <ul class="flex flex-wrap gap-2">
@@ -153,7 +153,7 @@ function copyFor(item: PromoFeedItem) {
                   <div class="flex flex-wrap items-center gap-3">
                     <span class="inline-flex items-center gap-2">
                       <img src={item.brand.logo} alt="" width="24" height="24" class="size-6 shrink-0 object-contain" />
-                      <span class="promo-wordmark text-sm font-bold tracking-[-0.025em]">
+                      <span class="promo-wordmark text-sm font-semibold">
                         <PromoWordmark brand={item.brand} />
                       </span>
                     </span>
@@ -162,13 +162,13 @@ function copyFor(item: PromoFeedItem) {
                       {copy.eyebrow}
                     </span>
                   </div>
-                  <p class="promo-headline text-lg leading-snug font-bold tracking-[-0.025em] sm:text-xl">
-                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-md px-2 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
+                  <p class="promo-headline text-lg font-semibold sm:text-xl">
+                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-control px-2 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
                   </p>
-                  <p class="promo-muted max-w-[56ch] text-sm leading-relaxed">{copy.description}</p>
+                  <p class="promo-muted max-w-[56ch] text-sm">{copy.description}</p>
                 </div>
 
-                <span class="promo-cta inline-flex shrink-0 items-center gap-2 self-start rounded-full px-5 py-3 text-sm font-semibold sm:self-center">
+                <span class="promo-cta inline-flex shrink-0 items-center gap-2 self-start rounded-full px-6 py-3 text-sm font-semibold sm:self-center">
                   {copy.cta}
                   <ArrowUpRight class="lucide size-4" />
                 </span>
@@ -179,7 +179,7 @@ function copyFor(item: PromoFeedItem) {
                   <div class="flex flex-wrap items-center gap-3">
                     <span class="inline-flex items-center gap-3">
                       <img src={item.brand.logo} alt="" width="30" height="30" class="size-8 shrink-0 object-contain" />
-                      <span class="promo-wordmark text-base font-bold tracking-[-0.025em]">
+                      <span class="promo-wordmark text-base font-semibold">
                         <PromoWordmark brand={item.brand} />
                       </span>
                     </span>
@@ -189,11 +189,11 @@ function copyFor(item: PromoFeedItem) {
                     </span>
                   </div>
 
-                  <p class="promo-headline text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.12] font-bold tracking-[-0.03em] text-balance">
-                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-lg px-3 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
+                  <p class="promo-headline text-section font-semibold text-balance">
+                    {copy.headline.lead}{copy.headline.highlight && <span class="promo-highlight inline-block rounded-control px-3 py-1">{copy.headline.highlight}</span>}{copy.headline.tail}
                   </p>
 
-                  <p class="promo-muted max-w-[58ch] text-sm leading-relaxed">{copy.description}</p>
+                  <p class="promo-muted max-w-[58ch] text-sm">{copy.description}</p>
 
                   {chips.length > 0 && (
                     <ul class="flex flex-wrap gap-2">

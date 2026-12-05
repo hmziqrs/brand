@@ -62,7 +62,7 @@ export const alertDialogActionAsChild = tv({
     },
     size: {
       sm: "h-9 px-4 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-4",
-      md: "h-11 px-5 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-5",
+      md: "h-11 px-6 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-5",
       lg: "h-12 px-8 text-lg has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5",
       "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-4",
       icon: "size-11 [&_svg:not([class*='size-'])]:size-5",
@@ -102,7 +102,7 @@ export const alertDialogCancelAsChild = tv({
     },
     size: {
       sm: "h-9 px-4 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-4",
-      md: "h-11 px-5 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-5",
+      md: "h-11 px-6 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-5",
       lg: "h-12 px-8 text-lg has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5",
       "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-4",
       icon: "size-11 [&_svg:not([class*='size-'])]:size-5",

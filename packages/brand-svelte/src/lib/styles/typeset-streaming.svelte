@@ -10,7 +10,7 @@
 	let run = $state(0)
 </script>
 
-<div class="w-full rounded-xl border bg-muted/30 p-4">
+<div class="w-full rounded-card border bg-muted/30 p-4">
 	<div class="typeset typeset-chat">
 		<p>Typeset keeps completed blocks stable while a response is still arriving.</p>
 		{#key run}

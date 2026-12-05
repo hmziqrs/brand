@@ -46,7 +46,7 @@
 <Story name="Default" {template} />
 
 <Story name="Beside the words" asChild>
-	<div class="grid max-w-4xl gap-x-8 gap-y-10 sm:grid-cols-2">
+	<div class="grid max-w-4xl gap-x-8 gap-y-12 sm:grid-cols-2">
 		{#each hero as s (s.kind)}
 			<figure class="flex flex-col gap-3">
 				<Scene kind={s.kind} seed="freeoxide" class="aspect-[520/440] w-full" />
@@ -59,7 +59,7 @@
 </Story>
 
 <Story name="In a band" parameters={{ layout: 'fullscreen' }} asChild>
-	<div class="flex flex-col gap-10 py-10">
+	<div class="flex flex-col gap-12 py-12">
 		{#each bands as s (s.kind)}
 			<figure class="flex flex-col gap-3">
 				<Scene kind={s.kind} seed="oxlabs" class="h-44 w-full border-y" />
@@ -77,8 +77,8 @@
 			{#snippet title()}Free Rust tools, finished before they ship.{/snippet}
 			{#snippet lede()}Open-source software made by one person. I build the tools I wish existed, test them properly, and give them away.{/snippet}
 			{#snippet actions()}
-				<ButtonLink href="#" size="lg" class="px-5">Browse the projects</ButtonLink>
-				<ButtonLink href="#" size="lg" variant="outline" class="px-5">
+				<ButtonLink href="#" size="lg" class="px-6">Browse the projects</ButtonLink>
+				<ButtonLink href="#" size="lg" variant="outline" class="px-6">
 					<BrandIcon icon={siGithub} data-icon="inline-start" />
 					View on GitHub
 				</ButtonLink>
@@ -105,10 +105,10 @@
 </Story>
 
 <Story name="On a grey band" parameters={{ layout: 'fullscreen' }} asChild>
-	<section class="band-gray grid items-center gap-8 px-6 py-14 md:grid-cols-2 md:px-16">
+	<section class="band-gray grid items-center gap-8 px-6 py-16 md:grid-cols-2 md:px-16">
 		<div class="flex max-w-md flex-col gap-3">
-			<h2 class="text-3xl font-medium tracking-[-0.03em]">How it works</h2>
-			<p class="leading-relaxed text-muted-foreground">Every project goes through the same steps. I plan the structure, write the code, then run five rounds of review and five rounds of tests.</p>
+			<h2 class="text-section font-medium">How it works</h2>
+			<p class="text-body text-muted-foreground">Every project goes through the same steps. I plan the structure, write the code, then run five rounds of review and five rounds of tests.</p>
 		</div>
 		<Scene kind="layers" seed="freeoxide" class="aspect-[520/440] w-full max-w-md" />
 	</section>

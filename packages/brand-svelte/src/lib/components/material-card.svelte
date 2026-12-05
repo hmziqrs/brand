@@ -38,22 +38,22 @@
 
 {#snippet words()}
 	{#if eyebrow}<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />{eyebrow}</p>{/if}
-	<h3 class="text-lg leading-snug font-medium tracking-[-0.01em] text-balance">
+	<h3 class="text-lg font-medium text-balance">
 		{#if href}<a {href} class="outline-none group-hover/material:underline group-hover/material:underline-offset-4 after:absolute after:inset-0 after:z-10 after:rounded-[inherit]">{title}</a>{:else}{title}{/if}
 	</h3>
-	{#if body}<p class="text-sm leading-relaxed text-foreground/85">{#if typeof body === "string"}{body}{:else}{@render body()}{/if}</p>{/if}
+	{#if body}<p class="text-sm text-foreground/85">{#if typeof body === "string"}{body}{:else}{@render body()}{/if}</p>{/if}
 	{#if footer}<div class="mt-auto pt-2 text-sm text-muted-foreground">{@render footer()}</div>{/if}
 {/snippet}
 
 <article
 	data-slot="material-card"
 	class={cn(
-		"group/material relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-xl p-3 ring-1 ring-foreground/10 transition-[box-shadow] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring",
+		"group/material relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-card p-3 ring-1 ring-foreground/10 transition-[box-shadow] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring",
 		href && "hover:ring-primary/50",
 		className,
 	)}
 >
 	{@render surface("absolute inset-0 -z-10")}
 	{@render chip()}
-	<Glass variant="smoke" class={cn("flex flex-col gap-2 rounded-lg p-5", animated && "mb-12")}>{@render words()}</Glass>
+	<Glass variant="smoke" class={cn("flex flex-col gap-2 rounded-control p-6", animated && "mb-12")}>{@render words()}</Glass>
 </article>

@@ -42,7 +42,7 @@
 {#snippet body(item: ChangeItem)}
 	{@render words(changeSegments(itemText(item)))}
 	{#if typeof item !== "string"}
-		<ul class="mt-2 flex flex-col gap-1 border-l border-border pl-3 text-sm leading-relaxed text-foreground/85">
+		<ul class="mt-2 flex flex-col gap-1 border-l border-border pl-3 text-sm text-foreground/85">
 			{#each item.sub as line, k (k)}<li>{@render words(changeSegments(line))}</li>{/each}
 		</ul>
 	{/if}
@@ -53,7 +53,7 @@
 	<li
 		data-change
 		data-spot={part ?? undefined}
-		class={cn("relative pl-4 text-sm leading-relaxed [overflow-wrap:anywhere]", part && "cursor-default")}
+		class={cn("relative pl-4 text-sm [overflow-wrap:anywhere]", part && "cursor-default")}
 		onpointerenter={part ? () => (spot = part) : undefined}
 		onpointerleave={part ? () => (spot = null) : undefined}
 	>
@@ -77,7 +77,7 @@
 
 {#if variant === "grouped" || variant === "summary"}
 	<div data-slot="release-notes" data-variant={variant} data-open={open || undefined} class={cn(summary ? "group/notes mt-3" : "group/notes mt-4 flex flex-col gap-4", className)}>
-		<p data-release-summary hidden={!summary || open} class="max-w-[46rem] text-sm leading-relaxed text-foreground/80 [overflow-wrap:anywhere]">{short}</p>
+		<p data-release-summary hidden={!summary || open} class="max-w-[46rem] text-sm text-foreground/80 [overflow-wrap:anywhere]">{short}</p>
 		<div data-release-rest hidden={summary && !open} class="contents">
 			{@render rows()}
 		</div>
@@ -100,7 +100,7 @@
 	<ul data-slot="release-notes" data-variant={variant} class={cn("mt-4 flex max-w-[46rem] flex-col gap-2", className)}>
 		{#each release.groups as [kind, items] (kind)}
 			{#each items as item, i (i)}
-				<li class="relative grid items-start gap-x-3 gap-y-1 pl-4 text-sm leading-relaxed [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
+				<li class="relative grid items-start gap-x-3 gap-y-1 pl-4 text-sm [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
 					<i aria-hidden="true" class={cn(dots, "border-muted-foreground")}></i>
 					<span class="justify-self-start">
 						<KindTag {kind} />
@@ -122,7 +122,7 @@
 		{/each}
 	</div>
 {:else}
-	<div data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-xl border", className)}>
+	<div data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-card border", className)}>
 		<div role="tablist" aria-label={t.changelog.kinds} class="-ml-2 flex h-10 items-center gap-1 border-b pr-2 pl-4">
 			{#each release.groups as [kind], i (kind)}
 				<button
@@ -132,7 +132,7 @@
 					aria-selected={i === tab}
 					aria-controls={`${id}-panel-${i}`}
 					onclick={() => (tab = i)}
-					class="h-7 rounded-md px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+					class="h-7 rounded-control px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
 				>
 					{kind}
 				</button>
@@ -140,7 +140,7 @@
 		</div>
 		{#each release.groups as [kind, items], i (i)}
 			<div id={`${id}-panel-${i}`} role="tabpanel" aria-labelledby={`${id}-tab-${i}`} hidden={i !== tab}>
-				<ul class="flex flex-col gap-2 px-5 py-4">
+				<ul class="flex flex-col gap-2 px-6 py-4">
 					{#each items as item, k (k)}{@render change(kind, item)}{/each}
 				</ul>
 			</div>

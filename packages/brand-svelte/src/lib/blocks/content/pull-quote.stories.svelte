@@ -10,14 +10,14 @@
 </script>
 
 <Story name="Margin" asChild>
-	<p class="relative max-w-[46rem] px-6 leading-[1.8]">
+	<p class="relative max-w-[46rem] px-6 text-body">
 		<PullQuote repeated>{goal}</PullQuote>
 		AI is fast at prototyping and testing, but it gets some obvious things very wrong. {goal} I work through the core decisions myself and use AI to implement them.
 	</p>
 </Story>
 
 <Story name="Left" asChild>
-	<p class="relative max-w-[46rem] px-6 leading-[1.8]">
+	<p class="relative max-w-[46rem] px-6 text-body">
 		<PullQuote variant="left">{goal}</PullQuote>
 		AI is fast at prototyping and testing, but it gets some obvious things very wrong.
 	</p>

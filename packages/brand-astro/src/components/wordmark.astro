@@ -26,7 +26,11 @@ const styles = l && motion ? mergeStyle({ ...letterStyle(l), ...plateStyle, "--l
   !l ? (
     <span
       data-slot="wordmark"
-      class={cn("font-semibold leading-none tracking-[-0.02em] whitespace-nowrap", className)}
+      class={cn(
+        // brand-check-ignore-next-line scale
+        "font-semibold leading-none tracking-[-0.02em] whitespace-nowrap",
+        className,
+      )}
       style={styleText(style)}
       {...rest}
     >

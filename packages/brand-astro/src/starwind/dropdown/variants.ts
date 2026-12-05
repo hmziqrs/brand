@@ -115,7 +115,7 @@ export const dropdownSeparator = tv({
 
 export const dropdownShortcut = tv({
   base: [
-    "group-data-highlighted/dropdown-item:text-accent-foreground group-focus/dropdown-item:text-accent-foreground group-hover/dropdown-item:text-accent-foreground text-muted-foreground ml-auto text-sm tracking-widest transition-colors",
+    "group-data-highlighted/dropdown-item:text-accent-foreground group-focus/dropdown-item:text-accent-foreground group-hover/dropdown-item:text-accent-foreground text-muted-foreground ml-auto text-sm transition-colors",
   ],
 });
 

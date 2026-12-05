@@ -71,7 +71,7 @@
 	<div class="flex min-h-96 flex-col gap-2 bg-background">
 		<NoResults query="ada" clearHref="/app/members" noun="members" />
 		<EmptyState icon={Users} size="compact" title="No saved views yet" />
-		<div class="rounded-xl border border-border p-4">
+		<div class="rounded-card border border-border p-4">
 			<ErrorState
 				size="compact"
 				onRetry={() => {

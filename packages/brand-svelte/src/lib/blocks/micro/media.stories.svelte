@@ -23,9 +23,9 @@
 </script>
 
 <Story name="Now playing" asChild>
-	<div class="flex w-80 flex-col gap-4 rounded-2xl border bg-card p-4">
+	<div class="flex w-80 flex-col gap-4 rounded-card border bg-card p-4">
 		<div class="flex items-center gap-3">
-			<span class="size-14 rounded-lg bg-gradient-to-br from-primary to-primary/20"></span>
+			<span class="size-14 rounded-control bg-gradient-to-br from-primary to-primary/20"></span>
 			<div class="min-w-0 text-sm"><p class="truncate font-medium">Rust and Rain</p><p class="truncate text-muted-foreground">The Oxides</p></div>
 		</div>
 		<div class="flex flex-col gap-1">
@@ -51,7 +51,7 @@
 </Story>
 
 <Story name="Voice chat" asChild>
-	<div class="flex w-72 flex-col items-center gap-4 rounded-2xl border bg-card p-6">
+	<div class="flex w-72 flex-col items-center gap-4 rounded-card border bg-card p-6">
 		<span class="grid size-20 place-items-center rounded-full bg-primary/15 ring-8 ring-primary/5"><Mic class="lucide size-8 text-primary" /></span>
 		<p class="text-sm text-muted-foreground">Listening…</p>
 		<div class="flex h-6 items-center gap-1">{#each [30, 60, 100, 70, 40, 80, 50] as h, i (i)}<span class="w-1 rounded-full bg-primary" style:height={`${h}%`}></span>{/each}</div>
@@ -62,7 +62,7 @@
 	<div class="flex gap-3">
 		{#each art as a, i (i)}
 			<div class="flex w-28 flex-col gap-2">
-				<span class="aspect-square rounded-lg bg-gradient-to-br {a}"></span>
+				<span class="aspect-square rounded-card bg-gradient-to-br {a}"></span>
 				<span class="text-xs font-medium">Album {i + 1}</span>
 				<span class="-mt-1 text-xs text-muted-foreground">Artist</span>
 			</div>
@@ -71,7 +71,7 @@
 </Story>
 
 <Story name="Image compare" asChild>
-	<div class="relative h-64 w-[28rem] overflow-hidden rounded-xl border">
+	<div class="relative h-64 w-[28rem] overflow-hidden rounded-card border">
 		<div class="absolute inset-0 bg-gradient-to-br from-muted-foreground/40 to-muted grayscale"></div>
 		<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary/20" style:clip-path={`inset(0 ${100 - split}% 0 0)`}></div>
 		<div class="absolute inset-y-0 w-1 bg-background" style:left={`${split}%`}></div>
@@ -84,7 +84,7 @@
 <Story name="Image accordion" asChild>
 	<div class="flex h-64 w-[32rem] gap-2">
 		{#each art.slice(0, 4) as a, i (i)}
-			<button aria-label={`Image ${i + 1}`} onpointerenter={() => (wide = i)} onclick={() => (wide = i)} class="relative overflow-hidden rounded-xl bg-gradient-to-br {a} {wide === i ? 'flex-[4]' : 'flex-1'}">
+			<button aria-label={`Image ${i + 1}`} onpointerenter={() => (wide = i)} onclick={() => (wide = i)} class="relative overflow-hidden rounded-card bg-gradient-to-br {a} {wide === i ? 'flex-[4]' : 'flex-1'}">
 				{#if wide === i}<span class="absolute bottom-3 left-3 text-sm font-medium text-background">Chapter {i + 1}</span>{/if}
 			</button>
 		{/each}
@@ -92,10 +92,10 @@
 </Story>
 
 <Story name="Image shimmer" asChild>
-	<div class="flex w-72 flex-col gap-3 rounded-xl border bg-card p-3">
-		<div class="grid aspect-video place-items-center rounded-lg bg-muted"><Image class="lucide size-6 text-muted-foreground/50" /></div>
-		<span class="h-3 w-3/4 rounded bg-muted"></span>
-		<span class="h-3 w-1/2 rounded bg-muted"></span>
+	<div class="flex w-72 flex-col gap-3 rounded-card border bg-card p-3">
+		<div class="grid aspect-video place-items-center rounded-card bg-muted"><Image class="lucide size-6 text-muted-foreground/50" /></div>
+		<span class="h-3 w-3/4 rounded-control bg-muted"></span>
+		<span class="h-3 w-1/2 rounded-control bg-muted"></span>
 	</div>
 </Story>
 
@@ -104,10 +104,10 @@
 		{#each [["Brand", 24], ["Exports", 8], ["Archive", 132]] as [name, n] (name)}
 			<div class="flex w-32 flex-col gap-2">
 				<div class="relative h-24">
-					<span class="absolute top-0 left-0 h-4 w-12 rounded-t-md bg-primary/50"></span>
-					<span class="absolute inset-x-0 top-3 bottom-0 rounded-lg rounded-tl-none bg-primary/30"></span>
-					<span class="absolute inset-x-2 top-5 h-12 rounded bg-card"></span>
-					<span class="absolute inset-x-0 top-8 bottom-0 grid place-items-center rounded-lg bg-primary/60"><Folder class="lucide size-5 text-primary-foreground" /></span>
+					<span class="absolute top-0 left-0 h-4 w-12 rounded-t-control bg-primary/50"></span>
+					<span class="absolute inset-x-0 top-3 bottom-0 rounded-control rounded-tl-none bg-primary/30"></span>
+					<span class="absolute inset-x-2 top-5 h-12 rounded-control bg-card"></span>
+					<span class="absolute inset-x-0 top-8 bottom-0 grid place-items-center rounded-control bg-primary/60"><Folder class="lucide size-5 text-primary-foreground" /></span>
 				</div>
 				<span class="text-sm font-medium">{name}</span>
 				<span class="-mt-2 text-xs text-muted-foreground">{n} files</span>
@@ -117,8 +117,8 @@
 </Story>
 
 <Story name="Code reveal" asChild>
-	<div class="relative w-[28rem] overflow-hidden rounded-xl border bg-card">
-		<pre class="p-4 font-mono text-xs leading-relaxed {revealed ? '' : 'blur-sm select-none'}">{`const client = createClient({
+	<div class="relative w-[28rem] overflow-hidden rounded-card border bg-card">
+		<pre class="p-4 font-mono text-xs {revealed ? '' : 'blur-sm select-none'}">{`const client = createClient({
   url: "https://api.hmziq.dev",
   key: "sk_live_51H…9fQ",
 });`}</pre>

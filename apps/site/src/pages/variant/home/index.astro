@@ -15,15 +15,15 @@ const groups = [
   { title: "A studio", sites: pick(["oxlabs"]) },
 ];
 
-const big = "text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.06] font-medium tracking-[-0.035em] text-balance";
-const title = "text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance";
-const prose = "max-w-[40rem] text-[clamp(18px,1.4vw,20px)] leading-[1.6] text-pretty";
-const frame = "aspect-[8/5] w-full rounded-lg";
+const big = "text-title font-medium text-balance";
+const title = "text-section font-medium text-balance";
+const prose = "max-w-[40rem] text-lede text-pretty";
+const frame = "aspect-[8/5] w-full rounded-card";
 const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
 ---
 
 <Site title="brand by hmziq: one identity for all my sites" description="I have a lot of sites and they all look different. This is the one identity I'm giving them.">
-  <article class="flex flex-col gap-32 pb-32 md:gap-48 md:pb-48">
+  <article class="flex flex-col gap-32 pb-32">
     <div data-wall-scene class="-mt-16 h-[300svh]">
       <div class="sticky top-0 wall-stage flex min-h-svh flex-col justify-center">
         <Container size="wide">
@@ -52,7 +52,7 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
         <ul class="mt-16 grid border-t border-foreground/10 sm:grid-cols-2">
           {names.map((site) => (
             <li class="flex items-center gap-6 overflow-hidden border-b border-foreground/10 py-6 sm:odd:border-r sm:odd:pr-8 sm:even:pl-8">
-              <Wordmark name={site.name.toLowerCase()} class="text-[clamp(1.75rem,3.4vw,2.75rem)]" />
+              <Wordmark name={site.name.toLowerCase()} class="text-headline" />
               <Rings seed={site.name} label="" class="ml-auto hidden w-24 shrink-0 sm:block" />
               <Mark symbol={site.symbol} size={44} class="max-sm:ml-auto" />
             </li>
@@ -65,11 +65,11 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
       <Container size="wide">
         <h2 class={title}>What's a little different</h2>
         <p class={`${prose} mt-6`}>Each site gets its own scene behind the words and its own footer. A project also says whose it is, next to its name.</p>
-        <div class="mt-20 flex flex-col gap-24">
+        <div class="mt-24 flex flex-col gap-24">
           {groups.map((group) => (
             <div>
               <h3 class="text-xl font-medium">{group.title}</h3>
-              <div class:list={["mt-8 grid gap-x-5 gap-y-10", group.sites.length > 1 && "md:grid-cols-2"]}>
+              <div class:list={["mt-8 grid gap-x-6 gap-y-12", group.sites.length > 1 && "md:grid-cols-2"]}>
                 {group.sites.map((site, i) => (
                   <a href={`/variant/family/${site.id}/`} class:list={["group block outline-none", group.sites.length === 3 && i === 0 && "md:col-span-2"]}>
                     <img src={`/family/next/${site.id}.jpg`} alt={`${site.name} in the kit`} width="1440" height="900" loading="lazy" class={`${shot} group-focus-visible:ring-3 group-focus-visible:ring-ring/50`} />
@@ -108,7 +108,7 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
     width: 100%;
     min-width: 0;
     height: 100%;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-control);
     object-fit: cover;
     object-position: top;
     box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
@@ -164,10 +164,12 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
       margin-bottom: 0.75rem;
     }
     .wall-words :is(h1, h2) {
+      /* brand-check-ignore-next-line scale */
       font-size: 1.5rem;
     }
     .wall-words p {
       margin-top: 0.25rem;
+      /* brand-check-ignore-next-line scale */
       font-size: 1rem;
       line-height: 1.45;
     }
@@ -186,6 +188,7 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
     }
     .wall-words p {
       margin-top: 0;
+      /* brand-check-ignore-next-line scale */
       font-size: 0.875rem;
     }
     .wall {
@@ -200,6 +203,7 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
       aspect-ratio: auto;
     }
     .wall-empty > * {
+      /* brand-check-ignore-next-line scale */
       font-size: 0.75rem;
     }
   }

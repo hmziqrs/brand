@@ -8,10 +8,10 @@
 	let { label = "The short version", children, class: className }: SummaryBoxProps & { children: Snippet; class?: string } = $props();
 </script>
 
-<div data-slot="summary-box" class={cn("rounded-xl border border-primary/45 px-5 py-5", className)}>
+<div data-slot="summary-box" class={cn("rounded-card border border-primary/45 px-6 py-6", className)}>
 	<p class={cn("mb-2 flex items-center gap-2", type.kicker)}>
 		<Marker />
 		{label}
 	</p>
-	<div class="leading-[1.7]">{@render children()}</div>
+	<div class="text-body">{@render children()}</div>
 </div>

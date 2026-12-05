@@ -75,7 +75,7 @@
 <Story name="Error, compact" asChild>
 	<div class="flex flex-col gap-4 bg-background">
 		<p class="text-sm text-muted-foreground">The rest of the page works fine.</p>
-		<div class="rounded-xl border border-border p-4">
+		<div class="rounded-card border border-border p-4">
 			<ErrorState size="compact" onRetry={settle} />
 		</div>
 	</div>

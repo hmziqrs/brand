@@ -58,11 +58,11 @@ const author = authorProp === false ? undefined : (authorProp ?? site.author);
 const tagLink = tagHref ?? site.tagHref;
 const tags = post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t) }));
 const picture = Boolean(post.cover || post.art);
-const para = "text-base leading-[1.75] text-foreground";
+const para = "text-base text-foreground";
 const relatedSlot = Astro.slots.has("related");
 ---
 
-<article data-slot="post-article" class={cn(!newsletter && "pb-28 md:pb-36", className)} {...rest}>
+<article data-slot="post-article" class={cn(!newsletter && "pb-32", className)} {...rest}>
   <div data-post-stage>
     <PostHeader
       width={header.width ?? "wide"}
@@ -80,16 +80,16 @@ const relatedSlot = Astro.slots.has("related");
       tags={tags}
       cover={post.cover}
       art={post.art}
-      class="pt-10 md:pt-16"
+      class="pt-12 md:pt-16"
     />
 
-    <Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-14 lg:mt-16")} rule={!picture}>
+    <Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
       <div class={recipes.rail}>
         <aside class="hidden lg:block">
           {toc.length > 0 && <PostContents items={toc} variant="rail" />}
         </aside>
         <div class="min-w-0">
-          {toc.length > 1 && contents === "inline" && <PostContents items={toc} class="mb-10 lg:hidden" />}
+          {toc.length > 1 && contents === "inline" && <PostContents items={toc} class="mb-12 lg:hidden" />}
           {toc.length > 1 && contents === "float" && <PostContents items={toc} variant="float" side="left" progress="[data-slot='post-article'] [data-slot='prose']" class="lg:hidden" />}
           <slot name="before" />
           {
@@ -110,15 +110,15 @@ const relatedSlot = Astro.slots.has("related");
                 )}
                 {sections.map((s) => (
                   <Fragment>
-                    <h2 id={s.id} class="mt-14 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-3xl leading-tight font-medium text-balance text-foreground">
+                    <h2 id={s.id} class="mt-16 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-section font-medium text-balance text-foreground">
                       {s.title}
                     </h2>
                     {s.blocks.map((b, i) => (
                       <Fragment>
                         {b.kind === "p" ? (
-                          <p class={cn(para, "mt-5")}>{b.text}</p>
+                          <p class={cn(para, "mt-6")}>{b.text}</p>
                         ) : b.kind === "list" ? (
-                          <ul class={cn(para, "mt-5 flex flex-col gap-2")}>
+                          <ul class={cn(para, "mt-6 flex flex-col gap-2")}>
                             {b.items.map((li) => (
                               <li class="flex gap-3">
                                 <Marker class="mt-[0.6em] text-primary" />
@@ -133,7 +133,7 @@ const relatedSlot = Astro.slots.has("related");
                             {b.items.map((l) => (
                               <li class="border-b border-border">
                                 <a href={l.href} target="_blank" rel="noopener noreferrer" class={cn("group flex items-start gap-4 py-4", recipes.focusRing)}>
-                                  <span class="min-w-0 flex-1 text-base leading-snug">
+                                  <span class="min-w-0 flex-1 text-base">
                                     <span class="font-medium text-foreground underline decoration-primary/50 underline-offset-4 group-hover:decoration-primary">{l.label}</span>
                                     <span class="text-muted-foreground">{`: ${l.text}`}</span>
                                   </span>
@@ -144,7 +144,7 @@ const relatedSlot = Astro.slots.has("related");
                           </ul>
                         )}
                         {quote && s.id === quote.section && i === quote.after && (
-                          <PullQuote variant="oxide" repeated class="my-10 lg:-mx-10">
+                          <PullQuote variant="oxide" repeated class="my-12 lg:-mx-12">
                             {quote.text}
                           </PullQuote>
                         )}
@@ -158,8 +158,8 @@ const relatedSlot = Astro.slots.has("related");
           <slot name="after" />
           <div class={recipes.measure}>
             {share && <ShareBar url={url} title={post.title} class="mt-16" />}
-            {author && <Byline author={author} class="mt-10 border-t border-border pt-8" />}
-            {back && <BackLink href={back.href} label={back.label} class={cn(author ? "mt-8" : "mt-10")} />}
+            {author && <Byline author={author} class="mt-12 border-t border-border pt-8" />}
+            {back && <BackLink href={back.href} label={back.label} class={cn(author ? "mt-8" : "mt-12")} />}
           </div>
         </div>
       </div>

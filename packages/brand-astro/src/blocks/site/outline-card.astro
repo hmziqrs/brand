@@ -9,7 +9,7 @@ type Props = Root<"div", OutlineCardProps>;
 const { href, class: className, ...rest } = Astro.props;
 
 const cls = cn(
-  "relative flex flex-col gap-3 overflow-hidden rounded-xl p-6 text-sm text-foreground ring-1 ring-foreground/10",
+  "relative flex flex-col gap-3 overflow-hidden rounded-card p-6 text-sm text-foreground ring-1 ring-foreground/10",
   href && ["no-underline transition-shadow hover:ring-primary/50 motion-reduce:transition-none", recipes.focusRing],
   className,
 );

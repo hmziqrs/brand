@@ -95,16 +95,16 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 		every one reads as text on a card and on its own soft fill, in both modes.
 	</p>
 	<div data-panel class="flex flex-col gap-1 p-0!">
-		<div class="grid grid-cols-[minmax(0,1.6fr)_repeat(2,minmax(0,1fr))_minmax(0,0.9fr)] gap-4 border-b px-5 py-3 text-xs text-muted-foreground">
+		<div class="grid grid-cols-[minmax(0,1.6fr)_repeat(2,minmax(0,1fr))_minmax(0,0.9fr)] gap-4 border-b px-6 py-3 text-xs text-muted-foreground">
 			<span>Color</span><span>Dark mode</span><span>Light mode</span><span>This mode</span>
 		</div>
 		{#each hues as hue (hue)}
-			<div class="grid grid-cols-[minmax(0,1.6fr)_repeat(2,minmax(0,1fr))_minmax(0,0.9fr)] items-start gap-4 border-b px-5 py-4 last:border-b-0">
+			<div class="grid grid-cols-[minmax(0,1.6fr)_repeat(2,minmax(0,1fr))_minmax(0,0.9fr)] items-start gap-4 border-b px-6 py-4 last:border-b-0">
 				<div class="flex flex-col gap-1">
 					<span class="flex flex-wrap items-baseline gap-x-2 font-medium">
 						{hue}{#if hueUses[hue].role}<span class="text-sm font-normal text-muted-foreground"> = {hueUses[hue].role}</span>{/if}
 					</span>
-					<span class="text-sm leading-relaxed text-muted-foreground">{hueUses[hue].use}</span>
+					<span class="text-sm text-muted-foreground">{hueUses[hue].use}</span>
 				</div>
 				{#each modes as mode (mode)}
 						{@const value = hex(mode, hue)}
@@ -116,7 +116,7 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 							onclick={() => copyHex(key, value)}
 						>
 							<div
-								class="h-9 w-full rounded-md border transition-colors hover:border-primary/60 motion-reduce:transition-none"
+								class="h-9 w-full rounded-control border transition-colors hover:border-primary/60 motion-reduce:transition-none"
 								style={`background-color: ${value}`}
 							></div>
 							<span class="flex items-center gap-1 font-mono text-xs text-muted-foreground">
@@ -201,7 +201,7 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 	</p>
 	<div data-panel class="flex flex-col gap-4">
 		<CodeBlock code={sample} lang="rust" label="src/users.rs" langChip />
-		<ul data-bare class="flex-row flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+		<ul data-bare class="flex-row flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
 			{#each legend as [label, value] (label)}
 				<li class="flex items-center gap-2"><span class="size-2 rounded-full" style={`background-color: ${value}`}></span>{label}</li>
 			{/each}
@@ -251,15 +251,15 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 	<div data-panel class="p-0!">
 		<table class="text-sm">
 			<thead>
-				<tr><th class="pl-5">Pair</th><th class="text-right">Dark</th><th class="text-right">Light</th><th class="pr-5 text-right">Needs</th></tr>
+				<tr><th class="pl-6">Pair</th><th class="text-right">Dark</th><th class="text-right">Light</th><th class="pr-6 text-right">Needs</th></tr>
 			</thead>
 			<tbody>
 				{#each results as r (r.label)}
 					<tr>
-						<td class="pl-5">{r.label}</td>
+						<td class="pl-6">{r.label}</td>
 						<td class="text-right tabular-nums">{r.ratio.dark.toFixed(1)}:1</td>
 						<td class="text-right tabular-nums">{r.ratio.light.toFixed(1)}:1</td>
-						<td class="pr-5 text-right">
+						<td class="pr-6 text-right">
 							<Tag tone={r.pass ? "success" : "destructive"}>{r.min}:1</Tag>
 						</td>
 					</tr>

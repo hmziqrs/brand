@@ -13,9 +13,10 @@ interface Props {
   title: string;
   description: string;
   closing?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description, closing = true } = Astro.props;
+const { title, description, closing = true, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const next = [
   { label: "Read the recipe", href: "/recipe/" },
@@ -27,7 +28,7 @@ const next = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SiteHead title={title} description={description}/>
+    <SiteHead title={title} description={description} noindex={noindex} />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body class="bg-background text-foreground">
@@ -37,11 +38,11 @@ const next = [
 
     {
       closing && (
-        <section class="band-orange relative overflow-hidden py-24 md:py-36">
+        <section class="band-orange relative overflow-hidden py-24 md:py-32">
           <BandArcs />
           <Container size="wide" class="relative">
-            <SectionHead title="Now make yours." titleClass="max-w-[14em] text-4xl leading-[1.02] font-medium tracking-[-0.04em] text-balance md:text-5xl" />
-            <div class="mt-9 flex flex-wrap gap-3">
+            <SectionHead title="Now make yours." titleClass="max-w-[14em] text-title font-medium text-balance" />
+            <div class="mt-8 flex flex-wrap gap-3">
               {next.map((n, i) => <ButtonLink href={n.href} size="lg" variant={i === 0 ? undefined : "outline"}>{n.label}</ButtonLink>)}
             </div>
           </Container>

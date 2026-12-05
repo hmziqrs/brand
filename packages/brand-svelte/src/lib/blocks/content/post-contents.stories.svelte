@@ -21,8 +21,8 @@
 <Story name="Float" asChild>
 	<div class="max-w-[46rem] px-6 py-8">
 		{#each items as item (item.id)}
-			<h2 id={item.id} class="mt-8 text-2xl font-medium">{item.label}</h2>
-			<p class="mt-2 leading-relaxed text-muted-foreground">The section the contents list links to.</p>
+			<h2 id={item.id} class="mt-8 text-section font-medium">{item.label}</h2>
+			<p class="mt-2 text-body text-muted-foreground">The section the contents list links to.</p>
 		{/each}
 		<PostContents items={items} variant="float" />
 	</div>
@@ -36,8 +36,8 @@
 		<div class="flex gap-12">
 		<div class="min-w-0 flex-1">
 			{#each items as item (item.id)}
-				<h2 id={item.id} class="mt-8 text-2xl font-medium">{item.label}</h2>
-				<p class="mt-2 leading-relaxed text-muted-foreground">The section the contents list links to.</p>
+				<h2 id={item.id} class="mt-8 text-section font-medium">{item.label}</h2>
+				<p class="mt-2 text-body text-muted-foreground">The section the contents list links to.</p>
 			{/each}
 		</div>
 		<PostContents items={items} variant="left" class="w-50" />
@@ -53,8 +53,8 @@
 		<PostContents items={items} variant="right" class="w-50" />
 		<div class="min-w-0 flex-1">
 			{#each items as item (item.id)}
-				<h2 id={item.id} class="mt-8 text-2xl font-medium">{item.label}</h2>
-				<p class="mt-2 leading-relaxed text-muted-foreground">The section the contents list links to.</p>
+				<h2 id={item.id} class="mt-8 text-section font-medium">{item.label}</h2>
+				<p class="mt-2 text-body text-muted-foreground">The section the contents list links to.</p>
 			{/each}
 		</div>
 	</div>
@@ -65,8 +65,8 @@
 		<aside><PostContents items={items} variant="rail" class="sticky top-24" /></aside>
 		<div class="min-w-0">
 			{#each items as item (item.id)}
-				<h2 id={item.id} class="mt-14 scroll-mt-28 text-3xl leading-tight font-medium tracking-[-0.025em]">{item.label}</h2>
-				<p class="mt-5 max-w-[40rem] text-lg leading-[1.75]">The section the contents list links to. Scroll, and the line beside the one you're reading turns oxide.</p>
+				<h2 id={item.id} class="mt-16 scroll-mt-28 text-section font-medium">{item.label}</h2>
+				<p class="mt-6 max-w-[40rem] text-lg">The section the contents list links to. Scroll, and the line beside the one you're reading turns oxide.</p>
 			{/each}
 		</div>
 	</div>

@@ -12,11 +12,11 @@ import { tv } from "tailwind-variants";
      backgrounds. `glass-dark` is the same in dark tokens on any page, for
      dark materials (theme.css maps its tokens).
    - sizes are the brand's heights (h-8 small, h-9 default, h-10 large). */
-const glass = "border-foreground/20 bg-background/20 text-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklab,var(--foreground)_14%,transparent)] backdrop-blur-[6px] backdrop-saturate-150 hover:bg-background/35 aria-expanded:bg-background/35 supports-[not(backdrop-filter:blur(1px))]:bg-background/80 [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none focus-visible:ring-outline/50";
+const glass = "border-foreground/20 bg-background/20 text-foreground backdrop-blur-[6px] backdrop-saturate-150 hover:bg-background/35 aria-expanded:bg-background/35 supports-[not(backdrop-filter:blur(1px))]:bg-background/80 [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none focus-visible:ring-outline/50";
 
 export const button = tv({
   base: [
-    "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none text-sm",
+    "group/button inline-flex shrink-0 items-center justify-center rounded-button border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none text-sm",
     "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
     "disabled:pointer-events-none disabled:opacity-50",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
@@ -46,7 +46,7 @@ export const button = tv({
     size: {
       sm: "h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-3 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
       md: "h-9 gap-2 px-4 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
-      lg: "h-10 gap-2 px-5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+      lg: "h-10 gap-2 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
       "icon-sm": "size-8 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md",
       icon: "size-9",
       "icon-lg": "size-10",

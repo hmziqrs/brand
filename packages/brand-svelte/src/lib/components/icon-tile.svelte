@@ -16,6 +16,6 @@
 	} & Record<string, unknown> = $props();
 </script>
 
-<div data-slot="icon-tile" aria-hidden="true" class={cn("flex size-9 shrink-0 items-center justify-center rounded-md [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5", tone ? softTone[tone] : "border text-primary", className)} style={styleText(style)} {...rest}>
+<div data-slot="icon-tile" aria-hidden="true" class={cn("flex size-9 shrink-0 items-center justify-center rounded-control [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5", tone ? softTone[tone] : "border text-primary", className)} style={styleText(style)} {...rest}>
 	{@render children?.()}
 </div>

@@ -12,6 +12,6 @@
 <Story name="Default" asChild>
 	<div class="relative isolate flex h-[28rem] items-center justify-center overflow-hidden">
 		<DotField />
-		<p class="text-center text-5xl font-semibold tracking-[-0.04em]">Priced in writing, before any code.</p>
+		<p class="text-center text-title font-semibold">Priced in writing, before any code.</p>
 	</div>
 </Story>

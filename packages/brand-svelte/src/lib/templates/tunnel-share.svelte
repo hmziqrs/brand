@@ -20,23 +20,23 @@
 	const link = "https://steady-harbor-figures-plan.trycloudflare.com";
 </script>
 
-<Glass class={cn("flex flex-col gap-5 p-5 sm:p-6", className)}>
+<Glass class={cn("flex flex-col gap-6 p-6", className)}>
 	<div class="flex items-center justify-between gap-3">
 		<p class="text-sm font-medium">What do you want to share?</p>
 		<p class="flex items-center gap-2 text-xs text-muted-foreground"><StatusRing />Live</p>
 	</div>
 	<Segmented label="What to share" options={modes} {value} onValueChange={(v) => (value = v)} class="bg-background/40" />
-	<div class="flex items-center gap-3 rounded-lg border bg-background/55 py-2 pr-2 pl-4">
+	<div class="flex items-center gap-3 rounded-control border bg-background/55 py-2 pr-2 pl-4">
 		<span aria-hidden="true" class="font-mono text-sm text-muted-foreground select-none">$</span>
 		<code class="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">{mode.command}</code>
 		<CopyButton text={mode.command} />
 	</div>
 	<div class="flex flex-col gap-2">
 		<p class="text-xs text-muted-foreground">You get a link like this one</p>
-		<div class="flex items-center gap-3 rounded-lg border border-primary/35 bg-primary/12 px-4 py-3">
+		<div class="flex items-center gap-3 rounded-card border border-primary/35 bg-primary/12 px-4 py-3">
 			<StatusRing class="text-base" />
 			<span class="min-w-0 truncate font-mono text-sm">{link}</span>
 		</div>
 	</div>
-	<p class="min-h-[3lh] text-sm leading-relaxed text-muted-foreground">{mode.says}</p>
+	<p class="min-h-[3lh] text-sm text-muted-foreground">{mode.says}</p>
 </Glass>

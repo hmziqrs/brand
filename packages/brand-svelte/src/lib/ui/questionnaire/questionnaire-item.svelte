@@ -99,7 +99,7 @@
 	data-required={item.required ? "" : undefined}
 	data-invalid={item.invalid ? "" : undefined}
 	data-disabled={item.disabled ? "" : undefined}
-	class={cn("flex min-w-0 flex-col gap-5 border-0 p-0 outline-none", className)}
+	class={cn("flex min-w-0 flex-col gap-6 border-0 p-0 outline-none", className)}
 	aria-describedby={describedBy}
 	aria-invalid={item.invalid || undefined}
 	aria-keyshortcuts={keyShortcuts}

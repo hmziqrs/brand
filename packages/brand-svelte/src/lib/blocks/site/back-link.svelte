@@ -20,7 +20,7 @@
 	data-slot="back-link"
 	{href}
 	class={cn(
-		"inline-flex w-fit items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none",
+		"inline-flex w-fit items-center gap-2 rounded-control text-sm font-medium text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none",
 		focusRing,
 		className,
 	)}

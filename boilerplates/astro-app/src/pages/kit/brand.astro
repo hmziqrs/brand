@@ -217,7 +217,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <PageIntro class="max-w-2xl" title="Brand pieces" lede="The logo and its rings, the code and terminal pieces, the questions and the tags. Example content throughout." />
   </Container>
 
-  <Container size="wide" class="flex flex-col gap-14">
+  <Container size="wide" class="flex flex-col gap-16">
     <section id="piece-wordmark" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Wordmark</h2>
       <p class="flex flex-wrap items-baseline gap-6">
@@ -257,11 +257,11 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-corner-rings" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">CornerRings</h2>
       <div class="grid gap-4 sm:grid-cols-2">
-        <div class="relative flex h-32 flex-col gap-3 overflow-hidden rounded-xl p-6 ring-1 ring-foreground/10">
+        <div class="relative flex h-32 flex-col gap-3 overflow-hidden rounded-card p-6 ring-1 ring-foreground/10">
           <CornerRings seed="example" />
           <span class="relative text-sm">Default, in orange</span>
         </div>
-        <div class="relative flex h-32 flex-col gap-3 overflow-hidden rounded-xl p-6 ring-1 ring-foreground/10">
+        <div class="relative flex h-32 flex-col gap-3 overflow-hidden rounded-card p-6 ring-1 ring-foreground/10">
           <CornerRings seed="acme" color="var(--teal)" quiet />
           <span class="relative text-sm">Quiet, in teal</span>
         </div>
@@ -270,7 +270,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-band-arcs" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">BandArcs</h2>
-      <div class="relative h-40 overflow-hidden rounded-xl border">
+      <div class="relative h-40 overflow-hidden rounded-card border">
         <BandArcs />
       </div>
     </section>
@@ -278,9 +278,9 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-ring-gauge" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">RingGauge</h2>
       <p class="flex flex-wrap items-center gap-8">
-        <span class="flex items-center gap-5"><RingGauge value={1} /><span class="text-sm text-muted-foreground">100%</span></span>
-        <span class="flex items-center gap-5"><RingGauge value={0.9} /><span class="text-sm text-muted-foreground">90%</span></span>
-        <span class="flex items-center gap-5"><RingGauge value={5} /><span class="text-sm text-muted-foreground">5 segments</span></span>
+        <span class="flex items-center gap-6"><RingGauge value={1} /><span class="text-sm text-muted-foreground">100%</span></span>
+        <span class="flex items-center gap-6"><RingGauge value={0.9} /><span class="text-sm text-muted-foreground">90%</span></span>
+        <span class="flex items-center gap-6"><RingGauge value={5} /><span class="text-sm text-muted-foreground">5 segments</span></span>
       </p>
     </section>
 
@@ -295,11 +295,11 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-glass" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Glass</h2>
-      <div class="relative isolate grid gap-4 overflow-hidden rounded-xl p-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="relative isolate grid gap-4 overflow-hidden rounded-card p-6 sm:grid-cols-2 lg:grid-cols-4">
         <ShaderMaterial rendering="image" preset="copper-sweep" controls={false} class="absolute inset-0 -z-10" />
         {
           (["frost", "smoke", "tint", "clear"] as const).map((variant) => (
-            <Glass variant={variant} class="flex min-h-36 flex-col justify-end gap-1 p-5">
+            <Glass variant={variant} class="flex min-h-36 flex-col justify-end gap-1 p-6">
               <span class="font-medium capitalize">{variant}</span>
               <span class="text-sm text-muted-foreground">Glass over copper</span>
             </Glass>
@@ -420,7 +420,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-code-lines" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">CodeLines</h2>
-      <div class="overflow-hidden rounded-xl border">
+      <div class="overflow-hidden rounded-card border">
         <CodeLines code={"struct UserView {\n    user: Option<User>,\n    loading: bool,\n}\n\nimpl UserView {\n    fn new(cx: &mut weave::Context<Self>) -> Self {\n        Self { user: None, loading: true }\n    }\n}"} lang="rust" />
       </div>
     </section>
@@ -486,13 +486,13 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-nav-bar" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">NavBar</h2>
       <div class="flex flex-col gap-6">
-        <div class="overflow-hidden rounded-xl border">
+        <div class="overflow-hidden rounded-card border">
           <NavBar wordmark="acme" maker="by Acme" links={navPlain} cta={{ label: "Browse projects", href: "#" }} github="https://github.com/acme" />
         </div>
-        <div class="min-h-80 overflow-hidden rounded-xl border">
+        <div class="min-h-80 overflow-hidden rounded-card border">
           <NavBar wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" />
         </div>
-        <div class="min-h-80 overflow-hidden rounded-xl border">
+        <div class="min-h-80 overflow-hidden rounded-card border">
           <NavBar wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" announcement={announcement} announcementKey="acme-announce-gallery" />
         </div>
       </div>
@@ -502,11 +502,11 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-product-window" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ProductWindow</h2>
       <div class="flex flex-col gap-6">
-        <div data-pointer-host class="relative isolate overflow-hidden rounded-xl border px-6 py-16">
+        <div data-pointer-host class="relative isolate overflow-hidden rounded-card border px-6 py-16">
           <MaterialWash preset="chalk-dunes" class="-z-10" />
           <ProductWindow title="src/users.rs" live class="mx-auto max-w-2xl"><CodeLines code={windowCode} /></ProductWindow>
         </div>
-        <div data-pointer-host class="relative isolate overflow-hidden rounded-xl border px-6 py-16">
+        <div data-pointer-host class="relative isolate overflow-hidden rounded-card border px-6 py-16">
           <MaterialWash preset="copper-sweep" class="-z-10" />
           <ProductWindow chrome={false} class="mx-auto max-w-2xl"><CodeLines code={windowCode} /></ProductWindow>
         </div>
@@ -522,10 +522,10 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <div class="flex flex-col gap-6">
         {
           ["copper-sweep", "chalk-dunes", "white-sweep"].map((preset) => (
-            <div class="relative isolate overflow-hidden rounded-xl border">
+            <div class="relative isolate overflow-hidden rounded-card border">
               <MaterialWash preset={preset} class="-z-10" />
               <div class="relative mx-auto max-w-[82rem] px-6 py-24">
-                <p data-display class="max-w-[14ch] text-5xl leading-[0.98] font-semibold tracking-[-0.04em]">Words read over the <span class="text-primary">material.</span></p>
+                <p data-display class="max-w-[14ch] text-title font-semibold">Words read over the <span class="text-primary">material.</span></p>
                 <p class="mt-6 max-w-[34rem] text-lg text-foreground/90">A still poster under a veil of the page color. No canvas, no animation.</p>
               </div>
             </div>
@@ -538,13 +538,13 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-material-grid" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">MaterialGrid</h2>
       <div class="flex flex-col gap-6">
-        <div data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden rounded-xl border">
+        <div data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden rounded-card border">
           <MaterialGrid class="-z-10" />
-          <div class="pointer-events-none relative px-6 py-28"><p data-display class="max-w-[14ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">Move the cursor over the <span class="text-primary">grid.</span></p></div>
+          <div class="pointer-events-none relative px-6 py-32"><p data-display class="max-w-[14ch] text-title font-semibold">Move the cursor over the <span class="text-primary">grid.</span></p></div>
         </div>
-        <div data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden rounded-xl border">
+        <div data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden rounded-card border">
           <MaterialGrid live={false} class="-z-10" />
-          <div class="pointer-events-none relative px-6 py-28"><p data-display class="max-w-[14ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">A still material under the <span class="text-primary">grid.</span></p></div>
+          <div class="pointer-events-none relative px-6 py-32"><p data-display class="max-w-[14ch] text-title font-semibold">A still material under the <span class="text-primary">grid.</span></p></div>
         </div>
       </div>
       <p class="text-sm text-muted-foreground">Live and still. Dark: oxide-bloom under a 0.8 veil with teal stains; light: copper-sweep under a 0.95 veil with oxide stains.</p>
@@ -570,13 +570,13 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-diagonal-hatch" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">DiagonalHatch</h2>
       <div class="flex flex-col gap-6">
-        <div data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden rounded-xl border">
+        <div data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden rounded-card border">
           <DiagonalHatch class="-z-10" />
-          <div class="px-6 py-28"><p data-display class="max-w-[14ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">Lines grow from the <span class="text-primary">corner.</span></p></div>
+          <div class="px-6 py-32"><p data-display class="max-w-[14ch] text-title font-semibold">Lines grow from the <span class="text-primary">corner.</span></p></div>
         </div>
-        <div data-pointer-host class="relative isolate flex min-h-[30rem] items-center justify-center overflow-hidden rounded-xl border px-6 text-center">
+        <div data-pointer-host class="relative isolate flex min-h-[30rem] items-center justify-center overflow-hidden rounded-card border px-6 text-center">
           <DiagonalHatch variant="frame" class="-z-10" />
-          <p data-display class="max-w-[16ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">Two corners, a clear <span class="text-primary">middle.</span></p>
+          <p data-display class="max-w-[16ch] text-title font-semibold">Two corners, a clear <span class="text-primary">middle.</span></p>
         </div>
       </div>
       <p class="text-sm text-muted-foreground">corner and frame. The lines bend toward the cursor inside the frame around them.</p>
@@ -584,23 +584,23 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-ring-field" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">RingField</h2>
-      <div class="relative isolate flex min-h-[30rem] items-center justify-center overflow-hidden rounded-xl border px-6 text-center">
+      <div class="relative isolate flex min-h-[30rem] items-center justify-center overflow-hidden rounded-card border px-6 text-center">
         <RingField class="-z-10" />
-        <p class="max-w-[16ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">Rings drift against the pointer.</p>
+        <p class="max-w-[16ch] text-title font-semibold">Rings drift against the pointer.</p>
       </div>
     </section>
 
     <section id="piece-scene-stage" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">SceneStage</h2>
-      <div class="relative isolate min-h-[30rem] overflow-hidden rounded-xl border">
+      <div class="relative isolate min-h-[30rem] overflow-hidden rounded-card border">
         <SceneStage seed="scene-stage" class="-z-10" />
-        <div class="px-6 py-28"><p data-display class="max-w-[14ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">A scene beside the <span class="text-primary">words.</span></p></div>
+        <div class="px-6 py-32"><p data-display class="max-w-[14ch] text-title font-semibold">A scene beside the <span class="text-primary">words.</span></p></div>
       </div>
     </section>
 
     <section id="piece-dot-name" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">DotName</h2>
-      <div data-pointer-host class="flex min-h-[24rem] flex-col items-center justify-center gap-10 rounded-xl border px-6 py-10">
+      <div data-pointer-host class="flex min-h-[24rem] flex-col items-center justify-center gap-12 rounded-card border px-6 py-12">
         <div data-display class="w-full"><DotName word="acme" class="mx-auto w-[min(100%,560px)]" /></div>
         <div data-display class="w-full"><DotName word="example■" label="example" class="mx-auto w-[min(100%,560px)]" /></div>
       </div>
@@ -609,7 +609,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-resolve-title" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ResolveTitle</h2>
-      <div data-pointer-host class="flex min-h-[24rem] items-center justify-center rounded-xl border px-6 text-center">
+      <div data-pointer-host class="flex min-h-[24rem] items-center justify-center rounded-card border px-6 text-center">
         <ResolveTitle as="p" text="Example labs" class="text-display font-medium text-foreground" />
       </div>
     </section>
@@ -641,7 +641,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-heat-field" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">HeatField</h2>
-      <div class="relative overflow-hidden rounded-xl border pt-24">
+      <div class="relative overflow-hidden rounded-card border pt-24">
         <div class="relative h-[clamp(150px,21vw,300px)]"><HeatField class="[mask-image:linear-gradient(to_bottom,black_58%,transparent)]" /></div>
         <div class="relative -mt-[clamp(52px,9.6vw,136px)] px-6 pb-16"><FitWordmark name="example" max={250} /></div>
       </div>
@@ -664,8 +664,8 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-voxel-field" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">VoxelField</h2>
       <div class="flex flex-col gap-6">
-        <div data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden rounded-xl border"><VoxelField size={22} reach={150} lift={72} quiet class="-z-10" /></div>
-        <div data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden rounded-xl border"><VoxelField class="-z-10" /></div>
+        <div data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden rounded-card border"><VoxelField size={22} reach={150} lift={72} quiet class="-z-10" /></div>
+        <div data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden rounded-card border"><VoxelField class="-z-10" /></div>
       </div>
       <p class="text-sm text-muted-foreground">Quiet and edged. The columns rise into an oxide ridge under the cursor.</p>
     </section>
@@ -675,9 +675,9 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <div class="flex flex-col gap-6">
         {
           ["chalk-dunes", "copper-sweep"].map((preset) => (
-            <div data-pointer-host class="relative isolate flex min-h-[26rem] items-center overflow-hidden rounded-xl border">
+            <div data-pointer-host class="relative isolate flex min-h-[26rem] items-center overflow-hidden rounded-card border">
               <WashGlow preset={preset} class="-z-10" />
-              <p data-display class="flex-1 px-6 text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">Move the cursor over the wash.</p>
+              <p data-display class="flex-1 px-6 text-title font-semibold">Move the cursor over the wash.</p>
             </div>
           ))
         }
@@ -691,20 +691,20 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         {
           lineArtKinds.map((kind) => (
             <figure class="flex flex-col gap-2">
-              <div data-line-art-host class="relative isolate aspect-[16/10] overflow-hidden rounded-xl ring-1 ring-foreground/10"><LineArt kind={kind} /></div>
+              <div data-line-art-host class="relative isolate aspect-[16/10] overflow-hidden rounded-card ring-1 ring-foreground/10"><LineArt kind={kind} /></div>
               <figcaption class="font-mono text-xs text-muted-foreground">{kind}</figcaption>
             </figure>
           ))
         }
       </div>
       <p class="text-sm text-muted-foreground">The twenty drawings at rest; the part nearest the cursor lights in oxide. The last eight are the post drawings, whose line stays 1.25px at any size.</p>
-      <div class="relative aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-foreground/10 sm:aspect-[2/1] lg:aspect-[5/2]"><LineArt kind="laptop" fit /></div>
+      <div class="relative aspect-[16/10] overflow-hidden rounded-card ring-1 ring-foreground/10 sm:aspect-[2/1] lg:aspect-[5/2]"><LineArt kind="laptop" fit /></div>
       <p class="text-sm text-muted-foreground">A post drawing as a cover, letterboxed in a wider frame: with fit, the cursor maps onto the drawing itself.</p>
     </section>
 
     <section id="piece-picture-card" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">PictureCard</h2>
-      <div class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
         <PictureCard title="query-kit" tag="Library" summary="Data loading for Weave apps: typed keys, one shared cache and refetch in the background." meta="Acme · Rust" art="lanes" />
         <PictureCard title="Command-line tool" tag="Terminal" summary="A Rust binary your team installs with one command." meta="Rust" art="terminal" />
       </div>
@@ -726,7 +726,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         </Fragment>
       </PictureCard>
       <p class="text-sm text-muted-foreground">The lead: xl, split beside its drawing from lg up, with a Read the post line.</p>
-      <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
+      <div class="grid gap-x-8 gap-y-16 md:grid-cols-2">
         {
           blogPosts.slice(0, 2).map((p) => (
             <PictureCard title={p.title} summary={p.summary} art={p.art} as="h3" size="lg">
@@ -833,7 +833,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-rolling-number" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">RollingNumber</h2>
-      <p class="text-2xl">
+      <p class="text-xl">
         <RollingNumber value={1249.5} format={{"style":"currency","currency":"USD"}} locale="en-US" />
       </p>
     </section>

@@ -36,7 +36,7 @@
 </script>
 
 {#snippet body()}
-	<p class={cn("text-[clamp(18px,1.7vw,22px)] text-pretty text-foreground [line-height:1.5]", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]")}>{lede}</p>
+	<p class={cn("text-lede text-pretty text-foreground", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]")}>{lede}</p>
 	{#if eyebrow}<div class={cn("mt-6", center && "flex justify-center")}>{@render eyebrow()}</div>{/if}
 	{#if actions}<div class={cn("mt-8 flex flex-wrap gap-3", center && "justify-center")}>{@render actions()}</div>{/if}
 {/snippet}
@@ -54,18 +54,17 @@
 				{title}
 				{accent}
 				class={cn(
-					"font-semibold tracking-[-0.045em] text-foreground",
+					"font-semibold text-foreground",
 					(scrim ?? panel) && "[text-shadow:0_2px_40px_var(--background),0_0_12px_var(--background)]",
 					center ? "max-w-[15ch] text-display" : "max-w-[14ch] text-display",
-					"leading-[0.95]",
 					titleClass,
 				)}
 			/>{/if}
 		{#if panel}
-			<Glass variant="smoke" class={cn("mt-10 rounded-2xl p-6 sm:p-7", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>{@render body()}</Glass>
+			<Glass variant="smoke" class={cn("mt-12 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>{@render body()}</Glass>
 		{:else}
 			<div class="mt-8">{@render body()}</div>
 		{/if}
-		{#if meta}<div class="mt-10 w-full">{@render meta()}</div>{/if}
+		{#if meta}<div class="mt-12 w-full">{@render meta()}</div>{/if}
 	</Container>
 </section>

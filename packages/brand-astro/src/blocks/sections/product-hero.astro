@@ -40,7 +40,7 @@ const stage = Astro.slots.has("stage");
   }
   <Container
     size="wide"
-    class={cn(centered ? "pt-16 pb-16 lg:pt-20" : "grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-28")}
+    class={cn(centered ? "pt-16 pb-16 lg:pt-24" : "grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-32")}
   >
     <div class={cn("min-w-0", centered && "mx-auto flex max-w-[52rem] flex-col items-center text-center")}>
       <AccentTitle
@@ -48,9 +48,9 @@ const stage = Astro.slots.has("stage");
         accent={accent}
         class={cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display")}
       />
-      <p class={cn("mt-7 text-[clamp(18px,1.6vw,21px)] text-pretty text-foreground/90 [line-height:1.5]", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]")}>{lede}</p>
+      <p class={cn("mt-8 text-lede text-pretty text-foreground/90", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]")}>{lede}</p>
       {Astro.slots.has("eyebrow") && <div class={cn("mt-6", centered && "flex justify-center")}><slot name="eyebrow" /></div>}
-      {Astro.slots.has("actions") && <div class={cn("mt-9 flex flex-wrap gap-3", centered && "justify-center")}><slot name="actions" /></div>}
+      {Astro.slots.has("actions") && <div class={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}><slot name="actions" /></div>}
       {
         install && (
           <div class={cn("mt-8 w-full max-w-[30rem]", centered && "mx-auto")}>
@@ -59,8 +59,8 @@ const stage = Astro.slots.has("stage");
           </div>
         )
       }
-      {Astro.slots.has("note") && <div class={cn("mt-5", centered && "flex justify-center")}><slot name="note" /></div>}
+      {Astro.slots.has("note") && <div class={cn("mt-6", centered && "flex justify-center")}><slot name="note" /></div>}
     </div>
-    {Astro.slots.has("visual") && <div class={cn("relative min-w-0", centered && "mx-auto mt-12 max-w-[1120px] lg:mt-14")}><slot name="visual" /></div>}
+    {Astro.slots.has("visual") && <div class={cn("relative min-w-0", centered && "mx-auto mt-12 max-w-[1120px] lg:mt-16")}><slot name="visual" /></div>}
   </Container>
 </section>

@@ -47,14 +47,14 @@ const end = picture === "end";
 const titles = {
   md: recipes.type.item,
   row: recipes.type.item,
-  lg: "text-[clamp(1.375rem,1.8vw,1.625rem)] leading-[1.15] font-medium text-balance",
+  lg: "text-xl font-medium text-balance",
   xl: recipes.type.section,
 };
 const summaries = {
-  md: "line-clamp-3 text-base leading-relaxed text-muted-foreground",
-  row: "line-clamp-2 text-sm leading-relaxed text-muted-foreground",
-  lg: "max-w-[52ch] text-lg leading-relaxed text-muted-foreground",
-  xl: "max-w-[46ch] text-lg leading-relaxed text-muted-foreground",
+  md: "line-clamp-3 text-body text-muted-foreground",
+  row: "line-clamp-2 text-sm text-muted-foreground",
+  lg: "max-w-[52ch] text-lede text-muted-foreground",
+  xl: "max-w-[46ch] text-lede text-muted-foreground",
 };
 /* Joined, not merged: cn reads a type size like text-section as a color and would drop text-foreground. */
 const titleClass = ["text-foreground decoration-primary underline-offset-4 group-hover:underline", head && "group-hover:decoration-1", titles[size]].filter(Boolean).join(" ");
@@ -67,9 +67,9 @@ const titleClass = ["text-foreground decoration-primary underline-offset-4 group
   data-line-art-host
   class={cn(
     "group flex min-w-0 flex-col gap-4 outline-none",
-    !hasPicture && "rounded-xl p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
-    split && (end ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-14" : "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14"),
-    row && hasPicture && "grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[9rem_minmax(0,1fr)]",
+    !hasPicture && "rounded-card p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+    split && (end ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-16" : "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-16"),
+    row && hasPicture && "grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-6 sm:grid-cols-[9rem_minmax(0,1fr)]",
     row && hasPicture && end && "grid-cols-[minmax(0,1fr)_7rem] sm:grid-cols-[minmax(0,1fr)_9rem]",
     className,
   )}
@@ -80,7 +80,7 @@ const titleClass = ["text-foreground decoration-primary underline-offset-4 group
       <span
         data-picture
         class={cn(
-          "relative isolate block aspect-[16/10] overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50 motion-reduce:transition-none",
+          "relative isolate block aspect-[16/10] overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50 motion-reduce:transition-none",
           (split || row) && end && "order-last",
         )}
       >
@@ -89,7 +89,7 @@ const titleClass = ["text-foreground decoration-primary underline-offset-4 group
       </span>
     )
   }
-  <span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-5" : "gap-3")}>
+  <span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-6" : "gap-3")}>
     <slot name="head" />
     <Title class={titleClass}>{title}</Title>
     {summary && <span class={summaries[size]}>{summary}</span>}

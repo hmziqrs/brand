@@ -67,7 +67,7 @@
 <section class="pb-24 sm:pb-32">
 	<Container size="wide">
 		<SectionHead layout="center" kicker={landing.closing.kicker} title={landing.closing.title} lede={landing.closing.lede} />
-		<div class="mt-9 flex flex-wrap justify-center gap-3">
+		<div class="mt-8 flex flex-wrap justify-center gap-3">
 			<Button href="/docs/installation" size="lg">Read the docs</Button>
 			<Button href="/contact" size="lg" variant="outline">Get in touch</Button>
 		</div>

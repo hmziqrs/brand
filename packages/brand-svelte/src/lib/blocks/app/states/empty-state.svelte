@@ -34,11 +34,11 @@
 
 	const sizes = {
 		page: "gap-4 py-16",
-		section: "gap-3 py-10",
+		section: "gap-3 py-12",
 		compact: "gap-3 py-6",
 	} as const;
 	const titleSizes = {
-		page: "text-lg font-medium tracking-tight",
+		page: "text-lg font-medium",
 		section: "text-base font-medium",
 		compact: "text-sm font-medium",
 	} as const;

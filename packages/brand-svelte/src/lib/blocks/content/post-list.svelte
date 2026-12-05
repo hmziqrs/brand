@@ -62,7 +62,7 @@
 </script>
 
 {#if variant === "pictures"}
-	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-14", className)}>
+	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)}>
 		{#if lead && first}
 			<div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
 				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} {as} size="xl" layout="split" picture="end" more={t.post.read} loading="eager" class="w-full">
@@ -129,10 +129,10 @@
 							onpointerenter={() => (active = post.title)}
 							onfocus={() => (active = post.title)}
 							onblur={() => (active = undefined)}
-							class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
+							class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-6 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
 						>
 							<span class={cn("text-sm", type.number)}>{String(post.number ?? i + 1).padStart(2, "0")}</span>
-							<span class="text-xl leading-snug font-medium text-balance text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline sm:text-xl md:text-2xl">{post.title}</span>
+							<span class="text-xl font-medium text-balance text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline">{post.title}</span>
 							<PostMeta {post} {tone} link={false} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
 						</a>
 					</li>
@@ -141,7 +141,7 @@
 			<div
 				aria-hidden="true"
 				hidden={!fine || !current?.art}
-				class="pointer-events-none absolute top-0 left-0 z-10 hidden aspect-[16/10] w-72 overflow-hidden rounded-xl bg-background shadow-xl ring-1 ring-foreground/15 md:block"
+				class="pointer-events-none absolute top-0 left-0 z-10 hidden aspect-[16/10] w-72 overflow-hidden rounded-overlay bg-background shadow-overlay ring-1 ring-foreground/15 md:block"
 				style:transform={`translate3d(${px}px, ${py}px, 0)`}
 				style:transition={still ? "none" : "transform 240ms cubic-bezier(0.2, 0.7, 0.1, 1)"}
 			>
@@ -161,11 +161,11 @@
 				{#each posts as post (post.title)}
 					{#if variant === "list"}
 						<li data-post data-topic={post.topic} data-search={searchable(post)} class="border-b">
-							<a href={post.href} class="group grid gap-2 py-5 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
+							<a href={post.href} class="group grid gap-2 py-6 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
 								<PostMeta {post} {tone} link={false} />
 								<span class="flex min-w-0 flex-col gap-2">
-									<span class="text-base leading-snug font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
-									{#if post.summary}<span class="text-sm leading-relaxed text-muted-foreground">{post.summary}</span>{/if}
+									<span class="text-base font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
+									{#if post.summary}<span class="text-sm text-muted-foreground">{post.summary}</span>{/if}
 								</span>
 							</a>
 						</li>

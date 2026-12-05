@@ -30,7 +30,7 @@
 	{#if typeof lede === "string"}
 		{#if lede}<p class={type.lede}>{lede}</p>{/if}
 	{:else if lede}
-		<p class="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{@render lede()}</p>
+		<p class="max-w-[34rem] text-lede text-muted-foreground">{@render lede()}</p>
 	{/if}
 	{#if note}<p data-slot="page-intro-note" class={type.small}>{note}</p>{/if}
 	{@render children?.()}

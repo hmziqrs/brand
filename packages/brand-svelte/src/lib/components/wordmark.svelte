@@ -30,6 +30,7 @@
 </script>
 
 {#if !l}
+	<!-- brand-check-ignore-next-line scale -->
 	<span data-slot="wordmark" class={cn("font-semibold leading-none tracking-[-0.02em] whitespace-nowrap", className)} style={styleText(style)} {...rest}>{name}<i aria-hidden="true" class="ml-[0.07em] inline-block size-[0.36em] bg-primary" ></i></span>
 {:else}
 	<span

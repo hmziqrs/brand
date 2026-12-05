@@ -272,7 +272,7 @@
 	{#if title === "Product visuals"}
 		<div class="max-w-md"><TrendChart label="Visitors a day" points={trend} height={110} /></div>
 	{:else if title === "Brand"}
-		<div class="flex flex-wrap items-center gap-5"><Wordmark name="acme" class="text-2xl" /><Mark symbol="Ac" material="copper-sweep" size={32} /><Tag tone="green" marker>Shipped</Tag><Tag>New</Tag></div>
+		<div class="flex flex-wrap items-center gap-6"><Wordmark name="acme" class="text-xl" /><Mark symbol="Ac" material="copper-sweep" size={32} /><Tag tone="green" marker>Shipped</Tag><Tag>New</Tag></div>
 	{:else if title === "Navigation"}
 		<div class="flex flex-wrap items-center gap-3 rounded-full border py-2 pr-2 pl-4 text-sm"><Wordmark name="acme" /><span class="ml-4 text-muted-foreground">Projects</span><span class="text-muted-foreground">Writing</span><span class="ml-auto flex items-center gap-1 text-muted-foreground"><Kbd>⌘</Kbd><Kbd>K</Kbd></span><Button size="sm" class="rounded-full">Browse</Button></div>
 	{:else if title === "Cards"}
@@ -284,34 +284,34 @@
 	{:else if title === "Feedback and states"}
 		<div class="flex flex-wrap items-center gap-6"><span class="flex items-center gap-2 text-sm"><StatusRing />Live</span><Notice tone="success" title="Saved" class="max-w-xs" /></div>
 	{:else if title === "Surfaces and effects"}
-		<div class="relative isolate grid h-28 max-w-md place-items-center overflow-hidden rounded-xl"><ShaderMaterial rendering="image" preset="etched-silk" controls={false} sizes="448px" class="absolute inset-0 -z-10" /><Glass class="rounded-lg px-5 py-3 text-sm">Glass over etched silk</Glass></div>
+		<div class="relative isolate grid h-28 max-w-md place-items-center overflow-hidden rounded-card"><ShaderMaterial rendering="image" preset="etched-silk" controls={false} sizes="448px" class="absolute inset-0 -z-10" /><Glass class="rounded-control px-6 py-3 text-sm">Glass over etched silk</Glass></div>
 	{:else if title === "Page sections"}
-		<div class="flex max-w-md items-center gap-6"><div class="flex flex-col gap-1"><span class="text-lg leading-tight font-medium">Useful tools, finished before they ship.</span><span class="text-xs text-muted-foreground">Hero with the rings</span></div><Rings seed="acme" class="w-32 shrink-0" /></div>
+		<div class="flex max-w-md items-center gap-6"><div class="flex flex-col gap-1"><span class="text-lg font-medium">Useful tools, finished before they ship.</span><span class="text-xs text-muted-foreground">Hero with the rings</span></div><Rings seed="acme" class="w-32 shrink-0" /></div>
 	{/if}
 {/snippet}
 
-<div class="py-14 md:py-20">
+<div class="py-16 md:py-24">
 	<Container size="wide" class="flex flex-col gap-16">
 		<header class="flex max-w-3xl flex-col gap-4">
 			<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />The component system</p>
-			<h1 class="text-4xl leading-[1.02] font-medium tracking-[-0.035em] text-balance sm:text-5xl">Everything a page can be made of, in one place.</h1>
-			<p class="text-lg leading-relaxed text-muted-foreground">{total} brand pieces in {groups.length} groups, on top of {stock.length} stock controls. Each one follows the same six rules, so anything here sits next to anything else. <span class="text-foreground">{fresh}</span> are new this week and marked.</p>
+			<h1 class="text-title font-medium text-balance">Everything a page can be made of, in one place.</h1>
+			<p class="text-lede text-muted-foreground">{total} brand pieces in {groups.length} groups, on top of {stock.length} stock controls. Each one follows the same six rules, so anything here sits next to anything else. <span class="text-foreground">{fresh}</span> are new this week and marked.</p>
 		</header>
 
 		<section class="flex flex-col gap-6">
-			<h2 class="text-xl font-medium tracking-tight">Rules every piece follows</h2>
-			<ul class="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+			<h2 class="text-xl font-medium">Rules every piece follows</h2>
+			<ul class="grid gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
 				{#each rules as [title, body] (title)}
-					<li class="flex flex-col gap-2 border-t pt-4"><span class="flex items-center gap-2 font-medium"><Marker filled class="text-primary" />{title}</span><span class="text-sm leading-relaxed text-muted-foreground">{body}</span></li>
+					<li class="flex flex-col gap-2 border-t pt-4"><span class="flex items-center gap-2 font-medium"><Marker filled class="text-primary" />{title}</span><span class="text-sm text-muted-foreground">{body}</span></li>
 				{/each}
 			</ul>
 		</section>
 
 		{#each groups as group (group.title)}
-			<section class="flex flex-col gap-6 border-t pt-10" aria-labelledby={`group-${group.title}`}>
+			<section class="flex flex-col gap-6 border-t pt-12" aria-labelledby={`group-${group.title}`}>
 				<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-end">
 					<div class="flex flex-col gap-2">
-						<h2 id={`group-${group.title}`} class="text-2xl font-medium tracking-tight">{group.title} <span class="text-muted-foreground tabular-nums">{group.items.length}</span></h2>
+						<h2 id={`group-${group.title}`} class="text-section font-medium">{group.title} <span class="text-muted-foreground tabular-nums">{group.items.length}</span></h2>
 						<p class="text-muted-foreground">{group.line}</p>
 					</div>
 					<div class="min-w-0">{@render sample(group.title)}</div>
@@ -319,9 +319,9 @@
 				<ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
 					{#each group.items as item (item.id + item.name)}
 						<li>
-							<a href={href(item.id)} target="_top" class="group flex h-full flex-col gap-1 rounded-lg p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
+							<a href={href(item.id)} target="_top" class="group flex h-full flex-col gap-1 rounded-control p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
 								<span class="flex items-center gap-2 text-sm font-medium">{item.name}{#if item.fresh}{/if}<ArrowUpRight class="lucide ml-auto size-4 text-muted-foreground transition-colors group-hover:text-foreground" /></span>
-								<span class="text-sm leading-relaxed text-muted-foreground">{item.use}</span>
+								<span class="text-sm text-muted-foreground">{item.use}</span>
 							</a>
 						</li>
 					{/each}
@@ -329,10 +329,10 @@
 			</section>
 		{/each}
 
-		<section class="flex flex-col gap-6 border-t pt-10">
-			<div class="flex flex-col gap-2"><h2 class="text-2xl font-medium tracking-tight">Stock controls <span class="text-muted-foreground tabular-nums">{stock.length}</span></h2><p class="text-muted-foreground">shadcn-svelte underneath, with the brand's changes: nothing moves, outline buttons stay unfilled, icons at the brand weight.</p></div>
+		<section class="flex flex-col gap-6 border-t pt-12">
+			<div class="flex flex-col gap-2"><h2 class="text-section font-medium">Stock controls <span class="text-muted-foreground tabular-nums">{stock.length}</span></h2><p class="text-muted-foreground">shadcn-svelte underneath, with the brand's changes: nothing moves, outline buttons stay unfilled, icons at the brand weight.</p></div>
 			<ul class="flex flex-wrap gap-2">
-				{#each stock as s (s.id)}<li><a href={href(s.id)} target="_top" class="inline-flex rounded-md border px-3 py-1 text-sm text-muted-foreground transition-colors outline-none hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{s.name}</a></li>{/each}
+				{#each stock as s (s.id)}<li><a href={href(s.id)} target="_top" class="inline-flex rounded-control border px-3 py-1 text-sm text-muted-foreground transition-colors outline-none hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{s.name}</a></li>{/each}
 			</ul>
 		</section>
 	</Container>

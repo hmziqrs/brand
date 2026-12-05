@@ -46,7 +46,7 @@
 		</BentoTile>
 
 		<BentoTile cols={2} title="Downloads a week" eyebrow="Example numbers">
-			<p class="mt-3 text-4xl font-medium tracking-tight">{downloads[downloads.length - 1]}</p>
+			<p class="mt-3 text-section font-medium">{downloads[downloads.length - 1]}</p>
 		</BentoTile>
 
 		<BentoTile cols={2} title="Live links">
@@ -59,9 +59,9 @@
 
 		<BentoTile cols={4} layout="side" title="oxiwake" body="Turn it on before the long job, off when it's done.">
 			{#snippet media()}
-				<div class="flex h-full flex-col justify-end gap-3 p-5">
+				<div class="flex h-full flex-col justify-end gap-3 p-6">
 					<HorizonRings seed="oxiwake" {awake} />
-					<button type="button" aria-pressed={awake} onclick={() => (awake = !awake)} class="self-start rounded-md border px-3 py-2 font-mono text-xs transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50">{awake ? 'ow off' : 'ow on'}</button>
+					<button type="button" aria-pressed={awake} onclick={() => (awake = !awake)} class="self-start rounded-control border px-3 py-2 font-mono text-xs transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50">{awake ? 'ow off' : 'ow on'}</button>
 				</div>
 			{/snippet}
 		</BentoTile>
@@ -69,7 +69,7 @@
 		<BentoTile cols={3} title="Materials" body="Sixteen shader looks in oxide, copper and quiet greys." />
 
 		<BentoTile cols={3} title="Find anything" body="Projects, pages and commands from the keyboard.">
-			<button type="button" onclick={() => (open = true)} class="mt-3 flex items-center gap-2 self-start rounded-lg border px-3 py-2 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">Search<span class="flex gap-1"><Kbd>⌘</Kbd><Kbd>K</Kbd></span></button>
+			<button type="button" onclick={() => (open = true)} class="mt-3 flex items-center gap-2 self-start rounded-control border px-3 py-2 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">Search<span class="flex gap-1"><Kbd>⌘</Kbd><Kbd>K</Kbd></span></button>
 		</BentoTile>
 	</Bento>
 	<CommandPalette {groups} bind:open />

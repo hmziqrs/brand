@@ -20,7 +20,7 @@
 
 <SiteHead site="blog" title={`${entry.metadata.title} — svelte-app`} description={entry.metadata.summary ?? 'An example post.'} {url} />
 
-<article class="pb-28 md:pb-36">
+<article class="pb-32">
 	<PostHeader
 		layout="wide"
 		title={entry.metadata.title}
@@ -33,7 +33,7 @@
 		author={{ name: entry.metadata.author ?? author.name, symbol: author.symbol }}
 		back={{ label: 'All posts', href: '/blog' }}
 		art={entry.metadata.art}
-		class="pt-10 md:pt-16"
+		class="pt-12 md:pt-16"
 	/>
 
 	<Container size="wide">
@@ -42,19 +42,19 @@
 				{#if toc.length > 0}<PostContents items={toc} variant="rail" class="sticky top-24" />{/if}
 			</aside>
 			<div class="max-w-[40rem] min-w-0">
-				<Prose class="text-lg [&_h2]:mt-14 [&_h2]:text-3xl [&_p]:leading-[1.75]">
+				<Prose class="text-lg [&_h2]:mt-16 [&_h2]:text-section">
 					{#snippet children()}<entry.Content />{/snippet}
 				</Prose>
 				<ShareBar {url} title={entry.metadata.title} class="mt-16" />
-				<div class="mt-10 border-t border-border pt-8"><Byline name={entry.metadata.author ?? author.name} symbol={author.symbol} links={author.links} /></div>
+				<div class="mt-12 border-t border-border pt-8"><Byline name={entry.metadata.author ?? author.name} symbol={author.symbol} links={author.links} /></div>
 			</div>
 		</div>
 	</Container>
 
 	{#if data.related.length}
 		<Container size="wide" class="mt-24 md:mt-32">
-			<h2 class="text-[clamp(2rem,4vw,3.25rem)] leading-[1] font-medium tracking-[-0.04em] text-foreground">More from the blog</h2>
-			<div class="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+			<h2 class="text-headline font-medium text-foreground">More from the blog</h2>
+			<div class="mt-12 grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
 				{#each data.related as p (p.slug)}
 					<PictureCard title={p.metadata.title} dek={p.metadata.summary} art={p.metadata.art} href={p.href} as="h3">
 						{#snippet head()}<PostMeta post={{ ...p.metadata, updated: undefined }} tone={topicTone} />{/snippet}

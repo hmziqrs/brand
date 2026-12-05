@@ -23,7 +23,7 @@
 	aria-pressed={picked ? "true" : "false"}
 	aria-label={item.label}
 	class={cn(
-		"group flex min-h-[13.5rem] min-w-0 flex-col gap-5 rounded-2xl p-5 text-left ring-1 ring-foreground/10 transition-shadow duration-200 outline-none hover:ring-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:not-focus-visible:ring-2 aria-pressed:not-focus-visible:ring-primary motion-reduce:transition-none",
+		"group flex min-h-[13.5rem] min-w-0 flex-col gap-6 rounded-card p-6 text-left ring-1 ring-foreground/10 transition-shadow duration-200 outline-none hover:ring-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:not-focus-visible:ring-2 aria-pressed:not-focus-visible:ring-primary motion-reduce:transition-none",
 		className,
 	)}
 	onclick={() => onpick?.(item.id)}
@@ -33,14 +33,14 @@
 			{#if item.icon}
 				<BrandIcon icon={item.icon} class="size-[1em]" />
 			{:else if item.letter}
-				<span aria-hidden="true" class="inline-grid size-[1em] shrink-0 place-items-center font-mono text-[0.9em] leading-none font-bold">{item.letter}</span>
+				<span aria-hidden="true" class="inline-grid size-[1em] shrink-0 place-items-center font-mono text-[0.9em] leading-none font-semibold">{item.letter}</span>
 			{/if}
 		</span>
 		{#if item.tag}<Tag tone="orange">{item.tag}</Tag>{/if}
 	</span>
 	<span class="flex flex-col gap-1">
-		<span class="text-xl leading-tight font-medium tracking-[-0.02em] text-foreground">{item.title}</span>
-		{#if item.line}<span class="text-sm leading-snug text-foreground/80">{item.line}</span>{/if}
+		<span class="text-xl font-medium text-foreground">{item.title}</span>
+		{#if item.line}<span class="text-sm text-foreground/80">{item.line}</span>{/if}
 	</span>
 	{#if item.rows?.length}
 		<span class="mt-auto flex flex-col gap-2 text-sm">

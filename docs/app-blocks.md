@@ -99,7 +99,7 @@ BRAND.md sections 4, 8, 9 and 10 apply in full. The ones app screens break most 
 1. Only orange is a solid fill behind text. Status and warnings use soft fills (`softTone`) or text color. The destructive button is the soft `destructive` variant.
 2. Nothing moves on hover, press or focus; only colors change. Dialogs, sheets, menus and toasts may fade or slide in.
 3. Selected rows, active nav items and picked options use `bg-muted`. Use `border-primary/60 bg-primary/10` only when the selection must stand out (active filter chips).
-4. Cards and panels in the page are outlines (`rounded-xl border`) with no fill. `bg-card` is only for things floating over the page.
+4. Cards and panels in the page are outlines (`rounded-card border`) with no fill. `bg-card` is only for things floating over the page.
 5. Titles are `font-medium`. Nothing above `font-semibold`.
 6. Mono only for machine values: IDs, API keys, codes.
 7. Loading animations (`animate-pulse`, spinners) get `motion-reduce:animate-none`.
@@ -108,11 +108,11 @@ App type scale (smaller than landing pages):
 
 | Element | Classes |
 | --- | --- |
-| Page title (h1) | `text-2xl font-medium tracking-tight` |
+| Page title (h1) | `text-xl font-medium` |
 | Section title (h2) | `text-base font-medium` |
 | Body, table cells, form labels | `text-sm` |
 | Descriptions, meta | `text-sm text-muted-foreground` |
-| Big stat number | `text-2xl font-medium tracking-[-0.02em]` |
+| Big stat number | `text-xl font-medium` |
 
 ### Every block must have
 
@@ -1304,7 +1304,7 @@ StatGrid { columns?: 2 | 3 | 4; children: Slot }   // a gap-3 grid; each StatCar
 ```
 
 - Pending shows a skeleton of the same size. Error shows a compact `ErrorState` inside the card, while the other cards stay.
-- The number is `text-2xl font-medium tracking-[-0.02em]` with proportional digits.
+- The number is `text-xl font-medium` with proportional digits.
 
 ### UsageMeter
 

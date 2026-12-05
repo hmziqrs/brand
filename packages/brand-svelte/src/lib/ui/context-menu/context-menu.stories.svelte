@@ -52,7 +52,7 @@
 
 {#snippet area()}
 	<ContextMenuTrigger
-		class="flex h-48 w-96 items-center justify-center rounded-md border border-dashed bg-accent text-sm"
+		class="flex h-48 w-96 items-center justify-center rounded-control border border-dashed bg-accent text-sm"
 	>
 		Right click here
 	</ContextMenuTrigger>

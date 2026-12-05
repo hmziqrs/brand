@@ -14,8 +14,8 @@
 			{#snippet title()}Free Rust tools, finished before they ship.{/snippet}
 			{#snippet lede()}Open-source software made by one person. I build the tools I wish existed, test them properly, and give them away.{/snippet}
 			{#snippet actions()}
-				<ButtonLink href="#" size="lg" class="px-5">Browse the projects</ButtonLink>
-				<ButtonLink href="#" size="lg" variant="outline" class="px-5">View on GitHub</ButtonLink>
+				<ButtonLink href="#" size="lg" class="px-6">Browse the projects</ButtonLink>
+				<ButtonLink href="#" size="lg" variant="outline" class="px-6">View on GitHub</ButtonLink>
 			{/snippet}
 			{#snippet note()}<HeroNote>Free and open source. MIT or Apache-2.0.</HeroNote>{/snippet}
 			{#snippet aside()}
@@ -34,7 +34,7 @@
 			{#snippet lede()}One settings file, every model you have an API key for.{/snippet}
 			{#snippet actions()}<ButtonLink href="#" size="lg">Get started</ButtonLink>{/snippet}
 			{#snippet aside()}
-				<div class="rounded-xl border p-6 text-sm text-muted-foreground">The terminal window goes here.</div>
+				<div class="rounded-card border p-6 text-sm text-muted-foreground">The terminal window goes here.</div>
 			{/snippet}
 		</Hero>
 	</div>
@@ -46,7 +46,7 @@
 			{#snippet title()}One person, all of it.{/snippet}
 			{#snippet lede()}Writing, tools and experiments under a handful of names.{/snippet}
 			{#snippet below()}
-				<div class="rounded-xl border p-6 text-sm text-muted-foreground">A live demo or a table goes under the hero at full width.</div>
+				<div class="rounded-card border p-6 text-sm text-muted-foreground">A live demo or a table goes under the hero at full width.</div>
 			{/snippet}
 		</Hero>
 	</div>

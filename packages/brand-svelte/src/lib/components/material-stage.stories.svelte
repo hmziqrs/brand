@@ -20,7 +20,7 @@
 
 <Story name="Code" asChild>
 	<MaterialStage preset="brushed-alloy" window="none" class="max-w-3xl">
-		<CodeBlock lang="rust" label="src/users.rs" code={querySamples[0].code} class="bg-background shadow-xl" />
+		<CodeBlock lang="rust" label="src/users.rs" code={querySamples[0].code} class="bg-background shadow-overlay" />
 	</MaterialStage>
 </Story>
 

@@ -1,0 +1,171 @@
+---
+import Container from "#brand/blocks/site/container.astro";
+import { type } from "@hmziq/brand-core/recipes";
+import PageTop from "../../components/page-top.astro";
+import { scaleOrder, styleFor, styleText } from "../../components/tokens/specimen";
+import TokenRow from "../../components/tokens/token-row.astro";
+import Site from "../../layouts/Site.astro";
+import { typeUsage, type Combo, type TokenKind, type TokenRow as Row } from "../../lib/type-usage";
+
+const usage = typeUsage();
+const kinds: { kind: TokenKind; name: string; specimen: string; specimenClass: string }[] = [
+  { kind: "size", name: "Sizes", specimen: "Aa The quick brown fox", specimenClass: "" },
+  { kind: "weight", name: "Weights", specimen: "Aa The quick brown fox", specimenClass: "text-xl" },
+  { kind: "tracking", name: "Letter spacing", specimen: "Aa The quick brown fox", specimenClass: "text-xl" },
+  { kind: "leading", name: "Line height", specimen: "The quick brown fox jumps over the lazy dog, then runs back across the field and does it again.", specimenClass: "max-w-[22em] text-base" },
+  { kind: "family", name: "Families", specimen: "Aa The quick brown fox 0123", specimenClass: "text-xl" },
+];
+
+const rank = (row: Row): number => {
+  const at = scaleOrder[row.kind].indexOf(row.token);
+  return at < 0 ? Number.MAX_SAFE_INTEGER : at;
+};
+const ordered = (rows: Row[]): Row[] =>
+  [...rows].sort((a, b) => Number(b.onScale) - Number(a.onScale) || rank(a) - rank(b) || b.count - a.count || a.token.localeCompare(b.token));
+
+const groups = kinds.map((k) => {
+  const rows = ordered(usage.rows.filter((row) => row.kind === k.kind));
+  return { ...k, rows, onScale: rows.filter((row) => row.onScale).length };
+});
+
+const valueOf = (kind: TokenKind, token: string | undefined): string => usage.rows.find((row) => row.kind === kind && row.token === token)?.value ?? "";
+const comboStyle = (combo: Combo): string =>
+  styleText({
+    ...(combo.size ? styleFor("size", combo.size, valueOf("size", combo.size)) : {}),
+    ...(combo.weight ? styleFor("weight", combo.weight, valueOf("weight", combo.weight)) : {}),
+    ...(combo.leading ? styleFor("leading", combo.leading, valueOf("leading", combo.leading)) : {}),
+    ...(combo.tracking ? styleFor("tracking", combo.tracking, valueOf("tracking", combo.tracking)) : {}),
+  });
+const comboValue = (combo: Combo): string =>
+  (["size", "weight", "leading", "tracking"] as const)
+    .filter((kind) => combo[kind])
+    .map((kind) => valueOf(kind, combo[kind]))
+    .filter(Boolean)
+    .join(" · ");
+
+const scopes = [
+  { id: "all", label: "All" },
+  { id: "component", label: "Components" },
+  { id: "demo", label: "Demos" },
+];
+---
+
+<Site title="Type tokens in use" description="Every font size, weight, letter spacing, line height and family the kits use, with where each one is used." closing={false} noindex>
+  <PageTop
+    title="Every type token in use."
+    lede={`${usage.totals.elements} elements with type classes across ${usage.totals.files} files, split into components and demos.`}
+  />
+  <Container size="wide" class="pb-32">
+    <div data-type-tokens data-scope="all" class="group/scope flex flex-col gap-16 md:gap-24">
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class={type.label}>Show uses in</span>
+          <div class="inline-flex rounded-full p-1 ring-1 ring-foreground/10">
+            {
+              scopes.map((scope) => (
+                <button
+                  type="button"
+                  data-scope-pick={scope.id}
+                  aria-pressed={scope.id === "all" ? "true" : "false"}
+                  class="rounded-full px-4 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground motion-reduce:transition-none"
+                >
+                  {scope.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-card bg-border ring-1 ring-border sm:grid-cols-3 lg:grid-cols-6">
+          {
+            groups.map((group) => (
+              <li class="bg-background">
+                <a href={`#${group.kind}`} class="flex h-full flex-col gap-1 p-4 hover:bg-muted">
+                  <span class={type.label}>{group.name}</span>
+                  <span class="text-xl"><span class={type.number}>{group.rows.length}</span> distinct</span>
+                  <span class={type.small}>{group.onScale} on the scale · {group.rows.length - group.onScale} off</span>
+                </a>
+              </li>
+            ))
+          }
+          <li class="bg-background">
+            <a href="#combos" class="flex h-full flex-col gap-1 p-4 hover:bg-muted">
+              <span class={type.label}>Combinations</span>
+              <span class="text-xl"><span class={type.number}>{usage.combos.length}</span> distinct</span>
+              <span class={type.small}>Size, weight, line height and spacing together</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {
+        groups.map((group) => (
+          <section id={group.kind} class="scroll-mt-24">
+            <h2 class={type.section}>{group.name}</h2>
+            <p class:list={[type.small, "mt-3"]}>
+              {group.rows.length} distinct, {group.onScale} on the brand scale, {group.rows.length - group.onScale} off it.
+            </p>
+            <ul class="mt-8">
+              {group.rows.map((row) => (
+                <TokenRow
+                  name={row.token}
+                  value={row.value}
+                  specimen={group.specimen}
+                  specimenClass={group.specimenClass}
+                  specimenStyle={styleText(styleFor(row.kind, row.token, row.value))}
+                  defined={row.defined}
+                  onScale={row.onScale}
+                  componentCount={row.componentCount}
+                  demoCount={row.demoCount}
+                  count={row.count}
+                  uses={row.uses}
+                />
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <section id="combos" class="scroll-mt-24">
+        <h2 class={type.section}>Combinations</h2>
+        <p class:list={[type.small, "mt-3"]}>
+          The size, weight, line height and letter spacing found together on one element, most used first.
+        </p>
+        <ul class="mt-8">
+          {
+            usage.combos.map((combo) => (
+              <TokenRow
+                name={combo.key}
+                value={comboValue(combo)}
+                specimen="Aa The quick brown fox"
+                specimenStyle={comboStyle(combo)}
+                componentCount={combo.componentCount}
+                demoCount={combo.demoCount}
+                count={combo.count}
+                uses={combo.uses}
+              />
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </Container>
+</Site>
+
+<script>
+  import { onPage } from "@hmziq/brand-core/page";
+
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>("[data-type-tokens]");
+    if (!root) return;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-scope-pick]")];
+    const pick = (event: Event): void => {
+      const chosen = (event.currentTarget as HTMLButtonElement).dataset.scopePick ?? "all";
+      root.dataset.scope = chosen;
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.scopePick === chosen));
+    };
+    for (const button of buttons) button.addEventListener("click", pick);
+    return () => {
+      for (const button of buttons) button.removeEventListener("click", pick);
+    };
+  });
+</script>

@@ -23,7 +23,7 @@ interface Props {
 const { links, align = "start", label = site.strings.nav.main } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
 const linkClass = cn(
-  "flex h-8 items-center justify-center gap-2 rounded-md bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none",
+  "flex h-8 items-center justify-center gap-2 rounded-control bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none",
   focusRing,
 );
 const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPiece) : undefined);
@@ -44,7 +44,7 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                 aria-expanded="false"
                 aria-controls={`nav-bar-${uid}-${i}`}
                 class={cn(
-                  "group/navigation-menu-trigger inline-flex h-8 w-max items-center justify-center rounded-md bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground data-current:text-foreground motion-reduce:transition-none",
+                  "group/navigation-menu-trigger inline-flex h-8 w-max items-center justify-center rounded-control bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground data-current:text-foreground motion-reduce:transition-none",
                   focusRing,
                 )}
               >
@@ -56,7 +56,7 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                 data-slot="navigation-menu-content"
                 data-state="closed"
                 hidden
-                class="absolute top-full left-1/2 mt-2 w-auto -translate-x-1/2 overflow-hidden rounded-xl border bg-popover p-2 text-popover-foreground shadow-xl duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
+                class="absolute top-full left-1/2 mt-2 w-auto -translate-x-1/2 overflow-hidden rounded-overlay border bg-popover p-2 text-popover-foreground shadow-overlay duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
               >
                 <ul class={cn("grid gap-1", link.children.length > 3 ? "w-[440px] grid-cols-2" : "w-[300px]")}>
                   {link.children.map((child) => {
@@ -67,13 +67,13 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                           href={child.href}
                           data-slot="navigation-menu-link"
                           aria-current={child.current ? "page" : undefined}
-                          class={cn("block rounded-sm p-3 text-sm transition-colors hover:bg-foreground/5 focus:bg-foreground/5 motion-reduce:transition-none", focusRing)}
+                          class={cn("block rounded-control p-3 text-sm transition-colors hover:bg-foreground/5 focus:bg-foreground/5 motion-reduce:transition-none", focusRing)}
                         >
                           <span class="flex items-center gap-2 text-sm text-foreground">
                             {Icon ? <Icon class="lucide size-4 shrink-0 text-primary" /> : <i class="size-2 shrink-0 bg-primary" aria-hidden="true" />}
                             {child.label}
                           </span>
-                          {child.description && <span class="mt-1 block text-sm leading-snug text-muted-foreground">{child.description}</span>}
+                          {child.description && <span class="mt-1 block text-sm text-muted-foreground">{child.description}</span>}
                         </a>
                       </li>
                     );

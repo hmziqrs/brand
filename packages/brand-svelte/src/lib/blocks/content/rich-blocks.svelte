@@ -9,10 +9,10 @@
 	let { blocks, class: className }: RichBlocksProps & { class?: string } = $props();
 </script>
 
-<div data-slot="rich-blocks" class={cn('flex flex-col gap-4 text-base leading-[1.7] text-foreground/85', className)}>
+<div data-slot="rich-blocks" class={cn('flex flex-col gap-4 text-base text-foreground/85', className)}>
 	{#each blocks as b, i (i)}
 		{#if b[0] === 'h'}
-			<h4 class="mt-3 text-base font-medium tracking-[-0.01em] text-foreground">{b[1]}</h4>
+			<h4 class="mt-3 text-base font-medium text-foreground">{b[1]}</h4>
 		{:else if b[0] === 'ul'}
 			<ul class="flex flex-col gap-3">
 				{#each b[1] as t, j (j)}
@@ -28,14 +28,14 @@
 		{:else if b[0] === 'code'}
 			<CodeBlock code={b[2]} lang={b[1]} class="my-1" />
 		{:else if b[0] === 'caps'}
-			<div class="rounded-xl px-5 py-4 ring-1 ring-primary/45">
+			<div class="rounded-card px-6 py-4 ring-1 ring-primary/45">
 				<p class={type.label}>{b[1]}</p>
-				<p class="mt-2 text-sm leading-[1.7] text-foreground/85">{b[2]}</p>
+				<p class="mt-2 text-sm text-foreground/85">{b[2]}</p>
 			</div>
 		{:else if b[0] === 'defs'}
 			<dl class="grid gap-3 sm:grid-cols-2">
 				{#each b[1] as [term, text, href] (term)}
-					<div class="grid gap-1 border-l border-border pl-5">
+					<div class="grid gap-1 border-l border-border pl-6">
 						<dt class="font-medium text-foreground">{#if href}<a {href} target="_blank" rel="noreferrer" class="hover:text-primary hover:underline">{term}</a>{:else}{term}{/if}</dt>
 						<dd class="text-foreground/80"><RichText {text} /></dd>
 					</div>

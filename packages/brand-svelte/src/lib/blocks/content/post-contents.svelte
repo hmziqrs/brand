@@ -103,7 +103,7 @@
 />
 
 {#if variant === "inline"}
-	<nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-xl border px-5 py-5 text-sm", className)}>
+	<nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-card border px-6 py-6 text-sm", className)}>
 		<p class={cn("mb-3", type.label)}>{label}</p>
 		<Toc items={toc} {current} {numbered} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
 	</nav>
@@ -123,7 +123,7 @@
 		<div
 			bind:this={list}
 			class={cn(
-				"absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border bg-background px-4 py-3 text-sm shadow-xl",
+				"absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-overlay border bg-background px-4 py-3 text-sm shadow-overlay",
 				side === "left" ? "left-0" : "right-0",
 			)}
 			hidden={!open}
@@ -135,7 +135,7 @@
 			type="button"
 			aria-expanded={open}
 			onclick={() => (open = !open)}
-			class="relative grid size-11 place-items-center rounded-full bg-background text-foreground shadow-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="relative grid size-11 place-items-center rounded-full bg-background text-foreground shadow-overlay outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			<svg viewBox="0 0 44 44" class="pointer-events-none absolute inset-0 size-full -rotate-90" aria-hidden="true">
 				<circle cx="22" cy="22" r="20" fill="none" stroke-width="2" class="stroke-border" />
@@ -175,7 +175,7 @@
 						aria-current={current === item.id ? "location" : undefined}
 						class={cn(
 							"flex items-baseline gap-3 border-l border-border py-2 pl-4 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none",
-							item.depth === 3 && "pl-7 text-sm",
+							item.depth === 3 && "pl-8 text-sm",
 						)}
 					>
 						{#if numbered}<span class="min-w-6 text-xs font-medium tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>{/if}
@@ -190,7 +190,7 @@
 		data-slot="post-contents"
 		data-variant={variant}
 		aria-label={label}
-		class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-5" : "border-r pr-5", className)}
+		class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-6" : "border-r pr-6", className)}
 	>
 		<p class={cn("mb-2", type.label)}>{label}</p>
 		<Toc items={toc} {current} {numbered} />

@@ -46,9 +46,9 @@
 
 <Story name="Dynamic island" asChild>
 	<div class="flex flex-col items-center gap-4">
-		<div class="flex items-center gap-3 rounded-[1.75rem] bg-foreground text-background {island === 'idle' ? 'h-9 w-32 justify-center' : 'w-80 p-3'}">
+		<div class="flex items-center gap-3 rounded-card bg-foreground text-background {island === 'idle' ? 'h-9 w-32 justify-center' : 'w-80 p-3'}">
 			{#if island === "music"}
-				<span class="size-10 rounded-lg bg-gradient-to-br from-primary to-primary/30"></span>
+				<span class="size-10 rounded-control bg-gradient-to-br from-primary to-primary/30"></span>
 				<div class="flex-1 text-sm"><p class="font-medium">Rust and Rain</p><p class="text-xs opacity-60">The Oxides</p></div>
 				<div class="flex h-5 items-end gap-1">{#each [60, 100, 40, 80] as h, i (i)}<span class="w-1 rounded-full bg-primary" style:height={`${h}%`}></span>{/each}</div>
 			{:else if island === "call"}
@@ -73,7 +73,7 @@
 </Story>
 
 <Story name="FAQ accordion" asChild>
-	<Accordion.Root type="single" value="a" class="w-[28rem] rounded-xl border bg-card px-4">
+	<Accordion.Root type="single" value="a" class="w-[28rem] rounded-card border bg-card px-4">
 		{#each [["a", "Is it really free?", "Yes. Every tool is MIT or Apache-2.0, and runs on your own machine."], ["b", "Does it phone home?", "No. Nothing is sent anywhere unless you send it."], ["c", "Can I use it at work?", "Yes, commercial use is fine under both licenses."]] as [v, q, a] (v)}
 			<Accordion.Item value={v}>
 				<Accordion.Trigger>{q}</Accordion.Trigger>
@@ -86,7 +86,7 @@
 <Story name="Pill accordion" asChild>
 	<div class="flex w-96 flex-col gap-2">
 		{#each [["Shipping", "Two to four days inside the country."], ["Returns", "Thirty days, no questions."], ["Warranty", "Two years on every part."]] as [q, a], i (q)}
-			<details open={i === 0} class="group rounded-3xl border bg-card px-5 py-3 open:rounded-2xl">
+			<details open={i === 0} class="group rounded-card border bg-card px-6 py-3 open:rounded-card">
 				<summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium">{q}<Plus class="lucide size-4 text-muted-foreground group-open:rotate-45" /></summary>
 				<p class="pt-2 text-sm text-muted-foreground">{a}</p>
 			</details>
@@ -95,10 +95,10 @@
 </Story>
 
 <Story name="Collapsing sidebar" asChild>
-	<aside class="flex h-80 flex-col gap-1 rounded-xl border bg-card p-2 {collapsed ? 'w-14' : 'w-56'}">
-		<button aria-label="Toggle sidebar" onclick={() => (collapsed = !collapsed)} class="mb-2 grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted"><PanelLeft class="lucide size-4" /></button>
+	<aside class="flex h-80 flex-col gap-1 rounded-card border bg-card p-2 {collapsed ? 'w-14' : 'w-56'}">
+		<button aria-label="Toggle sidebar" onclick={() => (collapsed = !collapsed)} class="mb-2 grid size-9 place-items-center rounded-control text-muted-foreground hover:bg-muted"><PanelLeft class="lucide size-4" /></button>
 		{#each nav as [label, Icon] (label)}
-			<button onclick={() => (active = label)} class="relative flex h-9 items-center gap-3 rounded-md px-3 text-sm {active === label ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}">
+			<button onclick={() => (active = label)} class="relative flex h-9 items-center gap-3 rounded-control px-3 text-sm {active === label ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}">
 				{#if active === label}<span class="absolute top-2 bottom-2 left-0 w-1 rounded-full bg-primary"></span>{/if}
 				<Icon class="lucide size-4 shrink-0" />{#if !collapsed}{label}{/if}
 			</button>
@@ -108,11 +108,11 @@
 
 <Story name="Create menu" asChild>
 	<div class="flex flex-col items-start gap-2">
-		<button onclick={() => (created = !created)} class="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus class="lucide size-4" />New</button>
+		<button onclick={() => (created = !created)} class="flex items-center gap-2 rounded-control bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus class="lucide size-4" />New</button>
 		{#if created}
-			<div class="w-56 rounded-xl border bg-card p-2 text-sm">
+			<div class="w-56 rounded-card border bg-card p-2 text-sm">
 				{#each [["Document", FileText, "D"], ["Image", Image, "I"], ["Folder", Folder, "F"], ["Link", Link, "L"]] as const as [label, Icon, key] (label)}
-					<button class="flex w-full items-center gap-3 rounded-md px-2 py-2 hover:bg-muted"><Icon class="lucide size-4 text-muted-foreground" /><span class="flex-1 text-left">{label}</span><span class="font-mono text-xs text-muted-foreground">{key}</span></button>
+					<button class="flex w-full items-center gap-3 rounded-control px-2 py-2 hover:bg-muted"><Icon class="lucide size-4 text-muted-foreground" /><span class="flex-1 text-left">{label}</span><span class="font-mono text-xs text-muted-foreground">{key}</span></button>
 				{/each}
 			</div>
 		{/if}
@@ -132,9 +132,9 @@
 </Story>
 
 <Story name="Dock" asChild>
-	<nav class="flex items-end gap-2 rounded-2xl border bg-card/80 p-2 backdrop-blur">
+	<nav class="flex items-end gap-2 rounded-card border bg-card/80 p-2 backdrop-blur">
 		{#each nav as [label, Icon] (label)}
-			<button aria-label={label} onclick={() => (active = label)} class="relative grid size-12 place-items-center rounded-xl {active === label ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-muted-foreground/20'}">
+			<button aria-label={label} onclick={() => (active = label)} class="relative grid size-12 place-items-center rounded-card {active === label ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-muted-foreground/20'}">
 				<Icon class="lucide size-5" />
 				{#if active === label}<span class="absolute -bottom-1.5 size-1 rounded-full bg-foreground"></span>{/if}
 			</button>
@@ -143,9 +143,9 @@
 </Story>
 
 <Story name="Canvas toolbar" asChild>
-	<div class="flex items-center gap-1 rounded-xl border bg-card p-1 shadow-sm">
+	<div class="flex items-center gap-1 rounded-card border bg-card p-1 shadow-raised">
 		{#each [["select", MousePointer2], ["hand", Hand], ["frame", Square], ["text", Type], ["pen", Pen]] as const as [id, Icon] (id)}
-			<button aria-label={id} onclick={() => (tool = id)} class="grid size-9 place-items-center rounded-lg {tool === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}"><Icon class="lucide size-4" /></button>
+			<button aria-label={id} onclick={() => (tool = id)} class="grid size-9 place-items-center rounded-control {tool === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}"><Icon class="lucide size-4" /></button>
 		{/each}
 		<span class="mx-1 h-5 w-px bg-border"></span>
 		<span class="px-2 font-mono text-xs text-muted-foreground">100%</span>

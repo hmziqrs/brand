@@ -10,7 +10,7 @@
 
 	const rhythms = {
 		landing: "flex flex-col gap-24 py-16 md:gap-32 md:py-24",
-		page: "flex flex-col gap-10 pt-12 pb-16 md:pt-20",
+		page: "flex flex-col gap-12 pt-12 pb-16 md:pt-24",
 		flush: "flex flex-col",
 	} as const;
 

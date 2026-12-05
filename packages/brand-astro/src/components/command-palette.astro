@@ -31,13 +31,13 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
     data-command-palette
     data-open={open && modal ? "" : undefined}
     variant="smoke"
-    class={cn("relative flex flex-col overflow-hidden rounded-2xl shadow-2xl", className)}
+    class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)}
     {...rest}
   >
     <div role="presentation" data-command-body>
       <div role="application" data-command-root tabindex="-1" class="flex flex-col">
         <label for={`${uid}-input`} data-command-input-label class="sr-only">Command palette</label>
-        <div class="flex h-14 items-center gap-3 px-5">
+        <div class="flex h-14 items-center gap-3 px-6">
           <input
             id={`${uid}-input`}
             type="text"
@@ -85,9 +85,9 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
                         data-href={item.href}
                         data-keywords={JSON.stringify([item.title, item.subtitle ?? "", item.kind ?? "", ...(item.keywords ?? [])])}
                         data-actions={JSON.stringify((item.actions ?? []).map((action) => ({ label: action.label, shortcut: action.shortcut, href: action.href })))}
-                        class="group/item flex h-11 cursor-default items-center gap-3 rounded-lg px-3 text-sm outline-none data-selected:bg-foreground/8"
+                        class="group/item flex h-11 cursor-default items-center gap-3 rounded-control px-3 text-sm outline-none data-selected:bg-foreground/8"
                       >
-                        <span class="grid size-7 shrink-0 place-items-center rounded-md border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-primary [&_svg]:size-4">
+                        <span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-primary [&_svg]:size-4">
                           {Icon && <Icon class="lucide" />}
                         </span>
                         <span class="truncate">{item.title}</span>
@@ -108,7 +108,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
               ))
             }
             <template data-command-empty-template>
-              <div class="px-3 py-10 text-center text-sm text-muted-foreground" data-command-empty></div>
+              <div class="px-3 py-12 text-center text-sm text-muted-foreground" data-command-empty></div>
             </template>
           </div>
         </div>
@@ -120,7 +120,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
               <button
                 type="button"
                 data-command-open
-                class="ml-auto flex items-center gap-2 rounded-md px-2 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
+                class="ml-auto flex items-center gap-2 rounded-control px-2 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <span data-command-primary>{current.primary ?? "Open"}</span>
                 <Kbd class="bg-foreground/8"><CornerDownLeft class="lucide" /></Kbd>
@@ -136,7 +136,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
                     type="button"
                     aria-expanded="false"
                     data-command-actions-toggle
-                    class="flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
+                    class="flex items-center gap-2 rounded-control px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
                   >
                     Actions<span class="flex gap-1"><Kbd class="bg-foreground/8">⌘</Kbd><Kbd class="bg-foreground/8">K</Kbd></span>
                   </button>
@@ -150,7 +150,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
               type="button"
               aria-expanded="false"
               data-command-actions-toggle
-              class="flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
+              class="flex items-center gap-2 rounded-control px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
             >
               Actions<span class="flex gap-1"><Kbd class="bg-foreground/8">⌘</Kbd><Kbd class="bg-foreground/8">K</Kbd></span>
             </button>
@@ -159,7 +159,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
       </div>
 
       <template data-command-actions-panel>
-        <Glass variant="smoke" class="absolute right-3 bottom-13 w-72 overflow-hidden rounded-xl shadow-xl">
+        <Glass variant="smoke" class="absolute right-3 bottom-13 w-72 overflow-hidden rounded-overlay shadow-overlay">
           <div role="application" data-command-actions-root>
             <div role="listbox" data-command-actions-list class="p-2">
               <p data-command-actions-title class="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground"></p>
@@ -290,7 +290,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
       el.setAttribute("aria-disabled", "false");
       el.setAttribute("data-command-item", "");
       el.setAttribute("data-value", action.label);
-      el.className = "flex h-9 cursor-default items-center gap-3 rounded-md px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground";
+      el.className = "flex h-9 cursor-default items-center gap-3 rounded-control px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground";
       panelActionFor.set(el, action);
       if (icon) el.append(icon.content.cloneNode(true));
       const label = document.createElement("span");

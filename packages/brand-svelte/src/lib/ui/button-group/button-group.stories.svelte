@@ -217,7 +217,7 @@
 					</Button>
 				{/snippet}
 			</PopoverTrigger>
-			<PopoverContent align="end" class="rounded-xl p-0 text-sm">
+			<PopoverContent align="end" class="rounded-card p-0 text-sm">
 				<div class="px-4 py-3">
 					<div class="font-medium text-sm">Agent Tasks</div>
 				</div>

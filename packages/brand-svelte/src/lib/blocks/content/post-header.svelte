@@ -88,10 +88,10 @@
 		<div class={cn(rail && recipes.rail)}>
 			<div class={cn("flex min-w-0 flex-col", rail && "lg:col-start-2")}>
 				<h1 class={join(recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]")}>{title}</h1>
-				{#if lede}<p class={join("mt-5", recipes.type.lede, wide && !rail && "max-w-[62ch]")}>{lede}</p>{/if}
+				{#if lede}<p class={join("mt-6", recipes.type.lede, wide && !rail && "max-w-[62ch]")}>{lede}</p>{/if}
 				<PostMeta post={meta} {topicHref} class="mt-6" />
 				{#if author || tags.length > 0}
-					<div class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+					<div class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
 						{#if author}<Byline {author} socials={false} />{/if}
 						{#if tags.length > 0}
 							<p class="flex flex-wrap gap-2">
@@ -103,7 +103,7 @@
 			</div>
 		</div>
 		{#if picture && !band}
-			<figure data-slot="post-cover" class={cn("relative mt-12 overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10 md:mt-16", !cover && "aspect-[16/10] sm:aspect-[2/1]", !cover && wide && "lg:aspect-[5/2]")}>
+			<figure data-slot="post-cover" class={cn("relative mt-12 overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 md:mt-16", !cover && "aspect-[16/10] sm:aspect-[2/1]", !cover && wide && "lg:aspect-[5/2]")}>
 				{#if cover}
 					<img
 						data-slot="themed-image"
@@ -123,7 +123,7 @@
 	</Container>
 </header>
 {#if band}
-	<div data-post-cover-sentinel aria-hidden="true" class="mt-10 md:mt-16"></div>
+	<div data-post-cover-sentinel aria-hidden="true" class="mt-12 md:mt-16"></div>
 	<figure bind:this={bandEl} data-slot="post-cover" data-cover-mode="band" data-pinned={reached ? "" : undefined} data-line-art-host class="border-y border-border">
 		<div class="absolute inset-0 overflow-clip">
 			<div data-post-cover-media class="absolute inset-0">

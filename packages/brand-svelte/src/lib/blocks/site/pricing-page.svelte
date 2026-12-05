@@ -32,10 +32,10 @@
 		<Container size="wide" class="pt-16 md:pt-24">
 			<div class="mx-auto flex max-w-[64rem] flex-col items-center text-center">
 				<h1 class="text-title font-semibold text-balance text-foreground">{lead}<span class="text-primary">{hero.accent}</span></h1>
-				<p class="mt-7 max-w-[42rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{hero.lede}</p>
+				<p class="mt-8 max-w-[42rem] text-lg text-pretty text-foreground">{hero.lede}</p>
 				<Segmented
 					label={billing.label}
-					class="mt-10 bg-background"
+					class="mt-12 bg-background"
 					value={String(mode)}
 					onValueChange={(v) => (mode = Number(v))}
 					options={billing.options.map((label, i) => ({ value: String(i), label }))}

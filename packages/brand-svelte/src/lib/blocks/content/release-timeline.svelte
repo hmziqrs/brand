@@ -65,7 +65,7 @@
 		<span aria-hidden="true" class="absolute left-[calc(0.40625rem-0.5px)] w-px bg-primary" style:top="{line.top}px" style:height="{line.fill}px"></span>
 		{#each list as release, i (release.v)}
 			{@const top = release.v === latest}
-			<li class="relative pb-16 pl-9 last:pb-0 md:pb-20 md:pl-12">
+			<li class="relative pb-16 pl-8 last:pb-0 md:pb-24 md:pl-12">
 				<span
 					data-node
 					aria-hidden="true"
@@ -80,7 +80,7 @@
 		{#each list as release, i (release.v)}
 			<li
 				class={cn(
-					"relative pb-11 pl-9 last:pb-0",
+					"relative pb-12 pl-8 last:pb-0",
 					"before:absolute before:top-[0.42rem] before:left-0 before:z-10 before:size-3.25 before:rounded-full before:border-[1.75px] before:border-primary before:bg-background",
 					i < list.length - 1 && "after:absolute after:top-[1.45rem] after:bottom-1 after:left-[calc(0.4rem-0.5px)] after:w-px after:bg-border",
 				)}

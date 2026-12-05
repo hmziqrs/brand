@@ -19,9 +19,9 @@ export const alert = tv({
 });
 
 export const alertDescription = tv({
-  base: "leading-relaxed",
+  base: "",
 });
 
 export const alertTitle = tv({
-  base: "font-heading mb-2 flex items-center gap-2 text-lg leading-none font-medium tracking-tight",
+  base: "font-heading mb-2 flex items-center gap-2 text-lg leading-none font-medium",
 });

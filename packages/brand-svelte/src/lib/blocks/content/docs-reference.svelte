@@ -51,13 +51,13 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} onclick={(e) => docsFollow(e, here, show)} style:--docs-top="{offset + 24}px" class={className} {...rest}>
 	<Container size="wide">
-		<div class="grid gap-12 pt-10 pb-20 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
+		<div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
 			<nav aria-label={t.docs.pages}>
 				<button
 					type="button"
 					aria-expanded={open}
 					onclick={() => (open = !open)}
-					class="mb-4 inline-flex h-9 items-center gap-2 rounded-md border pr-3 pl-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+					class="mb-4 inline-flex h-9 items-center gap-2 rounded-button border pr-3 pl-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
 				>
 					<PanelLeft class="lucide size-3.75" />
 					Pages
@@ -73,11 +73,11 @@
 				{@const stamp = [page.reviewed, page.updated && `Last updated ${page.updated}`].filter(Boolean).join(" · ")}
 				<article data-docs-page-body={page.key} class={cn("max-w-[46rem] min-w-0", page.key !== key && "hidden")}>
 					<DocsTitle title={page.title} lede={page.desc} seed={site.product} thin />
-					{#if page.applies}<Tag marker tone="orange" class="relative mt-5">{page.applies}</Tag>{/if}
-					<Prose class="docs-prose mt-9 text-sm [&_h2]:mt-9 [&>h2:first-child]:mt-0">
+					{#if page.applies}<Tag marker tone="orange" class="relative mt-6">{page.applies}</Tag>{/if}
+					<Prose class="docs-prose mt-8 text-sm [&_h2]:mt-8 [&>h2:first-child]:mt-0">
 						<DocsBlocks blocks={page.blocks} {prefix} html={link.html} />
 					</Prose>
-					<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-5 text-sm text-muted-foreground">
+					<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-6 text-sm text-muted-foreground">
 						<a href={page.edit ?? site.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 transition-colors hover:text-foreground">
 							<Pencil class="lucide size-4" />
 							{page.edit ? t.docs.edit : fill(t.docs.github, { product: site.product })}
@@ -105,7 +105,7 @@
 <style>
 	:global(.docs-prose :is(p, li, td, th, span, blockquote) > code),
 	:global(.docs-prose :is(p, li, td, th, span, blockquote) > :is(a, strong, em) > code) {
-		border-radius: calc(var(--radius) - 6px);
+		border-radius: var(--radius-control);
 		background: var(--muted);
 		padding: 0.125rem 0.375rem;
 		font-family: var(--font-mono);

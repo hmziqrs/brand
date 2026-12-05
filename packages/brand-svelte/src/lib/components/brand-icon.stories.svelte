@@ -22,7 +22,7 @@
 </Story>
 
 <Story name="Next to line icons" asChild>
-	<div class="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
+	<div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
 		{#each [
 			{ icon: siGithub, name: 'GitHub' },
 			{ icon: siX, name: 'X' },

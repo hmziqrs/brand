@@ -10,10 +10,10 @@ interface Props extends DocsSearchProps {
 const { label = "Search the docs", class: className } = Astro.props;
 ---
 
-<div data-slot="docs-search" class={cn("ml-2 hidden h-9 min-w-56 items-center gap-2 rounded-md border border-input pr-2 pl-2.75 text-sm transition-colors focus-within:border-foreground/30 md:flex", className)}>
+<div data-slot="docs-search" class={cn("ml-2 hidden h-9 min-w-56 items-center gap-2 rounded-control border border-input pr-2 pl-3 text-sm transition-colors focus-within:border-foreground/30 md:flex", className)}>
   <Search class="size-3.75 shrink-0 text-muted-foreground" />
   <input type="search" data-docs-search aria-label={label} placeholder={label} class="h-auto w-full rounded-none border-0 bg-transparent p-0 [font:inherit] text-foreground shadow-none outline-none placeholder:text-muted-foreground" />
-  <kbd class="ml-auto hidden shrink-0 rounded border px-2 py-px font-sans text-xs text-muted-foreground lg:block">⌘K</kbd>
+  <kbd class="ml-auto hidden h-5 shrink-0 items-center rounded-control border px-2 py-0 font-sans text-xs text-muted-foreground lg:inline-flex">⌘K</kbd>
 </div>
 
 <script>

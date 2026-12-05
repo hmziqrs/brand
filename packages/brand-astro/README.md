@@ -88,7 +88,7 @@ same `topic-change` event as `TopicChips`. `PostList`'s `rows` keep one
 `held` `LineArt` per post in the floating preview, all following the list,
 and show the one you point at. `SearchBox` takes the Svelte kit's input size
 through classes on Starwind's input (h-9, px-3, text-sm from md) and a
-rounded-md frame.
+rounded-control frame.
 
 The changelog pages (`ReleaseDesk`, `ReleaseTimelinePage`) and their parts
 (`ReleaseFilters`, `ReleasePicture`, `DragWindow`, `ReleaseTimeline`'s
@@ -271,7 +271,7 @@ give the piece its own classes rather than editing stock:
 - Table head cells use `text-muted-foreground` (Starwind) where the Svelte kit uses
   `text-foreground`; the height is `h-10` in both.
 - Badge defaults to `text-sm` `px-3` (md); the brand's Tag recipe
-  (`h-5 px-2 text-xs rounded-4xl`) is carried by the Tag piece itself.
+  (`h-5 px-2 text-xs rounded-pill`) is carried by the Tag piece itself.
 - Alert is `p-4` with a `text-lg` title (Starwind) against the Svelte kit's
   `px-4 py-3` `text-sm` grid; Notice carries that layout on the piece,
   and the title element is a div now (change 5 above).

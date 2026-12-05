@@ -5,6 +5,7 @@
   min-width: 0;
   font-family: var(--mt-font);
   font-size: min(var(--mt-size), 18cqw);
+  /* brand-check-ignore-next-line scale */
   font-weight: var(--mt-weight);
   letter-spacing: var(--mt-tracking);
   line-height: var(--mt-line);

@@ -54,7 +54,7 @@
 	<div class="flex flex-col gap-6">
 		<SkeletonStats count={4} />
 		<div class="grid gap-3 sm:grid-cols-3">
-			<div class="flex flex-col gap-2 rounded-xl border border-border px-4 py-4">
+			<div class="flex flex-col gap-2 rounded-card border border-border px-4 py-4">
 				<div class="relative text-sm">
 					<span class="invisible text-muted-foreground">Events this month</span>
 					<Skeleton class="absolute inset-0" />
@@ -68,14 +68,14 @@
 					<Skeleton class="absolute inset-0" />
 				</div>
 			</div>
-			<div class="flex items-center gap-4 rounded-xl border border-border px-4 py-4">
+			<div class="flex items-center gap-4 rounded-card border border-border px-4 py-4">
 				<Skeleton class="size-18 rounded-full" />
 				<div class="flex flex-col gap-2">
 					<Skeleton class="h-5 w-24" />
 					<Skeleton class="h-5 w-32" />
 				</div>
 			</div>
-			<div class="flex flex-col gap-2 rounded-xl border border-border px-4 py-4">
+			<div class="flex flex-col gap-2 rounded-card border border-border px-4 py-4">
 				<Skeleton class="h-5 w-24" />
 				<Skeleton class="h-2 w-full" />
 				<Skeleton class="h-5 w-32" />
@@ -110,7 +110,7 @@
 			</StatGrid>
 
 			<div class="grid gap-3 sm:grid-cols-3">
-				<div class="rounded-xl border border-border px-4 py-4">
+				<div class="rounded-card border border-border px-4 py-4">
 					<UsageMeter
 						label="Events this month"
 						used={events}
@@ -124,10 +124,10 @@
 						{/snippet}
 					</UsageMeter>
 				</div>
-				<div class="rounded-xl border border-border px-4 py-4">
+				<div class="rounded-card border border-border px-4 py-4">
 					<UsageMeter variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 				</div>
-				<div class="rounded-xl border border-border px-4 py-4">
+				<div class="rounded-card border border-border px-4 py-4">
 					<UsageMeter label="Data kept" used={usage.retention.used} limit={usage.retention.limit} unit={usage.retention.unit} />
 				</div>
 			</div>

@@ -19,7 +19,7 @@
 	}: FooterColumnsProps & { class?: string } = $props();
 </script>
 
-<nav data-slot="footer-columns" aria-label={t.footer.columns} class={cn("grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3", className)}>
+<nav data-slot="footer-columns" aria-label={t.footer.columns} class={cn("grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3", className)}>
 	{#each columns as col (col.title)}
 		<div class="min-w-0">
 			<h2 class={footerLabel}>{col.title}</h2>

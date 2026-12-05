@@ -73,7 +73,7 @@ export const Windows = createLucideIcon("windows", [
 ])`;
 
 const strokeDemo = `{#each [1.5, 1.75, 2] as stroke (stroke)}
-	<div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
+	<div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-4">
 		<span class="w-28 text-sm text-muted-foreground">{stroke}</span>
 		{#each strokeIcons as Icon, i (i)}
 			<span class="flex items-center gap-2 text-sm">
@@ -91,7 +91,7 @@ const strokeDemo = `{#each [1.5, 1.75, 2] as stroke (stroke)}
 
 const sizesDemo = `<div class="flex flex-col divide-y">
 	{#each sizes as [cls, px, use] (cls)}
-		<div class="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 sm:grid-cols-[3rem_8rem_1fr] sm:gap-y-4 px-5 py-3">
+		<div class="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 sm:grid-cols-[3rem_8rem_1fr] sm:gap-y-4 px-6 py-3">
 			<span class="flex justify-center"><Star class={cn("lucide", cls)} /></span>
 			<span class="font-mono text-xs text-muted-foreground">{cls} · {px}</span>
 			<span class="col-start-2 text-sm sm:col-start-auto">{use}</span>
@@ -119,7 +119,7 @@ const inUse = `<TooltipProvider>
 	</div>
 </TooltipProvider>
 
-<div class="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
+<div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
 	{#each socials as s (s.name)}
 		<a href="#" class="flex items-center gap-2 hover:text-foreground">
 			<BrandIcon icon={s.icon} />
@@ -158,7 +158,7 @@ const inUse = `<TooltipProvider>
 	<DocsPreview story="Line weight" code={strokeDemo}>
 		<div class="flex flex-col divide-y">
 			{#each [1.5, 1.75, 2] as stroke (stroke)}
-				<div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
+				<div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-4">
 					<span class="w-28 text-sm text-muted-foreground">
 						{#if stroke === 1.75}<span class="font-medium text-foreground">1.75 (brand)</span>{:else}{stroke}{/if}
 					</span>
@@ -186,7 +186,7 @@ const inUse = `<TooltipProvider>
 	<DocsPreview story="Sizes" code={sizesDemo}>
 		<div class="flex flex-col divide-y">
 			{#each sizes as [cls, px, use] (cls)}
-				<div class="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 sm:grid-cols-[3rem_8rem_1fr] sm:gap-y-4 px-5 py-3">
+				<div class="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 sm:grid-cols-[3rem_8rem_1fr] sm:gap-y-4 px-6 py-3">
 					<span class="flex justify-center"><Star class={cn("lucide", cls)} /></span>
 					<span class="font-mono text-xs text-muted-foreground">{cls} · {px}</span>
 					<span class="col-start-2 text-sm sm:col-start-auto">{use}</span>
@@ -216,13 +216,13 @@ const inUse = `<TooltipProvider>
 	<p>Use the same icon for the same meaning on every site.</p>
 	<div data-panel class="p-0!">
 		<table>
-			<thead><tr><th class="pl-5">When it means</th><th>Icon</th><th class="pr-5">Lucide name</th></tr></thead>
+			<thead><tr><th class="pl-6">When it means</th><th>Icon</th><th class="pr-6">Lucide name</th></tr></thead>
 			<tbody>
 				{#each glossary as [meaning, Icon, name] (meaning)}
 					<tr>
-						<td class="pl-5">{meaning}</td>
+						<td class="pl-6">{meaning}</td>
 						<td><Icon class="lucide size-4" /></td>
-						<td class="pr-5 font-mono text-xs text-muted-foreground">{name}</td>
+						<td class="pr-6 font-mono text-xs text-muted-foreground">{name}</td>
 					</tr>
 				{/each}
 			</tbody>
@@ -276,7 +276,7 @@ const inUse = `<TooltipProvider>
 				</Tooltip>
 			</div>
 		</TooltipProvider>
-		<div class="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
+		<div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
 			{#each socials as s (s.name)}
 				<a href="#" class="flex items-center gap-2 hover:text-foreground">
 					<BrandIcon icon={s.icon} />

@@ -72,8 +72,8 @@
 	data-kinds={JSON.stringify(kinds.map((k) => k.id))}
 	hidden={!shown}
 	class={cn(
-		"z-50 bg-background text-foreground shadow-xl ring-1 ring-foreground/10 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-300",
-		card ? "w-full max-w-sm rounded-xl p-5" : "w-full border-t px-6 py-4",
+		"z-50 bg-background text-foreground shadow-overlay ring-1 ring-foreground/10 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-300",
+		card ? "w-full max-w-sm rounded-overlay p-6" : "w-full border-t px-6 py-4",
 		floating && (card ? "fixed inset-x-4 bottom-4 sm:inset-x-auto sm:right-6 sm:bottom-6" : "fixed inset-x-0 bottom-0"),
 		className,
 	)}
@@ -83,17 +83,17 @@
 			<IconTile><Cookie class="lucide size-5" aria-hidden="true" /></IconTile>
 			<div class="flex min-w-0 flex-col gap-1">
 				{#if title !== false}<h2 id={`${uid}-title`} class="text-sm font-medium">{title}</h2>{/if}
-				<p id={`${uid}-lede`} class="text-sm leading-relaxed text-muted-foreground">
+				<p id={`${uid}-lede`} class="text-sm text-muted-foreground">
 					{lede}
 					{#if policy}
-						<a href={policy} class={cn("rounded-sm text-foreground underline underline-offset-4", focusRing)}>{t.policy}</a>
+						<a href={policy} class={cn("rounded-control text-foreground underline underline-offset-4", focusRing)}>{t.policy}</a>
 					{/if}
 				</p>
 			</div>
 		</div>
 
 		{#if choose}
-			<ul data-consent-panel hidden={!choosing} class="flex flex-col divide-y rounded-lg border">
+			<ul data-consent-panel hidden={!choosing} class="flex flex-col divide-y rounded-control border">
 				<li class="flex items-center justify-between gap-4 px-3 py-3">
 					<span class="flex flex-col">
 						<span class="text-sm font-medium">{t.essential}</span>

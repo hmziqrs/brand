@@ -37,15 +37,15 @@
 
 <section data-slot="catalog-section" class={cn("overflow-x-clip py-24 sm:py-32", className)}>
 	<Container size="wide">
-		<h2 class="font-sans text-display font-[500] text-balance text-foreground">
-			{parts.lead}{#if parts.hit}<em class="[font-family:Doto,ui-monospace,monospace] text-[1.02em] font-bold tracking-[-0.04em] text-(--primary) not-italic">{parts.hit}</em>{/if}{parts.tail}
+		<h2 class="font-sans text-display font-medium text-balance text-foreground">
+			{parts.lead}{#if parts.hit}<em class="[font-family:Doto,ui-monospace,monospace] text-[1.02em] font-semibold text-(--primary) not-italic">{parts.hit}</em>{/if}{parts.tail}
 		</h2>
 		{#if tags.length || lede}
 			<div class="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
 				<div class="flex flex-wrap gap-2">
 					{#each tags as t (t.label)}<Tag tone={t.tone}>{t.label}</Tag>{/each}
 				</div>
-				{#if lede}<p class="max-w-[30rem] text-lg leading-snug text-foreground">{lede}</p>{/if}
+				{#if lede}<p class="max-w-[30rem] text-lg text-foreground">{lede}</p>{/if}
 			</div>
 		{/if}
 		<div data-catalog class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

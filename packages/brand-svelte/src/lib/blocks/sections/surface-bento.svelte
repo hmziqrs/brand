@@ -48,15 +48,15 @@
 <section data-slot="surface-bento" class={cn("py-24 sm:py-32", className)}>
 	<Container size="wide">
 		<SectionHead {kicker} {title} {accent} {lede} {size} />
-		<div class={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]", size === "md" ? "mt-10" : "mt-12 md:mt-16")}>
+		<div class={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]", size === "md" ? "mt-12" : "mt-12 md:mt-16")}>
 			{#each surfaces.slice(0, 2) as s, i (s.title)}{@render tile(s, i)}{/each}
 			{#if card}
-				<article class="band-orange relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-2xl p-6 sm:p-7 lg:col-start-4 lg:row-span-2 lg:row-start-1">
+				<article class="band-orange relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8 lg:col-start-4 lg:row-span-2 lg:row-start-1">
 					<CornerRings seed={card.seed ?? card.title} color="var(--on-orange)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
 					{#if card.status}<p class="flex items-center gap-2 text-sm font-medium"><span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>{card.status}</p>{/if}
-					<div class="flex flex-col gap-5">
+					<div class="flex flex-col gap-6">
 						<p class="text-section font-medium">{card.title}</p>
-						{#if card.body}<p class="text-lg leading-snug">{card.body}</p>{/if}
+						{#if card.body}<p class="text-lg">{card.body}</p>{/if}
 						{#if cardActions}<div class="flex flex-wrap gap-3">{@render cardActions()}</div>{/if}
 					</div>
 				</article>

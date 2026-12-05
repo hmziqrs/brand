@@ -24,8 +24,8 @@ const lead = hero.title.slice(0, hero.title.indexOf(hero.accent));
     <Container size="wide" class="pt-16 md:pt-24">
       <div class="mx-auto flex max-w-[64rem] flex-col items-center text-center">
         <h1 class="text-title font-semibold text-balance text-foreground">{lead}<span class="text-primary">{hero.accent}</span></h1>
-        <p class="mt-7 max-w-[42rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-snug text-pretty text-foreground">{hero.lede}</p>
-        <Segmented label={billing.label} class="mt-10 bg-background" value={String(mode)} options={billing.options.map((label, i) => ({ value: String(i), label }))} data-pricing-mode />
+        <p class="mt-8 max-w-[42rem] text-lg text-pretty text-foreground">{hero.lede}</p>
+        <Segmented label={billing.label} class="mt-12 bg-background" value={String(mode)} options={billing.options.map((label, i) => ({ value: String(i), label }))} data-pricing-mode />
         {example && <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-foreground/80"><Tag tone="yellow">Examples</Tag>{example}</p>}
       </div>
       <div class={cn("mt-12 grid gap-4 sm:grid-cols-2", tiers.length > 3 ? "xl:grid-cols-4" : "lg:grid-cols-3")}>

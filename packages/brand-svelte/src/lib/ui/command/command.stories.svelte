@@ -63,7 +63,7 @@
 </script>
 
 {#snippet menu()}
-	<Command class="rounded-lg w-96 border shadow-md">
+	<Command class="rounded-control w-96 border shadow-none">
 		<CommandInput placeholder="Type a command or search..." />
 		<CommandList>
 			<CommandEmpty>No results found.</CommandEmpty>

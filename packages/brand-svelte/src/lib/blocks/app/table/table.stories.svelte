@@ -183,7 +183,7 @@
 </Story>
 
 <Story name="Select all checkbox" asChild>
-	<div class="flex items-center gap-6 rounded-xl border border-border p-4">
+	<div class="flex items-center gap-6 rounded-card border border-border p-4">
 		<SelectAllCheckbox checked={false} onCheckedChange={() => {}} />
 		<SelectAllCheckbox checked={false} indeterminate onCheckedChange={() => {}} />
 		<SelectAllCheckbox checked onCheckedChange={() => {}} />
@@ -191,14 +191,14 @@
 </Story>
 
 <Story name="Row checkbox" asChild>
-	<div class="flex items-center gap-6 rounded-xl border border-border p-4">
+	<div class="flex items-center gap-6 rounded-card border border-border p-4">
 		<RowCheckbox checked={false} onCheckedChange={() => {}} label="Select Ada Lovelace" />
 		<RowCheckbox checked onCheckedChange={() => {}} label="Select Kenji Watanabe" />
 	</div>
 </Story>
 
 <Story name="Row actions" asChild>
-	<div class="flex justify-center rounded-xl border border-border p-4">
+	<div class="flex justify-center rounded-card border border-border p-4">
 		<RowActions
 			label="Actions for Ada Lovelace"
 			items={[
@@ -212,13 +212,13 @@
 </Story>
 
 <Story name="Pagination" asChild>
-	<div class="max-w-3xl rounded-xl border border-border">
+	<div class="max-w-3xl rounded-card border border-border">
 		<TablePagination page={2} pageSize={25} total={60} pageHref={(next) => `/app/members?page=${next}`} pageSizes={[25, 50, 100]} />
 	</div>
 </Story>
 
 <Story name="Pagination, first page" asChild>
-	<div class="max-w-3xl rounded-xl border border-border">
+	<div class="max-w-3xl rounded-card border border-border">
 		<TablePagination page={1} pageSize={25} total={60} pageHref={(next) => `/app/members?page=${next}`} />
 	</div>
 </Story>

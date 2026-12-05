@@ -37,8 +37,8 @@
 		<CarouselContent>
 			{#each Array(5) as _, index (index)}
 				<CarouselItem>
-					<div class="flex aspect-square items-center justify-center rounded border bg-card p-6">
-						<span class="font-semibold text-4xl">{index + 1}</span>
+					<div class="flex aspect-square items-center justify-center rounded-card border bg-card p-6">
+						<span class="font-semibold text-section">{index + 1}</span>
 					</div>
 				</CarouselItem>
 			{/each}
@@ -53,8 +53,8 @@
 		<CarouselContent>
 			{#each Array(5) as _, index (index)}
 				<CarouselItem class="basis-1/3">
-					<div class="flex aspect-square items-center justify-center rounded border bg-card p-6">
-						<span class="font-semibold text-4xl">{index + 1}</span>
+					<div class="flex aspect-square items-center justify-center rounded-card border bg-card p-6">
+						<span class="font-semibold text-section">{index + 1}</span>
 					</div>
 				</CarouselItem>
 			{/each}
@@ -74,8 +74,8 @@
 		<CarouselContent>
 			{#each Array(5) as _, index (index)}
 				<CarouselItem>
-					<div class="flex aspect-square items-center justify-center rounded border bg-card p-6">
-						<span class="font-semibold text-4xl">{index + 1}</span>
+					<div class="flex aspect-square items-center justify-center rounded-card border bg-card p-6">
+						<span class="font-semibold text-section">{index + 1}</span>
 					</div>
 				</CarouselItem>
 			{/each}

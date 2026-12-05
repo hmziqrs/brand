@@ -77,7 +77,7 @@
 	const asked = $derived(new Set(lines.filter((l) => l.from === "customer").map((l) => l.text)));
 </script>
 
-<div class={cn("flex h-[34rem] min-w-0 flex-col overflow-hidden rounded-xl border bg-background", className)}>
+<div class={cn("flex h-[34rem] min-w-0 flex-col overflow-hidden rounded-card border bg-background", className)}>
 	<div class="flex h-15 shrink-0 items-center gap-3 border-b pr-2 pl-4">
 		<Mark symbol="Td" size={30} />
 		<span class="flex flex-col">
@@ -102,7 +102,7 @@
 					<span class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
 						From
 						{#each l.sources as s (s)}
-							<a href="#" class="inline-flex items-center gap-1 rounded-sm underline decoration-muted-foreground/40 underline-offset-2 transition-colors hover:text-foreground">
+							<a href="#" class="inline-flex items-center gap-1 rounded-control underline decoration-muted-foreground/40 underline-offset-2 transition-colors hover:text-foreground">
 								<FileText class="lucide size-3" />
 								{s}
 							</a>
@@ -110,7 +110,7 @@
 					</span>
 				{/if}
 				{#if l.handoff}
-					<span class="flex items-center gap-2 rounded-lg border border-primary/45 px-3 py-2 text-xs">
+					<span class="flex items-center gap-2 rounded-control border border-primary/45 px-3 py-2 text-xs">
 						<UserRound class="lucide size-4 text-primary" />
 						Handed to Maya, from the Tidewater team
 					</span>

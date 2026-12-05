@@ -43,14 +43,14 @@
 
 <div
 	data-slot="skeleton-settings"
-	class={cn("flex flex-col gap-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-10", className)}
+	class={cn("flex flex-col gap-6 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-12", className)}
 	aria-hidden="true"
 >
-	<div class="flex flex-col gap-2 lg:pt-5">
+	<div class="flex flex-col gap-2 lg:pt-6">
 		<Skeleton class="h-6 w-32" />
 		<Skeleton class={cn("w-full max-w-72", shapeOf(sectionDescription, description))} />
 	</div>
-	<div class="rounded-xl border border-border">
+	<div class="rounded-card border border-border">
 		<div class="divide-y divide-border">
 			{#each rowList as row, i (`${row.description.join()}-${i}`)}
 				{#if orientation === "vertical"}

@@ -10,6 +10,6 @@ export default defineConfig({
   integrations: [
     // css "all": the gallery renders every piece.
     brand({ site: "./src/site.ts", css: "all" }),
-    sitemap({ filter: (page) => !page.includes("/media/raw/") && !page.includes("/variant/") }),
+    sitemap({ filter: (page) => !page.includes("/media/raw/") && !page.includes("/variant/") && !page.includes("/tokens/") }),
   ],
 });

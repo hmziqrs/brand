@@ -38,7 +38,7 @@
 <a
 	{href}
 	data-slot="surface-tile"
-	class={cn("group/surface relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl p-2 ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/60", className)}
+	class={cn("group/surface relative isolate flex min-w-0 flex-col overflow-hidden rounded-card p-2 ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/60", className)}
 	onpointermove={move}
 	onpointerleave={() => (on = false)}
 >
@@ -50,10 +50,10 @@
 			{@render art()}
 		</span>
 	</span>
-	<span class="relative flex items-start justify-between gap-4 rounded-xl bg-background p-4">
+	<span class="relative flex items-start justify-between gap-4 rounded-card bg-background p-4">
 		<span class="min-w-0">
-			<span class="block text-lg font-medium tracking-tight text-foreground">{title}</span>
-			<span class="mt-1 block text-sm leading-snug text-foreground/80">{body}</span>
+			<span class="block text-lg font-medium text-foreground">{title}</span>
+			<span class="mt-1 block text-sm text-foreground/80">{body}</span>
 		</span>
 		<span class="flex shrink-0 items-center gap-2">
 			{#if tag}<Tag class="hidden sm:inline-flex">{tag}</Tag>{/if}

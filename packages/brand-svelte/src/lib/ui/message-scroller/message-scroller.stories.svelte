@@ -240,7 +240,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		<MessageScrollerProvider>
 			{@render transcriptBody(transcript)}
 		</MessageScrollerProvider>
@@ -258,7 +258,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		{@render storyShell(sendControls, anchoringBody)}
 	</div>
 </Story>
@@ -274,7 +274,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		{@render storyShell(streamingControls, streamingBody)}
 	</div>
 </Story>
@@ -288,7 +288,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		<MessageScrollerProvider defaultScrollPosition="last-anchor">
 			{@render transcriptBody(transcript)}
 		</MessageScrollerProvider>
@@ -306,7 +306,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		<MessageScrollerProvider defaultScrollPosition="start">
 			{@render storyShell(historyControls, historyBody)}
 		</MessageScrollerProvider>
@@ -322,7 +322,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		<MessageScrollerProvider>
 			{@render jumpBody()}
 		</MessageScrollerProvider>
@@ -338,7 +338,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		<MessageScrollerProvider>
 			<div class="flex size-full min-h-0 flex-col overflow-hidden">
 				<div class="shrink-0 border-b p-2">
@@ -363,7 +363,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		<MessageScrollerProvider>
 			{@render jumpBody()}
 		</MessageScrollerProvider>
@@ -383,7 +383,7 @@
 		},
 	}}
 >
-	<div class="h-96 w-full min-w-sm max-w-lg rounded-md border">
+	<div class="h-96 w-full min-w-sm max-w-lg rounded-control border">
 		<MessageScrollerProvider defaultScrollPosition="start">
 			{@render storyShell(historyControls, historyBody)}
 		</MessageScrollerProvider>

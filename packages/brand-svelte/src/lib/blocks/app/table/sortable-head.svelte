@@ -30,7 +30,7 @@
 		{/if}
 		<a
 			href={href}
-			class="inline-flex items-center gap-1 rounded-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="inline-flex items-center gap-1 rounded-control outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			{label}
 			<Icon class="lucide size-4 text-muted-foreground" aria-hidden="true" />

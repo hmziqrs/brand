@@ -36,8 +36,7 @@
   --color-error: var(--error);
   --color-error-foreground: var(--error-foreground);
   --color-outline: var(--outline);
-
-  --radius-xs: calc(var(--radius) - 0.375rem);
+  --color-sidebar-outline: var(--sidebar-outline);
 }
 
 /* Starwind's sidebar tokens are not mapped here: core's theme.css defines --sidebar-foreground, --sidebar-primary, --sidebar-accent and --sidebar-border itself. */

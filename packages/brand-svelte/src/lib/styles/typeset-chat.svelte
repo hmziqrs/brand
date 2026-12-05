@@ -4,7 +4,7 @@
 	let continued = $state(false)
 </script>
 
-<div class="w-full rounded-xl border bg-muted/30 p-4">
+<div class="w-full rounded-card border bg-muted/30 p-4">
 	<div class="typeset typeset-chat" data-testid="chat-content">
 		<p data-testid="existing-block">
 			Typeset uses forward-only spacing so streamed content can be appended without changing

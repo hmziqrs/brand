@@ -33,6 +33,6 @@
 
 <Alert.Root role="note" class={cn("bg-transparent text-foreground", t.className, className)} {...rest}>
 	{#if icon}{@render icon?.()}{:else}<Icon class="lucide" />{/if}
-	<Alert.Title class="font-heading flex items-center gap-2 text-sm leading-none tracking-normal">{#if typeof title === "string"}{title}{:else}{@render title()}{/if}</Alert.Title>
-	{#if children}<Alert.Description class="leading-relaxed text-foreground">{#if typeof children === "string"}{children}{:else}{@render children()}{/if}</Alert.Description>{/if}
+	<Alert.Title class="font-heading flex items-center gap-2 text-sm leading-none">{#if typeof title === "string"}{title}{:else}{@render title()}{/if}</Alert.Title>
+	{#if children}<Alert.Description class="text-foreground">{#if typeof children === "string"}{children}{:else}{@render children()}{/if}</Alert.Description>{/if}
 </Alert.Root>

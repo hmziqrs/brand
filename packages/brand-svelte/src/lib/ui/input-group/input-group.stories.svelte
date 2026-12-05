@@ -140,7 +140,7 @@
 						{/snippet}
 					</PopoverTrigger>
 				</InputGroupAddon>
-				<PopoverContent align="start" class="flex flex-col gap-1 rounded-xl text-sm">
+				<PopoverContent align="start" class="flex flex-col gap-1 rounded-card text-sm">
 					<p class="font-medium">Your connection is not secure.</p>
 					<p>You should not enter any sensitive information on this site.</p>
 				</PopoverContent>

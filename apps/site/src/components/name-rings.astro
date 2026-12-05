@@ -6,13 +6,13 @@ import { Input } from "#brand/starwind/input/index.ts";
 const first = "hmziq";
 ---
 
-<div data-slot="name-rings" class="grid items-center gap-10 md:grid-cols-2">
+<div data-slot="name-rings" class="grid items-center gap-12 md:grid-cols-2">
   <div class="flex min-w-0 flex-col gap-8">
     <label class="flex max-w-sm flex-col gap-2 text-sm text-muted-foreground">
       Type your name
       <Input data-name-input type="text" maxlength={14} autocomplete="off" spellcheck={false} placeholder={first} />
     </label>
-    <p data-name-mark aria-live="polite" class="min-h-[1.2em] text-[clamp(2.5rem,7vw,5.5rem)]"><Wordmark name={first} /></p>
+    <p data-name-mark aria-live="polite" class="min-h-[1.2em] text-display"><Wordmark name={first} /></p>
     <p class="text-sm text-muted-foreground">The same name always draws the same rings.</p>
   </div>
   <Rings seed={first} label="Rings drawn from the name you typed" class="-mr-6 w-[calc(100%+1.5rem)]" />

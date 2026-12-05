@@ -67,7 +67,7 @@
 				<DrawerDescription>This action cannot be undone.</DrawerDescription>
 			</DrawerHeader>
 			<DrawerFooter>
-				<DrawerClose class="rounded bg-primary px-4 py-2 text-primary-foreground">
+				<DrawerClose class="rounded-button bg-primary px-4 py-2 text-primary-foreground">
 					Submit
 				</DrawerClose>
 				<DrawerClose class="hover:underline">Cancel</DrawerClose>

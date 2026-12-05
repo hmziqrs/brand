@@ -23,8 +23,8 @@
 	data-slot="stat-tile"
 	data-tone={tone}
 	class={cn(
-		"relative isolate flex min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-2xl p-5",
-		dot ? "min-h-[12rem] sm:min-h-[15rem] sm:gap-8 sm:p-7" : "min-h-40 sm:min-h-52 sm:p-8",
+		"relative isolate flex min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-card p-6",
+		dot ? "min-h-[12rem] sm:min-h-[15rem] sm:gap-8 sm:p-8" : "min-h-40 sm:min-h-52 sm:p-8",
 		oxide ? "band-orange" : "ring-1 ring-foreground/10",
 		className,
 	)}
@@ -33,12 +33,12 @@
 	<p
 		data-display={accent || undefined}
 		class={cn(
-			dot ? "[font-family:Doto,ui-monospace,monospace] text-figure font-bold" : "text-figure font-medium",
+			dot ? "[font-family:Doto,ui-monospace,monospace] text-figure font-semibold" : "text-figure font-medium",
 			!oxide && (accent ? "text-primary" : dot && "text-foreground"),
 		)}
 	>{value}</p>
 	<div class="flex flex-col gap-1">
 		<p class={cn("text-sm", detail ? "font-medium" : !oxide && "text-foreground/85")}>{label}</p>
-		{#if detail}<p class={cn("text-sm leading-snug", oxide ? "opacity-85" : "text-muted-foreground")}>{detail}</p>{/if}
+		{#if detail}<p class={cn("text-sm", oxide ? "opacity-85" : "text-muted-foreground")}>{detail}</p>{/if}
 	</div>
 </article>

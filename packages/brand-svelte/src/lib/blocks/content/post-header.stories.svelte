@@ -50,7 +50,7 @@
 		back={{ label: 'All posts', href: '#' }}
 		tags={tags(main.tags)}
 		art={main.art}
-		class="py-10 md:py-16"
+		class="py-12 md:py-16"
 	/>
 </Story>
 
@@ -65,6 +65,6 @@
 		author={blogAuthor}
 		back={{ label: 'All posts', href: '#' }}
 		tags={tags(product.tags)}
-		class="py-10 md:py-16"
+		class="py-12 md:py-16"
 	/>
 </Story>

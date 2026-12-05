@@ -14,7 +14,7 @@ const { question, open = false, number, topic, class: className, ...rest } = Ast
 ---
 
 <details data-slot="question" open={open} class={cn("group/q border-b", className)} {...rest}>
-  <summary class="flex cursor-pointer list-none items-center gap-3 rounded-sm py-5 font-medium transition-colors outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+  <summary class="flex cursor-pointer list-none items-center gap-3 rounded-control py-6 font-medium transition-colors outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
     {
       number === undefined ? (
         <Marker class="text-muted-foreground group-open/q:bg-current group-open/q:text-primary" />
@@ -29,7 +29,7 @@ const { question, open = false, number, topic, class: className, ...rest } = Ast
       <Minus class="hidden size-4 group-open/q:block" />
     </span>
   </summary>
-  <div class={cn("max-w-2xl pr-8 pb-5 text-sm leading-[1.7] text-muted-foreground", number === undefined ? "pl-6" : "pl-11")}>
+  <div class={cn("max-w-2xl pr-8 pb-6 text-sm text-muted-foreground", number === undefined ? "pl-6" : "pl-12")}>
     <slot />
   </div>
 </details>

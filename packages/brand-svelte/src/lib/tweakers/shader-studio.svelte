@@ -228,7 +228,7 @@
 	<div class="flex flex-col gap-6">
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<div class="flex flex-col gap-1">
-				<h1 class="text-xl font-semibold tracking-tight">{recipe.name}{#if edited}<span class="ml-2 text-sm font-normal text-muted-foreground">Edited</span>{/if}</h1>
+				<h1 class="text-xl font-semibold">{recipe.name}{#if edited}<span class="ml-2 text-sm font-normal text-muted-foreground">Edited</span>{/if}</h1>
 				<p class="text-sm text-muted-foreground">{shaderLooks.length} looks · {shaderAlgorithms.length} material algorithms</p>
 			</div>
 			<Button variant="outline" size="sm" onclick={saveLook}>Save look</Button>
@@ -238,19 +238,19 @@
 			<Button variant="outline" size="sm" disabled={status !== "ready"} aria-pressed={compare >= 0} onclick={() => compare = compare < 0 ? .5 : -1}>Compare A / mix</Button>
 			<Button variant="outline" size="sm" onclick={() => stage?.requestFullscreen().catch(() => notify("Fullscreen is unavailable.", true))}>Fullscreen</Button>
 		</div>
-		<div bind:this={stage} class="relative overflow-hidden rounded-xl border bg-background">
+		<div bind:this={stage} class="relative overflow-hidden rounded-card border bg-background">
 			<ShaderMaterial {recipe} {animated} {time} {output} {quality} {compare} controls={false} bind:exportPng class="aspect-[3/2] w-full" onstatus={(next, detail) => { status = next; rendererMessage = detail; }} ontime={(next) => time = next} />
 			{#if withText}
-				<div class="pointer-events-none absolute inset-0 flex flex-col items-start justify-end gap-3 bg-background/65 p-6 sm:p-10">
+				<div class="pointer-events-none absolute inset-0 flex flex-col items-start justify-end gap-3 bg-background/65 p-6 sm:p-12">
 					<p class="text-xs font-medium">acme</p>
-					<h2 class="max-w-sm text-3xl font-semibold tracking-tight break-words sm:text-5xl">{previewHeadline}</h2>
+					<h2 class="max-w-sm text-section font-semibold break-words sm:text-title">{previewHeadline}</h2>
 					<p class="max-w-sm text-sm break-words text-muted-foreground">{previewDescription}</p>
 					<span class="text-sm font-medium">Explore the tools ↗</span>
 				</div>
 			{/if}
 			{#if compare >= 0}
 				<div class="pointer-events-none absolute inset-y-0 border-l border-foreground/70" style:left={`${compare * 100}%`}></div>
-				<div class="pointer-events-none absolute top-3 right-3 left-3 flex justify-between text-xs"><span class="rounded bg-background/80 px-2 py-1">Layer A</span><span class="rounded bg-background/80 px-2 py-1">Mix</span></div>
+				<div class="pointer-events-none absolute top-3 right-3 left-3 flex justify-between text-xs"><span class="rounded-control bg-background/80 px-2 py-1">Layer A</span><span class="rounded-control bg-background/80 px-2 py-1">Mix</span></div>
 			{/if}
 		</div>
 		<fieldset disabled={status !== "ready"} inert={status !== "ready"} class="flex min-w-0 flex-wrap items-center gap-3 disabled:opacity-50">
@@ -273,7 +273,7 @@
 			{@render Toggle({ label: "Keep palette when switching looks", checked: keepPalette, onChange: (value) => keepPalette = value })}
 			<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
 				{#each filteredLooks as look (look.id)}
-					<button type="button" aria-label={`Load ${look.name}`} aria-pressed={look.id === recipe.id} onclick={() => applyLook(look)} class="overflow-hidden rounded-lg border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary">
+					<button type="button" aria-label={`Load ${look.name}`} aria-pressed={look.id === recipe.id} onclick={() => applyLook(look)} class="overflow-hidden rounded-card border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary">
 						<img src={shaderPosters[look.id].src} srcset={shaderPosters[look.id].srcset} sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw" width="960" height="600" decoding="async" alt="" loading="lazy" class="aspect-[3/2] w-full object-cover" />
 						<span class="block px-3 py-2 text-xs font-medium">{look.name}</span>
 					</button>
@@ -359,11 +359,11 @@
 		<Button variant="outline" size="sm" onclick={copyRecipe}><Copy class="lucide" data-icon="inline-start" />Copy recipe</Button>
 		<Button variant="outline" size="sm" onclick={() => download(new Blob([shaderSource], { type: "text/plain" }), "materials.wgsl")}><Download class="lucide" data-icon="inline-start" />WGSL source</Button>
 	</div>
-	<details class="rounded-lg border p-3"><summary class="cursor-pointer text-sm font-medium">Shader source</summary><div class="mt-3 max-h-96 overflow-auto"><CodeBlock code={shaderSource} lang="text" /></div></details>
+	<details class="rounded-control border p-3"><summary class="cursor-pointer text-sm font-medium">Shader source</summary><div class="mt-3 max-h-96 overflow-auto"><CodeBlock code={shaderSource} lang="text" /></div></details>
 {/snippet}
 
 {#snippet controls()}
-	<div class="flex items-center justify-between gap-3"><h2 class="text-xl font-semibold tracking-tight">Shader studio</h2><Button variant="outline" size="sm" onclick={() => applyLook(baseline, false)}><RotateCcw class="lucide" data-icon="inline-start" />Reset look</Button></div>
+	<div class="flex items-center justify-between gap-3"><h2 class="text-xl font-semibold">Shader studio</h2><Button variant="outline" size="sm" onclick={() => applyLook(baseline, false)}><RotateCcw class="lucide" data-icon="inline-start" />Reset look</Button></div>
 	<fieldset disabled={status !== "ready"} inert={status !== "ready"} class="flex min-w-0 flex-col gap-8 disabled:opacity-50">
 	{@render Group({ title: "Mix two materials", children: mixGroup })}
 	{@render Group({ title: "Material layers", children: layerGroup })}

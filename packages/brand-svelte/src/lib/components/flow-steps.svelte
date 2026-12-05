@@ -37,7 +37,7 @@
 	});
 </script>
 
-<div bind:this={board} data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-14", className)}>
+<div bind:this={board} data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)}>
 	<svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox={`0 0 ${box.w || 1} ${box.h || 1}`}>
 		{#each wires as p, i (i)}
 			<path d={p.d} fill="none" stroke="var(--border)" stroke-width="6" stroke-linecap="round" />
@@ -61,14 +61,14 @@
 	</svg>
 
 	{#each steps as s, i (s.name)}
-		<div class={cn("relative pl-5 lg:pl-0", offsets[i % offsets.length])}>
+		<div class={cn("relative pl-6 lg:pl-0", offsets[i % offsets.length])}>
 			<article
 				bind:this={nodes[i]}
 				data-hot={hot === i || undefined}
 				data-near={(hot !== -1 && Math.abs(hot - i) === 1) || undefined}
 				onpointerenter={() => (hot = i)}
 				onpointerleave={() => (hot = -1)}
-				class="relative rounded-2xl bg-background shadow-[0_24px_48px_-28px_color-mix(in_oklab,black_70%,transparent)] ring-1 ring-foreground/10 transition-[box-shadow] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] data-hot:ring-primary data-near:ring-primary/45 motion-reduce:transition-none"
+				class="relative rounded-overlay bg-background shadow-overlay ring-1 ring-foreground/10 transition-[box-shadow] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] data-hot:ring-primary data-near:ring-primary/45 motion-reduce:transition-none"
 			>
 				<header class="flex h-11 items-center gap-2 border-b border-foreground/10 px-4">
 					{#if s.icon}<s.icon class="lucide size-4 text-primary" />{/if}
@@ -77,7 +77,7 @@
 				</header>
 				<div class="p-4">{@render content?.(i)}</div>
 			</article>
-			<p class="mt-4 max-w-[30ch] text-base leading-snug text-foreground">{s.caption}</p>
+			<p class="mt-4 max-w-[30ch] text-base text-foreground">{s.caption}</p>
 		</div>
 	{/each}
 </div>

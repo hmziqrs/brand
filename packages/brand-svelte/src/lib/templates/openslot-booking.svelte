@@ -62,12 +62,12 @@
 	let { class: className }: { class?: string } = $props();
 </script>
 
-<div class={cn("grid min-w-0 overflow-hidden rounded-xl border bg-background md:h-[28rem] md:grid-cols-[15rem_minmax(0,1fr)]", className)}>
-	<div class="flex flex-col gap-5 border-b p-5 md:border-r md:border-b-0">
+<div class={cn("grid min-w-0 overflow-hidden rounded-card border bg-background md:h-[28rem] md:grid-cols-[15rem_minmax(0,1fr)]", className)}>
+	<div class="flex flex-col gap-6 border-b p-6 md:border-r md:border-b-0">
 		<Person name="Lena Fischer" role="Head of sales, Oakly" />
 		<div class="flex flex-col gap-1">
-			<p class="text-xl font-medium tracking-[-0.02em]">Intro call</p>
-			<p class="text-sm leading-relaxed text-muted-foreground">A short call to see if Oakly fits your team. Bring your questions.</p>
+			<p class="text-xl font-medium">Intro call</p>
+			<p class="text-sm text-muted-foreground">A short call to see if Oakly fits your team. Bring your questions.</p>
 		</div>
 		<ul class="flex flex-col gap-3 text-sm text-muted-foreground [&_svg]:size-4">
 			<li class="flex items-center gap-3">
@@ -84,7 +84,7 @@
 			</li>
 		</ul>
 		{#if step !== "pick" && day && time}
-			<p class="mt-auto rounded-lg border border-primary/45 px-3 py-3 text-sm">
+			<p class="mt-auto rounded-control border border-primary/45 px-3 py-3 text-sm">
 				{long(day)}
 				<br />
 				<span class="text-muted-foreground">{time} to {add30(time)}</span>
@@ -145,7 +145,7 @@
 				<ArrowLeft class="lucide" data-icon="inline-start" />
 				Change the time
 			</Button>
-			<FieldGroup class="max-w-sm gap-5">
+			<FieldGroup class="max-w-sm gap-6">
 				<Field>
 					<FieldLabel for="os-name">Your name</FieldLabel>
 					<Input id="os-name" required autocomplete="name" bind:value={name} class="h-10 shadow-none dark:bg-transparent" />
@@ -155,16 +155,16 @@
 					<Input id="os-email" type="email" required autocomplete="email" bind:value={email} class="h-10 shadow-none dark:bg-transparent" />
 				</Field>
 			</FieldGroup>
-			<Button type="submit" size="lg" class="w-fit px-5">
+			<Button type="submit" size="lg" class="w-fit px-6">
 				Book the call
 			</Button>
 		</form>
 	{:else if day && time}
-		<div class="flex min-h-0 flex-col items-start justify-center gap-5 overflow-y-auto p-6 md:p-10" aria-live="polite">
+		<div class="flex min-h-0 flex-col items-start justify-center gap-6 overflow-y-auto p-6 md:p-12" aria-live="polite">
 			<CircleCheck class="lucide size-6 text-success" />
 			<div class="flex flex-col gap-2">
-				<p class="text-2xl font-medium tracking-[-0.02em]">You're booked{name ? `, ${name.split(" ")[0]}` : ""}.</p>
-				<p class="max-w-md leading-relaxed text-muted-foreground">
+				<p class="text-xl font-medium">You're booked{name ? `, ${name.split(" ")[0]}` : ""}.</p>
+				<p class="max-w-md text-muted-foreground">
 					{long(day)} at {time}, Lisbon time. The invite and the Meet link are on their way{email ? ` to ${email}` : ""}.
 				</p>
 			</div>

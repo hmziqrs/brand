@@ -25,7 +25,7 @@
 <Story name="Toast stack" asChild>
 	<div class="relative h-40 w-80">
 		{#each [2, 1, 0] as depth (depth)}
-			<div class="absolute inset-x-0 bottom-0 flex items-center gap-3 rounded-xl border bg-card p-4 shadow-sm" style:bottom={`${depth * 10}px`} style:inset-inline={`${depth * 12}px`} style:opacity={1 - depth * 0.3}>
+			<div class="absolute inset-x-0 bottom-0 flex items-center gap-3 rounded-card border bg-card p-4 shadow-raised" style:bottom={`${depth * 10}px`} style:inset-inline={`${depth * 12}px`} style:opacity={1 - depth * 0.3}>
 				<span class="grid size-8 place-items-center rounded-full bg-primary/15 text-primary"><Check class="lucide size-4" /></span>
 				<div class="flex-1 text-sm"><p class="font-medium">Deployed</p><p class="text-xs text-muted-foreground">hmziq.dev is live · 12s</p></div>
 				<button aria-label="Dismiss" class="text-muted-foreground hover:text-foreground"><X class="lucide size-4" /></button>
@@ -35,7 +35,7 @@
 </Story>
 
 <Story name="Notify" asChild>
-	<div class="flex w-96 items-start gap-3 rounded-xl border bg-card p-4">
+	<div class="flex w-96 items-start gap-3 rounded-card border bg-card p-4">
 		<span class="relative grid size-9 place-items-center rounded-full bg-muted"><Bell class="lucide size-4" /><span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary"></span></span>
 		<div class="flex-1 text-sm">
 			<p><span class="font-medium">Grace</span> mentioned you in <span class="font-medium">Launch notes</span></p>
@@ -57,24 +57,24 @@
 </Story>
 
 <Story name="Access request" asChild>
-	<div class="flex w-96 flex-col gap-4 rounded-xl border bg-card p-5">
+	<div class="flex w-96 flex-col gap-4 rounded-card border bg-card p-6">
 		<div class="flex items-center gap-3">
 			<span class="grid size-10 place-items-center rounded-full bg-primary/15 text-sm font-semibold text-primary">LT</span>
 			<div class="text-sm"><p class="font-medium">Linus wants edit access</p><p class="text-xs text-muted-foreground">to “Brand kit · Svelte”</p></div>
 		</div>
-		<blockquote class="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">Need to fix the hero spacing before Friday.</blockquote>
+		<blockquote class="rounded-control bg-muted px-3 py-2 text-sm text-muted-foreground">Need to fix the hero spacing before Friday.</blockquote>
 		<div class="flex justify-end gap-2"><Button size="sm" variant="outline">Decline</Button><Button size="sm"><ShieldCheck class="lucide" />Approve</Button></div>
 	</div>
 </Story>
 
 <Story name="Checklist" asChild>
-	<div class="flex w-80 flex-col gap-3 rounded-xl border bg-card p-4">
+	<div class="flex w-80 flex-col gap-3 rounded-card border bg-card p-4">
 		<div class="flex items-center justify-between text-sm"><span class="font-medium">Get started</span><span class="text-muted-foreground">{done}/{tasks.length}</span></div>
 		<div class="h-2 rounded-full bg-muted"><div class="h-full rounded-full bg-primary" style:width={`${(done / tasks.length) * 100}%`}></div></div>
 		<ul class="flex flex-col gap-1 text-sm">
 			{#each tasks as task, i (task.label)}
 				<li>
-					<button onclick={() => (tasks[i].done = !task.done)} class="flex w-full items-center gap-3 rounded-md px-2 py-2 hover:bg-muted/60">
+					<button onclick={() => (tasks[i].done = !task.done)} class="flex w-full items-center gap-3 rounded-control px-2 py-2 hover:bg-muted/60">
 						<span class="grid size-5 place-items-center rounded-full border {task.done ? 'border-primary bg-primary text-primary-foreground' : ''}">{#if task.done}<Check class="lucide size-3" />{/if}</span>
 						<span class={task.done ? "text-muted-foreground line-through" : ""}>{task.label}</span>
 					</button>
@@ -89,14 +89,14 @@
 		<div class="flex items-center justify-between text-sm"><span class="text-muted-foreground">Storage</span><span class="font-mono tabular-nums">{ticks * 5}%</span></div>
 		<div class="flex h-8 items-end gap-1">
 			{#each Array(20) as _, i (i)}
-				<button aria-label={`${(i + 1) * 5}%`} onclick={() => (ticks = i + 1)} class="h-full flex-1 rounded-sm {i < ticks ? 'bg-primary' : 'bg-muted hover:bg-muted-foreground/30'}"></button>
+				<button aria-label={`${(i + 1) * 5}%`} onclick={() => (ticks = i + 1)} class="h-full flex-1 rounded-control {i < ticks ? 'bg-primary' : 'bg-muted hover:bg-muted-foreground/30'}"></button>
 			{/each}
 		</div>
 	</div>
 </Story>
 
 <Story name="Thinking" asChild>
-	<div class="flex w-96 flex-col gap-2 rounded-xl border bg-card p-4 text-sm">
+	<div class="flex w-96 flex-col gap-2 rounded-card border bg-card p-4 text-sm">
 		<div class="flex items-center gap-2 text-muted-foreground">
 			<Sparkles class="lucide size-4 text-primary" />
 			<span class="shimmer bg-clip-text">Thinking about your layout…</span>
@@ -111,32 +111,32 @@
 
 <Story name="Loaders" asChild>
 	<div class="grid grid-cols-3 gap-6">
-		<div class="flex h-16 w-24 items-center justify-center gap-2 rounded-xl border bg-card">
+		<div class="flex h-16 w-24 items-center justify-center gap-2 rounded-card border bg-card">
 			{#each [0, 1, 2] as i (i)}<span class="size-2 animate-pulse rounded-full bg-primary motion-reduce:animate-none" style:animation-delay={`${i * 150}ms`}></span>{/each}
 		</div>
-		<div class="flex h-16 w-24 items-end justify-center gap-1 rounded-xl border bg-card pb-4">
+		<div class="flex h-16 w-24 items-end justify-center gap-1 rounded-card border bg-card pb-4">
 			{#each [40, 70, 100, 70, 40] as h, i (i)}<span class="w-2 animate-pulse rounded-full bg-primary motion-reduce:animate-none" style:height={`${h * 0.28}px`} style:animation-delay={`${i * 120}ms`}></span>{/each}
 		</div>
-		<div class="grid h-16 w-24 place-items-center rounded-xl border bg-card">
+		<div class="grid h-16 w-24 place-items-center rounded-card border bg-card">
 			<div class="grid grid-cols-3 gap-1">
-				{#each Array(9) as _, i (i)}<span class="size-2 animate-pulse rounded-[2px] bg-primary motion-reduce:animate-none" style:animation-delay={`${(i % 3) * 120 + Math.floor(i / 3) * 120}ms`}></span>{/each}
+				{#each Array(9) as _, i (i)}<span class="size-2 animate-pulse rounded-[25%] bg-primary motion-reduce:animate-none" style:animation-delay={`${(i % 3) * 120 + Math.floor(i / 3) * 120}ms`}></span>{/each}
 			</div>
 		</div>
-		<div class="grid h-16 w-24 place-items-center rounded-xl border bg-card"><span class="size-7 animate-spin rounded-full border-2 border-muted border-t-primary motion-reduce:animate-none"></span></div>
-		<div class="grid h-16 w-24 place-items-center rounded-xl border bg-card">
+		<div class="grid h-16 w-24 place-items-center rounded-card border bg-card"><span class="size-7 animate-spin rounded-full border-2 border-muted border-t-primary motion-reduce:animate-none"></span></div>
+		<div class="grid h-16 w-24 place-items-center rounded-card border bg-card">
 			<div class="grid grid-cols-4 gap-1">
 				{#each Array(16) as _, i (i)}<span class="size-2 animate-pulse bg-primary motion-reduce:animate-none" style:animation-delay={`${((i * 7) % 16) * 60}ms`}></span>{/each}
 			</div>
 		</div>
-		<div class="flex h-16 w-24 flex-col justify-center gap-2 rounded-xl border bg-card px-3">
-			<span class="h-2 w-full animate-pulse rounded bg-muted motion-reduce:animate-none"></span>
-			<span class="h-2 w-2/3 animate-pulse rounded bg-muted motion-reduce:animate-none"></span>
+		<div class="flex h-16 w-24 flex-col justify-center gap-2 rounded-card border bg-card px-3">
+			<span class="h-2 w-full animate-pulse rounded-control bg-muted motion-reduce:animate-none"></span>
+			<span class="h-2 w-2/3 animate-pulse rounded-control bg-muted motion-reduce:animate-none"></span>
 		</div>
 	</div>
 </Story>
 
 <Story name="Shimmer text" asChild>
-	<p class="shimmer text-2xl font-medium">Generating your summary</p>
+	<p class="shimmer text-xl font-medium">Generating your summary</p>
 </Story>
 
 <style>

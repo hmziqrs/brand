@@ -1,0 +1,38 @@
+---
+import { type } from "@hmziq/brand-core/recipes";
+import type { Use } from "../../lib/type-usage";
+
+interface Props {
+  uses: Use[];
+}
+
+const { uses } = Astro.props;
+const hide = {
+  component: "group-data-[scope=demo]/scope:hidden",
+  demo: "group-data-[scope=component]/scope:hidden",
+};
+---
+
+<details class="mt-4">
+  <summary class:list={[type.label, "cursor-pointer select-none hover:text-foreground"]}>Where it's used ({uses.length})</summary>
+  <ul class="mt-3 max-h-96 overflow-y-auto border-t">
+    {
+      uses.map((use) => (
+        <li data-scope={use.scope} class:list={["grid gap-1 border-b py-3 md:grid-cols-2 md:gap-6", hide[use.scope]]}>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <a href={use.source} class="font-mono text-xs break-all text-foreground underline-offset-4 hover:text-primary hover:underline">
+              {use.file}:{use.line}
+            </a>
+            <span class={type.small}>{use.scope === "component" ? "Component" : "Demo"}</span>
+            {use.preview && (
+              <a href={use.preview.href} target="_blank" rel="noopener" class="text-sm text-primary underline-offset-4 hover:underline">
+                See it: {use.preview.label}
+              </a>
+            )}
+          </div>
+          <code class="font-mono text-xs break-words text-muted-foreground">{use.classes}</code>
+        </li>
+      ))
+    }
+  </ul>
+</details>

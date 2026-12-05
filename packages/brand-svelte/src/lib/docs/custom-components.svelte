@@ -26,7 +26,7 @@ type StatProps = ComponentProps<"div"> & { value: string; label: string }
 function Stat({ value, label, className, ...props }: StatProps) {
   return (
     <div data-slot="stat" className={cn("flex flex-col gap-1 bg-background p-6", className)} {...props}>
-      <span className="text-3xl font-medium tracking-tight">{value}</span>
+      <span className="text-section font-medium">{value}</span>
       <span className="text-sm text-muted-foreground">{label}</span>
     </div>
   )
@@ -39,7 +39,7 @@ export { Stat }`;
 	<div data-panel class="flex flex-col gap-4">
 		<Tag tone={good ? "success" : "destructive"}>{good ? "Do" : "Don't"}</Tag>
 		<div class="flex min-h-24 flex-col justify-center gap-3">{@render kids()}</div>
-		<p class="text-sm leading-relaxed text-muted-foreground">{caption}</p>
+		<p class="text-sm text-muted-foreground">{caption}</p>
 	</div>
 {/snippet}
 
@@ -67,9 +67,9 @@ export { Stat }`;
 
 {#snippet solidTags()}
 	<div class="flex flex-wrap gap-2">
-		<span class="inline-flex h-5 items-center rounded-4xl bg-green px-2 text-xs font-medium text-background">Shipped</span>
-		<span class="inline-flex h-5 items-center rounded-4xl bg-yellow px-2 text-xs font-medium text-background">In progress</span>
-		<span class="inline-flex h-5 items-center rounded-4xl bg-blue px-2 text-xs font-medium text-background">Planned</span>
+		<span class="inline-flex h-5 items-center rounded-pill bg-green px-2 text-xs font-medium text-background">Shipped</span>
+		<span class="inline-flex h-5 items-center rounded-pill bg-yellow px-2 text-xs font-medium text-background">In progress</span>
+		<span class="inline-flex h-5 items-center rounded-pill bg-blue px-2 text-xs font-medium text-background">Planned</span>
 	</div>
 {/snippet}
 
@@ -80,7 +80,7 @@ export { Stat }`;
 {/snippet}
 
 {#snippet loudNotice()}
-	<div class="rounded-lg bg-yellow/10 px-4 py-3 text-sm text-yellow dark:bg-yellow/20">
+	<div class="rounded-control bg-yellow/10 px-4 py-3 text-sm text-yellow dark:bg-yellow/20">
 		<p class="font-medium">Back up your settings first</p>
 		<p>Updating replaces the settings file. Your old one is kept as settings.old.</p>
 	</div>

@@ -29,7 +29,7 @@
 	<div class="grid w-full max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
 		{#each ["oxide-bloom", "liquid-ink", "woven-linen", "carbon-twill", "caustic-glass", "fibrous-paper"] as preset (preset)}
 			<figure class="space-y-2">
-				<ShaderMaterial {preset} rendering="image" class="aspect-[8/5] w-full rounded-sm" />
+				<ShaderMaterial {preset} rendering="image" class="aspect-[8/5] w-full rounded-control" />
 				<figcaption class="text-sm text-muted-foreground">{shaderLooks.find(look => look.id === preset)?.name}</figcaption>
 			</figure>
 		{/each}

@@ -59,11 +59,11 @@ const shelf = blogTopics.map((topic) => {
     <PageIntro class="max-w-2xl" title="Content-page blocks" lede="The blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the interactive landing pieces. The whole pages are the example pages; this page shows each block on its own." />
   </Container>
 
-  <Container size="wide" class="flex flex-col gap-14">
+  <Container size="wide" class="flex flex-col gap-16">
 
     <section id="piece-post-header" class="flex flex-col gap-8 border-t pt-8">
       <h2 class="text-lg font-medium">PostHeader</h2>
-      <div class="flex flex-col gap-10">
+      <div class="flex flex-col gap-12">
         <div class="flex flex-col gap-3">
           <Kicker>With a cover</Kicker>
           <PostHeader title="The example post, with its cover" lede="The title, this lede, the topic, date and reading time, the author, then the cover." date="September 18, 2026" readingTime="3 min read" topic="Engineering" author={{ name: "Acme", symbol: "Ac" }} cover={{ src: "/covers/example.svg", alt: "Example cover: a placeholder grid of rings", lineArt: true }} />
@@ -113,7 +113,7 @@ const shelf = blogTopics.map((topic) => {
     <section id="piece-pull-quote" class="flex flex-col gap-8 border-t pt-8">
       <h2 class="text-lg font-medium">PullQuote</h2>
       <div class="flex flex-col gap-6">
-        <p class="relative max-w-[46rem] leading-[1.8]">
+        <p class="relative max-w-[46rem] text-body">
           <PullQuote>Margin note, the default: above the paragraph on phones, out in the right margin on very wide screens.</PullQuote>
           AI is fast at prototyping and testing, but it gets some obvious things very wrong. I work through the core decisions myself and use AI to implement them.
         </p>

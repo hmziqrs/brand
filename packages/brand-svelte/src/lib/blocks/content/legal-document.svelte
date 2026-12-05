@@ -50,14 +50,14 @@
 		<div class="hidden min-w-0 lg:block">
 			<PostContents items={contents} variant="rail" numbered label={t.contents} class="sticky top-[calc(var(--nav-h,0px)+2rem)]" />
 		</div>
-		<div class="flex min-w-0 flex-col gap-10">
+		<div class="flex min-w-0 flex-col gap-12">
 			{#if doc.lede}<SummaryBox label={t.summary}>{doc.lede}</SummaryBox>{/if}
 			{#if doc.preamble && doc.preamble.length > 0}
 				<Prose size="page" data-slot="legal-document-preamble">
 					<RichBlocks blocks={doc.preamble} />
 				</Prose>
 			{/if}
-			<article class="flex min-w-0 flex-col gap-10">
+			<article class="flex min-w-0 flex-col gap-12">
 				{#each doc.sections as s, i (legalSectionId(doc, s))}
 					<LegalSection n={i + 1} title={s.title} headingId={legalSectionId(doc, s)}>
 						<Prose size="page">
@@ -90,7 +90,7 @@
 							href={doc.history}
 							target={external(doc.history) ? "_blank" : undefined}
 							rel={external(doc.history) ? "noopener noreferrer" : undefined}
-							class={cn("inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
+							class={cn("inline-flex items-center gap-1 rounded-control text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
 						>
 							Every change to this page
 							{#if external(doc.history)}<ArrowUpRight class="size-4" aria-hidden="true" />{/if}

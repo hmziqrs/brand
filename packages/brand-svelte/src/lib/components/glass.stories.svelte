@@ -21,9 +21,9 @@
 <Story name="Over a shader" asChild>
 	<div class="relative isolate grid min-h-[34rem] place-items-center overflow-hidden p-6">
 		<ShaderMaterial rendering="image" preset="copper-sweep" controls={false} class="absolute inset-0 -z-10" />
-		<Glass grain variant="smoke" class="flex w-full max-w-lg flex-col gap-4 p-8 sm:p-10">
-			<h2 class="text-3xl font-medium tracking-[-0.03em] text-balance">Copper, through frosted glass.</h2>
-			<p class="leading-relaxed text-muted-foreground">The material stays the picture. The panel only borrows its color, so the reading surface never has an edge in it.</p>
+		<Glass grain variant="smoke" class="flex w-full max-w-lg flex-col gap-4 p-8 sm:p-12">
+			<h2 class="text-section font-medium text-balance">Copper, through frosted glass.</h2>
+			<p class="text-body text-muted-foreground">The material stays the picture. The panel only borrows its color, so the reading surface never has an edge in it.</p>
 		</Glass>
 	</div>
 </Story>
@@ -35,7 +35,7 @@
 			{#each variants as v (v.variant)}
 				<Glass variant={v.variant} class="flex min-h-56 flex-col justify-end gap-2 p-6">
 					<h3 class="text-lg font-medium">{v.name}</h3>
-					<p class="text-sm leading-relaxed text-muted-foreground">{v.body}</p>
+					<p class="text-sm text-muted-foreground">{v.body}</p>
 				</Glass>
 			{/each}
 		</div>
@@ -46,8 +46,8 @@
 	<div class="relative isolate grid min-h-[30rem] items-center overflow-hidden p-6 md:p-12">
 		<Rings seed="glass" class="absolute top-1/2 right-0 -z-10 w-[46rem] max-w-none -translate-y-1/2" />
 		<Glass class="flex max-w-md flex-col gap-3 p-8">
-			<h2 class="text-2xl font-medium tracking-[-0.03em]">Rings behind glass.</h2>
-			<p class="leading-relaxed text-muted-foreground">Where the panel crosses the rings they soften into it, like looking through a window.</p>
+			<h2 class="text-section font-medium">Rings behind glass.</h2>
+			<p class="text-body text-muted-foreground">Where the panel crosses the rings they soften into it, like looking through a window.</p>
 		</Glass>
 	</div>
 </Story>

@@ -49,13 +49,13 @@
 						target={c.tab ? "_blank" : undefined}
 						rel={c.tab ? "noopener noreferrer" : undefined}
 						class={cn(
-							"group/channel relative isolate flex h-full min-h-[11rem] flex-col gap-2 overflow-hidden rounded-2xl p-6 no-underline sm:min-h-[13.5rem]",
+							"group/channel relative isolate flex h-full min-h-[11rem] flex-col gap-2 overflow-hidden rounded-card p-6 no-underline sm:min-h-[13.5rem]",
 							recipes.focusRing,
 							c.oxide ? "band-orange" : "ring-1 ring-foreground/10 transition-shadow hover:ring-primary/50 motion-reduce:transition-none",
 						)}
 					>
 						<span class="mb-auto flex items-start justify-between gap-3 pb-6 sm:pb-8">
-							<IconTile class={cn("rounded-lg", c.word ? "size-auto min-h-11 px-3" : "size-11")}>
+							<IconTile class={cn("rounded-control", c.word ? "size-auto min-h-11 px-3" : "size-11")}>
 								{#if c.logo}<BrandIcon icon={c.logo} class="size-5" />{:else if Icon}<Icon class="lucide size-5" />{:else if c.platform}<SocialIcon platform={c.platform} />{/if}
 							</IconTile>
 							<span class={cn("inline-flex items-center gap-1 group-hover/channel:text-foreground", recipes.type.small)}>
@@ -64,8 +64,8 @@
 								{#if c.tab}<span class="sr-only">(opens in a new tab)</span>{/if}
 							</span>
 						</span>
-						<span class="text-xl md:text-2xl leading-tight font-medium tracking-[-0.02em] text-foreground group-hover/channel:underline group-hover/channel:underline-offset-4">{c.name}</span>
-						{#if c.summary}<span class="text-base leading-snug text-muted-foreground">{c.summary}</span>{/if}
+						<span class="text-xl font-medium text-foreground group-hover/channel:underline group-hover/channel:underline-offset-4">{c.name}</span>
+						{#if c.summary}<span class="text-base text-muted-foreground">{c.summary}</span>{/if}
 						{#if c.handle}<span class="truncate text-sm text-foreground">{c.handle}</span>{/if}
 					</a>
 				</li>
@@ -81,7 +81,7 @@
 						rel={c.tab ? "noopener noreferrer" : undefined}
 						class={cn("col-span-3 grid grid-cols-subgrid items-center gap-y-1 border-b px-1 py-4 no-underline transition-colors hover:bg-muted motion-reduce:transition-none", recipes.focusRing)}
 					>
-						<span class={cn("row-span-3 grid h-10 min-w-10 place-items-center justify-self-start rounded-md border", c.word && "px-3")}>
+						<span class={cn("row-span-3 grid h-10 min-w-10 place-items-center justify-self-start rounded-control border", c.word && "px-3")}>
 							{#if c.logo}<BrandIcon icon={c.logo} class="size-4" />{:else if Icon}<Icon class="lucide size-4" />{:else if c.platform}<SocialIcon platform={c.platform} />{/if}
 						</span>
 						<b class="col-start-2 font-medium">{c.name}</b>

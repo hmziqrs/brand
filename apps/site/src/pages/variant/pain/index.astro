@@ -13,7 +13,7 @@ const pages = [
 <Site title="Pain and goal: brand by hmziq" description="Four versions of the landing page." closing={false}>
   <Container size="wide" class="py-24">
     <ol class="flex flex-col">
-      {pages.map(([page, note], i) => <li class="border-b border-foreground/10"><a href={`/variant/pain/${page}/`} class="block py-8 hover:text-primary"><span class="text-3xl font-medium">{i + 1}. {page}</span><span class="mt-2 block text-lg text-muted-foreground">{note}</span></a></li>)}
+      {pages.map(([page, note], i) => <li class="border-b border-foreground/10"><a href={`/variant/pain/${page}/`} class="block py-8 hover:text-primary"><span class="text-section font-medium">{i + 1}. {page}</span><span class="mt-2 block text-lg text-muted-foreground">{note}</span></a></li>)}
     </ol>
   </Container>
 </Site>

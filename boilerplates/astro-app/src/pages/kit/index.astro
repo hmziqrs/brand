@@ -25,9 +25,9 @@ const groups = [
     <PageIntro title="Every piece, in every state" lede="The Astro kit's gallery. It stands in for the Svelte kit's Storybook, which doesn't support Astro components." />
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {groups.map((group) => (
-        <a href={group.href} class="relative flex flex-col gap-3 overflow-hidden rounded-xl p-6 text-sm text-foreground ring-1 ring-foreground/10 no-underline transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
-          <h2 class="text-lg font-medium tracking-[-0.01em]">{group.title}</h2>
-          <p class="text-sm leading-relaxed text-muted-foreground">{group.body}</p>
+        <a href={group.href} class="relative flex flex-col gap-3 overflow-hidden rounded-card p-6 text-sm text-foreground ring-1 ring-foreground/10 no-underline transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
+          <h2 class="text-lg font-medium">{group.title}</h2>
+          <p class="text-sm text-muted-foreground">{group.body}</p>
         </a>
       ))}
     </div>

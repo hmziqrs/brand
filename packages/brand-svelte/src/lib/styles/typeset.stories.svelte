@@ -211,13 +211,13 @@ bun run registry:build</code></pre>
 		<article class="typeset typeset-docs">
 			<h2>Mix prose with application UI</h2>
 			<p>Typeset styles this paragraph as part of the surrounding document.</p>
-			<div class="not-typeset mt-6 rounded-lg border bg-muted p-4">
+			<div class="not-typeset mt-6 rounded-card border bg-muted p-4">
 				<p class="font-medium text-sm">Class-based opt-out</p>
 				<p class="mt-1 text-muted-foreground text-sm">
 					This entire subtree keeps its component-owned spacing and typography.
 				</p>
 			</div>
-			<div data-not-typeset class="mt-4 rounded-lg border bg-muted p-4">
+			<div data-not-typeset class="mt-4 rounded-card border bg-muted p-4">
 				<p class="font-medium text-sm">Attribute-based opt-out</p>
 				<div class="typeset mt-1 text-muted-foreground text-sm">
 					A nested typeset container stays opted out with the rest of this subtree.

@@ -18,12 +18,12 @@ const rest = "Template reference · relay.acme.test/providers";
 ---
 
 <div data-slot="templates-sketch" class="@container flex flex-col">
-  <div class="px-4 pt-4 pb-2 font-mono text-[clamp(9.5px,1.85cqw,11px)] leading-[1.5]">
+  <div class="px-4 pt-4 pb-2 font-mono text-[clamp(9.5px,1.85cqw,11px)]">
     <div class={cn(cols, "pb-2 font-sans text-[0.95em] font-medium text-foreground/65")}>
       <span>Template</span><span>Opus</span><span class="hidden @[30rem]:block">Sonnet</span><span>Haiku</span>
     </div>
     {rows.map((r) => (
-      <div role="presentation" data-spot={r.spot} class={cn(cols, "group/row -mx-2 cursor-default rounded-md border-t border-foreground/8 px-2 py-[0.45em] transition-colors duration-150 motion-reduce:transition-none data-[lit]:bg-primary/10")}>
+      <div role="presentation" data-spot={r.spot} class={cn(cols, "group/row -mx-2 cursor-default rounded-control border-t border-foreground/8 px-2 py-[0.45em] transition-colors duration-150 motion-reduce:transition-none data-[lit]:bg-primary/10")}>
         <span class="text-foreground [overflow-wrap:anywhere] group-data-[lit]/row:text-primary">{r.id}</span>
         <span class="text-foreground/85 [overflow-wrap:anywhere]">{r.opus}</span>
         <span class="hidden text-foreground/85 [overflow-wrap:anywhere] @[30rem]:block">{r.sonnet}</span>

@@ -47,7 +47,7 @@
 {/snippet}
 
 {#snippet page()}
-	<div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-16"><h1 class="max-w-xl text-5xl leading-[1.02] font-medium tracking-[-0.035em]">Data loading that stays out of the way.</h1><p class="max-w-lg text-lg text-muted-foreground">Open-source software made by one person.</p></div>
+	<div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-16"><h1 class="max-w-xl text-title font-medium">Data loading that stays out of the way.</h1><p class="max-w-lg text-lg text-muted-foreground">Open-source software made by one person.</p></div>
 {/snippet}
 
 <Story name="Plain" asChild>

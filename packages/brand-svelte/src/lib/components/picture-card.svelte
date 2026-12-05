@@ -43,14 +43,14 @@
 	const titles = {
 		md: type.item,
 		row: type.item,
-		lg: "text-[clamp(1.375rem,1.8vw,1.625rem)] leading-[1.15] font-medium text-balance",
+		lg: "text-xl font-medium text-balance",
 		xl: type.section,
 	};
 	const summaries = {
-		md: "line-clamp-3 text-base leading-relaxed text-muted-foreground",
-		row: "line-clamp-2 text-sm leading-relaxed text-muted-foreground",
-		lg: "max-w-[52ch] text-lg leading-relaxed text-muted-foreground",
-		xl: "max-w-[46ch] text-lg leading-relaxed text-muted-foreground",
+		md: "line-clamp-3 text-body text-muted-foreground",
+		row: "line-clamp-2 text-sm text-muted-foreground",
+		lg: "max-w-[52ch] text-lede text-muted-foreground",
+		xl: "max-w-[46ch] text-lede text-muted-foreground",
 	};
 	const titleClass = $derived(["text-foreground decoration-primary underline-offset-4 group-hover:underline", head && "group-hover:decoration-1", titles[size]].filter(Boolean).join(" "));
 </script>
@@ -62,9 +62,9 @@
 	data-line-art-host
 	class={cn(
 		"group flex min-w-0 flex-col gap-4 outline-none",
-		!hasPicture && "rounded-xl p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
-		split && (end ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-14" : "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14"),
-		row && hasPicture && "grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[9rem_minmax(0,1fr)]",
+		!hasPicture && "rounded-card p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+		split && (end ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center lg:gap-16" : "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-16"),
+		row && hasPicture && "grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-6 sm:grid-cols-[9rem_minmax(0,1fr)]",
 		row && hasPicture && end && "grid-cols-[minmax(0,1fr)_7rem] sm:grid-cols-[minmax(0,1fr)_9rem]",
 		className,
 	)}
@@ -73,7 +73,7 @@
 		<span
 			data-picture
 			class={cn(
-				"relative isolate block aspect-[16/10] overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50 motion-reduce:transition-none",
+				"relative isolate block aspect-[16/10] overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50 motion-reduce:transition-none",
 				(split || row) && end && "order-last",
 			)}
 		>
@@ -94,7 +94,7 @@
 			{#if tag}<Tag class="absolute bottom-3 left-3">{tag}</Tag>{/if}
 		</span>
 	{/if}
-	<span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-5" : "gap-3")}>
+	<span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-6" : "gap-3")}>
 		{@render head?.()}
 		<svelte:element this={as} class={titleClass}>{title}</svelte:element>
 		{#if summary}<span class={summaries[size]}>{summary}</span>{/if}

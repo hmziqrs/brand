@@ -81,7 +81,7 @@
 		<summary
 			bind:this={triggerRef}
 			class={cn(
-				"inline-flex h-8 cursor-pointer list-none items-center gap-2 rounded-md border px-3 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden",
+				"inline-flex h-8 cursor-pointer list-none items-center gap-2 rounded-control border px-3 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden",
 				active
 					? "rounded-r-none border-r-0 border-primary/60 bg-primary/10 text-primary hover:bg-primary/15"
 					: "border-border border-dashed text-muted-foreground hover:text-foreground",
@@ -91,7 +91,7 @@
 			<span class="truncate">{active ? summary : label}</span>
 		</summary>
 		<div
-			class="absolute top-full left-0 z-20 mt-2 w-52 rounded-lg border border-border bg-popover p-2 shadow-md max-sm:fixed max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:z-50 max-sm:mt-0 max-sm:w-auto"
+			class="absolute top-full left-0 z-20 mt-2 w-52 rounded-overlay border border-border bg-popover p-2 shadow-none max-sm:fixed max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:z-50 max-sm:mt-0 max-sm:w-auto"
 			data-filter-popover
 		>
 			{#if search}
@@ -100,7 +100,7 @@
 					aria-label={`Filter by ${label.toLowerCase()}`}
 					placeholder="Filter…"
 					bind:value={needle}
-					class="mb-2 h-8 w-full rounded-md border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+					class="mb-2 h-8 w-full rounded-control border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 				/>
 			{/if}
 			<div
@@ -112,7 +112,7 @@
 					<label
 						data-filter-option
 						data-value={option.value}
-						class="flex w-full cursor-default items-center gap-3 rounded-sm px-2 py-2 text-left text-sm outline-none transition-colors hover:bg-muted has-checked:bg-muted"
+						class="flex w-full cursor-default items-center gap-3 rounded-control px-2 py-2 text-left text-sm outline-none transition-colors hover:bg-muted has-checked:bg-muted"
 					>
 						{#if multiple}
 							<input
@@ -121,7 +121,7 @@
 								value={option.value}
 								checked={value.includes(option.value)}
 								onchange={(event) => change(option.value, event.currentTarget.checked)}
-								class="size-4 appearance-none rounded-[4px] border border-input bg-background shadow-xs outline-none checked:border-primary checked:bg-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+								class="size-4 appearance-none rounded-[25%] border border-input bg-background shadow-raised outline-none checked:border-primary checked:bg-primary focus-visible:ring-3 focus-visible:ring-ring/50"
 							/>
 						{:else}
 							<input
@@ -130,7 +130,7 @@
 								value={option.value}
 								checked={value.includes(option.value)}
 								onchange={() => change(option.value, true)}
-								class="size-4 appearance-none rounded-full border border-input bg-background shadow-xs outline-none checked:border-[5px] checked:border-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+								class="size-4 appearance-none rounded-full border border-input bg-background shadow-raised outline-none checked:border-[5px] checked:border-primary focus-visible:ring-3 focus-visible:ring-ring/50"
 							/>
 						{/if}
 						<span class="truncate">{option.label}</span>
@@ -144,7 +144,7 @@
 			<div class="border-t border-border p-2 pt-2">
 				<button
 					type="submit"
-					class="h-7 w-full rounded-md text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+					class="h-7 w-full rounded-control text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
 					onclick={() => closeAndFocusTrigger()}
 				>
 					Apply

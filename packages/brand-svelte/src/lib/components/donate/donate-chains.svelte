@@ -15,7 +15,7 @@
 					type="button"
 					aria-pressed={r.chain.id === state.route.chain.id}
 					onclick={() => (state.chainId = r.chain.id)}
-					class="inline-flex h-8 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted-foreground ring-1 ring-foreground/10 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-primary aria-pressed:ring-primary/60 motion-reduce:transition-none dark:aria-pressed:bg-primary/15"
+					class="inline-flex h-8 items-center gap-2 rounded-button px-3 text-sm font-medium text-muted-foreground ring-1 ring-foreground/10 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-primary aria-pressed:ring-primary/60 motion-reduce:transition-none dark:aria-pressed:bg-primary/15"
 				>
 					<BrandIcon icon={r.chain.icon} class="size-3" />
 					{r.chain.name}

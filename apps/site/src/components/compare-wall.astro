@@ -9,11 +9,11 @@ interface Props {
 }
 
 const { businesses } = Astro.props;
-const grid = "grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5";
+const grid = "grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-6";
 ---
 
 <div data-slot="compare-wall">
-  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
     <Segmented data-compare-switch label="Which sites the wall shows" value="before" options={[{ value: "before", label: "Before" }, { value: "after", label: "After" }]} />
     <span class="text-sm text-muted-foreground" aria-hidden="true">or drag the line</span>
   </div>

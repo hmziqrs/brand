@@ -79,15 +79,15 @@
 				onclick={() => (picked = i)}
 				onpointerenter={() => ((hovered = i), (spot = t.spot))}
 				onpointerleave={() => ((hovered = null), (spot = null))}
-				class="h-7 shrink-0 rounded-md px-3 font-mono text-xs whitespace-nowrap text-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
+				class="h-7 shrink-0 rounded-control px-3 font-mono text-xs whitespace-nowrap text-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
 			>{label(t)}</button>
 		{/each}
 	</div>
 	<div class="flex items-center gap-2 border-b border-foreground/10 px-4 py-2 font-mono text-xs">
-		<span class="rounded-sm bg-green/15 px-2 py-px text-xs font-medium text-green">GET</span>
+		<span class="inline-flex h-5 items-center rounded-control bg-green/15 px-2 py-0 text-xs font-medium text-green">GET</span>
 		<span class="min-w-0 truncate text-foreground">blog.hmziq.rs{tab.path}</span>
 	</div>
-	<div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${showing}`} class="relative h-[19rem] overflow-hidden px-4 py-4 font-mono text-xs leading-[1.7] sm:h-[20rem] sm:text-sm">
+	<div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${showing}`} class="relative h-[19rem] overflow-hidden px-4 py-4 font-mono text-xs sm:h-[20rem] sm:text-sm">
 		{#if tab.kind === 'md'}
 			{#each tab.path === '/readme.md' ? readme : post as line, i (i)}
 				{#if line === ''}<div class="h-[0.85em]"></div>
@@ -101,10 +101,10 @@
 			<p class="text-foreground/60">{'}'}</p>
 		{:else}
 			<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-sans">
-				<p class="text-base font-semibold tracking-[-0.01em] text-foreground">Hmziq blog API</p>
+				<p class="text-base font-semibold text-foreground">Hmziq blog API</p>
 				<span class="font-mono text-xs text-foreground/70">1.0.0 · OAS 3.1</span>
 			</div>
-			<p class="mt-2 font-sans text-sm leading-snug text-foreground/85">JSON API for Hmziq blog. All endpoints are statically generated at build time.</p>
+			<p class="mt-2 font-sans text-sm text-foreground/85">JSON API for Hmziq blog. All endpoints are statically generated at build time.</p>
 			<ul class="mt-3 flex flex-col gap-2">
 				{#each api as [path, what] (path)}
 					<li class="flex min-w-0 items-baseline gap-3">

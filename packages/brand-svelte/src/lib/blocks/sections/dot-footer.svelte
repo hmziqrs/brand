@@ -31,26 +31,26 @@
 <footer data-pointer-host data-slot="dot-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
 	<Container size="wide" class="pt-16">
 		<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-			<div class="flex flex-col gap-5">
-				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-sm text-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+			<div class="flex flex-col gap-6">
+				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
 					<Wordmark name={site} />
 					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 				</a>
-				<p class="max-w-[36ch] text-base leading-snug">{tagline}</p>
+				<p class="max-w-[36ch] text-base">{tagline}</p>
 				{#if status}<Tag tone="green" marker class="self-start">{status}</Tag>{/if}
 			</div>
 			<FooterColumns {columns} />
 		</div>
-		<FooterFamily {site} class="mt-14 border-t border-border pt-8" />
+		<FooterFamily {site} class="mt-16 border-t border-border pt-8" />
 	</Container>
 
-	<Container size="wide" class="mt-10">
+	<Container size="wide" class="mt-12">
 		<div class="border-t border-border pt-8">
 			<PixelName text={site} look="dots" pitch={9} min={5} cols={140} reach={130} class="aspect-[5.4/1]" />
 		</div>
 	</Container>
 
-	<Container size="wide" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 pb-10 font-mono text-xs">
+	<Container size="wide" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 pb-12 font-mono text-xs">
 		<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 		{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}
 	</Container>

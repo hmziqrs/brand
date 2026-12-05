@@ -19,7 +19,7 @@
 	const lines = $derived(tokenize(code, "svelte"));
 
 	const button =
-		"flex h-7 items-center gap-2 rounded-md px-3 text-xs font-bold text-muted-foreground transition-colors hover:bg-primary/14 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
+		"flex h-7 items-center gap-2 rounded-control px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-primary/14 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
 
 	function copy() {
 		navigator.clipboard?.writeText(code).then(
@@ -33,21 +33,21 @@
 </script>
 
 <section data-preview class={cn("flex flex-col", className)}>
-	<div class="mt-2 overflow-hidden rounded-[10px] border border-border bg-background shadow-[0_2px_5px_rgba(0,0,0,0.2)]">
+	<div class="mt-2 overflow-hidden rounded-card border border-border bg-background shadow-overlay">
 		{#if story}
 			<div class="flex h-10 items-center justify-between gap-4 border-b border-border px-4">
 				<span class="text-xs font-medium text-foreground">{story}</span>
-				<span class="rounded-md border border-border px-2 py-px font-mono text-xs leading-4 text-muted-foreground">
+				<span class="inline-flex h-5 items-center rounded-control border border-border px-2 py-0 font-mono text-xs text-muted-foreground">
 					svelte
 				</span>
 			</div>
 		{/if}
 		<div class="bg-background p-8 px-6"><div class="p-2">{@render children()}</div></div>
 		{#if open}
-			<pre class="overflow-x-auto p-5 font-mono text-sm leading-[19px] text-foreground"><code>{#each lines as line, i (i)}<CodeTokens {line} />{#if i < lines.length - 1}{"\n"}{/if}{/each}</code></pre>
+			<pre class="overflow-x-auto p-6 font-mono text-sm text-foreground"><code>{#each lines as line, i (i)}<CodeTokens {line} />{#if i < lines.length - 1}{"\n"}{/if}{/each}</code></pre>
 		{/if}
 	</div>
-	<div class="mb-5 flex h-10 items-center gap-2">
+	<div class="mb-6 flex h-10 items-center gap-2">
 		<button type="button" class={button} onclick={() => (open = !open)}>
 			<CodeXml class="lucide size-4" />
 			{open ? "Hide code" : "Show code"}
@@ -79,6 +79,7 @@
 <style>
 	section[data-preview] button:active {
 		color: var(--primary);
+		/* brand-check-ignore-next-line colors */
 		background-color: rgb(35 57 82);
 	}
 </style>

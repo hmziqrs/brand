@@ -47,19 +47,19 @@
 		</Container>
 	</div>
 
-	<Container size="wide" class="pt-14">
+	<Container size="wide" class="pt-16">
 		<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-			<div class="flex flex-col gap-5">
-				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-sm text-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+			<div class="flex flex-col gap-6">
+				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
 					<Wordmark name={site} />
 					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 				</a>
-				<p class="max-w-[34ch] text-base leading-snug">{tagline}</p>
+				<p class="max-w-[34ch] text-base">{tagline}</p>
 			</div>
 			<FooterColumns {columns} />
 		</div>
-		<FooterFamily {site} class="mt-14 border-t border-border pt-8" />
-		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 pb-10 text-sm">
+		<FooterFamily {site} class="mt-16 border-t border-border pt-8" />
+		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 pb-12 text-sm">
 			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 			{#if socials.length}<FooterSocials links={socials} />{/if}
 		</div>

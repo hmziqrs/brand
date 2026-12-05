@@ -17,7 +17,7 @@
 <legend
 	bind:this={ref}
 	data-slot="questionnaire-title"
-	class={cn("text-base font-semibold text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-5", className)}
+	class={cn("text-base font-semibold text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-6", className)}
 	{...restProps}
 >
 	{@render children?.()}

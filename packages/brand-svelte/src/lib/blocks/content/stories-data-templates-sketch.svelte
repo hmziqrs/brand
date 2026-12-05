@@ -18,7 +18,7 @@
 </script>
 
 <div data-slot="templates-sketch" class={cn('@container flex flex-col', className)}>
-	<div class="px-4 pt-4 pb-2 font-mono text-[clamp(9.5px,1.85cqw,11px)] leading-[1.5]">
+	<div class="px-4 pt-4 pb-2 font-mono text-[clamp(9.5px,1.85cqw,11px)]">
 		<div class={cn(cols, 'pb-2 text-[0.85em] text-foreground/65')}>
 			<span>Template</span><span>Opus</span><span class="hidden @[30rem]:block">Sonnet</span><span>Haiku</span>
 		</div>
@@ -26,7 +26,7 @@
 			{@const lit = spot === r.spot}
 			<div
 				role="presentation"
-				class={cn(cols, '-mx-2 cursor-default rounded-md border-t border-foreground/8 px-2 py-[0.45em] transition-colors duration-150 motion-reduce:transition-none', lit && 'bg-primary/10')}
+				class={cn(cols, '-mx-2 cursor-default rounded-control border-t border-foreground/8 px-2 py-[0.45em] transition-colors duration-150 motion-reduce:transition-none', lit && 'bg-primary/10')}
 				onpointerenter={() => (spot = r.spot)}
 				onpointerleave={() => (spot = null)}
 			>

@@ -47,10 +47,10 @@
 	const items = $derived(tocProp ?? sections.map((s) => ({ id: s.id, label: s.title })));
 	const picture = $derived(Boolean(post.cover || post.art));
 	const legacy = $derived(Boolean(intro) || Boolean(tldr) || sections.length > 0);
-	const para = "text-base leading-[1.75] text-foreground";
+	const para = "text-base text-foreground";
 </script>
 
-<article data-slot="post-article" class={cn(!newsletter && "pb-28 md:pb-36", className)}>
+<article data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
 	<div data-post-stage>
 		<PostHeader
 			width={header.width ?? "wide"}
@@ -68,16 +68,16 @@
 			{tags}
 			cover={post.cover}
 			art={post.art}
-			class="pt-10 md:pt-16"
+			class="pt-12 md:pt-16"
 		/>
 
-		<Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-14 lg:mt-16")} rule={!picture}>
+		<Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
 			<div class={recipes.rail}>
 				<aside class="hidden lg:block">
 					{#if items.length > 0}<PostContents {items} variant="rail" />{/if}
 				</aside>
 				<div class="min-w-0">
-					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-10 lg:hidden" />{/if}
+					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-12 lg:hidden" />{/if}
 					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
 					{#if legacy}
 						<div class={recipes.measure}>
@@ -86,12 +86,12 @@
 								<SummaryBox label="TL;DR" class="mt-8 text-base text-foreground">{tldr}</SummaryBox>
 							{/if}
 							{#each sections as s (s.id)}
-								<h2 id={s.id} class="mt-14 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-3xl leading-tight font-medium text-balance text-foreground">{s.title}</h2>
+								<h2 id={s.id} class="mt-16 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-section font-medium text-balance text-foreground">{s.title}</h2>
 								{#each s.blocks as b, i (i)}
 									{#if b.kind === "p"}
-										<p class={cn(para, "mt-5")}>{b.text}</p>
+										<p class={cn(para, "mt-6")}>{b.text}</p>
 									{:else if b.kind === "list"}
-										<ul class={cn(para, "mt-5 flex flex-col gap-2")}>
+										<ul class={cn(para, "mt-6 flex flex-col gap-2")}>
 											{#each b.items as li (li)}<li class="flex gap-3"><Marker class="mt-[0.6em] text-primary" />{li}</li>{/each}
 										</ul>
 									{:else if b.kind === "code"}
@@ -101,7 +101,7 @@
 											{#each b.items as l (l.label)}
 												<li class="border-b border-border">
 													<a href={l.href} target="_blank" rel="noopener noreferrer" class={cn("group flex items-start gap-4 py-4", recipes.focusRing)}>
-														<span class="min-w-0 flex-1 text-base leading-snug">
+														<span class="min-w-0 flex-1 text-base">
 															<span class="font-medium text-foreground underline decoration-primary/50 underline-offset-4 group-hover:decoration-primary">{l.label}</span>
 															<span class="text-muted-foreground">{`: ${l.text}`}</span>
 														</span>
@@ -111,15 +111,15 @@
 											{/each}
 										</ul>
 									{/if}
-									{#if quote && s.id === quote.section && i === quote.after}<PullQuote variant="oxide" repeated class="my-10 lg:-mx-10">{quote.text}</PullQuote>{/if}
+									{#if quote && s.id === quote.section && i === quote.after}<PullQuote variant="oxide" repeated class="my-12 lg:-mx-12">{quote.text}</PullQuote>{/if}
 								{/each}
 							{/each}
 						</div>
 					{/if}
 					<div class={recipes.measure}>
 						{#if share}<ShareBar {url} title={post.title} class="mt-16" />{/if}
-						{#if author}<Byline {author} class="mt-10 border-t border-border pt-8" />{/if}
-						{#if back}<BackLink href={back.href} label={back.label} class={author ? "mt-8" : "mt-10"} />{/if}
+						{#if author}<Byline {author} class="mt-12 border-t border-border pt-8" />{/if}
+						{#if back}<BackLink href={back.href} label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
 					</div>
 				</div>
 			</div>

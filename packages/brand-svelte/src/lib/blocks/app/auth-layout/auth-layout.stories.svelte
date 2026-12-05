@@ -17,7 +17,7 @@
 </script>
 
 {#snippet brand()}
-	<a href="/" aria-label="Sightline home" class="focus-visible:ring-3 focus-visible:ring-ring/50 rounded-sm outline-none">
+	<a href="/" aria-label="Sightline home" class="focus-visible:ring-3 focus-visible:ring-ring/50 rounded-control outline-none">
 		<Wordmark name="Sightline" class="text-lg" />
 	</a>
 {/snippet}

@@ -38,12 +38,12 @@
 </script>
 
 <Story name="Stacked bars" asChild>
-	<div class="flex w-96 flex-col gap-3 rounded-xl border bg-card p-5">
+	<div class="flex w-96 flex-col gap-3 rounded-card border bg-card p-6">
 		<div class="flex items-baseline justify-between text-sm"><span class="text-muted-foreground">Traffic</span><span class="font-mono tabular-nums">{hovered === undefined ? "—" : bars[hovered].reduce((a, b) => a + b)}k</span></div>
 		<div class="flex h-40 items-end gap-3">
 			{#each bars as stack, i (i)}
 				<button aria-label={`Month ${i + 1}`} onpointerenter={() => (hovered = i)} class="flex h-full flex-1 flex-col-reverse gap-1 {hovered === undefined || hovered === i ? '' : 'opacity-40'}">
-					{#each stack as v, j (j)}<span class="rounded-sm {['bg-primary', 'bg-primary/60', 'bg-primary/30'][j]}" style:height={`${v}%`}></span>{/each}
+					{#each stack as v, j (j)}<span class="rounded-control {['bg-primary', 'bg-primary/60', 'bg-primary/30'][j]}" style:height={`${v}%`}></span>{/each}
 				</button>
 			{/each}
 		</div>
@@ -52,16 +52,16 @@
 </Story>
 
 <Story name="Heat map" asChild>
-	<div class="flex flex-col gap-2 rounded-xl border bg-card p-4">
+	<div class="flex flex-col gap-2 rounded-card border bg-card p-4">
 		<div class="grid grid-flow-col grid-rows-7 gap-1">
-			{#each weeks as v, i (i)}<span class="size-3 rounded-[3px] {['bg-muted', 'bg-primary/20', 'bg-primary/40', 'bg-primary/70', 'bg-primary'][v]}"></span>{/each}
+			{#each weeks as v, i (i)}<span class="size-3 rounded-[25%] {['bg-muted', 'bg-primary/20', 'bg-primary/40', 'bg-primary/70', 'bg-primary'][v]}"></span>{/each}
 		</div>
-		<div class="flex items-center justify-end gap-1 text-xs text-muted-foreground">Less{#each ["bg-muted", "bg-primary/20", "bg-primary/40", "bg-primary/70", "bg-primary"] as c (c)}<span class="size-3 rounded-[3px] {c}"></span>{/each}More</div>
+		<div class="flex items-center justify-end gap-1 text-xs text-muted-foreground">Less{#each ["bg-muted", "bg-primary/20", "bg-primary/40", "bg-primary/70", "bg-primary"] as c (c)}<span class="size-3 rounded-[25%] {c}"></span>{/each}More</div>
 	</div>
 </Story>
 
 <Story name="Heart rate" asChild>
-	<div class="flex w-80 flex-col gap-2 rounded-xl border bg-card p-4">
+	<div class="flex w-80 flex-col gap-2 rounded-card border bg-card p-4">
 		<div class="flex items-center gap-2 text-sm"><HeartPulse class="lucide size-4 text-primary" /><span class="text-muted-foreground">Heart rate</span><span class="ml-auto font-mono text-xl font-semibold tabular-nums">72<span class="text-xs text-muted-foreground"> bpm</span></span></div>
 		<svg viewBox="0 0 190 60" class="h-16 w-full" preserveAspectRatio="none">
 			<polyline points={pulse.map((y, i) => `${i * 10},${y * 0.6}`).join(" ")} class="fill-none stroke-primary" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
@@ -82,10 +82,10 @@
 </Story>
 
 <Story name="Profile card" asChild>
-	<div class="w-80 overflow-hidden rounded-xl border bg-card">
+	<div class="w-80 overflow-hidden rounded-card border bg-card">
 		<div class="h-16 bg-gradient-to-r from-primary/40 to-primary/10"></div>
 		<div class="flex flex-col gap-3 px-4 pb-4">
-			<span class="-mt-7 grid size-14 place-items-center rounded-full border-4 border-card bg-primary text-lg font-semibold text-primary-foreground">AL</span>
+			<span class="-mt-8 grid size-14 place-items-center rounded-full border-4 border-card bg-primary text-lg font-semibold text-primary-foreground">AL</span>
 			<div><p class="font-medium">Ada Lovelace</p><p class="text-sm text-muted-foreground">@ada · Engines and notes</p></div>
 			<div class="flex gap-4 text-sm"><span><b>1,204</b> <span class="text-muted-foreground">following</span></span><span><b>48k</b> <span class="text-muted-foreground">followers</span></span></div>
 			<Button size="sm" class="w-full">Follow</Button>
@@ -95,7 +95,7 @@
 
 {#snippet node(id: string, label: string, children?: [string, string][])}
 	<li>
-		<button onclick={() => children && toggle(id)} class="flex w-full items-center gap-2 rounded-md px-2 py-1 hover:bg-muted/60">
+		<button onclick={() => children && toggle(id)} class="flex w-full items-center gap-2 rounded-control px-2 py-1 hover:bg-muted/60">
 			{#if children}<ChevronRight class="lucide size-4 text-muted-foreground {open.includes(id) ? 'rotate-90' : ''}" /><Folder class="lucide size-4 text-primary" />{:else}<span class="w-4"></span><FileCode class="lucide size-4 text-muted-foreground" />{/if}
 			{label}
 		</button>
@@ -106,7 +106,7 @@
 {/snippet}
 
 <Story name="Tree view" asChild>
-	<ul class="w-64 rounded-xl border bg-card p-2 font-mono text-sm">
+	<ul class="w-64 rounded-card border bg-card p-2 font-mono text-sm">
 		{@render node("src", "src", [["blocks", "blocks"], ["app.css", "app.css"], ["index.ts", "index.ts"]])}
 		{@render node("blocks", "blocks", [["hero", "hero.svelte"], ["footer", "footer.svelte"]])}
 	</ul>
@@ -128,18 +128,18 @@
 </Story>
 
 <Story name="World clock" asChild>
-	<div class="flex w-80 flex-col divide-y rounded-xl border bg-card">
+	<div class="flex w-80 flex-col divide-y rounded-card border bg-card">
 		{#each [["Lahore", "+5", "21:40", "Tonight"], ["London", "+0", "16:40", "Today"], ["San Francisco", "−8", "08:40", "Today"]] as [city, off, time, day] (city)}
 			<div class="flex items-center justify-between px-4 py-3">
 				<div><p class="text-sm font-medium">{city}</p><p class="text-xs text-muted-foreground">{day}, UTC{off}</p></div>
-				<span class="font-mono text-2xl tabular-nums">{time}</span>
+				<span class="font-mono text-xl tabular-nums">{time}</span>
 			</div>
 		{/each}
 	</div>
 </Story>
 
 <Story name="Billing card" asChild>
-	<div class="flex w-96 flex-col gap-4 rounded-xl border bg-card p-5">
+	<div class="flex w-96 flex-col gap-4 rounded-card border bg-card p-6">
 		<div class="flex items-center justify-between">
 			<span class="font-medium">Plan</span>
 			<button onclick={() => (yearly = !yearly)} class="flex rounded-full border p-1 text-xs">
@@ -147,7 +147,7 @@
 			</button>
 		</div>
 		{#each [["starter", "Starter", 0], ["pro", "Pro", 24], ["team", "Team", 64]] as const as [id, name, price] (id)}
-			<button onclick={() => (plan = id)} class="flex items-center gap-3 rounded-lg border p-3 text-left {plan === id ? 'border-primary bg-primary/5' : 'hover:bg-muted/60'}">
+			<button onclick={() => (plan = id)} class="flex items-center gap-3 rounded-control border p-3 text-left {plan === id ? 'border-primary bg-primary/5' : 'hover:bg-muted/60'}">
 				<span class="grid size-4 place-items-center rounded-full border {plan === id ? 'border-primary' : ''}">{#if plan === id}<span class="size-2 rounded-full bg-primary"></span>{/if}</span>
 				<span class="flex-1 text-sm font-medium">{name}</span>
 				<span class="font-mono text-sm tabular-nums">${yearly ? Math.round(price * 0.8) : price}<span class="text-muted-foreground">/mo</span></span>
@@ -158,7 +158,7 @@
 </Story>
 
 <Story name="Price flow" asChild>
-	<div class="flex w-80 flex-col gap-2 rounded-xl border bg-card p-5 text-sm">
+	<div class="flex w-80 flex-col gap-2 rounded-card border bg-card p-6 text-sm">
 		{#each [["Pro plan × 3 seats", "$72.00"], ["Annual discount", "−$14.40"], ["Tax", "$4.61"]] as [k, v] (k)}
 			<div class="flex justify-between"><span class="text-muted-foreground">{k}</span><span class="font-mono tabular-nums">{v}</span></div>
 		{/each}
@@ -168,9 +168,9 @@
 </Story>
 
 <Story name="Ticket" asChild>
-	<div class="flex w-96 overflow-hidden rounded-xl border bg-card">
+	<div class="flex w-96 overflow-hidden rounded-card border bg-card">
 		<div class="flex flex-1 flex-col gap-3 p-4">
-			<div class="flex items-center justify-between font-mono text-2xl font-semibold"><span>LHE</span><Plane class="lucide size-5 text-primary" /><span>LHR</span></div>
+			<div class="flex items-center justify-between font-mono text-xl font-semibold"><span>LHE</span><Plane class="lucide size-5 text-primary" /><span>LHR</span></div>
 			<div class="flex justify-between text-xs text-muted-foreground"><span>Lahore · 03:15</span><span>London · 08:40</span></div>
 			<div class="grid grid-cols-3 text-xs"><span><span class="block text-muted-foreground">Gate</span>B12</span><span><span class="block text-muted-foreground">Seat</span>14A</span><span><span class="block text-muted-foreground">Group</span>2</span></div>
 		</div>
@@ -184,8 +184,8 @@
 <Story name="Activity stack" asChild>
 	<div class="flex w-80 flex-col gap-2">
 		{#each [["Deploy finished", "hmziq.dev · 2m", MapPin], ["New sign-up", "linus@… · 9m", Mail], ["Build failed", "lab · 1h", FileCode]] as const as [title, meta, Icon], i (title)}
-			<div class="flex items-center gap-3 rounded-xl border bg-card p-3" style:opacity={1 - i * 0.1}>
-				<span class="grid size-8 place-items-center rounded-lg bg-muted"><Icon class="lucide size-4" /></span>
+			<div class="flex items-center gap-3 rounded-card border bg-card p-3" style:opacity={1 - i * 0.1}>
+				<span class="grid size-8 place-items-center rounded-control bg-muted"><Icon class="lucide size-4" /></span>
 				<div class="text-sm"><p class="font-medium">{title}</p><p class="text-xs text-muted-foreground">{meta}</p></div>
 			</div>
 		{/each}

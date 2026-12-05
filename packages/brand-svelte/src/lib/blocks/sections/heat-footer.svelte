@@ -35,18 +35,18 @@
 <footer data-slot="heat-footer" class={cn("relative overflow-hidden border-t border-border bg-background text-foreground", className)}>
 	<Container size="wide" class="pt-16">
 		<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-			<div class="flex flex-col gap-5">
-				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-sm text-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+			<div class="flex flex-col gap-6">
+				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
 					<Wordmark name={site} />
 					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
 				</a>
-				<p class="max-w-[34ch] text-base leading-snug">{tagline}</p>
+				<p class="max-w-[34ch] text-base">{tagline}</p>
 				{#if command}<CommandBox {command} class="w-full max-w-sm bg-background" />{/if}
 				{#if status}<Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>{/if}
 			</div>
 			<FooterColumns {columns} />
 		</div>
-		<FooterFamily {site} class="mt-14 border-t border-border pt-8" />
+		<FooterFamily {site} class="mt-16 border-t border-border pt-8" />
 	</Container>
 
 	<div class="relative mt-6">

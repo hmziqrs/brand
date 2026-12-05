@@ -12,6 +12,6 @@
 <Story name="Default" asChild>
 	<section class="relative isolate flex min-h-[30rem] items-center justify-center overflow-hidden px-6 text-center">
 		<RingField class="-z-10" />
-		<h2 class="max-w-[16ch] text-5xl leading-[0.95] font-semibold tracking-[-0.045em]">Rings drift against the pointer.</h2>
+		<h2 class="max-w-[16ch] text-title font-semibold">Rings drift against the pointer.</h2>
 	</section>
 </Story>

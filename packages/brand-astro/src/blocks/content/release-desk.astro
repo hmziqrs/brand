@@ -33,8 +33,8 @@ const folds = Math.max(0, releases.length - open);
     </DragWindow>
   </ProductHero>
 
-  <Container size="wide" class="mt-14 md:mt-20">
-    {numbers && <BigNumbers items={numbers} class="mb-16 md:mb-20" />}
+  <Container size="wide" class="mt-16 md:mt-24">
+    {numbers && <BigNumbers items={numbers} class="mb-16 md:mb-24" />}
     {filters && <ReleaseFilters releases={releases} folds={folds} search={search} />}
 
     <ol class={cn(filters ? "mt-8" : "mt-0")}>
@@ -53,7 +53,7 @@ const folds = Math.max(0, releases.length - open);
               <ReleaseHead release={r} level={top ? 2 : 3} longDate class="md:flex-col md:items-start md:gap-2" />
             </div>
             <div class="min-w-0">
-              {r.title && <p class="text-xl leading-snug font-medium tracking-[-0.02em] text-balance text-foreground md:text-2xl">{r.title}</p>}
+              {r.title && <p class="text-xl font-medium text-balance text-foreground">{r.title}</p>}
               <ReleaseNotes release={r} variant={folded ? "summary" : "grouped"} full={r} spots={top ? spots : undefined} class={r.title ? undefined : "mt-0"} />
             </div>
           </li>
@@ -64,7 +64,7 @@ const folds = Math.max(0, releases.length - open);
 
     {
       links && links.length > 0 && (
-        <div class="flex flex-wrap gap-3 border-t border-border pt-10">
+        <div class="flex flex-wrap gap-3 border-t border-border pt-12">
           {links.map((l, i) => (
             <ButtonLink href={l.href} size="lg" variant={i ? "outline" : undefined} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}>
               {l.label}

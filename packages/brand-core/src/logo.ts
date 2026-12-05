@@ -190,9 +190,13 @@ export function ingotScrim(material: string): { center: number; edge: number } {
  * an ingot shows. Marks at 24px and under wear it instead of the texture (BRAND.md).
  */
 const ingotToneByMaterial: Record<string, string> = {
+  // brand-check-ignore-next-line colors
   "copper-sweep": "rgb(185 112 66)",
+  // brand-check-ignore-next-line colors
   "brushed-alloy": "rgb(53 53 51)",
+  // brand-check-ignore-next-line colors
   "oxide-bloom": "rgb(132 80 48)",
+  // brand-check-ignore-next-line colors
   "carbon-twill": "rgb(23 23 23)",
 }
 
@@ -200,6 +204,7 @@ const ingotToneByMaterial: Record<string, string> = {
 export const INGOT_FLAT_MAX = 24
 
 /** A material's flat tone, for marks too small to show its texture. */
+// brand-check-ignore-next-line colors
 export const ingotTone = (material: string): string => ingotToneByMaterial[material] ?? "rgb(64 64 64)"
 
 /**
@@ -221,8 +226,10 @@ export function ingotStyle(material: string, src: string | undefined, size = 20)
         backgroundSize: "100% 100%, auto 182%",
         backgroundPosition: "0 0, 0% 0%",
         backgroundRepeat: "no-repeat",
+        // brand-check-ignore-next-line colors
         backgroundColor: "rgb(10 10 10)",
       }
+  // brand-check-ignore-next-line colors
   styles.color = "rgb(250 250 250)"
   styles.boxShadow = "inset 1px 1px 0 rgb(255 255 255 / 0.26), inset -1px -1px 0 rgb(0 0 0 / 0.42)"
   if (size > 20) {

@@ -36,12 +36,12 @@
 </script>
 
 <div data-slot="settings-sketch" class={cn('flex flex-col', className)}>
-	<div class="min-w-0 overflow-x-auto py-3 font-mono text-xs leading-[1.7] sm:text-sm">
+	<div class="min-w-0 overflow-x-auto py-3 font-mono text-xs sm:text-sm">
 		<ol class="w-max min-w-full">
 			{#each lines as l, i (i)}
 				{@const lit = !!l.spot && spot === l.spot}
 				<li
-					class={cn('flex pr-5 transition-colors duration-150 motion-reduce:transition-none', l.spot && 'cursor-default', lit ? 'bg-primary/12' : l.add && 'bg-primary/5')}
+					class={cn('flex pr-6 transition-colors duration-150 motion-reduce:transition-none', l.spot && 'cursor-default', lit ? 'bg-primary/12' : l.add && 'bg-primary/5')}
 					onpointerenter={l.spot ? () => (spot = l.spot ?? null) : undefined}
 					onpointerleave={l.spot ? () => (spot = null) : undefined}
 				>

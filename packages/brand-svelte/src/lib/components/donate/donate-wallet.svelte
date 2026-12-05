@@ -109,11 +109,11 @@
 						disabled={busy}
 						onclick={() => (walletId = w.id)}
 						class={cn(
-							"inline-flex h-8 items-center gap-2 rounded-lg px-3 text-sm font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 disabled:opacity-50 motion-reduce:transition-none",
+							"inline-flex h-8 items-center gap-2 rounded-control px-3 text-sm font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 disabled:opacity-50 motion-reduce:transition-none",
 							w.id === wallet.id && "text-primary ring-primary/70",
 						)}
 					>
-						{#if w.icon}<img src={w.icon} alt="" class="size-4 rounded-[4px]" />{:else}<Wallet class="lucide size-4" />{/if}
+						{#if w.icon}<img src={w.icon} alt="" class="size-4 rounded-[25%]" />{:else}<Wallet class="lucide size-4" />{/if}
 						{w.name}
 					</button>
 				{/each}
@@ -123,7 +123,7 @@
 			{@const step = status.step}
 			{@const hash = status.hash}
 			{@const at = steps.findIndex((s) => s.id === step)}
-			<div class="flex flex-col gap-3 rounded-xl p-4 ring-1 ring-foreground/10" aria-live="polite">
+			<div class="flex flex-col gap-3 rounded-card p-4 ring-1 ring-foreground/10" aria-live="polite">
 				<ol class="flex flex-col gap-2">
 					{#each steps as s, i (s.id)}
 						<li class={cn("flex items-center gap-3 text-sm", i > at && "text-muted-foreground", i === at && "font-medium")}>
@@ -136,7 +136,7 @@
 				{#if hash}<div>{@render explorerLink(hash)}</div>{/if}
 			</div>
 		{:else if status.kind === "sent"}
-			<div class="flex flex-col gap-3 rounded-xl p-4 ring-1 ring-success/40" aria-live="polite">
+			<div class="flex flex-col gap-3 rounded-card p-4 ring-1 ring-success/40" aria-live="polite">
 				<p class="flex items-center gap-3 text-sm font-medium"><Marker filled class="text-success" />Sent {status.amount} {coin.ticker} on {route.chain.name}. Thank you!</p>
 				{#if status.confirmed === undefined}
 					<p class="text-sm text-foreground/75">{family === "bitcoin" ? "Bitcoin takes about 10 minutes to include it." : `${route.chain.name} hasn't included it yet; the explorer shows when it does.`}</p>

@@ -11,7 +11,7 @@ interface Props extends SearchBoxProps {
 const { label, value, name, class: className } = Astro.props;
 ---
 
-<InputGroup.Root class={cn("h-10 w-full max-w-[26rem] rounded-md shadow-none dark:bg-transparent", className)}>
+<InputGroup.Root class={cn("h-10 w-full max-w-[26rem] rounded-control shadow-none dark:bg-transparent", className)}>
   <InputGroup.Addon align="inline-start" class="py-2 pl-2">
     <Search />
   </InputGroup.Addon>

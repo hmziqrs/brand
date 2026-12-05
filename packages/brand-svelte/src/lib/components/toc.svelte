@@ -18,7 +18,7 @@
 			<a
 				href={`#${item.id}`}
 				aria-current={on ? "location" : undefined}
-				class={cn("flex items-center gap-2 rounded-sm py-1 no-underline transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", on ? "text-foreground" : "text-muted-foreground")}
+				class={cn("flex items-center gap-2 rounded-control py-1 no-underline transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", on ? "text-foreground" : "text-muted-foreground")}
 			>
 				{#if numbered}
 					<span class="min-w-7 text-xs font-medium tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>

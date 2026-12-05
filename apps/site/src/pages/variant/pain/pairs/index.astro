@@ -38,8 +38,9 @@ const pairs: Business[] = ["plumbing", "bread", "dog walking", "gardening"];
   }
   .side-head {
     padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+    /* brand-check-ignore-next-line scale */
     font-size: clamp(1.6rem, 4.4vw, 3.5rem);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     letter-spacing: -0.035em;
     line-height: 1.04;
   }
@@ -47,8 +48,9 @@ const pairs: Business[] = ["plumbing", "bread", "dog walking", "gardening"];
     display: block;
     margin-top: 0.8rem;
     color: var(--muted-foreground);
+    /* brand-check-ignore-next-line scale */
     font-size: clamp(15px, 1.4vw, 20px);
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
     letter-spacing: 0;
     line-height: 1.4;
   }

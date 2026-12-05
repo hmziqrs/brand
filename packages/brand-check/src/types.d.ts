@@ -1,4 +1,4 @@
-export type SourceRule = "colors" | "motion" | "labels" | "scale"
+export type SourceRule = "colors" | "motion" | "labels" | "scale" | "scale-names" | "classes"
 export type HtmlRule = "above-h1" | "labels"
 export type Rule = SourceRule | HtmlRule
 
@@ -25,6 +25,13 @@ export interface SourceOptions {
   exempt?: readonly string[] | ((file: string) => boolean)
   /** Base for relative roots and globs. Default `process.cwd()`. */
   cwd?: string
+  /**
+   * The site's Tailwind entry stylesheet (or several, imported in order). Required by the `classes` rule,
+   * which runs by default only when this is set. Tailwind v4 must resolve from the first one.
+   */
+  stylesheet?: string | readonly string[]
+  /** More folders or files whose CSS selectors count as defined classes for the `classes` rule. */
+  defines?: readonly string[]
 }
 
 export interface HtmlOptions {

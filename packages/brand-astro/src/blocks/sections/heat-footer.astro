@@ -24,12 +24,12 @@ const credit = creditProp === false ? false : siteConfig.credit;
 <footer data-slot="heat-footer" class={cn("relative overflow-hidden border-t border-border bg-background text-foreground", className)}>
   <Container size="wide" class="pt-16">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <div class="flex flex-col gap-5">
-        <a href={href} class="inline-flex items-baseline gap-2 self-start rounded-sm text-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+      <div class="flex flex-col gap-6">
+        <a href={href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           <Wordmark name={site} />
           {maker && <span class="text-base text-foreground/80">{maker}</span>}
         </a>
-        <p class="max-w-[34ch] text-base leading-snug">{tagline}</p>
+        <p class="max-w-[34ch] text-base">{tagline}</p>
         {command && <CommandBox command={command} class="w-full max-w-sm bg-background" />}
         {
           status && (
@@ -39,7 +39,7 @@ const credit = creditProp === false ? false : siteConfig.credit;
       </div>
       <FooterColumns columns={columns} />
     </div>
-    <FooterFamily site={site} class="mt-14 border-t border-border pt-8" />
+    <FooterFamily site={site} class="mt-16 border-t border-border pt-8" />
   </Container>
 
   <div class="relative mt-6">

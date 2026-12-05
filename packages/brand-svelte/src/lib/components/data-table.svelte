@@ -21,7 +21,7 @@
 	const washed = $derived(accentColumn ?? columns.length - 1);
 </script>
 
-<div data-slot="data-table" class={cn(accent && "overflow-hidden rounded-xl border", className)}>
+<div data-slot="data-table" class={cn(accent && "overflow-hidden rounded-card border", className)}>
 	<Table.Root class="text-sm">
 		<Table.Header class={cn(!accent && "[&_tr]:border-foreground")}>
 			<Table.Row class="hover:bg-transparent">
@@ -38,7 +38,7 @@
 					{#each row as cell, i (i)}
 						<Table.Cell
 							class={cn(
-								"py-3 align-top leading-relaxed",
+								"py-3 align-top",
 								accent ? "px-4" : "px-3",
 								accent && i === washed && "bg-primary/7",
 								i < names ? "whitespace-nowrap text-foreground" : "min-w-36 whitespace-normal text-muted-foreground",

@@ -31,7 +31,7 @@
 	{#if back}
 		<a
 			href={back.href}
-			class="inline-flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+			class="inline-flex w-fit items-center gap-2 rounded-control text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
 		>
 			<ArrowLeft class="lucide size-4" />
 			{back.label}
@@ -47,7 +47,7 @@
 							<a
 								href={crumb.href}
 								data-slot="breadcrumb-link"
-								class="rounded-sm outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+								class="rounded-control outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
 							>
 								{crumb.label}
 							</a>
@@ -69,7 +69,7 @@
 
 	<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 		<div class="min-w-0">
-			<h1 class="text-2xl font-medium tracking-tight">
+			<h1 class="text-xl font-medium">
 				{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 			</h1>
 			{#if description}

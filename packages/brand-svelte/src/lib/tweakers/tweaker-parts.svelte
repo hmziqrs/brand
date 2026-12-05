@@ -101,7 +101,7 @@
 </script>
 
 {#snippet TweakerPage({ preview, children }: TweakerPageProps)}
-	<div class="grid gap-10 p-4 lg:h-dvh lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-0 lg:p-0">
+	<div class="grid gap-12 p-4 lg:h-dvh lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-0 lg:p-0">
 		<div class="min-w-0 lg:overflow-y-auto lg:p-8">{@render preview()}</div>
 		<div class="flex flex-col gap-8 lg:overflow-y-auto lg:border-l lg:p-8">{@render children()}</div>
 	</div>
@@ -141,7 +141,7 @@
 					title={o === "current" ? "current (the text color around it)" : o}
 					onclick={() => onChange(o)}
 					style:background={o === "none" ? undefined : paint(o)}
-					class="grid size-6 place-items-center rounded-md border ring-offset-2 ring-offset-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-2 aria-pressed:ring-foreground"
+					class="grid size-6 place-items-center rounded-control border ring-offset-2 ring-offset-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-2 aria-pressed:ring-foreground"
 				>
 					{#if o === "none"}<Ban class="lucide size-4 text-muted-foreground" />{/if}
 				</button>
@@ -150,7 +150,7 @@
 				title="Any color"
 				style:background={custom ? value : undefined}
 				class={cn(
-					"relative grid size-6 cursor-pointer place-items-center rounded-md border ring-offset-2 ring-offset-background has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+					"relative grid size-6 cursor-pointer place-items-center rounded-control border ring-offset-2 ring-offset-background has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
 					custom && "ring-2 ring-foreground",
 				)}
 			>
@@ -172,7 +172,7 @@
 {/snippet}
 
 {#snippet Group({ title, note, children }: GroupProps)}
-	<section class="flex flex-col gap-5 border-t pt-6">
+	<section class="flex flex-col gap-6 border-t pt-6">
 		<div class="flex flex-col gap-1">
 			<h2 class="text-base font-medium">{title}</h2>
 			{#if note}<p class="text-sm text-muted-foreground">{note}</p>{/if}

@@ -20,11 +20,11 @@ const { name, treatment = "dot", role, line, socials = [], class: className } = 
 <section data-slot="personal-hero" data-pointer-host class={cn("relative isolate flex min-h-[min(84svh,760px)] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center sm:px-8", className)}>
   {Astro.slots.has("stage") && <div class="absolute inset-0 -z-10"><slot name="stage" /></div>}
   <h1 class="w-full">
-    {treatment === "dot" ? <DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" /> : <span class="text-display font-semibold [line-height:1]">{name}</span>}
+    {treatment === "dot" ? <DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" /> : <span class="text-display font-semibold">{name}</span>}
   </h1>
   <p class={cn(type.lede, "mt-8")}>{role}</p>
-  <p class="mt-5 max-w-[30ch] text-[clamp(20px,2vw,26px)] text-foreground [line-height:1.35]">{line}</p>
-  {Astro.slots.has("actions") && <div class="mt-9 flex flex-wrap justify-center gap-3"><slot name="actions" /></div>}
+  <p class="mt-6 max-w-[30ch] text-xl text-foreground">{line}</p>
+  {Astro.slots.has("actions") && <div class="mt-8 flex flex-wrap justify-center gap-3"><slot name="actions" /></div>}
   {
     socials.length > 0 && (
       <ul class="mt-8 flex items-center gap-1" aria-label="Elsewhere">

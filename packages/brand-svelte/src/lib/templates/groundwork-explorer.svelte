@@ -59,7 +59,7 @@
 	const view = $derived(views[index]);
 </script>
 
-<div class="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
+<div class="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
 	<!-- svelte-ignore a11y_interactive_supports_focus -->
 	<div role="tablist" aria-orientation="vertical" aria-label="Views" onkeydown={onKey} class="flex flex-col border-l">
 		{#each views as v, i (v.key)}
@@ -71,17 +71,17 @@
 				aria-controls={`${id}-panel`}
 				tabindex={i === index ? 0 : -1}
 				onclick={() => (index = i)}
-				class="group/v -ml-px flex flex-col gap-2 border-l-2 border-transparent py-4 pr-2 pl-5 text-left transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:border-primary"
+				class="group/v -ml-px flex flex-col gap-2 border-l-2 border-transparent py-4 pr-2 pl-6 text-left transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:border-primary"
 			>
 				<span class="flex items-center gap-3 font-medium text-muted-foreground transition-colors group-hover/v:text-foreground group-aria-selected/v:text-foreground [&_svg]:size-5 group-aria-selected/v:[&_svg]:text-primary">
 					{@render v.icon()}
 					{v.title}
 				</span>
-				<span class="text-sm leading-relaxed text-muted-foreground">{v.body}</span>
+				<span class="text-sm text-muted-foreground">{v.body}</span>
 			</button>
 		{/each}
 	</div>
-	<div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${index}`} class="h-[24rem] min-w-0 overflow-auto rounded-xl border p-5">
+	<div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${index}`} class="h-[24rem] min-w-0 overflow-auto rounded-card border p-6">
 		{@render view.panel()}
 	</div>
 </div>
@@ -97,7 +97,7 @@
 			<div class="flex flex-col gap-2">
 				<span class="text-xs text-muted-foreground">{name}</span>
 				{#each items as t (t)}
-					<span class="flex items-start gap-2 rounded-lg border p-3 text-sm leading-snug">
+					<span class="flex items-start gap-2 rounded-control border p-3 text-sm">
 						<Marker filled={c === 2} class={cn("mt-1", c === 2 ? "text-success" : c === 1 ? "text-primary" : "text-muted-foreground")} />
 						{t}
 					</span>
@@ -121,7 +121,7 @@
 				<div class="grid grid-cols-[5.5rem_repeat(7,minmax(0,1fr))] items-center">
 					<span>{name}</span>
 					<span
-						class={cn("flex h-7 items-center rounded-md border px-2 text-xs", now ? "border-primary/60 bg-primary/10 text-foreground dark:bg-primary/20" : "text-muted-foreground")}
+						class={cn("flex h-7 items-center rounded-control border px-2 text-xs", now ? "border-primary/60 bg-primary/10 text-foreground dark:bg-primary/20" : "text-muted-foreground")}
 						style={styleText({ gridColumn: `${from + 2} / ${to + 2}` })}
 					>
 						{to - from} {to - from === 1 ? "week" : "weeks"}
@@ -137,30 +137,30 @@
 {/snippet}
 
 {#snippet doc()}
-	<div class="flex h-full flex-col gap-4 text-sm leading-relaxed">
+	<div class="flex h-full flex-col gap-4 text-sm">
 		<span class="text-xs text-muted-foreground">Launch week · edited 4 minutes ago by Ana</span>
-		<p class="text-xl font-medium tracking-[-0.02em]">Launch plan</p>
+		<p class="text-xl font-medium">Launch plan</p>
 		<p class="text-muted-foreground">We launch the new pricing on Friday at 10:00. Everything that has to happen before then is linked below, so this page is always up to date.</p>
 		<ul class="flex flex-col gap-2">
 			{#each docItems as [t, s, tone] (t)}
-				<li class="flex items-center justify-between gap-3 rounded-md border px-3 py-2">
+				<li class="flex items-center justify-between gap-3 rounded-control border px-3 py-2">
 					{t}
 					<Tag {tone} marker={Boolean(tone)}>{s}</Tag>
 				</li>
 			{/each}
 		</ul>
-		<p class="text-muted-foreground"><span class="rounded-sm bg-primary/10 px-1 text-primary dark:bg-primary/20">@Tom</span> can you check the page on a small phone before Thursday?</p>
+		<p class="text-muted-foreground"><span class="rounded-control bg-primary/10 px-1 text-primary dark:bg-primary/20">@Tom</span> can you check the page on a small phone before Thursday?</p>
 	</div>
 {/snippet}
 
 {#snippet checkIns()}
 	<div class="flex h-full flex-col gap-3">
 		<span class="text-xs text-muted-foreground">Friday check-in · What did you get done this week?</span>
-		<ul class="flex flex-col divide-y rounded-lg border">
+		<ul class="flex flex-col divide-y rounded-control border">
 			{#each answers as [name, role, text] (name)}
 				<li class="flex flex-col gap-2 p-4">
 					<Person {name} {role} />
-					<p class="text-sm leading-relaxed text-muted-foreground">{text}</p>
+					<p class="text-sm text-muted-foreground">{text}</p>
 				</li>
 			{/each}
 		</ul>

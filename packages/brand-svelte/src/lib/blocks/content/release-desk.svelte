@@ -71,8 +71,8 @@
 		{/snippet}
 	</ProductHero>
 
-	<Container size="wide" class="mt-14 md:mt-20">
-		{#if numbers}<BigNumbers items={numbers} class="mb-16 md:mb-20" />{/if}
+	<Container size="wide" class="mt-16 md:mt-24">
+		{#if numbers}<BigNumbers items={numbers} class="mb-16 md:mb-24" />{/if}
 		{#if filters}
 			<ReleaseFilters {releases} bind:kind bind:query {search} folds={folds.length} open={allOpen} onOpen={(v) => folds.forEach((r) => (opened[r.v] = v))} />
 		{/if}
@@ -92,7 +92,7 @@
 						<ReleaseHead release={r} level={top ? 2 : 3} longDate class="md:flex-col md:items-start md:gap-2" />
 					</div>
 					<div class="min-w-0">
-						{#if r.title}<p class="text-xl leading-snug font-medium tracking-[-0.02em] text-balance text-foreground md:text-2xl">{r.title}</p>{/if}
+						{#if r.title}<p class="text-xl font-medium text-balance text-foreground">{r.title}</p>{/if}
 						<ReleaseNotes release={r} variant={folded ? "summary" : "grouped"} full={full(r.v)} spots={linked} bind:spot bind:open={() => opened[r.v] ?? false, (value) => (opened[r.v] = value)} class={r.title ? undefined : "mt-0"} />
 					</div>
 				</li>
@@ -101,7 +101,7 @@
 		<p data-release-empty data-in-words={t.changelog.in} hidden={list.length > 0} class="border-t border-border pt-8 text-lg text-foreground">{t.changelog.empty} “<span data-q>{query}</span>”<span data-in>{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}</span>.</p>
 
 		{#if links?.length}
-			<div class="flex flex-wrap gap-3 border-t border-border pt-10">
+			<div class="flex flex-wrap gap-3 border-t border-border pt-12">
 				{#each links as l, i (l.href + l.label)}
 					<ButtonLink href={l.href} size="lg" variant={i ? "outline" : "default"} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}{#if l.external}<ArrowUpRight class="lucide" />{/if}</ButtonLink>
 				{/each}

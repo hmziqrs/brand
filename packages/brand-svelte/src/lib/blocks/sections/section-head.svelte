@@ -49,7 +49,7 @@
 			this={as ?? (size === "lg" ? "h2" : "h3")}
 			{id}
 			class={cn(
-				size === "lg" ? recipes.type.section : "text-2xl font-medium text-balance",
+				size === "lg" ? recipes.type.section : "text-xl font-medium text-balance",
 				layout === "center" && "max-w-[18ch]",
 				titleClass,
 			)}
@@ -59,7 +59,7 @@
 		{#if lede && layout !== "split"}<p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
 	</div>
 	{#if (lede && layout === "split") || aside || more}
-		<div class={cn("flex min-w-0 flex-col items-start gap-5", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
+		<div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
 			{#if lede && layout === "split"}<p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
 			{@render aside?.()}
 			{#if more}
@@ -68,7 +68,7 @@
 					target={more.external ? "_blank" : undefined}
 					rel={more.external ? "noopener noreferrer" : undefined}
 					data-slot="section-head-more"
-					class={cn("inline-flex items-center gap-2 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline", focusRing)}
+					class={cn("inline-flex items-center gap-2 rounded-control text-sm font-medium text-primary underline-offset-4 hover:underline", focusRing)}
 				>
 					{more.label}
 					<Arrow class="size-4" aria-hidden="true" />

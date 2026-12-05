@@ -41,5 +41,5 @@ export const cardHeader = tv({
 });
 
 export const cardTitle = tv({
-  base: "font-heading text-xl leading-snug font-medium group-data-[size=sm]/card:text-base",
+  base: "font-heading text-xl font-medium group-data-[size=sm]/card:text-base",
 });

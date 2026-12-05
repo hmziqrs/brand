@@ -9,9 +9,9 @@ interface Props {
 const { title, lede } = Astro.props;
 ---
 
-<section class="pt-10 pb-16 md:pt-16 md:pb-24">
+<section class="pt-12 pb-16 md:pt-16 md:pb-24">
   <Container size="wide">
     <h1 class="max-w-[19em] text-title font-medium text-balance">{title}</h1>
-    <p class="mt-6 max-w-[36rem] text-[clamp(18px,1.4vw,20px)] leading-[1.55] text-pretty">{lede}</p>
+    <p class="mt-6 max-w-[36rem] text-lede text-pretty">{lede}</p>
   </Container>
 </section>

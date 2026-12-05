@@ -27,7 +27,7 @@
 </Story>
 
 <Story name="Switch" asChild>
-	<div class="flex max-w-xl flex-col gap-4 rounded-xl border p-6">
+	<div class="flex max-w-xl flex-col gap-4 rounded-card border p-6">
 		<HorizonRings seed="oxiwake" {awake} ripple />
 		<label class="flex items-center gap-3 text-sm"><Switch bind:checked={awake} />{awake ? 'Staying awake' : 'Free to sleep'}</label>
 	</div>

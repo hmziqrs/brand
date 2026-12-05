@@ -9,6 +9,6 @@ type Props = Root<"div", HeroNotesProps>;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div data-slot="hero-notes" class={cn("flex flex-wrap items-center gap-x-5 gap-y-2", recipes.type.small, className)} {...rest}>
+<div data-slot="hero-notes" class={cn("flex flex-wrap items-center gap-x-6 gap-y-2", recipes.type.small, className)} {...rest}>
   <slot />
 </div>

@@ -113,7 +113,7 @@
 				id="story-role"
 				name="role"
 				bind:value={role}
-				class="h-9 rounded-md border border-border bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+				class="h-9 rounded-control border border-border bg-background px-3 text-sm shadow-raised outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
 			>
 				<option>Admin</option>
 				<option>Member</option>

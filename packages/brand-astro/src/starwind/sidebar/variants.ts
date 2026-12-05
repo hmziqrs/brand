@@ -83,7 +83,7 @@ export const sidebarGroupLabel = tv({
     "outline-hidden transition-[margin,opacity] duration-200 ease-linear",
     "focus-visible:ring-2",
     "[&>svg]:size-5 [&>svg]:shrink-0",
-    "group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:-mt-10 group-data-[collapsible=icon]:opacity-0",
+    "group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:-mt-12 group-data-[collapsible=icon]:opacity-0",
   ],
 });
 
@@ -180,8 +180,8 @@ export const sidebarMenuButton = tv({
     variant: {
       default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
       outline: [
-        "bg-background shadow-sidebar-border shadow-xs",
-        "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-sidebar-accent",
+        "bg-background ring-1 ring-sidebar-border",
+        "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:ring-sidebar-accent",
       ],
     },
     size: {
@@ -206,7 +206,7 @@ export const sidebarMenuSkeleton = tv({
 
 export const sidebarMenuSub = tv({
   base: [
-    "border-sidebar-border mx-5 flex min-w-0 translate-x-px flex-col gap-1 border-l px-3 py-1",
+    "border-sidebar-border mx-6 flex min-w-0 translate-x-px flex-col gap-1 border-l px-3 py-1",
     "group-data-[collapsible=icon]:hidden",
   ],
 });

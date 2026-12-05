@@ -15,7 +15,7 @@ const weight = wm?.weight ?? 500;
 <span
   class:list={[
     "pw-mark whitespace-nowrap text-foreground",
-    wm?.font === "mono" ? "font-mono tracking-[-0.01em]" : "tracking-[-0.015em]",
+    wm?.font === "mono" && "font-mono",
     className,
   ]}
   style={`font-weight:${weight}`}

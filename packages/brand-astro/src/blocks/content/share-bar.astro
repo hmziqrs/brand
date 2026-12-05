@@ -80,7 +80,7 @@ const round = (written: boolean) =>
           target="_blank"
           rel="noopener noreferrer"
           class={cn(
-            "inline-flex h-10 items-center gap-2 rounded-md border px-4 text-sm font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45 motion-reduce:transition-none",
+            "inline-flex h-10 items-center gap-2 rounded-button border px-4 text-sm font-medium text-muted-foreground no-underline transition-colors hover:border-foreground/45 motion-reduce:transition-none",
             recipes.focusRing,
             hoverClass(n.tone),
           )}
@@ -104,7 +104,7 @@ const round = (written: boolean) =>
       {networks.map((n, i) => (
         <>
           {i > 0 && (i === networks.length - 1 ? `, ${t.or} ` : ", ")}
-          <a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-sm font-medium text-primary underline underline-offset-3 transition-colors motion-reduce:transition-none", recipes.focusRing, hoverClass(n.tone))}>
+          <a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-primary underline underline-offset-3 transition-colors motion-reduce:transition-none", recipes.focusRing, hoverClass(n.tone))}>
             {n.name}
           </a>
         </>

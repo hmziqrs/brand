@@ -41,7 +41,7 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div data-slot="faq-page" class={cn('flex flex-col gap-16 md:gap-20', className)} onclick={(e) => inPage(e, top)}>
+<div data-slot="faq-page" class={cn('flex flex-col gap-16 md:gap-24', className)} onclick={(e) => inPage(e, top)}>
 	<Section>
 		<div class="flex flex-col gap-6">
 			<h1 class={cn("max-w-[14ch]", type.title)}>{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>
@@ -63,14 +63,14 @@
 				<Toc items={topics.map((t) => ({ id: t.id, label: t.topic }))} {current} />
 			</aside>
 
-			<div class="flex min-w-0 flex-col gap-14">
+			<div class="flex min-w-0 flex-col gap-16">
 				{#each topics as g (g.id)}
 					<section id={g.id} aria-labelledby={`${g.id}-h`} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)]">
 						<h2 id={`${g.id}-h`} class={cn("flex items-baseline gap-3 border-b border-border pb-3", type.kicker)}>{g.topic}<span class="text-muted-foreground tabular-nums">{g.items.length}</span></h2>
 						<Questions class="max-w-none">
 							{#each g.items as e (e.id)}
 								<Question id={e.id} number={faqNumber(entries, e.id)} open={!!needle || e.id === entries[0].id} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
-									{#snippet question()}<span class="text-lg leading-snug text-foreground">{e.q}</span>{/snippet}
+									{#snippet question()}<span class="text-lg text-foreground">{e.q}</span>{/snippet}
 									<RichBlocks blocks={e.blocks} class="pt-1" />
 								</Question>
 							{/each}
@@ -81,14 +81,14 @@
 					<EmptyNote>{t.faq.empty} “<span data-faq-query>{query.trim()}</span>”. {t.faq.emptyEnd}</EmptyNote>
 				</div>
 
-				<div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-2xl p-6 ring-1 ring-foreground/10 sm:p-10">
+				<div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-card p-6 ring-1 ring-foreground/10 sm:p-12">
 					<div class="max-w-[34rem]">
 						<h2 class={type.section}>{intro.close.title}</h2>
 						<p class={cn("mt-3", type.lede)}>{intro.close.line}</p>
 					</div>
 					<div class="flex flex-wrap gap-3">
-						<ButtonLink href={intro.close.primary.href} size="lg" class="px-5" target="_blank" rel="noreferrer"><BrandIcon icon={siGithub} data-icon="inline-start" />{intro.close.primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
-						<ButtonLink href={intro.close.secondary.href} size="lg" variant="outline" class="px-5">{intro.close.secondary.label}</ButtonLink>
+						<ButtonLink href={intro.close.primary.href} size="lg" class="px-6" target="_blank" rel="noreferrer"><BrandIcon icon={siGithub} data-icon="inline-start" />{intro.close.primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
+						<ButtonLink href={intro.close.secondary.href} size="lg" variant="outline" class="px-6">{intro.close.secondary.label}</ButtonLink>
 					</div>
 				</div>
 			</div>

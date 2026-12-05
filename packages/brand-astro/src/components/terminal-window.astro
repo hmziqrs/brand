@@ -8,7 +8,7 @@ type Props = TerminalWindowProps & { class?: string };
 const { title, class: className, ...rest } = Astro.props;
 ---
 
-<div data-slot="terminal" class={cn("dark min-w-0 overflow-hidden rounded-xl border bg-background text-foreground", className)} {...rest}>
+<div data-slot="terminal" class={cn("dark min-w-0 overflow-hidden rounded-card border bg-background text-foreground", className)} {...rest}>
   <div class="flex h-10 items-center gap-2 border-b pr-2 pl-4 text-sm text-muted-foreground [&>svg]:size-4">
     {Astro.slots.has("icon") ? <slot name="icon" /> : <SquareTerminal />}
     <span class="min-w-0 truncate">{Astro.slots.has("title") ? <slot name="title" /> : title}</span>

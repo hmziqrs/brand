@@ -18,7 +18,7 @@
 
 	let theme = $state<Theme>('dark')
 
-	const sidebar = 'w-64 shrink-0 rounded-lg border bg-sidebar p-2'
+	const sidebar = 'w-64 shrink-0 rounded-control border bg-sidebar p-2'
 
 	const withIcons = [
 		{ label: 'Settings', href: '/app/settings/profile', icon: Settings },
@@ -53,7 +53,7 @@
 
 <Story name="User menu, collapsed" asChild>
 	<div class="flex gap-6 p-6">
-		<div class="group w-12 shrink-0 rounded-lg border bg-sidebar p-2" data-collapsible="icon">
+		<div class="group w-12 shrink-0 rounded-control border bg-sidebar p-2" data-collapsible="icon">
 			<UserMenu user={storyUser} items={withIcons} {theme} onThemeChange={(next) => (theme = next)} {signOut} />
 		</div>
 	</div>

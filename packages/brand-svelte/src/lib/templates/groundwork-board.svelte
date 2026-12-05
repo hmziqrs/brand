@@ -39,7 +39,7 @@
 	const move = (id: number) => tasks = tasks.map((t) => (t.id === id ? { ...t, column: next[t.column] } : t));
 </script>
 
-<div class={cn("min-w-0 overflow-hidden rounded-xl border bg-background", className)}>
+<div class={cn("min-w-0 overflow-hidden rounded-card border bg-background", className)}>
 	<div class="flex flex-col gap-3 border-b px-4 py-4">
 		<Progress value={(done / tasks.length) * 100} class="gap-2">
 			<ProgressLabel class="text-sm font-medium">Launch week</ProgressLabel>
@@ -56,7 +56,7 @@
 				</p>
 				<ul class="flex h-[21rem] flex-col gap-2 overflow-auto px-2 pb-3">
 					{#each list as t (t.id)}
-						<li class="flex flex-col gap-3 rounded-lg border p-3">
+						<li class="flex flex-col gap-3 rounded-control border p-3">
 							<span class="flex items-start gap-2">
 								<button
 									type="button"
@@ -67,7 +67,7 @@
 								>
 									<Marker filled={t.column === "done"} class={t.column === "done" ? "text-success" : t.column === "doing" ? "text-primary" : "text-muted-foreground"} />
 								</button>
-								<span class={cn("text-sm leading-snug", t.column === "done" && "text-muted-foreground line-through decoration-muted-foreground/60")}>{t.title}</span>
+								<span class={cn("text-sm", t.column === "done" && "text-muted-foreground line-through decoration-muted-foreground/60")}>{t.title}</span>
 							</span>
 							<span class="flex flex-wrap items-center justify-between gap-2">
 								<Tag tone={teams[t.team]}>{t.team}</Tag>
@@ -81,7 +81,7 @@
 						</li>
 					{/each}
 					{#if list.length === 0}
-						<li class="rounded-lg border border-dashed p-3 text-center text-xs text-muted-foreground">Nothing here</li>
+						<li class="rounded-control border border-dashed p-3 text-center text-xs text-muted-foreground">Nothing here</li>
 					{/if}
 				</ul>
 			</section>

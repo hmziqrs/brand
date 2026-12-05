@@ -28,7 +28,7 @@ Every consumer lives in its own repo. So the brand has to install from outside t
 | `@hmziq/brand-core` | Everything not tied to a framework: theme, colors, logo recipe, rings, code theme, Markdown plugins, shared app logic | npm package |
 | Svelte kit (`brand-svelte`) | Svelte 5 components on shadcn-svelte: brand pieces, site blocks, content-page blocks, app blocks | Copied in from its registry |
 | Astro kit (`brand-astro`) | Astro components on Starwind UI: the same pieces and blocks, plus the `brand()` integration and one site config per site | A workspace package or git submodule with the integration, or copied in from its registry ([integration.md](./integration.md)) |
-| `@hmziq/brand-check` | The brand rules (colors, motion, labels, nothing above the h1) as a CLI and API, for sources and built pages | Workspace package or submodule; the Astro integration runs it on every build |
+| `@hmziq/brand-check` | The brand rules (colors, motion, labels, the token scale, classes Tailwind drops, nothing above the h1) as a CLI and API, for sources and built pages | Workspace package or submodule; the Astro integration runs it on every build |
 | `svelte-app`, `astro-app` | Starters with the theme, the kit, a landing page and content pages; `svelte-app` also has the app demo | `bun run new-project` |
 | `apps/site` | brand.hmziq.rs, the brand's own landing page, built from the Astro kit | Static build in `apps/site/dist` |
 | `apps/site-deploy` | Static deploy of brand.hmziq.rs on Cloudflare Workers: the site at `/`, Storybook at `/storybook/`. `bun run deploy:check` is the dry run, `bun run deploy` goes live; run both in this folder | `apps/site-deploy/dist` |
@@ -49,9 +49,9 @@ What else to update when you edit something, and the gate that catches drift. "n
 | Kit | remove or rename any export | `Breaking:` changeset with `Migrate:` | `check:exports` (CI and release) |
 | Kit | `packages/brand-svelte/src/lib/ui/button/button.svelte` or any shadcn CLI add | re-check `data-variant` present and no `translate-y-px` (AGENTS.md) | `check:parity` (button invariants) |
 | Kit | shader sources or `shader-posters-manifest.json` | `bun scripts/generate-shader-posters.ts` | `check:shader-posters` |
-| Kit | `packages/brand-check/src/rules/*` | `bun run test` | `check:colors`, `check:motion`, `check:labels`, `check:scale` self-tests |
+| Kit | `packages/brand-check/src/rules/*` | `bun run test` | `bun run lint` (`check:colors`, `check:motion`, `check:labels`, `check:scale`, `check:classes`) |
 | Kit | a tweaker | keep the `brand-*-tweaks` key and the paste semantics (AGENTS.md) | **none** |
-| Website | `apps/site/**` | `bun run --filter brand-site build`; `bun run --filter brand-site render:og` when titles change; deploy by hand from `apps/site-deploy` | `typecheck`, `check:labels`, `check:colors`, `check:motion`, `check:scale`; CI builds it |
+| Website | `apps/site/**` | `bun run --filter brand-site build`; `bun run --filter brand-site render:og` when titles change; deploy by hand from `apps/site-deploy` | `typecheck`, `lint`; CI builds it |
 | Generator | `boilerplates/*` or `scripts/generator/new-project.ts` | `bun run check:fresh-copy svelte` and `astro`, with and without `--static` | `check:fresh-copy` (release only) |
 | Assets | logo recipe, site roster in `presets/hmziq.ts`, icon pack, social source | `bun run render-assets` | `check:assets` (not video or motion) |
 | Assets | Remotion sources | `bun run render:video` / `render:motion` | `check:media` (release) |

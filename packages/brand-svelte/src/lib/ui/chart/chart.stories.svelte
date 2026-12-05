@@ -179,7 +179,7 @@
 		{#if dashed}
 			<div class="my-1 w-0 shrink-0 border-[1.5px] border-dashed bg-transparent" style="border-color: {color}"></div>
 		{:else}
-			<div class="h-3 w-3 shrink-0 rounded-[2px]" style="background: {color}"></div>
+			<div class="h-3 w-3 shrink-0 rounded-[20%]" style="background: {color}"></div>
 		{/if}
 		<div class="flex flex-1 items-center justify-between leading-none">
 			<span class="text-muted-foreground">{label}</span>
@@ -190,7 +190,7 @@
 
 {#snippet tooltip(pt: { i: number; x: number; y: number; w: number }, label: string | null, rows: Snippet)}
 	<div
-		class="pointer-events-none absolute grid min-w-32 items-start gap-2 rounded-lg border border-border/50 bg-background px-3 py-2 text-xs shadow-xl"
+		class="pointer-events-none absolute grid min-w-32 items-start gap-2 rounded-overlay border border-border/50 bg-background px-3 py-2 text-xs shadow-overlay"
 		style="left: {Math.min(Math.max(pt.x + 14, 4), Math.max(4, pt.w - 168))}px; top: {Math.min(Math.max(pt.y - 28, 4), 120)}px;"
 	>
 		{#if label}<div class="font-medium">{label}</div>{/if}

@@ -14,7 +14,7 @@
 	const tracks = $derived(`grid-template-columns: ${columns.join(" ")}`);
 </script>
 
-<div data-slot="skeleton-table" class={cn("overflow-hidden rounded-xl border border-border", className)} aria-hidden="true">
+<div data-slot="skeleton-table" class={cn("overflow-hidden rounded-card border border-border", className)} aria-hidden="true">
 	<div class="grid gap-4 border-b border-border px-4 py-3" style={tracks}>
 		{#each columns as _}
 			<Skeleton class="h-4" />

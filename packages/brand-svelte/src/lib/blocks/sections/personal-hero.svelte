@@ -35,12 +35,12 @@
 		{#if treatment === "dot"}
 			<DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" />
 		{:else}
-			<span class="text-display font-semibold [line-height:1]">{name}</span>
+			<span class="text-display font-semibold">{name}</span>
 		{/if}
 	</h1>
 	<p class={cn("mt-8", type.lede)}>{role}</p>
-	<p class="mt-5 max-w-[30ch] text-[clamp(20px,2vw,26px)] text-foreground [line-height:1.35]">{line}</p>
-	{#if actions}<div class="mt-9 flex flex-wrap justify-center gap-3">{@render actions()}</div>{/if}
+	<p class="mt-6 max-w-[30ch] text-xl text-foreground">{line}</p>
+	{#if actions}<div class="mt-8 flex flex-wrap justify-center gap-3">{@render actions()}</div>{/if}
 	{#if socials.length}
 		<ul class="mt-8 flex items-center gap-1" aria-label="Elsewhere">
 			{#each socials as s (s.href)}

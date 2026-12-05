@@ -22,7 +22,7 @@
 
 	const material = $derived(preset ?? materialFor(seed));
 	const materialName = $derived(shaderLooks.find((look) => look.id === material)?.name ?? material);
-	const pad = { sm: "p-3 sm:p-5", md: "p-4 sm:p-8 md:p-10", lg: "p-5 sm:p-12 md:p-16" } as const;
+	const pad = { sm: "p-3 sm:p-6", md: "p-4 sm:p-8 md:p-12", lg: "p-6 sm:p-12 md:p-16" } as const;
 </script>
 
 {#snippet frame()}
@@ -30,12 +30,12 @@
 	<div class="min-w-0">{@render children()}</div>
 {/snippet}
 
-<div data-slot="material-stage" class={cn("relative isolate overflow-hidden rounded-xl ring-1 ring-foreground/10", pad[padding], className)}>
+<div data-slot="material-stage" class={cn("relative isolate overflow-hidden rounded-card ring-1 ring-foreground/10", pad[padding], className)}>
 	<ShaderMaterial preset={material} rendering={animated ? "live" : "image"} {animated} controls={animated} {sizes} class="absolute inset-0 -z-10" />
 	{#if named}<span class="absolute top-3 left-3 rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span>{/if}
 	{#if window === "none"}
 		{@render children()}
 	{:else}
-		<div class={cn("overflow-hidden rounded-lg border bg-background shadow-xl", animated && "mb-10")}>{@render frame()}</div>
+		<div class={cn("overflow-hidden rounded-overlay border bg-background shadow-overlay", animated && "mb-12")}>{@render frame()}</div>
 	{/if}
 </div>

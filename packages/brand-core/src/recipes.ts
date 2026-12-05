@@ -9,10 +9,10 @@ export const type = {
   title: "text-title font-medium text-balance",
   headline: "text-headline font-medium text-balance",
   section: "text-section font-medium text-balance",
-  band: "text-4xl md:text-title leading-[1.02] font-medium tracking-[-0.04em] text-balance",
+  band: "text-title font-medium text-balance",
   item: "text-lg font-medium",
-  lede: "text-lg leading-relaxed text-muted-foreground max-w-prose",
-  body: "text-base leading-relaxed",
+  lede: "text-lede text-muted-foreground max-w-prose",
+  body: "text-body",
   small: "text-sm text-muted-foreground",
   label: "text-sm font-medium text-muted-foreground",
   kicker: "text-sm font-medium text-primary",
@@ -26,7 +26,7 @@ export type TypeRole = keyof typeof type
  * treats `text-display` as a size and keeps it next to a `text-<color>`.
  * A test keeps this list in step with theme.css.
  */
-export const typeSizes = ["display", "title", "headline", "section", "figure"] as const
+export const typeSizes = ["display", "title", "headline", "section", "figure", "lede", "body", "code"] as const
 
 export type TypeSize = (typeof typeSizes)[number]
 

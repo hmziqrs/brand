@@ -20,7 +20,7 @@ const others = sites ?? (site ? config.family.sites.filter((f) => f.id !== site 
 
 {
   others.length > 0 && (
-    <div data-slot="footer-family" class={cn("flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10", className)} {...rest}>
+    <div data-slot="footer-family" class={cn("flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-12", className)} {...rest}>
       <h2 class={cn(footerLabel, "shrink-0")}>{title}</h2>
       <ul class="flex flex-wrap gap-x-6 gap-y-3">
         {others.map((f) => (

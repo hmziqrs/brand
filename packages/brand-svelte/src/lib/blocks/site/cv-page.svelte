@@ -30,7 +30,7 @@
 	{@const x = cv.roles[i]}
 	<div class="flex min-w-0 flex-col gap-3 print:gap-2">
 		<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-			<h3 class="text-[clamp(1.5rem,2.2vw,1.875rem)] leading-tight font-semibold tracking-[-0.03em] text-foreground print:text-[13pt]">{x.org}</h3>
+			<h3 class="text-section font-semibold text-foreground print:text-[13pt]">{x.org}</h3>
 			<Tag tone={x.tone}>{x.type}</Tag>
 		</div>
 		<p class="-mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -39,7 +39,7 @@
 		</p>
 		<ul class="mt-1 flex max-w-[52rem] flex-col gap-3 print:gap-1">
 			{#each x.lines as line (line)}
-				<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3 text-base leading-[1.6] text-foreground/90 print:text-[9.5pt] print:leading-[1.45]"><Marker class="-translate-y-[0.1em] text-primary" /><span>{line}</span></li>
+				<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3 text-base text-foreground/90 print:text-[9.5pt]"><Marker class="-translate-y-[0.1em] text-primary" /><span>{line}</span></li>
 			{/each}
 		</ul>
 		<ul class="mt-1 flex flex-wrap gap-2" aria-label={`${x.org} stack`}>
@@ -56,12 +56,12 @@
 			<p class={cn(type.small, 'mt-2 print:mt-1 print:text-[8pt]')}>{cv.updated}</p>
 			<div class="mt-8 flex max-w-[44rem] flex-col gap-4 print:mt-3 print:gap-2">
 				{#each cv.about as p, i (i)}
-					<p class={cn('text-[clamp(1.125rem,1.5vw,1.3125rem)] leading-snug text-pretty print:text-[10pt]', i ? 'text-foreground/80' : 'text-foreground')}>{p}</p>
+					<p class={cn('text-lede text-pretty print:text-[10pt]', i ? 'text-foreground/80' : 'text-foreground')}>{p}</p>
 				{/each}
 			</div>
 		</header>
 
-		<aside aria-label="Contact" class="flex min-w-0 flex-col gap-8 lg:pt-10 print:gap-3 print:pt-6">
+		<aside aria-label="Contact" class="flex min-w-0 flex-col gap-8 lg:pt-12 print:gap-3 print:pt-6">
 			<ul class="flex flex-col">
 				{#each cv.contact as c (c.id)}
 					<li>
@@ -90,8 +90,8 @@
 		</aside>
 	</Container>
 
-	<Container size="wide" class="mt-28 md:mt-36 print:mt-8">
-		<section aria-labelledby="cv-experience" class="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
+	<Container size="wide" class="mt-32 md:mt-32 print:mt-8">
+		<section aria-labelledby="cv-experience" class="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
 			<div class="lg:sticky lg:top-[calc(var(--pages-top,0px)+2rem)] lg:self-start">
 				<h2 id="cv-experience" class={head}>Experience</h2>
 				<p class={cn('mt-4 print:mt-1 print:mb-4', type.small)}>{cv.span}</p>
@@ -100,10 +100,10 @@
 		</section>
 	</Container>
 
-	<Container size="wide" class="mt-28 md:mt-36 print:mt-8">
-		<section aria-labelledby="cv-skills" class="print:break-inside-avoid grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
+	<Container size="wide" class="mt-32 md:mt-32 print:mt-8">
+		<section aria-labelledby="cv-skills" class="print:break-inside-avoid grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
 			<h2 id="cv-skills" class={cn(head, 'print:mb-3')}>Skills</h2>
-			<div class="grid gap-10 sm:grid-cols-3 print:grid-cols-3 print:gap-6">
+			<div class="grid gap-12 sm:grid-cols-3 print:grid-cols-3 print:gap-6">
 				{#each cv.skills as g (g.group)}
 					<div class="min-w-0">
 						<h3 class={cn('border-b border-border pb-3 print:pb-1', type.label)}>{g.group}</h3>
@@ -116,17 +116,17 @@
 		</section>
 	</Container>
 
-	<Container size="wide" class="mt-28 md:mt-36 print:mt-8">
+	<Container size="wide" class="mt-32 md:mt-32 print:mt-8">
 		<section aria-labelledby="cv-projects">
-			<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+			<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
 				<h2 id="cv-projects" class={head}>Projects</h2>
 				<p class={type.small}>{cvProjectsLine(cv.projects, cv.counts)}</p>
 			</div>
-			<PictureGrid items={projects} filter="Kind" class="mt-10 print:mt-4" />
+			<PictureGrid items={projects} filter="Kind" class="mt-12 print:mt-4" />
 		</section>
 	</Container>
 
-	<Container size="wide" class="mt-10 hidden print:block"><p class="text-[8pt] text-foreground/70">{cv.legal}</p></Container>
+	<Container size="wide" class="mt-12 hidden print:block"><p class="text-[8pt] text-foreground/70">{cv.legal}</p></Container>
 </div>
 
 <style>

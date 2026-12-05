@@ -44,12 +44,12 @@
 	</div>
 	<div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_55%,transparent),transparent_22%,transparent_78%,color-mix(in_oklab,var(--background)_70%,transparent))]"></div>
 	<Container size="wide" class={cn("flex py-24", align === "right" ? "justify-end" : "justify-start")}>
-		<Glass variant="frost" grain class="w-full max-w-[560px] rounded-3xl p-7 sm:p-10">
+		<Glass variant="frost" grain class="w-full max-w-[560px] rounded-card p-8 sm:p-12">
 			{#if kicker}<p class={type.kicker}>{kicker}</p>{/if}
-			{#if title}<h3 class={cn("text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] font-medium tracking-[-0.035em] text-balance", kicker && "mt-4")}>{title}</h3>{/if}
-			{#if lede}<p class="mt-5 text-xl leading-snug text-foreground">{lede}</p>{/if}
+			{#if title}<h3 class={cn("text-headline font-medium text-balance", kicker && "mt-4")}>{title}</h3>{/if}
+			{#if lede}<p class="mt-6 text-xl text-foreground">{lede}</p>{/if}
 			{#if points?.length}
-				<ul class="mt-7 space-y-3 text-lg text-foreground">
+				<ul class="mt-8 space-y-3 text-lg text-foreground">
 					{#each points as l (l)}
 						<li class="flex items-start gap-3"><span class="mt-3 size-3 shrink-0 bg-primary"></span>{l}</li>
 					{/each}

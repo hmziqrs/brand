@@ -48,7 +48,7 @@
 	aria-pressed={dark}
 	onclick={flip}
 	aria-label={name}
-	class={cn("inline-grid size-9 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-5", className)}
+	class={cn("inline-grid size-9 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-5", className)}
 	{...rest}
 >
 	{#if dark}<Sun class="lucide" />{:else}<Moon class="lucide" />{/if}

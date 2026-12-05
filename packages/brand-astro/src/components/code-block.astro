@@ -21,7 +21,7 @@ const bar = Boolean(files || label || langChip);
 const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "text"), panelId: `${id}-panel-${i}` }));
 ---
 
-<div data-slot="code-block" class={cn("relative overflow-hidden rounded-xl border", className)}>
+<div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)}>
   {
     bar && (
       <div class="flex h-10 items-center justify-between gap-4 border-b pr-2 pl-4">
@@ -36,7 +36,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
                   id={`${id}-tab-${i}`}
                   aria-selected={i === 0}
                   aria-controls={f.panelId}
-                  class="h-7 rounded-md px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+                  class="h-7 rounded-control px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
                 >
                   {f.label}
                 </button>
@@ -45,7 +45,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
           ) : (
             label && <span class="text-xs text-muted-foreground">{label}</span>
           )}
-          {langChip && panels[0].lang && <span class="rounded-md border border-border px-2 py-px font-mono text-xs leading-4 text-muted-foreground">{panels[0].lang}</span>}
+          {langChip && panels[0].lang && <span class="inline-flex h-5 items-center rounded-control border border-border px-2 py-0 font-mono text-xs text-muted-foreground">{panels[0].lang}</span>}
         </div>
         {copy && <CopyButton text={panels[0].code} />}
       </div>
@@ -73,7 +73,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
         aria-labelledby={files ? `${id}-tab-${i}` : undefined}
         tabindex="0"
         class={cn(
-          "overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-sm leading-[1.7] text-(--code-foreground)",
+          "overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)",
           copy && !bar && "pr-12",
         )}
       ><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>

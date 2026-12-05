@@ -54,6 +54,6 @@
 		{#if controls && animated}
 			<Button data-shader-pause hidden variant="secondary" size="sm" class="absolute right-3 bottom-3 bg-background text-foreground" aria-label="Pause shader animation" aria-pressed="false"><Pause class="lucide" /><Play class="lucide hidden" /><span data-shader-label>Pause</span></Button>
 		{/if}
-		{#if controls}<span data-shader-static hidden class="absolute right-3 bottom-3 rounded-sm border bg-background px-2 py-1 text-xs text-muted-foreground">Static preset preview</span>{/if}
+		{#if controls}<span data-shader-static hidden class="absolute right-3 bottom-3 rounded-control border bg-background px-2 py-1 text-xs text-muted-foreground">Static preset preview</span>{/if}
 	{/if}
 </div>

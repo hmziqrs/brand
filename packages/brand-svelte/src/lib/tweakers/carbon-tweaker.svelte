@@ -126,10 +126,10 @@
 {#snippet preview()}
 	<div class="flex min-w-0 flex-col gap-6">
 		<div class="flex flex-col gap-1">
-			<h1 class="text-xl font-semibold tracking-tight">{recipe.name}</h1>
+			<h1 class="text-xl font-semibold">{recipe.name}</h1>
 			<p class="text-sm text-muted-foreground">The kit's carbon twill shader with every setting open. Flatten the sheen for one even surface.</p>
 		</div>
-		<div class="overflow-hidden rounded-xl border bg-background">
+		<div class="overflow-hidden rounded-card border bg-background">
 			<ShaderMaterial {recipe} controls={false} bind:exportPng class="aspect-[3/2] w-full" onstatus={(next, detail) => { status = next; rendererMessage = detail; }} />
 		</div>
 		<p role="status" class="text-sm text-muted-foreground">{rendererMessage}</p>
@@ -184,7 +184,7 @@
 
 {#snippet controls()}
 	<div class="flex items-center justify-between gap-3">
-		<h2 class="text-xl font-semibold tracking-tight">Carbon twill</h2>
+		<h2 class="text-xl font-semibold">Carbon twill</h2>
 		<Button variant="outline" size="sm" onclick={() => (recipe = normalizeShaderRecipe(start))}><RotateCcw class="lucide" data-icon="inline-start" />Reset</Button>
 	</div>
 	{@render Group({ title: "Start from", children: startGroup })}

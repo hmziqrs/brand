@@ -16,7 +16,7 @@ const days = [...new Set(items.map((i) => i.day))];
 const unread = items.filter((i) => i.unread);
 ---
 
-<section data-slot="notification-list" aria-label={label} class={cn("flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10", className)} {...rest}>
+<section data-slot="notification-list" aria-label={label} class={cn("flex flex-col overflow-hidden rounded-card ring-1 ring-foreground/10", className)} {...rest}>
   <header class="flex items-center justify-between gap-3 border-b px-4 py-3">
     <h2 class="text-sm font-medium">
       {label}
@@ -39,7 +39,7 @@ const unread = items.filter((i) => i.unread);
                   data-unread={n.unread ? "" : undefined}
                   class="group flex gap-3 px-4 py-3 transition-colors outline-none hover:bg-foreground/5 focus-visible:bg-foreground/5"
                 >
-                  <span class="mt-1 grid size-7 shrink-0 place-items-center rounded-md border text-muted-foreground [&_svg]:size-4">
+                  <span class="mt-1 grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground [&_svg]:size-4">
                     {n.icon && <n.icon class="lucide" />}
                   </span>
                   <span class="flex min-w-0 flex-1 flex-col gap-1">

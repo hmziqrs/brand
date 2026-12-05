@@ -14,7 +14,7 @@ const { title, drag = true, bounds = "[data-window-bounds]", class: className } 
 <figure data-slot="drag-window" data-bounds={bounds} class={cn("group/window relative m-0 data-[held]:z-30", className)}>
   <Glass
     variant="frost"
-    class="overflow-hidden rounded-xl border border-background/25 shadow-[0_1px_0_0_color-mix(in_oklab,white_30%,transparent)_inset,0_30px_70px_-28px_color-mix(in_oklab,black_55%,transparent)] transition-shadow duration-200 group-data-[held]/window:shadow-[0_1px_0_0_color-mix(in_oklab,white_30%,transparent)_inset,0_44px_90px_-30px_color-mix(in_oklab,black_70%,transparent)] motion-reduce:transition-none dark:border-foreground/25"
+    class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay transition-shadow duration-200 motion-reduce:transition-none dark:border-foreground/25"
   >
     <div role="presentation" data-drag-handle={drag || undefined} class={cn("relative flex h-11 items-center border-b border-foreground/10 px-4 select-none", drag && "cursor-grab touch-none active:cursor-grabbing")}>
       <span aria-hidden="true" class="flex gap-2"><i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow"></i><i class="size-3 rounded-full bg-green"></i></span>

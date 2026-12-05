@@ -23,7 +23,7 @@
 		bind:ref
 		bind:value
 		type={shown ? "text" : "password"}
-		class={`pr-10 ${authFieldClass}`}
+		class={`pr-12 ${authFieldClass}`}
 		{...rest}
 	/>
 	<Button

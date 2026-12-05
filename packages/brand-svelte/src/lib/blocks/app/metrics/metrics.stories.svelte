@@ -22,7 +22,7 @@
 {#snippet barChart()}
 	<div class="flex h-8 items-end gap-1" aria-hidden="true">
 		{#each [40, 55, 45, 62, 58, 72, 68, 84] as h, i (i)}
-			<div class="w-full rounded-xs {i === 7 ? 'bg-primary' : 'bg-muted'}" style="height: {h}%"></div>
+			<div class="w-full rounded-control {i === 7 ? 'bg-primary' : 'bg-muted'}" style="height: {h}%"></div>
 		{/each}
 	</div>
 {/snippet}
@@ -187,13 +187,13 @@
 
 <Story name="Meter, the demo row" asChild>
 	<div class="grid max-w-4xl gap-3 sm:grid-cols-3">
-		<div class="rounded-xl border border-border px-4 py-4">
+		<div class="rounded-card border border-border px-4 py-4">
 			<UsageMeter label="Events this month" used={usage.events.used} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" />
 		</div>
-		<div class="rounded-xl border border-border px-4 py-4">
+		<div class="rounded-card border border-border px-4 py-4">
 			<UsageMeter variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 		</div>
-		<div class="rounded-xl border border-border px-4 py-4">
+		<div class="rounded-card border border-border px-4 py-4">
 			<UsageMeter label="Data kept" used={usage.retention.used} limit={usage.retention.limit} unit={usage.retention.unit} />
 		</div>
 	</div>

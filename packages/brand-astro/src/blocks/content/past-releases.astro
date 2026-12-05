@@ -11,5 +11,5 @@ const { release, fold = true, open = false, level = 3, longDate = false, spots, 
 ---
 
 <ReleaseHead release={release} level={level} longDate={longDate} />
-{release.title && <p class="mt-3 text-xl leading-snug font-medium tracking-[-0.02em] text-balance text-foreground md:text-2xl">{release.title}</p>}
+{release.title && <p class="mt-3 text-xl font-medium text-balance text-foreground">{release.title}</p>}
 <ReleaseNotes release={release} variant={fold ? "summary" : "grouped"} open={open} spots={spots} full={full} />

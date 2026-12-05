@@ -6,7 +6,7 @@
 	let { href, class: className, children, ...rest }: OutlineCardProps & { class?: string; children?: Snippet } & Record<string, unknown> = $props();
 
 	const cls = $derived(cn(
-		"relative flex flex-col gap-3 overflow-hidden rounded-xl p-6 text-sm text-foreground ring-1 ring-foreground/10",
+		"relative flex flex-col gap-3 overflow-hidden rounded-card p-6 text-sm text-foreground ring-1 ring-foreground/10",
 		href && "no-underline transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50",
 		className,
 	));

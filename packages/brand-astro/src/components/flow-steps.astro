@@ -14,16 +14,16 @@ const { steps, class: className } = Astro.props;
 const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
 ---
 
-<div data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-14", className)}>
+<div data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)}>
   <svg data-flow-wires aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 1 1"></svg>
   {
     steps.map((s, i) => {
       const Icon = s.icon;
       return (
-        <div class={cn("relative pl-5 lg:pl-0", offsets[i % offsets.length])}>
+        <div class={cn("relative pl-6 lg:pl-0", offsets[i % offsets.length])}>
           <article
             data-flow-node={i}
-            class="relative rounded-2xl bg-background shadow-[0_24px_48px_-28px_color-mix(in_oklab,black_70%,transparent)] ring-1 ring-foreground/10 transition-[box-shadow] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] data-hot:ring-primary data-near:ring-primary/45 motion-reduce:transition-none"
+            class="relative rounded-overlay bg-background shadow-overlay ring-1 ring-foreground/10 transition-[box-shadow] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] data-hot:ring-primary data-near:ring-primary/45 motion-reduce:transition-none"
           >
             <header class="flex h-11 items-center gap-2 border-b border-foreground/10 px-4">
               {Icon && <Icon class="lucide size-4 text-primary" />}
@@ -34,7 +34,7 @@ const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
               <slot name={`content-${i + 1}`} />
             </div>
           </article>
-          <p class="mt-4 max-w-[30ch] text-base leading-snug text-foreground">{s.caption}</p>
+          <p class="mt-4 max-w-[30ch] text-base text-foreground">{s.caption}</p>
         </div>
       );
     })

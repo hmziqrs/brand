@@ -13,7 +13,7 @@ type Props = Omit<HTMLAttributes<"nav">, "children"> & FooterColumnsProps;
 const { columns, linkClass, class: className, ...rest } = Astro.props;
 ---
 
-<nav data-slot="footer-columns" aria-label={config.strings.footer.columns} class={cn("grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3", className)} {...rest}>
+<nav data-slot="footer-columns" aria-label={config.strings.footer.columns} class={cn("grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3", className)} {...rest}>
   {
     columns.map((col) => (
       <div class="min-w-0">

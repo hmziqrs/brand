@@ -71,7 +71,7 @@
 	</PictureCard>
 {/snippet}
 
-<div data-slot="magazine-index" class={cn("pb-28 md:pb-36", className)}>
+<div data-slot="magazine-index" class={cn("pb-32", className)}>
 	<Container size="wide" class="pt-12 md:pt-16">
 		<h1 class={cn(type.display, "text-foreground")}>{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}</h1>
 		{#if lede}<p class={cn("mt-6 md:mt-8", type.lede)}>{lede}</p>{/if}
@@ -96,7 +96,7 @@
 					<EmptyNote>{fill(t.topics.empty, { topic: g.topic })}</EmptyNote>
 				{/if}
 				{#if g.big.length > 0}
-					<div class="mt-10 grid gap-x-8 gap-y-14 md:mt-12 md:grid-cols-2">
+					<div class="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">
 						{#each g.big as p (p.title)}{@render card(p, "lg")}{/each}
 					</div>
 				{/if}
@@ -106,7 +106,7 @@
 					</div>
 				{/if}
 				{#if g.tail.length > 0}
-					<div class="mt-20 md:mt-24">
+					<div class="mt-24">
 						<div class="mb-6 flex items-baseline justify-between gap-4">
 							<h2 class={sectionTitle}>{t.topics.furtherBack}</h2>
 							<span class={cn("hidden md:inline", type.small)}>{t.topics.furtherBackHint}</span>
@@ -123,6 +123,6 @@
 			<h2 class={sectionTitle}>{t.topics.shelf}</h2>
 			<p class={cn("max-w-[36ch]", type.lede)}>{t.topics.shelfLede}</p>
 		</div>
-		<TopicCards items={shelf} value={topic} onChange={pick} {tone} class="mt-10" />
+		<TopicCards items={shelf} value={topic} onChange={pick} {tone} class="mt-12" />
 	</Container>
 </div>

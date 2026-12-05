@@ -14,31 +14,31 @@
 {/snippet}
 
 <Story name="Form actions" asChild>
-	<div class="max-w-2xl rounded-xl border border-border bg-background">
+	<div class="max-w-2xl rounded-card border border-border bg-background">
 		<FormActions dirty={false} pending={false} />
 	</div>
 </Story>
 
 <Story name="Form actions, dirty" asChild>
-	<div class="max-w-2xl rounded-xl border border-border bg-background">
+	<div class="max-w-2xl rounded-card border border-border bg-background">
 		<FormActions dirty={true} pending={false} cancel={cancelButton} />
 	</div>
 </Story>
 
 <Story name="Form actions, saving" asChild>
-	<div class="max-w-2xl rounded-xl border border-border bg-background">
+	<div class="max-w-2xl rounded-card border border-border bg-background">
 		<FormActions dirty={true} pending={true} cancel={cancelButton} />
 	</div>
 </Story>
 
 <Story name="Form actions, saved" asChild>
-	<div class="max-w-2xl rounded-xl border border-border bg-background">
+	<div class="max-w-2xl rounded-card border border-border bg-background">
 		<FormActions dirty={false} pending={false} saved={true} />
 	</div>
 </Story>
 
 <Story name="Form actions, error" asChild>
-	<div class="max-w-2xl rounded-xl border border-border bg-background">
+	<div class="max-w-2xl rounded-card border border-border bg-background">
 		<FormActions
 			dirty={true}
 			pending={false}

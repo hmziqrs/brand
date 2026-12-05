@@ -71,7 +71,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<CalendarRoot type="single" value={now} class="rounded-md border w-fit" />
+	<CalendarRoot type="single" value={now} class="rounded-control border w-fit" />
 </Story>
 
 <Story name="Multiple" asChild>
@@ -79,16 +79,16 @@
 		type="multiple"
 		value={[now, now.add({ days: 2 }), now.add({ days: 8 })]}
 		preventDeselect
-		class="rounded-md border w-fit"
+		class="rounded-control border w-fit"
 	/>
 </Story>
 
 <Story name="Disabled" asChild>
-	<CalendarRoot type="single" value={now} {isDateDisabled} class="rounded-md border w-fit" />
+	<CalendarRoot type="single" value={now} {isDateDisabled} class="rounded-control border w-fit" />
 </Story>
 
 <Story name="MultipleMonths" asChild>
-	<CalendarRoot type="single" value={now} numberOfMonths={2} class="rounded-md border w-fit">
+	<CalendarRoot type="single" value={now} numberOfMonths={2} class="rounded-control border w-fit">
 		{#snippet day({ outsideMonth })}
 			{#if !outsideMonth}
 				<CalendarDay />
@@ -103,5 +103,5 @@
 	play={navigateMonths}
 	asChild
 >
-	<CalendarRoot type="single" bind:placeholder={playPlaceholder} class="rounded-md border w-fit" />
+	<CalendarRoot type="single" bind:placeholder={playPlaceholder} class="rounded-control border w-fit" />
 </Story>

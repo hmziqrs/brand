@@ -18,7 +18,7 @@
 </script>
 
 {#if others.length}
-	<div data-slot="footer-family" class={cn("flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10", className)}>
+	<div data-slot="footer-family" class={cn("flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-12", className)}>
 		<h2 class={cn(footerLabel, "shrink-0")}>{title ?? config.family.title}</h2>
 		<ul class="flex flex-wrap gap-x-6 gap-y-3">
 			{#each others as f (f.id)}

@@ -18,18 +18,18 @@ const initials = name
 
 {
   variant === "card" ? (
-    <article data-slot="person-card" class={cn("flex flex-col gap-4 rounded-xl p-6 ring-1 ring-foreground/10", className)} {...rest}>
+    <article data-slot="person-card" class={cn("flex flex-col gap-4 rounded-card p-6 ring-1 ring-foreground/10", className)} {...rest}>
       <Avatar size="lg" class="size-14">
         {src && <AvatarImage src={src} alt={name} />}
         <AvatarFallback class="bg-transparent font-medium ring-1 ring-foreground/15">{initials}</AvatarFallback>
       </Avatar>
       <div class="flex flex-col gap-1"><h3 class="font-medium">{name}</h3><p class="text-sm text-muted-foreground">{role}</p></div>
-      {bio && <p class="text-sm leading-relaxed text-muted-foreground">{bio}</p>}
+      {bio && <p class="text-sm text-muted-foreground">{bio}</p>}
       <div class="mt-auto">
         {links.length > 0 && (
           <div class="flex gap-1">
             {links.map((l) => (
-              <a href={l.href} aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+              <a href={l.href} aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
                 <BrandIcon icon={l.icon} class="size-4" />
               </a>
             ))}
@@ -47,7 +47,7 @@ const initials = name
       {links.length > 0 && (
         <div class="flex gap-1">
           {links.map((l) => (
-            <a href={l.href} aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+            <a href={l.href} aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
               <BrandIcon icon={l.icon} class="size-4" />
             </a>
           ))}

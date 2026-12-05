@@ -47,7 +47,7 @@
 	<div data-slot="app-shell" class={cn("bg-background flex min-h-dvh flex-col", className)}>
 		<a
 			href="#app-content"
-			class="bg-background sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:m-0 focus-visible:rounded-md border px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="bg-background sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:m-0 focus-visible:rounded-control border px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			Skip to content
 		</a>
@@ -61,7 +61,7 @@
 					aria-label="Open menu"
 					aria-expanded={menuOpen}
 					onclick={() => (menuOpen = true)}
-					class="inline-flex size-8 shrink-0 items-center justify-center rounded-md outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+					class="inline-flex size-8 shrink-0 items-center justify-center rounded-control outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
 				>
 					<MenuIcon class="lucide" />
 				</button>
@@ -71,7 +71,7 @@
 						<a
 							href={item.href}
 							aria-current={active ? "page" : undefined}
-							class={cn("shrink-0 rounded-md text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50", topLink)}
+							class={cn("shrink-0 rounded-control text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50", topLink)}
 						>
 							{#if item.icon}
 								<item.icon class="lucide" />
@@ -107,7 +107,7 @@
 						aria-current={active ? "page" : undefined}
 						onclick={() => (menuOpen = false)}
 						class={cn(
-							"flex h-9 w-full shrink-0 items-center gap-2 rounded-md px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+							"flex h-9 w-full shrink-0 items-center gap-2 rounded-control px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
 							active ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
 						)}
 					>
@@ -124,7 +124,7 @@
 	<Sidebar.Provider {open} data-slot="app-shell" class={className}>
 		<a
 			href="#app-content"
-			class="bg-background sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:m-0 focus-visible:rounded-md border px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="bg-background sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:m-0 focus-visible:rounded-control border px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			Skip to content
 		</a>
@@ -154,7 +154,7 @@
 									{#if crumb.href && i < breadcrumbs.length - 1}
 										<Breadcrumb.Link
 											href={crumb.href}
-											class="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+											class="rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 										>
 											{crumb.label}
 										</Breadcrumb.Link>
