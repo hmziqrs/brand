@@ -12,8 +12,10 @@
  * glass clears), so they blur as a single bar, and
  * the body scrolls under it. The band is a sibling of the header, so it
  * stays pinned until its parent ends: wrap the header and the body in one
- * element (PostArticle does). Scroll driven, off the main thread; without
- * support, or with reduced motion, the band still pins and nothing drifts.
+ * element (PostArticle does). Pinned is a state, not a scroll position: when
+ * the band pins, or lets go, the strip, the picture and the nav glass change
+ * over a short fade. Only the drift follows the scroll (off the main thread,
+ * none with reduced motion). Without JS the band still pins, picture showing.
  */
 import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
 import * as recipes from "@hmziq/brand-core/recipes";
@@ -158,20 +160,13 @@ const band = coverMode === "band" && picture;
 }
 
 <style is:global>
-  /* The band's stage is the band's parent: it holds the sizes, the timeline's
-     name and the offset the contents rail adds under the pinned strip. */
+  /* The band's stage is the band's parent: it holds the sizes and the offset
+     the contents rail adds under the pinned strip. */
   :where(:has(> [data-slot="post-cover"][data-cover-mode="band"])) {
     --cover-h: clamp(11rem, 60vw, 20rem);
     --cover-keep: 2.75rem;
     --cover-travel: calc(var(--cover-h) - var(--cover-keep));
     --post-pin: var(--cover-keep);
-    /* Ends the moment the band lets go of the nav, at the end of the stage. */
-    view-timeline: --post-stage block;
-    view-timeline-inset: calc(var(--nav-h, 0px) + var(--cover-keep)) 0px;
-  }
-  /* Scoped at the root so the sticky nav can follow the band too. */
-  html:has([data-slot="post-cover"][data-cover-mode="band"]) {
-    timeline-scope: --post-cover, --post-stage;
   }
   @media (min-width: 768px) {
     :where(:has(> [data-slot="post-cover"][data-cover-mode="band"])) {
@@ -181,6 +176,7 @@ const band = coverMode === "band" && picture;
   /* Links to a heading land below the pinned strip (headings already clear the nav). */
   html:has([data-slot="post-cover"][data-cover-mode="band"]) {
     scroll-padding-top: 2.75rem;
+    timeline-scope: --post-cover;
   }
 
   /* The stretch of scroll the band travels before it pins; it takes no room. */
@@ -193,97 +189,118 @@ const band = coverMode === "band" && picture;
   }
 
   [data-slot="post-cover"][data-cover-mode="band"] {
-    background-color: var(--background);
     position: sticky;
     top: calc(var(--nav-h, 0px) - var(--cover-travel));
     z-index: 20;
     height: var(--cover-h);
+    background-color: var(--background);
   }
 
+  /* Pinned is a state, not a scroll position: the script sets data-pinned on
+     the band (and on html) the moment it pins, clears it when the band lets go
+     at the end of its stage, and the change plays out over a short fade. */
+  [data-slot="post-cover"][data-cover-mode="band"],
+  [data-post-cover-media],
+  [data-post-cover-strip] {
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+  [data-slot="post-cover"][data-cover-mode="band"] {
+    transition-property: background-color;
+  }
+  [data-post-cover-media] {
+    transition-property: opacity;
+  }
   [data-post-cover-strip] {
     opacity: 0;
+    transition-property: opacity;
+  }
+  [data-slot="post-cover"][data-cover-mode="band"][data-pinned] {
+    background-color: transparent;
+  }
+  [data-slot="post-cover"][data-pinned] [data-post-cover-media] {
+    opacity: 0;
+  }
+  [data-slot="post-cover"][data-pinned] [data-post-cover-strip] {
+    opacity: 1;
   }
 
+  /* Pinned, the strip's glass runs up under the nav and the nav's own glass
+     clears: one blurred surface, no seam where two blurs would meet. */
+  html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"]) {
+    transition:
+      background-color 200ms ease-out,
+      backdrop-filter 200ms ease-out,
+      -webkit-backdrop-filter 200ms ease-out;
+  }
+  html[data-post-band-pinned] [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"]) {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="post-cover"][data-cover-mode="band"],
+    [data-post-cover-media],
+    [data-post-cover-strip],
+    html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky] {
+      transition: none;
+    }
+  }
+
+  /* The picture's drift is the one part that follows the scroll. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      [data-slot="post-cover"][data-cover-mode="band"],
-      [data-post-cover-media],
-      [data-post-cover-strip] {
-        animation-timing-function: linear;
-        animation-fill-mode: both;
+      [data-post-cover-media] {
+        animation: post-cover-drift linear both;
         animation-timeline: --post-cover;
         animation-range: exit 0% exit 100%;
-      }
-      [data-post-cover-media] {
-        animation-name: post-cover-drift;
         will-change: transform;
-      }
-      [data-post-cover-strip] {
-        animation-name: post-cover-strip;
-      }
-      [data-slot="post-cover"][data-cover-mode="band"] {
-        animation-name: post-cover-ground;
-      }
-      /* Pinned, the strip's glass runs up under the nav and the nav's own glass
-         clears: one blurred surface, no seam where two blurs would meet. Once the
-         band scrolls away with the end of its stage, the nav's glass comes back. */
-      html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"]) {
-        animation:
-          post-nav-clear linear both,
-          post-nav-glass linear both;
-        animation-timeline: --post-cover, --post-stage;
-        animation-range:
-          exit 55% exit 100%,
-          exit 97% exit 100%;
       }
     }
   }
 
   @keyframes post-cover-drift {
-    55% {
-      opacity: 1;
-    }
     to {
-      opacity: 0;
       transform: translateY(calc(var(--cover-travel) / 2));
     }
   }
-
-  /* Pinned, the band is clear: the nav and the title strip are one glass over the body. */
-  @keyframes post-cover-ground {
-    0%,
-    55% {
-      background-color: var(--background);
-    }
-    100% {
-      background-color: transparent;
-    }
-  }
-
-  @keyframes post-nav-clear {
-    to {
-      background-color: transparent;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-  }
-
-  /* The band has scrolled away: the nav takes its own glass back. */
-  @keyframes post-nav-glass {
-    to {
-      background-color: color-mix(in oklab, var(--background) 40%, transparent);
-      -webkit-backdrop-filter: blur(var(--blur-md, 12px)) saturate(1.5);
-      backdrop-filter: blur(var(--blur-md, 12px)) saturate(1.5);
-    }
-  }
-
-  @keyframes post-cover-strip {
-    0%,
-    55% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
 </style>
+
+<script>
+  import { onPage } from "@hmziq/brand-core/page";
+
+  // The band is pinned exactly while it sits at its sticky offset: below it, it
+  // is still travelling up; above it, the end of its stage is pulling it away.
+  // Read on scroll (one rAF a frame), written only on change.
+  onPage(() => {
+    const band = document.querySelector<HTMLElement>('[data-slot="post-cover"][data-cover-mode="band"]');
+    if (!band) return;
+    const root = document.documentElement;
+    let frame = 0;
+    let pinned: boolean | undefined;
+
+    const update = () => {
+      frame = 0;
+      const offset = parseFloat(getComputedStyle(band).top) || 0;
+      const next = Math.abs(band.getBoundingClientRect().top - offset) < 1;
+      if (next === pinned) return;
+      pinned = next;
+      band.toggleAttribute("data-pinned", next);
+      root.toggleAttribute("data-post-band-pinned", next);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+      root.removeAttribute("data-post-band-pinned");
+    };
+  });
+</script>
