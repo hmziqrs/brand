@@ -35,26 +35,9 @@
       "port": 6007
     },
     {
-      "name": "agent-pilot",
-      "runtimeExecutable": "bun",
-      "runtimeArgs": [
-        "run",
-        "--filter",
-        "agent-pilot",
-        "dev"
-      ],
-      "port": 5410
-    },
-    {
       "name": "marks",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "4390",
-        "--directory",
-        "explorations/marks"
-      ],
+      "runtimeExecutable": "bunx",
+      "runtimeArgs": ["serve", "explorations/marks", "-l", "4390"],
       "port": 4390
     },
     {

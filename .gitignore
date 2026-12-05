@@ -32,7 +32,6 @@ storybook-static
 compare/
 
 # Storybook
-storybook-static
 debug-storybook.log
 *.tsbuildinfo
 

@@ -10,8 +10,7 @@
     "packages/*",
     "apps/*",
     "boilerplates/*",
-    "assets/video/source",
-    "explorations/*"
+    "assets/video/source"
   ],
   "trustedDependencies": [
     "esbuild",
@@ -22,7 +21,7 @@
     "storybook": "bun run --filter @hmziq/brand-svelte storybook",
     "build": "bun run --filter @hmziq/brand-core build && bun run --filter svelte-app build && bun run --filter astro-app build",
     "build-storybook": "bun run --filter @hmziq/brand-svelte build-storybook",
-    "typecheck": "bun run --filter @hmziq/brand-core build && tsc -b && tsc -p scripts && bun run --filter @hmziq/brand-astro typecheck && bun run --filter astro-app typecheck && bun run --filter brand-site typecheck",
+    "typecheck": "bun run --filter @hmziq/brand-core build && tsc -b && tsc -p scripts && bun run --filter @hmziq/brand-astro typecheck && bun run --filter astro-app typecheck && bun run --filter brand-site typecheck && bun run --filter @hmziq/brand-check typecheck && bun run --filter @hmziq/brand-video typecheck",
     "test": "bun run --filter @hmziq/brand-core test && bun run --filter @hmziq/brand-check test && bun scripts/ensure-built.ts && bun run --filter @hmziq/brand-astro test",
     "check:motion": "bun scripts/check-motion.ts",
     "check:colors": "bun scripts/check-colors.ts",
@@ -32,25 +31,27 @@
     "check:exports": "bun scripts/check-exports.ts",
     "check:fresh-package": "bun scripts/check-fresh-package.ts",
     "check:neutral": "bun scripts/check-neutral.ts",
+    "check:shader-posters": "bun scripts/generate-shader-posters.ts --check",
     "ensure-built": "bun scripts/ensure-built.ts",
     "check:contrast": "bun scripts/check-contrast.ts",
     "check:brand-kit": "bun scripts/brand-kit.ts --check",
     "brand-kit:sync": "bun scripts/brand-kit.ts",
-    "render-assets": "bun scripts/render-assets.ts",
-    "og-maker": "bun scripts/og-maker.ts",
+    "render-assets": "bun scripts/assets/render-assets.ts",
+    "og-maker": "bun scripts/assets/og-maker.ts",
     "check:assets": "bun scripts/check-assets.ts",
-    "render:video": "bun assets/video/source/scripts/render-video.ts",
-    "render:motion": "bun assets/video/source/scripts/render-motion.ts",
+    "check:media": "bun scripts/check-assets.ts --media",
+    "render:video": "bun run --filter @hmziq/brand-video render:video",
+    "render:motion": "bun run --filter @hmziq/brand-video render:motion",
     "lint": "oxlint",
-    "check": "bun run lint && bun run typecheck && bun run test && bun run check:kit && bun run check:motion && bun run check:colors && bun run check:labels && bun run check:scale && bun run check:changesets && bun run check:contrast && bun run check:brand-kit && bun run check:assets && bun run check:parity && bun run check:markup && bun run check:fresh-package && bun run check:neutral",
+    "check": "bun run lint && bun run typecheck && bun run test && bun run check:kit && bun run check:motion && bun run check:colors && bun run check:labels && bun run check:scale && bun run check:changesets && bun run check:contrast && bun run check:brand-kit && bun run check:assets && bun run check:parity && bun run check:markup && bun run check:fresh-package && bun run check:neutral && bun run check:shader-posters",
     "check:kit": "bun run --filter @hmziq/brand-svelte check && bun run --filter svelte-app check",
     "check:parity": "bun scripts/check-parity.ts",
     "check:markup": "bun --conditions=svelte scripts/check-markup.ts",
     "check:visual": "bun scripts/check-visual.ts",
-    "check:fresh-copy": "bun scripts/check-fresh-copy.ts",
-    "new-project": "bun scripts/new-project.ts",
+    "check:fresh-copy": "bun scripts/generator/check-fresh-copy.ts",
+    "new-project": "bun scripts/generator/new-project.ts",
     "registry:generate": "bun scripts/generate-registries.ts",
-    "registry:build": "bun scripts/build-registries.ts",
+    "registry:build": "bun scripts/generator/build-registries.ts",
     "compare": "bun scripts/compare.ts"
   },
   "devDependencies": {
@@ -67,6 +68,6 @@
     "png-to-ico": "3.0.2",
     "pngjs": "^7.0.0",
     "sharp": "^0.35.6",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.3"
   }
 }

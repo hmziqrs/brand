@@ -26,10 +26,23 @@ dist-ssr
 *storybook.log
 storybook-static
 
+# kits.md, repo setup for the kits
+.svelte-kit
+.astro
+compare/
+
 # Storybook
-storybook-static
 debug-storybook.log
 *.tsbuildinfo
+
+# Agent/tool artifacts
+.mimosa/
+.v2c/
+.video_agent/
+
+# Cloudflare build output
+.cloudflare
+.wrangler
 
 # ===== ↑ 以上同步自 .gitignore（「从 .gitignore 同步」只重写以上部分）=====
 .git/
