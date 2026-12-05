@@ -45,6 +45,38 @@
 	const coverSrc = $derived(cover ? (typeof cover.src === "string" ? brandSite().link(cover.src) : cover.src.src) : undefined);
 	const coverWidth = $derived(cover ? (cover.width ?? (typeof cover.src === "string" ? 1200 : cover.src.width)) : undefined);
 	const coverHeight = $derived(cover ? (cover.height ?? (typeof cover.src === "string" ? 675 : cover.src.height)) : undefined);
+
+	// The band is pinned exactly while it sits at its sticky offset: below it, it
+	// is still travelling up; above it, the end of its stage is pulling it away.
+	// Read on scroll (one rAF a frame), written only on change.
+	let bandEl = $state<HTMLElement>();
+	let pinned = $state(false);
+	$effect(() => {
+		const el = bandEl;
+		if (!el) return;
+		const root = document.documentElement;
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const offset = parseFloat(getComputedStyle(el).top) || 0;
+			const next = Math.abs(el.getBoundingClientRect().top - offset) < 1;
+			if (next === pinned) return;
+			pinned = next;
+			root.toggleAttribute("data-post-band-pinned", next);
+		};
+		const schedule = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+		update();
+		addEventListener("scroll", schedule, { passive: true });
+		addEventListener("resize", schedule);
+		return () => {
+			cancelAnimationFrame(frame);
+			removeEventListener("scroll", schedule);
+			removeEventListener("resize", schedule);
+			root.removeAttribute("data-post-band-pinned");
+		};
+	});
 </script>
 
 <header data-slot="post-header" data-width={width} data-align={wide ? align : undefined} data-cover-mode={picture ? coverMode : undefined} class={className}>
@@ -88,7 +120,7 @@
 </header>
 {#if band}
 	<div data-post-cover-sentinel aria-hidden="true" class="mt-10 md:mt-16"></div>
-	<figure data-slot="post-cover" data-cover-mode="band" data-line-art-host class="border-y border-border">
+	<figure bind:this={bandEl} data-slot="post-cover" data-cover-mode="band" data-pinned={pinned ? "" : undefined} data-line-art-host class="border-y border-border">
 		<div class="absolute inset-0 overflow-clip">
 			<div data-post-cover-media class="absolute inset-0">
 				{#if cover}
@@ -118,28 +150,26 @@
 {/if}
 
 <style>
+	/* The band's stage is the band's parent: it holds the sizes and the offset
+	   the contents rail adds under the pinned strip. */
 	:global(:where(:has(> [data-slot="post-cover"][data-cover-mode="band"]))) {
 		--cover-h: clamp(11rem, 60vw, 20rem);
 		--cover-keep: 2.75rem;
 		--cover-travel: calc(var(--cover-h) - var(--cover-keep));
 		--post-pin: var(--cover-keep);
-		/* Ends the moment the band lets go of the nav, at the end of the stage. */
-		view-timeline: --post-stage block;
-		view-timeline-inset: calc(var(--nav-h, 0px) + var(--cover-keep)) 0px;
-	}
-	/* Scoped at the root so the sticky nav can follow the band too. */
-	:global(html:has([data-slot="post-cover"][data-cover-mode="band"])) {
-		timeline-scope: --post-cover, --post-stage;
 	}
 	@media (min-width: 768px) {
 		:global(:where(:has(> [data-slot="post-cover"][data-cover-mode="band"]))) {
 			--cover-h: clamp(15rem, 56vh, 38rem);
 		}
 	}
+	/* Links to a heading land below the pinned strip (headings already clear the nav). */
 	:global(html:has([data-slot="post-cover"][data-cover-mode="band"])) {
 		scroll-padding-top: 2.75rem;
+		timeline-scope: --post-cover;
 	}
 
+	/* The stretch of scroll the band travels before it pins; it takes no room. */
 	[data-post-cover-sentinel] {
 		height: var(--cover-travel);
 		margin-bottom: calc(var(--cover-travel) * -1);
@@ -149,96 +179,80 @@
 	}
 
 	[data-slot="post-cover"][data-cover-mode="band"] {
-		background-color: var(--background);
 		position: sticky;
 		top: calc(var(--nav-h, 0px) - var(--cover-travel));
 		z-index: 20;
 		height: var(--cover-h);
+		background-color: var(--background);
 	}
 
+	/* Pinned is a state, not a scroll position: the effect sets data-pinned on
+	   the band (and on html) the moment it pins, clears it when the band lets go
+	   at the end of its stage, and the change plays out over a short fade. */
+	[data-slot="post-cover"][data-cover-mode="band"],
+	[data-post-cover-media],
+	[data-post-cover-strip] {
+		transition-duration: 200ms;
+		transition-timing-function: ease-out;
+	}
+	[data-slot="post-cover"][data-cover-mode="band"] {
+		transition-property: background-color;
+	}
+	[data-post-cover-media] {
+		transition-property: opacity;
+	}
 	[data-post-cover-strip] {
 		opacity: 0;
+		transition-property: opacity;
+	}
+	[data-slot="post-cover"][data-cover-mode="band"][data-pinned] {
+		background-color: transparent;
+	}
+	[data-slot="post-cover"][data-pinned] [data-post-cover-media] {
+		opacity: 0;
+	}
+	[data-slot="post-cover"][data-pinned] [data-post-cover-strip] {
+		opacity: 1;
 	}
 
+	/* Pinned, the strip's glass runs up under the nav and the nav's own glass
+	   clears: one blurred surface, no seam where two blurs would meet. */
+	:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"])) {
+		transition:
+			background-color 200ms ease-out,
+			backdrop-filter 200ms ease-out,
+			-webkit-backdrop-filter 200ms ease-out;
+	}
+	:global(html[data-post-band-pinned] [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"])) {
+		background-color: transparent;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot="post-cover"][data-cover-mode="band"],
+		[data-post-cover-media],
+		[data-post-cover-strip],
+		:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]) {
+			transition: none;
+		}
+	}
+
+	/* The picture's drift is the one part that follows the scroll. */
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {
-			[data-slot="post-cover"][data-cover-mode="band"],
-			[data-post-cover-media],
-			[data-post-cover-strip] {
-				animation-timing-function: linear;
-				animation-fill-mode: both;
+			[data-post-cover-media] {
+				animation: post-cover-drift linear both;
 				animation-timeline: --post-cover;
 				animation-range: exit 0% exit 100%;
-			}
-			[data-post-cover-media] {
-				animation-name: post-cover-drift;
 				will-change: transform;
-			}
-			[data-post-cover-strip] {
-				animation-name: post-cover-strip;
-			}
-			[data-slot="post-cover"][data-cover-mode="band"] {
-				animation-name: post-cover-ground;
-			}
-			/* Pinned, the strip's glass runs up under the nav and the nav's own glass
-			   clears: one blurred surface, no seam where two blurs would meet. */
-			:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"])) {
-				animation-name: post-nav-clear, post-nav-glass;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
-				animation-timeline: --post-cover, --post-stage;
-				animation-range:
-					exit 55% exit 100%,
-					exit 97% exit 100%;
 			}
 		}
 	}
 
 	@keyframes post-cover-drift {
-		55% {
-			opacity: 1;
-		}
 		to {
-			opacity: 0;
 			transform: translateY(calc(var(--cover-travel) / 2));
-		}
-	}
-
-	/* Pinned, the band is clear: the nav and the title strip are one glass over the body. */
-	@keyframes post-cover-ground {
-		0%,
-		55% {
-			background-color: var(--background);
-		}
-		100% {
-			background-color: transparent;
-		}
-	}
-
-	/* The band has scrolled away: the nav takes its own glass back. */
-	@keyframes -global-post-nav-glass {
-		to {
-			background-color: color-mix(in oklab, var(--background) 40%, transparent);
-			-webkit-backdrop-filter: blur(var(--blur-md, 12px)) saturate(1.5);
-			backdrop-filter: blur(var(--blur-md, 12px)) saturate(1.5);
-		}
-	}
-
-	@keyframes -global-post-nav-clear {
-		to {
-			background-color: transparent;
-			-webkit-backdrop-filter: none;
-			backdrop-filter: none;
-		}
-	}
-
-	@keyframes post-cover-strip {
-		0%,
-		55% {
-			opacity: 0;
-		}
-		100% {
-			opacity: 1;
 		}
 	}
 </style>
