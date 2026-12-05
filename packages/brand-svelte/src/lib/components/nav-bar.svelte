@@ -234,7 +234,7 @@
 {/snippet}
 
 {#if variant === "floating"}
-	<div data-slot="nav-bar" data-variant={variant} class={cn("relative z-40", sticky && "sticky top-0", className)}>
+	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40", sticky && "sticky top-0", className)}>
 		{@render banner()}
 		<div class="px-4 pt-4">
 			<Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-5">
@@ -246,7 +246,7 @@
 	</div>
 {:else if variant === "centered"}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
+	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)}>
 		<Container size="wide" class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
 			<div class="min-w-0">{@render nav(links.slice(0, half), align)}</div>
 			{@render brand()}
@@ -258,7 +258,7 @@
 	</header>
 {:else}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-md backdrop-saturate-150", className)}>
+	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)}>
 		<Container size="wide" class={cn("flex h-14 items-center gap-6", rowClass)}>
 			{@render brand()}
 			<div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>{@render nav(links, align)}</div>
@@ -266,3 +266,13 @@
 		</Container>
 	</header>
 {/if}
+
+<style>
+	/* Sticky headers publish their height, so anchors and sticky pieces clear them: var(--nav-h, 0px). */
+	:global(:root:has([data-slot="nav-bar"][data-sticky])) {
+		--nav-h: 3.5rem;
+	}
+	:global(:root:has([data-slot="nav-bar"][data-sticky][data-variant="floating"])) {
+		--nav-h: 4.5rem;
+	}
+</style>
