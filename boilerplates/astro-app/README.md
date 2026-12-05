@@ -22,12 +22,12 @@ Astro components). Start new projects with `bun run new-project astro <folder> -
 - `src/pages/index.astro`: the landing page, from the site blocks. Example
   content: replace every word before shipping.
 - `src/pages/blog`, `docs`, `changelog`, `faq`, `privacy`, `terms`, `about`,
-  `contact`, `404` and `components`: the content pages, from the
+  `contact` and `404`: the content pages, from the
   content-page blocks. The posts and docs pages come from the content
   collections in `src/content/`, rendered through core's Markdown plugins
   (astro.config.ts, with the built-in highlighter off). All example content.
 - `src/pages/kit/`: the gallery: one page per group, every piece in every
-  state. Each section's id is the piece's anchor in `scripts/pieces.json`,
+  state. Each section's id is the piece's anchor in `packages/brand-roster/pieces.json`,
   which `bun run check:parity` reads.
 
 ## Inside this repo
@@ -60,7 +60,7 @@ bun run render-assets --name "Paperplane" --symbol Pp --out icons
 
 | Command | Action |
 | --- | --- |
-| `bun run dev` | Starts the dev server at `localhost:4321` |
+| `bun run dev` | Starts the dev server at `localhost:4321`. `check:visual` expects the app on 4322: `bun run dev -- --port 4322` |
 | `bun run build` | Build the production server to `./dist/` |
 | `bun run preview` | Preview the build locally |
 | `bun run typecheck` | `astro check` for the app and its pages |

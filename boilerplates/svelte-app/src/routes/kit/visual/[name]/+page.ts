@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import roster from '../../../../../../../scripts/pieces.json';
-import fixtures from '../../../../../../../scripts/markup-fixtures.json';
+import roster from '../../../../../../../packages/brand-roster/pieces.json';
+import fixtures from '../../../../../../../packages/brand-roster/markup-fixtures.json';
 
 type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string>; skip?: string; wrap?: string };
 const table: Record<string, Fixture> = fixtures.fixtures;

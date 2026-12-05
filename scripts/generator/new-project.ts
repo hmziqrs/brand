@@ -18,11 +18,10 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { buildRegistries, isCoreOnNpm, packCore, serveRegistries, type RegistryServer } from "./local-kit.ts";
-import { readJson } from "./registry-lib.ts";
+import { buildRegistries, isCoreOnNpm, packCore, serveRegistries, type PackedCore, type RegistryServer } from "./local-kit.ts";
+import { readJson, REGISTRY_BASE } from "../registry-lib.ts";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const DEFAULT_REGISTRY = "https://hmziqrs.github.io/brand";
+const root = fileURLToPath(new URL("../..", import.meta.url));
 const USAGE = 'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--static] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--no-install] [--keep-failed]';
 
 type PkgJson = {
@@ -72,6 +71,7 @@ if (!fromRoot.startsWith("..") && !isAbsolute(fromRoot)) {
 if (existsSync(dest) && readdirSync(dest).length > 0) fail(`${dest} exists and is not empty.`);
 
 const name = flags.name ?? basename(dest);
+if (/["'`\\$<>{}\n]/.test(name)) fail("--name can't hold quotes, backslashes, $, braces or angle brackets, since it is written into the source: " + name);
 const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 if (!slug) fail(`Can't make a package name from "${name}". Pass --name.`);
 const letters = name.replace(/[^\p{L}\p{N}]/gu, "");
@@ -82,60 +82,26 @@ const install = !flags["no-install"];
 const coreVersion = readJson<PkgJson>(join(root, "packages/brand-core/package.json")).version;
 const boilerplate = join(root, "boilerplates", `${kind}-app`);
 const assetsFolder = join(dest, kind === "astro" ? "public" : "static");
+const copyIntegration = join(root, "packages/brand-astro/integration/copy.js");
 const log = (step: string): void => console.log(`\n== ${step}`);
-
-// astro.config's brand() for a copied kit: what @hmziq/brand-astro/integration does, minus what needs the package
-// (generated Tailwind sources, icon routes, the HTML check). Icons come from public/, sources from the kit folder.
-const COPY_BRAND = `import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-import type { AstroIntegration } from "astro";
-import tailwindcss from "@tailwindcss/vite";
-import { unified } from "@astrojs/markdown-remark";
-import { brandSite, brandTextures } from "@hmziq/brand-core/vite";
-import { headingAnchor } from "@hmziq/brand-core/markdown/heading-anchor";
-import { callout } from "@hmziq/brand-core/markdown/callout";
-import { codeMeta } from "@hmziq/brand-core/markdown/code-meta";
-import { table } from "@hmziq/brand-core/markdown/table";
-
-const core = ["@hmziq/brand-core"];
-
-/** The brand for a copied kit (src/components/brand): the site config, textures, Tailwind and Markdown. */
-function brand(options: { site: string; markdown?: boolean; [option: string]: unknown }): AstroIntegration {
-  return {
-    name: "hmziq:brand-copy",
-    hooks: {
-      "astro:config:setup": ({ config, updateConfig }) => {
-        updateConfig({
-          ...(options.markdown === false ? {} : { markdown: { syntaxHighlight: false, processor: unified({ rehypePlugins: [headingAnchor, callout, codeMeta, table] }) } }),
-          vite: {
-            plugins: [tailwindcss(), brandSite({ site: options.site, root: fileURLToPath(config.root) }), brandTextures()],
-            ssr: { noExternal: core },
-            environments: { prerender: { resolve: { noExternal: core } } },
-          },
-        });
-      },
-      "astro:config:done": ({ injectTypes }) => {
-        const env = createRequire(import.meta.url).resolve("@hmziq/brand-core/site-env.d.ts");
-        injectTypes({ filename: "brand.d.ts", content: \`/// <reference path=\${JSON.stringify(env)} />\\n\` });
-      },
-    },
-  };
-}
-`;
 
 if (install && !flags.local) await checkSources();
 
 let server: RegistryServer | undefined;
+let packed: PackedCore | undefined;
 let finished = false;
 const created = !existsSync(dest);
 try {
   let coreSpec = flags.core ?? `^${coreVersion}`;
-  let registry = (flags.registry ?? DEFAULT_REGISTRY).replace(/\/+$/, "");
+  let registry = (flags.registry ?? REGISTRY_BASE).replace(/\/+$/, "");
   const serverArgs: string[] = [];
 
   if (flags.local) {
     log("Packing core and building the registries from this checkout");
-    coreSpec = flags.core ?? packCore();
+    if (!flags.core) {
+      packed = packCore();
+      coreSpec = packed.spec;
+    }
     buildRegistries();
     serverArgs.push("--without-core");
     server = await serveRegistries(serverArgs);
@@ -148,6 +114,8 @@ try {
     recursive: true,
     filter: (src) => !/^(node_modules|dist|build|\.svelte-kit|\.astro|storybook-static|tsconfig\.tsbuildinfo)([\\/]|$)/.test(relative(boilerplate, src)),
   });
+
+  rmSync(join(dest, kind === "astro" ? "src/pages/kit/visual" : "src/routes/kit/visual"), { recursive: true, force: true });
 
   log(`Naming it ${name}`);
   const pkgPath = join(dest, "package.json");
@@ -177,7 +145,6 @@ try {
   if (install) {
     log("bun install");
     run("bun", ["install"], dest);
-    if (flags.static && kind === "svelte") run("bun", ["add", "-d", "@sveltejs/adapter-static"], dest);
 
     log(`Installing the kit from ${registry}/r/${kind}`);
     const kit = `${registry}/r/${kind}/kit.json`;
@@ -193,7 +160,7 @@ try {
     }
   }
 
-  if (server || /^https?:\/\/(127\.0\.0\.1|localhost)\b/.test(registry)) writeComponents(DEFAULT_REGISTRY);
+  if (server || /^https?:\/\/(127\.0\.0\.1|localhost)\b/.test(registry)) writeComponents(REGISTRY_BASE);
 
   finished = true;
   log("Done");
@@ -206,6 +173,7 @@ try {
   process.exitCode = 1;
 } finally {
   server?.kill();
+  packed?.cleanup();
   if (!finished && created && existsSync(dest)) {
     if (flags["keep-failed"]) console.error(`Kept ${dest} for inspection.`);
     else {
@@ -218,7 +186,7 @@ try {
 async function checkSources(): Promise<void> {
   const problems: string[] = [];
   if (!flags.core && !isCoreOnNpm(coreVersion)) problems.push(`@hmziq/brand-core ${coreVersion} is not on npm.`);
-  const kit = `${(flags.registry ?? DEFAULT_REGISTRY).replace(/\/+$/, "")}/r/${kind}/kit.json`;
+  const kit = `${(flags.registry ?? REGISTRY_BASE).replace(/\/+$/, "")}/r/${kind}/kit.json`;
   const status = await fetch(kit, { method: "HEAD" }).then((r) => String(r.status), (e: Error) => e.message);
   if (status !== "200") problems.push(`${kit} answered ${status}.`);
   if (problems.length === 0) return;
@@ -242,7 +210,7 @@ function vendorCore(spec: string): string {
 }
 
 function renderIcons(): void {
-  const result = spawnSync("bun", [join(root, "scripts/render-assets.ts"), "--name", name, "--symbol", symbol, "--out", assetsFolder], { cwd: root, stdio: "pipe" });
+  const result = spawnSync("bun", [join(root, "scripts/assets/render-assets.ts"), "--name", name, "--symbol", symbol, "--out", assetsFolder], { cwd: root, stdio: "pipe" });
   if (result.status === 0) console.log(`   icons: ${name} (${symbol})`);
   else console.warn(`   ! icons stay on the placeholder: ${result.stderr.toString().trim()}`);
 }
@@ -254,6 +222,8 @@ function wireKit(): void {
       [/['"](?:\.\.\/)+packages\/brand-core\/src\/([^'"]+)\.js['"]/g, "'@hmziq/brand-core/$1'"],
     ]);
     rewrite(join(dest, "src/app.css"), [[/^@source "\.\.\/\.\.\/\.\.\/packages\/brand-svelte\/src";$/m, '@source "./lib/brand";']]);
+    rewrite(join(dest, "src/lib/example.ts"), [[/(export const site = \{\s*name: )'[^']*'/, "$1'" + name + "'"]]);
+    rewrite(join(dest, "src/lib/site-frame.svelte"), [[/© 2026 example ·/, "© 2026 {site.name} ·"]]);
     return;
   }
   // `#brand/*` maps to the workspace kit package in the boilerplate; a copy holds the kit in src/components/brand.
@@ -263,12 +233,12 @@ function wireKit(): void {
   delete pkg.dependencies?.["@hmziq/brand-astro"];
   writeJson(pkgPath, pkg);
   rewriteIf(join(dest, "src/styles/app.css"), [[/^@source "(?:\.\.\/)+packages\/brand-astro\/src";\n/m, ""]]);
-  // A copy has no @hmziq/brand-astro, so no brand() integration: astro.config gets a local brand() that wires core's
-  // Vite plugins (the site config and the shader textures), Tailwind, the brand Markdown and core's noExternal.
+  // A copy has no @hmziq/brand-astro: astro.config imports brand-copy.js, the copy-mode brand() from packages/brand-astro/integration/copy.js.
   rewrite(join(dest, "astro.config.ts"), [
-    [/^import brand from "@hmziq\/brand-astro\/integration";\n/m, COPY_BRAND],
+    [/^import brand from "@hmziq\/brand-astro\/integration";\n/m, 'import brand from "./brand-copy.js";\n'],
     [/\bbrand\(\{\s*site:\s*(["'])[^"']*\1/, 'brand({ site: "./src/site.ts"'],
   ]);
+  writeFileSync(join(dest, "brand-copy.js"), readFileSync(copyIntegration, "utf8"));
   writeSiteModule();
 }
 
@@ -278,6 +248,8 @@ function writeSiteModule(): void {
   if (existsSync(file)) {
     // A copy has no icon routes: the icons new-project rendered sit in public/ and are served from there.
     rewriteIf(file, [
+      [/^(\s*)name: "[^"]*",/m, "$1name: " + JSON.stringify(name) + ","],
+      [/^(\s*)wordmark: "[^"]*",/m, "$1wordmark: " + JSON.stringify(name) + ","],
       [/\bid:\s*(["'])[^"']*\1/, `id: ${JSON.stringify(slug)}`],
       [/\bicons:\s*\{\s*dir:\s*(["'])[^"']*\1\s*\}/, 'icons: { dir: "./public" }'],
     ]);
@@ -336,11 +308,27 @@ function makeStatic(pkgPath: string): void {
   } else {
     delete pkg.dependencies?.["@sveltejs/adapter-bun"];
     delete pkg.devDependencies?.["@sveltejs/adapter-bun"];
+    pkg.devDependencies = { ...pkg.devDependencies, "@sveltejs/adapter-static": "^4.0.1" };
     rewrite(join(dest, "vite.config.ts"), [
       [/from '@sveltejs\/adapter-bun';/, "from '@sveltejs/adapter-static';"],
       [/adapter: adapter\(\)/, "adapter: adapter(),\n\t\t\tprerender: { handleMissingId: 'ignore' }"],
     ]);
-    remove("src/routes/app", "src/routes/kit", "src/routes/live", "src/hooks.server.ts");
+    remove(
+      "src/routes/app",
+      "src/routes/kit",
+      "src/routes/live",
+      "src/hooks.server.ts",
+      "src/lib/app",
+      "src/lib/auth-form.svelte.ts",
+      "src/lib/auth-frame.svelte",
+      "src/lib/auth-schemas.ts",
+      "src/lib/demo-load.svelte.ts",
+      "src/lib/demo-state.svelte.ts",
+      "src/lib/demo-state-switch.svelte",
+      "src/lib/settings-form.svelte.ts",
+      "src/lib/settings-schemas.ts",
+      "src/lib/settings-tabs.ts",
+    );
     writeFileSync(join(dest, "src/routes/+layout.ts"), "export const prerender = true;\n");
   }
   writeJson(pkgPath, pkg);

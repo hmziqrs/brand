@@ -22,6 +22,8 @@ import ReleaseNotes from "#brand/blocks/content/release-notes.astro";
 import ReleaseTimeline from "#brand/blocks/content/release-timeline.astro";
 import LegalSection from "#brand/blocks/content/legal-section.astro";
 import ContactChannels from "#brand/blocks/content/contact-channels.astro";
+import Checks from "#brand/blocks/content/checks.astro";
+import InstallBlock from "#brand/blocks/content/install-block.astro";
 import "../../styles/app.css";
 import { releases } from "../../lib/example";
 import { contactData } from "../../components/kit/company-data";
@@ -116,7 +118,7 @@ const shelf = blogTopics.map((topic) => {
           AI is fast at prototyping and testing, but it gets some obvious things very wrong. I work through the core decisions myself and use AI to implement them.
         </p>
         <PullQuote variant="ring">Hanging ring: a line pulled out of the text, on an orange ring.</PullQuote>
-        <PullQuote variant="signed" sign="the lab's README">Signed, for quoting someone else, with their name under it.</PullQuote>
+        <PullQuote variant="signed" sign="the kit's README">Signed, for quoting someone else, with their name under it.</PullQuote>
         <PullQuote variant="tldr" sign="the plan">The TL;DR-style box, when the line is the whole point of the section.</PullQuote>
         <PullQuote variant="oxide" repeated class="max-w-[40rem]">My personal goal is to never outsource the thinking.</PullQuote>
       </div>
@@ -287,6 +289,16 @@ const shelf = blogTopics.map((topic) => {
       <ContactChannels channels={cardChannels} note="Replies from a person, on weekdays. Example copy." class="max-w-xl" />
       <ContactChannels channels={[{ name: "LinkedIn", href: "https://www.linkedin.com/", platform: "linkedin", summary: "A platform with no logo: its box fits the written name." }, { name: "Email", href: "mailto:hello@example.com", platform: "mail", summary: "Example copy." }]} class="max-w-xl" />
       <ContactChannels variant="cards" channels={cardChannels} note="Replies from a person · weekdays" class="max-w-3xl" />
+    </section>
+
+    <section id="piece-checks" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">Checks</h2>
+      <Checks items={["No account needed","Works offline","Free for teams under ten"]} />
+    </section>
+
+    <section id="piece-install-block" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">InstallBlock</h2>
+      <InstallBlock commands={[["npm","npm install @hmziq/brand-svelte"],["pnpm","pnpm add @hmziq/brand-svelte"],["bun","bun add @hmziq/brand-svelte"]]} items={["Svelte 5 runes","Tree-shaken per component"]} />
     </section>
 
   </Container>

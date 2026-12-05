@@ -1,4 +1,4 @@
-//   bun scripts/serve-registries.ts [--without-core] [--quiet]
+//   bun scripts/generator/serve-registries.ts [--without-core] [--quiet]
 //
 // --without-core drops the `@hmziq/brand-core@…` dependency from served items: check:fresh-copy uses a local tarball npm lacks.
 //
@@ -9,7 +9,7 @@ import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+const root = fileURLToPath(new URL("../..", import.meta.url));
 const dir = join(root, "dist/registries");
 const withoutCore = process.argv.includes("--without-core");
 const quiet = process.argv.includes("--quiet");

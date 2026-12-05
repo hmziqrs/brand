@@ -6,9 +6,9 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import { readJson, writeJson } from "./registry-lib.ts";
+import { readJson, writeJson } from "../registry-lib.ts";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+const root = fileURLToPath(new URL("../..", import.meta.url));
 const outArg = process.argv.indexOf("--out");
 const out = outArg > -1 ? resolveArg(outArg) : join(root, "dist/registries");
 

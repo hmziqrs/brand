@@ -19,12 +19,16 @@ new project from it with `bun run new-project svelte <folder>` (repo root).
   before first paint so the wrong theme never flashes.
 - `src/lib/theme-toggle.svelte` — the light / dark switch (colors only,
   nothing moves).
-- `src/routes/+page.svelte` — the landing page, built from the site blocks.
+- `src/routes/(site)/+page.svelte` — the landing page, built from the site blocks.
   Every word on it is example copy: replace it with the project's own.
-- `src/routes/+error.svelte` — the 404 (and other errors), with the lab's
-  not-found design: the words and rings drawn from "not found".
-- `src/routes/+layout.svelte` — `SiteHead` for one site, from the site's id in
-  core's `family.ts`. Swap the id and the copy when the project gets its name.
+- `src/routes/+error.svelte` — the 404 and the other errors, through the kit's
+  not-found block (`$brand/blocks/content/not-found-page.svelte`).
+- `src/routes/+layout.svelte` — the root layout: `app.css` and the `Toaster`.
+- `src/routes/(site)/+layout.svelte` — wraps the site pages in `src/lib/site-frame.svelte`,
+  which mounts the kit's `NavBar` (with `ThemeToggle`) and `HeatFooter`, fed from `src/lib/example.ts`.
+- `SiteHead` is not in a layout. Each page renders its own with `site="svelte-app"`, for example
+  `(site)/+page.svelte`, and the id is looked up in the site config's `family.sites`. new-project
+  rewrites `svelte-app` to the project's name in `src/`. Replace the copy when the project gets its name.
 
 ## The icon pack is a placeholder
 
@@ -41,7 +45,16 @@ Render a pack for the project's real name and replace it (docs/assets.md):
 bun run render-assets --name "Paperplane" --symbol Pp --out <folder>
 ```
 
-The content pages (content-blocks.md) are added by their own plan.
+## The pages
+
+- `src/routes/(site)/`: the landing page, `about`, `blog`, `changelog`, `contact`, `docs`,
+  `faq`, `pricing`, `privacy` and `terms`, all example copy. The blog and docs read Markdown
+  from `src/content/posts/` and `src/content/docs/`, through `src/lib/content.ts`.
+- `src/routes/live/`: the live Bento components at `/live`, `/live/product`, `/live/studio`
+  and `/live/workspace`. `--static` removes them.
+- `src/routes/kit/visual/[name]/`: the page `bun run check:visual` loads for each piece on the
+  svelte-app server (port 5173). `new-project` drops it from every copy.
+- `src/routes/app/`: the demo admin app at `/app`, below. `--static` removes it.
 
 ## The app demo (`/app`)
 
@@ -61,9 +74,10 @@ phase fills its own:
 - Example data and list-state helpers come from `@hmziq/brand-core`
   (`app/demo-data`, `app/nav`, `app/list-params`), the same package
   `astro-app` reads, so the two demos stay comparable.
+- `src/lib/app/roster.svelte.ts`: the workspace members the demo reads and edits, kept in sessionStorage.
 
 The demo is part of the app-blocks contract (`APP-BLOCKS.md` at the repo
-root); new projects can delete `src/routes/app/` and `src/lib/demo-state*`
+root); new projects can delete `src/routes/app/`, `src/lib/app/` and `src/lib/demo-state*`
 unless they want the same admin screens.
 
 ## Commands

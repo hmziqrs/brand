@@ -1,0 +1,395 @@
+---
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import { Alert, AlertDescription, AlertTitle } from "#brand/starwind/alert/index.ts";
+import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
+import Avatar from "#brand/starwind/avatar/index.ts";
+import Badge from "#brand/starwind/badge/index.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Card from "#brand/starwind/card/index.ts";
+import { Checkbox } from "#brand/starwind/checkbox/index.ts";
+import Combobox from "#brand/starwind/combobox/index.ts";
+import Dropdown from "#brand/starwind/dropdown/index.ts";
+import Field from "#brand/starwind/field/index.ts";
+import { Input } from "#brand/starwind/input/index.ts";
+import InputGroup from "#brand/starwind/input-group/index.ts";
+import InputOtp from "#brand/starwind/input-otp/index.ts";
+import { Kbd, KbdGroup } from "#brand/starwind/kbd/index.ts";
+import { Label } from "#brand/starwind/label/index.ts";
+import { Progress } from "#brand/starwind/progress/index.ts";
+import { Separator } from "#brand/starwind/separator/index.ts";
+import Sheet from "#brand/starwind/sheet/index.ts";
+import Sidebar from "#brand/starwind/sidebar/index.ts";
+import { Skeleton } from "#brand/starwind/skeleton/index.ts";
+import { Slider } from "#brand/starwind/slider/index.ts";
+import { Switch } from "#brand/starwind/switch/index.ts";
+import Table from "#brand/starwind/table/index.ts";
+import Tabs from "#brand/starwind/tabs/index.ts";
+import { Textarea } from "#brand/starwind/textarea/index.ts";
+import Tooltip from "#brand/starwind/tooltip/index.ts";
+import "../../styles/app.css";
+---
+
+<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Stock UI · the kit", description: "The Starwind stock components the Astro kit keeps.", canonical: "https://example.com/kit/ui" }}>
+
+  <Container>
+    <PageIntro title="Stock UI" lede="The Starwind components the Astro kit keeps, in the brand's colours. Example content throughout." />
+  </Container>
+
+  <Container size="wide" class="flex flex-col gap-16">
+    <div class="flex flex-col gap-12">
+      <h2 class="text-lg font-medium">Actions</h2>
+
+      <section id="piece-button" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Button</h3>
+        <p class="flex flex-wrap items-center gap-3">
+          <Button>Default</Button>
+          <Button variant="primary">Primary</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="error">Error</Button>
+          <Button variant="outline" size="sm">Small</Button>
+          <Button variant="outline" size="lg">Large</Button>
+          <Button variant="outline" disabled>Disabled</Button>
+        </p>
+      </section>
+
+      <section id="piece-badge" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Badge</h3>
+        <p class="flex flex-wrap items-center gap-2">
+          <Badge>Default</Badge>
+          <Badge variant="primary">New</Badge>
+          <Badge variant="secondary">Draft</Badge>
+          <Badge variant="outline">Beta</Badge>
+          <Badge variant="success">Shipped</Badge>
+          <Badge variant="warning">In progress</Badge>
+          <Badge variant="error">Failed</Badge>
+        </p>
+      </section>
+    </div>
+
+    <div class="flex flex-col gap-12">
+      <h2 class="text-lg font-medium">Forms</h2>
+
+      <section id="piece-label" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Label</h3>
+        <div class="flex max-w-sm flex-col gap-2">
+          <Label for="stock-label-name">Project name</Label>
+          <Input id="stock-label-name" placeholder="Blue relay" />
+        </div>
+      </section>
+
+      <section id="piece-field" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Field</h3>
+        <Field.Root name="stock-field-email" class="max-w-sm">
+          <Field.Label>Email</Field.Label>
+          <Field.Control type="email" placeholder="you@example.com" />
+          <Field.Description>We send receipts here.</Field.Description>
+        </Field.Root>
+      </section>
+
+      <section id="piece-input" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Input</h3>
+        <div class="flex max-w-sm flex-col gap-3">
+          <Input placeholder="Default" />
+          <Input size="sm" placeholder="Small" />
+          <Input size="lg" placeholder="Large" />
+          <Input disabled placeholder="Disabled" />
+        </div>
+      </section>
+
+      <section id="piece-input-group" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">InputGroup</h3>
+        <InputGroup.Root class="max-w-sm">
+          <InputGroup.Addon>
+            <InputGroup.Text>https://</InputGroup.Text>
+          </InputGroup.Addon>
+          <InputGroup.Input placeholder="example.com" />
+        </InputGroup.Root>
+      </section>
+
+      <section id="piece-textarea" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Textarea</h3>
+        <Textarea class="max-w-sm" placeholder="Write a short note" />
+      </section>
+
+      <section id="piece-combobox" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Combobox</h3>
+        <Combobox.Root class="max-w-sm">
+          <Combobox.Input placeholder="Pick a framework" />
+          <Combobox.Content>
+            <Combobox.Empty>No match.</Combobox.Empty>
+            <Combobox.Item value="astro">Astro</Combobox.Item>
+            <Combobox.Item value="svelte">Svelte</Combobox.Item>
+            <Combobox.Item value="rust">Rust</Combobox.Item>
+          </Combobox.Content>
+        </Combobox.Root>
+      </section>
+
+      <section id="piece-checkbox" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Checkbox</h3>
+        <div class="flex flex-col gap-3">
+          <Checkbox id="stock-checkbox-terms" label="Accept the terms" />
+          <Checkbox id="stock-checkbox-news" label="Send me updates" defaultChecked />
+        </div>
+      </section>
+
+      <section id="piece-switch" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Switch</h3>
+        <div class="flex flex-col gap-3">
+          <Switch id="stock-switch-alerts" label="Email alerts" defaultChecked />
+          <Switch id="stock-switch-beta" label="Beta features" />
+        </div>
+      </section>
+
+      <section id="piece-slider" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Slider</h3>
+        <Slider class="max-w-sm" defaultValue={40} aria-label="Volume" />
+      </section>
+
+      <section id="piece-input-otp" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">InputOtp</h3>
+        <InputOtp.Root maxLength={6}>
+          <InputOtp.Group>
+            <InputOtp.Slot index={0} />
+            <InputOtp.Slot index={1} />
+            <InputOtp.Slot index={2} />
+          </InputOtp.Group>
+          <InputOtp.Separator />
+          <InputOtp.Group>
+            <InputOtp.Slot index={3} />
+            <InputOtp.Slot index={4} />
+            <InputOtp.Slot index={5} />
+          </InputOtp.Group>
+        </InputOtp.Root>
+      </section>
+    </div>
+
+    <div class="flex flex-col gap-12">
+      <h2 class="text-lg font-medium">Overlays</h2>
+
+      <section id="piece-alert-dialog" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">AlertDialog</h3>
+        <AlertDialog.Root>
+          <AlertDialog.Trigger asChild>
+            <Button variant="error">Delete project</Button>
+          </AlertDialog.Trigger>
+          <AlertDialog.Content>
+            <AlertDialog.Header>
+              <AlertDialog.Title>Delete this project?</AlertDialog.Title>
+              <AlertDialog.Description>The project and its files are removed. This cannot be undone.</AlertDialog.Description>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+              <AlertDialog.Action variant="error">Delete</AlertDialog.Action>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
+      </section>
+
+      <section id="piece-sheet" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Sheet</h3>
+        <Sheet.Root>
+          <Sheet.Trigger asChild>
+            <Button variant="outline">Open sheet</Button>
+          </Sheet.Trigger>
+          <Sheet.Content>
+            <Sheet.Header>
+              <Sheet.Title>Filters</Sheet.Title>
+              <Sheet.Description>Narrow the list by status and owner.</Sheet.Description>
+            </Sheet.Header>
+            <Sheet.Footer>
+              <Sheet.Close>Done</Sheet.Close>
+            </Sheet.Footer>
+          </Sheet.Content>
+        </Sheet.Root>
+      </section>
+
+      <section id="piece-tooltip" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Tooltip</h3>
+        <Tooltip.Root>
+          <Tooltip.Trigger>
+            <Button variant="outline">Save draft</Button>
+          </Tooltip.Trigger>
+          <Tooltip.Content>Saved to your drafts</Tooltip.Content>
+        </Tooltip.Root>
+      </section>
+
+      <section id="piece-dropdown-menu" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">DropdownMenu</h3>
+        <Dropdown.Root>
+          <Dropdown.Trigger asChild>
+            <Button variant="outline">Account</Button>
+          </Dropdown.Trigger>
+          <Dropdown.Content>
+            <Dropdown.Label>Signed in as Ada</Dropdown.Label>
+            <Dropdown.Separator />
+            <Dropdown.Item>Profile<Dropdown.Shortcut>Ctrl P</Dropdown.Shortcut></Dropdown.Item>
+            <Dropdown.Item>Settings<Dropdown.Shortcut>Ctrl ,</Dropdown.Shortcut></Dropdown.Item>
+            <Dropdown.Separator />
+            <Dropdown.Item disabled>Log out</Dropdown.Item>
+          </Dropdown.Content>
+        </Dropdown.Root>
+      </section>
+    </div>
+
+    <div class="flex flex-col gap-12">
+      <h2 class="text-lg font-medium">Display</h2>
+
+      <section id="piece-alert" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Alert</h3>
+        <div class="flex flex-col gap-4">
+          <Alert>
+            <AlertTitle>Note</AlertTitle>
+            <AlertDescription>The default tone.</AlertDescription>
+          </Alert>
+          <Alert variant="warning">
+            <AlertTitle>Warning</AlertTitle>
+            <AlertDescription>Read the cache rules before the first deploy.</AlertDescription>
+          </Alert>
+        </div>
+      </section>
+
+      <section id="piece-avatar" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Avatar</h3>
+        <p class="flex items-center gap-3">
+          <Avatar.Root size="sm"><Avatar.Fallback>AK</Avatar.Fallback></Avatar.Root>
+          <Avatar.Root><Avatar.Fallback>AK</Avatar.Fallback></Avatar.Root>
+          <Avatar.Root size="lg"><Avatar.Fallback>AK</Avatar.Fallback></Avatar.Root>
+        </p>
+      </section>
+
+      <section id="piece-card" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Card</h3>
+        <Card.Root class="max-w-sm">
+          <Card.Header>
+            <Card.Title>Team plan</Card.Title>
+            <Card.Description>Five seats, shared billing.</Card.Description>
+          </Card.Header>
+          <Card.Content>
+            <p class="text-sm text-muted-foreground">Renews on the first of each month.</p>
+          </Card.Content>
+          <Card.Footer>
+            <Button variant="outline" size="sm">Manage</Button>
+          </Card.Footer>
+        </Card.Root>
+      </section>
+
+      <section id="piece-kbd" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Kbd</h3>
+        <p class="flex flex-wrap items-center gap-6 text-sm">
+          <KbdGroup><Kbd>Ctrl</Kbd><Kbd>K</Kbd></KbdGroup>
+          <span class="flex items-center gap-2">Open search <Kbd>/</Kbd></span>
+        </p>
+      </section>
+
+      <section id="piece-progress" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Progress</h3>
+        <Progress class="max-w-sm" value={60} label="Upload" />
+      </section>
+
+      <section id="piece-separator" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Separator</h3>
+        <div class="flex max-w-sm flex-col gap-4">
+          <p class="text-sm">Above the line.</p>
+          <Separator />
+          <p class="text-sm">Below the line.</p>
+        </div>
+      </section>
+
+      <section id="piece-skeleton" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Skeleton</h3>
+        <div class="flex max-w-sm flex-col gap-3">
+          <Skeleton class="h-4 w-48" />
+          <Skeleton class="h-4 w-64" />
+          <Skeleton class="h-4 w-32" />
+        </div>
+      </section>
+
+      <section id="piece-table" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Table</h3>
+        <Table.Root>
+          <Table.Header>
+            <Table.Row>
+              <Table.Head>Project</Table.Head>
+              <Table.Head>Status</Table.Head>
+              <Table.Head>Owner</Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            <Table.Row>
+              <Table.Cell>query-kit</Table.Cell>
+              <Table.Cell>Shipped</Table.Cell>
+              <Table.Cell>Ada</Table.Cell>
+            </Table.Row>
+            <Table.Row>
+              <Table.Cell>weave-starter</Table.Cell>
+              <Table.Cell>In progress</Table.Cell>
+              <Table.Cell>Sam</Table.Cell>
+            </Table.Row>
+            <Table.Row>
+              <Table.Cell>tunnel</Table.Cell>
+              <Table.Cell>Draft</Table.Cell>
+              <Table.Cell>Ada</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table.Root>
+      </section>
+    </div>
+
+    <div class="flex flex-col gap-12">
+      <h2 class="text-lg font-medium">Navigation</h2>
+
+      <section id="piece-tabs" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Tabs</h3>
+        <Tabs.Root defaultValue="account" class="max-w-md">
+          <Tabs.List>
+            <Tabs.Trigger value="account">Account</Tabs.Trigger>
+            <Tabs.Trigger value="billing">Billing</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="account">
+            <p class="text-sm text-muted-foreground">Your name and email.</p>
+          </Tabs.Content>
+          <Tabs.Content value="billing">
+            <p class="text-sm text-muted-foreground">Plan, invoices and card.</p>
+          </Tabs.Content>
+        </Tabs.Root>
+      </section>
+
+      <section id="piece-sidebar" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Sidebar</h3>
+        <div class="h-80 overflow-hidden rounded-xl border">
+          <Sidebar.Root class="h-full min-h-0">
+            <Sidebar.Sidebar collapsible="none">
+              <Sidebar.Header>
+                <span class="px-2 text-sm font-medium">Workspace</span>
+              </Sidebar.Header>
+              <Sidebar.Content>
+                <Sidebar.Group>
+                  <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+                  <Sidebar.Menu>
+                    <Sidebar.MenuItem>
+                      <Sidebar.MenuButton href="#" isActive>Inbox</Sidebar.MenuButton>
+                    </Sidebar.MenuItem>
+                    <Sidebar.MenuItem>
+                      <Sidebar.MenuButton href="#">Drafts</Sidebar.MenuButton>
+                    </Sidebar.MenuItem>
+                    <Sidebar.MenuItem>
+                      <Sidebar.MenuButton href="#">Archive</Sidebar.MenuButton>
+                    </Sidebar.MenuItem>
+                  </Sidebar.Menu>
+                </Sidebar.Group>
+              </Sidebar.Content>
+              <Sidebar.Footer>
+                <span class="px-2 text-sm text-muted-foreground">Ada</span>
+              </Sidebar.Footer>
+            </Sidebar.Sidebar>
+            <div class="flex-1 p-4 text-sm text-muted-foreground">Page content</div>
+          </Sidebar.Root>
+        </div>
+      </section>
+    </div>
+  </Container>
+</SiteLayout>
