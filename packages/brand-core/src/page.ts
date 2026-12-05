@@ -53,6 +53,16 @@ export function onPage(setup: PageSetup): () => void {
   }
 }
 
+function settle(run: () => void): void {
+  try {
+    run()
+  } catch (error) {
+    queueMicrotask(() => {
+      throw error
+    })
+  }
+}
+
 /** True when `el` sits in a transition:persist element that the incoming document keeps. */
 function persists(el: Element, next: Document | undefined): boolean {
   if (!next) return false
@@ -78,14 +88,14 @@ export function mountEach<E extends Element = HTMLElement>(selector: string, mou
   const unmount = (el: Element): void => {
     const done = mounted.get(el)
     mounted.delete(el)
-    if (typeof done === "function") done()
+    if (typeof done === "function") settle(done)
   }
 
   const dispose = onPage(() => {
     const list = document.querySelectorAll<E>(selector)
     for (let i = 0; i < list.length; i++) {
       const el = list[i]
-      if (!mounted.has(el)) mounted.set(el, mount(el))
+      if (!mounted.has(el)) settle(() => mounted.set(el, mount(el)))
     }
     return (next) => {
       for (const el of [...mounted.keys()]) {

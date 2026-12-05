@@ -16,6 +16,12 @@ export type ConsentChoices = Readonly<Record<string, boolean>>
 
 type ConsentWindow = Pick<Window, "addEventListener" | "removeEventListener" | "dispatchEvent"> & { localStorage?: Storage }
 
+type ConsentDetail = { key: string; choices: ConsentChoices }
+
+let writes = 0
+const order = new WeakMap<object, number>()
+const newest = new Map<string, { at: number; choices: ConsentChoices }>()
+
 const win = (): ConsentWindow | undefined => (typeof window === "undefined" ? undefined : (window as ConsentWindow))
 
 function parse(raw: string | null | undefined): ConsentChoices | null {
@@ -49,7 +55,11 @@ export function writeConsent(choices: ConsentChoices, key: string = CONSENT_KEY)
   } catch {
     // Storage can be full or blocked; the page still hears the choice.
   }
-  w.dispatchEvent(new CustomEvent<{ key: string; choices: ConsentChoices }>(CONSENT_EVENT, { detail: { key, choices } }))
+  const detail: ConsentDetail = { key, choices }
+  const at = ++writes
+  order.set(detail, at)
+  newest.set(key, { at, choices })
+  w.dispatchEvent(new CustomEvent<ConsentDetail>(CONSENT_EVENT, { detail }))
 }
 
 /**
@@ -70,8 +80,17 @@ export function onConsent(kind: string, run: () => void, key: string = CONSENT_K
     run()
   }
   const onChange = (event: Event) => {
-    const detail = (event as CustomEvent<{ key?: string; choices?: ConsentChoices }>).detail
+    const detail = (event as CustomEvent<Partial<ConsentDetail>>).detail
     if (detail?.key && detail.key !== key) return
+    const at = detail ? order.get(detail) : undefined
+    const latest = newest.get(key)
+    if (at !== undefined && latest && latest.at > at) {
+      if (latest.choices[kind] === true) {
+        stop()
+        run()
+      }
+      return
+    }
     if (detail?.choices?.[kind] === true) {
       stop()
       run()

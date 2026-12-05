@@ -38,8 +38,10 @@ export function startLiveCarousel(
   const update = () => {
     if (disposed) return;
     const now = performance.now();
+    const delta = now - last;
+    last = now;
     if (state === "running") {
-      elapsed += now - last;
+      elapsed += delta;
       if (elapsed >= interval) {
         const steps = Math.floor(elapsed / interval);
         elapsed %= interval;
@@ -48,7 +50,6 @@ export function startLiveCarousel(
       }
       progress();
     }
-    last = now;
     const next = !count || paused ? "paused" : media.matches && !allowMotion ? "reduced" : !visible || document.hidden ? "waiting" : "running";
     if (state !== next) { state = next; onState(next); }
     if (next === "running" && frame === undefined) frame = requestAnimationFrame(tick);
@@ -68,11 +69,13 @@ export function startLiveCarousel(
   return {
     toggle() {
       update();
-      if (state === "reduced") { allowMotion = true; paused = false; }
-      else paused = !paused;
+      const play = paused || state === "reduced";
+      if (play && media.matches) allowMotion = true;
+      paused = !play;
       update();
     },
     select(value: number) {
+      if (disposed || !count) return;
       update(); index = carouselIndex(value, count); elapsed = 0; paused = true;
       progress(); onIndex(index); update();
     },

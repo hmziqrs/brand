@@ -69,6 +69,18 @@ describe("consent", () => {
 		expect(run).not.toHaveBeenCalled()
 	})
 
+	it("does not run on a grant that a later write in the same dispatch took back", () => {
+		const first = vi.fn(() => writeConsent({ analytics: false }))
+		const second = vi.fn()
+		onConsent("analytics", first)
+		onConsent("analytics", second)
+		writeConsent({ analytics: true })
+		expect(first).toHaveBeenCalledTimes(1)
+		expect(second).not.toHaveBeenCalled()
+		writeConsent({ analytics: true })
+		expect(second).toHaveBeenCalledTimes(1)
+	})
+
 	it("does nothing off the browser", () => {
 		vi.unstubAllGlobals()
 		expect(readConsent()).toBeNull()

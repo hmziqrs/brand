@@ -82,6 +82,38 @@ describe("onPage", () => {
 })
 
 describe("mountEach", () => {
+  it("keeps going when one mount or cleanup throws", async () => {
+    document.body.innerHTML = '<i class="m" id="a"></i><i class="m" id="b"></i>'
+    const unmounted: string[] = []
+    const errors: unknown[] = []
+    const onError = (event: ErrorEvent) => {
+      errors.push(event.error)
+      event.preventDefault()
+    }
+    window.addEventListener("error", onError)
+    const queue = vi.spyOn(globalThis, "queueMicrotask").mockImplementation((task) => {
+      try {
+        task()
+      } catch (error) {
+        errors.push(error)
+      }
+    })
+    track(
+      mountEach("i.m", (el) => {
+        if (el.id === "a") throw new Error("mount a")
+        return () => {
+          unmounted.push(el.id)
+          if (el.id === "b") throw new Error("cleanup b")
+        }
+      }),
+    )
+    navigate('<i class="m" id="c"></i>')
+    queue.mockRestore()
+    window.removeEventListener("error", onError)
+    expect(unmounted).toEqual(["b"])
+    expect(errors.map((e) => (e as Error).message)).toEqual(["mount a", "cleanup b"])
+  })
+
   it("mounts each element once and unmounts it on swap", () => {
     document.body.innerHTML = '<div class="w" id="a"></div><div class="w" id="b"></div>'
     const log: string[] = []

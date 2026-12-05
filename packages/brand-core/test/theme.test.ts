@@ -194,8 +194,17 @@ describe("theme runtime", () => {
     expect(t.root.classList.contains("dark")).toBe(false)
     t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: "other", newValue: "dark" }))
     expect(t.root.classList.contains("dark")).toBe(false)
+    t.win.localStorage.clear()
     t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: null, newValue: null }))
     expect(t.root.classList.contains("dark")).toBe(true)
+  })
+
+  it("follows what is stored now, not a late storage event's value", () => {
+    const t = boot()
+    t.set("light")
+    t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: "theme", oldValue: null, newValue: "dark" }))
+    expect(t.root.classList.contains("dark")).toBe(false)
+    expect(t.root.getAttribute("data-theme-mode")).toBe("light")
   })
 
   it("re-reads storage when restored from the back-forward cache", () => {

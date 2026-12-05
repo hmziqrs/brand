@@ -159,7 +159,7 @@ export function themeRuntime(config: ThemeConfig): void {
   }
   w.addEventListener("storage", function (event: StorageEvent) {
     if (event.key !== null && event.key !== key) return
-    var next = (valid(event.newValue) ? event.newValue : fallback) as ThemeMode
+    var next = read()
     if (next === mode) return
     mode = next
     apply()

@@ -77,6 +77,40 @@ it("holds reduced-motion cards, permits explicit playback, and pauses on scene s
   carousel.destroy();
 });
 
+it("plays on the first toggle when paused under reduced motion", () => {
+  media.matches = true;
+  const state = vi.fn();
+  const carousel = startLiveCarousel(root, vi.fn(), state, { count: 3, interval: 4000, autoplay: false });
+  intersect([{ isIntersecting: true }]);
+  expect(state).toHaveBeenLastCalledWith("paused");
+  carousel.toggle();
+  expect(state).toHaveBeenLastCalledWith("running");
+  carousel.destroy();
+});
+
+it("counts time once when onIndex moves focus into the card", () => {
+  const scene = vi.fn((index: number) => {
+    if (index === 1) root.dispatchEvent(new Event("focusin"));
+  });
+  vi.stubGlobal("requestAnimationFrame", (callback: () => void) => setTimeout(callback, 3000));
+  const carousel = startLiveCarousel(root, scene, vi.fn(), { count: 3, interval: 4000 });
+  intersect([{ isIntersecting: true }]);
+  vi.advanceTimersByTime(6000);
+  expect(scene.mock.calls.map(([index]) => index)).toEqual([1]);
+  carousel.destroy();
+});
+
+it("ignores select after destroy and on empty collections", () => {
+  const scene = vi.fn();
+  const carousel = startLiveCarousel(root, scene, vi.fn(), { count: 3 });
+  carousel.destroy();
+  carousel.select(1);
+  const empty = startLiveCarousel(root, scene, vi.fn(), { count: 0 });
+  empty.select(0);
+  empty.destroy();
+  expect(scene).not.toHaveBeenCalled();
+});
+
 it("handles empty scene collections and normalizes scene indices", () => {
   expect(carouselIndex(-1, 3)).toBe(2);
   expect(carouselIndex(8, 3)).toBe(2);
