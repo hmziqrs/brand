@@ -142,7 +142,7 @@
 		<div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background/40 backdrop-blur-md backdrop-saturate-150">
 			<div class="h-(--cover-keep) w-full">
 				<div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
-					<p class="truncate text-sm font-medium text-foreground">{title}</p>
+					<p data-post-cover-title class="truncate text-sm font-medium text-foreground">{title}</p>
 				</div>
 			</div>
 		</div>
@@ -189,21 +189,22 @@
 	/* Pinned is a state, not a scroll position: the effect sets data-pinned on
 	   the band (and on html) the moment it pins, clears it when the band lets go
 	   at the end of its stage, and the change plays out over a short fade. */
-	[data-slot="post-cover"][data-cover-mode="band"],
-	[data-post-cover-media],
-	[data-post-cover-strip] {
-		transition-duration: 200ms;
-		transition-timing-function: ease-out;
-	}
+	/* The glass bar slides down into place (the band clips it while it waits
+	   above); the title on it fades in once it lands. */
 	[data-slot="post-cover"][data-cover-mode="band"] {
-		transition-property: background-color;
+		overflow: clip;
+		transition: background-color 200ms ease-out;
 	}
 	[data-post-cover-media] {
-		transition-property: opacity;
+		transition: opacity 200ms ease-out;
 	}
 	[data-post-cover-strip] {
+		transform: translateY(-100%);
+		transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	[data-post-cover-title] {
 		opacity: 0;
-		transition-property: opacity;
+		transition: opacity 160ms ease-out;
 	}
 	[data-slot="post-cover"][data-cover-mode="band"][data-pinned] {
 		background-color: transparent;
@@ -212,7 +213,11 @@
 		opacity: 0;
 	}
 	[data-slot="post-cover"][data-pinned] [data-post-cover-strip] {
+		transform: none;
+	}
+	[data-slot="post-cover"][data-pinned] [data-post-cover-title] {
 		opacity: 1;
+		transition-delay: 120ms;
 	}
 
 	/* Pinned, the strip's glass runs up under the nav and the nav's own glass
@@ -233,6 +238,7 @@
 		[data-slot="post-cover"][data-cover-mode="band"],
 		[data-post-cover-media],
 		[data-post-cover-strip],
+		[data-post-cover-title],
 		:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]) {
 			transition: none;
 		}
