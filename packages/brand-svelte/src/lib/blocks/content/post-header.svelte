@@ -107,8 +107,8 @@
 				{/if}
 			</div>
 		</div>
-		<div data-post-cover-strip aria-hidden="true" class="absolute inset-x-0 bottom-0 h-(--cover-keep) bg-background">
-			<div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
+		<div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background">
+			<div class="mx-auto flex h-(--cover-keep) w-full max-w-[82rem] items-center px-6">
 				<p class="truncate text-sm font-medium text-foreground">{title}</p>
 			</div>
 		</div>

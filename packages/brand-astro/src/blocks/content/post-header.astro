@@ -7,7 +7,8 @@
  * `coverMode="frame"` (the default) puts the cover in a rounded frame in the
  * column. `"band"` runs it full width under the header: while it travels up
  * to the nav it drifts at half the scroll speed, then it pins under the nav
- * as a slim solid strip (`--cover-keep`) with the post's title on it, and
+ * as a slim solid strip (`--cover-keep`) with the post's title on it (the
+ * picture fades out, so the nav's glass sits on plain ground), and
  * the body scrolls under it. The band is a sibling of the header, so it
  * stays pinned until its parent ends: wrap the header and the body in one
  * element (PostArticle does). Scroll driven, off the main thread; without
@@ -107,8 +108,8 @@ const band = coverMode === "band" && picture;
             {cover ? <ThemedImage image={cover} loading="eager" fetchpriority="high" class="block size-full object-cover" /> : art && <LineArt kind={art} fit />}
           </div>
         </div>
-        <div data-post-cover-strip aria-hidden="true" class="absolute inset-x-0 bottom-0 h-(--cover-keep) bg-background">
-          <div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
+        <div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background">
+          <div class="mx-auto flex h-(--cover-keep) w-full max-w-[82rem] items-center px-6">
             <p class="truncate text-sm font-medium text-foreground">{title}</p>
           </div>
         </div>
