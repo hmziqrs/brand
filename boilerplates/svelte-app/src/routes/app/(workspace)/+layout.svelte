@@ -13,7 +13,7 @@
 	import { Button } from '$brand/ui/button/index.js';
 	import DemoStateSwitch from '#lib/demo-state-switch.svelte';
 	import { readDemoState } from '#lib/demo-state.svelte.js';
-	import { applyTheme } from '#lib/theme.svelte.js';
+	import { getTheme, setTheme } from '@hmziq/brand-core/theme';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -38,11 +38,7 @@
 
 	let theme = $state<Theme>('dark');
 	$effect(() => {
-		try {
-			const stored = localStorage.getItem('theme');
-			if (stored === 'light' || stored === 'dark' || stored === 'system') theme = stored;
-		} catch {
-		}
+		theme = getTheme().mode;
 	});
 </script>
 
@@ -59,7 +55,7 @@
 			]}
 			{theme}
 			onThemeChange={(next) => {
-				applyTheme(next);
+				setTheme(next);
 				theme = next;
 			}}
 		>

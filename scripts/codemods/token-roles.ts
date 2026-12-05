@@ -224,7 +224,7 @@ let rewritten = 0;
 for (const root of roots) {
   for (const file of walkFiles(root)) {
     const path = rel(repo, file);
-    if (!EXTENSIONS.test(file) || /\/(?:node_modules|dist|\.astro|\.svelte-kit|\.changeset)\//.test(`/${path}`)) continue;
+    if (!EXTENSIONS.test(file) || /\/(?:node_modules|dist|\.astro|\.svelte-kit)\//.test(`/${path}`)) continue;
     if (!withStock && isStock(path)) continue;
     const source = readFileSync(file, "utf8");
     const css = file.endsWith(".css");

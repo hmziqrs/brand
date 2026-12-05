@@ -2,7 +2,7 @@
 
 The Astro starter for sites built with the kit. The theme from `@hmziq/brand-core`, the
 brand kit through `#brand` and the `brand()` integration, a landing page built from the site blocks, the
-content pages from [docs/content-blocks.md](../../docs/content-blocks.md),
+content pages,
 and the `/kit` gallery that stands in for Storybook (which doesn't support
 Astro components). Start new projects with `bun run new-project astro <folder> --local`.
 
@@ -37,7 +37,7 @@ right away: `package.json` maps `"#brand/*": "@hmziq/brand-astro/*"`.
 `bun run new-project` points `#brand/*` at the folder the kit is installed
 into instead; no import in here changes.
 
-The app renders on demand with the `@astrojs/node` adapter (docs/kits.md),
+The app renders on demand with the `@astrojs/node` adapter,
 so URL params and server islands work in the starter.
 
 ## The icon pack is a placeholder

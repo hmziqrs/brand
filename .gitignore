@@ -26,7 +26,6 @@ dist-ssr
 *storybook.log
 storybook-static
 
-# kits.md, repo setup for the kits
 .svelte-kit
 .astro
 compare/
@@ -34,6 +33,8 @@ compare/
 # Storybook
 debug-storybook.log
 *.tsbuildinfo
+
+.changeset/
 
 # Agent/tool artifacts
 .mimosa/

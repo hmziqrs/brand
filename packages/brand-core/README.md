@@ -7,8 +7,7 @@ vocabulary, recipes, strings and runtimes both kits build on. Nothing in it
 names a person or a site by default; the maker's own identity is the opt-in
 `/presets/hmziq`.
 
-The Svelte kit and the Astro kit ([docs/README.md](../../docs/README.md))
-are built on it. An Astro site on the kit never imports the theme by hand:
+The Svelte kit and the Astro kit are built on it. An Astro site on the kit never imports the theme by hand:
 `@import "#brand/styles/index.css"` loads it ([docs/integration.md](../../docs/integration.md)).
 A site without a kit imports the theme straight from here:
 
@@ -21,7 +20,7 @@ A site without a kit imports the theme straight from here:
 has to see, which is what the `@source` line is for. Sites that don't use npm
 can fetch the same file from `/theme.css` on the brand's Pages site. That URL appears with core's first release: until then the Pages workflow
 (`.github/workflows/storybook.yml`) copies it only once core's version is not `0.0.0`.
-[BRAND.md](../../BRAND.md) is the rulebook; `three` is an optional peer for
+`three` is an optional peer for
 the 3D scenes.
 
 ## What a site uses most
@@ -81,6 +80,6 @@ strip types from anything under `node_modules`. `bun install` builds it
 Astro integration warns in dev and fails a build when `dist/` is stale.
 
 Versioned with `@hmziq/brand-astro`, `@hmziq/brand-check` and
-`@hmziq/brand-svelte` as one fixed group ([.changeset/README.md](../../.changeset/README.md)).
+`@hmziq/brand-svelte` as one fixed group.
 
 Free for personal projects with a visible credit. Commercial use, or no credit, needs a paid license. See [LICENSE](./LICENSE).

@@ -4,17 +4,6 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
-		<script>
-			(function () {
-				try {
-					var theme = localStorage.getItem('theme');
-					var light =
-						theme === 'light' ||
-						(theme === 'system' && !window.matchMedia('(prefers-color-scheme: dark)').matches);
-					if (light) document.documentElement.classList.remove('dark');
-				} catch (e) {}
-			})();
-		</script>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		%sveltekit.head%
 	</head>

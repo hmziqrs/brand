@@ -1,7 +1,7 @@
 # Fonts
 
 The fonts every brand asset is drawn with: Onest for text, JetBrains Mono for
-code (BRAND.md §5). Node rendering (resvg, later Satori) loads the static TTFs
+code. Node rendering (resvg, later Satori) loads the static TTFs
 with system fonts off; browser rendering (the Storybook manager, later video)
 loads the variable WOFF2. Never a synthesized weight: each weight is its own
 file.

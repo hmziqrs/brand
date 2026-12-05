@@ -1,7 +1,7 @@
 import { tv } from "tailwind-variants";
 
-/* Brand change: no status color is ever a solid fill behind text (BRAND.md
-   section 4). Starwind's info / success / warning / error variants and solid
+/* Brand change: no status color is ever a solid fill behind text.
+   Starwind's info / success / warning / error variants and solid
    tones use the soft recipe instead: bg-<tone>/10 text-<tone>, doubled to /20
    in dark mode. `primary` (orange) and the greys keep their solid fills. */
 export const badge = tv({

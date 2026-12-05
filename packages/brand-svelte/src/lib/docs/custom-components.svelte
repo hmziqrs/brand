@@ -166,8 +166,7 @@ export { Stat }`;
 		<li>It has a story under <strong>Custom</strong>, showing every tone and variant.</li>
 		<li>You've looked at it in dark and in light.</li>
 		<li>The accessibility panel shows no violations.</li>
-		<li><code>bun run check</code> passes: lint, types, motion, colors, contrast and the brand kit.</li>
-		<li>If other sites will need it, its recipe is in <code>BRAND.md</code>.</li>
+		<li><code>bun run check</code> passes: lint, types, motion, colors, and contrast.</li>
 	</ol>
 
 	<h2>Do and don't</h2>

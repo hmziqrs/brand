@@ -1,4 +1,0 @@
-{
-  "$comment": "Changesets written before the Breaking:/Feature:/Fix: policy (.changeset/README.md). check:changesets skips their format check. Do not add new names.",
-  "changesets": ["content-blocks-registries.md", "core-and-registries.md", "site-families.md"]
-}

@@ -8,7 +8,7 @@ topic: Engineering
 art: laptop
 ---
 
-Every row of the Markdown table in docs/content-blocks.md, in one post. The
+Every Markdown element the kit renders, in one post. The
 title and this summary come from frontmatter: the page's own blocks render
 them, not the Markdown.
 

@@ -148,8 +148,8 @@ for (const problem of validate(rosterSchema, rosterDoc, rosterSchema, "$")) {
 
 const buttonPath = "packages/brand-svelte/src/lib/ui/button/button.svelte";
 const button = readFileSync(join(root, buttonPath), "utf8");
-if (!button.includes("data-variant")) problems.push(`${buttonPath}: no data-variant; the shadcn CLI reverted the brand change, restore it (AGENTS.md)`);
-if (button.includes("translate-y-px")) problems.push(`${buttonPath}: translate-y-px is back; the shadcn CLI reverted the brand change, remove it (AGENTS.md)`);
+if (!button.includes("data-variant")) problems.push(`${buttonPath}: no data-variant; the shadcn CLI reverted the brand change, restore it`);
+if (button.includes("translate-y-px")) problems.push(`${buttonPath}: translate-y-px is back; the shadcn CLI reverted the brand change, remove it`);
 
 /** Meta title of a stories file: an inline literal, or a const passed to defineMeta by shorthand. */
 function metaTitle(source: string): string | undefined {
@@ -198,7 +198,7 @@ const propsSource = [join(root, "packages/brand-core/src/props.ts"), ...(existsS
   .map((f) => readFileSync(f, "utf8"))
   .join("\n");
 for (const dir of ["packages/brand-astro/src/blocks/app", "boilerplates/astro-app/src/pages/app", "boilerplates/astro-app/src/components/app", "boilerplates/astro-app/src/lib/app", "boilerplates/astro-app/src/actions", "boilerplates/astro-app/src/pages/kit/app.astro"]) {
-  if (existsSync(join(root, dir))) problems.push(`${dir}: the Astro kit has no app layer; app UI is Svelte-only (docs/kits.md, porting rule 8)`);
+  if (existsSync(join(root, dir))) problems.push(`${dir}: the Astro kit has no app layer; app UI is Svelte-only`);
 }
 const seen = new Set<string>();
 const pending = { svelte: 0, astro: 0 };
@@ -207,7 +207,7 @@ for (const piece of roster) {
   seen.add(piece.name);
 
   if (piece.group === "app" && (piece.astroFile ?? piece.svelteFile ?? "").startsWith("blocks/app/") && piece.astroItem !== NOT_YET) {
-    problems.push(`${piece.name}: an app block cannot have an Astro twin; app UI is Svelte-only (docs/kits.md, porting rule 8)`);
+    problems.push(`${piece.name}: an app block cannot have an Astro twin; app UI is Svelte-only`);
   }
   const svNo = piece.svelteItem === NOT_YET;
   const asNo = piece.astroItem === NOT_YET;

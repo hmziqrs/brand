@@ -1,7 +1,6 @@
 # Using the kit in an Astro site
 
-How a site adopts the Astro kit: install it, point the integration at one site config, write two CSS lines, and build pages from kit pieces. The plan this came from is [integration/PLAN.md](./integration/PLAN.md); the brand rules are in [BRAND.md](../BRAND.md).
-
+How a site adopts the Astro kit: install it, point the integration at one site config, write two CSS lines, and build pages from kit pieces.
 The reference site is `boilerplates/astro-app`: its `src/site.ts`, `astro.config.ts`, `src/styles/app.css` and `src/layouts/Site.astro` are the four files every site needs.
 
 ## Two ways in
@@ -268,8 +267,7 @@ bun vendor/brand/scripts/consumer-update.ts --dry-run  # only print the notes
 bun vendor/brand/scripts/ensure-built.ts               # rebuild core's dist/ when its source changed
 ```
 
-`consumer-update.ts` checks out the tag, runs `bun install`, prints every `Breaking:` and `Migrate:` block between the two versions and rebuilds core if needed. Commit the new submodule pointer yourself. The release side is in [.changeset/README.md](../.changeset/README.md).
-
+`consumer-update.ts` checks out the tag, runs `bun install`, prints every `Breaking:` and `Migrate:` block between the two versions and rebuilds core if needed. Commit the new submodule pointer yourself.
 ## Copy mode
 
 `bun run new-project astro <folder>` starts a copy-mode site: it copies `astro-app`, installs the whole kit from the Astro registry into `src/components/brand`, maps `#brand/*` to that folder and points core at npm. To add one piece to an existing copy-mode site:

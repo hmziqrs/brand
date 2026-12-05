@@ -7,7 +7,7 @@
 			"name": "about-essay",
 			"type": "registry:file",
 			"title": "about-essay",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -37,7 +37,7 @@
 			"name": "accent-title",
 			"type": "registry:file",
 			"title": "accent-title",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -56,7 +56,7 @@
 			"name": "app-mock",
 			"type": "registry:file",
 			"title": "app-mock",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -76,7 +76,7 @@
 			"name": "back-link",
 			"type": "registry:file",
 			"title": "back-link",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -96,7 +96,7 @@
 			"name": "band-arcs",
 			"type": "registry:file",
 			"title": "band-arcs",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -115,7 +115,7 @@
 			"name": "bento",
 			"type": "registry:file",
 			"title": "bento",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -134,7 +134,7 @@
 			"name": "big-numbers",
 			"type": "registry:file",
 			"title": "big-numbers",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -153,7 +153,7 @@
 			"name": "blog-index",
 			"type": "registry:file",
 			"title": "blog-index",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -177,7 +177,7 @@
 			"name": "book",
 			"type": "registry:file",
 			"title": "book",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -196,7 +196,7 @@
 			"name": "book-steps",
 			"type": "registry:file",
 			"title": "book-steps",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -222,7 +222,7 @@
 			"name": "brand-dev-check",
 			"type": "registry:file",
 			"title": "brand-dev-check",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -239,7 +239,7 @@
 			"name": "brand-hero",
 			"type": "registry:file",
 			"title": "brand-hero",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -261,7 +261,7 @@
 			"name": "brand-icon",
 			"type": "registry:file",
 			"title": "brand-icon",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -280,7 +280,7 @@
 			"name": "bullets",
 			"type": "registry:file",
 			"title": "bullets",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -300,7 +300,7 @@
 			"name": "button-link",
 			"type": "registry:file",
 			"title": "button-link",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -319,7 +319,7 @@
 			"name": "byline",
 			"type": "registry:file",
 			"title": "byline",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -342,7 +342,7 @@
 			"name": "calm-footer",
 			"type": "registry:file",
 			"title": "calm-footer",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -361,7 +361,7 @@
 			"name": "catalog-card",
 			"type": "registry:file",
 			"title": "catalog-card",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -382,7 +382,7 @@
 			"name": "catalog-section",
 			"type": "registry:file",
 			"title": "catalog-section",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@fontsource/doto@^5.3.0",
 				"@hmziq/brand-core@0.0.0"
@@ -405,7 +405,7 @@
 			"name": "check-list",
 			"type": "registry:file",
 			"title": "check-list",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -425,7 +425,7 @@
 			"name": "checks",
 			"type": "registry:file",
 			"title": "checks",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -445,7 +445,7 @@
 			"name": "code-block",
 			"type": "registry:file",
 			"title": "code-block",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"shiki@4.4.3"
@@ -481,7 +481,7 @@
 			"name": "code-lines",
 			"type": "registry:file",
 			"title": "code-lines",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -501,7 +501,7 @@
 			"name": "command",
 			"type": "registry:file",
 			"title": "command",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -528,7 +528,7 @@
 			"name": "command-bar",
 			"type": "registry:file",
 			"title": "command-bar",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -549,7 +549,7 @@
 			"name": "command-box",
 			"type": "registry:file",
 			"title": "command-box",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -570,7 +570,7 @@
 			"name": "command-palette",
 			"type": "registry:file",
 			"title": "command-palette",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -592,7 +592,7 @@
 			"name": "comment-thread",
 			"type": "registry:file",
 			"title": "comment-thread",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -614,7 +614,7 @@
 			"name": "commitment-cards",
 			"type": "registry:file",
 			"title": "commitment-cards",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -637,7 +637,7 @@
 			"name": "consent-banner",
 			"type": "registry:file",
 			"title": "consent-banner",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -660,7 +660,7 @@
 			"name": "contact-channels",
 			"type": "registry:file",
 			"title": "contact-channels",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -685,7 +685,7 @@
 			"name": "contact-direct",
 			"type": "registry:file",
 			"title": "contact-direct",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -714,7 +714,7 @@
 			"name": "container",
 			"type": "registry:file",
 			"title": "container",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -762,7 +762,7 @@
 			"name": "copy-button",
 			"type": "registry:file",
 			"title": "copy-button",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -789,7 +789,7 @@
 			"name": "corner-rings",
 			"type": "registry:file",
 			"title": "corner-rings",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -809,7 +809,7 @@
 			"name": "crypto-donate",
 			"type": "registry:file",
 			"title": "crypto-donate",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -874,7 +874,7 @@
 			"name": "cv-page",
 			"type": "registry:file",
 			"title": "cv-page",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -903,7 +903,7 @@
 			"name": "data-table",
 			"type": "registry:file",
 			"title": "data-table",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -923,7 +923,7 @@
 			"name": "diagonal-hatch",
 			"type": "registry:file",
 			"title": "diagonal-hatch",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -942,7 +942,7 @@
 			"name": "dither-name",
 			"type": "registry:file",
 			"title": "dither-name",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -961,7 +961,7 @@
 			"name": "docs-blocks",
 			"type": "registry:file",
 			"title": "docs-blocks",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -985,7 +985,7 @@
 			"name": "docs-nav",
 			"type": "registry:file",
 			"title": "docs-nav",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -1005,7 +1005,7 @@
 			"name": "docs-pager",
 			"type": "registry:file",
 			"title": "docs-pager",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -1026,7 +1026,7 @@
 			"name": "docs-reference",
 			"type": "registry:file",
 			"title": "docs-reference",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -1055,7 +1055,7 @@
 			"name": "docs-search",
 			"type": "registry:file",
 			"title": "docs-search",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -1075,7 +1075,7 @@
 			"name": "docs-title",
 			"type": "registry:file",
 			"title": "docs-title",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -1096,7 +1096,7 @@
 			"name": "dot-field",
 			"type": "registry:file",
 			"title": "dot-field",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1115,7 +1115,7 @@
 			"name": "dot-footer",
 			"type": "registry:file",
 			"title": "dot-footer",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1141,7 +1141,7 @@
 			"name": "dot-name",
 			"type": "registry:file",
 			"title": "dot-name",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1160,7 +1160,7 @@
 			"name": "drag-window",
 			"type": "registry:file",
 			"title": "drag-window",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -1181,7 +1181,7 @@
 			"name": "empty-note",
 			"type": "registry:file",
 			"title": "empty-note",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1201,7 +1201,7 @@
 			"name": "experience-rail",
 			"type": "registry:file",
 			"title": "experience-rail",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1220,7 +1220,7 @@
 			"name": "faq-page",
 			"type": "registry:file",
 			"title": "faq-page",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0",
@@ -1250,7 +1250,7 @@
 			"name": "faq-section",
 			"type": "registry:file",
 			"title": "faq-section",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1271,7 +1271,7 @@
 			"name": "file-drop",
 			"type": "registry:file",
 			"title": "file-drop",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -1293,7 +1293,7 @@
 			"name": "fit-wordmark",
 			"type": "registry:file",
 			"title": "fit-wordmark",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1313,7 +1313,7 @@
 			"name": "flow-steps",
 			"type": "registry:file",
 			"title": "flow-steps",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1332,7 +1332,7 @@
 			"name": "footer-columns",
 			"type": "registry:file",
 			"title": "footer-columns",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1357,7 +1357,7 @@
 			"name": "footer-family",
 			"type": "registry:file",
 			"title": "footer-family",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1378,7 +1378,7 @@
 			"name": "footer-socials",
 			"type": "registry:file",
 			"title": "footer-socials",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1398,7 +1398,7 @@
 			"name": "glass",
 			"type": "registry:file",
 			"title": "glass",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1417,7 +1417,7 @@
 			"name": "glass-band",
 			"type": "registry:file",
 			"title": "glass-band",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1439,7 +1439,7 @@
 			"name": "glyph-footer",
 			"type": "registry:file",
 			"title": "glyph-footer",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1464,7 +1464,7 @@
 			"name": "hatch-footer",
 			"type": "registry:file",
 			"title": "hatch-footer",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1491,7 +1491,7 @@
 			"name": "heat-field",
 			"type": "registry:file",
 			"title": "heat-field",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1510,7 +1510,7 @@
 			"name": "heat-footer",
 			"type": "registry:file",
 			"title": "heat-footer",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1538,7 +1538,7 @@
 			"name": "hero",
 			"type": "registry:file",
 			"title": "hero",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1563,7 +1563,7 @@
 			"name": "hero-actions",
 			"type": "registry:file",
 			"title": "hero-actions",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1582,7 +1582,7 @@
 			"name": "hero-lede",
 			"type": "registry:file",
 			"title": "hero-lede",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1601,7 +1601,7 @@
 			"name": "hero-note",
 			"type": "registry:file",
 			"title": "hero-note",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1621,7 +1621,7 @@
 			"name": "hero-notes",
 			"type": "registry:file",
 			"title": "hero-notes",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1640,7 +1640,7 @@
 			"name": "hero-title",
 			"type": "registry:file",
 			"title": "hero-title",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1659,7 +1659,7 @@
 			"name": "horizon-rings",
 			"type": "registry:file",
 			"title": "horizon-rings",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1679,7 +1679,7 @@
 			"name": "icon-tile",
 			"type": "registry:file",
 			"title": "icon-tile",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1698,7 +1698,7 @@
 			"name": "inline-code",
 			"type": "registry:file",
 			"title": "inline-code",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1715,7 +1715,7 @@
 			"name": "install-block",
 			"type": "registry:file",
 			"title": "install-block",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1737,7 +1737,7 @@
 			"name": "kicker",
 			"type": "registry:file",
 			"title": "kicker",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -1756,7 +1756,7 @@
 			"name": "kind-tag",
 			"type": "registry:file",
 			"title": "kind-tag",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2032,7 +2032,7 @@
 			"name": "legal-document",
 			"type": "registry:file",
 			"title": "legal-document",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2060,7 +2060,7 @@
 			"name": "legal-page",
 			"type": "registry:file",
 			"title": "legal-page",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2081,7 +2081,7 @@
 			"name": "legal-section",
 			"type": "registry:file",
 			"title": "legal-section",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2100,7 +2100,7 @@
 			"name": "line-art",
 			"type": "registry:file",
 			"title": "line-art",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2119,7 +2119,7 @@
 			"name": "line-tabs",
 			"type": "registry:file",
 			"title": "line-tabs",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2138,7 +2138,7 @@
 			"name": "link-bar",
 			"type": "registry:file",
 			"title": "link-bar",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2158,7 +2158,7 @@
 			"name": "live-activity",
 			"type": "registry:file",
 			"title": "live-activity",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2177,7 +2177,7 @@
 			"name": "live-bento-card",
 			"type": "registry:file",
 			"title": "live-bento-card",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2199,7 +2199,7 @@
 			"name": "live-demo",
 			"type": "registry:file",
 			"title": "live-demo",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2220,7 +2220,7 @@
 			"name": "live-notification",
 			"type": "registry:file",
 			"title": "live-notification",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2239,7 +2239,7 @@
 			"name": "live-pages",
 			"type": "registry:file",
 			"title": "live-pages",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2270,7 +2270,7 @@
 			"name": "live-widget",
 			"type": "registry:file",
 			"title": "live-widget",
-			"description": "App block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2303,7 +2303,7 @@
 			"name": "magazine-index",
 			"type": "registry:file",
 			"title": "magazine-index",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2330,7 +2330,7 @@
 			"name": "mark",
 			"type": "registry:file",
 			"title": "mark",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2350,7 +2350,7 @@
 			"name": "marker",
 			"type": "registry:file",
 			"title": "marker",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2369,7 +2369,7 @@
 			"name": "material-card",
 			"type": "registry:file",
 			"title": "material-card",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2391,7 +2391,7 @@
 			"name": "material-footer",
 			"type": "registry:file",
 			"title": "material-footer",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2419,7 +2419,7 @@
 			"name": "material-grid",
 			"type": "registry:file",
 			"title": "material-grid",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2439,7 +2439,7 @@
 			"name": "material-stage",
 			"type": "registry:file",
 			"title": "material-stage",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2459,7 +2459,7 @@
 			"name": "material-text",
 			"type": "registry:file",
 			"title": "material-text",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2478,7 +2478,7 @@
 			"name": "material-wash",
 			"type": "registry:file",
 			"title": "material-wash",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2498,7 +2498,7 @@
 			"name": "nav-bar",
 			"type": "registry:file",
 			"title": "nav-bar",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0",
@@ -2541,7 +2541,7 @@
 			"name": "newsletter-band",
 			"type": "registry:file",
 			"title": "newsletter-band",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2563,7 +2563,7 @@
 			"name": "newsletter-form",
 			"type": "registry:file",
 			"title": "newsletter-form",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2584,7 +2584,7 @@
 			"name": "not-found-page",
 			"type": "registry:file",
 			"title": "not-found-page",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2611,7 +2611,7 @@
 			"name": "notice",
 			"type": "registry:file",
 			"title": "notice",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2632,7 +2632,7 @@
 			"name": "notification-list",
 			"type": "registry:file",
 			"title": "notification-list",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2653,7 +2653,7 @@
 			"name": "outline-card",
 			"type": "registry:file",
 			"title": "outline-card",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2672,7 +2672,7 @@
 			"name": "page-intro",
 			"type": "registry:file",
 			"title": "page-intro",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2692,7 +2692,7 @@
 			"name": "past-releases",
 			"type": "registry:file",
 			"title": "past-releases",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2712,7 +2712,7 @@
 			"name": "person-card",
 			"type": "registry:file",
 			"title": "person-card",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2733,7 +2733,7 @@
 			"name": "personal-hero",
 			"type": "registry:file",
 			"title": "personal-hero",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2755,7 +2755,7 @@
 			"name": "picture-card",
 			"type": "registry:file",
 			"title": "picture-card",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2778,7 +2778,7 @@
 			"name": "picture-grid",
 			"type": "registry:file",
 			"title": "picture-grid",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2798,7 +2798,7 @@
 			"name": "picture-section",
 			"type": "registry:file",
 			"title": "picture-section",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2820,7 +2820,7 @@
 			"name": "pixel-name",
 			"type": "registry:file",
 			"title": "pixel-name",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2839,7 +2839,7 @@
 			"name": "post-article",
 			"type": "registry:file",
 			"title": "post-article",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2872,7 +2872,7 @@
 			"name": "post-card",
 			"type": "registry:file",
 			"title": "post-card",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2895,7 +2895,7 @@
 			"name": "post-contents",
 			"type": "registry:file",
 			"title": "post-contents",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -2916,7 +2916,7 @@
 			"name": "post-header",
 			"type": "registry:file",
 			"title": "post-header",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2941,7 +2941,7 @@
 			"name": "post-list",
 			"type": "registry:file",
 			"title": "post-list",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2965,7 +2965,7 @@
 			"name": "post-meta",
 			"type": "registry:file",
 			"title": "post-meta",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -2985,7 +2985,7 @@
 			"name": "pricing-card",
 			"type": "registry:file",
 			"title": "pricing-card",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3010,7 +3010,7 @@
 			"name": "pricing-compare",
 			"type": "registry:file",
 			"title": "pricing-compare",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3035,7 +3035,7 @@
 			"name": "pricing-page",
 			"type": "registry:file",
 			"title": "pricing-page",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3062,7 +3062,7 @@
 			"name": "product-hero",
 			"type": "registry:file",
 			"title": "product-hero",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3084,7 +3084,7 @@
 			"name": "product-window",
 			"type": "registry:file",
 			"title": "product-window",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3105,7 +3105,7 @@
 			"name": "project-rows",
 			"type": "registry:file",
 			"title": "project-rows",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3133,7 +3133,7 @@
 			"name": "projects-section",
 			"type": "registry:file",
 			"title": "projects-section",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3155,7 +3155,7 @@
 			"name": "prose",
 			"type": "registry:file",
 			"title": "prose",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3175,7 +3175,7 @@
 			"name": "pull-quote",
 			"type": "registry:file",
 			"title": "pull-quote",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3195,7 +3195,7 @@
 			"name": "question",
 			"type": "registry:file",
 			"title": "question",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3217,7 +3217,7 @@
 			"name": "questions",
 			"type": "registry:file",
 			"title": "questions",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3236,7 +3236,7 @@
 			"name": "release-desk",
 			"type": "registry:file",
 			"title": "release-desk",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3266,7 +3266,7 @@
 			"name": "release-filters",
 			"type": "registry:file",
 			"title": "release-filters",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3289,7 +3289,7 @@
 			"name": "release-head",
 			"type": "registry:file",
 			"title": "release-head",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3311,7 +3311,7 @@
 			"name": "release-loop",
 			"type": "registry:file",
 			"title": "release-loop",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0",
@@ -3333,7 +3333,7 @@
 			"name": "release-notes",
 			"type": "registry:file",
 			"title": "release-notes",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3355,7 +3355,7 @@
 			"name": "release-picture",
 			"type": "registry:file",
 			"title": "release-picture",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3375,7 +3375,7 @@
 			"name": "release-timeline",
 			"type": "registry:file",
 			"title": "release-timeline",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3395,7 +3395,7 @@
 			"name": "release-timeline-page",
 			"type": "registry:file",
 			"title": "release-timeline-page",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3424,7 +3424,7 @@
 			"name": "resolve-title",
 			"type": "registry:file",
 			"title": "resolve-title",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3443,7 +3443,7 @@
 			"name": "rich-blocks",
 			"type": "registry:file",
 			"title": "rich-blocks",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3469,7 +3469,7 @@
 			"name": "ring-field",
 			"type": "registry:file",
 			"title": "ring-field",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3488,7 +3488,7 @@
 			"name": "ring-gauge",
 			"type": "registry:file",
 			"title": "ring-gauge",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3507,7 +3507,7 @@
 			"name": "rings",
 			"type": "registry:file",
 			"title": "rings",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3531,7 +3531,7 @@
 			"name": "rolling-number",
 			"type": "registry:file",
 			"title": "rolling-number",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3550,7 +3550,7 @@
 			"name": "scene",
 			"type": "registry:file",
 			"title": "scene",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0",
@@ -3572,7 +3572,7 @@
 			"name": "scene-stage",
 			"type": "registry:file",
 			"title": "scene-stage",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3592,7 +3592,7 @@
 			"name": "search-box",
 			"type": "registry:file",
 			"title": "search-box",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3613,7 +3613,7 @@
 			"name": "section",
 			"type": "registry:file",
 			"title": "section",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3635,7 +3635,7 @@
 			"name": "section-head",
 			"type": "registry:file",
 			"title": "section-head",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3655,7 +3655,7 @@
 			"name": "segmented",
 			"type": "registry:file",
 			"title": "segmented",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3674,7 +3674,7 @@
 			"name": "shader-material",
 			"type": "registry:file",
 			"title": "shader-material",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -3695,7 +3695,7 @@
 			"name": "share-bar",
 			"type": "registry:file",
 			"title": "share-bar",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3763,7 +3763,7 @@
 			"name": "site-footer",
 			"type": "registry:file",
 			"title": "site-footer",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3789,7 +3789,7 @@
 			"name": "site-head",
 			"type": "registry:file",
 			"title": "site-head",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3809,7 +3809,7 @@
 			"name": "site-layout",
 			"type": "registry:file",
 			"title": "site-layout",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3832,7 +3832,7 @@
 			"name": "site-page",
 			"type": "registry:file",
 			"title": "site-page",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -3854,7 +3854,7 @@
 			"name": "social-icon",
 			"type": "registry:file",
 			"title": "social-icon",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -5247,7 +5247,7 @@
 			"name": "stat-tile",
 			"type": "registry:file",
 			"title": "stat-tile",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@fontsource/doto@^5.3.0",
 				"@hmziq/brand-core@0.0.0"
@@ -5268,7 +5268,7 @@
 			"name": "status-ring",
 			"type": "registry:file",
 			"title": "status-ring",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5287,7 +5287,7 @@
 			"name": "step-cards",
 			"type": "registry:file",
 			"title": "step-cards",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5306,7 +5306,7 @@
 			"name": "steps-section",
 			"type": "registry:file",
 			"title": "steps-section",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5328,7 +5328,7 @@
 			"name": "summary-box",
 			"type": "registry:file",
 			"title": "summary-box",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5348,7 +5348,7 @@
 			"name": "surface-bento",
 			"type": "registry:file",
 			"title": "surface-bento",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5372,7 +5372,7 @@
 			"name": "surface-tile",
 			"type": "registry:file",
 			"title": "surface-tile",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -5394,7 +5394,7 @@
 			"name": "tag",
 			"type": "registry:file",
 			"title": "tag",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5413,7 +5413,7 @@
 			"name": "terminal-body",
 			"type": "registry:file",
 			"title": "terminal-body",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5432,7 +5432,7 @@
 			"name": "terminal-line",
 			"type": "registry:file",
 			"title": "terminal-line",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5452,7 +5452,7 @@
 			"name": "terminal-window",
 			"type": "registry:file",
 			"title": "terminal-window",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -5472,7 +5472,7 @@
 			"name": "theme-init",
 			"type": "registry:file",
 			"title": "theme-init",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5491,7 +5491,7 @@
 			"name": "theme-toggle",
 			"type": "registry:file",
 			"title": "theme-toggle",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -5512,7 +5512,7 @@
 			"name": "themed-image",
 			"type": "registry:file",
 			"title": "themed-image",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5531,7 +5531,7 @@
 			"name": "toc",
 			"type": "registry:file",
 			"title": "toc",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5551,7 +5551,7 @@
 			"name": "topic-cards",
 			"type": "registry:file",
 			"title": "topic-cards",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5571,7 +5571,7 @@
 			"name": "topic-chips",
 			"type": "registry:file",
 			"title": "topic-chips",
-			"description": "Content piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5629,7 +5629,7 @@
 			"name": "voxel-field",
 			"type": "registry:file",
 			"title": "voxel-field",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5648,7 +5648,7 @@
 			"name": "voxel-footer",
 			"type": "registry:file",
 			"title": "voxel-footer",
-			"description": "Site block from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
 				"@lucide/astro@^1.48.0"
@@ -5676,7 +5676,7 @@
 			"name": "wash-glow",
 			"type": "registry:file",
 			"title": "wash-glow",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],
@@ -5696,7 +5696,7 @@
 			"name": "wordmark",
 			"type": "registry:file",
 			"title": "wordmark",
-			"description": "Brand piece from the hmziq brand kit (BRAND.md section 9).",
+			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0"
 			],

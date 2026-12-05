@@ -1,10 +1,8 @@
 # Builds the kit's Storybook and publishes the Pages site.
 # One-time setup: repo Settings → Pages → Source: "GitHub Actions".
 #
-# The site root (kits.md, "Distribution"): the Svelte kit's Storybook at `/`,
-# the two registries under `/r/` and core's theme at `/theme.css`. `BRAND.md`
-# and `APP-BLOCKS.md` are served at the root by the Svelte Storybook's static
-# dirs.
+# The site root: the Svelte kit's Storybook at `/`, the two registries under
+# `/r/` and core's theme at `/theme.css`.
 name: Storybook
 
 on:
@@ -30,11 +28,7 @@ jobs:
         with:
           bun-version: 1.4.3
       - run: bun install --frozen-lockfile
-      # kits.md, "Repo setup for the kits": CI runs `bun run check` (which includes
-      # `check:parity`) and every build.
       - run: bun run check
-      # The kit's import surface only shrinks with a "Breaking:" changeset
-      # (.changeset/README.md); packages/brand-astro/exports.snapshot.txt.
       - run: bun run check:exports
       - run: bun run build
       # The website builds here too, so a broken build fails CI.

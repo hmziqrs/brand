@@ -6,7 +6,7 @@ import { tv } from "tailwind-variants";
      bare <Button> is the orange one.
    - `error` is shadcn's `destructive`, and `info` / `success` / `warning`
      follow the same soft recipe: only orange is ever a solid fill behind
-     text (BRAND.md section 4).
+     text.
    - `glass` is light frost for buttons over a material or hero picture:
      low blur so the picture still reads through. Not for plain or accent
      backgrounds. `glass-dark` is the same in dark tokens on any page, for

@@ -1,6 +1,6 @@
 # The sample post
 
-Every row of the Markdown table in docs/content-blocks.md, in one file. The
+Every Markdown element the kit renders, in one file. The
 title is a `#` on purpose: it stays as written, because a page's title is its
 own block.
 

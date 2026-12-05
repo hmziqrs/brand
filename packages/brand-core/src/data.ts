@@ -65,7 +65,7 @@ export type TopicTone = (topic: string) => Tone | undefined;
 /** A crumb of where the page sits: the last one is the page itself, with no href. */
 export type Crumb = { label: string; href?: string };
 
-/** Nothing (or undefined) means success. See APP-BLOCKS.md, "Shared rules". */
+/** Nothing (or undefined) means success. */
 export type FormResult = { message: string; field?: string } | undefined;
 
 /** `pattern` is a regex string. */

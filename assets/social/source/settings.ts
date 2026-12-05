@@ -32,7 +32,7 @@ export const settings = {
   // The static fonts Node renders with (assets/fonts). Social images carry no
   // code, so JetBrains Mono never loads here.
   fonts: ["onest-latin-400-normal.ttf", "onest-latin-500-normal.ttf", "onest-latin-600-normal.ttf"],
-  // The approved site headlines (BRAND.md section 12). The card leads with
+  // The approved site headlines. The card leads with
   // the site's own approved words, never a new slogan made up for the image.
   headlines: {
     hmziq: "I build apps for phones, computers, the web and the terminal.",

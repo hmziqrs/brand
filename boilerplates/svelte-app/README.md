@@ -6,7 +6,7 @@ new project from it with `bun run new-project svelte <folder>` (repo root).
 
 ## What's in it
 
-- `src/app.css` — the main stylesheet from BRAND.md section 2: Tailwind,
+- `src/app.css` — the main stylesheet: Tailwind,
   tw-animate, shadcn-svelte's CSS, the Onest and JetBrains Mono Fontsource
   packages, core's `theme.css`, the kit stylesheet, and an `@source` for core.
   The framework CSS loads **before** the theme, or Tailwind's `@theme inline`
@@ -56,7 +56,7 @@ bun run render-assets --name "Paperplane" --symbol Pp --out <folder>
 
 ## The app demo (`/app`)
 
-The demo admin app from app-blocks.md: the signed-in side of Sightline in the
+The demo admin app: the signed-in side of Sightline in the
 workspace "Paperplane", built from the app blocks as their phases land. The
 skeleton is there now — the route groups, the demo state switch in the top
 bar and the Toaster in the root layout — with placeholder pages until each
@@ -74,8 +74,7 @@ phase fills its own:
   `astro-app` reads, so the two demos stay comparable.
 - `src/lib/app/roster.svelte.ts`: the workspace members the demo reads and edits, kept in sessionStorage.
 
-The demo is part of the app-blocks contract (`APP-BLOCKS.md` at the repo
-root); new projects can delete `src/routes/app/`, `src/lib/app/` and `src/lib/demo-state*`
+The demo is example code; new projects can delete `src/routes/app/`, `src/lib/app/` and `src/lib/demo-state*`
 unless they want the same admin screens.
 
 ## Commands

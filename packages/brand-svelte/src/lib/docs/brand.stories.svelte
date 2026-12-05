@@ -1,6 +1,5 @@
 <script module>
 	import { defineMeta } from '@storybook/addon-svelte-csf'
-	import BrandKit from './brand-kit.svelte'
 	import Colors from './colors.svelte'
 	import CustomComponents from './custom-components.svelte'
 	import Icons from './icons.svelte'
@@ -41,8 +40,4 @@
 
 <Story name="Custom components" asChild>
 	<CustomComponents />
-</Story>
-
-<Story name="Brand kit for AI agents" asChild>
-	<BrandKit />
 </Story>

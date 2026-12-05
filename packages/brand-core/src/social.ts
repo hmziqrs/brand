@@ -2,7 +2,7 @@
  * The social registry: every platform a site links to or shares on, its name,
  * its glyph and its share link. Logos come from Simple Icons and sit one step
  * smaller than line icons; a platform with no Simple Icons logo (LinkedIn) is
- * written as its name (BRAND.md, icons).
+ * written as its name.
  */
 
 import { siBluesky, siDevdotto, siDiscord, siFacebook, siGithub, siInstagram, siMastodon, siMedium, siNpm, siReddit, siSubstack, siTelegram, siThreads, siTwitch, siX, siYcombinator, siYoutube } from "simple-icons"

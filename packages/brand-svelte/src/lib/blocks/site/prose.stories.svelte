@@ -15,8 +15,8 @@
 			<h2>Why one kit</h2>
 			<p>
 				Maintaining five themes is a full-time job nobody asked for. One kit means a fix lands everywhere at once, and a new site
-				starts from something that already reads well. <a href="#">The rules live in BRAND.md</a>, and every plan in
-				<code>docs/</code> points back at them.
+				starts from something that already reads well. <a href="#">The rules live in one file</a>, and every
+				check points back at them.
 			</p>
 		</Prose>
 	</div>

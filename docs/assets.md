@@ -1,6 +1,6 @@
 # Asset plan
 
-**Part of the [master plan](./README.md). Work item 8.** Runs any time after [structure.md](./structure.md) step 1. Everything it reads comes from `@hmziq/brand-core`.
+Everything it reads comes from `@hmziq/brand-core`.
 
 This plan generates logos, icons, social images, and later video and motion loops, from the brand's own code: theme tokens, the site roster, the logo recipe and the ring geometry. Editable sources and generated files live apart. Static assets come first, with a check that they're up to date. Video comes only after a test proves the motion can render frame by frame.
 
@@ -55,7 +55,7 @@ Asset scripts import four renderers from the root `devDependencies` in `package.
 
 Logos are drawn from the default look in `logo.ts`. No logo measurements are copied into templates, so the exported files and the on-page logo can't drift apart. Looks made in the logo tweaker aren't exported. If one becomes the new default in `logo.ts`, the exports regenerate from it.
 
-BRAND.md and the Signature page apply: Onest and JetBrains Mono, token colors, two-letter marks, no rings in logos, no rings behind text. The blog's link cards carry the hero rings beside the text (see "The signed card" below).
+The Signature page applies: Onest and JetBrains Mono, token colors, two-letter marks, no rings in logos, no rings behind text. The blog's link cards carry the hero rings beside the text (see "The signed card" below).
 
 ## Folders
 
@@ -182,52 +182,3 @@ Platform sizes change. Before exporting a target, check its official page and ad
 | YouTube thumbnail | 3840×2160 | [YouTube help](https://support.google.com/youtube/answer/72431) — 3840×2160 for videos, 16:9, minimum width 640 (checked 2026-10-01) |
 | YouTube upload | 1080p H.264 MP4, SDR BT.709, 4:2:0, faststart | [YouTube encoding docs](https://support.google.com/youtube/answer/1722171) — H.264 High, 4:2:0, BT.709 for SDR, moov atom first (checked 2026-10-01) |
 | YouTube end screen | The last 5–20 s of videos at least 25 s long; up to 4 elements | [YouTube help](https://support.google.com/youtube/answer/6388789) (checked 2026-10-01) |
-
-## History (done)
-
-### What gets made, in order
-
-| # | Asset | Outputs | Done when |
-| --- | --- | --- | --- |
-| 1 | Foundations | Fonts with licenses; color resolver with alpha and band contexts; stable site ids; one test render; `check:assets` | Alpha, band colors and fonts render correctly; the check fails on a stale file and passes after a re-render |
-| 2 | Logos | Per site: tile, wordmark and lockup SVGs; mark PNGs at 16, 32, 48, 64, 128, 256, 512, 1024; wordmark and lockup PNGs at 512 and 1024 wide | All 8 match the `Mark` and `Wordmark` components side by side, including at 16px |
-| 3 | Icon packs | Per site: `favicon.svg`, `favicon-light.svg` (bare marks only), PNG 16/32/48, ICO, apple-touch 180, Android 192/512, maskable 512, `site.webmanifest`, `head.html`. The `--name --symbol` command. | Crops checked; a pack renders for a name outside the roster |
-| 4 | OG cards | 1200×630 OG and 1200×675 X cards for the 8 sites | Reviewed. Each site's preview goes live when that site serves its own head. |
-| 5 | Blog cover template | The signed card: 1200×675 cover and 1200×630 OG per post, on its cover or on rings, and a card for every other page | Approved on the blog; samples render from `post-cover.ts` |
-| 6 | Profiles and repo previews | Avatars 400×400; X and LinkedIn banners; GitHub previews 1280×640 for confirmed repos | Sizes checked; an upload list for the real accounts |
-| 7 | Video | 1920×1080 intro and outro MP4; a 16:9 thumbnail template | The frame test passes; fonts load; end-screen timing checked |
-| 8 | Motion loops | Each moving ring preset as a 1920×1080 WebM; a 640-wide `ripple-turn` GIF; lattice loop optional | Each loop has a set period; the seam is checked |
-
-- Sites come from `family.ts`.
-- Moving presets come from `ringPresets` minus `still`.
-- APNG and Lottie are out.
-- Uploading to platforms and wiring previews on live sites are separate steps, done after the files exist.
-
-### Video and motion: frame test first
-
-The live rings and scenes run on the browser clock (`requestAnimationFrame`, `performance.now`), and the network scene builds up state frame by frame. Remotion asks for frames in any order, so that code can't be reused as it is.
-
-1. Write a frame adapter: given a seed, settings and a time, it returns the exact state. Stateful parts become time-based.
-2. Use colors from the resolver (with alpha) and a fixed canvas size.
-3. Drive every animation from the frame number. Ring movement reproduces the actual keyframes in `rings.css`, not just the preset names.
-4. The test: frame N rendered directly, in sequence, and after seeking backward looks the same. Start with rings; the lattice comes later and is optional.
-5. Give each loop an explicit period and a seamless boundary with no duplicated last frame.
-6. Before building, check Remotion's license, the browser and encoder setup, and WOFF2 loading, with pinned versions.
-
-The browser versions of the rings and scenes stay as they are.
-
-### Decisions
-
-| Decision | Default | Needed before |
-| --- | --- | --- |
-| Production URLs and per-site HTML | No page serves them yet | Turning on link previews for a site |
-| The existing blog photo | Keep it | Replacing it |
-| Rings in social banners | Ring-free until decided | Final social layouts |
-| Which accounts and repos exist | Only confirmed ones | Phase 6 |
-| Remotion | Chosen for phases 7–8, pinned at 4.0.531 in `assets/video/source`. The frame test passed first, and its license is free for this repo (an individual's; a for-profit company with more than 3 people would need one from remotion.pro) | Resolved 2026-10-01, before phase 7 |
-| YouTube end screen | Layout and length chosen with the real channel | Final outro |
-| Large files | Git LFS for video and motion exports — set up: git-lfs installed, the filter wired into the repo's git config, `.gitattributes` tracking the MP4/WebM/GIF exports. Blobs committed as plain files before it stay that way in history | Phase 7 (closed late, 2026-10-02) |
-
-### Remotion and root tooling
-
-Static renderers (Satori, `@resvg/resvg-js`, `png-to-ico`, an outline tool) go in the root tooling, pinned after the phase-1 test render. Remotion lives in `assets/video/source/package.json`; add that folder to the workspace globs when it's created.

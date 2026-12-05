@@ -1,4 +1,4 @@
-// No spaced-out uppercase labels and no mono labels (BRAND.md, type rules).
+// No spaced-out uppercase labels and no mono labels.
 // A class list fails when it holds `uppercase` together with `font-mono` or a tracking class that spaces letters out.
 // Tight or negative tracking (`tracking-tight`, `tracking-[-0.02em]`) is not a spaced-out label.
 

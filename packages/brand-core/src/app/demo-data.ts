@@ -1,4 +1,4 @@
-/** Example data for both demo apps (app-blocks.md, "The demo app"): fixed, shared by svelte-app and astro-app, nothing random. */
+/** Example data for both demo apps: fixed, shared by svelte-app and astro-app, nothing random. */
 
 export type MemberRole = "Owner" | "Admin" | "Member" | "Viewer";
 

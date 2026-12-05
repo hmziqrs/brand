@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import ThemeInit from '$brand/components/theme-init.svelte';
 	import { Toaster } from '$brand/ui/sonner/index.js';
 
 	let { children } = $props();
@@ -14,6 +15,8 @@
 		return () => watch.disconnect();
 	});
 </script>
+
+<ThemeInit />
 
 {@render children()}
 

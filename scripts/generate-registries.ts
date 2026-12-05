@@ -98,10 +98,10 @@ function describe(kind: string | undefined, info: Label): string {
     case "kit":
       return "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.";
     case "tool":
-      return `Brand tool from the hmziq brand kit (BRAND.md section 9).`;
+      return `Brand tool from the hmziq brand kit.`;
     case "piece":
-      if (info.group === "app") return `${GROUP_LABEL.app} from the hmziq brand kit (BRAND.md section 9).`;
-      return `${GROUP_LABEL[info.group] ?? "Piece"} from the hmziq brand kit (BRAND.md section 9).`;
+      if (info.group === "app") return `${GROUP_LABEL.app} from the hmziq brand kit.`;
+      return `${GROUP_LABEL[info.group] ?? "Piece"} from the hmziq brand kit.`;
     default:
       return `Files from "${info.folder}" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.`;
   }

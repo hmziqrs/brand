@@ -3,8 +3,7 @@
 The hmziq brand rules as a check, for source files and for built pages. The
 kit's own gates (`bun run check:colors`, `check:motion`, `check:labels`, `check:scale`,
 `check:classes`, all chained by `bun run lint`) run these rules on the kit, and sites run them on their own code with the
-`brand` command. The rules themselves are in [BRAND.md](../../BRAND.md).
-
+`brand` command.
 ## Rules
 
 | Rule | Runs on | Fails on |

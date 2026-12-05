@@ -116,8 +116,7 @@
 
 	<p>
 		They were picked in a long round of explorations, kept at <code>explorations/brand-directions.html</code>. Open it
-		in a browser to compare every option you tried; your picks are loaded as "your mix". <code>BRAND.md</code>
-		(section 7) has the recipes, and the pattern picked for each kind of page.
+		in a browser to compare every option you tried; your picks are loaded as "your mix".
 	</p>
 
 	<h2>Wordmark</h2>

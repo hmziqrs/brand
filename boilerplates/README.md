@@ -71,13 +71,13 @@ With `--static` it also needs `build/index.html` or `dist/index.html`. `--keep` 
 is on npm it installs core from a local `bun pm pack` tarball.
 
 This is a release step, not part of `bun run check`. A boilerplate, kit or core release happens only when
-it passes (docs/kits.md, "Fresh-copy check").
+it passes.
 
 ## Registries and core
 
 The default registry is `https://hmziqrs.github.io/brand`. A new project can't install from it until
-core is released: publishing `brand-core` and both registries is the release step that comes first
-(docs/README.md, step 4). Until then, start a project with `--local`.
+core is released: publishing `brand-core` and both registries is the release step that comes first.
+Until then, start a project with `--local`.
 
 ## Using the kit in an existing site
 

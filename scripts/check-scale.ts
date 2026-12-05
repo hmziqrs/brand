@@ -1,4 +1,4 @@
-// Brand rule: spacing, type, corners and shadows stay on the closed token set (BRAND.md sections 5 and 9). The rules live in @hmziq/brand-check; this runs them on the kit.
+// Brand rule: spacing, type, corners and shadows stay on the closed token set. The rules live in @hmziq/brand-check; this runs them on the kit.
 // Stock shadcn-svelte and Starwind keep the radius and shadow names theme.css aliases, so `scale-names` skips them; `scale` does not.
 // Strict: any finding fails.
 import { existsSync, readdirSync } from "node:fs"

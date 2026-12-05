@@ -26,7 +26,6 @@ dist-ssr
 *storybook.log
 storybook-static
 
-# kits.md, repo setup for the kits
 .svelte-kit
 .astro
 compare/

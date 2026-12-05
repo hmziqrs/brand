@@ -1,4 +1,4 @@
-// Spacing, type, corners and shadows on the brand's closed token set (BRAND.md sections 5 and 9).
+// Spacing, type, corners and shadows on the brand's closed token set.
 // `scale` fails on everything off the set; `scale-names` fails on the stock radius and shadow names theme.css aliases, which stock ui may keep.
 // Recipe geometry passes: em, cqw, pt and % values, `leading-none`, and positioning offsets and layout widths.
 

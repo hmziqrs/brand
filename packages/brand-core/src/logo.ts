@@ -187,7 +187,7 @@ export function ingotScrim(material: string): { center: number; edge: number } {
 
 /**
  * Each initiative metal as one flat color: the average of the part of its poster
- * an ingot shows. Marks at 24px and under wear it instead of the texture (BRAND.md).
+ * an ingot shows. Marks at 24px and under wear it instead of the texture.
  */
 const ingotToneByMaterial: Record<string, string> = {
   // brand-check-ignore-next-line colors

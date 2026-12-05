@@ -1,6 +1,6 @@
 # @hmziq/brand-svelte
 
-The hmziq brand kit for SvelteKit: the brand pieces (BRAND.md section 9), the
+The hmziq brand kit for SvelteKit: the brand pieces, the
 site blocks and the content pieces, on [shadcn-svelte](https://shadcn-svelte.com).
 First ported from the React design lab (`apps/lab`, deleted after the port on
 2026-10-09). This kit and its Storybook are the reference now. Never published
@@ -18,8 +18,8 @@ src/lib/
 ├── blocks/
 │   ├── site/           site blocks, SiteHead and SiteLayout
 │   ├── sections/       heroes, feature sections and footers
-│   ├── content/        content-page blocks (../../docs/content-blocks.md)
-│   ├── app/            app blocks (../../docs/app-blocks.md); state.svelte.ts holds the shared state helpers
+│   ├── content/        content-page blocks
+│   ├── app/            app blocks; state.svelte.ts holds the shared state helpers
 │   ├── live/           the /live demos and pages
 │   ├── saas/           app window and person blocks
 │   ├── showcase/       the showcase block and its trend chart
@@ -67,7 +67,7 @@ Two things to know when writing stories:
 
 ## The brand's changes to stock shadcn-svelte
 
-Porting rule 6 in `../../docs/kits.md`: the brand's changes to stock shadcn/ui
+The brand's changes to stock shadcn/ui
 apply here too. Comparing the React lab's `ui` folder against a fresh
 `shadcn add --base base --preset vega` of each one (checked 2026-10-01, while
 the lab still existed), the brand changes exactly two things, and both are
@@ -75,7 +75,7 @@ applied to the copies in `ui/`:
 
 | Change | Why | Where |
 | --- | --- | --- |
-| `active:not-aria-[haspopup]:translate-y-px` removed | The brand rule: nothing moves on hover, press or focus (BRAND.md section 10) | `ui/button/button.svelte` |
+| `active:not-aria-[haspopup]:translate-y-px` removed | The brand rule: nothing moves on hover, press or focus | `ui/button/button.svelte` |
 | `data-variant={variant}` added next to `data-slot="button"` | `theme.css` keeps outline buttons unfilled through `[data-slot="button"][data-variant="outline"]` | `ui/button/button.svelte` |
 
 Everything else in the checked `button.tsx`, `card.tsx`, `alert.tsx`,
@@ -95,12 +95,11 @@ Two more kit-side rules for stock components:
   (`<Copy class="lucide" />`), because `@lucide/svelte` only adds `lucide-icon`
   and `theme.css` sets the brand stroke width through `.lucide`. That includes
   the icons inside the stock components themselves (`checkbox`'s check,
-  `select`'s chevrons, …): porting rule 5 says to add the class where the
-  library doesn't.
+  `select`'s chevrons, …): add the class where the library doesn't.
 - `ui/` is exempt from `bun run check:colors` (it ships as shadcn-svelte wrote
   it) but not from `bun run check:motion`: nothing moves, whoever wrote it.
 
-### The app-blocks stock set (app-blocks.md, phase 0)
+### The app-blocks stock set
 
 The app blocks pulled in more stock components — sidebar, breadcrumb,
 dropdown-menu, avatar, sheet, alert-dialog, popover, command, checkbox,
@@ -111,7 +110,7 @@ in `ui/combobox/`. Changes applied to those copies beyond the two above:
 | Change | Why | Where |
 | --- | --- | --- |
 | `lucide` class on every rendered icon | The brand stroke width (rule 5 above) | 19 stock files |
-| `motion-reduce:animate-none` beside `animate-pulse` / `animate-spin` | Loading animations respect reduced motion (app-blocks.md, "Brand rules") | `ui/skeleton/skeleton.svelte`, `ui/sonner/sonner.svelte` |
+| `motion-reduce:animate-none` beside `animate-pulse` / `animate-spin` | Loading animations respect reduced motion | `ui/skeleton/skeleton.svelte`, `ui/sonner/sonner.svelte` |
 
 `svelte-sonner` and `mode-watcher` (under the Toaster) are runtime
 dependencies, and both Vite configs keep them in `ssr.noExternal` next to

@@ -3,8 +3,7 @@
 The hmziq brand kit for Astro. Starwind UI stock components with the brand's
 changes, plus the brand pieces and blocks ported from the React design lab
 (`apps/lab`, since deleted). Built on Starwind UI because the hmziq Astro
-sites already use it. Part of [docs/kits.md](../../docs/kits.md) step 2.
-The kit covers brand, site and content pieces. App UI lives in the Svelte kit only.
+sites already use it.The kit covers brand, site and content pieces. App UI lives in the Svelte kit only.
 
 Two ways in ([docs/integration.md](../../docs/integration.md) is the guide):
 
@@ -27,9 +26,9 @@ packages/brand-astro/
 │   ├── components/              brand pieces
 │   ├── blocks/site/             site blocks, content pieces, Section, SitePage, SiteLayout, SiteHead
 │   ├── blocks/sections/         the heroes (ProductHero, BrandHero, PersonalHero, AccentTitle), the footers and the feature sections
-│   ├── blocks/content/          content-page blocks (content-blocks.md)
+│   ├── blocks/content/          content-page blocks
 │   ├── styles/index.css         the one entry a site imports: fonts, core theme, kit.css, class sources
-│   ├── styles/kit.css           Starwind's stylesheet + the BRAND.md 3.1 adapter
+│   ├── styles/kit.css           Starwind's stylesheet + the token adapter
 │   ├── site.ts · paths.ts       the site config (served by the integration) and base helpers
 │   └── types.ts · utils.ts      the shared types (`Root`, the vocabulary) and `cn`
 ├── starwind.config.json         which Starwind version each stock component came from
@@ -155,8 +154,8 @@ lifecycle rule are in [docs/integration.md](../../docs/integration.md).
 
 Colors come only from core's `theme.css`. `kit.css` carries Starwind's own
 CSS with Starwind's default palette deleted, and points Starwind's extra
-token names (`--primary-accent`, `--error`, `--outline`, ...) at core's theme
-(BRAND.md section 3.1). Two more of Starwind's lines are deleted with the
+token names (`--primary-accent`, `--error`, `--outline`, ...) at core's theme.
+Two more of Starwind's lines are deleted with the
 colors, because they would override core: its `@custom-variant dark`
 (core's keeps `.light` bands working inside dark pages) and its `--radius-*`
 scale (core's `2xl`/`3xl`/`4xl` differ, and the brand's corner rules use
@@ -164,8 +163,7 @@ them; only `--radius-xs`, which core lacks, is kept).
 
 ## Layers
 
-Each piece sits on one layer, and the layer says what it may render
-(docs/integration/PLAN.md section 1):
+Each piece sits on one layer, and the layer says what it may render:
 
 | Layer | Pieces | May | May not |
 | --- | --- | --- | --- |
@@ -220,7 +218,7 @@ brand rule or by the lab's behavior before it was deleted:
    "primary"`, and `button/variants.ts` uses the Svelte kit's base, variant and size
    classes (h-8 small, h-9 default, h-10 large, `text-sm`, `link` included).
    Starwind's `default` (black) variant still exists under its own name.
-2. **Status colors never fill solid behind text** (BRAND.md section 4). The
+2. **Status colors never fill solid behind text**. The
    `info`, `success`, `warning` and `error` variants of Button and Badge use
    the soft recipe (`bg-success/10 text-success dark:bg-success/20`), like
    the Svelte kit's destructive button. Progress and slider indicators keep their
@@ -234,7 +232,7 @@ brand rule or by the lab's behavior before it was deleted:
    `theme.css` needs.
 4. **Spinners and pulses respect reduced motion**: the skeleton's pulse and
    every spinner the stock animates (the toast's loader) carry
-   `motion-reduce:animate-none`, as BRAND.md section 10 asks.
+   `motion-reduce:animate-none`.
 5. **`AlertTitle` renders a `<div>`, not Starwind's `<h5>`.** The Svelte kit's
    AlertTitle is a plain `<div data-slot="alert-title">`, and this kit's
    AlertTitle keeps that div. The h5 also broke heading order wherever a Notice
@@ -286,7 +284,7 @@ until the sites migrate; then the unused ones are removed.
 
 ## The pieces (step 2.5)
 
-Everything in the kits.md table is ported: the brand pieces in
+Everything in the roster is ported: the brand pieces in
 `src/components/`, the site blocks and content pieces in `src/blocks/site/`,
 and `SiteLayout` + `SiteHead`. `src/index.ts` names every piece, but
 sites import pieces by path (`#brand/components/mark.astro`): importing the
@@ -321,12 +319,12 @@ is one of these:
   which runs the theme, then `NavBar`, `<main>` and `SiteFooter`) because an
   Astro page needs a layout, not a wrapper div. The nav, footer, socials and
   theme come from the site config; `nav` and `footer` props override them,
-  and the page passes its `path` for the current link (porting rule 7).
+  and the page passes its `path` for the current link.
 - `SearchBox` ships no script; the page that filters listens to the input.
 
 ## Installing the kit's own files (registry test, 2026-10-01)
 
-Tested in a scratch Astro app, as kits.md step 2.1 asks:
+Tested in a scratch Astro app:
 
 - Starwind's CLI with a custom `--registry` file does **not** accept
   shadcn-shaped items. It wants its own manifest (`version` as a string,
@@ -337,4 +335,4 @@ Tested in a scratch Astro app, as kits.md step 2.1 asks:
   rewrites kit imports in `.ts` files to `src/components/brand/<path>`;
   new-project's codemod (`scripts/codemods/brand-imports.ts`) puts back
   `#brand/<path>.<ext>`.
-  **This is the install method for the Astro registry** (kits.md step 3).
+  **This is the install method for the Astro registry.**

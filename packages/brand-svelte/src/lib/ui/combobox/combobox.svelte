@@ -57,8 +57,8 @@
 	}
 
 	// The trigger's own `data-slot` would replace the button's, and theme.css
-	// keeps outline buttons unfilled through `[data-slot="button"]` (kits.md,
-	// porting rule 5): the button keeps its slot, bits-ui anchors by ref.
+	// keeps outline buttons unfilled through `[data-slot="button"]`:
+	// the button keeps its slot, bits-ui anchors by ref.
 	function buttonProps(props: Record<string, unknown>) {
 		const { "data-slot": _slot, ...rest } = props;
 		return rest;
