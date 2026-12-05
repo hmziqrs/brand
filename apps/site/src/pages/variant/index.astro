@@ -9,9 +9,9 @@ import RazorRipple from "../../components/razor-ripple.astro";
 import RingBlocks from "../../components/ring-blocks.astro";
 import Site from "../../layouts/Site.astro";
 import { links } from "../../lib/links";
-import roster from "../../../../../scripts/pieces.json";
+import roster from "@hmziq/brand-roster/pieces.json";
 
-const pieceCount = roster.pieces.filter((p) => p.svelte && p.astro).length;
+const pieceCount = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
 
 const businesses = [
   ["invoicing", "glow"],

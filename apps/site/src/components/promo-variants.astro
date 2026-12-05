@@ -1,5 +1,7 @@
 ---
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "@lucide/astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { site } from "#brand/site.ts";
 import PromoSpecimen from "./promo-specimen.astro";
 import PromoWordmark from "./promo-wordmark.astro";
 import type { PromoFeedItem, PromoSpecimen as SpecimenData } from "./promo-types";
@@ -62,7 +64,7 @@ function specimenOf(item: PromoFeedItem): SpecimenData | null {
 }
 
 function hrefFor(item: PromoFeedItem): string {
-  return `${item.url}?ref=brand.hmziq.rs&utm_medium=promo&utm_campaign=${design}-${layout}`;
+  return `${item.url}?ref=${new URL(site.url).host}&utm_medium=promo&utm_campaign=${design}-${layout}`;
 }
 
 const link = "pv-link group relative isolate outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
@@ -88,7 +90,7 @@ const popupItem = slides[0];
         ]}
       >
         <div class="relative z-10 flex items-center justify-between gap-2 pt-3 pr-2 pl-4">
-          <span class="font-mono text-xs tracking-[0.06em] text-muted-foreground uppercase">Also by hmziq</span>
+          <span class={recipes.type.label}>Also by hmziq</span>
           <button
             type="button"
             data-popup-close

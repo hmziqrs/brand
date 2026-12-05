@@ -20,6 +20,7 @@
     "@fontsource-variable/onest": "^5.3.1",
     "@hmziq/brand-astro": "workspace:*",
     "@hmziq/brand-core": "workspace:*",
+    "@hmziq/brand-roster": "workspace:*",
     "@lucide/astro": "^1.48.0",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.3.5",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "playwright": "^1.63.0",
     "typescript": "~6.0.3"
   }
 }

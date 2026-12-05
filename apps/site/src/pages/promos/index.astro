@@ -1,5 +1,7 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { site } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import PageTop from "../../components/page-top.astro";
@@ -55,7 +57,7 @@ const nutterJsonPreview = JSON.stringify(
 
 const sectionTitle = "text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance";
 const prose = "max-w-[42rem] text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-muted-foreground text-pretty";
-const variantLabel = "mb-3 font-mono text-xs tracking-[0.06em] uppercase text-muted-foreground";
+const variantLabel = `mb-3 ${recipes.type.label}`;
 ---
 
 <Site
@@ -238,7 +240,7 @@ const variantLabel = "mb-3 font-mono text-xs tracking-[0.06em] uppercase text-mu
               <div class="mt-4 grid gap-2 sm:grid-cols-3">
                 {quickLinks.map((q) => (
                   <a
-                    href={`${q.href}?ref=brand.hmziq.rs&utm_medium=promo&utm_campaign=custom`}
+                    href={`${q.href}?ref=${new URL(site.url).host}&utm_medium=promo&utm_campaign=custom`}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-foreground/30"

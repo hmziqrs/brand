@@ -8,10 +8,10 @@ import Splash from "../components/motion/splash.astro";
 import StringField from "../components/string-field.astro";
 import Site from "../layouts/Site.astro";
 import { links } from "../lib/links";
-import roster from "../../../../scripts/pieces.json";
+import roster from "@hmziq/brand-roster/pieces.json";
 import { cn } from "#brand/utils.ts";
 
-const pieceCount = roster.pieces.filter((p) => p.svelte && p.astro).length;
+const pieceCount = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
 
 const businesses = [
   ["invoicing", "glow"],

@@ -1,5 +1,6 @@
 ---
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
+import { site } from "#brand/site.ts";
 
 import type { PromoFeedItem } from "./promo-types";
 import PromoWordmark from "./promo-wordmark.astro";
@@ -86,7 +87,7 @@ function copyFor(item: PromoFeedItem) {
           class="promo-slide"
         >
           <a
-            href={`${item.url}?ref=brand.hmziq.rs&utm_medium=promo&utm_campaign=${variant}`}
+            href={`${item.url}?ref=${new URL(site.url).host}&utm_medium=promo&utm_campaign=${variant}`}
             target="_blank"
             rel="noopener noreferrer"
             class:list={[

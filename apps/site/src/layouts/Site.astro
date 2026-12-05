@@ -5,6 +5,7 @@ import NavBar from "#brand/components/nav-bar.astro";
 import SiteFooter from "#brand/components/site-footer.astro";
 import ButtonLink from "#brand/blocks/site/button-link.astro";
 import Container from "#brand/blocks/site/container.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
 import SiteHead from "#brand/blocks/site/site-head.astro";
 import { site } from "#brand/site.ts";
 
@@ -39,7 +40,7 @@ const next = [
         <section class="band-orange relative overflow-hidden py-24 md:py-36">
           <BandArcs />
           <Container size="wide" class="relative">
-            <h2 class="max-w-[14em] text-4xl leading-[1.02] font-medium tracking-[-0.04em] text-balance md:text-5xl">Now make yours.</h2>
+            <SectionHead title="Now make yours." titleClass="max-w-[14em] text-4xl leading-[1.02] font-medium tracking-[-0.04em] text-balance md:text-5xl" />
             <div class="mt-9 flex flex-wrap gap-3">
               {next.map((n, i) => <ButtonLink href={n.href} size="lg" variant={i === 0 ? undefined : "outline"}>{n.label}</ButtonLink>)}
             </div>

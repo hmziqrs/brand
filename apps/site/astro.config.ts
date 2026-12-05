@@ -8,9 +8,8 @@ export default defineConfig({
   trailingSlash: "always",
   devToolbar: { enabled: false },
   integrations: [
-    // css "all": the gallery renders every piece. check false: the kit's page
-    // rules are for sites built on the kit, not this landing site.
-    brand({ site: "./src/site.ts", css: "all", check: false }),
+    // css "all": the gallery renders every piece.
+    brand({ site: "./src/site.ts", css: "all" }),
     sitemap({ filter: (page) => !page.includes("/media/raw/") && !page.includes("/variant/") }),
   ],
 });
