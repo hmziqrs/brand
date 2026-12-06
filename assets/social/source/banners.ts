@@ -41,12 +41,12 @@ function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "link
 
   const name = wordmark(ctx, page, hmziq.name, { size: nameSize })
   const nameInk = measure(ctx, hmziq.name, { size: nameSize, weight: 600, tracking: -0.02 })
-  const lines = wrap(ctx, tagline, { size: tagSize }, width - 2 * Math.max(pad, 150) - (isX ? markSize + 72 : 0))
+  const lines = wrap(ctx, tagline ?? "", { size: tagSize }, width - 2 * Math.max(pad, 150) - (isX ? markSize + 72 : 0))
   const tagInks = lines.map((line) => measure(ctx, line, { size: tagSize }))
 
   const markGap = 36
   const blockTop = isX ? nameInk.top : -markSize
-  const blockBottom = name.bottom + 36 + (lines.length - 1) * tagLineHeight + tagInks[lines.length - 1].bottom
+  const blockBottom = name.bottom + 36 + (lines.length - 1) * tagLineHeight + (tagInks.at(-1)?.bottom ?? 0)
   const nameBaseline = height / 2 - (blockTop + blockBottom) / 2
   const tagBaseline = (i: number) => nameBaseline + name.bottom + 36 + i * tagLineHeight
 
@@ -59,7 +59,7 @@ function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "link
     const right = width - pad
     out.push(`<g transform="translate(${right - markSize} ${nameBaseline + nameInk.top - markSize - markGap})">${mark(ctx, page, hmziq.symbol, markSize)}</g>`)
     out.push(name.svg(right - name.width, nameBaseline))
-    lines.forEach((line, i) => out.push(text(ctx, line, { x: right - tagInks[i].width, y: tagBaseline(i) }, { size: tagSize }, ctx.svgPaint(ctx.color(page, "muted-foreground")))))
+    lines.forEach((line, i) => out.push(text(ctx, line, { x: right - (tagInks[i]?.width ?? 0), y: tagBaseline(i) }, { size: tagSize }, ctx.svgPaint(ctx.color(page, "muted-foreground")))))
   }
   return png(ctx, width, height, out.join("\n"))
 }

@@ -136,7 +136,7 @@ const pick = <T>(value: T | null | undefined, fallback: T): T => value ?? fallba
 function familyEntries(familyInput: SiteInput["family"]): readonly FamilyEntry[] {
   if (!familyInput) return []
   if ("sites" in familyInput) return familyInput.sites
-  return familyInput as readonly FamilyEntry[]
+  return familyInput
 }
 
 function familyHeading(familyInput: SiteInput["family"], strings: KitStrings): string {
@@ -181,7 +181,7 @@ export function defineSite(siteInput: SiteInput): Site {
   const others: readonly FamilyEntry[] = familySites.filter((e) => e.id !== id)
   const url = input.url.replace(/\/+$/, "")
   const basePathText = input.basePath?.trim()
-  const basePath = basePathText ? basePathText : "/"
+  const basePath = basePathText !== undefined && basePathText !== "" ? basePathText : "/"
   const name = pick(pick(input.name, entry?.name), id)
   const wordmark = pick(input.wordmark, id)
   const maker = input.maker === false ? undefined : pick(input.maker, entry?.maker)
@@ -212,7 +212,7 @@ export function defineSite(siteInput: SiteInput): Site {
     if (tones) {
       if (tones[topic]) return tones[topic]
       const key = Object.keys(tones).find((k) => k.toLowerCase() === topic.toLowerCase())
-      if (key) return tones[key]
+      if (key && tones[key]) return tones[key]
     }
     return toneFor(topic, topics.palette)
   }

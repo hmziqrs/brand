@@ -57,6 +57,7 @@ export function startLiveDemo(
     }
   };
   const observer = new IntersectionObserver(([entry]) => {
+    if (!entry) return;
     update();
     visible = entry.isIntersecting;
     update();
@@ -129,10 +130,10 @@ export function liveTileSnapshot(kind: LiveTileKind, elapsed = 0): LiveTileSnaps
   ];
   const common = { kind, seconds, progress, stage, complete: kind === "build" && progress === 100, points: [28, 34, 31, 44, 39, 52, 48, 57, 62, 59, 73, 78, 74, 86, 91].map((value, i) => value + (i > 10 ? Math.round(Math.sin(seconds * 0.6 + i) * 3) : 0)), people: people.slice(0, 3 + Math.floor(seconds / 8) % 2) };
   if (kind === "downloads") return { ...common, title: "Downloads", project: "query-kit", number: 6482 + seconds * 7, unit: "this week", status: `+${124 + seconds * 7} today`, detail: "Package installs from crates.io.", rows: [{ id: "crates", label: "crates.io", value: "82%", active: true }, { id: "github", label: "GitHub", value: "18%", active: true }] };
-  if (kind === "build") return { ...common, title: "Build", project: "app-starter", number: progress, unit: "%", status: ["Checking types", "Compiling", "Running tests", "Ready to ship"][progress === 100 ? 3 : Math.min(2, stage)], detail: progress === 100 ? "All checks passed." : "Release v0.8.2", rows: ["Types", "Build", "Tests"].map((label, i) => ({ id: label.toLowerCase(), label, value: progress === 100 || i < Math.min(stage, 2) ? "Passed" : i === Math.min(stage, 2) ? "Running" : "Queued", active: progress === 100 || i <= stage })) };
+  if (kind === "build") return { ...common, title: "Build", project: "app-starter", number: progress, unit: "%", status: ["Checking types", "Compiling", "Running tests", "Ready to ship"][progress === 100 ? 3 : Math.min(2, stage)] ?? "Ready to ship", detail: progress === 100 ? "All checks passed." : "Release v0.8.2", rows: ["Types", "Build", "Tests"].map((label, i) => ({ id: label.toLowerCase(), label, value: progress === 100 || i < Math.min(stage, 2) ? "Passed" : i === Math.min(stage, 2) ? "Running" : "Queued", active: progress === 100 || i <= stage })) };
   if (kind === "links") return { ...common, title: "Active previews", project: "tunnel", number: 3, unit: "links online", status: `${18 + seconds % 7} ms latency`, detail: "Your localhost, out in the world.", rows: [{ id: "docs", label: "docs-site", value: ":3000", active: true }, { id: "app", label: "app-preview", value: ":5173", active: true }, { id: "api", label: "api-local", value: ":8080", active: true }] };
   if (kind === "sync") { const count = 12 + seconds * 2; return { ...common, progress: seconds % 12 / 12 * 100, title: "Everything in sync", project: "Brand library", number: count, unit: "files synced", status: seconds % 12 < 9 ? "Syncing your changes" : "All changes saved", detail: "Across your workspace.", rows: [{ id: "tokens", label: "theme.css", value: "Updated", active: true }, { id: "marks", label: "logo.svg", value: "Saved", active: seconds % 12 >= 3 }, { id: "docs", label: "brand.md", value: "Saved", active: seconds % 12 >= 6 }] }; }
-  return { ...common, title: "People here", project: "Shared workspace", number: common.people.length, unit: "people here", status: `${people[Math.floor(seconds / 8) % people.length].name} is here`, detail: "Viewing the shared workspace.", rows: common.people.map((person) => ({ id: person.id, label: person.name, value: person.action, active: true })) };
+  return { ...common, title: "People here", project: "Shared workspace", number: common.people.length, unit: "people here", status: `${people[Math.floor(seconds / 8) % people.length]?.name ?? "Ari Chen"} is here`, detail: "Viewing the shared workspace.", rows: common.people.map((person) => ({ id: person.id, label: person.name, value: person.action, active: true })) };
 }
 
 export function liveChartPath(points: readonly number[], width = 600, height = 160) {

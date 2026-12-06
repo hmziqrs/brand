@@ -31,9 +31,10 @@ describe("ringFrames", () => {
     expect(picture.list.findIndex((a) => a.accent)).toBeLessThanOrEqual(5)
     const still = ringFrames(picture.list, {}, "hmziq", palette, 1234)
     expect(still.map((f) => f.ringRotate)).toEqual(picture.list.map(() => 0))
-    expect(toHex(still[0].stroke.rgb)).toBe(toHex(palette.line.rgb))
-    expect(still[0].stroke.alpha).toBeCloseTo(0.22, 5)
-    expect(still[picture.list.findIndex((a) => a.accent)].stroke).toEqual(palette.primary)
+    const firstStill = must(still[0])
+    expect(toHex(firstStill.stroke.rgb)).toBe(toHex(palette.line.rgb))
+    expect(firstStill.stroke.alpha).toBeCloseTo(0.22, 5)
+    expect(must(still[picture.list.findIndex((a) => a.accent)]).stroke).toEqual(palette.primary)
   })
 
   it("renders the same frame directly, in sequence, and after seeking backward", () => {
@@ -64,7 +65,7 @@ describe("ringFrames", () => {
   it("turns a full circle in the seconds rings-turn says, linearly", () => {
     const motion = { orange: { kind: "turn" as const, seconds: 120 } }
     const accent = picture.list.findIndex((a) => a.accent)
-    const at = (t: number) => ringFrames(picture.list, motion, "hmziq", palette, t)[accent].ringRotate
+    const at = (t: number) => must(ringFrames(picture.list, motion, "hmziq", palette, t)[accent]).ringRotate
     expect(at(0)).toBe(0)
     expect(at(30)).toBeCloseTo(90, 6)
     expect(at(60)).toBeCloseTo(180, 6)
@@ -75,18 +76,19 @@ describe("ringFrames", () => {
   it("breathes the arc longer and back, with its dot riding the end", () => {
     const motion = { orange: { kind: "breathe" as const, seconds: 8, grow: 0.08 } }
     const accent = picture.list.findIndex((a) => a.accent)
-    const arc = picture.list[accent]
+    const arc = must(picture.list[accent])
     const { moves } = ringMoves(motion, picture.list, "hmziq")
-    const vars = must(moves[accent].circle).vars
-    const [drawn, gap] = arc.dash.split(" ").map(Number)
+    const accentMove = must(moves[accent])
+    const vars = must(accentMove.circle).vars
+    const [drawn = 0, gap = 0] = arc.dash.split(" ").map(Number)
     const c = 2 * Math.PI * arc.r
-    const at = (t: number) => ringFrames(picture.list, motion, "hmziq", palette, t)[accent]
-    expect(seconds(vars["--duration"])).toBe(8)
+    const at = (t: number) => must(ringFrames(picture.list, motion, "hmziq", palette, t)[accent])
+    expect(seconds(must(vars["--duration"]))).toBe(8)
     expect(at(0).dash).toBe(`${drawn.toFixed(2)} ${gap.toFixed(2)}`)
     expect(at(8).dash).toBe(vars["--dash-to"])
     expect(Number(at(4).dash.split(" ")[0])).toBeCloseTo(drawn + (c * 0.08) / 2, 1)
     expect(at(16).dash).toBe(`${drawn.toFixed(2)} ${gap.toFixed(2)}`)
-    expect(at(8).dotRotate).toBeCloseTo(Number(must(moves[accent].dot).vars["--shift"].replace("deg", "")), 6)
+    expect(at(8).dotRotate).toBeCloseTo(Number(must(must(accentMove.dot).vars["--shift"]).replace("deg", "")), 6)
     expect(at(0).dotRotate).toBe(0)
   })
 
@@ -95,9 +97,9 @@ describe("ringFrames", () => {
     const accent = picture.list.findIndex((a) => a.accent)
     const innermost = 0 === accent ? 1 : 0
     const { moves } = ringMoves(motion, picture.list, "hmziq")
-    expect(seconds(must(moves[innermost].circle).vars["--delay"])).toBe(0)
-    const alpha = (t: number, ring = innermost) => ringFrames(picture.list, motion, "hmziq", palette, t)[ring].stroke.alpha
-    const rgb = (t: number) => toHex(ringFrames(picture.list, motion, "hmziq", palette, t)[innermost].stroke.rgb)
+    expect(seconds(must(must(must(moves[innermost]).circle).vars["--delay"]))).toBe(0)
+    const alpha = (t: number, ring = innermost) => must(ringFrames(picture.list, motion, "hmziq", palette, t)[ring]).stroke.alpha
+    const rgb = (t: number) => toHex(must(ringFrames(picture.list, motion, "hmziq", palette, t)[innermost]).stroke.rgb)
     expect(alpha(0)).toBeCloseTo(0.22, 5)
     expect(alpha(0.8)).toBeCloseTo(0.5, 5)
     expect(alpha(1.6)).toBeCloseTo(0.22, 5)
@@ -110,12 +112,12 @@ describe("ringFrames", () => {
     const { moves } = ringMoves(motion, picture.list, "hmziq")
     const picked = moves.findIndex((m) => m.ring?.kind === "dial")
     expect(picked).toBeGreaterThanOrEqual(0)
-    const vars = must(moves[picked].ring).vars
-    const delay = seconds(vars["--delay"])
-    const step = Number(vars["--step"].replace("deg", ""))
+    const vars = must(must(moves[picked]).ring).vars
+    const delay = seconds(must(vars["--delay"]))
+    const step = Number(must(vars["--step"]).replace("deg", ""))
     expect(Math.abs(step)).toBeGreaterThanOrEqual(18)
     expect(Math.abs(step)).toBeLessThanOrEqual(30)
-    const at = (t: number) => ringFrames(picture.list, motion, "hmziq", palette, t)[picked].ringRotate
+    const at = (t: number) => must(ringFrames(picture.list, motion, "hmziq", palette, t)[picked]).ringRotate
     expect(at(delay)).toBe(0)
     expect(at(delay + 1)).not.toBe(0)
     expect(Math.abs(at(delay + 1))).toBeLessThan(Math.abs(step))

@@ -28,8 +28,13 @@ type PanelDeps = { color: Resolver; svgPaint: Paint; toHex: (rgb: Rgb) => string
 
 function panel(ctx: Tokens, { x, y, w, h, label }: PanelBox, { color, svgPaint, toHex, outlineFonts }: PanelDeps) {
   const paint = (name: string, as: "fill" | "stroke" = "fill") => svgPaint(color(ctx, name), as)
+  const fontOf = (font: FontKey): OutlinedFont => {
+    const found = outlineFonts[file[font]]
+    if (!found) throw new Error(`Missing outlined font ${file[font]}`)
+    return found
+  }
   const text = (font: FontKey, str: string, size: number, at: { x: number; y: number }, anchor: "start" | "end" = "start") => {
-    const path = outlineFonts[file[font]].getPath(str, 0, 0, size, { kerning: true })
+    const path = fontOf(font).getPath(str, 0, 0, size, { kerning: true })
     const bb = path.getBoundingBox()
     const left = at.x - (anchor === "end" ? bb.x2 : bb.x1)
     return `<path transform="translate(${left.toFixed(2)} ${at.y.toFixed(2)})" d="${path.toPathData(2)}"`
@@ -81,7 +86,9 @@ export function render({ theme, color, inBand, svgPaint, toHex, Resvg, fontFiles
   const panelH = 268
   const deps: PanelDeps = { color, svgPaint, toHex, outlineFonts }
   const head = (font: FontKey, str: string, size: number, x: number, y: number) => {
-    const path = outlineFonts[file[font]].getPath(str, 0, 0, size, { kerning: true })
+    const found = outlineFonts[file[font]]
+    if (!found) throw new Error(`Missing outlined font ${file[font]}`)
+    const path = found.getPath(str, 0, 0, size, { kerning: true })
     return `<path transform="translate(${(x - path.getBoundingBox().x1).toFixed(2)} ${y.toFixed(2)})" d="${path.toPathData(2)}"`
   }
 

@@ -48,12 +48,13 @@ export const thread: SceneBuilder = ({ scene, random }) => {
     fov: 14,
     update(t) {
       for (const th of threads) {
-        th.knots.forEach((k, i) => th.curve.points[i].set(k.x, k.y + Math.sin(t * k.speed + k.phase) * k.reach, k.z + Math.cos(t * k.speed * 0.7 + k.phase) * k.reach))
+        th.knots.forEach((k, i) => th.curve.points[i]?.set(k.x, k.y + Math.sin(t * k.speed + k.phase) * k.reach, k.z + Math.cos(t * k.speed * 0.7 + k.phase) * k.reach))
         for (let i = 0; i < SAMPLES; i++) th.points.set(th.curve.getPoint(i / (SAMPLES - 1), p).toArray(), i * 3)
         movePoints(th.geometry, th.points)
       }
       const along = 0.5 + TAIL / 2 + DRIFT * Math.sin(start + t * 0.09)
-      const middle = threads[1].curve
+      const middle = threads[1]?.curve
+      if (!middle) return
       for (let i = 0; i < TAIL_SAMPLES; i++) tail.set(middle.getPoint(along - TAIL + (TAIL * i) / (TAIL_SAMPLES - 1), p).toArray(), i * 3)
       movePoints(tailGeometry, tail)
       dot.position.copy(middle.getPoint(along, p))

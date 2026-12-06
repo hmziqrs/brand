@@ -46,7 +46,7 @@ export async function loadSite({ site, root, logger }: { site?: string; root: st
     return { file, site: check(module, site), dependencies: [file, ...dependencies] };
   } catch (error) {
     if (error instanceof SiteShapeError) throw error;
-    logger.info(`Could not load ${site} at config time, so the base path and icon pack are not read from it.\n  ${error instanceof Error ? error.message : error}`);
+    logger.info(`Could not load ${site} at config time, so the base path and icon pack are not read from it.\n  ${error instanceof Error ? error.message : String(error)}`);
     return { file, site: null, dependencies: [file] };
   }
 }

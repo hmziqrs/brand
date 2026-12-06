@@ -24,11 +24,11 @@ export const shaderLooks: ShaderRecipe[] = presets.looks;
 export const shaderAlgorithms = presets.algorithms;
 export const shaderPalettes: Record<string, string[]> = presets.palettes;
 
-const layerRanges = {
+const layerRanges: Record<keyof ShaderLayer, [number, number]> = {
   mode: [0, 29], scale: [.25, 4], warp: [0, 2], detail: [2, 6], angle: [-Math.PI, Math.PI],
   seed: [0, 9999], density: [.2, 3], speed: [0, 2], contrast: [.5, 2.5], balance: [-.4, .4], grain: [0, 1],
 };
-const recipeRanges = {
+const recipeRanges: Record<string, [number, number]> = {
   mix: [0, 1], blend: [0, 5], exposure: [-1, 1], saturation: [0, 1.6], relief: [0, 2.5],
   lightAngle: [-Math.PI, Math.PI], roughness: [0, 1], vignette: [0, 1], grain: [0, 1],
   lightIntensity: [0, 1], zoom: [.25, 4], offsetX: [-100, 100], offsetY: [-100, 100], speed: [.25, 2], time: [0, 60],
@@ -44,7 +44,7 @@ function object(value: unknown): Record<string, unknown> {
   return value as Record<string, unknown>;
 }
 
-function mergeNumbers(target: object, patch: Record<string, unknown>, ranges: Record<string, number[]>) {
+function mergeNumbers(target: object, patch: Record<string, unknown>, ranges: Record<string, [number, number]>) {
   for (const [key, [min, max]] of Object.entries(ranges)) {
     if (!(key in patch)) continue;
     const value = patch[key];
@@ -96,13 +96,15 @@ function mergeIdentity(next: ShaderRecipe, patch: Record<string, unknown>) {
   }
 }
 
-export function normalizeShaderRecipe(input: unknown, current: ShaderRecipe = shaderLooks[0]): ShaderRecipe {
+export function normalizeShaderRecipe(input: unknown, current?: ShaderRecipe): ShaderRecipe {
   const wrapper = object(input);
   if ("schema" in wrapper && !MATERIAL_SCHEMAS.includes(String(wrapper.schema))) throw new Error(`Choose a ${MATERIAL_SCHEMA} recipe.`);
   const patch = object(wrapper.recipe ?? wrapper);
   const known = [...Object.keys(recipeRanges), "a", "b", "palette", "id", "name", "weave"];
   if (!known.some(key => key in patch)) throw new Error("No shader settings found.");
-  const next = copyRecipe(current);
+  const base = current ?? shaderLooks[0];
+  if (!base) throw new Error("No default shader recipe found.");
+  const next = copyRecipe(base);
   mergeNumbers(next, patch, recipeRanges);
   mergeLayers(next, patch);
   mergeWeave(next, patch);
@@ -123,7 +125,7 @@ export const carbonLooks: ShaderRecipe[] = [
 ];
 
 export function shaderUniforms(recipe: ShaderRecipe, width: number, height: number, output = 0, compare = -1) {
-  const rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const rgb = (hex: string | undefined) => (hex !== undefined ? [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255) : [0, 0, 0]);
   const layer = (l: ShaderLayer) => [l.mode, l.scale, l.warp, l.detail, l.angle, l.seed, l.density, l.speed, l.contrast, l.balance, l.grain, 0];
   const w = { ...weaveDefaults, ...recipe.weave };
   return new Float32Array([

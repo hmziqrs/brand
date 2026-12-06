@@ -31,7 +31,8 @@ async function handle(req: Request, res: Response): Promise<void> {
     if (!info?.isFile()) throw new Error("not found");
     let body = await readFile(path);
     if (withoutCore && path.endsWith(".json")) {
-      body = Buffer.from(JSON.stringify(stripCore(JSON.parse(body.toString()))));
+      const served: ServedItem | ServedItem[] = JSON.parse(body.toString());
+      body = Buffer.from(JSON.stringify(stripCore(served)));
     }
     res.writeHead(200, { "content-type": types[path.slice(path.lastIndexOf("."))] ?? "application/octet-stream" });
     res.end(body);

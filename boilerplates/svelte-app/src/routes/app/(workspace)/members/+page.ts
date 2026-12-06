@@ -1,6 +1,7 @@
 import { readListParams } from '@hmziq/brand-core/app/list-params';
+import type { PageLoadEvent } from './$types';
 
-export function load({ url }) {
+export function load({ url }: PageLoadEvent) {
 	return {
 		list: readListParams(url.search, ['role', 'status'])
 	};

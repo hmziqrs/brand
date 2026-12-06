@@ -1,3 +1,4 @@
+import type { Actions } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { signUpSchema } from '#lib/auth-schemas.js';
 import { invalid } from '#lib/auth-form.svelte.js';
@@ -16,6 +17,6 @@ export const actions = {
 				form: { field: 'email', message: "There's already an account with this email. Sign in instead." },
 			});
 		}
-		redirect(303, `/app/verify-email?email=${encodeURIComponent(parsed.data.email)}`);
+		return redirect(303, `/app/verify-email?email=${encodeURIComponent(parsed.data.email)}`);
 	},
-};
+} satisfies Actions;

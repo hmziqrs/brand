@@ -96,8 +96,8 @@ describe("headTags", () => {
     ])
     const t = out.tags
     expect(value(t, "robots")).toBe("index, follow, max-image-preview:large")
-    expect(t[2].attrs.href).toBe("https://blog.hmziq.rs/notes/hello/")
-    expect(t[3].attrs).toEqual({
+    expect(must(t[2]).attrs.href).toBe("https://blog.hmziq.rs/notes/hello/")
+    expect(must(t[3]).attrs).toEqual({
       rel: "icon",
       href: "/notes/favicon.svg",
       type: "image/svg+xml",
@@ -105,9 +105,9 @@ describe("headTags", () => {
       "data-dark": "/notes/favicon.svg",
       "data-light": "/notes/favicon-light.svg",
     })
-    expect(t[4].attrs).toEqual({ rel: "icon", href: "/notes/favicon.ico", sizes: "32x32" })
-    expect(t[6].attrs.href).toBe("/notes/site.webmanifest")
-    expect(t[7].attrs).toEqual({ name: "theme-color", content: "#0A0A0A", "data-theme-color": "", "data-dark": "#0A0A0A", "data-light": "#FFFFFF" })
+    expect(must(t[4]).attrs).toEqual({ rel: "icon", href: "/notes/favicon.ico", sizes: "32x32" })
+    expect(must(t[6]).attrs.href).toBe("/notes/site.webmanifest")
+    expect(must(t[7]).attrs).toEqual({ name: "theme-color", content: "#0A0A0A", "data-theme-color": "", "data-dark": "#0A0A0A", "data-light": "#FFFFFF" })
     expect(value(t, "og:url")).toBe("https://blog.hmziq.rs/notes/hello/")
     expect(value(t, "og:image")).toBe("https://blog.hmziq.rs/notes/og.png")
     expect(value(t, "og:image:type")).toBe("image/png")
@@ -156,7 +156,7 @@ describe("headTags", () => {
     expect(keys.indexOf("meta:og:image:alt")).toBeLessThan(keys.indexOf("meta:article:published_time"))
     expect(keys.indexOf("meta:article:tag")).toBeLessThan(keys.indexOf("meta:twitter:card"))
     expect(out.jsonLd).toHaveLength(1)
-    expect(JSON.parse(out.jsonLd[0])["@type"]).toBe("BlogPosting")
+    expect(JSON.parse(must(out.jsonLd[0]))["@type"]).toBe("BlogPosting")
   })
 
   it("handles noindex, no canonical, no images, no feeds, no icons", () => {

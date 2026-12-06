@@ -573,24 +573,22 @@ export class MessageScrollerController {
 			this.scheduleVisibility();
 			return;
 		}
-		if (!this.observer) {
-			this.observer = new IntersectionObserver(
-				(entries) => {
-					for (const entry of entries) {
-						const id = (entry.target as HTMLElement).dataset.messageId;
-						if (!id) continue;
-						if (entry.isIntersecting) this.visibleIds.add(id);
-						else this.visibleIds.delete(id);
-					}
-					this.scheduleVisibility();
-				},
-				{
-					root: this.viewport,
-					rootMargin: `${-(this.scrollMargin + this.scrollPreviousItemPeek)}px 0px 0px 0px`,
-					threshold: [0, 0.01, 0.5, 1],
+		this.observer ??= new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					const id = (entry.target as HTMLElement).dataset.messageId;
+					if (!id) continue;
+					if (entry.isIntersecting) this.visibleIds.add(id);
+					else this.visibleIds.delete(id);
 				}
-			);
-		}
+				this.scheduleVisibility();
+			},
+			{
+				root: this.viewport,
+				rootMargin: `${-(this.scrollMargin + this.scrollPreviousItemPeek)}px 0px 0px 0px`,
+				threshold: [0, 0.01, 0.5, 1],
+			}
+		);
 		for (const element of this.messageElements.values()) this.observer.observe(element);
 		this.scheduleVisibility();
 	}

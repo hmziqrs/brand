@@ -24,7 +24,7 @@ function thumbnail(ctx: RenderCtx, title: string): Buffer {
   let lines = wrap(ctx, title, opts(size), W - 2 * pad)
   const inkHeight = (ls: string[], s: number) => {
     const inks = ls.map((line) => measure(ctx, line, opts(s)))
-    return (ls.length - 1) * s * 1.12 + inks[0].top * -1 + inks[ls.length - 1].bottom
+    return (ls.length - 1) * s * 1.12 + (inks[0]?.top ?? 0) * -1 + (inks.at(-1)?.bottom ?? 0)
   }
   while (inkHeight(lines, size) > bandBottom - bandTop && size > 250 * 0.6) {
     size *= 0.94
@@ -33,8 +33,8 @@ function thumbnail(ctx: RenderCtx, title: string): Buffer {
   const lineHeight = size * 1.12
   const inks = lines.map((line) => measure(ctx, line, opts(size)))
 
-  const inkTop = inks[0].top
-  const inkBottom = (lines.length - 1) * lineHeight + inks[lines.length - 1].bottom
+  const inkTop = inks[0]?.top ?? 0
+  const inkBottom = (lines.length - 1) * lineHeight + (inks.at(-1)?.bottom ?? 0)
   const firstBaseline = (bandTop + bandBottom) / 2 - (inkTop + inkBottom) / 2
 
   const name = wordmark(ctx, page, hmziq.name, { size: nameSize })

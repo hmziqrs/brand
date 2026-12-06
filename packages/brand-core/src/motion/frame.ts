@@ -1,5 +1,5 @@
 import { arcs, hash, ringMoves, rng, type Arc, type RingMotion } from "./rings.ts"
-import type { Color, Rgb } from "../color.ts"
+import type { Color } from "../color.ts"
 
 export type RingPalette = { primary: Color; line: Color; foreground: Color }
 
@@ -45,7 +45,7 @@ const easeInOut = (() => {
 const lerp = (from: number, to: number, k: number) => from + (to - from) * k
 
 const mixColor = (from: Color, to: Color, k: number): Color => ({
-  rgb: from.rgb.map((v, i) => lerp(v, to.rgb[i], k)) as Rgb,
+  rgb: [lerp(from.rgb[0], to.rgb[0], k), lerp(from.rgb[1], to.rgb[1], k), lerp(from.rgb[2], to.rgb[2], k)],
   alpha: lerp(from.alpha, to.alpha, k),
 })
 
@@ -62,34 +62,40 @@ type Stop = { at: number } & Props
 const read = (value: string | undefined, unit: string) => (value === undefined ? 0 : Number(value.replace(unit, "")))
 
 const pair = (value: string | undefined): [number, number] => {
-  const [drawn, gap] = (value ?? "0 0").split(" ").map(Number)
+  const [drawn = 0, gap = 0] = (value ?? "0 0").split(" ").map(Number)
   return [drawn, gap]
+}
+
+function parseStopProps(declarations: string, vars: Record<string, string>, palette: RingPalette): Props {
+  const props: Props = {}
+  for (const decl of declarations.split(";")) {
+    const [property, value] = decl.split(":")
+    if (property === "rotate") props.rotate = value === "var(--step)" ? read(vars["--step"], "deg") : read(value, "deg")
+    else if (property === "stroke" && value !== undefined) {
+      const mix = value.match(/^color-mix\(in oklab,var\(--foreground\) ([\d.]+)%,transparent\)$/)
+      if (value === "var(--line)") props.stroke = palette.line
+      else if (mix) props.stroke = { rgb: palette.foreground.rgb, alpha: Number(mix[1]) / 100 }
+      else throw new Error(`Can't render the ripple stroke ${value}`)
+    } else if (property !== undefined && value !== undefined) throw new Error(`Can't render the keyframes property ${property}`)
+  }
+  return props
 }
 
 function generatedStops(css: string, name: string, vars: Record<string, string>, palette: RingPalette): Stop[] {
   const body = css.match(new RegExp(`@keyframes ${name}\\{((?:[^{}]|{[^{}]*})*)}`))?.[1]
   if (body === undefined) throw new Error(`No @keyframes ${name} in the movement CSS`)
   const stops: Stop[] = []
-  for (const [, selectors, declarations] of body.matchAll(/([\d.,%]+)\{([^{}]*)\}/g)) {
-    const props: Props = {}
-    for (const decl of declarations.split(";")) {
-      const [property, value] = decl.split(":")
-      if (property === "rotate") props.rotate = value === "var(--step)" ? read(vars["--step"], "deg") : read(value, "deg")
-      else if (property === "stroke") {
-        const mix = value.match(/^color-mix\(in oklab,var\(--foreground\) ([\d.]+)%,transparent\)$/)
-        if (value === "var(--line)") props.stroke = palette.line
-        else if (mix) props.stroke = { rgb: palette.foreground.rgb, alpha: Number(mix[1]) / 100 }
-        else throw new Error(`Can't render the ripple stroke ${value}`)
-      } else if (property !== undefined && value !== undefined) throw new Error(`Can't render the keyframes property ${property}`)
-    }
+  for (const [, selectors = "", declarations = ""] of body.matchAll(/([\d.,%]+)\{([^{}]*)\}/g)) {
+    const props = parseStopProps(declarations, vars, palette)
     for (const at of selectors.split(",")) stops.push({ at: Number(at.replace("%", "")) / 100, ...props })
   }
-  const one = stops.filter((_, i) => stops.findLastIndex((s) => s.at === stops[i].at) === i)
+  const one = stops.filter((stop, i) => stops.findLastIndex((s) => s.at === stop.at) === i)
   return one.sort((a, b) => a.at - b.at)
 }
 
 function atProgress(stops: Stop[], ease: (x: number) => number, q: number): Props {
   const last = stops.findLast((s) => s.at <= q) ?? stops[0]
+  if (!last) return {}
   const next = stops.find((s) => s.at > q)
   if (!next) return last
   const k = ease((q - last.at) / (next.at - last.at))

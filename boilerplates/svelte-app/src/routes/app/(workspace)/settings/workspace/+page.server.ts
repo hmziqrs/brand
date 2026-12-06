@@ -1,3 +1,4 @@
+import type { Actions } from './$types';
 import { fail } from '@sveltejs/kit';
 import { workspaceSchema } from '#lib/settings-schemas.js';
 
@@ -20,4 +21,4 @@ export const actions = {
 		}
 		return { form: { ok: true }, values: parsed.data };
 	},
-};
+} satisfies Actions;

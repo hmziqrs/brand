@@ -21,10 +21,10 @@ function sampleMask({ mask, cols: mcols, rows: mrows, cell }: MaskSample, x: num
   const j = Math.floor(fy)
   const u = fx - i
   const v = fy - j
-  const a = mask[i + j * mcols]
-  const b = mask[i + 1 + j * mcols]
-  const c = mask[i + (j + 1) * mcols]
-  const d = mask[i + 1 + (j + 1) * mcols]
+  const a = mask[i + j * mcols] ?? 0
+  const b = mask[i + 1 + j * mcols] ?? 0
+  const c = mask[i + (j + 1) * mcols] ?? 0
+  const d = mask[i + 1 + (j + 1) * mcols] ?? 0
   return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v
 }
 
@@ -98,17 +98,16 @@ export function mountDiagonalHatch(canvas: HTMLCanvasElement, { spacing = 8, ang
           }
           const mv = Math.min(1, sample(x, y) + lift * 0.9)
           const b = Math.min(buckets - 1, Math.floor(mv * buckets))
-          if (b > 0 && prev === b) paths[b].lineTo(x, y)
-          else {
-            if (prev > 0) paths[prev].lineTo(x, y)
-            if (b > 0) paths[b].moveTo(x, y)
-          }
+          if (prev > 0) paths[prev]?.lineTo(x, y)
+          if (b > 0 && prev !== b) paths[b]?.moveTo(x, y)
           prev = b
         }
       }
       for (let b = 1; b < buckets; b++) {
+        const path = paths[b]
+        if (!path) continue
         ctx.strokeStyle = rgba(ink, (b / (buckets - 1)) * 0.78)
-        ctx.stroke(paths[b])
+        ctx.stroke(path)
       }
     },
   })

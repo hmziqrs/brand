@@ -19,7 +19,9 @@ export const legalIds = (doc: LegalDoc): { id: string; label: string }[] => doc.
 
 export function legalOther(docs: readonly LegalDoc[], id: string): LegalDoc {
   const i = docs.findIndex((d) => d.id === id)
-  return docs[(i + 1) % docs.length]
+  const other = docs[(i + 1) % docs.length]
+  if (!other) throw new Error("legalOther requires at least one document")
+  return other
 }
 
 export type LegalDocumentSection = { id?: string; title: string; blocks: readonly RichBlock[] }

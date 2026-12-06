@@ -14,7 +14,7 @@ export function readColor(host: Element, css: string): RGB {
   x.fillStyle = resolved
   x.fillRect(0, 0, 1, 1)
   const d = x.getImageData(0, 0, 1, 1).data
-  return [d[0], d[1], d[2]]
+  return [d[0] ?? 0, d[1] ?? 0, d[2] ?? 0]
 }
 
 export const rgba = ([r, g, b]: RGB, a = 1) => `rgba(${r},${g},${b},${a})`
@@ -32,7 +32,7 @@ export const bayer8 = (() => {
     [15, 47, 7, 39, 13, 45, 5, 37],
     [63, 31, 55, 23, 61, 29, 53, 21],
   ]
-  return (x: number, y: number) => (m[y & 7][x & 7] + 0.5) / 64
+  return (x: number, y: number) => ((m[y & 7]?.[x & 7] ?? 0) + 0.5) / 64
 })()
 
 export const sansFamily = (el: Element) => getComputedStyle(el).getPropertyValue("--font-sans").trim() || '"Onest Variable", sans-serif'
@@ -169,7 +169,7 @@ export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
       p.y += (ty - p.y) * k
       const sp = dt ? Math.hypot(p.x - ox, p.y - oy) / dt : 0
       p.speed += (sp - p.speed) * Math.min(1, dt * 8)
-      p.live = real || !!ghost
+      p.live = real || Boolean(ghost)
       p.dwell = p.speed < 60 && p.live ? p.dwell + dt : 0
     },
     snap() {
@@ -194,10 +194,12 @@ export function valueNoise(seed = 1) {
   }
   for (let i = 255; i > 0; i--) {
     const j = Math.floor(r() * (i + 1))
-    ;[perm[i], perm[j]] = [perm[j], perm[i]]
+    const tmp = perm[i] ?? 0
+    perm[i] = perm[j] ?? 0
+    perm[j] = tmp
   }
-  for (let i = 0; i < 256; i++) perm[i + 256] = perm[i]
-  const at = (x: number, y: number) => vals[perm[(perm[x & 255] + y) & 511]]
+  for (let i = 0; i < 256; i++) perm[i + 256] = perm[i] ?? 0
+  const at = (x: number, y: number) => vals[perm[((perm[x & 255] ?? 0) + y) & 511] ?? 0] ?? 0
   const s = (t: number) => t * t * (3 - 2 * t)
   const n = (x: number, y: number) => {
     const xi = Math.floor(x)

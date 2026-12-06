@@ -117,9 +117,7 @@ describe("checkSource", () => {
     expect(found.map((f) => `${f.file.endsWith("bad.ts") ? "bad" : "ok"}:${f.line}:${f.snippet}`)).toEqual(["bad:1:just a note"])
   })
 
-  test("missing roots reject", async () => {
-    await expect(checkSource([join(dir, "nope")])).rejects.toMatchObject({ code: "ENOENT" })
-  })
+  test("missing roots reject", () => expect(checkSource([join(dir, "nope")])).rejects.toMatchObject({ code: "ENOENT" }))
 
   test("skips node_modules", async () => {
     write("nm/node_modules/x/a.css", ".a { color: #ffffff; }")

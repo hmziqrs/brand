@@ -1,7 +1,8 @@
 import { cpSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = join(import.meta.dir, "../../..");
+const root = fileURLToPath(new URL("../../..", import.meta.url));
 const site = join(root, "apps/site/dist");
 const storybook = join(root, "packages/brand-svelte/storybook-static");
 const out = join(root, "apps/site-deploy/dist");

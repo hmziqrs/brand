@@ -5,7 +5,7 @@ export type FormResult = { message: string; field?: string } | undefined;
 export function seededAction<Action>(action: Action | null | undefined) {
 	if (!action) return { result: undefined as FormResult, values: {} as Record<string, string>, ok: false };
 	const form = (action as { form?: { message?: string; field?: string; ok?: boolean } }).form;
-	const values = ((action as { values?: Record<string, string> }).values ?? {}) as Record<string, string>;
+	const values = (action as { values?: Record<string, string> }).values ?? {};
 	const result: FormResult = form?.message ? { message: form.message, field: form.field } : undefined;
 	return { result, values, ok: Boolean(form?.ok) };
 }

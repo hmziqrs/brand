@@ -53,9 +53,8 @@ function persists(el: Element, next: Document | undefined): boolean {
   const holder = el.closest(`[${PERSIST}]`)
   if (!holder) return false
   const id = holder.getAttribute(PERSIST)
-  const candidates = next.querySelectorAll(`[${PERSIST}]`)
-  for (let i = 0; i < candidates.length; i++) {
-    if (candidates[i].getAttribute(PERSIST) === id) return true
+  for (const candidate of next.querySelectorAll(`[${PERSIST}]`)) {
+    if (candidate.getAttribute(PERSIST) === id) return true
   }
   return false
 }
@@ -70,9 +69,7 @@ export function mountEach<E extends Element = HTMLElement>(selector: string, mou
   }
 
   const dispose = onPage(() => {
-    const list = document.querySelectorAll<E>(selector)
-    for (let i = 0; i < list.length; i++) {
-      const el = list[i]
+    for (const el of document.querySelectorAll<E>(selector)) {
       if (!mounted.has(el)) settle(() => mounted.set(el, mount(el)))
     }
     return (next) => {

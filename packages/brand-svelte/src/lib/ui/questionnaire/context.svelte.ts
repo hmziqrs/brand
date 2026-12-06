@@ -53,7 +53,7 @@ export type QuestionnaireControllerOptions = {
 	shortcuts?: QuestionnaireShortcutMode;
 };
 
-export const hasValue = (value: unknown): boolean =>
+export const hasValue = (value: string | number | readonly string[] | null | undefined): boolean =>
 	Array.isArray(value)
 		? value.some((entry) => String(entry).trim().length > 0)
 		: value != null && String(value).trim().length > 0;
@@ -300,10 +300,10 @@ export class QuestionnaireItemController {
 		if (!this.consideredValid) return false;
 		if (!this.root.nativeValidation) return true;
 		const control = this.enabledControls.find(
-			(control) =>
-				isAnsweredControl(control) &&
-				(control.element as HTMLInputElement).willValidate &&
-				!(control.element as HTMLInputElement).validity.valid
+			(item) =>
+				isAnsweredControl(item) &&
+				(item.element as HTMLInputElement).willValidate &&
+				!(item.element as HTMLInputElement).validity.valid
 		);
 		if (control) {
 			control.element.focus();
@@ -393,7 +393,7 @@ export class QuestionnaireController {
 		this.onReset = options.onReset;
 		this.onSubmit = options.onSubmit;
 		this.uncontrolledItemName = initialItemName(this.collection, options.defaultItem);
-		this.previousName = options.item !== undefined ? options.item : this.uncontrolledItemName;
+		this.previousName = options.item ?? this.uncontrolledItemName;
 	}
 
 	syncProps(options: QuestionnaireControllerOptions) {
@@ -424,7 +424,7 @@ export class QuestionnaireController {
 	);
 	activeDefinition = $derived(this.currentItemName ? this.itemDefinitionByName?.get(this.currentItemName) : undefined);
 	activeItemRequired = $derived(
-		this.currentIndex < 0 ? null : this.activeDefinition ? !!this.activeDefinition.required : (this.activeRenderedItem?.required ?? false)
+		this.currentIndex < 0 ? null : this.activeDefinition ? Boolean(this.activeDefinition.required) : (this.activeRenderedItem?.required ?? false)
 	);
 	activeItemStatus = $derived(
 		this.currentIndex < 0 ? null : (this.activeRenderedItem?.status ?? (this.currentItemName ? "unanswered" : null))

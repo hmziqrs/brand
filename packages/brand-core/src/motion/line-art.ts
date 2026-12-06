@@ -10,14 +10,14 @@ export function artFor(seed: string | number, kinds: readonly LineArtKind[] = po
   const list = kinds.length ? kinds : postArtKinds
   if (typeof seed === "number") {
     const n = Number.isFinite(seed) ? Math.trunc(seed) : 0
-    return list[((n % list.length) + list.length) % list.length]
+    return list[((n % list.length) + list.length) % list.length] ?? "laptop"
   }
   let h = 0x811c9dc5
   for (const ch of seed.trim().toLowerCase()) {
     h ^= ch.codePointAt(0) ?? 0
     h = Math.imul(h, 0x01000193)
   }
-  return list[(h >>> 0) % list.length]
+  return list[(h >>> 0) % list.length] ?? "laptop"
 }
 
 export type LineArtShape = {
@@ -497,7 +497,7 @@ export function lineArt(kind: LineArtKind, s: LineArtState): LineArtShape[] {
   const hy = s.still || !s.on ? 0.4 : s.y
   const tilt = s.on && !s.still ? s.x - 0.5 : 0
   if (postKinds.has(kind)) return postArt(kind as PostArtKind, hx, hy, s)
-  return lineDraws[kind]({ kind, hx, hy, tilt, s })
+  return lineDraws[kind]?.({ kind, hx, hy, tilt, s }) ?? []
 }
 export const lineArtHost = (el: Element): HTMLElement => {
   const host = el.closest<HTMLElement>("[data-line-art-host]") ?? el.parentElement

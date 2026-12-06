@@ -14,7 +14,7 @@ export type { NotFoundPageData } from "@hmziq/brand-core/not-found-page";
 export type { ChangeGroup, ChangeItem, ChangeRelease, ChangeSpots } from "@hmziq/brand-core/changelog";
 export type { PostArtKind } from "@hmziq/brand-core/motion/line-art";
 
-export type Root<Tag extends HTMLTag, P = {}> = P & Omit<HTMLAttributes<Tag>, keyof P | "children" | "slot">;
+export type Root<Tag extends HTMLTag, P = object> = P & Omit<HTMLAttributes<Tag>, keyof P | "children" | "slot">;
 
 export type AstroPiece<P = unknown> = (props: P) => unknown;
 

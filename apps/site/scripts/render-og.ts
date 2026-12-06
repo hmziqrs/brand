@@ -29,4 +29,4 @@ for (const { slug: page } of [siteCard, ...exampleCards]) {
   console.log(file);
 }
 await browser.close();
-server.stop();
+await server.stop();

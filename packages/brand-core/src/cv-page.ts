@@ -29,7 +29,7 @@ export const cvLatest = (roles: readonly CvRole[]): string | undefined => {
 }
 
 export const cvProjectItems = (projects: readonly CvProject[]) =>
-  projects.map((p) => ({ title: p.title, tag: p.category, art: p.art, group: p.kind, meta: p.links.map(([l]) => l).join(" · "), href: (p.links.find(([l]) => l === "Web") ?? p.links[0])[1] }))
+  projects.map((p) => ({ title: p.title, tag: p.category, art: p.art, group: p.kind, meta: p.links.map(([l]) => l).join(" · "), href: (p.links.find(([l]) => l === "Web") ?? p.links[0])?.[1] ?? "" }))
 
 export const cvProjectsLine = (projects: readonly CvProject[], counts: readonly (readonly [kind: string, label: string])[]): string =>
   counts.map(([kind, label]) => `${projects.filter((p) => p.kind === kind).length} ${label}`).join(" · ")

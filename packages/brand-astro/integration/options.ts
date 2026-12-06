@@ -28,5 +28,5 @@ export function parseOptions(input: unknown): ResolvedBrandOptions {
     const lines = result.error.issues.map((issue) => `  ${issue.path.join(".") || "(options)"}: ${issue.message}`);
     throw new Error(`@hmziq/brand-astro: invalid brand() options\n${lines.join("\n")}`);
   }
-  return result.data as ResolvedBrandOptions;
+  return result.data;
 }

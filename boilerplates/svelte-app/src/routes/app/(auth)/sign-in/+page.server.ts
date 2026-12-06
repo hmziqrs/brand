@@ -1,3 +1,4 @@
+import type { Actions } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { fakeRequest } from '@hmziq/brand-core/app/demo-data';
 import { signInSchema } from '#lib/auth-schemas.js';
@@ -18,6 +19,6 @@ export const actions = {
 			});
 		}
 		if (password === 'slow') await fakeRequest(undefined, { ms: 3000 });
-		redirect(303, '/app/overview');
+		return redirect(303, '/app/overview');
 	},
-};
+} satisfies Actions;

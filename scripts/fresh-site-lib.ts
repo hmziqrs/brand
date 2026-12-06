@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 export const root = fileURLToPath(new URL("..", import.meta.url))
 const packages = ["brand-core", "brand-astro", "brand-check"] as const
 type Manifest = { name: string; version: string; devDependencies?: Record<string, string>; peerDependencies?: Record<string, string> }
-const manifest = (dir: string): Manifest => JSON.parse(readFileSync(join(dir, "package.json"), "utf8"))
+const manifest = (dir: string): Manifest => JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as Manifest
 
 export interface FreshSite {
   temp: string

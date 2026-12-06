@@ -13,8 +13,8 @@ describe("cv page", () => {
   it("links a project to its website, or its first link", () => {
     const items = cvProjectItems([project("P", "Product", [["Github", "https://g.dev"], ["Web", "https://w.dev"]]), project("Q", "Product", [["App Store", "https://a.dev"], ["Google Play", "https://p.dev"]])])
     expect(items.map((i) => i.href)).toEqual(["https://w.dev", "https://a.dev"])
-    expect(items[0].meta).toBe("Github · Web")
-    expect(items[0].group).toBe("Product")
+    expect(items[0]?.meta).toBe("Github · Web")
+    expect(items[0]?.group).toBe("Product")
   })
 
   it("counts the projects of each kind", () => {

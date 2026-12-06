@@ -53,9 +53,9 @@
     initialized = true;
     libraryOpen = matchMedia("(min-width: 1024px)").matches;
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => reduced = media.matches;
-    update(); media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    const syncMotion = () => reduced = media.matches;
+    syncMotion(); media.addEventListener("change", syncMotion);
+    return () => media.removeEventListener("change", syncMotion);
   });
   $effect(() => { if (initialized) save(STORE, { version: 3, materialText: look, backdrop }); });
   $effect(() => onSaved(STORE, (value) => {
@@ -66,8 +66,8 @@
   }));
   function update(patch: Partial<MaterialTextLook>) { look = normalizeMaterialText(patch, look); if (patch.time !== undefined) frameTime = look.time; }
   function reset() { look = { ...materialTextDefaults }; frameTime = look.time; paused = false; message = ""; }
-  function startingLook(material: string, background: string) {
-    look = { ...materialTextDefaults, material, text: material === "carbon-twill" ? "Carbon\nfiber." : material === "liquid-chrome" ? "Liquid\nchrome." : "Make it\nmaterial.", align: "center", size: 144, zoom: material === "carbon-twill" ? .5 : 1, speed: 1 };
+  function startingLook(materialId: string, background: string) {
+    look = { ...materialTextDefaults, material: materialId, text: materialId === "carbon-twill" ? "Carbon\nfiber." : materialId === "liquid-chrome" ? "Liquid\nchrome." : "Make it\nmaterial.", align: "center", size: 144, zoom: materialId === "carbon-twill" ? .5 : 1, speed: 1 };
     frameTime = look.time;
     backdrop = background;
     paused = false;

@@ -1,7 +1,7 @@
 import type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziq/brand-core/docs-reference";
 
 const page = (key: string, title: string, group: string | null, desc: string, blocks: DocsBlock[]): DocsPageData => ({ key, title, group, desc, blocks });
-const withMeta = (page: DocsPageData, extra: Partial<DocsPageData>): DocsPageData => ({ ...page, ...extra });
+const withMeta = (doc: DocsPageData, extra: Partial<DocsPageData>): DocsPageData => ({ ...doc, ...extra });
 
 const gpuiPages: DocsPageData[] = [
 	page("introduction", "Introduction", "Getting Started", "gpui-query is an async data layer for GPUI apps: fetch, cache, and refresh server state without writing the plumbing.", [

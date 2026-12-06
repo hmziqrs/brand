@@ -52,7 +52,7 @@ function stockSeedsFor(kitSrc: string, stockDir: string, prefix: string): (Seed 
   const shipped = (files: string[]): string[] => files.filter((file) => !file.endsWith(".stories.svelte"));
   return walkFiles(stockRoot)
     .map((file) => rel(stockRoot, file).split("/")[0])
-    .filter((dir, index, all) => all.indexOf(dir) === index)
+    .filter((dir, index, all): dir is string => dir !== undefined && all.indexOf(dir) === index)
     .sort()
     .map((dir) => ({ name: `${prefix}${dir}`, dir, files: shipped(walkFiles(`${stockRoot}/${dir}`)) }));
 }
@@ -157,6 +157,7 @@ function describe(kind: string | undefined, info: Label): string {
     case "piece":
       if (info.group === "app") return `${GROUP_LABEL.app} from the hmziq brand kit.`;
       return `${(info.group ? GROUP_LABEL[info.group] : undefined) ?? "Piece"} from the hmziq brand kit.`;
+    case undefined:
     default:
       return `Files from "${info.folder}" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.`;
   }
@@ -181,7 +182,7 @@ function generateSvelte(): number {
     file.endsWith(".stories.svelte") || basename(file).startsWith("stories-data") || unshipped.has(rel(src, file));
   const helperSeeds = folderHelperSeedsFor(
     src,
-    new Set(pieceSeeds.map((seed) => rel(src, seed.files[0]))),
+    new Set(pieceSeeds.flatMap((seed) => seed.files.map((file) => rel(src, file)))),
     exclude,
   );
 
@@ -228,7 +229,7 @@ function generateAstro(): number {
   const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro"), "starwind", "astro");
   const helperSeeds = folderHelperSeedsFor(
     src,
-    new Set(pieceSeeds.map((seed) => rel(src, seed.files[0]))),
+    new Set(pieceSeeds.flatMap((seed) => seed.files.map((file) => rel(src, file)))),
     () => false,
   );
 

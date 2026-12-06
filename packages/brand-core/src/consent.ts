@@ -12,7 +12,7 @@ let writes = 0
 const order = new WeakMap<object, number>()
 const newest = new Map<string, { at: number; choices: ConsentChoices }>()
 
-const win = (): ConsentWindow | undefined => (typeof window === "undefined" ? undefined : (window as ConsentWindow))
+const win = (): ConsentWindow | undefined => (typeof window === "undefined" ? undefined : window)
 
 function parse(raw: string | null | undefined): ConsentChoices | null {
   if (!raw) return null
@@ -67,7 +67,7 @@ export function onConsent(kind: string, run: () => void, key: string = CONSENT_K
     const at = detail ? order.get(detail) : undefined
     const latest = newest.get(key)
     if (at !== undefined && latest && latest.at > at) {
-      if (latest.choices[kind] === true) {
+      if (latest.choices[kind]) {
         stop()
         run()
       }

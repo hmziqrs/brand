@@ -14,7 +14,7 @@ export const loopStops = [
   { f: (straight * 2 + arc * 1.5) / total, x: 20, y: loopHeight / 2 },
 ]
 
-export const loopStart = loopStops[0].f + 0.001
+export const loopStart = (loopStops[0]?.f ?? 0) + 0.001
 
 export function loopPoint(f: number) {
   let s = (((f % 1) + 1) % 1) * total
@@ -36,9 +36,10 @@ export function loopStage(progress: number) {
   loopStops.forEach((s, n) => {
     if (lead >= s.f) active = n
   })
-  if (lead < loopStops[0].f) active = loopStops.length - 1
-  const a = loopStops[active].f
-  const b = active === loopStops.length - 1 ? loopStops[0].f + 1 : loopStops[active + 1].f
+  const firstF = loopStops[0]?.f ?? 0
+  if (lead < firstF) active = loopStops.length - 1
+  const a = loopStops[active]?.f ?? 0
+  const b = active === loopStops.length - 1 ? firstF + 1 : (loopStops[active + 1]?.f ?? 1)
   const p = lead < a ? lead + 1 : lead
   return { active, phase: Math.max(0, Math.min(1, (p - a) / (b - a))) }
 }
@@ -63,7 +64,7 @@ export function advanceLoop(progress: number, target: number | null, dt: number)
 const samples = Array.from({ length: 240 }, (_, i) => ({ f: i / 240, ...loopPoint(i / 240) }))
 
 export function nearestOnLoop(x: number, y: number) {
-  let best = samples[0]
+  let best = samples[0] ?? { f: 0, x: 0, y: 0 }
   let bd = Infinity
   for (const s of samples) {
     const d = (s.x - x) ** 2 + (s.y - y) ** 2

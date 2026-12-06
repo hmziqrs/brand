@@ -5,7 +5,7 @@ export function delayed(flag: () => boolean, ms = 300): { readonly current: bool
 	$effect(() => {
 		if (!flag()) {
 			current = false;
-			return;
+			return undefined;
 		}
 		const timer = setTimeout(() => (current = true), ms);
 		return () => {
@@ -21,11 +21,11 @@ export function delayed(flag: () => boolean, ms = 300): { readonly current: bool
 }
 
 export function debounced<T>(value: () => T, ms = 250): { readonly current: T } {
-	let current = $state(value()) as T;
+	let current = $state<T>(value());
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	$effect(() => {
 		const next = value();
-		if (untrack(() => current) === next) return;
+		if (untrack(() => current) === next) return undefined;
 		clearTimeout(timer);
 		timer = setTimeout(() => (current = next), ms);
 		return () => clearTimeout(timer);

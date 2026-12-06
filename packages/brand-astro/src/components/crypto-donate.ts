@@ -58,7 +58,9 @@ const qrShown = new WeakMap<HTMLElement, { size: number; data: boolean[][]; hole
 const qrFrames = new WeakMap<HTMLElement, number>();
 const turns = new WeakMap<SVGSVGElement, Map<number, number>>();
 
-function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...children: (Node | string | false | null | undefined)[]): HTMLElementTagNameMap[K] {
+type Attrs = Record<string, string | number | boolean | EventListener | null | undefined>;
+
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Attrs = {}, ...children: (Node | string | false | null | undefined)[]): HTMLElementTagNameMap[K] {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
     if (value === undefined || value === false || value === null) continue;
@@ -262,7 +264,7 @@ class DonateCard {
     return el;
   }
 
-  private btn(variantName: NonNullable<ButtonLook["variant"]>, size: NonNullable<ButtonLook["size"]>, props: Record<string, unknown>, ...children: (Node | string | false)[]) {
+  private btn(variantName: NonNullable<ButtonLook["variant"]>, size: NonNullable<ButtonLook["size"]>, props: Attrs, ...children: (Node | string | false)[]) {
     return h("button", { type: "button", "data-slot": "button", "data-variant": variantName, class: buttonClass({ variant: variantName, size }), ...props }, ...children);
   }
 
@@ -598,7 +600,7 @@ class DonateCard {
     const filter = () => {
       const q = input.value.trim().toLowerCase();
       list.querySelectorAll<HTMLElement>("[data-donate-picker-item]").forEach((li) => {
-        li.hidden = !!q && !(li.dataset.keywords ?? "").includes(q);
+        li.hidden = Boolean(q) && !(li.dataset.keywords ?? "").includes(q);
       });
       none.hidden = list.querySelectorAll("[data-donate-picker-item]:not([hidden])").length > 0;
       list.querySelectorAll<HTMLElement>("[data-donate-picker-item]").forEach((li) => li.removeAttribute("data-selected"));

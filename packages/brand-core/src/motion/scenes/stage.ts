@@ -60,12 +60,12 @@ export function movePoints(geometry: LineSegmentsGeometry, points: ArrayLike<num
   for (let i = 0; i < segments; i++) {
     const a = i * 3
     const b = closed ? ((i + 1) % n) * 3 : (i + 1) * 3
-    out[i * 6] = points[a]
-    out[i * 6 + 1] = points[a + 1]
-    out[i * 6 + 2] = points[a + 2]
-    out[i * 6 + 3] = points[b]
-    out[i * 6 + 4] = points[b + 1]
-    out[i * 6 + 5] = points[b + 2]
+    out[i * 6] = points[a] ?? 0
+    out[i * 6 + 1] = points[a + 1] ?? 0
+    out[i * 6 + 2] = points[a + 2] ?? 0
+    out[i * 6 + 3] = points[b] ?? 0
+    out[i * 6 + 4] = points[b + 1] ?? 0
+    out[i * 6 + 5] = points[b + 2] ?? 0
   }
   buffer.needsUpdate = true
 }
@@ -85,7 +85,7 @@ function toRgba(value: string): [number, number, number, number] | null {
   probe.fillStyle = "transparent"
   probe.fillStyle = value
   probe.fillRect(0, 0, 1, 1)
-  const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data
+  const [r = 0, g = 0, b = 0, a = 0] = probe.getImageData(0, 0, 1, 1).data
   return [r, g, b, a]
 }
 
@@ -212,6 +212,7 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "bra
   const resize = new ResizeObserver(() => { fit(); draw() })
   resize.observe(host)
   const visibility = new IntersectionObserver(([entry]) => {
+    if (!entry) return
     onScreen = entry.isIntersecting
     sync()
   })

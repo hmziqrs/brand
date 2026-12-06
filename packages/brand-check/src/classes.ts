@@ -16,25 +16,31 @@ export function blankComments(file: string, source: string) {
   return out + source.slice(from)
 }
 
+function scanQuoted(source: string, open: number, quote: string): number {
+  let j = open + 1
+  while (j < source.length && source[j] !== quote) {
+    if (source[j] === "\\") j++
+    else if (quote !== "`" && source[j] === "\n") break
+    j++
+  }
+  return j
+}
+
 function balanced(source: string, open: number): { end: number; strings: { at: number; text: string }[] } {
   const pairs = { "{": "}", "(": ")", "[": "]" } as Record<string, string>
-  const stack = [pairs[source[open]]]
+  const openChar = source[open] ?? ""
+  const stack = [pairs[openChar] ?? ""]
   const strings: { at: number; text: string }[] = []
   let i = open + 1
   while (i < source.length && stack.length) {
-    const c = source[i]
+    const c = source[i] ?? ""
     if (c === '"' || c === "'" || c === "`") {
-      let j = i + 1
-      while (j < source.length && source[j] !== c) {
-        if (source[j] === "\\") j++
-        else if (c !== "`" && source[j] === "\n") break
-        j++
-      }
+      const j = scanQuoted(source, i, c)
       strings.push({ at: i + 1, text: source.slice(i + 1, j) })
       i = j + 1
       continue
     }
-    if (c in pairs) stack.push(pairs[c])
+    if (c in pairs) stack.push(pairs[c] ?? "")
     else if (c === stack.at(-1)) stack.pop()
     i++
   }
@@ -80,7 +86,8 @@ function literalLists(source: string, inside: (at: number) => boolean, lists: Cl
 function applyLists(source: string, lists: ClassList[]) {
   for (const m of source.matchAll(apply)) {
     const at = m.index ?? 0
-    lists.push({ at, text: m[1], kind: "apply", parts: [{ at: at + m[0].length - m[1].length, text: m[1] }] })
+    const body = m[1] ?? ""
+    lists.push({ at, text: body, kind: "apply", parts: [{ at: at + m[0].length - body.length, text: body }] })
   }
 }
 

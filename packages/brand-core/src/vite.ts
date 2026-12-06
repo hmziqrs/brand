@@ -71,7 +71,7 @@ export function texturesInText(text: string, kind: "markup" | "script", path: st
   if (!text.includes(folder.slice(0, -1))) return found
   const files = textureFiles()
   if (kind === "markup") {
-    for (const match of text.matchAll(new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g"))) if (files.includes(match[1])) found.add(match[1])
+    for (const match of text.matchAll(new RegExp(`${escapeRegExp(folder)}([a-z0-9-]+\\.(?:webp|png))`, "g"))) if (match[1] && files.includes(match[1])) found.add(match[1])
     return found
   }
   for (const name of files) if (text.includes(name)) found.add(name)
@@ -230,14 +230,14 @@ const contentType = (name: string): string => (name.endsWith(".png") ? "image/pn
 
 export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlugin {
   const emit = options.emit ?? "all"
-  const TEXTURES_PATH = texturesFolder(options.path)
+  const texturesPath = texturesFolder(options.path)
   const lazy = slash(join(core, "shader-posters-lazy.js"))
   return {
     name: "hmziq:brand:textures",
     enforce: "pre",
     config() {
       return {
-        define: { __BRAND_TEXTURES_PATH__: JSON.stringify(TEXTURES_PATH) },
+        define: { __BRAND_TEXTURES_PATH__: JSON.stringify(texturesPath) },
         resolve: { alias: [{ find: /^@hmziq\/brand-core\/shaders\/posters$/, replacement: lazy }] },
       }
     },

@@ -50,9 +50,9 @@ let coreExports: Record<string, ExportTarget> | null = null;
 function patternTarget(exportsMap: Record<string, ExportTarget>, key: string): ExportTarget | undefined {
   for (const [pattern, value] of Object.entries(exportsMap)) {
     if (!pattern.includes("*")) continue;
-    const [head, tail] = pattern.split("*");
-    if (!key.startsWith(head) || !key.endsWith(tail ?? "")) continue;
-    const star = key.slice(head.length, key.length - (tail ?? "").length);
+    const [head = "", tail = ""] = pattern.split("*");
+    if (!key.startsWith(head) || !key.endsWith(tail)) continue;
+    const star = key.slice(head.length, key.length - tail.length);
     return typeof value === "string" ? value.replace("*", star) : value;
   }
   return undefined;
@@ -78,10 +78,13 @@ function siteBrandTarget(root: string): string {
 
 export type BrandAlias = { find: string; folder: string }
 
+const isAlias = (entry: unknown): entry is { find: string; replacement: string } =>
+  typeof entry === "object" && entry !== null && "find" in entry && typeof entry.find === "string" && "replacement" in entry && typeof entry.replacement === "string";
+
 function vitePairs(vite: unknown): [string, string][] {
   const pairs: [string, string][] = [];
   if (Array.isArray(vite)) {
-    for (const entry of vite) if (entry && typeof entry.find === "string" && typeof entry.replacement === "string") pairs.push([entry.find, entry.replacement]);
+    for (const entry of vite) if (isAlias(entry)) pairs.push([entry.find, entry.replacement]);
     return pairs;
   }
   if (vite && typeof vite === "object") {

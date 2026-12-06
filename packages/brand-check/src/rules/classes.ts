@@ -16,6 +16,15 @@ export interface Tailwind {
   vars: Set<string>
 }
 
+type TailwindNode = {
+  __unstable__loadDesignSystem(css: string, options: { base: string }): Promise<{
+    theme: { entries(): Iterable<[string, unknown]> }
+    candidatesToCss(candidates: string[]): (string | null)[]
+    parseCandidate(candidate: string): Iterable<unknown>
+  }>
+  compile(css: string, options: { base: string; onDependency: () => void }): Promise<{ build(candidates: string[]): string }>
+}
+
 function resolveNode(from: string) {
   const require = createRequire(from)
   for (const host of [null, "@tailwindcss/vite", "@tailwindcss/postcss", "@tailwindcss/cli"]) {
@@ -34,21 +43,25 @@ const declaredVar = /(?:--([\w-]+)["'`]?\s*:|setProperty\(\s*["'`]--([\w-]+)|sty
 const runtimeVar = /^(?:(?:tw|bits|radix|reka|embla|starwind|anchor|available)-|transform-origin$)/
 
 export function harvest(file: string, source: string, into: Set<string>, vars: Set<string>) {
-  for (const m of source.matchAll(declaredVar)) vars.add(m[1] ?? m[2] ?? m[3])
+  for (const m of source.matchAll(declaredVar)) {
+    const name = m[1] ?? m[2] ?? m[3]
+    if (name !== undefined) vars.add(name)
+  }
   const text = blankComments(file, source)
-  const css = file.endsWith(".css") ? text : [...text.matchAll(styleBlock)].map((m) => m[1]).join("\n")
-  for (const m of css.matchAll(selector)) into.add(m[1])
+  const css = file.endsWith(".css") ? text : [...text.matchAll(styleBlock)].map((m) => m[1] ?? "").join("\n")
+  for (const m of css.matchAll(selector)) if (m[1] !== undefined) into.add(m[1])
   if (file.endsWith(".css")) return
-  for (const m of source.matchAll(quotedSelector)) into.add(m[1])
-  for (const m of source.matchAll(classListCall)) for (const q of m[1].matchAll(/["'`]([\w-]+)["'`]/g)) into.add(q[1])
+  for (const m of source.matchAll(quotedSelector)) if (m[1] !== undefined) into.add(m[1])
+  for (const m of source.matchAll(classListCall)) for (const q of (m[1] ?? "").matchAll(/["'`]([\w-]+)["'`]/g)) if (q[1] !== undefined) into.add(q[1])
 }
 
 export async function loadTailwind(stylesheet: string | readonly string[], cwd: string): Promise<Tailwind> {
   const sheets = (typeof stylesheet === "string" ? [stylesheet] : [...stylesheet]).map((s) => resolve(cwd, s))
-  if (!sheets.length) throw new Error("The classes rule needs a stylesheet")
-  const node = await import(pathToFileURL(resolveNode(sheets[0])).href)
+  const firstSheet = sheets[0]
+  if (firstSheet === undefined) throw new Error("The classes rule needs a stylesheet")
+  const node: TailwindNode = await import(pathToFileURL(resolveNode(firstSheet)).href)
   const css = sheets.map((s) => `@import ${JSON.stringify(s)};`).join("\n")
-  const base = dirname(sheets[0])
+  const base = dirname(firstSheet)
   const design = await node.__unstable__loadDesignSystem(css, { base })
   const compiled = await node.compile(css, { base, onDependency: () => {} })
   const defined: Set<string> = new Set()
@@ -185,7 +198,7 @@ export function classes(file: string, source: string, tailwind: Tailwind, declar
     found: [],
     custom: (u) => declared.defined.has(u) || tailwind.defined.has(u) || /^(?:group|peer)(?:\/[\w-]+)?$/.test(u),
     variantName: (token) => new RegExp(`(?:["'\\x60]|[\\s{,])${escape(token)}["'\\x60]?\\s*:`).test(text),
-    undeclared: (token) => [...token.matchAll(/(?:var\(|\()--([\w-]+)/g)].map((m) => m[1]).filter((name) => !runtimeVar.test(name) && !declared.vars.has(name) && !tailwind.vars.has(name)),
+    undeclared: (token) => [...token.matchAll(/(?:var\(|\()--([\w-]+)/g)].map((m) => m[1] ?? "").filter((name) => name !== "" && !runtimeVar.test(name) && !declared.vars.has(name) && !tailwind.vars.has(name)),
   }
   for (const list of classLists(text, { calls: ["cn", "clsx", "cx", "twMerge", "twJoin", "tv"] })) scanClassList(ctx, list)
   return ctx.found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0))

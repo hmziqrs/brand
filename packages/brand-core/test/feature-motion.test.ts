@@ -43,12 +43,12 @@ describe("line art", () => {
     const el = { closest: () => null, parentElement: host, getBoundingClientRect: () => ({ left: 0, top: 0, width: 500, height: 200 }) } as unknown as Element
     const seen: number[][] = []
     followLineArt(el, (x, y) => seen.push([x, y]), { fit: true })
-    listeners.pointermove({ clientX: 250, clientY: 100 } as PointerEvent)
-    listeners.pointermove({ clientX: 90, clientY: 0 } as PointerEvent)
+    listeners.pointermove?.({ clientX: 250, clientY: 100 } as PointerEvent)
+    listeners.pointermove?.({ clientX: 90, clientY: 0 } as PointerEvent)
     expect(seen[0]).toEqual([0.5, 0.5])
     expect(seen[1]).toEqual([0, 0])
     followLineArt(el, (x, y) => seen.push([x, y]))
-    listeners.pointermove({ clientX: 125, clientY: 50 } as PointerEvent)
+    listeners.pointermove?.({ clientX: 125, clientY: 50 } as PointerEvent)
     expect(seen[2]).toEqual([0.25, 0.25])
   })
 })
@@ -57,11 +57,11 @@ describe("flow wires", () => {
   it("curves across between side-by-side steps and runs down the gutter between stacked ones", () => {
     const board = { left: 10, top: 10, right: 1010 }
     const [across] = flowWires(board, [{ left: 10, top: 10, right: 210 }, { left: 260, top: 110, right: 460 }])
-    expect(across.a).toEqual([200, 22])
-    expect(across.b).toEqual([250, 122])
-    expect(across.d.startsWith("M 200 22 C")).toBe(true)
+    expect(across?.a).toEqual([200, 22])
+    expect(across?.b).toEqual([250, 122])
+    expect(across?.d.startsWith("M 200 22 C")).toBe(true)
     const [down] = flowWires(board, [{ left: 30, top: 10, right: 400 }, { left: 30, top: 300, right: 400 }])
-    expect(down.d).toBe("M 20 22 H 8 V 312 H 20")
+    expect(down?.d).toBe("M 20 22 H 8 V 312 H 20")
   })
 })
 
@@ -73,7 +73,7 @@ describe("release loop", () => {
       expect(p.y).toBeCloseTo(s.y, 6)
     }
     expect(loopStage(loopStart).active).toBe(0)
-    expect(loopStage(loopStops[2].f).active).toBe(2)
+    expect(loopStage(loopStops[2]?.f ?? 0).active).toBe(2)
   })
 
   it("builds, signs one by one and publishes", () => {
@@ -87,7 +87,7 @@ describe("release loop", () => {
   it("laps in eleven seconds, eases the short way to a target and finds the nearest point", () => {
     expect(advanceLoop(0, null, 1.1)).toBeCloseTo(0.1)
     expect(advanceLoop(0.95, 0.05, 10)).toBeCloseTo(0.05)
-    expect(nearestOnLoop(500, 0)).toBeCloseTo(loopStops[0].f, 2)
+    expect(nearestOnLoop(500, 0)).toBeCloseTo(loopStops[0]?.f ?? 0, 2)
   })
 
   it("fills and bumps versions", () => {

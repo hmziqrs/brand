@@ -84,7 +84,7 @@
 	}
 
 	function hasMotion(motion: Record<string, unknown> | undefined): boolean {
-		return !!motion && typeof motion === "object" && ("orange" in motion || "gray" in motion);
+		return Boolean(motion) && typeof motion === "object" && ("orange" in motion || "gray" in motion);
 	}
 
 	function orangeKindOf(value: Record<string, unknown> | undefined): OrangeKind | undefined {

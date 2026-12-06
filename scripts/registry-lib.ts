@@ -28,7 +28,7 @@ export const kebab = (name: string): string =>
     .toLowerCase();
 
 export function readJson<T>(path: string): T {
-  return JSON.parse(readFileSync(path, "utf8"));
+  return JSON.parse(readFileSync(path, "utf8")) as T;
 }
 
 export function writeJson(path: string, value: unknown): void {
@@ -94,14 +94,17 @@ export function blankTemplateLiterals(source: string): string {
     else if (c === "`") {
       out += " ";
       i += 1;
-      while (i < source.length && source[i] !== "`") {
-        if (source[i] === "\\") i += 2;
-        else if (source[i] === "$" && source[i + 1] === "{") {
-          const end = interpolationEnd();
-          out += blankTemplateLiterals(source.slice(i, end + 1));
-          i = end + 1;
-        } else i += 1;
-      }
+      const consume = (): void => {
+        while (i < source.length && source[i] !== "`") {
+          if (source[i] === "\\") i += 2;
+          else if (source[i] === "$" && source[i + 1] === "{") {
+            const end = interpolationEnd();
+            out += blankTemplateLiterals(source.slice(i, end + 1));
+            i = end + 1;
+          } else i += 1;
+        }
+      };
+      consume();
       out += " ";
       i += 1;
     } else {
@@ -182,7 +185,7 @@ function packageName(spec: string): string {
   if (spec.startsWith("simple-icons")) return "simple-icons";
   if (spec.startsWith("@starwind-ui/")) return "@starwind-ui/astro";
   if (spec.startsWith("shadcn-svelte/")) return "shadcn-svelte";
-  return spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
+  return spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : (spec.split("/")[0] ?? spec);
 }
 
 function skippable(spec: string): boolean {
@@ -234,12 +237,14 @@ export function claimFiles(graph: Graph, seeds: Seed[], catchAllName: (file: str
 
   for (const seed of seeds) {
     const queue = [...seed.files];
+    const enqueue = (file: string): void => {
+      const node = graph.get(file);
+      if (!node) return;
+      for (const next of node.kitImports) if (claim(seed.name, next)) queue.push(next);
+    };
     while (queue.length) {
       const file = queue.shift();
-      if (!file) continue;
-      const node = graph.get(file);
-      if (!node) continue;
-      for (const next of node.kitImports) if (claim(seed.name, next)) queue.push(next);
+      if (file) enqueue(file);
     }
   }
 
@@ -268,11 +273,9 @@ export function buildItems(config: BuildConfig): Item[] {
   for (const [name, files] of items) {
     const sorted = [...files].sort();
     const registryDependencies = new Set<string>();
-    for (const file of sorted) {
-      for (const imported of graph.get(file)?.kitImports ?? []) {
-        const target = owner.get(imported);
-        if (target && target !== name) registryDependencies.add(target);
-      }
+    for (const imported of sorted.flatMap((file) => [...(graph.get(file)?.kitImports ?? [])])) {
+      const target = owner.get(imported);
+      if (target && target !== name) registryDependencies.add(target);
     }
     const externals = new Set<string>();
     for (const file of sorted) for (const e of graph.get(file)?.externals ?? []) externals.add(e);

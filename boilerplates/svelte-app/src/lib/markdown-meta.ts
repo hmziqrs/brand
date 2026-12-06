@@ -44,7 +44,7 @@ export function fenceMetaRehype() {
 }
 
 export function fenceBracesRehype() {
-	const entities = new Map([
+	const fenceEntities = new Map([
 		['{', '&#123;'],
 		['}', '&#125;'],
 		['<', '&lt;'],
@@ -58,9 +58,9 @@ export function fenceBracesRehype() {
 						.split(/([{}<>])/)
 						.filter(Boolean)
 						.map((part) =>
-							entities.has(part)
-								? ({ type: 'raw', value: entities.get(part) } as MdNode)
-								: ({ type: 'text', value: part } as MdNode)
+							fenceEntities.has(part)
+								? { type: 'raw', value: fenceEntities.get(part) }
+								: { type: 'text', value: part }
 						);
 				}
 				if (child.children) escapeChildren(child);

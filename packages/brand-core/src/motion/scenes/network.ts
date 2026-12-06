@@ -25,7 +25,10 @@ export const network: SceneBuilder = ({ scene, random }) => {
       .filter((n) => n.j !== i)
       .sort((x, y) => x.d - y.d)
       .slice(0, 2 + (i % 2))
-    for (const { j } of nearest) links.push(a.x, a.y, a.z, nodes[j].x, nodes[j].y, nodes[j].z)
+    for (const { j } of nearest) {
+      const target = nodes[j]
+      if (target) links.push(a.x, a.y, a.z, target.x, target.y, target.z)
+    }
   })
   ball.add(new LineSegments2(new LineSegmentsGeometry().setPositions(links), line("ink", 1, FAINT)))
 
@@ -63,8 +66,8 @@ export const network: SceneBuilder = ({ scene, random }) => {
         if (p.at > 1) Object.assign(p, { at: 0, link: Math.floor(random() * count), speed: 0.18 + random() * 0.22 })
         const from = Math.max(0, p.at - 0.14)
         for (let k = 0; k < 3; k++) {
-          const a = links[p.link * 6 + k]
-          const b = links[p.link * 6 + 3 + k]
+          const a = links[p.link * 6 + k] ?? 0
+          const b = links[p.link * 6 + 3 + k] ?? 0
           pulsePositions[i * 6 + k] = a + (b - a) * from
           pulsePositions[i * 6 + 3 + k] = a + (b - a) * p.at
         }

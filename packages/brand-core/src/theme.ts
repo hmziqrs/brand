@@ -37,7 +37,7 @@ export function themeRuntime(config: ThemeConfig): void {
   var doc = document
   if (w.__brandTheme) return
   var valid = function (value: unknown): boolean { return value === "dark" || value === "light" || value === "system" }
-  var key = (config && config.key) || "theme"
+  var key = config && config.key ? config.key : "theme"
   var fallback = (config && valid(config.fallback) ? config.fallback : "dark") as ThemeMode
   var media = w.matchMedia ? w.matchMedia("(prefers-color-scheme: dark)") : null
   var read = function (): ThemeMode {
@@ -53,8 +53,10 @@ export function themeRuntime(config: ThemeConfig): void {
   var swap = function (target: Document, selector: string, attr: string, dark: boolean): void {
     var list = target.querySelectorAll(selector)
     for (var i = 0; i < list.length; i++) {
-      var value = list[i].getAttribute(dark ? "data-dark" : "data-light")
-      if (value && list[i].getAttribute(attr) !== value) list[i].setAttribute(attr, value)
+      var item = list[i]
+      if (!item) continue
+      var value = item.getAttribute(dark ? "data-dark" : "data-light")
+      if (value && item.getAttribute(attr) !== value) item.setAttribute(attr, value)
     }
   }
   var paint = function (target: Document): void {
@@ -68,7 +70,10 @@ export function themeRuntime(config: ThemeConfig): void {
     swap(target, "link[data-theme-favicon]", "href", dark)
     swap(target, "meta[data-theme-color]", "content", dark)
     var toggles = target.querySelectorAll("[data-theme-toggle]")
-    for (var i = 0; i < toggles.length; i++) toggles[i].setAttribute("aria-pressed", dark ? "true" : "false")
+    for (var i = 0; i < toggles.length; i++) {
+      var toggle = toggles[i]
+      if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false")
+    }
   }
   var apply = function (): void {
     paint(doc)
@@ -120,7 +125,7 @@ export function themeRuntime(config: ThemeConfig): void {
 
 export function themeInitScript(config: ThemeConfig = {}): string {
   const resolved = {
-    key: config.key || themeDefaults.key,
+    key: config.key !== undefined && config.key !== "" ? config.key : themeDefaults.key,
     fallback: parseThemeMode(config.fallback) ?? themeDefaults.fallback,
   }
   const json = JSON.stringify(resolved).replace(/</g, "\\u003c")

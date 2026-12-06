@@ -28,7 +28,7 @@ const LIBRARIES = ["@hmziq/brand-core", "@hmziq/brand-astro"];
 const sameBase = (base: string | undefined) => `/${(base ?? "/").replace(/^\/+|\/+$/g, "")}`.replace(/^\/$/, "/");
 
 function flatPlugins(list: unknown): { name?: string }[] {
-  if (!Array.isArray(list)) return list && typeof list === "object" ? [list as { name?: string }] : [];
+  if (!Array.isArray(list)) return list && typeof list === "object" ? [list] : [];
   return list.flatMap(flatPlugins);
 }
 
@@ -158,7 +158,7 @@ export default function brand(input: BrandOptions): AstroIntegration {
       },
 
       "astro:routes:resolved": ({ routes }) => {
-        onDemand = routes.some((route) => route.isPrerendered === false && route.origin !== "internal" && route.type !== "redirect");
+        onDemand = routes.some((route) => !route.isPrerendered && route.origin !== "internal" && route.type !== "redirect");
       },
 
       "astro:build:done": async ({ dir, pages, logger }) => {

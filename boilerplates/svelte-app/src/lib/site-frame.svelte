@@ -8,7 +8,7 @@
 	let { children }: { children: Snippet } = $props();
 
 	const links = $derived(
-		navLinks.map((l) => ({ ...l, current: !!l.href && (page.url.pathname === l.href || page.url.pathname.startsWith(`${l.href}/`)) }))
+		navLinks.map((l) => ({ ...l, current: Boolean(l.href) && (page.url.pathname === l.href || page.url.pathname.startsWith(`${l.href}/`)) }))
 	);
 </script>
 

@@ -85,7 +85,7 @@ function calloutMatch(node: Element): Callout | undefined {
   if (!lead || lead.type !== "text") return undefined
   const match = marker.exec(lead.value)
   if (!match) return undefined
-  const [, word, ownTitle, rest] = match
+  const [, word, ownTitle = "", rest] = match
   const kind = kinds[word as keyof typeof kinds]
   const title = ownTitle.trim() || kind.title
   return { first, kind, title, rest: rest ?? "" }

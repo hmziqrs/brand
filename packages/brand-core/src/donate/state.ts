@@ -8,9 +8,17 @@ export function startState(options: readonly DonateOption[], coin?: string, chai
 	return { coinId: coin ?? options[0]?.id ?? "", chainId: chain ?? "" };
 }
 
-export const coinOf = (options: readonly DonateOption[], id: string) => options.find((o) => o.id === id) ?? options[0];
+export const coinOf = (options: readonly DonateOption[], id: string): DonateOption => {
+	const coin = options.find((o) => o.id === id) ?? options[0];
+	if (!coin) throw new Error("Donate has no coin options");
+	return coin;
+};
 
-export const routeOf = (coin: DonateOption, chainId: string): DonateRoute => coin.routes.find((r) => r.chain.id === chainId) ?? coin.routes[0];
+export const routeOf = (coin: DonateOption, chainId: string): DonateRoute => {
+	const route = coin.routes.find((r) => r.chain.id === chainId) ?? coin.routes[0];
+	if (!route) throw new Error(`Donate option "${coin.id}" has no routes`);
+	return route;
+};
 
 export function namedChainId(coin: DonateOption, query: string): string | undefined {
 	const q = query.trim().toLowerCase();
@@ -33,10 +41,11 @@ export const qrLabel = (coin: DonateOption, route: DonateRoute) => `${coin.ticke
 export const payLink = (route: DonateRoute) => (/^[a-z][a-z0-9+.-]*:/i.test(route.uri) ? route.uri : undefined);
 
 export function sendSteps(family: WalletFamily | undefined, wallet: DonateWallet | undefined, chainName: string) {
-	return [
-		{ id: "connect" as const, label: `Connect ${wallet?.name ?? "your wallet"}` },
-		family === "evm" && { id: "network" as const, label: `Switch to ${chainName}` },
-		{ id: "confirm" as const, label: "Approve the payment in the wallet" },
-		wallet?.confirm && { id: "chain" as const, label: `Wait for ${chainName} to include it` },
-	].filter((s) => !!s);
+	const steps: { id: "connect" | "network" | "confirm" | "chain"; label: string }[] = [
+		{ id: "connect", label: `Connect ${wallet?.name ?? "your wallet"}` },
+	];
+	if (family === "evm") steps.push({ id: "network", label: `Switch to ${chainName}` });
+	steps.push({ id: "confirm", label: "Approve the payment in the wallet" });
+	if (wallet?.confirm) steps.push({ id: "chain", label: `Wait for ${chainName} to include it` });
+	return steps;
 }

@@ -14,6 +14,7 @@ const assetSources = readdirSync(join(root, "assets"))
 
 export const roots = {
   kit,
+  motion: ["packages/brand-core", ...kit.filter((path) => path !== "packages/brand-core/src")],
   scale: [...kit, ...coreCss],
   comments: ["packages", "scripts", "boilerplates", "apps", ...assetSources],
 };

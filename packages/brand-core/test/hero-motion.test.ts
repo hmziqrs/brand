@@ -42,9 +42,15 @@ describe("ring field", () => {
   })
 
   it("drifts stars with the pointer and rings against it, deeper sets further", () => {
-    expect(starAt(ringFieldStars[0], 1, -1)).toEqual({ cx: ringFieldStars[0].x + 0.4, cy: ringFieldStars[0].y - 0.4 })
-    expect(setTransform(ringFieldSets[0], 1, 0)).toBe("translate(-1.20 0.00)")
-    expect(setTransform(ringFieldSets[1], 1, 0)).toBe("translate(-1.92 0.00)")
+    const firstStar = ringFieldStars[0]
+    const firstSet = ringFieldSets[0]
+    const secondSet = ringFieldSets[1]
+    expect(firstStar).toBeDefined()
+    expect(firstSet).toBeDefined()
+    expect(secondSet).toBeDefined()
+    if (firstStar) expect(starAt(firstStar, 1, -1)).toEqual({ cx: firstStar.x + 0.4, cy: firstStar.y - 0.4 })
+    if (firstSet) expect(setTransform(firstSet, 1, 0)).toBe("translate(-1.20 0.00)")
+    if (secondSet) expect(setTransform(secondSet, 1, 0)).toBe("translate(-1.92 0.00)")
   })
 })
 

@@ -39,14 +39,13 @@ function sanitize(line: string): string {
 export function scanText(text: string): Hit[] {
   const hits: Hit[] = []
   const lines = text.split("\n")
-  for (let i = 0; i < lines.length; i++) {
-    const raw = lines[i]
+  for (const [i, raw] of lines.entries()) {
     const line = sanitize(raw)
     for (const pattern of [...PATTERNS, SYMBOL]) {
       for (const match of line.matchAll(pattern)) {
         const at = match.index ?? 0
-        const text = line.length <= 160 ? line.trim() : `…${line.slice(Math.max(0, at - 70), at + 70).trim()}…`
-        hits.push({ line: i + 1, match: match[0], text })
+        const snippet = line.length <= 160 ? line.trim() : `…${line.slice(Math.max(0, at - 70), at + 70).trim()}…`
+        hits.push({ line: i + 1, match: match[0], text: snippet })
       }
     }
   }

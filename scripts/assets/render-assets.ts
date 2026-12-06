@@ -16,7 +16,7 @@ const arg = (name: string): string | undefined => {
   return i === -1 ? undefined : process.argv[i + 1]
 }
 
-const opentype = (await import("opentype.js")).default as { parse(buffer: ArrayBuffer): OutlineFont }
+const opentype = (await import("opentype.js")).default
 const pngToIco = (await import("png-to-ico")).default as PngToIco
 const outlineFont = (file: string): OutlineFont => {
   const bytes = readFileSync(file)
@@ -41,8 +41,10 @@ if (packName !== undefined || packSymbol !== undefined || packOut !== undefined)
     console.error(`${packName} is in the roster; its pack is already rendered at assets/logos/exports/${inRoster.id}/`)
     process.exit(1)
   }
+  const primaryLogoFont = logosFontFiles[0]
+  if (!primaryLogoFont) throw new Error("render-assets: logos settings has no fonts")
   const files = await packFiles(
-    { theme, color, svgPaint, toHex, Resvg: (await import("@resvg/resvg-js")).Resvg as unknown as FullCtx["Resvg"], outlineFont: outlineFont(logosFontFiles[0]), pngToIco, fontFiles: logosFontFiles },
+    { theme, color, svgPaint, toHex, Resvg: (await import("@resvg/resvg-js")).Resvg as unknown as FullCtx["Resvg"], outlineFont: outlineFont(primaryLogoFont), pngToIco, fontFiles: logosFontFiles },
     { name: packName, symbol: packSymbol },
   )
   mkdirSync(packOut, { recursive: true })
@@ -72,6 +74,8 @@ function pruneEmptyFolders(dir: string): void {
 const emitDir = arg("emit")
 
 for (const target of selected) {
+  const primaryFont = target.settings.fonts[0]
+  if (!primaryFont) throw new Error(`render-assets: ${target.id} has no fonts`)
   const files = await target.render({
     theme,
     color,
@@ -79,7 +83,7 @@ for (const target of selected) {
     svgPaint,
     toHex,
     Resvg: (await import("@resvg/resvg-js")).Resvg as unknown as RenderCtx["Resvg"],
-    outlineFont: outlineFont(join(fontsDir, target.settings.fonts[0])),
+    outlineFont: outlineFont(join(fontsDir, primaryFont)),
     outlineFonts: outlineFonts(target.settings.fonts),
     pngToIco,
     fontFiles: target.settings.fonts.map((name) => join(fontsDir, name)),
@@ -130,7 +134,7 @@ for (const target of selected) {
   console.log(`rendered ${target.id}: ${entries.map((e) => `${e.path} (${e.bytes} bytes)`).join(", ")}`)
 }
 
-if (!emitDir) for (const copy of publicCopies) {
+function syncCopy(copy: (typeof publicCopies)[number]): void {
   for (const file of copy.files) {
     const from = join(root, copy.from, file)
     if (!existsSync(from)) {
@@ -142,3 +146,5 @@ if (!emitDir) for (const copy of publicCopies) {
   }
   console.log(`synced ${copy.id}: ${copy.files.length} files from ${copy.from} into ${copy.to}`)
 }
+
+if (!emitDir) for (const copy of publicCopies) syncCopy(copy)

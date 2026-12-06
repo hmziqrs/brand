@@ -23,23 +23,45 @@ export function niceTicks(min: number, max: number, count = 5): number[] {
   return out
 }
 
+function monotoneTangents(m: number[], n: number): number[] {
+  const m0 = m[0] ?? 0
+  const mLast = m[n - 2] ?? 0
+  const t = [m0]
+  for (let i = 1; i < n - 1; i++) {
+    const prev = m[i - 1] ?? 0
+    const cur = m[i] ?? 0
+    t.push(prev * cur <= 0 ? 0 : (prev + cur) / 2)
+  }
+  t.push(mLast)
+  if (n > 2) {
+    t[0] = (3 * m0 - (t[1] ?? 0)) / 2
+    t[n - 1] = (3 * mLast - (t[n - 2] ?? 0)) / 2
+  }
+  return t
+}
+
 export function monotonePath(pts: { x: number; y: number }[]): string {
   const n = pts.length
-  if (n === 0) return ""
-  if (n === 1) return `M${pts[0].x},${pts[0].y}`
-  const dx = pts[1].x - pts[0].x
+  const first = pts[0]
+  if (!first) return ""
+  const second = pts[1]
+  if (!second) return `M${first.x},${first.y}`
+  const dx = second.x - first.x
   const m: number[] = []
-  for (let i = 0; i < n - 1; i++) m.push((pts[i + 1].y - pts[i].y) / dx)
-  const t = [m[0]]
-  for (let i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2)
-  t.push(m[n - 2])
-  if (n > 2) {
-    t[0] = (3 * m[0] - t[1]) / 2
-    t[n - 1] = (3 * m[n - 2] - t[n - 2]) / 2
-  }
-  let d = `M${pts[0].x},${pts[0].y}`
   for (let i = 0; i < n - 1; i++) {
-    d += `C${pts[i].x + dx / 3},${pts[i].y + (t[i] * dx) / 3} ${pts[i + 1].x - dx / 3},${pts[i + 1].y - (t[i + 1] * dx) / 3} ${pts[i + 1].x},${pts[i + 1].y}`
+    const cur = pts[i]
+    const next = pts[i + 1]
+    if (cur && next) m.push((next.y - cur.y) / dx)
+  }
+  const t = monotoneTangents(m, n)
+  let d = `M${first.x},${first.y}`
+  for (let i = 0; i < n - 1; i++) {
+    const cur = pts[i]
+    const next = pts[i + 1]
+    if (!cur || !next) continue
+    const ti = t[i] ?? 0
+    const tNext = t[i + 1] ?? 0
+    d += `C${cur.x + dx / 3},${cur.y + (ti * dx) / 3} ${next.x - dx / 3},${next.y - (tNext * dx) / 3} ${next.x},${next.y}`
   }
   return d
 }

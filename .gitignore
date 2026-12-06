@@ -44,3 +44,10 @@ debug-storybook.log
 # Cloudflare build output
 .cloudflare
 .wrangler
+
+.claude
+.claude/skills/
+.opencode
+.gemini
+.codex
+.agents

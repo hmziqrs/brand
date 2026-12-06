@@ -7,8 +7,8 @@ export function settingsForm<Values extends Record<string, string>>(
 	initial: Values,
 	{ result, saved: savedNow = false }: { result?: FormResult; saved?: boolean } = {},
 ) {
-	let saved = $state({ ...initial }) as Values;
-	let values = $state({ ...initial }) as Values;
+	let saved = $state<Values>({ ...initial });
+	let values = $state<Values>({ ...initial });
 	let touched = $state<Record<string, boolean>>({});
 	let submitted = $state(false);
 	let pending = $state(false);
@@ -27,9 +27,9 @@ export function settingsForm<Values extends Record<string, string>>(
 	});
 
 	function issueFor(name: string): string | undefined {
-		const result = schema.safeParse(values);
-		if (result.success) return undefined;
-		return result.error.issues.find((issue) => issue.path[0] === name)?.message;
+		const parsed = schema.safeParse(values);
+		if (parsed.success) return undefined;
+		return parsed.error.issues.find((issue) => issue.path[0] === name)?.message;
 	}
 
 	function fieldError(name: string): string | undefined {
@@ -50,16 +50,16 @@ export function settingsForm<Values extends Record<string, string>>(
 	}
 
 	function focusFirstInvalid(): void {
-		const first = Object.keys(values).find((key) => fieldError(key) || serverErrors[key]);
+		const first = Object.keys(values).find((key) => Boolean(fieldError(key) ?? serverErrors[key]));
 		if (!first) return;
 		document.getElementById(first)?.focus();
 	}
 
-	function applyResult(result: FormResult, posted: Values): void {
+	function applyResult(outcome: FormResult, posted: Values): void {
 		pending = false;
 		submitted = false;
 		touched = {};
-		if (!result) {
+		if (!outcome) {
 			saved = { ...posted };
 			values = { ...posted };
 			serverErrors = {};
@@ -67,8 +67,8 @@ export function settingsForm<Values extends Record<string, string>>(
 			savedFlash = true;
 			return;
 		}
-		if (result.field) serverErrors = { [result.field]: result.message };
-		else formError = result.message;
+		if (outcome.field) serverErrors = { [outcome.field]: outcome.message };
+		else formError = outcome.message;
 	}
 
 	return {

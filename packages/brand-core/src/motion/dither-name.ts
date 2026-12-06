@@ -58,11 +58,13 @@ function layoutDither(state: DitherState) {
   state.cover = new Float32Array(state.cols * state.rows)
   state.mark = new Float32Array(state.cols * state.rows)
   for (let i = 0; i < state.cols * state.rows; i++) {
-    state.cover[i] = data[i * 4] / 255
-    state.mark[i] = data[i * 4 + 1] / 255
+    state.cover[i] = (data[i * 4] ?? 0) / 255
+    state.mark[i] = (data[i * 4 + 1] ?? 0) / 255
   }
   drawDither(state)
 }
+
+const numAt = (arr: ArrayLike<number>, i: number): number => arr[i] ?? 0
 
 function drawDither(state: DitherState) {
   const { ctx, size, cols, rows, cover, mark, colors, t, pointer, w, h } = state
@@ -72,38 +74,36 @@ function drawDither(state: DitherState) {
     const fall = 1 - Math.pow(y / rows, 1.6) * 0.75
     for (let x = 0; x < cols; x++) {
       const i = y * cols + x
-      const c = cover[i]
-      const q = mark[i]
-      const th = bayer[(y % 4) * 4 + (x % 4)]
+      const c = numAt(cover, i)
+      const q = numAt(mark, i)
+      const th = numAt(bayer, (y % 4) * 4 + (x % 4))
       const ox = fbm(x * 0.045 + t * 0.18, y * 0.09 - t * 0.05)
       let boost = 0
       if (pointer) {
         const d = Math.hypot(x * size - pointer.x, y * size - pointer.y)
         boost = Math.max(0, 1 - d / 150) * pointer.k
       }
-      if (q > 0.05) {
-        if (q * (0.55 + fall * 0.45) + boost * 0.4 > th * 0.9) {
-          ctx.globalAlpha = 0.95
-          ctx.fillStyle = colors.fresh
-          ctx.fillRect(x * size, y * size, size - gap, size - gap)
-        }
+      if (q > 0.05 && q * (0.55 + fall * 0.45) + boost * 0.4 > th * 0.9) {
+        ctx.globalAlpha = 0.95
+        ctx.fillStyle = colors.fresh
+        ctx.fillRect(x * size, y * size, size - gap, size - gap)
         continue
       }
-      if (c > 0.02) {
-        const rusty = ox + boost * 0.6 > 0.53
-        const tone = c * (0.28 + fall * 0.6) * (0.55 + ox * 0.7) + boost * 0.55
-        if (tone > th) {
-          ctx.globalAlpha = rusty ? 0.92 : 0.5 + ox * 0.35
-          ctx.fillStyle = rusty ? colors.fresh : colors.light
-          ctx.fillRect(x * size, y * size, size - gap, size - gap)
-        }
-      } else {
-        const n = hash(x, y + 97)
-        if (n > 0.985 - boost * 0.08 && ox > 0.5) {
-          ctx.globalAlpha = 0.28 + boost * 0.5
-          ctx.fillStyle = colors.fresh
-          ctx.fillRect(x * size, y * size, size - gap, size - gap)
-        }
+      if (q > 0.05) continue
+      const rusty = ox + boost * 0.6 > 0.53
+      const tone = c * (0.28 + fall * 0.6) * (0.55 + ox * 0.7) + boost * 0.55
+      if (c > 0.02 && tone > th) {
+        ctx.globalAlpha = rusty ? 0.92 : 0.5 + ox * 0.35
+        ctx.fillStyle = rusty ? colors.fresh : colors.light
+        ctx.fillRect(x * size, y * size, size - gap, size - gap)
+        continue
+      }
+      if (c > 0.02) continue
+      const n = hash(x, y + 97)
+      if (n > 0.985 - boost * 0.08 && ox > 0.5) {
+        ctx.globalAlpha = 0.28 + boost * 0.5
+        ctx.fillStyle = colors.fresh
+        ctx.fillRect(x * size, y * size, size - gap, size - gap)
       }
     }
   }

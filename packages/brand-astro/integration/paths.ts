@@ -23,7 +23,7 @@ function packageRoot(file: string, name: string) {
 }
 
 export function readJson(file: string): PackageJson {
-  return JSON.parse(readFileSync(file, "utf8"));
+  return JSON.parse(readFileSync(file, "utf8")) as PackageJson;
 }
 
 export function sitePackage(root: string): PackageJson | null {

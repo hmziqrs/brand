@@ -44,17 +44,20 @@ if (flag("still")) {
   } catch {
     last = undefined
   }
+  const keepUnchanged = (id: string, out: string) => {
+    const entry = last?.files?.find((file: { path: string }) => file.path === `${id}.mp4`)
+    const recorded = last?.settings?.compositions?.[id]
+    if (!entry || !recorded || !existsSync(out) || sha256(readFileSync(out)) !== entry.sha256) {
+      throw new Error(`${id}.mp4 was neither rendered this run nor unchanged since the last manifest — run a full bun run render:video`)
+    }
+    settings.compositions[id] = recorded
+    files.push(entry)
+    console.log(`kept ${id}.mp4 from the last manifest (${entry.bytes} bytes)`)
+  }
   for (const id of compositions) {
     const out = join(exportsDir, `${id}.mp4`)
     if (!wanted.includes(id)) {
-      const entry = last?.files?.find((file: { path: string }) => file.path === `${id}.mp4`)
-      const recorded = last?.settings?.compositions?.[id]
-      if (!entry || !recorded || !existsSync(out) || sha256(readFileSync(out)) !== entry.sha256) {
-        throw new Error(`${id}.mp4 was neither rendered this run nor unchanged since the last manifest — run a full bun run render:video`)
-      }
-      settings.compositions[id] = recorded
-      files.push(entry)
-      console.log(`kept ${id}.mp4 from the last manifest (${entry.bytes} bytes)`)
+      keepUnchanged(id, out)
       continue
     }
     const composition = await selectComposition({ serveUrl, id })

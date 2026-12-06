@@ -48,33 +48,52 @@ function football() {
   const near = ico.map((a, i) => ico.flatMap((b, j) => (j !== i && a.distanceTo(b) < 2.01 ? [j] : [])))
   const corners: Vector3[] = []
   const found = new Map<string, number>()
-  near.forEach((js, i) => js.forEach((j) => found.set(`${i},${j}`, corners.push(ico[i].clone().multiplyScalar(2).add(ico[j]).normalize()) - 1)))
+  near.forEach((js, i) => {
+    const vi = ico[i]
+    if (!vi) return
+    js.forEach((j) => {
+      const vj = ico[j]
+      if (vj) found.set(`${i},${j}`, corners.push(vi.clone().multiplyScalar(2).add(vj).normalize()) - 1)
+    })
+  })
   const at = (i: number, j: number) => {
     const id = found.get(`${i},${j}`)
     if (id === undefined) throw new Error("Lattice corner is missing.")
     return id
   }
   const faces: number[][] = []
-  for (let a = 0; a < 12; a++)
-    for (const b of near[a])
-      for (const c of near[b]) if (a < b && b < c && near[a].includes(c)) faces.push([at(a, b), at(b, a), at(b, c), at(c, b), at(c, a), at(a, c)])
+  const addHexFaces = (a: number, b: number) => {
+    const nearA = near[a] ?? []
+    for (const c of near[b] ?? []) if (b < c && nearA.includes(c)) faces.push([at(a, b), at(b, a), at(b, c), at(c, b), at(c, a), at(a, c)])
+  }
+  for (let a = 0; a < 12; a++) for (const b of near[a] ?? []) if (a < b) addHexFaces(a, b)
   for (let a = 0; a < 12; a++) {
-    const ring = [near[a][0]]
+    const nearA = near[a] ?? []
+    const first = nearA[0]
+    if (first === undefined) throw new Error("Lattice face is empty.")
+    const ring = [first]
     while (ring.length < 5) {
-      const next = near[a].find((b) => !ring.includes(b) && near[b].includes(ring[ring.length - 1]))
+      const last = ring[ring.length - 1]
+      const next = nearA.find((b) => !ring.includes(b) && last !== undefined && (near[b]?.includes(last) ?? false))
       if (next === undefined) throw new Error("Lattice face is open.")
       ring.push(next)
     }
     faces.push(ring.map((b) => at(a, b)))
   }
   const planes = faces.map((ids) => {
-    const middle = ids.reduce((sum, id) => sum.add(corners[id]), new Vector3()).divideScalar(ids.length)
+    const middle = ids
+      .reduce((sum, id) => {
+        const corner = corners[id]
+        return corner ? sum.add(corner) : sum
+      }, new Vector3())
+      .divideScalar(ids.length)
     return { normal: middle.clone().normalize(), distance: middle.length() }
   })
   const sides = new Map<string, { a: number; b: number; faces: number[] }>()
   faces.forEach((ids, f) =>
     ids.forEach((a, k) => {
       const b = ids[(k + 1) % ids.length]
+      if (b === undefined) return
       const key = a < b ? `${a},${b}` : `${b},${a}`
       if (!sides.has(key)) sides.set(key, { a, b, faces: [] })
       sides.get(key)?.faces.push(f)
@@ -96,12 +115,12 @@ function sites(radius: number, offsets: Vector3[]) {
   const seen = new Set<string>()
   const found: Vector3[] = []
   const n = Math.ceil(radius) + 1
+  const addCell = (i: number, j: number, k: number) => {
+    for (const offset of offsets) addSite(new Vector3().addScaledVector(A1, i).addScaledVector(A2, j).addScaledVector(A3, k).add(offset), radius, seen, found)
+  }
   for (let i = -n - 2; i <= n + 2; i++)
     for (let j = -n - 2; j <= n + 2; j++)
-      for (let k = -n; k <= n; k++)
-        for (const offset of offsets) {
-          addSite(new Vector3().addScaledVector(A1, i).addScaledVector(A2, j).addScaledVector(A3, k).add(offset), radius, seen, found)
-        }
+      for (let k = -n; k <= n; k++) addCell(i, j, k)
   return found
 }
 
@@ -140,7 +159,9 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
   scene.add(ball)
   if (s.bonds > 0) ball.add(new LineSegments2(new LineSegmentsGeometry().setPositions(bonds.map((v) => v * s.spacing)), line("ink", s.bonds, s.bondTone)))
   if (s.cell > 0) {
-    const all = new Float32Array(cell.edges.flatMap(({ a, b }) => [...cell.corners[a].toArray(), ...cell.corners[b].toArray()].map((v) => v * outer)))
+    const all = new Float32Array(
+      cell.edges.flatMap(({ a, b }) => [...(cell.corners[a]?.toArray() ?? [0, 0, 0]), ...(cell.corners[b]?.toArray() ?? [0, 0, 0])].map((v) => v * outer)),
+    )
     const edge = (n: number) => all.subarray(n * 6, n * 6 + 6)
     const nearLines = new LineSegments2(new LineSegmentsGeometry().setPositions(all.slice()), line("ink", s.cell, s.cellTone))
     const farLines = new LineSegments2(new LineSegmentsGeometry().setPositions(all.slice()), line("ink", s.cell * 0.7, s.cellBack))

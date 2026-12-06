@@ -22,8 +22,8 @@ export function mountBooks(root: ParentNode = document) {
     const cube = host.querySelector<HTMLElement>("[data-book-cube]")
     const shadow = host.querySelector<HTMLElement>("[data-book-shadow]")
     if (!cube) continue
-    const rest = (host.dataset.rest ?? "").split(",").map(Number)
-    const resting: [number, number] = rest.length === 2 && rest.every(Number.isFinite) ? [rest[0], rest[1]] : [bookRest[0], bookRest[1]]
+    const [rx, ry] = (host.dataset.rest ?? "").split(",").map(Number)
+    const resting: [number, number] = rx !== undefined && ry !== undefined && Number.isFinite(rx) && Number.isFinite(ry) ? [rx, ry] : [bookRest[0], bookRest[1]]
     let live: { rx: number; ry: number } | null = null
     const apply = () => {
       const pose = bookPose(live, host.getAttribute("aria-pressed") === "true", resting)

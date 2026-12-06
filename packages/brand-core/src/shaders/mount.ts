@@ -69,6 +69,7 @@ function pauseUi(button: HTMLButtonElement | null, paused: boolean) {
 
 function swapPosterFor(shader: ShaderRoot, image: HTMLImageElement | null, posters: Posters) {
   const look = shaderLooks.find((entry) => entry.id === shader.dataset.preset) ?? shaderLooks[0]
+  if (!look) return
   const next = posters[look.id]
   shader.dataset.posterPreset = look.id
   if (!next) return
@@ -114,6 +115,7 @@ async function startShader(
     return await mountShader(canvas, initial, signal, fail, onTime)
   } catch (error) {
     fail(detail(error, "GPU unavailable. Showing the preset snapshot."))
+    return undefined
   }
 }
 
@@ -122,19 +124,20 @@ function initialOptions(renderOptions: () => ShaderRenderOptions, fail: (text: s
     return renderOptions()
   } catch (error) {
     fail(detail(error, "Invalid shader recipe."))
+    return undefined
   }
 }
 
 function autoStart(shader: ShaderRoot, canvas: HTMLCanvasElement | null, report: (status: ShaderStatus, text: string) => void, start: () => void): IntersectionObserver | undefined {
   if (shader.dataset.rendering === "image") {
     report("ready", "Static image. No shader device or animation loop.")
-    return
+    return undefined
   }
-  if (!canvas) return
+  if (!canvas) return undefined
   report("loading", "Waiting for the shader preview to enter view.")
   if (shader.dataset.loading === "eager") {
     start()
-    return
+    return undefined
   }
   const observer = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return

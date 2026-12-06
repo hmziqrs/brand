@@ -21,7 +21,7 @@
 	});
 
 	const current = $derived(picked || all);
-	const groups = $derived([all, ...new Set(items.map((p) => p.group).filter((g): g is string => !!g))]);
+	const groups = $derived([all, ...new Set(items.map((p) => p.group).filter((g): g is string => Boolean(g)))]);
 	const shown = $derived(current === all ? items : items.filter((p) => p.group === current));
 	const count = (g: string) => (g === all ? items.length : items.filter((p) => p.group === g).length);
 </script>

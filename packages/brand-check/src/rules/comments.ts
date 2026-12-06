@@ -8,7 +8,7 @@ const deprecated = /^@deprecated(?:\s+[\s\S]*\S)?$/
 
 function exportFollows(source: string, from: number) {
   let i = from
-  while (i < source.length && /\s/.test(source[i])) i++
+  while (i < source.length && /\s/.test(source[i] ?? "")) i++
   return source.startsWith("export", i)
 }
 

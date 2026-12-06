@@ -50,7 +50,7 @@ const cta = ctaProp === false ? undefined : (ctaProp ?? fromConfig);
 
 const based = linksProp === undefined;
 const matches = (item: Pick<NavItem, "href" | "match">) => config.isCurrent(item, currentPath) || isCurrent(item, currentPath, "/");
-const resolve = (href: string | undefined) => (href && based ? config.link(href) : href);
+const resolve = (target: string | undefined) => (target && based ? config.link(target) : target);
 const links: MenuItem[] = (linksProp ?? config.nav).map((item) => {
   const children = item.children?.map((child) => ({ ...child, href: resolve(child.href) ?? child.href, current: matches(child) }));
   return {

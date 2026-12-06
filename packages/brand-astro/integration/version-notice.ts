@@ -7,7 +7,10 @@ const parts = (version: string): number[] => version.split(/[.-]/).slice(0, 3).m
 
 export function compareVersions(a: string, b: string) {
   const [x, y] = [parts(a), parts(b)];
-  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  for (let i = 0; i < 3; i++) {
+    const diff = (x[i] ?? 0) - (y[i] ?? 0);
+    if (diff !== 0) return diff;
+  }
   return 0;
 }
 

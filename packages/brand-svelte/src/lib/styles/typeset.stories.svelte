@@ -54,7 +54,7 @@
 		if (!existing) throw new Error('the existing chat block is missing')
 		const presentation = presentationOf(existing)
 		const button = [...canvasElement.querySelectorAll('button')].find(
-			(button) => button.textContent === 'Continue response'
+			(el) => el.textContent === 'Continue response'
 		)
 		if (!(button instanceof HTMLButtonElement)) throw new Error('the continue button is missing')
 		button.click()

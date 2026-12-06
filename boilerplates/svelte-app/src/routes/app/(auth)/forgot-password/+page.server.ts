@@ -1,3 +1,4 @@
+import type { Actions } from './$types';
 import { fail } from '@sveltejs/kit';
 import { forgotPasswordSchema } from '#lib/auth-schemas.js';
 import { invalid } from '#lib/auth-form.svelte.js';
@@ -11,4 +12,4 @@ export const actions = {
 		}
 		return { form: { ok: true }, values: { email: parsed.data.email } };
 	},
-};
+} satisfies Actions;

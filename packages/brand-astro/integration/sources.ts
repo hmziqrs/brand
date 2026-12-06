@@ -72,7 +72,7 @@ export function sourcesPlugin({ state, srcDir, command }: { state: SourcesState;
         try {
           state.write();
         } catch (error) {
-          server.config.logger.warn(`[brand] could not rescan kit sources: ${error instanceof Error ? error.message : error}`);
+          server.config.logger.warn(`[brand] could not rescan kit sources: ${error instanceof Error ? error.message : String(error)}`);
         }
       };
       server.watcher.on("add", rescan);

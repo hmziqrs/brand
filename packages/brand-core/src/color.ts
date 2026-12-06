@@ -52,7 +52,7 @@ export function parseColor(value: string): Color | null {
     return { rgb: labToRgb(oklchToLab(l, Number(ok[3]), Number(ok[4]))), alpha }
   }
   const hex = v.match(/^#([0-9a-f]{6})$/i)
-  if (hex) {
+  if (hex?.[1]) {
     const n = parseInt(hex[1], 16)
     return { rgb: [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255], alpha: 1 }
   }
@@ -60,7 +60,9 @@ export function parseColor(value: string): Color | null {
 }
 
 export function over(top: Color, bottom: Rgb): Rgb {
-  return top.rgb.map((v, i) => v * top.alpha + bottom[i] * (1 - top.alpha)) as Rgb
+  const a = top.alpha
+  const b = 1 - a
+  return [top.rgb[0] * a + bottom[0] * b, top.rgb[1] * a + bottom[1] * b, top.rgb[2] * a + bottom[2] * b]
 }
 
 function luminance([r, g, b]: Rgb) {
@@ -69,7 +71,10 @@ function luminance([r, g, b]: Rgb) {
 }
 
 export function contrast(a: Rgb, b: Rgb) {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  const la = luminance(a)
+  const lb = luminance(b)
+  const hi = Math.max(la, lb)
+  const lo = Math.min(la, lb)
   return (hi + 0.05) / (lo + 0.05)
 }
 
@@ -83,25 +88,32 @@ export function svgPaint(c: Color, as: "fill" | "stroke" = "fill"): string {
   return `${as}="${hex}" ${as}-opacity="${Number(c.alpha.toFixed(3))}"`
 }
 
+function applyDecls(body: string, targets: Tokens[]) {
+  for (const decl of body.split(";")) {
+    const m = decl.match(/^\s*(--[\w-]+)\s*:\s*([\s\S]+?)\s*$/)
+    const prop = m?.[1]
+    const val = m?.[2]
+    if (!prop || val === undefined) continue
+    for (const target of targets) target[prop] = val
+  }
+}
+
 export function readTheme(css: string): Theme {
   const light: Tokens = {}
   const dark: Tokens = {}
   const bands: Record<Band, Tokens> = {}
   const source = css.replace(/\/\*[\s\S]*?\*\//g, "")
-  for (const [, head, body] of source.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+  for (const [, head = "", body = ""] of source.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
     const parts = head.split(";")
-    const selectors = parts[parts.length - 1].split(",").map((s) => s.trim())
+    const selectors = (parts[parts.length - 1] ?? "").split(",").map((s) => s.trim())
     const isRoot = selectors.includes(":root")
     const isDark = selectors.includes(".dark")
     const band = selectors.find((s) => /^\.band-[\w-]+$/.test(s))?.slice(1)
-    if (!isRoot && !isDark && !band) continue
-    for (const decl of body.split(";")) {
-      const m = decl.match(/^\s*(--[\w-]+)\s*:\s*([\s\S]+?)\s*$/)
-      if (!m) continue
-      if (isRoot) light[m[1]] = m[2]
-      if (isRoot || isDark) dark[m[1]] = m[2]
-      if (band) (bands[band] ??= {})[m[1]] = m[2]
-    }
+    const targets: Tokens[] = []
+    if (isRoot) targets.push(light)
+    if (isRoot || isDark) targets.push(dark)
+    if (band) targets.push((bands[band] ??= {}))
+    if (targets.length) applyDecls(body, targets)
   }
   return { light, dark, bands }
 }
@@ -119,7 +131,7 @@ export function resolve(tokens: Tokens, name: string, seen = new Set<string>()):
   if (seen.has(key)) throw new Error(`theme.css: ${key} refers to itself`)
   seen.add(key)
   const ref = value.match(/^var\(\s*(--[\w-]+)\s*(?:,[^)]*)?\)$/)
-  return ref ? resolve(tokens, ref[1], seen) : value
+  return ref?.[1] ? resolve(tokens, ref[1], seen) : value
 }
 
 function lab(tokens: Tokens, name: string): Lab {
@@ -134,14 +146,15 @@ const mix = /^color-mix\(\s*in oklab\s*,\s*var\((--[\w-]+)\)\s+([\d.]+)%\s*,\s*(
 export function color(tokens: Tokens, name: string): Color {
   const value = resolve(tokens, name)
   const m = value.match(mix)
-  if (m) {
+  if (m?.[1] && m[2]) {
     const t = Number(m[2]) / 100
     if (!m[3]) {
       const top = color(tokens, m[1])
       return { rgb: top.rgb, alpha: top.alpha * t }
     }
-    const [a, b] = [lab(tokens, m[1]), lab(tokens, m[3])]
-    return { rgb: labToRgb(a.map((v, i) => v * t + b[i] * (1 - t)) as Lab), alpha: 1 }
+    const a = lab(tokens, m[1])
+    const b = lab(tokens, m[3])
+    return { rgb: labToRgb([a[0] * t + b[0] * (1 - t), a[1] * t + b[1] * (1 - t), a[2] * t + b[2] * (1 - t)]), alpha: 1 }
   }
   const parsed = parseColor(value)
   if (!parsed) throw new Error(`Can't read --${name}: ${value}`)
@@ -158,7 +171,7 @@ type Pair = {
   min: number
 }
 
-const title = (s: string) => s[0].toUpperCase() + s.slice(1)
+const title = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1)
 
 const inks: Partial<Record<Hue, string>> = { orange: "orange-ink" }
 

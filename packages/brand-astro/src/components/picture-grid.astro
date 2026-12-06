@@ -7,7 +7,7 @@ import PictureCard from "./picture-card.astro";
 type Props = Root<"div", PictureGridProps>;
 
 const { items, href = "#", filter, all = "All", class: className, ...rest } = Astro.props;
-const groups = [all, ...new Set(items.map((p) => p.group).filter((g): g is string => !!g))];
+const groups = [all, ...new Set(items.map((p) => p.group).filter((g): g is string => Boolean(g)))];
 const count = (g: string) => (g === all ? items.length : items.filter((p) => p.group === g).length);
 ---
 

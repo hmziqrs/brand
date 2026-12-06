@@ -19,7 +19,11 @@ type AstroItem = {
 
 function resolveArg(index: number): string {
   const value = process.argv[index + 1];
-  return value?.startsWith("/") ? value : join(root, value);
+  if (!value) {
+    console.error("Missing value for --out");
+    process.exit(1);
+  }
+  return value.startsWith("/") ? value : join(root, value);
 }
 
 rmSync(out, { recursive: true, force: true });

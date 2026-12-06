@@ -22,18 +22,19 @@ const MAX_RATIO = 0.02;
 const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
 const names = process.argv.slice(2).map((arg) => {
-  const name = Object.keys(fixtures).find((key) => key.toLowerCase() === arg.toLowerCase());
-  if (!name) {
+  const entry = Object.entries(fixtures).find(([key]) => key.toLowerCase() === arg.toLowerCase());
+  if (!entry) {
     console.error(`No fixture "${arg}" in packages/brand-roster/markup-fixtures.json.`);
     process.exit(1);
   }
-  if (fixtures[name].skip) {
-    console.error(`${name} is skipped in packages/brand-roster/markup-fixtures.json: ${fixtures[name].skip}`);
+  const [name, fixture] = entry;
+  if (fixture.skip) {
+    console.error(`${name} is skipped in packages/brand-roster/markup-fixtures.json: ${fixture.skip}`);
     process.exit(1);
   }
   return name;
 });
-const subjects = names.length ? names : Object.keys(fixtures).filter((name) => !fixtures[name].skip && fixtures[name].visual !== false);
+const subjects = names.length ? names : Object.entries(fixtures).filter(([, fixture]) => !fixture.skip && fixture.visual !== false).map(([name]) => name);
 
 async function reachable(url: string): Promise<boolean> {
   try {

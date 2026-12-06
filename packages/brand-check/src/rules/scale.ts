@@ -63,24 +63,24 @@ function utilityOf(token: string) {
   return token.slice(cut + 1).replace(/^!/, "").replace(/!$/, "")
 }
 
-const scaleVerdict = (message: string) => ({ rule: "scale" as const, message })
+const scaleVerdict = (msg: string) => ({ rule: "scale" as const, message: msg })
 const namesVerdict = { rule: "scale-names" as const, message: messages.names }
 
 function typeVerdict(u: string) {
-  const size = u.match(arbitrarySize)
-  if (size) return colorValue.test(size[1]) || !/\d/.test(size[1]) || geometry(size[1]) ? null : scaleVerdict(messages.type)
+  const size = u.match(arbitrarySize)?.[1]
+  if (size !== undefined) return colorValue.test(size) || !/\d/.test(size) || geometry(size) ? null : scaleVerdict(messages.type)
   if (leading.test(u)) return u === "leading-none" ? null : scaleVerdict(messages.leading)
   if (tracking.test(u)) return scaleVerdict(messages.tracking)
   if (weight.test(u)) return scaleVerdict(messages.weight)
   if (font.test(u) && !brandFont.test(u)) return scaleVerdict(messages.family)
-  const typed = u.match(typeProperty)
-  if (typed) return geometry(typed[1]) ? null : scaleVerdict(messages.type)
+  const typed = u.match(typeProperty)?.[1]
+  if (typed !== undefined) return geometry(typed) ? null : scaleVerdict(messages.type)
   return undefined
 }
 
 function spacingVerdict(u: string) {
-  const step = u.match(spacing)
-  if (step) return steps.has(step[1]) ? null : scaleVerdict(message)
+  const step = u.match(spacing)?.[1]
+  if (step !== undefined) return steps.has(step) ? null : scaleVerdict(message)
   if (paddingPx.test(u)) return scaleVerdict(messages.padding)
   if (namedSize.test(u)) return scaleVerdict(messages.type)
   return typeVerdict(u)
@@ -88,10 +88,10 @@ function spacingVerdict(u: string) {
 
 function radiusVerdict(u: string, strong: boolean) {
   if (bareRadius.test(u)) return strong ? scaleVerdict(messages.radius) : null
-  const radius = u.match(arbitraryRadius)
-  if (radius) {
-    if (/^(?:inherit|[\d.]+%|[\d.]+em)$/.test(radius[1]) || roleRadius.test(radius[1])) return null
-    return stockRadius.test(radius[1]) && !/var\(--radius\)/.test(radius[1]) ? namesVerdict : scaleVerdict(messages.radius)
+  const radius = u.match(arbitraryRadius)?.[1]
+  if (radius !== undefined) {
+    if (/^(?:inherit|[\d.]+%|[\d.]+em)$/.test(radius) || roleRadius.test(radius)) return null
+    return stockRadius.test(radius) && !/var\(--radius\)/.test(radius) ? namesVerdict : scaleVerdict(messages.radius)
   }
   if (namedRadius.test(u)) return namesVerdict
   if (roundedAny.test(u) && !radiusRole.test(u)) return scaleVerdict(messages.radius)
@@ -110,7 +110,8 @@ function shapeVerdict(u: string) {
   const shape = u.match(shapeProperty)
   if (!shape) return undefined
   if (shape[1] === "box-shadow") return scaleVerdict(messages.shadow)
-  return geometry(shape[2]) || roleRadius.test(shape[2]) ? null : scaleVerdict(messages.radius)
+  const val = shape[2] ?? ""
+  return geometry(val) || roleRadius.test(val) ? null : scaleVerdict(messages.radius)
 }
 
 function judge(u: string, strong: boolean): { rule: "scale" | "scale-names"; message: string } | null {
@@ -144,31 +145,38 @@ function scanTokens(file: string, source: string): Finding[] {
   return found
 }
 
+function scanPart(file: string, source: string, part: { at: number; text: string }, strong: boolean): Finding[] {
+  const found: Finding[] = []
+  for (const m of part.text.matchAll(/\S+/g)) {
+    const utility = utilityOf(m[0])
+    const verdict = judge(utility, strong)
+    if (verdict) found.push({ ...verdict, file, line: lineAt(source, part.at + (m.index ?? 0)), snippet: utility })
+  }
+  return found
+}
+
 function scanClassLists(file: string, source: string, text: string): Finding[] {
   const found: Finding[] = []
   for (const list of classLists(text, { calls: ["cn", "clsx", "cx", "twMerge", "twJoin", "tv"] })) {
     if (list.kind === "literal" && !looksLikeClasses(list.text)) continue
     const strong = list.kind !== "literal"
-    for (const part of list.parts) {
-      for (const m of part.text.matchAll(/\S+/g)) {
-        const utility = utilityOf(m[0])
-        const verdict = judge(utility, strong)
-        if (verdict) found.push({ ...verdict, file, line: lineAt(source, part.at + (m.index ?? 0)), snippet: utility })
-      }
-    }
+    for (const part of list.parts) found.push(...scanPart(file, source, part, strong))
   }
   return found
 }
 
 function scanCssBlocks(file: string, source: string, text: string, css: boolean): Finding[] {
   const found: Finding[] = []
-  const blocks = css ? [{ at: 0, body: text }] : [...text.matchAll(style)].map((m) => ({ at: (m.index ?? 0) + m[0].indexOf(m[1]), body: m[1] }))
+  const blocks = css ? [{ at: 0, body: text }] : [...text.matchAll(style)].map((m) => {
+    const body = m[1] ?? ""
+    return { at: (m.index ?? 0) + m[0].indexOf(body), body }
+  })
   for (const { at, body } of blocks) {
     for (const m of body.matchAll(declaration)) {
-      const value = m[2].replace(/\s*!important\s*$/, "").trim()
+      const value = (m[2] ?? "").replace(/\s*!important\s*$/, "").trim()
       const shadow = m[1] === "box-shadow"
       if (shadow ? shadowPasses(value) : radiusPasses(value)) continue
-      found.push({ rule: "scale", file, line: lineAt(source, at + (m.index ?? 0)), message: shadow ? messages.shadow : messages.radius, snippet: `${m[1]}: ${value}` })
+      found.push({ rule: "scale", file, line: lineAt(source, at + (m.index ?? 0)), message: shadow ? messages.shadow : messages.radius, snippet: `${m[1] ?? ""}: ${value}` })
     }
   }
   return found
@@ -178,10 +186,10 @@ function scanTypeRegions(file: string, source: string, text: string): Finding[] 
   const found: Finding[] = []
   for (const { at, body } of cssRegions(file, text)) {
     for (const m of body.matchAll(typeDeclaration)) {
-      const value = m[2].replace(/\s*!important\s*$/, "").trim()
-      const weight = m[1] === "font-weight"
-      if (weight ? brandWeight.test(value) : geometry(value) || !fixedSize.test(value)) continue
-      found.push({ rule: "scale", file, line: lineAt(source, at + (m.index ?? 0)), message: weight ? messages.weight : messages.type, snippet: `${m[1]}: ${value}` })
+      const value = (m[2] ?? "").replace(/\s*!important\s*$/, "").trim()
+      const isWeight = m[1] === "font-weight"
+      if (isWeight ? brandWeight.test(value) : geometry(value) || !fixedSize.test(value)) continue
+      found.push({ rule: "scale", file, line: lineAt(source, at + (m.index ?? 0)), message: isWeight ? messages.weight : messages.type, snippet: `${m[1] ?? ""}: ${value}` })
     }
   }
   return found

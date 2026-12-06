@@ -196,10 +196,11 @@ class CommentTokenizer {
         operand = this.word(limit)
         continue
       }
-      depth += nesting(c)
+      const ch = c ?? ""
+      depth += nesting(ch)
       this.i++
       if (depth < 0 && until === "brace") return
-      operand = operandAfter(c, operand)
+      operand = operandAfter(ch, operand)
     }
   }
 

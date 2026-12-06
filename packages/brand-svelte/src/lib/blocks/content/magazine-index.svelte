@@ -45,9 +45,9 @@
 		}),
 	);
 	const shelf: TopicShelf[] = $derived(
-		topics.map((t) => {
-			const mine = posts.filter((p) => p.topic === t);
-			return { topic: t, count: mine.length, minutes: mine.reduce((sum, p) => sum + (p.minutes ?? 0), 0), latest: mine[0]?.title };
+		topics.map((name) => {
+			const mine = posts.filter((p) => p.topic === name);
+			return { topic: name, count: mine.length, minutes: mine.reduce((sum, p) => sum + (p.minutes ?? 0), 0), latest: mine[0]?.title };
 		}),
 	);
 	const parts = $derived.by(() => {

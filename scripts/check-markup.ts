@@ -93,10 +93,12 @@ function withFunctions(sources: Record<string, string>): Record<string, unknown>
 function lineDiff(svelte: string[], astro: string[]): string[] {
 	const n = svelte.length;
 	const m = astro.length;
-	const lcs = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+	const stride = m + 1;
+	const lcs = new Uint32Array((n + 1) * stride);
+	const cell = (r: number, c: number): number => lcs[r * stride + c] ?? 0;
 	for (let i = n - 1; i >= 0; i--)
 		for (let j = m - 1; j >= 0; j--)
-			lcs[i][j] = svelte[i] === astro[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+			lcs[i * stride + j] = svelte[i] === astro[j] ? cell(i + 1, j + 1) + 1 : Math.max(cell(i + 1, j), cell(i, j + 1));
 	const lines: string[] = [];
 	let i = 0;
 	let j = 0;
@@ -104,7 +106,7 @@ function lineDiff(svelte: string[], astro: string[]): string[] {
 		if (i < n && j < m && svelte[i] === astro[j]) {
 			i++;
 			j++;
-		} else if (j < m && (i >= n || lcs[i][j + 1] >= lcs[i + 1][j])) {
+		} else if (j < m && (i >= n || cell(i, j + 1) >= cell(i + 1, j))) {
 			lines.push(`+ astro ${astro[j++]}`);
 		} else {
 			lines.push(`- svelte ${svelte[i++]}`);

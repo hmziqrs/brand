@@ -21,4 +21,4 @@ export const brandMaterials = [
 
 export type BrandMaterial = (typeof brandMaterials)[number]
 
-export const materialFor = (seed: string): BrandMaterial => brandMaterials[Math.floor(rng(hash(seed) + 97)() * brandMaterials.length)]
+export const materialFor = (seed: string): BrandMaterial => brandMaterials[Math.floor(rng(hash(seed) + 97)() * brandMaterials.length)] ?? brandMaterials[0]

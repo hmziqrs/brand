@@ -7,6 +7,7 @@ export function flowWires(board: FlowBox, nodes: FlowBox[], head = 22): FlowWire
   for (let i = 0; i < nodes.length - 1; i++) {
     const a = nodes[i]
     const b = nodes[i + 1]
+    if (!a || !b) continue
     if (b.left >= a.right - 4) {
       const x1 = a.right - board.left
       const y1 = a.top - board.top + head

@@ -90,7 +90,7 @@ export function twitterHandle(value: string | undefined | null): string | undefi
     const slash = v.indexOf("/")
     v = slash === -1 ? "" : v.slice(slash + 1)
   }
-  v = v.split(/[/?#]/)[0].replace(/^@/, "").trim()
+  v = (v.split(/[/?#]/)[0] ?? "").replace(/^@/, "").trim()
   return v ? `@${v}` : undefined
 }
 
@@ -105,8 +105,8 @@ const imageTypes: Record<string, string> = {
 }
 
 export function imageType(src: string): string | undefined {
-  const ext = src.split(/[?#]/)[0].match(/\.([a-z\d]+)$/i)
-  return ext ? imageTypes[ext[1].toLowerCase()] : undefined
+  const ext = (src.split(/[?#]/)[0] ?? "").match(/\.([a-z\d]+)$/i)
+  return ext?.[1] ? imageTypes[ext[1].toLowerCase()] : undefined
 }
 
 export function feedList(feeds: { rss?: string; atom?: string; json?: string; title?: string } | undefined): HeadFeed[] {
@@ -197,9 +197,9 @@ function imageTypeOf(image: NonNullable<ReturnType<typeof resolveImage>>): strin
   return pick(image.type, imageType(image.src))
 }
 
-function structured(page: HeadPage) {
+function structured(page: HeadPage): readonly object[] {
   if (page.structuredData === undefined) return []
-  if (Array.isArray(page.structuredData)) return page.structuredData
+  if (Array.isArray(page.structuredData)) return page.structuredData as readonly object[]
   return [page.structuredData]
 }
 

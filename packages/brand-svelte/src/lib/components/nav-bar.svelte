@@ -87,7 +87,7 @@
 	let phone = $state<HTMLDetailsElement | null>(null);
 	let dismissed = $state<string | null>(null);
 	const half = $derived(Math.ceil(links.length / 2));
-	const showBanner = $derived(!!announcement && dismissed !== announcement.text);
+	const showBanner = $derived(Boolean(announcement) && dismissed !== announcement?.text);
 	const poster = $derived(announcement ? (shaderPosters[announcement.preset ?? "copper-sweep"] ?? shaderPosters["copper-sweep"]).src : "");
 
 	$effect(() => {

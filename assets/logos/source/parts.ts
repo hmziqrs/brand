@@ -27,9 +27,9 @@ export function loadIngotTexture(material: string): Promise<IngotTexture> {
     let b = 0
     const n = raw.length / 3
     for (let i = 0; i < raw.length; i += 3) {
-      r += raw[i]
-      g += raw[i + 1]
-      b += raw[i + 2]
+      r += raw[i] ?? 0
+      g += raw[i + 1] ?? 0
+      b += raw[i + 2] ?? 0
     }
     const hex = (v: number) => Math.round(v / n).toString(16).padStart(2, "0")
     return {

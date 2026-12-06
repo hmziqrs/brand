@@ -33,13 +33,13 @@ export const compare = (a: string, b: string): number => {
   if (x[3] === y[3]) return 0
   return x[3] === "" ? 1 : y[3] === "" ? -1 : x[3] < y[3] ? -1 : 1
 }
-const coreVersion = (): string => JSON.parse(readFileSync(join(kit, "packages/brand-core/package.json"), "utf8")).version
+const coreVersion = (): string => (JSON.parse(readFileSync(join(kit, "packages/brand-core/package.json"), "utf8")) as { version: string }).version
 
 export function entries(text: string): { version: string; entry: string }[] {
   const out: { version: string; entry: string }[] = []
   const sections = text.split(/^## /m).slice(1)
   for (const section of sections) {
-    const version = section.split("\n", 1)[0].trim()
+    const version = (section.split("\n", 1)[0] ?? "").trim()
     const body = section.slice(section.indexOf("\n") + 1)
     const items = body.split(/^- /m).slice(1)
     for (const item of items) out.push({ version, entry: item.replace(/^### .*$/gm, "").trim() })
@@ -47,9 +47,9 @@ export function entries(text: string): { version: string; entry: string }[] {
   return out
 }
 
-function showBreaking(tag: string, from: string, to: string, kit: string, shown: Set<string>) {
+function showBreaking(tag: string, from: string, to: string, kitDir: string, shown: Set<string>) {
   for (const name of ["brand-core", "brand-astro", "brand-check", "brand-svelte"]) {
-    const show = spawnSync("git", ["show", `${tag}:packages/${name}/CHANGELOG.md`], { cwd: kit, encoding: "utf8" })
+    const show = spawnSync("git", ["show", `${tag}:packages/${name}/CHANGELOG.md`], { cwd: kitDir, encoding: "utf8" })
     if (show.status !== 0) continue
     for (const { version, entry } of entries(show.stdout)) {
       if (!(compare(version, from) > 0 && compare(version, to) <= 0) || !/(Breaking|Migrate):/.test(entry)) continue

@@ -17,29 +17,33 @@ describe("changeSegments", () => {
 	it("splits bold, code and links, with runs inside bold", () => {
 		expect(changeSegments("**Paths** with `~` now expand.").map((s) => s.kind)).toEqual(["bold", "text", "code", "text"])
 		expect(changeSegments("see [the docs](https://example.com).")[1]).toEqual({ kind: "link", value: "the docs", href: "https://example.com" })
-		expect(changeSegments("**a `b`**")[0].inner?.map((s) => s.kind)).toEqual(["text", "code"])
+		expect(changeSegments("**a `b`**")[0]?.inner?.map((s) => s.kind)).toEqual(["text", "code"])
 	})
 })
 
 describe("narrowReleases", () => {
 	it("keeps the matching changes and drops releases with none", () => {
 		expect(narrowReleases(releases, "Fixed", "").map((r) => r.v)).toEqual(["0.2.0"])
-		expect(narrowReleases(releases, "All", "kimi")[0].groups.map(([k]) => k)).toEqual(["Changed"])
+		expect(narrowReleases(releases, "All", "kimi")[0]?.groups.map(([k]) => k)).toEqual(["Changed"])
 		expect(narrowReleases(releases, "All", "the docs").map((r) => r.v)).toEqual(["0.1.0"])
 	})
 
 	it("keeps the same change objects, so a spot still finds its change", () => {
-		const item = releases[0].groups[1][1][0]
+		const first = releases[0]
+		const item = first?.groups[1]?.[1][0]
+		expect(item).toBeDefined()
 		const [narrow] = narrowReleases(releases, "Changed", "")
-		expect(narrow.groups[0][1][0]).toBe(item)
-		expect(spotFor({ "0.2.0": { Changed: ["alias"] } }, releases[0], "Changed", item)).toBe("alias")
+		expect(narrow?.groups[0]?.[1][0]).toBe(item)
+		if (item) expect(spotFor({ "0.2.0": { Changed: ["alias"] } }, first, "Changed", item)).toBe("alias")
 	})
 })
 
 describe("kindsOf and releaseSummary", () => {
 	it("orders known kinds first and writes the first change plain", () => {
 		expect(kindsOf(releases)).toEqual(["Added", "Changed", "Fixed", "CI"])
-		expect(releaseSummary(releases[0])).toBe("Paths with ~ now expand.")
+		const first = releases[0]
+		expect(first).toBeDefined()
+		if (first) expect(releaseSummary(first)).toBe("Paths with ~ now expand.")
 	})
 })
 

@@ -47,5 +47,5 @@ function nameHash(name: string): number {
 
 export function toneFor(name: string, palette: readonly CategoryTone[] = categoryTones): CategoryTone {
   const tones = palette.length ? palette : categoryTones
-  return tones[nameHash(name) % tones.length]
+  return tones[nameHash(name) % tones.length] ?? "teal"
 }

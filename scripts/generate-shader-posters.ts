@@ -91,8 +91,9 @@ for (const [name, text] of Object.entries(files)) {
 let manifestChanged = false
 for (const entry of manifest.generatedFiles) {
   const name = entry.path.replace(/^packages\/brand-core\//, "")
-  if (!(name in files) || entry.sha256 === sha256(files[name])) continue
-  entry.sha256 = sha256(files[name])
+  const text = files[name]
+  if (text === undefined || entry.sha256 === sha256(text)) continue
+  entry.sha256 = sha256(text)
   manifestChanged = true
 }
 if (manifestChanged) {

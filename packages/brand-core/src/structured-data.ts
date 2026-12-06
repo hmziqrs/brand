@@ -99,7 +99,7 @@ export function webSite(input: WebSiteInput): JsonLd {
 }
 
 export function blogPosting(input: BlogPostingInput): JsonLd {
-  const authors = input.author === undefined ? [] : Array.isArray(input.author) ? input.author : [input.author as PersonInput]
+  const authors: readonly PersonInput[] = input.author === undefined ? [] : Array.isArray(input.author) ? input.author : [input.author as PersonInput]
   return clean({
     "@context": CONTEXT,
     "@type": "BlogPosting",
@@ -110,7 +110,7 @@ export function blogPosting(input: BlogPostingInput): JsonLd {
     image: typeof input.image === "string" ? input.image : input.image ? [...input.image] : undefined,
     datePublished: iso(input.datePublished),
     dateModified: iso(input.dateModified ?? input.datePublished),
-    author: authors.length === 1 ? personNode(authors[0]) : authors.map(personNode),
+    author: authors.length === 1 && authors[0] ? personNode(authors[0]) : authors.map(personNode),
     publisher: input.publisher ? partyNode(input.publisher, input.publisherType) : undefined,
     keywords: input.keywords?.length ? input.keywords.join(", ") : undefined,
     articleSection: input.articleSection,

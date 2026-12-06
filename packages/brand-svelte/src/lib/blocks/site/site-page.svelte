@@ -30,7 +30,7 @@
 			children?: Snippet;
 		} = $props();
 
-	const split = $derived(layout === "split" && !!aside);
+	const split = $derived(layout === "split" && Boolean(aside));
 </script>
 
 <Section data-slot="site-page" data-layout={layout} class={className} {...rest}>

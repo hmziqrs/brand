@@ -47,7 +47,7 @@
         const packets = previewPackets(snapshot.seconds);
         root.querySelectorAll<SVGCircleElement>("[data-live-packet]").forEach((packet) => { const point = packets[Number(packet.dataset.livePacket)]; packet.style.transition = point.reset ? "none" : ""; packet.style.transform = `translate(${point.x}px, ${point.y}px)`; });
         root.querySelectorAll<HTMLElement>("[data-live-row]").forEach((field) => {
-          const row = snapshot.rows.find((row) => row.id === field.dataset.liveRow);
+          const row = snapshot.rows.find((item) => item.id === field.dataset.liveRow);
           if (!row) return;
           field.textContent = snapshot.kind === "sync" && !row.active ? "Syncing" : row.value;
           field.classList.toggle("text-success", row.active);
@@ -61,7 +61,7 @@
             if (retained) return retained;
             const row = document.createElement("li"); row.className = "flex min-w-0 items-center gap-3"; row.dataset.person = person.id;
             const avatar = document.createElement("span"); avatar.className = "relative grid size-8 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium"; avatar.textContent = person.initials;
-            const dot = document.createElement("span"); dot.className = "absolute right-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-card"; avatar.append(dot);
+            const statusDot = document.createElement("span"); statusDot.className = "absolute right-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-card"; avatar.append(statusDot);
             const copy = document.createElement("div"); copy.className = "min-w-0";
             const name = document.createElement("p"); name.className = "truncate text-xs font-medium"; name.textContent = person.name;
             const action = document.createElement("p"); action.className = "truncate text-xs text-muted-foreground"; action.textContent = person.action;

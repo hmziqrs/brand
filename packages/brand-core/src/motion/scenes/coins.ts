@@ -265,9 +265,10 @@ export const coins: SceneBuilder = ({ scene, random, settings }) => {
     made.push(handle)
     return handle
   }
-  const built = layouts[layout]({ make, root, hero: list[pick], others: list.filter((_, i) => i !== pick), random })
+  const hero = list[pick] ?? FALLBACK
+  const built = layouts[layout]({ make, root, hero, others: list.filter((_, i) => i !== pick), random })
   let now = 0
-  let current = list[pick]
+  let current = hero
 
   const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2)
   return {
@@ -292,7 +293,7 @@ export const coins: SceneBuilder = ({ scene, random, settings }) => {
       const nextIcons = (next.icons as string[] | undefined)?.filter(Boolean) ?? []
       const nextLayout = coinLayouts.includes(next.layout as CoinLayout) ? next.layout : "orbit"
       if (nextLayout !== layout || nextIcons.join("|") !== icons.join("|")) return false
-      const to = list[Math.min(Math.max(0, Number(next.pick ?? 0)), list.length - 1)]
+      const to = list[Math.min(Math.max(0, Number(next.pick ?? 0)), list.length - 1)] ?? FALLBACK
       if (to === current) return true
       const from = current
       current = to

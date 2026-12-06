@@ -73,7 +73,7 @@ function implicitRole(tag: string, attrs: Map<string, string>): string | undefin
 
 function roleOf(tag: string, attrs: Map<string, string>): string | undefined {
 	const explicit = attrs.get("role")?.trim().split(/\s+/)[0];
-	return explicit || implicitRole(tag, attrs);
+	return explicit !== undefined && explicit !== "" ? explicit : implicitRole(tag, attrs);
 }
 
 function collapse(text: string): string {
@@ -132,6 +132,6 @@ function visitElement(node: Node, hidden: boolean, out: Lists): void {
 
 export function normalize(html: string): Lists {
 	const out: Lists = { slots: [], roles: [], headings: [], text: [] };
-	visitChildren(parseFragment(html) as unknown as Node, false, out);
+	visitChildren(parseFragment(html), false, out);
 	return out;
 }

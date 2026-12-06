@@ -70,8 +70,9 @@ export function mountVoxelField(canvas: HTMLCanvasElement, { size = 22, reach = 
           const dy = (sy - py) * 1.4
           const f = Math.exp(-(dx * dx + dy * dy) / R2)
           const base = Math.max(0, noise(i * 0.12, j * 0.12, 3) - 0.55) * 30
-          height[q] += (base + f * lift - height[q]) * k
-          const z = height[q]
+          const prev = height[q] ?? 0
+          const z = prev + (base + f * lift - prev) * k
+          height[q] = z
           const heat = Math.min(1, f * 1.25 + z / (lift * 4))
           const y = sy - z
           ctx.beginPath()

@@ -11,7 +11,7 @@ const must = <T>(value: T | null | undefined): T => {
 
 describe("shader recipe imports", () => {
   it("merges partial settings and clamps numeric fields without changing their source", () => {
-    const current = structuredClone(shaderLooks[3]);
+    const current = structuredClone(must(shaderLooks[3]));
     const before = structuredClone(current);
     const next = normalizeShaderRecipe({ a: { scale: 900, seed: -7 }, mix: -.5, blend: 2.7 }, current);
     expect(next.a.scale).toBe(4);
@@ -31,13 +31,14 @@ describe("shader recipe imports", () => {
   });
 
   it("accepts reactive recipe views without retaining mutable layer references", () => {
-    const view = new Proxy(shaderLooks[0], {});
+    const base = must(shaderLooks[0]);
+    const view = new Proxy(base, {});
     const next = normalizeShaderRecipe({ mix: .5 }, view);
     const doc = shaderRecipeDocument(view);
     expect(next.mix).toBe(.5);
-    expect(doc.recipe).toEqual(shaderLooks[0]);
-    expect(next.a).not.toBe(shaderLooks[0].a);
-    expect(doc.recipe.palette).not.toBe(shaderLooks[0].palette);
+    expect(doc.recipe).toEqual(base);
+    expect(next.a).not.toBe(base.a);
+    expect(doc.recipe.palette).not.toBe(base.palette);
   });
 
   it("round-trips every original recipe and preserves the uniform layout", () => {
@@ -85,7 +86,7 @@ describe("shader recipe imports", () => {
 
   it("detects drift in generated poster outputs", () => {
     const root = new URL("../../../", import.meta.url);
-    const manifest = JSON.parse(readFileSync(new URL("packages/brand-core/shader-posters-manifest.json", root), "utf8"));
+    const manifest: { presetIds: string[]; generatedFiles: { path: string; sha256: string }[] } = JSON.parse(readFileSync(new URL("packages/brand-core/shader-posters-manifest.json", root), "utf8"));
     const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
     expect(manifest.presetIds).toEqual(shaderLooks.map(look => look.id));
     expect(manifest.generatedFiles).toHaveLength(shaderLooks.length * 2 + 3);

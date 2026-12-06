@@ -139,7 +139,7 @@ describe("mountEach", () => {
     )
     navigate('<div data-astro-transition-persist="player"><div class="w" id="kept"></div></div>')
     expect(unmounted).toEqual(["dropped"])
-    expect(mount.mock.calls.map((c) => c[0])).toEqual(["kept", "dropped"])
+    expect(mount.mock.calls.map((c) => String(c[0]))).toEqual(["kept", "dropped"])
     expect(document.getElementById("kept")).not.toBeNull()
   })
 

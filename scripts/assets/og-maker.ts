@@ -50,8 +50,8 @@ function card(q: URLSearchParams): Buffer {
   return signedCard(ctx, page, {
     ...sizes.blogOg,
     site: blogSite,
-    title: q.get("title") || settings.samplePost.title,
-    date: q.get("date") || settings.samplePost.date,
+    title: q.get("title") ?? settings.samplePost.title,
+    date: q.get("date") ?? settings.samplePost.date,
     pad,
     cover,
   })

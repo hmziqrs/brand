@@ -90,7 +90,7 @@ describe("readTheme", () => {
     const paper = color(tokens, "paper")
     const half = color(tokens, "half")
     expect(half.alpha).toBe(1)
-    half.rgb.forEach((channel, i) => expect(channel).toBeGreaterThan(Math.min(ink.rgb[i], paper.rgb[i])))
+    half.rgb.forEach((channel, i) => expect(channel).toBeGreaterThan(Math.min(ink.rgb[i] ?? 0, paper.rgb[i] ?? 0)))
     const veil = color(tokens, "veil")
     expect(veil.rgb).toEqual(ink.rgb)
     expect(veil.alpha).toBeCloseTo(0.5, 5)
@@ -122,8 +122,8 @@ describe("bands", () => {
       .band-orange { --a: band; --b: only-in-band }
     `
     const theme = readTheme(css)
-    expect(theme.bands["band-orange"]["--a"]).toBe("band")
-    expect(theme.bands["band-orange"]["--b"]).toBe("only-in-band")
+    expect(theme.bands["band-orange"]?.["--a"]).toBe("band")
+    expect(theme.bands["band-orange"]?.["--b"]).toBe("only-in-band")
     expect(theme.light["--a"]).toBe("root")
     expect(theme.dark["--a"]).toBe("root")
     expect(theme.light["--b"]).toBeUndefined()

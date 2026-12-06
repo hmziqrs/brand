@@ -1,3 +1,4 @@
+import type { Actions } from './$types';
 import { fail } from '@sveltejs/kit';
 import { verifyEmailSchema } from '#lib/auth-schemas.js';
 
@@ -17,4 +18,4 @@ export const actions = {
 		}
 		return { form: { ok: true } };
 	},
-};
+} satisfies Actions;

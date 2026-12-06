@@ -7,7 +7,7 @@ const snapshotFile = join(root, "packages/brand-astro/exports.snapshot.txt")
 const update = process.argv.includes("--update")
 
 type Manifest = { name: string; exports?: Record<string, unknown> }
-const manifest = (dir: string): Manifest => JSON.parse(readFileSync(join(root, dir, "package.json"), "utf8"))
+const manifest = (dir: string): Manifest => JSON.parse(readFileSync(join(root, dir, "package.json"), "utf8")) as Manifest
 
 function* files(dir: string): Generator<string> {
   for (const entry of readdirSync(dir, { withFileTypes: true }).toSorted((a, b) => (a.name < b.name ? -1 : 1))) {

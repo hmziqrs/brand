@@ -12,7 +12,7 @@ function check() {
   if ((navigator.hardwareConcurrency || 8) < 4) return false
   try {
     const test = document.createElement("canvas")
-    return !!(test.getContext("webgl2") || test.getContext("webgl"))
+    return Boolean(test.getContext("webgl2") ?? test.getContext("webgl"))
   } catch {
     return false
   }

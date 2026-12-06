@@ -70,7 +70,7 @@ const baseInputDirs: string[] = [
   "packages/brand-core/src/motion",
   "assets/fonts",
 ]
-const staticFontExts: RegExp = /\.(ttf|otf)$/
+const staticFontExts = /\.(ttf|otf)$/
 
 export const targets: Target[] = [
   {
@@ -122,7 +122,7 @@ export const manifestPath = (target: Target): string => join(exportsDir(target),
 
 export const rendererVersions: Record<string, string> = (() => {
   const require = createRequire(join(root, "package.json"))
-  const at = (name: string): string => JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")).version
+  const at = (name: string): string => (JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")) as { version: string }).version
   return { "@resvg/resvg-js": at("@resvg/resvg-js"), "opentype.js": at("opentype.js"), "png-to-ico": at("png-to-ico") }
 })()
 

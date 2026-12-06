@@ -72,6 +72,6 @@ export async function renderSvelte(file: string, props: Record<string, unknown>,
 	const snippets = Object.fromEntries(
 		Object.entries(slots).map(([name, html]) => [name === "default" ? "children" : name, createRawSnippet(() => ({ render: () => `<span>${html}</span>` }))]),
 	);
-	const { head, body } = render(mod.default, { props: { ...props, ...snippets } });
+	const { head, body } = render(mod.default, { props: { ...props, ...snippets } }) as { head: string; body: string };
 	return head + body;
 }

@@ -73,8 +73,10 @@ function buildMask(state: PixelState, w: number, h: number) {
     for (let i = 0; i < state.nx; i++) {
       const o = (Math.min(h - 1, Math.round(j * state.p + state.p / 2)) * w + Math.min(w - 1, Math.round(i * state.p + state.p / 2))) * 4
       const k = i + j * state.nx
-      state.mask[k] = Math.max(d[o], d[o + 2]) > 127 ? 1 : 0
-      state.mark[k] = d[o + 2] > d[o] ? 1 : 0
+      const r = d[o] ?? 0
+      const b = d[o + 2] ?? 0
+      state.mask[k] = Math.max(r, b) > 127 ? 1 : 0
+      state.mark[k] = b > r ? 1 : 0
     }
 }
 
@@ -94,7 +96,7 @@ function drawCell(ctx: CanvasRenderingContext2D, state: PixelState, cell: Cell) 
   }
   if (on) {
     ctx.fillStyle = heat ? hot : ink
-    ctx.fillText(state.mark[i + j * state.nx] === 1 || f > 0.35 ? "■" : glyphs[(i * 7 + j * 13) % glyphs.length], cx, cy)
+    ctx.fillText(state.mark[i + j * state.nx] === 1 || f > 0.35 ? "■" : (glyphs[(i * 7 + j * 13) % glyphs.length] ?? "■"), cx, cy)
     return
   }
   if ((i + j) % 4 !== 0) return
@@ -138,7 +140,7 @@ function drawFrame(
 ) {
   ptr?.step(dt, w, h, t, { ghost: false, ease: 9 })
   const q = ptr?.p
-  const live = !!q && (q.inside || !dt)
+  const live = Boolean(q && (q.inside || !dt))
   const px = q?.x ?? -1e4
   const py = q?.y ?? -1e4
   ctx.clearRect(0, 0, w, h)
@@ -211,7 +213,7 @@ export function mountPixelName(canvas: HTMLCanvasElement, { text, look = "dots",
     })
   }
 
-  Promise.all(faces)
+  void Promise.all(faces)
     .catch(() => [])
     .then(() => document.fonts.ready)
     .then(start)

@@ -47,10 +47,13 @@ export const helix: SceneBuilder = ({ scene, random }) => {
         }
         movePoints(e.geometry, e.points)
       }
-      for (let r = 0; r < rungCount; r++) {
-        const i = r * RUNG_EVERY * 3
-        rungPositions.set(edges[0].points.subarray(i, i + 3), r * 6)
-        rungPositions.set(edges[1].points.subarray(i, i + 3), r * 6 + 3)
+      const [edgeA, edgeB] = edges
+      if (edgeA && edgeB) {
+        for (let r = 0; r < rungCount; r++) {
+          const i = r * RUNG_EVERY * 3
+          rungPositions.set(edgeA.points.subarray(i, i + 3), r * 6)
+          rungPositions.set(edgeB.points.subarray(i, i + 3), r * 6 + 3)
+        }
       }
       moveSegments(rungGeometry, rungPositions)
       ribbon.rotation.set(0.1 * Math.sin(t * 0.06), 0.18 * Math.sin(t * 0.05), 0)

@@ -124,6 +124,7 @@ export function materialTextStyle(look: MaterialTextLook, src: string) {
 
 export function materialTextRecipe(look: MaterialTextLook) {
   const preset = shaderLooks.find(item => item.id === look.material) ?? shaderLooks[0];
+  if (!preset) throw new Error("shaderLooks catalog is empty");
   return normalizeShaderRecipe({ ...preset, zoom: preset.zoom * look.zoom, offsetX: (look.offsetX - 50) * 2, offsetY: (look.offsetY - 50) * 2, speed: look.speed, time: look.time,
     a: { ...preset.a, ...(look.seed >= 0 ? { seed: look.seed } : {}) },
     b: { ...preset.b, ...(look.seed >= 0 ? { seed: look.seed + 1 } : {}) },
@@ -180,7 +181,8 @@ function paintLetters(context: CanvasRenderingContext2D, node: Node, text: strin
     range.setStart(node, i);
     range.setEnd(node, i + 1);
     const rect = range.getBoundingClientRect();
-    if (text[i] !== "\n") context.fillText(text[i], rect.left - bounds.left, rect.bottom - bounds.top - descent);
+    const ch = text[i];
+    if (ch && ch !== "\n") context.fillText(ch, rect.left - bounds.left, rect.bottom - bounds.top - descent);
   }
 }
 
@@ -258,7 +260,7 @@ export function mountMaterialText(root: HTMLElement) {
     handle?.update(options());
     if (visible) void start();
   }
-  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
+  const observer = new IntersectionObserver(([entry]) => { if (!entry) return; visible = entry.isIntersecting; update(); });
   const resize = new ResizeObserver(queueMask);
   const mutations = new MutationObserver(records => {
     if (records.some(record => record.attributeName === "data-look")) {

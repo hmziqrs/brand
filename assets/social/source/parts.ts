@@ -25,13 +25,13 @@ const fontAttrs = (o: TextOptions) =>
 
 const measurements = new Map<string, Measured>()
 
-export function measure(ctx: Ctx, text: string, o: TextOptions): Measured {
-  const key = `${text}|${fontAttrs(o)}`
+export function measure(ctx: Ctx, content: string, o: TextOptions): Measured {
+  const key = `${content}|${fontAttrs(o)}`
   const hit = measurements.get(key)
   if (hit) return hit
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><text x="0" y="0" ${fontAttrs(o)}>${esc(text)}</text></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><text x="0" y="0" ${fontAttrs(o)}>${esc(content)}</text></svg>`
   const bbox = new ctx.Resvg(svg, { font: { fontFiles: ctx.fontFiles, loadSystemFonts: false, defaultFontFamily: sans } }).getBBox()
-  if (!bbox) throw new Error(`Could not measure ${JSON.stringify(text)}`)
+  if (!bbox) throw new Error(`Could not measure ${JSON.stringify(content)}`)
   const m = { left: bbox.x, width: bbox.width, top: bbox.y, bottom: bbox.y + bbox.height }
   measurements.set(key, m)
   return m

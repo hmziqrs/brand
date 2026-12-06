@@ -56,7 +56,7 @@ export function layoutWord(word: string, gap = 1): DotLayout {
   const cells: DotCell[] = []
   let x = 0
   chars.forEach((ch, n) => {
-    const glyph = G[ch] ?? G[" "]
+    const glyph = G[ch] ?? G[" "] ?? []
     const width = Math.max(...glyph.map((r) => r.length))
     glyph.forEach((row, y) => {
       ;[...row].forEach((c, dx) => {

@@ -6,7 +6,7 @@ describe("niceTicks", () => {
     const ticks = niceTicks(0, 2630, 5)
     expect(ticks[0]).toBe(0)
     expect(ticks.at(-1)).toBeGreaterThanOrEqual(2630)
-    const steps = ticks.slice(1).map((t, i) => t - ticks[i])
+    const steps = ticks.slice(1).map((t, i) => t - (ticks[i] ?? 0))
     expect(new Set(steps).size).toBe(1)
   })
 })

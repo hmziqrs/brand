@@ -34,7 +34,7 @@
 	const topics = $derived(faqTopics(shown));
 
 	$effect(() => {
-		const list = topics.map((t) => t.id);
+		const list = topics.map((topic) => topic.id);
 		current = list[0];
 		return scrollSpy(list, (id) => (current = id));
 	});

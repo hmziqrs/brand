@@ -28,7 +28,7 @@ for (const name of readdirSync(join(root, "boilerplates/astro-app/src/pages/kit"
   for (const match of readFileSync(join(root, "boilerplates/astro-app/src/pages/kit", name), "utf8").matchAll(
     /\bid=\{?['"]piece-([\w-]+)['"]/g,
   ))
-    galleryPage.set(match[1], name.replace(/\.astro$/, ""));
+    if (match[1] !== undefined) galleryPage.set(match[1], name.replace(/\.astro$/, ""));
 }
 
 type Capture = { theme: "dark" | "light"; width: number; shots: Shot[] }
@@ -110,7 +110,7 @@ for (const subject of subjects) {
   }
   for (const theme of themes) {
     for (const width of widths) {
-      for (const target of targets) await captureTarget(browser, subject, target, { theme, width, shots });
+      await Promise.all(targets.map((target) => captureTarget(browser, subject, target, { theme, width, shots })));
     }
   }
 
@@ -128,6 +128,7 @@ for (const file of readdirSync(OUT).sort()) {
   const match = /^(.*)-(svelte|astro|svelte-app|astro-app)-(dark|light)-(\d+)\.png$/.exec(file);
   if (!match) continue;
   const [, subject, label, theme, width] = match;
+  if (subject === undefined) continue;
   let subjectMap = onDisk.get(subject);
   if (!subjectMap) {
     subjectMap = new Map();
@@ -143,16 +144,18 @@ const subjectsInOrder = [...onDisk.keys()].sort((a, b) => {
   return ai === bi ? a.localeCompare(b) : ai - bi;
 });
 
+const cellHtml = (subject: string, theme: string): string[] =>
+  viewLabels.flatMap((label) =>
+    widths.map((width) => {
+      const file = onDisk.get(subject)?.get(`${label}|${theme}|${width}`);
+      return file ? `<td><img src="${file}" loading="lazy"></td>` : "<td></td>";
+    }),
+  );
+
 const rows: string[] = [];
 for (const subject of subjectsInOrder) {
   for (const theme of themes) {
-    const cells: string[] = [];
-    for (const label of viewLabels) {
-      for (const width of widths) {
-        const file = onDisk.get(subject)?.get(`${label}|${theme}|${width}`);
-        cells.push(file ? `<td><img src="${file}" loading="lazy"></td>` : "<td></td>");
-      }
-    }
+    const cells = cellHtml(subject, theme);
     if (cells.some((cell) => cell !== "<td></td>")) {
       rows.push(`<tr><th>${display.get(subject) ?? subject}<br>${theme}</th>${cells.join("")}</tr>`);
     }
@@ -164,5 +167,5 @@ writeFileSync(
 <style>body{background:#171717;color:#fafafa;font:14px/1.5 system-ui;margin:2rem}table{border-collapse:collapse}th{white-space:nowrap;text-align:left;padding:8px;border:1px solid #262626}td{padding:8px;vertical-align:top;border:1px solid #262626}img{display:block;max-height:340px;width:auto}</style>
 <h1>compare</h1><table>${rows.join("\n")}</table>`,
 );
-const relaid = [...onDisk.values()].reduce((count, views) => count + views.size, 0);
+const relaid = [...onDisk.values()].reduce((count, subjectViews) => count + subjectViews.size, 0);
 console.log(`\n${reportOnly ? `${relaid} shots relayed` : `${shots.length} screenshots taken`} — ${subjectsInOrder.length} subjects in ${relative(root, OUT)}/index.html`);

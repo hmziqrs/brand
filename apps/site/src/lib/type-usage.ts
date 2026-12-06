@@ -90,7 +90,7 @@ export const brandScale: Record<TokenKind, string[]> = {
   spacing: spacingSteps,
 };
 
-const px = (rem: number) => +(rem * 16).toFixed(2);
+const px = (rem: number) => Number((rem * 16).toFixed(2));
 const tailwindSizes: Record<string, [number, string]> = {
   xs: [0.75, "1rem"],
   sm: [0.875, "1.25rem"],
@@ -206,7 +206,7 @@ function sizeValue(raw: string): string {
   const single = value.match(/^([\d.]+)(rem|px)$/);
   if (single) {
     const n = Number(single[1]);
-    return single[2] === "px" ? n + "px / " + +(n / 16).toFixed(4) + "rem" : px(n) + "px / " + n + "rem";
+    return single[2] === "px" ? n + "px / " + Number((n / 16).toFixed(4)) + "rem" : px(n) + "px / " + n + "rem";
   }
   return value;
 }
@@ -567,7 +567,7 @@ const spacingTokenValue: KindValue = (token, arbitrary) => {
   if (arbitrary) return token.slice(1, -1).replace(/_/g, " ");
   if (token === "px") return "1px";
   const unit = Number(theme.spacing.replace(/rem$/, ""));
-  const rem = +(Number(token) * unit).toFixed(4);
+  const rem = Number((Number(token) * unit).toFixed(4));
   return px(rem) + "px / " + rem + "rem";
 };
 

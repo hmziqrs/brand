@@ -116,7 +116,7 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
     const hit = !needle || (question.dataset.words ?? "").includes(needle);
     question.hidden = !hit;
     const details = question.querySelector("details");
-    if (details) details.open = hit && (!!needle || question.dataset.first !== undefined);
+    if (details) details.open = hit && (Boolean(needle) || question.dataset.first !== undefined);
     return hit;
   }
 

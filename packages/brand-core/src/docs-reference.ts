@@ -51,7 +51,9 @@ export function docsHeadings(page: DocsPageData, prefix: string): DocsHeading[] 
 
 export function docsNeighbours(site: DocsSiteData, key: string) {
   const i = site.order.indexOf(key)
-  return { prev: i > 0 ? site.pages[site.order[i - 1]] : undefined, next: i >= 0 && i < site.order.length - 1 ? site.pages[site.order[i + 1]] : undefined }
+  const prevKey = i > 0 ? site.order[i - 1] : undefined
+  const nextKey = i >= 0 && i < site.order.length - 1 ? site.order[i + 1] : undefined
+  return { prev: prevKey !== undefined ? site.pages[prevKey] : undefined, next: nextKey !== undefined ? site.pages[nextKey] : undefined }
 }
 
 export function docsLinker(site: DocsSiteData, here: string, prefix: string) {
@@ -60,7 +62,8 @@ export function docsLinker(site: DocsSiteData, here: string, prefix: string) {
     if (href.startsWith("#")) return { href: `#${prefix}-${href.slice(1)}`, external: false }
     const m = href.match(/^\/docs\/?([^#]*?)\/?(?:#(.*))?$/)
     if (m) {
-      const key = m[1] || "index"
+      const rawKey = m[1] ?? ""
+      const key = rawKey || "index"
       if (site.pages[key]) return { href: go(key, m[2]), external: false }
     }
     if (href.startsWith("/")) return { href: site.base + href, external: true }
@@ -100,7 +103,7 @@ export function docsFollow(event: MouseEvent, here: string, open: (key: string, 
   const panel = panelHref(href, here)
   if (panel !== undefined) {
     event.preventDefault()
-    const [key, anchor] = panel.split("~")
+    const [key = "", anchor] = panel.split("~")
     open(key, anchor)
     return
   }
@@ -126,7 +129,7 @@ export function docsInline(text: string): string {
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-  return out.replace(/\uE000(\d+)\uE000/g, (_, index: string) => codes[Number(index)])
+  return out.replace(/\uE000(\d+)\uE000/g, (_, index: string) => codes[Number(index)] ?? "")
 }
 
 function docCells(row: string) {
@@ -134,35 +137,41 @@ function docCells(row: string) {
 }
 
 function docListItem(lines: string[]): DocsBlock {
-  const ordered = /^\s*\d+\./.test(lines[0])
+  const ordered = /^\s*\d+\./.test(lines[0] ?? "")
   const items: DocsItem[] = []
   for (const line of lines) {
     const match = bulletLine.exec(line)
     if (!match) continue
-    if (match[1].length >= 2 && items.length) (items[items.length - 1].sub ??= []).push({ html: docsInline(match[3]) })
-    else items.push({ html: docsInline(match[3]) })
+    const indent = match[1] ?? ""
+    const body = match[3] ?? ""
+    const last = items[items.length - 1]
+    if (indent.length >= 2 && last) (last.sub ??= []).push({ html: docsInline(body) })
+    else items.push({ html: docsInline(body) })
   }
   return { kind: "list", ordered, items }
 }
 
 type DocState = { lines: string[]; index: number; blocks: DocsBlock[] }
 
+const lineAt = (state: DocState, offset = 0): string => state.lines[state.index + offset] ?? ""
+
 function readFence(state: DocState): boolean {
-  const fence = /^```(\S*)\s*(.*)$/.exec(state.lines[state.index])
+  const fence = /^```(\S*)\s*(.*)$/.exec(lineAt(state))
   if (!fence) return false
   const body: string[] = []
-  for (state.index++; state.index < state.lines.length && !state.lines[state.index].startsWith("```"); state.index++) body.push(state.lines[state.index])
+  for (state.index++; state.index < state.lines.length && !lineAt(state).startsWith("```"); state.index++) body.push(lineAt(state))
   state.index++
-  const lang = docAliases[fence[1]] ?? fence[1]
-  const title = /title="([^"]*)"/.exec(fence[2])?.[1]
+  const rawLang = fence[1] ?? ""
+  const lang = docAliases[rawLang] ?? rawLang
+  const title = /title="([^"]*)"/.exec(fence[2] ?? "")?.[1]
   const known = docLanguages.has(lang) ? lang : "text"
   state.blocks.push({ kind: "code", files: [{ label: title ?? "", lang: known, code: body.join("\n") }] })
   return true
 }
 
 function readHeading(state: DocState): boolean {
-  const heading = /^(#{2,4})\s+(.+?)\s*$/.exec(state.lines[state.index])
-  if (!heading) return false
+  const heading = /^(#{2,4})\s+(.+?)\s*$/.exec(lineAt(state))
+  if (!heading?.[1] || heading[2] === undefined) return false
   const text = heading[2].replace(/`([^`]*)`/g, "$1")
   state.blocks.push({ kind: `h${heading[1].length}` as "h2" | "h3" | "h4", id: slug(text), text })
   state.index++
@@ -170,7 +179,7 @@ function readHeading(state: DocState): boolean {
 }
 
 function readRule(state: DocState): boolean {
-  if (!/^---+\s*$/.test(state.lines[state.index])) return false
+  if (!/^---+\s*$/.test(lineAt(state))) return false
   state.blocks.push({ kind: "hr" })
   state.index++
   return true
@@ -178,37 +187,38 @@ function readRule(state: DocState): boolean {
 
 function readQuote(state: DocState): boolean {
   const { lines } = state
-  if (!lines[state.index].startsWith(">")) return false
+  if (!lineAt(state).startsWith(">")) return false
   const quote: string[] = []
-  for (; state.index < lines.length && lines[state.index].startsWith(">"); state.index++) quote.push(lines[state.index].replace(/^>\s?/, ""))
-  const head = /^\[!(\w+)\]\s*(.*)$/.exec(quote[0])
-  const tone = head ? docTones[head[1].toUpperCase()] : undefined
-  if (!head || !tone) {
+  for (; state.index < lines.length && lineAt(state).startsWith(">"); state.index++) quote.push(lineAt(state).replace(/^>\s?/, ""))
+  const head = /^\[!(\w+)\]\s*(.*)$/.exec(quote[0] ?? "")
+  const type = head?.[1]?.toUpperCase()
+  const tone = type ? docTones[type] : undefined
+  if (!head || !type || !tone) {
     state.blocks.push({ kind: "quote", html: docsInline(quote.join(" ")) })
     return true
   }
-  const type = head[1].toUpperCase()
-  const title = head[2] || type[0] + type.slice(1).toLowerCase()
+  const customTitle = head[2] ?? ""
+  const title = customTitle || type.slice(0, 1) + type.slice(1).toLowerCase()
   state.blocks.push({ kind: "aside", tone, title, blocks: docsBlocks(quote.slice(1).join("\n")) })
   return true
 }
 
 function readTable(state: DocState): boolean {
   const { lines } = state
-  const line = lines[state.index]
-  if (!line.includes("|") || !/^\s*\|?\s*:?-{3,}/.test(lines[state.index + 1] ?? "")) return false
+  const line = lineAt(state)
+  if (!line.includes("|") || !/^\s*\|?\s*:?-{3,}/.test(lineAt(state, 1))) return false
   const head = docCells(line).map(docsInline)
   const rows: string[][] = []
-  for (state.index += 2; state.index < lines.length && lines[state.index].includes("|"); state.index++) rows.push(docCells(lines[state.index]).map(docsInline))
+  for (state.index += 2; state.index < lines.length && lineAt(state).includes("|"); state.index++) rows.push(docCells(lineAt(state)).map(docsInline))
   state.blocks.push({ kind: "table", head, rows })
   return true
 }
 
 function readList(state: DocState): boolean {
   const { lines } = state
-  if (!bulletLine.test(lines[state.index])) return false
+  if (!bulletLine.test(lineAt(state))) return false
   const group: string[] = []
-  for (; state.index < lines.length && (bulletLine.test(lines[state.index]) || (group.length && /^\s+\S/.test(lines[state.index]))); state.index++) group.push(lines[state.index])
+  for (; state.index < lines.length && (bulletLine.test(lineAt(state)) || (group.length && /^\s+\S/.test(lineAt(state)))); state.index++) group.push(lineAt(state))
   state.blocks.push(docListItem(group))
   return true
 }
@@ -216,7 +226,7 @@ function readList(state: DocState): boolean {
 function readParagraph(state: DocState): void {
   const { lines } = state
   const para: string[] = []
-  for (; state.index < lines.length && lines[state.index].trim() && !/^(```|#{2,4}\s|>|---+\s*$)/.test(lines[state.index]) && !bulletLine.test(lines[state.index]); state.index++) para.push(lines[state.index].trim())
+  for (; state.index < lines.length && lineAt(state).trim() && !/^(```|#{2,4}\s|>|---+\s*$)/.test(lineAt(state)) && !bulletLine.test(lineAt(state)); state.index++) para.push(lineAt(state).trim())
   state.blocks.push({ kind: "p", html: docsInline(para.join(" ")) })
 }
 
@@ -225,7 +235,7 @@ const docReaders = [readFence, readHeading, readRule, readQuote, readTable, read
 export function docsBlocks(markdown: string): DocsBlock[] {
   const state: DocState = { lines: markdown.replace(/^---\n[\s\S]*?\n---\n/, "").split("\n"), index: 0, blocks: [] }
   while (state.index < state.lines.length) {
-    if (!state.lines[state.index].trim()) {
+    if (!lineAt(state).trim()) {
       state.index++
       continue
     }

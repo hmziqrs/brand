@@ -20,8 +20,8 @@ describe("tokenizeComments", () => {
         { kind: "block", line: 2, text: "/* inline */" },
       ])
       expect(found.map((comment) => source.slice(comment.start, comment.end))).toEqual(found.map((comment) => comment.text))
-      expect(found[1].start).toBe(source.indexOf("/*"))
-      expect(found[1].end).toBe(source.indexOf("*/") + 2)
+      expect(found[1]?.start).toBe(source.indexOf("/*"))
+      expect(found[1]?.end).toBe(source.indexOf("*/") + 2)
     })
 
     test("ignores comment markers in strings and template literals", () => {
@@ -453,6 +453,6 @@ describe("comments rule", () => {
     const found = comments("a.ts", `// ${"x".repeat(80)}`, { bin: false })
 
     expect(found).toHaveLength(1)
-    expect(found[0].snippet).toBe(`${"x".repeat(59)}…`)
+    expect(found[0]?.snippet).toBe(`${"x".repeat(59)}…`)
   })
 })

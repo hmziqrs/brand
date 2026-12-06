@@ -146,7 +146,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
   }
 
   async function submitNewsletter(ctx: SubmitContext, event: SubmitEvent) {
-    const { form, email, json, messages, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey } = ctx;
+    const { form, email, json, messages, lock, resetCaptcha, show, countdown, readJson: parseJson, fallbackRetry, retryKey } = ctx;
     if (!email.checkValidity() || !email.value.trim()) {
       event.preventDefault();
       show(messages.invalid, "error");
@@ -174,7 +174,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
       show(messages.offline, "error");
       return;
     }
-    const data = await readJson(response);
+    const data = await parseJson(response);
     if (response.ok) {
       const address = email.value.trim();
       lock(false);

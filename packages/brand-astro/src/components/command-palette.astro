@@ -324,7 +324,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
         this.options().map((el): [HTMLElement, number] => [el, search && el.dataset.value ? computeCommandScore(el.dataset.value, search, JSON.parse(el.dataset.keywords ?? "[]") as string[]) : 0]),
       );
       const score = (el: HTMLElement) => scores.get(el) ?? 0;
-      for (const el of this.options()) el.hidden = !!search && !(score(el) > 0);
+      for (const el of this.options()) el.hidden = Boolean(search) && !(score(el) > 0);
       const order = new Map<HTMLElement, number>(this.options().map((el, i): [HTMLElement, number] => [el, i]));
       const sorted = [...this.options()].sort((a, b) => score(b) - score(a) || (order.get(a) ?? 0) - (order.get(b) ?? 0));
       for (const el of sorted) el.parentElement?.append(el);
@@ -332,7 +332,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
       const groupOrder = new Map<HTMLElement, number>(this.groups().map((el, i): [HTMLElement, number] => [el, i]));
       const sortedGroups = [...this.groups()].sort((a, b) => groupScore(b) - groupScore(a) || (groupOrder.get(a) ?? 0) - (groupOrder.get(b) ?? 0));
       for (const group of sortedGroups) {
-        group.hidden = !!search && !group.querySelector("[data-command-item]:not([hidden])");
+        group.hidden = Boolean(search) && !group.querySelector("[data-command-item]:not([hidden])");
         this.viewport.append(group);
       }
       this.viewport.querySelector("[data-command-empty]")?.remove();
@@ -460,7 +460,7 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
     }
 
     private onKeydown(event: KeyboardEvent) {
-      const inPanel = !!this.panel && this.panel.contains(event.target as Node);
+      const inPanel = this.panel !== null && this.panel.contains(event.target as Node);
       if (event.key === "Escape" && this.panel) {
         event.preventDefault();
         event.stopPropagation();

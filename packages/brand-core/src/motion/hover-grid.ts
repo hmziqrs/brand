@@ -67,6 +67,8 @@ function readHoverColors(state: HoverState) {
   state.colors = { fresh: value(state.fresh), stain: value(state.stain), line: value(state.line), bg: value("--background") }
 }
 
+const at = (arr: Float32Array, i: number): number => arr[i] ?? 0
+
 function touch(state: HoverState, cx: number, cy: number, strength: number) {
   const r = Math.ceil(state.reach)
   for (let dy = -r; dy <= r; dy++) {
@@ -77,7 +79,7 @@ function touch(state: HoverState, cx: number, cy: number, strength: number) {
       const d = Math.hypot(dx, dy) / Math.max(state.reach, 0.5)
       if (d > 1) continue
       const i = y * state.cols + x
-      state.heat[i] = Math.max(state.heat[i], strength * (1 - d * d * 0.7))
+      state.heat[i] = Math.max(at(state.heat, i), strength * (1 - d * d * 0.7))
     }
   }
 }
@@ -91,7 +93,7 @@ function seedPatches(state: HoverState, n: number) {
 function stepHover(state: HoverState, dt: number) {
   const n = state.heat.length
   for (let i = 0; i < n; i++) {
-    const v = state.heat[i]
+    const v = at(state.heat, i)
     if (v <= 0.001) continue
     if (v > 0.45 && state.random() < dt * 2.2) {
       const x = i % state.cols
@@ -101,13 +103,16 @@ function stepHover(state: HoverState, dt: number) {
       const ny = y + (dir === 2 ? 1 : dir === 3 ? -1 : 0)
       if (nx >= 0 && ny >= 0 && nx < state.cols && ny < state.rows) {
         const j = ny * state.cols + nx
-        state.heat[j] = Math.max(state.heat[j], v * (0.62 + state.noise[j] * 0.3))
+        state.heat[j] = Math.max(at(state.heat, j), v * (0.62 + at(state.noise, j) * 0.3))
       }
     }
-    state.rust[i] = Math.max(state.rust[i], v * 0.7)
-    state.heat[i] = Math.max(0, v - dt * (0.26 + state.noise[i] * 0.2))
+    state.rust[i] = Math.max(at(state.rust, i), v * 0.7)
+    state.heat[i] = Math.max(0, v - dt * (0.26 + at(state.noise, i) * 0.2))
   }
-  for (let i = 0; i < n; i++) if (state.rust[i] > 0) state.rust[i] = Math.max(0, state.rust[i] - dt * 0.02)
+  for (let i = 0; i < n; i++) {
+    const rv = at(state.rust, i)
+    if (rv > 0) state.rust[i] = Math.max(0, rv - dt * 0.02)
+  }
 }
 
 function drawHover(state: HoverState) {
@@ -120,7 +125,7 @@ function drawHover(state: HoverState) {
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         const i = y * cols + x
-        const open = Math.min(0.62, heat[i] * 0.7 + rust[i] * 0.5)
+        const open = Math.min(0.62, at(heat, i) * 0.7 + at(rust, i) * 0.5)
         ctx.globalAlpha = cover * (1 - open)
         ctx.fillRect(ox + x * size, oy + y * size, size, size)
       }
@@ -146,26 +151,26 @@ function drawHover(state: HoverState) {
       const i = y * cols + x
       const px = ox + x * size
       const py = oy + y * size
-      const r = rust[i]
-      const v = heat[i]
+      const r = at(rust, i)
+      const v = at(heat, i)
       if (r > 0.02) {
-        ctx.globalAlpha = r * (reveal ? 0.3 : 0.55) * (0.55 + noise[i] * 0.45)
+        ctx.globalAlpha = r * (reveal ? 0.3 : 0.55) * (0.55 + at(noise, i) * 0.45)
         ctx.fillStyle = colors.stain
         ctx.fillRect(px + inset, py + inset, size - inset * 2, size - inset * 2)
       }
       if (v > 0.02) {
         const shrink = inset + (1 - v) * size * 0.18
-        ctx.globalAlpha = Math.min(1, v * (reveal ? 0.55 : 0.95)) * (0.6 + noise[i] * 0.4)
+        ctx.globalAlpha = Math.min(1, v * (reveal ? 0.55 : 0.95)) * (0.6 + at(noise, i) * 0.4)
         ctx.fillStyle = colors.fresh
         ctx.fillRect(px + shrink, py + shrink, size - shrink * 2, size - shrink * 2)
-        if (v > 0.55) {
-          const s = Math.max(1.5, size * 0.07)
-          ctx.globalAlpha = (v - 0.55) * 1.6
-          ctx.fillStyle = colors.bg
-          const a = noise[i]
-          ctx.fillRect(px + size * (0.2 + a * 0.4), py + size * (0.25 + (1 - a) * 0.35), s, s)
-          ctx.fillRect(px + size * (0.6 - a * 0.25), py + size * (0.6 + a * 0.15), s * 0.8, s * 0.8)
-        }
+      }
+      if (v > 0.55) {
+        const s = Math.max(1.5, size * 0.07)
+        ctx.globalAlpha = (v - 0.55) * 1.6
+        ctx.fillStyle = colors.bg
+        const a = at(noise, i)
+        ctx.fillRect(px + size * (0.2 + a * 0.4), py + size * (0.25 + (1 - a) * 0.35), s, s)
+        ctx.fillRect(px + size * (0.6 - a * 0.25), py + size * (0.6 + a * 0.15), s * 0.8, s * 0.8)
       }
     }
   }

@@ -27,7 +27,7 @@ export const tiles: SceneBuilder = ({ scene, random }) => {
   field.add(lines, square)
 
   const h = SIDE / 2
-  const corners = [
+  const corners: readonly (readonly [number, number, number, number])[] = [
     [-h, -h, h, -h],
     [h, -h, h, h],
     [h, h, -h, h],

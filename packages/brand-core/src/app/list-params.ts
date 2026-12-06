@@ -49,7 +49,7 @@ export function readListParams(search: string, filterNames: string[]): ListState
 			const read = Number.parseInt(decode(rawValue), 10);
 			if (Number.isFinite(read) && read >= 1) perPage = read;
 		} else if (name in filters) {
-			filters[name] = [...filters[name], ...rawValue.split(",").map(decode)];
+			filters[name] = [...(filters[name] ?? []), ...rawValue.split(",").map(decode)];
 		}
 	}
 	return { q, filters, sort, page, perPage };

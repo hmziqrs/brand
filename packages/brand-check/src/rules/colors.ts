@@ -36,7 +36,10 @@ export function cssRegions(file: string, text: string) {
   if (file.endsWith(".css")) return [{ at: 0, body: text }]
   if (/\.tsx?$/.test(file)) return []
   return [
-    ...[...text.matchAll(style)].map((m) => ({ at: (m.index ?? 0) + m[0].indexOf(m[1]), body: m[1] })),
+    ...[...text.matchAll(style)].map((m) => {
+      const body = m[1] ?? ""
+      return { at: (m.index ?? 0) + m[0].indexOf(body), body }
+    }),
     ...[...text.matchAll(styleAttribute)].map((m) => {
       const body = m[1] ?? m[2] ?? ""
       return { at: (m.index ?? 0) + m[0].length - 1 - body.length, body }
@@ -69,12 +72,14 @@ export function colors(file: string, source: string): Finding[] {
   })
   for (const { at, body } of cssRegions(file, blankPrint(blankComments(file, source)))) {
     for (const m of body.matchAll(declaration)) {
-      if (!colorProperty.test(m[1])) continue
-      const value = m[2].replace(/url\([^)]*\)|"[^"]*"|'[^']*'/g, "")
+      const prop = m[1] ?? ""
+      const rawVal = m[2] ?? ""
+      if (!colorProperty.test(prop)) continue
+      const value = rawVal.replace(/url\([^)]*\)|"[^"]*"|'[^']*'/g, "")
       if (!colorFunction.test(value) && !namedColor.test(value)) continue
       const line = lineAt(source, at + (m.index ?? 0))
       if (found.some((f) => f.line === line)) continue
-      found.push({ rule: "colors", file, line, message: cssMessage, snippet: `${m[1]}: ${m[2].replace(/\s+/g, " ").trim()}` })
+      found.push({ rule: "colors", file, line, message: cssMessage, snippet: `${prop}: ${rawVal.replace(/\s+/g, " ").trim()}` })
     }
   }
   return found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0))

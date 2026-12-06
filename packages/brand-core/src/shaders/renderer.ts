@@ -144,7 +144,7 @@ export async function mountShader(
   try {
     gpu = await setupGpu(canvas, signal, () => disposed);
     const { device, context: gpuContext, format } = gpu;
-    device.lost.then(info => {
+    void device.lost.then(info => {
       if (!disposed) { dispose(); onFailure(`GPU connection lost: ${info.message || "showing the preset snapshot."}`); }
     });
     device.addEventListener("uncapturederror", event => {

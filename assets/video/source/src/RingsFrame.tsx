@@ -28,7 +28,8 @@ export function RingsFrame({ seed, motion, paints = palette, className, style }:
   return (
     <svg viewBox={picture.viewBox} className={className} style={style} role="img" aria-label="Rings like layers of oxide, one of them orange">
       {frames.map((state, i) => {
-        const arc: Arc = picture.list[i]
+        const arc: Arc | undefined = picture.list[i]
+        if (!arc) return null
         const dot =
           arc.end &&
           around(arc.end, picture.cx, picture.cy, state.ringRotate + state.dotRotate)

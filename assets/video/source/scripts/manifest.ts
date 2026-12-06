@@ -38,7 +38,7 @@ export function inputs() {
 
 export const rendererVersions = (() => {
   const require = createRequire(join(root, "assets/video/source/package.json"))
-  const at = (name: string) => JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")).version
+  const at = (name: string): string => (JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")) as { version: string }).version
   return { remotion: at("remotion"), "@remotion/renderer": at("@remotion/renderer") }
 })()
 

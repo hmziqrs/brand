@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "typecheck": "astro check --minimumFailingSeverity warning && bun -e \"fs.rmSync('.astro', { recursive: true, force: true })\""
+    "typecheck": "astro check --minimumFailingSeverity warning"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.1",

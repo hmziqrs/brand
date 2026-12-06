@@ -23,20 +23,21 @@ function siteCard(ctx: RenderCtx, scale: CardScale, id: string): Buffer {
   const opts = (size: number) => ({ size, weight: 500, tracking: -0.03 }) as const
 
   let size = headlineSize
-  let lines = wrap(ctx, headline, opts(size), W - 2 * pad)
+  const copy = headline ?? ""
+  let lines = wrap(ctx, copy, opts(size), W - 2 * pad)
   const inkHeight = (ls: string[], s: number) => {
     const inks = ls.map((line) => measure(ctx, line, opts(s)))
-    return (ls.length - 1) * s * 1.12 + inks[0].top * -1 + inks[ls.length - 1].bottom
+    return (ls.length - 1) * s * 1.12 + (inks[0]?.top ?? 0) * -1 + (inks.at(-1)?.bottom ?? 0)
   }
   while (inkHeight(lines, size) > bandBottom - bandTop && size > headlineSize * 0.6) {
     size *= 0.94
-    lines = wrap(ctx, headline, opts(size), W - 2 * pad)
+    lines = wrap(ctx, copy, opts(size), W - 2 * pad)
   }
   const lineHeight = size * 1.12
   const inks = lines.map((line) => measure(ctx, line, opts(size)))
 
-  const inkTop = inks[0].top
-  const inkBottom = (lines.length - 1) * lineHeight + inks[lines.length - 1].bottom
+  const inkTop = inks[0]?.top ?? 0
+  const inkBottom = (lines.length - 1) * lineHeight + (inks.at(-1)?.bottom ?? 0)
   const firstBaseline = (bandTop + bandBottom) / 2 - (inkTop + inkBottom) / 2
 
   const site2 = wordmark(ctx, page, name, { size: nameSize })

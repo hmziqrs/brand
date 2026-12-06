@@ -75,7 +75,7 @@ export function changeSegments(s: string): ChangeSegment[] {
 		if (i > at) out.push({ kind: "text", value: s.slice(at, i) });
 		if (m[1] !== undefined) out.push({ kind: "bold", value: m[1], inner: changeSegments(m[1]) });
 		else if (m[2] !== undefined) out.push({ kind: "code", value: m[2] });
-		else out.push({ kind: "link", value: m[3], href: m[4] });
+		else if (m[3] !== undefined) out.push({ kind: "link", value: m[3], href: m[4] });
 		at = i + m[0].length;
 	}
 	if (at < s.length) out.push({ kind: "text", value: s.slice(at) });

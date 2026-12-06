@@ -42,7 +42,8 @@ export const famousWallets: Record<WalletFamily, readonly { name: string; url: s
 export function toUnits(input: string, decimals: number): bigint | undefined {
 	const m = input.trim().match(new RegExp(`^(\\d*)(?:\\.(\\d{0,${decimals}}))?$`));
 	if (!m || (!m[1] && !m[2])) return undefined;
-	const units = BigInt(m[1] || "0") * 10n ** BigInt(decimals) + BigInt((m[2] ?? "").padEnd(decimals, "0") || "0");
+	const whole = m[1] ?? "";
+	const units = BigInt(whole || "0") * 10n ** BigInt(decimals) + BigInt((m[2] ?? "").padEnd(decimals, "0") || "0");
 	return units > 0n ? units : undefined;
 }
 
@@ -107,7 +108,7 @@ function evmWallet(id: string, name: string, icon: string | undefined, provider:
 		name,
 		icon,
 		family: "evm",
-		supports: (route) => !!route.chain.chainId,
+		supports: (route) => Boolean(route.chain.chainId),
 		async account() {
 			const [a] = ((await provider.request({ method: "eth_accounts" }).catch(() => [])) as string[]) ?? [];
 			return a;
@@ -194,7 +195,7 @@ function solanaWallet(w: StandardWallet): DonateWallet {
 		name: w.name,
 		icon: w.icon,
 		family: "solana",
-		supports: (route) => !!route.chain.network && w.chains.includes(route.chain.network),
+		supports: (route) => route.chain.network !== undefined && w.chains.includes(route.chain.network),
 		account: (route) => Promise.resolve(route.chain.network ? pick(w.accounts, route.chain.network)?.address : undefined),
 		async balance(route, account) {
 			const { PublicKey } = await import("@solana/web3.js");
@@ -228,6 +229,7 @@ function solanaWallet(w: StandardWallet): DonateWallet {
 			tx.recentBlockhash = (await c.getLatestBlockhash()).blockhash;
 			onStep("confirm");
 			const [out] = await sign.signAndSendTransaction({ account, chain: net, transaction: new Uint8Array(tx.serialize({ requireAllSignatures: false, verifySignatures: false })) });
+			if (!out) throw new Error("Wallet did not return a signature");
 			return base58(out.signature);
 		},
 		async confirm(route, hash) {
@@ -253,7 +255,7 @@ type TronWeb = {
 type TronLink = { request(a: { method: string }): Promise<{ code?: number; message?: string } | undefined>; tronWeb?: TronWeb | false };
 
 function tronWallet(name: string, link: TronLink): DonateWallet {
-	const web = () => (link.tronWeb || (window as unknown as { tronWeb?: TronWeb }).tronWeb) as TronWeb | undefined;
+	const web = () => (link.tronWeb !== false && link.tronWeb !== undefined ? link.tronWeb : (window as unknown as { tronWeb?: TronWeb }).tronWeb);
 	const onNet = (route: DonateRoute) => {
 		const network = route.chain.network;
 		if (!network) throw new Error("This chain has no network.");
@@ -266,8 +268,11 @@ function tronWallet(name: string, link: TronLink): DonateWallet {
 		id: `tron:${name}`,
 		name,
 		family: "tron",
-		supports: (route) => !!route.chain.network,
-		account: () => Promise.resolve(web()?.defaultAddress.base58 || undefined),
+		supports: (route) => Boolean(route.chain.network),
+		account: () => {
+			const addr = web()?.defaultAddress.base58;
+			return Promise.resolve(typeof addr === "string" && addr !== "" ? addr : undefined);
+		},
 		async balance(route, account) {
 			if (route.token) return undefined;
 			return BigInt((await post<{ balance?: number }>(route, "getaccount", { address: account, visible: true })).balance ?? 0);
@@ -275,7 +280,7 @@ function tronWallet(name: string, link: TronLink): DonateWallet {
 		async send(route, units, onStep) {
 			onStep("connect");
 			const res = await link.request({ method: "tron_requestAccounts" });
-			if (res?.code && res.code !== 200) throw fail(res.message || `Unlock ${name} and try again.`, res.code === 4001 ? 4001 : 4100);
+			if (res?.code && res.code !== 200) throw fail(res.message ?? `Unlock ${name} and try again.`, res.code === 4001 ? 4001 : 4100);
 			const tw = web();
 			const from = tw?.defaultAddress.base58;
 			if (!tw || !from) throw fail(`Unlock ${name} and try again.`, 4100);
@@ -286,7 +291,7 @@ function tronWallet(name: string, link: TronLink): DonateWallet {
 				: await tw.transactionBuilder.sendTrx(route.address, Number(units), from);
 			const signed = await tw.trx.sign(tx);
 			const sent = await tw.trx.sendRawTransaction(signed);
-			if (!sent.result) throw new Error(sent.message || sent.code || "Tron refused the payment.");
+			if (!sent.result) throw new Error(sent.message ?? sent.code ?? "Tron refused the payment.");
 			return sent.txid ?? signed.txID;
 		},
 		confirm: (route, hash) =>
@@ -306,7 +311,7 @@ function bitcoinWallet(id: string, name: string, icon: string | undefined, netwo
 		name,
 		icon,
 		family: "bitcoin",
-		supports: (route) => !!route.chain.network && networks.includes(route.chain.network),
+		supports: (route) => route.chain.network !== undefined && networks.includes(route.chain.network),
 		account: () => Promise.resolve(undefined),
 		balance: () => Promise.resolve(undefined),
 		send,

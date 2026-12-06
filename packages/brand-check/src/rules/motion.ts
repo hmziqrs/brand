@@ -29,16 +29,16 @@ function css(file: string, source: string): Finding[] {
   if (/\.tsx?$/.test(file)) return []
   const regions: [number, number][] = file.endsWith(".css")
     ? [[0, source.length]]
-    : [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => [
-        (m.index ?? 0) + m[0].indexOf(m[1]),
+    : [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m): [number, number] => [
+        (m.index ?? 0) + m[0].indexOf(m[1] ?? ""),
         (m.index ?? 0) + m[0].length,
       ])
   const found: Finding[] = []
   for (const [start, end] of regions) {
     const text = source.slice(start, end)
     for (const rule of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-      if (!interactionPseudo.test(rule[1])) continue
-      const move = rule[2].match(cssMovement)
+      if (!interactionPseudo.test(rule[1] ?? "")) continue
+      const move = (rule[2] ?? "").match(cssMovement)
       if (!move) continue
       const at = start + (rule.index ?? 0) + rule[0].indexOf(move[0])
       found.push({ rule: "motion", file, line: source.slice(0, at).split("\n").length, message, snippet: move[0] })
