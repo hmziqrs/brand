@@ -1,17 +1,3 @@
-// Rewrites every `$brand/<path>` import specifier to an explicit file path under the kit's source:
-//   "$brand/utils"              -> "#brand/utils.ts"
-//   "$brand/starwind/button"    -> "#brand/starwind/button/index.ts"
-//   "$brand/styles/kit.css"     -> "#brand/styles/kit.css"
-// Covers `import`, `import type`, `export ... from`, dynamic `import("...")`, side-effect `import "..."` and CSS `@import`,
-// because it rewrites every quoted `$brand/...` literal. Relative imports are left alone.
-//
-//   bun scripts/codemods/brand-imports.ts [--root <dir>] [--src <kit src>] [--to "#brand" | "@hmziq/brand-astro"] [--dry]
-//
-// --root  folder to rewrite (default packages/brand-astro/src)
-// --src   the kit source `$brand` points at (default packages/brand-astro/src)
-// --to    prefix to write (default "#brand")
-// --dry   print what would change, write nothing
-
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,7 +22,6 @@ if (to !== "#brand" && to !== "@hmziq/brand-astro") {
 
 const EXTENSIONS = [".astro", ".ts", ".tsx", ".js", ".mjs", ".mts", ".css", ".md", ".mdx", ".svelte"];
 const literal = /(["'`])\$brand\/([^"'`\s]+)\1/g;
-// Same scanner as registry-lib's buildGraph, used to count real import specifiers.
 const importPattern =
   /(?:import|export)[^'"`]*from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']|@plugin\s+["']([^"']+)["']|(?<![@\w])import\s+["']([^"']+)["']/g;
 

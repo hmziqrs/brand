@@ -32,8 +32,8 @@
 	const carried = $derived(value.filter((chosen) => !options.some((option) => option.value === chosen)));
 
 	let open = $state(false);
-	let rootRef = $state<HTMLElement>(null!);
-	let triggerRef = $state<HTMLElement>(null!);
+	let rootRef = $state<HTMLElement | null>(null);
+	let triggerRef = $state<HTMLElement | null>(null);
 	let needle = $state("");
 	const visible = $derived(
 		needle.trim() === ""
@@ -62,7 +62,7 @@
 	function onKeydown(event: KeyboardEvent) {
 		if (event.key !== "Escape" || !open) return;
 		const target = event.target as HTMLElement | null;
-		if (!target || !rootRef.contains(target)) return;
+		if (!target || !rootRef?.contains(target)) return;
 		event.preventDefault();
 		closeAndFocusTrigger();
 	}
@@ -72,9 +72,6 @@
 
 <span bind:this={rootRef} data-slot="filter-chip" class={cn("inline-flex max-w-full items-stretch", className)} {...rest}>
 	{#each carried as chosen (chosen)}
-		<!-- Only values the option list no longer holds ride along as hidden inputs; a chosen option is
-		     already checked, and the two would submit the same value twice.
-		-->
 		<input type="hidden" {name} value={chosen} />
 	{/each}
 	<details data-filter-chip class="relative" bind:open>

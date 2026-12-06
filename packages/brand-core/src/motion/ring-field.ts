@@ -12,16 +12,12 @@ export const ringFieldStars: RingStar[] = Array.from({ length: 26 }, (_, i) => {
   return { x: (a - Math.floor(a)) * 100, y: (b - Math.floor(b)) * 100, r: 0.12 + ((((a * 7) % 1) + 1) % 1) * 0.16 }
 })
 
-/** The accent ring: the first set's third ring. */
 export const isAccentRing = (set: number, ring: number) => set === 0 && ring === 2
 
-/** Where a star sits for a pointer offset (mx, my), each −1…1. */
 export const starAt = (star: RingStar, mx: number, my: number) => ({ cx: star.x + mx * 0.4, cy: star.y + my * 0.4 })
 
-/** A ring set's translate for a pointer offset, as an SVG transform. */
 export const setTransform = (set: RingSet, mx: number, my: number) => `translate(${(-mx * set.depth * 1.2).toFixed(2)} ${(-my * set.depth * 1.2).toFixed(2)})`
 
-/** Eases a pointer offset (−1…1 across `host`) after the pointer and hands each step to `onFrame`. Returns the cleanup. */
 export function driftRingField(host: Element, onFrame: (mx: number, my: number) => void) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {}
   let raf = 0

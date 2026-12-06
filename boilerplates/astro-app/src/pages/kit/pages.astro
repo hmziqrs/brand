@@ -13,7 +13,6 @@ import type { RichBlock } from "@hmziq/brand-core/rich-blocks";
 import "../../styles/app.css";
 import { cvData, faqData, legalDocs, notFoundData } from "../../components/kit/pages-data";
 
-// One document on its own page; its own id prefix keeps its section ids apart from LegalPage's above.
 const termsDoc = {
   ...toLegalDocument(legalDocs[1]),
   id: "doc-terms",

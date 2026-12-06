@@ -28,7 +28,9 @@
 	let { form: action }: PageProps = $props();
 	const load = new DemoLoad(page.url.searchParams.get('state'));
 
-	const workspace = workspaces.find(({ id }) => id === currentWorkspaceId)!;
+	const found = workspaces.find(({ id }) => id === currentWorkspaceId);
+	if (!found) throw new Error("Workspace is missing.");
+	const workspace = found;
 
 	function seeded(): { values: Record<string, string>; result: FormResult; saved: boolean } {
 		if (!action) return { values: {}, result: undefined, saved: false };
@@ -52,10 +54,10 @@
 	unsavedChanges(() => form.dirty);
 
 	let deleteTries = 0;
-	async function deleteWorkspace(): Promise<FormResult> {
+	function deleteWorkspace(): Promise<FormResult> {
 		deleteTries += 1;
 		if (deleteTries === 1) {
-			return { message: "We couldn't delete the workspace. Try again." };
+			return Promise.resolve({ message: "We couldn't delete the workspace. Try again." });
 		}
 		return fakeRequest(undefined, { ms: 600 });
 	}

@@ -5599,11 +5599,6 @@
 			"registryDependencies": [],
 			"files": [
 				{
-					"path": "src/env.d.ts",
-					"target": "src/components/brand/env.d.ts",
-					"type": "registry:file"
-				},
-				{
 					"path": "src/paths.ts",
 					"target": "src/components/brand/paths.ts",
 					"type": "registry:file"

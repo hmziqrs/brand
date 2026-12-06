@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { delayed } from "$brand/blocks/app/state.svelte.js";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
@@ -22,9 +23,7 @@
 		class?: string;
 	} = $props();
 
-	// Read once at setup: changing `delay` later has no effect.
-	// svelte-ignore state_referenced_locally
-	const showSkeleton = delayed(() => status === "pending", delay);
+	const showSkeleton = delayed(() => status === "pending", untrack(() => delay));
 </script>
 
 <div
@@ -34,11 +33,11 @@
 >
 	{#if status === "error"}
 		{@render error()}
-	{:else if status === "pending" && showSkeleton.current}
-		<span class="sr-only" role="status">{loadingLabel}</span>
-		{@render loading()}
 	{:else if status === "pending"}
-		<!-- Still inside the delay: a fast load simply appears. -->
+		{#if showSkeleton.current}
+			<span class="sr-only" role="status">{loadingLabel}</span>
+			{@render loading()}
+		{/if}
 	{:else if isEmpty && empty}
 		{@render empty()}
 	{:else}

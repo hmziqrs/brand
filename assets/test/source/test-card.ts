@@ -1,11 +1,8 @@
-// Text is outlined paths, never `<text>`, so exports look right without the font.
-
 import type { Color, Rgb, Theme, Tokens } from "../../../packages/brand-core/src/color.ts"
 
 export const settings = {
   width: 1200,
   height: 760,
-  // The static files Node renders with (assets/fonts). Never a synthesized weight.
   fonts: ["onest-latin-400-normal.ttf", "onest-latin-500-normal.ttf", "onest-latin-600-normal.ttf", "jetbrains-mono-latin-400-normal.ttf"],
 }
 
@@ -31,38 +28,37 @@ type PanelDeps = { color: Resolver; svgPaint: Paint; toHex: (rgb: Rgb) => string
 
 function panel(ctx: Tokens, { x, y, w, h, label }: PanelBox, { color, svgPaint, toHex, outlineFonts }: PanelDeps) {
   const paint = (name: string, as: "fill" | "stroke" = "fill") => svgPaint(color(ctx, name), as)
-  const text = (font: FontKey, str: string, size: number, tx: number, y2: number, anchor: "start" | "end" = "start") => {
+  const text = (font: FontKey, str: string, size: number, at: { x: number; y: number }, anchor: "start" | "end" = "start") => {
     const path = outlineFonts[file[font]].getPath(str, 0, 0, size, { kerning: true })
     const bb = path.getBoundingBox()
-    const left = tx - (anchor === "end" ? bb.x2 : bb.x1)
-    return `<path transform="translate(${left.toFixed(2)} ${y2.toFixed(2)})" d="${path.toPathData(2)}"`
+    const left = at.x - (anchor === "end" ? bb.x2 : bb.x1)
+    return `<path transform="translate(${left.toFixed(2)} ${at.y.toFixed(2)})" d="${path.toPathData(2)}"`
   }
   const out: string[] = []
 
   out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" ${paint("background")} ${paint("border", "stroke")} stroke-width="1"/>`)
-  out.push(text("sans500", label, 16, x + 20, y + 32) + ` ${paint("foreground")}/>`)
-  out.push(text("mono400", `--primary ${toHex(color(ctx, "primary").rgb)}`, 11, x + w - 20, y + 32, "end") + ` ${paint("muted-foreground")}/>`)
+  out.push(text("sans500", label, 16, { x: x + 20, y: y + 32 }) + ` ${paint("foreground")}/>`)
+  out.push(text("mono400", `--primary ${toHex(color(ctx, "primary").rgb)}`, 11, { x: x + w - 20, y: y + 32 }, "end") + ` ${paint("muted-foreground")}/>`)
 
   const swatches = ["primary", "mark-square", "foreground", "muted-foreground", "card", "orange"]
   swatches.forEach((name: string, i: number) => {
     const sx = x + 20 + i * 42
     out.push(`<rect x="${sx}" y="${y + 48}" width="30" height="30" rx="6" ${paint(name)} ${paint("border", "stroke")} stroke-width="1"/>`)
   })
-  out.push(text("mono400", swatches.join(" · "), 9, x + 20, y + 94) + ` ${paint("muted-foreground")}/>`)
+  out.push(text("mono400", swatches.join(" · "), 9, { x: x + 20, y: y + 94 }) + ` ${paint("muted-foreground")}/>`)
 
-  // Alpha proof: the `line` token keeps its 0.22 as an opacity attribute, not baked into the hex.
   const ringY = y + 132
   for (let i = 0; i < 3; i++) {
     out.push(`<circle cx="${x + 36 + i * 40}" cy="${ringY}" r="16" fill="none" ${paint("line", "stroke")} stroke-width="3.5"/>`)
   }
   out.push(`<circle cx="${x + 192}" cy="${ringY}" r="16" fill="none" ${paint("foreground", "stroke")} stroke-width="3.5"/>`)
-  out.push(text("mono400", "--line, alpha kept", 9, x + 20, ringY + 34) + ` ${paint("muted-foreground")}/>`)
-  out.push(text("mono400", "toHex alone", 9, x + 176, ringY + 34) + ` ${paint("muted-foreground")}/>`)
+  out.push(text("mono400", "--line, alpha kept", 9, { x: x + 20, y: ringY + 34 }) + ` ${paint("muted-foreground")}/>`)
+  out.push(text("mono400", "toHex alone", 9, { x: x + 176, y: ringY + 34 }) + ` ${paint("muted-foreground")}/>`)
 
-  out.push(text("sans600", "hmziq Onest 600", 20, x + 20, y + 200) + ` ${paint("foreground")}/>`)
-  out.push(text("sans500", "Onest 500, medium", 15, x + 20, y + 224) + ` ${paint("foreground")}/>`)
-  out.push(text("sans400", "Onest 400, regular", 15, x + 20, y + 244) + ` ${paint("muted-foreground")}/>`)
-  out.push(text("mono400", "JetBrains Mono 400 const ok = true", 12, x + 20, y + 262) + ` ${paint("foreground")}/>`)
+  out.push(text("sans600", "hmziq Onest 600", 20, { x: x + 20, y: y + 200 }) + ` ${paint("foreground")}/>`)
+  out.push(text("sans500", "Onest 500, medium", 15, { x: x + 20, y: y + 224 }) + ` ${paint("foreground")}/>`)
+  out.push(text("sans400", "Onest 400, regular", 15, { x: x + 20, y: y + 244 }) + ` ${paint("muted-foreground")}/>`)
+  out.push(text("mono400", "JetBrains Mono 400 const ok = true", 12, { x: x + 20, y: y + 262 }) + ` ${paint("foreground")}/>`)
   return out.join("\n")
 }
 

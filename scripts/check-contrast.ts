@@ -1,5 +1,3 @@
-// Fails if any text/background pair from theme.css drops below WCAG AA, in dark or light mode.
-// Pairs are defined in @hmziq/brand-core's color.ts.
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"

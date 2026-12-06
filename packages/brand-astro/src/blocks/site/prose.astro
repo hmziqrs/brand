@@ -1,9 +1,4 @@
 ---
-/*
- * Long-form text: posts, pages, docs. The styles live in core's prose.css,
- * scoped to [data-slot=prose] and sized by data-size. `copy` puts the kit's
- * copy button on every Markdown code block inside.
- */
 import "@hmziq/brand-core/prose.css";
 import { cn } from "#brand/utils.ts";
 import type { ProseProps } from "@hmziq/brand-core/props";
@@ -29,10 +24,6 @@ const { size = "compact", copy = false, class: className, ...rest } = Astro.prop
 <script>
   import { mountEach } from "@hmziq/brand-core/page";
 
-  // Markdown code blocks come without a copy button (core's codeMeta leaves it out). Each one gets
-  // a clone of the kit's CopyButton, in its label bar or in the top-right corner. The button's own
-  // delegated click listener does the copying. The model sits in a hidden element, not a <template>:
-  // Astro renders a component's script where it is first used, and a template would leave it inert.
   mountEach<HTMLElement>("[data-slot='prose'][data-copy]", (root) => {
     const holder = root.querySelector<HTMLElement>(":scope > [data-prose-copy]");
     const button = holder ? [...holder.children].find((el) => el.matches("[data-slot='copy-button']") || el.querySelector("[data-slot='copy-button']")) : undefined;

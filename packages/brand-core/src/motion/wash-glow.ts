@@ -1,6 +1,5 @@
 import { pointerHost, reducedMotion } from "./canvas"
 
-/** Where the glow sits in `el`'s box and whether it's on; `onFrame` gets each step. Returns the cleanup. */
 export function followGlow(el: HTMLElement, onFrame: (x: number, y: number, on: boolean) => void) {
   const area = pointerHost(el)
   const still = reducedMotion()
@@ -43,5 +42,4 @@ export function followGlow(el: HTMLElement, onFrame: (x: number, y: number, on: 
   }
 }
 
-/** The glow's mask: a soft circle of `radius` pixels at (x, y). */
 export const glowMask = (x: number, y: number, radius: number) => `radial-gradient(circle ${radius}px at ${x}px ${y}px, black 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%)`

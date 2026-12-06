@@ -1,5 +1,3 @@
-/** Example data for both demo apps: fixed, shared by svelte-app and astro-app, nothing random. */
-
 export type MemberRole = "Owner" | "Admin" | "Member" | "Viewer";
 
 export type MemberStatus = "Active" | "Invited" | "Suspended";
@@ -7,21 +5,17 @@ export type MemberStatus = "Active" | "Invited" | "Suspended";
 export type SignInMethod = "Email" | "Google" | "GitHub";
 
 export type Member = {
-	/** A machine value: shown in mono, copied, never spoken. */
 	id: string;
 	name: string;
 	email: string;
 	role: MemberRole;
 	status: MemberStatus;
-	/** ISO date, or null while they've only been invited. */
 	lastActive: string | null;
-	/** ISO date: when they were added to the workspace. */
 	joined: string;
 	twoStep: boolean;
 	signInMethod: SignInMethod;
 };
 
-/** The workspaces the switcher offers. The current one is `currentWorkspaceId`. */
 export const workspaces = [
 	{ id: "ws_paperplane", name: "Paperplane", symbol: "Pp", address: "paperplane" },
 	{ id: "ws_northwind", name: "Northwind", symbol: "Nw", address: "northwind" },
@@ -36,7 +30,6 @@ export const currentUser = {
 	timeZone: "Europe/Belgrade",
 };
 
-/** The time zones the profile Combobox picks from; includes the current user's zone. */
 export const timeZones: { value: string; label: string }[] = [
 	{ value: "Pacific/Auckland", label: "Auckland" },
 	{ value: "Australia/Brisbane", label: "Brisbane" },
@@ -85,14 +78,12 @@ export const timeZones: { value: string; label: string }[] = [
 	{ value: "Pacific/Honolulu", label: "Honolulu" },
 ];
 
-/** Notification switches' starting values; saved per switch on that page. */
 export const notificationPrefs = {
 	weeklySummary: true,
 	memberJoins: true,
 	usageAt80: false,
 };
 
-// name, role, status, joined, last active, two-step, sign-in method
 const roster: [string, MemberRole, MemberStatus, string, string | null, boolean, SignInMethod][] = [
 	["Maya Fernandes", "Owner", "Active", "2024-03-04", "2026-09-30", true, "Email"],
 	["Kenji Watanabe", "Admin", "Active", "2024-05-12", "2026-09-29", true, "Email"],
@@ -156,7 +147,6 @@ const roster: [string, MemberRole, MemberStatus, string, string | null, boolean,
 	["Esther Bello", "Member", "Invited", "2026-09-30", null, false, "Email"],
 ];
 
-/** Everyone in the workspace, newest joins last. */
 export const members: Member[] = roster.map(([name, role, status, joined, lastActive, twoStep, signInMethod], at) => ({
 	id: `usr_${(at + 1).toString().padStart(2, "0")}`,
 	name,
@@ -169,18 +159,14 @@ export const members: Member[] = roster.map(([name, role, status, joined, lastAc
 	signInMethod,
 }));
 
-/** One member by id, or undefined for an unknown link. */
 export function memberById(id: string): Member | undefined {
 	return members.find((member) => member.id === id);
 }
 
-/** The plan the workspace is on, and what it costs. The price is an example. */
 export const billing = {
 	plan: "Team",
-	/** Shown next to the price, so nobody mistakes it for a real charge. */
 	priceNote: "Example price",
 	price: { amount: 20, currency: "USD", per: "seat a month" },
-	/** ISO date. */
 	renewsOn: "2026-11-01",
 	card: { brand: "Visa", last4: "4242" },
 	invoices: [
@@ -193,23 +179,17 @@ export const billing = {
 	] as const,
 };
 
-/** The overview page's date ranges, as its `range` URL param spells them. */
 export type Range = "7" | "30" | "90";
 
 export type Stat = {
 	label: string;
-	/** Already formatted: "48,210", "42.1%", "1.8 s". */
 	value: string;
 	comparison: string;
-	/** A fraction: 0.12 means +12%. */
 	change: number;
-	/** Which direction is the good one. */
 	good: "up" | "down";
-	/** How the change is written: a share (×100, "%"), whole points, or a plain number. */
 	format: "percent" | "points" | "number";
 };
 
-/** The overview's four stat cards per date range. `change` is a fraction (0.12 = +12%); `good` is the direction shown green. */
 export const overview: Record<Range, Stat[]> = {
 	"7": [
 		{ label: "Visitors", value: "11,482", comparison: "vs last 7 days", change: 0.09, good: "up", format: "percent" },
@@ -234,11 +214,9 @@ export const overview: Record<Range, Stat[]> = {
 export const usage = {
 	events: { used: 7420, limit: 10000, unit: "events", resetsOn: "1 November 2026" },
 	seats: { used: 8, limit: 10, unit: "seats" },
-	/** How long events are kept, in months. */
 	retention: { used: 12, limit: 13, unit: "months" },
 };
 
-/** Resolves with `value` after `ms`, standing in for a network call. Never rejects. */
 export function fakeRequest<T>(value: T, { ms = 600 }: { ms?: number } = {}): Promise<T> {
 	return new Promise((resolve) => {
 		setTimeout(() => resolve(value), ms);

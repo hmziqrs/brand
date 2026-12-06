@@ -111,7 +111,7 @@
 		</Item>
 		<Item variant="outline" size="sm">
 			{#snippet child({ props })}
-				<a href="#" {...props}>
+				<a href="/" {...props}>
 					<ItemMedia>
 						<BadgeCheck class="lucide size-5" />
 					</ItemMedia>
@@ -284,7 +284,7 @@
 			{#each music as song (song.title)}
 				<Item variant="outline">
 					{#snippet child({ props })}
-						<a href="#" {...props}>
+						<a href="/" {...props}>
 							<ItemMedia variant="image">
 								<img
 									src="https://avatar.vercel.sh/{song.title}"

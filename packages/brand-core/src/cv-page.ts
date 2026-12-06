@@ -16,13 +16,11 @@ export type CvData = {
   skills: { group: string; items: string[] }[]
   span: string
   roles: CvRole[]
-  /** The line beside the Projects heading counts these kinds, each with the words it is counted in: ["Open Source", "open source"]. */
   counts: [kind: string, label: string][]
   projects: CvProject[]
   legal: string
 }
 
-/** The key a role has on the experience rail. */
 export const cvRoleKey = (r: CvRole): string => r.org + r.dates
 
 export const cvLatest = (roles: readonly CvRole[]): string | undefined => {
@@ -30,7 +28,6 @@ export const cvLatest = (roles: readonly CvRole[]): string | undefined => {
   return r && cvRoleKey(r)
 }
 
-/** The picture cards for the projects; each links to its website, or its first link. */
 export const cvProjectItems = (projects: readonly CvProject[]) =>
   projects.map((p) => ({ title: p.title, tag: p.category, art: p.art, group: p.kind, meta: p.links.map(([l]) => l).join(" · "), href: (p.links.find(([l]) => l === "Web") ?? p.links[0])[1] }))
 

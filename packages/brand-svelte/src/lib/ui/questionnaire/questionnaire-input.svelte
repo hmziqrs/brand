@@ -21,8 +21,7 @@
 
 	const item = useQuestionnaireItemController("Questionnaire.Input");
 	const id = useId();
-	// svelte-ignore state_referenced_locally
-	const initialDefaultFilled = hasValue(defaultValue);
+	const initialDefaultFilled = untrack(() => hasValue(defaultValue));
 	let inputElement: HTMLInputElement | null = $state(null);
 
 	const controlled = $derived(value !== undefined);

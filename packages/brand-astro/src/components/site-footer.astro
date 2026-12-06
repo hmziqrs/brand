@@ -1,21 +1,10 @@
 ---
-/*
- * The site footer: border-t, no fill, in the wide
- * Container. The intro (wordmark, lede, newsletter), link columns, the family
- * row (when the site config has one), the giant signature, then the legal
- * line with the kit's credit and the socials.
- * Every default comes from the site config; props win.
- *
- * Variants: columns (default), calm (the blog's: the hatch stage and the
- * maker line), simple (one row of links), minimal (one line).
- * Slots: intro (under the lede), stage (behind everything), legal (replaces
- * the legal text), end (after the socials).
- */
 import type { HTMLAttributes } from "astro/types";
 import type { SiteFooterProps } from "@hmziq/brand-core/props";
 import type { FooterColumn, Newsletter, Social } from "@hmziq/brand-core/vocabulary";
 import { focusRing, signatureSize, type as typeRole } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
+import { SIGNATURE_CLASS } from "@hmziq/brand-core/logo";
 import { site as config } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Wordmark from "./wordmark.astro";
@@ -62,7 +51,6 @@ const family = familyProp ?? more ?? true;
 const t = config.strings;
 const credit = creditProp === false ? false : config.credit;
 
-// Config paths are based; props are used as given.
 const columns: readonly FooterColumn[] =
   columnsProp ??
   config.footer.columns.map((col) => ({
@@ -73,7 +61,6 @@ const columns: readonly FooterColumn[] =
 const fromConfig = config.newsletter
   ? { ...config.newsletter, action: config.link(config.newsletter.action), page: config.newsletter.page ? config.link(config.newsletter.page) : undefined }
   : undefined;
-// `true` (deprecated) asks for a form even without a config: it sends the address to /newsletter.
 const newsletter: Newsletter | undefined =
   newsletterProp === false
     ? undefined
@@ -82,7 +69,6 @@ const newsletter: Newsletter | undefined =
       : newsletterProp === true
         ? (fromConfig ?? { action: config.link("/newsletter"), method: "get", mode: "form" })
         : newsletterProp;
-// The footer's short form sends the address to the newsletter page, which finishes the signup.
 const footerForm: Newsletter | undefined = newsletter && (newsletter.page ? { action: newsletter.page, method: "get", mode: "form" } : newsletter);
 const note = noteProp ?? newsletter?.note;
 const rssDefault = newsletter?.rss ?? (config.feeds.rss ? config.link(config.feeds.rss) : undefined);
@@ -93,7 +79,6 @@ const socials: readonly Social[] = socialsProp ?? (legacySocials.length ? legacy
 
 const calm = variant === "calm";
 const full = calm || variant === "columns";
-// Slots by what they render, so a wrapper can forward a slot it didn't get (CalmFooter, SiteLayout).
 const filled = async (name: string) => (Astro.slots.has(name) ? (await Astro.slots.render(name)).trim() : "");
 const [stageHtml, introHtml, endHtml, legalHtml] = await Promise.all([filled("stage"), filled("intro"), filled("end"), filled("legal")]);
 const stage = Boolean(stageHtml);
@@ -143,8 +128,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
           {
             signature && (
               <div class="@container overflow-hidden border-t border-border pt-12">
-                <!-- brand-check-ignore-next-line scale -->
-                <Wordmark name={signature} class="block pb-[0.2em] leading-[0.74] tracking-[-0.05em]" style={{ fontSize: signatureSize(signature) }} />
+                <Wordmark name={signature} class={SIGNATURE_CLASS} style={{ fontSize: signatureSize(signature) }} />
               </div>
             )
           }

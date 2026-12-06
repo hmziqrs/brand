@@ -9,10 +9,6 @@ interface Props extends BrandHeroProps {
   class?: string;
 }
 
-/**
- * Slots: stage, wordmark, heading, eyebrow, actions, meta. `eyebrow` renders under the lede (a label,
- * a boot log): nothing sits above the page's h1.
- */
 const { title, accent, lede, align = "left", panel = false, scrim, titleClass, class: className } = Astro.props;
 const center = align === "center";
 const stage = Astro.slots.has("stage");

@@ -9,7 +9,6 @@
 		label,
 		height = 160,
 		format = (n: number) => n.toLocaleString("en-US"),
-		/** Short numbers for the axis, e.g. 1.2k. */
 		axis = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`),
 		names = ["This period", "Previous"],
 		class: className,
@@ -29,6 +28,7 @@
 	const xH = 26;
 	let width = $state(560);
 	let hover = $state<number | null>(null);
+	let chosen = $state<number | null>(null);
 	const hasPrev = $derived(points.some((p) => p.previous !== undefined));
 	const plotW = $derived(Math.max(1, width - axisW - right));
 	const plotH = $derived(height - top - xH);
@@ -42,18 +42,27 @@
 	const area = $derived(points.length ? `${line}L${xAt(points.length - 1)},${yAt(0)}L${xAt(0)},${yAt(0)}Z` : "");
 	const every = $derived(Math.max(1, Math.ceil(points.length / Math.max(2, Math.floor(plotW / 70)))));
 	const total = $derived(points.reduce((n, p) => n + p.value, 0));
+	const valueNow = $derived(Math.max(0, Math.min(points.length - 1, chosen ?? points.length - 1)));
+	const valueText = $derived.by(() => {
+		const p = points[valueNow];
+		if (!p) return label;
+		return `${p.label}: ${names[0]} ${format(p.value)}${p.previous === undefined ? "" : `, ${names[1]} ${format(p.previous)}`}`;
+	});
 
 	function move(e: PointerEvent) {
 		const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
-		hover = Math.min(points.length - 1, Math.max(0, Math.round((e.clientX - box.left - axisW) / (step || 1))));
+		hover = chosen = Math.min(points.length - 1, Math.max(0, Math.round((e.clientX - box.left - axisW) / (step || 1))));
 	}
+	const forward = new Set(["ArrowRight", "ArrowUp"]);
+	const backward = new Set(["ArrowLeft", "ArrowDown"]);
 	function key(e: KeyboardEvent) {
 		if (e.key === "Escape") return void (hover = null);
-		if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-		e.preventDefault();
 		const last = points.length - 1;
-		const d = e.key === "ArrowRight" ? 1 : -1;
-		hover = hover === null ? (d > 0 ? 0 : last) : Math.min(last, Math.max(0, hover + d));
+		const d = forward.has(e.key) ? 1 : backward.has(e.key) ? -1 : 0;
+		const jump = e.key === "Home" ? 0 : e.key === "End" ? last : null;
+		if (!d && jump === null) return;
+		e.preventDefault();
+		hover = chosen = jump ?? (hover === null ? (d > 0 ? 0 : last) : Math.min(last, Math.max(0, hover + d)));
 	}
 </script>
 
@@ -64,13 +73,16 @@
 			<span class="flex gap-3 text-muted-foreground"><span class="inline-flex items-center gap-2"><i aria-hidden="true" class="h-1 w-3 rounded-full bg-primary"></i>{names[0]}</span><span class="inline-flex items-center gap-2"><i aria-hidden="true" class="w-3 border-t-2 border-dashed border-muted-foreground"></i>{names[1]}</span></span>
 		{/if}
 	</figcaption>
-	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 	<div
 		bind:clientWidth={width}
 		class="relative w-full rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		style:height={`${height}px`}
-		role="application"
+		role="slider"
 		aria-label={`${label}: ${points.length} points, ${format(total)} in all, from ${format(points[0]?.value ?? 0)} to ${format(points.at(-1)?.value ?? 0)}. Use the arrow keys for each point.`}
+		aria-valuemin={0}
+		aria-valuemax={Math.max(0, points.length - 1)}
+		aria-valuenow={valueNow}
+		aria-valuetext={valueText}
 		tabindex="0"
 		onpointermove={move}
 		onpointerleave={() => (hover = null)}

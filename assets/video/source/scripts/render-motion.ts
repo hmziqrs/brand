@@ -1,8 +1,3 @@
-// Renders every ring preset as a 1920×1080 WebM, plus the 640-wide ripple-turn GIF.
-// Each loop is seam-checked before rendering: its period ends where it began, and its last frame differs from its first.
-//
-//   bun run render:motion                    every loop and the GIF
-//   bun run render:motion --only ripple-turn one loop
 import { mkdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
@@ -19,7 +14,6 @@ const entryPoint = join(root, "assets/video/source/src/index.ts")
 const exportsDir = join(root, "assets/motion/exports")
 const fps = 30
 
-/** Seam check: the state at the period end must equal the start, and the frame before the wrap must not copy the first; otherwise the cut shows. */
 function seam(loop: Loop) {
   const picture = heroPicture(loopSeed)
   const tokens = readTheme(readFileSync(join(root, "packages/brand-core/theme.css"), "utf8")).dark

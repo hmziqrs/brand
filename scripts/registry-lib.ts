@@ -1,5 +1,3 @@
-// Engine behind both kit registries. The roster (packages/brand-roster/pieces.json) is the source of truth for pieces.
-
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, dirname, relative, resolve } from "node:path";
 
@@ -23,7 +21,6 @@ export type BuildConfig = {
   finalSeeds?: Seed[];
 };
 
-/** kebab-case, the registry item name for a piece. */
 export const kebab = (name: string): string =>
   name
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
@@ -41,7 +38,6 @@ export function writeJson(path: string, value: unknown): void {
 export const rel = (root: string, file: string): string => relative(root, file).split("\\").join("/");
 export const abs = (root: string, relPath: string): string => join(root, ...relPath.split("/"));
 
-/** Every file under `dir`, recursively, sorted for deterministic output. */
 export function walkFiles(dir: string, out: string[] = []): string[] {
   if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir).sort()) {
@@ -52,15 +48,10 @@ export function walkFiles(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-/** Strips block comments so doc-comment `@import` lines are not read as imports. */
 export function stripBlockComments(source: string): string {
   return source.replace(/\/\*[\s\S]*?\*\//g, "");
 }
 
-/**
- * Blanks template-literal text (comments and quoted strings are kept verbatim)
- * so import-looking code samples held in literals are not read as imports.
- */
 export function blankTemplateLiterals(source: string): string {
   let out = "";
   let i = 0;
@@ -121,11 +112,9 @@ export function blankTemplateLiterals(source: string): string {
   return out;
 }
 
-/** Kit-internal specifier prefixes: `#brand/` (package.json "imports", the Astro kit) and the legacy `$brand/` alias. */
 export const KIT_PREFIXES = ["#brand/", "$brand/"] as const;
 const kitPrefix = (spec: string): string | undefined => KIT_PREFIXES.find((p) => spec.startsWith(p));
 
-/** Resolves an import specifier to a kit source file, or null when external. */
 export function resolveImport(spec: string, fromFile: string, srcRoot: string): string | null {
   let base: string;
   const prefix = kitPrefix(spec);
@@ -133,7 +122,6 @@ export function resolveImport(spec: string, fromFile: string, srcRoot: string): 
   else if (spec.startsWith(".")) base = resolve(dirname(fromFile), spec);
   else return null;
 
-  // Mirrors Vite: a spec may name an extension that differs on disk (`./logo-style.js` for `logo-style.ts`).
   const tries = [
     base,
     `${base}.ts`,
@@ -149,6 +137,17 @@ export function resolveImport(spec: string, fromFile: string, srcRoot: string): 
   return null;
 }
 
+function addImports(file: string, entry: { kitImports: Set<string>; externals: Set<string> }, srcRoot: string, importPattern: RegExp) {
+  const source = blankTemplateLiterals(stripBlockComments(readFileSync(file, "utf8")));
+  for (const match of source.matchAll(importPattern)) {
+    const spec = match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5];
+    if (!spec) continue;
+    const resolved = resolveImport(spec, file, srcRoot);
+    if (resolved && resolved !== file) entry.kitImports.add(resolved);
+    else if (!resolved && !spec.startsWith(".") && !kitPrefix(spec)) entry.externals.add(spec);
+  }
+}
+
 export function buildGraph(srcRoot: string, { codeExtensions, exclude = () => false }: { codeExtensions: string[]; exclude?: (file: string) => unknown }): Graph {
   const graph: Graph = new Map();
   for (const file of walkFiles(srcRoot)) {
@@ -159,20 +158,10 @@ export function buildGraph(srcRoot: string, { codeExtensions, exclude = () => fa
 
   const importPattern =
     /(?:import|export)[^'"`]*from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']|@plugin\s+["']([^"']+)["']|(?<![@\w])import\s+["']([^"']+)["']/g;
-  for (const [file, entry] of graph) {
-    const source = blankTemplateLiterals(stripBlockComments(readFileSync(file, "utf8")));
-    for (const match of source.matchAll(importPattern)) {
-      const spec = match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5];
-      if (!spec) continue;
-      const resolved = resolveImport(spec, file, srcRoot);
-      if (resolved && resolved !== file) entry.kitImports.add(resolved);
-      else if (!resolved && !spec.startsWith(".") && !kitPrefix(spec)) entry.externals.add(spec);
-    }
-  }
+  for (const [file, entry] of graph) addImports(file, entry, srcRoot, importPattern);
   return graph;
 }
 
-// Framework builtins an app already has; never listed as item dependencies.
 const SKIP_EXTERNALS: Set<string> = new Set([
   "svelte",
   "svelte/elements",
@@ -186,29 +175,34 @@ const SKIP_EXTERNALS: Set<string> = new Set([
   "tw-animate-css",
 ]);
 
-/** Maps external import specifiers to `name@version`. An unknown version throws. */
+function packageName(spec: string): string {
+  if (spec.startsWith("@lucide/svelte")) return "@lucide/svelte";
+  if (spec.startsWith("@lucide/astro")) return "@lucide/astro";
+  if (spec.startsWith("shiki")) return "shiki";
+  if (spec.startsWith("simple-icons")) return "simple-icons";
+  if (spec.startsWith("@starwind-ui/")) return "@starwind-ui/astro";
+  if (spec.startsWith("shadcn-svelte/")) return "shadcn-svelte";
+  return spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
+}
+
+function skippable(spec: string): boolean {
+  if (SKIP_EXTERNALS.has(spec) || kitPrefix(spec)) return true;
+  return spec.startsWith("svelte/") || spec.startsWith("astro:") || spec.startsWith("astro/") || spec.startsWith("virtual:");
+}
+
 export function npmDependencies(externals: Set<string>, versions: Versions): string[] {
   const scoped = (spec: string, name: string): { spec: string; name: string; version: string | undefined } => ({ spec, name, version: versions[name] });
   const deps = new Set<string>();
   for (const spec of externals) {
-    // `astro:*` modules and subpaths come with Astro; `virtual:*` modules come from a Vite plugin (the brand integration, or core's brandSite()).
-    if (SKIP_EXTERNALS.has(spec) || spec.startsWith("svelte/") || spec.startsWith("astro:") || spec.startsWith("astro/") || spec.startsWith("virtual:") || kitPrefix(spec)) continue;
-    let name: string;
+    if (skippable(spec)) continue;
     if (spec.startsWith("@hmziq/brand-core")) {
       deps.add(`@hmziq/brand-core@${versions.core}`);
-      // Scenes is core's optional three.js peer: an item importing it carries three itself.
       if (spec.startsWith("@hmziq/brand-core/motion/scenes") && versions.three) {
         deps.add(`three@${versions.three}`);
       }
       continue;
     }
-    if (spec.startsWith("@lucide/svelte")) name = "@lucide/svelte";
-    else if (spec.startsWith("@lucide/astro")) name = "@lucide/astro";
-    else if (spec.startsWith("shiki")) name = "shiki";
-    else if (spec.startsWith("simple-icons")) name = "simple-icons";
-    else if (spec.startsWith("@starwind-ui/")) name = "@starwind-ui/astro";
-    else if (spec.startsWith("shadcn-svelte/")) name = "shadcn-svelte";
-    else name = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
+    const name = packageName(spec);
     const { version } = scoped(spec, name);
     if (!version) {
       throw new Error(
@@ -220,7 +214,6 @@ export function npmDependencies(externals: Set<string>, versions: Versions): str
   return [...deps].sort();
 }
 
-/** Every kit file is claimed by exactly one item. Seeds claim in order: primary claims, then closures. */
 export function claimFiles(graph: Graph, seeds: Seed[], catchAllName: (file: string) => string): { owner: Map<string, string>; items: Map<string, Set<string>> } {
   const owner = new Map<string, string>();
   const items = new Map<string, Set<string>>();
@@ -228,8 +221,12 @@ export function claimFiles(graph: Graph, seeds: Seed[], catchAllName: (file: str
   const claim = (name: string, file: string): boolean => {
     if (owner.has(file)) return false;
     owner.set(file, name);
-    if (!items.has(name)) items.set(name, new Set());
-    items.get(name).add(file);
+    let set = items.get(name);
+    if (!set) {
+      set = new Set();
+      items.set(name, set);
+    }
+    set.add(file);
     return true;
   };
 
@@ -239,8 +236,10 @@ export function claimFiles(graph: Graph, seeds: Seed[], catchAllName: (file: str
     const queue = [...seed.files];
     while (queue.length) {
       const file = queue.shift();
-      if (!graph.has(file)) continue;
-      for (const next of graph.get(file).kitImports) if (claim(seed.name, next)) queue.push(next);
+      if (!file) continue;
+      const node = graph.get(file);
+      if (!node) continue;
+      for (const next of node.kitImports) if (claim(seed.name, next)) queue.push(next);
     }
   }
 
@@ -248,15 +247,18 @@ export function claimFiles(graph: Graph, seeds: Seed[], catchAllName: (file: str
   for (const file of graph.keys()) {
     if (owner.has(file)) continue;
     const name = catchAllName(file);
-    if (!catchAlls.has(name)) catchAlls.set(name, []);
-    catchAlls.get(name).push(file);
+    let list = catchAlls.get(name);
+    if (!list) {
+      list = [];
+      catchAlls.set(name, list);
+    }
+    list.push(file);
   }
   for (const [name, files] of catchAlls) for (const file of files) claim(name, file);
 
   return { owner, items };
 }
 
-/** Roster pieces are claimed before stock, so a piece always wins its own file. */
 export function buildItems(config: BuildConfig): Item[] {
   const graph = buildGraph(config.srcRoot, config);
   const seeds = [...config.baseSeeds, ...config.pieceSeeds, ...config.stockSeeds, ...(config.finalSeeds ?? [])];
@@ -284,7 +286,6 @@ export function buildItems(config: BuildConfig): Item[] {
   built.sort((a, b) => a.name.localeCompare(b.name));
   const cycle = findCycle(built);
   if (cycle) {
-    // Name the imports behind each step, so the fix is obvious.
     const why = cycle.slice(0, -1).map((from, i) => {
       const to = cycle[i + 1];
       const edges: string[] = [];
@@ -300,7 +301,6 @@ export function buildItems(config: BuildConfig): Item[] {
   return built;
 }
 
-/** The first registryDependencies cycle among `items`, as names from the start back to it, or null. */
 export function findCycle(items: Item[]): string[] | null {
   const deps = new Map(items.map((i) => [i.name, i.registryDependencies]));
   const done = new Set<string>();

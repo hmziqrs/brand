@@ -4,30 +4,18 @@ import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeome
 import { flat, line, moveSegments, type SceneBuilder } from "./stage"
 
 export type LatticeSettings = {
-  /** How big the ball is, in steps between atoms. Bigger means more atoms. */
   atoms: number
-  /** Room between atoms: 1 as in the crystal, 1.5 half as much again. */
   spacing: number
   iron: number
-  /** Size of an oxygen (grey) atom. 0 hides them. */
   oxygen: number
-  /** How strong the grey of oxygen is, 0 to 1 (1 is grey text). */
   oxygenTone: number
-  /** Bond line width in pixels. 0 hides them. */
   bonds: number
-  /** How strong the bond lines are, 0 to 1 (0.22 is the rings' faint line). */
   bondTone: number
-  /** The cell's line width in pixels. 0 hides it. */
   cell: number
-  /** How strong the cell's near edges are, 0 to 1. */
   cellTone: number
-  /** How strong the edges on the cell's far side are, 0 to 1. 0 hides them. */
   cellBack: number
-  /** How much the far side fades into the page, 0 to 1. */
   fade: number
-  /** Seconds for one full turn. 0 stands still. */
   turn: number
-  /** How far it leans toward you, in degrees. */
   tilt: number
 }
 
@@ -51,11 +39,9 @@ const A1 = new Vector3(1, 0, 0)
 const A2 = new Vector3(0.5, Math.sqrt(3) / 2, 0)
 const A3 = new Vector3(0, 0, 1.05)
 const BOND = 0.86
-// Room from the cell's faces, in steps between atoms, besides the atom's size.
 const GAP = 0.15
 const FOV = 35
 
-/** The cell: a truncated icosahedron with corners 1 from the middle. */
 function football() {
   const g = (1 + Math.sqrt(5)) / 2
   const ico = [[-1, g, 0], [1, g, 0], [-1, -g, 0], [1, -g, 0], [0, -1, g], [0, 1, g], [0, -1, -g], [0, 1, -g], [g, 0, -1], [g, 0, 1], [-g, 0, -1], [-g, 0, 1]].map(([x, y, z]) => new Vector3(x, y, z))
@@ -63,14 +49,22 @@ function football() {
   const corners: Vector3[] = []
   const found = new Map<string, number>()
   near.forEach((js, i) => js.forEach((j) => found.set(`${i},${j}`, corners.push(ico[i].clone().multiplyScalar(2).add(ico[j]).normalize()) - 1)))
-  const at = (i: number, j: number) => found.get(`${i},${j}`)!
+  const at = (i: number, j: number) => {
+    const id = found.get(`${i},${j}`)
+    if (id === undefined) throw new Error("Lattice corner is missing.")
+    return id
+  }
   const faces: number[][] = []
   for (let a = 0; a < 12; a++)
     for (const b of near[a])
       for (const c of near[b]) if (a < b && b < c && near[a].includes(c)) faces.push([at(a, b), at(b, a), at(b, c), at(c, b), at(c, a), at(a, c)])
   for (let a = 0; a < 12; a++) {
     const ring = [near[a][0]]
-    while (ring.length < 5) ring.push(near[a].find((b) => !ring.includes(b) && near[b].includes(ring[ring.length - 1]))!)
+    while (ring.length < 5) {
+      const next = near[a].find((b) => !ring.includes(b) && near[b].includes(ring[ring.length - 1]))
+      if (next === undefined) throw new Error("Lattice face is open.")
+      ring.push(next)
+    }
     faces.push(ring.map((b) => at(a, b)))
   }
   const planes = faces.map((ids) => {
@@ -83,13 +77,20 @@ function football() {
       const b = ids[(k + 1) % ids.length]
       const key = a < b ? `${a},${b}` : `${b},${a}`
       if (!sides.has(key)) sides.set(key, { a, b, faces: [] })
-      sides.get(key)!.faces.push(f)
+      sides.get(key)?.faces.push(f)
     }),
   )
   return { corners, planes, edges: [...sides.values()] }
 }
 
 const cell = football()
+
+function addSite(p: Vector3, radius: number, seen: Set<string>, found: Vector3[]) {
+  const key = `${Math.round(p.x * 100)},${Math.round(p.y * 100)},${Math.round(p.z * 100)}`
+  if (p.length() > radius || seen.has(key)) return
+  seen.add(key)
+  found.push(p)
+}
 
 function sites(radius: number, offsets: Vector3[]) {
   const seen = new Set<string>()
@@ -99,20 +100,13 @@ function sites(radius: number, offsets: Vector3[]) {
     for (let j = -n - 2; j <= n + 2; j++)
       for (let k = -n; k <= n; k++)
         for (const offset of offsets) {
-          const p = new Vector3().addScaledVector(A1, i).addScaledVector(A2, j).addScaledVector(A3, k).add(offset)
-          const key = `${Math.round(p.x * 100)},${Math.round(p.y * 100)},${Math.round(p.z * 100)}`
-          if (p.length() <= radius && !seen.has(key)) {
-            seen.add(key)
-            found.push(p)
-          }
+          addSite(new Vector3().addScaledVector(A1, i).addScaledVector(A2, j).addScaledVector(A3, k).add(offset), radius, seen, found)
         }
   return found
 }
 
-/** The atoms and bonds for these settings, before spacing, and how much to scale the cell by. */
 export function latticeModel(settings: Partial<LatticeSettings> = {}) {
   const s = { ...latticeDefaults, ...settings }
-  // The room an atom keeps from the faces. Sizes are measured after spacing, the atoms before.
   const room = (size: number) => GAP + size / s.spacing
   const scale = (s.atoms + room(Math.max(s.iron, s.oxygen))) / Math.min(...cell.planes.map((p) => p.distance))
   const fits = (size: number) => (p: Vector3) => cell.planes.every((f) => p.dot(f.normal) <= f.distance * scale - room(size))
@@ -146,10 +140,8 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
   scene.add(ball)
   if (s.bonds > 0) ball.add(new LineSegments2(new LineSegmentsGeometry().setPositions(bonds.map((v) => v * s.spacing)), line("ink", s.bonds, s.bondTone)))
   if (s.cell > 0) {
-    // A set's spare places repeat one of its own edges, which draws nothing new.
     const all = new Float32Array(cell.edges.flatMap(({ a, b }) => [...cell.corners[a].toArray(), ...cell.corners[b].toArray()].map((v) => v * outer)))
     const edge = (n: number) => all.subarray(n * 6, n * 6 + 6)
-    // Each set gets its own copy: the geometry keeps the array it's given and is rewritten in place.
     const nearLines = new LineSegments2(new LineSegmentsGeometry().setPositions(all.slice()), line("ink", s.cell, s.cellTone))
     const farLines = new LineSegments2(new LineSegmentsGeometry().setPositions(all.slice()), line("ink", s.cell * 0.7, s.cellBack))
     ball.add(nearLines)
@@ -178,7 +170,6 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
   const start = random() * Math.PI * 2
   const lean = (s.tilt * Math.PI) / 180
   const speed = s.turn > 0 ? (Math.PI * 2) / s.turn : 0
-  // In perspective that sphere looks a touch bigger than it is: 1 / cos of half the lens. Plus a little room.
   const view = ((outer / Math.cos((FOV * Math.PI) / 360)) * 2 * 1.04)
   return {
     size: [view, view],

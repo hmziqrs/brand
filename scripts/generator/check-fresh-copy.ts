@@ -1,7 +1,3 @@
-// `bun run check:fresh-copy <svelte|astro>`: runs new-project into a temp folder outside the repo, with registries served from
-// a local `registry:build`, then builds it. Before core is on npm, core is packed locally (`bun pm pack`): the same tarball publish uploads.
-// A release happens only when this passes.
-
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -18,7 +14,7 @@ const flag = (name: string): string | undefined => {
   return i > -1 ? args[i + 1] : undefined;
 };
 const kind = args.find((a) => !a.startsWith("--"));
-if (!["svelte", "astro"].includes(kind)) {
+if (kind !== "svelte" && kind !== "astro") {
   console.error("Usage: bun run check:fresh-copy <svelte|astro> [--keep] [--static] [--core <spec>]");
   process.exit(1);
 }
@@ -45,12 +41,10 @@ if (coreSpec) {
     coreVersion === "0.0.0"
       ? "0.0.0 is not on npm (never released); installing the local bun pm pack tarball — the same bytes publish would upload"
       : `${coreVersion} is not on npm yet; installing the local bun pm pack tarball — the same bytes publish would upload`;
-  // Tarball is already in package.json when items install; the items' npm spec would send CLIs to npm for a missing version.
   serverArgs = ["--without-core"];
 }
 console.log(`== @hmziq/brand-core: ${coreNote}`);
 
-// Served from a separate process: new-project's spawnSync would freeze a server in this one.
 const server = await serveRegistries(serverArgs).catch((error) => {
   packed?.cleanup();
   throw error;

@@ -1,9 +1,3 @@
-/**
- * brand.hmziq.rs's site config: every kit piece reads its defaults from here
- * (the header, the footer, the head tags). astro.config.ts hands this file to
- * `brand({ site: "./src/site.ts" })`. The icons are the hmziq pack, served by
- * the integration.
- */
 import { defineSite } from "@hmziq/brand-core/site";
 import { hmziq } from "@hmziq/brand-core/presets/hmziq";
 import { links } from "./lib/links";
@@ -17,7 +11,6 @@ const pages = [
 ];
 
 export default defineSite({
-  // The owner's identity (family row, author, signature) comes from the preset; the kit's own site shows no credit.
   preset: hmziq,
   credit: false,
   id: "hmziq",

@@ -4,14 +4,7 @@ import type { Root } from "hast"
 import { slug } from "../scroll-spy.ts"
 import { textOf } from "./hast.ts"
 
-/*
- * Anchored `##` and `###` headings: the id is the heading's text through the kit's `slug`, so
- * TOC links and scroll spy match it. Repeats get `slug-1`, `slug-2` (github-slugger style).
- * `#` and `####` are left alone: a page's title is its own block.
- */
-
 export const headingAnchor: Plugin<[], Root> = () => (tree) => {
-  // Per document: two posts that each have one `## Setup` start fresh.
   const seen = new Map<string, number>()
   visit(tree, "element", (node) => {
     if (node.tagName !== "h2" && node.tagName !== "h3") return

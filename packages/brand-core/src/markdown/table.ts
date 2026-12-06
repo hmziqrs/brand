@@ -3,12 +3,6 @@ import { visit } from "unist-util-visit"
 import type { Element, Root } from "hast"
 import { el } from "./hast.ts"
 
-/*
- * Markdown tables in the DataTable's lines style: a strong line under the headings, thin lines
- * between rows, and the first column as the name. Only tables with a `thead` are dressed; the
- * delimiter row's alignment is dropped, since the kit's tables do not align cells.
- */
-
 const rowClass = "border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent"
 const headCellClass = "text-left align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3"
 const nameCellClass = "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground"

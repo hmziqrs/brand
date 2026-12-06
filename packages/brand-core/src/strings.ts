@@ -1,49 +1,24 @@
-/**
- * Every word the kit's site pieces write on their own: aria labels, button
- * words, empty states, form messages, group names. One dictionary with plain
- * English defaults, so a site can reword or translate the chrome in one place:
- * `defineSite({ strings: { footer: { rss: "Feed" } } })` (a partial, deep
- * override). Props on a piece still win over both.
- *
- * `{name}`-style holes are filled with `fill()`.
- */
-
-/** The kit's chrome words, by piece. */
 export interface KitStrings {
   nav: {
-    /** The main nav's label. */
     main: string
-    /** The phone menu button and panel. */
     menu: string
-    /** The overflow menu when the links don't fit. */
     more: string
-    /** The announcement's close button. */
     closeAnnouncement: string
-    /** The header's GitHub button. */
     github: string
   }
   theme: {
-    /** The theme toggle's label. */
     toggle: string
-    /** A toggle that names what it does next (Svelte's): in dark mode. */
     toLight: string
-    /** The same, in light mode. */
     toDark: string
   }
   footer: {
-    /** The link columns' nav label. */
     columns: string
-    /** The socials row's label. */
     socials: string
-    /** The family row's name when the site config gives none. */
     family: string
-    /** Before the RSS link under the newsletter: "Or follow the". */
     follow: string
-    /** The RSS link's words. */
     rss: string
   }
   newsletter: {
-    /** The email field's label. */
     label: string
     placeholder: string
     submit: string
@@ -51,19 +26,15 @@ export interface KitStrings {
     captcha: string
     sending: string
     done: string
-    /** `{time}` is the wait. */
     busy: string
     failed: string
     offline: string
-    /** NewsletterBand's heading. */
     title: string
-    /** NewsletterBand's feed button. */
     rss: string
   }
   consent: {
     title: string
     lede: string
-    /** The link to the policy. */
     policy: string
     essential: string
     essentialNote: string
@@ -73,39 +44,27 @@ export interface KitStrings {
     choose: string
     save: string
     back: string
-    /** The default optional kind. */
     analytics: string
     analyticsNote: string
   }
   post: {
-    /** The contents box's label. */
     contents: string
-    /** The related posts' heading. */
     related: string
-    /** The byline's label. */
     writtenBy: string
-    /** `{name}` and `{platform}`: "Ada on GitHub". */
     authorOn: string
-    /** The big card's link words. */
     read: string
-    /** PostList with nothing to show. */
     empty: string
   }
   share: {
     label: string
     more: string
-    /** `{name}` is the network. */
     on: string
     copy: string
-    /** The sentence variant's start: "Share this page on". */
     sentence: string
-    /** Before the last network in the sentence: "or". */
     or: string
   }
   topics: {
-    /** The chip that shows every topic. */
     all: string
-    /** `{topic}`: MagazineIndex's empty topic. */
     empty: string
     search: string
     startHere: string
@@ -114,79 +73,58 @@ export interface KitStrings {
     furtherBackHint: string
     shelf: string
     shelfLede: string
-    /** TopicCards' mark on the picked topic. */
     showing: string
-    /** TopicCards' count words: one post, many posts. */
     post: string
     posts: string
-    /** `{minutes}` of reading in a topic. */
     minutes: string
-    /** `{title}` of a topic's newest post. */
     latestTitle: string
   }
   legal: {
-    /** Before the date: "Last updated". */
     updated: string
     contents: string
     summary: string
     questions: string
     documents: string
-    /** Before "Last updated" on a legal page's note: "Legal". */
     kind: string
-    /** The link to a document's change history. */
     history: string
   }
   notFound: {
-    /** The heading over the suggested pages. */
     next: string
   }
   changelog: {
     search: string
-    /** `{count}` older releases. */
     openOlder: string
-    /** Before the query: "No change matches". */
     empty: string
     latest: string
     latestRelease: string
     hide: string
-    /** `{count}` and `{s}` (the plural "s"). */
     showAll: string
     kinds: string
-    /** Closes the older releases again. */
     fold: string
-    /** After the query when a kind is picked: "in {kind}". */
     in: string
   }
   faq: {
     search: string
     reviewed: string
     topics: string
-    /** Before the query: "No questions match". */
     empty: string
     emptyEnd: string
   }
   code: {
-    /** The tab list over a block with versions. */
     versions: string
     copy: string
     copied: string
   }
   docs: {
-    /** The docs menu's label. */
     pages: string
-    /** The link to a page's source. */
     edit: string
-    /** `{product}`: the link to the product's repository. */
     github: string
   }
-  /** BackLink's default words. */
   back: string
 }
 
-/** A deep partial: any key at any depth can be left out. */
 export type DeepPartial<T> = { [K in keyof T]?: T[K] extends string ? string : T[K] extends object ? DeepPartial<T[K]> : T[K] }
 
-/** The defaults: plain English. */
 export const kitStrings: KitStrings = {
   nav: {
     main: "Main",
@@ -301,10 +239,6 @@ export const kitStrings: KitStrings = {
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype
 
-/**
- * Merges plain objects key by key; arrays, functions and every other value in
- * `over` replace what is in `base`. `undefined` in `over` keeps `base`.
- */
 export function deepMerge<T>(base: T, over: unknown): T {
   if (over === undefined) return base
   if (!isPlainObject(base) || !isPlainObject(over)) return over as T
@@ -316,12 +250,10 @@ export function deepMerge<T>(base: T, over: unknown): T {
   return out as T
 }
 
-/** The defaults with a site's (or a piece's) overrides on top. */
 export function resolveStrings(...overrides: (DeepPartial<KitStrings> | undefined)[]): KitStrings {
   return overrides.reduce<KitStrings>((acc, over) => deepMerge(acc, over), kitStrings)
 }
 
-/** Fills `{name}` holes: `fill("Share on {name}", { name: "X" })`. Unknown holes stay as written. */
 export function fill(template: string, values: Readonly<Record<string, string | number>>): string {
   return template.replace(/\{(\w+)\}/g, (hole, key: string) => (key in values ? String(values[key]) : hole))
 }

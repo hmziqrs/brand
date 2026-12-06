@@ -16,7 +16,6 @@ const toc = article.sections.map((s) => ({ id: s.id, label: s.title }));
 const tldr = product ? undefined : blogArticle.tldr;
 const quote = product ? undefined : blogArticle.quote;
 
-// A post with its own picture, set as a band: full width under the header, then pinned under the nav as a strip.
 const banded: PostItem = {
   ...blogPosts[0],
   cover: { src: "/covers/example.svg", alt: "Example cover: rings on a grid", width: 1200, height: 675, lineArt: true },

@@ -19,7 +19,6 @@
 		account,
 		topbar,
 		breadcrumbs = [],
-		/** Read from the `sidebar_state` cookie by the page. */
 		open = true,
 		class: className,
 		children,
@@ -92,9 +91,6 @@
 	</div>
 	<Sheet.Root bind:open={menuOpen}>
 		<Sheet.Content side="left" class="w-72 p-0">
-			<!-- The mobile sheet's close-on-link rule is held by the links themselves: shell-nav, and the brand
-			     and account blocks through the sidebar context, since their dropdown items are portaled outside.
-			-->
 			<Sheet.Header class="sr-only">
 				<Sheet.Title>Menu</Sheet.Title>
 				<Sheet.Description>Where in the workspace you can go.</Sheet.Description>

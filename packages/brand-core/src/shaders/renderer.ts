@@ -8,58 +8,26 @@ export type ShaderHandle = {
   dispose: () => void;
 };
 
-export async function mountShader(
-  canvas: HTMLCanvasElement,
-  initial: ShaderRenderOptions,
-  signal: AbortSignal,
-  onFailure: (message: string) => void,
-  onTime?: (time: number) => void,
-): Promise<ShaderHandle> {
+type GpuSetup = {
+  device: GPUDevice
+  context: GPUCanvasContext
+  format: GPUTextureFormat
+  uniformBuffer: GPUBuffer
+  pipelines: Map<GPUTextureFormat, { pipeline: GPURenderPipeline; bind: GPUBindGroup }>
+}
+
+async function setupGpu(canvas: HTMLCanvasElement, signal: AbortSignal, aborted: () => boolean): Promise<GpuSetup> {
   if (!navigator.gpu) throw new Error("WebGPU unavailable. Showing the preset snapshot.");
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: "low-power" });
   if (!adapter) throw new Error("No GPU adapter. Showing the preset snapshot.");
   const device = await adapter.requestDevice();
-  let disposed = false;
-  let uniform: GPUBuffer | undefined;
   const context = canvas.getContext("webgpu");
-  let frameId = 0;
-  let resizeObserver: ResizeObserver | undefined;
-  let intersection: IntersectionObserver | undefined;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let options = initial;
-  let activeTime = initial.recipe.time;
-  let lastFrame = 0;
-  let lastReport = 0;
-  let visible = false;
-  let dirty = true;
-  let drawFrame: FrameRequestCallback | undefined;
-
-  function dispose() {
-    if (disposed) return;
-    disposed = true;
-    cancelAnimationFrame(frameId);
-    resizeObserver?.disconnect();
-    intersection?.disconnect();
-    reduced.removeEventListener("change", schedule);
-    document.removeEventListener("visibilitychange", schedule);
-    signal.removeEventListener("abort", dispose);
-    uniform?.destroy();
-    context?.unconfigure();
-    device.destroy();
-  }
-  signal.addEventListener("abort", dispose, { once: true });
-  device.lost.then(info => {
-    if (!disposed) { dispose(); onFailure(`GPU connection lost: ${info.message || "showing the preset snapshot."}`); }
-  });
-  device.addEventListener("uncapturederror", event => {
-    if (!disposed) { dispose(); onFailure(event.error.message); }
-  });
   try {
     if (signal.aborted) throw new Error("Shader mount cancelled.");
     if (!context) throw new Error("GPU canvas unavailable. Showing the preset snapshot.");
     const format = navigator.gpu.getPreferredCanvasFormat();
     context.configure({ device, format, alphaMode: "opaque" });
-    uniform = device.createBuffer({ size: 256, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+    const uniformBuffer = device.createBuffer({ size: 256, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
     const module = device.createShaderModule({ code: shaderSource });
     const info = await module.getCompilationInfo();
     const errors = info.messages.filter(message => message.type === "error");
@@ -72,33 +40,120 @@ export async function mountShader(
         fragment: { module, entryPoint: "fs_main", targets: [{ format: target }] },
         primitive: { topology: "triangle-list" },
       });
-      if (signal.aborted || disposed) throw new Error("Shader mount cancelled.");
-      const bind = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: uniform } }] });
+      if (signal.aborted || aborted()) throw new Error("Shader mount cancelled.");
+      const bind = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: uniformBuffer } }] });
       pipelines.set(target, { pipeline, bind });
     }
+    return { device, context, format, uniformBuffer, pipelines };
+  } catch (error) {
+    device.destroy();
+    throw error;
+  }
+}
 
-    function render(width: number, height: number, target: GPUTexture, targetFormat: GPUTextureFormat, compare: number, readback?: { buffer: GPUBuffer; stride: number }) {
-      if (disposed) throw new Error("Shader renderer is unavailable.");
-      device.queue.writeBuffer(uniform, 0, shaderUniforms({ ...options.recipe, time: activeTime }, width, height, options.output, compare));
-      const encoder = device.createCommandEncoder();
-      const pass = encoder.beginRenderPass({ colorAttachments: [{ view: target.createView(), loadOp: "clear", storeOp: "store", clearValue: [0, 0, 0, 1] }] });
-      const { pipeline, bind } = pipelines.get(targetFormat)!;
-      pass.setPipeline(pipeline);
-      pass.setBindGroup(0, bind);
-      pass.draw(3);
-      pass.end();
-      if (readback) encoder.copyTextureToBuffer({ texture: target }, { buffer: readback.buffer, bytesPerRow: readback.stride, rowsPerImage: height }, [width, height]);
-      device.queue.submit([encoder.finish()]);
-    }
+type RenderPass = { compare: number; readback?: { buffer: GPUBuffer; stride: number } }
+type RenderTarget = { width: number; height: number; texture: GPUTexture; format: GPUTextureFormat }
+type RenderState = { gpu: GpuSetup; options: () => ShaderRenderOptions; activeTime: () => number; disposed: () => boolean }
 
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const ratio = Math.min(devicePixelRatio || 1, 1.5) * Math.max(.25, Math.min(1, options.quality));
-      const limit = device.limits.maxTextureDimension2D;
-      canvas.width = Math.max(1, Math.min(limit, Math.round(rect.width * ratio)));
-      canvas.height = Math.max(1, Math.min(limit, Math.round(rect.height * ratio)));
-      schedule();
-    }
+function renderGpu({ gpu, options, activeTime, disposed }: RenderState, { width, height, texture, format }: RenderTarget, { compare, readback }: RenderPass) {
+  if (disposed()) throw new Error("Shader renderer is unavailable.");
+  const { device, uniformBuffer, pipelines } = gpu;
+  device.queue.writeBuffer(uniformBuffer, 0, shaderUniforms({ ...options().recipe, time: activeTime() }, width, height, options().output, compare));
+  const encoder = device.createCommandEncoder();
+  const pass = encoder.beginRenderPass({ colorAttachments: [{ view: texture.createView(), loadOp: "clear", storeOp: "store", clearValue: [0, 0, 0, 1] }] });
+  const entry = pipelines.get(format);
+  if (!entry) throw new Error("Shader pipeline is missing.");
+  pass.setPipeline(entry.pipeline);
+  pass.setBindGroup(0, entry.bind);
+  pass.draw(3);
+  pass.end();
+  if (readback) encoder.copyTextureToBuffer({ texture }, { buffer: readback.buffer, bytesPerRow: readback.stride, rowsPerImage: height }, [width, height]);
+  device.queue.submit([encoder.finish()]);
+}
+
+function resizeTarget(device: GPUDevice, canvas: HTMLCanvasElement, quality: number, schedule: () => void) {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = Math.min(devicePixelRatio || 1, 1.5) * Math.max(.25, Math.min(1, quality));
+  const limit = device.limits.maxTextureDimension2D;
+  canvas.width = Math.max(1, Math.min(limit, Math.round(rect.width * ratio)));
+  canvas.height = Math.max(1, Math.min(limit, Math.round(rect.height * ratio)));
+  schedule();
+}
+
+async function exportPng(device: GPUDevice, canvas: HTMLCanvasElement, draw: (width: number, height: number, target: GPUTexture, pass: RenderPass) => void, requestedWidth: number): Promise<Blob> {
+  const width = Math.round(Math.max(64, Math.min(4096, Number.isFinite(requestedWidth) ? requestedWidth : 2048, device.limits.maxTextureDimension2D)));
+  const rect = canvas.getBoundingClientRect();
+  const aspect = rect.width > 0 ? rect.height / rect.width : canvas.height / canvas.width;
+  const height = Math.max(1, Math.round(width * aspect));
+  if (height > device.limits.maxTextureDimension2D) throw new Error("Export height exceeds the GPU limit. Choose a smaller width.");
+  const stride = Math.ceil(width * 4 / 256) * 256;
+  const texture = device.createTexture({ size: [width, height], format: "rgba8unorm", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
+  const buffer = device.createBuffer({ size: stride * height, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+  try {
+    draw(width, height, texture, { compare: -1, readback: { buffer, stride } });
+    await buffer.mapAsync(GPUMapMode.READ);
+    const source = new Uint8Array(buffer.getMappedRange());
+    const pixels = new Uint8ClampedArray(width * height * 4);
+    for (let y = 0; y < height; y++) pixels.set(source.subarray(y * stride, y * stride + width * 4), y * width * 4);
+    const image = document.createElement("canvas");
+    image.width = width;
+    image.height = height;
+    const ctx = image.getContext("2d");
+    if (!ctx) throw new Error("PNG canvas unavailable.");
+    ctx.putImageData(new ImageData(pixels, width, height), 0, 0);
+    return await new Promise<Blob>((resolve, reject) => image.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG encoding failed.")), "image/png"));
+  } finally {
+    buffer.unmap();
+    buffer.destroy();
+    texture.destroy();
+  }
+}
+
+export async function mountShader(
+  canvas: HTMLCanvasElement,
+  initial: ShaderRenderOptions,
+  signal: AbortSignal,
+  onFailure: (message: string) => void,
+  onTime?: (time: number) => void,
+): Promise<ShaderHandle> {
+  let disposed = false;
+  let gpu: GpuSetup | undefined;
+  let frameId = 0, lastFrame = 0, lastReport = 0;
+  let resizeObserver: ResizeObserver | undefined;
+  let intersection: IntersectionObserver | undefined;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let options = initial;
+  let activeTime = initial.recipe.time;
+  let visible = false, dirty = true;
+  let drawFrame: FrameRequestCallback | undefined;
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    cancelAnimationFrame(frameId);
+    resizeObserver?.disconnect();
+    intersection?.disconnect();
+    reduced.removeEventListener("change", schedule);
+    document.removeEventListener("visibilitychange", schedule);
+    signal.removeEventListener("abort", dispose);
+    gpu?.uniformBuffer.destroy();
+    gpu?.context.unconfigure();
+    gpu?.device.destroy();
+  }
+  signal.addEventListener("abort", dispose, { once: true });
+  try {
+    gpu = await setupGpu(canvas, signal, () => disposed);
+    const { device, context: gpuContext, format } = gpu;
+    device.lost.then(info => {
+      if (!disposed) { dispose(); onFailure(`GPU connection lost: ${info.message || "showing the preset snapshot."}`); }
+    });
+    device.addEventListener("uncapturederror", event => {
+      if (!disposed) { dispose(); onFailure(event.error.message); }
+    });
+
+    const state: RenderState = { gpu, options: () => options, activeTime: () => activeTime, disposed: () => disposed };
+
+    const resize = () => resizeTarget(device, canvas, options.quality, schedule);
 
     function frame(now: number) {
       frameId = 0;
@@ -109,7 +164,7 @@ export async function mountShader(
         lastFrame = now;
       } else lastFrame = 0;
       if (dirty || moving) {
-        try { render(canvas.width, canvas.height, context.getCurrentTexture(), format, options.compare); }
+        try { renderGpu(state, { width: canvas.width, height: canvas.height, texture: gpuContext.getCurrentTexture(), format }, { compare: options.compare }); }
         catch (error) { dispose(); onFailure(error instanceof Error ? error.message : "GPU rendering failed."); return; }
         dirty = false;
       }
@@ -138,32 +193,11 @@ export async function mountShader(
         if (next.recipe.time !== options.recipe.time) activeTime = next.recipe.time;
         const qualityChanged = next.quality !== options.quality;
         options = next;
-        if (qualityChanged) resize();
-        else schedule();
+        if (qualityChanged) resize(); else schedule();
       },
-      async png(requestedWidth) {
+      png(requestedWidth) {
         if (disposed) throw new Error("PNG export needs a live GPU renderer.");
-        const width = Math.round(Math.max(64, Math.min(4096, Number.isFinite(requestedWidth) ? requestedWidth : 2048, device.limits.maxTextureDimension2D)));
-        const rect = canvas.getBoundingClientRect();
-        const aspect = rect.width > 0 ? rect.height / rect.width : canvas.height / canvas.width;
-        const height = Math.max(1, Math.round(width * aspect));
-        if (height > device.limits.maxTextureDimension2D) throw new Error("Export height exceeds the GPU limit. Choose a smaller width.");
-        const stride = Math.ceil(width * 4 / 256) * 256;
-        const texture = device.createTexture({ size: [width, height], format: "rgba8unorm", usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
-        const buffer = device.createBuffer({ size: stride * height, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
-        try {
-          render(width, height, texture, "rgba8unorm", -1, { buffer, stride });
-          await buffer.mapAsync(GPUMapMode.READ);
-          const source = new Uint8Array(buffer.getMappedRange());
-          const pixels = new Uint8ClampedArray(width * height * 4);
-          for (let y = 0; y < height; y++) pixels.set(source.subarray(y * stride, y * stride + width * 4), y * width * 4);
-          const image = document.createElement("canvas");
-          image.width = width; image.height = height;
-          const ctx = image.getContext("2d");
-          if (!ctx) throw new Error("PNG canvas unavailable.");
-          ctx.putImageData(new ImageData(pixels, width, height), 0, 0);
-          return await new Promise<Blob>((resolve, reject) => image.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG encoding failed.")), "image/png"));
-        } finally { buffer.unmap(); buffer.destroy(); texture.destroy(); }
+        return exportPng(device, canvas, (width, height, target, pass) => renderGpu(state, { width, height, texture: target, format: "rgba8unorm" }, pass), requestedWidth);
       },
       dispose,
     };

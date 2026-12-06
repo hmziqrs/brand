@@ -158,7 +158,8 @@ void main() {
 `;
 
 function compile(gl: WebGLRenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type)!;
+  const shader = gl.createShader(type);
+  if (!shader) throw new Error("Shader is unavailable.");
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? "shader");
@@ -168,7 +169,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 export function mountRazorbill(canvas: HTMLCanvasElement, look: RazorLook = "blades") {
   const gl = canvas.getContext("webgl", { antialias: false });
   if (!gl) return () => {};
-  const program = gl.createProgram()!;
+  const program = gl.createProgram();
+  if (!program) return () => {};
   gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, vertex));
   gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, fragment));
   gl.linkProgram(program);

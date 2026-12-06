@@ -15,7 +15,6 @@ import FooterSocials from "#brand/components/footer-socials.astro";
 import { toSocials, type FooterSocial, footerCredit } from "#brand/components/footer-ui.ts";
 
 interface Props extends VoxelFooterProps {
-  /** Social links: core `Social`s (`{ platform, href }`), or `{ label, href }` with the platform read from the label or the URL. */
   socials?: readonly FooterSocial[];
   class?: string;
 }

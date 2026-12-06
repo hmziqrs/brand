@@ -19,7 +19,7 @@
 	import type { FormResult } from '$brand/blocks/app/auth/types.js'
 
 	let username = $state('')
-	let result: FormResult = $state(undefined)
+	let result = $state<FormResult>(undefined)
 
 	const invalid = $derived(result?.field === 'username')
 

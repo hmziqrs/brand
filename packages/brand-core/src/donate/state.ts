@@ -17,7 +17,6 @@ export function namedChainId(coin: DonateOption, query: string): string | undefi
 	return q ? coin.routes.find((r) => r.chain.name.toLowerCase().includes(q))?.chain.id : undefined;
 }
 
-/** A QR code as one SVG path in a `size`×`size` box, black modules only. */
 export function qrPath(data: string) {
 	const qr = encode(data, { ecc: "H", border: 0 });
 	let d = "";
@@ -25,10 +24,8 @@ export function qrPath(data: string) {
 	return { size: qr.size, d, data: qr.data };
 }
 
-/** Space-separated groups of four characters. */
 export const groupAddress = (a: string) => a.match(/.{1,4}/g)?.join(" ") ?? a;
 
-/** Keeps the first 6 and last 4 characters, e.g. `0xdAC1…1ec7`. */
 export const shortAddress = (a: string) => (a.length > 14 ? `${a.slice(0, 6)}…${a.slice(-4)}` : a);
 
 export const qrLabel = (coin: DonateOption, route: DonateRoute) => `${coin.ticker} address on ${route.chain.name} as a QR code`;

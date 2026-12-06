@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
@@ -23,13 +24,11 @@
 		options,
 		variant = "panel",
 		coin,
-		/** Ignored when the coin is not on this chain. */
 		chain,
 		kicker = "› Crypto",
 		title = "Send some crypto",
 		intro = "Pick a coin, then the chain your wallet sends on. Scan the code or copy the address.",
 		note,
-		/** Called with coin and chain ids on mount and on every change. */
 		onPick,
 		class: className,
 	}: Omit<CryptoDonateProps, "note"> & {
@@ -38,8 +37,7 @@
 		class?: string;
 	} = $props();
 
-	// svelte-ignore state_referenced_locally
-	const s = new DonateState(options, coin, chain);
+	const s = untrack(() => new DonateState(options, coin, chain));
 	let picker = $state(false);
 	let rowsOpen = $state(true);
 

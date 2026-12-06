@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { FitWordmarkProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
+	import { FIT_NAME_CLASS, FIT_PROBE_CLASS, FIT_TRACKING_CLASS } from "@hmziq/brand-core/logo";
 	import { onThemeChange } from "@hmziq/brand-core/motion/canvas";
 	import Wordmark from "./wordmark.svelte";
 
@@ -36,9 +37,7 @@
 
 <div data-slot="fit-wordmark" bind:clientWidth={width} class={cn("relative", className)}>
 	<span aria-hidden="true" class="pointer-events-none invisible absolute inset-0 overflow-hidden">
-		<!-- brand-check-ignore-next-line scale -->
-		<span bind:this={probe} class="absolute top-0 left-0 text-8xl"><Wordmark {name} class="tracking-[-0.045em]" /></span>
+		<span bind:this={probe} class={FIT_PROBE_CLASS}><Wordmark {name} class={FIT_TRACKING_CLASS} /></span>
 	</span>
-	<!-- brand-check-ignore-next-line scale -->
-	<Wordmark {name} class="block leading-[0.9] tracking-[-0.045em]" style={{ fontSize: size ? `${size}px` : "12vw" }} />
+	<Wordmark {name} class={FIT_NAME_CLASS} style={{ fontSize: size ? `${size}px` : "12vw" }} />
 </div>

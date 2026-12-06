@@ -1,7 +1,4 @@
-// No imports: Node runs this file directly (scripts/check-contrast.ts).
-
 export type Rgb = [number, number, number]
-/** OKLab: lightness 0–1, then the a and b axes. */
 type Lab = [number, number, number]
 export type Color = { rgb: Rgb; alpha: number }
 export type Mode = "dark" | "light"
@@ -23,7 +20,6 @@ export const hueUses: Record<Hue, { role?: string; use: string }> = {
   pink: { use: "Categories and charts." },
 }
 
-/** How strong a soft fill is: `bg-{color}/10`, and `dark:bg-{color}/20` in dark mode. */
 export const softAlpha: Record<Mode, number> = { light: 0.1, dark: 0.2 }
 
 const oklch = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+)(%?))?\s*\)$/
@@ -47,7 +43,6 @@ function labToRgb([l, a, b]: Lab): Rgb {
   }) as Rgb
 }
 
-/** Parses `oklch(L C H)`, `oklch(L C H / A%)` and `#rrggbb`. */
 export function parseColor(value: string): Color | null {
   const v = value.trim()
   const ok = v.match(oklch)
@@ -64,7 +59,6 @@ export function parseColor(value: string): Color | null {
   return null
 }
 
-/** Paints `top` over an opaque `bottom`, the way browsers blend. */
 export function over(top: Color, bottom: Rgb): Rgb {
   return top.rgb.map((v, i) => v * top.alpha + bottom[i] * (1 - top.alpha)) as Rgb
 }
@@ -74,7 +68,6 @@ function luminance([r, g, b]: Rgb) {
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
 }
 
-/** WCAG 2 contrast ratio, 1–21. */
 export function contrast(a: Rgb, b: Rgb) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
   return (hi + 0.05) / (lo + 0.05)
@@ -84,22 +77,20 @@ export function toHex(rgb: Rgb) {
   return "#" + rgb.map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase()
 }
 
-/** A color as an SVG paint attribute. Alpha becomes `fill-opacity`, never a thicker hex: `toHex` drops the
- * channel, so a faint token (dark `--line`, alpha 0.22) would paint solid near-white. */
 export function svgPaint(c: Color, as: "fill" | "stroke" = "fill"): string {
   const hex = toHex(c.rgb)
   if (c.alpha >= 1) return `${as}="${hex}"`
   return `${as}="${hex}" ${as}-opacity="${Number(c.alpha.toFixed(3))}"`
 }
 
-/** Custom properties on `<html>` per mode, in cascade order. Band rules (`.band-*`) are collected apart; `inBand` layers them over a mode. */
 export function readTheme(css: string): Theme {
   const light: Tokens = {}
   const dark: Tokens = {}
   const bands: Record<Band, Tokens> = {}
   const source = css.replace(/\/\*[\s\S]*?\*\//g, "")
   for (const [, head, body] of source.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
-    const selectors = head.split(";").at(-1)!.split(",").map((s) => s.trim())
+    const parts = head.split(";")
+    const selectors = parts[parts.length - 1].split(",").map((s) => s.trim())
     const isRoot = selectors.includes(":root")
     const isDark = selectors.includes(".dark")
     const band = selectors.find((s) => /^\.band-[\w-]+$/.test(s))?.slice(1)
@@ -115,8 +106,6 @@ export function readTheme(css: string): Theme {
   return { light, dark, bands }
 }
 
-/** Tokens inside a band placed in a page in `mode`: the mode tokens with the band overrides on top. `var()` references still resolve
- * in the result (`--background: var(--orange)` picks up the mode orange). */
 export function inBand(theme: Theme, mode: Mode, band: Band): Tokens {
   const overrides = theme.bands[band]
   if (!overrides) throw new Error(`theme.css has no .${band} rule`)
@@ -140,7 +129,6 @@ function lab(tokens: Tokens, name: string): Lab {
   return oklchToLab(Number(ok[1]) / (ok[2] ? 100 : 1), Number(ok[3]), Number(ok[4]))
 }
 
-// color-mix(in oklab, var(--a) N%, var(--b)) or color-mix(in oklab, var(--a) N%, transparent)
 const mix = /^color-mix\(\s*in oklab\s*,\s*var\((--[\w-]+)\)\s+([\d.]+)%\s*,\s*(?:var\((--[\w-]+)\)|transparent)\s*\)$/
 
 export function color(tokens: Tokens, name: string): Color {
@@ -165,17 +153,13 @@ type Pair = {
   label: string
   fg: string
   bg: string
-  /** Paint the fill at the soft-fill strength over `bg` first (soft fills). */
   soft?: boolean
-  /** The soft fill's color, when it isn't `fg` (orange fills vivid and writes in its ink). */
   fill?: string
-  /** 4.5 for text, 3 for large text, icons and focus rings. */
   min: number
 }
 
 const title = (s: string) => s[0].toUpperCase() + s.slice(1)
 
-/** The token a hue is written in as text, when it isn't the hue itself. */
 const inks: Partial<Record<Hue, string>> = { orange: "orange-ink" }
 
 export const pairs: Pair[] = [

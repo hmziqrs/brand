@@ -59,11 +59,8 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
         </div>
       )
   }
-  <!-- Focusable, so code wider than the box can be scrolled from the keyboard. -->
   {
     panels.map((f, i) => (
-      /* Written as one unbroken run: <pre> keeps every whitespace character,
-      so the code must start right after the opening tag. */
       <pre
         id={f.panelId}
         data-slot="code-panel"
@@ -82,7 +79,6 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
 </div>
 
 <script>
-  // Delegated, so it survives view transitions.
   document.addEventListener("click", (event) => {
     const tab = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='code-tab']");
     if (!tab) return;

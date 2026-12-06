@@ -80,19 +80,19 @@
 	}
 </script>
 
-{#snippet removeTrigger(props)}
+{#snippet removeTrigger(props: Record<string, unknown>)}
 	<Button {...props} variant="outline" size="sm" class="text-destructive">Remove 2 members</Button>
 {/snippet}
 
-{#snippet signOutTrigger(props)}
+{#snippet signOutTrigger(props: Record<string, unknown>)}
 	<Button {...props} variant="outline" size="sm">Sign out everywhere</Button>
 {/snippet}
 
-{#snippet deleteTrigger(props)}
+{#snippet deleteTrigger(props: Record<string, unknown>)}
 	<Button {...props} variant="destructive">Delete this workspace</Button>
 {/snippet}
 
-{#snippet inviteTrigger(props)}
+{#snippet inviteTrigger(props: Record<string, unknown>)}
 	<Button {...props}>Invite people</Button>
 {/snippet}
 

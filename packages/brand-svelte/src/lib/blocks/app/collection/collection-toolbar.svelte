@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Search from "@lucide/svelte/icons/search";
 	import X from "@lucide/svelte/icons/x";
@@ -27,11 +28,10 @@
 		class?: string;
 	} = $props();
 
-	let inputRef = $state<HTMLInputElement>(null!);
+	let inputRef = $state<HTMLInputElement | null>(null);
 
-	// svelte-ignore state_referenced_locally
-	let text = $state(search?.value ?? "");
-	let emitted = search?.value ?? "";
+	let text = $state(untrack(() => search?.value ?? ""));
+	let emitted = untrack(() => search?.value ?? "");
 	const q = debounced(() => text, 250);
 
 	$effect(() => {

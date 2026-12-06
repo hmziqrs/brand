@@ -1,6 +1,3 @@
-// Fails when a packages/brand-roster/pieces.json piece is missing from either kit (source, stories or gallery) or either registry.
-// `not yet` pieces are skipped; pieces with a null story are checked by file only.
-// `pending: "svelte" | "astro"` pieces exist in one kit only for now: the pending kit's side is skipped and counted.
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,7 +23,6 @@ const rosterDoc = JSON.parse(readFileSync(join(root, "packages/brand-roster/piec
 const roster: Piece[] = rosterDoc.pieces;
 const NOT_YET = "not yet";
 
-// Storybook id = sanitize(title) + "--" + sanitize(story name), as the built Storybooks serve it.
 const sanitize = (text: string): string =>
   text
     .toLowerCase()
@@ -62,7 +58,23 @@ function registryItems(path: string): Set<string> {
 
 const problems: string[] = [];
 
-type SchemaNode = Record<string, any>;
+type SchemaNode = {
+  $ref?: string;
+  type?: string | string[];
+  enum?: unknown[];
+  const?: unknown;
+  anyOf?: SchemaNode[];
+  minLength?: number;
+  pattern?: string;
+  minItems?: number;
+  items?: SchemaNode;
+  properties?: Record<string, SchemaNode>;
+  required?: string[];
+  additionalProperties?: boolean | SchemaNode;
+  if?: SchemaNode;
+  then?: SchemaNode;
+  [keyword: string]: unknown;
+};
 type Problem = { path: string; message: string };
 
 const ANNOTATION_KEYWORDS = ["$schema", "$id", "$comment", "$defs", "title", "description"];
@@ -94,46 +106,51 @@ const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.str
 
 function resolveRef(ref: string, schemaRoot: SchemaNode): SchemaNode {
   if (!ref.startsWith("#/")) throw new Error(`unsupported schema $ref ${ref}`);
-  const target = ref.slice(2).split("/").reduce<any>((node, key) => node?.[key], schemaRoot);
+  const target = ref.slice(2).split("/").reduce<unknown>((node, key) => (node && typeof node === "object" ? (node as Record<string, unknown>)[key] : undefined), schemaRoot);
   if (target === undefined) throw new Error(`schema $ref ${ref} does not resolve`);
-  return target;
+  return target as SchemaNode;
+}
+
+type Fail = (message: string) => void
+
+function validateScalar(schema: SchemaNode, value: unknown, fail: Fail) {
+  if (schema.enum !== undefined && !schema.enum.some((option: unknown) => same(option, value))) fail(`must be one of ${JSON.stringify(schema.enum)}`)
+  if ("const" in schema && !same(schema.const, value)) fail(`must be ${JSON.stringify(schema.const)}`)
+  if (typeof value !== "string") return
+  if (schema.minLength !== undefined && value.length < schema.minLength) fail(`must be at least ${schema.minLength} characters`)
+  if (schema.pattern !== undefined && !new RegExp(schema.pattern).test(value)) fail(`must match ${schema.pattern}`)
+}
+
+type ValidateSink = { out: Problem[]; fail: Fail }
+
+function validateArray(schema: SchemaNode, value: unknown[], schemaRoot: SchemaNode, path: string, { out, fail }: ValidateSink) {
+  if (schema.minItems !== undefined && value.length < schema.minItems) fail(`needs at least ${schema.minItems} items`)
+  if (schema.items === undefined) return
+  value.forEach((item, i) => out.push(...validate(schema.items as SchemaNode, item, schemaRoot, `${path}[${i}]`)))
+}
+
+function validateObject(schema: SchemaNode, value: Record<string, unknown>, schemaRoot: SchemaNode, path: string, out: Problem[]) {
+  const properties: Record<string, SchemaNode> = schema.properties ?? {}
+  for (const key of schema.required ?? []) if (!(key in value)) out.push({ path: `${path}.${key}`, message: "is required" })
+  for (const [key, sub] of Object.entries(properties)) if (key in value) out.push(...validate(sub, value[key], schemaRoot, `${path}.${key}`))
+  if (schema.additionalProperties !== false) return
+  for (const key of Object.keys(value)) if (!(key in properties)) out.push({ path: `${path}.${key}`, message: "is not a known key" })
 }
 
 function validate(schema: SchemaNode, value: unknown, schemaRoot: SchemaNode, path: string): Problem[] {
-  const out: Problem[] = [];
-  const fail = (message: string) => out.push({ path, message });
-  if (schema.$ref !== undefined) out.push(...validate(resolveRef(schema.$ref, schemaRoot), value, schemaRoot, path));
+  const out: Problem[] = []
+  const fail: Fail = (message) => out.push({ path, message })
+  if (schema.$ref !== undefined) out.push(...validate(resolveRef(schema.$ref, schemaRoot), value, schemaRoot, path))
   if (schema.type !== undefined && ![schema.type].flat().some((type: string) => hasType(type, value))) {
-    fail(`must be ${[schema.type].flat().join(" or ")}`);
-    return out;
+    fail(`must be ${[schema.type].flat().join(" or ")}`)
+    return out
   }
-  if (schema.enum !== undefined && !schema.enum.some((option: unknown) => same(option, value))) fail(`must be one of ${JSON.stringify(schema.enum)}`);
-  if ("const" in schema && !same(schema.const, value)) fail(`must be ${JSON.stringify(schema.const)}`);
-  if (schema.anyOf !== undefined && !schema.anyOf.some((branch: SchemaNode) => validate(branch, value, schemaRoot, path).length === 0)) {
-    fail("matches none of the allowed forms");
-  }
-  if (typeof value === "string") {
-    if (schema.minLength !== undefined && value.length < schema.minLength) fail(`must be at least ${schema.minLength} characters`);
-    if (schema.pattern !== undefined && !new RegExp(schema.pattern).test(value)) fail(`must match ${schema.pattern}`);
-  }
-  if (Array.isArray(value)) {
-    if (schema.minItems !== undefined && value.length < schema.minItems) fail(`needs at least ${schema.minItems} items`);
-    if (schema.items !== undefined) value.forEach((item, i) => out.push(...validate(schema.items, item, schemaRoot, `${path}[${i}]`)));
-  } else if (value !== null && typeof value === "object") {
-    const record = value as Record<string, unknown>;
-    const properties: SchemaNode = schema.properties ?? {};
-    for (const key of schema.required ?? []) if (!(key in record)) out.push({ path: `${path}.${key}`, message: "is required" });
-    for (const [key, sub] of Object.entries(properties)) {
-      if (key in record) out.push(...validate(sub, record[key], schemaRoot, `${path}.${key}`));
-    }
-    if (schema.additionalProperties === false) {
-      for (const key of Object.keys(record)) if (!(key in properties)) out.push({ path: `${path}.${key}`, message: "is not a known key" });
-    }
-    if (schema.if !== undefined && validate(schema.if, value, schemaRoot, path).length === 0) {
-      out.push(...validate(schema.then ?? {}, value, schemaRoot, path));
-    }
-  }
-  return out;
+  if (schema.anyOf !== undefined && !schema.anyOf.some((branch: SchemaNode) => validate(branch, value, schemaRoot, path).length === 0)) fail("matches none of the allowed forms")
+  validateScalar(schema, value, fail)
+  if (Array.isArray(value)) validateArray(schema, value, schemaRoot, path, { out, fail })
+  else if (value !== null && typeof value === "object") validateObject(schema, value as Record<string, unknown>, schemaRoot, path, out)
+  if (schema.if !== undefined && validate(schema.if, value, schemaRoot, path).length === 0) out.push(...validate(schema.then ?? {}, value, schemaRoot, path))
+  return out
 }
 
 const rosterSchema: SchemaNode = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.schema.json"), "utf8"));
@@ -151,7 +168,6 @@ const button = readFileSync(join(root, buttonPath), "utf8");
 if (!button.includes("data-variant")) problems.push(`${buttonPath}: no data-variant; the shadcn CLI reverted the brand change, restore it`);
 if (button.includes("translate-y-px")) problems.push(`${buttonPath}: translate-y-px is back; the shadcn CLI reverted the brand change, remove it`);
 
-/** Meta title of a stories file: an inline literal, or a const passed to defineMeta by shorthand. */
 function metaTitle(source: string): string | undefined {
   const inline = source.match(/\btitle:\s*['"](.+?)['"]/)?.[1];
   if (inline) return inline;
@@ -254,7 +270,6 @@ for (const piece of roster) {
     }
   }
 
-  // `not yet` pieces list every field as "not yet"; nothing to check. A piece pending in Svelte has no Svelte file yet.
   if (piece.svelteFile === NOT_YET && piece.pending !== "svelte") continue;
   if (piece.pending) pending[piece.pending]++;
   const svelteSide = piece.pending !== "svelte";
@@ -276,7 +291,6 @@ for (const piece of roster) {
   }
 
   if (astroSide) {
-    // Astro file: `astroFile` when recorded, else the Svelte path with its extension swapped. Stories have no Astro twin.
     const astroFile = piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro");
     if (astroFile && astroFile !== NOT_YET && !astroFile.endsWith(".stories.astro") && !existsSync(join(root, "packages/brand-astro/src", astroFile))) {
       problems.push(`${piece.name}: missing from the Astro kit (${astroFile})`);
@@ -290,20 +304,16 @@ for (const piece of roster) {
   }
 }
 
-// Reverse direction: every shipped story belongs to a roster piece.
-const rosterTitles = new Set(roster.filter((p) => p.svelte && p.svelte !== NOT_YET).map((p) => p.svelte.split("--")[0]));
+const rosterTitles = new Set(roster.flatMap((p) => (p.svelte && p.svelte !== NOT_YET ? [p.svelte.split("--")[0]] : [])));
 for (const id of svelteStories) {
   if (!rosterTitles.has(id.split("--")[0])) problems.push(`Svelte story ${id} is not in the roster`);
 }
 
-// Same for Astro gallery anchors (`piece-…`): a stray or renamed anchor fails.
 const rosterAnchors = new Set(roster.filter((p) => p.astro && p.astro !== NOT_YET).map((p) => p.astro.replace(/^piece-/, "")));
 for (const anchor of astroGallery) {
   if (!rosterAnchors.has(anchor)) problems.push(`Astro gallery anchor ${anchor} is not in the roster`);
 }
 
-// Kit imports: `#brand/<path under packages/brand-astro/src>` with an explicit extension, never the old `$brand` alias.
-// `@hmziq/brand-astro/<path>` (a consumer importing the package directly) needs the extension too: exports map files, not folders.
 const IMPORT_ROOTS = ["packages/brand-astro/src", "boilerplates/astro-app/src", "apps/site/src"];
 const IMPORT_FILES = /\.(astro|ts|tsx|js|mjs|mts|css|md|mdx)$/;
 const importPattern =

@@ -49,7 +49,6 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
   import type { SceneHandle, SceneKind } from "@hmziq/brand-core/motion/scenes";
   import { mountEach } from "@hmziq/brand-core/page";
 
-  // The pause button's delegated listener finds a scene's handle here.
   const scenes = new WeakMap<HTMLElement, SceneHandle>();
 
   function showFallback(root: HTMLElement) {
@@ -71,10 +70,8 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
     }
     const kind = root.dataset.sceneKind as SceneKind;
     const { sceneSeed: seed, sceneStill, sceneSettings } = root.dataset;
-    // three.js only downloads when a scene is actually mounting.
     import("@hmziq/brand-core/motion/scenes")
       .then(({ mountScene }) => {
-        // The page can have been swapped out while the chunk loaded.
         if (gone || !root.isConnected) return;
         const handle = mountScene(host, kind, {
           seed,

@@ -1,7 +1,27 @@
-// @vitest-environment happy-dom
 import { Window } from "happy-dom"
 import { afterEach, describe, expect, it } from "vitest"
 import { getTheme, onThemeChange, parseThemeMode, resolveTheme, setTheme, themeInitScript, themeRuntime, toggleTheme, type ThemeState } from "../src/theme"
+
+const must = <T>(value: T | null | undefined): T => {
+  if (value == null) throw new Error("Missing test value")
+  return value
+}
+
+type RuntimeGlobals = { window?: unknown; document?: unknown; MutationObserver?: unknown; CustomEvent?: unknown }
+
+function runRuntime(win: Window, doc: unknown, config: Parameters<typeof themeInitScript>[0] = {}) {
+  const globals = globalThis as RuntimeGlobals
+  const saved = { window: globals.window, document: globals.document, MutationObserver: globals.MutationObserver, CustomEvent: globals.CustomEvent }
+  globals.window = win
+  globals.document = doc
+  globals.MutationObserver = win.MutationObserver
+  globals.CustomEvent = win.CustomEvent
+  try {
+    themeRuntime(config)
+  } finally {
+    Object.assign(globals, saved)
+  }
+}
 
 type FakeMedia = { matches: boolean; listeners: (() => void)[]; addEventListener(type: string, fn: () => void): void; flip(matches: boolean): void }
 
@@ -23,7 +43,6 @@ const HEAD = `
   <meta name="theme-color" content="#0A0A0A" data-theme-color data-dark="#0A0A0A" data-light="#FFFFFF">
 `
 
-/** A fresh window with the inline script run in it, the way a browser runs it. */
 function boot(options: { stored?: string; prefersDark?: boolean; config?: Parameters<typeof themeInitScript>[0]; body?: string } = {}) {
   const win = new Window({ url: "https://example.com/" })
   const doc = win.document
@@ -33,12 +52,11 @@ function boot(options: { stored?: string; prefersDark?: boolean; config?: Parame
   ;(win as unknown as { matchMedia: () => FakeMedia }).matchMedia = () => media
   const changes: ThemeState[] = []
   doc.addEventListener("brand:theme-change", (e) => changes.push((e as unknown as CustomEvent<ThemeState>).detail))
-  const run = () =>
-    new Function("window", "document", "MutationObserver", "CustomEvent", themeInitScript(options.config))(win, doc, win.MutationObserver, win.CustomEvent)
+  const run = () => runRuntime(win, doc, options.config)
   run()
   const root = doc.documentElement
-  const favicon = () => doc.querySelector("link[data-theme-favicon]")!.getAttribute("href")
-  const themeColor = () => doc.querySelector("meta[data-theme-color]")!.getAttribute("content")
+  const favicon = () => must(doc.querySelector("link[data-theme-favicon]")).getAttribute("href")
+  const themeColor = () => must(doc.querySelector("meta[data-theme-color]")).getAttribute("content")
   const set = (mode: string) => doc.dispatchEvent(new win.CustomEvent("brand:theme-set", { detail: { mode } }))
   return { win, doc, root, media, changes, run, favicon, themeColor, set }
 }
@@ -82,7 +100,7 @@ describe("theme runtime", () => {
     expect(t.root.getAttribute("data-theme-mode")).toBe("dark")
     expect(t.favicon()).toBe("/favicon.svg")
     expect(t.themeColor()).toBe("#0A0A0A")
-    expect(t.doc.querySelector("[data-theme-toggle]")!.getAttribute("aria-pressed")).toBe("true")
+    expect(must(t.doc.querySelector("[data-theme-toggle]")).getAttribute("aria-pressed")).toBe("true")
     expect(t.changes.at(-1)).toEqual({ mode: "dark", resolved: "dark" })
   })
 
@@ -96,7 +114,7 @@ describe("theme runtime", () => {
     const win = new Window({ url: "https://example.com/" })
     win.document.write('<!doctype html><html class="font-sans light-ish"><head></head><body></body></html>')
     win.localStorage.setItem("theme", "light")
-    new Function("window", "document", "MutationObserver", "CustomEvent", themeInitScript())(win, win.document, win.MutationObserver, win.CustomEvent)
+    runRuntime(win, win.document)
     expect(win.document.documentElement.className).toBe("font-sans light-ish")
   })
 
@@ -108,7 +126,7 @@ describe("theme runtime", () => {
     expect(t.win.localStorage.getItem("theme")).toBe("light")
     expect(t.favicon()).toBe("/favicon-light.svg")
     expect(t.themeColor()).toBe("#FFFFFF")
-    expect(t.doc.querySelector("[data-theme-toggle]")!.getAttribute("aria-pressed")).toBe("false")
+    expect(must(t.doc.querySelector("[data-theme-toggle]")).getAttribute("aria-pressed")).toBe("false")
     expect(t.changes.at(-1)).toEqual({ mode: "light", resolved: "light" })
     t.set("purple")
     expect(t.win.localStorage.getItem("theme")).toBe("light")
@@ -160,9 +178,9 @@ describe("theme runtime", () => {
     expect(root.classList.contains("dark")).toBe(false)
     expect(root.getAttribute("data-theme-mode")).toBe("light")
     expect(root.style.colorScheme).toBe("light")
-    expect(next.querySelector("link[data-theme-favicon]")!.getAttribute("href")).toBe("/favicon-light.svg")
-    expect(next.querySelector("meta[data-theme-color]")!.getAttribute("content")).toBe("#FFFFFF")
-    expect(next.querySelector("[data-theme-toggle]")!.getAttribute("aria-pressed")).toBe("false")
+    expect(must(next.querySelector("link[data-theme-favicon]")).getAttribute("href")).toBe("/favicon-light.svg")
+    expect(must(next.querySelector("meta[data-theme-color]")).getAttribute("content")).toBe("#FFFFFF")
+    expect(must(next.querySelector("[data-theme-toggle]")).getAttribute("aria-pressed")).toBe("false")
   })
 
   it("repaints and announces on astro:after-swap", () => {
@@ -195,14 +213,14 @@ describe("theme runtime", () => {
     t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: "other", newValue: "dark" }))
     expect(t.root.classList.contains("dark")).toBe(false)
     t.win.localStorage.clear()
-    t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: null, newValue: null }))
+    t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: undefined, newValue: undefined }))
     expect(t.root.classList.contains("dark")).toBe(true)
   })
 
   it("follows what is stored now, not a late storage event's value", () => {
     const t = boot()
     t.set("light")
-    t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: "theme", oldValue: null, newValue: "dark" }))
+    t.win.dispatchEvent(new t.win.StorageEvent("storage", { key: "theme", oldValue: undefined, newValue: "dark" }))
     expect(t.root.classList.contains("dark")).toBe(false)
     expect(t.root.getAttribute("data-theme-mode")).toBe("light")
   })
@@ -224,8 +242,7 @@ describe("theme runtime", () => {
         throw new Error("blocked")
       },
     })
-    const run = new Function("window", "document", "MutationObserver", "CustomEvent", themeInitScript({ fallback: "light" }))
-    expect(() => run(win, win.document, win.MutationObserver, win.CustomEvent)).not.toThrow()
+    expect(() => runRuntime(win, win.document, { fallback: "light" })).not.toThrow()
     expect(win.document.documentElement.getAttribute("data-theme-mode")).toBe("light")
     win.document.dispatchEvent(new win.CustomEvent("brand:theme-set", { detail: { mode: "dark" } }))
     expect(win.document.documentElement.classList.contains("dark")).toBe(true)

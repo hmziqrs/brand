@@ -102,7 +102,7 @@
 					<span class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
 						From
 						{#each l.sources as s (s)}
-							<a href="#" class="inline-flex items-center gap-1 rounded-control underline decoration-muted-foreground/40 underline-offset-2 transition-colors hover:text-foreground">
+							<a href="/" class="inline-flex items-center gap-1 rounded-control underline decoration-muted-foreground/40 underline-offset-2 transition-colors hover:text-foreground">
 								<FileText class="lucide size-3" />
 								{s}
 							</a>

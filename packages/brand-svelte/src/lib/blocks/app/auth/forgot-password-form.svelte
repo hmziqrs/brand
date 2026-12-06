@@ -20,15 +20,13 @@
 
 	let email = $derived(sentTo ?? "");
 
-	let root = $state<HTMLDivElement>(null!);
-	let notice = $state<HTMLDivElement>(null!);
+	let root = $state<HTMLDivElement | null>(null);
+	let notice = $state<HTMLDivElement | null>(null);
 
 	const emailError = $derived(result?.field === "email" ? result.message : undefined);
 
 	let inBrowser = $state(false);
 	let remaining = $state(0);
-	// The countdown runs in the browser only, so the server render (and a page with no JavaScript)
-	// keeps the button usable.
 	$effect(() => {
 		inBrowser = true;
 		if (!resendAfter) return;
@@ -40,14 +38,14 @@
 
 	$effect(() => {
 		if (result?.field) {
-			root.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
+			root?.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
 			return;
 		}
 		if (result) {
 			notice?.focus();
 			return;
 		}
-		root.querySelector<HTMLElement>("input")?.focus();
+		root?.querySelector<HTMLElement>("input")?.focus();
 	});
 </script>
 

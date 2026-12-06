@@ -44,7 +44,6 @@ const { text, label, copy = site.strings.code.copy, copied = site.strings.code.c
 }
 
 <script>
-  // One delegated listener covers every copy button on the page, before and after view transitions.
   document.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='copy-button']");
     if (!button) return;

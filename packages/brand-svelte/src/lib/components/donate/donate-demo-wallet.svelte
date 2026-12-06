@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
@@ -8,7 +9,6 @@
 
 	let {
 		options,
-		/** One announced wallet per name. */
 		names = ["Demo wallet"],
 		startChain = 1,
 		class: className,
@@ -28,8 +28,7 @@
 	};
 	let icon = $state("");
 
-	// svelte-ignore state_referenced_locally
-	let chain = $state(startChain);
+	let chain = $state(untrack(() => startChain));
 	let connected = $state(false);
 	let pending = $state<{ wallet: string; ask: Ask; resolve: (ok: boolean) => void }>();
 	const mined = new Map<string, number>();
@@ -61,43 +60,48 @@
 	}
 
 	function provider(wallet: string): Eip1193 {
+		const handlers: Record<string, (params: unknown[]) => unknown> = {
+			eth_accounts: () => (connected ? [account] : []),
+			eth_chainId: () => `0x${chain.toString(16)}`,
+			eth_requestAccounts: async () => {
+				if (!connected) await ask(wallet, { kind: "connect" });
+				connected = true;
+				return [account];
+			},
+			wallet_switchEthereumChain: async (params) => {
+				const to = parseInt((params[0] as { chainId: string }).chainId, 16);
+				if (to !== chain) await ask(wallet, { kind: "network", from: chain, to });
+				chain = to;
+				return null;
+			},
+			eth_getBalance: () => `0x${(5n * 10n ** 18n).toString(16)}`,
+			eth_call: (params) => {
+				const call = params[0] as { to: string; data?: string };
+				const t = call.data?.startsWith("0x70a08231") ? token(chain, call.to) : undefined;
+				return `0x${(t ? 1000n * 10n ** BigInt(t.decimals) : 0n).toString(16).padStart(64, "0")}`;
+			},
+			eth_sendTransaction: async (params) => {
+				const tx = params[0] as { to: string; value?: string; data?: string };
+				const t = tx.data?.startsWith("0xa9059cbb") ? token(chain, tx.to) : undefined;
+				const data = tx.data ?? "";
+				const send: Ask = t
+					? { kind: "send", ticker: t.ticker, amount: format(BigInt(`0x${data.slice(74)}`), t.decimals), to: `0x${data.slice(34, 74)}`, chain }
+					: { kind: "send", ticker: nativeTicker(chain), amount: format(BigInt(tx.value ?? "0x0"), 18), to: tx.to, chain };
+				await ask(wallet, send);
+				const hash = `0x${Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join("")}`;
+				mined.set(hash, performance.now() + 2600);
+				return hash;
+			},
+			eth_getTransactionReceipt: (params) => {
+				const at = mined.get(params[0] as string);
+				return at !== undefined && performance.now() >= at ? { status: "0x1" } : null;
+			},
+		};
 		return {
 			async request({ method, params = [] }) {
-				if (method === "eth_accounts") return connected ? [account] : [];
-				if (method === "eth_chainId") return `0x${chain.toString(16)}`;
-				if (method === "eth_requestAccounts") {
-					if (!connected) await ask(wallet, { kind: "connect" });
-					connected = true;
-					return [account];
-				}
-				if (method === "wallet_switchEthereumChain") {
-					const to = parseInt((params[0] as { chainId: string }).chainId, 16);
-					if (to !== chain) await ask(wallet, { kind: "network", from: chain, to });
-					chain = to;
-					return null;
-				}
-				if (method === "eth_getBalance") return `0x${(5n * 10n ** 18n).toString(16)}`;
-				if (method === "eth_call") {
-					const call = params[0] as { to: string; data?: string };
-					const t = call.data?.startsWith("0x70a08231") ? token(chain, call.to) : undefined;
-					return `0x${(t ? 1000n * 10n ** BigInt(t.decimals) : 0n).toString(16).padStart(64, "0")}`;
-				}
-				if (method === "eth_sendTransaction") {
-					const tx = params[0] as { to: string; value?: string; data?: string };
-					const t = tx.data?.startsWith("0xa9059cbb") ? token(chain, tx.to) : undefined;
-					const send: Ask = t
-						? { kind: "send", ticker: t.ticker, amount: format(BigInt(`0x${tx.data!.slice(74)}`), t.decimals), to: `0x${tx.data!.slice(34, 74)}`, chain }
-						: { kind: "send", ticker: nativeTicker(chain), amount: format(BigInt(tx.value ?? "0x0"), 18), to: tx.to, chain };
-					await ask(wallet, send);
-					const hash = `0x${Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join("")}`;
-					mined.set(hash, performance.now() + 2600);
-					return hash;
-				}
-				if (method === "eth_getTransactionReceipt") {
-					const at = mined.get(params[0] as string);
-					return at !== undefined && performance.now() >= at ? { status: "0x1" } : null;
-				}
-				throw Object.assign(new Error(`The demo wallet does not do ${method}.`), { code: 4200 });
+				const handler = handlers[method];
+				if (!handler) throw Object.assign(new Error(`The demo wallet does not do ${method}.`), { code: 4200 });
+				return await handler(params);
 			},
 		};
 	}

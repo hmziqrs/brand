@@ -32,8 +32,7 @@
 
 	const root = useQuestionnaireController("Questionnaire.Item");
 
-	// svelte-ignore state_referenced_locally
-	const item = setQuestionnaireItem(root, { disabled: disabled ?? false, invalid, multiple, name, required });
+	const item = untrack(() => setQuestionnaireItem(root, { disabled: disabled ?? false, invalid, multiple, name, required }));
 
 	let fieldset: HTMLFieldSetElement | null = $state(null);
 
@@ -89,7 +88,6 @@
 	);
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_role_supports_aria_props_implicit -->
 <fieldset
 	bind:this={fieldset}
 	data-slot="questionnaire-item"
@@ -101,12 +99,11 @@
 	data-disabled={item.disabled ? "" : undefined}
 	class={cn("flex min-w-0 flex-col gap-6 border-0 p-0 outline-none", className)}
 	aria-describedby={describedBy}
-	aria-invalid={item.invalid || undefined}
 	aria-keyshortcuts={keyShortcuts}
 	{disabled}
 	hidden={!item.active}
 	inert={!item.active}
-	tabindex={-1}
+	tabindex="-1"
 	{...restProps}
 >
 	{@render children?.()}

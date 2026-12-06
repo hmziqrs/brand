@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from "svelte";
+	import { tick, untrack } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { legalOther, toLegalDocument } from "@hmziq/brand-core/legal-page";
 	import type { LegalPageProps } from "@hmziq/brand-core/props";
@@ -17,8 +17,7 @@
 	const site = brandSite();
 	const many = $derived(docs.length > 1);
 
-	// svelte-ignore state_referenced_locally
-	let active = $state<string>(docs[0].id);
+	let active = $state<string>(untrack(() => docs[0].id));
 	let root = $state<HTMLElement>();
 
 	$effect(() => {

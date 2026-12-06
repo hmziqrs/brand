@@ -1,10 +1,3 @@
-<!--
-  A searchable picker for one value out of many: a text field that opens a
-  list you can type into. shadcn-svelte ships no Combobox component of its
-  own — its docs build one per project from Popover and Command — so this is
-  the kit's copy of that pattern, for the time zone field and the searchable
-  filter chips. The list matches the trigger's width; nothing moves.
--->
 <script lang="ts">
 	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
 	import { tick } from "svelte";
@@ -14,18 +7,15 @@
 	import { cn } from "$brand/utils.js";
 
 	let {
-		/** What the control picks, for screen readers: "Time zone". */
 		label,
 		options,
 		value,
 		onValueChange,
-		/** Shown in the trigger when nothing is picked. */
 		placeholder = "Select an option",
 		searchPlaceholder = "Search…",
 		empty = "No results.",
 		disabled = false,
 		invalid = false,
-		/** Ids the trigger announces beside itself, e.g. a SettingRow's description and error. */
 		describedBy,
 		id,
 		class: className,
@@ -45,20 +35,15 @@
 	} = $props();
 
 	let open = $state(false);
-	let triggerRef = $state<HTMLButtonElement>(null!);
+	let triggerRef = $state<HTMLButtonElement | null>(null);
 
 	const selected = $derived(options.find((option) => option.value === value));
 
-	// Close and put focus back on the trigger, so the keyboard can carry on
-	// through the form after choosing. This is the documented pattern.
 	function closeAndFocusTrigger() {
 		open = false;
-		tick().then(() => triggerRef.focus());
+		tick().then(() => triggerRef?.focus());
 	}
 
-	// The trigger's own `data-slot` would replace the button's, and theme.css
-	// keeps outline buttons unfilled through `[data-slot="button"]`:
-	// the button keeps its slot, bits-ui anchors by ref.
 	function buttonProps(props: Record<string, unknown>) {
 		const { "data-slot": _slot, ...rest } = props;
 		return rest;

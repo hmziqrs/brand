@@ -38,7 +38,6 @@ export function paintNotes(notes: HTMLElement) {
   toggle.querySelector("[data-icon='up']")?.toggleAttribute("hidden", !open);
   const n = notes.querySelectorAll("[data-change]:not([hidden])").length;
   const label = toggle.querySelector("[data-label]");
-  // The words come from the toggle's data attributes, rendered from the site's strings.
   if (label) label.textContent = open ? (toggle.dataset.hide ?? "") : fill(toggle.dataset.show ?? "", { count: n, s: n === 1 ? "" : "s" });
 }
 
@@ -50,75 +49,96 @@ export function setSpot(root: HTMLElement, spot: string | null) {
   root.dispatchEvent(new CustomEvent("spot-change", { detail: { spot }, bubbles: true }));
 }
 
-export function applyReleases(root: HTMLElement) {
+type ReleaseFilter = { raw: string; q: string; kind: string; allKinds: string; keep: number; searching: boolean }
+
+function readReleaseFilter(root: HTMLElement): ReleaseFilter {
   const raw = root.querySelector<HTMLInputElement>("[data-release-search] input")?.value ?? "";
-  const q = raw.trim().toLowerCase();
   const filters = root.querySelector<HTMLElement>("[data-slot='release-filters']");
   const allKinds = filters?.dataset.all ?? "";
   const kind = filters?.querySelector<HTMLElement>("[data-slot='topic-chips']")?.dataset.value ?? allKinds;
   const keep = root.dataset.keep ? Number(root.dataset.keep) : Infinity;
-  const searching = q.length > 0;
+  const q = raw.trim().toLowerCase();
+  return { raw, q, kind, allKinds, keep, searching: q.length > 0 };
+}
+
+function filterItem(item: HTMLElement, { q, kind, allKinds }: ReleaseFilter): { counts: Record<string, number>; total: number } {
+  const counts: Record<string, number> = {};
+  for (const group of item.querySelectorAll<HTMLElement>("[data-group]")) {
+    const groupKind = group.dataset.group ?? "";
+    let hits = 0;
+    for (const change of group.querySelectorAll<HTMLElement>("[data-change]")) {
+      const hit = (kind === allKinds || groupKind === kind) && (!q || (change.dataset.words ?? "").includes(q));
+      change.hidden = !hit;
+      if (hit) hits++;
+    }
+    group.hidden = hits === 0;
+    counts[groupKind] = hits;
+  }
+  return { counts, total: Object.values(counts).reduce((a, b) => a + b, 0) };
+}
+
+function updateHeads(item: HTMLElement, counts: Record<string, number>) {
+  for (const tag of item.querySelectorAll<HTMLElement>("[data-head-kind]")) {
+    const n = counts[tag.dataset.headKind ?? ""] ?? 0;
+    tag.hidden = n === 0;
+    const label = tag.querySelector("[data-slot='tag']");
+    if (label) label.textContent = `${tag.dataset.headKind} ${n}`;
+  }
+}
+
+function prepareNotes(item: HTMLElement, fold: boolean, folded: HTMLElement[]) {
+  const notes = item.querySelector<HTMLElement>("[data-slot='release-notes']");
+  if (!notes) return;
+  notes.dataset.variant = fold ? "summary" : "grouped";
+  const first = notes.querySelector<HTMLElement>("[data-change]:not([hidden])");
+  const summary = notes.querySelector("[data-release-summary]");
+  if (summary && first) summary.textContent = shortLine(first.dataset.plain ?? "");
+  paintNotes(notes);
+  if (fold) folded.push(notes);
+}
+
+function updateEmpty(root: HTMLElement, shown: number, filter: ReleaseFilter) {
+  const empty = root.querySelector<HTMLElement>("[data-release-empty]");
+  if (!empty) return;
+  empty.hidden = shown > 0;
+  const words = empty.querySelector("[data-q]");
+  if (words) words.textContent = filter.raw;
+  const where = empty.querySelector("[data-in]");
+  if (where) where.textContent = filter.kind !== filter.allKinds ? ` ${fill(empty.dataset.inWords ?? "", { kind: filter.kind })}` : "";
+}
+
+function updateOpenAll(root: HTMLElement, folded: HTMLElement[]) {
+  const all = root.querySelector<HTMLElement>("[data-release-open-all]");
+  if (!all) return;
+  const allOpen = folded.length > 0 && folded.every((notes) => notes.hasAttribute("data-open"));
+  all.hidden = folded.length === 0;
+  all.setAttribute("aria-pressed", String(allOpen));
+  const label = all.querySelector("[data-label]");
+  if (label) label.textContent = allOpen ? (all.dataset.fold ?? "") : fill(all.dataset.open ?? "", { count: folded.length });
+}
+
+export function applyReleases(root: HTMLElement) {
+  const filter = readReleaseFilter(root);
   const folded: HTMLElement[] = [];
   let shown = 0;
   let last: HTMLElement | null = null;
   for (const item of root.querySelectorAll<HTMLElement>("[data-release]")) {
-    const counts: Record<string, number> = {};
-    for (const group of item.querySelectorAll<HTMLElement>("[data-group]")) {
-      const k = group.dataset.group ?? "";
-      let n = 0;
-      for (const change of group.querySelectorAll<HTMLElement>("[data-change]")) {
-        const hit = (kind === allKinds || k === kind) && (!q || (change.dataset.words ?? "").includes(q));
-        change.hidden = !hit;
-        if (hit) n++;
-      }
-      group.hidden = n === 0;
-      counts[k] = n;
-    }
-    for (const tag of item.querySelectorAll<HTMLElement>("[data-head-kind]")) {
-      const n = counts[tag.dataset.headKind ?? ""] ?? 0;
-      tag.hidden = n === 0;
-      const label = tag.querySelector("[data-slot='tag']");
-      if (label) label.textContent = `${tag.dataset.headKind} ${n}`;
-    }
-    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    const { counts, total } = filterItem(item, filter);
+    updateHeads(item, counts);
     item.hidden = total === 0;
     item.removeAttribute("data-last");
     if (item.hidden) continue;
-    const fold = !searching && shown >= keep;
+    const fold = !filter.searching && shown >= filter.keep;
     shown++;
     last = item;
-    const notes = item.querySelector<HTMLElement>("[data-slot='release-notes']");
-    if (notes) {
-      notes.dataset.variant = fold ? "summary" : "grouped";
-      const first = notes.querySelector<HTMLElement>("[data-change]:not([hidden])");
-      const summary = notes.querySelector("[data-release-summary]");
-      if (summary && first) summary.textContent = shortLine(first.dataset.plain ?? "");
-      paintNotes(notes);
-      if (fold) folded.push(notes);
-    }
+    prepareNotes(item, fold, folded);
     item.toggleAttribute("data-folded", fold);
-    item.toggleAttribute("data-shut", fold && !notes?.hasAttribute("data-open"));
-    for (const pic of item.querySelectorAll<HTMLElement>("[data-release-picture]")) pic.hidden = fold;
+    item.toggleAttribute("data-shut", fold && !item.querySelector("[data-slot='release-notes']")?.hasAttribute("data-open"));
+    for (const picture of item.querySelectorAll<HTMLElement>("[data-release-picture]")) picture.hidden = fold;
   }
   last?.setAttribute("data-last", "");
-
-  const empty = root.querySelector<HTMLElement>("[data-release-empty]");
-  if (empty) {
-    empty.hidden = shown > 0;
-    const words = empty.querySelector("[data-q]");
-    if (words) words.textContent = raw;
-    const where = empty.querySelector("[data-in]");
-    if (where) where.textContent = kind !== allKinds ? ` ${fill(empty.dataset.inWords ?? "", { kind })}` : "";
-  }
-
-  const all = root.querySelector<HTMLElement>("[data-release-open-all]");
-  if (all) {
-    const allOpen = folded.length > 0 && folded.every((n) => n.hasAttribute("data-open"));
-    all.hidden = folded.length === 0;
-    all.setAttribute("aria-pressed", String(allOpen));
-    const label = all.querySelector("[data-label]");
-    if (label) label.textContent = allOpen ? (all.dataset.fold ?? "") : fill(all.dataset.open ?? "", { count: folded.length });
-  }
+  updateEmpty(root, shown, filter);
+  updateOpenAll(root, folded);
 }
 
 let spotsWired = false;

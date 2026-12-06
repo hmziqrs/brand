@@ -1,10 +1,4 @@
 ---
-/*
- * The blog's footer: SiteFooter's calm variant (the hatch stage, the maker
- * line, the newsletter with its note and feed, the signature). Kept as its
- * own piece so existing sites keep their import; new sites can use
- * <SiteFooter variant="calm"> directly.
- */
 import type { CalmFooterProps, SiteFooterProps } from "@hmziq/brand-core/props";
 import type { Social } from "@hmziq/brand-core/vocabulary";
 import { platformOf } from "@hmziq/brand-core/social";
@@ -12,7 +6,6 @@ import SiteFooter, { type Props as SiteFooterAstroProps } from "#brand/component
 
 type Props = CalmFooterProps & Omit<SiteFooterAstroProps, keyof SiteFooterProps | "variant" | "socials">;
 
-// The calm footer always had a signup: with no newsletter config it sends the address to /newsletter.
 const { socials, newsletter = true, ...rest } = Astro.props;
 const list: Social[] | undefined = socials?.map((s) =>
   "platform" in s ? s : { platform: platformOf(s.label) ?? platformOf(s.href) ?? "link", href: s.href, label: s.label },

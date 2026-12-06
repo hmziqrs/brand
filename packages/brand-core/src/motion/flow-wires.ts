@@ -2,7 +2,6 @@ export type FlowBox = { left: number; top: number; right: number }
 
 export type FlowWire = { d: string; a: [number, number]; b: [number, number] }
 
-/** The wires between consecutive `nodes`, in `board`'s own pixels; `head` is how far below a node's top the wire meets it. */
 export function flowWires(board: FlowBox, nodes: FlowBox[], head = 22): FlowWire[] {
   const out: FlowWire[] = []
   for (let i = 0; i < nodes.length - 1; i++) {
@@ -28,7 +27,6 @@ export function flowWires(board: FlowBox, nodes: FlowBox[], head = 22): FlowWire
   return out
 }
 
-/** Measures the wires now and whenever the board or a node resizes. Returns the cleanup. */
 export function observeFlowWires(board: HTMLElement, nodes: HTMLElement[], onWires: (wires: FlowWire[], size: { w: number; h: number }) => void) {
   const measure = () => {
     const r = board.getBoundingClientRect()

@@ -1,7 +1,2 @@
-/*
- * Fallback class sources: the whole kit and core's source. The Astro integration
- * replaces this file with a generated list of only the files a site uses
- * (`css: "auto"`); without the integration, or with `css: "all"`, this one applies.
- */
 @source "../";
 @source "../../../brand-core/src";

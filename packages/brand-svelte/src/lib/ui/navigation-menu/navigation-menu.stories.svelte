@@ -5,8 +5,7 @@
 	import NavigationMenuItem from './navigation-menu-item.svelte'
 	import NavigationMenuLink from './navigation-menu-link.svelte'
 	import NavigationMenuList from './navigation-menu-list.svelte'
-	import NavigationMenuTrigger from './navigation-menu-trigger.svelte'
-	import { navigationMenuTriggerStyle } from './navigation-menu-trigger.svelte'
+	import NavigationMenuTrigger, { navigationMenuTriggerStyle } from './navigation-menu-trigger.svelte'
 
 	const { Story } = defineMeta({
 		title: 'ui/base/NavigationMenu',

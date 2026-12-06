@@ -80,7 +80,7 @@
 		)
 		if (!(replay instanceof HTMLButtonElement)) throw new Error('the replay button is missing')
 		replay.click()
-		if (!(await waitFor(() => streamed()?.textContent?.includes('▍'), 2000))) {
+		if (!(await waitFor(() => streamed()?.textContent?.includes('▍') ?? false, 2000))) {
 			throw new Error('replaying did not restart the stream')
 		}
 		if (!(await waitFor(finished, 2000))) {

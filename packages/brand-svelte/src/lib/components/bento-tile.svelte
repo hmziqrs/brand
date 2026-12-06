@@ -8,7 +8,6 @@
 		eyebrow,
 		title,
 		body,
-		/** `side` applies from lg up; below that the tile stacks. */
 		layout = "top",
 		href,
 		media,

@@ -1,17 +1,7 @@
-/**
- * Cookie and tracking consent, framework-free: what the visitor chose, kept
- * in localStorage as JSON (`{"analytics":true}`), and a way to run a script
- * only once its kind is allowed. Every write dispatches `consent:change` on
- * window with the new choices as `detail`; other tabs follow via `storage`.
- */
-
-/** The default storage key. */
 export const CONSENT_KEY = "consent"
 
-/** The event every write dispatches on window. */
 export const CONSENT_EVENT = "consent:change"
 
-/** Each kind the visitor was asked about, allowed or not. */
 export type ConsentChoices = Readonly<Record<string, boolean>>
 
 type ConsentWindow = Pick<Window, "addEventListener" | "removeEventListener" | "dispatchEvent"> & { localStorage?: Storage }
@@ -37,7 +27,6 @@ function parse(raw: string | null | undefined): ConsentChoices | null {
   }
 }
 
-/** What the visitor chose, or null before they have chosen (or off the browser). */
 export function readConsent(key: string = CONSENT_KEY): ConsentChoices | null {
   try {
     return parse(win()?.localStorage?.getItem(key))
@@ -46,14 +35,12 @@ export function readConsent(key: string = CONSENT_KEY): ConsentChoices | null {
   }
 }
 
-/** Saves the visitor's choices and dispatches `consent:change`. Storage failures (private mode) still dispatch. */
 export function writeConsent(choices: ConsentChoices, key: string = CONSENT_KEY): void {
   const w = win()
   if (!w) return
   try {
     w.localStorage?.setItem(key, JSON.stringify(choices))
   } catch {
-    // Storage can be full or blocked; the page still hears the choice.
   }
   const detail: ConsentDetail = { key, choices }
   const at = ++writes
@@ -62,11 +49,6 @@ export function writeConsent(choices: ConsentChoices, key: string = CONSENT_KEY)
   w.dispatchEvent(new CustomEvent<ConsentDetail>(CONSENT_EVENT, { detail }))
 }
 
-/**
- * Runs `run` once `kind` is allowed: now when it already is, else on the
- * first `consent:change` (or a change in another tab) that allows it.
- * Returns a function that stops waiting. `run` never runs twice.
- */
 export function onConsent(kind: string, run: () => void, key: string = CONSENT_KEY): () => void {
   const w = win()
   if (!w) return () => {}

@@ -1,30 +1,10 @@
-// Custom components and pages use theme colors only. Fails on Tailwind palette classes, arbitrary colors,
-// black/white utilities and hex literals. Stock libraries are exempt; theme.css is core's.
-// The rule lives in @hmziq/brand-check (packages/brand-check/src/rules/colors.js); this runs it on the kit.
 import { existsSync } from "node:fs"
 import { join } from "node:path"
-import { fileURLToPath } from "node:url"
-import { checkSource, type Finding } from "../packages/brand-check/index.js"
+import { checkSource, type Finding } from "../packages/brand-check/index.ts"
+import { exempt, root, roots as scopes } from "./brand-scopes.ts"
 
-const root = fileURLToPath(new URL("..", import.meta.url))
-const roots = [
-  "packages/brand-core/src",
-  "packages/brand-astro/src",
-  "boilerplates/astro-app/src",
-  "packages/brand-svelte/src/lib",
-  "boilerplates/svelte-app/src",
-  "apps/site/src",
-].map((path) => join(root, path))
-// The Svelte kit's ui/combobox is this repo's own code (shadcn-svelte ships none), so it is scanned.
-// own-page draws other sites in their own colors.
-const exempt = [
-  "packages/brand-astro/src/starwind/**",
-  "packages/brand-svelte/src/lib/ui/**",
-  "!packages/brand-svelte/src/lib/ui/combobox/**",
-  "apps/site/src/components/own-page.astro",
-]
+const roots = scopes.kit.map((path) => join(root, path))
 
-// A missing scan folder is an error, not a silent skip: the repo moved under the check.
 const missing = roots.filter((path) => !existsSync(path))
 if (missing.length) {
   console.error("Scan folder missing — the check no longer covers the repo:")
@@ -33,9 +13,8 @@ if (missing.length) {
 }
 
 const line = (f: Finding): string => `${f.file}:${f.line}  ${f.snippet}  (${f.message})`
-const problems = (await checkSource(roots, { rules: ["colors"], exempt, cwd: root })).map(line)
+const problems = (await checkSource(roots, { rules: ["colors"], exempt: exempt.colors, cwd: root })).map(line)
 
-// Self-test: examples must still be caught; the scan roots exclude scripts/examples.
 const examples = (names: string[]) => checkSource(names.map((name) => join(root, "scripts/examples", name)), { rules: ["colors"] })
 const passing = await examples(["colors-passing.astro", "colors-passing.svelte"])
 const failing = await examples(["colors-failing.astro", "colors-failing.svelte"])

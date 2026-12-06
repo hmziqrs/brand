@@ -2,7 +2,6 @@ import type { Hue } from "./color"
 
 export type Tone = Hue | "success" | "warning" | "info" | "destructive"
 
-// Class names are written out in full so Tailwind can find them.
 export const softTone: Record<Tone, string> = {
   red: "bg-red/10 text-red dark:bg-red/20",
   orange: "bg-orange/10 text-orange dark:bg-orange/20",
@@ -18,7 +17,6 @@ export const softTone: Record<Tone, string> = {
   destructive: "bg-destructive/10 text-destructive dark:bg-destructive/20",
 }
 
-/** Text and icon color only. */
 export const textTone: Record<Tone, string> = {
   red: "text-red",
   orange: "text-orange",
@@ -34,15 +32,10 @@ export const textTone: Record<Tone, string> = {
   destructive: "text-destructive",
 }
 
-/**
- * The colors a topic (category) can take: supporting hues that are never a
- * status color, so a topic never reads as success, warning or an error.
- */
 export type CategoryTone = "teal" | "purple" | "pink"
 
 export const categoryTones: readonly CategoryTone[] = ["teal", "purple", "pink"]
 
-/** FNV-1a over the lowercased, trimmed name: the same name gets the same color on every page and every build. */
 function nameHash(name: string): number {
   let h = 0x811c9dc5
   for (const ch of name.trim().toLowerCase()) {
@@ -52,7 +45,6 @@ function nameHash(name: string): number {
   return h >>> 0
 }
 
-/** A topic's color, picked from `palette` by its name. Stable across builds; never outside the palette. */
 export function toneFor(name: string, palette: readonly CategoryTone[] = categoryTones): CategoryTone {
   const tones = palette.length ? palette : categoryTones
   return tones[nameHash(name) % tones.length]

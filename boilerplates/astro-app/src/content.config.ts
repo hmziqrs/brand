@@ -9,10 +9,8 @@ const blog = defineCollection({
     title: z.string(),
     summary: z.string().optional(),
     date: z.string(),
-    /** For ordering the list: newest first. */
     pubDate: z.coerce.date(),
     readingTime: z.string().optional(),
-    /** "May 18, 2026", when the post changed after publishing. */
     updated: z.string().optional(),
     topic: z.string().optional(),
     art: z.enum(lineArtKinds as [LineArtKind, ...LineArtKind[]]).optional(),

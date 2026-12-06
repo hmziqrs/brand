@@ -1,7 +1,3 @@
-// schema.org JSON-LD builders. Each top-level builder adds @context; nested
-// people and organizations don't repeat it. serializeJsonLd makes the result
-// safe to put inside <script type="application/ld+json">.
-
 export type JsonLd = Record<string, unknown>
 type DateLike = Date | string
 
@@ -11,14 +7,12 @@ export interface PersonInput {
   name: string
   url?: string
   image?: string
-  /** Profile URLs (X, GitHub, ...). */
   sameAs?: readonly string[]
 }
 
 export interface OrganizationInput {
   name: string
   url?: string
-  /** Logo URL. */
   logo?: string
   sameAs?: readonly string[]
 }
@@ -29,7 +23,6 @@ export interface WebSiteInput {
   description?: string
   inLanguage?: string
   publisher?: PersonInput | OrganizationInput
-  /** "person" (default) or "organization": the @type used for `publisher`. */
   publisherType?: "person" | "organization"
 }
 
@@ -58,7 +51,6 @@ const iso = (input: DateLike): string => {
   return Number.isNaN(date.getTime()) ? String(input) : date.toISOString()
 }
 
-/** Drop undefined values and empty arrays so the output stays tidy. */
 function clean(obj: JsonLd): JsonLd {
   const out: JsonLd = {}
   for (const [key, value] of Object.entries(obj)) {
@@ -134,7 +126,6 @@ export function breadcrumbList(items: readonly BreadcrumbInput[]): JsonLd {
   }
 }
 
-/** JSON for a `<script type="application/ld+json">` body: `<`, U+2028 and U+2029 escaped. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")
 }

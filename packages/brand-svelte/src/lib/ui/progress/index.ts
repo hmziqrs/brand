@@ -6,7 +6,6 @@ export {
 	Root,
 	Label,
 	Value,
-	//
 	Root as Progress,
 	Label as ProgressLabel,
 	Value as ProgressValue,

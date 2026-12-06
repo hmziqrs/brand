@@ -1,4 +1,3 @@
-// usage: bun run check:visual [Piece ...]. Servers: SVELTE_URL (5173), ASTRO_URL (4322). Exit 1 on drift, 2 if a server is unreachable.
 import { chromium, type Browser, type Page } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
@@ -124,16 +123,16 @@ async function check(name: string): Promise<void> {
       const svelte = svelteShots[theme];
       const astro = astroShots[theme];
       const missing = [!svelte && "svelte", !astro && "astro"].filter(Boolean);
-      if (missing.length) {
+      if (!svelte || !astro) {
         pieceDrift = true;
         cells.push(`${theme}-${width} missing ${missing.join(",")}`);
         lines.push(`drift ${label} missing ${missing.join(",")}`);
         continue;
       }
-      const W = Math.max(svelte!.width, astro!.width);
-      const H = Math.max(svelte!.height, astro!.height);
-      const a = pad(svelte!, W, H);
-      const b = pad(astro!, W, H);
+      const W = Math.max(svelte.width, astro.width);
+      const H = Math.max(svelte.height, astro.height);
+      const a = pad(svelte, W, H);
+      const b = pad(astro, W, H);
       const diff = new PNG({ width: W, height: H });
       const count = pixelmatch(a.data, b.data, diff.data, W, H, { threshold: THRESHOLD });
       const ratio = count / (W * H);
@@ -144,7 +143,7 @@ async function check(name: string): Promise<void> {
       const status = ratio > MAX_RATIO ? "drift" : "ok";
       if (status === "drift") pieceDrift = true;
       cells.push(`${theme}-${width} ratio=${ratio.toFixed(4)}`);
-      lines.push(`${status} ${label} ratio=${ratio.toFixed(4)} size svelte ${svelte!.width}x${svelte!.height} astro ${astro!.width}x${astro!.height}`);
+      lines.push(`${status} ${label} ratio=${ratio.toFixed(4)} size svelte ${svelte.width}x${svelte.height} astro ${astro.width}x${astro.height}`);
     }
   }
   if (pieceDrift) drifted = true;

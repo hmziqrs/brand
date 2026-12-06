@@ -28,7 +28,6 @@
 	let {
 		groups,
 		open = $bindable(false),
-		/** Opens with ⌘K / Ctrl+K; `false` renders the palette inline. */
 		modal = true,
 		placeholder = "Search pages, projects and commands…",
 		context,

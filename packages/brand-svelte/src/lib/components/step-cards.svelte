@@ -9,7 +9,6 @@
 
 	let {
 		steps,
-		/** The step's demo, by index: real UI, never a material. */
 		demo,
 		class: className,
 	}: StepCardsProps & { demo?: Snippet<[number]>; class?: string } = $props();

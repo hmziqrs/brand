@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { cn, type WithElementRef } from "$brand/utils.js";
 	import {
 		type CarouselAPI,
@@ -18,8 +19,7 @@
 		...restProps
 	}: WithElementRef<CarouselProps> = $props();
 
-	// svelte-ignore state_referenced_locally
-	let carouselState = $state<EmblaContext>({
+	let carouselState = $state<EmblaContext>(untrack(() => ({
 		api: undefined,
 		scrollPrev,
 		scrollNext,
@@ -33,7 +33,7 @@
 		scrollSnaps: [],
 		selectedIndex: 0,
 		scrollTo,
-	});
+	})));
 
 	setEmblaContext(carouselState);
 

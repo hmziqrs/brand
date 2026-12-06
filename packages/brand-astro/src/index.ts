@@ -1,30 +1,22 @@
-/**
- * The Astro kit's source barrel: every piece, helper and public type. Reach it
- * as `@hmziq/brand-astro/index.ts` (the package has no "." export on purpose);
- * importing a piece by its own path (`@hmziq/brand-astro/blocks/site/section.astro`)
- * keeps the module graph, and the generated CSS sources, small.
- */
 import type { ComponentProps } from "astro/types";
-import BackLinkPiece from "./blocks/site/back-link.astro";
-import BrandDevCheckPiece from "./blocks/site/brand-dev-check.astro";
-import ConsentBannerPiece from "./components/consent-banner.astro";
-import LegalDocumentPiece from "./blocks/content/legal-document.astro";
-import NewsletterBandPiece from "./blocks/sections/newsletter-band.astro";
-import NewsletterFormPiece from "./components/newsletter-form.astro";
-import SectionPiece from "./blocks/site/section.astro";
-import SitePagePiece from "./blocks/site/site-page.astro";
-import SocialIconPiece from "./components/social-icon.astro";
-import ThemeInitPiece from "./components/theme-init.astro";
-import ThemeTogglePiece from "./components/theme-toggle.astro";
-import ThemedImagePiece from "./components/themed-image.astro";
+import type BackLinkPiece from "./blocks/site/back-link.astro";
+import type BrandDevCheckPiece from "./blocks/site/brand-dev-check.astro";
+import type ConsentBannerPiece from "./components/consent-banner.astro";
+import type LegalDocumentPiece from "./blocks/content/legal-document.astro";
+import type NewsletterBandPiece from "./blocks/sections/newsletter-band.astro";
+import type NewsletterFormPiece from "./components/newsletter-form.astro";
+import type SectionPiece from "./blocks/site/section.astro";
+import type SitePagePiece from "./blocks/site/site-page.astro";
+import type SocialIconPiece from "./components/social-icon.astro";
+import type ThemeInitPiece from "./components/theme-init.astro";
+import type ThemeTogglePiece from "./components/theme-toggle.astro";
+import type ThemedImagePiece from "./components/themed-image.astro";
 
-// Every shared type: the vocabulary, the site config, the content shapes, Root, AstroPiece.
 export type * from "./types.ts";
 export { cn, mergeStyle, styleText } from "./utils.ts";
 export { stripBase, withBase } from "./paths.ts";
 export { icons, site, version } from "./site.ts";
 
-// The site shell and the pieces the integration brought.
 export { default as Section } from "./blocks/site/section.astro";
 export { default as SitePage } from "./blocks/site/site-page.astro";
 export { default as BackLink } from "./blocks/site/back-link.astro";

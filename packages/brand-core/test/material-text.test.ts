@@ -1,6 +1,12 @@
 import { shaderLooks } from "../src/shaders/catalog";
+
 import { describe, expect, it, vi } from "vitest";
 import { materialTextDefaults, materialTextRecipe, normalizeMaterialText } from "../src/material-text";
+
+const must = <T>(value: T | null | undefined): T => {
+  if (value == null) throw new Error("Missing test value")
+  return value
+}
 
 describe("material text settings", () => {
   it("merges pasted settings without discarding the current text or material", () => {
@@ -31,7 +37,7 @@ describe("material text settings", () => {
   });
 
   it("uses the factory shader layers and changes their actual framing and seed", () => {
-    const preset = shaderLooks.find(item => item.id === "carbon-twill")!;
+    const preset = must(shaderLooks.find(item => item.id === "carbon-twill"));
     const recipe = materialTextRecipe(normalizeMaterialText({ material: preset.id }));
     expect(recipe.a).toEqual(preset.a);
     expect(recipe.b).toEqual(preset.b);

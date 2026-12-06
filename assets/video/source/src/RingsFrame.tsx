@@ -6,19 +6,14 @@ import { useCurrentFrame, useVideoConfig } from "remotion"
 
 import { palette } from "./theme"
 
-// Colors are resolved and rotations folded in, so the render matches what rings.css animates.
-
 const around = ([x, y]: [number, number], cx: number, cy: number, degrees: number): [number, number] => {
   const a = (degrees * Math.PI) / 180
   return [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)]
 }
 
 type Props = {
-  /** The site's name. The same name always draws the same rings. */
   seed: string
-  /** A preset ("ripple-turn", …) or your own mix. */
   motion: RingPreset | RingMotion
-  /** The paints; the dark theme tokens by default. */
   paints?: RingPalette
   className?: string
   style?: CSSProperties

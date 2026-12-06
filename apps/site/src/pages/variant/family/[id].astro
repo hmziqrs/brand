@@ -48,7 +48,8 @@ const navs: Record<string, { maker?: string; links: string[]; cta: string; githu
   rustslop: { maker: "by hmziq", links: ["Projects", "About"], cta: "Browse projects", github: "rustslop" },
   oxlabs: { maker: "studio", links: ["Services", "Work", "About", "Contact"], cta: "Start a project", github: "hmziqrs" },
 };
-const nav = navs[site.id]!;
+const nav = navs[site.id];
+if (!nav) throw new Error(`No navigation for ${site.id}.`);
 const stack = ["Svelte", "TypeScript", "Rust", "Node", "Postgres", "Flutter", "Tauri", "Cloudflare"];
 const query = `let pulls = cx
     .use_query(Pulls { repo, state: Open })

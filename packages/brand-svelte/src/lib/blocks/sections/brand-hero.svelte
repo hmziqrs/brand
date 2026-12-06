@@ -10,7 +10,6 @@
 		title,
 		accent,
 		lede,
-		/** Under the lede: a label, a boot log. Nothing sits above the page's h1. */
 		eyebrow,
 		actions,
 		meta,

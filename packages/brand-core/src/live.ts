@@ -3,6 +3,23 @@ import { monotonePath } from "./charts.js";
 export type LivePlayback = "running" | "paused" | "waiting" | "reduced" | "complete";
 export const liveDuration = 32000;
 
+type PlaybackInput = {
+  mode: "task" | "stream"
+  elapsed: number
+  paused: boolean
+  reduced: boolean
+  allowMotion: boolean
+  visible: boolean
+}
+
+function playbackState({ mode, elapsed, paused, reduced, allowMotion, visible }: PlaybackInput): LivePlayback {
+  if (mode === "task" && elapsed >= liveDuration) return "complete"
+  if (paused) return "paused"
+  if (reduced && !allowMotion) return "reduced"
+  if (!visible || document.hidden) return "waiting"
+  return "running"
+}
+
 export function startLiveDemo(
   element: HTMLElement,
   onTick: (elapsed: number) => void,
@@ -28,7 +45,7 @@ export function startLiveDemo(
       onTick(elapsed);
     }
     last = now;
-    const next: LivePlayback = mode === "task" && elapsed >= liveDuration ? "complete" : paused ? "paused" : reduced.matches && !allowMotion ? "reduced" : !visible || document.hidden ? "waiting" : "running";
+    const next = playbackState({ mode, elapsed, paused, reduced: reduced.matches, allowMotion, visible });
     if (state !== next) {
       state = next;
       onState(next);

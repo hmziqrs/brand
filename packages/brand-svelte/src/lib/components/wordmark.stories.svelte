@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import { hmziqSites as family } from '@hmziq/brand-core/presets/hmziq'
-	import type { LogoLook } from '@hmziq/brand-core/logo'
+	import { SIGNATURE_CLASS, type LogoLook } from '@hmziq/brand-core/logo'
 	import LogoTweaker from '../tweakers/logo-tweaker.svelte'
 	import Mark from './mark.svelte'
 	import Wordmark from './wordmark.svelte'
@@ -35,7 +35,7 @@
 </Story>
 
 <Story name="With maker" asChild>
-	<a href="#" class="flex items-baseline gap-[0.35em] text-lg">
+	<a href="/" class="flex items-baseline gap-[0.35em] text-lg">
 		<Wordmark name="freeoxide" />
 		<span class="text-[0.78em] text-muted-foreground">by hmziq</span>
 	</a>
@@ -61,8 +61,7 @@
 
 <Story name="Signature" asChild>
 	<div class="@container max-w-3xl overflow-hidden border-t pt-12">
-		<!-- brand-check-ignore-next-line scale -->
-		<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
+		<Wordmark name="hmziq" class="{SIGNATURE_CLASS} text-[33cqw]" />
 	</div>
 </Story>
 

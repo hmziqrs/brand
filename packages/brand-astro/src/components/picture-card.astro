@@ -1,9 +1,4 @@
 ---
-/*
- * A linked card led by a picture: the item's own image when it has one,
- * else its line drawing. The frame is an outline on the page color
- * (rounded-xl, never a grey fill); hover underlines the title, nothing moves.
- */
 import { ArrowRight } from "@lucide/astro";
 import type { PictureCardProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
@@ -56,7 +51,6 @@ const summaries = {
   lg: "max-w-[52ch] text-lede text-muted-foreground",
   xl: "max-w-[46ch] text-lede text-muted-foreground",
 };
-/* Joined, not merged: cn reads a type size like text-section as a color and would drop text-foreground. */
 const titleClass = ["text-foreground decoration-primary underline-offset-4 group-hover:underline", head && "group-hover:decoration-1", titles[size]].filter(Boolean).join(" ");
 ---
 

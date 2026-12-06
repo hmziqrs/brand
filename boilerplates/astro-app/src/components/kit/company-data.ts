@@ -28,7 +28,7 @@ const channels: Channel[] = [
 	{ name: 'LinkedIn', summary: 'Professional network & experience', handle: 'in/acme', href: 'https://linkedin.com/in/acme', platform: 'linkedin' }
 ];
 
-const how: BookStepsData = { ...{
+const how: BookStepsData = {
 	kicker: '› How we work · discover · plan · ship',
 	title: 'Three steps. Tight loop.',
 	accent: 'Tight loop.',
@@ -37,8 +37,10 @@ const how: BookStepsData = { ...{
 		{ n: '01', label: 'discover', title: 'One week of focused work.', body: 'Calls with your team, a read of the codebase, a written plan we both sign off on.', meta: ['~1 week', 'written plan'], doc: { title: 'The discovery doc', art: 'plan', tone: 'oxide' } },
 		{ n: '02', label: 'plan', title: 'Architecture in code.', body: 'Spec lives in your repo. Risks named, tradeoffs argued, “done” defined. Then we write the work order.', meta: ['RFC-style', 'in-repo'], doc: { title: 'The architecture spec', art: 'modules', tone: 'ink' } },
 		{ n: '03', label: 'ship', title: 'Weekly demo, weekly deploy.', body: 'Production from week one, behind a flag. Friday demo, Slack between. By week ten, you know exactly where it stands.', meta: ['weekly', 'handoff'], doc: { title: 'The runbook', art: 'pipeline', tone: 'paper' } }
-	] as BookStep[]
-}, eyebrow: "acme.test", seed: "acme how we work" };
+	] as BookStep[],
+	eyebrow: "acme.test",
+	seed: "acme how we work"
+};
 
 const facts = {
 	kicker: '› Working with us',

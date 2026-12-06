@@ -1,20 +1,14 @@
 import { mix, mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise, type RGB } from "./canvas"
 
 export type VoxelFieldOptions = {
-  /** Half a column's width, in pixels. */
   size?: number
-  /** How far the cursor reaches, in pixels. */
   reach?: number
-  /** How high the cursor raises a column, in pixels. */
   lift?: number
-  /** Edges barely there at rest, showing only where the field heats. */
   quiet?: boolean
 }
 
-/** How many columns along each axis cover a `w` × `h` box with columns of half-width `size`. */
 export const voxelSpan = (w: number, h: number, size: number) => Math.ceil(((h + w / 4) / (size / 2) + w / (2 * size)) / 2) + 8
 
-/** The deep oxide of the columns' sides: the light theme's oxide ink, in either mode. */
 function readDeep(host: Element): RGB {
   const light = document.createElement("span")
   light.className = "light"
@@ -25,9 +19,9 @@ function readDeep(host: Element): RGB {
   return deep
 }
 
-/** Draws the field on `canvas`, filling its box. Returns the cleanup. */
 export function mountVoxelField(canvas: HTMLCanvasElement, { size = 22, reach = 115, lift = 58, quiet = false }: VoxelFieldOptions = {}) {
-  const host = canvas.parentElement!
+  const host = canvas.parentElement
+  if (!host) return () => {}
   let bg: RGB = [0, 0, 0]
   let fg: RGB = [0, 0, 0]
   let ox: RGB = [0, 0, 0]
@@ -40,19 +34,18 @@ export function mountVoxelField(canvas: HTMLCanvasElement, { size = 22, reach = 
   }
   read()
   const noise = valueNoise(21)
-  let m: ReturnType<typeof mountCanvas> | undefined
   const ptr = trackPointer(canvas, () => m?.still && m.redraw())
   let height = new Float32Array(0)
   let span = 0
 
-  m = mountCanvas(canvas, {
+  const m = mountCanvas(canvas, {
     animate: true,
     setup: ({ w, h }) => {
       span = voxelSpan(w, h, size)
       height = new Float32Array(span * span)
     },
     draw: ({ ctx, w, h, t, dt }) => {
-      ptr.step(dt, w, h, t, true, 6)
+      ptr.step(dt, w, h, t, { ghost: true, ease: 6 })
       const { x: px, y: py } = ptr.p
       const k = dt ? 1 - Math.exp(-dt * 8) : 1
       const R2 = reach * reach

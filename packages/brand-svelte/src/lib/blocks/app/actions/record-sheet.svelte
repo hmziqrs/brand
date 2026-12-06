@@ -28,7 +28,6 @@
 		class?: string;
 	} = $props();
 
-	// The media query is read in the browser only: a sheet can't be open on the server's first paint anyway.
 	const onDesktop = createSubscriber((update) => {
 		const query = window.matchMedia("(min-width: 768px)");
 		const change = () => update();
@@ -44,8 +43,6 @@
 
 	let asking = $state(false);
 
-	// Captured as the sheet opens, before bits-ui moves focus a frame later.
-	// The discard path's focus hand-back can leave focus on the body, so the sheet restores it to the opener.
 	let opener: HTMLElement | null = null;
 
 	function onOpenAutoFocus() {
@@ -64,8 +61,6 @@
 	function discard() {
 		asking = false;
 		open = false;
-		// The timeout outlasts both dialogs' out-transitions, so it runs once
-		// the question's stale focus hand-back has gone with them.
 		window.setTimeout(() => {
 			if (document.activeElement && document.activeElement !== document.body) return;
 			opener?.focus();
@@ -106,8 +101,6 @@
 					{#if typeof description === "string"}{description}{:else}{@render description()}{/if}
 				</Sheet.Description>
 			{:else}
-				<!-- bits-ui points the sheet's aria-describedby at the description
-				     whether or not one is shown; a hidden one keeps that honest. -->
 				<Sheet.Description class="sr-only">{@render titleText()}</Sheet.Description>
 			{/if}
 		</Sheet.Header>

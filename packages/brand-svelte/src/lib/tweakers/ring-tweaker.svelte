@@ -21,6 +21,7 @@
 		type RingPreset,
 	} from "@hmziq/brand-core/motion/rings";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
+	import { LEGACY_KEYS } from "./legacy-keys.js";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
 
 	type OrangeKind = OrangeMotion["kind"];
@@ -77,38 +78,60 @@
 	const orangeKinds = ["still", "turn", "breathe", "orbit"] as const;
 	const grayKinds = ["still", "ripple", "dial", "turn"] as const;
 
-	function fromPasted(pasted: unknown, current: Tweaks): Tweaks | string {
-		const p = pasted as { rings?: { motion?: RingMotion }; motion?: RingMotion } & RingMotion;
-		const motion = p?.rings?.motion ?? p?.motion ?? p;
-		if (!motion || typeof motion !== "object" || !("orange" in motion || "gray" in motion)) return "Those aren't ring settings. Paste what the ring tweaker's Settings tab gives you.";
-		const next: Tweaks = { ...current, orange: "still", gray: "still" };
-		const take = <K extends keyof typeof ranges>(key: K, from: Record<string, unknown>) => {
-			const into = { ...current[key] } as Record<string, unknown>;
-			for (const [field, range] of Object.entries(ranges[key])) {
-				const value = within(from[field], range.min, range.max);
-				if (value !== undefined) into[field] = value;
-			}
-			if (typeof from.reverse === "boolean" && "reverse" in into) into.reverse = from.reverse;
-			if (typeof from.inward === "boolean" && "inward" in into) into.inward = from.inward;
-			return into as Tweaks[K];
-		};
-		const orange = motion.orange as Record<string, unknown> | undefined;
-		if (orange && orangeKinds.includes(orange.kind as OrangeKind)) {
-			next.orange = orange.kind as OrangeKind;
-			if (next.orange !== "still") (next as Record<string, unknown>)[next.orange] = take(next.orange, orange);
+	function motionOf(pasted: unknown): Record<string, unknown> | undefined {
+		const candidate = pasted as { rings?: { motion?: RingMotion }; motion?: RingMotion } & RingMotion;
+		return (candidate?.rings?.motion ?? candidate?.motion ?? candidate) as Record<string, unknown> | undefined;
+	}
+
+	function hasMotion(motion: Record<string, unknown> | undefined): boolean {
+		return !!motion && typeof motion === "object" && ("orange" in motion || "gray" in motion);
+	}
+
+	function orangeKindOf(value: Record<string, unknown> | undefined): OrangeKind | undefined {
+		if (!value) return undefined;
+		return orangeKinds.includes(value.kind as OrangeKind) ? (value.kind as OrangeKind) : undefined;
+	}
+
+	function grayKindOf(value: Record<string, unknown> | undefined): GrayKind | undefined {
+		if (!value) return undefined;
+		return grayKinds.includes(value.kind as GrayKind) ? (value.kind as GrayKind) : undefined;
+	}
+
+	function take<K extends keyof typeof ranges>(current: Tweaks, key: K, from: Record<string, unknown>): Tweaks[K] {
+		const into = { ...current[key] } as Record<string, unknown>;
+		for (const [field, range] of Object.entries(ranges[key])) {
+			const value = within(from[field], range.min, range.max);
+			if (value !== undefined) into[field] = value;
 		}
-		const gray = motion.gray as Record<string, unknown> | undefined;
-		if (gray && grayKinds.includes(gray.kind as GrayKind)) {
-			next.gray = gray.kind as GrayKind;
-			if (next.gray === "turn") next.grayTurn = take("grayTurn", gray);
-			else if (next.gray !== "still") (next as Record<string, unknown>)[next.gray] = take(next.gray, gray);
+		if (typeof from.reverse === "boolean" && "reverse" in into) into.reverse = from.reverse;
+		if (typeof from.inward === "boolean" && "inward" in into) into.inward = from.inward;
+		return into as Tweaks[K];
+	}
+
+	function fromPasted(pasted: unknown, current: Tweaks): Tweaks | string {
+		const motion = motionOf(pasted);
+		if (!hasMotion(motion)) return "Those aren't ring settings. Paste what the ring tweaker's Settings tab gives you.";
+		const next: Tweaks = { ...current, orange: "still", gray: "still" };
+		const orange = motion?.orange as Record<string, unknown> | undefined;
+		const orangeInput = orange ?? {};
+		const orangeKind = orangeKindOf(orange);
+		if (orangeKind) {
+			next.orange = orangeKind;
+			if (orangeKind !== "still") (next as Record<string, unknown>)[orangeKind] = take(current, orangeKind, orangeInput);
+		}
+		const gray = motion?.gray as Record<string, unknown> | undefined;
+		const grayInput = gray ?? {};
+		const grayKind = grayKindOf(gray);
+		if (grayKind) {
+			next.gray = grayKind;
+			if (grayKind === "turn") next.grayTurn = take(current, "grayTurn", grayInput);
+			else if (grayKind !== "still") (next as Record<string, unknown>)[grayKind] = take(current, grayKind, grayInput);
 		}
 		return next;
 	}
 
 	const STORE = "brand-ring-tweaks";
-	// neutral-ignore-next-line
-	const LEGACY = "hmziq-ring-tweaks";
+	const LEGACY = LEGACY_KEYS.ring;
 
 	const seconds = (v: number) => (v >= 60 ? `${Number((v / 60).toFixed(1))} min` : `${Number(v.toFixed(1))} s`);
 	const percent = (v: number) => `${Math.round(v * 100)}%`;
@@ -118,7 +141,6 @@
 		{ value: "ccw", label: "Anticlockwise" },
 	] as const;
 
-	/** Seeds to try: the site config's family names, else a few neutral words. */
 	const familyNames = brandSite().family.sites.map((f) => f.name);
 	const sites: readonly string[] = familyNames.length ? familyNames.slice(0, 4) : ["acme", "northwind", "globex", "initech"];
 

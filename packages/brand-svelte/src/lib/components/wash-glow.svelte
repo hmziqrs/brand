@@ -6,13 +6,9 @@
 
 	let {
 		preset = "chalk-dunes",
-		/** Opacity at rest in light mode, 0–1. */
 		base = 0.1,
-		/** Opacity at rest in dark mode, 0–1. */
 		baseDark = 0.14,
-		/** Opacity under the cursor, 0–1. */
 		glow = 0.3,
-		/** The pool's radius in pixels. */
 		radius = 320,
 		class: className,
 	}: WashGlowProps & { class?: string } = $props();

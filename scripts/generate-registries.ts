@@ -1,6 +1,3 @@
-// Re-run after changing either; `bun run check:parity` verifies them.
-// Every file carries an explicit target, so nothing depends on the builder guessing folders.
-
 import { existsSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,7 +23,6 @@ function versionsFor(pkgPath: string): Record<string, string | undefined> {
   return { ...pkg.devDependencies, ...pkg.dependencies, core: coreVersion, three: core.peerDependencies?.three };
 }
 
-// `kit` names which kit this is: a piece pending there (packages/brand-roster/pieces.json `pending`) gets no item yet.
 function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefined, stockDir: string, kit: "svelte" | "astro"): PieceSeed[] {
   const skipped = roster.filter((piece) => piece.pending === kit).length;
   if (skipped) console.log(`${kit}: ${skipped} piece${skipped === 1 ? "" : "s"} pending, no item yet`);
@@ -61,16 +57,11 @@ function stockSeedsFor(kitSrc: string, stockDir: string, prefix: string): (Seed 
     .map((dir) => ({ name: `${prefix}${dir}`, dir, files: shipped(walkFiles(`${stockRoot}/${dir}`)) }));
 }
 
-// blocks/content/x -> "content-blocks", blocks/app/x -> "app-blocks",
-// anything else -> its folder path, kebab'd.
 const catchAllName = (kitSrc: string) => (file: string): string => {
   const segments = rel(kitSrc, file).split("/").slice(0, -1);
-  // A file at the kit root has no folder to name its item after.
   return segments.reverse().map(kebab).join("-") || "kit-root";
 };
 
-// Shared helpers beside a folder's pieces get their own item: a piece depending back on a sibling through them
-// forms a registry-dependency cycle, which the shadcn CLIs never finish installing. Same for the folder barrel.
 function folderHelperSeedsFor(kitSrc: string, pieceFiles: Set<string>, exclude: (file: string) => unknown): Seed[] {
   const byName = new Map<string, string[]>();
   const folderOf = catchAllName(kitSrc);
@@ -81,8 +72,12 @@ function folderHelperSeedsFor(kitSrc: string, pieceFiles: Set<string>, exclude: 
     if (exclude(file)) continue;
     if (pieceFiles.has(rel(kitSrc, file))) continue;
     const name = `${folderOf(file)}-shared`;
-    if (!byName.has(name)) byName.set(name, []);
-    byName.get(name).push(file);
+    let list = byName.get(name);
+    if (!list) {
+      list = [];
+      byName.set(name, list);
+    }
+    list.push(file);
   }
   return [...byName].map(([name, files]) => ({ name, files }));
 }
@@ -101,7 +96,7 @@ function describe(kind: string | undefined, info: Label): string {
       return `Brand tool from the hmziq brand kit.`;
     case "piece":
       if (info.group === "app") return `${GROUP_LABEL.app} from the hmziq brand kit.`;
-      return `${GROUP_LABEL[info.group] ?? "Piece"} from the hmziq brand kit.`;
+      return `${(info.group ? GROUP_LABEL[info.group] : undefined) ?? "Piece"} from the hmziq brand kit.`;
     default:
       return `Files from "${info.folder}" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.`;
   }
@@ -121,7 +116,6 @@ function generateSvelte(): number {
   const src = `${kitRoot}/src/lib`;
   const stockSeeds: StockSeed[] = stockSeedsFor(src, "ui", "ui-").map((s) => ({ ...s, kind: "stock-svelte" }));
   const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.svelteFile, "ui", "svelte");
-  // blocks/**/stories-data.ts ships in no registry item: only stories import it.
   const unshipped = new Set(roster.filter((piece) => piece.svelteItem === "not yet").map((piece) => piece.svelteFile));
   const exclude = (file: string): boolean =>
     file.endsWith(".stories.svelte") || basename(file).startsWith("stories-data") || unshipped.has(rel(src, file));
@@ -182,13 +176,9 @@ function generateAstro(): number {
     codeExtensions: [".astro", ".ts", ".js", ".css", ".mjs"],
     exclude: () => false,
     versions: versionsFor(`${kitRoot}/package.json`),
-    // The root files every piece imports (types, base paths, the site config and its module types) ride with utils, so no
-    // piece owns them and two pieces never depend on each other through them.
     baseSeeds: [{ name: "utils", files: ["utils.ts", "types.ts", "paths.ts", "site.ts", "env.d.ts"].map((file) => abs(src, file)).filter((file) => existsSync(file)) }, ...helperSeeds],
     stockSeeds,
     pieceSeeds,
-    // The kit item carries the stylesheet entry (index.css pulls in fonts.css, kit.css and the
-    // sources.css fallback) so a copied kit has the same one-line CSS import as a linked one.
     finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), ...["kit.css", "index.css", "fonts.css", "sources.css"].map((file) => abs(src, `styles/${file}`))] }],
     catchAllName: catchAllName(src),
   });

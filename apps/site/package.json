@@ -11,7 +11,7 @@
     "dev": "astro dev --port 4323",
     "build": "astro build",
     "preview": "astro preview --port 4323",
-    "typecheck": "astro check && bun -e \"fs.rmSync('.astro', { recursive: true, force: true })\"",
+    "typecheck": "astro check --minimumFailingSeverity warning && bun -e \"fs.rmSync('.astro', { recursive: true, force: true })\"",
     "render:og": "astro build && bun scripts/render-og.ts"
   },
   "dependencies": {

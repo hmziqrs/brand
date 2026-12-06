@@ -1,31 +1,10 @@
-// Brand rule: no spaced-out uppercase labels and no mono labels. Small labels are sentence case
-// (type.label, type.kicker, type.small from @hmziq/brand-core/recipes). Mono is for code only.
-// Fails on a class list with `uppercase` plus `font-mono` or a tracking class that spaces letters out.
-// Also self-tests the HTML rules (labels on rendered classes, nothing above a page's h1) on scripts/examples.
-// The rules live in @hmziq/brand-check; this runs them on the kit.
-//
-// Strict: any finding fails. `--warn` (or BRAND_LABELS_WARN=1) prints findings and exits 0.
 import { existsSync } from "node:fs"
 import { join, relative } from "node:path"
-import { fileURLToPath } from "node:url"
-import { checkHtml, checkSource, type Finding } from "../packages/brand-check/index.js"
+import { checkHtml, checkSource, type Finding } from "../packages/brand-check/index.ts"
+import { exempt, root, roots as scopes } from "./brand-scopes.ts"
 
-const root = fileURLToPath(new URL("..", import.meta.url))
 const strict = !(process.argv.includes("--warn") || process.env.BRAND_LABELS_WARN === "1")
-const roots = [
-  "packages/brand-core/src",
-  "packages/brand-astro/src",
-  "boilerplates/astro-app/src",
-  "packages/brand-svelte/src/lib",
-  "boilerplates/svelte-app/src",
-  "apps/site/src",
-].map((path) => join(root, path))
-// Stock Starwind and shadcn-svelte are exempt, as in check-colors; the Svelte kit's own ui/combobox is scanned.
-const exempt = [
-  "packages/brand-astro/src/starwind/**",
-  "packages/brand-svelte/src/lib/ui/**",
-  "!packages/brand-svelte/src/lib/ui/combobox/**",
-]
+const roots = scopes.kit.map((path) => join(root, path))
 
 const missing = roots.filter((path) => !existsSync(path))
 if (missing.length) {
@@ -35,9 +14,8 @@ if (missing.length) {
 }
 
 const line = (f: Finding): string => `${relative(root, f.file)}:${f.line}  ${f.snippet}`
-const findings = await checkSource(roots, { rules: ["labels"], exempt, cwd: root })
+const findings = await checkSource(roots, { rules: ["labels"], exempt: exempt.labels, cwd: root })
 
-// Self-test: every failing example must still trip its rule and the passing ones must stay clean.
 const example = (name: string) => join(root, "scripts/examples", name)
 const selfTest: [string, Finding[], boolean][] = []
 for (const name of ["labels-failing.astro", "labels-failing.svelte", "labels-passing.astro", "labels-passing.svelte"]) {

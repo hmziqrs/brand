@@ -69,7 +69,6 @@
 	{#snippet topbar()}
 		<DemoStateSwitch />
 	{/snippet}
-	<!-- SvelteKit keeps a page mounted across a query-only navigation; keying remounts it on a state switch. -->
 	{#key demoState}
 		{@render children()}
 	{/key}

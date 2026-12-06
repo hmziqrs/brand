@@ -1,18 +1,3 @@
-/**
- * List state for the app tables (members, invoices): search text, filters,
- * sort and paging, all in the URL so a list can be linked to, shared and
- * rendered on the server. Both boilerplates read and write it through here,
- * with the same param names:
- *
- * | Param          | Meaning                              | Example                |
- * | -------------- | ------------------------------------ | ---------------------- |
- * | `q`            | search text                          | `q=ada`                |
- * | one per filter | chosen values, comma-separated       | `role=admin,member`    |
- * | `sort`         | field, `-` in front for descending   | `sort=-last_active`    |
- * | `page`         | page number, from 1                  | `page=2`               |
- * | `per_page`     | rows per page                        | `per_page=50`          |
- */
-
 export type ListState = {
 	q: string;
 	filters: Record<string, string[]>;
@@ -25,15 +10,12 @@ export const DEFAULT_PER_PAGE = 25;
 
 const decode = (part: string) => {
 	try {
-		// A GET form encodes a space as "+", a URL as "%20"; read both.
 		return decodeURIComponent(part.replace(/\+/g, " "));
 	} catch {
 		return part;
 	}
 };
 
-/** The query string as raw pairs, before any decoding. A whole href, a
- * leading "?" and a trailing "#fragment" are all allowed. */
 function rawParams(search: string): [string, string][] {
 	const at = search.indexOf("?");
 	const query = (at === -1 ? search : search.slice(at + 1)).split("#")[0];
@@ -47,13 +29,6 @@ function rawParams(search: string): [string, string][] {
 		});
 }
 
-/**
- * Reads `q`, `sort`, `page` and `per_page` from a query string, and every
- * param named in `filterNames` as a filter. Params named nothing are left
- * alone, so a page can keep its own (`state`, `range`, …) beside the list.
- * Filter values are comma-separated: a comma inside a value is encoded, so
- * the value is split before it's decoded, which keeps the two apart.
- */
 export function readListParams(search: string, filterNames: string[]): ListState {
 	const filters: Record<string, string[]> = {};
 	for (const name of filterNames) filters[name] = [];
@@ -74,44 +49,47 @@ export function readListParams(search: string, filterNames: string[]): ListState
 			const read = Number.parseInt(decode(rawValue), 10);
 			if (Number.isFinite(read) && read >= 1) perPage = read;
 		} else if (name in filters) {
-			// A GET form repeats a multi-select's name once per chosen value
-			// (role=admin&role=member), so a later one extends the earlier
-			// ones instead of replacing them. The comma form still works.
 			filters[name] = [...filters[name], ...rawValue.split(",").map(decode)];
 		}
 	}
 	return { q, filters, sort, page, perPage };
 }
 
-/**
- * The href for the same list with a change applied. Changing `q`, a filter
- * or `sort` resets `page` to 1 (passing `page` itself is a page turn).
- * Empty values and defaults are left out, so the href for an untouched list
- * is the bare path.
- */
-export function listHref(path: string, state: ListState, change: Partial<ListState> = {}): string {
-	const next: ListState = {
-		q: change.q ?? state.q,
-		filters: { ...state.filters, ...(change.filters ?? {}) },
-		sort: change.sort ?? state.sort,
-		page: change.page ?? state.page,
-		perPage: change.perPage ?? state.perPage,
-	};
-	if (change.page === undefined && (change.q !== undefined || change.sort !== undefined || change.filters !== undefined)) {
-		next.page = 1;
-	}
+const pick = <T>(value: T | undefined, fallback: T): T => value ?? fallback
 
-	const params: string[] = [];
-	if (next.q) params.push(`q=${encodeURIComponent(next.q)}`);
-	for (const [name, values] of Object.entries(next.filters)) {
-		if (values.length) params.push(`${encodeURIComponent(name)}=${values.map(encodeURIComponent).join(",")}`);
-	}
-	if (next.sort) params.push(`sort=${encodeURIComponent(next.sort)}`);
-	if (next.page > 1) params.push(`page=${next.page}`);
-	if (next.perPage !== DEFAULT_PER_PAGE) params.push(`per_page=${next.perPage}`);
-	if (!params.length) return path;
-	// The path may carry a query of its own (`/app/members?state=error`),
-	// so the list's params join it with "&" rather than a second "?".
-	const joiner = path.endsWith("?") ? "" : path.includes("?") ? "&" : "?";
-	return `${path}${joiner}${params.join("&")}`;
+function resetsPage(change: Partial<ListState>): boolean {
+  if (change.page !== undefined) return false
+  return change.q !== undefined || change.sort !== undefined || change.filters !== undefined
+}
+
+function hrefParams(state: ListState): string[] {
+  const params: string[] = []
+  if (state.q) params.push(`q=${encodeURIComponent(state.q)}`)
+  for (const [name, values] of Object.entries(state.filters)) {
+    if (values.length) params.push(`${encodeURIComponent(name)}=${values.map(encodeURIComponent).join(",")}`)
+  }
+  if (state.sort) params.push(`sort=${encodeURIComponent(state.sort)}`)
+  if (state.page > 1) params.push(`page=${state.page}`)
+  if (state.perPage !== DEFAULT_PER_PAGE) params.push(`per_page=${state.perPage}`)
+  return params
+}
+
+function hrefJoiner(path: string): string {
+  if (path.endsWith("?")) return ""
+  if (path.includes("?")) return "&"
+  return "?"
+}
+
+export function listHref(path: string, state: ListState, change: Partial<ListState> = {}): string {
+  const next: ListState = {
+    q: pick(change.q, state.q),
+    filters: { ...state.filters, ...change.filters },
+    sort: pick(change.sort, state.sort),
+    page: pick(change.page, state.page),
+    perPage: pick(change.perPage, state.perPage),
+  }
+  if (resetsPage(change)) next.page = 1
+  const params = hrefParams(next)
+  if (!params.length) return path
+  return `${path}${hrefJoiner(path)}${params.join("&")}`
 }

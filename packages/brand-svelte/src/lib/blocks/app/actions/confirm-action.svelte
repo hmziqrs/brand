@@ -12,7 +12,6 @@
 
 	let {
 		open = $bindable(false),
-		/** Spread onto the trigger's button. Omit when the page opens the dialog itself. */
 		trigger,
 		title,
 		description,
@@ -34,13 +33,11 @@
 	let typed = $state("");
 	let pending = $state(false);
 	let error = $state<string | undefined>();
-	let inputRef = $state<HTMLInputElement>(null!);
-	let cancelRef = $state<HTMLButtonElement>(null!);
+	let inputRef = $state<HTMLInputElement | null>(null);
+	let cancelRef = $state<HTMLButtonElement | null>(null);
 
 	const typedOk = $derived(confirmText === undefined || typed === confirmText);
 
-	// Runs as the dialog opens: bits-ui would focus the panel itself, so focus is moved here
-	// to the word to type, or Cancel when there is none.
 	function onOpenAutoFocus(event: Event) {
 		typed = "";
 		error = undefined;
@@ -48,13 +45,10 @@
 		requestAnimationFrame(() => (confirmText ? inputRef : cancelRef)?.focus());
 	}
 
-	// Escape holds the dialog open while the action runs; outside clicks never close an alert dialog.
 	function onEscapeKeydown(event: KeyboardEvent) {
 		if (pending) event.preventDefault();
 	}
 
-	// bits-ui returns focus to the trigger on close; when the trigger is gone with its row, focus
-	// lands on the page heading instead.
 	function focusAfterClose() {
 		requestAnimationFrame(() => {
 			if (document.activeElement && document.activeElement !== document.body) return;

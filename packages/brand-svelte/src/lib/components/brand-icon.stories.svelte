@@ -28,12 +28,12 @@
 			{ icon: siX, name: 'X' },
 			{ icon: siBluesky, name: 'Bluesky' },
 		] as s (s.name)}
-			<a href="#" class="flex items-center gap-2 hover:text-foreground">
+			<a href="/" class="flex items-center gap-2 hover:text-foreground">
 				<BrandIcon icon={s.icon} />
 				{s.name}
 			</a>
 		{/each}
-		<a href="#" class="flex items-center gap-2 hover:text-foreground">
+		<a href="/" class="flex items-center gap-2 hover:text-foreground">
 			<Mail class="lucide size-4" />
 			Email
 		</a>

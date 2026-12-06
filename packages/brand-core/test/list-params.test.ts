@@ -98,7 +98,6 @@ describe("listHref", () => {
 
 	it("joins a path that already carries a query, without a second ?", () => {
 		expect(listHref("/app/members?state=error", empty, { q: "ada" })).toBe("/app/members?state=error&q=ada")
-		// A lone trailing "?" is the query, opened but empty.
 		expect(listHref("/app/members?", empty, { q: "ada" })).toBe("/app/members?q=ada")
 	})
 

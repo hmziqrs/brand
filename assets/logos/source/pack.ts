@@ -1,5 +1,4 @@
-// Colors in site.webmanifest and head.html resolve from theme.css.
-import { resolve, toHex } from "../../../packages/brand-core/src/color.ts"
+import { resolve, type toHex } from "../../../packages/brand-core/src/color.ts"
 import { hmziqMaterial as materialForSymbol } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 
@@ -10,8 +9,6 @@ type Theme = { dark: Record<string, string>; light: Record<string, string> }
 
 export type FullCtx = Ctx & { theme: Theme; toHex: typeof toHex; pngToIco: (pngs: Buffer[]) => Promise<Buffer>; fontFiles: string[] }
 
-/** The pack's file names in a stable order. head.html is pasted into pages, not served.
- *  favicon-light.svg exists only for bare marks (no material); light pages swap to it. */
 export const packFileNames = [
   "favicon.svg",
   "favicon-light.svg",
@@ -24,8 +21,7 @@ export const packFileNames = [
   "head.html",
 ]
 
-/** Symbol and square centered in a `content` share of the tile (the maskable safe zone); the background fills the rest. */
-function fullBleed(ctx: FullCtx, page: Record<string, string>, symbol: string, size: number, content: number, texture: IngotTexture | null): Buffer {
+function fullBleed(ctx: FullCtx, page: Record<string, string>, symbol: string, { size, content }: { size: number; content: number }, texture: IngotTexture | null): Buffer {
   const probe = symbolAndSquare(ctx, page, symbol, 100, texture ? "#fafafa" : undefined)
   const scale = (content * size) / Math.max(probe.ink.width, probe.ink.bottom - probe.ink.top)
   const x = size / 2 - (probe.ink.width * scale) / 2
@@ -38,7 +34,6 @@ function fullBleed(ctx: FullCtx, page: Record<string, string>, symbol: string, s
   return png(ctx, svg, size)
 }
 
-/** The dark page with its background and foreground swapped: a dark tile with light letters, for light pages. */
 export function swappedPage(dark: Record<string, string>): Record<string, string> {
   return { ...dark, "--background": resolve(dark, "foreground"), "--foreground": resolve(dark, "background") }
 }
@@ -52,15 +47,14 @@ export async function packFiles(ctx: FullCtx, site: { name: string; symbol: stri
   const faviconPngs = settings.faviconPngSizes.map((s) => png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s))
   const files: Record<string, Buffer | string> = {
     "favicon.svg": svgDocument(settings.faviconViewBox, settings.faviconViewBox, tile(ctx, page, symbol, settings.faviconViewBox, texture)),
-    // A metal tile reads on both page colors; a bare tile gets a swapped twin for light pages.
     ...(material
       ? {}
       : { "favicon-light.svg": svgDocument(settings.faviconViewBox, settings.faviconViewBox, tile(ctx, swappedPage(page), symbol, settings.faviconViewBox, null)) }),
     ...Object.fromEntries(settings.faviconPngSizes.map((s, i) => [`favicon-${s}.png`, faviconPngs[i]])),
     "favicon.ico": await ctx.pngToIco(faviconPngs),
-    "apple-touch-icon.png": fullBleed(ctx, page, symbol, settings.appleTouch.size, settings.appleTouch.content, texture),
+    "apple-touch-icon.png": fullBleed(ctx, page, symbol, { size: settings.appleTouch.size, content: settings.appleTouch.content }, texture),
     ...Object.fromEntries(settings.androidSizes.map((s) => [`icon-${s}.png`, png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s)])),
-    "maskable-512.png": fullBleed(ctx, page, symbol, settings.maskable.size, settings.maskable.content, texture),
+    "maskable-512.png": fullBleed(ctx, page, symbol, { size: settings.maskable.size, content: settings.maskable.content }, texture),
     "site.webmanifest": `${JSON.stringify(
       {
         name: site.name,

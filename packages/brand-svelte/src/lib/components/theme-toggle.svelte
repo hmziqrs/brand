@@ -12,9 +12,7 @@
 	type Props = ThemeToggleProps &
 		Omit<HTMLButtonAttributes, keyof ThemeToggleProps | "children" | "class" | "type" | "onchange"> & {
 			onchange?: (dark: boolean) => void;
-			/** Deprecated: the label in dark mode. With toLight or toDark, the name follows the mode. Default: "Switch to light". */
 			toLight?: string;
-			/** Deprecated: the label in light mode. With toLight or toDark, the name follows the mode. Default: "Switch to dark". */
 			toDark?: string;
 			class?: string;
 		};
@@ -25,8 +23,6 @@
 
 	const name = $derived(toLight === undefined && toDark === undefined ? label : dark ? (toLight ?? t.toLight) : (toDark ?? t.toDark));
 
-	// Read what the page shows and follow every later change (another toggle, another tab, the system),
-	// without installing the theme runtime until someone presses the button.
 	$effect(() => {
 		dark = getTheme().resolved === "dark";
 		const follow = (event: Event) => (dark = (event as CustomEvent<ThemeChangeDetail>).detail.resolved === "dark");
@@ -34,7 +30,6 @@
 		return () => document.removeEventListener(THEME_CHANGE, follow);
 	});
 
-	/** Core's toggle stores the choice and repaints the page at once: color only, nothing moves. */
 	function flip() {
 		dark = toggleTheme() === "dark";
 		onchange?.(dark);

@@ -126,8 +126,6 @@ const ring = 2 * Math.PI * 20;
 }
 
 <script>
-  // One scroll spy per contents list, through core's mountEach: mounted once per page, cleaned up on
-  // a ClientRouter swap, and kept alive inside a transition:persist element the next page keeps.
   import { mountEach } from "@hmziq/brand-core/page";
   import { scrollSpy } from "@hmziq/brand-core/scroll-spy";
 
@@ -186,7 +184,6 @@ const ring = 2 * Math.PI * 20;
       root.toggleAttribute("data-away", away);
       if (away) setOpen(root, false);
     });
-    // A list too short to scroll would hand the wheel or the swipe to the page.
     const hold = (event: Event) => {
       if (list.scrollHeight <= list.clientHeight) event.preventDefault();
     };

@@ -9,7 +9,6 @@
 		allIds,
 		onSelectAll,
 		onClear,
-		/** Destructive actions go through ConfirmAction. */
 		actions,
 		class: className,
 	}: BulkActionBarProps & {
@@ -19,20 +18,20 @@
 		class?: string;
 	} = $props();
 
-	let barRef = $state<HTMLElement>(null!);
-	let clearRef = $state<HTMLButtonElement>(null!);
+	let barRef = $state<HTMLElement | null>(null);
+	let clearRef = $state<HTMLButtonElement | null>(null);
 
 	async function selectAll() {
 		onSelectAll?.();
 		await tick();
-		if (document.activeElement && !barRef.contains(document.activeElement)) clearRef?.focus();
+		if (document.activeElement && !barRef?.contains(document.activeElement)) clearRef?.focus();
 	}
 
 	function onKeydown(event: KeyboardEvent) {
 		if (event.key !== "Escape" || count === 0) return;
 		const focused = document.activeElement;
 		if (!focused) return;
-		if (barRef.contains(focused) || focused.closest('[data-slot="app-table-frame"]')) {
+		if (barRef?.contains(focused) || focused.closest('[data-slot="app-table-frame"]')) {
 			event.preventDefault();
 			onClear();
 		}
@@ -51,9 +50,6 @@
 	class={cn("flex min-h-14 flex-wrap items-center gap-2 rounded-card border border-border bg-muted px-3 py-2", className)}
 >
 	<p class="text-sm font-medium whitespace-nowrap" role="status">{count} selected</p>
-	<!-- Choosing everything hides the "Select all" button, so the focus it held would fall out of the
-	     bar; "Clear selection" takes it over.
-	-->
 	{#if total !== undefined}
 		<button
 			type="button"

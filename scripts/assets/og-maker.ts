@@ -1,5 +1,3 @@
-// The OG maker: a local page that draws the signed card (assets/social/source/signed.ts) with the real renderer, so the
-// cover look and the corner padding can be tuned by eye. `bun run og-maker [--covers <dir>] [--port <n>]`.
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { basename, extname, join, resolve } from "node:path"
 import { Resvg } from "@resvg/resvg-js"
@@ -15,7 +13,8 @@ const arg = (name: string) => {
   return i === -1 ? undefined : process.argv[i + 1]
 }
 const port = Number(arg("port") ?? 4777)
-const coversDir = arg("covers") ? resolve(arg("covers")!) : undefined
+const coversArg = arg("covers")
+const coversDir = coversArg ? resolve(coversArg) : undefined
 
 const themeCss = readFileSync(join(root, "packages/brand-core/theme.css"), "utf8")
 const page = readTheme(themeCss).dark
@@ -28,7 +27,6 @@ const ctx: Ctx = {
 
 const types: Record<string, string> = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml" }
 const placeholder = join(root, "boilerplates/astro-app/public/covers/example.svg")
-// The covers to try: every JPEG and PNG in --covers, or the kit's placeholder.
 const covers: { name: string; file: string }[] =
   coversDir && existsSync(coversDir)
     ? readdirSync(coversDir)
@@ -76,7 +74,6 @@ Bun.serve({
 })
 console.log(`OG maker on http://localhost:${port} (${covers.length} cover${covers.length === 1 ? "" : "s"})`)
 
-// The controls and presets the page offers. Presets match the blog's OG maker page.
 const controls = [
   { key: "center", label: "Picture center", min: 0.3, max: 1.1, step: 0.01, hint: "Where the middle of the picture sits, across the card" },
   { key: "zoom", label: "Zoom", min: 1, max: 1.8, step: 0.01, hint: "Picture height as a multiple of the card's" },
@@ -110,7 +107,6 @@ function html(): string {
     title: settings.samplePost.title,
     date: settings.samplePost.date,
   }
-  // The data goes in a JSON script block; "<" is escaped so nothing can close the block early.
   const json = JSON.stringify(data).replace(/</g, "\\u003c")
   return `<!doctype html>
 <html lang="en" class="dark">

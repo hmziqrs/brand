@@ -1,6 +1,5 @@
-import type { Picture } from "./vocabulary";
+import type { Channel, Picture } from "./vocabulary";
 import type { HeadImage } from "./head";
-import type { Channel } from "./vocabulary";
 import type { LineArtKind } from "./motion/line-art";
 import type { Tone } from "./tones";
 
@@ -29,10 +28,8 @@ export type ExperienceRole = { org: string; role: string; dates: string; year: s
 
 export type StackDiscipline = { n: string; name: string; title: string; dek: string; art: LineArtKind; tools: string[] };
 
-/** A changelog group's kind ("Added", "Fixed", ...). Keep-a-Changelog kinds get their tone from core's `KIND_TONE`. */
 export type ChangeKind = string;
 
-/** The docs menu: groups of pages, the first group allowed no title. */
 export type DocsMenu = readonly (readonly [title: string | null, pages: readonly DocsPage[]])[];
 
 export type DocsPage = { title: string; href: string };
@@ -54,21 +51,17 @@ export type PostBlock =
 
 export type PostSection = { id: string; title: string; blocks: PostBlock[] };
 
-/** What a release's picture says under it: a Tag and a caption; `drawing` frames a line drawing at 16:10. */
 export type ReleasePictureInfo = { tag: string; caption: string; drawing?: boolean };
 
 export type SpotState = { current: string | null };
 
-/** @deprecated Topic colors come from `site.topicTone(topic)`; pin them with `site.topics.tones`. */
+/** @deprecated */
 export type TopicTone = (topic: string) => Tone | undefined;
 
-/** A crumb of where the page sits: the last one is the page itself, with no href. */
 export type Crumb = { label: string; href?: string };
 
-/** Nothing (or undefined) means success. */
 export type FormResult = { message: string; field?: string } | undefined;
 
-/** `pattern` is a regex string. */
 export type PasswordRule = { label: string; pattern: string };
 
 export type PricingBilling = { label: string; options: string[] };
@@ -90,7 +83,6 @@ export type PricingGroup = { name: string; rows: [string, ...PricingCell[]][] };
 
 export type PricingHeroData = { title: string; accent: string; lede: string };
 
-/** Per-billing-mode arrays are parallel: index matches monthly, yearly, lifetime. */
 export type PricingTier = {
 	name: string;
 	tab: string;
@@ -118,7 +110,6 @@ export type TerminalLineData =
 
 export type Token = { content: string; color?: string };
 
-/** `symbol` is two letters, shown by the Mark. */
 export type Workspace = {
 	id: string;
 	name: string;
@@ -126,22 +117,17 @@ export type Workspace = {
 	href: string;
 };
 
-/** The languages both kits highlight with shiki; `text` is unhighlighted. */
 export type CodeLanguage = "bash" | "css" | "html" | "json" | "python" | "rust" | "svelte" | "toml" | "typescript" | "text";
 
-/** A row menu item: a link with `href`, or an item that acts. */
 export type RowActionItem = {
   label: string;
   href?: string;
-  /** Marks the item as one that acts; the `row-action` event carries the name. Ignored on links. */
   action?: string;
   tone?: "destructive";
   disabled?: boolean;
 };
 
-/** One numbered step: its number, a word, a title and a body. */
 export type StepCard = {
-	/** The step's number; two digits from the order when left out. */
 	n?: string;
 	word: string;
 	title: string;
@@ -154,14 +140,11 @@ export type CatalogItem = {
 	line?: string;
 	tag?: string;
 	rows?: { label: string; value: string }[];
-	/** A logo from `simple-icons`, or any `{ path }` in its 24×24 box. */
 	icon?: { path: string };
-	/** Shown only when `icon` is absent. */
 	letter?: string;
 	label?: string;
 };
 
-/** One tile of a surface bento: its art is an AppMock of `mock.kind`. */
 export type Surface = {
 	title: string;
 	body: string;
@@ -174,7 +157,6 @@ export type Surface = {
 export type ProjectRow = {
 	id: string;
 	name: string;
-	/** Two letters. */
 	symbol: string;
 	preset: string;
 	kicker: string;
@@ -187,14 +169,12 @@ export type ProjectRow = {
 export type ReleaseStep = {
 	label: string;
 	detail: string;
-	/** What happened, under the version; {version} and {previous} are filled in. */
 	log: string;
 };
 
 export type ReleaseInstaller = {
 	os: "mac" | "windows" | "linux";
 	target: string;
-	/** The file name; {version} is filled in. */
 	file: string;
 	sign: string;
 	size: string;
@@ -213,7 +193,6 @@ export type CommitmentsData = {
 	items: Commitment[];
 };
 
-/** A contact channel's data. A kit adds its icon: a Lucide component or a `{ path }` logo. */
 export type ChannelData = Omit<Channel, "icon">;
 
 export type ContactDirectData = {
@@ -230,7 +209,6 @@ export type ContactDirectData = {
 
 export type AboutEssayData = {
 	title: string;
-	/** The part of the title in oxide; it must end the title. */
 	accent: string;
 	lede: string;
 	believe: {
@@ -253,43 +231,33 @@ export type AboutEssayData = {
 	person: ContactPerson;
 };
 
-/** A profile link in a personal hero: its name and its address. Each kit adds the icon. */
 export type PersonalSocialLink = {
   label: string;
   href: string;
 };
 
-/** A share image: core's HeadImage, or a picture (an imported image's src with its alt, width and height). */
 export type SiteHeadImage = HeadImage | Picture;
 
-/** A picture card's words, its own picture or line drawing, and the PictureGrid filter group it sits in. */
 export type PictureItem = {
   title: string;
-  /** One line under the title. */
   summary?: string;
-  /** @deprecated Use `summary`. */
   dek?: string;
   meta?: string;
   tag?: string;
-  /** The item's own picture; wins over `art`. */
   image?: Picture;
   art?: LineArtKind;
   href?: string;
-  /** Must match one of the PictureGrid filter values. */
   group?: string;
 };
 
-/** The message a newsletter form shows: its own state, or the reason it failed. */
 export type NewsletterMessage = "invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline";
 
-/** `href` starts that provider's sign-in. */
 export type AuthProvider = {
   id: string;
   label: string;
   href: string;
 };
 
-/** One FlowSteps card's words; each kit adds its own `icon`. */
 export type FlowStepData = {
   name: string;
   when: string;

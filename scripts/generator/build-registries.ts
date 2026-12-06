@@ -1,7 +1,3 @@
-// Builds the Pages deploy from the two authoring registries (`bun run registry:build [--out dist/registries]`).
-// Output: r/svelte (shadcn-svelte `registry build` plus styles/vega/index.json), r/astro (one JSON per item, content inlined), theme.css.
-// Pages ships registries only once @hmziq/brand-core is released: 0.0.0 means never released, and item dependencies would point nowhere.
-
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -39,11 +35,9 @@ if (cli.status !== 0) {
   console.error("shadcn-svelte registry build failed");
   process.exit(cli.status ?? 1);
 }
-// shadcn-svelte CLI fetches `<registry>/styles/<style>/index.json` before every add; serve it under the style path too.
 mkdirSync(join(svelteOut, "styles/vega"), { recursive: true });
 cpSync(join(svelteOut, "index.json"), join(svelteOut, "styles/vega/index.json"));
 
-// Injected devDependencies (storybook, …) are dropped: sites need `dependencies` only, not the authoring tools.
 for (const name of readdirSync(svelteOut).filter((f) => f.endsWith(".json") && f !== "index.json")) {
   const item = readJson<{ devDependencies?: Record<string, string> }>(join(svelteOut, name));
   if (item.devDependencies) {
@@ -57,7 +51,6 @@ mkdirSync(astroOut, { recursive: true });
 const astroKit = join(root, "packages/brand-astro");
 const astroRegistry = readJson<{ items: AstroItem[] }>(join(astroKit, "registry.json"));
 for (const item of astroRegistry.items) {
-  // `path` stays on every file: the shadcn CLI served-item schema requires it.
   const files = item.files.map((file) => ({ ...file, content: readFileSync(join(astroKit, file.path), "utf8") }));
   writeJson(join(astroOut, `${item.name}.json`), { ...item, files });
 }

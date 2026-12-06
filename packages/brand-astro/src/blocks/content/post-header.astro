@@ -1,22 +1,4 @@
 ---
-/*
- * A post page's title section. In order: the h1, the lede, the facts row
- * (PostMeta), the byline and tags, then the cover (the post's image, or its
- * line drawing). Nothing sits above the h1.
- *
- * `coverMode="frame"` (the default) puts the cover in a rounded frame in the
- * column. `"band"` runs it full width under the header: while it travels up
- * to the nav it drifts at half the scroll speed, then it pins under the nav
- * as a slim strip (`--cover-keep`) with the post's title on it. The picture
- * fades out and one glass runs under both the nav and the strip (the nav's own
- * glass clears), so they blur as a single bar, and
- * the body scrolls under it. The band is a sibling of the header, so it
- * stays pinned until its parent ends: wrap the header and the body in one
- * element (PostArticle does). Pinned is a state, not a scroll position: when
- * the band pins, or lets go, the glass strip slides into place, its title
- * fades in, and the picture and the nav glass hand over with a short fade. Only the drift follows the scroll (off the main thread,
- * none with reduced motion). Without JS the band still pins, picture showing.
- */
 import type { PostHeaderProps } from "@hmziq/brand-core/props";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
@@ -124,8 +106,6 @@ const band = coverMode === "band" && picture;
 }
 
 <style is:global>
-  /* The band's stage is the band's parent: it holds the sizes and the offset
-     the contents rail adds under the pinned strip. */
   :where(:has(> [data-slot="post-cover"][data-cover-mode="band"])) {
     --cover-h: clamp(11rem, 60vw, 20rem);
     --cover-keep: 2.75rem;
@@ -137,13 +117,11 @@ const band = coverMode === "band" && picture;
       --cover-h: clamp(15rem, 56vh, 38rem);
     }
   }
-  /* Links to a heading land below the pinned strip (headings already clear the nav). */
   html:has([data-slot="post-cover"][data-cover-mode="band"]) {
     scroll-padding-top: 2.75rem;
     timeline-scope: --post-cover;
   }
 
-  /* The stretch of scroll the band travels before it pins; it takes no room. */
   [data-post-cover-sentinel] {
     height: var(--cover-travel);
     margin-bottom: calc(var(--cover-travel) * -1);
@@ -160,11 +138,6 @@ const band = coverMode === "band" && picture;
     background-color: var(--background);
   }
 
-  /* Pinned is a state, not a scroll position: the script sets data-pinned on
-     the band (and on html) the moment it pins, clears it when the band lets go
-     at the end of its stage, and the change plays out over a short fade. */
-  /* The glass bar slides down into place (the band clips it while it waits
-     above); the title on it fades in once it lands. */
   [data-slot="post-cover"][data-cover-mode="band"] {
     overflow: clip;
     transition: background-color 200ms ease-out;
@@ -194,8 +167,6 @@ const band = coverMode === "band" && picture;
     transition-delay: 120ms;
   }
 
-  /* Pinned, the strip's glass runs up under the nav and the nav's own glass
-     clears: one blurred surface, no seam where two blurs would meet. */
   html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"]) {
     transition:
       background-color 200ms ease-out,
@@ -218,7 +189,6 @@ const band = coverMode === "band" && picture;
     }
   }
 
-  /* The picture's drift is the one part that follows the scroll. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       [data-post-cover-media] {
@@ -240,11 +210,6 @@ const band = coverMode === "band" && picture;
 <script>
   import { onPage } from "@hmziq/brand-core/page";
 
-  // Below its sticky offset the band is still travelling up; at it, it is
-  // pinned; above it, the end of its stage is pulling it away. The band keeps
-  // its pinned look (glass strip, title, no picture) from the pin on, so it
-  // leaves as the bar it became; the nav's glass hands over only while it sits
-  // at the offset. Read on scroll (one rAF a frame), written only on change.
   onPage(() => {
     const band = document.querySelector<HTMLElement>('[data-slot="post-cover"][data-cover-mode="band"]');
     if (!band) return;

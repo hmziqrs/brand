@@ -4,7 +4,6 @@ export type RichLang = "bash" | "json" | "python" | "rust" | "toml" | "typescrip
 
 export type RichDef = readonly [term: string, text: string, href?: string]
 
-/** Text carries `**bold**`, `code` and [links](href). */
 export type RichBlock =
   | readonly ["p" | "h", string]
   | readonly ["ul" | "ol", readonly string[]]
@@ -12,7 +11,6 @@ export type RichBlock =
   | readonly ["caps", string, string]
   | readonly ["defs", readonly RichDef[]]
 
-/** Every word of the blocks without their marks, for search. */
 export function blockWords(blocks: readonly RichBlock[]): string {
   return blocks
     .map((b) => {
@@ -25,7 +23,6 @@ export function blockWords(blocks: readonly RichBlock[]): string {
     .join(" ")
 }
 
-/** Scrolls to the element with `id`, `top` pixels from the top, smoothly unless the visitor asks for reduced motion, and opens it when it is a `<details>`. */
 export function jumpTo(id: string, top = 0) {
   const el = document.getElementById(id)
   if (!el) return
@@ -34,7 +31,6 @@ export function jumpTo(id: string, top = 0) {
   if (el instanceof HTMLDetailsElement) el.open = true
 }
 
-/** A click handler for a page's root: a link to a heading on the page scrolls to it, `top` pixels below the top, and anything else is left alone. */
 export function inPage(event: MouseEvent, top = 0) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const a = (event.target as Element | null)?.closest?.("a")

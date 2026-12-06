@@ -1,11 +1,3 @@
-// Renders intro and outro as 1920×1080 H.264 MP4s (faststart checked), plus the thumbnail still.
-//
-//   bun run render:video                       intro.mp4 and outro.mp4
-//   bun run render:video --only intro          one of them; the manifest still
-//                                              records both
-//   bun run render:video --still thumbnail --out ~/Desktop/thumb.png --title "One kit"
-//
-// --still always takes its own --out: per-video PNGs never land in exports/, which the manifest records.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 
@@ -30,12 +22,12 @@ if (flag("still")) {
   }
   const composition = await selectComposition({ serveUrl, id: "thumbnail", inputProps: {} })
   const inputProps = {
-    ...(composition.defaultProps ?? {}),
+    ...composition.defaultProps,
     ...(flag("title") ? { title: flag("title") } : {}),
     ...(flag("kicker") ? { kicker: flag("kicker") } : {}),
   }
-  // renderStill returns bytes; the file is written here so the output path stays inside this repo.
   const { buffer, contentType } = await renderStill({ composition, serveUrl, imageFormat: "png", inputProps })
+  if (!buffer) throw new Error(`renderStill produced no buffer for ${out}`)
   mkdirSync(dirname(out), { recursive: true })
   writeFileSync(out, buffer)
   console.log(`rendered ${out} (${buffer.length} bytes, ${contentType})`)
@@ -46,7 +38,6 @@ if (flag("still")) {
     if (!compositions.includes(id)) throw new Error(`No composition ${id}. Known: ${compositions.join(", ")}`)
   }
   mkdirSync(exportsDir, { recursive: true })
-  // --only keeps the other exports' manifest entries, but only while their files still hash to what was recorded.
   let last
   try {
     last = JSON.parse(readFileSync(join(exportsDir, "manifest.json"), "utf8"))
@@ -56,7 +47,7 @@ if (flag("still")) {
   for (const id of compositions) {
     const out = join(exportsDir, `${id}.mp4`)
     if (!wanted.includes(id)) {
-      const entry = last?.files?.find((file) => file.path === `${id}.mp4`)
+      const entry = last?.files?.find((file: { path: string }) => file.path === `${id}.mp4`)
       const recorded = last?.settings?.compositions?.[id]
       if (!entry || !recorded || !existsSync(out) || sha256(readFileSync(out)) !== entry.sha256) {
         throw new Error(`${id}.mp4 was neither rendered this run nor unchanged since the last manifest — run a full bun run render:video`)
@@ -67,7 +58,6 @@ if (flag("still")) {
       continue
     }
     const composition = await selectComposition({ serveUrl, id })
-    // SDR BT.709 is what YouTube asks of uploads.
     await renderMedia({ composition, serveUrl, codec: "h264", crf: 16, x264Preset: "slow", colorSpace: "bt709", outputLocation: out })
     const bytes = readFileSync(out)
     if (!faststarted(bytes)) throw new Error(`${id}.mp4 is not faststart (moov after mdat) — not fit for YouTube upload`)

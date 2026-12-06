@@ -1,6 +1,7 @@
 import type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziq/brand-core/docs-reference";
 
-const page = (key: string, title: string, group: string | null, desc: string, blocks: DocsBlock[], extra: Partial<DocsPageData> = {}): DocsPageData => ({ key, title, group, desc, blocks, ...extra });
+const page = (key: string, title: string, group: string | null, desc: string, blocks: DocsBlock[]): DocsPageData => ({ key, title, group, desc, blocks });
+const withMeta = (page: DocsPageData, extra: Partial<DocsPageData>): DocsPageData => ({ ...page, ...extra });
 
 const gpuiPages: DocsPageData[] = [
 	page("introduction", "Introduction", "Getting Started", "gpui-query is an async data layer for GPUI apps: fetch, cache, and refresh server state without writing the plumbing.", [
@@ -11,7 +12,7 @@ const gpuiPages: DocsPageData[] = [
 		{ kind: "h2", id: "next", text: "Where to go next" },
 		{ kind: "p", html: "Add the crate, install the client, then run your first query." },
 	]),
-	page(
+	withMeta(page(
 		"getting-started/installation",
 		"Installation",
 		"Getting Started",
@@ -46,7 +47,7 @@ const gpuiPages: DocsPageData[] = [
 				ordered: true,
 				items: [{ html: "Add the crate." }, { html: "Enable <code>hook</code>." }, { html: "Install the client during startup.", blocks: [{ kind: "code", files: [{ label: "Rust", lang: "rust", code: "cx.set_global(QueryClient::new());" }] }] }],
 			},
-		],
+		]),
 		{ updated: "2026-06-03", edit: "https://github.com/freeoxide/gpui-query/edit/main/docs/installation.md" },
 	),
 	page("getting-started/quick-start", "Quick Start", "Getting Started", "Define a fetcher, call use_query, render the data.", [
@@ -75,7 +76,7 @@ export const gpuiQueryDocs: DocsSiteData = {
 };
 
 const multiPages: DocsPageData[] = [
-	page(
+	withMeta(page(
 		"getting-started",
 		"Getting started",
 		null,
@@ -93,7 +94,7 @@ const multiPages: DocsPageData[] = [
 			},
 			{ kind: "p", html: "Then add a provider with <code>claude-multi add glm --provider glm</code>." },
 			{ kind: "aside", tone: "note", title: "Note", mine: true, blocks: [{ kind: "p", html: "Each alias keeps its own config directory under <code>~/.claude-multi/</code>." }] },
-		],
+		]),
 		{ applies: "Applies to claude-multi 0.8 and later", reviewed: "Reviewed 2026-06-03" },
 	),
 	page("usage", "Usage", null, "The commands, one provider at a time.", [

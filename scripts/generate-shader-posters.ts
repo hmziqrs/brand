@@ -1,9 +1,3 @@
-// Writes the two shader poster modules in packages/brand-core from shader-posters-manifest.json:
-//   shader-posters.js       eager: every texture is a Vite `?url` import, so a bundler emits all of them.
-//   shader-posters-lazy.js  lazy: plain URL strings under `<base>_brand/textures/` (or the folder brandTextures() sets), served and copied by
-//                           `brandTextures()` from @hmziq/brand-core/vite (the Astro integration wires it).
-// Both come from the same manifest so they can't drift. `--check` writes nothing and exits 1 when a file differs.
-// The textures themselves are rendered elsewhere; this script only reads their hashes from the manifest.
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -31,7 +25,6 @@ const hashOf = (file: string): string => {
   return entry.sha256.slice(0, 10)
 }
 
-// Largest output is the src; srcset lists every output from small to large.
 const outputs = manifest.outputs
 const largest = outputs.reduce((a, b) => (b.width > a.width ? b : a))
 const ascending = outputs.toSorted((a, b) => a.width - b.width)
@@ -95,7 +88,6 @@ for (const [name, text] of Object.entries(files)) {
   if (!check) writeFileSync(path, text)
 }
 
-// The eager module and its types are tracked in the manifest; keep their hashes in step.
 let manifestChanged = false
 for (const entry of manifest.generatedFiles) {
   const name = entry.path.replace(/^packages\/brand-core\//, "")

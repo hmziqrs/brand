@@ -1,10 +1,3 @@
-/**
- * The social registry: every platform a site links to or shares on, its name,
- * its glyph and its share link. Logos come from Simple Icons and sit one step
- * smaller than line icons; a platform with no Simple Icons logo (LinkedIn) is
- * written as its name.
- */
-
 import { siBluesky, siDevdotto, siDiscord, siFacebook, siGithub, siInstagram, siMastodon, siMedium, siNpm, siReddit, siSubstack, siTelegram, siThreads, siTwitch, siX, siYcombinator, siYoutube } from "simple-icons"
 import type { Tone } from "./tones"
 
@@ -31,37 +24,25 @@ export type SocialPlatform =
   | "mail"
   | "link"
 
-/** The Lucide icons a line glyph names. */
 export type LineIcon = "mail" | "rss" | "link"
 
-/**
- * brand-check-ignore-next-line scale
- * How a platform is drawn: a Simple Icons `logo` path (`size-3.5`, filled in
- * the text color), a Lucide `line` icon (`size-4`), or its `name` written out.
- */
 export type SocialGlyph =
-  // brand-check-ignore-next-line scale
-  | { kind: "logo"; path: string; size: "size-3.5" }
+  | { kind: "logo"; path: string; size: "size-glyph" }
   | { kind: "line"; icon: LineIcon; size: "size-4" }
   | { kind: "name"; text: string }
 
-/** What a share link needs: the page's absolute URL, its title, and the X handle to credit (without @). */
 export type ShareInput = { url: string; title: string; via?: string }
 
 export type SocialPlatformInfo = {
   label: string
   glyph: SocialGlyph
-  /** Hosts a profile URL lives on; subdomains match too. */
   hosts: readonly string[]
-  /** Other names people write for it, matched without case, spaces or punctuation. */
   aliases: readonly string[]
-  /** The color a share button takes on hover in `hover="brand"` (none for X: it has no brand hue in the palette). */
   tone?: Tone
   share?: (input: ShareInput) => string
 }
 
-// brand-check-ignore-next-line scale
-const logo = (path: string): SocialGlyph => ({ kind: "logo", path, size: "size-3.5" })
+const logo = (path: string): SocialGlyph => ({ kind: "logo", path, size: "size-glyph" })
 const line = (icon: LineIcon): SocialGlyph => ({ kind: "line", icon, size: "size-4" })
 const e = encodeURIComponent
 
@@ -146,10 +127,8 @@ export const socialPlatforms: Readonly<Record<SocialPlatform, SocialPlatformInfo
   link: { label: "Website", glyph: line("link"), hosts: [], aliases: ["website", "site", "web", "homepage", "url"] },
 }
 
-/** Platforms you can share a page on. */
 export type SharePlatform = "x" | "linkedin" | "bluesky" | "telegram" | "reddit" | "facebook" | "hackernews" | "mail"
 
-/** The share row's default networks, in order. */
 export const shareOrder: readonly SharePlatform[] = ["x", "linkedin", "hackernews", "reddit", "facebook", "telegram"]
 
 const platformIds = Object.keys(socialPlatforms) as SocialPlatform[]
@@ -182,11 +161,6 @@ function platformOfUrl(raw: string): SocialPlatform | undefined {
   return undefined
 }
 
-/**
- * The platform a name or URL points at: "X", "twitter", "Hacker News",
- * "mail", `https://x.com/acme`, `mailto:a@b.c`, `github.com/acme`.
- * Undefined when it names none (fall back to "link" for a plain website).
- */
 export function platformOf(nameOrHref: string): SocialPlatform | undefined {
   const s = nameOrHref.trim()
   if (!s) return undefined
@@ -194,21 +168,16 @@ export function platformOf(nameOrHref: string): SocialPlatform | undefined {
   if (/^[a-z][a-z\d+.-]*:\/\//i.test(s) || s.startsWith("//")) return platformOfUrl(s)
   const named = byName.get(squash(s))
   if (named) return named
-  // A bare host with or without a path: "github.com/acme".
   if (!/\s/.test(s) && /^[\w-]+(?:\.[\w-]+)+(?:[/?#]|$)/.test(s)) return platformOfUrl(s)
   return undefined
 }
 
-/** How to draw a platform. */
 export const socialIcon = (platform: SocialPlatform): SocialGlyph => socialPlatforms[platform].glyph
 
-/** A platform's name as written: "GitHub", "Hacker News". */
 export const socialLabel = (platform: SocialPlatform): string => socialPlatforms[platform].label
 
-/** Whether a platform has a share link. */
 export const canShare = (platform: SocialPlatform): platform is SharePlatform => Boolean(socialPlatforms[platform].share)
 
-/** The link that shares a page on a platform, every part URL-encoded; undefined for a platform with no share link. */
 export function shareHref(platform: SharePlatform, input: ShareInput): string
 export function shareHref(platform: SocialPlatform, input: ShareInput): string | undefined
 export function shareHref(platform: SocialPlatform, input: ShareInput): string | undefined {

@@ -3156,6 +3156,11 @@
 			],
 			"files": [
 				{
+					"path": "src/lib/tweakers/legacy-keys.ts",
+					"type": "registry:file",
+					"target": "tweakers/legacy-keys.ts"
+				},
+				{
 					"path": "src/lib/tweakers/logo-tweaker.svelte",
 					"type": "registry:file",
 					"target": "tweakers/logo-tweaker.svelte"
@@ -5653,6 +5658,11 @@
 					"path": "src/lib/blocks/showcase/trend-chart.svelte",
 					"type": "registry:file",
 					"target": "blocks/showcase/trend-chart.svelte"
+				},
+				{
+					"path": "src/lib/templates/system-overview.stories-data.ts",
+					"type": "registry:file",
+					"target": "templates/system-overview.stories-data.ts"
 				},
 				{
 					"path": "src/lib/templates/system-overview.svelte",

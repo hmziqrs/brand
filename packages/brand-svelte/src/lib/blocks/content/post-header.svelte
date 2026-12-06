@@ -46,11 +46,6 @@
 	const coverWidth = $derived(cover ? (cover.width ?? (typeof cover.src === "string" ? 1200 : cover.src.width)) : undefined);
 	const coverHeight = $derived(cover ? (cover.height ?? (typeof cover.src === "string" ? 675 : cover.src.height)) : undefined);
 
-	// Below its sticky offset the band is still travelling up; at it, it is
-	// pinned; above it, the end of its stage is pulling it away. The band keeps
-	// its pinned look (glass strip, title, no picture) from the pin on, so it
-	// leaves as the bar it became; the nav's glass hands over only while it sits
-	// at the offset. Read on scroll (one rAF a frame), written only on change.
 	let bandEl = $state<HTMLElement>();
 	let reached = $state(false);
 	$effect(() => {
@@ -154,8 +149,6 @@
 {/if}
 
 <style>
-	/* The band's stage is the band's parent: it holds the sizes and the offset
-	   the contents rail adds under the pinned strip. */
 	:global(:where(:has(> [data-slot="post-cover"][data-cover-mode="band"]))) {
 		--cover-h: clamp(11rem, 60vw, 20rem);
 		--cover-keep: 2.75rem;
@@ -167,13 +160,11 @@
 			--cover-h: clamp(15rem, 56vh, 38rem);
 		}
 	}
-	/* Links to a heading land below the pinned strip (headings already clear the nav). */
 	:global(html:has([data-slot="post-cover"][data-cover-mode="band"])) {
 		scroll-padding-top: 2.75rem;
 		timeline-scope: --post-cover;
 	}
 
-	/* The stretch of scroll the band travels before it pins; it takes no room. */
 	[data-post-cover-sentinel] {
 		height: var(--cover-travel);
 		margin-bottom: calc(var(--cover-travel) * -1);
@@ -190,11 +181,6 @@
 		background-color: var(--background);
 	}
 
-	/* Pinned is a state, not a scroll position: the effect sets data-pinned on
-	   the band (and on html) the moment it pins, clears it when the band lets go
-	   at the end of its stage, and the change plays out over a short fade. */
-	/* The glass bar slides down into place (the band clips it while it waits
-	   above); the title on it fades in once it lands. */
 	[data-slot="post-cover"][data-cover-mode="band"] {
 		overflow: clip;
 		transition: background-color 200ms ease-out;
@@ -224,8 +210,6 @@
 		transition-delay: 120ms;
 	}
 
-	/* Pinned, the strip's glass runs up under the nav and the nav's own glass
-	   clears: one blurred surface, no seam where two blurs would meet. */
 	:global(html:has([data-slot="post-cover"][data-cover-mode="band"]) [data-slot="nav-bar"][data-sticky]:not([data-variant="floating"])) {
 		transition:
 			background-color 200ms ease-out,
@@ -248,7 +232,6 @@
 		}
 	}
 
-	/* The picture's drift is the one part that follows the scroll. */
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {
 			[data-post-cover-media] {

@@ -1,14 +1,11 @@
 import { reducedMotion } from "./canvas"
 
-/** How far the pointer turns the book across and down its cover, in degrees. */
 export const bookSpan = { y: 70, x: 36 } as const
 
 export const bookRest: readonly [x: number, y: number] = [5, 28]
 
-/** The book's turn for a pointer at `nx`, `ny` (0 to 1 across and down the cover): the cover follows the pointer. */
 export const bookTilt = (nx: number, ny: number) => ({ rx: -(ny - 0.5) * bookSpan.x, ry: (nx - 0.5) * bookSpan.y })
 
-/** The book's angles and its shadow's slide and squeeze: resting or following the pointer, plus half a turn when flipped over. */
 export const bookPose = (live: { rx: number; ry: number } | null, turned: boolean, rest: readonly [number, number] = bookRest) => {
   const tilt = live ? live.ry : rest[1]
   return {
@@ -19,7 +16,6 @@ export const bookPose = (live: { rx: number; ry: number } | null, turned: boolea
   }
 }
 
-/** Wires every `[data-book]` under `root`: a mouse over the cover tilts it, a click or tap flips it, and `aria-pressed` follows. Reads `data-rest="x,y"`. Returns the cleanup. */
 export function mountBooks(root: ParentNode = document) {
   const stops: (() => void)[] = []
   for (const host of root.querySelectorAll<HTMLElement>("[data-book]")) {

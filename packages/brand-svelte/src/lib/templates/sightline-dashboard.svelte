@@ -77,6 +77,7 @@
 	const H = 144, axisW = 34, mTop = 8, mRight = 8, xH = 30;
 	let width = $state(600);
 	let hover = $state<number | null>(null);
+	let chosen = $state<number | null>(null);
 	let mx = $state(0);
 	let my = $state(0);
 	let canvasCtx: CanvasRenderingContext2D | null = null;
@@ -103,6 +104,8 @@
 	const yAt = (v: number) => mTop + plotH * (1 - v / yMax);
 	const pts = $derived(data.map((d, i) => ({ x: xAt(i), y: yAt(d.current) }))), ptsPrev = $derived(data.map((d, i) => ({ x: xAt(i), y: yAt(d.previous) })));
 	const line = $derived(linePath(pts)), linePrev = $derived(linePath(ptsPrev));
+	const valueNow = $derived(Math.max(0, Math.min(data.length - 1, chosen ?? data.length - 1)));
+	const valueText = $derived(data[valueNow] ? `${data[valueNow].day}: this period ${fmt(data[valueNow].current)}, previous period ${fmt(data[valueNow].previous)}` : "");
 	const area = $derived(`${line}L${pts[pts.length - 1].x},${yAt(0)}L${pts[0].x},${yAt(0)}Z`);
 	const xTicks = $derived.by(() => {
 		let end = width;
@@ -120,15 +123,18 @@
 	});
 	function onMove(e: PointerEvent) {
 		const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-		mx = e.clientX - rect.left, my = e.clientY - rect.top;
-		hover = Math.min(data.length - 1, Math.max(0, Math.round((mx - axisW) / step)));
+		mx = e.clientX - rect.left;
+		my = e.clientY - rect.top;
+		hover = chosen = Math.min(data.length - 1, Math.max(0, Math.round((mx - axisW) / step)));
 	}
 	function onKey(e: KeyboardEvent) {
 		if (e.key === "Escape") return void (hover = null);
-		if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-		e.preventDefault();
 		const last = data.length - 1;
-		hover = hover === null ? (e.key === "ArrowLeft" ? 0 : last) : Math.min(last, Math.max(0, hover + (e.key === "ArrowRight" ? 1 : -1)));
+		const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
+		const jump = e.key === "Home" ? 0 : e.key === "End" ? last : null;
+		if (!d && jump === null) return;
+		e.preventDefault();
+		hover = chosen = jump ?? (hover === null ? (d < 0 ? 0 : last) : Math.min(last, Math.max(0, hover + d)));
 		mx = xAt(hover);
 		my = yAt(data[hover].current);
 	}
@@ -199,8 +205,7 @@
 								<span class="text-xs font-medium">Visitors a day</span>
 								<span class="flex gap-3 text-xs text-muted-foreground"><span class="inline-flex items-center gap-2"><i class="h-1 w-3 rounded-full bg-primary" aria-hidden="true"></i>This period</span><span class="inline-flex items-center gap-2"><i class="h-0 w-3 border-t-2 border-dashed border-muted-foreground" aria-hidden="true"></i>Previous</span></span>
 							</div>
-							<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-							<div class="relative aspect-auto h-36 w-full" bind:clientWidth={width} style="--color-current: var(--chart-1); --color-previous: var(--muted-foreground)" role="application" aria-label="Visitors a day, this period against the previous period" tabindex="0" onkeydown={onKey} onpointermove={onMove} onpointerleave={() => (hover = null)}>
+							<div class="relative aspect-auto h-36 w-full" bind:clientWidth={width} style="--color-current: var(--chart-1); --color-previous: var(--muted-foreground)" role="slider" aria-label="Visitors a day, this period against the previous period" aria-valuemin={0} aria-valuemax={Math.max(0, data.length - 1)} aria-valuenow={valueNow} aria-valuetext={valueText} tabindex="0" onkeydown={onKey} onpointermove={onMove} onpointerleave={() => (hover = null)}>
 								<svg width={width} height={H} viewBox="0 0 {width} {H}" aria-hidden="true">
 									{#each ticks as t (t)}<line x1={axisW} x2={axisW + plotW} y1={yAt(t)} y2={yAt(t)} stroke="var(--border)" stroke-opacity="0.5"></line>{/each}
 									{#each ticks as t (t)}<text x={axisW - 8} y={yAt(t)} text-anchor="end" dominant-baseline="central" font-size="12" fill="var(--muted-foreground)">{(t / 1000).toFixed(1)}k</text>{/each}

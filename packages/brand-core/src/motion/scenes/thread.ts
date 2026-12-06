@@ -7,7 +7,6 @@ const LENGTH = 44
 const KNOTS = 19
 const SAMPLES = 400
 const TAIL = 0.05
-/** How far either side of the middle the orange piece drifts, as a share of the thread. */
 const DRIFT = 0.08
 const TAIL_SAMPLES = 28
 

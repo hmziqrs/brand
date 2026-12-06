@@ -1,6 +1,5 @@
 export type RGB = [number, number, number]
 
-/** A CSS color (a token like `var(--mark-square)` included) as it resolves inside `host`. */
 export function readColor(host: Element, css: string): RGB {
   const probe = document.createElement("span")
   probe.style.color = css
@@ -10,7 +9,8 @@ export function readColor(host: Element, css: string): RGB {
   probe.remove()
   const c = document.createElement("canvas")
   c.width = c.height = 1
-  const x = c.getContext("2d", { willReadFrequently: true })!
+  const x = c.getContext("2d", { willReadFrequently: true })
+  if (!x) return [0, 0, 0]
   x.fillStyle = resolved
   x.fillRect(0, 0, 1, 1)
   const d = x.getImageData(0, 0, 1, 1).data
@@ -21,7 +21,6 @@ export const rgba = ([r, g, b]: RGB, a = 1) => `rgba(${r},${g},${b},${a})`
 
 export const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 
-/** The 8×8 Bayer threshold for cell (x, y), 0–1. */
 export const bayer8 = (() => {
   const m = [
     [0, 32, 8, 40, 2, 34, 10, 42],
@@ -36,7 +35,6 @@ export const bayer8 = (() => {
   return (x: number, y: number) => (m[y & 7][x & 7] + 0.5) / 64
 })()
 
-/** The page's sans face as a canvas font family: the theme's --font-sans, Onest when it isn't set. */
 export const sansFamily = (el: Element) => getComputedStyle(el).getPropertyValue("--font-sans").trim() || '"Onest Variable", sans-serif'
 
 export function rng(seed: number) {
@@ -51,22 +49,22 @@ export function rng(seed: number) {
 
 export const reducedMotion = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
 
-/** Whether `el` sits in dark mode: the nearest .dark or .light decides, as the theme's `dark:` variant does. */
 export const isDark = (el: Element) => el.closest(".dark, .light")?.classList.contains("dark") ?? false
 
-/** Calls `fn` when the page's theme changes (the class, inline style or data-theme on <html>). */
 export function onThemeChange(fn: () => void) {
   const mo = new MutationObserver(fn)
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] })
   return () => mo.disconnect()
 }
 
-/** The element whose pointer moves a field: the nearest [data-pointer-host], else the element's parent. */
-export const pointerHost = (el: Element) => (el.closest("[data-pointer-host]") as HTMLElement | null) ?? el.parentElement!
+export const pointerHost = (el: HTMLElement): HTMLElement => {
+  const host = el.closest<HTMLElement>("[data-pointer-host]") ?? el.parentElement
+  if (!host) throw new Error("Pointer host is missing.")
+  return host
+}
 
 type Frame = { ctx: CanvasRenderingContext2D; w: number; h: number; t: number; dt: number }
 
-/** Sizes `canvas` to its box at the device pixel ratio and draws it every frame while it's on screen; one still frame for reduced motion. */
 export function mountCanvas(
   canvas: HTMLCanvasElement,
   opts: {
@@ -76,7 +74,8 @@ export function mountCanvas(
     dpr?: number
   },
 ) {
-  const ctx = canvas.getContext("2d")!
+  const ctx = canvas.getContext("2d")
+  if (!ctx) return { still: true, redraw: () => {}, destroy() {} }
   let w = 0
   let h = 0
   let raf = 0
@@ -129,7 +128,6 @@ export function mountCanvas(
 
 export type Pointer = { x: number; y: number; inside: boolean; live: boolean; speed: number; dwell: number }
 
-/** The cursor over the canvas's pointer host, in canvas pixels; `step` eases it and, while the cursor is away, walks a ghost path. */
 export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
   const host = pointerHost(canvas)
   const p: Pointer = { x: -1e4, y: -1e4, inside: false, live: false, speed: 0, dwell: 0 }
@@ -153,7 +151,7 @@ export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
   host.addEventListener("pointerleave", leave)
   return {
     p,
-    step(dt: number, w: number, h: number, t: number, ghost: boolean | "hop" = true, ease = 10) {
+    step(dt: number, w: number, h: number, t: number, { ghost = true, ease = 10 }: { ghost?: boolean | "hop"; ease?: number } = {}) {
       idle += dt
       const real = p.inside && idle < 4
       if (!real && ghost === "hop") {
@@ -174,7 +172,6 @@ export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
       p.live = real || !!ghost
       p.dwell = p.speed < 60 && p.live ? p.dwell + dt : 0
     },
-    /** Jumps to the cursor at once, for a still frame. */
     snap() {
       p.x = tx
       p.y = ty
@@ -187,7 +184,6 @@ export function trackPointer(canvas: HTMLCanvasElement, onMove?: () => void) {
   }
 }
 
-/** Smooth seeded value noise, 0–1. */
 export function valueNoise(seed = 1) {
   const r = rng(seed)
   const perm = new Uint8Array(512)

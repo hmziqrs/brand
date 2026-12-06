@@ -3,12 +3,8 @@ import { logoDefaults } from "@hmziq/brand-core/logo"
 import { fonts } from "./fonts"
 import { paint } from "./theme"
 
-// Signature drawn from the logo recipe: Onest 600, tracking -0.02em, orange square 0.36em after 0.07em of room.
-// Colors come from the tokens, so exports cannot drift from the on-page logo.
-
 type Props = {
   name: string
-  /** The letters' size in pixels. */
   size: number
   color?: string
   square?: string
@@ -24,7 +20,6 @@ export function Wordmark({ name, size, color = paint.foreground, square = paint.
   )
 }
 
-/** The site's address in JetBrains Mono, the quiet way the sites show it. */
 export function Address({ text, size, color = paint.muted }: { text: string; size: number; color?: string }) {
   return <span style={{ fontFamily: fonts.mono, fontWeight: 400, fontSize: size, lineHeight: 1, color }}>{text}</span>
 }

@@ -8,8 +8,6 @@ import { defineSite } from '@hmziq/brand-core/site'
 import { hmziq } from '@hmziq/brand-core/presets/hmziq'
 import { setBrandSite } from '../src/lib/site'
 
-// The kit's own showcase wears its maker's identity through the opt-in preset;
-// the kit's defaults stay neutral.
 setBrandSite(defineSite({ preset: hmziq, id: 'hmziq', url: 'https://hmziq.rs' }))
 
 const applyTheme = (theme?: string) => document.documentElement.classList.toggle('dark', theme !== 'light')

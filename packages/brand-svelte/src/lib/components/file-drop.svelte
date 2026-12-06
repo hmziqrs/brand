@@ -15,7 +15,6 @@
 	let {
 		label = "Upload files",
 		accept,
-		/** Display text only; files are not checked against it. */
 		hint,
 		multiple = true,
 		items = [],

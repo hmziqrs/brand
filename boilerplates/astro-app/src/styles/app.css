@@ -1,3 +1,2 @@
-/* The kit's whole stylesheet: theme, fonts, kit styles and the class sources the integration generates. */
 @import "tailwindcss";
 @import "#brand/styles/index.css";

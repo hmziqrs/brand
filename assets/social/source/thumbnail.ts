@@ -1,14 +1,13 @@
-// YouTube thumbnail template: 16:9 at 3840×2160.
-// The bottom-right corner stays empty for the duration badge, and edges stay clear of the progress bar.
 import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
 
 type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
-const hmziq = family.find((s) => s.id === "hmziq")!
+const found = family.find((s) => s.id === "hmziq")
+if (!found) throw new Error("Site hmziq is missing.")
+const hmziq = found
 
-/** Long titles shrink until they fit. */
 function thumbnail(ctx: RenderCtx, title: string): Buffer {
   const page = ctx.theme.dark
   const { width: W, height: H } = sizes.thumbnail
@@ -42,7 +41,7 @@ function thumbnail(ctx: RenderCtx, title: string): Buffer {
   const body = [
     background(ctx, page, W, H),
     `<g transform="translate(${pad} ${pad})">${mark(ctx, page, hmziq.symbol, markSize)}</g>`,
-    ...lines.map((line, i) => text(ctx, line, pad, firstBaseline + i * lineHeight, opts(size), ctx.svgPaint(ctx.color(page, "foreground")))),
+    ...lines.map((line, i) => text(ctx, line, { x: pad, y: firstBaseline + i * lineHeight }, opts(size), ctx.svgPaint(ctx.color(page, "foreground")))),
     name.svg(pad, H - pad - name.bottom),
   ]
   return png(ctx, W, H, body.join("\n"))

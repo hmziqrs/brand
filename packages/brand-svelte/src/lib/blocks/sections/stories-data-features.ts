@@ -130,7 +130,7 @@ match pulls.status() {
 	},
 ];
 
-const provider = (id: string, title: string, line: string, opus: string, fast: string, mark: { icon?: { path: string }; letter?: string }): CatalogItem => ({
+const provider = (id: string, title: string, line: string, [opus, fast]: [string, string], mark: { icon?: { path: string }; letter?: string }): CatalogItem => ({
 	id,
 	title,
 	line,
@@ -144,12 +144,12 @@ const provider = (id: string, title: string, line: string, opus: string, fast: s
 });
 
 export const providers: CatalogItem[] = [
-	provider("work", "Anthropic", "Your Anthropic plan", "opus-4.7", "haiku-4.5", { icon: siAnthropic }),
-	provider("glm", "GLM Coding Plan", "Coding Plan via z.ai", "glm-5.3[1m]", "glm-5-turbo", { letter: "Z" }),
-	provider("kimi", "Moonshot Kimi", "Per token via moonshot.ai", "kimi-k2.7-code", "kimi-k2.5", { icon: siKimi }),
-	provider("ds", "DeepSeek", "Per token via deepseek.com", "deepseek-v4-pro[1m]", "deepseek-v4-flash", { icon: siDeepseek }),
-	provider("qwen", "Alibaba Qwen", "Per token via DashScope", "qwen3-coder-next", "qwen3-coder-flash", { icon: siQwen }),
-	provider("mm", "MiniMax", "Per token via minimax.io", "MiniMax-M3", "MiniMax-M3", { icon: siMinimax }),
-	provider("mimo", "Xiaomi MiMo", "Per token or Token Plan", "mimo-v2.5-pro", "mimo-v2.5", { icon: siXiaomi }),
-	provider("local", "Local endpoint", "Your own hardware", "your-model", "your-model", { icon: siOllama }),
+	provider("work", "Anthropic", "Your Anthropic plan", ["opus-4.7", "haiku-4.5"], { icon: siAnthropic }),
+	provider("glm", "GLM Coding Plan", "Coding Plan via z.ai", ["glm-5.3[1m]", "glm-5-turbo"], { letter: "Z" }),
+	provider("kimi", "Moonshot Kimi", "Per token via moonshot.ai", ["kimi-k2.7-code", "kimi-k2.5"], { icon: siKimi }),
+	provider("ds", "DeepSeek", "Per token via deepseek.com", ["deepseek-v4-pro[1m]", "deepseek-v4-flash"], { icon: siDeepseek }),
+	provider("qwen", "Alibaba Qwen", "Per token via DashScope", ["qwen3-coder-next", "qwen3-coder-flash"], { icon: siQwen }),
+	provider("mm", "MiniMax", "Per token via minimax.io", ["MiniMax-M3", "MiniMax-M3"], { icon: siMinimax }),
+	provider("mimo", "Xiaomi MiMo", "Per token or Token Plan", ["mimo-v2.5-pro", "mimo-v2.5"], { icon: siXiaomi }),
+	provider("local", "Local endpoint", "Your own hardware", ["your-model", "your-model"], { icon: siOllama }),
 ];

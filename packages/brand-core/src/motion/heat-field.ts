@@ -1,24 +1,18 @@
 import { bayer8, onThemeChange, reducedMotion } from "./canvas"
 
 export type HeatFieldOptions = {
-  /** Elements whose text color paints the field and its hot cells (hidden spans). */
   base: Element
   hot: Element
-  /** Cell size in pixels. */
   cell?: number
-  /** The cursor's reach in pixels. */
   lens?: number
-  /** How much the cursor lifts the field, 0–1. */
   lift?: number
 }
 
-/** The field's height at a cell, before the dither: rising toward the bottom (fy 0–1 down the box) in waves at time `t` seconds. */
 export const heatLevel = (fx: number, fy: number, t: number) => {
   const wave = 0.16 * Math.sin(fx * 9 + t * 0.35) + 0.12 * Math.sin(fx * 23 - fy * 7 + t * 0.6) + 0.08 * Math.sin((fx + fy) * 31 - t * 0.9)
   return Math.pow(fy, 1.6) * 1.05 + wave * fy
 }
 
-/** Runs the field on `canvas`, filling its box. Returns the cleanup. */
 export function mountHeatField(canvas: HTMLCanvasElement, { base: baseEl, hot: hotEl, cell = 8, lens = 170, lift = 0.9 }: HeatFieldOptions) {
   const ctx = canvas.getContext("2d")
   if (!ctx) return () => {}

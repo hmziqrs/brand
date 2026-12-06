@@ -5,7 +5,6 @@ const key = 'svelte-app roster v1';
 let roster = $state<Member[]>([...example]);
 
 let restored = false;
-// Call from an $effect after hydration: the server renders the example roster.
 export function restore(): void {
 	if (restored || typeof window === 'undefined') return;
 	restored = true;

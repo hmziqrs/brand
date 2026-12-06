@@ -13,7 +13,6 @@
 		reach = 120,
 		class: className = "aspect-[5/1]",
 	}: PixelNameProps & {
-		/** The box's shape: an aspect ratio, a height. */
 		class?: string;
 	} = $props();
 

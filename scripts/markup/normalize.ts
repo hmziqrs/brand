@@ -38,6 +38,14 @@ function attributes(attrs: Attr[]): Map<string, string> {
 	return out;
 }
 
+function inputRole(attrs: Map<string, string>): string | undefined {
+  const type = (attrs.get("type") ?? "text").toLowerCase();
+  if (type === "checkbox") return "checkbox";
+  if (type === "radio") return "radio";
+  if (["button", "submit", "reset", "image"].includes(type)) return "button";
+  return type === "hidden" ? undefined : "textbox";
+}
+
 function implicitRole(tag: string, attrs: Map<string, string>): string | undefined {
 	switch (tag) {
 		case "a":
@@ -57,13 +65,8 @@ function implicitRole(tag: string, attrs: Map<string, string>): string | undefin
 			return "listitem";
 		case "img":
 			return "img";
-		case "input": {
-			const type = (attrs.get("type") ?? "text").toLowerCase();
-			if (type === "checkbox") return "checkbox";
-			if (type === "radio") return "radio";
-			if (["button", "submit", "reset", "image"].includes(type)) return "button";
-			return type === "hidden" ? undefined : "textbox";
-		}
+		case "input":
+			return inputRole(attrs);
 	}
 	return HEADING.test(tag) ? "heading" : undefined;
 }
@@ -96,6 +99,20 @@ function visitChildren(parent: Node, hidden: boolean, out: Lists): void {
 	flush();
 }
 
+function stockSlot(name: string | undefined, attrs: Map<string, string>, out: Lists): boolean {
+  if (name === undefined) return false;
+  if (STOCK_CONTROL[name]) {
+    out.slots.push(STOCK_CONTROL[name]);
+    out.roles.push(STOCK_CONTROL[name]);
+    return true;
+  }
+  if (STOCK_WRAPPER.test(name)) return false;
+  const raw = attrs.get("data-variant");
+  const variant = name === "button" && raw === "default" ? "primary" : raw;
+  out.slots.push(variant ? `${name}[${variant}]` : name);
+  return false;
+}
+
 function visitElement(node: Node, hidden: boolean, out: Lists): void {
 	const tag = node.tagName ?? node.nodeName;
 	if (SKIPPED.has(tag)) return;
@@ -104,16 +121,7 @@ function visitElement(node: Node, hidden: boolean, out: Lists): void {
 	if (tag === "dialog" && !attrs.has("open")) return;
 	const name = attrs.get("data-slot") ?? attrs.get("data-part");
 	if (name !== undefined && STOCK_CLOSED.test(name)) return;
-	if (name !== undefined && STOCK_CONTROL[name]) {
-		out.slots.push(STOCK_CONTROL[name]);
-		out.roles.push(STOCK_CONTROL[name]);
-		return;
-	}
-	if (name !== undefined && !STOCK_WRAPPER.test(name)) {
-		const raw = attrs.get("data-variant");
-		const variant = name === "button" && raw === "default" ? "primary" : raw;
-		out.slots.push(variant ? `${name}[${variant}]` : name);
-	}
+	if (stockSlot(name, attrs, out)) return;
 	const inert = hidden || attrs.get("aria-hidden") === "true";
 	const role = roleOf(tag, attrs);
 	if (role && !inert) out.roles.push(role);

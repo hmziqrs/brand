@@ -1,8 +1,5 @@
-/* Kept out of the scenes so checking it doesn't load three.js. */
-
 let answer: boolean | undefined
 
-/** No WebGL, a slow device, or a visitor saving data: show the fallback instead. Asked once per page. */
 export function canRunScenes() {
   if (typeof window === "undefined") return false
   answer ??= check()

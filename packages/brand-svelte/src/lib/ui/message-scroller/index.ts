@@ -20,7 +20,6 @@ export {
 	useMessageScroller,
 	useMessageScrollerScrollable,
 	useMessageScrollerVisibility,
-	//
 	Provider as MessageScrollerProvider,
 	Root as MessageScroller,
 	Viewport as MessageScrollerViewport,

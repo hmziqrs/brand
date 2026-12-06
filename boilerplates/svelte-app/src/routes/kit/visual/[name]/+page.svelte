@@ -2,6 +2,7 @@
 	import { onDestroy, type Snippet } from 'svelte';
 	import { brandSite, setBrandSite } from '$brand/site.js';
 	import site from '../../../../../../astro-app/src/site.ts';
+	import { markupFunction } from '../../../../../../../packages/brand-roster/markup-functions.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -18,11 +19,9 @@
 	const render = (anchor: unknown, markup: unknown) => (markup_snippet as unknown as (anchor: unknown, markup: unknown) => void)(anchor, markup);
 	const raw = (markup: string) =>
 		((anchor: unknown) => render(anchor, typeof window === 'undefined' ? markup : () => markup)) as unknown as Snippet;
-	const evaluate = (source: string): unknown =>
-		new Function('raw', `return (${source.replace(/\(\$\$renderer\)\s*=>\s*\{\s*\$\$renderer\.push\(("(?:[^"\\]|\\.)*")\);\s*\}/g, 'raw($1)')})`)(raw);
 
 	const extra = $derived({
-		...Object.fromEntries(Object.entries(data.functions).map(([key, source]) => [key, evaluate(source)])),
+		...Object.fromEntries(Object.entries(data.functions).map(([key, name]) => [key, markupFunction(name)])),
 		...Object.fromEntries(
 			Object.entries(data.slots).map(([slot, html]) => [
 				slot === 'default' ? 'children' : slot,

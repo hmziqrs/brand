@@ -1,16 +1,8 @@
 ---
-/*
- * Everything in a page's <head> after charset and viewport: the title, core's
- * headTags() (description, robots, canonical, icons, theme color, Open Graph,
- * article, X card, feeds) on one origin, JSON-LD, the theme runtime and
- * optionally Astro's ClientRouter. Defaults come from the site config.
- * The default slot adds more tags at the end.
- */
 import { ClientRouter } from "astro:transitions";
 import { feedList, headTags, imageType, themeColors, type HeadImage } from "@hmziq/brand-core/head";
 import type { SiteHeadImage } from "@hmziq/brand-core/data";
 import type { SiteHeadProps } from "@hmziq/brand-core/props";
-// Read as text, so the browser-chrome colors come from the theme, not a second copy here.
 import themeCss from "@hmziq/brand-core/theme.css?raw";
 import { icons as servedIcons, site } from "#brand/site.ts";
 import ThemeInit from "#brand/components/theme-init.astro";
@@ -18,7 +10,6 @@ import ThemeInit from "#brand/components/theme-init.astro";
 export type { SiteHeadImage };
 
 export type Props = SiteHeadProps & {
-  /** Astro's ClientRouter: true, or its fallback ("animate", "swap", "none"). Default off. */
   clientRouter?: boolean | "animate" | "swap" | "none";
 };
 
@@ -52,7 +43,6 @@ function headImage(input: SiteHeadImage | string | false | undefined): HeadImage
 
 const roster = siteAlias ? site.family.sites.find((f) => f.id === siteAlias) : undefined;
 const xHandle = site.handle("x");
-// twitter:creator is the author's X account, from the config's author socials (a handle or a profile URL).
 const authorX = site.author?.socials?.find((s) => s.platform === "x");
 const creator = authorX ? (authorX.handle ?? authorX.href) : undefined;
 const result = headTags(

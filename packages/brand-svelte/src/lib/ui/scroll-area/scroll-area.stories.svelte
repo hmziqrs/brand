@@ -42,8 +42,6 @@
 	</ScrollArea>
 </Story>
 
-<!-- bits-ui lacks Base UI's overflowEdgeThreshold, so the story reads the bound viewport
-	itself and shows the edge lines by the same 12px threshold the lab passes to Base UI. -->
 <Story name="With Edge Threshold" asChild>
 	<div data-testid="edge-scroll" class="relative h-32 w-80 rounded-control border">
 		<ScrollArea bind:viewportRef={viewport} class="size-full p-4">

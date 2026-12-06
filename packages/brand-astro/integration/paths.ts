@@ -1,0 +1,46 @@
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { PackageJson } from "./types.ts";
+
+export const kitRoot = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
+export const kitSrc = join(kitRoot, "src");
+
+const require = createRequire(join(kitRoot, "package.json"));
+
+export const coreRoot = packageRoot(require.resolve("@hmziq/brand-core/site"), "@hmziq/brand-core");
+export const coreSrc = join(coreRoot, "src");
+
+function packageRoot(file: string, name: string) {
+  let dir = dirname(realpathSync(file));
+  while (dir !== dirname(dir)) {
+    const pkg = join(dir, "package.json");
+    if (existsSync(pkg) && readJson(pkg).name === name) return dir;
+    dir = dirname(dir);
+  }
+  throw new Error(`@hmziq/brand-astro: could not find the ${name} package folder`);
+}
+
+export function readJson(file: string): PackageJson {
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+export function sitePackage(root: string): PackageJson | null {
+  const file = join(root, "package.json");
+  return existsSync(file) ? readJson(file) : null;
+}
+
+export function resolveFrom(specifier: string, root: string): string | null {
+  for (const base of [join(root, "package.json"), join(kitRoot, "package.json")]) {
+    try {
+      return createRequire(base).resolve(specifier);
+    } catch {
+    }
+  }
+  return null;
+}
+
+export const slash = (path: string) => path.replace(/\\/g, "/");
+
+export const requireFile = (file: string): unknown => createRequire(file)(file);

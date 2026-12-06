@@ -3,10 +3,9 @@
 	import XIcon from '@lucide/svelte/icons/x';
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn, type WithoutChildrenOrChild } from "$brand/utils.js";
-	import * as Dialog from "./index.js";
+	import Overlay from "./dialog-overlay.svelte";
 	import DialogPortal from "./dialog-portal.svelte";
-	import type { Snippet } from "svelte";
-	import type { ComponentProps } from "svelte";
+	import type { ComponentProps, Snippet } from "svelte";
 
 	let {
 		ref = $bindable(null),
@@ -23,7 +22,7 @@
 </script>
 
 <DialogPortal {...portalProps}>
-	<Dialog.Overlay />
+	<Overlay />
 	<DialogPrimitive.Content
 		bind:ref
 		data-slot="dialog-content"

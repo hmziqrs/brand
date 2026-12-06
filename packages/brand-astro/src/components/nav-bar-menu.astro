@@ -1,17 +1,11 @@
 ---
-/*
- * The header's desktop links (md and up): ghost links in the muted text
- * color, the current page in the text color, and dropdowns for items with
- * children. NavBar resolves hrefs and `current` before passing items in.
- */
 import { ChevronDown } from "@lucide/astro";
 import type { NavChild, NavItem } from "@hmziq/brand-core/vocabulary";
 import { focusRing } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
-import type { AstroPiece } from "#brand/types.ts";
+import type { AstroPiece } from "#brand/utils.ts";
 
-/** A nav item with its children's `current` resolved. */
 export type MenuItem = Omit<NavItem, "children"> & { children?: readonly (NavChild & { current?: boolean })[] };
 
 interface Props {

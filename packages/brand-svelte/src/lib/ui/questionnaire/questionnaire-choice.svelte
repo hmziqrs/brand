@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type Snippet } from "svelte";
+	import { type Snippet, untrack } from "svelte";
 	import { useId } from "bits-ui";
 	import Check from "@lucide/svelte/icons/check";
 	import { cn, type WithElementRef } from "$brand/utils.js";
@@ -27,8 +27,7 @@
 
 	const item = useQuestionnaireItemController("Questionnaire.Choice");
 	const id = useId();
-	// svelte-ignore state_referenced_locally
-	const initialDefaultChecked = defaultChecked;
+	const initialDefaultChecked = untrack(() => defaultChecked);
 	let inputElement: HTMLInputElement | null = $state(null);
 
 	const controlled = $derived(checked !== undefined);

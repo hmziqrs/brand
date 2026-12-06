@@ -121,7 +121,7 @@ const inUse = `<TooltipProvider>
 
 <div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
 	{#each socials as s (s.name)}
-		<a href="#" class="flex items-center gap-2 hover:text-foreground">
+		<a href="/" class="flex items-center gap-2 hover:text-foreground">
 			<BrandIcon icon={s.icon} />
 			{s.name}
 		</a>
@@ -278,12 +278,12 @@ const inUse = `<TooltipProvider>
 		</TooltipProvider>
 		<div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
 			{#each socials as s (s.name)}
-				<a href="#" class="flex items-center gap-2 hover:text-foreground">
+				<a href="/" class="flex items-center gap-2 hover:text-foreground">
 					<BrandIcon icon={s.icon} />
 					{s.name}
 				</a>
 			{/each}
-			<a href="#" class="flex items-center gap-2 hover:text-foreground">
+			<a href="/" class="flex items-center gap-2 hover:text-foreground">
 				<Mail class="lucide size-4" />
 				Email
 			</a>

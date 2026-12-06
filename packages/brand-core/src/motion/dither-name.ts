@@ -1,17 +1,121 @@
 import { onThemeChange, reducedMotion, sansFamily } from "./canvas"
 
+type DitherState = {
+  host: HTMLElement
+  canvas: HTMLCanvasElement
+  ctx: CanvasRenderingContext2D
+  name: string
+  block: number
+  onHeight?: (height: number) => void
+  colors: { fresh: string; light: string }
+  size: number
+  w: number
+  h: number
+  cols: number
+  rows: number
+  cover: Float32Array
+  mark: Float32Array
+  t: number
+  pointer: { x: number; y: number; k: number } | null
+}
+
+function layoutDither(state: DitherState) {
+  const { host, canvas, ctx, name, block, onHeight } = state
+  state.w = Math.max(1, Math.round(host.getBoundingClientRect().width))
+  state.size = ditherBlock(state.w, block)
+  const probe = document.createElement("canvas").getContext("2d")
+  if (!probe) return
+  probe.font = `600 100px ${sansFamily(host)}`
+  const m = probe.measureText(name)
+  const sq = 100 * 0.36 + 100 * 0.08
+  const fs = (state.w * 0.98) / ((m.width + sq) / 100)
+  const asc = (m.actualBoundingBoxAscent / 100) * fs
+  const desc = (Math.max(0, m.actualBoundingBoxDescent) / 100) * fs
+  state.h = Math.ceil(asc + desc + state.size * 4)
+  onHeight?.(state.h)
+  const dpr = Math.min(devicePixelRatio || 1, 2)
+  canvas.width = Math.round(state.w * dpr)
+  canvas.height = Math.round(state.h * dpr)
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  state.cols = Math.ceil(state.w / state.size)
+  state.rows = Math.ceil(state.h / state.size)
+  const off = document.createElement("canvas")
+  off.width = state.cols
+  off.height = state.rows
+  const o = off.getContext("2d", { willReadFrequently: true })
+  if (!o) return
+  const s = fs / state.size
+  o.font = `600 ${s}px ${sansFamily(host)}`
+  o.textBaseline = "alphabetic"
+  const x0 = (state.w - ((m.width + sq) / 100) * fs) / 2 / state.size
+  const base = (asc + state.size * 2) / state.size
+  o.fillStyle = "rgb(255,0,0)"
+  o.fillText(name, x0, base)
+  const q = s * 0.36
+  o.fillStyle = "rgb(0,255,0)"
+  o.fillRect(x0 + (m.width / 100) * s + s * 0.07, base - q, q, q)
+  const data = o.getImageData(0, 0, state.cols, state.rows).data
+  state.cover = new Float32Array(state.cols * state.rows)
+  state.mark = new Float32Array(state.cols * state.rows)
+  for (let i = 0; i < state.cols * state.rows; i++) {
+    state.cover[i] = data[i * 4] / 255
+    state.mark[i] = data[i * 4 + 1] / 255
+  }
+  drawDither(state)
+}
+
+function drawDither(state: DitherState) {
+  const { ctx, size, cols, rows, cover, mark, colors, t, pointer, w, h } = state
+  ctx.clearRect(0, 0, w, h)
+  const gap = size >= 5 ? 1 : 0
+  for (let y = 0; y < rows; y++) {
+    const fall = 1 - Math.pow(y / rows, 1.6) * 0.75
+    for (let x = 0; x < cols; x++) {
+      const i = y * cols + x
+      const c = cover[i]
+      const q = mark[i]
+      const th = bayer[(y % 4) * 4 + (x % 4)]
+      const ox = fbm(x * 0.045 + t * 0.18, y * 0.09 - t * 0.05)
+      let boost = 0
+      if (pointer) {
+        const d = Math.hypot(x * size - pointer.x, y * size - pointer.y)
+        boost = Math.max(0, 1 - d / 150) * pointer.k
+      }
+      if (q > 0.05) {
+        if (q * (0.55 + fall * 0.45) + boost * 0.4 > th * 0.9) {
+          ctx.globalAlpha = 0.95
+          ctx.fillStyle = colors.fresh
+          ctx.fillRect(x * size, y * size, size - gap, size - gap)
+        }
+        continue
+      }
+      if (c > 0.02) {
+        const rusty = ox + boost * 0.6 > 0.53
+        const tone = c * (0.28 + fall * 0.6) * (0.55 + ox * 0.7) + boost * 0.55
+        if (tone > th) {
+          ctx.globalAlpha = rusty ? 0.92 : 0.5 + ox * 0.35
+          ctx.fillStyle = rusty ? colors.fresh : colors.light
+          ctx.fillRect(x * size, y * size, size - gap, size - gap)
+        }
+      } else {
+        const n = hash(x, y + 97)
+        if (n > 0.985 - boost * 0.08 && ox > 0.5) {
+          ctx.globalAlpha = 0.28 + boost * 0.5
+          ctx.fillStyle = colors.fresh
+          ctx.fillRect(x * size, y * size, size - gap, size - gap)
+        }
+      }
+    }
+  }
+  ctx.globalAlpha = 1
+}
 export type DitherNameOptions = {
   name: string
-  /** The largest block, in pixels; narrow boxes get smaller blocks. */
   block?: number
-  /** The rust drifts on its own. */
   animate?: boolean
-  /** The cursor rusts the blocks near it. */
   hover?: boolean
-  /** Theme tokens for the rust and the letters. */
   fresh?: string
   light?: string
-  /** Called with the name's height in pixels whenever the box's width sets it. */
   onHeight?: (height: number) => void
 }
 
@@ -41,26 +145,18 @@ function fbm(x: number, y: number) {
   return vnoise(x, y) * 0.55 + vnoise(x * 2.1, y * 2.1) * 0.3 + vnoise(x * 4.3, y * 4.3) * 0.15
 }
 
-/** The block size for a box `w` pixels wide: one block per 210th of the width, between 2 and `block`. */
 export const ditherBlock = (w: number, block: number) => Math.max(2, Math.min(block, Math.round(w / 210)))
 
-/** Draws `name` on `canvas` across `host`'s width and keeps it in step with the box and the theme. Returns the cleanup. */
 export function mountDitherName(host: HTMLElement, canvas: HTMLCanvasElement, { name, block = 6, animate = false, hover = true, fresh = "--orange", light = "--foreground", onHeight }: DitherNameOptions) {
-  const ctx = canvas.getContext("2d")
-  if (!ctx) return () => {}
+  const raw = canvas.getContext("2d")
+  if (!raw) return () => {}
+  const ctx = raw
   const family = sansFamily(host)
   const font = (s: number) => `600 ${s}px ${family}`
   const reduced = reducedMotion()
   const moving = animate && !reduced
   const touchy = hover && !reduced
 
-  let size = block
-  let w = 0
-  let h = 0
-  let cols = 0
-  let rows = 0
-  let cover = new Float32Array(0)
-  let mark = new Float32Array(0)
   let colors = { fresh: "", light: "" }
   let t = 0
   let raf = 0
@@ -73,93 +169,28 @@ export function mountDitherName(host: HTMLElement, canvas: HTMLCanvasElement, { 
     colors = { fresh: cs.getPropertyValue(fresh).trim(), light: cs.getPropertyValue(light).trim() }
   }
 
-  function layout() {
-    w = Math.max(1, Math.round(host.getBoundingClientRect().width))
-    size = ditherBlock(w, block)
-    const probe = document.createElement("canvas").getContext("2d")!
-    probe.font = font(100)
-    const m = probe.measureText(name)
-    const sq = 100 * 0.36 + 100 * 0.08
-    const fs = (w * 0.98) / ((m.width + sq) / 100)
-    const asc = (m.actualBoundingBoxAscent / 100) * fs
-    const desc = (Math.max(0, m.actualBoundingBoxDescent) / 100) * fs
-    h = Math.ceil(asc + desc + size * 4)
-    onHeight?.(h)
-    const dpr = Math.min(devicePixelRatio || 1, 2)
-    canvas.width = Math.round(w * dpr)
-    canvas.height = Math.round(h * dpr)
-    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
-    cols = Math.ceil(w / size)
-    rows = Math.ceil(h / size)
-    const off = document.createElement("canvas")
-    off.width = cols
-    off.height = rows
-    const o = off.getContext("2d", { willReadFrequently: true })!
-    const s = fs / size
-    o.font = font(s)
-    o.textBaseline = "alphabetic"
-    const x0 = (w - ((m.width + sq) / 100) * fs) / 2 / size
-    const base = (asc + size * 2) / size
-    // brand-check-ignore-next-line colors
-    o.fillStyle = "rgb(255,0,0)"
-    o.fillText(name, x0, base)
-    const q = s * 0.36
-    // brand-check-ignore-next-line colors
-    o.fillStyle = "rgb(0,255,0)"
-    o.fillRect(x0 + (m.width / 100) * s + s * 0.07, base - q, q, q)
-    const data = o.getImageData(0, 0, cols, rows).data
-    cover = new Float32Array(cols * rows)
-    mark = new Float32Array(cols * rows)
-    for (let i = 0; i < cols * rows; i++) {
-      cover[i] = data[i * 4] / 255
-      mark[i] = data[i * 4 + 1] / 255
-    }
-    draw()
+  const state: DitherState = {
+    host,
+    canvas,
+    ctx,
+    name,
+    block,
+    onHeight,
+    colors,
+    size: block,
+    w: 0,
+    h: 0,
+    cols: 0,
+    rows: 0,
+    cover: new Float32Array(0),
+    mark: new Float32Array(0),
+    t: 0,
+    pointer: null,
   }
-
-  function draw() {
-    ctx!.clearRect(0, 0, w, h)
-    const gap = size >= 5 ? 1 : 0
-    for (let y = 0; y < rows; y++) {
-      const fall = 1 - Math.pow(y / rows, 1.6) * 0.75
-      for (let x = 0; x < cols; x++) {
-        const i = y * cols + x
-        const c = cover[i]
-        const q = mark[i]
-        const th = bayer[(y % 4) * 4 + (x % 4)]
-        const ox = fbm(x * 0.045 + t * 0.18, y * 0.09 - t * 0.05)
-        let boost = 0
-        if (pointer) {
-          const d = Math.hypot(x * size - pointer.x, y * size - pointer.y)
-          boost = Math.max(0, 1 - d / 150) * pointer.k
-        }
-        if (q > 0.05) {
-          if (q * (0.55 + fall * 0.45) + boost * 0.4 > th * 0.9) {
-            ctx!.globalAlpha = 0.95
-            ctx!.fillStyle = colors.fresh
-            ctx!.fillRect(x * size, y * size, size - gap, size - gap)
-          }
-          continue
-        }
-        if (c > 0.02) {
-          const rusty = ox + boost * 0.6 > 0.53
-          const tone = c * (0.28 + fall * 0.6) * (0.55 + ox * 0.7) + boost * 0.55
-          if (tone > th) {
-            ctx!.globalAlpha = rusty ? 0.92 : 0.5 + ox * 0.35
-            ctx!.fillStyle = rusty ? colors.fresh : colors.light
-            ctx!.fillRect(x * size, y * size, size - gap, size - gap)
-          }
-        } else {
-          const n = hash(x, y + 97)
-          if (n > 0.985 - boost * 0.08 && ox > 0.5) {
-            ctx!.globalAlpha = 0.28 + boost * 0.5
-            ctx!.fillStyle = colors.fresh
-            ctx!.fillRect(x * size, y * size, size - gap, size - gap)
-          }
-        }
-      }
-    }
-    ctx!.globalAlpha = 1
+  const layout = () => layoutDither(state)
+  const draw = () => {
+    Object.assign(state, { colors, t, pointer })
+    drawDither(state)
   }
 
   function frame(now: number) {

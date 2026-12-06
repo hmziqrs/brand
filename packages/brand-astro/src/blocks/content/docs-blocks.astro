@@ -5,7 +5,6 @@ import Marker from "#brand/components/marker.astro";
 import CheckList from "#brand/blocks/site/check-list.astro";
 import Table from "#brand/starwind/table/index.ts";
 import { cn } from "#brand/utils.ts";
-import Self from "./docs-blocks.astro";
 import type { CodeLanguage } from "#brand/components/code-tokenize.ts";
 import type { DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
 import type { DocsBlocksProps } from "@hmziq/brand-core/props";
@@ -38,7 +37,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
               {ordered ? <span class="text-xs font-medium text-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span> : <Marker class="-translate-y-[0.1em] text-primary" />}
               <div class="flex min-w-0 flex-col gap-3">
                 {it.html && <span set:html={html(it.html)} />}
-                {it.blocks && <Self blocks={it.blocks} prefix={prefix} html={html} />}
+                {it.blocks && <Astro.self blocks={it.blocks} prefix={prefix} html={html} />}
                 {it.sub && (
                   <ul class="flex flex-col gap-3">
                     {it.sub.map((sub) => (
@@ -84,7 +83,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
       return (
         <Notice tone={tones[b.tone]} title={b.title} data-mine={b.mine ? "" : undefined}>
           <div class="flex flex-col gap-3 text-foreground/85">
-            <Self blocks={b.blocks} prefix={prefix} html={html} />
+            <Astro.self blocks={b.blocks} prefix={prefix} html={html} />
           </div>
         </Notice>
       );

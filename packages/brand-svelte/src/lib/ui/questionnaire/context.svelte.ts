@@ -132,6 +132,12 @@ const shortcutMapFromDefinition = (definition: QuestionnaireItemDefinition, mode
 	return map;
 };
 
+function pickNextControl(controls: QuestionnaireAnswerControl[], index: number, direction: "next" | "previous") {
+  if (index < 0) return controls.find(isAnsweredControl) ?? (direction === "next" ? controls[0] : controls[controls.length - 1])
+  const offset = direction === "next" ? 1 : -1
+  return controls[(index + offset + controls.length) % controls.length]
+}
+
 export class QuestionnaireItemController {
 	readonly root: QuestionnaireController;
 	name = $state("");
@@ -183,7 +189,7 @@ export class QuestionnaireItemController {
 		if (this.shortcutByChoiceValue) return new Map<string, string>();
 		const tokens = shortcutTokens(this.root.shortcuts);
 		const choices = this.enabledControls.filter((control) => control.type === "choice").slice(0, tokens.length);
-		return new Map(choices.map((control, index) => [control.id, tokens[index]!]));
+		return new Map(choices.map((control, index) => [control.id, tokens[index]]));
 	});
 
 	syncProps(options: QuestionnaireItemOptions) {
@@ -349,19 +355,11 @@ export class QuestionnaireItemController {
 		const controls = this.enabledControls;
 		const index = controls.findIndex((control) => control.element === element);
 		const current = index < 0 ? null : (controls[index] ?? null);
-		if (
-			!controls.length ||
-			(isTextLike(element) && !isEmptyTextControl(current)) ||
-			(index < 0 && element !== this.element)
-		) {
-			return false;
-		}
-		const next =
-			index < 0
-				? (controls.find(isAnsweredControl) ??
-					(direction === "next" ? controls[0] : controls[controls.length - 1]))
-				: controls[(index + (direction === "next" ? 1 : -1) + controls.length) % controls.length];
-		if (!next || next.element === element || (index >= 0 && isRadio(element) && isRadio(next.element))) return false;
+		const blocked = !controls.length || (isTextLike(element) && !isEmptyTextControl(current)) || (index < 0 && element !== this.element);
+		if (blocked) return false;
+		const next = pickNextControl(controls, index, direction);
+		if (!next || next.element === element) return false;
+		if (index >= 0 && isRadio(element) && isRadio(next.element)) return false;
 		next.element.focus();
 		if (next.type === "choice" && isRadio(next.element)) next.element.click();
 		return true;
@@ -410,7 +408,7 @@ export class QuestionnaireController {
 	}
 
 	controlled = $derived(this.itemProp !== undefined);
-	currentItemName = $derived(this.controlled ? this.itemProp! : this.uncontrolledItemName);
+	currentItemName = $derived(this.controlled ? (this.itemProp ?? this.uncontrolledItemName) : this.uncontrolledItemName);
 	itemDefinitionByName = $derived(this.collection?.itemByName ?? null);
 	sortedRendered = $derived.by(() => {
 		void this.domVersion;
@@ -464,7 +462,7 @@ export class QuestionnaireController {
 
 	goPrevious() {
 		if (this.currentIndex <= 0) return;
-		this.setItem(this.enabledNames[this.currentIndex - 1]!);
+		this.setItem(this.enabledNames[this.currentIndex - 1]);
 	}
 
 	goNext() {
@@ -474,7 +472,7 @@ export class QuestionnaireController {
 			item.focusInvalid();
 			return;
 		}
-		this.setItem(this.enabledNames[this.currentIndex + 1]!);
+		this.setItem(this.enabledNames[this.currentIndex + 1]);
 	}
 
 	goNextOrSubmit() {
@@ -488,7 +486,7 @@ export class QuestionnaireController {
 			this.formElement?.requestSubmit();
 			return;
 		}
-		this.setItem(this.enabledNames[this.currentIndex + 1]!);
+		this.setItem(this.enabledNames[this.currentIndex + 1]);
 	}
 
 	skipCurrent() {
@@ -496,7 +494,7 @@ export class QuestionnaireController {
 		if (!item || item.required) return;
 		item.skip();
 		if (!this.last) {
-			this.setItem(this.enabledNames[this.currentIndex + 1]!);
+			this.setItem(this.enabledNames[this.currentIndex + 1]);
 			return;
 		}
 		queueMicrotask(() => {
@@ -532,40 +530,55 @@ export class QuestionnaireController {
 		if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
 		const item = this.activeRenderedItem;
 		if (!item || !(event.target instanceof Element)) return;
-		if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey) {
+		if (this.handleGoNextKey(event)) return;
+		if (this.handleArrowKey(event, item)) return;
+		if (this.handleEnterKey(event, item)) return;
+		this.handleShortcutKey(event, item);
+	}
+
+	private handleGoNextKey(event: KeyboardEvent): boolean {
+		const combo = event.key === "Enter" && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey;
+		if (!combo) return false;
+		event.preventDefault();
+		if (!event.repeat) this.goNextOrSubmit();
+		return true;
+	}
+
+	private handleArrowKey(event: KeyboardEvent, item: NonNullable<QuestionnaireController["activeRenderedItem"]>): boolean {
+		if (event.metaKey || event.ctrlKey || event.altKey) return false;
+		if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+			const direction = event.key === "ArrowDown" ? "next" : "previous";
+			if (!item.moveAnswerFocus(event.target as Element, direction)) return false;
 			event.preventDefault();
-			if (!event.repeat) this.goNextOrSubmit();
-			return;
+			return true;
 		}
-		if (event.metaKey || event.ctrlKey || event.altKey) return;
-		if ((event.key === "ArrowUp" || event.key === "ArrowDown") && item.moveAnswerFocus(event.target, event.key === "ArrowDown" ? "next" : "previous")) {
-			event.preventDefault();
-			return;
-		}
-		if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !isTextLike(event.target) && !isRadio(event.target)) {
-			event.preventDefault();
-			if (event.repeat) return;
-			if (event.key === "ArrowLeft") this.goPrevious();
-			else if (item.status !== "unanswered") this.goNext();
-			return;
-		}
-		if (event.key === "Enter") {
-			const answer = item.getAnswerByElement(event.target);
-			if (!answer) return;
-			event.preventDefault();
-			if (!event.repeat && isAnsweredControl(answer)) this.goNextOrSubmit();
-			return;
-		}
-		if (!this.shortcuts || isTextLike(event.target)) return;
+		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return false;
+		if (isTextLike(event.target as Element) || isRadio(event.target as Element)) return false;
+		event.preventDefault();
+		if (event.repeat) return true;
+		if (event.key === "ArrowLeft") this.goPrevious();
+		else if (item.status !== "unanswered") this.goNext();
+		return true;
+	}
+
+	private handleEnterKey(event: KeyboardEvent, item: NonNullable<QuestionnaireController["activeRenderedItem"]>): boolean {
+		if (event.key !== "Enter") return false;
+		const answer = item.getAnswerByElement(event.target as Element);
+		if (!answer) return false;
+		event.preventDefault();
+		if (!event.repeat && isAnsweredControl(answer)) this.goNextOrSubmit();
+		return true;
+	}
+
+	private handleShortcutKey(event: KeyboardEvent, item: NonNullable<QuestionnaireController["activeRenderedItem"]>) {
+		if (!this.shortcuts || isTextLike(event.target as Element)) return;
 		const token = shortcutTokenForKey(event.key, this.shortcuts);
 		const answer = token ? item.getAnswerByShortcut(token) : null;
-		if (answer) {
-			event.preventDefault();
-			if (!event.repeat) {
-				answer.element.focus();
-				if (answer.type === "choice") (answer.element as HTMLInputElement).click();
-			}
-		}
+		if (!answer) return;
+		event.preventDefault();
+		if (event.repeat) return;
+		answer.element.focus();
+		if (answer.type === "choice") (answer.element as HTMLInputElement).click();
 	}
 }
 

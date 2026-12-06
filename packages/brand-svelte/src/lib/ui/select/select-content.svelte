@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { Select as SelectPrimitive } from "bits-ui";
-	import { cn, type WithoutChild } from "$brand/utils.js";
-	import type { WithoutChildrenOrChild } from "$brand/utils.js";
+	import { cn, type WithoutChild, type WithoutChildrenOrChild } from "$brand/utils.js";
 	import SelectPortal from "./select-portal.svelte";
 	import SelectScrollDownButton from "./select-scroll-down-button.svelte";
 	import SelectScrollUpButton from "./select-scroll-up-button.svelte";

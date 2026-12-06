@@ -21,8 +21,6 @@ const status = data.status ?? "404";
 const pages = data.next?.pages ?? [];
 const next = data.next && (data.next.title || pages.length) ? data.next : undefined;
 const actions = Boolean(data.home || data.docs);
-// The rings are a picture beside the words. On a phone they would stack under the words, so they
-// show from lg up only, and the hint stays with the words.
 const rings = art === "rings";
 ---
 

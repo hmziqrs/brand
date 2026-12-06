@@ -213,7 +213,6 @@
 @hmziq/brand-astro/components/voxel-field.astro
 @hmziq/brand-astro/components/wash-glow.astro
 @hmziq/brand-astro/components/wordmark.astro
-@hmziq/brand-astro/env.d.ts
 @hmziq/brand-astro/index.ts
 @hmziq/brand-astro/integration
 @hmziq/brand-astro/package.json

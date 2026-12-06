@@ -30,7 +30,6 @@ export {
 	Skip,
 	Next,
 	Submit,
-	//
 	Root as Questionnaire,
 	Progress as QuestionnaireProgress,
 	Item as QuestionnaireItem,

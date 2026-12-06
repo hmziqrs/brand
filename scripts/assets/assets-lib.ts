@@ -1,5 +1,3 @@
-// render-assets.ts writes manifests; check-assets.ts verifies them read-only.
-// Outputs never count as inputs, so re-rendering can't snowball.
 import { createHash } from "node:crypto"
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import { createRequire } from "node:module"
@@ -29,7 +27,7 @@ type ResvgLike = {
   getBBox(): { x: number; y: number; width: number; height: number } | undefined
   render(): { asPng(): Buffer }
 }
-type RenderCtx = {
+export type RenderCtx = {
   theme: Theme
   color: (tokens: Record<string, string>, name: string) => Color
   inBand: (theme: Theme, mode: "dark" | "light", band: string) => Record<string, string>
@@ -70,11 +68,10 @@ const baseInputs: string[] = [
 ]
 const baseInputDirs: string[] = [
   "packages/brand-core/src/motion",
-  "assets/fonts", // static TTFs only; the variable WOFF2 is not a render input.
+  "assets/fonts",
 ]
 const staticFontExts: RegExp = /\.(ttf|otf)$/
 
-/** Targets in render order. Fix one with `bun run render-assets --only <id>`. */
 export const targets: Target[] = [
   {
     id: "test-card",
@@ -99,7 +96,6 @@ export const targets: Target[] = [
   },
 ]
 
-/** The icon pack files a site serves. favicon-light.svg only exists for bare marks (no material). */
 export const servedIconFiles = (material: string | null): string[] => [
   "favicon.svg",
   ...(material ? [] : ["favicon-light.svg"]),
@@ -111,8 +107,6 @@ export const servedIconFiles = (material: string | null): string[] => [
   "site.webmanifest",
 ]
 
-/** Public copies render-assets keeps in step; check:assets proves they match.
- *  Each roster site's served icons ship in core at icons/<id>/ for the integration to serve. */
 export const publicCopies: PublicCopy[] = [
   ...family.map((site) => ({
     id: `icons/${site.id}`,
@@ -126,7 +120,6 @@ export const publicCopies: PublicCopy[] = [
 export const exportsDir = (target: Target): string => join(root, target.dir, "exports")
 export const manifestPath = (target: Target): string => join(exportsDir(target), "manifest.json")
 
-/** Read without loading the modules, so the read-only check never imports them. */
 export const rendererVersions: Record<string, string> = (() => {
   const require = createRequire(join(root, "package.json"))
   const at = (name: string): string => JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")).version
@@ -141,12 +134,10 @@ function* walk(dir: string): Generator<string> {
   }
 }
 
-/** Every file under an exports folder, as slash-separated paths relative to it, sorted. */
 export function* exportFiles(dir: string): Generator<string> {
   for (const abs of walk(dir)) yield relative(dir, abs).split(sep).join("/")
 }
 
-/** A target's input files as [{ path, sha256 }], repo-relative and sorted. */
 export function targetInputs(target: Target): Input[] {
   const files = new Map<string, string>()
   const add = (abs: string): void => {
@@ -164,7 +155,6 @@ export function targetInputs(target: Target): Input[] {
   return [...files].map(([path, hash]) => ({ path, sha256: hash })).sort((a, b) => (a.path < b.path ? -1 : 1))
 }
 
-/** Digest of the inputs, renderer versions and target settings. */
 export function targetDigest(target: Target): { inputs: Input[]; sha256: string } {
   const inputs = targetInputs(target)
   const matter = JSON.stringify({ inputs, renderers: rendererVersions, settings: target.settings })

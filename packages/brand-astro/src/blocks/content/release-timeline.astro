@@ -52,7 +52,6 @@ const items = custom ? await Promise.all(list.map((release, i) => Astro.slots.re
 <script>
   import { mountEach } from "@hmziq/brand-core/page";
 
-  /** Lays the rail's track and fill between the first and last visible node, filled down to the reading line. */
   function measure(ol: HTMLElement) {
     const nodes = [...ol.querySelectorAll<HTMLElement>("[data-node]")].filter((n) => n.getClientRects().length > 0);
     if (!nodes.length) return;

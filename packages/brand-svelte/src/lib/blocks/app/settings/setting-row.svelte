@@ -3,7 +3,7 @@
 	import Marker from "$brand/components/marker.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
-	import type { Snippet } from "svelte";
+	import { untrack, type Snippet } from "svelte";
 	import type { SettingRowProps } from "@hmziq/brand-core/props";
 
 	let {
@@ -13,7 +13,6 @@
 		orientation = "vertical",
 		error,
 		status = "idle",
-		/** Runs the save again after it failed. */
 		onRetry,
 		children,
 		class: className,
@@ -31,8 +30,7 @@
 	const labelSnippet = $derived(typeof label === "string" ? undefined : label);
 	const descriptionSnippet = $derived(typeof description === "string" ? undefined : description);
 
-	// "Saved" starts from the prop so the server render shows it too; the timer runs in the browser only.
-	let savedVisible = $state(status === "saved");
+	let savedVisible = $state(untrack(() => status === "saved"));
 	$effect(() => {
 		if (status !== "saved") {
 			savedVisible = false;

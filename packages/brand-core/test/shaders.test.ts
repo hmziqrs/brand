@@ -1,7 +1,13 @@
+
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { carbonLooks, normalizeShaderRecipe, shaderLooks, shaderRecipeDocument, shaderUniforms, weaveDefaults } from "../src/shaders/catalog.js";
+
+const must = <T>(value: T | null | undefined): T => {
+  if (value == null) throw new Error("Missing test value")
+  return value
+}
 
 describe("shader recipe imports", () => {
   it("merges partial settings and clamps numeric fields without changing their source", () => {
@@ -50,7 +56,7 @@ describe("shader recipe imports", () => {
   });
 
   it("keeps carbon weave settings optional, clamped and in the reserved uniforms", () => {
-    const twill = shaderLooks.find(look => look.id === "carbon-twill")!;
+    const twill = must(shaderLooks.find(look => look.id === "carbon-twill"));
     expect(normalizeShaderRecipe({ zoom: 1 }, twill).weave).toBeUndefined();
     const next = normalizeShaderRecipe({ weave: { flat: 3, over: .5, filaments: -40 } }, twill);
     expect(next.weave).toEqual({ ...weaveDefaults, flat: 1, over: .5, filaments: -10 });

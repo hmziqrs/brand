@@ -6,10 +6,10 @@ import { RingLoop } from "./RingLoop"
 import { Thumbnail } from "./Thumbnail"
 import { loops, loopSeed } from "./loops"
 
-/** Durations come from each loop's own period, so a loop is exactly one run of its movement. */
 const fps = 30
 const wide = { width: 1920, height: 1080, fps } as const
-const rippleTurn = loops.find((loop) => loop.preset === "ripple-turn")!
+const rippleTurn = loops.find((loop) => loop.preset === "ripple-turn")
+if (!rippleTurn) throw new Error("Ripple turn loop is missing.")
 
 export const RemotionRoot = () => (
   <>

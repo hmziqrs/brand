@@ -2,8 +2,7 @@
   "compilerOptions": {
     "target": "es2023",
     "skipLibCheck": true,
-    // TypeScript 6 defaults `strict` on; stock shadcn files are written for non-strict, so it stays off.
-    "strict": false,
+    "strict": true,
 
     "module": "esnext",
     "moduleResolution": "bundler",

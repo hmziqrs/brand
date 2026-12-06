@@ -18,7 +18,6 @@
 	const site = brandSite();
 
 	let {
-		/** Newest first. */
 		posts,
 		lead,
 		topics,

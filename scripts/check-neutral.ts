@@ -1,30 +1,7 @@
-// The kit ships neutral: nothing a consumer imports, copies or builds names the kit's maker.
-//
-// 1. Source scan. Every shipped kit file (brand-core/src, core's root CSS/JS/.d.ts, brand-astro/src,
-//    brand-astro/integration, brand-svelte/src/lib) and the two starters people copy (src, README.md
-//    and package.json of boilerplates/astro-app and boilerplates/svelte-app) is searched for the
-//    maker's identity: the name, handles, domains, roster sites and the "Hq" symbol. Allowed:
-//    `@hmziq/...` package specifiers, `hmziq:` plugin names and `virtual:hmziq/` ids
-//    (build-internal), core's src/presets/** and src/credit.ts (the opt-in preset and the license
-//    credit), stories and story data, the Svelte kit's docs/ showcase, and tests. A line after `neutral-ignore-next-line`, or between
-//    `neutral-ignore-start` and `neutral-ignore-end`, is skipped (say why after the marker).
-// 2. Built output. A fresh Astro site on the packed kit (scripts/fresh-site-lib.ts) with a stealth
-//    config (Acme, no author, socials, family or maker, credit false) builds pages that use the site
-//    chrome; every file in dist and every file and folder name must be free of the patterns. Then
-//    it builds again with the credit on: the only hits allowed are the credit link, exactly one on
-//    every page with a footer, worded as the credit label.
-// 3. Self-test first: scripts/examples/neutral-failing.astro must be caught on every marked line,
-//    neutral-passing.astro must pass.
-//
-// Part of `bun run check`.
-//
-//   bun scripts/check-neutral.ts               # self-test, source scan, built output
-//   bun scripts/check-neutral.ts --source      # self-test and source scan only (fast)
-//   bun scripts/check-neutral.ts --self-test   # self-test only
-//   bun scripts/check-neutral.ts --keep        # keep the temp project to look at
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { basename, extname, join, relative } from "node:path"
 import { CREDIT_LABEL, KIT_URL } from "../packages/brand-core/src/credit.ts"
+import { exempt as scopes } from "./brand-scopes.ts"
 import { freshSite, root, walk } from "./fresh-site-lib.ts"
 
 const args = process.argv.slice(2)
@@ -35,7 +12,6 @@ const started = performance.now()
 
 export type Hit = { line: number; match: string; text: string }
 
-/** Case-insensitive identity patterns. */
 const PATTERNS: RegExp[] = [
   /hmziq/gi,
   /hamza/gi,
@@ -49,10 +25,8 @@ const PATTERNS: RegExp[] = [
   /nutter\.tools/gi,
   /vibekit/gi,
 ]
-/** The "Hq" symbol, case-sensitive, as a whole string or markup text: "Hq", 'Hq', `Hq`, >Hq<. */
 const SYMBOL = /(?<=["'`>])Hq(?=["'`<])/g
 
-/** Removes what may name the maker without reaching a site: package specifiers, build-internal ids, base64. */
 function sanitize(line: string): string {
   return line
     .replace(/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+/g, " ")
@@ -62,33 +36,11 @@ function sanitize(line: string): string {
     .replace(/\bhmziq:[\w:-]+/g, " ")
 }
 
-/** Every identity hit in a text, honoring the ignore markers. */
-export function scanText(text: string, { markers = true } = {}): Hit[] {
+export function scanText(text: string): Hit[] {
   const hits: Hit[] = []
-  let ignoring = false
-  let skipNext = false
   const lines = text.split("\n")
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i]
-    if (markers) {
-      if (raw.includes("neutral-ignore-start")) {
-        ignoring = true
-        continue
-      }
-      if (raw.includes("neutral-ignore-end")) {
-        ignoring = false
-        continue
-      }
-      if (ignoring) continue
-      if (skipNext) {
-        skipNext = false
-        continue
-      }
-      if (raw.includes("neutral-ignore-next-line")) {
-        skipNext = true
-        continue
-      }
-    }
     const line = sanitize(raw)
     for (const pattern of [...PATTERNS, SYMBOL]) {
       for (const match of line.matchAll(pattern)) {
@@ -103,7 +55,6 @@ export function scanText(text: string, { markers = true } = {}): Hit[] {
 
 const TEXT = new Set([".ts", ".js", ".mjs", ".cjs", ".mts", ".astro", ".svelte", ".css", ".json", ".html", ".md", ".svg", ".txt", ".xml", ".webmanifest", ".map"])
 
-/** Whether a kit file is exempt from the source scan. */
 function exempt(rel: string): boolean {
   const name = basename(rel)
   return (
@@ -111,13 +62,13 @@ function exempt(rel: string): boolean {
     rel.includes("/dist/") ||
     rel.startsWith("packages/brand-core/src/presets/") ||
     rel === "packages/brand-core/src/credit.ts" ||
+    scopes.neutral.includes(rel) ||
     rel.startsWith("packages/brand-svelte/src/lib/docs/") ||
     /\.stories\./.test(name) ||
     /^stor(y|ies)/i.test(name) ||
     /stories-data/i.test(name) ||
     /(^|\/)(test|tests|__tests__)\//.test(rel) ||
     /\.(test|spec)\./.test(name) ||
-    // A base64 texture blob, not words.
     rel === "packages/brand-core/src/shaders/textures.json"
   )
 }
@@ -132,7 +83,6 @@ function* files(dir: string): Generator<string> {
   }
 }
 
-/** The shipped kit source. */
 function shippedFiles(): string[] {
   const out: string[] = []
   for (const dir of ["packages/brand-core/src", "packages/brand-astro/src", "packages/brand-astro/integration", "packages/brand-svelte/src/lib"]) {
@@ -145,7 +95,6 @@ function shippedFiles(): string[] {
   return out.filter((file) => TEXT.has(extname(file)) && !exempt(relative(root, file)))
 }
 
-/** The starters someone copies to begin a site: their source, README and package.json. */
 function starterFiles(): string[] {
   const out: string[] = []
   for (const app of ["boilerplates/astro-app", "boilerplates/svelte-app"]) {
@@ -155,7 +104,6 @@ function starterFiles(): string[] {
   return out.filter((file) => TEXT.has(extname(file)) && !exempt(relative(root, file)))
 }
 
-// 3. Self-test.
 {
   const read = (name: string) => readFileSync(join(root, "scripts/examples", name), "utf8")
   const failing = read("neutral-failing.astro")
@@ -177,7 +125,6 @@ function starterFiles(): string[] {
   if (selfTestOnly) process.exit(0)
 }
 
-// 1. Source scan.
 const shipped = [...shippedFiles(), ...starterFiles()]
 let sourceHits = 0
 for (const file of shipped) {
@@ -190,7 +137,6 @@ if (sourceHits) console.error(`Source: ${sourceHits} identity hit${sourceHits ==
 else console.log(`Source: ${shipped.length} shipped kit and starter files name no one.`)
 if (sourceOnly) process.exit(sourceHits ? 1 : 0)
 
-// 2. Built output.
 const fresh = freshSite({ prefix: "brand-neutral-", name: "brand-neutral", keep })
 
 fresh.write(
@@ -303,14 +249,13 @@ const doc = { id: "privacy", title: "Privacy", updated: "2026-05-10", lede: "We 
 
 const PAGES = ["index.html", "calm/index.html", "post/index.html", "404.html", "legal/index.html"]
 
-/** Every identity hit in dist: file contents and file and folder names. */
 function distHits(dist: string, allowCredit: boolean): { problems: string[]; credits: number } {
   const problems: string[] = []
   let credits = 0
   const anchor = new RegExp(`<a\\b[^>]*href="${KIT_URL.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}"[^>]*>([\\s\\S]*?)</a>`, "g")
   for (const file of walk(dist)) {
     const rel = relative(dist, file)
-    for (const hit of scanText(rel, { markers: false })) problems.push(`name ${rel}: "${hit.match}"`)
+    for (const hit of scanText(rel)) problems.push(`name ${rel}: "${hit.match}"`)
     if (!TEXT.has(extname(file))) continue
     let text = readFileSync(file, "utf8")
     if (allowCredit && extname(file) === ".html") {
@@ -324,8 +269,7 @@ function distHits(dist: string, allowCredit: boolean): { problems: string[]; cre
       credits += count
       if (/<footer\b/.test(text) && count !== 1) problems.push(`${rel}: ${count} credit links; a page with a footer has exactly one`)
     }
-    // No markers in built output: everything counts.
-    for (const hit of scanText(text, { markers: false })) problems.push(`${rel}:${hit.line}: "${hit.match}"  ${hit.text}`)
+    for (const hit of scanText(text)) problems.push(`${rel}:${hit.line}: "${hit.match}"  ${hit.text}`)
   }
   return { problems, credits }
 }

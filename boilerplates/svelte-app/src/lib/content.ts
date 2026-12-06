@@ -30,12 +30,12 @@ const sources = import.meta.glob('/src/content/posts/*.md', { query: '?raw', imp
 const docModules = import.meta.glob('/src/content/docs/*.md');
 const docSources = import.meta.glob('/src/content/docs/*.md', { query: '?raw', import: 'default' });
 
-async function entries<T>(mods: Record<string, () => Promise<unknown>>, raws: Record<string, () => Promise<string>>): Promise<Entry<T>[]> {
+function entries<T>(mods: Record<string, () => Promise<unknown>>, raws: Record<string, () => Promise<string>>): Promise<Entry<T>[]> {
 	return Promise.all(
 		Object.keys(mods).map(async (path) => {
 			const [mod, body] = await Promise.all([mods[path](), raws[path]()]);
 			return {
-				slug: path.split('/').pop()!.replace(/\.md$/, ''),
+				slug: (path.split('/').pop() ?? path).replace(/\.md$/, ''),
 				metadata: (mod as { metadata: T }).metadata,
 				body,
 				Content: (mod as { default: Component }).default

@@ -1,4 +1,3 @@
-// @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { mountEach, onPage } from "../src/page"
 
@@ -9,18 +8,16 @@ const track = (dispose: () => void) => {
 }
 
 afterEach(() => {
-  while (disposers.length) disposers.pop()!()
+  while (disposers.length) disposers.pop()?.()
   document.body.innerHTML = ""
 })
 
-/** A ClientRouter navigation: before-swap with the incoming document, the swap, after-swap, page-load. */
 function navigate(html: string) {
   const next = new DOMParser().parseFromString(`<!doctype html><html><head></head><body>${html}</body></html>`, "text/html")
   const before = new Event("astro:before-swap") as Event & { newDocument: Document }
   before.newDocument = next
   document.dispatchEvent(before)
-  // Astro moves persisted elements from the old body into the new one, then swaps bodies.
-  for (const holder of [...document.querySelectorAll("[data-astro-transition-persist]")]) {
+  for (const holder of Array.from(document.querySelectorAll("[data-astro-transition-persist]"))) {
     const id = holder.getAttribute("data-astro-transition-persist")
     const target = [...next.querySelectorAll("[data-astro-transition-persist]")].find((el) => el.getAttribute("data-astro-transition-persist") === id)
     if (target) target.replaceWith(holder)
@@ -43,7 +40,6 @@ describe("onPage", () => {
         return (next) => log.push(`cleanup ${n} ${next ? "with next" : "without next"}`)
       }),
     )
-    // The first page-load after a direct visit must not run setup again.
     document.dispatchEvent(new Event("astro:page-load"))
     expect(log).toEqual(["setup 1"])
     navigate("<p>two</p>")
@@ -82,7 +78,7 @@ describe("onPage", () => {
 })
 
 describe("mountEach", () => {
-  it("keeps going when one mount or cleanup throws", async () => {
+  it("keeps going when one mount or cleanup throws", () => {
     document.body.innerHTML = '<i class="m" id="a"></i><i class="m" id="b"></i>'
     const unmounted: string[] = []
     const errors: unknown[] = []
@@ -143,7 +139,6 @@ describe("mountEach", () => {
     )
     navigate('<div data-astro-transition-persist="player"><div class="w" id="kept"></div></div>')
     expect(unmounted).toEqual(["dropped"])
-    // The persisted element is the same node and is not mounted again.
     expect(mount.mock.calls.map((c) => c[0])).toEqual(["kept", "dropped"])
     expect(document.getElementById("kept")).not.toBeNull()
   })

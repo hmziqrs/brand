@@ -2353,7 +2353,7 @@
         "value": "overview"
       },
       "functions": {
-        "tabs": "[{ value: \"overview\", label: \"Overview\", count: 3, content: ($$renderer) => { $$renderer.push(\"<p>Shipping notes for this release.</p>\"); } }, { value: \"activity\", label: \"Activity\", content: ($$renderer) => { $$renderer.push(\"<p>Two people reviewed the draft today.</p>\"); } }]"
+        "tabs": "lineTabs"
       },
       "slots": {
         "overview": "<p>Shipping notes for this release.</p>",

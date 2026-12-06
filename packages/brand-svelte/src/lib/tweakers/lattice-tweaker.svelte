@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { siGithub } from "simple-icons";
 	import { cn } from "$brand/utils.js";
@@ -12,6 +13,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { latticeDefaults, latticeModel, type LatticeSettings } from "@hmziq/brand-core/motion/scenes/lattice";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved";
+	import { LEGACY_KEYS } from "./legacy-keys";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
 
 	type Key = keyof LatticeSettings;
@@ -41,8 +43,7 @@
 	];
 
 	const STORE = "brand-lattice-tweaks";
-	// neutral-ignore-next-line
-	const LEGACY = "hmziq-lattice-tweaks";
+	const LEGACY = LEGACY_KEYS.lattice;
 
 	const size = (v: number) => (v === 0 ? "Hidden" : v.toFixed(3));
 	const px = (v: number) => (v === 0 ? "Hidden" : `${v} px`);
@@ -61,8 +62,7 @@
 />`;
 
 	let s = $state(loadSaved(STORE, latticeDefaults, LEGACY));
-	// svelte-ignore state_referenced_locally
-	let lastTurn = $state(s.turn || latticeDefaults.turn);
+	let lastTurn = $state(untrack(() => s.turn || latticeDefaults.turn));
 	let mode = $state<"dark" | "light">("dark");
 	let view = $state<"lattice" | "hero">("lattice");
 

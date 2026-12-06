@@ -39,7 +39,6 @@
   --color-sidebar-outline: var(--sidebar-outline);
 }
 
-/* Starwind's sidebar tokens are not mapped here: core's theme.css defines --sidebar-foreground, --sidebar-primary, --sidebar-accent and --sidebar-border itself. */
 :root,
 .dark {
   --primary-accent: var(--primary-ink);
@@ -48,7 +47,6 @@
   --outline: var(--ring);
   --sidebar-background: var(--sidebar);
   --sidebar-outline: var(--sidebar-ring);
-  /* --success, --warning and --info come from theme.css. Starwind fills them solid, and the kit restyles those fills to the soft recipe, so these are a fallback. */
   --error-foreground: var(--primary-foreground);
   --success-foreground: var(--primary-foreground);
   --warning-foreground: var(--primary-foreground);

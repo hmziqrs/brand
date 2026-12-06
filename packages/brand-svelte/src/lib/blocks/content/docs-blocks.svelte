@@ -6,9 +6,8 @@
 	import Marker from "$brand/components/marker.svelte";
 	import Bullets from "$brand/blocks/site/bullets.svelte";
 	import InstallBlock from "./install-block.svelte";
-	import Self from "./docs-blocks.svelte";
 	import type { CodeLanguage } from "$brand/components/code-tokenize.js";
-	import type { DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
+	import type { DocsBlock, DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
 	import type { DocsBlocksProps } from "@hmziq/brand-core/props";
 
 	let {
@@ -37,7 +36,7 @@
 					{/if}
 					<div class="flex min-w-0 flex-col gap-3">
 						{#if it.html}<span>{@html html(it.html)}</span>{/if}
-						{#if it.blocks}<Self blocks={it.blocks} {prefix} {html} />{/if}
+						{#if it.blocks}{@render renderBlocks(it.blocks)}{/if}
 						{#if it.sub}{@render list(it.sub, false)}{/if}
 					</div>
 				</li>
@@ -46,36 +45,40 @@
 	{/if}
 {/snippet}
 
-{#each blocks as b, i (i)}
-	{#if b.kind === "p"}
-		<p>{@html html(b.html)}</p>
-	{:else if b.kind === "h2"}
-		<h2 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)">{b.text}</h2>
-	{:else if b.kind === "h3" || b.kind === "h4"}
-		<h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="mt-3 text-base font-medium">{b.text}</h3>
-	{:else if b.kind === "code"}
-		<div class={codeClass}>
-			{#if b.files.length > 1}
-				<CodeBlock files={b.files.map((f) => ({ ...f, lang: f.lang as CodeLanguage }))} />
-			{:else}
-				<CodeBlock code={b.files[0].code} lang={b.files[0].lang as CodeLanguage} label={b.files[0].label || undefined} />
-			{/if}
-		</div>
-	{:else if b.kind === "list"}
-		{@render list(b.items, b.ordered)}
-	{:else if b.kind === "table"}
-		<div class="-mx-1 overflow-x-auto px-1">
-			<DataTable variant="lines" columns={b.head.map((h) => (h.includes("<") ? raw(h) : h))} rows={b.rows.map((r) => r.map(raw))} />
-		</div>
-	{:else if b.kind === "aside"}
-		<Notice tone={tones[b.tone]} title={b.title} data-mine={b.mine ? "" : undefined}>
-			{#snippet children()}<div class="flex flex-col gap-3 text-foreground/85"><Self blocks={b.blocks} {prefix} {html} /></div>{/snippet}
-		</Notice>
-	{:else if b.kind === "install"}
-		<InstallBlock commands={b.commands} items={b.items} />
-	{:else if b.kind === "quote"}
-		<blockquote class="border-l-2 border-primary pl-4">{@html html(b.html)}</blockquote>
-	{:else if b.kind === "hr"}
-		<hr class="my-2 border-border" />
-	{/if}
-{/each}
+{#snippet renderBlocks(items: DocsBlock[])}
+	{#each items as b, i (i)}
+		{#if b.kind === "p"}
+			<p>{@html html(b.html)}</p>
+		{:else if b.kind === "h2"}
+			<h2 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)">{b.text}</h2>
+		{:else if b.kind === "h3" || b.kind === "h4"}
+			<h3 id={`${prefix}-${b.id}`} style="scroll-margin-top: var(--docs-top, 1rem)" class="mt-3 text-base font-medium">{b.text}</h3>
+		{:else if b.kind === "code"}
+			<div class={codeClass}>
+				{#if b.files.length > 1}
+					<CodeBlock files={b.files.map((f) => ({ ...f, lang: f.lang as CodeLanguage }))} />
+				{:else}
+					<CodeBlock code={b.files[0].code} lang={b.files[0].lang as CodeLanguage} label={b.files[0].label || undefined} />
+				{/if}
+			</div>
+		{:else if b.kind === "list"}
+			{@render list(b.items, b.ordered)}
+		{:else if b.kind === "table"}
+			<div class="-mx-1 overflow-x-auto px-1">
+				<DataTable variant="lines" columns={b.head.map((h) => (h.includes("<") ? raw(h) : h))} rows={b.rows.map((r) => r.map(raw))} />
+			</div>
+		{:else if b.kind === "aside"}
+			<Notice tone={tones[b.tone]} title={b.title} data-mine={b.mine ? "" : undefined}>
+				{#snippet children()}<div class="flex flex-col gap-3 text-foreground/85">{@render renderBlocks(b.blocks)}</div>{/snippet}
+			</Notice>
+		{:else if b.kind === "install"}
+			<InstallBlock commands={b.commands} items={b.items} />
+		{:else if b.kind === "quote"}
+			<blockquote class="border-l-2 border-primary pl-4">{@html html(b.html)}</blockquote>
+		{:else if b.kind === "hr"}
+			<hr class="my-2 border-border" />
+		{/if}
+	{/each}
+{/snippet}
+
+{@render renderBlocks(blocks)}

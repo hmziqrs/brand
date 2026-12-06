@@ -24,7 +24,6 @@ const Icon = t.icon;
 const hasBody = Astro.slots.has("default");
 const hasIcon = Astro.slots.has("icon");
 
-/* Stock Alert is one size larger and filled; Notice is outlined and unfilled. */
 const layout =
   "group/alert grid gap-1 px-4 py-3 text-left text-sm bg-transparent dark:bg-transparent has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-3 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4";
 ---

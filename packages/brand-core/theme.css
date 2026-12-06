@@ -1,30 +1,3 @@
-/*
- * The kit's theme: the tokens every site on the kit shares.
- *
- * Tailwind v4 + shadcn/ui token layout: semantic colors live as CSS variables
- * in :root (light) and .dark, and `@theme inline` maps them to Tailwind
- * utilities (bg-background, text-muted-foreground, border-border, ...).
- *
- * This file holds tokens only. A site's main stylesheet loads Tailwind,
- * shadcn's base CSS and the fonts first, then this file:
- *   @import "tailwindcss";
- *   @import "tw-animate-css";
- *   @import "shadcn/tailwind.css";
- *   @import "@fontsource-variable/onest";
- *   @import "@fontsource-variable/jetbrains-mono";
- *   @import "@hmziq/brand-core/theme.css";
- *
- * Dark is the default: ship <html class="dark"> and remove the class for light.
- *
- * --primary points at --orange. To try another brand color, point --primary,
- * --primary-ink and --primary-display at another color (e.g. var(--blue)) in
- * both blocks; everything that follows the brand (ring, chart-1, sidebar,
- * code keywords) follows it.
- * `bun run check:contrast` measures every pair after a change.
- */
-
-/* `dark:` applies inside .dark, but not inside a .light band placed in a dark page.
-   A glass-dark button takes the dark tokens on any page: it sits on dark materials. */
 @custom-variant dark (&:is(.dark *):not(.light *));
 
 :root,
@@ -111,12 +84,6 @@
   --sidebar-ring: var(--ring);
 }
 
-/*
- * Light shades sit around L 0.53 and dark shades around L 0.72–0.80, so every color
- * passes AA as text on a card and on its own soft fill. Orange is the exception: a solid
- * fill in both modes, written as text in --orange-ink or --orange-display.
- */
-
 :root,
 .light {
   --red: oklch(0.54 0.21 26);
@@ -132,6 +99,7 @@
   --pink: oklch(0.55 0.19 350);
   --band: oklch(0.955 0 0);
   --on-orange: oklch(0.08 0 0);
+  --highlight: oklch(0.86 0.17 95);
 }
 
 .dark,
@@ -149,9 +117,9 @@
   --pink: oklch(0.73 0.16 350);
   --band: oklch(0.205 0 0);
   --on-orange: oklch(0.145 0 0);
+  --highlight: oklch(0.86 0.17 95);
 }
 
-/* Depth follows the page's mode, so a dark island on a light page keeps the light shadow. */
 :root {
   --elevation-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
@@ -160,20 +128,14 @@
   --elevation-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
 }
 
-/*
- * Repeated under every mode selector so a nested .dark or .light area resolves them again.
- */
-
 :root,
 .dark,
 .light,
 [data-variant="glass-dark"] {
-  /* Status. Always soft or as text, never a solid fill. */
   --success: var(--green);
   --warning: var(--yellow);
   --info: var(--blue);
 
-  /* Code highlighting: Shiki's css-variables theme with variablePrefix "--code-". */
   --code-foreground: var(--foreground);
   --code-background: var(--card);
   --code-token-keyword: var(--primary-ink);
@@ -189,22 +151,12 @@
   --code-token-deleted: var(--red);
   --code-token-changed: var(--yellow);
 
-  /* Icon line weight, matched to Onest at 400. Lucide's default is 2. */
   --icon-stroke: 1.75;
 
   --mark-square: oklch(0.72 0.165 52);
   --line: color-mix(in oklab, var(--foreground) 22%, transparent);
-  /* A quiet surface on the orange band (inline code, hover): orange, nudged
-     toward the page's text color so the band's text stays readable on it. */
   --band-orange-muted: color-mix(in oklab, var(--foreground) 12%, var(--orange));
 }
-
-/*
- * .band-orange  the closing band: solid orange; buttons and text flip to
- *               the text-on-orange color, so the main button stays readable.
- * .band-gray    a quiet full-width band, for numbers or a group of cards.
- * .light / .dark  the other mode inside a page, for an inverse band.
- */
 
 .band-orange {
   --background: var(--orange);
@@ -225,8 +177,6 @@
   color: var(--foreground);
 }
 
-/* Outline buttons are only their line, like cards and tiles: no grey fill
-   at rest (shadcn fills them in dark mode). Hover still tints them. */
 [data-slot="button"][data-variant="outline"]:not(:hover, [aria-expanded="true"]) {
   background-color: transparent;
 }
@@ -237,12 +187,15 @@
   color: var(--foreground);
 }
 
-/* An island in the other mode paints its own background: a white band on a
-   dark page, or a terminal that stays dark on a light page. */
 .light,
 .dark {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+@utility size-glyph {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 @theme static {
@@ -269,7 +222,6 @@
   --font-heading: var(--font-sans);
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* The display scale. Headings use these, never their own clamp; nothing reads bigger than text-display. */
   --text-display: clamp(2.5rem, 4.6vw, 4.25rem);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.035em;
@@ -354,11 +306,6 @@
   --text-color-orange: var(--orange-ink);
 }
 
-/*
- * Black type on white reads lighter than white type on black, so light mode sets every
- * weight a step heavier. A .dark island inside a light page goes back to the dark weights.
- */
-
 :root,
 .light {
   --font-weight-light: 360;
@@ -394,7 +341,6 @@
     --primary-ink: var(--primary-display);
     --orange-ink: var(--orange-display);
   }
-  /* Every lucide icon uses the brand line weight. Change one with stroke-[2]. */
   .lucide {
     stroke-width: var(--icon-stroke);
   }

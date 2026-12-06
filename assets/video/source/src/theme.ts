@@ -1,4 +1,3 @@
-// Paints resolved from the brand's own resolver; alpha kept so faint rings stay faint.
 import { color, readTheme, toHex } from "@hmziq/brand-core/color"
 import type { RingPalette } from "@hmziq/brand-core/motion/frame"
 import themeCss from "@hmziq/brand-core/theme.css"
@@ -12,7 +11,6 @@ export const palette: RingPalette = {
   foreground: color(tokens, "foreground"),
 }
 
-/** The page paints, as hex. */
 export const paint = {
   background: toHex(color(tokens, "background").rgb),
   foreground: toHex(color(tokens, "foreground").rgb),

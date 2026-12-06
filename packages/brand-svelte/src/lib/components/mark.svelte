@@ -2,7 +2,7 @@
 	import { cn, styleText } from "$brand/utils.js";
 	import { familyMaterial } from "@hmziq/brand-core/site";
 	import { brandSite } from "$brand/site.js";
-	import { ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziq/brand-core/logo";
+	import { MARK_CLASS, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziq/brand-core/logo";
 	import type { MarkProps } from "@hmziq/brand-core/props";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
@@ -40,8 +40,7 @@
 		aria-hidden="true"
 		style={styleText({ fontSize: `${size}px`, ...ingot, ...style })}
 		class={cn(
-			// brand-check-ignore-next-line scale
-			"inline-grid size-[1em] shrink-0 place-items-center rounded-[22%] leading-none font-semibold tracking-[-0.02em]",
+			MARK_CLASS,
 			!ingot && "bg-foreground text-background",
 			className,
 		)}

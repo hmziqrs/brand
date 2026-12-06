@@ -1,14 +1,4 @@
 ---
-/*
- * The page shell: <html> in the site's language, SiteHead (which runs the
- * theme), NavBar, <main> with the page rhythm, SiteFooter, and in dev a
- * console check of the brand rules. Pages put their sections in the
- * default slot; nothing here sets type.
- *
- * Slots: head (more head tags), banner (above the header), header (replaces
- * NavBar), nav-end (NavBar's end slot), footer (replaces SiteFooter), after
- * (after the footer: a consent banner, a toaster).
- */
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { SiteLayoutProps } from "@hmziq/brand-core/props";
@@ -24,7 +14,6 @@ const rhythms = {
 } as const;
 
 export type Props = SiteLayoutProps & {
-  /** The theme class the page is served with, before the runtime applies the stored choice. Default: the site config's. */
   theme?: "dark" | "light";
 };
 
@@ -43,7 +32,6 @@ const {
 
 const rhythm = rhythmProp ?? layout ?? "landing";
 const hasNavEnd = Astro.slots.has("nav-end") || Astro.slots.has("extra");
-// The old `extra` slot is where pages put their own theme toggle: keep one toggle, not two.
 const legacyToggle = Astro.slots.has("extra") && nav !== false && nav.toggle === undefined;
 const navProps: Partial<NavBarProps> | false =
   nav === false ? false : { ...(siteAlias ? { wordmark: siteAlias } : {}), ...(maker ? { maker } : {}), ...(legacyToggle ? { toggle: false } : {}), ...nav };

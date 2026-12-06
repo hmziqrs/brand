@@ -1,5 +1,3 @@
-// The gallery is served by astro-app, so that server has to be running first.
-// ASTRO_URL is the variable `bun run compare` uses for it.
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 

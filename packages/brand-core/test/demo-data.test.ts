@@ -51,8 +51,6 @@ describe("demo data", () => {
 	})
 
 	it("picks overview numbers that show good and bad in both directions", () => {
-		// A falling bounce rate is a good drop and a rising load time a bad rise: the trend
-		// color follows the meaning, not the sign.
 		for (const stats of Object.values(overview)) {
 			const bounce = stats.find((stat) => stat.label === "Bounce rate")
 			const load = stats.find((stat) => stat.label === "Page load time")

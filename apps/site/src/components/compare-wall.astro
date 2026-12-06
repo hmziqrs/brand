@@ -151,7 +151,8 @@ const grid = "grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-6";
         if (!entries.some((entry) => entry.isIntersecting)) return;
         seen.disconnect();
         if (touched) return;
-        const columns = getComputedStyle(wall.firstElementChild!).gridTemplateColumns.split(" ").length;
+        const first = wall.firstElementChild;
+        const columns = first ? getComputedStyle(first).gridTemplateColumns.split(" ").length : 1;
         glide(columns >= 3 ? 50 : 72, 1400);
       },
       { threshold: 0.4 },

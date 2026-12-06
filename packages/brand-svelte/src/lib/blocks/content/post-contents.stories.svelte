@@ -42,6 +42,7 @@
 		</div>
 		<PostContents items={items} variant="left" class="w-50" />
 	</div>
+	</div>
 </Story>
 
 <Story name="Right" asChild>
@@ -57,6 +58,7 @@
 				<p class="mt-2 text-body text-muted-foreground">The section the contents list links to.</p>
 			{/each}
 		</div>
+	</div>
 	</div>
 </Story>
 

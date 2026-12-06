@@ -1,0 +1,65 @@
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const root = fileURLToPath(new URL("..", import.meta.url));
+
+const kit = ["packages/brand-core/src", "packages/brand-astro/src", "boilerplates/astro-app/src", "packages/brand-svelte/src/lib", "boilerplates/svelte-app/src", "apps/site/src"];
+const coreCss = readdirSync(join(root, "packages/brand-core"))
+  .filter((name) => name.endsWith(".css"))
+  .map((name) => `packages/brand-core/${name}`);
+const assetSources = readdirSync(join(root, "assets"))
+  .map((name) => `assets/${name}/source`)
+  .filter((path) => existsSync(join(root, path)));
+
+export const roots = {
+  kit,
+  scale: [...kit, ...coreCss],
+  comments: ["packages", "scripts", "boilerplates", "apps", ...assetSources],
+};
+
+const astroSheet = "boilerplates/astro-app/src/styles/app.css";
+const svelteSheets = ["packages/brand-svelte/src/lib/styles/kit.css", "packages/brand-core/theme.css"];
+
+export const classScans: [string, string | string[]][] = [
+  ["packages/brand-astro/src", astroSheet],
+  ["boilerplates/astro-app/src", astroSheet],
+  ["apps/site/src", "apps/site/src/styles/app.css"],
+  ["packages/brand-svelte/src/lib", svelteSheets],
+  ["boilerplates/svelte-app/src", svelteSheets],
+  ["packages/brand-core/src", astroSheet],
+  ["packages/brand-core/src", svelteSheets],
+];
+export const defines = ["packages/brand-core", "packages/brand-astro/src", "packages/brand-svelte/src", "boilerplates/astro-app/src", "boilerplates/svelte-app/src", "apps/site/src"];
+
+export const stock = ["packages/brand-astro/src/starwind/**", "packages/brand-svelte/src/lib/ui/**", "!packages/brand-svelte/src/lib/ui/combobox/**"];
+
+const ditherName = "packages/brand-core/src/motion/dither-name.ts";
+export const drawings = [
+  "packages/brand-core/src/logo.ts",
+  ditherName,
+  "packages/brand-core/material-text.css",
+  "apps/site/src/components/own-page.astro",
+  "apps/site/src/components/slop-page.astro",
+  "apps/site/src/components/og-card.astro",
+];
+
+export const generated = [
+  "packages/brand-core/shader-posters-lazy.js",
+  "boilerplates/astro-app/src/components/kit/changelog-data.ts",
+  "packages/brand-svelte/src/lib/blocks/content/stories-data-changelog.ts",
+];
+
+const fixtures = "scripts/examples/**";
+
+export const exempt = {
+  colors: [...stock, ...drawings],
+  labels: stock,
+  scale: drawings.filter((path) => path !== ditherName),
+  scaleNames: [...stock, "!packages/brand-svelte/src/lib/ui/**/*.stories.svelte"],
+  comments: [...generated, fixtures],
+  suppressions: ["packages/brand-check/src/rules/suppressions.ts", fixtures],
+  neutral: ["packages/brand-svelte/src/lib/tweakers/legacy-keys.ts"],
+};
+
+export const under = (dirs: readonly string[], file: string): boolean => dirs.some((dir) => file === dir || file.startsWith(`${dir}/`));

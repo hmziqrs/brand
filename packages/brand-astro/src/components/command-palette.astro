@@ -188,6 +188,17 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
 
   type Action = { label: string; shortcut?: string[]; href?: string };
 
+  const need = <T extends Element = Element>(scope: ParentNode, selector: string): T => {
+    const found = scope.querySelector<T>(selector);
+    if (!found) throw new Error(`Missing ${selector}`);
+    return found;
+  };
+  const needChild = <T extends Element = Element>(scope: ParentNode): T => {
+    const found = scope.firstElementChild;
+    if (!found) throw new Error("Missing child element");
+    return found as T;
+  };
+
   const parseActions = (el: HTMLElement): Action[] => JSON.parse(el.dataset.actions ?? "[]");
 
   const mark = (all: HTMLElement[], el: HTMLElement | null) => {
@@ -209,249 +220,288 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
     return all[(i + dir + all.length) % all.length];
   };
 
-  mountEach<HTMLElement>("[data-command-palette]", (palette) => {
-    const ac = new AbortController();
-    const { signal } = ac;
-    const body = palette.querySelector<HTMLElement>("[data-command-body]")!;
-    const input = palette.querySelector<HTMLInputElement>("[data-command-input]")!;
-    const list = palette.querySelector<HTMLElement>("[data-command-list]")!;
-    const viewport = list.querySelector<HTMLElement>("[data-command-viewport]")!;
-    const dialog = palette.closest<HTMLDialogElement>("[data-command-dialog]");
-    const primary = palette.querySelector<HTMLElement>("[data-command-primary]");
-    const actionsGroup = palette.querySelector<HTMLElement>("[data-command-actions]");
-    const actionsTemplate = palette.querySelector<HTMLTemplateElement>("[data-command-actions-template]")!;
-    const panelTemplate = palette.querySelector<HTMLTemplateElement>("[data-command-actions-panel]")!;
-    const emptyTemplate = palette.querySelector<HTMLTemplateElement>("[data-command-empty-template]")!;
-    const keyTemplate = palette.querySelector<HTMLTemplateElement>("[data-command-key]")!;
+  const paletteAction = (panelActionFor: WeakMap<HTMLElement, Action>, key: (label: string) => HTMLElement, { action, icon }: { action: Action; icon: HTMLTemplateElement | null }) => {
+    const el = document.createElement("div");
+    el.setAttribute("role", "option");
+    el.setAttribute("aria-selected", "false");
+    el.setAttribute("aria-disabled", "false");
+    el.setAttribute("data-command-item", "");
+    el.setAttribute("data-value", action.label);
+    el.className = "flex h-9 cursor-default items-center gap-3 rounded-control px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground";
+    panelActionFor.set(el, action);
+    if (icon) el.append(icon.content.cloneNode(true));
+    const label = document.createElement("span");
+    label.className = "truncate";
+    label.textContent = action.label;
+    el.append(label);
+    if (action.shortcut?.length) {
+      const wrap = document.createElement("span");
+      wrap.className = "ml-auto";
+      const keys = document.createElement("span");
+      keys.className = "flex gap-1";
+      keys.append(...action.shortcut.map(key));
+      wrap.append(keys);
+      el.append(wrap);
+    }
+    return el;
+  };
 
-    const options = () => [...list.querySelectorAll<HTMLElement>("[data-command-item]")];
-    const visible = () => options().filter((el) => !el.hidden);
-    const groups = () => [...list.querySelectorAll<HTMLElement>("[data-command-group]")];
-    const order = new Map<HTMLElement, number>(options().map((el, i): [HTMLElement, number] => [el, i]));
-    const groupOrder = new Map<HTMLElement, number>(groups().map((el, i): [HTMLElement, number] => [el, i]));
-    const key = (label: string) => {
-      const el = keyTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
+  class CommandPalette {
+    private readonly palette: HTMLElement;
+    private readonly ac = new AbortController();
+    private readonly body: HTMLElement;
+    private readonly input: HTMLInputElement;
+    private readonly list: HTMLElement;
+    private readonly viewport: HTMLElement;
+    private readonly dialog: HTMLDialogElement | null;
+    private readonly primary: HTMLElement | null;
+    private readonly actionsGroup: HTMLElement | null;
+    private readonly actionsTemplate: HTMLTemplateElement;
+    private readonly panelTemplate: HTMLTemplateElement;
+    private readonly emptyTemplate: HTMLTemplateElement;
+    private readonly keyTemplate: HTMLTemplateElement;
+    private readonly keyOf = (label: string) => {
+      const el = needChild<HTMLElement>(this.keyTemplate.content).cloneNode(true) as HTMLElement;
       el.textContent = label;
       return el;
     };
+    private readonly panelActionFor = new WeakMap<HTMLElement, Action>();
+    private highlighted: HTMLElement | null = null;
+    private returnFocus: HTMLElement | null = null;
+    private panel: HTMLElement | null = null;
+    private panelHighlighted: HTMLElement | null = null;
+    private panelInput: HTMLInputElement | null = null;
+    private panelActions: { action: Action; icon: HTMLTemplateElement | null }[] = [];
 
-    let highlighted: HTMLElement | null = null;
-    let returnFocus: HTMLElement | null = null;
-    let panel: HTMLElement | null = null;
-    let panelHighlighted: HTMLElement | null = null;
-    let panelInput: HTMLInputElement | null = null;
-    let panelActions: { action: Action; icon: HTMLTemplateElement | null }[] = [];
-    const panelActionFor = new WeakMap<HTMLElement, Action>();
+    constructor(palette: HTMLElement) {
+      this.palette = palette;
+      this.body = need<HTMLElement>(palette, "[data-command-body]");
+      this.input = need<HTMLInputElement>(palette, "[data-command-input]");
+      this.list = need<HTMLElement>(palette, "[data-command-list]");
+      this.viewport = need<HTMLElement>(this.list, "[data-command-viewport]");
+      this.dialog = palette.closest<HTMLDialogElement>("[data-command-dialog]");
+      this.primary = palette.querySelector<HTMLElement>("[data-command-primary]");
+      this.actionsGroup = palette.querySelector<HTMLElement>("[data-command-actions]");
+      this.actionsTemplate = need<HTMLTemplateElement>(palette, "[data-command-actions-template]");
+      this.panelTemplate = need<HTMLTemplateElement>(palette, "[data-command-actions-panel]");
+      this.emptyTemplate = need<HTMLTemplateElement>(palette, "[data-command-empty-template]");
+      this.keyTemplate = need<HTMLTemplateElement>(palette, "[data-command-key]");
+    }
 
-    const currentEl = (): HTMLElement | null => highlighted ?? options()[0] ?? null;
+    private options() {
+      return [...this.list.querySelectorAll<HTMLElement>("[data-command-item]")];
+    }
 
-    const syncFooter = () => {
-      const el = currentEl();
-      if (primary) primary.textContent = el?.dataset.primary ?? "Open";
-      if (actionsGroup) actionsGroup.replaceChildren(...(el && parseActions(el).length ? [actionsTemplate.content.cloneNode(true)] : []));
-    };
+    private visible() {
+      return this.options().filter((el) => !el.hidden);
+    }
 
-    const highlight = (el: HTMLElement | null) => {
-      highlighted = el;
-      mark(options(), el);
-      if (el) input.setAttribute("aria-activedescendant", el.id);
-      else input.removeAttribute("aria-activedescendant");
-      syncFooter();
-    };
+    private groups() {
+      return [...this.list.querySelectorAll<HTMLElement>("[data-command-group]")];
+    }
 
-    const filter = () => {
-      const search = input.value;
+    private currentEl() {
+      return this.highlighted ?? this.options()[0] ?? null;
+    }
+
+    private syncFooter() {
+      const el = this.currentEl();
+      if (this.primary) this.primary.textContent = el?.dataset.primary ?? "Open";
+      if (this.actionsGroup) this.actionsGroup.replaceChildren(...(el && parseActions(el).length ? [this.actionsTemplate.content.cloneNode(true)] : []));
+    }
+
+    private highlight(el: HTMLElement | null) {
+      this.highlighted = el;
+      mark(this.options(), el);
+      if (el) this.input.setAttribute("aria-activedescendant", el.id);
+      else this.input.removeAttribute("aria-activedescendant");
+      this.syncFooter();
+    }
+
+    private filter() {
+      const search = this.input.value;
       const scores = new Map<HTMLElement, number>(
-        options().map((el): [HTMLElement, number] => [el, search && el.dataset.value ? computeCommandScore(el.dataset.value, search, JSON.parse(el.dataset.keywords ?? "[]") as string[]) : 0]),
+        this.options().map((el): [HTMLElement, number] => [el, search && el.dataset.value ? computeCommandScore(el.dataset.value, search, JSON.parse(el.dataset.keywords ?? "[]") as string[]) : 0]),
       );
       const score = (el: HTMLElement) => scores.get(el) ?? 0;
-      for (const el of options()) el.hidden = !!search && !(score(el) > 0);
-      const sorted = [...options()].sort((a, b) => score(b) - score(a) || order.get(a)! - order.get(b)!);
-      for (const el of sorted) el.parentElement!.append(el);
+      for (const el of this.options()) el.hidden = !!search && !(score(el) > 0);
+      const order = new Map<HTMLElement, number>(this.options().map((el, i): [HTMLElement, number] => [el, i]));
+      const sorted = [...this.options()].sort((a, b) => score(b) - score(a) || (order.get(a) ?? 0) - (order.get(b) ?? 0));
+      for (const el of sorted) el.parentElement?.append(el);
       const groupScore = (group: HTMLElement) => Math.max(0, ...[...group.querySelectorAll<HTMLElement>("[data-command-item]")].map(score));
-      const sortedGroups = [...groups()].sort((a, b) => groupScore(b) - groupScore(a) || groupOrder.get(a)! - groupOrder.get(b)!);
+      const groupOrder = new Map<HTMLElement, number>(this.groups().map((el, i): [HTMLElement, number] => [el, i]));
+      const sortedGroups = [...this.groups()].sort((a, b) => groupScore(b) - groupScore(a) || (groupOrder.get(a) ?? 0) - (groupOrder.get(b) ?? 0));
       for (const group of sortedGroups) {
         group.hidden = !!search && !group.querySelector("[data-command-item]:not([hidden])");
-        viewport.append(group);
+        this.viewport.append(group);
       }
-      viewport.querySelector("[data-command-empty]")?.remove();
-      if (options().length && !visible().length) {
-        const empty = emptyTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      this.viewport.querySelector("[data-command-empty]")?.remove();
+      if (this.options().length && !this.visible().length) {
+        const empty = needChild<HTMLElement>(this.emptyTemplate.content).cloneNode(true) as HTMLElement;
         empty.textContent = `Nothing matches “${search}”.`;
-        viewport.prepend(empty);
+        this.viewport.prepend(empty);
       }
-      highlight(visible()[0] ?? null);
-    };
+      this.highlight(this.visible()[0] ?? null);
+    }
 
-    const actionOption = ({ action, icon }: { action: Action; icon: HTMLTemplateElement | null }) => {
-      const el = document.createElement("div");
-      el.setAttribute("role", "option");
-      el.setAttribute("aria-selected", "false");
-      el.setAttribute("aria-disabled", "false");
-      el.setAttribute("data-command-item", "");
-      el.setAttribute("data-value", action.label);
-      el.className = "flex h-9 cursor-default items-center gap-3 rounded-control px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground";
-      panelActionFor.set(el, action);
-      if (icon) el.append(icon.content.cloneNode(true));
-      const label = document.createElement("span");
-      label.className = "truncate";
-      label.textContent = action.label;
-      el.append(label);
-      if (action.shortcut?.length) {
-        const wrap = document.createElement("span");
-        wrap.className = "ml-auto";
-        const keys = document.createElement("span");
-        keys.className = "flex gap-1";
-        keys.append(...action.shortcut.map(key));
-        wrap.append(keys);
-        el.append(wrap);
-      }
-      return el;
-    };
+    private panelOptions() {
+      return this.panel ? [...this.panel.querySelectorAll<HTMLElement>("[data-command-item]")] : [];
+    }
 
-    const panelOptions = () => (panel ? [...panel.querySelectorAll<HTMLElement>("[data-command-item]")] : []);
+    private highlightPanel(el: HTMLElement | null) {
+      this.panelHighlighted = el;
+      mark(this.panelOptions(), el);
+    }
 
-    const highlightPanel = (el: HTMLElement | null) => {
-      panelHighlighted = el;
-      mark(panelOptions(), el);
-    };
+    private filterPanel() {
+      if (!this.panel || !this.panelInput) return;
+      const q = this.panelInput.value.trim().toLowerCase();
+      const target = need<HTMLElement>(this.panel, "[data-command-actions-items]");
+      target.replaceChildren(...this.panelActions.filter(({ action }) => action.label.toLowerCase().includes(q)).map((entry) => paletteAction(this.panelActionFor, this.keyOf, entry)));
+      this.highlightPanel(target.querySelector<HTMLElement>("[data-command-item]"));
+    }
 
-    const filterPanel = () => {
-      if (!panel || !panelInput) return;
-      const q = panelInput.value.trim().toLowerCase();
-      const target = panel.querySelector<HTMLElement>("[data-command-actions-items]")!;
-      target.replaceChildren(...panelActions.filter(({ action }) => action.label.toLowerCase().includes(q)).map(actionOption));
-      highlightPanel(target.querySelector<HTMLElement>("[data-command-item]"));
-    };
+    private removePanel() {
+      this.panel?.remove();
+      this.panel = null;
+      this.panelInput = null;
+      this.panelHighlighted = null;
+    }
 
-    const removePanel = () => {
-      panel?.remove();
-      panel = null;
-      panelInput = null;
-      panelHighlighted = null;
-    };
+    private closePanel() {
+      this.removePanel();
+      this.input.focus();
+    }
 
-    const closePanel = () => {
-      removePanel();
-      input.focus();
-    };
-
-    const openPanel = () => {
-      const el = currentEl();
-      if (!el || panel) return;
+    private openPanel() {
+      const el = this.currentEl();
+      if (!el || this.panel) return;
       const actions = parseActions(el);
       if (!actions.length) return;
-      panel = panelTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
-      panel.querySelector("[data-command-actions-title]")!.textContent = el.dataset.title ?? "";
-      panelInput = panel.querySelector<HTMLInputElement>("[data-command-actions-input]");
-      panelActions = actions.map((action, j) => ({ action, icon: el.querySelector<HTMLTemplateElement>(`:scope > template[data-action-icon="${j}"]`) }));
-      body.append(panel);
-      panelInput?.addEventListener("input", filterPanel, { signal });
-      filterPanel();
-      panelInput?.focus();
-    };
+      this.panel = needChild<HTMLElement>(this.panelTemplate.content).cloneNode(true) as HTMLElement;
+      need(this.panel, "[data-command-actions-title]").textContent = el.dataset.title ?? "";
+      this.panelInput = this.panel.querySelector<HTMLInputElement>("[data-command-actions-input]");
+      this.panelActions = actions.map((action, j) => ({ action, icon: el.querySelector<HTMLTemplateElement>(`:scope > template[data-action-icon="${j}"]`) }));
+      this.body.append(this.panel);
+      this.panelInput?.addEventListener("input", () => this.filterPanel(), { signal: this.ac.signal });
+      this.filterPanel();
+      this.panelInput?.focus();
+    }
 
-    const togglePanel = () => (panel ? closePanel() : openPanel());
+    private togglePanel() {
+      if (this.panel) this.closePanel();
+      else this.openPanel();
+    }
 
-    const choose = (el: HTMLElement, action?: Action) => {
+    private choose(el: HTMLElement, action?: Action) {
       const href = action ? action.href : el.dataset.href;
-      palette.dispatchEvent(new CustomEvent("select", { bubbles: true, detail: { id: el.dataset.value, action: action?.label } }));
-      removePanel();
-      if (dialog?.open) dialog.close();
+      this.palette.dispatchEvent(new CustomEvent("select", { bubbles: true, detail: { id: el.dataset.value, action: action?.label } }));
+      this.removePanel();
+      if (this.dialog?.open) this.dialog.close();
       if (href) location.assign(href);
-    };
+    }
 
-    const openDialog = () => {
-      if (!dialog || dialog.open) return;
-      returnFocus = document.activeElement as HTMLElement | null;
-      dialog.showModal();
-      input.value = "";
-      filter();
-      input.focus();
-    };
+    private openDialog() {
+      if (!this.dialog || this.dialog.open) return;
+      this.returnFocus = document.activeElement as HTMLElement | null;
+      this.dialog.showModal();
+      this.input.value = "";
+      this.filter();
+      this.input.focus();
+    }
 
-    input.addEventListener("input", filter, { signal });
-    list.addEventListener("pointermove", (event) => {
-      const el = (event.target as Element).closest<HTMLElement>("[data-command-item]");
-      if (el && el !== highlighted && !el.hidden) highlight(el);
-    }, { signal });
+    private wire() {
+      const { signal } = this.ac;
+      this.ac.signal.addEventListener("abort", () => {
+        this.removePanel();
+        if (this.dialog?.open) this.dialog.close();
+      });
+      this.input.addEventListener("input", () => this.filter(), { signal });
+      this.list.addEventListener("pointermove", (event) => {
+        const el = (event.target as Element).closest<HTMLElement>("[data-command-item]");
+        if (el && el !== this.highlighted && !el.hidden) this.highlight(el);
+      }, { signal });
+      this.body.addEventListener("click", (event) => this.onClick(event), { signal });
+      this.body.addEventListener("keydown", (event) => this.onKeydown(event), { signal });
+      window.addEventListener("keydown", (event) => this.onWindowKeydown(event), { signal });
+      const dialog = this.dialog;
+      if (!dialog) return;
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      }, { signal });
+      dialog.addEventListener("close", () => {
+        this.removePanel();
+        this.input.value = "";
+        this.filter();
+        this.returnFocus?.focus();
+        this.returnFocus = null;
+      }, { signal });
+      dialog.addEventListener("cancel", (event) => {
+        if (this.panel) event.preventDefault();
+      }, { signal });
+    }
 
-    body.addEventListener("click", (event) => {
+    private onClick(event: Event) {
       const target = event.target as Element;
       const option = target.closest<HTMLElement>("[data-command-item]");
       if (option) {
-        if (panel?.contains(option)) choose(currentEl()!, panelActionFor.get(option));
-        else choose(option);
+        if (this.panel?.contains(option)) {
+          const current = this.currentEl();
+          if (current) this.choose(current, this.panelActionFor.get(option));
+        } else this.choose(option);
         return;
       }
       if (target.closest("[data-command-open]")) {
-        const el = currentEl();
-        if (el) choose(el);
+        const el = this.currentEl();
+        if (el) this.choose(el);
         return;
       }
-      if (target.closest("[data-command-actions-toggle]")) togglePanel();
-    }, { signal });
+      if (target.closest("[data-command-actions-toggle]")) this.togglePanel();
+    }
 
-    body.addEventListener("keydown", (event) => {
-      const inPanel = !!panel && panel.contains(event.target as Node);
-      if (event.key === "Escape" && panel) {
+    private onKeydown(event: KeyboardEvent) {
+      const inPanel = !!this.panel && this.panel.contains(event.target as Node);
+      if (event.key === "Escape" && this.panel) {
         event.preventDefault();
         event.stopPropagation();
-        closePanel();
+        this.closePanel();
         return;
       }
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         const dir = event.key === "ArrowDown" ? 1 : -1;
-        if (inPanel) highlightPanel(step(panelOptions(), panelHighlighted, dir));
-        else highlight(step(visible(), highlighted, dir));
+        if (inPanel) this.highlightPanel(step(this.panelOptions(), this.panelHighlighted, dir));
+        else this.highlight(step(this.visible(), this.highlighted, dir));
         return;
       }
-      if (event.key === "Enter" && event.target instanceof HTMLInputElement) {
-        event.preventDefault();
-        if (inPanel) {
-          const action = panelHighlighted ? panelActionFor.get(panelHighlighted) : undefined;
-          const el = currentEl();
-          if (action && el) choose(el, action);
-        } else if (highlighted) choose(highlighted);
-      }
-    }, { signal });
+      if (event.key !== "Enter" || !(event.target instanceof HTMLInputElement)) return;
+      event.preventDefault();
+      if (inPanel) {
+        const action = this.panelHighlighted ? this.panelActionFor.get(this.panelHighlighted) : undefined;
+        const el = this.currentEl();
+        if (action && el) this.choose(el, action);
+      } else if (this.highlighted) this.choose(this.highlighted);
+    }
 
-    window.addEventListener("keydown", (event) => {
+    private onWindowKeydown(event: KeyboardEvent) {
       if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
-      const isOpen = dialog?.open ?? false;
-      if (dialog && !isOpen) {
+      const isOpen = this.dialog?.open ?? false;
+      if (this.dialog && !isOpen) {
         event.preventDefault();
-        openDialog();
-      } else if (isOpen || body.contains(document.activeElement)) {
+        this.openDialog();
+      } else if (isOpen || this.body.contains(document.activeElement)) {
         event.preventDefault();
-        togglePanel();
+        this.togglePanel();
       }
-    }, { signal });
+    }
 
-    dialog?.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    }, { signal });
+    mount() {
+      this.wire();
+      this.filter();
+      if (this.palette.hasAttribute("data-open")) this.openDialog();
+      return () => this.ac.abort();
+    }
+  }
 
-    dialog?.addEventListener("close", () => {
-      removePanel();
-      input.value = "";
-      filter();
-      returnFocus?.focus();
-      returnFocus = null;
-    }, { signal });
-
-    dialog?.addEventListener("cancel", (event) => {
-      if (panel) event.preventDefault();
-    }, { signal });
-
-    filter();
-    if (palette.hasAttribute("data-open")) openDialog();
-
-    return () => {
-      ac.abort();
-      removePanel();
-      if (dialog?.open) dialog.close();
-    };
-  });
+  mountEach<HTMLElement>("[data-command-palette]", (palette) => new CommandPalette(palette).mount());
 </script>

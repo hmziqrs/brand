@@ -31,8 +31,8 @@
 	let email = $derived(values?.email ?? "");
 	let password = $state("");
 
-	let root = $state<HTMLDivElement>(null!);
-	let notice = $state<HTMLDivElement>(null!);
+	let root = $state<HTMLDivElement | null>(null);
+	let notice = $state<HTMLDivElement | null>(null);
 
 	const nameError = $derived(result?.field === "name" ? result.message : undefined);
 	const emailError = $derived(result?.field === "email" ? result.message : undefined);
@@ -47,14 +47,14 @@
 
 	$effect(() => {
 		if (result?.field) {
-			root.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
+			root?.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
 			return;
 		}
 		if (result) {
 			notice?.focus();
 			return;
 		}
-		root.querySelector<HTMLElement>("input")?.focus();
+		root?.querySelector<HTMLElement>("input")?.focus();
 	});
 </script>
 

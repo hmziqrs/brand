@@ -2,13 +2,11 @@
 	import type { Component } from "svelte";
 	import type { NavChild as CoreNavChild, NavItem } from "@hmziq/brand-core/vocabulary";
 
-	/** A dropdown link: core's NavChild with the Svelte icon component. */
 	export type NavChild = CoreNavChild & { icon?: Component };
-	/** @deprecated Use NavChild: `body` is now `description`. */
+	/** @deprecated */
 	export type NavMenuLink = { label: string; body?: string; href: string; icon?: Component };
 	export type NavLink = Omit<NavItem, "children"> & {
 		children?: readonly NavChild[];
-		/** @deprecated Use `children`. */
 		menu?: NavMenuLink[];
 	};
 	export type NavAnnouncement = { text: string; href: string; preset?: string };
@@ -49,14 +47,12 @@
 		github: githubProp,
 		align = "end",
 		size: _size,
-		/** Closing it is remembered per text, under `announcementKey`. */
 		announcement = null,
 		announcementKey = `${config.id}-announce-dismissed`,
 		variant = "bar",
 		sticky = false,
 		extra,
 		toggle = !extra,
-		/** Classes for the inner row, merged over its own (as in the Astro NavBar). */
 		rowClass,
 		class: className,
 	}: Omit<NavBarProps, "links"> & { links?: readonly NavLink[]; extra?: Snippet; class?: string } = $props();
@@ -268,7 +264,6 @@
 {/if}
 
 <style>
-	/* Sticky headers publish their height, so anchors and sticky pieces clear them: var(--nav-h, 0px). */
 	:global(:root:has([data-slot="nav-bar"][data-sticky])) {
 		--nav-h: 3.5rem;
 	}

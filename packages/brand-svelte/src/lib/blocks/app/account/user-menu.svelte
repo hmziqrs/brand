@@ -5,7 +5,7 @@
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
 	import { cn } from "$brand/utils.js";
 	import type { Theme, UserMenuItem } from "./types.js";
-	import type { Snippet } from "svelte";
+	import { untrack, type Snippet } from "svelte";
 	import type { UserMenuProps } from "@hmziq/brand-core/props";
 	import { getTheme, setTheme } from "@hmziq/brand-core/theme";
 
@@ -24,12 +24,10 @@
 		class?: string;
 	} = $props();
 
-	// Inside the sidebar these links render in the mobile sheet and close it, but the menu's items
-	// are portaled outside the sheet, so only a component inside the provider can reach its context.
 	const sidebar = useSidebar();
 	const closeMobile = () => sidebar?.setOpenMobile(false);
 
-	let picked = $state<Theme>(theme);
+	let picked = $state<Theme>(untrack(() => theme));
 
 	$effect(() => {
 		picked = themeChoice ? getTheme().mode : theme;
@@ -54,8 +52,6 @@
 			.toUpperCase(),
 	);
 
-	// A menu item rendered as a link: the stock item's classes, written out because a child
-	// snippet takes the styling with it. Tailwind needs each class whole in source.
 	const itemClass =
 		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control px-2 py-2 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 </script>

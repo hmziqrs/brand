@@ -9,6 +9,11 @@ const planned: BrandSite[] = [
 
 export const sites: BrandSite[] = [...family.map((site) => ({ ...site, live: true })), ...planned];
 
-export const pick = (ids: string[]) => ids.map((id) => sites.find((site) => site.id === id)!);
+export const pick = (ids: string[]) =>
+  ids.map((id) => {
+    const site = sites.find((item) => item.id === id);
+    if (!site) throw new Error(`Site ${id} is missing.`);
+    return site;
+  });
 
 export const host = (site: BrandSite) => new URL(site.href).host;

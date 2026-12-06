@@ -27,15 +27,15 @@
 	let email = $derived(values?.email ?? "");
 	let password = $state("");
 
-	let root = $state<HTMLDivElement>(null!);
-	let passwordRef = $state<HTMLInputElement>(null!);
+	let root = $state<HTMLDivElement | null>(null);
+	let passwordRef = $state<HTMLInputElement | null>(null);
 
 	const emailError = $derived(result?.field === "email" ? result.message : undefined);
 	const passwordError = $derived(result?.field === "password" ? result.message : undefined);
 
 	$effect(() => {
 		if (result?.field) {
-			root.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
+			root?.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
 			return;
 		}
 		if (result) {
@@ -43,7 +43,7 @@
 			passwordRef?.focus();
 			return;
 		}
-		root.querySelector<HTMLElement>("input")?.focus();
+		root?.querySelector<HTMLElement>("input")?.focus();
 	});
 </script>
 
@@ -77,9 +77,6 @@
 	</AuthField>
 
 	<AuthField label="Password" for="password" error={passwordError}>
-		<!-- The snippet must sit directly under AuthField to reach it as a
-			prop: Svelte 5 scopes a snippet declared inside a block to that
-			block, so the link's condition lives inside it instead. -->
 		{#snippet beside()}
 			{#if links.forgotPassword}
 				<a href={links.forgotPassword} class="text-sm text-primary underline underline-offset-4 hover:underline">

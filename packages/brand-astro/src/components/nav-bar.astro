@@ -1,15 +1,4 @@
 ---
-/*
- * The site header: no line under it, h-14, in the wide
- * Container. The wordmark and maker line, ghost links in the muted color
- * (the current page in the text color, on desktop and in the phone menu),
- * GitHub as a labelled outline button, one primary button, the theme toggle.
- * Every default comes from the site config; props win.
- *
- * Slots: start (after the wordmark), end (before the buttons), menu (more
- * rows in the phone menu). `extra` is end's deprecated name; using it turns
- * the built-in toggle off unless `toggle` is set, as pages put their own there.
- */
 import type { HTMLAttributes } from "astro/types";
 import { isCurrent } from "@hmziq/brand-core/site";
 import type { NavBarProps } from "@hmziq/brand-core/props";
@@ -25,7 +14,7 @@ import NavBarActions from "./nav-bar-actions.astro";
 import NavBarAnnouncement from "./nav-bar-announcement.astro";
 
 export type { NavChild };
-/** @deprecated Use `NavItem` from #brand/types.ts. */
+/** @deprecated */
 export type NavLink = NavItem;
 export type NavAnnouncement = { text: string; href: string; preset?: string };
 
@@ -59,8 +48,6 @@ const github = githubProp === false ? undefined : (githubProp ?? (config.github 
 const fromConfig = ctaProp === undefined && config.cta ? { ...config.cta, href: config.link(config.cta.href) } : undefined;
 const cta = ctaProp === false ? undefined : (ctaProp ?? fromConfig);
 
-// Config hrefs are site paths: base them for the link, match them without the base.
-// Prop hrefs are used as given; they match with or without the base.
 const based = linksProp === undefined;
 const matches = (item: Pick<NavItem, "href" | "match">) => config.isCurrent(item, currentPath) || isCurrent(item, currentPath, "/");
 const resolve = (href: string | undefined) => (href && based ? config.link(href) : href);
@@ -150,7 +137,6 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
 }
 
 <style is:global>
-  /* Sticky headers publish their height, so anchors and sticky pieces clear them: var(--nav-h, 0px). */
   :root:has([data-slot="nav-bar"][data-sticky]) {
     --nav-h: 3.5rem;
   }
@@ -162,7 +148,6 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
 <script>
   import { onPage } from "@hmziq/brand-core/page";
 
-  // Delegated on document, so it survives view transitions.
   const timers = new WeakMap<HTMLElement, number>();
   const hovered = new WeakMap<HTMLElement, number>();
 
@@ -211,6 +196,21 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
     timers.set(item, window.setTimeout(() => setOpen(item, false), 150));
   });
 
+  function dismissAnnouncement(target: Element | null) {
+    const dismiss = target?.closest("[data-nav-bar-dismiss]");
+    const strip = dismiss?.closest<HTMLElement>("[data-slot='nav-bar-announcement']");
+    if (!strip) return;
+    strip.hidden = true;
+    try {
+      localStorage.setItem(strip.dataset.key ?? "", strip.dataset.text ?? "");
+    } catch {}
+  }
+
+  function closeNavPhone(target: Element | null) {
+    const phone = target?.closest("[data-nav-bar-phone]") ?? null;
+    closePhone(target?.closest("a[data-nav-bar-link]") ? null : phone);
+  }
+
   document.addEventListener("click", (event) => {
     const target = event.target as Element | null;
     const trigger = target?.closest<HTMLElement>("[data-nav-bar-trigger]");
@@ -220,18 +220,8 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
       return;
     }
     if (!target?.closest("[data-slot='navigation-menu-content']")) closeAll();
-
-    const dismiss = target?.closest("[data-nav-bar-dismiss]");
-    const strip = dismiss?.closest<HTMLElement>("[data-slot='nav-bar-announcement']");
-    if (strip) {
-      strip.hidden = true;
-      try {
-        localStorage.setItem(strip.dataset.key ?? "", strip.dataset.text ?? "");
-      } catch {}
-    }
-
-    const phone = target?.closest("[data-nav-bar-phone]") ?? null;
-    closePhone(target?.closest("a[data-nav-bar-link]") ? null : phone);
+    dismissAnnouncement(target);
+    closeNavPhone(target);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -249,7 +239,6 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
     if (item && !item.contains(event.relatedTarget as Node | null) && triggerOf(item)?.getAttribute("aria-expanded") === "true") setOpen(item, false);
   });
 
-  // A closed announcement stays closed for the same text, on every page.
   onPage(() => {
     for (const strip of document.querySelectorAll<HTMLElement>("[data-slot='nav-bar-announcement']")) {
       try {

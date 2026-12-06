@@ -12,14 +12,6 @@ import typescript from "shiki/langs/typescript.mjs"
 import { brandCode } from "../code-theme.ts"
 import { el, text } from "./hast.ts"
 
-/*
- * Fenced code as the CodeBlock markup, highlighted at build time with core's Shiki theme.
- * The fence's meta `title="…"` becomes the file label; the fence's language is the block's.
- * Languages beyond the six built in come from `langs`, e.g. `codeMeta({ langs: [yaml] })`.
- * The copy button is left out: a kit adds it over `div[data-slot=code-block]`. Pre blocks that
- * are not Markdown fences are left alone. Turn the host's own highlighter off.
- */
-
 const blockClass = "relative overflow-hidden rounded-card border"
 const barClass = "flex h-10 items-center justify-between gap-4 border-b pr-2 pl-4"
 const preClass =
@@ -38,7 +30,6 @@ function titleOf(meta: string | undefined): string | undefined {
 
 type Token = { content: string; color?: string }
 
-/** The lines of a block as tokens, unhighlighted when the language can't be highlighted. */
 function tokenize(highlighter: HighlighterCore, code: string, lang: string | undefined): Token[][] {
   if (lang && lang !== "text") {
     try {

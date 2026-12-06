@@ -87,8 +87,6 @@ describe("callout", () => {
   })
 
   it("drops a hard break ending the marker line, so the body starts clean", async () => {
-    // `\u0020\u0020` are the two trailing spaces that make the break; the
-    // backslash line is the other spelling of the same break.
     const spaces = await render("> [!TIP] Title\u0020\u0020\n> Body line.\n")
     const backslash = await render("> [!TIP] Title\\\n> Body line.\n")
     for (const html of [spaces, backslash]) {

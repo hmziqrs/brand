@@ -9,7 +9,6 @@
 	import type { Icon } from "$brand/blocks/app/shell/types.js";
 
 	let {
-		/** Defaults to Inbox. */
 		icon,
 		art = "icon",
 		seed = "sightline",

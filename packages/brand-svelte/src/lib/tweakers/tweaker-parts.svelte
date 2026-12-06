@@ -60,11 +60,9 @@
 	import { Textarea } from "$brand/ui/textarea/index.js";
 
 	let {
-		/** Download file name, without .json. */
 		name,
 		settings,
 		code,
-		/** Returns the problem text, or nothing when the settings loaded. */
 		onLoad,
 	}: {
 		name: string;
@@ -109,8 +107,6 @@
 
 {#snippet Setting({ label, value, min, max, step, format, onChange }: SettingProps)}
 	{@const id = nextId()}
-	<!-- Upstream: Bits UI snaps off-step values at mount and reports the snap as a
-	     change, so the slider takes the aligned value while the setting keeps the raw one. -->
 	{@const decimals = (String(step).split(".")[1] ?? "").length}
 	{@const shown = Number((min + Math.ceil((value - min) / step - 0.5) * step).toFixed(decimals))}
 	<div class="flex flex-col gap-3">
@@ -125,7 +121,6 @@
 {#snippet ColorSetting({ label, value, options, onChange }: ColorSettingProps)}
 	{@const id = nextId()}
 	{@const custom = !options.includes(value)}
-	<!-- The picker only takes #rrggbb, so it starts from whatever the current color looks like. -->
 	{@const start = custom && /^#[0-9a-f]{6}$/i.test(value) ? value : toHex(paint(value))}
 	<div class="flex flex-col gap-3">
 		<div class="flex items-baseline justify-between gap-4 text-sm">

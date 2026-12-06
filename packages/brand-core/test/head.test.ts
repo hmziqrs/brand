@@ -1,8 +1,14 @@
 import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
+
 import { describe, expect, it } from "vitest"
 import { feedList, headTags, imageType, themeColors, twitterHandle, type HeadContext, type HeadSite, type HeadTag } from "../src/head"
 import { blogPosting } from "../src/structured-data"
+
+const must = <T>(value: T | null | undefined): T => {
+  if (value == null) throw new Error("Missing test value")
+  return value
+}
 
 const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
 
@@ -109,7 +115,7 @@ describe("headTags", () => {
     expect(value(t, "twitter:card")).toBe("summary_large_image")
     expect(value(t, "twitter:site")).toBe("@hmziqrs")
     expect(value(t, "twitter:image")).toBe("https://blog.hmziq.rs/notes/og-x.png")
-    expect(t.at(-1)!.attrs).toEqual({ rel: "alternate", type: "application/atom+xml", title: "Blog", href: "https://blog.hmziq.rs/notes/atom.xml" })
+    expect(must(t.at(-1)).attrs).toEqual({ rel: "alternate", type: "application/atom+xml", title: "Blog", href: "https://blog.hmziq.rs/notes/atom.xml" })
     expect(out.jsonLd).toEqual([])
   })
 
@@ -141,10 +147,8 @@ describe("headTags", () => {
     expect(values(t, "article:author")).toEqual(["https://hmziq.rs"])
     expect(value(t, "article:section")).toBe("Rust")
     expect(values(t, "article:tag")).toEqual(["rust", "gpui"])
-    // Page images are used as given, not based again.
     expect(value(t, "og:image")).toBe("https://blog.hmziq.rs/notes/hello/cover.jpg")
     expect(value(t, "og:image:type")).toBe("image/jpeg")
-    // The page image wins over the site's X image.
     expect(value(t, "twitter:image")).toBe("https://blog.hmziq.rs/notes/hello/cover.jpg")
     expect(value(t, "twitter:creator")).toBe("@someone")
     expect(value(t, "twitter:site")).toBe("@hmziqrs")
@@ -176,9 +180,9 @@ describe("headTags", () => {
   it("keeps a custom canonical and robots, skips the light favicon swap when the pack has none", () => {
     const out = headTags({ title: "A", canonical: "https://other.test/a", robots: "index, nofollow", xImage: false }, site, { ...ctx, base: "/", icons: { light: false } })
     const t = out.tags
-    expect(t.find((x) => x.attrs.rel === "canonical")!.attrs.href).toBe("https://other.test/a")
+    expect(must(t.find((x) => x.attrs.rel === "canonical")).attrs.href).toBe("https://other.test/a")
     expect(value(t, "robots")).toBe("index, nofollow")
-    expect(t.find((x) => x.attrs.rel === "icon")!.attrs).toEqual({ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" })
+    expect(must(t.find((x) => x.attrs.rel === "icon")).attrs).toEqual({ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" })
     expect(value(t, "og:image")).toBe("https://blog.hmziq.rs/og.png")
     expect(value(t, "twitter:image")).toBeUndefined()
     expect(value(t, "twitter:card")).toBe("summary")

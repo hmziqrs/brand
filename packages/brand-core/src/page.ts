@@ -1,23 +1,8 @@
-// Page lifecycle for kit scripts, with or without Astro's ClientRouter.
-//
-// Rule: element wiring, observers and timers go through onPage or mountEach.
-// Never `run(); document.addEventListener("astro:page-load", run)`: that runs twice
-// on the first page and never cleans up. Top-level delegated `document` listeners
-// need neither.
-
-/** Runs before the page is swapped out. `next` is the incoming document during a ClientRouter swap. */
 export type PageCleanup = (next?: Document) => void
 export type PageSetup = () => PageCleanup | void
 
 const PERSIST = "data-astro-transition-persist"
 
-/**
- * Run `setup` once for every page: now (or on DOMContentLoaded while the page is
- * still parsing), then after each ClientRouter swap on `astro:after-swap` or
- * `astro:page-load`, whichever comes first, never twice for one page. The cleanup
- * it returns runs on `astro:before-swap`. Returns a disposer that removes the
- * listeners and runs a pending cleanup.
- */
 export function onPage(setup: PageSetup): () => void {
   if (typeof document === "undefined") return () => {}
   let active = false
@@ -63,7 +48,6 @@ function settle(run: () => void): void {
   }
 }
 
-/** True when `el` sits in a transition:persist element that the incoming document keeps. */
 function persists(el: Element, next: Document | undefined): boolean {
   if (!next) return false
   const holder = el.closest(`[${PERSIST}]`)
@@ -76,12 +60,6 @@ function persists(el: Element, next: Document | undefined): boolean {
   return false
 }
 
-/**
- * Mount every element matching `selector` once per page. Each element is mounted
- * at most once while it stays on the page; its cleanup runs on swap unless the
- * element lives in a `transition:persist` element the next page keeps, in which
- * case it stays mounted. Returns a disposer that unmounts everything.
- */
 export function mountEach<E extends Element = HTMLElement>(selector: string, mount: (el: E) => (() => void) | void): () => void {
   const mounted = new Map<Element, (() => void) | void>()
 
@@ -98,7 +76,7 @@ export function mountEach<E extends Element = HTMLElement>(selector: string, mou
       if (!mounted.has(el)) settle(() => mounted.set(el, mount(el)))
     }
     return (next) => {
-      for (const el of [...mounted.keys()]) {
+      for (const el of Array.from(mounted.keys())) {
         if (!persists(el, next)) unmount(el)
       }
     }
@@ -106,6 +84,6 @@ export function mountEach<E extends Element = HTMLElement>(selector: string, mou
 
   return () => {
     dispose()
-    for (const el of [...mounted.keys()]) unmount(el)
+    for (const el of Array.from(mounted.keys())) unmount(el)
   }
 }

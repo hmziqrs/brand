@@ -13,7 +13,6 @@ type Props = Omit<
 
 const { image, loading = "lazy", fetchpriority, sizes, width = image.width, height = image.height, class: className, ...rest } = Astro.props;
 
-/** Line art is drawn for dark pages: invert it on light ones, leave it in dark. */
 const cls = cn(image.lineArt && "invert dark:invert-0", className);
 const src = image.src;
 ---

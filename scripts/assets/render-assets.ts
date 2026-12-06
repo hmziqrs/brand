@@ -1,17 +1,10 @@
-// Renders generated assets into each target's exports/ folder, plus the manifest check:assets verifies.
-//
-//   bun run render-assets                  every target
-//   bun run render-assets --only test-card one target
-//   bun run render-assets --name "Paperplane" --symbol Pp --out <folder>
-//                                       an icon pack for a name outside the roster
-//
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 
 import { color, inBand, readTheme, svgPaint, toHex } from "../../packages/brand-core/src/color.ts"
 import { hmziqSites as family } from "../../packages/brand-core/src/presets/hmziq.ts"
-import { publicCopies, exportFiles, exportsDir, fileEntry, manifestPath, rendererVersions, root, targetDigest, targets } from "./assets-lib.ts"
-import { packFiles } from "../../assets/logos/source/pack.ts"
+import { publicCopies, exportFiles, exportsDir, fileEntry, manifestPath, rendererVersions, root, targetDigest, targets, type RenderCtx } from "./assets-lib.ts"
+import { packFiles, type FullCtx } from "../../assets/logos/source/pack.ts"
 import { settings as logosSettings } from "../../assets/logos/source/settings.ts"
 
 type OutlinePath = { toPathData(decimalPlaces: number): string; getBoundingBox(): { x1: number; y1: number; x2: number; y2: number } }
@@ -35,7 +28,6 @@ const theme = readTheme(readFileSync(join(root, "packages/brand-core/theme.css")
 const fontsDir = join(root, "assets/fonts")
 const logosFontFiles: string[] = logosSettings.fonts.map((name) => join(fontsDir, name))
 
-// --name/--symbol/--out: one icon pack for a name outside the roster; committed exports are not re-rendered.
 const packName = arg("name")
 const packSymbol = arg("symbol")
 const packOut = arg("out")
@@ -50,7 +42,7 @@ if (packName !== undefined || packSymbol !== undefined || packOut !== undefined)
     process.exit(1)
   }
   const files = await packFiles(
-    { theme, color, svgPaint, toHex, Resvg: (await import("@resvg/resvg-js")).Resvg, outlineFont: outlineFont(logosFontFiles[0]), pngToIco, fontFiles: logosFontFiles },
+    { theme, color, svgPaint, toHex, Resvg: (await import("@resvg/resvg-js")).Resvg as unknown as FullCtx["Resvg"], outlineFont: outlineFont(logosFontFiles[0]), pngToIco, fontFiles: logosFontFiles },
     { name: packName, symbol: packSymbol },
   )
   mkdirSync(packOut, { recursive: true })
@@ -68,7 +60,6 @@ if (!selected.length) {
   process.exit(1)
 }
 
-/** Removes a folder's empty subfolders, deepest first. Never the folder itself. */
 function pruneEmptyFolders(dir: string): void {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue
@@ -78,7 +69,6 @@ function pruneEmptyFolders(dir: string): void {
   }
 }
 
-// --emit <folder>: render selected targets into a caller folder. Writes no manifest, syncs no public copy.
 const emitDir = arg("emit")
 
 for (const target of selected) {
@@ -88,7 +78,7 @@ for (const target of selected) {
     inBand,
     svgPaint,
     toHex,
-    Resvg: (await import("@resvg/resvg-js")).Resvg,
+    Resvg: (await import("@resvg/resvg-js")).Resvg as unknown as RenderCtx["Resvg"],
     outlineFont: outlineFont(join(fontsDir, target.settings.fonts[0])),
     outlineFonts: outlineFonts(target.settings.fonts),
     pngToIco,
@@ -140,7 +130,6 @@ for (const target of selected) {
   console.log(`rendered ${target.id}: ${entries.map((e) => `${e.path} (${e.bytes} bytes)`).join(", ")}`)
 }
 
-// --emit runs never touch the public copies.
 if (!emitDir) for (const copy of publicCopies) {
   for (const file of copy.files) {
     const from = join(root, copy.from, file)

@@ -12,7 +12,7 @@
 {#snippet photo()}
 	<img
 		src="https://images.unsplash.com/photo-1576075796033-848c2a5f3696?w=800&dpr=2&q=80"
-		alt="Photo by Alvaro Pinot"
+		alt="Shot by Alvaro Pinot"
 		class="absolute inset-0 size-full rounded-control object-cover"
 	/>
 {/snippet}

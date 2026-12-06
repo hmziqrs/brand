@@ -18,7 +18,6 @@
 		class: className,
 	}: Omit<NotificationListProps, "items"> & {
 		items: Notice[];
-		/** Called with the ids marked as read. */
 		onread?: (ids: string[]) => void;
 		class?: string;
 	} = $props();

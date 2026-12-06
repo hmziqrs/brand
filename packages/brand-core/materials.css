@@ -1,6 +1,3 @@
-/* Metal drawn into shapes (rings, gauges): a floor under the material keeps its dark or light
-   patches readable on either page color. Put data-material-sheet on the masked group. */
-
 [data-material-sheet] {
   isolation: isolate;
 }

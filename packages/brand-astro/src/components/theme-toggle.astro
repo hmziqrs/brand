@@ -1,9 +1,4 @@
 ---
-/*
- * Switches between dark and light. The theme runtime (ThemeInit) keeps
- * aria-pressed in step on every [data-theme-toggle]; one delegated click
- * listener calls toggleTheme(). Feedback is color only.
- */
 import type { HTMLAttributes } from "astro/types";
 import { Moon, Sun } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
@@ -33,7 +28,6 @@ const pressed = site.theme.default !== "light";
 <script>
   import { toggleTheme } from "@hmziq/brand-core/theme";
 
-  // Delegated on document, so it covers every toggle on every page, with or without ClientRouter.
   document.addEventListener("click", (event) => {
     const toggle = (event.target as Element | null)?.closest?.("[data-theme-toggle]");
     if (toggle) toggleTheme();

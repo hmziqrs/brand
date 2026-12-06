@@ -5,30 +5,26 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 	import type { FormActionsProps } from "@hmziq/brand-core/props";
-	import type { Snippet } from "svelte";
+	import { untrack, type Snippet } from "svelte";
 
 	let {
 		dirty,
 		pending,
 		saved = false,
 		error,
-		/** Receives `pending` as `disabled`, so Cancel holds still during a save. */
 		cancel,
 		submitLabel = "Save changes",
 		form,
 		class: className,
 	}: FormActionsProps & { cancel?: Snippet<[disabled: boolean]>; class?: string } = $props();
 
-	// Effects run in the browser only: the server render (and a page with no JavaScript) keeps Save
-	// enabled, and hydration disables it when the form is clean. An error keeps it enabled.
 	let inBrowser = $state(false);
 	$effect(() => {
 		inBrowser = true;
 	});
 	const saveDisabled = $derived(pending || (!error && inBrowser && !dirty));
 
-	// "Saved" starts from the prop so the server render (and a page with no JavaScript) shows it too.
-	let savedVisible = $state(saved);
+	let savedVisible = $state(untrack(() => saved));
 	$effect(() => {
 		if (!saved) {
 			savedVisible = false;

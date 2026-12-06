@@ -59,7 +59,7 @@ describe("glyphs and labels", () => {
 		expect(x.kind).toBe("logo")
 		if (x.kind === "logo") {
 			expect(x.path.length).toBeGreaterThan(20)
-			expect(x.size).toBe("size-3.5")
+			expect(x.size).toBe("size-glyph")
 		}
 		expect(socialIcon("mail")).toEqual({ kind: "line", icon: "mail", size: "size-4" })
 		expect(socialIcon("rss")).toEqual({ kind: "line", icon: "rss", size: "size-4" })

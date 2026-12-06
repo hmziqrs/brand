@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { relativeDate } from "../src/app/format"
+import { formatDate as formatDateFromApp, relativeDate } from "../src/app/format"
 import { formatDate, isoDate } from "../src/format"
 import { dateLabel } from "../src/changelog"
-import { formatDate as formatDateFromApp } from "../src/app/format"
 
 const now = new Date("2026-10-01T12:00:00Z")
 
@@ -26,7 +25,6 @@ describe("relativeDate", () => {
 	})
 
 	it("counts whole months, then years", () => {
-		// 1 June to 1 October is four months; 1 March 2025 is a year and a half.
 		expect(relativeDate("2026-06-01", now)).toBe("4 months ago")
 		expect(relativeDate("2026-08-15", now)).toBe("1 month ago")
 		expect(relativeDate("2025-03-01", now)).toBe("1 year ago")
@@ -82,7 +80,6 @@ describe("isoDate", () => {
 })
 
 describe("dateLabel on formatDate", () => {
-	// The label before it moved onto formatDate, kept here to prove the output did not change.
 	const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 	const before = (iso: string) => {
 		const [y, m, d] = iso.split("-")

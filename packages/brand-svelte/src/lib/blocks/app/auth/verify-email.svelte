@@ -19,15 +19,13 @@
 	}: VerifyEmailProps & { result?: FormResult; class?: string } = $props();
 
 	let code = $state("");
-	let root = $state<HTMLDivElement>(null!);
-	let notice = $state<HTMLDivElement>(null!);
+	let root = $state<HTMLDivElement | null>(null);
+	let notice = $state<HTMLDivElement | null>(null);
 
 	const busy = $derived(pending || status === "verifying");
 
 	let inBrowser = $state(false);
 	let remaining = $state(0);
-	// The countdown runs in the browser only, so the server render (and a page with no JavaScript)
-	// keeps the button usable.
 	$effect(() => {
 		inBrowser = true;
 		if (!resendAfter) return;
@@ -37,15 +35,13 @@
 	});
 	const counting = $derived(inBrowser && remaining > 0);
 
-	// Focus, in the browser only: the code field on load, the InputOTP's transparent input. A form
-	// error clears the code and takes focus in the Notice, so screen readers read what went wrong.
 	$effect(() => {
 		if (result && !result.field) {
 			code = "";
 			notice?.focus();
 			return;
 		}
-		root.querySelector<HTMLElement>("input")?.focus();
+		root?.querySelector<HTMLElement>("input")?.focus();
 	});
 </script>
 
@@ -85,7 +81,7 @@
 					bind:value={code}
 					disabled={busy}
 					aria-invalid={result && !result.field ? true : undefined}
-					onComplete={() => root.closest("form")?.requestSubmit()}
+					onComplete={() => root?.closest("form")?.requestSubmit()}
 				>
 					{#snippet children({ cells })}
 						<InputOTPGroup>

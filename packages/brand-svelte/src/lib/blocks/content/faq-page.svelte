@@ -7,7 +7,7 @@
 	import { faqCount, faqMatches, faqNeedle, faqNumber, faqTopics } from '@hmziq/brand-core/faq-search';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { siGithub } from 'simple-icons';
-	import { cn } from '$brand/utils.js';
+	import { cn, delegateClicks } from '$brand/utils.js';
 	import Section from '$brand/blocks/site/section.svelte';
 	import ButtonLink from '$brand/blocks/site/button-link.svelte';
 	import SearchBox from '$brand/blocks/site/search-box.svelte';
@@ -40,8 +40,7 @@
 	});
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div data-slot="faq-page" class={cn('flex flex-col gap-16 md:gap-24', className)} onclick={(e) => inPage(e, top)}>
+<div data-slot="faq-page" class={cn('flex flex-col gap-16 md:gap-24', className)} {@attach delegateClicks((e) => inPage(e, top))}>
 	<Section>
 		<div class="flex flex-col gap-6">
 			<h1 class={cn("max-w-[14ch]", type.title)}>{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>

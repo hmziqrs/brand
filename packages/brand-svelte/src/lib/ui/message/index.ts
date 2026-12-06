@@ -13,7 +13,6 @@ export {
 	Header,
 	Footer,
 	type MessageAlign,
-	//
 	Root as Message,
 	Group as MessageGroup,
 	Avatar as MessageAvatar,

@@ -1,9 +1,15 @@
 import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
+
 import { describe, expect, it } from "vitest"
 import { color, readTheme, toHex } from "../src/color"
 import { heroPicture, motionPeriod, ringFrames, type RingPalette } from "../src/motion/frame"
 import { ringMoves, ringPresets } from "../src/motion/rings"
+
+const must = <T>(value: T | null | undefined): T => {
+  if (value == null) throw new Error("Missing test value")
+  return value
+}
 
 const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
 const theme = readTheme(themeCss)
@@ -71,7 +77,7 @@ describe("ringFrames", () => {
     const accent = picture.list.findIndex((a) => a.accent)
     const arc = picture.list[accent]
     const { moves } = ringMoves(motion, picture.list, "hmziq")
-    const vars = moves[accent].circle!.vars
+    const vars = must(moves[accent].circle).vars
     const [drawn, gap] = arc.dash.split(" ").map(Number)
     const c = 2 * Math.PI * arc.r
     const at = (t: number) => ringFrames(picture.list, motion, "hmziq", palette, t)[accent]
@@ -80,7 +86,7 @@ describe("ringFrames", () => {
     expect(at(8).dash).toBe(vars["--dash-to"])
     expect(Number(at(4).dash.split(" ")[0])).toBeCloseTo(drawn + (c * 0.08) / 2, 1)
     expect(at(16).dash).toBe(`${drawn.toFixed(2)} ${gap.toFixed(2)}`)
-    expect(at(8).dotRotate).toBeCloseTo(Number(moves[accent].dot!.vars["--shift"].replace("deg", "")), 6)
+    expect(at(8).dotRotate).toBeCloseTo(Number(must(moves[accent].dot).vars["--shift"].replace("deg", "")), 6)
     expect(at(0).dotRotate).toBe(0)
   })
 
@@ -89,7 +95,7 @@ describe("ringFrames", () => {
     const accent = picture.list.findIndex((a) => a.accent)
     const innermost = 0 === accent ? 1 : 0
     const { moves } = ringMoves(motion, picture.list, "hmziq")
-    expect(seconds(moves[innermost].circle!.vars["--delay"])).toBe(0)
+    expect(seconds(must(moves[innermost].circle).vars["--delay"])).toBe(0)
     const alpha = (t: number, ring = innermost) => ringFrames(picture.list, motion, "hmziq", palette, t)[ring].stroke.alpha
     const rgb = (t: number) => toHex(ringFrames(picture.list, motion, "hmziq", palette, t)[innermost].stroke.rgb)
     expect(alpha(0)).toBeCloseTo(0.22, 5)
@@ -104,17 +110,17 @@ describe("ringFrames", () => {
     const { moves } = ringMoves(motion, picture.list, "hmziq")
     const picked = moves.findIndex((m) => m.ring?.kind === "dial")
     expect(picked).toBeGreaterThanOrEqual(0)
-    const vars = moves[picked].ring!.vars
+    const vars = must(moves[picked].ring).vars
     const delay = seconds(vars["--delay"])
     const step = Number(vars["--step"].replace("deg", ""))
-    expect(Math.abs(step)).toBeGreaterThanOrEqual(18) // 24 × 0.75
-    expect(Math.abs(step)).toBeLessThanOrEqual(30) // 24 × 1.25
+    expect(Math.abs(step)).toBeGreaterThanOrEqual(18)
+    expect(Math.abs(step)).toBeLessThanOrEqual(30)
     const at = (t: number) => ringFrames(picture.list, motion, "hmziq", palette, t)[picked].ringRotate
     expect(at(delay)).toBe(0)
     expect(at(delay + 1)).not.toBe(0)
     expect(Math.abs(at(delay + 1))).toBeLessThan(Math.abs(step))
-    expect(at(delay + 2)).toBeCloseTo(step, 6) // 5% of the 40s cycle
-    expect(at(delay + 20)).toBeCloseTo(step, 6) // held to half the cycle
+    expect(at(delay + 2)).toBeCloseTo(step, 6)
+    expect(at(delay + 20)).toBeCloseTo(step, 6)
     expect(at(delay + 22)).toBeCloseTo(0, 6)
   })
 })
@@ -140,10 +146,9 @@ describe("motionPeriod", () => {
 
   it("makes a seam: the period ends where it began, one frame earlier doesn't", () => {
     const motion = { orange: { kind: "turn" as const, seconds: 6 }, gray: { kind: "ripple" as const, every: 3, cross: 1.2 } }
-    const period = motionPeriod(list, motion, "blog")!
+    const period = must(motionPeriod(list, motion, "blog"))
     expect(period).toBe(6)
     expect(ringFrames(list, motion, "blog", palette, period)).toEqual(ringFrames(list, motion, "blog", palette, 0))
-    // The last frame of a loop is one frame before the first, never a copy of it.
     expect(ringFrames(list, motion, "blog", palette, period - 1 / fps)).not.toEqual(ringFrames(list, motion, "blog", palette, 0))
   })
 })

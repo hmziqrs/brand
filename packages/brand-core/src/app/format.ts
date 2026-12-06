@@ -1,17 +1,9 @@
-/**
- * Short relative date words ("3 days ago", "Yesterday"), written by hand rather than via Intl so
- * every runtime prints the same words. Days, months and years count calendar dates, not the clock.
- */
-
 function calendarDays(iso: Date, now: Date): number {
 	const asUtc = Date.UTC(iso.getUTCFullYear(), iso.getUTCMonth(), iso.getUTCDate());
 	const nowUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
 	return Math.round((nowUtc - asUtc) / 86_400_000);
 }
 
-/** Whole calendar months between two dates, negative when `iso` is ahead.
- * A month counts once its day has passed: 10 March to 9 October is six
- * months, to 10 October seven. */
 function calendarMonths(iso: Date, now: Date): number {
 	const months = (now.getUTCFullYear() - iso.getUTCFullYear()) * 12 + (now.getUTCMonth() - iso.getUTCMonth());
 	return now.getUTCDate() < iso.getUTCDate() ? months - 1 : months;
@@ -30,8 +22,6 @@ export function relativeDate(iso: string, now: Date = new Date()): string {
 	const minutes = Math.floor(Math.abs(elapsed) / 60_000);
 	if (minutes < 60) return forward ? `in ${count(minutes, "minute")}` : `${count(minutes, "minute")} ago`;
 
-	// Hours only while the two dates share a calendar day; from there on the
-	// calendar decides, so late evenings roll over to "Yesterday".
 	const days = calendarDays(date, now);
 	if (days === 0) {
 		const hours = Math.floor(Math.abs(elapsed) / 3_600_000);

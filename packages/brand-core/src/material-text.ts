@@ -1,6 +1,5 @@
-import { shaderLooks } from "./shaders/catalog.ts";
+import { normalizeShaderRecipe, shaderLooks } from "./shaders/catalog.ts";
 import type { ShaderHandle, ShaderRenderOptions } from "./shaders/renderer.ts";
-import { normalizeShaderRecipe } from "./shaders/catalog.ts";
 import { logoColors, paint } from "./logo.ts";
 
 export type MaterialTextLook = {
@@ -49,25 +48,59 @@ export const materialTextDefaults: MaterialTextLook = {
   stroke: 0, speed: 1, time: 0, seed: -1, animated: true,
 };
 
+const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
+
+function asText(value: unknown): string | undefined {
+  return typeof value === "string" ? value.slice(0, 512) : undefined;
+}
+
+function asMaterial(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  return materialTextMaterials.some(item => item.value === value) ? value : undefined;
+}
+
+function asFont(value: unknown): MaterialTextLook["font"] | undefined {
+  return value === "sans" || value === "mono" ? value : undefined;
+}
+
+function asAlign(value: unknown): MaterialTextLook["align"] | undefined {
+  return value === "left" || value === "center" || value === "right" ? value : undefined;
+}
+
+function isTint(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  if ((logoColors as readonly string[]).includes(value)) return true;
+  if (/^#(?:[a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(value)) return true;
+  if (typeof CSS !== "undefined") return CSS.supports("color", value);
+  return /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([a-z0-9.,%/ +-]*\)$/i.test(value);
+}
+
+function numberValue(key: MaterialTextNumber, value: unknown): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
+  const { min, max } = materialTextRanges[key];
+  return Math.min(max, Math.max(min, value));
+}
+
+function assign<K extends keyof MaterialTextLook>(next: MaterialTextLook, key: K, value: MaterialTextLook[K] | undefined): boolean {
+  if (value === undefined) return false;
+  next[key] = value;
+  return true;
+}
+
 export function normalizeMaterialText(value: unknown, base: MaterialTextLook = materialTextDefaults): MaterialTextLook {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Paste material text settings.");
-  const source = ("materialText" in value ? value.materialText : value) as Record<string, unknown>;
-  if (!source || typeof source !== "object" || Array.isArray(source)) throw new Error("Paste material text settings.");
+  if (!isRecord(value)) throw new Error("Paste material text settings.");
+  const source = isRecord(value.materialText) ? value.materialText : value;
   const next = { ...base };
   let found = false;
   for (const key of Object.keys(materialTextRanges) as MaterialTextNumber[]) {
-    const number = source[key];
-    if (typeof number !== "number" || !Number.isFinite(number)) continue;
-    const { min, max } = materialTextRanges[key];
-    next[key] = Math.min(max, Math.max(min, number));
-    found = true;
+    if (assign(next, key, numberValue(key, source[key]))) found = true;
   }
-  if (typeof source.text === "string") { next.text = source.text.slice(0, 512); found = true; }
-  if (typeof source.material === "string" && materialTextMaterials.some(item => item.value === source.material)) { next.material = source.material; found = true; }
-  if (source.font === "sans" || source.font === "mono") { next.font = source.font; found = true; }
-  if (source.align === "left" || source.align === "center" || source.align === "right") { next.align = source.align; found = true; }
-  if (typeof source.animated === "boolean") { next.animated = source.animated; found = true; }
-  if (typeof source.tint === "string" && ((logoColors as readonly string[]).includes(source.tint) || /^#(?:[a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(source.tint) || (typeof CSS !== "undefined" ? CSS.supports("color", source.tint) : /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([a-z0-9.,%/ +\-]*\)$/i.test(source.tint)))) { next.tint = source.tint; found = true; }
+  if (assign(next, "text", asText(source.text))) found = true;
+  if (assign(next, "material", asMaterial(source.material))) found = true;
+  if (assign(next, "font", asFont(source.font))) found = true;
+  if (assign(next, "align", asAlign(source.align))) found = true;
+  if (assign(next, "animated", typeof source.animated === "boolean" ? source.animated : undefined)) found = true;
+  if (assign(next, "tint", isTint(source.tint) ? source.tint : undefined)) found = true;
   if (!found) throw new Error("No recognized material text settings. Copy from the Settings tab.");
   return next;
 }
@@ -91,18 +124,78 @@ export function materialTextRecipe(look: MaterialTextLook) {
   });
 }
 
+type MaskLine = { text: string; x: number; top: number; baseline: number };
+
+function collectLines(node: Node, text: string, bounds: DOMRect, descent: number): MaskLine[] {
+  const range = document.createRange();
+  const lines: MaskLine[] = [];
+  for (let i = 0; i < text.length;) {
+    const point = text.codePointAt(i);
+    if (point === undefined) break;
+    const character = String.fromCodePoint(point);
+    range.setStart(node, i);
+    range.setEnd(node, i + character.length);
+    const rect = range.getBoundingClientRect();
+    i += character.length;
+    if (character === "\n" || !rect.height) continue;
+    const line = lines.find(item => Math.abs(item.top - rect.top) < 1);
+    if (line) {
+      line.text += character;
+      line.x = Math.min(line.x, rect.left - bounds.left);
+    } else {
+      lines.push({ text: character, x: rect.left - bounds.left, top: rect.top, baseline: rect.bottom - bounds.top - descent });
+    }
+  }
+  return lines;
+}
+
+type MaskPaint = {
+  context: CanvasRenderingContext2D;
+  node: Node;
+  text: string;
+  style: CSSStyleDeclaration;
+  lines: MaskLine[];
+  bounds: DOMRect;
+  descent: number;
+}
+
+function paintMask({ context, node, text, style, lines, bounds, descent }: MaskPaint) {
+  if (typeof (context as Partial<CanvasRenderingContext2D>).letterSpacing !== "string") {
+    paintLetters(context, node, text, bounds, descent);
+    return;
+  }
+  context.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
+  for (const line of lines) context.fillText(line.text, line.x, line.baseline);
+}
+
+function paintLetters(context: CanvasRenderingContext2D, node: Node, text: string, bounds: DOMRect, descent: number) {
+  const range = document.createRange();
+  for (let i = 0; i < text.length; i++) {
+    range.setStart(node, i);
+    range.setEnd(node, i + 1);
+    const rect = range.getBoundingClientRect();
+    if (text[i] !== "\n") context.fillText(text[i], rect.left - bounds.left, rect.bottom - bounds.top - descent);
+  }
+}
+
 export function mountMaterialText(root: HTMLElement) {
-  const label = root.querySelector<HTMLElement>(".material-text-label")!;
-  const surface = root.querySelector<HTMLElement>(".material-text-surface")!;
-  const canvas = root.querySelector<HTMLCanvasElement>("canvas")!;
+  const foundLabel = root.querySelector<HTMLElement>(".material-text-label");
+  const foundSurface = root.querySelector<HTMLElement>(".material-text-surface");
+  const foundCanvas = root.querySelector<HTMLCanvasElement>("canvas");
+  if (!foundLabel || !foundSurface || !foundCanvas) return () => {};
+  const label = foundLabel;
+  const surface = foundSurface;
+  const canvas = foundCanvas;
   const mask = document.createElement("canvas");
-  const context = mask.getContext("2d")!;
+  const foundContext = mask.getContext("2d");
+  if (!foundContext) return () => {};
+  const context = foundContext;
   const controller = new AbortController();
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   let handle: ShaderHandle | undefined;
   let started = false;
   let visible = false;
-  let look = normalizeMaterialText(JSON.parse(root.dataset.look!));
+  let look = normalizeMaterialText(JSON.parse(root.dataset.look ?? "null"));
   let maskFrame = 0;
   function options(): ShaderRenderOptions {
     return { recipe: materialTextRecipe(look), animated: look.animated && root.dataset.paused !== "true", quality: 1, output: 0, compare: -1 };
@@ -123,32 +216,11 @@ export function mountMaterialText(root: HTMLElement) {
     const style = getComputedStyle(label);
     context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     context.textBaseline = "alphabetic";
-    const metrics = context.measureText("Hg");
-    const descent = metrics.fontBoundingBoxDescent;
+    const descent = context.measureText("Hg").fontBoundingBoxDescent;
     const node = label.firstChild;
     const text = node.textContent ?? "";
-    const range = document.createRange();
-    const lines: { text: string; x: number; top: number; baseline: number }[] = [];
-    for (let i = 0; i < text.length;) {
-      const character = String.fromCodePoint(text.codePointAt(i)!);
-      range.setStart(node, i); range.setEnd(node, i + character.length);
-      const rect = range.getBoundingClientRect();
-      i += character.length;
-      if (character === "\n" || !rect.height) continue;
-      const line = lines.find(item => Math.abs(item.top - rect.top) < 1);
-      if (line) { line.text += character; line.x = Math.min(line.x, rect.left - bounds.left); }
-      else lines.push({ text: character, x: rect.left - bounds.left, top: rect.top, baseline: rect.bottom - bounds.top - descent });
-    }
-    if (typeof (context as Partial<CanvasRenderingContext2D>).letterSpacing === "string") {
-      context.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
-      for (const line of lines) context.fillText(line.text, line.x, line.baseline);
-    } else {
-      for (let i = 0; i < text.length; i++) {
-        range.setStart(node, i); range.setEnd(node, i + 1);
-        const rect = range.getBoundingClientRect();
-        if (text[i] !== "\n") context.fillText(text[i], rect.left - bounds.left, rect.bottom - bounds.top - descent);
-      }
-    }
+    const lines = collectLines(node, text, bounds, descent);
+    paintMask({ context, node, text, style, lines, bounds, descent });
     surface.style.maskImage = `url(${mask.toDataURL()})`;
     root.dataset.mask = "ready";
   }
@@ -184,8 +256,8 @@ export function mountMaterialText(root: HTMLElement) {
   const resize = new ResizeObserver(queueMask);
   const mutations = new MutationObserver(records => {
     if (records.some(record => record.attributeName === "data-look")) {
-      const next = normalizeMaterialText(JSON.parse(root.dataset.look!));
-      if (["text", "font", "size", "weight", "tracking", "lineHeight", "align"].some(key => next[key] !== look[key])) queueMask();
+      const next = normalizeMaterialText(JSON.parse(root.dataset.look ?? "null"));
+      if ((["text", "font", "size", "weight", "tracking", "lineHeight", "align"] as const).some(key => next[key] !== look[key])) queueMask();
       look = next;
     }
     update();

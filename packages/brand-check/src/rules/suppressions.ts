@@ -1,0 +1,57 @@
+import { blankComments } from "../classes.ts"
+import { normalizeComment, tokenizeComments, unseenSince } from "../comments.ts"
+import { lineAt } from "../files.ts"
+import { clip } from "./comments.ts"
+import type { Finding, GateContext } from "../types.ts"
+
+export const message = "suppressions are not honored here: fix the code, or add the path to scripts/brand-scopes.ts"
+
+const markers = [
+  "brand-check-ignore",
+  "neutral-ignore",
+  "svelte-ignore",
+  "eslint-disable",
+  "eslint-enable",
+  "oxlint-disable",
+  "oxlint-enable",
+  "@ts-ignore",
+  "@ts-expect-error",
+  "@ts-nocheck",
+  "prettier-ignore",
+  "biome-ignore",
+  "stylelint-disable",
+  "istanbul ignore",
+  "c8 ignore",
+  "v8 ignore",
+  "@vite-ignore",
+]
+const markupFile = /\.(?:astro|svelte|html|[jt]sx)$/
+const allowAttribute = /data-brand-allow\s*=/g
+
+function allowLines(file: string, source: string) {
+  if (!markupFile.test(file)) return []
+  const text = blankComments(file, source)
+  return [...text.matchAll(allowAttribute)].map((m) => {
+    const at = m.index ?? 0
+    const start = text.lastIndexOf("\n", at) + 1
+    const end = text.indexOf("\n", at)
+    return { line: lineAt(source, at), text: normalizeComment(text.slice(start, end < 0 ? text.length : end)) }
+  })
+}
+
+export function suppressions(file: string, source: string, context: GateContext): Finding[] {
+  const unseen = unseenSince(file, context.previous)
+  const found: Finding[] = []
+  for (const comment of tokenizeComments(file, source)) {
+    const text = normalizeComment(comment.text)
+    if (markers.some((marker) => text.includes(marker)) && unseen(text)) found.push({ rule: "suppressions", file, line: comment.line, message, snippet: clip(text) })
+  }
+  const before: Map<string, number> = new Map()
+  for (const { text } of context.previous === undefined ? [] : allowLines(file, context.previous)) before.set(text, (before.get(text) ?? 0) + 1)
+  for (const { line, text } of allowLines(file, source)) {
+    const left = before.get(text) ?? 0
+    if (left) before.set(text, left - 1)
+    else found.push({ rule: "suppressions", file, line, message, snippet: clip(text) })
+  }
+  return found
+}

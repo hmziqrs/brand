@@ -492,44 +492,49 @@ export class MessageScrollerController {
 			this.captureRestoreAnchor();
 			return;
 		}
-		if (previousCount === 0) {
-			if (this.applyDefaultScrollPosition()) {
-				this.captureRestoreAnchor();
-				return;
+		if (previousCount === 0) this.handleFirstContent(items);
+		else this.handleMoreContent(items, previousCount, previousFirst);
+		this.captureRestoreAnchor();
+	}
+
+	private handleFirstContent(items: ReturnType<typeof itemsOf>) {
+		if (this.applyDefaultScrollPosition()) {
+			this.captureRestoreAnchor();
+			return;
+		}
+		if (items.length > 0 && this.autoScroll && this.scrollToEnd({ behavior: "auto" })) {
+			this.captureRestoreAnchor();
+			return;
+		}
+		this.commitScrollState();
+		this.scheduleVisibility();
+	}
+
+	private handleMoreContent(items: ReturnType<typeof itemsOf>, previousCount: number, previousFirst: HTMLElement | null) {
+		const firstIndex = previousFirst ? items.indexOf(previousFirst) : -1;
+		if (this.preserveScrollOnPrepend && firstIndex > 0) {
+			this.restorePrependedScroll();
+		} else if (items.length > previousCount) {
+			const anchor = firstAnchorFrom(items, previousCount);
+			if (!anchor) {
+				this.settleContent();
+			} else if (this.autoScroll && this.mode === "following-bottom" && hasFurtherAnchor(items, previousCount)) {
+				this.scrollToEnd({ behavior: "auto" });
+			} else {
+				this.scrollToElement(anchor, { align: "start" }, true);
+				this.handledAnchors.add(anchor);
 			}
-			if (items.length > 0 && this.autoScroll && this.scrollToEnd({ behavior: "auto" })) {
-				this.captureRestoreAnchor();
-				return;
-			}
-			this.commitScrollState();
-			this.scheduleVisibility();
-		} else {
-			const firstIndex = previousFirst ? items.indexOf(previousFirst) : -1;
-			if (this.preserveScrollOnPrepend && firstIndex > 0) {
-				this.restorePrependedScroll();
-			} else if (items.length > previousCount) {
-				const anchor = firstAnchorFrom(items, previousCount);
-				if (!anchor) {
-					this.settleContent();
-				} else if (this.autoScroll && this.mode === "following-bottom" && hasFurtherAnchor(items, previousCount)) {
-					this.scrollToEnd({ behavior: "auto" });
-				} else {
-					this.scrollToElement(anchor, { align: "start" }, true);
-					this.handledAnchors.add(anchor);
-				}
-			} else if (items.length === previousCount) {
-				const anchor = anchorOutside(items, this.handledAnchors);
-				if (anchor) {
-					this.scrollToElement(anchor, { align: "start" }, true);
-					this.handledAnchors.add(anchor);
-				} else {
-					this.settleContent();
-				}
+		} else if (items.length === previousCount) {
+			const anchor = anchorOutside(items, this.handledAnchors);
+			if (anchor) {
+				this.scrollToElement(anchor, { align: "start" }, true);
+				this.handledAnchors.add(anchor);
 			} else {
 				this.settleContent();
 			}
+		} else {
+			this.settleContent();
 		}
-		this.captureRestoreAnchor();
 	}
 
 	private settleContent() {

@@ -2,9 +2,6 @@ import { getCollection } from "astro:content";
 import type { DocsPageData, DocsSiteData } from "@hmziq/brand-core/docs-reference";
 import { docsBlocks } from "./docs-blocks";
 
-/*
- * Menu groups in first-appearance order; pages in reading order. `start` is the page the docs open on, the first one by default.
- */
 export async function docsSite(start?: string): Promise<DocsSiteData> {
   const list = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
   const pages: DocsPageData[] = list.map((p) => ({

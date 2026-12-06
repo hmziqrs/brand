@@ -1,6 +1,3 @@
-// `bun run compare <piece|group|all>` shoots the Svelte story and Astro gallery entry (light/dark, 360px/1280px) into compare/ (git-ignored).
-// `--pages <path>` does the same for a page in both boilerplates. Servers must be running; URLs overridable via SVELTE_URL, ASTRO_URL, SVELTE_APP_URL, ASTRO_APP_URL.
-// The report rebuilds from every shot in compare/, so a partial run never drops earlier rows.
 import { chromium } from "playwright";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -25,8 +22,6 @@ const themes = ["dark", "light"] as const;
 const widths = [360, 1280];
 const viewLabels = ["svelte", "astro", "svelte-app", "astro-app"];
 
-// Gallery page per piece anchor, read like check-parity does. Content pieces live on the site gallery,
-// not /kit/content, so their anchors are not there.
 const galleryPage = new Map<string, string>();
 for (const name of readdirSync(join(root, "boilerplates/astro-app/src/pages/kit"))) {
   if (!name.endsWith(".astro")) continue;
@@ -34,6 +29,34 @@ for (const name of readdirSync(join(root, "boilerplates/astro-app/src/pages/kit"
     /\bid=\{?['"]piece-([\w-]+)['"]/g,
   ))
     galleryPage.set(match[1], name.replace(/\.astro$/, ""));
+}
+
+type Capture = { theme: "dark" | "light"; width: number; shots: Shot[] }
+type Subject = Piece
+type Target = View
+type Browser = Awaited<ReturnType<typeof chromium.launch>>
+
+async function captureTarget(browser: Browser, subject: Subject, target: Target, { theme, width, shots }: Capture) {
+  const file = `${subject.name.toLowerCase().replace(/[^\w]+/g, "-")}-${target.label}-${theme}-${width}.png`;
+  const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme });
+  const page = await context.newPage();
+  page.on("pageerror", (error: Error) => console.error(`  ! ${subject.name} (${target.label}) threw: ${error.message}`));
+  try {
+    await page.goto(target.url, { waitUntil: "networkidle", timeout: 15000 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`  ! ${subject.name}: ${target.label} not reachable at ${target.url} (${message.split("\n")[0]})`);
+    await context.close();
+    return;
+  }
+  await page.evaluate((dark: boolean) => {
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("light", !dark);
+  }, theme === "dark");
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: join(OUT, file), fullPage: true });
+  await context.close();
+  shots.push({ subject: subject.name, theme, width, label: target.label, file });
 }
 
 function views(subject: Piece): View[] {
@@ -57,7 +80,6 @@ let subjects: Piece[];
 if (reportOnly) {
   subjects = [];
 } else if (argument === "--pages") {
-  // Several routes share one report; a run per route would keep only the last pair.
   const paths = pagePaths.flatMap((value) => value.split(",")).map((value) => value.trim()).filter(Boolean);
   if (!paths.length) {
     console.error("usage: compare --pages <path> [more paths]   (the same routes in both boilerplates, e.g. / /app/overview)");
@@ -80,6 +102,7 @@ const shots: Shot[] = [];
 const browser = reportOnly ? null : await chromium.launch();
 
 for (const subject of subjects) {
+  if (!browser) break;
   const targets = views(subject);
   if (!targets.length) {
     console.log(`- ${subject.name}: nothing to shoot yet`);
@@ -87,36 +110,12 @@ for (const subject of subjects) {
   }
   for (const theme of themes) {
     for (const width of widths) {
-      for (const target of targets) {
-        const file = `${subject.name.toLowerCase().replace(/[^\w]+/g, "-")}-${target.label}-${theme}-${width}.png`;
-        const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme });
-        const page = await context.newPage();
-        page.on("pageerror", (error: Error) => console.error(`  ! ${subject.name} (${target.label}) threw: ${error.message}`));
-        // Skipped, not fatal: runs piece by piece while only some servers are up.
-        try {
-          await page.goto(target.url, { waitUntil: "networkidle", timeout: 15000 });
-        } catch (error) {
-          console.error(`  ! ${subject.name}: ${target.label} not reachable at ${target.url} (${error.message.split("\n")[0]})`);
-          await context.close();
-          continue;
-        }
-        await page.evaluate(
-          (dark: boolean) => {
-            document.documentElement.classList.toggle("dark", dark);
-            document.documentElement.classList.toggle("light", !dark);
-          },
-          theme === "dark",
-        );
-        await page.waitForTimeout(400);
-        await page.screenshot({ path: join(OUT, file), fullPage: true });
-        await context.close();
-        shots.push({ subject: subject.name, theme, width, label: target.label, file });
-      }
+      for (const target of targets) await captureTarget(browser, subject, target, { theme, width, shots });
     }
   }
+
   console.log(`- ${subject.name}: ${targets.map((t) => t.label).join(", ")}`);
 }
-
 await browser?.close();
 
 const slug = (name: string): string => name.toLowerCase().replace(/[^\w]+/g, "-");
@@ -129,8 +128,12 @@ for (const file of readdirSync(OUT).sort()) {
   const match = /^(.*)-(svelte|astro|svelte-app|astro-app)-(dark|light)-(\d+)\.png$/.exec(file);
   if (!match) continue;
   const [, subject, label, theme, width] = match;
-  if (!onDisk.has(subject)) onDisk.set(subject, new Map());
-  onDisk.get(subject).set(`${label}|${theme}|${width}`, file);
+  let subjectMap = onDisk.get(subject);
+  if (!subjectMap) {
+    subjectMap = new Map();
+    onDisk.set(subject, subjectMap);
+  }
+  subjectMap.set(`${label}|${theme}|${width}`, file);
 }
 
 const rosterOrder = new Map<string, number>(roster.map((piece) => [slug(piece.name), roster.indexOf(piece)]));
@@ -146,7 +149,7 @@ for (const subject of subjectsInOrder) {
     const cells: string[] = [];
     for (const label of viewLabels) {
       for (const width of widths) {
-        const file = onDisk.get(subject).get(`${label}|${theme}|${width}`);
+        const file = onDisk.get(subject)?.get(`${label}|${theme}|${width}`);
         cells.push(file ? `<td><img src="${file}" loading="lazy"></td>` : "<td></td>");
       }
     }

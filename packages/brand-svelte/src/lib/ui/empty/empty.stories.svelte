@@ -132,7 +132,7 @@
 				</InputGroupAddon>
 			</InputGroup>
 			<EmptyDescription>
-				Need help? <a href="#">Contact support</a>
+				Need help? <a href="/">Contact support</a>
 			</EmptyDescription>
 		</EmptyContent>
 	</Empty>

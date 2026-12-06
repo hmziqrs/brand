@@ -13,7 +13,6 @@
 
 	let {
 		steps,
-		/** Rendered in each card's body; receives the step index. */
 		content,
 		class: className,
 	}: Omit<FlowStepsProps, "steps"> & { steps: FlowStep[]; content?: Snippet<[number]>; class?: string } = $props();

@@ -7,6 +7,7 @@
 	import RingGauge from "$brand/components/ring-gauge.svelte";
 	import Rings from "$brand/components/rings.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
+	import { SIGNATURE_CLASS } from "@hmziq/brand-core/logo";
 	import * as Card from "$brand/ui/card/index.js";
 	import DocsPage from "./docs-page.svelte";
 	import DocsPreview from "./docs-preview.svelte";
@@ -27,7 +28,7 @@
 		{ name: "gpui-starter", color: "var(--purple)", kind: "Desktop app" },
 	];
 	const code = {
-		wordmark: `<a href="#" class="flex items-baseline gap-[0.35em] text-lg">
+		wordmark: `<a href="/" class="flex items-baseline gap-[0.35em] text-lg">
 	<Wordmark name="freeoxide" />
 	<span class="text-[0.78em] text-muted-foreground">by hmziq</span>
 </a>`,
@@ -47,8 +48,7 @@
 	</ul>
 </div>`,
 		signature: `<div class="@container max-w-3xl overflow-hidden border-t pt-12">
-	<!-- brand-check-ignore-next-line scale -->
-	<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
+	<Wordmark name="hmziq" class="${SIGNATURE_CLASS} text-[33cqw]" />
 </div>`,
 		marker: `<ul class="flex flex-col gap-2">
 	<li class="flex items-center gap-3">
@@ -125,7 +125,7 @@
 		maker line in small grey text.
 	</p>
 	<DocsPreview story="Wordmark" code={code.wordmark}>
-		<a href="#" class="flex items-baseline gap-[0.35em] text-lg">
+		<a href="/" class="flex items-baseline gap-[0.35em] text-lg">
 			<Wordmark name="freeoxide" />
 			<span class="text-[0.78em] text-muted-foreground">by hmziq</span>
 		</a>
@@ -168,8 +168,7 @@
 	<p>Every footer ends with a giant <code>hmziq■</code> that fills the width.</p>
 	<DocsPreview story="Footer" code={code.signature}>
 		<div class="@container max-w-3xl overflow-hidden border-t pt-12">
-			<!-- brand-check-ignore-next-line scale -->
-			<Wordmark name="hmziq" class="block pb-[0.2em] text-[33cqw] leading-[0.74] tracking-[-0.05em]" />
+			<Wordmark name="hmziq" class="{SIGNATURE_CLASS} text-[33cqw]" />
 		</div>
 	</DocsPreview>
 

@@ -1,11 +1,6 @@
 import { typeSizes } from "@hmziq/brand-core/recipes";
 import { createCn } from "cn/config";
 
-/**
- * Joins and merges class names. Knows the brand's named font sizes
- * (`text-display`, `text-title`, ...) so a `text-<color>` next to one
- * doesn't drop it.
- */
 export const cn = createCn({ extend: { theme: { text: [...typeSizes] } } });
 
 export type AstroPiece = (_props: Record<string, unknown>) => unknown;
@@ -20,7 +15,6 @@ export function styleText(style: string | Record<string, string | undefined> | u
   return text || undefined;
 }
 
-/** Merges the page's own `style` after the base: objects merge key over key, strings append. */
 export function mergeStyle(base: Record<string, string | undefined>, style: string | Record<string, string | undefined> | undefined): string | undefined {
   if (!style) return styleText(base);
   if (typeof style === "string") return [styleText(base), style].filter(Boolean).join(" ");

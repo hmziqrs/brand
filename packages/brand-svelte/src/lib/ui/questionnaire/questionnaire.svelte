@@ -32,8 +32,7 @@
 		children?: Snippet;
 	} = $props();
 
-	// svelte-ignore state_referenced_locally
-	const controller = setQuestionnaire({ defaultItem, item, items, noValidate, onItemChange, onReset: (onreset ?? undefined) as ((event: Event) => void) | undefined, onSubmit: (onsubmit ?? undefined) as ((event: SubmitEvent) => void) | undefined, shortcuts });
+	const controller = untrack(() => setQuestionnaire({ defaultItem, item, items, noValidate, onItemChange, onReset: (onreset ?? undefined) as ((event: Event) => void) | undefined, onSubmit: (onsubmit ?? undefined) as ((event: SubmitEvent) => void) | undefined, shortcuts }));
 
 	let form: HTMLFormElement | null = $state(null);
 
@@ -65,7 +64,7 @@
 		const current = controller.currentItemName;
 		if (total === 0) return;
 		if (index < 0) {
-			const firstName = controller.enabledNames[0]!;
+			const firstName = controller.enabledNames[0];
 			if (!controller.controlled && current === null) {
 				controller.uncontrolledItemName = firstName;
 				return;

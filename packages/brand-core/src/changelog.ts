@@ -7,15 +7,12 @@ export type ChangeGroup = readonly [kind: string, items: readonly ChangeItem[]];
 
 export type ChangeRelease = { v: string; date: string; title?: string; groups: readonly ChangeGroup[] };
 
-/** Which part of a picture each change names: version, then kind, then one part (or null) per change. */
 export type ChangeSpots = Record<string, Record<string, readonly (string | null)[]>>;
 
 export type ChangeSegment = { kind: "text" | "code" | "bold" | "link"; value: string; href?: string; inner?: ChangeSegment[] };
 
-/** The order kinds take in filters, when a changelog has them: Keep a Changelog's six first, then this kit's own. */
 export const KIND_ORDER = ["Added", "Changed", "Deprecated", "Removed", "Fixed", "Security", "Blog", "CI", "Tests", "Features"];
 
-/** The color of each kind of change, one per kind on every page. Kinds not listed take a Tag's default. */
 export const KIND_TONE: Record<string, Tone> = {
 	Added: "green",
 	Changed: "blue",
@@ -29,10 +26,8 @@ export const KIND_TONE: Record<string, Tone> = {
 	Features: "orange",
 };
 
-/** "2026-11-03" as "Nov 3, 2026"; a date with no day ("2026-11-XX") as "Nov 2026". */
 export const dateLabel = (iso: string): string => formatDate(iso);
 
-/** The date for a `<time datetime>`, without a placeholder day. */
 export const dateTime = (iso: string): string => iso.replace(/-X+$/, "");
 
 export const itemText = (item: ChangeItem): string => (typeof item === "string" ? item : item.text);
@@ -50,7 +45,6 @@ export const changeCount = (release: ChangeRelease): number => release.groups.re
 export const kindCount = (releases: readonly ChangeRelease[], kind: string): number =>
 	releases.reduce((n, r) => n + r.groups.filter(([k]) => k === kind).reduce((m, [, items]) => m + items.length, 0), 0);
 
-/** The kinds a list of releases has, in KIND_ORDER, any others after. */
 export function kindsOf(releases: readonly ChangeRelease[]): string[] {
 	const seen = new Set(releases.flatMap((r) => r.groups.map(([k]) => k)));
 	return [...KIND_ORDER.filter((k) => seen.has(k)), ...[...seen].filter((k) => !KIND_ORDER.includes(k))];
@@ -58,8 +52,6 @@ export function kindsOf(releases: readonly ChangeRelease[]): string[] {
 
 export const itemMatches = (item: ChangeItem, query: string): boolean => !query || itemWords(item).toLowerCase().includes(query);
 
-/** Releases left by a kind ("All" for every kind) and a search: each keeps its matching groups and changes (same objects),
- * and drops out when none match. */
 export function narrowReleases<R extends ChangeRelease>(releases: readonly R[], kind: string, query: string): R[] {
 	const q = query.trim().toLowerCase();
 	return releases
@@ -90,12 +82,10 @@ export function changeSegments(s: string): ChangeSegment[] {
 	return out;
 }
 
-/** A line cut to about 150 characters at a word, with an ellipsis. */
 export const shortLine = (s: string, max = 150): string => (s.length > max ? `${s.slice(0, max).replace(/\s\S*$/, "")}…` : s);
 
 export const releaseSummary = (release: ChangeRelease): string => shortLine(plainText(itemText(release.groups[0]?.[1][0] ?? "")));
 
-/** The part of a picture a change names, looked up in its release before any filter (`full`). */
 export function spotFor(spots: ChangeSpots | undefined, full: ChangeRelease | undefined, kind: string, item: ChangeItem): string | null {
 	if (!spots || !full) return null;
 	const items = full.groups.find(([k]) => k === kind)?.[1];
@@ -103,7 +93,6 @@ export function spotFor(spots: ChangeSpots | undefined, full: ChangeRelease | un
 	return i < 0 ? null : (spots[full.v]?.[kind]?.[i] ?? null);
 }
 
-/** Room a dragged window has on each side of `at` (its current offset), less a pad. */
 export function dragRoom(host: DOMRectReadOnly, box: DOMRectReadOnly, at: { x: number; y: number }, pad = 12) {
 	return {
 		left: host.left - (box.left - at.x) + pad,
@@ -113,7 +102,6 @@ export function dragRoom(host: DOMRectReadOnly, box: DOMRectReadOnly, at: { x: n
 	};
 }
 
-/** A dragged offset kept inside its room, which always takes in where the window started (0). */
 export function dragClamp(value: number, low: number, high: number): number {
 	return Math.max(Math.min(low, 0), Math.min(Math.max(high, 0), value));
 }

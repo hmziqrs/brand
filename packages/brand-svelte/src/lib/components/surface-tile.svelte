@@ -13,7 +13,6 @@
 		body,
 		tag,
 		href = "#",
-		/** AppMock, window or terminal. */
 		art,
 		class: className,
 	}: SurfaceTileProps & { art: Snippet; class?: string } = $props();

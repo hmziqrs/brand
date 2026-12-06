@@ -1,0 +1,156 @@
+import { afterAll, beforeAll, describe, expect, test } from "bun:test"
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { spawnSync } from "node:child_process"
+import { checkHtml, checkSource, isLabel, type Finding } from "../index.ts"
+
+let dir = ""
+const write = (path: string, text: string) => {
+  const file = join(dir, path)
+  mkdirSync(join(file, ".."), { recursive: true })
+  writeFileSync(file, text)
+  return file
+}
+
+beforeAll(() => {
+  dir = mkdtempSync(join(tmpdir(), "brand-check-"))
+})
+afterAll(() => rmSync(dir, { recursive: true, force: true }))
+
+describe("isLabel", () => {
+  test("mono or tracked uppercase", () => {
+    expect(isLabel("font-mono text-[11px] tracking-[0.14em] uppercase")).toBe(true)
+    expect(isLabel("font-mono uppercase")).toBe(true)
+    expect(isLabel("text-xs tracking-widest uppercase")).toBe(true)
+    expect(isLabel("text-xs md:tracking-wide sm:uppercase")).toBe(true)
+  })
+  test("allowed lists", () => {
+    expect(isLabel("text-sm font-medium uppercase")).toBe(false)
+    expect(isLabel("font-mono text-sm")).toBe(false)
+    expect(isLabel("tracking-tight uppercase")).toBe(false)
+    expect(isLabel("tracking-[-0.02em] uppercase")).toBe(false)
+    expect(isLabel("text-sm font-medium text-muted-foreground")).toBe(false)
+  })
+})
+
+describe("checkSource", () => {
+  test("colors, motion and labels with lines", async () => {
+    const file = write(
+      "src/a.astro",
+      [
+        "---",
+        "---",
+        '<p class="bg-green-500">x</p>',
+        '<button class="hover:-translate-y-px">x</button>',
+        '<span class="font-mono uppercase">x</span>',
+        "<style>",
+        "  .a:hover { transform: scale(1.1); }",
+        "</style>",
+      ].join("\n"),
+    )
+    const found = await checkSource([join(dir, "src")])
+    const summary = found.map((f) => `${f.rule}:${f.line}`).sort()
+    expect(summary).toEqual(["colors:3", "labels:5", "motion:4", "motion:7"])
+    expect(found.every((f) => f.file === file)).toBe(true)
+  })
+
+  test("labels across a cn() call spanning lines", async () => {
+    write("multi/b.svelte", ['<span', "  class={cn(", '    "text-xs uppercase",', '    on && "tracking-wide",', "  )}", ">x</span>"].join("\n"))
+    const found = await checkSource([join(dir, "multi")], { rules: ["labels"] })
+    expect(found.map((f) => f.line)).toEqual([2])
+  })
+
+  test("exempt globs, gitignore style", async () => {
+    write("ex/stock/a.css", ".a { color: #ffffff; }")
+    write("ex/stock/keep/b.css", ".b { color: #ffffff; }")
+    const found = await checkSource(["ex"], { rules: ["colors"], cwd: dir, exempt: ["ex/stock/**", "!ex/stock/keep/**"] })
+    expect(found.map((f) => f.file.endsWith("keep/b.css"))).toEqual([true])
+  })
+
+  test("scale: half steps, px/rem spacing and text", async () => {
+    write(
+      "scale/a.astro",
+      [
+        '<p class="p-4 gap-2 text-sm">ok</p>',
+        '<p class="px-4.5 md:-mt-0.5">x</p>',
+        '<p class="gap-[18px] text-[13px]">x</p>',
+        '<p class="text-[0.42em] ml-[0.07em] text-[33cqw] max-w-[46rem] top-[0.4rem]">ok</p>',
+        '<i class="size-3.5"></i>',
+      ].join("\n"),
+    )
+    const found = await checkSource([join(dir, "scale")], { rules: ["scale"] })
+    expect(found.map((f) => `${f.line}:${f.snippet}`)).toEqual(["2:px-4.5", "2:-mt-0.5", "3:gap-[18px]", "3:text-[13px]", "5:size-3.5"])
+  })
+
+  test("missing roots reject", async () => {
+    await expect(checkSource([join(dir, "nope")])).rejects.toMatchObject({ code: "ENOENT" })
+  })
+
+  test("skips node_modules", async () => {
+    write("nm/node_modules/x/a.css", ".a { color: #ffffff; }")
+    expect(await checkSource([join(dir, "nm")])).toEqual([])
+  })
+})
+
+const page = (main: string) => `<!doctype html><html><body><header data-slot="nav-bar"><nav><a>Blog</a></nav></header><main>${main}</main></body></html>`
+
+describe("checkHtml", () => {
+  test("above-h1 reports text and its slot", async () => {
+    write(
+      "html/post/index.html",
+      page('<article data-slot="post-header"><p data-slot="kicker">Engineering</p><a>Back</a><h1>Title</h1><p>Lede</p></article>'),
+    )
+    const found = await checkHtml(join(dir, "html/post"), { rules: ["above-h1"] })
+    expect(found.map((f) => [f.slot, f.snippet])).toEqual([
+      ["kicker", "Engineering"],
+      ["post-header", "Back"],
+    ])
+  })
+
+  test("above-h1 ignores hidden, sr-only, aria-hidden and site chrome", async () => {
+    write(
+      "html/ok/index.html",
+      page(
+        '<span class="sr-only">Skip</span><div hidden>h</div><i aria-hidden="true">*</i><script>x</script><h1>Title</h1>',
+      ),
+    )
+    expect(await checkHtml(join(dir, "html/ok"))).toEqual([])
+  })
+
+  test("labels on rendered classes with slot", async () => {
+    write("html/labels/index.html", page('<h1>T</h1><footer data-slot="site-footer"><p class="font-mono text-xs uppercase">Product</p></footer>'))
+    const found = await checkHtml(join(dir, "html/labels"))
+    expect(found).toHaveLength(1)
+    expect(found[0]).toMatchObject({ rule: "labels", slot: "site-footer" })
+  })
+})
+
+describe("cli", () => {
+  const cli = join(import.meta.dir, "../bin/brand.ts")
+  const run = (args: string[], cwd: string) => spawnSync(process.execPath, [cli, ...args], { cwd, encoding: "utf8" })
+
+  test("exits 1 on errors, 0 when the rule is a warning", () => {
+    const root = join(dir, "cli")
+    write("cli/src/a.astro", '<span class="font-mono uppercase">x</span>')
+    expect(run(["check"], root).status).toBe(1)
+    expect(run(["check", "--warn", "labels"], root).status).toBe(0)
+    write("cli/package.json", JSON.stringify({ brand: { check: { warn: ["labels"] } } }))
+    expect(run(["check"], root).status).toBe(0)
+  })
+
+  test("json format", () => {
+    const root = join(dir, "cli-json")
+    write("cli-json/src/a.css", ".a { color: #ffffff; }")
+    const out = run(["check", "--format", "json"], root)
+    expect(out.status).toBe(1)
+    expect(JSON.parse(out.stdout)).toMatchObject({ errors: 1, warnings: 0, findings: [{ rule: "colors", file: "src/a.css", line: 1 }] })
+  })
+
+  test("html default from dist", () => {
+    const root = join(dir, "cli-dist")
+    write("cli-dist/dist/index.html", page("<p>Above</p><h1>T</h1>"))
+    const out = run(["check", "--format", "json"], root)
+    expect(JSON.parse(out.stdout).findings.map((f: Finding) => f.rule)).toEqual(["above-h1"])
+  })
+})

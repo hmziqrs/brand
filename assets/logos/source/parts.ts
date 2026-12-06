@@ -1,4 +1,3 @@
-// Letters are outlined from the static font, so exports look right without it installed.
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 import { ingotScrim, logoDefaults } from "../../../packages/brand-core/src/logo.ts"
@@ -59,7 +58,6 @@ export type Ctx = {
 }
 type ResvgLike = { render(): { asPng(): Buffer } }
 
-/** A text run's ink box, relative to a baseline at y = 0 and a left edge at x = 0 (above the baseline is negative). */
 export type Measured = { left: number; width: number; top: number; bottom: number }
 
 const round = (x: number) => Number(x.toFixed(2))
@@ -71,13 +69,11 @@ export function outlinedRun(ctx: Ctx, text: string, size: number): { d: string; 
   return { d: path.toPathData(2), ink: { left: bb.x1, width: bb.x2 - bb.x1, top: bb.y1, bottom: bb.y2 } }
 }
 
-/** Resolves a look color ("current" is the page's text color) to a paint. */
 export function lookPaint(ctx: Ctx, page: Record<string, string>, name: string): string {
   const token = name === "current" ? "foreground" : name
   return ctx.svgPaint(ctx.color(page, token))
 }
 
-/** Symbol and orange square sized to `fontSize`; the square sits on the baseline after the last letter. Returns the ink box. */
 export function symbolAndSquare(
   ctx: Ctx,
   page: Record<string, string>,
@@ -152,7 +148,6 @@ export function tile(ctx: Ctx, page: Record<string, string>, symbol: string, siz
   return [bg, svg(x, y)].join("\n")
 }
 
-/** Returns its drawing and ink box. */
 export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, size: number): { svg: (x: number, y: number) => string; ink: { left: number; width: number; top: number; bottom: number } } {
   const look = logoDefaults
   const square = look.shape === "none" ? 0 : look.size * size
@@ -180,7 +175,6 @@ export function svgDocument(width: number, height: number, body: string): string
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${round(width)} ${round(height)}">\n${body}\n</svg>\n`
 }
 
-/** Rasterizes an SVG to a PNG the given number of pixels wide; height follows the viewBox. */
 export function png(ctx: Ctx, svg: string, width: number): Buffer {
   return new ctx.Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng()
 }

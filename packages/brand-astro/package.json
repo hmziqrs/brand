@@ -9,10 +9,7 @@
     "astro-component"
   ],
   "exports": {
-    "./integration": {
-      "types": "./integration/index.d.ts",
-      "default": "./integration/index.js"
-    },
+    "./integration": "./integration/index.ts",
     "./package.json": "./package.json",
     "./*": "./src/*"
   },
@@ -28,7 +25,7 @@
     "**/*.astro"
   ],
   "scripts": {
-    "typecheck": "tsc -p integration/tsconfig.json && astro check && bun -e \"fs.rmSync('.astro', { recursive: true, force: true })\"",
+    "typecheck": "tsc -p integration/tsconfig.json && astro check --minimumFailingSeverity warning && bun -e \"fs.rmSync('.astro', { recursive: true, force: true })\"",
     "check:a11y": "bun scripts/axe.ts",
     "test": "bun test test"
   },

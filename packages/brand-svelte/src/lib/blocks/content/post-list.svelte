@@ -2,6 +2,7 @@
 	import { brandSite, brandStrings } from "$brand/site.js";
 	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
+	import { on } from "svelte/events";
 	import { isoDate } from "@hmziq/brand-core/format";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
 	import { artFor } from "@hmziq/brand-core/motion/line-art";
@@ -118,7 +119,7 @@
 		</div>
 	</div>
 {:else if variant === "rows"}
-	<div bind:this={box} data-slot="post-list" data-variant={variant} data-line-art-host class={cn("relative", className)} onpointermove={move} onpointerleave={() => (active = undefined)}>
+	<div bind:this={box} data-slot="post-list" data-variant={variant} data-line-art-host class={cn("relative", className)} {@attach (node) => { const offMove = on(node, "pointermove", move); const offLeave = on(node, "pointerleave", () => (active = undefined)); return () => { offMove(); offLeave(); }; }}>
 		{#if !none}
 			<ul class="border-t border-border">
 				{#each posts as post, i (post.title)}

@@ -8,7 +8,6 @@
 		brand,
 		title,
 		description,
-		/** Split only, shown from md. */
 		aside,
 		footer,
 		class: className,

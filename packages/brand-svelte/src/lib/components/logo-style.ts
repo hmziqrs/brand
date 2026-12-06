@@ -10,7 +10,6 @@ export function letterStyle(look: LogoLook): Record<string, string> {
 	};
 }
 
-/** `size` is in em; returns undefined for shape `none`. */
 export function squareStyle(look: LogoLook, size: number, color: LogoColor): Record<string, string> | undefined {
 	const { shape, gap, lift } = look;
 	if (shape === "none") return undefined;

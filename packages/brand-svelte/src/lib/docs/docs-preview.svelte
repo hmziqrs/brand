@@ -79,7 +79,6 @@
 <style>
 	section[data-preview] button:active {
 		color: var(--primary);
-		/* brand-check-ignore-next-line colors */
-		background-color: rgb(35 57 82);
+		background-color: color-mix(in oklab, var(--primary) 15%, transparent);
 	}
 </style>

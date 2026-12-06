@@ -1,7 +1,3 @@
-// A fresh Astro site that installs the kit as packages (not copies), for the checks that build one:
-// check-fresh-package.ts and check-neutral.ts. Packs @hmziq/brand-core, @hmziq/brand-astro and
-// @hmziq/brand-check into tarballs, writes a new Astro project in a temp folder and installs them.
-// The caller writes its own config, site module and pages, then builds.
 import { spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -14,17 +10,11 @@ type Manifest = { name: string; version: string; devDependencies?: Record<string
 const manifest = (dir: string): Manifest => JSON.parse(readFileSync(join(dir, "package.json"), "utf8"))
 
 export interface FreshSite {
-  /** The temp folder (tarballs and the site). */
   temp: string
-  /** The Astro project. */
   app: string
-  /** Runs a command; prints its output and calls `fail()` when it exits non-zero. */
   run(command: string, args: string[], cwd?: string): string
-  /** Writes a file under the app, making its folders. */
   write(path: string, text: string): void
-  /** Cleans up (unless kept) and exits 1. */
   fail(): never
-  /** Removes the temp folder unless kept. */
   done(): void
 }
 
@@ -36,7 +26,6 @@ export function* walk(dir: string): Generator<string> {
   }
 }
 
-/** Packs the kit, writes the project's package.json and installs. */
 export function freshSite(options: { prefix: string; name: string; keep: boolean }): FreshSite {
   const { keep } = options
   let temp = ""
@@ -54,7 +43,6 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
     return result.stdout
   }
 
-  // Core's dist must match its source before it is packed.
   run("bun", [join(root, "scripts/ensure-built.ts")], root)
 
   temp = mkdtempSync(join(tmpdir(), options.prefix))
@@ -63,7 +51,6 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
   mkdirSync(tarballs)
   mkdirSync(join(app, "src/pages"), { recursive: true })
 
-  // --ignore-scripts: packing must not rebuild core under other processes; ensure-built did that above.
   const tarball: Record<string, string> = {}
   for (const name of packages) {
     const dir = join(root, "packages", name)
@@ -72,7 +59,7 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
     const made = readdirSync(tarballs).find((file) => !before.has(file) && file.endsWith(".tgz"))
     if (!made) {
       console.error(`bun pm pack wrote no tarball for ${name}`)
-      fail()
+      return fail()
     }
     tarball[manifest(dir).name] = `file:${join(tarballs, made)}`
   }
@@ -98,7 +85,6 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
           tailwindcss: pin("tailwindcss"),
           "@tailwindcss/vite": pin("@tailwindcss/vite"),
         },
-        // Core is 0.x and not on npm yet: every copy of it comes from the tarball.
         overrides: { "@hmziq/brand-core": tarball["@hmziq/brand-core"] },
       },
       null,

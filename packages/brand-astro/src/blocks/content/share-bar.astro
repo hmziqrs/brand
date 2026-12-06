@@ -1,9 +1,4 @@
 ---
-/*
- * Share a page: the link to copy, then the networks. Networks, their links,
- * logos and names come from core's social registry; X credits the site's
- * own handle. LinkedIn is written as its name (no logo).
- */
 import * as recipes from "@hmziq/brand-core/recipes";
 import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms } from "@hmziq/brand-core/social";
 import { cn } from "#brand/utils.ts";
@@ -40,7 +35,6 @@ const networks = platforms.filter(canShare).map((platform) => ({
   tone: socialPlatforms[platform].tone,
 }));
 
-{/* Every class is a complete token, so Tailwind sees it in the source. */}
 const hoverClasses: Record<string, string> = {
   text: "hover:text-foreground",
   blue: "hover:text-blue",

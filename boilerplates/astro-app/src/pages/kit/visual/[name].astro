@@ -1,6 +1,7 @@
 ---
 import roster from "../../../../../../packages/brand-roster/pieces.json";
 import fixtures from "../../../../../../packages/brand-roster/markup-fixtures.json";
+import { markupFunction } from "../../../../../../packages/brand-roster/markup-functions.ts";
 import "../../../styles/app.css";
 
 type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string>; skip?: string; wrap?: string };
@@ -16,7 +17,7 @@ const load = file ? modules[`../../../../../../packages/brand-astro/src/${file}`
 
 if (!load || !fixture || fixture.skip) Astro.response.status = 404;
 const Component = load ? (await load()).default : undefined;
-const functions = Object.fromEntries(Object.entries(fixture?.functions ?? {}).map(([key, source]) => [key, (0, eval)(`(${source})`)]));
+const functions = Object.fromEntries(Object.entries(fixture?.functions ?? {}).map(([key, name]) => [key, markupFunction(name)]));
 const { default: body, ...named } = fixture?.slots ?? {};
 const wrap = fixture?.wrap;
 ---

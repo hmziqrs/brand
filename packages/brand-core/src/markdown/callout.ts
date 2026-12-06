@@ -1,16 +1,8 @@
 import type { Plugin } from "unified"
 import { visit } from "unist-util-visit"
-import type { ElementContent, Root } from "hast"
+import type { Element, ElementContent, Root } from "hast"
 import { el, text } from "./hast.ts"
 
-/*
- * `> [!NOTE]`, `[!TIP]` and `[!IMPORTANT]` become the info tone; `[!WARNING]` the warning
- * tone, `[!CAUTION]` the destructive tone. Text after the marker on its line is the title;
- * without it the title is the marker's word. The rest of the quote is the body. A quote
- * without a marker is left alone.
- */
-
-// One full class string per tone: Tailwind only generates classes it finds whole in source.
 const alertClasses = {
   info: "group/alert relative grid w-full gap-1 rounded-control border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4 text-card-foreground bg-transparent border-info/40 *:[svg]:text-info",
   warning:
@@ -82,43 +74,63 @@ const kinds = {
 
 const marker = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*([^\n]*)(?:\n([\s\S]*))?$/
 
+type Callout = { first: Element; kind: (typeof kinds)[keyof typeof kinds]; title: string; rest: string }
+
+function calloutMatch(node: Element): Callout | undefined {
+  if (node.tagName !== "blockquote") return undefined
+  const blocks = node.children.filter((child) => child.type !== "text" || child.value.trim() !== "")
+  const first = blocks[0]
+  if (!first || first.type !== "element" || first.tagName !== "p") return undefined
+  const lead = first.children[0]
+  if (!lead || lead.type !== "text") return undefined
+  const match = marker.exec(lead.value)
+  if (!match) return undefined
+  const [, word, ownTitle, rest] = match
+  const kind = kinds[word as keyof typeof kinds]
+  const title = ownTitle.trim() || kind.title
+  return { first, kind, title, rest: rest ?? "" }
+}
+
+function clearLead(first: Element, rest: string) {
+  const lead = first.children[0]
+  if (lead?.type !== "text") return
+  if (rest) {
+    lead.value = rest
+    return
+  }
+  const at = first.children.indexOf(lead)
+  let take = 1
+  const br = first.children[at + 1]
+  if (br?.type === "element" && br.tagName === "br") {
+    take = 2
+    const newline = first.children[at + 2]
+    if (newline?.type === "text" && newline.value.trim() === "") take = 3
+  }
+  first.children.splice(at, take)
+}
+
+function calloutBody(first: Element, blocks: ElementContent[]): ElementContent[] {
+  const restOfQuote = blocks.slice(1)
+  if (first.children.length === 0) return restOfQuote
+  return [first, ...restOfQuote]
+}
+
+function renderCallout(node: Element, callout: Callout) {
+  clearLead(callout.first, callout.rest)
+  const blocks = node.children.filter((child) => child.type !== "text" || child.value.trim() !== "")
+  const body = calloutBody(callout.first, blocks)
+  node.tagName = "div"
+  node.properties = { dataSlot: "alert", role: "note", class: alertClasses[callout.kind.tone] }
+  node.children = [
+    callout.kind.icon,
+    el("div", { dataSlot: "alert-title", class: titleClass }, text(callout.title)),
+    ...(body.length > 0 ? [el("div", { dataSlot: "alert-description", class: descriptionClass }, ...body)] : []),
+  ]
+}
+
 export const callout: Plugin<[], Root> = () => (tree) => {
   visit(tree, "element", (node) => {
-    if (node.tagName !== "blockquote") return
-    // remark-rehype pads blockquotes with whitespace text nodes; the marker must lead the first paragraph.
-    const blocks = node.children.filter((child) => child.type !== "text" || child.value.trim() !== "")
-    const first = blocks[0]
-    if (!first || first.type !== "element" || first.tagName !== "p") return
-    const lead = first.children[0]
-    if (!lead || lead.type !== "text") return
-    const match = marker.exec(lead.value)
-    if (!match) return
-    const [, word, ownTitle, rest] = match
-    const kind = kinds[word as keyof typeof kinds]
-
-    if (rest) lead.value = rest
-    else {
-      const at = first.children.indexOf(lead)
-      let take = 1
-      const br = first.children[at + 1]
-      // A hard break ending the marker line expands to <br> and a newline text node; both
-      // belong to that line, so the body starts the way a component Notice's does.
-      if (br?.type === "element" && br.tagName === "br") {
-        take = 2
-        const newline = first.children[at + 2]
-        if (newline?.type === "text" && newline.value.trim() === "") take = 3
-      }
-      first.children.splice(at, take)
-    }
-    const restOfQuote = blocks.slice(1)
-    const body: ElementContent[] = first.children.length > 0 ? [first, ...restOfQuote] : restOfQuote
-
-    node.tagName = "div"
-    node.properties = { dataSlot: "alert", role: "note", class: alertClasses[kind.tone] }
-    node.children = [
-      kind.icon,
-      el("div", { dataSlot: "alert-title", class: titleClass }, text(ownTitle.trim() || kind.title)),
-      ...(body.length > 0 ? [el("div", { dataSlot: "alert-description", class: descriptionClass }, ...body)] : []),
-    ]
+    const match = calloutMatch(node)
+    if (match) renderCallout(node, match)
   })
 }

@@ -1,4 +1,3 @@
-/* Closes two mdsvex gaps: fence meta dropped, and `{}<>` escaped before Shiki. */
 type MdNode = {
 	type?: string;
 	tagName?: string;

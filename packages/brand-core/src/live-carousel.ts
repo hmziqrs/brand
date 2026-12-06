@@ -23,7 +23,8 @@ export function startLiveCarousel(
   options: { count: number; interval?: number; autoplay?: boolean; initial?: number },
 ) {
   const count = Math.max(0, Math.trunc(options.count));
-  const interval = Math.max(4000, Number.isFinite(options.interval) ? options.interval! : 6500);
+  const wanted = options.interval ?? 6500;
+  const interval = Math.max(4000, Number.isFinite(wanted) ? wanted : 6500);
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   let index = carouselIndex(options.initial ?? 0, count);
   let elapsed = 0;

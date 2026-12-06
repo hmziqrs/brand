@@ -13,8 +13,7 @@
 		style?: Record<string, string>;
 	} & Record<string, unknown> = $props();
 
-	// brand-check-ignore-next-line scale
-	const logoSize = "size-3.5 shrink-0";
+	const logoSize = "size-glyph shrink-0";
 </script>
 
 <svg

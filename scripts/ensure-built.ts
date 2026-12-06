@@ -1,10 +1,3 @@
-// Rebuilds @hmziq/brand-core's dist/ when its source changed since the last build, and does nothing otherwise.
-// The hash covers src/, package.json and tsup.config.ts, and is stored at dist/.source-hash.
-//
-//   bun scripts/ensure-built.ts                    # in the kit
-//   bun vendor/brand/scripts/ensure-built.ts       # from a site that has the kit as a submodule
-//   bun scripts/ensure-built.ts --check            # exit 1 when dist is stale, build nothing
-//   bun scripts/ensure-built.ts --force            # rebuild even when the hash matches
 import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
@@ -28,7 +21,6 @@ function* files(dir: string): Generator<string> {
   }
 }
 
-/** sha256 over each input's path and bytes, in path order. */
 export function sourceHash(): string {
   const inputs = [...files(join(core, "src")), join(core, "package.json"), join(core, "tsup.config.ts")]
     .filter((file) => existsSync(file))
@@ -82,7 +74,6 @@ function build(force: boolean): number {
   const { want, have, fresh } = stamped()
   if (fresh && !force) return 0
   console.log(`Building @hmziq/brand-core (${have ? "source changed" : "no build stamp"})...`)
-  // tsup's clean skips dot-files, so a stamp left in place would vouch for a failed build.
   rmSync(hashFile, { force: true })
   const result = spawnSync("bun", ["run", "build"], { cwd: core, stdio: "inherit" })
   if (result.status !== 0) {

@@ -1,6 +1,3 @@
-// The kit's import surface: every file under packages/brand-astro/src, brand-astro's other export keys and every
-// @hmziq/brand-core export key, recorded in packages/brand-astro/exports.snapshot.txt. A path that disappears fails
-// until the removal is recorded with `--update`, and so does a new path until it is recorded.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"

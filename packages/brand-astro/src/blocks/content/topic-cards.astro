@@ -1,10 +1,4 @@
 ---
-/*
- * A card per topic: its Tag, how many posts and minutes, and the newest
- * title. Two modes: with `href`, each card links to the topic's page (no
- * script); without it, the cards are toggle buttons that send a
- * `topic-change` event, as TopicChips does.
- */
 import * as recipes from "@hmziq/brand-core/recipes";
 import { fill } from "@hmziq/brand-core/strings";
 import type { TopicCardsProps } from "@hmziq/brand-core/props";
@@ -67,7 +61,6 @@ const facts = (s: TopicShelf) => `${s.count === 1 ? t.post : t.posts}${s.minutes
 </div>
 
 <script>
-  // Filter mode only: link-mode cards are plain links, so this listener never sees them.
   function set(root: HTMLElement, value: string) {
     root.dataset.value = value;
     for (const b of root.querySelectorAll<HTMLElement>("button[data-topic]")) {

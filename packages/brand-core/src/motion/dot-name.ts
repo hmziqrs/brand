@@ -51,7 +51,6 @@ export type DotLayout = { cols: number; rows: number; cells: DotCell[] }
 const GLYPH_ROWS = 9
 const PAD = 1
 
-/** The word's dots in grid cells, one column of space between letters. */
 export function layoutWord(word: string, gap = 1): DotLayout {
   const chars = [...word.toLowerCase()]
   const cells: DotCell[] = []
@@ -69,7 +68,6 @@ export function layoutWord(word: string, gap = 1): DotLayout {
   return { cols: x, rows: GLYPH_ROWS, cells }
 }
 
-/** The canvas grid for a word, with a cell of padding around it: its aspect ratio is cols / rows. */
 export function dotNameGrid(word: string) {
   const layout = layoutWord(word)
   return { cols: layout.cols + PAD * 2, rows: layout.rows + PAD * 2 }
@@ -91,14 +89,84 @@ function hash(text: string) {
   return h >>> 0
 }
 
+type Dot = { hx: number; hy: number; sx: number; sy: number; t0: number; ox: number; oy: number; glow: number }
+
+type DotDraw = {
+  ctx: CanvasRenderingContext2D
+  canvas: HTMLCanvasElement
+  dots: Dot[]
+  end: number
+  reduced: boolean
+  start: number
+  px: number
+  py: number
+  cell: number
+  ink: string
+  accent: string
+}
+
+const easeOut = (k: number) => 1 - Math.pow(1 - k, 3)
+
+function drawDots(state: DotDraw, now: number): boolean {
+  const { ctx, canvas, dots, end, reduced, start, px, py, cell, ink, accent } = state
+  const t = start < 0 ? (reduced ? end : 0) : now - start
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  let busy = t < end
+  const RAD = 4.5
+  for (const d of dots) {
+    let tx = 0
+    let ty = 0
+    let tg = 0
+    if (!reduced) {
+      const dx = d.hx + 0.5 - px
+      const dy = d.hy + 0.5 - py
+      const dist = Math.hypot(dx, dy)
+      if (dist < RAD) {
+        const f = (1 - dist / RAD) ** 2
+        tx = (dx / (dist || 1)) * f * 0.7
+        ty = (dy / (dist || 1)) * f * 0.7
+        tg = f
+      }
+    }
+    d.ox += (tx - d.ox) * 0.18
+    d.oy += (ty - d.oy) * 0.18
+    d.glow += (tg - d.glow) * 0.18
+    if (Math.abs(tx - d.ox) + Math.abs(ty - d.oy) + Math.abs(tg - d.glow) > 0.004) busy = true
+
+    let x = d.hx
+    let y = d.hy
+    let a = 1
+    const lt = t - d.t0
+    if (lt < 900) {
+      const k = easeOut(Math.max(0, lt) / 900)
+      x = d.sx + (d.hx - d.sx) * k
+      y = d.sy + (d.hy - d.sy) * k
+      a = lt < 0 ? 0 : k < 0.85 ? (Math.random() < 0.25 ? 0.25 : 0.55 + k * 0.4) : 1
+    }
+    x += d.ox
+    y += d.oy
+    if (a <= 0) continue
+    const r = cell * 0.36 * (1 + d.glow * 0.25)
+    ctx.globalAlpha = a
+    ctx.fillStyle = ink
+    ctx.beginPath()
+    ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, r, 0, Math.PI * 2)
+    ctx.fill()
+    if (d.glow > 0.02) {
+      ctx.globalAlpha = a * Math.min(1, d.glow * 1.4)
+      ctx.fillStyle = accent
+      ctx.fill()
+    }
+  }
+  ctx.globalAlpha = 1
+  return busy
+}
 export type DotNameOptions = {
   word: string
-  /** Elements whose text color paints the dots and the cursor glow (hidden spans with text-foreground and text-primary). */
   ink: Element
   accent: Element
 }
 
-/** Draws `word` on `canvas` and animates it. The cursor is read over the nearest [data-pointer-host] or section. Returns the cleanup. */
 export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, accent: accentEl }: DotNameOptions) {
   const ctx = canvas.getContext("2d")
   if (!ctx) return () => {}
@@ -147,62 +215,11 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
     cell = canvas.width / C
   }
 
-  const ease = (k: number) => 1 - Math.pow(1 - k, 3)
-
+  const state: DotDraw = { ctx, canvas, dots, end, reduced, start, px, py, cell, ink, accent }
   const draw = (now: number) => {
-    const t = start < 0 ? (reduced ? end : 0) : now - start
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    let busy = t < end
-    const RAD = 4.5
-    for (const d of dots) {
-      let tx = 0
-      let ty = 0
-      let tg = 0
-      if (!reduced) {
-        const dx = d.hx + 0.5 - px
-        const dy = d.hy + 0.5 - py
-        const dist = Math.hypot(dx, dy)
-        if (dist < RAD) {
-          const f = (1 - dist / RAD) ** 2
-          tx = (dx / (dist || 1)) * f * 0.7
-          ty = (dy / (dist || 1)) * f * 0.7
-          tg = f
-        }
-      }
-      d.ox += (tx - d.ox) * 0.18
-      d.oy += (ty - d.oy) * 0.18
-      d.glow += (tg - d.glow) * 0.18
-      if (Math.abs(tx - d.ox) + Math.abs(ty - d.oy) + Math.abs(tg - d.glow) > 0.004) busy = true
-
-      let x = d.hx
-      let y = d.hy
-      let a = 1
-      const lt = t - d.t0
-      if (lt < FLY) {
-        const k = ease(Math.max(0, lt) / FLY)
-        x = d.sx + (d.hx - d.sx) * k
-        y = d.sy + (d.hy - d.sy) * k
-        a = lt < 0 ? 0 : k < 0.85 ? (Math.random() < 0.25 ? 0.25 : 0.55 + k * 0.4) : 1
-      }
-      x += d.ox
-      y += d.oy
-      if (a <= 0) continue
-      const r = cell * 0.36 * (1 + d.glow * 0.25)
-      ctx.globalAlpha = a
-      ctx.fillStyle = ink
-      ctx.beginPath()
-      ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, r, 0, Math.PI * 2)
-      ctx.fill()
-      if (d.glow > 0.02) {
-        ctx.globalAlpha = a * Math.min(1, d.glow * 1.4)
-        ctx.fillStyle = accent
-        ctx.fill()
-      }
-    }
-    ctx.globalAlpha = 1
-    return busy
+    Object.assign(state, { start, px, py, cell, ink, accent })
+    return drawDots(state, now)
   }
-
   const loop = (now: number) => {
     raf = draw(now) ? requestAnimationFrame(loop) : 0
   }

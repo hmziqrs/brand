@@ -32,7 +32,6 @@ const item = (e: (typeof all)[number]): PostItem => ({
   href: `/blog/${e.id}`,
 });
 const related = all.filter((e) => e.id !== entry.id).slice(0, 3).map(item);
-// The site config's author, under the post's own name when the frontmatter gives one.
 const author = site.author && data.author ? { ...site.author, name: data.author } : site.author;
 ---
 

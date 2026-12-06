@@ -1,18 +1,3 @@
-//   bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--static] [--local]
-//
-// --name     The project's name, for its package, icons and pages. The folder's name by default.
-// --symbol   The two letters on its icons. The name's first two by default.
-// --static   Plain files and no server: drops the demo app, the live pages and the /kit gallery.
-// --local    Installs from this checkout: core packed into vendor/, the registries served locally.
-//            The only way in until core is released.
-// --registry Where the kit installs from. The Pages site by default.
-// --core     A version or `file:` tarball for @hmziq/brand-core. A tarball is copied into vendor/.
-// --no-install    Stops before installing.
-// --keep-failed   Keeps the folder when a step fails.
-//
-// Nothing is written until the kit's sources are known to be there, and a
-// failed run removes what it wrote.
-
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -82,7 +67,7 @@ const install = !flags["no-install"];
 const coreVersion = readJson<PkgJson>(join(root, "packages/brand-core/package.json")).version;
 const boilerplate = join(root, "boilerplates", `${kind}-app`);
 const assetsFolder = join(dest, kind === "astro" ? "public" : "static");
-const copyIntegration = join(root, "packages/brand-astro/integration/copy.js");
+const copyIntegration = join(root, "packages/brand-astro/integration/copy.ts");
 const log = (step: string): void => console.log(`\n== ${step}`);
 
 if (install && !flags.local) await checkSources();
@@ -151,8 +136,6 @@ try {
     if (kind === "svelte") run("bunx", ["shadcn-svelte", "add", kit, "--yes", "--overwrite"], dest);
     else {
       run("bunx", ["shadcn@latest", "add", kit, "--yes", "--overwrite"], dest);
-      // shadcn's add rewrites kit imports in .ts files to `src/components/brand/<path>` and drops the extension;
-      // the codemod puts back `#brand/<path with extension>`.
       const kitDir = join(dest, "src/components/brand");
       rewriteAll(kitDir, [[/(["'])src\/components\/brand\//g, "$1$$brand/"]]);
       run("bun", [join(root, "scripts/codemods/brand-imports.ts"), "--root", kitDir, "--src", kitDir], dest);
@@ -200,7 +183,6 @@ async function checkSources(): Promise<void> {
   );
 }
 
-/** A tarball moves into the project, so the project keeps working after the temp folder is gone. */
 function vendorCore(spec: string): string {
   if (!spec.startsWith("file:")) return spec;
   const tarball = spec.slice("file:".length);
@@ -226,27 +208,23 @@ function wireKit(): void {
     rewrite(join(dest, "src/lib/site-frame.svelte"), [[/© 2026 example ·/, "© 2026 {site.name} ·"]]);
     return;
   }
-  // `#brand/*` maps to the workspace kit package in the boilerplate; a copy holds the kit in src/components/brand.
   const pkgPath = join(dest, "package.json");
   const pkg = readJson<PkgJson>(pkgPath);
   pkg.imports = { ...pkg.imports, "#brand/*": "./src/components/brand/*" };
   delete pkg.dependencies?.["@hmziq/brand-astro"];
   writeJson(pkgPath, pkg);
   rewriteIf(join(dest, "src/styles/app.css"), [[/^@source "(?:\.\.\/)+packages\/brand-astro\/src";\n/m, ""]]);
-  // A copy has no @hmziq/brand-astro: astro.config imports brand-copy.js, the copy-mode brand() from packages/brand-astro/integration/copy.js.
   rewrite(join(dest, "astro.config.ts"), [
-    [/^import brand from "@hmziq\/brand-astro\/integration";\n/m, 'import brand from "./brand-copy.js";\n'],
+    [/^import brand from "@hmziq\/brand-astro\/integration";\n/m, 'import brand from "./brand-copy.ts";\n'],
     [/\bbrand\(\{\s*site:\s*(["'])[^"']*\1/, 'brand({ site: "./src/site.ts"'],
   ]);
-  writeFileSync(join(dest, "brand-copy.js"), readFileSync(copyIntegration, "utf8"));
+  writeFileSync(join(dest, "brand-copy.ts"), readFileSync(copyIntegration, "utf8"));
   writeSiteModule();
 }
 
-/** The site config every kit piece reads (`#brand/site.ts` -> `virtual:hmziq/site`). Kept when the boilerplate has one. */
 function writeSiteModule(): void {
   const file = join(dest, "src/site.ts");
   if (existsSync(file)) {
-    // A copy has no icon routes: the icons new-project rendered sit in public/ and are served from there.
     rewriteIf(file, [
       [/^(\s*)name: "[^"]*",/m, "$1name: " + JSON.stringify(name) + ","],
       [/^(\s*)wordmark: "[^"]*",/m, "$1wordmark: " + JSON.stringify(name) + ","],
@@ -274,7 +252,6 @@ function writeSiteModule(): void {
   );
 }
 
-/** The kit's class sources for a copy: the kit folder and core's source in node_modules. */
 function writeCopySources(kitDir: string): void {
   const file = join(kitDir, "styles/sources.css");
   if (!existsSync(join(kitDir, "styles"))) return;
@@ -391,7 +368,6 @@ function rewrite(path: string, replacements: [RegExp, string][]): void {
   writeFileSync(path, source);
 }
 
-/** Like rewrite, but a pattern that isn't there is skipped: for boilerplate lines that may already be gone. */
 function rewriteIf(path: string, replacements: [RegExp, string][]): void {
   if (!existsSync(path)) return;
   const source = readFileSync(path, "utf8");
@@ -399,7 +375,6 @@ function rewriteIf(path: string, replacements: [RegExp, string][]): void {
   if (next !== source) writeFileSync(path, next);
 }
 
-/** Across every text file of a folder; a file may have none of the patterns. */
 function rewriteAll(dir: string, replacements: [RegExp, string][]): void {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);

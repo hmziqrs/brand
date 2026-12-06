@@ -64,52 +64,70 @@ const firstNumber = (value: string): string | undefined => value.match(/-?\d*\.?
 
 const suffix = (token: string, prefix: string): string => token.replace(/^-/, "").slice(prefix.length);
 
-export function styleFor(kind: TokenKind, token: string, value: string): Record<string, string> {
-  if (kind === "size") {
-    const name = suffix(token, "text-");
-    const named = namedSizes[name];
-    if (named) return { "font-size": named[0], "line-height": named[1] };
-    if (themeVar(`text-${name}`)) {
-      return {
-        "font-size": themeVar(`text-${name}`) ?? clampIn(value) ?? `var(--text-${name})`,
-        "line-height": themeVar(`text-${name}--line-height`) ?? "1.1",
-        "letter-spacing": themeVar(`text-${name}--letter-spacing`) ?? "0",
-      };
-    }
-    const size = arbitrary(token) ?? clampIn(value) ?? firstLength(value);
-    return size ? { "font-size": size, "line-height": "1.15" } : {};
+function sizeStyle(token: string, value: string): Record<string, string> {
+  const name = suffix(token, "text-");
+  const named = namedSizes[name];
+  if (named) return { "font-size": named[0], "line-height": named[1] };
+  if (themeVar(`text-${name}`)) {
+    return {
+      "font-size": themeVar(`text-${name}`) ?? clampIn(value) ?? `var(--text-${name})`,
+      "line-height": themeVar(`text-${name}--line-height`) ?? "1.1",
+      "letter-spacing": themeVar(`text-${name}--letter-spacing`) ?? "0",
+    };
   }
-  if (kind === "radius") {
-    const name = token.replace(/^rounded-?/, "");
-    const radius = arbitrary(token) ?? ({ none: "0", full: "9999px" } as Record<string, string>)[name] ?? `var(--radius-${name || "sm"})`;
-    return { "border-radius": radius };
-  }
-  if (kind === "shadow") {
-    const name = token.replace(/^shadow-?/, "");
-    return { "box-shadow": name === "none" ? "none" : (arbitrary(token) ?? `var(--shadow-${name || "sm"})`) };
-  }
-  if (kind === "spacing") {
-    const length = token.match(/^\[(-?[\d.]+(?:px|rem|em|%))\]$/)?.[1];
-    const width = token === "px" ? "1px" : /^\d/.test(token) ? `calc(${themeVar("spacing") ?? "0.25rem"} * ${token})` : (length ?? "0");
-    return { width };
-  }
-  if (kind === "weight") {
-    const weight = namedWeights[suffix(token, "font-")] ?? arbitrary(token) ?? firstNumber(value);
-    return weight ? { "font-weight": weight } : {};
-  }
-  if (kind === "tracking") {
-    const name = suffix(token, "tracking-");
-    const sign = token.startsWith("-") ? "-" : "";
-    const tracking = namedTracking[name] ?? arbitrary(token) ?? firstLength(value) ?? `var(--tracking-${name})`;
-    return { "letter-spacing": sign ? `calc(-1 * ${tracking})` : tracking };
-  }
-  if (kind === "leading") {
-    const name = suffix(token, "leading-");
-    const leading = namedLeading[name] ?? (/^\d+(?:\.\d+)?$/.test(name) ? `calc(var(--spacing, 0.25rem) * ${name})` : undefined) ?? arbitrary(token) ?? firstNumber(value);
-    return leading ? { "line-height": leading } : {};
-  }
+  const size = arbitrary(token) ?? clampIn(value) ?? firstLength(value);
+  return size ? { "font-size": size, "line-height": "1.15" } : {};
+}
+
+function radiusStyle(token: string): Record<string, string> {
+  const name = token.replace(/^rounded-?/, "");
+  const radius = arbitrary(token) ?? ({ none: "0", full: "9999px" } as Record<string, string>)[name] ?? `var(--radius-${name || "sm"})`;
+  return { "border-radius": radius };
+}
+
+function shadowStyle(token: string): Record<string, string> {
+  const name = token.replace(/^shadow-?/, "");
+  return { "box-shadow": name === "none" ? "none" : (arbitrary(token) ?? `var(--shadow-${name || "sm"})`) };
+}
+
+function spacingStyle(token: string): Record<string, string> {
+  const length = token.match(/^\[(-?[\d.]+(?:px|rem|em|%))\]$/)?.[1];
+  const width = token === "px" ? "1px" : /^\d/.test(token) ? `calc(${themeVar("spacing") ?? "0.25rem"} * ${token})` : (length ?? "0");
+  return { width };
+}
+
+function weightStyle(token: string, value: string): Record<string, string> {
+  const weight = namedWeights[suffix(token, "font-")] ?? arbitrary(token) ?? firstNumber(value);
+  return weight ? { "font-weight": weight } : {};
+}
+
+function trackingStyle(token: string, value: string): Record<string, string> {
+  const name = suffix(token, "tracking-");
+  const sign = token.startsWith("-") ? "-" : "";
+  const tracking = namedTracking[name] ?? arbitrary(token) ?? firstLength(value) ?? `var(--tracking-${name})`;
+  return { "letter-spacing": sign ? `calc(-1 * ${tracking})` : tracking };
+}
+
+function leadingStyle(token: string, value: string): Record<string, string> {
+  const name = suffix(token, "leading-");
+  const leading = namedLeading[name] ?? (/^\d+(?:\.\d+)?$/.test(name) ? `calc(var(--spacing, 0.25rem) * ${name})` : undefined) ?? arbitrary(token) ?? firstNumber(value);
+  return leading ? { "line-height": leading } : {};
+}
+
+function familyStyle(token: string): Record<string, string> {
   const family = namedFamilies[suffix(token, "font-")] ?? arbitrary(token);
   return family ? { "font-family": family } : {};
+}
+
+export function styleFor(kind: TokenKind, token: string, value: string): Record<string, string> {
+  if (kind === "size") return sizeStyle(token, value);
+  if (kind === "radius") return radiusStyle(token);
+  if (kind === "shadow") return shadowStyle(token);
+  if (kind === "spacing") return spacingStyle(token);
+  if (kind === "weight") return weightStyle(token, value);
+  if (kind === "tracking") return trackingStyle(token, value);
+  if (kind === "leading") return leadingStyle(token, value);
+  return familyStyle(token);
 }
 
 export function styleText(style: Record<string, string>): string {

@@ -1,23 +1,7 @@
-// Brand rule: every class in a class list is one Tailwind generates from the kit's theme, or one a stylesheet defines.
-// Tailwind v4 drops an unknown class without a word (`rounded-huge`, `shadow-soft`, `bg-brand`), so this compiles each against the design system its code is built with.
 import { existsSync } from "node:fs"
 import { join, relative } from "node:path"
-import { fileURLToPath } from "node:url"
-import { checkSource, type Finding } from "../packages/brand-check/index.js"
-
-const root = fileURLToPath(new URL("..", import.meta.url))
-const astro = "boilerplates/astro-app/src/styles/app.css"
-const svelte = ["packages/brand-svelte/src/lib/styles/kit.css", "packages/brand-core/theme.css"]
-const scans: [string, string | string[]][] = [
-  ["packages/brand-astro/src", astro],
-  ["boilerplates/astro-app/src", astro],
-  ["apps/site/src", "apps/site/src/styles/app.css"],
-  ["packages/brand-svelte/src/lib", svelte],
-  ["boilerplates/svelte-app/src", svelte],
-  ["packages/brand-core/src", astro],
-  ["packages/brand-core/src", svelte],
-]
-const defines = ["packages/brand-core", "packages/brand-astro/src", "packages/brand-svelte/src", "boilerplates/astro-app/src", "boilerplates/svelte-app/src", "apps/site/src"]
+import { checkSource, type Finding } from "../packages/brand-check/index.ts"
+import { classScans as scans, defines, root } from "./brand-scopes.ts"
 
 const missing = [...scans.flatMap(([path, sheet]) => [path, ...[sheet].flat()]), ...defines].filter((path) => !existsSync(join(root, path)))
 if (missing.length) {

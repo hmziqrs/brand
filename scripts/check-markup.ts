@@ -1,10 +1,9 @@
-// Fails when a piece renders different markup in the Svelte and Astro kits.
-// usage: bun run check:markup [PieceName ...]
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderSvelte } from "./markup/render-svelte.ts";
+import { markupFunction } from "../packages/brand-roster/markup-functions.ts";
 import { LIST_NAMES, normalize, type Lists } from "./markup/normalize.ts";
 
 type Piece = { name: string; svelteFile: string; astroFile?: string; props?: string };
@@ -88,7 +87,7 @@ async function renderAstro(all: Target[]): Promise<Map<string, Rendered>> {
 }
 
 function withFunctions(sources: Record<string, string>): Record<string, unknown> {
-	return Object.fromEntries(Object.entries(sources).map(([name, source]) => [name, (0, eval)(`(${source})`)]));
+	return Object.fromEntries(Object.entries(sources).map(([name, key]) => [name, markupFunction(key)]));
 }
 
 function lineDiff(svelte: string[], astro: string[]): string[] {

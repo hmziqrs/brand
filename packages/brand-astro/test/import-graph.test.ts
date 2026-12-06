@@ -2,10 +2,8 @@ import { describe, expect, it } from "bun:test";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-// @ts-expect-error plain JS module without its own types
-import { brandAliases, brandGraph } from "../integration/import-graph.js";
-// @ts-expect-error plain JS module without its own types
-import { kitSrc } from "../integration/paths.js";
+import { brandAliases, brandGraph } from "../integration/import-graph.ts";
+import { kitSrc } from "../integration/paths.ts";
 
 describe("brandAliases", () => {
   it("keeps Vite aliases that point into the kit and skips the rest", () => {

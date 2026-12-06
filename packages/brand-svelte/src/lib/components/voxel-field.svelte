@@ -4,11 +4,8 @@
 	import type { VoxelFieldProps } from "@hmziq/brand-core/props";
 
 	let {
-		/** Half a column's width, in pixels. */
 		size = 22,
-		/** How far the cursor reaches, in pixels. */
 		reach = 115,
-		/** How high the cursor raises a column, in pixels. */
 		lift = 58,
 		quiet = false,
 		class: className,

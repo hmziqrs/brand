@@ -61,7 +61,7 @@ const first = "hmziq";
     const first = input.placeholder;
     input.addEventListener("input", () => {
       const name = input.value.trim() || first;
-      mark.firstChild!.textContent = name;
+      if (mark.firstChild) mark.firstChild.textContent = name;
       draw(svg, name);
     });
   }

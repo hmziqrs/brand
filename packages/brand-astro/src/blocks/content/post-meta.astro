@@ -1,10 +1,4 @@
 ---
-/*
- * A post's facts in one row: its topic as a colored Tag, the date, the
- * reading time and when it was updated. Tone, topic label, topic link and
- * the date's words come from the site config unless the post or a prop
- * says otherwise.
- */
 import { isoDate } from "@hmziq/brand-core/format";
 import * as recipes from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
@@ -21,7 +15,6 @@ const topic = post.topic;
 const topicTone = topic ? (post.tone ?? tone?.(topic) ?? site.topicTone(topic)) : undefined;
 const href = topic && link ? (topicHref ?? site.topicHref)?.(topic) : undefined;
 
-/** `datetime` only takes an ISO date; words like "Spring 2026" print without one. */
 const when = (input: DateInput) => {
   const iso = isoDate(input);
   return { iso: /^\d{4}-\d{2}(-\d{2})?$/.test(iso) ? iso : undefined, text: site.date(input) };

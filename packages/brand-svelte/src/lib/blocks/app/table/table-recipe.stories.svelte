@@ -156,7 +156,7 @@
 	}
 </script>
 
-{#snippet statusOf(member)}
+{#snippet statusOf(member: Member)}
 	{#if member.status === 'Active'}
 		<Tag tone="success" marker>Active</Tag>
 	{:else if member.status === 'Invited'}
@@ -166,7 +166,7 @@
 	{/if}
 {/snippet}
 
-{#snippet memberCell(member, selectable = true)}
+{#snippet memberCell(member: Member, selectable = true)}
 	<span class="flex items-center gap-3">
 		{#if selectable}
 			<RowCheckbox

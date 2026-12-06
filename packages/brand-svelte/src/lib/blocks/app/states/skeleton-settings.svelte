@@ -23,8 +23,6 @@
 
 	const controlShape = $derived(control ?? (orientation === "vertical" ? "field" : "switch"));
 
-	// Written out, not assembled: Tailwind must see each class name whole in source,
-	// so the classes are picked by the line pair the copy takes.
 	const sectionDescription = {
 		"1,1": "h-5",
 		"2,1": "h-10 sm:h-5",

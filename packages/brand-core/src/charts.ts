@@ -1,4 +1,3 @@
-/** Round axis steps covering min–max in about `count` ticks, e.g. 0, 500, 1000, 1500. */
 export function niceTicks(min: number, max: number, count = 5): number[] {
   const stepOf = (rough: number, corr: number) => {
     const dc = rough === 0 ? 1 : Math.floor(Math.log10(Math.abs(rough))) + 1
@@ -24,7 +23,6 @@ export function niceTicks(min: number, max: number, count = 5): number[] {
   return out
 }
 
-/** A smooth SVG path through evenly spaced points that never overshoots them (monotone cubic). */
 export function monotonePath(pts: { x: number; y: number }[]): string {
   const n = pts.length
   if (n === 0) return ""

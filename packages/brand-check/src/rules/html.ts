@@ -1,0 +1,118 @@
+import { parseDocument } from "htmlparser2"
+import { lineAt } from "../files.ts"
+import { isLabel, message as labelMessage, snippetOf } from "./labels.ts"
+import type { Finding } from "../types.ts"
+
+export type Node = { type: string; name?: string; data?: string; attribs?: Record<string, string>; children?: Node[]; parent?: Node | null; startIndex?: number | null }
+
+const skippedTags = new Set(["header", "nav", "script", "style", "template", "noscript", "title", "desc"])
+
+function hiddenFromReaders(node: Node) {
+  const a = node.attribs ?? {}
+  if ("hidden" in a) return true
+  if (a["aria-hidden"] === "true") return true
+  if ((a.class ?? "").split(/\s+/).includes("sr-only")) return true
+  if (/display\s*:\s*none/i.test(a.style ?? "")) return true
+  return false
+}
+
+function slotOf(node: Node | null | undefined) {
+  for (let n = node; n; n = n.parent) if (n.attribs?.["data-slot"]) return n.attribs["data-slot"]
+  return undefined
+}
+
+function find(node: Node, test: (n: Node) => boolean): Node | undefined {
+  for (const child of node.children ?? []) {
+    if (child.type === "tag" && test(child)) return child
+    const hit = find(child, test)
+    if (hit) return hit
+  }
+  return undefined
+}
+
+type Group = { at: number; texts: string[]; slot?: string }
+
+function addGroupText(node: Node, child: Node, groups: Map<Node | string, Group>) {
+  const text = (child.data ?? "").replace(/\s+/g, " ").trim()
+  if (!text) return
+  const slot = slotOf(node)
+  const key = slot ?? node
+  const group = groups.get(key) ?? { at: child.startIndex ?? 0, texts: [], slot }
+  group.texts.push(text)
+  groups.set(key, group)
+}
+
+function descendInto(child: Node): boolean {
+  if (skippedTags.has(child.name ?? "") || child.type !== "tag") return true
+  return hiddenFromReaders(child)
+}
+
+function aboveH1(file: string, source: string, root: Node): Finding[] {
+  const scope = find(root, (n) => n.name === "main") ?? find(root, (n) => n.name === "body") ?? root
+  if (!find(scope, (n) => n.name === "h1")) return []
+  const groups: Map<Node | string, Group> = new Map()
+  let done = false
+  const visit = (node: Node) => {
+    for (const child of node.children ?? []) {
+      if (done) return
+      if (child.type === "text") {
+        addGroupText(node, child, groups)
+        continue
+      }
+      if (child.type !== "tag" && child.type !== "script" && child.type !== "style") continue
+      if (child.name === "h1") {
+        done = true
+        return
+      }
+      if (descendInto(child)) {
+        if (find(child, (n) => n.name === "h1")) visit(child)
+        continue
+      }
+      visit(child)
+    }
+  }
+  visit(scope)
+  return [...groups.values()].map(({ at, texts, slot }) => {
+    const text = texts.join(" ")
+    return {
+      rule: "above-h1" as const,
+      file,
+      line: lineAt(source, at),
+      message: "text above the page's h1; a page opens with its h1",
+      snippet: text.length > 140 ? `${text.slice(0, 137)}...` : text,
+      ...(slot ? { slot } : {}),
+    }
+  })
+}
+
+function labelsHtml(file: string, source: string, root: Node): Finding[] {
+  const found: Finding[] = []
+  const visit = (node: Node) => {
+    for (const child of node.children ?? []) {
+      if (child.type !== "tag") continue
+      const classes = child.attribs?.class
+      if (classes && isLabel(classes)) {
+        const slot = slotOf(child)
+        found.push({
+          rule: "labels",
+          file,
+          line: lineAt(source, child.startIndex ?? 0),
+          message: labelMessage,
+          snippet: snippetOf(classes),
+          ...(slot ? { slot } : {}),
+        })
+      }
+      visit(child)
+    }
+  }
+  visit(root)
+  return found
+}
+
+export function checkPage(file: string, source: string, rules: ReadonlySet<string>) {
+  const root = (parseDocument(source, { withStartIndices: true })) as Node
+  return [
+    ...(rules.has("above-h1") ? aboveH1(file, source, root) : []),
+    ...(rules.has("labels") ? labelsHtml(file, source, root) : []),
+  ]
+}

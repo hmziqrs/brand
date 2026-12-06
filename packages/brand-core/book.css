@@ -1,11 +1,3 @@
-/*
- * A closed book in 3D (the kit's Book). Plain CSS, so the same book draws in
- * any framework: the book is `[data-slot="book"]`, its cover colors are
- * `[data-face]` (ink and paper; oxide is the kit's .band-orange), and each
- * shaded edge is a `[data-part]`. Sizes are in cqw, so the book scales with
- * its own width.
- */
-
 [data-slot="book"] {
   container-type: inline-size;
 }

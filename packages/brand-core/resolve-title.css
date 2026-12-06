@@ -1,8 +1,3 @@
-/* The letters of a resolve title ([data-slot="resolve-title"], motion/resolve-title.ts):
-   each [data-ch] resolves in from a blur, centre out, then shimmers in the accent; --g
-   (0–1, set by the cursor) lights it. [data-wait] holds them hidden until the title is
-   in view. Reduced motion shows the letters still. */
-
 @property --resolve-title-s {
   syntax: "<number>";
   inherits: false;

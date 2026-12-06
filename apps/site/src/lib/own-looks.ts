@@ -20,4 +20,4 @@ export const words: Record<Business, { name: string; links: [string, string]; ti
   gardening: { name: "hedgerow", links: ["Prices", "Book"], title: "Your hedge, cut every third week.", lede: "We cut it and take the clippings with us.", cta: "Get a price" },
 };
 
-export const rotate = (business: Business, by: number): Business => businesses[(businesses.indexOf(business) + by) % businesses.length]!;
+export const rotate = (business: Business, by: number): Business => businesses[(businesses.indexOf(business) + by) % businesses.length];

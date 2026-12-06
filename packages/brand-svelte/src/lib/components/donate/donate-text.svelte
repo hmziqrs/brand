@@ -1,11 +1,10 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	let { text, class: className }: { text: string; class?: string } = $props();
 
 	const POOL = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
-	// svelte-ignore state_referenced_locally
-	let shown = $state(text);
-	// svelte-ignore state_referenced_locally
-	let last = text;
+	let shown = $state(untrack(() => text));
+	let last = untrack(() => text);
 
 	$effect(() => {
 		const to = text;

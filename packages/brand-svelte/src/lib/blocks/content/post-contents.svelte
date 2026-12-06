@@ -75,7 +75,6 @@
 	$effect(() => {
 		if (!list) return;
 		const el = list;
-		// A list too short to scroll would hand the wheel or the swipe to the page.
 		const hold = (event: Event) => {
 			if (el.scrollHeight <= el.clientHeight) event.preventDefault();
 		};

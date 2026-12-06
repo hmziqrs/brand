@@ -13,7 +13,6 @@
 		code = "",
 		lang = "text",
 		label,
-		/** Renders tabs and replaces `code` and `lang`. */
 		files,
 		copy = true,
 		langChip = false,

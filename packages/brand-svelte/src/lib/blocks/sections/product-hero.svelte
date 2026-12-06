@@ -20,7 +20,6 @@
 		stage,
 		class: className,
 	}: ProductHeroProps & {
-		/** Under the lede: a tag, a release link. Nothing sits above the page's h1. */
 		eyebrow?: Snippet;
 		actions?: Snippet;
 		note?: Snippet;

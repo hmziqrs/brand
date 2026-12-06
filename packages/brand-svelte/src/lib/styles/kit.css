@@ -1,16 +1,7 @@
-/*
- * The kit's stylesheet: the one the shadcn-svelte CLI edits (components.json
- * → tailwind.css). It loads the framework CSS, nothing more. Every color
- * comes from core's theme.css, which the app stylesheet loads next to this
- * file, so the color variables and `@theme`
- * mappings `shadcn-svelte init` writes here are deleted again after init.
- */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn-svelte/tailwind.css";
 
-/* Crisp text everywhere: match the reference rendering (macOS defaults to
-   subpixel-antialiased, which reads heavier than the lab's docs pages). */
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;

@@ -1,5 +1,3 @@
-// Storage can be refused (private windows); the tweakers work without it.
-
 const SAVED = "brand:tweaks-saved"
 
 function migrated(key: string, legacy?: string) {
@@ -12,7 +10,6 @@ function migrated(key: string, legacy?: string) {
   return old
 }
 
-/** `start` with the keys of `saved` that `start` also has. */
 export function mergeSaved<T extends object>(start: T, saved: unknown): T {
   if (!saved || typeof saved !== "object" || Array.isArray(saved)) return start
   return { ...start, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in start)) }
@@ -26,7 +23,6 @@ export function loadSaved<T extends object>(key: string, start: T, legacy?: stri
   }
 }
 
-/** Stores `value` under `key` when it differs from what is stored, and tells other tweakers on the page. */
 export function save(key: string, value: unknown) {
   try {
     const json = JSON.stringify(value)
@@ -37,7 +33,6 @@ export function save(key: string, value: unknown) {
   }
 }
 
-/** Calls `apply` with the parsed value each time a tweaker on this page or in another tab saves `key`. Returns the unsubscribe function. */
 export function onSaved(key: string, apply: (value: unknown) => void): () => void {
   const take = (json: string | null | undefined) => {
     if (typeof json !== "string") return
@@ -61,7 +56,6 @@ export function onSaved(key: string, apply: (value: unknown) => void): () => voi
   }
 }
 
-/** Clamped to the slider's range; undefined when the value isn't a number. */
 export function within(value: unknown, min: number, max: number) {
   return typeof value === "number" && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : undefined
 }

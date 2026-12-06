@@ -125,14 +125,11 @@
 	:global(:where(article.docs-page) code:not(:where(pre, [data-panel], [data-preview]) code)) {
 		margin: 0 2px;
 		padding: 3px 5px;
-		/* brand-check-ignore-next-line colors */
-		border: 1px solid rgb(69 76 84);
+		border: 1px solid var(--border);
 		border-radius: 0.2em;
-		/* brand-check-ignore-next-line colors */
-		background-color: rgb(38 74 115 / 0.15);
+		background-color: color-mix(in oklab, var(--primary) 15%, transparent);
 		color: color-mix(in srgb, var(--foreground) 70%, transparent);
-		/* brand-check-ignore-next-line scale */
-		font-size: 13px;
+		font-size: var(--text-xs);
 		line-height: 1;
 		white-space: nowrap;
 	}
@@ -151,8 +148,7 @@
 		align-self: start;
 		margin: 0;
 		border-collapse: collapse;
-		/* brand-check-ignore-next-line scale */
-		font-size: 14px;
+		font-size: var(--text-sm);
 		line-height: 24px;
 	}
 	:global(:where(article.docs-page) > table :where(th, td)) {
@@ -163,8 +159,7 @@
 	}
 	:global(:where(article.docs-page) > table > thead :where(th)) {
 		text-align: center;
-		/* brand-check-ignore-next-line scale */
-		font-weight: 700;
+		font-weight: var(--font-weight-semibold);
 	}
 	:global(:where(article.docs-page) > table > tbody :where(tr:nth-of-type(2n))) {
 		background-color: var(--card);

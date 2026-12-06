@@ -17,7 +17,6 @@
 		compare,
 		faq,
 		href = "#",
-		/** The billing mode shown, an index into the options; bind it to keep it. */
 		mode = $bindable(0),
 		id = "pricing",
 		class: className,

@@ -1,21 +1,4 @@
 ---
-/*
- * A newsletter signup: an email field and one button, in a row (inline) or
- * stacked with a visible label. The endpoint comes from the site config's
- * `newsletter` or the `config` prop.
- *
- * mode "json" posts the form's fields as JSON with fetch: `rename` maps a
- * field name to the endpoint's (e.g. the captcha's response to "token"). A
- * 2xx answer is done; a 429 starts a countdown from `retryAfter` (seconds,
- * in the JSON or the Retry-After header; when the answer names none, the
- * config's `retryAfter` or the `retryAfter` prop, default 600 s = 10 min)
- * that survives a reload; any other
- * answer shows its `error` text, or a message that says how to fix it.
- * Success dispatches `newsletter:subscribed` (bubbles, detail { email }).
- * mode "form" is a plain form submit (GET or POST) after the address checks out.
- * With a `captcha` slot the form sends nothing until the captcha has written a
- * named field with a value (it fails closed while the widget is still loading).
- */
 import type { HTMLAttributes } from "astro/types";
 import type { NewsletterMessage } from "@hmziq/brand-core/data";
 import type { NewsletterFormProps } from "@hmziq/brand-core/props";
@@ -30,7 +13,6 @@ export type { NewsletterMessage };
 
 type Props = Omit<HTMLAttributes<"form">, "children" | "action" | "method"> & NewsletterFormProps;
 
-/** The wait after a 429 that names none: ten minutes, long enough for most rate-limit windows to pass. */
 const RETRY_AFTER = 600;
 
 const {
@@ -48,7 +30,6 @@ const {
   ...rest
 } = Astro.props;
 
-// The kit bases paths from the site config only; a config passed as a prop is used as given.
 const config: Newsletter | undefined =
   configProp ?? (site.newsletter ? { ...site.newsletter, action: site.link(site.newsletter.action), page: site.newsletter.page ? site.link(site.newsletter.page) : undefined } : undefined);
 const method = config?.method ?? (config?.mode === "form" ? "get" : "post");
@@ -131,6 +112,95 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     }
   };
 
+
+  type SubmitContext = {
+    form: HTMLFormElement;
+    email: HTMLInputElement;
+    json: boolean;
+    rename: Record<string, string>;
+    messages: Messages;
+    lock: (locked: boolean) => void;
+    resetCaptcha: () => void;
+    show: (text: string, tone: Tone) => void;
+    countdown: (until: number) => void;
+    readJson: (response: Response) => Promise<{ error?: unknown; message?: unknown; retryAfter?: unknown }>;
+    fallbackRetry: number;
+    retryKey: string;
+  };
+
+  function captchaProblem({ form, messages, show }: SubmitContext): boolean {
+    const captcha = form.querySelector("[data-newsletter-captcha]");
+    if (!captcha) return false;
+    const answers = [...captcha.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[name], textarea[name]")];
+    if (answers.some((input) => input.value)) return false;
+    show(messages.captcha, "error");
+    return true;
+  }
+
+  function formBody({ form, email, rename }: SubmitContext): Record<string, string> {
+    const body: Record<string, string> = {};
+    for (const [name, value] of new FormData(form)) {
+      if (typeof value === "string") body[rename[name] ?? name] = name === email.name ? value.trim() : value;
+    }
+    return body;
+  }
+
+  async function submitNewsletter(ctx: SubmitContext, event: SubmitEvent) {
+    const { form, email, json, messages, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey } = ctx;
+    if (!email.checkValidity() || !email.value.trim()) {
+      event.preventDefault();
+      show(messages.invalid, "error");
+      email.focus();
+      return;
+    }
+    if (captchaProblem(ctx)) {
+      event.preventDefault();
+      return;
+    }
+    if (!json) return;
+    event.preventDefault();
+    const body = formBody(ctx);
+    lock(true);
+    show(messages.sending, "info");
+    let response: Response;
+    try {
+      response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      lock(false);
+      show(messages.offline, "error");
+      return;
+    }
+    const data = await readJson(response);
+    if (response.ok) {
+      const address = email.value.trim();
+      lock(false);
+      form.reset();
+      resetCaptcha();
+      show(messages.done, "success");
+      form.dispatchEvent(new CustomEvent("newsletter:subscribed", { bubbles: true, detail: { email: address } }));
+      return;
+    }
+    if (response.status === 429) {
+      const header = Number(response.headers.get("Retry-After"));
+      const seconds = Number(data.retryAfter) || (header > 0 ? header : fallbackRetry);
+      const until = Date.now() + seconds * 1000;
+      try {
+        localStorage.setItem(retryKey, String(until));
+      } catch {}
+      resetCaptcha();
+      countdown(until);
+      return;
+    }
+    lock(false);
+    resetCaptcha();
+    const text = typeof data.error === "string" ? data.error : typeof data.message === "string" ? data.message : messages.failed;
+    show(text, "error");
+  }
+
   mountEach<HTMLFormElement>("form[data-slot='newsletter-form']", (form) => {
     const email = form.querySelector<HTMLInputElement>("input[type='email']");
     const message = form.querySelector<HTMLElement>("[data-newsletter-message]");
@@ -144,7 +214,6 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     const fallbackRetry = Number(form.dataset.retry) || 600;
     let timer = 0;
 
-    // Script on: the messages below replace the browser's own bubbles.
     form.noValidate = true;
     if (form.dataset.prefill !== undefined && !email.value) {
       const fromUrl = new URLSearchParams(location.search).get("email");
@@ -193,71 +262,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
       if (saved > Date.now()) countdown(saved);
     } catch {}
 
-    const onSubmit = async (event: SubmitEvent) => {
-      if (!email.checkValidity() || !email.value.trim()) {
-        event.preventDefault();
-        show(messages.invalid, "error");
-        email.focus();
-        return;
-      }
-      // Fail closed: with a captcha slot, nothing goes out until the widget has written a named
-      // field with a value. Before its script loads there is no field at all, which also blocks.
-      const captcha = form.querySelector("[data-newsletter-captcha]");
-      const answers = captcha ? [...captcha.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[name], textarea[name]")] : [];
-      if (captcha && !answers.some((input) => input.value)) {
-        event.preventDefault();
-        show(messages.captcha, "error");
-        return;
-      }
-      if (!json) return;
-
-      event.preventDefault();
-      const body: Record<string, string> = {};
-      for (const [name, value] of new FormData(form)) {
-        if (typeof value === "string") body[rename[name] ?? name] = name === email.name ? value.trim() : value;
-      }
-
-      lock(true);
-      show(messages.sending, "info");
-      let response: Response;
-      try {
-        response = await fetch(form.action, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(body),
-        });
-      } catch {
-        lock(false);
-        show(messages.offline, "error");
-        return;
-      }
-      const data = await readJson(response);
-
-      if (response.ok) {
-        const address = email.value.trim();
-        lock(false);
-        form.reset();
-        resetCaptcha();
-        show(messages.done, "success");
-        form.dispatchEvent(new CustomEvent("newsletter:subscribed", { bubbles: true, detail: { email: address } }));
-        return;
-      }
-      if (response.status === 429) {
-        const header = Number(response.headers.get("Retry-After"));
-        const seconds = Number(data.retryAfter) || (header > 0 ? header : fallbackRetry);
-        const until = Date.now() + seconds * 1000;
-        try {
-          localStorage.setItem(retryKey, String(until));
-        } catch {}
-        resetCaptcha();
-        countdown(until);
-        return;
-      }
-      lock(false);
-      resetCaptcha();
-      const text = typeof data.error === "string" ? data.error : typeof data.message === "string" ? data.message : messages.failed;
-      show(text, "error");
-    };
+    const onSubmit = (event: SubmitEvent) => submitNewsletter({ form, email, json, rename, messages, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey }, event);
 
     const onInput = () => {
       if (!timer && message.classList.contains(tones.error)) clear();

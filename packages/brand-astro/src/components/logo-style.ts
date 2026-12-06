@@ -10,7 +10,6 @@ export function letterStyle(look: LogoLook): Record<string, string> {
   };
 }
 
-/** The square at the end of the name: its size and shape, `size` em across. Undefined for no square. */
 export function squareStyle(look: LogoLook, size: number, color: LogoColor): Record<string, string> | undefined {
   const { shape, gap, lift } = look;
   if (shape === "none") return undefined;
@@ -27,7 +26,6 @@ export function squareStyle(look: LogoLook, size: number, color: LogoColor): Rec
   });
   if (shape === "bar") return box(size * 0.34, size * 2.1, "0", { "--logo-spin": "180deg" });
   if (shape === "diamond") {
-    // Turned a quarter, a square reaches further; a smaller one, with room either side, keeps the same footprint.
     const side = size * 0.78;
     return box(side, side, "0", { rotate: "45deg", marginLeft: `${gap + side * 0.2}em`, marginRight: `${side * 0.2}em`, verticalAlign: `${lift + side * 0.2}em`, "--logo-turn": "45deg" });
   }

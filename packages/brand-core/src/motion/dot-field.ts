@@ -1,13 +1,10 @@
 import { reducedMotion } from "./canvas"
 
 export type DotFieldOptions = {
-  /** Distance between dots in pixels. */
   gap?: number
-  /** The cursor's reach in pixels. */
   reach?: number
 }
 
-/** A dot's place and look at distance `d` from the cursor: pushed away, larger and brighter the nearer it is, and hot inside the inner quarter of the reach. */
 export const dotAt = (x: number, y: number, mx: number, my: number, reach: number) => {
   const d = Math.hypot(x - mx, y - my)
   const k = Math.max(0, 1 - d / reach)
@@ -22,7 +19,6 @@ export const dotAt = (x: number, y: number, mx: number, my: number, reach: numbe
   }
 }
 
-/** Runs dots on `canvas`, filling `host`; the cursor anywhere on the page near it moves them. The dots take `host`'s text color and its --orange when hot. Returns the cleanup. */
 export function mountDotField(host: HTMLElement, canvas: HTMLCanvasElement, { gap = 22, reach = 140 }: DotFieldOptions = {}) {
   const ctx = canvas.getContext("2d")
   if (!ctx) return () => {}

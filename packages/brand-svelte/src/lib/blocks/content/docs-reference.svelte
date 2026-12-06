@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
-	import { tick } from "svelte";
+	import { tick, untrack } from "svelte";
 	import PanelLeft from "@lucide/svelte/icons/panel-left";
 	import Pencil from "@lucide/svelte/icons/pencil";
 	import { fill } from "@hmziq/brand-core/strings";
 	import { brandStrings } from "$brand/site.js";
-	import { cn } from "$brand/utils.js";
+	import { cn, delegateClicks } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
 	import Tag from "$brand/components/tag.svelte";
@@ -29,8 +29,7 @@
 
 	const t = brandStrings();
 
-	// svelte-ignore state_referenced_locally
-	let key = $state(site.start);
+	let key = $state(untrack(() => site.start));
 	let query = $state("");
 	let open = $state(false);
 	let root = $state<HTMLElement>();
@@ -48,8 +47,7 @@
 	}
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} onclick={(e) => docsFollow(e, here, show)} style:--docs-top="{offset + 24}px" class={className} {...rest}>
+<div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} {@attach delegateClicks((e) => docsFollow(e, here, show))} style:--docs-top="{offset + 24}px" class={className} {...rest}>
 	<Container size="wide">
 		<div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
 			<nav aria-label={t.docs.pages}>

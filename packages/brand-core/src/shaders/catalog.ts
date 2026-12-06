@@ -1,4 +1,5 @@
 import presets from "./presets.json";
+import { LEGACY_MATERIAL_SCHEMA } from "../presets/legacy";
 
 
 export type ShaderLayer = {
@@ -6,8 +7,6 @@ export type ShaderLayer = {
   seed: number; density: number; speed: number; contrast: number; balance: number; grain: number;
 };
 
-/** Carbon twill (mode 20) extras: every value is an offset from the kit's twill, so all zeros draws it unchanged.
- * `flat` 1 removes the diagonal sheen and lights over/under strands at fixed `over`/`under` levels. */
 export type ShaderWeave = {
   flat: number; over: number; under: number; sheenWidth: number;
   bundle: number; filaments: number; filamentStrength: number; resin: number;
@@ -55,16 +54,46 @@ function mergeNumbers(target: object, patch: Record<string, unknown>, ranges: Re
   }
 }
 
-/** The schema id a material recipe document carries. */
 export const MATERIAL_SCHEMA = "brand-material-v2";
-/** The schema ids a recipe document may carry: the current one, and the old name files saved before it. */
-// neutral-ignore-next-line: reads recipe files saved under the old schema name
-export const MATERIAL_SCHEMAS: readonly string[] = [MATERIAL_SCHEMA, "hmziq-material-v2"];
+export const MATERIAL_SCHEMAS: readonly string[] = [MATERIAL_SCHEMA, LEGACY_MATERIAL_SCHEMA];
 
 function copyRecipe(recipe: ShaderRecipe): ShaderRecipe {
   const copy = { ...recipe, a: { ...recipe.a }, b: { ...recipe.b }, palette: [...recipe.palette] };
   if (recipe.weave) copy.weave = { ...recipe.weave };
   return copy;
+}
+
+function mergeLayers(next: ShaderRecipe, patch: Record<string, unknown>) {
+  for (const side of ["a", "b"] as const) {
+    if (side in patch) mergeNumbers(next[side], object(patch[side]), layerRanges);
+  }
+}
+
+function mergeWeave(next: ShaderRecipe, patch: Record<string, unknown>) {
+  if (!("weave" in patch)) return;
+  const weave = { ...weaveDefaults, ...next.weave };
+  mergeNumbers(weave, object(patch.weave), weaveRanges);
+  next.weave = weave;
+}
+
+function validPalette(value: unknown): value is [string, string, string] {
+  if (!Array.isArray(value) || value.length !== 3) return false;
+  return value.every(color =>
+    typeof color === "string" && /^#[\da-f]{6}$/i.test(color) && (typeof CSS === "undefined" || CSS.supports("color", color)));
+}
+
+function mergePalette(next: ShaderRecipe, patch: Record<string, unknown>) {
+  if (!("palette" in patch)) return;
+  if (!validPalette(patch.palette)) throw new Error("The palette needs three six-digit hex colors.");
+  next.palette = [...patch.palette];
+}
+
+function mergeIdentity(next: ShaderRecipe, patch: Record<string, unknown>) {
+  for (const key of ["id", "name"] as const) {
+    if (!(key in patch)) continue;
+    if (typeof patch[key] !== "string") throw new Error(`Invalid ${key}.`);
+    next[key] = patch[key].slice(0, 80);
+  }
 }
 
 export function normalizeShaderRecipe(input: unknown, current: ShaderRecipe = shaderLooks[0]): ShaderRecipe {
@@ -75,27 +104,10 @@ export function normalizeShaderRecipe(input: unknown, current: ShaderRecipe = sh
   if (!known.some(key => key in patch)) throw new Error("No shader settings found.");
   const next = copyRecipe(current);
   mergeNumbers(next, patch, recipeRanges);
-  for (const side of ["a", "b"] as const) {
-    if (side in patch) mergeNumbers(next[side], object(patch[side]), layerRanges);
-  }
-  if ("weave" in patch) {
-    const weave = { ...weaveDefaults, ...next.weave };
-    mergeNumbers(weave, object(patch.weave), weaveRanges);
-    next.weave = weave;
-  }
-  if ("palette" in patch) {
-    if (!Array.isArray(patch.palette) || patch.palette.length !== 3 || patch.palette.some(color =>
-      typeof color !== "string" || !/^#[\da-f]{6}$/i.test(color) || (typeof CSS !== "undefined" && !CSS.supports("color", color)))) {
-      throw new Error("The palette needs three six-digit hex colors.");
-    }
-    next.palette = [...patch.palette];
-  }
-  for (const key of ["id", "name"] as const) {
-    if (key in patch) {
-      if (typeof patch[key] !== "string") throw new Error(`Invalid ${key}.`);
-      next[key] = patch[key].slice(0, 80);
-    }
-  }
+  mergeLayers(next, patch);
+  mergeWeave(next, patch);
+  mergePalette(next, patch);
+  mergeIdentity(next, patch);
   return next;
 }
 

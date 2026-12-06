@@ -16,15 +16,11 @@
 		class: className,
 	}: WorkspaceSwitcherProps & { workspaces: Workspace[]; class?: string } = $props();
 
-	// Inside the sidebar these links render in the mobile sheet and close it, but the menu's items
-	// are portaled outside the sheet, so only a component inside the provider can reach its context.
 	const sidebar = useSidebar();
 	const closeMobile = () => sidebar?.setOpenMobile(false);
 
 	const current = $derived(workspaces.find((workspace) => workspace.id === currentId) ?? workspaces[0]);
 
-	// A menu item rendered as a link: the stock item's classes, written out because a child
-	// snippet takes the styling with it. Tailwind needs each class whole in source.
 	const itemClass =
 		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control px-2 py-2 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 </script>

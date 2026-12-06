@@ -20,7 +20,7 @@
 
 	let username = $state('')
 	let touched = $state(false)
-	let result: FormResult = $state(undefined)
+	let result = $state<FormResult>(undefined)
 
 	const invalid = $derived(touched && result?.field === 'username')
 

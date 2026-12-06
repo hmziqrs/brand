@@ -1,9 +1,4 @@
 ---
-/*
- * The gallery's posts are data, not Markdown: this writes their sections as
- * plain HTML for PostArticle's default slot, where Prose sets the type. A real
- * site writes the post in Markdown and passes <Content /> instead.
- */
 import CodeBlock from "#brand/components/code-block.astro";
 import PullQuote from "#brand/blocks/content/pull-quote.astro";
 import SummaryBox from "#brand/blocks/site/summary-box.astro";
@@ -12,9 +7,7 @@ import type { PostSection } from "#brand/types.ts";
 interface Props {
   sections: readonly PostSection[];
   intro?: string;
-  /** The whole post in a few lines, in the outline box after the intro. */
   tldr?: string;
-  /** One line pulled out on an oxide card, after block `after` of the section `section`. */
   quote?: { text: string; section: string; after: number };
 }
 

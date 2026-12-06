@@ -8,7 +8,6 @@
 		class: className,
 	}: SkeletonStatsProps & { class?: string } = $props();
 
-	// Written out in full: Tailwind only sees class names that appear whole in source.
 	const columns: Record<number, string> = {
 		2: "sm:grid-cols-2",
 		3: "sm:grid-cols-3",

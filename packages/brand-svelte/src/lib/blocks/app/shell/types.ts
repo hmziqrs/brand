@@ -8,7 +8,6 @@ export type NavItem = {
 	href: string;
 	icon?: Icon;
 	badge?: Snippet;
-	/** Active only on an exact match. */
 	exact?: boolean;
 	items?: NavItem[];
 };

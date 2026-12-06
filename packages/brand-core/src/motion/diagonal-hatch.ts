@@ -3,23 +3,34 @@ import { mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise }
 export type HatchCorner = "top-right" | "bottom-right" | "bottom-left" | "top-left"
 
 export type HatchOptions = {
-  /** Pixels between lines. */
   spacing?: number
-  /** The lines' angle in degrees. */
   angle?: number
-  /** The corner the lines grow from. */
   from?: HatchCorner
-  /** How far, in pixels, the cursor pulls lines. */
   reach?: number
-  /** How strongly lines bend toward the cursor, 0–1. */
   bend?: number
 }
 
 const corners: Record<HatchCorner, [number, number]> = { "top-right": [1, 0], "bottom-right": [1, 1], "bottom-left": [0, 1], "top-left": [0, 0] }
 
-/** Draws the hatch on `canvas`, filling its box. Returns the cleanup. */
+type MaskSample = { mask: Float32Array; cols: number; rows: number; cell: number }
+
+function sampleMask({ mask, cols: mcols, rows: mrows, cell }: MaskSample, x: number, y: number): number {
+  const fx = Math.max(0, Math.min(mcols - 1.001, x / cell))
+  const fy = Math.max(0, Math.min(mrows - 1.001, y / cell))
+  const i = Math.floor(fx)
+  const j = Math.floor(fy)
+  const u = fx - i
+  const v = fy - j
+  const a = mask[i + j * mcols]
+  const b = mask[i + 1 + j * mcols]
+  const c = mask[i + (j + 1) * mcols]
+  const d = mask[i + 1 + (j + 1) * mcols]
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v
+}
+
 export function mountDiagonalHatch(canvas: HTMLCanvasElement, { spacing = 8, angle = -38, from = "bottom-right", reach = 170, bend = 0.34 }: HatchOptions = {}) {
-  const host = canvas.parentElement!
+  const host = canvas.parentElement
+  if (!host) return () => {}
   let ink = readColor(host, "var(--mark-square)")
   const noise = valueNoise(11)
   const corner = corners[from]
@@ -34,23 +45,10 @@ export function mountDiagonalHatch(canvas: HTMLCanvasElement, { spacing = 8, ang
   let mask = new Float32Array(0)
   let mcols = 0
   let mrows = 0
-  const sample = (x: number, y: number) => {
-    const fx = Math.max(0, Math.min(mcols - 1.001, x / mcell))
-    const fy = Math.max(0, Math.min(mrows - 1.001, y / mcell))
-    const i = Math.floor(fx)
-    const j = Math.floor(fy)
-    const u = fx - i
-    const v = fy - j
-    const a = mask[i + j * mcols]
-    const b = mask[i + 1 + j * mcols]
-    const c = mask[i + (j + 1) * mcols]
-    const d = mask[i + 1 + (j + 1) * mcols]
-    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v
-  }
-  let m: ReturnType<typeof mountCanvas> | undefined
+  const sample = (x: number, y: number) => sampleMask({ mask, cols: mcols, rows: mrows, cell: mcell }, x, y)
   const ptr = trackPointer(canvas, () => m?.still && m.redraw())
 
-  m = mountCanvas(canvas, {
+  const m = mountCanvas(canvas, {
     animate: true,
     setup: ({ w, h }) => {
       mcols = Math.ceil(w / mcell) + 1
@@ -68,7 +66,7 @@ export function mountDiagonalHatch(canvas: HTMLCanvasElement, { spacing = 8, ang
         }
     },
     draw: ({ ctx, w, h, t, dt }) => {
-      ptr.step(dt, w, h, t, true, 5)
+      ptr.step(dt, w, h, t, { ghost: true, ease: 5 })
       const { x: px, y: py, live } = ptr.p
       ctx.clearRect(0, 0, w, h)
       ctx.lineWidth = 1.5

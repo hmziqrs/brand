@@ -1,6 +1,3 @@
-// Read-only asset up-to-date check; part of `bun run check`. Reads the working tree, not git HEAD.
-// Fails on missing manifests, changed inputs, edited/missing/unknown exports, or public copies that differ from their export.
-// `--bytes` re-renders into a temp folder and compares bytes; CI skips it because macOS and Ubuntu renderers differ.
 import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
@@ -24,7 +21,6 @@ const problems: string[] = []
 const bytesMode = process.argv.includes("--bytes")
 const mediaMode = process.argv.includes("--media")
 
-/** Renders into a temp folder and compares fresh bytes with the committed exports; never writes in the repo. */
 function bytesProblems(target: Target, dir: string, fix: string): string[] {
   const found: string[] = []
   const tmp = mkdtempSync(join(tmpdir(), "check-assets-"))
@@ -65,7 +61,8 @@ for (const target of mediaMode ? [] : targets) {
   try {
     digest = targetDigest(target)
   } catch (error) {
-    problems.push(`${target.id}: an input file is missing (${error.message}) — ${fix}`)
+    const message = error instanceof Error ? error.message : String(error)
+    problems.push(`${target.id}: an input file is missing (${message}) — ${fix}`)
     continue
   }
   const matter = JSON.stringify({ renderers: rendererVersions, settings: target.settings })

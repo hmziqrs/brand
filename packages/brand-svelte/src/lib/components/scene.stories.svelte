@@ -1,4 +1,5 @@
 <script module lang="ts">
+	import type { ComponentProps } from 'svelte'
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import { siGithub } from 'simple-icons'
 	import Scene from './scene.svelte'
@@ -39,7 +40,7 @@
 	})
 </script>
 
-{#snippet template(args)}
+{#snippet template(args: ComponentProps<typeof Scene>)}
 	<Scene {...args} class="aspect-[520/440] w-full max-w-lg" />
 {/snippet}
 

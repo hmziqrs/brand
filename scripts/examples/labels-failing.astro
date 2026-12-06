@@ -8,6 +8,7 @@ const { wide } = Astro.props;
 <p class:list={["text-xs uppercase", wide && "tracking-[0.14em]"]}>Split class list</p>
 <span class={cn("font-mono text-primary", "md:uppercase")}>Label behind a variant</span>
 <p class={eyebrow}>Label from a constant</p>
+<span class="font-mono text-xs uppercase">Kept on purpose</span>
 <style>
   .label {
     @apply font-mono uppercase;

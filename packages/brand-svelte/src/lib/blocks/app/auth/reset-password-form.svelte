@@ -21,8 +21,8 @@
 
 	let password = $state("");
 
-	let root = $state<HTMLDivElement>(null!);
-	let notice = $state<HTMLDivElement>(null!);
+	let root = $state<HTMLDivElement | null>(null);
+	let notice = $state<HTMLDivElement | null>(null);
 
 	const passwordError = $derived(result?.field === "password" ? result.message : undefined);
 
@@ -37,18 +37,16 @@
 		},
 	};
 
-	// Focus, in the browser only: the field on load; after a failed submit, the field the server
-	// refused, else the form error's Notice.
 	$effect(() => {
 		if (result?.field) {
-			root.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
+			root?.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
 			return;
 		}
 		if (result) {
 			notice?.focus();
 			return;
 		}
-		if (status === "ready") root.querySelector<HTMLElement>("input")?.focus();
+		if (status === "ready") root?.querySelector<HTMLElement>("input")?.focus();
 	});
 </script>
 

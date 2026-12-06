@@ -40,7 +40,7 @@
 		class: className,
 	}: PostArticleProps & { class?: string } = $props();
 
-	const band = typeof newsletter === "object" ? newsletter : {};
+	const band = $derived(typeof newsletter === "object" ? newsletter : {});
 	const author = $derived(authorProp === false ? undefined : (authorProp ?? site.author));
 	const tagLink = $derived(tagHref ?? site.tagHref);
 	const tags = $derived(post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t) })));

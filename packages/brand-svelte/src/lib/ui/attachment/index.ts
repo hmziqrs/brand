@@ -27,7 +27,6 @@ export {
 	type AttachmentSize,
 	type AttachmentOrientation,
 	type AttachmentState,
-	//
 	Root as Attachment,
 	Group as AttachmentGroup,
 	Media as AttachmentMedia,

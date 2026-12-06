@@ -12,7 +12,6 @@ describe("isActive", () => {
 	})
 
 	it("doesn't match a sibling that only shares a prefix", () => {
-		// The classic bug: "/app" lighting up on "/app-settings".
 		expect(isActive("/app", "/app-settings")).toBe(false)
 		expect(isActive("/app/members", "/app/members-archive")).toBe(false)
 	})

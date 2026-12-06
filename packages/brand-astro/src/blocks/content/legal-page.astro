@@ -64,7 +64,6 @@ const many = docs.length > 1;
       }
     };
 
-    /** A link to a section of a hidden document opens that document. */
     const fromHash = () => {
       const id = decodeURIComponent(location.hash.slice(1));
       if (!id) return;

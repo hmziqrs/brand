@@ -1,4 +1,5 @@
-<script module>
+<script module lang="ts">
+	import type { ComponentProps } from 'svelte'
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import { hues } from '@hmziq/brand-core/color'
 	import Tag from './tag.svelte'
@@ -19,7 +20,7 @@
 	})
 </script>
 
-{#snippet template(args)}
+{#snippet template(args: ComponentProps<typeof Tag>)}
 	<Tag {...args}>Shipped</Tag>
 {/snippet}
 

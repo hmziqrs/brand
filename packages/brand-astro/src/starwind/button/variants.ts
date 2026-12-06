@@ -1,17 +1,5 @@
 import { tv } from "tailwind-variants";
 
-/* The brand's button. Base, variants and sizes follow shadcn's Button, on
-   top of Starwind's own naming:
-   - `primary` is shadcn's `default` variant and the default here, so a
-     bare <Button> is the orange one.
-   - `error` is shadcn's `destructive`, and `info` / `success` / `warning`
-     follow the same soft recipe: only orange is ever a solid fill behind
-     text.
-   - `glass` is light frost for buttons over a material or hero picture:
-     low blur so the picture still reads through. Not for plain or accent
-     backgrounds. `glass-dark` is the same in dark tokens on any page, for
-     dark materials (theme.css maps its tokens).
-   - sizes are the brand's heights (h-8 small, h-9 default, h-10 large). */
 const glass = "border-foreground/20 bg-background/20 text-foreground backdrop-blur-[6px] backdrop-saturate-150 hover:bg-background/35 aria-expanded:bg-background/35 supports-[not(backdrop-filter:blur(1px))]:bg-background/80 [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none focus-visible:ring-outline/50";
 
 export const button = tv({

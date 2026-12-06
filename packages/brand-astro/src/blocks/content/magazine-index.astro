@@ -18,7 +18,6 @@ type Props = Root<
   "div",
   MagazineIndexProps & {
     posts: readonly PostItem[];
-    /** @deprecated Set `tone` on the post, or topic tones in the site config. */
     tone?: TopicTone;
   }
 >;
@@ -40,7 +39,6 @@ const shelf: TopicShelf[] = topics.map((t) => {
 });
 const at = accent ? title.indexOf(accent) : -1;
 const parts = !accent || at < 0 ? { lead: title, hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
-/* Joined, not merged: cn reads a type size like text-section as a color and drops one of the two. */
 const sectionTitle = `${recipes.type.section} text-foreground`;
 ---
 

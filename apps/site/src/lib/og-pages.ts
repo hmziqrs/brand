@@ -2,7 +2,6 @@ export type OgCard = {
   slug: string;
   title: string;
   label: string;
-  /** Replaces the default rings, which are drawn from the slug. */
   graphic?: "wall" | "rules" | "dropped" | "splash";
   tone?: "orange";
 };

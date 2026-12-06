@@ -4,12 +4,6 @@ import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeome
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js"
 import { FAINT, flat, line, type Built, type SceneBuilder } from "./stage"
 
-/*
- * Settings: `icons`, logo paths in a 24×24 box (Simple Icons paths work);
- * `pick`, the index of the oxide coin; `layout`, how they are arranged:
- * orbit, flip, stack, helix, rain (beside a card) or wall (a thin band).
- */
-
 export const coinLayouts = ["orbit", "flip", "stack", "helix", "rain", "wall"] as const
 export type CoinLayout = (typeof coinLayouts)[number]
 
@@ -86,7 +80,6 @@ function coin(icon: string, radius: number, hero: boolean) {
     thick,
     hero,
     icon,
-    /** Seconds into the scene when a running flip started, and the logo it lands on. */
     flip: undefined as { start: number; to: string; swapped: boolean } | undefined,
     setIcon(d: string) {
       handle.icon = d
@@ -263,7 +256,7 @@ export const coins: SceneBuilder = ({ scene, random, settings }) => {
   const icons = (settings?.icons as string[] | undefined)?.filter(Boolean) ?? []
   const list = icons.length ? icons : [FALLBACK]
   const pick = Math.min(Math.max(0, Number(settings?.pick ?? 0)), list.length - 1)
-  const layout = coinLayouts.includes(settings?.layout as CoinLayout) ? (settings!.layout as CoinLayout) : "orbit"
+  const layout = coinLayouts.includes(settings?.layout as CoinLayout) ? (settings?.layout as CoinLayout) : "orbit"
   const root = new Group()
   scene.add(root)
   const made: CoinHandle[] = []

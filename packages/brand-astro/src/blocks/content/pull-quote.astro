@@ -11,7 +11,6 @@ interface Props extends PullQuoteProps {
 const { variant = "margin", repeated = false, sign, class: className } = Astro.props;
 
 const hidden = repeated ? "true" : undefined;
-{/* Out in the margin from xl up: which side changes, nothing else. Both are written out in full, so Tailwind can see every class. */}
 const margins = {
   right: "xl:absolute xl:top-1.5 xl:-right-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-4 xl:pl-0 xl:text-sm xl:before:static xl:before:mb-3 xl:before:block",
   left: "xl:absolute xl:top-1.5 xl:-left-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-4 xl:pl-0 xl:text-sm xl:before:static xl:before:mb-3 xl:before:block",

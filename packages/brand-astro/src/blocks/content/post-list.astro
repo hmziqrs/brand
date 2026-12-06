@@ -1,10 +1,4 @@
 ---
-/*
- * A list of posts. `cards`: outline cards, the first one featured.
- * `pictures`: picture cards, each with its cover or its line drawing, the
- * first one as a split lead with `lead`. `list`, `archive`, `rows`: lines.
- * An empty list shows its empty note.
- */
 import { artFor } from "@hmziq/brand-core/motion/line-art";
 import { isoDate } from "@hmziq/brand-core/format";
 import * as recipes from "@hmziq/brand-core/recipes";
@@ -179,7 +173,6 @@ const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
 }
 
 <script>
-  // Rows: the hovered row's drawing floats beside the cursor. Wired once per page through core's mountEach.
   import { mountEach } from "@hmziq/brand-core/page";
   import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
 

@@ -21,5 +21,4 @@ export const brandMaterials = [
 
 export type BrandMaterial = (typeof brandMaterials)[number]
 
-/** A brand material picked by name: the same name always gets the same one. */
 export const materialFor = (seed: string): BrandMaterial => brandMaterials[Math.floor(rng(hash(seed) + 97)() * brandMaterials.length)]

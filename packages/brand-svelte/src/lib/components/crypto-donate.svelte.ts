@@ -3,7 +3,6 @@ import { coinOf, namedChainId, routeOf, startState } from "@hmziq/brand-core/don
 
 export { groupAddress, qrPath, shortAddress } from "@hmziq/brand-core/donate/state";
 
-/** What the visitor picked, shared by every look of the donate card. */
 export class DonateState {
 	options: readonly DonateOption[];
 	coinId = $state("");
@@ -21,7 +20,6 @@ export class DonateState {
 	route: DonateRoute = $derived.by(() => routeOf(this.coin, this.chainId));
 	results = $derived.by(() => searchOptions(this.options, this.query));
 
-	/** Picks a coin, keeping the chain when the coin is on it too (or the chain the search named). */
 	pick(id: string) {
 		this.coinId = id;
 		const named = namedChainId(coinOf(this.options, id), this.query);

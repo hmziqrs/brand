@@ -1,4 +1,3 @@
-// Ring-free, like every social image.
 import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 import { background, type Ctx, mark, measure, png, symbolAndSquare, text, wrap, wordmark } from "./parts.ts"
@@ -6,9 +5,14 @@ import { settings, sizes } from "./settings.ts"
 
 type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
-const hmziq = family.find((s) => s.id === "hmziq")!
+function needSite(id: string) {
+  const site = family.find((item) => item.id === id)
+  if (!site) throw new Error(`Site ${id} is missing.`)
+  return site
+}
 
-/** Mark full bleed; content stays inside the centered circle of radius 40% so circle crops keep it whole. */
+const hmziq = needSite("hmziq")
+
 function avatar(ctx: RenderCtx, symbol: string): Buffer {
   const page = ctx.theme.dark
   const S = sizes.avatar
@@ -25,7 +29,6 @@ function avatar(ctx: RenderCtx, symbol: string): Buffer {
   return png(ctx, S, S, body.join("\n"))
 }
 
-/** X crops narrow screens and LinkedIn's photo covers the left, so content keeps clear of the side edges. */
 function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "linkedin"): Buffer {
   const page = ctx.theme.dark
   const tagline = settings.headlines.hmziq
@@ -50,18 +53,17 @@ function banner(ctx: RenderCtx, width: number, height: number, kind: "x" | "link
   const out: string[] = [background(ctx, page, width, height)]
   if (isX) {
     out.push(name.svg(pad, nameBaseline))
-    lines.forEach((line, i) => out.push(text(ctx, line, pad, tagBaseline(i), { size: tagSize }, ctx.svgPaint(ctx.color(page, "muted-foreground")))))
+    lines.forEach((line, i) => out.push(text(ctx, line, { x: pad, y: tagBaseline(i) }, { size: tagSize }, ctx.svgPaint(ctx.color(page, "muted-foreground")))))
     out.push(`<g transform="translate(${width - pad - markSize} ${Math.round((height - markSize) / 2)})">${mark(ctx, page, hmziq.symbol, markSize)}</g>`)
   } else {
     const right = width - pad
     out.push(`<g transform="translate(${right - markSize} ${nameBaseline + nameInk.top - markSize - markGap})">${mark(ctx, page, hmziq.symbol, markSize)}</g>`)
     out.push(name.svg(right - name.width, nameBaseline))
-    lines.forEach((line, i) => out.push(text(ctx, line, right - tagInks[i].width, tagBaseline(i), { size: tagSize }, ctx.svgPaint(ctx.color(page, "muted-foreground")))))
+    lines.forEach((line, i) => out.push(text(ctx, line, { x: right - tagInks[i].width, y: tagBaseline(i) }, { size: tagSize }, ctx.svgPaint(ctx.color(page, "muted-foreground")))))
   }
   return png(ctx, width, height, out.join("\n"))
 }
 
-/** Generated, so it cannot fall behind the files. */
 function uploadList(): string {
   const sites = family
     .map(
@@ -75,7 +77,7 @@ function uploadList(): string {
     .join("\n")
   const waiting = settings.github
     .filter((r) => !r.repo)
-    .map((r) => family.find((s) => s.id === r.id)!.name)
+    .map((r) => needSite(r.id).name)
     .join(", ")
   return `# Social images: the upload list
 

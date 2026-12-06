@@ -15,7 +15,6 @@
 		class?: string;
 	} & Record<string, unknown> = $props();
 
-	// Written out, not assembled: Tailwind needs every class name whole in the source.
 	const gridColumns = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" } as const;
 </script>
 

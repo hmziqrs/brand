@@ -9,8 +9,6 @@
 		class: className,
 	}: SkeletonTableProps & { class?: string } = $props();
 
-	// Widths come as data, so they go inline: no class names are built at render time
-	// for Tailwind to miss.
 	const tracks = $derived(`grid-template-columns: ${columns.join(" ")}`);
 </script>
 

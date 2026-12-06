@@ -1,7 +1,8 @@
 <script module lang="ts">
-	import { logoColors, logoDefaults, wearsMaterial, type LogoLook, type MaterialPart, type SquareMove, type SquareShape, type SurfaceMove, type TextMove } from "@hmziq/brand-core/logo";
+	import { SIGNATURE_BLOCK_CLASS, logoColors, logoDefaults, wearsMaterial, type LogoLook, type MaterialPart, type SquareMove, type SquareShape, type SurfaceMove, type TextMove } from "@hmziq/brand-core/logo";
 	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
 	import { brandMaterials } from "@hmziq/brand-core/shaders/materials";
+	import { LEGACY_KEYS } from "./legacy-keys.js";
 
 	type NumberKey = { [K in keyof LogoLook]: LogoLook[K] extends number ? K : never }[keyof LogoLook];
 
@@ -85,6 +86,17 @@
 	const orNone = ["none", ...logoColors] as const
 	const noneable: (keyof LogoLook)[] = ["tile", "plate"]
 
+	function logoValue(key: keyof LogoLook, value: unknown): unknown {
+		const start = logoDefaults[key]
+		if (typeof start === "number") return within(value, ranges[key as NumberKey].min, ranges[key as NumberKey].max)
+		if (typeof start === "boolean") return typeof value === "boolean" ? value : undefined
+		const choice = choices[key]
+		if (choice) return choice.includes(value as string) ? value : undefined
+		if (typeof value !== "string") return undefined
+		const named = (colors as readonly string[]).includes(value) || (value === "none" && noneable.includes(key))
+		return named || CSS.supports("color", value) ? value : undefined
+	}
+
 	type Preset = { name: string; note: string; look: Partial<LogoLook> }
 	const presets: Preset[] = [
 		{ name: "Pulse", note: "The square grows a little and back.", look: { squareMove: "pulse" } },
@@ -114,27 +126,16 @@
 		const next: Record<string, unknown> = { ...logoDefaults }
 		let found = 0
 		for (const key of Object.keys(logoDefaults) as (keyof LogoLook)[]) {
-			const value = source[key]
-			const start = logoDefaults[key]
-			let taken: unknown
-			if (typeof start === "number") taken = within(value, ranges[key as NumberKey].min, ranges[key as NumberKey].max)
-			else if (typeof start === "boolean") taken = typeof value === "boolean" ? value : undefined
-			else if (choices[key]) taken = choices[key]!.includes(value as string) ? value : undefined
-			else if (typeof value === "string") {
-				const named = (colors as readonly string[]).includes(value) || (value === "none" && noneable.includes(key))
-				taken = named || CSS.supports("color", value) ? value : undefined
-			}
-			if (taken !== undefined) {
-				next[key] = taken
-				found++
-			}
+			const taken = logoValue(key, source[key])
+			if (taken === undefined) continue
+			next[key] = taken
+			found++
 		}
 		return found ? (next as LogoLook) : "None of those settings belong to the logo. Paste what the logo tweaker's Settings tab gives you."
 	}
 
 	const STORE = "brand-logo-tweaks"
-	// neutral-ignore-next-line
-	const LEGACY = "hmziq-logo-tweaks"
+	const LEGACY = LEGACY_KEYS.logo
 
 	const em = (v: number) => `${Number(v.toFixed(3))} em`
 	const seconds = (v: number) => (v === 0 ? "None" : `${Number(v.toFixed(1))} s`)
@@ -148,6 +149,7 @@
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
+	import { untrack } from "svelte";
 	import { brandSite } from "$brand/site.js";
 	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
 	import Mark from "$brand/components/mark.svelte";
@@ -161,7 +163,6 @@
 	import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
 
 	let look = $state(loadSaved(STORE, logoDefaults, LEGACY));
-	/** The site config's family to pick from, else just this site. */
 	const config = brandSite();
 	const family = config.family.sites.length ? config.family.sites : [{ id: config.id, name: config.wordmark, symbol: config.author?.symbol ?? config.wordmark.slice(0, 2).replace(/^./, (c) => c.toUpperCase()), href: "/", note: "", material: null }];
 	let site = $state(family[0].name);
@@ -171,7 +172,7 @@
 	let mode = $state<"dark" | "light">("dark");
 	let backdrop = $state<Backdrop>("page");
 	let paused = $state(false);
-	let allMaterials = $state(look.material !== "none" && !(brandMaterials as readonly string[]).includes(look.material));
+	let allMaterials = $state(untrack(() => look.material !== "none" && !(brandMaterials as readonly string[]).includes(look.material)));
 	const swatch = "min-w-0 overflow-hidden rounded-control border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 	let round = $state(0);
 
@@ -255,8 +256,7 @@
 
 {#snippet signatureView()}
 	<div class="@container overflow-hidden border-t pt-12">
-		<!-- brand-check-ignore-next-line scale -->
-		{@render wordmarkPart("block pb-[0.2em] text-[33cqw] leading-[0.74]", { letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
+		{@render wordmarkPart(`${SIGNATURE_BLOCK_CLASS} text-[33cqw]`, { letterSpacing: `${look.tracking - 0.03}em` }, config.signature || name)}
 	</div>
 {/snippet}
 

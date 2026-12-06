@@ -21,14 +21,15 @@
 		children?: Snippet;
 	} = $props();
 
-	// svelte-ignore state_referenced_locally
-	const controller = setMessageScroller({
-		autoScroll,
-		defaultScrollPosition,
-		scrollEdgeThreshold,
-		scrollPreviousItemPeek,
-		scrollMargin,
-	});
+	const controller = untrack(() =>
+		setMessageScroller({
+			autoScroll,
+			defaultScrollPosition,
+			scrollEdgeThreshold,
+			scrollPreviousItemPeek,
+			scrollMargin,
+		}),
+	);
 
 	$effect(() => {
 		return () => controller.destroy();

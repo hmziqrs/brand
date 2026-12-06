@@ -1,11 +1,4 @@
 ---
-/*
- * Asks once which cookies the visitor allows, then stays away. The choice is
- * stored by core's consent module (`writeConsent`), which dispatches
- * `consent:change`; scripts wait for their kind with `onConsent(kind, run)`.
- * Hidden until the script finds no stored choice, so it never flashes for
- * someone who already chose. With more than one kind, "Choose" opens a switch per kind.
- */
 import type { HTMLAttributes } from "astro/types";
 import { Cookie } from "@lucide/astro";
 import { CONSENT_KEY } from "@hmziq/brand-core/consent";
@@ -18,7 +11,6 @@ import { Switch } from "#brand/starwind/switch/index.ts";
 import IconTile from "./icon-tile.astro";
 
 export type ConsentKind = { id: string; label: string; body: string };
-/** The button words. Defaults: the site config's `strings.consent` ("Only essential", "Accept all", "Choose", "Save my choices", "Back"). */
 export type ConsentLabels = { decline?: string; accept?: string; choose?: string; save?: string; back?: string };
 
 type Props = Omit<HTMLAttributes<"section">, "children" | "title" | keyof ConsentBannerProps> & ConsentBannerProps;
@@ -150,7 +142,6 @@ const named = title !== false;
       else if (action === "choose") choosing(true);
       else if (action === "back") choosing(false);
     };
-    // Any write, from this banner, another banner or another tab, answers the question.
     const onChange = () => {
       if (readConsent(key) !== null) banner.hidden = true;
     };

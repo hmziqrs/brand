@@ -1,9 +1,3 @@
-//   bun scripts/generator/serve-registries.ts [--without-core] [--quiet]
-//
-// --without-core drops the `@hmziq/brand-core@…` dependency from served items: check:fresh-copy uses a local tarball npm lacks.
-//
-// Logs requests to stdout and prints `LISTENING <port>` first. --quiet prints only that line, since a stalled pipe would block the server.
-
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
@@ -31,7 +25,7 @@ function stripCore(json: ServedItem | ServedItem[]): ServedItem | ServedItem[] {
 }
 
 async function handle(req: Request, res: Response): Promise<void> {
-  const path = join(dir, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, ""));
+  const path = join(dir, decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname).replace(/^\/+/, ""));
   try {
     const info = await stat(path).catch(() => null);
     if (!info?.isFile()) throw new Error("not found");

@@ -16,9 +16,9 @@
   import * as Select from "$brand/ui/select/index.js";
   import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
   import { onSaved, save } from "./saved.js";
+  import { LEGACY_KEYS } from "./legacy-keys.js";
   const STORE = "brand-material-text-tweaks";
-  // neutral-ignore-next-line
-  const LEGACY = "hmziq-material-text-tweaks";
+  const LEGACY = LEGACY_KEYS.materialText;
   const id = $props.id();
   let look = $state<MaterialTextLook>({ ...materialTextDefaults });
   let initialized = $state(false);

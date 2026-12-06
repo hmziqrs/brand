@@ -15,7 +15,6 @@ export {
 	Bubble,
 	BubbleContent,
 	BubbleReactions,
-	//
 	bubbleVariants,
 	bubbleReactionsVariants,
 	type BubbleVariant,

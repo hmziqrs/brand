@@ -18,9 +18,6 @@
 	{#each providers as provider (provider.id)}
 		{@const picked = chosen === provider.id}
 		{@const others = chosen !== undefined && !picked}
-		<!-- data-sveltekit-reload: the href starts the provider's flow at a
-			server endpoint (or an outside redirect), so the link takes a full
-			navigation — the client router must not try it as a page. -->
 		<Button
 			variant="outline"
 			href={provider.href}

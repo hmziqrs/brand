@@ -1,5 +1,3 @@
-// Text is measured with the static fonts through resvg.
-// Colors are SVG paint attributes resolved from theme.css; alpha stays out of the hex.
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 
 export type Ctx = {
@@ -14,7 +12,6 @@ type ResvgLike = {
   render(): { asPng(): Buffer }
 }
 
-/** A text run's ink box, relative to a baseline at y = 0 and a left edge at x = 0, so runs place by ink, not em box. */
 export type Measured = { left: number; width: number; top: number; bottom: number }
 
 const sans = "Onest"
@@ -28,7 +25,6 @@ const fontAttrs = (o: TextOptions) =>
 
 const measurements = new Map<string, Measured>()
 
-/** Measures a text run with the real font files, once per distinct run. */
 export function measure(ctx: Ctx, text: string, o: TextOptions): Measured {
   const key = `${text}|${fontAttrs(o)}`
   const hit = measurements.get(key)
@@ -41,9 +37,8 @@ export function measure(ctx: Ctx, text: string, o: TextOptions): Measured {
   return m
 }
 
-export function text(ctx: Ctx, str: string, x: number, y: number, o: TextOptions, paint: string): string {
-  void ctx
-  return `<text x="${round(x - measure(ctx, str, o).left)}" y="${round(y)}" ${fontAttrs(o)} ${paint}>${esc(str)}</text>`
+export function text(ctx: Ctx, str: string, at: { x: number; y: number }, o: TextOptions, paint: string): string {
+  return `<text x="${round(at.x - measure(ctx, str, o).left)}" y="${round(at.y)}" ${fontAttrs(o)} ${paint}>${esc(str)}</text>`
 }
 
 export function wrap(ctx: Ctx, str: string, o: TextOptions, maxWidth: number): string[] {
@@ -64,13 +59,11 @@ export function wrap(ctx: Ctx, str: string, o: TextOptions, maxWidth: number): s
 }
 
 
-/** Resolves a look color ("current" is the page's text color) to a paint. */
 function lookPaint(ctx: Ctx, page: Record<string, string>, name: string): string {
   const token = name === "current" ? "foreground" : name
   return ctx.svgPaint(ctx.color(page, token))
 }
 
-/** Symbol and orange square sized to `fontSize`; the square sits on the baseline after the last letter. Returns the ink box. */
 export function symbolAndSquare(ctx: Ctx, page: Record<string, string>, symbol: string, fontSize: number): { svg: (x: number, y: number) => string; ink: { width: number; top: number; bottom: number } } {
   const look = logoDefaults
   const square = look.markSize * fontSize
@@ -83,7 +76,7 @@ export function symbolAndSquare(ctx: Ctx, page: Record<string, string>, symbol: 
   }
   const svg = (x: number, y: number) =>
     [
-      text(ctx, symbol, x, y, { size: fontSize, weight: look.weight, tracking: look.tracking }, lookPaint(ctx, page, look.symbol)),
+      text(ctx, symbol, { x, y }, { size: fontSize, weight: look.weight, tracking: look.tracking }, lookPaint(ctx, page, look.symbol)),
       `<rect x="${round(x + letters.width + gap)}" y="${round(y - square)}" width="${round(square)}" height="${round(square)}" ${lookPaint(ctx, page, look.markSquare)}/>`,
     ].join("\n")
   return { svg, ink }
@@ -101,14 +94,13 @@ export function mark(ctx: Ctx, page: Record<string, string>, symbol: string, siz
   ].join("\n")
 }
 
-/** Returns its ink width for right-alignment. */
 export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, o: TextOptions): { svg: (x: number, y: number) => string; width: number; bottom: number } {
   const look = logoDefaults
   const square = look.shape === "none" ? 0 : look.size * o.size
   const gap = look.gap * o.size
   const letters = measure(ctx, name, { size: o.size, weight: look.weight, tracking: look.tracking })
   const svg = (x: number, y: number) => {
-    const out = [text(ctx, name, x, y, { size: o.size, weight: look.weight, tracking: look.tracking }, lookPaint(ctx, page, look.color))]
+    const out = [text(ctx, name, { x, y }, { size: o.size, weight: look.weight, tracking: look.tracking }, lookPaint(ctx, page, look.color))]
     if (square > 0) {
       out.push(
         `<rect x="${round(x + letters.width + gap)}" y="${round(y - square)}" width="${round(square)}" height="${round(square)}" ${lookPaint(ctx, page, look.square)}/>`,
@@ -119,12 +111,10 @@ export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, o
   return { svg, width: letters.width + gap + square, bottom: Math.max(letters.bottom, 0) }
 }
 
-/** Every card carries its own background, so a platform compositing on white cannot swallow light ink. */
 export function background(ctx: Ctx, page: Record<string, string>, width: number, height: number): string {
   return `<rect x="0" y="0" width="${round(width)}" height="${round(height)}" ${ctx.svgPaint(ctx.color(page, "background"))}/>`
 }
 
-/** Renders a card to PNG with the static fonts, system fonts off. */
 export function png(ctx: Ctx, width: number, height: number, body: string): Buffer {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n${body}\n</svg>\n`
   return new ctx.Resvg(svg, { font: { fontFiles: ctx.fontFiles, loadSystemFonts: false, defaultFontFamily: sans } })

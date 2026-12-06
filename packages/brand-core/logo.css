@@ -1,17 +1,3 @@
-/*
- * A tuned logo moving (see src/logo.ts in this package). Only a Wordmark or
- * Mark given a look has data-look; the brand's own logo never moves.
- *
- * logoMotion() puts the keyframes' names and times on the logo's root:
- * --logo-square-move / --logo-square-time for the square, --logo-text-move /
- * --logo-text-time for the letters, --logo-surface-move / --logo-surface-time
- * for the tile and the plate, and --logo-delay and --logo-count for all.
- * data-paused on the root pauses it. Reduced motion stops it.
- *
- * The moving rules sit in :where() so the pause and reduced-motion rules
- * below win without !important.
- */
-
 :where([data-look]) [data-part="square"] {
   position: relative;
   display: inline-block;
@@ -41,10 +27,6 @@
   animation-delay: calc(var(--logo-delay, 0s) + var(--logo-square-time) * 0.16);
 }
 
-/*
- * Shimmer paints the letters with a band of the shine color. -webkit-text-fill-color hides
- * the plain letters and keeps `color`, so a logo in the surrounding text color still works.
- */
 :where([data-look] [data-part="name"][data-move="shimmer"]) {
   background-image: linear-gradient(100deg, var(--logo-color) calc(50% - var(--logo-shine-half)), var(--logo-shine) 50%, var(--logo-color) calc(50% + var(--logo-shine-half)));
   background-size: 300% 100%;
@@ -106,7 +88,6 @@
   animation-play-state: paused;
 }
 
-/* Last, so it wins over every rule above. */
 @media (prefers-reduced-motion: reduce) {
   [data-look],
   [data-look] *,

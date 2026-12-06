@@ -3,5 +3,4 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "@hmziq/brand-core/theme.css";
 @source "../node_modules/@hmziq/brand-core/src";
-/* Kit classes live outside this app: without this @source, their responsive utilities vanish from the build. */
 @source "../../../packages/brand-svelte/src";

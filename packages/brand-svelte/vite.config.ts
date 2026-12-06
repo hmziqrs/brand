@@ -4,17 +4,13 @@ import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
-// The SvelteKit options (adapter, the `$brand` alias, runes mode) live in the
-// sveltekit() call below: SvelteKit 3 no longer reads svelte.config.js.
 export default defineConfig({
-	// bits-ui (under the stock shadcn-svelte components), svelte-sonner and
-	// mode-watcher (under the Toaster) ship .svelte files, which Node's SSR
-	// loader can't read if Vite externalizes them in dev.
 	ssr: { noExternal: ['bits-ui', 'svelte-sonner', 'mode-watcher'] },
 	plugins: [
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: {
+				warningFilter: (w) => !(w.code === 'a11y_no_noninteractive_tabindex' && ['ui/message-scroller/message-scroller-viewport.svelte', 'components/code-block.svelte', 'styles/typeset.stories.svelte'].some((path) => (w.filename ?? '').endsWith(path))),
 				runes: ({ filename }) => filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 

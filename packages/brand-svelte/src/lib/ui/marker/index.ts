@@ -8,7 +8,6 @@ export {
 	Content,
 	markerVariants,
 	type MarkerVariant,
-	//
 	Root as Marker,
 	Icon as MarkerIcon,
 	Content as MarkerContent,

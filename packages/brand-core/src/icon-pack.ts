@@ -1,8 +1,5 @@
-// The served icon pack. Roster packs ship in core at icons/<site-id>/ (rendered by
-// `bun run render-assets --only logos`); the integration serves them at the site base.
 import { joinBase } from "./paths"
 
-/** Every file a site serves from its pack. favicon-light.svg exists only for bare (non-metal) marks. */
 export const iconPackFiles = [
   "favicon.svg",
   "favicon-light.svg",
@@ -24,7 +21,6 @@ const contentTypes: Record<string, string> = {
   json: "application/json",
 }
 
-/** The Content-Type for a pack file name, `application/octet-stream` when unknown. */
 export function iconContentType(name: string): string {
   const ext = name.split(".").pop()?.toLowerCase() ?? ""
   return contentTypes[ext] ?? "application/octet-stream"
@@ -50,11 +46,6 @@ export interface WebManifest {
   [key: string]: unknown
 }
 
-/**
- * The site's manifest body from the pack's site.webmanifest: keeps the colors,
- * display and icons, sets name / short_name, and sets id, start_url and scope to
- * the site base. Icon srcs become relative to the manifest, so they follow the base.
- */
 export function webManifest(pack: string | WebManifest, options: { name: string; shortName?: string; base?: string }): string {
   const source: WebManifest = typeof pack === "string" ? JSON.parse(pack) : pack
   const home = joinBase(options.base ?? "/", "/")

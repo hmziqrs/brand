@@ -67,13 +67,14 @@
 
 	const hrefOf = (change: Partial<ListState>) => listHref(PATH, data.list, change);
 	function navigate(href: string) {
+		let target = href;
 		const state = page.url.searchParams.get('state');
-		if (state && !href.includes('state=')) {
-			const url = new URL(href, page.url.origin);
+		if (state && !target.includes('state=')) {
+			const url = new URL(target, page.url.origin);
 			url.searchParams.set('state', state);
-			href = url.pathname + url.search;
+			target = url.pathname + url.search;
 		}
-		window.location.assign(href);
+		window.location.assign(target);
 	}
 
 	function onsubmit(event: SubmitEvent) {

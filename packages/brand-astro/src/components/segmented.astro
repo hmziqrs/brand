@@ -25,7 +25,6 @@ const { label, options, value, class: className, ...rest } = Astro.props;
 </div>
 
 <script>
-  // Delegated, so it survives view transitions.
   document.addEventListener("click", (event) => {
     const option = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-segmented-option]");
     if (!option) return;

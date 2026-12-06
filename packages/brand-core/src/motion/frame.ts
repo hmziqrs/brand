@@ -1,29 +1,18 @@
-// Keep the .ts extension: type stripping resolves no extensionless specifiers,
-// and the asset renderer runs this file directly under Node.
 import { arcs, hash, ringMoves, rng, type Arc, type RingMotion } from "./rings.ts"
 import type { Color, Rgb } from "../color.ts"
 
-/** Throws on an unknown keyframes shape, so it cannot drift from rings.css. */
-
 export type RingPalette = { primary: Color; line: Color; foreground: Color }
 
-/** One ring at one moment. Rotations are degrees around (cx, cy). */
 export type RingFrame = {
-  /** The whole ring group, on top of the arc's own rotate. */
   ringRotate: number
-  /** The accent dot's own group, on top of the ring's rotation. */
   dotRotate: number
-  /** The circle's stroke-dasharray: the arc's own, unless it breathes. */
   dash: string
-  /** The circle's stroke, resolved (a ripple moves its alpha). */
   stroke: Color
 }
 
 const linear = (x: number) => x
 
-/** CSS `ease-in-out`, as cubic-bezier(0.42, 0, 0.58, 1). */
 const easeInOut = (() => {
-  // Newton-Raphson with bisection fallback: the same curve on every call.
   const cx = 3 * 0.42
   const bx = 3 * (0.58 - 0.42) - cx
   const ax = 1 - cx - bx
@@ -56,18 +45,10 @@ const easeInOut = (() => {
 const lerp = (from: number, to: number, k: number) => from + (to - from) * k
 
 const mixColor = (from: Color, to: Color, k: number): Color => ({
-  // Both stops of a ripple are the foreground's own color at two alphas (a
-  // color-mix with transparent keeps the hue), so a plain mix is exact.
   rgb: from.rgb.map((v, i) => lerp(v, to.rgb[i], k)) as Rgb,
   alpha: lerp(from.alpha, to.alpha, k),
 })
 
-/**
- * Where an animation is at wall time `t`, the way rings.css runs it: duration
- * and delay both scaled by --ring-speed, `fill-mode: both` (so a ring waiting
- * for its delay sits at its first keyframe), infinite iterations, and the
- * iteration count that `direction: alternate` needs.
- */
 function clock(t: number, duration: number, delay: number, speed: number) {
   const elapsed = t - delay * speed
   if (elapsed <= 0) return { p: 0, iteration: 0 }
@@ -75,11 +56,9 @@ function clock(t: number, duration: number, delay: number, speed: number) {
   return { p: total % 1, iteration: Math.floor(total) }
 }
 
-/** What one keyframes rule can move. Absent props aren't animated. */
 type Props = { rotate?: number; dash?: [drawn: number, gap: number]; stroke?: Color }
 type Stop = { at: number } & Props
 
-/** Reads a CSS seconds value ("1.50s") or degrees ("24.0deg"). */
 const read = (value: string | undefined, unit: string) => (value === undefined ? 0 : Number(value.replace(unit, "")))
 
 const pair = (value: string | undefined): [number, number] => {
@@ -87,7 +66,6 @@ const pair = (value: string | undefined): [number, number] => {
   return [drawn, gap]
 }
 
-/** The stops of a keyframes rule ringMoves() returned, by the name it put in --keyframes. Throws on selectors or properties the ring rules don't use. */
 function generatedStops(css: string, name: string, vars: Record<string, string>, palette: RingPalette): Stop[] {
   const body = css.match(new RegExp(`@keyframes ${name}\\{((?:[^{}]|{[^{}]*})*)}`))?.[1]
   if (body === undefined) throw new Error(`No @keyframes ${name} in the movement CSS`)
@@ -106,16 +84,10 @@ function generatedStops(css: string, name: string, vars: Record<string, string>,
     }
     for (const at of selectors.split(",")) stops.push({ at: Number(at.replace("%", "")) / 100, ...props })
   }
-  // Sorted, one stop per offset — where two land together, the later wins.
   const one = stops.filter((_, i) => stops.findLastIndex((s) => s.at === stops[i].at) === i)
   return one.sort((a, b) => a.at - b.at)
 }
 
-/**
- * A stop list at keyframe position `q`. The timing function eases each span
- * between two stops, the way `animation-timing-function` works inside
- * @keyframes; `direction: alternate` has already turned `q` around.
- */
 function atProgress(stops: Stop[], ease: (x: number) => number, q: number): Props {
   const last = stops.findLast((s) => s.at <= q) ?? stops[0]
   const next = stops.find((s) => s.at > q)
@@ -149,48 +121,73 @@ export function heroPicture(seed: string): RingPicture {
   }
 }
 
-/** Every ring's state at `t` seconds; the same inputs give the same picture in any order of moments. */
-export function ringFrames(list: Arc[], motion: RingMotion, seed: string, palette: RingPalette, t: number, speed = 1): RingFrame[] {
+type Vars = Record<string, string>
+type Move = { kind: string; vars: Vars }
+type Ticker = {
+  t: number
+  seconds: (vars: Vars) => number
+  delayed: (vars: Vars) => number
+  generated: (vars: Vars) => Stop[]
+}
+
+function ringRotation(ring: Move | undefined, ticker: Ticker): number {
+  if (!ring) return 0
+  if (ring.kind === "turn") {
+    const stops: Stop[] = [{ at: 0, rotate: 0 }, { at: 1, rotate: read(ring.vars["--turn"], "deg") }]
+    return animated(ticker.t, { stops, seconds: ticker.seconds(ring.vars), delay: 0, ease: linear, alternate: false, speed: 1 }).rotate ?? 0
+  }
+  if (ring.kind === "dial") {
+    return animated(ticker.t, { stops: ticker.generated(ring.vars), seconds: ticker.seconds(ring.vars), delay: ticker.delayed(ring.vars), ease: easeInOut, alternate: false, speed: 1 }).rotate ?? 0
+  }
+  return 0
+}
+
+function circleFrame(circle: Move | undefined, ticker: Ticker): Partial<RingFrame> {
+  if (!circle) return {}
+  if (circle.kind === "breathe") {
+    const vars = circle.vars
+    const dash = animated(ticker.t, { stops: [{ at: 0, dash: pair(vars["--dash-from"]) }, { at: 1, dash: pair(vars["--dash-to"]) }], seconds: ticker.seconds(vars), delay: 0, ease: easeInOut, alternate: true, speed: 1 }).dash
+    if (!dash) return {}
+    return { dash: `${dash[0].toFixed(2)} ${dash[1].toFixed(2)}` }
+  }
+  if (circle.kind === "ripple") {
+    const stroke = animated(ticker.t, { stops: ticker.generated(circle.vars), seconds: ticker.seconds(circle.vars), delay: ticker.delayed(circle.vars), ease: easeInOut, alternate: false, speed: 1 }).stroke
+    if (stroke) return { stroke }
+  }
+  return {}
+}
+
+function dotRotation(dot: Move | undefined, ticker: Ticker): number {
+  if (!dot) return 0
+  if (dot.kind === "turn") {
+    const stops: Stop[] = [{ at: 0, rotate: 0 }, { at: 1, rotate: read(dot.vars["--turn"], "deg") }]
+    return animated(ticker.t, { stops, seconds: ticker.seconds(dot.vars), delay: 0, ease: linear, alternate: false, speed: 1 }).rotate ?? 0
+  }
+  if (dot.kind === "breathe-dot") {
+    return animated(ticker.t, { stops: [{ at: 0 }, { at: 1, rotate: read(dot.vars["--shift"], "deg") }], seconds: ticker.seconds(dot.vars), delay: 0, ease: easeInOut, alternate: true, speed: 1 }).rotate ?? 0
+  }
+  return 0
+}
+
+export function ringFrames(list: Arc[], motion: RingMotion, seed: string, palette: RingPalette, t: number): RingFrame[] {
   const { moves, css } = ringMoves(motion, list, seed)
-  const seconds = (vars: Record<string, string>) => read(vars["--duration"], "s")
-  const delayed = (vars: Record<string, string>) => (vars["--delay"] ? read(vars["--delay"], "s") : 0)
-  const generated = (vars: Record<string, string>) => {
+  const seconds = (vars: Vars) => read(vars["--duration"], "s")
+  const delayed = (vars: Vars) => (vars["--delay"] ? read(vars["--delay"], "s") : 0)
+  const generated = (vars: Vars) => {
     const name = vars["--keyframes"]
     if (!name) throw new Error(`The movement names no keyframes to render`)
     return generatedStops(css, name, vars, palette)
   }
-
+  const ticker: Ticker = { t, seconds, delayed, generated }
   return list.map((arc, i) => {
-    const frame: RingFrame = { ringRotate: 0, dotRotate: 0, dash: arc.dash, stroke: arc.accent ? palette.primary : palette.line }
-
-    // rings.css, in order: the group (turn, dial), the circle (breathe moves
-    // its dash, ripple its stroke), then the dot.
-    const ring = moves[i]?.ring
-    if (ring?.kind === "turn") {
-      const stops: Stop[] = [{ at: 0, rotate: 0 }, { at: 1, rotate: read(ring.vars["--turn"], "deg") }]
-      frame.ringRotate = animated(t, { stops, seconds: seconds(ring.vars), delay: 0, ease: linear, alternate: false, speed }).rotate ?? 0
-    } else if (ring?.kind === "dial") {
-      frame.ringRotate = animated(t, { stops: generated(ring.vars), seconds: seconds(ring.vars), delay: delayed(ring.vars), ease: easeInOut, alternate: false, speed }).rotate ?? 0
+    const move = moves[i] ?? {}
+    const frame: RingFrame = {
+      ringRotate: ringRotation(move.ring, ticker),
+      dotRotate: dotRotation(move.dot, ticker),
+      dash: arc.dash,
+      stroke: arc.accent ? palette.primary : palette.line,
+      ...circleFrame(move.circle, ticker),
     }
-
-    const circle = moves[i]?.circle
-    if (circle?.kind === "breathe") {
-      const vars = circle.vars
-      const dash = animated(t, { stops: [{ at: 0, dash: pair(vars["--dash-from"]) }, { at: 1, dash: pair(vars["--dash-to"]) }], seconds: seconds(vars), delay: 0, ease: easeInOut, alternate: true, speed }).dash
-      if (dash) frame.dash = `${dash[0].toFixed(2)} ${dash[1].toFixed(2)}`
-    } else if (circle?.kind === "ripple") {
-      const stroke = animated(t, { stops: generated(circle.vars), seconds: seconds(circle.vars), delay: delayed(circle.vars), ease: easeInOut, alternate: false, speed }).stroke
-      if (stroke) frame.stroke = stroke
-    }
-
-    const dot = moves[i]?.dot
-    if (dot?.kind === "turn") {
-      const stops: Stop[] = [{ at: 0, rotate: 0 }, { at: 1, rotate: read(dot.vars["--turn"], "deg") }]
-      frame.dotRotate = animated(t, { stops, seconds: seconds(dot.vars), delay: 0, ease: linear, alternate: false, speed }).rotate ?? 0
-    } else if (dot?.kind === "breathe-dot") {
-      frame.dotRotate = animated(t, { stops: [{ at: 0 }, { at: 1, rotate: read(dot.vars["--shift"], "deg") }], seconds: seconds(dot.vars), delay: 0, ease: easeInOut, alternate: true, speed }).rotate ?? 0
-    }
-
     return frame
   })
 }
@@ -198,24 +195,22 @@ export function ringFrames(list: Arc[], motion: RingMotion, seed: string, palett
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
 const lcm = (a: number, b: number) => (a && b ? (a / gcd(a, b)) * b : 0)
 
-/**
- * The seconds one run of a movement takes: every moving part's own cycle
- * (twice the duration where the direction alternates) folded into one common
- * multiple, so a loop this long ends exactly where it starts. `null` when
- * nothing moves.
- */
+function addCycle(ms: Set<number>, move: { vars: Record<string, string> } | undefined, alternate: boolean) {
+  const seconds = move && read(move.vars["--duration"], "s")
+  if (seconds) ms.add(Math.round(seconds * (alternate ? 2 : 1) * 1000))
+}
+
+function moveCycles(ms: Set<number>, move: { ring?: Move; circle?: Move; dot?: Move }) {
+  const { ring, circle, dot } = move
+  if (ring && (ring.kind === "dial" || ring.kind === "turn")) addCycle(ms, ring, false)
+  if (circle) addCycle(ms, circle, circle.kind === "breathe")
+  if (dot) addCycle(ms, dot, dot.kind === "breathe-dot")
+}
+
 export function motionPeriod(list: Arc[], motion: RingMotion, seed: string, speed = 1): number | null {
   const { moves } = ringMoves(motion, list, seed)
   const ms = new Set<number>()
-  const cycle = (move: { vars: Record<string, string> } | undefined, alternate: boolean) => {
-    const seconds = move && read(move.vars["--duration"], "s")
-    if (seconds) ms.add(Math.round(seconds * (alternate ? 2 : 1) * 1000))
-  }
-  for (const move of moves) {
-    cycle(move?.ring?.kind === "dial" || move?.ring?.kind === "turn" ? move.ring : undefined, false)
-    cycle(move?.circle, move?.circle?.kind === "breathe")
-    cycle(move?.dot, move?.dot?.kind === "breathe-dot")
-  }
+  for (const move of moves) moveCycles(ms, move)
   if (!ms.size) return null
   return ([...ms].reduce(lcm) * speed) / 1000
 }

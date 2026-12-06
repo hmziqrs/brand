@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
@@ -11,7 +12,6 @@
 		kind,
 		seed,
 		settings,
-		/** Shown when 3D can't run: no WebGL, a slow device, or data saving. */
 		fallback,
 		controls = true,
 		still,
@@ -26,16 +26,11 @@
 	let handle: SceneHandle | null = null;
 	let sceneState = $state<"loading" | "moving" | "still" | "off">(canRunScenes() ? "loading" : "off");
 	let paused = $state(false);
-	// The newest settings, for a scene that finishes loading after they changed.
-	// svelte-ignore state_referenced_locally
-	let latest = settings;
+	let latest = untrack(() => settings);
 
 	$effect(() => {
 		if (!canRunScenes() || !host) return;
 		const element = host;
-		// Read before the await: the effect tracks these only here. Inside .then,
-		// Svelte would not track them, and a change would never rebuild the scene.
-		// Settings stay out: they rebuild on the same canvas, in the effect below.
 		const mountKind = kind;
 		const mountSeed = seed;
 		const mountStill = still;
@@ -58,7 +53,6 @@
 		};
 	});
 
-	// Compared as text: a new object with the same values does nothing.
 	const key = $derived(JSON.stringify(settings ?? {}));
 	$effect(() => {
 		latest = JSON.parse(key);

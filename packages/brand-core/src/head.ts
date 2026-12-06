@@ -1,18 +1,12 @@
-// Head tags for a page: description, robots, canonical, icons, theme color,
-// Open Graph, article, X cards and feed links, in one fixed order, with every
-// absolute URL built on one origin. Kit heads render the result; they never
-// assemble these tags by hand.
 import { color, readTheme, toHex } from "./color"
 import { absoluteUrl, joinBase } from "./paths"
 import { serializeJsonLd } from "./structured-data"
 
 export interface HeadImage {
-  /** Path or absolute URL. Page images are used as given; site images are based. */
   src: string
   width: number
   height: number
   alt: string
-  /** MIME type. Guessed from the extension when left out. */
   type?: string
 }
 
@@ -20,7 +14,6 @@ export type HeadFeedKind = "rss" | "atom" | "json"
 export interface HeadFeed {
   href: string
   kind: HeadFeedKind
-  /** Link title. Defaults to the site name. */
   title?: string
 }
 
@@ -29,30 +22,23 @@ export type HeadTwitter = { site?: string; creator?: string }
 
 export interface HeadPage {
   title: string
-  /** og:title and twitter:title when the share text differs from <title>. */
   shareTitle?: string
   description?: string
-  /** Absolute URL or path (used as given, not based). false drops the tag. Default: the page's own URL. */
   canonical?: string | false
   type?: "website" | "article" | "profile"
   published?: HeadDate
   modified?: HeadDate
-  /** article:author values (names or profile URLs). */
   authors?: readonly string[]
   section?: string
   tags?: readonly string[]
-  /** The share image. false: none. Default: the site's og image. */
   image?: HeadImage | false
-  /** The X card image. false: none. Default: image, then the site's og.xImage, then og.image. */
   xImage?: HeadImage | false
   card?: "summary" | "summary_large_image"
   noindex?: boolean
   robots?: string
   locale?: string
   twitter?: HeadTwitter | false
-  /** Feed links. false: none. Default: the site's feeds. */
   feeds?: readonly HeadFeed[] | false
-  /** JSON-LD objects, serialized into `jsonLd`. */
   structuredData?: object | readonly object[]
 }
 
@@ -61,22 +47,15 @@ export interface HeadSite {
   description?: string
   locale?: string
   twitter?: HeadTwitter
-  /** Site-default share images, base-less paths. */
   og?: { image?: HeadImage; xImage?: HeadImage }
-  /** Base-less paths. */
   feeds?: readonly HeadFeed[]
 }
 
 export interface HeadContext {
-  /** Production origin: every absolute URL is built on it. */
   origin: string
-  /** Astro's base, e.g. "/" or "/blog/". */
   base: string
-  /** The page's pathname as served, base included. */
   pathname: string
-  /** theme-color values, see themeColors(). */
   colors: { dark: string; light: string }
-  /** Icon pack links. `light` adds the light-page favicon swap. false: no icon links. */
   icons: { light: boolean } | false
 }
 
@@ -95,7 +74,6 @@ const feedTypes: Record<HeadFeedKind, string> = {
   json: "application/feed+json",
 }
 
-/** The page backgrounds from theme.css, as hex, for theme-color. */
 export function themeColors(themeCss: string): { dark: string; light: string } {
   const tokens = readTheme(themeCss)
   return {
@@ -104,7 +82,6 @@ export function themeColors(themeCss: string): { dark: string; light: string } {
   }
 }
 
-/** "@handle" from "@a", "a", "https://twitter.com/a", "x.com/a?ref=b.c". Undefined when there is none. */
 export function twitterHandle(value: string | undefined | null): string | undefined {
   if (!value) return undefined
   let v = value.trim()
@@ -127,13 +104,11 @@ const imageTypes: Record<string, string> = {
   svg: "image/svg+xml",
 }
 
-/** The MIME type for an image path from its extension, or undefined. */
 export function imageType(src: string): string | undefined {
   const ext = src.split(/[?#]/)[0].match(/\.([a-z\d]+)$/i)
   return ext ? imageTypes[ext[1].toLowerCase()] : undefined
 }
 
-/** Feed links from the site config's `feeds` shape. */
 export function feedList(feeds: { rss?: string; atom?: string; json?: string; title?: string } | undefined): HeadFeed[] {
   if (!feeds) return []
   const out: HeadFeed[] = []
@@ -149,84 +124,130 @@ function isoDate(input: HeadDate): string {
   return Number.isNaN(date.getTime()) ? String(input) : date.toISOString()
 }
 
-/** Build every head tag for a page. Render `title` in <title>, `tags` in order, `jsonLd` in `<script type="application/ld+json">`. */
+type Absolute = (path: string) => string
+
+function resolveImage(image: HeadImage | false | undefined, sourced: "page" | "site", fromPage: Absolute, fromSite: Absolute) {
+  if (!image) return undefined
+  return { ...image, src: sourced === "page" ? fromPage(image.src) : fromSite(image.src) }
+}
+
+function pageImage(page: HeadPage, site: HeadSite, fromPage: Absolute, fromSite: Absolute) {
+  if (page.image === undefined) return resolveImage(site.og?.image, "site", fromPage, fromSite)
+  return resolveImage(page.image, "page", fromPage, fromSite)
+}
+
+function xImageFor(page: HeadPage, site: HeadSite, fromPage: Absolute, fromSite: Absolute) {
+  if (page.xImage !== undefined) return resolveImage(page.xImage, "page", fromPage, fromSite)
+  if (page.image !== undefined) return resolveImage(page.image, "page", fromPage, fromSite)
+  return resolveImage(site.og?.xImage ?? site.og?.image, "site", fromPage, fromSite)
+}
+
+function iconLinks(ctx: HeadContext, based: Absolute, link: (attrs: Record<string, string>) => void) {
+  if (!ctx.icons) return
+  const svg = based("/favicon.svg")
+  link(
+    ctx.icons.light
+      ? { rel: "icon", href: svg, type: "image/svg+xml", "data-theme-favicon": "", "data-dark": svg, "data-light": based("/favicon-light.svg") }
+      : { rel: "icon", href: svg, type: "image/svg+xml" },
+  )
+  link({ rel: "icon", href: based("/favicon.ico"), sizes: "32x32" })
+  link({ rel: "apple-touch-icon", href: based("/apple-touch-icon.png") })
+  link({ rel: "manifest", href: based("/site.webmanifest") })
+}
+
+function articleHead(page: HeadPage, property: (prop: string, content: string | undefined) => void) {
+  if (page.published) property("article:published_time", isoDate(page.published))
+  if (page.modified) property("article:modified_time", isoDate(page.modified))
+  for (const author of page.authors ?? []) property("article:author", author)
+  property("article:section", page.section)
+  for (const tag of page.tags ?? []) property("article:tag", tag)
+}
+
+function feedLinks(page: HeadPage, site: HeadSite, fromPage: Absolute, fromSite: Absolute) {
+  if (page.feeds === false) return []
+  if (page.feeds) return page.feeds.map((feed) => ({ ...feed, href: fromPage(feed.href) }))
+  return (site.feeds ?? []).map((feed) => ({ ...feed, href: fromSite(feed.href) }))
+}
+
+const pick = <T>(value: T | null | undefined, fallback: T): T => value ?? fallback
+
+function namedTag(tags: HeadTag[], name: string, content: string | undefined) {
+  if (content) tags.push({ tag: "meta", attrs: { name, content } })
+}
+
+function propertyTag(tags: HeadTag[], prop: string, content: string | undefined) {
+  if (content) tags.push({ tag: "meta", attrs: { property: prop, content } })
+}
+
+function robotsFor(page: HeadPage): string {
+  if (page.noindex) return NOINDEX_ROBOTS
+  return pick(page.robots, DEFAULT_ROBOTS)
+}
+
+function canonicalFor(page: HeadPage, pageUrl: string, fromPage: Absolute): string | undefined {
+  if (page.canonical === false) return undefined
+  return page.canonical ? fromPage(page.canonical) : pageUrl
+}
+
+function cardFor(page: HeadPage, xImage: ReturnType<typeof resolveImage>): string {
+  return pick(page.card, xImage ? "summary_large_image" : "summary")
+}
+
+function imageTypeOf(image: NonNullable<ReturnType<typeof resolveImage>>): string | undefined {
+  return pick(image.type, imageType(image.src))
+}
+
+function structured(page: HeadPage) {
+  if (page.structuredData === undefined) return []
+  if (Array.isArray(page.structuredData)) return page.structuredData
+  return [page.structuredData]
+}
+
 export function headTags(page: HeadPage, site: HeadSite, ctx: HeadContext): HeadResult {
   const tags: HeadTag[] = []
   const meta = (attrs: Record<string, string>) => tags.push({ tag: "meta", attrs })
   const link = (attrs: Record<string, string>) => tags.push({ tag: "link", attrs })
-  const named = (name: string, content: string | undefined) => {
-    if (content) meta({ name, content })
-  }
-  const property = (prop: string, content: string | undefined) => {
-    if (content) meta({ property: prop, content })
-  }
+  const named = (name: string, content: string | undefined) => namedTag(tags, name, content)
+  const property = (prop: string, content: string | undefined) => propertyTag(tags, prop, content)
   const fromSite = (path: string) => absoluteUrl(ctx.origin, joinBase(ctx.base, path))
   const fromPage = (path: string) => absoluteUrl(ctx.origin, path)
   const based = (path: string) => joinBase(ctx.base, path)
 
-  const shareTitle = page.shareTitle ?? page.title
-  const description = page.description ?? site.description
+  const shareTitle = pick(page.shareTitle, page.title)
+  const description = pick(page.description, site.description)
   const pageUrl = absoluteUrl(ctx.origin, ctx.pathname)
-  const canonical = page.canonical === false ? undefined : page.canonical ? fromPage(page.canonical) : pageUrl
+  const canonical = canonicalFor(page, pageUrl, fromPage)
 
-  // Search
   named("description", description)
-  named("robots", page.noindex ? NOINDEX_ROBOTS : (page.robots ?? DEFAULT_ROBOTS))
+  named("robots", robotsFor(page))
   if (canonical) link({ rel: "canonical", href: canonical })
-
-  // Icons and browser chrome
-  if (ctx.icons) {
-    const svg = based("/favicon.svg")
-    link(
-      ctx.icons.light
-        ? { rel: "icon", href: svg, type: "image/svg+xml", "data-theme-favicon": "", "data-dark": svg, "data-light": based("/favicon-light.svg") }
-        : { rel: "icon", href: svg, type: "image/svg+xml" },
-    )
-    link({ rel: "icon", href: based("/favicon.ico"), sizes: "32x32" })
-    link({ rel: "apple-touch-icon", href: based("/apple-touch-icon.png") })
-    link({ rel: "manifest", href: based("/site.webmanifest") })
-  }
+  iconLinks(ctx, based, link)
   meta({ name: "theme-color", content: ctx.colors.dark, "data-theme-color": "", "data-dark": ctx.colors.dark, "data-light": ctx.colors.light })
 
-  // Open Graph
-  const type = page.type ?? "website"
+  const type = pick(page.type, "website")
   property("og:type", type)
   property("og:site_name", site.name)
   property("og:title", shareTitle)
   property("og:description", description)
-  property("og:url", canonical ?? pageUrl)
-  property("og:locale", page.locale ?? site.locale)
+  property("og:url", pick(canonical, pageUrl))
+  property("og:locale", pick(page.locale, site.locale))
 
-  const resolveImage = (image: HeadImage | false | undefined, sourced: "page" | "site") =>
-    image ? { ...image, src: sourced === "page" ? fromPage(image.src) : fromSite(image.src) } : undefined
-  const image = page.image === undefined ? resolveImage(site.og?.image, "site") : resolveImage(page.image, "page")
+  const image = pageImage(page, site, fromPage, fromSite)
   if (image) {
     property("og:image", image.src)
     property("og:image:width", String(image.width))
     property("og:image:height", String(image.height))
-    property("og:image:type", image.type ?? imageType(image.src))
+    property("og:image:type", imageTypeOf(image))
     property("og:image:alt", image.alt)
   }
 
-  if (type === "article") {
-    if (page.published) property("article:published_time", isoDate(page.published))
-    if (page.modified) property("article:modified_time", isoDate(page.modified))
-    for (const author of page.authors ?? []) property("article:author", author)
-    property("article:section", page.section)
-    for (const tag of page.tags ?? []) property("article:tag", tag)
-  }
+  if (type === "article") articleHead(page, property)
 
-  // X
-  const xImage =
-    page.xImage !== undefined
-      ? resolveImage(page.xImage, "page")
-      : page.image !== undefined
-        ? resolveImage(page.image, "page")
-        : resolveImage(site.og?.xImage ?? site.og?.image, "site")
-  named("twitter:card", page.card ?? (xImage ? "summary_large_image" : "summary"))
+  const xImage = xImageFor(page, site, fromPage, fromSite)
+  named("twitter:card", cardFor(page, xImage))
   if (page.twitter !== false) {
-    named("twitter:site", twitterHandle(page.twitter?.site ?? site.twitter?.site))
-    named("twitter:creator", twitterHandle(page.twitter?.creator ?? site.twitter?.creator))
+    named("twitter:site", twitterHandle(pick(page.twitter?.site, site.twitter?.site)))
+    named("twitter:creator", twitterHandle(pick(page.twitter?.creator, site.twitter?.creator)))
   }
   named("twitter:title", shareTitle)
   named("twitter:description", description)
@@ -235,12 +256,9 @@ export function headTags(page: HeadPage, site: HeadSite, ctx: HeadContext): Head
     named("twitter:image:alt", xImage.alt)
   }
 
-  // Feeds
-  const feeds = page.feeds === false ? [] : page.feeds ? page.feeds.map((f) => ({ ...f, href: fromPage(f.href) })) : (site.feeds ?? []).map((f) => ({ ...f, href: fromSite(f.href) }))
-  for (const feed of feeds) {
-    link({ rel: "alternate", type: feedTypes[feed.kind], title: feed.title ?? site.name, href: feed.href })
+  for (const feed of feedLinks(page, site, fromPage, fromSite)) {
+    link({ rel: "alternate", type: feedTypes[feed.kind], title: pick(feed.title, site.name), href: feed.href })
   }
 
-  const data = page.structuredData === undefined ? [] : Array.isArray(page.structuredData) ? page.structuredData : [page.structuredData]
-  return { title: page.title, tags, jsonLd: data.map((d) => serializeJsonLd(d)) }
+  return { title: page.title, tags, jsonLd: structured(page).map((item) => serializeJsonLd(item)) }
 }

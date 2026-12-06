@@ -91,7 +91,9 @@ const fallback = "bg-muted text-muted-foreground rounded-full flex size-full ite
         label.replaceChildren("Add a comment");
         return;
       }
-      const button = cancel.content.firstElementChild!.cloneNode(true);
+      const cancelButton = cancel.content.firstElementChild;
+      if (!cancelButton) return;
+      const button = cancelButton.cloneNode(true);
       label.replaceChildren(`Replying to ${name} `, button);
     };
     const onReply = (event: Event) => {

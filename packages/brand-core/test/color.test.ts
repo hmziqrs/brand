@@ -3,27 +3,32 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import { color, contrast, hues, hueUses, inBand, measure, over, parseColor, readTheme, resolve, svgPaint, toHex } from "../src/color"
 
+const must = <T>(value: T | null | undefined): T => {
+  if (value == null) throw new Error("Missing test value")
+  return value
+}
+
 const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
 
 describe("parseColor", () => {
   it("parses oklch into gamma-encoded rgb", () => {
-    const c = parseColor("oklch(0.5 0.1 20)")
+    const c = must(parseColor("oklch(0.5 0.1 20)"))
     expect(c).not.toBeNull()
-    expect(c!.alpha).toBe(1)
-    for (const channel of c!.rgb) {
+    expect(c.alpha).toBe(1)
+    for (const channel of c.rgb) {
       expect(channel).toBeGreaterThanOrEqual(0)
       expect(channel).toBeLessThanOrEqual(1)
     }
   })
 
   it("takes the lightness and the alpha as percentages", () => {
-    expect(parseColor("oklch(50% 0.1 20)")!.rgb).toEqual(parseColor("oklch(0.5 0.1 20)")!.rgb)
-    expect(parseColor("oklch(0.5 0.1 20 / 40%)")!.alpha).toBeCloseTo(0.4, 5)
-    expect(parseColor("oklch(0.5 0.1 20 / 0.25)")!.alpha).toBe(0.25)
+    expect(must(parseColor("oklch(50% 0.1 20)")).rgb).toEqual(must(parseColor("oklch(0.5 0.1 20)")).rgb)
+    expect(must(parseColor("oklch(0.5 0.1 20 / 40%)")).alpha).toBeCloseTo(0.4, 5)
+    expect(must(parseColor("oklch(0.5 0.1 20 / 0.25)")).alpha).toBe(0.25)
   })
 
   it("parses #rrggbb, and refuses anything else", () => {
-    expect(parseColor("#FAFAFA")!.rgb).toEqual([250 / 255, 250 / 255, 250 / 255])
+    expect(must(parseColor("#FAFAFA")).rgb).toEqual([250 / 255, 250 / 255, 250 / 255])
     expect(parseColor("red")).toBeNull()
     expect(parseColor("oklch(1 0)")).toBeNull()
   })
@@ -41,7 +46,7 @@ describe("color math", () => {
   })
 
   it("toHex: round trips a hex color", () => {
-    expect(toHex(parseColor("#010203")!.rgb)).toBe("#010203")
+    expect(toHex(must(parseColor("#010203")).rgb)).toBe("#010203")
   })
 })
 
@@ -97,7 +102,6 @@ describe("alpha, kept out of the hex", () => {
   it("the dark line token carries its 0.22 alpha, and svgPaint emits it as an opacity attribute", () => {
     const dark = readTheme(themeCss).dark
     const line = color(dark, "line")
-    // #FAFAFA and turn faint rings solid.
     expect(line.alpha).toBeCloseTo(0.22, 5)
     expect(toHex(line.rgb)).toBe(toHex(color(dark, "foreground").rgb))
     expect(toHex(line.rgb)).toBe("#FAFAFA")

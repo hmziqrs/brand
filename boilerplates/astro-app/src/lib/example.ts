@@ -13,7 +13,6 @@ import type { Channel, Release, ReleaseLink } from '#brand/blocks/content/types.
 import type { AboutEssayData, ContactDirectData, ContactPerson } from '#brand/blocks/site/company-types.ts';
 import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from '#brand/blocks/site/pricing-types.ts';
 
-/** The install command the hero and the footer show. The site's name, nav, footer and socials live in src/site.ts. */
 export const install = 'bun add -g example-tool';
 
 export const announcement = {

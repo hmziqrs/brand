@@ -1,6 +1,7 @@
 ---
 import type { FitWordmarkProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
+import { FIT_NAME_CLASS, FIT_PROBE_CLASS, FIT_TRACKING_CLASS } from "@hmziq/brand-core/logo";
 import Wordmark from "./wordmark.astro";
 
 interface Props extends FitWordmarkProps {
@@ -12,11 +13,9 @@ const { name, max = 360, class: className } = Astro.props;
 
 <div data-slot="fit-wordmark" data-max={max} class={cn("relative", className)}>
   <span aria-hidden="true" class="pointer-events-none invisible absolute inset-0 overflow-hidden">
-    <!-- brand-check-ignore-next-line scale -->
-    <span data-fit-probe class="absolute top-0 left-0 text-8xl"><Wordmark name={name} class="tracking-[-0.045em]" /></span>
+    <span data-fit-probe class={FIT_PROBE_CLASS}><Wordmark name={name} class={FIT_TRACKING_CLASS} /></span>
   </span>
-  <!-- brand-check-ignore-next-line scale -->
-  <Wordmark data-fit-name name={name} class="block leading-[0.9] tracking-[-0.045em]" style={{ fontSize: "12vw" }} />
+  <Wordmark data-fit-name name={name} class={FIT_NAME_CLASS} style={{ fontSize: "12vw" }} />
 </div>
 
 <script>

@@ -31,7 +31,6 @@
 		after,
 		children,
 	}: Omit<SiteLayoutProps, "nav"> & {
-		/** NavBar props, or false for no nav bar. */
 		nav?: Partial<ComponentProps<typeof NavBar>> | false;
 		banner?: Snippet;
 		header?: Snippet;

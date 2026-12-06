@@ -1,72 +1,45 @@
-/*
- * Colors come from the element the scene sits in and repaint on a dark/light switch.
- * Runs only while on screen; reduced motion draws one still picture.
- */
-import { Color, FogExp2, Material, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer, type InterleavedBufferAttribute, type Object3D } from "three"
+import { Color, FogExp2, MeshBasicMaterial, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer, type InterleavedBufferAttribute, type Material, type Mesh, type Object3D } from "three"
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js"
 import type { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { hash, rng } from "../rings"
 
-/**
- * What a material is painted with.
- * ink: the text color. muted: grey text. accent: --primary. paper: the
- * background behind the scene, for fills that hide what's behind them.
- */
 export type Role = "ink" | "muted" | "accent" | "paper"
 export type Palette = Record<Role, Color>
 
-/** --line is the text color at 22%. Faint lines use the same share. */
 export const FAINT = 0.22
 
 export type Stage = {
   scene: Scene
   seed: string
-  /** A seeded random number generator, 0 to 1. */
   random: () => number
-  /** The scene's own settings, for scenes that have them (lattice). Missing ones use the scene's defaults. */
   settings?: Record<string, unknown>
-  /** False when the scene draws one still picture: changes must land at once, not animate. */
   moving: boolean
 }
 
 export type Built = {
-  /** How much of the world, in scene units, the camera keeps in view whatever the box's shape. */
   size: [width: number, height: number]
-  /** The lens, in degrees. Bands use a narrow one, so things near the edges don't balloon. Default 35. */
   fov?: number
-  /** Called every frame with the seconds the scene has been running and the time since the last frame. */
   update(t: number, dt: number): void
-  /** Anything the stage can't find in the scene to free, like a texture. */
   dispose?(): void
-  /** Takes new settings in place. `animate` is false while the scene is still, paused or off screen: land the change at once. Return false to have the stage rebuild instead. */
   apply?(settings: Record<string, unknown>, animate: boolean): boolean
 }
 
 export type SceneBuilder = (stage: Stage) => Built
 
 export type SceneHandle = {
-  /** False when it drew one still picture because the visitor asked for reduced motion. */
   readonly moving: boolean
   play(): void
   pause(): void
-  /** Rebuilds the scene with new settings on the same canvas, keeping its place in time. */
   set(settings: Record<string, unknown>): void
   dispose(): void
 }
 
 export type SceneOptions = {
-  /** The site or project name. The same name always draws the same scene. */
   seed?: string
-  /** Draw one still picture. Defaults to the visitor's reduced-motion setting. */
   still?: boolean
-  /** The scene's own settings, for scenes that have them (lattice). */
   settings?: Record<string, unknown>
 }
 
-// Materials are solid: a faint one is its color mixed into the paper, not
-// see-through, since overlapping see-through lines look beaded.
-
-/** A fat line with a width in CSS pixels (WebGL's own lines are always one device pixel). `strength` below 1 mixes it into the paper: FAINT matches --line. */
 export function line(role: Role, width: number, strength = 1) {
   const material = new LineMaterial({ linewidth: width, fog: true })
   Object.assign(material.userData, { role, strength })
@@ -79,7 +52,6 @@ export function flat(role: Role, strength = 1) {
   return material
 }
 
-/** Rewrites a fat line's points in place, so a moving line doesn't make a new buffer every frame. */
 export function movePoints(geometry: LineSegmentsGeometry, points: ArrayLike<number>, closed = false) {
   const buffer = (geometry.attributes.instanceStart as InterleavedBufferAttribute).data
   const out = buffer.array as Float32Array
@@ -98,7 +70,6 @@ export function movePoints(geometry: LineSegmentsGeometry, points: ArrayLike<num
   buffer.needsUpdate = true
 }
 
-/** Rewrites separate segments in place: six numbers per segment. */
 export function moveSegments(geometry: LineSegmentsGeometry, positions: ArrayLike<number>) {
   const buffer = (geometry.attributes.instanceStart as InterleavedBufferAttribute).data
   ;(buffer.array as Float32Array).set(positions)
@@ -126,7 +97,6 @@ function setColor(color: Color, value: string) {
 const from = { r: 0, g: 0, b: 0 }
 const to = { r: 0, g: 0, b: 0 }
 
-/** Mixes in sRGB, as the browser blends --line over the page. */
 function mix(out: Color, paper: Color, color: Color, strength: number) {
   paper.getRGB(from, SRGBColorSpace)
   color.getRGB(to, SRGBColorSpace)
@@ -134,7 +104,6 @@ function mix(out: Color, paper: Color, color: Color, strength: number) {
   out.setRGB(at(from.r, to.r), at(from.g, to.g), at(from.b, to.b), SRGBColorSpace)
 }
 
-/** The first solid background at or above the element: a card, a band or the page. */
 function paperOf(el: HTMLElement) {
   for (let node: HTMLElement | null = el; node; node = node.parentElement) {
     const bg = getComputedStyle(node).backgroundColor
@@ -162,7 +131,32 @@ function materialsOf(object: Object3D) {
   return found
 }
 
-/** Mounts a scene into `host`, filling it. Returns null when WebGL isn't there. */
+function paintStage(host: HTMLElement, palette: Palette, scene: Scene) {
+  readPalette(host, palette)
+  if (scene.fog instanceof FogExp2) scene.fog.color.copy(palette.paper)
+  for (const m of materialsOf(scene)) {
+    const { role, strength = 1 } = m.userData as { role?: Role; strength?: number }
+    if (role && "color" in m) mix(m.color as Color, palette.paper, palette[role], strength)
+  }
+}
+
+function fitStage(renderer: WebGLRenderer, camera: PerspectiveCamera, host: HTMLElement, size: [number, number]) {
+  const width = Math.max(1, host.clientWidth)
+  const height = Math.max(1, host.clientHeight)
+  renderer.setSize(width, height, false)
+  camera.aspect = width / height
+  const tan = Math.tan((camera.fov * Math.PI) / 360)
+  const [w, h] = size
+  camera.position.set(0, 0, Math.max(h / 2 / tan, w / 2 / (tan * camera.aspect)))
+  camera.updateProjectionMatrix()
+}
+
+function freeStage(scene: Scene, built: ReturnType<SceneBuilder>) {
+  scene.traverse((o) => (o as Mesh).geometry?.dispose())
+  for (const m of materialsOf(scene)) m.dispose()
+  built.dispose?.()
+}
+
 export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "brand", still, settings }: SceneOptions = {}): SceneHandle | null {
   let renderer: WebGLRenderer
   try {
@@ -184,32 +178,11 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "bra
   const camera = new PerspectiveCamera(built.fov ?? 35, 1, 0.1, 400)
   const palette: Palette = { ink: new Color(), muted: new Color(), accent: new Color(), paper: new Color() }
 
-  function paint() {
-    readPalette(host, palette)
-    if (scene.fog instanceof FogExp2) scene.fog.color.copy(palette.paper)
-    for (const m of materialsOf(scene)) {
-      const { role, strength = 1 } = m.userData as { role?: Role; strength?: number }
-      if (role && "color" in m) mix(m.color as Color, palette.paper, palette[role], strength)
-    }
-  }
+  const paint = () => paintStage(host, palette, scene)
+  const fit = () => fitStage(renderer, camera, host, built.size)
+  const free = () => freeStage(scene, built)
 
-  // Keep `size` in view at any shape: whichever of width or height runs out first sets the distance.
-  function fit() {
-    const width = Math.max(1, host.clientWidth)
-    const height = Math.max(1, host.clientHeight)
-    renderer.setSize(width, height, false)
-    camera.aspect = width / height
-    const tan = Math.tan((camera.fov * Math.PI) / 360)
-    const [w, h] = built.size
-    camera.position.set(0, 0, Math.max(h / 2 / tan, w / 2 / (tan * camera.aspect)))
-    camera.updateProjectionMatrix()
-  }
-
-  let t = 0
-  let last = 0
-  let frame = 0
-  let onScreen = false
-  let paused = false
+  let t = 0, last = 0, frame = 0, onScreen = false, paused = false
 
   const draw = () => renderer.render(scene, camera)
   function tick(now: number) {
@@ -236,10 +209,7 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "bra
   built.update(0, 0)
   draw()
 
-  const resize = new ResizeObserver(() => {
-    fit()
-    draw()
-  })
+  const resize = new ResizeObserver(() => { fit(); draw() })
   resize.observe(host)
   const visibility = new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting
@@ -252,12 +222,6 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "bra
   })
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] })
   document.addEventListener("visibilitychange", sync)
-
-  function free() {
-    scene.traverse((o) => (o as Mesh).geometry?.dispose())
-    for (const m of materialsOf(scene)) m.dispose()
-    built.dispose?.()
-  }
 
   return {
     moving,

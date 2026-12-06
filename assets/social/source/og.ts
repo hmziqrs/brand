@@ -1,4 +1,3 @@
-// Site cards: 1200×630 og:image, 1200×675 X card per roster site, and 1280×640 GitHub previews for confirmed repos.
 import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
@@ -6,13 +5,13 @@ import { settings, sizes } from "./settings.ts"
 type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
 function cardContent(id: string) {
-  const site = family.find((s) => s.id === id)!
+  const site = family.find((s) => s.id === id)
+  if (!site) throw new Error(`Site ${id} is missing.`)
   return { symbol: site.symbol, name: site.name, host: new URL(site.href).host, headline: settings.headlines[id] }
 }
 
 type CardScale = { width: number; height: number; pad: number; markSize: number; headlineSize: number; nameSize: number; urlSize: number }
 
-/** Long headlines shrink a step at a time until they fit the band. */
 function siteCard(ctx: RenderCtx, scale: CardScale, id: string): Buffer {
   const page = ctx.theme.dark
   const { width: W, height: H, pad, markSize, headlineSize, nameSize, urlSize } = scale
@@ -44,7 +43,7 @@ function siteCard(ctx: RenderCtx, scale: CardScale, id: string): Buffer {
   const body = [
     background(ctx, page, W, H),
     `<g transform="translate(${pad} ${pad})">${mark(ctx, page, symbol, markSize)}</g>`,
-    ...lines.map((line, i) => text(ctx, line, pad, firstBaseline + i * lineHeight, opts(size), ctx.svgPaint(ctx.color(page, "foreground")))),
+    ...lines.map((line, i) => text(ctx, line, { x: pad, y: firstBaseline + i * lineHeight }, opts(size), ctx.svgPaint(ctx.color(page, "foreground")))),
     site2.svg(pad, H - pad - site2.bottom),
     `<text x="${W - pad}" y="${H - pad}" text-anchor="end" font-family="Onest" font-size="${urlSize}" ${ctx.svgPaint(ctx.color(page, "muted-foreground"))}>${host}</text>`,
   ]
@@ -61,7 +60,6 @@ export function render(ctx: RenderCtx): Record<string, Buffer> {
     files[`sites/${site.id}/og-${sizes.og.width}x${sizes.og.height}.png`] = siteCard(ctx, ogScale, site.id)
     files[`sites/${site.id}/x-${sizes.xCard.width}x${sizes.xCard.height}.png`] = siteCard(ctx, xScale, site.id)
   }
-  // Only confirmed repositories get a preview: while `repo` is null, nothing renders.
   for (const repo of settings.github.filter((r) => r.repo)) {
     files[`github/${repo.id}-${sizes.githubPreview.width}x${sizes.githubPreview.height}.png`] = siteCard(ctx, githubScale, repo.id)
   }

@@ -5,6 +5,7 @@
 	import type { Newsletter, Social } from "@hmziq/brand-core/vocabulary";
 	import { focusRing, signatureSize, type as typeRole } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
+	import { SIGNATURE_CLASS } from "@hmziq/brand-core/logo";
 	import { brandSite } from "$brand/site.js";
 	import { footerCredit, footerLink } from "./footer-ui.js";
 	import { Button } from "$brand/ui/button/index.js";
@@ -124,8 +125,7 @@
 			{/if}
 			{#if signature}
 				<div class="@container overflow-hidden border-t border-border pt-12">
-					<!-- brand-check-ignore-next-line scale -->
-					<Wordmark name={signature} class="block pb-[0.2em] leading-[0.74] tracking-[-0.05em]" style={{ fontSize: signatureSize(signature) }} />
+					<Wordmark name={signature} class={SIGNATURE_CLASS} style={{ fontSize: signatureSize(signature) }} />
 				</div>
 			{/if}
 			<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">

@@ -164,13 +164,11 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
       margin-bottom: 0.75rem;
     }
     .wall-words :is(h1, h2) {
-      /* brand-check-ignore-next-line scale */
-      font-size: 1.5rem;
+      font-size: var(--text-section);
     }
     .wall-words p {
       margin-top: 0.25rem;
-      /* brand-check-ignore-next-line scale */
-      font-size: 1rem;
+      font-size: var(--text-base);
       line-height: 1.45;
     }
   }
@@ -188,8 +186,7 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
     }
     .wall-words p {
       margin-top: 0;
-      /* brand-check-ignore-next-line scale */
-      font-size: 0.875rem;
+      font-size: var(--text-sm);
     }
     .wall {
       max-width: none;
@@ -203,8 +200,7 @@ const shot = `block ${frame} object-cover object-top ring-1 ring-foreground/10`;
       aspect-ratio: auto;
     }
     .wall-empty > * {
-      /* brand-check-ignore-next-line scale */
-      font-size: 0.75rem;
+      font-size: var(--text-xs);
     }
   }
 </style>

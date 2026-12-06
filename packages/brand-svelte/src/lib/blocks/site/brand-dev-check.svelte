@@ -21,25 +21,25 @@
 		return text.trim();
 	};
 
-	const check = () => {
+	const checkHeading = () => {
 		const h1s = document.querySelectorAll("h1");
 		if (h1s.length > 1) warn(`More than one h1 on the page (${h1s.length}). A page has one title.`, h1s[1]);
+	};
 
-		const main = document.querySelector("main");
-		const h1 = main?.querySelector("h1");
-		if (main && h1) {
-			const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-			let node: Node | null;
-			while ((node = walker.nextNode())) {
-				if (h1.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING || h1.contains(node)) break;
-				const host = node.parentElement;
-				if (node.textContent?.trim() && visible(host)) {
-					warn("Text before the page's h1: nothing sits above a page's title. Move it into the lede or the body.", host);
-					break;
-				}
-			}
+	const checkTextBeforeHeading = (main: Element, h1: Element) => {
+		const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+		let node: Node | null;
+		while ((node = walker.nextNode())) {
+			const afterHeading = h1.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING;
+			if (afterHeading || h1.contains(node)) break;
+			const host = node.parentElement;
+			if (!node.textContent?.trim() || !visible(host)) continue;
+			warn("Text before the page's h1: nothing sits above a page's title. Move it into the lede or the body.", host);
+			break;
 		}
+	};
 
+	const checkLabels = () => {
 		const all = document.body.querySelectorAll("*");
 		let labels = 0;
 		let mono = 0;
@@ -58,9 +58,20 @@
 				warn("Monospace outside code. Mono is for code, commands and terminals only.", el);
 			}
 		}
+	};
 
+	const checkBands = () => {
 		const bands = document.querySelectorAll(".band-orange");
 		if (bands.length > 1) warn(`More than one orange band (${bands.length}). Use it once per page.`, bands[1]);
+	};
+
+	const check = () => {
+		checkHeading();
+		const main = document.querySelector("main");
+		const h1 = main?.querySelector("h1");
+		if (main && h1) checkTextBeforeHeading(main, h1);
+		checkLabels();
+		checkBands();
 	};
 
 	$effect(() => {

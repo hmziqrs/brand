@@ -1,13 +1,3 @@
-// Moves a site's kit submodule to a release tag and says what to change.
-// Run from the site's repo root:
-//
-//   bun vendor/brand/scripts/consumer-update.ts            # latest release tag
-//   bun vendor/brand/scripts/consumer-update.ts 0.4.0      # a version (or a full tag like @hmziq/brand-core@0.4.0)
-//   bun vendor/brand/scripts/consumer-update.ts --dry-run  # only print the notes, change nothing
-//
-// Steps: fetch tags in the submodule, check out the tag, `bun install` at the site root, print every
-// "Breaking:" and "Migrate:" block from the kit's CHANGELOG.md files between the old and new version,
-// then build core if its source changed (ensure-built.ts). Commit the new submodule pointer yourself.
 import { spawnSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
 import { join, relative } from "node:path"
@@ -45,7 +35,6 @@ export const compare = (a: string, b: string): number => {
 }
 const coreVersion = (): string => JSON.parse(readFileSync(join(kit, "packages/brand-core/package.json"), "utf8")).version
 
-/** Changeset entries (top-level list items) under each version heading in a changelog. */
 export function entries(text: string): { version: string; entry: string }[] {
   const out: { version: string; entry: string }[] = []
   const sections = text.split(/^## /m).slice(1)
@@ -58,7 +47,20 @@ export function entries(text: string): { version: string; entry: string }[] {
   return out
 }
 
-/** Every Breaking/Migrate entry with old < version <= new, once even when several packages list it. */
+function showBreaking(tag: string, from: string, to: string, kit: string, shown: Set<string>) {
+  for (const name of ["brand-core", "brand-astro", "brand-check", "brand-svelte"]) {
+    const show = spawnSync("git", ["show", `${tag}:packages/${name}/CHANGELOG.md`], { cwd: kit, encoding: "utf8" })
+    if (show.status !== 0) continue
+    for (const { version, entry } of entries(show.stdout)) {
+      if (!(compare(version, from) > 0 && compare(version, to) <= 0) || !/(Breaking|Migrate):/.test(entry)) continue
+      const text = entry.replace(/^[0-9a-f]{7,}: /, "")
+      if (shown.has(text)) continue
+      shown.add(text)
+      console.log(`\n${version}\n${text}`)
+    }
+  }
+}
+
 function notes(from: string, to: string): { version: string; entry: string }[] {
   const seen = new Set<string>()
   const out: { version: string; entry: string }[] = []
@@ -102,20 +104,9 @@ if (import.meta.main) {
   const where = relative(site, kit) || kit
 
   if (dryRun) {
-    // The changelogs at the target tag, read without checking it out.
     const shown = new Set<string>()
     console.log(`Kit ${where}: ${from} -> ${to} (dry run)`)
-    for (const name of ["brand-core", "brand-astro", "brand-check", "brand-svelte"]) {
-      const show = spawnSync("git", ["show", `${tag}:packages/${name}/CHANGELOG.md`], { cwd: kit, encoding: "utf8" })
-      if (show.status !== 0) continue
-      for (const { version, entry } of entries(show.stdout)) {
-        if (!(compare(version, from) > 0 && compare(version, to) <= 0) || !/(Breaking|Migrate):/.test(entry)) continue
-        const text = entry.replace(/^[0-9a-f]{7,}: /, "")
-        if (shown.has(text)) continue
-        shown.add(text)
-        console.log(`\n${version}\n${text}`)
-      }
-    }
+    showBreaking(tag, from, to, kit, shown)
     if (!shown.size) console.log("No breaking changes in between.")
     process.exit(0)
   }

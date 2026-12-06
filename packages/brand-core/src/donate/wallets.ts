@@ -9,15 +9,10 @@ export type DonateWallet = {
 	name: string;
 	icon?: string;
 	family: WalletFamily;
-	/** False when the wallet cannot reach the route's network. */
 	supports(route: DonateRoute): boolean;
-	/** Read without a prompt; undefined until the visitor connects. */
 	account(route: DonateRoute): Promise<string | undefined>;
-	/** Balance in base units; undefined when unreadable. */
 	balance(route: DonateRoute, account: string): Promise<bigint | undefined>;
-	/** Opens the wallet's prompts and returns the transaction id. `onStep` fires as each prompt opens. */
 	send(route: DonateRoute, units: bigint, onStep: (step: SendStep) => void): Promise<string>;
-	/** Waits for the chain: true once included, false if it failed, undefined if it took too long. Missing when the chain is too slow to wait for (Bitcoin). */
 	confirm?(route: DonateRoute, hash: string): Promise<boolean | undefined>;
 };
 
@@ -93,8 +88,16 @@ async function poll<T>(read: () => Promise<T | undefined>, every = 1500, tries =
 
 const word = (hex: string) => hex.replace(/^0x/, "").toLowerCase().padStart(64, "0");
 
+const rpcUrl = (route: DonateRoute) => {
+	const url = route.chain.rpc?.[0];
+	if (!url) throw new Error("This chain has no RPC endpoint.");
+	return url;
+};
+
+const chainId = (route: DonateRoute) => (route.chain.chainId ?? 0).toString(16);
+
 function evmWallet(id: string, name: string, icon: string | undefined, provider: Eip1193): DonateWallet {
-	const onChain = async (route: DonateRoute) => ((await provider.request({ method: "eth_chainId" }).catch(() => "")) as string).toLowerCase() === `0x${route.chain.chainId!.toString(16)}`;
+	const onChain = async (route: DonateRoute) => ((await provider.request({ method: "eth_chainId" }).catch(() => "")) as string).toLowerCase() === `0x${chainId(route)}`;
 	return {
 		id,
 		name,
@@ -106,7 +109,7 @@ function evmWallet(id: string, name: string, icon: string | undefined, provider:
 			return a;
 		},
 		async balance(route, account) {
-			const read = async <T>(method: string, params: unknown[]) => ((await onChain(route)) ? (provider.request({ method, params }) as Promise<T>) : rpc<T>(route.chain.rpc![0], method, params));
+			const read = async <T>(method: string, params: unknown[]) => ((await onChain(route)) ? (provider.request({ method, params }) as Promise<T>) : rpc<T>(rpcUrl(route), method, params));
 			if (!(await onChain(route)) && !route.chain.rpc?.length) return undefined;
 			const hex = route.token
 				? await read<string>("eth_call", [{ to: route.token, data: `0x70a08231${word(account)}` }, "latest"])
@@ -116,25 +119,25 @@ function evmWallet(id: string, name: string, icon: string | undefined, provider:
 		async send(route, units, onStep) {
 			onStep("connect");
 			const [from] = (await provider.request({ method: "eth_requestAccounts" })) as string[];
-			const chainId = `0x${route.chain.chainId!.toString(16)}`;
+			const currentChain = `0x${chainId(route)}`;
 			if (!(await onChain(route))) {
 				onStep("network");
 				try {
-					await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId }] });
+					await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: currentChain }] });
 				} catch (err) {
 					const e = err as { code?: number; data?: { originalError?: { code?: number } } };
 					const { chain } = route;
 					if ((e.code !== 4902 && e.data?.originalError?.code !== 4902) || !chain.rpc || !chain.native) throw err;
 					const nativeCurrency = { name: chain.native, symbol: chain.native, decimals: 18 };
 					const blockExplorerUrls = chain.explorer ? [new URL(chain.explorer).origin] : undefined;
-					await provider.request({ method: "wallet_addEthereumChain", params: [{ chainId, chainName: chain.name, nativeCurrency, rpcUrls: chain.rpc, blockExplorerUrls }] });
+					await provider.request({ method: "wallet_addEthereumChain", params: [{ chainId: currentChain, chainName: chain.name, nativeCurrency, rpcUrls: chain.rpc, blockExplorerUrls }] });
 				}
 				if (!(await onChain(route))) throw fail(`The wallet is still on another network. Switch it to ${route.chain.name} and try again.`, 4901);
 			}
 			onStep("confirm");
 			const tx = route.token
-				? { from, chainId, to: route.token, data: `0xa9059cbb${word(route.address)}${word(units.toString(16))}` }
-				: { from, chainId, to: route.address, value: `0x${units.toString(16)}` };
+				? { from, chainId: currentChain, to: route.token, data: `0xa9059cbb${word(route.address)}${word(units.toString(16))}` }
+				: { from, chainId: currentChain, to: route.address, value: `0x${units.toString(16)}` };
 			return (await provider.request({ method: "eth_sendTransaction", params: [tx] })) as string;
 		},
 		confirm: (_route, hash) =>
@@ -171,7 +174,6 @@ function base58(bytes: Uint8Array) {
 }
 
 async function splToken() {
-	// spl-token's browser build reads a global Buffer that Vite doesn't provide.
 	if (!("Buffer" in globalThis)) Object.assign(globalThis, { Buffer: (await import("buffer")).Buffer });
 	return import("@solana/spl-token");
 }
@@ -182,14 +184,14 @@ function solanaWallet(w: StandardWallet): DonateWallet {
 		signAndSendTransaction(input: { account: StandardAccount; chain: string; transaction: Uint8Array }): Promise<readonly { signature: Uint8Array }[]>;
 	};
 	const pick = (accounts: readonly StandardAccount[], net: string) => accounts.find((a) => a.chains.includes(net)) ?? accounts[0];
-	const conn = async (route: DonateRoute) => new (await import("@solana/web3.js")).Connection(route.chain.rpc![0], "confirmed");
+	const conn = async (route: DonateRoute) => new (await import("@solana/web3.js")).Connection(rpcUrl(route), "confirmed");
 	return {
 		id: `solana:${w.name}`,
 		name: w.name,
 		icon: w.icon,
 		family: "solana",
 		supports: (route) => !!route.chain.network && w.chains.includes(route.chain.network),
-		account: async (route) => pick(w.accounts, route.chain.network!)?.address,
+		account: (route) => Promise.resolve(pick(w.accounts, route.chain.network ?? "")?.address),
 		async balance(route, account) {
 			const { PublicKey } = await import("@solana/web3.js");
 			const c = await conn(route);
@@ -199,7 +201,8 @@ function solanaWallet(w: StandardWallet): DonateWallet {
 			return BigInt((await c.getTokenAccountBalance(ata).catch(() => ({ value: { amount: "0" } }))).value.amount);
 		},
 		async send(route, units, onStep) {
-			const net = route.chain.network!;
+			const net = route.chain.network;
+			if (!net) throw new Error(`${w.name} has no Solana network.`);
 			onStep("connect");
 			const account = pick(w.accounts, net) ?? pick((await connect.connect()).accounts, net);
 			if (!account) throw new Error(`${w.name} shared no Solana account.`);
@@ -249,16 +252,17 @@ function tronWallet(name: string, link: TronLink): DonateWallet {
 	const web = () => (link.tronWeb || (window as unknown as { tronWeb?: TronWeb }).tronWeb) as TronWeb | undefined;
 	const onNet = (route: DonateRoute) => {
 		const host = web()?.fullNode?.host ?? "";
-		return route.chain.network === "mainnet" ? !/nile|shasta/i.test(host) : host.includes(route.chain.network!);
+		const network = route.chain.network;
+		return network === "mainnet" ? !/nile|shasta/i.test(host) : host.includes(network ?? "");
 	};
 	const post = <T>(route: DonateRoute, path: string, body: object) =>
-		fetch(`${route.chain.rpc![0]}/wallet/${path}`, { method: "POST", body: JSON.stringify(body) }).then((r) => r.json() as Promise<T>);
+		fetch(`${rpcUrl(route)}/wallet/${path}`, { method: "POST", body: JSON.stringify(body) }).then((r) => r.json() as Promise<T>);
 	return {
 		id: `tron:${name}`,
 		name,
 		family: "tron",
 		supports: (route) => !!route.chain.network,
-		account: async () => web()?.defaultAddress.base58 || undefined,
+		account: () => Promise.resolve(web()?.defaultAddress.base58 || undefined),
 		async balance(route, account) {
 			if (route.token) return undefined;
 			return BigInt((await post<{ balance?: number }>(route, "getaccount", { address: account, visible: true })).balance ?? 0);
@@ -298,8 +302,8 @@ function bitcoinWallet(id: string, name: string, icon: string | undefined, netwo
 		icon,
 		family: "bitcoin",
 		supports: (route) => !!route.chain.network && networks.includes(route.chain.network),
-		account: async () => undefined,
-		balance: async () => undefined,
+		account: () => Promise.resolve(undefined),
+		balance: () => Promise.resolve(undefined),
 		send,
 	};
 }
@@ -319,7 +323,6 @@ async function satsSend(provider: SatsProvider, route: DonateRoute, units: bigin
 type Unisat = { requestAccounts(): Promise<string[]>; getNetwork?(): Promise<string>; sendBitcoin(to: string, sats: number): Promise<string> };
 type Leather = { request(method: string, params?: object): Promise<{ result?: { txid?: string } }> };
 
-/** Calls `onChange` with the full list on each new wallet; returns a stop function. */
 export function discoverWallets(onChange: (wallets: DonateWallet[]) => void): () => void {
 	const found = new Map<string, DonateWallet>();
 	const w = window as unknown as Record<string, unknown> & { ethereum?: Eip1193 };
