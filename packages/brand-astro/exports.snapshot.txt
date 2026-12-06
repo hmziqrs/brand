@@ -124,6 +124,7 @@
 @hmziq/brand-astro/components/copy-icons.astro
 @hmziq/brand-astro/components/corner-rings.astro
 @hmziq/brand-astro/components/crypto-donate.astro
+@hmziq/brand-astro/components/crypto-donate.ts
 @hmziq/brand-astro/components/data-table.astro
 @hmziq/brand-astro/components/diagonal-hatch.astro
 @hmziq/brand-astro/components/dither-name.astro

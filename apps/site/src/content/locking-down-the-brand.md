@@ -61,7 +61,7 @@ Before touching a single file, a read-only blast-radius scan measured every util
 
 ### Migration Results
 
-Using a reusable codemod (`scripts/codemods/token-roles.ts`) plus manual review passes on Svelte and Astro twins together:
+Using a one-off migration codemod (`scripts/codemods/token-roles.ts`, removed after the migration) plus manual review passes on Svelte and Astro twins together:
 
 - **`check:scale` findings:** `2,564` across `459` files → **`0`** (`check-scale: ok`).
 - **Scope migrated:** `478` files (`+2,210 / -2,086`), registries regenerated (`319` Svelte / `211` Astro), asset manifests synced, `179/179` markup parity pieces matching.
@@ -88,7 +88,7 @@ After re-verifying every screenshot in Chromium, visual consistency hit **10/10*
 
 To make sure no human or AI agent ever drifts again, we moved enforcement out of prose and directly into `bun run lint` and a per-edit hook:
 
-- **`bun run lint` (~2.2s)** now chains **7 gates**: `oxlint`, `check:colors`, `check:motion`, `check:labels`, `check:scale`, `check:classes`, and `check:conventions`.
+- **`bun run lint` (~2.2s)** now chains **8 gates**: `oxlint`, `check:colors`, `check:motion`, `check:labels`, `check:scale`, `check:classes`, `check:conventions`, and `check:comments`.
 - **Compiler-backed `check:classes`** (`packages/brand-check/src/rules/classes.ts`): compiles every extracted class against the kit's actual Tailwind v4 stylesheets. Fails on any hallucinated utility (`rounded-foo`, `shadow-soft`, `text-brand-blue`), typoed variant (`hovr:bg-muted`), or undeclared CSS variable (`text-[var(--foo)]`, `bg-(--nope)`). On its first run, it caught **4 real silent bugs** already in the repo (`ring-sidebar-outline` missing in Astro `kit.css`, Svelte `collection-toolbar` using Astro-only outline tokens, `origin-top-center` → `origin-top`, and dead `ps-out`).
 - **Closed-set `scale` & raw CSS rules:** closed allowlists for `font-*`, `rounded-*`, and `shadow-*`; raw CSS `font-weight` must use `var(--font-weight-*)`; raw CSS `font-size` rejects `px`/`rem`/`vw`; `colors.js` rejects raw `rgb()`/`hsl()`/`oklch()` and named colors in `.css`, `<style>`, `style=""`, utilities, and TS string literals.
 - **New `check:conventions` & `check:exports`:** enforces `astro:page-load` via `onPage`/`mountEach`, single core theme runtime (caught and removed a duplicate runtime in `svelte-app`), bun-only lockfile, and fails on unrecorded new or removed package export paths.
@@ -134,7 +134,7 @@ Rather than guessing what text to keep, we ran two pre-registered, blinded A/B/C
 | **B** (contract-only comments) | 124,051 | 20, 20, 20 | **20** | 8 / 8 | 28/28 (×3) |
 | **C** (zero non-directive comments) | **18,358** | 20, 20, 20 | **20** | 8 / 8 | 28/28 (×3) |
 
-*(Condition C's 18 KB consists solely of functional directives: `brand-check-ignore-next-line`, `svelte-ignore`, `neutral-ignore-start/end`, `@ts-*`, shebangs, generated headers, and JS JSDoc types required by `tsc` `checkJs`.)*
+*(Condition C's 18 KB was the historical ablation snapshot: at the time it consisted only of functional directives — `brand-check-ignore-next-line`, `svelte-ignore`, `neutral-ignore-start/end`, `@ts-*`, shebangs, generated headers, and JS JSDoc types required by `tsc` `checkJs`. Current policy is stricter: the `suppressions` rule now bans inline suppressions, and `// why:` is the only allowed invariant comment form.)*
 
 - **Verdict: Winner = C.** Every single zero-comment run scored a perfect **20/20** (`12/12` automated, `28/28` hidden assertions, `8/8` blinded Opus judge) — proving that when types, names, and automated lints are strong, **189 KB of prose comments add zero lift** and only burn tokens.
 
@@ -146,7 +146,7 @@ Rather than guessing what text to keep, we ran two pre-registered, blinded A/B/C
 | --- | --- | --- |
 | Off-scale token findings (`check:scale`) | 2,564 (459 files) | **0** |
 | Visual consistency audit (Chromium, light + dark) | 7 / 10 | **10 / 10** |
-| `bun run lint` scope | `oxlint` only | `oxlint --deny-warnings` + **7 brand/Tailwind v4 gates** (~2.2s) |
+| `bun run lint` scope | `oxlint` only | `oxlint --deny-warnings` + **8 brand/Tailwind v4 gates** (~2.2s) |
 | Per-edit agent feedback | Rely on `AGENTS.md` memory | `PostToolUse` hook (`oxlint --deny-warnings` + all brand rules, exit 2) |
 | Tracked `.changeset/*.md` files | 132 (78.8 KB) | **0** (gitignored) |
 | Agent-facing repo docs | 832,471 B | **348 B** (`AGENTS.md`, 3 rules) |

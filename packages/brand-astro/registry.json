@@ -829,6 +829,11 @@
 					"type": "registry:file"
 				},
 				{
+					"path": "src/components/crypto-donate.ts",
+					"target": "src/components/brand/components/crypto-donate.ts",
+					"type": "registry:file"
+				},
+				{
 					"path": "src/components/donate/donate-address.astro",
 					"target": "src/components/brand/components/donate/donate-address.astro",
 					"type": "registry:file"
