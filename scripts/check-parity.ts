@@ -133,8 +133,10 @@ function validateObject(schema: SchemaNode, value: Record<string, unknown>, sche
   const properties: Record<string, SchemaNode> = schema.properties ?? {}
   for (const key of schema.required ?? []) if (!(key in value)) out.push({ path: `${path}.${key}`, message: "is required" })
   for (const [key, sub] of Object.entries(properties)) if (key in value) out.push(...validate(sub, value[key], schemaRoot, `${path}.${key}`))
-  if (schema.additionalProperties !== false) return
-  for (const key of Object.keys(value)) if (!(key in properties)) out.push({ path: `${path}.${key}`, message: "is not a known key" })
+  if (schema.additionalProperties === false) {
+    for (const key of Object.keys(value)) if (!(key in properties)) out.push({ path: `${path}.${key}`, message: "is not a known key" })
+  }
+  if (schema.if !== undefined && validate(schema.if, value, schemaRoot, path).length === 0) out.push(...validate(schema.then ?? {}, value, schemaRoot, path))
 }
 
 function validate(schema: SchemaNode, value: unknown, schemaRoot: SchemaNode, path: string): Problem[] {
@@ -149,7 +151,6 @@ function validate(schema: SchemaNode, value: unknown, schemaRoot: SchemaNode, pa
   validateScalar(schema, value, fail)
   if (Array.isArray(value)) validateArray(schema, value, schemaRoot, path, { out, fail })
   else if (value !== null && typeof value === "object") validateObject(schema, value as Record<string, unknown>, schemaRoot, path, out)
-  if (schema.if !== undefined && validate(schema.if, value, schemaRoot, path).length === 0) out.push(...validate(schema.then ?? {}, value, schemaRoot, path))
   return out
 }
 

@@ -74,6 +74,7 @@ function build(force: boolean): number {
   const { want, have, fresh } = stamped()
   if (fresh && !force) return 0
   console.log(`Building @hmziq/brand-core (${have ? "source changed" : "no build stamp"})...`)
+  // why: tsup's clean skips dot-files, so a stamp left in place would vouch for a failed build.
   rmSync(hashFile, { force: true })
   const result = spawnSync("bun", ["run", "build"], { cwd: core, stdio: "inherit" })
   if (result.status !== 0) {

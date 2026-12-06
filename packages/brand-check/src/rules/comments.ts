@@ -3,7 +3,8 @@ import type { Comment, Finding, GateContext } from "../types.ts"
 
 export const message = "comments are not allowed: say it with a name, a type or a check; history goes in the commit message"
 
-const bareDeprecated = /^\/\*\*\s*@deprecated\s*\*\/$/
+const invariant = /^why:\s+\S/
+const deprecated = /^@deprecated(?:\s+[\s\S]*\S)?$/
 
 function exportFollows(source: string, from: number) {
   let i = from
@@ -13,7 +14,9 @@ function exportFollows(source: string, from: number) {
 
 function allowed(comment: Comment, source: string, context: GateContext) {
   if (comment.kind === "shebang") return context.bin
-  return bareDeprecated.test(comment.text) && exportFollows(source, comment.end)
+  const text = normalizeComment(comment.text)
+  if (comment.kind === "line" && invariant.test(text)) return true
+  return comment.kind === "block" && comment.text.startsWith("/**") && deprecated.test(text) && exportFollows(source, comment.end)
 }
 
 export const clip = (text: string) => (text.length > 60 ? `${text.slice(0, 59)}…` : text)

@@ -640,16 +640,31 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:logo-tweaker",
+				"local:code-block",
 				"local:mark",
 				"local:shader-material",
-				"local:ui-button"
+				"local:ui-button",
+				"local:ui-label",
+				"local:ui-slider",
+				"local:ui-switch",
+				"local:ui-textarea",
+				"local:utils"
 			],
 			"files": [
 				{
 					"path": "src/lib/tweakers/carbon-tweaker.svelte",
 					"type": "registry:file",
 					"target": "tweakers/carbon-tweaker.svelte"
+				},
+				{
+					"path": "src/lib/tweakers/saved.ts",
+					"type": "registry:file",
+					"target": "tweakers/saved.ts"
+				},
+				{
+					"path": "src/lib/tweakers/tweaker-parts.svelte",
+					"type": "registry:file",
+					"target": "tweakers/tweaker-parts.svelte"
 				}
 			]
 		},
@@ -779,10 +794,10 @@
 			"title": "code-lines",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziq/brand-core@0.0.0"
+				"@hmziq/brand-core@0.0.0",
+				"shiki@4.4.3"
 			],
 			"registryDependencies": [
-				"local:code-block",
 				"local:utils"
 			],
 			"files": [
@@ -790,6 +805,16 @@
 					"path": "src/lib/components/code-lines.svelte",
 					"type": "registry:file",
 					"target": "components/code-lines.svelte"
+				},
+				{
+					"path": "src/lib/components/code-tokenize.ts",
+					"type": "registry:file",
+					"target": "components/code-tokenize.ts"
+				},
+				{
+					"path": "src/lib/components/code-tokens.svelte",
+					"type": "registry:file",
+					"target": "components/code-tokens.svelte"
 				}
 			]
 		},
@@ -1150,7 +1175,6 @@
 				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"local:rings",
 				"local:utils"
 			],
 			"files": [
@@ -1158,6 +1182,11 @@
 					"path": "src/lib/components/corner-rings.svelte",
 					"type": "registry:file",
 					"target": "components/corner-rings.svelte"
+				},
+				{
+					"path": "src/lib/components/ring-circles.svelte",
+					"type": "registry:file",
+					"target": "components/ring-circles.svelte"
 				}
 			]
 		},
@@ -1249,6 +1278,7 @@
 			"title": "custom-components",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1256,13 +1286,18 @@
 				"local:icon-tile",
 				"local:notice",
 				"local:tag",
-				"local:typography"
+				"local:utils"
 			],
 			"files": [
 				{
 					"path": "src/lib/docs/custom-components.svelte",
 					"type": "registry:file",
 					"target": "docs/custom-components.svelte"
+				},
+				{
+					"path": "src/lib/docs/docs-page.svelte",
+					"type": "registry:file",
+					"target": "docs/docs-page.svelte"
 				}
 			]
 		},
@@ -1458,13 +1493,18 @@
 			"registryDependencies": [
 				"local:code-block",
 				"local:tag",
-				"local:typography"
+				"local:utils"
 			],
 			"files": [
 				{
 					"path": "src/lib/docs/colors.svelte",
 					"type": "registry:file",
 					"target": "docs/colors.svelte"
+				},
+				{
+					"path": "src/lib/docs/docs-page.svelte",
+					"type": "registry:file",
+					"target": "docs/docs-page.svelte"
 				},
 				{
 					"path": "src/lib/docs/introduction.svelte",
@@ -1623,11 +1663,25 @@
 				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
+				{
+					"path": "src/lib/components/crypto-chains.ts",
+					"type": "registry:file",
+					"target": "components/crypto-chains.ts"
+				},
+				{
+					"path": "src/lib/components/crypto-donate.svelte.ts",
+					"type": "registry:file",
+					"target": "components/crypto-donate.svelte.ts"
+				},
+				{
+					"path": "src/lib/components/crypto-wallets.ts",
+					"type": "registry:file",
+					"target": "components/crypto-wallets.ts"
+				},
 				{
 					"path": "src/lib/components/donate/donate-demo-wallet.svelte",
 					"type": "registry:file",
@@ -1834,6 +1888,11 @@
 					"path": "src/lib/blocks/content/faq-page.svelte",
 					"type": "registry:file",
 					"target": "blocks/content/faq-page.svelte"
+				},
+				{
+					"path": "src/lib/blocks/content/rich-text.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/rich-text.svelte"
 				}
 			]
 		},
@@ -1974,7 +2033,6 @@
 				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"local:footer-columns",
 				"local:mark",
 				"local:utils"
 			],
@@ -1983,6 +2041,11 @@
 					"path": "src/lib/components/footer-family.svelte",
 					"type": "registry:file",
 					"target": "components/footer-family.svelte"
+				},
+				{
+					"path": "src/lib/components/footer-ui.ts",
+					"type": "registry:file",
+					"target": "components/footer-ui.ts"
 				}
 			]
 		},
@@ -2019,12 +2082,16 @@
 			"registryDependencies": [
 				"local:auth-app-blocks-shared",
 				"local:notice",
-				"local:sign-in-form",
 				"local:ui-button",
 				"local:ui-input",
 				"local:utils"
 			],
 			"files": [
+				{
+					"path": "src/lib/blocks/app/auth/auth-field.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/auth/auth-field.svelte"
+				},
 				{
 					"path": "src/lib/blocks/app/auth/forgot-password-form.svelte",
 					"type": "registry:file",
@@ -2379,6 +2446,7 @@
 			"title": "icons",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
+				"@hmziq/brand-core@0.0.0",
 				"@lucide/svelte@^1.52.0",
 				"simple-icons@16.32.0"
 			],
@@ -2386,12 +2454,16 @@
 				"local:brand-icon",
 				"local:code-block",
 				"local:icon-tile",
-				"local:typography",
 				"local:ui-button",
 				"local:ui-tooltip",
 				"local:utils"
 			],
 			"files": [
+				{
+					"path": "src/lib/docs/docs-page.svelte",
+					"type": "registry:file",
+					"target": "docs/docs-page.svelte"
+				},
 				{
 					"path": "src/lib/docs/docs-preview.svelte",
 					"type": "registry:file",
@@ -2488,7 +2560,8 @@
 			"description": "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.",
 			"dependencies": [
 				"@hmziq/brand-core@0.0.0",
-				"shadcn-svelte@^1.7.0"
+				"shadcn-svelte@^1.7.0",
+				"shiki@4.4.3"
 			],
 			"registryDependencies": [
 				"local:about-essay",
@@ -2812,6 +2885,16 @@
 			],
 			"files": [
 				{
+					"path": "src/lib/blocks/content/rich-text.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/rich-text.svelte"
+				},
+				{
+					"path": "src/lib/components/code-tokenize.ts",
+					"type": "registry:file",
+					"target": "components/code-tokenize.ts"
+				},
+				{
 					"path": "src/lib/components/terminal-line.ts",
 					"type": "registry:file",
 					"target": "components/terminal-line.ts"
@@ -2820,6 +2903,11 @@
 					"path": "src/lib/index.ts",
 					"type": "registry:file",
 					"target": "index.ts"
+				},
+				{
+					"path": "src/lib/site.ts",
+					"type": "registry:file",
+					"target": "site.ts"
 				},
 				{
 					"path": "src/lib/styles/kit.css",
@@ -2842,13 +2930,17 @@
 			"registryDependencies": [
 				"local:brand-icon",
 				"local:button-link",
+				"local:code-block",
 				"local:hero",
 				"local:hero-note",
-				"local:logo-tweaker",
 				"local:rings",
 				"local:scene",
 				"local:segmented",
 				"local:ui-button",
+				"local:ui-label",
+				"local:ui-slider",
+				"local:ui-switch",
+				"local:ui-textarea",
 				"local:utils"
 			],
 			"files": [
@@ -2856,6 +2948,21 @@
 					"path": "src/lib/tweakers/lattice-tweaker.svelte",
 					"type": "registry:file",
 					"target": "tweakers/lattice-tweaker.svelte"
+				},
+				{
+					"path": "src/lib/tweakers/legacy-keys.ts",
+					"type": "registry:file",
+					"target": "tweakers/legacy-keys.ts"
+				},
+				{
+					"path": "src/lib/tweakers/saved.ts",
+					"type": "registry:file",
+					"target": "tweakers/saved.ts"
+				},
+				{
+					"path": "src/lib/tweakers/tweaker-parts.svelte",
+					"type": "registry:file",
+					"target": "tweakers/tweaker-parts.svelte"
 				}
 			]
 		},
@@ -3214,10 +3321,24 @@
 				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"local:utils",
-				"local:wordmark"
+				"local:utils"
 			],
 			"files": [
+				{
+					"path": "src/lib/components/logo-letters.svelte",
+					"type": "registry:file",
+					"target": "components/logo-letters.svelte"
+				},
+				{
+					"path": "src/lib/components/logo-square.svelte",
+					"type": "registry:file",
+					"target": "components/logo-square.svelte"
+				},
+				{
+					"path": "src/lib/components/logo-style.ts",
+					"type": "registry:file",
+					"target": "components/logo-style.ts"
+				},
 				{
 					"path": "src/lib/components/mark.svelte",
 					"type": "registry:file",
@@ -3369,20 +3490,38 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:logo-tweaker",
+				"local:code-block",
 				"local:material-text",
 				"local:segmented",
 				"local:ui-button",
 				"local:ui-input",
 				"local:ui-label",
 				"local:ui-select",
-				"local:ui-textarea"
+				"local:ui-slider",
+				"local:ui-switch",
+				"local:ui-textarea",
+				"local:utils"
 			],
 			"files": [
+				{
+					"path": "src/lib/tweakers/legacy-keys.ts",
+					"type": "registry:file",
+					"target": "tweakers/legacy-keys.ts"
+				},
 				{
 					"path": "src/lib/tweakers/material-text-tweaker.svelte",
 					"type": "registry:file",
 					"target": "tweakers/material-text-tweaker.svelte"
+				},
+				{
+					"path": "src/lib/tweakers/saved.ts",
+					"type": "registry:file",
+					"target": "tweakers/saved.ts"
+				},
+				{
+					"path": "src/lib/tweakers/tweaker-parts.svelte",
+					"type": "registry:file",
+					"target": "tweakers/tweaker-parts.svelte"
 				}
 			]
 		},
@@ -4492,11 +4631,15 @@
 				"local:auth-app-blocks-shared",
 				"local:notice",
 				"local:password-input",
-				"local:sign-in-form",
 				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
+				{
+					"path": "src/lib/blocks/app/auth/auth-field.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/auth/auth-field.svelte"
+				},
 				{
 					"path": "src/lib/blocks/app/auth/reset-password-form.svelte",
 					"type": "registry:file",
@@ -4600,20 +4743,39 @@
 			"registryDependencies": [
 				"local:brand-icon",
 				"local:button-link",
+				"local:code-block",
 				"local:hero",
 				"local:hero-note",
-				"local:logo-tweaker",
 				"local:mark",
 				"local:rings",
 				"local:segmented",
 				"local:ui-button",
+				"local:ui-label",
+				"local:ui-slider",
+				"local:ui-switch",
+				"local:ui-textarea",
 				"local:utils"
 			],
 			"files": [
 				{
+					"path": "src/lib/tweakers/legacy-keys.ts",
+					"type": "registry:file",
+					"target": "tweakers/legacy-keys.ts"
+				},
+				{
 					"path": "src/lib/tweakers/ring-tweaker.svelte",
 					"type": "registry:file",
 					"target": "tweakers/ring-tweaker.svelte"
+				},
+				{
+					"path": "src/lib/tweakers/saved.ts",
+					"type": "registry:file",
+					"target": "tweakers/saved.ts"
+				},
+				{
+					"path": "src/lib/tweakers/tweaker-parts.svelte",
+					"type": "registry:file",
+					"target": "tweakers/tweaker-parts.svelte"
 				}
 			]
 		},
@@ -4964,19 +5126,27 @@
 			],
 			"registryDependencies": [
 				"local:code-block",
-				"local:logo-tweaker",
 				"local:segmented",
 				"local:shader-material",
 				"local:ui-button",
 				"local:ui-input",
 				"local:ui-label",
-				"local:ui-select"
+				"local:ui-select",
+				"local:ui-slider",
+				"local:ui-switch",
+				"local:ui-textarea",
+				"local:utils"
 			],
 			"files": [
 				{
 					"path": "src/lib/tweakers/shader-studio.svelte",
 					"type": "registry:file",
 					"target": "tweakers/shader-studio.svelte"
+				},
+				{
+					"path": "src/lib/tweakers/tweaker-parts.svelte",
+					"type": "registry:file",
+					"target": "tweakers/tweaker-parts.svelte"
 				}
 			]
 		},
@@ -5085,12 +5255,16 @@
 				"local:notice",
 				"local:password-input",
 				"local:provider-buttons",
-				"local:sign-in-form",
 				"local:ui-button",
 				"local:ui-input",
 				"local:utils"
 			],
 			"files": [
+				{
+					"path": "src/lib/blocks/app/auth/auth-field.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/auth/auth-field.svelte"
+				},
 				{
 					"path": "src/lib/blocks/app/auth/sign-up-form.svelte",
 					"type": "registry:file",
@@ -5143,6 +5317,11 @@
 				"local:wordmark"
 			],
 			"files": [
+				{
+					"path": "src/lib/components/footer-ui.ts",
+					"type": "registry:file",
+					"target": "components/footer-ui.ts"
+				},
 				{
 					"path": "src/lib/components/site-footer.svelte",
 					"type": "registry:file",
@@ -5889,10 +6068,19 @@
 				"@hmziq/brand-core@0.0.0"
 			],
 			"registryDependencies": [
-				"local:command",
 				"local:utils"
 			],
 			"files": [
+				{
+					"path": "src/lib/components/highlight-shell.svelte.ts",
+					"type": "registry:file",
+					"target": "components/highlight-shell.svelte.ts"
+				},
+				{
+					"path": "src/lib/components/shell-parts.svelte",
+					"type": "registry:file",
+					"target": "components/shell-parts.svelte"
+				},
 				{
 					"path": "src/lib/components/terminal-line.svelte",
 					"type": "registry:file",

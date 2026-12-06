@@ -87,9 +87,15 @@ function assign<K extends keyof MaterialTextLook>(next: MaterialTextLook, key: K
   return true;
 }
 
-export function normalizeMaterialText(value: unknown, base: MaterialTextLook = materialTextDefaults): MaterialTextLook {
+function settingsSource(value: unknown): Record<string, unknown> {
   if (!isRecord(value)) throw new Error("Paste material text settings.");
-  const source = isRecord(value.materialText) ? value.materialText : value;
+  if (!("materialText" in value)) return value;
+  if (!isRecord(value.materialText)) throw new Error("Paste material text settings.");
+  return value.materialText;
+}
+
+export function normalizeMaterialText(value: unknown, base: MaterialTextLook = materialTextDefaults): MaterialTextLook {
+  const source = settingsSource(value);
   const next = { ...base };
   let found = false;
   for (const key of Object.keys(materialTextRanges) as MaterialTextNumber[]) {

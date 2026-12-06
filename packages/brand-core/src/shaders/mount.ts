@@ -102,55 +102,47 @@ function shaderRenderOptions(shader: HTMLElement, paused: boolean): ShaderRender
   }
 }
 
-type StartKit = {
-  shader: ShaderRoot
-  canvas: HTMLCanvasElement | null
-  signal: AbortSignal
-  options: ShaderMountOptions
-  report: (status: ShaderStatus, text: string) => void
-  fail: (text: string) => void
-  push: () => void
-  setExport: (next: ShaderExport | undefined) => void
-  setPauseUi: () => void
-  renderOptions: () => ShaderRenderOptions
-  isStarted: () => boolean
-  markStarted: () => void
-  disconnect: () => void
+async function startShader(
+  canvas: HTMLCanvasElement,
+  initial: ShaderRenderOptions,
+  signal: AbortSignal,
+  fail: (text: string) => void,
+  onTime: (time: number) => void,
+): Promise<ShaderHandle | undefined> {
+  try {
+    const { mountShader } = await import("./renderer.js")
+    return await mountShader(canvas, initial, signal, fail, onTime)
+  } catch (error) {
+    fail(detail(error, "GPU unavailable. Showing the preset snapshot."))
+  }
 }
 
-function startShader(kit: StartKit) {
-  const { shader, canvas, signal, options, report, fail, push, setExport, setPauseUi, renderOptions } = kit
-  if (kit.isStarted() || signal.aborted || !canvas) return
-  kit.markStarted()
-  kit.disconnect()
-  report("loading", "Starting WebGPU.")
-  let initial: ShaderRenderOptions
+function initialOptions(renderOptions: () => ShaderRenderOptions, fail: (text: string) => void): ShaderRenderOptions | undefined {
   try {
-    initial = renderOptions()
+    return renderOptions()
   } catch (error) {
     fail(detail(error, "Invalid shader recipe."))
+  }
+}
+
+function autoStart(shader: ShaderRoot, canvas: HTMLCanvasElement | null, report: (status: ShaderStatus, text: string) => void, start: () => void): IntersectionObserver | undefined {
+  if (shader.dataset.rendering === "image") {
+    report("ready", "Static image. No shader device or animation loop.")
     return
   }
-  import("./renderer.js")
-    .then(({ mountShader }) =>
-      mountShader(canvas, initial, signal, fail, (time) => {
-        shader.dispatchEvent(new CustomEvent("shader:time", { bubbles: true, detail: { time } }))
-        options.onTime?.(time)
-      }),
-    )
-    .then((mounted) => {
-      if (signal.aborted || !shader.isConnected) {
-        mounted.dispose()
-        return
-      }
-      push()
-      setExport((width) => mounted.png(width))
-      report("ready", "WebGPU ready.")
-      setPauseUi()
-    })
-    .catch((error: unknown) => {
-      fail(detail(error, "GPU unavailable. Showing the preset snapshot."))
-    })
+  if (!canvas) return
+  report("loading", "Waiting for the shader preview to enter view.")
+  if (shader.dataset.loading === "eager") {
+    start()
+    return
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return
+    observer.disconnect()
+    start()
+  }, { rootMargin: "200px" })
+  observer.observe(shader)
+  return observer
 }
 
 export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptions = {}): () => void {
@@ -164,7 +156,6 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
   const { signal } = controller
   const media = matchMedia(REDUCED)
   let handle: ShaderHandle | undefined
-  let observer: IntersectionObserver | undefined
   let paused = false
   let started = false
 
@@ -213,21 +204,30 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
     report((shader.dataset.imageStatus as ShaderStatus | undefined) ?? "loading", shader.dataset.imageMessage ?? "")
   }
 
-  const start = () => startShader({
-    shader,
-    canvas,
-    signal,
-    options,
-    report,
-    fail,
-    push,
-    setExport,
-    setPauseUi,
-    renderOptions,
-    isStarted: () => started,
-    markStarted: () => { started = true },
-    disconnect: () => observer?.disconnect(),
-  })
+  const start = () => {
+    if (started || signal.aborted || !canvas) return
+    started = true
+    report("loading", "Starting WebGPU.")
+    const initial = initialOptions(renderOptions, fail)
+    if (!initial) return
+    void startShader(canvas, initial, signal, fail, (time) => {
+      shader.dispatchEvent(new CustomEvent("shader:time", { bubbles: true, detail: { time } }))
+      options.onTime?.(time)
+    }).then((mounted) => {
+      if (!mounted) return
+      if (signal.aborted || !shader.isConnected) {
+        mounted.dispose()
+        return
+      }
+      handle = mounted
+      push()
+      setExport((width) => mounted.png(width))
+      report("ready", "WebGPU ready.")
+      setPauseUi()
+    }).catch((error: unknown) => {
+      fail(detail(error, "GPU unavailable. Showing the preset snapshot."))
+    })
+  }
 
   const watched = new MutationObserver((records) => {
     if (records.some((record) => record.attributeName === "data-preset")) swapPoster()
@@ -243,17 +243,7 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
   image?.addEventListener("error", posterFailed)
   watched.observe(shader, { attributes: true, attributeOldValue: true, attributeFilter: WATCHED })
 
-  if (shader.dataset.rendering === "image") report("ready", "Static image. No shader device or animation loop.")
-  else if (canvas) {
-    report("loading", "Waiting for the shader preview to enter view.")
-    if (shader.dataset.loading === "eager") start()
-    else {
-      observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) start()
-      }, { rootMargin: "200px" })
-      observer.observe(shader)
-    }
-  }
+  const observer = autoStart(shader, canvas, report, start)
   if (image && image.complete && image.naturalWidth === 0 && image.getAttribute("src")) posterFailed()
 
   return () => {

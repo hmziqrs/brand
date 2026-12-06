@@ -8,7 +8,7 @@ import { renderMedia, selectComposition } from "@remotion/renderer"
 
 import { loopSeed, loops, type Loop } from "../src/loops.ts"
 import { digest, fileEntry, flag, inputs, rendererVersions, root, writeManifest } from "./manifest.ts"
-import { webpackOverride } from "./webpack.ts"
+import { rspackOverride } from "./rspack.ts"
 
 const entryPoint = join(root, "assets/video/source/src/index.ts")
 const exportsDir = join(root, "assets/motion/exports")
@@ -31,7 +31,7 @@ for (const loop of loops) {
   settings.loops[loop.preset] = { period: loop.period, frames: Math.round(loop.period * fps) }
 }
 
-const serveUrl = await bundle({ entryPoint, webpackOverride, onProgress: () => {} })
+const serveUrl = await bundle({ entryPoint, rspack: true, rspackOverride, onProgress: () => {} })
 const files = []
 mkdirSync(exportsDir, { recursive: true })
 

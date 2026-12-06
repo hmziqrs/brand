@@ -7,6 +7,7 @@
 	import { Switch } from "$brand/ui/switch/index.js";
 	import { cn } from "$brand/utils.js";
 
+	// why: Bits UI snaps off-step slider values at mount and reports the snap as a change, so the slider takes the aligned value while the setting keeps the raw one.
 	type SettingProps = {
 		label: string;
 		value: number;

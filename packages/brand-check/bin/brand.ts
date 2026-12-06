@@ -4,6 +4,7 @@ import { join, relative } from "node:path"
 import { allRules, checkHtml, checkSource, htmlRules, optInRules, sourceRules } from "../index.ts"
 import type { Finding } from "../index.ts"
 
+const sinceRules = ["comments", "suppressions"]
 const usage = `Usage: brand check [paths...] [options]
 
 Checks the hmziq brand rules.
@@ -12,7 +13,7 @@ Checks the hmziq brand rules.
 
 Options:
   --rules a,b           only these rules (${allRules.join(", ")}); ${optInRules.join(" and ")} run only when named
-  --since <rev>         ${optInRules.join(" and ")} report only what is new since this git revision
+  --since <rev>         ${sinceRules.join(" and ")} report only what is new since this git revision
   --html <dir>          run the HTML rules on this folder of built pages
   --no-html             skip the HTML rules
   --stylesheet <css>    the Tailwind entry stylesheet the classes rule compiles against

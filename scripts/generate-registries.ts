@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildItems, kebab, readJson, REGISTRY_BASE, walkFiles, writeJson, abs, rel, type Seed } from "./registry-lib.ts";
+import { buildGraph, buildItems, findCycle, kebab, npmDependencies, readJson, REGISTRY_BASE, resolveImport, stripBlockComments, blankTemplateLiterals, walkFiles, writeJson, abs, rel, type BuildConfig, type Item, type Seed } from "./registry-lib.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -82,6 +82,66 @@ function folderHelperSeedsFor(kitSrc: string, pieceFiles: Set<string>, exclude: 
   return [...byName].map(([name, files]) => ({ name, files }));
 }
 
+const RELATIVE_IMPORT =
+  /(?:import|export)[^'"`]*from\s*["'](\.[^"']+)["']|import\s*\(\s*["'](\.[^"']+)["']\s*\)|@import\s+["'](\.[^"']+)["']|(?<![@\w])import\s+["'](\.[^"']+)["']/g;
+
+function relativeImports(file: string, srcRoot: string): string[] {
+  const source = blankTemplateLiterals(stripBlockComments(readFileSync(file, "utf8")));
+  const targets: string[] = [];
+  for (const match of source.matchAll(RELATIVE_IMPORT)) {
+    const spec = match[1] ?? match[2] ?? match[3] ?? match[4];
+    if (!spec) continue;
+    const resolved = resolveImport(spec, file, srcRoot);
+    if (resolved && resolved !== file) targets.push(resolved);
+  }
+  return targets;
+}
+
+function shareLocalHelpers(items: Item[], config: BuildConfig): Item[] {
+  const shipped = new Set([...config.baseSeeds, ...config.pieceSeeds, ...config.stockSeeds, ...(config.finalSeeds ?? [])].flatMap((seed) => seed.files));
+  const graph = buildGraph(config.srcRoot, config);
+  const owner = new Map<string, string>();
+  for (const item of items) for (const file of item.files) owner.set(abs(config.srcRoot, file), item.name);
+
+  const expanded = items.map((item) => {
+    const files = new Set(item.files);
+    const seen = new Set(item.files.map((file) => abs(config.srcRoot, file)));
+    const queue = [...seen];
+    while (queue.length) {
+      const file = queue.shift();
+      if (!file || !graph.has(file)) continue;
+      for (const next of relativeImports(file, config.srcRoot)) {
+        if (seen.has(next) || shipped.has(next) || config.exclude(next)) continue;
+        seen.add(next);
+        files.add(rel(config.srcRoot, next));
+        queue.push(next);
+      }
+    }
+    return { ...item, files: [...files].sort() };
+  });
+
+  const settled = expanded.map((item) => {
+    const own = new Set(item.files.map((file) => abs(config.srcRoot, file)));
+    const registryDependencies = new Set<string>();
+    const externals = new Set<string>();
+    for (const file of own) {
+      const node = graph.get(file);
+      if (!node) continue;
+      for (const next of node.kitImports) {
+        if (own.has(next)) continue;
+        const target = owner.get(next);
+        if (target && target !== item.name) registryDependencies.add(target);
+      }
+      for (const external of node.externals) externals.add(external);
+    }
+    return { ...item, registryDependencies: [...registryDependencies].sort(), dependencies: npmDependencies(externals, config.versions) };
+  });
+
+  const cycle = findCycle(settled);
+  if (cycle) throw new Error(`registry dependency cycle after sharing local helpers: ${cycle.join(" -> ")}`);
+  return settled;
+}
+
 function describe(kind: string | undefined, info: Label): string {
   switch (kind) {
     case "stock-svelte":
@@ -125,7 +185,7 @@ function generateSvelte(): number {
     exclude,
   );
 
-  const items = buildItems({
+  const config: BuildConfig = {
     srcRoot: src,
     codeExtensions: [".svelte", ".ts", ".js", ".css"],
     exclude,
@@ -135,7 +195,8 @@ function generateSvelte(): number {
     pieceSeeds,
     finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), abs(src, "styles/kit.css")] }],
     catchAllName: catchAllName(src),
-  });
+  };
+  const items = shareLocalHelpers(buildItems(config), config);
 
   const labels = labelItems(items, pieceSeeds, stockSeeds);
   const registry = {

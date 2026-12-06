@@ -83,6 +83,40 @@ describe("checkSource", () => {
     expect(found.map((f) => `${f.line}:${f.snippet}`)).toEqual(["2:px-4.5", "2:-mt-0.5", "3:gap-[18px]", "3:text-[13px]", "5:size-3.5"])
   })
 
+  test("scale: tokens inside comments still count", async () => {
+    write("scale-comment/a.ts", "// why: p-4.5 was the old step\nexport const x = 1")
+    const found = await checkSource([join(dir, "scale-comment")], { rules: ["scale"] })
+    expect(found.map((f) => f.snippet)).toEqual(["p-4.5"])
+  })
+
+  test("suppressions run by default and are reported, not honored", async () => {
+    write("suppress/a.ts", "// brand-check-ignore-next-line scale\nexport const a = 1")
+    write("suppress/b.astro", '<div data-brand-allow="above-h1">x</div>')
+    const found = await checkSource([join(dir, "suppress")])
+    expect(found.filter((f) => f.rule === "suppressions").map((f) => `${f.file.endsWith("a.ts") ? "a" : "b"}:${f.line}`)).toEqual(["a:1", "b:1"])
+  })
+
+  test("comments: why: invariants and deprecated migrations are allowed", async () => {
+    write(
+      "comments/ok.ts",
+      [
+        "// why: the paid-license rule lives in the site config",
+        "export const a = 1",
+        "",
+        "/** @deprecated */",
+        "export const legacy = a",
+        "",
+        "/**",
+        " * @deprecated use `a` instead",
+        " */",
+        "export const b = a",
+      ].join("\n"),
+    )
+    write("comments/bad.ts", "// just a note\nexport const c = 1")
+    const found = await checkSource([join(dir, "comments")], { rules: ["comments"] })
+    expect(found.map((f) => `${f.file.endsWith("bad.ts") ? "bad" : "ok"}:${f.line}:${f.snippet}`)).toEqual(["bad:1:just a note"])
+  })
+
   test("missing roots reject", async () => {
     await expect(checkSource([join(dir, "nope")])).rejects.toMatchObject({ code: "ENOENT" })
   })

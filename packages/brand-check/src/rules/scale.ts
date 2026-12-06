@@ -136,10 +136,10 @@ function shadowPasses(value: string) {
   return value.includes("cqw") && !/\d(?:px|rem|em)\b/.test(value.replace(/\b0 /g, ""))
 }
 
-function scanTokens(file: string, source: string, text: string): Finding[] {
+function scanTokens(file: string, source: string): Finding[] {
   const found: Finding[] = []
   for (const pattern of [half, fixed]) {
-    for (const m of text.matchAll(pattern)) found.push({ rule: "scale", file, line: lineAt(source, m.index ?? 0), message, snippet: m[0] })
+    for (const m of source.matchAll(pattern)) found.push({ rule: "scale", file, line: lineAt(source, m.index ?? 0), message, snippet: m[0] })
   }
   return found
 }
@@ -190,7 +190,7 @@ function scanTypeRegions(file: string, source: string, text: string): Finding[] 
 function scan(file: string, source: string): Finding[] {
   const css = file.endsWith(".css")
   const text = blankComments(file, source)
-  const found = [...scanTokens(file, source, text), ...scanClassLists(file, source, text), ...scanCssBlocks(file, source, text, css), ...scanTypeRegions(file, source, text)]
+  const found = [...scanTokens(file, source), ...scanClassLists(file, source, text), ...scanCssBlocks(file, source, text, css), ...scanTypeRegions(file, source, text)]
   return found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0))
 }
 

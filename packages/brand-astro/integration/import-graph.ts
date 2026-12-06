@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { coreRoot, coreSrc, kitRoot, kitSrc, readJson, sitePackage } from "./paths.ts";
 import type { ExportTarget } from "./types.ts";
 
-const inLibrary = (file: string) => file.startsWith(kitRoot + sep) || file.startsWith(coreRoot + sep);
+const inFolder = (file: string, folder: string) => file === folder || file.startsWith(folder + sep);
+const inLibrary = (file: string) => inFolder(file, kitRoot) || inFolder(file, coreRoot);
 
 const CODE = new Set([".astro", ".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs", ".md", ".mdx", ".svelte", ".vue", ".css"]);
 const SOURCE = new Set([".astro", ".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs", ".svelte", ".vue", ".html"]);

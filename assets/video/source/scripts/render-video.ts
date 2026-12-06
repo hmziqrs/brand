@@ -5,14 +5,14 @@ import { bundle } from "@remotion/bundler"
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer"
 
 import { digest, faststarted, fileEntry, flag, inputs, rendererVersions, root, sha256, writeManifest } from "./manifest.ts"
-import { webpackOverride } from "./webpack.ts"
+import { rspackOverride } from "./rspack.ts"
 
 const entryPoint = join(root, "assets/video/source/src/index.ts")
 const exportsDir = join(root, "assets/video/exports")
 const fps = 30
 const settings = { fps, width: 1920, height: 1080, codec: "h264", crf: 16, x264Preset: "slow", colorSpace: "bt709", compositions: {} as Record<string, { durationInFrames: number; fps: number; width: number; height: number }> }
 
-const serveUrl = await bundle({ entryPoint, webpackOverride, onProgress: () => {} })
+const serveUrl = await bundle({ entryPoint, rspack: true, rspackOverride, onProgress: () => {} })
 const files = []
 
 if (flag("still")) {

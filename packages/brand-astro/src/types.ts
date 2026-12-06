@@ -16,7 +16,7 @@ export type { PostArtKind } from "@hmziq/brand-core/motion/line-art";
 
 export type Root<Tag extends HTMLTag, P = {}> = P & Omit<HTMLAttributes<Tag>, keyof P | "children" | "slot">;
 
-export type { AstroPiece } from "./utils.ts";
+export type AstroPiece<P = unknown> = (props: P) => unknown;
 
 export type ChannelIcon = ((props: Record<string, unknown>) => unknown) | { path: string };
 

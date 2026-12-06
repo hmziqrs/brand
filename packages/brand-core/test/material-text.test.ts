@@ -17,7 +17,7 @@ describe("material text settings", () => {
   });
 
   it("rejects unrelated documents and keeps invalid fields out of valid patches", () => {
-    for (const value of [null, [], { materialText: [] }, { unknown: 42 }, { size: NaN }]) expect(() => normalizeMaterialText(value)).toThrow();
+    for (const value of [null, [], { materialText: [] }, { materialText: null }, { materialText: "nonsense", size: 72 }, { unknown: 42 }, { size: NaN }]) expect(() => normalizeMaterialText(value)).toThrow();
     const result = normalizeMaterialText({ text: "x".repeat(600), size: Infinity, material: "missing", font: "serif", motion: "invalid", tint: "red;display:none" });
     expect(result.text).toHaveLength(512);
     expect(result.material).toBe(materialTextDefaults.material);

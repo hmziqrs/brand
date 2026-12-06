@@ -1,5 +1,6 @@
 import { Config } from "@remotion/cli/config"
 
-import { webpackOverride } from "./scripts/webpack.ts"
+import { rspackOverride } from "./scripts/rspack.ts"
 
-Config.overrideWebpackConfig(webpackOverride)
+Config.setRspack(true)
+Config.overrideRspackConfig(rspackOverride)

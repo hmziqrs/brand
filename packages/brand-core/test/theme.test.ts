@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm"
 import { Window } from "happy-dom"
 import { afterEach, describe, expect, it } from "vitest"
 import { getTheme, onThemeChange, parseThemeMode, resolveTheme, setTheme, themeInitScript, themeRuntime, toggleTheme, type ThemeState } from "../src/theme"
@@ -7,20 +8,8 @@ const must = <T>(value: T | null | undefined): T => {
   return value
 }
 
-type RuntimeGlobals = { window?: unknown; document?: unknown; MutationObserver?: unknown; CustomEvent?: unknown }
-
-function runRuntime(win: Window, doc: unknown, config: Parameters<typeof themeInitScript>[0] = {}) {
-  const globals = globalThis as RuntimeGlobals
-  const saved = { window: globals.window, document: globals.document, MutationObserver: globals.MutationObserver, CustomEvent: globals.CustomEvent }
-  globals.window = win
-  globals.document = doc
-  globals.MutationObserver = win.MutationObserver
-  globals.CustomEvent = win.CustomEvent
-  try {
-    themeRuntime(config)
-  } finally {
-    Object.assign(globals, saved)
-  }
+function evaluate(script: string, win: Window, doc: unknown) {
+  runInNewContext(script, { window: win, document: doc, MutationObserver: win.MutationObserver, CustomEvent: win.CustomEvent })
 }
 
 type FakeMedia = { matches: boolean; listeners: (() => void)[]; addEventListener(type: string, fn: () => void): void; flip(matches: boolean): void }
@@ -52,7 +41,7 @@ function boot(options: { stored?: string; prefersDark?: boolean; config?: Parame
   ;(win as unknown as { matchMedia: () => FakeMedia }).matchMedia = () => media
   const changes: ThemeState[] = []
   doc.addEventListener("brand:theme-change", (e) => changes.push((e as unknown as CustomEvent<ThemeState>).detail))
-  const run = () => runRuntime(win, doc, options.config)
+  const run = () => evaluate(themeInitScript(options.config), win, doc)
   run()
   const root = doc.documentElement
   const favicon = () => must(doc.querySelector("link[data-theme-favicon]")).getAttribute("href")
@@ -80,8 +69,16 @@ describe("themeInitScript", () => {
     const script = themeInitScript()
     expect(script).not.toMatch(/__name\(|__publicField|__spread|__defProp/)
     expect(script).not.toMatch(/\?\.|\?\?/)
+    expect(script).not.toMatch(/catch\s*\{/)
     expect(script).toContain('{"key":"theme","fallback":"dark"}')
     expect(themeRuntime.toString()).not.toContain("__name(")
+  })
+  it("runs as a plain script on a fresh window", () => {
+    const win = new Window({ url: "https://example.com/" })
+    win.document.write("<!doctype html><html><head></head><body></body></html>")
+    evaluate(themeInitScript(), win, win.document)
+    expect(win.document.documentElement.classList.contains("dark")).toBe(true)
+    expect(win.document.documentElement.getAttribute("data-theme-mode")).toBe("dark")
   })
   it("escapes < in the config", () => {
     expect(themeInitScript({ key: "</script>" })).toContain('"\\u003c/script>"')
@@ -114,7 +111,7 @@ describe("theme runtime", () => {
     const win = new Window({ url: "https://example.com/" })
     win.document.write('<!doctype html><html class="font-sans light-ish"><head></head><body></body></html>')
     win.localStorage.setItem("theme", "light")
-    runRuntime(win, win.document)
+    evaluate(themeInitScript(), win, win.document)
     expect(win.document.documentElement.className).toBe("font-sans light-ish")
   })
 
@@ -242,7 +239,7 @@ describe("theme runtime", () => {
         throw new Error("blocked")
       },
     })
-    expect(() => runRuntime(win, win.document, { fallback: "light" })).not.toThrow()
+    expect(() => evaluate(themeInitScript({ fallback: "light" }), win, win.document)).not.toThrow()
     expect(win.document.documentElement.getAttribute("data-theme-mode")).toBe("light")
     win.document.dispatchEvent(new win.CustomEvent("brand:theme-set", { detail: { mode: "dark" } }))
     expect(win.document.documentElement.classList.contains("dark")).toBe(true)

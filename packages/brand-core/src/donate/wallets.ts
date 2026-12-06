@@ -94,7 +94,11 @@ const rpcUrl = (route: DonateRoute) => {
 	return url;
 };
 
-const chainId = (route: DonateRoute) => (route.chain.chainId ?? 0).toString(16);
+const chainId = (route: DonateRoute) => {
+	const id = route.chain.chainId;
+	if (id === undefined) throw new Error("This chain has no chain id.");
+	return id.toString(16);
+};
 
 function evmWallet(id: string, name: string, icon: string | undefined, provider: Eip1193): DonateWallet {
 	const onChain = async (route: DonateRoute) => ((await provider.request({ method: "eth_chainId" }).catch(() => "")) as string).toLowerCase() === `0x${chainId(route)}`;
@@ -191,7 +195,7 @@ function solanaWallet(w: StandardWallet): DonateWallet {
 		icon: w.icon,
 		family: "solana",
 		supports: (route) => !!route.chain.network && w.chains.includes(route.chain.network),
-		account: (route) => Promise.resolve(pick(w.accounts, route.chain.network ?? "")?.address),
+		account: (route) => Promise.resolve(route.chain.network ? pick(w.accounts, route.chain.network)?.address : undefined),
 		async balance(route, account) {
 			const { PublicKey } = await import("@solana/web3.js");
 			const c = await conn(route);
@@ -251,9 +255,10 @@ type TronLink = { request(a: { method: string }): Promise<{ code?: number; messa
 function tronWallet(name: string, link: TronLink): DonateWallet {
 	const web = () => (link.tronWeb || (window as unknown as { tronWeb?: TronWeb }).tronWeb) as TronWeb | undefined;
 	const onNet = (route: DonateRoute) => {
-		const host = web()?.fullNode?.host ?? "";
 		const network = route.chain.network;
-		return network === "mainnet" ? !/nile|shasta/i.test(host) : host.includes(network ?? "");
+		if (!network) throw new Error("This chain has no network.");
+		const host = web()?.fullNode?.host ?? "";
+		return network === "mainnet" ? !/nile|shasta/i.test(host) : host.includes(network);
 	};
 	const post = <T>(route: DonateRoute, path: string, body: object) =>
 		fetch(`${rpcUrl(route)}/wallet/${path}`, { method: "POST", body: JSON.stringify(body) }).then((r) => r.json() as Promise<T>);

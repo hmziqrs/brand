@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { brandAliases, brandGraph } from "../integration/import-graph.ts";
-import { kitSrc } from "../integration/paths.ts";
+import { coreRoot, kitRoot, kitSrc } from "../integration/paths.ts";
 
 describe("brandAliases", () => {
   it("keeps Vite aliases that point into the kit and skips the rest", () => {
@@ -16,6 +16,12 @@ describe("brandAliases", () => {
     const root = tmpdir();
     const found = brandAliases({ root, vite: [{ find: "~kit", replacement: kitSrc }], extra: { "$brand/*": kitSrc } });
     expect(found.map((a: { find: string }) => a.find).toSorted()).toEqual(["$brand", "~kit"]);
+  });
+
+  it("keeps aliases that point exactly at the kit or core root", () => {
+    const root = tmpdir();
+    const found = brandAliases({ root, vite: { $kit: kitRoot, $core: coreRoot } });
+    expect(found.map((a: { find: string }) => a.find).toSorted()).toEqual(["$core", "$kit"]);
   });
 });
 

@@ -42,9 +42,9 @@ export function themeRuntime(config: ThemeConfig): void {
   var media = w.matchMedia ? w.matchMedia("(prefers-color-scheme: dark)") : null
   var read = function (): ThemeMode {
     try { var stored = w.localStorage.getItem(key); return (valid(stored) ? stored : fallback) as ThemeMode }
-    catch { return fallback }
+    catch (_error) { return fallback }
   }
-  var write = function (value: ThemeMode): void { try { w.localStorage.setItem(key, value) } catch {} }
+  var write = function (value: ThemeMode): void { try { w.localStorage.setItem(key, value) } catch (_error) {} }
   var mode = read()
   var resolved = function (): ResolvedTheme {
     if (mode !== "system") return mode

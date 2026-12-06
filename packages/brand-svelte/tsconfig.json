@@ -3,8 +3,8 @@
 	"compilerOptions": {
 		"rewriteRelativeImportExtensions": true,
 		"sourceMap": true,
-		// Stock shadcn-svelte files must stay as shadcn ships them, so the kit
-		// doesn't stricten them either (same call as the repo's tsconfig.base).
+		// Strict is on for the whole kit, stock shadcn-svelte files included:
+		// `check` runs svelte-check over src with this tsconfig.
 		"strict": true
 	},
 	"include": [
