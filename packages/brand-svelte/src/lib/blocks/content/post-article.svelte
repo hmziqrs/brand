@@ -9,6 +9,7 @@
 	import NewsletterBand from "$brand/blocks/sections/newsletter-band.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import Marker from "$brand/components/marker.svelte";
+	import Prose from "$brand/blocks/site/prose.svelte";
 	import Byline from "./byline.svelte";
 	import PostContents from "./post-contents.svelte";
 	import PostHeader from "./post-header.svelte";
@@ -16,6 +17,7 @@
 	import PullQuote from "./pull-quote.svelte";
 	import ShareBar from "./share-bar.svelte";
 	import type { PostArticleProps } from "@hmziq/brand-core/props";
+	import type { Snippet } from "svelte";
 
 	const site = brandSite();
 
@@ -38,7 +40,8 @@
 		sections = [],
 		quote,
 		class: className,
-	}: PostArticleProps & { class?: string } = $props();
+		children,
+	}: PostArticleProps & { class?: string; children?: Snippet } = $props();
 
 	const band = $derived(typeof newsletter === "object" ? newsletter : {});
 	const author = $derived(authorProp === false ? undefined : (authorProp ?? site.author));
@@ -46,7 +49,7 @@
 	const tags = $derived(post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t) })));
 	const items = $derived(tocProp ?? sections.map((s) => ({ id: s.id, label: s.title })));
 	const picture = $derived(Boolean(post.cover || post.art));
-	const legacy = $derived(Boolean(intro) || Boolean(tldr) || sections.length > 0);
+	const legacy = $derived(!children && (Boolean(intro) || Boolean(tldr) || sections.length > 0));
 	const para = "text-base text-foreground";
 </script>
 
@@ -79,6 +82,9 @@
 				<div class="min-w-0">
 					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-12 lg:hidden" />{/if}
 					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
+					{#if children}
+						<Prose size="post" copy class={recipes.measure}>{@render children?.()}</Prose>
+					{/if}
 					{#if legacy}
 						<div class={recipes.measure}>
 							{#if intro}<p class={para}>{intro}</p>{/if}

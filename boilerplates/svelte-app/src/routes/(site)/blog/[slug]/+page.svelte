@@ -39,10 +39,10 @@
 	<Container size="wide">
 		<div class="mt-12 lg:mt-16 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-16">
 			<aside class="hidden lg:block">
-				{#if toc.length > 0}<PostContents items={toc} variant="rail" class="sticky top-24" />{/if}
+				{#if toc.length > 0}<PostContents items={toc} variant="rail" class="sticky top-[calc(var(--nav-h,0px)+2rem)]" />{/if}
 			</aside>
 			<div class="max-w-[40rem] min-w-0">
-				<Prose class="text-lg [&_h2]:mt-16 [&_h2]:text-section">
+				<Prose size="post" copy class="text-lg [&_h2]:mt-16 [&_h2]:text-section">
 					{#snippet children()}<entry.Content />{/snippet}
 				</Prose>
 				<ShareBar {url} title={entry.metadata.title} class="mt-16" />

@@ -6,6 +6,7 @@
 	import Container from "$brand/blocks/site/container.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
 	import Tag from "$brand/components/tag.svelte";
+	import ThemedImage from "$brand/components/themed-image.svelte";
 	import Byline from "./byline.svelte";
 	import PostMeta from "./post-meta.svelte";
 
@@ -42,9 +43,6 @@
 	const picture = $derived(Boolean(cover || art));
 	const band = $derived(coverMode === "band" && picture);
 	const meta = $derived({ title, date, updated, readingTime, minutes, topic, tone: postTone });
-	const coverSrc = $derived(cover ? (typeof cover.src === "string" ? brandSite().link(cover.src) : cover.src.src) : undefined);
-	const coverWidth = $derived(cover ? (cover.width ?? (typeof cover.src === "string" ? 1200 : cover.src.width)) : undefined);
-	const coverHeight = $derived(cover ? (cover.height ?? (typeof cover.src === "string" ? 675 : cover.src.height)) : undefined);
 
 	let bandEl = $state<HTMLElement>();
 	let reached = $state(false);
@@ -100,16 +98,7 @@
 		{#if picture && !band}
 			<figure data-slot="post-cover" class={cn("relative mt-12 overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 md:mt-16", !cover && "aspect-[16/10] sm:aspect-[2/1]", !cover && wide && "lg:aspect-[5/2]")}>
 				{#if cover}
-					<img
-						data-slot="themed-image"
-						src={coverSrc}
-						alt={cover.alt}
-						width={coverWidth}
-						height={coverHeight}
-						loading="eager"
-						fetchpriority="high"
-						class={cn("block h-auto max-h-[38rem] w-full object-cover", cover.lineArt && "invert dark:invert-0")}
-					/>
+					<ThemedImage image={cover} loading="eager" fetchpriority="high" class="block h-auto max-h-[38rem] w-full object-cover" />
 				{:else if art}
 					<LineArt kind={art} fit />
 				{/if}
@@ -123,16 +112,7 @@
 		<div class="absolute inset-0 overflow-clip">
 			<div data-post-cover-media class="absolute inset-0">
 				{#if cover}
-					<img
-						data-slot="themed-image"
-						src={coverSrc}
-						alt={cover.alt}
-						width={coverWidth}
-						height={coverHeight}
-						loading="eager"
-						fetchpriority="high"
-						class={cn("block size-full object-cover", cover.lineArt && "invert dark:invert-0")}
-					/>
+					<ThemedImage image={cover} loading="eager" fetchpriority="high" class="block size-full object-cover" />
 				{:else if art}
 					<LineArt kind={art} fit />
 				{/if}

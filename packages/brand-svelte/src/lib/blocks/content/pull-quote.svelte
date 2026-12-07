@@ -2,6 +2,7 @@
 	import type { PullQuoteProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";
+	import * as recipes from "@hmziq/brand-core/recipes";
 
 	let {
 		variant = "margin",
@@ -39,18 +40,18 @@
 		<blockquote class="text-base font-medium">
 			{@render children()}
 		</blockquote>
-		{#if sign}<figcaption class="mt-2 text-sm text-muted-foreground">— {sign}</figcaption>{/if}
+		{#if sign}<figcaption class={cn("mt-2", recipes.type.small)}>{sign}</figcaption>{/if}
 	</figure>
 {:else if variant === "oxide"}
 	<figure aria-hidden={repeated || undefined} class={cn("rounded-card bg-primary px-6 py-8 text-primary-foreground sm:px-8", className)}>
 		<blockquote class="text-section font-medium text-balance">{@render children()}</blockquote>
-		<figcaption class="mt-6 flex items-center gap-2 text-sm font-medium text-primary-foreground/85"><Marker class="size-2" />{sign ?? "From this post"}</figcaption>
+		<figcaption class={cn("mt-6 flex items-center gap-2", recipes.type.small, "font-medium text-primary-foreground/85")}><Marker class="size-2" />{sign ?? "From this post"}</figcaption>
 	</figure>
 {:else}
 	<div aria-hidden={repeated || undefined} class={cn("rounded-card border border-primary/45 px-6 py-6", className)}>
 		<p class="text-body font-medium">
 			{@render children()}
 		</p>
-		{#if sign}<p class="mt-2 text-sm text-muted-foreground">— {sign}</p>{/if}
+		{#if sign}<p class={cn("mt-2", recipes.type.small)}>{sign}</p>{/if}
 	</div>
 {/if}

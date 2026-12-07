@@ -159,6 +159,24 @@ export { default as VerifyEmail } from "./blocks/app/auth/verify-email.svelte";
 export { default as WorkspaceSwitcher } from "./blocks/app/account/workspace-switcher.svelte";
 
 export { default as ShaderMaterial } from "./components/shader-material.svelte";
+export { default as NavBar } from "./components/nav-bar.svelte";
+export { default as ThemeToggle } from "./components/theme-toggle.svelte";
+export { default as ConsentBanner } from "./components/consent-banner.svelte";
+export { default as Bento } from "./components/bento.svelte";
+export { default as CommentThread } from "./components/comment-thread.svelte";
+export { default as CommandPalette } from "./components/command-palette.svelte";
+export { default as CryptoDonate } from "./components/crypto-donate.svelte";
+export { default as MaterialCard } from "./components/material-card.svelte";
+export { default as MaterialStage } from "./components/material-stage.svelte";
+export { default as PersonCard } from "./components/person-card.svelte";
+export { default as RollingNumber } from "./components/rolling-number.svelte";
+export { default as FileDrop } from "./components/file-drop.svelte";
+export { default as LineTabs } from "./components/line-tabs.svelte";
+export { default as NotificationList } from "./components/notification-list.svelte";
+export { default as LegalDocument } from "./blocks/content/legal-document.svelte";
+export { default as Checks } from "./blocks/content/checks.svelte";
+export { default as InstallBlock } from "./blocks/content/install-block.svelte";
+export { default as OutlineCard } from "./blocks/site/outline-card.svelte";
 
 export { default as DiagonalHatch } from "./components/diagonal-hatch.svelte";
 export { default as DotName } from "./components/dot-name.svelte";
@@ -232,3 +250,6 @@ export { default as SurfaceBento } from "./blocks/sections/surface-bento.svelte"
 export type { Surface } from "./blocks/sections/surface-bento.svelte";
 
 export { brandSite, brandStrings, setBrandSite } from "./site.js";
+export { cn } from "./utils.js";
+export { joinBase, stripBase } from "@hmziq/brand-core/paths";
+export type * from "@hmziq/brand-core/props";

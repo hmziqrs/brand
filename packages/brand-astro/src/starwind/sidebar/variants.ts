@@ -171,7 +171,7 @@ export const sidebarMenuButton = tv({
     "disabled:pointer-events-none disabled:opacity-50",
     "aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "group-has-data-[sidebar=menu-action]/menu-item:pr-8",
-    "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground data-[active=true]:font-medium",
+    "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
     "data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground",
     "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-3!",
     "[&>span:last-child]:truncate [&>svg]:size-5 [&>svg]:shrink-0",

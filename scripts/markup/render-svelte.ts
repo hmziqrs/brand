@@ -70,7 +70,7 @@ setBrandSite((await import(join(root, "boilerplates/astro-app/src/site.ts"))).de
 export async function renderSvelte(file: string, props: Record<string, unknown>, slots: Record<string, string> = {}): Promise<string> {
 	const mod = await import(resolve(file));
 	const snippets = Object.fromEntries(
-		Object.entries(slots).map(([name, html]) => [name === "default" ? "children" : name, createRawSnippet(() => ({ render: () => `<span>${html}</span>` }))]),
+		Object.entries(slots).map(([name, html]) => [name === "default" ? "children" : name, createRawSnippet(() => ({ render: () => html }))]),
 	);
 	const { head, body } = render(mod.default, { props: { ...props, ...snippets } }) as { head: string; body: string };
 	return head + body;

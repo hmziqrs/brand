@@ -16,22 +16,28 @@ export const roots = {
   kit,
   motion: ["packages/brand-core", ...kit.filter((path) => path !== "packages/brand-core/src")],
   scale: [...kit, ...coreCss],
+  labels: [...kit, ...coreCss],
+  colors: [...kit, ...coreCss.filter((path) => path !== "packages/brand-core/theme.css")],
   comments: ["packages", "scripts", "boilerplates", "apps", ...assetSources],
 };
 
 const astroSheet = "boilerplates/astro-app/src/styles/app.css";
 const svelteSheets = ["packages/brand-svelte/src/lib/styles/kit.css", "packages/brand-core/theme.css"];
 
-export const classScans: [string, string | string[]][] = [
-  ["packages/brand-astro/src", astroSheet],
-  ["boilerplates/astro-app/src", astroSheet],
-  ["apps/site/src", "apps/site/src/styles/app.css"],
-  ["packages/brand-svelte/src/lib", svelteSheets],
-  ["boilerplates/svelte-app/src", svelteSheets],
-  ["packages/brand-core/src", astroSheet],
-  ["packages/brand-core/src", svelteSheets],
-];
 export const defines = ["packages/brand-core", "packages/brand-astro/src", "packages/brand-svelte/src", "boilerplates/astro-app/src", "boilerplates/svelte-app/src", "apps/site/src"];
+const astroDefines = ["packages/brand-core", "packages/brand-astro/src", "boilerplates/astro-app/src"];
+const siteDefines = [...astroDefines, "apps/site/src"];
+const svelteDefines = ["packages/brand-core", "packages/brand-svelte/src", "boilerplates/svelte-app/src"];
+
+export const classScans: [string, string | string[], string[]][] = [
+  ["packages/brand-astro/src", astroSheet, astroDefines],
+  ["boilerplates/astro-app/src", astroSheet, astroDefines],
+  ["apps/site/src", "apps/site/src/styles/app.css", siteDefines],
+  ["packages/brand-svelte/src/lib", svelteSheets, svelteDefines],
+  ["boilerplates/svelte-app/src", svelteSheets, svelteDefines],
+  ["packages/brand-core/src", astroSheet, defines],
+  ["packages/brand-core/src", svelteSheets, defines],
+];
 
 export const stock = ["packages/brand-astro/src/starwind/**", "packages/brand-svelte/src/lib/ui/**", "!packages/brand-svelte/src/lib/ui/combobox/**"];
 
@@ -51,10 +57,12 @@ export const generated = [
   "packages/brand-svelte/src/lib/blocks/content/stories-data-changelog.ts",
 ];
 
+export const coreDrawings = ["packages/brand-core/book.css"];
+
 const fixtures = "scripts/examples/**";
 
 export const exempt = {
-  colors: [...stock, ...drawings],
+  colors: [...stock, ...drawings, ...coreDrawings],
   labels: stock,
   scale: drawings.filter((path) => path !== ditherName),
   scaleNames: [...stock, "!packages/brand-svelte/src/lib/ui/**/*.stories.svelte"],

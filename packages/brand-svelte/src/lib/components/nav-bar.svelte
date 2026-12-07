@@ -230,15 +230,13 @@
 {/snippet}
 
 {#if variant === "floating"}
-	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40", sticky && "sticky top-0", className)}>
-		{@render banner()}
-		<div class="px-4 pt-4">
-			<Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-6">
-				{@render brand()}
-				<div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>{@render nav(links, align)}</div>
-				{@render actions()}
-			</Glass>
-		</div>
+	{@render banner()}
+	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 px-4 pt-4", sticky && "sticky top-0", className)}>
+		<Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-6">
+			{@render brand()}
+			<div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>{@render nav(links, align)}</div>
+			{@render actions()}
+		</Glass>
 	</div>
 {:else if variant === "centered"}
 	{@render banner()}

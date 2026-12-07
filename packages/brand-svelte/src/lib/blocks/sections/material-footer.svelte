@@ -68,6 +68,6 @@
 
 	<Container size="wide" class="flex flex-wrap items-center justify-between gap-3 pt-4 pb-8 text-sm">
 		<span>{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
-		{#if aside}<span class="font-medium">{aside}</span>{/if}
+		{#if aside}<span>{aside}</span>{/if}
 	</Container>
 </footer>

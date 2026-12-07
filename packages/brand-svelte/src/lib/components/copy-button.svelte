@@ -39,8 +39,10 @@
 	<Button variant="outline" size="sm" data-slot="copy-button" data-copy-text={text} data-copied={done ? "" : undefined} onclick={copyText} class={cn("shrink-0", className)}>
 		<Copy class="lucide group-data-[copied]/button:hidden" />
 		<Check class="lucide hidden text-success group-data-[copied]/button:block" />
-		<span class="group-data-[copied]/button:hidden">{label}</span>
-		<span class="hidden group-data-[copied]/button:block">{copied}</span>
+		<span class="grid">
+			<span class="col-start-1 row-start-1 group-data-[copied]/button:invisible">{label}</span>
+			<span class="invisible col-start-1 row-start-1 group-data-[copied]/button:visible">{copied}</span>
+		</span>
 	</Button>
 {:else}
 	<Tooltip.Provider>

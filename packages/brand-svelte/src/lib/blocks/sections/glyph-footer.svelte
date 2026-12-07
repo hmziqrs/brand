@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
+	import { type } from "@hmziq/brand-core/recipes";
 	import { brandSite } from "$brand/site.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
@@ -32,7 +33,7 @@
 	<div data-pointer-host>
 		<Container size="wide" class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-12">
 			{#if eyebrow}<p class={footerLabel}>{eyebrow}</p>{/if}
-			{#if hint}<p class="hidden text-sm text-foreground/80 sm:block">{hint}</p>{/if}
+			{#if hint}<p class={cn(type.small, "hidden sm:block")}>{hint}</p>{/if}
 		</Container>
 		<Container size="wide" class="pt-6 pb-4">
 			<PixelName text={site} look="glyphs" pitch={14} min={6} cols={90} reach={120} class="aspect-[2.4/1] sm:aspect-[3.6/1]" />

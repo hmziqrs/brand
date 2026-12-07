@@ -10,6 +10,7 @@ const messages = {
   leading: "line height comes from the text style; only leading-none on glyph boxes",
   tracking: "letter spacing comes from the text style",
   weight: "weight is font-normal, font-medium or font-semibold",
+  weightTokens: "weight tokens are 300, 400, 500 or 600, the same in every theme",
   family: "font is font-sans, font-heading or font-mono (code only), and weight font-normal, font-medium or font-semibold",
   radius: "radius is a role: rounded-button, -control, -card, -overlay, -pill or -none",
   shadow: "shadow is shadow-none, shadow-raised or shadow-overlay",
@@ -26,6 +27,7 @@ const side = "(?:-(?:t|b|l|r|s|e|tl|tr|bl|br|ss|se|es|ee))?"
 const spacing = new RegExp(`^-?(?:${rhythm})-(\\d+)$`)
 const paddingPx = /^(?:p|px|py|ps|pe|pt|pr|pb|pl)-px$/
 const namedSize = /^text-[2-9]xl$/
+const leadingModifier = /^text-(?:xs|sm|base|lg|xl|[2-9]xl|code|body|lede|section|headline|title|figure|display|\[[^\]]*\d[^\]]*\])\/(?!none$).+$/
 const arbitrarySize = /^text-\[(.+)\]$/
 const leading = /^leading-(?:[\w.]+|\[[^\]\s]+\])$/
 const tracking = /^-?tracking-(?:[\w.]+|\[[^\]\s]+\])$/
@@ -83,6 +85,7 @@ function spacingVerdict(u: string) {
   if (step !== undefined) return steps.has(step) ? null : scaleVerdict(message)
   if (paddingPx.test(u)) return scaleVerdict(messages.padding)
   if (namedSize.test(u)) return scaleVerdict(messages.type)
+  if (leadingModifier.test(u)) return scaleVerdict(messages.leading)
   return typeVerdict(u)
 }
 
@@ -118,8 +121,10 @@ function judge(u: string, strong: boolean): { rule: "scale" | "scale-names"; mes
   return spacingVerdict(u) ?? radiusVerdict(u, strong) ?? shadowVerdict(u, strong) ?? shapeVerdict(u) ?? null
 }
 
-const declaration = /(?<![\w-])(border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius|box-shadow)\s*:\s*([^;}\n]+)/g
+const declaration = /(?<![\w-])(border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius|box-shadow)\s*:\s*([^;}]+)/g
 const typeDeclaration = /(?<![\w-])(font-weight|font-size)\s*:\s*([^;{}]+)(?=[;}]|$)/g
+const weightToken = /(--font-weight-[\w-]+)\s*:\s*([^;{}]+)/g
+const weightValue = /^(?:300|400|500|600)$/
 const brandWeight = /^(?:inherit|initial|unset|normal|var\(--font-weight-(?:normal|medium|semibold)\))$/
 const fixedSize = /\d(?:px|rem|vw|vh|vmin|vmax|svh|dvh|lvh)(?![\w])/
 const style = /<style\b[^>]*>([\s\S]*?)<\/style>/g
@@ -173,7 +178,7 @@ function scanCssBlocks(file: string, source: string, text: string, css: boolean)
   })
   for (const { at, body } of blocks) {
     for (const m of body.matchAll(declaration)) {
-      const value = (m[2] ?? "").replace(/\s*!important\s*$/, "").trim()
+      const value = (m[2] ?? "").replace(/\s+/g, " ").replace(/\s*!important\s*$/, "").trim()
       const shadow = m[1] === "box-shadow"
       if (shadow ? shadowPasses(value) : radiusPasses(value)) continue
       found.push({ rule: "scale", file, line: lineAt(source, at + (m.index ?? 0)), message: shadow ? messages.shadow : messages.radius, snippet: `${m[1] ?? ""}: ${value}` })
@@ -185,6 +190,10 @@ function scanCssBlocks(file: string, source: string, text: string, css: boolean)
 function scanTypeRegions(file: string, source: string, text: string): Finding[] {
   const found: Finding[] = []
   for (const { at, body } of cssRegions(file, text)) {
+    for (const m of body.matchAll(weightToken)) {
+      const value = (m[2] ?? "").replace(/\s+/g, " ").trim()
+      if (!weightValue.test(value)) found.push({ rule: "scale", file, line: lineAt(source, at + (m.index ?? 0)), message: messages.weightTokens, snippet: `${m[1] ?? ""}: ${value}` })
+    }
     for (const m of body.matchAll(typeDeclaration)) {
       const value = (m[2] ?? "").replace(/\s*!important\s*$/, "").trim()
       const isWeight = m[1] === "font-weight"

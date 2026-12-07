@@ -4,7 +4,7 @@ export type Color = { rgb: Rgb; alpha: number }
 export type Mode = "dark" | "light"
 export type Tokens = Record<string, string>
 export type Band = string
-export type Theme = Record<Mode, Tokens> & { bands: Record<Band, Tokens> }
+export type Theme = Record<Mode, Tokens> & { glass: Tokens; bands: Record<Band, Tokens> }
 
 export const hues = ["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink"] as const
 export type Hue = (typeof hues)[number]
@@ -98,24 +98,71 @@ function applyDecls(body: string, targets: Tokens[]) {
   }
 }
 
+type Rule = { selectors: string[]; body: string }
+
+const containers = /^@(?:layer|media|supports|container)\b/
+
+function stripBlocks(content: string): string {
+  let body = content
+  let previous = ""
+  while (body !== previous) {
+    previous = body
+    body = body.replace(/[^{};]*\{[^{}]*\}/g, "")
+  }
+  return body
+}
+
+function styleRules(css: string): Rule[] {
+  const source = css.replace(/\/\*[\s\S]*?\*\//g, "")
+  const rules: Rule[] = []
+  let i = 0
+  while (i < source.length) {
+    const open = source.indexOf("{", i)
+    if (open === -1) break
+    const stop = source.indexOf(";", i)
+    if (stop !== -1 && stop < open) {
+      i = stop + 1
+      continue
+    }
+    let depth = 1
+    let j = open + 1
+    while (j < source.length && depth > 0) {
+      if (source[j] === "{") depth++
+      if (source[j] === "}") depth--
+      j++
+    }
+    const content = source.slice(open + 1, depth === 0 ? j - 1 : j)
+    const head = source.slice(i, open).trim()
+    i = j
+    if (containers.test(head)) rules.push(...styleRules(content))
+    else if (head && !head.startsWith("@")) rules.push({ selectors: head.split(",").map((s) => s.trim()), body: stripBlocks(content) })
+  }
+  return rules
+}
+
 export function readTheme(css: string): Theme {
   const light: Tokens = {}
   const dark: Tokens = {}
+  const glass: Tokens = {}
   const bands: Record<Band, Tokens> = {}
-  const source = css.replace(/\/\*[\s\S]*?\*\//g, "")
-  for (const [, head = "", body = ""] of source.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
-    const parts = head.split(";")
-    const selectors = (parts[parts.length - 1] ?? "").split(",").map((s) => s.trim())
-    const isRoot = selectors.includes(":root")
-    const isDark = selectors.includes(".dark")
-    const band = selectors.find((s) => /^\.band-[\w-]+$/.test(s))?.slice(1)
-    const targets: Tokens[] = []
-    if (isRoot) targets.push(light)
-    if (isRoot || isDark) targets.push(dark)
-    if (band) targets.push((bands[band] ??= {}))
-    if (targets.length) applyDecls(body, targets)
+  for (const { selectors, body } of styleRules(css)) {
+    const targets = new Set<Tokens>()
+    for (const selector of selectors) {
+      if (selector === ":root") {
+        targets.add(light).add(dark).add(glass)
+      } else if (selector === ".light") {
+        targets.add(light)
+      } else if (selector === ".dark" || selector === ":root.dark") {
+        targets.add(dark).add(glass)
+      } else if (selector === '[data-variant="glass-dark"]') {
+        targets.add(glass)
+      } else if (/^\.band-[\w-]+$/.test(selector)) {
+        targets.add((bands[selector.slice(1)] ??= {}))
+      }
+    }
+    if (targets.size) applyDecls(body, [...targets])
   }
-  return { light, dark, bands }
+  return { light, dark, glass, bands }
 }
 
 export function inBand(theme: Theme, mode: Mode, band: Band): Tokens {
@@ -161,7 +208,7 @@ export function color(tokens: Tokens, name: string): Color {
   return parsed
 }
 
-type Pair = {
+export type Pair = {
   group: "Text" | "Oxide" | "Colors" | "Code" | "Lines"
   label: string
   fg: string
@@ -206,11 +253,18 @@ export const pairs: Pair[] = [
   ),
 ]
 
+export const kitPairs: Pair[] = [
+  { group: "Colors", label: "Error fill text (kit)", fg: "error-foreground", bg: "error", min: 4.5 },
+  { group: "Colors", label: "Success fill text (kit)", fg: "success-foreground", bg: "success", min: 4.5 },
+  { group: "Colors", label: "Warning fill text (kit)", fg: "warning-foreground", bg: "warning", min: 4.5 },
+  { group: "Colors", label: "Info fill text (kit)", fg: "info-foreground", bg: "info", min: 4.5 },
+]
+
 export type Result = Pair & { ratio: Record<Mode, number>; pass: boolean }
 
-export function measure(css: string): Result[] {
+export function measure(css: string, list: readonly Pair[] = pairs): Result[] {
   const theme = readTheme(css)
-  return pairs.map((pair) => {
+  return list.map((pair) => {
     const ratio = {} as Record<Mode, number>
     for (const mode of ["dark", "light"] as const) {
       const tokens = theme[mode]
@@ -223,4 +277,58 @@ export function measure(css: string): Result[] {
     }
     return { ...pair, ratio, pass: ratio.dark >= pair.min && ratio.light >= pair.min }
   })
+}
+
+const colorFunction = /^(?:color-mix|oklch|oklab|lch|lab|rgb|rgba|hsl|hsla)\(/
+
+const isColor = (tokens: Tokens, name: string): boolean => {
+  try {
+    const value = resolve(tokens, name)
+    return parseColor(value) !== null || colorFunction.test(value)
+  } catch {
+    return false
+  }
+}
+
+function declaredBy(rules: Rule[], selector: string): Set<string> {
+  const names = new Set<string>()
+  for (const rule of rules) {
+    if (!rule.selectors.includes(selector)) continue
+    for (const decl of rule.body.split(";")) {
+      const name = decl.match(/^\s*(--[\w-]+)\s*:/)?.[1]
+      if (name) names.add(name)
+    }
+  }
+  return names
+}
+
+const squish = (value: string) => value.replace(/\s+/g, " ").trim()
+
+export function themeParity(css: string, allow: readonly string[] = ["--elevation-overlay"]): string[] {
+  const rules = styleRules(css)
+  const theme = readTheme(css)
+  const scopes: [string, Set<string>][] = [
+    [".light", declaredBy(rules, ".light")],
+    [".dark", declaredBy(rules, ".dark")],
+    ['[data-variant="glass-dark"]', declaredBy(rules, '[data-variant="glass-dark"]')],
+  ]
+  const problems: string[] = []
+  for (const [name, raw] of Object.entries(theme.dark)) {
+    const dark = squish(raw)
+    const lightValue = theme.light[name]
+    if (lightValue === undefined) {
+      problems.push(`${name} is set for dark but never for light`)
+    } else if (squish(lightValue) !== dark) {
+      const light = squish(lightValue)
+      const bothColors = isColor(theme.light, name) && isColor(theme.dark, name)
+      if (!allow.includes(name) && !bothColors) {
+        problems.push(`${name} differs between light (${light}) and dark (${dark}); only colors may change with the theme`)
+      }
+      const missing = scopes.filter(([, declared]) => !declared.has(name)).map(([label]) => label)
+      if (missing.length) problems.push(`${name} changes with the theme but is not declared under ${missing.join(", ")}`)
+    }
+    const glass = theme.glass[name]
+    if (glass === undefined || squish(glass) !== dark) problems.push(`${name} differs between dark and glass-dark`)
+  }
+  return [...new Set(problems)].sort()
 }

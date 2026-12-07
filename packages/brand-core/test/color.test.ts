@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { color, contrast, hues, hueUses, inBand, measure, over, parseColor, readTheme, resolve, svgPaint, toHex } from "../src/color"
+import { color, contrast, hues, hueUses, inBand, kitPairs, measure, over, parseColor, readTheme, resolve, svgPaint, themeParity, toHex } from "../src/color"
 
 const must = <T>(value: T | null | undefined): T => {
   if (value == null) throw new Error("Missing test value")
@@ -68,6 +68,27 @@ describe("readTheme", () => {
     expect(tokens.light["--skipped"]).toBeUndefined()
   })
 
+  it("reads rules nested in @layer, and skips @theme blocks", () => {
+    const tokens = readTheme(`
+      @layer base { :root { --a: 1 } .dark { --a: 2 } }
+      @theme inline { --x: 1 }
+    `)
+    expect(tokens.light["--a"]).toBe("1")
+    expect(tokens.dark["--a"]).toBe("2")
+    expect(tokens.light["--x"]).toBeUndefined()
+    expect(tokens.dark["--x"]).toBeUndefined()
+  })
+
+  it(".light feeds light, .dark feeds dark and glass, and glass-dark overrides glass", () => {
+    const tokens = readTheme(".light { --a: 1 } .dark { --a: 2 }")
+    expect(tokens.light["--a"]).toBe("1")
+    expect(tokens.dark["--a"]).toBe("2")
+    expect(tokens.glass["--a"]).toBe("2")
+    const glass = readTheme(`.light { --a: 1 } .dark { --a: 2 } [data-variant="glass-dark"] { --a: 3 }`)
+    expect(glass.glass["--a"]).toBe("3")
+    expect(glass.dark["--a"]).toBe("2")
+  })
+
   it("resolve follows var() references, and refuses missing and circular ones", () => {
     const tokens = readTheme(css)
     expect(resolve(tokens.light, "--b")).toBe("one")
@@ -95,6 +116,32 @@ describe("readTheme", () => {
     expect(veil.rgb).toEqual(ink.rgb)
     expect(veil.alpha).toBeCloseTo(0.5, 5)
     expect(() => color(tokens, "gone")).toThrow()
+  })
+})
+
+describe("themeParity", () => {
+  it("flags a non-color token that differs between light and dark", () => {
+    const problems = themeParity(':root, .light { --font-weight-normal: 450 } .dark, [data-variant="glass-dark"] { --font-weight-normal: 400 }')
+    expect(problems.some((p) => p.includes("--font-weight-normal differs between light"))).toBe(true)
+  })
+
+  it("accepts colors that differ, when every scope declares them", () => {
+    expect(themeParity(':root, .light { --bg: oklch(1 0 0) } .dark, [data-variant="glass-dark"] { --bg: oklch(0.145 0 0) }')).toEqual([])
+  })
+
+  it("flags a color that is only declared under :root and .dark", () => {
+    const problems = themeParity(":root { --bg: oklch(1 0 0) } .dark { --bg: oklch(0.1 0 0) }")
+    expect(problems.some((p) => p.includes('--bg changes with the theme but is not declared under .light, [data-variant="glass-dark"]'))).toBe(true)
+  })
+})
+
+describe("kit status pairs", () => {
+  it("measure takes a pair list, and measures the kit's status pairs", () => {
+    const css = `
+      :root { --background: oklch(1 0 0); --error: oklch(0.5 0.2 25); --error-foreground: oklch(1 0 0); --success: oklch(0.5 0.2 150); --success-foreground: oklch(1 0 0); --warning: oklch(0.8 0.15 80); --warning-foreground: oklch(0.2 0 0); --info: oklch(0.5 0.15 250); --info-foreground: oklch(1 0 0) }
+      .dark { --background: oklch(0.145 0 0); --error: oklch(0.6 0.2 25); --error-foreground: oklch(1 0 0); --success: oklch(0.6 0.2 150); --success-foreground: oklch(1 0 0); --warning: oklch(0.8 0.15 80); --warning-foreground: oklch(0.2 0 0); --info: oklch(0.6 0.15 250); --info-foreground: oklch(1 0 0) }
+    `
+    expect(measure(css, kitPairs)).toHaveLength(4)
   })
 })
 

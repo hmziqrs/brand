@@ -1,5 +1,5 @@
 <script lang="ts">
-	import "@fontsource/doto";
+	import "@fontsource/doto/600.css";
 	import type { Snippet } from "svelte";
 	import type { CatalogSectionProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";

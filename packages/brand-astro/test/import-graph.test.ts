@@ -41,4 +41,19 @@ describe("brandGraph", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("resolves aliases inside files reached only through the queue", () => {
+    const root = mkdtempSync(join(tmpdir(), "brand-queue-"));
+    try {
+      const src = join(root, "src");
+      mkdirSync(src);
+      const entry = join(root, "entry.ts");
+      writeFileSync(entry, 'import Rings from "$brand/components/rings.astro";\nexport default Rings;\n');
+      const aliases = brandAliases({ root, vite: { $brand: kitSrc } });
+      const { files } = brandGraph({ root, srcDir: src, aliases, roots: [entry] });
+      expect([...files].some((f: string) => f.endsWith(join("components", "rings.astro")))).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

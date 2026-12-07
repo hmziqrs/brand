@@ -36,7 +36,7 @@ const facts = (s: TopicShelf) => `${s.count === 1 ? t.post : t.posts}${s.minutes
             <Tag tone={toneOf(s)}>{site.topicLabel(s.topic)}</Tag>
           </span>
           <span class="mt-auto flex items-baseline gap-3">
-            <span class:list={["font-medium text-foreground", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
+            <span class:list={["font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
             <span class="text-sm text-muted-foreground">{facts(s)}</span>
           </span>
           {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>}
@@ -50,7 +50,7 @@ const facts = (s: TopicShelf) => `${s.count === 1 ? t.post : t.posts}${s.minutes
             </span>
           </span>
           <span class="mt-auto flex items-baseline gap-3">
-            <span class:list={["font-medium text-foreground", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
+            <span class:list={["font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
             <span class="text-sm text-muted-foreground">{facts(s)}</span>
           </span>
           {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>}

@@ -8,8 +8,7 @@
 	import { SIGNATURE_CLASS } from "@hmziq/brand-core/logo";
 	import { brandSite } from "$brand/site.js";
 	import { footerCredit, footerLink } from "./footer-ui.js";
-	import { Button } from "$brand/ui/button/index.js";
-	import { Input } from "$brand/ui/input/index.js";
+	import NewsletterForm from "./newsletter-form.svelte";
 	import Container from "$brand/blocks/site/container.svelte";
 	import DiagonalHatch from "./diagonal-hatch.svelte";
 	import FooterColumns from "./footer-columns.svelte";
@@ -100,13 +99,7 @@
 						{#if calm && maker}<span class="text-[0.8em] text-muted-foreground">{maker}</span>{/if}
 					</a>
 					{#if lede}<p class={cn(typeRole.body, "text-sm text-muted-foreground")}>{lede}</p>{/if}
-					{#if form}
-						<form class="flex max-w-sm gap-2" action={form.action} method={form.method ?? "get"}>
-							<label for={`${wordmark}-footer-email`} class="sr-only">{t.newsletter.label}</label>
-							<Input id={`${wordmark}-footer-email`} name={form.rename?.email ?? "email"} type="email" required placeholder={t.newsletter.placeholder} autocomplete="email" />
-							<Button type="submit" variant="outline">{t.newsletter.submit}</Button>
-						</form>
-					{/if}
+					{#if form}<NewsletterForm config={form} variant="inline" uid={`${config.id}-footer-newsletter`} />{/if}
 					{#if form && (note || rss)}
 						<p class="text-sm text-muted-foreground">
 							{note}

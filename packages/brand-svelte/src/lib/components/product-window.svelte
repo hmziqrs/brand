@@ -24,7 +24,7 @@
 			<span aria-hidden="true" class="flex gap-2">
 				<i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow-fill"></i><i class="size-3 rounded-full bg-green"></i>
 			</span>
-			<span class="absolute inset-x-24 truncate text-center font-mono text-sm text-foreground/70">{title}</span>
+			<span class="absolute inset-x-24 truncate text-center text-sm text-foreground/70">{title}</span>
 			{#if live}
 				<span class={cn("ml-auto flex items-center gap-2", type.small)}><span class="size-2 rounded-full bg-primary animate-pulse motion-reduce:animate-none"></span>Live</span>
 			{/if}

@@ -7,3 +7,4 @@
 		transform: translateY(-2px);
 	}
 </style>
+<button type="button" class="data-active:font-medium hover:px-4">no</button>

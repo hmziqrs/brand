@@ -40,17 +40,19 @@
 }
 
 :root,
-.dark {
+.light,
+.dark,
+[data-variant="glass-dark"] {
   --primary-accent: var(--primary-ink);
   --secondary-accent: var(--foreground);
   --error: var(--destructive);
   --outline: var(--ring);
   --sidebar-background: var(--sidebar);
   --sidebar-outline: var(--sidebar-ring);
-  --error-foreground: var(--primary-foreground);
-  --success-foreground: var(--primary-foreground);
-  --warning-foreground: var(--primary-foreground);
-  --info-foreground: var(--primary-foreground);
+  --error-foreground: var(--background);
+  --success-foreground: var(--background);
+  --warning-foreground: var(--background);
+  --info-foreground: var(--background);
 }
 
 @layer base {
@@ -58,9 +60,6 @@
     @apply border-border outline-outline/50;
   }
   body {
-    @apply bg-background text-foreground scheme-light dark:scheme-dark;
-  }
-  button {
-    @apply cursor-pointer;
+    @apply bg-background text-foreground;
   }
 }

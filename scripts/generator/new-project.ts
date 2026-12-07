@@ -205,7 +205,7 @@ function wireKit(): void {
     ]);
     rewrite(join(dest, "src/app.css"), [[/^@source "\.\.\/\.\.\/\.\.\/packages\/brand-svelte\/src";$/m, '@source "./lib/brand";']]);
     rewrite(join(dest, "src/lib/example.ts"), [[/(export const site = \{\s*name: )'[^']*'/, "$1'" + name + "'"]]);
-    rewrite(join(dest, "src/lib/site-frame.svelte"), [[/© 2026 example ·/, "© 2026 {site.name} ·"]]);
+    rewrite(join(dest, "src/lib/site-frame.svelte"), [[/© 2026 example\./, "© 2026 {site.name}."]]);
     return;
   }
   const pkgPath = join(dest, "package.json");

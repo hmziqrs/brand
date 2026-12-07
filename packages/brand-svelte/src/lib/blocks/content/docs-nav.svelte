@@ -28,7 +28,7 @@
 							<a
 								href={go(p.key)}
 								aria-current={p.key === current ? "page" : undefined}
-								class="-ml-px flex border-l border-transparent py-2 pl-4 text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:font-medium aria-[current=page]:text-foreground motion-reduce:transition-none"
+								class="-ml-px flex border-l border-transparent py-2 pl-4 text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground motion-reduce:transition-none"
 							>
 								{p.title}
 							</a>

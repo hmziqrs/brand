@@ -72,13 +72,13 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     inline ? (
       <div class="flex gap-2">
         <label for={`${uid}-email`} class="sr-only">{label}</label>
-        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={t.placeholder} autocomplete="email" class="min-w-0 flex-1" />
+        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={t.placeholder} autocomplete="email" class="min-w-0 flex-1 text-base md:text-sm" />
         <Button type="submit" variant="outline" data-newsletter-submit>{submit}</Button>
       </div>
     ) : (
       <div class="flex flex-col gap-2">
         <label for={`${uid}-email`} class="text-sm font-medium text-foreground">{label}</label>
-        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={t.placeholder} autocomplete="email" class="h-10" />
+        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={t.placeholder} autocomplete="email" class="h-10 text-base md:text-sm" />
       </div>
     )
   }

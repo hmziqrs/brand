@@ -123,7 +123,7 @@
 {/snippet}
 
 {#snippet descriptionLine()}
-	<p class="text-sm/relaxed text-muted-foreground">
+	<p class="text-sm text-muted-foreground">
 		{#if description}{#if typeof description === "string"}{description}{:else}{@render description()}{/if}{:else}{d.description}{/if}
 	</p>
 {/snippet}

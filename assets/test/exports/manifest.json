@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "3a16d8fe8b5c1ec586d3751aa3aef5bfc8136705d19a7927cd1ebb4d897396bd",
+  "digest": "9191f3aa93be0acadca8d0c2324c73c55978ba9a944d668ea4f1c5d2791d6616",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -64,7 +64,7 @@
     },
     {
       "path": "packages/brand-core/src/color.ts",
-      "sha256": "1c81bd09984ebab5878c657f0b94e123c4026fa3d8861410a31850d18a97f207"
+      "sha256": "98f00d13b8975ffd0cab02abedef14589eb34c05dd3f4abfa1912eef3d3db1c3"
     },
     {
       "path": "packages/brand-core/src/logo.ts",
@@ -192,11 +192,11 @@
     },
     {
       "path": "packages/brand-core/theme.css",
-      "sha256": "ab4754c35ec0a224cb52460d391128a2e136457234602173042e7f573e84414e"
+      "sha256": "cc6f919979482b5891192d076351e8543549c55fa8ba37628b3b6d1f0d3fd427"
     },
     {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "91fde0a25e5bb3d3f18ddaa693de68fbce3ddad4d3ceb77f89bd82057d5e03d9"
+      "sha256": "17597c56238725317cf60aa47409b4047222c99fb1fa7c8bfe55edc5008e7bcf"
     },
     {
       "path": "scripts/assets/render-assets.ts",

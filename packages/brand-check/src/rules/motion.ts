@@ -3,26 +3,58 @@ const interaction = /(^|-)(hover|active|focus|focus-visible|focus-within|pressed
 const movement = /^-?(translate|scale|rotate)-/
 const interactionPseudo = /:(hover|active|focus|focus-visible|focus-within)\b/i
 const cssMovement = /transform\s*:\s*[^;}]*\b(?:translate|scale|rotate)/i
+const cssStandalone = /(?:^|[;{\s])(?:translate|scale|rotate)\s*:[^;}]*/i
+const cssWeight = /(?:^|[;{\s])font-weight\s*:[^;}]*/i
+const weight = /^font-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/
+const stateVariant = /^(?:dark|light|open|checked)$/
+const dataVariant = /^(?:group-|peer-)?(?:data|aria)-/
+const boxes = [
+  /^(?:p|px|py|ps|pe|pt|pr|pb|pl|gap|gap-x|gap-y)-/,
+  /^border(?:-[xytrblse])?(?:-\d+)?$/,
+  /^text-(?:xs|sm|base|lg|xl|[2-9]xl|code|body|lede|section|headline|title|figure|display)$/,
+  /^(?:leading|tracking)-/,
+]
 
 export const message = "moves on hover, press or focus; feedback is color only"
+export const shiftMessage = "changes size on hover, press, focus or state; feedback is color only"
+const cssShifts: [RegExp, string][] = [
+  [cssMovement, message],
+  [cssStandalone, message],
+  [cssWeight, shiftMessage],
+]
 
-const tokens = (line: string): { utility: string; variants: string[] }[] =>
+const tokens = (line: string): { token: string; utility: string; variants: string[] }[] =>
   line
     .split(/[\s"'`{}(),]+/)
-    .map((token) => token.split(":"))
-    .filter((parts) => parts.length >= 2)
-    .map((parts) => ({ utility: parts.at(-1) as string, variants: parts.slice(0, -1) }))
+    .map((token) => ({ token, parts: token.split(":") }))
+    .filter(({ parts }) => parts.length >= 2)
+    .map(({ token, parts }) => ({ token, utility: parts.at(-1) as string, variants: parts.slice(0, -1).map((v) => v.replace(/\/.*/, "")) }))
 
 function utilities(file: string, source: string): Finding[] {
   const found: Finding[] = []
   source.split("\n").forEach((line, i) => {
-    for (const { utility, variants } of tokens(line)) {
-      if (movement.test(utility) && variants.some((v) => interaction.test(v))) {
+    for (const { token, utility, variants } of tokens(line)) {
+      const bare = utility.replace(/^!/, "").replace(/!$/, "")
+      const interactive = variants.some((v) => interaction.test(v))
+      const stateful = variants.some((v) => interactive || stateVariant.test(v) || dataVariant.test(v))
+      if (movement.test(utility) && interactive) {
         found.push({ rule: "motion", file, line: i + 1, message, snippet: utility })
+      }
+      if ((weight.test(bare) && stateful) || (boxes.some((re) => re.test(bare)) && interactive)) {
+        found.push({ rule: "motion", file, line: i + 1, message: shiftMessage, snippet: token })
       }
     }
   })
   return found
+}
+
+function cssHits(file: string, source: string, start: number, rule: RegExpMatchArray): Finding[] {
+  return cssShifts.flatMap(([pattern, msg]) => {
+    const hit = (rule[2] ?? "").match(pattern)
+    if (!hit) return []
+    const at = start + (rule.index ?? 0) + rule[0].indexOf(hit[0])
+    return [{ rule: "motion" as const, file, line: source.slice(0, at).split("\n").length, message: msg, snippet: hit[0] }]
+  })
 }
 
 function css(file: string, source: string): Finding[] {
@@ -38,10 +70,7 @@ function css(file: string, source: string): Finding[] {
     const text = source.slice(start, end)
     for (const rule of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
       if (!interactionPseudo.test(rule[1] ?? "")) continue
-      const move = (rule[2] ?? "").match(cssMovement)
-      if (!move) continue
-      const at = start + (rule.index ?? 0) + rule[0].indexOf(move[0])
-      found.push({ rule: "motion", file, line: source.slice(0, at).split("\n").length, message, snippet: move[0] })
+      found.push(...cssHits(file, source, start, rule))
     }
   }
   return found

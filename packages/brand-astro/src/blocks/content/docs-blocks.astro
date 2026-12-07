@@ -94,7 +94,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
           <CheckList items={b.items} />
         </div>
       );
-    if (b.kind === "quote") return <blockquote class="border-l-2 border-primary pl-4" set:html={html(b.html)} />;
+    if (b.kind === "quote") return <blockquote data-slot="docs-quote" class="border-l-2 border-primary pl-4" set:html={html(b.html)} />;
     if (b.kind === "hr") return <hr class="my-2 border-border" />;
     return null;
   })

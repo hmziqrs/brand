@@ -67,9 +67,9 @@
 			{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 		</svelte:element>
 		{#if lede}
-			<p class="text-sm/relaxed text-muted-foreground">{lede}</p>
+			<p class="text-sm text-muted-foreground">{lede}</p>
 		{:else if description}
-			<p class="text-sm/relaxed text-muted-foreground">
+			<p class="text-sm text-muted-foreground">
 				{#if typeof description === "string"}{description}{:else}{@render description()}{/if}
 			</p>
 		{/if}

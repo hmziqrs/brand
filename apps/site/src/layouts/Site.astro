@@ -24,14 +24,14 @@ const next = [
 ].filter((n) => n.href !== path);
 ---
 
-<html lang={site.lang} class="dark">
+<html lang={site.lang} class={site.theme.default === "light" ? undefined : "dark"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SiteHead title={title} description={description} noindex={noindex} />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
-  <body class="bg-background text-foreground">
+  <body>
     <NavBar rowClass="h-16" class="fixed inset-x-0 top-0 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150" />
 
     <main class="pt-16"><slot /></main>
@@ -53,3 +53,9 @@ const next = [
     <SiteFooter />
   </body>
 </html>
+
+<style is:global>
+  :root {
+    --nav-h: 4rem;
+  }
+</style>

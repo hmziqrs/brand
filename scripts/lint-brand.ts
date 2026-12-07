@@ -34,25 +34,25 @@ const source = /^(packages|boilerplates|apps)\/[^/]+\/src\/.+\.(ts|js|mjs|svelte
 const lockfiles = new Set(["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb"]);
 
 const checks = {
-  colors: { why: "colors that don't come from the theme", paths: roots.kit, scan: () => scan(roots.kit, ["colors"], exempt.colors), examples: examples("colors", ["colors"]) },
+  colors: { why: "colors that don't come from the theme", paths: roots.colors, scan: () => scan(roots.colors, ["colors"], exempt.colors), examples: examples("colors", ["colors"]) },
   motion: { why: "movement on hover, press or focus; feedback is color-only", paths: roots.motion, scan: () => scan(roots.motion, ["motion"]), examples: examples("motion", ["motion"]) },
   labels: {
     why: "mono or spaced-out uppercase labels; use type.label, type.kicker or type.small",
-    paths: roots.kit,
-    scan: () => scan(roots.kit, ["labels"], exempt.labels),
+    paths: roots.labels,
+    scan: () => scan(roots.labels, ["labels"], exempt.labels),
     examples: [...examples("labels", ["labels"]), ...pages("labels", ["labels"]), ...pages("above-h1", ["above-h1"])],
   },
   scale: {
     why: "off the token set (spacing, type, radius, shadow)",
     paths: roots.scale,
     scan: async () => [...(await scan(roots.scale, ["scale"], exempt.scale)), ...(await scan(roots.scale, ["scale-names"], exempt.scaleNames))],
-    examples: [],
+    examples: ["scale-failing.css", "scale-passing.css"].map((file): Example => ({ kind: "source", file, rules: ["scale"] })),
   },
   classes: {
     why: "classes Tailwind generates nothing for",
     paths: [...classScans.flatMap(([path, sheet]) => [path, sheet].flat()), ...defines],
     scan: async () => {
-      const found = await Promise.all(classScans.map(async ([path, stylesheet]) => (await checkSource([at(path)], { rules: ["classes"], stylesheet, defines, cwd: root })).map(line)));
+      const found = await Promise.all(classScans.map(async ([path, stylesheet, scanDefines]) => (await checkSource([at(path)], { rules: ["classes"], stylesheet, defines: scanDefines, cwd: root })).map(line)));
       return [...new Set(found.flat())];
     },
     examples: [],

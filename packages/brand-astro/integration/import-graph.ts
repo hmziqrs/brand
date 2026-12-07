@@ -140,12 +140,12 @@ function addSpecifiers(file: string, brandTarget: string, aliases: readonly Bran
   }
 }
 
-function drainQueue(queue: string[], brandTarget: string, add: (target: string) => void) {
+function drainQueue(queue: string[], brandTarget: string, aliases: readonly BrandAlias[], add: (target: string) => void) {
   while (queue.length) {
     const file = queue.pop() as string;
     if (!CODE.has(extname(file)) || !existsSync(file)) continue;
     for (const spec of specifiersOf(readFileSync(file, "utf8"))) {
-      const target = resolveSpecifier(spec, file, brandTarget);
+      const target = resolveSpecifier(spec, file, brandTarget, aliases);
       if (target && inLibrary(target)) add(target);
     }
   }
@@ -174,7 +174,7 @@ export function brandGraph({ root, srcDir, extra = [], roots = [], aliases = [] 
   for (const file of extra) add(resolve(root, file));
   for (const file of roots) queue.push(file);
 
-  drainQueue(queue, brandTarget, add);
+  drainQueue(queue, brandTarget, aliases, add);
   for (const file of files) if (!SOURCE.has(extname(file)) && !extra.includes(file)) files.delete(file);
   return { files, siteFiles };
 }

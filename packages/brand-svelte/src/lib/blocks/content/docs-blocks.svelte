@@ -74,7 +74,7 @@
 		{:else if b.kind === "install"}
 			<InstallBlock commands={b.commands} items={b.items} />
 		{:else if b.kind === "quote"}
-			<blockquote class="border-l-2 border-primary pl-4">{@html html(b.html)}</blockquote>
+			<blockquote data-slot="docs-quote" class="border-l-2 border-primary pl-4">{@html html(b.html)}</blockquote>
 		{:else if b.kind === "hr"}
 			<hr class="my-2 border-border" />
 		{/if}

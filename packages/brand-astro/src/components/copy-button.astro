@@ -17,8 +17,10 @@ const { text, label, copy = site.strings.code.copy, copied = site.strings.code.c
   label ? (
     <Button data-slot="copy-button" data-copy-text={text} variant="outline" size="sm" class={cn("shrink-0", className)}>
       <CopyIcons />
-      <span class="group-data-[copied]/button:hidden">{label}</span>
-      <span class="hidden group-data-[copied]/button:block">{copied}</span>
+      <span class="grid">
+        <span class="col-start-1 row-start-1 group-data-[copied]/button:invisible">{label}</span>
+        <span class="invisible col-start-1 row-start-1 group-data-[copied]/button:visible">{copied}</span>
+      </span>
     </Button>
   ) : (
     <Tooltip.Root>

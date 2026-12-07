@@ -260,7 +260,7 @@
 	{#if inline}
 		<div class="flex gap-2">
 			<label for={`${uid}-email`} class="sr-only">{label}</label>
-			<Input id={`${uid}-email`} name={field} type="email" required {value} placeholder={t.placeholder} autocomplete="email" class="h-9 min-w-0 flex-1 px-2 text-sm" />
+			<Input id={`${uid}-email`} name={field} type="email" required {value} placeholder={t.placeholder} autocomplete="email" class="h-9 min-w-0 flex-1 px-2 text-base md:text-sm" />
 			<Button type="submit" variant="outline" data-newsletter-submit>{submit}</Button>
 		</div>
 	{:else}

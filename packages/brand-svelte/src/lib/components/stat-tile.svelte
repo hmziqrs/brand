@@ -1,5 +1,5 @@
 <script lang="ts">
-	import "@fontsource/doto";
+	import "@fontsource/doto/600.css";
 	import { cn } from "$brand/utils.js";
 	import type { StatTileProps } from "@hmziq/brand-core/props";
 	import CornerRings from "./corner-rings.svelte";

@@ -5,7 +5,7 @@
 	import type { HTMLButtonAttributes } from "svelte/elements";
 	import type { ThemeToggleProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
-	import { brandStrings } from "$brand/site.js";
+	import { brandSite, brandStrings } from "$brand/site.js";
 
 	const t = brandStrings().theme;
 
@@ -19,7 +19,7 @@
 
 	let { onchange, label = t.toggle, toLight, toDark, class: className, ...rest }: Props = $props();
 
-	let dark = $state(true);
+	let dark = $state(brandSite().theme.default !== "light");
 
 	const name = $derived(toLight === undefined && toDark === undefined ? label : dark ? (toLight ?? t.toLight) : (toDark ?? t.toDark));
 
@@ -46,5 +46,6 @@
 	class={cn("inline-grid size-9 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-5", className)}
 	{...rest}
 >
-	{#if dark}<Sun class="lucide" />{:else}<Moon class="lucide" />{/if}
+	<Sun class="lucide hidden dark:block" aria-hidden="true" />
+	<Moon class="lucide block dark:hidden" aria-hidden="true" />
 </button>

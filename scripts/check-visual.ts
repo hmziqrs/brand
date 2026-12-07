@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 
 type Fixture = { props?: Record<string, unknown>; skip?: string; visual?: false };
 type Theme = "dark" | "light";
+type Box = { x: number; y: number; width: number; height: number };
+type Shot = { image: PNG; boxes: Record<string, Box> };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(root, "compare/visual");
@@ -15,9 +17,9 @@ const fixtures: Record<string, Fixture> = JSON.parse(readFileSync(join(root, "pa
 const SVELTE = process.env.SVELTE_URL ?? "http://localhost:5173";
 const ASTRO = process.env.ASTRO_URL ?? "http://localhost:4322";
 const themes: Theme[] = ["light", "dark"];
-const widths = [360, 1280];
+const widths = [360, 768, 1024, 1280];
 const THRESHOLD = 0.2;
-const MAX_RATIO = 0.02;
+const MAX_RATIO = Number(process.env.VISUAL_MAX_RATIO ?? 0.02);
 
 const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
@@ -69,8 +71,10 @@ function visualUrl(base: string, name: string): string {
   return `${base}/kit/visual/${encodeURIComponent(name)}`;
 }
 
-async function capture(browser: Browser, url: string, width: number): Promise<Record<Theme, PNG | null>> {
-  const shots: Record<Theme, PNG | null> = { light: null, dark: null };
+const fontsReady = (page: Page): Promise<void> => page.evaluate(() => document.fonts.ready.then(() => undefined));
+
+async function capture(browser: Browser, url: string, width: number): Promise<Record<Theme, Shot | null>> {
+  const shots: Record<Theme, Shot | null> = { light: null, dark: null };
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
   try {
     const page: Page = await context.newPage();
@@ -81,19 +85,69 @@ async function capture(browser: Browser, url: string, width: number): Promise<Re
     await page.addStyleTag({ content: "astro-dev-toolbar, vite-error-overlay { display: none !important; }" });
     await page.waitForLoadState("networkidle", { timeout: 3000 }).catch(() => undefined);
     await page.waitForTimeout(300);
+    await fontsReady(page);
     for (const theme of themes) {
       await page.emulateMedia({ colorScheme: theme });
-      await page.evaluate((dark: boolean) => {
-        document.documentElement.classList.toggle("dark", dark);
-        document.documentElement.classList.toggle("light", !dark);
-      }, theme === "dark");
+      await page.evaluate((mode: Theme) => {
+        const runtime = (window as Window & { __brandTheme?: unknown }).__brandTheme;
+        if (runtime) {
+          document.dispatchEvent(new CustomEvent("brand:theme-set", { detail: { mode } }));
+          return;
+        }
+        const html = document.documentElement;
+        html.classList.toggle("dark", mode === "dark");
+        html.classList.remove("light");
+        html.style.colorScheme = mode;
+      }, theme);
       await page.waitForTimeout(150);
-      shots[theme] = await page.locator("[data-visual]").first().screenshot({ animations: "disabled" }).then((buffer) => PNG.sync.read(buffer), () => null);
+      await fontsReady(page);
+      const boxes = await page.evaluate(() => {
+        const host = document.querySelector("[data-visual]");
+        const out: Record<string, { x: number; y: number; width: number; height: number }> = {};
+        if (!host) return out;
+        const origin = host.getBoundingClientRect();
+        const walk = (el: Element, path: string): void => {
+          const r = el.getBoundingClientRect();
+          out[path] = { x: r.x - origin.x, y: r.y - origin.y, width: r.width, height: r.height };
+          Array.from(el.children).forEach((child, i) => walk(child, `${path}/${child.tagName.toLowerCase()}[${i}]`));
+        };
+        walk(host, "root");
+        return out;
+      });
+      const image = await page.locator("[data-visual]").first().screenshot({ animations: "disabled" }).then((buffer) => PNG.sync.read(buffer), () => null);
+      shots[theme] = image ? { image, boxes } : null;
     }
     return shots;
   } finally {
     await context.close();
   }
+}
+
+const SHIFT_PX = 1;
+
+function shifts(light: Record<string, Box>, dark: Record<string, Box>): string[] {
+  const out: string[] = [];
+  for (const [path, a] of Object.entries(light)) {
+    const b = dark[path];
+    if (!b) { out.push(`${path} missing in dark`); continue; }
+    const delta = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.width - b.width), Math.abs(a.height - b.height));
+    if (delta > SHIFT_PX) out.push(`${path} light ${a.width.toFixed(1)}x${a.height.toFixed(1)}@${a.x.toFixed(1)},${a.y.toFixed(1)} dark ${b.width.toFixed(1)}x${b.height.toFixed(1)}@${b.x.toFixed(1)},${b.y.toFixed(1)}`);
+  }
+  for (const path of Object.keys(dark)) if (!light[path]) out.push(`${path} missing in light`);
+  return out;
+}
+
+function reportShifts(name: string, width: number, kits: [string, Record<Theme, Shot | null>][], cells: string[], lines: string[]): boolean {
+  let drift = false;
+  for (const [kit, kitShots] of kits) {
+    if (!kitShots.light || !kitShots.dark) continue;
+    const found = shifts(kitShots.light.boxes, kitShots.dark.boxes);
+    if (!found.length) continue;
+    drift = true;
+    cells.push(`${kit}-${width} theme-shift ${found.length}`);
+    for (const entry of found.slice(0, 5)) lines.push(`shift ${name} ${kit} ${width} ${entry}`);
+  }
+  return drift;
 }
 
 function pad(image: PNG, width: number, height: number): PNG {
@@ -108,6 +162,33 @@ const browser = await launch();
 const summaries = new Map<string, string>();
 let drifted = false;
 
+function compareTheme(at: { name: string; dir: string; theme: Theme; width: number }, svelte: PNG | null, astro: PNG | null, cells: string[], lines: string[]): boolean {
+  const { name, dir, theme, width } = at;
+  const label = `${name} ${theme} ${width}`;
+  const missing = [!svelte && "svelte", !astro && "astro"].filter(Boolean);
+  if (!svelte || !astro) {
+    cells.push(`${theme}-${width} missing ${missing.join(",")}`);
+    lines.push(`drift ${label} missing ${missing.join(",")}`);
+    return true;
+  }
+  const W = Math.max(svelte.width, astro.width);
+  const H = Math.max(svelte.height, astro.height);
+  const a = pad(svelte, W, H);
+  const b = pad(astro, W, H);
+  const diff = new PNG({ width: W, height: H });
+  const count = pixelmatch(a.data, b.data, diff.data, W, H, { threshold: THRESHOLD });
+  const ratio = count / (W * H);
+  const stem = join(dir, `${theme}-${width}`);
+  writeFileSync(`${stem}-svelte.png`, PNG.sync.write(a));
+  writeFileSync(`${stem}-astro.png`, PNG.sync.write(b));
+  writeFileSync(`${stem}-diff.png`, PNG.sync.write(diff));
+  const sizeDrift = Math.abs(svelte.width - astro.width) > 1 || Math.abs(svelte.height - astro.height) > 1;
+  const status = sizeDrift || ratio > MAX_RATIO ? "drift" : "ok";
+  cells.push(`${theme}-${width} ratio=${ratio.toFixed(4)}${sizeDrift ? " size-mismatch" : ""}`);
+  lines.push(`${status} ${label} ratio=${ratio.toFixed(4)} size svelte ${svelte.width}x${svelte.height} astro ${astro.width}x${astro.height}`);
+  return status === "drift";
+}
+
 async function check(name: string): Promise<void> {
   const dir = join(OUT, kebab(name));
   mkdirSync(dir, { recursive: true });
@@ -119,32 +200,9 @@ async function check(name: string): Promise<void> {
       capture(browser, visualUrl(SVELTE, name), width).catch(() => ({ light: null, dark: null })),
       capture(browser, visualUrl(ASTRO, name), width).catch(() => ({ light: null, dark: null })),
     ]);
+    if (reportShifts(name, width, [["svelte", svelteShots], ["astro", astroShots]], cells, lines)) pieceDrift = true;
     for (const theme of themes) {
-      const label = `${name} ${theme} ${width}`;
-      const svelte = svelteShots[theme];
-      const astro = astroShots[theme];
-      const missing = [!svelte && "svelte", !astro && "astro"].filter(Boolean);
-      if (!svelte || !astro) {
-        pieceDrift = true;
-        cells.push(`${theme}-${width} missing ${missing.join(",")}`);
-        lines.push(`drift ${label} missing ${missing.join(",")}`);
-        continue;
-      }
-      const W = Math.max(svelte.width, astro.width);
-      const H = Math.max(svelte.height, astro.height);
-      const a = pad(svelte, W, H);
-      const b = pad(astro, W, H);
-      const diff = new PNG({ width: W, height: H });
-      const count = pixelmatch(a.data, b.data, diff.data, W, H, { threshold: THRESHOLD });
-      const ratio = count / (W * H);
-      const stem = join(dir, `${theme}-${width}`);
-      writeFileSync(`${stem}-svelte.png`, PNG.sync.write(a));
-      writeFileSync(`${stem}-astro.png`, PNG.sync.write(b));
-      writeFileSync(`${stem}-diff.png`, PNG.sync.write(diff));
-      const status = ratio > MAX_RATIO ? "drift" : "ok";
-      if (status === "drift") pieceDrift = true;
-      cells.push(`${theme}-${width} ratio=${ratio.toFixed(4)}`);
-      lines.push(`${status} ${label} ratio=${ratio.toFixed(4)} size svelte ${svelte.width}x${svelte.height} astro ${astro.width}x${astro.height}`);
+      if (compareTheme({ name, dir, theme, width }, svelteShots[theme]?.image ?? null, astroShots[theme]?.image ?? null, cells, lines)) pieceDrift = true;
     }
   }
   if (pieceDrift) drifted = true;

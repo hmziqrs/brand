@@ -16,3 +16,4 @@
 		border-color: var(--primary);
 	}
 </style>
+<button type="button" class="data-active:text-foreground hover:bg-muted">Save</button>

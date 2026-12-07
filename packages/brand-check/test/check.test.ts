@@ -125,6 +125,54 @@ describe("checkSource", () => {
   })
 })
 
+describe("motion and scale: state, theme and weight shifts", () => {
+  test("font weight and box utilities under state variants", async () => {
+    write(
+      "shift/a.astro",
+      [
+        '<p class="data-active:font-medium">x</p>',
+        '<p class="aria-[current=page]:font-medium">x</p>',
+        '<p class="dark:font-semibold">x</p>',
+        '<p class="group-hover/item:px-4">x</p>',
+        '<p class="hover:border-2">x</p>',
+        '<p class="hover:border-primary">x</p>',
+        '<p class="hover:bg-muted">x</p>',
+        '<p class="font-medium">x</p>',
+      ].join("\n"),
+    )
+    const found = await checkSource([join(dir, "shift")], { rules: ["motion"] })
+    expect(found.map((f) => `${f.line}:${f.snippet}`)).toEqual([
+      "1:data-active:font-medium",
+      "2:aria-[current=page]:font-medium",
+      "3:dark:font-semibold",
+      "4:group-hover/item:px-4",
+      "5:hover:border-2",
+    ])
+  })
+
+  test("css: nested interaction blocks catch scale, translate and font-weight", async () => {
+    write("shift-css/a.css", ["a { &:hover { scale: 1.05 } }", ".b:focus-visible { font-weight: 600; }", ".c:active { translate: 0 -1px; }", ".d { scale: 1.05 }"].join("\n"))
+    const found = await checkSource([join(dir, "shift-css")], { rules: ["motion"] })
+    expect(found.map((f) => `${f.line}:${f.snippet.trim()}`)).toEqual(["1:scale: 1.05", "2:font-weight: 600", "3:translate: 0 -1px"])
+  })
+
+  test("scale: weight tokens are 300, 400, 500 or 600", async () => {
+    write("weight-bad/a.css", ".a {\n  --font-weight-normal: 450;\n}")
+    write("weight-ok/a.css", ".a {\n  --font-weight-normal: 400;\n}")
+    expect((await checkSource([join(dir, "weight-bad")], { rules: ["scale"] })).map((f) => f.snippet)).toEqual(["--font-weight-normal: 450"])
+    expect(await checkSource([join(dir, "weight-ok")], { rules: ["scale"] })).toEqual([])
+  })
+
+  test("scale: a size with a line height modifier", async () => {
+    write(
+      "leading/a.astro",
+      ['<p class="text-sm/relaxed">x</p>', '<p class="text-foreground/80">x</p>', '<p class="text-sm/none">x</p>', '<p class="text-muted-foreground/70">x</p>'].join("\n"),
+    )
+    const found = await checkSource([join(dir, "leading")], { rules: ["scale"] })
+    expect(found.map((f) => `${f.line}:${f.snippet}`)).toEqual(["1:text-sm/relaxed"])
+  })
+})
+
 const page = (main: string) => `<!doctype html><html><body><header data-slot="nav-bar"><nav><a>Blog</a></nav></header><main>${main}</main></body></html>`
 
 describe("checkHtml", () => {

@@ -56,7 +56,7 @@
 		>
 			{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}
 		</svelte:element>
-		{#if lede && layout !== "split"}<p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
+		{#if lede && layout !== "split"}<p class={recipes.type.lede}>{lede}</p>{/if}
 	</div>
 	{#if (lede && layout === "split") || aside || more}
 		<div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>

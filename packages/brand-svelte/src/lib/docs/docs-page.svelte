@@ -100,7 +100,7 @@
 						class={cn(
 							"-ml-px border-l-2 py-2 pl-4 text-sm transition-colors motion-reduce:transition-none",
 							item.id === active
-								? "border-primary font-medium text-foreground"
+								? "border-primary text-foreground"
 								: "border-transparent text-muted-foreground hover:text-foreground",
 						)}
 					>

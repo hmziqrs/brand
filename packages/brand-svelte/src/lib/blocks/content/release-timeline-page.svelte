@@ -80,7 +80,7 @@
 					<PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate fold={folded} bind:open={() => opened[r.v] ?? false, (value) => (opened[r.v] = value)} {spots} full={full(r.v)} bind:spot />
 				</div>
 				{#if pic && picture}
-					<ReleasePicture tag={pic.tag} caption={pic.caption} drawing={pic.drawing} class="lg:sticky lg:top-24">
+					<ReleasePicture tag={pic.tag} caption={pic.caption} drawing={pic.drawing} class="lg:sticky lg:top-[calc(var(--nav-h,0px)+2rem)]">
 						{@render picture(r.v, box)}
 					</ReleasePicture>
 				{/if}

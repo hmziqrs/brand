@@ -1,4 +1,4 @@
-@custom-variant dark (&:is(.dark *):not(.light *));
+@custom-variant dark (&:is(.dark, .dark *, [data-variant="glass-dark"], [data-variant="glass-dark"] *):not(:where(.dark, [data-variant="glass-dark"]) .light, :where(.dark, [data-variant="glass-dark"]) .light *));
 
 :root,
 .light {
@@ -120,11 +120,13 @@
   --highlight: oklch(0.86 0.17 95);
 }
 
-:root {
+:root,
+.light {
   --elevation-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-:root.dark {
+.dark,
+[data-variant="glass-dark"] {
   --elevation-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
 }
 
@@ -156,6 +158,17 @@
   --mark-square: oklch(0.72 0.165 52);
   --line: color-mix(in oklab, var(--foreground) 22%, transparent);
   --band-orange-muted: color-mix(in oklab, var(--foreground) 12%, var(--orange));
+
+  --shadow-overlay: var(--elevation-overlay);
+  --shadow-md: var(--shadow-overlay);
+  --shadow-lg: var(--shadow-overlay);
+  --shadow-xl: var(--shadow-overlay);
+  --shadow-2xl: var(--shadow-overlay);
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 }
 
 .band-orange {
@@ -173,8 +186,6 @@
   --input: color-mix(in oklab, var(--on-orange) 45%, transparent);
   --ring: var(--on-orange);
   --line: color-mix(in oklab, var(--on-orange) 20%, transparent);
-  background-color: var(--background);
-  color: var(--foreground);
 }
 
 [data-slot="button"][data-variant="outline"]:not(:hover, [aria-expanded="true"]) {
@@ -183,14 +194,16 @@
 
 .band-gray {
   --background: var(--band);
-  background-color: var(--background);
-  color: var(--foreground);
 }
 
-.light,
-.dark {
-  background-color: var(--background);
-  color: var(--foreground);
+@layer components {
+  .band-orange,
+  .band-gray,
+  .light,
+  .dark {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
 }
 
 @utility size-glyph {
@@ -306,36 +319,35 @@
   --text-color-orange: var(--orange-ink);
 }
 
-:root,
-.light {
-  --font-weight-light: 360;
-  --font-weight-normal: 450;
-  --font-weight-medium: 600;
-  --font-weight-semibold: 680;
-}
-
-.dark,
-[data-variant="glass-dark"] {
-  --font-weight-light: 300;
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   html {
     @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :root,
+  .light {
+    color-scheme: light;
+  }
+  .dark,
+  [data-variant="glass-dark"] {
+    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground font-sans;
     font-weight: var(--font-weight-normal);
   }
   .light,
-  .dark {
+  .dark,
+  [data-variant="glass-dark"] {
     font-weight: var(--font-weight-normal);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
   :is(h1, h2, [data-display]) {
     --primary-ink: var(--primary-display);
