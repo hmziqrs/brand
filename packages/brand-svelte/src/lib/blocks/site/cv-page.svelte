@@ -35,11 +35,11 @@
 		</div>
 		<p class="-mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
 			<span class="text-base font-medium text-foreground">{x.role}</span>
-			<span class={cn('text-sm', x.now ? 'text-primary' : 'text-muted-foreground')}>{x.dates}</span>
+			<span class={cn('text-sm', x.now ? 'text-brand-ink' : 'text-muted-foreground')}>{x.dates}</span>
 		</p>
 		<ul class="mt-1 flex max-w-[52rem] flex-col gap-3 print:gap-1">
 			{#each x.lines as line (line)}
-				<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3 text-base text-foreground/90 print:text-[9.5pt]"><Marker class="-translate-y-[0.1em] text-primary" /><span>{line}</span></li>
+				<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3 text-base text-foreground/90 print:text-[9.5pt]"><Marker class="-translate-y-[0.1em] text-brand-ink" /><span>{line}</span></li>
 			{/each}
 		</ul>
 		<ul class="mt-1 flex flex-wrap gap-2" aria-label={`${x.org} stack`}>
@@ -65,7 +65,7 @@
 			<ul class="flex flex-col">
 				{#each cv.contact as c (c.id)}
 					<li>
-						<a href={c.href} target={c.id === 'email' ? undefined : '_blank'} rel="noreferrer" class="group flex items-center gap-3 border-b border-border py-3 text-base text-foreground transition-colors hover:text-primary motion-reduce:transition-none print:py-1 print:text-[9.5pt]">
+						<a href={c.href} target={c.id === 'email' ? undefined : '_blank'} rel="noreferrer" class="group flex items-center gap-3 border-b border-border py-3 text-base text-foreground transition-colors hover:text-brand-ink motion-reduce:transition-none print:py-1 print:text-[9.5pt]">
 							{#if named(c.id)}
 								<span aria-hidden="true" class="size-8 shrink-0 print:size-5"></span>
 							{:else}

@@ -80,7 +80,7 @@
 			class={cn(
 				"inline-flex h-8 cursor-pointer list-none items-center gap-2 rounded-control border px-3 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden",
 				active
-					? "rounded-r-none border-r-0 border-primary/60 bg-primary/10 text-primary hover:bg-primary/15"
+					? "rounded-r-none border-r-0 border-primary/60 bg-primary/10 text-brand-ink hover:bg-primary/15"
 					: "border-border border-dashed text-muted-foreground hover:text-foreground",
 			)}
 		>
@@ -153,7 +153,7 @@
 		<a
 			href={removeHref}
 			aria-label={`Remove ${label} filter`}
-			class="inline-flex items-center rounded-l-none rounded-r-control border border-primary/60 bg-primary/10 px-2 text-primary outline-none transition-colors hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="inline-flex items-center rounded-l-none rounded-r-control border border-primary/60 bg-primary/10 px-2 text-brand-ink outline-none transition-colors hover:bg-primary/15 focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			<X class="lucide" aria-hidden="true" />
 		</a>

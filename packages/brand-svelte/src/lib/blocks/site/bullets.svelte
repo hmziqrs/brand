@@ -10,7 +10,7 @@
 <ul class={cn("flex flex-col gap-3", className)}>
 	{#each items as item, i (i)}
 		<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">
-			<Marker class="-translate-y-[0.1em] text-primary" />
+			<Marker class="-translate-y-[0.1em] text-brand-ink" />
 			{#if typeof item === "string"}{item}{:else}<span>{@render item()}</span>{/if}
 		</li>
 	{/each}

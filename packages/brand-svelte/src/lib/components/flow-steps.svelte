@@ -70,7 +70,7 @@
 				class="relative rounded-overlay bg-background shadow-overlay ring-1 ring-foreground/10 transition-[box-shadow] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] data-hot:ring-primary data-near:ring-primary/45 motion-reduce:transition-none"
 			>
 				<header class="flex h-11 items-center gap-2 border-b border-foreground/10 px-4">
-					{#if s.icon}<s.icon class="lucide size-4 text-primary" />{/if}
+					{#if s.icon}<s.icon class="lucide size-4 text-brand-ink" />{/if}
 					<span class="text-sm font-medium text-foreground">{s.name}</span>
 					<span class="ml-auto text-xs text-foreground/80">{s.when}</span>
 				</header>

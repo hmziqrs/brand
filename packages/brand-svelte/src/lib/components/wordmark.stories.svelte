@@ -26,7 +26,7 @@
 		{ name: 'Dot', note: 'A round dot instead of the square.', look: { shape: 'dot', size: 0.3, markSize: 0.26 } },
 		{ name: 'Mono', note: 'JetBrains Mono letters.', look: { font: 'mono', weight: 500, tracking: -0.04 } },
 		{ name: 'On a plate', note: 'The wordmark on a tile of its own.', look: { plate: 'foreground', color: 'background', surfaceMove: 'shimmer' } },
-		{ name: 'Orange tile', note: 'The mark on orange.', look: { tile: 'mark-square', symbol: 'on-orange', markSquare: 'on-orange' } },
+		{ name: 'Orange tile', note: 'The mark on orange.', look: { tile: 'mark-square', symbol: 'on-brand', markSquare: 'on-brand' } },
 	]
 </script>
 

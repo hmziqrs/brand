@@ -96,7 +96,7 @@
 		</div>
 	{/each}
 </div>`,
-		band: `<section class="band-orange relative overflow-hidden rounded-card">
+		band: `<section class="band-brand relative overflow-hidden rounded-card">
 	<BandArcs />
 	<div class="relative p-12">
 		<h2 class="text-section font-medium">One person. All of it.</h2>
@@ -253,7 +253,7 @@
 		<thead><tr><th>Class</th><th>For</th></tr></thead>
 		<tbody>
 			<tr>
-				<td><code>band-orange</code></td>
+				<td><code>band-brand</code></td>
 				<td>The closing call to action and the newsletter band. At most one per page.</td>
 			</tr>
 			<tr>
@@ -267,7 +267,7 @@
 		</tbody>
 	</table>
 	<DocsPreview story="Band" code={code.band}>
-		<section class="band-orange relative overflow-hidden rounded-card">
+		<section class="band-brand relative overflow-hidden rounded-card">
 			<BandArcs />
 			<div class="relative p-12">
 				<h2 class="text-section font-medium">One person. All of it.</h2>

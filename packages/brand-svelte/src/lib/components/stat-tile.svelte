@@ -25,16 +25,16 @@
 	class={cn(
 		"relative isolate flex min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-card p-6",
 		dot ? "min-h-[12rem] sm:min-h-[15rem] sm:gap-8 sm:p-8" : "min-h-40 sm:min-h-52 sm:p-8",
-		oxide ? "band-orange" : "ring-1 ring-foreground/10",
+		oxide ? "band-brand" : "ring-1 ring-foreground/10",
 		className,
 	)}
 >
-	{#if oxide && rings}<CornerRings seed={rings} color="var(--on-orange)" class="pointer-events-none -z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
+	{#if oxide && rings}<CornerRings seed={rings} color="var(--on-brand)" class="pointer-events-none -z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
 	<p
 		data-display={accent || undefined}
 		class={cn(
 			dot ? "[font-family:Doto,ui-monospace,monospace] text-figure font-semibold" : "text-figure font-medium",
-			!oxide && (accent ? "text-primary" : dot && "text-foreground"),
+			!oxide && (accent ? "text-brand-ink" : dot && "text-foreground"),
 		)}
 	>{value}</p>
 	<div class="flex flex-col gap-1">

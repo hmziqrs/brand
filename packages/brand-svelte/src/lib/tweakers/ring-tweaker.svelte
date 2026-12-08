@@ -16,7 +16,7 @@
 		motionDefaults,
 		ringPresets,
 		type GrayMotion,
-		type OrangeMotion,
+		type BrandMotion,
 		type RingMotion,
 		type RingPreset,
 	} from "@hmziq/brand-core/motion/rings";
@@ -24,11 +24,11 @@
 	import { LEGACY_KEYS } from "./legacy-keys.js";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
 
-	type OrangeKind = OrangeMotion["kind"];
+	type BrandKind = BrandMotion["kind"];
 	type GrayKind = GrayMotion["kind"];
 
 	type Tweaks = {
-		orange: OrangeKind;
+		brand: BrandKind;
 		gray: GrayKind;
 		turn: { seconds: number; reverse: boolean };
 		breathe: { seconds: number; grow: number };
@@ -39,11 +39,11 @@
 	};
 
 	const start: Tweaks = {
-		orange: "turn",
+		brand: "turn",
 		gray: "ripple",
-		turn: { ...motionDefaults.orange.turn },
-		breathe: { ...motionDefaults.orange.breathe },
-		orbit: { ...motionDefaults.orange.orbit },
+		turn: { ...motionDefaults.brand.turn },
+		breathe: { ...motionDefaults.brand.breathe },
+		orbit: { ...motionDefaults.brand.orbit },
 		ripple: { ...motionDefaults.gray.ripple },
 		dial: { ...motionDefaults.gray.dial },
 		grayTurn: { ...motionDefaults.gray.turn },
@@ -51,9 +51,9 @@
 
 	const presetNames: Record<RingPreset, string> = {
 		still: "Still",
-		"ripple-turn": "Ripple + orange turn",
-		turn: "Orange turns",
-		breathe: "Orange breathes",
+		"ripple-turn": "Ripple + brand turn",
+		turn: "Brand turns",
+		breathe: "Brand breathes",
 		orbit: "Dot goes round",
 		pair: "Two turn",
 		dial: "One at a time",
@@ -61,9 +61,9 @@
 	};
 
 	function toMotion(t: Tweaks): RingMotion {
-		const orange: OrangeMotion | undefined = t.orange === "still" ? undefined : { kind: t.orange, ...t[t.orange] };
+		const brand: BrandMotion | undefined = t.brand === "still" ? undefined : { kind: t.brand, ...t[t.brand] };
 		const gray: GrayMotion | undefined = t.gray === "still" ? undefined : { kind: t.gray, ...(t.gray === "turn" ? t.grayTurn : t[t.gray]) };
-		return { orange, gray };
+		return { brand, gray };
 	}
 
 	const ranges = {
@@ -75,7 +75,7 @@
 		grayTurn: { seconds: { min: 40, max: 400, step: 5 } },
 	};
 
-	const orangeKinds = ["still", "turn", "breathe", "orbit"] as const;
+	const brandKinds = ["still", "turn", "breathe", "orbit"] as const;
 	const grayKinds = ["still", "ripple", "dial", "turn"] as const;
 
 	function motionOf(pasted: unknown): Record<string, unknown> | undefined {
@@ -84,12 +84,12 @@
 	}
 
 	function hasMotion(motion: Record<string, unknown> | undefined): boolean {
-		return Boolean(motion) && typeof motion === "object" && ("orange" in motion || "gray" in motion);
+		return Boolean(motion) && typeof motion === "object" && ("brand" in motion || "orange" in motion || "gray" in motion);
 	}
 
-	function orangeKindOf(value: Record<string, unknown> | undefined): OrangeKind | undefined {
+	function brandKindOf(value: Record<string, unknown> | undefined): BrandKind | undefined {
 		if (!value) return undefined;
-		return orangeKinds.includes(value.kind as OrangeKind) ? (value.kind as OrangeKind) : undefined;
+		return brandKinds.includes(value.kind as BrandKind) ? (value.kind as BrandKind) : undefined;
 	}
 
 	function grayKindOf(value: Record<string, unknown> | undefined): GrayKind | undefined {
@@ -111,13 +111,13 @@
 	function fromPasted(pasted: unknown, current: Tweaks): Tweaks | string {
 		const motion = motionOf(pasted);
 		if (!hasMotion(motion)) return "Those aren't ring settings. Paste what the ring tweaker's Settings tab gives you.";
-		const next: Tweaks = { ...current, orange: "still", gray: "still" };
-		const orange = motion?.orange as Record<string, unknown> | undefined;
-		const orangeInput = orange ?? {};
-		const orangeKind = orangeKindOf(orange);
-		if (orangeKind) {
-			next.orange = orangeKind;
-			if (orangeKind !== "still") (next as Record<string, unknown>)[orangeKind] = take(current, orangeKind, orangeInput);
+		const next: Tweaks = { ...current, brand: "still", gray: "still" };
+		const brand = (motion?.brand ?? motion?.orange) as Record<string, unknown> | undefined;
+		const brandInput = brand ?? {};
+		const brandKind = brandKindOf(brand);
+		if (brandKind) {
+			next.brand = brandKind;
+			if (brandKind !== "still") (next as Record<string, unknown>)[brandKind] = take(current, brandKind, brandInput);
 		}
 		const gray = motion?.gray as Record<string, unknown> | undefined;
 		const grayInput = gray ?? {};
@@ -159,12 +159,12 @@
 
 	function preset(name: RingPreset) {
 		const p: RingMotion = ringPresets[name];
-		t = { ...start, orange: p.orange?.kind ?? "still", gray: p.gray?.kind ?? "still" };
+		t = { ...start, brand: p.brand?.kind ?? "still", gray: p.gray?.kind ?? "still" };
 		paused = false;
 	}
 
 	const motion = $derived(toMotion(t));
-	const moving = $derived(t.orange !== "still" || t.gray !== "still");
+	const moving = $derived(t.brand !== "still" || t.gray !== "still");
 	const code = $derived(`import settings from "./ring-motion.json"\n\n<Rings\n  seed="${seed}"\n  motion={settings.rings.motion}\n/>`);
 
 	function load(pasted: unknown): string | undefined {
@@ -238,27 +238,27 @@
 		</div>
 	{/snippet}
 
-{#snippet orangeSettings()}
+{#snippet brandSettings()}
 	<Segmented
-		label="Orange ring"
+		label="Brand ring"
 		options={[
 			{ value: "still", label: "Still" },
 			{ value: "turn", label: "Turns" },
 			{ value: "breathe", label: "Breathes" },
 			{ value: "orbit", label: "Dot goes round" },
 		]}
-		value={t.orange}
-		onValueChange={(v) => set("orange", v as OrangeKind)}
+		value={t.brand}
+		onValueChange={(v) => set("brand", v as BrandKind)}
 	/>
-	{#if t.orange === "turn"}
+	{#if t.brand === "turn"}
 		{@render Setting({ label: "One full turn takes", value: t.turn.seconds, ...ranges.turn.seconds, format: seconds, onChange: (v) => set("turn", { seconds: v }) })}
 		{@render Direction({ reverse: t.turn.reverse, onChange: (reverse) => set("turn", { reverse }) })}
 	{/if}
-	{#if t.orange === "breathe"}
+	{#if t.brand === "breathe"}
 		{@render Setting({ label: "Growing takes", value: t.breathe.seconds, ...ranges.breathe.seconds, format: seconds, onChange: (v) => set("breathe", { seconds: v }) })}
 		{@render Setting({ label: "Grows by (of the whole ring)", value: t.breathe.grow, ...ranges.breathe.grow, format: percent, onChange: (v) => set("breathe", { grow: v }) })}
 	{/if}
-	{#if t.orange === "orbit"}
+	{#if t.brand === "orbit"}
 		{@render Setting({ label: "One lap of the dot takes", value: t.orbit.seconds, ...ranges.orbit.seconds, format: seconds, onChange: (v) => set("orbit", { seconds: v }) })}
 		{@render Direction({ reverse: t.orbit.reverse, onChange: (reverse) => set("orbit", { reverse }) })}
 	{/if}
@@ -318,7 +318,7 @@
 		</div>
 	</section>
 
-	{@render Group({ title: "Orange ring", note: "It has a dot at its end, so any movement shows clearly.", children: orangeSettings })}
+	{@render Group({ title: "Brand ring", note: "It has a dot at its end, so any movement shows clearly.", children: brandSettings })}
 	{@render Group({ title: "Gray rings", note: "They have no dot, so light shows better than movement.", children: graySettings })}
 
 	<ExportBox name="ring-motion" settings={{ rings: { motion } }} {code} onLoad={load} />

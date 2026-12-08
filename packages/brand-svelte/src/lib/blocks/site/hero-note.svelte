@@ -9,6 +9,6 @@
 </script>
 
 <span data-slot="hero-note" class={cn("inline-flex items-center gap-3", className)} {...rest}>
-	<Marker class="text-primary" />
+	<Marker class="text-brand-ink" />
 	{@render children?.()}
 </span>

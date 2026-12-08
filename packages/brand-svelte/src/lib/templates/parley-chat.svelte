@@ -111,7 +111,7 @@
 				{/if}
 				{#if l.handoff}
 					<span class="flex items-center gap-2 rounded-control border border-primary/45 px-3 py-2 text-xs">
-						<UserRound class="lucide size-4 text-primary" />
+						<UserRound class="lucide size-4 text-brand-ink" />
 						Handed to Maya, from the Tidewater team
 					</span>
 				{/if}

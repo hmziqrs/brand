@@ -11,7 +11,7 @@
 
 {#if kind === "cmd"}
 	<div class={cls}>
-		<span class="text-primary select-none">$ </span>
+		<span class="text-brand-ink select-none">$ </span>
 		<ShellParts command={a} />
 	</div>
 {:else if kind === "note"}
@@ -26,7 +26,7 @@
 	</div>
 {:else}
 	<div class={cls}>
-		<span class="text-primary">▸</span> {a}
+		<span class="text-brand-ink">▸</span> {a}
 		{#if b}
 			{"   "}
 			<span class="text-muted-foreground">›</span> <span class="text-(--code-token-string)">{b}</span>

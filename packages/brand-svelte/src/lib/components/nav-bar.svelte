@@ -156,7 +156,7 @@
 									<li>
 										<NavigationMenu.Link href={item.href} class="block rounded-control p-3 hover:bg-foreground/5 focus:bg-foreground/5">
 											<span class="flex items-center gap-2 text-sm text-foreground">
-												{#if item.icon}<item.icon class="lucide size-4 shrink-0 text-primary" />{:else}<i class="size-2 shrink-0 bg-primary" aria-hidden="true"></i>{/if}
+												{#if item.icon}<item.icon class="lucide size-4 shrink-0 text-brand-ink" />{:else}<i class="size-2 shrink-0 bg-primary" aria-hidden="true"></i>{/if}
 												{item.label}
 											</span>
 											{#if item.description}<span class="mt-1 block text-sm text-muted-foreground">{item.description}</span>{/if}

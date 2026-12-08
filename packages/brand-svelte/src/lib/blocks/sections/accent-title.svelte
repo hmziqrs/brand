@@ -16,4 +16,4 @@
 	});
 </script>
 
-<svelte:element this={as} data-slot="accent-title" class={cn("text-balance", className)}>{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}</svelte:element>
+<svelte:element this={as} data-slot="accent-title" class={cn("text-balance", className)}>{parts.lead}{#if parts.hit}<span class="text-brand-ink">{parts.hit}</span>{/if}{parts.tail}</svelte:element>

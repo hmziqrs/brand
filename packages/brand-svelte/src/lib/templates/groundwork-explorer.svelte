@@ -24,8 +24,8 @@
 	] as const;
 	const weeks = ["Sep 1", "Sep 8", "Sep 15", "Sep 22", "Sep 29", "Oct 6", "Oct 13"];
 
-	const docItems: [title: string, status: string, tone: "orange" | "success" | undefined][] = [
-		["Build the pricing page", "Doing", "orange"],
+	const docItems: [title: string, status: string, tone: "brand" | "success" | undefined][] = [
+		["Build the pricing page", "Doing", "brand"],
 		["Write the launch email", "Done", "success"],
 		["Test checkout with a real card", "To do", undefined],
 	];
@@ -73,7 +73,7 @@
 				onkeydown={onKey}
 				class="group/v -ml-px flex flex-col gap-2 border-l-2 border-transparent py-4 pr-2 pl-6 text-left transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:border-primary"
 			>
-				<span class="flex items-center gap-3 font-medium text-muted-foreground transition-colors group-hover/v:text-foreground group-aria-selected/v:text-foreground [&_svg]:size-5 group-aria-selected/v:[&_svg]:text-primary">
+				<span class="flex items-center gap-3 font-medium text-muted-foreground transition-colors group-hover/v:text-foreground group-aria-selected/v:text-foreground [&_svg]:size-5 group-aria-selected/v:[&_svg]:text-brand-ink">
 					{@render v.icon()}
 					{v.title}
 				</span>
@@ -98,7 +98,7 @@
 				<span class="text-xs text-muted-foreground">{name}</span>
 				{#each items as t (t)}
 					<span class="flex items-start gap-2 rounded-control border p-3 text-sm">
-						<Marker filled={c === 2} class={cn("mt-1", c === 2 ? "text-success" : c === 1 ? "text-primary" : "text-muted-foreground")} />
+						<Marker filled={c === 2} class={cn("mt-1", c === 2 ? "text-success" : c === 1 ? "text-brand-ink" : "text-muted-foreground")} />
 						{t}
 					</span>
 				{/each}
@@ -149,7 +149,7 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="text-muted-foreground"><span class="rounded-control bg-primary/10 px-1 text-primary dark:bg-primary/20">@Tom</span> can you check the page on a small phone before Thursday?</p>
+		<p class="text-muted-foreground"><span class="rounded-control bg-primary/10 px-1 text-brand-ink dark:bg-primary/20">@Tom</span> can you check the page on a small phone before Thursday?</p>
 	</div>
 {/snippet}
 

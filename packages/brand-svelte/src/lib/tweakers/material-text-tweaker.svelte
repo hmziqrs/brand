@@ -46,7 +46,7 @@
         const saved = JSON.parse(stored);
         look = normalizeMaterialText(saved);
         if (!saved.version && look.tint === "foreground" && look.tintAmount === .28) look.tintAmount = 0;
-        if (["page", "muted", "orange"].includes(saved.backdrop)) backdrop = saved.backdrop;
+        if (["page", "muted", "brand", "orange"].includes(saved.backdrop)) backdrop = saved.backdrop === "orange" ? "brand" : saved.backdrop;
       }
     } catch { message = "Saved settings could not be restored."; }
     frameTime = look.time;
@@ -62,7 +62,7 @@
     look = normalizeMaterialText(value);
     frameTime = look.time;
     const next = (value as { backdrop?: unknown }).backdrop;
-    if (typeof next === "string" && ["page", "muted", "orange"].includes(next)) backdrop = next;
+    if (typeof next === "string" && ["page", "muted", "brand", "orange"].includes(next)) backdrop = next === "orange" ? "brand" : next;
   }));
   function update(patch: Partial<MaterialTextLook>) { look = normalizeMaterialText(patch, look); if (patch.time !== undefined) frameTime = look.time; }
   function reset() { look = { ...materialTextDefaults }; frameTime = look.time; paused = false; message = ""; }
@@ -89,9 +89,9 @@
 {#snippet preview()}
   <div class="flex min-w-0 flex-col gap-6">
     <div class="flex flex-wrap items-start justify-between gap-3"><div class="flex flex-col gap-1"><h1 class="text-xl font-semibold">Material text</h1><p class="text-sm text-muted-foreground">{material?.label} inside selectable lettering.</p></div><Button variant="outline" size="sm" disabled={reduced || !look.animated} aria-pressed={paused} onclick={() => paused = !paused}>{#if paused}<Play class="lucide" data-icon="inline-start" />Play{:else}<Pause class="lucide" data-icon="inline-start" />Pause{/if}</Button></div>
-    <Segmented label="Preview background" options={[{value:"page",label:"Page"},{value:"muted",label:"Muted"},{value:"orange",label:"Orange"}]} value={backdrop} onValueChange={(value) => backdrop = value} class="max-w-full" />
-    <div class="flex flex-wrap gap-2" role="group" aria-label="Starting treatments"><Button variant="outline" size="sm" onclick={() => startingLook("copper-sweep", "page")}>Copper</Button><Button variant="outline" size="sm" onclick={() => startingLook("carbon-twill", "orange")}>Carbon on orange</Button><Button variant="outline" size="sm" onclick={() => startingLook("liquid-chrome", "page")}>Chrome</Button></div>
-    <div data-material-text-stage class={['grid min-h-80 min-w-0 items-center overflow-hidden rounded-card border p-6 sm:min-h-[28rem] sm:p-12', backdrop === 'muted' ? 'bg-muted' : backdrop === 'orange' ? 'bg-primary text-on-orange' : 'bg-background']}><MaterialText {look} {paused} time={frameTime} onstatus={(_status, detail) => rendererMessage = detail} ontime={(time) => frameTime = time} /></div>
+    <Segmented label="Preview background" options={[{value:"page",label:"Page"},{value:"muted",label:"Muted"},{value:"brand",label:"Brand"}]} value={backdrop} onValueChange={(value) => backdrop = value} class="max-w-full" />
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Starting treatments"><Button variant="outline" size="sm" onclick={() => startingLook("copper-sweep", "page")}>Copper</Button><Button variant="outline" size="sm" onclick={() => startingLook("carbon-twill", "brand")}>Carbon on brand</Button><Button variant="outline" size="sm" onclick={() => startingLook("liquid-chrome", "page")}>Chrome</Button></div>
+    <div data-material-text-stage class={['grid min-h-80 min-w-0 items-center overflow-hidden rounded-card border p-6 sm:min-h-[28rem] sm:p-12', backdrop === 'muted' ? 'bg-muted' : backdrop === 'brand' ? 'bg-brand text-on-brand' : 'bg-background']}><MaterialText {look} {paused} time={frameTime} onstatus={(_status, detail) => rendererMessage = detail} ontime={(time) => frameTime = time} /></div>
     <p class="text-sm text-muted-foreground">{#if reduced}Motion is off because your device requests reduced motion.{:else}Change a setting to see it in the preview. Pause holds the shader frame.{/if}</p>
     <p role="status" class="text-sm text-muted-foreground">{rendererMessage}</p>
     {#if message}<p role="status" class="text-sm text-muted-foreground">{message}</p>{/if}
