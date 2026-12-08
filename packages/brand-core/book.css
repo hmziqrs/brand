@@ -3,13 +3,13 @@
 }
 
 [data-slot="book"] [data-face="ink"] {
-  background-color: color-mix(in oklab, black 88%, var(--orange-ink));
+  background-color: color-mix(in oklab, black 88%, var(--orange));
   color: color-mix(in oklab, white 92%, var(--orange));
 }
 
 [data-slot="book"] [data-face="paper"] {
   background-color: color-mix(in oklab, white 94%, var(--orange));
-  color: color-mix(in oklab, black 90%, var(--orange-ink));
+  color: color-mix(in oklab, black 90%, var(--orange));
 }
 
 [data-slot="book"] [data-part="shadow"] {

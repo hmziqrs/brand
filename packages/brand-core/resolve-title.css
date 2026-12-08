@@ -18,7 +18,7 @@
 }
 
 [data-slot="resolve-title"]:not(.dark *) [data-ch] {
-  color: color-mix(in oklab, var(--primary-display) calc(max(var(--g), var(--resolve-title-s)) * 100%), var(--foreground));
+  color: color-mix(in oklab, var(--primary) calc(max(var(--g), var(--resolve-title-s)) * 100%), var(--foreground));
 }
 
 [data-slot="resolve-title"][data-wait] [data-ch] {

@@ -74,11 +74,8 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 		<code>--orange</code>.
 	</p>
 	<p>
-		In dark mode one vivid shade does everything. In light mode the same vivid shade fills
-		(the main button, the orange band) with near-black text on it, small oxide text
-		(<code>text-primary</code>, <code>text-orange</code>, links) is the deep ink
-		<code>--primary-ink</code>, and oxide words in a headline (<code>h1</code>,
-		<code>h2</code>, <code>[data-display]</code>) are the brighter <code>--primary-display</code>.
+		One shade in both modes. Fills (the main button, the orange band) carry near-black text,
+		and oxide text, links, headline words and the focus ring use the same shade.
 	</p>
 	<p>
 		<strong>Use it for</strong> the main action on a page, links, the focus ring, and small
@@ -270,7 +267,7 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
 	<h2>Changing colors</h2>
 	<ul>
-		<li><strong>The brand color:</strong> <code>--primary: var(--orange)</code> appears once in <code>:root</code> and once in <code>.dark</code>, with <code>--primary-ink</code> and <code>--primary-display</code> beside it. Point all three at another color, like <code>var(--blue)</code>, and every button, link, focus ring and code keyword follows.</li>
+		<li><strong>The brand color:</strong> <code>--primary: var(--orange)</code> appears once in <code>:root</code> and once in <code>.dark</code>. Point both at another color, like <code>var(--blue)</code>, and every button, link, focus ring and code keyword follows.</li>
 		<li><strong>A supporting color:</strong> change its two lines in part 2 of <code>theme.css</code> (light and dark), then run <code>bun run check:contrast</code>.</li>
 		<li><strong>A theme tool</strong> (like tweakcn): its output can replace the two shadcn blocks in part 1. The colors in part 2 and the roles in part 3 stay.</li>
 	</ul>
