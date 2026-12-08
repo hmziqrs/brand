@@ -1,9 +1,20 @@
 {
   "name": "@hmziq/brand-check",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand rules as a check: theme colors only, no movement on hover, no mono or tracked uppercase labels, nothing above a page's h1. Runs on source files and on built HTML.",
+  "homepage": "https://brand.hmziq.rs",
+  "bugs": {
+    "url": "https://github.com/hmziqrs/brand/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hmziqrs/brand.git",
+    "directory": "packages/brand-check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
     "hmziq-brand": "./dist/bin/hmziq-brand.js"

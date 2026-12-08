@@ -36,8 +36,6 @@ compare/
 debug-storybook.log
 *.tsbuildinfo
 
-.changeset/
-
 # Agent/tool artifacts
 .mimosa/
 .v2c/

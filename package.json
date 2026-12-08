@@ -49,6 +49,9 @@
     "check:parity": "bun scripts/check-parity.ts",
     "check:markup": "bun --conditions=svelte scripts/check-markup.ts",
     "check:visual": "bun scripts/check-visual.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version && bun install",
+    "release": "bun run check && bun scripts/publish.ts",
     "check:fresh-copy": "bun scripts/generator/check-fresh-copy.ts",
     "new-project": "bun scripts/generator/new-project.ts",
     "registry:generate": "bun scripts/generate-registries.ts",
@@ -56,6 +59,7 @@
     "compare": "bun scripts/compare.ts"
   },
   "devDependencies": {
+    "@changesets/cli": "2.29.5",
     "@resvg/resvg-js": "2.6.2",
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.5",

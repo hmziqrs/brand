@@ -13,7 +13,6 @@ import { createSources, missingSources, sourcesPlugin } from "./sources.ts";
 import { guardStaleCore } from "./stale-core.ts";
 import { copyTextures } from "./textures.ts";
 import { siteEnvFallback, siteEnvFile, virtualPlugin } from "./virtual.ts";
-import { versionNotice } from "./version-notice.ts";
 import type { BrandHookContexts, BrandOptions, ConfigUpdate, VitePluginOption } from "./types.ts";
 import type { AstroConfig, AstroIntegration, AstroIntegrationLogger } from "astro";
 import type { Site } from "@hmziq/brand-core/site";
@@ -98,7 +97,6 @@ export default function brand(input: BrandOptions): AstroIntegration {
         const codegenDir = fileURLToPath(codegen);
 
         guardStaleCore({ command: command === "build" ? "build" : "dev", logger });
-        if (command === "dev" || command === "build") versionNotice({ codegenDir, logger });
 
         const loaded = await loadSite({ site: options.site, root, logger });
         site = loaded.site;
