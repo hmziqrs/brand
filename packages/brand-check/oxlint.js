@@ -93,7 +93,7 @@ export default {
   },
   overrides: [
     {
-      files: ["**/packages/*/src/**", "**/apps/*/src/**"],
+      files: ["**/src/**"],
       rules: {
         "no-console": "error",
       },

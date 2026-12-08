@@ -6,20 +6,33 @@ export default defineConfig({
   extends: [base, typeAware],
   overrides: [
     {
+      files: ["packages/*/src/**/scripts/**", "apps/*/src/**/scripts/**"],
+      rules: {
+        "no-console": "error",
+        "max-lines-per-function": [
+          "error",
+          {
+            max: 100,
+            skipBlankLines: true,
+            skipComments: true,
+          },
+        ],
+      },
+    },
+    {
       files: ["packages/brand-check/src/cli/**"],
       rules: {
         "no-console": "off",
       },
     },
     {
-      files: ["**/*.test.ts", "**/*.stories.*", "scripts/**", "**/brand-dev-check.*", "packages/brand-core/src/vite.ts"],
+      files: ["boilerplates/**/src/**"],
       rules: {
         "no-console": "off",
-        "max-lines-per-function": "off",
       },
     },
     {
-      files: ["apps/*/scripts/**", "packages/*/scripts/**", "assets/**/scripts/**"],
+      files: ["apps/*/scripts/**", "packages/*/scripts/**", "assets/**/scripts/**", "boilerplates/**/scripts/**"],
       rules: {
         "max-lines-per-function": [
           "error",
@@ -29,6 +42,13 @@ export default defineConfig({
             skipComments: true,
           },
         ],
+      },
+    },
+    {
+      files: ["**/*.test.ts", "**/*.stories.*", "**/brand-dev-check.*", "packages/brand-core/src/vite.ts"],
+      rules: {
+        "no-console": "off",
+        "max-lines-per-function": "off",
       },
     },
     {
