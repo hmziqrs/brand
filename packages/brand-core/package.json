@@ -352,6 +352,10 @@
     },
     "./shader-textures/*": "./shader-textures/*",
     "./assets/*": "./assets/*",
+    "./social/*": {
+      "types": "./dist/social/*.d.ts",
+      "default": "./dist/social/*.js"
+    },
     "./shaders/source": {
       "types": "./dist/shaders/source.d.ts",
       "default": "./dist/shaders/source.js"
@@ -399,9 +403,9 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "prepack": "bun run build",
+    "prepack": "bun ../../scripts/ensure-built.ts --force",
     "build": "bun scripts/sync-assets.ts && tsup",
-    "prepare": "bun run build"
+    "prepare": "bun ../../scripts/ensure-built.ts"
   },
   "dependencies": {
     "shiki": "4.4.3",

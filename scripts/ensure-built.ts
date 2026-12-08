@@ -5,6 +5,7 @@ import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const core = fileURLToPath(new URL("../packages/brand-core/", import.meta.url))
+const assets = fileURLToPath(new URL("../assets/", import.meta.url))
 const hashFile = join(core, "dist", ".source-hash")
 const lockFile = join(core, "dist", ".build-lock")
 const shown = (file: string): string => {
@@ -22,7 +23,14 @@ function* files(dir: string): Generator<string> {
 }
 
 export function sourceHash(): string {
-  const inputs = [...files(join(core, "src")), join(core, "package.json"), join(core, "tsup.config.ts")]
+  const inputs = [
+    ...files(join(core, "src")),
+    join(core, "package.json"),
+    join(core, "tsup.config.ts"),
+    join(core, "scripts/sync-assets.ts"),
+    ...files(join(assets, "fonts")),
+    ...files(join(assets, "social/source")),
+  ]
     .filter((file) => existsSync(file))
     .map((file) => [relative(core, file).split(sep).join("/"), file] as const)
     .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))

@@ -1,20 +1,24 @@
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const packageDir = fileURLToPath(new URL("..", import.meta.url))
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url))
-const out = join(packageDir, "assets")
+const assetsOut = join(packageDir, "assets")
+const socialOut = join(packageDir, ".social")
 const socialSource = join(repoRoot, "assets/social/source")
-const socialOut = join(out, "social/source")
+const social = ["banners", "og", "parts", "settings", "signed", "thumbnail"]
 
-rmSync(out, { recursive: true, force: true })
+rmSync(assetsOut, { recursive: true, force: true })
+mkdirSync(join(assetsOut, "fonts"), { recursive: true })
+cpSync(join(repoRoot, "assets/fonts"), join(assetsOut, "fonts"), { recursive: true })
+
+rmSync(socialOut, { recursive: true, force: true })
 mkdirSync(socialOut, { recursive: true })
-cpSync(join(repoRoot, "assets/fonts"), join(out, "fonts"), { recursive: true })
-
-for (const name of readdirSync(socialSource).filter((file) => file.endsWith(".ts") && file !== "post-cover.ts")) {
-  const source = readFileSync(join(socialSource, name), "utf8").replaceAll("../../../packages/brand-core/src/", "../../../src/")
-  writeFileSync(join(socialOut, name), source)
+for (const name of social) {
+  const source = readFileSync(join(socialSource, `${name}.ts`), "utf8").replaceAll("../../../packages/brand-core/src/", "../src/")
+  if (source.includes("../../../")) throw new Error(`${name}.ts still points outside @hmziq/brand-core: ../../../`)
+  writeFileSync(join(socialOut, `${name}.ts`), source)
 }
 
-console.log(`Synced fonts and social helpers into ${out}.`)
+console.log(`Synced fonts into ${assetsOut} and social helpers into ${socialOut}.`)
