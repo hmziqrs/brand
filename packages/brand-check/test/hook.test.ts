@@ -163,11 +163,34 @@ describe("hook", () => {
     const root = repo("oxlint");
     config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
     const file = write(root, "src/a.ts", "export const a = 1;\n");
-    const bin = write(root, "node_modules/.bin/oxlint", '#!/usr/bin/env node\nconsole.error("fake oxlint ran");\nprocess.exit(1);\n');
+    const bin = write(root, "node_modules/.bin/oxlint", '#!/bin/sh\necho "fake oxlint ran" >&2\nexit 1\n');
     chmodSync(bin, 0o755);
     const out = hook(root, edited(file));
     expect(out.status).toBe(2);
     expect(out.stderr).toContain("fake oxlint ran");
+  });
+
+  test("runs oxlint on lintable files outside every scope", () => {
+    const root = repo("oxlint-outside");
+    config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
+    const file = write(root, "tool.ts", "export const a = 1;\n");
+    const bin = write(root, "node_modules/.bin/oxlint", '#!/bin/sh\necho "outside oxlint ran" >&2\nexit 1\n');
+    chmodSync(bin, 0o755);
+    const out = hook(root, edited(file));
+    expect(out.status).toBe(2);
+    expect(out.stderr).toContain("outside oxlint ran");
+  });
+
+  test("stays silent outside every scope when oxlint passes", () => {
+    const root = repo("oxlint-outside-clean");
+    config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
+    const file = write(root, "tool.ts", "export const a = 1;\n");
+    const bin = write(root, "node_modules/.bin/oxlint", "#!/bin/sh\nexit 0\n");
+    chmodSync(bin, 0o755);
+    const out = hook(root, edited(file));
+    expect(out.status).toBe(0);
+    expect(out.stdout).toBe("");
+    expect(out.stderr).toBe("");
   });
 
   test("hook --help exits 0", () => {
