@@ -117,7 +117,12 @@ export function runInit(argv: string[], cwd: string): number {
     return 0;
   }
   write(cwd, "brand.config.ts", brandConfig(options.nonUi, guessStylesheet(cwd)), options.force);
-  write(cwd, "oxlint.config.ts", oxlintConfig, options.force);
+  const legacy = [".oxlintrc.json", ".oxlintrc.jsonc"].find((name) => existsSync(join(cwd, name)));
+  if (legacy !== undefined) {
+    console.log(`skipped oxlint.config.ts (${legacy} exists; add "@hmziq/brand-check/oxlint" to its extends)`);
+  } else {
+    write(cwd, "oxlint.config.ts", oxlintConfig, options.force);
+  }
   write(cwd, ".oxfmtrc.json", readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"), options.force);
   if (options.hook) write(cwd, ".claude/settings.json", hookSettings, options.force);
   console.log('tsconfig: add "@hmziq/brand-check/tsconfig.strict.json" to "extends" without dropping the existing one');

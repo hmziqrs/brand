@@ -124,6 +124,16 @@ describe("init", () => {
     expect(settings.hooks.PostToolUse[0]?.hooks[0]?.command).toBe("hmziq-brand hook");
   });
 
+  test("does not add a second oxlint config", () => {
+    const dir = fixture();
+    write(dir, ".oxlintrc.json", '{"rules":{"no-debugger":"error"}}\n');
+    const result = run(dir, ["init", "--non-ui"]);
+    expect(result.status).toBe(0);
+    expect(result.output).toContain("skipped oxlint.config.ts (.oxlintrc.json exists");
+    expect(read(dir, ".oxlintrc.json")).toContain("no-debugger");
+    expect(() => read(dir, "oxlint.config.ts")).toThrow();
+  });
+
   test("never overwrites without --force", () => {
     const dir = fixture();
     write(dir, "brand.config.ts", "keep me\n");
