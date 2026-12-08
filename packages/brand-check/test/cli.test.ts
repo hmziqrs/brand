@@ -104,6 +104,9 @@ describe("init", () => {
     expect(config).toContain('html: "dist"');
     expect(config).toContain('stylesheet: "src/styles/global.css"');
     expect(config).toContain('name: "repo"');
+    expect(config).toContain('enable: ["comments"]');
+    expect(config).toContain('rules: ["colors", "motion", "labels", "scale", "scale-names", "classes", "above-h1"]');
+    expect(config).not.toContain('rules: ["colors", "motion", "labels", "scale", "scale-names", "classes", "comments"');
     expect(read(dir, "oxlint.config.ts")).toContain("@hmziq/brand-check/oxlint/type-aware");
     expect(JSON.parse(read(dir, ".oxfmtrc.json")).printWidth).toBe(120);
     expect(result.output).toContain("@hmziq/brand-check/tsconfig.strict.json");
@@ -135,7 +138,8 @@ describe("init", () => {
     const result = run(dir, ["init", "--non-ui"]);
     expect(result.status).toBe(0);
     const config = read(dir, "brand.config.ts");
-    expect(config).toContain('rules: ["comments", "suppressions"]');
+    expect(config).toContain('rules: ["suppressions"]');
+    expect(config).toContain('enable: ["comments"]');
     expect(config).not.toContain("html:");
     expect(config).not.toContain("stylesheet:");
   });

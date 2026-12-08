@@ -67,8 +67,8 @@ export class ConfigError extends Error {
 }
 
 export const profiles: Readonly<Record<Profile, readonly Rule[]>> = {
-  core: ["colors", "motion", "above-h1", "classes", "comments", "suppressions"],
-  hmziq: allRules,
+  core: ["colors", "motion", "above-h1", "classes", "suppressions"],
+  hmziq: allRules.filter((rule) => !optInRules.some((candidate) => candidate === rule)),
 };
 
 const configNames = ["brand.config.ts", "brand.config.js", "brand.config.mjs", "brand.config.json"] as const;

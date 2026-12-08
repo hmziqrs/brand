@@ -184,7 +184,7 @@ describe("scope resolution", () => {
       since: "HEAD~1",
     });
     expect(scope?.rules).toEqual(profiles.core);
-    expect(scope?.sourceRules).toEqual(["colors", "motion", "classes", "comments", "suppressions"]);
+    expect(scope?.sourceRules).toEqual(["colors", "motion", "classes", "suppressions"]);
     expect(scope?.htmlRules).toEqual(["above-h1"]);
     expect(scope?.exempt.colors).toEqual(["src/palette.css"]);
   });
@@ -193,9 +193,20 @@ describe("scope resolution", () => {
     const root = join(dir, "profile-default");
     const file = config(root, "brand.config.json", { scopes: [{ paths: ["src"] }] });
     const [scope] = resolveScopes(await loadConfig(file));
-    expect(scope?.rules).toEqual(["colors", "motion", "labels", "scale", "scale-names", "classes", "comments", "suppressions", "above-h1"]);
+    expect(scope?.rules).toEqual(["colors", "motion", "labels", "scale", "scale-names", "classes", "suppressions", "above-h1"]);
     expect(scope?.sourceRules).toContain("classes");
+    expect(scope?.sourceRules).not.toContain("comments");
     expect(scope?.classesExplicit).toBe(false);
+  });
+
+  test("profiles leave opt-in rules out so enable adds them", async () => {
+    const root = join(dir, "opt-in");
+    const plain = config(root, "brand.config.json", { scopes: [{ paths: ["src"], profile: "core" }] });
+    const [withoutComments] = resolveScopes(await loadConfig(plain));
+    expect(withoutComments?.sourceRules).not.toContain("comments");
+    const enabled = config(root, "brand.config.json", { scopes: [{ paths: ["src"], profile: "core", enable: ["comments"] }] });
+    const [withComments] = resolveScopes(await loadConfig(enabled));
+    expect(withComments?.sourceRules).toContain("comments");
   });
 
   test("hmziq keeps classes with a stylesheet", async () => {
@@ -339,6 +350,21 @@ describe("check command", () => {
     const file = run(["check", "src/keep/b.css"], root);
     expect(file.status).toBe(1);
     expect(file.stdout).toContain("src/keep/b.css");
+  });
+
+  test("a finding reported by two scopes appears once", () => {
+    const root = join(dir, "cli-dedupe");
+    write(root, "src/a.ts", "// dup note\nexport const a = 1;\n");
+    config(root, "brand.config.json", {
+      scopes: [
+        { name: "ui", paths: ["src"], rules: ["comments"] },
+        { name: "repo", paths: ["."], rules: ["comments"] },
+      ],
+    });
+    const out = run(["check"], root);
+    expect(out.status).toBe(1);
+    expect(out.stdout.match(/dup note/g)?.length).toBe(1);
+    expect(out.stdout).toContain("1 error, 0 warnings (comments 1) in 1 file");
   });
 
   test("explicit paths outside every scope are rejected", () => {

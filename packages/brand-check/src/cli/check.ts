@@ -316,8 +316,18 @@ function printFile(file: string, list: readonly Levelled[]): void {
   }
 }
 
+function dedupe(findings: readonly Levelled[]): Levelled[] {
+  const seen = new Map<string, Levelled>();
+  for (const finding of findings) {
+    const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}`;
+    const previous = seen.get(key);
+    if (previous === undefined || (previous.level === "warning" && finding.level === "error")) seen.set(key, finding);
+  }
+  return [...seen.values()];
+}
+
 function printReport(collected: readonly Collected[], plan: LegacyPlan | ScopePlan): number {
-  const levelled: Levelled[] = collected.flatMap((group) => group.findings.map((finding) => ({ ...finding, level: group.warn.has(finding.rule) ? "warning" : "error" })));
+  const levelled = dedupe(collected.flatMap((group) => group.findings.map((finding) => ({ ...finding, level: group.warn.has(finding.rule) ? "warning" : "error" }))));
   const errors = levelled.filter((finding) => finding.level === "error").length;
   if (plan.format === "json") {
     console.log(JSON.stringify({ errors, warnings: levelled.length - errors, findings: levelled.map((finding) => ({ ...finding, file: show(plan.cwd, finding.file) })) }, null, 2));
