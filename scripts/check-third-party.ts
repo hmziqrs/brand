@@ -265,8 +265,8 @@ const expect = (label: string, args: string[], status: number, pattern: RegExp):
 }
 
 expect("hmziq-brand check passes on a profile core site", ["check"], 0, /Brand check passed/)
-expect("hmziq-brand contrast passes from the config theme", ["contrast"], 0, /All \d+ pairs pass AA in dark and light/)
-expect("hmziq-brand contrast passes with --theme", ["contrast", "--theme", "src/styles/palette.css"], 0, /All \d+ pairs pass AA in dark and light/)
+expect("hmziq-brand contrast passes from the config theme", ["contrast"], 0, /All 40 pairs pass AA in dark and light/)
+expect("hmziq-brand contrast passes with --theme", ["contrast", "--theme", "src/styles/palette.css"], 0, /All 40 pairs pass AA in dark and light/)
 
 const dist = join(fresh.app, "dist")
 const cssFiles = [...walk(dist)].filter((file) => file.endsWith(".css"))
