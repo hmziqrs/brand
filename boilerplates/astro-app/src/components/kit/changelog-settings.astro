@@ -40,10 +40,10 @@ const rest = "+ 2 lines from 0.13.2 · point at a marked line";
       {lines.map((l, i) => (
         <li data-spot={l.spot} class={cn("group/line flex pr-6 transition-colors duration-150 motion-reduce:transition-none", l.spot && "cursor-default", l.add && "bg-primary/5", "data-[lit]:bg-primary/12")}>
           <span aria-hidden="true" class="w-9 shrink-0 pr-3 text-right text-foreground/40 tabular-nums select-none">{i + 1}</span>
-          <span aria-hidden="true" class={cn("w-3 shrink-0", l.add ? "text-primary" : "text-transparent")}>+</span>
+          <span aria-hidden="true" class={cn("w-3 shrink-0", l.add ? "text-brand-ink" : "text-transparent")}>+</span>
           {l.key ? (
             <>
-              <span class="whitespace-pre text-foreground/55">{'    "'}</span><span class="whitespace-pre text-foreground group-data-[lit]/line:text-primary">{l.key}</span><span class="whitespace-pre text-foreground/55">{'": "'}</span><span class="whitespace-pre text-foreground/80">{l.value}</span><span class="whitespace-pre text-foreground/55">{`"${l.last ? "" : ","}`}</span>
+              <span class="whitespace-pre text-foreground/55">{'    "'}</span><span class="whitespace-pre text-foreground group-data-[lit]/line:text-brand-ink">{l.key}</span><span class="whitespace-pre text-foreground/55">{'": "'}</span><span class="whitespace-pre text-foreground/80">{l.value}</span><span class="whitespace-pre text-foreground/55">{`"${l.last ? "" : ","}`}</span>
             </>
           ) : (
             <span class="whitespace-pre text-foreground/70">{l.text}</span>

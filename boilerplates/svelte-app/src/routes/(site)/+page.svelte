@@ -29,7 +29,7 @@
 />
 
 <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} lede={landing.hero.lede} install={site.install}>
-	{#snippet eyebrow()}<Tag tone="orange" marker>{landing.hero.eyebrow}</Tag>{/snippet}
+	{#snippet eyebrow()}<Tag tone="brand" marker>{landing.hero.eyebrow}</Tag>{/snippet}
 	{#snippet actions()}
 		<Button href="/docs/installation" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
 		<Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>

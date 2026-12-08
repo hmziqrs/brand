@@ -94,7 +94,7 @@ export const landing = {
 		title: 'Pick your example',
 		accent: 'example',
 		tags: [
-			{ label: 'example-tool', tone: 'orange' as Tone },
+			{ label: 'example-tool', tone: 'brand' as Tone },
 			{ label: '8 examples' },
 			{ label: 'Example copy' }
 		],
