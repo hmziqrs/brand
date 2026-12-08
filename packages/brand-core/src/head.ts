@@ -1,4 +1,5 @@
-import { color, readTheme, toHex } from "./color"
+import { toHex } from "./color"
+import { themeColor } from "./palette"
 import { absoluteUrl, joinBase } from "./paths"
 import { serializeJsonLd } from "./structured-data"
 
@@ -75,10 +76,9 @@ const feedTypes: Record<HeadFeedKind, string> = {
 }
 
 export function themeColors(themeCss: string): { dark: string; light: string } {
-  const tokens = readTheme(themeCss)
   return {
-    dark: toHex(color(tokens.dark, "background").rgb),
-    light: toHex(color(tokens.light, "background").rgb),
+    dark: toHex(themeColor(themeCss, "--background", "dark").rgb),
+    light: toHex(themeColor(themeCss, "--background", "light").rgb),
   }
 }
 
