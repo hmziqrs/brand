@@ -12,6 +12,7 @@
 		image,
 		xImage,
 		theme = true,
+		palette,
 		icons = true,
 		canonical,
 		url,
@@ -21,7 +22,7 @@
 		...page
 	}: SiteHeadProps = $props();
 
-	const themeCss = `${paletteCss}\n${systemCss}`;
+	const themeCss = `${palette ?? paletteCss}\n${systemCss}`;
 	const config = brandSite();
 	const authorX = config.author?.socials?.find((s) => s.platform === "x");
 	const creator = authorX ? (authorX.handle ?? authorX.href) : undefined;
