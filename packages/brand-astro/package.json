@@ -1,9 +1,23 @@
 {
   "name": "@hmziq/brand-astro",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "license": "SEE LICENSE IN LICENSE",
-  "description": "The hmziq brand kit for Astro: Starwind UI stock components with the brand's changes, plus the brand pieces, blocks and the brand() integration. Used as a workspace package or copied into projects from the Astro registry; not on npm yet.",
+  "description": "The hmziq brand kit for Astro: Starwind UI stock components with the brand's changes, plus the brand pieces, blocks and the brand() integration.",
+  "homepage": "https://brand.hmziq.rs",
+  "bugs": {
+    "url": "https://github.com/hmziqrs/brand/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hmziqrs/brand.git",
+    "directory": "packages/brand-astro"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
   "type": "module",
   "keywords": [
     "astro-component"

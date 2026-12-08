@@ -1,9 +1,23 @@
 {
 	"name": "@hmziq/brand-svelte",
-	"version": "0.0.0",
-	"private": true,
+	"version": "0.1.0",
 	"license": "SEE LICENSE IN LICENSE",
-	"description": "The hmziq brand kit for SvelteKit: the brand pieces and the site blocks, on shadcn-svelte. Never published to npm, only its registry is.",
+	"description": "The hmziq brand kit for SvelteKit: the brand pieces and the site blocks, on shadcn-svelte.",
+	"homepage": "https://brand.hmziq.rs",
+	"bugs": {
+		"url": "https://github.com/hmziqrs/brand/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/hmziqrs/brand.git",
+		"directory": "packages/brand-svelte"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=22.12"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
@@ -32,7 +46,7 @@
 			"types": "./dist/index.d.ts",
 			"svelte": "./dist/index.js"
 		},
-		"./styles/kit.css": "./src/lib/styles/kit.css"
+		"./styles/kit.css": "./dist/styles/kit.css"
 	},
 	"peerDependencies": {
 		"svelte": "^5.0.0"
