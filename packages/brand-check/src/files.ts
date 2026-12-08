@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import picomatch from "picomatch";
+import type { Exemption, Rule } from "./types.ts";
 
 export const sourceExtensions = /\.(tsx?|css|astro|svelte)$/;
 export const commentExtensions = /\.(?:[cm]?[jt]sx?|css|astro|svelte|html)$/;
@@ -84,7 +85,7 @@ async function walk(dir: string, state: Walk): Promise<void> {
   }
 }
 
-export function exemption(exempt: readonly string[] | ((file: string) => boolean) | undefined, cwd: string): (file: string) => boolean {
+export function exemption(exempt: Exemption | undefined, cwd: string): (file: string, rule: Rule) => boolean {
   if (exempt === undefined) return () => false;
   if (typeof exempt === "function") return exempt;
   const tests = exempt.map((glob) => {
