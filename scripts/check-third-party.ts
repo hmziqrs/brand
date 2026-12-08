@@ -181,7 +181,7 @@ import brand from "@hmziq/brand-astro/integration"
 
 export default defineConfig({
   site: "https://acme.test",
-  integrations: [brand({ site: "./src/site.ts", check: false })],
+  integrations: [brand({ site: "./src/site.ts", check: "error" })],
 })
 `,
 )

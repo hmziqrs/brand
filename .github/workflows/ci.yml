@@ -26,6 +26,8 @@ jobs:
       - run: bun run check:kit
       - run: bun run check:parity
       - run: bun run check:markup
+      - run: bun run check:contrast
+      - run: bun run check:assets
 
   fresh-package:
     runs-on: ubuntu-latest
