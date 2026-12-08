@@ -42,8 +42,17 @@
     "picomatch": "^4.0.2"
   },
   "devDependencies": {
+    "@hmziq/brand-core": "workspace:*",
     "@types/picomatch": "^4.0.0",
     "tsup": "8.5.1"
+  },
+  "peerDependencies": {
+    "@hmziq/brand-core": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@hmziq/brand-core": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=22.12"

@@ -113,6 +113,14 @@ for (const runtime of ["node", "bun"]) {
     0,
     /Brand check passed/,
   )
+  if (runtime === "bun") {
+    expect(
+      "hmziq-brand contrast names the missing optional core",
+      fresh.exec(runtime, [bin, "contrast"], checkDir),
+      2,
+      /needs @hmziq\/brand-core/,
+    )
+  }
 }
 
 const svelteDir = fixture("svelte-fixture")
