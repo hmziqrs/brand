@@ -1,4 +1,4 @@
-import { mkdirSync, statSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
 import { assertInstalled, freshSite, packageManifest, root, walk } from "./fresh-site-lib.ts"
 
@@ -80,6 +80,7 @@ const expect = (label: string, result: { status: number | null; stdout: string; 
 }
 
 const checkDir = fixture("check-fixture")
+const rootManifest = packageManifest(root)
 writeTo(
   checkDir,
   "package.json",
@@ -89,6 +90,7 @@ writeTo(
       private: true,
       type: "module",
       dependencies: { "@hmziq/brand-check": fresh.tarballs["@hmziq/brand-check"] },
+      devDependencies: { oxlint: rootManifest.devDependencies?.oxlint ?? "^1.85.0" },
     },
     null,
     2,
@@ -109,6 +111,45 @@ for (const runtime of ["node", "bun"]) {
   )
   expect(
     `${runtime} hmziq-brand check exits 0 on clean source`,
+    fresh.exec(runtime, [bin, "check", "src/clean.ts"], checkDir),
+    0,
+    /Brand check passed/,
+  )
+}
+
+writeTo(checkDir, "src/lint-bad.ts", "export const value: any = 1\n")
+writeTo(checkDir, "src/lint-clean.ts", "export function add(a: number): number {\n  return a + 1\n}\n")
+writeTo(checkDir, "src/comment-bad.ts", "// plain comment\nexport const value = 1\n")
+for (const runtime of ["node", "bun"]) {
+  expect(
+    `${runtime} hmziq-brand init --non-ui succeeds`,
+    fresh.exec(runtime, [bin, "init", "--non-ui"], checkDir),
+    0,
+    /created brand.config.ts|skipped brand.config.ts/,
+  )
+  for (const path of ["brand.config.ts", "oxlint.config.ts", ".oxfmtrc.json"]) {
+    if (!existsSync(join(checkDir, path))) fresh.fail(`hmziq-brand init did not write ${path}`)
+  }
+  expect(
+    `${runtime} hmziq-brand lint exits 1 on the shared preset`,
+    fresh.exec(runtime, [bin, "lint", "src/lint-bad.ts"], checkDir),
+    1,
+    /no-explicit-any/,
+  )
+  expect(
+    `${runtime} hmziq-brand lint exits 0 on clean source`,
+    fresh.exec(runtime, [bin, "lint", "src/lint-clean.ts"], checkDir),
+    0,
+    /^$/,
+  )
+  expect(
+    `${runtime} hmziq-brand check exits 1 on a new comment`,
+    fresh.exec(runtime, [bin, "check", "src/comment-bad.ts"], checkDir),
+    1,
+    /comments/,
+  )
+  expect(
+    `${runtime} hmziq-brand check exits 0 on clean source after init`,
     fresh.exec(runtime, [bin, "check", "src/clean.ts"], checkDir),
     0,
     /Brand check passed/,
