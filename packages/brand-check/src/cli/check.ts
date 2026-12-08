@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { allRules, checkHtml, checkSource, ConfigError, findConfig, htmlRules, MissingRootError, optInRules, resolveScopes, scopeExemption, sourceRules } from "../../index.ts";
 import type { Finding, HtmlRule, LoadedConfig, ResolvedScope, Rule, SourceRule } from "../../index.ts";
@@ -9,17 +9,18 @@ export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
 
 Checks the hmziq brand rules.
   With no paths, every scope in the nearest brand.config.ts/js/mjs/json runs.
+  With paths, only the scopes that cover them run, limited to those paths.
   Without a config, source rules run on ./src and HTML rules on ./dist when built pages exist.
 
   Source rules (${sourceRules.join(", ")}) run on source files.
   HTML rules (${htmlRules.join(", ")}) run on built pages.
 
 Options:
-  --rules a,b           only these rules (${allRules.join(", ")}); ${optInRules.join(" and ")} run only when named
+  --rules a,b           narrow the scopes to these rules (${allRules.join(", ")}); ${optInRules.join(" and ")} run only when named
   --since <rev>         comments and suppressions report only what is new since this git revision
   --html <dir>          run the HTML rules on this folder of built pages
   --no-html             skip the HTML rules
-  --stylesheet <css>    the Tailwind entry stylesheet the classes rule compiles against
+  --stylesheet <css>    the Tailwind entry stylesheet for the classes rule (overrides scope stylesheets)
   --format text|json    output format, default text
   --warn <rule>         report this rule as a warning, not an error (repeatable, or a,b)
   -h, --help            show this
@@ -111,16 +112,45 @@ function validate(parsed: Parsed): Input | ExitPlan {
   return { format, givenPaths: positionals, requested, cliWarn, values };
 }
 
-function resolveRules(requested: readonly string[] | undefined, stylesheet: readonly string[], fallback?: { srcRules: readonly SourceRule[]; pageRules: readonly HtmlRule[] }): { srcRules: SourceRule[]; pageRules: HtmlRule[] } | ExitPlan {
+function legacyRules(requested: readonly string[] | undefined, stylesheet: readonly string[]): { srcRules: SourceRule[]; pageRules: HtmlRule[] } | ExitPlan {
   const wanted = (rule: Rule): boolean => (requested !== undefined ? requested.includes(rule) : !isOptIn(rule));
-  const srcRules = fallback !== undefined && requested === undefined ? [...fallback.srcRules] : sourceRules.filter(wanted);
-  const pageRules = fallback !== undefined && requested === undefined ? [...fallback.pageRules] : htmlRules.filter(wanted);
+  const srcRules = sourceRules.filter(wanted);
+  const pageRules = htmlRules.filter(wanted);
   if (!srcRules.includes("classes") || stylesheet.length > 0) return { srcRules, pageRules };
-  if (requested !== undefined || fallback !== undefined) {
+  if (requested !== undefined) {
     return stop(2, "The classes rule needs a Tailwind stylesheet: --stylesheet <css> or scopes[].stylesheet in brand.config.ts / package.json brand.check.");
   }
   console.error("classes skipped: no Tailwind stylesheet found (set brand.check.stylesheet in package.json or brand.config.ts).");
   return { srcRules: srcRules.filter((rule) => rule !== "classes"), pageRules };
+}
+
+function scopeRules(scope: ResolvedScope, requested: readonly string[] | undefined, stylesheet: readonly string[]): { srcRules: SourceRule[]; pageRules: HtmlRule[]; skippedClasses: boolean } | ExitPlan {
+  const pageRules = requested === undefined ? [...scope.htmlRules] : scope.htmlRules.filter((rule) => requested.includes(rule));
+  const srcRules = requested === undefined ? [...scope.sourceRules] : scope.sourceRules.filter((rule) => requested.includes(rule));
+  if (!srcRules.includes("classes") || stylesheet.length > 0) return { srcRules, pageRules, skippedClasses: false };
+  if (scope.classesExplicit) {
+    return stop(2, `The classes rule needs a Tailwind stylesheet in scope "${scope.name}": set scopes[].stylesheet in ${scope.config} or pass --stylesheet.`);
+  }
+  return { srcRules: srcRules.filter((rule) => rule !== "classes"), pageRules, skippedClasses: true };
+}
+
+const under = (parent: string, child: string): boolean => child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
+
+function overlap(path: string, target: string): string | undefined {
+  if (under(path, target)) return target;
+  if (under(target, path)) return path;
+  return undefined;
+}
+
+function overlapPaths(scopePaths: readonly string[], targets: readonly string[]): string[] {
+  const out: string[] = [];
+  for (const target of targets) {
+    for (const path of scopePaths) {
+      const hit = overlap(path, target);
+      if (hit !== undefined && !out.includes(hit)) out.push(hit);
+    }
+  }
+  return out;
 }
 
 function legacyTargets(givenPaths: readonly string[], values: Parsed["values"], cwd: string): { paths: string[]; htmlDir: string | undefined } | ExitPlan {
@@ -139,7 +169,7 @@ function legacyPlan(loaded: LoadedConfig | null, input: Input, cwd: string): Pla
   const configSheets = (config?.stylesheet ?? []).map((path) => resolve(loaded?.dir ?? cwd, path));
   const defaults = ["src/styles/app.css", "src/styles/global.css", "src/app.css"].filter((path) => existsSync(join(cwd, path))).slice(0, 1).map((path) => join(cwd, path));
   const stylesheet = [cliSheets, configSheets, defaults].find((list) => list.length > 0) ?? [];
-  const rules = resolveRules(input.requested, stylesheet);
+  const rules = legacyRules(input.requested, stylesheet);
   if ("kind" in rules) return rules;
   return {
     kind: "legacy",
@@ -157,23 +187,27 @@ function legacyPlan(loaded: LoadedConfig | null, input: Input, cwd: string): Pla
   };
 }
 
-function scopeRun(scope: ResolvedScope, input: Input, cwd: string): ScopeRun | ExitPlan {
+function scopeRun(scope: ResolvedScope, input: Input, cwd: string, paths: readonly string[], limited: boolean): ScopeRun | ExitPlan | null {
   const cliSheets = csv(input.values.stylesheet).map((path) => resolve(cwd, path));
-  const stylesheet = cliSheets.length > 0 ? cliSheets : scope.stylesheet;
-  const rules = resolveRules(input.requested, stylesheet, { srcRules: scope.sourceRules, pageRules: scope.htmlRules });
+  const classSheets = cliSheets.length > 0 ? cliSheets : scope.stylesheet;
+  const rules = scopeRules(scope, input.requested, classSheets);
   if ("kind" in rules) return rules;
+  if (rules.skippedClasses) {
+    console.error(`classes skipped in scope "${scope.name}": no Tailwind stylesheet found (set scopes[].stylesheet in brand.config.ts).`);
+  }
+  if (rules.srcRules.length === 0 && rules.pageRules.length === 0) return null;
   const html = input.values["no-html"]
     ? undefined
     : input.values.html !== undefined
       ? resolve(cwd, input.values.html)
-      : scope.html !== undefined && existsSync(scope.html)
+      : !limited && scope.html !== undefined && existsSync(scope.html)
         ? scope.html
         : undefined;
   return {
     scope,
-    paths: scope.paths,
+    paths,
     htmlDir: html,
-    stylesheet,
+    stylesheet: rules.srcRules.includes("classes") ? classSheets : [],
     srcRules: rules.srcRules,
     pageRules: rules.pageRules,
     warn: new Set([...scope.warn, ...input.cliWarn.filter(isRule)]),
@@ -181,14 +215,23 @@ function scopeRun(scope: ResolvedScope, input: Input, cwd: string): ScopeRun | E
   };
 }
 
-function scopePlan(loaded: LoadedConfig, input: Input, cwd: string): Plan {
+function scopePlan(loaded: LoadedConfig, input: Input, cwd: string, targets: readonly string[] | undefined): Plan {
   const runs: ScopeRun[] = [];
+  let matched = 0;
   for (const scope of resolveScopes(loaded)) {
-    const run = scopeRun(scope, input, cwd);
+    const paths = targets === undefined ? scope.paths : overlapPaths(scope.paths, targets);
+    if (targets !== undefined && paths.length === 0) continue;
+    matched++;
+    const run = scopeRun(scope, input, cwd, paths, targets !== undefined);
+    if (run === null) continue;
     if ("kind" in run) return run;
-    if (run.paths.length > 0 || run.htmlDir !== undefined) runs.push(run);
+    runs.push(run);
   }
-  if (runs.length === 0) return stop(2, `Nothing to check: ${show(cwd, loaded.path)} defines no runnable scopes.`);
+  if (runs.length === 0) {
+    if (matched === 0) return stop(2, `Nothing to check: no scope in ${show(cwd, loaded.path)} covers the given paths.`);
+    if (input.requested !== undefined) return stop(0, "Brand check passed (no scope rules match).", "out");
+    return stop(2, `Nothing to check: ${show(cwd, loaded.path)} defines no runnable scopes.`);
+  }
   return { kind: "scopes", cwd, scopes: runs, format: input.format };
 }
 
@@ -207,9 +250,10 @@ async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
   } catch (error) {
     return stop(2, error instanceof Error ? error.message : String(error));
   }
-  if (input.givenPaths.length === 0 && loaded !== null && (loaded.config.scopes?.length ?? 0) > 0) {
+  if (loaded !== null && (loaded.config.scopes?.length ?? 0) > 0) {
+    const targets = input.givenPaths.length > 0 ? input.givenPaths.map((path) => resolve(cwd, path)) : undefined;
     try {
-      return scopePlan(loaded, input, cwd);
+      return scopePlan(loaded, input, cwd, targets);
     } catch (error) {
       return stop(2, error instanceof Error ? error.message : String(error));
     }

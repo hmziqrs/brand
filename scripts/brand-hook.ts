@@ -20,7 +20,10 @@ const gated = /\.(?:[cm]?[jt]sx?|css|astro|svelte|html)$/.test(path);
 const within = (dirs: readonly string[]): boolean => dirs.some((dir) => path === dir || path.startsWith(dir.endsWith(sep) ? dir : `${dir}${sep}`));
 
 const applicable = (scope: ResolvedScope): SourceRule[] =>
-  scope.sourceRules.filter((rule) => (rule === "comments" || rule === "suppressions" ? gated : source));
+  scope.sourceRules.filter((rule) => {
+    if (rule === "classes" && scope.stylesheet.length === 0) return false;
+    return rule === "comments" || rule === "suppressions" ? gated : source;
+  });
 
 const runs = scopes.filter((scope) => within(scope.paths)).map((scope): Promise<Finding[]> => {
   const rules = applicable(scope);

@@ -48,6 +48,7 @@ export interface ResolvedScope {
   stylesheet: readonly string[];
   defines: readonly string[];
   rules: readonly Rule[];
+  classesExplicit: boolean;
   sourceRules: readonly SourceRule[];
   htmlRules: readonly HtmlRule[];
   exempt: Readonly<Record<string, readonly string[]>>;
@@ -218,6 +219,9 @@ function readJson(file: string): unknown {
 }
 
 async function importConfig(file: string): Promise<unknown> {
+  if (file.endsWith(".ts") && !process.features.typescript) {
+    throw new ConfigError(file, "needs Node >=22.18 for TypeScript configs (type stripping is off); upgrade Node or use brand.config.mjs / brand.config.json");
+  }
   let loaded: unknown;
   try {
     loaded = await import(pathToFileURL(file).href);
@@ -225,7 +229,7 @@ async function importConfig(file: string): Promise<unknown> {
     throw new ConfigError(file, `could not be loaded: ${error instanceof Error ? error.message : String(error)}`);
   }
   if (isRecord(loaded) && "default" in loaded) return loaded.default;
-  return loaded;
+  throw new ConfigError(file, "must export default defineConfig({ ... })");
 }
 
 export async function loadConfig(path: string): Promise<LoadedConfig> {
@@ -248,7 +252,10 @@ export async function loadConfig(path: string): Promise<LoadedConfig> {
 function packageHasBrand(file: string): boolean {
   try {
     const pkg = readJson(file);
-    return isRecord(pkg) && pkg.brand !== undefined;
+    if (!isRecord(pkg)) return false;
+    const brand = pkg.brand;
+    if (!isRecord(brand)) return false;
+    return brand.check !== undefined || brand.scopes !== undefined || brand.since !== undefined || brand.theme !== undefined;
   } catch {
     return false;
   }
@@ -307,8 +314,7 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
   return (loaded.config.scopes ?? []).map((scope, index) => {
     const rules = resolvedRules(scope);
     const stylesheet = listOf(scope.stylesheet).map((path) => resolve(loaded.dir, path));
-    const explicitClasses = scope.rules !== undefined && scope.rules.includes("classes");
-    const kept = rules.includes("classes") && stylesheet.length === 0 && !explicitClasses ? rules.filter((rule) => rule !== "classes") : rules;
+    const classesExplicit = scope.rules !== undefined && scope.rules.includes("classes");
     return {
       name: scope.name ?? `scope-${index + 1}`,
       dir: loaded.dir,
@@ -317,9 +323,10 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
       ...(scope.html !== undefined ? { html: resolve(loaded.dir, scope.html) } : {}),
       stylesheet,
       defines: listOf(scope.defines).map((path) => resolve(loaded.dir, path)),
-      rules: kept,
-      sourceRules: kept.filter((rule): rule is SourceRule => sourceRules.some((candidate) => candidate === rule)),
-      htmlRules: kept.filter((rule): rule is HtmlRule => htmlRules.some((candidate) => candidate === rule)),
+      rules,
+      classesExplicit,
+      sourceRules: rules.filter((rule): rule is SourceRule => sourceRules.some((candidate) => candidate === rule)),
+      htmlRules: rules.filter((rule): rule is HtmlRule => htmlRules.some((candidate) => candidate === rule)),
       exempt: resolvedExempt(scope, theme),
       warn: scope.warn ?? [],
       ...(loaded.config.since !== undefined ? { since: loaded.config.since } : {}),
