@@ -170,7 +170,7 @@
       "name": "@hmziq/brand-check",
       "version": "0.0.0",
       "bin": {
-        "brand": "./bin/brand.ts",
+        "hmziq-brand": "./dist/bin/hmziq-brand.js",
       },
       "dependencies": {
         "htmlparser2": "^12.0.0",
@@ -178,6 +178,7 @@
       },
       "devDependencies": {
         "@types/picomatch": "^4.0.0",
+        "tsup": "8.5.1",
       },
     },
     "packages/brand-core": {

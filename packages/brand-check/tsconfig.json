@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "types": [
       "bun"
     ]
@@ -9,6 +10,7 @@
     "index.ts",
     "bin/*.ts",
     "src/**/*.ts",
-    "test/**/*.ts"
+    "test/**/*.ts",
+    "tsup.config.ts"
   ]
 }
