@@ -1,7 +1,10 @@
 import { check } from "../src/cli/check.ts";
+import { fmt } from "../src/cli/fmt.ts";
+import { init } from "../src/cli/init.ts";
+import { lint } from "../src/cli/lint.ts";
 import type { Command } from "../src/cli/command.ts";
 
-const commands: readonly Command[] = [check];
+const commands: readonly Command[] = [check, lint, fmt, init];
 
 const usage = `Usage: hmziq-brand <command> [paths...] [options]
 
