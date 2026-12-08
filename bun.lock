@@ -147,22 +147,23 @@
       "devDependencies": {
         "@astrojs/check": "^0.9.10",
         "@axe-core/playwright": "^4.13.0",
+        "@hmziq/brand-check": "workspace:*",
         "@tailwindcss/vite": "^4.3.0",
         "astro": "^7.3.5",
         "playwright": "^1.63.0",
         "tailwindcss": "^4.3.0",
+        "tsup": "8.5.1",
         "typescript": "~6.0.3",
       },
-      "optionalDependencies": {
-        "@hmziq/brand-check": "workspace:*",
-      },
       "peerDependencies": {
+        "@hmziq/brand-check": "workspace:^",
         "@tailwindcss/vite": "^4.1.0",
         "astro": "^7.0.0",
         "tailwindcss": "^4.1.0",
         "three": "^0.184.0",
       },
       "optionalPeers": [
+        "@hmziq/brand-check",
         "three",
       ],
     },
