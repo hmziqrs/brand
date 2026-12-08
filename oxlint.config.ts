@@ -19,6 +19,19 @@ export default defineConfig({
       },
     },
     {
+      files: ["apps/*/scripts/**", "packages/*/scripts/**", "assets/**/scripts/**"],
+      rules: {
+        "max-lines-per-function": [
+          "error",
+          {
+            max: 100,
+            skipBlankLines: true,
+            skipComments: true,
+          },
+        ],
+      },
+    },
+    {
       files: [
         "scripts/lint-brand.ts",
         "scripts/check-parity.ts",
