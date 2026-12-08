@@ -171,6 +171,21 @@ export function inBand(theme: Theme, mode: Mode, band: Band): Tokens {
   return { ...theme[mode], ...overrides }
 }
 
+export function sameElement(css: string, classes: readonly string[]): Tokens {
+  const mode: Mode = classes.includes("dark") || classes.includes("glass-dark") ? "dark" : "light"
+  const tokens = { ...readTheme(css)[mode] }
+  for (const { selectors, body } of styleRules(css)) {
+    const matches = selectors.some((selector) => {
+      if (selector === ".light") return classes.includes("light")
+      if (selector === ".dark") return classes.includes("dark")
+      if (selector === '[data-variant="glass-dark"]') return classes.includes("glass-dark")
+      return /^\.band-[\w-]+$/.test(selector) && classes.includes(selector.slice(1))
+    })
+    if (matches) applyDecls(body, [tokens])
+  }
+  return tokens
+}
+
 export function resolve(tokens: Tokens, name: string, seen = new Set<string>()): string {
   const key = name.startsWith("--") ? name : `--${name}`
   const value = tokens[key]

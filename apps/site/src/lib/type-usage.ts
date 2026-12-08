@@ -179,7 +179,7 @@ function readWeights(css: string, theme: Theme) {
 }
 
 function readTheme(): Theme {
-  const css = ["system.css", "palette.css"]
+  const css = ["palette.css", "system.css"]
     .map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8"))
     .join("\n")
     .replace(/\/\*[\s\S]*?\*\//g, "");

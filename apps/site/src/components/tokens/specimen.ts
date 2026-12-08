@@ -2,7 +2,7 @@ import paletteCss from "@hmziq/brand-core/palette.css?raw";
 import systemCss from "@hmziq/brand-core/system.css?raw";
 import { brandScale, type TokenKind } from "../../lib/type-usage";
 
-const themeCss = `${systemCss}\n${paletteCss}`;
+const themeCss = `${paletteCss}\n${systemCss}`;
 
 const themeVar = (name: string): string | undefined => themeCss.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1].trim();
 

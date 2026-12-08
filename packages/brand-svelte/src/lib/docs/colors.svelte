@@ -7,7 +7,7 @@
 	import Tag from "$brand/components/tag.svelte";
 	import DocsPage from "./docs-page.svelte";
 
-	const themeCss = `${systemCss}\n${paletteCss}`;
+	const themeCss = `${paletteCss}\n${systemCss}`;
 	const theme = readTheme(themeCss);
 	const hex = (mode: Mode, name: string) => toHex(color(theme[mode], name).rgb);
 	const modes: Mode[] = ["dark", "light"];

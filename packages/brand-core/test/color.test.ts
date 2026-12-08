@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { color, contrast, hues, hueUses, inBand, kitPairs, measure, over, parseColor, readTheme, resolve, svgPaint, themeParity, toHex } from "../src/color"
+import { color, contrast, hues, hueUses, inBand, kitPairs, measure, over, parseColor, readTheme, resolve, sameElement, svgPaint, themeParity, toHex } from "../src/color"
 
 const must = <T>(value: T | null | undefined): T => {
   if (value == null) throw new Error("Missing test value")
   return value
 }
 
-const themeCss = ["../system.css", "../palette.css"].map((file) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8")).join("\n")
+const themeCss = ["../palette.css", "../system.css"].map((file) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8")).join("\n")
 
 describe("parseColor", () => {
   it("parses oklch into gamma-encoded rgb", () => {
@@ -204,6 +204,20 @@ describe("bands", () => {
         expect(color(inBand(theme, mode, "band-orange"), token)).toEqual(color(inBand(theme, mode, "band-brand"), token))
       }
     }
+  })
+
+  it("resolves a band and a mode on the same element in cascade order", () => {
+    const theme = readTheme(themeCss)
+    const darkBrand = sameElement(themeCss, ["dark", "band-brand"])
+    expect(color(darkBrand, "background").rgb).toEqual(color(theme.dark, "brand").rgb)
+    expect(color(darkBrand, "foreground").rgb).toEqual(color(theme.dark, "on-brand").rgb)
+    expect(color(darkBrand, "primary").rgb).toEqual(color(theme.dark, "on-brand").rgb)
+    const lightBrand = sameElement(themeCss, ["light", "band-brand"])
+    expect(color(lightBrand, "background").rgb).toEqual(color(theme.light, "brand").rgb)
+    const lightGray = sameElement(themeCss, ["light", "band-gray"])
+    expect(color(lightGray, "background").rgb).toEqual(color(theme.light, "band").rgb)
+    const glassBrand = sameElement(themeCss, ["glass-dark", "band-brand"])
+    expect(color(glassBrand, "background").rgb).toEqual(color(theme.glass, "brand").rgb)
   })
 
   it("inBand refuses a band theme.css doesn't define", () => {

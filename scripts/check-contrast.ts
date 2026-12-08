@@ -5,7 +5,7 @@ import { kitPairs, measure, themeParity } from "../packages/brand-core/src/color
 import type { Result } from "../packages/brand-core/src/color.ts"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
-const theme = ["system.css", "palette.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")
+const theme = ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")
 const kit = readFileSync(join(root, "packages/brand-astro/src/styles/kit.css"), "utf8")
 const combined = theme + "\n" + kit
 const results: Result[] = [...measure(theme), ...measure(combined, kitPairs)]

@@ -72,7 +72,7 @@ writeJson(
 
 writeFileSync(
   join(out, "theme.css"),
-  ["system.css", "palette.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n"),
+  ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n"),
 );
 
 const coreVersion: string = readJson<{ version: string }>(join(root, "packages/brand-core/package.json")).version;

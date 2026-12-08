@@ -80,7 +80,7 @@
 		{ name: 'widest', value: '--tracking-widest' },
 	]
 
-	const contrast = measure(`${systemCss}\n${paletteCss}`)
+	const contrast = measure(`${paletteCss}\n${systemCss}`)
 </script>
 
 <script lang="ts">

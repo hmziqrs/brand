@@ -21,7 +21,7 @@
 		...page
 	}: SiteHeadProps = $props();
 
-	const themeCss = `${systemCss}\n${paletteCss}`;
+	const themeCss = `${paletteCss}\n${systemCss}`;
 	const config = brandSite();
 	const authorX = config.author?.socials?.find((s) => s.platform === "x");
 	const creator = authorX ? (authorX.handle ?? authorX.href) : undefined;
