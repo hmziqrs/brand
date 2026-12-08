@@ -198,6 +198,17 @@ describe("checkHtml", () => {
     expect(await checkHtml(join(dir, "html/ok"))).toEqual([])
   })
 
+  test("finds pages under a gitignored dist root", async () => {
+    const root = join(dir, "html-git")
+    write("html-git/.gitignore", "dist/\n")
+    write("html-git/dist/index.html", page("<p>Above</p><h1>T</h1>"))
+    spawnSync("git", ["init", "-q"], { cwd: root })
+
+    const found = await checkHtml(join(root, "dist"), { rules: ["above-h1"], cwd: root })
+
+    expect(found.map((f) => f.rule)).toEqual(["above-h1"])
+  })
+
   test("labels on rendered classes with slot", async () => {
     write("html/labels/index.html", page('<h1>T</h1><footer data-slot="site-footer"><p class="font-mono text-xs uppercase">Product</p></footer>'))
     const found = await checkHtml(join(dir, "html/labels"))

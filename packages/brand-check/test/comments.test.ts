@@ -383,6 +383,7 @@ describe("comments rule", () => {
     expect(comments("a.ts", source, { bin: false }).map((finding) => `${finding.line}:${finding.snippet}`)).toEqual([
       "1:plain note",
       "2:why:no space after the colon",
+      "3:why: block invariant",
       "4:why:",
       "5:@deprecated",
       "7:not jsdoc @deprecated",

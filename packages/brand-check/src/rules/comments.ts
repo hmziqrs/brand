@@ -9,6 +9,7 @@ const deprecated = /^@deprecated(?:\s+[\s\S]*\S)?$/
 const reference = /^\/\/\/\s*<reference\b/
 const type = /^@type\s+\{[\s\S]*\}$/
 const js = new Set([".js", ".mjs", ".cjs"])
+const blockWhy = new Set([".css", ".html", ".astro", ".svelte"])
 
 function exportFollows(source: string, from: number) {
   let i = from
@@ -22,7 +23,7 @@ function allowed(comment: Comment, source: string, context: GateContext, file: s
   if (comment.kind === "shebang") return context.bin
   const text = normalizeComment(comment.text)
   if (comment.kind === "line" && (invariant.test(text) || reference.test(comment.text))) return true
-  if (comment.kind === "block" && invariant.test(text)) return true
+  if (comment.kind === "block" && invariant.test(text) && blockWhy.has(extname(file).toLowerCase())) return true
   if (isJsdoc(comment) && type.test(text) && js.has(extname(file).toLowerCase())) return true
   return isJsdoc(comment) && deprecated.test(text) && exportFollows(source, comment.end)
 }

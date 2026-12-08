@@ -79,5 +79,31 @@ describe("collect", () => {
     expect(found).toEqual([join(root, "src/keep.css")])
   })
 
+  test("walks a gitignored root so explicit build output is still scanned", async () => {
+    const root = join(dir, "ignored-root")
+    mkdirSync(root, { recursive: true })
+    git(root, "init", "-q")
+    write(root, ".gitignore", "dist/\n")
+    const page = write(root, "dist/index.html", "<h1>Title</h1>")
+    write(root, "src/keep.css", ".a { color: red; }")
+
+    expect(await collect([join(root, "dist")], (file) => file.endsWith(".html"), root)).toEqual([page])
+  })
+
+  test("skips dot directories on the git and walk paths alike", async () => {
+    const root = join(dir, "dots")
+    mkdirSync(root, { recursive: true })
+    git(root, "init", "-q")
+    const visible = write(root, "src/keep.ts", "export const a = 1")
+    write(root, ".storybook/hidden.ts", "export const a = 1")
+    git(root, "add", "-f", "src/keep.ts", ".storybook/hidden.ts")
+    const outside = join(dir, "dots-plain")
+    write(outside, "src/keep.ts", "export const a = 1")
+    write(outside, ".storybook/hidden.ts", "export const a = 1")
+
+    expect(await collect([root], accept, root)).toEqual([visible])
+    expect(await collect([outside], accept, outside)).toEqual([join(outside, "src/keep.ts")])
+  })
+
   test("still rejects missing roots", () => expect(collect([join(dir, "missing")], accept, dir)).rejects.toMatchObject({ code: "ENOENT" }))
 })

@@ -21,7 +21,7 @@ const defaultIgnores = new Set(["node_modules", "dist", "build", "coverage", ".a
 
 const ignored = (file: string, root: string): boolean => {
   const rel = relative(root, file);
-  return rel.endsWith(".d.ts") || rel.split(sep).some((segment) => defaultIgnores.has(segment));
+  return rel.endsWith(".d.ts") || rel.split(sep).some((segment) => segment.startsWith(".") || defaultIgnores.has(segment));
 };
 
 export async function collect(roots: readonly string[], accept: (file: string) => boolean, cwd: string): Promise<string[]> {
@@ -40,15 +40,32 @@ export async function collect(roots: readonly string[], accept: (file: string) =
 type Walk = { accept: (file: string) => boolean; out: string[]; root: string };
 
 async function discover(root: string, accept: (file: string) => boolean, out: string[]): Promise<void> {
-  try {
-    const names = git(root, ["ls-files", "-co", "--exclude-standard", "-z"]).split("\0").sort();
-    for (const name of names) {
-      if (name === "") continue;
-      const file = resolve(root, name);
-      if (existsSync(file) && !ignored(file, root) && accept(file)) out.push(file);
-    }
-  } catch {
+  const names = gitNames(root);
+  if (names === null || names.length === 0) {
     await walk(root, { accept, out, root });
+    return;
+  }
+  for (const name of names) {
+    const file = resolve(root, name);
+    if (existsSync(file) && !ignored(file, root) && accept(file)) out.push(file);
+  }
+}
+
+function gitNames(root: string): string[] | null {
+  if (ignoredRoot(root)) return null;
+  try {
+    return git(root, ["ls-files", "-co", "--exclude-standard", "-z"]).split("\0").filter((name) => name !== "").sort();
+  } catch {
+    return null;
+  }
+}
+
+function ignoredRoot(root: string): boolean {
+  try {
+    git(root, ["check-ignore", "--no-index", "-q", "."]);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -60,7 +77,6 @@ async function isDirectory(path: string, entry: { isSymbolicLink(): boolean; isD
 async function walk(dir: string, state: Walk): Promise<void> {
   const entries = (await readdir(dir, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name));
   for (const entry of entries) {
-    if (entry.name.startsWith(".")) continue;
     const path = join(dir, entry.name);
     if (ignored(path, state.root)) continue;
     if (await isDirectory(path, entry)) await walk(path, state);
