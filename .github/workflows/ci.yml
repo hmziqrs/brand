@@ -36,6 +36,7 @@ jobs:
           bun-version: 1.4.3
       - run: bun install --frozen-lockfile
       - run: bun run check:fresh-package
+      - run: bun run check:third-party
       - run: bun run check:exports
       - run: bun run check:neutral
       - run: bun run check:shader-posters
