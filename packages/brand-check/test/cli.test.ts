@@ -109,6 +109,27 @@ describe("init", () => {
     expect(result.output).toContain("@hmziq/brand-check/tsconfig.strict.json");
   });
 
+  test("UI init without Tailwind leaves the classes rule off", () => {
+    const dir = fixture(["brand-check"]);
+    write(dir, "src/clean.ts", 'export const accent = "text-foreground";\n');
+    expect(run(dir, ["init"]).status).toBe(0);
+    const config = read(dir, "brand.config.ts");
+    expect(config).not.toContain("classes");
+    expect(config).not.toContain("stylesheet");
+    const checked = run(dir, ["check", "src/clean.ts"]);
+    expect(checked.status).toBe(0);
+    expect(checked.output).not.toContain("classes rule");
+  });
+
+  test("UI init ignores a stylesheet without Tailwind", () => {
+    const dir = fixture();
+    write(dir, "src/styles/global.css", "body { color: black; }\n");
+    expect(run(dir, ["init"]).status).toBe(0);
+    const config = read(dir, "brand.config.ts");
+    expect(config).not.toContain("classes");
+    expect(config).not.toContain("stylesheet");
+  });
+
   test("non-ui keeps only comments and suppressions", () => {
     const dir = fixture();
     const result = run(dir, ["init", "--non-ui"]);
@@ -126,11 +147,23 @@ describe("init", () => {
     expect(settings.hooks.PostToolUse[0]?.hooks[0]?.command).toBe("hmziq-brand hook");
   });
 
-  test("uses a JavaScript oxlint config without type stripping", () => {
-    const dir = fixture();
+  test("uses JavaScript configs without type stripping", () => {
+    const dir = fixture(["brand-check"]);
+    write(dir, "src/clean.ts", 'export const accent = "text-foreground";\n');
     expect(runInit(["--non-ui"], dir, false)).toBe(0);
+    expect(read(dir, "brand.config.mjs")).toContain("export default");
     expect(read(dir, "oxlint.config.mjs")).toContain("defineConfig");
+    expect(() => read(dir, "brand.config.ts")).toThrow();
     expect(() => read(dir, "oxlint.config.ts")).toThrow();
+    expect(run(dir, ["check", "src/clean.ts"]).status).toBe(0);
+  });
+
+  test("does not add a second brand config", () => {
+    const dir = fixture();
+    write(dir, "brand.config.ts", "keep me\n");
+    expect(runInit(["--non-ui"], dir, false)).toBe(0);
+    expect(read(dir, "brand.config.ts")).toBe("keep me\n");
+    expect(() => read(dir, "brand.config.mjs")).toThrow();
   });
 
   test("does not add a second oxlint config", () => {
