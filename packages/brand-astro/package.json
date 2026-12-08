@@ -22,7 +22,7 @@
   "files": [
     "src",
     "integration",
-    "dist"
+    "dist/integration"
   ],
   "sideEffects": [
     "**/*.css",
@@ -62,7 +62,7 @@
     "typescript": "~6.0.3"
   },
   "peerDependencies": {
-    "@hmziq/brand-check": "workspace:*",
+    "@hmziq/brand-check": "workspace:^",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^7.0.0",
     "tailwindcss": "^4.1.0",
