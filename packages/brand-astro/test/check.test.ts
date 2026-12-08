@@ -1,0 +1,111 @@
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { checkBuiltHtml } from "../integration/check.ts";
+import type { AstroIntegrationLogger } from "astro";
+
+let dir = "";
+
+beforeAll(() => {
+  dir = mkdtempSync(join(tmpdir(), "brand-astro-check-"));
+});
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+const write = (root: string, path: string, text: string): string => {
+  const file = join(root, path);
+  mkdirSync(join(file, ".."), { recursive: true });
+  writeFileSync(file, text);
+  return file;
+};
+
+const page = (main: string) => `<!doctype html><html><body><header data-slot="nav-bar"><nav><a>Blog</a></nav></header><main>${main}</main></body></html>`;
+
+type Messages = { info: string[]; warn: string[] };
+
+const fake = (): { logger: AstroIntegrationLogger; messages: Messages } => {
+  const messages: Messages = { info: [], warn: [] };
+  const logger = {
+    info: (message: string) => {
+      messages.info.push(message);
+    },
+    warn: (message: string) => {
+      messages.warn.push(message);
+    },
+  } as unknown as AstroIntegrationLogger;
+  return { logger, messages };
+};
+
+const fixture = (name: string, config: unknown, pages: Record<string, string>): string => {
+  const root = join(dir, name);
+  mkdirSync(join(root, ".git"), { recursive: true });
+  write(root, "src/index.ts", "export const a = 1;\n");
+  write(root, "brand.config.json", JSON.stringify(config));
+  for (const [path, html] of Object.entries(pages)) write(root, path, html);
+  return root;
+};
+
+const check = (root: string, level: "warn" | "error" = "error") => {
+  const { logger, messages } = fake();
+  return { run: checkBuiltHtml({ dir: pathToFileURL(join(root, "dist") + "/"), root, level, logger }), messages };
+};
+
+describe("checkBuiltHtml", () => {
+  test("honors the owning scope's exemption for built pages", async () => {
+    const root = fixture(
+      "exempt",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"], exempt: { "above-h1": ["dist/og/**"] } }] },
+      {
+        "dist/index.html": page("<h1>Title</h1>"),
+        "dist/og/card.html": page("<p>Above</p><h1>Title</h1>"),
+      },
+    );
+    const { run, messages } = check(root);
+    await run;
+    expect(messages.info).toContain("Built pages follow the brand rules.");
+    expect(messages.warn).toEqual([]);
+  });
+
+  test("reports a built page the owning scope covers", async () => {
+    const root = fixture(
+      "reports",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] },
+      { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
+    );
+    const { run } = check(root);
+    await expect(run).rejects.toThrow("above-h1");
+  });
+
+  test("scope warn rules downgrade findings to warnings", async () => {
+    const root = fixture(
+      "warn",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"], warn: ["above-h1"] }] },
+      { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
+    );
+    const { run, messages } = check(root);
+    await run;
+    expect(messages.warn).toHaveLength(1);
+    expect(messages.warn[0]).toContain("above-h1");
+  });
+
+  test("check: warn logs instead of throwing", async () => {
+    const root = fixture(
+      "level-warn",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] },
+      { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
+    );
+    const { run, messages } = check(root, "warn");
+    await run;
+    expect(messages.warn).toHaveLength(1);
+    expect(messages.warn[0]).toContain("above-h1");
+  });
+
+  test("skips when the owning scope runs no HTML rule", async () => {
+    const root = fixture("no-html-rule", { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors"] }] }, { "dist/index.html": page("<p>Above</p><h1>Title</h1>") });
+    const { run, messages } = check(root);
+    await run;
+    expect(messages.info[0]).toContain("no brand scope owning");
+    expect(messages.warn).toEqual([]);
+  });
+});
