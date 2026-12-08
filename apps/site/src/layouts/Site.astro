@@ -8,6 +8,7 @@ import Container from "#brand/blocks/site/container.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import SiteHead from "#brand/blocks/site/site-head.astro";
 import { site } from "#brand/site.ts";
+import { ogImage } from "../lib/og-pages";
 
 interface Props {
   title: string;
@@ -28,7 +29,7 @@ const next = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SiteHead title={title} description={description} noindex={noindex} />
+    <SiteHead title={title} description={description} noindex={noindex} image={ogImage(path)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>

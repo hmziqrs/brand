@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { root } from "./repo-root";
 
 export type Scope = "component" | "demo";
 export type Use = {
@@ -57,7 +57,6 @@ type Root = { dir: string; scope: Scope };
 type Element = { line: number; lastLine: number; classes: string; tokens: Map<TokenKind, [token: string, utility: string][]> };
 type Preview = Use["preview"];
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const env = (import.meta as { env?: { DEV?: boolean } }).env;
 const dev = env?.DEV ?? true;
 const storybook = dev ? "http://localhost:6007" : "/storybook";

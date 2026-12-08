@@ -1,17 +1,11 @@
 ---
-import { ArrowRight } from "@lucide/astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
-import Container from "#brand/blocks/site/container.astro";
-import PiecesWall from "../components/pieces-wall.astro";
-import SlopPage from "../components/slop-page.astro";
-import Splash from "../components/motion/splash.astro";
-import StringField from "../components/string-field.astro";
-import Site from "../layouts/Site.astro";
-import { links } from "../lib/links";
 import roster from "@hmziq/brand-roster/pieces.json";
-import { cn } from "#brand/utils.ts";
+import PartsSection from "../components/home/parts-section.astro";
+import SixWall from "../components/home/six-wall.astro";
+import SpreadHero from "../components/home/spread-hero.astro";
+import Site from "../layouts/Site.astro";
 
-const pieceCount = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
+const parts = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
 
 const businesses = [
   ["invoicing", "glow"],
@@ -21,66 +15,10 @@ const businesses = [
   ["plumbing", "glass"],
   ["gardening", "brutal"],
 ] as const;
-
-const title = "text-section font-medium text-balance";
-const prose = "max-w-[40rem] text-lede text-pretty";
 ---
 
-<Site title="brand by hmziq: a brand identity for my websites, apps, posts and videos" description="One look for everything I make: websites, apps, images, social media posts, changelogs, press releases, blogs and videos. See it, and build your own.">
-  <article class="flex flex-col gap-32 pb-32">
-    <header class="relative -mt-16 flex min-h-svh flex-col pt-16">
-      <StringField />
-      <Container size="wide" class="relative flex flex-1 flex-col items-center justify-center py-24 text-center">
-        <h1 class="text-display font-medium text-balance">No more slop<span class="text-primary">.</span></h1>
-        <p class="mt-6 max-w-[34rem] text-lede text-pretty">Learn to make a design identity.<br />Stop getting generic slop from AI.</p>
-      </Container>
-    </header>
-
-    <section>
-      <Container size="wide">
-        <h2 class={cn(title, "text-center")}>You must've come across sites like these.</h2>
-        <div class="mt-16 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-6" role="img" aria-label="Six made-up websites for six different businesses, in different colors and layouts, all saying the same things.">
-          {businesses.map(([business, skin]) => <SlopPage business={business} skin={skin} />)}
-        </div>
-      </Container>
-    </section>
-
-    <section>
-      <Container size="wide">
-        <h2 class={title}>The same look on everything I make.</h2>
-        <p class={`${prose} mt-6`}>Websites, images, social media posts, changelogs, press releases, blogs, video intros and outros. They all get the same components and graphics, so if you come across two of them, you'll see the similarities.</p>
-        <div class="same-look mt-16 grid items-end gap-6">
-          <figure class="min-w-0">
-            <img src="/og.png" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-card ring-1 ring-foreground/10" />
-            <figcaption class="mt-2 text-sm text-muted-foreground">An image for a social media post</figcaption>
-          </figure>
-          <figure class="min-w-0">
-            <div class="overflow-hidden rounded-card ring-1 ring-foreground/10"><Splash layout="wide" /></div>
-            <figcaption class="mt-2 text-sm text-muted-foreground">A video intro</figcaption>
-          </figure>
-          <figure class="min-w-0">
-            <div class="overflow-hidden rounded-card ring-1 ring-foreground/10"><Splash layout="tall" /></div>
-            <figcaption class="mt-2 text-sm text-muted-foreground">A short</figcaption>
-          </figure>
-        </div>
-      </Container>
-    </section>
-
-    <section id="pieces" class="scroll-mt-24">
-      <Container size="wide">
-        <h2 class={title}>It isn't finished.</h2>
-        <p class={`${prose} mt-6`}>It's still raw, and none of my sites use it yet. These are some of the {pieceCount} pieces so far, running live.</p>
-        <ButtonLink href={links.pieces} variant="outline" class="mt-8">Browse all of them<ArrowRight data-icon="inline-end" /></ButtonLink>
-        <div class="mt-16"><PiecesWall /></div>
-      </Container>
-    </section>
-  </article>
+<Site title="brand by hmziq: my design identity as a kit, so AI stops making me slop" description={`AI builds the same page for everyone. My colour, font, rings and ${parts} parts are written down as a kit, so what it builds for me looks like mine. See it happen, then follow my steps.`}>
+  <SpreadHero parts={parts} />
+  <SixWall businesses={businesses} />
+  <PartsSection parts={parts} />
 </Site>
-
-<style is:global>
-  @media (min-width: 640px) {
-    .same-look {
-      grid-template-columns: 1.9fr 1.78fr 0.56fr;
-    }
-  }
-</style>

@@ -92,7 +92,7 @@ To make sure no human or AI agent ever drifts again, we moved enforcement out of
 - **Compiler-backed `check:classes`** (`packages/brand-check/src/rules/classes.ts`): compiles every extracted class against the kit's actual Tailwind v4 stylesheets. Fails on any hallucinated utility (`rounded-foo`, `shadow-soft`, `text-brand-blue`), typoed variant (`hovr:bg-muted`), or undeclared CSS variable (`text-[var(--foo)]`, `bg-(--nope)`). On its first run, it caught **4 real silent bugs** already in the repo (`ring-sidebar-outline` missing in Astro `kit.css`, Svelte `collection-toolbar` using Astro-only outline tokens, `origin-top-center` → `origin-top`, and dead `ps-out`).
 - **Closed-set `scale` & raw CSS rules:** closed allowlists for `font-*`, `rounded-*`, and `shadow-*`; raw CSS `font-weight` must use `var(--font-weight-*)`; raw CSS `font-size` rejects `px`/`rem`/`vw`; `colors.js` rejects raw `rgb()`/`hsl()`/`oklch()` and named colors in `.css`, `<style>`, `style=""`, utilities, and TS string literals.
 - **New `check:conventions` & `check:exports`:** enforces `astro:page-load` via `onPage`/`mountEach`, single core theme runtime (caught and removed a duplicate runtime in `svelte-app`), bun-only lockfile, and fails on unrecorded new or removed package export paths.
-- **Instant per-edit agent feedback (`.claude/settings.json`):** a `PostToolUse` hook (`scripts/brand-hook.ts`) runs all brand rules on every `Edit`/`Write`/`MultiEdit` in **70–100ms** and exits `2` with exact line-numbered findings so agents fix drift immediately instead of relying on memory.
+- **Instant per-edit agent feedback (`.claude/settings.json`):** a `PostToolUse` hook (`hmziq-brand hook`) runs all brand rules on every `Edit`/`Write`/`MultiEdit` in **70–100ms** and exits `2` with exact line-numbered findings so agents fix drift immediately instead of relying on memory.
 
 ---
 
@@ -165,9 +165,9 @@ Every rule an agent must follow here is a check with a failure message, and no c
 | Comment units | 2,129 (207 KB, plus 18 KB `checkJs` JSDoc) | **0 non-directive** (2,267 comments stripped across 416 files; native `.ts` removed the JSDoc exception) |
 | Inline suppressions | 94 | **0** (inline-ignore code deleted from `brand-check` & `check-neutral`) |
 | `oxlint` warnings | 352 (across 127 rules) | **0**, enforced with `--deny-warnings` |
-| `AGENTS.md` | 9,165 B | **348 B (3 rules, unchanged)** |
+| `AGENTS.md` | 9,165 B | **525 B (4 rules; the fourth points agents at the kit's component index)** |
 
-The loop is three lines: edit → the `PostToolUse` hook (`scripts/brand-hook.ts`) → exit 2 with `file:line rule message` → the agent fixes it. The same rules run in `bun run lint`, so CI and the agent see one truth.
+The loop is three lines: edit → the `PostToolUse` hook (`hmziq-brand hook`) → exit 2 with `file:line rule message` → the agent fixes it. The same rules run in `bun run lint`, so CI and the agent see one truth.
 
 Before, `data-state.svelte` carried both a `svelte-ignore state_referenced_locally` and a prose comment explaining why reading `delay` once was intentional. After, `untrack(() => delay)` expresses that intent in code, so neither the comment nor the suppression is needed:
 

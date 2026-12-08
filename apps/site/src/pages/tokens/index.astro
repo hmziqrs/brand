@@ -1,7 +1,8 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import { type } from "@hmziq/brand-core/recipes";
-import PageTop from "../../components/page-top.astro";
+import PageHero from "../../components/page/page-hero.astro";
+import PageSection from "../../components/page/page-section.astro";
 import { scaleOrder, styleFor, styleText } from "../../components/tokens/specimen";
 import TokenRow from "../../components/tokens/token-row.astro";
 import Site from "../../layouts/Site.astro";
@@ -56,12 +57,12 @@ const scopes = [
 ---
 
 <Site title="Tokens in use" description="Every type style, weight, line height, family, corner, shadow and spacing step the kits use, with where each one is used." closing={false} noindex>
-  <PageTop
+  <PageHero
     title="Every token in use."
     lede={`${usage.totals.elements} elements with token classes across ${usage.totals.files} files, read live from the working tree. ${usage.totals.off} off the scale.`}
   />
-  <Container size="wide" class="pb-32">
-    <div data-type-tokens data-scope="all" class="group/scope flex flex-col gap-16 md:gap-24">
+  <div data-type-tokens data-scope="all" class="group/scope pb-16 md:pb-24">
+    <Container size="wide">
       <div class="flex flex-col gap-6">
         <div class="flex flex-wrap items-center gap-3">
           <span class={type.label}>Show uses in</span>
@@ -72,7 +73,7 @@ const scopes = [
                   type="button"
                   data-scope-pick={scope.id}
                   aria-pressed={scope.id === "all" ? "true" : "false"}
-                  class="rounded-full px-4 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground motion-reduce:transition-none"
+                  class="rounded-full px-4 py-1 text-sm text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
                 >
                   {scope.label}
                 </button>
@@ -86,7 +87,7 @@ const scopes = [
               <li class="bg-background">
                 <a href={`#${group.kind}`} class="flex h-full flex-col gap-1 p-4 hover:bg-muted">
                   <span class={type.label}>{group.name}</span>
-                  <span class="text-xl"><span class={type.number}>{group.defined}</span> on the scale</span>
+                  <span class="text-lg font-medium"><span class="tabular-nums text-muted-foreground">{group.defined}</span> on the scale</span>
                   <span class={type.small} data-off={group.off}>{group.inUse} in use · {group.off} off · {group.allowed} allowed</span>
                 </a>
               </li>
@@ -95,69 +96,73 @@ const scopes = [
           <li class="bg-background">
             <a href="#combos" class="flex h-full flex-col gap-1 p-4 hover:bg-muted">
               <span class={type.label}>Combinations</span>
-              <span class="text-xl"><span class={type.number}>{usage.combos.length}</span> distinct</span>
+              <span class="text-lg font-medium"><span class="tabular-nums text-muted-foreground">{usage.combos.length}</span> distinct</span>
               <span class={type.small}>Size, weight, line height and spacing together</span>
             </a>
           </li>
         </ul>
       </div>
+    </Container>
 
-      {
-        groups.map((group) => (
-          <section id={group.kind} class="scroll-mt-24">
-            <h2 class={type.section}>{group.name}</h2>
-            <p class:list={[type.small, "mt-3"]}>{group.rule}</p>
-            {scaleOrder[group.kind].length > 0 && <p class="mt-1 font-mono text-xs text-muted-foreground">{scaleOrder[group.kind].join("  ")}</p>}
-            <p class:list={[type.small, "mt-1"]}>
-              {group.defined} on the scale, {group.inUse} in use, {group.off} off it, {group.allowed} allowed by the rule.
-            </p>
-            <ul class="mt-8">
-              {group.rows.map((row) => (
-                <TokenRow
-                  name={label(row)}
-                  value={row.value}
-                  specimen={group.specimen}
-                  specimenClass={group.specimenClass}
-                  swatch={group.swatch}
-                  specimenStyle={styleText(styleFor(row.kind, row.token, row.value))}
-                  status={row.status}
-                  allowances={row.allowances}
-                  offCount={row.offCount}
-                  componentCount={row.componentCount}
-                  demoCount={row.demoCount}
-                  count={row.count}
-                  uses={row.uses}
-                />
-              ))}
-            </ul>
-          </section>
-        ))
-      }
+    {
+      groups.map((group) => (
+        <PageSection id={group.kind} title={group.name}>
+          <Fragment slot="aside">
+            <div class="flex flex-col gap-3">
+              <p class={type.small}>{group.rule}</p>
+              {scaleOrder[group.kind].length > 0 && <p class="font-mono text-sm break-words text-muted-foreground">{scaleOrder[group.kind].join("  ")}</p>}
+              <p class={type.small}>
+                {group.defined} on the scale, {group.inUse} in use, {group.off} off it, {group.allowed} allowed by the rule.
+              </p>
+            </div>
+          </Fragment>
+          <ul>
+            {group.rows.map((row) => (
+              <TokenRow
+                name={label(row)}
+                value={row.value}
+                specimen={group.specimen}
+                specimenClass={group.specimenClass}
+                swatch={group.swatch}
+                specimenStyle={styleText(styleFor(row.kind, row.token, row.value))}
+                status={row.status}
+                allowances={row.allowances}
+                offCount={row.offCount}
+                componentCount={row.componentCount}
+                demoCount={row.demoCount}
+                count={row.count}
+                uses={row.uses}
+              />
+            ))}
+          </ul>
+        </PageSection>
+      ))
+    }
 
-      <section id="combos" class="scroll-mt-24">
-        <h2 class={type.section}>Combinations</h2>
-        <p class:list={[type.small, "mt-3"]}>
+    <PageSection id="combos" title="Combinations">
+      <Fragment slot="aside">
+        <p class={type.small}>
           The size, weight, line height and letter spacing found together on one element, most used first.
         </p>
-        <ul class="mt-8">
-          {
-            usage.combos.map((combo) => (
-              <TokenRow
-                name={combo.key}
-                value={comboValue(combo)}
-                specimen="Aa The quick brown fox"
-                specimenStyle={comboStyle(combo)}
-                componentCount={combo.componentCount}
-                demoCount={combo.demoCount}
-                count={combo.count}
-                uses={combo.uses}
-              />
-            ))
-          }
-        </ul>
-      </section>
-    </div>
-  </Container>
+      </Fragment>
+      <ul>
+        {
+          usage.combos.map((combo) => (
+            <TokenRow
+              name={combo.key}
+              value={comboValue(combo)}
+              specimen="Aa The quick brown fox"
+              specimenStyle={comboStyle(combo)}
+              componentCount={combo.componentCount}
+              demoCount={combo.demoCount}
+              count={combo.count}
+              uses={combo.uses}
+            />
+          ))
+        }
+      </ul>
+    </PageSection>
+  </div>
 </Site>
 
 <script>

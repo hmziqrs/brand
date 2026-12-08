@@ -26,5 +26,5 @@ if (parity.length) {
   console.error(`\n${parity.length} token(s) differ between themes without being colors. Themes may only change colors: fix packages/brand-core/theme.css.`)
 }
 if (failed.length || parity.length) process.exit(1)
-console.log(`\nAll ${results.length} pairs pass AA in dark and light.`)
+console.log(`\nAll ${results.length} pairs pass AA in dark and light; the ${results.filter((r) => r.brand).length} brand orange pairs in dark.`)
 console.log("Light, dark and glass-dark agree on every non-color token.")

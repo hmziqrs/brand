@@ -484,6 +484,7 @@
 @hmziq/brand-core/motion/ring-shapes
 @hmziq/brand-core/motion/rings
 @hmziq/brand-core/motion/scenes
+@hmziq/brand-core/motion/scenes/blocks
 @hmziq/brand-core/motion/scenes/coins
 @hmziq/brand-core/motion/scenes/helix
 @hmziq/brand-core/motion/scenes/lattice

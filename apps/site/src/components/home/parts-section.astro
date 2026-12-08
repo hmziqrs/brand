@@ -1,0 +1,30 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import ButtonLink from '#brand/blocks/site/button-link.astro';
+import Container from '#brand/blocks/site/container.astro';
+import PiecesWall from '../pieces-wall.astro';
+import { links } from '../../lib/links';
+
+interface Props {
+  parts: number;
+}
+
+const { parts } = Astro.props;
+---
+
+<section id="parts" class="py-24 md:py-32" aria-labelledby="ha-parts-title">
+  <Container size="wide">
+    <div class="">
+      <h2 id="ha-parts-title" class="text-section font-medium text-balance">
+        {parts} components live, and still in development.
+      </h2>
+      <ButtonLink href={links.pieces} variant="outline" class="mt-8">
+        Browse the parts
+        <ArrowRight data-icon="inline-end" />
+      </ButtonLink>
+    </div>
+    <div class="mt-16">
+      <PiecesWall />
+    </div>
+  </Container>
+</section>

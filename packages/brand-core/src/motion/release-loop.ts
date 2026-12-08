@@ -53,6 +53,16 @@ export function installerState(active: number, phase: number, i: number): Instal
   return { kind: "published", share: 1 }
 }
 
+export type InstallerView = { state: "queued" | "building" | "built" | "signing" | "signed" | "published"; share: number; busy: boolean; bar: boolean }
+
+export function installerView(active: number, phase: number, i: number): InstallerView {
+  const st = installerState(active, phase, i)
+  const state = st.kind === "building" ? (st.share >= 1 ? "built" : "building") : st.kind === "built" ? "signing" : st.kind
+  return { state, share: st.share, busy: st.kind === "building" && st.share > 0 && st.share < 1, bar: st.kind === "building" }
+}
+
+export const installerStatuses = (sign: string) => ["queued", "building", "built", "signing", sign, "published"]
+
 export function advanceLoop(progress: number, target: number | null, dt: number) {
   if (target === null) return (progress + dt / 11) % 1
   let d = target - progress

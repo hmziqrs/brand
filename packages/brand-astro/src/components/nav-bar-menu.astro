@@ -23,7 +23,7 @@ const linkClass = cn(
 const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPiece) : undefined);
 ---
 
-<nav data-slot="navigation-menu" aria-label={label} class="group/navigation-menu relative hidden max-w-max flex-1 items-center justify-center md:flex">
+<nav data-slot="navigation-menu" aria-label={label} class="group/navigation-menu relative hidden max-w-max flex-1 items-center justify-center lg:flex">
   <ul class={cn("group flex flex-1 list-none items-center gap-1", align === "end" ? "justify-end" : "justify-start")}>
     {
       links.map((link, i) => (

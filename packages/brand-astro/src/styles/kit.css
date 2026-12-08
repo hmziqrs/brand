@@ -43,7 +43,7 @@
 .light,
 .dark,
 [data-variant="glass-dark"] {
-  --primary-accent: var(--primary-ink);
+  --primary-accent: var(--primary);
   --secondary-accent: var(--foreground);
   --error: var(--destructive);
   --outline: var(--ring);

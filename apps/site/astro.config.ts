@@ -9,6 +9,6 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     brand({ site: "./src/site.ts", css: "all" }),
-    sitemap({ filter: (page) => !page.includes("/media/raw/") && !page.includes("/variant/") && !page.includes("/tokens/") }),
+    sitemap({ filter: (page) => !page.includes("/media/raw/") && !page.includes("/tokens/") }),
   ],
 });

@@ -23,6 +23,7 @@
 		{ kind: 'helix', note: 'A twisting ribbon, from the oxlabs home page.' },
 		{ kind: 'tiles', note: "Squares on a slow wave. One is the wordmark's orange square." },
 		{ kind: 'thread', note: 'Threads drifting, with an orange piece travelling along one.' },
+		{ kind: 'blocks', note: 'Blocks dropping into a stepped stack, an orange one placed last on top.' },
 	]
 
 	const { Story } = defineMeta({
@@ -33,7 +34,7 @@
 			kind: {
 				description: 'Which picture: lattice, network, layers, helix, tiles or thread.',
 				control: 'select',
-				options: ['lattice', 'network', 'layers', 'helix', 'tiles', 'thread'],
+				options: ['lattice', 'network', 'layers', 'helix', 'tiles', 'thread', 'blocks'],
 			},
 			seed: { description: 'Name the picture is drawn from.' },
 		},

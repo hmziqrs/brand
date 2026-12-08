@@ -23,5 +23,5 @@
 <span data-slot="heat-field" class={cn("pointer-events-none absolute inset-0 block", className)} aria-hidden="true">
 	<canvas bind:this={canvas} class="block h-full w-full"></canvas>
 	<span bind:this={base} class="hidden text-(--orange)"></span>
-	<span bind:this={hot} class="hidden text-(--orange-display) dark:text-yellow"></span>
+	<span bind:this={hot} class="hidden text-orange dark:text-yellow"></span>
 </span>

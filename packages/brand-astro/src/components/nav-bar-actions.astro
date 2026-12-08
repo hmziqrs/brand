@@ -29,7 +29,7 @@ const hasMenu = Astro.slots.has("menu");
 const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none", focusRing);
 ---
 
-<div class="ml-auto flex items-center gap-2 md:ml-0">
+<div class="ml-auto flex items-center gap-2 lg:ml-0">
   <slot name="end" />
   {
     github && (
@@ -42,7 +42,7 @@ const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transiti
   {secondary && <ButtonLink href={secondary.href} variant="ghost" size="sm" class="hidden sm:inline-flex">{secondary.label}</ButtonLink>}
   {ctaDesktop && <ButtonLink href={ctaDesktop.href} size="sm" class={cn("hidden sm:inline-flex", pill && "rounded-full")}>{ctaDesktop.label}</ButtonLink>}
   {toggle && <ThemeToggle />}
-  <details data-nav-bar-phone class="group md:hidden">
+  <details data-nav-bar-phone class="group lg:hidden">
     <summary aria-label={t.nav.menu} class={button({ variant: "ghost", size: "icon", class: "cursor-pointer list-none [&::-webkit-details-marker]:hidden" })}>
       <Menu class="lucide size-5 group-open:hidden" aria-hidden="true" />
       <X class="lucide hidden size-5 group-open:block" aria-hidden="true" />

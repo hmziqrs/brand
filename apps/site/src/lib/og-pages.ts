@@ -1,16 +1,13 @@
-export type OgCard = {
-  slug: string;
-  title: string;
-  label: string;
-  graphic?: "wall" | "rules" | "dropped" | "splash";
-  tone?: "orange";
-};
+export type OgPage = { path: string; file: string; title: string; lede?: string };
 
-export const siteCard: OgCard = { slug: "rings", title: "You must've come across sites like these.", label: "Rings" };
-
-export const exampleCards: OgCard[] = [
-  { slug: "wall", title: "You must've come across sites like these.", label: "Slop wall", graphic: "wall" },
-  { slug: "band", title: "The rules I give every agent.", label: "Orange band", graphic: "rules", tone: "orange" },
-  { slug: "list", title: "What I use now, and what I stopped using.", label: "Struck-through list", graphic: "dropped" },
-  { slug: "frame", title: "The raw files for every video.", label: "Video frame", graphic: "splash" },
+export const ogPages: readonly OgPage[] = [
+  { path: "/", file: "og.png", title: "Brand kit", lede: "One look for every hmziq site and app." },
+  { path: "/recipe/", file: "og/recipe.png", title: "Recipe", lede: "The steps I took to make this kit with Claude." },
+  { path: "/rules/", file: "og/rules.png", title: "Rules", lede: "Four lines in a file. The rest are checks." },
+  { path: "/stack/", file: "og/stack.png", title: "Stack", lede: "The tools I use now, and the ones I dropped." },
+  { path: "/media/", file: "og/media.png", title: "Media", lede: "Logos, link images and the raw files for videos." },
+  { path: "/promos/", file: "og/promos.png", title: "Promos", lede: "Ads for my products, from one JSON feed." },
+  { path: "/tokens/", file: "og/tokens.png", title: "Tokens", lede: "Every type size, corner and space in use." },
 ];
+
+export const ogImage = (path: string) => `/${ogPages.find((p) => p.path === path)?.file ?? "og.png"}`;

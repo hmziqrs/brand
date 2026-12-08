@@ -21,14 +21,13 @@
 
 <script lang="ts">
 	import { type } from "@hmziq/brand-core/recipes";
-	import { untrack } from "svelte";
 	import type { ReleaseLoopProps } from "@hmziq/brand-core/props";
 	import Check from "@lucide/svelte/icons/check";
 	import KeyRound from "@lucide/svelte/icons/key-round";
 	import { siApple, siLinux } from "simple-icons";
 	import { cn } from "$brand/utils.js";
 	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import { advanceLoop, bumpPatch, fillVersion, installerState, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth, nearestOnLoop } from "@hmziq/brand-core/motion/release-loop";
+	import { advanceLoop, bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth, nearestOnLoop } from "@hmziq/brand-core/motion/release-loop";
 	import BrandIcon from "./brand-icon.svelte";
 
 	let {
@@ -43,23 +42,17 @@
 	const siWindows = { path: "M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" };
 	const icon = (os: string) => (os === "mac" ? siApple : os === "linux" ? siLinux : siWindows);
 
-	let laps = $state(0);
 	let progress = $state(loopStart);
 	let target = $state<number | null>(null);
 	let box: HTMLDivElement | undefined = $state();
 	let root: HTMLDivElement | undefined = $state();
 
-	const current = $derived(bumpPatch(version, laps));
-	const previous = $derived(bumpPatch(current, -1));
+	const previous = $derived(bumpPatch(version, -1));
 	const stage = $derived(loopStage(progress));
 	const point = $derived(loopPoint(progress));
-	const log = $derived(fillVersion(steps[stage.active]?.log ?? "", current, previous));
-
-	const rowState = (i: number) => {
-		const st = installerState(stage.active, stage.phase, i);
-		const state = st.kind === "building" ? (st.share >= 1 ? "built" : "building") : st.kind === "built" ? "signing" : st.kind;
-		return { ...st, state, busy: st.kind === "building" && st.share > 0 && st.share < 1, bar: st.kind === "building" };
-	};
+	const logs = $derived(steps.map((s) => fillVersion(s.log, version, previous)));
+	const log = $derived(logs[stage.active] ?? "");
+	const statuses = $derived([...new Set(installers.flatMap((r) => installerStatuses(r.sign)))]);
 	const status = (state: string, sign: string) => (state === "signed" ? sign : state);
 
 	$effect(() => {
@@ -67,7 +60,6 @@
 		let raf = 0;
 		let prev = 0;
 		let visible = true;
-		let last = untrack(() => stage.active);
 		const io = new IntersectionObserver((e) => (visible = e.some((x) => x.isIntersecting)));
 		io.observe(root);
 		const frame = (now: number) => {
@@ -76,11 +68,6 @@
 			prev = now;
 			if (!visible) return;
 			progress = advanceLoop(progress, target, dt);
-			const active = loopStage(progress).active;
-			if (active !== last) {
-				if (active === 0 && last === loopStops.length - 1 && target === null) laps++;
-				last = active;
-			}
 		};
 		raf = requestAnimationFrame(frame);
 		return () => {
@@ -97,7 +84,7 @@
 </script>
 
 <div bind:this={root} data-slot="release-loop" class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12", className)}>
-	<div class="min-w-0">
+	<div class="min-w-0 sm:py-16">
 		<div
 			bind:this={box}
 			role="presentation"
@@ -133,16 +120,16 @@
 			{/each}
 			<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[27%] text-center">
 				<p class={type.label}>{label}</p>
-				<p class="mt-1 text-figure leading-none font-medium text-foreground tabular-nums">v{current}</p>
-				<p class="mt-3 min-h-[2.6em] max-w-[30ch] text-sm text-foreground/85">{log}</p>
+				<p class="mt-1 text-figure leading-none font-medium text-foreground tabular-nums">v{version}</p>
+				<p class="mt-3 grid max-w-[30ch] text-sm text-foreground/85 *:col-start-1 *:row-start-1">{#each logs as l, n (n)}<span aria-hidden="true" class="invisible">{l}</span>{/each}<span>{log}</span></p>
 			</div>
 		</div>
 
 		<div class="sm:hidden">
 			<div class="rounded-card p-6 text-center ring-1 ring-foreground/10">
 				<p class={type.label}>{label}</p>
-				<p class="mt-1 text-section leading-none font-medium tabular-nums">v{current}</p>
-				<p class="mt-3 min-h-[2.6em] text-sm text-foreground/85">{log}</p>
+				<p class="mt-1 text-section leading-none font-medium tabular-nums">v{version}</p>
+				<p class="mt-3 grid text-sm text-foreground/85 *:col-start-1 *:row-start-1">{#each logs as l, n (n)}<span aria-hidden="true" class="invisible">{l}</span>{/each}<span>{log}</span></p>
 			</div>
 			<ol class="mt-3 grid grid-cols-2 gap-2">
 				{#each steps as step, n (step.label)}
@@ -157,7 +144,7 @@
 
 	<ul class="flex min-w-0 flex-col gap-2" aria-label={listLabel}>
 		{#each installers as r, i (i)}
-			{@const st = rowState(i)}
+			{@const st = installerView(stage.active, stage.phase, i)}
 			<li
 				data-state={st.state}
 				data-busy={st.busy || undefined}
@@ -166,16 +153,23 @@
 			>
 				<span class="grid size-8 shrink-0 place-items-center rounded-control ring-1 ring-foreground/10"><BrandIcon icon={icon(r.os)} class="size-4" /></span>
 				<span class="flex min-w-0 flex-1 flex-col gap-1">
-					<span class="truncate font-mono text-sm text-foreground">{fillVersion(r.file, current, previous)}</span>
-					<span class="hidden h-1 overflow-hidden rounded-full bg-foreground/10 group-data-bar/row:block"><span class="block h-full rounded-full bg-primary" style:width={`${st.share * 100}%`}></span></span>
-					<span class="truncate font-mono text-xs text-muted-foreground group-data-bar/row:hidden">{r.target}</span>
+					<span class="truncate font-mono text-sm text-foreground">{fillVersion(r.file, version, previous)}</span>
+					<span class="grid h-4 items-center *:col-start-1 *:row-start-1">
+						<span class="invisible h-1 overflow-hidden rounded-full bg-foreground/10 group-data-bar/row:visible"><span class="block h-full rounded-full bg-primary" style:width={`${st.share * 100}%`}></span></span>
+						<span class="truncate font-mono text-xs text-muted-foreground group-data-bar/row:invisible">{r.target}</span>
+					</span>
 				</span>
 				<span class="flex shrink-0 flex-col items-end gap-1 text-right">
-					<span class="inline-flex items-center gap-2 text-xs text-muted-foreground group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
-						<i class="hidden size-2 rounded-full bg-green group-data-[state=published]/row:block"></i>
-						<Check class="lucide hidden size-4 text-green group-data-[state=signed]/row:block" />
-						<KeyRound class="lucide hidden size-4 group-data-[state=signing]/row:block" />
-						<span>{status(st.state, r.sign)}</span>
+					<span class="grid text-xs text-muted-foreground *:col-start-1 *:row-start-1 group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
+						{#each statuses as s, n (n)}<span aria-hidden="true" class="invisible pl-6">{s}</span>{/each}
+						<span class="flex items-center justify-end gap-2">
+							<span class="grid size-4 place-items-center *:col-start-1 *:row-start-1">
+								<i class="invisible size-2 rounded-full bg-green group-data-[state=published]/row:visible"></i>
+								<Check class="lucide invisible size-4 text-green group-data-[state=signed]/row:visible" />
+								<KeyRound class="lucide invisible size-4 group-data-[state=signing]/row:visible" />
+							</span>
+							<span>{status(st.state, r.sign)}</span>
+						</span>
 					</span>
 					<span class="text-xs text-muted-foreground tabular-nums">{r.size}</span>
 				</span>

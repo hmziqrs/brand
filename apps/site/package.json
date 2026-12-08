@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview --port 4323",
     "typecheck": "astro check --minimumFailingSeverity warning",
-    "render:og": "astro build && bun scripts/render-og.ts"
+    "render:og": "bun scripts/render-og.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

@@ -9,28 +9,16 @@ export type VoxelFieldOptions = {
 
 export const voxelSpan = (w: number, h: number, size: number) => Math.ceil(((h + w / 4) / (size / 2) + w / (2 * size)) / 2) + 8
 
-function readDeep(host: Element): RGB {
-  const light = document.createElement("span")
-  light.className = "light"
-  light.hidden = true
-  host.appendChild(light)
-  const deep = readColor(light, "var(--orange-ink)")
-  light.remove()
-  return deep
-}
-
 export function mountVoxelField(canvas: HTMLCanvasElement, { size = 22, reach = 115, lift = 58, quiet = false }: VoxelFieldOptions = {}) {
   const host = canvas.parentElement
   if (!host) return () => {}
   let bg: RGB = [0, 0, 0]
   let fg: RGB = [0, 0, 0]
   let ox: RGB = [0, 0, 0]
-  let deep: RGB = [0, 0, 0]
   const read = () => {
     bg = readColor(host, "var(--background)")
     fg = readColor(host, "var(--foreground)")
     ox = readColor(host, "var(--orange)")
-    deep = readDeep(host)
   }
   read()
   const noise = valueNoise(21)
@@ -81,7 +69,7 @@ export function mountVoxelField(canvas: HTMLCanvasElement, { size = 22, reach = 
           ctx.lineTo(sx, y + hh + z + 2)
           ctx.lineTo(sx - hw, y + z + 2)
           ctx.closePath()
-          ctx.fillStyle = rgba(heat > 0.05 ? mix(left, deep, heat) : left, 1)
+          ctx.fillStyle = rgba(heat > 0.05 ? mix(left, ox, heat) : left, 1)
           ctx.fill()
           ctx.beginPath()
           ctx.moveTo(sx + hw, y)
@@ -89,7 +77,7 @@ export function mountVoxelField(canvas: HTMLCanvasElement, { size = 22, reach = 
           ctx.lineTo(sx, y + hh + z + 2)
           ctx.lineTo(sx + hw, y + z + 2)
           ctx.closePath()
-          ctx.fillStyle = rgba(heat > 0.05 ? mix(right, mix(deep, bg, 0.35), heat) : right, 1)
+          ctx.fillStyle = rgba(heat > 0.05 ? mix(right, mix(ox, bg, 0.35), heat) : right, 1)
           ctx.fill()
           ctx.beginPath()
           ctx.moveTo(sx, y - hh)
