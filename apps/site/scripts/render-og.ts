@@ -1,32 +1,28 @@
-import { mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
-import { exampleCards, siteCard } from "../src/lib/og-pages.ts";
+import { Resvg } from "@resvg/resvg-js";
+import { color, readTheme, svgPaint } from "../../../packages/brand-core/src/color.ts";
+import type { Ctx } from "../../../assets/social/source/parts.ts";
+import { settings, sizes } from "../../../assets/social/source/settings.ts";
+import { signedCard, type SignedCard } from "../../../assets/social/source/signed.ts";
+import { ogPages } from "../src/lib/og-pages.ts";
+import config from "../src/site.ts";
 
-const dist = fileURLToPath(new URL("../dist", import.meta.url));
+const root = fileURLToPath(new URL("../../..", import.meta.url));
 const publicDir = fileURLToPath(new URL("../public", import.meta.url));
+const page = readTheme(readFileSync(join(root, "packages/brand-core/theme.css"), "utf8")).dark;
+const ctx: Ctx = {
+  Resvg: Resvg as unknown as Ctx["Resvg"],
+  fontFiles: settings.fonts.map((name) => join(root, "assets/fonts", name)),
+  color,
+  svgPaint,
+};
+const site: SignedCard["site"] = { name: config.wordmark, byline: config.maker, symbol: "Hq", host: new URL(config.url).host };
 
-const server = Bun.serve({
-  port: 0,
-  async fetch(request) {
-    const path = new URL(request.url).pathname;
-    const file = Bun.file(join(dist, path.endsWith("/") ? `${path}index.html` : path));
-    return (await file.exists()) ? new Response(file) : new Response("not found", { status: 404 });
-  },
-});
-
-mkdirSync(join(publicDir, "og"), { recursive: true });
-const browser = await chromium.launch({ channel: "chrome" });
-const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce" });
-const tab = await context.newPage();
-for (const { slug: page } of [siteCard, ...exampleCards]) {
-  await tab.goto(`${server.url}media/raw/og/${page}/`, { waitUntil: "load" });
-  await tab.evaluate(() => document.fonts.ready);
-  await tab.waitForTimeout(500);
-  const file = page === siteCard.slug ? "og.png" : `og/${page}.png`;
-  await tab.screenshot({ path: join(publicDir, file) });
+for (const { path, file, title, lede } of ogPages) {
+  const out = join(publicDir, file);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, signedCard(ctx, page, { ...sizes.blogOg, site, title, lede, path: path === "/" ? "" : path.replace(/\/$/, ""), rings: title }));
   console.log(file);
 }
-await browser.close();
-await server.stop();

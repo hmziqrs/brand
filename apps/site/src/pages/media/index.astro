@@ -9,7 +9,6 @@ import ProjectRings from "../../components/motion/project-rings.astro";
 import ShortSample from "../../components/motion/short-sample.astro";
 import Splash from "../../components/motion/splash.astro";
 import Site from "../../layouts/Site.astro";
-import { exampleCards } from "../../lib/og-pages";
 
 const marks = [
   ["/media/logo/wordmark.svg", "Wordmark, SVG"],
@@ -80,25 +79,10 @@ const marks = [
       </div>
     </PageSection>
 
-    <PageSection title="Link image" lede="Every page on this site shares this one. 1200 by 630." layout="stack">
+    <PageSection title="Link image" lede="Made with the blog's signed card. Every page has its own, 1200 by 630. This is the home page's." layout="stack">
       <a href="/og.png" download class="group block max-w-3xl" aria-label="Download the link image">
         <img src="/og.png" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-card ring-1 ring-foreground/10 group-hover:ring-primary/50" />
       </a>
-    </PageSection>
-
-    <PageSection title="Other types you could have" lede="The same layout with a different graphic. This site doesn't use them." layout="stack">
-      <ul class="grid gap-4 sm:grid-cols-2">
-        {
-          exampleCards.map(({ slug, label }) => (
-            <li>
-              <a href={`/og/${slug}.png`} download class="group block" aria-label={`Download the ${label} example`}>
-                <img src={`/og/${slug}.png`} alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-card ring-1 ring-foreground/10 group-hover:ring-primary/50" />
-                <span class="mt-2 block text-sm text-muted-foreground group-hover:text-foreground">{label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
     </PageSection>
   </div>
 </Site>
