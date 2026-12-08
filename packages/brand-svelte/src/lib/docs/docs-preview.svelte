@@ -19,7 +19,7 @@
 	const lines = $derived(tokenize(code, "svelte"));
 
 	const button =
-		"flex h-7 items-center gap-2 rounded-control px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-primary/14 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
+		"flex h-7 items-center gap-2 rounded-control px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-primary/14 hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
 
 	function copy() {
 		navigator.clipboard?.writeText(code).then(

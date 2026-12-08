@@ -139,7 +139,7 @@ const inUse = `<TooltipProvider>
 
 <DocsPage title="Icons">
 	{#snippet lead()}
-		Simple line icons from <a href="https://lucide.dev" class="text-primary underline underline-offset-4">Lucide</a>, drawn a
+		Simple line icons from <a href="https://lucide.dev" class="text-brand-ink underline underline-offset-4">Lucide</a>, drawn a
 		little lighter than Lucide's default so they sit well next to Onest.
 	{/snippet}
 

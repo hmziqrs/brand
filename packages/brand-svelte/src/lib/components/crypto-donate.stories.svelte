@@ -40,7 +40,7 @@
 	const layouts = ['orbit', 'flip', 'stack', 'helix', 'rain', 'wall'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))
 </script>
 
-{#snippet email()}Coin not listed? Email <a href="mailto:hello@example.com" class="text-primary underline underline-offset-3">hello@example.com</a>.{/snippet}
+{#snippet email()}Coin not listed? Email <a href="mailto:hello@example.com" class="text-brand-ink underline underline-offset-3">hello@example.com</a>.{/snippet}
 
 <Story name="Panel" asChild>
 	<div class="mx-auto max-w-[62rem] p-6 md:p-12">

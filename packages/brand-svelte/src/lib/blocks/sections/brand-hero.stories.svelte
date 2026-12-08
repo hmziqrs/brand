@@ -33,7 +33,7 @@
 	<BrandHero title="Software that ships. Not demos." accent="ships. Not demos." lede="A small studio. We build web, mobile and desktop software, carefully." panel>
 		{#snippet stage()}<MaterialGrid />{/snippet}
 		{#snippet eyebrow()}
-			<span class="inline-flex items-center gap-2 rounded-control bg-background px-3 py-2 text-sm font-medium text-foreground"><span class="text-primary">›</span>example.dev · studio</span>
+			<span class="inline-flex items-center gap-2 rounded-control bg-background px-3 py-2 text-sm font-medium text-foreground"><span class="text-brand-ink">›</span>example.dev · studio</span>
 		{/snippet}
 		{#snippet actions()}
 			<Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
@@ -65,7 +65,7 @@
 <Story name="Left over the hatch" asChild>
 	<BrandHero title="Free tools, finished before they ship." accent="finished" lede="Open-source building blocks for desktop apps and the command line, each with docs and tests." actions={buttons}>
 		{#snippet stage()}<DiagonalHatch />{/snippet}
-		{#snippet eyebrow()}<Tag tone="orange" marker>Open source</Tag>{/snippet}
+		{#snippet eyebrow()}<Tag tone="brand" marker>Open source</Tag>{/snippet}
 	</BrandHero>
 </Story>
 

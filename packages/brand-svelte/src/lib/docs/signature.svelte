@@ -52,7 +52,7 @@
 </div>`,
 		marker: `<ul class="flex flex-col gap-2">
 	<li class="flex items-center gap-3">
-		<Marker filled class="text-primary" />
+		<Marker filled class="text-brand-ink" />
 		Installation
 	</li>
 	<li class="flex items-center gap-3 text-muted-foreground">
@@ -180,7 +180,7 @@
 	<DocsPreview story="Marker" code={code.marker}>
 		<ul class="flex flex-col gap-2">
 			<li class="flex items-center gap-3">
-				<Marker filled class="text-primary" />
+				<Marker filled class="text-brand-ink" />
 				Installation
 			</li>
 			<li class="flex items-center gap-3 text-muted-foreground">

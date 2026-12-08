@@ -26,7 +26,7 @@
 	<div class="relative h-40 w-80">
 		{#each [2, 1, 0] as depth (depth)}
 			<div class="absolute inset-x-0 bottom-0 flex items-center gap-3 rounded-card border bg-card p-4 shadow-raised" style:bottom={`${depth * 10}px`} style:inset-inline={`${depth * 12}px`} style:opacity={1 - depth * 0.3}>
-				<span class="grid size-8 place-items-center rounded-full bg-primary/15 text-primary"><Check class="lucide size-4" /></span>
+				<span class="grid size-8 place-items-center rounded-full bg-primary/15 text-brand-ink"><Check class="lucide size-4" /></span>
 				<div class="flex-1 text-sm"><p class="font-medium">Deployed</p><p class="text-xs text-muted-foreground">hmziq.dev is live · 12s</p></div>
 				<button aria-label="Dismiss" class="text-muted-foreground hover:text-foreground"><X class="lucide size-4" /></button>
 			</div>
@@ -59,7 +59,7 @@
 <Story name="Access request" asChild>
 	<div class="flex w-96 flex-col gap-4 rounded-card border bg-card p-6">
 		<div class="flex items-center gap-3">
-			<span class="grid size-10 place-items-center rounded-full bg-primary/15 text-sm font-semibold text-primary">LT</span>
+			<span class="grid size-10 place-items-center rounded-full bg-primary/15 text-sm font-semibold text-brand-ink">LT</span>
 			<div class="text-sm"><p class="font-medium">Linus wants edit access</p><p class="text-xs text-muted-foreground">to “Brand kit · Svelte”</p></div>
 		</div>
 		<blockquote class="rounded-control bg-muted px-3 py-2 text-sm text-muted-foreground">Need to fix the hero spacing before Friday.</blockquote>
@@ -98,7 +98,7 @@
 <Story name="Thinking" asChild>
 	<div class="flex w-96 flex-col gap-2 rounded-card border bg-card p-4 text-sm">
 		<div class="flex items-center gap-2 text-muted-foreground">
-			<Sparkles class="lucide size-4 text-primary" />
+			<Sparkles class="lucide size-4 text-brand-ink" />
 			<span class="shimmer bg-clip-text">Thinking about your layout…</span>
 		</div>
 		<ul class="ml-6 flex flex-col gap-1 border-l pl-3 text-xs text-muted-foreground">

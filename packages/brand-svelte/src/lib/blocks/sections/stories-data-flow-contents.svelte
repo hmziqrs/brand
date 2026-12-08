@@ -13,7 +13,7 @@
 	<p class="text-sm font-medium text-foreground">Field app for site inspectors</p>
 	<ul class="mt-3 space-y-2 text-sm text-foreground/90">
 		{#each ["Who it is for", "What done means", "Phone, desktop, web or terminal"] as l (l)}
-			<li class="flex items-start gap-2"><Check class="lucide mt-1 size-4 shrink-0 text-primary" />{l}</li>
+			<li class="flex items-start gap-2"><Check class="lucide mt-1 size-4 shrink-0 text-brand-ink" />{l}</li>
 		{/each}
 	</ul>
 	<p class="mt-4 inline-flex rounded-control px-2 py-1 font-mono text-xs text-foreground ring-1 ring-foreground/15">Signed off by both sides</p>
@@ -34,7 +34,7 @@
 		<span class="ml-auto font-mono text-xs text-foreground">12 screens</span>
 	</div>
 {:else if i === 2}
-	<pre class="overflow-hidden rounded-card p-3 font-mono text-xs text-foreground ring-1 ring-foreground/10"><span class="text-primary">fn</span> sync(queue: &amp;<span class="text-primary">mut</span> Queue) {"{"}
+	<pre class="overflow-hidden rounded-card p-3 font-mono text-xs text-foreground ring-1 ring-foreground/10"><span class="text-brand-ink">fn</span> sync(queue: &amp;<span class="text-brand-ink">mut</span> Queue) {"{"}
   <span class="text-blue">for</span> photo <span class="text-blue">in</span> queue.drain() {"{"}
     upload(photo)?;
   {"}"}

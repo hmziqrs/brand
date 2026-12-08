@@ -13,7 +13,7 @@
 	<section class="relative isolate min-h-[30rem] overflow-hidden">
 		<SceneStage seed="scene-stage" class="-z-10" />
 		<div class="mx-auto max-w-[82rem] px-6 py-32">
-			<h2 class="max-w-[14ch] text-title font-semibold">A scene beside the <span class="text-primary">words.</span></h2>
+			<h2 class="max-w-[14ch] text-title font-semibold">A scene beside the <span class="text-brand-display">words.</span></h2>
 		</div>
 	</section>
 </Story>
