@@ -37,7 +37,7 @@
 	const hoverClasses: Record<string, string> = {
 		text: "hover:text-foreground",
 		blue: "hover:text-blue",
-		orange: "hover:text-orange",
+		orange: "hover:text-orange-ink",
 		red: "hover:text-red",
 		teal: "hover:text-teal",
 	};
