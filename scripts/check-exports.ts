@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -67,3 +68,65 @@ if (added.length) {
   process.exit(1)
 }
 console.log(`Export snapshot matches (${current.length} paths).`)
+
+const coreDir = join(root, "packages/brand-core")
+const coreRequired = [
+  "assets/fonts/onest-latin-400-normal.ttf",
+  "assets/fonts/onest-latin-500-normal.ttf",
+  "assets/fonts/onest-latin-600-normal.ttf",
+  "assets/fonts/jetbrains-mono-latin-400-normal.ttf",
+  "assets/social/source/parts.ts",
+  "assets/social/source/settings.ts",
+  "assets/social/source/signed.ts",
+]
+
+function packedFiles(): Set<string> {
+  const result = spawnSync("bun", ["pm", "pack", "--dry-run"], { cwd: coreDir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+  const output = `${result.stdout ?? ""}\n${result.stderr ?? ""}`
+  if (result.status !== 0) {
+    console.error("bun pm pack --dry-run failed in packages/brand-core:")
+    console.error(output.trim())
+    process.exit(1)
+  }
+  const entries = new Set(
+    output
+      .split("\n")
+      .map((line) => /^packed \S+ (.+)$/.exec(line)?.[1])
+      .filter((path): path is string => path !== undefined),
+  )
+  if (entries.size === 0) {
+    console.error("Could not read the file list from bun pm pack --dry-run.")
+    process.exit(1)
+  }
+  return entries
+}
+
+const packed = packedFiles()
+const core = manifest("packages/brand-core")
+const missing: string[] = []
+const need = (path: string): void => {
+  if (!packed.has(path)) missing.push(path)
+}
+const needPrefix = (prefix: string): void => {
+  if (![...packed].some((path) => path.startsWith(prefix))) missing.push(`${prefix}*`)
+}
+
+needPrefix("dist/")
+for (const path of coreRequired) need(path)
+for (const target of Object.values(core.exports ?? {})) {
+  const values = typeof target === "string" ? [target] : Object.values(target as Record<string, string>)
+  for (const value of values) {
+    const path = value.replace(/^\.\//, "")
+    const star = path.indexOf("*")
+    if (star === -1) need(path)
+    else needPrefix(path.slice(0, star))
+  }
+}
+
+if (missing.length) {
+  console.error("Paths missing from the @hmziq/brand-core tarball:")
+  for (const path of missing) console.error(`  ${path}`)
+  console.error("Run `bun run build` in packages/brand-core, or fix package.json files/exports.")
+  process.exit(1)
+}
+console.log(`Packed tarball matches: ${packed.size} files, ${Object.keys(core.exports ?? {}).length} export paths.`)

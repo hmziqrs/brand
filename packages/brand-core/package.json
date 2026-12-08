@@ -27,6 +27,7 @@
     "shader-posters-lazy.js",
     "shader-posters-lazy.d.ts",
     "shader-posters-manifest.json",
+    "assets",
     "live.css",
     "live-media",
     "live-carousel-scenes.js",
@@ -350,6 +351,7 @@
       "default": "./dist/vite.js"
     },
     "./shader-textures/*": "./shader-textures/*",
+    "./assets/*": "./assets/*",
     "./shaders/source": {
       "types": "./dist/shaders/source.d.ts",
       "default": "./dist/shaders/source.js"
@@ -397,8 +399,9 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "build": "tsup",
-    "prepare": "tsup"
+    "prepack": "bun run build",
+    "build": "bun scripts/sync-assets.ts && tsup",
+    "prepare": "bun run build"
   },
   "dependencies": {
     "shiki": "4.4.3",
