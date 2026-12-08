@@ -11,7 +11,7 @@ const must = <T>(value: T | null | undefined): T => {
   return value
 }
 
-const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
+const themeCss = ["../system.css", "../palette.css"].map((file) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8")).join("\n")
 const theme = readTheme(themeCss)
 const palette: RingPalette = {
   primary: color(theme.dark, "primary"),

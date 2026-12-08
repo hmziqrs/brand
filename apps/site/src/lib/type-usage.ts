@@ -179,7 +179,10 @@ function readWeights(css: string, theme: Theme) {
 }
 
 function readTheme(): Theme {
-  const css = readFileSync(join(root, "packages/brand-core/theme.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = ["system.css", "palette.css"]
+    .map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8"))
+    .join("\n")
+    .replace(/\/\*[\s\S]*?\*\//g, "");
   const theme: Theme = { sizes: new Map(), weights: new Map(), tracking: new Map(), fonts: new Map(), radii: new Map(), shadows: new Map(), spacing: "0.25rem" };
   readSimpleTokens(css, theme);
   readSizes(css, theme);

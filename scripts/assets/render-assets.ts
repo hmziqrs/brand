@@ -24,7 +24,7 @@ const outlineFont = (file: string): OutlineFont => {
 }
 const outlineFonts = (names: string[]): Record<string, OutlineFont> => Object.fromEntries(names.map((name) => [name, outlineFont(join(fontsDir, name))]))
 
-const theme = readTheme(readFileSync(join(root, "packages/brand-core/theme.css"), "utf8"))
+const theme = readTheme(["system.css", "palette.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n"))
 const fontsDir = join(root, "assets/fonts")
 const logosFontFiles: string[] = logosSettings.fonts.map((name) => join(fontsDir, name))
 

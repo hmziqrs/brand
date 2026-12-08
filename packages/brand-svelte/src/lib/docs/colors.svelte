@@ -1,11 +1,13 @@
 <script lang="ts">
-	import themeCss from "@hmziq/brand-core/theme.css?raw";
+	import paletteCss from "@hmziq/brand-core/palette.css?raw";
+	import systemCss from "@hmziq/brand-core/system.css?raw";
 	import { color, hues, hueUses, measure, readTheme, toHex, type Mode } from "@hmziq/brand-core/color";
 	import Check from "@lucide/svelte/icons/check";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import Tag from "$brand/components/tag.svelte";
 	import DocsPage from "./docs-page.svelte";
 
+	const themeCss = `${systemCss}\n${paletteCss}`;
 	const theme = readTheme(themeCss);
 	const hex = (mode: Mode, name: string) => toHex(color(theme[mode], name).rgb);
 	const modes: Mode[] = ["dark", "light"];

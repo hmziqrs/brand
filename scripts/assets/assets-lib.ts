@@ -54,6 +54,8 @@ const sha256 = (bytes: Buffer): string => createHash("sha256").update(bytes).dig
 
 const baseInputs: string[] = [
   "packages/brand-core/theme.css",
+  "packages/brand-core/system.css",
+  "packages/brand-core/palette.css",
   "packages/brand-core/rings.css",
   "packages/brand-core/src/color.ts",
   "packages/brand-core/src/presets/hmziq.ts",

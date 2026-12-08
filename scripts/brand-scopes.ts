@@ -17,12 +17,12 @@ export const roots = {
   motion: ["packages/brand-core", ...kit.filter((path) => path !== "packages/brand-core/src")],
   scale: [...kit, ...coreCss],
   labels: [...kit, ...coreCss],
-  colors: [...kit, ...coreCss.filter((path) => path !== "packages/brand-core/theme.css")],
+  colors: [...kit, ...coreCss.filter((path) => !["packages/brand-core/theme.css", "packages/brand-core/system.css", "packages/brand-core/palette.css"].includes(path))],
   comments: ["packages", "scripts", "boilerplates", "apps", ...assetSources],
 };
 
 const astroSheet = "boilerplates/astro-app/src/styles/app.css";
-const svelteSheets = ["packages/brand-svelte/src/lib/styles/kit.css", "packages/brand-core/theme.css"];
+const svelteSheets = ["packages/brand-svelte/src/lib/styles/kit.css", "packages/brand-core/theme.css", "packages/brand-core/system.css", "packages/brand-core/palette.css"];
 
 export const defines = ["packages/brand-core", "packages/brand-astro/src", "packages/brand-svelte/src", "boilerplates/astro-app/src", "boilerplates/svelte-app/src", "apps/site/src"];
 const astroDefines = ["packages/brand-core", "packages/brand-astro/src", "boilerplates/astro-app/src"];
