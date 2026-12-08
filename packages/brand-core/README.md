@@ -55,7 +55,9 @@ The package root holds the stylesheets a kit or a site imports by file name.
 
 | File | What it holds | Imported by |
 | --- | --- | --- |
-| `theme.css` | The tokens every site shares: semantic colors as CSS variables for light and dark, mapped to Tailwind utilities. Tokens only | The Astro kit (`src/styles/index.css`), the Svelte kit (`src/app.css`), both site heads (as text), the svelte-app boilerplate |
+| `theme.css` | `palette.css` and `system.css` in one import: the tokens every site shares. Tokens only | The Astro kit (`src/styles/index.css`), the Svelte kit (`src/app.css`), both site heads (as text), the svelte-app boilerplate |
+| `palette.css` | The hmziq palette's values for every token in `paletteTokens` | `theme.css`, `SiteHead` as its default palette |
+| `system.css` | The semantic mapping: colors as CSS variables for light and dark, mapped to Tailwind utilities | `theme.css`, sites using their own palette |
 | `rings.css` | Movement for `data-move` rings in an SVG; `data-paused` and reduced motion stop it | Both kits' `rings` and `corner-rings` components |
 | `logo.css` | Movement for a Wordmark or Mark with a look (`data-look`); the brand's own logo never moves | Both kits' `mark` and `wordmark` components |
 | `book.css` | The closed 3D book (`data-slot="book"`), its faces and edges | Both kits' `book` components |
@@ -68,6 +70,32 @@ The package root holds the stylesheets a kit or a site imports by file name.
 | `prose.css` | Long-form text under `[data-slot="prose"]`, in the post, page and compact sizes | Both kits' `prose` blocks |
 
 `live-carousel-scenes.js` is a Vite-only module: it imports its pictures as `./live-media/*.png?url`, which only Vite resolves.
+
+## Custom palette
+
+`theme.css` is two files: `system.css` holds the semantic mapping, the
+light and dark variants and the Tailwind utilities every site needs, while
+`palette.css` holds the hmziq palette's values. A site with its own colors
+imports `system.css` and its own palette instead of `theme.css`:
+
+```css
+@import "@hmziq/brand-core/system.css";
+@import "./palette.css";
+```
+
+A palette sets every token listed in `paletteTokens`
+(`@hmziq/brand-core/palette`) in both `:root`/`.light` and `.dark`.
+`hmziq-brand contrast` measures the pairs against `system.css`:
+
+```sh
+hmziq-brand contrast --theme src/palette.css
+```
+
+The Astro kit's `SiteHead` takes `palette` (the raw palette CSS) so the
+head tags and `theme-color` follow the site's colors. Sites without the Astro
+kit call `themeColors(paletteCss + systemCss)` from `@hmziq/brand-core/head`
+for the same values. Point `theme` in `brand.config.ts` at the palette and
+the colors rule skips it automatically.
 
 ## Built, not source
 

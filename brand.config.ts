@@ -80,7 +80,8 @@ export default defineConfig({
     {
       name: "comments",
       paths: ["packages", "scripts", "boilerplates", "apps", ...assetSources],
-      rules: ["comments", "suppressions"],
+      rules: ["suppressions"],
+      enable: ["comments"],
       exempt: {
         comments: [...generated, fixtures],
         suppressions: ["packages/brand-check/src/rules/suppressions.ts", fixtures],

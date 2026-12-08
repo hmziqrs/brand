@@ -77,24 +77,19 @@ function repoScope(): string {
   return `    {
       name: "repo",
       paths: ["."],
-      rules: ["comments", "suppressions"],
+      rules: ["suppressions"],
+      enable: ["comments"],
     },`;
 }
 
 function uiScope(stylesheet: string | null): string {
-  if (stylesheet === null) {
-    return `    {
-      name: "ui",
-      paths: ["src"],
-      html: "dist",
-      rules: ["colors", "motion", "labels", "scale", "scale-names", "above-h1", "comments", "suppressions"],
-    },`;
-  }
+  const rules = ["colors", "motion", "labels", "scale", "scale-names", ...(stylesheet === null ? [] : ["classes"]), "above-h1"];
+  const sheet = stylesheet === null ? "" : `\n      stylesheet: ${JSON.stringify(stylesheet)},`;
   return `    {
       name: "ui",
       paths: ["src"],
-      html: "dist",
-      stylesheet: ${JSON.stringify(stylesheet)},
+      html: "dist",${sheet}
+      rules: [${rules.map((rule) => `"${rule}"`).join(", ")}],
     },`;
 }
 
@@ -127,7 +122,7 @@ const hookSettings = `{
         "hooks": [
           {
             "type": "command",
-            "command": "hmziq-brand hook",
+            "command": "cd \\"$CLAUDE_PROJECT_DIR\\" && ./node_modules/.bin/hmziq-brand hook",
             "timeout": 10
           }
         ]

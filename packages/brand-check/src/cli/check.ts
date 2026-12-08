@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
-import { allRules, checkHtml, checkSource, ConfigError, findConfig, htmlRules, MissingRootError, optInRules, resolveScopes, scopeExemption, sourceRules } from "../../index.ts";
-import type { Finding, HtmlRule, LoadedConfig, ResolvedScope, Rule, SourceRule } from "../../index.ts";
+import { allRules, checkHtml, checkSource, ConfigError, findConfig, findConfigPath, htmlRules, loadConfig, missingStylesheet, MissingRootError, optInRules, resolveScopes, scopeExemption, sourceRules } from "../../index.ts";
+import type { Finding, HtmlRule, LegacyConfig, LoadedConfig, ResolvedScope, Rule, SourceRule } from "../../index.ts";
 import type { Command } from "./command.ts";
 
 export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
@@ -57,7 +57,9 @@ type ScopeRun = {
   since: string | undefined;
 };
 type ScopePlan = { kind: "scopes"; cwd: string; scopes: readonly ScopeRun[]; format: Format };
-type Plan = ExitPlan | LegacyPlan | ScopePlan;
+type RunPlan = LegacyPlan | ScopePlan;
+type GroupPlan = { kind: "group"; cwd: string; format: Format; groups: readonly RunPlan[] };
+type Plan = ExitPlan | GroupPlan;
 type Collected = { label: string; findings: readonly Finding[]; warn: ReadonlySet<Rule> };
 type Levelled = Finding & { level: "warning" | "error" };
 
@@ -153,37 +155,52 @@ function overlapPaths(scopePaths: readonly string[], targets: readonly string[])
   return out;
 }
 
-function legacyTargets(givenPaths: readonly string[], values: Parsed["values"], cwd: string): { paths: string[]; htmlDir: string | undefined } | ExitPlan {
+function legacyTargets(givenPaths: readonly string[], values: Parsed["values"], cwd: string, htmlBase = cwd): { paths: string[]; htmlDir: string | undefined } | ExitPlan {
   let paths = [...givenPaths];
   if (paths.length === 0 && existsSync(join(cwd, "src"))) paths = ["src"];
-  const htmlDir = values["no-html"] ? undefined : values.html !== undefined ? resolve(cwd, values.html) : holdsHtml(join(cwd, "dist")) ? join(cwd, "dist") : undefined;
+  const htmlDir = values["no-html"] ? undefined : values.html !== undefined ? resolve(cwd, values.html) : holdsHtml(join(htmlBase, "dist")) ? join(htmlBase, "dist") : undefined;
   if (paths.length === 0 && htmlDir === undefined) return stop(2, "Nothing to check: no paths given, no ./src, and no built pages in ./dist.");
   return { paths: paths.map((path) => resolve(cwd, path)), htmlDir };
 }
 
-function legacyPlan(loaded: LoadedConfig | null, input: Input, cwd: string): Plan {
-  const targets = legacyTargets(input.givenPaths, input.values, cwd);
-  if ("kind" in targets) return targets;
+const legacyWarn = (config: LegacyConfig | undefined, cliWarn: readonly Rule[]): ReadonlySet<Rule> => new Set([...(config?.warn ?? []), ...cliWarn]);
+
+const legacySince = (input: Input, loaded: LoadedConfig | null): string | undefined => input.values.since ?? loaded?.config.since;
+
+function defaultStylesheets(cwd: string): string[] {
+  return ["src/styles/app.css", "src/styles/global.css", "src/app.css"].map((path) => join(cwd, path)).filter((path) => existsSync(path)).slice(0, 1);
+}
+
+function legacyPaths(loaded: LoadedConfig | null, input: Input, cwd: string, groupPaths?: readonly string[]): { paths: string[]; htmlDir: string | undefined; dir: string } | ExitPlan {
+  const dir = loaded?.dir ?? cwd;
+  const targets = legacyTargets(groupPaths ?? input.givenPaths, input.values, cwd, groupPaths === undefined ? cwd : dir);
+  return "kind" in targets ? targets : { ...targets, dir };
+}
+
+function legacyPlan(loaded: LoadedConfig | null, input: Input, cwd: string, groupPaths?: readonly string[]): RunPlan | ExitPlan {
+  const planned = legacyPaths(loaded, input, cwd, groupPaths);
+  if ("kind" in planned) return planned;
+  const { paths, htmlDir, dir } = planned;
   const config = loaded?.legacy;
   const cliSheets = csv(input.values.stylesheet).map((path) => resolve(cwd, path));
-  const configSheets = (config?.stylesheet ?? []).map((path) => resolve(loaded?.dir ?? cwd, path));
-  const defaults = ["src/styles/app.css", "src/styles/global.css", "src/app.css"].filter((path) => existsSync(join(cwd, path))).slice(0, 1).map((path) => join(cwd, path));
-  const stylesheet = [cliSheets, configSheets, defaults].find((list) => list.length > 0) ?? [];
+  const stylesheet = [cliSheets, (config?.stylesheet ?? []).map((path) => resolve(dir, path)), defaultStylesheets(cwd)].find((list) => list.length > 0) ?? [];
   const rules = legacyRules(input.requested, stylesheet);
   if ("kind" in rules) return rules;
+  const missing = rules.srcRules.includes("classes") ? missingStylesheet(stylesheet) : undefined;
+  if (missing !== undefined) return stop(2, `${loaded?.path ?? cwd}: stylesheet does not exist: ${missing}`);
   return {
     kind: "legacy",
     cwd,
-    paths: targets.paths,
-    htmlDir: targets.htmlDir,
+    paths,
+    htmlDir,
     stylesheet,
     srcRules: rules.srcRules,
     pageRules: rules.pageRules,
     exempt: config?.exempt ?? [],
-    exemptDir: loaded?.dir ?? cwd,
-    warn: new Set([...(config?.warn ?? []), ...input.cliWarn.filter(isRule)]),
+    exemptDir: dir,
+    warn: legacyWarn(config, input.cliWarn.filter(isRule)),
     format: input.format,
-    since: input.values.since ?? loaded?.config.since,
+    since: legacySince(input, loaded),
   };
 }
 
@@ -192,6 +209,8 @@ function scopeRun(scope: ResolvedScope, input: Input, cwd: string, paths: readon
   const classSheets = cliSheets.length > 0 ? cliSheets : scope.stylesheet;
   const rules = scopeRules(scope, input.requested, classSheets);
   if ("kind" in rules) return rules;
+  const missing = rules.srcRules.includes("classes") ? missingStylesheet(classSheets) : undefined;
+  if (missing !== undefined) return stop(2, `${scope.config}: scope "${scope.name}" stylesheet does not exist: ${missing}`);
   if (rules.skippedClasses) {
     console.error(`classes skipped in scope "${scope.name}": no Tailwind stylesheet found (set scopes[].stylesheet in brand.config.ts).`);
   }
@@ -215,7 +234,7 @@ function scopeRun(scope: ResolvedScope, input: Input, cwd: string, paths: readon
   };
 }
 
-function scopePlan(loaded: LoadedConfig, input: Input, cwd: string, targets: readonly string[] | undefined): Plan {
+function scopePlan(loaded: LoadedConfig, input: Input, cwd: string, targets: readonly string[] | undefined): RunPlan | ExitPlan {
   const runs: ScopeRun[] = [];
   let matched = 0;
   for (const scope of resolveScopes(loaded)) {
@@ -235,6 +254,44 @@ function scopePlan(loaded: LoadedConfig, input: Input, cwd: string, targets: rea
   return { kind: "scopes", cwd, scopes: runs, format: input.format };
 }
 
+function planFor(loaded: LoadedConfig | null, input: Input, cwd: string, targets: readonly string[] | undefined): RunPlan | ExitPlan {
+  if (loaded !== null && (loaded.config.scopes?.length ?? 0) > 0) return scopePlan(loaded, input, cwd, targets);
+  return legacyPlan(loaded, input, cwd, targets);
+}
+
+async function groupedPlan(input: Input, cwd: string): Promise<Plan> {
+  const groups = new Map<string | null, string[]>();
+  for (const target of input.givenPaths.map((path) => resolve(cwd, path))) {
+    const configPath = findConfigPath(target);
+    groups.set(configPath, [...(groups.get(configPath) ?? []), target]);
+  }
+  const plans: RunPlan[] = [];
+  let passed: ExitPlan | undefined;
+  for (const [configPath, targets] of groups) {
+    let loaded: LoadedConfig | null = null;
+    if (configPath !== null) {
+      try {
+        loaded = await loadConfig(configPath);
+      } catch (error) {
+        return stop(2, error instanceof Error ? error.message : String(error));
+      }
+    }
+    try {
+      const plan = planFor(loaded, input, cwd, targets);
+      if (plan.kind === "exit" && plan.code !== 0) return plan;
+      if (plan.kind === "exit") {
+        passed ??= plan;
+        continue;
+      }
+      plans.push(plan);
+    } catch (error) {
+      return stop(2, error instanceof Error ? error.message : String(error));
+    }
+  }
+  if (plans.length === 0 && passed !== undefined) return passed;
+  return { kind: "group", cwd, format: input.format, groups: plans };
+}
+
 async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
   let parsed: Parsed;
   try {
@@ -244,21 +301,20 @@ async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
   }
   const input = validate(parsed);
   if ("kind" in input) return input;
+  if (input.givenPaths.length > 0) return groupedPlan(input, cwd);
   let loaded: LoadedConfig | null;
   try {
     loaded = await findConfig(cwd, cwd);
   } catch (error) {
     return stop(2, error instanceof Error ? error.message : String(error));
   }
-  if (loaded !== null && (loaded.config.scopes?.length ?? 0) > 0) {
-    const targets = input.givenPaths.length > 0 ? input.givenPaths.map((path) => resolve(cwd, path)) : undefined;
-    try {
-      return scopePlan(loaded, input, cwd, targets);
-    } catch (error) {
-      return stop(2, error instanceof Error ? error.message : String(error));
-    }
+  try {
+    const plan = planFor(loaded, input, cwd, undefined);
+    if (plan.kind === "exit") return plan;
+    return { kind: "group", cwd, format: input.format, groups: [plan] };
+  } catch (error) {
+    return stop(2, error instanceof Error ? error.message : String(error));
   }
-  return legacyPlan(loaded, input, cwd);
 }
 
 async function runLegacy(plan: LegacyPlan): Promise<Collected[]> {
@@ -284,20 +340,24 @@ async function runScope(run: ScopeRun): Promise<Finding[]> {
   return findings;
 }
 
-function runPlan(plan: LegacyPlan | ScopePlan): Promise<Collected[]> {
+function runGroup(plan: RunPlan): Promise<Collected[]> {
   if (plan.kind === "legacy") return runLegacy(plan);
   return Promise.all(plan.scopes.map(async (run) => ({ label: run.scope.name, findings: await runScope(run), warn: run.warn })));
 }
 
+function runPlan(plan: GroupPlan): Promise<Collected[]> {
+  return Promise.all(plan.groups.map(runGroup)).then((groups) => groups.flat());
+}
+
 const plural = (count: number, word: string): string => `${count} ${word}${count === 1 ? "" : "s"}`;
 
-function scopeText(plan: LegacyPlan | ScopePlan): string[] {
+function scopeText(plan: RunPlan): string[] {
   if (plan.kind === "legacy") return [plan.paths.length > 0 ? `source: ${plan.paths.map((path) => show(plan.cwd, path)).join(" ")}` : "", plan.htmlDir !== undefined ? `html: ${show(plan.cwd, plan.htmlDir)}` : ""].filter((part) => part !== "");
   return [`scopes: ${plan.scopes.map((run) => run.scope.name).join(", ")}`];
 }
 
-function formatSummary(levelled: readonly Levelled[], fileCount: number, plan: LegacyPlan | ScopePlan): string {
-  const scope = scopeText(plan).join("; ");
+function formatSummary(levelled: readonly Levelled[], fileCount: number, plan: GroupPlan): string {
+  const scope = plan.groups.flatMap(scopeText).join("; ");
   if (levelled.length === 0) return `Brand check passed (${scope}).`;
   const errors = levelled.filter((finding) => finding.level === "error").length;
   const warnings = levelled.length - errors;
@@ -316,8 +376,18 @@ function printFile(file: string, list: readonly Levelled[]): void {
   }
 }
 
-function printReport(collected: readonly Collected[], plan: LegacyPlan | ScopePlan): number {
-  const levelled: Levelled[] = collected.flatMap((group) => group.findings.map((finding) => ({ ...finding, level: group.warn.has(finding.rule) ? "warning" : "error" })));
+function dedupe(findings: readonly Levelled[]): Levelled[] {
+  const seen = new Map<string, Levelled>();
+  for (const finding of findings) {
+    const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}`;
+    const previous = seen.get(key);
+    if (previous === undefined || (previous.level === "warning" && finding.level === "error")) seen.set(key, finding);
+  }
+  return [...seen.values()];
+}
+
+function printReport(collected: readonly Collected[], plan: GroupPlan): number {
+  const levelled = dedupe(collected.flatMap((group) => group.findings.map((finding) => ({ ...finding, level: group.warn.has(finding.rule) ? "warning" : "error" }))));
   const errors = levelled.filter((finding) => finding.level === "error").length;
   if (plan.format === "json") {
     console.log(JSON.stringify({ errors, warnings: levelled.length - errors, findings: levelled.map((finding) => ({ ...finding, file: show(plan.cwd, finding.file) })) }, null, 2));

@@ -67,8 +67,8 @@ export class ConfigError extends Error {
 }
 
 export const profiles: Readonly<Record<Profile, readonly Rule[]>> = {
-  core: ["colors", "motion", "above-h1", "classes", "comments", "suppressions"],
-  hmziq: allRules,
+  core: ["colors", "motion", "above-h1", "classes", "suppressions"],
+  hmziq: allRules.filter((rule) => !optInRules.some((candidate) => candidate === rule)),
 };
 
 const configNames = ["brand.config.ts", "brand.config.js", "brand.config.mjs", "brand.config.json"] as const;
@@ -332,6 +332,10 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
       ...(loaded.config.since !== undefined ? { since: loaded.config.since } : {}),
     };
   });
+}
+
+export function missingStylesheet(paths: readonly string[]): string | undefined {
+  return paths.find((path) => !existsSync(path) || !statSync(path).isFile());
 }
 
 export function scopeExemption(scope: ResolvedScope): (file: string, rule: Rule) => boolean {

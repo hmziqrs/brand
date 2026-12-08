@@ -116,7 +116,15 @@ export async function checkBuiltHtml({ dir, root, level, logger }: { dir: URL; r
   }
   const brandCheck = (await import(pathToFileURL(entry).href)) as BrandCheck;
   const out = resolve(fileURLToPath(dir));
-  const plan = await planFor(brandCheck, out, logger);
+  let plan: Plan | null;
+  try {
+    plan = await planFor(brandCheck, out, logger);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (level === "error") throw error;
+    logger.warn(message);
+    return;
+  }
   if (plan === null) return;
   const findings = await collect(brandCheck, plan, out);
   if (findings.length === 0) {

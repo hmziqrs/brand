@@ -37,9 +37,9 @@ jobs:
       - run: bun run registry:build
       # Assemble the Pages site: the kit's Storybook at the root. It builds
       # with relative asset URLs, so it needs no base path. The registries
-      # and /theme.css join only once @hmziq/brand-core has a released
-      # version — 0.0.0 means "never released", and until then the items'
-      # core dependency would point at a package that isn't on npm.
+      # and /theme.css join only once @hmziq/brand-core's version is on npm;
+      # until then the items' core dependency would point at a package that
+      # isn't published.
       - name: Assemble the Pages site
         run: |
           rm -rf pages
@@ -50,7 +50,7 @@ jobs:
             cp -R dist/registries/r/. pages/r/
             cp dist/registries/theme.css pages/theme.css
           else
-            echo "@hmziq/brand-core is 0.0.0 (unreleased) or not on npm yet; the registries are not deployed yet"
+            echo "@hmziq/brand-core $VERSION is not on npm yet; the registries are not deployed yet"
           fi
       - uses: actions/upload-pages-artifact@v5
         with:

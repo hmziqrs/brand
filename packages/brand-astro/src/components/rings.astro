@@ -10,7 +10,7 @@ type Props = RingsProps & Omit<HTMLAttributes<"svg">, "children" | "style" | key
   style?: string | Record<string, string>;
 };
 
-const { seed, label = "Rings like layers of oxide, one of them orange", motion = "still", paused, thin = false, speed = 1, class: className, style, ...rest } = Astro.props;
+const { seed, label = "Rings like layers, one of them in the brand color", motion = "still", paused, thin = false, speed = 1, class: className, style, ...rest } = Astro.props;
 
 const random = rng(hash(seed) + 7);
 const accent = 3 + Math.floor(random() * 3);

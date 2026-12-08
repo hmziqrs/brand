@@ -207,4 +207,38 @@ describe("checkBuiltHtml", () => {
     const { run } = check(root);
     await expect(run).rejects.toThrow("above-h1");
   });
+
+  test("ignores a stylesheet the integration does not use", async () => {
+    const root = fixture(
+      "sheet-unused",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"], stylesheet: "src/nope.css" }] },
+      { "dist/index.html": page("<h1>Title</h1>") },
+    );
+    const { run, messages } = check(root, "warn");
+    await run;
+    expect(messages.info).toContain("Built pages follow the brand rules.");
+    expect(messages.warn).toEqual([]);
+  });
+
+  test("logs a config error at warn level instead of crashing", async () => {
+    const root = fixture(
+      "bad-config-warn",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"], nope: 1 }] },
+      { "dist/index.html": page("<h1>Title</h1>") },
+    );
+    const { run, messages } = check(root, "warn");
+    await run;
+    expect(messages.warn).toHaveLength(1);
+    expect(messages.warn[0]).toContain("nope is unknown");
+  });
+
+  test("fails the build on a config error at error level", async () => {
+    const root = fixture(
+      "bad-config-error",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"], nope: 1 }] },
+      { "dist/index.html": page("<h1>Title</h1>") },
+    );
+    await expect(check(root, "error").run).rejects.toThrow("nope is unknown");
+  });
 });
+

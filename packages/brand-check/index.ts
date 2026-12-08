@@ -14,7 +14,7 @@ import type { Finding, HtmlOptions, HtmlRule, Rule, SourceOptions } from "./src/
 export type { Exemption, Finding, HtmlOptions, HtmlRule, Rule, SourceOptions, SourceRule } from "./src/types.ts";
 export { MissingRootError } from "./src/files.ts";
 export { allRules, htmlRules, optInRules, sourceRules } from "./src/rules.ts";
-export { ConfigError, defineConfig, findConfig, findConfigPath, loadConfig, profiles, resolveScopes, scopeExemption } from "./src/config.ts";
+export { ConfigError, defineConfig, findConfig, findConfigPath, loadConfig, missingStylesheet, profiles, resolveScopes, scopeExemption } from "./src/config.ts";
 export type { BrandConfig, LegacyConfig, LoadedConfig, Profile, ResolvedScope, ScopeConfig } from "./src/config.ts";
 
 const scanners = { colors, motion, labels, scale, "scale-names": scaleNames };
