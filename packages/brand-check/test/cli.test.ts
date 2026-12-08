@@ -153,6 +153,19 @@ describe("lint", () => {
     expect(merged.output).toContain("no-debugger");
   });
 
+  test("a consumer oxlint config can extend the preset directly", () => {
+    const dir = fixture(["brand-check", "oxlint"]);
+    write(
+      dir,
+      "oxlint.config.ts",
+      'import { defineConfig } from "oxlint";\nimport base from "@hmziq/brand-check/oxlint";\n\nexport default defineConfig({ extends: [base] });\n',
+    );
+    write(dir, "src/bad.ts", "export const value: any = 1;\n");
+    const result = Bun.spawnSync([process.execPath, join(dir, "node_modules/oxlint/bin/oxlint"), "src/bad.ts"], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+    expect(result.exitCode).toBe(1);
+    expect(`${result.stdout.toString()}${result.stderr.toString()}`).toContain("no-explicit-any");
+  });
+
   test("explains how to install oxlint", () => {
     const dir = fixture();
     const result = run(dir, ["lint"]);
