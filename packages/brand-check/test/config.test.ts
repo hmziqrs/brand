@@ -63,8 +63,9 @@ describe("loading", () => {
     const root = join(dir, "formats");
     const json = config(root, "json/brand.config.json", { scopes: [{ paths: ["src"] }] });
     const ts = write(root, "ts/brand.config.ts", 'export default { scopes: [{ paths: ["src"] }] };\n');
+    const js = write(root, "js/brand.config.js", 'module.exports = { scopes: [{ paths: ["src"] }] };\n');
     const mjs = write(root, "mjs/brand.config.mjs", 'export default { scopes: [{ paths: ["src"] }] };\n');
-    for (const file of [json, ts, mjs]) {
+    for (const file of [json, ts, js, mjs]) {
       const loaded = await loadConfig(file);
       expect(loaded.config.scopes?.[0]?.paths).toEqual(["src"]);
     }
@@ -232,6 +233,24 @@ describe("check command", () => {
     write(root, "src/a.astro", label);
     config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["comments"] }] });
     expect(run(["check"], root).status).toBe(0);
+  });
+
+  test("runs a scope's html directory when it exists", () => {
+    const root = join(dir, "cli-html");
+    write(root, "dist/index.html", "<!doctype html><html><body><main><p>Above</p><h1>T</h1></main></body></html>");
+    config(root, "brand.config.json", { scopes: [{ name: "built", paths: [], html: "dist", rules: ["above-h1"] }] });
+    const out = run(["check"], root);
+    expect(out.status).toBe(1);
+    expect(out.stdout).toContain("above-h1");
+  });
+
+  test("a scope warn turns its findings into warnings", () => {
+    const root = join(dir, "cli-warn");
+    write(root, "src/a.astro", label);
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["labels"], warn: ["labels"] }] });
+    const out = run(["check"], root);
+    expect(out.status).toBe(0);
+    expect(out.stdout).toContain("1 warning");
   });
 
   test("explicit classes without a stylesheet is a usage error", () => {
