@@ -52,6 +52,7 @@
 	const point = $derived(loopPoint(progress));
 	const logs = $derived(steps.map((s) => fillVersion(s.log, version, previous)));
 	const log = $derived(logs[stage.active] ?? "");
+	const statuses = $derived([...new Set(installers.flatMap((r) => installerStatuses(r.sign)))]);
 	const status = (state: string, sign: string) => (state === "signed" ? sign : state);
 
 	$effect(() => {
@@ -83,7 +84,7 @@
 </script>
 
 <div bind:this={root} data-slot="release-loop" class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12", className)}>
-	<div class="min-w-0">
+	<div class="min-w-0 sm:py-16">
 		<div
 			bind:this={box}
 			role="presentation"
@@ -159,13 +160,16 @@
 					</span>
 				</span>
 				<span class="flex shrink-0 flex-col items-end gap-1 text-right">
-					<span class="inline-flex items-center gap-2 text-xs text-muted-foreground group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
-						<span class="grid size-4 place-items-center *:col-start-1 *:row-start-1">
-							<i class="invisible size-2 rounded-full bg-green group-data-[state=published]/row:visible"></i>
-							<Check class="lucide invisible size-4 text-green group-data-[state=signed]/row:visible" />
-							<KeyRound class="lucide invisible size-4 group-data-[state=signing]/row:visible" />
+					<span class="grid text-xs text-muted-foreground *:col-start-1 *:row-start-1 group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
+						{#each statuses as s, n (n)}<span aria-hidden="true" class="invisible pl-6">{s}</span>{/each}
+						<span class="flex items-center justify-end gap-2">
+							<span class="grid size-4 place-items-center *:col-start-1 *:row-start-1">
+								<i class="invisible size-2 rounded-full bg-green group-data-[state=published]/row:visible"></i>
+								<Check class="lucide invisible size-4 text-green group-data-[state=signed]/row:visible" />
+								<KeyRound class="lucide invisible size-4 group-data-[state=signing]/row:visible" />
+							</span>
+							<span>{status(st.state, r.sign)}</span>
 						</span>
-						<span class="grid text-right *:col-start-1 *:row-start-1">{#each installerStatuses(r.sign) as s, n (n)}<span aria-hidden="true" class="invisible">{s}</span>{/each}<span>{status(st.state, r.sign)}</span></span>
 					</span>
 					<span class="text-xs text-muted-foreground tabular-nums">{r.size}</span>
 				</span>

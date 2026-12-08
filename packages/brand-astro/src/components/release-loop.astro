@@ -40,6 +40,7 @@ const point = loopPoint(loopStart);
 const log = fillVersion(steps[stage.active]?.log ?? "", version, previous);
 const rows = installers.map((_, i) => installerView(stage.active, stage.phase, i));
 const logs = steps.map((s) => fillVersion(s.log, version, previous));
+const statuses = [...new Set(installers.flatMap((r) => installerStatuses(r.sign)))];
 const place = [
   "-translate-y-[calc(100%+16px)]",
   "-translate-y-1/2 translate-x-[calc(-100%-20px)] text-right",
@@ -50,7 +51,7 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
 ---
 
 <div data-slot="release-loop" data-loop={data} class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12", className)}>
-  <div class="min-w-0">
+  <div class="min-w-0 sm:py-16">
     <div data-loop-box role="presentation" class="relative mx-auto hidden w-full max-w-[1000px] cursor-crosshair touch-pan-y sm:block" style={`aspect-ratio: ${loopWidth} / ${loopHeight};`}>
       <svg viewBox={`0 0 ${loopWidth} ${loopHeight}`} class="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
         <path d={loopPath} fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 6" />
@@ -109,13 +110,16 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
             </span>
           </span>
           <span class="flex shrink-0 flex-col items-end gap-1 text-right">
-            <span class="inline-flex items-center gap-2 text-xs text-muted-foreground group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
-              <span class="grid size-4 place-items-center *:col-start-1 *:row-start-1">
-                <i class="invisible size-2 rounded-full bg-green group-data-[state=published]/row:visible"></i>
-                <Check class="lucide invisible size-4 text-green group-data-[state=signed]/row:visible" />
-                <KeyRound class="lucide invisible size-4 group-data-[state=signing]/row:visible" />
+            <span class="grid text-xs text-muted-foreground *:col-start-1 *:row-start-1 group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
+              {statuses.map((s) => <span aria-hidden="true" class="invisible pl-6">{s}</span>)}
+              <span class="flex items-center justify-end gap-2">
+                <span class="grid size-4 place-items-center *:col-start-1 *:row-start-1">
+                  <i class="invisible size-2 rounded-full bg-green group-data-[state=published]/row:visible"></i>
+                  <Check class="lucide invisible size-4 text-green group-data-[state=signed]/row:visible" />
+                  <KeyRound class="lucide invisible size-4 group-data-[state=signing]/row:visible" />
+                </span>
+                <span data-loop-status>{rows[i].state === "signed" ? r.sign : rows[i].state}</span>
               </span>
-              <span class="grid text-right *:col-start-1 *:row-start-1">{installerStatuses(r.sign).map((s) => <span aria-hidden="true" class="invisible">{s}</span>)}<span data-loop-status>{rows[i].state === "signed" ? r.sign : rows[i].state}</span></span>
             </span>
             <span class="text-xs text-muted-foreground tabular-nums">{r.size}</span>
           </span>

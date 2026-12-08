@@ -3,7 +3,6 @@ import roster from "@hmziq/brand-roster/pieces.json";
 import PartsSection from "../components/home/parts-section.astro";
 import SixWall from "../components/home/six-wall.astro";
 import SpreadHero from "../components/home/spread-hero.astro";
-import StepsFlood from "../components/home/steps-flood.astro";
 import Site from "../layouts/Site.astro";
 
 const parts = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
@@ -22,5 +21,4 @@ const businesses = [
   <SpreadHero parts={parts} />
   <SixWall businesses={businesses} />
   <PartsSection parts={parts} />
-  <StepsFlood />
 </Site>

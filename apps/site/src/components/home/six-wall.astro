@@ -27,7 +27,8 @@ const { businesses } = Astro.props;
         each of them looks consistent.
       </p>
     </div>
-    <div
+  </Container>
+  <div
       data-wall
       class="relative mt-16"
       role="img"
@@ -36,9 +37,10 @@ const { businesses } = Astro.props;
       <canvas
         data-rust-canvas
         aria-hidden="true"
-        class="pointer-events-none absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)]"
+        class="pointer-events-none absolute inset-x-0 -inset-y-6 h-[calc(100%+3rem)] w-full"
       ></canvas>
-      <ul class="relative grid gap-6 md:grid-cols-2">
+      <Container size="wide" class="relative">
+      <ul class="grid gap-6 md:grid-cols-2">
         {businesses.map(([business, skin]) => (
           <li data-rust class="ha-cell grid">
             <div class="ha-before">
@@ -50,8 +52,8 @@ const { businesses } = Astro.props;
           </li>
         ))}
       </ul>
+      </Container>
     </div>
-  </Container>
 </section>
 
 <style>
