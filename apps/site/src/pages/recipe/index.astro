@@ -1,9 +1,9 @@
 ---
-import AccentTitle from '#brand/blocks/sections/accent-title.astro';
+import Marker from '#brand/components/marker.astro';
+import SectionHead from '#brand/blocks/sections/section-head.astro';
 import * as recipes from '@hmziq/brand-core/recipes';
 import Scene from '#brand/components/scene.astro';
 import PageHero from '../../components/page/page-hero.astro';
-import PageSection from '../../components/page/page-section.astro';
 import Site from '../../layouts/Site.astro';
 import CommitmentCards from '#brand/blocks/sections/commitment-cards.astro';
 import Container from '#brand/blocks/site/container.astro';
@@ -88,12 +88,25 @@ const second: Step[] = [
   },
 ];
 
-const prose = 'max-w-[48rem] text-lede text-pretty';
-const steps = [...first, ...second].map((step, i) => ({
-  ...step,
-  n: String(i + 1).padStart(2, '0'),
-}));
-const hours = first.length;
+const numbered = (list: Step[], from: number) =>
+  list.map((step, i) => ({ ...step, n: String(from + i + 1).padStart(2, '0') }));
+
+const parts = [
+  {
+    id: 'find-your-look',
+    kicker: `Part one · steps 01 to ${String(first.length).padStart(2, '0')}`,
+    title: 'Find your look.',
+    lede: 'These settle the color, the modes, the graphic and the sections.',
+    steps: numbered(first, 0),
+  },
+  {
+    id: 'build-it-out',
+    kicker: `Part two · steps ${String(first.length + 1).padStart(2, '0')} to ${String(first.length + second.length).padStart(2, '0')}`,
+    title: 'Build it out.',
+    lede: 'Steps one to nine took me a couple of hours, and Opus 5.5 helped me make most of the calls.',
+    steps: numbered(second, first.length),
+  },
+];
 ---
 
 <Site
@@ -111,34 +124,32 @@ const hours = first.length;
       <CommitmentCards data={ready} accent={false} class="lg:[&_ol]:grid-cols-4" />
     </Container>
 
-    <PageSection title="The steps." layout="stack">
-      <div class="flex flex-col">
-        {steps.map((step, i) => (
-          <>
-            {i === hours && (
-              <div class="border-t border-foreground/10 py-12">
-                <p class={`${prose} text-muted-foreground`}>
-                  Steps one to nine took me a couple of hours, and Opus 5.5
-                  helped me make most of the calls.
-                </p>
-              </div>
-            )}
-            <article class="flex flex-col gap-6 border-t border-foreground/10 py-12">
-              <AccentTitle
-                as="h3"
-                title={`${step.n} ${step.title}`}
-                accent={step.n}
-                class={`${recipes.type.section} tabular-nums`}
-              />
-              <p class={prose}>{step.todo}</p>
-              <p class={`${prose} text-muted-foreground`}>
-                <span class="font-medium text-foreground">What I did.</span>{' '}
-                {step.mine}
-              </p>
-            </article>
-          </>
-        ))}
-      </div>
-    </PageSection>
+    {parts.map((part) => (
+      <section aria-labelledby={part.id} class="scroll-mt-24 py-12 md:py-16">
+        <Container size="wide">
+          <SectionHead id={part.id} kicker={part.kicker} title={part.title} lede={part.lede} />
+          <ol class="mt-12 border-b border-foreground/10 md:mt-16">
+            {part.steps.map((step) => (
+              <li class="grid gap-6 border-t border-foreground/10 py-8 md:py-12 lg:grid-cols-12">
+                <span aria-hidden="true" class={`${recipes.type.section} leading-none text-primary tabular-nums lg:col-span-2`}>{step.n}</span>
+                <div class="flex min-w-0 flex-col gap-4 lg:col-span-5">
+                  <h3 class="text-xl font-medium text-balance text-foreground">
+                    <span class="sr-only">Step {step.n}: </span>{step.title}
+                  </h3>
+                  <p class="text-lede text-pretty text-foreground/85">{step.todo}</p>
+                </div>
+                <div class="flex min-w-0 flex-col gap-3 self-start rounded-card p-6 ring-1 ring-foreground/10 lg:col-span-5">
+                  <p class="flex items-center gap-2 text-sm font-medium text-primary">
+                    <Marker filled />
+                    What I did
+                  </p>
+                  <p class="text-base text-pretty text-foreground">{step.mine}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+    ))}
   </div>
 </Site>
