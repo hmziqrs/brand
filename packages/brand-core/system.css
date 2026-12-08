@@ -41,6 +41,7 @@
   --primary-foreground: var(--brand);
   --brand-ink: var(--on-brand);
   --brand-display: var(--on-brand);
+  --chart-1: var(--on-brand);
   --border: color-mix(in oklab, var(--on-brand) 22%, transparent);
   --input: color-mix(in oklab, var(--on-brand) 45%, transparent);
   --ring: var(--on-brand);

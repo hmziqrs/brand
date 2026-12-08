@@ -213,8 +213,10 @@ describe("bands", () => {
     for (const token of Object.keys(theme.bands["band-brand"] ?? {})) {
       expect(color(darkBrand, token)).toEqual(color(darkBand, token))
     }
+    expect(color(darkBrand, "chart-1")).toEqual(color(darkBand, "primary"))
     const lightBrand = sameElement(themeCss, ["light", "band-brand"])
     expect(color(lightBrand, "background").rgb).toEqual(color(theme.light, "brand").rgb)
+    expect(color(lightBrand, "chart-1")).toEqual(color(inBand(theme, "light", "band-brand"), "primary"))
     const lightGray = sameElement(themeCss, ["light", "band-gray"])
     const lightBand = inBand(theme, "light", "band-gray")
     for (const token of Object.keys(theme.bands["band-gray"] ?? {})) {
