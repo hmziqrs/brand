@@ -122,7 +122,7 @@ const hookSettings = `{
         "hooks": [
           {
             "type": "command",
-            "command": "hmziq-brand hook",
+            "command": "cd \\"$CLAUDE_PROJECT_DIR\\" && ./node_modules/.bin/hmziq-brand hook",
             "timeout": 10
           }
         ]

@@ -148,7 +148,7 @@ describe("init", () => {
     const dir = fixture();
     expect(run(dir, ["init", "--non-ui", "--hook"]).status).toBe(0);
     const settings = JSON.parse(read(dir, ".claude/settings.json")) as { hooks: { PostToolUse: Array<{ hooks: Array<{ command: string }> }> } };
-    expect(settings.hooks.PostToolUse[0]?.hooks[0]?.command).toBe("hmziq-brand hook");
+    expect(settings.hooks.PostToolUse[0]?.hooks[0]?.command).toBe('cd "$CLAUDE_PROJECT_DIR" && ./node_modules/.bin/hmziq-brand hook');
   });
 
   test("uses JavaScript configs without type stripping", () => {
