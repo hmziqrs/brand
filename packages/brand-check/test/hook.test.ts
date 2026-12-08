@@ -99,6 +99,15 @@ describe("hook", () => {
     expect(out.stderr).not.toContain("bun run lint");
   });
 
+  test("a missing stylesheet fails the hook only where classes runs", () => {
+    const root = repo("missing-sheet");
+    config(root, { scopes: [{ name: "web", paths: ["src"], rules: ["classes"], stylesheet: "src/nope.css" }] });
+    const file = write(root, "src/a.ts", "export const a = 1;\n");
+    const out = hook(root, edited(file));
+    expect(out.status).toBe(2);
+    expect(out.stderr).toContain('scope "web" stylesheet does not exist');
+  });
+
   test("reports only comments added since HEAD in a legacy file", () => {
     const root = repo("legacy");
     config(root, { scopes: [{ paths: ["src"], rules: ["comments", "suppressions"] }] });

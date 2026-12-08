@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
-import { allRules, checkHtml, checkSource, ConfigError, findConfig, findConfigPath, htmlRules, loadConfig, MissingRootError, optInRules, resolveScopes, scopeExemption, sourceRules } from "../../index.ts";
+import { allRules, checkHtml, checkSource, ConfigError, findConfig, findConfigPath, htmlRules, loadConfig, missingStylesheet, MissingRootError, optInRules, resolveScopes, scopeExemption, sourceRules } from "../../index.ts";
 import type { Finding, HtmlRule, LegacyConfig, LoadedConfig, ResolvedScope, Rule, SourceRule } from "../../index.ts";
 import type { Command } from "./command.ts";
 
@@ -171,20 +171,28 @@ function defaultStylesheets(cwd: string): string[] {
   return ["src/styles/app.css", "src/styles/global.css", "src/app.css"].map((path) => join(cwd, path)).filter((path) => existsSync(path)).slice(0, 1);
 }
 
-function legacyPlan(loaded: LoadedConfig | null, input: Input, cwd: string, groupPaths?: readonly string[]): RunPlan | ExitPlan {
+function legacyPaths(loaded: LoadedConfig | null, input: Input, cwd: string, groupPaths?: readonly string[]): { paths: string[]; htmlDir: string | undefined; dir: string } | ExitPlan {
   const dir = loaded?.dir ?? cwd;
   const targets = legacyTargets(groupPaths ?? input.givenPaths, input.values, cwd, groupPaths === undefined ? cwd : dir);
-  if ("kind" in targets) return targets;
+  return "kind" in targets ? targets : { ...targets, dir };
+}
+
+function legacyPlan(loaded: LoadedConfig | null, input: Input, cwd: string, groupPaths?: readonly string[]): RunPlan | ExitPlan {
+  const planned = legacyPaths(loaded, input, cwd, groupPaths);
+  if ("kind" in planned) return planned;
+  const { paths, htmlDir, dir } = planned;
   const config = loaded?.legacy;
   const cliSheets = csv(input.values.stylesheet).map((path) => resolve(cwd, path));
   const stylesheet = [cliSheets, (config?.stylesheet ?? []).map((path) => resolve(dir, path)), defaultStylesheets(cwd)].find((list) => list.length > 0) ?? [];
   const rules = legacyRules(input.requested, stylesheet);
   if ("kind" in rules) return rules;
+  const missing = rules.srcRules.includes("classes") ? missingStylesheet(stylesheet) : undefined;
+  if (missing !== undefined) return stop(2, `${loaded?.path ?? cwd}: stylesheet does not exist: ${missing}`);
   return {
     kind: "legacy",
     cwd,
-    paths: targets.paths,
-    htmlDir: targets.htmlDir,
+    paths,
+    htmlDir,
     stylesheet,
     srcRules: rules.srcRules,
     pageRules: rules.pageRules,
@@ -201,6 +209,8 @@ function scopeRun(scope: ResolvedScope, input: Input, cwd: string, paths: readon
   const classSheets = cliSheets.length > 0 ? cliSheets : scope.stylesheet;
   const rules = scopeRules(scope, input.requested, classSheets);
   if ("kind" in rules) return rules;
+  const missing = rules.srcRules.includes("classes") ? missingStylesheet(classSheets) : undefined;
+  if (missing !== undefined) return stop(2, `${scope.config}: scope "${scope.name}" stylesheet does not exist: ${missing}`);
   if (rules.skippedClasses) {
     console.error(`classes skipped in scope "${scope.name}": no Tailwind stylesheet found (set scopes[].stylesheet in brand.config.ts).`);
   }

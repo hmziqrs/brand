@@ -2,7 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
-import { checkSource, findConfig, resolveScopes, scopeExemption } from "../../index.ts";
+import { checkSource, ConfigError, findConfig, missingStylesheet, resolveScopes, scopeExemption } from "../../index.ts";
 import type { Finding, LoadedConfig, ResolvedScope, SourceRule } from "../../index.ts";
 import type { Command } from "./command.ts";
 
@@ -122,6 +122,10 @@ async function checkFile(file: string, since: string | undefined): Promise<Repor
   for (const scope of owners) {
     const rules = applicable(scope, file);
     if (rules.length === 0) continue;
+    if (rules.includes("classes")) {
+      const missing = missingStylesheet(scope.stylesheet);
+      if (missing !== undefined) throw new ConfigError(scope.config, `scope "${scope.name}" stylesheet does not exist: ${missing}`);
+    }
     findings.push(
       ...(await checkSource([file], {
         rules,

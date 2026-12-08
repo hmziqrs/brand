@@ -314,8 +314,6 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
   return (loaded.config.scopes ?? []).map((scope, index) => {
     const rules = resolvedRules(scope);
     const stylesheet = listOf(scope.stylesheet).map((path) => resolve(loaded.dir, path));
-    const missing = stylesheet.find((path) => !existsSync(path) || !statSync(path).isFile());
-    if (missing !== undefined) throw new ConfigError(loaded.path, `scopes[${index}].stylesheet does not exist: ${missing}`);
     const classesExplicit = scope.rules !== undefined && scope.rules.includes("classes");
     return {
       name: scope.name ?? `scope-${index + 1}`,
@@ -334,6 +332,10 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
       ...(loaded.config.since !== undefined ? { since: loaded.config.since } : {}),
     };
   });
+}
+
+export function missingStylesheet(paths: readonly string[]): string | undefined {
+  return paths.find((path) => !existsSync(path) || !statSync(path).isFile());
 }
 
 export function scopeExemption(scope: ResolvedScope): (file: string, rule: Rule) => boolean {

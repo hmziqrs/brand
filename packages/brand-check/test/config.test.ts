@@ -210,6 +210,13 @@ describe("scope resolution", () => {
     expect(withComments?.sourceRules).toContain("comments");
   });
 
+  test("leaves a missing stylesheet to the classes runner", async () => {
+    const root = join(dir, "profile-missing-classes");
+    const file = config(root, "brand.config.json", { scopes: [{ paths: ["src"], stylesheet: "src/app.css" }] });
+    const [scope] = resolveScopes(await loadConfig(file));
+    expect(scope?.sourceRules).toContain("classes");
+  });
+
   test("hmziq keeps classes with a stylesheet", async () => {
     const root = join(dir, "profile-classes");
     const file = config(root, "brand.config.json", { scopes: [{ paths: ["src"], stylesheet: "src/app.css" }] });
@@ -428,7 +435,17 @@ describe("check command", () => {
     config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["classes"], stylesheet: "src/nope.css" }] });
     const out = run(["check"], root);
     expect(out.status).toBe(2);
-    expect(out.stderr).toContain("scopes[0].stylesheet does not exist");
+    expect(out.stderr).toContain('scope "web" stylesheet does not exist');
+    expect(out.stderr.trim().split("\n")).toHaveLength(1);
+  });
+
+  test("a missing legacy stylesheet is a one-line config error", () => {
+    const root = join(dir, "cli-legacy-sheet");
+    write(root, "src/a.astro", '<div class="text-green-500">x</div>\n');
+    write(root, "package.json", JSON.stringify({ brand: { check: { stylesheet: "src/nope.css" } } }));
+    const out = run(["check"], root);
+    expect(out.status).toBe(2);
+    expect(out.stderr).toContain("stylesheet does not exist");
     expect(out.stderr.trim().split("\n")).toHaveLength(1);
   });
 
