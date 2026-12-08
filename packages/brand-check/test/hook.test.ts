@@ -95,6 +95,8 @@ describe("hook", () => {
     expect(out.stderr).toContain("fake oxlint ran");
     expect(out.stderr).toContain("comments");
     expect(out.stderr).toContain("note");
+    expect(out.stderr).toContain("hmziq-brand check");
+    expect(out.stderr).not.toContain("bun run lint");
   });
 
   test("reports only comments added since HEAD in a legacy file", () => {

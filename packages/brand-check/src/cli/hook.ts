@@ -155,7 +155,7 @@ function report(reports: readonly Report[]): number {
     const rel = relative(item.dir, item.file);
     const shown = rel !== "" && !rel.startsWith("..") ? rel : item.file;
     if (item.oxlint !== undefined) console.error(item.oxlint);
-    console.error(`Brand check failed on ${shown} (fix these; the gates in bun run lint fail on them too):`);
+    console.error(`Brand check failed on ${shown} (fix these; hmziq-brand check reports them too):`);
     for (const finding of findings) console.error(`  ${finding.line ?? 0}  ${finding.rule}  ${finding.snippet}  (${finding.message})`);
   }
   return failed ? 2 : 0;
