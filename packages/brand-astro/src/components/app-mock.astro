@@ -26,7 +26,7 @@ const totals = [["Paid", "412"], ["Open", "38"], ["Late", "3"]];
           <span>9:41</span><span class="h-4 w-16 rounded-full bg-foreground"></span><span>5G</span>
         </div>
         <div class="px-4 pt-2 pb-3">
-          <p class="text-xs font-medium text-primary">Today</p>
+          <p class="text-xs font-medium text-brand-ink">Today</p>
           <p class="text-lg font-medium text-foreground">{title ?? "Field notes"}</p>
         </div>
         <div class="relative mx-3 h-32 overflow-hidden rounded-card ring-1 ring-foreground/10">
@@ -38,7 +38,7 @@ const totals = [["Paid", "412"], ["Open", "38"], ["Late", "3"]];
             <path d="M14 72 H88 V104 H14 Z" class="stroke-foreground/40" stroke-dasharray="3 3" />
           </svg>
           <MapPin class="lucide absolute top-[18%] left-[22%] size-4 text-foreground" />
-          <MapPin class="lucide absolute top-[52%] left-[60%] size-4 text-primary" />
+          <MapPin class="lucide absolute top-[52%] left-[60%] size-4 text-brand-ink" />
           <MapPin class="lucide absolute top-[62%] left-[24%] size-4 text-foreground" />
           <span class="absolute bottom-2 left-2 rounded-full bg-background px-2 py-1 text-xs font-medium text-foreground ring-1 ring-foreground/10">3 of 5 areas checked</span>
         </div>
@@ -105,12 +105,12 @@ const totals = [["Paid", "412"], ["Open", "38"], ["Late", "3"]];
         <SquareTerminal class="lucide size-4" />{title ?? "tunnel"}
       </div>
       <div class="space-y-1 p-3 font-mono text-xs">
-        <p><span class="text-primary">$</span> cargo install tunnel</p>
+        <p><span class="text-brand-ink">$</span> cargo install tunnel</p>
         <p class="text-foreground/80">Installed tunnel</p>
-        <p><span class="text-primary">$</span> tunnel ./dist</p>
+        <p><span class="text-brand-ink">$</span> tunnel ./dist</p>
         <p class="text-green">✓ Sharing ./dist at a public link</p>
         <p class="text-foreground/80">Link copied. Ctrl-C stops sharing.</p>
-        <p><span class="text-primary">$</span> <span class="inline-block h-3 w-2 translate-y-0.5 bg-foreground motion-safe:animate-pulse"></span></p>
+        <p><span class="text-brand-ink">$</span> <span class="inline-block h-3 w-2 translate-y-0.5 bg-foreground motion-safe:animate-pulse"></span></p>
       </div>
     </div>
   )

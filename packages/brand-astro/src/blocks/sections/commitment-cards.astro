@@ -21,8 +21,8 @@ const { data, class: className } = Astro.props;
       data.items.map((item, i) => {
         const Icon = item.icon;
         return (
-          <li class={cn("relative isolate flex min-h-[14rem] min-w-0 flex-col overflow-hidden rounded-card p-6 sm:min-h-[17rem] sm:p-8", i === 0 ? "band-orange" : "ring-1 ring-foreground/10")}>
-            {i === 0 && <CornerRings seed={data.seed} color="var(--on-orange)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />}
+          <li class={cn("relative isolate flex min-h-[14rem] min-w-0 flex-col overflow-hidden rounded-card p-6 sm:min-h-[17rem] sm:p-8", i === 0 ? "band-brand" : "ring-1 ring-foreground/10")}>
+            {i === 0 && <CornerRings seed={data.seed} color="var(--on-brand)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />}
             <span class="flex items-center justify-between gap-3">
               {Icon && (
                 <IconTile class="size-11 rounded-control">

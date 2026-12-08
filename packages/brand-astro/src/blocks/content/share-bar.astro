@@ -98,7 +98,7 @@ const round = (written: boolean) =>
       {networks.map((n, i) => (
         <>
           {i > 0 && (i === networks.length - 1 ? `, ${t.or} ` : ", ")}
-          <a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-primary underline underline-offset-3 transition-colors motion-reduce:transition-none", recipes.focusRing, hoverClass(n.tone))}>
+          <a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-brand-ink underline underline-offset-3 transition-colors motion-reduce:transition-none", recipes.focusRing, hoverClass(n.tone))}>
             {n.name}
           </a>
         </>

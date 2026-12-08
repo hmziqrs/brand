@@ -19,7 +19,7 @@ const washed = accentColumn ?? columns.length - 1;
       <Table.Row class="hover:bg-transparent">
         {
           columns.map((c, i) => (
-            <Table.Head class={cn("h-auto py-3 font-medium text-foreground", accent ? "px-4" : "px-3", accent && i === washed && "bg-primary/7 text-primary")}>{c}</Table.Head>
+            <Table.Head class={cn("h-auto py-3 font-medium text-foreground", accent ? "px-4" : "px-3", accent && i === washed && "bg-primary/7 text-brand-ink")}>{c}</Table.Head>
           ))
         }
       </Table.Row>

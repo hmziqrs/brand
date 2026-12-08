@@ -11,7 +11,7 @@ const run = (segments: ChangeSegment[]): string =>
         : s.kind === "bold"
           ? `<strong class="font-semibold text-foreground">${run(s.inner ?? [])}</strong>`
           : s.kind === "link"
-            ? `<a href="${escape(s.href ?? "")}" target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-primary/60 decoration-1 underline-offset-4 hover:decoration-primary">${escape(s.value)}</a>`
+            ? `<a href="${escape(s.href ?? "")}" target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-brand-ink/60 decoration-1 underline-offset-4 hover:decoration-brand-ink">${escape(s.value)}</a>`
             : escape(s.value),
     )
     .join("");

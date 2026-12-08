@@ -10,4 +10,4 @@ const at = accent ? title.indexOf(accent) : -1;
 const parts = !accent || at < 0 ? { lead: title, hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
 ---
 
-<Tag data-slot="accent-title" class={cn("text-balance", className)} {...rest}>{parts.lead}{parts.hit && <span class="text-primary">{parts.hit}</span>}{parts.tail}</Tag>
+<Tag data-slot="accent-title" class={cn("text-balance", className)} {...rest}>{parts.lead}{parts.hit && <span class="text-brand-ink">{parts.hit}</span>}{parts.tail}</Tag>

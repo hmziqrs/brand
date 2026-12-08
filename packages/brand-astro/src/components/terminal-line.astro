@@ -14,7 +14,7 @@ const [kind, a, b] = line;
 {
   kind === "cmd" ? (
     <div class={cls}>
-      <span class="text-primary select-none">$ </span>
+      <span class="text-brand-ink select-none">$ </span>
       <ShellParts command={a} />
     </div>
   ) : kind === "note" ? (
@@ -29,7 +29,7 @@ const [kind, a, b] = line;
     </div>
   ) : (
     <div class={cls}>
-      <span class="text-primary">▸</span> {a}
+      <span class="text-brand-ink">▸</span> {a}
       {b ? (
         <>
           {"   "}

@@ -64,7 +64,7 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                           class={cn("block rounded-control p-3 text-sm transition-colors hover:bg-foreground/5 focus:bg-foreground/5 motion-reduce:transition-none", focusRing)}
                         >
                           <span class="flex items-center gap-2 text-sm text-foreground">
-                            {Icon ? <Icon class="lucide size-4 shrink-0 text-primary" /> : <i class="size-2 shrink-0 bg-primary" aria-hidden="true" />}
+                            {Icon ? <Icon class="lucide size-4 shrink-0 text-brand-ink" /> : <i class="size-2 shrink-0 bg-primary" aria-hidden="true" />}
                             {child.label}
                           </span>
                           {child.description && <span class="mt-1 block text-sm text-muted-foreground">{child.description}</span>}

@@ -39,7 +39,7 @@ const socials = showSocials ? (author?.socials ?? []) : [];
         <span class="flex min-w-0 flex-col gap-1">
           <span class={recipes.type.label}>{label}</span>
           {author.href ? (
-            <a href={author.href} class={cn("w-fit rounded-control text-sm font-medium text-foreground transition-colors hover:text-primary motion-reduce:transition-none", recipes.focusRing)}>
+            <a href={author.href} class={cn("w-fit rounded-control text-sm font-medium text-foreground transition-colors hover:text-brand-ink motion-reduce:transition-none", recipes.focusRing)}>
               {author.name}
             </a>
           ) : (
