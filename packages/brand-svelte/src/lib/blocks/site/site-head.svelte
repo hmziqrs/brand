@@ -22,7 +22,7 @@
 		...page
 	}: SiteHeadProps = $props();
 
-	const themeCss = `${palette ?? paletteCss}\n${systemCss}`;
+	const themeCss = $derived(`${palette ?? paletteCss}\n${systemCss}`);
 	const config = brandSite();
 	const authorX = config.author?.socials?.find((s) => s.platform === "x");
 	const creator = authorX ? (authorX.handle ?? authorX.href) : undefined;
