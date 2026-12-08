@@ -137,6 +137,14 @@
     },
     {
       "files": [
+        "packages/brand-check/src/cli/**"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": [
         "**/*.test.ts",
         "**/*.stories.*",
         "scripts/**",
