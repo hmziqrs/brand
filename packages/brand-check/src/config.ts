@@ -11,8 +11,8 @@ export interface ScopeConfig {
   name?: string;
   paths: readonly string[];
   html?: string;
-  stylesheet?: readonly string[];
-  defines?: readonly string[];
+  stylesheet?: string | readonly string[];
+  defines?: string | readonly string[];
   profile?: Profile;
   enable?: readonly Rule[];
   rules?: readonly Rule[];
@@ -22,7 +22,7 @@ export interface ScopeConfig {
 
 export interface BrandConfig {
   since?: string;
-  theme?: readonly string[];
+  theme?: string | readonly string[];
   scopes?: readonly ScopeConfig[];
 }
 
@@ -272,6 +272,11 @@ export function findConfig(start: string, cwd = process.cwd()): Promise<LoadedCo
   return path === null ? Promise.resolve(null) : loadConfig(path);
 }
 
+function listOf(value: string | readonly string[] | undefined): readonly string[] {
+  if (value === undefined) return [];
+  return typeof value === "string" ? [value] : value;
+}
+
 function resolvedRules(scope: ScopeConfig): Rule[] {
   const rules = scope.rules !== undefined ? [...scope.rules] : [...profiles[scope.profile ?? "hmziq"]];
   for (const rule of scope.enable ?? []) if (!rules.includes(rule)) rules.push(rule);
@@ -286,10 +291,10 @@ function resolvedExempt(scope: ScopeConfig, theme: readonly string[]): Record<st
 }
 
 export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
-  const theme = loaded.config.theme ?? [];
+  const theme = listOf(loaded.config.theme);
   return (loaded.config.scopes ?? []).map((scope, index) => {
     const rules = resolvedRules(scope);
-    const stylesheet = (scope.stylesheet ?? []).map((path) => resolve(loaded.dir, path));
+    const stylesheet = listOf(scope.stylesheet).map((path) => resolve(loaded.dir, path));
     const explicitClasses = scope.rules !== undefined && scope.rules.includes("classes");
     const kept = rules.includes("classes") && stylesheet.length === 0 && !explicitClasses ? rules.filter((rule) => rule !== "classes") : rules;
     return {
@@ -299,7 +304,7 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
       paths: scope.paths.map((path) => resolve(loaded.dir, path)),
       ...(scope.html !== undefined ? { html: resolve(loaded.dir, scope.html) } : {}),
       stylesheet,
-      defines: (scope.defines ?? []).map((path) => resolve(loaded.dir, path)),
+      defines: listOf(scope.defines).map((path) => resolve(loaded.dir, path)),
       rules: kept,
       sourceRules: kept.filter((rule): rule is SourceRule => sourceRules.some((candidate) => candidate === rule)),
       htmlRules: kept.filter((rule): rule is HtmlRule => htmlRules.some((candidate) => candidate === rule)),
