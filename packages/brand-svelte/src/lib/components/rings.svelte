@@ -8,7 +8,7 @@
 
 	let {
 		seed,
-		label = "Rings like layers of oxide, one of them orange",
+		label = "Rings like layers, one of them in the brand color",
 		motion = "still",
 		paused,
 		thin = false,
