@@ -4,7 +4,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { PackageJson } from "./types.ts";
 
-export const kitRoot = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
+const parent = fileURLToPath(new URL("..", import.meta.url));
+export const kitRoot = realpathSync(existsSync(join(parent, "package.json")) ? parent : join(parent, ".."));
 export const kitSrc = join(kitRoot, "src");
 
 const require = createRequire(join(kitRoot, "package.json"));

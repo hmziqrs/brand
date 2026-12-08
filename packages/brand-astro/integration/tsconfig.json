@@ -2,7 +2,8 @@
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2023", "DOM"],
-    "types": ["node", "astro/client"]
+    "types": ["node", "astro/client"],
+    "ignoreDeprecations": "6.0"
   },
   "include": ["*.ts", "routes/*.ts", "../node_modules/@hmziq/brand-core/site-env.d.ts"]
 }
