@@ -367,6 +367,23 @@ describe("check command", () => {
     expect(out.stdout).toContain("1 error, 0 warnings (comments 1) in 1 file");
   });
 
+  test("explicit paths use the nearest config and group their targets", () => {
+    const root = join(dir, "cli-nested");
+    write(root, "src/root.ts", "// root note\nexport const a = 1;\n");
+    write(root, "apps/w/src/web.ts", "// web note\nexport const b = 1;\n");
+    config(root, "brand.config.json", { scopes: [{ name: "root", paths: ["src"], rules: ["comments"] }] });
+    write(root, "apps/w/brand.config.json", JSON.stringify({ scopes: [{ name: "web", paths: ["src"], rules: ["comments"] }] }));
+    const nested = run(["check", "apps/w/src/web.ts"], root);
+    expect(nested.status).toBe(1);
+    expect(nested.stdout).toContain("apps/w/src/web.ts");
+    expect(nested.stdout).toContain("scopes: web");
+    expect(nested.stdout).not.toContain("root note");
+    const both = run(["check", "src", "apps/w/src"], root);
+    expect(both.status).toBe(1);
+    expect(both.stdout).toContain("2 errors");
+    expect(both.stdout).toContain("scopes: root; scopes: web");
+  });
+
   test("explicit paths outside every scope are rejected", () => {
     const root = join(dir, "cli-paths-outside");
     write(root, "src/a.css", ".a { color: #ffffff; }\n");
