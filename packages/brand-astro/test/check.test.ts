@@ -108,4 +108,66 @@ describe("checkBuiltHtml", () => {
     expect(messages.info[0]).toContain("no brand scope owning");
     expect(messages.warn).toEqual([]);
   });
+
+  test("does not fall back to the default HTML rules when scopes declare no html", async () => {
+    const root = fixture(
+      "no-html",
+      { scopes: [{ name: "web", paths: ["src"], rules: ["above-h1"] }] },
+      { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
+    );
+    const { run, messages } = check(root);
+    await run;
+    expect(messages.info[0]).toContain("no brand scope declares html");
+    expect(messages.warn).toEqual([]);
+  });
+
+  test("loads a TypeScript brand config", async () => {
+    const root = join(dir, "ts-config");
+    mkdirSync(join(root, ".git"), { recursive: true });
+    write(root, "src/index.ts", "export const a = 1;\n");
+    write(root, "brand.config.ts", 'export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] };\n');
+    write(root, "dist/index.html", page("<p>Above</p><h1>Title</h1>"));
+    const { run } = check(root);
+    await expect(run).rejects.toThrow("above-h1");
+  });
+
+  test("loads an mjs brand config", async () => {
+    const root = join(dir, "mjs-config");
+    mkdirSync(join(root, ".git"), { recursive: true });
+    write(root, "src/index.ts", "export const a = 1;\n");
+    write(root, "brand.config.mjs", 'export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] };\n');
+    write(root, "dist/index.html", page("<p>Above</p><h1>Title</h1>"));
+    const { run } = check(root);
+    await expect(run).rejects.toThrow("above-h1");
+  });
+
+  test("a warn in one owning scope does not downgrade another owner's error", async () => {
+    const root = fixture(
+      "two-scope-warn",
+      {
+        scopes: [
+          { name: "a", paths: ["src"], html: "dist", rules: ["above-h1"], warn: ["above-h1"] },
+          { name: "b", paths: ["src"], html: "dist", rules: ["above-h1"] },
+        ],
+      },
+      { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
+    );
+    const { run } = check(root);
+    await expect(run).rejects.toThrow("1 brand rule finding");
+  });
+
+  test("an exemption in one owning scope does not hide another owner's error", async () => {
+    const root = fixture(
+      "two-scope-exempt",
+      {
+        scopes: [
+          { name: "a", paths: ["src"], html: "dist", rules: ["above-h1"], exempt: { "above-h1": ["dist/**"] } },
+          { name: "b", paths: ["src"], html: "dist", rules: ["above-h1"] },
+        ],
+      },
+      { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
+    );
+    const { run } = check(root);
+    await expect(run).rejects.toThrow("above-h1");
+  });
 });

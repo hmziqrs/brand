@@ -1,6 +1,5 @@
 import { resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
-import { importFrom } from "./load-site.ts";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolveFrom } from "./paths.ts";
 import type { AstroIntegrationLogger } from "astro";
 
@@ -41,38 +40,59 @@ interface BrandCheck {
   scopeExemption?(scope: ScopeView): (file: string, rule: string) => boolean;
 }
 
-type Plan = { rules?: readonly string[]; exempt?: Exemption; cwd: string; warn: ReadonlySet<string> };
+type ScopeRun = { rules: readonly string[]; exempt: (file: string, rule: string) => boolean; warn: ReadonlySet<string> };
+type Plan =
+  | { kind: "scopes"; runs: readonly ScopeRun[]; cwd: string }
+  | { kind: "default"; exempt?: Exemption; cwd: string; warn: ReadonlySet<string> };
+
+type Levelled = Finding & { warning: boolean };
 
 const under = (parent: string, child: string): boolean => child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
 
-const owns = (scope: ScopeView, out: string): boolean =>
-  (scope.html !== undefined && (under(scope.html, out) || under(out, scope.html))) || scope.paths.some((path) => under(path, out));
-
 async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegrationLogger): Promise<Plan | null> {
-  const fallback: Plan = { cwd: out, warn: new Set() };
+  const fallback: Plan = { kind: "default", cwd: out, warn: new Set() };
   const findConfig = brandCheck.findConfig?.bind(brandCheck);
   const resolveScopes = brandCheck.resolveScopes?.bind(brandCheck);
   const scopeExemption = brandCheck.scopeExemption?.bind(brandCheck);
   if (findConfig === undefined || resolveScopes === undefined || scopeExemption === undefined) return fallback;
   const loaded = await findConfig(out);
   if (loaded === null) return fallback;
-  const owners = resolveScopes(loaded).filter((scope) => owns(scope, out));
-  if (owners.length === 0) {
-    if (loaded.legacy === undefined) return fallback;
-    return { exempt: loaded.legacy.exempt, cwd: loaded.dir, warn: new Set(loaded.legacy.warn) };
+  const scopes = resolveScopes(loaded);
+  if (scopes.length === 0) {
+    return loaded.legacy === undefined
+      ? fallback
+      : { kind: "default", exempt: loaded.legacy.exempt, cwd: loaded.dir, warn: new Set(loaded.legacy.warn) };
   }
-  const rules = [...new Set(owners.flatMap((scope) => scope.htmlRules))];
-  if (rules.length === 0) {
+  const owners = scopes.filter((scope) => scope.html !== undefined && (under(scope.html, out) || under(out, scope.html)));
+  if (owners.length === 0) {
+    logger.info(`Built pages are not checked: no brand scope declares html for ${out}.`);
+    return null;
+  }
+  const runs = owners
+    .filter((scope) => scope.htmlRules.length > 0)
+    .map((scope): ScopeRun => ({ rules: scope.htmlRules, exempt: scopeExemption(scope), warn: new Set(scope.warn) }));
+  if (runs.length === 0) {
     logger.info(`Built pages are not checked: no brand scope owning ${out} runs an HTML rule.`);
     return null;
   }
-  const tests = owners.map((scope) => scopeExemption(scope));
-  return {
-    rules,
-    exempt: (file, rule) => tests.some((test) => test(file, rule)),
-    cwd: loaded.dir,
-    warn: new Set(owners.flatMap((scope) => scope.warn)),
-  };
+  return { kind: "scopes", runs, cwd: loaded.dir };
+}
+
+async function collect(brandCheck: BrandCheck, plan: Plan, out: string): Promise<Levelled[]> {
+  if (plan.kind === "default") {
+    const findings = await brandCheck.checkHtml(out, { exempt: plan.exempt, cwd: plan.cwd });
+    return findings.map((finding) => ({ ...finding, warning: plan.warn.has(finding.rule) }));
+  }
+  const seen = new Map<string, Levelled>();
+  for (const run of plan.runs) {
+    for (const finding of await brandCheck.checkHtml(out, { rules: run.rules, exempt: run.exempt, cwd: plan.cwd })) {
+      const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}:${finding.slot ?? ""}`;
+      const warning = run.warn.has(finding.rule);
+      const previous = seen.get(key);
+      if (previous === undefined || (previous.warning && !warning)) seen.set(key, { ...finding, warning });
+    }
+  }
+  return [...seen.values()];
 }
 
 function summary(findings: readonly Finding[], out: string): string {
@@ -86,17 +106,17 @@ export async function checkBuiltHtml({ dir, root, level, logger }: { dir: URL; r
     logger.info("@hmziq/brand-check is not installed, so built pages were not checked against the brand rules.");
     return;
   }
-  const brandCheck = (await importFrom(entry, root)).module as BrandCheck;
+  const brandCheck = (await import(pathToFileURL(entry).href)) as BrandCheck;
   const out = resolve(fileURLToPath(dir));
   const plan = await planFor(brandCheck, out, logger);
   if (plan === null) return;
-  const findings = await brandCheck.checkHtml(out, { rules: plan.rules, exempt: plan.exempt, cwd: plan.cwd });
+  const findings = await collect(brandCheck, plan, out);
   if (findings.length === 0) {
     logger.info("Built pages follow the brand rules.");
     return;
   }
-  const errors = findings.filter((finding) => !plan.warn.has(finding.rule));
-  const warnings = findings.filter((finding) => plan.warn.has(finding.rule));
+  const errors = findings.filter((finding) => !finding.warning);
+  const warnings = findings.filter((finding) => finding.warning);
   if (level === "error" && errors.length > 0) {
     if (warnings.length > 0) logger.warn(summary(warnings, out));
     throw new Error(summary(errors, out));
