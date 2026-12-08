@@ -24,6 +24,7 @@
 		{ kind: 'tiles', note: "Squares on a slow wave. One is the wordmark's orange square." },
 		{ kind: 'thread', note: 'Threads drifting, with an orange piece travelling along one.' },
 		{ kind: 'blocks', note: 'Blocks dropping into a stepped stack, an orange one placed last on top.' },
+		{ kind: 'emblem', note: 'A lit 3D icon: the Claude mark, a globe, a star or an hourglass. Pick one with settings.shape.' },
 	]
 
 	const { Story } = defineMeta({
@@ -34,7 +35,7 @@
 			kind: {
 				description: 'Which picture: lattice, network, layers, helix, tiles or thread.',
 				control: 'select',
-				options: ['lattice', 'network', 'layers', 'helix', 'tiles', 'thread', 'blocks'],
+				options: ['lattice', 'network', 'layers', 'helix', 'tiles', 'thread', 'blocks', 'coins', 'emblem'],
 			},
 			seed: { description: 'Name the picture is drawn from.' },
 		},

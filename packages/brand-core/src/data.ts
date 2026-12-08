@@ -1,6 +1,7 @@
 import type { Channel, Picture } from "./vocabulary";
 import type { HeadImage } from "./head";
 import type { LineArtKind } from "./motion/line-art";
+import type { EmblemShape } from "./motion/scenes/emblem";
 import type { Tone } from "./tones";
 
 export type BookStep = {
@@ -184,7 +185,7 @@ export type PersonLink = { label: string; href: string; icon: { path: string } }
 
 export type ContactPerson = { name: string; role: string; years: string; cv: string; status: string; links?: PersonLink[] };
 
-export type Commitment = { n: string; title: string; body: string };
+export type Commitment = { n: string; title: string; body: string; emblem?: EmblemShape };
 
 export type CommitmentsData = {
 	kicker: string;

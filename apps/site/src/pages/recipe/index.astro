@@ -7,8 +7,6 @@ import PageSection from '../../components/page/page-section.astro';
 import Site from '../../layouts/Site.astro';
 import CommitmentCards from '#brand/blocks/sections/commitment-cards.astro';
 import Container from '#brand/blocks/site/container.astro';
-import { Globe, Hourglass, Star } from '@lucide/astro';
-import ClaudeMark from '../../components/claude-mark.astro';
 
 type Step = { title: string; todo: string; mine: string };
 
@@ -17,10 +15,10 @@ const ready = {
   title: 'Have these ready',
   seed: 'recipe',
   items: [
-    { n: '01', icon: ClaudeMark, title: 'Claude', body: 'The CLI or the desktop app.' },
-    { n: '02', icon: Globe, title: 'Your sites', body: "All the sites you've built so far." },
-    { n: '03', icon: Star, title: 'Sites you love', body: 'Sites whose look you love.' },
-    { n: '04', icon: Hourglass, title: 'A couple of hours', body: 'What steps 1 to 9 took me.' },
+    { n: '01', emblem: 'claude' as const, title: 'Claude', body: 'The CLI or the desktop app.' },
+    { n: '02', emblem: 'globe' as const, title: 'Your sites', body: "All the sites you've built so far." },
+    { n: '03', emblem: 'star' as const, title: 'Sites you love', body: 'Sites whose look you love.' },
+    { n: '04', emblem: 'hourglass' as const, title: 'A couple of hours', body: 'What steps 1 to 9 took me.' },
   ],
 };
 
@@ -110,7 +108,7 @@ const hours = first.length;
   </PageHero>
   <div class="pb-16 md:pb-24">
     <Container size="wide" class="py-12 md:py-16">
-      <CommitmentCards data={ready} class="lg:[&_ol]:grid-cols-4" />
+      <CommitmentCards data={ready} accent={false} class="lg:[&_ol]:grid-cols-4" />
     </Container>
 
     <PageSection title="The steps." layout="stack">

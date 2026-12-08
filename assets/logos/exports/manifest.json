@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "9846006a1f9d924561c0f4dab1b685c2d57dabbb217959b0734ea5b4c46b32ed",
+  "digest": "324c219167d10dbae358fdcb47cc45932c74d8b97815890444d140972a8b4863",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -193,12 +193,16 @@
       "sha256": "5e563b10c7cf2faf160923c84ea593a33fb4084cdf9d98e0a915287b6fa45002"
     },
     {
+      "path": "packages/brand-core/src/motion/scenes/emblem.ts",
+      "sha256": "1ea789562b998de852d408e1424ab1e8a7fe7327880909f6d3481c62fa2535af"
+    },
+    {
       "path": "packages/brand-core/src/motion/scenes/helix.ts",
       "sha256": "2428a0fd2012017e7177a6aa958ff7ab5998141688ef13186bb9139f89a48066"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "937e80fea288f465aecfab1acf8df8501010fa8149e892fc4b2b3b291bde2c7b"
+      "sha256": "f48789784c9454ad10c2b7e3f4262fed8afd849c3dcee99e0f639bac37112cc2"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/lattice.ts",
