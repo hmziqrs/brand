@@ -177,24 +177,33 @@ describe("bands", () => {
     expect(readTheme(":root { --a: 1 }").bands).toEqual({})
   })
 
-  it("inside .band-orange the tokens flip, and var() resolves in the mode below it", () => {
+  it("inside .band-brand the tokens flip, and var() resolves in the mode below it", () => {
     const theme = readTheme(themeCss)
     for (const mode of ["dark", "light"] as const) {
-      const band = inBand(theme, mode, "band-orange")
-      expect(color(band, "background").rgb).toEqual(color(theme[mode], "orange").rgb)
-      expect(color(band, "foreground").rgb).toEqual(color(theme[mode], "on-orange").rgb)
-      expect(color(band, "primary").rgb).toEqual(color(theme[mode], "on-orange").rgb)
+      const band = inBand(theme, mode, "band-brand")
+      expect(color(band, "background").rgb).toEqual(color(theme[mode], "brand").rgb)
+      expect(color(band, "foreground").rgb).toEqual(color(theme[mode], "on-brand").rgb)
+      expect(color(band, "primary").rgb).toEqual(color(theme[mode], "on-brand").rgb)
       expect(color(band, "mark-square")).toEqual(color(theme[mode], "mark-square"))
       expect(color(band, "border").alpha).toBeCloseTo(0.22, 5)
-      expect(color(band, "border").rgb).toEqual(color(theme[mode], "on-orange").rgb)
+      expect(color(band, "border").rgb).toEqual(color(theme[mode], "on-brand").rgb)
       expect(color(band, "blue")).toEqual(color(theme[mode], "blue"))
     }
-    expect(color(inBand(theme, "dark", "band-orange"), "background").rgb).toEqual(
-      color(inBand(theme, "light", "band-orange"), "background").rgb,
+    expect(color(inBand(theme, "dark", "band-brand"), "background").rgb).toEqual(
+      color(inBand(theme, "light", "band-brand"), "background").rgb,
     )
-    expect(color(inBand(theme, "dark", "band-orange"), "muted").rgb).not.toEqual(
-      color(inBand(theme, "light", "band-orange"), "muted").rgb,
+    expect(color(inBand(theme, "dark", "band-brand"), "muted").rgb).not.toEqual(
+      color(inBand(theme, "light", "band-brand"), "muted").rgb,
     )
+  })
+
+  it("keeps .band-orange as an alias of .band-brand", () => {
+    const theme = readTheme(themeCss)
+    for (const mode of ["dark", "light"] as const) {
+      for (const token of ["background", "foreground", "primary", "mark-square", "border", "muted"]) {
+        expect(color(inBand(theme, mode, "band-orange"), token)).toEqual(color(inBand(theme, mode, "band-brand"), token))
+      }
+    }
   })
 
   it("inBand refuses a band theme.css doesn't define", () => {
@@ -209,7 +218,7 @@ describe("the pairs people actually read", () => {
     expect(Object.keys(hueUses)).toEqual([...hues])
   })
 
-  it("measures the real theme.css, and every pair passes AA in both modes", () => {
+  it("measures the real palette, and every pair passes AA in both modes", () => {
     const results = measure(themeCss)
     expect(results.length).toBeGreaterThan(0)
     for (const r of results) {

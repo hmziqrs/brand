@@ -108,7 +108,7 @@ export const logoDefaults: LogoLook = {
   delay: 0,
 }
 
-export const logoColors = ["current", "foreground", "background", "muted-foreground", "primary", "mark-square", "orange", "on-orange", "band", "line", "red", "yellow", "green", "teal", "blue", "purple", "pink"] as const
+export const logoColors = ["current", "foreground", "background", "muted-foreground", "primary", "brand", "on-brand", "brand-ink", "brand-display", "mark-square", "orange", "on-orange", "band", "line", "red", "yellow", "green", "teal", "blue", "purple", "pink"] as const
 
 export function paint(color: LogoColor) {
   if (color === "current") return "currentColor"

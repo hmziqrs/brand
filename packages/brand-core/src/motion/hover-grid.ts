@@ -252,7 +252,7 @@ export function mountHoverGrid(
     cell = 36,
     radius = 1.6,
     gap = 2,
-    fresh = "--orange",
+    fresh = "--brand",
     stain = "--teal",
     line = "--foreground",
     mode = "paint",

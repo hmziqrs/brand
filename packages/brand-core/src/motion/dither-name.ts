@@ -147,7 +147,7 @@ function fbm(x: number, y: number) {
 
 export const ditherBlock = (w: number, block: number) => Math.max(2, Math.min(block, Math.round(w / 210)))
 
-export function mountDitherName(host: HTMLElement, canvas: HTMLCanvasElement, { name, block = 6, animate = false, hover = true, fresh = "--orange", light = "--foreground", onHeight }: DitherNameOptions) {
+export function mountDitherName(host: HTMLElement, canvas: HTMLCanvasElement, { name, block = 6, animate = false, hover = true, fresh = "--brand", light = "--foreground", onHeight }: DitherNameOptions) {
   const raw = canvas.getContext("2d")
   if (!raw) return () => {}
   const ctx = raw
