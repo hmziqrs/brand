@@ -7,6 +7,30 @@ import PageSection from "../../components/page/page-section.astro";
 import Site from "../../layouts/Site.astro";
 import { links } from "../../lib/links";
 
+const file = [
+  ["Use Bun for everything.", "One tool, one lockfile. A check fails if another lockfile shows up."],
+  ["Run the checks after every edit.", "Lint after each change, the full check before calling it done. Never pass --fix: a check reports, I decide what changes."],
+  ["No other docs.", "Read the code, its types and the check output. Agents did worse with 754 KB of docs than with a three-line file."],
+  ["Use the kit before writing markup.", "Read the kit's index first and compose what's already there."],
+];
+
+const checks = [
+  ["Colors come from the theme.", "No raw color values in a component. A color is a theme token or it fails."],
+  ["Nothing moves on hover or press.", "Color changes. Position doesn't."],
+  ["Eleven spacing steps, thirteen type styles, five corners, three shadows.", "Anything else fails. Off-steps round up: 5 becomes 6, 10 becomes 12."],
+  ["Every class has to exist.", "Each class is compiled against the kit's real Tailwind sheets, so a made-up utility or a typo fails."],
+  ["No comments, no suppressions.", "If code needs a comment, the names or types are wrong. Nothing can switch a check off."],
+  ["Text passes contrast in both modes.", "Every text and background pair is measured in light and dark."],
+  ["Svelte and Astro stay twins.", "The same component renders the same markup in both kits."],
+];
+
+const measured = [
+  ["754 KB of docs scored 18 of 20. A three-line file scored 19.", "Same task, nine fresh copies of the repo, judged blind. The long docs sent two runs off to write files the repo no longer used."],
+  ["207 KB of comments scored 20 of 20. No comments scored 20 too.", "Nine more copies, identical code, only the comments removed. Every run passed a hidden 28-part test."],
+  ["2,564 off-scale values became 0.", "Across 459 files, once the token set was closed and checked."],
+  ["Every edit an agent makes is checked in under 100 ms.", "A hook runs the same rules as the lint and hands back the file, line and fix."],
+];
+
 const groups = [
   {
     name: "Feedback",
@@ -20,47 +44,50 @@ const groups = [
     rules: [
       ["Never invent a fact.", "Real numbers and real quotes, or leave them out."],
       ["Say it in as few words as you can.", "That goes for the agent talking to me, and for the page talking to you."],
-      ["No comments in code by default.", "Only when a name can't carry a contract or a safety reason."],
     ],
   },
   {
     name: "Design",
     rules: [
-      ["Nothing moves on hover or press.", "Color changes. Position doesn't."],
       ["One orange. No tints, no glow.", "Blurred color is the fastest way to look like everyone else."],
       ["A material is a surface, never a picture.", "It sits behind something real, or it doesn't appear."],
     ],
   },
   {
-    name: "Git and tools",
+    name: "Git",
     rules: [
       ["Never commit without asking me.", "I read it first."],
       ["Name every file you add.", "No git add -A."],
       ["Never push. Never skip a hook.", "Those two stay mine."],
-      ["Use Bun for everything.", "One tool, one lockfile."],
     ],
   },
   {
     name: "Checking",
     rules: [
       ["\"It renders\" doesn't mean it's done.", "Unstyled but loading is a failure. Compare it to the reference."],
-      ["Never pass --fix to a check.", "A check reports. I decide what changes."],
       ["Back up my settings before testing.", "My real tweaks live in my browser's storage."],
     ],
   },
 ];
+
+const sections = [
+  { title: "The file", rows: file },
+  { title: "The checks", rows: checks },
+  { title: "What I measured", rows: measured },
+  ...groups.map((group) => ({ title: group.name, rows: group.rules })),
+];
 ---
 
-<Site title="My AI rules" description="The rules every agent reads before it touches my code, and why each one exists.">
-  <PageHero title="The rules I give every agent." lede="They sit in a file the agent reads before it does anything. Most exist because something went wrong once.">
+<Site title="My AI rules" description="The four-line file every agent reads, the checks that replaced the rest, and what I measured.">
+  <PageHero title="The rules I give every agent." lede="The file is four lines. Every rule I can check is a check, because an agent forgets a paragraph but can't argue with an error.">
     <div><ButtonLink href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />Read the real file</ButtonLink></div>
   </PageHero>
   <div class="pb-16 md:pb-24">
     {
-      groups.map((group) => (
-        <PageSection title={group.name}>
+      sections.map((section) => (
+        <PageSection title={section.title}>
           <ul>
-            {group.rules.map(([rule, why]) => (
+            {section.rows.map(([rule, why]) => (
               <li class="grid gap-1 border-t border-foreground/10 py-6 lg:grid-cols-2 lg:items-baseline lg:gap-6">
                 <span class="text-lg font-medium text-balance">{rule}</span>
                 <span class="text-muted-foreground text-pretty">{why}</span>

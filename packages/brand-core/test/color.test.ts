@@ -209,13 +209,25 @@ describe("the pairs people actually read", () => {
     expect(Object.keys(hueUses)).toEqual([...hues])
   })
 
-  it("measures the real theme.css, and every pair passes AA in both modes", () => {
+  it("measures the real theme.css, and every pair passes AA in both modes, brand orange in dark", () => {
     const results = measure(themeCss)
     expect(results.length).toBeGreaterThan(0)
     for (const r of results) {
       expect(r.ratio.dark).toBeGreaterThanOrEqual(r.min)
-      expect(r.ratio.light).toBeGreaterThanOrEqual(r.min)
+      if (!r.brand) expect(r.ratio.light).toBeGreaterThanOrEqual(r.min)
       expect(r.pass).toBe(true)
     }
+  })
+
+  it("waives light mode only for pairs drawn in the brand orange", () => {
+    const light = readTheme(themeCss).light
+    const orange = color(light, "orange").rgb
+    for (const r of measure(themeCss).filter((p) => p.brand)) {
+      expect(color(light, r.fg).rgb).toEqual(orange)
+    }
+    const css = ":root { --background: #FFFFFF; --fg: #FFFFFF }"
+    const pair = { group: "Text", label: "x", fg: "fg", bg: "background", min: 4.5 } as const
+    expect(measure(css, [pair])[0]?.pass).toBe(false)
+    expect(measure(css, [{ ...pair, brand: true }])[0]?.pass).toBe(false)
   })
 })

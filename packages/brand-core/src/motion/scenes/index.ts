@@ -1,3 +1,4 @@
+import { blocks } from "./blocks"
 import { coins } from "./coins"
 import { helix } from "./helix"
 import { lattice } from "./lattice"
@@ -7,7 +8,7 @@ import { mountStage, type SceneHandle, type SceneOptions } from "./stage"
 import { thread } from "./thread"
 import { tiles } from "./tiles"
 
-export const scenes = { lattice, network, layers, helix, tiles, thread, coins }
+export const scenes = { lattice, network, layers, helix, tiles, thread, blocks, coins }
 export type SceneKind = keyof typeof scenes
 
 export function mountScene(host: HTMLElement, kind: SceneKind, options?: SceneOptions): SceneHandle | null {

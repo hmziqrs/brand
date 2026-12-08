@@ -285,6 +285,10 @@
       "types": "./dist/motion/scenes/support.d.ts",
       "default": "./dist/motion/scenes/support.js"
     },
+    "./motion/scenes/blocks": {
+      "types": "./dist/motion/scenes/blocks.d.ts",
+      "default": "./dist/motion/scenes/blocks.js"
+    },
     "./motion/scenes/coins": {
       "types": "./dist/motion/scenes/coins.d.ts",
       "default": "./dist/motion/scenes/coins.js"

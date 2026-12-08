@@ -1,4 +1,4 @@
-import { Color, FogExp2, MeshBasicMaterial, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer, type InterleavedBufferAttribute, type Material, type Mesh, type Object3D } from "three"
+import { Color, FogExp2, MeshBasicMaterial, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer, type InterleavedBufferAttribute, type Material, type Mesh, type Object3D } from "three"
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js"
 import type { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { hash, rng } from "../rings"
@@ -10,6 +10,8 @@ export const FAINT = 0.22
 
 export type Stage = {
   scene: Scene
+  host: HTMLElement
+  camera: PerspectiveCamera
   seed: string
   random: () => number
   settings?: Record<string, unknown>
@@ -19,6 +21,7 @@ export type Stage = {
 export type Built = {
   size: [width: number, height: number]
   fov?: number
+  shadows?: boolean
   update(t: number, dt: number): void
   dispose?(): void
   apply?(settings: Record<string, unknown>, animate: boolean): boolean
@@ -48,6 +51,12 @@ export function line(role: Role, width: number, strength = 1) {
 
 export function flat(role: Role, strength = 1) {
   const material = new MeshBasicMaterial()
+  Object.assign(material.userData, { role, strength })
+  return material
+}
+
+export function lit(role: Role, strength = 1, roughness = 0.6) {
+  const material = new MeshStandardMaterial({ roughness, metalness: 0 })
   Object.assign(material.userData, { role, strength })
   return material
 }
@@ -140,7 +149,10 @@ function paintStage(host: HTMLElement, palette: Palette, scene: Scene) {
   }
 }
 
-function fitStage(renderer: WebGLRenderer, camera: PerspectiveCamera, host: HTMLElement, size: [number, number]) {
+function fitStage(renderer: WebGLRenderer, camera: PerspectiveCamera, host: HTMLElement, { size, shadows, fov }: Built) {
+  camera.fov = fov ?? 35
+  renderer.shadowMap.type = PCFSoftShadowMap
+  renderer.shadowMap.enabled = Boolean(shadows)
   const width = Math.max(1, host.clientWidth)
   const height = Math.max(1, host.clientHeight)
   renderer.setSize(width, height, false)
@@ -174,12 +186,12 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "bra
 
   let scene = new Scene()
   const moving = !(still ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-  let built = build({ scene, seed, random: rng(hash(seed)), settings, moving })
-  const camera = new PerspectiveCamera(built.fov ?? 35, 1, 0.1, 400)
+  const camera = new PerspectiveCamera(35, 1, 0.1, 400)
+  let built = build({ scene, host, camera, seed, random: rng(hash(seed)), settings, moving })
   const palette: Palette = { ink: new Color(), muted: new Color(), accent: new Color(), paper: new Color() }
 
   const paint = () => paintStage(host, palette, scene)
-  const fit = () => fitStage(renderer, camera, host, built.size)
+  const fit = () => fitStage(renderer, camera, host, built)
   const free = () => freeStage(scene, built)
 
   let t = 0, last = 0, frame = 0, onScreen = false, paused = false
@@ -236,8 +248,7 @@ export function mountStage(host: HTMLElement, build: SceneBuilder, { seed = "bra
       if (moving) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" })
       free()
       scene = new Scene()
-      built = build({ scene, seed, random: rng(hash(seed)), settings: next, moving })
-      camera.fov = built.fov ?? 35
+      built = build({ scene, host, camera, seed, random: rng(hash(seed)), settings: next, moving })
       paint()
       fit()
       built.update(t, 0)

@@ -216,6 +216,7 @@ export type Pair = {
   soft?: boolean
   fill?: string
   min: number
+  brand?: boolean
 }
 
 const title = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1)
@@ -226,17 +227,17 @@ export const pairs: Pair[] = [
   { group: "Text", label: "Secondary text on a card", fg: "muted-foreground", bg: "card", min: 4.5 },
   { group: "Text", label: "Secondary text on a muted surface", fg: "muted-foreground", bg: "muted", min: 4.5 },
   { group: "Oxide", label: "Button text on oxide", fg: "primary-foreground", bg: "primary", min: 4.5 },
-  { group: "Oxide", label: "Oxide links on the page", fg: "primary", bg: "background", min: 4.5 },
-  { group: "Oxide", label: "Oxide text on a card", fg: "primary", bg: "card", min: 4.5 },
-  { group: "Oxide", label: "Oxide headline words (large text)", fg: "primary", bg: "background", min: 3 },
-  { group: "Oxide", label: "Focus ring on the page", fg: "ring", bg: "background", min: 3 },
+  { group: "Oxide", label: "Oxide links on the page", fg: "primary", bg: "background", min: 4.5, brand: true },
+  { group: "Oxide", label: "Oxide text on a card", fg: "primary", bg: "card", min: 4.5, brand: true },
+  { group: "Oxide", label: "Oxide headline words (large text)", fg: "primary", bg: "background", min: 3, brand: true },
+  { group: "Oxide", label: "Focus ring on the page", fg: "ring", bg: "background", min: 3, brand: true },
   { group: "Oxide", label: "Text on the orange band", fg: "on-orange", bg: "orange", min: 4.5 },
   { group: "Oxide", label: "Code and hover on the orange band", fg: "on-orange", bg: "band-orange-muted", min: 4.5 },
   { group: "Text", label: "Text on a gray band", fg: "foreground", bg: "band", min: 4.5 },
   { group: "Text", label: "Secondary text on a gray band", fg: "muted-foreground", bg: "band", min: 4.5 },
   ...hues.flatMap((hue): Pair[] => [
-    { group: "Colors", label: `${title(hue)} text on a card`, fg: hue, bg: "card", min: 4.5 },
-    { group: "Colors", label: `${title(hue)} text on its soft fill`, fg: hue, bg: "card", soft: true, fill: hue, min: 4.5 },
+    { group: "Colors", label: `${title(hue)} text on a card`, fg: hue, bg: "card", min: 4.5, brand: hue === "orange" },
+    { group: "Colors", label: `${title(hue)} text on its soft fill`, fg: hue, bg: "card", soft: true, fill: hue, min: 4.5, brand: hue === "orange" },
   ]),
   { group: "Colors", label: "Error text on its soft fill", fg: "destructive", bg: "card", soft: true, min: 4.5 },
   ...Object.entries({
@@ -247,7 +248,7 @@ export const pairs: Pair[] = [
     comment: "Code comments",
     punctuation: "Code punctuation",
   }).map(
-    ([token, label]): Pair => ({ group: "Code", label, fg: `code-token-${token}`, bg: "code-background", min: 4.5 }),
+    ([token, label]): Pair => ({ group: "Code", label, fg: `code-token-${token}`, bg: "code-background", min: 4.5, brand: token === "keyword" }),
   ),
 ]
 
@@ -273,7 +274,7 @@ export function measure(css: string, list: readonly Pair[] = pairs): Result[] {
       const surface = pair.soft ? over({ rgb: fill.rgb, alpha: softAlpha[mode] }, bg) : bg
       ratio[mode] = contrast(over(fg, surface), surface)
     }
-    return { ...pair, ratio, pass: ratio.dark >= pair.min && ratio.light >= pair.min }
+    return { ...pair, ratio, pass: ratio.dark >= pair.min && (pair.brand === true || ratio.light >= pair.min) }
   })
 }
 

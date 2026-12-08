@@ -242,6 +242,8 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 	<p>
 		Every pair people actually read, measured from <code>theme.css</code> right now. 4.5:1 is
 		the minimum for comfortable reading (WCAG AA); focus rings and large headline words need 3:1.
+		The brand orange stays one color in both modes, so orange text, links, focus rings and code keywords are held to
+		these minimums in dark mode; in light mode they read below them.
 		<code>bun run check:contrast</code> runs the same measurements on every deploy and fails if
 		one drops below.
 	</p>

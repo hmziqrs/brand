@@ -21,8 +21,13 @@ const groups: { name: string; note: string; tools: Tool[] }[] = [
   },
   {
     name: "AI",
-    note: "Whichever does the job. They all read the same rules.",
-    tools: [{ name: "Claude Code", icon: siClaude }, { name: "Codex" }, { name: "Gemini CLI", icon: siGooglegemini }, { name: "OpenCode", icon: siOpencode }, { name: "ZCode" }],
+    note: "Whichever does the job. Opus plans and judges, Sonnet does the repeat runs, DeepSeek clears mechanical lint fixes. They all hit the same checks.",
+    tools: [{ name: "Claude Code", icon: siClaude }, { name: "Codex" }, { name: "Gemini CLI", icon: siGooglegemini }, { name: "OpenCode", icon: siOpencode }, { name: "DeepSeek" }, { name: "ZCode" }],
+  },
+  {
+    name: "Running agents",
+    note: "One thread plans and verifies. The agents work in terminals I can watch and steer, and a headless browser looks at what they made.",
+    tools: [{ name: "herdr-core" }, { name: "agent-browser" }],
   },
   {
     name: "Editors",
@@ -32,7 +37,12 @@ const groups: { name: string; note: string; tools: Tool[] }[] = [
   {
     name: "Tooling",
     note: "Bun for everything. One lockfile.",
-    tools: [{ name: "Bun", icon: siBun }, { name: "TypeScript", icon: siTypescript }, { name: "oxlint", icon: siOxc }, { name: "Storybook", icon: siStorybook }, { name: "Playwright" }],
+    tools: [{ name: "Bun", icon: siBun }, { name: "TypeScript", icon: siTypescript }, { name: "Storybook", icon: siStorybook }],
+  },
+  {
+    name: "Checks",
+    note: "Every rule I can check is a check. They run on every edit an agent makes.",
+    tools: [{ name: "oxlint", icon: siOxc }, { name: "brand-check" }, { name: "svelte-check", icon: siSvelte }, { name: "astro check", icon: siAstro }, { name: "Playwright" }],
   },
   {
     name: "The look",
@@ -52,7 +62,7 @@ const past = [
 ];
 ---
 
-<Site title="My stack" description="The languages, frameworks, editors and AI tools I use now, and the ones I stopped using.">
+<Site title="My stack" description="The languages, frameworks, AI tools and checks I use now, and the ones I stopped using.">
   <PageHero title="What I use now." lede="And what I stopped using." />
   <div class="pb-16 md:pb-24">
     <Container size="wide" class="py-12 md:py-16">

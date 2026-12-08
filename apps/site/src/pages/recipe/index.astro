@@ -1,145 +1,146 @@
 ---
-import NameRings from "../../components/name-rings.astro";
-import PageHero from "../../components/page/page-hero.astro";
-import PageSection from "../../components/page/page-section.astro";
-import Site from "../../layouts/Site.astro";
+import AccentTitle from '#brand/blocks/sections/accent-title.astro';
+import * as recipes from '@hmziq/brand-core/recipes';
+import Scene from '#brand/components/scene.astro';
+import PageHero from '../../components/page/page-hero.astro';
+import PageSection from '../../components/page/page-section.astro';
+import Site from '../../layouts/Site.astro';
+import CommitmentCards from '#brand/blocks/sections/commitment-cards.astro';
+import Container from '#brand/blocks/site/container.astro';
+import { Globe, Hourglass, Star } from '@lucide/astro';
+import ClaudeMark from '../../components/claude-mark.astro';
 
-type Step = { title: string; todo: string; mine: string; rings?: boolean };
+type Step = { title: string; todo: string; mine: string };
 
-const ready = [
-  "Claude Code, Claude Desktop, Claude Design. I used Opus 5.5.",
-  "All of your own sites.",
-  "A bunch of websites you love.",
-  "Something you like, for it to take ideas from.",
-  "A couple of hours.",
-];
+const ready = {
+  kicker: 'Before you start',
+  title: 'Have these ready',
+  seed: 'recipe',
+  items: [
+    { n: '01', icon: ClaudeMark, title: 'Claude', body: 'The CLI or the desktop app.' },
+    { n: '02', icon: Globe, title: 'Your sites', body: "All the sites you've built so far." },
+    { n: '03', icon: Star, title: 'Sites you love', body: 'Sites whose look you love.' },
+    { n: '04', icon: Hourglass, title: 'A couple of hours', body: 'What steps 1 to 9 took me.' },
+  ],
+};
 
 const first: Step[] = [
   {
-    title: "Use Claude, and have it build artifacts.",
+    title: 'Use Claude, and have it build artifacts.',
     todo: "Don't skip this one. Use Claude Code, Claude Desktop or Claude Design, and have it build artifacts. Don't ask for your designs in a framework like React or Astro. Let it use its default, because that's what it's best at.",
-    mine: "I used Opus 5.5 for all of it.",
+    mine: 'I used Opus 5.5 for all of it.',
   },
   {
-    title: "Give it all of your sites.",
-    todo: "Do this first. These are the sites your kit is for, so they show it what kinds of components it will need to build.",
-    mine: "I gave it every site I have before I asked for anything.",
+    title: 'Give it all of your sites.',
+    todo: 'Do this first. These are the sites your kit is for, so they show it what kinds of components it will need to build.',
+    mine: 'I gave it every site I have before I asked for anything.',
   },
   {
-    title: "Give it websites you love.",
-    todo: "Hand it a bunch of sites whose look you love.",
-    mine: "My biggest inspiration was VoidZero.",
+    title: 'Give it websites you love.',
+    todo: 'Hand it a bunch of sites whose look you love.',
+    mine: 'My biggest inspiration was VoidZero.',
   },
   {
-    title: "Give it something you like.",
-    todo: "Tell it what inspires you, or just something you like.",
-    mine: "I really like Rust, and my username has its file extension, rs, in it. I told it that.",
+    title: 'Give it something you like.',
+    todo: 'Tell it what inspires you, or just something you like.',
+    mine: 'I really like Rust, and my username has its file extension, rs, in it. I told it that.',
   },
   {
-    title: "Ask for landing page variants.",
+    title: 'Ask for landing page variants.',
     todo: "Ask for several versions of your sites' landing pages, made so you can mix and match parts of them.",
-    mine: "I asked for a blue version, a green version and an orange version.",
+    mine: 'I asked for a blue version, a green version and an orange version.',
   },
   {
-    title: "Decide on a color.",
-    todo: "Mix and match the variants, then decide on one color.",
+    title: 'Decide on a color.',
+    todo: 'Mix and match the variants, then decide on one color.',
     mine: "I picked orange. It's the color of oxide, and oxide is rust.",
   },
   {
-    title: "Ask for light and dark modes.",
-    todo: "Ask it to create a light mode and a dark mode.",
-    mine: "I asked for both.",
+    title: 'Ask for light and dark modes.',
+    todo: 'Ask it to create a light mode and a dark mode.',
+    mine: 'I asked for both.',
   },
   {
-    title: "Ask for a simple, unique graphic.",
+    title: 'Ask for a simple, unique graphic.',
     todo: "Ask for a simple graphic that's only yours, in a bunch of versions.",
-    mine: "It gave me a bunch. Some were based on icons and some on squares. I decided on the rings, because they looked like fingerprints.",
-    rings: true,
+    mine: 'It gave me a bunch. Some were based on icons and some on squares. I decided on the rings, because they looked like fingerprints.',
   },
   {
-    title: "Ask for variants of sections.",
-    todo: "Ask for versions of your sections with different backgrounds.",
-    mine: "A section of mine can sit on the neutral color, the inverse color or the accent color.",
+    title: 'Ask for variants of sections.',
+    todo: 'Ask for versions of your sections with different backgrounds.',
+    mine: 'A section of mine can sit on the neutral color, the inverse color or the accent color.',
   },
 ];
 
 const second: Step[] = [
   {
-    title: "Move on to other pages.",
-    todo: "Wait until the color, sections, fonts, font weights and text colors are settled. Then start on other pages.",
-    mine: "I made a changelog page and the logo.",
+    title: 'Move on to other pages.',
+    todo: 'Wait until the color, sections, fonts, font weights and text colors are settled. Then start on other pages.',
+    mine: 'I made a changelog page and the logo.',
   },
   {
-    title: "Create more identity.",
-    todo: "Ask for extras you can put in a hero or a section.",
-    mine: "I asked for shaders to use in a hero or a section, and made some frosted glass components. After that the kit had a shape.",
+    title: 'Create more identity.',
+    todo: 'Ask for extras you can put in a hero or a section.',
+    mine: 'I asked for shaders to use in a hero or a section, and made some frosted glass components. After that the kit had a shape.',
+  },
+  {
+    title: 'Turn your rules into checks.',
+    todo: "Once the look is settled, ask for a check for every rule you'd otherwise write down. Keep the file your agents read short, and delete the docs they don't need.",
+    mine: 'My file is four lines. A lint catches the rest after every edit, and agents did better without the long docs.',
   },
 ];
 
-const prose = "max-w-[36rem] text-lede text-pretty";
-
+const prose = 'max-w-[48rem] text-lede text-pretty';
+const steps = [...first, ...second].map((step, i) => ({
+  ...step,
+  n: String(i + 1).padStart(2, '0'),
+}));
+const hours = first.length;
 ---
 
-<Site title="The recipe: how to build your own brand kit" description="The steps I took with Claude to make my design kit, written in the order I did them, so you can make your own.">
-  <PageHero title="How to build your own brand kit." lede="This is the recipe I followed, in the order I did it. Each step says what to do, and then what I did." />
+<Site
+  title="The recipe: how to build your own brand kit"
+  description="The steps I took with Claude to make my design kit, written in the order I did them, so you can make your own."
+>
+  <PageHero
+    title="How to build your own brand kit."
+    lede="This is the recipe I followed, in the order I did it. Each step says what to do, and then what I did."
+  >
+    <Scene slot="visual" kind="blocks" seed="recipe" class="absolute inset-0" />
+  </PageHero>
   <div class="pb-16 md:pb-24">
-    <PageSection title="Have these ready">
-      <ul>
-        {ready.map((item) => <li class="border-t border-foreground/10 py-4 text-lg font-medium text-balance">{item}</li>)}
-      </ul>
-    </PageSection>
+    <Container size="wide" class="py-12 md:py-16">
+      <CommitmentCards data={ready} class="lg:[&_ol]:grid-cols-4" />
+    </Container>
 
-    <PageSection title="The steps.">
-      <ol>
-        {
-          first.map((step, i) => (
-            <li class="border-t border-foreground/10 py-8">
-              <div class="grid gap-4 lg:grid-cols-[3rem_1fr_1fr] lg:gap-6">
-                <span class="text-muted-foreground tabular-nums">{i + 1}</span>
-                <div>
-                  <h3 class="text-lg font-medium text-balance">{step.title}</h3>
-                  <p class="mt-3 text-pretty">{step.todo}</p>
-                </div>
-                <div>
-                  <p class="mb-2 text-sm text-muted-foreground">What I did</p>
-                  <p class="text-pretty text-muted-foreground">{step.mine}</p>
-                </div>
+    <PageSection title="The steps." layout="stack">
+      <div class="flex flex-col">
+        {steps.map((step, i) => (
+          <>
+            {i === hours && (
+              <div class="border-t border-foreground/10 py-12">
+                <p class={`${prose} text-muted-foreground`}>
+                  Steps one to nine took me a couple of hours, and Opus 5.5
+                  helped me make most of the calls.
+                </p>
               </div>
-              {step.rings && (
-                <div class="mt-12 overflow-x-clip">
-                  <p class="mb-8 text-sm text-muted-foreground">These are the rings. They're drawn from a name, so type yours.</p>
-                  <NameRings />
-                </div>
-              )}
-            </li>
-          ))
-        }
-      </ol>
-      <p class={`${prose} border-t border-foreground/10 py-8`}>Steps one to nine took me a couple of hours, and Opus 5.5 helped me make most of the calls.</p>
-      <ol start={first.length + 1}>
-        {
-          second.map((step, i) => (
-            <li class="border-t border-foreground/10 py-8 last:border-b last:border-foreground/10">
-              <div class="grid gap-4 lg:grid-cols-[3rem_1fr_1fr] lg:gap-6">
-                <span class="text-muted-foreground tabular-nums">{first.length + i + 1}</span>
-                <div>
-                  <h3 class="text-lg font-medium text-balance">{step.title}</h3>
-                  <p class="mt-3 text-pretty">{step.todo}</p>
-                </div>
-                <div>
-                  <p class="mb-2 text-sm text-muted-foreground">What I did</p>
-                  <p class="text-pretty text-muted-foreground">{step.mine}</p>
-                </div>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </PageSection>
-
-    <PageSection title="Is mine finished?">
-      <p class={prose}>No. It's still raw, and I haven't used it on any of my sites yet. I plan to.</p>
-      <p class={`${prose} mt-4`}>It's a good start. Once every site of mine uses it, someone who lands on two of them will see they come from the same person. That's what I wanted from a brand.</p>
+            )}
+            <article class="flex flex-col gap-6 border-t border-foreground/10 py-12">
+              <AccentTitle
+                as="h3"
+                title={`${step.n} ${step.title}`}
+                accent={step.n}
+                class={`${recipes.type.section} tabular-nums`}
+              />
+              <p class={prose}>{step.todo}</p>
+              <p class={`${prose} text-muted-foreground`}>
+                <span class="font-medium text-foreground">What I did.</span>{' '}
+                {step.mine}
+              </p>
+            </article>
+          </>
+        ))}
+      </div>
     </PageSection>
   </div>
 </Site>

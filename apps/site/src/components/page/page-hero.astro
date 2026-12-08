@@ -10,13 +10,17 @@ interface Props {
 const { title, lede } = Astro.props;
 const stop = title.endsWith(".");
 const words = stop ? title.slice(0, -1) : title;
+const visual = Astro.slots.has("visual");
 ---
 
 <header class="pt-24 pb-12 md:pt-32 md:pb-16">
-  <Container size="wide">
-    <PageIntro lede={lede}>
-      <Fragment slot="title">{words}{stop && <span class="text-primary">.</span>}</Fragment>
-      <slot />
-    </PageIntro>
+  <Container size="wide" class={visual ? "grid items-center gap-8 lg:grid-cols-12 lg:gap-6" : undefined}>
+    <div class={visual ? "lg:col-span-6" : undefined}>
+      <PageIntro lede={lede}>
+        <Fragment slot="title">{words}{stop && <span class="text-primary">.</span>}</Fragment>
+        <slot />
+      </PageIntro>
+    </div>
+    {visual && <div class="relative h-80 md:h-96 lg:col-span-6"><slot name="visual" /></div>}
   </Container>
 </header>
