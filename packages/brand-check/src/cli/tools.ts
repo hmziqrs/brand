@@ -1,4 +1,5 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import type { ChildProcess } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
@@ -43,6 +44,20 @@ export function runBin(bin: string, args: readonly string[], cwd: string): numbe
     return 2;
   }
   return result.status ?? 2;
+}
+
+export function spawnBin(bin: string, args: readonly string[], cwd: string): ChildProcess {
+  return spawn(process.execPath, [bin, ...args], { cwd, stdio: "inherit" });
+}
+
+export function waitForBin(child: ChildProcess): Promise<number> {
+  return new Promise((resolveExit) => {
+    child.on("error", (error) => {
+      console.error(error.message);
+      resolveExit(2);
+    });
+    child.on("close", (code, signal) => resolveExit(code ?? (signal === "SIGINT" ? 130 : signal === "SIGTERM" ? 143 : 2)));
+  });
 }
 
 export function missingTool(tool: string, install: string): string {

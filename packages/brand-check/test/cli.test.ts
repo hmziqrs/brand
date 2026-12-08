@@ -5,6 +5,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import base from "../oxlint.js";
 import typeAware from "../oxlint/type-aware.js";
+import { runInit } from "../src/cli/init.ts";
+import { typescriptConfigError } from "../src/cli/lint.ts";
 import { parseJsonc } from "../src/cli/tools.ts";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -124,6 +126,13 @@ describe("init", () => {
     expect(settings.hooks.PostToolUse[0]?.hooks[0]?.command).toBe("hmziq-brand hook");
   });
 
+  test("uses a JavaScript oxlint config without type stripping", () => {
+    const dir = fixture();
+    expect(runInit(["--non-ui"], dir, false)).toBe(0);
+    expect(read(dir, "oxlint.config.mjs")).toContain("defineConfig");
+    expect(() => read(dir, "oxlint.config.ts")).toThrow();
+  });
+
   test("does not add a second oxlint config", () => {
     const dir = fixture();
     write(dir, ".oxlintrc.json", '{"rules":{"no-debugger":"error"}}\n');
@@ -174,6 +183,22 @@ describe("lint", () => {
     const result = Bun.spawnSync([process.execPath, join(dir, "node_modules/oxlint/bin/oxlint"), "src/bad.ts"], { cwd: dir, stdout: "pipe", stderr: "pipe" });
     expect(result.exitCode).toBe(1);
     expect(`${result.stdout.toString()}${result.stderr.toString()}`).toContain("no-explicit-any");
+  });
+
+  test("reports a TypeScript config Node cannot load", () => {
+    expect(typescriptConfigError("/repo/oxlint.config.ts", false)).toContain("Node >=22.18");
+    expect(typescriptConfigError("/repo/oxlint.config.ts", "strip")).toBeNull();
+    expect(typescriptConfigError("/repo/oxlint.config.mjs", false)).toBeNull();
+    expect(typescriptConfigError("/repo/.oxlintrc.json", false)).toBeNull();
+  });
+
+  test("honors a config passed on the command line", () => {
+    const dir = fixture(["brand-check", "oxlint"]);
+    write(dir, "custom.json", '{"rules":{"no-debugger":"error"}}\n');
+    write(dir, "src/debug.ts", "debugger;\n");
+    const result = run(dir, ["lint", "-c", "custom.json", "src/debug.ts"]);
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("no-debugger");
   });
 
   test("explains how to install oxlint", () => {

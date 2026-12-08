@@ -104,7 +104,7 @@ function write(cwd: string, path: string, content: string, force: boolean): bool
   return true;
 }
 
-export function runInit(argv: string[], cwd: string): number {
+export function runInit(argv: string[], cwd: string, typescript: unknown = process.features.typescript): number {
   let options: Options;
   try {
     options = parseInit(argv);
@@ -118,10 +118,11 @@ export function runInit(argv: string[], cwd: string): number {
   }
   write(cwd, "brand.config.ts", brandConfig(options.nonUi, guessStylesheet(cwd)), options.force);
   const legacy = [".oxlintrc.json", ".oxlintrc.jsonc"].find((name) => existsSync(join(cwd, name)));
+  const oxlintName = typescript ? "oxlint.config.ts" : "oxlint.config.mjs";
   if (legacy !== undefined) {
-    console.log(`skipped oxlint.config.ts (${legacy} exists; add "@hmziq/brand-check/oxlint" to its extends)`);
+    console.log(`skipped ${oxlintName} (${legacy} exists; add "@hmziq/brand-check/oxlint" to its extends)`);
   } else {
-    write(cwd, "oxlint.config.ts", oxlintConfig, options.force);
+    write(cwd, oxlintName, oxlintConfig, options.force);
   }
   write(cwd, ".oxfmtrc.json", readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"), options.force);
   if (options.hook) write(cwd, ".claude/settings.json", hookSettings, options.force);

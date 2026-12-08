@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { basename, extname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { Command } from "./command.ts";
-import { hasPackage, missingTool, parseJsonc, resolvePackageBin, runBin } from "./tools.ts";
+import { hasPackage, missingTool, parseJsonc, resolvePackageBin, spawnBin, waitForBin } from "./tools.ts";
 
 export const lintUsage = `Usage: hmziq-brand lint [paths...] [oxlint options]
 
@@ -18,6 +18,7 @@ type Consumer = { kind: "json"; path: string; value: unknown } | { kind: "module
 
 const moduleNames = ["oxlint.config.ts", "oxlint.config.mts", "oxlint.config.cts", "oxlint.config.js", "oxlint.config.mjs", "oxlint.config.cjs"];
 const jsonNames = [".oxlintrc.json", ".oxlintrc.jsonc"];
+const typescriptExtensions = new Set([".ts", ".mts", ".cts"]);
 
 function findConsumer(cwd: string): Consumer | null {
   for (const name of moduleNames) {
@@ -32,7 +33,15 @@ function findConsumer(cwd: string): Consumer | null {
   return null;
 }
 
-const presetUrl = (path: string): string => pathToFileURL(fileURLToPath(new URL(`../../${path}`, import.meta.url))).href;
+export function typescriptConfigError(path: string, typescript: unknown): string | null {
+  if (!typescriptExtensions.has(extname(path)) || typescript) return null;
+  return `${basename(path)} needs Node >=22.18 for type stripping; upgrade Node or use oxlint.config.mjs`;
+}
+
+const hasOwnConfig = (argv: readonly string[]): boolean =>
+  argv.some((arg) => arg === "-c" || arg.startsWith("-c=") || arg === "--config" || arg.startsWith("--config="));
+
+const presetUrl = (path: string): string => new URL(`../../${path}`, import.meta.url).href;
 
 function wrapperSource(consumer: Consumer | null): string {
   const lines = [
@@ -48,16 +57,17 @@ function wrapperSource(consumer: Consumer | null): string {
   return `${lines.join("\n")}\n`;
 }
 
-function oxlintArgs(config: string, name: string, cwd: string, argv: readonly string[]): string[] {
+function oxlintArgs(config: string | null, name: string, cwd: string, argv: readonly string[]): string[] {
   const args = ["--deny-warnings", "--report-unused-disable-directives-severity=error"].filter(
     (flag) => !argv.includes(flag) && !(flag.startsWith("--report-unused") && argv.some((arg) => arg.startsWith("--report-unused"))),
   );
-  args.push("--ignore-pattern", name);
+  args.push("--ignore-pattern", "**/node_modules/**");
+  if (config !== null) args.push("--ignore-pattern", name, "-c", config);
   if (hasPackage("oxlint-tsgolint", cwd) && !argv.includes("--type-aware")) args.push("--type-aware");
-  return [...args, "-c", config, ...argv];
+  return [...args, ...argv];
 }
 
-export function runLint(argv: string[], cwd: string): number {
+export async function runLint(argv: string[], cwd: string): Promise<number> {
   if (argv[0] === "-h" || argv[0] === "--help") {
     console.log(lintUsage);
     return 0;
@@ -74,13 +84,33 @@ export function runLint(argv: string[], cwd: string): number {
     console.error(`Could not read the oxlint config: ${error instanceof Error ? error.message : String(error)}`);
     return 2;
   }
+  if (consumer !== null && consumer.kind === "module") {
+    const unsupported = typescriptConfigError(consumer.path, process.features.typescript);
+    if (unsupported !== null) {
+      console.error(unsupported);
+      return 2;
+    }
+  }
+  const own = hasOwnConfig(argv);
   const name = `.hmziq-brand-oxlint-${process.pid}.mjs`;
   const config = join(cwd, name);
-  writeFileSync(config, wrapperSource(consumer));
+  if (!own) writeFileSync(config, wrapperSource(consumer));
+  const cleanup = (): void => {
+    if (!own) rmSync(config, { force: true });
+  };
+  const child = spawnBin(bin, oxlintArgs(own ? null : config, name, cwd, argv), cwd);
+  const handlers = (["SIGINT", "SIGTERM"] as const).map((signal) => ({
+    signal,
+    handler: () => {
+      child.kill(signal);
+    },
+  }));
+  for (const { signal, handler } of handlers) process.once(signal, handler);
   try {
-    return runBin(bin, oxlintArgs(config, name, cwd, argv), cwd);
+    return await waitForBin(child);
   } finally {
-    rmSync(config, { force: true });
+    for (const { signal, handler } of handlers) process.off(signal, handler);
+    cleanup();
   }
 }
 
@@ -88,5 +118,5 @@ export const lint: Command = {
   name: "lint",
   summary: "run oxlint with the shared preset",
   usage: lintUsage,
-  run: (argv, cwd) => Promise.resolve(runLint(argv, cwd)),
+  run: runLint,
 };
