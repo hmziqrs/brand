@@ -386,6 +386,23 @@ describe("check command", () => {
     expect(both.stdout).toContain("scopes: root; scopes: web");
   });
 
+  test("--rules with one group matching no rules still checks the other groups", () => {
+    const root = join(dir, "cli-nested-rules");
+    write(root, "src/c.astro", '<div class="text-[#ff0000]">x</div>\n');
+    write(root, "apps/w/src/a.ts", "export const a = 1;\n");
+    config(root, "brand.config.json", { scopes: [{ name: "root", paths: ["src"], rules: ["colors"] }] });
+    write(root, "apps/w/brand.config.json", JSON.stringify({ scopes: [{ name: "web", paths: ["src"], rules: ["comments"] }] }));
+    for (const paths of [["apps/w/src", "src/c.astro"], ["src/c.astro", "apps/w/src"]]) {
+      const out = run(["check", "--rules", "colors", ...paths], root);
+      expect(out.status).toBe(1);
+      expect(out.stdout).toContain("colors");
+      expect(out.stdout).not.toContain("no scope rules match");
+    }
+    const onlyWeb = run(["check", "--rules", "colors", "apps/w/src"], root);
+    expect(onlyWeb.status).toBe(0);
+    expect(onlyWeb.stdout).toContain("no scope rules match");
+  });
+
   test("explicit paths outside every scope are rejected", () => {
     const root = join(dir, "cli-paths-outside");
     write(root, "src/a.css", ".a { color: #ffffff; }\n");

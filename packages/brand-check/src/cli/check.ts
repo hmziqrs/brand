@@ -256,6 +256,7 @@ async function groupedPlan(input: Input, cwd: string): Promise<Plan> {
     groups.set(configPath, [...(groups.get(configPath) ?? []), target]);
   }
   const plans: RunPlan[] = [];
+  let passed: ExitPlan | undefined;
   for (const [configPath, targets] of groups) {
     let loaded: LoadedConfig | null = null;
     if (configPath !== null) {
@@ -267,12 +268,17 @@ async function groupedPlan(input: Input, cwd: string): Promise<Plan> {
     }
     try {
       const plan = planFor(loaded, input, cwd, targets);
-      if (plan.kind === "exit") return plan;
+      if (plan.kind === "exit" && plan.code !== 0) return plan;
+      if (plan.kind === "exit") {
+        passed ??= plan;
+        continue;
+      }
       plans.push(plan);
     } catch (error) {
       return stop(2, error instanceof Error ? error.message : String(error));
     }
   }
+  if (plans.length === 0 && passed !== undefined) return passed;
   return { kind: "group", cwd, format: input.format, groups: plans };
 }
 
