@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { createRequire } from "node:module";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { findConfig } from "../../index.ts";
@@ -16,6 +17,7 @@ Options:
   --format text|json     output format, default text
   -h, --help             show this
 
+Kit status pairs are included when @hmziq/brand-astro is installed.
 Every palette must set the tokens exported as paletteTokens from @hmziq/brand-core/palette.
 Requires @hmziq/brand-core to be installed next to @hmziq/brand-check.
 Exit 1 when a pair is below AA, a token is missing, or the themes disagree.`;
@@ -24,7 +26,7 @@ type Mode = "dark" | "light";
 type Result = { label: string; min: number; ratio: Record<Mode, number>; pass: boolean };
 type Gap = { mode: Mode; tokens: string[] };
 type Report = { results: Result[]; failed: Result[]; parity: string[]; gaps: Gap[]; pass: boolean };
-type Core = { contrastReport(css: string, options?: { palette?: string }): Report };
+type Core = { contrastReport(css: string, options?: { palette?: string; kit?: string }): Report };
 type Exit = { kind: "exit"; code: number; stream: "out" | "err"; text: string };
 type Input = { themes: readonly string[]; format: "text" | "json" };
 
@@ -68,12 +70,19 @@ async function loadCore(): Promise<Core | Exit> {
   }
 }
 
-function coreCss(file: "system.css" | "palette.css"): string | Exit {
-  try {
-    return readFileSync(fileURLToPath(import.meta.resolve(`@hmziq/brand-core/${file}`)), "utf8");
-  } catch {
-    return stop(2, `@hmziq/brand-core ships no ${file}`);
+function optionalCss(specifier: string, cwd: string): string | undefined {
+  const require = createRequire(join(cwd, "package.json"));
+  for (const path of [() => require.resolve(specifier), () => fileURLToPath(import.meta.resolve(specifier))]) {
+    try {
+      return readFileSync(path(), "utf8");
+    } catch {}
   }
+  return undefined;
+}
+
+function coreCss(file: "system.css" | "palette.css", cwd: string): string | Exit {
+  const css = optionalCss(`@hmziq/brand-core/${file}`, cwd);
+  return css ?? stop(2, `@hmziq/brand-core ships no ${file}`);
 }
 
 async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> {
@@ -128,20 +137,22 @@ async function runContrast(argv: string[], cwd: string): Promise<number> {
     console.error(core.text);
     return core.code;
   }
-  const system = coreCss("system.css");
+  const system = coreCss("system.css", cwd);
   if (typeof system !== "string") {
     console.error(system.text);
     return system.code;
   }
-  const palette = input.themes.length > 0 ? readThemes(input.themes, cwd) : coreCss("palette.css");
+  const palette = input.themes.length > 0 ? readThemes(input.themes, cwd) : coreCss("palette.css", cwd);
   if (typeof palette !== "string" && !Array.isArray(palette)) {
     console.error(palette.text);
     return palette.code;
   }
   const css = `${Array.isArray(palette) ? palette.join("\n") : palette}\n${system}`;
+  const kit = optionalCss("@hmziq/brand-astro/styles/kit.css", cwd);
   let report: Report;
   try {
-    report = core.contrastReport(css, { palette: Array.isArray(palette) ? palette.join("\n") : palette });
+    const paletteCss = Array.isArray(palette) ? palette.join("\n") : palette;
+    report = core.contrastReport(css, kit === undefined ? { palette: paletteCss } : { palette: paletteCss, kit });
   } catch (error) {
     console.error(`The theme could not be measured: ${error instanceof Error ? error.message : String(error)}`);
     return 2;
