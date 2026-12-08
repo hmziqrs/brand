@@ -11,6 +11,8 @@
     "bin/*.ts",
     "src/**/*.ts",
     "test/**/*.ts",
-    "tsup.config.ts"
+    "tsup.config.ts",
+    "oxlint.d.ts",
+    "oxlint/*.d.ts"
   ]
 }

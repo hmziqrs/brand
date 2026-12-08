@@ -1,21 +1,15 @@
 {
+  "extends": "./packages/brand-check/tsconfig.strict.json",
   "compilerOptions": {
     "target": "es2023",
     "skipLibCheck": true,
-    "strict": true,
 
     "module": "esnext",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
 
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noImplicitReturns": true,
-    "noUncheckedIndexedAccess": true,
-    "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "erasableSyntaxOnly": true
   }
 }

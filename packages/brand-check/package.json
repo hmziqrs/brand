@@ -24,10 +24,25 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./oxlint": {
+      "types": "./oxlint.d.ts",
+      "default": "./oxlint.js"
+    },
+    "./oxlint/type-aware": {
+      "types": "./oxlint/type-aware.d.ts",
+      "default": "./oxlint/type-aware.js"
+    },
+    "./oxfmt.json": "./oxfmt.json",
+    "./tsconfig.strict.json": "./tsconfig.strict.json",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "oxlint.js",
+    "oxlint.d.ts",
+    "oxlint",
+    "oxfmt.json",
+    "tsconfig.strict.json",
     "LICENSE"
   ],
   "scripts": {
@@ -47,10 +62,22 @@
     "tsup": "8.5.1"
   },
   "peerDependencies": {
-    "@hmziq/brand-core": "workspace:^"
+    "@hmziq/brand-core": "workspace:^",
+    "oxfmt": ">=0.82.0",
+    "oxlint": ">=1.85.0",
+    "oxlint-tsgolint": ">=7.0.2009"
   },
   "peerDependenciesMeta": {
     "@hmziq/brand-core": {
+      "optional": true
+    },
+    "oxfmt": {
+      "optional": true
+    },
+    "oxlint": {
+      "optional": true
+    },
+    "oxlint-tsgolint": {
       "optional": true
     }
   },
