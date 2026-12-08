@@ -1,4 +1,6 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { spawnSync } from "node:child_process"
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -67,3 +69,85 @@ if (added.length) {
   process.exit(1)
 }
 console.log(`Export snapshot matches (${current.length} paths).`)
+
+const coreDir = join(root, "packages/brand-core")
+const social = ["banners", "og", "parts", "settings", "signed", "thumbnail"]
+const coreRequired = [
+  "assets/fonts/onest-latin-400-normal.ttf",
+  "assets/fonts/onest-latin-500-normal.ttf",
+  "assets/fonts/onest-latin-600-normal.ttf",
+  "assets/fonts/jetbrains-mono-latin-400-normal.ttf",
+]
+
+const scratch = mkdtempSync(join(tmpdir(), "brand-core-pack-"))
+const cleanup = (): void => rmSync(scratch, { recursive: true, force: true })
+const fail = (message: string): never => {
+  console.error(message)
+  cleanup()
+  process.exit(1)
+}
+
+const pack = spawnSync("bun", ["pm", "pack", "--destination", scratch], { cwd: coreDir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+if (pack.status !== 0) fail(`bun pm pack failed in packages/brand-core:\n${pack.stdout ?? ""}\n${pack.stderr ?? ""}`.trim())
+const tarball = readdirSync(scratch).find((name) => name.endsWith(".tgz")) ?? fail("bun pm pack produced no tarball.")
+
+const extracted = join(scratch, "unpacked")
+mkdirSync(extracted)
+const untar = spawnSync("tar", ["-xzf", join(scratch, tarball), "-C", extracted], { encoding: "utf8" })
+if (untar.status !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr ?? ""}`)
+const packageDir = join(extracted, "package")
+const packed = new Set([...files(packageDir)].map((file) => relative(packageDir, file).split(sep).join("/")))
+const core = manifest("packages/brand-core")
+const missing: string[] = []
+const need = (path: string): void => {
+  if (!packed.has(path)) missing.push(path)
+}
+const needPrefix = (prefix: string): void => {
+  if (![...packed].some((path) => path.startsWith(prefix))) missing.push(`${prefix}*`)
+}
+
+needPrefix("dist/")
+for (const path of coreRequired) need(path)
+for (const name of social) {
+  need(`dist/social/${name}.js`)
+  need(`dist/social/${name}.d.ts`)
+}
+for (const target of Object.values(core.exports ?? {})) {
+  const values = typeof target === "string" ? [target] : Object.values(target as Record<string, string>)
+  for (const value of values) {
+    const path = value.replace(/^\.\//, "")
+    const star = path.indexOf("*")
+    if (star === -1) need(path)
+    else needPrefix(path.slice(0, star))
+  }
+}
+
+if (missing.length) fail(`Paths missing from the @hmziq/brand-core tarball:\n${missing.map((path) => `  ${path}`).join("\n")}\nRun bun run build in packages/brand-core, or fix package.json files/exports.`)
+
+const consumer = join(scratch, "consumer")
+mkdirSync(join(consumer, "node_modules", "@hmziq"), { recursive: true })
+symlinkSync(packageDir, join(consumer, "node_modules", "@hmziq", "brand-core"), "dir")
+writeFileSync(
+  join(consumer, "import.mjs"),
+  [
+    'import { statSync } from "node:fs"',
+    'import { createRequire } from "node:module"',
+    `const helpers = ${JSON.stringify(social)}`,
+    "for (const name of helpers) {",
+    "  const helper = await import(`@hmziq/brand-core/social/${name}`)",
+    '  if (Object.keys(helper).length === 0) throw new Error(`${name} exports nothing`)',
+    "}",
+    'const font = createRequire(import.meta.url).resolve("@hmziq/brand-core/assets/fonts/onest-latin-400-normal.ttf")',
+    'if (statSync(font).size === 0) throw new Error("font is empty")',
+    'console.log(`loaded ${helpers.length} social helpers and the fonts`)',
+  ].join("\n"),
+)
+for (const runtime of [process.execPath, "node"]) {
+  const loaded = spawnSync(runtime, [join(consumer, "import.mjs")], { cwd: consumer, encoding: "utf8" })
+  if (loaded.status !== 0) {
+    const label = runtime === "node" ? "Node" : "Bun"
+    fail(`${label} could not load the packed social helpers:\n${loaded.stdout ?? ""}\n${loaded.stderr ?? ""}`.trim())
+  }
+}
+cleanup()
+console.log(`Packed tarball matches: ${packed.size} files, ${Object.keys(core.exports ?? {}).length} export paths; Bun and Node load every social helper.`)

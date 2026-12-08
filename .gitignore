@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+packages/brand-core/assets/
+packages/brand-core/.social/
 *.local
 
 # Editor directories and files

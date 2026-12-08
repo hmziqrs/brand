@@ -430,6 +430,7 @@
 @hmziq/brand-core/app/format
 @hmziq/brand-core/app/list-params
 @hmziq/brand-core/app/nav
+@hmziq/brand-core/assets/*
 @hmziq/brand-core/book.css
 @hmziq/brand-core/changelog
 @hmziq/brand-core/charts
@@ -518,6 +519,7 @@
 @hmziq/brand-core/site
 @hmziq/brand-core/site-env.d.ts
 @hmziq/brand-core/social
+@hmziq/brand-core/social/*
 @hmziq/brand-core/strings
 @hmziq/brand-core/structured-data
 @hmziq/brand-core/theme
