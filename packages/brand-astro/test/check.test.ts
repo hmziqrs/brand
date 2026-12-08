@@ -156,6 +156,43 @@ describe("checkBuiltHtml", () => {
     await expect(run).rejects.toThrow("1 brand rule finding");
   });
 
+  test("checks only the scope's html subfolder", async () => {
+    const root = fixture(
+      "html-subdir",
+      { scopes: [{ name: "blog", paths: ["src"], html: "dist/blog", rules: ["above-h1"] }] },
+      {
+        "dist/blog/index.html": page("<h1>Title</h1>"),
+        "dist/og/card.html": page("<p>Above</p><h1>Title</h1>"),
+      },
+    );
+    const { run, messages } = check(root);
+    await run;
+    expect(messages.info).toContain("Built pages follow the brand rules.");
+    expect(messages.warn).toEqual([]);
+  });
+
+  test("reports a violation inside the scope's html subfolder", async () => {
+    const root = fixture(
+      "html-subdir-report",
+      { scopes: [{ name: "blog", paths: ["src"], html: "dist/blog", rules: ["above-h1"] }] },
+      { "dist/blog/post.html": page("<p>Above</p><h1>Title</h1>") },
+    );
+    const { run } = check(root);
+    await expect(run).rejects.toThrow("above-h1");
+  });
+
+  test("skips a scope whose html directory is missing", async () => {
+    const root = fixture(
+      "html-subdir-missing",
+      { scopes: [{ name: "blog", paths: ["src"], html: "dist/blog", rules: ["above-h1"] }] },
+      { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
+    );
+    const { run, messages } = check(root);
+    await run;
+    expect(messages.info[0]).toContain("no built pages directory");
+    expect(messages.warn).toEqual([]);
+  });
+
   test("an exemption in one owning scope does not hide another owner's error", async () => {
     const root = fixture(
       "two-scope-exempt",

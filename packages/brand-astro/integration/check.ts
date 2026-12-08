@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolveFrom } from "./paths.ts";
@@ -40,7 +41,7 @@ interface BrandCheck {
   scopeExemption?(scope: ScopeView): (file: string, rule: string) => boolean;
 }
 
-type ScopeRun = { rules: readonly string[]; exempt: (file: string, rule: string) => boolean; warn: ReadonlySet<string> };
+type ScopeRun = { dir: string; rules: readonly string[]; exempt: (file: string, rule: string) => boolean; warn: ReadonlySet<string> };
 type Plan =
   | { kind: "scopes"; runs: readonly ScopeRun[]; cwd: string }
   | { kind: "default"; exempt?: Exemption; cwd: string; warn: ReadonlySet<string> };
@@ -68,11 +69,18 @@ async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegra
     logger.info(`Built pages are not checked: no brand scope declares html for ${out}.`);
     return null;
   }
-  const runs = owners
-    .filter((scope) => scope.htmlRules.length > 0)
-    .map((scope): ScopeRun => ({ rules: scope.htmlRules, exempt: scopeExemption(scope), warn: new Set(scope.warn) }));
-  if (runs.length === 0) {
+  const withRules = owners.filter((scope) => scope.htmlRules.length > 0);
+  if (withRules.length === 0) {
     logger.info(`Built pages are not checked: no brand scope owning ${out} runs an HTML rule.`);
+    return null;
+  }
+  const runs = withRules.flatMap((scope): ScopeRun[] => {
+    const dir = under(out, scope.html ?? out) ? (scope.html ?? out) : out;
+    if (!existsSync(dir)) return [];
+    return [{ dir, rules: scope.htmlRules, exempt: scopeExemption(scope), warn: new Set(scope.warn) }];
+  });
+  if (runs.length === 0) {
+    logger.info(`Built pages are not checked: the brand scopes owning ${out} have no built pages directory.`);
     return null;
   }
   return { kind: "scopes", runs, cwd: loaded.dir };
@@ -85,7 +93,7 @@ async function collect(brandCheck: BrandCheck, plan: Plan, out: string): Promise
   }
   const seen = new Map<string, Levelled>();
   for (const run of plan.runs) {
-    for (const finding of await brandCheck.checkHtml(out, { rules: run.rules, exempt: run.exempt, cwd: plan.cwd })) {
+    for (const finding of await brandCheck.checkHtml(run.dir, { rules: run.rules, exempt: run.exempt, cwd: plan.cwd })) {
       const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}:${finding.slot ?? ""}`;
       const warning = run.warn.has(finding.rule);
       const previous = seen.get(key);
