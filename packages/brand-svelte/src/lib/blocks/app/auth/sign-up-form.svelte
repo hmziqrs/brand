@@ -138,16 +138,16 @@
 	{#if links.terms || links.privacy}
 		<p class="text-sm text-muted-foreground">
 			By creating an account, you agree to our
-			{#if links.terms}<a href={links.terms} class="text-primary underline underline-offset-4 hover:underline">terms</a>{:else}terms{/if}
+			{#if links.terms}<a href={links.terms} class="text-brand-ink underline underline-offset-4 hover:underline">terms</a>{:else}terms{/if}
 			and
-			{#if links.privacy}<a href={links.privacy} class="text-primary underline underline-offset-4 hover:underline">privacy policy</a>{:else}privacy policy{/if}.
+			{#if links.privacy}<a href={links.privacy} class="text-brand-ink underline underline-offset-4 hover:underline">privacy policy</a>{:else}privacy policy{/if}.
 		</p>
 	{/if}
 
 	{#if links.signIn}
 		<p class="text-sm text-muted-foreground">
 			Already have an account?
-			<a href={links.signIn} class="text-primary underline underline-offset-4 hover:underline">Sign in</a>
+			<a href={links.signIn} class="text-brand-ink underline underline-offset-4 hover:underline">Sign in</a>
 		</p>
 	{/if}
 </div>

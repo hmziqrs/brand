@@ -9,6 +9,6 @@
 </script>
 
 <p data-slot="empty-note" class={cn("flex items-center gap-3 py-8 text-muted-foreground", className)} {...rest}>
-	<Marker class="text-primary" />
+	<Marker class="text-brand-ink" />
 	{@render children?.()}
 </p>

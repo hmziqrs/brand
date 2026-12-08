@@ -21,7 +21,7 @@ import { install, landing } from "../lib/example";
 
 <Site head={{ title: "astro-app · an example site", description: "The Astro starter for sites built with the kit: the theme, the brand kit, a product landing page and the content pages.", canonical: "https://example.com/" }}>
   <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} lede={landing.hero.lede} install={install}>
-    <Tag slot="eyebrow" tone="orange" marker>{landing.hero.eyebrow}</Tag>
+    <Tag slot="eyebrow" tone="brand" marker>{landing.hero.eyebrow}</Tag>
     <Fragment slot="actions">
       <ButtonLink href="/docs/installation" size="lg">Get started<ArrowRight data-icon="inline-end" /></ButtonLink>
       <ButtonLink href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</ButtonLink>

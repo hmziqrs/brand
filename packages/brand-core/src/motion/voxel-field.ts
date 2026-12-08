@@ -18,7 +18,7 @@ export function mountVoxelField(canvas: HTMLCanvasElement, { size = 22, reach = 
   const read = () => {
     bg = readColor(host, "var(--background)")
     fg = readColor(host, "var(--foreground)")
-    ox = readColor(host, "var(--orange)")
+    ox = readColor(host, "var(--brand)")
   }
   read()
   const noise = valueNoise(21)

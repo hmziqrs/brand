@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
-import { color, contrast, hues, hueUses, inBand, kitPairs, measure, over, parseColor, readTheme, resolve, svgPaint, themeParity, toHex } from "../src/color"
+import { color, contrast, hues, hueUses, inBand, kitPairs, measure, over, parseColor, readTheme, resolve, sameElement, svgPaint, themeParity, toHex } from "../src/color"
 
 const must = <T>(value: T | null | undefined): T => {
   if (value == null) throw new Error("Missing test value")
   return value
 }
 
-const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
+const themeCss = ["../palette.css", "../system.css"].map((file) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8")).join("\n")
 
 describe("parseColor", () => {
   it("parses oklch into gamma-encoded rgb", () => {
@@ -177,24 +177,51 @@ describe("bands", () => {
     expect(readTheme(":root { --a: 1 }").bands).toEqual({})
   })
 
-  it("inside .band-orange the tokens flip, and var() resolves in the mode below it", () => {
+  it("inside .band-brand the tokens flip, and var() resolves in the mode below it", () => {
     const theme = readTheme(themeCss)
     for (const mode of ["dark", "light"] as const) {
-      const band = inBand(theme, mode, "band-orange")
-      expect(color(band, "background").rgb).toEqual(color(theme[mode], "orange").rgb)
-      expect(color(band, "foreground").rgb).toEqual(color(theme[mode], "on-orange").rgb)
-      expect(color(band, "primary").rgb).toEqual(color(theme[mode], "on-orange").rgb)
+      const band = inBand(theme, mode, "band-brand")
+      expect(color(band, "background").rgb).toEqual(color(theme[mode], "brand").rgb)
+      expect(color(band, "foreground").rgb).toEqual(color(theme[mode], "on-brand").rgb)
+      expect(color(band, "primary").rgb).toEqual(color(theme[mode], "on-brand").rgb)
       expect(color(band, "mark-square")).toEqual(color(theme[mode], "mark-square"))
       expect(color(band, "border").alpha).toBeCloseTo(0.22, 5)
-      expect(color(band, "border").rgb).toEqual(color(theme[mode], "on-orange").rgb)
+      expect(color(band, "border").rgb).toEqual(color(theme[mode], "on-brand").rgb)
       expect(color(band, "blue")).toEqual(color(theme[mode], "blue"))
     }
-    expect(color(inBand(theme, "dark", "band-orange"), "background").rgb).toEqual(
-      color(inBand(theme, "light", "band-orange"), "background").rgb,
+    expect(color(inBand(theme, "dark", "band-brand"), "background").rgb).toEqual(
+      color(inBand(theme, "light", "band-brand"), "background").rgb,
     )
-    expect(color(inBand(theme, "dark", "band-orange"), "muted").rgb).not.toEqual(
-      color(inBand(theme, "light", "band-orange"), "muted").rgb,
+    expect(color(inBand(theme, "dark", "band-brand"), "muted").rgb).not.toEqual(
+      color(inBand(theme, "light", "band-brand"), "muted").rgb,
     )
+  })
+
+  it("keeps .band-orange as an alias of .band-brand", () => {
+    const theme = readTheme(themeCss)
+    for (const mode of ["dark", "light"] as const) {
+      for (const token of ["background", "foreground", "primary", "mark-square", "border", "muted"]) {
+        expect(color(inBand(theme, mode, "band-orange"), token)).toEqual(color(inBand(theme, mode, "band-brand"), token))
+      }
+    }
+  })
+
+  it("resolves a band and a mode on the same element in cascade order", () => {
+    const theme = readTheme(themeCss)
+    const darkBrand = sameElement(themeCss, ["dark", "band-brand"])
+    const darkBand = inBand(theme, "dark", "band-brand")
+    for (const token of Object.keys(theme.bands["band-brand"] ?? {})) {
+      expect(color(darkBrand, token)).toEqual(color(darkBand, token))
+    }
+    const lightBrand = sameElement(themeCss, ["light", "band-brand"])
+    expect(color(lightBrand, "background").rgb).toEqual(color(theme.light, "brand").rgb)
+    const lightGray = sameElement(themeCss, ["light", "band-gray"])
+    const lightBand = inBand(theme, "light", "band-gray")
+    for (const token of Object.keys(theme.bands["band-gray"] ?? {})) {
+      expect(color(lightGray, token)).toEqual(color(lightBand, token))
+    }
+    const glassBrand = sameElement(themeCss, ["glass-dark", "band-brand"])
+    expect(color(glassBrand, "background").rgb).toEqual(color(theme.glass, "brand").rgb)
   })
 
   it("inBand refuses a band theme.css doesn't define", () => {
@@ -209,7 +236,7 @@ describe("the pairs people actually read", () => {
     expect(Object.keys(hueUses)).toEqual([...hues])
   })
 
-  it("measures the real theme.css, and every pair passes AA in both modes", () => {
+  it("measures the real palette, and every pair passes AA in both modes", () => {
     const results = measure(themeCss)
     expect(results.length).toBeGreaterThan(0)
     for (const r of results) {

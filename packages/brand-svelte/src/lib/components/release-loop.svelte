@@ -114,7 +114,7 @@
 					style:left="{(s.x / loopWidth) * 100}%"
 					style:top="{(s.y / loopHeight) * 100}%"
 				>
-					<p data-active={n === stage.active || undefined} class="text-sm font-medium text-foreground data-active:text-primary">{step.label}</p>
+					<p data-active={n === stage.active || undefined} class="text-sm font-medium text-foreground data-active:text-brand-ink">{step.label}</p>
 					<p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
 				</div>
 			{/each}
@@ -134,7 +134,7 @@
 			<ol class="mt-3 grid grid-cols-2 gap-2">
 				{#each steps as step, n (step.label)}
 					<li data-active={n === stage.active || undefined} class="group/step rounded-card p-3 ring-1 ring-foreground/10 transition-shadow data-active:ring-primary">
-						<p class="text-sm font-medium text-foreground group-data-active/step:text-primary"><span class="text-muted-foreground tabular-nums">0{n + 1}</span> {step.label}</p>
+						<p class="text-sm font-medium text-foreground group-data-active/step:text-brand-ink"><span class="text-muted-foreground tabular-nums">0{n + 1}</span> {step.label}</p>
 						<p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
 					</li>
 				{/each}

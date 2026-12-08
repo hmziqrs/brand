@@ -118,7 +118,7 @@
 									variant="outline"
 									aria-pressed={t === time}
 									onclick={() => (time = t)}
-									class="h-10 flex-1 hover:border-primary/60 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary dark:aria-pressed:bg-primary/20"
+									class="h-10 flex-1 hover:border-primary/60 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-brand-ink dark:aria-pressed:bg-primary/20"
 								>
 									{t}
 								</Button>

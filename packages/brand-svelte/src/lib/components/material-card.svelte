@@ -37,7 +37,7 @@
 {/snippet}
 
 {#snippet words()}
-	{#if eyebrow}<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />{eyebrow}</p>{/if}
+	{#if eyebrow}<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-brand-ink" />{eyebrow}</p>{/if}
 	<h3 class="text-lg font-medium text-balance">
 		{#if href}<a {href} class="outline-none group-hover/material:underline group-hover/material:underline-offset-4 after:absolute after:inset-0 after:z-10 after:rounded-[inherit]">{title}</a>{:else}{title}{/if}
 	</h3>

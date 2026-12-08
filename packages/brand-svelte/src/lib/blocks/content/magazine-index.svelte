@@ -72,7 +72,7 @@
 
 <div data-slot="magazine-index" class={cn("pb-32", className)}>
 	<Container size="wide" class="pt-12 md:pt-16">
-		<h1 class={cn(type.display, "text-foreground")}>{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}</h1>
+		<h1 class={cn(type.display, "text-foreground")}>{parts.lead}{#if parts.hit}<span class="text-brand-display">{parts.hit}</span>{/if}{parts.tail}</h1>
 		{#if lede}<p class={cn("mt-6 md:mt-8", type.lede)}>{lede}</p>{/if}
 	</Container>
 

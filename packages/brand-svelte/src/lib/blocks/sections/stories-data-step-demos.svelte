@@ -88,16 +88,16 @@
 {:else}
 	<div class="flex w-full items-center gap-4">
 		<div class="flex w-[34%] shrink-0 flex-col items-center gap-2 rounded-control px-2 py-4 ring-1 ring-primary">
-			<GitBranch class="lucide size-6 text-primary" />
+			<GitBranch class="lucide size-6 text-brand-ink" />
 			<span class="font-mono text-xs text-foreground">your repo</span>
 			<span class="font-mono text-xs text-foreground/70">v1.0.0</span>
 		</div>
-		<svg aria-hidden="true" viewBox="0 0 30 90" class="h-28 w-6 shrink-0 text-primary"><path d="M0 45 C15 45 15 10 30 10 M0 45 H30 M0 45 C15 45 15 80 30 80" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" /></svg>
+		<svg aria-hidden="true" viewBox="0 0 30 90" class="h-28 w-6 shrink-0 text-brand-ink"><path d="M0 45 C15 45 15 10 30 10 M0 45 H30 M0 45 C15 45 15 80 30 80" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" /></svg>
 		<ul class="grid flex-1 grid-cols-1 gap-1">
 			{#each builds as b, k (b)}
 				<li class={cn("flex items-center justify-between rounded-control px-2 py-1 font-mono text-xs ring-1 transition-colors duration-300 motion-reduce:transition-none", k < filled ? "text-foreground ring-foreground/20" : "text-muted-foreground ring-foreground/8")}>
 					<span>{b}</span>
-					{#if k < filled}<Check class="lucide size-3 text-primary" />{:else}<span class="size-2 rounded-full bg-foreground/25"></span>{/if}
+					{#if k < filled}<Check class="lucide size-3 text-brand-ink" />{:else}<span class="size-2 rounded-full bg-foreground/25"></span>{/if}
 				</li>
 			{/each}
 		</ul>

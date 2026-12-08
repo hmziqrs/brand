@@ -65,7 +65,7 @@
 									title={verb[t.column]}
 									class="-m-1 grid size-6 shrink-0 place-items-center rounded-full transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
 								>
-									<Marker filled={t.column === "done"} class={t.column === "done" ? "text-success" : t.column === "doing" ? "text-primary" : "text-muted-foreground"} />
+									<Marker filled={t.column === "done"} class={t.column === "done" ? "text-success" : t.column === "doing" ? "text-brand-ink" : "text-muted-foreground"} />
 								</button>
 								<span class={cn("text-sm", t.column === "done" && "text-muted-foreground line-through decoration-muted-foreground/60")}>{t.title}</span>
 							</span>

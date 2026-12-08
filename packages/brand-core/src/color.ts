@@ -11,7 +11,7 @@ export type Hue = (typeof hues)[number]
 
 export const hueUses: Record<Hue, { role?: string; use: string }> = {
   red: { role: "destructive", use: "Errors, and buttons that delete things." },
-  orange: { role: "primary", use: "The brand: the main button, links, focus rings, code keywords." },
+  orange: { role: "brand", use: "The brand, and the orange data hue: fills, marks and charts." },
   yellow: { role: "warning", use: "Warnings and work in progress." },
   green: { role: "success", use: "Done, shipped, available, saved." },
   teal: { use: "Categories and charts." },
@@ -171,6 +171,21 @@ export function inBand(theme: Theme, mode: Mode, band: Band): Tokens {
   return { ...theme[mode], ...overrides }
 }
 
+export function sameElement(css: string, classes: readonly string[]): Tokens {
+  const mode: Mode = classes.includes("dark") || classes.includes("glass-dark") ? "dark" : "light"
+  const tokens = { ...readTheme(css)[mode] }
+  for (const { selectors, body } of styleRules(css)) {
+    const matches = selectors.some((selector) => {
+      if (selector === ".light") return classes.includes("light")
+      if (selector === ".dark") return classes.includes("dark")
+      if (selector === '[data-variant="glass-dark"]') return classes.includes("glass-dark")
+      return /^\.band-[\w-]+$/.test(selector) && classes.includes(selector.slice(1))
+    })
+    if (matches) applyDecls(body, [tokens])
+  }
+  return tokens
+}
+
 export function resolve(tokens: Tokens, name: string, seen = new Set<string>()): string {
   const key = name.startsWith("--") ? name : `--${name}`
   const value = tokens[key]
@@ -209,7 +224,7 @@ export function color(tokens: Tokens, name: string): Color {
 }
 
 export type Pair = {
-  group: "Text" | "Oxide" | "Colors" | "Code" | "Lines"
+  group: "Text" | "Brand" | "Colors" | "Code" | "Lines"
   label: string
   fg: string
   bg: string
@@ -225,18 +240,18 @@ export const pairs: Pair[] = [
   { group: "Text", label: "Secondary text on the page", fg: "muted-foreground", bg: "background", min: 4.5 },
   { group: "Text", label: "Secondary text on a card", fg: "muted-foreground", bg: "card", min: 4.5 },
   { group: "Text", label: "Secondary text on a muted surface", fg: "muted-foreground", bg: "muted", min: 4.5 },
-  { group: "Oxide", label: "Button text on oxide", fg: "primary-foreground", bg: "primary", min: 4.5 },
-  { group: "Oxide", label: "Oxide links on the page", fg: "primary", bg: "background", min: 4.5 },
-  { group: "Oxide", label: "Oxide text on a card", fg: "primary", bg: "card", min: 4.5 },
-  { group: "Oxide", label: "Oxide headline words (large text)", fg: "primary", bg: "background", min: 3 },
-  { group: "Oxide", label: "Focus ring on the page", fg: "ring", bg: "background", min: 3 },
-  { group: "Oxide", label: "Text on the orange band", fg: "on-orange", bg: "orange", min: 4.5 },
-  { group: "Oxide", label: "Code and hover on the orange band", fg: "on-orange", bg: "band-orange-muted", min: 4.5 },
+  { group: "Brand", label: "Button text on brand", fg: "on-brand", bg: "brand", min: 4.5 },
+  { group: "Brand", label: "Brand links on the page", fg: "brand-ink", bg: "background", min: 4.5 },
+  { group: "Brand", label: "Brand text on a card", fg: "brand-ink", bg: "card", min: 4.5 },
+  { group: "Brand", label: "Brand headline words (large text)", fg: "brand-display", bg: "background", min: 3 },
+  { group: "Brand", label: "Focus ring on the page", fg: "ring", bg: "background", min: 3 },
+  { group: "Brand", label: "Text on the brand band", fg: "on-brand", bg: "brand", min: 4.5 },
+  { group: "Brand", label: "Code and hover on the brand band", fg: "on-brand", bg: "band-brand-muted", min: 4.5 },
   { group: "Text", label: "Text on a gray band", fg: "foreground", bg: "band", min: 4.5 },
   { group: "Text", label: "Secondary text on a gray band", fg: "muted-foreground", bg: "band", min: 4.5 },
   ...hues.flatMap((hue): Pair[] => [
-    { group: "Colors", label: `${title(hue)} text on a card`, fg: hue, bg: "card", min: 4.5 },
-    { group: "Colors", label: `${title(hue)} text on its soft fill`, fg: hue, bg: "card", soft: true, fill: hue, min: 4.5 },
+    { group: "Colors", label: `${title(hue)} text on a card`, fg: hue === "orange" ? "orange-ink" : hue, bg: "card", min: 4.5 },
+    { group: "Colors", label: `${title(hue)} text on its soft fill`, fg: hue === "orange" ? "orange-ink" : hue, bg: "card", soft: true, fill: hue, min: 4.5 },
   ]),
   { group: "Colors", label: "Error text on its soft fill", fg: "destructive", bg: "card", soft: true, min: 4.5 },
   ...Object.entries({

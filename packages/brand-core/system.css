@@ -1,0 +1,217 @@
+@custom-variant dark (&:is(.dark, .dark *, [data-variant="glass-dark"], [data-variant="glass-dark"] *):not(:where(.dark, [data-variant="glass-dark"]) .light, :where(.dark, [data-variant="glass-dark"]) .light *));
+
+:root,
+.light {
+  --radius: 0.625rem;
+  --elevation-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.dark,
+[data-variant="glass-dark"] {
+  --elevation-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+:root,
+.dark,
+.light,
+[data-variant="glass-dark"] {
+  --icon-stroke: 1.75;
+
+  --shadow-overlay: var(--elevation-overlay);
+  --shadow-md: var(--shadow-overlay);
+  --shadow-lg: var(--shadow-overlay);
+  --shadow-xl: var(--shadow-overlay);
+  --shadow-2xl: var(--shadow-overlay);
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+}
+
+.band-brand,
+.band-orange {
+  --background: var(--brand);
+  --foreground: var(--on-brand);
+  --card: var(--brand);
+  --card-foreground: var(--on-brand);
+  --muted: var(--band-brand-muted);
+  --muted-foreground: var(--on-brand);
+  --primary: var(--on-brand);
+  --primary-foreground: var(--brand);
+  --brand-ink: var(--on-brand);
+  --brand-display: var(--on-brand);
+  --border: color-mix(in oklab, var(--on-brand) 22%, transparent);
+  --input: color-mix(in oklab, var(--on-brand) 45%, transparent);
+  --ring: var(--on-brand);
+  --line: color-mix(in oklab, var(--on-brand) 20%, transparent);
+}
+
+[data-slot="button"][data-variant="outline"]:not(:hover, [aria-expanded="true"]) {
+  background-color: transparent;
+}
+
+.band-gray {
+  --background: var(--band);
+}
+
+@layer components {
+  .band-brand,
+  .band-orange,
+  .band-gray,
+  .light,
+  .dark {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+@utility size-glyph {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+@theme static {
+  --radius-button: 0.5rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-overlay: 0.875rem;
+  --radius-pill: calc(infinity * 1px);
+
+  --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-overlay: var(--elevation-overlay);
+  --shadow: var(--shadow-raised);
+  --shadow-2xs: var(--shadow-raised);
+  --shadow-xs: var(--shadow-raised);
+  --shadow-sm: var(--shadow-raised);
+  --shadow-md: var(--shadow-overlay);
+  --shadow-lg: var(--shadow-overlay);
+  --shadow-xl: var(--shadow-overlay);
+  --shadow-2xl: var(--shadow-overlay);
+}
+
+@theme inline {
+  --font-sans: "Onest Variable", "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.5rem, 4.6vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(2.25rem, 3.6vw, 3.25rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.03em;
+  --text-headline: clamp(2rem, 3.3vw, 3rem);
+  --text-headline--line-height: 1.08;
+  --text-headline--letter-spacing: -0.03em;
+  --text-section: clamp(1.75rem, 2.6vw, 2.25rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.03em;
+  --text-figure: clamp(2.25rem, 3.8vw, 3.5rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.04em;
+  --text-lede: 1.125rem;
+  --text-lede--line-height: 1.625;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625;
+  --text-code: 0.875rem;
+  --text-code--line-height: 1.7;
+
+  --radius-xs: var(--radius-control);
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-control);
+  --radius-xl: var(--radius-card);
+  --radius-2xl: var(--radius-card);
+  --radius-3xl: var(--radius-card);
+  --radius-4xl: var(--radius-pill);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-display: var(--brand-display);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-red: var(--red);
+  --color-orange: var(--orange);
+  --color-orange-ink: var(--orange-ink);
+  --color-yellow: var(--yellow);
+  --color-yellow-fill: var(--yellow-fill);
+  --color-green: var(--green);
+  --color-teal: var(--teal);
+  --color-blue: var(--blue);
+  --color-purple: var(--purple);
+  --color-pink: var(--pink);
+  --color-band: var(--band);
+  --color-on-orange: var(--on-orange);
+  --color-mark-square: var(--mark-square);
+  --color-line: var(--line);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :root,
+  .light {
+    color-scheme: light;
+  }
+  .dark,
+  [data-variant="glass-dark"] {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-weight: var(--font-weight-normal);
+  }
+  .light,
+  .dark,
+  [data-variant="glass-dark"] {
+    font-weight: var(--font-weight-normal);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  .lucide {
+    stroke-width: var(--icon-stroke);
+  }
+}

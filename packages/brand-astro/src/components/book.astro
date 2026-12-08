@@ -9,7 +9,7 @@ interface Props extends BookProps {
 
 const { title, eyebrow, note, tone = "oxide", depth = 11, rest = [5, 28], turned = false, label = "Turn the book over", class: className } = Astro.props;
 
-const face = { oxide: "band-orange", ink: "dark", paper: "light" }[tone];
+const face = { oxide: "band-brand", ink: "dark", paper: "light" }[tone];
 const faceData = tone === "oxide" ? undefined : tone;
 const hasArt = Astro.slots.has("art");
 ---

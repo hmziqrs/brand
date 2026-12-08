@@ -21,9 +21,9 @@
 				class={cn("flex items-center gap-2 rounded-control py-1 no-underline transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", on ? "text-foreground" : "text-muted-foreground")}
 			>
 				{#if numbered}
-					<span class="min-w-7 text-xs font-medium tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>
+					<span class="min-w-7 text-xs font-medium tabular-nums text-brand-ink">{String(i + 1).padStart(2, "0")}</span>
 				{:else}
-					<Marker class={on ? "text-primary" : "text-border"} />
+					<Marker class={on ? "text-brand-ink" : "text-border"} />
 				{/if}
 				{item.label}
 			</a>

@@ -272,7 +272,7 @@ export const cvData: CvData = {
 		{
 			org: 'Contractor network',
 			type: 'Contracter',
-			tone: 'orange',
+			tone: 'brand',
 			role: 'Freelance software engineer',
 			dates: 'Sep 2021 - Present',
 			now: true,
@@ -309,7 +309,7 @@ export const cvData: CvData = {
 		{
 			org: 'Freelance marketplaces',
 			type: 'Contracter',
-			tone: 'orange',
+			tone: 'brand',
 			role: 'Freelance software engineer',
 			dates: 'May 2018 - Oct 2021',
 			stack: ['React JS', 'React Native', 'Flutter', 'Bloc', 'Redux', 'Redux Saga', 'Node JS', 'Adonis JS', 'Asana API', 'Dropbox API', 'MYSQL', 'Firebase', 'Notifications', 'AWS (S3, SES, RDS, EC2)'],

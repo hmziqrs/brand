@@ -5,7 +5,7 @@ import { kitPairs, measure, themeParity } from "../packages/brand-core/src/color
 import type { Result } from "../packages/brand-core/src/color.ts"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
-const theme = readFileSync(join(root, "packages/brand-core/theme.css"), "utf8")
+const theme = ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")
 const kit = readFileSync(join(root, "packages/brand-astro/src/styles/kit.css"), "utf8")
 const combined = theme + "\n" + kit
 const results: Result[] = [...measure(theme), ...measure(combined, kitPairs)]
@@ -20,10 +20,10 @@ for (const r of results) {
 for (const problem of parity) console.error(`parity  ${problem}`)
 
 if (failed.length) {
-  console.error(`\n${failed.length} pair(s) below AA. Adjust the colors in packages/brand-core/theme.css.`)
+  console.error(`\n${failed.length} pair(s) below AA. Adjust the colors in packages/brand-core/palette.css.`)
 }
 if (parity.length) {
-  console.error(`\n${parity.length} token(s) differ between themes without being colors. Themes may only change colors: fix packages/brand-core/theme.css.`)
+  console.error(`\n${parity.length} token(s) differ between themes without being colors. Themes may only change colors: fix packages/brand-core/palette.css.`)
 }
 if (failed.length || parity.length) process.exit(1)
 console.log(`\nAll ${results.length} pairs pass AA in dark and light.`)

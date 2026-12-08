@@ -44,7 +44,7 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
 
 <div data-slot="magazine-index" data-latest={latestId} data-all={all} class={cn("pb-32", className)} {...rest}>
   <Container size="wide" class="pt-12 md:pt-16">
-    <h1 class:list={[recipes.type.display, "text-foreground"]}>{parts.lead}{parts.hit && <span class="text-primary">{parts.hit}</span>}{parts.tail}</h1>
+    <h1 class:list={[recipes.type.display, "text-foreground"]}>{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</h1>
     {lede && <p class={cn("mt-6 md:mt-8", recipes.type.lede)}>{lede}</p>}
   </Container>
 

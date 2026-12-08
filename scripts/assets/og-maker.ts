@@ -16,7 +16,7 @@ const port = Number(arg("port") ?? 4777)
 const coversArg = arg("covers")
 const coversDir = coversArg ? resolve(coversArg) : undefined
 
-const themeCss = readFileSync(join(root, "packages/brand-core/theme.css"), "utf8")
+const themeCss = ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")
 const page = readTheme(themeCss).dark
 const ctx: Ctx = {
   Resvg: Resvg as unknown as Ctx["Resvg"],

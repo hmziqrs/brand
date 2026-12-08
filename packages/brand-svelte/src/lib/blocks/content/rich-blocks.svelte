@@ -16,7 +16,7 @@
 		{:else if b[0] === 'ul'}
 			<ul class="flex flex-col gap-3">
 				{#each b[1] as t, j (j)}
-					<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3"><Marker class="-translate-y-[0.1em] text-primary" /><span><RichText text={t} /></span></li>
+					<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3"><Marker class="-translate-y-[0.1em] text-brand-ink" /><span><RichText text={t} /></span></li>
 				{/each}
 			</ul>
 		{:else if b[0] === 'ol'}
@@ -36,7 +36,7 @@
 			<dl class="grid gap-3 sm:grid-cols-2">
 				{#each b[1] as [term, text, href] (term)}
 					<div class="grid gap-1 border-l border-border pl-6">
-						<dt class="font-medium text-foreground">{#if href}<a {href} target="_blank" rel="noreferrer" class="hover:text-primary hover:underline">{term}</a>{:else}{term}{/if}</dt>
+						<dt class="font-medium text-foreground">{#if href}<a {href} target="_blank" rel="noreferrer" class="hover:text-brand-ink hover:underline">{term}</a>{:else}{term}{/if}</dt>
 						<dd class="text-foreground/80"><RichText {text} /></dd>
 					</div>
 				{/each}

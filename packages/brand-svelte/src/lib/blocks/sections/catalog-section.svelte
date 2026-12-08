@@ -38,7 +38,7 @@
 <section data-slot="catalog-section" class={cn("overflow-x-clip py-24 sm:py-32", className)}>
 	<Container size="wide">
 		<h2 class="font-sans text-display font-medium text-balance text-foreground">
-			{parts.lead}{#if parts.hit}<em class="[font-family:Doto,ui-monospace,monospace] text-[1.02em] font-semibold text-(--primary) not-italic">{parts.hit}</em>{/if}{parts.tail}
+			{parts.lead}{#if parts.hit}<em class="[font-family:Doto,ui-monospace,monospace] text-[1.02em] font-semibold text-(--brand-display) not-italic">{parts.hit}</em>{/if}{parts.tail}
 		</h2>
 		{#if tags.length || lede}
 			<div class="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">

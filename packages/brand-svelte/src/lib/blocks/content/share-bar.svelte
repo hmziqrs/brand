@@ -94,7 +94,7 @@
 	<p data-slot="share-bar" data-variant={variant} class={cn("text-sm", className)}>
 		{t.share.sentence}
 		{#each networks as n, i (n.platform)}
-			{#if i > 0}{i === networks.length - 1 ? `, ${t.share.or} ` : ", "}{/if}<a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-primary underline underline-offset-3 transition-colors motion-reduce:transition-none", focusRing, hoverClass(n.tone))}>{n.name}</a>
+			{#if i > 0}{i === networks.length - 1 ? `, ${t.share.or} ` : ", "}{/if}<a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-brand-ink underline underline-offset-3 transition-colors motion-reduce:transition-none", focusRing, hoverClass(n.tone))}>{n.name}</a>
 		{/each}
 		.
 	</p>

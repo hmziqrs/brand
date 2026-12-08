@@ -66,7 +66,7 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
       {
         steps.map((step, n) => (
           <div class={cn("pointer-events-none absolute w-40 -translate-x-1/2 text-center", place[n])} style={`left: ${(loopStops[n].x / loopWidth) * 100}%; top: ${(loopStops[n].y / loopHeight) * 100}%;`}>
-            <p data-loop-label={n} data-active={n === stage.active ? "true" : undefined} class="text-sm font-medium text-foreground data-active:text-primary">{step.label}</p>
+            <p data-loop-label={n} data-active={n === stage.active ? "true" : undefined} class="text-sm font-medium text-foreground data-active:text-brand-ink">{step.label}</p>
             <p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
           </div>
         ))
@@ -88,7 +88,7 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
         {
           steps.map((step, n) => (
             <li data-loop-tile={n} data-active={n === stage.active ? "true" : undefined} class="group/step rounded-card p-3 ring-1 ring-foreground/10 transition-shadow data-active:ring-primary">
-              <p class="text-sm font-medium text-foreground group-data-active/step:text-primary"><span class="text-muted-foreground tabular-nums">0{n + 1}</span>{` ${step.label}`}</p>
+              <p class="text-sm font-medium text-foreground group-data-active/step:text-brand-ink"><span class="text-muted-foreground tabular-nums">0{n + 1}</span>{` ${step.label}`}</p>
               <p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
             </li>
           ))

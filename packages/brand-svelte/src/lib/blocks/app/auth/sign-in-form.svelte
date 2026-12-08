@@ -79,7 +79,7 @@
 	<AuthField label="Password" for="password" error={passwordError}>
 		{#snippet beside()}
 			{#if links.forgotPassword}
-				<a href={links.forgotPassword} class="text-sm text-primary underline underline-offset-4 hover:underline">
+				<a href={links.forgotPassword} class="text-sm text-brand-ink underline underline-offset-4 hover:underline">
 					Forgot your password?
 				</a>
 			{/if}
@@ -108,7 +108,7 @@
 	{#if links.signUp}
 		<p class="text-sm text-muted-foreground">
 			Don't have an account?
-			<a href={links.signUp} class="text-primary underline underline-offset-4 hover:underline">Create one</a>
+			<a href={links.signUp} class="text-brand-ink underline underline-offset-4 hover:underline">Create one</a>
 		</p>
 	{/if}
 </div>

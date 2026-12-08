@@ -37,8 +37,8 @@ const tiles = surfaces.slice(0, 4).map((s, i) => ({ s, i }));
       }
       {
         card && (
-          <article class="band-orange relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8 lg:col-start-4 lg:row-span-2 lg:row-start-1">
-            <CornerRings seed={card.seed ?? card.title} color="var(--on-orange)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
+          <article class="band-brand relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8 lg:col-start-4 lg:row-span-2 lg:row-start-1">
+            <CornerRings seed={card.seed ?? card.title} color="var(--on-brand)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
             {card.status && (
               <p class="flex items-center gap-2 text-sm font-medium">
                 <span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>

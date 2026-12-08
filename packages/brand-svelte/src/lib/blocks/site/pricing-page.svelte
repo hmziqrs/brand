@@ -30,7 +30,7 @@
 		<DotField />
 		<Container size="wide" class="pt-16 md:pt-24">
 			<div class="mx-auto flex max-w-[64rem] flex-col items-center text-center">
-				<h1 class="text-title font-semibold text-balance text-foreground">{lead}<span class="text-primary">{hero.accent}</span></h1>
+				<h1 class="text-title font-semibold text-balance text-foreground">{lead}<span class="text-brand-display">{hero.accent}</span></h1>
 				<p class="mt-8 max-w-[42rem] text-lg text-pretty text-foreground">{hero.lede}</p>
 				<Segmented
 					label={billing.label}

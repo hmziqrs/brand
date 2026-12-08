@@ -1,0 +1,150 @@
+:root,
+.light {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.08 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.08 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.08 0 0);
+
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.12 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.3 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: var(--red);
+  --border: oklch(0.86 0 0);
+  --input: oklch(0.86 0 0);
+  --ring: var(--brand-ink);
+
+  --chart-1: var(--brand);
+  --chart-2: var(--blue);
+  --chart-3: var(--green);
+  --chart-4: var(--purple);
+  --chart-5: var(--yellow);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.08 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.12 0 0);
+  --sidebar-border: oklch(0.86 0 0);
+  --sidebar-ring: var(--ring);
+}
+
+.dark,
+[data-variant="glass-dark"] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: var(--red);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--brand-ink);
+
+  --chart-1: var(--brand);
+  --chart-2: var(--blue);
+  --chart-3: var(--green);
+  --chart-4: var(--purple);
+  --chart-5: var(--yellow);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--ring);
+}
+
+:root,
+.light {
+  --red: oklch(0.54 0.21 26);
+  --orange: oklch(0.72 0.165 52);
+  --yellow: oklch(0.53 0.11 75);
+  --yellow-fill: oklch(0.82 0.16 85);
+  --green: oklch(0.51 0.14 150);
+  --teal: oklch(0.515 0.09 185);
+  --blue: oklch(0.53 0.175 255);
+  --purple: oklch(0.55 0.2 300);
+  --pink: oklch(0.55 0.19 350);
+  --band: oklch(0.955 0 0);
+  --on-orange: oklch(0.08 0 0);
+  --highlight: oklch(0.86 0.17 95);
+
+  --brand: var(--orange);
+  --on-brand: var(--on-orange);
+  --brand-ink: oklch(0.54 0.165 52);
+  --brand-display: oklch(0.67 0.165 52);
+  --orange-ink: var(--brand-ink);
+}
+
+.dark,
+[data-variant="glass-dark"] {
+  --red: oklch(0.704 0.191 22.216);
+  --orange: oklch(0.72 0.165 52);
+  --yellow: oklch(0.8 0.14 85);
+  --yellow-fill: var(--yellow);
+  --green: oklch(0.75 0.15 150);
+  --teal: oklch(0.75 0.12 185);
+  --blue: oklch(0.72 0.15 255);
+  --purple: oklch(0.72 0.16 300);
+  --pink: oklch(0.73 0.16 350);
+  --band: oklch(0.205 0 0);
+  --on-orange: oklch(0.145 0 0);
+  --highlight: oklch(0.86 0.17 95);
+
+  --brand: var(--orange);
+  --on-brand: var(--on-orange);
+  --brand-ink: var(--orange);
+  --brand-display: var(--orange);
+  --orange-ink: var(--orange);
+}
+
+:root,
+.dark,
+.light,
+[data-variant="glass-dark"] {
+  --success: var(--green);
+  --warning: var(--yellow);
+  --info: var(--blue);
+
+  --code-foreground: var(--foreground);
+  --code-background: var(--card);
+  --code-token-keyword: var(--brand-ink);
+  --code-token-function: var(--blue);
+  --code-token-string: var(--green);
+  --code-token-string-expression: var(--green);
+  --code-token-constant: var(--purple);
+  --code-token-parameter: var(--foreground);
+  --code-token-comment: var(--muted-foreground);
+  --code-token-punctuation: var(--muted-foreground);
+  --code-token-link: var(--blue);
+  --code-token-inserted: var(--green);
+  --code-token-deleted: var(--red);
+  --code-token-changed: var(--yellow);
+
+  --mark-square: var(--brand);
+  --line: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --band-brand-muted: color-mix(in oklab, var(--foreground) 12%, var(--brand));
+  --band-orange-muted: var(--band-brand-muted);
+}

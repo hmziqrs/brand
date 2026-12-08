@@ -34,7 +34,7 @@ export function mountDotField(host: HTMLElement, canvas: HTMLCanvasElement, { ga
   const read = () => {
     const cs = getComputedStyle(host)
     fg = cs.color
-    hot = cs.getPropertyValue("--orange").trim() || fg
+    hot = cs.getPropertyValue("--brand").trim() || fg
   }
 
   const draw = () => {

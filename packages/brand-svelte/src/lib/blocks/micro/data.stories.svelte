@@ -62,7 +62,7 @@
 
 <Story name="Heart rate" asChild>
 	<div class="flex w-80 flex-col gap-2 rounded-card border bg-card p-4">
-		<div class="flex items-center gap-2 text-sm"><HeartPulse class="lucide size-4 text-primary" /><span class="text-muted-foreground">Heart rate</span><span class="ml-auto font-mono text-xl font-semibold tabular-nums">72<span class="text-xs text-muted-foreground"> bpm</span></span></div>
+		<div class="flex items-center gap-2 text-sm"><HeartPulse class="lucide size-4 text-brand-ink" /><span class="text-muted-foreground">Heart rate</span><span class="ml-auto font-mono text-xl font-semibold tabular-nums">72<span class="text-xs text-muted-foreground"> bpm</span></span></div>
 		<svg viewBox="0 0 190 60" class="h-16 w-full" preserveAspectRatio="none">
 			<polyline points={pulse.map((y, i) => `${i * 10},${y * 0.6}`).join(" ")} class="fill-none stroke-primary" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
 		</svg>
@@ -96,7 +96,7 @@
 {#snippet node(id: string, label: string, children?: [string, string][])}
 	<li>
 		<button onclick={() => children && toggle(id)} class="flex w-full items-center gap-2 rounded-control px-2 py-1 hover:bg-muted/60">
-			{#if children}<ChevronRight class="lucide size-4 text-muted-foreground {open.includes(id) ? 'rotate-90' : ''}" /><Folder class="lucide size-4 text-primary" />{:else}<span class="w-4"></span><FileCode class="lucide size-4 text-muted-foreground" />{/if}
+			{#if children}<ChevronRight class="lucide size-4 text-muted-foreground {open.includes(id) ? 'rotate-90' : ''}" /><Folder class="lucide size-4 text-brand-ink" />{:else}<span class="w-4"></span><FileCode class="lucide size-4 text-muted-foreground" />{/if}
 			{label}
 		</button>
 		{#if children && open.includes(id)}
@@ -121,7 +121,7 @@
 		<text x="150" y="115" text-anchor="middle" class="fill-primary-foreground text-sm font-semibold">hub</text>
 		{#each [[60, 40, Github], [240, 40, Slack], [30, 130, Figma], [270, 130, Database], [150, 200, Mail]] as const as [x, y, Icon], i (i)}
 			<foreignObject x={x - 18} y={y - 18} width="36" height="36">
-				<button aria-label={`Service ${i + 1}`} onpointerenter={() => (hub = i)} onpointerleave={() => (hub = undefined)} class="grid size-9 place-items-center rounded-full border {hub === i ? 'border-primary bg-primary/15 text-primary' : 'bg-card text-muted-foreground'}"><Icon class="lucide size-4" /></button>
+				<button aria-label={`Service ${i + 1}`} onpointerenter={() => (hub = i)} onpointerleave={() => (hub = undefined)} class="grid size-9 place-items-center rounded-full border {hub === i ? 'border-primary bg-primary/15 text-brand-ink' : 'bg-card text-muted-foreground'}"><Icon class="lucide size-4" /></button>
 			</foreignObject>
 		{/each}
 	</svg>
@@ -163,14 +163,14 @@
 			<div class="flex justify-between"><span class="text-muted-foreground">{k}</span><span class="font-mono tabular-nums">{v}</span></div>
 		{/each}
 		<div class="mt-1 flex justify-between border-t pt-3 font-medium"><span>Total today</span><span class="font-mono text-lg tabular-nums">$62.21</span></div>
-		<p class="flex items-center gap-2 text-xs text-muted-foreground"><Check class="lucide size-4 text-primary" />Cancel any time before Nov 20</p>
+		<p class="flex items-center gap-2 text-xs text-muted-foreground"><Check class="lucide size-4 text-brand-ink" />Cancel any time before Nov 20</p>
 	</div>
 </Story>
 
 <Story name="Ticket" asChild>
 	<div class="flex w-96 overflow-hidden rounded-card border bg-card">
 		<div class="flex flex-1 flex-col gap-3 p-4">
-			<div class="flex items-center justify-between font-mono text-xl font-semibold"><span>LHE</span><Plane class="lucide size-5 text-primary" /><span>LHR</span></div>
+			<div class="flex items-center justify-between font-mono text-xl font-semibold"><span>LHE</span><Plane class="lucide size-5 text-brand-ink" /><span>LHR</span></div>
 			<div class="flex justify-between text-xs text-muted-foreground"><span>Lahore · 03:15</span><span>London · 08:40</span></div>
 			<div class="grid grid-cols-3 text-xs"><span><span class="block text-muted-foreground">Gate</span>B12</span><span><span class="block text-muted-foreground">Seat</span>14A</span><span><span class="block text-muted-foreground">Group</span>2</span></div>
 		</div>

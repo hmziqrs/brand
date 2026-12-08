@@ -22,7 +22,7 @@ const { blocks, class: className } = Astro.props;
         <ul class="flex flex-col gap-3">
           {b[1].map((t) => (
             <li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">
-              <Marker class="-translate-y-[0.1em] text-primary" />
+              <Marker class="-translate-y-[0.1em] text-brand-ink" />
               <span>
                 <RichText text={t} />
               </span>
@@ -51,7 +51,7 @@ const { blocks, class: className } = Astro.props;
         <dl class="grid gap-3 sm:grid-cols-2">
           {b[1].map(([term, text, href]) => (
             <div class="grid gap-1 border-l border-border pl-6">
-              <dt class="font-medium text-foreground">{href ? <a href={href} target="_blank" rel="noreferrer" class="hover:text-primary hover:underline">{term}</a> : term}</dt>
+              <dt class="font-medium text-foreground">{href ? <a href={href} target="_blank" rel="noreferrer" class="hover:text-brand-ink hover:underline">{term}</a> : term}</dt>
               <dd class="text-foreground/80">
                 <RichText text={text} />
               </dd>

@@ -52,7 +52,7 @@
 
 <Story name="Voice chat" asChild>
 	<div class="flex w-72 flex-col items-center gap-4 rounded-card border bg-card p-6">
-		<span class="grid size-20 place-items-center rounded-full bg-primary/15 ring-8 ring-primary/5"><Mic class="lucide size-8 text-primary" /></span>
+		<span class="grid size-20 place-items-center rounded-full bg-primary/15 ring-8 ring-primary/5"><Mic class="lucide size-8 text-brand-ink" /></span>
 		<p class="text-sm text-muted-foreground">Listening…</p>
 		<div class="flex h-6 items-center gap-1">{#each [30, 60, 100, 70, 40, 80, 50] as h, i (i)}<span class="w-1 rounded-full bg-primary" style:height={`${h}%`}></span>{/each}</div>
 	</div>

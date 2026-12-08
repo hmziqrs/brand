@@ -31,7 +31,7 @@ const note = Astro.slots.has("note");
 >
   <div class="flex max-w-xl flex-col gap-6">
     <HeroTitle size={wide ? "compact" : "default"}>
-      {title !== undefined ? <>{parts.lead}{parts.hit && <span class="text-primary">{parts.hit}</span>}{parts.tail}</> : <slot name="title" />}
+      {title !== undefined ? <>{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</> : <slot name="title" />}
     </HeroTitle>
     {lede ? <HeroLede>{lede}</HeroLede> : Astro.slots.has("lede") && <HeroLede><slot name="lede" /></HeroLede>}
     {Astro.slots.has("actions") && <HeroActions><slot name="actions" /></HeroActions>}

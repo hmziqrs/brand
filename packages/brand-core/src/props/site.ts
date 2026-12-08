@@ -121,7 +121,7 @@ export type ProseProps = {
 
 export type SectionProps = {
   width?: Width;
-  band?: "orange" | "gray";
+  band?: "brand" | "orange" | "gray";
   title?: string;
   accent?: string;
   kicker?: string;

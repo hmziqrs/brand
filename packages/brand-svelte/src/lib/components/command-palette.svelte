@@ -121,7 +121,7 @@
 											onSelect={() => choose(item)}
 											class="group/item flex h-11 cursor-default items-center gap-3 rounded-control px-3 text-sm outline-none data-selected:bg-foreground/8"
 										>
-											<span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-primary [&_svg]:size-4">
+											<span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
 												{#if item.icon}<item.icon class="lucide" />{/if}
 											</span>
 											<span class="truncate">{item.title}</span>

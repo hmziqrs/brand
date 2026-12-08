@@ -1,11 +1,13 @@
 <script lang="ts">
-	import themeCss from "@hmziq/brand-core/theme.css?raw";
+	import paletteCss from "@hmziq/brand-core/palette.css?raw";
+	import systemCss from "@hmziq/brand-core/system.css?raw";
 	import { color, hues, hueUses, measure, readTheme, toHex, type Mode } from "@hmziq/brand-core/color";
 	import Check from "@lucide/svelte/icons/check";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import Tag from "$brand/components/tag.svelte";
 	import DocsPage from "./docs-page.svelte";
 
+	const themeCss = `${paletteCss}\n${systemCss}`;
 	const theme = readTheme(themeCss);
 	const hex = (mode: Mode, name: string) => toHex(color(theme[mode], name).rgb);
 	const modes: Mode[] = ["dark", "light"];
@@ -70,12 +72,11 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 	<h2>Oxide orange</h2>
 	<p>
 		The brand color. It's called oxide because rust is iron oxide, and it's the orange people
-		already know from freeoxide and oxlabs. It's <code>--primary</code>, and it points at
-		<code>--orange</code>.
+		already know from freeoxide and oxlabs. It's <code>--brand</code>, and <code>--primary</code> points at it.
 	</p>
 	<p>
-		One shade in both modes. Fills (the main button, the orange band) carry near-black text,
-		and oxide text, links, headline words and the focus ring use the same shade.
+		Fills (the main button, the brand band) carry near-black text. Accent text and the
+		focus ring use the darker <code>--brand-ink</code> in light mode, and the brand shade in dark mode.
 	</p>
 	<p>
 		<strong>Use it for</strong> the main action on a page, links, the focus ring, and small
@@ -267,8 +268,8 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
 	<h2>Changing colors</h2>
 	<ul>
-		<li><strong>The brand color:</strong> <code>--primary: var(--orange)</code> appears once in <code>:root</code> and once in <code>.dark</code>. Point both at another color, like <code>var(--blue)</code>, and every button, link, focus ring and code keyword follows.</li>
-		<li><strong>A supporting color:</strong> change its two lines in part 2 of <code>theme.css</code> (light and dark), then run <code>bun run check:contrast</code>.</li>
-		<li><strong>A theme tool</strong> (like tweakcn): its output can replace the two shadcn blocks in part 1. The colors in part 2 and the roles in part 3 stay.</li>
+		<li><strong>The brand color:</strong> <code>--brand: var(--orange)</code> appears once in <code>:root</code> and once in <code>.dark</code> in <code>palette.css</code>. Point both at another color, like <code>var(--blue)</code>, and every button, link, focus ring and code keyword follows.</li>
+		<li><strong>A supporting color:</strong> change its two lines in <code>palette.css</code> (light and dark), then run <code>bun run check:contrast</code>.</li>
+		<li><strong>A theme tool</strong> (like tweakcn): its output can replace the two shadcn blocks in <code>palette.css</code>. The colors in part 2 and the roles in part 3 stay.</li>
 	</ul>
 </DocsPage>

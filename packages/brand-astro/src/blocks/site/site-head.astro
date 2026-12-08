@@ -3,7 +3,8 @@ import { ClientRouter } from "astro:transitions";
 import { feedList, headTags, imageType, themeColors, type HeadImage } from "@hmziq/brand-core/head";
 import type { SiteHeadImage } from "@hmziq/brand-core/data";
 import type { SiteHeadProps } from "@hmziq/brand-core/props";
-import themeCss from "@hmziq/brand-core/theme.css?raw";
+import paletteCss from "@hmziq/brand-core/palette.css?raw";
+import systemCss from "@hmziq/brand-core/system.css?raw";
 import { icons as servedIcons, site } from "#brand/site.ts";
 import ThemeInit from "#brand/components/theme-init.astro";
 
@@ -41,6 +42,7 @@ function headImage(input: SiteHeadImage | string | false | undefined): HeadImage
   return { src: src.src, width: input.width ?? src.width, height: input.height ?? src.height, alt: input.alt, type: mime(src.format) ?? imageType(src.src) };
 }
 
+const themeCss = `${paletteCss}\n${systemCss}`;
 const roster = siteAlias ? site.family.sites.find((f) => f.id === siteAlias) : undefined;
 const xHandle = site.handle("x");
 const authorX = site.author?.socials?.find((s) => s.platform === "x");

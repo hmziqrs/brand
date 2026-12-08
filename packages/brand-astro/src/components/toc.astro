@@ -21,11 +21,11 @@ const { items, current, numbered = false, class: className } = Astro.props;
           aria-current={item.id === current ? "location" : undefined}
           class={cn(
             "flex items-center gap-2 rounded-control py-1 no-underline transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-            "text-muted-foreground aria-[current=location]:text-foreground aria-[current=location]:[&>[data-slot=marker]]:text-primary",
+            "text-muted-foreground aria-[current=location]:text-foreground aria-[current=location]:[&>[data-slot=marker]]:text-brand-ink",
           )}
         >
           {numbered ? (
-            <span class="min-w-7 text-xs font-medium tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>
+            <span class="min-w-7 text-xs font-medium tabular-nums text-brand-ink">{String(i + 1).padStart(2, "0")}</span>
           ) : (
             <Marker class="text-border" />
           )}

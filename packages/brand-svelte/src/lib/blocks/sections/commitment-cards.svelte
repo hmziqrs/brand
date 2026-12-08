@@ -13,8 +13,8 @@
 	<SectionHead kicker={data.kicker} title={data.title} layout="stack" />
 	<ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each data.items as item, i (item.n)}
-			<li class={cn("relative isolate flex min-h-[14rem] min-w-0 flex-col overflow-hidden rounded-card p-6 sm:min-h-[17rem] sm:p-8", i === 0 ? "band-orange" : "ring-1 ring-foreground/10")}>
-				{#if i === 0}<CornerRings seed={data.seed} color="var(--on-orange)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
+			<li class={cn("relative isolate flex min-h-[14rem] min-w-0 flex-col overflow-hidden rounded-card p-6 sm:min-h-[17rem] sm:p-8", i === 0 ? "band-brand" : "ring-1 ring-foreground/10")}>
+				{#if i === 0}<CornerRings seed={data.seed} color="var(--on-brand)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
 				<span class="flex items-center justify-between gap-3">
 					{#if item.icon}<IconTile class="size-11 rounded-control"><item.icon class="lucide size-5" /></IconTile>{/if}
 					<span class="text-sm font-medium text-foreground/75 tabular-nums">{item.n}</span>

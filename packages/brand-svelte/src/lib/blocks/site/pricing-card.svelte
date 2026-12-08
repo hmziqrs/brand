@@ -18,12 +18,12 @@
 <article
 	data-slot="pricing-card"
 	data-line-art-host
-	class={cn("relative isolate flex min-w-0 flex-col overflow-hidden rounded-card", tier.pick ? "band-orange" : "bg-background ring-1 ring-foreground/10", className)}
+	class={cn("relative isolate flex min-w-0 flex-col overflow-hidden rounded-card", tier.pick ? "band-brand" : "bg-background ring-1 ring-foreground/10", className)}
 >
-	{#if tier.pick}<CornerRings seed={`pricing ${tier.name}`} color="var(--on-orange)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
+	{#if tier.pick}<CornerRings seed={`pricing ${tier.name}`} color="var(--on-brand)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
 	<div class="relative h-36 border-b border-border">
 		<div class="absolute inset-x-8 inset-y-4"><LineArt kind={tier.art} /></div>
-		{#if tier.badge}<Tag marker class="absolute top-4 left-4 bg-(--on-orange) text-(--orange)">{tier.badge}</Tag>{/if}
+		{#if tier.badge}<Tag marker class="absolute top-4 left-4 bg-(--on-brand) text-(--brand)">{tier.badge}</Tag>{/if}
 	</div>
 	<div class="flex flex-1 flex-col p-6">
 		<h3 class="text-xl font-medium">{tier.name}</h3>

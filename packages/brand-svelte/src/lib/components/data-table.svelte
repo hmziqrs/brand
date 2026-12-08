@@ -26,7 +26,7 @@
 		<Table.Header class={cn(!accent && "[&_tr]:border-foreground")}>
 			<Table.Row class="hover:bg-transparent">
 				{#each columns as c, i (i)}
-					<Table.Head class={cn("h-auto py-3 font-medium text-foreground", accent ? "px-4" : "px-3", accent && i === washed && "bg-primary/7 text-primary")}>
+					<Table.Head class={cn("h-auto py-3 font-medium text-foreground", accent ? "px-4" : "px-3", accent && i === washed && "bg-primary/7 text-brand-ink")}>
 						{#if typeof c === "string"}{c}{:else}{@render c()}{/if}
 					</Table.Head>
 				{/each}

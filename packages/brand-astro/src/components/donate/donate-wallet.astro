@@ -27,7 +27,7 @@ const link = payLink(route);
           {famousWallets[family].map((f, i, all) => (
             <>
               {i ? (i === all.length - 1 ? " or " : ", ") : ""}
-              <a href={f.url} target="_blank" rel="noreferrer" class="text-primary underline underline-offset-3">{f.name}</a>
+              <a href={f.url} target="_blank" rel="noreferrer" class="text-brand-ink underline underline-offset-3">{f.name}</a>
             </>
           ))}
           , or scan the code with a phone wallet.

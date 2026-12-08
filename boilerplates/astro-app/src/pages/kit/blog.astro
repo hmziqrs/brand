@@ -38,7 +38,7 @@ const bandedSections = article.sections.slice(0, 2);
   <section id="piece-post-article" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide">
       <h2 class="text-lg font-medium">PostArticle</h2>
-      <p class="text-sm text-muted-foreground">{product ? "The product blog's post, with no drawing: " : "The main blog's post, its drawing the cover: "}<a href={product ? "/kit/blog#piece-post-article" : "/kit/blog?post=product#piece-post-article"} class="text-primary underline underline-offset-3">{product ? "show the main blog's" : "show the product blog's"}</a></p>
+      <p class="text-sm text-muted-foreground">{product ? "The product blog's post, with no drawing: " : "The main blog's post, its drawing the cover: "}<a href={product ? "/kit/blog#piece-post-article" : "/kit/blog?post=product#piece-post-article"} class="text-brand-ink underline underline-offset-3">{product ? "show the main blog's" : "show the product blog's"}</a></p>
     </Container>
     <PostArticle post={article.post} url={article.url} toc={toc} related={article.related} author={blogAuthor} back={{ label: "All posts", href: "#" }} tagHref={() => "#"} relatedTitle={product ? "Related posts" : "More from the blog"} newsletter={false}>
       <PostBody intro={article.intro} tldr={tldr} sections={article.sections} quote={quote} />

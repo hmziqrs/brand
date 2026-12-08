@@ -119,13 +119,13 @@ function rings(ctx: Ctx, page: Page, seed: string, box: { x: number; y: number; 
     gap: [0.06, 0.3],
   })
   const faint = ctx.svgPaint(ctx.color(page, "line"), "stroke")
-  const orange = ctx.color(page, "primary")
+  const brand = ctx.color(page, "brand")
   const body = list
     .map((a) => {
-      const stroke = a.accent ? ctx.svgPaint(orange, "stroke") : faint
+      const stroke = a.accent ? ctx.svgPaint(brand, "stroke") : faint
       const circle = `<circle cx="440" cy="225" r="${a.r}" fill="none" ${stroke} stroke-width="${a.accent ? 3 : 1.25}" stroke-linecap="round" stroke-dasharray="${a.dash}" transform="rotate(${a.rotate} 440 225)"/>`
       return a.end
-        ? `${circle}<circle cx="${a.end[0]}" cy="${a.end[1]}" r="7" ${ctx.svgPaint(orange)}/>`
+        ? `${circle}<circle cx="${a.end[0]}" cy="${a.end[1]}" r="7" ${ctx.svgPaint(brand)}/>`
         : circle
     })
     .join("\n")
@@ -192,7 +192,7 @@ function line(ctx: Ctx, page: Page, str: string, at: { x: number; y: number }, {
   const content =
     split === -1
       ? esc(str)
-      : `${esc(str.slice(0, split + 1))}<tspan ${ctx.svgPaint(ctx.color(page, "primary"))}>${esc(str.slice(split + 1))}</tspan>`
+      : `${esc(str.slice(0, split + 1))}<tspan ${ctx.svgPaint(ctx.color(page, "brand"))}>${esc(str.slice(split + 1))}</tspan>`
   return `<text x="${round(x - ink.left)}" y="${round(y)}" ${attrs(size, weight, tracking)} xml:space="preserve" ${paint}>${content}</text>`
 }
 

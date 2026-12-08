@@ -20,6 +20,8 @@
   },
   "files": [
     "theme.css",
+    "system.css",
+    "palette.css",
     "rings.css",
     "book.css",
     "logo.css",
@@ -51,6 +53,8 @@
   "type": "module",
   "exports": {
     "./theme.css": "./theme.css",
+    "./system.css": "./system.css",
+    "./palette.css": "./palette.css",
     "./rings.css": "./rings.css",
     "./book.css": "./book.css",
     "./logo.css": "./logo.css",

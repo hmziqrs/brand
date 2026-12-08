@@ -43,7 +43,7 @@ const hasFooter = Astro.slots.has("footer");
   <ShaderMaterial preset={material} rendering={rendering} animated={rendering === "live"} sizes={sizes} controls={rendering === "live"} class="absolute inset-0 -z-10" />
   {named && <Glass variant="clear" as="span" class="pointer-events-none absolute top-3 left-3 rounded-full px-3 py-1 text-xs">{materialName}</Glass>}
   <Glass variant="smoke" class={cn("flex flex-col gap-2 rounded-control p-6", animated && "mb-12")}>
-    {eyebrow && <p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />{eyebrow}</p>}
+    {eyebrow && <p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-brand-ink" />{eyebrow}</p>}
     <h3 class="text-lg font-medium text-balance">
       {href ? <a href={href} class="outline-none group-hover/material:underline group-hover/material:underline-offset-4 after:absolute after:inset-0 after:z-10 after:rounded-[inherit]">{title}</a> : title}
     </h3>

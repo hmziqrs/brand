@@ -22,7 +22,7 @@
 			type="button"
 			aria-pressed={o.value === value}
 			onclick={() => onValueChange(o.value)}
-			class="h-8 rounded-control px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-primary dark:aria-pressed:bg-primary/20"
+			class="h-8 rounded-control px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-brand-ink dark:aria-pressed:bg-primary/20"
 		>
 			{#if typeof o.label === "string"}{o.label}{:else}{@render o.label()}{/if}
 		</button>

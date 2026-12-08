@@ -98,7 +98,7 @@
 										<p class={cn(para, "mt-6")}>{b.text}</p>
 									{:else if b.kind === "list"}
 										<ul class={cn(para, "mt-6 flex flex-col gap-2")}>
-											{#each b.items as li (li)}<li class="flex gap-3"><Marker class="mt-[0.6em] text-primary" />{li}</li>{/each}
+											{#each b.items as li (li)}<li class="flex gap-3"><Marker class="mt-[0.6em] text-brand-ink" />{li}</li>{/each}
 										</ul>
 									{:else if b.kind === "code"}
 										<CodeBlock code={b.text} lang={b.lang ?? "bash"} class="mt-6" />
@@ -108,10 +108,10 @@
 												<li class="border-b border-border">
 													<a href={l.href} target="_blank" rel="noopener noreferrer" class={cn("group flex items-start gap-4 py-4", recipes.focusRing)}>
 														<span class="min-w-0 flex-1 text-base">
-															<span class="font-medium text-foreground underline decoration-primary/50 underline-offset-4 group-hover:decoration-primary">{l.label}</span>
+															<span class="font-medium text-foreground underline decoration-brand-ink/50 underline-offset-4 group-hover:decoration-brand-ink">{l.label}</span>
 															<span class="text-muted-foreground">{`: ${l.text}`}</span>
 														</span>
-														<ArrowUpRight class="lucide mt-1 size-4 shrink-0 text-primary" />
+														<ArrowUpRight class="lucide mt-1 size-4 shrink-0 text-brand-ink" />
 													</a>
 												</li>
 											{/each}

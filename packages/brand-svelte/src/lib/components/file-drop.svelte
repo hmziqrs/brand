@@ -47,8 +47,8 @@
 		ondrop={(e) => { e.preventDefault(); over = false; take(e.dataTransfer?.files); }}
 		class="flex cursor-pointer flex-col items-center gap-3 rounded-card border border-dashed px-6 py-12 text-center transition-colors hover:border-foreground/30 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 data-over:border-primary data-over:bg-primary/5"
 	>
-		<span class="grid size-10 place-items-center rounded-control border text-primary"><CloudUpload class="lucide size-5" /></span>
-		<span class="text-sm"><span class="font-medium">Drop files here</span> <span class="text-muted-foreground">or</span> <span class="font-medium text-primary underline-offset-4">choose them</span></span>
+		<span class="grid size-10 place-items-center rounded-control border text-brand-ink"><CloudUpload class="lucide size-5" /></span>
+		<span class="text-sm"><span class="font-medium">Drop files here</span> <span class="text-muted-foreground">or</span> <span class="font-medium text-brand-ink underline-offset-4">choose them</span></span>
 		{#if hint}<span class="text-sm text-muted-foreground">{hint}</span>{/if}
 		<input bind:this={input} id={`${uid}-input`} type="file" {accept} {multiple} aria-label={label} class="sr-only" onchange={() => take(input?.files)} />
 	</label>

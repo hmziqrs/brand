@@ -11,7 +11,7 @@ const must = <T>(value: T | null | undefined): T => {
   return value
 }
 
-const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
+const themeCss = ["../palette.css", "../system.css"].map((file) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8")).join("\n")
 const theme = readTheme(themeCss)
 const palette: RingPalette = {
   primary: color(theme.dark, "primary"),
@@ -63,7 +63,7 @@ describe("ringFrames", () => {
   })
 
   it("turns a full circle in the seconds rings-turn says, linearly", () => {
-    const motion = { orange: { kind: "turn" as const, seconds: 120 } }
+    const motion = { brand: { kind: "turn" as const, seconds: 120 } }
     const accent = picture.list.findIndex((a) => a.accent)
     const at = (t: number) => must(ringFrames(picture.list, motion, "hmziq", palette, t)[accent]).ringRotate
     expect(at(0)).toBe(0)
@@ -74,7 +74,7 @@ describe("ringFrames", () => {
   })
 
   it("breathes the arc longer and back, with its dot riding the end", () => {
-    const motion = { orange: { kind: "breathe" as const, seconds: 8, grow: 0.08 } }
+    const motion = { brand: { kind: "breathe" as const, seconds: 8, grow: 0.08 } }
     const accent = picture.list.findIndex((a) => a.accent)
     const arc = must(picture.list[accent])
     const { moves } = ringMoves(motion, picture.list, "hmziq")
@@ -135,19 +135,19 @@ describe("motionPeriod", () => {
   })
 
   it("is one cycle of a turn, two of a breath (there and back)", () => {
-    expect(motionPeriod(list, { orange: { kind: "turn", seconds: 6 } }, "blog")).toBe(6)
-    expect(motionPeriod(list, { orange: { kind: "breathe", seconds: 4 } }, "blog")).toBe(8)
+    expect(motionPeriod(list, { brand: { kind: "turn", seconds: 6 } }, "blog")).toBe(6)
+    expect(motionPeriod(list, { brand: { kind: "breathe", seconds: 4 } }, "blog")).toBe(8)
     expect(motionPeriod(list, { gray: { kind: "ripple", every: 3 } }, "blog")).toBe(3)
     expect(motionPeriod(list, { gray: { kind: "dial", rings: 4, seconds: 5 } }, "blog")).toBe(40)
   })
 
   it("joins the parts that move together into one common multiple", () => {
-    expect(motionPeriod(list, { orange: { kind: "turn", seconds: 6 }, gray: { kind: "ripple", every: 3 } }, "blog")).toBe(6)
-    expect(motionPeriod(list, { orange: { kind: "turn", seconds: 120 }, gray: { kind: "turn", seconds: 170 } }, "blog")).toBe(2040)
+    expect(motionPeriod(list, { brand: { kind: "turn", seconds: 6 }, gray: { kind: "ripple", every: 3 } }, "blog")).toBe(6)
+    expect(motionPeriod(list, { brand: { kind: "turn", seconds: 120 }, gray: { kind: "turn", seconds: 170 } }, "blog")).toBe(2040)
   })
 
   it("makes a seam: the period ends where it began, one frame earlier doesn't", () => {
-    const motion = { orange: { kind: "turn" as const, seconds: 6 }, gray: { kind: "ripple" as const, every: 3, cross: 1.2 } }
+    const motion = { brand: { kind: "turn" as const, seconds: 6 }, gray: { kind: "ripple" as const, every: 3, cross: 1.2 } }
     const period = must(motionPeriod(list, motion, "blog"))
     expect(period).toBe(6)
     expect(ringFrames(list, motion, "blog", palette, period)).toEqual(ringFrames(list, motion, "blog", palette, 0))

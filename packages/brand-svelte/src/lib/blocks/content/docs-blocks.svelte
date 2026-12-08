@@ -30,9 +30,9 @@
 			{#each items as it, i (i)}
 				<li class={ordered ? "grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-2" : "grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3"}>
 					{#if ordered}
-						<span class="text-xs font-medium text-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+						<span class="text-xs font-medium text-brand-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
 					{:else}
-						<Marker class="-translate-y-[0.1em] text-primary" />
+						<Marker class="-translate-y-[0.1em] text-brand-ink" />
 					{/if}
 					<div class="flex min-w-0 flex-col gap-3">
 						{#if it.html}<span>{@html html(it.html)}</span>{/if}

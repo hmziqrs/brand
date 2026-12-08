@@ -51,8 +51,8 @@
 		<div class={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]", size === "md" ? "mt-12" : "mt-12 md:mt-16")}>
 			{#each surfaces.slice(0, 2) as s, i (s.title)}{@render tile(s, i)}{/each}
 			{#if card}
-				<article class="band-orange relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8 lg:col-start-4 lg:row-span-2 lg:row-start-1">
-					<CornerRings seed={card.seed ?? card.title} color="var(--on-orange)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
+				<article class="band-brand relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8 lg:col-start-4 lg:row-span-2 lg:row-start-1">
+					<CornerRings seed={card.seed ?? card.title} color="var(--on-brand)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
 					{#if card.status}<p class="flex items-center gap-2 text-sm font-medium"><span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>{card.status}</p>{/if}
 					<div class="flex flex-col gap-6">
 						<p class="text-section font-medium">{card.title}</p>

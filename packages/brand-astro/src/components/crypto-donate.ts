@@ -46,7 +46,7 @@ type Status =
 const POOL = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 const DURATION = 380;
 const RIPPLE = 420;
-const RING_COLOR = "var(--on-orange)";
+const RING_COLOR = "var(--on-brand)";
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 const easeIn = (t: number) => t * t * t;
@@ -306,7 +306,7 @@ class DonateCard {
           ` wallet that reaches ${route.chain.name} in this browser. Send from `,
           ...famousWallets[family].flatMap((f, i, all) => [
             i ? (i === all.length - 1 ? " or " : ", ") : "",
-            h("a", { href: f.url, target: "_blank", rel: "noreferrer", class: "text-primary underline underline-offset-3" }, f.name),
+            h("a", { href: f.url, target: "_blank", rel: "noreferrer", class: "text-brand-ink underline underline-offset-3" }, f.name),
           ]),
           ", or scan the code with a phone wallet.",
         )
@@ -335,7 +335,7 @@ class DonateCard {
               disabled: busy,
               class: cn(
                 "inline-flex h-8 items-center gap-2 rounded-control px-3 text-sm font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 disabled:opacity-50 motion-reduce:transition-none",
-                x.id === w.id && "text-primary ring-primary/70",
+                x.id === w.id && "text-brand-ink ring-primary/70",
               ),
               onclick: () => {
                 this.walletId = x.id;
@@ -364,9 +364,9 @@ class DonateCard {
           h(
             "li",
             { class: cn("flex items-center gap-3 text-sm", i > at && "text-muted-foreground", i === at && "font-medium") },
-            this.marker(i < at, cn(i < at ? "text-success" : i === at ? "text-primary" : "text-foreground/30")),
+            this.marker(i < at, cn(i < at ? "text-success" : i === at ? "text-brand-ink" : "text-foreground/30")),
             s.label,
-            i === at && h("span", { class: "ml-auto font-mono text-xs text-primary" }, s.id === "chain" ? "pending" : "waiting"),
+            i === at && h("span", { class: "ml-auto font-mono text-xs text-brand-ink" }, s.id === "chain" ? "pending" : "waiting"),
           ),
         ),
       ),
@@ -447,7 +447,7 @@ class DonateCard {
   private form(coin: DonateOption, route: DonateRoute, w: DonateWallet, list: DonateWallet[], className: string | undefined) {
     const busy = this.status.kind === "busy";
     const children: (Node | string | false)[] = [h("p", { class: "text-sm text-foreground/85" }, `Or send ${coin.ticker} on ${route.chain.name} from your browser wallet`)];
-    if (route.chain.testnet) children.push(h("p", { class: "flex items-center gap-2 font-mono text-xs text-primary" }, this.marker(false, "text-primary"), "Test network · these coins are worth nothing"));
+    if (route.chain.testnet) children.push(h("p", { class: "flex items-center gap-2 font-mono text-xs text-brand-ink" }, this.marker(false, "text-brand-ink"), "Test network · these coins are worth nothing"));
     children.push(...this.walletChoices(w, list, busy));
     if (this.status.kind === "busy") children.push(this.progressBlock(route, w));
     else if (this.status.kind === "sent") children.push(this.sentBlock(coin, route, this.status));
@@ -645,10 +645,10 @@ class DonateCard {
       b.setAttribute("aria-expanded", String(open));
       const tile = needChild(b);
       tile.classList.toggle("border-primary/60", open);
-      tile.classList.toggle("text-primary", open);
+      tile.classList.toggle("text-brand-ink", open);
       const chevron = needLast(b);
       chevron.classList.toggle("rotate-180", open);
-      chevron.classList.toggle("text-primary", open);
+      chevron.classList.toggle("text-brand-ink", open);
       chevron.classList.toggle("text-muted-foreground", !open);
     }
     this.emptyMessage(rows[0]?.closest("ul") ?? null, this.root.querySelector("template[data-donate-empty-row]"), shown.size === 0);

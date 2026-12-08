@@ -32,7 +32,7 @@
 	</span>
 {:else if variant === "ring"}
 	<p aria-hidden={repeated || undefined} class={cn("relative pl-6 text-base font-medium", className)}>
-		<Marker class="absolute top-[0.45em] left-0 size-2.25 text-primary" />
+		<Marker class="absolute top-[0.45em] left-0 size-2.25 text-brand-ink" />
 		{@render children()}
 	</p>
 {:else if variant === "signed"}

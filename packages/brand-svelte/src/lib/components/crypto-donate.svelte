@@ -57,7 +57,7 @@
 {#snippet noteLine()}
 	{#if note}
 		<p class="flex items-center gap-2 text-sm text-foreground/80">
-			<Marker class="text-primary" />
+			<Marker class="text-brand-ink" />
 			<span>{#if typeof note === "string"}{note}{:else}{@render note()}{/if}</span>
 		</p>
 	{/if}
@@ -75,10 +75,10 @@
 			<DonateWallet coin={s.coin} route={s.route} class="border-t pt-6" />
 			<div class="mt-auto">{@render noteLine()}</div>
 		</div>
-		<div class="band-orange relative isolate flex min-w-0 flex-col gap-6 overflow-hidden p-6 sm:p-8">
-			<DonateRings seed={`donate ${s.coin.id} ${s.route.chain.id}`} color="var(--on-orange)" class="-z-10 w-3/4 opacity-60" />
+		<div class="band-brand relative isolate flex min-w-0 flex-col gap-6 overflow-hidden p-6 sm:p-8">
+			<DonateRings seed={`donate ${s.coin.id} ${s.route.chain.id}`} color="var(--on-brand)" class="-z-10 w-3/4 opacity-60" />
 			<p class="flex items-center gap-2 text-sm font-medium"><BrandIcon icon={s.coin.icon} /><DonateText text={`${s.coin.ticker} · ${s.route.chain.name}`} /></p>
-			<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrLabel} paper="var(--orange)" class="w-44 self-center" />
+			<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrLabel} paper="var(--brand)" class="w-44 self-center" />
 			<DonateAddress coin={s.coin} route={s.route} />
 		</div>
 	</section>
@@ -146,7 +146,7 @@
 						}}
 						class="grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 px-1 py-4 text-left outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:grid-cols-[2.5rem_10rem_minmax(0,1fr)_auto]"
 					>
-						<span class={cn("grid size-10 place-items-center rounded-[22%] border", open && "border-primary/60 text-primary")}><BrandIcon icon={c.icon} class="size-4" /></span>
+						<span class={cn("grid size-10 place-items-center rounded-[22%] border", open && "border-primary/60 text-brand-ink")}><BrandIcon icon={c.icon} class="size-4" /></span>
 						<span class="flex flex-col">
 							<b class="font-medium">{c.name}</b>
 							<span class="font-mono text-xs text-muted-foreground">{c.ticker}</span>
@@ -156,7 +156,7 @@
 								<span class="inline-flex h-5 items-center gap-1 rounded-pill bg-secondary px-2 text-xs font-medium whitespace-nowrap text-secondary-foreground"><BrandIcon icon={r.chain.icon} class="size-3" />{r.chain.name}</span>
 							{/each}
 						</span>
-						<ChevronDown class={cn("lucide size-4 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-180 text-primary")} />
+						<ChevronDown class={cn("lucide size-4 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-180 text-brand-ink")} />
 					</button>
 					{#if open}
 						<div class="grid gap-6 px-1 pt-2 pb-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:pl-16">
@@ -176,8 +176,8 @@
 		{@render noteLine()}
 	</section>
 {:else}
-	<section data-slot="crypto-donate" data-variant="band" class={cn("band-orange relative isolate overflow-hidden", className)}>
-		<DonateRings seed={`donate band ${s.coin.id} ${s.route.chain.id}`} color="var(--on-orange)" class="-z-10 w-[42rem] max-w-full opacity-50" />
+	<section data-slot="crypto-donate" data-variant="band" class={cn("band-brand relative isolate overflow-hidden", className)}>
+		<DonateRings seed={`donate band ${s.coin.id} ${s.route.chain.id}`} color="var(--on-brand)" class="-z-10 w-[42rem] max-w-full opacity-50" />
 		<div class="mx-auto grid w-full max-w-[82rem] gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
 			<div class="flex min-w-0 flex-col gap-8">
 				<div>{@render head(true)}</div>
@@ -189,7 +189,7 @@
 			</div>
 			<div class="flex min-w-0 flex-col gap-6 self-start rounded-card bg-background p-6 ring-1 ring-border sm:p-8 lg:mt-16">
 				<div class="grid gap-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
-					<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrLabel} paper="var(--orange)" class="w-44 sm:w-full" />
+					<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrLabel} paper="var(--brand)" class="w-44 sm:w-full" />
 					<div class="flex min-w-0 flex-col gap-6">
 						<p class="flex items-center gap-2 text-sm font-medium"><BrandIcon icon={s.coin.icon} /><DonateText text={`${s.coin.ticker} · ${s.route.chain.name}`} /></p>
 						<DonateChains state={s} />
