@@ -1,20 +1,37 @@
 import { spawnSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { dirname, join } from "node:path"
+import { dirname, join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
 
 export const root = fileURLToPath(new URL("..", import.meta.url))
-const packages = ["brand-core", "brand-astro", "brand-check"] as const
-type Manifest = { name: string; version: string; devDependencies?: Record<string, string>; peerDependencies?: Record<string, string> }
-const manifest = (dir: string): Manifest => JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as Manifest
+export const packages = ["brand-core", "brand-check", "brand-astro", "brand-svelte"] as const
+export type PackageName = (typeof packages)[number]
+export type Manifest = {
+  name: string
+  version: string
+  private?: boolean
+  exports?: Record<string, unknown>
+  devDependencies?: Record<string, string>
+  peerDependencies?: Record<string, string>
+}
+export type RunResult = { status: number | null; stdout: string; stderr: string }
+
+export const packageManifest = (dir: string): Manifest => JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as Manifest
+
+export function exec(command: string, args: string[], cwd: string): RunResult {
+  const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+  return { status: result.status, stdout: result.stdout ?? "", stderr: result.stderr ?? "" }
+}
 
 export interface FreshSite {
   temp: string
   app: string
+  tarballs: Record<string, string>
   run(command: string, args: string[], cwd?: string): string
+  exec(command: string, args: string[], cwd?: string): RunResult
   write(path: string, text: string): void
-  fail(): never
+  fail(message?: string): never
   done(): void
 }
 
@@ -26,18 +43,45 @@ export function* walk(dir: string): Generator<string> {
   }
 }
 
+function exportTargets(value: unknown, out: string[]): string[] {
+  if (typeof value === "string") out.push(value)
+  else if (value !== null && typeof value === "object") for (const nested of Object.values(value)) exportTargets(nested, out)
+  return out
+}
+
+function inspectTarball(name: PackageName, tarball: string, scratch: string, source: Manifest, fail: (message: string) => never): void {
+  const extracted = join(scratch, "unpacked", name)
+  mkdirSync(extracted, { recursive: true })
+  const untar = spawnSync("tar", ["-xzf", tarball, "-C", extracted], { encoding: "utf8" })
+  if (untar.status !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr ?? ""}`)
+  const packed = packageManifest(join(extracted, "package"))
+  if (packed.version !== source.version) fail(`${packed.name} packs ${packed.version} but its manifest says ${source.version}.`)
+  if (packed.private === true) fail(`${packed.name} still packs "private": true.`)
+  const serialized = JSON.stringify(packed)
+  if (serialized.includes("workspace:")) fail(`${packed.name} still packs a workspace: range:
+${serialized.match(/"workspace:[^"]*"/g)?.join(", ")}`)
+  const files = new Set([...walk(join(extracted, "package"))].map((file) => relative(join(extracted, "package"), file).split("\\").join("/")))
+  for (const target of exportTargets(packed.exports, [])) {
+    const path = target.replace(/^\.\//, "")
+    const star = path.indexOf("*")
+    const present = star === -1 ? files.has(path) : [...files].some((file) => file.startsWith(path.slice(0, star)))
+    if (!present) fail(`${packed.name} exports ${target} but the tarball has no such file.`)
+  }
+}
+
 export function freshSite(options: { prefix: string; name: string; keep: boolean }): FreshSite {
   const { keep } = options
   let temp = ""
-  const fail = (): never => {
+  const fail = (message?: string): never => {
+    if (message) console.error(message)
     if (temp) console.error(keep ? `Temp project kept at ${temp}` : `Rerun with --keep to look at the temp project.`)
     if (temp && !keep) rmSync(temp, { recursive: true, force: true })
     process.exit(1)
   }
   const run = (command: string, args: string[], cwd: string = app): string => {
-    const result = spawnSync(command, args, { cwd, encoding: "utf8" })
+    const result = exec(command, args, cwd)
     if (result.status !== 0) {
-      console.error(`${command} ${args.join(" ")} failed in ${cwd}:\n${result.stdout ?? ""}${result.stderr ?? ""}`)
+      console.error(`${command} ${args.join(" ")} failed in ${cwd}:\n${result.stdout}${result.stderr}`)
       fail()
     }
     return result.stdout
@@ -46,25 +90,25 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
   run("bun", [join(root, "scripts/ensure-built.ts")], root)
 
   temp = mkdtempSync(join(tmpdir(), options.prefix))
-  const tarballs = join(temp, "tarballs")
+  const tarballDir = join(temp, "tarballs")
   const app = join(temp, "site")
-  mkdirSync(tarballs)
+  mkdirSync(tarballDir)
   mkdirSync(join(app, "src/pages"), { recursive: true })
 
-  const tarball: Record<string, string> = {}
+  const tarballs: Record<string, string> = {}
   for (const name of packages) {
     const dir = join(root, "packages", name)
-    const before = new Set(readdirSync(tarballs))
-    run("bun", ["pm", "pack", "--ignore-scripts", "--destination", tarballs], dir)
-    const made = readdirSync(tarballs).find((file) => !before.has(file) && file.endsWith(".tgz"))
-    if (!made) {
-      console.error(`bun pm pack wrote no tarball for ${name}`)
-      return fail()
-    }
-    tarball[manifest(dir).name] = `file:${join(tarballs, made)}`
+    if (name === "brand-svelte") run("bun", ["run", "prepack"], dir)
+    const before = new Set(readdirSync(tarballDir))
+    run("bun", ["pm", "pack", "--ignore-scripts", "--destination", tarballDir], dir)
+    const made = readdirSync(tarballDir).find((file) => !before.has(file) && file.endsWith(".tgz"))
+    if (made === undefined) return fail(`bun pm pack wrote no tarball for ${name}`)
+    const tarball = join(tarballDir, made)
+    inspectTarball(name, tarball, temp, packageManifest(dir), fail)
+    tarballs[packageManifest(dir).name] = `file:${tarball}`
   }
 
-  const astroKit = manifest(join(root, "packages/brand-astro"))
+  const astroKit = packageManifest(join(root, "packages/brand-astro"))
   const pin = (dep: string): string => astroKit.devDependencies?.[dep] ?? astroKit.peerDependencies?.[dep] ?? "latest"
   const write = (path: string, text: string) => {
     mkdirSync(dirname(join(app, path)), { recursive: true })
@@ -80,12 +124,14 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
         scripts: { build: "astro build" },
         imports: { "#brand/*": "@hmziq/brand-astro/*" },
         dependencies: {
-          ...tarball,
+          "@hmziq/brand-astro": tarballs["@hmziq/brand-astro"],
+          "@hmziq/brand-check": tarballs["@hmziq/brand-check"],
+          "@hmziq/brand-core": tarballs["@hmziq/brand-core"],
           astro: pin("astro"),
           tailwindcss: pin("tailwindcss"),
           "@tailwindcss/vite": pin("@tailwindcss/vite"),
         },
-        overrides: { "@hmziq/brand-core": tarball["@hmziq/brand-core"] },
+        overrides: { "@hmziq/brand-core": tarballs["@hmziq/brand-core"] },
       },
       null,
       2,
@@ -99,11 +145,21 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
   return {
     temp,
     app,
+    tarballs,
     run,
+    exec: (command, args, cwd = app) => exec(command, args, cwd),
     write,
     fail,
     done: () => {
       if (!keep) rmSync(temp, { recursive: true, force: true })
     },
+  }
+}
+
+export function assertInstalled(dir: string, names: readonly string[], fail: (message: string) => never): void {
+  for (const name of names) {
+    const path = join(dir, "node_modules", ...name.split("/"))
+    if (!existsSync(path)) fail(`${name} is not installed in ${dir}.`)
+    if (lstatSync(path).isSymbolicLink()) fail(`${name} in ${dir} is a workspace symlink, not a packed tarball.`)
   }
 }
