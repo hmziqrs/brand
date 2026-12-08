@@ -1,20 +1,49 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
-import { checkHtml, checkSource, type Finding, type HtmlRule, type SourceRule } from "../packages/brand-check/index.ts";
-import { classScans, defines, exempt, root, roots, under } from "./brand-scopes.ts";
+import { isAbsolute, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { checkHtml, checkSource, loadConfig, resolveScopes, scopeExemption, type Finding, type HtmlRule, type ResolvedScope, type SourceRule } from "../packages/brand-check/index.ts";
 
 type Example = { kind: "source"; file: string; rules: readonly SourceRule[] } | { kind: "html"; file: string; rules: readonly HtmlRule[] };
 type Check = { why: string; paths: readonly string[]; scan: () => Promise<string[]>; examples: readonly Example[] };
 
+const root = fileURLToPath(new URL("..", import.meta.url));
 const at = (path: string): string => join(root, path);
-const line = (f: Finding): string => `${relative(root, f.file)}:${f.line ?? 0}  ${f.snippet}  (${f.message})`;
-const scan = async (paths: readonly string[], rules: readonly SourceRule[], skip?: readonly string[]): Promise<string[]> =>
-  (await checkSource(paths.map(at), { rules, exempt: skip, cwd: root })).map(line);
+const line = (finding: Finding): string => `${relative(root, finding.file)}:${finding.line ?? 0}  ${finding.snippet}  (${finding.message})`;
+
+const loaded = await loadConfig(at("brand.config.ts"));
+const scopes = resolveScopes(loaded);
+const scope = (name: string): ResolvedScope => {
+  const found = scopes.find((candidate) => candidate.name === name);
+  if (found === undefined) throw new Error(`brand.config.ts has no "${name}" scope`);
+  return found;
+};
+const classScopes = scopes.filter((candidate) => candidate.name.startsWith("classes-"));
+
+const scanPaths = async (target: ResolvedScope, paths: readonly string[], rules: readonly SourceRule[]): Promise<string[]> => {
+  const out: string[] = [];
+  for (const rule of rules) {
+    const found = await checkSource(paths, {
+      rules: [rule],
+      exempt: scopeExemption(target),
+      cwd: target.dir,
+      stylesheet: target.stylesheet.length > 0 ? target.stylesheet : undefined,
+      defines: target.defines.length > 0 ? target.defines : undefined,
+      since: target.since,
+    });
+    out.push(...found.map(line));
+  }
+  return out;
+};
+
+const scan = (target: ResolvedScope, rules: readonly SourceRule[] = target.sourceRules): Promise<string[]> => scanPaths(target, target.paths, rules);
+
+const repoPath = (path: string): string => (isAbsolute(path) ? relative(root, path) : path);
 const tracked = (paths: readonly string[]): string[] =>
-  Bun.spawnSync(["git", "ls-files", "-co", "--exclude-standard", "--", ...paths], { cwd: root })
+  Bun.spawnSync(["git", "ls-files", "-co", "--exclude-standard", "--", ...paths.map(repoPath)], { cwd: root })
     .stdout.toString()
     .split("\n")
     .filter((path) => path !== "" && existsSync(at(path)));
+
 const examples = (stem: string, rules: readonly SourceRule[]): Example[] =>
   ["failing", "passing"].flatMap((state) => ["astro", "svelte"].map((ext): Example => ({ kind: "source", file: `${stem}-${state}.${ext}`, rules })));
 const pages = (stem: string, rules: readonly HtmlRule[]): Example[] =>
@@ -33,37 +62,37 @@ const conventions = [
 const source = /^(packages|boilerplates|apps)\/[^/]+\/src\/.+\.(ts|js|mjs|svelte|astro|html)$/;
 const lockfiles = new Set(["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb"]);
 
+const colors = scope("colors");
+const motion = scope("motion");
+const labels = scope("labels");
+const scale = scope("scale");
+const comments = scope("comments");
+
 const checks = {
-  colors: { why: "colors that don't come from the theme", paths: roots.colors, scan: () => scan(roots.colors, ["colors"], exempt.colors), examples: examples("colors", ["colors"]) },
-  motion: { why: "movement on hover, press or focus; feedback is color-only", paths: roots.motion, scan: () => scan(roots.motion, ["motion"]), examples: examples("motion", ["motion"]) },
+  colors: { why: "colors that don't come from the theme", paths: colors.paths, scan: () => scan(colors, ["colors"]), examples: examples("colors", ["colors"]) },
+  motion: { why: "movement on hover, press or focus; feedback is color-only", paths: motion.paths, scan: () => scan(motion, ["motion"]), examples: examples("motion", ["motion"]) },
   labels: {
     why: "mono or spaced-out uppercase labels; use type.label, type.kicker or type.small",
-    paths: roots.labels,
-    scan: () => scan(roots.labels, ["labels"], exempt.labels),
+    paths: labels.paths,
+    scan: () => scan(labels, ["labels"]),
     examples: [...examples("labels", ["labels"]), ...pages("labels", ["labels"]), ...pages("above-h1", ["above-h1"])],
   },
   scale: {
     why: "off the token set (spacing, type, radius, shadow)",
-    paths: roots.scale,
-    scan: async () => [...(await scan(roots.scale, ["scale"], exempt.scale)), ...(await scan(roots.scale, ["scale-names"], exempt.scaleNames))],
+    paths: scale.paths,
+    scan: () => scan(scale, ["scale", "scale-names"]),
     examples: ["scale-failing.css", "scale-passing.css"].map((file): Example => ({ kind: "source", file, rules: ["scale"] })),
   },
   classes: {
     why: "classes Tailwind generates nothing for",
-    paths: [...classScans.flatMap(([path, sheet]) => [path, sheet].flat()), ...defines],
-    scan: async () => {
-      const found = await Promise.all(classScans.map(async ([path, stylesheet, scanDefines]) => (await checkSource([at(path)], { rules: ["classes"], stylesheet, defines: scanDefines, cwd: root })).map(line)));
-      return [...new Set(found.flat())];
-    },
+    paths: classScopes.flatMap((target) => [...target.paths, ...target.stylesheet, ...target.defines]),
+    scan: async () => [...new Set((await Promise.all(classScopes.map((target) => scan(target, ["classes"])))).flat())],
     examples: [],
   },
   comments: {
     why: "comments or suppressions",
-    paths: roots.comments,
-    scan: async () => {
-      const files = tracked(roots.comments).filter((path) => under(roots.comments, path));
-      return [...(await scan(files, ["comments"], exempt.comments)), ...(await scan(files, ["suppressions"], exempt.suppressions))];
-    },
+    paths: comments.paths,
+    scan: () => scanPaths(comments, tracked(comments.paths).map(at), ["comments", "suppressions"]),
     examples: ["comments-failing.ts", "comments-passing.ts"].map((file): Example => ({ kind: "source", file, rules: ["comments", "suppressions"] })),
   },
   conventions: {
@@ -94,7 +123,7 @@ async function selfTest(example: Example): Promise<string[]> {
 
 async function run(name: Name): Promise<boolean> {
   const check: Check = checks[name];
-  const missing = check.paths.filter((path) => !existsSync(at(path))).map((path) => `${path} is missing; the check no longer covers it`);
+  const missing = check.paths.filter((path) => !existsSync(path)).map((path) => `${relative(root, path)} is missing; the check no longer covers it`);
   const tested = await Promise.all(check.examples.map(selfTest));
   const problems = [...missing, ...tested.flat(), ...(await check.scan())];
   if (!problems.length) return true;
