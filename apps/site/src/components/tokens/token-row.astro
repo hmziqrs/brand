@@ -32,16 +32,16 @@ const why: Record<Allowance, string> = {
 };
 ---
 
-<li class:list={["border-t py-6", hidden]} data-token-status={status}>
-  <div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12">
+<li class:list={["border-t border-foreground/10 py-6", hidden]} data-token-status={status}>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12">
   <div class:list={["min-w-0 overflow-hidden", boxed && "@container w-80 max-w-full rounded-card p-4 ring-1 ring-foreground/10"]}>
     {swatch === "box" && <div class="size-16 bg-card ring-1 ring-foreground/10" style={specimenStyle} />}
     {swatch === "bar" && <div class="h-4 max-w-full rounded-pill bg-primary" style={specimenStyle} />}
     {!swatch && <p class:list={["break-words", specimenClass]} style={specimenStyle}>{specimen}</p>}
-    {boxed && <p class:list={[type.small, "mt-3"]}>Sized against a 288px container.</p>}
+    {boxed && <p class:list={[type.small, "mt-3"]}>Sized against a 320px container.</p>}
   </div>
   <div class="min-w-0">
-    <code class="font-mono text-sm break-all text-foreground">{name}</code>
+    <code class="font-mono text-lg font-medium break-all text-foreground">{name}</code>
     {value && <p class="mt-1 text-sm break-words text-muted-foreground">{value}</p>}
     {
       status && (
@@ -53,7 +53,7 @@ const why: Record<Allowance, string> = {
       )
     }
     <p class="mt-3 text-sm text-muted-foreground">
-      <span class={type.number}>{componentCount}</span> in components · <span class={type.number}>{demoCount}</span> in demos · <span class={type.number}>{count}</span> total
+      <span class="tabular-nums text-muted-foreground">{componentCount}</span> in components · <span class="tabular-nums text-muted-foreground">{demoCount}</span> in demos · <span class="tabular-nums text-muted-foreground">{count}</span> total
     </p>
   </div>
   </div>

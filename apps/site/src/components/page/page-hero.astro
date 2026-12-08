@@ -1,0 +1,22 @@
+---
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+
+interface Props {
+  title: string;
+  lede: string;
+}
+
+const { title, lede } = Astro.props;
+const stop = title.endsWith(".");
+const words = stop ? title.slice(0, -1) : title;
+---
+
+<header class="pt-24 pb-12 md:pt-32 md:pb-16">
+  <Container size="wide">
+    <PageIntro lede={lede}>
+      <Fragment slot="title">{words}{stop && <span class="text-primary">.</span>}</Fragment>
+      <slot />
+    </PageIntro>
+  </Container>
+</header>

@@ -1,9 +1,9 @@
 ---
 import ButtonLink from "#brand/blocks/site/button-link.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
-import Container from "#brand/blocks/site/container.astro";
 import { siGithub } from "simple-icons";
-import PageTop from "../../components/page-top.astro";
+import PageHero from "../../components/page/page-hero.astro";
+import PageSection from "../../components/page/page-section.astro";
 import Site from "../../layouts/Site.astro";
 import { links } from "../../lib/links";
 
@@ -52,23 +52,23 @@ const groups = [
 ---
 
 <Site title="My AI rules" description="The rules every agent reads before it touches my code, and why each one exists.">
-  <PageTop title="The rules I give every agent." lede="They sit in a file the agent reads before it does anything. Most exist because something went wrong once." />
-  <Container size="wide" class="flex flex-col gap-16 pb-32 md:gap-24">
+  <PageHero title="The rules I give every agent." lede="They sit in a file the agent reads before it does anything. Most exist because something went wrong once.">
+    <div><ButtonLink href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />Read the real file</ButtonLink></div>
+  </PageHero>
+  <div class="pb-16 md:pb-24">
     {
       groups.map((group) => (
-        <section class="grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
-          <h2 class="text-lg font-medium text-primary">{group.name}</h2>
+        <PageSection title={group.name}>
           <ul>
             {group.rules.map(([rule, why]) => (
-              <li class="grid gap-1 border-t py-6 lg:grid-cols-2 lg:items-baseline lg:gap-8">
-                <span class="text-xl text-balance">{rule}</span>
-                <span class="text-muted-foreground">{why}</span>
+              <li class="grid gap-1 border-t border-foreground/10 py-6 lg:grid-cols-2 lg:items-baseline lg:gap-6">
+                <span class="text-lg font-medium text-balance">{rule}</span>
+                <span class="text-muted-foreground text-pretty">{why}</span>
               </li>
             ))}
           </ul>
-        </section>
+        </PageSection>
       ))
     }
-    <div><ButtonLink href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />Read the real file</ButtonLink></div>
-  </Container>
+  </div>
 </Site>

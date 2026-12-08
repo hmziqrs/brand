@@ -1,17 +1,10 @@
 ---
-import { ArrowRight } from "@lucide/astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
 import Container from "#brand/blocks/site/container.astro";
 import CompareWall from "../../components/compare-wall.astro";
-import PiecesWall from "../../components/pieces-wall.astro";
 import Splash from "../../components/motion/splash.astro";
 import RazorRipple from "../../components/razor-ripple.astro";
 import RingBlocks from "../../components/ring-blocks.astro";
 import Site from "../../layouts/Site.astro";
-import { links } from "../../lib/links";
-import roster from "@hmziq/brand-roster/pieces.json";
-
-const pieceCount = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
 
 const businesses = [
   ["invoicing", "glow"],
@@ -68,19 +61,6 @@ const caption = "mt-2 text-sm text-muted-foreground";
             </figure>
           </div>
         </div>
-      </Container>
-    </section>
-
-    <section id="pieces" class="scroll-mt-24">
-      <Container size="wide">
-        <div class="flex flex-wrap items-end justify-between gap-8">
-          <div>
-            <h2 class={title}>The kit has {pieceCount} components so far.</h2>
-            <p class={`${prose} mt-6`}>Buttons, cards, price tables, charts: the parts a page is made of. The after sites above use them, and here are a few more, running live. It's still early, and none of my real sites run on it yet.</p>
-          </div>
-          <ButtonLink href={links.pieces} variant="outline">Browse all of them<ArrowRight data-icon="inline-end" /></ButtonLink>
-        </div>
-        <div class="mt-16"><PiecesWall /></div>
       </Container>
     </section>
 

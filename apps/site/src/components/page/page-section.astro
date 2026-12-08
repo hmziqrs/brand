@@ -1,0 +1,43 @@
+---
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import Container from "#brand/blocks/site/container.astro";
+import * as recipes from "@hmziq/brand-core/recipes";
+import { slug } from "@hmziq/brand-core/scroll-spy";
+
+interface Props {
+  id?: string;
+  title: string;
+  lede?: string;
+  layout?: "rail" | "stack";
+  class?: string;
+}
+
+const { id, title, lede, layout = "rail", class: className } = Astro.props;
+const head = id ? `${id}-title` : slug(title);
+---
+
+<section id={id} aria-labelledby={head} class:list={["scroll-mt-24 py-12 md:py-16", className]}>
+  <Container size="wide">
+    {
+      layout === "rail" ? (
+        <div class="grid gap-8 lg:grid-cols-12 lg:gap-6">
+          <div class="flex flex-col gap-4 lg:col-span-4">
+            <h2 id={head} class={recipes.type.section}>{title}</h2>
+            {lede && <p class={recipes.type.lede}>{lede}</p>}
+            {Astro.slots.has("aside") && <div><slot name="aside" /></div>}
+          </div>
+          <div class="min-w-0 lg:col-span-8">
+            <slot />
+          </div>
+        </div>
+      ) : (
+        <div class="flex flex-col gap-12">
+          <SectionHead id={head} title={title} lede={lede}>
+            {Astro.slots.has("aside") && <slot name="aside" slot="aside" />}
+          </SectionHead>
+          <slot />
+        </div>
+      )
+    }
+  </Container>
+</section>

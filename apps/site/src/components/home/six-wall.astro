@@ -1,0 +1,94 @@
+---
+import Container from "#brand/blocks/site/container.astro";
+import AfterPage, { type AfterBusiness } from "../after-page.astro";
+import SlopPage, { type SlopSkin } from "../slop-page.astro";
+
+interface Props {
+  businesses: readonly (readonly [AfterBusiness, SlopSkin])[];
+}
+
+const { businesses } = Astro.props;
+---
+
+<section id="six" data-slot="home-six" class="ha-six relative py-24" aria-labelledby="ha-six-title">
+  <Container size="wide" class="relative">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-start lg:*:col-span-6">
+      <h2 id="ha-six-title" class="text-section font-medium text-balance">Six business sites, as AI makes them and as the kit makes them.</h2>
+      <p class="max-w-[40rem] text-lede text-pretty">Six made-up businesses: an invoicing app, a dog walker, a bakery, a tax firm, a plumber and a gardener. AI gives all six the same page in six colors. Built with the kit's rules and parts, each one looks like itself.</p>
+    </div>
+    <div data-wall class="relative mt-16" role="img" aria-label="Six made-up businesses. Each site first appears as AI makes it for anyone, with stock headlines and emoji cards, and turns into its own page built with the kit's rules and parts as the orange line passes over it.">
+      <canvas data-rust-canvas aria-hidden="true" class="pointer-events-none absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)]"></canvas>
+      <ul class="relative grid gap-6 md:grid-cols-2">
+        {
+          businesses.map(([business, skin]) => (
+            <li data-rust class="ha-cell grid">
+              <div class="ha-before">
+                <SlopPage business={business} skin={skin} />
+              </div>
+              <div class="ha-after">
+                <AfterPage business={business} />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .ha-before,
+  .ha-after {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transition:
+      opacity 400ms,
+      filter 400ms;
+  }
+  .ha-after {
+    opacity: 0;
+  }
+  .ha-cell[data-stage="1"] .ha-before {
+    filter: grayscale(1);
+  }
+  .ha-cell[data-stage="2"] .ha-before,
+  .ha-cell[data-stage="3"] .ha-before {
+    opacity: 0;
+  }
+  .ha-cell[data-stage="2"] .ha-after,
+  .ha-cell[data-stage="3"] .ha-after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ha-before,
+    .ha-after {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountRust, restful } from "../../lib/rust";
+
+  mountEach<HTMLElement>("[data-slot='home-six']", (host) => {
+    const wall = host.querySelector<HTMLElement>("[data-wall]");
+    const canvas = host.querySelector<HTMLCanvasElement>("[data-rust-canvas]");
+    if (!wall || !canvas) return;
+    const still = restful();
+    const cells = [...wall.querySelectorAll<HTMLElement>("[data-rust]")];
+    return mountRust(wall, canvas, {
+      seed: 91,
+      rings: false,
+      lags: [40, 160],
+      front: (w, h) => {
+        const box = canvas.getBoundingClientRect();
+        const x = w * 0.5;
+        const y = -h * 0.9;
+        const last = cells.at(-2)?.getBoundingClientRect().top ?? box.top + h * 0.6;
+        const reach = still ? last - box.top - 12 : innerHeight * 0.62 - box.top;
+        return { x, y, r: Math.max(0, reach - y), rough: 0.05 };
+      },
+    });
+  });
+</script>

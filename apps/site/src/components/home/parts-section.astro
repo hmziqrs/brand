@@ -1,0 +1,26 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import Container from "#brand/blocks/site/container.astro";
+import PiecesWall from "../pieces-wall.astro";
+import { links } from "../../lib/links";
+
+interface Props {
+  parts: number;
+}
+
+const { parts } = Astro.props;
+---
+
+<section id="parts" class="py-24 md:py-32" aria-labelledby="ha-parts-title">
+  <Container size="wide">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-start lg:*:col-span-6">
+      <h2 id="ha-parts-title" class="text-section font-medium text-balance">{parts} parts so far, and it isn't finished.</h2>
+      <div>
+        <p class="max-w-[40rem] text-lede text-pretty">None of my sites use it yet. Here are some of the parts, running live.</p>
+        <ButtonLink href={links.pieces} variant="outline" class="mt-8">Browse the parts<ArrowRight data-icon="inline-end" /></ButtonLink>
+      </div>
+    </div>
+    <div class="mt-16"><PiecesWall /></div>
+  </Container>
+</section>
