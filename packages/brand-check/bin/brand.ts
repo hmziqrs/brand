@@ -1,8 +1,9 @@
 import { check } from "../src/cli/check.ts";
 import { contrast } from "../src/cli/contrast.ts";
 import type { Command } from "../src/cli/command.ts";
+import { hook } from "../src/cli/hook.ts";
 
-const commands: readonly Command[] = [check, contrast];
+const commands: readonly Command[] = [check, contrast, hook];
 
 const usage = `Usage: hmziq-brand <command> [paths...] [options]
 

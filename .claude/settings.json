@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && PATH=\"$HOME/.bun/bin:$PATH\" bun scripts/brand-hook.ts",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && PATH=\"$HOME/.bun/bin:$PATH\" bun packages/brand-check/bin/brand.ts hook",
             "timeout": 10
           }
         ]
