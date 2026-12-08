@@ -140,7 +140,7 @@ for (const runtime of ["node", "bun"]) {
     `${runtime} hmziq-brand lint exits 0 on clean source`,
     fresh.exec(runtime, [bin, "lint", "src/lint-clean.ts"], checkDir),
     0,
-    /^$/,
+    /(^$|0 warnings and 0 errors)/,
   )
   expect(
     `${runtime} hmziq-brand check exits 1 on a new comment`,
