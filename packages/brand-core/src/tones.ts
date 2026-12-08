@@ -4,7 +4,7 @@ export type Tone = Hue | "brand" | "success" | "warning" | "info" | "destructive
 
 export const softTone: Record<Tone, string> = {
   red: "bg-red/10 text-red dark:bg-red/20",
-  orange: "bg-orange/10 text-orange dark:bg-orange/20",
+  orange: "bg-orange/10 text-orange-ink dark:bg-orange/20",
   brand: "bg-brand/10 text-brand-ink dark:bg-brand/20",
   yellow: "bg-yellow/10 text-yellow dark:bg-yellow/20",
   green: "bg-green/10 text-green dark:bg-green/20",
@@ -20,7 +20,7 @@ export const softTone: Record<Tone, string> = {
 
 export const textTone: Record<Tone, string> = {
   red: "text-red",
-  orange: "text-orange",
+  orange: "text-orange-ink",
   brand: "text-brand-ink",
   yellow: "text-yellow",
   green: "text-green",

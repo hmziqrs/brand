@@ -250,8 +250,8 @@ export const pairs: Pair[] = [
   { group: "Text", label: "Text on a gray band", fg: "foreground", bg: "band", min: 4.5 },
   { group: "Text", label: "Secondary text on a gray band", fg: "muted-foreground", bg: "band", min: 4.5 },
   ...hues.flatMap((hue): Pair[] => [
-    { group: "Colors", label: `${title(hue)} text on a card`, fg: hue === "orange" ? "brand-ink" : hue, bg: "card", min: 4.5 },
-    { group: "Colors", label: `${title(hue)} text on its soft fill`, fg: hue === "orange" ? "brand-ink" : hue, bg: "card", soft: true, fill: hue, min: 4.5 },
+    { group: "Colors", label: `${title(hue)} text on a card`, fg: hue === "orange" ? "orange-ink" : hue, bg: "card", min: 4.5 },
+    { group: "Colors", label: `${title(hue)} text on its soft fill`, fg: hue === "orange" ? "orange-ink" : hue, bg: "card", soft: true, fill: hue, min: 4.5 },
   ]),
   { group: "Colors", label: "Error text on its soft fill", fg: "destructive", bg: "card", soft: true, min: 4.5 },
   ...Object.entries({

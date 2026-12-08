@@ -95,6 +95,7 @@
   --on-brand: var(--on-orange);
   --brand-ink: oklch(0.54 0.165 52);
   --brand-display: oklch(0.67 0.165 52);
+  --orange-ink: var(--brand-ink);
 }
 
 .dark,
@@ -116,6 +117,7 @@
   --on-brand: var(--on-orange);
   --brand-ink: var(--orange);
   --brand-display: var(--orange);
+  --orange-ink: var(--orange);
 }
 
 :root,
