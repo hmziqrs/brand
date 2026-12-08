@@ -92,6 +92,11 @@ function expectList(value: unknown, at: string, file: string): string[] {
   return value.map((item, index) => expectString(item, `${at}[${index}]`, file));
 }
 
+function expectArray(value: unknown, at: string, file: string): string[] {
+  if (!Array.isArray(value)) throw new ConfigError(file, `${at} must be an array of strings`);
+  return value.map((item, index) => expectString(item, `${at}[${index}]`, file));
+}
+
 function optionalList(value: unknown, at: string, file: string): string[] | undefined {
   return value === undefined ? undefined : expectList(value, at, file);
 }
@@ -104,13 +109,20 @@ function unknownKeys(value: Raw, allowed: readonly string[], at: string, file: s
   }
 }
 
-function expectRules(value: unknown, at: string, file: string): Rule[] | undefined {
-  const list = optionalList(value, at, file);
+function rulesOf(list: readonly string[] | undefined, at: string, file: string): Rule[] | undefined {
   if (list === undefined) return undefined;
   return list.map((rule, index) => {
     if (!isRule(rule)) throw new ConfigError(file, `${at}[${index}] must be one of ${allRules.join(", ")}; got ${JSON.stringify(rule)}`);
     return rule;
   });
+}
+
+function expectRules(value: unknown, at: string, file: string): Rule[] | undefined {
+  return value === undefined ? undefined : rulesOf(expectArray(value, at, file), at, file);
+}
+
+function legacyRules(value: unknown, at: string, file: string): Rule[] | undefined {
+  return value === undefined ? undefined : rulesOf(optionalList(value, at, file), at, file);
 }
 
 function expectProfile(value: unknown, at: string, file: string): Profile | undefined {
@@ -136,7 +148,7 @@ function expectExempt(value: unknown, at: string, file: string): Record<string, 
   const out: Record<string, readonly string[]> = {};
   for (const [rule, globs] of Object.entries(value)) {
     if (rule !== "*" && !isRule(rule)) throw new ConfigError(file, `${at}.${rule} is not a rule; use "*" or ${allRules.join(", ")}`);
-    out[rule] = expectList(globs, `${at}.${rule}`, file);
+    out[rule] = expectArray(globs, `${at}.${rule}`, file);
   }
   return out;
 }
@@ -155,7 +167,7 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
   const exempt = expectExempt(value.exempt, `${at}.exempt`, file);
   const warn = expectRules(value.warn, `${at}.warn`, file);
   return {
-    paths: expectList(value.paths, `${at}.paths`, file),
+    paths: expectArray(value.paths, `${at}.paths`, file),
     ...(name !== undefined ? { name } : {}),
     ...(html !== undefined ? { html } : {}),
     ...(stylesheet !== undefined ? { stylesheet } : {}),
@@ -192,7 +204,7 @@ function readLegacy(brand: Raw, file: string): LegacyConfig {
   unknownKeys(check, ["exempt", "warn", "stylesheet"], "brand.check", file);
   return {
     exempt: optionalList(check.exempt, "brand.check.exempt", file) ?? [],
-    warn: expectRules(check.warn, "brand.check.warn", file) ?? [],
+    warn: legacyRules(check.warn, "brand.check.warn", file) ?? [],
     stylesheet: optionalList(check.stylesheet, "brand.check.stylesheet", file) ?? [],
   };
 }
