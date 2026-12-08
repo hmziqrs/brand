@@ -21,7 +21,7 @@
 	});
 </script>
 
-<div bind:this={host} data-slot="dither-name" class={cn("relative w-full", className)} style:height={height ? `${height}px` : "22vw"}>
+<div bind:this={host} data-slot="dither-name" class={cn("relative w-full", className)} style:height={height ? `${height}px` : undefined} style:aspect-ratio={height ? undefined : "10 / 3"}>
 	<span class="sr-only">{name}</span>
 	<canvas bind:this={canvas} aria-hidden="true" class="absolute inset-0 h-full w-full"></canvas>
 </div>

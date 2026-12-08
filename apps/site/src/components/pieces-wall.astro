@@ -45,16 +45,19 @@ const terminal: TerminalLineData[] = [
   ["ok", "Ready. Now change everything."],
 ];
 
-const code = `const rings = draw("you");
-const color = theme.orange;
-const font = "Onest";`;
+const code = `import { defineConfig } from "astro/config";
+import brand from "@hmziq/brand-astro/integration";
+
+export default defineConfig({
+  integrations: [brand({ site: "./src/site.ts" })],
+});`;
 ---
 
 <div class="grid gap-4 lg:grid-cols-12">
   <div class="min-w-0 lg:col-span-5"><LiveDemo kind="downloads" placement="widget" /></div>
-  <div class="min-w-0 lg:col-span-7"><ProductWindow panel title="brand.ts" class="h-full"><CodeLines code={code} lang="typescript" /></ProductWindow></div>
+  <div class="min-w-0 lg:col-span-7"><ProductWindow panel preset="etched-silk" title="astro.config.ts" class="h-full"><CodeLines code={code} lang="typescript" /></ProductWindow></div>
 
-  <div class="min-w-0 rounded-card p-6 ring-1 ring-foreground/10 lg:col-span-12" data-pointer-host><DitherName name="hmziq" /></div>
+  <div class="min-w-0 rounded-card p-6 ring-1 ring-foreground/10 lg:col-span-12" data-pointer-host><DitherName name="hmziq" class="mx-auto max-w-xl" /></div>
 
   <PricingCard tier={walks} class="lg:col-span-4" />
   <div class="flex min-w-0 flex-col gap-4 lg:col-span-4">

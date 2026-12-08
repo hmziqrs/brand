@@ -9,7 +9,7 @@ interface Props extends DitherNameProps {
 const { name, block = 6, animate = false, hover = true, class: className } = Astro.props;
 ---
 
-<div data-slot="dither-name" data-options={JSON.stringify({ name, block, animate, hover })} class={cn("relative w-full", className)} style="height: 22vw;">
+<div data-slot="dither-name" data-options={JSON.stringify({ name, block, animate, hover })} class={cn("relative w-full", className)} style="aspect-ratio: 10 / 3;">
   <span class="sr-only">{name}</span>
   <canvas aria-hidden="true" class="absolute inset-0 h-full w-full"></canvas>
 </div>
