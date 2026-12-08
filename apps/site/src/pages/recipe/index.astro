@@ -11,7 +11,6 @@ import Container from '#brand/blocks/site/container.astro';
 type Step = { title: string; todo: string; mine: string };
 
 const ready = {
-  kicker: 'Before you start',
   title: 'Have these ready',
   seed: 'recipe',
   items: [
@@ -94,14 +93,12 @@ const numbered = (list: Step[], from: number) =>
 const parts = [
   {
     id: 'find-your-look',
-    kicker: `Part one · steps 01 to ${String(first.length).padStart(2, '0')}`,
     title: 'Find your look.',
     lede: 'These settle the color, the modes, the graphic and the sections.',
     steps: numbered(first, 0),
   },
   {
     id: 'build-it-out',
-    kicker: `Part two · steps ${String(first.length + 1).padStart(2, '0')} to ${String(first.length + second.length).padStart(2, '0')}`,
     title: 'Build it out.',
     lede: 'Steps one to nine took me a couple of hours, and Opus 5.5 helped me make most of the calls.',
     steps: numbered(second, first.length),
@@ -127,23 +124,23 @@ const parts = [
     {parts.map((part) => (
       <section aria-labelledby={part.id} class="scroll-mt-24 py-12 md:py-16">
         <Container size="wide">
-          <SectionHead id={part.id} kicker={part.kicker} title={part.title} lede={part.lede} />
-          <ol class="mt-12 border-b border-foreground/10 md:mt-16">
+          <SectionHead id={part.id} title={part.title} lede={part.lede} />
+          <ol class="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
             {part.steps.map((step) => (
-              <li class="grid gap-6 border-t border-foreground/10 py-8 md:py-12 lg:grid-cols-12">
-                <span aria-hidden="true" class={`${recipes.type.section} leading-none text-primary tabular-nums lg:col-span-2`}>{step.n}</span>
-                <div class="flex min-w-0 flex-col gap-4 lg:col-span-5">
-                  <h3 class="text-xl font-medium text-balance text-foreground">
-                    <span class="sr-only">Step {step.n}: </span>{step.title}
-                  </h3>
-                  <p class="text-lede text-pretty text-foreground/85">{step.todo}</p>
-                </div>
-                <div class="flex min-w-0 flex-col gap-3 self-start rounded-card p-6 ring-1 ring-foreground/10 lg:col-span-5">
-                  <p class="flex items-center gap-2 text-sm font-medium text-primary">
-                    <Marker filled />
-                    What I did
-                  </p>
-                  <p class="text-base text-pretty text-foreground">{step.mine}</p>
+              <li class="row-span-4 grid min-w-0 grid-rows-subgrid gap-0 rounded-card p-6 ring-1 ring-foreground/10 sm:p-8">
+                <span aria-hidden="true" class={`${recipes.type.section} leading-none text-primary tabular-nums`}>{step.n}</span>
+                <h3 class="mt-8 text-xl font-medium text-balance text-foreground">
+                  <span class="sr-only">Step {step.n}: </span>{step.title}
+                </h3>
+                <p class="mt-3 text-base text-pretty text-foreground/85">{step.todo}</p>
+                <div class="pt-8">
+                  <div class="flex flex-col gap-2 border-t border-foreground/10 pt-6">
+                    <p class="flex items-center gap-2 text-sm font-medium text-primary">
+                      <Marker filled />
+                      What I did
+                    </p>
+                    <p class="text-base text-pretty text-foreground">{step.mine}</p>
+                  </div>
                 </div>
               </li>
             ))}
