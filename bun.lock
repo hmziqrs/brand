@@ -180,15 +180,18 @@
         "picomatch": "^4.0.2",
       },
       "devDependencies": {
+        "@hmziq/brand-core": "workspace:*",
         "@types/picomatch": "^4.0.0",
         "tsup": "8.5.1",
       },
       "peerDependencies": {
+        "@hmziq/brand-core": "workspace:^",
         "oxfmt": ">=0.82.0",
         "oxlint": ">=1.85.0",
         "oxlint-tsgolint": ">=7.0.2009",
       },
       "optionalPeers": [
+        "@hmziq/brand-core",
         "oxfmt",
         "oxlint",
         "oxlint-tsgolint",

@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
 import { assertInstalled, freshSite, packageManifest, root, walk } from "./fresh-site-lib.ts"
 
@@ -12,7 +12,7 @@ import brand from "@hmziq/brand-astro/integration"
 
 export default defineConfig({
   site: "https://blog.hmziq.rs",
-  integrations: [brand({ site: "./src/site.ts" })],
+  integrations: [brand({ site: "./src/site.ts", check: "error" })],
 })
 `,
 )
@@ -22,6 +22,11 @@ fresh.write(
 import { hmziq } from "@hmziq/brand-core/presets/hmziq"
 
 export default defineSite({ preset: hmziq, id: "blog", url: "https://blog.hmziq.rs" })
+`,
+)
+fresh.write(
+  "brand.config.ts",
+  `export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] }
 `,
 )
 fresh.write(
@@ -51,7 +56,16 @@ if (textures.length) {
   for (const file of textures.slice(0, 20)) console.error(`  ${file}`)
   fresh.fail()
 }
-console.log("Fresh package site builds with zero textures.")
+console.log("Fresh package site builds with zero textures and a TypeScript brand config.")
+
+rmSync(join(fresh.app, "brand.config.ts"))
+fresh.write(
+  "brand.config.mjs",
+  `export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] }
+`,
+)
+fresh.run("node", ["node_modules/astro/bin/astro.mjs", "build"])
+console.log("Fresh package site builds under Node with an mjs brand config.")
 
 fresh.write(
   "integration-check.mjs",
@@ -114,6 +128,12 @@ for (const runtime of ["node", "bun"]) {
     fresh.exec(runtime, [bin, "check", "src/clean.ts"], checkDir),
     0,
     /Brand check passed/,
+  )
+  expect(
+    `${runtime} hmziq-brand contrast names the missing optional core`,
+    fresh.exec(runtime, [bin, "contrast"], checkDir),
+    2,
+    /needs @hmziq\/brand-core/,
   )
 }
 

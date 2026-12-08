@@ -86,5 +86,7 @@ export default defineConfig({
         suppressions: ["packages/brand-check/src/rules/suppressions.ts", fixtures],
       },
     },
+    { name: "html-site", paths: [], html: "apps/site/dist", rules: ["above-h1", "labels"] },
+    { name: "html-astro-app", paths: [], html: "boilerplates/astro-app/dist/client", rules: ["above-h1", "labels"] },
   ],
 });

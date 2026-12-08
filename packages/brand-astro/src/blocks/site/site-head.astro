@@ -19,6 +19,7 @@ const {
   image,
   xImage,
   theme = true,
+  palette,
   icons = true,
   clientRouter = false,
   site: siteAlias,
@@ -42,7 +43,7 @@ function headImage(input: SiteHeadImage | string | false | undefined): HeadImage
   return { src: src.src, width: input.width ?? src.width, height: input.height ?? src.height, alt: input.alt, type: mime(src.format) ?? imageType(src.src) };
 }
 
-const themeCss = `${paletteCss}\n${systemCss}`;
+const themeCss = `${palette ?? paletteCss}\n${systemCss}`;
 const roster = siteAlias ? site.family.sites.find((f) => f.id === siteAlias) : undefined;
 const xHandle = site.handle("x");
 const authorX = site.author?.socials?.find((s) => s.platform === "x");
