@@ -51,7 +51,7 @@
     "check:visual": "bun scripts/check-visual.ts",
     "changeset": "changeset",
     "version-packages": "changeset version && bun install",
-    "release": "bun run check && changeset publish",
+    "release": "bun run check && bun scripts/publish.ts",
     "check:fresh-copy": "bun scripts/generator/check-fresh-copy.ts",
     "new-project": "bun scripts/generator/new-project.ts",
     "registry:generate": "bun scripts/generate-registries.ts",
