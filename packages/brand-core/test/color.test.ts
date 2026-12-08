@@ -209,13 +209,17 @@ describe("bands", () => {
   it("resolves a band and a mode on the same element in cascade order", () => {
     const theme = readTheme(themeCss)
     const darkBrand = sameElement(themeCss, ["dark", "band-brand"])
-    expect(color(darkBrand, "background").rgb).toEqual(color(theme.dark, "brand").rgb)
-    expect(color(darkBrand, "foreground").rgb).toEqual(color(theme.dark, "on-brand").rgb)
-    expect(color(darkBrand, "primary").rgb).toEqual(color(theme.dark, "on-brand").rgb)
+    const darkBand = inBand(theme, "dark", "band-brand")
+    for (const token of Object.keys(theme.bands["band-brand"] ?? {})) {
+      expect(color(darkBrand, token)).toEqual(color(darkBand, token))
+    }
     const lightBrand = sameElement(themeCss, ["light", "band-brand"])
     expect(color(lightBrand, "background").rgb).toEqual(color(theme.light, "brand").rgb)
     const lightGray = sameElement(themeCss, ["light", "band-gray"])
-    expect(color(lightGray, "background").rgb).toEqual(color(theme.light, "band").rgb)
+    const lightBand = inBand(theme, "light", "band-gray")
+    for (const token of Object.keys(theme.bands["band-gray"] ?? {})) {
+      expect(color(lightGray, token)).toEqual(color(lightBand, token))
+    }
     const glassBrand = sameElement(themeCss, ["glass-dark", "band-brand"])
     expect(color(glassBrand, "background").rgb).toEqual(color(theme.glass, "brand").rgb)
   })
