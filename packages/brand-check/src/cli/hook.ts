@@ -116,9 +116,9 @@ type Report = { file: string; dir: string; findings: readonly Finding[]; failed?
 async function checkFile(file: string, since: string | undefined): Promise<Report | null> {
   const loaded: LoadedConfig | null = await findConfig(file);
   if (loaded === null) return null;
-  if (lintFile.test(file) && !oxlint(file, loaded.dir)) return { file, dir: loaded.dir, findings: [], failed: true };
   const owners = resolveScopes(loaded).filter((scope) => scope.paths.some((path) => under(path, file)));
   if (owners.length === 0) return null;
+  if (lintFile.test(file) && !oxlint(file, loaded.dir)) return { file, dir: loaded.dir, findings: [], failed: true };
   const findings: Finding[] = [];
   for (const scope of owners) {
     const rules = applicable(scope, file);

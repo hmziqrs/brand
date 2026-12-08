@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -66,6 +66,22 @@ describe("hook", () => {
 
     const inside = hook(root, edited(join(root, "src/a.ts")));
     expect(inside.status).toBe(2);
+  });
+
+  test("does not run oxlint outside every scope", () => {
+    const root = repo("scope-first");
+    config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
+    const marker = join(root, "oxlint-ran");
+    const bin = write(root, "node_modules/.bin/oxlint", `#!/bin/sh\ntouch "${marker}"\nexit 1\n`);
+    chmodSync(bin, 0o755);
+    write(root, "other/b.ts", "// note\nexport const b = 1;\n");
+    const outside = hook(root, edited(join(root, "other/b.ts")));
+    expect(outside.status).toBe(0);
+    expect(existsSync(marker)).toBe(false);
+    write(root, "src/a.ts", "export const a = 1;\n");
+    const inside = hook(root, edited(join(root, "src/a.ts")));
+    expect(inside.status).toBe(2);
+    expect(existsSync(marker)).toBe(true);
   });
 
   test("reports only comments added since HEAD in a legacy file", () => {
@@ -170,15 +186,16 @@ describe("hook", () => {
     expect(out.stderr).toContain("fake oxlint ran");
   });
 
-  test("runs oxlint on lintable files outside every scope", () => {
+  test("a failing oxlint outside every scope stays a no-op", () => {
     const root = repo("oxlint-outside");
     config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
     const file = write(root, "tool.ts", "export const a = 1;\n");
     const bin = write(root, "node_modules/.bin/oxlint", '#!/bin/sh\necho "outside oxlint ran" >&2\nexit 1\n');
     chmodSync(bin, 0o755);
     const out = hook(root, edited(file));
-    expect(out.status).toBe(2);
-    expect(out.stderr).toContain("outside oxlint ran");
+    expect(out.status).toBe(0);
+    expect(out.stdout).toBe("");
+    expect(out.stderr).toBe("");
   });
 
   test("stays silent outside every scope when oxlint passes", () => {
