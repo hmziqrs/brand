@@ -152,6 +152,14 @@
       "types": "./dist/color.d.ts",
       "default": "./dist/color.js"
     },
+    "./contrast": {
+      "types": "./dist/contrast.d.ts",
+      "default": "./dist/contrast.js"
+    },
+    "./palette": {
+      "types": "./dist/palette.d.ts",
+      "default": "./dist/palette.js"
+    },
     "./charts": {
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"

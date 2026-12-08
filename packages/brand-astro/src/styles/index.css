@@ -1,5 +1,2 @@
-@import "tw-animate-css";
-@import "#brand/styles/fonts.css";
 @import "@hmziq/brand-core/theme.css";
-@import "./kit.css";
-@import "#brand/styles/sources.css";
+@import "./base.css";

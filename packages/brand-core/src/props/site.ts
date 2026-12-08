@@ -110,6 +110,7 @@ export type SiteHeadProps = Omit<HeadPage, "title" | "description" | "canonical"
   image?: SiteHeadImage | string | false;
   xImage?: SiteHeadImage | string | false;
   theme?: boolean;
+  palette?: string;
   pathname?: string;
   base?: string;
 };
