@@ -7,16 +7,15 @@ import { checkPage } from "./src/rules/html.ts";
 import { labels } from "./src/rules/labels.ts";
 import { motion } from "./src/rules/motion.ts";
 import { scale, scaleNames } from "./src/rules/scale.ts";
+import { htmlRules, optInRules, sourceRules } from "./src/rules.ts";
 import { suppressions } from "./src/rules/suppressions.ts";
-import type { Finding, HtmlOptions, HtmlRule, Rule, SourceOptions, SourceRule } from "./src/types.ts";
+import type { Finding, HtmlOptions, HtmlRule, Rule, SourceOptions } from "./src/types.ts";
 
-export type { Finding, HtmlOptions, HtmlRule, Rule, SourceOptions, SourceRule };
+export type { Exemption, Finding, HtmlOptions, HtmlRule, Rule, SourceOptions, SourceRule } from "./src/types.ts";
 export { MissingRootError } from "./src/files.ts";
-
-export const sourceRules: readonly SourceRule[] = ["colors", "motion", "labels", "scale", "scale-names", "classes", "comments", "suppressions"];
-export const optInRules: readonly SourceRule[] = ["comments"];
-export const htmlRules: readonly HtmlRule[] = ["above-h1", "labels"];
-export const allRules = ["colors", "motion", "labels", "scale", "scale-names", "classes", "comments", "suppressions", "above-h1"] as const;
+export { allRules, htmlRules, optInRules, sourceRules } from "./src/rules.ts";
+export { ConfigError, defineConfig, findConfig, findConfigPath, loadConfig, profiles, resolveScopes, scopeExemption } from "./src/config.ts";
+export type { BrandConfig, LegacyConfig, LoadedConfig, Profile, ResolvedScope, ScopeConfig } from "./src/config.ts";
 
 const scanners = { colors, motion, labels, scale, "scale-names": scaleNames };
 const gates = { comments, suppressions };
@@ -35,12 +34,12 @@ async function checkGates(ctx: RunCtx, rules: readonly GateKey[]): Promise<Findi
   const exempt = exemption(ctx.options.exempt, ctx.cwd);
   const changed = ctx.options.since !== undefined ? changedSince(ctx.options.since, ctx.cwd) : null;
   const accept = (file: string): boolean => commentExtensions.test(file);
-  const files = (await collect(ctx.roots, accept, ctx.cwd)).filter((file) => accept(file) && !exempt(file) && (changed === null || changed.has(file)));
+  const files = (await collect(ctx.roots, accept, ctx.cwd)).filter((file) => accept(file) && (changed === null || changed.has(file)));
   const findings: Finding[] = [];
   for (const file of files) {
     const source = await readFile(file, "utf8");
     const context = { previous: ctx.options.since !== undefined ? sourceAt(ctx.options.since, file) : undefined, bin: source.startsWith("#!") && isBin(file) };
-    for (const rule of rules) findings.push(...gates[rule](file, source, context));
+    for (const rule of rules) if (!exempt(file, rule)) findings.push(...gates[rule](file, source, context));
   }
   return findings;
 }
@@ -69,10 +68,9 @@ async function checkBrand(ctx: RunCtx, requested: readonly Rule[]): Promise<Find
   const classCtx = requested.includes("classes") ? await prepareClasses(files, ctx) : null;
   const findings: Finding[] = [];
   for (const file of files) {
-    if (exempt(file)) continue;
     const source = await readFile(file, "utf8");
-    for (const rule of rules) findings.push(...scanners[rule](file, source));
-    if (classCtx !== null) findings.push(...classes(file, source, classCtx.tailwind, classCtx.declared));
+    for (const rule of rules) if (!exempt(file, rule)) findings.push(...scanners[rule](file, source));
+    if (classCtx !== null && !exempt(file, "classes")) findings.push(...classes(file, source, classCtx.tailwind, classCtx.declared));
   }
   return findings;
 }
@@ -81,9 +79,12 @@ export async function checkHtml(dir: string, options: HtmlOptions = {}): Promise
   const cwd = options.cwd ?? process.cwd();
   const rules = new Set((options.rules ?? htmlRules).filter(isHtmlRule));
   const exempt = exemption(options.exempt, cwd);
-  const files = (await collect([dir], (file) => file.endsWith(".html"), cwd)).filter((file) => !exempt(file));
+  const files = await collect([dir], (file) => file.endsWith(".html"), cwd);
   const findings: Finding[] = [];
-  for (const file of files) findings.push(...checkPage(file, await readFile(file, "utf8"), rules));
+  for (const file of files) {
+    const allowed = [...rules].filter((rule) => !exempt(file, rule));
+    if (allowed.length > 0) findings.push(...checkPage(file, await readFile(file, "utf8"), new Set(allowed)));
+  }
   return findings;
 }
 

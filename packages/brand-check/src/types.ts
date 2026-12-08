@@ -2,6 +2,8 @@ export type SourceRule = "colors" | "motion" | "labels" | "scale" | "scale-names
 export type HtmlRule = "above-h1" | "labels"
 export type Rule = SourceRule | HtmlRule
 
+export type Exemption = readonly string[] | ((file: string, rule: Rule) => boolean)
+
 export interface Finding {
   rule: Rule
   file: string
@@ -26,7 +28,7 @@ export interface GateContext {
 
 export interface SourceOptions {
   rules?: readonly Rule[]
-  exempt?: readonly string[] | ((file: string) => boolean)
+  exempt?: Exemption
   cwd?: string
   stylesheet?: string | readonly string[]
   defines?: readonly string[]
@@ -35,6 +37,6 @@ export interface SourceOptions {
 
 export interface HtmlOptions {
   rules?: readonly Rule[]
-  exempt?: readonly string[] | ((file: string) => boolean)
+  exempt?: Exemption
   cwd?: string
 }
