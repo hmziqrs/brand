@@ -48,6 +48,18 @@ describe("discovery", () => {
     expect(findConfigPath(join(root, "repo/src"), root)).toBeNull();
   });
 
+  test("ignores package.json brand keys owned by other tools", async () => {
+    const root = join(dir, "unrelated-brand");
+    mkdirSync(join(root, ".git"), { recursive: true });
+    config(root, "brand.config.json", { scopes: [] });
+    write(root, "string/package.json", JSON.stringify({ brand: "Acme" }));
+    write(root, "object/package.json", JSON.stringify({ brand: { color: "red" } }));
+    for (const name of ["string", "object"]) {
+      const found = await findConfig(join(root, name, "src"), root);
+      expect(found?.path).toBe(join(root, "brand.config.json"));
+    }
+  });
+
   test("finds a package.json brand fallback", async () => {
     const root = join(dir, "pkg-walk");
     mkdirSync(join(root, ".git"), { recursive: true });
@@ -81,6 +93,27 @@ describe("loading", () => {
     const loaded = await loadConfig(file);
     expect(loaded.legacy).toEqual({ exempt: ["src/og/**"], warn: ["labels"], stylesheet: ["src/app.css"] });
     expect(loaded.config).toEqual({});
+  });
+
+  test("a ts config names the Node type-stripping floor", async () => {
+    const root = join(dir, "no-strip");
+    const file = write(root, "brand.config.ts", "export default { scopes: [] };\n");
+    const features = process.features as { typescript: unknown };
+    const original = features.typescript;
+    features.typescript = false;
+    try {
+      const error = await loadConfig(file).catch((caught: unknown) => caught);
+      expect(error).toBeInstanceOf(ConfigError);
+      expect((error as Error).message).toContain("needs Node >=22.18");
+      expect((error as Error).message).toContain("brand.config.mjs");
+    } finally {
+      features.typescript = original;
+    }
+  });
+
+  test("a config must default-export", () => {
+    const file = write(join(dir, "invalid", "named-only"), "brand.config.ts", "export const x = 1;\n");
+    return expect(loadConfig(file)).rejects.toThrow("must export default defineConfig");
   });
 
   test("package.json brand accepts the new shape too", async () => {
@@ -156,12 +189,13 @@ describe("scope resolution", () => {
     expect(scope?.exempt.colors).toEqual(["src/palette.css"]);
   });
 
-  test("hmziq is the default profile and drops classes without a stylesheet", async () => {
+  test("hmziq is the default profile and keeps classes for the runner to gate", async () => {
     const root = join(dir, "profile-default");
     const file = config(root, "brand.config.json", { scopes: [{ paths: ["src"] }] });
     const [scope] = resolveScopes(await loadConfig(file));
-    expect(scope?.rules).toEqual(["colors", "motion", "labels", "scale", "scale-names", "comments", "suppressions", "above-h1"]);
-    expect(scope?.sourceRules).toEqual(["colors", "motion", "labels", "scale", "scale-names", "comments", "suppressions"]);
+    expect(scope?.rules).toEqual(["colors", "motion", "labels", "scale", "scale-names", "classes", "comments", "suppressions", "above-h1"]);
+    expect(scope?.sourceRules).toContain("classes");
+    expect(scope?.classesExplicit).toBe(false);
   });
 
   test("hmziq keeps classes with a stylesheet", async () => {
@@ -254,6 +288,76 @@ describe("check command", () => {
     const out = run(["check"], root);
     expect(out.status).toBe(0);
     expect(out.stdout).toContain("1 warning");
+  });
+
+  test("--rules narrows each scope instead of replacing its rules", () => {
+    const root = join(dir, "cli-narrow");
+    write(root, "src/a.astro", '<span class="font-mono uppercase text-green-500">x</span>\n');
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["labels", "colors"] }] });
+    const colors = run(["check", "--rules", "colors"], root);
+    expect(colors.status).toBe(1);
+    expect(colors.stdout).toContain("colors");
+    expect(colors.stdout).not.toContain("labels");
+    const labels = run(["check", "--rules", "labels"], root);
+    expect(labels.status).toBe(1);
+    expect(labels.stdout).toContain("labels");
+    expect(labels.stdout).not.toContain("colors");
+  });
+
+  test("--rules that no scope enables reports nothing", () => {
+    const root = join(dir, "cli-narrow-empty");
+    write(root, "src/a.astro", label);
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["labels"] }] });
+    const out = run(["check", "--rules", "colors"], root);
+    expect(out.status).toBe(0);
+    expect(out.stdout).toContain("no scope rules match");
+    expect(out.stdout).not.toContain("labels");
+  });
+
+  test("--stylesheet only feeds the classes rule", () => {
+    const root = join(dir, "cli-sheet");
+    write(root, "src/a.astro", '<span class="text-green-500">x</span>\n');
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["colors"] }] });
+    const out = run(["check", "--stylesheet", join(root, "missing.css")], root);
+    expect(out.status).toBe(1);
+    expect(out.stdout).toContain("colors");
+    expect(out.stderr).not.toContain("Tailwind");
+  });
+
+  test("explicit paths run the owning scopes with their exemptions", () => {
+    const root = join(dir, "cli-paths");
+    write(root, "src/stock/a.css", ".a { color: #ffffff; }\n");
+    write(root, "src/keep/b.css", ".b { color: #ffffff; }\n");
+    config(root, "brand.config.json", {
+      scopes: [{ name: "web", paths: ["src"], rules: ["colors"], exempt: { colors: ["src/stock/**"] } }],
+    });
+    const all = run(["check", "src"], root);
+    expect(all.status).toBe(1);
+    expect(all.stdout).toContain("src/keep/b.css");
+    expect(all.stdout).not.toContain("src/stock/a.css");
+    expect(run(["check", "src/stock"], root).status).toBe(0);
+    const file = run(["check", "src/keep/b.css"], root);
+    expect(file.status).toBe(1);
+    expect(file.stdout).toContain("src/keep/b.css");
+  });
+
+  test("explicit paths outside every scope are rejected", () => {
+    const root = join(dir, "cli-paths-outside");
+    write(root, "src/a.css", ".a { color: #ffffff; }\n");
+    write(root, "other/b.css", ".b { color: #ffffff; }\n");
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["colors"] }] });
+    const out = run(["check", "other"], root);
+    expect(out.status).toBe(2);
+    expect(out.stderr).toContain("no scope");
+  });
+
+  test("scope mode names a scope whose classes are skipped", () => {
+    const root = join(dir, "cli-skip-classes");
+    write(root, "src/a.ts", "export const a = 1;\n");
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], profile: "hmziq" }] });
+    const out = run(["check"], root);
+    expect(out.status).toBe(0);
+    expect(out.stderr).toContain('classes skipped in scope "web"');
   });
 
   test("explicit classes without a stylesheet is a usage error", () => {
