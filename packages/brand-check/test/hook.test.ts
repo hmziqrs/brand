@@ -84,6 +84,19 @@ describe("hook", () => {
     expect(existsSync(marker)).toBe(true);
   });
 
+  test("reports oxlint and brand findings from one edit together", () => {
+    const root = repo("both");
+    config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
+    write(root, "src/bad.ts", "// note\nexport const value: any = 1;\n");
+    const bin = write(root, "node_modules/.bin/oxlint", '#!/bin/sh\necho "fake oxlint ran" >&2\nexit 1\n');
+    chmodSync(bin, 0o755);
+    const out = hook(root, edited(join(root, "src/bad.ts")));
+    expect(out.status).toBe(2);
+    expect(out.stderr).toContain("fake oxlint ran");
+    expect(out.stderr).toContain("comments");
+    expect(out.stderr).toContain("note");
+  });
+
   test("reports only comments added since HEAD in a legacy file", () => {
     const root = repo("legacy");
     config(root, { scopes: [{ paths: ["src"], rules: ["comments", "suppressions"] }] });

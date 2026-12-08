@@ -68,19 +68,18 @@ function findOxlint(start: string): string | null {
   }
 }
 
-function oxlint(file: string, cwd: string): boolean {
+function oxlint(file: string, cwd: string): string | null {
   const bin = findOxlint(dirname(file));
-  if (bin === null) return true;
+  if (bin === null) return null;
   const result = spawnSync(bin, ["--deny-warnings", "--report-unused-disable-directives-severity=error", file], {
     cwd,
     encoding: "utf8",
     shell: process.platform === "win32",
   });
-  if (result.status === 0) return true;
+  if (result.status === 0) return null;
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
   const reason = result.error?.message ?? output;
-  console.error(`oxlint failed on ${file}${reason ? `:\n${reason}` : ""}`);
-  return false;
+  return `oxlint failed on ${file}${reason ? `:\n${reason}` : ""}`;
 }
 
 function gitHas(dir: string, rev: string): boolean {
@@ -111,14 +110,14 @@ const parseCli = (argv: string[]) =>
     },
   });
 
-type Report = { file: string; dir: string; findings: readonly Finding[]; failed?: boolean };
+type Report = { file: string; dir: string; findings: readonly Finding[]; oxlint?: string };
 
 async function checkFile(file: string, since: string | undefined): Promise<Report | null> {
   const loaded: LoadedConfig | null = await findConfig(file);
   if (loaded === null) return null;
   const owners = resolveScopes(loaded).filter((scope) => scope.paths.some((path) => under(path, file)));
   if (owners.length === 0) return null;
-  if (lintFile.test(file) && !oxlint(file, loaded.dir)) return { file, dir: loaded.dir, findings: [], failed: true };
+  const failure = lintFile.test(file) ? oxlint(file, loaded.dir) : null;
   const findings: Finding[] = [];
   for (const scope of owners) {
     const rules = applicable(scope, file);
@@ -134,24 +133,28 @@ async function checkFile(file: string, since: string | undefined): Promise<Repor
       })),
     );
   }
-  return { file, dir: loaded.dir, findings };
+  return { file, dir: loaded.dir, findings, ...(failure !== null ? { oxlint: failure } : {}) };
 }
 
 function report(reports: readonly Report[]): number {
   const seen = new Set<string>();
   let failed = false;
   for (const item of reports) {
-    if (item.failed) failed = true;
+    if (item.oxlint !== undefined) failed = true;
     const findings = item.findings.filter((finding) => {
       const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
-    if (findings.length === 0) continue;
+    if (findings.length === 0) {
+      if (item.oxlint !== undefined) console.error(item.oxlint);
+      continue;
+    }
     failed = true;
     const rel = relative(item.dir, item.file);
     const shown = rel !== "" && !rel.startsWith("..") ? rel : item.file;
+    if (item.oxlint !== undefined) console.error(item.oxlint);
     console.error(`Brand check failed on ${shown} (fix these; the gates in bun run lint fail on them too):`);
     for (const finding of findings) console.error(`  ${finding.line ?? 0}  ${finding.rule}  ${finding.snippet}  (${finding.message})`);
   }
