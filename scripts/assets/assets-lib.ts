@@ -64,7 +64,6 @@ const baseInputs: string[] = [
   "packages/brand-core/shader-textures/carbon-twill-480.webp",
   "scripts/assets/assets-lib.ts",
   "scripts/assets/render-assets.ts",
-  "bun.lock",
 ]
 const baseInputDirs: string[] = [
   "packages/brand-core/src/motion",
@@ -123,7 +122,7 @@ export const manifestPath = (target: Target): string => join(exportsDir(target),
 export const rendererVersions: Record<string, string> = (() => {
   const require = createRequire(join(root, "package.json"))
   const at = (name: string): string => (JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")) as { version: string }).version
-  return { "@resvg/resvg-js": at("@resvg/resvg-js"), "opentype.js": at("opentype.js"), "png-to-ico": at("png-to-ico") }
+  return { "@resvg/resvg-js": at("@resvg/resvg-js"), "opentype.js": at("opentype.js"), "png-to-ico": at("png-to-ico"), pngjs: at("pngjs") }
 })()
 
 function* walk(dir: string): Generator<string> {
