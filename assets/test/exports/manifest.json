@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "695d3f6999157641271f29551cc684827a9ec246e01893fdaa2c6aeb3c3876d2",
+  "digest": "dcd9b3c37f72522ee5cbc8e70402be640c159a7f736254d64e0e4cdaf5a49d45",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -148,7 +148,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/emblem.ts",
-      "sha256": "1ea789562b998de852d408e1424ab1e8a7fe7327880909f6d3481c62fa2535af"
+      "sha256": "f382e65e7b47ec2ca38eeb93cd7bac807b011f796aed762da224e9ecd7c251e1"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/helix.ts",

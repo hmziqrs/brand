@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "f45f6ec9923552ca64717890fcb0adc7515b940352a51b95b37c1ab40e091265",
+  "digest": "ec0fbcd32a97036b9f0b5b7b3b3fa043dfb818c13ebf56b2cf87ef9e183d585f",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -249,7 +249,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/emblem.ts",
-      "sha256": "1ea789562b998de852d408e1424ab1e8a7fe7327880909f6d3481c62fa2535af"
+      "sha256": "f382e65e7b47ec2ca38eeb93cd7bac807b011f796aed762da224e9ecd7c251e1"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/helix.ts",

@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "324c219167d10dbae358fdcb47cc45932c74d8b97815890444d140972a8b4863",
+  "digest": "0e4f13a84078a040669c00e32c73d293dce09fdb00197b160fc28a9cf80de0c6",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -194,7 +194,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/emblem.ts",
-      "sha256": "1ea789562b998de852d408e1424ab1e8a7fe7327880909f6d3481c62fa2535af"
+      "sha256": "f382e65e7b47ec2ca38eeb93cd7bac807b011f796aed762da224e9ecd7c251e1"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/helix.ts",

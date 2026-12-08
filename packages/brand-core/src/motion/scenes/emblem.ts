@@ -72,21 +72,31 @@ function star() {
   const gem = lit("accent", 1, 0.35)
   gem.flatShading = true
   group.add(shadow(new Mesh(facetedStar(1, 0.44, 0.34), gem)))
-  const glint = cream(0.3)
-  glint.flatShading = true
-  const sparkles = [
+  group.userData.sparkles = scatter(group, [
     { x: 0.95, y: 0.74, z: 0.2, s: 0.3 },
     { x: -1, y: 0.42, z: -0.1, s: 0.2 },
     { x: 0.8, y: -0.78, z: 0.3, s: 0.17 },
-  ].map(({ x, y, z, s }, i) => {
+  ])
+  return group
+}
+
+function scatter(group: Group, spots: { x: number; y: number; z: number; s: number }[]) {
+  const glint = cream(0.3)
+  glint.flatShading = true
+  return spots.map(({ x, y, z, s }, i) => {
     const mesh = new Mesh(facetedStar(s, s * 0.28, s * 0.3, 4), glint)
     mesh.position.set(x, y, z)
     mesh.userData.phase = i * 1.3
     group.add(mesh)
     return mesh
   })
-  group.userData.sparkles = sparkles
-  return group
+}
+
+function glowing(material: MeshStandardMaterial, strength: number) {
+  return (mesh: Mesh) => {
+    mesh.onBeforeRender = () => material.emissive.copy(material.color).multiplyScalar(strength)
+    return mesh
+  }
 }
 
 function browser(card: Material, bar: Material, text: Material) {
@@ -167,10 +177,16 @@ function hourglass() {
   stone.opacity = 0.55
   const body = new Mesh(new LatheGeometry(profile, 48), stone)
   glass.add(body)
+  const sandMaterial = lit("accent", 1, 0.45)
+  const glow = glowing(sandMaterial, 0.45)
   for (const y of [-1, 1]) {
     const cap = shadow(new Mesh(new CylinderGeometry(0.6, 0.6, 0.14, 48), frame))
     cap.position.y = y * (BULB + 0.07)
     glass.add(cap)
+    const trim = glow(new Mesh(new TorusGeometry(0.6, 0.022, 10, 64), sandMaterial))
+    trim.rotation.x = Math.PI / 2
+    trim.position.y = y * (BULB + 0.07)
+    glass.add(trim)
   }
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2
@@ -178,24 +194,46 @@ function hourglass() {
     post.position.set(Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5)
     glass.add(post)
   }
-  const sandMaterial = lit("accent", 1, 0.5)
   const height = BULB * 0.72
   const cone = new ConeGeometry(0.36, height, 40)
   const make = (dir: 1 | -1) => {
-    const mesh = new Mesh(cone, sandMaterial)
+    const mesh = glow(new Mesh(cone, sandMaterial))
     mesh.castShadow = true
     if (dir === 1) mesh.rotation.z = Math.PI
     glass.add(mesh)
     return { mesh, dir }
   }
   const piles = [make(-1), make(1)]
-  const stream = new Mesh(new CylinderGeometry(0.018, 0.018, BULB * 1.1, 8), sandMaterial)
+  const stream = glow(new Mesh(new CylinderGeometry(0.014, 0.014, BULB * 1.1, 8), sandMaterial))
   glass.add(stream)
-  group.userData.hourglass = { glass, piles, stream, height }
+  const grain = new SphereGeometry(0.026, 10, 8)
+  const grains = Array.from({ length: GRAINS }, (_, i) => {
+    const mesh = glow(new Mesh(grain, sandMaterial))
+    mesh.userData.drift = ((i * 7) % 5) / 5 - 0.4
+    glass.add(mesh)
+    return mesh
+  })
+  group.userData.hourglass = { glass, piles, stream, grains, height }
+  group.userData.sparkles = scatter(group, [
+    { x: 0.78, y: 0.62, z: 0.2, s: 0.24 },
+    { x: -0.8, y: 0.12, z: 0.1, s: 0.18 },
+    { x: 0.7, y: -0.6, z: 0.3, s: 0.14 },
+  ])
   return group
 }
 
-type Hourglass = { glass: Group; piles: { mesh: Mesh; dir: 1 | -1 }[]; stream: Mesh; height: number }
+type Hourglass = { glass: Group; piles: { mesh: Mesh; dir: 1 | -1 }[]; stream: Mesh; grains: Mesh[]; height: number }
+
+const GRAINS = 7
+
+function fall(grains: Mesh[], time: number, down: number, running: boolean) {
+  grains.forEach((mesh, i) => {
+    const p = (time * 1.4 + i / grains.length) % 1
+    mesh.visible = running
+    mesh.position.set((mesh.userData.drift as number) * 0.05 * p, down * (0.04 + p * BULB * 0.7), 0)
+    mesh.scale.setScalar(1 - p * 0.5)
+  })
+}
 
 function setPile({ mesh, dir }: { mesh: Mesh; dir: 1 | -1 }, height: number, fill: number, fromBase: boolean) {
   const s = Math.max(0.001, fill)
@@ -238,8 +276,10 @@ function pour(sand: Hourglass, time: number, moving: boolean) {
     const below = pile.dir === down
     setPile(pile, sand.height, below ? flow : 1 - flow, below)
   }
-  sand.stream.visible = flow > 0 && flow < 1 && turn === 0
+  const running = flow > 0 && flow < 0.97 && turn === 0
+  sand.stream.visible = running
   sand.stream.position.y = down * BULB * 0.45
+  fall(sand.grains, time, down, running && moving)
 }
 
 export const emblem: SceneBuilder = ({ scene, host, settings, moving }) => {
