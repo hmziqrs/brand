@@ -4,6 +4,8 @@ import { createRequire } from "node:module"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
+import sharp from "sharp"
+
 import * as testCard from "../../assets/test/source/test-card.ts"
 import * as socialBanners from "../../assets/social/source/banners.ts"
 import * as socialOg from "../../assets/social/source/og.ts"
@@ -122,7 +124,7 @@ export const manifestPath = (target: Target): string => join(exportsDir(target),
 export const rendererVersions: Record<string, string> = (() => {
   const require = createRequire(join(root, "package.json"))
   const at = (name: string): string => (JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")) as { version: string }).version
-  return { "@resvg/resvg-js": at("@resvg/resvg-js"), "opentype.js": at("opentype.js"), "png-to-ico": at("png-to-ico"), pngjs: at("pngjs") }
+  return { "@resvg/resvg-js": at("@resvg/resvg-js"), "opentype.js": at("opentype.js"), "png-to-ico": at("png-to-ico"), pngjs: at("pngjs"), sharp: at("sharp"), libvips: sharp.versions.vips ?? "unknown" }
 })()
 
 function* walk(dir: string): Generator<string> {
