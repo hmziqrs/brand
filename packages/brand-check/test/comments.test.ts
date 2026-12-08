@@ -343,6 +343,30 @@ describe("comments rule", () => {
     expect(comments("a.ts", source, { bin: false })).toEqual([])
   })
 
+  test("allows block why: invariants in css and astro", () => {
+    const css = ["/* why: the fallback keeps old browsers readable */", ".a { color: red; }"].join("\n")
+    const astro = ["<style>", "  /* why: the fallback keeps old browsers readable */", "</style>", "{/* why: the slot lives here */}", "<p>x</p>"].join("\n")
+
+    expect(comments("a.css", css, { bin: false })).toEqual([])
+    expect(comments("a.astro", astro, { bin: false })).toEqual([])
+  })
+
+  test("allows triple-slash reference directives", () => {
+    const source = ['/// <reference types="bun" />', '/// <reference path="./env.d.ts" />', "// plain note"].join("\n")
+
+    expect(comments("a.ts", source, { bin: false }).map((finding) => finding.line)).toEqual([3])
+  })
+
+  test("allows @type jsdoc in plain js files only", () => {
+    const source = ["/** @type {import('./x.js').X} */", "const x = 1"].join("\n")
+
+    expect(comments("a.js", source, { bin: false })).toEqual([])
+    expect(comments("a.mjs", source, { bin: false })).toEqual([])
+    expect(comments("a.cjs", source, { bin: false })).toEqual([])
+    expect(comments("a.ts", source, { bin: false }).map((finding) => finding.line)).toEqual([1])
+    expect(comments("a.tsx", source, { bin: false }).map((finding) => finding.line)).toEqual([1])
+  })
+
   test("flags ordinary comments and malformed invariants", () => {
     const source = [
       "// plain note",
@@ -359,7 +383,6 @@ describe("comments rule", () => {
     expect(comments("a.ts", source, { bin: false }).map((finding) => `${finding.line}:${finding.snippet}`)).toEqual([
       "1:plain note",
       "2:why:no space after the colon",
-      "3:why: block invariant",
       "4:why:",
       "5:@deprecated",
       "7:not jsdoc @deprecated",

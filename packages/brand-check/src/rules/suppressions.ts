@@ -4,7 +4,8 @@ import { lineAt } from "../files.ts"
 import { clip } from "./comments.ts"
 import type { Finding, GateContext } from "../types.ts"
 
-export const message = "suppressions are not honored here: fix the code, or add the path to scripts/brand-scopes.ts"
+export const message =
+  'suppressions are not honored here: fix the code, or exempt the path in your brand config (brand.config.ts or package.json "brand")'
 
 const markers = [
   "brand-check-ignore",
@@ -15,7 +16,6 @@ const markers = [
   "oxlint-disable",
   "oxlint-enable",
   "@ts-ignore",
-  "@ts-expect-error",
   "@ts-nocheck",
   "prettier-ignore",
   "biome-ignore",
@@ -25,6 +25,8 @@ const markers = [
   "v8 ignore",
   "@vite-ignore",
 ]
+const expectError = "@ts-expect-error"
+const described = /@ts-expect-error(?:[ \t]*:[ \t]*|[ \t]+)\S/g
 const markupFile = /\.(?:astro|svelte|html|[jt]sx)$/
 const allowAttribute = /data-brand-allow\s*=/g
 
@@ -39,12 +41,18 @@ function allowLines(file: string, source: string) {
   })
 }
 
+function suppressed(text: string): boolean {
+  if (markers.some((marker) => text.includes(marker))) return true
+  if (!text.includes(expectError)) return false
+  return [...text.matchAll(described)].length !== text.split(expectError).length - 1
+}
+
 export function suppressions(file: string, source: string, context: GateContext): Finding[] {
   const unseen = unseenSince(file, context.previous)
   const found: Finding[] = []
   for (const comment of tokenizeComments(file, source)) {
     const text = normalizeComment(comment.text)
-    if (markers.some((marker) => text.includes(marker)) && unseen(text)) found.push({ rule: "suppressions", file, line: comment.line, message, snippet: clip(text) })
+    if (suppressed(text) && unseen(text)) found.push({ rule: "suppressions", file, line: comment.line, message, snippet: clip(text) })
   }
   const before: Map<string, number> = new Map()
   for (const { text } of context.previous === undefined ? [] : allowLines(file, context.previous)) before.set(text, (before.get(text) ?? 0) + 1)
