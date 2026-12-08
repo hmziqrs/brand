@@ -26,7 +26,7 @@ export default defineConfig({
       },
     },
     {
-      files: ["boilerplates/**/src/**"],
+      files: ["boilerplates/**/src/**", "assets/**/src/**"],
       rules: {
         "no-console": "off",
       },
