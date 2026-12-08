@@ -6,19 +6,24 @@
   "description": "The hmziq brand rules as a check: theme colors only, no movement on hover, no mono or tracked uppercase labels, nothing above a page's h1. Runs on source files and on built HTML.",
   "type": "module",
   "bin": {
-    "brand": "./bin/brand.ts"
+    "hmziq-brand": "./dist/bin/hmziq-brand.js"
   },
   "exports": {
-    ".": "./index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
-    "bin",
-    "src",
-    "index.ts"
+    "dist",
+    "LICENSE"
   ],
   "scripts": {
+    "build": "rm -rf dist && tsup",
+    "prepack": "bun run build",
     "test": "bun test",
+    "test:dist": "bun run build && node dist/bin/hmziq-brand.js --help",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
@@ -26,7 +31,8 @@
     "picomatch": "^4.0.2"
   },
   "devDependencies": {
-    "@types/picomatch": "^4.0.0"
+    "@types/picomatch": "^4.0.0",
+    "tsup": "8.5.1"
   },
   "engines": {
     "node": ">=22.12"

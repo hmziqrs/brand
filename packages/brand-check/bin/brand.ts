@@ -1,11 +1,10 @@
-#!/usr/bin/env bun
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parseArgs } from "node:util";
 import { allRules, checkHtml, checkSource, htmlRules, MissingRootError, optInRules, sourceRules } from "../index.ts";
 import type { Finding, HtmlRule, Rule, SourceRule } from "../index.ts";
 
-const usage = `Usage: brand check [paths...] [options]
+const usage = `Usage: hmziq-brand check [paths...] [options]
 
 Checks the hmziq brand rules.
   Source rules (${sourceRules.join(", ")}) run on the given paths, default ./src.
