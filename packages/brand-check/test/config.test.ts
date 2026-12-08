@@ -171,6 +171,7 @@ describe("scope resolution", () => {
       theme: ["src/palette.css"],
       scopes: [{ name: "web", paths: ["apps/web/src"], html: "apps/web/dist", stylesheet: "apps/web/src/app.css", defines: ["packages/ui"], profile: "core" }],
     });
+    write(root, "apps/web/src/app.css", "@import \"tailwindcss\";\n");
     const loaded = await loadConfig(file);
     const [scope] = resolveScopes(loaded);
     expect(scope).toMatchObject({
@@ -212,6 +213,7 @@ describe("scope resolution", () => {
   test("hmziq keeps classes with a stylesheet", async () => {
     const root = join(dir, "profile-classes");
     const file = config(root, "brand.config.json", { scopes: [{ paths: ["src"], stylesheet: "src/app.css" }] });
+    write(root, "src/app.css", "@import \"tailwindcss\";\n");
     const [scope] = resolveScopes(await loadConfig(file));
     expect(scope?.sourceRules).toContain("classes");
   });
@@ -401,6 +403,16 @@ describe("check command", () => {
     const out = run(["check"], root);
     expect(out.status).toBe(0);
     expect(out.stderr).toContain('classes skipped in scope "web"');
+  });
+
+  test("a missing stylesheet is a one-line config error", () => {
+    const root = join(dir, "cli-missing-sheet");
+    write(root, "src/a.astro", '<div class="bg-muted">x</div>\n');
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["classes"], stylesheet: "src/nope.css" }] });
+    const out = run(["check"], root);
+    expect(out.status).toBe(2);
+    expect(out.stderr).toContain("scopes[0].stylesheet does not exist");
+    expect(out.stderr.trim().split("\n")).toHaveLength(1);
   });
 
   test("explicit classes without a stylesheet is a usage error", () => {
