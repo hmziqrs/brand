@@ -2,7 +2,6 @@
 	import type { ReleaseHeadProps } from "@hmziq/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";
-	import Kicker from "$brand/blocks/site/kicker.svelte";
 	import KindTag from "./kind-tag.svelte";
 	import type { Release } from "./types.js";
 
@@ -20,7 +19,7 @@
 	{:else}
 		<h3 class="text-lg font-medium tabular-nums">v{release.v}</h3>
 	{/if}
-	<Kicker>{#if longDate}<time datetime={dateTime(release.date)}>{dateLabel(release.date)}</time>{:else}{release.date}{/if}</Kicker>
+	<span class="text-sm text-muted-foreground">{#if longDate}<time datetime={dateTime(release.date)}>{dateLabel(release.date)}</time>{:else}{release.date}{/if}</span>
 	<span class="inline-flex flex-wrap gap-2">
 		{#each release.groups as [kind, items] (kind)}
 			<KindTag {kind} count={items.length} />

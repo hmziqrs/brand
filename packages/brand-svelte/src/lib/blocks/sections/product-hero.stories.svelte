@@ -6,7 +6,6 @@
 	import ProductHero from './product-hero.svelte'
 	import { Button } from '$brand/ui/button/index.js'
 	import BrandIcon from '$brand/components/brand-icon.svelte'
-	import Tag from '$brand/components/tag.svelte'
 	import Glass from '$brand/components/glass.svelte'
 	import MaterialWash from '$brand/components/material-wash.svelte'
 	import ProductWindow from '$brand/components/product-window.svelte'
@@ -53,7 +52,6 @@ pub fn view(users: &Query<Vec<User>>) -> impl IntoElement {
 		install="cargo add example-query"
 		actions={buttons}
 	>
-		{#snippet eyebrow()}<Tag tone="orange" marker>Async state</Tag>{/snippet}
 		{#snippet stage()}<MaterialWash preset="chalk-dunes" />{/snippet}
 		{#snippet visual()}
 			<ProductWindow chrome={false}><CodeLines {code} class="min-h-[23rem]" /></ProductWindow>
@@ -69,9 +67,6 @@ pub fn view(users: &Query<Vec<User>>) -> impl IntoElement {
 		install="git clone https://example.com/starter.git"
 		installLabel="Clone it"
 	>
-		{#snippet eyebrow()}
-			<a href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange">New</Tag>v0.3.0 released<ArrowRight class="lucide size-4" /></a>
-		{/snippet}
 		{#snippet actions()}
 			<Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
 			<Button href="#" size="lg" variant="outline">Read the docs</Button>

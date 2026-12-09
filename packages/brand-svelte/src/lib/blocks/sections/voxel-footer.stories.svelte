@@ -17,7 +17,7 @@
 		href="#"
 		tagline="One repo for the whole desktop app. Run it, then start deleting what you don’t need."
 		columns={footerColumns}
-		eyebrow="Release 0.3.0 · signed updates"
+
 		cta={{ title: 'Start with the whole app.', primary: { label: 'Get started', href: '#' }, secondary: { label: 'Read the docs', href: '#' } }}
 		command="git clone https://example.com/starter.git"
 		socials={footerSocials}

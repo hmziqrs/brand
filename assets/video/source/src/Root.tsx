@@ -15,7 +15,7 @@ export const RemotionRoot = () => (
   <>
     <Composition id="intro" component={Intro} durationInFrames={5 * fps} {...wide} />
     <Composition id="outro" component={Outro} durationInFrames={10 * fps} {...wide} />
-    <Still id="thumbnail" component={Thumbnail} width={3840} height={2160} defaultProps={{ kicker: "the hmziq brand", title: "One kit, every site", name: "hmziq" }} />
+    <Still id="thumbnail" component={Thumbnail} width={3840} height={2160} defaultProps={{ title: "One kit, every site", name: "hmziq" }} />
     {loops.map((loop) => (
       <Composition
         key={loop.preset}

@@ -1,18 +1,16 @@
 ---
 import type { ExperienceRailProps } from "@hmziq/brand-core/props";
-import { type } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 
 interface Props extends ExperienceRailProps {
   class?: string;
 }
 
-const { roles, kicker, class: className } = Astro.props;
+const { roles, class: className } = Astro.props;
 ---
 
 <div data-slot="experience-rail" class={className}>
-  {kicker && <p class={type.label}>{kicker}</p>}
-  <ol class={cn("relative grid gap-x-8 gap-y-12 overflow-hidden sm:grid-cols-2 xl:grid-cols-3", kicker && "mt-8")}>
+  <ol class="relative grid gap-x-8 gap-y-12 overflow-hidden sm:grid-cols-2 xl:grid-cols-3">
     {
       roles.map((r) => (
         <li class="relative min-w-0 pt-8">

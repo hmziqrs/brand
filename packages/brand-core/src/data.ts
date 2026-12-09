@@ -14,10 +14,8 @@ export type BookStep = {
 };
 
 export type BookStepsData = {
-	kicker: string;
 	title: string;
 	accent?: string;
-	eyebrow: string;
 	seed: string;
 	back: { title: string; body: string };
 	steps: BookStep[];
@@ -160,7 +158,7 @@ export type ProjectRow = {
 	name: string;
 	symbol: string;
 	preset: string;
-	kicker: string;
+	category: string;
 	title: string;
 	body: string;
 	facts: string[];
@@ -188,7 +186,6 @@ export type ContactPerson = { name: string; role: string; years: string; cv: str
 export type Commitment = { n: string; title: string; body: string; emblem?: EmblemShape };
 
 export type CommitmentsData = {
-	kicker: string;
 	title: string;
 	seed: string;
 	items: Commitment[];
@@ -204,8 +201,8 @@ export type ContactDirectData = {
 	person: ContactPerson;
 	channels: ChannelData[];
 	how: BookStepsData;
-	facts: { kicker: string; seed: string; items: { value: string; label: string; oxide?: boolean }[] };
-	faq: PricingFaqData & { kicker: string };
+	facts: { seed: string; items: { value: string; label: string; oxide?: boolean }[] };
+	faq: PricingFaqData;
 };
 
 export type AboutEssayData = {
@@ -213,20 +210,17 @@ export type AboutEssayData = {
 	accent: string;
 	lede: string;
 	believe: {
-		kicker: string;
 		title: string;
 		lead: { before: string; hit: string; after: string };
 		paragraphs: string[];
 	};
 	commitments: CommitmentsData;
-	stack: { kicker: string; title: string; aside: string; foot: string; items: StackDiscipline[] };
+	stack: { title: string; aside: string; foot: string; items: StackDiscipline[] };
 	who: {
-		kicker: string;
 		title: string;
 		body: string;
 		bio: string;
 		links: { work: string; cv: string };
-		rail: { kicker: string };
 		roles: ExperienceRole[];
 	};
 	person: ContactPerson;

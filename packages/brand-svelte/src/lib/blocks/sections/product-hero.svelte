@@ -10,7 +10,6 @@
 		title,
 		accent,
 		lede,
-		eyebrow,
 		actions,
 		install,
 		installLabel,
@@ -20,7 +19,6 @@
 		stage,
 		class: className,
 	}: ProductHeroProps & {
-		eyebrow?: Snippet;
 		actions?: Snippet;
 		note?: Snippet;
 		visual?: Snippet;
@@ -56,7 +54,6 @@
 				class={cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display")}
 			/>
 			<p class={cn("mt-8 text-lede text-pretty text-foreground/90", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]")}>{lede}</p>
-			{#if eyebrow}<div class={cn("mt-6", centered && "flex justify-center")}>{@render eyebrow()}</div>{/if}
 			{#if actions}<div class={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>{@render actions()}</div>{/if}
 			{#if install}
 				<div class={cn("mt-8 w-full max-w-[30rem]", centered && "mx-auto")}>

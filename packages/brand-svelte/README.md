@@ -245,9 +245,8 @@ row) and `FooterSocials` (logo icon links), and the fields `PixelName`,
 framework-free halves live in `@hmziq/brand-core/motion/*` too.
 
 Feature sections (also in the Astro kit), the parts between a hero and a
-footer, each on the wide Container: `SectionHead` (a small primary-colored kicker, a big
-title with an optional oxide phrase and a lede; split, stack or center, lg or
-the md head of a part), `StepsSection` (numbered `StepCards`, each step's demo
+footer, each on the wide Container: `SectionHead` (a big title with an optional oxide phrase and a lede;
+split, stack or center, lg or the md head of a part), `StepsSection` (numbered `StepCards`, each step's demo
 a snippet), `PictureSection` (a `PictureGrid` of `PictureCard`s: one card
 anatomy, a `LineArt` drawing that follows the cursor with a Tag on it, then the
 title, dek and meta; optional filter pills), `SurfaceBento` (four
@@ -278,7 +277,7 @@ related posts) and `BlogIndex` (a product's blog: `PageIntro`, `SearchBox`
 and toned `TopicChips` over the `PostList`). A post's picture is one of
 `LineArt`'s eight post drawings (laptop, request, modules, plan, queue, tools,
 pipeline, endpoints), which keep a 1.25px line at any size; a post card is a
-`PictureCard` with a `head` snippet (the post's `PostMeta`, a kicker), at md,
+`PictureCard` with a `head` snippet (the post's `PostMeta`), at md,
 lg or xl, xl split beside its drawing, and a post without a drawing gets the
 same card wearing the thin ring itself. The contents links are plain `#id`
 links; an app whose router owns the hash catches them itself.

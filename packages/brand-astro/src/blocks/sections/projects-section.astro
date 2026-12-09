@@ -9,12 +9,12 @@ interface Props extends ProjectsSectionProps {
   class?: string;
 }
 
-const { kicker, title, accent, lede, projects, href = "#", class: className } = Astro.props;
+const { title, accent, lede, projects, href = "#", class: className } = Astro.props;
 ---
 
 <section data-slot="projects-section" class={cn("py-24 sm:py-32", className)}>
   <Container size="wide">
-    <SectionHead kicker={kicker} title={title} accent={accent} lede={lede}>
+    <SectionHead title={title} accent={accent} lede={lede}>
       {Astro.slots.has("actions") && <slot name="actions" slot="aside" />}
     </SectionHead>
     <ProjectRows projects={projects} href={href} class="mt-12 md:mt-16" />

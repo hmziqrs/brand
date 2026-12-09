@@ -45,7 +45,6 @@ const stage = Astro.slots.has("stage");
         class={cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display")}
       />
       <p class={cn("mt-8 text-lede text-pretty text-foreground/90", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]")}>{lede}</p>
-      {Astro.slots.has("eyebrow") && <div class={cn("mt-6", centered && "flex justify-center")}><slot name="eyebrow" /></div>}
       {Astro.slots.has("actions") && <div class={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}><slot name="actions" /></div>}
       {
         install && (

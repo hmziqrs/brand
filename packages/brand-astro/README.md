@@ -167,7 +167,7 @@ Each piece sits on one layer, and the layer says what it may render:
 | Tokens and logic | `@hmziq/brand-core` | class recipes, data, pure helpers | render |
 | Primitives | small `components/` and `blocks/site/` pieces | spread rest, set `data-slot` | render an h1/h2 or a Container, read the site config (except ThemedImage and SocialIcon for `site.link`) |
 | Pieces | `components/`, `blocks/content/` | read the site config for defaults, render an h3 or the `as` level | render a Container or an h1, fix their own width |
-| Sections | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, put anything before their heading (only SectionHead's `kicker` over an h2) |
+| Sections | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, put anything before their heading |
 | Templates | SitePage, PostArticle, LegalDocument, NotFoundPage, ReleaseTimelinePage, MagazineIndex, BlogIndex, FaqPage | compose sections, one title section first | render a Container directly, put a slot before the title |
 | Shell | SiteLayout | html, head, NavBar, main rhythm, footer, dev check | set type |
 

@@ -32,7 +32,7 @@ the 3D scenes.
 | `/credit` | The kit's credit line: `CREDIT_LABEL`, `KIT_URL`, `resolveCredit` |
 | `/presets/hmziq` | The kit maker's identity as an opt-in preset: `hmziq`, `hmziqSites`, `hmziqMaterial`. Only for hmziq's own sites |
 | `/vocabulary` | The types every piece speaks: `Picture`, `Link`, `NavItem`, `NavCta`, `FooterColumn`, `Social`, `Author`, `Newsletter`, `PostItem`, `TocItem`, `Channel`, `Width`, `Layout`, `Side`, `HeadingLevel`, `CategoryTone` |
-| `/recipes` | Class strings: `type` (display, title, headline, section, band, item, lede, body, small, label, kicker, number), `focusRing`, `measure`, `rail`, `iconSize` |
+| `/recipes` | Class strings: `type` (display, title, headline, section, band, item, lede, body, small, label, number), `focusRing`, `measure`, `rail`, `iconSize` |
 | `/social` | The social registry: `socialPlatforms`, `platformOf`, `socialIcon`, `socialLabel`, `shareHref`, `shareOrder` |
 | `/theme` | The theme runtime: `themeInitScript`, `getTheme`, `setTheme`, `toggleTheme`, `onThemeChange` |
 | `/page` | The page lifecycle: `onPage(setup)` and `mountEach(selector, mount)` |

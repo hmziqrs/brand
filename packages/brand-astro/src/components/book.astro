@@ -7,7 +7,7 @@ interface Props extends BookProps {
   class?: string;
 }
 
-const { title, eyebrow, note, tone = "oxide", depth = 11, rest = [5, 28], turned = false, label = "Turn the book over", class: className } = Astro.props;
+const { title, note, tone = "oxide", depth = 11, rest = [5, 28], turned = false, label = "Turn the book over", class: className } = Astro.props;
 
 const face = { oxide: "band-orange", ink: "dark", paper: "light" }[tone];
 const faceData = tone === "oxide" ? undefined : tone;
@@ -41,8 +41,7 @@ const hasArt = Astro.slots.has("art");
       <span aria-hidden="true" data-part="hinge" class="absolute inset-y-0 left-0 block w-[4%]"></span>
       <span aria-hidden="true" data-part="gloss" class="absolute inset-0 block opacity-70"></span>
       <span class="relative flex h-full flex-col">
-        {eyebrow && <span class="block text-[max(0.6rem,4cqw)] leading-none font-medium">{eyebrow}</span>}
-        <span class="mt-[14%] block text-[max(1rem,10cqw)] font-medium text-balance">{title}</span>
+        <span class="block text-[max(1rem,10cqw)] font-medium text-balance">{title}</span>
         {hasArt && <span class="mt-auto block"><slot name="art" /></span>}
         {note && <span class={cn("block text-[max(0.55rem,3.4cqw)] opacity-80", hasArt ? "mt-[8%]" : "mt-auto")}>{note}</span>}
       </span>

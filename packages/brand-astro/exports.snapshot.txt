@@ -86,7 +86,6 @@
 @hmziq/brand-astro/blocks/site/hero-notes.astro
 @hmziq/brand-astro/blocks/site/hero-title.astro
 @hmziq/brand-astro/blocks/site/hero.astro
-@hmziq/brand-astro/blocks/site/kicker.astro
 @hmziq/brand-astro/blocks/site/link-bar.astro
 @hmziq/brand-astro/blocks/site/outline-card.astro
 @hmziq/brand-astro/blocks/site/page-intro.astro

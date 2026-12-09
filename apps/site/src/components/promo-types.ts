@@ -29,7 +29,7 @@ export interface PromoSpecimen {
 
 export interface PromoFeedItem {
   id: string;
-  eyebrow: string;
+  label: string;
   title: string;
   headline?: {
     lead: string;
@@ -51,7 +51,7 @@ export interface PromoFeedItem {
   slotCopy?: Record<
     string,
     {
-      eyebrow?: string;
+      label?: string;
       title?: string;
       description?: string;
       cta?: string;

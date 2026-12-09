@@ -53,7 +53,6 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
       <Container size="wide" class="mt-16 md:mt-24">
         <PictureCard title={start.title} summary={start.summary} image={start.cover} art={start.art} href={start.href} as="h2" size="xl" layout="split" more={site.strings.post.read} loading="eager">
           <Fragment slot="head">
-            <span class={recipes.type.kicker}>{words.startHere}</span>
             <PostMeta post={start} tone={tone} link={false} />
           </Fragment>
         </PictureCard>

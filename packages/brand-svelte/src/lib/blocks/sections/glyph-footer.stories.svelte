@@ -17,7 +17,7 @@
 		href="#"
 		tagline="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them."
 		columns={footerColumns}
-		eyebrow="example labs · a new experiment most weeks"
+
 		socials={footerSocials}
 		legal="© 2026 example · Code MIT unless a repo says otherwise"
 	/>

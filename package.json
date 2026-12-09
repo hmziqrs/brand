@@ -30,6 +30,7 @@
     "check:classes": "bun scripts/lint-brand.ts classes",
     "check:comments": "bun scripts/lint-brand.ts comments",
     "check:conventions": "bun scripts/lint-brand.ts conventions",
+    "check:naming": "bun scripts/lint-brand.ts naming",
     "check:exports": "bun scripts/check-exports.ts",
     "check:fresh-package": "bun scripts/check-fresh-package.ts",
     "check:neutral": "bun scripts/check-neutral.ts",

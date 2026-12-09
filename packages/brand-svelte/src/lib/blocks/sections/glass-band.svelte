@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
 	import type { GlassBandProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
@@ -11,7 +10,6 @@
 	let {
 		preset = "etched-silk",
 		align = "right",
-		kicker,
 		title,
 		lede,
 		points,
@@ -45,8 +43,7 @@
 	<div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_55%,transparent),transparent_22%,transparent_78%,color-mix(in_oklab,var(--background)_70%,transparent))]"></div>
 	<Container size="wide" class={cn("flex py-24", align === "right" ? "justify-end" : "justify-start")}>
 		<Glass variant="frost" grain class="w-full max-w-[560px] rounded-card p-8 sm:p-12">
-			{#if kicker}<p class={type.kicker}>{kicker}</p>{/if}
-			{#if title}<h3 class={cn("text-headline font-medium text-balance", kicker && "mt-4")}>{title}</h3>{/if}
+			{#if title}<h3 class="text-headline font-medium text-balance">{title}</h3>{/if}
 			{#if lede}<p class="mt-6 text-xl text-foreground">{lede}</p>{/if}
 			{#if points?.length}
 				<ul class="mt-8 space-y-3 text-lg text-foreground">

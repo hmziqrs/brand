@@ -7,7 +7,7 @@ import type { SectionHeadProps } from "@hmziq/brand-core/props";
 
 type Props = Root<"div", SectionHeadProps>;
 
-const { kicker, title, accent, lede, size = "lg", layout = "split", as, id, more, titleClass, class: className, ...rest } = Astro.props;
+const { title, accent, lede, size = "lg", layout = "split", as, id, more, titleClass, class: className, ...rest } = Astro.props;
 const at = accent ? title.indexOf(accent) : -1;
 const parts = !accent || at < 0 ? { lead: title, hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
 const Heading = as ?? (size === "lg" ? "h2" : "h3");
@@ -27,7 +27,6 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
   {...rest}
 >
   <div class={cn("flex min-w-0 flex-col gap-4", layout === "center" && "items-center")}>
-    {kicker && <p class={recipes.type.kicker}>{kicker}</p>}
     <Heading
       id={id}
       class={cn(size === "lg" ? recipes.type.section : "text-xl font-medium text-balance", layout === "center" && "max-w-[18ch]", titleClass)}

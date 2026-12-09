@@ -29,7 +29,6 @@
 />
 
 <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} lede={landing.hero.lede} install={site.install}>
-	{#snippet eyebrow()}<Tag tone="orange" marker>{landing.hero.eyebrow}</Tag>{/snippet}
 	{#snippet actions()}
 		<Button href="/docs/installation" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
 		<Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>
@@ -59,14 +58,14 @@
 	</div>
 </CatalogSection>
 
-<StepsSection kicker={landing.steps.kicker} title={landing.steps.title} lede={landing.steps.lede} steps={landing.steps.items}>
+<StepsSection title={landing.steps.title} lede={landing.steps.lede} steps={landing.steps.items}>
 	{#snippet actions()}<Button href="/docs/quick-start" size="lg">Quick start<ArrowRight class="lucide" data-icon="inline-end" /></Button>{/snippet}
 	{#snippet demo(i)}<StepDemo {i} />{/snippet}
 </StepsSection>
 
 <section class="pb-24 sm:pb-32">
 	<Container size="wide">
-		<SectionHead layout="center" kicker={landing.closing.kicker} title={landing.closing.title} lede={landing.closing.lede} />
+		<SectionHead layout="center" title={landing.closing.title} lede={landing.closing.lede} />
 		<div class="mt-8 flex flex-wrap justify-center gap-3">
 			<Button href="/docs/installation" size="lg">Read the docs</Button>
 			<Button href="/contact" size="lg" variant="outline">Get in touch</Button>

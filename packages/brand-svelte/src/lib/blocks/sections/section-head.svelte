@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as recipes from "@hmziq/brand-core/recipes";
-	import { focusRing, type } from "@hmziq/brand-core/recipes";
+	import { focusRing } from "@hmziq/brand-core/recipes";
 	import type { SectionHeadProps } from "@hmziq/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
@@ -8,7 +8,6 @@
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 
 	let {
-		kicker,
 		title,
 		accent,
 		lede,
@@ -44,7 +43,6 @@
 	)}
 >
 	<div class={cn("flex min-w-0 flex-col gap-4", layout === "center" && "items-center")}>
-		{#if kicker}<p class={type.kicker}>{kicker}</p>{/if}
 		<svelte:element
 			this={as ?? (size === "lg" ? "h2" : "h3")}
 			{id}

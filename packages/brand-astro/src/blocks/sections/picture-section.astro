@@ -9,12 +9,12 @@ interface Props extends PictureSectionProps {
   class?: string;
 }
 
-const { kicker, title, accent, lede, items, href = "#", filter, class: className } = Astro.props;
+const { title, accent, lede, items, href = "#", filter, class: className } = Astro.props;
 ---
 
 <section data-slot="picture-section" class={cn("py-24 sm:py-32", className)}>
   <Container size="wide">
-    <SectionHead kicker={kicker} title={title} accent={accent} lede={lede}>
+    <SectionHead title={title} accent={accent} lede={lede}>
       {Astro.slots.has("actions") && <slot name="actions" slot="aside" />}
     </SectionHead>
     <PictureGrid items={items} href={href} filter={filter} class="mt-12 md:mt-16" />

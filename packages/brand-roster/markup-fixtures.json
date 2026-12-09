@@ -747,7 +747,6 @@
     },
     "FaqSection": {
       "props": {
-        "kicker": "Questions",
         "faq": {
           "title": "Common questions",
           "lede": "Short answers to what people ask first.",
@@ -841,12 +840,6 @@
       "props": {},
       "slots": {
         "default": "No results yet."
-      }
-    },
-    "Kicker": {
-      "props": {},
-      "slots": {
-        "default": "Updated this week"
       }
     },
     "PostHeader": {
@@ -1713,7 +1706,6 @@
     "MaterialCard": {
       "props": {
         "title": "Copper sweep finish",
-        "eyebrow": "Material",
         "href": "/materials/copper-sweep",
         "named": true
       },
@@ -2003,7 +1995,6 @@
     },
     "SectionHead": {
       "props": {
-        "kicker": "About",
         "title": "How we work",
         "accent": "work",
         "lede": "We keep the process short and the feedback close.",
@@ -2127,7 +2118,6 @@
             "name": "Fieldnotes",
             "symbol": "FN",
             "preset": "chalk-dunes",
-            "kicker": "Notes app",
             "title": "Write it down before it slips.",
             "body": "A quiet notes app for the things you keep meaning to remember.",
             "facts": [
@@ -2147,14 +2137,14 @@
                   "Installed fieldnotes 0.3.1"
                 ]
               ]
-            }
+            },
+            "category": "Notes app"
           },
           {
             "id": "ringsync",
             "name": "Ringsync",
             "symbol": "RS",
             "preset": "turn",
-            "kicker": "Sync tool",
             "title": "Keep two folders the same.",
             "body": "A small tool that copies only what changed.",
             "facts": [
@@ -2165,7 +2155,8 @@
               "kind": "code",
               "title": "sync.rs",
               "code": "fn main() {\n    println!(\"synced\");\n}"
-            }
+            },
+            "category": "Sync tool"
           }
         ],
         "href": "/projects",
@@ -2214,7 +2205,6 @@
     },
     "GlassBand": {
       "props": {
-        "kicker": "Our approach",
         "title": "Plain tools that last",
         "lede": "We make small things, carefully, and keep them working.",
         "points": [
@@ -2516,7 +2506,6 @@
             ]
           }
         ],
-        "eyebrow": "Get in touch",
         "socials": [
           {
             "label": "GitHub",
@@ -2605,7 +2594,6 @@
             ]
           }
         ],
-        "eyebrow": "Start here",
         "cta": {
           "title": "Ready to build something?",
           "primary": {
@@ -2698,7 +2686,6 @@
     },
     "StepsSection": {
       "props": {
-        "kicker": "Process",
         "title": "Three steps to ship",
         "accent": "ship",
         "lede": "A simple path from idea to launch.",
@@ -2723,7 +2710,6 @@
     },
     "PictureSection": {
       "props": {
-        "kicker": "Work",
         "title": "Selected pictures",
         "accent": "pictures",
         "lede": "A few things we made, shown as cards.",
@@ -2752,7 +2738,6 @@
     },
     "SurfaceBento": {
       "props": {
-        "kicker": "Products",
         "title": "Four surfaces, one system",
         "accent": "one system",
         "lede": "Each product has its own surface, built from the same parts.",
@@ -2811,7 +2796,6 @@
     },
     "ProjectsSection": {
       "props": {
-        "kicker": "Projects",
         "title": "Things we built",
         "accent": "built",
         "lede": "A few projects we are proud of.",
@@ -2821,7 +2805,6 @@
             "name": "Alpha",
             "symbol": "AL",
             "preset": "etched-silk",
-            "kicker": "Tool",
             "title": "A small editor for notes",
             "body": "Alpha is a quiet place to write and keep notes in plain text.",
             "facts": [
@@ -2832,14 +2815,14 @@
               "kind": "code",
               "title": "alpha.ts",
               "code": "export const note = \"hello\";"
-            }
+            },
+            "category": "Tool"
           },
           {
             "id": "beta",
             "name": "Beta",
             "symbol": "BE",
             "preset": "folded-foil",
-            "kicker": "Site",
             "title": "A site kit for small teams",
             "body": "Beta is a starter kit that gives a small team a site in an afternoon.",
             "facts": [
@@ -2850,7 +2833,8 @@
               "kind": "code",
               "title": "beta.ts",
               "code": "export const site = \"beta\";"
-            }
+            },
+            "category": "Site"
           }
         ],
         "href": "/projects"
@@ -3292,10 +3276,8 @@
             }
           ],
           "how": {
-            "kicker": "How it works",
             "title": "Three steps",
             "accent": "steps",
-            "eyebrow": "Booking",
             "seed": "book",
             "back": {
               "title": "Back to the start",
@@ -3335,7 +3317,6 @@
             ]
           },
           "facts": {
-            "kicker": "Facts",
             "seed": "facts",
             "items": [
               {
@@ -3350,7 +3331,6 @@
             ]
           },
           "faq": {
-            "kicker": "Questions",
             "title": "Common questions",
             "lede": "Short answers to what people ask first.",
             "items": [
@@ -3374,7 +3354,6 @@
           "accent": "deliberately small.",
           "lede": "Example copy: one honest paragraph on what this is, who it is for, and what it is not. Replace every word on this page.",
           "believe": {
-            "kicker": "› What we believe",
             "title": "A small philosophy, repeated daily.",
             "lead": {
               "before": "Example copy: the shortest path to good software is ",
@@ -3388,7 +3367,6 @@
             ]
           },
           "commitments": {
-            "kicker": "› Principles",
             "title": "Six commitments, in priority order.",
             "seed": "example commitments",
             "items": [
@@ -3425,7 +3403,6 @@
             ]
           },
           "stack": {
-            "kicker": "› Stack",
             "title": "What we work in.",
             "aside": "example list, the tools used daily",
             "foot": "Example copy: if a project needs something outside this list, say so.",
@@ -3470,7 +3447,6 @@
             ]
           },
           "who": {
-            "kicker": "› Who",
             "title": "Named, accountable, reachable.",
             "body": "Example copy: who is behind this, in their own words, and why the person you talk to is the person who does the work.",
             "bio": "Example copy: one line about the person.",
@@ -3478,9 +3454,7 @@
               "work": "See the code shipped",
               "cv": "Read the long version on the CV"
             },
-            "rail": {
-              "kicker": "› Experience"
-            },
+            "rail": {},
             "roles": [
               {
                 "org": "Example Co",
@@ -3554,10 +3528,8 @@
     "BookSteps": {
       "props": {
         "data": {
-          "kicker": "How it works",
           "title": "Three steps to ship",
           "accent": "ship",
-          "eyebrow": "Start here",
           "seed": "book-steps-example",
           "back": {
             "title": "Why it works",
@@ -3601,7 +3573,6 @@
     "CommitmentCards": {
       "props": {
         "data": {
-          "kicker": "› Principles",
           "title": "Six commitments, in priority order.",
           "seed": "example commitments",
           "items": [
@@ -3642,7 +3613,6 @@
     "Book": {
       "props": {
         "title": "Field notes",
-        "eyebrow": "Guide",
         "note": "2026 edition",
         "tone": "oxide",
         "depth": 11,
@@ -3656,7 +3626,6 @@
     },
     "ExperienceRail": {
       "props": {
-        "kicker": "Experience",
         "roles": [
           {
             "org": "Acme",
@@ -3851,7 +3820,6 @@
         "band": "gray",
         "title": "Plans for every team",
         "accent": "every team",
-        "kicker": "Pricing",
         "lede": "Pick the plan that fits how you work.",
         "layout": "split",
         "more": {

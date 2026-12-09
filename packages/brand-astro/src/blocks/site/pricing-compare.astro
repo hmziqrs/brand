@@ -22,7 +22,7 @@ const differs = (cells: PricingCell[]) => new Set(cells.map(String)).size > 1;
 ---
 
 <section data-slot="pricing-compare" data-pick={pick} class={className}>
-  <SectionHead kicker="Compare" title={compare.title} accent={compare.accent} lede={compare.lede}>
+  <SectionHead title={compare.title} accent={compare.accent} lede={compare.lede}>
     <label slot="aside" for={id} class="inline-flex cursor-pointer items-center gap-3 text-sm text-foreground">
       <Switch id={id} size="sm" padding={1} class="w-8" data-pricing-only />
       Only show differences

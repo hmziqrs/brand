@@ -88,7 +88,6 @@
 					class="group/release grid gap-x-12 gap-y-4 border-t border-border pt-8 pb-12 data-[shut]:pt-6 data-[shut]:pb-8 md:grid-cols-[13rem_minmax(0,1fr)] md:pb-16 md:data-[shut]:pb-8 lg:grid-cols-[15rem_minmax(0,1fr)]"
 				>
 					<div class="md:sticky md:top-[calc(var(--nav-h,0px)+2rem)] md:self-start">
-						{#if top}<p class={cn("mb-2", type.kicker)}>{t.changelog.latestRelease}</p>{/if}
 						<ReleaseHead release={r} level={top ? 2 : 3} longDate class="md:flex-col md:items-start md:gap-2" />
 					</div>
 					<div class="min-w-0">

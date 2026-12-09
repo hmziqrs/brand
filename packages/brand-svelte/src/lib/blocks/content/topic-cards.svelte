@@ -32,7 +32,7 @@
 {#snippet body(s: TopicShelf)}
 	<span class="flex items-center justify-between gap-3">
 		<Tag tone={s.tone ?? tone?.(s.topic) ?? site.topicTone(s.topic)}>{site.topicLabel(s.topic)}</Tag>
-		{#if !href}<span data-showing hidden={value !== s.topic} class={type.kicker}>{t.showing}</span>{/if}
+		{#if !href}<span data-showing hidden={value !== s.topic} class={type.label}>{t.showing}</span>{/if}
 	</span>
 	<span class="mt-auto flex items-baseline gap-3">
 		<span class={cn("font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure")}>{s.count}</span>

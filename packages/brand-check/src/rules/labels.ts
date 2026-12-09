@@ -2,7 +2,7 @@ import { classLists } from "../classes.ts"
 import { lineAt } from "../files.ts"
 import type { Finding } from "../types.ts"
 
-export const message = "mono or spaced-out uppercase label; use type.label, type.kicker or type.small (sentence case, no mono)"
+export const message = "mono or spaced-out uppercase label; use type.label or type.small (sentence case, no mono)"
 
 const utilityOf = (token: string) => {
   const parts = token.split(":")

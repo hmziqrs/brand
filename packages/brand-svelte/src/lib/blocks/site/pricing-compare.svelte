@@ -38,7 +38,7 @@
 </script>
 
 <section data-slot="pricing-compare" class={className}>
-	<SectionHead kicker="Compare" title={compare.title} accent={compare.accent} lede={compare.lede}>
+	<SectionHead title={compare.title} accent={compare.accent} lede={compare.lede}>
 		{#snippet aside()}
 			<label for={id} class="inline-flex cursor-pointer items-center gap-3 text-sm text-foreground">
 				<Switch {id} bind:checked={only} />

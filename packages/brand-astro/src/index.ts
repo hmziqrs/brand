@@ -110,7 +110,6 @@ export { default as HeroLede } from "./blocks/site/hero-lede.astro";
 export { default as HeroNote } from "./blocks/site/hero-note.astro";
 export { default as HeroNotes } from "./blocks/site/hero-notes.astro";
 export { default as HeroTitle } from "./blocks/site/hero-title.astro";
-export { default as Kicker } from "./blocks/site/kicker.astro";
 export { default as LinkBar } from "./blocks/site/link-bar.astro";
 export { default as OutlineCard } from "./blocks/site/outline-card.astro";
 export { default as PageIntro } from "./blocks/site/page-intro.astro";

@@ -66,7 +66,7 @@ export const groups: Group[] = [
 			{ name: "Product hero", use: "One tool: words, an install command and the product working, over a full-width stage", id: "sections-product-hero--split", fresh: true },
 			{ name: "Brand hero", use: "A studio or a lab: one big statement over a stage that carries the identity", id: "sections-brand-hero--left-over-the-material-grid", fresh: true },
 			{ name: "Personal hero", use: "A person: the name in dots, the role, one line and where to find them", id: "sections-personal-hero--dot-name-over-the-hatch", fresh: true },
-			{ name: "Section head", use: "A feature section's kicker, big title and lede; split, stacked or centered", id: "sections-section-head--split", fresh: true },
+			{ name: "Section head", use: "A feature section's title and lede; split, stacked or centered", id: "sections-section-head--split", fresh: true },
 			{ name: "Feature sections", use: "Step cards with live demos, picture cards, a surface bento, project rows and a catalog, each on the wide container", id: "sections-steps-section--how-we-work", fresh: true },
 			{ name: "Flow steps", use: "A flowchart with running wires and what each step hands on", id: "custom-flow-steps--brief-to-ship", fresh: true },
 			{ name: "Glass band", use: "A frosted panel of words on a drifting material band", id: "sections-glass-band--etched-silk", fresh: true },

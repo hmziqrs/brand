@@ -13,7 +13,7 @@ type Props = SurfaceBentoProps & {
   class?: string;
 };
 
-const { kicker, title, accent, lede, size = "lg", surfaces, card, href = "#", class: className } = Astro.props;
+const { title, accent, lede, size = "lg", surfaces, card, href = "#", class: className } = Astro.props;
 const place = [
   "sm:row-span-2 lg:col-start-1 lg:row-span-2 lg:row-start-1",
   "sm:col-span-1 lg:col-span-2 lg:col-start-2 lg:row-start-1",
@@ -26,7 +26,7 @@ const tiles = surfaces.slice(0, 4).map((s, i) => ({ s, i }));
 
 <section data-slot="surface-bento" class={cn("py-24 sm:py-32", className)}>
   <Container size="wide">
-    <SectionHead kicker={kicker} title={title} accent={accent} lede={lede} size={size} />
+    <SectionHead title={title} accent={accent} lede={lede} size={size} />
     <div class={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]", size === "md" ? "mt-12" : "mt-12 md:mt-16")}>
       {
         tiles.slice(0, 2).map(({ s, i }) => (

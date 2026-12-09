@@ -31,7 +31,7 @@
 
 <Story name="freeoxide" asChild>
 	<Bento class="mx-auto max-w-6xl">
-		<BentoTile cols={4} rows={2} layout="side" eyebrow="freeoxide" title="Free Rust tools, finished before they ship." body="Open-source software made by one person. I build the tools I wish existed, test them properly, and give them away." href="#">
+		<BentoTile cols={4} rows={2} layout="side" title="Free Rust tools, finished before they ship." body="Open-source software made by one person. I build the tools I wish existed, test them properly, and give them away." href="#">
 			{#snippet media()}<div class="absolute inset-0 overflow-hidden"><Rings seed="freeoxide" class="absolute top-1/2 -right-10 w-[30rem] max-w-none -translate-y-1/2" /></div>{/snippet}
 		</BentoTile>
 
@@ -45,7 +45,7 @@
 			{#snippet media()}<div class="p-3 pb-0"><CodeBlock lang="rust" label="Load data" code={querySamples[0].code} copy={false} class="text-xs" /></div>{/snippet}
 		</BentoTile>
 
-		<BentoTile cols={2} title="Downloads a week" eyebrow="Example numbers">
+		<BentoTile cols={2} title="Downloads a week">
 			<p class="mt-3 text-section font-medium">{downloads[downloads.length - 1]}</p>
 		</BentoTile>
 

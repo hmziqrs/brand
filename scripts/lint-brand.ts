@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { checkHtml, checkSource, type Finding, type HtmlRule, type SourceRule } from "../packages/brand-check/index.ts";
-import { classScans, defines, exempt, root, roots, under } from "./brand-scopes.ts";
+import { classScans, defines, exempt, root, roots, stock, under } from "./brand-scopes.ts";
 
 type Example = { kind: "source"; file: string; rules: readonly SourceRule[] } | { kind: "html"; file: string; rules: readonly HtmlRule[] };
 type Check = { why: string; paths: readonly string[]; scan: () => Promise<string[]>; examples: readonly Example[] };
@@ -31,13 +31,14 @@ const conventions = [
   },
 ];
 const source = /^(packages|boilerplates|apps)\/[^/]+\/src\/.+\.(ts|js|mjs|svelte|astro|html)$/;
+const namingSource = /^(packages|boilerplates|apps)\/[^/]+\/src\/.+\.(ts|js|mjs|svelte|astro|html|json|css)$/;
 const lockfiles = new Set(["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb"]);
 
 const checks = {
   colors: { why: "colors that don't come from the theme", paths: roots.colors, scan: () => scan(roots.colors, ["colors"], exempt.colors), examples: examples("colors", ["colors"]) },
   motion: { why: "movement on hover, press or focus; feedback is color-only", paths: roots.motion, scan: () => scan(roots.motion, ["motion"]), examples: examples("motion", ["motion"]) },
   labels: {
-    why: "mono or spaced-out uppercase labels; use type.label, type.kicker or type.small",
+    why: "mono or spaced-out uppercase labels; use type.label or type.small",
     paths: roots.labels,
     scan: () => scan(roots.labels, ["labels"], exempt.labels),
     examples: [...examples("labels", ["labels"]), ...pages("labels", ["labels"]), ...pages("above-h1", ["above-h1"])],
@@ -65,6 +66,20 @@ const checks = {
       return [...(await scan(files, ["comments"], exempt.comments)), ...(await scan(files, ["suppressions"], exempt.suppressions))];
     },
     examples: ["comments-failing.ts", "comments-passing.ts"].map((file): Example => ({ kind: "source", file, rules: ["comments", "suppressions"] })),
+  },
+  naming: {
+    why: "kicker or eyebrow labels above a heading",
+    paths: [],
+    scan: () =>
+      Promise.resolve(
+        tracked(["."]).flatMap((file) => {
+          if (!namingSource.test(file) || under(stock, file)) return [];
+          return readFileSync(at(file), "utf8")
+            .split("\n")
+            .flatMap((text, i) => (/\b(?:kicker|eyebrow)\b/i.test(text) ? [`${file}:${i + 1}  ${text.trim()}  (remove it: the heading carries itself)`] : []));
+        }),
+      ),
+    examples: [],
   },
   conventions: {
     why: "convention breaks",

@@ -583,16 +583,6 @@
       "props": "EmptyNoteProps"
     },
     {
-      "name": "Kicker",
-      "group": "content",
-      "svelte": null,
-      "astro": "kicker",
-      "svelteFile": "blocks/site/kicker.svelte",
-      "svelteItem": "kicker",
-      "astroItem": "kicker",
-      "props": "KickerProps"
-    },
-    {
       "name": "Typeset",
       "group": "content",
       "pattern": true,
