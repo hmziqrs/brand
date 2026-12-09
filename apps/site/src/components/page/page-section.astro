@@ -32,7 +32,7 @@ const head = id ? `${id}-title` : slug(title);
         </div>
       ) : (
         <div class="flex flex-col gap-12">
-          <SectionHead id={head} title={title} lede={lede}>
+          <SectionHead id={head} title={title} lede={lede} layout="stack">
             {Astro.slots.has("aside") && <slot name="aside" slot="aside" />}
           </SectionHead>
           <slot />

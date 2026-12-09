@@ -17,55 +17,40 @@ const ready = {
     { n: '01', emblem: 'claude' as const, title: 'Claude', body: 'The CLI or the desktop app.' },
     { n: '02', emblem: 'globe' as const, title: 'Your sites', body: "All the sites you've built so far." },
     { n: '03', emblem: 'star' as const, title: 'Sites you love', body: 'Sites whose look you love.' },
-    { n: '04', emblem: 'hourglass' as const, title: 'A couple of hours', body: 'What steps 1 to 9 took me.' },
+    { n: '04', emblem: 'hourglass' as const, title: 'A couple of hours', body: 'What steps 1 to 6 took me.' },
   ],
 };
 
 const first: Step[] = [
   {
     title: 'Use Claude, and have it build artifacts.',
-    todo: "Don't skip this one. Use Claude Code, Claude Desktop or Claude Design, and have it build artifacts. Don't ask for your designs in a framework like React or Astro. Let it use its default, because that's what it's best at.",
+    todo: "Use Claude Code, Claude Desktop or Claude Design. Don't ask for a framework like React or Astro. Let it use its default.",
     mine: 'I used Opus 5.5 for all of it.',
   },
   {
-    title: 'Give it all of your sites.',
-    todo: 'Do this first. These are the sites your kit is for, so they show it what kinds of components it will need to build.',
-    mine: 'I gave it every site I have before I asked for anything.',
+    title: 'Give it your sites and sites you love.',
+    todo: 'Your sites show it what the kit is for. Sites you love show it the look you want.',
+    mine: 'I gave it every site I have. My biggest inspiration was VoidZero.',
   },
   {
-    title: 'Give it websites you love.',
-    todo: 'Hand it a bunch of sites whose look you love.',
-    mine: 'My biggest inspiration was VoidZero.',
+    title: 'Tell it something you like.',
+    todo: 'An inspiration, or just something you like.',
+    mine: 'I like Rust, and my username ends in its file extension, rs.',
   },
   {
-    title: 'Give it something you like.',
-    todo: 'Tell it what inspires you, or just something you like.',
-    mine: 'I really like Rust, and my username has its file extension, rs, in it. I told it that.',
-  },
-  {
-    title: 'Ask for landing page variants.',
-    todo: "Ask for several versions of your sites' landing pages, made so you can mix and match parts of them.",
-    mine: 'I asked for a blue version, a green version and an orange version.',
-  },
-  {
-    title: 'Decide on a color.',
-    todo: 'Mix and match the variants, then decide on one color.',
-    mine: "I picked orange. It's the color of oxide, and oxide is rust.",
-  },
-  {
-    title: 'Ask for light and dark modes.',
-    todo: 'Ask it to create a light mode and a dark mode.',
-    mine: 'I asked for both.',
+    title: 'Pick one color from variants.',
+    todo: 'Ask for versions of your landing pages in a few colors, mix and match them, then pick one.',
+    mine: "I asked for blue, green and orange, and picked orange. It's the color of oxide, and oxide is rust.",
   },
   {
     title: 'Ask for a simple, unique graphic.',
     todo: "Ask for a simple graphic that's only yours, in a bunch of versions.",
-    mine: 'It gave me a bunch. Some were based on icons and some on squares. I decided on the rings, because they looked like fingerprints.',
+    mine: 'Some were icons and some were squares. I picked the rings, because they look like fingerprints.',
   },
   {
-    title: 'Ask for variants of sections.',
-    todo: 'Ask for versions of your sections with different backgrounds.',
-    mine: 'A section of mine can sit on the neutral color, the inverse color or the accent color.',
+    title: 'Ask for modes and section backgrounds.',
+    todo: 'Ask for a light and a dark mode, and for sections on different backgrounds.',
+    mine: 'I have both modes, and a section can sit on the neutral, inverse or accent color.',
   },
 ];
 
@@ -94,13 +79,12 @@ const parts = [
   {
     id: 'find-your-look',
     title: 'Find your look.',
-    lede: 'These settle the color, the modes, the graphic and the sections.',
     steps: numbered(first, 0),
   },
   {
     id: 'build-it-out',
     title: 'Build it out.',
-    lede: 'Steps one to nine took me a couple of hours, and Opus 5.5 helped me make most of the calls.',
+    lede: 'Steps one to six took me a couple of hours, and Opus 5.5 helped me make most of the calls.',
     steps: numbered(second, first.length),
   },
 ];
@@ -124,7 +108,7 @@ const parts = [
     {parts.map((part) => (
       <section aria-labelledby={part.id} class="scroll-mt-24 py-12 md:py-16">
         <Container size="wide">
-          <SectionHead id={part.id} title={part.title} lede={part.lede} />
+          <SectionHead id={part.id} title={part.title} lede={part.lede} layout="stack" />
           <ol class="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
             {part.steps.map((step) => (
               <li class="row-span-4 grid min-w-0 grid-rows-subgrid gap-0 rounded-card p-6 ring-1 ring-foreground/10 sm:p-8">
