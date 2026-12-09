@@ -17,8 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      id-token: write
     steps:
       - uses: actions/checkout@v4
 
@@ -29,6 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24.x"
+          # npm >= 11.5.1 is needed for trusted publishing
           registry-url: "https://registry.npmjs.org"
 
       - run: bun install --frozen-lockfile
