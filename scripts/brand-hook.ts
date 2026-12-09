@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs"
-import { relative } from "node:path"
+import { isAbsolute, relative } from "node:path"
 import { checkSource, type Finding, type SourceRule } from "../packages/brand-check/index.ts"
 import { classScans, exempt, root, roots, under } from "./brand-scopes.ts"
 
@@ -7,10 +7,14 @@ const input = JSON.parse(await new Response(Bun.stdin.stream()).text()) as { too
 const path = input.tool_input?.file_path
 if (!path || !/\.(m?[jt]sx?|cjs|css|astro|svelte|html)$/.test(path) || !existsSync(path)) process.exit(0)
 const file = relative(root, path)
+if (file.startsWith("..") || isAbsolute(file)) process.exit(0)
 
 if (/\.(?:[cm]?[jt]s|[jt]sx?|svelte|astro)$/.test(path)) {
-  const oxlint = Bun.spawnSync(["bunx", "oxlint", "--deny-warnings", "--report-unused-disable-directives-severity=error", path], { cwd: root, stdout: "inherit", stderr: "inherit" })
-  if (oxlint.exitCode !== 0) process.exit(2)
+  const oxlint = Bun.spawnSync(["bunx", "oxlint", "--deny-warnings", "--report-unused-disable-directives-severity=error", path], { cwd: root, stdout: "pipe", stderr: "pipe" })
+  if (oxlint.exitCode !== 0) {
+    console.error(`${oxlint.stdout.toString()}${oxlint.stderr.toString()}`.trim())
+    process.exit(2)
+  }
 }
 
 const run = (rules: SourceRule[], options: Parameters<typeof checkSource>[1] = {}) => checkSource([path], { rules, cwd: root, ...options })
