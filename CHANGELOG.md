@@ -14,8 +14,8 @@ A release is a `## version` heading, a `YYYY-MM-DD · Title` line, then `### Add
 - `hmziq-brand`, the brand check's command: `bunx hmziq-brand check` runs the source rules on `src` and the page rules on `dist`.
 - `@hmziq/brand-core/social-cards/parts`, `/settings` and `/signed`: the link-card renderers, so a site draws its own social cards.
 - `@hmziq/brand-core/fonts/*`: the static Onest and JetBrains Mono files the social cards measure and render with.
-- `parseChangelog` in `@hmziq/brand-core/changelog` reads a changelog written like this one into releases for `ReleaseTimelinePage`.
-- This changelog, and its page on the brand site.
+- A changelog any project can keep: write `CHANGELOG.md` like this one, and `<ReleaseTimelinePage {...changelogPage(markdown)} />` renders it, newest release open, with counts, search and kind filters once there are two releases. `parseChangelog`, `changelogPage` and `changelogSummary` (the latest version and the totals, for footers and link cards) are in `@hmziq/brand-core/changelog`, for Astro and Svelte alike.
+- This changelog and its page on the brand site. The Astro and SvelteKit boilerplates start with a `CHANGELOG.md` behind their changelog page, announcement bar and footer version.
 
 ### Changed
 

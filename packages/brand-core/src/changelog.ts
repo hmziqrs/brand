@@ -154,3 +154,28 @@ function parseRelease(section: string): ChangeRelease {
 export function parseChangelog(markdown: string): ChangeRelease[] {
 	return markdown.split(/^## /m).slice(1).map(parseRelease);
 }
+
+export type ChangelogSource = string | readonly ChangeRelease[];
+
+export type ChangelogLabels = { release: readonly [one: string, many: string]; change: readonly [one: string, many: string] };
+
+export type ChangelogPage = { releases: ChangeRelease[]; open: number; filters: boolean; numbers?: [string, string][] };
+
+export type ChangelogSummary = { latest: ChangeRelease | undefined; releases: number; changes: number };
+
+const releasesOf = (source: ChangelogSource): ChangeRelease[] => (typeof source === "string" ? parseChangelog(source) : [...source]);
+
+export function changelogSummary(source: ChangelogSource): ChangelogSummary {
+	const releases = releasesOf(source);
+	return { latest: releases[0], releases: releases.length, changes: releases.reduce((n, release) => n + changeCount(release), 0) };
+}
+
+export function changelogPage(source: ChangelogSource, options: { open?: number; labels?: ChangelogLabels } = {}): ChangelogPage {
+	const releases = releasesOf(source);
+	const { changes } = changelogSummary(releases);
+	const labels = options.labels ?? { release: ["Release", "Releases"], change: ["Change", "Changes"] };
+	const word = (n: number, [one, many]: readonly [string, string]) => (n === 1 ? one : many);
+	const page: ChangelogPage = { releases, open: options.open ?? 1, filters: releases.length >= 2 };
+	if (releases.length >= 2) page.numbers = [[String(releases.length), word(releases.length, labels.release)], [String(changes), word(changes, labels.change)]];
+	return page;
+}

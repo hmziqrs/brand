@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { changeSegments, dateLabel, dragClamp, kindsOf, narrowReleases, parseChangelog, releaseSummary, spotFor, type ChangeRelease } from "../src/changelog"
+import { changeSegments, dateLabel, dragClamp, kindsOf, narrowReleases, parseChangelog, changelogPage, changelogSummary, releaseSummary, spotFor, type ChangeRelease } from "../src/changelog"
 
 const releases: ChangeRelease[] = [
 	{ v: "0.2.0", date: "2026-11-03", groups: [["Fixed", ["**Paths** with `~` now expand."]], ["Changed", [{ text: "Templates map the alias.", sub: ["GLM", "Kimi"] }]]] },
@@ -103,5 +103,32 @@ describe("parseChangelog", () => {
 	it("refuses a release with no date line or no changes", () => {
 		expect(() => parseChangelog("## 0.1.0\n\n### Added\n\n- x")).toThrow("YYYY-MM-DD")
 		expect(() => parseChangelog("## 0.1.0\n\n2026-12-09\n\nNothing yet.")).toThrow("no changes")
+	})
+})
+
+describe("changelogPage", () => {
+	it("opens the newest release and adds counts and filters once there are two releases", () => {
+		expect(changelogPage(releases)).toEqual({
+			releases,
+			open: 1,
+			filters: true,
+			numbers: [["2", "Releases"], ["4", "Changes"]],
+		})
+		expect(changelogPage(releases.slice(1), { open: 2 })).toEqual({ releases: releases.slice(1), open: 2, filters: false })
+	})
+
+	it("reads CHANGELOG.md text and takes its own words", () => {
+		const page = changelogPage("## 1.0.0\n\n2026-12-09 · One\n\n### Added\n\n- x\n\n## 0.9.0\n\n2026-11-01\n\n### Fixed\n\n- y", {
+			labels: { release: ["versión", "versiones"], change: ["cambio", "cambios"] },
+		})
+		expect(page.releases.map((r) => r.v)).toEqual(["1.0.0", "0.9.0"])
+		expect(page.numbers).toEqual([["2", "versiones"], ["2", "cambios"]])
+	})
+})
+
+describe("changelogSummary", () => {
+	it("gives the latest release and the totals", () => {
+		expect(changelogSummary(releases)).toEqual({ latest: releases[0], releases: 2, changes: 4 })
+		expect(changelogSummary("")).toEqual({ latest: undefined, releases: 0, changes: 0 })
 	})
 })

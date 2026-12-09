@@ -1,6 +1,6 @@
+import { latest } from './release';
 import { siGithub, siX } from 'simple-icons';
 import { Braces, Database, Gauge, Mail, PenLine, Rocket, Tent } from '@lucide/astro';
-import { kindCount } from '@hmziq/brand-core/changelog';
 import type { FaqPageData } from '@hmziq/brand-core/faq-search';
 import type { LegalDoc } from '@hmziq/brand-core/legal-page';
 import type { NotFoundPageData } from '@hmziq/brand-core/not-found-page';
@@ -9,14 +9,14 @@ import type { CatalogItem } from '#brand/components/catalog-card.astro';
 import type { TerminalLineData } from '#brand/components/terminal-line.ts';
 import type { StepCard } from '#brand/components/step-cards.astro';
 import { shareIcons } from '#brand/blocks/content/share-icons.ts';
-import type { Channel, Release, ReleaseLink } from '#brand/blocks/content/types.ts';
+import type { Channel, Release } from '#brand/blocks/content/types.ts';
 import type { AboutEssayData, ContactDirectData, ContactPerson } from '#brand/blocks/site/company-types.ts';
 import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from '#brand/blocks/site/pricing-types.ts';
 
 export const install = 'bun add -g example-tool';
 
 export const announcement = {
-	text: 'Example announcement: v0.4.0 is out, read what changed',
+	text: latest ? `Example announcement: v${latest.v} is out, read what changed` : 'Example announcement: read what changed',
 	href: '/changelog',
 	preset: 'copper-sweep'
 };
@@ -115,22 +115,6 @@ export const releases: Release[] = [
 		groups: [['Added', ['First release: one command, one config file, one job done.']]]
 	}
 ];
-
-export const changelog = {
-	title: 'Example changelog for the example tool.',
-	accent: 'changelog',
-	lede: 'Every release and every change, newest first. Example content, from v0.1 to today.',
-	numbers: [
-		[String(releases.length), 'releases'],
-		[String(kindCount(releases, 'Added')), 'features added'],
-		[String(kindCount(releases, 'Fixed')), 'bugs fixed']
-	] as [string, string][],
-	open: 3,
-	links: [
-		{ label: 'View on GitHub', href: 'https://github.com', external: true },
-		{ label: 'Get started', href: '/docs/installation' }
-	] satisfies ReleaseLink[]
-};
 
 const hero: PricingHeroData = {
 	title: 'Example pricing, written down before it ships.',
