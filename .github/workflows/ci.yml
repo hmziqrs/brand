@@ -14,10 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
-      - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run --filter @hmziqrs/brand-check test
@@ -33,10 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
-      - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - run: bun run check:fresh-package
       - run: bun run check:third-party
       - run: bun run check:exports

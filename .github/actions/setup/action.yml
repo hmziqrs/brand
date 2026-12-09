@@ -1,0 +1,21 @@
+name: Setup Bun and install
+description: Bun 1.4.5 plus a lockfile-keyed install cache that only master writes.
+
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.4.5
+    - id: cache
+      uses: actions/cache/restore@v4
+      with:
+        path: ~/.bun/install/cache
+        key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+    - run: bun install --frozen-lockfile
+      shell: bash
+    - if: github.ref == 'refs/heads/master' && steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ~/.bun/install/cache
+        key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
