@@ -70,16 +70,16 @@ const catalog = JSON.stringify({
         <div class="mt-auto">
           {(note || hasNote) && (
             <p class="flex items-center gap-2 text-sm text-foreground/80">
-              <Marker class="text-primary" />
+              <Marker class="text-brand-ink" />
               <span>{note ?? <slot name="note" />}</span>
             </p>
           )}
         </div>
       </div>
-      <div class="band-orange relative isolate flex min-w-0 flex-col gap-6 overflow-hidden p-6 sm:p-8">
-        <DonateRings seed={seed} color="var(--on-orange)" class="-z-10 w-3/4 opacity-60" />
+      <div class="band-brand relative isolate flex min-w-0 flex-col gap-6 overflow-hidden p-6 sm:p-8">
+        <DonateRings seed={seed} color="var(--on-brand)" class="-z-10 w-3/4 opacity-60" />
         <p class="flex items-center gap-2 text-sm font-medium" data-donate-title><BrandIcon icon={selected.icon} /><DonateText text={`${selected.ticker} · ${route.chain.name}`} data-donate-value="pair" /></p>
-        <DonateQr value={route.uri} icon={selected.icon} label={label} paper="var(--orange)" class="w-44 self-center" />
+        <DonateQr value={route.uri} icon={selected.icon} label={label} paper="var(--brand)" class="w-44 self-center" />
         <DonateAddress coin={selected} route={route} />
       </div>
       <script type="application/json" data-donate-catalog is:inline set:html={catalog}></script>
@@ -135,7 +135,7 @@ const catalog = JSON.stringify({
       <DonateWallet coin={selected} route={route} class="border-t pt-6" />
       {(note || hasNote) && (
         <p class="flex items-center gap-2 text-sm text-foreground/80">
-          <Marker class="text-primary" />
+          <Marker class="text-brand-ink" />
           <span>{note ?? <slot name="note" />}</span>
         </p>
       )}
@@ -163,7 +163,7 @@ const catalog = JSON.stringify({
                 data-donate-row={c.id}
                 class="grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 px-1 py-4 text-left outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:grid-cols-[2.5rem_10rem_minmax(0,1fr)_auto]"
               >
-                <span class={cn("grid size-10 place-items-center rounded-[22%] border", open && "border-primary/60 text-primary")}><BrandIcon icon={c.icon} class="size-4" /></span>
+                <span class={cn("grid size-10 place-items-center rounded-[22%] border", open && "border-primary/60 text-brand-ink")}><BrandIcon icon={c.icon} class="size-4" /></span>
                 <span class="flex flex-col">
                   <b class="font-medium">{c.name}</b>
                   <span class="font-mono text-xs text-muted-foreground">{c.ticker}</span>
@@ -173,7 +173,7 @@ const catalog = JSON.stringify({
                     <span class="inline-flex h-5 items-center gap-1 rounded-pill bg-secondary px-2 text-xs font-medium whitespace-nowrap text-secondary-foreground"><BrandIcon icon={r.chain.icon} class="size-3" />{r.chain.name}</span>
                   ))}
                 </span>
-                <ChevronDown class={cn("lucide size-4 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-180 text-primary")} />
+                <ChevronDown class={cn("lucide size-4 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-180 text-brand-ink")} />
               </button>
               {open && (
                 <div data-donate-detail class="grid gap-6 px-1 pt-2 pb-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:pl-16">
@@ -194,7 +194,7 @@ const catalog = JSON.stringify({
       </ul>
       {(note || hasNote) && (
         <p class="flex items-center gap-2 text-sm text-foreground/80">
-          <Marker class="text-primary" />
+          <Marker class="text-brand-ink" />
           <span>{note ?? <slot name="note" />}</span>
         </p>
       )}
@@ -205,8 +205,8 @@ const catalog = JSON.stringify({
 }
 {
   variant !== "panel" && variant !== "compact" && variant !== "rows" && (
-    <section data-slot="crypto-donate" data-variant="band" data-coin={selected.id} data-chain={route.chain.id} class={cn("band-orange relative isolate overflow-hidden", className)} {...rest}>
-      <DonateRings seed={seed} color="var(--on-orange)" class="-z-10 w-[42rem] max-w-full opacity-50" />
+    <section data-slot="crypto-donate" data-variant="band" data-coin={selected.id} data-chain={route.chain.id} class={cn("band-brand relative isolate overflow-hidden", className)} {...rest}>
+      <DonateRings seed={seed} color="var(--on-brand)" class="-z-10 w-[42rem] max-w-full opacity-50" />
       <div class="mx-auto grid w-full max-w-[82rem] gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
         <div class="flex min-w-0 flex-col gap-8">
           <div>
@@ -219,14 +219,14 @@ const catalog = JSON.stringify({
           </div>
           {(note || hasNote) && (
             <p class="flex items-center gap-2 text-sm text-foreground/80">
-              <Marker class="text-primary" />
+              <Marker class="text-brand-ink" />
               <span>{note ?? <slot name="note" />}</span>
             </p>
           )}
         </div>
         <div class="flex min-w-0 flex-col gap-6 self-start rounded-card bg-background p-6 ring-1 ring-border sm:p-8 lg:mt-16">
           <div class="grid gap-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
-            <DonateQr value={route.uri} icon={selected.icon} label={label} paper="var(--orange)" class="w-44 sm:w-full" />
+            <DonateQr value={route.uri} icon={selected.icon} label={label} paper="var(--brand)" class="w-44 sm:w-full" />
             <div class="flex min-w-0 flex-col gap-6">
               <p class="flex items-center gap-2 text-sm font-medium" data-donate-title><BrandIcon icon={selected.icon} /><DonateText text={`${selected.ticker} · ${route.chain.name}`} data-donate-value="pair" /></p>
               <DonateChains coin={selected} route={route} />

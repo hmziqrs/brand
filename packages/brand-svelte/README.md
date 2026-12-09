@@ -3,8 +3,8 @@
 The hmziq brand kit for SvelteKit: the brand pieces, the
 site blocks and the content pieces, on [shadcn-svelte](https://shadcn-svelte.com).
 First ported from the React design lab (`apps/lab`, deleted after the port on
-2026-10-09). This kit and its Storybook are the reference now. Never published
-to npm — only its registry is.
+2026-10-09). This kit and its Storybook are the reference now. Built for npm as
+`@hmziq/brand-svelte`; the registry still ships alongside it.
 
 ## Layout
 

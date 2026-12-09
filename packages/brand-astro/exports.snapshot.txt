@@ -419,6 +419,7 @@
 @hmziq/brand-astro/starwind/tooltip/TooltipTrigger.astro
 @hmziq/brand-astro/starwind/tooltip/index.ts
 @hmziq/brand-astro/starwind/tooltip/variants.ts
+@hmziq/brand-astro/styles/base.css
 @hmziq/brand-astro/styles/fonts.css
 @hmziq/brand-astro/styles/index.css
 @hmziq/brand-astro/styles/kit.css
@@ -429,6 +430,7 @@
 @hmziq/brand-core/app/format
 @hmziq/brand-core/app/list-params
 @hmziq/brand-core/app/nav
+@hmziq/brand-core/assets/*
 @hmziq/brand-core/book.css
 @hmziq/brand-core/changelog
 @hmziq/brand-core/charts
@@ -436,6 +438,7 @@
 @hmziq/brand-core/color
 @hmziq/brand-core/command-score
 @hmziq/brand-core/consent
+@hmziq/brand-core/contrast
 @hmziq/brand-core/credit
 @hmziq/brand-core/cv-page
 @hmziq/brand-core/data
@@ -444,7 +447,6 @@
 @hmziq/brand-core/donate/state
 @hmziq/brand-core/donate/wallets
 @hmziq/brand-core/faq-search
-@hmziq/brand-core/fonts/*
 @hmziq/brand-core/format
 @hmziq/brand-core/glass.css
 @hmziq/brand-core/head
@@ -499,6 +501,8 @@
 @hmziq/brand-core/motion/wash-glow
 @hmziq/brand-core/not-found-page
 @hmziq/brand-core/page
+@hmziq/brand-core/palette
+@hmziq/brand-core/palette.css
 @hmziq/brand-core/paths
 @hmziq/brand-core/presets/hmziq
 @hmziq/brand-core/props
@@ -520,11 +524,10 @@
 @hmziq/brand-core/site
 @hmziq/brand-core/site-env.d.ts
 @hmziq/brand-core/social
-@hmziq/brand-core/social-cards/parts
-@hmziq/brand-core/social-cards/settings
-@hmziq/brand-core/social-cards/signed
+@hmziq/brand-core/social/*
 @hmziq/brand-core/strings
 @hmziq/brand-core/structured-data
+@hmziq/brand-core/system.css
 @hmziq/brand-core/theme
 @hmziq/brand-core/theme.css
 @hmziq/brand-core/tones

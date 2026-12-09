@@ -51,7 +51,7 @@ const pages = site.order.map((key) => site.pages[key]);
             <article data-docs-page-body={page.key} class={cn("max-w-[46rem] min-w-0", page.key !== site.start && "hidden")}>
               <DocsTitle title={page.title} lede={page.desc} seed={site.product} thin />
               {page.applies && (
-                <Tag marker tone="orange" class="relative mt-6">
+                <Tag marker tone="brand" class="relative mt-6">
                   {page.applies}
                 </Tag>
               )}

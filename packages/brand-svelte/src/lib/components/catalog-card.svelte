@@ -36,7 +36,7 @@
 				<span aria-hidden="true" class="inline-grid size-[1em] shrink-0 place-items-center font-mono text-[0.9em] leading-none font-semibold">{item.letter}</span>
 			{/if}
 		</span>
-		{#if item.tag}<Tag tone="orange">{item.tag}</Tag>{/if}
+		{#if item.tag}<Tag tone="brand">{item.tag}</Tag>{/if}
 	</span>
 	<span class="flex flex-col gap-1">
 		<span class="text-xl font-medium text-foreground">{item.title}</span>

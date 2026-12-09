@@ -32,7 +32,7 @@
 					<b class="font-medium">{data.person.name}</b>
 					<span class="text-sm text-foreground/80">
 						{data.person.role} · {data.person.years} ·
-						<a href={data.person.cv} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-primary underline underline-offset-3">CV<ArrowUpRight class="lucide size-4" /></a>
+						<a href={data.person.cv} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-brand-ink underline underline-offset-3">CV<ArrowUpRight class="lucide size-4" /></a>
 					</span>
 					<Tag tone="green" marker>{data.person.status}</Tag>
 				</div>

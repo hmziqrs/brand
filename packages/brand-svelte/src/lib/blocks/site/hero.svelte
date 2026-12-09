@@ -47,7 +47,7 @@
 
 <Container width="wide" data-slot="hero" class={cn("grid items-center gap-12", hasAside && !wide && "md:grid-cols-2", wide && "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]", className)} {...rest}>
 	<div class="flex max-w-xl flex-col gap-6">
-		<HeroTitle size={wide ? "compact" : "default"}>{#if typeof title === "string"}{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}{:else if title}{@render title()}{/if}</HeroTitle>
+		<HeroTitle size={wide ? "compact" : "default"}>{#if typeof title === "string"}{parts.lead}{#if parts.hit}<span class="text-brand-display">{parts.hit}</span>{/if}{parts.tail}{:else if title}{@render title()}{/if}</HeroTitle>
 		{#if lede}{#if typeof lede === "string"}<HeroLede>{lede}</HeroLede>{:else}<HeroLede>{@render lede()}</HeroLede>{/if}{/if}
 		{#if actions}<HeroActions>{@render actions()}</HeroActions>{/if}
 		{#if note}<HeroNotes>{@render note()}</HeroNotes>{/if}

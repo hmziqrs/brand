@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { basename, extname, join, relative } from "node:path"
 import { CREDIT_LABEL, KIT_URL } from "../packages/brand-core/src/credit.ts"
-import { exempt as scopes } from "./brand-scopes.ts"
+import { neutral } from "../brand.config.ts"
 import { freshSite, root, walk } from "./fresh-site-lib.ts"
 
 const args = process.argv.slice(2)
@@ -61,7 +61,7 @@ function exempt(rel: string): boolean {
     rel.includes("/dist/") ||
     rel.startsWith("packages/brand-core/src/presets/") ||
     rel === "packages/brand-core/src/credit.ts" ||
-    scopes.neutral.includes(rel) ||
+    neutral.includes(rel) ||
     rel.startsWith("packages/brand-svelte/src/lib/docs/") ||
     /\.stories\./.test(name) ||
     /^stor(y|ies)/i.test(name) ||

@@ -19,7 +19,7 @@
 	</div>
 	<CopyButton text={route.address} label="Copy address" class="w-full" />
 	<p class="flex gap-2 text-sm text-muted-foreground">
-		<TriangleAlert class="lucide mt-px size-4 shrink-0 text-warning in-[.band-orange]:text-current" />
+		<TriangleAlert class="lucide mt-px size-4 shrink-0 text-warning in-[.band-brand]:text-current in-[.band-orange]:text-current" />
 		<span>Send {coin.ticker} on {route.chain.name} only. Sent on another chain, it may be lost.</span>
 	</p>
 </div>

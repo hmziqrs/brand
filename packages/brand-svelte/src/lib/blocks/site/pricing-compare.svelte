@@ -62,7 +62,7 @@
 					<div
 						role="columnheader"
 						data-show={i === col || undefined}
-						class={cn("col-span-2 hidden min-w-0 items-center gap-x-3 rounded-card p-3 data-show:flex sm:p-4 md:col-span-1 md:flex md:flex-col md:items-stretch", t.pick ? "band-orange" : "ring-1 ring-foreground/10")}
+						class={cn("col-span-2 hidden min-w-0 items-center gap-x-3 rounded-card p-3 data-show:flex sm:p-4 md:col-span-1 md:flex md:flex-col md:items-stretch", t.pick ? "band-brand" : "ring-1 ring-foreground/10")}
 					>
 						<div class="min-w-0 flex-1 md:flex-none">
 							<span class="block truncate text-sm font-medium">{t.name}</span>
@@ -96,7 +96,7 @@
 									class="hidden min-w-0 items-center gap-2 px-3 py-4 transition-colors duration-150 data-lit:bg-primary/7 data-show:flex sm:px-4 md:flex motion-reduce:transition-none"
 								>
 									{#if c === true}
-										<Check class="lucide size-4 shrink-0 text-primary" /><span class="sr-only">Included</span>
+										<Check class="lucide size-4 shrink-0 text-brand-ink" /><span class="sr-only">Included</span>
 									{:else if c === false}
 										<Minus class="lucide size-4 shrink-0 text-foreground/30" /><span class="sr-only">Not included</span>
 									{:else}

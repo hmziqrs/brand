@@ -61,8 +61,8 @@
 	};
 
 	const checkBands = () => {
-		const bands = document.querySelectorAll(".band-orange");
-		if (bands.length > 1) warn(`More than one orange band (${bands.length}). Use it once per page.`, bands[1]);
+		const bands = document.querySelectorAll(".band-brand, .band-orange");
+		if (bands.length > 1) warn(`More than one brand band (${bands.length}). Use it once per page.`, bands[1]);
 	};
 
 	const check = () => {

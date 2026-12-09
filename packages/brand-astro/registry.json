@@ -1993,6 +1993,11 @@
 					"type": "registry:file"
 				},
 				{
+					"path": "src/styles/base.css",
+					"target": "src/components/brand/styles/base.css",
+					"type": "registry:file"
+				},
+				{
 					"path": "src/styles/fonts.css",
 					"target": "src/components/brand/styles/fonts.css",
 					"type": "registry:file"

@@ -35,6 +35,7 @@
 
 	const headId = $derived(title ? (id ? `${id}-title` : slug(title)) : undefined);
 	const labelled = $derived(labelledBy ?? headId);
+	const brandBand = $derived(band === "brand" || band === "orange");
 </script>
 
 <section
@@ -42,11 +43,11 @@
 	data-band={band}
 	{id}
 	aria-labelledby={labelled}
-	class={cn(band === "orange" && "band-orange relative overflow-hidden py-16 md:py-24", band === "gray" && "band-gray py-16 md:py-24", className)}
+	class={cn(brandBand && "band-brand relative overflow-hidden py-16 md:py-24", band === "gray" && "band-gray py-16 md:py-24", className)}
 	{...rest}
 >
-	{#if band === "orange"}<BandArcs />{/if}
-	<Container size={width === "narrow" ? "narrow" : "wide"} class={cn(band === "orange" && "relative")}>
+	{#if brandBand}<BandArcs />{/if}
+	<Container size={width === "narrow" ? "narrow" : "wide"} class={cn(brandBand && "relative")}>
 		<div class={cn("flex flex-col gap-12", rule && "border-t pt-12")}>
 			{#if title}
 				<SectionHead id={headId} {title} {accent} {lede} {layout} {more} {aside} />

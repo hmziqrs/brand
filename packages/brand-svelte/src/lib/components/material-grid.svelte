@@ -12,7 +12,7 @@
 		veil = 0.8,
 		veilLight = 0.95,
 		stain = "--teal",
-		stainLight = "--orange",
+		stainLight = "--brand",
 		cell = 56,
 		class: className,
 	}: MaterialGridProps & { class?: string } = $props();

@@ -96,7 +96,7 @@
 		{:else if tab.kind === 'json'}
 			<p class="text-foreground/60">{'{'}</p>
 			{#each json as [k, v], i (k)}
-				<p class="pl-4 [overflow-wrap:anywhere]"><span class="text-foreground/60">"</span><span class="text-primary">{k}</span><span class="text-foreground/60">": "</span><span class="text-foreground/85">{v}</span><span class="text-foreground/60">"{i < json.length - 1 ? ',' : ''}</span></p>
+				<p class="pl-4 [overflow-wrap:anywhere]"><span class="text-foreground/60">"</span><span class="text-brand-ink">{k}</span><span class="text-foreground/60">": "</span><span class="text-foreground/85">{v}</span><span class="text-foreground/60">"{i < json.length - 1 ? ',' : ''}</span></p>
 			{/each}
 			<p class="text-foreground/60">{'}'}</p>
 		{:else}

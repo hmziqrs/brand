@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
@@ -70,7 +70,10 @@ writeJson(
   })),
 );
 
-cpSync(join(root, "packages/brand-core/theme.css"), join(out, "theme.css"));
+writeFileSync(
+  join(out, "theme.css"),
+  ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n"),
+);
 
 const coreVersion: string = readJson<{ version: string }>(join(root, "packages/brand-core/package.json")).version;
 console.log(`Registries built into ${out} (${astroRegistry.items.length} Astro items).`);

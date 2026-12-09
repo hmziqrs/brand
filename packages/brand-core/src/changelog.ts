@@ -23,7 +23,7 @@ export const KIND_TONE: Record<string, Tone> = {
 	Blog: "pink",
 	CI: "teal",
 	Tests: "purple",
-	Features: "orange",
+	Features: "brand",
 };
 
 export const dateLabel = (iso: string): string => formatDate(iso);

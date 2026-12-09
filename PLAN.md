@@ -44,21 +44,21 @@ Do **not** create a separate `@hmziq/brand-config` package unless you later want
 ## 2. Phased Implementation Plan in `~/brand`
 
 ### Phase 0 — Distribution, Compilation & Release Pipeline
-*Status: done for `brand-core`, `brand-check` and `brand-astro` 0.1.0 (public npm, `bun run release`). `brand-svelte` stays registry-only: its `kit.css` imports `shadcn-svelte`, a devDependency.*
+*Status: done for `brand-core`, `brand-check`, `brand-astro` and `brand-svelte` 0.1.0 (public npm, `bun run release`).*
 
 - [x] **Decide registry & license tier:**
-  - [x] Confirm public npm vs. private registry (GitHub Packages / npm org) for `@hmziq/*`.
-  - [ ] Clarify `LICENSE` ("Brand Kit License 1.0") for 3rd-party commercial / `credit: false` sites (separate license key or private package tier).
-- [x] **Compile consumer-facing JS entry points:** (the `hmziq-brand` bin stays Bun-only, run from `bin/brand.ts`; the library is compiled for Node-run Astro builds)
+  - [x] Confirm public npm vs. private registry (GitHub Packages / npm org) for `@hmziq/*`. (public npm)
+  - [ ] Clarify `LICENSE` ("Brand Kit License 1.0") for 3rd-party commercial / `credit: false` sites (separate license key or private package tier). (the LICENSE text says a paid license removes the credit; no license key or private tier yet)
+- [x] **Compile consumer-facing JS entry points:** (the `hmziq-brand` bin has a `#!/usr/bin/env bun` shebang and runs under Node too; the library is compiled for Node-run Astro builds)
   - Build `@hmziq/brand-check` to `dist/index.js`, `dist/index.d.ts`, and `dist/bin/hmziq-brand.js` (`#!/usr/bin/env node` or explicit Bun-only contract in `engines` — prefer Node+Bun compatible JS).
   - Build `@hmziq/brand-astro/integration` to `dist/integration/index.js` + `.d.ts` so Node-run Astro builds never choke on raw `.ts` inside `node_modules`.
-  - Add `"prepack": "bun run build"` to `@hmziq/brand-core` (and verify `dist/` is included in `bun pm pack`).
-- [x] **Package external assets:** (`@hmziq/brand-core/social-cards/*`, `@hmziq/brand-core/fonts/*`)
+  - Add `"prepack": "bun run build"` to `@hmziq/brand-core` (and verify `dist/` is included in `bun pm pack`). (brand-core's prepack runs `ensure-built --force`)
+- [x] **Package external assets:** (`@hmziq/brand-core/social/*`, `@hmziq/brand-core/assets/fonts/*`)
   - Audit consumer references to repo-level `assets/` (`fonts`, `social/source` OG helpers) and export them from `@hmziq/brand-core` (or `@hmziq/brand-assets`).
-- [x] **Restore versioning & release workflow:** (`scripts/release.ts`: publish in order, tag `<name>@<version>`)
-  - Remove `private: true` on publishable packages, adopt semver (`0.1.0`+), ensure publish rewrites `workspace:*` to real semver ranges (`bun publish` / Changesets).
-  - Restore Changesets (or a lightweight tag + release-manifest workflow) — or delete dead `scripts/consumer-update.ts` and `integration/version-notice.ts` until tags/changelogs exist.
-- [x] **Tarball smoke-test in CI:** (`check:fresh-package`: tarballs, the CLI, social cards, fonts, an Astro build under Node)
+- [x] **Restore versioning & release workflow:** (`scripts/release.ts`: publish in order, tag `<name>@<version>`; Changesets was dropped on purpose, `.changeset` is gitignored)
+  - Remove `private: true` on publishable packages, adopt semver (`0.1.0`+), ensure publish rewrites `workspace:*` to real semver ranges (`bun publish`).
+  - Restore Changesets (or a lightweight tag + release-manifest workflow) — or delete dead `scripts/consumer-update.ts` and `integration/version-notice.ts` until tags/changelogs exist. (tag workflow; both dead files are deleted)
+- [x] **Tarball smoke-test in CI:** (`check:fresh-package` and `check:third-party`: tarballs of all four packages, the CLI under Node and Bun, social cards, fonts, Astro and SvelteKit builds)
   - Extend `scripts/check-fresh-package.ts` to run `bun pm pack` on all packages and install the tarballs into clean temp fixtures (Node + Bun, UI + non-UI + 3rd-party theme) with zero workspace symlinks.
 
 ---
@@ -66,9 +66,9 @@ Do **not** create a separate `@hmziq/brand-config` package unless you later want
 ### Phase 1 — Unified Scope Config & Consumer-Ready `@hmziq/brand-check`
 *Fixes the 5 consumer blockers discovered in the audit: `.gitignore` blindness, single-cwd config, comment false positives, Astro integration mismatch, and hook fragility.*
 
-- [ ] **One dogfooded config schema (`brand.config.ts` / `brand.config.json`, with `package.json` `"brand"` fallback):**
-  - Nearest-config discovery walking up from target/edited file to repo root.
-  - Named `scopes` so one root command covers an entire monorepo:
+- [x] **One dogfooded config schema (`brand.config.ts` / `brand.config.json`, with `package.json` `"brand"` fallback):**
+  - [x] Nearest-config discovery walking up from target/edited file to repo root.
+  - [x] Named `scopes` so one root command covers an entire monorepo:
     ```ts
     export default {
       since: undefined, // optional baseline commit/branch for comments & suppressions
@@ -94,61 +94,61 @@ Do **not** create a separate `@hmziq/brand-config` package unless you later want
       ],
     };
     ```
-  - Validate unknown config keys with clear errors.
-  - **Dogfood it in `brand` itself** and delete `scripts/brand-scopes.ts`.
-- [ ] **`.gitignore`-aware file discovery:**
+  - [x] Validate unknown config keys with clear errors.
+  - [x] **Dogfood it in `brand` itself** and delete `scripts/brand-scopes.ts`.
+- [x] **`.gitignore`-aware file discovery:**
   - Switch `packages/brand-check/src/files.ts` from naive directory walking to `git ls-files -co --exclude-standard` (with fallback + built-in default ignores for `dist`, `build`, `coverage`, `.astro`, `.wrangler`, `vendor`, `*.d.ts`).
-- [ ] **Fix `comments` and `suppressions` edge cases:**
-  - Allow `/// <reference ... />` triple-slash directives, `/* why: ... */` block comments (needed for CSS/HTML/Astro), and JSDoc `@type` in `.js` files.
-  - Reconcile `@ts-expect-error` policy between `suppressions` (currently bans outright) and `oxlint` (currently allows with description) — pick one rule across both.
-  - Replace hardcoded `"add the path to scripts/brand-scopes.ts"` in `packages/brand-check/src/rules/suppressions.ts` with a consumer-facing message pointing to `brand.config` / `package.json`.
-- [ ] **Share config with `@hmziq/brand-astro`:**
+- [x] **Fix `comments` and `suppressions` edge cases:**
+  - [x] Allow `/// <reference ... />` triple-slash directives, `/* why: ... */` block comments (needed for CSS/HTML/Astro), and JSDoc `@type` in `.js` files.
+  - [x] Reconcile `@ts-expect-error` policy between `suppressions` and `oxlint` — pick one rule across both. (both allow it with a description)
+  - [x] Replace hardcoded `"add the path to scripts/brand-scopes.ts"` in `packages/brand-check/src/rules/suppressions.ts` with a consumer-facing message pointing to `brand.config` / `package.json`.
+- [x] **Share config with `@hmziq/brand-astro`:**
   - Update `brand-astro`'s `checkBuiltHtml()` to load the consumer's `brand` config (`exempt`, `warn`, `html`) so CLI and Astro build checks never disagree.
-- [ ] **Expose `hmziq-brand hook`:**
+- [x] **Expose `hmziq-brand hook`:**
   - Support both `--file <path>` (agent-agnostic) and Claude Code `PostToolUse` stdin JSON.
   - Resolve the owning scope from the edited file's path; fast no-op outside configured scopes.
-  - Default `comments`/`suppressions` in hook mode to `since: "HEAD"` so editing a legacy file only blocks *newly added* violations rather than pre-existing debt.
+  - Default `comments`/`suppressions` in hook mode to `since: "HEAD"` so editing a legacy file only blocks *newly added* violations rather than pre-existing debt. (the default applies to every rule in hook mode)
 
 ---
 
 ### Phase 2 — Shareable Lint, Format & TypeScript Presets
 *Important constraint verified on `oxlint 1.95`: `.oxlintrc.json` `"extends"` only accepts relative file paths, not package specifiers, and Node refuses `.ts` files inside `node_modules`.*
 
-- [ ] **Export plain ESM `.js` oxlint presets from `@hmziq/brand-check`:**
+- [x] **Export plain ESM `.js` oxlint presets from `@hmziq/brand-check`:**
   - `./oxlint` — base rules (no `brand`-internal paths; use `**/` globs so overrides work at any monorepo depth).
   - `./oxlint/type-aware` — opt-in type-aware rules (documents `oxlint-tsgolint` peer dep).
-  - Consumers either use `oxlint.config.ts` (`defineConfig({ extends: [brandOxlint] })`) **or** run `hmziq-brand lint` (a thin wrapper that resolves the preset and passes `--type-aware --deny-warnings --report-unused-disable-directives-severity=error` automatically).
-- [ ] **Export shared `oxfmt` preset:**
+  - Consumers either use `oxlint.config.ts` (`defineConfig({ extends: [brandOxlint] })`) **or** run `hmziq-brand lint` (a thin wrapper that resolves the preset and passes `--deny-warnings --report-unused-disable-directives-severity=error` automatically, and `--type-aware` when `oxlint-tsgolint` is installed).
+- [x] **Export shared `oxfmt` preset:**
   - `./oxfmt.json` + `hmziq-brand fmt` / `hmziq-brand fmt --check`.
-- [ ] **Export strictness-only TypeScript overlay (`./tsconfig.strict.json`):**
+- [x] **Export strictness-only TypeScript overlay (`./tsconfig.strict.json`):**
   - Include only strictness flags (`strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax`).
   - Omit `module`, `target`, `lib`, `jsx`, `noEmit`, `moduleDetection`, and `erasableSyntaxOnly` so Astro (`astro/tsconfigs/strict`), SvelteKit, Expo (`expo/tsconfig.base`), and Cloudflare Workers keep their own environment bases without conflict.
 - [ ] **Dogfood in `brand`:**
-  - Make `~/brand`'s own root lint/tsconfig extend the exported presets so they can never drift.
-- [ ] **Add `hmziq-brand init`:**
+  - Make `~/brand`'s own root lint/tsconfig extend the exported presets so they can never drift. (lint and tsconfig do; the root has no `.oxfmtrc.json` for the shared oxfmt preset)
+- [x] **Add `hmziq-brand init`:**
   - Scaffolds the minimal config files (`brand.config.ts`, `oxlint.config.ts`, `.oxfmtrc.json`, optional `.claude/settings.json` hook) for a new repo in one command.
 
 ---
 
 ### Phase 3 — 3rd-Party Color Schemes & Neutral Theme Contract
-*Audit finding: `theme.css` + kits currently have ~65–70 direct references to `--orange`, `--on-orange`, `.band-orange`, `--mark-square` (literal `oklch`), and `RingMotion.orange`. Overriding `--primary` alone produces a half-themed site.*
+*Audit finding: `theme.css` + kits had ~65–70 direct references to `--orange`, `--on-orange`, `.band-orange`, `--mark-square` (literal `oklch`), and `RingMotion.orange`. Overriding `--primary` alone produces a half-themed site.*
 
-- [ ] **Split `packages/brand-core/theme.css` into two layers:**
+- [x] **Split `packages/brand-core/theme.css` into two layers:**
   1. `system.css` — typography scale, weights, radii, shadows, spacing, dark variant, base/component layers (never overridden by 3rd parties).
   2. `palette.css` — hmziq's default color tokens (light + dark).
   - Keep `theme.css` as a convenience barrel importing `system.css` + `palette.css` for 1st-party hmziq repos.
 - [ ] **Replace hardcoded accent hues in components with semantic roles:**
-  - Introduce `--brand`, `--on-brand`, `--brand-ink`, `--brand-display`, `.band-brand`, and derive `--mark-square` from `--brand` (defaulting `--brand: var(--orange)` in hmziq's `palette.css`).
-  - Audit and migrate direct `orange` references across `brand-core`, `brand-astro`, and `brand-svelte` (`--orange` stays strictly a data/chart/status hue).
-  - Ensure `--primary-foreground` / `--on-brand` is part of the palette contract so dark 3rd-party primaries maintain AA contrast.
+  - [x] Introduce `--brand`, `--on-brand`, `--brand-ink`, `--brand-display`, `.band-brand`, and derive `--mark-square` from `--brand` (defaulting `--brand: var(--orange)` in hmziq's `palette.css`).
+  - [ ] Audit and migrate direct `orange` references across `brand-core`, `brand-astro`, and `brand-svelte` (`--orange` stays strictly a data/chart/status hue). (`.band-orange`, `--on-orange` and `--band-orange-muted` stay as aliases; `text-on-orange` is still in `stories-data-step-demos.svelte` and `.band-orange` in `short-sample.astro`)
+  - [x] Ensure `--primary-foreground` / `--on-brand` is part of the palette contract so dark 3rd-party primaries maintain AA contrast.
 - [ ] **Separate universal rules from hmziq-house rules in `@hmziq/brand-check`:**
-  - `"profile": "hmziq"` — all rules (including `scale`, `scale-names`, `labels`).
-  - `"profile": "core"` — universal invariants (`colors`, `motion`, `above-h1`, `classes`, `comments`, `suppressions`) for 3rd-party sites that customize spacing/type scales or use different UI primitives.
+  - [x] `"profile": "hmziq"` — all rules (including `scale`, `scale-names`, `labels`). (`comments` stays opt-in through `enable`)
+  - [ ] `"profile": "core"` — universal invariants (`colors`, `motion`, `above-h1`, `classes`, `comments`, `suppressions`) for 3rd-party sites that customize spacing/type scales or use different UI primitives. (`comments` is not in the profile; turn it on with `enable: ["comments"]`)
 - [ ] **Expose `hmziq-brand contrast --theme <palette.css>`:**
-  - Compose `system.css` + consumer `palette.css` before running `color.measure()` so inherited tokens resolve accurately, and verify all required semantic tokens are overridden (catching half-migrated palettes).
-  - Document the contract for non-CSS color consumers (OG card generators / `SiteHead` `theme-color` reading composed tokens).
-- [ ] **Add a 3rd-party fixture in CI:**
-  - A neutral-identity, non-orange (e.g. blue/slate) Astro fixture using `defineSite` (without `presets/hmziq`), passing `hmziq-brand check` + `hmziq-brand contrast` in light and dark mode.
+  - [x] Compose `system.css` + consumer `palette.css` before running `color.measure()` so inherited tokens resolve accurately, and verify all required semantic tokens are overridden (catching half-migrated palettes).
+  - [ ] Document the contract for non-CSS color consumers (OG card generators / `SiteHead` `theme-color` reading composed tokens). (`themeColors` and `paletteTokens` are exported and tested in `check-third-party`; no prose doc found)
+- [x] **Add a 3rd-party fixture in CI:**
+  - A neutral-identity, non-orange (e.g. blue/slate) Astro fixture using `defineSite` (without `presets/hmziq`), passing `hmziq-brand check` + `hmziq-brand contrast` in light and dark mode. (`scripts/check-third-party.ts`)
 
 ---
 

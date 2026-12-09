@@ -97,6 +97,6 @@
 
 	<p class="text-sm text-muted-foreground">
 		Remembered your password?
-		<a href={links.signIn} class="text-primary underline underline-offset-4 hover:underline">Sign in</a>
+		<a href={links.signIn} class="text-brand-ink underline underline-offset-4 hover:underline">Sign in</a>
 	</p>
 </div>

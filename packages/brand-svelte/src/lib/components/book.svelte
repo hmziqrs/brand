@@ -23,7 +23,7 @@
 		class?: string;
 	} = $props();
 
-	const tones = { oxide: "band-orange", ink: "dark", paper: "light" } as const;
+	const tones = { oxide: "band-brand", ink: "dark", paper: "light" } as const;
 	const face = $derived(tones[tone]);
 	const faceData = $derived(tone === "oxide" ? undefined : tone);
 

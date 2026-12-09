@@ -70,7 +70,7 @@
 </Story>
 
 <Story name="On the band" asChild>
-	<section class="band-orange relative overflow-hidden rounded-card">
+	<section class="band-brand relative overflow-hidden rounded-card">
 		<BandArcs />
 		<div class="relative p-12">
 			<h2 class="text-section font-medium">One person. All of it.</h2>

@@ -108,10 +108,10 @@
 		{ name: "Dot", note: "A round dot instead of the square.", look: { shape: "dot", size: 0.3, markSize: 0.26 } },
 		{ name: "Mono", note: "JetBrains Mono letters.", look: { font: "mono", weight: 500, tracking: -0.04 } },
 		{ name: "On a plate", note: "The wordmark on a tile of its own.", look: { plate: "foreground", color: "background", surfaceMove: "shimmer" } },
-		{ name: "Orange tile", note: "The mark on orange.", look: { tile: "mark-square", symbol: "on-orange", markSquare: "on-orange" } },
+		{ name: "Brand tile", note: "The mark on the brand color.", look: { tile: "mark-square", symbol: "on-brand", markSquare: "on-brand" } },
 	]
 	const materialPresets: Preset[] = [
-		{ name: "Copper", note: "Copper tile and plate, dark letters.", look: { material: "copper-sweep", materialOn: "both", color: "on-orange", symbol: "on-orange", markSquare: "on-orange", square: "on-orange", materialZoom: 1.6 } },
+		{ name: "Copper", note: "Copper tile and plate, dark letters.", look: { material: "copper-sweep", materialOn: "both", color: "on-brand", symbol: "on-brand", markSquare: "on-brand", square: "on-brand", materialZoom: 1.6 } },
 		{ name: "Metal rim", note: "The plain tile in a ring of brushed alloy.", look: { material: "brushed-alloy", materialOn: "mark", materialFill: 0, materialEdge: 0.06, corner: 26 } },
 		{ name: "Copper frame", note: "A hammered copper border around the tile and the wordmark.", look: { material: "hammered-copper", materialOn: "both", tile: "background", symbol: "foreground", plate: "background", materialFill: 0, materialEdge: 0.05, platePad: 0.4, plateCorner: 0.3 } },
 		{ name: "Carbon", note: "Carbon twill under a veil of the page color.", look: { material: "carbon-twill", materialOn: "both", tile: "background", plate: "background", symbol: "foreground", materialFill: 0.6, materialZoom: 2.2, platePad: 0.4 } },
@@ -142,7 +142,7 @@
 	const percent = (v: number) => `${Math.round(v * 100)}%`
 
 	type Show = "all" | "wordmark" | "mark" | "header" | "signature"
-	type Backdrop = "page" | "gray" | "orange"
+	type Backdrop = "page" | "gray" | "brand"
 </script>
 
 <script lang="ts">
@@ -289,7 +289,7 @@
 				options={[
 					{ value: "page", label: "Page" },
 					{ value: "gray", label: "Grey band" },
-					{ value: "orange", label: "Orange band" },
+					{ value: "brand", label: "Brand band" },
 				]}
 				value={backdrop}
 				onValueChange={(v) => (backdrop = v as Backdrop)}
@@ -305,7 +305,7 @@
 				</Button>
 			{/if}
 		</div>
-		<div class={cn(mode, "overflow-hidden rounded-card border bg-background p-6 sm:p-12", backdrop === "gray" && "band-gray", backdrop === "orange" && "band-orange")}>
+		<div class={cn(mode, "overflow-hidden rounded-card border bg-background p-6 sm:p-12", backdrop === "gray" && "band-gray", backdrop === "brand" && "band-brand")}>
 			{#if show === "all"}
 				<div class="flex flex-col gap-12">
 					{@render headerView()}

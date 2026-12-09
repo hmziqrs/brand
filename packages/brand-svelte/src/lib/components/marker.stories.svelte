@@ -11,7 +11,7 @@
 
 <Story name="Default" asChild>
 	<p class="flex items-center gap-3 text-sm text-muted-foreground">
-		<Marker class="text-primary" />
+		<Marker class="text-brand-ink" />
 		Free and open source. MIT or Apache-2.0.
 	</p>
 </Story>
@@ -19,7 +19,7 @@
 <Story name="Filled" asChild>
 	<ul class="flex flex-col gap-2">
 		<li class="flex items-center gap-3">
-			<Marker filled class="text-primary" />
+			<Marker filled class="text-brand-ink" />
 			Installation
 		</li>
 		<li class="flex items-center gap-3 text-muted-foreground">

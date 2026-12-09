@@ -51,7 +51,7 @@
 						class={cn(
 							"group/channel relative isolate flex h-full min-h-[11rem] flex-col gap-2 overflow-hidden rounded-card p-6 no-underline sm:min-h-[13.5rem]",
 							recipes.focusRing,
-							c.oxide ? "band-orange" : "ring-1 ring-foreground/10 transition-shadow hover:ring-primary/50 motion-reduce:transition-none",
+							c.oxide ? "band-brand" : "ring-1 ring-foreground/10 transition-shadow hover:ring-primary/50 motion-reduce:transition-none",
 						)}
 					>
 						<span class="mb-auto flex items-start justify-between gap-3 pb-6 sm:pb-8">
@@ -99,7 +99,7 @@
 	{/if}
 	{#if note}
 		<p class={cn("mt-4 flex items-center gap-2", recipes.type.small)}>
-			<Marker class="text-primary" />
+			<Marker class="text-brand-ink" />
 			{note}
 		</p>
 	{/if}

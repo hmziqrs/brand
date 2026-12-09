@@ -126,7 +126,7 @@
 <Story name="Aspect ratio" asChild>
 	<div class="flex gap-2">
 		{#each [["1:1", "size-8"], ["4:3", "h-7 w-9"], ["16:9", "h-6 w-10"], ["9:16", "h-10 w-6"]] as [r, box] (r)}
-			<button onclick={() => (ratio = r)} class="flex w-20 flex-col items-center gap-2 rounded-control border p-3 text-xs {ratio === r ? 'border-primary bg-primary/10 text-primary' : 'bg-card text-muted-foreground hover:bg-muted'}">
+			<button onclick={() => (ratio = r)} class="flex w-20 flex-col items-center gap-2 rounded-control border p-3 text-xs {ratio === r ? 'border-primary bg-primary/10 text-brand-ink' : 'bg-card text-muted-foreground hover:bg-muted'}">
 				<span class="h-10 grid place-items-center"><span class="rounded-control border-2 border-current {box}"></span></span>{r}
 			</button>
 		{/each}
@@ -148,9 +148,9 @@
 		{#each ["Ada", "Grace", "Linus", "Margaret"] as name (name)}
 			{@const on = picked.includes(name)}
 			<button onclick={() => (picked = on ? picked.filter((p) => p !== name) : [...picked, name])} class="flex w-full items-center gap-3 rounded-control px-2 py-2 {on ? 'bg-muted' : 'hover:bg-muted/60'}">
-				<span class="grid size-6 place-items-center rounded-full bg-primary/20 text-xs font-semibold text-primary">{name[0]}</span>
+				<span class="grid size-6 place-items-center rounded-full bg-primary/20 text-xs font-semibold text-brand-ink">{name[0]}</span>
 				<span class="flex-1 text-left">{name}</span>
-				{#if on}<Check class="lucide size-4 text-primary" />{/if}
+				{#if on}<Check class="lucide size-4 text-brand-ink" />{/if}
 			</button>
 		{/each}
 	</div>
@@ -173,7 +173,7 @@
 
 <Story name="Like and share" asChild>
 	<div class="flex items-center gap-2">
-		<button onclick={() => (liked = !liked)} class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm {liked ? 'border-primary bg-primary/10 text-primary' : 'bg-card text-muted-foreground hover:bg-muted'}">
+		<button onclick={() => (liked = !liked)} class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm {liked ? 'border-primary bg-primary/10 text-brand-ink' : 'bg-card text-muted-foreground hover:bg-muted'}">
 			<Heart class="lucide size-4 {liked ? 'fill-current' : ''}" />{liked ? 129 : 128}
 		</button>
 		<button class="flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm text-muted-foreground hover:bg-muted"><Share2 class="lucide size-4" />Share</button>

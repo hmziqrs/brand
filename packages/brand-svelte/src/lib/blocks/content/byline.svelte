@@ -53,7 +53,7 @@
 			<span class="flex min-w-0 flex-col gap-1">
 				<span class={type.label}>{label}</span>
 				{#if author.href}
-					<a href={author.href} class={cn("w-fit rounded-control text-sm font-medium text-foreground transition-colors hover:text-primary motion-reduce:transition-none", focusRing)}>
+					<a href={author.href} class={cn("w-fit rounded-control text-sm font-medium text-foreground transition-colors hover:text-brand-ink motion-reduce:transition-none", focusRing)}>
 						{author.name}
 					</a>
 				{:else}

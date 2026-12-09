@@ -57,7 +57,7 @@
 				<span class="grid size-9 place-items-center rounded-full bg-destructive"><PhoneOff class="lucide size-4" /></span>
 				<span class="grid size-9 place-items-center rounded-full bg-primary"><Phone class="lucide size-4" /></span>
 			{:else if island === "flight"}
-				<Plane class="lucide size-5 text-primary" />
+				<Plane class="lucide size-5 text-brand-ink" />
 				<div class="flex-1"><div class="flex justify-between font-mono text-sm font-semibold"><span>LHE</span><span>LHR</span></div><div class="mt-1 h-1 rounded-full bg-background/20"><div class="h-full w-3/5 rounded-full bg-primary"></div></div></div>
 				<span class="text-xs opacity-60">2h 10m</span>
 			{:else}

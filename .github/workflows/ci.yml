@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [master, "plan/**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run --filter @hmziq/brand-check test
+      - run: bun run --filter @hmziq/brand-check test:dist
+      - run: bun run --filter @hmziq/brand-astro test
+      - run: bun run check:kit
+      - run: bun run check:parity
+      - run: bun run check:markup
+      - run: bun run check:contrast
+      - run: bun run check:assets
+
+  fresh-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: bun install --frozen-lockfile
+      - run: bun run check:fresh-package
+      - run: bun run check:third-party
+      - run: bun run check:exports
+      - run: bun run check:neutral
+      - run: bun run check:shader-posters

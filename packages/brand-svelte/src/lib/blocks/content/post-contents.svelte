@@ -177,7 +177,7 @@
 							item.depth === 3 && "pl-8 text-sm",
 						)}
 					>
-						{#if numbered}<span class="min-w-6 text-xs font-medium tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>{/if}
+						{#if numbered}<span class="min-w-6 text-xs font-medium tabular-nums text-brand-ink">{String(i + 1).padStart(2, "0")}</span>{/if}
 						<span>{item.label}</span>
 					</a>
 				</li>

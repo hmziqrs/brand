@@ -4,6 +4,8 @@ import { createRequire } from "node:module"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
+import sharp from "sharp"
+
 import * as testCard from "../../assets/test/source/test-card.ts"
 import * as socialBanners from "../../assets/social/source/banners.ts"
 import * as socialOg from "../../assets/social/source/og.ts"
@@ -54,6 +56,8 @@ const sha256 = (bytes: Buffer): string => createHash("sha256").update(bytes).dig
 
 const baseInputs: string[] = [
   "packages/brand-core/theme.css",
+  "packages/brand-core/system.css",
+  "packages/brand-core/palette.css",
   "packages/brand-core/rings.css",
   "packages/brand-core/src/color.ts",
   "packages/brand-core/src/presets/hmziq.ts",
@@ -64,7 +68,6 @@ const baseInputs: string[] = [
   "packages/brand-core/shader-textures/carbon-twill-480.webp",
   "scripts/assets/assets-lib.ts",
   "scripts/assets/render-assets.ts",
-  "bun.lock",
 ]
 const baseInputDirs: string[] = [
   "packages/brand-core/src/motion",
@@ -123,7 +126,7 @@ export const manifestPath = (target: Target): string => join(exportsDir(target),
 export const rendererVersions: Record<string, string> = (() => {
   const require = createRequire(join(root, "package.json"))
   const at = (name: string): string => (JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")) as { version: string }).version
-  return { "@resvg/resvg-js": at("@resvg/resvg-js"), "opentype.js": at("opentype.js"), "png-to-ico": at("png-to-ico") }
+  return { "@resvg/resvg-js": at("@resvg/resvg-js"), "opentype.js": at("opentype.js"), "png-to-ico": at("png-to-ico"), pngjs: at("pngjs"), sharp: at("sharp"), libvips: sharp.versions.vips ?? "unknown" }
 })()
 
 function* walk(dir: string): Generator<string> {

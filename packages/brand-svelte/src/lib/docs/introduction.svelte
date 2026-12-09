@@ -96,7 +96,7 @@
 
 	<h2>Changing the brand color later</h2>
 	<p>
-		<code>--primary</code> in <code>theme.css</code> points at <code>--orange</code>, once for
+		<code>--brand</code> in <code>palette.css</code> points at <code>--orange</code>, once for
 		light (<code>:root</code>) and once for dark (<code>.dark</code>). Point it at another
 		color and the focus ring, charts, sidebar and code keywords follow, in every site and every
 		component here. See <strong>Colors</strong> for the details.

@@ -6,6 +6,6 @@
 </script>
 
 <code class="font-mono">
-	<span class="text-primary select-none">$ </span>
+	<span class="text-brand-ink select-none">$ </span>
 	<ShellParts {command} />
 </code>

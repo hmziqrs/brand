@@ -97,7 +97,7 @@
 	<form data-slot="donate-wallet" class={cn("flex flex-col gap-3", className)} onsubmit={send}>
 		<p class="text-sm text-foreground/85">Or send {coin.ticker} on {route.chain.name} from your browser wallet</p>
 		{#if route.chain.testnet}
-			<p class="flex items-center gap-2 font-mono text-xs text-primary"><Marker class="text-primary" />Test network · these coins are worth nothing</p>
+			<p class="flex items-center gap-2 font-mono text-xs text-brand-ink"><Marker class="text-brand-ink" />Test network · these coins are worth nothing</p>
 		{/if}
 		{#if wallets.length > 1}
 			<div role="radiogroup" aria-label="Wallet" class="flex flex-wrap gap-2">
@@ -110,7 +110,7 @@
 						onclick={() => (walletId = w.id)}
 						class={cn(
 							"inline-flex h-8 items-center gap-2 rounded-control px-3 text-sm font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 disabled:opacity-50 motion-reduce:transition-none",
-							w.id === wallet.id && "text-primary ring-primary/70",
+							w.id === wallet.id && "text-brand-ink ring-primary/70",
 						)}
 					>
 						{#if w.icon}<img src={w.icon} alt="" class="size-4 rounded-[25%]" />{:else}<Wallet class="lucide size-4" />{/if}
@@ -127,9 +127,9 @@
 				<ol class="flex flex-col gap-2">
 					{#each steps as s, i (s.id)}
 						<li class={cn("flex items-center gap-3 text-sm", i > at && "text-muted-foreground", i === at && "font-medium")}>
-							<Marker filled={i < at} class={cn(i < at ? "text-success" : i === at ? "text-primary" : "text-foreground/30")} />
+							<Marker filled={i < at} class={cn(i < at ? "text-success" : i === at ? "text-brand-ink" : "text-foreground/30")} />
 							{s.label}
-							{#if i === at}<span class="ml-auto font-mono text-xs text-primary">{s.id === "chain" ? "pending" : "waiting"}</span>{/if}
+							{#if i === at}<span class="ml-auto font-mono text-xs text-brand-ink">{s.id === "chain" ? "pending" : "waiting"}</span>{/if}
 						</li>
 					{/each}
 				</ol>
@@ -182,7 +182,7 @@
 		{#if family}
 			<p class="text-sm text-foreground/85">
 				No {familyName[family]} wallet that reaches {route.chain.name} in this browser. Send from
-				{#each famousWallets[family] as f, i (f.name)}{i ? (i === famousWallets[family].length - 1 ? " or " : ", ") : ""}<a href={f.url} target="_blank" rel="noreferrer" class="text-primary underline underline-offset-3">{f.name}</a>{/each}, or scan the code with a phone wallet.
+				{#each famousWallets[family] as f, i (f.name)}{i ? (i === famousWallets[family].length - 1 ? " or " : ", ") : ""}<a href={f.url} target="_blank" rel="noreferrer" class="text-brand-ink underline underline-offset-3">{f.name}</a>{/each}, or scan the code with a phone wallet.
 			</p>
 		{:else}
 			<p class="text-sm text-foreground/85">Pay from a wallet app on this device, or scan the code with your phone.</p>

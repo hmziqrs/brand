@@ -29,7 +29,7 @@ const headId = "newsletter-band-title";
 const external = (link: Link) => link.external ?? site.isExternal(link.href);
 ---
 
-<Section band="orange" data-slot="newsletter-band" aria-labelledby={headId} class={className} {...rest}>
+<Section band="brand" data-slot="newsletter-band" aria-labelledby={headId} class={className} {...rest}>
   <div class="flex max-w-[46rem] flex-col gap-6">
     <h2 id={headId} class={recipes.type.band}>{title}</h2>
     {lede && <p class={recipes.type.lede}>{lede}</p>}

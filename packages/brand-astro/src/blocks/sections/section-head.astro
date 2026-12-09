@@ -30,7 +30,7 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
     <Heading
       id={id}
       class={cn(size === "lg" ? recipes.type.section : "text-xl font-medium text-balance", layout === "center" && "max-w-[18ch]", titleClass)}
-    >{parts.lead}{parts.hit && <span class="text-primary">{parts.hit}</span>}{parts.tail}</Heading>
+    >{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</Heading>
     {lede && layout !== "split" && <p class={recipes.type.lede}>{lede}</p>}
   </div>
   {
@@ -45,7 +45,7 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
               data-slot="section-head-more"
-              class={cn("inline-flex items-center gap-2 rounded-control text-sm font-medium text-primary underline-offset-4 hover:underline", recipes.focusRing)}
+              class={cn("inline-flex items-center gap-2 rounded-control text-sm font-medium text-brand-ink underline-offset-4 hover:underline", recipes.focusRing)}
             >
               {more.label}
               <Arrow class="size-4" aria-hidden="true" />

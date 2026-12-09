@@ -44,7 +44,7 @@
 						</span>
 						<span class="flex shrink-0 flex-col items-end gap-2 text-xs text-muted-foreground">
 							{n.at}
-							{#if n.unread}<Marker filled class="text-primary" /><span class="sr-only">Unread</span>{/if}
+							{#if n.unread}<Marker filled class="text-brand-ink" /><span class="sr-only">Unread</span>{/if}
 						</span>
 					</a>
 				</li>

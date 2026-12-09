@@ -110,7 +110,7 @@
 <div class="py-16 md:py-24">
 	<Container size="wide" class="flex flex-col gap-16">
 		<header class="flex max-w-3xl flex-col gap-4">
-			<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />The component system</p>
+			<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-brand-ink" />The component system</p>
 			<h1 class="text-title font-medium text-balance">Everything a page can be made of, in one place.</h1>
 			<p class="text-lede text-muted-foreground">{total} brand pieces in {groups.length} groups, on top of {stock.length} stock controls. Each one follows the same six rules, so anything here sits next to anything else. <span class="text-foreground">{fresh}</span> are new this week and marked.</p>
 		</header>
@@ -119,7 +119,7 @@
 			<h2 class="text-xl font-medium">Rules every piece follows</h2>
 			<ul class="grid gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
 				{#each rules as [title, body] (title)}
-					<li class="flex flex-col gap-2 border-t pt-4"><span class="flex items-center gap-2 font-medium"><Marker filled class="text-primary" />{title}</span><span class="text-sm text-muted-foreground">{body}</span></li>
+					<li class="flex flex-col gap-2 border-t pt-4"><span class="flex items-center gap-2 font-medium"><Marker filled class="text-brand-ink" />{title}</span><span class="text-sm text-muted-foreground">{body}</span></li>
 				{/each}
 			</ul>
 		</section>

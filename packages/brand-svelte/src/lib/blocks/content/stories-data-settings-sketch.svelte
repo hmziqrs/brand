@@ -46,9 +46,9 @@
 					onpointerleave={l.spot ? () => (spot = null) : undefined}
 				>
 					<span aria-hidden="true" class="w-9 shrink-0 pr-3 text-right text-foreground/40 tabular-nums select-none">{i + 1}</span>
-					<span aria-hidden="true" class={cn('w-3 shrink-0', l.add ? 'text-primary' : 'text-transparent')}>+</span>
+					<span aria-hidden="true" class={cn('w-3 shrink-0', l.add ? 'text-brand-ink' : 'text-transparent')}>+</span>
 					{#if l.key}
-						<span class="whitespace-pre text-foreground/55">{'    '}"</span><span class={cn('whitespace-pre', lit ? 'text-primary' : 'text-foreground')}>{l.key}</span><span class="whitespace-pre text-foreground/55">": "</span><span class="whitespace-pre text-foreground/80">{l.value}</span><span class="whitespace-pre text-foreground/55">"{l.last ? '' : ','}</span>
+						<span class="whitespace-pre text-foreground/55">{'    '}"</span><span class={cn('whitespace-pre', lit ? 'text-brand-ink' : 'text-foreground')}>{l.key}</span><span class="whitespace-pre text-foreground/55">": "</span><span class="whitespace-pre text-foreground/80">{l.value}</span><span class="whitespace-pre text-foreground/55">"{l.last ? '' : ','}</span>
 					{:else}
 						<span class="whitespace-pre text-foreground/70">{l.text}</span>
 					{/if}

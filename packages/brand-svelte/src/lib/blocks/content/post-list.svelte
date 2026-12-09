@@ -133,7 +133,7 @@
 							class="group grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-border py-6 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[3.5rem_minmax(0,1fr)_auto] md:gap-x-8"
 						>
 							<span class={cn("text-sm", type.number)}>{String(post.number ?? i + 1).padStart(2, "0")}</span>
-							<span class="text-xl font-medium text-balance text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline">{post.title}</span>
+							<span class="text-xl font-medium text-balance text-foreground decoration-brand-ink decoration-1 underline-offset-4 group-hover:underline">{post.title}</span>
 							<PostMeta {post} {tone} link={false} class="col-start-2 md:col-start-3 md:justify-end md:self-center" />
 						</a>
 					</li>
@@ -165,7 +165,7 @@
 							<a href={post.href} class="group grid gap-2 py-6 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-6">
 								<PostMeta {post} {tone} link={false} />
 								<span class="flex min-w-0 flex-col gap-2">
-									<span class="text-base font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
+									<span class="text-base font-medium decoration-brand-ink underline-offset-4 group-hover:underline">{post.title}</span>
 									{#if post.summary}<span class="text-sm text-muted-foreground">{post.summary}</span>{/if}
 								</span>
 							</a>
@@ -174,7 +174,7 @@
 						<li data-post data-topic={post.topic} data-search={searchable(post)}>
 							<a href={post.href} class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
 								<time datetime={datetime(post)} class="min-w-24 text-sm text-muted-foreground tabular-nums">{site.date(post.date)}</time>
-								<span class="font-medium decoration-primary underline-offset-4 group-hover:underline">{post.title}</span>
+								<span class="font-medium decoration-brand-ink underline-offset-4 group-hover:underline">{post.title}</span>
 								{#if post.topic}<span class="ml-auto text-sm text-muted-foreground">{site.topicLabel(post.topic)}</span>{/if}
 							</a>
 						</li>

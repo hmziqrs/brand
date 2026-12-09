@@ -1,36 +1,50 @@
 {
   "name": "@hmziq/brand-astro",
   "version": "0.1.0",
-  "description": "The hmziq brand kit for Astro: Starwind UI stock components with the brand's changes, plus the brand pieces, blocks and the brand() integration. Install from npm or copy pieces in from the Astro registry.",
   "license": "SEE LICENSE IN LICENSE",
+  "description": "The hmziq brand kit for Astro: Starwind UI stock components with the brand's changes, plus the brand pieces, blocks and the brand() integration.",
+  "homepage": "https://brand.hmziq.rs",
+  "bugs": {
+    "url": "https://github.com/hmziqrs/brand/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hmziqrs/brand.git",
     "directory": "packages/brand-astro"
   },
-  "homepage": "https://github.com/hmziqrs/brand/tree/master/packages/brand-astro",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
   "type": "module",
+  "keywords": [
+    "astro-component"
+  ],
   "exports": {
     "./integration": {
       "types": "./dist/integration/index.d.ts",
-      "bun": "./integration/index.ts",
       "default": "./dist/integration/index.js"
     },
     "./package.json": "./package.json",
     "./*": "./src/*"
   },
+  "imports": {
+    "#brand/*": "./src/*"
+  },
   "files": [
     "src",
     "integration",
-    "dist",
-    "registry.json",
-    "README.md",
-    "LICENSE",
+    "dist/integration",
     "CHANGELOG.md"
   ],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.astro"
+  ],
   "scripts": {
-    "build": "rm -rf dist && tsc -p integration/tsconfig.build.json",
-    "prepare": "bun run build",
+    "build": "tsup",
     "prepack": "bun run build",
     "typecheck": "tsc -p integration/tsconfig.json && astro check --minimumFailingSeverity warning",
     "check:a11y": "bun scripts/axe.ts",
@@ -51,12 +65,23 @@
     "tailwind-variants": "^3.3.1",
     "tw-animate-css": "^1.4.0"
   },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@axe-core/playwright": "^4.13.0",
+    "@hmziq/brand-check": "workspace:*",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "^7.3.5",
+    "playwright": "^1.63.0",
+    "tailwindcss": "^4.3.0",
+    "tsup": "8.5.1",
+    "typescript": "~6.0.3"
+  },
   "peerDependencies": {
+    "@hmziq/brand-check": "workspace:^",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^7.0.0",
     "tailwindcss": "^4.1.0",
-    "three": "^0.184.0",
-    "@hmziq/brand-check": "workspace:^"
+    "three": "^0.184.0"
   },
   "peerDependenciesMeta": {
     "@hmziq/brand-check": {
@@ -65,28 +90,5 @@
     "three": {
       "optional": true
     }
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@axe-core/playwright": "^4.13.0",
-    "@tailwindcss/vite": "^4.3.0",
-    "astro": "^7.3.5",
-    "playwright": "^1.63.0",
-    "tailwindcss": "^4.3.0",
-    "typescript": "~6.0.3",
-    "@hmziq/brand-check": "workspace:*"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "keywords": [
-    "astro-component"
-  ],
-  "imports": {
-    "#brand/*": "./src/*"
-  },
-  "sideEffects": [
-    "**/*.css",
-    "**/*.astro"
-  ]
+  }
 }

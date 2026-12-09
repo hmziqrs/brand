@@ -40,7 +40,7 @@ const differs = (cells: PricingCell[]) => new Set(cells.map(String)).size > 1;
               role="columnheader"
               data-colhead={i}
               data-show={i === pick ? "" : undefined}
-              class={cn("col-span-2 hidden min-w-0 items-center gap-x-3 rounded-card p-3 data-show:flex sm:p-4 md:col-span-1 md:flex md:flex-col md:items-stretch", t.pick ? "band-orange" : "ring-1 ring-foreground/10")}
+              class={cn("col-span-2 hidden min-w-0 items-center gap-x-3 rounded-card p-3 data-show:flex sm:p-4 md:col-span-1 md:flex md:flex-col md:items-stretch", t.pick ? "band-brand" : "ring-1 ring-foreground/10")}
             >
               <div class="min-w-0 flex-1 md:flex-none">
                 <span class="block truncate text-sm font-medium">{t.name}</span>
@@ -82,7 +82,7 @@ const differs = (cells: PricingCell[]) => new Set(cells.map(String)).size > 1;
                 >
                   {c === true ? (
                     <>
-                      <Check class="size-4 shrink-0 text-primary" />
+                      <Check class="size-4 shrink-0 text-brand-ink" />
                       <span class="sr-only">Included</span>
                     </>
                   ) : c === false ? (

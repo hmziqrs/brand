@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import picomatch from "picomatch";
+import type { Exemption, Rule } from "./types.ts";
 
 export const sourceExtensions = /\.(tsx?|css|astro|svelte)$/;
 export const commentExtensions = /\.(?:[cm]?[jt]sx?|css|astro|svelte|html)$/;
@@ -17,6 +18,13 @@ export class MissingRootError extends Error {
   }
 }
 
+const defaultIgnores = new Set(["node_modules", "dist", "build", "coverage", ".astro", ".wrangler", ".svelte-kit", "vendor"]);
+
+const ignored = (file: string, root: string): boolean => {
+  const rel = relative(root, file);
+  return rel.endsWith(".d.ts") || rel.split(sep).some((segment) => segment.startsWith(".") || defaultIgnores.has(segment));
+};
+
 export async function collect(roots: readonly string[], accept: (file: string) => boolean, cwd: string): Promise<string[]> {
   const missing: string[] = [];
   const found: string[] = [];
@@ -24,10 +32,42 @@ export async function collect(roots: readonly string[], accept: (file: string) =
     const info = await stat(root).catch(() => null);
     if (info === null) missing.push(root);
     else if (info.isFile()) found.push(root);
-    else await walk(root, accept, found);
+    else await discover(root, accept, found);
   }
   if (missing.length > 0) throw new MissingRootError(missing);
   return found;
+}
+
+type Walk = { accept: (file: string) => boolean; out: string[]; root: string };
+
+async function discover(root: string, accept: (file: string) => boolean, out: string[]): Promise<void> {
+  const names = gitNames(root);
+  if (names === null || names.length === 0) {
+    await walk(root, { accept, out, root });
+    return;
+  }
+  for (const name of names) {
+    const file = resolve(root, name);
+    if (existsSync(file) && !ignored(file, root) && accept(file)) out.push(file);
+  }
+}
+
+function gitNames(root: string): string[] | null {
+  if (ignoredRoot(root)) return null;
+  try {
+    return git(root, ["ls-files", "-co", "--exclude-standard", "-z"]).split("\0").filter((name) => name !== "").sort();
+  } catch {
+    return null;
+  }
+}
+
+function ignoredRoot(root: string): boolean {
+  try {
+    git(root, ["check-ignore", "--no-index", "-q", "."]);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function isDirectory(path: string, entry: { isSymbolicLink(): boolean; isDirectory(): boolean }): Promise<boolean> {
@@ -35,17 +75,17 @@ async function isDirectory(path: string, entry: { isSymbolicLink(): boolean; isD
   return (await stat(path).catch(() => null))?.isDirectory() ?? false;
 }
 
-async function walk(dir: string, accept: (file: string) => boolean, out: string[]): Promise<void> {
+async function walk(dir: string, state: Walk): Promise<void> {
   const entries = (await readdir(dir, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name));
   for (const entry of entries) {
-    if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
     const path = join(dir, entry.name);
-    if (await isDirectory(path, entry)) await walk(path, accept, out);
-    else if (accept(path)) out.push(path);
+    if (ignored(path, state.root)) continue;
+    if (await isDirectory(path, entry)) await walk(path, state);
+    else if (state.accept(path)) state.out.push(path);
   }
 }
 
-export function exemption(exempt: readonly string[] | ((file: string) => boolean) | undefined, cwd: string): (file: string) => boolean {
+export function exemption(exempt: Exemption | undefined, cwd: string): (file: string, rule: Rule) => boolean {
   if (exempt === undefined) return () => false;
   if (typeof exempt === "function") return exempt;
   const tests = exempt.map((glob) => {

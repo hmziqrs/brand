@@ -34,7 +34,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
         <Tag class="flex flex-col gap-3">
           {b.items.map((it, i) => (
             <li class={ordered ? "grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-2" : "grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3"}>
-              {ordered ? <span class="text-xs font-medium text-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span> : <Marker class="-translate-y-[0.1em] text-primary" />}
+              {ordered ? <span class="text-xs font-medium text-brand-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span> : <Marker class="-translate-y-[0.1em] text-brand-ink" />}
               <div class="flex min-w-0 flex-col gap-3">
                 {it.html && <span set:html={html(it.html)} />}
                 {it.blocks && <Astro.self blocks={it.blocks} prefix={prefix} html={html} />}
@@ -42,7 +42,7 @@ const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.
                   <ul class="flex flex-col gap-3">
                     {it.sub.map((sub) => (
                       <li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">
-                        <Marker class="-translate-y-[0.1em] text-primary" />
+                        <Marker class="-translate-y-[0.1em] text-brand-ink" />
                         <span set:html={html(sub.html ?? "")} />
                       </li>
                     ))}

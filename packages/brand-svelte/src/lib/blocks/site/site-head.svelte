@@ -2,7 +2,8 @@
 	import type { SiteHeadProps } from "@hmziq/brand-core/props";
 	import type { SiteHeadImage } from "@hmziq/brand-core/data";
 	import { feedList, headTags, imageType, themeColors, type HeadImage } from "@hmziq/brand-core/head";
-	import themeCss from "@hmziq/brand-core/theme.css?raw";
+	import paletteCss from "@hmziq/brand-core/palette.css?raw";
+	import systemCss from "@hmziq/brand-core/system.css?raw";
 	import { brandSite } from "$brand/site.js";
 	import ThemeInit from "../../components/theme-init.svelte";
 
@@ -11,6 +12,7 @@
 		image,
 		xImage,
 		theme = true,
+		palette,
 		icons = true,
 		canonical,
 		url,
@@ -20,6 +22,7 @@
 		...page
 	}: SiteHeadProps = $props();
 
+	const themeCss = $derived(`${palette ?? paletteCss}\n${systemCss}`);
 	const config = brandSite();
 	const authorX = config.author?.socials?.find((s) => s.platform === "x");
 	const creator = authorX ? (authorX.handle ?? authorX.href) : undefined;

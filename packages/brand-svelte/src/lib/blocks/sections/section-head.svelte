@@ -52,7 +52,7 @@
 				titleClass,
 			)}
 		>
-			{parts.lead}{#if parts.hit}<span class="text-primary">{parts.hit}</span>{/if}{parts.tail}
+			{parts.lead}{#if parts.hit}<span class="text-brand-display">{parts.hit}</span>{/if}{parts.tail}
 		</svelte:element>
 		{#if lede && layout !== "split"}<p class={recipes.type.lede}>{lede}</p>{/if}
 	</div>
@@ -66,7 +66,7 @@
 					target={more.external ? "_blank" : undefined}
 					rel={more.external ? "noopener noreferrer" : undefined}
 					data-slot="section-head-more"
-					class={cn("inline-flex items-center gap-2 rounded-control text-sm font-medium text-primary underline-offset-4 hover:underline", focusRing)}
+					class={cn("inline-flex items-center gap-2 rounded-control text-sm font-medium text-brand-ink underline-offset-4 hover:underline", focusRing)}
 				>
 					{more.label}
 					<Arrow class="size-4" aria-hidden="true" />

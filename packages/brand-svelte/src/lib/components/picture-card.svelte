@@ -52,7 +52,7 @@
 		lg: "max-w-[52ch] text-lede text-muted-foreground",
 		xl: "max-w-[46ch] text-lede text-muted-foreground",
 	};
-	const titleClass = $derived(["text-foreground decoration-primary underline-offset-4 group-hover:underline", head && "group-hover:decoration-1", titles[size]].filter(Boolean).join(" "));
+	const titleClass = $derived(["text-foreground decoration-brand-ink underline-offset-4 group-hover:underline", head && "group-hover:decoration-1", titles[size]].filter(Boolean).join(" "));
 </script>
 
 <a
@@ -99,6 +99,6 @@
 		<svelte:element this={as} class={titleClass}>{title}</svelte:element>
 		{#if summary}<span class={summaries[size]}>{summary}</span>{/if}
 		{#if meta}<span class="mt-auto text-sm text-muted-foreground">{meta}</span>{/if}
-		{#if more}<span class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-primary">{more} <ArrowRight class="lucide size-4" /></span>{/if}
+		{#if more}<span class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-brand-ink">{more} <ArrowRight class="lucide size-4" /></span>{/if}
 	</span>
 </a>

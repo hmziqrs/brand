@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+packages/brand-core/assets/
+packages/brand-core/.social/
 *.local
 
 # Editor directories and files
@@ -52,8 +54,6 @@ debug-storybook.log
 .codex
 .agents
 
-# Built into brand-core by tsup from assets/fonts
-packages/brand-core/fonts/
 
 # Copied from the root CHANGELOG.md by scripts/release.ts
 packages/*/CHANGELOG.md

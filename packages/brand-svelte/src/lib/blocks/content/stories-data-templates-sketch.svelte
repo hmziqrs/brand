@@ -30,7 +30,7 @@
 				onpointerenter={() => (spot = r.spot)}
 				onpointerleave={() => (spot = null)}
 			>
-				<span class={cn('[overflow-wrap:anywhere]', lit ? 'text-primary' : 'text-foreground')}>{r.id}</span>
+				<span class={cn('[overflow-wrap:anywhere]', lit ? 'text-brand-ink' : 'text-foreground')}>{r.id}</span>
 				<span class="text-foreground/85 [overflow-wrap:anywhere]">{r.opus}</span>
 				<span class="hidden text-foreground/85 [overflow-wrap:anywhere] @[30rem]:block">{r.sonnet}</span>
 				<span class="text-foreground/85 [overflow-wrap:anywhere]">{r.haiku}</span>

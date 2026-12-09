@@ -1,14 +1,12 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { coreRoot } from "./paths.ts";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { coreRoot, kitRoot } from "./paths.ts";
 import type { Site } from "@hmziq/brand-core/site";
 import type { ResolvedIcons } from "@hmziq/brand-core/vite";
 import type { AstroIntegrationLogger } from "astro";
 
-const ext = import.meta.url.endsWith(".ts") ? "ts" : "js";
-
-export const iconRouteFile = fileURLToPath(new URL(`./icon-route.${ext}`, import.meta.url));
+export const iconRouteFile = join(kitRoot, "integration/icon-route.ts");
 
 export const ICON_FILES = [
   "favicon.svg",
@@ -42,7 +40,7 @@ export function injectIconRoutes({ icons, publicDir, injectRoute, logger }: { ic
       clashes.push(name);
       continue;
     }
-    injectRoute({ pattern: `/${name}`, entrypoint: new URL(`./routes/${name}.${ext}`, import.meta.url), prerender: true });
+    injectRoute({ pattern: `/${name}`, entrypoint: pathToFileURL(join(kitRoot, "integration/routes", `${name}.ts`)), prerender: true });
     served.push(name);
   }
   if (clashes.length) {

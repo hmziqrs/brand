@@ -61,7 +61,7 @@
 						<span class="mt-1 flex flex-wrap items-center gap-2">
 							{#each s.meta as m (m)}
 								<Tag class="group-aria-pressed/pick:hidden">{m}</Tag>
-								<Tag tone="orange" class="hidden group-aria-pressed/pick:inline-flex">{m}</Tag>
+								<Tag tone="brand" class="hidden group-aria-pressed/pick:inline-flex">{m}</Tag>
 							{/each}
 							<span class="ml-auto text-sm text-muted-foreground">{s.doc.title}</span>
 						</span>

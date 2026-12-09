@@ -43,7 +43,7 @@
 <div data-slot="faq-page" class={cn('flex flex-col gap-16 md:gap-24', className)} {@attach delegateClicks((e) => inPage(e, top))}>
 	<Section>
 		<div class="flex flex-col gap-6">
-			<h1 class={cn("max-w-[14ch]", type.title)}>{intro.title[0]}<span class="text-primary">{intro.title[1]}</span></h1>
+			<h1 class={cn("max-w-[14ch]", type.title)}>{intro.title[0]}<span class="text-brand-display">{intro.title[1]}</span></h1>
 			<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
 				<p class={cn(type.lede, "max-w-[38rem]")}><RichText text={intro.lede} /></p>
 				<div class="flex w-full max-w-[26rem] flex-col gap-2">

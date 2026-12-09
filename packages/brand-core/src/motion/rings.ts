@@ -52,12 +52,14 @@ export function arcs(
   })
 }
 
-export type OrangeMotion = {
+export type BrandMotion = {
   kind: "still" | "turn" | "breathe" | "orbit"
   seconds?: number
   reverse?: boolean
   grow?: number
 }
+
+export type OrangeMotion = BrandMotion
 
 export type GrayMotion = {
   kind: "still" | "ripple" | "dial" | "turn"
@@ -72,14 +74,17 @@ export type GrayMotion = {
   reverse?: boolean
 }
 
-export type RingMotion = { orange?: OrangeMotion; gray?: GrayMotion }
+export type RingMotion = { brand?: BrandMotion; orange?: BrandMotion; gray?: GrayMotion }
+
+const brandDefaults = {
+  turn: { seconds: 120, reverse: false },
+  breathe: { seconds: 8, grow: 0.08 },
+  orbit: { seconds: 40, reverse: false },
+} as const
 
 export const motionDefaults = {
-  orange: {
-    turn: { seconds: 120, reverse: false },
-    breathe: { seconds: 8, grow: 0.08 },
-    orbit: { seconds: 40, reverse: false },
-  },
+  brand: brandDefaults,
+  orange: brandDefaults,
   gray: {
     ripple: { every: 10, cross: 1.5, glow: 1.6, strength: 0.5, inward: false },
     dial: { rings: 4, step: 24, seconds: 5 },
@@ -89,11 +94,11 @@ export const motionDefaults = {
 
 export const ringPresets = {
   still: {},
-  "ripple-turn": { orange: { kind: "turn" }, gray: { kind: "ripple" } },
-  turn: { orange: { kind: "turn" } },
-  breathe: { orange: { kind: "breathe" } },
-  orbit: { orange: { kind: "orbit" } },
-  pair: { orange: { kind: "turn" }, gray: { kind: "turn" } },
+  "ripple-turn": { brand: { kind: "turn" }, gray: { kind: "ripple" } },
+  turn: { brand: { kind: "turn" } },
+  breathe: { brand: { kind: "breathe" } },
+  orbit: { brand: { kind: "orbit" } },
+  pair: { brand: { kind: "turn" }, gray: { kind: "turn" } },
   dial: { gray: { kind: "dial" } },
   ripple: { gray: { kind: "ripple" } },
 } satisfies Record<string, RingMotion>
@@ -105,19 +110,19 @@ export type RingMove = { ring?: Move; circle?: Move; dot?: Move }
 const pct = (n: number) => `${(Math.min(1, Math.max(0, n)) * 100).toFixed(2)}%`
 const sec = (n: number) => `${n.toFixed(2)}s`
 
-function applyOrange(moves: RingMove[], motion: RingMotion, list: Arc[], accent: number) {
-  const orange = motion.orange
+function applyBrand(moves: RingMove[], motion: RingMotion, list: Arc[], accent: number) {
+  const brand = motion.brand ?? motion.orange
   const target = moves[accent]
   const a = list[accent]
-  if (!orange || orange.kind === "still" || !target || !a) return
-  if (orange.kind === "turn" || orange.kind === "orbit") {
-    const o = { ...motionDefaults.orange[orange.kind], ...orange }
+  if (!brand || brand.kind === "still" || !target || !a) return
+  if (brand.kind === "turn" || brand.kind === "orbit") {
+    const o = { ...motionDefaults.brand[brand.kind], ...brand }
     const part = { kind: "turn", vars: { "--duration": sec(o.seconds), "--turn": o.reverse ? "-360deg" : "360deg" } }
-    if (orange.kind === "turn") target.ring = part
+    if (brand.kind === "turn") target.ring = part
     else target.dot = part
     return
   }
-  const o = { ...motionDefaults.orange.breathe, ...orange }
+  const o = { ...motionDefaults.brand.breathe, ...brand }
   const c = 2 * Math.PI * a.r
   const drawn = Number(a.dash.split(" ")[0])
   const longer = Math.min(c * 0.98, drawn + c * o.grow)
@@ -203,7 +208,7 @@ export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { move
   const random = rng(hash(seed) + 41)
   const faint = list.map((_, i) => i).filter((i) => i !== accent)
   const css: string[] = []
-  applyOrange(moves, motion, list, accent)
+  applyBrand(moves, motion, list, accent)
   applyGray({ moves, css, motion, list, accent, faint, random })
   return { moves, css: css.join("") }
 }

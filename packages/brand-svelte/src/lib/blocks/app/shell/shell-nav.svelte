@@ -53,7 +53,7 @@
 						{#snippet child({ props })}
 							<a href={item.href} {...props} onclick={closeMobile}>
 								{#if Icon}
-									<Icon class={cn("lucide", active && "text-primary")} />
+									<Icon class={cn("lucide", active && "text-brand-ink")} />
 								{/if}
 								<span>{item.label}</span>
 							</a>

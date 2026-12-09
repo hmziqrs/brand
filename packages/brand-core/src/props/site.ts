@@ -109,6 +109,7 @@ export type SiteHeadProps = Omit<HeadPage, "title" | "description" | "canonical"
   image?: SiteHeadImage | string | false;
   xImage?: SiteHeadImage | string | false;
   theme?: boolean;
+  palette?: string;
   pathname?: string;
   base?: string;
 };
@@ -120,7 +121,7 @@ export type ProseProps = {
 
 export type SectionProps = {
   width?: Width;
-  band?: "orange" | "gray";
+  band?: "brand" | "orange" | "gray";
   title?: string;
   accent?: string;
   lede?: string;

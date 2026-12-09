@@ -10,7 +10,7 @@ const must = <T>(value: T | null | undefined): T => {
   return value
 }
 
-const themeCss = readFileSync(fileURLToPath(new URL("../theme.css", import.meta.url)), "utf8")
+const themeCss = ["../palette.css", "../system.css"].map((file) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8")).join("\n")
 
 const site: HeadSite = {
   name: "Blog",

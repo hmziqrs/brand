@@ -9,7 +9,7 @@ export const type = {
   body: "text-body",
   small: "text-sm text-muted-foreground",
   label: "text-sm font-medium text-muted-foreground",
-  number: "font-medium tabular-nums text-primary",
+  number: "font-medium tabular-nums text-brand-ink",
 } as const
 
 export type TypeRole = keyof typeof type

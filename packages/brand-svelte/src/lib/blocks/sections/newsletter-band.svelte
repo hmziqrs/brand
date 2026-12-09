@@ -31,7 +31,7 @@
 	const external = (link: Link) => link.external ?? site.isExternal(link.href);
 </script>
 
-<Section band="orange" data-slot="newsletter-band" aria-labelledby={headId} class={className}>
+<Section band="brand" data-slot="newsletter-band" aria-labelledby={headId} class={className}>
 	<div class="flex max-w-[46rem] flex-col gap-6">
 		<h2 id={headId} class={type.band}>{title}</h2>
 		{#if lede}<p class={type.lede}>{lede}</p>{/if}

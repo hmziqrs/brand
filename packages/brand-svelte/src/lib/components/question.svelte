@@ -23,11 +23,11 @@
 </script>
 
 <details data-slot="question" {open} class={cn("group/q border-b", className)} {...rest}>
-	<summary class="flex cursor-pointer list-none items-center gap-3 rounded-control py-6 font-medium transition-colors outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+	<summary class="flex cursor-pointer list-none items-center gap-3 rounded-control py-6 font-medium transition-colors outline-none hover:text-brand-ink focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
 		{#if number === undefined}
-			<Marker class="text-muted-foreground group-open/q:bg-current group-open/q:text-primary" />
+			<Marker class="text-muted-foreground group-open/q:bg-current group-open/q:text-brand-ink" />
 		{:else}
-			<span class="min-w-8 tabular-nums text-primary">{String(number).padStart(2, "0")}</span>
+			<span class="min-w-8 tabular-nums text-brand-ink">{String(number).padStart(2, "0")}</span>
 		{/if}
 		<span>{#if typeof question === "string"}{question}{:else if question}{@render question()}{/if}</span>
 		{#if topic}<Tag class="ml-auto">{topic}</Tag>{/if}
