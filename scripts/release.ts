@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process"
-import { copyFileSync, readFileSync } from "node:fs"
+import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { hasRelease } from "../packages/brand-core/src/changelog"
@@ -61,6 +62,31 @@ if (who.status === 0 && who.out) console.log(`npm user: ${who.out.trim()}`)
 
 if (!skipCheck) must("bun", ["run", "check"])
 
+function publishPackage(dir: string): void {
+  copyFileSync(join(root, "CHANGELOG.md"), join(dir, "CHANGELOG.md"))
+  try {
+    if (dryRun) {
+      must("bun", ["pm", "pack", "--dry-run"], dir)
+      return
+    }
+    if (!oidc) {
+      must("bun", ["publish", "--access", "public", ...publishArgs], dir)
+      return
+    }
+    const packDir = mkdtempSync(join(tmpdir(), "brand-pack-"))
+    try {
+      must("bun", ["pm", "pack", "--destination", packDir], dir)
+      const tgz = readdirSync(packDir).find((f) => f.endsWith(".tgz"))
+      if (!tgz) throw new Error(`No .tgz produced in ${packDir}`)
+      must("npm", ["publish", join(packDir, tgz), "--access", "public", ...publishArgs], dir)
+    } finally {
+      rmSync(packDir, { recursive: true, force: true })
+    }
+  } finally {
+    rmSync(join(dir, "CHANGELOG.md"), { force: true })
+  }
+}
+
 const tags = new Set(run("git", ["tag", "--list"], root, true).out.split("\n").filter(Boolean))
 const made: string[] = []
 
@@ -70,10 +96,7 @@ for (const { dir, pkg } of manifests) {
     console.log(`${tag} is already on npm, skipped.`)
   } else {
     console.log(`Publishing ${tag}${dryRun ? " (dry run)" : ""}`)
-    copyFileSync(join(root, "CHANGELOG.md"), join(dir, "CHANGELOG.md"))
-    if (dryRun) must("bun", ["pm", "pack", "--dry-run"], dir)
-    else if (oidc) must("npm", ["publish", "--access", "public", ...publishArgs], dir)
-    else must("bun", ["publish", "--access", "public", ...publishArgs], dir)
+    publishPackage(dir)
   }
   if (!dryRun && !tags.has(tag)) {
     must("git", ["tag", "-a", tag, "-m", tag])

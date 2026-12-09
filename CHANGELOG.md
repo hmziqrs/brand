@@ -6,6 +6,12 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-09
+
+### Fixed
+
+- Pack releases with `bun pm pack` before `npm publish` in CI so `workspace:` dependencies resolve to semver ranges instead of leaking `workspace:^` to npm.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added
