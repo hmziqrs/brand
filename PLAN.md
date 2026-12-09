@@ -44,21 +44,21 @@ Do **not** create a separate `@hmziq/brand-config` package unless you later want
 ## 2. Phased Implementation Plan in `~/brand`
 
 ### Phase 0 — Distribution, Compilation & Release Pipeline
-*Prerequisite: right now `brand-astro`, `brand-check`, and `brand-svelte` are `private: true`, all versions are `0.0.0`, `brand-check` and `brand-astro/integration` export raw `.ts`, there are zero git tags, and `.changeset/` + `CHANGELOG.md` were deleted.*
+*Status: done for `brand-core`, `brand-check` and `brand-astro` 0.1.0 (public npm, `bun run release`). `brand-svelte` stays registry-only: its `kit.css` imports `shadcn-svelte`, a devDependency.*
 
-- [ ] **Decide registry & license tier:**
-  - Confirm public npm vs. private registry (GitHub Packages / npm org) for `@hmziq/*`.
-  - Clarify `LICENSE` ("Brand Kit License 1.0") for 3rd-party commercial / `credit: false` sites (separate license key or private package tier).
-- [ ] **Compile consumer-facing JS entry points:**
+- [x] **Decide registry & license tier:**
+  - [x] Confirm public npm vs. private registry (GitHub Packages / npm org) for `@hmziq/*`.
+  - [ ] Clarify `LICENSE` ("Brand Kit License 1.0") for 3rd-party commercial / `credit: false` sites (separate license key or private package tier).
+- [x] **Compile consumer-facing JS entry points:** (the `hmziq-brand` bin stays Bun-only, run from `bin/brand.ts`; the library is compiled for Node-run Astro builds)
   - Build `@hmziq/brand-check` to `dist/index.js`, `dist/index.d.ts`, and `dist/bin/hmziq-brand.js` (`#!/usr/bin/env node` or explicit Bun-only contract in `engines` — prefer Node+Bun compatible JS).
   - Build `@hmziq/brand-astro/integration` to `dist/integration/index.js` + `.d.ts` so Node-run Astro builds never choke on raw `.ts` inside `node_modules`.
   - Add `"prepack": "bun run build"` to `@hmziq/brand-core` (and verify `dist/` is included in `bun pm pack`).
-- [ ] **Package external assets:**
+- [x] **Package external assets:** (`@hmziq/brand-core/social-cards/*`, `@hmziq/brand-core/fonts/*`)
   - Audit consumer references to repo-level `assets/` (`fonts`, `social/source` OG helpers) and export them from `@hmziq/brand-core` (or `@hmziq/brand-assets`).
-- [ ] **Restore versioning & release workflow:**
+- [x] **Restore versioning & release workflow:** (`scripts/release.ts`: publish in order, tag `<name>@<version>`)
   - Remove `private: true` on publishable packages, adopt semver (`0.1.0`+), ensure publish rewrites `workspace:*` to real semver ranges (`bun publish` / Changesets).
   - Restore Changesets (or a lightweight tag + release-manifest workflow) — or delete dead `scripts/consumer-update.ts` and `integration/version-notice.ts` until tags/changelogs exist.
-- [ ] **Tarball smoke-test in CI:**
+- [x] **Tarball smoke-test in CI:** (`check:fresh-package`: tarballs, the CLI, social cards, fonts, an Astro build under Node)
   - Extend `scripts/check-fresh-package.ts` to run `bun pm pack` on all packages and install the tarballs into clean temp fixtures (Node + Bun, UI + non-UI + 3rd-party theme) with zero workspace symlinks.
 
 ---
