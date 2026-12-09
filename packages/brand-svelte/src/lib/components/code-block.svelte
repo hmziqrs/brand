@@ -61,7 +61,7 @@
 			</div>
 		{/if}
 	{#if copy && !bar}
-		<div class="absolute top-2 right-2">
+		<div class="absolute top-2 right-2 rounded-control bg-background">
 			<CopyButton text={current.code} />
 		</div>
 	{/if}
