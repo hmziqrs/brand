@@ -51,12 +51,13 @@ if (run("git", ["status", "--porcelain"], root, true).out.trim()) {
   process.exit(1)
 }
 
-const who = run("bun", ["pm", "whoami"], root, true)
+const oidc = process.env.GITHUB_ACTIONS === "true"
+const who = oidc ? { status: 0, out: "" } : run("bun", ["pm", "whoami"], root, true)
 if (who.status !== 0 && !dryRun) {
   console.error("Not logged in to npm. Run: bunx npm login")
   process.exit(1)
 }
-if (who.status === 0) console.log(`npm user: ${who.out.trim()}`)
+if (who.status === 0 && who.out) console.log(`npm user: ${who.out.trim()}`)
 
 if (!skipCheck) must("bun", ["run", "check"])
 
@@ -70,7 +71,9 @@ for (const { dir, pkg } of manifests) {
   } else {
     console.log(`Publishing ${tag}${dryRun ? " (dry run)" : ""}`)
     copyFileSync(join(root, "CHANGELOG.md"), join(dir, "CHANGELOG.md"))
-    must("bun", dryRun ? ["pm", "pack", "--dry-run"] : ["publish", "--access", "public", ...publishArgs], dir)
+    if (dryRun) must("bun", ["pm", "pack", "--dry-run"], dir)
+    else if (oidc) must("npm", ["publish", "--access", "public", ...publishArgs], dir)
+    else must("bun", ["publish", "--access", "public", ...publishArgs], dir)
   }
   if (!dryRun && !tags.has(tag)) {
     must("git", ["tag", "-a", tag, "-m", tag])
