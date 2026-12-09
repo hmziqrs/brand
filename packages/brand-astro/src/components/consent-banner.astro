@@ -52,7 +52,7 @@ const named = title !== false;
   class={cn(
     "z-50 bg-background text-foreground shadow-overlay ring-1 ring-foreground/10 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-300",
     card ? "w-full max-w-sm rounded-overlay p-6" : "w-full border-t px-6 py-4",
-    floating && (card ? "fixed inset-x-4 bottom-4 sm:inset-x-auto sm:right-6 sm:bottom-6" : "fixed inset-x-0 bottom-0"),
+    floating && (card ? "fixed inset-x-4 bottom-4 w-auto sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-full" : "fixed inset-x-0 bottom-0"),
     className,
   )}
   {...rest}

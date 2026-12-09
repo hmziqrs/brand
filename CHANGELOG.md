@@ -6,6 +6,12 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-09
+
+### Fixed
+
+- Floating `ConsentBanner` card uses `w-auto sm:w-full` so it stays inside `inset-x-4` on mobile viewports narrower than 416px instead of overflowing 1rem off the right edge.
+
 ## [0.2.1] - 2026-12-09
 
 ### Fixed
