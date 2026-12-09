@@ -26,7 +26,8 @@
     "bin",
     "src",
     "index.ts",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",

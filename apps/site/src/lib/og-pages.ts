@@ -8,6 +8,7 @@ export const ogPages: readonly OgPage[] = [
   { path: "/media/", file: "og/media.png", title: "Media", lede: "Logos, link images and the raw files for videos." },
   { path: "/promos/", file: "og/promos.png", title: "Promos", lede: "Ads for my products, from one JSON feed." },
   { path: "/tokens/", file: "og/tokens.png", title: "Tokens", lede: "Every type size, corner and space in use." },
+  { path: "/changelog/", file: "og/changelog.png", title: "Changelog", lede: "Every release of the kit, newest first." },
 ];
 
 export const ogImage = (path: string) => `/${ogPages.find((p) => p.path === path)?.file ?? "og.png"}`;

@@ -25,7 +25,8 @@
     "dist",
     "registry.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p integration/tsconfig.build.json",

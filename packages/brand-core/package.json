@@ -411,7 +411,8 @@
     "prose.css",
     "site-env.d.ts",
     "icons",
-    "fonts"
+    "fonts",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "test": "vitest run",

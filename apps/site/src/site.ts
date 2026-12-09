@@ -32,6 +32,7 @@ export default defineSite({
         links: [
           { label: "Components", href: links.pieces },
           { label: "Rules file", href: links.rules },
+          { label: "Changelog", href: "/changelog/" },
           { label: "Source", href: links.github },
         ],
       },

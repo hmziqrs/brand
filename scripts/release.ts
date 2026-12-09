@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { copyFileSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -38,6 +38,13 @@ for (const { pkg } of manifests) {
   }
 }
 
+const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8")
+const missing = manifests.filter(({ pkg }) => !changelog.includes(`\n## ${pkg.version}\n`))
+if (missing.length) {
+  console.error(`CHANGELOG.md has no "## ${missing[0]?.pkg.version}" release. Write it before releasing.`)
+  process.exit(1)
+}
+
 if (run("git", ["status", "--porcelain"], root, true).out.trim()) {
   console.error("The working tree has changes. Commit them first, so the tags point at what was published.")
   process.exit(1)
@@ -61,6 +68,7 @@ for (const { dir, pkg } of manifests) {
     console.log(`${tag} is already on npm, skipped.`)
   } else {
     console.log(`Publishing ${tag}${dryRun ? " (dry run)" : ""}`)
+    copyFileSync(join(root, "CHANGELOG.md"), join(dir, "CHANGELOG.md"))
     must("bun", dryRun ? ["pm", "pack", "--dry-run"] : ["publish", "--access", "public", ...publishArgs], dir)
   }
   if (!dryRun && !tags.has(tag)) {

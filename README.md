@@ -37,4 +37,4 @@ bun run release
 git push --follow-tags
 ```
 
-`bun run release` runs `bun run check`, publishes `brand-core`, `brand-check` and `brand-astro` in that order (skipping versions already on npm) and tags each one as `<name>@<version>`. Bump the versions first; `bun run release:dry` packs without publishing.
+`bun run release` runs `bun run check`, publishes `brand-core`, `brand-check` and `brand-astro` in that order (skipping versions already on npm) and tags each one as `<name>@<version>`. Bump the versions and write the release in `CHANGELOG.md` first (a `## <version>` heading, a `YYYY-MM-DD · Title` line, `### Added` / `Changed` / `Fixed` lists); the release refuses a version with no entry, ships the file in each package, and the site renders it at `/changelog/`. `bun run release:dry` packs without publishing.
