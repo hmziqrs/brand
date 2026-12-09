@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { changeSegments, dateLabel, dragClamp, kindsOf, narrowReleases, releaseSummary, spotFor, type ChangeRelease } from "../src/changelog"
+import { changeSegments, dateLabel, dragClamp, kindsOf, narrowReleases, parseChangelog, releaseSummary, spotFor, type ChangeRelease } from "../src/changelog"
 
 const releases: ChangeRelease[] = [
 	{ v: "0.2.0", date: "2026-11-03", groups: [["Fixed", ["**Paths** with `~` now expand."]], ["Changed", [{ text: "Templates map the alias.", sub: ["GLM", "Kimi"] }]]] },
@@ -52,5 +52,56 @@ describe("dragClamp", () => {
 		expect(dragClamp(80, -20, 40)).toBe(40)
 		expect(dragClamp(-50, -20, 40)).toBe(-20)
 		expect(dragClamp(-5, 10, 40)).toBe(0)
+	})
+})
+
+describe("parseChangelog", () => {
+	const markdown = [
+		"# Changelog",
+		"",
+		"Intro text.",
+		"",
+		"## 0.2.0",
+		"",
+		"2026-12-20 · Second release",
+		"",
+		"### Added",
+		"",
+		"- `parseChangelog` reads this file.",
+		"- A long change that wraps",
+		"  onto a second line.",
+		"",
+		"### Fixed",
+		"",
+		"- Breaking: the bin is `hmziq-brand`.",
+		"  - Migrate: run `bunx hmziq-brand check`.",
+		"",
+		"## 0.1.0",
+		"",
+		"2026-12-09",
+		"",
+		"### Added",
+		"",
+		"- First release.",
+	].join("\n")
+
+	it("reads versions, dates, titles, kinds, wrapped lines and sub-items", () => {
+		expect(parseChangelog(markdown)).toEqual([
+			{
+				v: "0.2.0",
+				date: "2026-12-20",
+				title: "Second release",
+				groups: [
+					["Added", ["`parseChangelog` reads this file.", "A long change that wraps onto a second line."]],
+					["Fixed", [{ text: "Breaking: the bin is `hmziq-brand`.", sub: ["Migrate: run `bunx hmziq-brand check`."] }]],
+				],
+			},
+			{ v: "0.1.0", date: "2026-12-09", groups: [["Added", ["First release."]]] },
+		])
+	})
+
+	it("refuses a release with no date line or no changes", () => {
+		expect(() => parseChangelog("## 0.1.0\n\n### Added\n\n- x")).toThrow("YYYY-MM-DD")
+		expect(() => parseChangelog("## 0.1.0\n\n2026-12-09\n\nNothing yet.")).toThrow("no changes")
 	})
 })

@@ -105,3 +105,52 @@ export function dragRoom(host: DOMRectReadOnly, box: DOMRectReadOnly, at: { x: n
 export function dragClamp(value: number, low: number, high: number): number {
 	return Math.max(Math.min(low, 0), Math.min(Math.max(high, 0), value));
 }
+
+const RELEASE_LINE = /^(\d{4}-\d{2}-(?:\d{2}|XX))(?:\s+·\s+(.+))?$/;
+
+function withSub(item: ChangeItem, line: string): ChangeItem {
+	return typeof item === "string" ? { text: item, sub: [line] } : { text: item.text, sub: [...item.sub, line] };
+}
+
+function withMore(item: ChangeItem, line: string): ChangeItem {
+	if (typeof item === "string") return `${item} ${line}`;
+	const last = item.sub.length - 1;
+	return last < 0 ? { text: `${item.text} ${line}`, sub: item.sub } : { text: item.text, sub: item.sub.map((s, i) => (i === last ? `${s} ${line}` : s)) };
+}
+
+function readLine(groups: [string, ChangeItem[]][], line: string): void {
+	const kind = /^### (.+)$/.exec(line)?.[1];
+	if (kind) {
+		groups.push([kind.trim(), []]);
+		return;
+	}
+	const items = groups.at(-1)?.[1];
+	if (!items) return;
+	const top = /^- (.+)$/.exec(line)?.[1];
+	if (top) {
+		items.push(top.trim());
+		return;
+	}
+	const last = items.at(-1);
+	if (last === undefined) return;
+	const sub = /^\s+- (.+)$/.exec(line)?.[1];
+	const more = /^\s+(\S.*)$/.exec(line)?.[1];
+	if (sub) items[items.length - 1] = withSub(last, sub.trim());
+	else if (more) items[items.length - 1] = withMore(last, more.trim());
+}
+
+function parseRelease(section: string): ChangeRelease {
+	const lines = section.split("\n");
+	const v = (lines[0] ?? "").trim();
+	const meta = RELEASE_LINE.exec(lines.slice(1).find((line) => line.trim() !== "")?.trim() ?? "");
+	if (!meta?.[1]) throw new Error(`Changelog release ${v} needs a "YYYY-MM-DD · Title" line under its heading.`);
+	const groups: [string, ChangeItem[]][] = [];
+	for (const line of lines.slice(1)) readLine(groups, line);
+	const filled = groups.filter(([, items]) => items.length > 0);
+	if (!filled.length) throw new Error(`Changelog release ${v} has no changes under a ### heading.`);
+	return { v, date: meta[1], ...(meta[2] ? { title: meta[2].trim() } : {}), groups: filled };
+}
+
+export function parseChangelog(markdown: string): ChangeRelease[] {
+	return markdown.split(/^## /m).slice(1).map(parseRelease);
+}
