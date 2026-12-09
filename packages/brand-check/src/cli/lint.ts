@@ -2,23 +2,30 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Command } from "./command.ts";
-import { hasPackage, missingTool, parseJsonc, resolvePackageBin, spawnBin, waitForBin } from "./tools.ts";
+import { hasPackage, missingTool, parseJsonc, resolvePackageBin, runChild } from "./tools.ts";
 
 export const lintUsage = `Usage: hmziq-brand lint [paths...] [oxlint options]
 
 Runs oxlint with the @hmziqrs/brand-check preset.
-  --type-aware is passed when oxlint-tsgolint is installed.
+  --type-aware and the type-aware preset are added when oxlint-tsgolint is installed.
   --deny-warnings and --report-unused-disable-directives-severity=error are always passed.
-  A local oxlint.config.* or .oxlintrc.json is layered on top of the preset.
+  A local oxlint.config.* that already extends the preset is passed with -c as it is;
+  any other local oxlint.config.* or .oxlintrc.json is layered on top of the preset.
   Extra options and paths go to oxlint unchanged.
 
 Install oxlint (and optionally oxlint-tsgolint): bun add -D oxlint oxlint-tsgolint`;
 
 type Consumer = { kind: "json"; path: string; value: unknown } | { kind: "module"; path: string };
+type Preset = { url: string; config: unknown };
+
+export type LintSetup = { args: string[]; cleanup: () => void };
 
 const moduleNames = ["oxlint.config.ts", "oxlint.config.mts", "oxlint.config.cts", "oxlint.config.js", "oxlint.config.mjs", "oxlint.config.cjs"];
 const jsonNames = [".oxlintrc.json", ".oxlintrc.jsonc"];
 const typescriptExtensions = new Set([".ts", ".mts", ".cts"]);
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
 function findConsumer(cwd: string): Consumer | null {
   for (const name of moduleNames) {
@@ -43,28 +50,80 @@ const hasOwnConfig = (argv: readonly string[]): boolean =>
 
 const presetUrl = (path: string): string => new URL(`../../${path}`, import.meta.url).href;
 
-function wrapperSource(consumer: Consumer | null): string {
-  const lines = [
-    `import base from ${JSON.stringify(presetUrl("oxlint.js"))};`,
-    `import typeAware from ${JSON.stringify(presetUrl("oxlint/type-aware.js"))};`,
-  ];
+const sameConfig = (a: unknown, b: unknown): boolean => a === b || JSON.stringify(a) === JSON.stringify(b);
+
+export function extendsPreset(config: unknown, preset: unknown, depth = 0): boolean {
+  if (!isRecord(config) || depth > 8 || !Array.isArray(config.extends)) return false;
+  return config.extends.some((entry: unknown) => sameConfig(entry, preset) || extendsPreset(entry, preset, depth + 1));
+}
+
+async function importDefault(url: string): Promise<unknown> {
+  const loaded: unknown = await import(url);
+  return isRecord(loaded) && "default" in loaded ? loaded.default : loaded;
+}
+
+export function lintPresets(cwd: string): Promise<Preset[]> {
+  const urls = [presetUrl("oxlint.js"), ...(hasPackage("oxlint-tsgolint", cwd) ? [presetUrl("oxlint/type-aware.js")] : [])];
+  return Promise.all(urls.map(async (url) => ({ url, config: await importDefault(url) })));
+}
+
+export function wrapperSource(presets: readonly Preset[], consumer: Consumer | null): string {
+  const names = presets.map((_, index) => `preset${index}`);
+  const lines = presets.map((preset, index) => `import ${names[index]} from ${JSON.stringify(preset.url)};`);
   if (consumer !== null && consumer.kind === "module") {
     lines.push(`import consumer from ${JSON.stringify(pathToFileURL(resolve(consumer.path)).href)};`);
   } else if (consumer !== null) {
     lines.push(`const consumer = ${JSON.stringify(consumer.value)};`);
   }
-  lines.push(`export default { extends: [base, typeAware, ${consumer === null ? "{}" : "consumer"}] };`);
+  lines.push(`export default { extends: [${[...names, ...(consumer === null ? [] : ["consumer"])].join(", ")}] };`);
   return `${lines.join("\n")}\n`;
 }
 
-function oxlintArgs(config: string | null, name: string, cwd: string, argv: readonly string[]): string[] {
+async function missingPresets(presets: readonly Preset[], consumer: Consumer | null): Promise<Preset[]> {
+  if (consumer === null || consumer.kind === "json") return [...presets];
+  let config: unknown;
+  try {
+    config = await importDefault(pathToFileURL(resolve(consumer.path)).href);
+  } catch {
+    return [...presets];
+  }
+  return presets.filter((preset) => !extendsPreset(config, preset.config));
+}
+
+function baseArgs(cwd: string, argv: readonly string[]): string[] {
   const args = ["--deny-warnings", "--report-unused-disable-directives-severity=error"].filter(
     (flag) => !argv.includes(flag) && !(flag.startsWith("--report-unused") && argv.some((arg) => arg.startsWith("--report-unused"))),
   );
   args.push("--ignore-pattern", "**/node_modules/**");
-  if (config !== null) args.push("--ignore-pattern", name, "-c", config);
   if (hasPackage("oxlint-tsgolint", cwd) && !argv.includes("--type-aware")) args.push("--type-aware");
-  return [...args, ...argv];
+  return args;
+}
+
+function readConsumer(cwd: string): Consumer | string | null {
+  let consumer: Consumer | null;
+  try {
+    consumer = findConsumer(cwd);
+  } catch (error) {
+    return `Could not read the oxlint config: ${message(error)}`;
+  }
+  if (consumer === null || consumer.kind === "json") return consumer;
+  return typescriptConfigError(consumer.path, process.features.typescript) ?? consumer;
+}
+
+export async function prepareLint(argv: readonly string[], cwd: string): Promise<LintSetup | string> {
+  const args = baseArgs(cwd, argv);
+  const none = (): void => undefined;
+  if (hasOwnConfig(argv)) return { args: [...args, ...argv], cleanup: none };
+  const consumer = readConsumer(cwd);
+  if (typeof consumer === "string") return consumer;
+  const missing = await missingPresets(await lintPresets(cwd), consumer);
+  if (consumer !== null && consumer.kind === "module" && missing.length === 0) {
+    return { args: [...args, "-c", consumer.path, ...argv], cleanup: none };
+  }
+  const name = `.hmziq-brand-oxlint-${process.pid}.mjs`;
+  const config = join(cwd, name);
+  writeFileSync(config, wrapperSource(missing, consumer));
+  return { args: [...args, "--ignore-pattern", name, "-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };
 }
 
 export async function runLint(argv: string[], cwd: string): Promise<number> {
@@ -77,41 +136,12 @@ export async function runLint(argv: string[], cwd: string): Promise<number> {
     console.error(missingTool("oxlint", "bun add -D oxlint"));
     return 2;
   }
-  let consumer: Consumer | null;
-  try {
-    consumer = findConsumer(cwd);
-  } catch (error) {
-    console.error(`Could not read the oxlint config: ${error instanceof Error ? error.message : String(error)}`);
+  const setup = await prepareLint(argv, cwd);
+  if (typeof setup === "string") {
+    console.error(setup);
     return 2;
   }
-  if (consumer !== null && consumer.kind === "module") {
-    const unsupported = typescriptConfigError(consumer.path, process.features.typescript);
-    if (unsupported !== null) {
-      console.error(unsupported);
-      return 2;
-    }
-  }
-  const own = hasOwnConfig(argv);
-  const name = `.hmziq-brand-oxlint-${process.pid}.mjs`;
-  const config = join(cwd, name);
-  if (!own) writeFileSync(config, wrapperSource(consumer));
-  const cleanup = (): void => {
-    if (!own) rmSync(config, { force: true });
-  };
-  const child = spawnBin(bin, oxlintArgs(own ? null : config, name, cwd, argv), cwd);
-  const handlers = (["SIGINT", "SIGTERM"] as const).map((signal) => ({
-    signal,
-    handler: () => {
-      child.kill(signal);
-    },
-  }));
-  for (const { signal, handler } of handlers) process.once(signal, handler);
-  try {
-    return await waitForBin(child);
-  } finally {
-    for (const { signal, handler } of handlers) process.off(signal, handler);
-    cleanup();
-  }
+  return runChild(bin, setup.args, cwd, setup.cleanup);
 }
 
 export const lint: Command = {

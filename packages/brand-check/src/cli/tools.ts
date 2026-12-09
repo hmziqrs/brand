@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -37,15 +37,6 @@ function readBin(manifest: string, binName: string): string | null {
   return typeof target === "string" ? join(dirname(manifest), target) : null;
 }
 
-export function runBin(bin: string, args: readonly string[], cwd: string): number {
-  const result = spawnSync(process.execPath, [bin, ...args], { cwd, stdio: "inherit" });
-  if (result.error !== undefined) {
-    console.error(result.error.message);
-    return 2;
-  }
-  return result.status ?? 2;
-}
-
 export function spawnBin(bin: string, args: readonly string[], cwd: string): ChildProcess {
   return spawn(process.execPath, [bin, ...args], { cwd, stdio: "inherit" });
 }
@@ -58,6 +49,18 @@ export function waitForBin(child: ChildProcess): Promise<number> {
     });
     child.on("close", (code, signal) => resolveExit(code ?? (signal === "SIGINT" ? 130 : signal === "SIGTERM" ? 143 : 2)));
   });
+}
+
+export async function runChild(bin: string, args: readonly string[], cwd: string, cleanup: () => void = () => undefined): Promise<number> {
+  const child = spawnBin(bin, args, cwd);
+  const handlers = (["SIGINT", "SIGTERM"] as const).map((signal) => ({ signal, handler: () => child.kill(signal) }));
+  for (const { signal, handler } of handlers) process.once(signal, handler);
+  try {
+    return await waitForBin(child);
+  } finally {
+    for (const { signal, handler } of handlers) process.off(signal, handler);
+    cleanup();
+  }
 }
 
 export function missingTool(tool: string, install: string): string {

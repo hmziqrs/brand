@@ -32,6 +32,10 @@
       "types": "./oxlint/type-aware.d.ts",
       "default": "./oxlint/type-aware.js"
     },
+    "./oxlint/server": {
+      "types": "./oxlint/server.d.ts",
+      "default": "./oxlint/server.js"
+    },
     "./oxfmt.json": "./oxfmt.json",
     "./tsconfig.strict.json": "./tsconfig.strict.json",
     "./package.json": "./package.json"
@@ -84,6 +88,6 @@
     }
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.18"
   }
 }

@@ -204,6 +204,19 @@ function legacyPlan(loaded: LoadedConfig | null, input: Input, cwd: string, grou
   };
 }
 
+function scopeHtml(scope: ResolvedScope, input: Input, cwd: string, pageRules: readonly HtmlRule[] | "limited"): string | undefined {
+  if (input.values["no-html"]) return undefined;
+  if (input.values.html !== undefined) return resolve(cwd, input.values.html);
+  if (pageRules === "limited" || scope.html === undefined) return undefined;
+  if (pageRules.length > 0 && !holdsHtml(scope.html)) {
+    const state = existsSync(scope.html) ? "holds no built pages" : "does not exist";
+    console.error(
+      `warning: scope "${scope.name}" html ${show(cwd, scope.html)} ${state}, so ${pageRules.join(" and ")} did not run on built pages. Build the site first, or pass --no-html.`,
+    );
+  }
+  return existsSync(scope.html) ? scope.html : undefined;
+}
+
 function scopeRun(scope: ResolvedScope, input: Input, cwd: string, paths: readonly string[], limited: boolean): ScopeRun | ExitPlan | null {
   const cliSheets = csv(input.values.stylesheet).map((path) => resolve(cwd, path));
   const classSheets = cliSheets.length > 0 ? cliSheets : scope.stylesheet;
@@ -215,17 +228,10 @@ function scopeRun(scope: ResolvedScope, input: Input, cwd: string, paths: readon
     console.error(`classes skipped in scope "${scope.name}": no Tailwind stylesheet found (set scopes[].stylesheet in brand.config.ts).`);
   }
   if (rules.srcRules.length === 0 && rules.pageRules.length === 0) return null;
-  const html = input.values["no-html"]
-    ? undefined
-    : input.values.html !== undefined
-      ? resolve(cwd, input.values.html)
-      : !limited && scope.html !== undefined && existsSync(scope.html)
-        ? scope.html
-        : undefined;
   return {
     scope,
     paths,
-    htmlDir: html,
+    htmlDir: scopeHtml(scope, input, cwd, limited ? "limited" : rules.pageRules),
     stylesheet: rules.srcRules.includes("classes") ? classSheets : [],
     srcRules: rules.srcRules,
     pageRules: rules.pageRules,

@@ -1,14 +1,18 @@
 import { execFileSync, spawnSync } from "node:child_process";
+import type { SpawnSyncReturns } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { checkSource, ConfigError, findConfig, missingStylesheet, resolveScopes, scopeExemption } from "../../index.ts";
 import type { Finding, LoadedConfig, ResolvedScope, SourceRule } from "../../index.ts";
 import type { Command } from "./command.ts";
+import { prepareLint } from "./lint.ts";
 
 export const hookUsage = `Usage: hmziq-brand hook [options]
 
-Checks the files an edit tool just wrote against the brand rules of every scope that owns them.
+Checks the files an edit tool just wrote against the brand rules of every scope that owns them,
+and runs oxlint on them with the same preset and flags as hmziq-brand lint
+(--type-aware when oxlint-tsgolint is installed).
 Without --file, reads Claude Code PostToolUse JSON from stdin.
 
 Options:
@@ -68,14 +72,17 @@ function findOxlint(start: string): string | null {
   }
 }
 
-function oxlint(file: string, cwd: string): string | null {
+async function oxlint(file: string, cwd: string): Promise<string | null> {
   const bin = findOxlint(dirname(file));
   if (bin === null) return null;
-  const result = spawnSync(bin, ["--deny-warnings", "--report-unused-disable-directives-severity=error", file], {
-    cwd,
-    encoding: "utf8",
-    shell: process.platform === "win32",
-  });
+  const setup = await prepareLint([file], cwd);
+  if (typeof setup === "string") return `oxlint failed on ${file}:\n${setup}`;
+  let result: SpawnSyncReturns<string>;
+  try {
+    result = spawnSync(bin, setup.args, { cwd, encoding: "utf8", shell: process.platform === "win32" });
+  } finally {
+    setup.cleanup();
+  }
   if (result.status === 0) return null;
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
   const reason = result.error?.message ?? output;
@@ -117,7 +124,7 @@ async function checkFile(file: string, since: string | undefined): Promise<Repor
   if (loaded === null) return null;
   const owners = resolveScopes(loaded).filter((scope) => scope.paths.some((path) => under(path, file)));
   if (owners.length === 0) return null;
-  const failure = lintFile.test(file) ? oxlint(file, loaded.dir) : null;
+  const failure = lintFile.test(file) ? await oxlint(file, loaded.dir) : null;
   const findings: Finding[] = [];
   for (const scope of owners) {
     const rules = applicable(scope, file);
