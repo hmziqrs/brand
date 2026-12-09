@@ -2770,6 +2770,7 @@
 				"local:stat-grid",
 				"local:stat-tile",
 				"local:states-app-blocks",
+				"local:status-panel",
 				"local:status-ring",
 				"local:step-cards",
 				"local:steps-section",
@@ -5622,6 +5623,26 @@
 					"path": "src/lib/blocks/app/states/index.ts",
 					"type": "registry:file",
 					"target": "blocks/app/states/index.ts"
+				}
+			]
+		},
+		{
+			"name": "status-panel",
+			"type": "registry:lib",
+			"title": "status-panel",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.1.0"
+			],
+			"registryDependencies": [
+				"local:icon-tile",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/site/status-panel.svelte",
+					"type": "registry:file",
+					"target": "blocks/site/status-panel.svelte"
 				}
 			]
 		},

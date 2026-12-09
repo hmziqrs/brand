@@ -53,6 +53,8 @@ const tags = post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t
 const picture = Boolean(post.cover || post.art);
 const para = "text-base text-foreground";
 const relatedSlot = Astro.slots.has("related");
+const rail = Astro.slots.has("rail");
+const aside = toc.length > 0 || rail;
 ---
 
 <article data-slot="post-article" class={cn(!newsletter && "pb-32", className)} {...rest}>
@@ -78,10 +80,15 @@ const relatedSlot = Astro.slots.has("related");
 
     <Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
       <div class={recipes.rail}>
-        <aside class="hidden lg:block">
-          {toc.length > 0 && <PostContents items={toc} variant="rail" />}
-        </aside>
-        <div class="min-w-0">
+        {
+          aside && (
+            <aside data-post-rail class="hidden flex-col gap-12 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
+              {toc.length > 0 && <PostContents items={toc} variant="rail" class="lg:static" />}
+              <slot name="rail" />
+            </aside>
+          )
+        }
+        <div class="min-w-0 lg:col-start-2">
           {toc.length > 1 && contents === "inline" && <PostContents items={toc} class="mb-12 lg:hidden" />}
           {toc.length > 1 && contents === "float" && <PostContents items={toc} variant="float" side="left" progress="[data-slot='post-article'] [data-slot='prose']" class="lg:hidden" />}
           <slot name="before" />

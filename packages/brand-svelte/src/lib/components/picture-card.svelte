@@ -27,6 +27,7 @@
 		picture = "start",
 		more,
 		loading = "lazy",
+		pictureClass,
 		head,
 		class: className,
 	}: PictureCardProps & { head?: Snippet; class?: string } = $props();
@@ -75,6 +76,7 @@
 			class={cn(
 				"relative isolate block aspect-[16/10] overflow-hidden rounded-card bg-background ring-1 ring-foreground/10 transition-shadow duration-300 group-hover:ring-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50 motion-reduce:transition-none",
 				(split || row) && end && "order-last",
+				pictureClass,
 			)}
 		>
 			{#if image}

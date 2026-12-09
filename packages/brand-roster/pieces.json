@@ -583,6 +583,16 @@
       "props": "EmptyNoteProps"
     },
     {
+      "name": "StatusPanel",
+      "group": "site",
+      "svelte": "site-status-panel--unsubscribed",
+      "astro": "status-panel",
+      "svelteFile": "blocks/site/status-panel.svelte",
+      "svelteItem": "status-panel",
+      "astroItem": "status-panel",
+      "props": "StatusPanelProps"
+    },
+    {
       "name": "Typeset",
       "group": "content",
       "pattern": true,
@@ -3106,6 +3116,17 @@
       "astroItem": "newsletter-form",
       "astroFile": "components/newsletter-form.astro",
       "props": "NewsletterFormProps"
+    },
+    {
+      "name": "Turnstile",
+      "group": "brand",
+      "pending": "svelte",
+      "svelte": "not yet",
+      "astro": "turnstile",
+      "svelteFile": "not yet",
+      "svelteItem": "not yet",
+      "astroItem": "turnstile",
+      "astroFile": "components/turnstile.astro"
     },
     {
       "name": "SocialIcon",
