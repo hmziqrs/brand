@@ -43,6 +43,7 @@
     "oxlint",
     "oxfmt.json",
     "tsconfig.strict.json",
+    "README.md",
     "LICENSE",
     "CHANGELOG.md"
   ],

@@ -21,7 +21,7 @@ export default defineConfig([
     external: ["@hmziq/brand-core", "htmlparser2", "picomatch"],
     outDir: "dist",
     clean: false,
-    banner: { js: "#!/usr/bin/env bun" },
+    banner: { js: "#!/usr/bin/env node" },
     onSuccess: "chmod +x dist/bin/hmziq-brand.js",
   },
 ]);

@@ -97,6 +97,35 @@ kit call `themeColors(paletteCss + systemCss)` from `@hmziq/brand-core/head`
 for the same values. Point `theme` in `brand.config.ts` at the palette and
 the colors rule skips it automatically.
 
+The social card renderers in `@hmziq/brand-core/social/*` never read CSS:
+they take a token map, and the site brings `@resvg/resvg-js` to draw with. Build it with `readTheme` from
+`@hmziq/brand-core/color`, palette first, and pass one mode's tokens:
+
+```ts
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { Resvg } from "@resvg/resvg-js";
+import { color, readTheme, svgPaint } from "@hmziq/brand-core/color";
+import { settings } from "@hmziq/brand-core/social/settings";
+import { signedCard } from "@hmziq/brand-core/social/signed";
+
+const path = (specifier: string) => fileURLToPath(import.meta.resolve(specifier));
+const paletteCss = readFileSync("src/styles/palette.css", "utf8");
+const systemCss = readFileSync(path("@hmziq/brand-core/system.css"), "utf8");
+const theme = readTheme(`${paletteCss}\n${systemCss}`);
+const fontFiles = settings.fonts.map((name) => path(`@hmziq/brand-core/assets/fonts/${name}`));
+const png = signedCard({ Resvg, fontFiles, color, svgPaint }, theme.dark, {
+  width: 1200,
+  height: 630,
+  site: { name: "acme", symbol: "Ac", host: "acme.dev" },
+  title: "Notes on building things",
+});
+```
+
+`signedCard` and `signedCardSvg` take the map as their second argument; the
+`render` functions in `/social/og`, `/social/banners` and
+`/social/thumbnail` read it from `ctx.theme.dark`.
+
 ## Built, not source
 
 The export map points at `dist/`, built by `bun run --filter @hmziq/brand-core

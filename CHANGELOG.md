@@ -31,7 +31,7 @@ _First release on npm_
   - Migrate: import `@hmziq/brand-core/palette.css?raw` and `@hmziq/brand-core/system.css?raw` and pass the two, joined, to `readTheme`.
 - The brand orange is one color in light and dark. Text drawn in it is held to AA contrast in dark mode, where it is read most; a palette that gives `--brand-ink` its own color is held to AA in both modes.
 - LinkedIn draws its mark from the social registry in footers, share bars, bylines and contact rows, instead of its written name.
-- `@hmziq/brand-astro/integration` and `@hmziq/brand-check` ship compiled JavaScript, so Node-run Astro builds load them; the `hmziq-brand` command runs on Bun.
+- `@hmziq/brand-astro/integration` and `@hmziq/brand-check` ship compiled JavaScript, so Node-run Astro builds load them; the `hmziq-brand` command runs on Node 22.12 or later and on Bun.
 - `@hmziq/brand-check` is an optional peer of `@hmziq/brand-astro`: install it to have `brand()` check built pages.
 - Source checks skip what `.gitignore` ignores, and allow `/// <reference>` lines, `/* why: */` block comments and `@ts-expect-error` with a description.
 

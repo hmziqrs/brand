@@ -44,12 +44,12 @@ Do **not** create a separate `@hmziq/brand-config` package unless you later want
 ## 2. Phased Implementation Plan in `~/brand`
 
 ### Phase 0 — Distribution, Compilation & Release Pipeline
-*Status: done for `brand-core`, `brand-check`, `brand-astro` and `brand-svelte` 0.1.0 (public npm, `bun run release`).*
+*Status: ready to release `brand-core`, `brand-check`, `brand-astro` and `brand-svelte` 0.1.0 to public npm with `bun run release`; not published yet (npm has no `@hmziq/*` packages and there are no release tags).*
 
 - [x] **Decide registry & license tier:**
   - [x] Confirm public npm vs. private registry (GitHub Packages / npm org) for `@hmziq/*`. (public npm)
   - [ ] Clarify `LICENSE` ("Brand Kit License 1.0") for 3rd-party commercial / `credit: false` sites (separate license key or private package tier). (the LICENSE text says a paid license removes the credit; no license key or private tier yet)
-- [x] **Compile consumer-facing JS entry points:** (the `hmziq-brand` bin has a `#!/usr/bin/env bun` shebang and runs under Node too; the library is compiled for Node-run Astro builds)
+- [x] **Compile consumer-facing JS entry points:** (the `hmziq-brand` bin has a `#!/usr/bin/env node` shebang and uses no Bun APIs, so it runs on Node 22.12+ and on Bun; `.ts` configs need Node 22.18+ type stripping, and `init` writes `.mjs` below that; the library is compiled for Node-run Astro builds)
   - Build `@hmziq/brand-check` to `dist/index.js`, `dist/index.d.ts`, and `dist/bin/hmziq-brand.js` (`#!/usr/bin/env node` or explicit Bun-only contract in `engines` — prefer Node+Bun compatible JS).
   - Build `@hmziq/brand-astro/integration` to `dist/integration/index.js` + `.d.ts` so Node-run Astro builds never choke on raw `.ts` inside `node_modules`.
   - Add `"prepack": "bun run build"` to `@hmziq/brand-core` (and verify `dist/` is included in `bun pm pack`). (brand-core's prepack runs `ensure-built --force`)
@@ -137,16 +137,16 @@ Do **not** create a separate `@hmziq/brand-config` package unless you later want
   1. `system.css` — typography scale, weights, radii, shadows, spacing, dark variant, base/component layers (never overridden by 3rd parties).
   2. `palette.css` — hmziq's default color tokens (light + dark).
   - Keep `theme.css` as a convenience barrel importing `system.css` + `palette.css` for 1st-party hmziq repos.
-- [ ] **Replace hardcoded accent hues in components with semantic roles:**
+- [x] **Replace hardcoded accent hues in components with semantic roles:**
   - [x] Introduce `--brand`, `--on-brand`, `--brand-ink`, `--brand-display`, `.band-brand`, and derive `--mark-square` from `--brand` (defaulting `--brand: var(--orange)` in hmziq's `palette.css`).
-  - [ ] Audit and migrate direct `orange` references across `brand-core`, `brand-astro`, and `brand-svelte` (`--orange` stays strictly a data/chart/status hue). (`.band-orange`, `--on-orange` and `--band-orange-muted` stay as aliases; `text-on-orange` is still in `stories-data-step-demos.svelte` and `.band-orange` in `short-sample.astro`)
+  - [x] Audit and migrate direct `orange` references across `brand-core`, `brand-astro`, and `brand-svelte` (`--orange` stays strictly a data/chart/status hue). (`HeatField` draws in `text-brand`; `.band-orange`, `--on-orange`, `--band-orange-muted`, `band="orange"` and `RingMotion.orange` stay as aliases, and `orange` stays a tone and logo color)
   - [x] Ensure `--primary-foreground` / `--on-brand` is part of the palette contract so dark 3rd-party primaries maintain AA contrast.
-- [ ] **Separate universal rules from hmziq-house rules in `@hmziq/brand-check`:**
+- [x] **Separate universal rules from hmziq-house rules in `@hmziq/brand-check`:**
   - [x] `"profile": "hmziq"` — all rules (including `scale`, `scale-names`, `labels`). (`comments` stays opt-in through `enable`)
-  - [ ] `"profile": "core"` — universal invariants (`colors`, `motion`, `above-h1`, `classes`, `comments`, `suppressions`) for 3rd-party sites that customize spacing/type scales or use different UI primitives. (`comments` is not in the profile; turn it on with `enable: ["comments"]`)
-- [ ] **Expose `hmziq-brand contrast --theme <palette.css>`:**
+  - [x] `"profile": "core"` — universal invariants (`colors`, `motion`, `above-h1`, `classes`, `suppressions`) for 3rd-party sites that customize spacing/type scales or use different UI primitives. (`comments` is opt-in in both profiles: `enable: ["comments"]`; see `packages/brand-check/README.md`)
+- [x] **Expose `hmziq-brand contrast --theme <palette.css>`:**
   - [x] Compose `system.css` + consumer `palette.css` before running `color.measure()` so inherited tokens resolve accurately, and verify all required semantic tokens are overridden (catching half-migrated palettes).
-  - [ ] Document the contract for non-CSS color consumers (OG card generators / `SiteHead` `theme-color` reading composed tokens). (`themeColors` and `paletteTokens` are exported and tested in `check-third-party`; no prose doc found)
+  - [x] Document the contract for non-CSS color consumers (OG card generators / `SiteHead` `theme-color` reading composed tokens). (`packages/brand-core/README.md` "Custom palette": `SiteHead` `palette`, `themeColors(paletteCss + systemCss)`, and a `readTheme` token map for `@hmziq/brand-core/social/*`)
 - [x] **Add a 3rd-party fixture in CI:**
   - A neutral-identity, non-orange (e.g. blue/slate) Astro fixture using `defineSite` (without `presets/hmziq`), passing `hmziq-brand check` + `hmziq-brand contrast` in light and dark mode. (`scripts/check-third-party.ts`)
 

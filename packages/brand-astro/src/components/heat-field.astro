@@ -11,8 +11,8 @@ const { cell = 8, lens = 170, lift = 0.9, class: className } = Astro.props;
 
 <span data-slot="heat-field" data-options={JSON.stringify({ cell, lens, lift })} class={cn("pointer-events-none absolute inset-0 block", className)} aria-hidden="true">
   <canvas class="block h-full w-full"></canvas>
-  <span data-heat-base class="hidden text-(--orange)"></span>
-  <span data-heat-hot class="hidden text-orange dark:text-yellow"></span>
+  <span data-heat-base class="hidden text-brand"></span>
+  <span data-heat-hot class="hidden text-brand dark:text-yellow"></span>
 </span>
 
 <script>

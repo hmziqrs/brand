@@ -21,7 +21,7 @@ interface Props {
 
 type Page = {
   name: string;
-  ground: "dark" | "light" | "orange";
+  ground: "dark" | "light" | "brand";
   links: [string, string];
   title: string;
   lede: string;
@@ -68,7 +68,7 @@ const pages: Record<AfterBusiness, Page> = {
   },
   plumbing: {
     name: "plumbline",
-    ground: "orange",
+    ground: "brand",
     links: ["Prices", "Areas"],
     title: "A plumber who picks up the phone.",
     lede: "Call before noon and we come the same day.",
@@ -104,12 +104,12 @@ const walks: PricingTier = {
 
 const { business } = Astro.props;
 const page = pages[business];
-const orange = page.ground === "orange";
+const brand = page.ground === "brand";
 ---
 
 <div class="after" aria-hidden="true" inert>
-  <div class:list={["after-page relative flex flex-col overflow-hidden", orange ? "band-orange" : [page.ground, "bg-background text-foreground"]]}>
-    {orange && <BandArcs />}
+  <div class:list={["after-page relative flex flex-col overflow-hidden", brand ? "band-brand" : [page.ground, "bg-background text-foreground"]]}>
+    {brand && <BandArcs />}
     {business === "bread" && <Rings seed={page.name} label="" class="absolute top-1/2 right-0 w-[62%] -translate-y-1/2" />}
     <div class="relative flex items-center gap-8 px-12 pt-8 text-base">
       <Wordmark name={page.name} class="mr-auto text-section" />
@@ -147,9 +147,9 @@ const orange = page.ground === "orange";
         }
         {
           business === "plumbing" && (
-            <div class="flex flex-col gap-8 border-t border-(--on-orange) pt-6">
+            <div class="flex flex-col gap-8 border-t border-on-brand pt-6">
               <p class="text-figure font-medium tabular-nums">555 0134</p>
-              <CheckList items={["No call-out fee", "Fixed prices", "Open Saturdays"]} class="[&>li]:text-base [&>li]:text-(--on-orange)" />
+              <CheckList items={["No call-out fee", "Fixed prices", "Open Saturdays"]} class="[&>li]:text-base [&>li]:text-on-brand" />
             </div>
           )
         }
