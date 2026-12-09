@@ -5,7 +5,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "description": "The hmziq brand, one kit that installs into every hmziq site and app: a framework-free core, a Svelte kit and an Astro kit.",
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.4.5",
   "workspaces": [
     "packages/*",
     "apps/*",
