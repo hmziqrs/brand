@@ -146,7 +146,7 @@ const inUse = `<TooltipProvider>
 	<h2>One set</h2>
 	<ul>
 		<li><strong>Lucide</strong> for every icon: <code>lucide-react</code>, <code>@lucide/svelte</code>, <code>@lucide/astro</code>, or the plain SVG files in <code>lucide-static</code> for anything else (like Dioxus). It's the set shadcn uses, so components and pages match.</li>
-		<li><strong>Simple Icons</strong> for other companies' logos (GitHub, X, Bluesky). Lucide has none.</li>
+		<li><strong>Simple Icons</strong> for other companies' logos (GitHub, X, Bluesky), plus LinkedIn's mark from core's social registry. Lucide has none.</li>
 		<li>Nothing else: no second icon set, no filled or two-tone icons, and no emoji as icons.</li>
 	</ul>
 
@@ -233,8 +233,8 @@ const inUse = `<TooltipProvider>
 	<p>
 		Use <code>simple-icons</code> through the <code>BrandIcon</code> component. Logos are solid shapes, so they sit one
 		step smaller than line icons (14px next to 16px) to look the same weight. They're always in the current text color,
-		never the company's own color. If a logo isn't in Simple Icons (LinkedIn asked to be removed), write the name as
-		text instead.
+		never the company's own color. Simple Icons has no LinkedIn mark (the company asked for its removal), so core's
+		social registry carries it; a platform with no mark at all is written as its name.
 	</p>
 
 	<h2>In use</h2>
