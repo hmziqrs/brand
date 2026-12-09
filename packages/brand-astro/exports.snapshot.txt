@@ -446,6 +446,7 @@
 @hmziqrs/brand-core/donate/chains
 @hmziqrs/brand-core/donate/state
 @hmziqrs/brand-core/donate/wallets
+@hmziqrs/brand-core/email
 @hmziqrs/brand-core/faq-search
 @hmziqrs/brand-core/format
 @hmziqrs/brand-core/glass.css
@@ -530,6 +531,7 @@
 @hmziqrs/brand-core/system.css
 @hmziqrs/brand-core/theme
 @hmziqrs/brand-core/theme.css
+@hmziqrs/brand-core/tokens
 @hmziqrs/brand-core/tones
 @hmziqrs/brand-core/vite
 @hmziqrs/brand-core/vocabulary

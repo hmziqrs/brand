@@ -128,6 +128,14 @@
       "types": "./dist/structured-data.d.ts",
       "default": "./dist/structured-data.js"
     },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./email": {
+      "types": "./dist/email.d.ts",
+      "default": "./dist/email.js"
+    },
     "./icon-pack": {
       "types": "./dist/icon-pack.d.ts",
       "default": "./dist/icon-pack.js"
@@ -434,6 +442,7 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
+    "tokens": "bun scripts/generate-tokens.ts",
     "prepack": "bun ../../scripts/ensure-built.ts --force",
     "build": "bun scripts/sync-assets.ts && tsup",
     "prepare": "bun ../../scripts/ensure-built.ts"
