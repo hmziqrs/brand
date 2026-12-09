@@ -49,8 +49,7 @@
 	</Container>
 
 	<Container size="wide" class="mt-24 md:mt-32">
-		<section data-slot="fact-tiles" aria-label={data.facts.kicker}>
-			<p class={type.kicker}>{data.facts.kicker}</p>
+		<section data-slot="fact-tiles">
 			<div class="mt-6 grid gap-4 md:grid-cols-3">
 				{#each data.facts.items as f (f.value)}
 					<StatTile value={f.value} label={f.label} tone={f.oxide ? "oxide" : "outline"} rings={f.oxide ? data.facts.seed : undefined} class="[&>p:first-of-type]:text-figure" />
@@ -60,6 +59,6 @@
 	</Container>
 
 	<Container size="wide" class="mt-24 md:mt-32">
-		<FaqSection faq={data.faq} kicker={data.faq.kicker} class="[--pricing-top:var(--company-top,0px)]" />
+		<FaqSection faq={data.faq} class="[--pricing-top:var(--company-top,0px)]" />
 	</Container>
 </div>

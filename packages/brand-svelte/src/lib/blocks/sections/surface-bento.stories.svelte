@@ -21,7 +21,7 @@
 </script>
 
 <Story name="Four surfaces" asChild>
-	<SurfaceBento kicker="What we build" title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" {surfaces} card={surfaceCard}>
+	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" {surfaces} card={surfaceCard}>
 		{#snippet cardActions()}<Button href="#" variant="outline" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>{/snippet}
 	</SurfaceBento>
 </Story>

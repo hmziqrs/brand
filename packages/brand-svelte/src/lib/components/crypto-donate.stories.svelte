@@ -75,7 +75,7 @@
 
 <Story name="Testnet" asChild>
 	<div class="mx-auto max-w-[62rem] p-6 md:p-12">
-		<CryptoDonate options={testnet} coin="eth" chain="sepolia" kicker="› Testnet" title="Send test coins" intro="Free test networks only. Send from MetaMask, Phantom, TronLink or any browser wallet; EVM wallets get the network added if it's missing." note="Free test ETH from Google's Web3 faucet, test USDC from faucet.circle.com." />
+		<CryptoDonate options={testnet} coin="eth" chain="sepolia" title="Send test coins" intro="Free test networks only. Send from MetaMask, Phantom, TronLink or any browser wallet; EVM wallets get the network added if it's missing." note="Free test ETH from Google's Web3 faucet, test USDC from faucet.circle.com." />
 	</div>
 </Story>
 

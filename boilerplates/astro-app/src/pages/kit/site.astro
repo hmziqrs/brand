@@ -24,7 +24,6 @@ import HeroLede from "#brand/blocks/site/hero-lede.astro";
 import HeroNote from "#brand/blocks/site/hero-note.astro";
 import HeroNotes from "#brand/blocks/site/hero-notes.astro";
 import HeroTitle from "#brand/blocks/site/hero-title.astro";
-import Kicker from "#brand/blocks/site/kicker.astro";
 import LinkBar from "#brand/blocks/site/link-bar.astro";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import Prose from "#brand/blocks/site/prose.astro";
@@ -44,7 +43,6 @@ import ProductWindow from "#brand/components/product-window.astro";
 import ResolveTitle from "#brand/components/resolve-title.astro";
 import RingField from "#brand/components/ring-field.astro";
 import SceneStage from "#brand/components/scene-stage.astro";
-import Tag from "#brand/components/tag.astro";
 import TerminalBody from "#brand/components/terminal-body.astro";
 import TerminalLine from "#brand/components/terminal-line.astro";
 import TerminalWindow from "#brand/components/terminal-window.astro";
@@ -336,11 +334,6 @@ const personalSocials = [
       <EmptyNote>No posts match that. Try another word or topic.</EmptyNote>
     </section>
 
-    <section id="piece-kicker" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">Kicker</h2>
-      <Kicker>Latest release</Kicker>
-    </section>
-
     <section id="piece-button-link" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ButtonLink</h2>
       <p class="flex flex-wrap items-center gap-3">
@@ -354,13 +347,13 @@ const personalSocials = [
 
   <section id="piece-section" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">Section</h2></Container>
-    <Section title="Four chores your app stops doing by hand." accent="by hand." kicker="What it does" lede="A section owns its Container and its h2. The body goes in the default slot." more={{ label: "All features", href: "/kit/site" }}>
+    <Section title="Four chores your app stops doing by hand." accent="by hand." lede="A section owns its Container and its h2. The body goes in the default slot." more={{ label: "All features", href: "/kit/site" }}>
       <p class="max-w-[46rem] text-muted-foreground">The section's body. Example copy.</p>
     </Section>
     <Section band="gray" title="In numbers" layout="stack">
       <BigNumbers items={[["0", "spinners"], ["1", "request per key"], ["24", "themes"]]} />
     </Section>
-    <Container size="wide"><p class="text-sm text-muted-foreground">Wide with a kicker and a link, then a gray band.</p></Container>
+    <Container size="wide"><p class="text-sm text-muted-foreground">Wide with a link, then a gray band.</p></Container>
   </section>
 
   <section id="piece-site-page" class="flex flex-col gap-4 border-t pt-8">
@@ -392,7 +385,6 @@ const personalSocials = [
     <Container size="wide"><h2 class="text-lg font-medium">ProductHero</h2></Container>
     <div data-hero="split">
       <ProductHero title="Data in, views out. Nothing in between." accent="Nothing in between." lede="One small API wires the network, the cache, retries and revalidation together, so every view asks once and the rest stays fast." install="cargo add example-query">
-        <Tag slot="eyebrow" tone="orange" marker>Async state</Tag>
         <Fragment slot="actions">
           <Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>
@@ -403,7 +395,6 @@ const personalSocials = [
     </div>
     <div data-hero="split-terminal">
       <ProductHero title="One repo for the whole app." accent="whole" lede="Routing, themes, storage, a tray and signed updates are already wired. Run it, then delete what you don't need." install="git clone https://example.com/starter.git" installLabel="Clone it">
-        <a slot="eyebrow" href="#release" class="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"><Tag tone="orange">New</Tag>v0.3.0 released<ArrowRight class="lucide size-4" /></a>
         <Fragment slot="actions">
           <Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline">Read the docs</Button>
@@ -451,7 +442,6 @@ const personalSocials = [
     <div data-hero="material-grid">
       <BrandHero title="Software that ships. Not demos." accent="ships. Not demos." lede="A small studio. We build web, mobile and desktop software, carefully." panel>
         <MaterialGrid slot="stage" />
-        <span slot="eyebrow" class="inline-flex items-center gap-2 rounded-control bg-background px-3 py-2 text-sm font-medium text-foreground">A small studio at example.dev</span>
         <Fragment slot="actions">
           <Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline">What we do</Button>
@@ -476,7 +466,6 @@ const personalSocials = [
     <div data-hero="hatch">
       <BrandHero title="Free tools, finished before they ship." accent="finished" lede="Open-source building blocks for desktop apps and the command line, each with docs and tests.">
         <DiagonalHatch slot="stage" />
-        <Tag slot="eyebrow" tone="orange" marker>Open source</Tag>
         <Fragment slot="actions">
           <Button href="#" size="lg">Browse the work<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>
@@ -487,7 +476,6 @@ const personalSocials = [
       <BrandHero align="center" title="Example labs" lede="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them.">
         <RingField slot="stage" />
         <ResolveTitle slot="heading" text="Example labs" class="text-display font-medium text-foreground" />
-        <span slot="eyebrow" class="text-sm text-muted-foreground">A new experiment most weeks</span>
         <Fragment slot="actions">
           <Button href="#" size="lg">Explore<ArrowDown class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />View on GitHub</Button>
@@ -573,7 +561,7 @@ const personalSocials = [
       href="#"
       tagline="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them."
       columns={footerColumns}
-      eyebrow="example labs · a new experiment most weeks"
+
       socials={footerSocials}
       legal="© 2026 example · Code MIT unless a repo says otherwise"
     />
@@ -603,7 +591,7 @@ const personalSocials = [
       href="#"
       tagline="One repo for the whole desktop app. Run it, then start deleting what you don’t need."
       columns={footerColumns}
-      eyebrow="Release 0.3.0 · signed updates"
+
       cta={{ title: "Start with the whole app.", primary: { label: "Get started", href: "#" }, secondary: { label: "Read the docs", href: "#" } }}
       command="git clone https://example.com/starter.git"
       socials={footerSocials}
@@ -648,20 +636,20 @@ const personalSocials = [
   <section id="piece-section-head" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide" class="flex flex-col gap-12">
       <h2 class="text-lg font-medium">SectionHead</h2>
-      <SectionHead kicker="What it does" title="Four chores your app stops doing by hand." lede="Every tile runs the real state machine. Drag across the timeline, point at the refetch rings, approve the pull request and click through the cache." />
-      <SectionHead kicker="Work" title="Things I've built lately." lede="Open-source tools, client apps and long notes on how they were made. Run the cursor across a card, then pick a thread and follow it.">
+      <SectionHead title="Four chores your app stops doing by hand." lede="Every tile runs the real state machine. Drag across the timeline, point at the refetch rings, approve the pull request and click through the cache." />
+      <SectionHead title="Things I've built lately." lede="Open-source tools, client apps and long notes on how they were made. Run the cursor across a card, then pick a thread and follow it.">
         <Button slot="aside" href="#" variant="outline" size="lg">All work<ArrowRight class="lucide" data-icon="inline-end" /></Button>
       </SectionHead>
-      <SectionHead kicker="In numbers" title="Fewer requests. No spinners on the way back." accent="No spinners" lede="Measured in the example inbox app, built twice: once with query-kit, once with a fetch in every render." />
-      <SectionHead size="md" kicker="Starting points" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." />
-      <SectionHead layout="center" kicker="Release" title="Push a tag. Get five installers." lede="One workflow builds every installer on native runners and signs it with your keys." />
+      <SectionHead title="Fewer requests. No spinners on the way back." accent="No spinners" lede="Measured in the example inbox app, built twice: once with query-kit, once with a fetch in every render." />
+      <SectionHead size="md" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." />
+      <SectionHead layout="center" title="Push a tag. Get five installers." lede="One workflow builds every installer on native runners and signs it with your keys." />
       <p class="text-sm text-muted-foreground">Split, with an aside, with an oxide phrase, as the md head of a part, and centered.</p>
     </Container>
   </section>
 
   <section id="piece-glass-band" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">GlassBand</h2></Container>
-    <GlassBand preset="etched-silk" kicker="Working from day one" title="Small team, no hand-offs." lede="The people on the first call write the code, and you can reach them the whole way through." points={glassPoints}>
+    <GlassBand preset="etched-silk" title="Small team, no hand-offs." lede="The people on the first call write the code, and you can reach them the whole way through." points={glassPoints}>
       <Button slot="actions" href="#" size="lg">Book a call<ArrowRight class="lucide" data-icon="inline-end" /></Button>
     </GlassBand>
     <Container size="wide"><p class="text-sm text-muted-foreground">A frosted panel on drifting etched silk that shifts under the cursor.</p></Container>
@@ -669,12 +657,12 @@ const personalSocials = [
 
   <section id="piece-steps-section" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">StepsSection</h2></Container>
-    <StepsSection kicker="How we work" title="From the first call to the store review." lede="Three steps, and the same people the whole way through. Point at the first card to pick what you need." steps={steps}>
+    <StepsSection title="From the first call to the store review." lede="Three steps, and the same people the whole way through. Point at the first card to pick what you need." steps={steps}>
       <Button slot="actions" href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
       <StepDemo slot="demo-1" i={0} />
       <StepDemo slot="demo-2" i={1} />
       <StepDemo slot="demo-3" i={2} />
-      <SectionHead size="md" kicker="Starting points" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." class="mt-32" />
+      <SectionHead size="md" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." class="mt-32" />
       <PictureGrid items={playbooks} filter="Where it runs" class="mt-12" />
     </StepsSection>
     <Container size="wide"><p class="text-sm text-muted-foreground">Three steps with live demos, then starting points as filterable picture cards.</p></Container>
@@ -682,7 +670,7 @@ const personalSocials = [
 
   <section id="piece-picture-section" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">PictureSection</h2></Container>
-    <PictureSection kicker="Work" title="Things I've built lately." lede="Open-source tools, client apps and long notes on how they were made. Run the cursor across a card, then pick a thread and follow it." items={work}>
+    <PictureSection title="Things I've built lately." lede="Open-source tools, client apps and long notes on how they were made. Run the cursor across a card, then pick a thread and follow it." items={work}>
       <Button slot="actions" href="#" variant="outline" size="lg">All work<ArrowRight class="lucide" data-icon="inline-end" /></Button>
     </PictureSection>
     <Container size="wide"><p class="text-sm text-muted-foreground">A body of work: six picture cards whose drawings follow the cursor.</p></Container>
@@ -690,7 +678,7 @@ const personalSocials = [
 
   <section id="piece-surface-bento" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SurfaceBento</h2></Container>
-    <SurfaceBento kicker="What we build" title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces} card={surfaceCard}>
+    <SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces} card={surfaceCard}>
       <Button slot="card-actions" href="#" variant="outline" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>
     </SurfaceBento>
     <Container size="wide"><p class="text-sm text-muted-foreground">Four surfaces with real apps on their materials, beside one oxide card.</p></Container>
@@ -698,7 +686,7 @@ const personalSocials = [
 
   <section id="piece-projects-section" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">ProjectsSection</h2></Container>
-    <ProjectsSection kicker="Open source" title="Every line, in the open." lede="I build the tools I wish I had, finish them properly and give them away. Pick one to see what it does and how it starts." projects={projects} />
+    <ProjectsSection title="Every line, in the open." lede="I build the tools I wish I had, finish them properly and give them away. Pick one to see what it does and how it starts." projects={projects} />
     <Container size="wide"><p class="text-sm text-muted-foreground">The rail follows the row in the middle of the screen.</p></Container>
   </section>
 

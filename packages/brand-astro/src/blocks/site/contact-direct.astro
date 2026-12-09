@@ -1,6 +1,5 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
-import { type } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import Container from "./container.astro";
@@ -50,9 +49,8 @@ const { data, symbol = site.author?.symbol, class: className } = Astro.props;
   </Container>
 
   <Container size="wide" class="mt-24 md:mt-32">
-    <section data-slot="fact-tiles" aria-label={data.facts.kicker}>
-      <p class={type.kicker}>{data.facts.kicker}</p>
-      <div class="mt-6 grid gap-4 md:grid-cols-3">
+    <section data-slot="fact-tiles">
+      <div class="grid gap-4 md:grid-cols-3">
         {
           data.facts.items.map((f) => (
             <StatTile value={f.value} label={f.label} tone={f.oxide ? "oxide" : "outline"} rings={f.oxide ? data.facts.seed : undefined} class="[&>p:first-of-type]:text-figure" />
@@ -63,6 +61,6 @@ const { data, symbol = site.author?.symbol, class: className } = Astro.props;
   </Container>
 
   <Container size="wide" class="mt-24 md:mt-32">
-    <FaqSection faq={data.faq} kicker={data.faq.kicker} class="[--pricing-top:var(--company-top,0px)]" />
+    <FaqSection faq={data.faq} class="[--pricing-top:var(--company-top,0px)]" />
   </Container>
 </div>

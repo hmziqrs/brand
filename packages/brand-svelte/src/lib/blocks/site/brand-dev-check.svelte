@@ -51,7 +51,7 @@
 			const spacing = parseFloat(style.letterSpacing) || 0;
 			if (labels < 5 && style.textTransform === "uppercase" && spacing / size > 0.05) {
 				labels++;
-				warn("A spaced-out uppercase label. Labels are sentence case: type.label, type.kicker or type.small.", el);
+				warn("A spaced-out uppercase label. Labels are sentence case: type.label or type.small.", el);
 			}
 			if (mono < 5 && /mono/i.test(style.fontFamily) && !el.closest(CODEISH)) {
 				mono++;

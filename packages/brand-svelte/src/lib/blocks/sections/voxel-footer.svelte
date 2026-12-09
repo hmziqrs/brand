@@ -19,7 +19,6 @@
 		href = brandSite().link("/"),
 		tagline,
 		columns,
-		eyebrow,
 		cta,
 		command,
 		socials = [],
@@ -35,7 +34,6 @@
 		<VoxelField size={22} reach={150} lift={72} quiet class="-z-20" />
 		<div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_90%,transparent),color-mix(in_oklab,var(--background)_55%,transparent))] lg:bg-[linear-gradient(to_right,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)]"></div>
 		<Container size="wide" class="flex min-h-[clamp(320px,30vw,420px)] flex-col justify-center gap-6 py-16">
-			{#if eyebrow}<p class={footerLabel}>{eyebrow}</p>{/if}
 			{#if cta}<h2 class="max-w-[14ch] text-title font-medium text-balance">{cta.title}</h2>{/if}
 			{#if command}<CommandBox {command} class="w-full max-w-xl bg-background" />{/if}
 			{#if cta}

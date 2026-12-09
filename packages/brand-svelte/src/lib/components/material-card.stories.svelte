@@ -22,7 +22,7 @@
 <Story name="Default" asChild>
 	<div class="grid max-w-5xl gap-4 md:grid-cols-3">
 		{#each projects as p (p.name)}
-			<MaterialCard title={p.name} seed={p.name} eyebrow={p.kind} body={p.note} href="#" />
+			<MaterialCard title={p.name} seed={p.name} body={p.note} href="#" />
 		{/each}
 	</div>
 </Story>
@@ -37,6 +37,6 @@
 
 <Story name="Animated" asChild>
 	<div class="max-w-sm">
-		<MaterialCard preset="liquid-chrome" animated title="Materials, made from code" eyebrow="Shader studio" body="Start from oxide, metal, paper or glass, then let it move." />
+		<MaterialCard preset="liquid-chrome" animated title="Materials, made from code" body="Start from oxide, metal, paper or glass, then let it move." />
 	</div>
 </Story>

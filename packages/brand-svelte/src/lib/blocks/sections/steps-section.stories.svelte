@@ -16,10 +16,10 @@
 </script>
 
 <Story name="How we work" asChild>
-	<StepsSection kicker="How we work" title="From the first call to the store review." lede="Three steps, and the same people the whole way through. Point at the first card to pick what you need." {steps}>
+	<StepsSection title="From the first call to the store review." lede="Three steps, and the same people the whole way through. Point at the first card to pick what you need." {steps}>
 		{#snippet actions()}<Button href="#" size="lg">Start a project<ArrowRight class="lucide" data-icon="inline-end" /></Button>{/snippet}
 		{#snippet demo(i)}<StepDemo {i} />{/snippet}
-		<SectionHead size="md" kicker="Starting points" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." class="mt-32" />
+		<SectionHead size="md" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." class="mt-32" />
 		<PictureGrid items={playbooks} filter="Where it runs" class="mt-12" />
 	</StepsSection>
 </Story>

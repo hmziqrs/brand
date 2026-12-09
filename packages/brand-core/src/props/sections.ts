@@ -24,7 +24,6 @@ export type BrandHeroProps = {
 export type GlassBandProps = {
   preset?: string;
   align?: "left" | "right";
-  kicker?: string;
   title?: string;
   lede?: string;
   points?: string[];
@@ -53,7 +52,6 @@ export type LivePagesProps = {
 };
 
 export type SectionHeadProps = {
-  kicker?: string;
   title: string;
   accent?: string;
   lede?: string;
@@ -83,7 +81,6 @@ export type GlyphFooterProps = {
   href?: string;
   tagline: string;
   columns: readonly FooterColumn[];
-  eyebrow?: string;
   hint?: string;
   socials?: readonly (Social | { label: string; href: string })[];
   legal?: string;
@@ -136,7 +133,6 @@ export type VoxelFooterProps = {
   href?: string;
   tagline: string;
   columns: FooterColumn[];
-  eyebrow?: string;
   cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
   command?: string;
   legal?: string;
@@ -152,7 +148,6 @@ export type BookStepsProps = {
 };
 
 export type StepsSectionProps = {
-	kicker?: string;
 	title: string;
 	accent?: string;
 	lede?: string;
@@ -169,7 +164,6 @@ export type CatalogSectionProps = {
 };
 
 export type SurfaceBentoProps = {
-	kicker?: string;
 	title: string;
 	accent?: string;
 	lede?: string;
@@ -180,7 +174,6 @@ export type SurfaceBentoProps = {
 };
 
 export type ProjectsSectionProps = {
-	kicker?: string;
 	title: string;
 	accent?: string;
 	lede?: string;
@@ -202,7 +195,6 @@ export type PersonalHeroProps = {
 };
 
 export type PictureSectionProps = {
-  kicker?: string;
   title: string;
   accent?: string;
   lede?: string;

@@ -23,7 +23,6 @@ export const announcement = {
 
 export const landing = {
 	hero: {
-		eyebrow: 'Example',
 		title: 'Example headline, finished before it ships.',
 		accent: 'finished before it ships.',
 		lede: "One sentence on what this is and who it is for. Replace every word on this page with the project's own."
@@ -52,7 +51,6 @@ export const landing = {
 		picked: 'two'
 	},
 	steps: {
-		kicker: 'How it works',
 		title: 'From nothing installed to a first run.',
 		lede: 'Three steps, in order. Example copy: replace each with what the project really does.',
 		items: [
@@ -67,7 +65,6 @@ export const landing = {
 		{ digits: 'dot' as const, accent: true, value: '8', label: 'Example: templates', detail: 'Example copy: the count and what they cover.' }
 	],
 	closing: {
-		kicker: 'Get started',
 		title: 'Example closing line, one sentence long.',
 		lede: 'Example copy: who is behind this and the one thing to do next.'
 	}
@@ -319,10 +316,8 @@ const person: ContactPerson = {
 };
 
 const how: ContactDirectData['how'] = {
-	kicker: '› How we work · one · two · three',
 	title: 'Three steps. Tight loop.',
 	accent: 'Tight loop.',
-	eyebrow: 'example',
 	seed: 'example how we work',
 	back: { title: 'We write things down.', body: 'Example copy: the one habit that makes the work outlast whoever did it.' },
 	steps: [
@@ -346,7 +341,6 @@ export const contactData: ContactDirectData = {
 	],
 	how,
 	facts: {
-		kicker: '› Working with us',
 		seed: 'example taking new work',
 		items: [
 			{ value: 'Remote', label: 'async-first' },
@@ -355,7 +349,6 @@ export const contactData: ContactDirectData = {
 		]
 	},
 	faq: {
-		kicker: '› Questions',
 		title: 'Good questions, short answers.',
 		items: [
 			{ q: 'How do I start?', a: 'Example copy: email is the most direct line; every message gets a real reply.' },
@@ -370,7 +363,6 @@ export const aboutData: AboutEssayData = {
 	accent: 'deliberately small.',
 	lede: 'Example copy: one honest paragraph on what this is, who it is for, and what it is not. Replace every word on this page.',
 	believe: {
-		kicker: '› What we believe',
 		title: 'A small philosophy, repeated daily.',
 		lead: {
 			before: 'Example copy: the shortest path to good software is ',
@@ -384,7 +376,6 @@ export const aboutData: AboutEssayData = {
 		]
 	},
 	commitments: {
-		kicker: '› Principles',
 		title: 'Six commitments, in priority order.',
 		seed: 'example commitments',
 		items: [
@@ -397,7 +388,6 @@ export const aboutData: AboutEssayData = {
 		]
 	},
 	stack: {
-		kicker: '› Stack',
 		title: 'What we work in.',
 		aside: 'example list, the tools used daily',
 		foot: 'Example copy: if a project needs something outside this list, say so.',
@@ -408,12 +398,10 @@ export const aboutData: AboutEssayData = {
 		]
 	},
 	who: {
-		kicker: '› Who',
 		title: 'Named, accountable, reachable.',
 		body: 'Example copy: who is behind this, in their own words, and why the person you talk to is the person who does the work.',
 		bio: 'Example copy: one line about the person.',
 		links: { work: 'See the code shipped', cv: 'Read the long version on the CV' },
-		rail: { kicker: '› Experience' },
 		roles: [
 			{ org: 'Example Co', role: 'Example role', dates: '2018 – 2021', year: '2018', line: 'Example copy: one line on what the role was.' },
 			{ org: 'Example Studio', role: 'Example role', dates: '2021 – 2024', year: '2021', line: 'Example copy: one line on what the role was.' },

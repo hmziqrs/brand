@@ -362,7 +362,6 @@ export type CodeLinesProps = {
 };
 
 export type ExperienceRailProps = {
-  kicker?: string;
   roles: ExperienceRole[];
 };
 
@@ -477,7 +476,6 @@ export type ConsentBannerProps = {
 
 export type BookProps = {
   title: string;
-  eyebrow?: string;
   note?: string;
   tone?: BookTone;
   depth?: number;
@@ -571,7 +569,6 @@ export type CryptoDonateProps = {
   variant?: "panel" | "compact" | "rows" | "band";
   coin?: string;
   chain?: string;
-  kicker?: string;
   title?: string;
   intro?: string;
   note?: string;
@@ -588,7 +585,6 @@ export type MaterialCardProps = {
   title: string;
   preset?: string;
   seed?: string;
-  eyebrow?: string;
   href?: string;
   named?: boolean;
   animated?: boolean;

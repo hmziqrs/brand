@@ -7,7 +7,6 @@
 	import SectionHead from "./section-head.svelte";
 
 	let {
-		kicker,
 		title,
 		accent,
 		lede,
@@ -26,7 +25,7 @@
 
 <section data-slot="steps-section" class={cn("py-24 sm:py-32", className)}>
 	<Container size="wide">
-		<SectionHead {kicker} {title} {accent} {lede} aside={actions} />
+		<SectionHead {title} {accent} {lede} aside={actions} />
 		<StepCards {steps} {demo} class="mt-12 md:mt-16" />
 		{@render children?.()}
 	</Container>

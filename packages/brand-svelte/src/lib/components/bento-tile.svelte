@@ -5,7 +5,6 @@
 	let {
 		cols = 2,
 		rows = 1,
-		eyebrow,
 		title,
 		body,
 		layout = "top",
@@ -16,7 +15,6 @@
 	}: {
 		cols?: 1 | 2 | 3 | 4 | 5 | 6;
 		rows?: 1 | 2 | 3;
-		eyebrow?: string;
 		title?: string;
 		body?: string;
 		layout?: "top" | "bottom" | "side";
@@ -46,9 +44,8 @@
 	)}
 >
 	{#if media}<div class={cn("relative min-h-0 min-w-0 flex-1", layout === "side" && "lg:order-2")}>{@render media()}</div>{/if}
-	{#if title || body || eyebrow || children}
+	{#if title || body || children}
 		<div class={cn("flex flex-col gap-2 p-6", layout === "side" && "lg:w-1/2 lg:justify-center lg:p-8")}>
-			{#if eyebrow}<p class="text-sm text-muted-foreground">{eyebrow}</p>{/if}
 			{#if title}
 				<h3 class="font-medium">
 					{#if href}<a {href} class="outline-none group-hover/tile:underline group-hover/tile:underline-offset-4 after:absolute after:inset-0 after:z-10">{title}</a>{:else}{title}{/if}

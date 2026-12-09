@@ -136,19 +136,19 @@
 		</div>
 		{#if a.kind === "connect"}
 			<div>
-				<p class={type.kicker}>› Connect</p>
+				<p class={type.label}>› Connect</p>
 				<h4 id="demo-wallet-title" class="mt-3 text-lg font-medium">Connect to this site?</h4>
 				<p class="mt-2 text-sm text-foreground/80">It will see your address and can ask you to approve payments. It can't move anything without you.</p>
 			</div>
 		{:else if a.kind === "network"}
 			<div>
-				<p class={type.kicker}>› Network</p>
+				<p class={type.label}>› Network</p>
 				<h4 id="demo-wallet-title" class="mt-3 text-lg font-medium">Switch to {chainName(a.to)}?</h4>
 				<p class="mt-2 text-sm text-foreground/80">The site wants to use {chainName(a.to)}. You're on {chainName(a.from)} now.</p>
 			</div>
 		{:else}
 			<div>
-				<p class={type.kicker}>› Approve payment</p>
+				<p class={type.label}>› Approve payment</p>
 				<h4 id="demo-wallet-title" class="mt-3 font-mono text-section leading-none font-medium">{a.amount} <span class="text-foreground/60">{a.ticker}</span></h4>
 			</div>
 			<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t pt-4 text-sm">

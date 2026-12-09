@@ -15,7 +15,6 @@
 	import type { SurfaceBentoProps } from "@hmziq/brand-core/props";
 
 	let {
-		kicker,
 		title,
 		accent,
 		lede,
@@ -47,7 +46,7 @@
 
 <section data-slot="surface-bento" class={cn("py-24 sm:py-32", className)}>
 	<Container size="wide">
-		<SectionHead {kicker} {title} {accent} {lede} {size} />
+		<SectionHead {title} {accent} {lede} {size} />
 		<div class={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]", size === "md" ? "mt-12" : "mt-12 md:mt-16")}>
 			{#each surfaces.slice(0, 2) as s, i (s.title)}{@render tile(s, i)}{/each}
 			{#if card}

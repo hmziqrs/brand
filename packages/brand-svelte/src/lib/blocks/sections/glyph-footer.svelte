@@ -18,7 +18,6 @@
 		href = brandSite().link("/"),
 		tagline,
 		columns,
-		eyebrow,
 		hint = "Run the cursor through the name",
 		socials = [],
 		legal = brandSite().legal,
@@ -32,7 +31,6 @@
 <footer data-slot="glyph-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
 	<div data-pointer-host>
 		<Container size="wide" class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-12">
-			{#if eyebrow}<p class={footerLabel}>{eyebrow}</p>{/if}
 			{#if hint}<p class={cn(type.small, "hidden sm:block")}>{hint}</p>{/if}
 		</Container>
 		<Container size="wide" class="pt-6 pb-4">

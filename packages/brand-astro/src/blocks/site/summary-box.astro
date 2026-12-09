@@ -11,7 +11,7 @@ const { label = "The short version", class: className, ...rest } = Astro.props;
 ---
 
 <div data-slot="summary-box" class={cn("rounded-card border border-primary/45 px-6 py-6", className)} {...rest}>
-  <p class={cn("mb-2 flex items-center gap-2", recipes.type.kicker)}>
+  <p class={cn("mb-2 flex items-center gap-2", recipes.type.label)}>
     <Marker />
     {label}
   </p>

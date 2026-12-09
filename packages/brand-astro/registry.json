@@ -621,6 +621,7 @@
 			"registryDependencies": [
 				"@hmziq/corner-rings",
 				"@hmziq/icon-tile",
+				"@hmziq/scene",
 				"@hmziq/section-head",
 				"@hmziq/site-blocks-shared",
 				"@hmziq/utils"
@@ -1739,25 +1740,6 @@
 			]
 		},
 		{
-			"name": "kicker",
-			"type": "registry:file",
-			"title": "kicker",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziq/brand-core@0.1.0"
-			],
-			"registryDependencies": [
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/site/kicker.astro",
-					"target": "src/components/brand/blocks/site/kicker.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "kind-tag",
 			"type": "registry:file",
 			"title": "kind-tag",
@@ -1866,7 +1848,6 @@
 				"@hmziq/icon-tile",
 				"@hmziq/inline-code",
 				"@hmziq/install-block",
-				"@hmziq/kicker",
 				"@hmziq/kind-tag",
 				"@hmziq/legal-document",
 				"@hmziq/legal-page",
@@ -2380,7 +2361,6 @@
 			],
 			"registryDependencies": [
 				"@hmziq/glass",
-				"@hmziq/marker",
 				"@hmziq/shader-material",
 				"@hmziq/utils"
 			],
@@ -3300,7 +3280,6 @@
 			],
 			"registryDependencies": [
 				"@hmziq/content-blocks-shared",
-				"@hmziq/kicker",
 				"@hmziq/kind-tag",
 				"@hmziq/utils"
 			],

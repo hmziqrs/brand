@@ -2,7 +2,7 @@
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
-import Kicker from "#brand/blocks/site/kicker.astro";
+import { type } from "@hmziq/brand-core/recipes";
 import Prose from "#brand/blocks/site/prose.astro";
 import Byline from "#brand/blocks/content/byline.astro";
 import TopicCards from "#brand/blocks/content/topic-cards.astro";
@@ -65,15 +65,15 @@ const shelf = blogTopics.map((topic) => {
       <h2 class="text-lg font-medium">PostHeader</h2>
       <div class="flex flex-col gap-12">
         <div class="flex flex-col gap-3">
-          <Kicker>With a cover</Kicker>
+          <p class={type.small}>With a cover</p>
           <PostHeader title="The example post, with its cover" lede="The title, this lede, the topic, date and reading time, the author, then the cover." date="September 18, 2026" readingTime="3 min read" topic="Engineering" author={{ name: "Acme", symbol: "Ac" }} cover={{ src: "/covers/example.svg", alt: "Example cover: a placeholder grid of rings", lineArt: true }} />
         </div>
         <div class="flex flex-col gap-3">
-          <Kicker>Without one, the larger title</Kicker>
+          <p class={type.small}>Without one, the larger title</p>
           <PostHeader title="The example post, without a cover" lede="No cover, so the title takes the page-intro size." date="September 2, 2026" readingTime="2 min read" topic="Notes" />
         </div>
         <div class="flex flex-col gap-3">
-          <Kicker>Wide, the post page's own header, its drawing the cover</Kicker>
+          <p class={type.small}>Wide, the post page's own header, its drawing the cover</p>
           <PostHeader
             width="wide"
             title={lead.title}
@@ -96,15 +96,15 @@ const shelf = blogTopics.map((topic) => {
       <h2 class="text-lg font-medium">PostContents</h2>
       <div class="flex flex-col gap-8">
         <div class="flex flex-col gap-3">
-          <Kicker>Inline, the default</Kicker>
+          <p class={type.small}>Inline, the default</p>
           <PostContents items={toc} class="max-w-[46rem]" />
         </div>
         <div class="flex flex-col gap-3">
-          <Kicker>Floating pill, on this page now</Kicker>
+          <p class={type.small}>Floating pill, on this page now</p>
           <PostContents items={toc} variant="float" label="On this page, floating" />
         </div>
         <div class="flex flex-col gap-3">
-          <Kicker>Rail, the wide post page's sticky column</Kicker>
+          <p class={type.small}>Rail, the wide post page's sticky column</p>
           <PostContents items={toc} variant="rail" label="On this page, as a rail" class="max-w-[12rem]" />
         </div>
       </div>
@@ -128,19 +128,19 @@ const shelf = blogTopics.map((topic) => {
       <h2 class="text-lg font-medium">ShareBar</h2>
       <div class="flex flex-col gap-8">
         <div class="flex flex-col gap-3">
-          <Kicker>Bar, the default</Kicker>
+          <p class={type.small}>Bar, the default</p>
           <ShareBar url="https://example.com/blog/example-post" title="The example post" class="max-w-[46rem]" />
         </div>
         <div class="flex flex-col gap-3">
-          <Kicker>Tiles</Kicker>
+          <p class={type.small}>Tiles</p>
           <ShareBar url="https://example.com/blog/example-post" title="The example post" variant="tiles" />
         </div>
         <div class="flex flex-col gap-3">
-          <Kicker>Ring buttons, in the networks' own colors on hover</Kicker>
+          <p class={type.small}>Ring buttons, in the networks' own colors on hover</p>
           <ShareBar url="https://example.com/blog/example-post" title="The example post" variant="rings" hover="brand" />
         </div>
         <div class="flex flex-col gap-3">
-          <Kicker>Sentence</Kicker>
+          <p class={type.small}>Sentence</p>
           <ShareBar url="https://example.com/blog/example-post" title="The example post" variant="sentence" />
         </div>
       </div>
@@ -149,19 +149,19 @@ const shelf = blogTopics.map((topic) => {
     <section id="piece-post-list" class="flex flex-col gap-8 border-t pt-8">
       <h2 class="text-lg font-medium">PostList</h2>
       <div class="flex flex-col gap-3">
-        <Kicker>Cards, the default</Kicker>
+        <p class={type.small}>Cards, the default</p>
         <PostList posts={posts} />
       </div>
       <div class="flex flex-col gap-3">
-        <Kicker>List</Kicker>
+        <p class={type.small}>List</p>
         <PostList posts={posts} variant="list" />
       </div>
       <div class="flex flex-col gap-3">
-        <Kicker>Archive</Kicker>
+        <p class={type.small}>Archive</p>
         <PostList posts={posts} variant="archive" />
       </div>
       <div class="flex flex-col gap-3">
-        <Kicker>Rows, numbered, each one floating its drawing beside the cursor</Kicker>
+        <p class={type.small}>Rows, numbered, each one floating its drawing beside the cursor</p>
         <PostList posts={rows} variant="rows" />
       </div>
     </section>
@@ -181,11 +181,11 @@ const shelf = blogTopics.map((topic) => {
     <section id="piece-byline" class="flex flex-col gap-8 border-t pt-8">
       <h2 class="text-lg font-medium">Byline</h2>
       <div class="flex flex-col gap-3">
-        <Kicker>Under the title</Kicker>
+        <p class={type.small}>Under the title</p>
         <Byline author={{ name: blogAuthor.name, symbol: blogAuthor.symbol }} />
       </div>
       <div class="flex flex-col gap-3">
-        <Kicker>At the end of the post, with where to find them</Kicker>
+        <p class={type.small}>At the end of the post, with where to find them</p>
         <Byline author={blogAuthor} />
       </div>
     </section>
@@ -217,7 +217,7 @@ const shelf = blogTopics.map((topic) => {
     <section id="piece-release-timeline" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ReleaseTimeline</h2>
       <ReleaseTimeline releases={releases} class="max-w-[52rem]" />
-      <Kicker class="mt-4">Rail: thin rings, the latest filled, a line that fills as you scroll</Kicker>
+      <p class="mt-4 text-sm text-muted-foreground">Rail: thin rings, the latest filled, a line that fills as you scroll</p>
       <ReleaseTimeline releases={releases} rail latest={releases[0].v} class="max-w-[52rem]" />
     </section>
 
@@ -247,23 +247,23 @@ const shelf = blogTopics.map((topic) => {
     <section id="piece-release-notes" class="flex flex-col gap-8 border-t pt-8">
       <h2 class="text-lg font-medium">ReleaseNotes</h2>
       <div class="flex flex-col gap-3">
-        <Kicker>Grouped, the default</Kicker>
+        <p class={type.small}>Grouped, the default</p>
         <ReleaseNotes release={releases[2]} class="max-w-[52rem]" />
       </div>
       <div class="flex flex-col gap-3">
-        <Kicker>Tagged</Kicker>
+        <p class={type.small}>Tagged</p>
         <ReleaseNotes release={releases[2]} variant="tagged" class="max-w-[52rem]" />
       </div>
       <div class="flex flex-col gap-3">
-        <Kicker>Columns</Kicker>
+        <p class={type.small}>Columns</p>
         <ReleaseNotes release={releases[2]} variant="columns" />
       </div>
       <div class="flex flex-col gap-3">
-        <Kicker>Tabs</Kicker>
+        <p class={type.small}>Tabs</p>
         <ReleaseNotes release={releases[2]} variant="tabs" class="max-w-[52rem]" />
       </div>
       <div class="flex flex-col gap-3">
-        <Kicker>Rich changes: bold leads, code, links and nested lines</Kicker>
+        <p class={type.small}>Rich changes: bold leads, code, links and nested lines</p>
         <ReleaseNotes release={multiReleases[0]} class="max-w-[52rem]" />
       </div>
     </section>

@@ -37,7 +37,7 @@
 	</section>
 
 	<Container size="wide" class="mt-24 grid gap-12 md:mt-32 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-		<SectionHead kicker={b.kicker} title={b.title} layout="stack" titleClass="max-w-[13ch]" class="lg:sticky lg:top-[calc(var(--company-top,0px)+2rem)] lg:self-start" />
+		<SectionHead title={b.title} layout="stack" titleClass="max-w-[13ch]" class="lg:sticky lg:top-[calc(var(--company-top,0px)+2rem)] lg:self-start" />
 		<div class="flex min-w-0 flex-col gap-8 text-xl text-foreground">
 			<p>{b.lead.before}<span class="font-medium text-primary">{b.lead.hit}</span>{b.lead.after}</p>
 			{#each b.paragraphs as text (text)}<p>{text}</p>{/each}
@@ -50,7 +50,7 @@
 
 	<Container size="wide" class="mt-32">
 		<section data-slot="stack-cards">
-			<SectionHead kicker={data.stack.kicker} title={data.stack.title} lede={data.stack.aside} />
+			<SectionHead title={data.stack.title} lede={data.stack.aside} />
 			<div class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
 				{#each data.stack.items as d (d.n)}
 					<PictureCard {href} art={d.art} tag={`${d.n} / ${d.name}`} title={d.title} dek={d.dek} meta={d.tools.join(" · ")} as="h3" />
@@ -63,7 +63,7 @@
 	<Container size="wide" class="mt-32">
 		<section data-slot="who-section">
 			<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-				<SectionHead kicker={w.kicker} title={w.title} layout="stack" titleClass="max-w-[14ch]" />
+				<SectionHead title={w.title} layout="stack" titleClass="max-w-[14ch]" />
 				<div class="flex min-w-0 flex-col gap-6">
 					<p class="text-lg text-foreground">{w.body}</p>
 					<div class="flex flex-wrap gap-3">
@@ -88,7 +88,7 @@
 						{/each}
 					</div>
 				</article>
-				<ExperienceRail roles={w.roles} kicker={w.rail.kicker} class="min-w-0 lg:pl-6" />
+				<ExperienceRail roles={w.roles} class="min-w-0 lg:pl-6" />
 			</div>
 		</section>
 	</Container>

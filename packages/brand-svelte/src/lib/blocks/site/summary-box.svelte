@@ -9,7 +9,7 @@
 </script>
 
 <div data-slot="summary-box" class={cn("rounded-card border border-primary/45 px-6 py-6", className)}>
-	<p class={cn("mb-2 flex items-center gap-2", type.kicker)}>
+	<p class={cn("mb-2 flex items-center gap-2", type.label)}>
 		<Marker />
 		{label}
 	</p>

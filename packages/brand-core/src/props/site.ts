@@ -84,7 +84,6 @@ export type PageIntroProps = {
 };
 
 export type FaqSectionProps = {
-  kicker?: string;
   faq: PricingFaqData;
 };
 
@@ -124,7 +123,6 @@ export type SectionProps = {
   band?: "orange" | "gray";
   title?: string;
   accent?: string;
-  kicker?: string;
   lede?: string;
   layout?: Layout;
   more?: Link;
@@ -163,8 +161,6 @@ export type HeroNotesProps = Record<never, never>;
 export type HeroNoteProps = Record<never, never>;
 
 export type EmptyNoteProps = Record<never, never>;
-
-export type KickerProps = Record<never, never>;
 
 export type SitePageProps = {
   title: string;

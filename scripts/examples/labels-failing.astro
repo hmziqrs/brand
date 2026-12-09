@@ -1,13 +1,13 @@
 ---
 import { cn } from "@hmziq/brand-astro/utils.ts";
-const eyebrow = "font-mono text-[11px] tracking-[0.14em] uppercase";
+const label = "font-mono text-[11px] tracking-[0.14em] uppercase";
 const { wide } = Astro.props;
 ---
 <p class="font-mono text-xs text-muted-foreground uppercase">Mono label</p>
 <p class="text-xs tracking-widest text-muted-foreground uppercase">Spaced-out label</p>
 <p class:list={["text-xs uppercase", wide && "tracking-[0.14em]"]}>Split class list</p>
 <span class={cn("font-mono text-primary", "md:uppercase")}>Label behind a variant</span>
-<p class={eyebrow}>Label from a constant</p>
+<p class={label}>Label from a constant</p>
 <span class="font-mono text-xs uppercase">Kept on purpose</span>
 <style>
   .label {

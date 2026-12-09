@@ -45,7 +45,7 @@ const facts = (s: TopicShelf) => `${s.count === 1 ? t.post : t.posts}${s.minutes
         <button type="button" data-topic={s.topic} aria-pressed={value === s.topic ? "true" : "false"} class={cn(card, "aria-pressed:ring-primary/70")}>
           <span class="flex items-center justify-between gap-3">
             <Tag tone={toneOf(s)}>{site.topicLabel(s.topic)}</Tag>
-            <span data-showing hidden={value !== s.topic} class={recipes.type.kicker}>
+            <span data-showing hidden={value !== s.topic} class={recipes.type.label}>
               {t.showing}
             </span>
           </span>

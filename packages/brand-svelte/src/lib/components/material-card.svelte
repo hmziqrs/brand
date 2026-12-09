@@ -4,7 +4,6 @@
 	import { materialFor } from "@hmziq/brand-core/shaders/materials";
 	import ShaderMaterial from "./shader-material.svelte";
 	import Glass from "./glass.svelte";
-	import Marker from "./marker.svelte";
 	import type { Snippet } from "svelte";
 
 	import type { MaterialCardProps } from "@hmziq/brand-core/props";
@@ -13,7 +12,6 @@
 		title,
 		preset,
 		seed,
-		eyebrow,
 		body,
 		footer,
 		href,
@@ -37,7 +35,6 @@
 {/snippet}
 
 {#snippet words()}
-	{#if eyebrow}<p class="flex items-center gap-2 text-sm text-muted-foreground"><Marker class="text-primary" />{eyebrow}</p>{/if}
 	<h3 class="text-lg font-medium text-balance">
 		{#if href}<a {href} class="outline-none group-hover/material:underline group-hover/material:underline-offset-4 after:absolute after:inset-0 after:z-10 after:rounded-[inherit]">{title}</a>{:else}{title}{/if}
 	</h3>

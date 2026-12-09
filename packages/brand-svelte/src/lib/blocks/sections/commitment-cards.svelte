@@ -11,7 +11,7 @@
 </script>
 
 <section data-slot="commitment-cards" class={className}>
-	<SectionHead kicker={data.kicker} title={data.title} layout="stack" />
+	<SectionHead title={data.title} layout="stack" />
 	<ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each data.items as item, i (item.n)}
 			{@const lead = accent && i === 0}

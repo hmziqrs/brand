@@ -16,6 +16,6 @@
 
 <Story name="Default" asChild>
 	<Container size="wide" class="py-16">
-		<ExperienceRail roles={aboutData.who.roles} kicker={aboutData.who.rail.kicker} />
+		<ExperienceRail roles={aboutData.who.roles} />
 	</Container>
 </Story>

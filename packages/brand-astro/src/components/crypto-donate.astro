@@ -1,5 +1,4 @@
 ---
-import { type } from "@hmziq/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { ArrowUpRight, Check, ChevronDown, ChevronsUpDown, Search, Wallet } from "@lucide/astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
@@ -25,7 +24,6 @@ const {
   variant = "panel",
   coin,
   chain,
-  kicker = "› Crypto",
   title = "Send some crypto",
   intro = "Pick a coin, then the chain your wallet sends on. Scan the code or copy the address.",
   note,
@@ -60,8 +58,7 @@ const catalog = JSON.stringify({
     <section data-slot="crypto-donate" data-variant="panel" data-coin={selected.id} data-chain={route.chain.id} class={cn("grid min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10 md:grid-cols-[minmax(0,1fr)_21rem]", className)} {...rest}>
       <div class="flex min-w-0 flex-col gap-8 p-6 sm:p-8">
         <div>
-          <p class={type.kicker}>{kicker}</p>
-          <h3 class="mt-6 text-section font-medium">{title}</h3>
+          <h3 class="text-section font-medium">{title}</h3>
           <p class="mt-3 max-w-[34rem] text-base text-foreground/85">{intro}</p>
         </div>
         <div class="flex flex-col gap-3">
@@ -94,8 +91,7 @@ const catalog = JSON.stringify({
   variant === "compact" && (
     <section data-slot="crypto-donate" data-variant="compact" data-coin={selected.id} data-chain={route.chain.id} class={cn("flex w-full max-w-[24rem] min-w-0 flex-col gap-6 rounded-card p-6 ring-1 ring-foreground/10", className)} {...rest}>
       <div>
-        <p class={type.kicker}>{kicker}</p>
-        <h3 class="mt-4 text-xl font-medium">{title}</h3>
+        <h3 class="text-xl font-medium">{title}</h3>
       </div>
       <div class="relative">
         <button
@@ -152,7 +148,6 @@ const catalog = JSON.stringify({
   variant === "rows" && (
     <section data-slot="crypto-donate" data-variant="rows" data-coin={selected.id} data-chain={route.chain.id} class={cn("flex min-w-0 flex-col gap-8", className)} {...rest}>
       <div>
-        <p class={type.kicker}>{kicker}</p>
         <h3 class="mt-6 text-section font-medium">{title}</h3>
         <p class="mt-3 max-w-[34rem] text-base text-foreground/85">{intro}</p>
       </div>
@@ -215,8 +210,7 @@ const catalog = JSON.stringify({
       <div class="mx-auto grid w-full max-w-[82rem] gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
         <div class="flex min-w-0 flex-col gap-8">
           <div>
-            <p class={type.kicker}>{kicker}</p>
-            <h3 class="mt-6 text-title font-medium">{title}</h3>
+              <h3 class="text-title font-medium">{title}</h3>
             <p class="mt-3 max-w-[34rem] text-lg text-foreground/85">{intro}</p>
           </div>
           <div class="flex flex-col gap-3">

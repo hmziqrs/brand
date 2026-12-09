@@ -49,7 +49,6 @@ export { default as HeroNote } from "./blocks/site/hero-note.svelte";
 export { default as HeroNotes } from "./blocks/site/hero-notes.svelte";
 export { default as HeroTitle } from "./blocks/site/hero-title.svelte";
 export { default as FaqSection } from "./blocks/site/faq-section.svelte";
-export { default as Kicker } from "./blocks/site/kicker.svelte";
 export { default as LinkBar } from "./blocks/site/link-bar.svelte";
 export { default as PageIntro } from "./blocks/site/page-intro.svelte";
 export { default as AboutEssay } from "./blocks/site/about-essay.svelte";

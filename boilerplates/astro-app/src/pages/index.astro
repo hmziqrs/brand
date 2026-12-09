@@ -10,7 +10,6 @@ import StepsSection from "#brand/blocks/sections/steps-section.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import MaterialWash from "#brand/components/material-wash.astro";
 import StatTile from "#brand/components/stat-tile.astro";
-import Tag from "#brand/components/tag.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import TerminalWindow from "#brand/components/terminal-window.astro";
 import TerminalBody from "#brand/components/terminal-body.astro";
@@ -21,7 +20,6 @@ import { install, landing } from "../lib/example";
 
 <Site head={{ title: "astro-app · an example site", description: "The Astro starter for sites built with the kit: the theme, the brand kit, a product landing page and the content pages.", canonical: "https://example.com/" }}>
   <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} lede={landing.hero.lede} install={install}>
-    <Tag slot="eyebrow" tone="orange" marker>{landing.hero.eyebrow}</Tag>
     <Fragment slot="actions">
       <ButtonLink href="/docs/installation" size="lg">Get started<ArrowRight data-icon="inline-end" /></ButtonLink>
       <ButtonLink href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</ButtonLink>
@@ -40,7 +38,7 @@ import { install, landing } from "../lib/example";
     </div>
   </CatalogSection>
 
-  <StepsSection kicker={landing.steps.kicker} title={landing.steps.title} lede={landing.steps.lede} steps={landing.steps.items}>
+  <StepsSection title={landing.steps.title} lede={landing.steps.lede} steps={landing.steps.items}>
     <ButtonLink slot="actions" href="/docs/quick-start" size="lg">Quick start<ArrowRight data-icon="inline-end" /></ButtonLink>
     <StepDemo slot="demo-1" i={0} />
     <StepDemo slot="demo-2" i={1} />
@@ -49,7 +47,7 @@ import { install, landing } from "../lib/example";
 
   <section class="pb-24 sm:pb-32">
     <Container size="wide">
-      <SectionHead layout="center" kicker={landing.closing.kicker} title={landing.closing.title} lede={landing.closing.lede} />
+      <SectionHead layout="center" title={landing.closing.title} lede={landing.closing.lede} />
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <ButtonLink href="/docs/installation" size="lg">Read the docs</ButtonLink>
         <ButtonLink href="/contact" size="lg" variant="outline">Get in touch</ButtonLink>

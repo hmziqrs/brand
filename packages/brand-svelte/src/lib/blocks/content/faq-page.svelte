@@ -65,7 +65,7 @@
 			<div class="flex min-w-0 flex-col gap-16">
 				{#each topics as g (g.id)}
 					<section id={g.id} aria-labelledby={`${g.id}-h`} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)]">
-						<h2 id={`${g.id}-h`} class={cn("flex items-baseline gap-3 border-b border-border pb-3", type.kicker)}>{g.topic}<span class="text-muted-foreground tabular-nums">{g.items.length}</span></h2>
+						<h2 id={`${g.id}-h`} class={cn("flex items-baseline gap-3 border-b border-border pb-3", type.item)}>{g.topic}<span class="text-muted-foreground tabular-nums">{g.items.length}</span></h2>
 						<Questions class="max-w-none">
 							{#each g.items as e (e.id)}
 								<Question id={e.id} number={faqNumber(entries, e.id)} open={!!needle || e.id === entries[0].id} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">

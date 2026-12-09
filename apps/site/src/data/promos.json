@@ -32,7 +32,7 @@
         "cloudflare"
       ],
       "tone": "red",
-      "eyebrow": "1,043 free tools · zero uploads",
+      "label": "1,043 free tools · zero uploads",
       "title": "Nutter Tools",
       "headline": {
         "lead": "A tool for ",
@@ -142,7 +142,7 @@
         "crates"
       ],
       "tone": "blue",
-      "eyebrow": "Open-source Rust & GPUI",
+      "label": "Open-source Rust & GPUI",
       "title": "Free Oxide",
       "headline": {
         "lead": "Rust crates ",
@@ -235,7 +235,7 @@
         "agents"
       ],
       "tone": "green",
-      "eyebrow": "Multi-provider CLI wrapper",
+      "label": "Multi-provider CLI wrapper",
       "title": "claude-multi",
       "headline": {
         "lead": "Claude Code, ",

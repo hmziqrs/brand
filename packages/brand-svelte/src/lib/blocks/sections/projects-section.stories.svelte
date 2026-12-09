@@ -11,5 +11,5 @@
 </script>
 
 <Story name="Open source" asChild>
-	<ProjectsSection kicker="Open source" title="Every line, in the open." lede="I build the tools I wish I had, finish them properly and give them away. Pick one to see what it does and how it starts." {projects} />
+	<ProjectsSection title="Every line, in the open." lede="I build the tools I wish I had, finish them properly and give them away. Pick one to see what it does and how it starts." {projects} />
 </Story>

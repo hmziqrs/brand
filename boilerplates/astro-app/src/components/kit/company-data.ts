@@ -29,7 +29,6 @@ const channels: Channel[] = [
 ];
 
 const how: BookStepsData = {
-	kicker: '› How we work · discover · plan · ship',
 	title: 'Three steps. Tight loop.',
 	accent: 'Tight loop.',
 	back: { title: 'We write things down.', body: 'The discovery doc, the architecture spec, the post-mortem, the runbook. Code is a means; the system that produced it has to outlive whoever wrote it.' },
@@ -38,12 +37,10 @@ const how: BookStepsData = {
 		{ n: '02', label: 'plan', title: 'Architecture in code.', body: 'Spec lives in your repo. Risks named, tradeoffs argued, “done” defined. Then we write the work order.', meta: ['RFC-style', 'in-repo'], doc: { title: 'The architecture spec', art: 'modules', tone: 'ink' } },
 		{ n: '03', label: 'ship', title: 'Weekly demo, weekly deploy.', body: 'Production from week one, behind a flag. Friday demo, Slack between. By week ten, you know exactly where it stands.', meta: ['weekly', 'handoff'], doc: { title: 'The runbook', art: 'pipeline', tone: 'paper' } }
 	] as BookStep[],
-	eyebrow: "acme.test",
 	seed: "acme how we work"
 };
 
 const facts = {
-	kicker: '› Working with us',
 	items: [
 		{ value: 'Remote', label: 'async-first' },
 		{ value: 'Fixed projects', label: 'or retainer' },
@@ -52,7 +49,6 @@ const facts = {
 };
 
 const questions = {
-	kicker: '› Questions',
 	title: 'Good questions, short answers.',
 	items: [
 		{ q: 'How do I start a project?', a: 'Email is the most direct line; GitHub and the socials work too. Every message gets a real reply from an engineer who writes code, usually within a business day.' },
@@ -63,7 +59,6 @@ const questions = {
 };
 
 const contactWords = {
-	kicker: '› Contact',
 	title: 'Get in touch.',
 	lede: 'No form to fill out. Pick a channel below — email is the most direct line, and GitHub and the socials work too. Every message gets a real human reply.',
 	pick: 'Click a channel to open it. It comes straight to the engineer writing your code.',
@@ -79,16 +74,14 @@ export const contactData: ContactDirectData = {
 	channels,
 	how,
 	facts: { ...facts, seed: "acme taking new work" },
-	faq: { kicker: questions.kicker, title: questions.title, items: questions.items },
+	faq: { title: questions.title, items: questions.items },
 };
 
 const aboutWords = {
-	kicker: '› About',
 	title: 'A small studio, deliberately.',
 	accent: 'deliberately.',
 	lede: 'Acme is new. We’d rather tell you that up front than pad this page with a history we don’t have. What we can point at is the code, the stack, and how we work.',
 	believe: {
-		kicker: '› What we believe',
 		title: 'A small philosophy, repeated daily.',
 		lead: { before: 'The shortest path to good software is ', hit: 'engineers who care, in small groups, on real problems, long enough to see the work through.', after: ' Everything else follows from that.' },
 		small: { title: 'We stay small on purpose.', body: 'That puts a ceiling on how much we can take on at once, and we’d rather be straight about it than overcommit and hand your project to someone you’ve never met.' },
@@ -96,7 +89,6 @@ const aboutWords = {
 		write: { title: 'We write things down.', body: 'The discovery doc, the architecture spec, the post-mortem, the runbook. Code is a means; the system that produced it has to outlive whoever wrote it.' }
 	},
 	principles: {
-		kicker: '› Principles',
 		title: 'Six commitments, in priority order.',
 		items: [
 			{ n: '01', title: 'Production as default.', body: 'We don’t write throwaway code. A “prototype” lands in your repo, behind a feature flag, on the same CI as everything else.', icon: Rocket },
@@ -108,7 +100,6 @@ const aboutWords = {
 		] as Commitment[]
 	},
 	stack: {
-		kicker: '› Stack',
 		title: 'What we work in.',
 		aside: 'not a menu, the tools we use daily',
 		foot: 'If your project needs something outside this list, we’ll say so rather than learn it on your budget, and where we can, point you at someone who does it well.',
@@ -120,12 +111,10 @@ const aboutWords = {
 		] as { n: string; name: string; title: string; dek: string; art: LineArtKind; tools: { label: string; icon?: unknown }[] }[]
 	},
 	who: {
-		kicker: '› Who',
 		title: 'Named, accountable, reachable.',
 		body: 'Acme is run by Jamie Doe, a Senior Software Engineer with 9 years across the stack. The engineer in your kickoff is the one writing the code, reading the diffs, and on the other end of every reply, not a project manager and not a subcontractor.',
 		bio: 'The engineer in your kickoff is the one writing the code.',
 		links: { work: 'See the code we’ve shipped', cv: 'Read the long-form version on the CV' },
-		rail: { kicker: '› Experience', title: '9 years across the stack.' },
 		roles: [
 			{ org: 'Northwind Labs', role: 'Associate Software Engineer', dates: 'Dec 2016 – Oct 2018', year: '2016', line: 'Location-based lifestyle platform spanning backend, web, and mobile.' },
 			{ org: 'Freelance marketplaces', role: 'Freelance Software Engineer', dates: 'May 2018 – Oct 2021', year: '2018', line: 'Full-stack mobile and web development delivering production-ready applications.' },
@@ -142,13 +131,12 @@ export const aboutData: AboutEssayData = {
 	accent: aboutWords.accent,
 	lede: aboutWords.lede,
 	believe: {
-		kicker: aboutWords.believe.kicker,
 		title: aboutWords.believe.title,
 		lead: aboutWords.believe.lead,
 		paragraphs: [aboutWords.believe.small, aboutWords.believe.tools, aboutWords.believe.write].map((p) => `${p.title} ${p.body}`),
 	},
 	commitments: { ...aboutWords.principles, seed: "acme production as default" },
 	stack: { ...aboutWords.stack, items: aboutWords.stack.items.map((d) => ({ ...d, tools: d.tools.map((t) => t.label) })) },
-	who: { kicker: aboutWords.who.kicker, title: aboutWords.who.title, body: aboutWords.who.body, bio: aboutWords.who.bio, links: aboutWords.who.links, rail: { kicker: aboutWords.who.rail.kicker }, roles: aboutWords.who.roles },
+	who: { title: aboutWords.who.title, body: aboutWords.who.body, bio: aboutWords.who.bio, links: aboutWords.who.links, roles: aboutWords.who.roles },
 	person,
 };

@@ -79,7 +79,7 @@
 	{#if start}
 		<Container size="wide" class="mt-16 md:mt-24">
 			<PictureCard title={start.title} dek={start.summary} art={start.art} href={start.href} as="h2" size="xl" layout="split" more={t.post.read} loading="eager">
-				{#snippet head()}<span class={type.kicker}>{t.topics.startHere}</span><PostMeta post={start} {tone} link={false} />{/snippet}
+				{#snippet head()}<PostMeta post={start} {tone} link={false} />{/snippet}
 			</PictureCard>
 		</Container>
 	{/if}

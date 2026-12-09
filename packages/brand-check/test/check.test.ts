@@ -179,11 +179,11 @@ describe("checkHtml", () => {
   test("above-h1 reports text and its slot", async () => {
     write(
       "html/post/index.html",
-      page('<article data-slot="post-header"><p data-slot="kicker">Engineering</p><a>Back</a><h1>Title</h1><p>Lede</p></article>'),
+      page('<article data-slot="post-header"><p data-slot="label">Engineering</p><a>Back</a><h1>Title</h1><p>Lede</p></article>'),
     )
     const found = await checkHtml(join(dir, "html/post"), { rules: ["above-h1"] })
     expect(found.map((f) => [f.slot, f.snippet])).toEqual([
-      ["kicker", "Engineering"],
+      ["label", "Engineering"],
       ["post-header", "Back"],
     ])
   })

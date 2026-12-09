@@ -22,18 +22,17 @@
 </script>
 
 <section data-slot="book-steps" class={className}>
-	<SectionHead kicker={data.kicker} title={data.title} accent={data.accent} layout="stack" />
+	<SectionHead title={data.title} accent={data.accent} layout="stack" />
 	<div class="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6">
 		<div class="relative isolate flex min-h-[30rem] flex-col items-center justify-center overflow-hidden rounded-card px-6 pt-12 pb-6 ring-1 ring-foreground/10 sm:min-h-[36rem]">
 			<CornerRings seed={data.seed} quiet class="-z-10 w-[55%] opacity-70" />
 			<div class="my-auto w-[min(62%,17rem)]" data-line-art-host>
 				{#each data.steps as s, i (s.n)}
 					<div data-book-step={i} class={i !== at ? "hidden" : undefined}>
-						<Book title={s.doc.title} eyebrow={data.eyebrow} note={s.meta.join(" · ")} tone={s.doc.tone} bind:turned label="Turn it over">
+						<Book title={s.doc.title} note={s.meta.join(" · ")} tone={s.doc.tone} bind:turned label="Turn it over">
 							{#snippet art()}<span class="relative block aspect-[16/10]"><LineArt kind={s.doc.art} /></span>{/snippet}
 							{#snippet back()}
-								<span class="block text-[max(0.6rem,4cqw)] leading-none font-medium">{data.eyebrow}</span>
-								<span class="mt-[14%] block text-[max(0.95rem,8cqw)] font-medium text-balance">{data.back.title}</span>
+								<span class="block text-[max(0.95rem,8cqw)] font-medium text-balance">{data.back.title}</span>
 								<span class="mt-[8%] block text-[max(0.7rem,4.6cqw)] opacity-90">{data.back.body}</span>
 							{/snippet}
 						</Book>
@@ -57,7 +56,6 @@
 						onclick={() => pick(i)}
 						class="group/pick flex h-full w-full flex-col gap-3 rounded-card p-6 text-left ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 aria-pressed:ring-primary aria-pressed:hover:ring-primary motion-reduce:transition-none sm:p-8"
 					>
-						<span class={type.kicker}>{s.n} / {s.label}</span>
 						<span class="text-xl font-medium text-foreground">{s.title}</span>
 						<span class="text-base text-foreground/85">{s.body}</span>
 						<span class="mt-1 flex flex-wrap items-center gap-2">

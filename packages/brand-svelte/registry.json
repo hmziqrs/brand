@@ -986,6 +986,7 @@
 			"registryDependencies": [
 				"local:corner-rings",
 				"local:icon-tile",
+				"local:scene",
 				"local:section-head",
 				"local:site-blocks-shared",
 				"local:utils"
@@ -1278,7 +1279,6 @@
 			"title": "custom-components",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziq/brand-core@0.1.0",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -2446,7 +2446,6 @@
 			"title": "icons",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziq/brand-core@0.1.0",
 				"@lucide/svelte@^1.52.0",
 				"simple-icons@16.32.0"
 			],
@@ -2512,25 +2511,6 @@
 					"path": "src/lib/blocks/content/install-block.svelte",
 					"type": "registry:file",
 					"target": "blocks/content/install-block.svelte"
-				}
-			]
-		},
-		{
-			"name": "kicker",
-			"type": "registry:lib",
-			"title": "kicker",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziq/brand-core@0.1.0"
-			],
-			"registryDependencies": [
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/site/kicker.svelte",
-					"type": "registry:file",
-					"target": "blocks/site/kicker.svelte"
 				}
 			]
 		},
@@ -2673,7 +2653,6 @@
 				"local:icons",
 				"local:inline-code",
 				"local:install-block",
-				"local:kicker",
 				"local:kind-tag",
 				"local:lattice-tweaker",
 				"local:legal-document",
@@ -3380,7 +3359,6 @@
 			],
 			"registryDependencies": [
 				"local:glass",
-				"local:marker",
 				"local:shader-material",
 				"local:utils"
 			],
@@ -4490,7 +4468,6 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
-				"local:kicker",
 				"local:kind-tag",
 				"local:utils"
 			],
@@ -6235,9 +6212,7 @@
 			"type": "registry:lib",
 			"title": "typography",
 			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziq/brand-core@0.1.0"
-			],
+			"dependencies": [],
 			"registryDependencies": [
 				"local:utils"
 			],

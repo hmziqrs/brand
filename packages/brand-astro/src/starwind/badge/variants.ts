@@ -37,7 +37,7 @@ export const badge = tv({
       text: "",
       frosted: "",
     },
-    eyebrow: {
+    uppercase: {
       true: "uppercase",
       false: "",
     },
@@ -506,7 +506,7 @@ export const badge = tv({
   defaultVariants: {
     variant: "default",
     size: "md",
-    eyebrow: false,
+    uppercase: false,
     isLink: false,
   },
 });

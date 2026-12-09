@@ -1,5 +1,4 @@
 ---
-import { type } from "@hmziq/brand-core/recipes";
 import type { GlassBandProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Container from "#brand/blocks/site/container.astro";
@@ -10,7 +9,7 @@ interface Props extends GlassBandProps {
   class?: string;
 }
 
-const { preset = "etched-silk", align = "right", kicker, title, lede, points, class: className } = Astro.props;
+const { preset = "etched-silk", align = "right", title, lede, points, class: className } = Astro.props;
 ---
 
 <div data-slot="glass-band" role="presentation" class={cn("relative isolate flex min-h-[40rem] items-center overflow-hidden", className)}>
@@ -22,8 +21,7 @@ const { preset = "etched-silk", align = "right", kicker, title, lede, points, cl
   <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_55%,transparent),transparent_22%,transparent_78%,color-mix(in_oklab,var(--background)_70%,transparent))]"></div>
   <Container size="wide" class={cn("flex py-24", align === "right" ? "justify-end" : "justify-start")}>
     <Glass variant="frost" grain class="w-full max-w-[560px] rounded-card p-8 sm:p-12">
-      {kicker && <p class={type.kicker}>{kicker}</p>}
-      {title && <h3 class={cn("text-headline font-medium text-balance", kicker && "mt-4")}>{title}</h3>}
+      {title && <h3 class="text-headline font-medium text-balance">{title}</h3>}
       {lede && <p class="mt-6 text-xl text-foreground">{lede}</p>}
       {
         points?.length ? (

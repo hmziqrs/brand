@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { untrack } from "svelte";
-	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
@@ -25,7 +24,6 @@
 		variant = "panel",
 		coin,
 		chain,
-		kicker = "› Crypto",
 		title = "Send some crypto",
 		intro = "Pick a coin, then the chain your wallet sends on. Scan the code or copy the address.",
 		note,
@@ -49,8 +47,7 @@
 </script>
 
 {#snippet head(big = false)}
-	<p class={type.kicker}>{kicker}</p>
-	<h3 class={cn("mt-6 font-medium", big ? "text-title" : "text-section")}>{title}</h3>
+	<h3 class={cn("font-medium", big ? "text-title" : "text-section")}>{title}</h3>
 	<p class={cn("mt-3 max-w-[34rem] text-foreground/85", big ? "text-lg" : "text-base")}>{intro}</p>
 {/snippet}
 
@@ -85,8 +82,7 @@
 {:else if variant === "compact"}
 	<section data-slot="crypto-donate" data-variant="compact" class={cn("flex w-full max-w-[24rem] min-w-0 flex-col gap-6 rounded-card p-6 ring-1 ring-foreground/10", className)}>
 		<div>
-			<p class={type.kicker}>{kicker}</p>
-			<h3 class="mt-4 text-xl font-medium">{title}</h3>
+			<h3 class="text-xl font-medium">{title}</h3>
 		</div>
 		<Popover.Root bind:open={picker}>
 			<Popover.Trigger

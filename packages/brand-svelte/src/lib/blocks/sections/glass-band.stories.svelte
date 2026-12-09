@@ -15,7 +15,7 @@
 <Story name="Etched silk" asChild>
 	<GlassBand
 		preset="etched-silk"
-		kicker="Working from day one"
+
 		title="Small team, no hand-offs."
 		lede="The people on the first call write the code, and you can reach them the whole way through."
 		points={glassPoints}

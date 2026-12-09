@@ -1,17 +1,14 @@
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
 
 	let {
 		title,
-		kicker = "Brand guidelines",
 		lead,
 		children,
 		class: className,
 	}: {
 		title: string;
-		kicker?: string;
 		lead?: Snippet;
 		children: Snippet;
 		class?: string;
@@ -82,7 +79,6 @@
 			{#if lead}
 				<div class="max-w-[72ch] text-sm text-muted-foreground">{@render lead()}</div>
 			{/if}
-			<p class={type.small}>{kicker}</p>
 		</header>
 		{@render children()}
 	</article>

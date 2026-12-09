@@ -19,7 +19,7 @@ interface Props extends VoxelFooterProps {
   class?: string;
 }
 
-const { site, maker, href = siteConfig.link("/"), tagline, columns, eyebrow, cta, command, socials = [], legal = siteConfig.legal, credit: creditProp, class: className } = Astro.props;
+const { site, maker, href = siteConfig.link("/"), tagline, columns, cta, command, socials = [], legal = siteConfig.legal, credit: creditProp, class: className } = Astro.props;
 const credit = creditProp === false ? false : siteConfig.credit;
 ---
 
@@ -28,7 +28,6 @@ const credit = creditProp === false ? false : siteConfig.credit;
     <VoxelField size={22} reach={150} lift={72} quiet class="-z-20" />
     <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_90%,transparent),color-mix(in_oklab,var(--background)_55%,transparent))] lg:bg-[linear-gradient(to_right,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)]"></div>
     <Container size="wide" class="flex min-h-[clamp(320px,30vw,420px)] flex-col justify-center gap-6 py-16">
-      {eyebrow && <p class={type.kicker}>{eyebrow}</p>}
       {cta && <h2 class={`max-w-[14ch] ${type.band}`}>{cta.title}</h2>}
       {command && <CommandBox command={command} class="w-full max-w-xl bg-background" />}
       {

@@ -24,7 +24,6 @@ if (flag("still")) {
   const inputProps = {
     ...composition.defaultProps,
     ...(flag("title") ? { title: flag("title") } : {}),
-    ...(flag("kicker") ? { kicker: flag("kicker") } : {}),
   }
   const { buffer, contentType } = await renderStill({ composition, serveUrl, imageFormat: "png", inputProps })
   if (!buffer) throw new Error(`renderStill produced no buffer for ${out}`)

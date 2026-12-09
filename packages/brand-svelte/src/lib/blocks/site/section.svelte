@@ -13,7 +13,6 @@
 		band,
 		title,
 		accent,
-		kicker,
 		lede,
 		layout = "split",
 		more,
@@ -50,7 +49,7 @@
 	<Container size={width === "narrow" ? "narrow" : "wide"} class={cn(band === "orange" && "relative")}>
 		<div class={cn("flex flex-col gap-12", rule && "border-t pt-12")}>
 			{#if title}
-				<SectionHead id={headId} {title} {accent} {kicker} {lede} {layout} {more} {aside} />
+				<SectionHead id={headId} {title} {accent} {lede} {layout} {more} {aside} />
 			{:else if aside}
 				<div class="min-w-0">{@render aside()}</div>
 			{/if}

@@ -53,7 +53,7 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
         {
           topics.map((t) => (
             <section id={t.id} data-faq-topic aria-labelledby={`${t.id}-h`} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)]">
-              <h2 id={`${t.id}-h`} class={cn("flex items-baseline gap-3 border-b border-border pb-3", recipes.type.kicker)}>
+              <h2 id={`${t.id}-h`} class={cn("flex items-baseline gap-3 border-b border-border pb-3", recipes.type.item)}>
                 {t.topic}
                 <span data-faq-topic-count class="text-muted-foreground tabular-nums">{t.items.length}</span>
               </h2>

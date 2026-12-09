@@ -10,7 +10,6 @@
 		title,
 		accent,
 		lede,
-		eyebrow,
 		actions,
 		meta,
 		align = "left",
@@ -22,7 +21,6 @@
 		titleClass,
 		class: className,
 	}: BrandHeroProps & {
-		eyebrow?: Snippet;
 		actions?: Snippet;
 		meta?: Snippet;
 		wordmark?: Snippet;
@@ -36,7 +34,6 @@
 
 {#snippet body()}
 	<p class={cn("text-lede text-pretty text-foreground", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]")}>{lede}</p>
-	{#if eyebrow}<div class={cn("mt-6", center && "flex justify-center")}>{@render eyebrow()}</div>{/if}
 	{#if actions}<div class={cn("mt-8 flex flex-wrap gap-3", center && "justify-center")}>{@render actions()}</div>{/if}
 {/snippet}
 
