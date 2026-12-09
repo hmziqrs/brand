@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { changeSegments, dateLabel, dragClamp, kindsOf, narrowReleases, parseChangelog, changelogPage, changelogSummary, releaseSummary, spotFor, type ChangeRelease } from "../src/changelog"
+import { changeSegments, dateLabel, dragClamp, kindsOf, narrowReleases, hasRelease, parseChangelog, unreleasedChanges, changelogPage, changelogSummary, releaseSummary, spotFor, type ChangeRelease } from "../src/changelog"
 
 const releases: ChangeRelease[] = [
 	{ v: "0.2.0", date: "2026-11-03", groups: [["Fixed", ["**Paths** with `~` now expand."]], ["Changed", [{ text: "Templates map the alias.", sub: ["GLM", "Kimi"] }]]] },
@@ -103,6 +103,58 @@ describe("parseChangelog", () => {
 	it("refuses a release with no date line or no changes", () => {
 		expect(() => parseChangelog("## 0.1.0\n\n### Added\n\n- x")).toThrow("YYYY-MM-DD")
 		expect(() => parseChangelog("## 0.1.0\n\n2026-12-09\n\nNothing yet.")).toThrow("no changes")
+	})
+})
+
+describe("parseChangelog on Keep a Changelog", () => {
+	const markdown = [
+		"# Changelog",
+		"",
+		"## [Unreleased]",
+		"",
+		"### Added",
+		"",
+		"- Something coming.",
+		"",
+		"## [1.0.0] - 2026-12-09",
+		"",
+		"_The first stable release_",
+		"",
+		"### Changed",
+		"",
+		"- **Breaking:** the command is `hmziq-brand`.",
+		"  - Migrate: run `bunx hmziq-brand check`.",
+		"",
+		"## [0.9.0] - 2026-11-01 [YANKED]",
+		"",
+		"### Fixed",
+		"",
+		"* A star bullet.",
+		"",
+		"[Unreleased]: https://github.com/o/r/compare/v1.0.0...HEAD",
+		"[1.0.0]: https://github.com/o/r/compare/v0.9.0...v1.0.0",
+	].join("\n")
+
+	it("reads bracketed versions, dates, an optional title, yanked releases, and skips Unreleased and link references", () => {
+		expect(parseChangelog(markdown)).toEqual([
+			{
+				v: "1.0.0",
+				date: "2026-12-09",
+				title: "The first stable release",
+				groups: [["Changed", [{ text: "**Breaking:** the command is `hmziq-brand`.", sub: ["Migrate: run `bunx hmziq-brand check`."] }]]],
+			},
+			{ v: "0.9.0", date: "2026-11-01", yanked: true, groups: [["Fixed", ["A star bullet."]]] },
+		])
+	})
+
+	it("gives the Unreleased changes and finds a version", () => {
+		expect(unreleasedChanges(markdown)).toEqual([["Added", ["Something coming."]]])
+		expect(hasRelease(markdown, "1.0.0")).toBe(true)
+		expect(hasRelease(markdown, "1.1.0")).toBe(false)
+	})
+
+	it("refuses a release with no date", () => {
+		expect(() => parseChangelog("## [1.0.0]\n\n### Added\n\n- x")).toThrow("YYYY-MM-DD")
 	})
 })
 

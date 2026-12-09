@@ -39,7 +39,7 @@ export function entries(text: string): { version: string; entry: string }[] {
   const out: { version: string; entry: string }[] = []
   const sections = text.split(/^## /m).slice(1)
   for (const section of sections) {
-    const version = (section.split("\n", 1)[0] ?? "").trim()
+    const version = /^\[?([^\]\s]+)/.exec(section.split("\n", 1)[0] ?? "")?.[1] ?? ""
     const body = section.slice(section.indexOf("\n") + 1)
     const items = body.split(/^- /m).slice(1)
     for (const item of items) out.push({ version, entry: item.replace(/^### .*$/gm, "").trim() })

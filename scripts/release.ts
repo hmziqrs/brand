@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process"
 import { copyFileSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { hasRelease } from "../packages/brand-core/src/changelog"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 const order = ["brand-core", "brand-check", "brand-astro"] as const
@@ -39,9 +40,9 @@ for (const { pkg } of manifests) {
 }
 
 const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8")
-const missing = manifests.filter(({ pkg }) => !changelog.includes(`\n## ${pkg.version}\n`))
+const missing = manifests.filter(({ pkg }) => !hasRelease(changelog, pkg.version))
 if (missing.length) {
-  console.error(`CHANGELOG.md has no "## ${missing[0]?.pkg.version}" release. Write it before releasing.`)
+  console.error(`CHANGELOG.md has no "## [${missing[0]?.pkg.version}] - YYYY-MM-DD" release. Write it before releasing.`)
   process.exit(1)
 }
 

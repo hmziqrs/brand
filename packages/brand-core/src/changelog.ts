@@ -5,7 +5,7 @@ export type ChangeItem = string | { text: string; sub: readonly string[] };
 
 export type ChangeGroup = readonly [kind: string, items: readonly ChangeItem[]];
 
-export type ChangeRelease = { v: string; date: string; title?: string; groups: readonly ChangeGroup[] };
+export type ChangeRelease = { v: string; date: string; title?: string; yanked?: boolean; groups: readonly ChangeGroup[] };
 
 export type ChangeSpots = Record<string, Record<string, readonly (string | null)[]>>;
 
@@ -106,7 +106,9 @@ export function dragClamp(value: number, low: number, high: number): number {
 	return Math.max(Math.min(low, 0), Math.min(Math.max(high, 0), value));
 }
 
-const RELEASE_LINE = /^(\d{4}-\d{2}-(?:\d{2}|XX))(?:\s+·\s+(.+))?$/;
+const HEADING = /^\[?([^\]\s]+)\]?(?:\s+-\s+(\d{4}-\d{2}-(?:\d{2}|XX)))?(\s+\[YANKED\])?\s*$/i;
+
+const LEGACY_LINE = /^(\d{4}-\d{2}-(?:\d{2}|XX))(?:\s+·\s+(.+))?$/;
 
 function withSub(item: ChangeItem, line: string): ChangeItem {
 	return typeof item === "string" ? { text: item, sub: [line] } : { text: item.text, sub: [...item.sub, line] };
@@ -126,33 +128,65 @@ function readLine(groups: [string, ChangeItem[]][], line: string): void {
 	}
 	const items = groups.at(-1)?.[1];
 	if (!items) return;
-	const top = /^- (.+)$/.exec(line)?.[1];
+	const top = /^[-*] (.+)$/.exec(line)?.[1];
 	if (top) {
 		items.push(top.trim());
 		return;
 	}
 	const last = items.at(-1);
 	if (last === undefined) return;
-	const sub = /^\s+- (.+)$/.exec(line)?.[1];
+	const sub = /^\s+[-*] (.+)$/.exec(line)?.[1];
 	const more = /^\s+(\S.*)$/.exec(line)?.[1];
 	if (sub) items[items.length - 1] = withSub(last, sub.trim());
 	else if (more) items[items.length - 1] = withMore(last, more.trim());
 }
 
-function parseRelease(section: string): ChangeRelease {
-	const lines = section.split("\n");
-	const v = (lines[0] ?? "").trim();
-	const meta = RELEASE_LINE.exec(lines.slice(1).find((line) => line.trim() !== "")?.trim() ?? "");
-	if (!meta?.[1]) throw new Error(`Changelog release ${v} needs a "YYYY-MM-DD · Title" line under its heading.`);
-	const groups: [string, ChangeItem[]][] = [];
-	for (const line of lines.slice(1)) readLine(groups, line);
-	const filled = groups.filter(([, items]) => items.length > 0);
-	if (!filled.length) throw new Error(`Changelog release ${v} has no changes under a ### heading.`);
-	return { v, date: meta[1], ...(meta[2] ? { title: meta[2].trim() } : {}), groups: filled };
+const unwrap = (s: string): string => s.replace(/^([_*])(.+)\1$/, "$2").trim();
+
+function releaseMeta(heading: string, intro: string[]): { v: string; date: string; title?: string; yanked: boolean } {
+	const head = HEADING.exec(heading.trim());
+	const v = head?.[1] ?? heading.trim();
+	const first = intro[0] ?? "";
+	const legacy = head?.[2] ? null : LEGACY_LINE.exec(first);
+	const date = head?.[2] ?? legacy?.[1];
+	if (!date) throw new Error(`Changelog release ${v} needs a date: "## [${v}] - YYYY-MM-DD".`);
+	const title = legacy ? legacy[2] : first;
+	return { v, date, ...(title ? { title: unwrap(title) } : {}), yanked: Boolean(head?.[3]) };
 }
 
+function parseRelease(section: string): ChangeRelease {
+	const lines = section.split("\n");
+	const body = lines.slice(1);
+	const end = body.findIndex((line) => line.startsWith("### "));
+	const intro = (end < 0 ? body : body.slice(0, end)).map((line) => line.trim()).filter((line) => line && !/^\[[^\]]+\]:\s/.test(line));
+	const { yanked, ...meta } = releaseMeta(lines[0] ?? "", intro);
+	const groups: [string, ChangeItem[]][] = [];
+	for (const line of body) readLine(groups, line);
+	const filled = groups.filter(([, items]) => items.length > 0);
+	if (!filled.length) throw new Error(`Changelog release ${meta.v} has no changes under a ### heading.`);
+	return { ...meta, ...(yanked ? { yanked } : {}), groups: filled };
+}
+
+const isUnreleased = (section: string): boolean => /^\[?unreleased\]?\s*$/i.test(section.split("\n")[0]?.trim() ?? "");
+
 export function parseChangelog(markdown: string): ChangeRelease[] {
-	return markdown.split(/^## /m).slice(1).map(parseRelease);
+	return markdown
+		.split(/^## /m)
+		.slice(1)
+		.filter((section) => !isUnreleased(section))
+		.map(parseRelease);
+}
+
+export function unreleasedChanges(markdown: string): ChangeGroup[] {
+	const section = markdown.split(/^## /m).slice(1).find(isUnreleased);
+	if (!section) return [];
+	const groups: [string, ChangeItem[]][] = [];
+	for (const line of section.split("\n").slice(1)) readLine(groups, line);
+	return groups.filter(([, items]) => items.length > 0);
+}
+
+export function hasRelease(markdown: string, version: string): boolean {
+	return parseChangelog(markdown).some((release) => release.v === version);
 }
 
 export type ChangelogSource = string | readonly ChangeRelease[];
