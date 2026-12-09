@@ -190,6 +190,7 @@ export type ProjectsSectionProps = {
 
 export type CommitmentCardsProps = {
 	data: CommitmentsData;
+	accent?: boolean;
 };
 
 export type PersonalHeroProps = {

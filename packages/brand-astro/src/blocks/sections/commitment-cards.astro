@@ -3,6 +3,7 @@ import type { CommitmentCardsProps } from "@hmziq/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import IconTile from "#brand/components/icon-tile.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
+import Scene from "#brand/components/scene.astro";
 import SectionHead from "./section-head.astro";
 import type { CommitmentsData } from "#brand/blocks/site/company-types.ts";
 
@@ -11,7 +12,7 @@ interface Props extends CommitmentCardsProps {
   class?: string;
 }
 
-const { data, class: className } = Astro.props;
+const { data, accent = true, class: className } = Astro.props;
 ---
 
 <section data-slot="commitment-cards" class={className}>
@@ -20,14 +21,19 @@ const { data, class: className } = Astro.props;
     {
       data.items.map((item, i) => {
         const Icon = item.icon;
+        const lead = accent && i === 0;
         return (
-          <li class={cn("relative isolate flex min-h-[14rem] min-w-0 flex-col overflow-hidden rounded-card p-6 sm:min-h-[17rem] sm:p-8", i === 0 ? "band-orange" : "ring-1 ring-foreground/10")}>
-            {i === 0 && <CornerRings seed={data.seed} color="var(--on-orange)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />}
-            <span class="flex items-center justify-between gap-3">
-              {Icon && (
-                <IconTile class="size-11 rounded-control">
-                  <Icon class="size-5" />
-                </IconTile>
+          <li class={cn("relative isolate flex min-h-[14rem] min-w-0 flex-col overflow-hidden rounded-card p-6 sm:min-h-[17rem] sm:p-8", lead ? "band-orange" : "ring-1 ring-foreground/10")}>
+            {lead && <CornerRings seed={data.seed} color="var(--on-orange)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />}
+            <span class="flex items-start justify-between gap-3">
+              {item.emblem ? (
+                <Scene kind="emblem" seed={item.n} settings={{ shape: item.emblem }} controls={false} class="-m-4 size-32 shrink-0 sm:size-36" />
+              ) : (
+                Icon && (
+                  <IconTile class="size-11 rounded-control">
+                    <Icon class="size-5" />
+                  </IconTile>
+                )
               )}
               <span class="text-sm font-medium text-foreground/75 tabular-nums">{item.n}</span>
             </span>
