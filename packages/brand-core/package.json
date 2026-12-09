@@ -1,6 +1,6 @@
 {
   "name": "@hmziq/brand-core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The hmziq brand, framework-free: theme tokens, color math, the logo recipe, ring art, the Shiki code theme, the Markdown plugins, shared app logic, the site config and opt-in presets. Shared by the Svelte kit and the Astro kit.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -8,35 +8,7 @@
     "url": "git+https://github.com/hmziqrs/brand.git",
     "directory": "packages/brand-core"
   },
-  "files": [
-    "theme.css",
-    "rings.css",
-    "book.css",
-    "logo.css",
-    "glass.css",
-    "materials.css",
-    "resolve-title.css",
-    "src",
-    "dist",
-    "README.md",
-    "LICENSE",
-    "THIRD_PARTY_NOTICES.md",
-    "shader-textures",
-    "shader-posters.js",
-    "shader-posters.d.ts",
-    "shader-posters-lazy.js",
-    "shader-posters-lazy.d.ts",
-    "shader-posters-manifest.json",
-    "live.css",
-    "live-media",
-    "live-carousel-scenes.js",
-    "live-carousel-scenes.d.ts",
-    "live-carousel.css",
-    "material-text.css",
-    "prose.css",
-    "site-env.d.ts",
-    "icons"
-  ],
+  "homepage": "https://github.com/hmziqrs/brand/tree/master/packages/brand-core",
   "type": "module",
   "exports": {
     "./theme.css": "./theme.css",
@@ -400,13 +372,58 @@
     "./donate/wallets": {
       "types": "./dist/donate/wallets.d.ts",
       "default": "./dist/donate/wallets.js"
-    }
+    },
+    "./social-cards/parts": {
+      "types": "./dist/social-cards/parts.d.ts",
+      "default": "./dist/social-cards/parts.js"
+    },
+    "./social-cards/settings": {
+      "types": "./dist/social-cards/settings.d.ts",
+      "default": "./dist/social-cards/settings.js"
+    },
+    "./social-cards/signed": {
+      "types": "./dist/social-cards/signed.d.ts",
+      "default": "./dist/social-cards/signed.js"
+    },
+    "./fonts/*": "./fonts/*"
   },
+  "files": [
+    "theme.css",
+    "rings.css",
+    "book.css",
+    "logo.css",
+    "glass.css",
+    "materials.css",
+    "resolve-title.css",
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "shader-textures",
+    "shader-posters.js",
+    "shader-posters.d.ts",
+    "shader-posters-lazy.js",
+    "shader-posters-lazy.d.ts",
+    "shader-posters-manifest.json",
+    "live.css",
+    "live-media",
+    "live-carousel-scenes.js",
+    "live-carousel-scenes.d.ts",
+    "live-carousel.css",
+    "material-text.css",
+    "prose.css",
+    "site-env.d.ts",
+    "icons",
+    "fonts",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsup",
-    "prepare": "tsup"
+    "prepare": "tsup",
+    "prepack": "tsup"
   },
   "dependencies": {
     "shiki": "4.4.3",
@@ -449,5 +466,8 @@
     "tsup": "8.5.1",
     "unified": "^11.0.5",
     "vitest": "^5.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -52,7 +52,9 @@
     "new-project": "bun scripts/generator/new-project.ts",
     "registry:generate": "bun scripts/generate-registries.ts",
     "registry:build": "bun scripts/generator/build-registries.ts",
-    "compare": "bun scripts/compare.ts"
+    "compare": "bun scripts/compare.ts",
+    "release": "bun scripts/release.ts",
+    "release:dry": "bun scripts/release.ts --dry-run"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",

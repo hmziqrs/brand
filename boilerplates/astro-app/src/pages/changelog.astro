@@ -1,9 +1,10 @@
 ---
-import Site from "../layouts/Site.astro";
+import { changelogPage } from "@hmziq/brand-core/changelog";
 import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
-import { changelog, releases } from "../lib/example";
+import Site from "../layouts/Site.astro";
+import { changelog } from "../lib/release";
 ---
 
-<Site head={{ title: "Changelog · astro-app", description: "Every release, every change. Example content.", canonical: "https://example.com/changelog" }}>
-  <ReleaseTimelinePage releases={releases} {...changelog} filters />
+<Site head={{ title: "Changelog · astro-app", description: "Every release, every change.", canonical: "https://example.com/changelog" }}>
+  <ReleaseTimelinePage {...changelogPage(changelog)} title="Changelog" lede="Every release, newest first." />
 </Site>

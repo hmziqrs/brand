@@ -5,6 +5,7 @@ import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
 import type { Props as SiteHeadProps } from "#brand/blocks/site/site-head.astro";
 import { site } from "#brand/site.ts";
 import { announcement, install } from "../lib/example";
+import { latest } from "../lib/release";
 
 interface Props {
   head: SiteHeadProps;
@@ -22,7 +23,7 @@ const { head } = Astro.props;
     tagline={site.tagline ?? ""}
     columns={[...site.footer.columns]}
     command={install}
-    status={{ label: "Latest release 0.4.0", href: "/changelog" }}
+    status={latest ? { label: `Latest release ${latest.v}`, href: "/changelog" } : undefined}
     socials={site.socials}
     legal={`${site.legal} MIT licensed.`}
     aside="Example footer"

@@ -20,6 +20,7 @@
 		const host = root;
 		if (!copy || !host) return;
 		const added: Element[] = [];
+		const padded: HTMLElement[] = [];
 		const copies: ReturnType<typeof mount>[] = [];
 		for (const block of host.querySelectorAll<HTMLElement>("[data-slot='code-block']")) {
 			if (block.querySelector("[data-slot='copy-button']")) continue;
@@ -32,15 +33,20 @@
 				target = bar;
 			} else {
 				target = document.createElement("div");
-				target.className = "absolute top-1.5 right-1.5";
+				target.className = "absolute top-1.5 right-1.5 rounded-control bg-background";
 				block.append(target);
 				added.push(target);
+				if (!pre.classList.contains("pr-12")) {
+					pre.classList.add("pr-12");
+					padded.push(pre);
+				}
 			}
 			copies.push(mount(CopyButton, { target, props: { text } }));
 		}
 		return () => {
 			for (const copied of copies) void unmount(copied);
 			for (const el of added) el.remove();
+			for (const el of padded) el.classList.remove("pr-12");
 		};
 	});
 </script>

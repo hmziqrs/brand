@@ -54,7 +54,7 @@ describe("platformOf", () => {
 })
 
 describe("glyphs and labels", () => {
-	it("draws logos, line icons and LinkedIn's name", () => {
+	it("draws logos and line icons", () => {
 		const x = socialIcon("x")
 		expect(x.kind).toBe("logo")
 		if (x.kind === "logo") {
@@ -64,7 +64,7 @@ describe("glyphs and labels", () => {
 		expect(socialIcon("mail")).toEqual({ kind: "line", icon: "mail", size: "size-4" })
 		expect(socialIcon("rss")).toEqual({ kind: "line", icon: "rss", size: "size-4" })
 		expect(socialIcon("link")).toEqual({ kind: "line", icon: "link", size: "size-4" })
-		expect(socialIcon("linkedin")).toEqual({ kind: "name", text: "LinkedIn" })
+		expect(socialIcon("linkedin")).toMatchObject({ kind: "logo", size: "size-glyph" })
 	})
 
 	it("labels every platform", () => {

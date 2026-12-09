@@ -29,6 +29,7 @@ const { size = "compact", copy = false, class: className, ...rest } = Astro.prop
     const button = holder ? [...holder.children].find((el) => el.matches("[data-slot='copy-button']") || el.querySelector("[data-slot='copy-button']")) : undefined;
     if (!button) return;
     const added: Element[] = [];
+    const padded: HTMLElement[] = [];
     for (const block of root.querySelectorAll<HTMLElement>("[data-slot='code-block']")) {
       if (block.querySelector("[data-slot='copy-button']")) continue;
       const pre = block.querySelector("pre");
@@ -43,14 +44,19 @@ const { size = "compact", copy = false, class: className, ...rest } = Astro.prop
         added.push(copy);
       } else {
         const corner = document.createElement("div");
-        corner.className = "absolute top-1.5 right-1.5";
+        corner.className = "absolute top-1.5 right-1.5 rounded-control bg-background";
         corner.append(copy);
         block.append(corner);
         added.push(corner);
+        if (!pre.classList.contains("pr-12")) {
+          pre.classList.add("pr-12");
+          padded.push(pre);
+        }
       }
     }
     return () => {
       for (const el of added) el.remove();
+      for (const el of padded) el.classList.remove("pr-12");
     };
   });
 </script>

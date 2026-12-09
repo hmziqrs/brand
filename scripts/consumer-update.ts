@@ -9,7 +9,7 @@ const args = process.argv.slice(2)
 const dryRun = args.includes("--dry-run")
 const wanted = args.find((arg) => !arg.startsWith("-"))
 const tagPrefix = "@hmziq/brand-core@"
-const changelogs = ["brand-core", "brand-astro", "brand-check", "brand-svelte"].map((name) => join(kit, "packages", name, "CHANGELOG.md"))
+const changelogs = [join(kit, "CHANGELOG.md")]
 
 function run(command: string, argv: string[], cwd: string, quiet = false): string {
   const result = spawnSync(command, argv, { cwd, encoding: "utf8", stdio: quiet ? "pipe" : ["inherit", "pipe", "inherit"] })
@@ -39,7 +39,7 @@ export function entries(text: string): { version: string; entry: string }[] {
   const out: { version: string; entry: string }[] = []
   const sections = text.split(/^## /m).slice(1)
   for (const section of sections) {
-    const version = (section.split("\n", 1)[0] ?? "").trim()
+    const version = /^\[?([^\]\s]+)/.exec(section.split("\n", 1)[0] ?? "")?.[1] ?? ""
     const body = section.slice(section.indexOf("\n") + 1)
     const items = body.split(/^- /m).slice(1)
     for (const item of items) out.push({ version, entry: item.replace(/^### .*$/gm, "").trim() })
@@ -48,16 +48,14 @@ export function entries(text: string): { version: string; entry: string }[] {
 }
 
 function showBreaking(tag: string, from: string, to: string, kitDir: string, shown: Set<string>) {
-  for (const name of ["brand-core", "brand-astro", "brand-check", "brand-svelte"]) {
-    const show = spawnSync("git", ["show", `${tag}:packages/${name}/CHANGELOG.md`], { cwd: kitDir, encoding: "utf8" })
-    if (show.status !== 0) continue
-    for (const { version, entry } of entries(show.stdout)) {
-      if (!(compare(version, from) > 0 && compare(version, to) <= 0) || !/(Breaking|Migrate):/.test(entry)) continue
-      const text = entry.replace(/^[0-9a-f]{7,}: /, "")
-      if (shown.has(text)) continue
-      shown.add(text)
-      console.log(`\n${version}\n${text}`)
-    }
+  const show = spawnSync("git", ["show", `${tag}:CHANGELOG.md`], { cwd: kitDir, encoding: "utf8" })
+  if (show.status !== 0) return
+  for (const { version, entry } of entries(show.stdout)) {
+    if (!(compare(version, from) > 0 && compare(version, to) <= 0) || !/(Breaking|Migrate):/.test(entry)) continue
+    const text = entry.replace(/^[0-9a-f]{7,}: /, "")
+    if (shown.has(text)) continue
+    shown.add(text)
+    console.log(`\n${version}\n${text}`)
   }
 }
 

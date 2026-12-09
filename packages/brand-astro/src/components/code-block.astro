@@ -54,7 +54,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
   {
     copy &&
       !bar && (
-        <div class="absolute top-2 right-2">
+        <div class="absolute top-2 right-2 rounded-control bg-background">
           <CopyButton text={panels[0].code} />
         </div>
       )
