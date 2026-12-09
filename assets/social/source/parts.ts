@@ -1,16 +1,38 @@
 import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
 
+export type ResvgOptions = {
+  font?: {
+    fontFiles?: string[]
+    fontBuffers?: Uint8Array[]
+    loadSystemFonts?: boolean
+    defaultFontFamily?: string
+  }
+}
+
+export type ResvgLike = {
+  getBBox(): { x: number; y: number; width: number; height: number } | undefined
+  render(): { asPng(): Uint8Array }
+}
+
+export type ResvgConstructor = new (svg: string, options?: ResvgOptions) => ResvgLike
+
 export type Ctx = {
-  Resvg: new (svg: string, options: unknown) => ResvgLike
-  fontFiles: string[]
+  Resvg: ResvgConstructor
+  fontFiles?: string[]
+  fontBuffers?: Uint8Array[]
   color: (tokens: Record<string, string>, name: string) => Color
   svgPaint: (c: Color, as?: "fill" | "stroke") => string
 }
 type Color = { rgb: [number, number, number]; alpha: number }
-type ResvgLike = {
-  getBBox(): { x: number; y: number; width: number; height: number } | undefined
-  render(): { asPng(): Buffer }
-}
+
+const resvgOptions = (ctx: Ctx): ResvgOptions => ({
+  font: {
+    ...(ctx.fontFiles ? { fontFiles: ctx.fontFiles } : {}),
+    ...(ctx.fontBuffers ? { fontBuffers: ctx.fontBuffers } : {}),
+    loadSystemFonts: false,
+    defaultFontFamily: sans,
+  },
+})
 
 export type Measured = { left: number; width: number; top: number; bottom: number }
 
@@ -30,7 +52,7 @@ export function measure(ctx: Ctx, content: string, o: TextOptions): Measured {
   const hit = measurements.get(key)
   if (hit) return hit
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><text x="0" y="0" ${fontAttrs(o)}>${esc(content)}</text></svg>`
-  const bbox = new ctx.Resvg(svg, { font: { fontFiles: ctx.fontFiles, loadSystemFonts: false, defaultFontFamily: sans } }).getBBox()
+  const bbox = new ctx.Resvg(svg, resvgOptions(ctx)).getBBox()
   if (!bbox) throw new Error(`Could not measure ${JSON.stringify(content)}`)
   const m = { left: bbox.x, width: bbox.width, top: bbox.y, bottom: bbox.y + bbox.height }
   measurements.set(key, m)
@@ -117,7 +139,6 @@ export function background(ctx: Ctx, page: Record<string, string>, width: number
 
 export function png(ctx: Ctx, width: number, height: number, body: string): Buffer {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n${body}\n</svg>\n`
-  return new ctx.Resvg(svg, { font: { fontFiles: ctx.fontFiles, loadSystemFonts: false, defaultFontFamily: sans } })
-    .render()
-    .asPng()
+  const bytes = new ctx.Resvg(svg, resvgOptions(ctx)).render().asPng()
+  return Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
 }

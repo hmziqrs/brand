@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { blogPosting, breadcrumbList, organization, person, serializeJsonLd, webSite } from "../src/structured-data"
+import { blog, blogPosting, breadcrumbList, collectionPage, organization, person, serializeJsonLd, webSite } from "../src/structured-data"
 
 describe("structured data", () => {
   it("adds @context to every top-level node", () => {
@@ -57,5 +57,76 @@ describe("structured data", () => {
     expect(out).not.toContain("\u2029")
     expect(out).toContain("\\u003c/script>")
     expect(JSON.parse(out)).toEqual({ text: "</script><!-- \u2028 \u2029" })
+  })
+})
+
+describe("blog, collection pages and isPartOf", () => {
+  it("links a BlogPosting to its blog", () => {
+    const node = blogPosting({ headline: "Post", url: "https://a.test/blog/p", datePublished: "2026-01-02", isPartOf: { url: "https://a.test/blog/", name: "Notes" } })
+    expect(node.isPartOf).toEqual({ "@type": "Blog", "@id": "https://a.test/blog/", url: "https://a.test/blog/", name: "Notes" })
+    expect(blogPosting({ headline: "Post", url: "https://a.test/p", datePublished: "2026-01-02", isPartOf: "https://a.test/" }).isPartOf).toEqual({
+      "@type": "Blog",
+      "@id": "https://a.test/",
+      url: "https://a.test/",
+    })
+    expect(blogPosting({ headline: "Post", url: "https://a.test/p", datePublished: "2026-01-02" })).not.toHaveProperty("isPartOf")
+  })
+
+  it("builds a Blog with its posts", () => {
+    const node = blog({
+      name: "Notes",
+      url: "https://a.test/blog/",
+      description: "Notes from building software.",
+      author: { name: "hmziq" },
+      isPartOf: { url: "https://a.test/", name: "A" },
+      posts: [{ headline: "One", url: "https://a.test/blog/one", datePublished: "2026-01-02", isPartOf: "https://a.test/blog/" }],
+    })
+    expect(node).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "@id": "https://a.test/blog/",
+      name: "Notes",
+      author: { "@type": "Person", name: "hmziq" },
+      isPartOf: { "@type": "WebSite", "@id": "https://a.test/", name: "A" },
+    })
+    const posts = node.blogPost as Record<string, unknown>[]
+    expect(posts).toHaveLength(1)
+    expect(posts[0]).toMatchObject({ "@type": "BlogPosting", headline: "One", datePublished: "2026-01-02T00:00:00.000Z" })
+    expect(posts[0]).not.toHaveProperty("@context")
+    expect(posts[0]).not.toHaveProperty("isPartOf")
+    expect(blog({ name: "Empty", url: "https://a.test/" })).toEqual({ "@context": "https://schema.org", "@type": "Blog", "@id": "https://a.test/", name: "Empty", url: "https://a.test/" })
+  })
+
+  it("builds a CollectionPage with an item list and breadcrumbs", () => {
+    const node = collectionPage({
+      name: "Rust",
+      url: "https://a.test/tags/rust/",
+      isPartOf: { url: "https://a.test/blog/", type: "Blog" },
+      breadcrumb: [
+        { name: "Home", url: "https://a.test/" },
+        { name: "Rust", url: "https://a.test/tags/rust/" },
+      ],
+      items: [
+        { name: "One", url: "https://a.test/one" },
+        { name: "Two", url: "https://a.test/two" },
+      ],
+    })
+    expect(node).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": "https://a.test/tags/rust/",
+      isPartOf: { "@type": "Blog", "@id": "https://a.test/blog/" },
+      breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ position: 1, name: "Home" }, { position: 2, name: "Rust" }] },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: 2,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "One", url: "https://a.test/one" },
+          { "@type": "ListItem", position: 2, name: "Two", url: "https://a.test/two" },
+        ],
+      },
+    })
+    expect(collectionPage({ name: "All", url: "https://a.test/all" })).not.toHaveProperty("mainEntity")
+    expect(collectionPage({ name: "All", url: "https://a.test/all", breadcrumb: [] })).not.toHaveProperty("breadcrumb")
   })
 })

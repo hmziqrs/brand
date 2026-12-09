@@ -8,6 +8,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ### Added
 
+- `@hmziqrs/brand-core/tokens`: the light and dark colors precomputed as `hex`, `rgb`, `oklch`, `alpha` and `solid`, plus `cssVars`, `radii`, `fontWeights`, `fontStacks` and the bundled font files, for Workers, React Native, email templates and OG renderers that can't read CSS. A test keeps them in step with `palette.css` and `system.css`; `bun run --cwd packages/brand-core tokens` regenerates them.
+- `@hmziqrs/brand-core/email`: `renderEmailShell`, `emailButton` and email-safe inline styles in the brand colors, with no Node or DOM dependency.
+- `blog()` and `collectionPage()` in `@hmziqrs/brand-core/structured-data`, and `isPartOf` on `blogPosting()`.
+- `signedSite(site, symbol)` and `signedPath(url, site)` in `@hmziqrs/brand-core/social/signed`: a signed card's wordmark, byline, host and path from a `defineSite` config.
 - `@hmziqrs/brand-check/oxlint/server`: turns `no-console` off in `**/src/**` for APIs, workers and tools. `serverOverride(globs)` does the same for chosen folders of a monorepo.
 - `scopes[].since` in `brand.config.ts`: a scope's own git revision for `comments` and `suppressions`, falling back to the top-level `since`.
 - `hmziq-brand check` warns when a scope's `html` folder is missing or holds no pages, naming the HTML rules that did not run, instead of passing quietly.
@@ -20,6 +24,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `hmziq-brand fmt` merges a local `.oxfmtrc.json` or `.oxfmtrc.jsonc` on top of the shared config, adding its `ignorePatterns` to the shared ones, instead of letting it replace the shared config.
 - **Breaking:** `@hmziqrs/brand-check` needs Node 22.18 or later, the first Node that strips types from `brand.config.ts` and `oxlint.config.ts` by default.
   - Migrate: upgrade Node to 22.18 or later, or run `hmziq-brand` with Bun.
+
+### Fixed
+
+- `Resvg` from `@resvg/resvg-js` (or `@resvg/resvg-wasm`) fits `Ctx["Resvg"]` in `@hmziqrs/brand-core/social/parts` without `as unknown as`. `Ctx` takes `fontBuffers` as well as `fontFiles`.
 
 ## [0.1.0] - 2026-12-09
 

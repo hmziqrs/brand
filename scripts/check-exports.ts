@@ -122,6 +122,10 @@ for (const target of Object.values(core.exports ?? {})) {
   }
 }
 
+const runtimeOnlyPeers = /(?:from\s+|import\s*\(?\s*)["'](?:@solana\/[^"']+|buffer)["']/
+const leaks = [...packed].filter((path) => path.endsWith(".d.ts") && runtimeOnlyPeers.test(readFileSync(join(packageDir, path), "utf8")))
+if (leaks.length) fail(`Type declarations import a runtime-only optional peer (@solana/*, buffer), so every consumer's tsc would need it installed:\n${leaks.map((path) => `  ${path}`).join("\n")}`)
+
 if (missing.length) fail(`Paths missing from the @hmziqrs/brand-core tarball:\n${missing.map((path) => `  ${path}`).join("\n")}\nRun bun run build in packages/brand-core, or fix package.json files/exports.`)
 
 const consumer = join(scratch, "consumer")
@@ -137,9 +141,15 @@ writeFileSync(
     "  const helper = await import(`@hmziqrs/brand-core/social/${name}`)",
     '  if (Object.keys(helper).length === 0) throw new Error(`${name} exports nothing`)',
     "}",
+    'const { tokens, fonts } = await import("@hmziqrs/brand-core/tokens")',
+    'if (!/^#[0-9A-F]{6}$/.test(tokens.colors.dark.brand.hex)) throw new Error("tokens has no dark brand hex")',
+    'for (const entry of fonts) if (statSync(createRequire(import.meta.url).resolve(entry.specifier)).size === 0) throw new Error(`${entry.file} is empty`)',
+    'const { renderEmailShell } = await import("@hmziqrs/brand-core/email")',
+    'const email = renderEmailShell({ subject: "s", siteName: "n", siteUrl: "https://a.test", unsubscribeUrl: "https://a.test/u", bodyHtml: "<p>b</p>" })',
+    'if (!email.includes(tokens.colors.light.brand.solid)) throw new Error("email shell lost the brand color")',
     'const font = createRequire(import.meta.url).resolve("@hmziqrs/brand-core/assets/fonts/onest-latin-400-normal.ttf")',
     'if (statSync(font).size === 0) throw new Error("font is empty")',
-    'console.log(`loaded ${helpers.length} social helpers and the fonts`)',
+    'console.log(`loaded ${helpers.length} social helpers, the tokens, the email shell and the fonts`)',
   ].join("\n"),
 )
 for (const runtime of [process.execPath, "node"]) {
@@ -150,4 +160,4 @@ for (const runtime of [process.execPath, "node"]) {
   }
 }
 cleanup()
-console.log(`Packed tarball matches: ${packed.size} files, ${Object.keys(core.exports ?? {}).length} export paths; Bun and Node load every social helper.`)
+console.log(`Packed tarball matches: ${packed.size} files, ${Object.keys(core.exports ?? {}).length} export paths; Bun and Node load every social helper, the tokens and the email shell.`)

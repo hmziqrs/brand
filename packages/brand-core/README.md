@@ -38,7 +38,9 @@ the 3D scenes.
 | `/page` | The page lifecycle: `onPage(setup)` and `mountEach(selector, mount)` |
 | `/paths` | `joinBase`, `stripBase`, `absoluteUrl` |
 | `/head` | `headTags(page, site, ctx)`: every head tag on one origin |
-| `/structured-data` | JSON-LD: `webSite`, `blogPosting`, `breadcrumbList`, `person`, `organization`, `serializeJsonLd` |
+| `/structured-data` | JSON-LD: `webSite`, `blog`, `blogPosting` (with `isPartOf`), `collectionPage`, `breadcrumbList`, `person`, `organization`, `serializeJsonLd` |
+| `/tokens` | The theme precomputed for code that can't read CSS (Workers, React Native, email, OG renderers): `light` and `dark` colors as `hex`, `rgb`, `oklch`, `alpha` and `solid` (flattened over the background), `cssVars` (a token map the social renderers take), `radii`, `fontWeights`, `fontStacks`, `fonts` and `fontFiles()` |
+| `/email` | Email-safe inline styles (`emailTokens`, `emailStyles`, `emailFonts`), `emailButton` and `renderEmailShell({ subject, siteName, siteUrl, unsubscribeUrl, bodyHtml, preheader? })`. No Node or DOM: runs in Workers and browsers |
 | `/icon-pack` | `iconPackFiles`, `webManifest` |
 | `/icons/<id>/*` | The rendered icon pack for each site in the hmziq preset (served only to sites using it) |
 | `/consent` | `readConsent`, `writeConsent`, `onConsent` |
@@ -121,6 +123,13 @@ const png = signedCard({ Resvg, fontFiles, color, svgPaint }, theme.dark, {
   title: "Notes on building things",
 });
 ```
+
+Without CSS at hand (a Worker, a script that only has the site config), pass
+`cssVars.dark` from `@hmziqrs/brand-core/tokens` as the map, and let
+`signedSite(site, symbol)` take the wordmark, byline and host from a `defineSite`
+config (`signedPath(url, site)` gives the path in the corner). `ctx` takes
+`fontFiles` (paths, for `@resvg/resvg-js`) or `fontBuffers` (bytes, for
+`@resvg/resvg-wasm`); either `Resvg` class fits `ctx.Resvg` without a cast.
 
 `signedCard` and `signedCardSvg` take the map as their second argument; the
 `render` functions in `/social/og`, `/social/banners` and
