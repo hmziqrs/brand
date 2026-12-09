@@ -6,8 +6,13 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 
+- `PostArticle` sticky `<aside>` with a `rail` slot (Astro) and `rail` snippet (Svelte), rendered whenever a TOC or rail content is present.
+- `StatusPanel` block in `@hmziqrs/brand-astro` and `@hmziqrs/brand-svelte`, and `Turnstile` component in `@hmziqrs/brand-astro` synced with `getTheme`/`onThemeChange`.
+- `pictureClass` prop on `PictureCard` (forwarded by `PostList`) in both Astro and Svelte, `clientRouter` on `SiteHeadProps`, and the root `.` export in `@hmziqrs/brand-astro`.
 - `@hmziqrs/brand-core/tokens`: the light and dark colors precomputed as `hex`, `rgb`, `oklch`, `alpha` and `solid`, plus `cssVars`, `radii`, `fontWeights`, `fontStacks` and the bundled font files, for Workers, React Native, email templates and OG renderers that can't read CSS. A test keeps them in step with `palette.css` and `system.css`; `bun run --cwd packages/brand-core tokens` regenerates them.
 - `@hmziqrs/brand-core/email`: `renderEmailShell`, `emailButton` and email-safe inline styles in the brand colors, with no Node or DOM dependency.
 - `blog()` and `collectionPage()` in `@hmziqrs/brand-core/structured-data`, and `isPartOf` on `blogPosting()`.
