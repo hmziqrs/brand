@@ -41,7 +41,8 @@
 		quote,
 		class: className,
 		children,
-	}: PostArticleProps & { class?: string; children?: Snippet } = $props();
+		rail,
+	}: PostArticleProps & { class?: string; children?: Snippet; rail?: Snippet } = $props();
 
 	const band = $derived(typeof newsletter === "object" ? newsletter : {});
 	const author = $derived(authorProp === false ? undefined : (authorProp ?? site.author));
@@ -76,10 +77,13 @@
 
 		<Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
 			<div class={recipes.rail}>
-				<aside class="hidden lg:block">
-					{#if items.length > 0}<PostContents {items} variant="rail" />{/if}
-				</aside>
-				<div class="min-w-0">
+				{#if items.length > 0 || rail}
+					<aside data-post-rail class="hidden flex-col gap-12 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
+						{#if items.length > 0}<PostContents {items} variant="rail" class="lg:static" />{/if}
+						{@render rail?.()}
+					</aside>
+				{/if}
+				<div class="min-w-0 lg:col-start-2">
 					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-12 lg:hidden" />{/if}
 					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
 					{#if children}

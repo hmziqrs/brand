@@ -23,6 +23,7 @@ const {
   tone,
   empty = site.strings.post.empty,
   promote = false,
+  pictureClass,
   class: className,
   ...rest
 } = Astro.props;
@@ -44,7 +45,7 @@ const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
     <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)} {...rest}>
       {lead && first && (
         <div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
-          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={as} size="xl" layout="split" picture="end" more={site.strings.post.read} loading="eager" class="w-full">
+          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={as} size="xl" layout="split" picture="end" more={site.strings.post.read} loading="eager" pictureClass={pictureClass} class="w-full">
             <PostMeta slot="head" post={first} tone={tone} link={false} />
           </PictureCard>
         </div>
@@ -53,7 +54,7 @@ const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
         <div class={cn("grid gap-x-6 gap-y-12", grid)}>
           {others.map((post) => (
             <div data-post data-topic={post.topic} data-search={searchable(post)} class="flex min-w-0">
-              <PictureCard title={post.title} summary={post.summary} image={post.cover} art={art(post)} href={post.href} as={as} class="w-full">
+              <PictureCard title={post.title} summary={post.summary} image={post.cover} art={art(post)} href={post.href} as={as} pictureClass={pictureClass} class="w-full">
                 <PostMeta slot="head" post={post} tone={tone} link={false} />
               </PictureCard>
             </div>

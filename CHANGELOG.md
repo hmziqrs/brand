@@ -12,6 +12,18 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 - `@hmziqrs/brand-core/email`: `renderEmailShell`, `emailButton` and email-safe inline styles in the brand colors, with no Node or DOM dependency.
 - `blog()` and `collectionPage()` in `@hmziqrs/brand-core/structured-data`, and `isPartOf` on `blogPosting()`.
 - `signedSite(site, symbol)` and `signedPath(url, site)` in `@hmziqrs/brand-core/social/signed`: a signed card's wordmark, byline, host and path from a `defineSite` config.
+- `@hmziqrs/brand-check/oxlint/server`: turns `no-console` off in `**/src/**` for APIs, workers and tools. `serverOverride(globs)` does the same for chosen folders of a monorepo.
+- `scopes[].since` in `brand.config.ts`: a scope's own git revision for `comments` and `suppressions`, falling back to the top-level `since`.
+- `hmziq-brand check` warns when a scope's `html` folder is missing or holds no pages, naming the HTML rules that did not run, instead of passing quietly.
+- The shared oxfmt config ignores `**/dist/**`, `**/.astro/**`, `**/.expo/**`, `**/.turbo/**` and `**/.wrangler/**`.
+
+### Changed
+
+- `hmziq-brand lint` passes a local `oxlint.config.*` that already extends the presets with `-c` as it is, and otherwise adds only the presets it leaves out, so no preset is extended twice. The type-aware preset is added only when `oxlint-tsgolint` is installed.
+- `hmziq-brand hook` runs oxlint with the same presets and flags as `hmziq-brand lint`, `--type-aware` included when `oxlint-tsgolint` is installed.
+- `hmziq-brand fmt` merges a local `.oxfmtrc.json` or `.oxfmtrc.jsonc` on top of the shared config, adding its `ignorePatterns` to the shared ones, instead of letting it replace the shared config.
+- **Breaking:** `@hmziqrs/brand-check` needs Node 22.18 or later, the first Node that strips types from `brand.config.ts` and `oxlint.config.ts` by default.
+  - Migrate: upgrade Node to 22.18 or later, or run `hmziq-brand` with Bun.
 
 ### Fixed
 

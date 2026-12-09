@@ -1959,6 +1959,7 @@
 				"@hmziq/starwind-toast",
 				"@hmziq/starwind-tooltip",
 				"@hmziq/stat-tile",
+				"@hmziq/status-panel",
 				"@hmziq/status-ring",
 				"@hmziq/step-cards",
 				"@hmziq/steps-section",
@@ -1975,6 +1976,7 @@
 				"@hmziq/toc",
 				"@hmziq/topic-cards",
 				"@hmziq/topic-chips",
+				"@hmziq/turnstile",
 				"@hmziq/utils",
 				"@hmziq/voxel-field",
 				"@hmziq/voxel-footer",
@@ -5255,6 +5257,26 @@
 			]
 		},
 		{
+			"name": "status-panel",
+			"type": "registry:file",
+			"title": "status-panel",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.1.0"
+			],
+			"registryDependencies": [
+				"@hmziq/icon-tile",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/blocks/site/status-panel.astro",
+					"target": "src/components/brand/blocks/site/status-panel.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "status-ring",
 			"type": "registry:file",
 			"title": "status-ring",
@@ -5573,6 +5595,25 @@
 				{
 					"path": "src/blocks/site/topic-chips.astro",
 					"target": "src/components/brand/blocks/site/topic-chips.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "turnstile",
+			"type": "registry:file",
+			"title": "turnstile",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.1.0"
+			],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/turnstile.astro",
+					"target": "src/components/brand/components/turnstile.astro",
 					"type": "registry:file"
 				}
 			]

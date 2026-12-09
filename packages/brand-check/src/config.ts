@@ -18,6 +18,7 @@ export interface ScopeConfig {
   rules?: readonly Rule[];
   exempt?: Readonly<Record<string, readonly string[]>>;
   warn?: readonly Rule[];
+  since?: string;
 }
 
 export interface BrandConfig {
@@ -156,7 +157,7 @@ function expectExempt(value: unknown, at: string, file: string): Record<string, 
 
 function readScope(value: unknown, at: string, file: string): ScopeConfig {
   if (!isRecord(value)) throw new ConfigError(file, `${at} must be an object`);
-  unknownKeys(value, ["name", "paths", "html", "stylesheet", "defines", "profile", "enable", "rules", "exempt", "warn"], at, file);
+  unknownKeys(value, ["name", "paths", "html", "stylesheet", "defines", "profile", "enable", "rules", "exempt", "warn", "since"], at, file);
   if (value.paths === undefined) throw new ConfigError(file, `${at}.paths is required`);
   const name = optionalString(value.name, `${at}.name`, file);
   const html = optionalString(value.html, `${at}.html`, file);
@@ -167,6 +168,7 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
   const rules = expectRules(value.rules, `${at}.rules`, file);
   const exempt = expectExempt(value.exempt, `${at}.exempt`, file);
   const warn = expectRules(value.warn, `${at}.warn`, file);
+  const since = optionalString(value.since, `${at}.since`, file);
   return {
     paths: expectArray(value.paths, `${at}.paths`, file),
     ...(name !== undefined ? { name } : {}),
@@ -178,6 +180,7 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
     ...(rules !== undefined ? { rules } : {}),
     ...(exempt !== undefined ? { exempt } : {}),
     ...(warn !== undefined ? { warn } : {}),
+    ...(since !== undefined ? { since } : {}),
   };
 }
 
@@ -313,6 +316,7 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
   const theme = listOf(loaded.config.theme);
   return (loaded.config.scopes ?? []).map((scope, index) => {
     const rules = resolvedRules(scope);
+    const since = scope.since ?? loaded.config.since;
     const stylesheet = listOf(scope.stylesheet).map((path) => resolve(loaded.dir, path));
     const classesExplicit = scope.rules !== undefined && scope.rules.includes("classes");
     return {
@@ -329,7 +333,7 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
       htmlRules: rules.filter((rule): rule is HtmlRule => htmlRules.some((candidate) => candidate === rule)),
       exempt: resolvedExempt(scope, theme),
       warn: scope.warn ?? [],
-      ...(loaded.config.since !== undefined ? { since: loaded.config.since } : {}),
+      ...(since !== undefined ? { since } : {}),
     };
   });
 }

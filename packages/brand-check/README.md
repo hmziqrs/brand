@@ -12,9 +12,10 @@ bun add -D oxlint-tsgolint   # optional: type-aware lint rules
 bunx hmziq-brand init
 ```
 
-The `hmziq-brand` command runs on Node 22.12 or later and on Bun.
-`brand.config.ts` and `oxlint.config.ts` need type stripping, which is Bun or
-Node 22.18 and later. On an older Node, `init` writes `.mjs` files instead.
+The `hmziq-brand` command runs on Node 22.18 or later and on Bun. That is
+the first Node that strips types by default, which `brand.config.ts` and
+`oxlint.config.ts` need. With type stripping turned off, `init` writes
+`.mjs` files instead.
 
 ## Commands
 
@@ -47,26 +48,39 @@ built pages.
 | `--format text\|json` | Output format, `text` by default |
 | `--warn <rule>` | Report this rule as a warning, not an error (repeatable, or `a,b`) |
 
-Run it after the site's build, so the HTML rules see fresh pages.
+Run it after the site's build, so the HTML rules see fresh pages. When a
+scope sets `html` and that folder is missing or holds no `.html` files,
+`check` prints a warning naming the HTML rules that did not run, instead of
+passing quietly. `--no-html` skips the HTML rules and the warning.
 
 ### lint
 
-Runs oxlint with `@hmziqrs/brand-check/oxlint`, adds `--type-aware` when
-`oxlint-tsgolint` is installed, and always passes `--deny-warnings` and
-`--report-unused-disable-directives-severity=error`. A local
-`oxlint.config.*` or `.oxlintrc.json` is layered on top of the preset. Other
-options and paths go to oxlint unchanged.
+Runs oxlint with `@hmziqrs/brand-check/oxlint`. When `oxlint-tsgolint` is
+installed it also adds `@hmziqrs/brand-check/oxlint/type-aware` and
+`--type-aware`. It always passes `--deny-warnings` and
+`--report-unused-disable-directives-severity=error`.
+
+A local `oxlint.config.*` that already extends those presets (directly or
+through another config) is passed to oxlint with `-c` as it is. Any other
+local `oxlint.config.*` or `.oxlintrc.json` is layered on top of the presets
+it leaves out, so a preset is never extended twice. `-c` on the command line
+skips all of this. Other options and paths go to oxlint unchanged.
 
 ### fmt
 
-Runs oxfmt with the shared config. A local `.oxfmtrc.json`, `.oxfmtrc.jsonc`
-or `oxfmt.config.*` wins over it. `--check` lists the files that would
-change.
+Runs oxfmt with the shared config. A local `.oxfmtrc.json` or
+`.oxfmtrc.jsonc` is merged on top of it: its keys win, and its
+`ignorePatterns` are added to the shared ones, so a file that only sets
+`ignorePatterns` keeps the shared style. The shared config ignores
+`**/dist/**`, `**/.astro/**`, `**/.expo/**`, `**/.turbo/**` and
+`**/.wrangler/**`. A local `oxfmt.config.*`, or `-c`, replaces the shared
+config. `--check` lists the files that would change.
 
 ### hook
 
 Checks the files an edit tool just wrote against every scope that owns them,
-and runs oxlint on them. It reads Claude Code `PostToolUse` JSON from stdin,
+and runs oxlint on them with the same presets and flags as `lint`, including
+`--type-aware` when `oxlint-tsgolint` is installed. It reads Claude Code `PostToolUse` JSON from stdin,
 or takes `--file <path>` (repeatable) from any other agent. Rules report only
 what is new since `HEAD` unless `--since` or the config's `since` says
 otherwise, so editing an old file is not blocked by what was already there. It
@@ -166,10 +180,11 @@ export default defineConfig({
 | Key | |
 | --- | --- |
 | `since` | A git revision: `comments` and `suppressions` report only what is new since it |
+| `scopes[].since` | The same, for one scope; falls back to the top-level `since` |
 | `theme` | A palette file, or several. Exempt from `colors`, and what `contrast` measures |
 | `scopes[].name` | Shown in the output |
 | `scopes[].paths` | Required. The source folders and files the scope covers |
-| `scopes[].html` | The built pages for the HTML rules |
+| `scopes[].html` | The built pages for the HTML rules; `check` warns when the folder is missing |
 | `scopes[].stylesheet` | The Tailwind entry stylesheet, for `classes` |
 | `scopes[].defines` | More files to read class and variable definitions from, for `classes` |
 | `scopes[].profile` | `"hmziq"` (the default) or `"core"` |
@@ -204,6 +219,7 @@ stylesheet is an error.
 | `.` | `defineConfig`, `checkSource`, `checkHtml`, `loadConfig`, `findConfig`, `resolveScopes`, `profiles`, the rule lists and their types |
 | `./oxlint` | The base oxlint rules, plain ESM with `**/` globs so they work at any depth |
 | `./oxlint/type-aware` | Rules that need type information; install `oxlint-tsgolint` |
+| `./oxlint/server` | Turns `no-console` off in `**/src/**`, for APIs, workers and tools; `serverOverride(globs)` does it for chosen folders |
 | `./oxfmt.json` | The shared oxfmt config |
 | `./tsconfig.strict.json` | Strictness flags only: `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax` |
 
@@ -217,6 +233,21 @@ import base from "@hmziqrs/brand-check/oxlint";
 import typeAware from "@hmziqrs/brand-check/oxlint/type-aware";
 
 export default defineConfig({ extends: [base, typeAware] });
+```
+
+Backends, workers and CLIs log to the console. A whole repo of them extends
+`./oxlint/server` after the base; a monorepo adds `serverOverride` for the
+folders that need it and keeps `no-console` in the UI:
+
+```ts
+import { defineConfig } from "oxlint";
+import base from "@hmziqrs/brand-check/oxlint";
+import { serverOverride } from "@hmziqrs/brand-check/oxlint/server";
+
+export default defineConfig({
+  extends: [base],
+  overrides: [serverOverride(["apps/api/src/**", "workers/*/src/**"])],
+});
 ```
 
 The tsconfig overlay sets no `module`, `target`, `lib` or `jsx`, so it

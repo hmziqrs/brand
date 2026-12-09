@@ -11,6 +11,8 @@ import type SocialIconPiece from "./components/social-icon.astro";
 import type ThemeInitPiece from "./components/theme-init.astro";
 import type ThemeTogglePiece from "./components/theme-toggle.astro";
 import type ThemedImagePiece from "./components/themed-image.astro";
+import type StatusPanelPiece from "./blocks/site/status-panel.astro";
+import type TurnstilePiece from "./components/turnstile.astro";
 
 export type * from "./types.ts";
 export { cn, mergeStyle, styleText } from "./utils.ts";
@@ -27,6 +29,8 @@ export { default as NewsletterForm } from "./components/newsletter-form.astro";
 export type { NewsletterMessage } from "./components/newsletter-form.astro";
 export { default as ConsentBanner } from "./components/consent-banner.astro";
 export type { ConsentKind } from "./components/consent-banner.astro";
+export { default as Turnstile } from "./components/turnstile.astro";
+export type { TurnstileOptions } from "./components/turnstile.astro";
 export { default as SocialIcon } from "./components/social-icon.astro";
 export { default as ThemeToggle } from "./components/theme-toggle.astro";
 export { default as ThemeInit } from "./components/theme-init.astro";
@@ -51,6 +55,8 @@ export type SocialIconProps = ComponentProps<typeof SocialIconPiece>;
 export type ThemeToggleProps = ComponentProps<typeof ThemeTogglePiece>;
 export type ThemeInitProps = ComponentProps<typeof ThemeInitPiece>;
 export type BrandDevCheckProps = ComponentProps<typeof BrandDevCheckPiece>;
+export type StatusPanelProps = ComponentProps<typeof StatusPanelPiece>;
+export type TurnstileProps = ComponentProps<typeof TurnstilePiece>;
 
 
 export { default as BandArcs } from "./components/band-arcs.astro";
@@ -124,6 +130,7 @@ export { default as Prose } from "./blocks/site/prose.astro";
 export { default as SearchBox } from "./blocks/site/search-box.astro";
 export { default as SiteHead } from "./blocks/site/site-head.astro";
 export { default as SiteLayout } from "./blocks/site/site-layout.astro";
+export { default as StatusPanel } from "./blocks/site/status-panel.astro";
 export { default as SummaryBox } from "./blocks/site/summary-box.astro";
 export { default as TopicChips } from "./blocks/site/topic-chips.astro";
 export type { AboutEssayData, BookStep, BookStepsData, BookTone, Commitment, CommitmentsData, CompanyIcon, ContactDirectData, ContactPerson, ExperienceRole, PersonLink, StackDiscipline } from "./blocks/site/company-types";

@@ -1,12 +1,14 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import base from "../oxlint.js";
 import typeAware from "../oxlint/type-aware.js";
 import { runInit } from "../src/cli/init.ts";
-import { typescriptConfigError } from "../src/cli/lint.ts";
+import { mergeFmtConfig } from "../src/cli/fmt.ts";
+import { extendsPreset, prepareLint, typescriptConfigError } from "../src/cli/lint.ts";
+import server, { serverOverride } from "../oxlint/server.js";
 import { parseJsonc } from "../src/cli/tools.ts";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -70,6 +72,11 @@ describe("presets", () => {
     expect(aware).toContain("typescript/consistent-return");
   });
 
+  test("the server preset turns no-console off in src", () => {
+    expect(server.overrides).toEqual([{ files: ["**/src/**"], rules: { "no-console": "off" } }]);
+    expect(serverOverride(["apps/api/src/**"])).toEqual({ files: ["apps/api/src/**"], rules: { "no-console": "off" } });
+  });
+
   test("the strict tsconfig carries only strictness flags", () => {
     const strict = JSON.parse(read(packageRoot, "tsconfig.strict.json")) as { compilerOptions: Record<string, unknown> };
     expect(Object.keys(strict.compilerOptions).sort()).toEqual([
@@ -90,6 +97,7 @@ describe("presets", () => {
     expect(oxfmt.semi).toBe(true);
     expect(oxfmt.printWidth).toBe(120);
     expect(oxfmt.trailingComma).toBe("all");
+    expect(oxfmt.ignorePatterns).toEqual(["**/dist/**", "**/.astro/**", "**/.expo/**", "**/.turbo/**", "**/.wrangler/**"]);
   });
 });
 
@@ -222,6 +230,72 @@ describe("lint", () => {
     expect(`${result.stdout.toString()}${result.stderr.toString()}`).toContain("no-explicit-any");
   });
 
+  test("adds the type-aware preset only when oxlint-tsgolint is installed", async () => {
+    for (const [links, aware] of [[["brand-check", "oxlint"], false], [["brand-check", "oxlint", "oxlint-tsgolint"], true]] as const) {
+      const dir = fixture(links);
+      const setup = await prepareLint(["src"], dir);
+      if (typeof setup === "string") throw new Error(setup);
+      const config = setup.args[setup.args.indexOf("-c") + 1] ?? "";
+      const source = read(dir, basename(config));
+      setup.cleanup();
+      expect(source).toContain('/oxlint.js"');
+      expect(source.includes("type-aware.js")).toBe(aware);
+      expect(setup.args.includes("--type-aware")).toBe(aware);
+      expect(existsSync(config)).toBe(false);
+    }
+  });
+
+  test("passes a consumer config that extends the preset with -c instead of wrapping it", async () => {
+    const aware = fixture(["brand-check", "oxlint", "oxlint-tsgolint"]);
+    write(
+      aware,
+      "oxlint.config.mjs",
+      'import base from "@hmziqrs/brand-check/oxlint";\nimport typeAware from "@hmziqrs/brand-check/oxlint/type-aware";\n\nexport default { extends: [base, typeAware] };\n',
+    );
+    const awareSetup = await prepareLint(["src"], aware);
+    if (typeof awareSetup === "string") throw new Error(awareSetup);
+    awareSetup.cleanup();
+    expect(awareSetup.args).toContain(join(aware, "oxlint.config.mjs"));
+    expect(awareSetup.args).toContain("--type-aware");
+
+    const dir = fixture(["brand-check", "oxlint"]);
+    write(
+      dir,
+      "oxlint.config.mjs",
+      'import base from "@hmziqrs/brand-check/oxlint";\n\nexport default { extends: [base], overrides: [{ files: ["**/src/**"], rules: { "no-console": "off" } }] };\n',
+    );
+    const setup = await prepareLint(["src"], dir);
+    if (typeof setup === "string") throw new Error(setup);
+    setup.cleanup();
+    expect(setup.args).toContain(join(dir, "oxlint.config.mjs"));
+    expect(readdirSync(dir).filter((name: string) => name.startsWith(".hmziq-brand-oxlint-"))).toEqual([]);
+    write(dir, "src/log.ts", "console.log(1);\n");
+    write(dir, "src/bad.ts", "export const value: any = 1;\n");
+    expect(run(dir, ["lint", "src/log.ts"]).status).toBe(0);
+    expect(run(dir, ["lint", "src/bad.ts"]).output).toContain("no-explicit-any");
+  });
+
+  test("wraps a consumer config with only the presets it does not extend", async () => {
+    const dir = fixture(["brand-check", "oxlint", "oxlint-tsgolint"]);
+    write(dir, "oxlint.config.mjs", 'import base from "@hmziqrs/brand-check/oxlint";\n\nexport default { extends: [{ extends: [base] }] };\n');
+    const setup = await prepareLint(["src"], dir);
+    if (typeof setup === "string") throw new Error(setup);
+    const source = read(dir, basename(setup.args[setup.args.indexOf("-c") + 1] ?? ""));
+    setup.cleanup();
+    expect(source).toContain("type-aware.js");
+    expect(source).not.toContain('/oxlint.js"');
+    expect(source).toContain("oxlint.config.mjs");
+  });
+
+  test("extendsPreset matches by identity, by value and through nested extends", () => {
+    expect(extendsPreset({ extends: [base] }, base)).toBe(true);
+    expect(extendsPreset({ extends: [structuredClone(base)] }, base)).toBe(true);
+    expect(extendsPreset({ extends: [{ extends: [base] }] }, base)).toBe(true);
+    expect(extendsPreset({ extends: [typeAware] }, base)).toBe(false);
+    expect(extendsPreset({ rules: {} }, base)).toBe(false);
+    expect(extendsPreset(null, base)).toBe(false);
+  });
+
   test("reports a TypeScript config Node cannot load", () => {
     expect(typescriptConfigError("/repo/oxlint.config.ts", false)).toContain("Node >=22.18");
     expect(typescriptConfigError("/repo/oxlint.config.ts", "strip")).toBeNull();
@@ -262,6 +336,38 @@ describe("fmt", () => {
     write(dir, "src/quotes.ts", 'const value = "hi";\n');
     expect(run(dir, ["fmt", "src/quotes.ts"]).status).toBe(0);
     expect(read(dir, "src/quotes.ts")).toBe("const value = 'hi';\n");
+  });
+
+  test("a local .oxfmtrc.json is merged on top of the shared config", () => {
+    const dir = fixture(["oxfmt"]);
+    write(dir, ".oxfmtrc.json", '{\n  // only ignores\n  "ignorePatterns": ["generated/**"],\n}\n');
+    const long = `export const value = [${Array.from({ length: 9 }, (_, index) => `"item-${index}"`).join(", ")}];\n`;
+    expect(long.length).toBeGreaterThan(100);
+    expect(long.length).toBeLessThan(120);
+    write(dir, "src/long.ts", long);
+    write(dir, "generated/messy.ts", "const value={a:1}\n");
+    write(dir, "dist/messy.js", "const value={a:1}\n");
+    write(dir, ".astro/messy.ts", "const value={a:1}\n");
+    const result = run(dir, ["fmt", "--check", "src", "generated", "dist", ".astro"]);
+    expect(result.output).not.toContain("messy");
+    expect(result.status).toBe(0);
+    expect(read(dir, "src/long.ts")).toBe(long);
+    expect(readdirSync(dir).filter((name: string) => name.startsWith(".hmziq-brand-oxfmt-"))).toEqual([]);
+  });
+
+  test("the default ignores apply without a local config", () => {
+    const dir = fixture(["oxfmt"]);
+    write(dir, "src/clean.ts", "export const value = 1;\n");
+    write(dir, "dist/messy.js", "const value={a:1}\n");
+    write(dir, ".wrangler/messy.js", "const value={a:1}\n");
+    const result = run(dir, ["fmt", "--check", "src", "dist", ".wrangler"]);
+    expect(result.output).not.toContain("messy");
+    expect(result.status).toBe(0);
+  });
+
+  test("mergeFmtConfig layers local keys and unions ignorePatterns", () => {
+    const merged = mergeFmtConfig({ printWidth: 120, semi: true, ignorePatterns: ["**/dist/**"] }, { semi: false, ignorePatterns: ["gen/**", "**/dist/**"] }, ["tmp.json"]);
+    expect(merged).toEqual({ printWidth: 120, semi: false, ignorePatterns: ["**/dist/**", "gen/**", "tmp.json"] });
   });
 
   test("explains how to install oxfmt", () => {

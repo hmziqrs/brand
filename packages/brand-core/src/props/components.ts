@@ -354,6 +354,7 @@ export type PictureCardProps = {
   picture?: Side;
   more?: string;
   loading?: "lazy" | "eager";
+  pictureClass?: string;
 };
 
 export type CodeLinesProps = {

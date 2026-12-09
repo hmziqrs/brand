@@ -23,6 +23,7 @@
     "astro-component"
   ],
   "exports": {
+    ".": "./src/index.ts",
     "./integration": {
       "types": "./dist/integration/index.d.ts",
       "default": "./dist/integration/index.js"

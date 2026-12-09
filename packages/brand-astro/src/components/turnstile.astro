@@ -1,0 +1,84 @@
+---
+import { cn } from "#brand/utils.ts";
+import type { Root } from "#brand/types.ts";
+
+export type TurnstileOptions = {
+  sitekey: string;
+  action?: string;
+  cData?: string;
+  size?: "normal" | "flexible" | "compact";
+  appearance?: "always" | "execute" | "interaction-only";
+  language?: string;
+  responseFieldName?: string;
+};
+
+type Props = Root<"div", TurnstileOptions>;
+
+const { sitekey, action, cData, size, appearance, language, responseFieldName, class: className, ...rest } = Astro.props;
+const options = Object.fromEntries(
+  Object.entries({ sitekey, action, cData, size, appearance, language, "response-field-name": responseFieldName }).filter(([, value]) => value !== undefined),
+);
+---
+
+<div data-slot="turnstile" data-options={JSON.stringify(options)} class={cn("cf-turnstile", size === "flexible" && "w-full", className)} {...rest}></div>
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { getTheme, onThemeChange } from "@hmziqrs/brand-core/theme";
+
+  type TurnstileApi = {
+    render: (container: HTMLElement, options: Record<string, unknown>) => string | null | undefined;
+    remove: (widget: string) => void;
+  };
+  type TurnstileWindow = Window & { turnstile?: TurnstileApi; brandTurnstileReady?: () => void };
+
+  const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=brandTurnstileReady";
+  let api: Promise<TurnstileApi> | undefined;
+
+  function loadTurnstile(): Promise<TurnstileApi> {
+    const win = window as TurnstileWindow;
+    if (win.turnstile) return Promise.resolve(win.turnstile);
+    api ??= new Promise<TurnstileApi>((resolve, reject) => {
+      win.brandTurnstileReady = () => (win.turnstile ? resolve(win.turnstile) : reject(new Error("Turnstile did not start")));
+      const script = document.createElement("script");
+      script.src = SCRIPT;
+      script.async = true;
+      script.addEventListener("error", () => {
+        api = undefined;
+        script.remove();
+        reject(new Error("Turnstile did not load"));
+      });
+      document.head.append(script);
+    });
+    return api;
+  }
+
+  mountEach<HTMLElement>("[data-slot='turnstile']", (el) => {
+    const options = JSON.parse(el.dataset.options ?? "{}") as Record<string, unknown>;
+    let widget: string | undefined;
+    let theme = getTheme().resolved;
+    let live = true;
+
+    const draw = (turnstile: TurnstileApi) => {
+      if (!live) return;
+      if (widget) turnstile.remove(widget);
+      widget = turnstile.render(el, { ...options, theme }) ?? undefined;
+    };
+
+    loadTurnstile().then(draw, () => {});
+    const offTheme = onThemeChange((state) => {
+      if (state.resolved === theme) return;
+      theme = state.resolved;
+      const turnstile = (window as TurnstileWindow).turnstile;
+      if (turnstile && widget) draw(turnstile);
+    });
+
+    return () => {
+      live = false;
+      offTheme();
+      const turnstile = (window as TurnstileWindow).turnstile;
+      if (turnstile && widget) turnstile.remove(widget);
+      widget = undefined;
+    };
+  });
+</script>
