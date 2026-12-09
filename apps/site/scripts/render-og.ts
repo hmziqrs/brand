@@ -13,7 +13,7 @@ const root = fileURLToPath(new URL("../../..", import.meta.url));
 const publicDir = fileURLToPath(new URL("../public", import.meta.url));
 const page = readTheme(["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")).dark;
 const ctx: Ctx = {
-  Resvg: Resvg as unknown as Ctx["Resvg"],
+  Resvg,
   fontFiles: settings.fonts.map((name) => join(root, "assets/fonts", name)),
   color,
   svgPaint,

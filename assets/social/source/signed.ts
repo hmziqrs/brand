@@ -302,6 +302,25 @@ export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
   return out.join("\n")
 }
 
+export type SignedSiteInput = {
+  url: string
+  name: string
+  wordmark?: string
+  maker?: string | false
+}
+
+export function signedSite(site: SignedSiteInput, symbol: string): SignedCard["site"] {
+  const host = new URL(site.url).host
+  const name = site.wordmark ?? site.name
+  return site.maker ? { name, byline: site.maker, symbol, host } : { name, symbol, host }
+}
+
+export function signedPath(url: string, site: Pick<SignedSiteInput, "url">): string {
+  const page = new URL(url, site.url)
+  const path = page.pathname.replace(/\/+$/, "")
+  return path === "" || path === "/" ? "" : path
+}
+
 export function signedCard(ctx: Ctx, page: Page, card: SignedCard): Buffer {
   return png(ctx, card.width, card.height, signedCardSvg(ctx, page, card))
 }

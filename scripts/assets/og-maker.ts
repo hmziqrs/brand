@@ -19,7 +19,7 @@ const coversDir = coversArg ? resolve(coversArg) : undefined
 const themeCss = ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")
 const page = readTheme(themeCss).dark
 const ctx: Ctx = {
-  Resvg: Resvg as unknown as Ctx["Resvg"],
+  Resvg,
   fontFiles: settings.fonts.map((name) => join(root, "assets/fonts", name)),
   color,
   svgPaint,
