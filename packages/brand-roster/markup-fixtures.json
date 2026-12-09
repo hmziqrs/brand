@@ -842,6 +842,17 @@
         "default": "No results yet."
       }
     },
+    "StatusPanel": {
+      "props": {
+        "title": "You are unsubscribed",
+        "lede": "No more letters will reach this address.",
+        "tone": "success"
+      },
+      "slots": {
+        "icon": "<svg viewBox=\"0 0 10 10\"></svg>",
+        "actions": "<a href=\"/\">Back home</a>"
+      }
+    },
     "PostHeader": {
       "props": {
         "title": "Shipping the Svelte kit",

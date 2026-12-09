@@ -65,6 +65,7 @@ export { default as SearchBox } from "./blocks/site/search-box.svelte";
 export { default as SiteHead } from "./blocks/site/site-head.svelte";
 export { default as SiteLayout } from "./blocks/site/site-layout.svelte";
 export { default as SitePage } from "./blocks/site/site-page.svelte";
+export { default as StatusPanel } from "./blocks/site/status-panel.svelte";
 export { default as SummaryBox } from "./blocks/site/summary-box.svelte";
 export { default as TopicChips } from "./blocks/site/topic-chips.svelte";
 export type { AboutEssayData, BookStep, BookStepsData, BookTone, Commitment, CommitmentsData, CompanyIcon, ContactDirectData, ContactPerson, ExperienceRole, StackDiscipline } from "./blocks/site/company-types.js";

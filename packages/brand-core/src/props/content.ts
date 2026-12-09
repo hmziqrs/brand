@@ -244,6 +244,7 @@ export type PostListProps = {
   as?: HeadingLevel;
   promote?: boolean;
   tone?: TopicTone;
+  pictureClass?: string;
 };
 
 export type BlogIndexProps = {

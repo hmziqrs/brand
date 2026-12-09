@@ -112,6 +112,7 @@ export type SiteHeadProps = Omit<HeadPage, "title" | "description" | "canonical"
   palette?: string;
   pathname?: string;
   base?: string;
+  clientRouter?: boolean | "animate" | "swap" | "none";
 };
 
 export type ProseProps = {
@@ -162,6 +163,13 @@ export type HeroNotesProps = Record<never, never>;
 export type HeroNoteProps = Record<never, never>;
 
 export type EmptyNoteProps = Record<never, never>;
+
+export type StatusPanelProps = {
+  title: string;
+  lede?: string;
+  tone?: Tone;
+  as?: "h1" | "h2" | "h3";
+};
 
 export type SitePageProps = {
   title: string;
