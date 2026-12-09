@@ -4,5 +4,6 @@
   "semi": true,
   "tabWidth": 2,
   "trailingComma": "all",
-  "sortPackageJson": false
+  "sortPackageJson": false,
+  "ignorePatterns": ["**/dist/**", "**/.astro/**", "**/.expo/**", "**/.turbo/**", "**/.wrangler/**"]
 }

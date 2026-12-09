@@ -1,8 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 
 let dir = "";
 
@@ -232,6 +233,41 @@ describe("hook", () => {
     expect(out.status).toBe(0);
     expect(out.stdout).toBe("");
     expect(out.stderr).toBe("");
+  });
+
+  test("runs oxlint with the lint preset, and --type-aware only when oxlint-tsgolint is installed", () => {
+    const root = repo("oxlint-preset");
+    config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
+    const file = write(root, "src/a.ts", "export const a = 1;\n");
+    const bin = write(root, "node_modules/.bin/oxlint", '#!/bin/sh\necho "args: $*" >&2\nwhile [ $# -gt 0 ]; do if [ "$1" = "-c" ]; then cat "$2" >&2; fi; shift; done\nexit 1\n');
+    chmodSync(bin, 0o755);
+
+    const plain = hook(root, edited(file));
+    expect(plain.status).toBe(2);
+    expect(plain.stderr).toContain("--deny-warnings");
+    expect(plain.stderr).toContain("--report-unused-disable-directives-severity=error");
+    expect(plain.stderr).toContain("oxlint.js");
+    expect(plain.stderr).not.toContain("--type-aware");
+    expect(plain.stderr).not.toContain("type-aware.js");
+
+    write(root, "node_modules/oxlint-tsgolint/package.json", '{"name":"oxlint-tsgolint","version":"7.0.0"}\n');
+    const aware = hook(root, edited(file));
+    expect(aware.stderr).toContain("--type-aware");
+    expect(aware.stderr).toContain("type-aware.js");
+    expect(readdirSync(root).filter((name: string) => name.startsWith(".hmziq-brand-oxlint-"))).toEqual([]);
+  });
+
+  test("passes a consumer oxlint config that already extends the preset as it is", () => {
+    const root = repo("oxlint-consumer");
+    config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
+    const file = write(root, "src/a.ts", "export const a = 1;\n");
+    const preset = JSON.stringify(pathToFileURL(join(import.meta.dir, "../oxlint.js")).href);
+    write(root, "oxlint.config.mjs", `import base from ${preset};\nexport default { extends: [base] };\n`);
+    const bin = write(root, "node_modules/.bin/oxlint", '#!/bin/sh\necho "args: $*" >&2\nexit 1\n');
+    chmodSync(bin, 0o755);
+    const out = hook(root, edited(file));
+    expect(out.stderr).toMatch(/ -c \S*oxlint-consumer\/oxlint\.config\.mjs /);
+    expect(out.stderr).not.toContain(".hmziq-brand-oxlint-");
   });
 
   test("hook --help exits 0", () => {

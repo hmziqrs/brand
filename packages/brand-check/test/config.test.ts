@@ -190,6 +190,26 @@ describe("scope resolution", () => {
     expect(scope?.exempt.colors).toEqual(["src/palette.css"]);
   });
 
+  test("a scope's since wins over the top-level since", async () => {
+    const root = join(dir, "scope-since");
+    const file = config(root, "brand.config.json", {
+      since: "HEAD~1",
+      scopes: [
+        { name: "web", paths: ["web/src"], since: "main" },
+        { name: "api", paths: ["api/src"] },
+      ],
+    });
+    const [web, api] = resolveScopes(await loadConfig(file));
+    expect(web?.since).toBe("main");
+    expect(api?.since).toBe("HEAD~1");
+    const bare = config(root, "brand.config.json", { scopes: [{ paths: ["src"], since: "main" }, { paths: ["lib"] }] });
+    const [own, none] = resolveScopes(await loadConfig(bare));
+    expect(own?.since).toBe("main");
+    expect(none?.since).toBeUndefined();
+    const invalid = config(root, "brand.config.json", { scopes: [{ paths: ["src"], since: 1 }] });
+    return expect(loadConfig(invalid)).rejects.toThrow("scopes[0].since must be a non-empty string");
+  });
+
   test("hmziq is the default profile and keeps classes for the runner to gate", async () => {
     const root = join(dir, "profile-default");
     const file = config(root, "brand.config.json", { scopes: [{ paths: ["src"] }] });
@@ -456,6 +476,32 @@ describe("check command", () => {
     const out = run(["check"], root);
     expect(out.status).toBe(2);
     expect(out.stderr).toContain("classes rule needs a Tailwind stylesheet");
+  });
+
+  test("warns when a scope's html folder is missing or empty", () => {
+    const root = join(dir, "cli-missing-html");
+    write(root, "src/a.ts", "export const a = 1;\n");
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors", "above-h1"] }] });
+    const missing = run(["check"], root);
+    expect(missing.status).toBe(0);
+    expect(missing.stderr).toContain('warning: scope "web" html dist does not exist, so above-h1 did not run on built pages');
+    mkdirSync(join(root, "dist"));
+    const empty = run(["check"], root);
+    expect(empty.stderr).toContain('warning: scope "web" html dist holds no built pages');
+    write(root, "dist/index.html", "<main><h1>T</h1></main>");
+    const built = run(["check"], root);
+    expect(built.status).toBe(0);
+    expect(built.stderr).not.toContain("warning");
+    expect(run(["check", "--no-html"], join(dir, "cli-missing-html")).stderr).not.toContain("warning");
+  });
+
+  test("stays quiet about html when the scope runs no HTML rules or paths are given", () => {
+    const root = join(dir, "cli-html-quiet");
+    write(root, "src/a.ts", "export const a = 1;\n");
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors"] }] });
+    expect(run(["check"], root).stderr).not.toContain("warning");
+    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors", "above-h1"] }] });
+    expect(run(["check", "src/a.ts"], root).stderr).not.toContain("warning");
   });
 
   test("unknown subcommands print usage and exit 2", () => {
