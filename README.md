@@ -27,6 +27,8 @@ bun add -d @hmziq/brand-check
 
 `@hmziq/brand-check` installs the `hmziq-brand` command (`bunx hmziq-brand check`). `@hmziq/brand-svelte` is not on npm; take its pieces from the registry.
 
+In a Bun workspace, set `linker = "hoisted"` under `[install]` in `bunfig.toml`. With the isolated linker, `astro check` can't see the kit's own dependencies (`tailwind-variants`, `@starwind-ui/astro`) from `node_modules/@hmziq/brand-astro`, and component props such as `size` and `variant` go missing.
+
 ## Release
 
 ```sh
