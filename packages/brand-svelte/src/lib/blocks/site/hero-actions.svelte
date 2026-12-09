@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$brand/utils.js";
-	import type { HeroActionsProps } from "@hmziq/brand-core/props";
+	import type { HeroActionsProps } from "@hmziqrs/brand-core/props";
 
 	let { class: className, children, ...rest }: HeroActionsProps & Omit<HTMLAttributes<HTMLDivElement>, keyof HeroActionsProps | "class"> & { class?: string; children?: Snippet } = $props();
 </script>

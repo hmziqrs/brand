@@ -1,14 +1,14 @@
 <script lang="ts" module>
-	export type { PictureItem } from "@hmziq/brand-core/data";
+	export type { PictureItem } from "@hmziqrs/brand-core/data";
 </script>
 
 <script lang="ts">
-	import type { PictureCardProps } from "@hmziq/brand-core/props";
+	import type { PictureCardProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import LineArt from "./line-art.svelte";
 	import Tag from "./tag.svelte";
 

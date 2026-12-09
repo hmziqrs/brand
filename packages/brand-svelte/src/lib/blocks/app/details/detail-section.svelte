@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
-	import type { DetailSectionProps } from "@hmziq/brand-core/props";
+	import type { DetailSectionProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		title,

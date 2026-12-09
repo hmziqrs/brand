@@ -21,14 +21,14 @@ bun run check
 ## Install
 
 ```sh
-bun add @hmziq/brand-core @hmziq/brand-astro    # or @hmziq/brand-svelte for SvelteKit
-bun add -d @hmziq/brand-check
+bun add @hmziqrs/brand-core @hmziqrs/brand-astro    # or @hmziqrs/brand-svelte for SvelteKit
+bun add -d @hmziqrs/brand-check
 bunx hmziq-brand init
 ```
 
-`@hmziq/brand-check` installs the `hmziq-brand` command: `check` (source and built pages), `contrast`, `lint`, `fmt`, `init` and `hook`. `init` writes `brand.config.ts`, `oxlint.config.ts` and `.oxfmtrc.json`; `--hook` adds the Claude Code edit hook, `--non-ui` skips the UI rules.
+`@hmziqrs/brand-check` installs the `hmziq-brand` command: `check` (source and built pages), `contrast`, `lint`, `fmt`, `init` and `hook`. `init` writes `brand.config.ts`, `oxlint.config.ts` and `.oxfmtrc.json`; `--hook` adds the Claude Code edit hook, `--non-ui` skips the UI rules.
 
-In a Bun workspace, set `linker = "hoisted"` under `[install]` in `bunfig.toml`. With the isolated linker, `astro check` can't see the kit's own dependencies (`tailwind-variants`, `@starwind-ui/astro`) from `node_modules/@hmziq/brand-astro`, and component props such as `size` and `variant` go missing.
+In a Bun workspace, set `linker = "hoisted"` under `[install]` in `bunfig.toml`. With the isolated linker, `astro check` can't see the kit's own dependencies (`tailwind-variants`, `@starwind-ui/astro`) from `node_modules/@hmziqrs/brand-astro`, and component props such as `size` and `variant` go missing.
 
 ## Release
 

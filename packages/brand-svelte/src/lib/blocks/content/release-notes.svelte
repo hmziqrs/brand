@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { fill } from "@hmziq/brand-core/strings";
+	import { fill } from "@hmziqrs/brand-core/strings";
 	import { brandStrings } from "$brand/site.js";
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
 	import ChevronUp from "@lucide/svelte/icons/chevron-up";
-	import { changeCount, changeSegments, itemText, releaseSummary, spotFor, type ChangeSegment } from "@hmziq/brand-core/changelog";
+	import { changeCount, changeSegments, itemText, releaseSummary, spotFor, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
 	import { cn } from "$brand/utils.js";
 	import InlineCode from "$brand/components/inline-code.svelte";
 	import KindTag from "./kind-tag.svelte";
 	import { nextCodeId } from "$brand/components/code-id.js";
 	import type { ChangeItem } from "./types.js";
-	import type { ReleaseNotesProps } from "@hmziq/brand-core/props";
+	import type { ReleaseNotesProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 

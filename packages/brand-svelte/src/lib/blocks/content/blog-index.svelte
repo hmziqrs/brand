@@ -7,7 +7,7 @@
 	import SearchBox from "$brand/blocks/site/search-box.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
 	import PostList from "./post-list.svelte";
-	import type { BlogIndexProps } from "@hmziq/brand-core/props";
+	import type { BlogIndexProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 	const site = brandSite();

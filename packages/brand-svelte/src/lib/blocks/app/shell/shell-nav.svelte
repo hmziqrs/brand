@@ -2,7 +2,7 @@
 	import * as Sidebar from "$brand/ui/sidebar/index.js";
 	import { useSidebar } from "$brand/ui/sidebar/index.js";
 	import { cn } from "$brand/utils.js";
-	import { isActive } from "@hmziq/brand-core/app/nav";
+	import { isActive } from "@hmziqrs/brand-core/app/nav";
 	import type { NavGroup, NavItem } from "./types.js";
 
 	let {

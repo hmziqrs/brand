@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { isCurrent } from "@hmziq/brand-core/site";
-import type { NavBarProps } from "@hmziq/brand-core/props";
-import type { NavChild, NavItem } from "@hmziq/brand-core/vocabulary";
-import { focusRing } from "@hmziq/brand-core/recipes";
+import { isCurrent } from "@hmziqrs/brand-core/site";
+import type { NavBarProps } from "@hmziqrs/brand-core/props";
+import type { NavChild, NavItem } from "@hmziqrs/brand-core/vocabulary";
+import { focusRing } from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site as config } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
@@ -146,7 +146,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
 </style>
 
 <script>
-  import { onPage } from "@hmziq/brand-core/page";
+  import { onPage } from "@hmziqrs/brand-core/page";
 
   const timers = new WeakMap<HTMLElement, number>();
   const hovered = new WeakMap<HTMLElement, number>();

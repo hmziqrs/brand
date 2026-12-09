@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { HeatFieldProps } from "@hmziq/brand-core/props";
-	import { mountHeatField } from "@hmziq/brand-core/motion/heat-field";
+	import type { HeatFieldProps } from "@hmziqrs/brand-core/props";
+	import { mountHeatField } from "@hmziqrs/brand-core/motion/heat-field";
 
 	let {
 		cell = 8,

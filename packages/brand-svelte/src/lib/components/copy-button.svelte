@@ -5,7 +5,7 @@
 	import Copy from "@lucide/svelte/icons/copy";
 	import { Button } from "$brand/ui/button/index.js";
 	import * as Tooltip from "$brand/ui/tooltip/index.js";
-	import type { CopyButtonProps } from "@hmziq/brand-core/props";
+	import type { CopyButtonProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 

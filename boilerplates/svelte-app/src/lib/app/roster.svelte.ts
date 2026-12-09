@@ -1,4 +1,4 @@
-import { members as example, type Member, type MemberRole } from '@hmziq/brand-core/app/demo-data';
+import { members as example, type Member, type MemberRole } from '@hmziqrs/brand-core/app/demo-data';
 
 const key = 'svelte-app roster v1';
 

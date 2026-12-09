@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { mountDitherName } from "@hmziq/brand-core/motion/dither-name";
-	import type { DitherNameProps } from "@hmziq/brand-core/props";
+	import { mountDitherName } from "@hmziqrs/brand-core/motion/dither-name";
+	import type { DitherNameProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		name,

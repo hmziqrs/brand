@@ -5,7 +5,7 @@
 	import { Input } from "$brand/ui/input/index.js";
 	import { cn } from "$brand/utils.js";
 	import type { HTMLInputAttributes } from "svelte/elements";
-	import type { PasswordInputProps } from "@hmziq/brand-core/props";
+	import type { PasswordInputProps } from "@hmziqrs/brand-core/props";
 	import { authFieldClass } from "./field-class.js";
 
 	let {

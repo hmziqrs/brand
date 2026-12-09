@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
-	import type { ProductHeroProps } from "@hmziq/brand-core/props";
+	import type { ProductHeroProps } from "@hmziqrs/brand-core/props";
 	import CommandBox from "$brand/components/command-box.svelte";
 	import Container from "$brand/blocks/site/container.svelte";
 	import AccentTitle from "./accent-title.svelte";

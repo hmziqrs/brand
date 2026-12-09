@@ -1,7 +1,7 @@
-import type { FaqEntry, FaqPageData, FaqPageIntro } from "@hmziq/brand-core/faq-search";
-import type { LegalDoc } from "@hmziq/brand-core/legal-page";
-import type { NotFoundPageData } from "@hmziq/brand-core/not-found-page";
-import type { CvData } from "@hmziq/brand-core/cv-page";
+import type { FaqEntry, FaqPageData, FaqPageIntro } from "@hmziqrs/brand-core/faq-search";
+import type { LegalDoc } from "@hmziqrs/brand-core/legal-page";
+import type { NotFoundPageData } from "@hmziqrs/brand-core/not-found-page";
+import type { CvData } from "@hmziqrs/brand-core/cv-page";
 
 const live = 'https://relay.acme.test';
 

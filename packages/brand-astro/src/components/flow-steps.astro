@@ -1,7 +1,7 @@
 ---
 import { cn, type AstroPiece } from "#brand/utils.ts";
-import type { FlowStepData } from "@hmziq/brand-core/data";
-import type { FlowStepsProps } from "@hmziq/brand-core/props";
+import type { FlowStepData } from "@hmziqrs/brand-core/data";
+import type { FlowStepsProps } from "@hmziqrs/brand-core/props";
 
 export type FlowStep = FlowStepData & { icon?: AstroPiece };
 
@@ -53,9 +53,9 @@ const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
 </style>
 
 <script>
-  import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-  import { observeFlowWires, type FlowWire } from "@hmziq/brand-core/motion/flow-wires";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+  import { observeFlowWires, type FlowWire } from "@hmziqrs/brand-core/motion/flow-wires";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   const NS = "http://www.w3.org/2000/svg";
 

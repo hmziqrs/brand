@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { hash, rng } from "@hmziq/brand-core/motion/rings";
-	import { horizonArcs } from "@hmziq/brand-core/motion/ring-shapes";
-	import type { HorizonRingsProps } from "@hmziq/brand-core/props";
+	import { hash, rng } from "@hmziqrs/brand-core/motion/rings";
+	import { horizonArcs } from "@hmziqrs/brand-core/motion/ring-shapes";
+	import type { HorizonRingsProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		seed,

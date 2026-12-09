@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
-	import type { AuthLayoutProps } from "@hmziq/brand-core/props";
+	import type { AuthLayoutProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		variant = "centered",

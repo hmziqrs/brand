@@ -1,4 +1,4 @@
-# @hmziq/brand-check
+# @hmziqrs/brand-check
 
 The hmziq brand rules as a check: theme colors only, no movement on hover, no
 mono or tracked uppercase labels, spacing and type on the scale, nothing above a
@@ -7,7 +7,7 @@ shared oxlint, oxfmt and TypeScript presets, so every repo, UI or not, needs
 only this one dev dependency for its quality gates.
 
 ```sh
-bun add -D @hmziq/brand-check oxlint oxfmt
+bun add -D @hmziqrs/brand-check oxlint oxfmt
 bun add -D oxlint-tsgolint   # optional: type-aware lint rules
 bunx hmziq-brand init
 ```
@@ -51,7 +51,7 @@ Run it after the site's build, so the HTML rules see fresh pages.
 
 ### lint
 
-Runs oxlint with `@hmziq/brand-check/oxlint`, adds `--type-aware` when
+Runs oxlint with `@hmziqrs/brand-check/oxlint`, adds `--type-aware` when
 `oxlint-tsgolint` is installed, and always passes `--deny-warnings` and
 `--report-unused-disable-directives-severity=error`. A local
 `oxlint.config.*` or `.oxlintrc.json` is layered on top of the preset. Other
@@ -88,13 +88,13 @@ every scope. `init --hook` writes the Claude Code settings:
 
 ### contrast
 
-Joins a palette with `@hmziq/brand-core/system.css` and measures every
+Joins a palette with `@hmziqrs/brand-core/system.css` and measures every
 contrast pair in light and dark. It fails when a pair is below AA, when the
 palette leaves out a token listed in `paletteTokens`
-(`@hmziq/brand-core/palette`), or when light and dark disagree on a
+(`@hmziqrs/brand-core/palette`), or when light and dark disagree on a
 non-color token. The palette is `--theme <palette.css>` (repeatable), else
 `theme` in `brand.config.ts`, else hmziq's own. Kit status pairs are added
-when `@hmziq/brand-astro` is installed. Needs `@hmziq/brand-core` next to
+when `@hmziqrs/brand-astro` is installed. Needs `@hmziqrs/brand-core` next to
 the checker.
 
 ```sh
@@ -140,7 +140,7 @@ to a `package.json` with a `"brand"` key, and stops at the git root. Paths
 are relative to the config's folder, and unknown keys are errors.
 
 ```ts
-import { defineConfig } from "@hmziq/brand-check";
+import { defineConfig } from "@hmziqrs/brand-check";
 
 export default defineConfig({
   theme: "apps/web/src/styles/palette.css",
@@ -213,8 +213,8 @@ you:
 
 ```ts
 import { defineConfig } from "oxlint";
-import base from "@hmziq/brand-check/oxlint";
-import typeAware from "@hmziq/brand-check/oxlint/type-aware";
+import base from "@hmziqrs/brand-check/oxlint";
+import typeAware from "@hmziqrs/brand-check/oxlint/type-aware";
 
 export default defineConfig({ extends: [base, typeAware] });
 ```
@@ -223,10 +223,10 @@ The tsconfig overlay sets no `module`, `target`, `lib` or `jsx`, so it
 goes after the framework's own base:
 
 ```json
-{ "extends": ["astro/tsconfigs/strict", "@hmziq/brand-check/tsconfig.strict.json"] }
+{ "extends": ["astro/tsconfigs/strict", "@hmziqrs/brand-check/tsconfig.strict.json"] }
 ```
 
-Versioned with `@hmziq/brand-core`, `@hmziq/brand-astro` and
-`@hmziq/brand-svelte` as one fixed group.
+Versioned with `@hmziqrs/brand-core`, `@hmziqrs/brand-astro` and
+`@hmziqrs/brand-svelte` as one fixed group.
 
 Free for personal projects with a visible credit. Commercial use, or no credit, needs a paid license. See [LICENSE](./LICENSE).

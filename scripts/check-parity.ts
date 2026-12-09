@@ -175,7 +175,7 @@ function checkTwinProps(piece: Piece, props: string): void {
   ];
   for (const [kit, path] of twins) {
     const src = existsSync(path) ? readFileSync(path, "utf8") : "";
-    if (!new RegExp(`\\b${props}\\b`).test(src) || !src.includes("@hmziq/brand-core/props")) problems.push(`${piece.name}: ${kit} twin does not use ${props} from @hmziq/brand-core/props`);
+    if (!new RegExp(`\\b${props}\\b`).test(src) || !src.includes("@hmziqrs/brand-core/props")) problems.push(`${piece.name}: ${kit} twin does not use ${props} from @hmziqrs/brand-core/props`);
   }
 }
 
@@ -184,7 +184,7 @@ const isStock = (piece: Piece): boolean => piece.svelteFile.startsWith("ui/") &&
 function checkProps(piece: Piece, propsSource: string): void {
   const both = piece.svelteItem !== NOT_YET && piece.astroItem !== NOT_YET;
   if (piece.props === undefined) {
-    if (both && !isStock(piece)) problems.push(`${piece.name}: a piece in both kits needs a shared props type in @hmziq/brand-core/props ("props" in the roster)`);
+    if (both && !isStock(piece)) problems.push(`${piece.name}: a piece in both kits needs a shared props type in @hmziqrs/brand-core/props ("props" in the roster)`);
     return;
   }
   if (!both) problems.push(`${piece.name}: a props contract needs both twins`);
@@ -263,7 +263,7 @@ function checkSpec(spec: string, where: string, dir: string): void {
     problems.push(`${where}: imports "${spec}"; use "#brand/<path with extension>" (bun scripts/codemods/brand-imports.ts --root ${dir})`);
     return;
   }
-  const kit = spec.startsWith("#brand/") || (spec.startsWith("@hmziq/brand-astro/") && !spec.startsWith("@hmziq/brand-astro/integration"));
+  const kit = spec.startsWith("#brand/") || (spec.startsWith("@hmziqrs/brand-astro/") && !spec.startsWith("@hmziqrs/brand-astro/integration"));
   const last = spec.replace(/\?.*$/, "").split("/").pop() ?? "";
   if (kit && !/\.[a-z0-9]+$/i.test(last)) problems.push(`${where}: imports "${spec}" without a file extension`);
 }

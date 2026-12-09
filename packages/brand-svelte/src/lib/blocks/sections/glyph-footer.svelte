@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import { brandSite } from "$brand/site.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
@@ -9,8 +9,8 @@
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
 	import { footerCredit, footerLabel } from "$brand/components/footer-ui.js";
-	import { socialLabel } from "@hmziq/brand-core/social";
-	import type { GlyphFooterProps } from "@hmziq/brand-core/props";
+	import { socialLabel } from "@hmziqrs/brand-core/social";
+	import type { GlyphFooterProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		site,

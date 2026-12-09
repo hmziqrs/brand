@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { PersonLink } from "@hmziq/brand-core/data";
+	import type { PersonLink } from "@hmziqrs/brand-core/data";
 	export type { PersonLink };
 </script>
 
@@ -8,7 +8,7 @@
 	import { Avatar, AvatarFallback, AvatarImage } from "$brand/ui/avatar/index.js";
 	import BrandIcon from "./brand-icon.svelte";
 
-	import type { PersonCardProps } from "@hmziq/brand-core/props";
+	import type { PersonCardProps } from "@hmziqrs/brand-core/props";
 
 	let { name, role, bio, src, links = [], variant = "card", class: className }: PersonCardProps & { class?: string } = $props();
 

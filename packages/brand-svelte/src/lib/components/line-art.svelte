@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import { followLineArt, lineArt, lineArtStroke } from "@hmziq/brand-core/motion/line-art";
-	import type { LineArtProps } from "@hmziq/brand-core/props";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+	import { followLineArt, lineArt, lineArtStroke } from "@hmziqrs/brand-core/motion/line-art";
+	import type { LineArtProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		kind,

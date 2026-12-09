@@ -13,7 +13,7 @@
 	import BulkActionBar from './bulk-action-bar.svelte'
 	import FilterChip from './filter-chip.svelte'
 	import SortMenu from './sort-menu.svelte'
-	import { listHref, type ListState } from '@hmziq/brand-core/app/list-params'
+	import { listHref, type ListState } from '@hmziqrs/brand-core/app/list-params'
 	import { Button } from '$brand/ui/button/index.js'
 
 	const roles = [

@@ -20,7 +20,7 @@
 <script lang="ts">
 	import { Command, Dialog } from "bits-ui";
 	import CornerDownLeft from "@lucide/svelte/icons/corner-down-left";
-	import type { CommandPaletteProps } from "@hmziq/brand-core/props";
+	import type { CommandPaletteProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { Kbd } from "$brand/ui/kbd/index.js";
 	import Glass from "./glass.svelte";

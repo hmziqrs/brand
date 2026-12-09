@@ -2,8 +2,8 @@
 	import { Tabs } from "bits-ui";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
-	import type { LineTab } from "@hmziq/brand-core/data";
-	import type { LineTabsProps } from "@hmziq/brand-core/props";
+	import type { LineTab } from "@hmziqrs/brand-core/data";
+	import type { LineTabsProps } from "@hmziqrs/brand-core/props";
 
 	let { tabs, value = $bindable(tabs[0]?.value ?? ""), label, class: className }: Omit<LineTabsProps, "tabs"> & { tabs: (LineTab & { content: Snippet })[]; class?: string } = $props();
 </script>

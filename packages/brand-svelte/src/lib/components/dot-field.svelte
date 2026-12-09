@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { DotFieldProps } from "@hmziq/brand-core/props";
+	import type { DotFieldProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
-	import { mountDotField } from "@hmziq/brand-core/motion/dot-field";
+	import { mountDotField } from "@hmziqrs/brand-core/motion/dot-field";
 
 	let {
 		gap = 22,

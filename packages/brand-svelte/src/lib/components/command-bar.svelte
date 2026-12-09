@@ -2,7 +2,7 @@
 	import { cn } from "$brand/utils.js";
 	import Command from "./command.svelte";
 	import CopyButton from "./copy-button.svelte";
-	import type { CommandBarProps } from "@hmziq/brand-core/props";
+	import type { CommandBarProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		command,

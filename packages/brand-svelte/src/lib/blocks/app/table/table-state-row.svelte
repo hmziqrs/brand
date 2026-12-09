@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Row } from "$brand/ui/table/index.js";
 	import { cn } from "$brand/utils.js";
-	import type { TableStateRowProps } from "@hmziq/brand-core/props";
+	import type { TableStateRowProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		colSpan,

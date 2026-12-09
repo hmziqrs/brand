@@ -50,13 +50,13 @@ const pages = (stem: string, rules: readonly HtmlRule[]): Example[] =>
   ["failing", "passing"].map((state): Example => ({ kind: "html", file: `${stem}-${state}.html`, rules }));
 
 const conventions = [
-  { name: "page lifecycle", pattern: /addEventListener\(\s*["'`]astro:page-load/, applies: (file: string) => file !== "packages/brand-core/src/page.ts", fix: "wire elements with onPage / mountEach from @hmziq/brand-core/page" },
+  { name: "page lifecycle", pattern: /addEventListener\(\s*["'`]astro:page-load/, applies: (file: string) => file !== "packages/brand-core/src/page.ts", fix: "wire elements with onPage / mountEach from @hmziqrs/brand-core/page" },
   { name: "color module", pattern: /^\s*import\s/, applies: (file: string) => file === "packages/brand-core/src/color.ts", fix: "color.ts is a leaf module: keep it free of imports" },
   {
     name: "theme runtime",
     pattern: /localStorage\.(?:get|set|remove)Item\(\s*["'`]theme["'`]|classList\.(?:add|remove|toggle)\(\s*["'`]dark["'`]/,
     applies: (file: string) => file !== "packages/brand-core/src/theme.ts",
-    fix: "use ThemeInit / ThemeToggle, or getTheme / setTheme from @hmziq/brand-core/theme",
+    fix: "use ThemeInit / ThemeToggle, or getTheme / setTheme from @hmziqrs/brand-core/theme",
   },
 ];
 const source = /^(packages|boilerplates|apps)\/[^/]+\/src\/.+\.(ts|js|mjs|svelte|astro|html)$/;

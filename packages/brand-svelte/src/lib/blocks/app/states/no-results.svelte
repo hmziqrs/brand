@@ -3,7 +3,7 @@
 	import SearchX from "@lucide/svelte/icons/search-x";
 	import { Button } from "$brand/ui/button/index.js";
 	import EmptyState from "./empty-state.svelte";
-	import type { NoResultsProps } from "@hmziq/brand-core/props";
+	import type { NoResultsProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		query = "",

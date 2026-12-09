@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import type { DragWindowProps } from "@hmziq/brand-core/props";
+	import type { DragWindowProps } from "@hmziqrs/brand-core/props";
 	import Move from "@lucide/svelte/icons/move";
-	import { dragClamp, dragRoom } from "@hmziq/brand-core/changelog";
+	import { dragClamp, dragRoom } from "@hmziqrs/brand-core/changelog";
 	import { cn } from "$brand/utils.js";
 	import Glass from "./glass.svelte";
 

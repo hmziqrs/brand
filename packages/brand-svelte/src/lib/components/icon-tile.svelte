@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { softTone } from "@hmziq/brand-core/tones";
-	import type { IconTileProps } from "@hmziq/brand-core/props";
+	import { softTone } from "@hmziqrs/brand-core/tones";
+	import type { IconTileProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		tone,

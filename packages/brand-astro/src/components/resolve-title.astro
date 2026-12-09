@@ -1,8 +1,8 @@
 ---
-import "@hmziq/brand-core/resolve-title.css";
-import type { ResolveTitleProps } from "@hmziq/brand-core/props";
+import "@hmziqrs/brand-core/resolve-title.css";
+import type { ResolveTitleProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
-import { titleWords } from "@hmziq/brand-core/motion/resolve-title";
+import { titleWords } from "@hmziqrs/brand-core/motion/resolve-title";
 
 interface Props extends ResolveTitleProps {
   class?: string;
@@ -15,8 +15,8 @@ const words = titleWords(text);
 <Tag data-slot="resolve-title" aria-label={text} data-wait class={cn(className)}>{words.map((w, wi) => (<>{wi > 0 && " "}<span aria-hidden="true" class="inline-block whitespace-nowrap">{w.map((l) => <span data-ch class="inline-block" style={`--i: ${l.i}; --o: ${l.off}; --d: ${Math.abs(l.off)};`}>{l.c}</span>)}</span></>))}</Tag>
 
 <script>
-  import { glowTitle, revealTitle } from "@hmziq/brand-core/motion/resolve-title";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { glowTitle, revealTitle } from "@hmziqrs/brand-core/motion/resolve-title";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='resolve-title']", (root) => {
     const stopReveal = revealTitle(root, () => root.removeAttribute("data-wait"));

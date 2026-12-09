@@ -2,7 +2,7 @@
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
 	import * as Table from "$brand/ui/table/index.js";
-	import type { DataTableProps } from "@hmziq/brand-core/props";
+	import type { DataTableProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		columns,

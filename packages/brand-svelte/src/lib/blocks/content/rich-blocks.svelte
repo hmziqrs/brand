@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { type } from '@hmziq/brand-core/recipes';
-	import type { RichBlocksProps } from '@hmziq/brand-core/props';
+	import { type } from '@hmziqrs/brand-core/recipes';
+	import type { RichBlocksProps } from '@hmziqrs/brand-core/props';
 	import { cn } from '$brand/utils.js';
 	import Marker from '$brand/components/marker.svelte';
 	import CodeBlock from '$brand/components/code-block.svelte';

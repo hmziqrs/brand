@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { HTMLImgAttributes } from "svelte/elements";
-	import type { ThemedImageProps } from "@hmziq/brand-core/props";
+	import type { ThemedImageProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 

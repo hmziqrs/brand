@@ -47,7 +47,7 @@
 
 <Story name="Copy field" asChild>
 	<div class="flex w-80 items-center gap-2 rounded-control border bg-card p-2 pl-3">
-		<code class="min-w-0 flex-1 truncate font-mono text-sm">bun add @hmziq/brand</code>
+		<code class="min-w-0 flex-1 truncate font-mono text-sm">bun add @hmziqrs/brand</code>
 		<Button size="sm" variant={copied ? "default" : "outline"} onclick={() => (copied = true)}>
 			{#if copied}<Check class="lucide" />Copied{:else}<Copy class="lucide" />Copy{/if}
 		</Button>

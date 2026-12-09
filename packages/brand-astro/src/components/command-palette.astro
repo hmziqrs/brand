@@ -1,6 +1,6 @@
 ---
-import type { CommandPaletteAction, CommandPaletteItem } from "@hmziq/brand-core/data";
-import type { CommandPaletteProps } from "@hmziq/brand-core/props";
+import type { CommandPaletteAction, CommandPaletteItem } from "@hmziqrs/brand-core/data";
+import type { CommandPaletteProps } from "@hmziqrs/brand-core/props";
 import { CornerDownLeft } from "@lucide/astro";
 import { cn, type AstroPiece } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
@@ -183,8 +183,8 @@ const uid = `command-palette-${Math.random().toString(36).slice(2, 8)}`;
 </Host>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
-  import { computeCommandScore } from "@hmziq/brand-core/command-score";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { computeCommandScore } from "@hmziqrs/brand-core/command-score";
 
   type Action = { label: string; shortcut?: string[]; href?: string };
 

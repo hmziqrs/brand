@@ -9,8 +9,8 @@
 	import FooterColumns from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
-	import { socialLabel } from "@hmziq/brand-core/social";
-	import type { DotFooterProps } from "@hmziq/brand-core/props";
+	import { socialLabel } from "@hmziqrs/brand-core/social";
+	import type { DotFooterProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		site,

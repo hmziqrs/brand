@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";
+	import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
 	import RingCircles from "./ring-circles.svelte";
-	import "@hmziq/brand-core/rings.css";
-	import type { CornerRingsProps } from "@hmziq/brand-core/props";
+	import "@hmziqrs/brand-core/rings.css";
+	import type { CornerRingsProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		seed,

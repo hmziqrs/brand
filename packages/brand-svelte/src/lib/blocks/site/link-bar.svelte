@@ -2,7 +2,7 @@
 	import { cn } from "$brand/utils.js";
 	import { brandStrings } from "$brand/site.js";
 	import CopyButton from "$brand/components/copy-button.svelte";
-	import type { LinkBarProps } from "@hmziq/brand-core/props";
+	import type { LinkBarProps } from "@hmziqrs/brand-core/props";
 
 	let { url, label = brandStrings().share.copy, class: className }: LinkBarProps & { class?: string } = $props();
 </script>

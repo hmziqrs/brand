@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import ShellParts from "./shell-parts.svelte";
-	import type { TerminalLineProps } from "@hmziq/brand-core/props";
+	import type { TerminalLineProps } from "@hmziqrs/brand-core/props";
 
 	let { line, wrap = false }: TerminalLineProps = $props();
 

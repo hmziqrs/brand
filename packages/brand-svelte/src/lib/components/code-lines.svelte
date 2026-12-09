@@ -2,7 +2,7 @@
 	import { cn } from "$brand/utils.js";
 	import { tokenize } from "./code-tokenize.js";
 	import CodeTokens from "./code-tokens.svelte";
-	import type { CodeLinesProps } from "@hmziq/brand-core/props";
+	import type { CodeLinesProps } from "@hmziqrs/brand-core/props";
 
 	let { code, lang = "rust", class: className }: CodeLinesProps & { class?: string } = $props();
 

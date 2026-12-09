@@ -11,7 +11,7 @@
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import ExperienceRail from "$brand/components/experience-rail.svelte";
 	import type { AboutEssayData } from "./company-types.js";
-	import type { AboutEssayProps } from "@hmziq/brand-core/props";
+	import type { AboutEssayProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		data,

@@ -8,5 +8,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  external: ["astro", "astro/*", "@hmziq/brand-core", "@hmziq/brand-core/*", "@tailwindcss/vite", "@astrojs/markdown-remark"],
+  external: ["astro", "astro/*", "@hmziqrs/brand-core", "@hmziqrs/brand-core/*", "@tailwindcss/vite", "@astrojs/markdown-remark"],
 });

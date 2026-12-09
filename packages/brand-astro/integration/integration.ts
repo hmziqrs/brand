@@ -1,7 +1,7 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { brandTextures } from "@hmziq/brand-core/vite";
+import { brandTextures } from "@hmziqrs/brand-core/vite";
 import { checkBuiltHtml } from "./check.ts";
 import { iconRouteFile, injectIconRoutes, resolveIcons } from "./icons.ts";
 import { loadSite } from "./load-site.ts";
@@ -15,14 +15,14 @@ import { copyTextures } from "./textures.ts";
 import { siteEnvFallback, siteEnvFile, virtualPlugin } from "./virtual.ts";
 import type { BrandHookContexts, BrandOptions, ConfigUpdate, VitePluginOption } from "./types.ts";
 import type { AstroConfig, AstroIntegration, AstroIntegrationLogger } from "astro";
-import type { Site } from "@hmziq/brand-core/site";
+import type { Site } from "@hmziqrs/brand-core/site";
 import type { SourcesState } from "./sources.ts";
-import type { ResolvedIcons } from "@hmziq/brand-core/vite";
+import type { ResolvedIcons } from "@hmziqrs/brand-core/vite";
 
-const NAME = "@hmziq/brand-astro";
+const NAME = "@hmziqrs/brand-astro";
 type BrandLogger = AstroIntegrationLogger;
 type InjectRoute = (route: { pattern: string; entrypoint: string | URL; prerender?: boolean }) => void;
-const LIBRARIES = ["@hmziq/brand-core", "@hmziq/brand-astro"];
+const LIBRARIES = ["@hmziqrs/brand-core", "@hmziqrs/brand-astro"];
 
 const sameBase = (base: string | undefined) => `/${(base ?? "/").replace(/^\/+|\/+$/g, "")}`.replace(/^\/$/, "/");
 

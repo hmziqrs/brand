@@ -1,4 +1,4 @@
-import { defineSite } from "@hmziq/brand-core/site";
+import { defineSite } from "@hmziqrs/brand-core/site";
 
 export default defineSite({
   id: "example",

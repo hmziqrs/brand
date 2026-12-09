@@ -2,7 +2,7 @@
 	import Plus from "@lucide/svelte/icons/plus";
 	import X from "@lucide/svelte/icons/x";
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { FilterChipProps } from "@hmziq/brand-core/props";
+	import type { FilterChipProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 
 	let {

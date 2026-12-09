@@ -1,4 +1,4 @@
-import type { Tone } from "@hmziq/brand-core/tones";
+import type { Tone } from "@hmziqrs/brand-core/tones";
 import type { PostItem, PostSection } from "./types.js";
 
 export const blogTopics = ["Engineering", "Projects", "Notes"];

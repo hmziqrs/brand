@@ -18,7 +18,7 @@ type Request = { method?: string; url?: string };
 type Response = { writeHead(status: number, headers?: Record<string, string>): unknown; end(data?: Uint8Array | string): unknown };
 
 function stripCore(json: ServedItem | ServedItem[]): ServedItem | ServedItem[] {
-  const strip = (deps: string[] | undefined): string[] | undefined => deps?.filter((d) => !d.startsWith("@hmziq/brand-core@"));
+  const strip = (deps: string[] | undefined): string[] | undefined => deps?.filter((d) => !d.startsWith("@hmziqrs/brand-core@"));
   if (Array.isArray(json)) for (const item of json) item.dependencies = strip(item.dependencies);
   else json.dependencies = strip(json.dependencies);
   return json;

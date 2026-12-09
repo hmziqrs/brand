@@ -7,7 +7,7 @@
 	import Video from "@lucide/svelte/icons/video";
 	import { siApple, siGooglecalendar } from "simple-icons";
 	import { cn } from "$brand/utils.js";
-	import { hash } from "@hmziq/brand-core/motion/rings";
+	import { hash } from "@hmziqrs/brand-core/motion/rings";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Person from "$brand/blocks/saas/person.svelte";
 	import { Button } from "$brand/ui/button/index.js";

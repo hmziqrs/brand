@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { mountDiagonalHatch, type HatchOptions } from "@hmziq/brand-core/motion/diagonal-hatch";
-	import type { DiagonalHatchProps } from "@hmziq/brand-core/props";
+	import { mountDiagonalHatch, type HatchOptions } from "@hmziqrs/brand-core/motion/diagonal-hatch";
+	import type { DiagonalHatchProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		variant = "corner",

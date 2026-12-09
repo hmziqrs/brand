@@ -22,7 +22,7 @@
 	import EmptyState from '../states/empty-state.svelte'
 	import NoResults from '../states/no-results.svelte'
 	import Users from '@lucide/svelte/icons/users'
-	import { members } from '@hmziq/brand-core/app/demo-data'
+	import { members } from '@hmziqrs/brand-core/app/demo-data'
 
 	const page = members.slice(0, 5)
 	let sort = $state<false | 'asc' | 'desc'>('asc')

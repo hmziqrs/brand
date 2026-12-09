@@ -1,8 +1,8 @@
 <script module lang="ts">
 	import { defineMeta } from "@storybook/addon-svelte-csf";
 	import ShaderMaterial from "./shader-material.svelte";
-	import { shaderPng } from "@hmziq/brand-core/shaders/posters";
-	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
+	import { shaderPng } from "@hmziqrs/brand-core/shaders/posters";
+	import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 
 	const { Story } = defineMeta({
 		title: "Custom/Shaders",

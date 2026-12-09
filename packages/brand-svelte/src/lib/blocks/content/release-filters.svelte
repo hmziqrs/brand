@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { fill } from "@hmziq/brand-core/strings";
+	import { fill } from "@hmziqrs/brand-core/strings";
 	import { brandStrings } from "$brand/site.js";
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
-	import { kindsOf } from "@hmziq/brand-core/changelog";
+	import { kindsOf } from "@hmziqrs/brand-core/changelog";
 	import { cn } from "$brand/utils.js";
 	import SearchBox from "$brand/blocks/site/search-box.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
 	import { kindTone } from "./types.js";
-	import type { ReleaseFiltersProps } from "@hmziq/brand-core/props";
+	import type { ReleaseFiltersProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 

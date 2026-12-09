@@ -1,5 +1,5 @@
-import { changeSegments, shortLine, type ChangeSegment } from "@hmziq/brand-core/changelog";
-import { fill } from "@hmziq/brand-core/strings";
+import { changeSegments, shortLine, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
+import { fill } from "@hmziqrs/brand-core/strings";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

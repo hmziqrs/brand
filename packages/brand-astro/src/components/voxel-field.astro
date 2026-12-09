@@ -1,5 +1,5 @@
 ---
-import type { VoxelFieldProps } from "@hmziq/brand-core/props";
+import type { VoxelFieldProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
 interface Props extends VoxelFieldProps {
@@ -14,8 +14,8 @@ const { size = 22, reach = 115, lift = 58, quiet = false, class: className } = A
 </div>
 
 <script>
-  import { mountVoxelField } from "@hmziq/brand-core/motion/voxel-field";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountVoxelField } from "@hmziqrs/brand-core/motion/voxel-field";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='voxel-field']", (root) => {
     const canvas = root.querySelector("canvas");

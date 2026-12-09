@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { focusRing } from "@hmziq/brand-core/recipes";
+	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import type { Snippet } from "svelte";
-	import type { OutlineCardProps } from "@hmziq/brand-core/props";
+	import type { OutlineCardProps } from "@hmziqrs/brand-core/props";
 
 	let { href, class: className, children, ...rest }: OutlineCardProps & { class?: string; children?: Snippet } & Record<string, unknown> = $props();
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { SignUpFormProps } from "@hmziq/brand-core/props";
+	import type { SignUpFormProps } from "@hmziqrs/brand-core/props";
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Marker from "$brand/components/marker.svelte";
 	import Notice from "$brand/components/notice.svelte";

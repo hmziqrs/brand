@@ -4,7 +4,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 	import { untrack, type Snippet } from "svelte";
-	import type { SettingRowProps } from "@hmziq/brand-core/props";
+	import type { SettingRowProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		label,

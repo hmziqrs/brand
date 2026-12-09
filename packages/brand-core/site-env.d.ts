@@ -1,5 +1,5 @@
 declare module "virtual:hmziq/site" {
-  export const site: import("@hmziq/brand-core/site").Site
+  export const site: import("@hmziqrs/brand-core/site").Site
   export const icons: { light: boolean } | false
   export const version: string
 }

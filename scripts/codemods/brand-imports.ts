@@ -15,8 +15,8 @@ const src = resolve(flag("src") ?? resolve(repo, "packages/brand-astro/src"));
 const to = (flag("to") ?? "#brand").replace(/\/+$/, "");
 const dry = args.includes("--dry");
 
-if (to !== "#brand" && to !== "@hmziq/brand-astro") {
-  console.error(`--to must be "#brand" or "@hmziq/brand-astro", got "${to}"`);
+if (to !== "#brand" && to !== "@hmziqrs/brand-astro") {
+  console.error(`--to must be "#brand" or "@hmziqrs/brand-astro", got "${to}"`);
   process.exit(1);
 }
 

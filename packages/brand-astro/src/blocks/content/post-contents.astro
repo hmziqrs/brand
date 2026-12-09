@@ -1,10 +1,10 @@
 ---
 import { List } from "@lucide/astro";
-import * as recipes from "@hmziq/brand-core/recipes";
+import * as recipes from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
-import type { PostContentsProps } from "@hmziq/brand-core/props";
+import type { PostContentsProps } from "@hmziqrs/brand-core/props";
 import Toc from "#brand/components/toc.astro";
 
 type Props = Root<"nav", PostContentsProps>;
@@ -126,8 +126,8 @@ const ring = 2 * Math.PI * 20;
 }
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
-  import { scrollSpy } from "@hmziq/brand-core/scroll-spy";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { scrollSpy } from "@hmziqrs/brand-core/scroll-spy";
 
   mountEach<HTMLElement>("[data-slot='post-contents']", (root) => {
     const links = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];

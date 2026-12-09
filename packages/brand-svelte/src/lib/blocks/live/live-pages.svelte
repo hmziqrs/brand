@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { livePageLinks, livePageCompositions as compositions, livePageTitles as titles, livePageCarouselTiles as carouselTiles, type LivePageVariant, type LivePageLink } from "@hmziq/brand-core/live-pages";
-  import { liveTileSnapshot, type LiveTileSnapshot } from "@hmziq/brand-core/live";
+  import { livePageLinks, livePageCompositions as compositions, livePageTitles as titles, livePageCarouselTiles as carouselTiles, type LivePageVariant, type LivePageLink } from "@hmziqrs/brand-core/live-pages";
+  import { liveTileSnapshot, type LiveTileSnapshot } from "@hmziqrs/brand-core/live";
   import Container from "$brand/blocks/site/container.svelte";
   import Wordmark from "$brand/components/wordmark.svelte";
   import { brandSite } from "$brand/site.js";

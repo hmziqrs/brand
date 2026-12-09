@@ -16,8 +16,8 @@
 	import {
 		fakeRequest,
 		type MemberRole,
-	} from '@hmziq/brand-core/app/demo-data';
-	import { relativeDate } from '@hmziq/brand-core/app/format';
+	} from '@hmziqrs/brand-core/app/demo-data';
+	import { relativeDate } from '@hmziqrs/brand-core/app/format';
 	import { memberById, removeMembers as removeFromRoster, restore as restoreRoster } from '#lib/app/roster.svelte.js';
 	import { toast } from 'svelte-sonner';
 	import type { FormResult } from '#lib/settings-form.svelte.js';

@@ -1,5 +1,5 @@
-import { heroPicture, motionPeriod } from "@hmziq/brand-core/motion/frame"
-import { motionDefaults, ringPresets, type RingMotion, type RingPreset } from "@hmziq/brand-core/motion/rings"
+import { heroPicture, motionPeriod } from "@hmziqrs/brand-core/motion/frame"
+import { motionDefaults, ringPresets, type RingMotion, type RingPreset } from "@hmziqrs/brand-core/motion/rings"
 
 export const loopSeed = "hmziq"
 

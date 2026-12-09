@@ -7,7 +7,7 @@
 	import PricingCard from "./pricing-card.svelte";
 	import PricingCompare from "./pricing-compare.svelte";
 	import FaqSection from "./faq-section.svelte";
-	import type { PricingPageProps } from "@hmziq/brand-core/props";
+	import type { PricingPageProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		hero,

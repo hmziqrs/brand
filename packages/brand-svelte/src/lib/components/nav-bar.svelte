@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { Component } from "svelte";
-	import type { NavChild as CoreNavChild, NavItem } from "@hmziq/brand-core/vocabulary";
+	import type { NavChild as CoreNavChild, NavItem } from "@hmziqrs/brand-core/vocabulary";
 
 	export type NavChild = CoreNavChild & { icon?: Component };
 	/** @deprecated */
@@ -17,9 +17,9 @@
 	import X from "@lucide/svelte/icons/x";
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { siGithub } from "simple-icons";
-	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-	import type { NavBarProps } from "@hmziq/brand-core/props";
-	import { isCurrent } from "@hmziq/brand-core/site";
+	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
+	import type { NavBarProps } from "@hmziqrs/brand-core/props";
+	import { isCurrent } from "@hmziqrs/brand-core/site";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import * as NavigationMenu from "$brand/ui/navigation-menu/index.js";

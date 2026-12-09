@@ -1,7 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { textureFiles, texturesDir, texturesFolder, texturesFor, texturesInText, TEXTURES_PATH } from "@hmziq/brand-core/vite";
+import { textureFiles, texturesDir, texturesFolder, texturesFor, texturesInText, TEXTURES_PATH } from "@hmziqrs/brand-core/vite";
 import type { AstroIntegrationLogger } from "astro";
 
 const MARKUP = new Set([".html", ".css", ".svg", ".xml", ".json", ".webmanifest", ".txt"]);

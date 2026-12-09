@@ -8,7 +8,7 @@
 	import IconTile from "$brand/components/icon-tile.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
-	import type { ErrorStateProps } from "@hmziq/brand-core/props";
+	import type { ErrorStateProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 

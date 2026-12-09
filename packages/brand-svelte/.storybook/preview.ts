@@ -4,8 +4,8 @@ import { addons } from 'storybook/preview-api'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { brandDark } from './brand-theme'
 import '../src/app.css'
-import { defineSite } from '@hmziq/brand-core/site'
-import { hmziq } from '@hmziq/brand-core/presets/hmziq'
+import { defineSite } from '@hmziqrs/brand-core/site'
+import { hmziq } from '@hmziqrs/brand-core/presets/hmziq'
 import { setBrandSite } from '../src/lib/site'
 
 setBrandSite(defineSite({ preset: hmziq, id: 'hmziq', url: 'https://hmziq.rs' }))

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ReleasePictureProps } from "@hmziq/brand-core/props";
+	import type { ReleasePictureProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import Tag from "$brand/components/tag.svelte";

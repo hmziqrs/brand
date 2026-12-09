@@ -3,7 +3,7 @@
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import Minus from "@lucide/svelte/icons/minus";
 	import { cn } from "$brand/utils.js";
-	import type { MetricTrendProps } from "@hmziq/brand-core/props";
+	import type { MetricTrendProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		change,

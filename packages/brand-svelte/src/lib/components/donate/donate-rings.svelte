@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";
+	import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
 
 	let { seed, color = "var(--primary)", class: className }: { seed: string; color?: string; class?: string } = $props();
 

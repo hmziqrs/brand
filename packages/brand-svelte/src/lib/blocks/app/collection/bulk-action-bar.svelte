@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from "svelte";
 	import { cn } from "$brand/utils.js";
-	import type { BulkActionBarProps } from "@hmziq/brand-core/props";
+	import type { BulkActionBarProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		count,

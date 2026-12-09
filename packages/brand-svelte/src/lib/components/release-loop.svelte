@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { ReleaseInstaller, ReleaseStep } from "@hmziq/brand-core/data";
+	import type { ReleaseInstaller, ReleaseStep } from "@hmziqrs/brand-core/data";
 
 	export type { ReleaseInstaller, ReleaseStep };
 
@@ -20,14 +20,14 @@
 </script>
 
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
-	import type { ReleaseLoopProps } from "@hmziq/brand-core/props";
+	import { type } from "@hmziqrs/brand-core/recipes";
+	import type { ReleaseLoopProps } from "@hmziqrs/brand-core/props";
 	import Check from "@lucide/svelte/icons/check";
 	import KeyRound from "@lucide/svelte/icons/key-round";
 	import { siApple, siLinux } from "simple-icons";
 	import { cn } from "$brand/utils.js";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import { advanceLoop, bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth, nearestOnLoop } from "@hmziq/brand-core/motion/release-loop";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+	import { advanceLoop, bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth, nearestOnLoop } from "@hmziqrs/brand-core/motion/release-loop";
 	import BrandIcon from "./brand-icon.svelte";
 
 	let {

@@ -1,2 +1,2 @@
-export type { MetricTrendProps } from "@hmziq/brand-core/props";
+export type { MetricTrendProps } from "@hmziqrs/brand-core/props";
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { hmziqSites as family } from "@hmziq/brand-core/presets/hmziq";
+	import { hmziqSites as family } from "@hmziqrs/brand-core/presets/hmziq";
 	import BandArcs from "$brand/components/band-arcs.svelte";
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import Mark from "$brand/components/mark.svelte";
@@ -7,7 +7,7 @@
 	import RingGauge from "$brand/components/ring-gauge.svelte";
 	import Rings from "$brand/components/rings.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
-	import { SIGNATURE_CLASS } from "@hmziq/brand-core/logo";
+	import { SIGNATURE_CLASS } from "@hmziqrs/brand-core/logo";
 	import * as Card from "$brand/ui/card/index.js";
 	import DocsPage from "./docs-page.svelte";
 	import DocsPreview from "./docs-preview.svelte";

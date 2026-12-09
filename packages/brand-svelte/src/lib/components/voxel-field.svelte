@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { mountVoxelField } from "@hmziq/brand-core/motion/voxel-field";
-	import type { VoxelFieldProps } from "@hmziq/brand-core/props";
+	import { mountVoxelField } from "@hmziqrs/brand-core/motion/voxel-field";
+	import type { VoxelFieldProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		size = 22,

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { fill } from "@hmziq/brand-core/strings";
+	import { fill } from "@hmziqrs/brand-core/strings";
 	import { brandStrings } from "$brand/site.js";
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import { dateLabel, dateTime, narrowReleases } from "@hmziq/brand-core/changelog";
+	import { dateLabel, dateTime, narrowReleases } from "@hmziqrs/brand-core/changelog";
 	import { cn } from "$brand/utils.js";
 	import Section from "$brand/blocks/site/section.svelte";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import BigNumbers from "$brand/blocks/site/big-numbers.svelte";
 	import ButtonLink from "$brand/blocks/site/button-link.svelte";
@@ -15,7 +15,7 @@
 	import ReleasePicture from "./release-picture.svelte";
 	import ReleaseTimeline from "./release-timeline.svelte";
 	import type { SpotState } from "./types.js";
-	import type { ReleaseTimelinePageProps } from "@hmziq/brand-core/props";
+	import type { ReleaseTimelinePageProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 

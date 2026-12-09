@@ -8,7 +8,7 @@
 	import type { Snippet } from "svelte";
 	import type { FormResult } from "$brand/blocks/app/auth/types.js";
 	import { authFieldClass } from "$brand/blocks/app/auth/field-class.js";
-	import type { ConfirmActionProps } from "@hmziq/brand-core/props";
+	import type { ConfirmActionProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		open = $bindable(false),

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import type { BrandIconProps } from "@hmziq/brand-core/props";
+	import type { BrandIconProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		icon,

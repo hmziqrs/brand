@@ -1,13 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import type { WordmarkProps } from "@hmziq/brand-core/props";
+import type { WordmarkProps } from "@hmziqrs/brand-core/props";
 import { cn, mergeStyle, styleText } from "#brand/utils.ts";
-import { WORDMARK_CLASS, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziq/brand-core/logo";
-import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+import { WORDMARK_CLASS, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
+import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
 import LogoLetters from "./logo-letters.astro";
 import LogoSquare from "./logo-square.astro";
-import "@hmziq/brand-core/logo.css";
+import "@hmziqrs/brand-core/logo.css";
 
 interface Props extends Omit<HTMLAttributes<"span">, "style">, WordmarkProps {
   style?: string | Record<string, string>;

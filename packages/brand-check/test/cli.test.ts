@@ -39,10 +39,10 @@ function fixture(links: readonly string[] = []): string {
   counter++;
   const dir = join(root, `case-${counter}`);
   const modules = join(dir, "node_modules");
-  mkdirSync(join(modules, "@hmziq"), { recursive: true });
+  mkdirSync(join(modules, "@hmziqrs"), { recursive: true });
   for (const name of links) {
     const target = name === "brand-check" ? packageRoot : join(repository, "node_modules", name);
-    const link = name === "brand-check" ? join(modules, "@hmziq", name) : join(modules, name);
+    const link = name === "brand-check" ? join(modules, "@hmziqrs", name) : join(modules, name);
     symlinkSync(target, link, "dir");
   }
   write(dir, "package.json", '{"name":"fixture","private":true,"type":"module"}\n');
@@ -107,9 +107,9 @@ describe("init", () => {
     expect(config).toContain('enable: ["comments"]');
     expect(config).toContain('rules: ["colors", "motion", "labels", "scale", "scale-names", "classes", "above-h1"]');
     expect(config).not.toContain('rules: ["colors", "motion", "labels", "scale", "scale-names", "classes", "comments"');
-    expect(read(dir, "oxlint.config.ts")).toContain("@hmziq/brand-check/oxlint/type-aware");
+    expect(read(dir, "oxlint.config.ts")).toContain("@hmziqrs/brand-check/oxlint/type-aware");
     expect(JSON.parse(read(dir, ".oxfmtrc.json")).printWidth).toBe(120);
-    expect(result.output).toContain("@hmziq/brand-check/tsconfig.strict.json");
+    expect(result.output).toContain("@hmziqrs/brand-check/tsconfig.strict.json");
   });
 
   test("UI init without Tailwind leaves the classes rule off", () => {
@@ -214,7 +214,7 @@ describe("lint", () => {
     write(
       dir,
       "oxlint.config.ts",
-      'import { defineConfig } from "oxlint";\nimport base from "@hmziq/brand-check/oxlint";\n\nexport default defineConfig({ extends: [base] });\n',
+      'import { defineConfig } from "oxlint";\nimport base from "@hmziqrs/brand-check/oxlint";\n\nexport default defineConfig({ extends: [base] });\n',
     );
     write(dir, "src/bad.ts", "export const value: any = 1;\n");
     const result = Bun.spawnSync([process.execPath, join(dir, "node_modules/oxlint/bin/oxlint"), "src/bad.ts"], { cwd: dir, stdout: "pipe", stderr: "pipe" });

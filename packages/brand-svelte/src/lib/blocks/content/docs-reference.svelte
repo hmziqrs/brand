@@ -3,7 +3,7 @@
 	import { tick, untrack } from "svelte";
 	import PanelLeft from "@lucide/svelte/icons/panel-left";
 	import Pencil from "@lucide/svelte/icons/pencil";
-	import { fill } from "@hmziq/brand-core/strings";
+	import { fill } from "@hmziqrs/brand-core/strings";
 	import { brandStrings } from "$brand/site.js";
 	import { cn, delegateClicks } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -15,8 +15,8 @@
 	import DocsNav from "./docs-nav.svelte";
 	import DocsBlocks from "./docs-blocks.svelte";
 	import DocsPager from "./docs-pager.svelte";
-	import { docsFollow, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziq/brand-core/docs-reference";
-	import type { DocsReferenceProps } from "@hmziq/brand-core/props";
+	import { docsFollow, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
+	import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		site,

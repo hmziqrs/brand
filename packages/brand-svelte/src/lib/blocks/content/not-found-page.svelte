@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { type } from '@hmziq/brand-core/recipes';
-	import type { NotFoundPageProps } from '@hmziq/brand-core/props';
+	import { type } from '@hmziqrs/brand-core/recipes';
+	import type { NotFoundPageProps } from '@hmziqrs/brand-core/props';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import { cn } from '$brand/utils.js';
 	import { brandSite, brandStrings } from '$brand/site.js';

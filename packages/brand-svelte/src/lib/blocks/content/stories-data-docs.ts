@@ -1,4 +1,4 @@
-import type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziq/brand-core/docs-reference";
+import type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
 
 const page = (key: string, title: string, group: string | null, desc: string, blocks: DocsBlock[]): DocsPageData => ({ key, title, group, desc, blocks });
 const withMeta = (doc: DocsPageData, extra: Partial<DocsPageData>): DocsPageData => ({ ...doc, ...extra });

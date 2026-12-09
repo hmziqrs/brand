@@ -1,6 +1,6 @@
-import type { FaqEntry, FaqPageData, FaqPageIntro } from "@hmziq/brand-core/faq-search";
-import type { LegalDoc } from "@hmziq/brand-core/legal-page";
-import type { NotFoundPageData } from "@hmziq/brand-core/not-found-page";
+import type { FaqEntry, FaqPageData, FaqPageIntro } from "@hmziqrs/brand-core/faq-search";
+import type { LegalDoc } from "@hmziqrs/brand-core/legal-page";
+import type { NotFoundPageData } from "@hmziqrs/brand-core/not-found-page";
 
 const live = 'https://claude-multi.hmziq.xyz';
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
-	import type { ProductWindowProps } from "@hmziq/brand-core/props";
+	import { type } from "@hmziqrs/brand-core/recipes";
+	import type { ProductWindowProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import ShaderMaterial from "./shader-material.svelte";

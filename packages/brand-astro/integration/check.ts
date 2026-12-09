@@ -109,9 +109,9 @@ function summary(findings: readonly Finding[], out: string): string {
 }
 
 export async function checkBuiltHtml({ dir, root, level, logger }: { dir: URL; root: string; level: "warn" | "error"; logger: AstroIntegrationLogger }) {
-  const entry = resolveFrom("@hmziq/brand-check", root);
+  const entry = resolveFrom("@hmziqrs/brand-check", root);
   if (!entry) {
-    logger.info("@hmziq/brand-check is not installed, so built pages were not checked against the brand rules.");
+    logger.info("@hmziqrs/brand-check is not installed, so built pages were not checked against the brand rules.");
     return;
   }
   const brandCheck = (await import(pathToFileURL(entry).href)) as BrandCheck;

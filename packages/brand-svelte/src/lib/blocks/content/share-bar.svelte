@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { fill } from "@hmziq/brand-core/strings";
-	import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms } from "@hmziq/brand-core/social";
-	import { focusRing, type } from "@hmziq/brand-core/recipes";
+	import { fill } from "@hmziqrs/brand-core/strings";
+	import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms } from "@hmziqrs/brand-core/social";
+	import { focusRing, type } from "@hmziqrs/brand-core/recipes";
 	import { brandSite, brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
 	import LinkBar from "$brand/blocks/site/link-bar.svelte";
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import SocialIcon from "$brand/components/social-icon.svelte";
-	import type { ShareBarProps } from "@hmziq/brand-core/props";
+	import type { ShareBarProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 

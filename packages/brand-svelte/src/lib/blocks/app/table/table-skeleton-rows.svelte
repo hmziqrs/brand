@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { Row } from "$brand/ui/table/index.js";
-	import type { TableSkeletonRowsProps } from "@hmziq/brand-core/props";
+	import type { TableSkeletonRowsProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		rows = 5,

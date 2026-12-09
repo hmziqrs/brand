@@ -1,6 +1,6 @@
-import { focusRing, type } from "@hmziq/brand-core/recipes";
-import { platformOf } from "@hmziq/brand-core/social";
-import type { Social } from "@hmziq/brand-core/vocabulary";
+import { focusRing, type } from "@hmziqrs/brand-core/recipes";
+import { platformOf } from "@hmziqrs/brand-core/social";
+import type { Social } from "@hmziqrs/brand-core/vocabulary";
 
 export const footerLabel = type.label;
 

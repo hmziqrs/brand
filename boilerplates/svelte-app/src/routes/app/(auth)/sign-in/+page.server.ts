@@ -1,6 +1,6 @@
 import type { Actions } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
-import { fakeRequest } from '@hmziq/brand-core/app/demo-data';
+import { fakeRequest } from '@hmziqrs/brand-core/app/demo-data';
 import { signInSchema } from '#lib/auth-schemas.js';
 import { invalid } from '#lib/auth-form.svelte.js';
 

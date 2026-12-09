@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ComponentProps, Snippet } from "svelte";
-	import type { SiteLayoutProps } from "@hmziq/brand-core/props";
+	import type { SiteLayoutProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import NavBar from "$brand/components/nav-bar.svelte";

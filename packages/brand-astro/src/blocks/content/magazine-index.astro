@@ -1,7 +1,7 @@
 ---
-import * as recipes from "@hmziq/brand-core/recipes";
-import { fill } from "@hmziq/brand-core/strings";
-import type { MagazineIndexProps } from "@hmziq/brand-core/props";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { fill } from "@hmziqrs/brand-core/strings";
+import type { MagazineIndexProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
@@ -111,7 +111,7 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
 </div>
 
 <script>
-  import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 
   function show(root: HTMLElement, value: string) {
     for (const g of root.querySelectorAll<HTMLElement>("[data-topic-group]")) g.hidden = g.dataset.topicGroup !== value;

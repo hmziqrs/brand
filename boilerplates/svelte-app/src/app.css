@@ -1,6 +1,6 @@
 @import "$brand/styles/kit.css";
 @import "@fontsource-variable/onest";
 @import "@fontsource-variable/jetbrains-mono";
-@import "@hmziq/brand-core/theme.css";
-@source "../node_modules/@hmziq/brand-core/src";
+@import "@hmziqrs/brand-core/theme.css";
+@source "../node_modules/@hmziqrs/brand-core/src";
 @source "../../../packages/brand-svelte/src";

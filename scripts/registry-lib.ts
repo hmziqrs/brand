@@ -198,9 +198,9 @@ export function npmDependencies(externals: Set<string>, versions: Versions): str
   const deps = new Set<string>();
   for (const spec of externals) {
     if (skippable(spec)) continue;
-    if (spec.startsWith("@hmziq/brand-core")) {
-      deps.add(`@hmziq/brand-core@${versions.core}`);
-      if (spec.startsWith("@hmziq/brand-core/motion/scenes") && versions.three) {
+    if (spec.startsWith("@hmziqrs/brand-core")) {
+      deps.add(`@hmziqrs/brand-core@${versions.core}`);
+      if (spec.startsWith("@hmziqrs/brand-core/motion/scenes") && versions.three) {
         deps.add(`three@${versions.three}`);
       }
       continue;

@@ -1,4 +1,4 @@
-import { joinBase, stripBase as stripBaseFrom } from "@hmziq/brand-core/paths";
+import { joinBase, stripBase as stripBaseFrom } from "@hmziqrs/brand-core/paths";
 
 const base = (): string => import.meta.env.BASE_URL ?? "/";
 

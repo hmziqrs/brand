@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { SortableHeadProps } from "@hmziq/brand-core/props";
+	import type { SortableHeadProps } from "@hmziqrs/brand-core/props";
 	import ArrowDown from "@lucide/svelte/icons/arrow-down";
 	import ArrowUp from "@lucide/svelte/icons/arrow-up";
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";

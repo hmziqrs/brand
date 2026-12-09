@@ -1,6 +1,6 @@
 # Changelog
 
-Every release of this app, newest first. The changelog page renders this file with `changelogPage` from `@hmziq/brand-core/changelog`.
+Every release of this app, newest first. The changelog page renders this file with `changelogPage` from `@hmziqrs/brand-core/changelog`.
 
 It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/): a `## [version] - YYYY-MM-DD` heading, an optional title line in italics, then `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed` or `### Security` lists. Collect upcoming changes under `## [Unreleased]`. Start a change that users have to act on with `**Breaking:**` and add a `Migrate:` sub-item.
 

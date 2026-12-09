@@ -3,13 +3,13 @@
 	import * as Breadcrumb from "$brand/ui/breadcrumb/index.js";
 	import * as Sheet from "$brand/ui/sheet/index.js";
 	import MenuIcon from "@lucide/svelte/icons/menu";
-	import { isActive } from "@hmziq/brand-core/app/nav";
+	import { isActive } from "@hmziqrs/brand-core/app/nav";
 	import { cn } from "$brand/utils.js";
 	import ShellNav from "./shell-nav.svelte";
 	import ShellToggle from "./shell-toggle.svelte";
 	import type { Crumb, NavGroup } from "./types.js";
 	import type { Snippet } from "svelte";
-	import type { AppShellProps } from "@hmziq/brand-core/props";
+	import type { AppShellProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		nav,

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { followGlow, glowMask } from "@hmziq/brand-core/motion/wash-glow";
-	import type { WashGlowProps } from "@hmziq/brand-core/props";
+	import { followGlow, glowMask } from "@hmziqrs/brand-core/motion/wash-glow";
+	import type { WashGlowProps } from "@hmziqrs/brand-core/props";
 	import ShaderMaterial from "./shader-material.svelte";
 
 	let {

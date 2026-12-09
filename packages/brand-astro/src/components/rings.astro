@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn, mergeStyle } from "#brand/utils.ts";
-import { arcs, hash, ringMoves, ringPresets, rng } from "@hmziq/brand-core/motion/rings";
-import type { RingsProps } from "@hmziq/brand-core/props";
+import { arcs, hash, ringMoves, ringPresets, rng } from "@hmziqrs/brand-core/motion/rings";
+import type { RingsProps } from "@hmziqrs/brand-core/props";
 import RingCircles from "./ring-circles.astro";
-import "@hmziq/brand-core/rings.css";
+import "@hmziqrs/brand-core/rings.css";
 
 type Props = RingsProps & Omit<HTMLAttributes<"svg">, "children" | "style" | keyof RingsProps> & {
   style?: string | Record<string, string>;

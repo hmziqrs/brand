@@ -4,9 +4,9 @@
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
 	import { Button } from "$brand/ui/button/index.js";
-	import { canRunScenes } from "@hmziq/brand-core/motion/scenes/support";
-	import type { SceneHandle, SceneOptions } from "@hmziq/brand-core/motion/scenes";
-	import type { SceneProps } from "@hmziq/brand-core/props";
+	import { canRunScenes } from "@hmziqrs/brand-core/motion/scenes/support";
+	import type { SceneHandle, SceneOptions } from "@hmziqrs/brand-core/motion/scenes";
+	import type { SceneProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		kind,
@@ -35,7 +35,7 @@
 		const mountSeed = seed;
 		const mountStill = still;
 		let cancelled = false;
-		import("@hmziq/brand-core/motion/scenes")
+		import("@hmziqrs/brand-core/motion/scenes")
 			.then(({ mountScene }) => {
 				if (cancelled) return;
 				const mounted = mountScene(element, mountKind, { seed: mountSeed, still: mountStill, settings: latest });

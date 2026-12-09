@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
-import brand from "@hmziq/brand-astro/integration";
+import brand from "@hmziqrs/brand-astro/integration";
 
 export default defineConfig({
   site: "https://brand.hmziq.rs",

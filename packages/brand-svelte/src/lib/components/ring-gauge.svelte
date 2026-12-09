@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import type { RingGaugeProps } from "@hmziq/brand-core/props";
+	import type { RingGaugeProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		value,

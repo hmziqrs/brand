@@ -1,7 +1,7 @@
 <script lang="ts">
-	import paletteCss from "@hmziq/brand-core/palette.css?raw";
-	import systemCss from "@hmziq/brand-core/system.css?raw";
-	import { color, hues, hueUses, measure, readTheme, toHex, type Mode } from "@hmziq/brand-core/color";
+	import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
+	import systemCss from "@hmziqrs/brand-core/system.css?raw";
+	import { color, hues, hueUses, measure, readTheme, toHex, type Mode } from "@hmziqrs/brand-core/color";
 	import Check from "@lucide/svelte/icons/check";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import Tag from "$brand/components/tag.svelte";

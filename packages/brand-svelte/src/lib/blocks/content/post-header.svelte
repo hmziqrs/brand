@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { PostHeaderProps } from "@hmziq/brand-core/props";
-	import * as recipes from "@hmziq/brand-core/recipes";
+	import type { PostHeaderProps } from "@hmziqrs/brand-core/props";
+	import * as recipes from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import Container from "$brand/blocks/site/container.svelte";

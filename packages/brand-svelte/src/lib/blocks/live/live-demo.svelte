@@ -2,7 +2,7 @@
   import LiveWidget from "$brand/components/live-widget.svelte";
   import LiveActivity from "$brand/components/live-activity.svelte";
   import LiveNotification from "$brand/components/live-notification.svelte";
-  import type { LiveDemoProps } from "@hmziq/brand-core/props";
+  import type { LiveDemoProps } from "@hmziqrs/brand-core/props";
   let { kind = "downloads", placement = "widget", autoplay = true }: LiveDemoProps = $props();
 </script>
 

@@ -1,5 +1,5 @@
 ---
-import type { LineTabsProps } from "@hmziq/brand-core/props";
+import type { LineTabsProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 
@@ -52,7 +52,7 @@ const items = tabs.map((t, i) => ({ ...t, tab: `${uid}-tab-${i}`, panel: `${uid}
 </div>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='line-tabs']", (root) => {
     const list = root.querySelector<HTMLElement>("[role='tablist']");

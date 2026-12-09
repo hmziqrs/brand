@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { flip } from "svelte/animate";
 	import { cn } from "$brand/utils.js";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import type { PictureGridProps } from "@hmziq/brand-core/props";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+	import type { PictureGridProps } from "@hmziqrs/brand-core/props";
 	import PictureCard from "./picture-card.svelte";
 
 	let {

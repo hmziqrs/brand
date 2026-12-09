@@ -1,5 +1,5 @@
 {
-  "name": "@hmziq/brand-check",
+  "name": "@hmziqrs/brand-check",
   "version": "0.1.0",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand rules as a check: theme colors only, no movement on hover, no mono or tracked uppercase labels, nothing above a page's h1. Runs on source files and on built HTML.",
@@ -59,18 +59,18 @@
     "picomatch": "^4.0.2"
   },
   "devDependencies": {
-    "@hmziq/brand-core": "workspace:*",
+    "@hmziqrs/brand-core": "workspace:*",
     "@types/picomatch": "^4.0.0",
     "tsup": "8.5.1"
   },
   "peerDependencies": {
-    "@hmziq/brand-core": "workspace:^",
+    "@hmziqrs/brand-core": "workspace:^",
     "oxfmt": ">=0.82.0",
     "oxlint": ">=1.85.0",
     "oxlint-tsgolint": ">=7.0.2009"
   },
   "peerDependenciesMeta": {
-    "@hmziq/brand-core": {
+    "@hmziqrs/brand-core": {
       "optional": true
     },
     "oxfmt": {

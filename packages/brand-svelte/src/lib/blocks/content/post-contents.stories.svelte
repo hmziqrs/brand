@@ -6,7 +6,7 @@
 </script>
 
 <script lang="ts">
-	import { slug } from '@hmziq/brand-core/scroll-spy'
+	import { slug } from '@hmziqrs/brand-core/scroll-spy'
 	import { headings } from './stories-data.js'
 
 	const items = headings.map((h) => ({ id: slug(h), label: h }))

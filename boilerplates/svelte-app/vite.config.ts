@@ -29,7 +29,7 @@ const markdown = mdsvex({
 
 export default defineConfig({
 	server: { fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))] } },
-	ssr: { noExternal: ['bits-ui', 'svelte-sonner', 'mode-watcher', '@hmziq/brand-core'] },
+	ssr: { noExternal: ['bits-ui', 'svelte-sonner', 'mode-watcher', '@hmziqrs/brand-core'] },
 	plugins: [
 		tailwindcss(),
 		sveltekit({

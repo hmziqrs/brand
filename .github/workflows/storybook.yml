@@ -37,7 +37,7 @@ jobs:
       - run: bun run registry:build
       # Assemble the Pages site: the kit's Storybook at the root. It builds
       # with relative asset URLs, so it needs no base path. The registries
-      # and /theme.css join only once @hmziq/brand-core's version is on npm;
+      # and /theme.css join only once @hmziqrs/brand-core's version is on npm;
       # until then the items' core dependency would point at a package that
       # isn't published.
       - name: Assemble the Pages site
@@ -46,11 +46,11 @@ jobs:
           mkdir -p pages
           cp -R packages/brand-svelte/storybook-static/. pages/
           VERSION="$(bun -p "require('./packages/brand-core/package.json').version")"
-          if [ "$VERSION" != "0.0.0" ] && curl -sf "https://registry.npmjs.org/@hmziq%2fbrand-core/$VERSION" >/dev/null; then
+          if [ "$VERSION" != "0.0.0" ] && curl -sf "https://registry.npmjs.org/@hmziqrs%2fbrand-core/$VERSION" >/dev/null; then
             cp -R dist/registries/r/. pages/r/
             cp dist/registries/theme.css pages/theme.css
           else
-            echo "@hmziq/brand-core $VERSION is not on npm yet; the registries are not deployed yet"
+            echo "@hmziqrs/brand-core $VERSION is not on npm yet; the registries are not deployed yet"
           fi
       - uses: actions/upload-pages-artifact@v5
         with:

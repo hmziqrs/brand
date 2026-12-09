@@ -11,11 +11,11 @@
   import ShaderMaterial from "$brand/components/shader-material.svelte";
   import RollingNumber from "$brand/components/rolling-number.svelte";
   import { Button } from "$brand/ui/button/index.js";
-  import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-  import { liveTileSnapshot, liveChartPath, previewPackets, startLiveDemo, playbackLabels, type LiveTileSnapshot, type LivePlayback } from "@hmziq/brand-core/live";
-  import type { LiveWidgetProps } from "@hmziq/brand-core/props";
-  import { type } from "@hmziq/brand-core/recipes";
-  import "@hmziq/brand-core/materials.css";
+  import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
+  import { liveTileSnapshot, liveChartPath, previewPackets, startLiveDemo, playbackLabels, type LiveTileSnapshot, type LivePlayback } from "@hmziqrs/brand-core/live";
+  import type { LiveWidgetProps } from "@hmziqrs/brand-core/props";
+  import { type } from "@hmziqrs/brand-core/recipes";
+  import "@hmziqrs/brand-core/materials.css";
 
   let { snapshot: supplied, kind = "downloads", autoplay = true, presentation = "widget", controls, onupdate, group, class: className }: LiveWidgetProps & {
     controls?: Snippet;

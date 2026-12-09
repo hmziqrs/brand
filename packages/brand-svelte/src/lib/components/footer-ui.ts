@@ -1,4 +1,4 @@
-import { type } from "@hmziq/brand-core/recipes";
+import { type } from "@hmziqrs/brand-core/recipes";
 
 export const footerLabel: string = type.label;
 

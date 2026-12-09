@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import AccentTitle from "$brand/blocks/sections/accent-title.svelte";
 	import type { Snippet } from "svelte";
-	import type { PageIntroProps } from "@hmziq/brand-core/props";
+	import type { PageIntroProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		title,

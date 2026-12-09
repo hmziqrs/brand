@@ -1,7 +1,7 @@
 ---
-import type { FitWordmarkProps } from "@hmziq/brand-core/props";
+import type { FitWordmarkProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
-import { FIT_NAME_CLASS, FIT_PROBE_CLASS, FIT_TRACKING_CLASS } from "@hmziq/brand-core/logo";
+import { FIT_NAME_CLASS, FIT_PROBE_CLASS, FIT_TRACKING_CLASS } from "@hmziqrs/brand-core/logo";
 import Wordmark from "./wordmark.astro";
 
 interface Props extends FitWordmarkProps {
@@ -19,8 +19,8 @@ const { name, max = 360, class: className } = Astro.props;
 </div>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
-  import { onThemeChange } from "@hmziq/brand-core/motion/canvas";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { onThemeChange } from "@hmziqrs/brand-core/motion/canvas";
 
   mountEach<HTMLElement>("[data-slot='fit-wordmark']", (root) => {
     const probe = root.querySelector<HTMLElement>("[data-fit-probe]");

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { iconContentType, webManifest } from "@hmziq/brand-core/icon-pack";
+import { iconContentType, webManifest } from "@hmziqrs/brand-core/icon-pack";
 import { dir, files } from "virtual:hmziq/icons-server";
 import { site } from "virtual:hmziq/site";
 

@@ -109,9 +109,9 @@ try {
   delete pkg.description;
   const core = vendorCore(coreSpec);
   for (const section of [pkg.dependencies, pkg.devDependencies]) {
-    if (section?.["@hmziq/brand-core"]) section["@hmziq/brand-core"] = core;
+    if (section?.["@hmziqrs/brand-core"]) section["@hmziqrs/brand-core"] = core;
   }
-  console.log(`   @hmziq/brand-core: ${core}`);
+  console.log(`   @hmziqrs/brand-core: ${core}`);
   pkg.trustedDependencies = ["esbuild", "sharp"];
   writeJson(pkgPath, pkg);
   writeReadme();
@@ -168,7 +168,7 @@ try {
 
 async function checkSources(): Promise<void> {
   const problems: string[] = [];
-  if (!flags.core && !isCoreOnNpm(coreVersion)) problems.push(`@hmziq/brand-core ${coreVersion} is not on npm.`);
+  if (!flags.core && !isCoreOnNpm(coreVersion)) problems.push(`@hmziqrs/brand-core ${coreVersion} is not on npm.`);
   const kit = `${(flags.registry ?? REGISTRY_BASE).replace(/\/+$/, "")}/r/${kind}/kit.json`;
   const status = await fetch(kit, { method: "HEAD" }).then((r) => String(r.status), (e: Error) => e.message);
   if (status !== "200") problems.push(`${kit} answered ${status}.`);
@@ -201,7 +201,7 @@ function wireKit(): void {
   if (kind === "svelte") {
     rewrite(join(dest, "vite.config.ts"), [
       [/const brand = fileURLToPath\(new URL\('[^']+', import\.meta\.url\)\);/, "const brand = fileURLToPath(new URL('./src/lib/brand', import.meta.url));"],
-      [/['"](?:\.\.\/)+packages\/brand-core\/src\/([^'"]+)\.js['"]/g, "'@hmziq/brand-core/$1'"],
+      [/['"](?:\.\.\/)+packages\/brand-core\/src\/([^'"]+)\.js['"]/g, "'@hmziqrs/brand-core/$1'"],
     ]);
     rewrite(join(dest, "src/app.css"), [[/^@source "\.\.\/\.\.\/\.\.\/packages\/brand-svelte\/src";$/m, '@source "./lib/brand";']]);
     rewrite(join(dest, "src/lib/example.ts"), [[/(export const site = \{\s*name: )'[^']*'/, "$1'" + name + "'"]]);
@@ -211,11 +211,11 @@ function wireKit(): void {
   const pkgPath = join(dest, "package.json");
   const pkg = readJson<PkgJson>(pkgPath);
   pkg.imports = { ...pkg.imports, "#brand/*": "./src/components/brand/*" };
-  delete pkg.dependencies?.["@hmziq/brand-astro"];
+  delete pkg.dependencies?.["@hmziqrs/brand-astro"];
   writeJson(pkgPath, pkg);
   rewriteIf(join(dest, "src/styles/app.css"), [[/^@source "(?:\.\.\/)+packages\/brand-astro\/src";\n/m, ""]]);
   rewrite(join(dest, "astro.config.ts"), [
-    [/^import brand from "@hmziq\/brand-astro\/integration";\n/m, 'import brand from "./brand-copy.ts";\n'],
+    [/^import brand from "@hmziqrs\/brand-astro\/integration";\n/m, 'import brand from "./brand-copy.ts";\n'],
     [/\bbrand\(\{\s*site:\s*(["'])[^"']*\1/, 'brand({ site: "./src/site.ts"'],
   ]);
   writeFileSync(join(dest, "brand-copy.ts"), readFileSync(copyIntegration, "utf8"));
@@ -236,7 +236,7 @@ function writeSiteModule(): void {
   writeFileSync(
     file,
     [
-      'import { defineSite } from "@hmziq/brand-core/site";',
+      'import { defineSite } from "@hmziqrs/brand-core/site";',
       "",
       "// The site config: name, links, nav, footer, socials. Kit pieces read their defaults from it.",
       "export default defineSite({",
@@ -263,7 +263,7 @@ function writeCopySources(kitDir: string): void {
       " * writes this file; the linked kit's version points at its workspace neighbours.",
       " */",
       '@source "../";',
-      '@source "../../../../node_modules/@hmziq/brand-core/src";',
+      '@source "../../../../node_modules/@hmziqrs/brand-core/src";',
       "",
     ].join("\n"),
   );

@@ -5,7 +5,7 @@
 	import CodeLines from "$brand/components/code-lines.svelte";
 	import Marker from "$brand/components/marker.svelte";
 	import Tag from "$brand/components/tag.svelte";
-	import type { Tone } from "@hmziq/brand-core/tones";
+	import type { Tone } from "@hmziqrs/brand-core/tones";
 	import { Button } from "$brand/ui/button/index.js";
 
 	type Attempt = { at: string; code: number | null; note: string };

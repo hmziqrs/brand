@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { FaqSectionProps } from "@hmziq/brand-core/props";
+	import type { FaqSectionProps } from "@hmziqrs/brand-core/props";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
 	import Questions from "$brand/components/questions.svelte";
 	import Question from "$brand/components/question.svelte";

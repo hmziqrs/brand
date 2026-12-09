@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Moon from "@lucide/svelte/icons/moon";
 	import Sun from "@lucide/svelte/icons/sun";
-	import { getTheme, toggleTheme, THEME_CHANGE, type ThemeChangeDetail } from "@hmziq/brand-core/theme";
+	import { getTheme, toggleTheme, THEME_CHANGE, type ThemeChangeDetail } from "@hmziqrs/brand-core/theme";
 	import type { HTMLButtonAttributes } from "svelte/elements";
-	import type { ThemeToggleProps } from "@hmziq/brand-core/props";
+	import type { ThemeToggleProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { brandSite, brandStrings } from "$brand/site.js";
 

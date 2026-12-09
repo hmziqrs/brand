@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { PricingCardProps } from "@hmziq/brand-core/props";
+	import type { PricingCardProps } from "@hmziqrs/brand-core/props";
 	import Tag from "$brand/components/tag.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
 	import CornerRings from "$brand/components/corner-rings.svelte";

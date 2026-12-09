@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import type { StepsSectionProps } from "@hmziq/brand-core/props";
+	import type { StepsSectionProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import StepCards from "$brand/components/step-cards.svelte";

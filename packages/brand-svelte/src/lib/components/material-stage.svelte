@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
-	import { materialFor } from "@hmziq/brand-core/shaders/materials";
+	import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
+	import { materialFor } from "@hmziqrs/brand-core/shaders/materials";
 	import ShaderMaterial from "./shader-material.svelte";
 	import type { Snippet } from "svelte";
 
-	import type { MaterialStageProps } from "@hmziq/brand-core/props";
+	import type { MaterialStageProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		preset,

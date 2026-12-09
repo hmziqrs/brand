@@ -1,10 +1,10 @@
 import { latest } from './release';
 import { siGithub, siX } from 'simple-icons';
 import { Braces, Database, Gauge, Mail, PenLine, Rocket, Tent } from '@lucide/astro';
-import type { FaqPageData } from '@hmziq/brand-core/faq-search';
-import type { LegalDoc } from '@hmziq/brand-core/legal-page';
-import type { NotFoundPageData } from '@hmziq/brand-core/not-found-page';
-import type { Tone } from '@hmziq/brand-core/tones';
+import type { FaqPageData } from '@hmziqrs/brand-core/faq-search';
+import type { LegalDoc } from '@hmziqrs/brand-core/legal-page';
+import type { NotFoundPageData } from '@hmziqrs/brand-core/not-found-page';
+import type { Tone } from '@hmziqrs/brand-core/tones';
 import type { CatalogItem } from '#brand/components/catalog-card.astro';
 import type { TerminalLineData } from '#brand/components/terminal-line.ts';
 import type { StepCard } from '#brand/components/step-cards.astro';

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
-	import type { SkeletonSettingsProps } from "@hmziq/brand-core/props";
+	import type { SkeletonSettingsProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		rows = 3,

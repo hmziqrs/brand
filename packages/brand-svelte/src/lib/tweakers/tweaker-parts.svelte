@@ -2,7 +2,7 @@
 	import Ban from "@lucide/svelte/icons/ban";
 	import Pipette from "@lucide/svelte/icons/pipette";
 	import type { Snippet } from "svelte";
-	import { paint } from "@hmziq/brand-core/logo";
+	import { paint } from "@hmziqrs/brand-core/logo";
 	import { Slider } from "$brand/ui/slider/index.js";
 	import { Switch } from "$brand/ui/switch/index.js";
 	import { cn } from "$brand/utils.js";

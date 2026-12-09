@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import type { ComponentProps } from 'svelte'
 	import { defineMeta } from '@storybook/addon-svelte-csf'
-	import { hues } from '@hmziq/brand-core/color'
+	import { hues } from '@hmziqrs/brand-core/color'
 	import Tag from './tag.svelte'
 
 	const { Story } = defineMeta({

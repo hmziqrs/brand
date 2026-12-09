@@ -1,4 +1,4 @@
-import type { ShellPart } from "@hmziq/brand-core/data";
+import type { ShellPart } from "@hmziqrs/brand-core/data";
 export type { ShellPart };
 const shellToken = /("(?:[^"\\]|\\.)*")|(\s--?[\w-]+)/g;
 

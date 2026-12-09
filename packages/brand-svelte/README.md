@@ -1,10 +1,10 @@
-# @hmziq/brand-svelte
+# @hmziqrs/brand-svelte
 
 The hmziq brand kit for SvelteKit: the brand pieces, the
 site blocks and the content pieces, on [shadcn-svelte](https://shadcn-svelte.com).
 First ported from the React design lab (`apps/lab`, deleted after the port on
 2026-10-09). This kit and its Storybook are the reference now. Built for npm as
-`@hmziq/brand-svelte`; the registry still ships alongside it.
+`@hmziqrs/brand-svelte`; the registry still ships alongside it.
 
 ## Layout
 
@@ -39,10 +39,10 @@ src/lib/
   framework CSS (`tailwindcss`, `tw-animate-css`, `shadcn-svelte/tailwind.css`)
   and nothing else: the color variables `shadcn-svelte init` writes into it are
   deleted again after every init, and the app stylesheet loads the theme next
-  to it — framework CSS **first**, then `@hmziq/brand-core/theme.css`, or
+  to it — framework CSS **first**, then `@hmziqrs/brand-core/theme.css`, or
   Tailwind's `@theme inline` utilities don't pick the tokens up.
 - Framework-free logic (tones, rings, the logo recipe, scroll spy, the code
-  theme, the scenes) is imported from `@hmziq/brand-core`, never copied.
+  theme, the scenes) is imported from `@hmziqrs/brand-core`, never copied.
 - Svelte 5 only: runes, snippets, callback props. `children` is a snippet,
   `render` props become snippets or an `href`, and style objects are turned
   into text with `styleText()` at the DOM edge.
@@ -167,14 +167,14 @@ on the mounted root element while its live renderer is ready.
 Storybook includes `Custom/Shaders` and `Tweakers/Shader studio`. Static
 stories create no GPU devices; a live preview uses one field.
 
-Framework-free recipes and uniforms live in `@hmziq/brand-core/shaders/catalog`.
+Framework-free recipes and uniforms live in `@hmziqrs/brand-core/shaders/catalog`.
 `/shaders/posters` is the Vite asset URL module used by both kits; it serves
 separate 480/960px WebPs. `/shaders/renderer` loads only for a live preview;
 `/shaders/source` provides WGSL. A raw PNG example is also included.
 The legacy `/shaders` export retains embedded previews for compatibility;
 kit components and the studio use cacheable poster assets instead.
 
-`@hmziq/brand-core/shaders` is the shader source of truth: recipes, WGSL,
+`@hmziqrs/brand-core/shaders` is the shader source of truth: recipes, WGSL,
 uniforms, and poster assets all live there. Core tests compare all recipes,
 uniforms, and generated poster hashes. The `hmziq-shader-pack/` folder the port
 started from was removed after the port; its git history is the record.
@@ -194,7 +194,7 @@ image, never a soft gradient. Reduced transparency gets a solid card.
 ```
 
 Materials (shader images in the brand's palette; `brandMaterials` and
-`materialFor(seed)` in `@hmziq/brand-core/shaders/materials` pick one by
+`materialFor(seed)` in `@hmziqrs/brand-core/shaders/materials` pick one by
 name; `materials.css` keeps metal drawn into shapes readable in both modes):
 `MaterialCard` (words on a smoke-glass panel over the material; the
 material is a surface, never a picture), `MaterialStage` (a product
@@ -228,7 +228,7 @@ frame), `RingField`, `SceneStage`. Parts: `ProductWindow` (frosted glass,
 optional title bar), `DotName`, `ResolveTitle`, `AccentTitle`. The hero's
 section is the `data-pointer-host` the fields follow; every field is still
 for reduced motion, and the framework-free halves live in
-`@hmziq/brand-core/motion/*`.
+`@hmziqrs/brand-core/motion/*`.
 
 Footers (also in the Astro kit), each on the wide Container: `SiteFooter`
 with a `stage` (`WashGlow`: the hero's material faded almost to the page,
@@ -242,7 +242,7 @@ install), `HatchFooter` (the hatch frame around a dot name) and `CalmFooter`
 (sentence-case labels from `type.label`, optional tags), `FooterFamily` (the "More from hmziq"
 row) and `FooterSocials` (logo icon links), and the fields `PixelName`,
 `HeatField`, `FitWordmark`, `DitherName`, `VoxelField` and `WashGlow`, whose
-framework-free halves live in `@hmziq/brand-core/motion/*` too.
+framework-free halves live in `@hmziqrs/brand-core/motion/*` too.
 
 Feature sections (also in the Astro kit), the parts between a hero and a
 footer, each on the wide Container: `SectionHead` (a big title with an optional oxide phrase and a lede;
@@ -260,7 +260,7 @@ oxide or outline card, with a dot-face flavour) and `ReleaseLoop` (the release
 as a loop you can steer, driving the installers beside it). Material is only
 ever a surface behind a product or a band behind glass; pictures are line
 drawings or real UI. The framework-free halves (`line-art`, `flow-wires`,
-`release-loop`) live in `@hmziq/brand-core/motion/*`. Nothing moves on hover:
+`release-loop`) live in `@hmziqrs/brand-core/motion/*`. Nothing moves on hover:
 the cards change color, while drawings, tilts and materials follow the
 cursor's position, and all of it holds still for reduced motion.
 

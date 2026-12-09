@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Button, type ButtonProps } from "$brand/ui/button/index.js";
-	import type { ButtonLinkProps } from "@hmziq/brand-core/props";
+	import type { ButtonLinkProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		href,

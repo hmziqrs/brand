@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { FooterSocialsProps } from "@hmziq/brand-core/props";
-	import type { Social } from "@hmziq/brand-core/vocabulary";
-	import { platformOf, socialIcon, socialLabel } from "@hmziq/brand-core/social";
-	import { focusRing } from "@hmziq/brand-core/recipes";
+	import type { FooterSocialsProps } from "@hmziqrs/brand-core/props";
+	import type { Social } from "@hmziqrs/brand-core/vocabulary";
+	import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
+	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { brandSite, brandStrings } from "$brand/site.js";
 	import SocialIcon from "./social-icon.svelte";

@@ -6,7 +6,7 @@
 <script lang="ts">
 	import { brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
-	import type { FooterColumnsProps } from "@hmziq/brand-core/props";
+	import type { FooterColumnsProps } from "@hmziqrs/brand-core/props";
 	import Tag from "./tag.svelte";
 	import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui.js";
 

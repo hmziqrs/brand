@@ -1,7 +1,7 @@
-import { searchOptions, type DonateOption, type DonateRoute } from "@hmziq/brand-core/donate/chains";
-import { coinOf, namedChainId, routeOf, startState } from "@hmziq/brand-core/donate/state";
+import { searchOptions, type DonateOption, type DonateRoute } from "@hmziqrs/brand-core/donate/chains";
+import { coinOf, namedChainId, routeOf, startState } from "@hmziqrs/brand-core/donate/state";
 
-export { groupAddress, qrPath, shortAddress } from "@hmziq/brand-core/donate/state";
+export { groupAddress, qrPath, shortAddress } from "@hmziqrs/brand-core/donate/state";
 
 export class DonateState {
 	options: readonly DonateOption[];

@@ -1,5 +1,5 @@
-import { shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms, type SocialPlatform } from "@hmziq/brand-core/social";
-import type { Tone } from "@hmziq/brand-core/tones";
+import { shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms, type SocialPlatform } from "@hmziqrs/brand-core/social";
+import type { Tone } from "@hmziqrs/brand-core/tones";
 import { site } from "#brand/site.ts";
 
 const logo = (platform: SocialPlatform): string => {

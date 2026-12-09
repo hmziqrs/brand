@@ -6,7 +6,7 @@
 	import AuthField from "./auth-field.svelte";
 	import PasswordInput from "./password-input.svelte";
 	import type { FormResult } from "./types.js";
-	import type { ResetPasswordFormProps } from "@hmziq/brand-core/props";
+	import type { ResetPasswordFormProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		result,

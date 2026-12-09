@@ -7,10 +7,10 @@ sites already use it.The kit covers brand, site and content pieces. App UI lives
 
 Two ways in:
 
-- **Package mode.** The site depends on `@hmziq/brand-astro` (a workspace
+- **Package mode.** The site depends on `@hmziqrs/brand-astro` (a workspace
   package here, the brand repo as a git submodule in a site repo), maps
-  `"#brand/*": "@hmziq/brand-astro/*"` in its `package.json` `imports`, and
-  adds `brand({ site: "./src/site.ts" })` from `@hmziq/brand-astro/integration`.
+  `"#brand/*": "@hmziqrs/brand-astro/*"` in its `package.json` `imports`, and
+  adds `brand({ site: "./src/site.ts" })` from `@hmziqrs/brand-astro/integration`.
   The package stays `private` until npm publishing gets the owner's sign-off.
 - **Copy mode.** The site copies the kit in from the Astro registry
   (`/r/astro/`) into `src/components/brand`, maps `#brand/*` there, and owns
@@ -41,13 +41,13 @@ file under `src/`, mirrored). There is no `"."` barrel export. Inside the
 kit, files import each other as `#brand/<path under src>` with the
 extension (`#brand/utils.ts`, `#brand/blocks/site/container.astro`), through
 the package's own `imports` map. Core is imported by its package exports
-(`@hmziq/brand-core/<module>`).
+(`@hmziqrs/brand-core/<module>`).
 
 The heroes' stages (`MaterialWash`, `MaterialGrid`, `DiagonalHatch`,
 `RingField`, `SceneStage`) and parts (`ProductWindow`, `DotName`,
 `ResolveTitle`) are in `components/`. The moving ones mount from a module
 script through core's `mountEach` (found by `data-slot`, once per page,
-torn down on `astro:before-swap`) and call the same `@hmziq/brand-core/motion/*`
+torn down on `astro:before-swap`) and call the same `@hmziqrs/brand-core/motion/*`
 functions as the Svelte kit. `MaterialGrid` swaps its material with the theme
 by setting the inner `ShaderMaterial`'s `data-preset`, which that piece follows.
 
@@ -164,7 +164,7 @@ Each piece sits on one layer, and the layer says what it may render:
 
 | Layer | Pieces | May | May not |
 | --- | --- | --- | --- |
-| Tokens and logic | `@hmziq/brand-core` | class recipes, data, pure helpers | render |
+| Tokens and logic | `@hmziqrs/brand-core` | class recipes, data, pure helpers | render |
 | Primitives | small `components/` and `blocks/site/` pieces | spread rest, set `data-slot` | render an h1/h2 or a Container, read the site config (except ThemedImage and SocialIcon for `site.link`) |
 | Pieces | `components/`, `blocks/content/` | read the site config for defaults, render an h3 or the `as` level | render a Container or an h1, fix their own width |
 | Sections | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, put anything before their heading |
@@ -186,7 +186,7 @@ Each piece sits on one layer, and the layer says what it may render:
   still work for one release.
 - A renamed prop keeps its old name as a deprecated alias for one release.
 - Scripts wire elements with `mountEach` and `onPage` from
-  `@hmziq/brand-core/page`, never `run()` plus an `astro:page-load` listener.
+  `@hmziqrs/brand-core/page`, never `run()` plus an `astro:page-load` listener.
 
 ## The brand's changes to stock
 
@@ -298,7 +298,7 @@ is one of these:
   camelCase names.
 - **Interaction follows Starwind's way**: small scripts that find elements by
   `data-slot`, wired once per page through `mountEach` / `onPage` from
-  `@hmziq/brand-core/page` (with or without ClientRouter), no islands. Everything else ships no JS:
+  `@hmziqrs/brand-core/page` (with or without ClientRouter), no islands. Everything else ships no JS:
   - `CopyButton` swaps its icon and word on a `data-copied` attribute both
     markups are already in.
   - `CodeBlock` renders every tab's panel at build time and only shows and

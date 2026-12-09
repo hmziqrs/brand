@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as recipes from "@hmziq/brand-core/recipes";
-	import { focusRing } from "@hmziq/brand-core/recipes";
-	import type { SectionHeadProps } from "@hmziq/brand-core/props";
+	import * as recipes from "@hmziqrs/brand-core/recipes";
+	import { focusRing } from "@hmziqrs/brand-core/recipes";
+	import type { SectionHeadProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";

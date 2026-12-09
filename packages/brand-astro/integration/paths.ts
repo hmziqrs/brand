@@ -10,7 +10,7 @@ export const kitSrc = join(kitRoot, "src");
 
 const require = createRequire(join(kitRoot, "package.json"));
 
-export const coreRoot = packageRoot(require.resolve("@hmziq/brand-core/site"), "@hmziq/brand-core");
+export const coreRoot = packageRoot(require.resolve("@hmziqrs/brand-core/site"), "@hmziqrs/brand-core");
 export const coreSrc = join(coreRoot, "src");
 
 function packageRoot(file: string, name: string) {
@@ -20,7 +20,7 @@ function packageRoot(file: string, name: string) {
     if (existsSync(pkg) && readJson(pkg).name === name) return dir;
     dir = dirname(dir);
   }
-  throw new Error(`@hmziq/brand-astro: could not find the ${name} package folder`);
+  throw new Error(`@hmziqrs/brand-astro: could not find the ${name} package folder`);
 }
 
 export function readJson(file: string): PackageJson {

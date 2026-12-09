@@ -11,7 +11,7 @@
 	import Hero from "$brand/blocks/site/hero.svelte";
 	import HeroNote from "$brand/blocks/site/hero-note.svelte";
 	import { Button } from "$brand/ui/button/index.js";
-	import { latticeDefaults, latticeModel, type LatticeSettings } from "@hmziq/brand-core/motion/scenes/lattice";
+	import { latticeDefaults, latticeModel, type LatticeSettings } from "@hmziqrs/brand-core/motion/scenes/lattice";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved";
 	import { LEGACY_KEYS } from "./legacy-keys";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import type { InlineCodeProps } from "@hmziq/brand-core/props";
+	import type { InlineCodeProps } from "@hmziqrs/brand-core/props";
 
 	let { children }: InlineCodeProps & { children?: Snippet } = $props();
 </script>

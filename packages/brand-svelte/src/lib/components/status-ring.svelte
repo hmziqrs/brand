@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { StatusRingProps } from "@hmziq/brand-core/props";
+	import type { StatusRingProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		state = "on",

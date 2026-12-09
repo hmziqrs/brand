@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { typeSizes } from "@hmziq/brand-core/recipes";
+import { typeSizes } from "@hmziqrs/brand-core/recipes";
 import { cn } from "../src/utils.ts";
 
 describe("cn", () => {

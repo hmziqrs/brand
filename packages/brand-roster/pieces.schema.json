@@ -127,7 +127,7 @@
           "const": true
         },
         "props": {
-          "description": "The shared props type in @hmziq/brand-core/props both twins use. Required for every piece in both kits except stock ui (ui/ with starwind/).",
+          "description": "The shared props type in @hmziqrs/brand-core/props both twins use. Required for every piece in both kits except stock ui (ui/ with starwind/).",
           "type": "string",
           "pattern": "^[A-Z][A-Za-z0-9]*Props$"
         }

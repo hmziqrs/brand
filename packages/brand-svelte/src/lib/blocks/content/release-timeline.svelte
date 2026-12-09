@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
-	import type { ReleaseTimelineProps } from "@hmziq/brand-core/props";
+	import type { ReleaseTimelineProps } from "@hmziqrs/brand-core/props";
 	import PastReleases from "./past-releases.svelte";
 	import type { Release } from "./types.js";
 

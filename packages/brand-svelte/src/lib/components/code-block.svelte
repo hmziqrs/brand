@@ -5,7 +5,7 @@
 	import { nextCodeId } from "./code-id.js";
 	import CodeTokens from "./code-tokens.svelte";
 	import CopyButton from "./copy-button.svelte";
-	import type { CodeBlockProps } from "@hmziq/brand-core/props";
+	import type { CodeBlockProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 

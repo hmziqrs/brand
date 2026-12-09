@@ -4,7 +4,7 @@
 	import { cn } from "$brand/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
-	import type { StatCardProps } from "@hmziq/brand-core/props";
+	import type { StatCardProps } from "@hmziqrs/brand-core/props";
 	import MetricTrend from "./metric-trend.svelte";
 	import type { MetricTrendProps } from "./types.js";
 

@@ -1,5 +1,5 @@
 ---
-import type { DitherNameProps } from "@hmziq/brand-core/props";
+import type { DitherNameProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
 interface Props extends DitherNameProps {
@@ -15,8 +15,8 @@ const { name, block = 6, animate = false, hover = true, class: className } = Ast
 </div>
 
 <script>
-  import { mountDitherName } from "@hmziq/brand-core/motion/dither-name";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountDitherName } from "@hmziqrs/brand-core/motion/dither-name";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='dither-name']", (root) => {
     const canvas = root.querySelector("canvas");

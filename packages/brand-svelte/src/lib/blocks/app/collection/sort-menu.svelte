@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { SortMenuProps } from "@hmziq/brand-core/props";
+	import type { SortMenuProps } from "@hmziqrs/brand-core/props";
 	import ArrowUpDown from "@lucide/svelte/icons/arrow-up-down";
 	import Check from "@lucide/svelte/icons/check";
 	import * as DropdownMenu from "$brand/ui/dropdown-menu/index.js";

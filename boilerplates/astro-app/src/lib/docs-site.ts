@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import type { DocsPageData, DocsSiteData } from "@hmziq/brand-core/docs-reference";
+import type { DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
 import { docsBlocks } from "./docs-blocks";
 
 export async function docsSite(start?: string): Promise<DocsSiteData> {

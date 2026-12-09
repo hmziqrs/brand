@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import type { MarkerProps } from "@hmziq/brand-core/props";
+	import type { MarkerProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		filled = false,

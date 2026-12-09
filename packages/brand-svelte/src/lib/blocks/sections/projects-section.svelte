@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ProjectsSectionProps } from "@hmziq/brand-core/props";
+	import type { ProjectsSectionProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
 	import Container from "$brand/blocks/site/container.svelte";

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { brandStrings } from "$brand/site.js";
-	import type { FaqPageProps } from "@hmziq/brand-core/props";
-	import { type } from "@hmziq/brand-core/recipes";
-	import { scrollSpy } from '@hmziq/brand-core/scroll-spy';
-	import { inPage } from '@hmziq/brand-core/rich-blocks';
-	import { faqCount, faqMatches, faqNeedle, faqNumber, faqTopics } from '@hmziq/brand-core/faq-search';
+	import type { FaqPageProps } from "@hmziqrs/brand-core/props";
+	import { type } from "@hmziqrs/brand-core/recipes";
+	import { scrollSpy } from '@hmziqrs/brand-core/scroll-spy';
+	import { inPage } from '@hmziqrs/brand-core/rich-blocks';
+	import { faqCount, faqMatches, faqNeedle, faqNumber, faqTopics } from '@hmziqrs/brand-core/faq-search';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { siGithub } from 'simple-icons';
 	import { cn, delegateClicks } from '$brand/utils.js';

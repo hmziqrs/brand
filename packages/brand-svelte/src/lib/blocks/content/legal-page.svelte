@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { tick, untrack } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import { legalOther, toLegalDocument } from "@hmziq/brand-core/legal-page";
-	import type { LegalPageProps } from "@hmziq/brand-core/props";
+	import { legalOther, toLegalDocument } from "@hmziqrs/brand-core/legal-page";
+	import type { LegalPageProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import { Button } from "$brand/ui/button/index.js";

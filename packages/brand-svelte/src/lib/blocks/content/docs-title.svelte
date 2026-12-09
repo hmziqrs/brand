@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { DocsTitleProps } from "@hmziq/brand-core/props";
+	import type { DocsTitleProps } from "@hmziqrs/brand-core/props";
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
 	import { cn } from "$brand/utils.js";
 	import Rings from "$brand/components/rings.svelte";

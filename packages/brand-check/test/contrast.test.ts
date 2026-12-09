@@ -58,10 +58,10 @@ describe("contrast command", () => {
 
   test("adds the kit status pairs when brand-astro is installed", () => {
     const root = join(dir, "with-kit")
-    write(root, "node_modules/@hmziq/brand-astro/package.json", JSON.stringify({ name: "@hmziq/brand-astro", version: "0.0.0", exports: { "./*": "./src/*" } }))
+    write(root, "node_modules/@hmziqrs/brand-astro/package.json", JSON.stringify({ name: "@hmziqrs/brand-astro", version: "0.0.0", exports: { "./*": "./src/*" } }))
     write(
       root,
-      "node_modules/@hmziq/brand-astro/src/styles/kit.css",
+      "node_modules/@hmziqrs/brand-astro/src/styles/kit.css",
       ':root, .light, .dark, [data-variant="glass-dark"] { --error: oklch(0.5 0.2 25); --error-foreground: oklch(1 0 0); --success: oklch(0.5 0.2 150); --success-foreground: oklch(1 0 0); --warning: oklch(0.8 0.15 80); --warning-foreground: oklch(0.2 0 0); --info: oklch(0.5 0.15 250); --info-foreground: oklch(1 0 0) }',
     )
     const out = run(["contrast"], root)

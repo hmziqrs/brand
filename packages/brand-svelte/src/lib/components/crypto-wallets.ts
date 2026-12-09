@@ -1,1 +1,1 @@
-export * from "@hmziq/brand-core/donate/wallets";
+export * from "@hmziqrs/brand-core/donate/wallets";

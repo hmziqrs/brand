@@ -1,6 +1,6 @@
 <script module>
 	import { defineMeta } from '@storybook/addon-svelte-csf'
-	import { lineArtKinds } from '@hmziq/brand-core/motion/line-art'
+	import { lineArtKinds } from '@hmziqrs/brand-core/motion/line-art'
 	import LineArt from './line-art.svelte'
 
 	const { Story } = defineMeta({

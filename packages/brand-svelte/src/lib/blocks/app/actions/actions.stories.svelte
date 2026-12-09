@@ -13,7 +13,7 @@
 	import RecordSheet from './record-sheet.svelte'
 	import { Button } from '$brand/ui/button/index.js'
 	import { Input } from '$brand/ui/input/index.js'
-	import { fakeRequest, workspaces } from '@hmziq/brand-core/app/demo-data'
+	import { fakeRequest, workspaces } from '@hmziqrs/brand-core/app/demo-data'
 
 	const works = () => fakeRequest(undefined)
 	const hangs = () => new Promise<undefined>(() => {})

@@ -33,7 +33,7 @@ if (coreSpec) {
   coreNote = `forced to ${coreSpec}`;
 } else if (isCoreOnNpm(coreVersion)) {
   coreSpec = `^${coreVersion}`;
-  coreNote = `npm (@hmziq/brand-core@${coreVersion})`;
+  coreNote = `npm (@hmziqrs/brand-core@${coreVersion})`;
 } else {
   packed = packCore();
   coreSpec = packed.spec;
@@ -43,7 +43,7 @@ if (coreSpec) {
       : `${coreVersion} is not on npm yet; installing the local bun pm pack tarball — the same bytes publish would upload`;
   serverArgs = ["--without-core"];
 }
-console.log(`== @hmziq/brand-core: ${coreNote}`);
+console.log(`== @hmziqrs/brand-core: ${coreNote}`);
 
 const server = await serveRegistries(serverArgs).catch((error) => {
   packed?.cleanup();

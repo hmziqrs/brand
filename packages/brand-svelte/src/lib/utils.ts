@@ -1,4 +1,4 @@
-import { typeSizes } from "@hmziq/brand-core/recipes";
+import { typeSizes } from "@hmziqrs/brand-core/recipes";
 import { createCn } from "cn/config";
 import type { Attachment } from "svelte/attachments";
 

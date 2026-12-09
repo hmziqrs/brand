@@ -3,7 +3,7 @@
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";
 	import OutlineCard from "$brand/blocks/site/outline-card.svelte";
-	import type { DocsPagerProps } from "@hmziq/brand-core/props";
+	import type { DocsPagerProps } from "@hmziqrs/brand-core/props";
 
 	let { prev, next, class: className }: DocsPagerProps & { class?: string } = $props();
 </script>

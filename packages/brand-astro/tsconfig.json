@@ -1,5 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "src/**/*", "node_modules/@hmziq/brand-core/site-env.d.ts"],
+  "include": [".astro/types.d.ts", "src/**/*", "node_modules/@hmziqrs/brand-core/site-env.d.ts"],
   "exclude": ["dist"]
 }

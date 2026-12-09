@@ -1,9 +1,9 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import type { Snippet } from 'svelte'
-	import paletteCss from '@hmziq/brand-core/palette.css?raw'
-	import systemCss from '@hmziq/brand-core/system.css?raw'
-	import { measure } from '@hmziq/brand-core/color'
+	import paletteCss from '@hmziqrs/brand-core/palette.css?raw'
+	import systemCss from '@hmziqrs/brand-core/system.css?raw'
+	import { measure } from '@hmziqrs/brand-core/color'
 	import Tag from '$brand/components/tag.svelte'
 	import {
 		Table,

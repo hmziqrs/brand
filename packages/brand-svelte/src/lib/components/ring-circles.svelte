@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { styleText } from "$brand/utils.js";
-	import type { Arc, Move, RingMove } from "@hmziq/brand-core/motion/rings";
+	import type { Arc, Move, RingMove } from "@hmziqrs/brand-core/motion/rings";
 
 	let {
 		list,

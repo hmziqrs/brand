@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Cookie } from "@lucide/astro";
-import { CONSENT_KEY } from "@hmziq/brand-core/consent";
-import { focusRing } from "@hmziq/brand-core/recipes";
-import type { ConsentBannerProps } from "@hmziq/brand-core/props";
+import { CONSENT_KEY } from "@hmziqrs/brand-core/consent";
+import { focusRing } from "@hmziqrs/brand-core/recipes";
+import type { ConsentBannerProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -109,8 +109,8 @@ const named = title !== false;
 </section>
 
 <script>
-  import { CONSENT_EVENT, readConsent, writeConsent } from "@hmziq/brand-core/consent";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { CONSENT_EVENT, readConsent, writeConsent } from "@hmziqrs/brand-core/consent";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='consent-banner']", (banner) => {
     const key = banner.dataset.key || undefined;

@@ -4,8 +4,8 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 	import type { Icon } from "$brand/blocks/app/shell/types.js";
-	import type { RowActionItem } from "@hmziq/brand-core/data";
-	import type { RowActionsProps } from "@hmziq/brand-core/props";
+	import type { RowActionItem } from "@hmziqrs/brand-core/data";
+	import type { RowActionsProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	type Item = RowActionItem & {

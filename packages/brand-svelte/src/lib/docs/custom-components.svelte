@@ -153,7 +153,7 @@ export { Stat }`;
 		<li>A plain function component whose other props are spread onto the root element.</li>
 		<li><code>data-slot="name"</code> on the root, like shadcn. Parents can then style it (<code>has-data-[slot=tag]:pr-2</code>).</li>
 		<li><code>className</code> goes last through <code>cn()</code>, so whoever uses it can adjust it.</li>
-		<li>Colors come from the maps in <code>@hmziq/brand-core</code>'s <code>tones.ts</code>. Class names are written out in full there, because Tailwind only sees classes that appear whole in the code.</li>
+		<li>Colors come from the maps in <code>@hmziqrs/brand-core</code>'s <code>tones.ts</code>. Class names are written out in full there, because Tailwind only sees classes that appear whole in the code.</li>
 		<li>If it should sometimes render as another element (a tag that's a link), use Base UI's <code>useRender</code> and a <code>render</code> prop, as <code>Tag</code> does.</li>
 	</ul>
 	<div data-panel>

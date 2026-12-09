@@ -11,7 +11,7 @@
 	import { Button } from '$brand/ui/button/index.js';
 	import { Skeleton } from '$brand/ui/skeleton/index.js';
 	import { Segmented } from '$brand/index.js';
-	import { overview, usage, type Range } from '@hmziq/brand-core/app/demo-data';
+	import { overview, usage, type Range } from '@hmziqrs/brand-core/app/demo-data';
 	import { DemoLoad } from '#lib/demo-load.svelte.js';
 
 	const load = new DemoLoad(page.url.searchParams.get('state'));

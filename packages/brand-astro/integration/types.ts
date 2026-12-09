@@ -1,5 +1,5 @@
 import type { AstroConfig, AstroIntegrationLogger, HookParameters, ViteUserConfig } from "astro";
-import type { Site } from "@hmziq/brand-core/site";
+import type { Site } from "@hmziqrs/brand-core/site";
 
 export interface BrandOptions {
   site: string;

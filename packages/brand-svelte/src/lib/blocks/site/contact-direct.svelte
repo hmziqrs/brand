@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
 	import Container from "./container.svelte";
@@ -12,7 +12,7 @@
 	import StatTile from "$brand/components/stat-tile.svelte";
 	import type { ContactDirectData } from "./company-types.js";
 	import { brandSite } from "$brand/site.js";
-	import type { ContactDirectProps } from "@hmziq/brand-core/props";
+	import type { ContactDirectProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		data,

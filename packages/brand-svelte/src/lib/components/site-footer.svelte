@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { SiteFooterProps } from "@hmziq/brand-core/props";
-	import type { Newsletter, Social } from "@hmziq/brand-core/vocabulary";
-	import { focusRing, signatureSize, type as typeRole } from "@hmziq/brand-core/recipes";
+	import type { SiteFooterProps } from "@hmziqrs/brand-core/props";
+	import type { Newsletter, Social } from "@hmziqrs/brand-core/vocabulary";
+	import { focusRing, signatureSize, type as typeRole } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
-	import { SIGNATURE_CLASS } from "@hmziq/brand-core/logo";
+	import { SIGNATURE_CLASS } from "@hmziqrs/brand-core/logo";
 	import { brandSite } from "$brand/site.js";
 	import { footerCredit, footerLink } from "./footer-ui.js";
 	import NewsletterForm from "./newsletter-form.svelte";

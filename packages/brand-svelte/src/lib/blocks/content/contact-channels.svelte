@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as recipes from "@hmziq/brand-core/recipes";
-	import { socialIcon } from "@hmziq/brand-core/social";
+	import * as recipes from "@hmziqrs/brand-core/recipes";
+	import { socialIcon } from "@hmziqrs/brand-core/social";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
@@ -9,7 +9,7 @@
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import SocialIcon from "$brand/components/social-icon.svelte";
 	import type { Channel } from "./types.js";
-	import type { ContactChannelsProps } from "@hmziq/brand-core/props";
+	import type { ContactChannelsProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

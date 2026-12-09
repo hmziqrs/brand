@@ -31,7 +31,7 @@ function sanitize(line: string): string {
   return line
     .replace(/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+/g, " ")
     .replace(/[A-Za-z0-9+/]{80,}={0,2}/g, " ")
-    .replace(/@hmziq\\?\/[^\s"'`)\],;]*/g, " ")
+    .replace(/@hmziq(?:rs)?\\?\/[^\s"'`)\],;]*/g, " ")
     .replace(/virtual:hmziq\/[\w-]+/g, " ")
     .replace(/\bhmziq:[\w:-]+/g, " ")
 }
@@ -141,7 +141,7 @@ const fresh = freshSite({ prefix: "brand-neutral-", name: "brand-neutral", keep 
 fresh.write(
   "astro.config.mjs",
   `import { defineConfig } from "astro/config"
-import brand from "@hmziq/brand-astro/integration"
+import brand from "@hmziqrs/brand-astro/integration"
 
 export default defineConfig({
   site: "https://acme.test",
@@ -149,7 +149,7 @@ export default defineConfig({
 })
 `,
 )
-const siteModule = (credit: boolean) => `import { defineSite } from "@hmziq/brand-core/site"
+const siteModule = (credit: boolean) => `import { defineSite } from "@hmziqrs/brand-core/site"
 
 // A stealth site: no author, socials, family or maker.
 export default defineSite({

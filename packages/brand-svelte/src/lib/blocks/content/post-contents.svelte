@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { brandStrings } from "$brand/site.js";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import List from "@lucide/svelte/icons/list";
 	import { cn } from "$brand/utils.js";
 	import Toc from "$brand/components/toc.svelte";
-	import { scrollSpy } from "@hmziq/brand-core/scroll-spy";
-	import type { PostContentsProps } from "@hmziq/brand-core/props";
+	import { scrollSpy } from "@hmziqrs/brand-core/scroll-spy";
+	import type { PostContentsProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 

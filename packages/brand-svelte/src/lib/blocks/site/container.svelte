@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import type { ContainerProps } from "@hmziq/brand-core/props";
+	import type { ContainerProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

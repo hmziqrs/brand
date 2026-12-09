@@ -1,7 +1,7 @@
 ---
-import type { BookProps } from "@hmziq/brand-core/props";
+import type { BookProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
-import "@hmziq/brand-core/book.css";
+import "@hmziqrs/brand-core/book.css";
 
 interface Props extends BookProps {
   class?: string;
@@ -50,8 +50,8 @@ const hasArt = Astro.slots.has("art");
 </button>
 
 <script>
-  import { mountBooks } from "@hmziq/brand-core/motion/book";
-  import { onPage } from "@hmziq/brand-core/page";
+  import { mountBooks } from "@hmziqrs/brand-core/motion/book";
+  import { onPage } from "@hmziqrs/brand-core/page";
 
   onPage(() => mountBooks());
 </script>

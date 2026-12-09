@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { type } from "@hmziq/brand-core/recipes";
-	import type { NewsletterBandProps } from "@hmziq/brand-core/props";
-	import type { Link } from "@hmziq/brand-core/vocabulary";
+	import { type } from "@hmziqrs/brand-core/recipes";
+	import type { NewsletterBandProps } from "@hmziqrs/brand-core/props";
+	import type { Link } from "@hmziqrs/brand-core/vocabulary";
 	import { brandSite, brandStrings } from "$brand/site.js";
 	import Section from "$brand/blocks/site/section.svelte";
 	import ButtonLink from "$brand/blocks/site/button-link.svelte";

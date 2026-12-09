@@ -2,7 +2,7 @@
 	import { cn } from "$brand/utils.js";
 	import Search from "@lucide/svelte/icons/search";
 	import * as InputGroup from "$brand/ui/input-group/index.js";
-	import type { SearchBoxProps } from "@hmziq/brand-core/props";
+	import type { SearchBoxProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		label,

@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import node from "@astrojs/node";
-import brand from "@hmziq/brand-astro/integration";
+import brand from "@hmziqrs/brand-astro/integration";
 
 export default defineConfig({
   adapter: node({ mode: "standalone" }),

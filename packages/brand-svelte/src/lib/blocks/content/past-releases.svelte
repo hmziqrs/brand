@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ReleaseHead from "./release-head.svelte";
 	import ReleaseNotes from "./release-notes.svelte";
-	import type { PastReleasesProps } from "@hmziq/brand-core/props";
+	import type { PastReleasesProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		release,

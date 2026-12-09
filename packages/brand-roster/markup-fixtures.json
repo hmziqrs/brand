@@ -187,7 +187,7 @@
     },
     "CommandBar": {
       "props": {
-        "command": "bun add @hmziq/brand-core",
+        "command": "bun add @hmziqrs/brand-core",
         "copy": true
       }
     },
@@ -1518,15 +1518,15 @@
         "commands": [
           [
             "npm",
-            "npm install @hmziq/brand-svelte"
+            "npm install @hmziqrs/brand-svelte"
           ],
           [
             "pnpm",
-            "pnpm add @hmziq/brand-svelte"
+            "pnpm add @hmziqrs/brand-svelte"
           ],
           [
             "bun",
-            "bun add @hmziq/brand-svelte"
+            "bun add @hmziqrs/brand-svelte"
           ]
         ],
         "items": [

@@ -109,7 +109,7 @@ export function brandAliases({ root, vite, extra = {} }: { root: string; vite?: 
   const found: BrandAlias[] = [];
   for (const [rawFind, replacement] of pairs) {
     const find = rawFind.replace(/\/\*?$/, "");
-    if (!find || find === "#brand" || find.startsWith("#brand/") || find.startsWith("@hmziq/")) continue;
+    if (!find || find === "#brand" || find.startsWith("#brand/") || find.startsWith("@hmziqrs/")) continue;
     const folder = libraryFolder(root, replacement);
     if (folder) found.push({ find, folder });
   }
@@ -126,15 +126,15 @@ function resolveSpecifier(spec: string, from: string, brandTarget: string, alias
   if (clean.startsWith("#brand/")) return resolveFile(join(inKit ? kitSrc : brandTarget, clean.slice("#brand/".length)));
   const alias = !inKit ? matchAlias(clean, aliases) : undefined;
   if (alias) return resolveFile(join(alias.folder, clean.slice(alias.find.length).replace(/^\//, "")));
-  if (clean.startsWith("@hmziq/brand-astro/")) return resolveFile(join(kitSrc, clean.slice("@hmziq/brand-astro/".length)));
-  if (clean.startsWith("@hmziq/brand-core/")) return coreFile(clean.slice("@hmziq/brand-core/".length));
+  if (clean.startsWith("@hmziqrs/brand-astro/")) return resolveFile(join(kitSrc, clean.slice("@hmziqrs/brand-astro/".length)));
+  if (clean.startsWith("@hmziqrs/brand-core/")) return coreFile(clean.slice("@hmziqrs/brand-core/".length));
   if (clean.startsWith(".")) return resolveFile(resolve(dirname(from), clean));
   return null;
 }
 
 function addSpecifiers(file: string, brandTarget: string, aliases: readonly BrandAlias[], add: (target: string) => void) {
   for (const spec of specifiersOf(readFileSync(file, "utf8"))) {
-    if (!spec.startsWith("#brand/") && !spec.startsWith("@hmziq/") && !matchAlias(spec, aliases)) continue;
+    if (!spec.startsWith("#brand/") && !spec.startsWith("@hmziqrs/") && !matchAlias(spec, aliases)) continue;
     const target = resolveSpecifier(spec, file, brandTarget, aliases);
     if (target && inLibrary(target)) add(target);
   }

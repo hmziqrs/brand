@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { Surface } from "@hmziq/brand-core/data";
+	import type { Surface } from "@hmziqrs/brand-core/data";
 
 	export type { Surface };
 </script>
@@ -12,7 +12,7 @@
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import SurfaceTile from "$brand/components/surface-tile.svelte";
 	import SectionHead from "./section-head.svelte";
-	import type { SurfaceBentoProps } from "@hmziq/brand-core/props";
+	import type { SurfaceBentoProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		title,

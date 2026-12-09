@@ -1,5 +1,5 @@
-import { defineSite } from "@hmziq/brand-core/site";
-import { hmziq } from "@hmziq/brand-core/presets/hmziq";
+import { defineSite } from "@hmziqrs/brand-core/site";
+import { hmziq } from "@hmziqrs/brand-core/presets/hmziq";
 import { links } from "./lib/links";
 
 const pages = [

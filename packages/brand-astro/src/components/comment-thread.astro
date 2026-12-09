@@ -1,6 +1,6 @@
 ---
-import type { ThreadComment } from "@hmziq/brand-core/data";
-import type { CommentThreadProps } from "@hmziq/brand-core/props";
+import type { ThreadComment } from "@hmziqrs/brand-core/data";
+import type { CommentThreadProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -71,7 +71,7 @@ const fallback = "bg-muted text-muted-foreground rounded-full flex size-full ite
 }
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='comment-thread']", (root) => {
     const form = root.querySelector<HTMLFormElement>("form");

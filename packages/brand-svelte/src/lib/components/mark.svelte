@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { familyMaterial } from "@hmziq/brand-core/site";
+	import { familyMaterial } from "@hmziqrs/brand-core/site";
 	import { brandSite } from "$brand/site.js";
-	import { MARK_CLASS, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziq/brand-core/logo";
-	import type { MarkProps } from "@hmziq/brand-core/props";
-	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+	import { MARK_CLASS, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
+	import type { MarkProps } from "@hmziqrs/brand-core/props";
+	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
 	import LogoLetters from "./logo-letters.svelte";
 	import LogoSquare from "./logo-square.svelte";
-	import "@hmziq/brand-core/logo.css";
+	import "@hmziqrs/brand-core/logo.css";
 
 	let {
 		symbol,

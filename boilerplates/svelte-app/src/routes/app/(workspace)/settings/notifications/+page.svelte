@@ -10,7 +10,7 @@
 	import { Switch } from '$brand/ui/switch/index.js';
 	import { settingsTabs } from '#lib/settings-tabs.js';
 	import { DemoLoad } from '#lib/demo-load.svelte.js';
-	import { fakeRequest, notificationPrefs } from '@hmziq/brand-core/app/demo-data';
+	import { fakeRequest, notificationPrefs } from '@hmziqrs/brand-core/app/demo-data';
 
 	type RowStatus = 'idle' | 'saving' | 'saved' | 'error';
 	type PrefId = keyof typeof notificationPrefs;

@@ -1,4 +1,4 @@
-import { hmziqSites as family } from "@hmziq/brand-core/presets/hmziq"
+import { hmziqSites as family } from "@hmziqrs/brand-core/presets/hmziq"
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion"
 
 import { RingsFrame } from "./RingsFrame"

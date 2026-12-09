@@ -8,7 +8,7 @@ import PenLine from "@lucide/svelte/icons/pen-line";
 import Tent from "@lucide/svelte/icons/tent";
 import { shareIcons } from "$brand/blocks/content/share-icons.js";
 import type { Channel } from "$brand/blocks/content/types.js";
-import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
+import type { LineArtKind } from "@hmziqrs/brand-core/motion/line-art";
 import type { AboutEssayData, BookStep, BookStepsData, Commitment, ContactDirectData, ContactPerson, ExperienceRole } from "./company-types.js";
 
 const linkedin = { path: shareIcons.linkedin };

@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight, FileCode } from "@lucide/astro";
-import type { ProjectRowsProps } from "@hmziq/brand-core/props";
+import type { ProjectRowsProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import CodeBlock from "./code-block.astro";
@@ -11,7 +11,7 @@ import TerminalBody from "./terminal-body.astro";
 import TerminalLine from "./terminal-line.astro";
 import TerminalWindow from "./terminal-window.astro";
 
-export type { ProjectRow } from "@hmziq/brand-core/data";
+export type { ProjectRow } from "@hmziqrs/brand-core/data";
 
 interface Props extends ProjectRowsProps {
   class?: string;
@@ -96,8 +96,8 @@ const { projects, href = "#", explore = "Explore", label = "Projects", class: cl
 </div>
 
 <script>
-  import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   function mount(root: HTMLElement) {
     const still = reducedMotion();

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Checkbox } from "$brand/ui/checkbox/index.js";
 	import { cn } from "$brand/utils.js";
-	import type { SelectAllCheckboxProps } from "@hmziq/brand-core/props";
+	import type { SelectAllCheckboxProps } from "@hmziqrs/brand-core/props";
 	import type { ComponentProps } from "svelte";
 
 	let {

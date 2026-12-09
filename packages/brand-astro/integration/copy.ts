@@ -2,14 +2,14 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
-import { brandSite, brandTextures } from "@hmziq/brand-core/vite";
-import { headingAnchor } from "@hmziq/brand-core/markdown/heading-anchor";
-import { callout } from "@hmziq/brand-core/markdown/callout";
-import { codeMeta } from "@hmziq/brand-core/markdown/code-meta";
-import { table } from "@hmziq/brand-core/markdown/table";
+import { brandSite, brandTextures } from "@hmziqrs/brand-core/vite";
+import { headingAnchor } from "@hmziqrs/brand-core/markdown/heading-anchor";
+import { callout } from "@hmziqrs/brand-core/markdown/callout";
+import { codeMeta } from "@hmziqrs/brand-core/markdown/code-meta";
+import { table } from "@hmziqrs/brand-core/markdown/table";
 import type { AstroIntegration } from "astro";
 
-const core = ["@hmziq/brand-core"];
+const core = ["@hmziqrs/brand-core"];
 
 export default function brand(options: { site: string; markdown?: boolean; [option: string]: unknown }): AstroIntegration {
   return {
@@ -26,7 +26,7 @@ export default function brand(options: { site: string; markdown?: boolean; [opti
         });
       },
       "astro:config:done": ({ injectTypes }) => {
-        const env = createRequire(import.meta.url).resolve("@hmziq/brand-core/site-env.d.ts");
+        const env = createRequire(import.meta.url).resolve("@hmziqrs/brand-core/site-env.d.ts");
         injectTypes({ filename: "brand.d.ts", content: '/// <reference path=' + JSON.stringify(env) + ' />\n' });
       },
     },

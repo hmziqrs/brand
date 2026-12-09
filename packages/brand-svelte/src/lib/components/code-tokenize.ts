@@ -1,5 +1,5 @@
-export type { CodeLanguage, Token } from "@hmziq/brand-core/data";
-import type { CodeLanguage, Token } from "@hmziq/brand-core/data";
+export type { CodeLanguage, Token } from "@hmziqrs/brand-core/data";
+import type { CodeLanguage, Token } from "@hmziqrs/brand-core/data";
 import { createHighlighterCoreSync } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import bash from "shiki/langs/bash.mjs";
@@ -11,7 +11,7 @@ import rust from "shiki/langs/rust.mjs";
 import svelte from "shiki/langs/svelte.mjs";
 import toml from "shiki/langs/toml.mjs";
 import typescript from "shiki/langs/typescript.mjs";
-import { brandCode } from "@hmziq/brand-core/code-theme";
+import { brandCode } from "@hmziqrs/brand-core/code-theme";
 
 const highlighter = createHighlighterCoreSync({
 	themes: [brandCode],

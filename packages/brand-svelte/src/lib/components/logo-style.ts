@@ -1,4 +1,4 @@
-import { paint, type LogoColor, type LogoLook } from "@hmziq/brand-core/logo";
+import { paint, type LogoColor, type LogoLook } from "@hmziqrs/brand-core/logo";
 
 export function letterStyle(look: LogoLook): Record<string, string> {
 	return {

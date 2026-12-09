@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { socialIcon } from "@hmziq/brand-core/social";
-	import type { SocialIconProps } from "@hmziq/brand-core/props";
+	import { socialIcon } from "@hmziqrs/brand-core/social";
+	import type { SocialIconProps } from "@hmziqrs/brand-core/props";
 	import Link from "@lucide/svelte/icons/link";
 	import Mail from "@lucide/svelte/icons/mail";
 	import Rss from "@lucide/svelte/icons/rss";

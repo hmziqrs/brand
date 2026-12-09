@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { Component } from "svelte";
-	import type { NotificationItem } from "@hmziq/brand-core/data";
+	import type { NotificationItem } from "@hmziqrs/brand-core/data";
 
 	export type Notice = NotificationItem & { icon?: Component };
 </script>
@@ -9,7 +9,7 @@
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import Marker from "./marker.svelte";
-	import type { NotificationListProps } from "@hmziq/brand-core/props";
+	import type { NotificationListProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		items,

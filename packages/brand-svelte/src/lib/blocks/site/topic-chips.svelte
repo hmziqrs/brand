@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
-	import type { TopicChipsProps } from "@hmziq/brand-core/props";
+	import type { TopicChipsProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		items,

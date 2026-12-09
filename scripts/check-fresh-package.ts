@@ -8,7 +8,7 @@ const fresh = freshSite({ prefix: "brand-fresh-package-", name: "brand-fresh-pac
 fresh.write(
   "astro.config.mjs",
   `import { defineConfig } from "astro/config"
-import brand from "@hmziq/brand-astro/integration"
+import brand from "@hmziqrs/brand-astro/integration"
 
 export default defineConfig({
   site: "https://blog.hmziq.rs",
@@ -18,8 +18,8 @@ export default defineConfig({
 )
 fresh.write(
   "src/site.ts",
-  `import { defineSite } from "@hmziq/brand-core/site"
-import { hmziq } from "@hmziq/brand-core/presets/hmziq"
+  `import { defineSite } from "@hmziqrs/brand-core/site"
+import { hmziq } from "@hmziqrs/brand-core/presets/hmziq"
 
 export default defineSite({ preset: hmziq, id: "blog", url: "https://blog.hmziq.rs" })
 `,
@@ -46,11 +46,11 @@ fresh.write(
   "smoke.ts",
   `import { existsSync } from "node:fs"
 import { fileURLToPath } from "node:url"
-import { settings } from "@hmziq/brand-core/social/settings"
-import { signedCard } from "@hmziq/brand-core/social/signed"
-import { checkSource } from "@hmziq/brand-check"
+import { settings } from "@hmziqrs/brand-core/social/settings"
+import { signedCard } from "@hmziqrs/brand-core/social/signed"
+import { checkSource } from "@hmziqrs/brand-check"
 
-const fonts = settings.fonts.map((name) => fileURLToPath(import.meta.resolve(\`@hmziq/brand-core/assets/fonts/\${name}\`)))
+const fonts = settings.fonts.map((name) => fileURLToPath(import.meta.resolve(\`@hmziqrs/brand-core/assets/fonts/\${name}\`)))
 const missing = fonts.filter((path) => !existsSync(path))
 if (missing.length || typeof signedCard !== "function" || typeof checkSource !== "function") {
   console.error("missing:", missing)
@@ -87,9 +87,9 @@ console.log("Fresh package site builds under Node with an mjs brand config.")
 
 fresh.write(
   "integration-check.mjs",
-  `const integration = await import("@hmziq/brand-astro/integration")
+  `const integration = await import("@hmziqrs/brand-astro/integration")
 if (typeof integration.default !== "function") throw new Error("the packed integration has no default export")
-console.log("The packed @hmziq/brand-astro/integration loads in Node.")
+console.log("The packed @hmziqrs/brand-astro/integration loads in Node.")
 `,
 )
 fresh.run("node", ["integration-check.mjs"])
@@ -121,7 +121,7 @@ writeTo(
       name: "brand-fresh-check",
       private: true,
       type: "module",
-      dependencies: { "@hmziq/brand-check": fresh.tarballs["@hmziq/brand-check"] },
+      dependencies: { "@hmziqrs/brand-check": fresh.tarballs["@hmziqrs/brand-check"] },
       devDependencies: { oxlint: rootManifest.devDependencies?.oxlint ?? "^1.85.0" },
     },
     null,
@@ -131,9 +131,9 @@ writeTo(
 writeTo(checkDir, "src/bad.ts", `export const accent = "text-red-500"\n`)
 writeTo(checkDir, "src/clean.ts", `export const accent = "text-foreground"\n`)
 fresh.run("bun", ["install"], checkDir)
-assertInstalled(checkDir, ["@hmziq/brand-check"], (message) => fresh.fail(message))
+assertInstalled(checkDir, ["@hmziqrs/brand-check"], (message) => fresh.fail(message))
 
-const bin = join(checkDir, "node_modules/@hmziq/brand-check/dist/bin/hmziq-brand.js")
+const bin = join(checkDir, "node_modules/@hmziqrs/brand-check/dist/bin/hmziq-brand.js")
 for (const runtime of ["node", "bun"]) {
   expect(
     `${runtime} hmziq-brand check exits 1 on one violation`,
@@ -151,7 +151,7 @@ for (const runtime of ["node", "bun"]) {
     `${runtime} hmziq-brand contrast names the missing optional core`,
     fresh.exec(runtime, [bin, "contrast"], checkDir),
     2,
-    /needs @hmziq\/brand-core/,
+    /needs @hmziqrs\/brand-core/,
   )
 }
 
@@ -205,14 +205,14 @@ writeTo(
       private: true,
       type: "module",
       dependencies: {
-        "@hmziq/brand-core": fresh.tarballs["@hmziq/brand-core"],
-        "@hmziq/brand-svelte": fresh.tarballs["@hmziq/brand-svelte"],
+        "@hmziqrs/brand-core": fresh.tarballs["@hmziqrs/brand-core"],
+        "@hmziqrs/brand-svelte": fresh.tarballs["@hmziqrs/brand-svelte"],
       },
       devDependencies: {
         svelte: svelteKit.devDependencies?.svelte ?? "^5.0.0",
         tailwindcss: svelteKit.devDependencies?.tailwindcss ?? "^4.1.0",
       },
-      overrides: { "@hmziq/brand-core": fresh.tarballs["@hmziq/brand-core"] },
+      overrides: { "@hmziqrs/brand-core": fresh.tarballs["@hmziqrs/brand-core"] },
     },
     null,
     2,
@@ -226,8 +226,8 @@ import { dirname, join, relative } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
 const path = (url) => (url.startsWith("file:") ? fileURLToPath(url) : url)
-const kit = path(import.meta.resolve("@hmziq/brand-svelte"))
-const css = path(import.meta.resolve("@hmziq/brand-svelte/styles/kit.css"))
+const kit = path(import.meta.resolve("@hmziqrs/brand-svelte"))
+const css = path(import.meta.resolve("@hmziqrs/brand-svelte/styles/kit.css"))
 if (!kit.endsWith("/dist/index.js")) throw new Error("resolved " + kit + ", not the packed dist/index.js")
 if (!readFileSync(kit, "utf8").includes("export")) throw new Error("the packed kit entry exports nothing")
 if (statSync(css).size === 0 || !readFileSync(css, "utf8").includes("tailwindcss")) throw new Error("the packed kit stylesheet is empty")
@@ -274,7 +274,7 @@ console.log("Resolved " + seen.size + " bare imports across " + files.length + "
 `,
 )
 fresh.run("bun", ["install"], svelteDir)
-assertInstalled(svelteDir, ["@hmziq/brand-svelte", "@hmziq/brand-core"], (message) => fresh.fail(message))
+assertInstalled(svelteDir, ["@hmziqrs/brand-svelte", "@hmziqrs/brand-core"], (message) => fresh.fail(message))
 for (const runtime of ["node", "bun"]) {
   const resolved = fresh.run(runtime, ["--conditions=svelte", "--conditions=style", "resolve.mjs"], svelteDir).trim()
   console.log(`${runtime}: ${resolved}`)

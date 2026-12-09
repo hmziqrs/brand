@@ -1,8 +1,8 @@
 import { mkdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
-import { color, readTheme } from "@hmziq/brand-core/color"
-import { heroPicture, ringFrames } from "@hmziq/brand-core/motion/frame"
+import { color, readTheme } from "@hmziqrs/brand-core/color"
+import { heroPicture, ringFrames } from "@hmziqrs/brand-core/motion/frame"
 import { bundle } from "@remotion/bundler"
 import { renderMedia, selectComposition } from "@remotion/renderer"
 

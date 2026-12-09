@@ -4,7 +4,7 @@
 	import Notice from "$brand/components/notice.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
-	import type { FormActionsProps } from "@hmziq/brand-core/props";
+	import type { FormActionsProps } from "@hmziqrs/brand-core/props";
 	import { untrack, type Snippet } from "svelte";
 
 	let {

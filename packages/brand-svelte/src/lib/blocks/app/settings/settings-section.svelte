@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
-	import type { SettingsSectionProps } from "@hmziq/brand-core/props";
+	import type { SettingsSectionProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		title,

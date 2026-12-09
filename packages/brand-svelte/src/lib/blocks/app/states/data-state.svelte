@@ -3,7 +3,7 @@
 	import { delayed } from "$brand/blocks/app/state.svelte.js";
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
-	import type { DataStateProps } from "@hmziq/brand-core/props";
+	import type { DataStateProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		status,

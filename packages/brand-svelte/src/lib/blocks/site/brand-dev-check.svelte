@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { BrandDevCheckProps } from "@hmziq/brand-core/props";
+	import type { BrandDevCheckProps } from "@hmziqrs/brand-core/props";
 
 	const _props: BrandDevCheckProps = $props();
 

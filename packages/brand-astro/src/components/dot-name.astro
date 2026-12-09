@@ -1,7 +1,7 @@
 ---
-import type { DotNameProps } from "@hmziq/brand-core/props";
+import type { DotNameProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
-import { dotNameGrid } from "@hmziq/brand-core/motion/dot-name";
+import { dotNameGrid } from "@hmziqrs/brand-core/motion/dot-name";
 
 interface Props extends DotNameProps {
   class?: string;
@@ -18,8 +18,8 @@ const grid = dotNameGrid(word);
 </span>
 
 <script>
-  import { mountDotName } from "@hmziq/brand-core/motion/dot-name";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountDotName } from "@hmziqrs/brand-core/motion/dot-name";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='dot-name']", (root) => {
     const canvas = root.querySelector("canvas");

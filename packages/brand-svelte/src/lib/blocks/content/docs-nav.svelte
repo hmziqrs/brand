@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
-	import type { DocsNavProps } from "@hmziq/brand-core/props";
+	import type { DocsNavProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		menu,

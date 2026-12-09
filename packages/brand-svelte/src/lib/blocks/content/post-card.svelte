@@ -2,11 +2,11 @@
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import { cn } from "$brand/utils.js";
 	import { brandSite, brandStrings } from "$brand/site.js";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import OutlineCard from "$brand/blocks/site/outline-card.svelte";
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import PostMeta from "./post-meta.svelte";
-	import type { PostCardProps } from "@hmziq/brand-core/props";
+	import type { PostCardProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 	const site = brandSite();

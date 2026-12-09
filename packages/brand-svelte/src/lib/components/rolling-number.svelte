@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 
-	import type { RollingNumberProps } from "@hmziq/brand-core/props";
+	import type { RollingNumberProps } from "@hmziqrs/brand-core/props";
 
 	let { value, format = {}, locale = "en-US", class: className }: RollingNumberProps & { class?: string } = $props();
 

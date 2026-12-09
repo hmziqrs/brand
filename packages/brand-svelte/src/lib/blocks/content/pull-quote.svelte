@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { PullQuoteProps } from "@hmziq/brand-core/props";
+	import type { PullQuoteProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";
-	import * as recipes from "@hmziq/brand-core/recipes";
+	import * as recipes from "@hmziqrs/brand-core/recipes";
 
 	let {
 		variant = "margin",

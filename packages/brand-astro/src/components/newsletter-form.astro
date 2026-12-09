@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import type { NewsletterMessage } from "@hmziq/brand-core/data";
-import type { NewsletterFormProps } from "@hmziq/brand-core/props";
-import type { Newsletter } from "@hmziq/brand-core/vocabulary";
-import { type as typeRole } from "@hmziq/brand-core/recipes";
+import type { NewsletterMessage } from "@hmziqrs/brand-core/data";
+import type { NewsletterFormProps } from "@hmziqrs/brand-core/props";
+import type { Newsletter } from "@hmziqrs/brand-core/vocabulary";
+import { type as typeRole } from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import { Input } from "#brand/starwind/input/index.ts";
@@ -89,7 +89,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
 </form>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   type Messages = Record<"invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline", string>;
   type Tone = "info" | "success" | "error";

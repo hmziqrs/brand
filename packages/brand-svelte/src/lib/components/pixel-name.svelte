@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { mountPixelName } from "@hmziq/brand-core/motion/pixel-name";
-	import type { PixelNameProps } from "@hmziq/brand-core/props";
+	import { mountPixelName } from "@hmziqrs/brand-core/motion/pixel-name";
+	import type { PixelNameProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		text,

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { SceneStageProps } from "@hmziq/brand-core/props";
+	import type { SceneStageProps } from "@hmziqrs/brand-core/props";
 	import Scene from "./scene.svelte";
 
 	let {

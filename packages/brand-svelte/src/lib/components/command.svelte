@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ShellParts from "./shell-parts.svelte";
-	import type { CommandProps } from "@hmziq/brand-core/props";
+	import type { CommandProps } from "@hmziqrs/brand-core/props";
 
 	let { command }: CommandProps = $props();
 </script>

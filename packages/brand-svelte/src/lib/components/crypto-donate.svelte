@@ -8,7 +8,7 @@
 	import Marker from "./marker.svelte";
 	import * as Command from "$brand/ui/command/index.js";
 	import * as Popover from "$brand/ui/popover/index.js";
-	import type { CryptoDonateProps } from "@hmziq/brand-core/props";
+	import type { CryptoDonateProps } from "@hmziqrs/brand-core/props";
 	import { DonateState } from "./crypto-donate.svelte.js";
 	import DonateAddress from "./donate/donate-address.svelte";
 	import DonateChains from "./donate/donate-chains.svelte";

@@ -10,9 +10,9 @@
 		type RowSelectionState,
 		type SortingState,
 	} from '@tanstack/table-core';
-	import { listHref, type ListState } from '@hmziq/brand-core/app/list-params';
-	import { fakeRequest, members, type Member, type MemberRole } from '@hmziq/brand-core/app/demo-data';
-	import { relativeDate } from '@hmziq/brand-core/app/format';
+	import { listHref, type ListState } from '@hmziqrs/brand-core/app/list-params';
+	import { fakeRequest, members, type Member, type MemberRole } from '@hmziqrs/brand-core/app/demo-data';
+	import { relativeDate } from '@hmziqrs/brand-core/app/format';
 	import {
 		allMembers,
 		changeRoles as changeRosterRoles,

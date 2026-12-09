@@ -1,4 +1,4 @@
-import { kindCount } from "@hmziq/brand-core/changelog";
+import { kindCount } from "@hmziqrs/brand-core/changelog";
 import type { ChangeSpots, Release, ReleaseLink, ReleasePictureInfo } from "#brand/blocks/content/types.ts";
 
 export const blogReleases: Release[] = [

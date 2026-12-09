@@ -7,7 +7,7 @@
 	import Mark from "$brand/components/mark.svelte";
 	import { cn } from "$brand/utils.js";
 	import type { Workspace } from "./types.js";
-	import type { WorkspaceSwitcherProps } from "@hmziq/brand-core/props";
+	import type { WorkspaceSwitcherProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		workspaces,

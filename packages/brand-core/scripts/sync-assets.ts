@@ -17,7 +17,7 @@ rmSync(socialOut, { recursive: true, force: true })
 mkdirSync(socialOut, { recursive: true })
 for (const name of social) {
   const source = readFileSync(join(socialSource, `${name}.ts`), "utf8").replaceAll("../../../packages/brand-core/src/", "../src/")
-  if (source.includes("../../../")) throw new Error(`${name}.ts still points outside @hmziq/brand-core: ../../../`)
+  if (source.includes("../../../")) throw new Error(`${name}.ts still points outside @hmziqrs/brand-core: ../../../`)
   writeFileSync(join(socialOut, `${name}.ts`), source)
 }
 

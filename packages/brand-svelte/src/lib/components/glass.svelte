@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { GlassProps } from "@hmziq/brand-core/props";
+	import type { GlassProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
-	import "@hmziq/brand-core/glass.css";
+	import "@hmziqrs/brand-core/glass.css";
 
 	let {
 		variant = "frost",

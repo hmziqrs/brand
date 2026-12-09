@@ -1,1 +1,1 @@
-export { docsBlocks } from '@hmziq/brand-core/docs-reference';
+export { docsBlocks } from '@hmziqrs/brand-core/docs-reference';

@@ -6,11 +6,11 @@ import ShaderMaterial from "#brand/components/shader-material.astro";
 import Button from "#brand/starwind/button/Button.astro";
 import LiveNumber from "#brand/blocks/live/live-number.astro";
 import LiveRuntime from "#brand/blocks/live/live-runtime.astro";
-import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-import { liveTileSnapshot, liveChartPath, previewPackets } from "@hmziq/brand-core/live";
-import type { LiveWidgetProps } from "@hmziq/brand-core/props";
-import { type as typeRole } from "@hmziq/brand-core/recipes";
-import "@hmziq/brand-core/materials.css";
+import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
+import { liveTileSnapshot, liveChartPath, previewPackets } from "@hmziqrs/brand-core/live";
+import type { LiveWidgetProps } from "@hmziqrs/brand-core/props";
+import { type as typeRole } from "@hmziqrs/brand-core/recipes";
+import "@hmziqrs/brand-core/materials.css";
 interface Props extends LiveWidgetProps { class?: string }
 const { snapshot: supplied, kind = "downloads", autoplay = true, presentation = "widget", group, class: className } = Astro.props;
 const snapshot = supplied ?? liveTileSnapshot(kind);

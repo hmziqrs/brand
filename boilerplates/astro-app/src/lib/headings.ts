@@ -1,4 +1,4 @@
-import { slug } from "@hmziq/brand-core/scroll-spy";
+import { slug } from "@hmziqrs/brand-core/scroll-spy";
 import type { TocItem } from "#brand/components/toc.astro";
 
 const heading = /^#{2,3}\s+(.+?)\s*$/;

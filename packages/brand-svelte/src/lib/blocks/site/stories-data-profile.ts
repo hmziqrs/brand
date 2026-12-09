@@ -1,4 +1,4 @@
-import type { CvData } from "@hmziq/brand-core/cv-page";
+import type { CvData } from "@hmziqrs/brand-core/cv-page";
 
 export const cvData: CvData = {
 	site: 'cv.hmziq.rs',

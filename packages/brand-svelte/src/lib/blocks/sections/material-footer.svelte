@@ -11,7 +11,7 @@
 	import DitherName from "$brand/components/dither-name.svelte";
 	import FooterColumns from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
-	import type { MaterialFooterProps } from "@hmziq/brand-core/props";
+	import type { MaterialFooterProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		site,

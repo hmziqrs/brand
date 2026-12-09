@@ -5,5 +5,5 @@
     "types": ["node", "astro/client"],
     "ignoreDeprecations": "6.0"
   },
-  "include": ["*.ts", "routes/*.ts", "../node_modules/@hmziq/brand-core/site-env.d.ts"]
+  "include": ["*.ts", "routes/*.ts", "../node_modules/@hmziqrs/brand-core/site-env.d.ts"]
 }

@@ -2,7 +2,7 @@
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import { cn } from "$brand/utils.js";
 	import type { DetailItem } from "./types.js";
-	import type { DetailListProps } from "@hmziq/brand-core/props";
+	import type { DetailListProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		items,

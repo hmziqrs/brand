@@ -1,14 +1,14 @@
-export type { ChangeKind, DocsMenu, DocsPage, FaqItem, InstallStep, PostBlock, PostSection, ReleasePictureInfo, SpotState, TopicTone } from "@hmziq/brand-core/data";
+export type { ChangeKind, DocsMenu, DocsPage, FaqItem, InstallStep, PostBlock, PostSection, ReleasePictureInfo, SpotState, TopicTone } from "@hmziqrs/brand-core/data";
 import type { Component } from "svelte";
-import type { Channel as CoreChannel } from "@hmziq/brand-core/vocabulary";
+import type { Channel as CoreChannel } from "@hmziqrs/brand-core/vocabulary";
 
-export type { TopicShelf } from "@hmziq/brand-core/vocabulary";
-export type { Link as ReleaseLink } from "@hmziq/brand-core/vocabulary";
-export type { ChangeItem, ChangeSpots, ChangeRelease as Release } from "@hmziq/brand-core/changelog";
+export type { TopicShelf } from "@hmziqrs/brand-core/vocabulary";
+export type { Link as ReleaseLink } from "@hmziqrs/brand-core/vocabulary";
+export type { ChangeItem, ChangeSpots, ChangeRelease as Release } from "@hmziqrs/brand-core/changelog";
 /** @deprecated */
-export { KIND_TONE as kindTone } from "@hmziq/brand-core/changelog";
+export { KIND_TONE as kindTone } from "@hmziqrs/brand-core/changelog";
 
-export type { PostItem } from "@hmziq/brand-core/vocabulary";
+export type { PostItem } from "@hmziqrs/brand-core/vocabulary";
 
 export type LegalBlock = readonly ["p" | "caps", string] | readonly ["ul", string[]] | readonly ["defs", [term: string, text: string][]];
 

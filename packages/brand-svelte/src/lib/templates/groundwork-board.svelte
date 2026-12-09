@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
 	import Tag from "$brand/components/tag.svelte";
-	import type { Tone } from "@hmziq/brand-core/tones";
+	import type { Tone } from "@hmziqrs/brand-core/tones";
 	import { Avatar, AvatarFallback } from "$brand/ui/avatar/index.js";
 	import { Progress, ProgressLabel, ProgressValue } from "$brand/ui/progress/index.js";
 	import { cn } from "$brand/utils.js";

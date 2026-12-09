@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { monotonePath, niceTicks } from "@hmziq/brand-core/charts";
+	import { monotonePath, niceTicks } from "@hmziqrs/brand-core/charts";
 
 	type Point = { label: string; value: number; previous?: number };
 

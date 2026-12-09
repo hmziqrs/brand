@@ -4,7 +4,7 @@ import { Moon, Sun } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import { button } from "#brand/starwind/button/variants.ts";
 import { site } from "#brand/site.ts";
-import type { ThemeToggleProps } from "@hmziq/brand-core/props";
+import type { ThemeToggleProps } from "@hmziqrs/brand-core/props";
 
 type Props = ThemeToggleProps & Omit<HTMLAttributes<"button">, keyof ThemeToggleProps | "children" | "type">;
 
@@ -26,7 +26,7 @@ const pressed = site.theme.default !== "light";
 </button>
 
 <script>
-  import { toggleTheme } from "@hmziq/brand-core/theme";
+  import { toggleTheme } from "@hmziqrs/brand-core/theme";
 
   document.addEventListener("click", (event) => {
     const toggle = (event.target as Element | null)?.closest?.("[data-theme-toggle]");

@@ -97,7 +97,7 @@ function brandConfig(nonUi: boolean, stylesheet: string | null, typescript: unkn
   const scopes = nonUi ? repoScope() : [uiScope(stylesheet), repoScope()].join("\n");
   const body = `  scopes: [\n${scopes}\n  ],`;
   if (!typescript) return `export default {\n${body}\n};\n`;
-  return `import { defineConfig } from "@hmziq/brand-check";
+  return `import { defineConfig } from "@hmziqrs/brand-check";
 
 export default defineConfig({
 ${body}
@@ -106,8 +106,8 @@ ${body}
 }
 
 const oxlintConfig = `import { defineConfig } from "oxlint";
-import base from "@hmziq/brand-check/oxlint";
-import typeAware from "@hmziq/brand-check/oxlint/type-aware";
+import base from "@hmziqrs/brand-check/oxlint";
+import typeAware from "@hmziqrs/brand-check/oxlint/type-aware";
 
 export default defineConfig({
   extends: [base, typeAware],
@@ -171,13 +171,13 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
   const legacy = [".oxlintrc.json", ".oxlintrc.jsonc"].find((name) => existsSync(join(cwd, name)));
   const oxlintName = typescript ? "oxlint.config.ts" : "oxlint.config.mjs";
   if (legacy !== undefined) {
-    console.log(`skipped ${oxlintName} (${legacy} exists; add "@hmziq/brand-check/oxlint" to its extends)`);
+    console.log(`skipped ${oxlintName} (${legacy} exists; add "@hmziqrs/brand-check/oxlint" to its extends)`);
   } else {
     write(cwd, oxlintName, oxlintConfig, options.force);
   }
   write(cwd, ".oxfmtrc.json", readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"), options.force);
   if (options.hook) write(cwd, ".claude/settings.json", hookSettings, options.force);
-  console.log('tsconfig: add "@hmziq/brand-check/tsconfig.strict.json" to "extends" without dropping the existing one');
+  console.log('tsconfig: add "@hmziqrs/brand-check/tsconfig.strict.json" to "extends" without dropping the existing one');
   return 0;
 }
 

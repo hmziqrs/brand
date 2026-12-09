@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
-	import type { PricingCompareProps } from "@hmziq/brand-core/props";
+	import { type } from "@hmziqrs/brand-core/recipes";
+	import type { PricingCompareProps } from "@hmziqrs/brand-core/props";
 	import Check from "@lucide/svelte/icons/check";
 	import Minus from "@lucide/svelte/icons/minus";
 	import { cn } from "$brand/utils.js";

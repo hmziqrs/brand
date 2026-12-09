@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { ReleaseHeadProps } from "@hmziq/brand-core/props";
+	import type { ReleaseHeadProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
-	import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";
+	import { dateLabel, dateTime } from "@hmziqrs/brand-core/changelog";
 	import KindTag from "./kind-tag.svelte";
 	import type { Release } from "./types.js";
 

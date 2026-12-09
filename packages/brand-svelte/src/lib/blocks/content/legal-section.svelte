@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { slug } from "@hmziq/brand-core/scroll-spy";
-	import { type } from "@hmziq/brand-core/recipes";
-	import type { LegalSectionProps } from "@hmziq/brand-core/props";
+	import { slug } from "@hmziqrs/brand-core/scroll-spy";
+	import { type } from "@hmziqrs/brand-core/recipes";
+	import type { LegalSectionProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		n,

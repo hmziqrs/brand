@@ -3,8 +3,8 @@
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
 	import Tag from "$brand/components/tag.svelte";
 	import { cn } from "$brand/utils.js";
-	import { isActive } from "@hmziq/brand-core/app/nav";
-	import type { AppPageHeaderProps } from "@hmziq/brand-core/props";
+	import { isActive } from "@hmziqrs/brand-core/app/nav";
+	import type { AppPageHeaderProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 

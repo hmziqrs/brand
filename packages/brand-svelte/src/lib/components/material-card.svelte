@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
-	import { materialFor } from "@hmziq/brand-core/shaders/materials";
+	import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
+	import { materialFor } from "@hmziqrs/brand-core/shaders/materials";
 	import ShaderMaterial from "./shader-material.svelte";
 	import Glass from "./glass.svelte";
 	import type { Snippet } from "svelte";
 
-	import type { MaterialCardProps } from "@hmziq/brand-core/props";
+	import type { MaterialCardProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		title,

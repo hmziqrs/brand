@@ -18,7 +18,7 @@
 	import { settingsForm, type FormResult } from '#lib/settings-form.svelte.js';
 	import { profileSchema, type ProfileValues } from '#lib/settings-schemas.js';
 	import { DemoLoad } from '#lib/demo-load.svelte.js';
-	import { currentUser, timeZones } from '@hmziq/brand-core/app/demo-data';
+	import { currentUser, timeZones } from '@hmziqrs/brand-core/app/demo-data';
 	import type { PageProps } from './$types';
 
 	let { form: action }: PageProps = $props();

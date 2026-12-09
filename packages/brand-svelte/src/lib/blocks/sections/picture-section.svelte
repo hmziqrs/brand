@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
-	import type { PictureSectionProps } from "@hmziq/brand-core/props";
+	import type { PictureSectionProps } from "@hmziqrs/brand-core/props";
 	import Container from "$brand/blocks/site/container.svelte";
 	import PictureGrid from "$brand/components/picture-grid.svelte";
 	import SectionHead from "./section-head.svelte";

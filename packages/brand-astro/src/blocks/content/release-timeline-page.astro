@@ -1,8 +1,8 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
-import * as recipes from "@hmziq/brand-core/recipes";
-import { dateLabel, dateTime } from "@hmziq/brand-core/changelog";
-import type { ReleaseTimelinePageProps } from "@hmziq/brand-core/props";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { dateLabel, dateTime } from "@hmziqrs/brand-core/changelog";
+import type { ReleaseTimelinePageProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
@@ -99,7 +99,7 @@ const Wrap = bare ? "div" : Section;
 </Wrap>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountEach } from "@hmziqrs/brand-core/page";
   import { applyReleases, wireReleases } from "./release-list";
 
   wireReleases();

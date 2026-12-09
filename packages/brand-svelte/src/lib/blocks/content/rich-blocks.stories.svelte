@@ -6,7 +6,7 @@
 </script>
 
 <script lang="ts">
-	import type { RichBlock } from '@hmziq/brand-core/rich-blocks'
+	import type { RichBlock } from '@hmziqrs/brand-core/rich-blocks'
 
 	const blocks: RichBlock[] = [
 		['p', 'claude-multi is a CLI that runs **several Claude Code instances** at once, each with its own `~/.claude-<name>/` directory. See the [docs](https://claude-multi.hmziq.xyz/docs/).'],

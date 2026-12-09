@@ -4,7 +4,7 @@
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import Scene from "$brand/components/scene.svelte";
 	import SectionHead from "./section-head.svelte";
-	import type { CommitmentCardsProps } from "@hmziq/brand-core/props";
+	import type { CommitmentCardsProps } from "@hmziqrs/brand-core/props";
 	import type { CommitmentsData } from "$brand/blocks/site/company-types.js";
 
 	let { data, accent = true, class: className }: CommitmentCardsProps & { data: CommitmentsData; class?: string } = $props();

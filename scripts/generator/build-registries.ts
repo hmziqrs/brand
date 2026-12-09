@@ -79,6 +79,6 @@ const coreVersion: string = readJson<{ version: string }>(join(root, "packages/b
 console.log(`Registries built into ${out} (${astroRegistry.items.length} Astro items).`);
 if (coreVersion === "0.0.0") {
   console.log(
-    "Note: @hmziq/brand-core is still 0.0.0 (unreleased), so the registries' core dependency points nowhere yet. Bump and publish core, re-run `bun run registry:generate && bun run registry:build`, then deploy.",
+    "Note: @hmziqrs/brand-core is still 0.0.0 (unreleased), so the registries' core dependency points nowhere yet. Bump and publish core, re-run `bun run registry:generate && bun run registry:build`, then deploy.",
   );
 }

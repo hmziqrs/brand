@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { AccentTitleProps } from "@hmziq/brand-core/props";
+	import type { AccentTitleProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		title,

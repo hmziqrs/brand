@@ -3,7 +3,7 @@
 	import ChevronLeft from "@lucide/svelte/icons/chevron-left";
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { TablePaginationProps } from "@hmziq/brand-core/props";
+	import type { TablePaginationProps } from "@hmziqrs/brand-core/props";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 

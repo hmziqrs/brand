@@ -2,7 +2,7 @@
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
 
-	import type { BentoProps } from "@hmziq/brand-core/props";
+	import type { BentoProps } from "@hmziqrs/brand-core/props";
 
 	let { class: className, children }: BentoProps & { class?: string; children: Snippet } = $props();
 </script>

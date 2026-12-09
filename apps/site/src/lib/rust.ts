@@ -1,4 +1,4 @@
-import { mountCanvas, onThemeChange, readColor, reducedMotion, rgba, rng, valueNoise, type RGB } from "@hmziq/brand-core/motion/canvas";
+import { mountCanvas, onThemeChange, readColor, reducedMotion, rgba, rng, valueNoise, type RGB } from "@hmziqrs/brand-core/motion/canvas";
 
 export type Stage = 0 | 1 | 2 | 3;
 

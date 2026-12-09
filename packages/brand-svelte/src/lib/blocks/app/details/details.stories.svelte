@@ -16,7 +16,7 @@
 	import SkeletonDetails from '../states/skeleton-details.svelte'
 	import Tag from '$brand/components/tag.svelte'
 	import { Button } from '$brand/ui/button/index.js'
-	import { memberById, members } from '@hmziq/brand-core/app/demo-data'
+	import { memberById, members } from '@hmziqrs/brand-core/app/demo-data'
 
 	const ada = memberById('usr_06') ?? members[0]
 	const maya = memberById('usr_01') ?? members[0]

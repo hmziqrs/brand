@@ -1,13 +1,13 @@
 ---
 import { Check, KeyRound } from "@lucide/astro";
 import { siApple, siLinux } from "simple-icons";
-import { bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth } from "@hmziq/brand-core/motion/release-loop";
-import { type } from "@hmziq/brand-core/recipes";
-import type { ReleaseLoopProps } from "@hmziq/brand-core/props";
+import { bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth } from "@hmziqrs/brand-core/motion/release-loop";
+import { type } from "@hmziqrs/brand-core/recipes";
+import type { ReleaseLoopProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import BrandIcon from "./brand-icon.astro";
 
-import type { ReleaseInstaller, ReleaseStep } from "@hmziq/brand-core/data";
+import type { ReleaseInstaller, ReleaseStep } from "@hmziqrs/brand-core/data";
 
 export type { ReleaseInstaller, ReleaseStep };
 
@@ -130,9 +130,9 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
 </div>
 
 <script>
-  import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-  import { advanceLoop, bumpPatch, fillVersion, installerView, loopHeight, loopPoint, loopStage, loopStart, loopWidth, nearestOnLoop } from "@hmziq/brand-core/motion/release-loop";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+  import { advanceLoop, bumpPatch, fillVersion, installerView, loopHeight, loopPoint, loopStage, loopStart, loopWidth, nearestOnLoop } from "@hmziqrs/brand-core/motion/release-loop";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   type LoopData = { version: string; logs: string[]; signs: string[] };
 

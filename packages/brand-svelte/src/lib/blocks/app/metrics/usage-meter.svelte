@@ -3,7 +3,7 @@
 	import RingGauge from "$brand/components/ring-gauge.svelte";
 	import { cn, styleText } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
-	import type { UsageMeterProps } from "@hmziq/brand-core/props";
+	import type { UsageMeterProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		label,

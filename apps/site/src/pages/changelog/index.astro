@@ -1,7 +1,7 @@
 ---
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { changelogPage, changelogSummary } from "@hmziq/brand-core/changelog";
+import { changelogPage, changelogSummary } from "@hmziqrs/brand-core/changelog";
 import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
 import Container from "#brand/blocks/site/container.astro";
 import PageHero from "../../components/page/page-hero.astro";
@@ -22,7 +22,7 @@ const lede = `${latest ? `The kit is at ${latest.v}. ` : ""}Every release of bra
       bare
       links={[
         { label: "CHANGELOG.md", href: `${links.github}/blob/master/CHANGELOG.md`, external: true },
-        { label: "On npm", href: "https://www.npmjs.com/package/@hmziq/brand-core", external: true },
+        { label: "On npm", href: "https://www.npmjs.com/package/@hmziqrs/brand-core", external: true },
       ]}
     />
   </Container>

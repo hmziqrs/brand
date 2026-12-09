@@ -1,5 +1,5 @@
 ---
-import type { HeatFieldProps } from "@hmziq/brand-core/props";
+import type { HeatFieldProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
 interface Props extends HeatFieldProps {
@@ -16,8 +16,8 @@ const { cell = 8, lens = 170, lift = 0.9, class: className } = Astro.props;
 </span>
 
 <script>
-  import { mountHeatField } from "@hmziq/brand-core/motion/heat-field";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountHeatField } from "@hmziqrs/brand-core/motion/heat-field";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='heat-field']", (root) => {
     const canvas = root.querySelector("canvas");

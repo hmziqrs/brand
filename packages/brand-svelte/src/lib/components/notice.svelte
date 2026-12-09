@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { NoticeProps } from "@hmziq/brand-core/props";
+	import type { NoticeProps } from "@hmziqrs/brand-core/props";
 	import CircleCheck from "@lucide/svelte/icons/circle-check";
 	import Info from "@lucide/svelte/icons/info";
 	import OctagonAlert from "@lucide/svelte/icons/octagon-alert";

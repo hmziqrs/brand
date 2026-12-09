@@ -1,5 +1,5 @@
 ---
-import type { DragWindowProps } from "@hmziq/brand-core/props";
+import type { DragWindowProps } from "@hmziqrs/brand-core/props";
 import { Move } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
 import Glass from "./glass.astro";
@@ -26,7 +26,7 @@ const { title, drag = true, bounds = "[data-window-bounds]", class: className } 
 </figure>
 
 <script>
-  import { dragClamp, dragRoom } from "@hmziq/brand-core/changelog";
+  import { dragClamp, dragRoom } from "@hmziqrs/brand-core/changelog";
 
   type Hold = { box: HTMLElement; px: number; py: number; x: number; y: number; room: ReturnType<typeof dragRoom> };
   let hold: Hold | null = null;

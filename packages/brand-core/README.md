@@ -1,4 +1,4 @@
-# @hmziq/brand-core
+# @hmziqrs/brand-core
 
 The hmziq brand, framework-free. Everything not tied to a framework: the
 theme tokens (`theme.css`), color math, the logo recipe, ring art, the Shiki
@@ -12,8 +12,8 @@ The Svelte kit and the Astro kit are built on it. An Astro site on the kit never
 A site without a kit imports the theme straight from here:
 
 ```css
-@import "@hmziq/brand-core/theme.css";
-@source "../node_modules/@hmziq/brand-core/src";
+@import "@hmziqrs/brand-core/theme.css";
+@source "../node_modules/@hmziqrs/brand-core/src";
 ```
 
 `tones.ts`, `recipes.ts`, `site.ts` and `social.ts` hold class names Tailwind
@@ -79,12 +79,12 @@ light and dark variants and the Tailwind utilities every site needs, while
 imports `system.css` and its own palette instead of `theme.css`:
 
 ```css
-@import "@hmziq/brand-core/system.css";
+@import "@hmziqrs/brand-core/system.css";
 @import "./palette.css";
 ```
 
 A palette sets every token listed in `paletteTokens`
-(`@hmziq/brand-core/palette`) in both `:root`/`.light` and `.dark`.
+(`@hmziqrs/brand-core/palette`) in both `:root`/`.light` and `.dark`.
 `hmziq-brand contrast` measures the pairs against `system.css`:
 
 ```sh
@@ -93,27 +93,27 @@ hmziq-brand contrast --theme src/palette.css
 
 The Astro kit's `SiteHead` takes `palette` (the raw palette CSS) so the
 head tags and `theme-color` follow the site's colors. Sites without the Astro
-kit call `themeColors(paletteCss + systemCss)` from `@hmziq/brand-core/head`
+kit call `themeColors(paletteCss + systemCss)` from `@hmziqrs/brand-core/head`
 for the same values. Point `theme` in `brand.config.ts` at the palette and
 the colors rule skips it automatically.
 
-The social card renderers in `@hmziq/brand-core/social/*` never read CSS:
+The social card renderers in `@hmziqrs/brand-core/social/*` never read CSS:
 they take a token map, and the site brings `@resvg/resvg-js` to draw with. Build it with `readTheme` from
-`@hmziq/brand-core/color`, palette first, and pass one mode's tokens:
+`@hmziqrs/brand-core/color`, palette first, and pass one mode's tokens:
 
 ```ts
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
-import { color, readTheme, svgPaint } from "@hmziq/brand-core/color";
-import { settings } from "@hmziq/brand-core/social/settings";
-import { signedCard } from "@hmziq/brand-core/social/signed";
+import { color, readTheme, svgPaint } from "@hmziqrs/brand-core/color";
+import { settings } from "@hmziqrs/brand-core/social/settings";
+import { signedCard } from "@hmziqrs/brand-core/social/signed";
 
 const path = (specifier: string) => fileURLToPath(import.meta.resolve(specifier));
 const paletteCss = readFileSync("src/styles/palette.css", "utf8");
-const systemCss = readFileSync(path("@hmziq/brand-core/system.css"), "utf8");
+const systemCss = readFileSync(path("@hmziqrs/brand-core/system.css"), "utf8");
 const theme = readTheme(`${paletteCss}\n${systemCss}`);
-const fontFiles = settings.fonts.map((name) => path(`@hmziq/brand-core/assets/fonts/${name}`));
+const fontFiles = settings.fonts.map((name) => path(`@hmziqrs/brand-core/assets/fonts/${name}`));
 const png = signedCard({ Resvg, fontFiles, color, svgPaint }, theme.dark, {
   width: 1200,
   height: 630,
@@ -128,7 +128,7 @@ const png = signedCard({ Resvg, fontFiles, color, svgPaint }, theme.dark, {
 
 ## Built, not source
 
-The export map points at `dist/`, built by `bun run --filter @hmziq/brand-core
+The export map points at `dist/`, built by `bun run --filter @hmziqrs/brand-core
 build` (tsup): the published package has to load in plain Node. A site's
 `astro.config.ts` imports the Markdown plugins there, and Node refuses to
 strip types from anything under `node_modules`. `bun install` builds it
@@ -136,7 +136,7 @@ strip types from anything under `node_modules`. `bun install` builds it
 `bun scripts/ensure-built.ts` rebuilds only when the source changed, and the
 Astro integration warns in dev and fails a build when `dist/` is stale.
 
-Versioned with `@hmziq/brand-astro`, `@hmziq/brand-check` and
-`@hmziq/brand-svelte` as one fixed group.
+Versioned with `@hmziqrs/brand-astro`, `@hmziqrs/brand-check` and
+`@hmziqrs/brand-svelte` as one fixed group.
 
 Free for personal projects with a visible credit. Commercial use, or no credit, needs a paid license. See [LICENSE](./LICENSE).

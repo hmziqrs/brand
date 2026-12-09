@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { QuestionProps } from "@hmziq/brand-core/props";
+	import type { QuestionProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 	import Minus from "@lucide/svelte/icons/minus";
 	import Plus from "@lucide/svelte/icons/plus";

@@ -22,7 +22,7 @@
 		currentWorkspaceId,
 		fakeRequest,
 		workspaces,
-	} from '@hmziq/brand-core/app/demo-data';
+	} from '@hmziqrs/brand-core/app/demo-data';
 	import type { PageProps } from './$types';
 
 	let { form: action }: PageProps = $props();

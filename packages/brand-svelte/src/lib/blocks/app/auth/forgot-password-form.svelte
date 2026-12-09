@@ -4,7 +4,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
 	import { cn } from "$brand/utils.js";
-	import type { ForgotPasswordFormProps } from "@hmziq/brand-core/props";
+	import type { ForgotPasswordFormProps } from "@hmziqrs/brand-core/props";
 	import AuthField from "./auth-field.svelte";
 	import { authFieldClass } from "./field-class.js";
 	import type { FormResult } from "./types.js";

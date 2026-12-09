@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Search from "@lucide/svelte/icons/search";
 	import { cn } from "$brand/utils.js";
-	import type { DocsSearchProps } from "@hmziq/brand-core/props";
+	import type { DocsSearchProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		label = "Search the docs",

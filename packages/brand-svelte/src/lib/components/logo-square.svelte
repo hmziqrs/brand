@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { styleText } from "$brand/utils.js";
-	import type { LogoColor, LogoLook } from "@hmziq/brand-core/logo";
+	import type { LogoColor, LogoLook } from "@hmziqrs/brand-core/logo";
 	import { squareStyle } from "./logo-style.js";
 
 	let { look, size, color }: { look: LogoLook; size: number; color: LogoColor } = $props();

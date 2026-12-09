@@ -4,9 +4,9 @@
   import Play from "@lucide/svelte/icons/play";
   import Shuffle from "@lucide/svelte/icons/shuffle";
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-  import { materialTextDefaults, materialTextMaterials, materialTextRanges, normalizeMaterialText, type MaterialTextLook, type MaterialTextNumber } from "@hmziq/brand-core/material-text";
-  import { logoColors } from "@hmziq/brand-core/logo";
-  import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+  import { materialTextDefaults, materialTextMaterials, materialTextRanges, normalizeMaterialText, type MaterialTextLook, type MaterialTextNumber } from "@hmziqrs/brand-core/material-text";
+  import { logoColors } from "@hmziqrs/brand-core/logo";
+  import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
   import MaterialText from "$brand/components/material-text.svelte";
   import Segmented from "$brand/components/segmented.svelte";
   import { Button } from "$brand/ui/button/index.js";

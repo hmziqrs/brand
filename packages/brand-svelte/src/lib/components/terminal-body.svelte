@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import type { TerminalBodyProps } from "@hmziq/brand-core/props";
+	import type { TerminalBodyProps } from "@hmziqrs/brand-core/props";
 
 	let { class: className, style, children, ...rest }: TerminalBodyProps & { class?: string; children?: import("svelte").Snippet } & Record<string, unknown> = $props();
 </script>

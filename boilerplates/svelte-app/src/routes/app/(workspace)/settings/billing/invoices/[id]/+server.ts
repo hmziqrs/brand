@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { billing } from '@hmziq/brand-core/app/demo-data';
+import { billing } from '@hmziqrs/brand-core/app/demo-data';
 
 export const GET: RequestHandler = ({ params }) => {
 	const invoice = billing.invoices.find((candidate) => candidate.id === params.id);

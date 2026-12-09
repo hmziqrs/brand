@@ -1,10 +1,10 @@
 <script lang="ts" module>
-	export type { StepCard } from "@hmziq/brand-core/data";
+	export type { StepCard } from "@hmziqrs/brand-core/data";
 </script>
 
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import type { StepCardsProps } from "@hmziq/brand-core/props";
+	import type { StepCardsProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 
 	let {

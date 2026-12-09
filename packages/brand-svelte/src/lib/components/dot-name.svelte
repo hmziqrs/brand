@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { DotNameProps } from "@hmziq/brand-core/props";
+	import type { DotNameProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
-	import { dotNameGrid, mountDotName } from "@hmziq/brand-core/motion/dot-name";
+	import { dotNameGrid, mountDotName } from "@hmziqrs/brand-core/motion/dot-name";
 
 	let {
 		word,

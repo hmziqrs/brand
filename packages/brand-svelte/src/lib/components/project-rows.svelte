@@ -1,13 +1,13 @@
 <script lang="ts" module>
-	export type { ProjectRow } from "@hmziq/brand-core/data";
+	export type { ProjectRow } from "@hmziqrs/brand-core/data";
 </script>
 
 <script lang="ts">
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import FileCode from "@lucide/svelte/icons/file-code";
 	import { cn } from "$brand/utils.js";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import type { ProjectRowsProps } from "@hmziq/brand-core/props";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+	import type { ProjectRowsProps } from "@hmziqrs/brand-core/props";
 	import { Button } from "$brand/ui/button/index.js";
 	import CodeBlock from "./code-block.svelte";
 	import Mark from "./mark.svelte";

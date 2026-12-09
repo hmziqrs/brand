@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
@@ -8,7 +8,7 @@
 	import CornerRings from "$brand/components/corner-rings.svelte";
 	import Book from "$brand/components/book.svelte";
 	import SectionHead from "./section-head.svelte";
-	import type { BookStepsProps } from "@hmziq/brand-core/props";
+	import type { BookStepsProps } from "@hmziqrs/brand-core/props";
 
 	let { data, class: className }: BookStepsProps & { class?: string } = $props();
 

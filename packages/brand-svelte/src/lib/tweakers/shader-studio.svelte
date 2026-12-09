@@ -6,9 +6,9 @@
 	import Play from "@lucide/svelte/icons/play";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import Shuffle from "@lucide/svelte/icons/shuffle";
-	import { normalizeShaderRecipe, shaderAlgorithms, shaderLooks, shaderPalettes, shaderRecipeDocument, type ShaderRecipe } from "@hmziq/brand-core/shaders/catalog";
-	import { shaderSource } from "@hmziq/brand-core/shaders/source";
-	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+	import { normalizeShaderRecipe, shaderAlgorithms, shaderLooks, shaderPalettes, shaderRecipeDocument, type ShaderRecipe } from "@hmziqrs/brand-core/shaders/catalog";
+	import { shaderSource } from "@hmziqrs/brand-core/shaders/source";
+	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
 	import Segmented from "$brand/components/segmented.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";

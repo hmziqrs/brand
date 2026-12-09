@@ -3,11 +3,11 @@ import Glass from "#brand/components/glass.astro";
 import { Pause, Play } from "@lucide/astro";
 import Button from "#brand/starwind/button/Button.astro";
 import { cn } from "#brand/utils.ts";
-import { liveBentoPresets } from "@hmziq/brand-core/live-carousel-scenes";
-import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-import { carouselIndex } from "@hmziq/brand-core/live-carousel";
-import type { LiveBentoCardProps } from "@hmziq/brand-core/props";
-import "@hmziq/brand-core/live-carousel.css";
+import { liveBentoPresets } from "@hmziqrs/brand-core/live-carousel-scenes";
+import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
+import { carouselIndex } from "@hmziqrs/brand-core/live-carousel";
+import type { LiveBentoCardProps } from "@hmziqrs/brand-core/props";
+import "@hmziqrs/brand-core/live-carousel.css";
 interface Props extends LiveBentoCardProps { class?: string }
 const { preset = "showcase", items, label = "Live Bento", autoplay = true, glass = true, interval = 6500, initial = 0, class: className } = Astro.props;
 const scenes = items ?? liveBentoPresets[preset];
@@ -24,8 +24,8 @@ const index = carouselIndex(initial, scenes.length);
   <div class="live-carousel-footer"><span class="live-carousel-label">{label}</span><div class="live-carousel-pages" role="group" aria-label="Choose a scene">{scenes.map((scene, i) => (<button type="button" data-carousel-page={i} class="live-carousel-page focus-visible:outline-2 focus-visible:outline-ring" aria-label={`Show ${scene.title.replaceAll("\n", " ")}`} aria-current={i === index ? "true" : undefined} data-visited={i < index}><span class="live-carousel-track" aria-hidden="true"><span class="live-carousel-fill"></span></span></button>))}</div></div>
 </section>
 <script>
-  import { startLiveCarousel } from "@hmziq/brand-core/live-carousel";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { startLiveCarousel } from "@hmziqrs/brand-core/live-carousel";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>('[data-slot="live-bento-card"]', (root) => {
     const scenes = root.querySelectorAll<HTMLElement>(".live-carousel-scene");

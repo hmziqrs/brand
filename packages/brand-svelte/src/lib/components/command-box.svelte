@@ -2,7 +2,7 @@
 	import { cn } from "$brand/utils.js";
 	import Command from "./command.svelte";
 	import CopyButton from "./copy-button.svelte";
-	import type { CommandBoxProps } from "@hmziq/brand-core/props";
+	import type { CommandBoxProps } from "@hmziqrs/brand-core/props";
 
 	let { command, onCopied, class: className }: CommandBoxProps & { onCopied?: () => void; class?: string } = $props();
 </script>

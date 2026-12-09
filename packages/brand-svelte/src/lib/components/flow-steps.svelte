@@ -1,15 +1,15 @@
 <script lang="ts" module>
 	import type { Component, Snippet } from "svelte";
-	import type { FlowStepData } from "@hmziq/brand-core/data";
+	import type { FlowStepData } from "@hmziqrs/brand-core/data";
 
 	export type FlowStep = FlowStepData & { icon?: Component<{ class?: string }> };
 </script>
 
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { FlowStepsProps } from "@hmziq/brand-core/props";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import { observeFlowWires, type FlowWire } from "@hmziq/brand-core/motion/flow-wires";
+	import type { FlowStepsProps } from "@hmziqrs/brand-core/props";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+	import { observeFlowWires, type FlowWire } from "@hmziqrs/brand-core/motion/flow-wires";
 
 	let {
 		steps,

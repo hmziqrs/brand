@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { brandSite, brandStrings } from "$brand/site.js";
-	import { fill } from "@hmziq/brand-core/strings";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { fill } from "@hmziqrs/brand-core/strings";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import Tag from "$brand/components/tag.svelte";
 	import type { TopicShelf } from "./types.js";
-	import type { TopicCardsProps } from "@hmziq/brand-core/props";
+	import type { TopicCardsProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings().topics;
 	const site = brandSite();

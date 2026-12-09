@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Pause, Play } from "@lucide/astro";
-import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
-import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-import type { ShaderMaterialProps } from "@hmziq/brand-core/props";
+import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
+import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
+import type { ShaderMaterialProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 
@@ -113,8 +113,8 @@ const visualOpacity = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity
 </div>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
-  import { mountShaderMaterial } from "@hmziq/brand-core/shaders/mount";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { mountShaderMaterial } from "@hmziqrs/brand-core/shaders/mount";
 
   mountEach<HTMLElement>("[data-slot='shader-material']", (root) => mountShaderMaterial(root));
 </script>

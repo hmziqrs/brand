@@ -1,7 +1,7 @@
 ---
 import { cn } from "#brand/utils.ts";
-import type { RingFieldProps } from "@hmziq/brand-core/props";
-import { isAccentRing, ringFieldSets, ringFieldStars, setTransform, starAt } from "@hmziq/brand-core/motion/ring-field";
+import type { RingFieldProps } from "@hmziqrs/brand-core/props";
+import { isAccentRing, ringFieldSets, ringFieldStars, setTransform, starAt } from "@hmziqrs/brand-core/motion/ring-field";
 
 type Props = RingFieldProps & { class?: string };
 
@@ -29,8 +29,8 @@ const { class: className } = Astro.props;
 </div>
 
 <script>
-  import { driftRingField, ringFieldSets, ringFieldStars, setTransform, starAt } from "@hmziq/brand-core/motion/ring-field";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { driftRingField, ringFieldSets, ringFieldStars, setTransform, starAt } from "@hmziqrs/brand-core/motion/ring-field";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='ring-field']", (root) => {
     const stars = [...root.querySelectorAll<SVGCircleElement>("[data-star]")];

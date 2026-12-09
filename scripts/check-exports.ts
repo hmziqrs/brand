@@ -122,11 +122,11 @@ for (const target of Object.values(core.exports ?? {})) {
   }
 }
 
-if (missing.length) fail(`Paths missing from the @hmziq/brand-core tarball:\n${missing.map((path) => `  ${path}`).join("\n")}\nRun bun run build in packages/brand-core, or fix package.json files/exports.`)
+if (missing.length) fail(`Paths missing from the @hmziqrs/brand-core tarball:\n${missing.map((path) => `  ${path}`).join("\n")}\nRun bun run build in packages/brand-core, or fix package.json files/exports.`)
 
 const consumer = join(scratch, "consumer")
-mkdirSync(join(consumer, "node_modules", "@hmziq"), { recursive: true })
-symlinkSync(packageDir, join(consumer, "node_modules", "@hmziq", "brand-core"), "dir")
+mkdirSync(join(consumer, "node_modules", "@hmziqrs"), { recursive: true })
+symlinkSync(packageDir, join(consumer, "node_modules", "@hmziqrs", "brand-core"), "dir")
 writeFileSync(
   join(consumer, "import.mjs"),
   [
@@ -134,10 +134,10 @@ writeFileSync(
     'import { createRequire } from "node:module"',
     `const helpers = ${JSON.stringify(social)}`,
     "for (const name of helpers) {",
-    "  const helper = await import(`@hmziq/brand-core/social/${name}`)",
+    "  const helper = await import(`@hmziqrs/brand-core/social/${name}`)",
     '  if (Object.keys(helper).length === 0) throw new Error(`${name} exports nothing`)',
     "}",
-    'const font = createRequire(import.meta.url).resolve("@hmziq/brand-core/assets/fonts/onest-latin-400-normal.ttf")',
+    'const font = createRequire(import.meta.url).resolve("@hmziqrs/brand-core/assets/fonts/onest-latin-400-normal.ttf")',
     'if (statSync(font).size === 0) throw new Error("font is empty")',
     'console.log(`loaded ${helpers.length} social helpers and the fonts`)',
   ].join("\n"),

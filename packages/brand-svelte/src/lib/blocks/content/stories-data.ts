@@ -1,6 +1,6 @@
 import Mail from "@lucide/svelte/icons/mail";
 import { siGithub } from "simple-icons";
-import type { Tone } from "@hmziq/brand-core/tones";
+import type { Tone } from "@hmziqrs/brand-core/tones";
 import type { Channel, FaqItem, LegalDoc, PostItem, Release } from "./types.js";
 import type { TerminalLineData } from "$brand/components/terminal-line.js";
 import { shareIcons } from "./share-icons.js";

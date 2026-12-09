@@ -19,7 +19,7 @@
 		type BrandMotion,
 		type RingMotion,
 		type RingPreset,
-	} from "@hmziq/brand-core/motion/rings";
+	} from "@hmziqrs/brand-core/motion/rings";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
 	import { LEGACY_KEYS } from "./legacy-keys.js";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";

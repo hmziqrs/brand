@@ -6,7 +6,7 @@
 	import { Input } from "$brand/ui/input/index.js";
 	import { cn } from "$brand/utils.js";
 	import { debounced } from "$brand/blocks/app/state.svelte.js";
-	import type { CollectionToolbarProps } from "@hmziq/brand-core/props";
+	import type { CollectionToolbarProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		search,

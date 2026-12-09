@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { MaterialWashProps } from "@hmziq/brand-core/props";
+	import type { MaterialWashProps } from "@hmziqrs/brand-core/props";
 	import ShaderMaterial from "./shader-material.svelte";
 
 	let { preset = "copper-sweep", class: className }: MaterialWashProps & { class?: string } = $props();

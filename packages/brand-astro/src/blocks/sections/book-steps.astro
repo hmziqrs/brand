@@ -1,6 +1,6 @@
 ---
 import { RotateCcw } from "@lucide/astro";
-import { type } from "@hmziq/brand-core/recipes";
+import { type } from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Tag from "#brand/components/tag.astro";
@@ -8,7 +8,7 @@ import LineArt from "#brand/components/line-art.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
 import Book from "#brand/components/book.astro";
 import SectionHead from "./section-head.astro";
-import type { BookStepsProps } from "@hmziq/brand-core/props";
+import type { BookStepsProps } from "@hmziqrs/brand-core/props";
 
 interface Props extends BookStepsProps {
   class?: string;
@@ -85,7 +85,7 @@ const { data, class: className } = Astro.props;
 </section>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   const show = (root: HTMLElement, at: number) => {
     root.querySelectorAll<HTMLElement>("[data-book-step]").forEach((el) => {

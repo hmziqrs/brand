@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { brandSite, brandStrings } from "$brand/site.js";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { on } from "svelte/events";
-	import { isoDate } from "@hmziq/brand-core/format";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import { artFor } from "@hmziq/brand-core/motion/line-art";
+	import { isoDate } from "@hmziqrs/brand-core/format";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+	import { artFor } from "@hmziqrs/brand-core/motion/line-art";
 	import EmptyNote from "$brand/blocks/site/empty-note.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
 	import PictureCard from "$brand/components/picture-card.svelte";
 	import PostCard from "./post-card.svelte";
 	import PostMeta from "./post-meta.svelte";
 	import type { PostItem } from "./types.js";
-	import type { PostListProps } from "@hmziq/brand-core/props";
+	import type { PostListProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 	const site = brandSite();

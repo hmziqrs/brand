@@ -4,7 +4,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
-	import type { ProviderButtonsProps } from "@hmziq/brand-core/props";
+	import type { ProviderButtonsProps } from "@hmziqrs/brand-core/props";
 	import type { Provider } from "./types.js";
 
 	type Props = Omit<ProviderButtonsProps, "providers"> & { providers: Provider[] } & Omit<HTMLAttributes<HTMLDivElement>, "class"> & { class?: string };

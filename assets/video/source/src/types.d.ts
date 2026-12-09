@@ -8,7 +8,7 @@ declare module "*.ttf" {
   export default url
 }
 
-declare module "@hmziq/brand-core/theme.css" {
+declare module "@hmziqrs/brand-core/theme.css" {
   const css: string
   export default css
 }

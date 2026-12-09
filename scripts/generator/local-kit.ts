@@ -12,7 +12,7 @@ export type RegistryServer = { kill(): void; url: string };
 export function isCoreOnNpm(version: string): boolean {
   if (version === "0.0.0") return false;
   try {
-    execSync(`bun pm view @hmziq/brand-core@${version} version`, { cwd: root, stdio: "pipe" });
+    execSync(`bun pm view @hmziqrs/brand-core@${version} version`, { cwd: root, stdio: "pipe" });
     return true;
   } catch {
     return false;

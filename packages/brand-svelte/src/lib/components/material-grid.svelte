@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { MaterialGridProps } from "@hmziq/brand-core/props";
-	import { isDark, onThemeChange } from "@hmziq/brand-core/motion/canvas";
-	import { mountHoverGrid } from "@hmziq/brand-core/motion/hover-grid";
+	import type { MaterialGridProps } from "@hmziqrs/brand-core/props";
+	import { isDark, onThemeChange } from "@hmziqrs/brand-core/motion/canvas";
+	import { mountHoverGrid } from "@hmziqrs/brand-core/motion/hover-grid";
 	import ShaderMaterial from "./shader-material.svelte";
 
 	let {

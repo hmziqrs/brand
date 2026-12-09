@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import SquareTerminal from "@lucide/svelte/icons/square-terminal";
-	import type { TerminalWindowProps } from "@hmziq/brand-core/props";
+	import type { TerminalWindowProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

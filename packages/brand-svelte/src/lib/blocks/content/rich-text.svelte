@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { changeSegments, type ChangeSegment } from '@hmziq/brand-core/changelog';
+	import { changeSegments, type ChangeSegment } from '@hmziqrs/brand-core/changelog';
 	import { cn } from '$brand/utils.js';
 
 	let { text }: { text: string } = $props();

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { NewsletterMessage } from "@hmziq/brand-core/data";
-	import type { NewsletterFormProps } from "@hmziq/brand-core/props";
-	import type { Newsletter } from "@hmziq/brand-core/vocabulary";
-	import { type } from "@hmziq/brand-core/recipes";
+	import type { NewsletterMessage } from "@hmziqrs/brand-core/data";
+	import type { NewsletterFormProps } from "@hmziqrs/brand-core/props";
+	import type { Newsletter } from "@hmziqrs/brand-core/vocabulary";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import { brandSite, brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
 	import { Input } from "$brand/ui/input/index.js";

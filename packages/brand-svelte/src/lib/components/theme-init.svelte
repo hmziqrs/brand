@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { themeInitScript } from "@hmziq/brand-core/theme";
-	import type { ThemeInitProps } from "@hmziq/brand-core/props";
+	import { themeInitScript } from "@hmziqrs/brand-core/theme";
+	import type { ThemeInitProps } from "@hmziqrs/brand-core/props";
 	import { brandSite } from "$brand/site.js";
 
 	const config = brandSite();

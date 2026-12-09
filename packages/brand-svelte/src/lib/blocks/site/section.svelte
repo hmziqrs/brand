@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { slug } from "@hmziq/brand-core/scroll-spy";
+	import { slug } from "@hmziqrs/brand-core/scroll-spy";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$brand/utils.js";
-	import type { SectionProps } from "@hmziq/brand-core/props";
+	import type { SectionProps } from "@hmziqrs/brand-core/props";
 	import BandArcs from "$brand/components/band-arcs.svelte";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
 	import Container from "./container.svelte";

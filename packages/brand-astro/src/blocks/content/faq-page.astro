@@ -1,9 +1,9 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import { siGithub } from "simple-icons";
-import type { FaqPageProps } from "@hmziq/brand-core/props";
-import { faqCount, faqNumber, faqTopics, faqWords } from "@hmziq/brand-core/faq-search";
-import * as recipes from "@hmziq/brand-core/recipes";
+import type { FaqPageProps } from "@hmziqrs/brand-core/props";
+import { faqCount, faqNumber, faqTopics, faqWords } from "@hmziqrs/brand-core/faq-search";
+import * as recipes from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
@@ -90,10 +90,10 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
 </div>
 
 <script>
-  import { scrollSpy } from "@hmziq/brand-core/scroll-spy";
-  import { inPage } from "@hmziq/brand-core/rich-blocks";
-  import { faqNeedle } from "@hmziq/brand-core/faq-search";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { scrollSpy } from "@hmziqrs/brand-core/scroll-spy";
+  import { inPage } from "@hmziqrs/brand-core/rich-blocks";
+  import { faqNeedle } from "@hmziqrs/brand-core/faq-search";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   const stop = new WeakMap<HTMLElement, () => void>();
 

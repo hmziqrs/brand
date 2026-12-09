@@ -1,4 +1,4 @@
-export type { Crumb } from "@hmziq/brand-core/data";
+export type { Crumb } from "@hmziqrs/brand-core/data";
 import type { Component, Snippet } from "svelte";
 
 export type Icon = Component<{ class?: string }>;

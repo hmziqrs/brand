@@ -6,7 +6,7 @@ date: "2026-12-06"
 
 # Locking Down a Design System with Lints, Not Prose
 
-After three months of building the `hmziq` brand system across a shared core (`@hmziq/brand-core`), two component kits (Svelte 5 + Astro), two starter boilerplates, a website, and eight family projects, the same problem kept coming back: **design drift**.
+After three months of building the `hmziq` brand system across a shared core (`@hmziqrs/brand-core`), two component kits (Svelte 5 + Astro), two starter boilerplates, a website, and eight family projects, the same problem kept coming back: **design drift**.
 
 Every new page or AI agent session still had too many degrees of freedom. Someone would combine `text-4xl` with `leading-[1.02]` and `tracking-[-0.04em]`, pick `rounded-lg` on one card and `rounded-2xl` on another, drop a custom `shadow-[0_30px_80px_...]` on a window frame, or reach for `p-5` and `gap-10` next to `p-4` and `gap-8`. Meanwhile, the repo had accumulated **832 KB of markdown docs**, **132 tracked `.changeset/*.md` files**, **207 KB of code comments**, and a **9 KB `AGENTS.md`** that agents routinely ignored or forgot mid-session.
 
@@ -21,7 +21,7 @@ Instead of doing everything in one bloated chat session, we ran a strict **orche
 - **Orchestrator (main thread):** planned phases, verified sub-agent plans against the real codebase, sent findings back for re-verification, steered blocked terminals in real time, and ran final gates.
 - **Interactive sub-agents via `hc`:** Claude Code Opus (`claude --model opus --dangerously-skip-permissions`) for planning, re-verification, architecture, visual auditing, linter engineering, and blinded judging; Claude Code Sonnet (`claude --model sonnet --dangerously-skip-permissions`) for isolated ablation replicates; and OpenCode `DeepSeek V4.1 Flash [max]` (`opencode-go/deepseek-v4.1-flash#max`) for high-volume mechanical lint refactors (clearing 352 oxlint warnings without burning Opus tokens). Every agent ran interactively inside `hc` (watchable and steerable).
 - **Browser verification:** `agent-browser` (headless Chromium) capturing light/dark screenshots at `1440×900` and `390×844` plus `getComputedStyle` sweeps across Storybook, `astro-app`, `svelte-app`, and `apps/site`.
-- **Toolchain:** Bun only (`bun`, `bun run`, `bunx`), `oxlint`, `@hmziq/brand-check`, Tailwind v4 compiler API, `svelte-check`, `astro check`, and `tsc`.
+- **Toolchain:** Bun only (`bun`, `bun run`, `bunx`), `oxlint`, `@hmziqrs/brand-check`, Tailwind v4 compiler API, `svelte-check`, `astro check`, and `tsc`.
 
 ---
 
@@ -125,7 +125,7 @@ Rather than guessing what text to keep, we ran two pre-registered, blinded A/B/C
 
 ### Ablation 2: Code Comments (Interactive `hc` Claude Sub-Agents)
 
-- **Task:** add WhatsApp and Threads as share networks for `ShareBar` end-to-end (`@hmziq/brand-core/social`, Svelte + Astro `ShareBar`, tests, and `markup-fixtures.json`).
+- **Task:** add WhatsApp and Threads as share networks for `ShareBar` end-to-end (`@hmziqrs/brand-core/social`, Svelte + Astro `ShareBar`, tests, and `markup-fixtures.json`).
 - **Setup:** 9 isolated clones verified **AST-token-identical** (0 code mismatches), differing *only* in comments, executed by **9 interactive `hc` Claude Sonnet sub-agents** and graded by automated probes + a **28-assertion hidden acceptance test** + a blinded interactive **Opus `hc` judge** on comment-normalized diffs.
 
 | Condition | Comment bytes | Totals (3 reps) | **Median** | Judge median | Hidden test |

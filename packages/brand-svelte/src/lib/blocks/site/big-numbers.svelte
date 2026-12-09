@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { BigNumbersProps } from "@hmziq/brand-core/props";
+	import type { BigNumbersProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		items,

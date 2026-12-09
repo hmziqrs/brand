@@ -5,7 +5,7 @@
 	import Rings from '$brand/components/rings.svelte'
 	import Segmented from '$brand/components/segmented.svelte'
 	import { Button } from '$brand/ui/button/index.js'
-	import type { RingPreset } from '@hmziq/brand-core/motion/rings'
+	import type { RingPreset } from '@hmziqrs/brand-core/motion/rings'
 	import RingTweaker from './ring-tweaker.svelte'
 
 	const { Story } = defineMeta({

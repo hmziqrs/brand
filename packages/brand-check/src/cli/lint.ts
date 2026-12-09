@@ -6,7 +6,7 @@ import { hasPackage, missingTool, parseJsonc, resolvePackageBin, spawnBin, waitF
 
 export const lintUsage = `Usage: hmziq-brand lint [paths...] [oxlint options]
 
-Runs oxlint with the @hmziq/brand-check preset.
+Runs oxlint with the @hmziqrs/brand-check preset.
   --type-aware is passed when oxlint-tsgolint is installed.
   --deny-warnings and --report-unused-disable-directives-severity=error are always passed.
   A local oxlint.config.* or .oxlintrc.json is layered on top of the preset.

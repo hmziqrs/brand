@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
-	import type { StatGridProps } from "@hmziq/brand-core/props";
+	import type { StatGridProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		columns = 4,

@@ -29,9 +29,9 @@
         "@astrojs/sitemap": "^3.7.4",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@fontsource-variable/onest": "^5.3.1",
-        "@hmziq/brand-astro": "workspace:*",
-        "@hmziq/brand-core": "workspace:*",
-        "@hmziq/brand-roster": "workspace:*",
+        "@hmziqrs/brand-astro": "workspace:*",
+        "@hmziqrs/brand-core": "workspace:*",
+        "@hmziqrs/brand-roster": "workspace:*",
         "@lucide/astro": "^1.48.0",
         "@tailwindcss/vite": "^4.3.0",
         "astro": "^7.3.5",
@@ -54,10 +54,10 @@
       },
     },
     "assets/video/source": {
-      "name": "@hmziq/brand-video",
+      "name": "@hmziqrs/brand-video",
       "version": "0.0.0",
       "dependencies": {
-        "@hmziq/brand-core": "workspace:*",
+        "@hmziqrs/brand-core": "workspace:*",
         "@remotion/bundler": "4.0.531",
         "@remotion/cli": "4.0.531",
         "@remotion/renderer": "4.0.531",
@@ -78,8 +78,8 @@
         "@astrojs/node": "^11.1.6",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@fontsource-variable/onest": "^5.3.1",
-        "@hmziq/brand-astro": "workspace:*",
-        "@hmziq/brand-core": "workspace:*",
+        "@hmziqrs/brand-astro": "workspace:*",
+        "@hmziqrs/brand-core": "workspace:*",
         "@lucide/astro": "^1.48.0",
         "@tailwindcss/vite": "^4.3.0",
         "astro": "^7.3.5",
@@ -103,7 +103,7 @@
       "devDependencies": {
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@fontsource-variable/onest": "^5.3.1",
-        "@hmziq/brand-core": "workspace:*",
+        "@hmziqrs/brand-core": "workspace:*",
         "@lucide/svelte": "^1.52.0",
         "@sveltejs/adapter-bun": "^1.0.0",
         "@sveltejs/kit": "^3.1.0",
@@ -128,14 +128,14 @@
       },
     },
     "packages/brand-astro": {
-      "name": "@hmziq/brand-astro",
+      "name": "@hmziqrs/brand-astro",
       "version": "0.1.0",
       "dependencies": {
         "@astrojs/markdown-remark": "7.3.1",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@fontsource-variable/onest": "^5.3.1",
         "@fontsource/doto": "^5.3.0",
-        "@hmziq/brand-core": "workspace:^",
+        "@hmziqrs/brand-core": "workspace:^",
         "@lucide/astro": "^1.48.0",
         "@starwind-ui/astro": "^1.2.1",
         "@tailwindcss/forms": "^0.5.11",
@@ -148,7 +148,7 @@
       "devDependencies": {
         "@astrojs/check": "^0.9.10",
         "@axe-core/playwright": "^4.13.0",
-        "@hmziq/brand-check": "workspace:*",
+        "@hmziqrs/brand-check": "workspace:*",
         "@tailwindcss/vite": "^4.3.0",
         "astro": "^7.3.5",
         "playwright": "^1.63.0",
@@ -157,19 +157,19 @@
         "typescript": "~6.0.3",
       },
       "peerDependencies": {
-        "@hmziq/brand-check": "workspace:^",
+        "@hmziqrs/brand-check": "workspace:^",
         "@tailwindcss/vite": "^4.1.0",
         "astro": "^7.0.0",
         "tailwindcss": "^4.1.0",
         "three": "^0.184.0",
       },
       "optionalPeers": [
-        "@hmziq/brand-check",
+        "@hmziqrs/brand-check",
         "three",
       ],
     },
     "packages/brand-check": {
-      "name": "@hmziq/brand-check",
+      "name": "@hmziqrs/brand-check",
       "version": "0.1.0",
       "bin": {
         "hmziq-brand": "./dist/bin/hmziq-brand.js",
@@ -179,25 +179,25 @@
         "picomatch": "^4.0.2",
       },
       "devDependencies": {
-        "@hmziq/brand-core": "workspace:*",
+        "@hmziqrs/brand-core": "workspace:*",
         "@types/picomatch": "^4.0.0",
         "tsup": "8.5.1",
       },
       "peerDependencies": {
-        "@hmziq/brand-core": "workspace:^",
+        "@hmziqrs/brand-core": "workspace:^",
         "oxfmt": ">=0.82.0",
         "oxlint": ">=1.85.0",
         "oxlint-tsgolint": ">=7.0.2009",
       },
       "optionalPeers": [
-        "@hmziq/brand-core",
+        "@hmziqrs/brand-core",
         "oxfmt",
         "oxlint",
         "oxlint-tsgolint",
       ],
     },
     "packages/brand-core": {
-      "name": "@hmziq/brand-core",
+      "name": "@hmziqrs/brand-core",
       "version": "0.1.0",
       "dependencies": {
         "shiki": "4.4.3",
@@ -235,17 +235,17 @@
       ],
     },
     "packages/brand-roster": {
-      "name": "@hmziq/brand-roster",
+      "name": "@hmziqrs/brand-roster",
       "version": "0.0.0",
     },
     "packages/brand-svelte": {
-      "name": "@hmziq/brand-svelte",
+      "name": "@hmziqrs/brand-svelte",
       "version": "0.1.0",
       "dependencies": {
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@fontsource-variable/onest": "^5.3.1",
         "@fontsource/doto": "^5.3.0",
-        "@hmziq/brand-core": "workspace:^",
+        "@hmziqrs/brand-core": "workspace:^",
         "@internationalized/date": "^3.12.0",
         "@lucide/svelte": "^1.52.0",
         "@solana/spl-token": "^0.4.15",
@@ -511,17 +511,17 @@
 
     "@fontsource/doto": ["@fontsource/doto@5.3.0", "", {}, "sha512-LTsUEUijHxf/0XmRGF8CiS8GyMuSKQSfX5XzzFYjTzWZSG8yPi0p+OV1D3Z4Ra7AfTYZ+Wzra1waw+j/bJBBCw=="],
 
-    "@hmziq/brand-astro": ["@hmziq/brand-astro@workspace:packages/brand-astro"],
+    "@hmziqrs/brand-astro": ["@hmziqrs/brand-astro@workspace:packages/brand-astro"],
 
-    "@hmziq/brand-check": ["@hmziq/brand-check@workspace:packages/brand-check"],
+    "@hmziqrs/brand-check": ["@hmziqrs/brand-check@workspace:packages/brand-check"],
 
-    "@hmziq/brand-core": ["@hmziq/brand-core@workspace:packages/brand-core"],
+    "@hmziqrs/brand-core": ["@hmziqrs/brand-core@workspace:packages/brand-core"],
 
-    "@hmziq/brand-roster": ["@hmziq/brand-roster@workspace:packages/brand-roster"],
+    "@hmziqrs/brand-roster": ["@hmziqrs/brand-roster@workspace:packages/brand-roster"],
 
-    "@hmziq/brand-svelte": ["@hmziq/brand-svelte@workspace:packages/brand-svelte"],
+    "@hmziqrs/brand-svelte": ["@hmziqrs/brand-svelte@workspace:packages/brand-svelte"],
 
-    "@hmziq/brand-video": ["@hmziq/brand-video@workspace:assets/video/source"],
+    "@hmziqrs/brand-video": ["@hmziqrs/brand-video@workspace:assets/video/source"],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

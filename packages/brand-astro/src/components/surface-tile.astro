@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import { cn } from "#brand/utils.ts";
-import type { SurfaceTileProps } from "@hmziq/brand-core/props";
+import type { SurfaceTileProps } from "@hmziqrs/brand-core/props";
 import ShaderMaterial from "./shader-material.astro";
 import Tag from "./tag.astro";
 
@@ -32,7 +32,7 @@ const { preset, title, body, tag, href = "#", class: className } = Astro.props;
 </a>
 
 <script>
-  import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 
   document.addEventListener("pointermove", (e) => {
     const tile = (e.target as Element | null)?.closest<HTMLElement>("[data-slot='surface-tile']");

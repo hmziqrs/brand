@@ -3,7 +3,7 @@ import { siGithub, siX, siReact, siNextdotjs, siSvelte, siTypescript, siTailwind
 import { Braces, Database, Gauge, Mail, PenLine, Rocket, Tent } from "@lucide/astro";
 import { shareIcons } from "#brand/blocks/content/share-icons.ts";
 import type { Channel } from "#brand/blocks/content/types.ts";
-import type { LineArtKind } from "@hmziq/brand-core/motion/line-art";
+import type { LineArtKind } from "@hmziqrs/brand-core/motion/line-art";
 import type { AboutEssayData, BookStep, BookStepsData, Commitment, ContactDirectData, ContactPerson, ExperienceRole } from "#brand/blocks/site/company-types.ts";
 
 const linkedin = { path: shareIcons.linkedin };

@@ -3,7 +3,7 @@
 	import { brandSite } from "$brand/site.js";
 	import Mark from "./mark.svelte";
 	import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui.js";
-	import type { FooterFamilyProps } from "@hmziq/brand-core/props";
+	import type { FooterFamilyProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		site,

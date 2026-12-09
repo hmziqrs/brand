@@ -2,7 +2,7 @@
 	import { brandSite } from "$brand/site.js";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
-	import * as recipes from "@hmziq/brand-core/recipes";
+	import * as recipes from "@hmziqrs/brand-core/recipes";
 	import Section from "$brand/blocks/site/section.svelte";
 	import SummaryBox from "$brand/blocks/site/summary-box.svelte";
 	import BackLink from "$brand/blocks/site/back-link.svelte";
@@ -16,7 +16,7 @@
 	import PostList from "./post-list.svelte";
 	import PullQuote from "./pull-quote.svelte";
 	import ShareBar from "./share-bar.svelte";
-	import type { PostArticleProps } from "@hmziq/brand-core/props";
+	import type { PostArticleProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 
 	const site = brandSite();

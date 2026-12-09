@@ -1,5 +1,5 @@
 import { page } from '$app/state';
-import { fakeRequest } from '@hmziq/brand-core/app/demo-data';
+import { fakeRequest } from '@hmziqrs/brand-core/app/demo-data';
 import { readDemoState, type DemoState } from './demo-state.svelte.js';
 
 export type PageStatus = 'pending' | 'error' | 'success';

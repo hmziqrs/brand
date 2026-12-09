@@ -1,5 +1,5 @@
 {
-  "name": "@hmziq/brand-astro",
+  "name": "@hmziqrs/brand-astro",
   "version": "0.1.0",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand kit for Astro: Starwind UI stock components with the brand's changes, plus the brand pieces, blocks and the brand() integration.",
@@ -55,7 +55,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/onest": "^5.3.1",
     "@fontsource/doto": "^5.3.0",
-    "@hmziq/brand-core": "workspace:^",
+    "@hmziqrs/brand-core": "workspace:^",
     "@lucide/astro": "^1.48.0",
     "@starwind-ui/astro": "^1.2.1",
     "@tailwindcss/forms": "^0.5.11",
@@ -68,7 +68,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@axe-core/playwright": "^4.13.0",
-    "@hmziq/brand-check": "workspace:*",
+    "@hmziqrs/brand-check": "workspace:*",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.3.5",
     "playwright": "^1.63.0",
@@ -77,14 +77,14 @@
     "typescript": "~6.0.3"
   },
   "peerDependencies": {
-    "@hmziq/brand-check": "workspace:^",
+    "@hmziqrs/brand-check": "workspace:^",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^7.0.0",
     "tailwindcss": "^4.1.0",
     "three": "^0.184.0"
   },
   "peerDependenciesMeta": {
-    "@hmziq/brand-check": {
+    "@hmziqrs/brand-check": {
       "optional": true
     },
     "three": {

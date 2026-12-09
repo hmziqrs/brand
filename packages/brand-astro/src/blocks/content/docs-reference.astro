@@ -1,6 +1,6 @@
 ---
 import { PanelLeft, Pencil } from "@lucide/astro";
-import { fill } from "@hmziq/brand-core/strings";
+import { fill } from "@hmziqrs/brand-core/strings";
 import { site as config } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Prose from "#brand/blocks/site/prose.astro";
@@ -13,8 +13,8 @@ import DocsNav from "./docs-nav.astro";
 import DocsBlocks from "./docs-blocks.astro";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
-import { docsHeadings, docsLinker, docsNeighbours } from "@hmziq/brand-core/docs-reference";
-import type { DocsReferenceProps } from "@hmziq/brand-core/props";
+import { docsHeadings, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
+import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 
 type Props = Root<"div", DocsReferenceProps>;
 
@@ -102,8 +102,8 @@ const pages = site.order.map((key) => site.pages[key]);
 </style>
 
 <script>
-  import { docsFollow, docsJump } from "@hmziq/brand-core/docs-reference";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { docsFollow, docsJump } from "@hmziqrs/brand-core/docs-reference";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='docs-reference']", (root) => {
     const here = root.dataset.here ?? "";

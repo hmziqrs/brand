@@ -14,7 +14,7 @@
 	import StatGrid from './stat-grid.svelte'
 	import UsageMeter from './usage-meter.svelte'
 	import { Button } from '$brand/ui/button/index.js'
-	import { overview, usage } from '@hmziq/brand-core/app/demo-data'
+	import { overview, usage } from '@hmziqrs/brand-core/app/demo-data'
 
 	const cards = overview['30']
 </script>

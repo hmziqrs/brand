@@ -1,7 +1,7 @@
-import { slug } from '@hmziq/brand-core/scroll-spy';
-import type { LineArtKind } from '@hmziq/brand-core/motion/line-art';
+import { slug } from '@hmziqrs/brand-core/scroll-spy';
+import type { LineArtKind } from '@hmziqrs/brand-core/motion/line-art';
 import type { Component } from 'svelte';
-import type { DocsPageData, DocsSiteData } from '@hmziq/brand-core/docs-reference';
+import type { DocsPageData, DocsSiteData } from '@hmziqrs/brand-core/docs-reference';
 import { docsBlocks } from './docs-blocks.js';
 
 export type Post = {

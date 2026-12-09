@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { SkeletonTableProps } from "@hmziq/brand-core/props";
+	import type { SkeletonTableProps } from "@hmziqrs/brand-core/props";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
 	import { cn } from "$brand/utils.js";
 

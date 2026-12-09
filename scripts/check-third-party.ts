@@ -177,7 +177,7 @@ const palette = `:root,
 fresh.write(
   "astro.config.mjs",
   `import { defineConfig } from "astro/config"
-import brand from "@hmziq/brand-astro/integration"
+import brand from "@hmziqrs/brand-astro/integration"
 
 export default defineConfig({
   site: "https://acme.test",
@@ -187,7 +187,7 @@ export default defineConfig({
 )
 fresh.write(
   "src/site.ts",
-  `import { defineSite } from "@hmziq/brand-core/site"
+  `import { defineSite } from "@hmziqrs/brand-core/site"
 
 export default defineSite({
   id: "acme",
@@ -207,9 +207,9 @@ fresh.write("src/styles/palette.css", palette)
 fresh.write(
   "src/styles/global.css",
   `@import "tailwindcss";
-@import "@hmziq/brand-core/system.css";
+@import "@hmziqrs/brand-core/system.css";
 @import "./palette.css";
-@import "@hmziq/brand-astro/styles/base.css";
+@import "@hmziqrs/brand-astro/styles/base.css";
 `,
 )
 fresh.write(
@@ -242,7 +242,7 @@ import { site } from "#brand/site.ts"
 )
 fresh.write(
   "brand.config.ts",
-  `import { defineConfig } from "@hmziq/brand-check"
+  `import { defineConfig } from "@hmziqrs/brand-check"
 
 export default defineConfig({
   theme: "src/styles/palette.css",
@@ -252,7 +252,7 @@ export default defineConfig({
 )
 
 fresh.run("bun", ["run", "build"])
-const bin = join(fresh.app, "node_modules/@hmziq/brand-check/dist/bin/hmziq-brand.js")
+const bin = join(fresh.app, "node_modules/@hmziqrs/brand-check/dist/bin/hmziq-brand.js")
 const expect = (label: string, args: string[], status: number, pattern: RegExp): string => {
   const result = fresh.exec("bun", [bin, ...args], fresh.app)
   const output = `${result.stdout}${result.stderr}`

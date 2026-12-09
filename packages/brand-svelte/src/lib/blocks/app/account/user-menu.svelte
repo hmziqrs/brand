@@ -6,8 +6,8 @@
 	import { cn } from "$brand/utils.js";
 	import type { Theme, UserMenuItem } from "./types.js";
 	import { untrack, type Snippet } from "svelte";
-	import type { UserMenuProps } from "@hmziq/brand-core/props";
-	import { getTheme, setTheme } from "@hmziq/brand-core/theme";
+	import type { UserMenuProps } from "@hmziqrs/brand-core/props";
+	import { getTheme, setTheme } from "@hmziqrs/brand-core/theme";
 
 	let {
 		user,

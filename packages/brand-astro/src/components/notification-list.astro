@@ -1,6 +1,6 @@
 ---
-import type { NotificationItem } from "@hmziq/brand-core/data";
-import type { NotificationListProps } from "@hmziq/brand-core/props";
+import type { NotificationItem } from "@hmziqrs/brand-core/data";
+import type { NotificationListProps } from "@hmziqrs/brand-core/props";
 import { cn, type AstroPiece } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -65,7 +65,7 @@ const unread = items.filter((i) => i.unread);
 </section>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='notification-list']", (root) => {
     const button = root.querySelector<HTMLButtonElement>("[data-notice-read]");

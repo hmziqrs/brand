@@ -20,9 +20,9 @@
 		type RowSelectionState,
 		type SortingState,
 	} from '@tanstack/table-core'
-	import { listHref, readListParams, type ListState } from '@hmziq/brand-core/app/list-params'
-	import { members, type Member } from '@hmziq/brand-core/app/demo-data'
-	import { relativeDate } from '@hmziq/brand-core/app/format'
+	import { listHref, readListParams, type ListState } from '@hmziqrs/brand-core/app/list-params'
+	import { members, type Member } from '@hmziqrs/brand-core/app/demo-data'
+	import { relativeDate } from '@hmziqrs/brand-core/app/format'
 	import BulkActionBar from '../collection/bulk-action-bar.svelte'
 	import CollectionToolbar from '../collection/collection-toolbar.svelte'
 	import FilterChip from '../collection/filter-chip.svelte'

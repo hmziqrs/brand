@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react"
-import { toHex } from "@hmziq/brand-core/color"
-import { heroPicture, ringFrames, type RingPalette } from "@hmziq/brand-core/motion/frame"
-import { ringPresets, type Arc, type RingMotion, type RingPreset } from "@hmziq/brand-core/motion/rings"
+import { toHex } from "@hmziqrs/brand-core/color"
+import { heroPicture, ringFrames, type RingPalette } from "@hmziqrs/brand-core/motion/frame"
+import { ringPresets, type Arc, type RingMotion, type RingPreset } from "@hmziqrs/brand-core/motion/rings"
 import { useCurrentFrame, useVideoConfig } from "remotion"
 
 import { palette } from "./theme"

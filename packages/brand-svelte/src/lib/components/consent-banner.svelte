@@ -3,9 +3,9 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { Switch } from "$brand/ui/switch/index.js";
 	import { brandStrings } from "$brand/site.js";
-	import { CONSENT_EVENT, CONSENT_KEY, readConsent, writeConsent } from "@hmziq/brand-core/consent";
-	import { focusRing } from "@hmziq/brand-core/recipes";
-	import type { ConsentBannerProps } from "@hmziq/brand-core/props";
+	import { CONSENT_EVENT, CONSENT_KEY, readConsent, writeConsent } from "@hmziqrs/brand-core/consent";
+	import { focusRing } from "@hmziqrs/brand-core/recipes";
+	import type { ConsentBannerProps } from "@hmziqrs/brand-core/props";
 	import Cookie from "@lucide/svelte/icons/cookie";
 	import IconTile from "./icon-tile.svelte";
 

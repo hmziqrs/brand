@@ -5,7 +5,7 @@
 	import { cn } from "$brand/utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { EmptyStateProps } from "@hmziq/brand-core/props";
+	import type { EmptyStateProps } from "@hmziqrs/brand-core/props";
 	import type { Icon } from "$brand/blocks/app/shell/types.js";
 
 	let {

@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { isAbsolute, join, resolve } from "node:path";
-import { rosterSite } from "@hmziq/brand-core/presets/hmziq";
-import { defineSite } from "@hmziq/brand-core/site";
+import { rosterSite } from "@hmziqrs/brand-core/presets/hmziq";
+import { defineSite } from "@hmziqrs/brand-core/site";
 import { kitRoot, requireFile } from "./paths.ts";
 import type { AstroIntegrationLogger } from "astro";
-import type { Site } from "@hmziq/brand-core/site";
+import type { Site } from "@hmziqrs/brand-core/site";
 
 export const isRosterId = (site: string) => !/[/\\.]/.test(site);
 
@@ -40,7 +40,7 @@ export async function loadSite({ site, root, logger }: { site?: string; root: st
     return { file: null, site: defineSite(input), dependencies: [] };
   }
   const file = isAbsolute(site) ? site : resolve(root, site);
-  if (!existsSync(file)) throw new Error(`@hmziq/brand-astro: the site module ${file} does not exist.`);
+  if (!existsSync(file)) throw new Error(`@hmziqrs/brand-astro: the site module ${file} does not exist.`);
   try {
     const { module, dependencies } = await importFrom(file, root);
     return { file, site: check(module, site), dependencies: [file, ...dependencies] };
@@ -56,7 +56,7 @@ class SiteShapeError extends Error {}
 function check(module: unknown, name: string): Site {
   const site: unknown = module && typeof module === "object" && "default" in module ? module.default : undefined;
   if (!site || typeof site !== "object" || !("link" in site) || typeof site.link !== "function") {
-    throw new SiteShapeError(`@hmziq/brand-astro: ${name} must default-export defineSite({...}) from @hmziq/brand-core/site.`);
+    throw new SiteShapeError(`@hmziqrs/brand-astro: ${name} must default-export defineSite({...}) from @hmziqrs/brand-core/site.`);
   }
   return site as Site;
 }

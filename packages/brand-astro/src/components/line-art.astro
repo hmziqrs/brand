@@ -1,6 +1,6 @@
 ---
-import { lineArt, lineArtStroke } from "@hmziq/brand-core/motion/line-art";
-import type { LineArtProps } from "@hmziq/brand-core/props";
+import { lineArt, lineArtStroke } from "@hmziqrs/brand-core/motion/line-art";
+import type { LineArtProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
 interface Props extends LineArtProps {
@@ -31,9 +31,9 @@ const shapes = lineArt(kind, { x: 0.5, y: 0.5, on: held, still: false });
 </svg>
 
 <script>
-  import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-  import { followLineArt, lineArt, type LineArtKind } from "@hmziq/brand-core/motion/line-art";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+  import { followLineArt, lineArt, type LineArtKind } from "@hmziqrs/brand-core/motion/line-art";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   function paint(svg: SVGSVGElement, x: number, y: number, on: boolean, still: boolean) {
     const shapes = lineArt(svg.dataset.kind as LineArtKind, { x, y, on, still });

@@ -9,7 +9,7 @@
 	import HeroNotes from "./hero-notes.svelte";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { HeroProps } from "@hmziq/brand-core/props";
+	import type { HeroProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		title,

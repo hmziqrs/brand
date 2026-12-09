@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { softTone } from "@hmziq/brand-core/tones";
-	import type { Tone } from "@hmziq/brand-core/tones";
+	import { softTone } from "@hmziqrs/brand-core/tones";
+	import type { Tone } from "@hmziqrs/brand-core/tones";
 	let { tone }: { tone?: Tone } = $props();
 </script>
 

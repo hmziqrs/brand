@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import TrendChart from './trend-chart.svelte'
-	import { hash, rng } from '@hmziq/brand-core/motion/rings'
+	import { hash, rng } from '@hmziqrs/brand-core/motion/rings'
 
 	const { Story } = defineMeta({
 		title: 'Showcase/Product visuals',

@@ -5,7 +5,7 @@
 	import Wordmark from "$brand/components/wordmark.svelte";
 </script>
 
-<svelte:head><title>@hmziq/brand-svelte</title></svelte:head>
+<svelte:head><title>@hmziqrs/brand-svelte</title></svelte:head>
 
 <div class="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-6 py-20">
 	<h1 class="flex items-baseline gap-[0.35em] text-2xl">

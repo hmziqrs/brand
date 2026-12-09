@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
 	import Marker from "./marker.svelte";
-	import type { TocProps } from "@hmziq/brand-core/props";
+	import type { TocProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		items,

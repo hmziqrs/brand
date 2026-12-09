@@ -1,10 +1,10 @@
 <script lang="ts" module>
-	export type { CatalogItem } from "@hmziq/brand-core/data";
+	export type { CatalogItem } from "@hmziqrs/brand-core/data";
 </script>
 
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { CatalogCardProps } from "@hmziq/brand-core/props";
+	import type { CatalogCardProps } from "@hmziqrs/brand-core/props";
 	import BrandIcon from "./brand-icon.svelte";
 	import Tag from "./tag.svelte";
 

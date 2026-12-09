@@ -2,10 +2,10 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import * as recipes from "@hmziq/brand-core/recipes";
-	import { isoDate } from "@hmziq/brand-core/format";
-	import { legalContents, legalSectionId } from "@hmziq/brand-core/legal-page";
-	import type { LegalDocumentProps } from "@hmziq/brand-core/props";
+	import * as recipes from "@hmziqrs/brand-core/recipes";
+	import { isoDate } from "@hmziqrs/brand-core/format";
+	import { legalContents, legalSectionId } from "@hmziqrs/brand-core/legal-page";
+	import type { LegalDocumentProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import Section from "$brand/blocks/site/section.svelte";

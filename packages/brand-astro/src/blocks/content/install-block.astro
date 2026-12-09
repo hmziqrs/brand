@@ -1,5 +1,5 @@
 ---
-import type { InstallBlockProps } from "@hmziq/brand-core/props";
+import type { InstallBlockProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 import Segmented from "#brand/components/segmented.astro";
@@ -28,7 +28,7 @@ const [first] = commands;
 </div>
 
 <script>
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='install-block']", (root) => {
     const slot = root.querySelector<HTMLElement>("[data-install-command]");

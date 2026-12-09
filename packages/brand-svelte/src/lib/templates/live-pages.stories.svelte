@@ -1,7 +1,7 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import LivePages from "$brand/templates/live-pages.svelte";
-  import { livePageLinks, type LivePageVariant } from "@hmziq/brand-core/live-pages";
+  import { livePageLinks, type LivePageVariant } from "@hmziqrs/brand-core/live-pages";
 
   const title = "Templates/Live pages";
   const storyNames: Record<LivePageVariant, string> = {

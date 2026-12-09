@@ -1,5 +1,5 @@
-import paletteCss from "@hmziq/brand-core/palette.css?raw";
-import systemCss from "@hmziq/brand-core/system.css?raw";
+import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
+import systemCss from "@hmziqrs/brand-core/system.css?raw";
 import { brandScale, type TokenKind } from "../../lib/type-usage";
 
 const themeCss = `${paletteCss}\n${systemCss}`;

@@ -1,5 +1,5 @@
 ---
-import type { DiagonalHatchProps } from "@hmziq/brand-core/props";
+import type { DiagonalHatchProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 
 interface Props extends DiagonalHatchProps {
@@ -32,8 +32,8 @@ const options = { spacing, angle, reach: reach ?? (frame ? 200 : 190), bend: ben
 </div>
 
 <script>
-  import { mountDiagonalHatch } from "@hmziq/brand-core/motion/diagonal-hatch";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { mountDiagonalHatch } from "@hmziqrs/brand-core/motion/diagonal-hatch";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLCanvasElement>("[data-slot='diagonal-hatch'] canvas[data-hatch]", (canvas) => mountDiagonalHatch(canvas, JSON.parse(canvas.dataset.hatch ?? "{}")));
 </script>

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import type { BookProps } from "@hmziq/brand-core/props";
-	import "@hmziq/brand-core/book.css";
+	import type { BookProps } from "@hmziqrs/brand-core/props";
+	import "@hmziqrs/brand-core/book.css";
 	import { cn } from "$brand/utils.js";
-	import { bookPose, bookTilt } from "@hmziq/brand-core/motion/book";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+	import { bookPose, bookTilt } from "@hmziqrs/brand-core/motion/book";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 
 	let {
 		title,

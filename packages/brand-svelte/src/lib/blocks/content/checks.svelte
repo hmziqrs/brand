@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Marker from "$brand/components/marker.svelte";
-	import type { ChecksProps } from "@hmziq/brand-core/props";
+	import type { ChecksProps } from "@hmziqrs/brand-core/props";
 
 	let { items }: ChecksProps = $props();
 </script>

@@ -1,7 +1,7 @@
 <script module lang="ts">
-	import { SIGNATURE_BLOCK_CLASS, logoColors, logoDefaults, wearsMaterial, type LogoLook, type MaterialPart, type SquareMove, type SquareShape, type SurfaceMove, type TextMove } from "@hmziq/brand-core/logo";
-	import { shaderLooks } from "@hmziq/brand-core/shaders/catalog";
-	import { brandMaterials } from "@hmziq/brand-core/shaders/materials";
+	import { SIGNATURE_BLOCK_CLASS, logoColors, logoDefaults, wearsMaterial, type LogoLook, type MaterialPart, type SquareMove, type SquareShape, type SurfaceMove, type TextMove } from "@hmziqrs/brand-core/logo";
+	import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
+	import { brandMaterials } from "@hmziqrs/brand-core/shaders/materials";
 	import { LEGACY_KEYS } from "./legacy-keys.js";
 
 	type NumberKey = { [K in keyof LogoLook]: LogoLook[K] extends number ? K : never }[keyof LogoLook];
@@ -151,7 +151,7 @@
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { untrack } from "svelte";
 	import { brandSite } from "$brand/site.js";
-	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import Mark from "$brand/components/mark.svelte";
 	import Segmented from "$brand/components/segmented.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";

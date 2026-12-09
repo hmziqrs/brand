@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { cn, styleText } from "$brand/utils.js";
-	import { WORDMARK_CLASS, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziq/brand-core/logo";
-	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
+	import { WORDMARK_CLASS, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
+	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
 	import LogoLetters from "./logo-letters.svelte";
 	import LogoSquare from "./logo-square.svelte";
-	import "@hmziq/brand-core/logo.css";
-	import type { WordmarkProps } from "@hmziq/brand-core/props";
+	import "@hmziqrs/brand-core/logo.css";
+	import type { WordmarkProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		name,

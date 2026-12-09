@@ -8,7 +8,7 @@
 	import { Input } from "$brand/ui/input/index.js";
 	import type { DonateOption, DonateRoute } from "../crypto-chains.js";
 	import { shortAddress } from "../crypto-donate.svelte.js";
-	import { familyName, payLink, sendSteps } from "@hmziq/brand-core/donate/state";
+	import { familyName, payLink, sendSteps } from "@hmziqrs/brand-core/donate/state";
 	import { discoverWallets, famousWallets, fromUnits, toUnits, txUrl, walletError, type DonateWallet, type SendStep } from "../crypto-wallets.js";
 
 	let { coin, route, class: className }: { coin: DonateOption; route: DonateRoute; class?: string } = $props();

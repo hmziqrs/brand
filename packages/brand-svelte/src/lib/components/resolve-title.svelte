@@ -1,8 +1,8 @@
 <script lang="ts">
-	import "@hmziq/brand-core/resolve-title.css";
+	import "@hmziqrs/brand-core/resolve-title.css";
 	import { cn } from "$brand/utils.js";
-	import { glowTitle, revealTitle, titleWords } from "@hmziq/brand-core/motion/resolve-title";
-	import type { ResolveTitleProps } from "@hmziq/brand-core/props";
+	import { glowTitle, revealTitle, titleWords } from "@hmziqrs/brand-core/motion/resolve-title";
+	import type { ResolveTitleProps } from "@hmziqrs/brand-core/props";
 
 	let { text, as = "h1", class: className }: ResolveTitleProps & { class?: string } = $props();
 

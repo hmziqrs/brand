@@ -1,11 +1,11 @@
 import { button as buttonClass } from "#brand/starwind/button/variants.ts";
 import { input as inputClass } from "#brand/starwind/input/variants.ts";
 import { cn } from "#brand/utils.ts";
-import { searchOptions, type DonateChain, type DonateOption, type DonateRoute } from "@hmziq/brand-core/donate/chains";
-import { coinOf, familyName, groupAddress, namedChainId, payLink, qrLabel, qrPath, routeOf, sendSteps, shortAddress, startState } from "@hmziq/brand-core/donate/state";
-import { discoverWallets, famousWallets, fromUnits, toUnits, txUrl, walletError, type DonateWallet, type SendStep } from "@hmziq/brand-core/donate/wallets";
-import { arcs, hash, rng } from "@hmziq/brand-core/motion/rings";
-import { mountEach } from "@hmziq/brand-core/page";
+import { searchOptions, type DonateChain, type DonateOption, type DonateRoute } from "@hmziqrs/brand-core/donate/chains";
+import { coinOf, familyName, groupAddress, namedChainId, payLink, qrLabel, qrPath, routeOf, sendSteps, shortAddress, startState } from "@hmziqrs/brand-core/donate/state";
+import { discoverWallets, famousWallets, fromUnits, toUnits, txUrl, walletError, type DonateWallet, type SendStep } from "@hmziqrs/brand-core/donate/wallets";
+import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
+import { mountEach } from "@hmziqrs/brand-core/page";
 
 function need<T extends Element = Element>(scope: ParentNode, selector: string): T {
   const found = scope.querySelector<T>(selector);

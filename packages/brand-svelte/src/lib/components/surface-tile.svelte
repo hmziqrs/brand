@@ -2,8 +2,8 @@
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
-	import type { SurfaceTileProps } from "@hmziq/brand-core/props";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+	import type { SurfaceTileProps } from "@hmziqrs/brand-core/props";
 	import ShaderMaterial from "./shader-material.svelte";
 	import Tag from "./tag.svelte";
 

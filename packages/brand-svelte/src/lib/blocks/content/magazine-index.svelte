@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { fill } from "@hmziq/brand-core/strings";
+	import { fill } from "@hmziqrs/brand-core/strings";
 	import { brandSite, brandStrings } from "$brand/site.js";
-	import { type } from "@hmziq/brand-core/recipes";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import Container from "$brand/blocks/site/container.svelte";
 	import EmptyNote from "$brand/blocks/site/empty-note.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
@@ -12,7 +12,7 @@
 	import PostMeta from "./post-meta.svelte";
 	import TopicCards from "./topic-cards.svelte";
 	import type { PostItem, TopicShelf, TopicTone } from "./types.js";
-	import type { MagazineIndexProps } from "@hmziq/brand-core/props";
+	import type { MagazineIndexProps } from "@hmziqrs/brand-core/props";
 
 	const t = brandStrings();
 	const site = brandSite();

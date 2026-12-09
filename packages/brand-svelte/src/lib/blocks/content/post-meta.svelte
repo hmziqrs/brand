@@ -2,10 +2,10 @@
 	import { cn } from "$brand/utils.js";
 	import Tag from "$brand/components/tag.svelte";
 	import { brandSite } from "$brand/site.js";
-	import { isoDate } from "@hmziq/brand-core/format";
-	import { type } from "@hmziq/brand-core/recipes";
-	import type { DateInput } from "@hmziq/brand-core/vocabulary";
-	import type { PostMetaProps } from "@hmziq/brand-core/props";
+	import { isoDate } from "@hmziqrs/brand-core/format";
+	import { type } from "@hmziqrs/brand-core/recipes";
+	import type { DateInput } from "@hmziqrs/brand-core/vocabulary";
+	import type { PostMetaProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		post,

@@ -1,6 +1,6 @@
 # Changelog
 
-Every release of the hmziq brand kit. `@hmziq/brand-core`, `@hmziq/brand-astro`, `@hmziq/brand-svelte` and `@hmziq/brand-check` share one version and ship together, each with this file. The site shows it at [brand.hmziq.rs/changelog](https://brand.hmziq.rs/changelog/).
+Every release of the hmziq brand kit. `@hmziqrs/brand-core`, `@hmziqrs/brand-astro`, `@hmziqrs/brand-svelte` and `@hmziqrs/brand-check` share one version and ship together, each with this file. The site shows it at [brand.hmziq.rs/changelog](https://brand.hmziq.rs/changelog/).
 
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow [Semantic Versioning](https://semver.org/). Each release is a `## [version] - YYYY-MM-DD` heading, an optional one-line title in italics, then `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed` or `### Security` lists. Changes waiting for the next release go under `## [Unreleased]`. A change a site has to act on starts with `**Breaking:**` and has a `Migrate:` sub-item, so moving up a version means reading only those.
 
@@ -12,13 +12,13 @@ _First release on npm_
 
 ### Added
 
-- `@hmziq/brand-core`, `@hmziq/brand-astro`, `@hmziq/brand-svelte` and `@hmziq/brand-check` are on npm. Install them with `bun add` instead of a `vendor/brand` git submodule.
+- `@hmziqrs/brand-core`, `@hmziqrs/brand-astro`, `@hmziqrs/brand-svelte` and `@hmziqrs/brand-check` are on npm. Install them with `bun add` instead of a `vendor/brand` git submodule.
 - `hmziq-brand`, the brand check's command: `check` runs the source rules and the built-page rules, `contrast` measures a palette in light and dark, `lint` and `fmt` run oxlint and oxfmt with the shared presets, `init` writes the config files for a new repo, and `hook` checks the file an editing agent just wrote.
 - One brand config, `brand.config.ts` (or `"brand"` in `package.json`), found by walking up from the file being checked. Named scopes set the paths, the built pages, the stylesheet, a `hmziq` or `core` rule profile, extra rules, exemptions and warn-only rules, and unknown keys are errors. `hmziq-brand check`, `brand()` and the hook all read it.
-- Shared presets in `@hmziq/brand-check`: `./oxlint`, `./oxlint/type-aware`, `./oxfmt.json` and `./tsconfig.strict.json`, a strictness-only overlay that leaves each framework's own tsconfig base in charge.
-- A palette contract for sites in other colors: `theme.css` is now `palette.css` (the colors) plus `system.css` (type, radii, spacing, layers). Components draw with `--brand`, `--on-brand`, `--brand-ink`, `--brand-display` and `.band-brand`; a site swaps `palette.css`, sets `theme` in its brand config, and `hmziq-brand contrast` checks every pair and any missing token. `SiteHead` takes its `theme-color` from the palette, and `@hmziq/brand-astro/styles/base.css` is the kit without the hmziq palette.
-- `@hmziq/brand-core/social/*` (`parts`, `settings`, `signed`, `og`, `banners`, `thumbnail`): the link-card renderers, so a site draws its own social cards. `@hmziq/brand-core/assets/fonts/*`: the Onest and JetBrains Mono files they measure and render with.
-- A changelog any project can keep: write `CHANGELOG.md` in Keep a Changelog format, like this one, and `<ReleaseTimelinePage {...changelogPage(markdown)} />` renders it, newest release open, with counts, search and kind filters once there are two releases. `parseChangelog` (which skips `[Unreleased]` and the link references), `unreleasedChanges`, `hasRelease`, `changelogPage` and `changelogSummary` (the latest version and the totals, for footers and link cards) are in `@hmziq/brand-core/changelog`, for Astro and Svelte alike.
+- Shared presets in `@hmziqrs/brand-check`: `./oxlint`, `./oxlint/type-aware`, `./oxfmt.json` and `./tsconfig.strict.json`, a strictness-only overlay that leaves each framework's own tsconfig base in charge.
+- A palette contract for sites in other colors: `theme.css` is now `palette.css` (the colors) plus `system.css` (type, radii, spacing, layers). Components draw with `--brand`, `--on-brand`, `--brand-ink`, `--brand-display` and `.band-brand`; a site swaps `palette.css`, sets `theme` in its brand config, and `hmziq-brand contrast` checks every pair and any missing token. `SiteHead` takes its `theme-color` from the palette, and `@hmziqrs/brand-astro/styles/base.css` is the kit without the hmziq palette.
+- `@hmziqrs/brand-core/social/*` (`parts`, `settings`, `signed`, `og`, `banners`, `thumbnail`): the link-card renderers, so a site draws its own social cards. `@hmziqrs/brand-core/assets/fonts/*`: the Onest and JetBrains Mono files they measure and render with.
+- A changelog any project can keep: write `CHANGELOG.md` in Keep a Changelog format, like this one, and `<ReleaseTimelinePage {...changelogPage(markdown)} />` renders it, newest release open, with counts, search and kind filters once there are two releases. `parseChangelog` (which skips `[Unreleased]` and the link references), `unreleasedChanges`, `hasRelease`, `changelogPage` and `changelogSummary` (the latest version and the totals, for footers and link cards) are in `@hmziqrs/brand-core/changelog`, for Astro and Svelte alike.
 - This changelog and its page on the brand site. The Astro and SvelteKit boilerplates start with a `CHANGELOG.md` behind their changelog page, announcement bar and footer version.
 
 ### Changed
@@ -28,22 +28,22 @@ _First release on npm_
 - **Breaking:** kickers and eyebrows are gone: the `Kicker` block, `type.kicker`, and the `kicker` and `eyebrow` props and slots on sections, heroes, cards and site blocks. A heading carries itself.
   - Migrate: delete those props and slots; put anything that still matters in the heading or the lede.
 - **Breaking:** `theme.css` is now two imports, `palette.css` and `system.css`. Stylesheets that import it keep working, but code that reads its text, such as `theme.css?raw` passed to `readTheme`, finds no tokens.
-  - Migrate: import `@hmziq/brand-core/palette.css?raw` and `@hmziq/brand-core/system.css?raw` and pass the two, joined, to `readTheme`.
+  - Migrate: import `@hmziqrs/brand-core/palette.css?raw` and `@hmziqrs/brand-core/system.css?raw` and pass the two, joined, to `readTheme`.
 - The brand orange is one color in light and dark. Text drawn in it is held to AA contrast in dark mode, where it is read most; a palette that gives `--brand-ink` its own color is held to AA in both modes.
 - LinkedIn draws its mark from the social registry in footers, share bars, bylines and contact rows, instead of its written name.
-- `@hmziq/brand-astro/integration` and `@hmziq/brand-check` ship compiled JavaScript, so Node-run Astro builds load them; the `hmziq-brand` command runs on Node 22.12 or later and on Bun.
-- `@hmziq/brand-check` is an optional peer of `@hmziq/brand-astro`: install it to have `brand()` check built pages.
+- `@hmziqrs/brand-astro/integration` and `@hmziqrs/brand-check` ship compiled JavaScript, so Node-run Astro builds load them; the `hmziq-brand` command runs on Node 22.12 or later and on Bun.
+- `@hmziqrs/brand-check` is an optional peer of `@hmziqrs/brand-astro`: install it to have `brand()` check built pages.
 - Source checks skip what `.gitignore` ignores, and allow `/// <reference>` lines, `/* why: */` block comments and `@ts-expect-error` with a description.
 
 ### Removed
 
-- `scripts/consumer-update.ts` and `brand()`'s version notice, which read the git tags of a `vendor/brand` submodule. Read this file in `node_modules/@hmziq/brand-core` instead.
+- `scripts/consumer-update.ts` and `brand()`'s version notice, which read the git tags of a `vendor/brand` submodule. Read this file in `node_modules/@hmziqrs/brand-core` instead.
 
 ### Fixed
 
 - A code block with no title bar kept its copy button over the first line of code. The button now sits on the page color with room kept at the end of the line, in Astro and Svelte, in `Prose` and `CodeBlock`.
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
-- Registry items asked for `@hmziq/brand-core@0.0.0`, which was never published. They ask for the released version.
+- Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziq/brand-core@0.1.0...HEAD
-[0.1.0]: https://github.com/hmziqrs/brand/releases/tag/@hmziq/brand-core@0.1.0
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.1.0...HEAD
+[0.1.0]: https://github.com/hmziqrs/brand/releases/tag/@hmziqrs/brand-core@0.1.0

@@ -4,10 +4,10 @@
 	import Play from "@lucide/svelte/icons/play";
 	import { Button } from "$brand/ui/button/index.js";
 	import { cn } from "$brand/utils.js";
-	import { shaderLooks, normalizeShaderRecipe } from "@hmziq/brand-core/shaders/catalog";
-	import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-	import { mountShaderMaterial } from "@hmziq/brand-core/shaders/mount";
-	import type { ShaderMaterialProps } from "@hmziq/brand-core/props";
+	import { shaderLooks, normalizeShaderRecipe } from "@hmziqrs/brand-core/shaders/catalog";
+	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
+	import { mountShaderMaterial } from "@hmziqrs/brand-core/shaders/mount";
+	import type { ShaderMaterialProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		preset = "oxide-bloom", recipe, animated = false, time, output = 0, quality = .75,

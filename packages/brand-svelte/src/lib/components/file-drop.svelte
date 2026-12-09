@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { DropItem } from "@hmziq/brand-core/data";
+	import type { DropItem } from "@hmziqrs/brand-core/data";
 	export type { DropItem };
 </script>
 
@@ -10,7 +10,7 @@
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Progress } from "$brand/ui/progress/index.js";
-	import type { FileDropProps } from "@hmziq/brand-core/props";
+	import type { FileDropProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		label = "Upload files",

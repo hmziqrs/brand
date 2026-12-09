@@ -1,9 +1,9 @@
 <script lang="ts">
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
-	import { focusRing } from "@hmziq/brand-core/recipes";
+	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import { brandStrings } from "$brand/site.js";
 	import { cn } from "$brand/utils.js";
-	import type { BackLinkProps } from "@hmziq/brand-core/props";
+	import type { BackLinkProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAnchorAttributes } from "svelte/elements";
 
 	const t = brandStrings();

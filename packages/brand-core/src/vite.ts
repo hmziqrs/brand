@@ -16,7 +16,7 @@ const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/
 
 const SITE_ID = "virtual:hmziq/site"
 const ICONS_ID = "virtual:hmziq/icons-server"
-const POSTERS = "@hmziq/brand-core/shaders/posters"
+const POSTERS = "@hmziqrs/brand-core/shaders/posters"
 
 const slash = (path: string): string => path.replace(/\\/g, "/")
 
@@ -24,10 +24,10 @@ function coreRoot(): string {
   let dir = fileURLToPath(new URL(".", import.meta.url))
   for (let i = 0; i < 4; i++) {
     const pkg = join(dir, "package.json")
-    if (existsSync(pkg) && JSON.parse(readFileSync(pkg, "utf8")).name === "@hmziq/brand-core") return dir
+    if (existsSync(pkg) && JSON.parse(readFileSync(pkg, "utf8")).name === "@hmziqrs/brand-core") return dir
     dir = resolve(dir, "..")
   }
-  throw new Error("@hmziq/brand-core/vite: could not find the core package folder")
+  throw new Error("@hmziqrs/brand-core/vite: could not find the core package folder")
 }
 
 const core = coreRoot()
@@ -144,7 +144,7 @@ export function isRosterId(site: string): boolean {
 function siteSource(options: BrandSiteOptions, warn: (message: string) => void): string {
   const define = join(core, "dist/site.js")
   if (!options.site || isRosterId(options.site)) {
-    if (!existsSync(define)) throw new Error("@hmziq/brand-core/vite: core has no dist/site.js. Run the core build.")
+    if (!existsSync(define)) throw new Error("@hmziqrs/brand-core/vite: core has no dist/site.js. Run the core build.")
     if (options.site) {
       const source = rosterSiteModule(slash(define), slash(core), options.site)
       if (!source) throw new Error(`brandSite: "${options.site}" is not a module path. Pass a path to a site module that default-exports defineSite(...).`)
@@ -158,7 +158,7 @@ function siteSource(options: BrandSiteOptions, warn: (message: string) => void):
   if (!existsSync(file)) throw new Error(`brandSite: the site module ${file} does not exist.`)
   return [
     `import config from ${JSON.stringify(slash(file))};`,
-    `if (!config || typeof config.link !== "function") throw new Error(${JSON.stringify(`${options.site} must default-export defineSite({...}) from @hmziq/brand-core/site.`)});`,
+    `if (!config || typeof config.link !== "function") throw new Error(${JSON.stringify(`${options.site} must default-export defineSite({...}) from @hmziqrs/brand-core/site.`)});`,
     "const site = config;",
     "",
   ].join("\n")
@@ -238,7 +238,7 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
     config() {
       return {
         define: { __BRAND_TEXTURES_PATH__: JSON.stringify(texturesPath) },
-        resolve: { alias: [{ find: /^@hmziq\/brand-core\/shaders\/posters$/, replacement: lazy }] },
+        resolve: { alias: [{ find: /^@hmziqrs\/brand-core\/shaders\/posters$/, replacement: lazy }] },
       }
     },
     resolveId(id) {

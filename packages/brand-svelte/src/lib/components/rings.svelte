@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn, styleText } from "$brand/utils.js";
-	import { arcs, hash, ringMoves, ringPresets, rng } from "@hmziq/brand-core/motion/rings";
-	import type { RingsProps } from "@hmziq/brand-core/props";
+	import { arcs, hash, ringMoves, ringPresets, rng } from "@hmziqrs/brand-core/motion/rings";
+	import type { RingsProps } from "@hmziqrs/brand-core/props";
 	import RingCircles from "./ring-circles.svelte";
-	import "@hmziq/brand-core/rings.css";
+	import "@hmziqrs/brand-core/rings.css";
 
 	let {
 		seed,

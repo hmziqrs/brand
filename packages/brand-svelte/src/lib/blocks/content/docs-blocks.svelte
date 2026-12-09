@@ -7,8 +7,8 @@
 	import Bullets from "$brand/blocks/site/bullets.svelte";
 	import InstallBlock from "./install-block.svelte";
 	import type { CodeLanguage } from "$brand/components/code-tokenize.js";
-	import type { DocsBlock, DocsItem, DocsTone } from "@hmziq/brand-core/docs-reference";
-	import type { DocsBlocksProps } from "@hmziq/brand-core/props";
+	import type { DocsBlock, DocsItem, DocsTone } from "@hmziqrs/brand-core/docs-reference";
+	import type { DocsBlocksProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		blocks,

@@ -7,7 +7,7 @@
 	import { cn } from "$brand/utils.js";
 	import { createSubscriber } from "svelte/reactivity";
 	import type { Snippet } from "svelte";
-	import type { RecordSheetProps } from "@hmziq/brand-core/props";
+	import type { RecordSheetProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		open = $bindable(false),

@@ -6,7 +6,7 @@
 	import Grid3x3 from "@lucide/svelte/icons/grid-3x3";
 	import LayoutDashboard from "@lucide/svelte/icons/layout-dashboard";
 	import Radio from "@lucide/svelte/icons/radio";
-	import { hash, rng } from "@hmziq/brand-core/motion/rings";
+	import { hash, rng } from "@hmziqrs/brand-core/motion/rings";
 	import { cn } from "$brand/utils.js";
 	import AppWindow from "$brand/blocks/saas/app-window.svelte";
 	import Mark from "$brand/components/mark.svelte";

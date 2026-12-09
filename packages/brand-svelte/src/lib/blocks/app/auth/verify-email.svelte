@@ -5,7 +5,7 @@
 	import { cn } from "$brand/utils.js";
 	import { InputOTP, InputOTPGroup, InputOTPSlot } from "$brand/ui/input-otp/index.js";
 	import type { FormResult } from "./types.js";
-	import type { VerifyEmailProps } from "@hmziq/brand-core/props";
+	import type { VerifyEmailProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		email,

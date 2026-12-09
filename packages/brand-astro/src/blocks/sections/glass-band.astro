@@ -1,5 +1,5 @@
 ---
-import type { GlassBandProps } from "@hmziq/brand-core/props";
+import type { GlassBandProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Glass from "#brand/components/glass.astro";
@@ -58,7 +58,7 @@ const { preset = "etched-silk", align = "right", title, lede, points, class: cla
 </style>
 
 <script>
-  import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 
   const shift = (band: HTMLElement, x: number, y: number) => {
     const layer = band.querySelector<HTMLElement>("[data-glass-band-shift]");

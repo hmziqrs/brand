@@ -1,4 +1,4 @@
-import type { RingMotion } from "@hmziq/brand-core/motion/rings"
+import type { RingMotion } from "@hmziqrs/brand-core/motion/rings"
 import { AbsoluteFill } from "remotion"
 
 import { RingsFrame } from "./RingsFrame"

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { GlassBandProps } from "@hmziq/brand-core/props";
+	import type { GlassBandProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/utils.js";
-	import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Glass from "$brand/components/glass.svelte";
 	import ShaderMaterial from "$brand/components/shader-material.svelte";

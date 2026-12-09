@@ -1,4 +1,4 @@
-import { logoDefaults } from "@hmziq/brand-core/logo"
+import { logoDefaults } from "@hmziqrs/brand-core/logo"
 
 import { fonts } from "./fonts"
 import { paint } from "./theme"

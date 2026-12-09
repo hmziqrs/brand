@@ -1,6 +1,6 @@
-import { color, readTheme, toHex } from "@hmziq/brand-core/color"
-import type { RingPalette } from "@hmziq/brand-core/motion/frame"
-import themeCss from "@hmziq/brand-core/theme.css"
+import { color, readTheme, toHex } from "@hmziqrs/brand-core/color"
+import type { RingPalette } from "@hmziqrs/brand-core/motion/frame"
+import themeCss from "@hmziqrs/brand-core/theme.css"
 
 const theme = readTheme(themeCss)
 const tokens = theme.dark

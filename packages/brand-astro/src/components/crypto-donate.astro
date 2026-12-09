@@ -12,9 +12,9 @@ import DonateSearch from "#brand/components/donate/donate-search.astro";
 import DonateText from "#brand/components/donate/donate-text.astro";
 import DonateWallet from "#brand/components/donate/donate-wallet.astro";
 import type { Root } from "#brand/types.ts";
-import type { CryptoDonateProps } from "@hmziq/brand-core/props";
-import type { DonateChain } from "@hmziq/brand-core/donate/chains";
-import { coinOf, qrLabel, routeOf, startState } from "@hmziq/brand-core/donate/state";
+import type { CryptoDonateProps } from "@hmziqrs/brand-core/props";
+import type { DonateChain } from "@hmziqrs/brand-core/donate/chains";
+import { coinOf, qrLabel, routeOf, startState } from "@hmziqrs/brand-core/donate/state";
 import type { DonateCatalog } from "./crypto-donate";
 
 type Props = Root<"section", CryptoDonateProps & { class?: string }>;

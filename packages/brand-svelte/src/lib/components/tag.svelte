@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import { softTone } from "@hmziq/brand-core/tones";
-	import type { TagProps } from "@hmziq/brand-core/props";
+	import { softTone } from "@hmziqrs/brand-core/tones";
+	import type { TagProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { SiteHeadProps } from "@hmziq/brand-core/props";
-	import type { SiteHeadImage } from "@hmziq/brand-core/data";
-	import { feedList, headTags, imageType, themeColors, type HeadImage } from "@hmziq/brand-core/head";
-	import paletteCss from "@hmziq/brand-core/palette.css?raw";
-	import systemCss from "@hmziq/brand-core/system.css?raw";
+	import type { SiteHeadProps } from "@hmziqrs/brand-core/props";
+	import type { SiteHeadImage } from "@hmziqrs/brand-core/data";
+	import { feedList, headTags, imageType, themeColors, type HeadImage } from "@hmziqrs/brand-core/head";
+	import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
+	import systemCss from "@hmziqrs/brand-core/system.css?raw";
 	import { brandSite } from "$brand/site.js";
 	import ThemeInit from "../../components/theme-init.svelte";
 

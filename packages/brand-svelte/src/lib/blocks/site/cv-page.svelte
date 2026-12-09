@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { type } from '@hmziq/brand-core/recipes';
-	import { cvLatest, cvProjectItems, cvProjectsLine, cvRoleKey, type CvData } from '@hmziq/brand-core/cv-page';
+	import { type } from '@hmziqrs/brand-core/recipes';
+	import { cvLatest, cvProjectItems, cvProjectsLine, cvRoleKey, type CvData } from '@hmziqrs/brand-core/cv-page';
 	import Printer from '@lucide/svelte/icons/printer';
 	import Download from '@lucide/svelte/icons/download';
-	import { socialIcon, type SocialPlatform } from '@hmziq/brand-core/social';
+	import { socialIcon, type SocialPlatform } from '@hmziqrs/brand-core/social';
 	import { cn } from '$brand/utils.js';
 	import Container from '$brand/blocks/site/container.svelte';
 	import ButtonLink from '$brand/blocks/site/button-link.svelte';
@@ -14,7 +14,7 @@
 	import PictureGrid from '$brand/components/picture-grid.svelte';
 	import ReleaseTimeline from '$brand/blocks/content/release-timeline.svelte';
 	import type { Release } from '$brand/blocks/content/types.js';
-	import type { CvPageProps } from '@hmziq/brand-core/props';
+	import type { CvPageProps } from '@hmziqrs/brand-core/props';
 
 	let { data: cv, class: className }: CvPageProps & { class?: string } = $props();
 

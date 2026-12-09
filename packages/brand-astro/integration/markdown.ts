@@ -1,8 +1,8 @@
 import { isUnifiedProcessor, unified, type RehypePlugins } from "@astrojs/markdown-remark";
-import { callout } from "@hmziq/brand-core/markdown/callout";
-import { codeMeta } from "@hmziq/brand-core/markdown/code-meta";
-import { headingAnchor } from "@hmziq/brand-core/markdown/heading-anchor";
-import { table } from "@hmziq/brand-core/markdown/table";
+import { callout } from "@hmziqrs/brand-core/markdown/callout";
+import { codeMeta } from "@hmziqrs/brand-core/markdown/code-meta";
+import { headingAnchor } from "@hmziqrs/brand-core/markdown/heading-anchor";
+import { table } from "@hmziqrs/brand-core/markdown/table";
 import type { AstroConfig, AstroIntegrationLogger } from "astro";
 import type { ConfigUpdate } from "./types.ts";
 

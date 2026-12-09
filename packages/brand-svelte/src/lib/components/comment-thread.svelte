@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { ThreadComment } from "@hmziq/brand-core/data";
+	import type { ThreadComment } from "@hmziqrs/brand-core/data";
 	export type { ThreadComment };
 </script>
 
@@ -9,7 +9,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { Textarea } from "$brand/ui/textarea/index.js";
 	import Tag from "./tag.svelte";
-	import type { CommentThreadProps } from "@hmziq/brand-core/props";
+	import type { CommentThreadProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		comments,

@@ -5,7 +5,7 @@
 	import WorkspaceSwitcher from '$brand/blocks/app/account/workspace-switcher.svelte';
 	import type { Theme } from '$brand/blocks/app/account/types.js';
 	import type { NavGroup } from '$brand/blocks/app/shell/types.js';
-	import { currentWorkspaceId, currentUser, workspaces } from '@hmziq/brand-core/app/demo-data';
+	import { currentWorkspaceId, currentUser, workspaces } from '@hmziqrs/brand-core/app/demo-data';
 	import CreditCard from '@lucide/svelte/icons/credit-card';
 	import ChartNoAxesColumn from '@lucide/svelte/icons/chart-no-axes-column';
 	import Settings from '@lucide/svelte/icons/settings';
@@ -13,7 +13,7 @@
 	import { Button } from '$brand/ui/button/index.js';
 	import DemoStateSwitch from '#lib/demo-state-switch.svelte';
 	import { readDemoState } from '#lib/demo-state.svelte.js';
-	import { getTheme, setTheme } from '@hmziq/brand-core/theme';
+	import { getTheme, setTheme } from '@hmziqrs/brand-core/theme';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();

@@ -1,13 +1,13 @@
 <script lang="ts" module>
 	import type { Snippet } from "svelte";
-	import type { PersonalSocialLink } from "@hmziq/brand-core/data";
+	import type { PersonalSocialLink } from "@hmziqrs/brand-core/data";
 
 	export type PersonalSocial = PersonalSocialLink & { icon: Snippet };
 </script>
 
 <script lang="ts">
-	import { type } from "@hmziq/brand-core/recipes";
-	import type { PersonalHeroProps } from "@hmziq/brand-core/props";
+	import { type } from "@hmziqrs/brand-core/recipes";
+	import type { PersonalHeroProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import DotName from "$brand/components/dot-name.svelte";

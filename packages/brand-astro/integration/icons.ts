@@ -2,8 +2,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { coreRoot, kitRoot } from "./paths.ts";
-import type { Site } from "@hmziq/brand-core/site";
-import type { ResolvedIcons } from "@hmziq/brand-core/vite";
+import type { Site } from "@hmziqrs/brand-core/site";
+import type { ResolvedIcons } from "@hmziqrs/brand-core/vite";
 import type { AstroIntegrationLogger } from "astro";
 
 export const iconRouteFile = join(kitRoot, "integration/icon-route.ts");

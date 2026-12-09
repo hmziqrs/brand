@@ -3,7 +3,7 @@
 	import Segmented from "$brand/components/segmented.svelte";
 	import CommandBar from "$brand/components/command-bar.svelte";
 	import Checks from "./checks.svelte";
-	import type { InstallBlockProps } from "@hmziq/brand-core/props";
+	import type { InstallBlockProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		commands,

@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf'
-	import type { Tone } from '@hmziq/brand-core/tones'
+	import type { Tone } from '@hmziqrs/brand-core/tones'
 	import CatalogSection from './catalog-section.svelte'
 	import { providers } from './stories-data-features.js'
 

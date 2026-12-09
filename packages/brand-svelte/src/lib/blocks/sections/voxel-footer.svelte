@@ -11,7 +11,7 @@
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
 	import { footerCredit, footerLabel } from "$brand/components/footer-ui.js";
-	import type { VoxelFooterProps } from "@hmziq/brand-core/props";
+	import type { VoxelFooterProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		site,

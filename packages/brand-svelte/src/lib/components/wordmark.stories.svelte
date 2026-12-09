@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf'
-	import { hmziqSites as family } from '@hmziq/brand-core/presets/hmziq'
-	import { SIGNATURE_CLASS, type LogoLook } from '@hmziq/brand-core/logo'
+	import { hmziqSites as family } from '@hmziqrs/brand-core/presets/hmziq'
+	import { SIGNATURE_CLASS, type LogoLook } from '@hmziqrs/brand-core/logo'
 	import LogoTweaker from '../tweakers/logo-tweaker.svelte'
 	import Mark from './mark.svelte'
 	import Wordmark from './wordmark.svelte'

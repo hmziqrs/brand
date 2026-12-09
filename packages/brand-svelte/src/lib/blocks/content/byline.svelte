@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { brandSite, brandStrings } from "$brand/site.js";
-	import { fill } from "@hmziq/brand-core/strings";
-	import { platformOf, socialIcon, socialLabel } from "@hmziq/brand-core/social";
-	import type { BylineProps } from "@hmziq/brand-core/props";
+	import { fill } from "@hmziqrs/brand-core/strings";
+	import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
+	import type { BylineProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
-	import { focusRing, type } from "@hmziq/brand-core/recipes";
+	import { focusRing, type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import Mark from "$brand/components/mark.svelte";
 	import SocialIcon from "$brand/components/social-icon.svelte";

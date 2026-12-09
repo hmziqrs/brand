@@ -8,7 +8,7 @@ import type { Command } from "./command.ts";
 
 export const contrastUsage = `Usage: hmziq-brand contrast [options]
 
-Measures the brand's contrast pairs against @hmziq/brand-core system.css and a palette.
+Measures the brand's contrast pairs against @hmziqrs/brand-core system.css and a palette.
   With --theme, that palette.css runs in light and dark against system.css.
   Without it, brand.config.ts theme is used; with neither, hmziq's own palette.
 
@@ -17,9 +17,9 @@ Options:
   --format text|json     output format, default text
   -h, --help             show this
 
-Kit status pairs are included when @hmziq/brand-astro is installed.
-Every palette must set the tokens exported as paletteTokens from @hmziq/brand-core/palette.
-Requires @hmziq/brand-core to be installed next to @hmziq/brand-check.
+Kit status pairs are included when @hmziqrs/brand-astro is installed.
+Every palette must set the tokens exported as paletteTokens from @hmziqrs/brand-core/palette.
+Requires @hmziqrs/brand-core to be installed next to @hmziqrs/brand-check.
 Exit 1 when a pair is below AA, a token is missing, or the themes disagree.`;
 
 type Mode = "dark" | "light";
@@ -60,13 +60,13 @@ function readThemes(files: readonly string[], cwd: string): string[] | Exit {
 
 async function loadCore(): Promise<Core | Exit> {
   try {
-    return await import("@hmziq/brand-core/contrast");
+    return await import("@hmziqrs/brand-core/contrast");
   } catch (error) {
     const code = (error as { code?: string }).code;
     if (code === "ERR_MODULE_NOT_FOUND" || code === "MODULE_NOT_FOUND") {
-      return stop(2, "The contrast command needs @hmziq/brand-core: bun add @hmziq/brand-core");
+      return stop(2, "The contrast command needs @hmziqrs/brand-core: bun add @hmziqrs/brand-core");
     }
-    return stop(2, `Could not load @hmziq/brand-core: ${error instanceof Error ? error.message : String(error)}`);
+    return stop(2, `Could not load @hmziqrs/brand-core: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -81,8 +81,8 @@ function optionalCss(specifier: string, cwd: string): string | undefined {
 }
 
 function coreCss(file: "system.css" | "palette.css", cwd: string): string | Exit {
-  const css = optionalCss(`@hmziq/brand-core/${file}`, cwd);
-  return css ?? stop(2, `@hmziq/brand-core ships no ${file}`);
+  const css = optionalCss(`@hmziqrs/brand-core/${file}`, cwd);
+  return css ?? stop(2, `@hmziqrs/brand-core ships no ${file}`);
 }
 
 async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> {
@@ -148,7 +148,7 @@ async function runContrast(argv: string[], cwd: string): Promise<number> {
     return palette.code;
   }
   const css = `${Array.isArray(palette) ? palette.join("\n") : palette}\n${system}`;
-  const kit = optionalCss("@hmziq/brand-astro/styles/kit.css", cwd);
+  const kit = optionalCss("@hmziqrs/brand-astro/styles/kit.css", cwd);
   let report: Report;
   try {
     const paletteCss = Array.isArray(palette) ? palette.join("\n") : palette;

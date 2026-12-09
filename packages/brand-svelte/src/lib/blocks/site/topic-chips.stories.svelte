@@ -6,7 +6,7 @@
 </script>
 
 <script lang="ts">
-	import type { Tone } from '@hmziq/brand-core/tones'
+	import type { Tone } from '@hmziqrs/brand-core/tones'
 	const tones: Record<string, Tone> = { Rust: 'orange', GPUI: 'blue', Tooling: 'teal', Writing: 'purple' }
 	let topic = $state('Rust')
 </script>

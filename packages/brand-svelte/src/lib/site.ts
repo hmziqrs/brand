@@ -1,5 +1,5 @@
-import { defineSite, type Site } from "@hmziq/brand-core/site";
-import type { KitStrings } from "@hmziq/brand-core/strings";
+import { defineSite, type Site } from "@hmziqrs/brand-core/site";
+import type { KitStrings } from "@hmziqrs/brand-core/strings";
 
 let current: Site | undefined;
 

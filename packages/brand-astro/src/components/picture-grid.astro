@@ -1,5 +1,5 @@
 ---
-import type { PictureGridProps } from "@hmziq/brand-core/props";
+import type { PictureGridProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 import PictureCard from "./picture-card.astro";
@@ -42,7 +42,7 @@ const count = (g: string) => (g === all ? items.length : items.filter((p) => p.g
 </div>
 
 <script>
-  import { reducedMotion } from "@hmziq/brand-core/motion/canvas";
+  import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 
   function pick(root: HTMLElement, value: string) {
     const all = root.dataset.all ?? "All";

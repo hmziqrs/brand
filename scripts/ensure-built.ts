@@ -13,9 +13,9 @@ const shown = (file: string): string => {
 type Target = { name: string; dir: string; inputs: readonly string[] }
 
 const targets: readonly Target[] = [
-  { name: "@hmziq/brand-core", dir: join(root, "packages/brand-core"), inputs: ["src", "package.json", "tsup.config.ts", "scripts/sync-assets.ts", "../../assets/fonts", "../../assets/social/source"] },
-  { name: "@hmziq/brand-check", dir: join(root, "packages/brand-check"), inputs: ["src", "bin", "index.ts", "package.json", "tsup.config.ts"] },
-  { name: "@hmziq/brand-astro", dir: join(root, "packages/brand-astro"), inputs: ["integration", "package.json", "tsup.config.ts"] },
+  { name: "@hmziqrs/brand-core", dir: join(root, "packages/brand-core"), inputs: ["src", "package.json", "tsup.config.ts", "scripts/sync-assets.ts", "../../assets/fonts", "../../assets/social/source"] },
+  { name: "@hmziqrs/brand-check", dir: join(root, "packages/brand-check"), inputs: ["src", "bin", "index.ts", "package.json", "tsup.config.ts"] },
+  { name: "@hmziqrs/brand-astro", dir: join(root, "packages/brand-astro"), inputs: ["integration", "package.json", "tsup.config.ts"] },
 ]
 
 const hashFile = (target: Target): string => join(target.dir, "dist", ".source-hash")

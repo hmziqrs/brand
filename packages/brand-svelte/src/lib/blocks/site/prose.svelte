@@ -1,8 +1,8 @@
 <script lang="ts">
-	import "@hmziq/brand-core/prose.css";
+	import "@hmziqrs/brand-core/prose.css";
 	import { mount, unmount, type Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import type { ProseProps } from "@hmziq/brand-core/props";
+	import type { ProseProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 	import CopyButton from "$brand/components/copy-button.svelte";
 

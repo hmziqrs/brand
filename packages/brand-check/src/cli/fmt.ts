@@ -6,7 +6,7 @@ import { missingTool, resolvePackageBin, runBin } from "./tools.ts";
 
 export const fmtUsage = `Usage: hmziq-brand fmt [--check] [paths...] [oxfmt options]
 
-Runs oxfmt with the shared @hmziq/brand-check config.
+Runs oxfmt with the shared @hmziqrs/brand-check config.
   --check lists files that would change.
   A local .oxfmtrc.json, .oxfmtrc.jsonc or oxfmt.config.* wins over the shared config.
   Extra options and paths go to oxfmt unchanged.

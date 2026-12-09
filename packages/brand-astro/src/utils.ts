@@ -1,4 +1,4 @@
-import { typeSizes } from "@hmziq/brand-core/recipes";
+import { typeSizes } from "@hmziqrs/brand-core/recipes";
 import { createCn } from "cn/config";
 
 export const cn = createCn({ extend: { theme: { text: [...typeSizes] } } });

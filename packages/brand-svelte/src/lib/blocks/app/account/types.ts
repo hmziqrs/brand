@@ -1,4 +1,4 @@
-export type { Workspace } from "@hmziq/brand-core/data";
+export type { Workspace } from "@hmziqrs/brand-core/data";
 import type { Icon } from "$brand/blocks/app/shell/types.js";
 
 export type Theme = "light" | "dark" | "system";

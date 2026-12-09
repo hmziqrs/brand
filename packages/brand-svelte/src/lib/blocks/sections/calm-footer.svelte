@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { CalmFooterProps } from "@hmziq/brand-core/props";
-	import type { Social } from "@hmziq/brand-core/vocabulary";
-	import { platformOf } from "@hmziq/brand-core/social";
+	import type { CalmFooterProps } from "@hmziqrs/brand-core/props";
+	import type { Social } from "@hmziqrs/brand-core/vocabulary";
+	import { platformOf } from "@hmziqrs/brand-core/social";
 	import SiteFooter from "$brand/components/site-footer.svelte";
 
 	let { newsletter = true, socials, ...rest }: CalmFooterProps & { class?: string } = $props();

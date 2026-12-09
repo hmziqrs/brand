@@ -1,6 +1,6 @@
 ---
-import type { WashGlowProps } from "@hmziq/brand-core/props";
-import { glowMask } from "@hmziq/brand-core/motion/wash-glow";
+import type { WashGlowProps } from "@hmziqrs/brand-core/props";
+import { glowMask } from "@hmziqrs/brand-core/motion/wash-glow";
 import { cn } from "#brand/utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 
@@ -51,8 +51,8 @@ const { preset = "chalk-dunes", base = 0.1, baseDark = 0.14, glow = 0.3, radius 
 </style>
 
 <script>
-  import { followGlow, glowMask } from "@hmziq/brand-core/motion/wash-glow";
-  import { mountEach } from "@hmziq/brand-core/page";
+  import { followGlow, glowMask } from "@hmziqrs/brand-core/motion/wash-glow";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='wash-glow']", (root) => {
     const layer = root.querySelector<HTMLElement>("[data-wash-glow]");

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-	import { carbonLooks, normalizeShaderRecipe, shaderPalettes, shaderRecipeDocument, weaveDefaults, weaveRanges, type ShaderRecipe, type ShaderWeave } from "@hmziq/brand-core/shaders/catalog";
-	import { logoDefaults, surfaceStyle, type LogoLook } from "@hmziq/brand-core/logo";
+	import { carbonLooks, normalizeShaderRecipe, shaderPalettes, shaderRecipeDocument, weaveDefaults, weaveRanges, type ShaderRecipe, type ShaderWeave } from "@hmziqrs/brand-core/shaders/catalog";
+	import { logoDefaults, surfaceStyle, type LogoLook } from "@hmziqrs/brand-core/logo";
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
 	import Mark from "$brand/components/mark.svelte";
 	import { Button } from "$brand/ui/button/index.js";

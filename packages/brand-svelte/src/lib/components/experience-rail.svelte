@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ExperienceRailProps } from "@hmziq/brand-core/props";
+	import type { ExperienceRailProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
 
 	let { roles, class: className }: ExperienceRailProps & { class?: string } = $props();

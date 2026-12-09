@@ -5,11 +5,11 @@
   import Play from "@lucide/svelte/icons/play";
   import { Button } from "$brand/ui/button/index.js";
   import { cn } from "$brand/utils.js";
-  import { liveBentoPresets } from "@hmziq/brand-core/live-carousel-scenes";
-  import { shaderPosters } from "@hmziq/brand-core/shaders/posters";
-  import { carouselIndex, startLiveCarousel, type LiveCarouselState } from "@hmziq/brand-core/live-carousel";
-  import type { LiveBentoCardProps } from "@hmziq/brand-core/props";
-  import "@hmziq/brand-core/live-carousel.css";
+  import { liveBentoPresets } from "@hmziqrs/brand-core/live-carousel-scenes";
+  import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
+  import { carouselIndex, startLiveCarousel, type LiveCarouselState } from "@hmziqrs/brand-core/live-carousel";
+  import type { LiveBentoCardProps } from "@hmziqrs/brand-core/props";
+  import "@hmziqrs/brand-core/live-carousel.css";
   let { preset = "showcase", items, label = "Live Bento", autoplay = true, glass = true, interval = 6500, initial = 0, class: className }: LiveBentoCardProps & { class?: string } = $props();
   let root: HTMLElement;
   let index = $state(untrack(() => carouselIndex(initial, (items ?? liveBentoPresets[preset]).length)));

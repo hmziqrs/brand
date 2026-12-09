@@ -1,13 +1,13 @@
 ---
 import { ChevronDown, ChevronUp } from "@lucide/astro";
-import { changeCount, itemText, itemWords, plainText, releaseSummary, spotFor } from "@hmziq/brand-core/changelog";
-import { fill } from "@hmziq/brand-core/strings";
+import { changeCount, itemText, itemWords, plainText, releaseSummary, spotFor } from "@hmziqrs/brand-core/changelog";
+import { fill } from "@hmziqrs/brand-core/strings";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import KindTag from "./kind-tag.astro";
 import { changeHtml } from "./release-list";
 import type { ChangeItem } from "./types";
-import type { ReleaseNotesProps } from "@hmziq/brand-core/props";
+import type { ReleaseNotesProps } from "@hmziqrs/brand-core/props";
 
 interface Props extends ReleaseNotesProps {
   open?: boolean;

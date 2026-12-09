@@ -7,8 +7,8 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/onest";
 @import "@fontsource-variable/jetbrains-mono";
-@import "@hmziq/brand-core/theme.css";
-	@source "../node_modules/@hmziq/brand-core/src";`;
+@import "@hmziqrs/brand-core/theme.css";
+	@source "../node_modules/@hmziqrs/brand-core/src";`;
 </script>
 
 <DocsPage title="hmziq brand">
@@ -80,7 +80,7 @@
 	<h2>Using the theme in a site</h2>
 	<p>
 		Every site loads Tailwind, shadcn's base CSS and the fonts, then the theme from the
-		<code>@hmziq/brand-core</code> package:
+		<code>@hmziqrs/brand-core</code> package:
 	</p>
 	<div data-panel>
 		<CodeBlock code={imports} lang="css" label="src/index.css" langChip />

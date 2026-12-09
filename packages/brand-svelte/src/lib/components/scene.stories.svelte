@@ -8,7 +8,7 @@
 	import ButtonLink from '$brand/blocks/site/button-link.svelte'
 	import Hero from '$brand/blocks/site/hero.svelte'
 	import HeroNote from '$brand/blocks/site/hero-note.svelte'
-	import type { SceneKind } from '@hmziq/brand-core/motion/scenes'
+	import type { SceneKind } from '@hmziqrs/brand-core/motion/scenes'
 
 	const hero: readonly { kind: SceneKind; note: string }[] = [
 		{

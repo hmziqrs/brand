@@ -2,7 +2,7 @@
 	import { cn } from "$brand/utils.js";
 	import Marker from "$brand/components/marker.svelte";
 	import type { Snippet } from "svelte";
-	import type { CheckListProps } from "@hmziq/brand-core/props";
+	import type { CheckListProps } from "@hmziqrs/brand-core/props";
 
 	let { items, class: className }: Omit<CheckListProps, "items"> & { items: (Snippet | string)[]; class?: string } = $props();
 </script>

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { FitWordmarkProps } from "@hmziq/brand-core/props";
+	import type { FitWordmarkProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/utils.js";
-	import { FIT_NAME_CLASS, FIT_PROBE_CLASS, FIT_TRACKING_CLASS } from "@hmziq/brand-core/logo";
-	import { onThemeChange } from "@hmziq/brand-core/motion/canvas";
+	import { FIT_NAME_CLASS, FIT_PROBE_CLASS, FIT_TRACKING_CLASS } from "@hmziqrs/brand-core/logo";
+	import { onThemeChange } from "@hmziqrs/brand-core/motion/canvas";
 	import Wordmark from "./wordmark.svelte";
 
 	let {

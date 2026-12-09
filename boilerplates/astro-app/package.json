@@ -5,7 +5,7 @@
   "type": "module",
   "description": "The Astro starter for sites built with the kit: the theme, the brand kit through #brand imports, a landing page, the content pages and the /kit gallery that stands in for Storybook. Start new projects with `bun run new-project astro <folder>`.",
   "imports": {
-    "#brand/*": "@hmziq/brand-astro/*"
+    "#brand/*": "@hmziqrs/brand-astro/*"
   },
   "scripts": {
     "dev": "astro dev",
@@ -19,8 +19,8 @@
     "@astrojs/node": "^11.1.6",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/onest": "^5.3.1",
-    "@hmziq/brand-astro": "workspace:*",
-    "@hmziq/brand-core": "workspace:*",
+    "@hmziqrs/brand-astro": "workspace:*",
+    "@hmziqrs/brand-core": "workspace:*",
     "@lucide/astro": "^1.48.0",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.3.5",

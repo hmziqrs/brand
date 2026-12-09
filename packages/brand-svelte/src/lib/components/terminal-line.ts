@@ -1,2 +1,2 @@
-export type { TerminalLineData } from "@hmziq/brand-core/data";
+export type { TerminalLineData } from "@hmziqrs/brand-core/data";
 

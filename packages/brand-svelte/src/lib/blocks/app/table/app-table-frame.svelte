@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { cn } from "$brand/utils.js";
-	import type { AppTableFrameProps } from "@hmziq/brand-core/props";
+	import type { AppTableFrameProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		stickyFirstColumn = false,
