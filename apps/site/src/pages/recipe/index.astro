@@ -7,13 +7,10 @@ import PageHero from '../../components/page/page-hero.astro';
 import Site from '../../layouts/Site.astro';
 import CommitmentCards from '#brand/blocks/sections/commitment-cards.astro';
 import Container from '#brand/blocks/site/container.astro';
-import ButtonLink from '#brand/blocks/site/button-link.astro';
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight } from '@lucide/astro';
 import { links } from '../../lib/links';
 
 type Step = { title: string; todo: string; mine: string; links?: { label: string; href: string }[] };
-
-const away = (href: string) => href.startsWith('http') && !href.startsWith('https://brand.hmziq.rs');
 
 const ready = {
   title: 'Have these ready',
@@ -139,21 +136,21 @@ const parts = [
                   </div>
                 </div>
                 {step.links ? (
-                  <div class="flex flex-wrap gap-2 pt-6">
+                  <ul class="flex flex-col pt-6">
                     {step.links.map((link) => (
-                      <ButtonLink
-                        href={link.href}
-                        size="sm"
-                        variant="outline"
-                        class="rounded-pill"
-                        target={away(link.href) ? '_blank' : undefined}
-                        rel={away(link.href) ? 'noopener noreferrer' : undefined}
-                      >
-                        {link.label}
-                        {away(link.href) ? <ArrowUpRight data-icon="inline-end" aria-hidden="true" /> : <ArrowRight data-icon="inline-end" aria-hidden="true" />}
-                      </ButtonLink>
+                      <li class="border-t border-foreground/10">
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class={`group flex items-center justify-between gap-4 rounded-control py-3 text-sm font-medium text-foreground transition-colors hover:text-primary ${recipes.focusRing}`}
+                        >
+                          {link.label}
+                          <ArrowUpRight class="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
+                        </a>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 ) : (
                   <div />
                 )}
