@@ -27,6 +27,8 @@ _First release on npm_
   - Migrate: replace `bunx brand check` with `bunx hmziq-brand check` in scripts and CI.
 - **Breaking:** kickers and eyebrows are gone: the `Kicker` block, `type.kicker`, and the `kicker` and `eyebrow` props and slots on sections, heroes, cards and site blocks. A heading carries itself.
   - Migrate: delete those props and slots; put anything that still matters in the heading or the lede.
+- **Breaking:** `theme.css` is now two imports, `palette.css` and `system.css`. Stylesheets that import it keep working, but code that reads its text, such as `theme.css?raw` passed to `readTheme`, finds no tokens.
+  - Migrate: read both files instead: `readTheme(`${paletteCss}\n${systemCss}`)` with `@hmziq/brand-core/palette.css?raw` and `@hmziq/brand-core/system.css?raw`.
 - The brand orange is one color in light and dark. Text drawn in it is held to AA contrast in dark mode, where it is read most; a palette that gives `--brand-ink` its own color is held to AA in both modes.
 - LinkedIn draws its mark from the social registry in footers, share bars, bylines and contact rows, instead of its written name.
 - `@hmziq/brand-astro/integration` and `@hmziq/brand-check` ship compiled JavaScript, so Node-run Astro builds load them; the `hmziq-brand` command runs on Bun.
