@@ -44,6 +44,7 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
   }
 
   run("bun", [join(root, "scripts/ensure-built.ts")], root)
+  for (const name of ["brand-check", "brand-astro"]) run("bun", ["run", "build"], join(root, "packages", name))
 
   temp = mkdtempSync(join(tmpdir(), options.prefix))
   const tarballs = join(temp, "tarballs")
@@ -85,7 +86,7 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
           tailwindcss: pin("tailwindcss"),
           "@tailwindcss/vite": pin("@tailwindcss/vite"),
         },
-        overrides: { "@hmziq/brand-core": tarball["@hmziq/brand-core"] },
+        overrides: { "@hmziq/brand-core": tarball["@hmziq/brand-core"], "@hmziq/brand-check": tarball["@hmziq/brand-check"] },
       },
       null,
       2,

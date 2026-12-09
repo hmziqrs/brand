@@ -37,6 +37,24 @@ import "../styles/global.css"
 `,
 )
 
+fresh.write(
+  "smoke.ts",
+  `import { existsSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+import { settings } from "@hmziq/brand-core/social-cards/settings"
+import { signedCard } from "@hmziq/brand-core/social-cards/signed"
+import { checkSource } from "@hmziq/brand-check"
+
+const fonts = settings.fonts.map((name) => fileURLToPath(import.meta.resolve(\`@hmziq/brand-core/fonts/\${name}\`)))
+const missing = fonts.filter((path) => !existsSync(path))
+if (missing.length || typeof signedCard !== "function" || typeof checkSource !== "function") {
+  console.error("missing:", missing)
+  process.exit(1)
+}
+`,
+)
+fresh.run("bun", ["smoke.ts"])
+fresh.run("bun", ["node_modules/.bin/hmziq-brand", "check", "src", "--rules", "colors,motion", "--no-html"])
 fresh.run("bun", ["run", "build"])
 
 const dist = join(fresh.app, "dist")

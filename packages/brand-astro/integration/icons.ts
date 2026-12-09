@@ -6,7 +6,9 @@ import type { Site } from "@hmziq/brand-core/site";
 import type { ResolvedIcons } from "@hmziq/brand-core/vite";
 import type { AstroIntegrationLogger } from "astro";
 
-export const iconRouteFile = fileURLToPath(new URL("./icon-route.ts", import.meta.url));
+const ext = import.meta.url.endsWith(".ts") ? "ts" : "js";
+
+export const iconRouteFile = fileURLToPath(new URL(`./icon-route.${ext}`, import.meta.url));
 
 export const ICON_FILES = [
   "favicon.svg",
@@ -40,7 +42,7 @@ export function injectIconRoutes({ icons, publicDir, injectRoute, logger }: { ic
       clashes.push(name);
       continue;
     }
-    injectRoute({ pattern: `/${name}`, entrypoint: new URL(`./routes/${name}.ts`, import.meta.url), prerender: true });
+    injectRoute({ pattern: `/${name}`, entrypoint: new URL(`./routes/${name}.${ext}`, import.meta.url), prerender: true });
     served.push(name);
   }
   if (clashes.length) {

@@ -51,3 +51,6 @@ debug-storybook.log
 .gemini
 .codex
 .agents
+
+# Built into brand-core by tsup from assets/fonts
+packages/brand-core/fonts/

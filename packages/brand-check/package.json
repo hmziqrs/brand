@@ -1,25 +1,42 @@
 {
   "name": "@hmziq/brand-check",
-  "version": "0.0.0",
-  "private": true,
-  "license": "SEE LICENSE IN LICENSE",
+  "version": "0.1.0",
   "description": "The hmziq brand rules as a check: theme colors only, no movement on hover, no mono or tracked uppercase labels, nothing above a page's h1. Runs on source files and on built HTML.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hmziqrs/brand.git",
+    "directory": "packages/brand-check"
+  },
+  "homepage": "https://github.com/hmziqrs/brand/tree/master/packages/brand-check",
   "type": "module",
   "bin": {
-    "brand": "./bin/brand.ts"
+    "hmziq-brand": "./bin/brand.ts"
   },
   "exports": {
-    ".": "./index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "bun": "./index.ts",
+      "default": "./dist/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
+    "dist",
     "bin",
     "src",
-    "index.ts"
+    "index.ts",
+    "LICENSE"
   ],
   "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepare": "bun run build",
+    "prepack": "bun run build",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "engines": {
+    "bun": ">=1.4"
   },
   "dependencies": {
     "htmlparser2": "^12.0.0",
@@ -28,7 +45,7 @@
   "devDependencies": {
     "@types/picomatch": "^4.0.0"
   },
-  "engines": {
-    "node": ">=22.12"
+  "publishConfig": {
+    "access": "public"
   }
 }

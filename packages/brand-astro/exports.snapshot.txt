@@ -445,6 +445,7 @@
 @hmziq/brand-core/donate/state
 @hmziq/brand-core/donate/wallets
 @hmziq/brand-core/faq-search
+@hmziq/brand-core/fonts/*
 @hmziq/brand-core/format
 @hmziq/brand-core/glass.css
 @hmziq/brand-core/head
@@ -519,6 +520,9 @@
 @hmziq/brand-core/site
 @hmziq/brand-core/site-env.d.ts
 @hmziq/brand-core/social
+@hmziq/brand-core/social-cards/parts
+@hmziq/brand-core/social-cards/settings
+@hmziq/brand-core/social-cards/signed
 @hmziq/brand-core/strings
 @hmziq/brand-core/structured-data
 @hmziq/brand-core/theme
