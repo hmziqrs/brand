@@ -106,6 +106,7 @@
 
 	const site = brandSite();
 	const t = brandStrings().newsletter;
+	const formId = $props.id();
 
 	let {
 		variant = "inline",
@@ -114,7 +115,7 @@
 		submit = t.submit,
 		value,
 		prefill = false,
-		uid = `newsletter-${Math.random().toString(36).slice(2, 8)}`,
+		uid = `newsletter-${formId}`,
 		messages: messagesProp,
 		note: showNote = true,
 		retryAfter,

@@ -5,6 +5,16 @@ export const cn = createCn({ extend: { theme: { text: [...typeSizes] } } });
 
 export type AstroPiece = (_props: Record<string, unknown>) => unknown;
 
+const pageIds: WeakMap<object, Map<string, number>> = new WeakMap();
+
+export function pageId(locals: object, prefix: string): string {
+  const counts = pageIds.get(locals) ?? new Map<string, number>();
+  pageIds.set(locals, counts);
+  const next = (counts.get(prefix) ?? 0) + 1;
+  counts.set(prefix, next);
+  return `${prefix}-${next}`;
+}
+
 export function styleText(style: string | Record<string, string | undefined> | undefined): string | undefined {
   if (!style) return undefined;
   if (typeof style === "string") return style || undefined;

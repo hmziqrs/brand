@@ -4,7 +4,7 @@ import type { NewsletterMessage } from "@hmziqrs/brand-core/data";
 import type { NewsletterFormProps } from "@hmziqrs/brand-core/props";
 import type { Newsletter } from "@hmziqrs/brand-core/vocabulary";
 import { type as typeRole } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import { Input } from "#brand/starwind/input/index.ts";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -22,7 +22,7 @@ const {
   submit = site.strings.newsletter.submit,
   value,
   prefill = false,
-  uid = `newsletter-${Math.random().toString(36).slice(2, 8)}`,
+  uid = pageId(Astro.locals, "newsletter"),
   messages: messagesProp,
   note: showNote = true,
   retryAfter,

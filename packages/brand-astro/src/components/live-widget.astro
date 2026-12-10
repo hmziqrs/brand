@@ -1,6 +1,6 @@
 ---
 import { Pause, Play, RotateCcw, ArrowUpRight, Check, FileText } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/utils.ts";
 import Glass from "#brand/components/glass.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 import Button from "#brand/starwind/button/Button.astro";
@@ -17,7 +17,7 @@ const snapshot = supplied ?? liveTileSnapshot(kind);
 const chart = liveChartPath(snapshot.points);
 const packets = previewPackets(snapshot.seconds);
 const poster = shaderPosters["copper-sweep"];
-const mask = `live-gauge-${crypto.randomUUID()}`;
+const mask = pageId(Astro.locals, "live-gauge");
 const playback = "waiting";
 ---
 

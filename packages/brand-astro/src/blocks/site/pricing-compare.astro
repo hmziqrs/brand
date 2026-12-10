@@ -2,7 +2,7 @@
 import { Check, Minus } from "@lucide/astro";
 import { type } from "@hmziqrs/brand-core/recipes";
 import type { PricingCompareProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/utils.ts";
 import { Switch } from "#brand/starwind/switch/index.ts";
 import Segmented from "#brand/components/segmented.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
@@ -13,8 +13,7 @@ interface Props extends PricingCompareProps {
   class?: string;
 }
 
-const uid = Math.random().toString(36).slice(2, 8);
-const { tiers, compare, mode = 0, href = "#", id = `pricing-only-${uid}`, class: className } = Astro.props;
+const { tiers, compare, mode = 0, href = "#", id = pageId(Astro.locals, "pricing-only"), class: className } = Astro.props;
 
 const pick = Math.max(0, tiers.findIndex((t) => t.pick));
 const cols = `minmax(0,1.45fr) repeat(${tiers.length}, minmax(0,1fr))`;

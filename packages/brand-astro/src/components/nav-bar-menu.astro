@@ -2,7 +2,7 @@
 import { ChevronDown } from "@lucide/astro";
 import type { NavChild, NavItem } from "@hmziqrs/brand-core/vocabulary";
 import { focusRing } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { AstroPiece } from "#brand/utils.ts";
 
@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { links, align = "start", label = site.strings.nav.main } = Astro.props;
-const uid = Math.random().toString(36).slice(2, 8);
+const uid = pageId(Astro.locals, "nav-bar");
 const linkClass = cn(
   "flex h-8 items-center justify-center gap-2 rounded-control bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none",
   focusRing,
@@ -36,7 +36,7 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                 data-nav-bar-trigger
                 data-current={link.current ? "" : undefined}
                 aria-expanded="false"
-                aria-controls={`nav-bar-${uid}-${i}`}
+                aria-controls={`${uid}-${i}`}
                 class={cn(
                   "group/navigation-menu-trigger inline-flex h-8 w-max items-center justify-center rounded-control bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground data-current:text-foreground motion-reduce:transition-none",
                   focusRing,
@@ -46,7 +46,7 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                 <ChevronDown class="lucide relative top-px ml-1 size-3" aria-hidden="true" />
               </button>
               <div
-                id={`nav-bar-${uid}-${i}`}
+                id={`${uid}-${i}`}
                 data-slot="navigation-menu-content"
                 data-state="closed"
                 hidden
