@@ -1,12 +1,37 @@
 import type { Plugin } from "unified"
 import { visit } from "unist-util-visit"
-import type { Element, Root } from "hast"
+import type { Element, Properties, Root } from "hast"
+import { focusRing } from "../recipes.ts"
 import { el } from "./hast.ts"
 
 const rowClass = "border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent"
-const headCellClass = "text-left align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3"
+const headCellRest = "align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3"
 const nameCellClass = "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground"
 const factCellClass = "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground"
+const containerClass = `relative w-full overflow-x-auto ${focusRing}`
+
+const alignClass = { center: "text-center", right: "text-right" } as const
+type Align = keyof typeof alignClass
+
+const isAlign = (value: string): value is Align => Object.hasOwn(alignClass, value)
+
+function cellAlign(properties: Properties): Align | undefined {
+  const fromStyle = typeof properties.style === "string" ? /(?:^|;)\s*text-align\s*:\s*([a-z]+)/i.exec(properties.style)?.[1] : undefined
+  const value = String(properties.align ?? fromStyle ?? "").toLowerCase()
+  return isAlign(value) ? value : undefined
+}
+
+function cellClass(tagName: string, column: number, align: Align | undefined): string {
+  if (tagName === "th") return `${align ? alignClass[align] : "text-left"} ${headCellRest}`
+  const base = column === 0 ? nameCellClass : factCellClass
+  return align ? `${base} ${alignClass[align]}` : base
+}
+
+function captionId(table: Element): string | undefined {
+  const caption = table.children.find((child): child is Element => child.type === "element" && child.tagName === "caption")
+  const id = caption?.properties.id
+  return typeof id === "string" && id ? id : undefined
+}
 
 export const table: Plugin<[], Root> = () => (tree) => {
   visit(tree, "element", (node, index, parent) => {
@@ -26,16 +51,18 @@ export const table: Plugin<[], Root> = () => (tree) => {
         let column = 0
         for (const cell of child.children) {
           if (cell.type !== "element" || (cell.tagName !== "th" && cell.tagName !== "td")) continue
-          delete cell.properties.align
-          delete cell.properties.style
+          const align = cellAlign(cell.properties)
           cell.properties = {
             dataSlot: cell.tagName === "th" ? "table-head" : "table-cell",
-            class: cell.tagName === "th" ? headCellClass : column === 0 ? nameCellClass : factCellClass,
+            class: cellClass(cell.tagName, column, align),
           }
           column++
         }
       })
     }
-    parent.children[index] = el("div", { dataSlot: "data-table" }, el("div", { dataSlot: "table-container", class: "relative w-full overflow-x-auto" }, node))
+    const container: Properties = { dataSlot: "table-container", class: containerClass, tabIndex: 0 }
+    const labelledBy = captionId(node)
+    if (labelledBy) Object.assign(container, { role: "region", ariaLabelledBy: labelledBy })
+    parent.children[index] = el("div", { dataSlot: "data-table" }, el("div", container, node))
   })
 }

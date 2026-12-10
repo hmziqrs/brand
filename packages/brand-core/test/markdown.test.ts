@@ -10,6 +10,8 @@ import { callout } from "../src/markdown/callout"
 import { codeMeta } from "../src/markdown/code-meta"
 import { headingAnchor } from "../src/markdown/heading-anchor"
 import { table } from "../src/markdown/table"
+import { el, text } from "../src/markdown/hast"
+import type { Root } from "hast"
 
 let sample = ""
 
@@ -120,13 +122,53 @@ describe("codeMeta", () => {
 describe("table", () => {
   it("renders the table as the DataTable's lines style, the first column the name column", () => {
     expect(sample).toContain(
-      '<div data-slot="data-table"><div data-slot="table-container" class="relative w-full overflow-x-auto"><table data-slot="table" class="w-full caption-bottom text-sm">\n<thead data-slot="table-header" class="[&#x26;_tr]:border-b [&#x26;_tr]:border-foreground">\n<tr data-slot="table-row" class="border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent">\n<th data-slot="table-head" class="text-left align-middle whitespace-nowrap [&#x26;:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3">Token</th>\n<th data-slot="table-head" class="text-left align-middle whitespace-nowrap [&#x26;:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3">Kind</th>\n<th data-slot="table-head" class="text-left align-middle whitespace-nowrap [&#x26;:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3">Where it lands</th>\n</tr>\n</thead>\n<tbody data-slot="table-body" class="[&#x26;_tr:last-child]:border-0">\n<tr data-slot="table-row" class="border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent">\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground"><code>--code-foreground</code></td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">color</td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">plain code text</td>\n</tr>\n<tr data-slot="table-row" class="border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent">\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground"><code>--code-token-keyword</code></td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">color</td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">keywords and operators</td>\n</tr>\n<tr data-slot="table-row" class="border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent">\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground"><code>--code-token-string</code></td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">color</td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">strings and chars</td>\n</tr>\n</tbody>\n</table></div></div>',
+      '<div data-slot="data-table"><div data-slot="table-container" class="relative w-full overflow-x-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50" tabindex="0"><table data-slot="table" class="w-full caption-bottom text-sm">\n<thead data-slot="table-header" class="[&#x26;_tr]:border-b [&#x26;_tr]:border-foreground">\n<tr data-slot="table-row" class="border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent">\n<th data-slot="table-head" class="text-left align-middle whitespace-nowrap [&#x26;:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3">Token</th>\n<th data-slot="table-head" class="text-center align-middle whitespace-nowrap [&#x26;:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3">Kind</th>\n<th data-slot="table-head" class="text-left align-middle whitespace-nowrap [&#x26;:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3">Where it lands</th>\n</tr>\n</thead>\n<tbody data-slot="table-body" class="[&#x26;_tr:last-child]:border-0">\n<tr data-slot="table-row" class="border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent">\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground"><code>--code-foreground</code></td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground text-center">color</td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">plain code text</td>\n</tr>\n<tr data-slot="table-row" class="border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent">\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground"><code>--code-token-keyword</code></td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground text-center">color</td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">keywords and operators</td>\n</tr>\n<tr data-slot="table-row" class="border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent">\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground"><code>--code-token-string</code></td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground text-center">color</td>\n<td data-slot="table-cell" class="p-2 [&#x26;:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground">strings and chars</td>\n</tr>\n</tbody>\n</table></div></div>',
     )
   })
 
-  it("drops the delimiter row's alignment, the way the DataTable does", () => {
+  it("turns the delimiter row's alignment into a class, never an align attribute or a style", () => {
     expect(sample).not.toContain('align="center"')
     expect(sample).not.toContain("text-align")
+  })
+
+  const cellClasses = (html: string, tag: "th" | "td") => [...html.matchAll(new RegExp(`<${tag} data-slot="table-[a-z]+" class="([^"]*)"`, "g"))].map((match) => (match[1] ?? "").replaceAll("&#x26;", "&"))
+  const alignOf = (classes: string) => (classes.includes("text-right") ? "right" : classes.includes("text-center") ? "center" : classes.includes("text-left") ? "left" : "none")
+
+  it("aligns centered and right columns on both the head and the body cells", async () => {
+    const html = await render("| Left | Center | Right | Plain |\n| :--- | :---: | ---: | --- |\n| a | b | c | d |\n")
+    expect(cellClasses(html, "th").map(alignOf)).toEqual(["left", "center", "right", "left"])
+    expect(cellClasses(html, "td").map(alignOf)).toEqual(["none", "center", "right", "none"])
+    expect(html).not.toContain("align=")
+    expect(html).not.toContain("style=")
+  })
+
+  it("keeps today's cell classes for a table without alignment", async () => {
+    const plain = await render("| Left | Plain | Plain |\n| :--- | --- | --- |\n| a | b | c |\n")
+    expect(cellClasses(plain, "th")).toEqual(Array.from({ length: 3 }, () => "text-left align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3"))
+    expect(cellClasses(plain, "td")).toEqual([
+      "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground",
+      "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground",
+      "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground",
+    ])
+  })
+
+  it("lets a keyboard reach the scroll container, with the kit's focus ring", async () => {
+    const html = await render("| A | B |\n| --- | --- |\n| a | b |\n")
+    expect(html).toContain('<div data-slot="table-container" class="relative w-full overflow-x-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50" tabindex="0"><table')
+    expect(html).not.toContain('role="')
+    expect(html).not.toContain("aria-label")
+  })
+
+  it("names the scroll region after the table's caption when the caption has an id", async () => {
+    const tree: Root = {
+      type: "root",
+      children: [
+        el("table", {}, el("caption", { id: "sizes" }, text("Sizes")), el("thead", {}, el("tr", {}, el("th", {}, text("A")))), el("tbody", {}, el("tr", {}, el("td", {}, text("a"))))),
+      ],
+    }
+    const processor = unified().use(table).use(rehypeStringify)
+    const html = processor.stringify(await processor.run(tree))
+    expect(html).toContain('tabindex="0" role="region" aria-labelledby="sizes"><table')
   })
 })
 
