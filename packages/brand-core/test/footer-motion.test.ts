@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest"
-import { bayer8, mix } from "../src/motion/canvas"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { bayer8, mix, mountCanvas } from "../src/motion/canvas"
 import { ditherBlock } from "../src/motion/dither-name"
 import { heatLevel } from "../src/motion/heat-field"
 import { pixelPitch } from "../src/motion/pixel-name"
@@ -55,5 +55,99 @@ describe("voxel field", () => {
 describe("wash glow", () => {
   it("masks a soft circle at the cursor", () => {
     expect(glowMask(10, 20, 320)).toBe("radial-gradient(circle 320px at 10px 20px, black 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%)")
+  })
+})
+
+describe("canvas loop", () => {
+  let frames: Map<number, (now: number) => void>
+  let nextFrame: number
+  let intersect: (entries: { isIntersecting: boolean }[]) => void
+  let doc: EventTarget & { hidden: boolean }
+  const canvas = {
+    width: 0,
+    height: 0,
+    getContext: () => ({ setTransform() {} }),
+    getBoundingClientRect: () => ({ width: 100, height: 50 }),
+  } as unknown as HTMLCanvasElement
+
+  const tick = (now: number) => {
+    const pending = [...frames.values()]
+    frames.clear()
+    for (const run of pending) run(now)
+  }
+
+  beforeEach(() => {
+    frames = new Map()
+    nextFrame = 0
+    doc = Object.assign(new EventTarget(), { hidden: false })
+    vi.stubGlobal("document", doc)
+    vi.stubGlobal("requestAnimationFrame", (run: (now: number) => void) => {
+      nextFrame++
+      frames.set(nextFrame, run)
+      return nextFrame
+    })
+    vi.stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id))
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    )
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: typeof intersect) {
+          intersect = callback
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it("requests no frame while the canvas is off-screen and resumes without a jump", () => {
+    const draw = vi.fn()
+    const mounted = mountCanvas(canvas, { animate: true, draw, dpr: 1 })
+    tick(1000)
+    tick(1016)
+    expect(draw).toHaveBeenCalledTimes(2)
+    intersect([{ isIntersecting: false }])
+    expect(frames.size).toBe(0)
+    tick(5000)
+    expect(draw).toHaveBeenCalledTimes(2)
+    intersect([{ isIntersecting: true }])
+    expect(frames.size).toBe(1)
+    tick(9000)
+    expect(draw).toHaveBeenCalledTimes(3)
+    expect(draw.mock.lastCall?.[0].dt).toBeCloseTo(0.016)
+    mounted.destroy()
+    expect(frames.size).toBe(0)
+  })
+
+  it("requests no frame while the tab is hidden, and stops listening once destroyed", () => {
+    const draw = vi.fn()
+    const mounted = mountCanvas(canvas, { animate: true, draw, dpr: 1 })
+    doc.hidden = true
+    doc.dispatchEvent(new Event("visibilitychange"))
+    expect(frames.size).toBe(0)
+    doc.hidden = false
+    doc.dispatchEvent(new Event("visibilitychange"))
+    expect(frames.size).toBe(1)
+    mounted.destroy()
+    expect(frames.size).toBe(0)
+    doc.dispatchEvent(new Event("visibilitychange"))
+    expect(frames.size).toBe(0)
+  })
+
+  it("draws a still canvas once and never loops", () => {
+    const draw = vi.fn()
+    const mounted = mountCanvas(canvas, { animate: false, draw, dpr: 1 })
+    expect(mounted.still).toBe(true)
+    expect(draw).toHaveBeenCalledTimes(1)
+    intersect([{ isIntersecting: true }])
+    expect(frames.size).toBe(0)
+    mounted.destroy()
   })
 })

@@ -79,7 +79,7 @@ export function mountCanvas(
   let w = 0
   let h = 0
   let raf = 0
-  let visible = true
+  let inView = true
   let last = 0
   let t = 0
   const still = !opts.animate || reducedMotion()
@@ -96,30 +96,52 @@ export function mountCanvas(
     if (still) opts.draw({ ctx, w, h, t, dt: 0 })
   }
 
+  const playing = () => inView && !document.hidden
+
   const loop = (now: number) => {
-    raf = requestAnimationFrame(loop)
-    if (!visible) {
-      last = now
+    if (!playing()) {
+      raf = 0
       return
     }
+    raf = requestAnimationFrame(loop)
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016)
     last = now
     t += dt
     opts.draw({ ctx, w, h, t, dt })
   }
 
+  const pause = () => {
+    cancelAnimationFrame(raf)
+    raf = 0
+  }
+
+  const resume = () => {
+    if (still || raf || !playing()) return
+    last = 0
+    raf = requestAnimationFrame(loop)
+  }
+
+  const follow = () => (playing() ? resume() : pause())
+
   const ro = new ResizeObserver(size)
   ro.observe(canvas)
-  const io = new IntersectionObserver((e) => (visible = e.some((x) => x.isIntersecting)))
+  const io = new IntersectionObserver((e) => {
+    inView = e.some((x) => x.isIntersecting)
+    follow()
+  })
   io.observe(canvas)
   size()
-  if (!still) raf = requestAnimationFrame(loop)
+  if (!still) {
+    document.addEventListener("visibilitychange", follow)
+    resume()
+  }
 
   return {
     still,
     redraw: () => opts.draw({ ctx, w, h, t, dt: 0 }),
     destroy() {
-      cancelAnimationFrame(raf)
+      pause()
+      document.removeEventListener("visibilitychange", follow)
       ro.disconnect()
       io.disconnect()
     },

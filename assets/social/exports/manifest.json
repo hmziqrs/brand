@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "c8254fb4c1ebf4bbf7ff02c186e6d2a5d158b34caa684a50d95536871e382b1a",
+  "digest": "6619d8d28f89c8a170aedd67ef9cf01b9ec4293fe5fd3ae88d5deb03a3398827",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -180,7 +180,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/canvas.ts",
-      "sha256": "09782f596a3af25cc24d5feab1722be733aa17a9420d1ebc56afc0fee8dcabaa"
+      "sha256": "6e7ebfb085e7c9819652d0a20f697f097a09f637556c535c0a92c33b051d6536"
     },
     {
       "path": "packages/brand-core/src/motion/diagonal-hatch.ts",
