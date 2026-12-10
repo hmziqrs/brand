@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { ComponentProps, Snippet } from "svelte";
 	import type { SiteLayoutProps } from "@hmziqrs/brand-core/props";
+	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/utils.js";
 	import { brandSite } from "$brand/site.js";
 	import NavBar from "$brand/components/nav-bar.svelte";
@@ -63,6 +64,7 @@
 	{@render extra?.()}
 {/snippet}
 
+<a href="#main" data-slot="skip-link" class={cn("sr-only border bg-background text-sm text-foreground rounded-control focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:m-0", focusRing)}><span class="block px-3 py-2">{config.strings.nav.skip}</span></a>
 <div class="flex min-h-screen flex-col bg-background text-foreground">
 	{@render banner?.()}
 	{#if header}
@@ -70,7 +72,7 @@
 	{:else if navProps}
 		<NavBar currentPath={path} {...navProps} toggle={navProps.toggle ?? true} extra={hasEnd ? end : undefined} />
 	{/if}
-	<main class={cn("flex-1", rhythms[rhythm], mainClassName)}>
+	<main id="main" tabindex="-1" class={cn("flex-1 outline-none", rhythms[rhythm], mainClassName)}>
 		{@render children?.()}
 	</main>
 	{#if footerProps}

@@ -1,35 +1,19 @@
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
-import { createRequire } from "node:module";
-import { join } from "node:path";
-import { experimental_AstroContainer } from "astro/container";
-import { getViteConfig } from "astro/config";
-import brand from "../integration/index.ts";
-import { kitRoot } from "../integration/paths.ts";
 import { pageId } from "../src/utils.ts";
+import { startRenderer, type RenderOptions, type Renderer } from "./render.ts";
 
-type Server = { ssrLoadModule(file: string): Promise<Record<string, unknown>>; close(): Promise<void> };
-type Vite = { createServer(config: Record<string, unknown>): Promise<Server> };
-type Container = Awaited<ReturnType<typeof experimental_AstroContainer.create>>;
-type Piece = Parameters<Container["renderToString"]>[0];
-
-const kitRequire = createRequire(join(kitRoot, "package.json"));
-let server: Server | null = null;
-let container: Container | null = null;
+let renderer: Renderer | null = null;
 
 beforeAll(async () => {
-  const vite = (await import(createRequire(kitRequire.resolve("astro/package.json")).resolve("vite"))) as Vite;
-  const config = (await getViteConfig({ logLevel: "silent" }, { root: kitRoot, logLevel: "silent", integrations: [brand({ check: false })] })({ command: "serve", mode: "test" })) as Record<string, unknown>;
-  server = await vite.createServer({ ...config, configFile: false, logLevel: "silent", optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: "custom" });
-  container = await experimental_AstroContainer.create();
+  renderer = await startRenderer();
 });
 afterAll(async () => {
-  await server?.close();
+  await renderer?.close();
 });
 
-async function render(path: string, options: { props?: Record<string, unknown>; locals?: object } = {}): Promise<string> {
-  if (!server || !container) throw new Error("the render server did not start");
-  const piece = (await server.ssrLoadModule(join(kitRoot, "src", path))).default as Piece;
-  return container.renderToString(piece, { props: options.props ?? {}, locals: options.locals ?? {} });
+function render(path: string, options: RenderOptions = {}): Promise<string> {
+  if (!renderer) throw new Error("the render server did not start");
+  return renderer.render(path, options);
 }
 
 const ids = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
