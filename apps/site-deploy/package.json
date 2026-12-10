@@ -5,8 +5,11 @@
   "type": "module",
   "description": "Deploys brand.hmziq.rs: the built site at / and the kit's Storybook at /storybook/, as static files on Cloudflare Workers.",
   "scripts": {
-    "assemble": "bun run --cwd ../site build && bun run --cwd ../../packages/brand-svelte build-storybook && bun scripts/assemble.ts",
-    "deploy:check": "bun run assemble && cf deploy ./dist --dry-run",
+    "build:site": "bun run --cwd ../site build",
+    "build:storybook": "bun run --cwd ../../packages/brand-svelte build-storybook",
+    "assemble": "bun run --parallel 'build:*' && bun scripts/assemble.ts",
+    "bundle": "bun scripts/assemble.ts && cf deploy ./dist --dry-run",
+    "deploy:check": "bun run --parallel 'build:*' && bun run bundle",
     "deploy": "bun run assemble && cf deploy ./dist"
   },
   "devDependencies": {
