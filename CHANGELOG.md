@@ -6,6 +6,21 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- `SiteLayout` renders a "Skip to content" link (the new `nav.skip` string) as the first focusable element, shown on keyboard focus, and `<main>` has `id="main"`, in Astro and Svelte. Before, the first Tab landed on the logo.
+
+### Fixed
+
+- `brand()`'s Tailwind sources follow `import { X } from "@hmziqrs/brand-astro"`, and a named import from the kit's index adds only the pieces it names instead of every piece. Imports inside comments and `import type` / `export type` statements no longer add files.
+- `brand()` loaded the site module in development mode and without the site's `.env` files, so `import.meta.env` in `site.ts` was wrong during `astro build`. It now loads in the command's mode with the variables from `vite.envDir` (or the project root), and a site module that fails to load is a warning instead of an info line.
+- Element ids in `ConsentBanner`, `NewsletterForm`, `CommandPalette`, `NavBar` menus, `LineTabs`, `CommentThread`, `PricingCompare`, `MagazineIndex`, `LiveWidget`, `CodeBlock` and `HorizonRings` came from `Math.random()`, `crypto.randomUUID()` or a process-wide counter, so every build and request changed them. They now count per page (`consent-1`, `consent-2`), and the Svelte `NewsletterForm` uses `$props.id()`.
+- `brandTextures({ path })` serves textures in dev and emits them in a build under the given path, the same path client code requests, instead of always under `_brand/textures/`.
+- The Markdown table plugin keeps GFM column alignment as `text-center` / `text-right` on header and body cells, and its scroll container is focusable (`tabindex="0"`, the kit's focus ring), so a keyboard can scroll a wide table.
+- Canvas motion (the footer hatch and other `mountCanvas` pieces) stops requesting animation frames while off-screen or in a hidden tab and resumes without a time jump, instead of running a 60 fps loop on every page.
+- `hmziq-brand contrast` prints `waived` instead of `ok` for a pair that passes only because it is drawn in the brand color, so a low light-mode ratio is no longer shown as passing.
+- `hmziq-brand fmt` and `hmziq-brand lint` remove their temporary `.hmziq-brand-*` config from the project root when interrupted, SIGHUP included, and pass a repeated Ctrl-C on to oxfmt/oxlint instead of exiting before the cleanup.
+
 ## [0.2.2] - 2026-12-09
 
 ### Fixed
