@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from "node:os"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
+import { readPackedTarballs } from "./fresh-site-lib.ts"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 const snapshotFile = join(root, "packages/brand-astro/exports.snapshot.txt")
@@ -87,13 +88,18 @@ const fail = (message: string): never => {
   process.exit(1)
 }
 
-const pack = spawnSync("bun", ["pm", "pack", "--destination", scratch], { cwd: coreDir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
-if (pack.status !== 0) fail(`bun pm pack failed in packages/brand-core:\n${pack.stdout ?? ""}\n${pack.stderr ?? ""}`.trim())
-const tarball = readdirSync(scratch).find((name) => name.endsWith(".tgz")) ?? fail("bun pm pack produced no tarball.")
+const packedDir = process.env.BRAND_TARBALLS
+let tarball = packedDir ? readPackedTarballs(packedDir)["@hmziqrs/brand-core"]?.replace(/^file:/, "") : undefined
+if (tarball === undefined) {
+  const pack = spawnSync("bun", ["pm", "pack", "--destination", scratch], { cwd: coreDir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+  if (pack.status !== 0) fail(`bun pm pack failed in packages/brand-core:\n${pack.stdout ?? ""}\n${pack.stderr ?? ""}`.trim())
+  const made = readdirSync(scratch).find((name) => name.endsWith(".tgz")) ?? fail("bun pm pack produced no tarball.")
+  tarball = join(scratch, made)
+}
 
 const extracted = join(scratch, "unpacked")
 mkdirSync(extracted)
-const untar = spawnSync("tar", ["-xzf", join(scratch, tarball), "-C", extracted], { encoding: "utf8" })
+const untar = spawnSync("tar", ["-xzf", tarball, "-C", extracted], { encoding: "utf8" })
 if (untar.status !== 0) fail(`Could not extract ${tarball}:\n${untar.stderr ?? ""}`)
 const packageDir = join(extracted, "package")
 const packed = new Set([...files(packageDir)].map((file) => relative(packageDir, file).split(sep).join("/")))

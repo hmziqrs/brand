@@ -69,6 +69,29 @@ ${serialized.match(/"workspace:[^"]*"/g)?.join(", ")}`)
   }
 }
 
+export function readPackedTarballs(dir: string): Record<string, string> {
+  return JSON.parse(readFileSync(join(dir, "tarballs.json"), "utf8")) as Record<string, string>
+}
+
+export function packPackages(dir: string, run: (command: string, args: string[], cwd: string) => string, fail: (message: string) => never): Record<string, string> {
+  run("bun", [join(root, "scripts/ensure-built.ts")], root)
+  mkdirSync(dir, { recursive: true })
+  const tarballs: Record<string, string> = {}
+  for (const name of packages) {
+    const source = join(root, "packages", name)
+    if (name === "brand-svelte") run("bun", ["run", "prepack"], source)
+    const before = new Set(readdirSync(dir))
+    run("bun", ["pm", "pack", "--ignore-scripts", "--destination", dir], source)
+    const made = readdirSync(dir).find((file) => !before.has(file) && file.endsWith(".tgz"))
+    if (made === undefined) return fail(`bun pm pack wrote no tarball for ${name}`)
+    const tarball = join(dir, made)
+    inspectTarball(name, tarball, dir, packageManifest(source), fail)
+    tarballs[packageManifest(source).name] = `file:${tarball}`
+  }
+  writeFileSync(join(dir, "tarballs.json"), JSON.stringify(tarballs))
+  return tarballs
+}
+
 export function freshSite(options: { prefix: string; name: string; keep: boolean }): FreshSite {
   const { keep } = options
   let temp = ""
@@ -87,26 +110,12 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
     return result.stdout
   }
 
-  run("bun", [join(root, "scripts/ensure-built.ts")], root)
-
   temp = mkdtempSync(join(tmpdir(), options.prefix))
-  const tarballDir = join(temp, "tarballs")
   const app = join(temp, "site")
-  mkdirSync(tarballDir)
   mkdirSync(join(app, "src/pages"), { recursive: true })
 
-  const tarballs: Record<string, string> = {}
-  for (const name of packages) {
-    const dir = join(root, "packages", name)
-    if (name === "brand-svelte") run("bun", ["run", "prepack"], dir)
-    const before = new Set(readdirSync(tarballDir))
-    run("bun", ["pm", "pack", "--ignore-scripts", "--destination", tarballDir], dir)
-    const made = readdirSync(tarballDir).find((file) => !before.has(file) && file.endsWith(".tgz"))
-    if (made === undefined) return fail(`bun pm pack wrote no tarball for ${name}`)
-    const tarball = join(tarballDir, made)
-    inspectTarball(name, tarball, temp, packageManifest(dir), fail)
-    tarballs[packageManifest(dir).name] = `file:${tarball}`
-  }
+  const packed = process.env.BRAND_TARBALLS
+  const tarballs = packed ? readPackedTarballs(packed) : packPackages(join(temp, "tarballs"), run, fail)
 
   const astroKit = packageManifest(join(root, "packages/brand-astro"))
   const pin = (dep: string): string => astroKit.devDependencies?.[dep] ?? astroKit.peerDependencies?.[dep] ?? "latest"

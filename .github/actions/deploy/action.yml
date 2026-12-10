@@ -1,0 +1,54 @@
+name: Deploy to Cloudflare
+description: Deploys a site artifact from this run or an earlier one, if this commit is still the tip of master.
+
+inputs:
+  artifact:
+    description: Name of the artifact holding the Build Output
+    required: true
+  run-id:
+    description: Run that uploaded the artifact
+    required: true
+  api-token:
+    description: Cloudflare API token
+    required: true
+  account-id:
+    description: Cloudflare account ID
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - id: tip
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        tip=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)
+        if [ "$tip" = "$GITHUB_SHA" ]; then echo "current=true" >> "$GITHUB_OUTPUT"; else echo "::notice::master moved on to $tip, which deploys instead"; fi
+    - if: steps.tip.outputs.current == 'true'
+      uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - if: steps.tip.outputs.current == 'true'
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.4.5
+        no-cache: true
+    - if: steps.tip.outputs.current == 'true'
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.artifact }}
+        run-id: ${{ inputs.run-id }}
+        github-token: ${{ github.token }}
+    - if: steps.tip.outputs.current == 'true'
+      shell: bash
+      run: bun install --frozen-lockfile --ignore-scripts --filter brand-site-deploy
+    - if: steps.tip.outputs.current == 'true'
+      shell: bash
+      working-directory: apps/site-deploy
+      run: bunx --no-install cf deploy --prebuilt
+      env:
+        CF_SEND_TELEMETRY: "false"
+        CLOUDFLARE_API_TOKEN: ${{ inputs.api-token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.account-id }}

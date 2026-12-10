@@ -1,21 +1,45 @@
 name: Setup Bun and install
-description: Bun 1.4.5 plus a lockfile-keyed install cache that only master writes.
+description: Node 24, Bun 1.4.5, package builds cached by source hash, frozen install.
 
 runs:
   using: composite
   steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        package-manager-cache: false
     - uses: oven-sh/setup-bun@v2
       with:
         bun-version: 1.4.5
-    - id: cache
-      uses: actions/cache/restore@v4
-      with:
-        path: ~/.bun/install/cache
-        key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-    - run: bun install --frozen-lockfile
+        no-cache: true
+    - id: key
       shell: bash
-    - if: github.ref == 'refs/heads/master' && steps.cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v4
+      run: |
+        inputs=$(git rev-parse HEAD:packages/brand-core HEAD:packages/brand-check HEAD:packages/brand-astro HEAD:assets/fonts HEAD:assets/social/source HEAD:scripts/ensure-built.ts HEAD:bun.lock HEAD:package.json)
+        echo "dist=dist-$RUNNER_OS-$RUNNER_ARCH-$(sha256sum <<<"$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"
+    - id: dist
+      uses: actions/cache/restore@v6
       with:
-        path: ~/.bun/install/cache
-        key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+        path: |
+          packages/brand-core/dist
+          packages/brand-core/assets
+          packages/brand-core/.social
+          packages/brand-check/dist
+          packages/brand-astro/dist
+        key: ${{ steps.key.outputs.dist }}
+    - name: Date restored builds after their sources
+      if: steps.dist.outputs.cache-hit == 'true'
+      shell: bash
+      run: find packages/brand-core/dist packages/brand-check/dist packages/brand-astro/dist -type f -exec touch {} +
+    - shell: bash
+      run: bun install --frozen-lockfile
+    - if: steps.dist.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: |
+          packages/brand-core/dist
+          packages/brand-core/assets
+          packages/brand-core/.social
+          packages/brand-check/dist
+          packages/brand-astro/dist
+        key: ${{ steps.key.outputs.dist }}
