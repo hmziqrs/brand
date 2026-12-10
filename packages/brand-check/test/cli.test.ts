@@ -355,6 +355,18 @@ describe("fmt", () => {
     expect(readdirSync(dir).filter((name: string) => name.startsWith(".hmziq-brand-oxfmt-"))).toEqual([]);
   });
 
+  test("a local .oxfmtrc.json ignorePatterns still leaves the other files reported", () => {
+    const dir = fixture(["oxfmt"]);
+    write(dir, ".oxfmtrc.json", '{ "ignorePatterns": ["generated/**"] }\n');
+    write(dir, "src/messy.ts", "const value={a:1}\n");
+    write(dir, "generated/messy.ts", "const value={a:1}\n");
+    const result = run(dir, ["fmt", "--check", "src", "generated"]);
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("src/messy.ts");
+    expect(result.output).not.toContain("generated/messy.ts");
+    expect(readdirSync(dir).filter((name: string) => name.startsWith(".hmziq-brand-"))).toEqual([]);
+  });
+
   test("the default ignores apply without a local config", () => {
     const dir = fixture(["oxfmt"]);
     write(dir, "src/clean.ts", "export const value = 1;\n");
@@ -376,6 +388,39 @@ describe("fmt", () => {
     expect(result.status).toBe(2);
     expect(result.output).toContain("bun add -D oxfmt");
   });
+});
+
+describe("an interrupted run", () => {
+  const tempConfigs = (dir: string): string[] => readdirSync(dir).filter((name: string) => name.startsWith(".hmziq-brand-"));
+
+  function slowTool(name: "oxfmt" | "oxlint"): string {
+    const dir = fixture(["brand-check"]);
+    write(dir, `node_modules/${name}/package.json`, JSON.stringify({ name, version: "0.0.0", bin: { [name]: `bin/${name}.js` } }));
+    write(dir, `node_modules/${name}/bin/${name}.js`, "setTimeout(() => {}, 30000);\n");
+    return dir;
+  }
+
+  async function interrupt(command: "fmt" | "lint", signal: "SIGINT" | "SIGTERM" | "SIGHUP") {
+    const dir = slowTool(command === "fmt" ? "oxfmt" : "oxlint");
+    const cli = Bun.spawn([process.execPath, bin, command], { cwd: dir, stdout: "ignore", stderr: "ignore" });
+    const started = Date.now();
+    while (tempConfigs(dir).length === 0 && Date.now() - started < 10000) await Bun.sleep(20);
+    const during = tempConfigs(dir);
+    cli.kill(signal);
+    const exitCode = await cli.exited;
+    return { during, after: tempConfigs(dir), exitCode };
+  }
+
+  for (const command of ["fmt", "lint"] as const) {
+    for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]] as const) {
+      test(`${command} leaves no temp config in the project root after ${signal}`, async () => {
+        const result = await interrupt(command, signal);
+        expect(result.during).toHaveLength(1);
+        expect(result.after).toEqual([]);
+        expect(result.exitCode).toBe(code);
+      });
+    }
+  }
 });
 
 describe("parseJsonc", () => {

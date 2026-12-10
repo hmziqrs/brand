@@ -41,25 +41,37 @@ export function spawnBin(bin: string, args: readonly string[], cwd: string): Chi
   return spawn(process.execPath, [bin, ...args], { cwd, stdio: "inherit" });
 }
 
+const forwardedSignals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
+const signalExitCodes: Partial<Record<NodeJS.Signals, number>> = { SIGHUP: 129, SIGINT: 130, SIGTERM: 143 };
+
 export function waitForBin(child: ChildProcess): Promise<number> {
   return new Promise((resolveExit) => {
     child.on("error", (error) => {
       console.error(error.message);
       resolveExit(2);
     });
-    child.on("close", (code, signal) => resolveExit(code ?? (signal === "SIGINT" ? 130 : signal === "SIGTERM" ? 143 : 2)));
+    child.on("close", (code, signal) => resolveExit(code ?? (signal === null ? undefined : signalExitCodes[signal]) ?? 2));
   });
 }
 
 export async function runChild(bin: string, args: readonly string[], cwd: string, cleanup: () => void = () => undefined): Promise<number> {
-  const child = spawnBin(bin, args, cwd);
-  const handlers = (["SIGINT", "SIGTERM"] as const).map((signal) => ({ signal, handler: () => child.kill(signal) }));
-  for (const { signal, handler } of handlers) process.once(signal, handler);
+  let cleaned = false;
+  const cleanOnce = (): void => {
+    if (cleaned) return;
+    cleaned = true;
+    cleanup();
+  };
+  let child: ChildProcess | undefined;
+  const handlers = forwardedSignals.map((signal) => ({ signal, handler: () => child?.kill(signal) }));
+  for (const { signal, handler } of handlers) process.on(signal, handler);
+  process.on("exit", cleanOnce);
   try {
+    child = spawnBin(bin, args, cwd);
     return await waitForBin(child);
   } finally {
     for (const { signal, handler } of handlers) process.off(signal, handler);
-    cleanup();
+    process.off("exit", cleanOnce);
+    cleanOnce();
   }
 }
 
