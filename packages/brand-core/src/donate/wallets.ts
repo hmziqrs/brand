@@ -73,6 +73,7 @@ const fail = (message: string, code: number) => Object.assign(new Error(message)
 
 async function rpc<T>(url: string, method: string, params: unknown = []): Promise<T> {
 	const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+	if (!res.ok) throw new Error(`${method} failed (${res.status})`);
 	const json = (await res.json()) as { result?: T; error?: { message?: string } };
 	if (json.error) throw new Error(json.error.message ?? method);
 	return json.result as T;
@@ -262,8 +263,11 @@ function tronWallet(name: string, link: TronLink): DonateWallet {
 		const host = web()?.fullNode?.host ?? "";
 		return network === "mainnet" ? !/nile|shasta/i.test(host) : host.includes(network);
 	};
-	const post = <T>(route: DonateRoute, path: string, body: object) =>
-		fetch(`${rpcUrl(route)}/wallet/${path}`, { method: "POST", body: JSON.stringify(body) }).then((r) => r.json() as Promise<T>);
+	const post = async <T>(route: DonateRoute, path: string, body: object): Promise<T> => {
+		const res = await fetch(`${rpcUrl(route)}/wallet/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+		if (!res.ok) throw new Error(`${path} failed (${res.status})`);
+		return (await res.json()) as T;
+	};
 	return {
 		id: `tron:${name}`,
 		name,

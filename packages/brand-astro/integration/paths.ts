@@ -42,6 +42,4 @@ export function resolveFrom(specifier: string, root: string): string | null {
   return null;
 }
 
-export const slash = (path: string) => path.replace(/\\/g, "/");
-
 export const requireFile = (file: string): unknown => createRequire(file)(file);

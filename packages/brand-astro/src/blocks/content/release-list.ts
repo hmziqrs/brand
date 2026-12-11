@@ -168,11 +168,11 @@ export function wireReleases() {
 
   document.addEventListener("input", (event) => {
     const root = rootOf(event.target);
-    if (root && (event.target as Element).closest("[data-release-search]")) applyReleases(root);
+    if (root && event.target instanceof Element && event.target.closest("[data-release-search]")) applyReleases(root);
   });
   document.addEventListener("topic-change", (event) => {
     const root = rootOf(event.target);
-    if (root && (event.target as Element).closest("[data-slot='release-filters']")) applyReleases(root);
+    if (root && event.target instanceof Element && event.target.closest("[data-slot='release-filters']")) applyReleases(root);
   });
   document.addEventListener("release-toggle", (event) => {
     const root = rootOf(event.target);

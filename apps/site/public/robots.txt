@@ -1,6 +1,5 @@
 User-agent: *
-Disallow:
-Disallow: /variant/
+Disallow: /media/raw/
 Disallow: /tokens/
 
 Sitemap: https://brand.hmziq.rs/sitemap-index.xml

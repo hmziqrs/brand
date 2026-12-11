@@ -346,11 +346,12 @@ export function brandGraph({ root, srcDir, extra = [], roots = [], aliases = [] 
     if (existsSync(file)) add(file);
   }
   walk(join(coreSrc, "markdown"), add);
-  for (const file of extra) add(resolve(root, file));
+  const extraSet = new Set(extra.map((file) => resolve(root, file)));
+  for (const file of extraSet) add(file);
   for (const file of roots) queue.push(file);
 
   drainQueue(queue, brandTarget, aliases, add);
-  for (const file of files) if (!SOURCE.has(extname(file)) && !extra.includes(file)) files.delete(file);
+  for (const file of files) if (!SOURCE.has(extname(file)) && !extraSet.has(file)) files.delete(file);
   return { files, siteFiles };
 }
 

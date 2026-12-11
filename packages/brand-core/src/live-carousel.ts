@@ -59,7 +59,8 @@ export function startLiveCarousel(
   function tick() { frame = undefined; update(); }
   const observer = new IntersectionObserver(([entry]) => { if (!entry) return; update(); visible = entry.isIntersecting; update(); });
   const focus = (event: FocusEvent) => {
-    if ((event.target as Element).closest("[data-carousel-toggle]")) return;
+    const target = event.target as { closest?: (selector: string) => Element | null } | null;
+    if (target?.closest?.("[data-carousel-toggle]")) return;
     update(); paused = true; update();
   };
   observer.observe(root);

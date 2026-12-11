@@ -18,10 +18,9 @@ A site without a kit imports the theme straight from here:
 
 `tones.ts`, `recipes.ts`, `site.ts` and `social.ts` hold class names Tailwind
 has to see, which is what the `@source` line is for. Sites that don't use npm
-can fetch the same file from `/theme.css` on the brand's Pages site. That URL appears with core's first release: until then the Pages workflow
-(`.github/workflows/storybook.yml`) copies it only once core's version is not `0.0.0`.
-`three` is an optional peer for
-the 3D scenes.
+can fetch the same file from `/theme.css` on the brand's Pages site (published by `.github/workflows/ci.yml` when `@hmziqrs/brand-core` is on npm).
+
+`three` is an optional peer for the 3D scenes.
 
 ## What a site uses most
 
