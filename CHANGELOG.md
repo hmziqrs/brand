@@ -6,20 +6,37 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-11
+
 ### Added
 
 - `SiteLayout` renders a "Skip to content" link (the new `nav.skip` string) as the first focusable element, shown on keyboard focus, and `<main>` has `id="main"`, in Astro and Svelte. Before, the first Tab landed on the logo.
+- `brandLucide()` Vite plugin in `@hmziqrs/brand-core/vite` (wired into `brand()` and the Svelte kit) rewrites `@lucide/astro` and `@lucide/svelte` barrel imports into direct icon paths with a scanner-safe transform.
+- `trailingSlash` option on `defineSite()` / `site.link()` and `applyTrailingSlash()` in `@hmziqrs/brand-core/paths`.
+- `PostArticle` `aside` and `before-newsletter` slots (Astro) and snippets (Svelte), plus `recipes.railAside` in `@hmziqrs/brand-core`.
+- `PictureCard` `fetchpriority` prop (forwarded by `PostList`) and `PostList` `leadAs` prop with `h1` allowed in `HeadingLevel`, in Astro and Svelte.
+- `SiteFooter` `legal-after` slot (Astro) and snippet (Svelte), and `LegalDocument` `t.history` label override.
+
+### Changed
+
+- Prose links in `@hmziqrs/brand-core/prose.css` use `--brand-ink` so link contrast holds in both light and dark modes.
+- `PictureCard` renders its `<h1>` before its media in DOM order when `as="h1"` while preserving visual card layout via CSS.
+- Three.js scenes in `@hmziqrs/brand-core` split per scene kind with dynamic imports, package manifests declare `sideEffects` for tree-shaking, and Markdown code highlighting skips Shiki on documents without fenced code blocks.
+- Hardened oxlint presets, `brand-check` rules, and strict Astro/Svelte typechecks, along with CI/CD pipeline gates, caching, Pages safety, and Cloudflare `_headers` security and `Cache-Control` rules.
 
 ### Fixed
 
-- `brand()`'s Tailwind sources follow `import { X } from "@hmziqrs/brand-astro"`, and a named import from the kit's index adds only the pieces it names instead of every piece. Imports inside comments and `import type` / `export type` statements no longer add files.
+- `brand()`'s Tailwind sources follow `import { X } from "@hmziqrs/brand-astro"`, narrowing named barrel imports to the files they reference, tracing extra source siblings, and skipping commented or type-only imports; `check: "error"` now fails the build when loaded kit files are missing from the generated Tailwind sources.
 - `brand()` loaded the site module in development mode and without the site's `.env` files, so `import.meta.env` in `site.ts` was wrong during `astro build`. It now loads in the command's mode with the variables from `vite.envDir` (or the project root), and a site module that fails to load is a warning instead of an info line.
 - Element ids in `ConsentBanner`, `NewsletterForm`, `CommandPalette`, `NavBar` menus, `LineTabs`, `CommentThread`, `PricingCompare`, `MagazineIndex`, `LiveWidget`, `CodeBlock` and `HorizonRings` came from `Math.random()`, `crypto.randomUUID()` or a process-wide counter, so every build and request changed them. They now count per page (`consent-1`, `consent-2`), and the Svelte `NewsletterForm` uses `$props.id()`.
 - `brandTextures({ path })` serves textures in dev and emits them in a build under the given path, the same path client code requests, instead of always under `_brand/textures/`.
 - The Markdown table plugin keeps GFM column alignment as `text-center` / `text-right` on header and body cells, and its scroll container is focusable (`tabindex="0"`, the kit's focus ring), so a keyboard can scroll a wide table.
 - Canvas motion (the footer hatch and other `mountCanvas` pieces) stops requesting animation frames while off-screen or in a hidden tab and resumes without a time jump, instead of running a 60 fps loop on every page.
+- `SiteFooter` deduplicates RSS links when an RSS feed link is already included in footer links.
+- `opentype.js` SVG path serialization writes path commands directly instead of emitting `NaN` coordinates in generated wordmark, lockup, and icon SVGs.
 - `hmziq-brand contrast` prints `waived` instead of `ok` for a pair that passes only because it is drawn in the brand color, so a low light-mode ratio is no longer shown as passing.
-- `hmziq-brand fmt` and `hmziq-brand lint` remove their temporary `.hmziq-brand-*` config from the project root when interrupted, SIGHUP included, and pass a repeated Ctrl-C on to oxfmt/oxlint instead of exiting before the cleanup.
+- `hmziq-brand fmt` and `hmziq-brand lint` remove their temporary `.hmziq-brand-*` config from the project root when interrupted (including SIGHUP and interrupts before the tool spawns), isolate concurrent temporary configs, and pass a repeated Ctrl-C on to oxfmt/oxlint instead of exiting before cleanup.
+- New-project generation installs the current kit version and respects the age gate.
 
 ## [0.2.2] - 2026-12-09
 
@@ -100,5 +117,9 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.1.0...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.3...HEAD
+[0.2.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.2...@hmziqrs/brand-core@0.2.3
+[0.2.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.1...@hmziqrs/brand-core@0.2.2
+[0.2.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.0...@hmziqrs/brand-core@0.2.1
+[0.2.0]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.1.0...@hmziqrs/brand-core@0.2.0
 [0.1.0]: https://github.com/hmziqrs/brand/releases/tag/@hmziqrs/brand-core@0.1.0
