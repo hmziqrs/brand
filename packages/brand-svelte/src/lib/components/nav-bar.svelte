@@ -3,7 +3,7 @@
 	import type { NavChild as CoreNavChild, NavItem } from "@hmziqrs/brand-core/vocabulary";
 
 	export type NavChild = CoreNavChild & { icon?: Component };
-	/** @deprecated */
+	/** @deprecated use NavChild */
 	export type NavMenuLink = { label: string; body?: string; href: string; icon?: Component };
 	export type NavLink = Omit<NavItem, "children"> & {
 		children?: readonly NavChild[];

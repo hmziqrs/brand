@@ -13,7 +13,12 @@ export function letterStyle(look: LogoLook): Record<string, string> {
 export function squareStyle(look: LogoLook, size: number, color: LogoColor): Record<string, string> | undefined {
   const { shape, gap, lift } = look;
   if (shape === "none") return undefined;
-  const box = (width: number, height: number, radius: string, extra: Record<string, string> = {}): Record<string, string> => ({
+  const box = (
+    width: number,
+    height: number,
+    radius: string,
+    extra: Record<string, string> = {},
+  ): Record<string, string> => ({
     width: `${width}em`,
     height: `${height}em`,
     marginLeft: `${gap}em`,
@@ -27,7 +32,13 @@ export function squareStyle(look: LogoLook, size: number, color: LogoColor): Rec
   if (shape === "bar") return box(size * 0.34, size * 2.1, "0", { "--logo-spin": "180deg" });
   if (shape === "diamond") {
     const side = size * 0.78;
-    return box(side, side, "0", { rotate: "45deg", marginLeft: `${gap + side * 0.2}em`, marginRight: `${side * 0.2}em`, verticalAlign: `${lift + side * 0.2}em`, "--logo-turn": "45deg" });
+    return box(side, side, "0", {
+      rotate: "45deg",
+      marginLeft: `${gap + side * 0.2}em`,
+      marginRight: `${side * 0.2}em`,
+      verticalAlign: `${lift + side * 0.2}em`,
+      "--logo-turn": "45deg",
+    });
   }
   return box(size, size, shape === "dot" ? "50%" : shape === "rounded" ? "24%" : "0");
 }

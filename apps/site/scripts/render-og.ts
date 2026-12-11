@@ -11,18 +11,35 @@ import config from "../src/site.ts";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const publicDir = fileURLToPath(new URL("../public", import.meta.url));
-const page = readTheme(["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")).dark;
+const page = readTheme(
+  ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n"),
+).dark;
 const ctx: Ctx = {
   Resvg,
   fontFiles: settings.fonts.map((name) => join(root, "assets/fonts", name)),
   color,
   svgPaint,
 };
-const site: SignedCard["site"] = { name: config.wordmark, byline: config.maker, symbol: "Hq", host: new URL(config.url).host };
+const site: SignedCard["site"] = {
+  name: config.wordmark,
+  byline: config.maker,
+  symbol: "Hq",
+  host: new URL(config.url).host,
+};
 
 for (const { path, file, title, lede } of ogPages) {
   const out = join(publicDir, file);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, signedCard(ctx, page, { ...sizes.blogOg, site, title, lede, path: path === "/" ? "" : path.replace(/\/$/, ""), rings: title }));
+  writeFileSync(
+    out,
+    signedCard(ctx, page, {
+      ...sizes.blogOg,
+      site,
+      title,
+      lede,
+      path: path === "/" ? "" : path.replace(/\/$/, ""),
+      rings: title,
+    }),
+  );
   console.log(file);
 }

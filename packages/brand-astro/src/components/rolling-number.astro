@@ -41,16 +41,37 @@ const digits = [..."0123456789"];
     el.dataset.pos = String(pos);
     if (isDigit(c)) {
       el.className = "relative inline-block h-[1lh] overflow-hidden";
-      el.innerHTML = `<span class="flex flex-col [translate:0_calc(var(--n)*-1lh)] transition-[translate] duration-[600ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none" style="--n:${c}">${[...digits].map((d) => `<span class="h-[1lh]">${d}</span>`).join("")}</span>`;
+      const strip = document.createElement("span");
+      strip.className = "flex flex-col [translate:0_calc(var(--n)*-1lh)] transition-[translate] duration-[600ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none";
+      strip.style.setProperty("--n", c);
+      for (const d of digits) {
+        const slot = document.createElement("span");
+        slot.className = "h-[1lh]";
+        slot.textContent = d;
+        strip.append(slot);
+      }
+      el.append(strip);
     } else {
       el.textContent = c;
     }
     return el;
   };
 
+  const parseFormat = (raw: string | undefined): Intl.NumberFormatOptions => {
+    if (!raw) return {};
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? (parsed as Intl.NumberFormatOptions) : {};
+    } catch {
+      return {};
+    }
+  };
+
   const update = (root: HTMLElement) => {
     const { value, locale, format } = root.dataset;
-    const text = new Intl.NumberFormat(locale || "en-US", JSON.parse(format || "{}")).format(Number(value));
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return;
+    const text = new Intl.NumberFormat(locale || "en-US", parseFormat(format)).format(numeric);
     const label = root.querySelector<HTMLElement>(".sr-only");
     if (label) label.textContent = text;
     const chars = [...text];

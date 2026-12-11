@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import AppPage from '$brand/blocks/app/shell/app-page.svelte';
 	import AppPageHeader from '$brand/blocks/app/shell/app-page-header.svelte';
@@ -26,7 +27,7 @@
 		const url = new URL(page.url.href);
 		if (next === '30') url.searchParams.delete('range');
 		else url.searchParams.set('range', next);
-		window.location.assign(url.pathname + url.search + url.hash);
+		void goto(url.pathname + url.search + url.hash, { reset: false });
 	}
 
 	const events = $derived(

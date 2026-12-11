@@ -7,7 +7,12 @@ import { markupFunction } from "../packages/brand-roster/markup-functions.ts";
 import { LIST_NAMES, normalize, type Lists } from "./markup/normalize.ts";
 
 type Piece = { name: string; svelteFile: string; astroFile?: string; props?: string };
-type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string>; skip?: string };
+type Fixture = {
+  props?: Record<string, unknown>;
+  slots?: Record<string, string>;
+  functions?: Record<string, string>;
+  skip?: string;
+};
 type Rendered = string | { error: string };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -27,153 +32,181 @@ const requested = args;
 const names = requested.length > 0 ? requested : Object.keys(fixtures);
 const skipped = new Map<string, string>();
 if (requested.length === 0) {
-	for (const piece of roster) if (piece.props && !fixtures[piece.name]) names.push(piece.name);
+  for (const piece of roster) if (piece.props && !fixtures[piece.name]) names.push(piece.name);
 }
 
-type Target = { name: string; svelte: string; astro: string; props: Record<string, unknown>; slots: Record<string, string>; functions: Record<string, string> };
+type Target = {
+  name: string;
+  svelte: string;
+  astro: string;
+  props: Record<string, unknown>;
+  slots: Record<string, string>;
+  functions: Record<string, string>;
+};
 
 const failures = new Map<string, string>();
 const targets: Target[] = [];
 
 for (const name of names) {
-	const piece = roster.find((entry) => entry.name === name);
-	const fixture = fixtures[name];
-	if (!piece) {
-		failures.set(name, "not in packages/brand-roster/pieces.json");
-		continue;
-	}
-	if (!fixture) {
-		failures.set(name, "no fixture in packages/brand-roster/markup-fixtures.json");
-		continue;
-	}
-	if (fixture.skip) {
-		skipped.set(name, fixture.skip);
-		continue;
-	}
-	const svelte = join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
-	const astro = join(root, "packages/brand-astro/src", piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"));
-	if (!existsSync(svelte)) failures.set(name, `missing svelte file ${svelte}`);
-	else if (!existsSync(astro)) failures.set(name, `missing astro file ${astro}`);
-	else targets.push({ name, svelte, astro, props: fixture.props ?? {}, slots: fixture.slots ?? {}, functions: fixture.functions ?? {} });
+  const piece = roster.find((entry) => entry.name === name);
+  const fixture = fixtures[name];
+  if (!piece) {
+    failures.set(name, "not in packages/brand-roster/pieces.json");
+    continue;
+  }
+  if (!fixture) {
+    failures.set(name, "no fixture in packages/brand-roster/markup-fixtures.json");
+    continue;
+  }
+  if (fixture.skip) {
+    skipped.set(name, fixture.skip);
+    continue;
+  }
+  const svelte = join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
+  const astro = join(
+    root,
+    "packages/brand-astro/src",
+    piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"),
+  );
+  if (!existsSync(svelte)) failures.set(name, `missing svelte file ${svelte}`);
+  else if (!existsSync(astro)) failures.set(name, `missing astro file ${astro}`);
+  else
+    targets.push({
+      name,
+      svelte,
+      astro,
+      props: fixture.props ?? {},
+      slots: fixture.slots ?? {},
+      functions: fixture.functions ?? {},
+    });
 }
 
 async function renderAstro(all: Target[]): Promise<Map<string, Rendered>> {
-	const rendered = new Map<string, Rendered>();
-	if (all.length === 0) return rendered;
-	const dir = join(tmpdir(), `brand-markup-${process.pid}`);
-	mkdirSync(dir, { recursive: true });
-	try {
-		const jobs = join(dir, "jobs.json");
-		const out = join(dir, "out.json");
-		writeFileSync(jobs, JSON.stringify(all.map(({ name, astro, props, slots, functions }) => ({ name, file: astro, props, slots, functions }))));
-		const proc = Bun.spawn(["bunx", "vitest@5.0.3", "run", "--config", vitestConfig], {
-			cwd: astroApp,
-			env: { ...process.env, MARKUP_JOBS: jobs, MARKUP_OUT: out },
-			stdout: "pipe",
-			stderr: "pipe",
-		});
-		const [stdout, stderr] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text()]);
-		const code = await proc.exited;
-		if (!existsSync(out)) {
-			const tail = `${stdout}\n${stderr}`.trim().split("\n").slice(-20).join("\n");
-			throw new Error(`vitest exited ${code} without writing output\n${tail}`);
-		}
-		const results: Record<string, Rendered> = JSON.parse(readFileSync(out, "utf8"));
-		for (const [name, html] of Object.entries(results)) rendered.set(name, html);
-	} finally {
-		rmSync(dir, { recursive: true, force: true });
-	}
-	return rendered;
+  const rendered = new Map<string, Rendered>();
+  if (all.length === 0) return rendered;
+  const dir = join(tmpdir(), `brand-markup-${process.pid}`);
+  mkdirSync(dir, { recursive: true });
+  try {
+    const jobs = join(dir, "jobs.json");
+    const out = join(dir, "out.json");
+    writeFileSync(
+      jobs,
+      JSON.stringify(
+        all.map(({ name, astro, props, slots, functions }) => ({ name, file: astro, props, slots, functions })),
+      ),
+    );
+    const proc = Bun.spawn(["bunx", "vitest@5.0.3", "run", "--config", vitestConfig], {
+      cwd: astroApp,
+      env: { ...process.env, MARKUP_JOBS: jobs, MARKUP_OUT: out },
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    const [stdout, stderr] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text()]);
+    const code = await proc.exited;
+    if (!existsSync(out)) {
+      const tail = `${stdout}\n${stderr}`.trim().split("\n").slice(-20).join("\n");
+      throw new Error(`vitest exited ${code} without writing output\n${tail}`);
+    }
+    const results: Record<string, Rendered> = JSON.parse(readFileSync(out, "utf8"));
+    for (const [name, html] of Object.entries(results)) rendered.set(name, html);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  return rendered;
 }
 
 function withFunctions(sources: Record<string, string>): Record<string, unknown> {
-	return Object.fromEntries(Object.entries(sources).map(([name, key]) => [name, markupFunction(key)]));
+  return Object.fromEntries(Object.entries(sources).map(([name, key]) => [name, markupFunction(key)]));
 }
 
 function lineDiff(svelte: string[], astro: string[]): string[] {
-	const n = svelte.length;
-	const m = astro.length;
-	const stride = m + 1;
-	const lcs = new Uint32Array((n + 1) * stride);
-	const cell = (r: number, c: number): number => lcs[r * stride + c] ?? 0;
-	for (let i = n - 1; i >= 0; i--)
-		for (let j = m - 1; j >= 0; j--)
-			lcs[i * stride + j] = svelte[i] === astro[j] ? cell(i + 1, j + 1) + 1 : Math.max(cell(i + 1, j), cell(i, j + 1));
-	const lines: string[] = [];
-	let i = 0;
-	let j = 0;
-	while (i < n || j < m) {
-		if (i < n && j < m && svelte[i] === astro[j]) {
-			i++;
-			j++;
-		} else if (j < m && (i >= n || cell(i, j + 1) >= cell(i + 1, j))) {
-			lines.push(`+ astro ${astro[j++]}`);
-		} else {
-			lines.push(`- svelte ${svelte[i++]}`);
-		}
-	}
-	return lines;
+  const n = svelte.length;
+  const m = astro.length;
+  const stride = m + 1;
+  const lcs = new Uint32Array((n + 1) * stride);
+  const cell = (r: number, c: number): number => lcs[r * stride + c] ?? 0;
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      lcs[i * stride + j] = svelte[i] === astro[j] ? cell(i + 1, j + 1) + 1 : Math.max(cell(i + 1, j), cell(i, j + 1));
+  const lines: string[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && svelte[i] === astro[j]) {
+      i++;
+      j++;
+    } else if (j < m && (i >= n || cell(i, j + 1) >= cell(i + 1, j))) {
+      lines.push(`+ astro ${astro[j++]}`);
+    } else {
+      lines.push(`- svelte ${svelte[i++]}`);
+    }
+  }
+  return lines;
 }
 
 function compare(svelteHtml: string, astroHtml: string): { drifted: string[]; body: string[] } {
-	const svelte: Lists = normalize(svelteHtml);
-	const astro: Lists = normalize(astroHtml);
-	const drifted: string[] = [];
-	const body: string[] = [];
-	for (const list of LIST_NAMES) {
-		const diff = lineDiff(svelte[list], astro[list]);
-		if (diff.length === 0) continue;
-		drifted.push(list);
-		body.push(`  ${list}`);
-		const shown = diff.slice(0, MAX_DIFF_LINES);
-		body.push(...shown);
-		if (diff.length > shown.length) body.push(`  ... ${diff.length - shown.length} more`);
-	}
-	return { drifted, body };
+  const svelte: Lists = normalize(svelteHtml);
+  const astro: Lists = normalize(astroHtml);
+  const drifted: string[] = [];
+  const body: string[] = [];
+  for (const list of LIST_NAMES) {
+    const diff = lineDiff(svelte[list], astro[list]);
+    if (diff.length === 0) continue;
+    drifted.push(list);
+    body.push(`  ${list}`);
+    const shown = diff.slice(0, MAX_DIFF_LINES);
+    body.push(...shown);
+    if (diff.length > shown.length) body.push(`  ... ${diff.length - shown.length} more`);
+  }
+  return { drifted, body };
 }
 
 const astroRendered = await renderAstro(targets).catch((error: Error) => {
-	for (const target of targets) failures.set(target.name, `astro render: ${error.message.split("\n")[0]}`);
-	console.log(error.message);
-	return new Map<string, Rendered>();
+  for (const target of targets) failures.set(target.name, `astro render: ${error.message.split("\n")[0]}`);
+  console.log(error.message);
+  return new Map<string, Rendered>();
 });
 
 let ok = 0;
 const total = names.length - skipped.size;
 for (const name of names) {
-	if (skipped.has(name)) {
-		console.log(`skip ${name}: ${skipped.get(name)}`);
-		continue;
-	}
-	if (failures.has(name)) {
-		console.log(`error ${name}: ${failures.get(name)}`);
-		continue;
-	}
-	const target = targets.find((entry) => entry.name === name);
-	if (!target) continue;
-	let svelteHtml: Rendered;
-	try {
-		svelteHtml = await renderSvelte(target.svelte, { ...target.props, ...withFunctions(target.functions) }, target.slots);
-	} catch (error) {
-		svelteHtml = { error: error instanceof Error ? error.message : String(error) };
-	}
-	const astroHtml = astroRendered.get(name) ?? { error: "no astro output" };
-	const renderErrors = [
-		typeof svelteHtml === "string" ? null : `svelte: ${svelteHtml.error.split("\n")[0]}`,
-		typeof astroHtml === "string" ? null : `astro: ${astroHtml.error.split("\n")[0]}`,
-	].filter(Boolean);
-	if (renderErrors.length > 0) {
-		console.log(`error ${name}: ${renderErrors.join("; ")}`);
-		continue;
-	}
-	const { drifted, body } = compare(svelteHtml as string, astroHtml as string);
-	if (drifted.length === 0) {
-		ok++;
-		console.log(`ok ${name}`);
-		continue;
-	}
-	console.log(`drift ${name}: ${drifted.join(", ")}`);
-	for (const line of body) console.log(line);
+  if (skipped.has(name)) {
+    console.log(`skip ${name}: ${skipped.get(name)}`);
+    continue;
+  }
+  if (failures.has(name)) {
+    console.log(`error ${name}: ${failures.get(name)}`);
+    continue;
+  }
+  const target = targets.find((entry) => entry.name === name);
+  if (!target) continue;
+  let svelteHtml: Rendered;
+  try {
+    svelteHtml = await renderSvelte(
+      target.svelte,
+      { ...target.props, ...withFunctions(target.functions) },
+      target.slots,
+    );
+  } catch (error) {
+    svelteHtml = { error: error instanceof Error ? error.message : String(error) };
+  }
+  const astroHtml = astroRendered.get(name) ?? { error: "no astro output" };
+  const renderErrors = [
+    typeof svelteHtml === "string" ? null : `svelte: ${svelteHtml.error.split("\n")[0]}`,
+    typeof astroHtml === "string" ? null : `astro: ${astroHtml.error.split("\n")[0]}`,
+  ].filter(Boolean);
+  if (renderErrors.length > 0) {
+    console.log(`error ${name}: ${renderErrors.join("; ")}`);
+    continue;
+  }
+  const { drifted, body } = compare(svelteHtml as string, astroHtml as string);
+  if (drifted.length === 0) {
+    ok++;
+    console.log(`ok ${name}`);
+    continue;
+  }
+  console.log(`drift ${name}: ${drifted.join(", ")}`);
+  for (const line of body) console.log(line);
 }
 
 console.log(`markup: ${ok}/${total} pieces match${skipped.size ? `, ${skipped.size} skipped` : ""}`);

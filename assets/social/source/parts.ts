@@ -1,29 +1,29 @@
-import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
+import { logoDefaults } from "../../../packages/brand-core/src/logo.ts";
 
 export type ResvgOptions = {
   font?: {
-    fontFiles?: string[]
-    fontBuffers?: Uint8Array[]
-    loadSystemFonts?: boolean
-    defaultFontFamily?: string
-  }
-}
+    fontFiles?: string[];
+    fontBuffers?: Uint8Array[];
+    loadSystemFonts?: boolean;
+    defaultFontFamily?: string;
+  };
+};
 
 export type ResvgLike = {
-  getBBox(): { x: number; y: number; width: number; height: number } | undefined
-  render(): { asPng(): Uint8Array }
-}
+  getBBox(): { x: number; y: number; width: number; height: number } | undefined;
+  render(): { asPng(): Uint8Array };
+};
 
-export type ResvgConstructor = new (svg: string, options?: ResvgOptions) => ResvgLike
+export type ResvgConstructor = new (svg: string, options?: ResvgOptions) => ResvgLike;
 
 export type Ctx = {
-  Resvg: ResvgConstructor
-  fontFiles?: string[]
-  fontBuffers?: Uint8Array[]
-  color: (tokens: Record<string, string>, name: string) => Color
-  svgPaint: (c: Color, as?: "fill" | "stroke") => string
-}
-type Color = { rgb: [number, number, number]; alpha: number }
+  Resvg: ResvgConstructor;
+  fontFiles?: string[];
+  fontBuffers?: Uint8Array[];
+  color: (tokens: Record<string, string>, name: string) => Color;
+  svgPaint: (c: Color, as?: "fill" | "stroke") => string;
+};
+type Color = { rgb: [number, number, number]; alpha: number };
 
 const resvgOptions = (ctx: Ctx): ResvgOptions => ({
   font: {
@@ -32,113 +32,136 @@ const resvgOptions = (ctx: Ctx): ResvgOptions => ({
     loadSystemFonts: false,
     defaultFontFamily: sans,
   },
-})
+});
 
-export type Measured = { left: number; width: number; top: number; bottom: number }
+export type Measured = { left: number; width: number; top: number; bottom: number };
 
-const sans = "Onest"
-const round = (x: number) => Number(x.toFixed(2))
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+const sans = "Onest";
+const round = (x: number) => Number(x.toFixed(2));
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export type TextOptions = { size: number; weight?: number; tracking?: number }
+export type TextOptions = { size: number; weight?: number; tracking?: number };
 
 const fontAttrs = (o: TextOptions) =>
-  `font-family="${sans}" font-weight="${o.weight ?? 400}" font-size="${round(o.size)}" letter-spacing="${round((o.tracking ?? 0) * o.size)}"`
+  `font-family="${sans}" font-weight="${o.weight ?? 400}" font-size="${round(o.size)}" letter-spacing="${round((o.tracking ?? 0) * o.size)}"`;
 
-const measurements = new Map<string, Measured>()
+const measurements = new Map<string, Measured>();
 
 export function measure(ctx: Ctx, content: string, o: TextOptions): Measured {
-  const key = `${content}|${fontAttrs(o)}`
-  const hit = measurements.get(key)
-  if (hit) return hit
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><text x="0" y="0" ${fontAttrs(o)}>${esc(content)}</text></svg>`
-  const bbox = new ctx.Resvg(svg, resvgOptions(ctx)).getBBox()
-  if (!bbox) throw new Error(`Could not measure ${JSON.stringify(content)}`)
-  const m = { left: bbox.x, width: bbox.width, top: bbox.y, bottom: bbox.y + bbox.height }
-  measurements.set(key, m)
-  return m
+  const key = `${content}|${fontAttrs(o)}`;
+  const hit = measurements.get(key);
+  if (hit) return hit;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><text x="0" y="0" ${fontAttrs(o)}>${esc(content)}</text></svg>`;
+  const bbox = new ctx.Resvg(svg, resvgOptions(ctx)).getBBox();
+  if (!bbox) throw new Error(`Could not measure ${JSON.stringify(content)}`);
+  const m = { left: bbox.x, width: bbox.width, top: bbox.y, bottom: bbox.y + bbox.height };
+  measurements.set(key, m);
+  return m;
 }
 
 export function text(ctx: Ctx, str: string, at: { x: number; y: number }, o: TextOptions, paint: string): string {
-  return `<text x="${round(at.x - measure(ctx, str, o).left)}" y="${round(at.y)}" ${fontAttrs(o)} ${paint}>${esc(str)}</text>`
+  return `<text x="${round(at.x - measure(ctx, str, o).left)}" y="${round(at.y)}" ${fontAttrs(o)} ${paint}>${esc(str)}</text>`;
 }
 
 export function wrap(ctx: Ctx, str: string, o: TextOptions, maxWidth: number): string[] {
-  const words = str.split(" ")
-  const lines: string[] = []
-  let line = ""
+  const words = str.split(" ");
+  const lines: string[] = [];
+  let line = "";
   for (const word of words) {
-    const next = line ? `${line} ${word}` : word
+    const next = line ? `${line} ${word}` : word;
     if (line && measure(ctx, next, o).width > maxWidth) {
-      lines.push(line)
-      line = word
+      lines.push(line);
+      line = word;
     } else {
-      line = next
+      line = next;
     }
   }
-  if (line) lines.push(line)
-  return lines
+  if (line) lines.push(line);
+  return lines;
 }
-
 
 function lookPaint(ctx: Ctx, page: Record<string, string>, name: string): string {
-  const token = name === "current" ? "foreground" : name
-  return ctx.svgPaint(ctx.color(page, token))
+  const token = name === "current" ? "foreground" : name;
+  return ctx.svgPaint(ctx.color(page, token));
 }
 
-export function symbolAndSquare(ctx: Ctx, page: Record<string, string>, symbol: string, fontSize: number): { svg: (x: number, y: number) => string; ink: { width: number; top: number; bottom: number } } {
-  const look = logoDefaults
-  const square = look.markSize * fontSize
-  const gap = look.gap * fontSize
-  const letters = measure(ctx, symbol, { size: fontSize, weight: look.weight, tracking: look.tracking })
+export function symbolAndSquare(
+  ctx: Ctx,
+  page: Record<string, string>,
+  symbol: string,
+  fontSize: number,
+): { svg: (x: number, y: number) => string; ink: { width: number; top: number; bottom: number } } {
+  const look = logoDefaults;
+  const square = look.markSize * fontSize;
+  const gap = look.gap * fontSize;
+  const letters = measure(ctx, symbol, { size: fontSize, weight: look.weight, tracking: look.tracking });
   const ink = {
     width: letters.width + gap + square,
     top: Math.min(letters.top, -square),
     bottom: Math.max(letters.bottom, 0),
-  }
+  };
   const svg = (x: number, y: number) =>
     [
-      text(ctx, symbol, { x, y }, { size: fontSize, weight: look.weight, tracking: look.tracking }, lookPaint(ctx, page, look.symbol)),
+      text(
+        ctx,
+        symbol,
+        { x, y },
+        { size: fontSize, weight: look.weight, tracking: look.tracking },
+        lookPaint(ctx, page, look.symbol),
+      ),
       `<rect x="${round(x + letters.width + gap)}" y="${round(y - square)}" width="${round(square)}" height="${round(square)}" ${lookPaint(ctx, page, look.markSquare)}/>`,
-    ].join("\n")
-  return { svg, ink }
+    ].join("\n");
+  return { svg, ink };
 }
 
 export function mark(ctx: Ctx, page: Record<string, string>, symbol: string, size: number): string {
-  const look = logoDefaults
-  const fontSize = look.symbolSize * size
-  const { svg, ink } = symbolAndSquare(ctx, page, symbol, fontSize)
-  const x = (size - ink.width) / 2
-  const y = size / 2 - (ink.top + ink.bottom) / 2
+  const look = logoDefaults;
+  const fontSize = look.symbolSize * size;
+  const { svg, ink } = symbolAndSquare(ctx, page, symbol, fontSize);
+  const x = (size - ink.width) / 2;
+  const y = size / 2 - (ink.top + ink.bottom) / 2;
   return [
     `<rect x="0" y="0" width="${round(size)}" height="${round(size)}" rx="${round((look.corner / 100) * size)}" ${lookPaint(ctx, page, look.tile)}/>`,
     svg(x, y),
-  ].join("\n")
+  ].join("\n");
 }
 
-export function wordmark(ctx: Ctx, page: Record<string, string>, name: string, o: TextOptions): { svg: (x: number, y: number) => string; width: number; bottom: number } {
-  const look = logoDefaults
-  const square = look.shape === "none" ? 0 : look.size * o.size
-  const gap = look.gap * o.size
-  const letters = measure(ctx, name, { size: o.size, weight: look.weight, tracking: look.tracking })
+export function wordmark(
+  ctx: Ctx,
+  page: Record<string, string>,
+  name: string,
+  o: TextOptions,
+): { svg: (x: number, y: number) => string; width: number; bottom: number } {
+  const look = logoDefaults;
+  const square = look.shape === "none" ? 0 : look.size * o.size;
+  const gap = look.gap * o.size;
+  const letters = measure(ctx, name, { size: o.size, weight: look.weight, tracking: look.tracking });
   const svg = (x: number, y: number) => {
-    const out = [text(ctx, name, { x, y }, { size: o.size, weight: look.weight, tracking: look.tracking }, lookPaint(ctx, page, look.color))]
+    const out = [
+      text(
+        ctx,
+        name,
+        { x, y },
+        { size: o.size, weight: look.weight, tracking: look.tracking },
+        lookPaint(ctx, page, look.color),
+      ),
+    ];
     if (square > 0) {
       out.push(
         `<rect x="${round(x + letters.width + gap)}" y="${round(y - square)}" width="${round(square)}" height="${round(square)}" ${lookPaint(ctx, page, look.square)}/>`,
-      )
+      );
     }
-    return out.join("\n")
-  }
-  return { svg, width: letters.width + gap + square, bottom: Math.max(letters.bottom, 0) }
+    return out.join("\n");
+  };
+  return { svg, width: letters.width + gap + square, bottom: Math.max(letters.bottom, 0) };
 }
 
 export function background(ctx: Ctx, page: Record<string, string>, width: number, height: number): string {
-  return `<rect x="0" y="0" width="${round(width)}" height="${round(height)}" ${ctx.svgPaint(ctx.color(page, "background"))}/>`
+  return `<rect x="0" y="0" width="${round(width)}" height="${round(height)}" ${ctx.svgPaint(ctx.color(page, "background"))}/>`;
 }
 
 export function png(ctx: Ctx, width: number, height: number, body: string): Buffer {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n${body}\n</svg>\n`
-  const bytes = new ctx.Resvg(svg, resvgOptions(ctx)).render().asPng()
-  return Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n${body}\n</svg>\n`;
+  const bytes = new ctx.Resvg(svg, resvgOptions(ctx)).render().asPng();
+  return Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 }

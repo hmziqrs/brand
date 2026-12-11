@@ -13,6 +13,10 @@ on:
 permissions:
   actions: write
 
+concurrency:
+  group: cache-sweep
+  cancel-in-progress: false
+
 jobs:
   sweep:
     runs-on: ubuntu-latest

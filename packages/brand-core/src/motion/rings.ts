@@ -1,86 +1,93 @@
 export function hash(text: string) {
-  let h = 2166136261
+  let h = 2166136261;
   for (const c of text) {
-    h ^= c.charCodeAt(0)
-    h = Math.imul(h, 16777619)
+    h ^= c.charCodeAt(0);
+    h = Math.imul(h, 16777619);
   }
-  return h >>> 0
+  return h >>> 0;
 }
 
 export function rng(seed: number) {
-  let state = seed | 0
+  let state = seed | 0;
   return () => {
-    state = (state + 0x6d2b79f5) | 0
-    let t = Math.imul(state ^ (state >>> 15), 1 | state)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 export type Arc = {
-  r: number
-  dash: string
-  rotate: number
-  accent: boolean
-  end?: [number, number]
-}
+  r: number;
+  dash: string;
+  rotate: number;
+  accent: boolean;
+  end?: [number, number];
+};
 
-const f2 = (n: number) => n.toFixed(2)
+const f2 = (n: number) => n.toFixed(2);
 
 export function arcs(
   random: () => number,
-  { cx, cy, radii, accent, accentGap, gap: [min, range] }: {
-    cx: number
-    cy: number
-    radii: number[]
-    accent: number
-    accentGap: number
-    gap: [min: number, range: number]
+  {
+    cx,
+    cy,
+    radii,
+    accent,
+    accentGap,
+    gap: [min, range],
+  }: {
+    cx: number;
+    cy: number;
+    radii: number[];
+    accent: number;
+    accentGap: number;
+    gap: [min: number, range: number];
   },
 ): Arc[] {
   return radii.map((r, i) => {
-    const c = 2 * Math.PI * r
-    const isAccent = i === accent
-    const gap = c * (isAccent ? accentGap : min + random() * range)
-    const rotate = random() * 360
-    const arc: Arc = { r, dash: `${f2(c - gap)} ${f2(gap)}`, rotate: Number(f2(rotate)), accent: isAccent }
+    const c = 2 * Math.PI * r;
+    const isAccent = i === accent;
+    const gap = c * (isAccent ? accentGap : min + random() * range);
+    const rotate = random() * 360;
+    const arc: Arc = { r, dash: `${f2(c - gap)} ${f2(gap)}`, rotate: Number(f2(rotate)), accent: isAccent };
     if (isAccent) {
-      const a = (rotate * Math.PI) / 180 + (c - gap) / r
-      arc.end = [Number(f2(cx + r * Math.cos(a))), Number(f2(cy + r * Math.sin(a)))]
+      const a = (rotate * Math.PI) / 180 + (c - gap) / r;
+      arc.end = [Number(f2(cx + r * Math.cos(a))), Number(f2(cy + r * Math.sin(a)))];
     }
-    return arc
-  })
+    return arc;
+  });
 }
 
 export type BrandMotion = {
-  kind: "still" | "turn" | "breathe" | "orbit"
-  seconds?: number
-  reverse?: boolean
-  grow?: number
-}
+  kind: "still" | "turn" | "breathe" | "orbit";
+  seconds?: number;
+  reverse?: boolean;
+  grow?: number;
+};
 
-export type OrangeMotion = BrandMotion
+export type OrangeMotion = BrandMotion;
 
 export type GrayMotion = {
-  kind: "still" | "ripple" | "dial" | "turn"
-  every?: number
-  cross?: number
-  glow?: number
-  strength?: number
-  inward?: boolean
-  rings?: number
-  step?: number
-  seconds?: number
-  reverse?: boolean
-}
+  kind: "still" | "ripple" | "dial" | "turn";
+  every?: number;
+  cross?: number;
+  glow?: number;
+  strength?: number;
+  inward?: boolean;
+  rings?: number;
+  step?: number;
+  seconds?: number;
+  reverse?: boolean;
+};
 
-export type RingMotion = { brand?: BrandMotion; orange?: BrandMotion; gray?: GrayMotion }
+export type RingMotion = { brand?: BrandMotion; orange?: BrandMotion; gray?: GrayMotion };
 
 const brandDefaults = {
   turn: { seconds: 120, reverse: false },
   breathe: { seconds: 8, grow: 0.08 },
   orbit: { seconds: 40, reverse: false },
-} as const
+} as const;
 
 export const motionDefaults = {
   brand: brandDefaults,
@@ -90,7 +97,7 @@ export const motionDefaults = {
     dial: { rings: 4, step: 24, seconds: 5 },
     turn: { seconds: 170, reverse: true },
   },
-} as const
+} as const;
 
 export const ringPresets = {
   still: {},
@@ -101,114 +108,138 @@ export const ringPresets = {
   pair: { brand: { kind: "turn" }, gray: { kind: "turn" } },
   dial: { gray: { kind: "dial" } },
   ripple: { gray: { kind: "ripple" } },
-} satisfies Record<string, RingMotion>
-export type RingPreset = keyof typeof ringPresets
+} satisfies Record<string, RingMotion>;
+export type RingPreset = keyof typeof ringPresets;
 
-export type Move = { kind: string; vars: Record<string, string> }
-export type RingMove = { ring?: Move; circle?: Move; dot?: Move }
+export type Move = { kind: string; vars: Record<string, string> };
+export type RingMove = { ring?: Move; circle?: Move; dot?: Move };
 
-const pct = (n: number) => `${(Math.min(1, Math.max(0, n)) * 100).toFixed(2)}%`
-const sec = (n: number) => `${n.toFixed(2)}s`
+const pct = (n: number) => `${(Math.min(1, Math.max(0, n)) * 100).toFixed(2)}%`;
+const sec = (n: number) => `${n.toFixed(2)}s`;
 
 function applyBrand(moves: RingMove[], motion: RingMotion, list: Arc[], accent: number) {
-  const brand = motion.brand ?? motion.orange
-  const target = moves[accent]
-  const a = list[accent]
-  if (!brand || brand.kind === "still" || !target || !a) return
+  const brand = motion.brand ?? motion.orange;
+  const target = moves[accent];
+  const a = list[accent];
+  if (!brand || brand.kind === "still" || !target || !a) return;
   if (brand.kind === "turn" || brand.kind === "orbit") {
-    const o = { ...motionDefaults.brand[brand.kind], ...brand }
-    const part = { kind: "turn", vars: { "--duration": sec(o.seconds), "--turn": o.reverse ? "-360deg" : "360deg" } }
-    if (brand.kind === "turn") target.ring = part
-    else target.dot = part
-    return
+    const o = { ...motionDefaults.brand[brand.kind], ...brand };
+    const part = { kind: "turn", vars: { "--duration": sec(o.seconds), "--turn": o.reverse ? "-360deg" : "360deg" } };
+    if (brand.kind === "turn") target.ring = part;
+    else target.dot = part;
+    return;
   }
-  const o = { ...motionDefaults.brand.breathe, ...brand }
-  const c = 2 * Math.PI * a.r
-  const drawn = Number(a.dash.split(" ")[0])
-  const longer = Math.min(c * 0.98, drawn + c * o.grow)
-  const turn = ((longer - drawn) / c) * 360
-  target.circle = { kind: "breathe", vars: { "--duration": sec(o.seconds), "--dash-from": `${f2(drawn)} ${f2(c - drawn)}`, "--dash-to": `${f2(longer)} ${f2(c - longer)}` } }
-  target.dot = { kind: "breathe-dot", vars: { "--duration": sec(o.seconds), "--shift": `${turn.toFixed(2)}deg` } }
+  const o = { ...motionDefaults.brand.breathe, ...brand };
+  const c = 2 * Math.PI * a.r;
+  const drawn = Number(a.dash.split(" ")[0]);
+  const longer = Math.min(c * 0.98, drawn + c * o.grow);
+  const turn = ((longer - drawn) / c) * 360;
+  target.circle = {
+    kind: "breathe",
+    vars: {
+      "--duration": sec(o.seconds),
+      "--dash-from": `${f2(drawn)} ${f2(c - drawn)}`,
+      "--dash-to": `${f2(longer)} ${f2(c - longer)}`,
+    },
+  };
+  target.dot = { kind: "breathe-dot", vars: { "--duration": sec(o.seconds), "--shift": `${turn.toFixed(2)}deg` } };
 }
 
 function applyRipple(moves: RingMove[], css: string[], gray: GrayMotion, faint: number[]) {
-  const g = { ...motionDefaults.gray.ripple, ...gray }
-  const every = Math.max(g.every, 0.5)
-  const glow = Math.min(g.glow, every * 0.9)
-  const name = `rings-ripple-${hash(`${every}|${glow}|${g.strength}`).toString(36)}`
-  css.push(`@keyframes ${name}{0%,${pct(glow / every)},100%{stroke:var(--line)}${pct(glow / 2 / every)}{stroke:color-mix(in oklab,var(--foreground) ${pct(g.strength)},transparent)}}`)
-  const order = g.inward ? [...faint].reverse() : faint
-  const gap = order.length > 1 ? g.cross / (order.length - 1) : 0
+  const g = { ...motionDefaults.gray.ripple, ...gray };
+  const every = Math.max(g.every, 0.5);
+  const glow = Math.min(g.glow, every * 0.9);
+  const name = `rings-ripple-${hash(`${every}|${glow}|${g.strength}`).toString(36)}`;
+  css.push(
+    `@keyframes ${name}{0%,${pct(glow / every)},100%{stroke:var(--line)}${pct(glow / 2 / every)}{stroke:color-mix(in oklab,var(--foreground) ${pct(g.strength)},transparent)}}`,
+  );
+  const order = g.inward ? [...faint].reverse() : faint;
+  const gap = order.length > 1 ? g.cross / (order.length - 1) : 0;
   order.forEach((i, n) => {
-    const target = moves[i]
-    if (target) target.circle = { kind: "ripple", vars: { "--keyframes": name, "--duration": sec(every), "--delay": sec(n * gap) } }
-  })
+    const target = moves[i];
+    if (target)
+      target.circle = {
+        kind: "ripple",
+        vars: { "--keyframes": name, "--duration": sec(every), "--delay": sec(n * gap) },
+      };
+  });
 }
 
 function applyDial(moves: RingMove[], css: string[], gray: GrayMotion, faint: number[], random: () => number) {
-  const g = { ...motionDefaults.gray.dial, ...gray }
-  const count = Math.max(1, Math.min(faint.length, Math.round(g.rings)))
-  const cycle = count * g.seconds * 2
-  const moving = Math.min(2, g.seconds * 0.6) / cycle
-  const back = 0.5 + moving
-  const wrap = 1 - ((count - 1) * g.seconds) / cycle
-  const named = new Set<string>()
+  const g = { ...motionDefaults.gray.dial, ...gray };
+  const count = Math.max(1, Math.min(faint.length, Math.round(g.rings)));
+  const cycle = count * g.seconds * 2;
+  const moving = Math.min(2, g.seconds * 0.6) / cycle;
+  const back = 0.5 + moving;
+  const wrap = 1 - ((count - 1) * g.seconds) / cycle;
+  const named = new Set<string>();
   const rule = (land: number) => {
-    const name = `rings-dial-${hash(`${count}|${g.seconds}|${land}`).toString(36)}`
+    const name = `rings-dial-${hash(`${count}|${g.seconds}|${land}`).toString(36)}`;
     if (!named.has(name)) {
-      named.add(name)
-      css.push(`@keyframes ${name}{0%{rotate:0deg}${pct(moving)},${pct(land - moving)}{rotate:var(--step)}${pct(land)},100%{rotate:0deg}}`)
+      named.add(name);
+      css.push(
+        `@keyframes ${name}{0%{rotate:0deg}${pct(moving)},${pct(land - moving)}{rotate:var(--step)}${pct(land)},100%{rotate:0deg}}`,
+      );
     }
-    return name
-  }
+    return name;
+  };
   const picked = faint
     .map((i) => ({ i, k: random() }))
     .sort((x, y) => x.k - y.k)
     .slice(0, count)
     .map((item) => item.i)
-    .sort((x, y) => x - y)
+    .sort((x, y) => x - y);
   picked.forEach((i, n) => {
-    const target = moves[i]
-    if (!target) return
-    const step = g.step * (0.75 + random() * 0.5) * (random() < 0.5 ? -1 : 1)
-    target.ring = { kind: "dial", vars: { "--keyframes": rule(n === count - 1 ? wrap : back), "--duration": sec(cycle), "--delay": sec(n * g.seconds), "--step": `${step.toFixed(1)}deg` } }
-  })
+    const target = moves[i];
+    if (!target) return;
+    const step = g.step * (0.75 + random() * 0.5) * (random() < 0.5 ? -1 : 1);
+    target.ring = {
+      kind: "dial",
+      vars: {
+        "--keyframes": rule(n === count - 1 ? wrap : back),
+        "--duration": sec(cycle),
+        "--delay": sec(n * g.seconds),
+        "--step": `${step.toFixed(1)}deg`,
+      },
+    };
+  });
 }
 
 type GrayInput = {
-  moves: RingMove[]
-  css: string[]
-  motion: RingMotion
-  list: Arc[]
-  accent: number
-  faint: number[]
-  random: () => number
-}
+  moves: RingMove[];
+  css: string[];
+  motion: RingMotion;
+  list: Arc[];
+  accent: number;
+  faint: number[];
+  random: () => number;
+};
 
 function applyGray({ moves, css, motion, list, accent, faint, random }: GrayInput) {
-  const gray = motion.gray
-  if (!gray || gray.kind === "still") return
+  const gray = motion.gray;
+  if (!gray || gray.kind === "still") return;
   if (gray.kind === "ripple") {
-    applyRipple(moves, css, gray, faint)
-    return
+    applyRipple(moves, css, gray, faint);
+    return;
   }
   if (gray.kind === "dial") {
-    applyDial(moves, css, gray, faint, random)
-    return
+    applyDial(moves, css, gray, faint, random);
+    return;
   }
-  const g = { ...motionDefaults.gray.turn, ...gray }
-  const other = Math.min(list.length - 2, accent + 2 + Math.floor(random() * 3))
-  const target = moves[other]
-  if (target) target.ring = { kind: "turn", vars: { "--duration": sec(g.seconds), "--turn": g.reverse ? "-360deg" : "360deg" } }
+  const g = { ...motionDefaults.gray.turn, ...gray };
+  const other = Math.min(list.length - 2, accent + 2 + Math.floor(random() * 3));
+  const target = moves[other];
+  if (target)
+    target.ring = { kind: "turn", vars: { "--duration": sec(g.seconds), "--turn": g.reverse ? "-360deg" : "360deg" } };
 }
 
 export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { moves: RingMove[]; css: string } {
-  const moves: RingMove[] = list.map(() => ({}))
-  const accent = list.findIndex((a) => a.accent)
-  const random = rng(hash(seed) + 41)
-  const faint = list.map((_, i) => i).filter((i) => i !== accent)
-  const css: string[] = []
-  applyBrand(moves, motion, list, accent)
-  applyGray({ moves, css, motion, list, accent, faint, random })
-  return { moves, css: css.join("") }
+  const moves: RingMove[] = list.map(() => ({}));
+  const accent = list.findIndex((a) => a.accent);
+  const random = rng(hash(seed) + 41);
+  const faint = list.map((_, i) => i).filter((i) => i !== accent);
+  const css: string[] = [];
+  applyBrand(moves, motion, list, accent);
+  applyGray({ moves, css, motion, list, accent, faint, random });
+  return { moves, css: css.join("") };
 }

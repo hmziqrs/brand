@@ -9,6 +9,30 @@
 /
   Cache-Control: public, max-age=0, must-revalidate
 
+/recipe/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/rules/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/stack/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/media/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/media/raw/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/promos/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/changelog/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tokens/
+  Cache-Control: public, max-age=0, must-revalidate
+
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -30,10 +54,13 @@
 /og/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/media/*
+/media/logo/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/promos/*
+/promos/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/promos/*.jpg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /favicon*

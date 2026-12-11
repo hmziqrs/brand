@@ -6,8 +6,7 @@ import SiteFooter from "#brand/components/site-footer.astro";
 import ButtonLink from "#brand/blocks/site/button-link.astro";
 import Container from "#brand/blocks/site/container.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
-import SiteHead from "#brand/blocks/site/site-head.astro";
-import { site } from "#brand/site.ts";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import { ogImage } from "../lib/og-pages";
 
 interface Props {
@@ -25,18 +24,13 @@ const next = [
 ].filter((n) => n.href !== path);
 ---
 
-<html lang={site.lang} class={site.theme.default === "light" ? undefined : "dark"}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SiteHead title={title} description={description} noindex={noindex} image={ogImage(path)} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-  </head>
-  <body>
-    <NavBar rowClass="h-16" class="fixed inset-x-0 top-0 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150" />
+<SiteLayout head={{ title, description, noindex, image: ogImage(path) }} path={path} rhythm="flush" mainClassName="pt-16">
+  <link slot="head" rel="sitemap" href="/sitemap-index.xml" />
+  <NavBar slot="header" rowClass="h-16" class="fixed inset-x-0 top-0 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150" />
 
-    <main class="pt-16"><slot /></main>
+  <slot />
 
+  <Fragment slot="footer">
     {
       closing && (
         <section class="band-brand relative overflow-hidden py-24 md:py-32">
@@ -50,10 +44,9 @@ const next = [
         </section>
       )
     }
-
     <SiteFooter />
-  </body>
-</html>
+  </Fragment>
+</SiteLayout>
 
 <style is:global>
   :root {

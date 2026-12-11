@@ -1,52 +1,59 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs"
-import { basename, extname, join, resolve } from "node:path"
-import { Resvg } from "@resvg/resvg-js"
-import { color, readTheme, svgPaint } from "../../packages/brand-core/src/color.ts"
-import type { Ctx } from "../../assets/social/source/parts.ts"
-import { blogSite } from "../../assets/social/source/post-cover.ts"
-import { settings, sizes } from "../../assets/social/source/settings.ts"
-import { coverLook, signed, signedCard } from "../../assets/social/source/signed.ts"
-import { root } from "./assets-lib.ts"
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { basename, extname, join, resolve } from "node:path";
+import { Resvg } from "@resvg/resvg-js";
+import { color, readTheme, svgPaint } from "../../packages/brand-core/src/color.ts";
+import type { Ctx } from "../../assets/social/source/parts.ts";
+import { blogSite } from "../../assets/social/source/post-cover.ts";
+import { settings, sizes } from "../../assets/social/source/settings.ts";
+import { coverLook, signed, signedCard } from "../../assets/social/source/signed.ts";
+import { root } from "./assets-lib.ts";
 
 const arg = (name: string) => {
-  const i = process.argv.indexOf(`--${name}`)
-  return i === -1 ? undefined : process.argv[i + 1]
-}
-const port = Number(arg("port") ?? 4777)
-const coversArg = arg("covers")
-const coversDir = coversArg ? resolve(coversArg) : undefined
+  const i = process.argv.indexOf(`--${name}`);
+  return i === -1 ? undefined : process.argv[i + 1];
+};
+const port = Number(arg("port") ?? 4777);
+const coversArg = arg("covers");
+const coversDir = coversArg ? resolve(coversArg) : undefined;
 
-const themeCss = ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")
-const page = readTheme(themeCss).dark
+const themeCss = ["palette.css", "system.css"]
+  .map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8"))
+  .join("\n");
+const page = readTheme(themeCss).dark;
 const ctx: Ctx = {
   Resvg,
   fontFiles: settings.fonts.map((name) => join(root, "assets/fonts", name)),
   color,
   svgPaint,
-}
+};
 
-const types: Record<string, string> = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml" }
-const placeholder = join(root, "boilerplates/astro-app/public/covers/example.svg")
+const types: Record<string, string> = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+};
+const placeholder = join(root, "boilerplates/astro-app/public/covers/example.svg");
 const covers: { name: string; file: string }[] =
   coversDir && existsSync(coversDir)
     ? readdirSync(coversDir)
         .filter((name) => [".jpg", ".jpeg", ".png"].includes(extname(name).toLowerCase()))
         .map((name) => ({ name, file: join(coversDir, name) }))
-    : [{ name: basename(placeholder), file: placeholder }]
+    : [{ name: basename(placeholder), file: placeholder }];
 
-const defaults = { ...coverLook, pad: signed.pad }
+const defaults = { ...coverLook, pad: signed.pad };
 
 function card(q: URLSearchParams): Buffer {
-  const look: Record<string, number> = {}
+  const look: Record<string, number> = {};
   for (const key of Object.keys(coverLook)) {
-    const value = Number(q.get(key))
-    if (q.has(key) && Number.isFinite(value)) look[key] = value
+    const value = Number(q.get(key));
+    if (q.has(key) && Number.isFinite(value)) look[key] = value;
   }
-  const chosen = covers.find((c) => c.name === q.get("cover")) ?? covers[0]
+  const chosen = covers.find((c) => c.name === q.get("cover")) ?? covers[0];
   const cover = chosen
     ? { data: readFileSync(chosen.file), mime: types[extname(chosen.file).toLowerCase()] ?? "image/png", look }
-    : undefined
-  const pad = q.has("pad") ? Number(q.get("pad")) : undefined
+    : undefined;
+  const pad = q.has("pad") ? Number(q.get("pad")) : undefined;
   return signedCard(ctx, page, {
     ...sizes.blogOg,
     site: blogSite,
@@ -54,49 +61,93 @@ function card(q: URLSearchParams): Buffer {
     date: q.get("date") ?? settings.samplePost.date,
     pad,
     cover,
-  })
+  });
 }
 
 Bun.serve({
+  hostname: "127.0.0.1",
   port,
   fetch(request) {
-    const url = new URL(request.url)
+    const url = new URL(request.url);
     if (url.pathname === "/card.png") {
       try {
-        return new Response(new Uint8Array(card(url.searchParams)), { headers: { "Content-Type": "image/png", "Cache-Control": "no-store" } })
+        return new Response(new Uint8Array(card(url.searchParams)), {
+          headers: { "Content-Type": "image/png", "Cache-Control": "no-store" },
+        });
       } catch (error) {
-        return new Response(String(error instanceof Error ? error.stack : error), { status: 500 })
+        return new Response(String(error instanceof Error ? error.stack : error), { status: 500 });
       }
     }
-    if (url.pathname === "/theme.css") return new Response(themeCss, { headers: { "Content-Type": "text/css" } })
-    return new Response(html(), { headers: { "Content-Type": "text/html; charset=utf-8" } })
+    if (url.pathname === "/theme.css") return new Response(themeCss, { headers: { "Content-Type": "text/css" } });
+    return new Response(html(), { headers: { "Content-Type": "text/html; charset=utf-8" } });
   },
-})
-console.log(`OG maker on http://localhost:${port} (${covers.length} cover${covers.length === 1 ? "" : "s"})`)
+});
+console.log(`OG maker on http://localhost:${port} (${covers.length} cover${covers.length === 1 ? "" : "s"})`);
 
 const controls = [
-  { key: "center", label: "Picture center", min: 0.3, max: 1.1, step: 0.01, hint: "Where the middle of the picture sits, across the card" },
+  {
+    key: "center",
+    label: "Picture center",
+    min: 0.3,
+    max: 1.1,
+    step: 0.01,
+    hint: "Where the middle of the picture sits, across the card",
+  },
   { key: "zoom", label: "Zoom", min: 1, max: 1.8, step: 0.01, hint: "Picture height as a multiple of the card's" },
   { key: "y", label: "Vertical crop", min: 0, max: 1, step: 0.01, hint: "When zoomed: 0 shows the top, 1 the bottom" },
-  { key: "fadeFrom", label: "Left fade from", min: 0, max: 1, step: 0.01, hint: "The picture is invisible left of this point (0 = the card's left edge)" },
-  { key: "fadeTo", label: "Left fade to", min: 0, max: 1, step: 0.01, hint: "The picture is whole right of this point" },
+  {
+    key: "fadeFrom",
+    label: "Left fade from",
+    min: 0,
+    max: 1,
+    step: 0.01,
+    hint: "The picture is invisible left of this point (0 = the card's left edge)",
+  },
+  {
+    key: "fadeTo",
+    label: "Left fade to",
+    min: 0,
+    max: 1,
+    step: 0.01,
+    hint: "The picture is whole right of this point",
+  },
   { key: "soft", label: "Blur until", min: 0, max: 1, step: 0.01, hint: "Fully blurred left of this point" },
   { key: "sharp", label: "Sharp from", min: 0, max: 1, step: 0.01, hint: "Fully sharp right of this point" },
   { key: "blur", label: "Blur", min: 0, max: 40, step: 1, hint: "Blur radius in px; 0 only fades" },
-  { key: "veil", label: "Dim under text", min: 0, max: 0.95, step: 0.01, hint: "How much page color covers the picture under the title" },
-  { key: "pad", label: "Corner padding", min: 24, max: 96, step: 1, hint: "The corners' distance from the card's edges, px (the brand's is 44)" },
-]
+  {
+    key: "veil",
+    label: "Dim under text",
+    min: 0,
+    max: 0.95,
+    step: 0.01,
+    hint: "How much page color covers the picture under the title",
+  },
+  {
+    key: "pad",
+    label: "Corner padding",
+    min: 24,
+    max: 96,
+    step: 1,
+    hint: "The corners' distance from the card's edges, px (the brand's is 44)",
+  },
+];
 
 const presets: { name: string; look: Record<string, number> }[] = [
   { name: "Default now", look: {} },
-  { name: "Previous default", look: { center: 0.72, y: 0.5, soft: 0.4, sharp: 0.62, blur: 16, fadeFrom: 0.25, fadeTo: 0.39, veil: 0.45, pad: 56 } },
+  {
+    name: "Previous default",
+    look: { center: 0.72, y: 0.5, soft: 0.4, sharp: 0.62, blur: 16, fadeFrom: 0.25, fadeTo: 0.39, veil: 0.45, pad: 56 },
+  },
   { name: "Further right", look: { center: 0.78, soft: 0.46, sharp: 0.66, fadeFrom: 0.31, fadeTo: 0.45 } },
   { name: "Crisp: light blur, short melt", look: { blur: 6, soft: 0.46, sharp: 0.56, veil: 0.55 } },
   { name: "No blur, fade only", look: { blur: 0, veil: 0.75, soft: 0.38, sharp: 0.62 } },
-  { name: "No blur, picture right", look: { blur: 0, center: 0.8, veil: 0.85, soft: 0.42, sharp: 0.6, fadeFrom: 0.33, fadeTo: 0.55 } },
+  {
+    name: "No blur, picture right",
+    look: { blur: 0, center: 0.8, veil: 0.85, soft: 0.42, sharp: 0.6, fadeFrom: 0.33, fadeTo: 0.55 },
+  },
   { name: "Dark under text, little blur", look: { blur: 8, veil: 0.7 } },
   { name: "Zoomed in", look: { zoom: 1.2, center: 0.74, y: 0.4 } },
-]
+];
 
 function html(): string {
   const data = {
@@ -106,8 +157,8 @@ function html(): string {
     controls,
     title: settings.samplePost.title,
     date: settings.samplePost.date,
-  }
-  const json = JSON.stringify(data).replace(/</g, "\\u003c")
+  };
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
   return `<!doctype html>
 <html lang="en" class="dark">
 <head>
@@ -386,5 +437,5 @@ pre { margin: 0; overflow-x: auto; border: 1px solid var(--border); border-radiu
 })();
 </script>
 </body>
-</html>`
+</html>`;
 }

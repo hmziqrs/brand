@@ -10,18 +10,29 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ["performance", "setTimeout", "clearTimeout"] });
   doc = Object.assign(new EventTarget(), { hidden: false });
   media = Object.assign(new EventTarget(), { matches: false });
-  root = Object.assign(new EventTarget(), { style: { setProperty: vi.fn() }, closest: () => null }) as unknown as HTMLElement;
+  root = Object.assign(new EventTarget(), {
+    style: { setProperty: vi.fn() },
+    closest: () => null,
+  }) as unknown as HTMLElement;
   vi.stubGlobal("document", doc);
   vi.stubGlobal("matchMedia", () => media);
   vi.stubGlobal("requestAnimationFrame", (callback: () => void) => setTimeout(callback, 16));
   vi.stubGlobal("cancelAnimationFrame", (frame: ReturnType<typeof setTimeout>) => clearTimeout(frame));
-  vi.stubGlobal("IntersectionObserver", class {
-    constructor(callback: typeof intersect) { intersect = callback; }
-    observe() {}
-    disconnect() {}
-  });
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(callback: typeof intersect) {
+        intersect = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
 });
-afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 it("cycles, wraps, preserves paused scene time, and releases its animation loop", () => {
   const scene = vi.fn();
@@ -47,9 +58,11 @@ it("suspends hidden and offscreen cards without skipping scenes", () => {
   const carousel = startLiveCarousel(root, scene, vi.fn(), { count: 3, interval: 4000 });
   intersect([{ isIntersecting: true }]);
   vi.advanceTimersByTime(2000);
-  doc.hidden = true; doc.dispatchEvent(new Event("visibilitychange"));
+  doc.hidden = true;
+  doc.dispatchEvent(new Event("visibilitychange"));
   vi.advanceTimersByTime(60000);
-  doc.hidden = false; doc.dispatchEvent(new Event("visibilitychange"));
+  doc.hidden = false;
+  doc.dispatchEvent(new Event("visibilitychange"));
   vi.advanceTimersByTime(2016);
   expect(scene).toHaveBeenLastCalledWith(1);
   intersect([{ isIntersecting: false }]);
@@ -67,7 +80,8 @@ it("holds reduced-motion cards, permits explicit playback, and pauses on scene s
   vi.advanceTimersByTime(10000);
   expect(scene).not.toHaveBeenCalled();
   expect(state).toHaveBeenLastCalledWith("reduced");
-  carousel.toggle(); vi.advanceTimersByTime(4016);
+  carousel.toggle();
+  vi.advanceTimersByTime(4016);
   expect(scene).toHaveBeenLastCalledWith(1);
   carousel.select(-1);
   expect(scene).toHaveBeenLastCalledWith(2);

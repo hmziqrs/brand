@@ -6,16 +6,8 @@
       "id": "nutter-tools",
       "active": true,
       "weight": 10,
-      "slots": [
-        "sidebar",
-        "banner",
-        "inline",
-        "slider",
-        "strip"
-      ],
-      "domains": [
-        "nutter.tools"
-      ],
+      "slots": ["sidebar", "banner", "inline", "slider", "strip"],
+      "domains": ["nutter.tools"],
       "tags": [
         "tools",
         "web",
@@ -44,20 +36,11 @@
       "url": "https://nutter.tools",
       "icon": "/promos/nutter.svg",
       "image": "/promos/nutter-og.jpg",
-      "highlights": [
-        "HEIC to JPG",
-        "Compress image",
-        "Merge PDFs",
-        "QR code",
-        "JSON"
-      ],
+      "highlights": ["HEIC to JPG", "Compress image", "Merge PDFs", "QR code", "JSON"],
       "brand": {
         "name": "Nutter Tools",
         "wordmark": {
-          "parts": [
-            { "text": "Nutter" },
-            { "text": "Tools", "tone": "accent" }
-          ]
+          "parts": [{ "text": "Nutter" }, { "text": "Tools", "tone": "accent" }]
         },
         "logo": "/promos/nutter.svg",
         "light": {
@@ -108,11 +91,7 @@
       "slotCopy": {
         "sidebar": {
           "description": "Shrink photos, merge PDFs, format JSON, generate QR codes. Runs locally in your browser — zero uploads.",
-          "highlights": [
-            "HEIC to JPG",
-            "Merge PDFs",
-            "JSON"
-          ]
+          "highlights": ["HEIC to JPG", "Merge PDFs", "JSON"]
         },
         "strip": {
           "description": "1,043 free browser tools for images, PDFs, video & JSON — zero uploads."
@@ -123,24 +102,9 @@
       "id": "free-oxide",
       "active": true,
       "weight": 4,
-      "slots": [
-        "sidebar",
-        "banner",
-        "inline",
-        "slider",
-        "strip"
-      ],
-      "domains": [
-        "freeoxide.com"
-      ],
-      "tags": [
-        "rust",
-        "gpui",
-        "desktop",
-        "systems",
-        "open-source",
-        "crates"
-      ],
+      "slots": ["sidebar", "banner", "inline", "slider", "strip"],
+      "domains": ["freeoxide.com"],
+      "tags": ["rust", "gpui", "desktop", "systems", "open-source", "crates"],
       "tone": "blue",
       "label": "Open-source Rust & GPUI",
       "title": "Free Oxide",
@@ -154,11 +118,7 @@
       "url": "https://freeoxide.com",
       "icon": "/promos/freeoxide.svg",
       "image": "/family/next/freeoxide.jpg",
-      "highlights": [
-        "gpui-starter",
-        "gpui-query",
-        "MIT licensed"
-      ],
+      "highlights": ["gpui-starter", "gpui-query", "MIT licensed"],
       "brand": {
         "name": "Free Oxide",
         "wordmark": {
@@ -188,10 +148,7 @@
       "custom": {
         "language": "Rust",
         "license": "MIT",
-        "crates": [
-          "gpui-starter",
-          "gpui-query"
-        ],
+        "crates": ["gpui-starter", "gpui-query"],
         "category": "Open Source",
         "specimen": {
           "kind": "command",
@@ -202,10 +159,7 @@
       "slotCopy": {
         "sidebar": {
           "description": "Open-source Rust & GPUI desktop starters and async query crates built for real apps.",
-          "highlights": [
-            "gpui-starter",
-            "gpui-query"
-          ]
+          "highlights": ["gpui-starter", "gpui-query"]
         },
         "strip": {
           "description": "Open-source Rust & GPUI desktop starters and query crates."
@@ -216,24 +170,9 @@
       "id": "claude-multi",
       "active": true,
       "weight": 4,
-      "slots": [
-        "sidebar",
-        "banner",
-        "inline",
-        "slider",
-        "strip"
-      ],
-      "domains": [
-        "claude-multi.hmziq.xyz"
-      ],
-      "tags": [
-        "ai",
-        "cli",
-        "claude",
-        "dev",
-        "llm",
-        "agents"
-      ],
+      "slots": ["sidebar", "banner", "inline", "slider", "strip"],
+      "domains": ["claude-multi.hmziq.xyz"],
+      "tags": ["ai", "cli", "claude", "dev", "llm", "agents"],
       "tone": "green",
       "label": "Multi-provider CLI wrapper",
       "title": "claude-multi",
@@ -247,11 +186,7 @@
       "url": "https://claude-multi.hmziq.xyz",
       "icon": "/promos/claude-multi.svg",
       "image": "/family/next/claude-multi.jpg",
-      "highlights": [
-        "Multi-provider",
-        "Fast switching",
-        "Open source"
-      ],
+      "highlights": ["Multi-provider", "Fast switching", "Open source"],
       "brand": {
         "name": "claude-multi",
         "wordmark": {
@@ -291,10 +226,7 @@
       "slotCopy": {
         "sidebar": {
           "description": "Run Claude Code against any provider with fast profile switching.",
-          "highlights": [
-            "Multi-provider",
-            "CLI"
-          ]
+          "highlights": ["Multi-provider", "CLI"]
         },
         "strip": {
           "description": "Run Claude Code on any provider with instant switching."

@@ -1,5 +1,18 @@
-export type { BookStep, BookStepsData, BookTone, ContactPerson, ExperienceRole, PersonLink, StackDiscipline } from "@hmziqrs/brand-core/data";
-import type { AboutEssayData as CoreAboutEssayData, Commitment as CoreCommitment, CommitmentsData as CoreCommitmentsData, ContactDirectData as CoreContactDirectData } from "@hmziqrs/brand-core/data";
+export type {
+  BookStep,
+  BookStepsData,
+  BookTone,
+  ContactPerson,
+  ExperienceRole,
+  PersonLink,
+  StackDiscipline,
+} from "@hmziqrs/brand-core/data";
+import type {
+  AboutEssayData as CoreAboutEssayData,
+  Commitment as CoreCommitment,
+  CommitmentsData as CoreCommitmentsData,
+  ContactDirectData as CoreContactDirectData,
+} from "@hmziqrs/brand-core/data";
 import type { Channel } from "#brand/blocks/content/types.ts";
 
 export type CompanyIcon = (props: Record<string, unknown>) => unknown;

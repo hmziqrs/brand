@@ -3,5 +3,5 @@ import type { Snippet } from "svelte";
 import type { AuthProvider } from "@hmziqrs/brand-core/data";
 
 export type Provider = AuthProvider & {
-	icon: Snippet | { path: string };
+  icon: Snippet | { path: string };
 };

@@ -21,16 +21,27 @@
 	let code = $state("");
 	let root = $state<HTMLDivElement | null>(null);
 	let notice = $state<HTMLDivElement | null>(null);
+	const uid = $props.id();
+	const codeId = `${uid}-code`;
 
 	const busy = $derived(pending || status === "verifying");
 
 	let inBrowser = $state(false);
 	let remaining = $state(0);
+	let resetTick = $state(0);
 	$effect(() => {
 		inBrowser = true;
+		void resetTick;
 		if (!resendAfter) return;
 		remaining = resendAfter;
-		const timer = setInterval(() => (remaining = Math.max(0, remaining - 1)), 1000);
+		const timer = setInterval(() => {
+			if (remaining <= 1) {
+				remaining = 0;
+				clearInterval(timer);
+				return;
+			}
+			remaining -= 1;
+		}, 1000);
 		return () => clearInterval(timer);
 	});
 	const counting = $derived(inBrowser && remaining > 0);
@@ -73,9 +84,9 @@
 				We sent a {codeLength}-digit code to {email}. Enter it below.
 			</p>
 			<div class="flex flex-col gap-2">
-				<label class="text-sm font-medium" for="code">Code</label>
+				<label class="text-sm font-medium" for={codeId}>Code</label>
 				<InputOTP
-					inputId="code"
+					inputId={codeId}
 					name="code"
 					maxlength={codeLength}
 					bind:value={code}
@@ -106,7 +117,7 @@
 				name="resend"
 				value="1"
 				disabled={busy || counting}
-				onclick={() => resendAfter && (remaining = resendAfter)}
+				onclick={() => resendAfter && (resetTick += 1)}
 			>
 				{#if counting}Send again in {remaining}s{:else}Send the code again{/if}
 			</Button>

@@ -6,12 +6,4 @@ import SignInForm from "./sign-in-form.svelte";
 import SignUpForm from "./sign-up-form.svelte";
 import VerifyEmail from "./verify-email.svelte";
 
-export {
-	ForgotPasswordForm,
-	PasswordInput,
-	ProviderButtons,
-	ResetPasswordForm,
-	SignInForm,
-	SignUpForm,
-	VerifyEmail,
-};
+export { ForgotPasswordForm, PasswordInput, ProviderButtons, ResetPasswordForm, SignInForm, SignUpForm, VerifyEmail };

@@ -64,9 +64,7 @@ export const dropdownItem = tv({
 });
 
 export const dropdownLabel = tv({
-  base: [
-    "text-muted-foreground px-2 py-2 text-sm font-medium",
-  ],
+  base: ["text-muted-foreground px-2 py-2 text-sm font-medium"],
   variants: {
     inset: {
       true: "pl-8",

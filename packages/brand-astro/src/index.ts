@@ -58,7 +58,6 @@ export type BrandDevCheckProps = ComponentProps<typeof BrandDevCheckPiece>;
 export type StatusPanelProps = ComponentProps<typeof StatusPanelPiece>;
 export type TurnstileProps = ComponentProps<typeof TurnstilePiece>;
 
-
 export { default as BandArcs } from "./components/band-arcs.astro";
 export { default as Bento } from "./components/bento.astro";
 export { default as BrandIcon } from "./components/brand-icon.astro";
@@ -133,8 +132,29 @@ export { default as SiteLayout } from "./blocks/site/site-layout.astro";
 export { default as StatusPanel } from "./blocks/site/status-panel.astro";
 export { default as SummaryBox } from "./blocks/site/summary-box.astro";
 export { default as TopicChips } from "./blocks/site/topic-chips.astro";
-export type { AboutEssayData, BookStep, BookStepsData, BookTone, Commitment, CommitmentsData, CompanyIcon, ContactDirectData, ContactPerson, ExperienceRole, PersonLink, StackDiscipline } from "./blocks/site/company-types";
-export type { PricingBilling, PricingCell, PricingCompareData, PricingFaqData, PricingGroup, PricingHeroData, PricingTier } from "./blocks/site/pricing-types";
+export type {
+  AboutEssayData,
+  BookStep,
+  BookStepsData,
+  BookTone,
+  Commitment,
+  CommitmentsData,
+  CompanyIcon,
+  ContactDirectData,
+  ContactPerson,
+  ExperienceRole,
+  PersonLink,
+  StackDiscipline,
+} from "./blocks/site/company-types";
+export type {
+  PricingBilling,
+  PricingCell,
+  PricingCompareData,
+  PricingFaqData,
+  PricingGroup,
+  PricingHeroData,
+  PricingTier,
+} from "./blocks/site/pricing-types";
 
 export { default as BlogIndex } from "./blocks/content/blog-index.astro";
 export { default as Checks } from "./blocks/content/checks.astro";
@@ -180,7 +200,20 @@ export { default as ReleaseTimeline } from "./blocks/content/release-timeline.as
 export { default as ReleaseTimelinePage } from "./blocks/content/release-timeline-page.astro";
 export { default as ShareBar } from "./blocks/content/share-bar.astro";
 export { default as TopicCards } from "./blocks/content/topic-cards.astro";
-export type { Channel, ChangeItem, ChangeSpots, PostBlock, PostItem, PostSection, Release, ReleaseLink, ReleasePictureInfo, SpotState, TopicShelf, TopicTone } from "./blocks/content/types.ts";
+export type {
+  Channel,
+  ChangeItem,
+  ChangeSpots,
+  PostBlock,
+  PostItem,
+  PostSection,
+  Release,
+  ReleaseLink,
+  ReleasePictureInfo,
+  SpotState,
+  TopicShelf,
+  TopicTone,
+} from "./blocks/content/types.ts";
 
 export { default as DiagonalHatch } from "./components/diagonal-hatch.astro";
 export { default as DotName } from "./components/dot-name.astro";

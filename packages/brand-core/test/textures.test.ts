@@ -1,83 +1,90 @@
-import { PassThrough } from "node:stream"
-import type { IncomingMessage, ServerResponse } from "node:http"
-import { describe, expect, it } from "vitest"
-import { brandTextures, textureFiles, type BrandVitePlugin } from "../src/vite"
+import { PassThrough } from "node:stream";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { describe, expect, it } from "vitest";
+import { brandTextures, textureFiles, type BrandVitePlugin } from "../src/vite";
 
-type Middleware = (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void) => void
+type Middleware = (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void) => void;
 
-const texture = textureFiles()[0] ?? ""
+const texture = textureFiles()[0] ?? "";
 
 function middlewareOf(plugin: BrandVitePlugin): Middleware {
-  let handler: Middleware | undefined
+  let handler: Middleware | undefined;
   plugin.configureServer?.({
     config: { base: "/", logger: { warn() {} } },
     middlewares: {
       use(use) {
-        handler = use
+        handler = use;
       },
     },
-  })
-  if (!handler) throw new Error("brandTextures registered no middleware")
-  return handler
+  });
+  if (!handler) throw new Error("brandTextures registered no middleware");
+  return handler;
 }
 
-function request(plugin: BrandVitePlugin, url: string): Promise<{ status: number; type: string | undefined; bytes: number; passed: boolean }> {
-  const handle = middlewareOf(plugin)
-  const headers: Record<string, string> = {}
-  const res = Object.assign(new PassThrough(), { statusCode: 200, headers })
+function request(
+  plugin: BrandVitePlugin,
+  url: string,
+): Promise<{ status: number; type: string | undefined; bytes: number; passed: boolean }> {
+  const handle = middlewareOf(plugin);
+  const headers: Record<string, string> = {};
+  const res = Object.assign(new PassThrough(), { statusCode: 200, headers });
   const setHeader = (name: string, value: string) => {
-    res.headers[name.toLowerCase()] = value
-  }
+    res.headers[name.toLowerCase()] = value;
+  };
   return new Promise((resolve) => {
-    let bytes = 0
-    res.on("data", (chunk: Buffer) => (bytes += chunk.length))
-    res.on("end", () => resolve({ status: res.statusCode, type: res.headers["content-type"], bytes, passed: false }))
-    handle({ url } as IncomingMessage, Object.assign(res, { setHeader }) as unknown as ServerResponse, () => resolve({ status: 0, type: undefined, bytes: 0, passed: true }))
-  })
+    let bytes = 0;
+    res.on("data", (chunk: Buffer) => (bytes += chunk.length));
+    res.on("end", () => resolve({ status: res.statusCode, type: res.headers["content-type"], bytes, passed: false }));
+    handle({ url } as IncomingMessage, Object.assign(res, { setHeader }) as unknown as ServerResponse, () =>
+      resolve({ status: 0, type: undefined, bytes: 0, passed: true }),
+    );
+  });
 }
 
 function emitted(plugin: BrandVitePlugin): string[] {
-  const names: string[] = []
+  const names: string[] = [];
   plugin.generateBundle?.call({
     warn() {},
     error(message: string): never {
-      throw new Error(message)
+      throw new Error(message);
     },
     emitFile(file) {
-      names.push(file.fileName)
-      return file.fileName
+      names.push(file.fileName);
+      return file.fileName;
     },
-  })
-  return names
+  });
+  return names;
 }
 
 describe("brandTextures", () => {
   it("has textures to serve", () => {
-    expect(texture).toMatch(/\.webp$/)
-  })
+    expect(texture).toMatch(/\.webp$/);
+  });
 
   it("serves a texture under a custom path in dev", async () => {
-    const plugin = brandTextures({ path: "assets/tex/" })
-    const served = await request(plugin, `/assets/tex/${texture}`)
-    expect(served.status).toBe(200)
-    expect(served.type).toBe("image/webp")
-    expect(served.bytes).toBeGreaterThan(0)
-    expect((await request(plugin, `/_brand/textures/${texture}`)).passed).toBe(true)
-  })
+    const plugin = brandTextures({ path: "assets/tex/" });
+    const served = await request(plugin, `/assets/tex/${texture}`);
+    expect(served.status).toBe(200);
+    expect(served.type).toBe("image/webp");
+    expect(served.bytes).toBeGreaterThan(0);
+    expect((await request(plugin, `/_brand/textures/${texture}`)).passed).toBe(true);
+  });
 
   it("emits textures under a custom path", () => {
-    const names = emitted(brandTextures({ path: "/assets/tex", emit: [texture] }))
-    expect(names).toEqual([`assets/tex/${texture}`])
-  })
+    const names = emitted(brandTextures({ path: "/assets/tex", emit: [texture] }));
+    expect(names).toEqual([`assets/tex/${texture}`]);
+  });
 
   it("defines the custom path for client code", () => {
-    expect(brandTextures({ path: "assets/tex/" }).config?.().define).toEqual({ __BRAND_TEXTURES_PATH__: JSON.stringify("assets/tex/") })
-  })
+    expect(brandTextures({ path: "assets/tex/" }).config?.().define).toEqual({
+      __BRAND_TEXTURES_PATH__: JSON.stringify("assets/tex/"),
+    });
+  });
 
   it("keeps _brand/textures/ when no path is given", async () => {
-    const plugin = brandTextures({ emit: [texture] })
-    expect((await request(plugin, `/_brand/textures/${texture}`)).status).toBe(200)
-    expect((await request(plugin, "/_brand/textures/nope.webp")).status).toBe(404)
-    expect(emitted(plugin)).toEqual([`_brand/textures/${texture}`])
-  })
-})
+    const plugin = brandTextures({ emit: [texture] });
+    expect((await request(plugin, `/_brand/textures/${texture}`)).status).toBe(200);
+    expect((await request(plugin, "/_brand/textures/nope.webp")).status).toBe(404);
+    expect(emitted(plugin)).toEqual([`_brand/textures/${texture}`]);
+  });
+});

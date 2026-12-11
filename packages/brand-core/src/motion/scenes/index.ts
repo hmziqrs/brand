@@ -1,22 +1,26 @@
-import { mountStage, type SceneBuilder, type SceneHandle, type SceneOptions } from "./stage"
+import { mountStage, type SceneBuilder, type SceneHandle, type SceneOptions } from "./stage.ts";
 
 export const sceneLoaders = {
-  lattice: () => import("./lattice").then((m) => m.lattice),
-  network: () => import("./network").then((m) => m.network),
-  layers: () => import("./layers").then((m) => m.layers),
-  helix: () => import("./helix").then((m) => m.helix),
-  tiles: () => import("./tiles").then((m) => m.tiles),
-  thread: () => import("./thread").then((m) => m.thread),
-  blocks: () => import("./blocks").then((m) => m.blocks),
-  coins: () => import("./coins").then((m) => m.coins),
-  emblem: () => import("./emblem").then((m) => m.emblem),
-} as const satisfies Record<string, () => Promise<SceneBuilder>>
+  lattice: () => import("./lattice.ts").then((m) => m.lattice),
+  network: () => import("./network.ts").then((m) => m.network),
+  layers: () => import("./layers.ts").then((m) => m.layers),
+  helix: () => import("./helix.ts").then((m) => m.helix),
+  tiles: () => import("./tiles.ts").then((m) => m.tiles),
+  thread: () => import("./thread.ts").then((m) => m.thread),
+  blocks: () => import("./blocks.ts").then((m) => m.blocks),
+  coins: () => import("./coins.ts").then((m) => m.coins),
+  emblem: () => import("./emblem.ts").then((m) => m.emblem),
+} as const satisfies Record<string, () => Promise<SceneBuilder>>;
 
-export type SceneKind = keyof typeof sceneLoaders
+export type SceneKind = keyof typeof sceneLoaders;
 
-export async function mountScene(host: HTMLElement, kind: SceneKind, options?: SceneOptions): Promise<SceneHandle | null> {
-  const build = await sceneLoaders[kind]()
-  return mountStage(host, build, options)
+export async function mountScene(
+  host: HTMLElement,
+  kind: SceneKind,
+  options?: SceneOptions,
+): Promise<SceneHandle | null> {
+  const build = await sceneLoaders[kind]();
+  return mountStage(host, build, options);
 }
 
-export type { SceneHandle, SceneOptions }
+export type { SceneHandle, SceneOptions };

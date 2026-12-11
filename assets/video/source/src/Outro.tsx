@@ -1,29 +1,37 @@
-import { hmziqSites as family } from "@hmziqrs/brand-core/presets/hmziq"
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion"
+import { hmziqSites as family } from "@hmziqrs/brand-core/presets/hmziq";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
-import { RingsFrame } from "./RingsFrame"
-import { Address, Wordmark } from "./Wordmark"
-import { useFonts } from "./fonts"
-import { ringsStyle } from "./layout"
-import { paint } from "./theme"
+import { RingsFrame } from "./RingsFrame";
+import { Address, Wordmark } from "./Wordmark";
+import { useFonts } from "./fonts";
+import { ringsStyle } from "./layout";
+import { paint } from "./theme";
 
-const out = Easing.bezier(0.16, 1, 0.3, 1)
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const
+const out = Easing.bezier(0.16, 1, 0.3, 1);
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 export function Outro() {
-  useFonts()
-  const frame = useCurrentFrame()
-  const { fps, durationInFrames } = useVideoConfig()
-  const site = family.find((s) => s.id === "hmziq")
-  const name = interpolate(frame, [6, 36], [0, 1], { ...clamp, easing: out })
-  const rise = interpolate(frame, [6, 36], [24, 0], { ...clamp, easing: out })
-  const address = interpolate(frame, [30, 54], [0, 1], { ...clamp, easing: out })
-  const endScreen = frame >= durationInFrames - 5 * fps
+  useFonts();
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const site = family.find((s) => s.id === "hmziq");
+  const name = interpolate(frame, [6, 36], [0, 1], { ...clamp, easing: out });
+  const rise = interpolate(frame, [6, 36], [24, 0], { ...clamp, easing: out });
+  const address = interpolate(frame, [30, 54], [0, 1], { ...clamp, easing: out });
+  const endScreen = frame >= durationInFrames - 5 * fps;
 
   return (
     <AbsoluteFill style={{ background: paint.background }}>
       <RingsFrame seed={site?.id ?? "hmziq"} motion="ripple-turn" style={ringsStyle} />
-      <div style={{ position: "absolute", left: "8%", top: "50%", transform: `translateY(-50%) translateY(${rise}px)`, opacity: name }}>
+      <div
+        style={{
+          position: "absolute",
+          left: "8%",
+          top: "50%",
+          transform: `translateY(-50%) translateY(${rise}px)`,
+          opacity: name,
+        }}
+      >
         <Wordmark name={site?.name ?? "hmziq"} size={120} />
         <div style={{ marginTop: 36, opacity: address }}>
           <Address text={site?.href?.replace("https://", "") ?? "hmziq.rs"} size={40} />
@@ -31,5 +39,5 @@ export function Outro() {
       </div>
       <div data-end-screen={endScreen ? "" : undefined} style={{ display: "none" }} />
     </AbsoluteFill>
-  )
+  );
 }

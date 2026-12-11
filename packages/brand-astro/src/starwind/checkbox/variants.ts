@@ -20,12 +20,17 @@ export const checkbox = tv({
       lg: "size-6",
     },
     variant: {
-      default: "data-checked:bg-foreground data-checked:border-foreground focus-visible:ring-outline/50 focus-visible:border-outline",
-      primary: "data-checked:bg-primary data-checked:border-primary focus-visible:ring-primary/50 focus-visible:border-primary",
-      secondary: "data-checked:bg-secondary data-checked:border-secondary focus-visible:ring-secondary/50 focus-visible:border-secondary",
+      default:
+        "data-checked:bg-foreground data-checked:border-foreground focus-visible:ring-outline/50 focus-visible:border-outline",
+      primary:
+        "data-checked:bg-primary data-checked:border-primary focus-visible:ring-primary/50 focus-visible:border-primary",
+      secondary:
+        "data-checked:bg-secondary data-checked:border-secondary focus-visible:ring-secondary/50 focus-visible:border-secondary",
       info: "data-checked:bg-info data-checked:border-info focus-visible:ring-info/50 focus-visible:border-info",
-      success: "data-checked:bg-success data-checked:border-success focus-visible:ring-success/50 focus-visible:border-success",
-      warning: "data-checked:bg-warning data-checked:border-warning focus-visible:ring-warning/50 focus-visible:border-warning",
+      success:
+        "data-checked:bg-success data-checked:border-success focus-visible:ring-success/50 focus-visible:border-success",
+      warning:
+        "data-checked:bg-warning data-checked:border-warning focus-visible:ring-warning/50 focus-visible:border-warning",
       error: "data-checked:bg-error data-checked:border-error focus-visible:ring-error/50 focus-visible:border-error",
     },
   },
@@ -36,9 +41,7 @@ export const checkbox = tv({
 });
 
 export const checkboxIndicator = tv({
-  base: [
-    "pointer-events-none grid place-content-center p-1 opacity-0 transition-opacity [&>svg]:size-full",
-  ],
+  base: ["pointer-events-none grid place-content-center p-1 opacity-0 transition-opacity [&>svg]:size-full"],
   variants: {
     size: {
       sm: "size-4",

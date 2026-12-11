@@ -2,7 +2,7 @@
   "name": "@hmziqrs/brand-video",
   "version": "0.0.0",
   "private": true,
-  "description": "The hmziq brand's video and motion exports (docs/assets.md, phases 7–8): the intro and outro MP4s, the YouTube thumbnail template and the ring motion loops, drawn from @hmziqrs/brand-core by the frame adapter. Remotion renders them; the free Remotion license covers this repo (an individual's).",
+  "description": "The hmziq brand's video and motion exports: the intro and outro MP4s, the YouTube thumbnail template and the ring motion loops, drawn from @hmziqrs/brand-core by the frame adapter. Remotion renders them; the free Remotion license covers this repo (an individual's).",
   "type": "module",
   "scripts": {
     "studio": "remotion studio",

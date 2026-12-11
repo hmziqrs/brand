@@ -3,7 +3,8 @@ import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { findConfig } from "../../index.ts";
+import { findConfig } from "../config.ts";
+import type { ContrastReport } from "@hmziqrs/brand-core/contrast";
 import type { Command } from "./command.ts";
 
 export const contrastUsage = `Usage: hmziq-brand contrast [options]
@@ -22,16 +23,20 @@ Every palette must set the tokens exported as paletteTokens from @hmziqrs/brand-
 Requires @hmziqrs/brand-core to be installed next to @hmziqrs/brand-check.
 Exit 1 when a pair is below AA, a token is missing, or the themes disagree.`;
 
-type Mode = "dark" | "light";
-type Result = { label: string; min: number; ratio: Record<Mode, number>; pass: boolean; waived?: boolean };
-type Gap = { mode: Mode; tokens: string[] };
-type Report = { results: Result[]; failed: Result[]; parity: string[]; gaps: Gap[]; pass: boolean };
+type Result = ContrastReport["results"][number];
+type Report = ContrastReport;
 type Core = { contrastReport(css: string, options?: { palette?: string; kit?: string }): Report };
 type Exit = { kind: "exit"; code: number; stream: "out" | "err"; text: string };
 type Input = { themes: readonly string[]; format: "text" | "json" };
 
-const stop = (code: number, text: string, stream: "out" | "err" = "err"): Exit => ({ kind: "exit", code, stream, text });
-const isExit = (value: unknown): value is Exit => typeof value === "object" && value !== null && "kind" in value && value.kind === "exit";
+const stop = (code: number, text: string, stream: "out" | "err" = "err"): Exit => ({
+  kind: "exit",
+  code,
+  stream,
+  text,
+});
+const isExit = (value: unknown): value is Exit =>
+  typeof value === "object" && value !== null && "kind" in value && value.kind === "exit";
 
 function parseCli(argv: string[]) {
   return parseArgs({
@@ -62,7 +67,7 @@ async function loadCore(): Promise<Core | Exit> {
   try {
     return await import("@hmziqrs/brand-core/contrast");
   } catch (error) {
-    const code = (error as { code?: string }).code;
+    const code = typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
     if (code === "ERR_MODULE_NOT_FOUND" || code === "MODULE_NOT_FOUND") {
       return stop(2, "The contrast command needs @hmziqrs/brand-core: bun add @hmziqrs/brand-core");
     }
@@ -93,7 +98,8 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
     return stop(2, `${error instanceof Error ? error.message : String(error)}\n${contrastUsage}`);
   }
   if (parsed.values.help) return stop(0, contrastUsage, "out");
-  if (parsed.positionals.length > 0) return stop(2, `Unexpected path ${parsed.positionals.join(", ")}. Pass palettes with --theme.\n${contrastUsage}`);
+  if (parsed.positionals.length > 0)
+    return stop(2, `Unexpected path ${parsed.positionals.join(", ")}. Pass palettes with --theme.\n${contrastUsage}`);
   const format = parsed.values.format;
   if (format !== "text" && format !== "json") return stop(2, "--format must be text or json");
   if (parsed.values.theme !== undefined && parsed.values.theme.length > 0) {
@@ -105,7 +111,12 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
   } catch (error) {
     return stop(2, error instanceof Error ? error.message : String(error));
   }
-  const configured = loaded?.config.theme === undefined ? [] : typeof loaded.config.theme === "string" ? [loaded.config.theme] : loaded.config.theme;
+  const configured =
+    loaded?.config.theme === undefined
+      ? []
+      : typeof loaded.config.theme === "string"
+        ? [loaded.config.theme]
+        : loaded.config.theme;
   return { themes: configured.map((file) => resolve(loaded?.dir ?? cwd, file)), format };
 }
 
@@ -113,7 +124,7 @@ const belowMin = (result: Result): boolean => result.ratio.dark < result.min || 
 
 function markOf(result: Result): string {
   if (!result.pass) return "FAIL";
-  return result.waived === true && belowMin(result) ? "waived" : "ok";
+  return result.waived && belowMin(result) ? "waived" : "ok";
 }
 
 function printText(input: Input, report: Report): number {
@@ -121,13 +132,21 @@ function printText(input: Input, report: Report): number {
   const width = Math.max(4, ...marks.map((mark) => mark.length));
   for (const [index, result] of report.results.entries()) {
     const mark = (marks[index] ?? "").padEnd(width);
-    console.log(`${mark} ${result.label.padEnd(38)} dark ${result.ratio.dark.toFixed(1).padStart(4)}  light ${result.ratio.light.toFixed(1).padStart(4)}  (min ${result.min})`);
+    console.log(
+      `${mark} ${result.label.padEnd(38)} dark ${result.ratio.dark.toFixed(1).padStart(4)}  light ${result.ratio.light.toFixed(1).padStart(4)}  (min ${result.min})`,
+    );
   }
   for (const gap of report.gaps) console.error(`missing ${gap.mode}: ${gap.tokens.join(", ")}`);
   for (const problem of report.parity) console.error(`parity  ${problem}`);
   if (!report.pass) {
-    const counts = [report.failed.length > 0 ? `${report.failed.length} pair(s) below AA` : "", report.gaps.length > 0 ? "missing palette tokens" : "", report.parity.length > 0 ? "theme parity" : ""].filter(Boolean);
-    console.error(`\nContrast failed: ${counts.join(", ")}. Themes: ${input.themes.length > 0 ? input.themes.join(", ") : "hmziq palette"}.`);
+    const counts = [
+      report.failed.length > 0 ? `${report.failed.length} pair(s) below AA` : "",
+      report.gaps.length > 0 ? "missing palette tokens" : "",
+      report.parity.length > 0 ? "theme parity" : "",
+    ].filter(Boolean);
+    console.error(
+      `\nContrast failed: ${counts.join(", ")}. Themes: ${input.themes.length > 0 ? input.themes.join(", ") : "hmziq palette"}.`,
+    );
     return 1;
   }
   console.log(`\nAll ${report.results.length} pairs pass AA in dark and light.`);
@@ -156,18 +175,24 @@ async function runContrast(argv: string[], cwd: string): Promise<number> {
     console.error(palette.text);
     return palette.code;
   }
-  const css = `${Array.isArray(palette) ? palette.join("\n") : palette}\n${system}`;
+  const paletteCss = Array.isArray(palette) ? palette.join("\n") : palette;
+  const css = `${paletteCss}\n${system}`;
   const kit = optionalCss("@hmziqrs/brand-astro/styles/kit.css", cwd);
   let report: Report;
   try {
-    const paletteCss = Array.isArray(palette) ? palette.join("\n") : palette;
     report = core.contrastReport(css, kit === undefined ? { palette: paletteCss } : { palette: paletteCss, kit });
   } catch (error) {
     console.error(`The theme could not be measured: ${error instanceof Error ? error.message : String(error)}`);
     return 2;
   }
   if (input.format === "json") {
-    console.log(JSON.stringify({ pass: report.pass, themes: input.themes, results: report.results, gaps: report.gaps, parity: report.parity }, null, 2));
+    console.log(
+      JSON.stringify(
+        { pass: report.pass, themes: input.themes, results: report.results, gaps: report.gaps, parity: report.parity },
+        null,
+        2,
+      ),
+    );
     return report.pass ? 0 : 1;
   }
   return printText(input, report);

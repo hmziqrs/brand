@@ -5,15 +5,7 @@ import CardDescription from "./CardDescription.astro";
 import CardFooter from "./CardFooter.astro";
 import CardHeader from "./CardHeader.astro";
 import CardTitle from "./CardTitle.astro";
-import {
-  card,
-  cardAction,
-  cardContent,
-  cardDescription,
-  cardFooter,
-  cardHeader,
-  cardTitle,
-} from "./variants";
+import { card, cardAction, cardContent, cardDescription, cardFooter, cardHeader, cardTitle } from "./variants";
 
 const CardVariants = {
   card,
@@ -35,15 +27,6 @@ const CardParts = {
   Action: CardAction,
 };
 
-export {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  CardVariants,
-};
+export { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, CardVariants };
 
 export default CardParts;

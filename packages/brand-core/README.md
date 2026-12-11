@@ -24,28 +24,28 @@ can fetch the same file from `/theme.css` on the brand's Pages site (published b
 
 ## What a site uses most
 
-| Export | What |
-| --- | --- |
-| `/site` | `defineSite(input)`: one site config per site (identity, nav, footer, socials, author, family, strings, credit, preset, newsletter, feeds, share images, icons, theme) and the helpers on it: `link`, `isCurrent`, `isExternal`, `topicTone`, `date`, `handle`; `mergeSite`, `familyMaterial` |
-| `/strings` | `KitStrings`, the English defaults `kitStrings`, `resolveStrings`, `fill`: every word the kit's pieces write on their own |
-| `/credit` | The kit's credit line: `CREDIT_LABEL`, `KIT_URL`, `resolveCredit` |
-| `/presets/hmziq` | The kit maker's identity as an opt-in preset: `hmziq`, `hmziqSites`, `hmziqMaterial`. Only for hmziq's own sites |
-| `/vocabulary` | The types every piece speaks: `Picture`, `Link`, `NavItem`, `NavCta`, `FooterColumn`, `Social`, `Author`, `Newsletter`, `PostItem`, `TocItem`, `Channel`, `Width`, `Layout`, `Side`, `HeadingLevel`, `CategoryTone` |
-| `/recipes` | Class strings: `type` (display, title, headline, section, band, item, lede, body, small, label, number), `focusRing`, `measure`, `rail`, `iconSize` |
-| `/social` | The social registry: `socialPlatforms`, `platformOf`, `socialIcon`, `socialLabel`, `shareHref`, `shareOrder` |
-| `/theme` | The theme runtime: `themeInitScript`, `getTheme`, `setTheme`, `toggleTheme`, `onThemeChange` |
-| `/page` | The page lifecycle: `onPage(setup)` and `mountEach(selector, mount)` |
-| `/paths` | `joinBase`, `stripBase`, `absoluteUrl` |
-| `/head` | `headTags(page, site, ctx)`: every head tag on one origin |
-| `/structured-data` | JSON-LD: `webSite`, `blog`, `blogPosting` (with `isPartOf`), `collectionPage`, `breadcrumbList`, `person`, `organization`, `serializeJsonLd` |
-| `/tokens` | The theme precomputed for code that can't read CSS (Workers, React Native, email, OG renderers): `light` and `dark` colors as `hex`, `rgb`, `oklch`, `alpha` and `solid` (flattened over the background), `cssVars` (a token map the social renderers take), `radii`, `fontWeights`, `fontStacks`, `fonts` and `fontFiles()` |
-| `/email` | Email-safe inline styles (`emailTokens`, `emailStyles`, `emailFonts`), `emailButton` and `renderEmailShell({ subject, siteName, siteUrl, unsubscribeUrl, bodyHtml, preheader? })`. No Node or DOM: runs in Workers and browsers |
-| `/icon-pack` | `iconPackFiles`, `webManifest` |
-| `/icons/<id>/*` | The rendered icon pack for each site in the hmziq preset (served only to sites using it) |
-| `/consent` | `readConsent`, `writeConsent`, `onConsent` |
-| `/format` | `formatDate`, `isoDate` |
-| `/vite` | `brandSite()` (serves `virtual:hmziq/site`) and `brandTextures()` for sites without the Astro integration |
-| `/prose.css` | The long-text styles under `[data-slot=prose]` |
+| Export             | What                                                                                                                                                                                                                                                                                                                         |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/site`            | `defineSite(input)`: one site config per site (identity, nav, footer, socials, author, family, strings, credit, preset, newsletter, feeds, share images, icons, theme) and the helpers on it: `link`, `isCurrent`, `isExternal`, `topicTone`, `date`, `handle`; `mergeSite`, `familyMaterial`                                |
+| `/strings`         | `KitStrings`, the English defaults `kitStrings`, `resolveStrings`, `fill`: every word the kit's pieces write on their own                                                                                                                                                                                                    |
+| `/credit`          | The kit's credit line: `CREDIT_LABEL`, `KIT_URL`, `resolveCredit`                                                                                                                                                                                                                                                            |
+| `/presets/hmziq`   | The kit maker's identity as an opt-in preset: `hmziq`, `hmziqSites`, `hmziqMaterial`. Only for hmziq's own sites                                                                                                                                                                                                             |
+| `/vocabulary`      | The types every piece speaks: `Picture`, `Link`, `NavItem`, `NavCta`, `FooterColumn`, `Social`, `Author`, `Newsletter`, `PostItem`, `TocItem`, `Channel`, `Width`, `Layout`, `Side`, `HeadingLevel`, `CategoryTone`                                                                                                          |
+| `/recipes`         | Class strings: `type` (display, title, headline, section, band, item, lede, body, small, label, number), `focusRing`, `measure`, `rail`, `iconSize`                                                                                                                                                                          |
+| `/social`          | The social registry: `socialPlatforms`, `platformOf`, `socialIcon`, `socialLabel`, `shareHref`, `shareOrder`                                                                                                                                                                                                                 |
+| `/theme`           | The theme runtime: `themeInitScript`, `getTheme`, `setTheme`, `toggleTheme`, `onThemeChange`                                                                                                                                                                                                                                 |
+| `/page`            | The page lifecycle: `onPage(setup)` and `mountEach(selector, mount)`                                                                                                                                                                                                                                                         |
+| `/paths`           | `joinBase`, `stripBase`, `absoluteUrl`                                                                                                                                                                                                                                                                                       |
+| `/head`            | `headTags(page, site, ctx)`: every head tag on one origin                                                                                                                                                                                                                                                                    |
+| `/structured-data` | JSON-LD: `webSite`, `blog`, `blogPosting` (with `isPartOf`), `collectionPage`, `breadcrumbList`, `person`, `organization`, `serializeJsonLd`                                                                                                                                                                                 |
+| `/tokens`          | The theme precomputed for code that can't read CSS (Workers, React Native, email, OG renderers): `light` and `dark` colors as `hex`, `rgb`, `oklch`, `alpha` and `solid` (flattened over the background), `cssVars` (a token map the social renderers take), `radii`, `fontWeights`, `fontStacks`, `fonts` and `fontFiles()` |
+| `/email`           | Email-safe inline styles (`emailTokens`, `emailStyles`, `emailFonts`), `emailButton` and `renderEmailShell({ subject, siteName, siteUrl, unsubscribeUrl, bodyHtml, preheader? })`. No Node or DOM: runs in Workers and browsers                                                                                              |
+| `/icon-pack`       | `iconPackFiles`, `webManifest`                                                                                                                                                                                                                                                                                               |
+| `/icons/<id>/*`    | The rendered icon pack for each site in the hmziq preset (served only to sites using it)                                                                                                                                                                                                                                     |
+| `/consent`         | `readConsent`, `writeConsent`, `onConsent`                                                                                                                                                                                                                                                                                   |
+| `/format`          | `formatDate`, `isoDate`                                                                                                                                                                                                                                                                                                      |
+| `/vite`            | `brandSite()` (serves `virtual:hmziq/site`) and `brandTextures()` for sites without the Astro integration                                                                                                                                                                                                                    |
+| `/prose.css`       | The long-text styles under `[data-slot=prose]`                                                                                                                                                                                                                                                                               |
 
 Every module has its own export; there is no barrel. The full list is the
 `exports` map in `package.json`.
@@ -54,21 +54,21 @@ Every module has its own export; there is no barrel. The full list is the
 
 The package root holds the stylesheets a kit or a site imports by file name.
 
-| File | What it holds | Imported by |
-| --- | --- | --- |
-| `theme.css` | `palette.css` and `system.css` in one import: the tokens every site shares. Tokens only | The Astro kit (`src/styles/index.css`), the Svelte kit (`src/app.css`), both site heads (as text), the svelte-app boilerplate |
-| `palette.css` | The hmziq palette's values for every token in `paletteTokens` | `theme.css`, `SiteHead` as its default palette |
-| `system.css` | The semantic mapping: colors as CSS variables for light and dark, mapped to Tailwind utilities | `theme.css`, sites using their own palette |
-| `rings.css` | Movement for `data-move` rings in an SVG; `data-paused` and reduced motion stop it | Both kits' `rings` and `corner-rings` components |
-| `logo.css` | Movement for a Wordmark or Mark with a look (`data-look`); the brand's own logo never moves | Both kits' `mark` and `wordmark` components |
-| `book.css` | The closed 3D book (`data-slot="book"`), its faces and edges | Both kits' `book` components |
-| `glass.css` | The frosted surface (`data-slot="glass"`) and its frost, smoke, tint and clear looks | Both kits' `glass` components |
-| `materials.css` | Metal drawn into shapes: a floor under the material keeps dark or light patches readable (`data-material-sheet`) | Both kits' `live-widget` components |
-| `resolve-title.css` | Letters of a resolve title (`data-slot="resolve-title"`) resolving in from a blur | Both kits' `resolve-title` components |
-| `live.css` | The rolling number digits (`data-slot="rolling-number"`) | The Astro kit's `live-number` only |
-| `live-carousel.css` | The live bento card (`data-slot="live-bento-card"`) | Both kits' `live-bento-card` components |
-| `material-text.css` | Text set in a material (`data-slot="material-text"`) | Both kits' `material-text` components |
-| `prose.css` | Long-form text under `[data-slot="prose"]`, in the post, page and compact sizes | Both kits' `prose` blocks |
+| File                | What it holds                                                                                                    | Imported by                                                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `theme.css`         | `palette.css` and `system.css` in one import: the tokens every site shares. Tokens only                          | The Astro kit (`src/styles/index.css`), the Svelte kit (`src/app.css`), both site heads (as text), the svelte-app boilerplate |
+| `palette.css`       | The hmziq palette's values for every token in `paletteTokens`                                                    | `theme.css`, `SiteHead` as its default palette                                                                                |
+| `system.css`        | The semantic mapping: colors as CSS variables for light and dark, mapped to Tailwind utilities                   | `theme.css`, sites using their own palette                                                                                    |
+| `rings.css`         | Movement for `data-move` rings in an SVG; `data-paused` and reduced motion stop it                               | Both kits' `rings` and `corner-rings` components                                                                              |
+| `logo.css`          | Movement for a Wordmark or Mark with a look (`data-look`); the brand's own logo never moves                      | Both kits' `mark` and `wordmark` components                                                                                   |
+| `book.css`          | The closed 3D book (`data-slot="book"`), its faces and edges                                                     | Both kits' `book` components                                                                                                  |
+| `glass.css`         | The frosted surface (`data-slot="glass"`) and its frost, smoke, tint and clear looks                             | Both kits' `glass` components                                                                                                 |
+| `materials.css`     | Metal drawn into shapes: a floor under the material keeps dark or light patches readable (`data-material-sheet`) | Both kits' `live-widget` components                                                                                           |
+| `resolve-title.css` | Letters of a resolve title (`data-slot="resolve-title"`) resolving in from a blur                                | Both kits' `resolve-title` components                                                                                         |
+| `live.css`          | The rolling number digits (`data-slot="rolling-number"`)                                                         | The Astro kit's `live-number` only                                                                                            |
+| `live-carousel.css` | The live bento card (`data-slot="live-bento-card"`)                                                              | Both kits' `live-bento-card` components                                                                                       |
+| `material-text.css` | Text set in a material (`data-slot="material-text"`)                                                             | Both kits' `material-text` components                                                                                         |
+| `prose.css`         | Long-form text under `[data-slot="prose"]`, in the post, page and compact sizes                                  | Both kits' `prose` blocks                                                                                                     |
 
 `live-carousel-scenes.js` is a Vite-only module: it imports its pictures as `./live-media/*.png?url`, which only Vite resolves.
 

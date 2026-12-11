@@ -38,7 +38,8 @@
     "src",
     "integration",
     "dist/integration",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "sideEffects": [
     "**/*.css",

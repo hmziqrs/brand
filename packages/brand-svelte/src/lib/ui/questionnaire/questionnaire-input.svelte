@@ -11,6 +11,7 @@
 		defaultValue,
 		disabled = false,
 		onchange,
+		oninput,
 		type = "text",
 		value,
 		...restProps
@@ -68,12 +69,22 @@
 		});
 	});
 
+	function syncUncontrolled(currentValue: string) {
+		if (controlled) return;
+		uncontrolledFilled = currentValue.trim().length > 0;
+		item.setAnswerSelectionFromInteraction(id, uncontrolledFilled);
+	}
+
+	function handleInput(event: Event & { currentTarget: HTMLInputElement }) {
+		oninput?.(event);
+		if (event.defaultPrevented) return;
+		syncUncontrolled(event.currentTarget.value);
+	}
+
 	function handleChange(event: Event & { currentTarget: HTMLInputElement }) {
 		onchange?.(event);
 		if (event.defaultPrevented) return;
-		if (controlled) return;
-		uncontrolledFilled = event.currentTarget.value.trim().length > 0;
-		item.setAnswerSelectionFromInteraction(id, uncontrolledFilled);
+		syncUncontrolled(event.currentTarget.value);
 	}
 </script>
 
@@ -92,11 +103,12 @@
 		)}
 		aria-invalid={item.invalid || undefined}
 		aria-keyshortcuts={ariaKeyShortcuts(null, !isDisabled && filled && selected)}
-		{...(controlled ? { value } : { defaultValue })}
+		{...(controlled ? { value } : defaultValue != null ? { value: defaultValue } : {})}
 		disabled={isDisabled}
 		form={selected ? undefined : ""}
 		id={id}
 		name={selected ? item.name : undefined}
+		oninput={handleInput}
 		onchange={handleChange}
 		{type}
 		{...restProps}

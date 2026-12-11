@@ -41,7 +41,10 @@
 
 	$effect(() => {
 		const key = storageKey;
-		if (readConsent(key) !== null) return;
+		if (readConsent(key) !== null) {
+			shown = false;
+			return;
+		}
 		shown = true;
 		const hide = () => {
 			if (readConsent(key) !== null) shown = false;

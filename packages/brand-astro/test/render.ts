@@ -15,8 +15,18 @@ export type Renderer = { render(path: string, options?: RenderOptions): Promise<
 export async function startRenderer(): Promise<Renderer> {
   const kitRequire = createRequire(join(kitRoot, "package.json"));
   const vite = (await import(createRequire(kitRequire.resolve("astro/package.json")).resolve("vite"))) as Vite;
-  const config = (await getViteConfig({ logLevel: "silent" }, { root: kitRoot, logLevel: "silent", integrations: [brand({ check: false })] })({ command: "serve", mode: "test" })) as Record<string, unknown>;
-  const server = await vite.createServer({ ...config, configFile: false, logLevel: "silent", optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: "custom" });
+  const config = (await getViteConfig(
+    { logLevel: "silent" },
+    { root: kitRoot, logLevel: "silent", integrations: [brand({ check: false })] },
+  )({ command: "serve", mode: "test" })) as Record<string, unknown>;
+  const server = await vite.createServer({
+    ...config,
+    configFile: false,
+    logLevel: "silent",
+    optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+    appType: "custom",
+  });
   const container = await experimental_AstroContainer.create();
   return {
     async render(path, { props = {}, slots = {}, locals = {} } = {}) {

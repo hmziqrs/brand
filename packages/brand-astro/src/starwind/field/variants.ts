@@ -82,10 +82,7 @@ export const fieldLabel = tv({
 });
 
 export const fieldLegend = tv({
-  base: [
-    "text-foreground font-medium",
-    "data-disabled:cursor-not-allowed data-disabled:opacity-70",
-  ],
+  base: ["text-foreground font-medium", "data-disabled:cursor-not-allowed data-disabled:opacity-70"],
   variants: {
     variant: {
       label: "text-sm leading-none",
@@ -98,17 +95,11 @@ export const fieldLegend = tv({
 });
 
 export const fieldSeparator = tv({
-  base: [
-    "relative -my-2 h-5 text-sm",
-    "group-data-[variant=outline]/field-group:-mb-2",
-  ],
+  base: ["relative -my-2 h-5 text-sm", "group-data-[variant=outline]/field-group:-mb-2"],
 });
 
 export const fieldSeparatorContent = tv({
-  base: [
-    "bg-background text-muted-foreground",
-    "relative mx-auto block w-fit px-2",
-  ],
+  base: ["bg-background text-muted-foreground", "relative mx-auto block w-fit px-2"],
 });
 
 export const fieldSet = tv({

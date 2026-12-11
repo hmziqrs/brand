@@ -33,7 +33,6 @@
 		class: className,
 	}: PostHeaderProps & { class?: string } = $props();
 
-	const join = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(" ");
 	const lede = $derived(ledeProp ?? summary);
 	const width = $derived(widthProp ?? layout ?? "narrow");
 	const wide = $derived(width === "wide");
@@ -51,6 +50,7 @@
 		if (!el) return;
 		const root = document.documentElement;
 		let frame = 0;
+		let prevReached: boolean | undefined;
 		let pinned: boolean | undefined;
 		const update = () => {
 			frame = 0;
@@ -58,7 +58,10 @@
 			const top = el.getBoundingClientRect().top;
 			const nextReached = top <= offset + 1;
 			const nextPinned = nextReached && top >= offset - 1;
-			if (nextReached !== reached) reached = nextReached;
+			if (nextReached !== prevReached) {
+				prevReached = nextReached;
+				reached = nextReached;
+			}
 			if (nextPinned !== pinned) root.toggleAttribute("data-post-band-pinned", (pinned = nextPinned));
 		};
 		const schedule = () => {
@@ -80,8 +83,8 @@
 	<Container size={wide ? "wide" : "narrow"}>
 		<div class={cn(rail && recipes.rail)}>
 			<div class={cn("flex min-w-0 flex-col", rail && "lg:col-start-2")}>
-				<h1 class={join(recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]")}>{title}</h1>
-				{#if lede}<p class={join("mt-6", recipes.type.lede, wide && !rail && "max-w-[62ch]")}>{lede}</p>{/if}
+				<h1 class={cn(recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]")}>{title}</h1>
+				{#if lede}<p class={cn("mt-6", recipes.type.lede, wide && !rail && "max-w-[62ch]")}>{lede}</p>{/if}
 				<PostMeta post={meta} {topicHref} class="mt-6" />
 				{#if author || tags.length > 0}
 					<div class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
@@ -159,9 +162,6 @@
 		z-index: 20;
 		height: var(--cover-h);
 		background-color: var(--background);
-	}
-
-	[data-slot="post-cover"][data-cover-mode="band"] {
 		overflow: clip;
 		transition: background-color 200ms ease-out;
 	}

@@ -9,7 +9,11 @@ export function iconResponse(name: string): Response {
   const headers = { "Content-Type": iconContentType(name) };
   const body = readFileSync(join(dir, name));
   if (name === "site.webmanifest") {
-    const text = webManifest(body.toString("utf8"), { name: site.name, shortName: site.shortName, base: import.meta.env.BASE_URL });
+    const text = webManifest(body.toString("utf8"), {
+      name: site.name,
+      shortName: site.shortName,
+      base: import.meta.env.BASE_URL,
+    });
     return new Response(text, { headers });
   }
   return new Response(body, { headers });

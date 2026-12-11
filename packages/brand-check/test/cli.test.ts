@@ -1,5 +1,14 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -65,7 +74,11 @@ describe("presets", () => {
   test("type-aware rules live only in the type-aware preset", () => {
     const baseRules = Object.keys(base.rules ?? {});
     const aware = Object.keys(typeAware.rules ?? {});
-    for (const rule of ["typescript/no-floating-promises", "typescript/await-thenable", "typescript/switch-exhaustiveness-check"]) {
+    for (const rule of [
+      "typescript/no-floating-promises",
+      "typescript/await-thenable",
+      "typescript/switch-exhaustiveness-check",
+    ]) {
       expect(baseRules).not.toContain(rule);
       expect(aware).toContain(rule);
     }
@@ -78,7 +91,9 @@ describe("presets", () => {
   });
 
   test("the strict tsconfig carries only strictness flags", () => {
-    const strict = JSON.parse(read(packageRoot, "tsconfig.strict.json")) as { compilerOptions: Record<string, unknown> };
+    const strict = JSON.parse(read(packageRoot, "tsconfig.strict.json")) as {
+      compilerOptions: Record<string, unknown>;
+    };
     expect(Object.keys(strict.compilerOptions).sort()).toEqual([
       "noFallthroughCasesInSwitch",
       "noImplicitReturns",
@@ -97,7 +112,15 @@ describe("presets", () => {
     expect(oxfmt.semi).toBe(true);
     expect(oxfmt.printWidth).toBe(120);
     expect(oxfmt.trailingComma).toBe("all");
-    expect(oxfmt.ignorePatterns).toEqual(["**/dist/**", "**/.astro/**", "**/.expo/**", "**/.turbo/**", "**/.wrangler/**"]);
+    expect(oxfmt.ignorePatterns).toEqual([
+      "**/dist/**",
+      "**/.astro/**",
+      "**/.svelte-kit/**",
+      "**/storybook-static/**",
+      "**/.expo/**",
+      "**/.turbo/**",
+      "**/.wrangler/**",
+    ]);
   });
 });
 
@@ -155,8 +178,12 @@ describe("init", () => {
   test("--hook writes a PostToolUse hook", () => {
     const dir = fixture();
     expect(run(dir, ["init", "--non-ui", "--hook"]).status).toBe(0);
-    const settings = JSON.parse(read(dir, ".claude/settings.json")) as { hooks: { PostToolUse: Array<{ hooks: Array<{ command: string }> }> } };
-    expect(settings.hooks.PostToolUse[0]?.hooks[0]?.command).toBe('cd "$CLAUDE_PROJECT_DIR" && ./node_modules/.bin/hmziq-brand hook');
+    const settings = JSON.parse(read(dir, ".claude/settings.json")) as {
+      hooks: { PostToolUse: Array<{ hooks: Array<{ command: string }> }> };
+    };
+    expect(settings.hooks.PostToolUse[0]?.hooks[0]?.command).toBe(
+      'cd "$CLAUDE_PROJECT_DIR" && ./node_modules/.bin/hmziq-brand hook',
+    );
   });
 
   test("uses JavaScript configs without type stripping", () => {
@@ -225,13 +252,20 @@ describe("lint", () => {
       'import { defineConfig } from "oxlint";\nimport base from "@hmziqrs/brand-check/oxlint";\n\nexport default defineConfig({ extends: [base] });\n',
     );
     write(dir, "src/bad.ts", "export const value: any = 1;\n");
-    const result = Bun.spawnSync([process.execPath, join(dir, "node_modules/oxlint/bin/oxlint"), "src/bad.ts"], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+    const result = Bun.spawnSync([process.execPath, join(dir, "node_modules/oxlint/bin/oxlint"), "src/bad.ts"], {
+      cwd: dir,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
     expect(result.exitCode).toBe(1);
     expect(`${result.stdout.toString()}${result.stderr.toString()}`).toContain("no-explicit-any");
   });
 
   test("adds the type-aware preset only when oxlint-tsgolint is installed", async () => {
-    for (const [links, aware] of [[["brand-check", "oxlint"], false], [["brand-check", "oxlint", "oxlint-tsgolint"], true]] as const) {
+    for (const [links, aware] of [
+      [["brand-check", "oxlint"], false],
+      [["brand-check", "oxlint", "oxlint-tsgolint"], true],
+    ] as const) {
       const dir = fixture(links);
       const setup = await prepareLint(["src"], dir);
       if (typeof setup === "string") throw new Error(setup);
@@ -277,7 +311,11 @@ describe("lint", () => {
 
   test("wraps a consumer config with only the presets it does not extend", async () => {
     const dir = fixture(["brand-check", "oxlint", "oxlint-tsgolint"]);
-    write(dir, "oxlint.config.mjs", 'import base from "@hmziqrs/brand-check/oxlint";\n\nexport default { extends: [{ extends: [base] }] };\n');
+    write(
+      dir,
+      "oxlint.config.mjs",
+      'import base from "@hmziqrs/brand-check/oxlint";\n\nexport default { extends: [{ extends: [base] }] };\n',
+    );
     const setup = await prepareLint(["src"], dir);
     if (typeof setup === "string") throw new Error(setup);
     const source = read(dir, basename(setup.args[setup.args.indexOf("-c") + 1] ?? ""));
@@ -378,7 +416,11 @@ describe("fmt", () => {
   });
 
   test("mergeFmtConfig layers local keys and unions ignorePatterns", () => {
-    const merged = mergeFmtConfig({ printWidth: 120, semi: true, ignorePatterns: ["**/dist/**"] }, { semi: false, ignorePatterns: ["gen/**", "**/dist/**"] }, ["tmp.json"]);
+    const merged = mergeFmtConfig(
+      { printWidth: 120, semi: true, ignorePatterns: ["**/dist/**"] },
+      { semi: false, ignorePatterns: ["gen/**", "**/dist/**"] },
+      ["tmp.json"],
+    );
     expect(merged).toEqual({ printWidth: 120, semi: false, ignorePatterns: ["**/dist/**", "gen/**", "tmp.json"] });
   });
 
@@ -391,11 +433,16 @@ describe("fmt", () => {
 });
 
 describe("an interrupted run", () => {
-  const tempConfigs = (dir: string): string[] => readdirSync(dir).filter((name: string) => name.startsWith(".hmziq-brand-"));
+  const tempConfigs = (dir: string): string[] =>
+    readdirSync(dir).filter((name: string) => name.startsWith(".hmziq-brand-"));
 
   function slowTool(name: "oxfmt" | "oxlint"): string {
     const dir = fixture(["brand-check"]);
-    write(dir, `node_modules/${name}/package.json`, JSON.stringify({ name, version: "0.0.0", bin: { [name]: `bin/${name}.js` } }));
+    write(
+      dir,
+      `node_modules/${name}/package.json`,
+      JSON.stringify({ name, version: "0.0.0", bin: { [name]: `bin/${name}.js` } }),
+    );
     write(dir, `node_modules/${name}/bin/${name}.js`, "setTimeout(() => {}, 30000);\n");
     return dir;
   }
@@ -412,7 +459,11 @@ describe("an interrupted run", () => {
   }
 
   for (const command of ["fmt", "lint"] as const) {
-    for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]] as const) {
+    for (const [signal, code] of [
+      ["SIGINT", 130],
+      ["SIGTERM", 143],
+      ["SIGHUP", 129],
+    ] as const) {
       test(`${command} leaves no temp config in the project root after ${signal}`, async () => {
         const result = await interrupt(command, signal);
         expect(result.during).toHaveLength(1);

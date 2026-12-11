@@ -4,7 +4,7 @@ Every file here is generated (`bun run render-assets --only social`). Uploads ar
 
 ## The accounts
 
-The lab's oxlabs contact page records the personal accounts: GitHub `hmziqrs`, X `@hmziqrs`, LinkedIn `in/hmziqrs`.
+Personal accounts: GitHub `hmziqrs`, X `@hmziqrs`, LinkedIn `in/hmziqrs`.
 
 | Account | Photo | Cover |
 | --- | --- | --- |
@@ -14,15 +14,18 @@ The lab's oxlabs contact page records the personal accounts: GitHub `hmziqrs`, X
 
 ## GitHub repo previews
 
+Upload each PNG manually in GitHub under **Repository → Settings → General → Social preview → Edit → Upload an image** (GitHub has no REST/GraphQL API to set repository social previews).
+
 | Repo | File |
 | --- | --- |
+| `hmziqrs/brand` | `github/brand-1280x640.png` |
 | `hmziqrs/claude-multi` | `github/claude-multi-1280x640.png` |
 
 No preview exists for freeoxide, gpui-starter, gpui-query yet; each renders and uploads the day its repository name is confirmed. Files are PNG under 1 MB, as GitHub asks.
 
 ## Site cards
 
-Each site's cards go live when that site serves its own head (the plan's rule); until then they stay files here.
+Each site's cards go live when that site serves its own head; until then they stay files here.
 
 | Site | og:image | X card |
 | --- | --- | --- |
@@ -37,11 +40,11 @@ Each site's cards go live when that site serves its own head (the plan's rule); 
 
 ## Blog covers
 
-`blog/cover-sample-1200x675.png` and `blog/og-sample-1200x630.png` prove the cover template (`assets/social/source/post-cover.ts`); real covers render per post from its title and date. The existing blog photo stays, as the plan decided.
+`blog/cover-sample-1200x675.png`, `blog/og-sample-1200x630.png`, `blog/og-sample-rings-1200x630.png`, and `blog/og-sample-page-1200x630.png` prove the cover templates (`assets/social/source/post-cover.ts`); real covers render per post from its title and date.
 
 ## YouTube
 
-`youtube/thumbnail-sample-3840x2160.png` proves the 16:9 thumbnail template (`assets/social/source/thumbnail.ts`); real thumbnails render per video from its title. Nothing uploads until the channel is confirmed (the plan's decision table).
+`youtube/thumbnail-sample-3840x2160.png` proves the 16:9 thumbnail template (`assets/social/source/thumbnail.ts`); real thumbnails render per video from its title. Nothing uploads until the channel is confirmed.
 
 ## Avatars
 

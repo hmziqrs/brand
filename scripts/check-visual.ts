@@ -12,14 +12,19 @@ type Shot = { image: PNG; boxes: Record<string, Box> };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(root, "compare/visual");
-const fixtures: Record<string, Fixture> = JSON.parse(readFileSync(join(root, "packages/brand-roster/markup-fixtures.json"), "utf8")).fixtures;
+const fixtures: Record<string, Fixture> = JSON.parse(
+  readFileSync(join(root, "packages/brand-roster/markup-fixtures.json"), "utf8"),
+).fixtures;
 
 const SVELTE = process.env.SVELTE_URL ?? "http://localhost:5173";
 const ASTRO = process.env.ASTRO_URL ?? "http://localhost:4322";
 const themes: Theme[] = ["light", "dark"];
 const widths = [360, 768, 1024, 1280];
 const THRESHOLD = 0.2;
-const MAX_RATIO = Number(process.env.VISUAL_MAX_RATIO ?? 0.02);
+const parsedRatio = Number(process.env.VISUAL_MAX_RATIO ?? 0.02);
+if (!Number.isFinite(parsedRatio) || parsedRatio < 0)
+  throw new Error(`Invalid VISUAL_MAX_RATIO: ${process.env.VISUAL_MAX_RATIO}`);
+const MAX_RATIO = parsedRatio;
 
 const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
@@ -36,7 +41,11 @@ const names = process.argv.slice(2).map((arg) => {
   }
   return name;
 });
-const subjects = names.length ? names : Object.entries(fixtures).filter(([, fixture]) => !fixture.skip && fixture.visual !== false).map(([name]) => name);
+const subjects = names.length
+  ? names
+  : Object.entries(fixtures)
+      .filter(([, fixture]) => !fixture.skip && fixture.visual !== false)
+      .map(([name]) => name);
 
 async function reachable(url: string): Promise<boolean> {
   try {
@@ -53,7 +62,9 @@ const servers = [
 ];
 for (const server of servers) {
   if (!(await reachable(`${server.url}/`))) {
-    console.error(`check:visual: ${server.name} kit not reachable at ${server.url}. Start it, or point ${server.env} at a running server.`);
+    console.error(
+      `check:visual: ${server.name} kit not reachable at ${server.url}. Start it, or point ${server.env} at a running server.`,
+    );
     process.exit(2);
   }
 }
@@ -80,7 +91,10 @@ async function capture(browser: Browser, url: string, width: number): Promise<Re
     const page: Page = await context.newPage();
     const response = await page.goto(url, { waitUntil: "load", timeout: 90000 });
     if (!response?.ok()) return shots;
-    const found = await page.waitForSelector("[data-visual]", { timeout: 90000 }).then(() => true, () => false);
+    const found = await page.waitForSelector("[data-visual]", { timeout: 90000 }).then(
+      () => true,
+      () => false,
+    );
     if (!found) return shots;
     await page.addStyleTag({ content: "astro-dev-toolbar, vite-error-overlay { display: none !important; }" });
     await page.waitForLoadState("networkidle", { timeout: 3000 }).catch(() => undefined);
@@ -114,7 +128,14 @@ async function capture(browser: Browser, url: string, width: number): Promise<Re
         walk(host, "root");
         return out;
       });
-      const image = await page.locator("[data-visual]").first().screenshot({ animations: "disabled" }).then((buffer) => PNG.sync.read(buffer), () => null);
+      const image = await page
+        .locator("[data-visual]")
+        .first()
+        .screenshot({ animations: "disabled" })
+        .then(
+          (buffer) => PNG.sync.read(buffer),
+          () => null,
+        );
       shots[theme] = image ? { image, boxes } : null;
     }
     return shots;
@@ -129,15 +150,32 @@ function shifts(light: Record<string, Box>, dark: Record<string, Box>): string[]
   const out: string[] = [];
   for (const [path, a] of Object.entries(light)) {
     const b = dark[path];
-    if (!b) { out.push(`${path} missing in dark`); continue; }
-    const delta = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.width - b.width), Math.abs(a.height - b.height));
-    if (delta > SHIFT_PX) out.push(`${path} light ${a.width.toFixed(1)}x${a.height.toFixed(1)}@${a.x.toFixed(1)},${a.y.toFixed(1)} dark ${b.width.toFixed(1)}x${b.height.toFixed(1)}@${b.x.toFixed(1)},${b.y.toFixed(1)}`);
+    if (!b) {
+      out.push(`${path} missing in dark`);
+      continue;
+    }
+    const delta = Math.max(
+      Math.abs(a.x - b.x),
+      Math.abs(a.y - b.y),
+      Math.abs(a.width - b.width),
+      Math.abs(a.height - b.height),
+    );
+    if (delta > SHIFT_PX)
+      out.push(
+        `${path} light ${a.width.toFixed(1)}x${a.height.toFixed(1)}@${a.x.toFixed(1)},${a.y.toFixed(1)} dark ${b.width.toFixed(1)}x${b.height.toFixed(1)}@${b.x.toFixed(1)},${b.y.toFixed(1)}`,
+      );
   }
   for (const path of Object.keys(dark)) if (!light[path]) out.push(`${path} missing in light`);
   return out;
 }
 
-function reportShifts(name: string, width: number, kits: [string, Record<Theme, Shot | null>][], cells: string[], lines: string[]): boolean {
+function reportShifts(
+  name: string,
+  width: number,
+  kits: [string, Record<Theme, Shot | null>][],
+  cells: string[],
+  lines: string[],
+): boolean {
   let drift = false;
   for (const [kit, kitShots] of kits) {
     if (!kitShots.light || !kitShots.dark) continue;
@@ -157,12 +195,21 @@ function pad(image: PNG, width: number, height: number): PNG {
   return canvas;
 }
 
-const CONCURRENCY = Number(process.env.VISUAL_CONCURRENCY ?? 4);
+const parsedConcurrency = Number(process.env.VISUAL_CONCURRENCY ?? 4);
+if (!Number.isInteger(parsedConcurrency) || parsedConcurrency < 1)
+  throw new Error(`Invalid VISUAL_CONCURRENCY: ${process.env.VISUAL_CONCURRENCY}`);
+const CONCURRENCY = parsedConcurrency;
 const browser = await launch();
 const summaries = new Map<string, string>();
 let drifted = false;
 
-function compareTheme(at: { name: string; dir: string; theme: Theme; width: number }, svelte: PNG | null, astro: PNG | null, cells: string[], lines: string[]): boolean {
+function compareTheme(
+  at: { name: string; dir: string; theme: Theme; width: number },
+  svelte: PNG | null,
+  astro: PNG | null,
+  cells: string[],
+  lines: string[],
+): boolean {
   const { name, dir, theme, width } = at;
   const label = `${name} ${theme} ${width}`;
   const missing = [!svelte && "svelte", !astro && "astro"].filter(Boolean);
@@ -185,7 +232,9 @@ function compareTheme(at: { name: string; dir: string; theme: Theme; width: numb
   const sizeDrift = Math.abs(svelte.width - astro.width) > 1 || Math.abs(svelte.height - astro.height) > 1;
   const status = sizeDrift || ratio > MAX_RATIO ? "drift" : "ok";
   cells.push(`${theme}-${width} ratio=${ratio.toFixed(4)}${sizeDrift ? " size-mismatch" : ""}`);
-  lines.push(`${status} ${label} ratio=${ratio.toFixed(4)} size svelte ${svelte.width}x${svelte.height} astro ${astro.width}x${astro.height}`);
+  lines.push(
+    `${status} ${label} ratio=${ratio.toFixed(4)} size svelte ${svelte.width}x${svelte.height} astro ${astro.width}x${astro.height}`,
+  );
   return status === "drift";
 }
 
@@ -200,9 +249,30 @@ async function check(name: string): Promise<void> {
       capture(browser, visualUrl(SVELTE, name), width).catch(() => ({ light: null, dark: null })),
       capture(browser, visualUrl(ASTRO, name), width).catch(() => ({ light: null, dark: null })),
     ]);
-    if (reportShifts(name, width, [["svelte", svelteShots], ["astro", astroShots]], cells, lines)) pieceDrift = true;
+    if (
+      reportShifts(
+        name,
+        width,
+        [
+          ["svelte", svelteShots],
+          ["astro", astroShots],
+        ],
+        cells,
+        lines,
+      )
+    )
+      pieceDrift = true;
     for (const theme of themes) {
-      if (compareTheme({ name, dir, theme, width }, svelteShots[theme]?.image ?? null, astroShots[theme]?.image ?? null, cells, lines)) pieceDrift = true;
+      if (
+        compareTheme(
+          { name, dir, theme, width },
+          svelteShots[theme]?.image ?? null,
+          astroShots[theme]?.image ?? null,
+          cells,
+          lines,
+        )
+      )
+        pieceDrift = true;
     }
   }
   if (pieceDrift) drifted = true;
@@ -212,9 +282,11 @@ async function check(name: string): Promise<void> {
 
 try {
   const queue = [...subjects];
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
-    for (let name = queue.shift(); name; name = queue.shift()) await check(name);
-  }));
+  await Promise.all(
+    Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
+      for (let name = queue.shift(); name; name = queue.shift()) await check(name);
+    }),
+  );
 } finally {
   await browser.close();
 }

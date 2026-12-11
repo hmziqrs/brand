@@ -1,16 +1,16 @@
-import { fontWeights, light, radii } from "./tokens"
+import { fontWeights, light, radii } from "./tokens.ts";
 
 export type EmailTokens = {
-  background: string
-  card: string
-  foreground: string
-  muted: string
-  mutedForeground: string
-  border: string
-  brand: string
-  onBrand: string
-  link: string
-}
+  background: string;
+  card: string;
+  foreground: string;
+  muted: string;
+  mutedForeground: string;
+  border: string;
+  brand: string;
+  onBrand: string;
+  link: string;
+};
 
 export const emailTokens: Readonly<EmailTokens> = {
   background: light.muted.solid,
@@ -22,15 +22,15 @@ export const emailTokens: Readonly<EmailTokens> = {
   brand: light.brand.solid,
   onBrand: light.onBrand.solid,
   link: light.brandInk.solid,
-}
+};
 
 export const emailFonts = {
   sans: "Onest, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
   mono: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
-} as const
+} as const;
 
-const t = emailTokens
-const px = (n: number) => `${Math.round(n)}px`
+const t = emailTokens;
+const px = (n: number) => `${Math.round(n)}px`;
 
 export const emailStyles = {
   body: `margin:0;padding:0;width:100%;background-color:${t.background};color:${t.foreground};font-family:${emailFonts.sans};-webkit-text-size-adjust:100%;`,
@@ -49,52 +49,53 @@ export const emailStyles = {
   code: `font-family:${emailFonts.mono};font-size:14px;background-color:${t.muted};border-radius:4px;padding:2px 4px;`,
   footer: `padding:24px 8px 0 8px;color:${t.mutedForeground};font-family:${emailFonts.sans};font-size:13px;line-height:20px;text-align:center;`,
   footerLink: `color:${t.mutedForeground};text-decoration:underline;`,
-} as const
+} as const;
 
-const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }
+const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
-export const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, (c) => entities[c] ?? c)
+export const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, (c) => entities[c] ?? c);
 
 export function safeHref(url: string): string {
-  const trimmed = url.trim()
-  if (!/^(?:https?:|mailto:)/i.test(trimmed)) throw new Error(`Email links must be http(s) or mailto, got ${JSON.stringify(url)}`)
-  return escapeHtml(trimmed)
+  const trimmed = url.trim();
+  if (!/^(?:https?:|mailto:)/i.test(trimmed))
+    throw new Error(`Email links must be http(s) or mailto, got ${JSON.stringify(url)}`);
+  return escapeHtml(trimmed);
 }
 
 export function emailButton(input: { href: string; label: string }): string {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:${px(radii.button.px)};background-color:${t.brand};"><a href="${safeHref(input.href)}" style="${emailStyles.button}">${escapeHtml(input.label)}</a></td></tr></table>`
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:${px(radii.button.px)};background-color:${t.brand};"><a href="${safeHref(input.href)}" style="${emailStyles.button}">${escapeHtml(input.label)}</a></td></tr></table>`;
 }
 
 export type EmailShellStrings = {
-  reason: (siteName: string) => string
-  unsubscribe: string
-}
+  reason: (siteName: string) => string;
+  unsubscribe: string;
+};
 
 export const emailShellStrings: EmailShellStrings = {
   reason: (siteName) => `You get this email because you subscribed to ${siteName}.`,
   unsubscribe: "Unsubscribe",
-}
+};
 
 export interface EmailShellInput {
-  subject: string
-  siteName: string
-  siteUrl: string
-  unsubscribeUrl: string
-  bodyHtml: string
-  preheader?: string
-  lang?: string
-  strings?: Partial<EmailShellStrings>
+  subject: string;
+  siteName: string;
+  siteUrl: string;
+  unsubscribeUrl: string;
+  bodyHtml: string;
+  preheader?: string;
+  lang?: string;
+  strings?: Partial<EmailShellStrings>;
 }
 
-const preheaderPad = "&#847;&zwnj;&nbsp;".repeat(60)
+const preheaderPad = "&#847;&zwnj;&nbsp;".repeat(60);
 
 export function renderEmailShell(input: EmailShellInput): string {
-  const strings = { ...emailShellStrings, ...input.strings }
-  const name = escapeHtml(input.siteName)
-  const site = safeHref(input.siteUrl)
+  const strings = { ...emailShellStrings, ...input.strings };
+  const name = escapeHtml(input.siteName);
+  const site = safeHref(input.siteUrl);
   const preheader = input.preheader?.trim()
     ? `<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;">${escapeHtml(input.preheader.trim())}${preheaderPad}</div>`
-    : ""
+    : "";
   return [
     "<!doctype html>",
     `<html lang="${escapeHtml(input.lang ?? "en")}" xmlns="http://www.w3.org/1999/xhtml">`,
@@ -122,5 +123,5 @@ export function renderEmailShell(input: EmailShellInput): string {
   ]
     .filter((line) => line !== "")
     .join("\n")
-    .concat("\n")
+    .concat("\n");
 }

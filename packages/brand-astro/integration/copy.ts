@@ -11,16 +11,32 @@ import type { AstroIntegration } from "astro";
 
 const core = ["@hmziqrs/brand-core"];
 
-export default function brand(options: { site: string; markdown?: boolean; [option: string]: unknown }): AstroIntegration {
+export default function brand(options: {
+  site: string;
+  markdown?: boolean;
+  [option: string]: unknown;
+}): AstroIntegration {
   return {
     name: "hmziq:brand-copy",
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) => {
         const root = fileURLToPath(config.root);
         updateConfig({
-          ...(options.markdown === false ? {} : { markdown: { syntaxHighlight: false, processor: unified({ rehypePlugins: [headingAnchor, callout, codeMeta, table] }) } }),
+          ...(options.markdown === false
+            ? {}
+            : {
+                markdown: {
+                  syntaxHighlight: false,
+                  processor: unified({ rehypePlugins: [headingAnchor, callout, codeMeta, table] }),
+                },
+              }),
           vite: {
-            plugins: [tailwindcss(), brandLucide({ root, packages: ["@lucide/astro"] }), brandSite({ site: options.site, root }), brandTextures()],
+            plugins: [
+              tailwindcss(),
+              brandLucide({ root, packages: ["@lucide/astro"] }),
+              brandSite({ site: options.site, root }),
+              brandTextures(),
+            ],
             ssr: { noExternal: core },
             environments: { prerender: { resolve: { noExternal: core } } },
           },
@@ -28,7 +44,7 @@ export default function brand(options: { site: string; markdown?: boolean; [opti
       },
       "astro:config:done": ({ injectTypes }) => {
         const env = createRequire(import.meta.url).resolve("@hmziqrs/brand-core/site-env.d.ts");
-        injectTypes({ filename: "brand.d.ts", content: '/// <reference path=' + JSON.stringify(env) + ' />\n' });
+        injectTypes({ filename: "brand.d.ts", content: "/// <reference path=" + JSON.stringify(env) + " />\n" });
       },
     },
   };

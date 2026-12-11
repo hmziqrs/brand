@@ -51,7 +51,7 @@
 		const measure = () => {
 			frame = 0;
 			const box = article.getBoundingClientRect();
-			read = Math.min(1, Math.max(0, (window.innerHeight - box.top) / box.height));
+			read = box.height > 0 ? Math.min(1, Math.max(0, (window.innerHeight - box.top) / box.height)) : 0;
 		};
 		const onScroll = () => {
 			if (!frame) frame = requestAnimationFrame(measure);

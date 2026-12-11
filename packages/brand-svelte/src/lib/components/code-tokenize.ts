@@ -14,14 +14,14 @@ import typescript from "shiki/langs/typescript.mjs";
 import { brandCode } from "@hmziqrs/brand-core/code-theme";
 
 const highlighter = createHighlighterCoreSync({
-	themes: [brandCode],
-	langs: [bash, css, html, json, python, rust, svelte, toml, typescript],
-	engine: createJavaScriptRegexEngine(),
+  themes: [brandCode],
+  langs: [bash, css, html, json, python, rust, svelte, toml, typescript],
+  engine: createJavaScriptRegexEngine(),
 });
 
 export function tokenize(code: string, lang: CodeLanguage): Token[][] {
-	if (lang === "text") return code.split("\n").map((line) => [{ content: line }]);
-	return highlighter.codeToTokens(code, { lang, theme: "brand" }).tokens;
+  if (lang === "text") return code.split("\n").map((line) => [{ content: line }]);
+  return highlighter.codeToTokens(code, { lang, theme: "brand" }).tokens;
 }
 
 export type CodeFile = { label: string; code: string; lang?: CodeLanguage };

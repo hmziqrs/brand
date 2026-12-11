@@ -1,9 +1,18 @@
-import type { BookStepsData, CatalogItem, CommitmentsData, PersonalSocialLink, PictureItem, ProjectRow, StepCard, Surface } from "../data";
-import type { LiveTileKind } from "../live";
-import type { LivePageLink, LivePageVariant } from "../live-pages";
-import type { Tone } from "../tones";
-import type { FooterColumn, Link, Social } from "../vocabulary";
-import type { SiteFooterProps } from "./components";
+import type {
+  BookStepsData,
+  CatalogItem,
+  CommitmentsData,
+  PersonalSocialLink,
+  PictureItem,
+  ProjectRow,
+  StepCard,
+  Surface,
+} from "../data.ts";
+import type { LiveTileKind } from "../live.ts";
+import type { LivePageLink, LivePageVariant } from "../live-pages.ts";
+import type { Tone } from "../tones.ts";
+import type { FooterColumn, Link, Social } from "../vocabulary.ts";
+import type { SiteFooterProps } from "./components.ts";
 
 export type AccentTitleProps = {
   title: string;
@@ -148,42 +157,42 @@ export type BookStepsProps = {
 };
 
 export type StepsSectionProps = {
-	title: string;
-	accent?: string;
-	lede?: string;
-	steps: StepCard[];
+  title: string;
+  accent?: string;
+  lede?: string;
+  steps: StepCard[];
 };
 
 export type CatalogSectionProps = {
-	title: string;
-	accent?: string;
-	tags?: { label: string; tone?: Tone }[];
-	lede?: string;
-	items: CatalogItem[];
-	picked?: string;
+  title: string;
+  accent?: string;
+  tags?: { label: string; tone?: Tone }[];
+  lede?: string;
+  items: CatalogItem[];
+  picked?: string;
 };
 
 export type SurfaceBentoProps = {
-	title: string;
-	accent?: string;
-	lede?: string;
-	size?: "lg" | "md";
-	surfaces: Surface[];
-	card?: { status?: string; title: string; body?: string; seed?: string };
-	href?: string;
+  title: string;
+  accent?: string;
+  lede?: string;
+  size?: "lg" | "md";
+  surfaces: Surface[];
+  card?: { status?: string; title: string; body?: string; seed?: string };
+  href?: string;
 };
 
 export type ProjectsSectionProps = {
-	title: string;
-	accent?: string;
-	lede?: string;
-	projects: ProjectRow[];
-	href?: string;
+  title: string;
+  accent?: string;
+  lede?: string;
+  projects: ProjectRow[];
+  href?: string;
 };
 
 export type CommitmentCardsProps = {
-	data: CommitmentsData;
-	accent?: boolean;
+  data: CommitmentsData;
+  accent?: boolean;
 };
 
 export type PersonalHeroProps = {

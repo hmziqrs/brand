@@ -1,15 +1,47 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildGraph, buildItems, findCycle, kebab, npmDependencies, readJson, REGISTRY_BASE, resolveImport, serializeJson, stripBlockComments, blankTemplateLiterals, walkFiles, writeJson, abs, rel, type BuildConfig, type Item, type Seed } from "./registry-lib.ts";
+import {
+  buildGraph,
+  buildItems,
+  findCycle,
+  kebab,
+  npmDependencies,
+  readJson,
+  REGISTRY_BASE,
+  resolveImport,
+  serializeJson,
+  stripBlockComments,
+  blankTemplateLiterals,
+  walkFiles,
+  writeJson,
+  abs,
+  rel,
+  type BuildConfig,
+  type Item,
+  type Seed,
+} from "./registry-lib.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
-type Piece = { name: string; group: string; svelteFile?: string; svelteItem?: string; astroFile?: string | null; pending?: "svelte" | "astro"; decision?: string };
+type Piece = {
+  name: string;
+  group: string;
+  svelteFile?: string;
+  svelteItem?: string;
+  astroFile?: string | null;
+  pending?: "svelte" | "astro";
+  decision?: string;
+};
 type PieceSeed = Seed & { piece: Piece };
 type StockSeed = Seed & { dir: string; kind: "stock-svelte" | "stock-astro" };
 type Label = { kind?: string; group?: string; dir?: string; folder?: string };
-type PkgJson = { version?: string; dependencies?: Record<string, string>; devDependencies?: Record<string, string>; peerDependencies?: Record<string, string> };
+type PkgJson = {
+  version?: string;
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+};
 
 const roster: Piece[] = readJson<{ pieces: Piece[] }>(`${root}/packages/brand-roster/pieces.json`).pieces;
 const coreVersion: string = readJson<PkgJson>(`${root}/packages/brand-core/package.json`).version ?? "";
@@ -17,7 +49,12 @@ const checkOnly = process.argv.includes("--check");
 const stale: string[] = [];
 const HOMEPAGE = `${REGISTRY_BASE}/`;
 
-const GROUP_LABEL: Record<string, string> = { brand: "Brand piece", site: "Site block", content: "Content piece", app: "App block" };
+const GROUP_LABEL: Record<string, string> = {
+  brand: "Brand piece",
+  site: "Site block",
+  content: "Content piece",
+  app: "App block",
+};
 
 function versionsFor(pkgPath: string): Record<string, string | undefined> {
   const pkg = readJson<PkgJson>(pkgPath);
@@ -25,7 +62,12 @@ function versionsFor(pkgPath: string): Record<string, string | undefined> {
   return { ...pkg.devDependencies, ...pkg.dependencies, core: coreVersion, three: core.peerDependencies?.three };
 }
 
-function pieceSeedsFor(kitSrc: string, fileOf: (piece: Piece) => string | undefined, stockDir: string, kit: "svelte" | "astro"): PieceSeed[] {
+function pieceSeedsFor(
+  kitSrc: string,
+  fileOf: (piece: Piece) => string | undefined,
+  stockDir: string,
+  kit: "svelte" | "astro",
+): PieceSeed[] {
   const skipped = roster.filter((piece) => piece.pending === kit).length;
   if (skipped) console.log(`${kit}: ${skipped} piece${skipped === 1 ? "" : "s"} pending, no item yet`);
   return roster
@@ -59,10 +101,12 @@ function stockSeedsFor(kitSrc: string, stockDir: string, prefix: string): (Seed 
     .map((dir) => ({ name: `${prefix}${dir}`, dir, files: shipped(walkFiles(`${stockRoot}/${dir}`)) }));
 }
 
-const catchAllName = (kitSrc: string) => (file: string): string => {
-  const segments = rel(kitSrc, file).split("/").slice(0, -1);
-  return segments.reverse().map(kebab).join("-") || "kit-root";
-};
+const catchAllName =
+  (kitSrc: string) =>
+  (file: string): string => {
+    const segments = rel(kitSrc, file).split("/").slice(0, -1);
+    return segments.reverse().map(kebab).join("-") || "kit-root";
+  };
 
 function folderHelperSeedsFor(kitSrc: string, pieceFiles: Set<string>, exclude: (file: string) => unknown): Seed[] {
   const byName = new Map<string, string[]>();
@@ -100,7 +144,11 @@ function relativeImports(file: string, srcRoot: string): string[] {
 }
 
 function shareLocalHelpers(items: Item[], config: BuildConfig): Item[] {
-  const shipped = new Set([...config.baseSeeds, ...config.pieceSeeds, ...config.stockSeeds, ...(config.finalSeeds ?? [])].flatMap((seed) => seed.files));
+  const shipped = new Set(
+    [...config.baseSeeds, ...config.pieceSeeds, ...config.stockSeeds, ...(config.finalSeeds ?? [])].flatMap(
+      (seed) => seed.files,
+    ),
+  );
   const graph = buildGraph(config.srcRoot, config);
   const owner = new Map<string, string>();
   for (const item of items) for (const file of item.files) owner.set(abs(config.srcRoot, file), item.name);
@@ -136,7 +184,11 @@ function shareLocalHelpers(items: Item[], config: BuildConfig): Item[] {
       }
       for (const external of node.externals) externals.add(external);
     }
-    return { ...item, registryDependencies: [...registryDependencies].sort(), dependencies: npmDependencies(externals, config.versions) };
+    return {
+      ...item,
+      registryDependencies: [...registryDependencies].sort(),
+      dependencies: npmDependencies(externals, config.versions),
+    };
   });
 
   const cycle = findCycle(settled);
@@ -167,7 +219,11 @@ function describe(kind: string | undefined, info: Label): string {
 
 function labelItems(_items: { name: string }[], pieceSeeds: PieceSeed[], stockSeeds: StockSeed[]): Map<string, Label> {
   const labels = new Map<string, Label>();
-  for (const seed of pieceSeeds) labels.set(seed.name, { kind: seed.piece.svelteFile?.startsWith("tweakers/") ? "tool" : "piece", group: seed.piece.group });
+  for (const seed of pieceSeeds)
+    labels.set(seed.name, {
+      kind: seed.piece.svelteFile?.startsWith("tweakers/") ? "tool" : "piece",
+      group: seed.piece.group,
+    });
   for (const seed of stockSeeds) labels.set(seed.name, { kind: seed.kind, dir: seed.dir });
   labels.set("utils", { kind: "utils" });
   labels.set("kit", { kind: "kit" });
@@ -211,7 +267,13 @@ function generateSvelte(): number {
     $schema: "https://shadcn-svelte.com/schema/registry.json",
     name: "hmziq-brand",
     homepage: HOMEPAGE,
-    aliases: { lib: "$brand", ui: "$brand/ui", components: "$brand/components", utils: "$brand/utils", hooks: "$brand/hooks" },
+    aliases: {
+      lib: "$brand",
+      ui: "$brand/ui",
+      components: "$brand/components",
+      utils: "$brand/utils",
+      hooks: "$brand/hooks",
+    },
     items: items.map((item) => ({
       name: item.name,
       type: "registry:lib",
@@ -232,8 +294,16 @@ function generateSvelte(): number {
 function generateAstro(): number {
   const kitRoot = `${root}/packages/brand-astro`;
   const src = `${kitRoot}/src`;
-  const stockSeeds: StockSeed[] = stockSeedsFor(src, "starwind", "starwind-").map((s) => ({ ...s, kind: "stock-astro" }));
-  const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro"), "starwind", "astro");
+  const stockSeeds: StockSeed[] = stockSeedsFor(src, "starwind", "starwind-").map((s) => ({
+    ...s,
+    kind: "stock-astro",
+  }));
+  const pieceSeeds: PieceSeed[] = pieceSeedsFor(
+    src,
+    (piece) => piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro"),
+    "starwind",
+    "astro",
+  );
   const helperSeeds = folderHelperSeedsFor(
     src,
     new Set(pieceSeeds.flatMap((seed) => seed.files.map((file) => rel(src, file)))),
@@ -245,10 +315,26 @@ function generateAstro(): number {
     codeExtensions: [".astro", ".ts", ".js", ".css", ".mjs"],
     exclude: () => false,
     versions: versionsFor(`${kitRoot}/package.json`),
-    baseSeeds: [{ name: "utils", files: ["utils.ts", "types.ts", "paths.ts", "site.ts", "env.d.ts"].map((file) => abs(src, file)).filter((file) => existsSync(file)) }, ...helperSeeds],
+    baseSeeds: [
+      {
+        name: "utils",
+        files: ["utils.ts", "types.ts", "paths.ts", "site.ts", "env.d.ts"]
+          .map((file) => abs(src, file))
+          .filter((file) => existsSync(file)),
+      },
+      ...helperSeeds,
+    ],
     stockSeeds,
     pieceSeeds,
-    finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), ...["kit.css", "index.css", "fonts.css", "sources.css"].map((file) => abs(src, `styles/${file}`))] }],
+    finalSeeds: [
+      {
+        name: "kit",
+        files: [
+          abs(src, "index.ts"),
+          ...["kit.css", "index.css", "fonts.css", "sources.css"].map((file) => abs(src, `styles/${file}`)),
+        ],
+      },
+    ],
     catchAllName: catchAllName(src),
   });
 

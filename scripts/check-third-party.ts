@@ -1,13 +1,13 @@
-import { readFileSync } from "node:fs"
-import { join, relative } from "node:path"
-import { color, readTheme, toHex } from "../packages/brand-core/src/color.ts"
-import { themeColors } from "../packages/brand-core/src/head.ts"
-import { freshSite, root, walk } from "./fresh-site-lib.ts"
+import { readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { color, readTheme, toHex } from "../packages/brand-core/src/color.ts";
+import { themeColors } from "../packages/brand-core/src/head.ts";
+import { freshSite, root, walk } from "./fresh-site-lib.ts";
 
-const keep = process.argv.includes("--keep")
-const fresh = freshSite({ prefix: "brand-third-party-", name: "brand-third-party", keep })
-const systemCss = readFileSync(join(root, "packages/brand-core/system.css"), "utf8")
-const hmziqPalette = readFileSync(join(root, "packages/brand-core/palette.css"), "utf8")
+const keep = process.argv.includes("--keep");
+const fresh = freshSite({ prefix: "brand-third-party-", name: "brand-third-party", keep });
+const systemCss = readFileSync(join(root, "packages/brand-core/system.css"), "utf8");
+const hmziqPalette = readFileSync(join(root, "packages/brand-core/palette.css"), "utf8");
 
 const palette = `:root,
 .light {
@@ -172,7 +172,7 @@ const palette = `:root,
   --band-brand-muted: color-mix(in oklab, var(--foreground) 12%, var(--brand));
   --band-orange-muted: var(--band-brand-muted);
 }
-`
+`;
 
 fresh.write(
   "astro.config.mjs",
@@ -184,7 +184,7 @@ export default defineConfig({
   integrations: [brand({ site: "./src/site.ts", check: "error" })],
 })
 `,
-)
+);
 fresh.write(
   "src/site.ts",
   `import { defineSite } from "@hmziqrs/brand-core/site"
@@ -202,8 +202,8 @@ export default defineSite({
   icons: false,
 })
 `,
-)
-fresh.write("src/styles/palette.css", palette)
+);
+fresh.write("src/styles/palette.css", palette);
 fresh.write(
   "src/styles/global.css",
   `@import "tailwindcss";
@@ -211,7 +211,7 @@ fresh.write(
 @import "./palette.css";
 @import "@hmziqrs/brand-astro/styles/base.css";
 `,
-)
+);
 fresh.write(
   "src/pages/index.astro",
   `---
@@ -239,7 +239,7 @@ import { site } from "#brand/site.ts"
   </body>
 </html>
 `,
-)
+);
 fresh.write(
   "brand.config.ts",
   `import { defineConfig } from "@hmziqrs/brand-check"
@@ -249,63 +249,81 @@ export default defineConfig({
   scopes: [{ name: "site", paths: ["src"], profile: "core", stylesheet: "src/styles/global.css" }],
 })
 `,
-)
+);
 
-fresh.run("bun", ["run", "build"])
-const bin = join(fresh.app, "node_modules/@hmziqrs/brand-check/dist/bin/hmziq-brand.js")
+fresh.run("bun", ["run", "build"]);
+const bin = join(fresh.app, "node_modules/@hmziqrs/brand-check/dist/bin/hmziq-brand.js");
 const expect = (label: string, args: string[], status: number, pattern: RegExp): string => {
-  const result = fresh.exec("bun", [bin, ...args], fresh.app)
-  const output = `${result.stdout}${result.stderr}`
+  const result = fresh.exec("bun", [bin, ...args], fresh.app);
+  const output = `${result.stdout}${result.stderr}`;
   if (result.status !== status || !pattern.test(output)) {
-    console.error(`${label}: expected exit ${status} and ${pattern}, got exit ${result.status}:\n${output}`)
-    fresh.fail()
+    console.error(`${label}: expected exit ${status} and ${pattern}, got exit ${result.status}:\n${output}`);
+    fresh.fail();
   }
-  console.log(label)
-  return output
-}
+  console.log(label);
+  return output;
+};
 
-expect("hmziq-brand check passes on a profile core site", ["check"], 0, /Brand check passed/)
-expect("hmziq-brand contrast passes from the config theme", ["contrast"], 0, /All 40 pairs pass AA in dark and light/)
-expect("hmziq-brand contrast passes with --theme", ["contrast", "--theme", "src/styles/palette.css"], 0, /All 40 pairs pass AA in dark and light/)
+expect("hmziq-brand check passes on a profile core site", ["check"], 0, /Brand check passed/);
+expect("hmziq-brand contrast passes from the config theme", ["contrast"], 0, /All 40 pairs pass AA in dark and light/);
+expect(
+  "hmziq-brand contrast passes with --theme",
+  ["contrast", "--theme", "src/styles/palette.css"],
+  0,
+  /All 40 pairs pass AA in dark and light/,
+);
 
-const dist = join(fresh.app, "dist")
-const cssFiles = [...walk(dist)].filter((file) => file.endsWith(".css"))
-if (cssFiles.length === 0) fresh.fail("The built site shipped no CSS.")
-const css = cssFiles.map((file) => readFileSync(file, "utf8")).join("\n")
-const orange = css.match(/oklch\(\s*[^)]*?\s52(?:\.\d+)?\s*(?:\/[^)]*)?\)/g) ?? []
+const dist = join(fresh.app, "dist");
+const cssFiles = [...walk(dist)].filter((file) => file.endsWith(".css"));
+if (cssFiles.length === 0) fresh.fail("The built site shipped no CSS.");
+const css = cssFiles.map((file) => readFileSync(file, "utf8")).join("\n");
+const orange = css.match(/oklch\(\s*[^)]*?\s52(?:\.\d+)?\s*(?:\/[^)]*)?\)/g) ?? [];
 if (orange.length > 0) {
-  console.error(`The built CSS kept hmziq orange values: ${[...new Set(orange)].join(", ")}`)
-  fresh.fail()
+  console.error(`The built CSS kept hmziq orange values: ${[...new Set(orange)].join(", ")}`);
+  fresh.fail();
 }
 
-const expectedColors = themeColors(`${palette}\n${systemCss}`)
-const actualColors = themeColors(css)
+const expectedColors = themeColors(`${palette}\n${systemCss}`);
+const actualColors = themeColors(css);
 if (actualColors.dark !== expectedColors.dark || actualColors.light !== expectedColors.light) {
-  console.error(`The built CSS resolves page colors ${JSON.stringify(actualColors)}, not the palette's ${JSON.stringify(expectedColors)}.`)
-  fresh.fail()
+  console.error(
+    `The built CSS resolves page colors ${JSON.stringify(actualColors)}, not the palette's ${JSON.stringify(expectedColors)}.`,
+  );
+  fresh.fail();
 }
-const hmziqColors = themeColors(`${hmziqPalette}\n${systemCss}`)
+const hmziqColors = themeColors(`${hmziqPalette}\n${systemCss}`);
 if (actualColors.dark === hmziqColors.dark && actualColors.light === hmziqColors.light) {
-  fresh.fail("The built CSS still uses hmziq's page colors.")
+  fresh.fail("The built CSS still uses hmziq's page colors.");
 }
 
-const builtTheme = readTheme(css)
-const hmziqTheme = readTheme(`${hmziqPalette}\n${systemCss}`)
-const brand = { light: toHex(color(builtTheme.light, "brand").rgb), dark: toHex(color(builtTheme.dark, "brand").rgb) }
-const hmziqBrand = { light: toHex(color(hmziqTheme.light, "brand").rgb), dark: toHex(color(hmziqTheme.dark, "brand").rgb) }
+const builtTheme = readTheme(css);
+const hmziqTheme = readTheme(`${hmziqPalette}\n${systemCss}`);
+const brand = { light: toHex(color(builtTheme.light, "brand").rgb), dark: toHex(color(builtTheme.dark, "brand").rgb) };
+const hmziqBrand = {
+  light: toHex(color(hmziqTheme.light, "brand").rgb),
+  dark: toHex(color(hmziqTheme.dark, "brand").rgb),
+};
 if (brand.light === hmziqBrand.light || brand.dark === hmziqBrand.dark) {
-  console.error(`The built CSS kept the hmziq brand ${JSON.stringify(brand)} instead of the palette's blue.`)
-  fresh.fail()
+  console.error(`The built CSS kept the hmziq brand ${JSON.stringify(brand)} instead of the palette's blue.`);
+  fresh.fail();
 }
-const mark = { light: toHex(color(builtTheme.light, "mark-square").rgb), dark: toHex(color(builtTheme.dark, "mark-square").rgb) }
-if (mark.light !== brand.light || mark.dark !== brand.dark) fresh.fail("mark-square does not follow the palette brand.")
+const mark = {
+  light: toHex(color(builtTheme.light, "mark-square").rgb),
+  dark: toHex(color(builtTheme.dark, "mark-square").rgb),
+};
+if (mark.light !== brand.light || mark.dark !== brand.dark)
+  fresh.fail("mark-square does not follow the palette brand.");
 
-const html = readFileSync(join(dist, "index.html"), "utf8")
-const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map((match) => match[0]).find((tag) => tag.includes('name="theme-color"'))
-const content = meta?.match(/content="([^"]+)"/)?.[1]
+const html = readFileSync(join(dist, "index.html"), "utf8");
+const meta = [...html.matchAll(/<meta\b[^>]*>/g)]
+  .map((match) => match[0])
+  .find((tag) => tag.includes('name="theme-color"'));
+const content = meta?.match(/content="([^"]+)"/)?.[1];
 if (content !== expectedColors.dark) {
-  console.error(`theme-color reads ${content ?? "(none)"}, not the palette's ${expectedColors.dark}.`)
-  fresh.fail()
+  console.error(`theme-color reads ${content ?? "(none)"}, not the palette's ${expectedColors.dark}.`);
+  fresh.fail();
 }
-console.log(`Built CSS and theme-color follow the palette (${relative(dist, cssFiles[0] ?? dist)}, brand ${brand.light} / ${brand.dark}).`)
-fresh.done()
+console.log(
+  `Built CSS and theme-color follow the palette (${relative(dist, cssFiles[0] ?? dist)}, brand ${brand.light} / ${brand.dark}).`,
+);
+fresh.done();

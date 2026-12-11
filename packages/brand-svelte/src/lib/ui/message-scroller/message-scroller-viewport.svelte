@@ -29,7 +29,9 @@
 	$effect(() => {
 		ref = viewport;
 		controller.setViewportElement(viewport);
-		if (!viewport || typeof ResizeObserver === "undefined") return;
+		if (!viewport || typeof ResizeObserver === "undefined") {
+			return () => controller.setViewportElement(null);
+		}
 		let frame = 0;
 		const observer = new ResizeObserver(() => {
 			window.cancelAnimationFrame(frame);
@@ -39,6 +41,7 @@
 		return () => {
 			window.cancelAnimationFrame(frame);
 			observer.disconnect();
+			controller.setViewportElement(null);
 		};
 	});
 

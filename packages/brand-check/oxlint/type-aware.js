@@ -20,10 +20,7 @@ export default {
     "typescript/no-misused-promises": "error",
     "no-throw-literal": "off",
     "typescript/only-throw-error": "error",
-    "typescript/return-await": [
-      "error",
-      "in-try-catch",
-    ],
+    "typescript/return-await": ["error", "in-try-catch"],
     "typescript/consistent-return": "error",
     "typescript/no-unsafe-return": "error",
     "typescript/prefer-nullish-coalescing": "error",

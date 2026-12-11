@@ -32,8 +32,22 @@ const namedWeights: Record<string, string> = {
   extrabold: "800",
   black: "900",
 };
-const namedTracking: Record<string, string> = { tighter: "-0.05em", tight: "-0.025em", normal: "0em", wide: "0.025em", wider: "0.05em", widest: "0.1em" };
-const namedLeading: Record<string, string> = { none: "1", tight: "1.25", snug: "1.375", normal: "1.5", relaxed: "1.625", loose: "2" };
+const namedTracking: Record<string, string> = {
+  tighter: "-0.05em",
+  tight: "-0.025em",
+  normal: "0em",
+  wide: "0.025em",
+  wider: "0.05em",
+  widest: "0.1em",
+};
+const namedLeading: Record<string, string> = {
+  none: "1",
+  tight: "1.25",
+  snug: "1.375",
+  normal: "1.5",
+  relaxed: "1.625",
+  loose: "2",
+};
 const namedFamilies: Record<string, string> = {
   sans: "var(--font-sans)",
   heading: "var(--font-heading)",
@@ -84,7 +98,10 @@ function sizeStyle(token: string, value: string): Record<string, string> {
 
 function radiusStyle(token: string): Record<string, string> {
   const name = token.replace(/^rounded-?/, "");
-  const radius = arbitrary(token) ?? ({ none: "0", full: "9999px" } as Record<string, string>)[name] ?? `var(--radius-${name || "sm"})`;
+  const radius =
+    arbitrary(token) ??
+    ({ none: "0", full: "9999px" } as Record<string, string>)[name] ??
+    `var(--radius-${name || "sm"})`;
   return { "border-radius": radius };
 }
 
@@ -95,7 +112,12 @@ function shadowStyle(token: string): Record<string, string> {
 
 function spacingStyle(token: string): Record<string, string> {
   const length = token.match(/^\[(-?[\d.]+(?:px|rem|em|%))\]$/)?.[1];
-  const width = token === "px" ? "1px" : /^\d/.test(token) ? `calc(${themeVar("spacing") ?? "0.25rem"} * ${token})` : (length ?? "0");
+  const width =
+    token === "px"
+      ? "1px"
+      : /^\d/.test(token)
+        ? `calc(${themeVar("spacing") ?? "0.25rem"} * ${token})`
+        : (length ?? "0");
   return { width };
 }
 
@@ -113,7 +135,11 @@ function trackingStyle(token: string, value: string): Record<string, string> {
 
 function leadingStyle(token: string, value: string): Record<string, string> {
   const name = suffix(token, "leading-");
-  const leading = namedLeading[name] ?? (/^\d+(?:\.\d+)?$/.test(name) ? `calc(var(--spacing, 0.25rem) * ${name})` : undefined) ?? arbitrary(token) ?? firstNumber(value);
+  const leading =
+    namedLeading[name] ??
+    (/^\d+(?:\.\d+)?$/.test(name) ? `calc(var(--spacing, 0.25rem) * ${name})` : undefined) ??
+    arbitrary(token) ??
+    firstNumber(value);
   return leading ? { "line-height": leading } : {};
 }
 

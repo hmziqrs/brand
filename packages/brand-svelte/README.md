@@ -73,9 +73,9 @@ apply here too. Comparing the React lab's `ui` folder against a fresh
 the lab still existed), the brand changes exactly two things, and both are
 applied to the copies in `ui/`:
 
-| Change | Why | Where |
-| --- | --- | --- |
-| `active:not-aria-[haspopup]:translate-y-px` removed | The brand rule: nothing moves on hover, press or focus | `ui/button/button.svelte` |
+| Change                                                      | Why                                                                                               | Where                     |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------- |
+| `active:not-aria-[haspopup]:translate-y-px` removed         | The brand rule: nothing moves on hover, press or focus                                            | `ui/button/button.svelte` |
 | `data-variant={variant}` added next to `data-slot="button"` | `theme.css` keeps outline buttons unfilled through `[data-slot="button"][data-variant="outline"]` | `ui/button/button.svelte` |
 
 Everything else in the checked `button.tsx`, `card.tsx`, `alert.tsx`,
@@ -107,9 +107,9 @@ radio-group, switch, select, input-otp, sonner, skeleton, separator — plus the
 `Combobox` the docs leave to each project, built here from Popover and Command
 in `ui/combobox/`. Changes applied to those copies beyond the two above:
 
-| Change | Why | Where |
-| --- | --- | --- |
-| `lucide` class on every rendered icon | The brand stroke width (rule 5 above) | 19 stock files |
+| Change                                                               | Why                                       | Where                                                    |
+| -------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| `lucide` class on every rendered icon                                | The brand stroke width (rule 5 above)     | 19 stock files                                           |
 | `motion-reduce:animate-none` beside `animate-pulse` / `animate-spin` | Loading animations respect reduced motion | `ui/skeleton/skeleton.svelte`, `ui/sonner/sonner.svelte` |
 
 `svelte-sonner` and `mode-watcher` (under the Toaster) are runtime
@@ -372,6 +372,7 @@ Both starters expose `/live`, `/live/product`, `/live/workspace`, and
 ## Material text
 
 `Tweakers/Material text` tunes selectable lettering filled with any kit material. It uses the shared tweaker controls, saves settings locally, and exports a JSON look for `MaterialText`.
+
 ```svelte
 <MaterialText look={settings.materialText} paused={false} />
 ```

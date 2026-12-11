@@ -15,8 +15,9 @@ const file = piece && (piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/,
 const modules = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>("../../../../../../packages/brand-astro/src/**/*.astro");
 const load = file ? modules[`../../../../../../packages/brand-astro/src/${file}`] : undefined;
 
-if (!load || !fixture || fixture.skip) Astro.response.status = 404;
-const Component = load ? (await load()).default : undefined;
+const valid = Boolean(load && fixture && !fixture.skip);
+if (!valid) Astro.response.status = 404;
+const Component = valid && load ? (await load()).default : undefined;
 const functions = Object.fromEntries(Object.entries(fixture?.functions ?? {}).map(([key, fnName]) => [key, markupFunction(fnName)]));
 const { default: body, ...named } = fixture?.slots ?? {};
 const wrap = fixture?.wrap;

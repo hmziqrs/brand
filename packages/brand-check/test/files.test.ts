@@ -1,109 +1,110 @@
-import { afterAll, beforeAll, describe, expect, test } from "bun:test"
-import { spawnSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
-import { tmpdir } from "node:os"
-import { join } from "node:path"
-import { collect, sourceExtensions } from "../src/files.ts"
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { collect, sourceExtensions } from "../src/files.ts";
 
-let dir = ""
+let dir = "";
 
 beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "brand-files-"))
-})
-afterAll(() => rmSync(dir, { recursive: true, force: true }))
+  dir = mkdtempSync(join(tmpdir(), "brand-files-"));
+});
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 const write = (root: string, path: string, text: string) => {
-  const file = join(root, path)
-  mkdirSync(join(file, ".."), { recursive: true })
-  writeFileSync(file, text)
-  return file
-}
+  const file = join(root, path);
+  mkdirSync(join(file, ".."), { recursive: true });
+  writeFileSync(file, text);
+  return file;
+};
 
 const git = (root: string, ...args: string[]) => {
-  const out = spawnSync("git", args, { cwd: root, encoding: "utf8" })
-  if (out.status !== 0) throw new Error(out.stderr)
-}
+  const out = spawnSync("git", args, { cwd: root, encoding: "utf8" });
+  if (out.status !== 0) throw new Error(out.stderr);
+};
 
-const accept = (file: string) => sourceExtensions.test(file)
-const ignoredDirs = ["node_modules", "dist", "build", "coverage", ".astro", ".wrangler", ".svelte-kit", "vendor"]
+const accept = (file: string) => sourceExtensions.test(file);
+const ignoredDirs = ["node_modules", "dist", "build", "coverage", ".astro", ".wrangler", ".svelte-kit", "vendor"];
 
 describe("collect", () => {
   test("uses git to skip ignored files and keeps untracked sources", async () => {
-    const root = join(dir, "git")
-    mkdirSync(root, { recursive: true })
-    git(root, "init", "-q")
-    write(root, ".gitignore", "generated/\n")
-    write(root, "src/keep.css", ".a { color: red; }")
-    write(root, "src/untracked.css", ".b { color: red; }")
-    write(root, "src/generated/secret.css", ".c { color: red; }")
-    git(root, "add", ".gitignore", "src/keep.css")
+    const root = join(dir, "git");
+    mkdirSync(root, { recursive: true });
+    git(root, "init", "-q");
+    write(root, ".gitignore", "generated/\n");
+    write(root, "src/keep.css", ".a { color: red; }");
+    write(root, "src/untracked.css", ".b { color: red; }");
+    write(root, "src/generated/secret.css", ".c { color: red; }");
+    git(root, "add", ".gitignore", "src/keep.css");
 
-    const found = await collect([join(root, "src")], accept, root)
+    const found = await collect([join(root, "src")], accept, root);
 
-    expect(found.sort()).toEqual([join(root, "src/keep.css"), join(root, "src/untracked.css")].sort())
-  })
+    expect(found.sort()).toEqual([join(root, "src/keep.css"), join(root, "src/untracked.css")].sort());
+  });
 
   test("skips default-ignored directories and declaration files", async () => {
-    const root = join(dir, "defaults")
-    mkdirSync(root, { recursive: true })
-    git(root, "init", "-q")
-    write(root, "src/keep.css", ".a { color: red; }")
-    for (const name of ignoredDirs) write(root, `src/${name}/skip.css`, ".b { color: red; }")
-    write(root, "src/types.d.ts", "export type A = string\n")
-    git(root, "add", "-f", "src")
+    const root = join(dir, "defaults");
+    mkdirSync(root, { recursive: true });
+    git(root, "init", "-q");
+    write(root, "src/keep.css", ".a { color: red; }");
+    for (const name of ignoredDirs) write(root, `src/${name}/skip.css`, ".b { color: red; }");
+    write(root, "src/types.d.ts", "export type A = string\n");
+    git(root, "add", "-f", "src");
 
-    const found = await collect([join(root, "src")], accept, root)
+    const found = await collect([join(root, "src")], accept, root);
 
-    expect(found).toEqual([join(root, "src/keep.css")])
-  })
+    expect(found).toEqual([join(root, "src/keep.css")]);
+  });
 
   test("honors explicit file roots even when default ignored", async () => {
-    const root = join(dir, "explicit")
-    mkdirSync(root, { recursive: true })
-    git(root, "init", "-q")
-    const css = write(root, "dist/page.css", ".a { color: red; }")
-    const types = write(root, "src/types.d.ts", "export type A = string\n")
+    const root = join(dir, "explicit");
+    mkdirSync(root, { recursive: true });
+    git(root, "init", "-q");
+    const css = write(root, "dist/page.css", ".a { color: red; }");
+    const types = write(root, "src/types.d.ts", "export type A = string\n");
 
-    expect(await collect([css, types], accept, root)).toEqual([css, types])
-  })
+    expect(await collect([css, types], accept, root)).toEqual([css, types]);
+  });
 
   test("walks outside git and still applies the default ignores", async () => {
-    const root = join(dir, "plain")
-    mkdirSync(root, { recursive: true })
-    write(root, "src/keep.css", ".a { color: red; }")
-    for (const name of ignoredDirs) write(root, `src/${name}/skip.css`, ".b { color: red; }")
-    write(root, "src/types.d.ts", "export type A = string\n")
+    const root = join(dir, "plain");
+    mkdirSync(root, { recursive: true });
+    write(root, "src/keep.css", ".a { color: red; }");
+    for (const name of ignoredDirs) write(root, `src/${name}/skip.css`, ".b { color: red; }");
+    write(root, "src/types.d.ts", "export type A = string\n");
 
-    const found = await collect([join(root, "src")], accept, root)
+    const found = await collect([join(root, "src")], accept, root);
 
-    expect(found).toEqual([join(root, "src/keep.css")])
-  })
+    expect(found).toEqual([join(root, "src/keep.css")]);
+  });
 
   test("walks a gitignored root so explicit build output is still scanned", async () => {
-    const root = join(dir, "ignored-root")
-    mkdirSync(root, { recursive: true })
-    git(root, "init", "-q")
-    write(root, ".gitignore", "dist/\n")
-    const page = write(root, "dist/index.html", "<h1>Title</h1>")
-    write(root, "src/keep.css", ".a { color: red; }")
+    const root = join(dir, "ignored-root");
+    mkdirSync(root, { recursive: true });
+    git(root, "init", "-q");
+    write(root, ".gitignore", "dist/\n");
+    const page = write(root, "dist/index.html", "<h1>Title</h1>");
+    write(root, "src/keep.css", ".a { color: red; }");
 
-    expect(await collect([join(root, "dist")], (file) => file.endsWith(".html"), root)).toEqual([page])
-  })
+    expect(await collect([join(root, "dist")], (file) => file.endsWith(".html"), root)).toEqual([page]);
+  });
 
   test("skips dot directories on the git and walk paths alike", async () => {
-    const root = join(dir, "dots")
-    mkdirSync(root, { recursive: true })
-    git(root, "init", "-q")
-    const visible = write(root, "src/keep.ts", "export const a = 1")
-    write(root, ".storybook/hidden.ts", "export const a = 1")
-    git(root, "add", "-f", "src/keep.ts", ".storybook/hidden.ts")
-    const outside = join(dir, "dots-plain")
-    write(outside, "src/keep.ts", "export const a = 1")
-    write(outside, ".storybook/hidden.ts", "export const a = 1")
+    const root = join(dir, "dots");
+    mkdirSync(root, { recursive: true });
+    git(root, "init", "-q");
+    const visible = write(root, "src/keep.ts", "export const a = 1");
+    write(root, ".storybook/hidden.ts", "export const a = 1");
+    git(root, "add", "-f", "src/keep.ts", ".storybook/hidden.ts");
+    const outside = join(dir, "dots-plain");
+    write(outside, "src/keep.ts", "export const a = 1");
+    write(outside, ".storybook/hidden.ts", "export const a = 1");
 
-    expect(await collect([root], accept, root)).toEqual([visible])
-    expect(await collect([outside], accept, outside)).toEqual([join(outside, "src/keep.ts")])
-  })
+    expect(await collect([root], accept, root)).toEqual([visible]);
+    expect(await collect([outside], accept, outside)).toEqual([join(outside, "src/keep.ts")]);
+  });
 
-  test("still rejects missing roots", () => expect(collect([join(dir, "missing")], accept, dir)).rejects.toMatchObject({ code: "ENOENT" }))
-})
+  test("still rejects missing roots", () =>
+    expect(collect([join(dir, "missing")], accept, dir)).rejects.toMatchObject({ code: "ENOENT" }));
+});

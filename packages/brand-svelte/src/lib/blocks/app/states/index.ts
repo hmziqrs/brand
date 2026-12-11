@@ -9,13 +9,13 @@ import SkeletonTable from "./skeleton-table.svelte";
 import SkeletonText from "./skeleton-text.svelte";
 
 export {
-	DataState,
-	EmptyState,
-	ErrorState,
-	NoResults,
-	SkeletonDetails,
-	SkeletonSettings,
-	SkeletonStats,
-	SkeletonTable,
-	SkeletonText,
+  DataState,
+  EmptyState,
+  ErrorState,
+  NoResults,
+  SkeletonDetails,
+  SkeletonSettings,
+  SkeletonStats,
+  SkeletonTable,
+  SkeletonText,
 };

@@ -1,5 +1,5 @@
-import { docsSite } from '#lib/content.js';
+import { docsSite } from "#lib/content.js";
 
 export async function load() {
-	return { site: await docsSite() };
+  return { site: await docsSite() };
 }

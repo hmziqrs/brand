@@ -3,11 +3,19 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { buildRegistries, isCoreOnNpm, packCore, serveRegistries, type PackedCore, type RegistryServer } from "./local-kit.ts";
+import {
+  buildRegistries,
+  isCoreOnNpm,
+  packCore,
+  serveRegistries,
+  type PackedCore,
+  type RegistryServer,
+} from "./local-kit.ts";
 import { readJson, REGISTRY_BASE } from "../registry-lib.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
-const USAGE = 'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--static] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--no-install] [--keep-failed]';
+const USAGE =
+  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--static] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--no-install] [--keep-failed]';
 
 type PkgJson = {
   name: string;
@@ -57,8 +65,14 @@ if (!fromRoot.startsWith("..") && !isAbsolute(fromRoot)) {
 if (existsSync(dest) && readdirSync(dest).length > 0) fail(`${dest} exists and is not empty.`);
 
 const name = flags.name ?? basename(dest);
-if (/["'`\\$<>{}\n]/.test(name)) fail("--name can't hold quotes, backslashes, $, braces or angle brackets, since it is written into the source: " + name);
-const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+if (/["'`\\$<>{}\n]/.test(name))
+  fail(
+    "--name can't hold quotes, backslashes, $, braces or angle brackets, since it is written into the source: " + name,
+  );
+const slug = name
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-+|-+$/g, "");
 if (!slug) fail(`Can't make a package name from "${name}". Pass --name.`);
 const letters = name.replace(/[^\p{L}\p{N}]/gu, "");
 const symbol = flags.symbol ?? `${letters.charAt(0).toUpperCase()}${letters.charAt(1).toLowerCase()}`;
@@ -98,10 +112,16 @@ try {
   mkdirSync(dest, { recursive: true });
   cpSync(boilerplate, dest, {
     recursive: true,
-    filter: (src) => !/^(node_modules|dist|build|\.svelte-kit|\.astro|storybook-static|tsconfig\.tsbuildinfo)([\\/]|$)/.test(relative(boilerplate, src)),
+    filter: (src) =>
+      !/^(node_modules|dist|build|\.svelte-kit|\.astro|storybook-static|tsconfig\.tsbuildinfo)([\\/]|$)/.test(
+        relative(boilerplate, src),
+      ),
   });
 
-  rmSync(join(dest, kind === "astro" ? "src/pages/kit/visual" : "src/routes/kit/visual"), { recursive: true, force: true });
+  rmSync(join(dest, kind === "astro" ? "src/pages/kit/visual" : "src/routes/kit/visual"), {
+    recursive: true,
+    force: true,
+  });
 
   log(`Naming it ${name}`);
   const pkgPath = join(dest, "package.json");
@@ -174,7 +194,10 @@ async function checkSources(): Promise<void> {
   const problems: string[] = [];
   if (!flags.core && !isCoreOnNpm(coreVersion)) problems.push(`@hmziqrs/brand-core ${coreVersion} is not on npm.`);
   const kit = `${(flags.registry ?? REGISTRY_BASE).replace(/\/+$/, "")}/r/${kind}/kit.json`;
-  const status = await fetch(kit, { method: "HEAD" }).then((r) => String(r.status), (e: Error) => e.message);
+  const status = await fetch(kit, { method: "HEAD" }).then(
+    (r) => String(r.status),
+    (e: Error) => e.message,
+  );
   if (status !== "200") problems.push(`${kit} answered ${status}.`);
   if (problems.length === 0) return;
   fail(
@@ -196,7 +219,11 @@ function vendorCore(spec: string): string {
 }
 
 function renderIcons(): void {
-  const result = spawnSync("bun", [join(root, "scripts/assets/render-assets.ts"), "--name", name, "--symbol", symbol, "--out", assetsFolder], { cwd: root, stdio: "pipe" });
+  const result = spawnSync(
+    "bun",
+    [join(root, "scripts/assets/render-assets.ts"), "--name", name, "--symbol", symbol, "--out", assetsFolder],
+    { cwd: root, stdio: "pipe" },
+  );
   if (result.status === 0) console.log(`   icons: ${name} (${symbol})`);
   else console.warn(`   ! icons stay on the placeholder: ${result.stderr.toString().trim()}`);
 }
@@ -204,11 +231,20 @@ function renderIcons(): void {
 function wireKit(): void {
   if (kind === "svelte") {
     rewrite(join(dest, "vite.config.ts"), [
-      [/const brand = fileURLToPath\(new URL\('[^']+', import\.meta\.url\)\);/, "const brand = fileURLToPath(new URL('./src/lib/brand', import.meta.url));"],
-      [/['"](?:\.\.\/)+packages\/brand-core\/src\/([^'"]+)\.js['"]/g, "'@hmziqrs/brand-core/$1'"],
+      [
+        /const brand = fileURLToPath\(new URL\(['"][^'"]+['"], import\.meta\.url\)\);/,
+        'const brand = fileURLToPath(new URL("./src/lib/brand", import.meta.url));',
+      ],
     ]);
-    rewrite(join(dest, "src/app.css"), [[/^@source "\.\.\/\.\.\/\.\.\/packages\/brand-svelte\/src";$/m, '@source "./lib/brand";']]);
-    rewrite(join(dest, "src/lib/example.ts"), [[/(export const site = \{\s*name: )'[^']*'/, "$1'" + name + "'"]]);
+    rewriteIf(join(dest, "vite.config.ts"), [
+      [/['"](?:\.\.\/)+packages\/brand-core\/src\/([^'"]+)\.js['"]/g, '"@hmziqrs/brand-core/$1"'],
+    ]);
+    rewrite(join(dest, "src/app.css"), [
+      [/^@source "\.\.\/\.\.\/\.\.\/packages\/brand-svelte\/src";$/m, '@source "./lib/brand";'],
+    ]);
+    rewrite(join(dest, "src/lib/example.ts"), [
+      [/(export const site = \{\s*name: )['"][^'"]*['"]/, `$1${JSON.stringify(name)}`],
+    ]);
     rewrite(join(dest, "src/lib/site-frame.svelte"), [[/© 2026 example\./, "© 2026 {site.name}."]]);
     return;
   }
@@ -257,14 +293,7 @@ function writeSiteModule(): void {
 function writeCopySources(kitDir: string): void {
   const file = join(kitDir, "styles/sources.css");
   if (!existsSync(join(kitDir, "styles"))) return;
-  writeFileSync(
-    file,
-    [
-      '@source "../";',
-      '@source "../../../../node_modules/@hmziqrs/brand-core/src";',
-      "",
-    ].join("\n"),
-  );
+  writeFileSync(file, ['@source "../";', '@source "../../../../node_modules/@hmziqrs/brand-core/src";', ""].join("\n"));
 }
 
 function makeStatic(pkgPath: string): void {
@@ -279,13 +308,21 @@ function makeStatic(pkgPath: string): void {
       [/^import node from "@astrojs\/node";\n/m, ""],
       [/(?:^\s*\/\/.*\n)*^\s*adapter: node\(.*\),\n\s*output: "server",\n/m, '  output: "static",\n'],
     ]);
-    remove("src/pages/app", "src/pages/kit", "src/pages/live", "src/actions", "src/components/app", "src/components/kit", "src/lib/app");
+    remove(
+      "src/pages/app",
+      "src/pages/kit",
+      "src/pages/live",
+      "src/actions",
+      "src/components/app",
+      "src/components/kit",
+      "src/lib/app",
+    );
   } else {
     delete pkg.dependencies?.["@sveltejs/adapter-bun"];
     delete pkg.devDependencies?.["@sveltejs/adapter-bun"];
     pkg.devDependencies = { ...pkg.devDependencies, "@sveltejs/adapter-static": "^4.0.1" };
     rewrite(join(dest, "vite.config.ts"), [
-      [/from '@sveltejs\/adapter-bun';/, "from '@sveltejs/adapter-static';"],
+      [/from ['"]@sveltejs\/adapter-bun['"];/, 'from "@sveltejs/adapter-static";'],
       [/adapter: adapter\(\)/, "adapter: adapter(),\n\t\t\tprerender: { handleMissingId: 'ignore' }"],
     ]);
     remove(
@@ -314,7 +351,13 @@ function writeComponents(registry: string): void {
     writeJson(join(dest, "components.json"), {
       $schema: "https://shadcn-svelte.com/schema.json",
       tailwind: { css: "src/app.css", baseColor: "neutral" },
-      aliases: { components: "$brand/components", utils: "$brand/utils", ui: "$brand/ui", hooks: "$brand/hooks", lib: "$brand" },
+      aliases: {
+        components: "$brand/components",
+        utils: "$brand/utils",
+        ui: "$brand/ui",
+        hooks: "$brand/hooks",
+        lib: "$brand",
+      },
       typescript: true,
       registry: `${registry}/r/svelte`,
       style: "vega",
@@ -327,7 +370,13 @@ function writeComponents(registry: string): void {
     style: "new-york",
     rsc: false,
     tailwind: { config: "", css: "src/styles/app.css", baseColor: "neutral", cssVariables: true },
-    aliases: { components: "src/components", utils: "src/lib/utils", ui: "src/components/ui", lib: "src/lib", hooks: "src/hooks" },
+    aliases: {
+      components: "src/components",
+      utils: "src/lib/utils",
+      ui: "src/components/ui",
+      lib: "src/lib",
+      hooks: "src/hooks",
+    },
     iconLibrary: "lucide",
     registries: { "@hmziq": `${registry}/r/astro/{name}.json` },
   });
@@ -338,7 +387,12 @@ function writeAgeGate(): void {
   const ownPackages = ["@hmziqrs/brand-core", "@hmziqrs/brand-check"];
   writeFileSync(
     join(dest, "bunfig.toml"),
-    ["[install]", `minimumReleaseAge = ${oneDayInSeconds}`, `minimumReleaseAgeExcludes = ${JSON.stringify(ownPackages)}`, ""].join("\n"),
+    [
+      "[install]",
+      `minimumReleaseAge = ${oneDayInSeconds}`,
+      `minimumReleaseAgeExcludes = ${JSON.stringify(ownPackages)}`,
+      "",
+    ].join("\n"),
   );
 }
 

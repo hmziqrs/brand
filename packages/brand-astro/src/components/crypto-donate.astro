@@ -49,7 +49,7 @@ const catalog = JSON.stringify({
     icon: o.icon,
     routes: o.routes.map((r) => ({ chain: r.chain.id, address: r.address, token: r.token, decimals: r.decimals, uri: r.uri })),
   })),
-} satisfies DonateCatalog);
+} satisfies DonateCatalog).replace(/</g, "\\u003c");
 
 ---
 

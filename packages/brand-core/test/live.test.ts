@@ -11,11 +11,16 @@ beforeEach(() => {
   media = Object.assign(new EventTarget(), { matches: false });
   vi.stubGlobal("document", doc);
   vi.stubGlobal("window", { matchMedia: () => media });
-  vi.stubGlobal("IntersectionObserver", class {
-    constructor(callback: typeof intersect) { intersect = callback; }
-    observe() {}
-    disconnect() {}
-  });
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(callback: typeof intersect) {
+        intersect = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
 });
 
 afterEach(() => {
@@ -27,7 +32,11 @@ describe("live preview lifecycle", () => {
   it("counts visible playback only, holds completion, replays, and cleans up", () => {
     const ticks: number[] = [];
     const states: LivePlayback[] = [];
-    const demo = startLiveDemo({} as HTMLElement, (time) => ticks.push(time), (state) => states.push(state));
+    const demo = startLiveDemo(
+      {} as HTMLElement,
+      (time) => ticks.push(time),
+      (state) => states.push(state),
+    );
     vi.advanceTimersByTime(5000);
     expect(ticks).toEqual([]);
     intersect([{ isIntersecting: true }]);

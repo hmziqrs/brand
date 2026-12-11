@@ -8,12 +8,12 @@ import TableSkeletonRows from "./table-skeleton-rows.svelte";
 import TableStateRow from "./table-state-row.svelte";
 
 export {
-	AppTableFrame,
-	RowActions,
-	RowCheckbox,
-	SelectAllCheckbox,
-	SortableHead,
-	TablePagination,
-	TableSkeletonRows,
-	TableStateRow,
+  AppTableFrame,
+  RowActions,
+  RowCheckbox,
+  SelectAllCheckbox,
+  SortableHead,
+  TablePagination,
+  TableSkeletonRows,
+  TableStateRow,
 };

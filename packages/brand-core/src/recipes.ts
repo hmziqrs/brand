@@ -10,22 +10,23 @@ export const type = {
   small: "text-sm text-muted-foreground",
   label: "text-sm font-medium text-muted-foreground",
   number: "font-medium tabular-nums text-brand-ink",
-} as const
+} as const;
 
-export type TypeRole = keyof typeof type
+export type TypeRole = keyof typeof type;
 
-export const typeSizes = ["display", "title", "headline", "section", "figure", "lede", "body", "code"] as const
+export const typeSizes = ["display", "title", "headline", "section", "figure", "lede", "body", "code"] as const;
 
-export type TypeSize = (typeof typeSizes)[number]
+export type TypeSize = (typeof typeSizes)[number];
 
-export const focusRing = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+export const focusRing = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
-export const measure = "max-w-[46rem]"
+export const measure = "max-w-[46rem]";
 
-export const rail = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16"
+export const rail = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16";
 
-export const railAside = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)] lg:gap-x-12"
+export const railAside = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)] lg:gap-x-12";
 
-export const signatureSize = (name: string): string => `${Math.min(33, 100 / (0.52 * name.length + 0.43)).toFixed(2)}cqw`
+export const signatureSize = (name: string): string =>
+  `${Math.min(33, 100 / (0.52 * name.length + 0.43)).toFixed(2)}cqw`;
 
-export const iconSize = { logo: "size-4", line: "size-4", tile: "size-5", lone: "size-5" } as const
+export const iconSize = { logo: "size-4", line: "size-4", tile: "size-5", lone: "size-5" } as const;

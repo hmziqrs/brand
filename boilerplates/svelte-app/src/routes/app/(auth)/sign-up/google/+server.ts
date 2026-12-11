@@ -1,6 +1,6 @@
-import { redirect } from '@sveltejs/kit';
-import type { RequestHandler } from './$types';
+import { redirect } from "@sveltejs/kit";
+import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = () => {
-	redirect(303, '/app/sign-up?provider=google');
+  redirect(303, "/app/sign-up?provider=google");
 };

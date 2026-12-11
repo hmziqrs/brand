@@ -2,8 +2,12 @@ import { z } from "astro/zod";
 import type { BrandExtension, ResolvedBrandOptions } from "./types.ts";
 
 const isHook = (value: unknown) => typeof value === "function";
-const setupHook = z.custom<NonNullable<BrandExtension["hooks"]["brand:setup"]>>(isHook, { message: "Expected a function" });
-const buildDoneHook = z.custom<NonNullable<BrandExtension["hooks"]["brand:build:done"]>>(isHook, { message: "Expected a function" });
+const setupHook = z.custom<NonNullable<BrandExtension["hooks"]["brand:setup"]>>(isHook, {
+  message: "Expected a function",
+});
+const buildDoneHook = z.custom<NonNullable<BrandExtension["hooks"]["brand:build:done"]>>(isHook, {
+  message: "Expected a function",
+});
 
 const extension = z.object({
   name: z.string().min(1),

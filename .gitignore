@@ -53,6 +53,7 @@ debug-storybook.log
 .gemini
 .codex
 .agents
+skills-lock.json
 
 
 # Copied from the root CHANGELOG.md by scripts/release.ts

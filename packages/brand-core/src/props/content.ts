@@ -1,15 +1,15 @@
-import type { ChangeRelease, ChangeSpots } from "../changelog";
-import type { ChangeKind, ChannelData, InstallCommand, PostSection, ReleasePictureInfo, TopicTone } from "../data";
-import type { DocsBlock, DocsMenuGroup, DocsSiteData } from "../docs-reference";
-import type { FaqPageData } from "../faq-search";
-import type { LegalDoc, LegalDocument } from "../legal-page";
-import type { LineArtKind } from "../motion/line-art";
-import type { NotFoundPageData } from "../not-found-page";
-import type { RichBlock } from "../rich-blocks";
-import type { SocialPlatform } from "../social";
-import type { Tone } from "../tones";
-import type { Author, DateInput, HeadingLevel, Link, Picture, PostItem, TocItem, TopicShelf } from "../vocabulary";
-import type { NewsletterBandProps } from "./sections";
+import type { ChangeRelease, ChangeSpots } from "../changelog.ts";
+import type { ChangeKind, ChannelData, InstallCommand, PostSection, ReleasePictureInfo, TopicTone } from "../data.ts";
+import type { DocsBlock, DocsMenuGroup, DocsSiteData } from "../docs-reference.ts";
+import type { FaqPageData } from "../faq-search.ts";
+import type { LegalDoc, LegalDocument } from "../legal-page.ts";
+import type { LineArtKind } from "../motion/line-art.ts";
+import type { NotFoundPageData } from "../not-found-page.ts";
+import type { RichBlock } from "../rich-blocks.ts";
+import type { SocialPlatform } from "../social.ts";
+import type { Tone } from "../tones.ts";
+import type { Author, DateInput, HeadingLevel, Link, Picture, PostItem, TocItem, TopicShelf } from "../vocabulary.ts";
+import type { NewsletterBandProps } from "./sections.ts";
 
 export type BylineProps = {
   author?: Author;
@@ -187,10 +187,10 @@ export type KindTagProps = {
 };
 
 export type ContactChannelsProps = {
-	note?: string;
-	variant?: "list" | "cards";
-	cols?: 2 | 4;
-	channels: ChannelData[];
+  note?: string;
+  variant?: "list" | "cards";
+  cols?: 2 | 4;
+  channels: ChannelData[];
 };
 
 export type PostHeaderProps = {
@@ -300,10 +300,10 @@ export type LegalDocumentProps = {
 };
 
 export type ChecksProps = {
-	items: string[];
+  items: string[];
 };
 
 export type InstallBlockProps = {
-	commands: readonly InstallCommand[];
-	items: string[];
+  commands: readonly InstallCommand[];
+  items: string[];
 };

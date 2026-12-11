@@ -4,15 +4,15 @@ import type { Component, Snippet } from "svelte";
 export type Icon = Component<{ class?: string }>;
 
 export type NavItem = {
-	label: string;
-	href: string;
-	icon?: Icon;
-	badge?: Snippet;
-	exact?: boolean;
-	items?: NavItem[];
+  label: string;
+  href: string;
+  icon?: Icon;
+  badge?: Snippet;
+  exact?: boolean;
+  items?: NavItem[];
 };
 
 export type NavGroup = {
-	label?: string;
-	items: NavItem[];
+  label?: string;
+  items: NavItem[];
 };

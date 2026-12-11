@@ -7,11 +7,13 @@
   "exports": {
     "./pieces.json": "./pieces.json",
     "./pieces.schema.json": "./pieces.schema.json",
-    "./markup-fixtures.json": "./markup-fixtures.json"
+    "./markup-fixtures.json": "./markup-fixtures.json",
+    "./markup-functions": "./markup-functions.ts"
   },
   "files": [
     "pieces.json",
     "pieces.schema.json",
-    "markup-fixtures.json"
+    "markup-fixtures.json",
+    "markup-functions.ts"
   ]
 }

@@ -1,21 +1,27 @@
-import { Composition, Still } from "remotion"
+import { Composition, Still } from "remotion";
 
-import { Intro } from "./Intro"
-import { Outro } from "./Outro"
-import { RingLoop } from "./RingLoop"
-import { Thumbnail } from "./Thumbnail"
-import { loops, loopSeed } from "./loops"
+import { Intro } from "./Intro";
+import { Outro } from "./Outro";
+import { RingLoop } from "./RingLoop";
+import { Thumbnail } from "./Thumbnail";
+import { loops, loopSeed } from "./loops";
 
-const fps = 30
-const wide = { width: 1920, height: 1080, fps } as const
-const rippleTurn = loops.find((loop) => loop.preset === "ripple-turn")
-if (!rippleTurn) throw new Error("Ripple turn loop is missing.")
+const fps = 30;
+const wide = { width: 1920, height: 1080, fps } as const;
+const rippleTurn = loops.find((loop) => loop.preset === "ripple-turn");
+if (!rippleTurn) throw new Error("Ripple turn loop is missing.");
 
 export const RemotionRoot = () => (
   <>
     <Composition id="intro" component={Intro} durationInFrames={5 * fps} {...wide} />
     <Composition id="outro" component={Outro} durationInFrames={10 * fps} {...wide} />
-    <Still id="thumbnail" component={Thumbnail} width={3840} height={2160} defaultProps={{ title: "One kit, every site", name: "hmziq" }} />
+    <Still
+      id="thumbnail"
+      component={Thumbnail}
+      width={3840}
+      height={2160}
+      defaultProps={{ title: "One kit, every site", name: "hmziq" }}
+    />
     {loops.map((loop) => (
       <Composition
         key={loop.preset}
@@ -26,6 +32,14 @@ export const RemotionRoot = () => (
         {...wide}
       />
     ))}
-    <Composition id="ripple-turn-640" component={RingLoop} durationInFrames={Math.round(rippleTurn.period * 15)} width={640} height={360} fps={15} defaultProps={{ motion: rippleTurn.motion, seed: loopSeed }} />
+    <Composition
+      id="ripple-turn-640"
+      component={RingLoop}
+      durationInFrames={Math.round(rippleTurn.period * 15)}
+      width={640}
+      height={360}
+      fps={15}
+      defaultProps={{ motion: rippleTurn.motion, seed: loopSeed }}
+    />
   </>
-)
+);

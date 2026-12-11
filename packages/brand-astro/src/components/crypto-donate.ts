@@ -1,9 +1,35 @@
 import { button as buttonClass } from "#brand/starwind/button/variants.ts";
 import { input as inputClass } from "#brand/starwind/input/variants.ts";
 import { cn } from "#brand/utils.ts";
-import { searchOptions, type DonateChain, type DonateOption, type DonateRoute } from "@hmziqrs/brand-core/donate/chains";
-import { coinOf, familyName, groupAddress, namedChainId, payLink, qrLabel, qrPath, routeOf, sendSteps, shortAddress, startState } from "@hmziqrs/brand-core/donate/state";
-import { discoverWallets, famousWallets, fromUnits, toUnits, txUrl, walletError, type DonateWallet, type SendStep } from "@hmziqrs/brand-core/donate/wallets";
+import {
+  searchOptions,
+  type DonateChain,
+  type DonateOption,
+  type DonateRoute,
+} from "@hmziqrs/brand-core/donate/chains";
+import {
+  coinOf,
+  familyName,
+  groupAddress,
+  namedChainId,
+  payLink,
+  qrLabel,
+  qrPath,
+  routeOf,
+  sendSteps,
+  shortAddress,
+  startState,
+} from "@hmziqrs/brand-core/donate/state";
+import {
+  discoverWallets,
+  famousWallets,
+  fromUnits,
+  toUnits,
+  txUrl,
+  walletError,
+  type DonateWallet,
+  type SendStep,
+} from "@hmziqrs/brand-core/donate/wallets";
 import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
 import { mountEach } from "@hmziqrs/brand-core/page";
 
@@ -35,7 +61,13 @@ function needClose<T extends Element = Element>(el: Element, selector: string): 
 
 export type DonateCatalog = {
   chains: Record<string, DonateChain>;
-  coins: { id: string; name: string; ticker: string; icon: { path: string }; routes: { chain: string; address: string; token?: string; decimals: number; uri: string }[] }[];
+  coins: {
+    id: string;
+    name: string;
+    ticker: string;
+    icon: { path: string };
+    routes: { chain: string; address: string; token?: string; decimals: number; uri: string }[];
+  }[];
 };
 type Status =
   | { kind: "idle" }
@@ -60,7 +92,11 @@ const turns = new WeakMap<SVGSVGElement, Map<number, number>>();
 
 type Attrs = Record<string, string | number | boolean | EventListener | null | undefined>;
 
-function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Attrs = {}, ...children: (Node | string | false | null | undefined)[]): HTMLElementTagNameMap[K] {
+function h<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  props: Attrs = {},
+  ...children: (Node | string | false | null | undefined)[]
+): HTMLElementTagNameMap[K] {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
     if (value === undefined || value === false || value === null) continue;
@@ -126,6 +162,11 @@ function drawQr(el: HTMLElement, value: string) {
     return;
   }
   const box = cv.getBoundingClientRect();
+  if (!box.width || !box.height) {
+    svg.classList.remove("invisible");
+    cv.classList.add("invisible");
+    return;
+  }
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(box.width * dpr);
   cv.height = Math.round(box.height * dpr);
@@ -138,7 +179,8 @@ function drawQr(el: HTMLElement, value: string) {
     const a = (size - side) / 2;
     return x >= a - 0.5 && x < a + side + 0.5 && y >= a - 0.5 && y < a + side + 0.5;
   };
-  const delay = (grid: typeof next, x: number, y: number) => (Math.hypot(x / grid.size - 0.5, y / grid.size - 0.5) / reach) * RIPPLE;
+  const delay = (grid: typeof next, x: number, y: number) =>
+    (Math.hypot(x / grid.size - 0.5, y / grid.size - 0.5) / reach) * RIPPLE;
   const draw = (grid: typeof next, at: (x: number, y: number, on: boolean) => number) => {
     const unit = cv.width / (grid.size + 2);
     for (let y = 0; y < grid.size; y++) {
@@ -237,7 +279,13 @@ class DonateCard {
       name: c.name,
       ticker: c.ticker,
       icon: c.icon,
-      routes: c.routes.map((r): DonateRoute => ({ chain: this.catalog.chains[r.chain], address: r.address, token: r.token, decimals: r.decimals, uri: r.uri })),
+      routes: c.routes.map((r): DonateRoute => ({
+        chain: this.catalog.chains[r.chain],
+        address: r.address,
+        token: r.token,
+        decimals: r.decimals,
+        uri: r.uri,
+      })),
     }));
     const start = startState(this.options, root.dataset.coin, root.dataset.chain);
     this.state = { coin: start.coinId, chain: start.chainId, query: "", rowsOpen: true, picker: false };
@@ -264,8 +312,23 @@ class DonateCard {
     return el;
   }
 
-  private btn(variantName: NonNullable<ButtonLook["variant"]>, size: NonNullable<ButtonLook["size"]>, props: Attrs, ...children: (Node | string | false)[]) {
-    return h("button", { type: "button", "data-slot": "button", "data-variant": variantName, class: buttonClass({ variant: variantName, size }), ...props }, ...children);
+  private btn(
+    variantName: NonNullable<ButtonLook["variant"]>,
+    size: NonNullable<ButtonLook["size"]>,
+    props: Attrs,
+    ...children: (Node | string | false)[]
+  ) {
+    return h(
+      "button",
+      {
+        type: "button",
+        "data-slot": "button",
+        "data-variant": variantName,
+        class: buttonClass({ variant: variantName, size }),
+        ...props,
+      },
+      ...children,
+    );
   }
 
   private walletsFor(route: DonateRoute) {
@@ -284,14 +347,27 @@ class DonateCard {
     if (!account) return this.renderWallet();
     this.renderWallet();
     const balance = await w.balance(r, account).catch(() => undefined);
-    if (w === this.pickWallet() && r === this.current().route && this.holder?.account === account) this.holder = { account, balance };
+    if (w === this.pickWallet() && r === this.current().route && this.holder?.account === account)
+      this.holder = { account, balance };
     this.renderWallet();
   }
 
   private explorer(route: DonateRoute, hashValue: string) {
     const url = txUrl(route.chain, hashValue);
     if (!url) return undefined;
-    return h("a", { href: url, target: "_blank", rel: "noreferrer", "data-slot": "button", "data-variant": "outline", class: buttonClass({ variant: "outline", size: "sm" }) }, `View on ${new URL(url).host}`, this.icon("arrow"));
+    return h(
+      "a",
+      {
+        href: url,
+        target: "_blank",
+        rel: "noreferrer",
+        "data-slot": "button",
+        "data-variant": "outline",
+        class: buttonClass({ variant: "outline", size: "sm" }),
+      },
+      `View on ${new URL(url).host}`,
+      this.icon("arrow"),
+    );
   }
 
   private fallback(route: DonateRoute, className: string | undefined) {
@@ -306,16 +382,40 @@ class DonateCard {
           ` wallet that reaches ${route.chain.name} in this browser. Send from `,
           ...famousWallets[family].flatMap((f, i, all) => [
             i ? (i === all.length - 1 ? " or " : ", ") : "",
-            h("a", { href: f.url, target: "_blank", rel: "noreferrer", class: "text-brand-ink underline underline-offset-3" }, f.name),
+            h(
+              "a",
+              {
+                href: f.url,
+                target: "_blank",
+                rel: "noreferrer",
+                class: "text-brand-ink underline underline-offset-3",
+              },
+              f.name,
+            ),
           ]),
           ", or scan the code with a phone wallet.",
         )
-      : h("p", { class: "text-sm text-foreground/85" }, "Pay from a wallet app on this device, or scan the code with your phone.");
+      : h(
+          "p",
+          { class: "text-sm text-foreground/85" },
+          "Pay from a wallet app on this device, or scan the code with your phone.",
+        );
     return h(
       "div",
       { "data-slot": "donate-wallet", class: cn("flex flex-col gap-3", className) },
       text,
-      link && h("a", { href: link, "data-slot": "button", "data-variant": "outline", class: cn(buttonClass({ variant: "outline", size: "sm" }), "self-start") }, this.icon("wallet"), "Open in wallet app"),
+      link &&
+        h(
+          "a",
+          {
+            href: link,
+            "data-slot": "button",
+            "data-variant": "outline",
+            class: cn(buttonClass({ variant: "outline", size: "sm" }), "self-start"),
+          },
+          this.icon("wallet"),
+          "Open in wallet app",
+        ),
     );
   }
 
@@ -342,7 +442,9 @@ class DonateCard {
                 this.renderWallet();
               },
             },
-            x.icon ? h("img", { src: x.icon, alt: "", class: "size-4 rounded-[25%]" }) : this.icon("wallet", "lucide size-4"),
+            x.icon
+              ? h("img", { src: x.icon, alt: "", class: "size-4 rounded-[25%]" })
+              : this.icon("wallet", "lucide size-4"),
             x.name,
           ),
         ),
@@ -363,10 +465,21 @@ class DonateCard {
         ...steps.map((s, i) =>
           h(
             "li",
-            { class: cn("flex items-center gap-3 text-sm", i > at && "text-muted-foreground", i === at && "font-medium") },
+            {
+              class: cn(
+                "flex items-center gap-3 text-sm",
+                i > at && "text-muted-foreground",
+                i === at && "font-medium",
+              ),
+            },
             this.marker(i < at, cn(i < at ? "text-success" : i === at ? "text-brand-ink" : "text-foreground/30")),
             s.label,
-            i === at && h("span", { class: "ml-auto font-mono text-xs text-brand-ink" }, s.id === "chain" ? "pending" : "waiting"),
+            i === at &&
+              h(
+                "span",
+                { class: "ml-auto font-mono text-xs text-brand-ink" },
+                s.id === "chain" ? "pending" : "waiting",
+              ),
           ),
         ),
       ),
@@ -378,21 +491,37 @@ class DonateCard {
     return h(
       "div",
       { class: "flex flex-col gap-3 rounded-card p-4 ring-1 ring-success/40", "aria-live": "polite" },
-      h("p", { class: "flex items-center gap-3 text-sm font-medium" }, this.marker(true, "text-success"), `Sent ${sent.amount} ${coin.ticker} on ${route.chain.name}. Thank you!`),
+      h(
+        "p",
+        { class: "flex items-center gap-3 text-sm font-medium" },
+        this.marker(true, "text-success"),
+        `Sent ${sent.amount} ${coin.ticker} on ${route.chain.name}. Thank you!`,
+      ),
       sent.confirmed === undefined &&
-        h("p", { class: "text-sm text-foreground/75" }, route.chain.family === "bitcoin" ? "Bitcoin takes about 10 minutes to include it." : `${route.chain.name} hasn't included it yet; the explorer shows when it does.`),
+        h(
+          "p",
+          { class: "text-sm text-foreground/75" },
+          route.chain.family === "bitcoin"
+            ? "Bitcoin takes about 10 minutes to include it."
+            : `${route.chain.name} hasn't included it yet; the explorer shows when it does.`,
+        ),
       h("p", { class: "truncate font-mono text-xs text-muted-foreground" }, sent.hash),
       h(
         "div",
         { class: "flex flex-wrap items-center gap-2" },
         this.explorer(route, sent.hash),
-        this.btn("ghost", "sm", {
-          onclick: () => {
-            this.status = { kind: "idle" };
-            this.amount = "";
-            this.renderWallet();
+        this.btn(
+          "ghost",
+          "sm",
+          {
+            onclick: () => {
+              this.status = { kind: "idle" };
+              this.amount = "";
+              this.renderWallet();
+            },
           },
-        }, "Send another"),
+          "Send another",
+        ),
       ),
     );
   }
@@ -410,7 +539,12 @@ class DonateCard {
       oninput: (e: Event) => (this.amount = (e.target as HTMLInputElement).value),
     });
     field.value = this.amount;
-    const ticker = h("span", { "data-donate-text": "" }, h("span", { class: "sr-only" }, coin.ticker), h("span", { "aria-hidden": "true" }, coin.ticker));
+    const ticker = h(
+      "span",
+      { "data-donate-text": "" },
+      h("span", { class: "sr-only" }, coin.ticker),
+      h("span", { "aria-hidden": "true" }, coin.ticker),
+    );
     const children: Node[] = [
       h(
         "div",
@@ -419,13 +553,23 @@ class DonateCard {
           "div",
           { class: "relative min-w-0 flex-1" },
           field,
-          h("span", { class: "pointer-events-none absolute inset-y-0 right-3 grid place-items-center font-mono text-xs text-muted-foreground" }, ticker),
+          h(
+            "span",
+            {
+              class:
+                "pointer-events-none absolute inset-y-0 right-3 grid place-items-center font-mono text-xs text-muted-foreground",
+            },
+            ticker,
+          ),
         ),
         this.btn("primary", "md", { type: "submit" }, this.icon("wallet"), "Send"),
       ),
     ];
     if (!this.holder) return children;
-    const held = this.holder.balance !== undefined ? `${fromUnits(this.holder.balance, route.decimals)} ${coin.ticker} available` : undefined;
+    const held =
+      this.holder.balance !== undefined
+        ? `${fromUnits(this.holder.balance, route.decimals)} ${coin.ticker} available`
+        : undefined;
     const balance = this.holder.balance;
     children.push(
       h(
@@ -433,29 +577,69 @@ class DonateCard {
         { class: "flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground" },
         h("span", { class: "truncate" }, `From ${shortAddress(this.holder.account)}`),
         held && h("span", { "aria-hidden": "true" }, "·"),
-        held && (route.token
-          ? h("button", { type: "button", class: "shrink-0 underline-offset-3 transition-colors outline-none hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline motion-reduce:transition-none", title: "Send all of it", onclick: () => {
-              this.amount = fromUnits(balance ?? 0n, route.decimals, route.decimals);
-              field.value = this.amount;
-            } }, held)
-          : h("span", { class: "shrink-0" }, held)),
+        held &&
+          (route.token
+            ? h(
+                "button",
+                {
+                  type: "button",
+                  class:
+                    "shrink-0 underline-offset-3 transition-colors outline-none hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline motion-reduce:transition-none",
+                  title: "Send all of it",
+                  onclick: () => {
+                    this.amount = fromUnits(balance ?? 0n, route.decimals, route.decimals);
+                    field.value = this.amount;
+                  },
+                },
+                held,
+              )
+            : h("span", { class: "shrink-0" }, held)),
       ),
     );
     return children;
   }
 
-  private form(coin: DonateOption, route: DonateRoute, w: DonateWallet, list: DonateWallet[], className: string | undefined) {
+  private form(
+    coin: DonateOption,
+    route: DonateRoute,
+    w: DonateWallet,
+    list: DonateWallet[],
+    className: string | undefined,
+  ) {
     const busy = this.status.kind === "busy";
-    const children: (Node | string | false)[] = [h("p", { class: "text-sm text-foreground/85" }, `Or send ${coin.ticker} on ${route.chain.name} from your browser wallet`)];
-    if (route.chain.testnet) children.push(h("p", { class: "flex items-center gap-2 font-mono text-xs text-brand-ink" }, this.marker(false, "text-brand-ink"), "Test network · these coins are worth nothing"));
+    const children: (Node | string | false)[] = [
+      h(
+        "p",
+        { class: "text-sm text-foreground/85" },
+        `Or send ${coin.ticker} on ${route.chain.name} from your browser wallet`,
+      ),
+    ];
+    if (route.chain.testnet)
+      children.push(
+        h(
+          "p",
+          { class: "flex items-center gap-2 font-mono text-xs text-brand-ink" },
+          this.marker(false, "text-brand-ink"),
+          "Test network · these coins are worth nothing",
+        ),
+      );
     children.push(...this.walletChoices(w, list, busy));
     if (this.status.kind === "busy") children.push(this.progressBlock(route, w));
     else if (this.status.kind === "sent") children.push(this.sentBlock(coin, route, this.status));
     else {
       children.push(...this.amountBlock(coin, route));
-      if (this.status.kind === "error") children.push(h("p", { class: "text-sm text-destructive", role: "alert" }, this.status.text));
+      if (this.status.kind === "error")
+        children.push(h("p", { class: "text-sm text-destructive", role: "alert" }, this.status.text));
     }
-    return h("form", { "data-slot": "donate-wallet", class: cn("flex flex-col gap-3", className), onsubmit: (event: Event) => void this.send(event) }, ...children);
+    return h(
+      "form",
+      {
+        "data-slot": "donate-wallet",
+        class: cn("flex flex-col gap-3", className),
+        onsubmit: (event: Event) => void this.send(event),
+      },
+      ...children,
+    );
   }
 
   private renderWallet() {
@@ -476,6 +660,7 @@ class DonateCard {
 
   private async send(e: Event) {
     e.preventDefault();
+    if (this.status.kind === "busy") return;
     const { coin, route } = this.current();
     const w = this.pickWallet();
     if (!w) return;
@@ -485,7 +670,10 @@ class DonateCard {
       return this.renderWallet();
     }
     if (this.holder?.balance !== undefined && units > this.holder.balance) {
-      this.status = { kind: "error", text: `This wallet holds ${fromUnits(this.holder.balance, route.decimals)} ${coin.ticker} on ${route.chain.name}.` };
+      this.status = {
+        kind: "error",
+        text: `This wallet holds ${fromUnits(this.holder.balance, route.decimals)} ${coin.ticker} on ${route.chain.name}.`,
+      };
       return this.renderWallet();
     }
     const r = route;
@@ -501,12 +689,16 @@ class DonateCard {
         this.renderWallet();
         const confirmed = await w.confirm(r, hashValue);
         if (r !== this.current().route) return;
-        this.status = confirmed === false ? { kind: "error", text: `${r.chain.name} rejected the payment. Only the network fee was spent.` } : { kind: "sent", hash: hashValue, amount: this.amount, confirmed };
+        this.status =
+          confirmed === false
+            ? { kind: "error", text: `${r.chain.name} rejected the payment. Only the network fee was spent.` }
+            : { kind: "sent", hash: hashValue, amount: this.amount, confirmed };
       }
       this.renderWallet();
       void this.readHolder(w, r);
     } catch (err) {
-      if (r === this.current().route) this.status = { kind: "error", text: walletError(err, coin.ticker, r.chain) };
+      if (r !== this.current().route) return;
+      this.status = { kind: "error", text: walletError(err, coin.ticker, r.chain) };
       this.renderWallet();
       void this.readHolder(w, r);
     }
@@ -603,7 +795,9 @@ class DonateCard {
         li.hidden = Boolean(q) && !(li.dataset.keywords ?? "").includes(q);
       });
       none.hidden = list.querySelectorAll("[data-donate-picker-item]:not([hidden])").length > 0;
-      list.querySelectorAll<HTMLElement>("[data-donate-picker-item]").forEach((li) => li.removeAttribute("data-selected"));
+      list
+        .querySelectorAll<HTMLElement>("[data-donate-picker-item]")
+        .forEach((li) => li.removeAttribute("data-selected"));
       list.querySelector<HTMLElement>("[data-donate-picker-item]:not([hidden])")?.setAttribute("data-selected", "true");
     };
     input.addEventListener("input", filter);
@@ -621,6 +815,7 @@ class DonateCard {
       } else if (e.key === "Escape") {
         this.state.picker = false;
         this.render();
+        this.root.querySelector<HTMLButtonElement>("[data-donate-picker-trigger]")?.focus();
       }
     });
     list.addEventListener("click", (e) => {
@@ -651,7 +846,11 @@ class DonateCard {
       chevron.classList.toggle("text-brand-ink", open);
       chevron.classList.toggle("text-muted-foreground", !open);
     }
-    this.emptyMessage(rows[0]?.closest("ul") ?? null, this.root.querySelector("template[data-donate-empty-row]"), shown.size === 0);
+    this.emptyMessage(
+      rows[0]?.closest("ul") ?? null,
+      this.root.querySelector("template[data-donate-empty-row]"),
+      shown.size === 0,
+    );
     const row = rows.find((b) => b.dataset.donateRow === coin.id)?.closest("li");
     if (this.detail && this.state.rowsOpen && row && !row.hidden) row.append(this.detail);
     else this.detail?.remove();
@@ -693,11 +892,13 @@ class DonateCard {
     }
     const addr = this.view.querySelector<HTMLElement>('[data-slot="donate-address"]');
     if (addr) {
-      need(addr, '[data-donate-set="address-label"]').textContent = `Your ${coin.ticker} address on ${route.chain.name}`;
+      need(addr, '[data-donate-set="address-label"]').textContent =
+        `Your ${coin.ticker} address on ${route.chain.name}`;
       setText(need<HTMLElement>(addr, '[data-donate-value="address"]'), groupAddress(route.address));
       need(addr, '[data-donate-set="token-line"]').classList.toggle("invisible", !route.token);
       setText(need<HTMLElement>(addr, '[data-donate-value="token"]'), route.token ? shortAddress(route.token) : "—");
-      need(addr, '[data-donate-set="warning"]').textContent = `Send ${coin.ticker} on ${route.chain.name} only. Sent on another chain, it may be lost.`;
+      need(addr, '[data-donate-set="warning"]').textContent =
+        `Send ${coin.ticker} on ${route.chain.name} only. Sent on another chain, it may be lost.`;
       need<HTMLElement>(addr, '[data-slot="copy-button"]').dataset.copyText = route.address;
     }
     this.chainsBlock(coin, route);
@@ -705,7 +906,9 @@ class DonateCard {
     if (rings) spin(rings, `${this.variant === "band" ? "donate band" : "donate"} ${coin.id} ${route.chain.id}`);
     if (this.last?.coin !== coin.id || this.last?.chain !== route.chain.id) {
       this.last = { coin: coin.id, chain: route.chain.id };
-      this.root.dispatchEvent(new CustomEvent("crypto-donate:pick", { bubbles: true, detail: { coin: coin.id, chain: route.chain.id } }));
+      this.root.dispatchEvent(
+        new CustomEvent("crypto-donate:pick", { bubbles: true, detail: { coin: coin.id, chain: route.chain.id } }),
+      );
     }
   }
 
@@ -775,6 +978,10 @@ class DonateCard {
     this.render();
     return () => {
       stopDiscover();
+      for (const el of this.root.querySelectorAll<HTMLElement>("[data-donate-value]"))
+        cancelAnimationFrame(textFrames.get(el) ?? 0);
+      for (const el of this.root.querySelectorAll<HTMLElement>("[data-donate-qr]"))
+        cancelAnimationFrame(qrFrames.get(el) ?? 0);
       this.root.removeEventListener("click", onClick);
       this.root.removeEventListener("input", onSearch);
       document.removeEventListener("pointerdown", onDocPointer);
@@ -785,4 +992,3 @@ class DonateCard {
 export function mountDonate() {
   mountEach<HTMLElement>("[data-slot='crypto-donate']", (root) => new DonateCard(root).mount());
 }
-

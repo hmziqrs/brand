@@ -35,6 +35,9 @@
 	let error = $state<string | undefined>();
 	let inputRef = $state<HTMLInputElement | null>(null);
 	let cancelRef = $state<HTMLButtonElement | null>(null);
+	const uid = $props.id();
+	const wordId = `${uid}-word`;
+	const hintId = `${uid}-hint`;
 
 	const typedOk = $derived(confirmText === undefined || typed === confirmText);
 
@@ -64,14 +67,19 @@
 		if (pending || !typedOk) return;
 		pending = true;
 		error = undefined;
-		const result = await onConfirm();
-		pending = false;
-		if (result) {
-			error = result.message;
-			return;
+		try {
+			const result = await onConfirm();
+			if (result) {
+				error = result.message;
+				return;
+			}
+			open = false;
+			if (successMessage) toast.success(successMessage);
+		} catch (err) {
+			error = err instanceof Error ? err.message : "Something went wrong. Try again.";
+		} finally {
+			pending = false;
 		}
-		open = false;
-		if (successMessage) toast.success(successMessage);
 	}
 </script>
 
@@ -99,24 +107,24 @@
 			</AlertDialog.Description>
 			{#if confirmText}
 				<div class="mt-2 flex flex-col gap-2 text-left">
-					<label for="confirm-action-word" class="text-sm">
+					<label for={wordId} class="text-sm">
 						Type <strong class="font-medium text-foreground">{confirmText}</strong> to confirm
 					</label>
 					<Input
 						bind:ref={inputRef}
 						class={authFieldClass}
-						id="confirm-action-word"
+						id={wordId}
 						bind:value={typed}
 						autocomplete="off"
 						spellcheck={false}
-						aria-describedby="confirm-action-word-hint"
+						aria-describedby={hintId}
 						onkeydown={(event) => {
 							if (event.key !== "Enter") return;
 							event.preventDefault();
 							confirm();
 						}}
 					/>
-					<p id="confirm-action-word-hint" class="sr-only">
+					<p id={hintId} class="sr-only">
 						The confirm button stays off until this matches.
 					</p>
 				</div>

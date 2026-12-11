@@ -39,7 +39,13 @@ const options = Object.fromEntries(
     const win = window as TurnstileWindow;
     if (win.turnstile) return Promise.resolve(win.turnstile);
     api ??= new Promise<TurnstileApi>((resolve, reject) => {
-      win.brandTurnstileReady = () => (win.turnstile ? resolve(win.turnstile) : reject(new Error("Turnstile did not start")));
+      win.brandTurnstileReady = () => {
+        if (win.turnstile) resolve(win.turnstile);
+        else {
+          api = undefined;
+          reject(new Error("Turnstile did not start"));
+        }
+      };
       const script = document.createElement("script");
       script.src = SCRIPT;
       script.async = true;

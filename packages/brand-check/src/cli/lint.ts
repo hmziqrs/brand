@@ -20,11 +20,20 @@ type Preset = { url: string; config: unknown };
 
 export type LintSetup = { args: string[]; cleanup: () => void };
 
-const moduleNames = ["oxlint.config.ts", "oxlint.config.mts", "oxlint.config.cts", "oxlint.config.js", "oxlint.config.mjs", "oxlint.config.cjs"];
+const moduleNames = [
+  "oxlint.config.ts",
+  "oxlint.config.mts",
+  "oxlint.config.cts",
+  "oxlint.config.js",
+  "oxlint.config.mjs",
+  "oxlint.config.cjs",
+];
 const jsonNames = [".oxlintrc.json", ".oxlintrc.jsonc"];
 const typescriptExtensions = new Set([".ts", ".mts", ".cts"]);
+let tempCounter = 0;
 
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
 const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
 function findConsumer(cwd: string): Consumer | null {
@@ -63,7 +72,10 @@ async function importDefault(url: string): Promise<unknown> {
 }
 
 export function lintPresets(cwd: string): Promise<Preset[]> {
-  const urls = [presetUrl("oxlint.js"), ...(hasPackage("oxlint-tsgolint", cwd) ? [presetUrl("oxlint/type-aware.js")] : [])];
+  const urls = [
+    presetUrl("oxlint.js"),
+    ...(hasPackage("oxlint-tsgolint", cwd) ? [presetUrl("oxlint/type-aware.js")] : []),
+  ];
   return Promise.all(urls.map(async (url) => ({ url, config: await importDefault(url) })));
 }
 
@@ -92,7 +104,9 @@ async function missingPresets(presets: readonly Preset[], consumer: Consumer | n
 
 function baseArgs(cwd: string, argv: readonly string[]): string[] {
   const args = ["--deny-warnings", "--report-unused-disable-directives-severity=error"].filter(
-    (flag) => !argv.includes(flag) && !(flag.startsWith("--report-unused") && argv.some((arg) => arg.startsWith("--report-unused"))),
+    (flag) =>
+      !argv.includes(flag) &&
+      !(flag.startsWith("--report-unused") && argv.some((arg) => arg.startsWith("--report-unused"))),
   );
   args.push("--ignore-pattern", "**/node_modules/**");
   if (hasPackage("oxlint-tsgolint", cwd) && !argv.includes("--type-aware")) args.push("--type-aware");
@@ -120,10 +134,13 @@ export async function prepareLint(argv: readonly string[], cwd: string): Promise
   if (consumer !== null && consumer.kind === "module" && missing.length === 0) {
     return { args: [...args, "-c", consumer.path, ...argv], cleanup: none };
   }
-  const name = `.hmziq-brand-oxlint-${process.pid}.mjs`;
+  const name = `.hmziq-brand-oxlint-${process.pid}-${++tempCounter}.mjs`;
   const config = join(cwd, name);
   writeFileSync(config, wrapperSource(missing, consumer));
-  return { args: [...args, "--ignore-pattern", ".hmziq-brand-oxlint-*.mjs", "-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };
+  return {
+    args: [...args, "--ignore-pattern", ".hmziq-brand-oxlint-*.mjs", "-c", config, ...argv],
+    cleanup: () => rmSync(config, { force: true }),
+  };
 }
 
 export function runLint(argv: string[], cwd: string): Promise<number> {

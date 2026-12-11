@@ -31,9 +31,14 @@ export default defineConfig({
       },
     },
     {
-      files: ["**/*.test.ts", "**/*.stories.*", "**/brand-dev-check.*", "packages/brand-core/src/vite.ts"],
+      files: ["packages/brand-core/src/vite.ts"],
       rules: {
         "no-console": "off",
+      },
+    },
+    {
+      files: ["packages/brand-core/src/theme.ts"],
+      rules: {
         "max-lines-per-function": "off",
       },
     },
@@ -55,21 +60,13 @@ export default defineConfig({
         "typescript/no-unsafe-type-assertion": "error",
         "typescript/strict-boolean-expressions": "error",
         "typescript/no-unnecessary-condition": "error",
-        "typescript/prefer-nullish-coalescing": "error",
         "no-nested-ternary": "error",
-        "no-implicit-coercion": "error",
         "no-empty-function": "error",
         "unicorn/no-useless-undefined": "error",
         complexity: [
           "error",
           {
             max: 8,
-          },
-        ],
-        "max-depth": [
-          "error",
-          {
-            max: 3,
           },
         ],
         "max-params": [

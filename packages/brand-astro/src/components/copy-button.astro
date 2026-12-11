@@ -46,24 +46,29 @@ const { text, label, copy = site.strings.code.copy, copied = site.strings.code.c
 }
 
 <script>
+  const timers = new WeakMap<HTMLElement, number>();
   document.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='copy-button']");
     if (!button) return;
     const text = button.dataset.copyText ?? "";
     navigator.clipboard?.writeText(text).then(
       () => {
+        const previous = timers.get(button);
+        if (previous !== undefined) window.clearTimeout(previous);
         button.dataset.copied = "";
-        const word = button.querySelector<HTMLElement>("[data-copy-word]");
+        const word = button.closest("[data-slot='tooltip']")?.querySelector<HTMLElement>("[data-copy-word]") ?? button.querySelector<HTMLElement>("[data-copy-word]");
         if (word) {
           word.dataset.original ??= word.textContent ?? "";
           word.textContent = button.dataset.copiedLabel ?? "";
         }
         if (button.hasAttribute("aria-label")) button.setAttribute("aria-label", button.dataset.copiedLabel ?? "");
-        window.setTimeout(() => {
+        const id = window.setTimeout(() => {
+          timers.delete(button);
           delete button.dataset.copied;
           if (word && word.dataset.original) word.textContent = word.dataset.original;
           if (button.hasAttribute("aria-label")) button.setAttribute("aria-label", button.dataset.copyLabel ?? "");
         }, 2000);
+        timers.set(button, id);
       },
       () => {},
     );

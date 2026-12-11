@@ -27,10 +27,7 @@ export const sheetContent = tv({
         "slide-out-to-left slide-in-from-left",
         "inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm",
       ],
-      top: [
-        "slide-out-to-top slide-in-from-top",
-        "inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b",
-      ],
+      top: ["slide-out-to-top slide-in-from-top", "inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b"],
       bottom: [
         "slide-out-to-bottom slide-in-from-bottom",
         "inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t",
@@ -50,25 +47,17 @@ export const sheetCloseButton = tv({
 });
 
 export const sheetDescription = tv({
-  base: [
-    "text-muted-foreground text-sm",
-  ],
+  base: ["text-muted-foreground text-sm"],
 });
 
 export const sheetFooter = tv({
-  base: [
-    "mt-auto flex flex-col gap-2 p-4",
-  ],
+  base: ["mt-auto flex flex-col gap-2 p-4"],
 });
 
 export const sheetHeader = tv({
-  base: [
-    "flex flex-col gap-2 p-4",
-  ],
+  base: ["flex flex-col gap-2 p-4"],
 });
 
 export const sheetTitle = tv({
-  base: [
-    "text-foreground font-heading font-semibold",
-  ],
+  base: ["text-foreground font-heading font-semibold"],
 });
