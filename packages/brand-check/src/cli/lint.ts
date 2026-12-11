@@ -2,7 +2,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Command } from "./command.ts";
-import { hasPackage, missingTool, parseJsonc, resolvePackageBin, runChild } from "./tools.ts";
+import { hasPackage, missingTool, parseJsonc, resolvePackageBin, runPrepared } from "./tools.ts";
 
 export const lintUsage = `Usage: hmziq-brand lint [paths...] [oxlint options]
 
@@ -126,22 +126,17 @@ export async function prepareLint(argv: readonly string[], cwd: string): Promise
   return { args: [...args, "--ignore-pattern", name, "-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };
 }
 
-export async function runLint(argv: string[], cwd: string): Promise<number> {
+export function runLint(argv: string[], cwd: string): Promise<number> {
   if (argv[0] === "-h" || argv[0] === "--help") {
     console.log(lintUsage);
-    return 0;
+    return Promise.resolve(0);
   }
   const bin = resolvePackageBin("oxlint", "oxlint", cwd);
   if (bin === null) {
     console.error(missingTool("oxlint", "bun add -D oxlint"));
-    return 2;
+    return Promise.resolve(2);
   }
-  const setup = await prepareLint(argv, cwd);
-  if (typeof setup === "string") {
-    console.error(setup);
-    return 2;
-  }
-  return runChild(bin, setup.args, cwd, setup.cleanup);
+  return runPrepared(bin, cwd, () => prepareLint(argv, cwd));
 }
 
 export const lint: Command = {

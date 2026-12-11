@@ -2,7 +2,8 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Command } from "./command.ts";
-import { missingTool, parseJsonc, resolvePackageBin, runChild } from "./tools.ts";
+import type { ChildSetup } from "./tools.ts";
+import { missingTool, parseJsonc, resolvePackageBin, runChild, runPrepared } from "./tools.ts";
 
 export const fmtUsage = `Usage: hmziq-brand fmt [--check] [paths...] [oxfmt options]
 
@@ -57,15 +58,16 @@ export function runFmt(argv: string[], cwd: string): Promise<number> {
     return Promise.resolve(2);
   }
   if (hasOwnConfig(argv) || moduleNames.some((name) => existsSync(join(cwd, name)))) return runChild(bin, argv, cwd);
+  return runPrepared(bin, cwd, () => prepareFmt(argv, cwd));
+}
+
+function prepareFmt(argv: readonly string[], cwd: string): ChildSetup | string {
   const local = readLocal(cwd);
-  if (typeof local === "string") {
-    console.error(local);
-    return Promise.resolve(2);
-  }
+  if (typeof local === "string") return local;
   const name = `.hmziq-brand-oxfmt-${process.pid}.json`;
   const config = join(cwd, name);
   writeFileSync(config, `${JSON.stringify(mergeFmtConfig(readPreset(), local, [name]), null, 2)}\n`);
-  return runChild(bin, ["-c", config, ...argv], cwd, () => rmSync(config, { force: true }));
+  return { args: ["-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };
 }
 
 export const fmt: Command = {
