@@ -137,7 +137,7 @@
 										onclick={() => (voiceEnabled = !voiceEnabled)}
 										size="icon-xs"
 										data-active={voiceEnabled}
-										class="data-[active=true]:bg-orange-100 data-[active=true]:text-orange-700 dark:data-[active=true]:bg-orange-800 dark:data-[active=true]:text-orange-100"
+										class="data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
 										aria-pressed={voiceEnabled}
 										aria-label="Voice Mode"
 									>
