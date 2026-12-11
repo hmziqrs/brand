@@ -61,6 +61,9 @@ runs:
           packages/brand-check/dist
           packages/brand-astro/dist
         key: ${{ steps.key.outputs.dist }}
+    - if: steps.dist.outputs.cache-hit == 'true'
+      shell: bash
+      run: find packages/brand-core/dist packages/brand-check/dist packages/brand-astro/dist -type f -exec touch {} +
     - shell: bash
       run: bun install --frozen-lockfile
     - if: inputs.save-cache == 'true' && steps.bun-cache.outputs.cache-hit != 'true'
