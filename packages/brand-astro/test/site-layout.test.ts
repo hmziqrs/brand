@@ -15,7 +15,10 @@ const FOCUSABLE = /<(a|button|input|select|textarea)\b[^>]*>|<[a-z]+\b[^>]*\stab
 
 async function body(slots: Record<string, string> = {}): Promise<string> {
   if (!renderer) throw new Error("the render server did not start");
-  const html = await renderer.render("blocks/site/site-layout.astro", { props: { head: { title: "Page" }, path: "/" }, slots: { default: "<h1>Page</h1>", ...slots } });
+  const html = await renderer.render("blocks/site/site-layout.astro", {
+    props: { head: { title: "Page" }, path: "/" },
+    slots: { default: "<h1>Page</h1>", ...slots },
+  });
   return html.slice(html.indexOf("<body"));
 }
 

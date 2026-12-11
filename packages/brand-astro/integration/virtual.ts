@@ -4,7 +4,17 @@ import { coreRoot } from "./paths.ts";
 import type { ResolvedIcons } from "@hmziqrs/brand-core/vite";
 import type { VitePlugin } from "./types.ts";
 
-export function virtualPlugin({ site, root, base, icons }: { site?: string; root: string; base: string; icons: ResolvedIcons | false | undefined }): VitePlugin {
+export function virtualPlugin({
+  site,
+  root,
+  base,
+  icons,
+}: {
+  site?: string;
+  root: string;
+  base: string;
+  icons: ResolvedIcons | false | undefined;
+}): VitePlugin {
   const plugin = brandSite({ site, root, base, icons });
   return { ...plugin, name: "hmziq:brand:virtual" };
 }

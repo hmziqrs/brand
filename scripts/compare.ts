@@ -31,16 +31,18 @@ for (const name of readdirSync(join(root, "boilerplates/astro-app/src/pages/kit"
     if (match[1] !== undefined) galleryPage.set(match[1], name.replace(/\.astro$/, ""));
 }
 
-type Capture = { theme: "dark" | "light"; width: number; shots: Shot[] }
-type Subject = Piece
-type Target = View
-type Browser = Awaited<ReturnType<typeof chromium.launch>>
+type Capture = { theme: "dark" | "light"; width: number; shots: Shot[] };
+type Subject = Piece;
+type Target = View;
+type Browser = Awaited<ReturnType<typeof chromium.launch>>;
 
 async function captureTarget(browser: Browser, subject: Subject, target: Target, { theme, width, shots }: Capture) {
   const file = `${subject.name.toLowerCase().replace(/[^\w]+/g, "-")}-${target.label}-${theme}-${width}.png`;
   const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme });
   const page = await context.newPage();
-  page.on("pageerror", (error: Error) => console.error(`  ! ${subject.name} (${target.label}) threw: ${error.message}`));
+  page.on("pageerror", (error: Error) =>
+    console.error(`  ! ${subject.name} (${target.label}) threw: ${error.message}`),
+  );
   try {
     await page.goto(target.url, { waitUntil: "networkidle", timeout: 15000 });
   } catch (error) {
@@ -80,18 +82,27 @@ let subjects: Piece[];
 if (reportOnly) {
   subjects = [];
 } else if (argument === "--pages") {
-  const paths = pagePaths.flatMap((value) => value.split(",")).map((value) => value.trim()).filter(Boolean);
+  const paths = pagePaths
+    .flatMap((value) => value.split(","))
+    .map((value) => value.trim())
+    .filter(Boolean);
   if (!paths.length) {
-    console.error("usage: compare --pages <path> [more paths]   (the same routes in both boilerplates, e.g. / /app/overview)");
+    console.error(
+      "usage: compare --pages <path> [more paths]   (the same routes in both boilerplates, e.g. / /app/overview)",
+    );
     process.exit(1);
   }
   subjects = paths.map((path) => ({ name: `page ${path}`, group: "pages", page: path }));
 } else if (!argument || argument === "all") {
   subjects = roster;
 } else {
-  subjects = roster.filter((p) => p.name.toLowerCase() === argument.toLowerCase() || p.group === argument.toLowerCase());
+  subjects = roster.filter(
+    (p) => p.name.toLowerCase() === argument.toLowerCase() || p.group === argument.toLowerCase(),
+  );
   if (!subjects.length) {
-    console.error(`No piece or group "${argument}" in packages/brand-roster/pieces.json. Groups: ${[...new Set(roster.map((p) => p.group))].join(", ")}.`);
+    console.error(
+      `No piece or group "${argument}" in packages/brand-roster/pieces.json. Groups: ${[...new Set(roster.map((p) => p.group))].join(", ")}.`,
+    );
     process.exit(1);
   }
 }
@@ -173,4 +184,6 @@ writeFileSync(
 <h1>compare</h1><table>${rows.join("\n")}</table>`,
 );
 const relaid = [...onDisk.values()].reduce((count, subjectViews) => count + subjectViews.size, 0);
-console.log(`\n${reportOnly ? `${relaid} shots relayed` : `${shots.length} screenshots taken`} — ${subjectsInOrder.length} subjects in ${relative(root, OUT)}/index.html`);
+console.log(
+  `\n${reportOnly ? `${relaid} shots relayed` : `${shots.length} screenshots taken`} — ${subjectsInOrder.length} subjects in ${relative(root, OUT)}/index.html`,
+);

@@ -87,39 +87,23 @@
         },
         "svelte": {
           "description": "The story id that shows the piece in the Svelte kit's Storybook, or null when it has no story of its own.",
-          "anyOf": [
-            { "$ref": "#/$defs/storyId" },
-            { "type": "null" },
-            { "$ref": "#/$defs/notYet" }
-          ]
+          "anyOf": [{ "$ref": "#/$defs/storyId" }, { "type": "null" }, { "$ref": "#/$defs/notYet" }]
         },
         "astro": {
           "description": "The piece's anchor in the astro-app /kit gallery.",
-          "anyOf": [
-            { "$ref": "#/$defs/anchor" },
-            { "$ref": "#/$defs/notYet" }
-          ]
+          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
         },
         "svelteFile": {
           "description": "The piece's file in the Svelte kit, or \"not yet\" while its plan is still in progress (the piece doesn't exist at all yet).",
-          "anyOf": [
-            { "$ref": "#/$defs/svelteFile" },
-            { "$ref": "#/$defs/notYet" }
-          ]
+          "anyOf": [{ "$ref": "#/$defs/svelteFile" }, { "$ref": "#/$defs/notYet" }]
         },
         "svelteItem": {
           "description": "The piece's registry item name in the Svelte registry.",
-          "anyOf": [
-            { "$ref": "#/$defs/anchor" },
-            { "$ref": "#/$defs/notYet" }
-          ]
+          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
         },
         "astroItem": {
           "description": "The piece's registry item name in the Astro registry.",
-          "anyOf": [
-            { "$ref": "#/$defs/anchor" },
-            { "$ref": "#/$defs/notYet" }
-          ]
+          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
         },
         "pending": {
           "description": "The kit this piece doesn't exist in yet. check:parity and registry:generate skip that kit's side and count it. A piece pending in Svelte sets astroFile and lists \"not yet\" for every Svelte field.",
@@ -127,10 +111,7 @@
         },
         "astroFile": {
           "description": "The piece's file in the Astro kit, when it isn't svelteFile with .astro for .svelte.",
-          "anyOf": [
-            { "$ref": "#/$defs/astroFile" },
-            { "$ref": "#/$defs/notYet" }
-          ]
+          "anyOf": [{ "$ref": "#/$defs/astroFile" }, { "$ref": "#/$defs/notYet" }]
         },
         "decision": {
           "description": "Why this piece stays in one kit on purpose.",

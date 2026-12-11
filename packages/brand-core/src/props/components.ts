@@ -1,4 +1,23 @@
-import type { BookTone, CatalogItem, CodeLanguage, CommandPaletteGroup, DropItem, ExperienceRole, FlowStepData, LineTab, NewsletterMessage, NotificationItem, PersonLink, PictureItem, ProjectRow, ReleaseInstaller, ReleaseStep, StepCard, TerminalLineData, ThreadComment } from "../data.ts";
+import type {
+  BookTone,
+  CatalogItem,
+  CodeLanguage,
+  CommandPaletteGroup,
+  DropItem,
+  ExperienceRole,
+  FlowStepData,
+  LineTab,
+  NewsletterMessage,
+  NotificationItem,
+  PersonLink,
+  PictureItem,
+  ProjectRow,
+  ReleaseInstaller,
+  ReleaseStep,
+  StepCard,
+  TerminalLineData,
+  ThreadComment,
+} from "../data.ts";
 import type { DonateOption } from "../donate/chains.ts";
 import type { LiveTileKind, LiveTileSnapshot } from "../live.ts";
 import type { LiveBentoPreset, LiveBentoScene } from "../live-carousel.ts";
@@ -11,7 +30,19 @@ import type { ShaderRecipe } from "../shaders/catalog.ts";
 import type { SocialPlatform } from "../social.ts";
 import type { ThemeMode } from "../theme.ts";
 import type { Tone } from "../tones.ts";
-import type { FamilyEntry, FooterColumn, HeadingLevel, Link, NavCta, NavItem, Newsletter, Picture, Side, Social, TocItem } from "../vocabulary.ts";
+import type {
+  FamilyEntry,
+  FooterColumn,
+  HeadingLevel,
+  Link,
+  NavCta,
+  NavItem,
+  Newsletter,
+  Picture,
+  Side,
+  Social,
+  TocItem,
+} from "../vocabulary.ts";
 
 export type MaterialGridProps = {
   preset?: string;
@@ -373,27 +404,27 @@ export type TerminalLineProps = {
 };
 
 export type StepCardsProps = {
-	steps: StepCard[];
+  steps: StepCard[];
 };
 
 export type CatalogCardProps = {
-	item: CatalogItem;
-	picked?: boolean;
+  item: CatalogItem;
+  picked?: boolean;
 };
 
 export type ProjectRowsProps = {
-	projects: ProjectRow[];
-	href?: string;
-	explore?: string;
-	label?: string;
+  projects: ProjectRow[];
+  href?: string;
+  explore?: string;
+  label?: string;
 };
 
 export type ReleaseLoopProps = {
-	version?: string;
-	label?: string;
-	listLabel?: string;
-	steps?: ReleaseStep[];
-	installers?: ReleaseInstaller[];
+  version?: string;
+  label?: string;
+  listLabel?: string;
+  steps?: ReleaseStep[];
+  installers?: ReleaseInstaller[];
 };
 
 export type FooterSocialsProps = {
@@ -543,27 +574,27 @@ export type FlowStepsProps = {
 };
 
 export type FileDropProps = {
-	label?: string;
-	accept?: string;
-	hint?: string;
-	multiple?: boolean;
-	items?: DropItem[];
+  label?: string;
+  accept?: string;
+  hint?: string;
+  multiple?: boolean;
+  items?: DropItem[];
 };
 
 export type CommentThreadProps = {
-	comments: ThreadComment[];
-	label?: string;
+  comments: ThreadComment[];
+  label?: string;
 };
 
 export type NotificationListProps = {
-	items: NotificationItem[];
-	label?: string;
+  items: NotificationItem[];
+  label?: string;
 };
 
 export type LineTabsProps = {
-	tabs: LineTab[];
-	value?: string;
-	label: string;
+  tabs: LineTab[];
+  value?: string;
+  label: string;
 };
 
 export type CryptoDonateProps = {

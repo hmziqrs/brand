@@ -142,7 +142,12 @@ export function resolveImport(spec: string, fromFile: string, srcRoot: string): 
   return null;
 }
 
-function addImports(file: string, entry: { kitImports: Set<string>; externals: Set<string> }, srcRoot: string, importPattern: RegExp) {
+function addImports(
+  file: string,
+  entry: { kitImports: Set<string>; externals: Set<string> },
+  srcRoot: string,
+  importPattern: RegExp,
+) {
   const source = blankTemplateLiterals(stripBlockComments(readFileSync(file, "utf8")));
   for (const match of source.matchAll(importPattern)) {
     const spec = match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5];
@@ -153,7 +158,10 @@ function addImports(file: string, entry: { kitImports: Set<string>; externals: S
   }
 }
 
-export function buildGraph(srcRoot: string, { codeExtensions, exclude = () => false }: { codeExtensions: string[]; exclude?: (file: string) => unknown }): Graph {
+export function buildGraph(
+  srcRoot: string,
+  { codeExtensions, exclude = () => false }: { codeExtensions: string[]; exclude?: (file: string) => unknown },
+): Graph {
   const graph: Graph = new Map();
   for (const file of walkFiles(srcRoot)) {
     if (!codeExtensions.some((e) => file.endsWith(e))) continue;
@@ -192,11 +200,17 @@ function packageName(spec: string): string {
 
 function skippable(spec: string): boolean {
   if (SKIP_EXTERNALS.has(spec) || kitPrefix(spec)) return true;
-  return spec.startsWith("svelte/") || spec.startsWith("astro:") || spec.startsWith("astro/") || spec.startsWith("virtual:");
+  return (
+    spec.startsWith("svelte/") || spec.startsWith("astro:") || spec.startsWith("astro/") || spec.startsWith("virtual:")
+  );
 }
 
 export function npmDependencies(externals: Set<string>, versions: Versions): string[] {
-  const scoped = (spec: string, name: string): { spec: string; name: string; version: string | undefined } => ({ spec, name, version: versions[name] });
+  const scoped = (spec: string, name: string): { spec: string; name: string; version: string | undefined } => ({
+    spec,
+    name,
+    version: versions[name],
+  });
   const deps = new Set<string>();
   for (const spec of externals) {
     if (skippable(spec)) continue;
@@ -219,7 +233,11 @@ export function npmDependencies(externals: Set<string>, versions: Versions): str
   return [...deps].sort();
 }
 
-export function claimFiles(graph: Graph, seeds: Seed[], catchAllName: (file: string) => string): { owner: Map<string, string>; items: Map<string, Set<string>> } {
+export function claimFiles(
+  graph: Graph,
+  seeds: Seed[],
+  catchAllName: (file: string) => string,
+): { owner: Map<string, string>; items: Map<string, Set<string>> } {
   const owner = new Map<string, string>();
   const items = new Map<string, Set<string>>();
 
@@ -296,12 +314,15 @@ export function buildItems(config: BuildConfig): Item[] {
       const edges: string[] = [];
       for (const file of items.get(from) ?? []) {
         for (const imported of graph.get(file)?.kitImports ?? []) {
-          if (owner.get(imported) === to) edges.push(`${rel(config.srcRoot, file)} -> ${rel(config.srcRoot, imported)}`);
+          if (owner.get(imported) === to)
+            edges.push(`${rel(config.srcRoot, file)} -> ${rel(config.srcRoot, imported)}`);
         }
       }
       return `  ${from} -> ${to}: ${edges.join(", ")}`;
     });
-    throw new Error(`registry dependency cycle: ${cycle.join(" -> ")}\n${why.join("\n")}\nThe registry CLIs never finish installing a cycle; move the piece that owns the shared file earlier in packages/brand-roster/pieces.json, or roster the shared file as its own piece.`);
+    throw new Error(
+      `registry dependency cycle: ${cycle.join(" -> ")}\n${why.join("\n")}\nThe registry CLIs never finish installing a cycle; move the piece that owns the shared file earlier in packages/brand-roster/pieces.json, or roster the shared file as its own piece.`,
+    );
   }
   return built;
 }

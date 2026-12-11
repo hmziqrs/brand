@@ -54,7 +54,12 @@ type Piece = {
   astroFile?: string;
 };
 type Root = { dir: string; scope: Scope };
-type Element = { line: number; lastLine: number; classes: string; tokens: Map<TokenKind, [token: string, utility: string][]> };
+type Element = {
+  line: number;
+  lastLine: number;
+  classes: string;
+  tokens: Map<TokenKind, [token: string, utility: string][]>;
+};
 type Preview = Use["preview"];
 
 const env = (import.meta as { env?: { DEV?: boolean } }).env;
@@ -79,7 +84,21 @@ const kinds: TokenKind[] = ["size", "weight", "leading", "tracking", "family", "
 const spacingSteps = ["0", "1", "2", "3", "4", "6", "8", "12", "16", "24", "32"];
 
 export const brandScale: Record<TokenKind, string[]> = {
-  size: ["xs", "sm", "code", "base", "body", "lg", "lede", "xl", "section", "headline", "title", "figure", "display"].map((s) => "text-" + s),
+  size: [
+    "xs",
+    "sm",
+    "code",
+    "base",
+    "body",
+    "lg",
+    "lede",
+    "xl",
+    "section",
+    "headline",
+    "title",
+    "figure",
+    "display",
+  ].map((s) => "text-" + s),
   weight: ["normal", "medium", "semibold"].map((s) => "font-" + s),
   leading: ["leading-none"],
   tracking: [],
@@ -150,14 +169,19 @@ type Theme = {
 
 function readSimpleTokens(css: string, theme: Theme) {
   for (const [, name, value] of css.matchAll(/--radius-([a-z0-9]+):\s*([^;]+);/g)) theme.radii.set(name, value.trim());
-  for (const [, name, value] of css.matchAll(/--shadow-([a-z0-9]+):\s*([^;]+);/g)) theme.shadows.set(name, value.trim());
+  for (const [, name, value] of css.matchAll(/--shadow-([a-z0-9]+):\s*([^;]+);/g))
+    theme.shadows.set(name, value.trim());
   theme.spacing = css.match(/--spacing:\s*([^;]+);/)?.[1].trim() ?? theme.spacing;
-  for (const [, name, value] of css.matchAll(/--tracking-([a-z0-9-]+):\s*([^;]+);/g)) theme.tracking.set(name, value.trim());
-  for (const [, name, value] of css.matchAll(/--font-(sans|serif|mono|heading|[a-z]+):\s*([^;]+);/g)) if (!name.startsWith("weight")) theme.fonts.set(name, value.trim());
+  for (const [, name, value] of css.matchAll(/--tracking-([a-z0-9-]+):\s*([^;]+);/g))
+    theme.tracking.set(name, value.trim());
+  for (const [, name, value] of css.matchAll(/--font-(sans|serif|mono|heading|[a-z]+):\s*([^;]+);/g))
+    if (!name.startsWith("weight")) theme.fonts.set(name, value.trim());
 }
 
 function readSizes(css: string, theme: Theme) {
-  for (const [, name, prop, value] of css.matchAll(/--text-([a-z0-9]+)(--line-height|--letter-spacing)?:\s*([^;]+);/g)) {
+  for (const [, name, prop, value] of css.matchAll(
+    /--text-([a-z0-9]+)(--line-height|--letter-spacing)?:\s*([^;]+);/g,
+  )) {
     if (name === "color") continue;
     const entry = theme.sizes.get(name) ?? { size: "" };
     if (prop === "--line-height") entry.lineHeight = value.trim();
@@ -183,7 +207,15 @@ function readTheme(): Theme {
     .map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8"))
     .join("\n")
     .replace(/\/\*[\s\S]*?\*\//g, "");
-  const theme: Theme = { sizes: new Map(), weights: new Map(), tracking: new Map(), fonts: new Map(), radii: new Map(), shadows: new Map(), spacing: "0.25rem" };
+  const theme: Theme = {
+    sizes: new Map(),
+    weights: new Map(),
+    tracking: new Map(),
+    fonts: new Map(),
+    radii: new Map(),
+    shadows: new Map(),
+    spacing: "0.25rem",
+  };
   readSimpleTokens(css, theme);
   readSizes(css, theme);
   readWeights(css, theme);
@@ -213,7 +245,8 @@ function sizeValue(raw: string): string {
   return value;
 }
 
-const rhythm = /^-?(?:p|px|py|ps|pe|pt|pr|pb|pl|m|mx|my|ms|me|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y)-(\d*\.?\d+|px|\[[^\]]+\]|\([^)]+\))$/;
+const rhythm =
+  /^-?(?:p|px|py|ps|pe|pt|pr|pb|pl|m|mx|my|ms|me|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y)-(\d*\.?\d+|px|\[[^\]]+\]|\([^)]+\))$/;
 const side = "(?:-(?:t|b|l|r|s|e|tl|tr|bl|br|ss|se|es|ee))?";
 const rounded = new RegExp("^rounded" + side + "(?:-(.+))?$");
 
@@ -226,9 +259,13 @@ function classifySize(u: string): [TokenKind, string][] | undefined {
   }
   const arbitrary = u.match(/^text-(\[|\()(.+)[\])](?:\/(.+))?$/);
   if (!arbitrary) return undefined;
-  const hasSize = arbitrary[2].startsWith("length:") || /^(-?[\d.]|clamp\(|calc\(|min\(|max\(|var\(--text-|var\(--font-size)/.test(arbitrary[2]);
+  const hasSize =
+    arbitrary[2].startsWith("length:") ||
+    /^(-?[\d.]|clamp\(|calc\(|min\(|max\(|var\(--text-|var\(--font-size)/.test(arbitrary[2]);
   if (!hasSize) return undefined;
-  const out: [TokenKind, string][] = [["size", "text-" + arbitrary[1] + arbitrary[2] + (arbitrary[1] === "[" ? "]" : ")")]];
+  const out: [TokenKind, string][] = [
+    ["size", "text-" + arbitrary[1] + arbitrary[2] + (arbitrary[1] === "[" ? "]" : ")")],
+  ];
   if (arbitrary[3]) out.push(["leading", "leading-" + arbitrary[3]]);
   return out;
 }
@@ -270,7 +307,9 @@ function stripVariants(cls: string): string {
 }
 
 const bareUtilities = new Set(
-  "flex grid block inline inline-block inline-flex inline-grid hidden truncate italic underline uppercase lowercase capitalize relative absolute fixed sticky static contents table group peer container prose shrink grow border rounded shadow outline ring transition antialiased isolate invisible visible ordinal transform filter blur resize grayscale invert sepia".split(" "),
+  "flex grid block inline inline-block inline-flex inline-grid hidden truncate italic underline uppercase lowercase capitalize relative absolute fixed sticky static contents table group peer container prose shrink grow border rounded shadow outline ring transition antialiased isolate invisible visible ordinal transform filter blur resize grayscale invert sepia".split(
+    " ",
+  ),
 );
 const utilityShape = (token: string) =>
   bareUtilities.has(token) ||
@@ -307,7 +346,10 @@ function blank(text: string, pattern: RegExp): string {
 function stripComments(text: string): string {
   let out = blank(text, /<!--[\s\S]*?-->/g);
   out = blank(out, /\/\*[\s\S]*?\*\//g);
-  return out.replace(/(^|[^:\w"'\x60\\])(\/\/[^\n]*)/gm, (_, lead: string, comment: string) => lead + " ".repeat(comment.length));
+  return out.replace(
+    /(^|[^:\w"'\x60\\])(\/\/[^\n]*)/gm,
+    (_, lead: string, comment: string) => lead + " ".repeat(comment.length),
+  );
 }
 
 function lineAt(text: string, index: number): number {
@@ -325,69 +367,71 @@ function recipeClasses(): Record<string, string> {
   return recipes;
 }
 
-type Push = (start: number, classes: string) => void
+type Push = (start: number, classes: string) => void;
 
 function scanCssApply(text: string, push: Push) {
-  for (const m of text.matchAll(/@apply\s+([^;}]+)/g)) push(m.index ?? 0, m[1])
+  for (const m of text.matchAll(/@apply\s+([^;}]+)/g)) push(m.index ?? 0, m[1]);
 }
 
 function isBoundary(ch: string | undefined, prev: string): boolean {
-  if (ch === undefined) return true
-  if (ch === '"' || ch === "'" || ch === "\x60") return true
-  if (ch === "{" || ch === "}" || ch === "<" || ch === ";" || ch === "$" || ch === "=" || ch === ",") return true
-  return ch === ">" && prev !== "&"
+  if (ch === undefined) return true;
+  if (ch === '"' || ch === "'" || ch === "\x60") return true;
+  if (ch === "{" || ch === "}" || ch === "<" || ch === ";" || ch === "$" || ch === "=" || ch === ",") return true;
+  return ch === ">" && prev !== "&";
 }
 
 function bracketDepth(ch: string | undefined, prev: string, depth: number): number {
-  if (ch === "[" && depth === 0 && /[\w\-:!&@*]/.test(prev)) return 1
-  if (depth > 0 && ch === "[") return depth + 1
-  if (depth > 0 && ch === "]") return depth - 1
-  if (depth > 0 && ch === "\n") return 0
-  return depth
+  if (ch === "[" && depth === 0 && /[\w\-:!&@*]/.test(prev)) return 1;
+  if (depth > 0 && ch === "[") return depth + 1;
+  if (depth > 0 && ch === "]") return depth - 1;
+  if (depth > 0 && ch === "\n") return 0;
+  return depth;
 }
 
 function scanMarkup(text: string, push: Push) {
-  let start = 0
-  let opener = ""
-  let depth = 0
+  let start = 0;
+  let opener = "";
+  let depth = 0;
   for (let i = 0; i <= text.length; i++) {
-    const ch = text[i]
-    depth = bracketDepth(ch, text[i - 1] ?? "", depth)
-    if (depth > 0) continue
-    if (!isBoundary(ch, text[i - 1] ?? "")) continue
-    const textNode = opener === ">" && ch === "<"
-    if (!textNode && i - start > 1 && i - start < 1200) push(start + (text.slice(start, i).search(/\S/) || 0), text.slice(start, i))
-    start = i + 1
-    opener = ch ?? ""
+    const ch = text[i];
+    depth = bracketDepth(ch, text[i - 1] ?? "", depth);
+    if (depth > 0) continue;
+    if (!isBoundary(ch, text[i - 1] ?? "")) continue;
+    const textNode = opener === ">" && ch === "<";
+    if (!textNode && i - start > 1 && i - start < 1200)
+      push(start + (text.slice(start, i).search(/\S/) || 0), text.slice(start, i));
+    start = i + 1;
+    opener = ch ?? "";
   }
 }
 
 function scanDirectives(text: string, push: Push) {
-  for (const m of text.matchAll(/\bclass:([\w\-[\]/.:]+)=/g)) push(m.index ?? 0, m[1])
-  if (!/recipes/.test(text)) return
-  const names = ["type", ...[...text.matchAll(/\btype as (\w+)/g)].map((m) => m[1])]
-  const pattern = new RegExp("\\b(?:" + names.join("|") + ")\\.(\\w+)\\b", "g")
-  const roles = recipeClasses()
+  for (const m of text.matchAll(/\bclass:([\w\-[\]/.:]+)=/g)) push(m.index ?? 0, m[1]);
+  if (!/recipes/.test(text)) return;
+  const names = ["type", ...[...text.matchAll(/\btype as (\w+)/g)].map((m) => m[1])];
+  const pattern = new RegExp("\\b(?:" + names.join("|") + ")\\.(\\w+)\\b", "g");
+  const roles = recipeClasses();
   for (const m of text.matchAll(pattern)) {
-    const cls = m[1] ? roles[m[1]] : undefined
-    if (cls) push(m.index ?? 0, cls)
+    const cls = m[1] ? roles[m[1]] : undefined;
+    if (cls) push(m.index ?? 0, cls);
   }
 }
 
 function extract(file: string, raw: string): Element[] {
-  const text = stripComments(raw)
-  const elements: Element[] = []
+  const text = stripComments(raw);
+  const elements: Element[] = [];
   const push: Push = (start, classes) => {
-    const element = parseElement(classes)
-    if (element) elements.push({ ...element, line: lineAt(text, start), lastLine: lineAt(text, start + classes.length) })
-  }
+    const element = parseElement(classes);
+    if (element)
+      elements.push({ ...element, line: lineAt(text, start), lastLine: lineAt(text, start + classes.length) });
+  };
   if (file.endsWith(".css")) {
-    scanCssApply(text, push)
-    return elements
+    scanCssApply(text, push);
+    return elements;
   }
-  scanMarkup(text, push)
-  scanDirectives(text, push)
-  return elements
+  scanMarkup(text, push);
+  scanDirectives(text, push);
+  return elements;
 }
 
 function walk(dir: string, files: string[]) {
@@ -435,7 +479,9 @@ function previewSources() {
 
 const known = (value: string | undefined) => Boolean(value && value !== "not yet");
 const pieceStory = (piece: Piece): Preview =>
-  known(piece.svelte) ? { label: "Storybook · " + piece.name, href: storybook + "/?path=/story/" + piece.svelte } : undefined;
+  known(piece.svelte)
+    ? { label: "Storybook · " + piece.name, href: storybook + "/?path=/story/" + piece.svelte }
+    : undefined;
 
 function routeOf(path: string): string | undefined {
   const segments = path.split("/").filter((s) => !/^\(.+\)$/.test(s));
@@ -454,7 +500,8 @@ function previewSvelte(file: string, pieces: Piece[]): Preview {
   try {
     return storyPreview(sibling);
   } catch {
-    const owner = rel.startsWith("ui/") && pieces.find((p) => known(p.svelte) && dirname(p.svelteFile) === dirname(rel));
+    const owner =
+      rel.startsWith("ui/") && pieces.find((p) => known(p.svelte) && dirname(p.svelteFile) === dirname(rel));
     return owner ? pieceStory(owner) : undefined;
   }
 }
@@ -510,7 +557,7 @@ const remPx = (value: string): string => {
   return length === undefined ? value : length + "px / " + value;
 };
 
-type KindValue = (token: string, arbitrary: boolean) => string
+type KindValue = (token: string, arbitrary: boolean) => string;
 
 const sizeTokenValue: KindValue = (token, arbitrary) => {
   const name = token.slice("text-".length);
@@ -530,7 +577,9 @@ const weightTokenValue: KindValue = (token, arbitrary) => {
   const name = token.slice("font-".length);
   if (arbitrary) return name.slice(1, -1).replace(/^weight:/, "");
   const themed = theme.weights.get(name);
-  return themed?.dark && themed.light ? themed.dark + " dark · " + themed.light + " light" : String(tailwindWeights[name]);
+  return themed?.dark && themed.light
+    ? themed.dark + " dark · " + themed.light + " light"
+    : String(tailwindWeights[name]);
 };
 
 const trackingTokenValue: KindValue = (token, arbitrary) => {
@@ -556,7 +605,11 @@ const radiusTokenValue: KindValue = (token, arbitrary) => {
   const value = theme.radii.get(name || "sm");
   if (!value) return "unknown";
   const role = value.match(/^var\(--radius-([a-z]+)\)$/)?.[1];
-  return role ? "alias of rounded-" + role + " · " + (theme.radii.get(role) ?? "") : value.includes("infinity") ? "fully round" : remPx(value);
+  return role
+    ? "alias of rounded-" + role + " · " + (theme.radii.get(role) ?? "")
+    : value.includes("infinity")
+      ? "fully round"
+      : remPx(value);
 };
 
 const shadowTokenValue: KindValue = (token, arbitrary) => {
@@ -599,11 +652,12 @@ function tokenValue(kind: TokenKind, token: string): string {
 }
 
 const geometry = (value: string): boolean => /\d(?:em|cqw|cqi|cqh|pt|%)(?![\w])/.test(value.replace(/rem/g, ""));
-const stockRadius = /^rounded(?:-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)|-\[.*var\(--radius-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)\).*\])?$/;
+const stockRadius =
+  /^rounded(?:-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)|-\[.*var\(--radius-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)\).*\])?$/;
 const stockShadow = /^shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?$/;
 
-type Verdict = { status: Status; allowance?: Allowance }
-type Allow = (allowance: Allowance) => Verdict
+type Verdict = { status: Status; allowance?: Allowance };
+type Allow = (allowance: Allowance) => Verdict;
 
 function sizeVerdict(allow: Allow, off: Verdict, paren: boolean, bracket: string | undefined): Verdict {
   if (paren) return allow("variable");
@@ -612,18 +666,39 @@ function sizeVerdict(allow: Allow, off: Verdict, paren: boolean, bracket: string
   return /\d/.test(bracket) ? off : allow("variable");
 }
 
-type JudgeInput = { token: string; utility: string; file: string; allow: Allow; off: Verdict; paren: boolean; bracket: string | undefined }
+type JudgeInput = {
+  token: string;
+  utility: string;
+  file: string;
+  allow: Allow;
+  off: Verdict;
+  paren: boolean;
+  bracket: string | undefined;
+};
 
 function radiusVerdict({ token, file, allow, off, paren, bracket }: JudgeInput): Verdict {
   if (token === "rounded-none" || token === "rounded-full") return allow("reset");
   if (paren) return allow("variable");
-  if (stockRadius.test(token)) return stockUi.some((dir) => file.startsWith(dir)) && !file.startsWith(stockUi[1] + "combobox/") && !file.endsWith(".stories.svelte") ? allow("stock") : off;
-  if (bracket !== undefined && (/^(?:inherit|[\d.]+%|[\d.]+em)$/.test(bracket) || /var\(--radius-(?:button|control|card|overlay|pill)\)/.test(bracket))) return allow("geometry");
+  if (stockRadius.test(token))
+    return stockUi.some((dir) => file.startsWith(dir)) &&
+      !file.startsWith(stockUi[1] + "combobox/") &&
+      !file.endsWith(".stories.svelte")
+      ? allow("stock")
+      : off;
+  if (
+    bracket !== undefined &&
+    (/^(?:inherit|[\d.]+%|[\d.]+em)$/.test(bracket) ||
+      /var\(--radius-(?:button|control|card|overlay|pill)\)/.test(bracket))
+  )
+    return allow("geometry");
   return off;
 }
 
 function shadowVerdict(token: string, file: string, allow: Allow, off: Verdict): Verdict {
-  const stock = stockUi.some((dir) => file.startsWith(dir)) && !file.startsWith(stockUi[1] + "combobox/") && !file.endsWith(".stories.svelte");
+  const stock =
+    stockUi.some((dir) => file.startsWith(dir)) &&
+    !file.startsWith(stockUi[1] + "combobox/") &&
+    !file.endsWith(".stories.svelte");
   return stockShadow.test(token) && stock ? allow("stock") : off;
 }
 
@@ -648,20 +723,42 @@ function verdict(kind: TokenKind, token: string, utility: string, file: string):
   return off;
 }
 
-let theme = readTheme()
-let memo: TypeUsage | undefined
+let theme = readTheme();
+let memo: TypeUsage | undefined;
 
 function seedRows(rows: Map<string, TokenRow>) {
   for (const kind of kinds)
     for (const token of brandScale[kind])
-      rows.set(kind + " " + token, { kind, token, value: tokenValue(kind, token), status: "scale", allowances: [], offCount: 0, count: 0, componentCount: 0, demoCount: 0, uses: [] });
+      rows.set(kind + " " + token, {
+        kind,
+        token,
+        value: tokenValue(kind, token),
+        status: "scale",
+        allowances: [],
+        offCount: 0,
+        count: 0,
+        componentCount: 0,
+        demoCount: 0,
+        uses: [],
+      });
 }
 
-type RowTarget = { rows: Map<string, TokenRow>; file: string; use: Use; scope: Scope }
+type RowTarget = { rows: Map<string, TokenRow>; file: string; use: Use; scope: Scope };
 
 function addTokenUse({ rows, file, use, scope }: RowTarget, kind: TokenKind, token: string, utility: string) {
   const id = kind + " " + token;
-  const row = rows.get(id) ?? { kind, token, value: tokenValue(kind, token), status: "allowed", allowances: [], offCount: 0, count: 0, componentCount: 0, demoCount: 0, uses: [] };
+  const row = rows.get(id) ?? {
+    kind,
+    token,
+    value: tokenValue(kind, token),
+    status: "allowed",
+    allowances: [],
+    offCount: 0,
+    count: 0,
+    componentCount: 0,
+    demoCount: 0,
+    uses: [],
+  };
   const judged = verdict(kind, token, utility, file);
   if (judged.status === "off") {
     row.offCount++;
@@ -682,7 +779,9 @@ function addCombo(combos: Map<string, Combo>, element: Element, use: Use, scope:
     leading: element.tokens.get("leading")?.[0]?.[0],
     tracking: element.tokens.get("tracking")?.[0]?.[0],
   };
-  const keyParts = [parts.size, parts.weight, parts.leading, parts.tracking].filter((part): part is string => Boolean(part));
+  const keyParts = [parts.size, parts.weight, parts.leading, parts.tracking].filter((part): part is string =>
+    Boolean(part),
+  );
   if (keyParts.length < 2) return;
   const key = keyParts.join(" ");
   const combo: Combo = combos.get(key) ?? { key, count: 0, componentCount: 0, demoCount: 0, uses: [] };
@@ -694,7 +793,7 @@ function addCombo(combos: Map<string, Combo>, element: Element, use: Use, scope:
   combos.set(key, combo);
 }
 
-type ScanTarget = { rows: Map<string, TokenRow>; combos: Map<string, Combo>; filesWithUses: Set<string> }
+type ScanTarget = { rows: Map<string, TokenRow>; combos: Map<string, Combo>; filesWithUses: Set<string> };
 
 function scanFile(path: string, file: string, scope: Scope, { rows, combos, filesWithUses }: ScanTarget): number {
   const found = extract(file, readFileSync(path, "utf8"));
@@ -704,10 +803,13 @@ function scanFile(path: string, file: string, scope: Scope, { rows, combos, file
   let elements = 0;
   for (const element of found) {
     elements++;
-    const source = dev ? `vscode://file/${path}:${element.line}` : `https://github.com/hmziqrs/brand/blob/master/${file}#L${element.line}`;
+    const source = dev
+      ? `vscode://file/${path}:${element.line}`
+      : `https://github.com/hmziqrs/brand/blob/master/${file}#L${element.line}`;
     const use: Use = { file, line: element.line, scope, classes: element.classes, source };
     if (preview) use.preview = preview;
-    for (const [kind, tokens] of element.tokens) for (const [token, utility] of tokens) addTokenUse({ rows, file, use, scope }, kind, token, utility);
+    for (const [kind, tokens] of element.tokens)
+      for (const [token, utility] of tokens) addTokenUse({ rows, file, use, scope }, kind, token, utility);
     addCombo(combos, element, use, scope);
   }
   return elements;
@@ -734,7 +836,9 @@ export function typeUsage(): TypeUsage {
       elements += scanFile(path, file, /\.stories\./.test(file) ? "demo" : rootScope, { rows, combos, filesWithUses });
     }
   }
-  const sorted = [...rows.values()].sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || b.count - a.count || a.token.localeCompare(b.token));
+  const sorted = [...rows.values()].sort(
+    (a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || b.count - a.count || a.token.localeCompare(b.token),
+  );
   memo = {
     generatedFrom: roots.map((r) => r.dir),
     rows: sorted,

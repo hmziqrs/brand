@@ -7,14 +7,20 @@ const base = process.env.SB ?? "http://localhost:6007";
 const res = await fetch(`${base}/index.json`);
 if (!res.ok) throw new Error(`Failed to fetch ${base}/index.json (${res.status})`);
 const index: { entries: Record<string, { type: string; id: string }> } = await res.json();
-const stories = Object.values(index.entries).filter((e) => e.type === "story").map((e) => e.id);
+const stories = Object.values(index.entries)
+  .filter((e) => e.type === "story")
+  .map((e) => e.id);
 
 async function auditStory(browser: Browser, id: string): Promise<string[]> {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   try {
     const page = await context.newPage();
     await page.goto(`${base}/iframe.html?id=${id}&viewMode=story`, { waitUntil: "load" });
-    await page.locator("#storybook-root").first().waitFor({ timeout: 30000 }).catch(() => {});
+    await page
+      .locator("#storybook-root")
+      .first()
+      .waitFor({ timeout: 30000 })
+      .catch(() => {});
     await page.waitForFunction(() => Boolean(window.axe), null, { timeout: 30000 }).catch(() => {});
     const found = await page.evaluate(async () => {
       const axe = (window as unknown as AxeWindow).axe;

@@ -30,15 +30,15 @@ Instead of doing everything in one bloated chat session, we ran a strict **orche
 These were the exact turning-point prompts that shaped the architecture:
 
 1. **Naming the real goal (zero drift):**
-   > *"One simple goal. Have one design experience on all of my projects — same consistency that includes radius for all of the things, buttons, cards, subcards, inputs, text. Font size, font weight, not spaghetti of everything including colors, font weight, font size, line spacing, line heights. Margin, padding, gaps, height and width based spacing."*
+   > _"One simple goal. Have one design experience on all of my projects — same consistency that includes radius for all of the things, buttons, cards, subcards, inputs, text. Font size, font weight, not spaghetti of everything including colors, font weight, font size, line spacing, line heights. Margin, padding, gaps, height and width based spacing."_
 2. **Orchestration discipline (plan → verify → re-verify → execute):**
-   > *"From now on use `herdr-core` to spawn Claude Code Opus (`--dangerously-skip-permissions`) as your sub-agents. Use main thread as orchestration only. Plan out the complete goal using a sub-agent, verify it in the main thread, re-verify your verification using the sub-agent, and then implement until 100% is done."*
+   > _"From now on use `herdr-core` to spawn Claude Code Opus (`--dangerously-skip-permissions`) as your sub-agents. Use main thread as orchestration only. Plan out the complete goal using a sub-agent, verify it in the main thread, re-verify your verification using the sub-agent, and then implement until 100% is done."_
 3. **Lints over context window:**
-   > *"Enforce Tailwind linters so in the future we will never go out of scope and use unauthorized CSS tokens. This is much better than context window — we run lints, we get errors instead of reading AGENTS.md and forgetting it."*
+   > _"Enforce Tailwind linters so in the future we will never go out of scope and use unauthorized CSS tokens. This is much better than context window — we run lints, we get errors instead of reading AGENTS.md and forgetting it."_
 4. **Empirical ablation of docs & instructions:**
-   > *"Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window."*
+   > _"Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window."_
 5. **Empirical ablation of code comments:**
-   > *"What about the ablation for importance of comments? And use proper `hc` Claude sub-agents instead of `claude -p`."*
+   > _"What about the ablation for importance of comments? And use proper `hc` Claude sub-agents instead of `claude -p`."_
 
 ---
 
@@ -52,12 +52,12 @@ Before touching a single file, a read-only blast-radius scan measured every util
 
 ### The Locked Token Set
 
-| Dimension | Locked vocabulary | Enforcement |
-| --- | --- | --- |
-| **Type (13 styles)** | `text-xs`, `text-sm`, `text-code`, `text-base`, `text-body`, `text-lg`, `text-lede`, `text-xl`, `text-section`, `text-headline`, `text-title`, `text-figure`, `text-display` | Size + line-height + letter-spacing bundled. Weights locked to `font-normal`, `font-medium`, `font-semibold` (light/dark optical weights preserved). `leading-*` banned except `leading-none` on glyph boxes; `tracking-*` banned outside logo drawings. `em`/`cqw`/`pt`/`%` recipe geometry allowlisted. |
-| **Corner radius (5 roles + none)** | `rounded-button` (`8px`), `rounded-control` (`8px`), `rounded-card` (`14px`), `rounded-overlay` (`14px`), `rounded-pill`/`rounded-full`, `rounded-none` | Legacy `--radius-xs..4xl` aliased in `theme.css` (`@theme inline`) for stock UI; banned outside stock via `scale-names`. Bare `rounded` banned everywhere. |
-| **Shadow (3 levels)** | `shadow-none`, `shadow-raised`, `shadow-overlay` | Legacy `--shadow` / `--shadow-2xs..2xl` aliased in `theme.css` (`@theme static`). Arbitrary `shadow-[...]` banned everywhere. |
-| **Spacing (11 steps)** | `0, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32` (`0px` to `128px`) | Single tie-break rule: off-steps round up (`5→6`, `7→8`, `10→12`, `14→16`, `20→24`, `28→32`). Padding `px` banned; margin `-px`/`px` allowed for border overlap. |
+| Dimension                          | Locked vocabulary                                                                                                                                                            | Enforcement                                                                                                                                                                                                                                                                                               |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Type (13 styles)**               | `text-xs`, `text-sm`, `text-code`, `text-base`, `text-body`, `text-lg`, `text-lede`, `text-xl`, `text-section`, `text-headline`, `text-title`, `text-figure`, `text-display` | Size + line-height + letter-spacing bundled. Weights locked to `font-normal`, `font-medium`, `font-semibold` (light/dark optical weights preserved). `leading-*` banned except `leading-none` on glyph boxes; `tracking-*` banned outside logo drawings. `em`/`cqw`/`pt`/`%` recipe geometry allowlisted. |
+| **Corner radius (5 roles + none)** | `rounded-button` (`8px`), `rounded-control` (`8px`), `rounded-card` (`14px`), `rounded-overlay` (`14px`), `rounded-pill`/`rounded-full`, `rounded-none`                      | Legacy `--radius-xs..4xl` aliased in `theme.css` (`@theme inline`) for stock UI; banned outside stock via `scale-names`. Bare `rounded` banned everywhere.                                                                                                                                                |
+| **Shadow (3 levels)**              | `shadow-none`, `shadow-raised`, `shadow-overlay`                                                                                                                             | Legacy `--shadow` / `--shadow-2xs..2xl` aliased in `theme.css` (`@theme static`). Arbitrary `shadow-[...]` banned everywhere.                                                                                                                                                                             |
+| **Spacing (11 steps)**             | `0, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32` (`0px` to `128px`)                                                                                                                     | Single tie-break rule: off-steps round up (`5→6`, `7→8`, `10→12`, `14→16`, `20→24`, `28→32`). Padding `px` banned; margin `-px`/`px` allowed for border overlap.                                                                                                                                          |
 
 ### Migration Results
 
@@ -112,13 +112,13 @@ Rather than guessing what text to keep, we ran two pre-registered, blinded A/B/C
 ### Ablation 1: Unstructured Docs & `AGENTS.md`
 
 - **Task:** add a new shared cross-kit piece end-to-end (core props, Svelte + Astro twins, story, roster, markup fixture, passing all gates).
-- **Replicates:** 9 fresh isolated clones (3 per condition) differing *only* in doc files.
+- **Replicates:** 9 fresh isolated clones (3 per condition) differing _only_ in doc files.
 
-| Condition | Doc bytes | Totals (3 reps) | **Median** | Judge median | Mean time | Docs never opened |
-| --- | ---: | --- | ---: | ---: | ---: | --- |
-| **A** (full pre-prune docs) | 753,696 | 18, 19, 18 | **18** | 6 / 8 | 3.3m | 22 of 28 |
-| **B** (domain-only pruned) | 142,701 | 19, 20, 19 | **19** | 7 / 8 | 3.8m | 13 of 17 |
-| **C** (minimal 3-rule `AGENTS.md`) | **348** | 17, 19, 19 | **19** | 7 / 8 | **2.7m** | — |
+| Condition                          | Doc bytes | Totals (3 reps) | **Median** | Judge median | Mean time | Docs never opened |
+| ---------------------------------- | --------: | --------------- | ---------: | -----------: | --------: | ----------------- |
+| **A** (full pre-prune docs)        |   753,696 | 18, 19, 18      |     **18** |        6 / 8 |      3.3m | 22 of 28          |
+| **B** (domain-only pruned)         |   142,701 | 19, 20, 19      |     **19** |        7 / 8 |      3.8m | 13 of 17          |
+| **C** (minimal 3-rule `AGENTS.md`) |   **348** | 17, 19, 19      |     **19** |        7 / 8 |  **2.7m** | —                 |
 
 - **Verdict: Winner = C.** Extra prose in Condition A actually **hurt** (-1 pt median, and 2 of 3 A runs wasted turns writing obsolete `.changeset/` files because stale docs told them to). Every single run scored `12/12` on automated probes because the lints — not the docs — enforced the rules.
 - **Recurring failure turned into lint (not prose):** 4 of 9 runs forgot to update `packages/brand-astro/exports.snapshot.txt`. We made `check:exports` fail on unrecorded new paths and chained it into `bun run check`.
@@ -126,15 +126,15 @@ Rather than guessing what text to keep, we ran two pre-registered, blinded A/B/C
 ### Ablation 2: Code Comments (Interactive `hc` Claude Sub-Agents)
 
 - **Task:** add WhatsApp and Threads as share networks for `ShareBar` end-to-end (`@hmziqrs/brand-core/social`, Svelte + Astro `ShareBar`, tests, and `markup-fixtures.json`).
-- **Setup:** 9 isolated clones verified **AST-token-identical** (0 code mismatches), differing *only* in comments, executed by **9 interactive `hc` Claude Sonnet sub-agents** and graded by automated probes + a **28-assertion hidden acceptance test** + a blinded interactive **Opus `hc` judge** on comment-normalized diffs.
+- **Setup:** 9 isolated clones verified **AST-token-identical** (0 code mismatches), differing _only_ in comments, executed by **9 interactive `hc` Claude Sonnet sub-agents** and graded by automated probes + a **28-assertion hidden acceptance test** + a blinded interactive **Opus `hc` judge** on comment-normalized diffs.
 
-| Condition | Comment bytes | Totals (3 reps) | **Median** | Judge median | Hidden test |
-| --- | ---: | --- | ---: | ---: | --- |
-| **A** (current comments) | 207,345 | 20, 20, 19 | **20** | 8 / 8 | 28/28 (×3) |
-| **B** (contract-only comments) | 124,051 | 20, 20, 20 | **20** | 8 / 8 | 28/28 (×3) |
-| **C** (zero non-directive comments) | **18,358** | 20, 20, 20 | **20** | 8 / 8 | 28/28 (×3) |
+| Condition                           | Comment bytes | Totals (3 reps) | **Median** | Judge median | Hidden test |
+| ----------------------------------- | ------------: | --------------- | ---------: | -----------: | ----------- |
+| **A** (current comments)            |       207,345 | 20, 20, 19      |     **20** |        8 / 8 | 28/28 (×3)  |
+| **B** (contract-only comments)      |       124,051 | 20, 20, 20      |     **20** |        8 / 8 | 28/28 (×3)  |
+| **C** (zero non-directive comments) |    **18,358** | 20, 20, 20      |     **20** |        8 / 8 | 28/28 (×3)  |
 
-*(Condition C's 18 KB was the historical ablation snapshot: at the time it consisted only of functional directives — `brand-check-ignore-next-line`, `svelte-ignore`, `neutral-ignore-start/end`, `@ts-*`, shebangs, generated headers, and JS JSDoc types required by `tsc` `checkJs`. Current policy is stricter: the `suppressions` rule now bans inline suppressions, and `// why:` is the only allowed invariant comment form.)*
+_(Condition C's 18 KB was the historical ablation snapshot: at the time it consisted only of functional directives — `brand-check-ignore-next-line`, `svelte-ignore`, `neutral-ignore-start/end`, `@ts-*`, shebangs, generated headers, and JS JSDoc types required by `tsc` `checkJs`. Current policy is stricter: the `suppressions` rule now bans inline suppressions, and `// why:` is the only allowed invariant comment form.)_
 
 - **Verdict: Winner = C.** Every single zero-comment run scored a perfect **20/20** (`12/12` automated, `28/28` hidden assertions, `8/8` blinded Opus judge) — proving that when types, names, and automated lints are strong, **189 KB of prose comments add zero lift** and only burn tokens.
 
@@ -142,17 +142,17 @@ Rather than guessing what text to keep, we ran two pre-registered, blinded A/B/C
 
 ## 8. Before vs. After
 
-| Metric | Before | After |
-| --- | --- | --- |
-| Off-scale token findings (`check:scale`) | 2,564 (459 files) | **0** |
-| Visual consistency audit (Chromium, light + dark) | 7 / 10 | **10 / 10** |
-| `bun run lint` scope | `oxlint` only | `oxlint --deny-warnings` + **8 brand/Tailwind v4 gates** (~2.2s) |
-| Per-edit agent feedback | Rely on `AGENTS.md` memory | `PostToolUse` hook (`oxlint --deny-warnings` + all brand rules, exit 2) |
-| Tracked `.changeset/*.md` files | 132 (78.8 KB) | **0** (gitignored) |
-| Agent-facing repo docs | 832,471 B | **348 B** (`AGENTS.md`, 3 rules) |
-| Root `README.md` | 13 KB | **17 lines** (logo + quick start) |
-| Empirical doc ablation winner | 753 KB (`18/20`) | **348 B (`19/20`, fastest)** |
-| Empirical comment ablation winner | 207 KB (`20/20`) | **0 non-directive (`20/20`, 28/28 hidden)** |
+| Metric                                            | Before                     | After                                                                   |
+| ------------------------------------------------- | -------------------------- | ----------------------------------------------------------------------- |
+| Off-scale token findings (`check:scale`)          | 2,564 (459 files)          | **0**                                                                   |
+| Visual consistency audit (Chromium, light + dark) | 7 / 10                     | **10 / 10**                                                             |
+| `bun run lint` scope                              | `oxlint` only              | `oxlint --deny-warnings` + **8 brand/Tailwind v4 gates** (~2.2s)        |
+| Per-edit agent feedback                           | Rely on `AGENTS.md` memory | `PostToolUse` hook (`oxlint --deny-warnings` + all brand rules, exit 2) |
+| Tracked `.changeset/*.md` files                   | 132 (78.8 KB)              | **0** (gitignored)                                                      |
+| Agent-facing repo docs                            | 832,471 B                  | **348 B** (`AGENTS.md`, 3 rules)                                        |
+| Root `README.md`                                  | 13 KB                      | **17 lines** (logo + quick start)                                       |
+| Empirical doc ablation winner                     | 753 KB (`18/20`)           | **348 B (`19/20`, fastest)**                                            |
+| Empirical comment ablation winner                 | 207 KB (`20/20`)           | **0 non-directive (`20/20`, 28/28 hidden)**                             |
 
 ---
 
@@ -160,12 +160,12 @@ Rather than guessing what text to keep, we ran two pre-registered, blinded A/B/C
 
 Every rule an agent must follow here is a check with a failure message, and no comment can switch one off.
 
-| Metric | Before | After |
-| --- | ---: | ---: |
-| Comment units | 2,129 (207 KB, plus 18 KB `checkJs` JSDoc) | **0 non-directive** (2,267 comments stripped across 416 files; native `.ts` removed the JSDoc exception) |
-| Inline suppressions | 94 | **0** (inline-ignore code deleted from `brand-check` & `check-neutral`) |
-| `oxlint` warnings | 352 (across 127 rules) | **0**, enforced with `--deny-warnings` |
-| `AGENTS.md` | 9,165 B | **525 B (4 rules; the fourth points agents at the kit's component index)** |
+| Metric              |                                     Before |                                                                                                    After |
+| ------------------- | -----------------------------------------: | -------------------------------------------------------------------------------------------------------: |
+| Comment units       | 2,129 (207 KB, plus 18 KB `checkJs` JSDoc) | **0 non-directive** (2,267 comments stripped across 416 files; native `.ts` removed the JSDoc exception) |
+| Inline suppressions |                                         94 |                                  **0** (inline-ignore code deleted from `brand-check` & `check-neutral`) |
+| `oxlint` warnings   |                     352 (across 127 rules) |                                                                   **0**, enforced with `--deny-warnings` |
+| `AGENTS.md`         |                                    9,165 B |                               **525 B (4 rules; the fourth points agents at the kit's component index)** |
 
 The loop is three lines: edit → the `PostToolUse` hook (`hmziq-brand hook`) → exit 2 with `file:line rule message` → the agent fixes it. The same rules run in `bun run lint`, so CI and the agent see one truth.
 

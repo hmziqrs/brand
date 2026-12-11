@@ -127,12 +127,20 @@ describe("hook", () => {
   test("reports suppressions added since HEAD in a legacy file", () => {
     const root = repo("suppressions");
     config(root, { scopes: [{ paths: ["src"], rules: ["suppressions"] }] });
-    const file = write(root, "src/legacy.ts", "export const a = 1;\n// eslint-disable-next-line no-console\nconsole.log(a);\n");
+    const file = write(
+      root,
+      "src/legacy.ts",
+      "export const a = 1;\n// eslint-disable-next-line no-console\nconsole.log(a);\n",
+    );
     commit(root, "legacy suppression");
 
     expect(hook(root, edited(file)).status).toBe(0);
 
-    write(root, "src/legacy.ts", "export const a = 1;\n// eslint-disable-next-line no-console\nconsole.log(a);\n// oxlint-disable-next-line\nexport const b = 2;\n");
+    write(
+      root,
+      "src/legacy.ts",
+      "export const a = 1;\n// eslint-disable-next-line no-console\nconsole.log(a);\n// oxlint-disable-next-line\nexport const b = 2;\n",
+    );
     const out = hook(root, edited(file));
     expect(out.status).toBe(2);
     expect(out.stderr).toContain("oxlint-disable-next-line");
@@ -239,7 +247,11 @@ describe("hook", () => {
     const root = repo("oxlint-preset");
     config(root, { scopes: [{ paths: ["src"], rules: ["comments"] }] });
     const file = write(root, "src/a.ts", "export const a = 1;\n");
-    const bin = write(root, "node_modules/.bin/oxlint", '#!/bin/sh\necho "args: $*" >&2\nwhile [ $# -gt 0 ]; do if [ "$1" = "-c" ]; then cat "$2" >&2; fi; shift; done\nexit 1\n');
+    const bin = write(
+      root,
+      "node_modules/.bin/oxlint",
+      '#!/bin/sh\necho "args: $*" >&2\nwhile [ $# -gt 0 ]; do if [ "$1" = "-c" ]; then cat "$2" >&2; fi; shift; done\nexit 1\n',
+    );
     chmodSync(bin, 0o755);
 
     const plain = hook(root, edited(file));

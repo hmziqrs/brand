@@ -22,33 +22,48 @@ export type MaterialTextLook = {
   time: number;
   seed: number;
   animated: boolean;
-
 };
 export const materialTextMaterials = shaderLooks.map(({ id, name }) => ({ value: id, label: name }));
 export const materialTextRanges = {
   size: { min: 16, max: 240, step: 1 },
   weight: { min: 300, max: 900, step: 100 },
-  tracking: { min: -.12, max: .12, step: .005 },
-  lineHeight: { min: .8, max: 1.8, step: .01 },
-  zoom: { min: .25, max: 3, step: .01 },
+  tracking: { min: -0.12, max: 0.12, step: 0.005 },
+  lineHeight: { min: 0.8, max: 1.8, step: 0.01 },
+  zoom: { min: 0.25, max: 3, step: 0.01 },
   offsetX: { min: 0, max: 100, step: 1 },
   offsetY: { min: 0, max: 100, step: 1 },
-  amount: { min: 0, max: 1, step: .01 },
-  tintAmount: { min: 0, max: 1, step: .01 },
-  stroke: { min: 0, max: 2, step: .05 },
-  speed: { min: .25, max: 2, step: .05 },
-  time: { min: 0, max: 60, step: .1 },
+  amount: { min: 0, max: 1, step: 0.01 },
+  tintAmount: { min: 0, max: 1, step: 0.01 },
+  stroke: { min: 0, max: 2, step: 0.05 },
+  speed: { min: 0.25, max: 2, step: 0.05 },
+  time: { min: 0, max: 60, step: 0.1 },
   seed: { min: -1, max: 9999, step: 1 },
 } as const;
 export type MaterialTextNumber = keyof typeof materialTextRanges;
 export const materialTextDefaults: MaterialTextLook = {
-  text: "Make it\nmaterial.", material: "copper-sweep", font: "sans", align: "left",
-  size: 112, weight: 800, tracking: -.05, lineHeight: .96, zoom: 1,
-  offsetX: 50, offsetY: 50, amount: 1, tint: "foreground", tintAmount: 0,
-  stroke: 0, speed: 1, time: 0, seed: -1, animated: true,
+  text: "Make it\nmaterial.",
+  material: "copper-sweep",
+  font: "sans",
+  align: "left",
+  size: 112,
+  weight: 800,
+  tracking: -0.05,
+  lineHeight: 0.96,
+  zoom: 1,
+  offsetX: 50,
+  offsetY: 50,
+  amount: 1,
+  tint: "foreground",
+  tintAmount: 0,
+  stroke: 0,
+  speed: 1,
+  time: 0,
+  seed: -1,
+  animated: true,
 };
 
-const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
 function asText(value: unknown): string | undefined {
   return typeof value === "string" ? value.slice(0, 512) : undefined;
@@ -56,7 +71,7 @@ function asText(value: unknown): string | undefined {
 
 function asMaterial(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
-  return materialTextMaterials.some(item => item.value === value) ? value : undefined;
+  return materialTextMaterials.some((item) => item.value === value) ? value : undefined;
 }
 
 function asFont(value: unknown): MaterialTextLook["font"] | undefined {
@@ -81,7 +96,11 @@ function numberValue(key: MaterialTextNumber, value: unknown): number | undefine
   return Math.min(max, Math.max(min, value));
 }
 
-function assign<K extends keyof MaterialTextLook>(next: MaterialTextLook, key: K, value: MaterialTextLook[K] | undefined): boolean {
+function assign<K extends keyof MaterialTextLook>(
+  next: MaterialTextLook,
+  key: K,
+  value: MaterialTextLook[K] | undefined,
+): boolean {
   if (value === undefined) return false;
   next[key] = value;
   return true;
@@ -113,19 +132,34 @@ export function normalizeMaterialText(value: unknown, base: MaterialTextLook = m
 
 export function materialTextStyle(look: MaterialTextLook, src: string) {
   return [
-    `--mt-image:url(${JSON.stringify(src)})`, `--mt-font:var(--font-${look.font})`,
-    `--mt-size:${look.size}px`, `--mt-weight:${look.weight}`, `--mt-tracking:${look.tracking}em`,
-    `--mt-line:${look.lineHeight}`, `--mt-align:${look.align}`, `--mt-zoom:${look.zoom * 100}%`,
-    `--mt-x:${look.offsetX}%`, `--mt-y:${look.offsetY}%`, `--mt-solid:${(1 - look.amount) * 100}%`,
-    `--mt-tint:${paint(look.tint)}`, `--mt-tint-amount:${look.tintAmount * 100}%`,
-    `--mt-stroke:${look.stroke}px`, `--mt-amount:${look.amount}`,
+    `--mt-image:url(${JSON.stringify(src)})`,
+    `--mt-font:var(--font-${look.font})`,
+    `--mt-size:${look.size}px`,
+    `--mt-weight:${look.weight}`,
+    `--mt-tracking:${look.tracking}em`,
+    `--mt-line:${look.lineHeight}`,
+    `--mt-align:${look.align}`,
+    `--mt-zoom:${look.zoom * 100}%`,
+    `--mt-x:${look.offsetX}%`,
+    `--mt-y:${look.offsetY}%`,
+    `--mt-solid:${(1 - look.amount) * 100}%`,
+    `--mt-tint:${paint(look.tint)}`,
+    `--mt-tint-amount:${look.tintAmount * 100}%`,
+    `--mt-stroke:${look.stroke}px`,
+    `--mt-amount:${look.amount}`,
   ].join(";");
 }
 
 export function materialTextRecipe(look: MaterialTextLook) {
-  const preset = shaderLooks.find(item => item.id === look.material) ?? shaderLooks[0];
+  const preset = shaderLooks.find((item) => item.id === look.material) ?? shaderLooks[0];
   if (!preset) throw new Error("shaderLooks catalog is empty");
-  return normalizeShaderRecipe({ ...preset, zoom: preset.zoom * look.zoom, offsetX: (look.offsetX - 50) * 2, offsetY: (look.offsetY - 50) * 2, speed: look.speed, time: look.time,
+  return normalizeShaderRecipe({
+    ...preset,
+    zoom: preset.zoom * look.zoom,
+    offsetX: (look.offsetX - 50) * 2,
+    offsetY: (look.offsetY - 50) * 2,
+    speed: look.speed,
+    time: look.time,
     a: { ...preset.a, ...(look.seed >= 0 ? { seed: look.seed } : {}) },
     b: { ...preset.b, ...(look.seed >= 0 ? { seed: look.seed + 1 } : {}) },
   });
@@ -145,12 +179,17 @@ function collectLines(node: Node, text: string, bounds: DOMRect, descent: number
     const rect = range.getBoundingClientRect();
     i += character.length;
     if (character === "\n" || !rect.height) continue;
-    const line = lines.find(item => Math.abs(item.top - rect.top) < 1);
+    const line = lines.find((item) => Math.abs(item.top - rect.top) < 1);
     if (line) {
       line.text += character;
       line.x = Math.min(line.x, rect.left - bounds.left);
     } else {
-      lines.push({ text: character, x: rect.left - bounds.left, top: rect.top, baseline: rect.bottom - bounds.top - descent });
+      lines.push({
+        text: character,
+        x: rect.left - bounds.left,
+        top: rect.top,
+        baseline: rect.bottom - bounds.top - descent,
+      });
     }
   }
   return lines;
@@ -164,7 +203,7 @@ type MaskPaint = {
   lines: MaskLine[];
   bounds: DOMRect;
   descent: number;
-}
+};
 
 function paintMask({ context, node, text, style, lines, bounds, descent }: MaskPaint) {
   if (typeof (context as Partial<CanvasRenderingContext2D>).letterSpacing !== "string") {
@@ -198,18 +237,84 @@ function parseLook(raw: string | undefined, fallback: MaterialTextLook): Materia
   }
 }
 
+const MASK_KEYS = ["text", "font", "size", "weight", "tracking", "lineHeight", "align"] as const;
+
+function renderMask(
+  root: HTMLElement,
+  label: HTMLElement,
+  surface: HTMLElement,
+  mask: HTMLCanvasElement,
+  context: CanvasRenderingContext2D,
+) {
+  const bounds = surface.getBoundingClientRect();
+  const node = label.firstChild;
+  if (!bounds.width || !bounds.height || !(node instanceof Text)) return;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  mask.width = Math.ceil(bounds.width * ratio);
+  mask.height = Math.ceil(bounds.height * ratio);
+  context.scale(ratio, ratio);
+  const style = getComputedStyle(label);
+  context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  context.textBaseline = "alphabetic";
+  const descent = context.measureText("Hg").fontBoundingBoxDescent;
+  const text = node.data;
+  const lines = collectLines(node, text, bounds, descent);
+  paintMask({ context, node, text, style, lines, bounds, descent });
+  surface.style.maskImage = `url(${mask.toDataURL()})`;
+  root.dataset.mask = "ready";
+}
+
+function reportStatus(root: HTMLElement, status: string, message: string) {
+  root.dataset.status = status;
+  root.dispatchEvent(new CustomEvent("material-text:status", { detail: { status, message } }));
+}
+
+async function startMaterialShader(
+  root: HTMLElement,
+  canvas: HTMLCanvasElement,
+  options: () => ShaderRenderOptions,
+  signal: AbortSignal,
+): Promise<ShaderHandle | undefined> {
+  reportStatus(root, "loading", "Starting the live material renderer.");
+  try {
+    const { mountShader } = await import("./shaders/renderer.js");
+    if (signal.aborted) return undefined;
+    const handle = await mountShader(
+      canvas,
+      options(),
+      signal,
+      (msg) => reportStatus(root, "fallback", msg),
+      (time) => {
+        root.dataset.time = String(time);
+        root.dispatchEvent(new CustomEvent("material-text:time", { detail: time }));
+      },
+    );
+    if (signal.aborted) {
+      handle.dispose();
+      return undefined;
+    }
+    handle.update(options());
+    reportStatus(root, "ready", "Live shader material.");
+    return handle;
+  } catch (error) {
+    if (!signal.aborted) {
+      reportStatus(
+        root,
+        "fallback",
+        error instanceof Error ? error.message : "Live renderer unavailable. Showing one continuous poster.",
+      );
+    }
+    return undefined;
+  }
+}
+
 export function mountMaterialText(root: HTMLElement) {
-  const foundLabel = root.querySelector<HTMLElement>(".material-text-label");
-  const foundSurface = root.querySelector<HTMLElement>(".material-text-surface");
-  const foundCanvas = root.querySelector<HTMLCanvasElement>("canvas");
-  if (!foundLabel || !foundSurface || !foundCanvas) return () => {};
-  const label = foundLabel;
-  const surface = foundSurface;
-  const canvas = foundCanvas;
+  const label = root.querySelector<HTMLElement>(".material-text-label");
+  const surface = root.querySelector<HTMLElement>(".material-text-surface");
+  const canvas = root.querySelector<HTMLCanvasElement>("canvas");
   const mask = document.createElement("canvas");
-  const foundContext = mask.getContext("2d");
-  if (!foundContext) return () => {};
-  const context = foundContext;
+  const context = mask.getContext("2d");
+  if (!label || !surface || !canvas || !context) return () => {};
   const controller = new AbortController();
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   let handle: ShaderHandle | undefined;
@@ -217,67 +322,44 @@ export function mountMaterialText(root: HTMLElement) {
   let visible = false;
   let look = parseLook(root.dataset.look, materialTextDefaults);
   let maskFrame = 0;
-  function options(): ShaderRenderOptions {
-    return { recipe: materialTextRecipe(look), animated: look.animated && root.dataset.paused !== "true", quality: 1, output: 0, compare: -1 };
-  }
-  function report(status: string, message: string) {
-    root.dataset.status = status;
-    root.dispatchEvent(new CustomEvent("material-text:status", { detail: { status, message } }));
-  }
-  function drawMask() {
+  const options = (): ShaderRenderOptions => ({
+    recipe: materialTextRecipe(look),
+    animated: look.animated && root.dataset.paused !== "true",
+    quality: 1,
+    output: 0,
+    compare: -1,
+  });
+  const drawMask = () => {
     maskFrame = 0;
-    if (controller.signal.aborted) return;
-    const bounds = surface.getBoundingClientRect();
-    const node = label.firstChild;
-    if (!bounds.width || !bounds.height || !(node instanceof Text)) return;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    mask.width = Math.ceil(bounds.width * ratio);
-    mask.height = Math.ceil(bounds.height * ratio);
-    context.scale(ratio, ratio);
-    const style = getComputedStyle(label);
-    context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    context.textBaseline = "alphabetic";
-    const descent = context.measureText("Hg").fontBoundingBoxDescent;
-    const text = node.data;
-    const lines = collectLines(node, text, bounds, descent);
-    paintMask({ context, node, text, style, lines, bounds, descent });
-    surface.style.maskImage = `url(${mask.toDataURL()})`;
-    root.dataset.mask = "ready";
-  }
-  function queueMask() {
+    if (!controller.signal.aborted) renderMask(root, label, surface, mask, context);
+  };
+  const queueMask = () => {
     if (controller.signal.aborted) return;
     cancelAnimationFrame(maskFrame);
     maskFrame = requestAnimationFrame(drawMask);
-  }
-  async function start() {
+  };
+  const start = async () => {
     if (started || controller.signal.aborted) return;
     started = true;
-    report("loading", "Starting the live material renderer.");
-    try {
-      const { mountShader } = await import("./shaders/renderer.js");
-      if (controller.signal.aborted) return;
-      handle = await mountShader(canvas, options(), controller.signal, message => report("fallback", message), time => {
-        root.dataset.time = String(time);
-        root.dispatchEvent(new CustomEvent("material-text:time", { detail: time }));
-      });
-      if (controller.signal.aborted) { handle.dispose(); return; }
-      handle.update(options());
-      report("ready", "Live shader material.");
-    } catch (error) {
-      if (!controller.signal.aborted) report("fallback", error instanceof Error ? error.message : "Live renderer unavailable. Showing one continuous poster.");
-    }
-  }
-  function update() {
-    root.dataset.active = String(visible && !document.hidden && !media.matches && root.dataset.paused !== "true" && look.animated);
+    handle = await startMaterialShader(root, canvas, options, controller.signal);
+  };
+  const update = () => {
+    root.dataset.active = String(
+      visible && !document.hidden && !media.matches && root.dataset.paused !== "true" && look.animated,
+    );
     handle?.update(options());
     if (visible) void start();
-  }
-  const observer = new IntersectionObserver(([entry]) => { if (!entry) return; visible = entry.isIntersecting; update(); });
+  };
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry) return;
+    visible = entry.isIntersecting;
+    update();
+  });
   const resize = new ResizeObserver(queueMask);
-  const mutations = new MutationObserver(records => {
-    if (records.some(record => record.attributeName === "data-look")) {
+  const mutations = new MutationObserver((records) => {
+    if (records.some((record) => record.attributeName === "data-look")) {
       const next = parseLook(root.dataset.look, look);
-      if ((["text", "font", "size", "weight", "tracking", "lineHeight", "align"] as const).some(key => next[key] !== look[key])) queueMask();
+      if (MASK_KEYS.some((key) => next[key] !== look[key])) queueMask();
       look = next;
     }
     update();
@@ -291,9 +373,14 @@ export function mountMaterialText(root: HTMLElement) {
   void document.fonts.ready.then(queueMask);
   queueMask();
   return () => {
-    controller.abort(); handle?.dispose(); cancelAnimationFrame(maskFrame);
-    observer.disconnect(); resize.disconnect(); mutations.disconnect();
-    document.removeEventListener("visibilitychange", update); media.removeEventListener("change", update);
+    controller.abort();
+    handle?.dispose();
+    cancelAnimationFrame(maskFrame);
+    observer.disconnect();
+    resize.disconnect();
+    mutations.disconnect();
+    document.removeEventListener("visibilitychange", update);
+    media.removeEventListener("change", update);
     document.fonts.removeEventListener("loadingdone", queueMask);
   };
 }

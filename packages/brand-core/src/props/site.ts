@@ -1,5 +1,14 @@
 import type { CvData } from "../cv-page.ts";
-import type { AboutEssayData, ContactDirectData, PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier, SiteHeadImage } from "../data.ts";
+import type {
+  AboutEssayData,
+  ContactDirectData,
+  PricingBilling,
+  PricingCompareData,
+  PricingFaqData,
+  PricingHeroData,
+  PricingTier,
+  SiteHeadImage,
+} from "../data.ts";
 import type { HeadPage, HeadTwitter } from "../head.ts";
 import type { Tone } from "../tones.ts";
 import type { Layout, Link, Width } from "../vocabulary.ts";
@@ -88,16 +97,19 @@ export type FaqSectionProps = {
 };
 
 export type ContactDirectProps = {
-	data: ContactDirectData;
-	symbol?: string | false;
+  data: ContactDirectData;
+  symbol?: string | false;
 };
 
 export type AboutEssayProps = {
-	data: AboutEssayData;
-	href?: string;
+  data: AboutEssayData;
+  href?: string;
 };
 
-export type SiteHeadProps = Omit<HeadPage, "title" | "description" | "canonical" | "image" | "xImage" | "card" | "twitter"> & {
+export type SiteHeadProps = Omit<
+  HeadPage,
+  "title" | "description" | "canonical" | "image" | "xImage" | "card" | "twitter"
+> & {
   title?: string;
   description?: string;
   canonical?: string | false;

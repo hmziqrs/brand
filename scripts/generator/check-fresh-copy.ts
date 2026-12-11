@@ -47,7 +47,21 @@ const workDir = mkdtempSync(join(tmpdir(), `brand-fresh-${kind}-`));
 const dest = join(workDir, "app");
 console.log(`== Fresh ${kind} copy at ${dest}`);
 try {
-  run("bun", [join(root, "scripts/generator/new-project.ts"), kind, dest, "--registry", registry, "--core", coreSpec, "--keep-failed", ...(isStatic ? ["--static"] : [])], root);
+  run(
+    "bun",
+    [
+      join(root, "scripts/generator/new-project.ts"),
+      kind,
+      dest,
+      "--registry",
+      registry,
+      "--core",
+      coreSpec,
+      "--keep-failed",
+      ...(isStatic ? ["--static"] : []),
+    ],
+    root,
+  );
   console.log("== Building the copy (bun run build)");
   run("bun", ["run", "build"], dest);
   if (kind === "astro") {
@@ -57,9 +71,12 @@ try {
     console.log("== Type-checking the copy (bun run check)");
     run("bun", ["run", "check"], dest);
   }
-  if (isStatic && !existsSync(join(dest, kind === "astro" ? "dist/index.html" : "build/index.html"))) throw new Error("the static build wrote no index.html");
+  if (isStatic && !existsSync(join(dest, kind === "astro" ? "dist/index.html" : "build/index.html")))
+    throw new Error("the static build wrote no index.html");
   console.log(`\ncheck:fresh-copy ${kind}: PASS`);
-  console.log(`(registry served from the local dist/registries build; core: ${coreNote}; the live registry is ${REGISTRY_BASE}/r/${kind}/)`);
+  console.log(
+    `(registry served from the local dist/registries build; core: ${coreNote}; the live registry is ${REGISTRY_BASE}/r/${kind}/)`,
+  );
   if (keep) console.log(`Kept ${dest} (--keep).`);
   else rmSync(workDir, { recursive: true, force: true });
 } catch {

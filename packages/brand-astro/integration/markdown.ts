@@ -15,7 +15,10 @@ const nameOf = (entry: RehypePlugins[number]) => {
   return typeof plugin === "function" ? plugin.name : plugin;
 };
 
-export function brandMarkdown(config: AstroConfig, logger: AstroIntegrationLogger): NonNullable<ConfigUpdate["markdown"]> {
+export function brandMarkdown(
+  config: AstroConfig,
+  logger: AstroIntegrationLogger,
+): NonNullable<ConfigUpdate["markdown"]> {
   const plugins = corePlugins();
   const processor = config.markdown.processor;
   if (processor && isUnifiedProcessor(processor)) {
@@ -26,7 +29,9 @@ export function brandMarkdown(config: AstroConfig, logger: AstroIntegrationLogge
     return { syntaxHighlight: false };
   }
   if (processor && processor.name !== "satteri") {
-    logger.warn(`markdown.processor is "${processor.name}", so the brand's Markdown plugins are not added. Use unified() from @astrojs/markdown-remark, or pass markdown: false to brand().`);
+    logger.warn(
+      `markdown.processor is "${processor.name}", so the brand's Markdown plugins are not added. Use unified() from @astrojs/markdown-remark, or pass markdown: false to brand().`,
+    );
     return { syntaxHighlight: false };
   }
   return { syntaxHighlight: false, processor: unified({ rehypePlugins: plugins }) };

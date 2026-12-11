@@ -39,37 +39,176 @@ function baseUpdate(site: Site | null, config: AstroConfig, logger: BrandLogger)
   const fromAstro = sameBase(config.base);
   if (fromAstro === "/" && fromSite !== "/") update.base = site.basePath;
   else if (fromAstro !== "/" && fromSite !== "/" && fromAstro !== fromSite) {
-    throw new Error(`${NAME}: astro.config base is "${config.base}" but the site config's basePath is "${site.basePath}". Set one of them, or make them match.`);
+    throw new Error(
+      `${NAME}: astro.config base is "${config.base}" but the site config's basePath is "${site.basePath}". Set one of them, or make them match.`,
+    );
   } else if (fromAstro !== "/" && fromSite === "/") {
-    logger.warn(`astro.config base is "${config.base}" but the site config has no basePath, so site.link() leaves the base off. Set basePath: "${config.base}" in the site config instead.`);
+    logger.warn(
+      `astro.config base is "${config.base}" but the site config has no basePath, so site.link() leaves the base off. Set basePath: "${config.base}" in the site config instead.`,
+    );
   }
   return update;
 }
 
 type IconSetup = { icons: ResolvedIcons | false | undefined; roots: string[] };
 
-type IconTarget = { config: AstroConfig; injectRoute: InjectRoute; logger: BrandLogger; };
+type IconTarget = { config: AstroConfig; injectRoute: InjectRoute; logger: BrandLogger };
 
-function configureIcons(options: ReturnType<typeof parseOptions>, site: Site | null, root: string, { config, injectRoute, logger }: IconTarget): IconSetup {
+function configureIcons(
+  options: ReturnType<typeof parseOptions>,
+  site: Site | null,
+  root: string,
+  { config, injectRoute, logger }: IconTarget,
+): IconSetup {
   if (!options.icons) return { icons: false, roots: [] };
   if (!site) return { icons: undefined, roots: [] };
   const icons = resolveIcons({ site, root });
   if (!icons) {
-    if (site.icons !== false) logger.info(`No icon pack for "${site.id}" (core icons/${site.id}/ or site.icons.dir), so no icon routes.`);
+    if (site.icons !== false)
+      logger.info(`No icon pack for "${site.id}" (core icons/${site.id}/ or site.icons.dir), so no icon routes.`);
     return { icons: undefined, roots: [] };
   }
   const served = injectIconRoutes({ icons, publicDir: config.publicDir, injectRoute, logger });
   return { icons: { ...icons, files: served }, roots: [iconRouteFile] };
 }
 
-function tailwindPlugins(options: ReturnType<typeof parseOptions>, config: AstroConfig, root: string, logger: BrandLogger): VitePluginOption[] {
-  if (!options.tailwind || flatPlugins(config.vite?.plugins).some((plugin) => plugin?.name?.startsWith("@tailwindcss/vite"))) return [];
+function tailwindPlugins(
+  options: ReturnType<typeof parseOptions>,
+  config: AstroConfig,
+  root: string,
+  logger: BrandLogger,
+): VitePluginOption[] {
+  if (
+    !options.tailwind ||
+    flatPlugins(config.vite?.plugins).some((plugin) => plugin?.name?.startsWith("@tailwindcss/vite"))
+  )
+    return [];
   const entry = resolveFrom("@tailwindcss/vite", root);
   if (!entry) {
     logger.warn("@tailwindcss/vite is not installed: add it, or set tailwind: false and add Tailwind yourself.");
     return [];
   }
   return [(requireFile(entry) as { default: () => VitePluginOption }).default()];
+}
+
+function buildSourceAliases(sources: SourcesState, codegenDir: string, fontsEnabled: boolean) {
+  const alias: { find: string; replacement: string }[] = [
+    { find: "#brand/styles/sources.css", replacement: sources.file },
+  ];
+  if (!fontsEnabled) {
+    const fonts = join(codegenDir, "fonts.css");
+    writeFileSync(fonts, "/* fonts: false in brand(): the site loads its own faces. */\n");
+    alias.push({ find: "#brand/styles/fonts.css", replacement: fonts });
+  }
+  return alias;
+}
+
+function reportMissingSources(
+  sources: SourcesState | null,
+  check: ReturnType<typeof parseOptions>["check"],
+  logger: BrandLogger,
+) {
+  if (!sources) return;
+  const missing = missingSources(sources);
+  if (!missing.length) return;
+  const message = `These kit files loaded but were not in the generated Tailwind sources, so their classes may be missing:\n  ${missing.join("\n  ")}\nImport them by path (#brand/...) from the site. If the site imports the kit through an alias of its own, set it in Vite's resolve.alias or pass brand({ aliases: { "<alias>": "<path to the kit's src>" } }). Or pass css: "all".`;
+  if (check === "error") throw new Error(`${NAME}: ${message}`);
+  logger.warn(message);
+}
+
+function buildViteSetup(args: {
+  options: ReturnType<typeof parseOptions>;
+  site: Site | null;
+  root: string;
+  srcDir: string;
+  codegenDir: string;
+  base: string;
+  extraSources: string[];
+  extensionPlugins: VitePluginOption[];
+  config: AstroConfig;
+  command: string;
+  injectRoute: BrandHookContexts["brand:setup"]["injectRoute"];
+  logger: BrandLogger;
+}) {
+  const {
+    options,
+    site,
+    root,
+    srcDir,
+    codegenDir,
+    base,
+    extraSources,
+    extensionPlugins,
+    config,
+    command,
+    injectRoute,
+    logger,
+  } = args;
+  const iconSetup = configureIcons(options, site, root, { config, injectRoute, logger });
+  const aliases = brandAliases({ root, vite: config.vite?.resolve?.alias, extra: options.aliases });
+  const sources = createSources({
+    root,
+    srcDir,
+    codegenDir,
+    css: options.css,
+    extra: extraSources,
+    roots: iconSetup.roots,
+    aliases,
+  });
+  const alias = buildSourceAliases(sources, codegenDir, options.fonts);
+  const plugins: VitePluginOption[] = [
+    ...tailwindPlugins(options, config, root, logger),
+    brandTextures({ emit: false, path: options.texturesPath }),
+    lucidePlugin({ root }),
+    sourcesPlugin({ state: sources, srcDir, command }),
+    virtualPlugin({ site: options.site, root, base, icons: iconSetup.icons }),
+    ...extensionPlugins,
+  ];
+  return {
+    sources,
+    vite: {
+      plugins,
+      resolve: { alias },
+      ssr: { noExternal: LIBRARIES },
+      environments: { prerender: { resolve: { noExternal: LIBRARIES } } },
+    },
+  };
+}
+
+async function runBuildDone(args: {
+  options: ReturnType<typeof parseOptions>;
+  site: Site | null;
+  sources: SourcesState | null;
+  astroConfig: AstroConfig | null;
+  onDemand: boolean;
+  root: string;
+  dir: URL;
+  pages: { pathname: string }[];
+  logger: BrandLogger;
+  runExtensions: <Hook extends keyof BrandHookContexts>(hook: Hook, context: BrandHookContexts[Hook]) => Promise<void>;
+}) {
+  const { options, site, sources, astroConfig, onDemand, root, dir, pages, logger, runExtensions } = args;
+  const { copied, reason } = copyTextures({
+    dir,
+    mode: options.textures,
+    path: options.texturesPath,
+    onDemand,
+    logger,
+  });
+  if (copied.length)
+    logger.info(
+      `Copied ${copied.length} shader ${copied.length === 1 ? "texture" : "textures"}${reason ? ` (${reason})` : ""}.`,
+    );
+  reportMissingSources(sources, options.check, logger);
+  if (options.check) await checkBuiltHtml({ dir, root, level: options.check, logger });
+  await runExtensions("brand:build:done", {
+    site,
+    config: astroConfig as AstroConfig,
+    options,
+    dir,
+    pages,
+    logger,
+  });
 }
 
 export default function brand(input: BrandOptions = {}): AstroIntegration {
@@ -90,7 +229,15 @@ export default function brand(input: BrandOptions = {}): AstroIntegration {
   return {
     name: NAME,
     hooks: {
-      "astro:config:setup": async ({ config, command, updateConfig, addWatchFile, injectRoute, createCodegenDir, logger }) => {
+      "astro:config:setup": async ({
+        config,
+        command,
+        updateConfig,
+        addWatchFile,
+        injectRoute,
+        createCodegenDir,
+        logger,
+      }) => {
         astroConfig = config;
         root = fileURLToPath(config.root);
         const srcDir = fileURLToPath(config.srcDir);
@@ -98,14 +245,18 @@ export default function brand(input: BrandOptions = {}): AstroIntegration {
         const codegenDir = fileURLToPath(codegen);
 
         guardStaleCore({ command: command === "build" ? "build" : "dev", logger });
-
-        const loaded = await loadSite({ site: options.site, root, logger, mode: command === "build" ? "production" : "development", envDir: config.vite?.envDir });
+        const loaded = await loadSite({
+          site: options.site,
+          root,
+          logger,
+          mode: command === "build" ? "production" : "development",
+          envDir: config.vite?.envDir,
+        });
         site = loaded.site;
         for (const file of loaded.dependencies) addWatchFile(file);
 
         const update = baseUpdate(site, config, logger);
         const base = update.base ?? config.base;
-
         const extraSources: string[] = [];
         const extensionPlugins: VitePluginOption[] = [];
         await runExtensions("brand:setup", {
@@ -120,64 +271,43 @@ export default function brand(input: BrandOptions = {}): AstroIntegration {
           injectRoute,
         });
 
-        const iconSetup = configureIcons(options, site, root, { config, injectRoute, logger });
-        const icons = iconSetup.icons;
-
-        const aliases = brandAliases({ root, vite: config.vite?.resolve?.alias, extra: options.aliases });
-        sources = createSources({ root, srcDir, codegenDir, css: options.css, extra: extraSources, roots: iconSetup.roots, aliases });
-        const alias: { find: string; replacement: string }[] = [{ find: "#brand/styles/sources.css", replacement: sources.file }];
-        if (!options.fonts) {
-          const fonts = join(codegenDir, "fonts.css");
-          writeFileSync(fonts, "/* fonts: false in brand(): the site loads its own faces. */\n");
-          alias.push({ find: "#brand/styles/fonts.css", replacement: fonts });
-        }
-
+        const built = buildViteSetup({
+          options,
+          site,
+          root,
+          srcDir,
+          codegenDir,
+          base,
+          extraSources,
+          extensionPlugins,
+          config,
+          command,
+          injectRoute,
+          logger,
+        });
+        sources = built.sources;
         if (options.markdown) update.markdown = brandMarkdown(config, logger);
-
-        const plugins: VitePluginOption[] = tailwindPlugins(options, config, root, logger);
-        plugins.push(brandTextures({ emit: false, path: options.texturesPath }));
-        plugins.push(lucidePlugin({ root }));
-        plugins.push(sourcesPlugin({ state: sources, srcDir, command }));
-        plugins.push(virtualPlugin({ site: options.site, root, base, icons }));
-        plugins.push(...extensionPlugins);
-
-        update.vite = {
-          plugins,
-          resolve: { alias },
-          ssr: { noExternal: LIBRARIES },
-          environments: { prerender: { resolve: { noExternal: LIBRARIES } } },
-        };
+        update.vite = built.vite;
         updateConfig(update);
       },
 
       "astro:config:done": ({ injectTypes }) => {
         injectTypes({
           filename: "brand.d.ts",
-          content: existsSync(siteEnvFile) ? `/// <reference path=${JSON.stringify(siteEnvFile)} />\n` : siteEnvFallback,
+          content: existsSync(siteEnvFile)
+            ? `/// <reference path=${JSON.stringify(siteEnvFile)} />\n`
+            : siteEnvFallback,
         });
       },
 
       "astro:routes:resolved": ({ routes }) => {
-        onDemand = routes.some((route) => !route.isPrerendered && route.origin !== "internal" && route.type !== "redirect");
+        onDemand = routes.some(
+          (route) => !route.isPrerendered && route.origin !== "internal" && route.type !== "redirect",
+        );
       },
 
-      "astro:build:done": async ({ dir, pages, logger }) => {
-        const { copied, reason } = copyTextures({ dir, mode: options.textures, path: options.texturesPath, onDemand, logger });
-        if (copied.length) logger.info(`Copied ${copied.length} shader ${copied.length === 1 ? "texture" : "textures"}${reason ? ` (${reason})` : ""}.`);
-
-        if (sources) {
-          const missing = missingSources(sources);
-          if (missing.length) {
-            const message = `These kit files loaded but were not in the generated Tailwind sources, so their classes may be missing:\n  ${missing.join("\n  ")}\nImport them by path (#brand/...) from the site. If the site imports the kit through an alias of its own, set it in Vite's resolve.alias or pass brand({ aliases: { "<alias>": "<path to the kit's src>" } }). Or pass css: "all".`;
-            if (options.check === "error") throw new Error(`${NAME}: ${message}`);
-            logger.warn(message);
-          }
-        }
-
-        if (options.check) await checkBuiltHtml({ dir, root, level: options.check, logger });
-
-        await runExtensions("brand:build:done", { site, config: astroConfig as AstroConfig, options, dir, pages, logger });
-      },
+      "astro:build:done": ({ dir, pages, logger }) =>
+        runBuildDone({ options, site, sources, astroConfig, onDemand, root, dir, pages, logger, runExtensions }),
     },
   };
 }

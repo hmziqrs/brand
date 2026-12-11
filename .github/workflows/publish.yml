@@ -57,7 +57,9 @@ jobs:
         if: ${{ !inputs.dry_run && github.ref == 'refs/heads/master' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin --tags
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin --tags
 
       - name: Redeploy the registries with the released versions
         if: ${{ !inputs.dry_run && github.ref == 'refs/heads/master' }}

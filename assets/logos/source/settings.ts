@@ -10,4 +10,4 @@ export const settings = {
   androidSizes: [192, 512],
   maskable: { size: 512, content: 0.54 },
   lockup: { tileSize: 120, wordmarkSize: 100, gap: 44 },
-}
+};

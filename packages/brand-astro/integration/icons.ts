@@ -31,7 +31,17 @@ export function resolveIcons({ site, root }: { site: Site; root: string }): Reso
   return { dir, files, light: files.includes("favicon-light.svg") };
 }
 
-export function injectIconRoutes({ icons, publicDir, injectRoute, logger }: { icons: ResolvedIcons; publicDir: URL; injectRoute: (route: { pattern: string; entrypoint: string | URL; prerender?: boolean }) => void; logger: AstroIntegrationLogger }): string[] {
+export function injectIconRoutes({
+  icons,
+  publicDir,
+  injectRoute,
+  logger,
+}: {
+  icons: ResolvedIcons;
+  publicDir: URL;
+  injectRoute: (route: { pattern: string; entrypoint: string | URL; prerender?: boolean }) => void;
+  logger: AstroIntegrationLogger;
+}): string[] {
   const publicPath = fileURLToPath(publicDir);
   const served: string[] = [];
   const clashes: string[] = [];
@@ -40,11 +50,17 @@ export function injectIconRoutes({ icons, publicDir, injectRoute, logger }: { ic
       clashes.push(name);
       continue;
     }
-    injectRoute({ pattern: `/${name}`, entrypoint: pathToFileURL(join(kitRoot, "integration/routes", `${name}.ts`)), prerender: true });
+    injectRoute({
+      pattern: `/${name}`,
+      entrypoint: pathToFileURL(join(kitRoot, "integration/routes", `${name}.ts`)),
+      prerender: true,
+    });
     served.push(name);
   }
   if (clashes.length) {
-    logger.warn(`public/ already has ${clashes.join(", ")}, so the brand icon pack's ${clashes.length === 1 ? "copy is" : "copies are"} not served. Delete ${clashes.length === 1 ? "it" : "them"} from public/ to use the pack, or set icons: false.`);
+    logger.warn(
+      `public/ already has ${clashes.join(", ")}, so the brand icon pack's ${clashes.length === 1 ? "copy is" : "copies are"} not served. Delete ${clashes.length === 1 ? "it" : "them"} from public/ to use the pack, or set icons: false.`,
+    );
   }
   return served;
 }

@@ -16,6 +16,19 @@ export function carouselIndex(value: number, count: number) {
   return count > 0 ? ((Math.trunc(Number.isFinite(value) ? value : 0) % count) + count) % count : 0;
 }
 
+function nextCarouselState(
+  count: number,
+  paused: boolean,
+  reduced: boolean,
+  allowMotion: boolean,
+  visible: boolean,
+): LiveCarouselState {
+  if (!count || paused) return "paused";
+  if (reduced && !allowMotion) return "reduced";
+  if (!visible || document.hidden) return "waiting";
+  return "running";
+}
+
 export function startLiveCarousel(
   root: HTMLElement,
   onIndex: (index: number) => void,
@@ -51,23 +64,40 @@ export function startLiveCarousel(
       }
       progress();
     }
-    const next = !count || paused ? "paused" : media.matches && !allowMotion ? "reduced" : !visible || document.hidden ? "waiting" : "running";
-    if (state !== next) { state = next; onState(next); }
+    const next = nextCarouselState(count, paused, media.matches, allowMotion, visible);
+    if (state !== next) {
+      state = next;
+      onState(next);
+    }
     if (next === "running" && frame === undefined) frame = requestAnimationFrame(tick);
-    else if (next !== "running" && frame !== undefined) { cancelAnimationFrame(frame); frame = undefined; }
+    else if (next !== "running" && frame !== undefined) {
+      cancelAnimationFrame(frame);
+      frame = undefined;
+    }
   };
-  function tick() { frame = undefined; update(); }
-  const observer = new IntersectionObserver(([entry]) => { if (!entry) return; update(); visible = entry.isIntersecting; update(); });
+  function tick() {
+    frame = undefined;
+    update();
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry) return;
+    update();
+    visible = entry.isIntersecting;
+    update();
+  });
   const focus = (event: FocusEvent) => {
     const target = event.target as { closest?: (selector: string) => Element | null } | null;
     if (target?.closest?.("[data-carousel-toggle]")) return;
-    update(); paused = true; update();
+    update();
+    paused = true;
+    update();
   };
   observer.observe(root);
   document.addEventListener("visibilitychange", update);
   media.addEventListener("change", update);
   root.addEventListener("focusin", focus);
-  progress(); update();
+  progress();
+  update();
   return {
     toggle() {
       update();
@@ -78,8 +108,13 @@ export function startLiveCarousel(
     },
     select(value: number) {
       if (disposed || !count) return;
-      update(); index = carouselIndex(value, count); elapsed = 0; paused = true;
-      progress(); onIndex(index); update();
+      update();
+      index = carouselIndex(value, count);
+      elapsed = 0;
+      paused = true;
+      progress();
+      onIndex(index);
+      update();
     },
     destroy() {
       disposed = true;

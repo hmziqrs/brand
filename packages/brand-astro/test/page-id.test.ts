@@ -20,7 +20,15 @@ const ids = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((match) 
 
 const pieces: [string, Record<string, unknown>][] = [
   ["components/consent-banner.astro", {}],
-  ["components/line-tabs.astro", { tabs: [{ value: "a", label: "A" }, { value: "b", label: "B" }] }],
+  [
+    "components/line-tabs.astro",
+    {
+      tabs: [
+        { value: "a", label: "A" },
+        { value: "b", label: "B" },
+      ],
+    },
+  ],
   ["components/newsletter-form.astro", {}],
   ["components/code-block.astro", { code: "bun add x" }],
 ];
@@ -28,7 +36,11 @@ const pieces: [string, Record<string, unknown>][] = [
 describe("pageId", () => {
   it("counts per page and per prefix", () => {
     const page = {};
-    expect([pageId(page, "consent"), pageId(page, "consent"), pageId(page, "line-tabs")]).toEqual(["consent-1", "consent-2", "line-tabs-1"]);
+    expect([pageId(page, "consent"), pageId(page, "consent"), pageId(page, "line-tabs")]).toEqual([
+      "consent-1",
+      "consent-2",
+      "line-tabs-1",
+    ]);
     expect(pageId({}, "consent")).toBe("consent-1");
   });
 });

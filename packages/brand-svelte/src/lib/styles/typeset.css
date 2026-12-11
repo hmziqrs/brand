@@ -35,25 +35,11 @@
       font-size: var(--typeset-size);
     }
 
-    --typeset-muted: var(
-      --color-muted-foreground,
-      color-mix(in oklab, currentColor 60%, transparent)
-    );
-    --typeset-rule: var(
-      --color-border,
-      color-mix(in oklab, currentColor 20%, transparent)
-    );
+    --typeset-muted: var(--color-muted-foreground, color-mix(in oklab, currentColor 60%, transparent));
+    --typeset-rule: var(--color-border, color-mix(in oklab, currentColor 20%, transparent));
   }
 
-  .typeset
-    *:not(
-      :where(
-        .not-typeset,
-        [data-not-typeset],
-        .not-typeset *,
-        [data-not-typeset] *
-      )
-    ) {
+  .typeset *:not(:where(.not-typeset, [data-not-typeset], .not-typeset *, [data-not-typeset] *)) {
     &:where(p) {
       margin-block-start: var(--typeset-flow);
       margin-block-end: 0;
@@ -135,11 +121,7 @@
       font-weight: var(--font-weight-semibold);
     }
     &:where(mark) {
-      background-color: color-mix(
-        in oklab,
-        var(--highlight) 40%,
-        transparent
-      );
+      background-color: color-mix(in oklab, var(--highlight) 40%, transparent);
       color: inherit;
       padding: 0.05em 0.15em;
       border-radius: 0.2em;
@@ -265,10 +247,7 @@
     }
 
     &:where(:not(pre) > code) {
-      background-color: var(
-        --color-muted,
-        color-mix(in oklab, currentColor 8%, transparent)
-      );
+      background-color: var(--color-muted, color-mix(in oklab, currentColor 8%, transparent));
       font-family: var(--typeset-font-mono);
       font-size: 0.85em;
       border-radius: var(--radius-control);
@@ -276,10 +255,7 @@
     }
 
     &:where(pre) {
-      background-color: var(
-        --color-muted,
-        color-mix(in oklab, currentColor 8%, transparent)
-      );
+      background-color: var(--color-muted, color-mix(in oklab, currentColor 8%, transparent));
       font-family: var(--typeset-font-mono);
       font-size: 0.875em;
       line-height: 1.5;
@@ -429,25 +405,10 @@
     }
   }
 
-  .typeset
-  > :where(:first-child):not(
-    :where(
-      .not-typeset,
-      [data-not-typeset],
-      .not-typeset *,
-      [data-not-typeset] *
-    )
-  ),
+  .typeset > :where(:first-child):not(:where(.not-typeset, [data-not-typeset], .not-typeset *, [data-not-typeset] *)),
   .typeset
     > :where(:first-child)
-    > :where(:first-child):not(
-      :where(
-        .not-typeset,
-        [data-not-typeset],
-        .not-typeset *,
-        [data-not-typeset] *
-      )
-    ),
+    > :where(:first-child):not(:where(.not-typeset, [data-not-typeset], .not-typeset *, [data-not-typeset] *)),
   .typeset
     :where(
       li > :first-child,
@@ -457,14 +418,7 @@
       dd > :first-child,
       figure > :first-child,
       figure > picture > img
-    ):not(
-      :where(
-        .not-typeset,
-        [data-not-typeset],
-        .not-typeset *,
-        [data-not-typeset] *
-      )
-    ) {
+    ):not(:where(.not-typeset, [data-not-typeset], .not-typeset *, [data-not-typeset] *)) {
     margin-block-start: 0;
   }
 }

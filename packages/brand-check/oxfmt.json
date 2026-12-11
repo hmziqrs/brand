@@ -5,5 +5,13 @@
   "tabWidth": 2,
   "trailingComma": "all",
   "sortPackageJson": false,
-  "ignorePatterns": ["**/dist/**", "**/.astro/**", "**/.svelte-kit/**", "**/storybook-static/**", "**/.expo/**", "**/.turbo/**", "**/.wrangler/**"]
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.astro/**",
+    "**/.svelte-kit/**",
+    "**/storybook-static/**",
+    "**/.expo/**",
+    "**/.turbo/**",
+    "**/.wrangler/**"
+  ]
 }

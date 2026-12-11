@@ -1,4 +1,4 @@
-import { hash, rng } from "../motion/rings.ts"
+import { hash, rng } from "../motion/rings.ts";
 
 export const brandMaterials = [
   "copper-sweep",
@@ -17,8 +17,9 @@ export const brandMaterials = [
   "carbon-twill",
   "scratched-enamel",
   "black-sweep",
-] as const
+] as const;
 
-export type BrandMaterial = (typeof brandMaterials)[number]
+export type BrandMaterial = (typeof brandMaterials)[number];
 
-export const materialFor = (seed: string): BrandMaterial => brandMaterials[Math.floor(rng(hash(seed) + 97)() * brandMaterials.length)] ?? brandMaterials[0]
+export const materialFor = (seed: string): BrandMaterial =>
+  brandMaterials[Math.floor(rng(hash(seed) + 97)() * brandMaterials.length)] ?? brandMaterials[0];

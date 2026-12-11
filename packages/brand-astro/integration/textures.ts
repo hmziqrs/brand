@@ -1,7 +1,14 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, readFileSync } from "node:fs";
 import { extname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { textureFiles, texturesDir, texturesFolder, texturesFor, texturesInText, TEXTURES_PATH } from "@hmziqrs/brand-core/vite";
+import {
+  textureFiles,
+  texturesDir,
+  texturesFolder,
+  texturesFor,
+  texturesInText,
+  TEXTURES_PATH,
+} from "@hmziqrs/brand-core/vite";
 import type { AstroIntegrationLogger } from "astro";
 
 const MARKUP = new Set([".html", ".css", ".svg", ".xml", ".json", ".webmanifest", ".txt"]);
@@ -16,7 +23,19 @@ function walk(dir: string, visit: (file: string) => void) {
   }
 }
 
-export function copyTextures({ dir, mode, path, onDemand, logger }: { dir: URL; mode: "auto" | "all" | readonly string[]; path?: string; onDemand: boolean; logger: AstroIntegrationLogger }): { copied: string[]; reason: string } {
+export function copyTextures({
+  dir,
+  mode,
+  path,
+  onDemand,
+  logger,
+}: {
+  dir: URL;
+  mode: "auto" | "all" | readonly string[];
+  path?: string;
+  onDemand: boolean;
+  logger: AstroIntegrationLogger;
+}): { copied: string[]; reason: string } {
   const out = fileURLToPath(dir);
   const folder = texturesFolder(path ?? TEXTURES_PATH);
   const target = join(out, folder);

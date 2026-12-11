@@ -114,7 +114,8 @@ function unknownKeys(value: Raw, allowed: readonly string[], at: string, file: s
 function rulesOf(list: readonly string[] | undefined, at: string, file: string): Rule[] | undefined {
   if (list === undefined) return undefined;
   return list.map((rule, index) => {
-    if (!isRule(rule)) throw new ConfigError(file, `${at}[${index}] must be one of ${allRules.join(", ")}; got ${JSON.stringify(rule)}`);
+    if (!isRule(rule))
+      throw new ConfigError(file, `${at}[${index}] must be one of ${allRules.join(", ")}; got ${JSON.stringify(rule)}`);
     return rule;
   });
 }
@@ -138,7 +139,10 @@ function expectEnable(value: unknown, at: string, file: string): Rule[] | undefi
   if (rules === undefined) return undefined;
   for (const rule of rules) {
     if (!optInRules.some((candidate) => candidate === rule)) {
-      throw new ConfigError(file, `${at} only accepts opt-in rules (${optInRules.join(", ")}); got ${JSON.stringify(rule)}`);
+      throw new ConfigError(
+        file,
+        `${at} only accepts opt-in rules (${optInRules.join(", ")}); got ${JSON.stringify(rule)}`,
+      );
     }
   }
   return rules;
@@ -149,7 +153,8 @@ function expectExempt(value: unknown, at: string, file: string): Record<string, 
   if (!isRecord(value)) throw new ConfigError(file, `${at} must be an object of rule globs, with "*" for every rule`);
   const out: Record<string, readonly string[]> = {};
   for (const [rule, globs] of Object.entries(value)) {
-    if (rule !== "*" && !isRule(rule)) throw new ConfigError(file, `${at}.${rule} is not a rule; use "*" or ${allRules.join(", ")}`);
+    if (rule !== "*" && !isRule(rule))
+      throw new ConfigError(file, `${at}.${rule} is not a rule; use "*" or ${allRules.join(", ")}`);
     out[rule] = expectArray(globs, `${at}.${rule}`, file);
   }
   return out;
@@ -157,7 +162,12 @@ function expectExempt(value: unknown, at: string, file: string): Record<string, 
 
 function readScope(value: unknown, at: string, file: string): ScopeConfig {
   if (!isRecord(value)) throw new ConfigError(file, `${at} must be an object`);
-  unknownKeys(value, ["name", "paths", "html", "stylesheet", "defines", "profile", "enable", "rules", "exempt", "warn", "since"], at, file);
+  unknownKeys(
+    value,
+    ["name", "paths", "html", "stylesheet", "defines", "profile", "enable", "rules", "exempt", "warn", "since"],
+    at,
+    file,
+  );
   if (value.paths === undefined) throw new ConfigError(file, `${at}.paths is required`);
   const name = optionalString(value.name, `${at}.name`, file);
   const html = optionalString(value.html, `${at}.html`, file);
@@ -223,7 +233,10 @@ function readJson(file: string): unknown {
 
 async function importConfig(file: string): Promise<unknown> {
   if (file.endsWith(".ts") && !process.features.typescript) {
-    throw new ConfigError(file, "needs Node >=22.18 for TypeScript configs (type stripping is off); upgrade Node or use brand.config.mjs / brand.config.json");
+    throw new ConfigError(
+      file,
+      "needs Node >=22.18 for TypeScript configs (type stripping is off); upgrade Node or use brand.config.mjs / brand.config.json",
+    );
   }
   let loaded: unknown;
   try {
@@ -246,7 +259,9 @@ export async function loadConfig(path: string): Promise<LoadedConfig> {
     if (brand === undefined) throw new ConfigError(file, 'has no "brand" key');
     if (!isRecord(brand)) throw new ConfigError(file, '"brand" must be an object');
     const modern = brand.scopes !== undefined || brand.since !== undefined || brand.theme !== undefined;
-    return modern ? { path: file, dir, config: readConfig(brand, file) } : { path: file, dir, config: {}, legacy: readLegacy(brand, file) };
+    return modern
+      ? { path: file, dir, config: readConfig(brand, file) }
+      : { path: file, dir, config: {}, legacy: readLegacy(brand, file) };
   }
   if (file.endsWith(".json")) return { path: file, dir, config: readConfig(readJson(file), file) };
   return { path: file, dir, config: readConfig(await importConfig(file), file) };
@@ -258,7 +273,9 @@ function packageHasBrand(file: string): boolean {
     if (!isRecord(pkg)) return false;
     const brand = pkg.brand;
     if (!isRecord(brand)) return false;
-    return brand.check !== undefined || brand.scopes !== undefined || brand.since !== undefined || brand.theme !== undefined;
+    return (
+      brand.check !== undefined || brand.scopes !== undefined || brand.since !== undefined || brand.theme !== undefined
+    );
   } catch {
     return false;
   }

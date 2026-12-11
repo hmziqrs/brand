@@ -31,7 +31,10 @@ describe("brandGraph", () => {
     try {
       const src = join(root, "src");
       mkdirSync(src);
-      writeFileSync(join(src, "page.astro"), `---\nimport Rings from "$brand/components/rings.astro";\n---\n<Rings seed="x" />\n`);
+      writeFileSync(
+        join(src, "page.astro"),
+        `---\nimport Rings from "$brand/components/rings.astro";\n---\n<Rings seed="x" />\n`,
+      );
       const aliases = brandAliases({ root, vite: { $brand: kitSrc } });
       const { files } = brandGraph({ root, srcDir: src, aliases });
       expect([...files].some((f: string) => f.endsWith(join("components", "rings.astro")))).toBe(true);
@@ -67,7 +70,10 @@ describe("brandGraph", () => {
       const entry = join(lab, "cards.astro");
       const sibling = join(lab, "SignedCard.astro");
       writeFileSync(entry, '---\nimport SignedCard from "./SignedCard.astro";\n---\n<SignedCard />\n');
-      writeFileSync(sibling, '---\nimport Rings from "#brand/components/rings.astro";\nimport Cards from "./cards.astro";\n---\n<Rings seed="og" />\n');
+      writeFileSync(
+        sibling,
+        '---\nimport Rings from "#brand/components/rings.astro";\nimport Cards from "./cards.astro";\n---\n<Rings seed="og" />\n',
+      );
       const { files } = brandGraph({ root, srcDir: src, extra: [entry] });
       expect(files.has(entry)).toBe(true);
       expect(files.has(sibling)).toBe(true);
@@ -100,7 +106,10 @@ function added(files: Record<string, string>) {
 
 describe("named imports from the kit's barrel", () => {
   it("traces only the named pieces and their dependencies from the bare package name", () => {
-    const found = added({ "page.astro": '---\nimport { CopyButton, Tag } from "@hmziqrs/brand-astro";\n---\n<Tag>x</Tag><CopyButton text="x" />\n' });
+    const found = added({
+      "page.astro":
+        '---\nimport { CopyButton, Tag } from "@hmziqrs/brand-astro";\n---\n<Tag>x</Tag><CopyButton text="x" />\n',
+    });
     expect(found).toContain("src/components/tag.astro");
     expect(found).toContain("src/components/copy-button.astro");
     expect(found).toContain("src/components/copy-icons.astro");
@@ -119,7 +128,10 @@ describe("named imports from the kit's barrel", () => {
   });
 
   it("falls back to the whole barrel for a namespace import or a star re-export", () => {
-    for (const text of ['import * as Kit from "@hmziqrs/brand-astro";\nexport { Kit };\n', 'export * from "#brand/index.ts";\n']) {
+    for (const text of [
+      'import * as Kit from "@hmziqrs/brand-astro";\nexport { Kit };\n',
+      'export * from "#brand/index.ts";\n',
+    ]) {
       const found = added({ "kit.ts": text });
       expect(found).toContain("src/index.ts");
       expect(found).toContain("src/components/rings.astro");
@@ -145,8 +157,16 @@ describe("imports in comments", () => {
   });
 
   it("keeps imports next to strings that contain //", () => {
-    expect(specifiersOf('@import url("https://fonts.example.com/css?family=A");\n/* @import "./gone.css"; */\n@import "./kept.css";\n', ".css")).toEqual(["https://fonts.example.com/css?family=A", "./kept.css"]);
-    const found = added({ "page.ts": 'const url = "https://example.com//x"; import Rings from "#brand/components/rings.astro"; // import Book from "#brand/components/book.astro";\nexport { Rings, url };\n' });
+    expect(
+      specifiersOf(
+        '@import url("https://fonts.example.com/css?family=A");\n/* @import "./gone.css"; */\n@import "./kept.css";\n',
+        ".css",
+      ),
+    ).toEqual(["https://fonts.example.com/css?family=A", "./kept.css"]);
+    const found = added({
+      "page.ts":
+        'const url = "https://example.com//x"; import Rings from "#brand/components/rings.astro"; // import Book from "#brand/components/book.astro";\nexport { Rings, url };\n',
+    });
     expect(found).toContain("src/components/rings.astro");
     expect(found).not.toContain("src/components/book.astro");
   });
@@ -167,8 +187,16 @@ describe("type-only imports", () => {
   });
 
   it("still follows a statement that mixes types and values", () => {
-    const found = added({ "page.ts": 'import Rings, { type Props } from "#brand/components/rings.astro";\nimport { type CvData, cvYears } from "@hmziqrs/brand-core/cv-page";\nexport type P = Props & CvData;\nexport { Rings, cvYears };\n' });
+    const found = added({
+      "page.ts":
+        'import Rings, { type Props } from "#brand/components/rings.astro";\nimport { type CvData, cvYears } from "@hmziqrs/brand-core/cv-page";\nexport type P = Props & CvData;\nexport { Rings, cvYears };\n',
+    });
     expect(found).toContain("src/components/rings.astro");
-    expect(traceSite({ "page.ts": 'import { type CvData, cvYears } from "@hmziqrs/brand-core/cv-page";\nexport { cvYears };\nexport type C = CvData;\n' }).some((file) => file.endsWith(join("src", "cv-page.ts")))).toBe(true);
+    expect(
+      traceSite({
+        "page.ts":
+          'import { type CvData, cvYears } from "@hmziqrs/brand-core/cv-page";\nexport { cvYears };\nexport type C = CvData;\n',
+      }).some((file) => file.endsWith(join("src", "cv-page.ts"))),
+    ).toBe(true);
   });
 });

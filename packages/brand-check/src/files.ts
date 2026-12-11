@@ -18,14 +18,29 @@ export class MissingRootError extends Error {
   }
 }
 
-const defaultIgnores = new Set(["node_modules", "dist", "build", "coverage", ".astro", ".wrangler", ".svelte-kit", "vendor"]);
+const defaultIgnores = new Set([
+  "node_modules",
+  "dist",
+  "build",
+  "coverage",
+  ".astro",
+  ".wrangler",
+  ".svelte-kit",
+  "vendor",
+]);
 
 const ignored = (file: string, root: string): boolean => {
   const rel = relative(root, file);
-  return rel.endsWith(".d.ts") || rel.split(sep).some((segment) => segment.startsWith(".") || defaultIgnores.has(segment));
+  return (
+    rel.endsWith(".d.ts") || rel.split(sep).some((segment) => segment.startsWith(".") || defaultIgnores.has(segment))
+  );
 };
 
-export async function collect(roots: readonly string[], accept: (file: string) => boolean, cwd: string): Promise<string[]> {
+export async function collect(
+  roots: readonly string[],
+  accept: (file: string) => boolean,
+  cwd: string,
+): Promise<string[]> {
   const missing: string[] = [];
   const found: string[] = [];
   for (const root of roots.map((r) => resolve(cwd, r))) {
@@ -55,7 +70,10 @@ async function discover(root: string, accept: (file: string) => boolean, out: st
 function gitNames(root: string): string[] | null {
   if (ignoredRoot(root)) return null;
   try {
-    return git(root, ["ls-files", "-co", "--exclude-standard", "-z"]).split("\0").filter((name) => name !== "").sort();
+    return git(root, ["ls-files", "-co", "--exclude-standard", "-z"])
+      .split("\0")
+      .filter((name) => name !== "")
+      .sort();
   } catch {
     return null;
   }
@@ -70,7 +88,10 @@ function ignoredRoot(root: string): boolean {
   }
 }
 
-async function isDirectory(path: string, entry: { isSymbolicLink(): boolean; isDirectory(): boolean }): Promise<boolean> {
+async function isDirectory(
+  path: string,
+  entry: { isSymbolicLink(): boolean; isDirectory(): boolean },
+): Promise<boolean> {
   if (!entry.isSymbolicLink()) return entry.isDirectory();
   return (await stat(path).catch(() => null))?.isDirectory() ?? false;
 }

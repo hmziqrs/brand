@@ -18,7 +18,14 @@ Never rewrites an existing tsconfig.json; it prints the extends line to add.`;
 
 type Options = { nonUi: boolean; hook: boolean; force: boolean; help: boolean };
 
-const stylesheets = ["src/styles/global.css", "src/styles/app.css", "src/app.css", "src/styles.css", "src/index.css", "app/globals.css"];
+const stylesheets = [
+  "src/styles/global.css",
+  "src/styles/app.css",
+  "src/app.css",
+  "src/styles.css",
+  "src/index.css",
+  "app/globals.css",
+];
 const brandNames = ["brand.config.ts", "brand.config.js", "brand.config.mjs", "brand.config.json"];
 const tailwind = /@import\s+["']tailwindcss["']|@tailwind\s/;
 
@@ -83,7 +90,15 @@ function repoScope(): string {
 }
 
 function uiScope(stylesheet: string | null): string {
-  const rules = ["colors", "motion", "labels", "scale", "scale-names", ...(stylesheet === null ? [] : ["classes"]), "above-h1"];
+  const rules = [
+    "colors",
+    "motion",
+    "labels",
+    "scale",
+    "scale-names",
+    ...(stylesheet === null ? [] : ["classes"]),
+    "above-h1",
+  ];
   const sheet = stylesheet === null ? "" : `\n      stylesheet: ${JSON.stringify(stylesheet)},`;
   return `    {
       name: "ui",
@@ -175,9 +190,16 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
   } else {
     write(cwd, oxlintName, oxlintConfig, options.force);
   }
-  write(cwd, ".oxfmtrc.json", readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"), options.force);
+  write(
+    cwd,
+    ".oxfmtrc.json",
+    readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"),
+    options.force,
+  );
   if (options.hook) write(cwd, ".claude/settings.json", hookSettings, options.force);
-  console.log('tsconfig: add "@hmziqrs/brand-check/tsconfig.strict.json" to "extends" without dropping the existing one');
+  console.log(
+    'tsconfig: add "@hmziqrs/brand-check/tsconfig.strict.json" to "extends" without dropping the existing one',
+  );
   return 0;
 }
 

@@ -43,7 +43,7 @@ example --version
 - [Quick Start](/docs/quick-start): the first end-to-end run
 - The table below is the Markdown table style, for reference
 
-| Flag | Kind | What it does |
-| --- | :---: | --- |
-| `--json` | output | Prints machine-readable output |
-| `--verbose` | logging | Brings the quiet logs back |
+| Flag        |  Kind   | What it does                   |
+| ----------- | :-----: | ------------------------------ |
+| `--json`    | output  | Prints machine-readable output |
+| `--verbose` | logging | Brings the quiet logs back     |

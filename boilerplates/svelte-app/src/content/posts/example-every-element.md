@@ -74,11 +74,11 @@ hello from the example
 
 And the tokens it serves, for the curious:
 
-| Token | Kind | Where it lands |
-| --- | :---: | --- |
-| `--code-foreground` | color | plain code text |
+| Token                  | Kind  | Where it lands         |
+| ---------------------- | :---: | ---------------------- |
+| `--code-foreground`    | color | plain code text        |
 | `--code-token-keyword` | color | keywords and operators |
-| `--code-token-string` | color | strings and chars |
+| `--code-token-string`  | color | strings and chars      |
 
 ## End notes
 

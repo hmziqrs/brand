@@ -1,4 +1,3 @@
-
 export { default as BandArcs } from "./components/band-arcs.svelte";
 export { default as BrandIcon } from "./components/brand-icon.svelte";
 export { default as CodeBlock } from "./components/code-block.svelte";
@@ -68,8 +67,28 @@ export { default as SitePage } from "./blocks/site/site-page.svelte";
 export { default as StatusPanel } from "./blocks/site/status-panel.svelte";
 export { default as SummaryBox } from "./blocks/site/summary-box.svelte";
 export { default as TopicChips } from "./blocks/site/topic-chips.svelte";
-export type { AboutEssayData, BookStep, BookStepsData, BookTone, Commitment, CommitmentsData, CompanyIcon, ContactDirectData, ContactPerson, ExperienceRole, StackDiscipline } from "./blocks/site/company-types.js";
-export type { PricingBilling, PricingCell, PricingCompareData, PricingFaqData, PricingGroup, PricingHeroData, PricingTier } from "./blocks/site/pricing-types.js";
+export type {
+  AboutEssayData,
+  BookStep,
+  BookStepsData,
+  BookTone,
+  Commitment,
+  CommitmentsData,
+  CompanyIcon,
+  ContactDirectData,
+  ContactPerson,
+  ExperienceRole,
+  StackDiscipline,
+} from "./blocks/site/company-types.js";
+export type {
+  PricingBilling,
+  PricingCell,
+  PricingCompareData,
+  PricingFaqData,
+  PricingGroup,
+  PricingHeroData,
+  PricingTier,
+} from "./blocks/site/pricing-types.js";
 
 export { default as BlogIndex } from "./blocks/content/blog-index.svelte";
 export { default as Byline } from "./blocks/content/byline.svelte";
@@ -110,7 +129,19 @@ export { default as ReleaseTimeline } from "./blocks/content/release-timeline.sv
 export { default as ReleaseTimelinePage } from "./blocks/content/release-timeline-page.svelte";
 export { default as ShareBar } from "./blocks/content/share-bar.svelte";
 export { default as TopicCards } from "./blocks/content/topic-cards.svelte";
-export type { ChangeItem, ChangeSpots, PostBlock, PostItem, PostSection, Release, ReleaseLink, ReleasePictureInfo, SpotState, TopicShelf, TopicTone } from "./blocks/content/types.js";
+export type {
+  ChangeItem,
+  ChangeSpots,
+  PostBlock,
+  PostItem,
+  PostSection,
+  Release,
+  ReleaseLink,
+  ReleasePictureInfo,
+  SpotState,
+  TopicShelf,
+  TopicTone,
+} from "./blocks/content/types.js";
 
 export { default as AppPage } from "./blocks/app/shell/app-page.svelte";
 export { default as AppPageHeader } from "./blocks/app/shell/app-page-header.svelte";

@@ -140,9 +140,7 @@
                   "chainId": 1,
                   "native": "ETH",
                   "explorer": "https://etherscan.io/tx/",
-                  "rpc": [
-                    "https://ethereum-rpc.publicnode.com"
-                  ]
+                  "rpc": ["https://ethereum-rpc.publicnode.com"]
                 },
                 "address": "0x52908400098527886E0F7030069857D2E4169EE7",
                 "token": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
@@ -206,10 +204,7 @@
     },
     "TerminalLine": {
       "props": {
-        "line": [
-          "cmd",
-          "bun run check"
-        ]
+        "line": ["cmd", "bun run check"]
       }
     },
     "Segmented": {
@@ -260,22 +255,10 @@
     },
     "DataTable": {
       "props": {
-        "columns": [
-          "Name",
-          "Role",
-          "Year"
-        ],
+        "columns": ["Name", "Role", "Year"],
         "rows": [
-          [
-            "Ada",
-            "Engineer",
-            "1843"
-          ],
-          [
-            "Grace",
-            "Admiral",
-            "1952"
-          ]
+          ["Ada", "Engineer", "1843"],
+          ["Grace", "Admiral", "1952"]
         ],
         "names": 1
       }
@@ -381,11 +364,7 @@
         },
         "billing": {
           "label": "Billing period",
-          "options": [
-            "Monthly",
-            "Yearly",
-            "Lifetime"
-          ]
+          "options": ["Monthly", "Yearly", "Lifetime"]
         },
         "example": "Prices shown for five seats.",
         "tiers": [
@@ -394,100 +373,41 @@
             "tab": "Starter",
             "for": "For one person trying things out.",
             "art": "rings",
-            "amount": [
-              "$0",
-              "$0",
-              "$0"
-            ],
-            "unit": [
-              "free forever",
-              "free forever",
-              "free forever"
-            ],
-            "short": [
-              "Free",
-              "Free",
-              "Free"
-            ],
-            "note": [
-              "No card needed",
-              "No card needed",
-              "No card needed"
-            ],
+            "amount": ["$0", "$0", "$0"],
+            "unit": ["free forever", "free forever", "free forever"],
+            "short": ["Free", "Free", "Free"],
+            "note": ["No card needed", "No card needed", "No card needed"],
             "cta": "Start free",
             "act": "Choose",
-            "items": [
-              "Three projects",
-              "Basic exports"
-            ]
+            "items": ["Three projects", "Basic exports"]
           },
           {
             "name": "Team",
             "tab": "Team",
             "for": "For small teams that ship together.",
             "art": "lanes",
-            "amount": [
-              "$12",
-              "$10",
-              "$120"
-            ],
-            "unit": [
-              "per seat, monthly",
-              "per seat, yearly",
-              "one time"
-            ],
-            "short": [
-              "$12 a month",
-              "$10 a month",
-              "$120 once"
-            ],
-            "note": [
-              "Billed monthly",
-              "Billed yearly",
-              "Pay once"
-            ],
+            "amount": ["$12", "$10", "$120"],
+            "unit": ["per seat, monthly", "per seat, yearly", "one time"],
+            "short": ["$12 a month", "$10 a month", "$120 once"],
+            "note": ["Billed monthly", "Billed yearly", "Pay once"],
             "cta": "Start a trial",
             "act": "Choose",
             "pick": true,
             "badge": "Most picked",
-            "items": [
-              "Unlimited projects",
-              "Shared libraries",
-              "Priority support"
-            ]
+            "items": ["Unlimited projects", "Shared libraries", "Priority support"]
           },
           {
             "name": "Company",
             "tab": "Company",
             "for": "For teams with rules to follow.",
             "art": "fan",
-            "amount": [
-              "$30",
-              "$25",
-              "$300"
-            ],
-            "unit": [
-              "per seat, monthly",
-              "per seat, yearly",
-              "one time"
-            ],
-            "short": [
-              "$30 a month",
-              "$25 a month",
-              "$300 once"
-            ],
-            "note": [
-              "Billed monthly",
-              "Billed yearly",
-              "Pay once"
-            ],
+            "amount": ["$30", "$25", "$300"],
+            "unit": ["per seat, monthly", "per seat, yearly", "one time"],
+            "short": ["$30 a month", "$25 a month", "$300 once"],
+            "note": ["Billed monthly", "Billed yearly", "Pay once"],
             "cta": "Talk to us",
             "act": "Choose",
-            "items": [
-              "Everything in Team",
-              "Single sign-on",
-              "Audit log"
-            ]
+            "items": ["Everything in Team", "Single sign-on", "Audit log"]
           }
         ],
         "compare": {
@@ -499,35 +419,15 @@
             {
               "name": "Limits",
               "rows": [
-                [
-                  "Projects",
-                  "3",
-                  "Unlimited",
-                  "Unlimited"
-                ],
-                [
-                  "Seats",
-                  "1",
-                  "Up to 10",
-                  "Unlimited"
-                ]
+                ["Projects", "3", "Unlimited", "Unlimited"],
+                ["Seats", "1", "Up to 10", "Unlimited"]
               ]
             },
             {
               "name": "Features",
               "rows": [
-                [
-                  "Shared libraries",
-                  false,
-                  true,
-                  true
-                ],
-                [
-                  "Single sign-on",
-                  false,
-                  false,
-                  true
-                ]
+                ["Shared libraries", false, true, true],
+                ["Single sign-on", false, false, true]
               ]
             }
           ],
@@ -559,35 +459,15 @@
           "tab": "Team",
           "for": "For small teams that ship together.",
           "art": "lanes",
-          "amount": [
-            "$12",
-            "$10",
-            "$120"
-          ],
-          "unit": [
-            "per seat, monthly",
-            "per seat, yearly",
-            "one time"
-          ],
-          "short": [
-            "$12 a month",
-            "$10 a month",
-            "$120 once"
-          ],
-          "note": [
-            "Billed monthly",
-            "Billed yearly",
-            "Pay once"
-          ],
+          "amount": ["$12", "$10", "$120"],
+          "unit": ["per seat, monthly", "per seat, yearly", "one time"],
+          "short": ["$12 a month", "$10 a month", "$120 once"],
+          "note": ["Billed monthly", "Billed yearly", "Pay once"],
           "cta": "Start a trial",
           "act": "Choose",
           "pick": true,
           "badge": "Most picked",
-          "items": [
-            "Unlimited projects",
-            "Shared libraries",
-            "Priority support"
-          ]
+          "items": ["Unlimited projects", "Shared libraries", "Priority support"]
         },
         "mode": 1,
         "href": "/signup"
@@ -601,100 +481,41 @@
             "tab": "Starter",
             "for": "For one person trying things out.",
             "art": "rings",
-            "amount": [
-              "$0",
-              "$0",
-              "$0"
-            ],
-            "unit": [
-              "free forever",
-              "free forever",
-              "free forever"
-            ],
-            "short": [
-              "Free",
-              "Free",
-              "Free"
-            ],
-            "note": [
-              "No card needed",
-              "No card needed",
-              "No card needed"
-            ],
+            "amount": ["$0", "$0", "$0"],
+            "unit": ["free forever", "free forever", "free forever"],
+            "short": ["Free", "Free", "Free"],
+            "note": ["No card needed", "No card needed", "No card needed"],
             "cta": "Start free",
             "act": "Choose",
-            "items": [
-              "Three projects",
-              "Basic exports"
-            ]
+            "items": ["Three projects", "Basic exports"]
           },
           {
             "name": "Team",
             "tab": "Team",
             "for": "For small teams that ship together.",
             "art": "lanes",
-            "amount": [
-              "$12",
-              "$10",
-              "$120"
-            ],
-            "unit": [
-              "per seat, monthly",
-              "per seat, yearly",
-              "one time"
-            ],
-            "short": [
-              "$12 a month",
-              "$10 a month",
-              "$120 once"
-            ],
-            "note": [
-              "Billed monthly",
-              "Billed yearly",
-              "Pay once"
-            ],
+            "amount": ["$12", "$10", "$120"],
+            "unit": ["per seat, monthly", "per seat, yearly", "one time"],
+            "short": ["$12 a month", "$10 a month", "$120 once"],
+            "note": ["Billed monthly", "Billed yearly", "Pay once"],
             "cta": "Start a trial",
             "act": "Choose",
             "pick": true,
             "badge": "Most picked",
-            "items": [
-              "Unlimited projects",
-              "Shared libraries",
-              "Priority support"
-            ]
+            "items": ["Unlimited projects", "Shared libraries", "Priority support"]
           },
           {
             "name": "Company",
             "tab": "Company",
             "for": "For teams with rules to follow.",
             "art": "fan",
-            "amount": [
-              "$30",
-              "$25",
-              "$300"
-            ],
-            "unit": [
-              "per seat, monthly",
-              "per seat, yearly",
-              "one time"
-            ],
-            "short": [
-              "$30 a month",
-              "$25 a month",
-              "$300 once"
-            ],
-            "note": [
-              "Billed monthly",
-              "Billed yearly",
-              "Pay once"
-            ],
+            "amount": ["$30", "$25", "$300"],
+            "unit": ["per seat, monthly", "per seat, yearly", "one time"],
+            "short": ["$30 a month", "$25 a month", "$300 once"],
+            "note": ["Billed monthly", "Billed yearly", "Pay once"],
             "cta": "Talk to us",
             "act": "Choose",
-            "items": [
-              "Everything in Team",
-              "Single sign-on",
-              "Audit log"
-            ]
+            "items": ["Everything in Team", "Single sign-on", "Audit log"]
           }
         ],
         "compare": {
@@ -706,35 +527,15 @@
             {
               "name": "Limits",
               "rows": [
-                [
-                  "Projects",
-                  "3",
-                  "Unlimited",
-                  "Unlimited"
-                ],
-                [
-                  "Seats",
-                  "1",
-                  "Up to 10",
-                  "Unlimited"
-                ]
+                ["Projects", "3", "Unlimited", "Unlimited"],
+                ["Seats", "1", "Up to 10", "Unlimited"]
               ]
             },
             {
               "name": "Features",
               "rows": [
-                [
-                  "Shared libraries",
-                  false,
-                  true,
-                  true
-                ],
-                [
-                  "Single sign-on",
-                  false,
-                  false,
-                  true
-                ]
+                ["Shared libraries", false, true, true],
+                ["Single sign-on", false, false, true]
               ]
             }
           ],
@@ -773,19 +574,12 @@
     },
     "Bullets": {
       "props": {
-        "items": [
-          "Plain English first.",
-          "Short sentences.",
-          "One idea per line."
-        ]
+        "items": ["Plain English first.", "Short sentences.", "One idea per line."]
       }
     },
     "CheckList": {
       "props": {
-        "items": [
-          "Free to start.",
-          "No card needed."
-        ]
+        "items": ["Free to start.", "No card needed."]
       }
     },
     "LinkBar": {
@@ -804,18 +598,9 @@
     "BigNumbers": {
       "props": {
         "items": [
-          [
-            "12",
-            "releases"
-          ],
-          [
-            "4.8k",
-            "stars on GitHub"
-          ],
-          [
-            "3",
-            "countries"
-          ]
+          ["12", "releases"],
+          ["4.8k", "stars on GitHub"],
+          ["3", "countries"]
         ]
       }
     },
@@ -828,11 +613,7 @@
     },
     "TopicChips": {
       "props": {
-        "items": [
-          "Design",
-          "Engineering",
-          "Product"
-        ],
+        "items": ["Design", "Engineering", "Product"],
         "value": "Design"
       }
     },
@@ -1003,9 +784,7 @@
             "minutes": 4,
             "topic": "Design",
             "href": "/blog/tokens",
-            "tags": [
-              "tokens"
-            ]
+            "tags": ["tokens"]
           },
           {
             "title": "Shipping the Svelte kit",
@@ -1054,11 +833,7 @@
           }
         ],
         "lead": "Shipping the Svelte kit",
-        "topics": [
-          "Engineering",
-          "Design",
-          "Notes"
-        ],
+        "topics": ["Engineering", "Design", "Notes"],
         "title": "Notes from the kit",
         "accent": "kit",
         "lede": "Posts about building and using the kit."
@@ -1073,10 +848,7 @@
           "readingTime": "6 min read",
           "minutes": 6,
           "topic": "Engineering",
-          "tags": [
-            "svelte",
-            "kit"
-          ]
+          "tags": ["svelte", "kit"]
         },
         "url": "https://example.com/blog/svelte-kit",
         "intro": "The kit now runs on Svelte 5 and keeps the same pieces.",
@@ -1092,10 +864,7 @@
               },
               {
                 "kind": "list",
-                "items": [
-                  "Props use $props.",
-                  "State uses $state."
-                ]
+                "items": ["Props use $props.", "State uses $state."]
               }
             ]
           },
@@ -1122,10 +891,7 @@
       "props": {
         "title": "Blog",
         "lede": "Notes on building and shipping the brand kit.",
-        "topics": [
-          "Design",
-          "Engineering"
-        ],
+        "topics": ["Design", "Engineering"],
         "posts": [
           {
             "title": "Why one kit",
@@ -1155,10 +921,7 @@
       "props": {
         "title": "Getting started",
         "lede": "Install the kit and render your first page in a few minutes.",
-        "trail": [
-          "Docs",
-          "Getting started"
-        ]
+        "trail": ["Docs", "Getting started"]
       }
     },
     "DocsPager": {
@@ -1187,31 +950,17 @@
                   "Cache for CI runs",
                   {
                     "text": "Keep dependencies between jobs",
-                    "sub": [
-                      "Works on every runner"
-                    ]
+                    "sub": ["Works on every runner"]
                   }
                 ]
               ],
-              [
-                "Fixed",
-                [
-                  "Login loop on Safari"
-                ]
-              ]
+              ["Fixed", ["Login loop on Safari"]]
             ]
           },
           {
             "v": "1.1.0",
             "date": "2026-10-01",
-            "groups": [
-              [
-                "Changed",
-                [
-                  "New settings page"
-                ]
-              ]
-            ]
+            "groups": [["Changed", ["New settings page"]]]
           }
         ],
         "skip": 0,
@@ -1234,18 +983,11 @@
                 "Cache for CI runs",
                 {
                   "text": "Keep dependencies between jobs",
-                  "sub": [
-                    "Works on every runner"
-                  ]
+                  "sub": ["Works on every runner"]
                 }
               ]
             ],
-            [
-              "Fixed",
-              [
-                "Login loop on Safari"
-              ]
-            ]
+            ["Fixed", ["Login loop on Safari"]]
           ]
         }
       }
@@ -1269,18 +1011,11 @@
                 "Cache for CI runs",
                 {
                   "text": "Keep dependencies between jobs",
-                  "sub": [
-                    "Works on every runner"
-                  ]
+                  "sub": ["Works on every runner"]
                 }
               ]
             ],
-            [
-              "Fixed",
-              [
-                "Login loop on Safari"
-              ]
-            ]
+            ["Fixed", ["Login loop on Safari"]]
           ]
         },
         "variant": "grouped"
@@ -1293,19 +1028,8 @@
           "date": "2026-11-03",
           "title": "Faster search",
           "groups": [
-            [
-              "Added",
-              [
-                "Search across every doc",
-                "Keyboard shortcut for search"
-              ]
-            ],
-            [
-              "Fixed",
-              [
-                "Focus ring on dark themes"
-              ]
-            ]
+            ["Added", ["Search across every doc", "Keyboard shortcut for search"]],
+            ["Fixed", ["Focus ring on dark themes"]]
           ]
         }
       }
@@ -1324,31 +1048,17 @@
                   "Cache for CI runs",
                   {
                     "text": "Keep dependencies between jobs",
-                    "sub": [
-                      "Works on every runner"
-                    ]
+                    "sub": ["Works on every runner"]
                   }
                 ]
               ],
-              [
-                "Fixed",
-                [
-                  "Login loop on Safari"
-                ]
-              ]
+              ["Fixed", ["Login loop on Safari"]]
             ]
           },
           {
             "v": "1.1.0",
             "date": "2026-10-01",
-            "groups": [
-              [
-                "Changed",
-                [
-                  "New settings page"
-                ]
-              ]
-            ]
+            "groups": [["Changed", ["New settings page"]]]
           }
         ],
         "folds": 1
@@ -1371,39 +1081,20 @@
             "v": "1.2.0",
             "date": "2026-11-03",
             "title": "Faster search",
-            "groups": [
-              [
-                "Added",
-                [
-                  "Search across every doc"
-                ]
-              ]
-            ]
+            "groups": [["Added", ["Search across every doc"]]]
           },
           {
             "v": "1.1.0",
             "date": "2026-09-14",
             "title": "Dark mode",
-            "groups": [
-              [
-                "Changed",
-                [
-                  "Darker surfaces in dark mode"
-                ]
-              ]
-            ]
+            "groups": [["Changed", ["Darker surfaces in dark mode"]]]
           }
         ],
         "title": "Release notes",
         "accent": "notes",
         "lede": "Every change to the kit, newest first.",
         "windowTitle": "Changelog",
-        "numbers": [
-          [
-            "2",
-            "Releases this quarter"
-          ]
-        ],
+        "numbers": [["2", "Releases this quarter"]],
         "open": 1
       },
       "slots": {
@@ -1425,45 +1116,25 @@
                   "Cache for CI runs",
                   {
                     "text": "Keep dependencies between jobs",
-                    "sub": [
-                      "Works on every runner"
-                    ]
+                    "sub": ["Works on every runner"]
                   }
                 ]
               ],
-              [
-                "Fixed",
-                [
-                  "Login loop on Safari"
-                ]
-              ]
+              ["Fixed", ["Login loop on Safari"]]
             ]
           },
           {
             "v": "1.1.0",
             "date": "2026-10-01",
-            "groups": [
-              [
-                "Changed",
-                [
-                  "New settings page"
-                ]
-              ]
-            ]
+            "groups": [["Changed", ["New settings page"]]]
           }
         ],
         "title": "Changelog",
         "accent": "Changelog",
         "lede": "Every change we ship, newest first.",
         "numbers": [
-          [
-            "12",
-            "Releases"
-          ],
-          [
-            "84",
-            "Changes"
-          ]
+          ["12", "Releases"],
+          ["84", "Changes"]
         ],
         "filters": true,
         "open": 1,
@@ -1517,73 +1188,28 @@
     },
     "Checks": {
       "props": {
-        "items": [
-          "No account needed",
-          "Works offline",
-          "Free for teams under ten"
-        ]
+        "items": ["No account needed", "Works offline", "Free for teams under ten"]
       }
     },
     "InstallBlock": {
       "props": {
         "commands": [
-          [
-            "npm",
-            "npm install @hmziqrs/brand-svelte"
-          ],
-          [
-            "pnpm",
-            "pnpm add @hmziqrs/brand-svelte"
-          ],
-          [
-            "bun",
-            "bun add @hmziqrs/brand-svelte"
-          ]
+          ["npm", "npm install @hmziqrs/brand-svelte"],
+          ["pnpm", "pnpm add @hmziqrs/brand-svelte"],
+          ["bun", "bun add @hmziqrs/brand-svelte"]
         ],
-        "items": [
-          "Svelte 5 runes",
-          "Tree-shaken per component"
-        ]
+        "items": ["Svelte 5 runes", "Tree-shaken per component"]
       }
     },
     "RichBlocks": {
       "props": {
         "blocks": [
-          [
-            "h",
-            "Setup"
-          ],
-          [
-            "p",
-            "Install the **package** with `bun add`."
-          ],
-          [
-            "ul",
-            [
-              "Run the tests",
-              "Read the docs"
-            ]
-          ],
-          [
-            "code",
-            "typescript",
-            "const size = 16;"
-          ],
-          [
-            "caps",
-            "Note",
-            "Read this first"
-          ],
-          [
-            "defs",
-            [
-              [
-                "Term",
-                "What it means",
-                "https://example.com"
-              ]
-            ]
-          ]
+          ["h", "Setup"],
+          ["p", "Install the **package** with `bun add`."],
+          ["ul", ["Run the tests", "Read the docs"]],
+          ["code", "typescript", "const size = 16;"],
+          ["caps", "Note", "Read this first"],
+          ["defs", [["Term", "What it means", "https://example.com"]]]
         ]
       }
     },
@@ -1592,10 +1218,7 @@
         "data": {
           "intro": {
             "reviewed": "2026-10-31",
-            "title": [
-              "Questions",
-              " and answers"
-            ],
+            "title": ["Questions", " and answers"],
             "lede": "Short answers to the questions people ask most.",
             "close": {
               "title": "Still stuck?",
@@ -1615,37 +1238,19 @@
               "id": "install-node",
               "topic": "Setup",
               "q": "Which Node version do I need?",
-              "blocks": [
-                [
-                  "p",
-                  "Use the current LTS release. The kit tests on the two newest LTS lines."
-                ]
-              ]
+              "blocks": [["p", "Use the current LTS release. The kit tests on the two newest LTS lines."]]
             },
             {
               "id": "install-bun",
               "topic": "Setup",
               "q": "Can I use Bun instead?",
-              "blocks": [
-                [
-                  "p",
-                  "Yes. Run `bun install` in the project root."
-                ]
-              ]
+              "blocks": [["p", "Yes. Run `bun install` in the project root."]]
             },
             {
               "id": "theme-dark",
               "topic": "Theming",
               "q": "How do I turn on dark mode?",
-              "blocks": [
-                [
-                  "ul",
-                  [
-                    "Set the theme in the site config.",
-                    "Or let the visitor choose it in the nav."
-                  ]
-                ]
-              ]
+              "blocks": [["ul", ["Set the theme in the site config.", "Or let the visitor choose it in the nav."]]]
             }
           ]
         }
@@ -1748,22 +1353,14 @@
                 "title": "Home",
                 "subtitle": "Landing page",
                 "kind": "Page",
-                "shortcut": [
-                  "g",
-                  "h"
-                ],
-                "keywords": [
-                  "start"
-                ],
+                "shortcut": ["g", "h"],
+                "keywords": ["start"],
                 "primary": "Open",
                 "href": "/",
                 "actions": [
                   {
                     "label": "Copy link",
-                    "shortcut": [
-                      "⌘",
-                      "C"
-                    ]
+                    "shortcut": ["⌘", "C"]
                   }
                 ]
               },
@@ -2131,22 +1728,13 @@
             "preset": "chalk-dunes",
             "title": "Write it down before it slips.",
             "body": "A quiet notes app for the things you keep meaning to remember.",
-            "facts": [
-              "Offline",
-              "Synced"
-            ],
+            "facts": ["Offline", "Synced"],
             "panel": {
               "kind": "terminal",
               "title": "zsh",
               "lines": [
-                [
-                  "cmd",
-                  "brew install fieldnotes"
-                ],
-                [
-                  "ok",
-                  "Installed fieldnotes 0.3.1"
-                ]
+                ["cmd", "brew install fieldnotes"],
+                ["ok", "Installed fieldnotes 0.3.1"]
               ]
             },
             "category": "Notes app"
@@ -2158,10 +1746,7 @@
             "preset": "turn",
             "title": "Keep two folders the same.",
             "body": "A small tool that copies only what changed.",
-            "facts": [
-              "Fast",
-              "Open source"
-            ],
+            "facts": ["Fast", "Open source"],
             "panel": {
               "kind": "code",
               "title": "sync.rs",
@@ -2218,11 +1803,7 @@
       "props": {
         "title": "Plain tools that last",
         "lede": "We make small things, carefully, and keep them working.",
-        "points": [
-          "Clear words, clear screens",
-          "Tested in real use",
-          "Easy to change later"
-        ],
+        "points": ["Clear words, clear screens", "Tested in real use", "Easy to change later"],
         "align": "right"
       }
     },
@@ -2818,10 +2399,7 @@
             "preset": "etched-silk",
             "title": "A small editor for notes",
             "body": "Alpha is a quiet place to write and keep notes in plain text.",
-            "facts": [
-              "Open source",
-              "Runs offline"
-            ],
+            "facts": ["Open source", "Runs offline"],
             "panel": {
               "kind": "code",
               "title": "alpha.ts",
@@ -2836,10 +2414,7 @@
             "preset": "folded-foil",
             "title": "A site kit for small teams",
             "body": "Beta is a starter kit that gives a small team a site in an afternoon.",
-            "facts": [
-              "Fast by default",
-              "Accessible"
-            ],
+            "facts": ["Fast by default", "Accessible"],
             "panel": {
               "kind": "code",
               "title": "beta.ts",
@@ -2909,23 +2484,7 @@
           "progress": 60,
           "stage": 1,
           "complete": false,
-          "points": [
-            28,
-            34,
-            31,
-            44,
-            39,
-            52,
-            48,
-            57,
-            62,
-            59,
-            73,
-            78,
-            74,
-            86,
-            91
-          ],
+          "points": [28, 34, 31, 44, 39, 52, 48, 57, 62, 59, 73, 78, 74, 86, 91],
           "people": [],
           "rows": [
             {
@@ -2966,23 +2525,7 @@
           "progress": 50,
           "stage": 0,
           "complete": false,
-          "points": [
-            28,
-            34,
-            31,
-            44,
-            39,
-            52,
-            48,
-            57,
-            62,
-            59,
-            73,
-            78,
-            74,
-            86,
-            91
-          ],
+          "points": [28, 34, 31, 44, 39, 52, 48, 57, 62, 59, 73, 78, 74, 86, 91],
           "people": [],
           "rows": [
             {
@@ -3017,23 +2560,7 @@
           "progress": 60,
           "stage": 1,
           "complete": false,
-          "points": [
-            28,
-            34,
-            31,
-            44,
-            39,
-            52,
-            48,
-            57,
-            62,
-            59,
-            73,
-            78,
-            74,
-            86,
-            91
-          ],
+          "points": [28, 34, 31, 44, 39, 52, 48, 57, 62, 59, 73, 78, 74, 86, 91],
           "people": [],
           "rows": [
             {
@@ -3124,10 +2651,7 @@
           "base": "https://example.com",
           "github": "https://github.com/example/kit",
           "start": "index",
-          "order": [
-            "index",
-            "install"
-          ],
+          "order": ["index", "install"],
           "menu": [
             {
               "group": null,
@@ -3300,10 +2824,7 @@
                 "label": "Step one",
                 "title": "Write a note",
                 "body": "Tell us what you need.",
-                "meta": [
-                  "2 minutes",
-                  "Any time"
-                ],
+                "meta": ["2 minutes", "Any time"],
                 "doc": {
                   "title": "Note",
                   "art": "lanes",
@@ -3315,10 +2836,7 @@
                 "label": "Step two",
                 "title": "Get a reply",
                 "body": "We answer with a plan.",
-                "meta": [
-                  "2 days",
-                  "Email"
-                ],
+                "meta": ["2 days", "Email"],
                 "doc": {
                   "title": "Reply",
                   "art": "rings",
@@ -3424,12 +2942,7 @@
                 "title": "Example UIs that last.",
                 "dek": "Example copy: one sentence on how this part is done.",
                 "art": "webview",
-                "tools": [
-                  "Svelte",
-                  "Astro",
-                  "TypeScript",
-                  "Tailwind"
-                ]
+                "tools": ["Svelte", "Astro", "TypeScript", "Tailwind"]
               },
               {
                 "n": "02",
@@ -3437,12 +2950,7 @@
                 "title": "Example systems that stay boring.",
                 "dek": "Example copy: one sentence on how this part is done.",
                 "art": "database",
-                "tools": [
-                  "Rust",
-                  "Bun",
-                  "Postgres",
-                  "SQLite"
-                ]
+                "tools": ["Rust", "Bun", "Postgres", "SQLite"]
               },
               {
                 "n": "03",
@@ -3450,10 +2958,7 @@
                 "title": "Example apps that respect the OS.",
                 "dek": "Example copy: one sentence on how this part is done.",
                 "art": "native",
-                "tools": [
-                  "Tauri",
-                  "Rust"
-                ]
+                "tools": ["Tauri", "Rust"]
               }
             ]
           },
@@ -3552,10 +3057,7 @@
               "label": "Plan",
               "title": "Plan the work",
               "body": "Write down what the release needs.",
-              "meta": [
-                "Day 1",
-                "Short"
-              ],
+              "meta": ["Day 1", "Short"],
               "doc": {
                 "title": "Plan",
                 "art": "lanes",
@@ -3567,10 +3069,7 @@
               "label": "Build",
               "title": "Build it",
               "body": "Ship the change behind a flag.",
-              "meta": [
-                "Day 2",
-                "Medium"
-              ],
+              "meta": ["Day 2", "Medium"],
               "doc": {
                 "title": "Build",
                 "art": "bars",
@@ -3627,10 +3126,7 @@
         "note": "2026 edition",
         "tone": "oxide",
         "depth": 11,
-        "rest": [
-          5,
-          28
-        ],
+        "rest": [5, 28],
         "turned": false,
         "label": "Turn the book over"
       }
@@ -3663,35 +3159,19 @@
           {
             "id": "privacy",
             "tab": "Privacy",
-            "title": [
-              "Privacy",
-              " policy"
-            ],
+            "title": ["Privacy", " policy"],
             "updated": "2026-05-20",
             "short": "What we collect, why, and how to ask about it.",
             "sections": [
               {
                 "id": "scope",
                 "title": "Scope",
-                "blocks": [
-                  [
-                    "p",
-                    "This policy covers the kit's website and docs."
-                  ]
-                ]
+                "blocks": [["p", "This policy covers the kit's website and docs."]]
               },
               {
                 "id": "data",
                 "title": "Data we collect",
-                "blocks": [
-                  [
-                    "ul",
-                    [
-                      "Page views, counted without cookies.",
-                      "Email, only if you send it."
-                    ]
-                  ]
-                ]
+                "blocks": [["ul", ["Page views, counted without cookies.", "Email, only if you send it."]]]
               }
             ],
             "other": "Read the terms",
@@ -3705,22 +3185,14 @@
           {
             "id": "terms",
             "tab": "Terms",
-            "title": [
-              "Terms",
-              " of use"
-            ],
+            "title": ["Terms", " of use"],
             "updated": "2026-05-20",
             "short": "The rules for using the kit and its docs.",
             "sections": [
               {
                 "id": "use",
                 "title": "Use",
-                "blocks": [
-                  [
-                    "p",
-                    "Use the kit under its license."
-                  ]
-                ]
+                "blocks": [["p", "Use the kit under its license."]]
               }
             ],
             "other": "Read the privacy policy",
@@ -3741,10 +3213,7 @@
           "updated": "Updated December 2026",
           "name": "Ada Lovelace",
           "role": "Designer and engineer",
-          "about": [
-            "I design and build small, calm products.",
-            "I work with teams that ship every week."
-          ],
+          "about": ["I design and build small, calm products.", "I work with teams that ship every week."],
           "contact": [
             {
               "id": "email",
@@ -3759,27 +3228,16 @@
           ],
           "download": {
             "title": "Download",
-            "files": [
-              [
-                "PDF",
-                "/cv.pdf"
-              ]
-            ]
+            "files": [["PDF", "/cv.pdf"]]
           },
           "skills": [
             {
               "group": "Design",
-              "items": [
-                "Layout",
-                "Type"
-              ]
+              "items": ["Layout", "Type"]
             },
             {
               "group": "Code",
-              "items": [
-                "TypeScript",
-                "Astro"
-              ]
+              "items": ["TypeScript", "Astro"]
             }
           ],
           "span": "2018 to 2026",
@@ -3791,34 +3249,18 @@
               "role": "Lead engineer",
               "dates": "2023 to now",
               "now": true,
-              "stack": [
-                "TypeScript",
-                "Astro"
-              ],
-              "lines": [
-                "Led the move to a shared design kit.",
-                "Cut page weight by half."
-              ]
+              "stack": ["TypeScript", "Astro"],
+              "lines": ["Led the move to a shared design kit.", "Cut page weight by half."]
             }
           ],
-          "counts": [
-            [
-              "Open Source",
-              "open source"
-            ]
-          ],
+          "counts": [["Open Source", "open source"]],
           "projects": [
             {
               "title": "Notes app",
               "kind": "Open Source",
               "category": "Product",
               "art": "lanes",
-              "links": [
-                [
-                  "Web",
-                  "https://example.com/notes"
-                ]
-              ]
+              "links": [["Web", "https://example.com/notes"]]
             }
           ],
           "legal": "Printed from example.com."
@@ -3892,25 +3334,12 @@
             {
               "id": "scope",
               "title": "Scope",
-              "blocks": [
-                [
-                  "p",
-                  "This policy covers the kit's website and docs."
-                ]
-              ]
+              "blocks": [["p", "This policy covers the kit's website and docs."]]
             },
             {
               "id": "data-we-collect",
               "title": "Data we collect",
-              "blocks": [
-                [
-                  "ul",
-                  [
-                    "Page views, counted without cookies.",
-                    "Email, only if you send it."
-                  ]
-                ]
-              ]
+              "blocks": [["ul", ["Page views, counted without cookies.", "Email, only if you send it."]]]
             }
           ],
           "history": "https://github.com/example/kit/commits/main/PRIVACY.md",

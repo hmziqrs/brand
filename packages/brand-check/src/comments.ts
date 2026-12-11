@@ -1,258 +1,300 @@
-import { extname } from "node:path"
-import { lineAt } from "./files.ts"
-import type { Comment } from "./types.ts"
+import { extname } from "node:path";
+import { lineAt } from "./files.ts";
+import type { Comment } from "./types.ts";
 
-const keywords = new Set(["return", "typeof", "case", "do", "else", "in", "of", "new", "delete", "void", "throw", "yield", "await", "instanceof"])
-const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"])
+const keywords = new Set([
+  "return",
+  "typeof",
+  "case",
+  "do",
+  "else",
+  "in",
+  "of",
+  "new",
+  "delete",
+  "void",
+  "throw",
+  "yield",
+  "await",
+  "instanceof",
+]);
+const voidTags = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
+]);
 
-const isWord = (c: string | undefined) => c !== undefined && (/[\w$]/.test(c) || c.charCodeAt(0) > 127)
-const isSpace = (c: string | undefined) => c === " " || c === "\t" || c === "\n" || c === "\r"
-const opensTag = (c: string | undefined) => c !== undefined && /[A-Za-z>]/.test(c)
-const isName = (c: string | undefined) => isWord(c) || c === "." || c === ":" || c === "-"
-const nesting = (c: string) => (c === "{" ? 1 : c === "}" ? -1 : 0)
-const operandAfter = (c: string, operand: boolean) => (isSpace(c) ? operand : c !== ")" && c !== "]")
+const isWord = (c: string | undefined) => c !== undefined && (/[\w$]/.test(c) || c.charCodeAt(0) > 127);
+const isSpace = (c: string | undefined) => c === " " || c === "\t" || c === "\n" || c === "\r";
+const opensTag = (c: string | undefined) => c !== undefined && /[A-Za-z>]/.test(c);
+const isName = (c: string | undefined) => isWord(c) || c === "." || c === ":" || c === "-";
+const nesting = (c: string) => (c === "{" ? 1 : c === "}" ? -1 : 0);
+const operandAfter = (c: string, operand: boolean) => (isSpace(c) ? operand : c !== ")" && c !== "]");
 
 class CommentTokenizer {
-  private i = 0
-  private found: Comment[] = []
-  private readonly n: number
-  private readonly lower: string
-  private readonly ext: string
+  private i = 0;
+  private found: Comment[] = [];
+  private readonly n: number;
+  private readonly lower: string;
+  private readonly ext: string;
 
-  private readonly source: string
+  private readonly source: string;
 
   constructor(source: string, file: string) {
-    this.source = source
-    this.n = source.length
-    this.lower = source.toLowerCase()
-    this.ext = extname(file).slice(1).toLowerCase()
+    this.source = source;
+    this.n = source.length;
+    this.lower = source.toLowerCase();
+    this.ext = extname(file).slice(1).toLowerCase();
   }
 
   private push(kind: Comment["kind"], start: number) {
-    this.found.push({ kind, start, end: this.i, line: lineAt(this.source, start), text: this.source.slice(start, this.i) })
+    this.found.push({
+      kind,
+      start,
+      end: this.i,
+      line: lineAt(this.source, start),
+      text: this.source.slice(start, this.i),
+    });
   }
 
   private lineComment(limit: number) {
-    const start = this.i
-    while (this.i < limit && this.source[this.i] !== "\n") this.i++
-    this.push(start === 0 && this.source.startsWith("#!") ? "shebang" : "line", start)
+    const start = this.i;
+    while (this.i < limit && this.source[this.i] !== "\n") this.i++;
+    this.push(start === 0 && this.source.startsWith("#!") ? "shebang" : "line", start);
   }
 
   private delimited(open: string, close: string, kind: Comment["kind"], limit: number) {
-    const start = this.i
-    const end = this.source.indexOf(close, this.i + open.length)
-    this.i = end < 0 || end + close.length > limit ? limit : end + close.length
-    this.push(kind, start)
+    const start = this.i;
+    const end = this.source.indexOf(close, this.i + open.length);
+    this.i = end < 0 || end + close.length > limit ? limit : end + close.length;
+    this.push(kind, start);
   }
 
   private quoted(limit: number, multiline: boolean) {
-    const quote = this.source[this.i++]
+    const quote = this.source[this.i++];
     while (this.i < limit) {
-      const c = this.source[this.i++]
-      if (c === "\\") this.i++
-      else if (c === quote || (c === "\n" && !multiline)) return
+      const c = this.source[this.i++];
+      if (c === "\\") this.i++;
+      else if (c === quote || (c === "\n" && !multiline)) return;
     }
   }
 
   private regexEnd(limit: number) {
-    let inClass = false
+    let inClass = false;
     for (let j = this.i + 1; j < limit; j++) {
-      const c = this.source[j]
-      if (c === "\n") return -1
-      if (c === "\\") j++
-      else if (c === "[") inClass = true
-      else if (c === "]") inClass = false
+      const c = this.source[j];
+      if (c === "\n") return -1;
+      if (c === "\\") j++;
+      else if (c === "[") inClass = true;
+      else if (c === "]") inClass = false;
       else if (c === "/" && !inClass) {
-        j++
-        while (j < limit && isWord(this.source[j])) j++
-        return j
+        j++;
+        while (j < limit && isWord(this.source[j])) j++;
+        return j;
       }
     }
-    return -1
+    return -1;
   }
 
   private template(limit: number, jsx: boolean) {
-    this.i++
+    this.i++;
     while (this.i < limit) {
-      const c = this.source[this.i]
-      if (c === "\\") this.i += 2
+      const c = this.source[this.i];
+      if (c === "\\") this.i += 2;
       else if (c === "`") {
-        this.i++
-        return
+        this.i++;
+        return;
       } else if (c === "$" && this.source[this.i + 1] === "{") {
-        this.i++
-        this.expression(limit, jsx)
-      } else this.i++
+        this.i++;
+        this.expression(limit, jsx);
+      } else this.i++;
     }
   }
 
   private expression(limit: number, jsx: boolean) {
-    this.i++
-    this.script(limit, "brace", jsx)
+    this.i++;
+    this.script(limit, "brace", jsx);
   }
 
   private openTag(limit: number) {
     while (this.i < limit) {
-      const c = this.source[this.i]
-      if (c === '"' || c === "'") this.quoted(limit, true)
-      else if (c === "{") this.expression(limit, true)
+      const c = this.source[this.i];
+      if (c === '"' || c === "'") this.quoted(limit, true);
+      else if (c === "{") this.expression(limit, true);
       else if (c === "/" && this.source[this.i + 1] === ">") {
-        this.i += 2
-        return true
+        this.i += 2;
+        return true;
       } else if (c === ">") {
-        this.i++
-        return false
-      } else this.i++
+        this.i++;
+        return false;
+      } else this.i++;
     }
-    return false
+    return false;
   }
 
   private startTag(limit: number) {
-    const start = ++this.i
-    while (this.i < limit && isName(this.source[this.i])) this.i++
-    const name = this.lower.slice(start, this.i)
-    return this.openTag(limit) || voidTags.has(name)
+    const start = ++this.i;
+    while (this.i < limit && isName(this.source[this.i])) this.i++;
+    const name = this.lower.slice(start, this.i);
+    return this.openTag(limit) || voidTags.has(name);
   }
 
   private closeTag(limit: number) {
-    const end = this.source.indexOf(">", this.i)
-    this.i = end < 0 || end >= limit ? limit : end + 1
-    return -1
+    const end = this.source.indexOf(">", this.i);
+    this.i = end < 0 || end >= limit ? limit : end + 1;
+    return -1;
   }
 
   private elementStep(limit: number): number | null {
-    const c = this.source[this.i]
-    if (this.source.startsWith("<!--", this.i)) this.delimited("<!--", "-->", "html", limit)
-    else if (c === "{") this.expression(limit, true)
-    else if (c === "}") return null
-    else if (c === "<" && this.source[this.i + 1] === "/") return this.closeTag(limit)
-    else if (c === "<" && opensTag(this.source[this.i + 1])) return this.startTag(limit) ? 0 : 1
-    else this.i++
-    return 0
+    const c = this.source[this.i];
+    if (this.source.startsWith("<!--", this.i)) this.delimited("<!--", "-->", "html", limit);
+    else if (c === "{") this.expression(limit, true);
+    else if (c === "}") return null;
+    else if (c === "<" && this.source[this.i + 1] === "/") return this.closeTag(limit);
+    else if (c === "<" && opensTag(this.source[this.i + 1])) return this.startTag(limit) ? 0 : 1;
+    else this.i++;
+    return 0;
   }
 
   private element(limit: number) {
-    let depth = 0
+    let depth = 0;
     while (this.i < limit) {
-      const step = this.elementStep(limit)
-      if (step === null) return
-      depth += step
-      if (depth <= 0) return
+      const step = this.elementStep(limit);
+      if (step === null) return;
+      depth += step;
+      if (depth <= 0) return;
     }
   }
 
   private comment(limit: number) {
-    if (this.source[this.i] !== "/") return false
-    if (this.source[this.i + 1] === "/") this.lineComment(limit)
-    else if (this.source[this.i + 1] === "*") this.delimited("/*", "*/", "block", limit)
-    else return false
-    return true
+    if (this.source[this.i] !== "/") return false;
+    if (this.source[this.i + 1] === "/") this.lineComment(limit);
+    else if (this.source[this.i + 1] === "*") this.delimited("/*", "*/", "block", limit);
+    else return false;
+    return true;
   }
 
   private stringLike(limit: number, jsx: boolean) {
-    const c = this.source[this.i]
-    if (c === '"' || c === "'") this.quoted(limit, false)
-    else if (c === "`") this.template(limit, jsx)
-    else return false
-    return true
+    const c = this.source[this.i];
+    if (c === '"' || c === "'") this.quoted(limit, false);
+    else if (c === "`") this.template(limit, jsx);
+    else return false;
+    return true;
   }
 
   private operandLiteral(limit: number, jsx: boolean) {
     if (this.source[this.i] === "/") {
-      const end = this.regexEnd(limit)
-      if (end > 0) this.i = end
-      return end > 0
+      const end = this.regexEnd(limit);
+      if (end > 0) this.i = end;
+      return end > 0;
     }
-    if (!jsx || this.source[this.i] !== "<" || !opensTag(this.source[this.i + 1])) return false
-    this.element(limit)
-    return true
+    if (!jsx || this.source[this.i] !== "<" || !opensTag(this.source[this.i + 1])) return false;
+    this.element(limit);
+    return true;
   }
 
   private word(limit: number) {
-    const start = this.i
-    while (this.i < limit && isWord(this.source[this.i])) this.i++
-    return keywords.has(this.source.slice(start, this.i))
+    const start = this.i;
+    while (this.i < limit && isWord(this.source[this.i])) this.i++;
+    return keywords.has(this.source.slice(start, this.i));
   }
 
   private fenceAt() {
-    return this.source[this.i - 1] === "\n" && this.source.startsWith("---", this.i)
+    return this.source[this.i - 1] === "\n" && this.source.startsWith("---", this.i);
   }
 
   private script(limit: number, until: "end" | "brace" | "fence", jsx: boolean) {
-    let depth = 0
-    let operand = true
+    let depth = 0;
+    let operand = true;
     while (this.i < limit) {
       if (until === "fence" && this.fenceAt()) {
-        this.i += 3
-        return
+        this.i += 3;
+        return;
       }
-      const c = this.source[this.i]
-      if (this.comment(limit)) continue
+      const c = this.source[this.i];
+      if (this.comment(limit)) continue;
       if (this.stringLike(limit, jsx) || (operand && this.operandLiteral(limit, jsx))) {
-        operand = false
-        continue
+        operand = false;
+        continue;
       }
       if (isWord(c)) {
-        operand = this.word(limit)
-        continue
+        operand = this.word(limit);
+        continue;
       }
-      const ch = c ?? ""
-      depth += nesting(ch)
-      this.i++
-      if (depth < 0 && until === "brace") return
-      operand = operandAfter(ch, operand)
+      const ch = c ?? "";
+      depth += nesting(ch);
+      this.i++;
+      if (depth < 0 && until === "brace") return;
+      operand = operandAfter(ch, operand);
     }
   }
 
   private css(limit: number) {
     while (this.i < limit) {
-      const c = this.source[this.i]
-      if (c === "/" && this.source[this.i + 1] === "*") this.delimited("/*", "*/", "block", limit)
-      else if (c === '"' || c === "'") this.quoted(limit, false)
-      else this.i++
+      const c = this.source[this.i];
+      if (c === "/" && this.source[this.i + 1] === "*") this.delimited("/*", "*/", "block", limit);
+      else if (c === '"' || c === "'") this.quoted(limit, false);
+      else this.i++;
     }
   }
 
   private markup(braces: boolean) {
     while (this.i < this.n) {
-      const c = this.source[this.i]
-      const region = c === "<" ? (this.lower.startsWith("<script", this.i) ? "script" : this.lower.startsWith("<style", this.i) ? "style" : "") : ""
-      if (this.source.startsWith("<!--", this.i)) this.delimited("<!--", "-->", "html", this.n)
+      const c = this.source[this.i];
+      const region =
+        c === "<"
+          ? this.lower.startsWith("<script", this.i)
+            ? "script"
+            : this.lower.startsWith("<style", this.i)
+              ? "style"
+              : ""
+          : "";
+      if (this.source.startsWith("<!--", this.i)) this.delimited("<!--", "-->", "html", this.n);
       else if (region && /[\s/>]/.test(this.source[this.i + region.length + 1] ?? "")) {
-        this.i += region.length + 1
-        if (this.openTag(this.n)) continue
-        const close = this.lower.indexOf(`</${region}`, this.i)
-        const end = close < 0 ? this.n : close
-        if (region === "script") this.script(end, "end", false)
-        else this.css(end)
-        this.i = end
-      } else if (braces && c === "{") this.expression(this.n, this.ext === "astro")
-      else this.i++
+        this.i += region.length + 1;
+        if (this.openTag(this.n)) continue;
+        const close = this.lower.indexOf(`</${region}`, this.i);
+        const end = close < 0 ? this.n : close;
+        if (region === "script") this.script(end, "end", false);
+        else this.css(end);
+        this.i = end;
+      } else if (braces && c === "{") this.expression(this.n, this.ext === "astro");
+      else this.i++;
     }
   }
 
   run(): Comment[] {
-    const n = this.n
-    const ext = this.ext
-    if (ext === "css") this.css(n)
-    else if (ext === "html" || ext === "svelte") this.markup(ext === "svelte")
+    const n = this.n;
+    const ext = this.ext;
+    if (ext === "css") this.css(n);
+    else if (ext === "html" || ext === "svelte") this.markup(ext === "svelte");
     else if (ext === "astro") {
-      while (isSpace(this.source[this.i])) this.i++
+      while (isSpace(this.source[this.i])) this.i++;
       if (this.source.startsWith("---", this.i)) {
-        this.i += 3
-        this.script(n, "fence", false)
-      } else this.i = 0
-      this.markup(true)
+        this.i += 3;
+        this.script(n, "fence", false);
+      } else this.i = 0;
+      this.markup(true);
     } else {
-      if (this.source.startsWith("#!")) this.lineComment(n)
-      this.script(n, "end", ext === "tsx" || ext === "jsx")
+      if (this.source.startsWith("#!")) this.lineComment(n);
+      this.script(n, "end", ext === "tsx" || ext === "jsx");
     }
-    return this.found
+    return this.found;
   }
 }
 
 export function tokenizeComments(file: string, source: string): Comment[] {
-  return new CommentTokenizer(source, file).run()
+  return new CommentTokenizer(source, file).run();
 }
 export function normalizeComment(text: string): string {
   return text
@@ -261,20 +303,20 @@ export function normalizeComment(text: string): string {
     .replace(/^\/\*+|\*+\/$/g, "")
     .replace(/^\/\/+/, "")
     .replace(/^\s*\*\s?/gm, "")
-    .trim()
+    .trim();
 }
 
 export function unseenSince(file: string, previous?: string): (text: string) => boolean {
-  if (previous === undefined) return () => true
-  const counts = new Map<string, number>()
+  if (previous === undefined) return () => true;
+  const counts = new Map<string, number>();
   for (const comment of tokenizeComments(file, previous)) {
-    const text = normalizeComment(comment.text)
-    counts.set(text, (counts.get(text) ?? 0) + 1)
+    const text = normalizeComment(comment.text);
+    counts.set(text, (counts.get(text) ?? 0) + 1);
   }
   return (text) => {
-    const left = counts.get(text) ?? 0
-    if (!left) return true
-    counts.set(text, left - 1)
-    return false
-  }
+    const left = counts.get(text) ?? 0;
+    if (!left) return true;
+    counts.set(text, left - 1);
+    return false;
+  };
 }

@@ -30,7 +30,10 @@ const fake = (): { logger: AstroIntegrationLogger; messages: Messages } => {
 
 const siteModule = (root: string, body: string) => {
   mkdirSync(root, { recursive: true });
-  writeFileSync(join(root, "site.ts"), `import { defineSite } from ${JSON.stringify(join(coreSrc, "site.ts"))};\n${body}\n`);
+  writeFileSync(
+    join(root, "site.ts"),
+    `import { defineSite } from ${JSON.stringify(join(coreSrc, "site.ts"))};\n${body}\n`,
+  );
 };
 
 describe("loadSite", () => {
@@ -40,7 +43,10 @@ describe("loadSite", () => {
     mkdirSync(envDir, { recursive: true });
     writeFileSync(join(envDir, ".env"), "PUBLIC_SITE_HOST=from-env.example\n");
     writeFileSync(join(envDir, ".env.production"), "PUBLIC_SITE_PATH=production-only\n");
-    siteModule(root, "export default defineSite({ id: import.meta.env.MODE, url: `https://${import.meta.env.PUBLIC_SITE_HOST}/${import.meta.env.PUBLIC_SITE_PATH}` });");
+    siteModule(
+      root,
+      "export default defineSite({ id: import.meta.env.MODE, url: `https://${import.meta.env.PUBLIC_SITE_HOST}/${import.meta.env.PUBLIC_SITE_PATH}` });",
+    );
     const { logger, messages } = fake();
     const loaded = await loadSite({ site: "./site.ts", root, logger, mode: "production", envDir: "../env" });
     expect(messages.warn).toEqual([]);
@@ -50,7 +56,10 @@ describe("loadSite", () => {
 
   test("reads env files from the root when no envDir is set", async () => {
     const root = join(dir, "rooted");
-    siteModule(root, "export default defineSite({ id: import.meta.env.MODE, url: `https://${import.meta.env.PUBLIC_SITE_HOST}` });");
+    siteModule(
+      root,
+      "export default defineSite({ id: import.meta.env.MODE, url: `https://${import.meta.env.PUBLIC_SITE_HOST}` });",
+    );
     writeFileSync(join(root, ".env"), "PUBLIC_SITE_HOST=root.example\n");
     const loaded = await loadSite({ site: "./site.ts", root, logger: fake().logger, mode: "development" });
     expect(loaded.site?.id).toBe("development");
@@ -59,7 +68,10 @@ describe("loadSite", () => {
 
   test("warns when the site module throws and carries on without it", async () => {
     const root = join(dir, "broken");
-    siteModule(root, 'throw new Error("site exploded");\nexport default defineSite({ id: "x", url: "https://x.example" });');
+    siteModule(
+      root,
+      'throw new Error("site exploded");\nexport default defineSite({ id: "x", url: "https://x.example" });',
+    );
     const { logger, messages } = fake();
     const loaded = await loadSite({ site: "./site.ts", root, logger, mode: "production" });
     expect(loaded.site).toBeNull();

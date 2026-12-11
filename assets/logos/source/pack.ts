@@ -1,13 +1,28 @@
-import { resolve, type toHex } from "../../../packages/brand-core/src/color.ts"
-import { hmziqMaterial as materialForSymbol } from "../../../packages/brand-core/src/presets/hmziq.ts"
-import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
+import { resolve, type toHex } from "../../../packages/brand-core/src/color.ts";
+import { hmziqMaterial as materialForSymbol } from "../../../packages/brand-core/src/presets/hmziq.ts";
+import { logoDefaults } from "../../../packages/brand-core/src/logo.ts";
 
-import { ingotBackdrop, loadIngotTexture, lookPaint, png, svgDocument, symbolAndSquare, tile, type Ctx, type IngotTexture } from "./parts.ts"
-import { settings } from "./settings.ts"
+import {
+  ingotBackdrop,
+  loadIngotTexture,
+  lookPaint,
+  png,
+  svgDocument,
+  symbolAndSquare,
+  tile,
+  type Ctx,
+  type IngotTexture,
+} from "./parts.ts";
+import { settings } from "./settings.ts";
 
-type Theme = { dark: Record<string, string>; light: Record<string, string> }
+type Theme = { dark: Record<string, string>; light: Record<string, string> };
 
-export type FullCtx = Ctx & { theme: Theme; toHex: typeof toHex; pngToIco: (pngs: Buffer[]) => Promise<Buffer>; fontFiles: string[] }
+export type FullCtx = Ctx & {
+  theme: Theme;
+  toHex: typeof toHex;
+  pngToIco: (pngs: Buffer[]) => Promise<Buffer>;
+  fontFiles: string[];
+};
 
 export const packFileNames = [
   "favicon.svg",
@@ -19,42 +34,86 @@ export const packFileNames = [
   "maskable-512.png",
   "site.webmanifest",
   "head.html",
-]
+];
 
-function fullBleed(ctx: FullCtx, page: Record<string, string>, symbol: string, { size, content }: { size: number; content: number }, texture: IngotTexture | null): Buffer {
-  const probe = symbolAndSquare(ctx, page, symbol, 100, texture ? "#fafafa" : undefined)
-  const scale = (content * size) / Math.max(probe.ink.width, probe.ink.bottom - probe.ink.top)
-  const x = size / 2 - (probe.ink.width * scale) / 2
-  const y = size / 2 - ((probe.ink.top + probe.ink.bottom) / 2) * scale
-  const bg = texture ? ingotBackdrop(size, 0, texture, true) : `<rect x="0" y="0" width="${size}" height="${size}" ${lookPaint(ctx, page, logoDefaults.tile)}/>`
-  const svg = svgDocument(size, size, [
-    bg,
-    `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})">${probe.svg(0, 0)}</g>`,
-  ].join("\n"))
-  return png(ctx, svg, size)
+function fullBleed(
+  ctx: FullCtx,
+  page: Record<string, string>,
+  symbol: string,
+  { size, content }: { size: number; content: number },
+  texture: IngotTexture | null,
+): Buffer {
+  const probe = symbolAndSquare(ctx, page, symbol, 100, texture ? "#fafafa" : undefined);
+  const scale = (content * size) / Math.max(probe.ink.width, probe.ink.bottom - probe.ink.top);
+  const x = size / 2 - (probe.ink.width * scale) / 2;
+  const y = size / 2 - ((probe.ink.top + probe.ink.bottom) / 2) * scale;
+  const bg = texture
+    ? ingotBackdrop(size, 0, texture, true)
+    : `<rect x="0" y="0" width="${size}" height="${size}" ${lookPaint(ctx, page, logoDefaults.tile)}/>`;
+  const svg = svgDocument(
+    size,
+    size,
+    [
+      bg,
+      `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})">${probe.svg(0, 0)}</g>`,
+    ].join("\n"),
+  );
+  return png(ctx, svg, size);
 }
 
 export function swappedPage(dark: Record<string, string>): Record<string, string> {
-  return { ...dark, "--background": resolve(dark, "foreground"), "--foreground": resolve(dark, "background") }
+  return { ...dark, "--background": resolve(dark, "foreground"), "--foreground": resolve(dark, "background") };
 }
 
-export async function packFiles(ctx: FullCtx, site: { name: string; symbol: string; material?: string | null }): Promise<Record<string, Buffer | string>> {
-  const page = ctx.theme.dark
-  const symbol = site.symbol
-  const material = site.material === undefined ? materialForSymbol(symbol) : site.material
-  const texture = material ? await loadIngotTexture(material) : null
+export async function packFiles(
+  ctx: FullCtx,
+  site: { name: string; symbol: string; material?: string | null },
+): Promise<Record<string, Buffer | string>> {
+  const page = ctx.theme.dark;
+  const symbol = site.symbol;
+  const material = site.material === undefined ? materialForSymbol(symbol) : site.material;
+  const texture = material ? await loadIngotTexture(material) : null;
 
-  const faviconPngs = settings.faviconPngSizes.map((s) => png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s))
+  const faviconPngs = settings.faviconPngSizes.map((s) =>
+    png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s),
+  );
   const files: Record<string, Buffer | string> = {
-    "favicon.svg": svgDocument(settings.faviconViewBox, settings.faviconViewBox, tile(ctx, page, symbol, settings.faviconViewBox, texture)),
+    "favicon.svg": svgDocument(
+      settings.faviconViewBox,
+      settings.faviconViewBox,
+      tile(ctx, page, symbol, settings.faviconViewBox, texture),
+    ),
     ...(material
       ? {}
-      : { "favicon-light.svg": svgDocument(settings.faviconViewBox, settings.faviconViewBox, tile(ctx, swappedPage(page), symbol, settings.faviconViewBox, null)) }),
+      : {
+          "favicon-light.svg": svgDocument(
+            settings.faviconViewBox,
+            settings.faviconViewBox,
+            tile(ctx, swappedPage(page), symbol, settings.faviconViewBox, null),
+          ),
+        }),
     ...Object.fromEntries(settings.faviconPngSizes.map((s, i) => [`favicon-${s}.png`, faviconPngs[i]])),
     "favicon.ico": await ctx.pngToIco(faviconPngs),
-    "apple-touch-icon.png": fullBleed(ctx, page, symbol, { size: settings.appleTouch.size, content: settings.appleTouch.content }, texture),
-    ...Object.fromEntries(settings.androidSizes.map((s) => [`icon-${s}.png`, png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s)])),
-    "maskable-512.png": fullBleed(ctx, page, symbol, { size: settings.maskable.size, content: settings.maskable.content }, texture),
+    "apple-touch-icon.png": fullBleed(
+      ctx,
+      page,
+      symbol,
+      { size: settings.appleTouch.size, content: settings.appleTouch.content },
+      texture,
+    ),
+    ...Object.fromEntries(
+      settings.androidSizes.map((s) => [
+        `icon-${s}.png`,
+        png(ctx, svgDocument(s, s, tile(ctx, page, symbol, s, texture)), s),
+      ]),
+    ),
+    "maskable-512.png": fullBleed(
+      ctx,
+      page,
+      symbol,
+      { size: settings.maskable.size, content: settings.maskable.content },
+      texture,
+    ),
     "site.webmanifest": `${JSON.stringify(
       {
         name: site.name,
@@ -79,6 +138,6 @@ export async function packFiles(ctx: FullCtx, site: { name: string; symbol: stri
       `<meta name="theme-color" media="(prefers-color-scheme: light)" content="${ctx.toHex(ctx.color(ctx.theme.light, "background").rgb)}" />`,
       ``,
     ].join("\n"),
-  }
-  return files
+  };
+  return files;
 }

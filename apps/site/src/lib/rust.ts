@@ -1,4 +1,13 @@
-import { mountCanvas, onThemeChange, readColor, reducedMotion, rgba, rng, valueNoise, type RGB } from "@hmziqrs/brand-core/motion/canvas";
+import {
+  mountCanvas,
+  onThemeChange,
+  readColor,
+  reducedMotion,
+  rgba,
+  rng,
+  valueNoise,
+  type RGB,
+} from "@hmziqrs/brand-core/motion/canvas";
 
 export type Stage = 0 | 1 | 2 | 3;
 
@@ -179,7 +188,13 @@ class Rust {
     for (const g of this.grain) {
       const r = this.edge(f, g.a) + g.d * spread;
       ctx.beginPath();
-      ctx.arc(f.x + Math.cos(g.a) * r, f.y + Math.sin(g.a) * r, g.s * (1 - g.d / 30) * Math.max(0.4, spread), 0, Math.PI * 2);
+      ctx.arc(
+        f.x + Math.cos(g.a) * r,
+        f.y + Math.sin(g.a) * r,
+        g.s * (1 - g.d / 30) * Math.max(0.4, spread),
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
     }
     ctx.strokeStyle = rgba(this.orange);
@@ -218,7 +233,7 @@ class Rust {
         this.last = key;
         this.host.dataset.live = "";
         const reach = f.r * (1 - f.rough * 0.5);
-        const idle = this.opts.line ? f.y < 0 : (f.r <= 0.5 ? !this.opts.wash : reach > farthest(f.x, f.y, w, h) + 40);
+        const idle = this.opts.line ? f.y < 0 : f.r <= 0.5 ? !this.opts.wash : reach > farthest(f.x, f.y, w, h) + 40;
         this.canvas.style.visibility = idle ? "hidden" : "";
         this.paint(ctx, w, h, f);
         this.convert(f);

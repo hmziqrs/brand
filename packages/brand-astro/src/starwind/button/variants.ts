@@ -1,6 +1,7 @@
 import { tv } from "tailwind-variants";
 
-const glass = "border-foreground/20 bg-background/20 text-foreground backdrop-blur-[6px] backdrop-saturate-150 hover:bg-background/35 aria-expanded:bg-background/35 supports-[not(backdrop-filter:blur(1px))]:bg-background/80 [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none focus-visible:ring-outline/50";
+const glass =
+  "border-foreground/20 bg-background/20 text-foreground backdrop-blur-[6px] backdrop-saturate-150 hover:bg-background/35 aria-expanded:bg-background/35 supports-[not(backdrop-filter:blur(1px))]:bg-background/80 [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none focus-visible:ring-outline/50";
 
 export const button = tv({
   base: [

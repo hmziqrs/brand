@@ -1,5 +1,5 @@
-import { posts } from '#lib/content.js';
+import { posts } from "#lib/content.js";
 
 export async function load() {
-	return { posts: await posts() };
+  return { posts: await posts() };
 }

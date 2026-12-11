@@ -1,6 +1,6 @@
-import { defineConfig } from "vitest/config"
+import { defineConfig } from "vitest/config";
 
-const dom = ["test/page.test.ts", "test/theme.test.ts"]
+const dom = ["test/page.test.ts", "test/theme.test.ts"];
 
 export default defineConfig({
   test: {
@@ -9,4 +9,4 @@ export default defineConfig({
       { test: { name: "node", include: ["test/**/*.test.ts"], exclude: dom } },
     ],
   },
-})
+});

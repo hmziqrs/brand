@@ -1,6 +1,6 @@
-import type { Hue } from "./color.ts"
+import type { Hue } from "./color.ts";
 
-export type Tone = Hue | "brand" | "success" | "warning" | "info" | "destructive"
+export type Tone = Hue | "brand" | "success" | "warning" | "info" | "destructive";
 
 export const softTone: Record<Tone, string> = {
   red: "bg-red/10 text-red dark:bg-red/20",
@@ -16,7 +16,7 @@ export const softTone: Record<Tone, string> = {
   warning: "bg-warning/10 text-warning dark:bg-warning/20",
   info: "bg-info/10 text-info dark:bg-info/20",
   destructive: "bg-destructive/10 text-destructive dark:bg-destructive/20",
-}
+};
 
 export const textTone: Record<Tone, string> = {
   red: "text-red",
@@ -32,22 +32,22 @@ export const textTone: Record<Tone, string> = {
   warning: "text-warning",
   info: "text-info",
   destructive: "text-destructive",
-}
+};
 
-export type CategoryTone = "teal" | "purple" | "pink"
+export type CategoryTone = "teal" | "purple" | "pink";
 
-export const categoryTones: readonly CategoryTone[] = ["teal", "purple", "pink"]
+export const categoryTones: readonly CategoryTone[] = ["teal", "purple", "pink"];
 
 function nameHash(name: string): number {
-  let h = 0x811c9dc5
+  let h = 0x811c9dc5;
   for (const ch of name.trim().toLowerCase()) {
-    h ^= ch.codePointAt(0) ?? 0
-    h = Math.imul(h, 0x01000193)
+    h ^= ch.codePointAt(0) ?? 0;
+    h = Math.imul(h, 0x01000193);
   }
-  return h >>> 0
+  return h >>> 0;
 }
 
 export function toneFor(name: string, palette: readonly CategoryTone[] = categoryTones): CategoryTone {
-  const tones = palette.length ? palette : categoryTones
-  return tones[nameHash(name) % tones.length] ?? "teal"
+  const tones = palette.length ? palette : categoryTones;
+  return tones[nameHash(name) % tones.length] ?? "teal";
 }

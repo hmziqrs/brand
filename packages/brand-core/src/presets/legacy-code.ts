@@ -1,4 +1,4 @@
-import { createCssVariablesTheme } from "shiki/core"
+import { createCssVariablesTheme } from "shiki/core";
 
 /** @deprecated */
-export const hmziqCode = createCssVariablesTheme({ name: "hmziq", variablePrefix: "--code-" })
+export const hmziqCode = createCssVariablesTheme({ name: "hmziq", variablePrefix: "--code-" });

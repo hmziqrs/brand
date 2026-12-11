@@ -187,10 +187,10 @@ export type KindTagProps = {
 };
 
 export type ContactChannelsProps = {
-	note?: string;
-	variant?: "list" | "cards";
-	cols?: 2 | 4;
-	channels: ChannelData[];
+  note?: string;
+  variant?: "list" | "cards";
+  cols?: 2 | 4;
+  channels: ChannelData[];
 };
 
 export type PostHeaderProps = {
@@ -300,10 +300,10 @@ export type LegalDocumentProps = {
 };
 
 export type ChecksProps = {
-	items: string[];
+  items: string[];
 };
 
 export type InstallBlockProps = {
-	commands: readonly InstallCommand[];
-	items: string[];
+  commands: readonly InstallCommand[];
+  items: string[];
 };

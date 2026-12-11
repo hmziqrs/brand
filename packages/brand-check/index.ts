@@ -14,7 +14,17 @@ import type { Finding, HtmlOptions, HtmlRule, Rule, SourceOptions } from "./src/
 export type { Exemption, Finding, HtmlOptions, HtmlRule, Rule, SourceOptions, SourceRule } from "./src/types.ts";
 export { MissingRootError } from "./src/files.ts";
 export { allRules, htmlRules, optInRules, sourceRules } from "./src/rules.ts";
-export { ConfigError, defineConfig, findConfig, findConfigPath, loadConfig, missingStylesheet, profiles, resolveScopes, scopeExemption } from "./src/config.ts";
+export {
+  ConfigError,
+  defineConfig,
+  findConfig,
+  findConfigPath,
+  loadConfig,
+  missingStylesheet,
+  profiles,
+  resolveScopes,
+  scopeExemption,
+} from "./src/config.ts";
 export type { BrandConfig, LegacyConfig, LoadedConfig, Profile, ResolvedScope, ScopeConfig } from "./src/config.ts";
 
 const scanners = { colors, motion, labels };
@@ -33,7 +43,9 @@ type RunCtx = { roots: readonly string[]; options: SourceOptions; cwd: string };
 type ClassCtx = { tailwind: Tailwind; declared: { defined: Set<string>; vars: Set<string> } };
 
 async function readFiles(files: readonly string[]): Promise<Map<string, string>> {
-  const entries = await Promise.all(files.map(async (file): Promise<[string, string]> => [file, await readFile(file, "utf8")]));
+  const entries = await Promise.all(
+    files.map(async (file): Promise<[string, string]> => [file, await readFile(file, "utf8")]),
+  );
   return new Map(entries);
 }
 
@@ -43,11 +55,18 @@ async function checkGates(ctx: RunCtx, rules: readonly GateKey[]): Promise<Findi
   const since = ctx.options.since;
   const changed = since !== undefined ? changedSince(since, ctx.cwd) : null;
   const accept = (file: string): boolean => commentExtensions.test(file);
-  const files = (await collect(ctx.roots, accept, ctx.cwd)).filter((file) => accept(file) && (changed === null || changed.has(file)));
-  const entries = await Promise.all(files.map(async (file): Promise<[string, string]> => [file, await readFile(file, "utf8")]));
+  const files = (await collect(ctx.roots, accept, ctx.cwd)).filter(
+    (file) => accept(file) && (changed === null || changed.has(file)),
+  );
+  const entries = await Promise.all(
+    files.map(async (file): Promise<[string, string]> => [file, await readFile(file, "utf8")]),
+  );
   const findings: Finding[] = [];
   for (const [file, source] of entries) {
-    const context = { previous: since !== undefined ? sourceAt(since, file) : undefined, bin: source.startsWith("#!") && isBin(file) };
+    const context = {
+      previous: since !== undefined ? sourceAt(since, file) : undefined,
+      bin: source.startsWith("#!") && isBin(file),
+    };
     for (const rule of rules) if (!exempt(file, rule)) findings.push(...gates[rule](file, source, context));
   }
   return findings;
@@ -55,7 +74,11 @@ async function checkGates(ctx: RunCtx, rules: readonly GateKey[]): Promise<Findi
 
 export async function checkSource(roots: readonly string[], options: SourceOptions = {}): Promise<Finding[]> {
   const ctx: RunCtx = { roots, options, cwd: options.cwd ?? process.cwd() };
-  const requested = options.rules ?? sourceRules.filter((rule) => !optInRules.includes(rule) && (rule !== "classes" || options.stylesheet !== undefined));
+  const requested =
+    options.rules ??
+    sourceRules.filter(
+      (rule) => !optInRules.includes(rule) && (rule !== "classes" || options.stylesheet !== undefined),
+    );
   const gateRules = requested.filter(isGate);
   const brandRules = requested.filter((rule) => !isGate(rule));
   const [brandFindings, gateFindings] = await Promise.all([
@@ -65,12 +88,22 @@ export async function checkSource(roots: readonly string[], options: SourceOptio
   return [...brandFindings, ...gateFindings];
 }
 
-async function prepareClasses(files: readonly string[], contents: ReadonlyMap<string, string>, ctx: RunCtx): Promise<ClassCtx> {
-  if (ctx.options.stylesheet === undefined) throw new Error("The classes rule needs options.stylesheet, the site's Tailwind entry stylesheet");
+async function prepareClasses(
+  files: readonly string[],
+  contents: ReadonlyMap<string, string>,
+  ctx: RunCtx,
+): Promise<ClassCtx> {
+  if (ctx.options.stylesheet === undefined)
+    throw new Error("The classes rule needs options.stylesheet, the site's Tailwind entry stylesheet");
   const extraFiles =
-    ctx.options.defines !== undefined && ctx.options.defines.length > 0 ? await collect(ctx.options.defines, (file) => sourceExtensions.test(file), ctx.cwd) : [];
+    ctx.options.defines !== undefined && ctx.options.defines.length > 0
+      ? await collect(ctx.options.defines, (file) => sourceExtensions.test(file), ctx.cwd)
+      : [];
   const missing = extraFiles.filter((file) => !contents.has(file));
-  const [tailwind, extraContents] = await Promise.all([loadTailwind(ctx.options.stylesheet, ctx.cwd), readFiles(missing)]);
+  const [tailwind, extraContents] = await Promise.all([
+    loadTailwind(ctx.options.stylesheet, ctx.cwd),
+    readFiles(missing),
+  ]);
   const declared = { defined: new Set<string>(), vars: new Set<string>() };
   for (const file of [...files, ...extraFiles]) {
     const source = contents.get(file) ?? extraContents.get(file) ?? "";
@@ -91,9 +124,11 @@ function scanBrandFile(file: string, source: string, scan: BrandScan): Finding[]
   for (const rule of scan.rules) if (!scan.exempt(file, rule)) findings.push(...scanners[rule](file, source));
   const activeScale = scan.scaleRules.filter((rule) => !scan.exempt(file, rule));
   if (activeScale.length > 0) {
-    for (const finding of scanScale(file, source)) if (activeScale.some((rule) => rule === finding.rule)) findings.push(finding);
+    for (const finding of scanScale(file, source))
+      if (activeScale.some((rule) => rule === finding.rule)) findings.push(finding);
   }
-  if (scan.classCtx !== null && !scan.exempt(file, "classes")) findings.push(...classes(file, source, scan.classCtx.tailwind, scan.classCtx.declared));
+  if (scan.classCtx !== null && !scan.exempt(file, "classes"))
+    findings.push(...classes(file, source, scan.classCtx.tailwind, scan.classCtx.declared));
   return findings;
 }
 

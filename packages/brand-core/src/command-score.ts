@@ -15,28 +15,28 @@ const COUNT_SPACE_REGEXP = /[\s-]/g;
 type Memo = Record<string, number>;
 
 type Match = {
-  string: string
-  abbreviation: string
-  lowerString: string
-  lowerAbbreviation: string
-  memo: Memo
-}
+  string: string;
+  abbreviation: string;
+  lowerString: string;
+  lowerAbbreviation: string;
+  memo: Memo;
+};
 
 function positionMultiplier(match: Match, index: number, stringIndex: number): number {
-  if (index === stringIndex) return SCORE_CONTINUE_MATCH
-  const previous = match.string.charAt(index - 1)
+  if (index === stringIndex) return SCORE_CONTINUE_MATCH;
+  const previous = match.string.charAt(index - 1);
   if (IS_GAP_REGEXP.test(previous)) {
-    const breaks = match.string.slice(stringIndex, index - 1).match(COUNT_GAPS_REGEXP)
-    const skipped = breaks && stringIndex > 0 ? PENALTY_SKIPPED ** breaks.length : 1
-    return SCORE_NON_SPACE_WORD_JUMP * skipped
+    const breaks = match.string.slice(stringIndex, index - 1).match(COUNT_GAPS_REGEXP);
+    const skipped = breaks && stringIndex > 0 ? PENALTY_SKIPPED ** breaks.length : 1;
+    return SCORE_NON_SPACE_WORD_JUMP * skipped;
   }
   if (IS_SPACE_REGEXP.test(previous)) {
-    const breaks = match.string.slice(stringIndex, index - 1).match(COUNT_SPACE_REGEXP)
-    const skipped = breaks && stringIndex > 0 ? PENALTY_SKIPPED ** breaks.length : 1
-    return SCORE_SPACE_WORD_JUMP * skipped
+    const breaks = match.string.slice(stringIndex, index - 1).match(COUNT_SPACE_REGEXP);
+    const skipped = breaks && stringIndex > 0 ? PENALTY_SKIPPED ** breaks.length : 1;
+    return SCORE_SPACE_WORD_JUMP * skipped;
   }
-  const skipped = stringIndex > 0 ? PENALTY_SKIPPED ** (index - stringIndex) : 1
-  return SCORE_CHARACTER_JUMP * skipped
+  const skipped = stringIndex > 0 ? PENALTY_SKIPPED ** (index - stringIndex) : 1;
+  return SCORE_CHARACTER_JUMP * skipped;
 }
 
 function inner(match: Match, stringIndex: number, abbreviationIndex: number): number {
@@ -57,10 +57,15 @@ function inner(match: Match, stringIndex: number, abbreviationIndex: number): nu
       score = base * positionMultiplier(match, index, stringIndex);
       if (match.string.charAt(index) !== match.abbreviation.charAt(abbreviationIndex)) score *= PENALTY_CASE_MISMATCH;
     }
-    if (score < SCORE_TRANSPOSITION && match.lowerString.charAt(index - 1) === match.lowerAbbreviation.charAt(abbreviationIndex + 1)) {
+    if (
+      score < SCORE_TRANSPOSITION &&
+      match.lowerString.charAt(index - 1) === match.lowerAbbreviation.charAt(abbreviationIndex + 1)
+    ) {
       score = Math.max(score, inner(match, index + 1, abbreviationIndex + 2) * SCORE_TRANSPOSITION);
-    } else if (match.lowerAbbreviation.charAt(abbreviationIndex + 1) === match.lowerAbbreviation.charAt(abbreviationIndex) &&
-      match.lowerString.charAt(index - 1) !== match.lowerAbbreviation.charAt(abbreviationIndex)) {
+    } else if (
+      match.lowerAbbreviation.charAt(abbreviationIndex + 1) === match.lowerAbbreviation.charAt(abbreviationIndex) &&
+      match.lowerString.charAt(index - 1) !== match.lowerAbbreviation.charAt(abbreviationIndex)
+    ) {
       score = Math.max(score, inner(match, index + 1, abbreviationIndex + 2) * SCORE_TRANSPOSITION);
     }
     if (score > highScore) highScore = score;
@@ -77,6 +82,12 @@ function formatInput(value: string): string {
 
 export function computeCommandScore(command: string, search: string, commandKeywords?: string[]): number {
   const text = commandKeywords && commandKeywords.length > 0 ? `${command} ${commandKeywords.join(" ")}` : command;
-  const match: Match = { string: text, abbreviation: search, lowerString: formatInput(text), lowerAbbreviation: formatInput(search), memo: {} };
+  const match: Match = {
+    string: text,
+    abbreviation: search,
+    lowerString: formatInput(text),
+    lowerAbbreviation: formatInput(search),
+    memo: {},
+  };
   return inner(match, 0, 0);
 }

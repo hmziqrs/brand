@@ -159,14 +159,14 @@ them; only `--radius-xs`, which core lacks, is kept).
 
 Each piece sits on one layer, and the layer says what it may render:
 
-| Layer | Pieces | May | May not |
-| --- | --- | --- | --- |
-| Tokens and logic | `@hmziqrs/brand-core` | class recipes, data, pure helpers | render |
-| Primitives | small `components/` and `blocks/site/` pieces | spread rest, set `data-slot` | render an h1/h2 or a Container, read the site config (except ThemedImage and SocialIcon for `site.link`) |
-| Pieces | `components/`, `blocks/content/` | read the site config for defaults, render an h3 or the `as` level | render a Container or an h1, fix their own width |
-| Sections | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, put anything before their heading |
-| Templates | SitePage, PostArticle, LegalDocument, NotFoundPage, ReleaseTimelinePage, MagazineIndex, BlogIndex, FaqPage | compose sections, one title section first | render a Container directly, put a slot before the title |
-| Shell | SiteLayout | html, head, NavBar, main rhythm, footer, dev check | set type |
+| Layer            | Pieces                                                                                                     | May                                                                                | May not                                                                                                  |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Tokens and logic | `@hmziqrs/brand-core`                                                                                      | class recipes, data, pure helpers                                                  | render                                                                                                   |
+| Primitives       | small `components/` and `blocks/site/` pieces                                                              | spread rest, set `data-slot`                                                       | render an h1/h2 or a Container, read the site config (except ThemedImage and SocialIcon for `site.link`) |
+| Pieces           | `components/`, `blocks/content/`                                                                           | read the site config for defaults, render an h3 or the `as` level                  | render a Container or an h1, fix their own width                                                         |
+| Sections         | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers                     | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, put anything before their heading                                                      |
+| Templates        | SitePage, PostArticle, LegalDocument, NotFoundPage, ReleaseTimelinePage, MagazineIndex, BlogIndex, FaqPage | compose sections, one title section first                                          | render a Container directly, put a slot before the title                                                 |
+| Shell            | SiteLayout                                                                                                 | html, head, NavBar, main rhythm, footer, dev check                                 | set type                                                                                                 |
 
 ## Piece conventions
 
@@ -194,10 +194,10 @@ two. The same two are applied here to the Starwind copies (sidebar, sheet, skele
 dropdown, alert-dialog, checkbox, combobox, input-otp and toast carry the
 changes below too):
 
-| Change | In the Svelte kit | In this kit |
-| --- | --- | --- |
-| No movement on press | Button has no `active:not-aria-[haspopup]:translate-y-px` | Starwind ships no movement classes, so nothing to remove; `check-motion` guards it |
-| Buttons carry their variant | Button adds `data-variant={variant}` on the root, for `theme.css`'s outline rule | `Button.astro` sets `data-variant` on both the button and the link branch |
+| Change                      | In the Svelte kit                                                                | In this kit                                                                        |
+| --------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| No movement on press        | Button has no `active:not-aria-[haspopup]:translate-y-px`                        | Starwind ships no movement classes, so nothing to remove; `check-motion` guards it |
+| Buttons carry their variant | Button adds `data-variant={variant}` on the root, for `theme.css`'s outline rule | `Button.astro` sets `data-variant` on both the button and the link branch          |
 
 Everything else the diff showed (`"use client"` lines, one unused `React`
 import) is drift between the lab's snapshot and today's shadcn registry, not

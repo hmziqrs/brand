@@ -1,0 +1,23 @@
+{
+  "printWidth": 120,
+  "singleQuote": false,
+  "semi": true,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.astro/**",
+    "**/.svelte-kit/**",
+    "**/storybook-static/**",
+    "**/.expo/**",
+    "**/.turbo/**",
+    "**/.wrangler/**",
+    "assets/**/exports/**",
+    "packages/brand-astro/registry.json",
+    "packages/brand-svelte/registry.json",
+    "packages/brand-core/shader-posters*",
+    "packages/brand-core/src/tokens.json",
+    "scripts/examples/**"
+  ]
+}

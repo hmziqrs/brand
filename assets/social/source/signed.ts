@@ -1,43 +1,35 @@
-import { logoDefaults } from "../../../packages/brand-core/src/logo.ts"
-import { arcs, hash, rng } from "../../../packages/brand-core/src/motion/rings.ts"
-import {
-  background,
-  type Ctx,
-  mark,
-  measure,
-  png,
-  wordmark,
-  wrap,
-} from "./parts.ts"
+import { logoDefaults } from "../../../packages/brand-core/src/logo.ts";
+import { arcs, hash, rng } from "../../../packages/brand-core/src/motion/rings.ts";
+import { background, type Ctx, mark, measure, png, wordmark, wrap } from "./parts.ts";
 
-type Page = Record<string, string>
-type Color = ReturnType<Ctx["color"]>
+type Page = Record<string, string>;
+type Color = ReturnType<Ctx["color"]>;
 
 export type SignedCard = {
-  width: number
-  height: number
-  site: { name: string; byline?: string; symbol: string; host: string }
-  title: string
-  accent?: boolean
-  lede?: string
-  date?: string
-  path?: string
-  cover?: { data: Uint8Array; mime: string; look?: Partial<CoverLook> }
-  pad?: number
-  rings?: string
-}
+  width: number;
+  height: number;
+  site: { name: string; byline?: string; symbol: string; host: string };
+  title: string;
+  accent?: boolean;
+  lede?: string;
+  date?: string;
+  path?: string;
+  cover?: { data: Uint8Array; mime: string; look?: Partial<CoverLook> };
+  pad?: number;
+  rings?: string;
+};
 
 export type CoverLook = {
-  center: number
-  zoom: number
-  y: number
-  soft: number
-  sharp: number
-  blur: number
-  fadeFrom: number
-  fadeTo: number
-  veil: number
-}
+  center: number;
+  zoom: number;
+  y: number;
+  soft: number;
+  sharp: number;
+  blur: number;
+  fadeFrom: number;
+  fadeTo: number;
+  veil: number;
+};
 
 export const coverLook: CoverLook = {
   center: 0.69,
@@ -49,7 +41,7 @@ export const coverLook: CoverLook = {
   fadeFrom: 0,
   fadeTo: 0.79,
   veil: 0.24,
-}
+};
 
 export const signed = {
   pad: 44,
@@ -72,19 +64,17 @@ export const signed = {
   cover: { aspect: 16 / 9, text: 0.5 },
   rings: { box: 540, text: 0.58 },
   pill: { x: 16, y: 10, fill: 0.72, edge: 0.14 },
-} as const
+} as const;
 
-const round = (x: number) => Number(x.toFixed(2))
-const esc = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+const round = (x: number) => Number(x.toFixed(2));
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const attrs = (size: number, weight = 400, tracking = 0) =>
-  `font-family="Onest" font-weight="${weight}" font-size="${round(size)}" letter-spacing="${round(tracking * size)}"`
-const withAlpha = (c: Color, alpha: number): Color => ({ ...c, alpha })
-const svgHex = (ctx: Ctx, c: Color) =>
-  /fill="([^"]+)"/.exec(ctx.svgPaint({ ...c, alpha: 1 }))?.[1] ?? "#000"
+  `font-family="Onest" font-weight="${weight}" font-size="${round(size)}" letter-spacing="${round(tracking * size)}"`;
+const withAlpha = (c: Color, alpha: number): Color => ({ ...c, alpha });
+const svgHex = (ctx: Ctx, c: Color) => /fill="([^"]+)"/.exec(ctx.svgPaint({ ...c, alpha: 1 }))?.[1] ?? "#000";
 
 function ch(ctx: Ctx, size: number): number {
-  return measure(ctx, "00", { size }).width - measure(ctx, "0", { size }).width
+  return measure(ctx, "00", { size }).width - measure(ctx, "0", { size }).width;
 }
 
 function balance(
@@ -93,23 +83,23 @@ function balance(
   o: { size: number; weight?: number; tracking?: number },
   maxWidth: number,
 ): string[] {
-  const lines = wrap(ctx, str, o, maxWidth)
-  if (lines.length < 2) return lines
-  let lo = 0
-  let hi = maxWidth
+  const lines = wrap(ctx, str, o, maxWidth);
+  if (lines.length < 2) return lines;
+  let lo = 0;
+  let hi = maxWidth;
   while (hi - lo > 1) {
-    const mid = (lo + hi) / 2
-    if (wrap(ctx, str, o, mid).length > lines.length) lo = mid
-    else hi = mid
+    const mid = (lo + hi) / 2;
+    if (wrap(ctx, str, o, mid).length > lines.length) lo = mid;
+    else hi = mid;
   }
-  return wrap(ctx, str, o, hi)
+  return wrap(ctx, str, o, hi);
 }
 
 function rings(ctx: Ctx, page: Page, seed: string, box: { x: number; y: number; width: number }): string {
-  const { x, y, width } = box
-  const k = width / 520
-  const random = rng(hash(seed) + 7)
-  const accent = 3 + Math.floor(random() * 3)
+  const { x, y, width } = box;
+  const k = width / 520;
+  const random = rng(hash(seed) + 7);
+  const accent = 3 + Math.floor(random() * 3);
   const list = arcs(random, {
     cx: 440,
     cy: 225,
@@ -117,52 +107,34 @@ function rings(ctx: Ctx, page: Page, seed: string, box: { x: number; y: number; 
     accent,
     accentGap: 0.52,
     gap: [0.06, 0.3],
-  })
-  const faint = ctx.svgPaint(ctx.color(page, "line"), "stroke")
-  const brand = ctx.color(page, "brand")
+  });
+  const faint = ctx.svgPaint(ctx.color(page, "line"), "stroke");
+  const brand = ctx.color(page, "brand");
   const body = list
     .map((a) => {
-      const stroke = a.accent ? ctx.svgPaint(brand, "stroke") : faint
-      const circle = `<circle cx="440" cy="225" r="${a.r}" fill="none" ${stroke} stroke-width="${a.accent ? 3 : 1.25}" stroke-linecap="round" stroke-dasharray="${a.dash}" transform="rotate(${a.rotate} 440 225)"/>`
-      return a.end
-        ? `${circle}<circle cx="${a.end[0]}" cy="${a.end[1]}" r="7" ${ctx.svgPaint(brand)}/>`
-        : circle
+      const stroke = a.accent ? ctx.svgPaint(brand, "stroke") : faint;
+      const circle = `<circle cx="440" cy="225" r="${a.r}" fill="none" ${stroke} stroke-width="${a.accent ? 3 : 1.25}" stroke-linecap="round" stroke-dasharray="${a.dash}" transform="rotate(${a.rotate} 440 225)"/>`;
+      return a.end ? `${circle}<circle cx="${a.end[0]}" cy="${a.end[1]}" r="7" ${ctx.svgPaint(brand)}/>` : circle;
     })
-    .join("\n")
-  return `<defs><clipPath id="ring-box"><rect x="0" y="0" width="520" height="440"/></clipPath></defs><g transform="translate(${round(x)} ${round(y)}) scale(${round(k)})"><g clip-path="url(#ring-box)">${body}</g></g>`
+    .join("\n");
+  return `<defs><clipPath id="ring-box"><rect x="0" y="0" width="520" height="440"/></clipPath></defs><g transform="translate(${round(x)} ${round(y)}) scale(${round(k)})"><g clip-path="url(#ring-box)">${body}</g></g>`;
 }
 
-function cover(
-  ctx: Ctx,
-  page: Page,
-  c: NonNullable<SignedCard["cover"]>,
-  W: number,
-  H: number,
-): string {
-  const {
-    center,
-    zoom,
-    y: yAlign,
-    soft,
-    sharp,
-    blur,
-    fadeFrom,
-    fadeTo,
-    veil,
-  } = { ...coverLook, ...c.look }
-  const href = `data:${c.mime};base64,${Buffer.from(c.data).toString("base64")}`
-  const h = H * zoom
-  const w = h * signed.cover.aspect
-  const x = W * center - w / 2
-  const y = (H - h) * yAlign
+function cover(ctx: Ctx, page: Page, c: NonNullable<SignedCard["cover"]>, W: number, H: number): string {
+  const { center, zoom, y: yAlign, soft, sharp, blur, fadeFrom, fadeTo, veil } = { ...coverLook, ...c.look };
+  const href = `data:${c.mime};base64,${Buffer.from(c.data).toString("base64")}`;
+  const h = H * zoom;
+  const w = h * signed.cover.aspect;
+  const x = W * center - w / 2;
+  const y = (H - h) * yAlign;
   const at = (grow: number) =>
-    `x="${round(x - grow * signed.cover.aspect)}" y="${round(y - grow)}" width="${round(w + 2 * grow * signed.cover.aspect)}" height="${round(h + 2 * grow)}" preserveAspectRatio="xMidYMid slice"`
+    `x="${round(x - grow * signed.cover.aspect)}" y="${round(y - grow)}" width="${round(w + 2 * grow * signed.cover.aspect)}" height="${round(h + 2 * grow)}" preserveAspectRatio="xMidYMid slice"`;
   const ramp = (id: string, x1: number, x2: number, from: number, to: number) =>
-    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${round(x1)}" y1="0" x2="${round(Math.max(x2, x1 + 1))}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="${from}"/><stop offset="1" stop-color="#fff" stop-opacity="${to}"/></linearGradient>`
+    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${round(x1)}" y1="0" x2="${round(Math.max(x2, x1 + 1))}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="${from}"/><stop offset="1" stop-color="#fff" stop-opacity="${to}"/></linearGradient>`;
   const mask = (id: string, fill: string) =>
-    `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${fill})"/></mask>`
-  const hex = svgHex(ctx, ctx.color(page, "background"))
-  const dimEnd = Math.max(sharp, soft + 0.001)
+    `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${fill})"/></mask>`;
+  const hex = svgHex(ctx, ctx.color(page, "background"));
+  const dimEnd = Math.max(sharp, soft + 0.001);
   return [
     `<defs>`,
     `<filter id="soften" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${blur}"/></filter>`,
@@ -179,148 +151,202 @@ function cover(
     `<image href="${href}" ${at(0)} mask="url(#focus)"/>`,
     `</g>`,
     `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#dim)"/>`,
-  ].join("\n")
+  ].join("\n");
 }
 
-type LineStyle = { size: number; weight: number; tracking: number; token: string; accentTail?: boolean }
+type LineStyle = { size: number; weight: number; tracking: number; token: string; accentTail?: boolean };
 
-function line(ctx: Ctx, page: Page, str: string, at: { x: number; y: number }, { size, weight, tracking, token, accentTail = false }: LineStyle): string {
-  const { x, y } = at
-  const ink = measure(ctx, str, { size, weight, tracking })
-  const paint = ctx.svgPaint(ctx.color(page, token))
-  const split = accentTail ? str.lastIndexOf(" ") : -1
+function line(
+  ctx: Ctx,
+  page: Page,
+  str: string,
+  at: { x: number; y: number },
+  { size, weight, tracking, token, accentTail = false }: LineStyle,
+): string {
+  const { x, y } = at;
+  const ink = measure(ctx, str, { size, weight, tracking });
+  const paint = ctx.svgPaint(ctx.color(page, token));
+  const split = accentTail ? str.lastIndexOf(" ") : -1;
   const content =
     split === -1
       ? esc(str)
-      : `${esc(str.slice(0, split + 1))}<tspan ${ctx.svgPaint(ctx.color(page, "brand"))}>${esc(str.slice(split + 1))}</tspan>`
-  return `<text x="${round(x - ink.left)}" y="${round(y)}" ${attrs(size, weight, tracking)} xml:space="preserve" ${paint}>${content}</text>`
+      : `${esc(str.slice(0, split + 1))}<tspan ${ctx.svgPaint(ctx.color(page, "brand"))}>${esc(str.slice(split + 1))}</tspan>`;
+  return `<text x="${round(x - ink.left)}" y="${round(y)}" ${attrs(size, weight, tracking)} xml:space="preserve" ${paint}>${content}</text>`;
 }
 
-function dateLines(ctx: Ctx, page: Page, card: SignedCard, layout: { W: number; pad: number; cornerSize: number }): string[] {
-  if (!card.date) return []
-  const { W, pad, cornerSize } = layout
-  const ink = measure(ctx, card.date, { size: cornerSize })
-  if (!card.cover) return [line(ctx, page, card.date, { x: W - pad - ink.width, y: pad - ink.top }, { size: cornerSize, weight: 400, tracking: 0, token: "muted-foreground" })]
-  const { x: px, y: py, fill, edge } = signed.pill
-  const h = -ink.top + 2 * py
-  const w = ink.width + 2 * px
-  const rect = `<rect x="${round(W - pad - w)}" y="${pad}" width="${round(w)}" height="${round(h)}" rx="${round(h / 2)}" ${ctx.svgPaint(withAlpha(ctx.color(page, "background"), fill))} ${ctx.svgPaint(withAlpha(ctx.color(page, "foreground"), edge), "stroke")} stroke-width="1"/>`
-  return [rect, line(ctx, page, card.date, { x: W - pad - px - ink.width, y: pad + py - ink.top }, { size: cornerSize, weight: 400, tracking: 0, token: "foreground" })]
+function dateLines(
+  ctx: Ctx,
+  page: Page,
+  card: SignedCard,
+  layout: { W: number; pad: number; cornerSize: number },
+): string[] {
+  if (!card.date) return [];
+  const { W, pad, cornerSize } = layout;
+  const ink = measure(ctx, card.date, { size: cornerSize });
+  if (!card.cover)
+    return [
+      line(
+        ctx,
+        page,
+        card.date,
+        { x: W - pad - ink.width, y: pad - ink.top },
+        { size: cornerSize, weight: 400, tracking: 0, token: "muted-foreground" },
+      ),
+    ];
+  const { x: px, y: py, fill, edge } = signed.pill;
+  const h = -ink.top + 2 * py;
+  const w = ink.width + 2 * px;
+  const rect = `<rect x="${round(W - pad - w)}" y="${pad}" width="${round(w)}" height="${round(h)}" rx="${round(h / 2)}" ${ctx.svgPaint(withAlpha(ctx.color(page, "background"), fill))} ${ctx.svgPaint(withAlpha(ctx.color(page, "foreground"), edge), "stroke")} stroke-width="1"/>`;
+  return [
+    rect,
+    line(
+      ctx,
+      page,
+      card.date,
+      { x: W - pad - px - ink.width, y: pad + py - ink.top },
+      { size: cornerSize, weight: 400, tracking: 0, token: "foreground" },
+    ),
+  ];
 }
 
 function columnWidth(card: SignedCard, inner: number): number {
-  if (card.cover) return inner * signed.cover.text
-  if (card.rings) return inner * signed.rings.text
-  return inner
+  if (card.cover) return inner * signed.cover.text;
+  if (card.rings) return inner * signed.rings.text;
+  return inner;
 }
 
 function titleSize(card: SignedCard): number {
-  const t = signed.title
-  if (card.cover) return t.cover
-  if (card.rings) return t.rings
-  if (card.lede) return t.lede
-  return t.plain
+  const t = signed.title;
+  if (card.cover) return t.cover;
+  if (card.rings) return t.rings;
+  if (card.lede) return t.lede;
+  return t.plain;
 }
 
 export function signedCardSvg(ctx: Ctx, page: Page, card: SignedCard): string {
-  const { width: W, height: H, site } = card
-  const { wordmarkSize, bylineScale, bylineGap, cornerSize, markSize } = signed
-  const pad = card.pad ?? signed.pad
-  const out: string[] = [background(ctx, page, W, H)]
-  const inner = W - 2 * pad
+  const { width: W, height: H, site } = card;
+  const { wordmarkSize, bylineScale, bylineGap, cornerSize, markSize } = signed;
+  const pad = card.pad ?? signed.pad;
+  const out: string[] = [background(ctx, page, W, H)];
+  const inner = W - 2 * pad;
 
-  if (card.cover) out.push(cover(ctx, page, card.cover, W, H))
+  if (card.cover) out.push(cover(ctx, page, card.cover, W, H));
   else if (card.rings) {
-    const box = signed.rings.box
-    out.push(rings(ctx, page, card.rings, { x: W - box, y: H / 2 - (440 * box) / 520 / 2, width: box }))
+    const box = signed.rings.box;
+    out.push(rings(ctx, page, card.rings, { x: W - box, y: H / 2 - (440 * box) / 520 / 2, width: box }));
   }
 
-  const name = wordmark(ctx, page, site.name, { size: wordmarkSize })
+  const name = wordmark(ctx, page, site.name, { size: wordmarkSize });
   const nameInk = measure(ctx, site.name, {
     size: wordmarkSize,
     weight: logoDefaults.weight,
     tracking: logoDefaults.tracking,
-  })
-  const topBaseline = pad - nameInk.top
-  out.push(name.svg(pad, topBaseline))
+  });
+  const topBaseline = pad - nameInk.top;
+  out.push(name.svg(pad, topBaseline));
   if (site.byline)
     out.push(
-      line(ctx, page, site.byline, { x: pad + name.width + bylineGap, y: topBaseline }, { size: wordmarkSize * bylineScale, weight: 400, tracking: 0, token: "muted-foreground" }),
-    )
+      line(
+        ctx,
+        page,
+        site.byline,
+        { x: pad + name.width + bylineGap, y: topBaseline },
+        { size: wordmarkSize * bylineScale, weight: 400, tracking: 0, token: "muted-foreground" },
+      ),
+    );
 
-  out.push(...dateLines(ctx, page, card, { W, pad, cornerSize }))
+  out.push(...dateLines(ctx, page, card, { W, pad, cornerSize }));
 
   out.push(
-    line(ctx, page, `${site.host}${card.path ?? ""}`, { x: pad, y: H - pad }, { size: cornerSize, weight: 400, tracking: 0, token: "muted-foreground" }),
-  )
+    line(
+      ctx,
+      page,
+      `${site.host}${card.path ?? ""}`,
+      { x: pad, y: H - pad },
+      { size: cornerSize, weight: 400, tracking: 0, token: "muted-foreground" },
+    ),
+  );
   out.push(
     `<g transform="translate(${W - pad - markSize} ${H - pad - markSize})">${mark(ctx, page, site.symbol, markSize)}</g>`,
-  )
+  );
 
-  const t = signed.title
-  const size = titleSize(card)
-  const column = columnWidth(card, inner)
-  const opts = { size, weight: t.weight, tracking: t.tracking }
-  const titleLines = balance(ctx, card.title, opts, Math.min(column, t.maxCh * ch(ctx, size)))
-  const lead = t.leading * size
-  const l = signed.lede
+  const t = signed.title;
+  const size = titleSize(card);
+  const column = columnWidth(card, inner);
+  const opts = { size, weight: t.weight, tracking: t.tracking };
+  const titleLines = balance(ctx, card.title, opts, Math.min(column, t.maxCh * ch(ctx, size)));
+  const lead = t.leading * size;
+  const l = signed.lede;
   const ledeLines = card.lede
     ? balance(ctx, card.lede, { size: l.size }, Math.min(column, l.maxCh * ch(ctx, l.size)))
-    : []
-  const ledeLead = l.leading * l.size
+    : [];
+  const ledeLead = l.leading * l.size;
 
-  const firstInk = measure(ctx, titleLines[0] ?? "", opts)
-  const lastTitleInk = measure(ctx, titleLines.at(-1) ?? "", opts)
+  const firstInk = measure(ctx, titleLines[0] ?? "", opts);
+  const lastTitleInk = measure(ctx, titleLines.at(-1) ?? "", opts);
   const ledeOffset =
-    (titleLines.length - 1) * lead +
-    (lead - size) / 2 +
-    size * 0.25 +
-    l.gap +
-    (ledeLead - l.size) / 2 +
-    l.size * 0.75
-  const lastLede = ledeLines.at(-1)
-  const lastLedeInk = lastLede ? measure(ctx, lastLede, { size: l.size }) : undefined
-  const inkTop = firstInk.top
+    (titleLines.length - 1) * lead + (lead - size) / 2 + size * 0.25 + l.gap + (ledeLead - l.size) / 2 + l.size * 0.75;
+  const lastLede = ledeLines.at(-1);
+  const lastLedeInk = lastLede ? measure(ctx, lastLede, { size: l.size }) : undefined;
+  const inkTop = firstInk.top;
   const inkBottom = lastLedeInk
     ? ledeOffset + (ledeLines.length - 1) * ledeLead + lastLedeInk.bottom
-    : (titleLines.length - 1) * lead + lastTitleInk.bottom
-  const bandTop = topBaseline
-  const bandBottom = H - pad - markSize
-  const baseline = (bandTop + bandBottom) / 2 - (inkTop + inkBottom) / 2
+    : (titleLines.length - 1) * lead + lastTitleInk.bottom;
+  const bandTop = topBaseline;
+  const bandBottom = H - pad - markSize;
+  const baseline = (bandTop + bandBottom) / 2 - (inkTop + inkBottom) / 2;
 
   titleLines.forEach((str, i) =>
     out.push(
-      line(ctx, page, str, { x: pad, y: baseline + i * lead }, { size, weight: t.weight, tracking: t.tracking, token: "foreground", accentTail: card.accent && i === titleLines.length - 1 }),
+      line(
+        ctx,
+        page,
+        str,
+        { x: pad, y: baseline + i * lead },
+        {
+          size,
+          weight: t.weight,
+          tracking: t.tracking,
+          token: "foreground",
+          accentTail: card.accent && i === titleLines.length - 1,
+        },
+      ),
     ),
-  )
+  );
   ledeLines.forEach((str, i) =>
     out.push(
-      line(ctx, page, str, { x: pad, y: baseline + ledeOffset + i * ledeLead }, { size: l.size, weight: 400, tracking: 0, token: "muted-foreground" }),
+      line(
+        ctx,
+        page,
+        str,
+        { x: pad, y: baseline + ledeOffset + i * ledeLead },
+        { size: l.size, weight: 400, tracking: 0, token: "muted-foreground" },
+      ),
     ),
-  )
+  );
 
-  return out.join("\n")
+  return out.join("\n");
 }
 
 export type SignedSiteInput = {
-  url: string
-  name: string
-  wordmark?: string
-  maker?: string | false
-}
+  url: string;
+  name: string;
+  wordmark?: string;
+  maker?: string | false;
+};
 
 export function signedSite(site: SignedSiteInput, symbol: string): SignedCard["site"] {
-  const host = new URL(site.url).host
-  const name = site.wordmark ?? site.name
-  return site.maker ? { name, byline: site.maker, symbol, host } : { name, symbol, host }
+  const host = new URL(site.url).host;
+  const name = site.wordmark ?? site.name;
+  return site.maker ? { name, byline: site.maker, symbol, host } : { name, symbol, host };
 }
 
 export function signedPath(url: string, site: Pick<SignedSiteInput, "url">): string {
-  const page = new URL(url, site.url)
-  const path = page.pathname.replace(/\/+$/, "")
-  return path === "" || path === "/" ? "" : path
+  const page = new URL(url, site.url);
+  const path = page.pathname.replace(/\/+$/, "");
+  return path === "" || path === "/" ? "" : path;
 }
 
 export function signedCard(ctx: Ctx, page: Page, card: SignedCard): Buffer {
-  return png(ctx, card.width, card.height, signedCardSvg(ctx, page, card))
+  return png(ctx, card.width, card.height, signedCardSvg(ctx, page, card));
 }

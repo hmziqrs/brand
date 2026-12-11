@@ -15,63 +15,70 @@ const { createRawSnippet } = await import(req.resolve("svelte"));
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();
 
 const ALIASES: [RegExp, string][] = [
-	[/^\$brand\//, `${lib}/`],
-	[/^\$lib\//, `${lib}/`],
+  [/^\$brand\//, `${lib}/`],
+  [/^\$lib\//, `${lib}/`],
 ];
 
 function candidates(base: string): string[] {
-	const out = [base];
-	if (base.endsWith(".js")) out.push(base.slice(0, -3) + ".ts", base.slice(0, -3) + ".svelte.ts");
-	for (const ext of [".ts", ".svelte", ".svelte.ts", ".js"]) out.push(base + ext);
-	for (const index of ["index.ts", "index.svelte", "index.js"]) out.push(join(base, index));
-	return out;
+  const out = [base];
+  if (base.endsWith(".js")) out.push(base.slice(0, -3) + ".ts", base.slice(0, -3) + ".svelte.ts");
+  for (const ext of [".ts", ".svelte", ".svelte.ts", ".js"]) out.push(base + ext);
+  for (const index of ["index.ts", "index.svelte", "index.js"]) out.push(join(base, index));
+  return out;
 }
 
 function resolveAlias(spec: string): string | undefined {
-	for (const [pattern, dir] of ALIASES) {
-		if (!pattern.test(spec)) continue;
-		const base = resolve(dir, spec.replace(pattern, ""));
-		const hit = candidates(base).find(isFile);
-		if (!hit) throw new Error(`alias ${spec} -> no file for ${base}`);
-		return hit;
-	}
-	return undefined;
+  for (const [pattern, dir] of ALIASES) {
+    if (!pattern.test(spec)) continue;
+    const base = resolve(dir, spec.replace(pattern, ""));
+    const hit = candidates(base).find(isFile);
+    if (!hit) throw new Error(`alias ${spec} -> no file for ${base}`);
+    return hit;
+  }
+  return undefined;
 }
 
 const runesFor = (filename: string) => (filename.split(/[/\\]/).includes("node_modules") ? undefined : true);
 
 Bun.plugin({
-	name: "markup-svelte-ssr",
-	setup(build) {
-		build.onResolve({ filter: /^\$(brand|lib)\// }, ({ path }) => {
-			const hit = resolveAlias(path);
-			if (!hit) throw new Error(`cannot resolve ${path}`);
-			return { path: hit };
-		});
+  name: "markup-svelte-ssr",
+  setup(build) {
+    build.onResolve({ filter: /^\$(brand|lib)\// }, ({ path }) => {
+      const hit = resolveAlias(path);
+      if (!hit) throw new Error(`cannot resolve ${path}`);
+      return { path: hit };
+    });
 
-		build.onLoad({ filter: /\.svelte\.(ts|js)$/ }, async ({ path }) => {
-			let source = await Bun.file(path).text();
-			if (path.endsWith(".ts")) source = new Bun.Transpiler({ loader: "ts" }).transformSync(source);
-			const { js } = compileModule(source, { generate: "server", filename: path });
-			return { contents: js.code, loader: "js" };
-		});
+    build.onLoad({ filter: /\.svelte\.(ts|js)$/ }, async ({ path }) => {
+      let source = await Bun.file(path).text();
+      if (path.endsWith(".ts")) source = new Bun.Transpiler({ loader: "ts" }).transformSync(source);
+      const { js } = compileModule(source, { generate: "server", filename: path });
+      return { contents: js.code, loader: "js" };
+    });
 
-		build.onLoad({ filter: /\.svelte$/ }, async ({ path }) => {
-			const source = await Bun.file(path).text();
-			const { js } = compile(source, { generate: "server", filename: path, dev: false, runes: runesFor(path) });
-			return { contents: js.code, loader: "js" };
-		});
-	},
+    build.onLoad({ filter: /\.svelte$/ }, async ({ path }) => {
+      const source = await Bun.file(path).text();
+      const { js } = compile(source, { generate: "server", filename: path, dev: false, runes: runesFor(path) });
+      return { contents: js.code, loader: "js" };
+    });
+  },
 });
 
 const { setBrandSite } = await import(join(lib, "site.ts"));
 setBrandSite((await import(join(root, "boilerplates/astro-app/src/site.ts"))).default);
 
-export async function renderSvelte(file: string, props: Record<string, unknown>, slots: Record<string, string> = {}): Promise<string> {
-	const mod = await import(resolve(file));
-	const snippets = Object.fromEntries(
-		Object.entries(slots).map(([name, html]) => [name === "default" ? "children" : name, createRawSnippet(() => ({ render: () => html }))]),
-	);
-	const { head, body } = render(mod.default, { props: { ...props, ...snippets } }) as { head: string; body: string };
-	return head + body;
+export async function renderSvelte(
+  file: string,
+  props: Record<string, unknown>,
+  slots: Record<string, string> = {},
+): Promise<string> {
+  const mod = await import(resolve(file));
+  const snippets = Object.fromEntries(
+    Object.entries(slots).map(([name, html]) => [
+      name === "default" ? "children" : name,
+      createRawSnippet(() => ({ render: () => html })),
+    ]),
+  );
+  const { head, body } = render(mod.default, { props: { ...props, ...snippets } }) as { head: string; body: string };
+  return head + body;
 }

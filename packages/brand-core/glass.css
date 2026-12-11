@@ -26,10 +26,20 @@
     z-index: -1;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(160deg, var(--glass-shine), transparent 32%, transparent 68%, color-mix(in oklab, var(--glass-shine) 50%, transparent));
-    -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    background: linear-gradient(
+      160deg,
+      var(--glass-shine),
+      transparent 32%,
+      transparent 68%,
+      color-mix(in oklab, var(--glass-shine) 50%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
     -webkit-mask-composite: xor;
-    mask: linear-gradient(white 0 0) content-box exclude, linear-gradient(white 0 0);
+    mask:
+      linear-gradient(white 0 0) content-box exclude,
+      linear-gradient(white 0 0);
     pointer-events: none;
   }
 

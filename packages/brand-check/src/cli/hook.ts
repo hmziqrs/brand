@@ -27,12 +27,14 @@ Exit 2 with findings on stderr when an edited file breaks a rule. Exit 0 when cl
 
 type Json = Record<string, unknown>;
 
-const isRecord = (value: unknown): value is Json => typeof value === "object" && value !== null && !Array.isArray(value);
+const isRecord = (value: unknown): value is Json =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
 const sourceFile = /\.(?:tsx?|css|astro|svelte)$/;
 const lintFile = /\.(?:[cm]?[jt]sx?|svelte|astro)$/;
 const commentFile = /\.(?:[cm]?[jt]sx?|css|astro|svelte|html)$/;
 
-const under = (parent: string, child: string): boolean => child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
+const under = (parent: string, child: string): boolean =>
+  child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
 
 function fileOf(edit: unknown): string | undefined {
   if (typeof edit === "string") return edit;
@@ -81,7 +83,11 @@ async function oxlint(file: string, cwd: string): Promise<string | null> {
   if (typeof setup === "string") return `oxlint failed on ${file}:\n${setup}`;
   let result: SpawnSyncReturns<string>;
   try {
-    result = spawnSync(bin, setup.args, { cwd, encoding: "utf8", shell: process.platform === "win32" && bin.endsWith(".cmd") });
+    result = spawnSync(bin, setup.args, {
+      cwd,
+      encoding: "utf8",
+      shell: process.platform === "win32" && bin.endsWith(".cmd"),
+    });
   } finally {
     setup.cleanup();
   }
@@ -135,7 +141,8 @@ async function checkFile(file: string, since: string | undefined): Promise<Repor
         if (rules.length === 0) return Promise.resolve<Finding[]>([]);
         if (rules.includes("classes")) {
           const missing = missingStylesheet(scope.stylesheet);
-          if (missing !== undefined) throw new ConfigError(scope.config, `scope "${scope.name}" stylesheet does not exist: ${missing}`);
+          if (missing !== undefined)
+            throw new ConfigError(scope.config, `scope "${scope.name}" stylesheet does not exist: ${missing}`);
         }
         return checkSource([file], {
           rules,
@@ -172,7 +179,8 @@ function report(reports: readonly Report[]): number {
     const shown = rel !== "" && !rel.startsWith("..") ? rel : item.file;
     if (item.oxlint !== undefined) console.error(item.oxlint);
     console.error(`Brand check failed on ${shown} (fix these; hmziq-brand check reports them too):`);
-    for (const finding of findings) console.error(`  ${finding.line ?? 0}  ${finding.rule}  ${finding.snippet}  (${finding.message})`);
+    for (const finding of findings)
+      console.error(`  ${finding.line ?? 0}  ${finding.rule}  ${finding.snippet}  (${finding.message})`);
   }
   return failed ? 2 : 0;
 }
@@ -191,7 +199,9 @@ export async function runHook(argv: string[], cwd: string): Promise<number> {
   }
   let files: string[];
   try {
-    files = parsed.values.file?.length ? parsed.values.file.map((file) => resolve(cwd, file)) : stdinFiles(readFileSync(0, "utf8"), cwd);
+    files = parsed.values.file?.length
+      ? parsed.values.file.map((file) => resolve(cwd, file))
+      : stdinFiles(readFileSync(0, "utf8"), cwd);
   } catch (error) {
     console.error(`hmziq-brand hook: ${error instanceof Error ? error.message : String(error)}\n${hookUsage}`);
     return 2;

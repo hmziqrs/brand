@@ -1,7 +1,8 @@
 import { changeSegments, shortLine, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
 import { fill } from "@hmziqrs/brand-core/strings";
 
-const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escape = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const safeHref = (href: string | undefined): string => {
   const value = (href ?? "").trim();
   if (!value) return "";
@@ -43,18 +44,22 @@ export function paintNotes(notes: HTMLElement) {
   toggle.querySelector("[data-icon='up']")?.toggleAttribute("hidden", !open);
   const n = notes.querySelectorAll("[data-change]:not([hidden])").length;
   const label = toggle.querySelector("[data-label]");
-  if (label) label.textContent = open ? (toggle.dataset.hide ?? "") : fill(toggle.dataset.show ?? "", { count: n, s: n === 1 ? "" : "s" });
+  if (label)
+    label.textContent = open
+      ? (toggle.dataset.hide ?? "")
+      : fill(toggle.dataset.show ?? "", { count: n, s: n === 1 ? "" : "s" });
 }
 
 export function setSpot(root: HTMLElement, spot: string | null) {
   if ((root.dataset.spot ?? null) === spot) return;
   if (spot) root.dataset.spot = spot;
   else delete root.dataset.spot;
-  for (const el of root.querySelectorAll<HTMLElement>("[data-spot]")) el.toggleAttribute("data-lit", el.dataset.spot === spot);
+  for (const el of root.querySelectorAll<HTMLElement>("[data-spot]"))
+    el.toggleAttribute("data-lit", el.dataset.spot === spot);
   root.dispatchEvent(new CustomEvent("spot-change", { detail: { spot }, bubbles: true }));
 }
 
-type ReleaseFilter = { raw: string; q: string; kind: string; allKinds: string; keep: number; searching: boolean }
+type ReleaseFilter = { raw: string; q: string; kind: string; allKinds: string; keep: number; searching: boolean };
 
 function readReleaseFilter(root: HTMLElement): ReleaseFilter {
   const raw = root.querySelector<HTMLInputElement>("[data-release-search] input")?.value ?? "";
@@ -66,7 +71,10 @@ function readReleaseFilter(root: HTMLElement): ReleaseFilter {
   return { raw, q, kind, allKinds, keep, searching: q.length > 0 };
 }
 
-function filterItem(item: HTMLElement, { q, kind, allKinds }: ReleaseFilter): { counts: Record<string, number>; total: number } {
+function filterItem(
+  item: HTMLElement,
+  { q, kind, allKinds }: ReleaseFilter,
+): { counts: Record<string, number>; total: number } {
   const counts: Record<string, number> = {};
   for (const group of item.querySelectorAll<HTMLElement>("[data-group]")) {
     const groupKind = group.dataset.group ?? "";
@@ -109,7 +117,9 @@ function updateEmpty(root: HTMLElement, shown: number, filter: ReleaseFilter) {
   const words = empty.querySelector("[data-q]");
   if (words) words.textContent = filter.raw;
   const where = empty.querySelector("[data-in]");
-  if (where) where.textContent = filter.kind !== filter.allKinds ? ` ${fill(empty.dataset.inWords ?? "", { kind: filter.kind })}` : "";
+  if (where)
+    where.textContent =
+      filter.kind !== filter.allKinds ? ` ${fill(empty.dataset.inWords ?? "", { kind: filter.kind })}` : "";
 }
 
 function updateOpenAll(root: HTMLElement, folded: HTMLElement[]) {
@@ -119,7 +129,8 @@ function updateOpenAll(root: HTMLElement, folded: HTMLElement[]) {
   all.hidden = folded.length === 0;
   all.setAttribute("aria-pressed", String(allOpen));
   const label = all.querySelector("[data-label]");
-  if (label) label.textContent = allOpen ? (all.dataset.fold ?? "") : fill(all.dataset.open ?? "", { count: folded.length });
+  if (label)
+    label.textContent = allOpen ? (all.dataset.fold ?? "") : fill(all.dataset.open ?? "", { count: folded.length });
 }
 
 export function applyReleases(root: HTMLElement) {
@@ -138,7 +149,10 @@ export function applyReleases(root: HTMLElement) {
     last = item;
     prepareNotes(item, fold, folded);
     item.toggleAttribute("data-folded", fold);
-    item.toggleAttribute("data-shut", fold && !item.querySelector("[data-slot='release-notes']")?.hasAttribute("data-open"));
+    item.toggleAttribute(
+      "data-shut",
+      fold && !item.querySelector("[data-slot='release-notes']")?.hasAttribute("data-open"),
+    );
     for (const picture of item.querySelectorAll<HTMLElement>("[data-release-picture]")) picture.hidden = fold;
   }
   last?.setAttribute("data-last", "");
@@ -169,7 +183,8 @@ let wired = false;
 export function wireReleases() {
   if (wired) return;
   wired = true;
-  const rootOf = (el: EventTarget | null) => (el instanceof Element ? el.closest<HTMLElement>("[data-releases]") : null);
+  const rootOf = (el: EventTarget | null) =>
+    el instanceof Element ? el.closest<HTMLElement>("[data-releases]") : null;
 
   document.addEventListener("input", (event) => {
     const root = rootOf(event.target);
@@ -177,7 +192,8 @@ export function wireReleases() {
   });
   document.addEventListener("topic-change", (event) => {
     const root = rootOf(event.target);
-    if (root && event.target instanceof Element && event.target.closest("[data-slot='release-filters']")) applyReleases(root);
+    if (root && event.target instanceof Element && event.target.closest("[data-slot='release-filters']"))
+      applyReleases(root);
   });
   document.addEventListener("release-toggle", (event) => {
     const root = rootOf(event.target);

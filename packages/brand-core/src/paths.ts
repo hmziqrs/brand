@@ -43,6 +43,7 @@ export function absoluteUrl(origin: string | URL, pathOrUrl: string): string {
   if (/^[a-z][a-z\d+.-]*:/i.test(pathOrUrl)) return pathOrUrl;
   const root = new URL(origin);
   if (pathOrUrl.startsWith("//")) return `${root.protocol}${pathOrUrl}`;
-  const path = pathOrUrl.startsWith("/") || pathOrUrl.startsWith("?") || pathOrUrl.startsWith("#") ? pathOrUrl : `/${pathOrUrl}`;
+  const path =
+    pathOrUrl.startsWith("/") || pathOrUrl.startsWith("?") || pathOrUrl.startsWith("#") ? pathOrUrl : `/${pathOrUrl}`;
   return new URL(path, root.origin).href;
 }

@@ -1,4 +1,4 @@
-import { color, readTheme, resolve, type Color, type Mode } from "./color.ts"
+import { color, readTheme, resolve, type Color, type Mode } from "./color.ts";
 
 export const paletteTokens = [
   "--background",
@@ -70,27 +70,27 @@ export const paletteTokens = [
   "--line",
   "--band-brand-muted",
   "--band-orange-muted",
-] as const
+] as const;
 
-export type PaletteToken = (typeof paletteTokens)[number]
+export type PaletteToken = (typeof paletteTokens)[number];
 
-export type PaletteGap = { mode: Mode; tokens: PaletteToken[] }
+export type PaletteGap = { mode: Mode; tokens: PaletteToken[] };
 
 export function paletteGaps(css: string): PaletteGap[] {
-  const theme = readTheme(css)
+  const theme = readTheme(css);
   return (["light", "dark"] as const)
     .map((mode) => ({ mode, tokens: paletteTokens.filter((token) => theme[mode][token] === undefined) }))
-    .filter((gap) => gap.tokens.length > 0)
+    .filter((gap) => gap.tokens.length > 0);
 }
 
 export function isPaletteToken(name: string): name is PaletteToken {
-  return (paletteTokens as readonly string[]).includes(name)
+  return (paletteTokens as readonly string[]).includes(name);
 }
 
 export function themeToken(css: string, token: PaletteToken, mode: Mode = "dark"): string {
-  return resolve(readTheme(css)[mode], token)
+  return resolve(readTheme(css)[mode], token);
 }
 
 export function themeColor(css: string, token: PaletteToken, mode: Mode = "dark"): Color {
-  return color(readTheme(css)[mode], token)
+  return color(readTheme(css)[mode], token);
 }

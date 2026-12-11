@@ -1,130 +1,132 @@
 export interface KitStrings {
   nav: {
-    main: string
-    menu: string
-    more: string
-    closeAnnouncement: string
-    github: string
-    skip: string
-  }
+    main: string;
+    menu: string;
+    more: string;
+    closeAnnouncement: string;
+    github: string;
+    skip: string;
+  };
   theme: {
-    toggle: string
-    toLight: string
-    toDark: string
-  }
+    toggle: string;
+    toLight: string;
+    toDark: string;
+  };
   footer: {
-    columns: string
-    socials: string
-    family: string
-    follow: string
-    rss: string
-  }
+    columns: string;
+    socials: string;
+    family: string;
+    follow: string;
+    rss: string;
+  };
   newsletter: {
-    label: string
-    placeholder: string
-    submit: string
-    invalid: string
-    captcha: string
-    sending: string
-    done: string
-    busy: string
-    failed: string
-    offline: string
-    title: string
-    rss: string
-  }
+    label: string;
+    placeholder: string;
+    submit: string;
+    invalid: string;
+    captcha: string;
+    sending: string;
+    done: string;
+    busy: string;
+    failed: string;
+    offline: string;
+    title: string;
+    rss: string;
+  };
   consent: {
-    title: string
-    lede: string
-    policy: string
-    essential: string
-    essentialNote: string
-    essentialLabel: string
-    decline: string
-    accept: string
-    choose: string
-    save: string
-    back: string
-    analytics: string
-    analyticsNote: string
-  }
+    title: string;
+    lede: string;
+    policy: string;
+    essential: string;
+    essentialNote: string;
+    essentialLabel: string;
+    decline: string;
+    accept: string;
+    choose: string;
+    save: string;
+    back: string;
+    analytics: string;
+    analyticsNote: string;
+  };
   post: {
-    contents: string
-    related: string
-    writtenBy: string
-    authorOn: string
-    read: string
-    empty: string
-  }
+    contents: string;
+    related: string;
+    writtenBy: string;
+    authorOn: string;
+    read: string;
+    empty: string;
+  };
   share: {
-    label: string
-    more: string
-    on: string
-    copy: string
-    sentence: string
-    or: string
-  }
+    label: string;
+    more: string;
+    on: string;
+    copy: string;
+    sentence: string;
+    or: string;
+  };
   topics: {
-    all: string
-    empty: string
-    search: string
-    startHere: string
-    latest: string
-    furtherBack: string
-    furtherBackHint: string
-    shelf: string
-    shelfLede: string
-    showing: string
-    post: string
-    posts: string
-    minutes: string
-    latestTitle: string
-  }
+    all: string;
+    empty: string;
+    search: string;
+    startHere: string;
+    latest: string;
+    furtherBack: string;
+    furtherBackHint: string;
+    shelf: string;
+    shelfLede: string;
+    showing: string;
+    post: string;
+    posts: string;
+    minutes: string;
+    latestTitle: string;
+  };
   legal: {
-    updated: string
-    contents: string
-    summary: string
-    questions: string
-    documents: string
-    kind: string
-    history: string
-  }
+    updated: string;
+    contents: string;
+    summary: string;
+    questions: string;
+    documents: string;
+    kind: string;
+    history: string;
+  };
   notFound: {
-    next: string
-  }
+    next: string;
+  };
   changelog: {
-    search: string
-    openOlder: string
-    empty: string
-    latest: string
-    latestRelease: string
-    hide: string
-    showAll: string
-    kinds: string
-    fold: string
-    in: string
-  }
+    search: string;
+    openOlder: string;
+    empty: string;
+    latest: string;
+    latestRelease: string;
+    hide: string;
+    showAll: string;
+    kinds: string;
+    fold: string;
+    in: string;
+  };
   faq: {
-    search: string
-    reviewed: string
-    topics: string
-    empty: string
-    emptyEnd: string
-  }
+    search: string;
+    reviewed: string;
+    topics: string;
+    empty: string;
+    emptyEnd: string;
+  };
   code: {
-    versions: string
-    copy: string
-    copied: string
-  }
+    versions: string;
+    copy: string;
+    copied: string;
+  };
   docs: {
-    pages: string
-    edit: string
-    github: string
-  }
-  back: string
+    pages: string;
+    edit: string;
+    github: string;
+  };
+  back: string;
 }
 
-export type DeepPartial<T> = { [K in keyof T]?: T[K] extends string ? string : T[K] extends object ? DeepPartial<T[K]> : T[K] }
+export type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends string ? string : T[K] extends object ? DeepPartial<T[K]> : T[K];
+};
 
 export const kitStrings: KitStrings = {
   nav: {
@@ -236,26 +238,29 @@ export const kitStrings: KitStrings = {
   code: { versions: "Versions", copy: "Copy", copied: "Copied" },
   docs: { pages: "Docs pages", edit: "Edit this page on GitHub", github: "{product} on GitHub" },
   back: "Back",
-}
+};
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype
+  typeof value === "object" &&
+  value !== null &&
+  !Array.isArray(value) &&
+  Object.getPrototypeOf(value) === Object.prototype;
 
 export function deepMerge<T>(base: T, over: unknown): T {
-  if (over === undefined) return base
-  if (!isPlainObject(base) || !isPlainObject(over)) return over as T
-  const out: Record<string, unknown> = { ...base }
+  if (over === undefined) return base;
+  if (!isPlainObject(base) || !isPlainObject(over)) return over as T;
+  const out: Record<string, unknown> = { ...base };
   for (const [key, value] of Object.entries(over)) {
-    if (value === undefined) continue
-    out[key] = key in out ? deepMerge(out[key], value) : value
+    if (value === undefined) continue;
+    out[key] = key in out ? deepMerge(out[key], value) : value;
   }
-  return out as T
+  return out as T;
 }
 
 export function resolveStrings(...overrides: (DeepPartial<KitStrings> | undefined)[]): KitStrings {
-  return overrides.reduce<KitStrings>((acc, over) => deepMerge(acc, over), kitStrings)
+  return overrides.reduce<KitStrings>((acc, over) => deepMerge(acc, over), kitStrings);
 }
 
 export function fill(template: string, values: Readonly<Record<string, string | number>>): string {
-  return template.replace(/\{(\w+)\}/g, (hole, key: string) => (key in values ? String(values[key]) : hole))
+  return template.replace(/\{(\w+)\}/g, (hole, key: string) => (key in values ? String(values[key]) : hole));
 }

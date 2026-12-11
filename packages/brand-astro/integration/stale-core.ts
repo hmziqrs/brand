@@ -33,7 +33,10 @@ export function staleCore(): { file: string } | { missing: true } | null {
 export function guardStaleCore({ command, logger }: { command: string; logger: AstroIntegrationLogger }) {
   const stale = staleCore();
   if (!stale) return;
-  const what = "missing" in stale ? "@hmziqrs/brand-core has no dist/ build" : `@hmziqrs/brand-core/${stale.file} changed after core was built`;
+  const what =
+    "missing" in stale
+      ? "@hmziqrs/brand-core has no dist/ build"
+      : `@hmziqrs/brand-core/${stale.file} changed after core was built`;
   const fix = "Run `bun run --filter @hmziqrs/brand-core build` (or `bun install`, which builds it).";
   if (command === "build") throw new Error(`${what}. ${fix}`);
   logger.warn(`${what}, so the site runs the old build. ${fix}`);

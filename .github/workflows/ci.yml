@@ -60,6 +60,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           save-cache: "true"
+      - run: bun run check:fmt
       - run: bun run lint
       - run: bun run test
       - run: bun run check:parity

@@ -36,8 +36,7 @@ export function resolveFrom(specifier: string, root: string): string | null {
   for (const base of [join(root, "package.json"), join(kitRoot, "package.json")]) {
     try {
       return createRequire(base).resolve(specifier);
-    } catch {
-    }
+    } catch {}
   }
   return null;
 }

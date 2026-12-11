@@ -74,4 +74,3 @@ export interface PackageJson {
 }
 
 export type ExportTarget = string | { default?: string; import?: string; types?: string } | null;
-

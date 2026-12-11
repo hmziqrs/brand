@@ -66,7 +66,9 @@ for (const file of walkFiles(root)) {
   else writeFileSync(file, next);
 }
 
-console.log(`${dry ? "Would rewrite" : "Rewrote"} ${rewritten} specifiers in ${filesChanged} files under ${rel(repo, root) || "."} (to ${to}/).`);
+console.log(
+  `${dry ? "Would rewrite" : "Rewrote"} ${rewritten} specifiers in ${filesChanged} files under ${rel(repo, root) || "."} (to ${to}/).`,
+);
 if (notImports.length) {
   console.log(`Rewritten outside an import statement (strings, code samples), check by hand:`);
   for (const line of notImports) console.log(`  ${line}`);

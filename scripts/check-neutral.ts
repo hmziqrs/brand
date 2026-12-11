@@ -1,16 +1,16 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
-import { basename, extname, join, relative } from "node:path"
-import { CREDIT_LABEL, KIT_URL } from "../packages/brand-core/src/credit.ts"
-import { neutral } from "../brand.config.ts"
-import { freshSite, root, walk } from "./fresh-site-lib.ts"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { basename, extname, join, relative } from "node:path";
+import { CREDIT_LABEL, KIT_URL } from "../packages/brand-core/src/credit.ts";
+import { neutral } from "../brand.config.ts";
+import { freshSite, root, walk } from "./fresh-site-lib.ts";
 
-const args = process.argv.slice(2)
-const keep = args.includes("--keep")
-const sourceOnly = args.includes("--source")
-const selfTestOnly = args.includes("--self-test")
-const started = performance.now()
+const args = process.argv.slice(2);
+const keep = args.includes("--keep");
+const sourceOnly = args.includes("--source");
+const selfTestOnly = args.includes("--self-test");
+const started = performance.now();
 
-export type Hit = { line: number; match: string; text: string }
+export type Hit = { line: number; match: string; text: string };
 
 const PATTERNS: RegExp[] = [
   /hmziq/gi,
@@ -24,8 +24,8 @@ const PATTERNS: RegExp[] = [
   /torii\.tools/gi,
   /nutter\.tools/gi,
   /vibekit/gi,
-]
-const SYMBOL = /(?<=["'`>])Hq(?=["'`<])/g
+];
+const SYMBOL = /(?<=["'`>])Hq(?=["'`<])/g;
 
 function sanitize(line: string): string {
   return line
@@ -33,29 +33,46 @@ function sanitize(line: string): string {
     .replace(/[A-Za-z0-9+/]{80,}={0,2}/g, " ")
     .replace(/@hmziq(?:rs)?\\?\/[^\s"'`)\],;]*/g, " ")
     .replace(/virtual:hmziq\/[\w-]+/g, " ")
-    .replace(/\bhmziq:[\w:-]+/g, " ")
+    .replace(/\bhmziq:[\w:-]+/g, " ");
 }
 
 export function scanText(text: string): Hit[] {
-  const hits: Hit[] = []
-  const lines = text.split("\n")
+  const hits: Hit[] = [];
+  const lines = text.split("\n");
   for (const [i, raw] of lines.entries()) {
-    const line = sanitize(raw)
+    const line = sanitize(raw);
     for (const pattern of [...PATTERNS, SYMBOL]) {
       for (const match of line.matchAll(pattern)) {
-        const at = match.index ?? 0
-        const snippet = line.length <= 160 ? line.trim() : `…${line.slice(Math.max(0, at - 70), at + 70).trim()}…`
-        hits.push({ line: i + 1, match: match[0], text: snippet })
+        const at = match.index ?? 0;
+        const snippet = line.length <= 160 ? line.trim() : `…${line.slice(Math.max(0, at - 70), at + 70).trim()}…`;
+        hits.push({ line: i + 1, match: match[0], text: snippet });
       }
     }
   }
-  return hits
+  return hits;
 }
 
-const TEXT = new Set([".ts", ".js", ".mjs", ".cjs", ".mts", ".astro", ".svelte", ".css", ".json", ".html", ".md", ".svg", ".txt", ".xml", ".webmanifest", ".map"])
+const TEXT = new Set([
+  ".ts",
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".mts",
+  ".astro",
+  ".svelte",
+  ".css",
+  ".json",
+  ".html",
+  ".md",
+  ".svg",
+  ".txt",
+  ".xml",
+  ".webmanifest",
+  ".map",
+]);
 
 function exempt(rel: string): boolean {
-  const name = basename(rel)
+  const name = basename(rel);
   return (
     rel.includes("/node_modules/") ||
     rel.includes("/dist/") ||
@@ -69,74 +86,88 @@ function exempt(rel: string): boolean {
     /(^|\/)(test|tests|__tests__)\//.test(rel) ||
     /\.(test|spec)\./.test(name) ||
     rel === "packages/brand-core/src/shaders/textures.json"
-  )
+  );
 }
 
 function* files(dir: string): Generator<string> {
-  if (!existsSync(dir)) return
+  if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "node_modules" || entry.name === "dist") continue
-    const path = join(dir, entry.name)
-    if (entry.isDirectory()) yield* files(path)
-    else yield path
+    if (entry.name === "node_modules" || entry.name === "dist") continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) yield* files(path);
+    else yield path;
   }
 }
 
 function shippedFiles(): string[] {
-  const out: string[] = []
-  for (const dir of ["packages/brand-core/src", "packages/brand-astro/src", "packages/brand-astro/integration", "packages/brand-svelte/src/lib"]) {
-    for (const file of files(join(root, dir))) out.push(file)
+  const out: string[] = [];
+  for (const dir of [
+    "packages/brand-core/src",
+    "packages/brand-astro/src",
+    "packages/brand-astro/integration",
+    "packages/brand-svelte/src/lib",
+  ]) {
+    for (const file of files(join(root, dir))) out.push(file);
   }
-  const core = join(root, "packages/brand-core")
+  const core = join(root, "packages/brand-core");
   for (const name of readdirSync(core)) {
-    if (/\.(css|js|d\.ts)$/.test(name) && statSync(join(core, name)).isFile()) out.push(join(core, name))
+    if (/\.(css|js|d\.ts)$/.test(name) && statSync(join(core, name)).isFile()) out.push(join(core, name));
   }
-  return out.filter((file) => TEXT.has(extname(file)) && !exempt(relative(root, file)))
+  return out.filter((file) => TEXT.has(extname(file)) && !exempt(relative(root, file)));
 }
 
 function starterFiles(): string[] {
-  const out: string[] = []
+  const out: string[] = [];
   for (const app of ["boilerplates/astro-app", "boilerplates/svelte-app"]) {
-    for (const file of files(join(root, app, "src"))) out.push(file)
-    for (const name of ["README.md", "package.json"]) if (existsSync(join(root, app, name))) out.push(join(root, app, name))
+    for (const file of files(join(root, app, "src"))) out.push(file);
+    for (const name of ["README.md", "package.json"])
+      if (existsSync(join(root, app, name))) out.push(join(root, app, name));
   }
-  return out.filter((file) => TEXT.has(extname(file)) && !exempt(relative(root, file)))
+  return out.filter((file) => TEXT.has(extname(file)) && !exempt(relative(root, file)));
 }
 
 {
-  const read = (name: string) => readFileSync(join(root, "scripts/examples", name), "utf8")
-  const failing = read("neutral-failing.astro")
+  const read = (name: string) => readFileSync(join(root, "scripts/examples", name), "utf8");
+  const failing = read("neutral-failing.astro");
   const expected = failing
     .split("\n")
     .map((line, i) => (/(\/\/|<!--) hits?:/.test(line) ? i + 1 : 0))
-    .filter(Boolean)
-  const caughtLines = new Set(scanText(failing).map((hit) => hit.line))
-  const missed = expected.filter((line) => !caughtLines.has(line))
-  const extra = [...caughtLines].filter((line) => !expected.includes(line))
-  const passing = scanText(read("neutral-passing.astro"))
+    .filter(Boolean);
+  const caughtLines = new Set(scanText(failing).map((hit) => hit.line));
+  const missed = expected.filter((line) => !caughtLines.has(line));
+  const extra = [...caughtLines].filter((line) => !expected.includes(line));
+  const passing = scanText(read("neutral-passing.astro"));
   if (missed.length || extra.length || passing.length || !expected.length) {
-    if (missed.length) console.error(`scripts/examples/neutral-failing.astro lines ${missed.join(", ")} no longer trip the check.`)
-    if (extra.length) console.error(`scripts/examples/neutral-failing.astro lines ${extra.join(", ")} trip the check but are not marked.`)
-    for (const hit of passing) console.error(`scripts/examples/neutral-passing.astro:${hit.line} should pass but trips on "${hit.match}": ${hit.text}`)
-    process.exit(1)
+    if (missed.length)
+      console.error(`scripts/examples/neutral-failing.astro lines ${missed.join(", ")} no longer trip the check.`);
+    if (extra.length)
+      console.error(
+        `scripts/examples/neutral-failing.astro lines ${extra.join(", ")} trip the check but are not marked.`,
+      );
+    for (const hit of passing)
+      console.error(
+        `scripts/examples/neutral-passing.astro:${hit.line} should pass but trips on "${hit.match}": ${hit.text}`,
+      );
+    process.exit(1);
   }
-  console.log(`Self-test: ${expected.length} marked lines caught, the passing example is clean.`)
-  if (selfTestOnly) process.exit(0)
+  console.log(`Self-test: ${expected.length} marked lines caught, the passing example is clean.`);
+  if (selfTestOnly) process.exit(0);
 }
 
-const shipped = [...shippedFiles(), ...starterFiles()]
-let sourceHits = 0
+const shipped = [...shippedFiles(), ...starterFiles()];
+let sourceHits = 0;
 for (const file of shipped) {
   for (const hit of scanText(readFileSync(file, "utf8"))) {
-    sourceHits++
-    console.error(`${relative(root, file)}:${hit.line}: "${hit.match}"  ${hit.text}`)
+    sourceHits++;
+    console.error(`${relative(root, file)}:${hit.line}: "${hit.match}"  ${hit.text}`);
   }
 }
-if (sourceHits) console.error(`Source: ${sourceHits} identity hit${sourceHits === 1 ? "" : "s"} in shipped kit and starter source.`)
-else console.log(`Source: ${shipped.length} shipped kit and starter files name no one.`)
-if (sourceOnly) process.exit(sourceHits ? 1 : 0)
+if (sourceHits)
+  console.error(`Source: ${sourceHits} identity hit${sourceHits === 1 ? "" : "s"} in shipped kit and starter source.`);
+else console.log(`Source: ${shipped.length} shipped kit and starter files name no one.`);
+if (sourceOnly) process.exit(sourceHits ? 1 : 0);
 
-const fresh = freshSite({ prefix: "brand-neutral-", name: "brand-neutral", keep })
+const fresh = freshSite({ prefix: "brand-neutral-", name: "brand-neutral", keep });
 
 fresh.write(
   "astro.config.mjs",
@@ -148,7 +179,7 @@ export default defineConfig({
   integrations: [brand({ site: "./src/site.ts", check: false })],
 })
 `,
-)
+);
 const siteModule = (credit: boolean) => `import { defineSite } from "@hmziqrs/brand-core/site"
 
 // A stealth site: no author, socials, family or maker.
@@ -164,7 +195,7 @@ export default defineSite({
   feeds: { rss: "/rss.xml" },
   credit: ${credit},
 })
-`
+`;
 const layout = `---
 import "../styles/global.css"
 import SiteLayout from "#brand/blocks/site/site-layout.astro"
@@ -177,8 +208,8 @@ const { title, footer } = Astro.props
   <slot />
   <ConsentBanner slot="after" policy="/legal" />
 </SiteLayout>
-`
-fresh.write("src/layouts/Site.astro", layout)
+`;
+fresh.write("src/layouts/Site.astro", layout);
 fresh.write(
   "src/pages/index.astro",
   `---
@@ -199,7 +230,7 @@ import { site } from "#brand/site.ts"
   </Section>
 </Site>
 `,
-)
+);
 fresh.write(
   "src/pages/calm.astro",
   `---
@@ -208,7 +239,7 @@ import PageIntro from "#brand/blocks/site/page-intro.astro"
 ---
 <Site title="Calm" footer="calm"><PageIntro title="Calm footer" lede="The calm variant." /></Site>
 `,
-)
+);
 fresh.write(
   "src/pages/post.astro",
   `---
@@ -225,7 +256,7 @@ const url = "https://acme.test/post"
   </PostArticle>
 </Site>
 `,
-)
+);
 fresh.write(
   "src/pages/404.astro",
   `---
@@ -234,7 +265,7 @@ import NotFoundPage from "#brand/blocks/content/not-found-page.astro"
 ---
 <Site title="Not found"><NotFoundPage data={{ title: "Not found", lede: "Nothing lives here.", status: "404", home: { label: "Home", href: "/" } }} /></Site>
 `,
-)
+);
 fresh.write(
   "src/pages/legal.astro",
   `---
@@ -244,62 +275,73 @@ const doc = { id: "privacy", title: "Privacy", updated: "2026-05-10", lede: "We 
 ---
 <Site title="Privacy"><LegalDocument doc={doc} /></Site>
 `,
-)
+);
 
-const PAGES = ["index.html", "calm/index.html", "post/index.html", "404.html", "legal/index.html"]
+const PAGES = ["index.html", "calm/index.html", "post/index.html", "404.html", "legal/index.html"];
 
 function distHits(dist: string, allowCredit: boolean): { problems: string[]; credits: number } {
-  const problems: string[] = []
-  let credits = 0
-  const anchor = new RegExp(`<a\\b[^>]*href="${KIT_URL.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}"[^>]*>([\\s\\S]*?)</a>`, "g")
+  const problems: string[] = [];
+  let credits = 0;
+  const anchor = new RegExp(
+    `<a\\b[^>]*href="${KIT_URL.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}"[^>]*>([\\s\\S]*?)</a>`,
+    "g",
+  );
   for (const file of walk(dist)) {
-    const rel = relative(dist, file)
-    for (const hit of scanText(rel)) problems.push(`name ${rel}: "${hit.match}"`)
-    if (!TEXT.has(extname(file))) continue
-    let text = readFileSync(file, "utf8")
+    const rel = relative(dist, file);
+    for (const hit of scanText(rel)) problems.push(`name ${rel}: "${hit.match}"`);
+    if (!TEXT.has(extname(file))) continue;
+    let text = readFileSync(file, "utf8");
     if (allowCredit && extname(file) === ".html") {
-      let count = 0
+      let count = 0;
       text = text.replace(anchor, (_whole, inner: string) => {
-        count++
-        const words = inner.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim()
-        if (words !== CREDIT_LABEL) problems.push(`${rel}: the credit link reads "${words}", not "${CREDIT_LABEL}"`)
-        return ""
-      })
-      credits += count
-      if (/<footer\b/.test(text) && count !== 1) problems.push(`${rel}: ${count} credit links; a page with a footer has exactly one`)
+        count++;
+        const words = inner
+          .replace(/<[^>]*>/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (words !== CREDIT_LABEL) problems.push(`${rel}: the credit link reads "${words}", not "${CREDIT_LABEL}"`);
+        return "";
+      });
+      credits += count;
+      if (/<footer\b/.test(text) && count !== 1)
+        problems.push(`${rel}: ${count} credit links; a page with a footer has exactly one`);
     }
-    for (const hit of scanText(text)) problems.push(`${rel}:${hit.line}: "${hit.match}"  ${hit.text}`)
+    for (const hit of scanText(text)) problems.push(`${rel}:${hit.line}: "${hit.match}"  ${hit.text}`);
   }
-  return { problems, credits }
+  return { problems, credits };
 }
 
-let failed = sourceHits > 0
+let failed = sourceHits > 0;
 for (const credit of [false, true]) {
-  fresh.write("src/site.ts", siteModule(credit))
-  fresh.run("bun", ["run", "build"])
-  const dist = join(fresh.app, "dist")
-  const missing = PAGES.filter((page) => !existsSync(join(dist, page)))
+  fresh.write("src/site.ts", siteModule(credit));
+  fresh.run("bun", ["run", "build"]);
+  const dist = join(fresh.app, "dist");
+  const missing = PAGES.filter((page) => !existsSync(join(dist, page)));
   if (missing.length) {
-    console.error(`Built output (credit ${credit}): missing pages ${missing.join(", ")}`)
-    failed = true
+    console.error(`Built output (credit ${credit}): missing pages ${missing.join(", ")}`);
+    failed = true;
   }
-  const { problems, credits } = distHits(dist, credit)
+  const { problems, credits } = distHits(dist, credit);
   if (problems.length) {
-    failed = true
-    console.error(`Built output (credit ${credit ? "on" : "off"}): ${problems.length} problem${problems.length === 1 ? "" : "s"}:`)
-    for (const line of problems.slice(0, 60)) console.error(`  ${line}`)
-    if (problems.length > 60) console.error(`  ... and ${problems.length - 60} more`)
+    failed = true;
+    console.error(
+      `Built output (credit ${credit ? "on" : "off"}): ${problems.length} problem${problems.length === 1 ? "" : "s"}:`,
+    );
+    for (const line of problems.slice(0, 60)) console.error(`  ${line}`);
+    if (problems.length > 60) console.error(`  ... and ${problems.length - 60} more`);
   } else if (credit) {
-    console.log(`Built output (credit on): ${PAGES.length} pages name no one but the credit link (${credits} credit links).`)
+    console.log(
+      `Built output (credit on): ${PAGES.length} pages name no one but the credit link (${credits} credit links).`,
+    );
   } else {
-    console.log(`Built output (credit off): ${PAGES.length} pages, every dist file and name is neutral.`)
+    console.log(`Built output (credit off): ${PAGES.length} pages, every dist file and name is neutral.`);
   }
 }
 
-const seconds = ((performance.now() - started) / 1000).toFixed(1)
+const seconds = ((performance.now() - started) / 1000).toFixed(1);
 if (failed) {
-  console.error(`check:neutral failed (${seconds}s).`)
-  fresh.fail()
+  console.error(`check:neutral failed (${seconds}s).`);
+  fresh.fail();
 }
-console.log(`The kit ships neutral (${seconds}s).`)
-fresh.done()
+console.log(`The kit ships neutral (${seconds}s).`);
+fresh.done();

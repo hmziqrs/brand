@@ -29,8 +29,14 @@ type Core = { contrastReport(css: string, options?: { palette?: string; kit?: st
 type Exit = { kind: "exit"; code: number; stream: "out" | "err"; text: string };
 type Input = { themes: readonly string[]; format: "text" | "json" };
 
-const stop = (code: number, text: string, stream: "out" | "err" = "err"): Exit => ({ kind: "exit", code, stream, text });
-const isExit = (value: unknown): value is Exit => typeof value === "object" && value !== null && "kind" in value && value.kind === "exit";
+const stop = (code: number, text: string, stream: "out" | "err" = "err"): Exit => ({
+  kind: "exit",
+  code,
+  stream,
+  text,
+});
+const isExit = (value: unknown): value is Exit =>
+  typeof value === "object" && value !== null && "kind" in value && value.kind === "exit";
 
 function parseCli(argv: string[]) {
   return parseArgs({
@@ -92,7 +98,8 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
     return stop(2, `${error instanceof Error ? error.message : String(error)}\n${contrastUsage}`);
   }
   if (parsed.values.help) return stop(0, contrastUsage, "out");
-  if (parsed.positionals.length > 0) return stop(2, `Unexpected path ${parsed.positionals.join(", ")}. Pass palettes with --theme.\n${contrastUsage}`);
+  if (parsed.positionals.length > 0)
+    return stop(2, `Unexpected path ${parsed.positionals.join(", ")}. Pass palettes with --theme.\n${contrastUsage}`);
   const format = parsed.values.format;
   if (format !== "text" && format !== "json") return stop(2, "--format must be text or json");
   if (parsed.values.theme !== undefined && parsed.values.theme.length > 0) {
@@ -104,7 +111,12 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
   } catch (error) {
     return stop(2, error instanceof Error ? error.message : String(error));
   }
-  const configured = loaded?.config.theme === undefined ? [] : typeof loaded.config.theme === "string" ? [loaded.config.theme] : loaded.config.theme;
+  const configured =
+    loaded?.config.theme === undefined
+      ? []
+      : typeof loaded.config.theme === "string"
+        ? [loaded.config.theme]
+        : loaded.config.theme;
   return { themes: configured.map((file) => resolve(loaded?.dir ?? cwd, file)), format };
 }
 
@@ -120,13 +132,21 @@ function printText(input: Input, report: Report): number {
   const width = Math.max(4, ...marks.map((mark) => mark.length));
   for (const [index, result] of report.results.entries()) {
     const mark = (marks[index] ?? "").padEnd(width);
-    console.log(`${mark} ${result.label.padEnd(38)} dark ${result.ratio.dark.toFixed(1).padStart(4)}  light ${result.ratio.light.toFixed(1).padStart(4)}  (min ${result.min})`);
+    console.log(
+      `${mark} ${result.label.padEnd(38)} dark ${result.ratio.dark.toFixed(1).padStart(4)}  light ${result.ratio.light.toFixed(1).padStart(4)}  (min ${result.min})`,
+    );
   }
   for (const gap of report.gaps) console.error(`missing ${gap.mode}: ${gap.tokens.join(", ")}`);
   for (const problem of report.parity) console.error(`parity  ${problem}`);
   if (!report.pass) {
-    const counts = [report.failed.length > 0 ? `${report.failed.length} pair(s) below AA` : "", report.gaps.length > 0 ? "missing palette tokens" : "", report.parity.length > 0 ? "theme parity" : ""].filter(Boolean);
-    console.error(`\nContrast failed: ${counts.join(", ")}. Themes: ${input.themes.length > 0 ? input.themes.join(", ") : "hmziq palette"}.`);
+    const counts = [
+      report.failed.length > 0 ? `${report.failed.length} pair(s) below AA` : "",
+      report.gaps.length > 0 ? "missing palette tokens" : "",
+      report.parity.length > 0 ? "theme parity" : "",
+    ].filter(Boolean);
+    console.error(
+      `\nContrast failed: ${counts.join(", ")}. Themes: ${input.themes.length > 0 ? input.themes.join(", ") : "hmziq palette"}.`,
+    );
     return 1;
   }
   console.log(`\nAll ${report.results.length} pairs pass AA in dark and light.`);
@@ -166,7 +186,13 @@ async function runContrast(argv: string[], cwd: string): Promise<number> {
     return 2;
   }
   if (input.format === "json") {
-    console.log(JSON.stringify({ pass: report.pass, themes: input.themes, results: report.results, gaps: report.gaps, parity: report.parity }, null, 2));
+    console.log(
+      JSON.stringify(
+        { pass: report.pass, themes: input.themes, results: report.results, gaps: report.gaps, parity: report.parity },
+        null,
+        2,
+      ),
+    );
     return report.pass ? 0 : 1;
   }
   return printText(input, report);

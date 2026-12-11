@@ -2,17 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "ignoreDeprecations": "6.0",
-    "types": [
-      "bun"
-    ]
+    "types": ["bun"]
   },
-  "include": [
-    "index.ts",
-    "bin/*.ts",
-    "src/**/*.ts",
-    "test/**/*.ts",
-    "tsup.config.ts",
-    "oxlint.d.ts",
-    "oxlint/*.d.ts"
-  ]
+  "include": ["index.ts", "bin/*.ts", "src/**/*.ts", "test/**/*.ts", "tsup.config.ts", "oxlint.d.ts", "oxlint/*.d.ts"]
 }

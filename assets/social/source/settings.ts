@@ -8,7 +8,7 @@ export const sizes = {
   linkedinBackground: { width: 1584, height: 396 },
   githubPreview: { width: 1280, height: 640 },
   thumbnail: { width: 3840, height: 2160 },
-} as const
+} as const;
 
 export const settings = {
   sizes,
@@ -24,7 +24,11 @@ export const settings = {
     oxlabs: "Web, mobile and desktop apps, built and shipped by a small team.",
   } as Record<string, string>,
   samplePost: { title: "A cover for every post", date: "1 October 2026" },
-  samplePage: { title: "About", lede: "Building software for 9 years. Writing about the things I build, break, and fix.", path: "/about" },
+  samplePage: {
+    title: "About",
+    lede: "Building software for 9 years. Writing about the things I build, break, and fix.",
+    path: "/about",
+  },
   sampleVideo: { title: "A thumbnail for every video" },
   github: [
     { id: "brand", repo: "hmziqrs/brand", kind: "signed" },
@@ -38,4 +42,4 @@ export const settings = {
     x: "hmziqrs",
     linkedin: "in/hmziqrs",
   },
-}
+};

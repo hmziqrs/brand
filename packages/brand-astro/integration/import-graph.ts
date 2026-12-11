@@ -7,7 +7,20 @@ import type { ExportTarget } from "./types.ts";
 const inFolder = (file: string, folder: string) => file === folder || file.startsWith(folder + sep);
 const inLibrary = (file: string) => inFolder(file, kitRoot) || inFolder(file, coreRoot);
 
-const CODE = new Set([".astro", ".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs", ".md", ".mdx", ".svelte", ".vue", ".css"]);
+const CODE = new Set([
+  ".astro",
+  ".ts",
+  ".tsx",
+  ".mts",
+  ".js",
+  ".jsx",
+  ".mjs",
+  ".md",
+  ".mdx",
+  ".svelte",
+  ".vue",
+  ".css",
+]);
 const SOURCE = new Set([".astro", ".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs", ".svelte", ".vue", ".html"]);
 const RESOLVE_EXT = [".ts", ".js", ".astro", ".mjs", ".tsx", ".mts", ".jsx"];
 const SKIP_DIRS = new Set(["node_modules", ".astro", "dist", ".git", ".vercel", ".netlify"]);
@@ -179,7 +192,11 @@ function walk(dir: string, visit: (file: string) => void) {
 }
 
 function resolveFile(base: string): string | null {
-  const candidates = [base, ...RESOLVE_EXT.map((ext) => base + ext), ...RESOLVE_EXT.map((ext) => join(base, `index${ext}`))];
+  const candidates = [
+    base,
+    ...RESOLVE_EXT.map((ext) => base + ext),
+    ...RESOLVE_EXT.map((ext) => join(base, `index${ext}`)),
+  ];
   for (const file of candidates) if (existsSync(file) && statSync(file).isFile()) return file;
   if (/\.m?js$/.test(base)) return resolveFile(base.replace(/\.m?js$/, ""));
   return null;
@@ -213,7 +230,8 @@ export function coreFile(sub: string): string | null {
   if (!target) return null;
   const path = typeof target === "string" ? target : (target.default ?? target.import);
   if (typeof path !== "string") return null;
-  if (path.startsWith("./dist/")) return resolveFile(join(coreRoot, path.replace(/^\.\/dist\//, "src/").replace(/\.js$/, "")));
+  if (path.startsWith("./dist/"))
+    return resolveFile(join(coreRoot, path.replace(/^\.\/dist\//, "src/").replace(/\.js$/, "")));
   return resolveFile(join(coreRoot, path));
 }
 
@@ -224,10 +242,15 @@ function siteBrandTarget(root: string): string {
   return kitSrc;
 }
 
-export type BrandAlias = { find: string; folder: string }
+export type BrandAlias = { find: string; folder: string };
 
 const isAlias = (entry: unknown): entry is { find: string; replacement: string } =>
-  typeof entry === "object" && entry !== null && "find" in entry && typeof entry.find === "string" && "replacement" in entry && typeof entry.replacement === "string";
+  typeof entry === "object" &&
+  entry !== null &&
+  "find" in entry &&
+  typeof entry.find === "string" &&
+  "replacement" in entry &&
+  typeof entry.replacement === "string";
 
 function vitePairs(vite: unknown): [string, string][] {
   const pairs: [string, string][] = [];
@@ -236,13 +259,16 @@ function vitePairs(vite: unknown): [string, string][] {
     return pairs;
   }
   if (vite && typeof vite === "object") {
-    for (const [find, replacement] of Object.entries(vite)) if (typeof replacement === "string") pairs.push([find, replacement]);
+    for (const [find, replacement] of Object.entries(vite))
+      if (typeof replacement === "string") pairs.push([find, replacement]);
   }
   return pairs;
 }
 
 function libraryFolder(root: string, replacement: string): string | undefined {
-  const path = replacement.startsWith("file:") ? fileURLToPath(replacement) : resolve(root, replacement.replace(/\/\*?$/, ""));
+  const path = replacement.startsWith("file:")
+    ? fileURLToPath(replacement)
+    : resolve(root, replacement.replace(/\/\*?$/, ""));
   try {
     const folder = realpathSync(path);
     if (!inLibrary(folder)) return undefined;
@@ -252,7 +278,15 @@ function libraryFolder(root: string, replacement: string): string | undefined {
   }
 }
 
-export function brandAliases({ root, vite, extra = {} }: { root: string; vite?: unknown; extra?: Readonly<Record<string, string>> }): BrandAlias[] {
+export function brandAliases({
+  root,
+  vite,
+  extra = {},
+}: {
+  root: string;
+  vite?: unknown;
+  extra?: Readonly<Record<string, string>>;
+}): BrandAlias[] {
   const pairs = [...vitePairs(vite), ...Object.entries(extra)];
   const found: BrandAlias[] = [];
   for (const [rawFind, replacement] of pairs) {
@@ -268,14 +302,21 @@ function matchAlias(spec: string, aliases: readonly BrandAlias[]) {
   return aliases.find((a) => spec === a.find || spec.startsWith(`${a.find}/`));
 }
 
-function resolveSpecifier(spec: string, from: string, brandTarget: string, aliases: readonly BrandAlias[] = []): string | null {
+function resolveSpecifier(
+  spec: string,
+  from: string,
+  brandTarget: string,
+  aliases: readonly BrandAlias[] = [],
+): string | null {
   const clean = spec.replace(/\?.*$/, "");
   const inKit = from.startsWith(kitRoot + sep);
-  if (clean.startsWith("#brand/")) return resolveFile(join(inKit ? kitSrc : brandTarget, clean.slice("#brand/".length)));
+  if (clean.startsWith("#brand/"))
+    return resolveFile(join(inKit ? kitSrc : brandTarget, clean.slice("#brand/".length)));
   const alias = !inKit ? matchAlias(clean, aliases) : undefined;
   if (alias) return resolveFile(join(alias.folder, clean.slice(alias.find.length).replace(/^\//, "")));
   if (clean === "@hmziqrs/brand-astro") return resolveFile(join(kitSrc, "index.ts"));
-  if (clean.startsWith("@hmziqrs/brand-astro/")) return resolveFile(join(kitSrc, clean.slice("@hmziqrs/brand-astro/".length)));
+  if (clean.startsWith("@hmziqrs/brand-astro/"))
+    return resolveFile(join(kitSrc, clean.slice("@hmziqrs/brand-astro/".length)));
   if (clean.startsWith("@hmziqrs/brand-core/")) return coreFile(clean.slice("@hmziqrs/brand-core/".length));
   if (clean.startsWith(".")) return resolveFile(resolve(dirname(from), clean));
   return null;
@@ -290,7 +331,14 @@ function exportedNames(clause: string): { name: string; type: boolean }[] {
     .split(",")
     .map((entry) => entry.trim())
     .filter(Boolean)
-    .map((entry) => ({ name: entry.split(/\s+as\s+/).at(-1)?.replace(/^type\s+/, "") ?? entry, type: Boolean(list[1]) || /^type\s/.test(entry) }));
+    .map((entry) => ({
+      name:
+        entry
+          .split(/\s+as\s+/)
+          .at(-1)
+          ?.replace(/^type\s+/, "") ?? entry,
+      type: Boolean(list[1]) || /^type\s/.test(entry),
+    }));
 }
 
 export function barrelNames(file: string): Map<string, string | null> {
@@ -344,7 +392,13 @@ function addImports(
   }
 }
 
-function drainQueue(queue: string[], brandTarget: string, aliases: readonly BrandAlias[], add: (target: string) => void, extraTracked: Set<string>) {
+function drainQueue(
+  queue: string[],
+  brandTarget: string,
+  aliases: readonly BrandAlias[],
+  add: (target: string) => void,
+  extraTracked: Set<string>,
+) {
   while (queue.length) {
     const file = queue.pop() as string;
     if (!CODE.has(extname(file)) || !existsSync(file)) continue;
@@ -352,7 +406,19 @@ function drainQueue(queue: string[], brandTarget: string, aliases: readonly Bran
   }
 }
 
-export function brandGraph({ root, srcDir, extra = [], roots = [], aliases = [] }: { root: string; srcDir: string; extra?: readonly string[]; roots?: readonly string[]; aliases?: readonly BrandAlias[] }): { files: Set<string>; siteFiles: number } {
+export function brandGraph({
+  root,
+  srcDir,
+  extra = [],
+  roots = [],
+  aliases = [],
+}: {
+  root: string;
+  srcDir: string;
+  extra?: readonly string[];
+  roots?: readonly string[];
+  aliases?: readonly BrandAlias[];
+}): { files: Set<string>; siteFiles: number } {
   const brandTarget = siteBrandTarget(root);
   const files: Set<string> = new Set();
   const queue: string[] = [];

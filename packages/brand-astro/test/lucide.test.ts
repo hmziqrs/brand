@@ -15,7 +15,8 @@ describe("rewriteLucideImports", () => {
   });
 
   it("keeps local aliases and resolves lucide icon aliases", () => {
-    const input = 'import { Link as LinkIcon, ArrowDownAZ, LucideCheck, CheckIcon, SortDesc } from "@lucide/astro/icons";\n';
+    const input =
+      'import { Link as LinkIcon, ArrowDownAZ, LucideCheck, CheckIcon, SortDesc } from "@lucide/astro/icons";\n';
     expect(rewriteLucideImports(input, icons)).toBe(
       [
         'import LinkIcon from "@lucide/astro/icons/link";',
@@ -60,18 +61,18 @@ describe("rewriteLucideImports", () => {
 
   it("never rewrites imports inside string or template literals", () => {
     const input = [
-      'const a = `',
+      "const a = `",
       'import { ArrowRight } from "@lucide/astro";',
-      '`;',
-      'const b = "import { Check } from \'@lucide/astro\';";',
+      "`;",
+      "const b = \"import { Check } from '@lucide/astro';\";",
       'import { Mail } from "@lucide/astro";',
     ].join("\n");
     expect(rewriteLucideImports(input, icons)).toBe(
       [
-        'const a = `',
+        "const a = `",
         'import { ArrowRight } from "@lucide/astro";',
-        '`;',
-        'const b = "import { Check } from \'@lucide/astro\';";',
+        "`;",
+        "const b = \"import { Check } from '@lucide/astro';\";",
         'import Mail from "@lucide/astro/icons/mail";',
       ].join("\n"),
     );

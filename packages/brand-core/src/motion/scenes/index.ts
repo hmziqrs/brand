@@ -1,4 +1,4 @@
-import { mountStage, type SceneBuilder, type SceneHandle, type SceneOptions } from "./stage.ts"
+import { mountStage, type SceneBuilder, type SceneHandle, type SceneOptions } from "./stage.ts";
 
 export const sceneLoaders = {
   lattice: () => import("./lattice.ts").then((m) => m.lattice),
@@ -10,13 +10,17 @@ export const sceneLoaders = {
   blocks: () => import("./blocks.ts").then((m) => m.blocks),
   coins: () => import("./coins.ts").then((m) => m.coins),
   emblem: () => import("./emblem.ts").then((m) => m.emblem),
-} as const satisfies Record<string, () => Promise<SceneBuilder>>
+} as const satisfies Record<string, () => Promise<SceneBuilder>>;
 
-export type SceneKind = keyof typeof sceneLoaders
+export type SceneKind = keyof typeof sceneLoaders;
 
-export async function mountScene(host: HTMLElement, kind: SceneKind, options?: SceneOptions): Promise<SceneHandle | null> {
-  const build = await sceneLoaders[kind]()
-  return mountStage(host, build, options)
+export async function mountScene(
+  host: HTMLElement,
+  kind: SceneKind,
+  options?: SceneOptions,
+): Promise<SceneHandle | null> {
+  const build = await sceneLoaders[kind]();
+  return mountStage(host, build, options);
 }
 
-export type { SceneHandle, SceneOptions }
+export type { SceneHandle, SceneOptions };

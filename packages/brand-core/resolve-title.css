@@ -6,7 +6,11 @@
 
 [data-slot="resolve-title"] [data-ch] {
   --g: 0;
-  color: color-mix(in oklab, var(--primary) calc(max(var(--g), var(--resolve-title-s) * 0.55) * 100%), var(--foreground));
+  color: color-mix(
+    in oklab,
+    var(--primary) calc(max(var(--g), var(--resolve-title-s) * 0.55) * 100%),
+    var(--foreground)
+  );
   text-shadow: 0 0 calc(var(--g) * 32px) color-mix(in oklab, var(--primary) calc(var(--g) * 60%), transparent);
   transition:
     color 0.3s ease,

@@ -3,7 +3,16 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ConfigError, defineConfig, findConfig, findConfigPath, loadConfig, profiles, resolveScopes, scopeExemption } from "../index.ts";
+import {
+  ConfigError,
+  defineConfig,
+  findConfig,
+  findConfigPath,
+  loadConfig,
+  profiles,
+  resolveScopes,
+  scopeExemption,
+} from "../index.ts";
 
 let dir = "";
 
@@ -118,7 +127,11 @@ describe("loading", () => {
 
   test("package.json brand accepts the new shape too", async () => {
     const root = join(dir, "pkg-modern");
-    const file = write(root, "package.json", JSON.stringify({ brand: { since: "HEAD~1", scopes: [{ paths: ["src"] }] } }));
+    const file = write(
+      root,
+      "package.json",
+      JSON.stringify({ brand: { since: "HEAD~1", scopes: [{ paths: ["src"] }] } }),
+    );
     const loaded = await loadConfig(file);
     expect(loaded.legacy).toBeUndefined();
     expect(loaded.config.since).toBe("HEAD~1");
@@ -141,17 +154,51 @@ describe("validation", () => {
   };
 
   test("unknown top-level keys name the key", () => rejects("top", { scopes: [], extra: true }, "extra is unknown"));
-  test("unknown scope keys name the path", () => rejects("scope", { scopes: [{ paths: ["src"], nope: 1 }] }, "scopes[0].nope is unknown"));
-  test("paths must be strings", () => rejects("paths", { scopes: [{ paths: [1] }] }, "scopes[0].paths[0] must be a non-empty string"));
-  test("paths must be an array", () => rejects("paths-array", { scopes: [{ paths: "src" }] }, "scopes[0].paths must be an array of strings"));
+  test("unknown scope keys name the path", () =>
+    rejects("scope", { scopes: [{ paths: ["src"], nope: 1 }] }, "scopes[0].nope is unknown"));
+  test("paths must be strings", () =>
+    rejects("paths", { scopes: [{ paths: [1] }] }, "scopes[0].paths[0] must be a non-empty string"));
+  test("paths must be an array", () =>
+    rejects("paths-array", { scopes: [{ paths: "src" }] }, "scopes[0].paths must be an array of strings"));
   test("paths is required", () => rejects("required", { scopes: [{}] }, "scopes[0].paths is required"));
-  test("profile is hmziq or core", () => rejects("profile", { scopes: [{ paths: ["src"], profile: "house" }] }, 'scopes[0].profile must be "hmziq" or "core"'));
-  test("rules must be known", () => rejects("rules", { scopes: [{ paths: ["src"], rules: ["nope"] }] }, "scopes[0].rules[0] must be one of"));
-  test("rules must be an array", () => rejects("rules-array", { scopes: [{ paths: ["src"], rules: "colors" }] }, "scopes[0].rules must be an array of strings"));
-  test("enable only takes opt-in rules", () => rejects("enable", { scopes: [{ paths: ["src"], enable: ["colors"] }] }, "scopes[0].enable only accepts opt-in rules (comments)"));
-  test("exempt keys must be rules or star", () => rejects("exempt", { scopes: [{ paths: ["src"], exempt: { nope: ["a/**"] } }] }, "scopes[0].exempt.nope is not a rule"));
-  test("exempt values must be globs", () => rejects("exempt-value", { scopes: [{ paths: ["src"], exempt: { colors: [true] } }] }, "scopes[0].exempt.colors[0] must be a non-empty string"));
-  test("exempt values must be arrays", () => rejects("exempt-array", { scopes: [{ paths: ["src"], exempt: { colors: "src/**" } }] }, "scopes[0].exempt.colors must be an array of strings"));
+  test("profile is hmziq or core", () =>
+    rejects(
+      "profile",
+      { scopes: [{ paths: ["src"], profile: "house" }] },
+      'scopes[0].profile must be "hmziq" or "core"',
+    ));
+  test("rules must be known", () =>
+    rejects("rules", { scopes: [{ paths: ["src"], rules: ["nope"] }] }, "scopes[0].rules[0] must be one of"));
+  test("rules must be an array", () =>
+    rejects(
+      "rules-array",
+      { scopes: [{ paths: ["src"], rules: "colors" }] },
+      "scopes[0].rules must be an array of strings",
+    ));
+  test("enable only takes opt-in rules", () =>
+    rejects(
+      "enable",
+      { scopes: [{ paths: ["src"], enable: ["colors"] }] },
+      "scopes[0].enable only accepts opt-in rules (comments)",
+    ));
+  test("exempt keys must be rules or star", () =>
+    rejects(
+      "exempt",
+      { scopes: [{ paths: ["src"], exempt: { nope: ["a/**"] } }] },
+      "scopes[0].exempt.nope is not a rule",
+    ));
+  test("exempt values must be globs", () =>
+    rejects(
+      "exempt-value",
+      { scopes: [{ paths: ["src"], exempt: { colors: [true] } }] },
+      "scopes[0].exempt.colors[0] must be a non-empty string",
+    ));
+  test("exempt values must be arrays", () =>
+    rejects(
+      "exempt-array",
+      { scopes: [{ paths: ["src"], exempt: { colors: "src/**" } }] },
+      "scopes[0].exempt.colors must be an array of strings",
+    ));
   test("scopes must be an array", () => rejects("scopes", { scopes: {} }, "scopes must be an array"));
   test("the export must be an object", () => {
     const file = write(join(dir, "invalid", "bare"), "brand.config.json", "[]");
@@ -169,9 +216,18 @@ describe("scope resolution", () => {
     const file = config(root, "brand.config.json", {
       since: "HEAD~1",
       theme: ["src/palette.css"],
-      scopes: [{ name: "web", paths: ["apps/web/src"], html: "apps/web/dist", stylesheet: "apps/web/src/app.css", defines: ["packages/ui"], profile: "core" }],
+      scopes: [
+        {
+          name: "web",
+          paths: ["apps/web/src"],
+          html: "apps/web/dist",
+          stylesheet: "apps/web/src/app.css",
+          defines: ["packages/ui"],
+          profile: "core",
+        },
+      ],
     });
-    write(root, "apps/web/src/app.css", "@import \"tailwindcss\";\n");
+    write(root, "apps/web/src/app.css", '@import "tailwindcss";\n');
     const loaded = await loadConfig(file);
     const [scope] = resolveScopes(loaded);
     expect(scope).toMatchObject({
@@ -214,7 +270,16 @@ describe("scope resolution", () => {
     const root = join(dir, "profile-default");
     const file = config(root, "brand.config.json", { scopes: [{ paths: ["src"] }] });
     const [scope] = resolveScopes(await loadConfig(file));
-    expect(scope?.rules).toEqual(["colors", "motion", "labels", "scale", "scale-names", "classes", "suppressions", "above-h1"]);
+    expect(scope?.rules).toEqual([
+      "colors",
+      "motion",
+      "labels",
+      "scale",
+      "scale-names",
+      "classes",
+      "suppressions",
+      "above-h1",
+    ]);
     expect(scope?.sourceRules).toContain("classes");
     expect(scope?.sourceRules).not.toContain("comments");
     expect(scope?.classesExplicit).toBe(false);
@@ -225,7 +290,9 @@ describe("scope resolution", () => {
     const plain = config(root, "brand.config.json", { scopes: [{ paths: ["src"], profile: "core" }] });
     const [withoutComments] = resolveScopes(await loadConfig(plain));
     expect(withoutComments?.sourceRules).not.toContain("comments");
-    const enabled = config(root, "brand.config.json", { scopes: [{ paths: ["src"], profile: "core", enable: ["comments"] }] });
+    const enabled = config(root, "brand.config.json", {
+      scopes: [{ paths: ["src"], profile: "core", enable: ["comments"] }],
+    });
     const [withComments] = resolveScopes(await loadConfig(enabled));
     expect(withComments?.sourceRules).toContain("comments");
   });
@@ -240,7 +307,7 @@ describe("scope resolution", () => {
   test("hmziq keeps classes with a stylesheet", async () => {
     const root = join(dir, "profile-classes");
     const file = config(root, "brand.config.json", { scopes: [{ paths: ["src"], stylesheet: "src/app.css" }] });
-    write(root, "src/app.css", "@import \"tailwindcss\";\n");
+    write(root, "src/app.css", '@import "tailwindcss";\n');
     const [scope] = resolveScopes(await loadConfig(file));
     expect(scope?.sourceRules).toContain("classes");
   });
@@ -324,7 +391,9 @@ describe("check command", () => {
   test("a scope warn turns its findings into warnings", () => {
     const root = join(dir, "cli-warn");
     write(root, "src/a.astro", label);
-    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["labels"], warn: ["labels"] }] });
+    config(root, "brand.config.json", {
+      scopes: [{ name: "web", paths: ["src"], rules: ["labels"], warn: ["labels"] }],
+    });
     const out = run(["check"], root);
     expect(out.status).toBe(0);
     expect(out.stdout).toContain("1 warning");
@@ -401,7 +470,11 @@ describe("check command", () => {
     write(root, "src/root.ts", "// root note\nexport const a = 1;\n");
     write(root, "apps/w/src/web.ts", "// web note\nexport const b = 1;\n");
     config(root, "brand.config.json", { scopes: [{ name: "root", paths: ["src"], rules: ["comments"] }] });
-    write(root, "apps/w/brand.config.json", JSON.stringify({ scopes: [{ name: "web", paths: ["src"], rules: ["comments"] }] }));
+    write(
+      root,
+      "apps/w/brand.config.json",
+      JSON.stringify({ scopes: [{ name: "web", paths: ["src"], rules: ["comments"] }] }),
+    );
     const nested = run(["check", "apps/w/src/web.ts"], root);
     expect(nested.status).toBe(1);
     expect(nested.stdout).toContain("apps/w/src/web.ts");
@@ -418,8 +491,15 @@ describe("check command", () => {
     write(root, "src/c.astro", '<div class="text-[#ff0000]">x</div>\n');
     write(root, "apps/w/src/a.ts", "export const a = 1;\n");
     config(root, "brand.config.json", { scopes: [{ name: "root", paths: ["src"], rules: ["colors"] }] });
-    write(root, "apps/w/brand.config.json", JSON.stringify({ scopes: [{ name: "web", paths: ["src"], rules: ["comments"] }] }));
-    for (const paths of [["apps/w/src", "src/c.astro"], ["src/c.astro", "apps/w/src"]]) {
+    write(
+      root,
+      "apps/w/brand.config.json",
+      JSON.stringify({ scopes: [{ name: "web", paths: ["src"], rules: ["comments"] }] }),
+    );
+    for (const paths of [
+      ["apps/w/src", "src/c.astro"],
+      ["src/c.astro", "apps/w/src"],
+    ]) {
       const out = run(["check", "--rules", "colors", ...paths], root);
       expect(out.status).toBe(1);
       expect(out.stdout).toContain("colors");
@@ -452,7 +532,9 @@ describe("check command", () => {
   test("a missing stylesheet is a one-line config error", () => {
     const root = join(dir, "cli-missing-sheet");
     write(root, "src/a.astro", '<div class="bg-muted">x</div>\n');
-    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], rules: ["classes"], stylesheet: "src/nope.css" }] });
+    config(root, "brand.config.json", {
+      scopes: [{ name: "web", paths: ["src"], rules: ["classes"], stylesheet: "src/nope.css" }],
+    });
     const out = run(["check"], root);
     expect(out.status).toBe(2);
     expect(out.stderr).toContain('scope "web" stylesheet does not exist');
@@ -481,10 +563,14 @@ describe("check command", () => {
   test("warns when a scope's html folder is missing or empty", () => {
     const root = join(dir, "cli-missing-html");
     write(root, "src/a.ts", "export const a = 1;\n");
-    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors", "above-h1"] }] });
+    config(root, "brand.config.json", {
+      scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors", "above-h1"] }],
+    });
     const missing = run(["check"], root);
     expect(missing.status).toBe(0);
-    expect(missing.stderr).toContain('warning: scope "web" html dist does not exist, so above-h1 did not run on built pages');
+    expect(missing.stderr).toContain(
+      'warning: scope "web" html dist does not exist, so above-h1 did not run on built pages',
+    );
     mkdirSync(join(root, "dist"));
     const empty = run(["check"], root);
     expect(empty.stderr).toContain('warning: scope "web" html dist holds no built pages');
@@ -500,7 +586,9 @@ describe("check command", () => {
     write(root, "src/a.ts", "export const a = 1;\n");
     config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors"] }] });
     expect(run(["check"], root).stderr).not.toContain("warning");
-    config(root, "brand.config.json", { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors", "above-h1"] }] });
+    config(root, "brand.config.json", {
+      scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors", "above-h1"] }],
+    });
     expect(run(["check", "src/a.ts"], root).stderr).not.toContain("warning");
   });
 

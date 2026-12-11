@@ -19,14 +19,14 @@ the first Node that strips types by default, which `brand.config.ts` and
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `check [paths...]` | Runs the brand rules on source files and built pages |
-| `lint [paths...]` | Runs oxlint with the shared preset |
-| `fmt [--check] [paths...]` | Runs oxfmt with the shared config |
-| `hook` | Checks the file an editing agent just wrote |
-| `contrast` | Measures a palette's contrast pairs in light and dark |
-| `init` | Writes the config files for a new repo |
+| Command                    | What it does                                          |
+| -------------------------- | ----------------------------------------------------- |
+| `check [paths...]`         | Runs the brand rules on source files and built pages  |
+| `lint [paths...]`          | Runs oxlint with the shared preset                    |
+| `fmt [--check] [paths...]` | Runs oxfmt with the shared config                     |
+| `hook`                     | Checks the file an editing agent just wrote           |
+| `contrast`                 | Measures a palette's contrast pairs in light and dark |
+| `init`                     | Writes the config files for a new repo                |
 
 `hmziq-brand <command> --help` lists a command's options. Exit 1 means a
 finding is an error; exit 2 is a usage or config error.
@@ -38,15 +38,15 @@ only the scopes that cover them run, limited to those paths. Without a config,
 the source rules run on `./src` and the HTML rules on `./dist` when it holds
 built pages.
 
-| Option | |
-| --- | --- |
-| `--rules a,b` | Run only these rules. `comments` runs only when named |
-| `--since <rev>` | `comments` and `suppressions` report only what is new since this git revision |
-| `--html <dir>` | Run the HTML rules on this folder of built pages |
-| `--no-html` | Skip the HTML rules |
-| `--stylesheet <css>` | The Tailwind entry stylesheet for `classes`, over the scopes' own |
-| `--format text\|json` | Output format, `text` by default |
-| `--warn <rule>` | Report this rule as a warning, not an error (repeatable, or `a,b`) |
+| Option                |                                                                               |
+| --------------------- | ----------------------------------------------------------------------------- |
+| `--rules a,b`         | Run only these rules. `comments` runs only when named                         |
+| `--since <rev>`       | `comments` and `suppressions` report only what is new since this git revision |
+| `--html <dir>`        | Run the HTML rules on this folder of built pages                              |
+| `--no-html`           | Skip the HTML rules                                                           |
+| `--stylesheet <css>`  | The Tailwind entry stylesheet for `classes`, over the scopes' own             |
+| `--format text\|json` | Output format, `text` by default                                              |
+| `--warn <rule>`       | Report this rule as a warning, not an error (repeatable, or `a,b`)            |
 
 Run it after the site's build, so the HTML rules see fresh pages. When a
 scope sets `html` and that folder is missing or holds no `.html` files,
@@ -93,7 +93,13 @@ every scope. `init --hook` writes the Claude Code settings:
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit",
-        "hooks": [{ "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./node_modules/.bin/hmziq-brand hook", "timeout": 10 }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./node_modules/.bin/hmziq-brand hook",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
@@ -121,25 +127,25 @@ Writes `brand.config.ts`, `oxlint.config.ts` and `.oxfmtrc.json`. It finds
 the Tailwind stylesheet for the `ui` scope, and never touches an existing
 `tsconfig.json`: it prints the `extends` line to add.
 
-| Option | |
-| --- | --- |
+| Option     |                                                            |
+| ---------- | ---------------------------------------------------------- |
 | `--non-ui` | Skip the UI scope; keep only `comments` and `suppressions` |
-| `--hook` | Also write `.claude/settings.json` with the `hook` command |
-| `--force` | Overwrite files that exist |
+| `--hook`   | Also write `.claude/settings.json` with the `hook` command |
+| `--force`  | Overwrite files that exist                                 |
 
 ## Rules
 
-| Rule | Runs on | Reports |
-| --- | --- | --- |
-| `colors` | source | A color typed in by hand instead of a theme token |
-| `motion` | source | Movement on hover, press or focus; feedback is color only |
-| `labels` | source, HTML | Mono or spaced-out uppercase labels |
-| `scale` | source | Spacing, type, weight, radius or shadow off the scale |
-| `scale-names` | source | Stock radius or shadow names instead of the roles |
-| `classes` | source | Classes Tailwind generates nothing for; needs the site's stylesheet |
-| `comments` | source | Code comments. Opt-in |
-| `suppressions` | source | `eslint-disable`, `brand-check-ignore` and other ignore markers |
-| `above-h1` | HTML | Text above a page's h1 |
+| Rule           | Runs on      | Reports                                                             |
+| -------------- | ------------ | ------------------------------------------------------------------- |
+| `colors`       | source       | A color typed in by hand instead of a theme token                   |
+| `motion`       | source       | Movement on hover, press or focus; feedback is color only           |
+| `labels`       | source, HTML | Mono or spaced-out uppercase labels                                 |
+| `scale`        | source       | Spacing, type, weight, radius or shadow off the scale               |
+| `scale-names`  | source       | Stock radius or shadow names instead of the roles                   |
+| `classes`      | source       | Classes Tailwind generates nothing for; needs the site's stylesheet |
+| `comments`     | source       | Code comments. Opt-in                                               |
+| `suppressions` | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers     |
+| `above-h1`     | HTML         | Text above a page's h1                                              |
 
 `comments` allows `// why: …` lines, `/* why: … */` blocks in CSS, HTML,
 Astro and Svelte, `/// <reference>` lines, `/** @deprecated */` on an export,
@@ -177,21 +183,21 @@ export default defineConfig({
 });
 ```
 
-| Key | |
-| --- | --- |
-| `since` | A git revision: `comments` and `suppressions` report only what is new since it |
-| `scopes[].since` | The same, for one scope; falls back to the top-level `since` |
-| `theme` | A palette file, or several. Exempt from `colors`, and what `contrast` measures |
-| `scopes[].name` | Shown in the output |
-| `scopes[].paths` | Required. The source folders and files the scope covers |
-| `scopes[].html` | The built pages for the HTML rules; `check` warns when the folder is missing |
-| `scopes[].stylesheet` | The Tailwind entry stylesheet, for `classes` |
-| `scopes[].defines` | More files to read class and variable definitions from, for `classes` |
-| `scopes[].profile` | `"hmziq"` (the default) or `"core"` |
-| `scopes[].enable` | Opt-in rules to add to the profile: `comments` |
-| `scopes[].rules` | The exact rules, in place of the profile |
-| `scopes[].exempt` | Globs per rule, or `"*"` for every rule; `!` re-includes |
-| `scopes[].warn` | Rules reported as warnings, not errors |
+| Key                   |                                                                                |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `since`               | A git revision: `comments` and `suppressions` report only what is new since it |
+| `scopes[].since`      | The same, for one scope; falls back to the top-level `since`                   |
+| `theme`               | A palette file, or several. Exempt from `colors`, and what `contrast` measures |
+| `scopes[].name`       | Shown in the output                                                            |
+| `scopes[].paths`      | Required. The source folders and files the scope covers                        |
+| `scopes[].html`       | The built pages for the HTML rules; `check` warns when the folder is missing   |
+| `scopes[].stylesheet` | The Tailwind entry stylesheet, for `classes`                                   |
+| `scopes[].defines`    | More files to read class and variable definitions from, for `classes`          |
+| `scopes[].profile`    | `"hmziq"` (the default) or `"core"`                                            |
+| `scopes[].enable`     | Opt-in rules to add to the profile: `comments`                                 |
+| `scopes[].rules`      | The exact rules, in place of the profile                                       |
+| `scopes[].exempt`     | Globs per rule, or `"*"` for every rule; `!` re-includes                       |
+| `scopes[].warn`       | Rules reported as warnings, not errors                                         |
 
 `package.json` takes the same object under `"brand"`.
 
@@ -214,13 +220,13 @@ stylesheet is an error.
 
 ## Presets
 
-| Export | What |
-| --- | --- |
-| `.` | `defineConfig`, `checkSource`, `checkHtml`, `loadConfig`, `findConfig`, `resolveScopes`, `profiles`, the rule lists and their types |
-| `./oxlint` | The base oxlint rules, plain ESM with `**/` globs so they work at any depth |
-| `./oxlint/type-aware` | Rules that need type information; install `oxlint-tsgolint` |
-| `./oxlint/server` | Turns `no-console` off in `**/src/**`, for APIs, workers and tools; `serverOverride(globs)` does it for chosen folders |
-| `./oxfmt.json` | The shared oxfmt config |
+| Export                   | What                                                                                                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `.`                      | `defineConfig`, `checkSource`, `checkHtml`, `loadConfig`, `findConfig`, `resolveScopes`, `profiles`, the rule lists and their types                                            |
+| `./oxlint`               | The base oxlint rules, plain ESM with `**/` globs so they work at any depth                                                                                                    |
+| `./oxlint/type-aware`    | Rules that need type information; install `oxlint-tsgolint`                                                                                                                    |
+| `./oxlint/server`        | Turns `no-console` off in `**/src/**`, for APIs, workers and tools; `serverOverride(globs)` does it for chosen folders                                                         |
+| `./oxfmt.json`           | The shared oxfmt config                                                                                                                                                        |
 | `./tsconfig.strict.json` | Strictness flags only: `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax` |
 
 oxlint's `.oxlintrc.json` `extends` takes only relative paths, so extend the

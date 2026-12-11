@@ -1,4 +1,11 @@
-import { shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms, type SocialPlatform } from "@hmziqrs/brand-core/social";
+import {
+  shareHref,
+  shareOrder,
+  socialIcon,
+  socialLabel,
+  socialPlatforms,
+  type SocialPlatform,
+} from "@hmziqrs/brand-core/social";
 import type { Tone } from "@hmziqrs/brand-core/tones";
 import { site } from "#brand/site.ts";
 
@@ -32,5 +39,6 @@ export const shareNetworks: ShareNetworkItem[] = shareOrder.map((platform) => ({
   name: socialLabel(platform),
   icon: logo(platform),
   tone: socialPlatforms[platform].tone,
-  href: (url: string, title: string) => shareHref(platform, { url, title, via: platform === "x" ? site.handle("x") : undefined }),
+  href: (url: string, title: string) =>
+    shareHref(platform, { url, title, via: platform === "x" ? site.handle("x") : undefined }),
 }));

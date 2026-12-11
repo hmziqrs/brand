@@ -20,7 +20,8 @@ const write = (root: string, path: string, text: string): string => {
   return file;
 };
 
-const page = (main: string) => `<!doctype html><html><body><header data-slot="nav-bar"><nav><a>Blog</a></nav></header><main>${main}</main></body></html>`;
+const page = (main: string) =>
+  `<!doctype html><html><body><header data-slot="nav-bar"><nav><a>Blog</a></nav></header><main>${main}</main></body></html>`;
 
 type Messages = { info: string[]; warn: string[] };
 
@@ -55,7 +56,11 @@ describe("checkBuiltHtml", () => {
   test("honors the owning scope's exemption for built pages", async () => {
     const root = fixture(
       "exempt",
-      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"], exempt: { "above-h1": ["dist/og/**"] } }] },
+      {
+        scopes: [
+          { name: "web", paths: ["src"], html: "dist", rules: ["above-h1"], exempt: { "above-h1": ["dist/og/**"] } },
+        ],
+      },
       {
         "dist/index.html": page("<h1>Title</h1>"),
         "dist/og/card.html": page("<p>Above</p><h1>Title</h1>"),
@@ -102,7 +107,11 @@ describe("checkBuiltHtml", () => {
   });
 
   test("skips when the owning scope runs no HTML rule", async () => {
-    const root = fixture("no-html-rule", { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors"] }] }, { "dist/index.html": page("<p>Above</p><h1>Title</h1>") });
+    const root = fixture(
+      "no-html-rule",
+      { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["colors"] }] },
+      { "dist/index.html": page("<p>Above</p><h1>Title</h1>") },
+    );
     const { run, messages } = check(root);
     await run;
     expect(messages.info[0]).toContain("no brand scope owning");
@@ -125,7 +134,11 @@ describe("checkBuiltHtml", () => {
     const root = join(dir, "ts-config");
     mkdirSync(join(root, ".git"), { recursive: true });
     write(root, "src/index.ts", "export const a = 1;\n");
-    write(root, "brand.config.ts", 'export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] };\n');
+    write(
+      root,
+      "brand.config.ts",
+      'export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] };\n',
+    );
     write(root, "dist/index.html", page("<p>Above</p><h1>Title</h1>"));
     const { run } = check(root);
     await expect(run).rejects.toThrow("above-h1");
@@ -135,7 +148,11 @@ describe("checkBuiltHtml", () => {
     const root = join(dir, "mjs-config");
     mkdirSync(join(root, ".git"), { recursive: true });
     write(root, "src/index.ts", "export const a = 1;\n");
-    write(root, "brand.config.mjs", 'export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] };\n');
+    write(
+      root,
+      "brand.config.mjs",
+      'export default { scopes: [{ name: "web", paths: ["src"], html: "dist", rules: ["above-h1"] }] };\n',
+    );
     write(root, "dist/index.html", page("<p>Above</p><h1>Title</h1>"));
     const { run } = check(root);
     await expect(run).rejects.toThrow("above-h1");
@@ -241,4 +258,3 @@ describe("checkBuiltHtml", () => {
     await expect(check(root, "error").run).rejects.toThrow("nope is unknown");
   });
 });
-

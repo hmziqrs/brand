@@ -37,6 +37,12 @@ export default defineConfig({
       },
     },
     {
+      files: ["packages/brand-core/src/theme.ts"],
+      rules: {
+        "max-lines-per-function": "off",
+      },
+    },
+    {
       files: [
         "scripts/lint-brand.ts",
         "scripts/check-parity.ts",

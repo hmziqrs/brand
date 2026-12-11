@@ -1,11 +1,10 @@
 declare global {
-	namespace App {
-	}
+  namespace App {}
 }
 
 declare module "*?raw" {
-	const content: string;
-	export default content;
+  const content: string;
+  export default content;
 }
 
 export {};

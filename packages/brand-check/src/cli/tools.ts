@@ -50,7 +50,9 @@ export function waitForBin(child: ChildProcess): Promise<number> {
       console.error(error.message);
       resolveExit(2);
     });
-    child.on("close", (code, signal) => resolveExit(code ?? (signal === null ? undefined : signalExitCodes[signal]) ?? 2));
+    child.on("close", (code, signal) =>
+      resolveExit(code ?? (signal === null ? undefined : signalExitCodes[signal]) ?? 2),
+    );
   });
 }
 
@@ -60,7 +62,11 @@ export function runChild(bin: string, args: readonly string[], cwd: string): Pro
   return runPrepared(bin, cwd, () => ({ args, cleanup: () => undefined }));
 }
 
-export async function runPrepared(bin: string, cwd: string, prepare: () => ChildSetup | string | Promise<ChildSetup | string>): Promise<number> {
+export async function runPrepared(
+  bin: string,
+  cwd: string,
+  prepare: () => ChildSetup | string | Promise<ChildSetup | string>,
+): Promise<number> {
   let cleanup = (): void => undefined;
   const cleanOnce = (): void => {
     const run = cleanup;
@@ -106,7 +112,9 @@ export function parseJsonc(text: string): unknown {
 }
 
 function stripComments(text: string): string {
-  return text.replace(/"(?:\\.|[^"\\])*"|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, (match) => (match.startsWith('"') ? match : ""));
+  return text.replace(/"(?:\\.|[^"\\])*"|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, (match) =>
+    match.startsWith('"') ? match : "",
+  );
 }
 
 function dropTrailingCommas(text: string): string {

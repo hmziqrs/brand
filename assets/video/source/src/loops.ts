@@ -1,7 +1,7 @@
-import { heroPicture, motionPeriod } from "@hmziqrs/brand-core/motion/frame"
-import { motionDefaults, ringPresets, type RingMotion, type RingPreset } from "@hmziqrs/brand-core/motion/rings"
+import { heroPicture, motionPeriod } from "@hmziqrs/brand-core/motion/frame";
+import { motionDefaults, ringPresets, type RingMotion, type RingPreset } from "@hmziqrs/brand-core/motion/rings";
 
-export const loopSeed = "hmziq"
+export const loopSeed = "hmziq";
 
 const fitted: Record<Exclude<RingPreset, "still">, RingMotion> = {
   "ripple-turn": { orange: { kind: "turn", seconds: 10 }, gray: { kind: "ripple", every: 10 } },
@@ -11,15 +11,15 @@ const fitted: Record<Exclude<RingPreset, "still">, RingMotion> = {
   pair: { orange: { kind: "turn", seconds: 5 }, gray: { kind: "turn", seconds: 10 } },
   dial: { gray: { kind: "dial", rings: 4, seconds: 1.25 } },
   ripple: { gray: { kind: "ripple", every: motionDefaults.gray.ripple.cross + motionDefaults.gray.ripple.glow } },
-}
+};
 
-export type Loop = { preset: Exclude<RingPreset, "still">; motion: RingMotion; period: number }
+export type Loop = { preset: Exclude<RingPreset, "still">; motion: RingMotion; period: number };
 
 export const loops: Loop[] = (Object.keys(ringPresets) as RingPreset[])
   .filter((preset): preset is Exclude<RingPreset, "still"> => preset !== "still")
   .map((preset) => {
-    const motion = fitted[preset]
-    const period = motionPeriod(heroPicture(loopSeed).list, motion, loopSeed)
-    if (period === null) throw new Error(`The ${preset} loop doesn't move`)
-    return { preset, motion, period }
-  })
+    const motion = fitted[preset];
+    const period = motionPeriod(heroPicture(loopSeed).list, motion, loopSeed);
+    if (period === null) throw new Error(`The ${preset} loop doesn't move`);
+    return { preset, motion, period };
+  });

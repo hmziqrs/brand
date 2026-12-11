@@ -30,11 +30,10 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 const svelteOut = join(out, "r/svelte");
-const cli = spawnSync(
-  "bunx",
-  ["shadcn-svelte", "registry", "build", "-o", svelteOut],
-  { cwd: join(root, "packages/brand-svelte"), stdio: "inherit" },
-);
+const cli = spawnSync("bunx", ["shadcn-svelte", "registry", "build", "-o", svelteOut], {
+  cwd: join(root, "packages/brand-svelte"),
+  stdio: "inherit",
+});
 if (cli.status !== 0) {
   console.error("shadcn-svelte registry build failed");
   process.exit(cli.status ?? 1);

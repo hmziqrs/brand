@@ -5,10 +5,7 @@ export const sidebar = tv({
 });
 
 export const sidebarContent = tv({
-  base: [
-    "flex min-h-0 flex-1 flex-col gap-2 overflow-auto",
-    "group-data-[collapsible=icon]:overflow-hidden",
-  ],
+  base: ["flex min-h-0 flex-1 flex-col gap-2 overflow-auto", "group-data-[collapsible=icon]:overflow-hidden"],
 });
 
 export const sidebarFooter = tv({
@@ -244,10 +241,7 @@ export const sidebarMobileContent = tv({
 });
 
 export const sidebarProvider = tv({
-  base: [
-    "group/sidebar-wrapper flex min-h-svh w-full",
-    "has-data-[variant=inset]:bg-sidebar",
-  ],
+  base: ["group/sidebar-wrapper flex min-h-svh w-full", "has-data-[variant=inset]:bg-sidebar"],
 });
 
 export const sidebarRail = tv({

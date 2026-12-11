@@ -41,14 +41,20 @@ interface BrandCheck {
   scopeExemption?(scope: ScopeView): (file: string, rule: string) => boolean;
 }
 
-type ScopeRun = { dir: string; rules: readonly string[]; exempt: (file: string, rule: string) => boolean; warn: ReadonlySet<string> };
+type ScopeRun = {
+  dir: string;
+  rules: readonly string[];
+  exempt: (file: string, rule: string) => boolean;
+  warn: ReadonlySet<string>;
+};
 type Plan =
   | { kind: "scopes"; runs: readonly ScopeRun[]; cwd: string }
   | { kind: "default"; exempt?: Exemption; cwd: string; warn: ReadonlySet<string> };
 
 type Levelled = Finding & { warning: boolean };
 
-const under = (parent: string, child: string): boolean => child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
+const under = (parent: string, child: string): boolean =>
+  child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
 
 async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegrationLogger): Promise<Plan | null> {
   const fallback: Plan = { kind: "default", cwd: out, warn: new Set() };
@@ -64,7 +70,9 @@ async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegra
       ? fallback
       : { kind: "default", exempt: loaded.legacy.exempt, cwd: loaded.dir, warn: new Set(loaded.legacy.warn) };
   }
-  const owners = scopes.filter((scope) => scope.html !== undefined && (under(scope.html, out) || under(out, scope.html)));
+  const owners = scopes.filter(
+    (scope) => scope.html !== undefined && (under(scope.html, out) || under(out, scope.html)),
+  );
   if (owners.length === 0) {
     logger.info(`Built pages are not checked: no brand scope declares html for ${out}.`);
     return null;
@@ -93,7 +101,11 @@ async function collect(brandCheck: BrandCheck, plan: Plan, out: string): Promise
   }
   const seen = new Map<string, Levelled>();
   for (const run of plan.runs) {
-    for (const finding of await brandCheck.checkHtml(run.dir, { rules: run.rules, exempt: run.exempt, cwd: plan.cwd })) {
+    for (const finding of await brandCheck.checkHtml(run.dir, {
+      rules: run.rules,
+      exempt: run.exempt,
+      cwd: plan.cwd,
+    })) {
       const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}:${finding.slot ?? ""}`;
       const warning = run.warn.has(finding.rule);
       const previous = seen.get(key);
@@ -104,11 +116,24 @@ async function collect(brandCheck: BrandCheck, plan: Plan, out: string): Promise
 }
 
 function summary(findings: readonly Finding[], out: string): string {
-  const lines = findings.map((f) => `  ${f.file.startsWith(out) ? f.file.slice(out.length) : f.file}${f.line ? `:${f.line}` : ""} [${f.rule}]${f.slot ? ` (${f.slot})` : ""} ${f.message}${f.snippet ? `: ${f.snippet}` : ""}`);
+  const lines = findings.map(
+    (f) =>
+      `  ${f.file.startsWith(out) ? f.file.slice(out.length) : f.file}${f.line ? `:${f.line}` : ""} [${f.rule}]${f.slot ? ` (${f.slot})` : ""} ${f.message}${f.snippet ? `: ${f.snippet}` : ""}`,
+  );
   return `${findings.length} brand rule ${findings.length === 1 ? "finding" : "findings"} in built pages:\n${lines.join("\n")}`;
 }
 
-export async function checkBuiltHtml({ dir, root, level, logger }: { dir: URL; root: string; level: "warn" | "error"; logger: AstroIntegrationLogger }) {
+export async function checkBuiltHtml({
+  dir,
+  root,
+  level,
+  logger,
+}: {
+  dir: URL;
+  root: string;
+  level: "warn" | "error";
+  logger: AstroIntegrationLogger;
+}) {
   const entry = resolveFrom("@hmziqrs/brand-check", root);
   if (!entry) {
     logger.info("@hmziqrs/brand-check is not installed, so built pages were not checked against the brand rules.");
