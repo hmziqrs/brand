@@ -54,7 +54,8 @@ const picture = Boolean(post.cover || post.art);
 const para = "text-base text-foreground";
 const relatedSlot = Astro.slots.has("related");
 const rail = Astro.slots.has("rail");
-const aside = toc.length > 0 || rail;
+const leftRail = toc.length > 0 || rail;
+const rightRail = Astro.slots.has("aside");
 ---
 
 <article data-slot="post-article" class={cn(!newsletter && "pb-32", className)} {...rest}>
@@ -79,9 +80,9 @@ const aside = toc.length > 0 || rail;
     />
 
     <Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
-      <div class={recipes.rail}>
+      <div class={rightRail ? recipes.railAside : recipes.rail}>
         {
-          aside && (
+          leftRail && (
             <aside data-post-rail class="hidden flex-col gap-12 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
               {toc.length > 0 && <PostContents items={toc} variant="rail" class="lg:static" />}
               <slot name="rail" />
@@ -162,6 +163,13 @@ const aside = toc.length > 0 || rail;
             {back && <BackLink href={back.href} label={back.label} class={cn(author ? "mt-8" : "mt-12")} />}
           </div>
         </div>
+        {
+          rightRail && (
+            <aside data-post-aside class="hidden flex-col gap-8 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
+              <slot name="aside" />
+            </aside>
+          )
+        }
       </div>
     </Section>
   </div>
@@ -177,6 +185,8 @@ const aside = toc.length > 0 || rail;
       )
     )
   }
+
+  <slot name="before-newsletter" />
 
   {newsletter && <NewsletterBand {...band} class="mt-24 md:mt-32" />}
 </article>

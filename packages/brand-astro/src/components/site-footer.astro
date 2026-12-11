@@ -70,17 +70,19 @@ const newsletter: Newsletter | undefined =
         ? (fromConfig ?? { action: config.link("/newsletter"), method: "get", mode: "form" })
         : newsletterProp;
 const footerForm: Newsletter | undefined = newsletter && (newsletter.page ? { action: newsletter.page, method: "get", mode: "form" } : newsletter);
-const note = noteProp ?? newsletter?.note;
-const rssDefault = newsletter?.rss ?? (config.feeds.rss ? config.link(config.feeds.rss) : undefined);
-const rss = rssProp === false ? undefined : (rssProp ?? rssDefault);
-
 const legacySocials: Social[] = [...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])];
 const socials: readonly Social[] = socialsProp ?? (legacySocials.length ? legacySocials : config.socials.map((s) => ({ ...s, href: config.link(s.href) })));
+
+const note = noteProp ?? newsletter?.note;
+const feedRss = config.feeds.rss ? config.link(config.feeds.rss) : undefined;
+const rssInLinks = Boolean(feedRss && (socials.some((s) => s.platform === "rss") || columns.some((c) => c.links.some((l) => l.href === feedRss))));
+const rssDefault = newsletter?.rss ?? (rssInLinks ? undefined : feedRss);
+const rss = rssProp === false ? undefined : (rssProp ?? rssDefault);
 
 const calm = variant === "calm";
 const full = calm || variant === "columns";
 const filled = async (name: string) => (Astro.slots.has(name) ? (await Astro.slots.render(name)).trim() : "");
-const [stageHtml, introHtml, endHtml, legalHtml] = await Promise.all([filled("stage"), filled("intro"), filled("end"), filled("legal")]);
+const [stageHtml, introHtml, endHtml, legalHtml, legalAfterHtml] = await Promise.all([filled("stage"), filled("intro"), filled("end"), filled("legal"), filled("legal-after")]);
 const stage = Boolean(stageHtml);
 const quiet = cn("text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none rounded-control", focusRing);
 ---
@@ -111,7 +113,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
                     {note}
                     {rss && (
                       <Fragment>
-                        {note ? ` ${t.footer.follow} ` : `${t.footer.follow} `}
+                        {note ? " " : ""}{t.footer.follow}{" "}
                         <a href={rss} class={cn(footerLink, "decoration-foreground/40")}>{t.footer.rss}</a>.
                       </Fragment>
                     )}
@@ -134,7 +136,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
           }
 
           <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
-            <span class="text-muted-foreground">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
+            <span class="text-muted-foreground">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}{legalAfterHtml && <Fragment set:html={legalAfterHtml} />}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
               <FooterSocials socials={socials} />
               {edit && <a href={edit.href} class={footerLink}>{edit.label}</a>}
@@ -167,7 +169,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
             </div>
           </div>
           <p class="text-sm text-muted-foreground">
-            {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}
+            {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{legalAfterHtml && <Fragment set:html={legalAfterHtml} />}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}
             {edit && <Fragment>{" "}<a href={edit.href} class={footerLink}>{edit.label}</a></Fragment>}
           </p>
         </>
@@ -178,7 +180,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
         <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
           <span class="flex items-center gap-3">
             <a href={href} class={cn("rounded-control text-sm text-foreground", focusRing)}><Wordmark name={wordmark} /></a>
-            {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{credit && <span>{"· "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></span>}
+            {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{legalAfterHtml && <Fragment set:html={legalAfterHtml} />}{credit && <span>{"· "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></span>}
           </span>
           <div class="flex items-center gap-3">
             <FooterSocials socials={socials} />

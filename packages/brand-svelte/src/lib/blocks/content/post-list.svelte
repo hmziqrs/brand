@@ -67,7 +67,7 @@
 	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)}>
 		{#if lead && first}
 			<div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
-				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} {as} size="xl" layout="split" picture="end" more={t.post.read} loading="eager" {pictureClass} class="w-full">
+				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} {as} size="xl" layout="split" picture="end" more={t.post.read} loading="eager" fetchpriority="high" {pictureClass} class="w-full">
 					{#snippet head()}<PostMeta post={first} {tone} link={false} />{/snippet}
 				</PictureCard>
 			</div>

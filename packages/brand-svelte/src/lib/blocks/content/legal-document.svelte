@@ -92,7 +92,7 @@
 							rel={external(doc.history) ? "noopener noreferrer" : undefined}
 							class={cn("inline-flex items-center gap-1 rounded-control text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
 						>
-							Every change to this page
+							{t.history}
 							{#if external(doc.history)}<ArrowUpRight class="size-4" aria-hidden="true" />{/if}
 						</a>
 					{/if}

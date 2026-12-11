@@ -45,7 +45,7 @@ const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
     <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)} {...rest}>
       {lead && first && (
         <div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
-          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={as} size="xl" layout="split" picture="end" more={site.strings.post.read} loading="eager" pictureClass={pictureClass} class="w-full">
+          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={as} size="xl" layout="split" picture="end" more={site.strings.post.read} loading="eager" fetchpriority="high" pictureClass={pictureClass} class="w-full">
             <PostMeta slot="head" post={first} tone={tone} link={false} />
           </PictureCard>
         </div>
