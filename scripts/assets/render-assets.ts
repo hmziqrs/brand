@@ -18,9 +18,32 @@ const arg = (name: string): string | undefined => {
 
 const opentype = (await import("opentype.js")).default
 const pngToIco = (await import("png-to-ico")).default as PngToIco
+type PathCommand = { type: string; x?: number; y?: number; x1?: number; y1?: number; x2?: number; y2?: number }
+const fmtNum = (n: number | undefined, decimals: number): string => Number((n ?? 0).toFixed(decimals)).toString()
+
+function serializeCommand(c: PathCommand, d: number): string {
+  if (c.type === "M" || c.type === "L") return `${c.type}${fmtNum(c.x, d)} ${fmtNum(c.y, d)}`
+  if (c.type === "Q") return `Q${fmtNum(c.x1, d)} ${fmtNum(c.y1, d)} ${fmtNum(c.x, d)} ${fmtNum(c.y, d)}`
+  if (c.type === "C") return `C${fmtNum(c.x1, d)} ${fmtNum(c.y1, d)} ${fmtNum(c.x2, d)} ${fmtNum(c.y2, d)} ${fmtNum(c.x, d)} ${fmtNum(c.y, d)}`
+  return c.type === "Z" ? "Z" : ""
+}
+
+const serializeCommands = (commands: readonly PathCommand[], decimals: number): string =>
+  commands.map((c) => serializeCommand(c, decimals)).join("")
+
 const outlineFont = (file: string): OutlineFont => {
   const bytes = readFileSync(file)
-  return opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))
+  const raw = opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))
+  return {
+    getPath(text, x, y, size, options) {
+      const path = raw.getPath(text, x, y, size, options)
+      return {
+        getBoundingBox: () => path.getBoundingBox(),
+        // why: opentype.js 2.0 toPathData emits NaN on some coordinates, so serialize path.commands directly.
+        toPathData: (decimals: number) => serializeCommands(path.commands, decimals),
+      }
+    },
+  }
 }
 const outlineFonts = (names: string[]): Record<string, OutlineFont> => Object.fromEntries(names.map((name) => [name, outlineFont(join(fontsDir, name))]))
 

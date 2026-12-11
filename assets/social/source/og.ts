@@ -6,8 +6,10 @@ type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
 function cardContent(id: string) {
   const site = family.find((s) => s.id === id)
-  if (!site) throw new Error(`Site ${id} is missing.`)
-  return { symbol: site.symbol, name: site.name, host: new URL(site.href).host, headline: settings.headlines[id] }
+  if (site) return { symbol: site.symbol, name: site.name, host: new URL(site.href).host, headline: settings.headlines[id] }
+  const repo = settings.github.find((r) => r.id === id)
+  if (repo?.symbol && repo.name && repo.host) return { symbol: repo.symbol, name: repo.name, host: repo.host, headline: settings.headlines[id] }
+  throw new Error(`Site ${id} is missing.`)
 }
 
 type CardScale = { width: number; height: number; pad: number; markSize: number; headlineSize: number; nameSize: number; urlSize: number }

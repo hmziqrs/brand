@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "1df6a69e7c05f5ac694dc168b16f526d448fc1ac6d49b7fb3576988f09ccac20",
+  "digest": "04286cd4ebce42212acc384c66c1a00a379fe129b27d01848d172568aaa8bd16",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -159,7 +159,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "f48789784c9454ad10c2b7e3f4262fed8afd849c3dcee99e0f639bac37112cc2"
+      "sha256": "074a7c997211e04441fcb0dbe84e90f3fa5858fea8ca8c5186d54859eede7fe6"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/lattice.ts",
@@ -211,25 +211,25 @@
     },
     {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "656002ddac2a33de63ada3eb385ecf7d246ccfc08072c07b99eae0ce7ae36dff"
+      "sha256": "694e0ab24e28c787ba23e901f7b86425dfd1bf59aa19ff897a6865d428ffabbc"
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "a5e1bd796f2d9c9413ac049fae8d57e234b4855631fb28706e9dceb832723a7b"
+      "sha256": "cd84181dc7af4f52e2fb8efb4e217890d023e53db703a749b86a9aa85a66ac9b"
     }
   ],
   "files": [
     {
       "path": "test-card.svg",
-      "sha256": "a038090bb5caa013b89d7e3cd21134b8d833b5a69452f8abcf11d2a940d27065",
-      "bytes": 428177,
+      "sha256": "3cb536cb445e1ab32c78c6cf7b71a4c996811b63900c1805c43eba8ef64fa507",
+      "bytes": 522247,
       "width": 1200,
       "height": 760
     },
     {
       "path": "test-card.png",
-      "sha256": "0c86631b57b7d84c98cf79a4ce73e7438e8669af6e40945eb0178d1e16952b08",
-      "bytes": 77983,
+      "sha256": "7c51b0263be162ac50b8b519772796ec793019ccf1ab325bb63042c9ebc28333",
+      "bytes": 95500,
       "width": 1200,
       "height": 760
     }
