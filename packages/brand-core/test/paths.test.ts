@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { absoluteUrl, isExternalPath, joinBase, stripBase } from "../src/paths"
+import { absoluteUrl, applyTrailingSlash, isExternalPath, joinBase, stripBase } from "../src/paths"
 
 describe("joinBase", () => {
   it("prefixes root-relative paths", () => {
@@ -43,5 +43,27 @@ describe("absoluteUrl", () => {
   it("leaves absolute URLs alone and completes protocol-relative ones", () => {
     expect(absoluteUrl("https://a.test", "https://b.test/x?y=1")).toBe("https://b.test/x?y=1")
     expect(absoluteUrl("https://a.test", "//cdn.test/x.png")).toBe("https://cdn.test/x.png")
+  })
+})
+
+describe("applyTrailingSlash", () => {
+  it("leaves paths unchanged when ignore", () => {
+    expect(applyTrailingSlash("/posts", "ignore")).toBe("/posts")
+    expect(applyTrailingSlash("/posts/", "ignore")).toBe("/posts/")
+  })
+  it("adds trailing slashes to routes and preserves file extensions, queries and hashes when always", () => {
+    expect(applyTrailingSlash("/", "always")).toBe("/")
+    expect(applyTrailingSlash("/posts", "always")).toBe("/posts/")
+    expect(applyTrailingSlash("/posts/", "always")).toBe("/posts/")
+    expect(applyTrailingSlash("/posts?page=2#top", "always")).toBe("/posts/?page=2#top")
+    expect(applyTrailingSlash("/rss.xml", "always")).toBe("/rss.xml")
+    expect(applyTrailingSlash("/llms.txt", "always")).toBe("/llms.txt")
+    expect(applyTrailingSlash("https://x.com/a", "always")).toBe("https://x.com/a")
+  })
+  it("strips trailing slashes except root when never", () => {
+    expect(applyTrailingSlash("/", "never")).toBe("/")
+    expect(applyTrailingSlash("/posts/", "never")).toBe("/posts")
+    expect(applyTrailingSlash("/posts/?page=2#top", "never")).toBe("/posts?page=2#top")
+    expect(applyTrailingSlash("/posts", "never")).toBe("/posts")
   })
 })

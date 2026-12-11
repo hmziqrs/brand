@@ -146,16 +146,16 @@
   }
 
   [data-slot="prose"] a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))) {
-    color: var(--primary);
+    color: var(--brand-ink);
     text-decoration-line: underline;
-    text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    text-decoration-color: color-mix(in oklab, var(--brand-ink) 45%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: text-decoration-color 150ms;
   }
 
   [data-slot="prose"] a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))):hover {
-    text-decoration-color: var(--primary);
+    text-decoration-color: var(--brand-ink);
   }
 
   [data-slot="prose"] a:where(:not([data-slot="prose"] [data-slot]:not([data-slot="prose"], [data-slot="code-block"], [data-slot="data-table"], [data-slot^="table"], [data-slot^="alert"]) *, [data-slot]:not([data-slot^="table"], [data-slot^="alert"]))):focus-visible {

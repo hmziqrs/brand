@@ -354,6 +354,7 @@ export type PictureCardProps = {
   picture?: Side;
   more?: string;
   loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
   pictureClass?: string;
 };
 
