@@ -6,14 +6,13 @@ import CheckList from "#brand/blocks/site/check-list.astro";
 import Table from "#brand/starwind/table/index.ts";
 import { cn } from "#brand/utils.ts";
 import type { CodeLanguage } from "#brand/components/code-tokenize.ts";
-import type { DocsItem, DocsTone } from "@hmziqrs/brand-core/docs-reference";
+import type { DocsTone } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsBlocksProps } from "@hmziqrs/brand-core/props";
 
 type Props = DocsBlocksProps;
 
 const { blocks, prefix, html, codeClass } = Astro.props;
 const tones: Record<DocsTone, "info" | "success" | "warning" | "destructive"> = { note: "info", tip: "success", caution: "warning", danger: "destructive" };
-const simple = (items: DocsItem[]) => items.every((i) => i.html && !i.sub && !i.blocks);
 ---
 
 {

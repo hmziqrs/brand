@@ -8,7 +8,7 @@ import type { Tone } from '@hmziqrs/brand-core/tones';
 import type { CatalogItem } from '#brand/components/catalog-card.astro';
 import type { TerminalLineData } from '#brand/components/terminal-line.ts';
 import type { StepCard } from '#brand/components/step-cards.astro';
-import { shareIcons } from '#brand/blocks/content/share-icons.ts';
+import { socialIcon } from '@hmziqrs/brand-core/social';
 import type { Channel, Release } from '#brand/blocks/content/types.ts';
 import type { AboutEssayData, ContactDirectData, ContactPerson } from '#brand/blocks/site/company-types.ts';
 import type { PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier } from '#brand/blocks/site/pricing-types.ts';
@@ -300,7 +300,8 @@ export const notFoundData: NotFoundPageData = {
 	}
 };
 
-const linkedin = { path: shareIcons.linkedin };
+const linkedinGlyph = socialIcon('linkedin');
+const linkedin = { path: linkedinGlyph.kind === 'logo' ? linkedinGlyph.path : '' };
 
 const person: ContactPerson = {
 	name: 'Example author',

@@ -7,7 +7,7 @@ const logo = (platform: SocialPlatform): string => {
   return glyph.kind === "logo" ? glyph.path : "";
 };
 
-/** @deprecated */
+/** @deprecated use socialIcon from "@hmziqrs/brand-core/social" */
 export const shareIcons = {
   x: logo("x"),
   hn: logo("hackernews"),
@@ -17,16 +17,18 @@ export const shareIcons = {
   linkedin: logo("linkedin"),
 } as const;
 
-/** @deprecated */
-export type ShareNetwork = {
+type ShareNetworkItem = {
   name: string;
   icon: string;
   href: (url: string, title: string) => string;
   tone?: Tone;
 };
 
-/** @deprecated */
-export const shareNetworks: ShareNetwork[] = shareOrder.map((platform) => ({
+/** @deprecated use SocialPlatform and shareOrder from "@hmziqrs/brand-core/social" */
+export type ShareNetwork = ShareNetworkItem;
+
+/** @deprecated use shareOrder and shareHref from "@hmziqrs/brand-core/social" */
+export const shareNetworks: ShareNetworkItem[] = shareOrder.map((platform) => ({
   name: socialLabel(platform),
   icon: logo(platform),
   tone: socialPlatforms[platform].tone,

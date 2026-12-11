@@ -19,6 +19,7 @@ const { gap = 22, reach = 140, class: className } = Astro.props;
 
   mountEach<HTMLElement>("[data-slot='dot-field']", (root) => {
     const canvas = root.querySelector("canvas");
-    if (canvas) return mountDotField(root, canvas, JSON.parse(root.dataset.options ?? "{}"));
+    if (!canvas) return undefined;
+    return mountDotField(root, canvas, JSON.parse(root.dataset.options ?? "{}"));
   });
 </script>

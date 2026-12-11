@@ -602,7 +602,7 @@ const stockShadow = /^shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?$/;
 type Verdict = { status: Status; allowance?: Allowance }
 type Allow = (allowance: Allowance) => Verdict
 
-function sizeVerdict(token: string, allow: Allow, off: Verdict, paren: boolean, bracket: string | undefined): Verdict {
+function sizeVerdict(allow: Allow, off: Verdict, paren: boolean, bracket: string | undefined): Verdict {
   if (paren) return allow("variable");
   if (bracket === undefined) return off;
   if (geometry(bracket)) return allow("geometry");
@@ -638,7 +638,7 @@ function verdict(kind: TokenKind, token: string, utility: string, file: string):
   const paren = /\(.+\)$/.test(token);
   const bracket = token.match(/\[(.+)\]$/)?.[1];
   const input: JudgeInput = { token, utility, file, allow, off, paren, bracket };
-  if (kind === "size") return sizeVerdict(token, allow, off, paren, bracket);
+  if (kind === "size") return sizeVerdict(allow, off, paren, bracket);
   if (kind === "radius") return radiusVerdict(input);
   if (kind === "shadow") return shadowVerdict(token, file, allow, off);
   if (kind === "spacing") return spacingVerdict(input);
