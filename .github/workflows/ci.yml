@@ -36,9 +36,9 @@ jobs:
             files=$(gh api --paginate "$api/pulls/$PR/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
             grep -qvE '^(apps/|[^/]+\.md$)' <<<"$files" || heavy=false
           elif [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/master ]; then
-            runs=$(gh api "$api/actions/artifacts?name=site-$TREE" --jq '.artifacts[] | select(.expired | not) | .workflow_run | select(.repository_id == .head_repository_id) | .id')
+            runs=$(gh api --paginate "$api/actions/artifacts?name=site-$TREE&per_page=100" --jq '.artifacts[] | select(.expired | not) | .workflow_run | select(.repository_id == .head_repository_id) | .id')
             for run in $runs; do
-              passed=$(gh api "$api/actions/runs/$run" --jq '.event == "pull_request" and .conclusion == "success" and (.path | startswith(".github/workflows/ci.yml"))')
+              passed=$(gh api "$api/actions/runs/$run" --jq '.event == "pull_request" and .conclusion == "success" and (.path == ".github/workflows/ci.yml")')
               if [ "$passed" = true ]; then
                 verified=$run
                 heavy=false
@@ -53,7 +53,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          save-cache: "true"
       - run: bun run lint
       - run: bun run test
       - run: bun run check:parity
@@ -65,6 +69,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: bun run typecheck
 
@@ -74,6 +80,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: bun run check:kit
       - run: bun run check:markup
@@ -84,6 +92,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: bun run build
       - run: bun run check:shader-posters
@@ -94,6 +104,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: bun run check:packed
 
@@ -108,10 +120,14 @@ jobs:
         mode: ["", --static]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: bun run check:fresh-copy ${{ matrix.kind }} ${{ matrix.mode }}
 
   build:
+    needs: plan
+    if: needs.plan.outputs.verified-run == ''
     runs-on: ubuntu-latest
     env:
       CF_SEND_TELEMETRY: "false"
@@ -119,10 +135,21 @@ jobs:
       tree: ${{ steps.key.outputs.tree }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - id: key
         run: |
-          inputs=$(git rev-parse HEAD:packages HEAD:assets HEAD:bun.lock HEAD:package.json)
+          inputs=$(git rev-parse \
+            HEAD:packages/brand-svelte/src \
+            HEAD:packages/brand-svelte/.storybook \
+            HEAD:packages/brand-svelte/static \
+            HEAD:packages/brand-svelte/package.json \
+            HEAD:packages/brand-core \
+            HEAD:packages/brand-roster \
+            HEAD:assets \
+            HEAD:bun.lock \
+            HEAD:package.json)
           echo "storybook=storybook-$RUNNER_OS-$(sha256sum <<<"$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"
           echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
       - id: storybook
@@ -143,7 +170,8 @@ jobs:
           key: ${{ steps.key.outputs.storybook }}
       - run: bun run --cwd apps/site-deploy bundle
       - run: bun run registry:build
-      - uses: actions/upload-artifact@v7
+      - if: github.event_name == 'pull_request' || github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v7
         with:
           name: site-${{ steps.key.outputs.tree }}
           path: |
@@ -156,13 +184,15 @@ jobs:
           compression-level: 1
 
   deploy-verified:
-    needs: plan
+    needs: [plan, lint, types]
     if: needs.plan.outputs.verified-run != ''
     runs-on: ubuntu-latest
     concurrency:
       group: cloudflare
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/deploy
         with:
           artifact: site-${{ github.event.head_commit.tree_id }}
@@ -171,13 +201,15 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy:
-    needs: [plan, lint, types, kits, starters, packed, build]
+    needs: [plan, lint, types, kits, starters, packed, fresh-copy, build]
     if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && needs.plan.outputs.verified-run == ''
     runs-on: ubuntu-latest
     concurrency:
       group: cloudflare
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/deploy
         with:
           artifact: site-${{ needs.build.outputs.tree }}
@@ -186,7 +218,7 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   pages-bundle:
-    needs: [plan, lint, types, kits, starters, packed, build]
+    needs: [plan, lint, types, kits, starters, packed, fresh-copy, build]
     if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     outputs:
@@ -194,21 +226,32 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           sparse-checkout: packages/brand-core/package.json
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v8
         with:
-          name: site-${{ needs.build.outputs.tree }}
+          name: site-${{ needs.build.outputs.tree || github.event.head_commit.tree_id }}
+          run-id: ${{ needs.plan.outputs.verified-run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Assemble the Pages site
         run: |
           mv apps/site-deploy/.cloudflare/output/v1/workers/default/assets/storybook pages
           VERSION=$(jq -r .version packages/brand-core/package.json)
-          if [ "$VERSION" != "0.0.0" ] && curl -sf "https://registry.npmjs.org/@hmziqrs%2fbrand-core/$VERSION" >/dev/null; then
-            mkdir -p pages/r
-            cp -R dist/registries/r/. pages/r/
-            cp dist/registries/theme.css pages/theme.css
+          if [ "$VERSION" = "0.0.0" ]; then
+            echo "@hmziqrs/brand-core $VERSION is unreleased; skipping registries"
           else
-            echo "@hmziqrs/brand-core $VERSION is not on npm yet; the registries are not deployed yet"
+            STATUS=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@hmziqrs%2fbrand-core/$VERSION")
+            if [ "$STATUS" = "200" ]; then
+              mkdir -p pages/r
+              cp -R dist/registries/r/. pages/r/
+              cp dist/registries/theme.css pages/theme.css
+            elif [ "$STATUS" = "404" ]; then
+              echo "@hmziqrs/brand-core $VERSION is not on npm yet; skipping registries"
+            else
+              echo "Unexpected HTTP $STATUS from registry.npmjs.org for @hmziqrs/brand-core@$VERSION" >&2
+              exit 1
+            fi
           fi
       - id: name
         run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
