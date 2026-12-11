@@ -71,13 +71,17 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
     const kind = root.dataset.sceneKind as SceneKind;
     const { sceneSeed: seed, sceneStill, sceneSettings } = root.dataset;
     import("@hmziqrs/brand-core/motion/scenes")
-      .then(({ mountScene }) => {
+      .then(async ({ mountScene }) => {
         if (gone || !root.isConnected) return;
-        const handle = mountScene(host, kind, {
+        const handle = await mountScene(host, kind, {
           seed,
           still: sceneStill !== undefined,
           settings: sceneSettings ? JSON.parse(sceneSettings) : {},
         });
+        if (gone || !root.isConnected) {
+          handle?.dispose();
+          return;
+        }
         if (!handle) {
           showFallback(root);
           return;

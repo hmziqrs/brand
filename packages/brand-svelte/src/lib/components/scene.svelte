@@ -36,9 +36,13 @@
 		const mountStill = still;
 		let cancelled = false;
 		import("@hmziqrs/brand-core/motion/scenes")
-			.then(({ mountScene }) => {
+			.then(async ({ mountScene }) => {
 				if (cancelled) return;
-				const mounted = mountScene(element, mountKind, { seed: mountSeed, still: mountStill, settings: latest });
+				const mounted = await mountScene(element, mountKind, { seed: mountSeed, still: mountStill, settings: latest });
+				if (cancelled) {
+					mounted?.dispose();
+					return;
+				}
 				handle = mounted;
 				paused = false;
 				sceneState = !mounted ? "off" : mounted.moving ? "moving" : "still";

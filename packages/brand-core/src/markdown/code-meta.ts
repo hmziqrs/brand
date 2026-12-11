@@ -58,6 +58,7 @@ export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
       fences.push({ pre: node, at: { parent, index }, lang: language?.slice("language-".length), label: titleOf(meta) })
     })
 
+    if (!fences.length) return
     const highlighter = await ensure()
     for (const fence of fences) {
       const source = fence.pre.children

@@ -36,6 +36,7 @@
 		"!dist/**/*.spec.*",
 		"!dist/**/*.stories.*",
 		"!dist/**/stories-data*",
+		"!dist/**/story-*",
 		"!dist/docs/**",
 		"!dist/templates/**",
 		"!dist/tweakers/**",
@@ -52,7 +53,8 @@
 			"types": "./dist/index.d.ts",
 			"svelte": "./dist/index.js"
 		},
-		"./styles/kit.css": "./dist/styles/kit.css"
+		"./styles/kit.css": "./dist/styles/kit.css",
+		"./package.json": "./package.json"
 	},
 	"peerDependencies": {
 		"svelte": "^5.0.0",
@@ -95,7 +97,6 @@
 		"@tailwindcss/vite": "^4.3.0",
 		"@tanstack/table-core": "^8.21.3",
 		"@types/node": "^26.6.5",
-		"bits-ui": "^2.18.0",
 		"playwright": "^1.63.0",
 		"publint": "^0.3.21",
 		"storybook": "^10.6.0",

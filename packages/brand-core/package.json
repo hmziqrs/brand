@@ -52,6 +52,9 @@
     "CHANGELOG.md"
   ],
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     "./theme.css": "./theme.css",
     "./system.css": "./system.css",
@@ -437,7 +440,8 @@
     "./donate/wallets": {
       "types": "./dist/donate/wallets.d.ts",
       "default": "./dist/donate/wallets.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "test": "vitest run",

@@ -1,19 +1,22 @@
-import { blocks } from "./blocks"
-import { coins } from "./coins"
-import { emblem } from "./emblem"
-import { helix } from "./helix"
-import { lattice } from "./lattice"
-import { layers } from "./layers"
-import { network } from "./network"
-import { mountStage, type SceneHandle, type SceneOptions } from "./stage"
-import { thread } from "./thread"
-import { tiles } from "./tiles"
+import { mountStage, type SceneBuilder, type SceneHandle, type SceneOptions } from "./stage"
 
-export const scenes = { lattice, network, layers, helix, tiles, thread, blocks, coins, emblem }
-export type SceneKind = keyof typeof scenes
+export const sceneLoaders = {
+  lattice: () => import("./lattice").then((m) => m.lattice),
+  network: () => import("./network").then((m) => m.network),
+  layers: () => import("./layers").then((m) => m.layers),
+  helix: () => import("./helix").then((m) => m.helix),
+  tiles: () => import("./tiles").then((m) => m.tiles),
+  thread: () => import("./thread").then((m) => m.thread),
+  blocks: () => import("./blocks").then((m) => m.blocks),
+  coins: () => import("./coins").then((m) => m.coins),
+  emblem: () => import("./emblem").then((m) => m.emblem),
+} as const satisfies Record<string, () => Promise<SceneBuilder>>
 
-export function mountScene(host: HTMLElement, kind: SceneKind, options?: SceneOptions): SceneHandle | null {
-  return mountStage(host, scenes[kind], options)
+export type SceneKind = keyof typeof sceneLoaders
+
+export async function mountScene(host: HTMLElement, kind: SceneKind, options?: SceneOptions): Promise<SceneHandle | null> {
+  const build = await sceneLoaders[kind]()
+  return mountStage(host, build, options)
 }
 
 export type { SceneHandle, SceneOptions }

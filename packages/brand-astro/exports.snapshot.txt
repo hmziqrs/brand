@@ -504,6 +504,7 @@
 @hmziqrs/brand-core/motion/voxel-field
 @hmziqrs/brand-core/motion/wash-glow
 @hmziqrs/brand-core/not-found-page
+@hmziqrs/brand-core/package.json
 @hmziqrs/brand-core/page
 @hmziqrs/brand-core/palette
 @hmziqrs/brand-core/palette.css
