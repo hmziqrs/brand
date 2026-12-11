@@ -23,6 +23,7 @@
 		tone,
 		empty = t.post.empty,
 		lead = false,
+		leadAs,
 		columns = 3,
 		as = "h3",
 		promote = false,
@@ -39,6 +40,8 @@
 	const first = $derived<PostItem | undefined>(posts[0]);
 	const none = $derived(posts.length === 0);
 	const others = $derived(lead ? posts.slice(1) : posts);
+	const leadHeading = $derived(leadAs ?? as);
+	const itemHeading = $derived(as === "h1" ? "h2" : as);
 	const grid = $derived(columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3");
 
 	let box = $state<HTMLElement>();
@@ -67,7 +70,7 @@
 	<div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)}>
 		{#if lead && first}
 			<div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
-				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} {as} size="xl" layout="split" picture="end" more={t.post.read} loading="eager" fetchpriority="high" {pictureClass} class="w-full">
+				<PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={leadHeading} size="xl" layout="split" picture="end" more={t.post.read} loading="eager" fetchpriority="high" {pictureClass} class="w-full">
 					{#snippet head()}<PostMeta post={first} {tone} link={false} />{/snippet}
 				</PictureCard>
 			</div>
@@ -76,7 +79,7 @@
 			<div class={cn("grid gap-x-6 gap-y-12", grid)}>
 				{#each others as post (post.title)}
 					<div data-post data-topic={post.topic} data-search={searchable(post)} class="flex min-w-0">
-						<PictureCard title={post.title} summary={post.summary} image={post.cover} art={art(post)} href={post.href} {as} {pictureClass} class="w-full">
+						<PictureCard title={post.title} summary={post.summary} image={post.cover} art={art(post)} href={post.href} as={itemHeading} {pictureClass} class="w-full">
 							{#snippet head()}<PostMeta {post} {tone} link={false} />{/snippet}
 						</PictureCard>
 					</div>

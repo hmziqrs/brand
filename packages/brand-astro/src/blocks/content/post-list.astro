@@ -18,6 +18,7 @@ const {
   posts,
   variant = "cards",
   lead = false,
+  leadAs,
   columns = 3,
   as = "h3",
   tone,
@@ -37,6 +38,8 @@ const datetime = (post: PostItem) => {
 const art = (post: PostItem) => post.art ?? artFor(post.href ?? post.title);
 const first = posts[0];
 const others = lead ? posts.slice(1) : posts;
+const leadHeading = leadAs ?? as;
+const itemHeading = as === "h1" ? "h2" : as;
 const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
 ---
 
@@ -45,7 +48,7 @@ const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
     <div data-slot="post-list" data-variant={variant} class={cn("flex flex-col gap-16", className)} {...rest}>
       {lead && first && (
         <div data-post data-topic={first.topic} data-search={searchable(first)} class="flex min-w-0">
-          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={as} size="xl" layout="split" picture="end" more={site.strings.post.read} loading="eager" fetchpriority="high" pictureClass={pictureClass} class="w-full">
+          <PictureCard title={first.title} summary={first.summary} image={first.cover} art={art(first)} href={first.href} as={leadHeading} size="xl" layout="split" picture="end" more={site.strings.post.read} loading="eager" fetchpriority="high" pictureClass={pictureClass} class="w-full">
             <PostMeta slot="head" post={first} tone={tone} link={false} />
           </PictureCard>
         </div>
@@ -54,7 +57,7 @@ const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
         <div class={cn("grid gap-x-6 gap-y-12", grid)}>
           {others.map((post) => (
             <div data-post data-topic={post.topic} data-search={searchable(post)} class="flex min-w-0">
-              <PictureCard title={post.title} summary={post.summary} image={post.cover} art={art(post)} href={post.href} as={as} pictureClass={pictureClass} class="w-full">
+              <PictureCard title={post.title} summary={post.summary} image={post.cover} art={art(post)} href={post.href} as={itemHeading} pictureClass={pictureClass} class="w-full">
                 <PostMeta slot="head" post={post} tone={tone} link={false} />
               </PictureCard>
             </div>
