@@ -232,15 +232,19 @@ function wireKit(): void {
   if (kind === "svelte") {
     rewrite(join(dest, "vite.config.ts"), [
       [
-        /const brand = fileURLToPath\(new URL\('[^']+', import\.meta\.url\)\);/,
-        "const brand = fileURLToPath(new URL('./src/lib/brand', import.meta.url));",
+        /const brand = fileURLToPath\(new URL\(['"][^'"]+['"], import\.meta\.url\)\);/,
+        'const brand = fileURLToPath(new URL("./src/lib/brand", import.meta.url));',
       ],
-      [/['"](?:\.\.\/)+packages\/brand-core\/src\/([^'"]+)\.js['"]/g, "'@hmziqrs/brand-core/$1'"],
+    ]);
+    rewriteIf(join(dest, "vite.config.ts"), [
+      [/['"](?:\.\.\/)+packages\/brand-core\/src\/([^'"]+)\.js['"]/g, '"@hmziqrs/brand-core/$1"'],
     ]);
     rewrite(join(dest, "src/app.css"), [
       [/^@source "\.\.\/\.\.\/\.\.\/packages\/brand-svelte\/src";$/m, '@source "./lib/brand";'],
     ]);
-    rewrite(join(dest, "src/lib/example.ts"), [[/(export const site = \{\s*name: )'[^']*'/, "$1'" + name + "'"]]);
+    rewrite(join(dest, "src/lib/example.ts"), [
+      [/(export const site = \{\s*name: )['"][^'"]*['"]/, `$1${JSON.stringify(name)}`],
+    ]);
     rewrite(join(dest, "src/lib/site-frame.svelte"), [[/© 2026 example\./, "© 2026 {site.name}."]]);
     return;
   }
@@ -318,7 +322,7 @@ function makeStatic(pkgPath: string): void {
     delete pkg.devDependencies?.["@sveltejs/adapter-bun"];
     pkg.devDependencies = { ...pkg.devDependencies, "@sveltejs/adapter-static": "^4.0.1" };
     rewrite(join(dest, "vite.config.ts"), [
-      [/from '@sveltejs\/adapter-bun';/, "from '@sveltejs/adapter-static';"],
+      [/from ['"]@sveltejs\/adapter-bun['"];/, 'from "@sveltejs/adapter-static";'],
       [/adapter: adapter\(\)/, "adapter: adapter(),\n\t\t\tprerender: { handleMissingId: 'ignore' }"],
     ]);
     remove(
