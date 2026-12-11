@@ -15,6 +15,7 @@ type PkgJson = {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
   imports?: Record<string, string>;
+  packageManager?: string;
   trustedDependencies?: string[];
   version: string;
 };
@@ -113,8 +114,11 @@ try {
   }
   console.log(`   @hmziqrs/brand-core: ${core}`);
   pkg.trustedDependencies = ["esbuild", "sharp"];
+  const { packageManager } = readJson<PkgJson>(join(root, "package.json"));
+  if (packageManager) pkg.packageManager = packageManager;
   writeJson(pkgPath, pkg);
   writeReadme();
+  writeAgeGate();
   rewriteAll(join(dest, "src"), [
     [new RegExp(`\\b${kind}-app\\b`, "g"), name],
     [/\bsite: (["'])(?:freeoxide|blog|hmziq)\1/g, `site: $1${name}$1`],
@@ -135,7 +139,7 @@ try {
     const kit = `${registry}/r/${kind}/kit.json`;
     if (kind === "svelte") run("bunx", ["shadcn-svelte", "add", kit, "--yes", "--overwrite"], dest);
     else {
-      run("bunx", ["shadcn@latest", "add", kit, "--yes", "--overwrite"], dest);
+      run("bunx", ["shadcn@4.24.1", "add", kit, "--yes", "--overwrite"], dest);
       const kitDir = join(dest, "src/components/brand");
       rewriteAll(kitDir, [[/(["'])src\/components\/brand\//g, "$1$$brand/"]]);
       run("bun", [join(root, "scripts/codemods/brand-imports.ts"), "--root", kitDir, "--src", kitDir], dest);
@@ -238,12 +242,10 @@ function writeSiteModule(): void {
     [
       'import { defineSite } from "@hmziqrs/brand-core/site";',
       "",
-      "// The site config: name, links, nav, footer, socials. Kit pieces read their defaults from it.",
       "export default defineSite({",
       `  id: ${JSON.stringify(slug)},`,
       `  name: ${JSON.stringify(name)},`,
       '  url: "https://example.com",',
-      "  // The icons new-project rendered into public/.",
       '  icons: { dir: "./public" },',
       "  nav: [],",
       "});",
@@ -258,10 +260,6 @@ function writeCopySources(kitDir: string): void {
   writeFileSync(
     file,
     [
-      "/*",
-      " * Class sources for the copied kit: the kit folder and core's source. new-project",
-      " * writes this file; the linked kit's version points at its workspace neighbours.",
-      " */",
       '@source "../";',
       '@source "../../../../node_modules/@hmziqrs/brand-core/src";',
       "",
@@ -333,6 +331,15 @@ function writeComponents(registry: string): void {
     iconLibrary: "lucide",
     registries: { "@hmziq": `${registry}/r/astro/{name}.json` },
   });
+}
+
+function writeAgeGate(): void {
+  const oneDayInSeconds = 24 * 60 * 60;
+  const ownPackages = ["@hmziqrs/brand-core", "@hmziqrs/brand-check"];
+  writeFileSync(
+    join(dest, "bunfig.toml"),
+    ["[install]", `minimumReleaseAge = ${oneDayInSeconds}`, `minimumReleaseAgeExcludes = ${JSON.stringify(ownPackages)}`, ""].join("\n"),
+  );
 }
 
 function writeReadme(): void {

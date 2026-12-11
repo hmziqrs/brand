@@ -31,8 +31,10 @@ export function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, "utf8")) as T;
 }
 
+export const serializeJson = (value: unknown): string => JSON.stringify(value, null, "\t") + "\n";
+
 export function writeJson(path: string, value: unknown): void {
-  writeFileSync(path, JSON.stringify(value, null, "\t") + "\n");
+  writeFileSync(path, serializeJson(value));
 }
 
 export const rel = (root: string, file: string): string => relative(root, file).split("\\").join("/");

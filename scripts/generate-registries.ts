@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildGraph, buildItems, findCycle, kebab, npmDependencies, readJson, REGISTRY_BASE, resolveImport, stripBlockComments, blankTemplateLiterals, walkFiles, writeJson, abs, rel, type BuildConfig, type Item, type Seed } from "./registry-lib.ts";
+import { buildGraph, buildItems, findCycle, kebab, npmDependencies, readJson, REGISTRY_BASE, resolveImport, serializeJson, stripBlockComments, blankTemplateLiterals, walkFiles, writeJson, abs, rel, type BuildConfig, type Item, type Seed } from "./registry-lib.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -13,6 +13,8 @@ type PkgJson = { version?: string; dependencies?: Record<string, string>; devDep
 
 const roster: Piece[] = readJson<{ pieces: Piece[] }>(`${root}/packages/brand-roster/pieces.json`).pieces;
 const coreVersion: string = readJson<PkgJson>(`${root}/packages/brand-core/package.json`).version ?? "";
+const checkOnly = process.argv.includes("--check");
+const stale: string[] = [];
 const HOMEPAGE = `${REGISTRY_BASE}/`;
 
 const GROUP_LABEL: Record<string, string> = { brand: "Brand piece", site: "Site block", content: "Content piece", app: "App block" };
@@ -172,6 +174,11 @@ function labelItems(_items: { name: string }[], pieceSeeds: PieceSeed[], stockSe
   return labels;
 }
 
+function emit(path: string, registry: unknown): void {
+  if (!checkOnly) writeJson(path, registry);
+  else if (readFileSync(path, "utf8") !== serializeJson(registry)) stale.push(rel(root, path));
+}
+
 function generateSvelte(): number {
   const kitRoot = `${root}/packages/brand-svelte`;
   const src = `${kitRoot}/src/lib`;
@@ -218,7 +225,7 @@ function generateSvelte(): number {
       files: item.files.map((file) => ({ path: `src/lib/${file}`, type: "registry:file", target: file })),
     })),
   };
-  writeJson(`${kitRoot}/registry.json`, registry);
+  emit(`${kitRoot}/registry.json`, registry);
   return registry.items.length;
 }
 
@@ -267,11 +274,16 @@ function generateAstro(): number {
       })),
     })),
   };
-  writeJson(`${kitRoot}/registry.json`, registry);
+  emit(`${kitRoot}/registry.json`, registry);
   return registry.items.length;
 }
 
 const svelteCount = generateSvelte();
 const astroCount = generateAstro();
-console.log(`Svelte registry: ${svelteCount} items -> packages/brand-svelte/registry.json`);
-console.log(`Astro registry:  ${astroCount} items -> packages/brand-astro/registry.json`);
+if (stale.length) {
+  console.error(`Out of date: ${stale.join(", ")}. Run: bun run registry:generate`);
+  process.exit(1);
+}
+const outcome = checkOnly ? "up to date" : "written";
+console.log(`Svelte registry: ${svelteCount} items, ${outcome}.`);
+console.log(`Astro registry: ${astroCount} items, ${outcome}.`);

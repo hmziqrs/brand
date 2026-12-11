@@ -57,6 +57,7 @@ jobs:
       - run: bun run lint
       - run: bun run test
       - run: bun run check:parity
+      - run: bun run check:registries
       - run: bun run check:contrast
       - run: bun run check:assets
 
@@ -95,6 +96,20 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - run: bun run check:packed
+
+  fresh-copy:
+    needs: plan
+    if: needs.plan.outputs.heavy == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [svelte, astro]
+        mode: ["", --static]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: bun run check:fresh-copy ${{ matrix.kind }} ${{ matrix.mode }}
 
   build:
     runs-on: ubuntu-latest
