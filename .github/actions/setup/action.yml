@@ -1,5 +1,11 @@
 name: Setup Bun and install
-description: Node 24, Bun 1.4.5, package builds cached by source hash, frozen install.
+description: Node 24, Bun from package.json, package builds and Bun cache, frozen install.
+
+inputs:
+  save-cache:
+    description: Save caches on miss (enable on a single job to avoid concurrent cache races)
+    required: false
+    default: "false"
 
 runs:
   using: composite
@@ -10,13 +16,38 @@ runs:
         package-manager-cache: false
     - uses: oven-sh/setup-bun@v2
       with:
-        bun-version: 1.4.5
+        bun-version-file: package.json
         no-cache: true
     - id: key
       shell: bash
       run: |
-        inputs=$(git rev-parse HEAD:packages/brand-core HEAD:packages/brand-check HEAD:packages/brand-astro HEAD:assets/fonts HEAD:assets/social/source HEAD:scripts/ensure-built.ts HEAD:bun.lock HEAD:package.json)
+        inputs=$(git rev-parse \
+          HEAD:packages/brand-core/src \
+          HEAD:packages/brand-core/package.json \
+          HEAD:packages/brand-core/tsup.config.ts \
+          HEAD:packages/brand-core/scripts/sync-assets.ts \
+          HEAD:packages/brand-check/src \
+          HEAD:packages/brand-check/bin \
+          HEAD:packages/brand-check/index.ts \
+          HEAD:packages/brand-check/package.json \
+          HEAD:packages/brand-check/tsup.config.ts \
+          HEAD:packages/brand-astro/integration \
+          HEAD:packages/brand-astro/package.json \
+          HEAD:packages/brand-astro/tsup.config.ts \
+          HEAD:assets/fonts \
+          HEAD:assets/social/source \
+          HEAD:scripts/ensure-built.ts \
+          HEAD:bun.lock \
+          HEAD:package.json)
         echo "dist=dist-$RUNNER_OS-$RUNNER_ARCH-$(sha256sum <<<"$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"
+        echo "bun=bun-install-$RUNNER_OS-$RUNNER_ARCH-$(sha256sum bun.lock | cut -c1-40)" >> "$GITHUB_OUTPUT"
+    - id: bun-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.bun/install/cache
+        key: ${{ steps.key.outputs.bun }}
+        restore-keys: |
+          bun-install-${{ runner.os }}-${{ runner.arch }}-
     - id: dist
       uses: actions/cache/restore@v6
       with:
@@ -27,13 +58,14 @@ runs:
           packages/brand-check/dist
           packages/brand-astro/dist
         key: ${{ steps.key.outputs.dist }}
-    - name: Date restored builds after their sources
-      if: steps.dist.outputs.cache-hit == 'true'
-      shell: bash
-      run: find packages/brand-core/dist packages/brand-check/dist packages/brand-astro/dist -type f -exec touch {} +
     - shell: bash
       run: bun install --frozen-lockfile
-    - if: steps.dist.outputs.cache-hit != 'true'
+    - if: inputs.save-cache == 'true' && steps.bun-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.bun/install/cache
+        key: ${{ steps.key.outputs.bun }}
+    - if: inputs.save-cache == 'true' && steps.dist.outputs.cache-hit != 'true'
       uses: actions/cache/save@v6
       with:
         path: |

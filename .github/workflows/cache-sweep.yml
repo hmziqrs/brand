@@ -7,6 +7,7 @@ on:
     inputs:
       days:
         description: "Delete caches unused for this many days"
+        type: string
         default: "3"
 
 permissions:
@@ -21,8 +22,13 @@ jobs:
       DAYS: ${{ inputs.days || '3' }}
     steps:
       - run: |
-          gh cache list --limit 1000 --json id,key,lastAccessedAt --jq ".[] | select((.lastAccessedAt | sub(\"\\\\.[0-9]+Z$\"; \"Z\") | fromdateiso8601) < (now - $DAYS * 86400)) | [.id, .key] | @tsv" |
+          if [[ ! "$DAYS" =~ ^[0-9]+$ ]]; then
+            echo "Invalid days value: $DAYS" >&2
+            exit 1
+          fi
+          gh cache list --limit 1000 --json id,key,lastAccessedAt |
+            jq -r --argjson days "$DAYS" '.[] | select((.lastAccessedAt | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) < (now - $days * 86400)) | [.id, .key] | @tsv' |
             while IFS=$'\t' read -r id key; do
               echo "Deleting $key"
-              gh cache delete "$id"
+              gh cache delete "$id" || true
             done
