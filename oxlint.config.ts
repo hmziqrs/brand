@@ -6,27 +6,13 @@ export default defineConfig({
   extends: [base, typeAware],
   overrides: [
     {
-      files: ["packages/*/src/**/scripts/**", "apps/*/src/**/scripts/**"],
-      rules: {
-        "no-console": "error",
-        "max-lines-per-function": [
-          "error",
-          {
-            max: 100,
-            skipBlankLines: true,
-            skipComments: true,
-          },
-        ],
-      },
-    },
-    {
       files: ["packages/brand-check/src/cli/**"],
       rules: {
         "no-console": "off",
       },
     },
     {
-      files: ["boilerplates/**/src/**", "assets/**/src/**"],
+      files: ["assets/**/src/**"],
       rules: {
         "no-console": "off",
       },
@@ -71,7 +57,6 @@ export default defineConfig({
         "typescript/no-unnecessary-condition": "error",
         "typescript/prefer-nullish-coalescing": "error",
         "no-nested-ternary": "error",
-        "unicorn/no-nested-ternary": "error",
         "no-implicit-coercion": "error",
         "no-empty-function": "error",
         "unicorn/no-useless-undefined": "error",

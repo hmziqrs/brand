@@ -123,7 +123,7 @@ export async function prepareLint(argv: readonly string[], cwd: string): Promise
   const name = `.hmziq-brand-oxlint-${process.pid}.mjs`;
   const config = join(cwd, name);
   writeFileSync(config, wrapperSource(missing, consumer));
-  return { args: [...args, "--ignore-pattern", name, "-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };
+  return { args: [...args, "--ignore-pattern", ".hmziq-brand-oxlint-*.mjs", "-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };
 }
 
 export function runLint(argv: string[], cwd: string): Promise<number> {

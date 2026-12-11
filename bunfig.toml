@@ -1,6 +1,3 @@
-# The age gate: a newly published version waits a day before a fresh install may
-# take it. The listed packages (the exclusions carried over from the old config,
-# by name) install as soon as they are published.
 [install]
 minimumReleaseAge = 86400
 minimumReleaseAgeExcludes = [

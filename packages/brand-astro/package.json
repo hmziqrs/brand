@@ -47,7 +47,7 @@
   "scripts": {
     "build": "tsup",
     "prepack": "bun run build",
-    "typecheck": "tsc -p integration/tsconfig.json && astro check --minimumFailingSeverity warning",
+    "typecheck": "tsc -p integration/tsconfig.json && astro check --minimumFailingSeverity hint",
     "check:a11y": "bun scripts/axe.ts",
     "test": "bun test test"
   },

@@ -19,6 +19,7 @@ const { size = 22, reach = 115, lift = 58, quiet = false, class: className } = A
 
   mountEach<HTMLElement>("[data-slot='voxel-field']", (root) => {
     const canvas = root.querySelector("canvas");
-    if (canvas) return mountVoxelField(canvas, JSON.parse(root.dataset.options ?? "{}"));
+    if (!canvas) return undefined;
+    return mountVoxelField(canvas, JSON.parse(root.dataset.options ?? "{}"));
   });
 </script>

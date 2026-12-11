@@ -12,7 +12,6 @@ const pages = [
 
 export default defineSite({
   preset: hmziq,
-  // why: the owner's identity (family row, author, signature) comes from the preset; the kit's own site shows no credit.
   credit: false,
   id: "hmziq",
   url: "https://brand.hmziq.rs",

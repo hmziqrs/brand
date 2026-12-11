@@ -9,7 +9,7 @@ const theme = ["packages/brand-core/palette.css", "packages/brand-core/system.cs
 const report = contrastReport(theme, { palette: read("packages/brand-core/palette.css"), kit: read("packages/brand-astro/src/styles/kit.css") })
 
 for (const result of report.results) {
-  const mark = result.pass ? "ok  " : "FAIL"
+  const mark = result.waived ? "waived" : result.pass ? "ok    " : "FAIL  "
   console.log(`${mark} ${result.label.padEnd(38)} dark ${result.ratio.dark.toFixed(1).padStart(4)}  light ${result.ratio.light.toFixed(1).padStart(4)}  (min ${result.min})`)
 }
 

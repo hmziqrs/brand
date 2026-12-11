@@ -149,7 +149,7 @@
 			<InputGroupInput id="input-secure-19" aria-label="Website URL" />
 				<InputGroupAddon align="inline-end">
 					<InputGroupButton onclick={() => (isFavorite = !isFavorite)} size="icon-xs" aria-label="Favorite">
-						<Star data-favorite={isFavorite} class="lucide data-[favorite=true]:fill-blue-600 data-[favorite=true]:stroke-blue-600" />
+						<Star data-favorite={isFavorite} class="lucide data-[favorite=true]:fill-accent data-[favorite=true]:stroke-accent" />
 					</InputGroupButton>
 				</InputGroupAddon>
 		</InputGroupRoot>

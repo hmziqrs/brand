@@ -20,21 +20,15 @@ const siteDefines = [...astroDefines, "apps/site/src"];
 const svelteDefines = ["packages/brand-core", "packages/brand-svelte/src", "boilerplates/svelte-app/src"];
 
 const stock = ["packages/brand-astro/src/starwind/**", "packages/brand-svelte/src/lib/ui/**", "!packages/brand-svelte/src/lib/ui/combobox/**"];
+const stockWithoutStories = [...stock, "!packages/brand-svelte/src/lib/ui/**/*.stories.svelte"];
 
 const ditherName = "packages/brand-core/src/motion/dither-name.ts";
+const materialTextCss = "packages/brand-core/material-text.css";
 const drawings = [
   "packages/brand-core/src/logo.ts",
   ditherName,
-  "packages/brand-core/material-text.css",
-  "apps/site/src/components/own-page.astro",
+  materialTextCss,
   "apps/site/src/components/slop-page.astro",
-  "apps/site/src/components/og-card.astro",
-];
-
-const generated = [
-  "packages/brand-core/shader-posters-lazy.js",
-  "boilerplates/astro-app/src/components/kit/changelog-data.ts",
-  "packages/brand-svelte/src/lib/blocks/content/stories-data-changelog.ts",
 ];
 
 const coreDrawings = ["packages/brand-core/book.css"];
@@ -48,7 +42,7 @@ export default defineConfig({
       name: "colors",
       paths: [...kit, ...coreCss.filter((path) => !["packages/brand-core/theme.css", "packages/brand-core/system.css", "packages/brand-core/palette.css"].includes(path))],
       rules: ["colors"],
-      exempt: { colors: [...stock, ...drawings, ...coreDrawings] },
+      exempt: { colors: [...stockWithoutStories, ...drawings.filter((path) => path !== materialTextCss), ...coreDrawings] },
     },
     {
       name: "motion",
@@ -59,7 +53,6 @@ export default defineConfig({
       name: "labels",
       paths: [...kit, ...coreCss],
       rules: ["labels"],
-      exempt: { labels: stock },
     },
     {
       name: "scale",
@@ -67,7 +60,7 @@ export default defineConfig({
       rules: ["scale", "scale-names"],
       exempt: {
         scale: drawings.filter((path) => path !== ditherName),
-        "scale-names": [...stock, "!packages/brand-svelte/src/lib/ui/**/*.stories.svelte"],
+        "scale-names": stockWithoutStories,
       },
     },
     { name: "classes-astro-kit", paths: ["packages/brand-astro/src"], stylesheet: astroSheet, defines: astroDefines, rules: ["classes"] },
@@ -83,8 +76,8 @@ export default defineConfig({
       rules: ["suppressions"],
       enable: ["comments"],
       exempt: {
-        comments: [...generated, fixtures],
-        suppressions: ["packages/brand-check/src/rules/suppressions.ts", fixtures],
+        comments: [fixtures],
+        suppressions: [fixtures],
       },
     },
     { name: "html-site", paths: [], html: "apps/site/dist", rules: ["above-h1", "labels"] },

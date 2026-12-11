@@ -16,7 +16,6 @@
 	import Segmented from "$brand/components/segmented.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Kbd } from "$brand/ui/kbd/index.js";
-	import type { Snippet } from "svelte";
 	import { groups } from "./system-overview.stories-data.js";
 
 	const stock = [

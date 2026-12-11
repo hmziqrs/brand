@@ -18,6 +18,7 @@ export default {
     "typescript/restrict-template-expressions": "error",
     "typescript/no-base-to-string": "error",
     "typescript/no-misused-promises": "error",
+    "no-throw-literal": "off",
     "typescript/only-throw-error": "error",
     "typescript/return-await": [
       "error",

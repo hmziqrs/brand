@@ -19,6 +19,7 @@ const { text, label, look = "dots", pitch = 9, min = 5, cols = 140, reach = 120,
 
   mountEach<HTMLElement>("[data-slot='pixel-name']", (root) => {
     const canvas = root.querySelector("canvas");
-    if (canvas) return mountPixelName(canvas, JSON.parse(root.dataset.options ?? "{}"));
+    if (!canvas) return undefined;
+    return mountPixelName(canvas, JSON.parse(root.dataset.options ?? "{}"));
   });
 </script>

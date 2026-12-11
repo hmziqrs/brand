@@ -5,7 +5,7 @@
 	import Play from "@lucide/svelte/icons/play";
 	import { Button } from "$brand/ui/button/index.js";
 	import { canRunScenes } from "@hmziqrs/brand-core/motion/scenes/support";
-	import type { SceneHandle, SceneOptions } from "@hmziqrs/brand-core/motion/scenes";
+	import type { SceneHandle } from "@hmziqrs/brand-core/motion/scenes";
 	import type { SceneProps } from "@hmziqrs/brand-core/props";
 
 	let {

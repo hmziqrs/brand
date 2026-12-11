@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { BrandDevCheckProps } from "@hmziqrs/brand-core/props";
 
-	const _props: BrandDevCheckProps = $props();
+	const props: BrandDevCheckProps = $props();
 
 	const warn = (rule: string, el?: Element | null) => {
 		console.warn(`[brand] ${rule}`, el ?? "");
@@ -75,6 +75,7 @@
 	};
 
 	$effect(() => {
+		void props;
 		if (!import.meta.env.DEV) return;
 		const timer = setTimeout(check, 0);
 		return () => clearTimeout(timer);

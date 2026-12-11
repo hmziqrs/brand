@@ -8,7 +8,7 @@ export default defineConfig({
   trailingSlash: "always",
   devToolbar: { enabled: false },
   integrations: [
-    brand({ site: "./src/site.ts", css: "all" }),
+    brand({ site: "./src/site.ts", css: "all", check: "error" }),
     sitemap({ filter: (page) => !page.includes("/media/raw/") && !page.includes("/tokens/") }),
   ],
 });

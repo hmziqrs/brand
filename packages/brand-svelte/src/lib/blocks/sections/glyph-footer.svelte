@@ -8,7 +8,7 @@
 	import FooterColumns from "$brand/components/footer-columns.svelte";
 	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
-	import { footerCredit, footerLabel } from "$brand/components/footer-ui.js";
+	import { footerCredit } from "$brand/components/footer-ui.js";
 	import { socialLabel } from "@hmziqrs/brand-core/social";
 	import type { GlyphFooterProps } from "@hmziqrs/brand-core/props";
 

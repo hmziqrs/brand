@@ -1,4 +1,4 @@
-import { classLists } from "../classes.ts"
+import { blankComments, classLists } from "../classes.ts"
 import { lineAt } from "../files.ts"
 import type { Finding } from "../types.ts"
 
@@ -35,7 +35,7 @@ export function labels(file: string, source: string): Finding[] {
     found.push({ rule: "labels", file, line, message, snippet: snippetOf(classes) })
   }
 
-  for (const list of classLists(source)) {
+  for (const list of classLists(blankComments(file, source))) {
     if (isLabel(list.text)) report(list.at, list.text)
   }
   return found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0))

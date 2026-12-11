@@ -23,7 +23,7 @@ and the docs page's right column.
 Example copy for a sub-section. A link to [the kit](https://blog.acme.test)
 and an image for the cover:
 
-![Example cover image](/covers/example.svg)
+![Example cover](/covers/example.svg)
 
 - Write in Markdown, deploy from the laptop
 - No client bundle beyond what a page asks for

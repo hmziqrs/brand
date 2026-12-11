@@ -92,10 +92,6 @@
 	<Button {...props} variant="destructive">Delete this workspace</Button>
 {/snippet}
 
-{#snippet inviteTrigger(props: Record<string, unknown>)}
-	<Button {...props}>Invite people</Button>
-{/snippet}
-
 {#snippet inviteForm(ariaBusy: boolean)}
 	<form
 		id="story-invite"

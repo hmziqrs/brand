@@ -37,6 +37,7 @@
 	const nativeTicker = (id: number) => options.find((o) => o.routes.some((r) => r.chain.chainId === id && !r.token))?.ticker ?? "ETH";
 	const token = (id: number, contract: string) => {
 		for (const o of options) for (const r of o.routes) if (r.chain.chainId === id && r.token?.toLowerCase() === contract.toLowerCase()) return { ticker: o.ticker, decimals: r.decimals };
+		return undefined;
 	};
 	const format = (units: bigint, decimals: number) => {
 		const whole = units / 10n ** BigInt(decimals);

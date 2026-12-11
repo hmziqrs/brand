@@ -1,4 +1,3 @@
-<!-- Placeholder line art for a dark page; frontmatter `lineArt` makes the kit invert it on light pages. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none" stroke="#FAFAFA" stroke-width="2">
   <rect width="1200" height="675" fill="#0A0A0A" stroke="none" />
   <circle cx="980" cy="120" r="40" />
