@@ -141,6 +141,17 @@ describe("site.link", () => {
 		expect(s.tagHref?.("cli")).toBe("/blog/tags/cli")
 		expect(blog.topicHref).toBeUndefined()
 	})
+
+	it("applies trailingSlash mode to internal routes while skipping file paths", () => {
+		const always = defineSite({ id: "blog", url: "https://blog.hmziq.rs", trailingSlash: "always", tags: { href: (t) => `/tags/${t}` } })
+		expect(always.link("/")).toBe("/")
+		expect(always.link("/posts")).toBe("/posts/")
+		expect(always.link("/rss.xml")).toBe("/rss.xml")
+		expect(always.tagHref?.("cli")).toBe("/tags/cli/")
+		const never = defineSite({ id: "blog", url: "https://blog.hmziq.rs", trailingSlash: "never" })
+		expect(never.link("/posts/")).toBe("/posts")
+		expect(never.link("/")).toBe("/")
+	})
 })
 
 describe("site.isCurrent", () => {

@@ -309,20 +309,38 @@ function barrelFiles(ref: ImportRef, target: string, from: string): string[] | n
   return files.filter((entry): entry is string => typeof entry === "string" && inLibrary(entry));
 }
 
-function addImports(file: string, brandTarget: string, aliases: readonly BrandAlias[], add: (target: string) => void, siteOnly = false) {
+const isLibrarySpec = (spec: string, aliases: readonly BrandAlias[]) =>
+  spec.startsWith("#brand/") || spec.startsWith("@hmziqrs/") || matchAlias(spec, aliases);
+
+const isLocalTarget = (spec: string, target: string) =>
+  spec.startsWith(".") && !target.split(sep).includes("node_modules");
+
+function addImports(
+  file: string,
+  brandTarget: string,
+  aliases: readonly BrandAlias[],
+  add: (target: string) => void,
+  { siteOnly = false, extraTracked }: { siteOnly?: boolean; extraTracked?: Set<string> } = {},
+) {
+  const followLocal = extraTracked?.has(file) ?? false;
   for (const ref of importsOf(readFileSync(file, "utf8"), extname(file))) {
-    if (siteOnly && !ref.spec.startsWith("#brand/") && !ref.spec.startsWith("@hmziqrs/") && !matchAlias(ref.spec, aliases)) continue;
+    if (siteOnly && !isLibrarySpec(ref.spec, aliases)) continue;
     const target = resolveSpecifier(ref.spec, file, brandTarget, aliases);
-    if (!target || !inLibrary(target)) continue;
-    for (const entry of barrelFiles(ref, target, file) ?? [target]) add(entry);
+    if (!target) continue;
+    if (inLibrary(target)) {
+      for (const entry of barrelFiles(ref, target, file) ?? [target]) add(entry);
+    } else if (followLocal && isLocalTarget(ref.spec, target)) {
+      extraTracked?.add(target);
+      add(target);
+    }
   }
 }
 
-function drainQueue(queue: string[], brandTarget: string, aliases: readonly BrandAlias[], add: (target: string) => void) {
+function drainQueue(queue: string[], brandTarget: string, aliases: readonly BrandAlias[], add: (target: string) => void, extraTracked: Set<string>) {
   while (queue.length) {
     const file = queue.pop() as string;
     if (!CODE.has(extname(file)) || !existsSync(file)) continue;
-    addImports(file, brandTarget, aliases, add);
+    addImports(file, brandTarget, aliases, add, { extraTracked });
   }
 }
 
@@ -339,7 +357,7 @@ export function brandGraph({ root, srcDir, extra = [], roots = [], aliases = [] 
   let siteFiles = 0;
   walk(srcDir, (file) => {
     siteFiles++;
-    addImports(file, brandTarget, aliases, add, true);
+    addImports(file, brandTarget, aliases, add, { siteOnly: true });
   });
   for (const name of CORE_CLASS_MODULES) {
     const file = join(coreSrc, name);
@@ -347,10 +365,11 @@ export function brandGraph({ root, srcDir, extra = [], roots = [], aliases = [] 
   }
   walk(join(coreSrc, "markdown"), add);
   const extraSet = new Set(extra.map((file) => resolve(root, file)));
+  const extraTracked = new Set(extraSet);
   for (const file of extraSet) add(file);
   for (const file of roots) queue.push(file);
 
-  drainQueue(queue, brandTarget, aliases, add);
+  drainQueue(queue, brandTarget, aliases, add, extraTracked);
   for (const file of files) if (!SOURCE.has(extname(file)) && !extraSet.has(file)) files.delete(file);
   return { files, siteFiles };
 }

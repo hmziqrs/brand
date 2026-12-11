@@ -27,6 +27,7 @@
 		picture = "start",
 		more,
 		loading = "lazy",
+		fetchpriority,
 		pictureClass,
 		head,
 		class: className,
@@ -87,6 +88,7 @@
 					width={imageWidth}
 					height={imageHeight}
 					{loading}
+					{fetchpriority}
 					decoding="async"
 					class={cn("absolute inset-0 size-full object-cover", image.lineArt && "invert dark:invert-0")}
 				/>
@@ -97,8 +99,13 @@
 		</span>
 	{/if}
 	<span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-6" : "gap-3")}>
-		{@render head?.()}
-		<svelte:element this={as} class={titleClass}>{title}</svelte:element>
+		{#if as === "h1"}
+			<svelte:element this={as} class={titleClass}>{title}</svelte:element>
+			{#if head}<span class="order-first">{@render head()}</span>{/if}
+		{:else}
+			{@render head?.()}
+			<svelte:element this={as} class={titleClass}>{title}</svelte:element>
+		{/if}
 		{#if summary}<span class={summaries[size]}>{summary}</span>{/if}
 		{#if meta}<span class="mt-auto text-sm text-muted-foreground">{meta}</span>{/if}
 		{#if more}<span class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-brand-ink">{more} <ArrowRight class="lucide size-4" /></span>{/if}

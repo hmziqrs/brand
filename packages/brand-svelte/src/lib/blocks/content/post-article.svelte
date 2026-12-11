@@ -42,7 +42,19 @@
 		class: className,
 		children,
 		rail,
-	}: PostArticleProps & { class?: string; children?: Snippet; rail?: Snippet } = $props();
+		aside,
+		before,
+		after,
+		beforeNewsletter,
+	}: PostArticleProps & {
+		class?: string;
+		children?: Snippet;
+		rail?: Snippet;
+		aside?: Snippet;
+		before?: Snippet;
+		after?: Snippet;
+		beforeNewsletter?: Snippet;
+	} = $props();
 
 	const band = $derived(typeof newsletter === "object" ? newsletter : {});
 	const author = $derived(authorProp === false ? undefined : (authorProp ?? site.author));
@@ -76,7 +88,7 @@
 		/>
 
 		<Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
-			<div class={recipes.rail}>
+			<div class={aside ? recipes.railAside : recipes.rail}>
 				{#if items.length > 0 || rail}
 					<aside data-post-rail class="hidden flex-col gap-12 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
 						{#if items.length > 0}<PostContents {items} variant="rail" class="lg:static" />{/if}
@@ -86,6 +98,7 @@
 				<div class="min-w-0 lg:col-start-2">
 					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-12 lg:hidden" />{/if}
 					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
+					{@render before?.()}
 					{#if children}
 						<Prose size="post" copy class={recipes.measure}>{@render children?.()}</Prose>
 					{/if}
@@ -126,12 +139,18 @@
 							{/each}
 						</div>
 					{/if}
+					{@render after?.()}
 					<div class={recipes.measure}>
 						{#if share}<ShareBar {url} title={post.title} class="mt-16" />{/if}
 						{#if author}<Byline {author} class="mt-12 border-t border-border pt-8" />{/if}
 						{#if back}<BackLink href={back.href} label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
 					</div>
 				</div>
+				{#if aside}
+					<aside data-post-aside class="hidden flex-col gap-8 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
+						{@render aside()}
+					</aside>
+				{/if}
 			</div>
 		</Section>
 	</div>
@@ -141,6 +160,8 @@
 			<PostList posts={related} variant="pictures" {tone} />
 		</Section>
 	{/if}
+
+	{@render beforeNewsletter?.()}
 
 	{#if newsletter}<NewsletterBand {...band} class="mt-24 md:mt-32" />{/if}
 </article>

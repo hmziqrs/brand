@@ -240,6 +240,7 @@ export type PostListProps = {
   variant?: "cards" | "list" | "archive" | "rows" | "pictures";
   empty?: string;
   lead?: boolean;
+  leadAs?: HeadingLevel;
   columns?: 2 | 3;
   as?: HeadingLevel;
   promote?: boolean;

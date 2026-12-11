@@ -1,6 +1,6 @@
 import { resolveCredit, type Credit, type CreditInput } from "./credit"
 import { formatDate, type MonthStyle } from "./format"
-import { joinBase, stripBase } from "./paths"
+import { applyTrailingSlash, joinBase, stripBase, type TrailingSlash } from "./paths"
 import type { SocialPlatform } from "./social"
 import { deepMerge, resolveStrings, type DeepPartial, type KitStrings } from "./strings"
 import { toneFor, type CategoryTone } from "./tones"
@@ -20,6 +20,7 @@ export interface SiteInput {
   id: string
   url: string
   basePath?: string
+  trailingSlash?: TrailingSlash
   name?: string
   shortName?: string
   wordmark?: string
@@ -68,6 +69,7 @@ export interface Site {
   maker?: string
   url: string
   basePath: string
+  trailingSlash: TrailingSlash
   tagline?: string
   description?: string
   lang: string
@@ -182,6 +184,7 @@ export function defineSite(siteInput: SiteInput): Site {
   const url = input.url.replace(/\/+$/, "")
   const basePathText = input.basePath?.trim()
   const basePath = basePathText !== undefined && basePathText !== "" ? basePathText : "/"
+  const trailingSlash = pick(input.trailingSlash, "ignore")
   const name = pick(pick(input.name, entry?.name), id)
   const wordmark = pick(input.wordmark, id)
   const maker = input.maker === false ? undefined : pick(input.maker, entry?.maker)
@@ -192,7 +195,7 @@ export function defineSite(siteInput: SiteInput): Site {
   const tags = pick(input.tags, {})
   const socials = pick(input.socials, [])
   const host = siteHost(url)
-  const link = (path: string) => joinBase(basePath, path)
+  const link = (path: string) => applyTrailingSlash(joinBase(basePath, path), trailingSlash)
 
   const isExternal = (href: string): boolean => {
     const h = href.trim()
@@ -230,6 +233,7 @@ export function defineSite(siteInput: SiteInput): Site {
     maker,
     url,
     basePath,
+    trailingSlash,
     tagline: input.tagline,
     description: pick(input.description, input.tagline),
     lang: pick(input.lang, "en"),

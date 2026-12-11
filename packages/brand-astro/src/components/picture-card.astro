@@ -27,6 +27,7 @@ const {
   picture = "start",
   more,
   loading,
+  fetchpriority,
   pictureClass,
   class: className,
   ...rest
@@ -80,14 +81,29 @@ const titleClass = ["text-foreground decoration-brand-ink underline-offset-4 gro
           pictureClass,
         )}
       >
-        {image ? <ThemedImage image={image} loading={loading} class="absolute inset-0 size-full object-cover" /> : art && <LineArt kind={art} />}
+        {image ? <ThemedImage image={image} loading={loading} fetchpriority={fetchpriority} class="absolute inset-0 size-full object-cover" /> : art && <LineArt kind={art} />}
         {tag && <Tag class="absolute bottom-3 left-3">{tag}</Tag>}
       </span>
     )
   }
   <span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-6" : "gap-3")}>
-    <slot name="head" />
-    <Title class={titleClass}>{title}</Title>
+    {
+      as === "h1" ? (
+        <>
+          <Title class={titleClass}>{title}</Title>
+          {head && (
+            <span class="order-first">
+              <slot name="head" />
+            </span>
+          )}
+        </>
+      ) : (
+        <>
+          <slot name="head" />
+          <Title class={titleClass}>{title}</Title>
+        </>
+      )
+    }
     {summary && <span class={summaries[size]}>{summary}</span>}
     {meta && <span class="mt-auto text-sm text-muted-foreground">{meta}</span>}
     {

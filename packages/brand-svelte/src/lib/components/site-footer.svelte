@@ -21,6 +21,7 @@
 
 	type Props = SiteFooterProps & Omit<HTMLAttributes<HTMLElement>, "children" | "class" | keyof SiteFooterProps> & {
 		stage?: Snippet;
+		legalAfter?: Snippet;
 		class?: string;
 	};
 
@@ -47,6 +48,7 @@
 		x,
 		size: _size,
 		stage,
+		legalAfter,
 		class: className,
 		...rest
 	}: Props = $props();
@@ -69,13 +71,17 @@
 		newsletterProp === false ? undefined : newsletterProp === undefined ? fromConfig : newsletterProp === true ? (fromConfig ?? ({ action: config.link("/newsletter"), method: "get", mode: "form" } satisfies Newsletter as Newsletter)) : newsletterProp,
 	);
 	const form = $derived(news && (news.page ? ({ action: news.page, method: "get", mode: "form" } satisfies Newsletter as Newsletter) : news));
-	const note = $derived(noteProp ?? news?.note);
-	const rss = $derived(rssProp === false ? undefined : (rssProp ?? news?.rss ?? (config.feeds.rss ? config.link(config.feeds.rss) : undefined)));
-	const kitCredit = $derived(credit === false ? false : config.credit);
 	const legacy: Social[] = $derived([...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])]);
 	const socials: readonly Social[] = $derived(
 		socialsProp ?? (legacy.length ? legacy : config.socials.map((s) => ({ ...s, href: config.link(s.href) }))),
 	);
+	const note = $derived(noteProp ?? news?.note);
+	const feedRss = $derived(config.feeds.rss ? config.link(config.feeds.rss) : undefined);
+	const rssInLinks = $derived(
+		Boolean(feedRss && (socials.some((s) => s.platform === "rss") || columns.some((c) => c.links.some((l) => l.href === feedRss)))),
+	);
+	const rss = $derived(rssProp === false ? undefined : (rssProp ?? news?.rss ?? (rssInLinks ? undefined : feedRss)));
+	const kitCredit = $derived(credit === false ? false : config.credit);
 
 	const calm = $derived(variant === "calm");
 	const full = $derived(calm || variant === "columns");
@@ -104,7 +110,7 @@
 						<p class="text-sm text-muted-foreground">
 							{note}
 							{#if rss}
-								{note ? ` ${t.footer.follow} ` : `${t.footer.follow} `}<a href={rss} class={cn(footerLink, "decoration-foreground/40")}>{t.footer.rss}</a>.
+								{note ? " " : ""}{t.footer.follow}{" "}<a href={rss} class={cn(footerLink, "decoration-foreground/40")}>{t.footer.rss}</a>.
 							{/if}
 						</p>
 					{/if}
@@ -122,7 +128,7 @@
 				</div>
 			{/if}
 			<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
-				<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
+				<span class="text-muted-foreground">{legal}{@render legalAfter?.()}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
 				<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
 					<FooterSocials {socials} />
 					{#if edit}<a href={edit.href} class={footerLink}>{edit.label}</a>{/if}
@@ -144,7 +150,7 @@
 				</div>
 			</div>
 			<p class="text-sm text-muted-foreground">
-				{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}
+				{legal}{@render legalAfter?.()}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}
 				{#if edit}{" "}<a href={edit.href} class={footerLink}>{edit.label}</a>{/if}
 			</p>
 		{/if}
@@ -152,7 +158,7 @@
 			<div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
 				<span class="flex items-center gap-3">
 					<a {href} class={cn("rounded-control text-sm text-foreground", focusRing)}><Wordmark name={wordmark} /></a>
-					{legal}{#if kitCredit}<span>{"· "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a></span>{/if}
+					{legal}{@render legalAfter?.()}{#if kitCredit}<span>{"· "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a></span>{/if}
 				</span>
 				<div class="flex items-center gap-3">
 					<FooterSocials {socials} />

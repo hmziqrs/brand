@@ -56,6 +56,26 @@ describe("brandGraph", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("traces relative local siblings and their kit imports from extra sources", () => {
+    const root = mkdtempSync(join(tmpdir(), "brand-extra-"));
+    try {
+      const src = join(root, "src");
+      const lab = join(root, "og-lab");
+      mkdirSync(src);
+      mkdirSync(lab);
+      const entry = join(lab, "cards.astro");
+      const sibling = join(lab, "SignedCard.astro");
+      writeFileSync(entry, '---\nimport SignedCard from "./SignedCard.astro";\n---\n<SignedCard />\n');
+      writeFileSync(sibling, '---\nimport Rings from "#brand/components/rings.astro";\nimport Cards from "./cards.astro";\n---\n<Rings seed="og" />\n');
+      const { files } = brandGraph({ root, srcDir: src, extra: [entry] });
+      expect(files.has(entry)).toBe(true);
+      expect(files.has(sibling)).toBe(true);
+      expect([...files].some((f: string) => f.endsWith(join("components", "rings.astro")))).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 function traceSite(files: Record<string, string>) {

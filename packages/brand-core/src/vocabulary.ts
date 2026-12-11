@@ -47,7 +47,7 @@ export type Layout = "stack" | "split" | "center"
 
 export type Side = "start" | "end"
 
-export type HeadingLevel = "h2" | "h3" | "p"
+export type HeadingLevel = "h1" | "h2" | "h3" | "p"
 
 export type PostItem = {
   title: string
