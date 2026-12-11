@@ -5,6 +5,7 @@ import { brandTextures } from "@hmziqrs/brand-core/vite";
 import { checkBuiltHtml } from "./check.ts";
 import { iconRouteFile, injectIconRoutes, resolveIcons } from "./icons.ts";
 import { loadSite } from "./load-site.ts";
+import { lucidePlugin } from "./lucide.ts";
 import { brandMarkdown } from "./markdown.ts";
 import { parseOptions } from "./options.ts";
 import { requireFile, resolveFrom } from "./paths.ts";
@@ -135,6 +136,7 @@ export default function brand(input: BrandOptions): AstroIntegration {
 
         const plugins: VitePluginOption[] = tailwindPlugins(options, config, root, logger);
         plugins.push(brandTextures({ emit: false, path: options.texturesPath }));
+        plugins.push(lucidePlugin({ root }));
         plugins.push(sourcesPlugin({ state: sources, srcDir, command }));
         plugins.push(virtualPlugin({ site: options.site, root, base, icons }));
         plugins.push(...extensionPlugins);
