@@ -31,12 +31,15 @@
 		};
 
 		const onClick = (event: MouseEvent) => {
-			const target = event.target as HTMLElement;
-			const tab = target.closest<HTMLElement>("[data-legal-tab]");
-			if (tab?.dataset.legalTab) return show(tab.dataset.legalTab, true);
-			const swap = target.closest<HTMLElement>("[data-legal-swap]");
+			if (!(event.target instanceof Element)) return;
+			const tab = event.target.closest<HTMLElement>("[data-legal-tab]");
+			if (tab?.dataset.legalTab) {
+				void show(tab.dataset.legalTab, true);
+				return;
+			}
+			const swap = event.target.closest<HTMLElement>("[data-legal-swap]");
 			if (swap?.dataset.legalSwap) {
-				show(swap.dataset.legalSwap);
+				void show(swap.dataset.legalSwap);
 				window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "auto" });
 			}
 		};

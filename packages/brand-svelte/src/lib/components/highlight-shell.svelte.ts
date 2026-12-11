@@ -3,7 +3,7 @@ export type { ShellPart };
 const shellToken = /("(?:[^"\\]|\\.)*")|(\s--?[\w-]+)/g;
 
 export function highlightShell(command: string): ShellPart[] {
-	const [program, ...rest] = command.split(/(?=\s)/);
+	const [program = "", ...rest] = command.split(/(?=\s)/);
 	const tail = rest.join("");
 	const parts: ShellPart[] = [{ text: program, tone: "function" }];
 	let last = 0;

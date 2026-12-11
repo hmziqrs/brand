@@ -26,7 +26,7 @@
 	const head = 'text-section font-semibold text-foreground print:break-after-avoid print:text-[20pt]';
 </script>
 
-{#snippet role(r: Release, i: number)}
+{#snippet role(_r: Release, i: number)}
 	{@const x = cv.roles[i]}
 	<div class="flex min-w-0 flex-col gap-3 print:gap-2">
 		<div class="flex flex-wrap items-center gap-x-3 gap-y-2">

@@ -10,7 +10,6 @@
 	import { Switch } from '$brand/ui/switch/index.js'
 
 	let weekly = $state(true)
-	let retried = $state(false)
 </script>
 
 {#snippet nameInput()}
@@ -97,7 +96,7 @@
 			for="story-save-error"
 			orientation="horizontal"
 			status="error"
-			onRetry={() => (retried = true)}
+			onRetry={() => undefined}
 		>
 			<Switch id="story-save-error" name="weekly" checked={false} aria-describedby="story-save-error-description" />
 		</SettingRow>

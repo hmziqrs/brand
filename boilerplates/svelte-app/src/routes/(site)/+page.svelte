@@ -9,7 +9,6 @@
 	import SectionHead from '$brand/blocks/sections/section-head.svelte';
 	import MaterialWash from '$brand/components/material-wash.svelte';
 	import StatTile from '$brand/components/stat-tile.svelte';
-	import Tag from '$brand/components/tag.svelte';
 	import BrandIcon from '$brand/components/brand-icon.svelte';
 	import TerminalWindow from '$brand/components/terminal-window.svelte';
 	import TerminalBody from '$brand/components/terminal-body.svelte';

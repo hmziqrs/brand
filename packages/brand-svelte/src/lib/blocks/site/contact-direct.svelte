@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { type } from "@hmziqrs/brand-core/recipes";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/utils.js";
 	import Container from "./container.svelte";
