@@ -170,19 +170,12 @@ jobs:
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-  pages:
+  pages-bundle:
     needs: [plan, lint, types, kits, starters, packed, build]
     if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && !failure() && !cancelled()
     runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact: ${{ steps.name.outputs.artifact }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -202,8 +195,28 @@ jobs:
           else
             echo "@hmziqrs/brand-core $VERSION is not on npm yet; the registries are not deployed yet"
           fi
+      - id: name
+        run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.name.outputs.artifact }}
           path: pages
+
+  pages:
+    needs: pages-bundle
+    if: ${{ !failure() && !cancelled() && needs.pages-bundle.result == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.pages-bundle.outputs.artifact }}
