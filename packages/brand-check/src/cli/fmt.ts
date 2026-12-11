@@ -66,7 +66,7 @@ function prepareFmt(argv: readonly string[], cwd: string): ChildSetup | string {
   if (typeof local === "string") return local;
   const name = `.hmziq-brand-oxfmt-${process.pid}.json`;
   const config = join(cwd, name);
-  writeFileSync(config, `${JSON.stringify(mergeFmtConfig(readPreset(), local, [name]), null, 2)}\n`);
+  writeFileSync(config, `${JSON.stringify(mergeFmtConfig(readPreset(), local, [".hmziq-brand-oxfmt-*.json"]), null, 2)}\n`);
   return { args: ["-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };
 }
 

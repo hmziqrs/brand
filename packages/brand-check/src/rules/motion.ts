@@ -1,3 +1,4 @@
+import { blankComments } from "../classes.ts"
 import type { Finding } from "../types.ts"
 const interaction = /(^|-)(hover|active|focus|focus-visible|focus-within|pressed)$/
 const movement = /^-?(translate|scale|rotate)-/
@@ -76,4 +77,7 @@ function css(file: string, source: string): Finding[] {
   return found
 }
 
-export const motion = (file: string, source: string): Finding[] => [...utilities(file, source), ...css(file, source)]
+export const motion = (file: string, source: string): Finding[] => {
+  const clean = blankComments(file, source)
+  return [...utilities(file, clean), ...css(file, clean)]
+}

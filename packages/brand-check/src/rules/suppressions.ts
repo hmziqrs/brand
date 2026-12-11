@@ -18,6 +18,7 @@ const markers = [
   "@ts-ignore",
   "@ts-nocheck",
   "prettier-ignore",
+  "oxfmt-ignore",
   "biome-ignore",
   "stylelint-disable",
   "istanbul ignore",
