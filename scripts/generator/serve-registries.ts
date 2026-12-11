@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
@@ -25,8 +25,10 @@ function stripCore(json: ServedItem | ServedItem[]): ServedItem | ServedItem[] {
 }
 
 async function handle(req: Request, res: Response): Promise<void> {
-  const path = join(dir, decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname).replace(/^\/+/, ""));
   try {
+    const pathname = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname).replace(/^\/+/, "");
+    const path = resolve(dir, pathname);
+    if (!path.startsWith(`${resolve(dir)}${sep}`)) throw new Error("not found");
     const info = await stat(path).catch(() => null);
     if (!info?.isFile()) throw new Error("not found");
     let body = await readFile(path);

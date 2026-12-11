@@ -64,12 +64,15 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
         <circle data-loop-dot cx={point.x} cy={point.y} r="4.5" fill="var(--primary)" />
       </svg>
       {
-        steps.map((step, n) => (
-          <div class={cn("pointer-events-none absolute w-40 -translate-x-1/2 text-center", place[n])} style={`left: ${(loopStops[n].x / loopWidth) * 100}%; top: ${(loopStops[n].y / loopHeight) * 100}%;`}>
-            <p data-loop-label={n} data-active={n === stage.active ? "true" : undefined} class="text-sm font-medium text-foreground data-active:text-brand-ink">{step.label}</p>
-            <p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
-          </div>
-        ))
+        steps.slice(0, loopStops.length).map((step, n) => {
+          const stop = loopStops[n];
+          return (
+            <div class={cn("pointer-events-none absolute w-40 -translate-x-1/2 text-center", place[n])} style={`left: ${(stop.x / loopWidth) * 100}%; top: ${(stop.y / loopHeight) * 100}%;`}>
+              <p data-loop-label={n} data-active={n === stage.active ? "true" : undefined} class="text-sm font-medium text-foreground data-active:text-brand-ink">{step.label}</p>
+              <p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
+            </div>
+          );
+        })
       }
       <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[27%] text-center">
         <p class={type.label}>{label}</p>
@@ -193,16 +196,26 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
     if (!reducedMotion()) {
       let prev = 0;
       let visible = true;
-      io = new IntersectionObserver((e) => (visible = e.some((x) => x.isIntersecting)));
-      io.observe(root);
       const frame = (now: number) => {
-        raf = requestAnimationFrame(frame);
+        raf = 0;
+        if (!visible) return;
         const dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0;
         prev = now;
-        if (!visible) return;
         progress = advanceLoop(progress, target, dt);
         render();
+        raf = requestAnimationFrame(frame);
       };
+      io = new IntersectionObserver((e) => {
+        visible = e.some((x) => x.isIntersecting);
+        if (visible) {
+          prev = 0;
+          if (!raf) raf = requestAnimationFrame(frame);
+        } else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      });
+      io.observe(root);
       raf = requestAnimationFrame(frame);
     }
 

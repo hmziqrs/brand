@@ -1,8 +1,9 @@
 import { color, readTheme, toHex } from "@hmziqrs/brand-core/color"
 import type { RingPalette } from "@hmziqrs/brand-core/motion/frame"
-import themeCss from "@hmziqrs/brand-core/theme.css"
+import paletteCss from "@hmziqrs/brand-core/palette.css"
+import systemCss from "@hmziqrs/brand-core/system.css"
 
-const theme = readTheme(themeCss)
+const theme = readTheme(`${paletteCss}\n${systemCss}`)
 const tokens = theme.dark
 
 export const palette: RingPalette = {

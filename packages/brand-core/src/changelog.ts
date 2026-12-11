@@ -1,5 +1,5 @@
-import { formatDate } from "./format";
-import type { Tone } from "./tones";
+import { formatDate } from "./format.ts";
+import type { Tone } from "./tones.ts";
 
 export type ChangeItem = string | { text: string; sub: readonly string[] };
 

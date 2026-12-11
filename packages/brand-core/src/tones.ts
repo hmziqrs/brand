@@ -1,4 +1,4 @@
-import type { Hue } from "./color"
+import type { Hue } from "./color.ts"
 
 export type Tone = Hue | "brand" | "success" | "warning" | "info" | "destructive"
 

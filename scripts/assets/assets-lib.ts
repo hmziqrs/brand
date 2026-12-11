@@ -132,6 +132,7 @@ export const rendererVersions: Record<string, string> = (() => {
 
 function* walk(dir: string): Generator<string> {
   for (const name of readdirSync(dir).sort()) {
+    if (name.startsWith(".")) continue
     const path = join(dir, name)
     if (statSync(path).isDirectory()) yield* walk(path)
     else yield path
@@ -166,7 +167,10 @@ export function targetDigest(target: Target): { inputs: Input[]; sha256: string 
 }
 
 export function dimensions(name: string, bytes: Buffer): { width?: number; height?: number } {
-  if (name.endsWith(".png")) return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
+  if (name.endsWith(".png")) {
+    if (bytes.length < 24 || bytes.readUInt32BE(0) !== 0x89504e47) return {}
+    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
+  }
   if (name.endsWith(".svg")) {
     const m = bytes.toString("utf8").match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
     return m ? { width: Math.round(Number(m[1])), height: Math.round(Number(m[2])) } : {}

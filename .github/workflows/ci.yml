@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, "plan/**"]
+    branches: [master]
   pull_request:
   schedule:
     - cron: "37 2 * * *"
@@ -34,7 +34,9 @@ jobs:
           api="repos/$GITHUB_REPOSITORY"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             files=$(gh api --paginate "$api/pulls/$PR/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
-            grep -qvE '^(apps/|[^/]+\.md$)' <<<"$files" || heavy=false
+            if [ -n "$files" ]; then
+              grep -qvE '^(apps/|[^/]+\.md$)' <<<"$files" || heavy=false
+            fi
           elif [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/master ]; then
             runs=$(gh api --paginate "$api/actions/artifacts?name=site-$TREE&per_page=100" --jq '.artifacts[] | select(.expired | not) | .workflow_run | select(.repository_id == .head_repository_id) | .id')
             for run in $runs; do
@@ -145,9 +147,12 @@ jobs:
             HEAD:packages/brand-svelte/.storybook \
             HEAD:packages/brand-svelte/static \
             HEAD:packages/brand-svelte/package.json \
+            HEAD:packages/brand-svelte/vite.config.ts \
+            HEAD:packages/brand-svelte/tsconfig.json \
+            HEAD:packages/brand-svelte/components.json \
             HEAD:packages/brand-core \
             HEAD:packages/brand-roster \
-            HEAD:assets \
+            HEAD:assets/fonts \
             HEAD:bun.lock \
             HEAD:package.json)
           echo "storybook=storybook-$RUNNER_OS-$(sha256sum <<<"$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"
@@ -274,7 +279,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - id: tip
+        name: Check this commit is still master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)
+          if [ "$tip" != "$GITHUB_SHA" ]; then
+            echo "master moved to $tip; skipping stale Pages deploy for $GITHUB_SHA"
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
       - id: deployment
+        if: steps.tip.outputs.current == 'true'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: ${{ needs.pages-bundle.outputs.artifact }}

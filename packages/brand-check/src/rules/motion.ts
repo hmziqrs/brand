@@ -1,4 +1,5 @@
-import { blankComments } from "../classes.ts"
+import { blankComments, splitToken } from "../classes.ts"
+import { lineAt } from "../files.ts"
 import type { Finding } from "../types.ts"
 const interaction = /(^|-)(hover|active|focus|focus-visible|focus-within|pressed)$/
 const movement = /^-?(translate|scale|rotate)-/
@@ -27,9 +28,8 @@ const cssShifts: [RegExp, string][] = [
 const tokens = (line: string): { token: string; utility: string; variants: string[] }[] =>
   line
     .split(/[\s"'`{}(),]+/)
-    .map((token) => ({ token, parts: token.split(":") }))
-    .filter(({ parts }) => parts.length >= 2)
-    .map(({ token, parts }) => ({ token, utility: parts.at(-1) as string, variants: parts.slice(0, -1).map((v) => v.replace(/\/.*/, "")) }))
+    .map((token) => ({ token, ...splitToken(token) }))
+    .filter(({ variants }) => variants.length > 0)
 
 function utilities(file: string, source: string): Finding[] {
   const found: Finding[] = []
@@ -54,7 +54,7 @@ function cssHits(file: string, source: string, start: number, rule: RegExpMatchA
     const hit = (rule[2] ?? "").match(pattern)
     if (!hit) return []
     const at = start + (rule.index ?? 0) + rule[0].indexOf(hit[0])
-    return [{ rule: "motion" as const, file, line: source.slice(0, at).split("\n").length, message: msg, snippet: hit[0] }]
+    return [{ rule: "motion" as const, file, line: lineAt(source, at), message: msg, snippet: hit[0] }]
   })
 }
 

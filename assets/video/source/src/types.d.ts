@@ -12,3 +12,13 @@ declare module "@hmziqrs/brand-core/theme.css" {
   const css: string
   export default css
 }
+
+declare module "@hmziqrs/brand-core/palette.css" {
+  const css: string
+  export default css
+}
+
+declare module "@hmziqrs/brand-core/system.css" {
+  const css: string
+  export default css
+}

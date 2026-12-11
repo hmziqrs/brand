@@ -62,16 +62,19 @@ export function render(ctx: RenderCtx): Record<string, Buffer> {
     files[`sites/${site.id}/og-${sizes.og.width}x${sizes.og.height}.png`] = siteCard(ctx, ogScale, site.id)
     files[`sites/${site.id}/x-${sizes.xCard.width}x${sizes.xCard.height}.png`] = siteCard(ctx, xScale, site.id)
   }
-  files[`github/brand-${sizes.githubPreview.width}x${sizes.githubPreview.height}.png`] = signedCard(ctx, ctx.theme.dark, {
-    ...sizes.githubPreview,
-    site: { name: "hmziq", byline: "brand", symbol: "Hq", host: "brand.hmziq.rs" },
-    title: "Brand kit",
-    lede: "One look for every hmziq site and app.",
-    path: "",
-    rings: "Brand kit",
-  })
   for (const repo of settings.github.filter((r) => r.repo)) {
-    files[`github/${repo.id}-${sizes.githubPreview.width}x${sizes.githubPreview.height}.png`] = siteCard(ctx, githubScale, repo.id)
+    const key = `github/${repo.id}-${sizes.githubPreview.width}x${sizes.githubPreview.height}.png`
+    files[key] =
+      repo.kind === "signed"
+        ? signedCard(ctx, ctx.theme.dark, {
+            ...sizes.githubPreview,
+            site: { name: "hmziq", byline: "brand", symbol: "Hq", host: "brand.hmziq.rs" },
+            title: "Brand kit",
+            lede: "One look for every hmziq site and app.",
+            path: "",
+            rings: "Brand kit",
+          })
+        : siteCard(ctx, githubScale, repo.id)
   }
   return files
 }

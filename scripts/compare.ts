@@ -99,24 +99,29 @@ if (reportOnly) {
 mkdirSync(OUT, { recursive: true });
 const shots: Shot[] = [];
 
-const browser = reportOnly ? null : await chromium.launch();
-
-for (const subject of subjects) {
-  if (!browser) break;
-  const targets = views(subject);
-  if (!targets.length) {
-    console.log(`- ${subject.name}: nothing to shoot yet`);
-    continue;
-  }
+async function captureSubject(browser: Browser, subject: Subject, targets: ReturnType<typeof views>) {
   for (const theme of themes) {
     for (const width of widths) {
       await Promise.all(targets.map((target) => captureTarget(browser, subject, target, { theme, width, shots })));
     }
   }
-
-  console.log(`- ${subject.name}: ${targets.map((t) => t.label).join(", ")}`);
 }
-await browser?.close();
+
+const browser = reportOnly ? null : await chromium.launch();
+try {
+  for (const subject of subjects) {
+    if (!browser) break;
+    const targets = views(subject);
+    if (!targets.length) {
+      console.log(`- ${subject.name}: nothing to shoot yet`);
+      continue;
+    }
+    await captureSubject(browser, subject, targets);
+    console.log(`- ${subject.name}: ${targets.map((t) => t.label).join(", ")}`);
+  }
+} finally {
+  await browser?.close();
+}
 
 const slug = (name: string): string => name.toLowerCase().replace(/[^\w]+/g, "-");
 const display = new Map<string, string>();
@@ -137,7 +142,7 @@ for (const file of readdirSync(OUT).sort()) {
   subjectMap.set(`${label}|${theme}|${width}`, file);
 }
 
-const rosterOrder = new Map<string, number>(roster.map((piece) => [slug(piece.name), roster.indexOf(piece)]));
+const rosterOrder = new Map<string, number>(roster.map((piece, index) => [slug(piece.name), index]));
 const subjectsInOrder = [...onDisk.keys()].sort((a, b) => {
   const ai = rosterOrder.get(a) ?? Infinity;
   const bi = rosterOrder.get(b) ?? Infinity;

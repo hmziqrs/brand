@@ -2,7 +2,7 @@ import { CylinderGeometry, DoubleSide, Group, Mesh, ShapeGeometry, type BufferGe
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js"
-import { FAINT, flat, line, type Built, type SceneBuilder } from "./stage"
+import { FAINT, flat, line, type Built, type SceneBuilder } from "./stage.ts"
 
 export const coinLayouts = ["orbit", "flip", "stack", "helix", "rain", "wall"] as const
 export type CoinLayout = (typeof coinLayouts)[number]

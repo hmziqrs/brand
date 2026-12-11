@@ -1,7 +1,7 @@
 import { CatmullRomCurve3, Group, Mesh, SphereGeometry, Vector3 } from "three"
 import { Line2 } from "three/examples/jsm/lines/Line2.js"
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js"
-import { FAINT, flat, line, movePoints, type SceneBuilder } from "./stage"
+import { FAINT, flat, line, movePoints, type SceneBuilder } from "./stage.ts"
 
 const LENGTH = 44
 const KNOTS = 19

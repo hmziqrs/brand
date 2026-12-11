@@ -22,8 +22,10 @@ const jsonNames = [".oxfmtrc.json", ".oxfmtrc.jsonc"];
 const moduleNames = ["oxfmt.config.ts", "oxfmt.config.mts", "oxfmt.config.cts", "oxfmt.config.js", "oxfmt.config.mjs", "oxfmt.config.cjs"];
 
 const isRecord = (value: unknown): value is Json => typeof value === "object" && value !== null && !Array.isArray(value);
-const hasOwnConfig = (argv: readonly string[]): boolean => argv.some((arg) => arg === "-c" || arg.startsWith("-c=") || arg.startsWith("--config"));
+const hasOwnConfig = (argv: readonly string[]): boolean =>
+  argv.some((arg) => arg === "-c" || arg.startsWith("-c=") || arg === "--config" || arg.startsWith("--config="));
 const patterns = (value: unknown): string[] => (Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []);
+let tempCounter = 0;
 
 export function readPreset(): Json {
   const value: unknown = JSON.parse(readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"));
@@ -64,7 +66,7 @@ export function runFmt(argv: string[], cwd: string): Promise<number> {
 function prepareFmt(argv: readonly string[], cwd: string): ChildSetup | string {
   const local = readLocal(cwd);
   if (typeof local === "string") return local;
-  const name = `.hmziq-brand-oxfmt-${process.pid}.json`;
+  const name = `.hmziq-brand-oxfmt-${process.pid}-${++tempCounter}.json`;
   const config = join(cwd, name);
   writeFileSync(config, `${JSON.stringify(mergeFmtConfig(readPreset(), local, [".hmziq-brand-oxfmt-*.json"]), null, 2)}\n`);
   return { args: ["-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };

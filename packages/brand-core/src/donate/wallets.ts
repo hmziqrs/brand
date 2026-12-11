@@ -1,4 +1,4 @@
-import type { DonateChain, DonateRoute } from "./chains";
+import type { DonateChain, DonateRoute } from "./chains.ts";
 
 export type WalletFamily = NonNullable<DonateChain["family"]>;
 export type SendStep = "connect" | "network" | "confirm" | "chain";
@@ -68,6 +68,11 @@ export function walletError(e: unknown, ticker: string, chain: DonateChain): str
 	return text || "The wallet refused.";
 }
 
+const safeNumber = (units: bigint): number => {
+	if (units > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error("Amount exceeds the wallet's numeric limit.");
+	return Number(units);
+};
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const fail = (message: string, code: number) => Object.assign(new Error(message), { code });
 
@@ -115,8 +120,9 @@ function evmWallet(id: string, name: string, icon: string | undefined, provider:
 			return a;
 		},
 		async balance(route, account) {
-			const read = async <T>(method: string, params: unknown[]) => ((await onChain(route)) ? (provider.request({ method, params }) as Promise<T>) : rpc<T>(rpcUrl(route), method, params));
-			if (!(await onChain(route)) && !route.chain.rpc?.length) return undefined;
+			const sameChain = await onChain(route);
+			if (!sameChain && !route.chain.rpc?.length) return undefined;
+			const read = <T>(method: string, params: unknown[]) => (sameChain ? (provider.request({ method, params }) as Promise<T>) : rpc<T>(rpcUrl(route), method, params));
 			const hex = route.token
 				? await read<string>("eth_call", [{ to: route.token, data: `0x70a08231${word(account)}` }, "latest"])
 				: await read<string>("eth_getBalance", [account, "latest"]);
@@ -125,6 +131,7 @@ function evmWallet(id: string, name: string, icon: string | undefined, provider:
 		async send(route, units, onStep) {
 			onStep("connect");
 			const [from] = (await provider.request({ method: "eth_requestAccounts" })) as string[];
+			if (!from) throw fail("The wallet shared no account.", 4100);
 			const currentChain = `0x${chainId(route)}`;
 			if (!(await onChain(route))) {
 				onStep("network");
@@ -292,7 +299,7 @@ function tronWallet(name: string, link: TronLink): DonateWallet {
 			onStep("confirm");
 			const tx = route.token
 				? (await tw.transactionBuilder.triggerSmartContract(route.token, "transfer(address,uint256)", { feeLimit: 100_000_000 }, [{ type: "address", value: route.address }, { type: "uint256", value: units.toString() }], from)).transaction
-				: await tw.transactionBuilder.sendTrx(route.address, Number(units), from);
+				: await tw.transactionBuilder.sendTrx(route.address, safeNumber(units), from);
 			const signed = await tw.trx.sign(tx);
 			const sent = await tw.trx.sendRawTransaction(signed);
 			if (!sent.result) throw new Error(sent.message ?? sent.code ?? "Tron refused the payment.");
@@ -327,7 +334,7 @@ async function satsSend(provider: SatsProvider, route: DonateRoute, units: bigin
 	const access = await provider.request("getAccounts", { purposes: ["payment"], message: "Connect to send a donation" });
 	if (access.error) throw fail(access.error.message ?? "Cancelled in the wallet.", access.error.code === -32000 ? 4001 : (access.error.code ?? 4001));
 	onStep("confirm");
-	const res = await provider.request("sendTransfer", { recipients: [{ address: route.address, amount: Number(units) }] });
+	const res = await provider.request("sendTransfer", { recipients: [{ address: route.address, amount: safeNumber(units) }] });
 	if (res.error) throw fail(res.error.message ?? "The wallet refused.", res.error.code ?? 0);
 	const txid = res.result?.txid ?? res.txid;
 	if (!txid) throw new Error("The wallet sent no transaction id.");
@@ -352,8 +359,9 @@ export function discoverWallets(onChange: (wallets: DonateWallet[]) => void): ()
 	};
 
 	const announce = (e: Event) => {
-		const { info, provider } = (e as CustomEvent<{ info: { uuid: string; name: string; icon?: string }; provider: Eip1193 }>).detail;
-		add(evmWallet(`evm:${info.uuid}`, info.name, info.icon, provider));
+		const detail = (e as CustomEvent<{ info?: { uuid?: string; name?: string; icon?: string }; provider?: Eip1193 } | undefined>).detail;
+		if (!detail?.info?.uuid || !detail.info.name || !detail.provider) return;
+		add(evmWallet(`evm:${detail.info.uuid}`, detail.info.name, detail.info.icon, detail.provider));
 	};
 
 	const register = (...wallets: StandardWallet[]) => {
@@ -369,7 +377,10 @@ export function discoverWallets(onChange: (wallets: DonateWallet[]) => void): ()
 		return () => {};
 	};
 	const api = { register };
-	const onRegister = (e: Event) => (e as CustomEvent<(a: typeof api) => void>).detail(api);
+	const onRegister = (e: Event) => {
+		const callback = (e as CustomEvent<unknown>).detail;
+		if (typeof callback === "function") (callback as (a: typeof api) => void)(api);
+	};
 
 	const injected = () => {
 		const tl = w.tronLink as (TronLink & { isTronLink?: boolean }) | undefined;
@@ -382,7 +393,7 @@ export function discoverWallets(onChange: (wallets: DonateWallet[]) => void): ()
 					await unisat.requestAccounts();
 					if (unisat.getNetwork && (await unisat.getNetwork()) !== "livenet") throw fail(`Switch UniSat to Bitcoin mainnet and try again.`, 4901);
 					onStep("confirm");
-					return unisat.sendBitcoin(route.address, Number(units));
+					return unisat.sendBitcoin(route.address, safeNumber(units));
 				}),
 			);
 		const leather = w.LeatherProvider as Leather | undefined;

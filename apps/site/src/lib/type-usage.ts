@@ -368,7 +368,10 @@ function scanDirectives(text: string, push: Push) {
   const names = ["type", ...[...text.matchAll(/\btype as (\w+)/g)].map((m) => m[1])]
   const pattern = new RegExp("\\b(?:" + names.join("|") + ")\\.(\\w+)\\b", "g")
   const roles = recipeClasses()
-  for (const m of text.matchAll(pattern)) if (roles[m[2]]) push(m.index ?? 0, roles[m[2]])
+  for (const m of text.matchAll(pattern)) {
+    const cls = m[1] ? roles[m[1]] : undefined
+    if (cls) push(m.index ?? 0, cls)
+  }
 }
 
 function extract(file: string, raw: string): Element[] {
@@ -701,7 +704,8 @@ function scanFile(path: string, file: string, scope: Scope, { rows, combos, file
   let elements = 0;
   for (const element of found) {
     elements++;
-    const use: Use = { file, line: element.line, scope, classes: element.classes, source: "vscode://file/" + path + ":" + element.line };
+    const source = dev ? `vscode://file/${path}:${element.line}` : `https://github.com/hmziqrs/brand/blob/master/${file}#L${element.line}`;
+    const use: Use = { file, line: element.line, scope, classes: element.classes, source };
     if (preview) use.preview = preview;
     for (const [kind, tokens] of element.tokens) for (const [token, utility] of tokens) addTokenUse({ rows, file, use, scope }, kind, token, utility);
     addCombo(combos, element, use, scope);

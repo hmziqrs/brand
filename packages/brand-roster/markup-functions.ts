@@ -12,10 +12,10 @@ const lineTabs: LineTabsItem[] = [
   { value: "activity", label: "Activity", content: (renderer) => { renderer.push("<p>Two people reviewed the draft today.</p>") } },
 ]
 
-export const markupFunctions: Record<string, unknown> = { lineTabs }
+export const markupFunctions = { lineTabs } as const
+export type MarkupFunctionName = keyof typeof markupFunctions
 
-export function markupFunction(name: string): unknown {
-  const value = markupFunctions[name]
-  if (value === undefined) throw new Error(`Unknown markup function ${name}.`)
-  return value
+export function markupFunction(name: string): (typeof markupFunctions)[MarkupFunctionName] {
+  if (!Object.hasOwn(markupFunctions, name)) throw new Error(`Unknown markup function ${name}.`)
+  return markupFunctions[name as MarkupFunctionName]
 }

@@ -7,7 +7,7 @@
 	import type { Theme, UserMenuItem } from "./types.js";
 	import { untrack, type Snippet } from "svelte";
 	import type { UserMenuProps } from "@hmziqrs/brand-core/props";
-	import { getTheme, setTheme } from "@hmziqrs/brand-core/theme";
+	import { getTheme, onThemeChange as listenThemeChange, setTheme } from "@hmziqrs/brand-core/theme";
 
 	let {
 		user,
@@ -30,15 +30,19 @@
 	let picked = $state<Theme>(untrack(() => theme));
 
 	$effect(() => {
-		picked = themeChoice ? getTheme().mode : theme;
+		if (!themeChoice) {
+			picked = theme;
+			return;
+		}
+		picked = getTheme().mode;
+		return listenThemeChange((state) => {
+			picked = state.mode;
+		});
 	});
 
 	const pickTheme = (value: Theme) => {
 		picked = value;
-		if (themeChoice) {
-			setTheme(value);
-			document.dispatchEvent(new CustomEvent("theme-change", { detail: { theme: value } }));
-		}
+		if (themeChoice) setTheme(value);
 		onThemeChange?.(value);
 	};
 

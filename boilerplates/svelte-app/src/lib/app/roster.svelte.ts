@@ -67,6 +67,11 @@ export function changeRoles(ids: string[], role: MemberRole): void {
 	persist();
 }
 
+export function updateMember(id: string, patch: { name: string; role: MemberRole }): void {
+	roster = roster.map((member) => (member.id === id ? { ...member, ...patch } : member));
+	persist();
+}
+
 export function removeMembers(ids: string[]): void {
 	roster = roster.filter((member) => !ids.includes(member.id));
 	persist();

@@ -1,5 +1,5 @@
-import type { AuthProvider, Crumb, RowActionItem } from "../data";
-import type { ThemeMode } from "../theme";
+import type { AuthProvider, Crumb, RowActionItem } from "../data.ts";
+import type { ThemeMode } from "../theme.ts";
 
 export type AppPageProps = {
   width?: "default" | "narrow";

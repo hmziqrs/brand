@@ -126,6 +126,11 @@ function drawQr(el: HTMLElement, value: string) {
     return;
   }
   const box = cv.getBoundingClientRect();
+  if (!box.width || !box.height) {
+    svg.classList.remove("invisible");
+    cv.classList.add("invisible");
+    return;
+  }
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(box.width * dpr);
   cv.height = Math.round(box.height * dpr);
@@ -476,6 +481,7 @@ class DonateCard {
 
   private async send(e: Event) {
     e.preventDefault();
+    if (this.status.kind === "busy") return;
     const { coin, route } = this.current();
     const w = this.pickWallet();
     if (!w) return;
@@ -506,7 +512,8 @@ class DonateCard {
       this.renderWallet();
       void this.readHolder(w, r);
     } catch (err) {
-      if (r === this.current().route) this.status = { kind: "error", text: walletError(err, coin.ticker, r.chain) };
+      if (r !== this.current().route) return;
+      this.status = { kind: "error", text: walletError(err, coin.ticker, r.chain) };
       this.renderWallet();
       void this.readHolder(w, r);
     }
@@ -621,6 +628,7 @@ class DonateCard {
       } else if (e.key === "Escape") {
         this.state.picker = false;
         this.render();
+        this.root.querySelector<HTMLButtonElement>("[data-donate-picker-trigger]")?.focus();
       }
     });
     list.addEventListener("click", (e) => {
@@ -775,6 +783,8 @@ class DonateCard {
     this.render();
     return () => {
       stopDiscover();
+      for (const el of this.root.querySelectorAll<HTMLElement>("[data-donate-value]")) cancelAnimationFrame(textFrames.get(el) ?? 0);
+      for (const el of this.root.querySelectorAll<HTMLElement>("[data-donate-qr]")) cancelAnimationFrame(qrFrames.get(el) ?? 0);
       this.root.removeEventListener("click", onClick);
       this.root.removeEventListener("input", onSearch);
       document.removeEventListener("pointerdown", onDocPointer);

@@ -1,4 +1,4 @@
-import { reducedMotion } from "./canvas"
+import { reducedMotion } from "./canvas.ts"
 
 export type DotFieldOptions = {
   gap?: number

@@ -23,11 +23,19 @@ export class DemoLoad {
 			this.status = 'error';
 		} else if (this.state === 'pending') {
 			this.status = 'pending';
-			void this.load();
+			$effect(() => {
+				void this.load();
+				return () => {
+					this.run++;
+				};
+			});
 		} else {
 			$effect(() => {
 				if (hydrated) void this.load();
 				hydrated = true;
+				return () => {
+					this.run++;
+				};
 			});
 		}
 		$effect(() => {

@@ -40,7 +40,8 @@
 		"!dist/docs/**",
 		"!dist/templates/**",
 		"!dist/tweakers/**",
-		"CHANGELOG.md"
+		"CHANGELOG.md",
+		"THIRD_PARTY_NOTICES.md"
 	],
 	"sideEffects": [
 		"**/*.css"

@@ -27,7 +27,7 @@ function scanQuoted(source: string, open: number, quote: string): number {
 }
 
 function balanced(source: string, open: number): { end: number; strings: { at: number; text: string }[] } {
-  const pairs = { "{": "}", "(": ")", "[": "]" } as Record<string, string>
+  const pairs: Record<string, string> = { "{": "}", "(": ")", "[": "]" }
   const openChar = source[open] ?? ""
   const stack = [pairs[openChar] ?? ""]
   const strings: { at: number; text: string }[] = []
@@ -91,8 +91,29 @@ function applyLists(source: string, lists: ClassList[]) {
   }
 }
 
+export function splitToken(token: string): { utility: string; variants: string[] } {
+  const parts: string[] = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < token.length; i++) {
+    const c = token[i]
+    if (c === "[" || c === "(") depth++
+    else if (c === "]" || c === ")") depth = Math.max(0, depth - 1)
+    else if (c === ":" && depth === 0) {
+      parts.push(token.slice(start, i))
+      start = i + 1
+    }
+  }
+  const utility = token.slice(start)
+  return { utility, variants: parts.map((v) => v.replace(/\/.*/, "")) }
+}
+
+export function utilityOf(token: string): string {
+  return splitToken(token).utility.replace(/^!/, "").replace(/!$/, "")
+}
+
 export function classLists(source: string, options: { calls?: readonly string[] } = {}): ClassList[] {
-  const calls = options.calls ?? ["cn", "clsx", "cx", "twMerge", "twJoin"]
+  const calls = options.calls ?? ["cn", "clsx", "cx", "twMerge", "twJoin", "tv"]
   const group = new RegExp(`\\b(?:class|className|class:list)\\s*=\\s*\\{|\\b(?:${calls.join("|")})\\s*\\(`, "g")
   const lists: ClassList[] = []
   const covered: [number, number][] = []

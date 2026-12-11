@@ -1,10 +1,10 @@
-import { resolveCredit, type Credit, type CreditInput } from "./credit"
-import { formatDate, type MonthStyle } from "./format"
-import { applyTrailingSlash, joinBase, stripBase, type TrailingSlash } from "./paths"
-import type { SocialPlatform } from "./social"
-import { deepMerge, resolveStrings, type DeepPartial, type KitStrings } from "./strings"
-import { toneFor, type CategoryTone } from "./tones"
-import type { Author, DateInput, FamilyEntry, FooterColumn, HeadImage, NavCta, NavItem, Newsletter, Social, ThemeMode } from "./vocabulary"
+import { resolveCredit, type Credit, type CreditInput } from "./credit.ts"
+import { formatDate, type MonthStyle } from "./format.ts"
+import { applyTrailingSlash, joinBase, stripBase, type TrailingSlash } from "./paths.ts"
+import type { SocialPlatform } from "./social.ts"
+import { deepMerge, resolveStrings, type DeepPartial, type KitStrings } from "./strings.ts"
+import { toneFor, type CategoryTone } from "./tones.ts"
+import type { Author, DateInput, FamilyEntry, FooterColumn, HeadImage, NavCta, NavItem, Newsletter, Social, ThemeMode } from "./vocabulary.ts"
 
 export type { Credit, CreditInput, DeepPartial, FamilyEntry, KitStrings }
 
@@ -124,7 +124,8 @@ function handleFromHref(href: string): string | undefined {
 export function mergeSite(input: SiteInput): SiteInput {
   if (!input.preset) return input
   const presets = (Array.isArray(input.preset) ? input.preset : [input.preset]) as readonly SitePreset[]
-  const own = Object.fromEntries(Object.entries(input).filter(([key]) => key !== "preset")) as SiteInput
+  const own: SiteInput = { ...input }
+  delete own.preset
   const base = presets.reduce<SitePreset>((acc, p) => deepMerge(acc, p), {})
   return deepMerge(base as SiteInput, own)
 }

@@ -179,7 +179,16 @@ function matchBarrel(specifier: string, pkg: LucidePackage): boolean {
   return specifier === pkg || specifier === `${pkg}/icons`
 }
 
-function formatReplacement(kind: "import" | "export", body: string, pkg: LucidePackage, icons: ReadonlyMap<string, string>, indent: string): string | null {
+type ReplacementInput = {
+  kind: "import" | "export"
+  body: string
+  pkg: LucidePackage
+  specifier: string
+  icons: ReadonlyMap<string, string>
+  indent: string
+}
+
+function formatReplacement({ kind, body, pkg, specifier, icons, indent }: ReplacementInput): string | null {
   const rewritten: string[] = []
   const kept: string[] = []
   for (const raw of body.split(",")) {
@@ -197,7 +206,7 @@ function formatReplacement(kind: "import" | "export", body: string, pkg: LucideP
     }
   }
   if (!rewritten.length) return null
-  if (kept.length) rewritten.push(`${indent}${kind} { ${kept.join(", ")} } from "${pkg}";`)
+  if (kept.length) rewritten.push(`${indent}${kind} { ${kept.join(", ")} } from "${specifier}";`)
   return rewritten.join("\n")
 }
 
@@ -211,7 +220,7 @@ function readStatementKind(code: string, at: number): "import" | "export" | null
   return kind
 }
 
-function readFromEnd(code: string, start: number, pkg: LucidePackage): number | null {
+function readFromEnd(code: string, start: number, pkg: LucidePackage): { specifier: string; end: number } | null {
   const fromAt = skipWsAndComments(code, start)
   if (!code.startsWith("from", fromAt)) return null
   const afterFrom = fromAt + 4
@@ -219,7 +228,7 @@ function readFromEnd(code: string, start: number, pkg: LucidePackage): number | 
   const spec = readSpecifier(code, skipWsAndComments(code, afterFrom))
   if (!spec || !matchBarrel(spec.value, pkg)) return null
   const semiAt = skipWsAndComments(code, spec.end)
-  return code[semiAt] === ";" ? semiAt + 1 : spec.end
+  return { specifier: spec.value, end: code[semiAt] === ";" ? semiAt + 1 : spec.end }
 }
 
 function tryMatchStatement(
@@ -232,15 +241,15 @@ function tryMatchStatement(
   if (!kind) return null
   const block = readBraceBlock(code, skipWsAndComments(code, at + kind.length))
   if (!block) return null
-  const end = readFromEnd(code, block.end, pkg)
-  if (end === null) return null
+  const from = readFromEnd(code, block.end, pkg)
+  if (from === null) return null
 
   const lineStart = code.lastIndexOf("\n", at - 1) + 1
   const prefix = code.slice(lineStart, at)
   const indent = /^[ \t]*$/.test(prefix) ? prefix : ""
-  const replacement = formatReplacement(kind, block.body, pkg, icons, indent)
+  const replacement = formatReplacement({ kind, body: block.body, pkg, specifier: from.specifier, icons, indent })
   if (!replacement) return null
-  return { replacement: indent ? replacement.slice(indent.length) : replacement, end }
+  return { replacement: indent ? replacement.slice(indent.length) : replacement, end: from.end }
 }
 
 export function rewriteLucideImports(code: string, icons: ReadonlyMap<string, string>, pkg: LucidePackage = "@lucide/astro"): string {

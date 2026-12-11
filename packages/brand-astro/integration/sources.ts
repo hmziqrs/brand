@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
 import { brandGraph, sourceLines } from "./import-graph.ts";
 import { coreRoot, coreSrc, kitRoot, kitSrc } from "./paths.ts";
@@ -44,6 +44,9 @@ export function createSources({ root, srcDir, codegenDir, css, extra, roots, ali
 
 export function libraryFile(id: string) {
   let path = id.replace(/[?#].*$/, "");
+  try {
+    if (existsSync(path)) path = realpathSync(path);
+  } catch {}
   const dist = join(coreRoot, "dist") + sep;
   if (path.startsWith(dist)) {
     const source = join(coreSrc, path.slice(dist.length).replace(/\.js$/, ".ts"));

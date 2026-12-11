@@ -97,7 +97,7 @@ describe("presets", () => {
     expect(oxfmt.semi).toBe(true);
     expect(oxfmt.printWidth).toBe(120);
     expect(oxfmt.trailingComma).toBe("all");
-    expect(oxfmt.ignorePatterns).toEqual(["**/dist/**", "**/.astro/**", "**/.expo/**", "**/.turbo/**", "**/.wrangler/**"]);
+    expect(oxfmt.ignorePatterns).toEqual(["**/dist/**", "**/.astro/**", "**/.svelte-kit/**", "**/storybook-static/**", "**/.expo/**", "**/.turbo/**", "**/.wrangler/**"]);
   });
 });
 

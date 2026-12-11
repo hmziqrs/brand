@@ -1,4 +1,4 @@
-import { onThemeChange, reducedMotion, sansFamily } from "./canvas"
+import { onThemeChange, reducedMotion, sansFamily } from "./canvas.ts"
 
 type DitherState = {
   host: HTMLElement

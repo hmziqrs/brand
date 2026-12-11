@@ -38,7 +38,7 @@ function allowLines(file: string, source: string) {
     const at = m.index ?? 0
     const start = text.lastIndexOf("\n", at) + 1
     const end = text.indexOf("\n", at)
-    return { line: lineAt(source, at), text: normalizeComment(text.slice(start, end < 0 ? text.length : end)) }
+    return { line: lineAt(source, at), text: text.slice(start, end < 0 ? text.length : end).trim() }
   })
 }
 

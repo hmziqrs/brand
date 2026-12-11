@@ -1,7 +1,7 @@
 import { Color, FogExp2, MeshBasicMaterial, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer, type InterleavedBufferAttribute, type Material, type Mesh, type Object3D } from "three"
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js"
 import type { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
-import { hash, rng } from "../rings"
+import { hash, rng } from "../rings.ts"
 
 export type Role = "ink" | "muted" | "accent" | "paper"
 export type Palette = Record<Role, Color>

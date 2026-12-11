@@ -27,6 +27,8 @@ jobs:
           exit 1
 
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -53,7 +55,9 @@ jobs:
 
       - name: Push tags
         if: ${{ !inputs.dry_run && github.ref == 'refs/heads/master' }}
-        run: git push origin --tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin --tags
 
       - name: Redeploy the registries with the released versions
         if: ${{ !inputs.dry_run && github.ref == 'refs/heads/master' }}

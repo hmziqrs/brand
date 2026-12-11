@@ -36,12 +36,12 @@ export function themeRuntime(config: ThemeConfig): void {
   var w = window as unknown as RuntimeWindow
   var doc = document
   if (w.__brandTheme) return
-  var valid = function (value: unknown): boolean { return value === "dark" || value === "light" || value === "system" }
+  var valid = function (value: unknown): value is ThemeMode { return value === "dark" || value === "light" || value === "system" }
   var key = config && config.key ? config.key : "theme"
-  var fallback = (config && valid(config.fallback) ? config.fallback : "dark") as ThemeMode
+  var fallback: ThemeMode = config && valid(config.fallback) ? config.fallback : "dark"
   var media = w.matchMedia ? w.matchMedia("(prefers-color-scheme: dark)") : null
   var read = function (): ThemeMode {
-    try { var stored = w.localStorage.getItem(key); return (valid(stored) ? stored : fallback) as ThemeMode }
+    try { var stored = w.localStorage.getItem(key); return valid(stored) ? stored : fallback }
     catch (_error) { return fallback }
   }
   var write = function (value: ThemeMode): void { try { w.localStorage.setItem(key, value) } catch (_error) {} }
@@ -92,7 +92,7 @@ export function themeRuntime(config: ThemeConfig): void {
     var detail = (event as CustomEvent<{ mode?: unknown }>).detail
     var next = detail && detail.mode
     if (!valid(next)) return
-    mode = next as ThemeMode
+    mode = next
     write(mode)
     apply()
   })

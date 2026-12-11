@@ -1,4 +1,4 @@
-import type { PaletteToken } from "./palette"
+import type { PaletteToken } from "./palette.ts"
 import data from "./tokens.json"
 
 export type TokenMode = "light" | "dark"

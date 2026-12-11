@@ -18,6 +18,7 @@ const arg = (name: string): string | undefined => {
 
 const opentype = (await import("opentype.js")).default
 const pngToIco = (await import("png-to-ico")).default as PngToIco
+const { Resvg } = await import("@resvg/resvg-js")
 type PathCommand = { type: string; x?: number; y?: number; x1?: number; y1?: number; x2?: number; y2?: number }
 const fmtNum = (n: number | undefined, decimals: number): string => Number((n ?? 0).toFixed(decimals)).toString()
 
@@ -67,7 +68,7 @@ if (packName !== undefined || packSymbol !== undefined || packOut !== undefined)
   const primaryLogoFont = logosFontFiles[0]
   if (!primaryLogoFont) throw new Error("render-assets: logos settings has no fonts")
   const files = await packFiles(
-    { theme, color, svgPaint, toHex, Resvg: (await import("@resvg/resvg-js")).Resvg as unknown as FullCtx["Resvg"], outlineFont: outlineFont(primaryLogoFont), pngToIco, fontFiles: logosFontFiles },
+    { theme, color, svgPaint, toHex, Resvg: Resvg as unknown as FullCtx["Resvg"], outlineFont: outlineFont(primaryLogoFont), pngToIco, fontFiles: logosFontFiles },
     { name: packName, symbol: packSymbol },
   )
   mkdirSync(packOut, { recursive: true })
@@ -78,10 +79,10 @@ if (packName !== undefined || packSymbol !== undefined || packOut !== undefined)
   process.exit(0)
 }
 
-const only = process.argv.indexOf("--only")
-const selected = only === -1 ? targets : targets.filter((t) => t.id === process.argv[only + 1])
+const only = arg("only")
+const selected = only === undefined ? targets : targets.filter((t) => t.id === only)
 if (!selected.length) {
-  console.error(`No target named ${process.argv[only + 1]}. Known targets: ${targets.map((t) => t.id).join(", ")}`)
+  console.error(`No target named ${only}. Known targets: ${targets.map((t) => t.id).join(", ")}`)
   process.exit(1)
 }
 
@@ -105,7 +106,7 @@ for (const target of selected) {
     inBand,
     svgPaint,
     toHex,
-    Resvg: (await import("@resvg/resvg-js")).Resvg as unknown as RenderCtx["Resvg"],
+    Resvg: Resvg as unknown as RenderCtx["Resvg"],
     outlineFont: outlineFont(join(fontsDir, primaryFont)),
     outlineFonts: outlineFonts(target.settings.fonts),
     pngToIco,
@@ -170,4 +171,4 @@ function syncCopy(copy: (typeof publicCopies)[number]): void {
   console.log(`synced ${copy.id}: ${copy.files.length} files from ${copy.from} into ${copy.to}`)
 }
 
-if (!emitDir) for (const copy of publicCopies) syncCopy(copy)
+if (!emitDir && (only === undefined || only === "logos")) for (const copy of publicCopies) syncCopy(copy)

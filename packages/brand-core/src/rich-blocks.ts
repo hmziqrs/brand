@@ -1,4 +1,4 @@
-import { plainText } from "./changelog"
+import { plainText } from "./changelog.ts"
 
 export type RichLang = "bash" | "json" | "python" | "rust" | "toml" | "typescript" | "text"
 

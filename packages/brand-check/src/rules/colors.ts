@@ -63,14 +63,15 @@ function blankPrint(text: string) {
 }
 
 export function colors(file: string, source: string): Finding[] {
+  const clean = blankComments(file, source)
   const found: Finding[] = []
-  source.split("\n").forEach((line, i) => {
+  clean.split("\n").forEach((line, i) => {
     for (const [pattern, message] of patterns) {
       const m = line.match(pattern)
       if (m) found.push({ rule: "colors", file, line: i + 1, message, snippet: m[0].trim() })
     }
   })
-  for (const { at, body } of cssRegions(file, blankPrint(blankComments(file, source)))) {
+  for (const { at, body } of cssRegions(file, blankPrint(clean))) {
     for (const m of body.matchAll(declaration)) {
       const prop = m[1] ?? ""
       const rawVal = m[2] ?? ""

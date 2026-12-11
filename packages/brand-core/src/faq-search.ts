@@ -1,5 +1,5 @@
-import { slug } from "./scroll-spy"
-import { blockWords, type RichBlock } from "./rich-blocks"
+import { slug } from "./scroll-spy.ts"
+import { blockWords, type RichBlock } from "./rich-blocks.ts"
 
 export type FaqEntry = { id: string; topic: string; q: string; blocks: RichBlock[] }
 

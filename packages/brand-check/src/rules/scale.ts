@@ -1,4 +1,4 @@
-import { blankComments, classLists } from "../classes.ts"
+import { blankComments, classLists, utilityOf } from "../classes.ts"
 import { lineAt } from "../files.ts"
 import { cssRegions } from "./colors.ts"
 import type { Finding } from "../types.ts"
@@ -53,22 +53,12 @@ const looksLikeClasses = (text: string) => {
 const geometry = (value: string) => /\d(?:em|cqw|cqi|cqh|pt|%)(?![\w])/.test(value.replace(/rem/g, ""))
 const colorValue = /^(?:color:|var\(--(?!text)|#|oklch|rgb|hsl)/
 
-function utilityOf(token: string) {
-  let depth = 0
-  let cut = -1
-  for (let i = 0; i < token.length; i++) {
-    const c = token[i]
-    if (c === "[" || c === "(") depth++
-    else if (c === "]" || c === ")") depth--
-    else if (c === ":" && depth === 0) cut = i
-  }
-  return token.slice(cut + 1).replace(/^!/, "").replace(/!$/, "")
-}
-
 const scaleVerdict = (msg: string) => ({ rule: "scale" as const, message: msg })
 const namesVerdict = { rule: "scale-names" as const, message: messages.names }
 
-function typeVerdict(u: string) {
+type Verdict = { rule: "scale" | "scale-names"; message: string } | null | undefined
+
+function typeVerdict(u: string): Verdict {
   const size = u.match(arbitrarySize)?.[1]
   if (size !== undefined) return colorValue.test(size) || !/\d/.test(size) || geometry(size) ? null : scaleVerdict(messages.type)
   if (leading.test(u)) return u === "leading-none" ? null : scaleVerdict(messages.leading)
@@ -118,7 +108,10 @@ function shapeVerdict(u: string) {
 }
 
 function judge(u: string, strong: boolean): { rule: "scale" | "scale-names"; message: string } | null {
-  return spacingVerdict(u) ?? radiusVerdict(u, strong) ?? shadowVerdict(u, strong) ?? shapeVerdict(u) ?? null
+  for (const verdict of [spacingVerdict(u), radiusVerdict(u, strong), shadowVerdict(u, strong), shapeVerdict(u)]) {
+    if (verdict !== undefined) return verdict
+  }
+  return null
 }
 
 const declaration = /(?<![\w-])(border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius|box-shadow)\s*:\s*([^;}]+)/g
@@ -162,7 +155,7 @@ function scanPart(file: string, source: string, part: { at: number; text: string
 
 function scanClassLists(file: string, source: string, text: string): Finding[] {
   const found: Finding[] = []
-  for (const list of classLists(text, { calls: ["cn", "clsx", "cx", "twMerge", "twJoin", "tv"] })) {
+  for (const list of classLists(text)) {
     if (list.kind === "literal" && !looksLikeClasses(list.text)) continue
     const strong = list.kind !== "literal"
     for (const part of list.parts) found.push(...scanPart(file, source, part, strong))
@@ -171,6 +164,7 @@ function scanClassLists(file: string, source: string, text: string): Finding[] {
 }
 
 function scanCssBlocks(file: string, source: string, text: string, css: boolean): Finding[] {
+  if (/\.tsx?$/.test(file)) return []
   const found: Finding[] = []
   const blocks = css ? [{ at: 0, body: text }] : [...text.matchAll(style)].map((m) => {
     const body = m[1] ?? ""
@@ -204,13 +198,13 @@ function scanTypeRegions(file: string, source: string, text: string): Finding[] 
   return found
 }
 
-function scan(file: string, source: string): Finding[] {
+export function scanScale(file: string, source: string): Finding[] {
   const css = file.endsWith(".css")
   const text = blankComments(file, source)
   const found = [...scanTokens(file, source), ...scanClassLists(file, source, text), ...scanCssBlocks(file, source, text, css), ...scanTypeRegions(file, source, text)]
   return found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0))
 }
 
-export const scale = (file: string, source: string): Finding[] => scan(file, source).filter((f) => f.rule === "scale")
+export const scale = (file: string, source: string): Finding[] => scanScale(file, source).filter((f) => f.rule === "scale")
 
-export const scaleNames = (file: string, source: string): Finding[] => scan(file, source).filter((f) => f.rule === "scale-names")
+export const scaleNames = (file: string, source: string): Finding[] => scanScale(file, source).filter((f) => f.rule === "scale-names")

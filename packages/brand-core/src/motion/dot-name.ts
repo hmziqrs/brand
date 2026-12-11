@@ -1,4 +1,4 @@
-import { onThemeChange, reducedMotion } from "./canvas"
+import { onThemeChange, reducedMotion } from "./canvas.ts"
 
 const G: Record<string, string[]> = {
   a: ["", "", ".###.", "....#", ".####", "#...#", ".####"],
@@ -167,9 +167,7 @@ export type DotNameOptions = {
   accent: Element
 }
 
-export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, accent: accentEl }: DotNameOptions) {
-  const ctx = canvas.getContext("2d")
-  if (!ctx) return () => {}
+function buildDots(word: string) {
   const layout = layoutWord(word)
   const C = layout.cols + PAD * 2
   const R = layout.rows + PAD * 2
@@ -189,7 +187,14 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
       glow: 0,
     }
   })
-  const end = Math.max(...dots.map((d) => d.t0)) + FLY + 100
+  const end = (dots.length ? Math.max(...dots.map((d) => d.t0)) : 0) + FLY + 100
+  return { C, R, dots, end }
+}
+
+export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, accent: accentEl }: DotNameOptions) {
+  const ctx = canvas.getContext("2d")
+  if (!ctx) return () => {}
+  const { C, R, dots, end } = buildDots(word)
 
   let ink = ""
   let accent = ""
@@ -221,10 +226,15 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
     return drawDots(state, now)
   }
   const loop = (now: number) => {
+    raf = 0
+    if (document.hidden) return
     raf = draw(now) ? requestAnimationFrame(loop) : 0
   }
   const kick = () => {
-    if (!raf) raf = requestAnimationFrame(loop)
+    if (!raf && !document.hidden) raf = requestAnimationFrame(loop)
+  }
+  const onVisibility = () => {
+    if (!document.hidden && start >= 0) kick()
   }
 
   size()
@@ -246,6 +256,7 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
   const zone = canvas.closest("[data-pointer-host]") ?? canvas.closest("section") ?? canvas
   const move = (e: Event) => {
     const r = canvas.getBoundingClientRect()
+    if (!r.width || !r.height) return
     px = (((e as PointerEvent).clientX - r.left) / r.width) * C
     py = (((e as PointerEvent).clientY - r.top) / r.height) * R
     kick()
@@ -258,6 +269,7 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
     zone.addEventListener("pointermove", move)
     zone.addEventListener("pointerleave", leave)
   }
+  document.addEventListener("visibilitychange", onVisibility)
   const off = onThemeChange(() => {
     readColors()
     draw(performance.now())
@@ -267,6 +279,7 @@ export function mountDotName(canvas: HTMLCanvasElement, { word, ink: inkEl, acce
     ro.disconnect()
     io.disconnect()
     off()
+    document.removeEventListener("visibilitychange", onVisibility)
     zone.removeEventListener("pointermove", move)
     zone.removeEventListener("pointerleave", leave)
   }

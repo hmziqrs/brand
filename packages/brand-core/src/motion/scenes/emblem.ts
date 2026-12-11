@@ -1,6 +1,6 @@
 import { AmbientLight, BufferGeometry, MeshStandardMaterial, ConeGeometry, CylinderGeometry, DirectionalLight, ExtrudeGeometry, Float32BufferAttribute, Group, HemisphereLight, LatheGeometry, Mesh, PlaneGeometry, ShadowMaterial, Shape, SphereGeometry, TorusGeometry, Vector2, type Material } from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
-import { lit, type SceneBuilder } from "./stage"
+import { lit, type SceneBuilder } from "./stage.ts"
 
 export const emblemShapes = ["claude", "globe", "star", "hourglass"] as const
 export type EmblemShape = (typeof emblemShapes)[number]
@@ -289,6 +289,7 @@ export const emblem: SceneBuilder = ({ scene, host, settings, moving }) => {
   let inside = false
   const move = (event: PointerEvent) => {
     const box = host.getBoundingClientRect()
+    if (!box.width || !box.height) return
     const margin = box.width
     pointer.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1)
     inside = event.clientX > box.left - margin && event.clientX < box.right + margin && event.clientY > box.top - margin && event.clientY < box.bottom + margin

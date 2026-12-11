@@ -187,13 +187,21 @@ function resolveFile(base: string): string | null {
 
 let coreExports: Record<string, ExportTarget> | null = null;
 
+function substituteTarget(value: ExportTarget, star: string): ExportTarget {
+  if (value === null) return null;
+  if (typeof value === "string") return value.replace("*", star);
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(value)) if (typeof v === "string") out[k] = v.replace("*", star);
+  return out;
+}
+
 function patternTarget(exportsMap: Record<string, ExportTarget>, key: string): ExportTarget | undefined {
   for (const [pattern, value] of Object.entries(exportsMap)) {
     if (!pattern.includes("*")) continue;
     const [head = "", tail = ""] = pattern.split("*");
     if (!key.startsWith(head) || !key.endsWith(tail)) continue;
     const star = key.slice(head.length, key.length - tail.length);
-    return typeof value === "string" ? value.replace("*", star) : value;
+    return substituteTarget(value, star);
   }
   return undefined;
 }

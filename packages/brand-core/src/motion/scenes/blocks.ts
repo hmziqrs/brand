@@ -1,6 +1,6 @@
 import { AmbientLight, DirectionalLight, Group, HemisphereLight, Mesh, PlaneGeometry, Raycaster, ShadowMaterial, Vector2 } from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
-import { lit, type SceneBuilder } from "./stage"
+import { lit, type SceneBuilder } from "./stage.ts"
 
 const SIDE = 0.94
 const HEIGHTS = [

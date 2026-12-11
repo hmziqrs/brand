@@ -1,4 +1,4 @@
-import { joinBase } from "./paths"
+import { joinBase } from "./paths.ts"
 
 export const iconPackFiles = [
   "favicon.svg",

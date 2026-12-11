@@ -58,6 +58,7 @@ function card(q: URLSearchParams): Buffer {
 }
 
 Bun.serve({
+  hostname: "127.0.0.1",
   port,
   fetch(request) {
     const url = new URL(request.url)

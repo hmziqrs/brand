@@ -22,14 +22,17 @@ runs:
       shell: bash
       run: |
         inputs=$(git rev-parse \
+          HEAD:tsconfig.base.json \
           HEAD:packages/brand-core/src \
           HEAD:packages/brand-core/package.json \
+          HEAD:packages/brand-core/tsconfig.json \
           HEAD:packages/brand-core/tsup.config.ts \
           HEAD:packages/brand-core/scripts/sync-assets.ts \
           HEAD:packages/brand-check/src \
           HEAD:packages/brand-check/bin \
           HEAD:packages/brand-check/index.ts \
           HEAD:packages/brand-check/package.json \
+          HEAD:packages/brand-check/tsconfig.json \
           HEAD:packages/brand-check/tsup.config.ts \
           HEAD:packages/brand-astro/integration \
           HEAD:packages/brand-astro/package.json \

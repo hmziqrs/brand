@@ -1,8 +1,8 @@
-import type { Channel, Picture } from "./vocabulary";
-import type { HeadImage } from "./head";
-import type { LineArtKind } from "./motion/line-art";
-import type { EmblemShape } from "./motion/scenes/emblem";
-import type { Tone } from "./tones";
+import type { Channel, Picture } from "./vocabulary.ts";
+import type { HeadImage } from "./head.ts";
+import type { LineArtKind } from "./motion/line-art.ts";
+import type { EmblemShape } from "./motion/scenes/emblem.ts";
+import type { Tone } from "./tones.ts";
 
 export type BookStep = {
 	n: string;

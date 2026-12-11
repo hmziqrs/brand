@@ -37,31 +37,34 @@ function icon(paths: ElementContent[], name: string) {
 }
 
 const icons = {
-  info: icon(
-    [el("circle", { cx: "12", cy: "12", r: "10" }), el("path", { d: "M12 16v-4" }), el("path", { d: "M12 8h.01" })],
-    "info",
-  ),
-  warning: icon(
-    [
-      el("path", { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" }),
-      el("path", { d: "M12 9v4" }),
-      el("path", { d: "M12 17h.01" }),
-    ],
-    "triangle-alert lucide-alert-triangle",
-  ),
-  destructive: icon(
-    [
-      el("path", { d: "M12 16h.01" }),
-      el("path", { d: "M12 8v4" }),
-      el(
-        "path",
-        {
-          d: "M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z",
-        },
-      ),
-    ],
-    "octagon-alert lucide-alert-octagon",
-  ),
+  info: () =>
+    icon(
+      [el("circle", { cx: "12", cy: "12", r: "10" }), el("path", { d: "M12 16v-4" }), el("path", { d: "M12 8h.01" })],
+      "info",
+    ),
+  warning: () =>
+    icon(
+      [
+        el("path", { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" }),
+        el("path", { d: "M12 9v4" }),
+        el("path", { d: "M12 17h.01" }),
+      ],
+      "triangle-alert lucide-alert-triangle",
+    ),
+  destructive: () =>
+    icon(
+      [
+        el("path", { d: "M12 16h.01" }),
+        el("path", { d: "M12 8v4" }),
+        el(
+          "path",
+          {
+            d: "M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z",
+          },
+        ),
+      ],
+      "octagon-alert lucide-alert-octagon",
+    ),
 } as const
 
 const kinds = {
@@ -122,7 +125,7 @@ function renderCallout(node: Element, callout: Callout) {
   node.tagName = "div"
   node.properties = { dataSlot: "alert", role: "note", class: alertClasses[callout.kind.tone] }
   node.children = [
-    callout.kind.icon,
+    callout.kind.icon(),
     el("div", { dataSlot: "alert-title", class: titleClass }, text(callout.title)),
     ...(body.length > 0 ? [el("div", { dataSlot: "alert-description", class: descriptionClass }, ...body)] : []),
   ]

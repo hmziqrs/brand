@@ -12,8 +12,23 @@ type GpuSetup = {
   device: GPUDevice
   context: GPUCanvasContext
   format: GPUTextureFormat
+  module: GPUShaderModule
   uniformBuffer: GPUBuffer
   pipelines: Map<GPUTextureFormat, { pipeline: GPURenderPipeline; bind: GPUBindGroup }>
+}
+
+async function ensurePipeline(gpu: Pick<GpuSetup, "device" | "module" | "uniformBuffer" | "pipelines">, target: GPUTextureFormat) {
+  const existing = gpu.pipelines.get(target);
+  if (existing) return existing;
+  const pipeline = await gpu.device.createRenderPipelineAsync({
+    layout: "auto", vertex: { module: gpu.module, entryPoint: "vs_main" },
+    fragment: { module: gpu.module, entryPoint: "fs_main", targets: [{ format: target }] },
+    primitive: { topology: "triangle-list" },
+  });
+  const bind = gpu.device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: gpu.uniformBuffer } }] });
+  const entry = { pipeline, bind };
+  gpu.pipelines.set(target, entry);
+  return entry;
 }
 
 async function setupGpu(canvas: HTMLCanvasElement, signal: AbortSignal, aborted: () => boolean): Promise<GpuSetup> {
@@ -33,18 +48,10 @@ async function setupGpu(canvas: HTMLCanvasElement, signal: AbortSignal, aborted:
     const errors = info.messages.filter(message => message.type === "error");
     if (errors.length) throw new Error(errors.map(message => `Line ${message.lineNum}: ${message.message}`).join("\n"));
     const pipelines = new Map<GPUTextureFormat, { pipeline: GPURenderPipeline; bind: GPUBindGroup }>();
-    for (const target of new Set<GPUTextureFormat>([format, "rgba8unorm"])) {
-      if (signal.aborted) throw new Error("Shader mount cancelled.");
-      const pipeline = await device.createRenderPipelineAsync({
-        layout: "auto", vertex: { module, entryPoint: "vs_main" },
-        fragment: { module, entryPoint: "fs_main", targets: [{ format: target }] },
-        primitive: { topology: "triangle-list" },
-      });
-      if (signal.aborted || aborted()) throw new Error("Shader mount cancelled.");
-      const bind = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: uniformBuffer } }] });
-      pipelines.set(target, { pipeline, bind });
-    }
-    return { device, context, format, uniformBuffer, pipelines };
+    if (signal.aborted) throw new Error("Shader mount cancelled.");
+    await ensurePipeline({ device, module, uniformBuffer, pipelines }, format);
+    if (signal.aborted || aborted()) throw new Error("Shader mount cancelled.");
+    return { device, context, format, module, uniformBuffer, pipelines };
   } catch (error) {
     device.destroy();
     throw error;
@@ -195,7 +202,9 @@ export async function mountShader(
         options = next;
         if (qualityChanged) resize(); else schedule();
       },
-      png(requestedWidth) {
+      async png(requestedWidth) {
+        if (disposed || !gpu) throw new Error("PNG export needs a live GPU renderer.");
+        await ensurePipeline(gpu, "rgba8unorm");
         if (disposed) throw new Error("PNG export needs a live GPU renderer.");
         return exportPng(device, canvas, (width, height, target, pass) => renderGpu(state, { width, height, texture: target, format: "rgba8unorm" }, pass), requestedWidth);
       },

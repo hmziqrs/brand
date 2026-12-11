@@ -1,4 +1,4 @@
-import { reducedMotion } from "./canvas"
+import { reducedMotion } from "./canvas.ts"
 
 export const bookSpan = { y: 70, x: 36 } as const
 

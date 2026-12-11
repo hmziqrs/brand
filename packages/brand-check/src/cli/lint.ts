@@ -23,6 +23,7 @@ export type LintSetup = { args: string[]; cleanup: () => void };
 const moduleNames = ["oxlint.config.ts", "oxlint.config.mts", "oxlint.config.cts", "oxlint.config.js", "oxlint.config.mjs", "oxlint.config.cjs"];
 const jsonNames = [".oxlintrc.json", ".oxlintrc.jsonc"];
 const typescriptExtensions = new Set([".ts", ".mts", ".cts"]);
+let tempCounter = 0;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
@@ -120,7 +121,7 @@ export async function prepareLint(argv: readonly string[], cwd: string): Promise
   if (consumer !== null && consumer.kind === "module" && missing.length === 0) {
     return { args: [...args, "-c", consumer.path, ...argv], cleanup: none };
   }
-  const name = `.hmziq-brand-oxlint-${process.pid}.mjs`;
+  const name = `.hmziq-brand-oxlint-${process.pid}-${++tempCounter}.mjs`;
   const config = join(cwd, name);
   writeFileSync(config, wrapperSource(missing, consumer));
   return { args: [...args, "--ignore-pattern", ".hmziq-brand-oxlint-*.mjs", "-c", config, ...argv], cleanup: () => rmSync(config, { force: true }) };

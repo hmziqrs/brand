@@ -13,9 +13,9 @@ const shown = (file: string): string => {
 type Target = { name: string; dir: string; inputs: readonly string[] }
 
 const targets: readonly Target[] = [
-  { name: "@hmziqrs/brand-core", dir: join(root, "packages/brand-core"), inputs: ["src", "package.json", "tsup.config.ts", "scripts/sync-assets.ts", "../../assets/fonts", "../../assets/social/source"] },
-  { name: "@hmziqrs/brand-check", dir: join(root, "packages/brand-check"), inputs: ["src", "bin", "index.ts", "package.json", "tsup.config.ts"] },
-  { name: "@hmziqrs/brand-astro", dir: join(root, "packages/brand-astro"), inputs: ["integration", "package.json", "tsup.config.ts"] },
+  { name: "@hmziqrs/brand-core", dir: join(root, "packages/brand-core"), inputs: ["src", "package.json", "tsconfig.json", "../../tsconfig.base.json", "tsup.config.ts", "scripts/sync-assets.ts", "../../assets/fonts", "../../assets/social/source"] },
+  { name: "@hmziqrs/brand-check", dir: join(root, "packages/brand-check"), inputs: ["src", "bin", "index.ts", "package.json", "tsconfig.json", "../../tsconfig.base.json", "tsup.config.ts"] },
+  { name: "@hmziqrs/brand-astro", dir: join(root, "packages/brand-astro"), inputs: ["integration", "package.json", "../../tsconfig.base.json", "tsup.config.ts"] },
 ]
 
 const hashFile = (target: Target): string => join(target.dir, "dist", ".source-hash")
@@ -59,6 +59,7 @@ function alive(pid: number): boolean {
 function lock(target: Target): () => void {
   mkdirSync(join(target.dir, "node_modules"), { recursive: true })
   const pause = new Int32Array(new SharedArrayBuffer(4))
+  const deadline = Date.now() + 120_000
   for (;;) {
     try {
       writeFileSync(lockFile(target), String(process.pid), { flag: "wx" })
@@ -66,6 +67,7 @@ function lock(target: Target): () => void {
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error
     }
+    if (Date.now() > deadline) throw new Error(`Timed out waiting for build lock ${lockFile(target)}`)
     let holder: number
     try {
       holder = Number(readFileSync(lockFile(target), "utf8"))

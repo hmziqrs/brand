@@ -1,8 +1,8 @@
-import type { LineArtKind } from "./motion/line-art"
-import type { SocialPlatform } from "./social"
-import type { CategoryTone, Tone } from "./tones"
-import type { ThemeMode } from "./theme"
-import type { HeadImage } from "./head"
+import type { LineArtKind } from "./motion/line-art.ts"
+import type { SocialPlatform } from "./social.ts"
+import type { CategoryTone, Tone } from "./tones.ts"
+import type { ThemeMode } from "./theme.ts"
+import type { HeadImage } from "./head.ts"
 
 export type { CategoryTone, HeadImage, LineArtKind, SocialPlatform, ThemeMode, Tone }
 

@@ -1,4 +1,4 @@
-import { color, readTheme, resolve, type Color, type Mode } from "./color"
+import { color, readTheme, resolve, type Color, type Mode } from "./color.ts"
 
 export const paletteTokens = [
   "--background",

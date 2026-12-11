@@ -1,6 +1,5 @@
-
-import { execSync, spawn } from "node:child_process";
-import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +11,7 @@ export type RegistryServer = { kill(): void; url: string };
 export function isCoreOnNpm(version: string): boolean {
   if (version === "0.0.0") return false;
   try {
-    execSync(`bun pm view @hmziqrs/brand-core@${version} version`, { cwd: root, stdio: "pipe" });
+    execFileSync("bun", ["pm", "view", `@hmziqrs/brand-core@${version}`, "version"], { cwd: root, stdio: "pipe" });
     return true;
   } catch {
     return false;
@@ -26,12 +25,10 @@ export function packCore(): PackedCore {
   const cleanup = (): void => rmSync(outDir, { recursive: true, force: true });
   const pkgDir = join(root, "packages/brand-core");
   try {
-    execSync("bun run build", { cwd: pkgDir, stdio: "pipe" });
-    execSync("bun pm pack --ignore-scripts", { cwd: pkgDir, stdio: "pipe" });
-    const tgz = execSync("ls *.tgz", { cwd: pkgDir, shell: "/bin/sh" }).toString().trim().split("\n").pop();
-    if (!tgz) throw new Error(`bun pm pack wrote no tarball in ${pkgDir}`);
-    cpSync(join(pkgDir, tgz), join(outDir, tgz));
-    rmSync(join(pkgDir, tgz), { force: true });
+    execFileSync("bun", [join(root, "scripts/ensure-built.ts")], { cwd: root, stdio: "pipe" });
+    execFileSync("bun", ["pm", "pack", "--ignore-scripts", "--destination", outDir], { cwd: pkgDir, stdio: "pipe" });
+    const tgz = readdirSync(outDir).find((file) => file.endsWith(".tgz"));
+    if (!tgz) throw new Error(`bun pm pack wrote no tarball in ${outDir}`);
     return { spec: `file:${join(outDir, tgz)}`, cleanup };
   } catch (error) {
     cleanup();
@@ -40,7 +37,7 @@ export function packCore(): PackedCore {
 }
 
 export function buildRegistries(): void {
-  execSync(`bun ${join(root, "scripts/generator/build-registries.ts")}`, { cwd: root, stdio: "pipe" });
+  execFileSync("bun", [join(root, "scripts/generator/build-registries.ts")], { cwd: root, stdio: "pipe" });
 }
 
 export async function serveRegistries(extraArgs: string[] = []): Promise<RegistryServer> {

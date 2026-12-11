@@ -12,5 +12,6 @@ export function seededAction<Action>(action: Action | null | undefined) {
 
 export function invalid(parsed: z.ZodError): { message: string; field?: string } {
 	const issue = parsed.issues[0];
-	return { message: issue.message, field: String(issue.path[0]) };
+	const field = issue?.path[0];
+	return { message: issue?.message ?? 'Check the form fields.', field: field != null ? String(field) : undefined };
 }

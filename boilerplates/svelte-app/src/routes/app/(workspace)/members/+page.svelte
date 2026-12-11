@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import {
 		createTable,
@@ -74,7 +75,7 @@
 			url.searchParams.set('state', state);
 			target = url.pathname + url.search;
 		}
-		window.location.assign(target);
+		void goto(target, { reset: false });
 	}
 
 	function onsubmit(event: SubmitEvent) {
@@ -93,8 +94,14 @@
 			firstListSeen = true;
 			return;
 		}
+		let cancelled = false;
 		busy = true;
-		void fakeRequest(undefined, { ms: 400 }).then(() => (busy = false));
+		void fakeRequest(undefined, { ms: 400 }).then(() => {
+			if (!cancelled) busy = false;
+		});
+		return () => {
+			cancelled = true;
+		};
 	});
 
 	const SORT_FIELDS: Record<string, string> = { name: 'name', last_active: 'lastActive' };
@@ -112,7 +119,7 @@
 		const q = data.list.q.toLowerCase();
 		return roster.filter(
 			(m) =>
-				(!q || m.name.toLowerCase().includes(q) || m.email.includes(q)) &&
+				(!q || m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q)) &&
 				(data.list.filters.role.length === 0 || data.list.filters.role.includes(m.role.toLowerCase())) &&
 				(data.list.filters.status.length === 0 || data.list.filters.status.includes(m.status.toLowerCase())),
 		);

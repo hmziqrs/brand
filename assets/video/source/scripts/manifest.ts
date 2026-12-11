@@ -9,6 +9,8 @@ export const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).
 
 const inputFiles = [
   "packages/brand-core/theme.css",
+  "packages/brand-core/palette.css",
+  "packages/brand-core/system.css",
   "packages/brand-core/rings.css",
   "packages/brand-core/src/color.ts",
   "packages/brand-core/src/presets/hmziq.ts",

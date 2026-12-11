@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import ConfirmAction from '$brand/blocks/app/actions/confirm-action.svelte';
 	import RecordSheet from '$brand/blocks/app/actions/record-sheet.svelte';
@@ -18,7 +19,7 @@
 		type MemberRole,
 	} from '@hmziqrs/brand-core/app/demo-data';
 	import { relativeDate } from '@hmziqrs/brand-core/app/format';
-	import { memberById, removeMembers as removeFromRoster, restore as restoreRoster } from '#lib/app/roster.svelte.js';
+	import { memberById, removeMembers as removeFromRoster, restore as restoreRoster, updateMember } from '#lib/app/roster.svelte.js';
 	import { toast } from 'svelte-sonner';
 	import type { FormResult } from '#lib/settings-form.svelte.js';
 	import { DemoLoad } from '#lib/demo-load.svelte.js';
@@ -30,8 +31,7 @@
 		restoreRoster();
 	});
 
-	let edits = $state<{ name?: string; role?: MemberRole }>({});
-	const member = $derived(found ? { ...found, ...edits } : undefined);
+	const member = $derived(found);
 
 	const fullDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 	const ROLES: MemberRole[] = ['Owner', 'Admin', 'Member', 'Viewer'];
@@ -64,7 +64,7 @@
 		}
 		editPending = true;
 		await fakeRequest(undefined, { ms: 600 });
-		edits = { name: editName.trim(), role: editRole };
+		if (member) updateMember(member.id, { name: editName.trim(), role: editRole });
 		editPending = false;
 		editOpen = false;
 		toast.success('Changes saved.');
@@ -74,7 +74,7 @@
 		await fakeRequest(undefined, { ms: 600 });
 		if (member) removeFromRoster([member.id]);
 		const state = page.url.searchParams.get('state');
-		window.location.assign(state ? `/app/members?state=${encodeURIComponent(state)}` : '/app/members');
+		await goto(state ? `/app/members?state=${encodeURIComponent(state)}` : '/app/members');
 		return undefined;
 	}
 </script>

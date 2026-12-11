@@ -27,11 +27,12 @@ export const settings = {
   samplePage: { title: "About", lede: "Building software for 9 years. Writing about the things I build, break, and fix.", path: "/about" },
   sampleVideo: { title: "A thumbnail for every video" },
   github: [
+    { id: "brand", repo: "hmziqrs/brand", kind: "signed" },
     { id: "claude-multi", repo: "hmziqrs/claude-multi" },
     { id: "freeoxide", repo: null },
     { id: "gpui-starter", repo: null },
     { id: "gpui-query", repo: null },
-  ] as { id: string; repo: string | null }[],
+  ] as { id: string; repo: string | null; kind?: "signed" }[],
   accounts: {
     github: "hmziqrs",
     x: "hmziqrs",

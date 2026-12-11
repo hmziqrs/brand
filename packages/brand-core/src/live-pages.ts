@@ -1,4 +1,4 @@
-import type { LiveTileKind } from "./live";
+import type { LiveTileKind } from "./live.ts";
 export type LivePageVariant = "overview" | "product" | "workspace" | "studio";
 export type LivePageLink = { label: string; href: string; value: LivePageVariant; target?: "_top" };
 export const livePageLinks: readonly LivePageLink[] = [

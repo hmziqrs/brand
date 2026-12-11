@@ -1,4 +1,4 @@
-import type { DateInput } from "./vocabulary"
+import type { DateInput } from "./vocabulary.ts"
 
 export type { DateInput }
 

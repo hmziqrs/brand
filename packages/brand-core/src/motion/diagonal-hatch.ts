@@ -1,4 +1,4 @@
-import { mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise } from "./canvas"
+import { mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise } from "./canvas.ts"
 
 export type HatchCorner = "top-right" | "bottom-right" | "bottom-left" | "top-left"
 

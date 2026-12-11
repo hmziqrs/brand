@@ -23,7 +23,7 @@
     "build": "bun scripts/ensure-built.ts && bun run --filter svelte-app build && bun run --filter astro-app build",
     "build-storybook": "bun run --filter @hmziqrs/brand-svelte build-storybook",
     "typecheck": "bun scripts/ensure-built.ts && bun run --parallel 'typecheck:*'",
-    "typecheck:ts": "tsc -b && tsc -p scripts && bun run --filter @hmziqrs/brand-check typecheck && bun run --filter @hmziqrs/brand-video typecheck",
+    "typecheck:ts": "tsc -b && tsc -p scripts && tsc -p apps/site/scripts && bun run --filter @hmziqrs/brand-check typecheck && bun run --filter @hmziqrs/brand-video typecheck",
     "typecheck:kit": "bun run --filter @hmziqrs/brand-astro typecheck",
     "typecheck:app": "bun run --filter astro-app typecheck",
     "typecheck:site": "bun run --filter brand-site typecheck",

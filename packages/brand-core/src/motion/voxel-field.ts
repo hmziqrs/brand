@@ -1,4 +1,4 @@
-import { mix, mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise, type RGB } from "./canvas"
+import { mix, mountCanvas, onThemeChange, readColor, rgba, trackPointer, valueNoise, type RGB } from "./canvas.ts"
 
 export type VoxelFieldOptions = {
   size?: number

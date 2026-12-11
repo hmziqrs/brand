@@ -3,28 +3,33 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { packCore, serveRegistries, type PackedCore } from "./local-kit.ts";
 import { REGISTRY_BASE } from "../registry-lib.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 
-const args = process.argv.slice(2);
-const flag = (name: string): string | undefined => {
-  const i = args.indexOf(`--${name}`);
-  return i > -1 ? args[i + 1] : undefined;
-};
-const kind = args.find((a) => !a.startsWith("--"));
+const parsed = parseArgs({
+  args: process.argv.slice(2),
+  allowPositionals: true,
+  options: {
+    keep: { type: "boolean", default: false },
+    static: { type: "boolean", default: false },
+    core: { type: "string" },
+  },
+});
+const kind = parsed.positionals[0];
 if (kind !== "svelte" && kind !== "astro") {
   console.error("Usage: bun run check:fresh-copy <svelte|astro> [--keep] [--static] [--core <spec>]");
   process.exit(1);
 }
-const keep = args.includes("--keep");
-const isStatic = args.includes("--static");
+const keep = parsed.values.keep;
+const isStatic = parsed.values.static;
 
 console.log("== Building the registries");
 run("bun", [join(root, "scripts/generator/build-registries.ts")], root);
 
-const forcedCore = flag("core");
+const forcedCore = parsed.values.core;
 const packed: PackedCore | undefined = forcedCore ? undefined : packCore();
 const coreSpec = forcedCore ?? packed?.spec ?? "";
 const coreNote = forcedCore ? `forced to ${forcedCore}` : "this checkout, packed as publish would upload it";

@@ -39,8 +39,8 @@
     "svelteFile": {
       "description": "The piece's file under packages/brand-svelte/src/lib; a .stories.svelte file for pieces that are patterns.",
       "type": "string",
-        "pattern": "^(blocks|components|docs|styles|templates|tweakers|ui)/[\\w/.-]+\\.svelte$"
-      },
+      "pattern": "^(blocks|components|docs|styles|templates|tweakers|ui)/[\\w/.-]+\\.svelte$"
+    },
     "astroFile": {
       "description": "The piece's file under packages/brand-astro/src, when it differs from svelteFile with .astro for .svelte (stock Starwind components are PascalCase).",
       "type": "string",
@@ -50,16 +50,31 @@
       "type": "object",
       "required": ["name", "group", "svelte", "astro", "svelteFile", "svelteItem", "astroItem"],
       "additionalProperties": false,
-      "if": { "properties": { "pending": { "const": "svelte" } }, "required": ["pending"] },
-      "then": {
-        "required": ["astroFile"],
-        "properties": {
-          "svelte": { "$ref": "#/$defs/notYet" },
-          "svelteFile": { "$ref": "#/$defs/notYet" },
-          "svelteItem": { "$ref": "#/$defs/notYet" },
-          "astroFile": { "$ref": "#/$defs/astroFile" }
+      "allOf": [
+        {
+          "if": { "properties": { "pending": { "const": "svelte" } }, "required": ["pending"] },
+          "then": {
+            "required": ["astroFile"],
+            "properties": {
+              "svelte": { "$ref": "#/$defs/notYet" },
+              "svelteFile": { "$ref": "#/$defs/notYet" },
+              "svelteItem": { "$ref": "#/$defs/notYet" },
+              "astroFile": { "$ref": "#/$defs/astroFile" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "pending": { "const": "astro" } }, "required": ["pending"] },
+          "then": {
+            "properties": {
+              "astro": { "$ref": "#/$defs/notYet" },
+              "astroFile": { "$ref": "#/$defs/notYet" },
+              "astroItem": { "$ref": "#/$defs/notYet" },
+              "svelteFile": { "$ref": "#/$defs/svelteFile" }
+            }
+          }
         }
-      },
+      ],
       "properties": {
         "name": {
           "description": "The piece's name, unique across the roster.",

@@ -138,7 +138,8 @@ export function liveTileSnapshot(kind: LiveTileKind, elapsed = 0): LiveTileSnaps
 
 export function liveChartPath(points: readonly number[], width = 600, height = 160) {
   const coordinates = points.map((value, i) => ({ x: 8 + i / Math.max(1, points.length - 1) * (width - 16), y: 8 + (1 - value / 110) * (height - 16) }));
-  return { line: monotonePath(coordinates), last: coordinates.at(-1) ?? { x: 8, y: height - 8 }, area: `${monotonePath(coordinates)}L${width - 8},${height}L8,${height}Z` };
+  const line = monotonePath(coordinates);
+  return { line, last: coordinates.at(-1) ?? { x: 8, y: height - 8 }, area: `${line}L${width - 8},${height}L8,${height}Z` };
 }
 
 export function previewPackets(seconds: number) {

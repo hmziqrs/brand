@@ -3,7 +3,8 @@ import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { findConfig } from "../../index.ts";
+import { findConfig } from "../config.ts";
+import type { ContrastReport } from "@hmziqrs/brand-core/contrast";
 import type { Command } from "./command.ts";
 
 export const contrastUsage = `Usage: hmziq-brand contrast [options]
@@ -22,10 +23,8 @@ Every palette must set the tokens exported as paletteTokens from @hmziqrs/brand-
 Requires @hmziqrs/brand-core to be installed next to @hmziqrs/brand-check.
 Exit 1 when a pair is below AA, a token is missing, or the themes disagree.`;
 
-type Mode = "dark" | "light";
-type Result = { label: string; min: number; ratio: Record<Mode, number>; pass: boolean; waived?: boolean };
-type Gap = { mode: Mode; tokens: string[] };
-type Report = { results: Result[]; failed: Result[]; parity: string[]; gaps: Gap[]; pass: boolean };
+type Result = ContrastReport["results"][number];
+type Report = ContrastReport;
 type Core = { contrastReport(css: string, options?: { palette?: string; kit?: string }): Report };
 type Exit = { kind: "exit"; code: number; stream: "out" | "err"; text: string };
 type Input = { themes: readonly string[]; format: "text" | "json" };
@@ -62,7 +61,7 @@ async function loadCore(): Promise<Core | Exit> {
   try {
     return await import("@hmziqrs/brand-core/contrast");
   } catch (error) {
-    const code = (error as { code?: string }).code;
+    const code = typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
     if (code === "ERR_MODULE_NOT_FOUND" || code === "MODULE_NOT_FOUND") {
       return stop(2, "The contrast command needs @hmziqrs/brand-core: bun add @hmziqrs/brand-core");
     }
@@ -113,7 +112,7 @@ const belowMin = (result: Result): boolean => result.ratio.dark < result.min || 
 
 function markOf(result: Result): string {
   if (!result.pass) return "FAIL";
-  return result.waived === true && belowMin(result) ? "waived" : "ok";
+  return result.waived && belowMin(result) ? "waived" : "ok";
 }
 
 function printText(input: Input, report: Report): number {
@@ -156,11 +155,11 @@ async function runContrast(argv: string[], cwd: string): Promise<number> {
     console.error(palette.text);
     return palette.code;
   }
-  const css = `${Array.isArray(palette) ? palette.join("\n") : palette}\n${system}`;
+  const paletteCss = Array.isArray(palette) ? palette.join("\n") : palette;
+  const css = `${paletteCss}\n${system}`;
   const kit = optionalCss("@hmziqrs/brand-astro/styles/kit.css", cwd);
   let report: Report;
   try {
-    const paletteCss = Array.isArray(palette) ? palette.join("\n") : palette;
     report = core.contrastReport(css, kit === undefined ? { palette: paletteCss } : { palette: paletteCss, kit });
   } catch (error) {
     console.error(`The theme could not be measured: ${error instanceof Error ? error.message : String(error)}`);

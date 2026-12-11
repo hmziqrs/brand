@@ -1,7 +1,7 @@
-import { toHex } from "./color"
-import { themeColor } from "./palette"
-import { absoluteUrl, joinBase } from "./paths"
-import { serializeJsonLd } from "./structured-data"
+import { toHex } from "./color.ts"
+import { themeColor } from "./palette.ts"
+import { absoluteUrl, joinBase } from "./paths.ts"
+import { serializeJsonLd } from "./structured-data.ts"
 
 export interface HeadImage {
   src: string

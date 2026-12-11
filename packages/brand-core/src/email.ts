@@ -1,4 +1,4 @@
-import { fontWeights, light, radii } from "./tokens"
+import { fontWeights, light, radii } from "./tokens.ts"
 
 export type EmailTokens = {
   background: string

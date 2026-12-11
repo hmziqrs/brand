@@ -1,5 +1,5 @@
-import { kitPairs, measure, themeParity, type Pair, type Result } from "./color"
-import { paletteGaps, type PaletteGap } from "./palette"
+import { kitPairs, measure, themeParity, type Pair, type Result } from "./color.ts"
+import { paletteGaps, type PaletteGap } from "./palette.ts"
 
 export interface ContrastOptions {
   kit?: string

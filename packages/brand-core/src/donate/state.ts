@@ -1,6 +1,6 @@
 import { encode } from "uqr";
-import type { DonateOption, DonateRoute } from "./chains";
-import type { DonateWallet, WalletFamily } from "./wallets";
+import type { DonateOption, DonateRoute } from "./chains.ts";
+import type { DonateWallet, SendStep, WalletFamily } from "./wallets.ts";
 
 export const familyName = { evm: "EVM", solana: "Solana", tron: "Tron", bitcoin: "Bitcoin" } as const satisfies Record<WalletFamily, string>;
 
@@ -41,7 +41,7 @@ export const qrLabel = (coin: DonateOption, route: DonateRoute) => `${coin.ticke
 export const payLink = (route: DonateRoute) => (/^[a-z][a-z0-9+.-]*:/i.test(route.uri) ? route.uri : undefined);
 
 export function sendSteps(family: WalletFamily | undefined, wallet: DonateWallet | undefined, chainName: string) {
-	const steps: { id: "connect" | "network" | "confirm" | "chain"; label: string }[] = [
+	const steps: { id: SendStep; label: string }[] = [
 		{ id: "connect", label: `Connect ${wallet?.name ?? "your wallet"}` },
 	];
 	if (family === "evm") steps.push({ id: "network", label: `Switch to ${chainName}` });

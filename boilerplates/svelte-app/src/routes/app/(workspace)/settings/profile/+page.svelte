@@ -73,24 +73,31 @@
 			method="POST"
 			action="?/save"
 			aria-busy={form.pending || undefined}
-			use:enhance={() => {
+			use:enhance={({ cancel }) => {
 			form.markSubmitted();
 			if (!form.valid()) {
+				cancel();
 				form.focusFirstInvalid();
-				return async () => {};
+				return;
 			}
 			form.pending = true;
 			return async ({ result }) => {
-				if (result.type === 'failure' || result.type === 'success') {
-					const body = result.data as { form?: { message?: string; field?: string; ok?: boolean } };
-					if (body?.form?.ok) form.applyResult(undefined, form.values);
-					else if (body?.form) {
-						form.applyResult(
-							{ message: body.form.message ?? "We couldn't save your changes. Try again.", field: body.form.field },
-							form.values,
-						);
-						form.focusFirstInvalid();
+				try {
+					if (result.type === 'failure' || result.type === 'success') {
+						const body = result.data as { form?: { message?: string; field?: string; ok?: boolean } };
+						if (body?.form?.ok) form.applyResult(undefined, form.values);
+						else if (body?.form) {
+							form.applyResult(
+								{ message: body.form.message ?? "We couldn't save your changes. Try again.", field: body.form.field },
+								form.values,
+							);
+							form.focusFirstInvalid();
+						}
+					} else if (result.type === 'error') {
+						form.applyResult({ message: "We couldn't save your changes. Try again." }, form.values);
 					}
+				} finally {
+					form.pending = false;
 				}
 			};
 		}}

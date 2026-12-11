@@ -25,7 +25,7 @@ type BrandLogger = AstroIntegrationLogger;
 type InjectRoute = (route: { pattern: string; entrypoint: string | URL; prerender?: boolean }) => void;
 const LIBRARIES = ["@hmziqrs/brand-core", "@hmziqrs/brand-astro"];
 
-const sameBase = (base: string | undefined) => `/${(base ?? "/").replace(/^\/+|\/+$/g, "")}`.replace(/^\/$/, "/");
+const sameBase = (base: string | undefined) => `/${(base ?? "/").replace(/^\/+|\/+$/g, "")}`;
 
 function flatPlugins(list: unknown): { name?: string }[] {
   if (!Array.isArray(list)) return list && typeof list === "object" ? [list] : [];
@@ -72,7 +72,7 @@ function tailwindPlugins(options: ReturnType<typeof parseOptions>, config: Astro
   return [(requireFile(entry) as { default: () => VitePluginOption }).default()];
 }
 
-export default function brand(input: BrandOptions): AstroIntegration {
+export default function brand(input: BrandOptions = {}): AstroIntegration {
   const options = parseOptions(input);
   let site: Site | null = null;
   let sources: SourcesState | null = null;

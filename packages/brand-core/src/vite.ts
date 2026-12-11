@@ -2,8 +2,8 @@ import { createReadStream, existsSync, readdirSync, readFileSync, statSync } fro
 import type { IncomingMessage, ServerResponse } from "node:http"
 import { isAbsolute, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import { rosterSiteModule } from "./presets/legacy"
-export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide"
+import { rosterSiteModule } from "./presets/legacy.ts"
+export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts"
 
 export const TEXTURES_PATH = "_brand/textures/"
 
@@ -43,7 +43,7 @@ let textureList: string[] | undefined
 
 export function textureFiles(): string[] {
   textureList ??= existsSync(texturesDir) ? readdirSync(texturesDir).filter((name) => TEXTURE_NAME.test(name)).toSorted() : []
-  return textureList
+  return [...textureList]
 }
 
 export function isTextureFile(name: string): boolean {
@@ -168,7 +168,7 @@ function siteSource(options: BrandSiteOptions, warn: (message: string) => void):
 function iconsExpression(options: BrandSiteOptions): string {
   if (options.icons !== undefined) return JSON.stringify(options.icons ? { light: options.icons.light } : false)
   const packs = Object.fromEntries(Object.entries(iconPacks()).map(([id, pack]) => [id, pack.light]))
-  return `site.icons === false ? false : typeof site.icons === "object" ? { light: false } : site.entry && Object.hasOwn(${JSON.stringify(packs)}, site.id) ? { light: ${JSON.stringify(packs)}[site.id] } : false`
+  return `((p) => site.icons === false ? false : typeof site.icons === "object" ? { light: false } : site.entry && Object.hasOwn(p, site.id) ? { light: p[site.id] } : false)(${JSON.stringify(packs)})`
 }
 
 function iconsServerSource(options: BrandSiteOptions): string {
@@ -265,7 +265,16 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
         }
         res.setHeader("Content-Type", contentType(name))
         res.setHeader("Cache-Control", "no-cache")
-        createReadStream(join(texturesDir, name)).pipe(res)
+        const stream = createReadStream(join(texturesDir, name))
+        stream.on("error", () => {
+          if (!res.headersSent) {
+            res.statusCode = 404
+            res.end("Not found")
+          } else {
+            res.destroy()
+          }
+        })
+        stream.pipe(res)
       })
     },
     generateBundle() {

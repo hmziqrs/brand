@@ -25,10 +25,17 @@ function safeJson<T>(raw: string | undefined, fallback: T): T {
   }
 }
 
+function finiteNumber(raw: string | undefined, fallback: number): number {
+  if (raw === undefined || raw.trim() === "") return fallback
+  const value = Number(raw)
+  return Number.isFinite(value) ? value : fallback
+}
+
 function recipeOf(root: HTMLElement): ShaderRecipe {
   const look = shaderLooks.find((entry) => entry.id === root.dataset.preset) ?? shaderLooks[0]
   const recipe = normalizeShaderRecipe(safeJson(root.dataset.recipe, look))
-  if (root.dataset.time !== undefined) recipe.time = Number(root.dataset.time)
+  const time = finiteNumber(root.dataset.time, recipe.time)
+  recipe.time = Math.max(0, Math.min(60, time))
   return recipe
 }
 
@@ -106,9 +113,9 @@ function shaderRenderOptions(shader: HTMLElement, paused: boolean): ShaderRender
   return {
     recipe: recipeOf(shader),
     animated: shader.dataset.animated === "true" && !paused,
-    quality: Number(shader.dataset.quality ?? 0.75),
-    output: Number(shader.dataset.output ?? 0),
-    compare: Number(shader.dataset.compare ?? -1),
+    quality: Math.max(0.25, Math.min(1, finiteNumber(shader.dataset.quality, 0.75))),
+    output: finiteNumber(shader.dataset.output, 0),
+    compare: finiteNumber(shader.dataset.compare, -1),
   }
 }
 

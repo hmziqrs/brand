@@ -1,9 +1,9 @@
-import type { CvData } from "../cv-page";
-import type { AboutEssayData, ContactDirectData, PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier, SiteHeadImage } from "../data";
-import type { HeadPage, HeadTwitter } from "../head";
-import type { Tone } from "../tones";
-import type { Layout, Link, Width } from "../vocabulary";
-import type { NavBarProps, SiteFooterProps } from "./components";
+import type { CvData } from "../cv-page.ts";
+import type { AboutEssayData, ContactDirectData, PricingBilling, PricingCompareData, PricingFaqData, PricingHeroData, PricingTier, SiteHeadImage } from "../data.ts";
+import type { HeadPage, HeadTwitter } from "../head.ts";
+import type { Tone } from "../tones.ts";
+import type { Layout, Link, Width } from "../vocabulary.ts";
+import type { NavBarProps, SiteFooterProps } from "./components.ts";
 
 export type BigNumbersProps = {
   items: readonly (readonly [value: string, label: string])[];

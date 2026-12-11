@@ -36,4 +36,4 @@ export function relativeDate(iso: string, now: Date = new Date()): string {
 	return forward ? `in ${count(years, "year")}` : `${count(years, "year")} ago`;
 }
 
-export { formatDate, isoDate, type DateInput, type MonthStyle } from "../format";
+export { formatDate, isoDate, type DateInput, type MonthStyle } from "../format.ts";

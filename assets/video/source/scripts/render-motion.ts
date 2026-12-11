@@ -16,7 +16,8 @@ const fps = 30
 
 function seam(loop: Loop) {
   const picture = heroPicture(loopSeed)
-  const tokens = readTheme(readFileSync(join(root, "packages/brand-core/theme.css"), "utf8")).dark
+  const themeCss = ["palette.css", "system.css"].map((file) => readFileSync(join(root, "packages/brand-core", file), "utf8")).join("\n")
+  const tokens = readTheme(themeCss).dark
   const palette = { primary: color(tokens, "primary"), line: color(tokens, "line"), foreground: color(tokens, "foreground") }
   const at = (t: number) => JSON.stringify(ringFrames(picture.list, loop.motion, loopSeed, palette, t))
   const frames = Math.round(loop.period * fps)

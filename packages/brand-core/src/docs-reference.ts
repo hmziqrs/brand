@@ -1,4 +1,4 @@
-import { slug } from "./scroll-spy"
+import { slug } from "./scroll-spy.ts"
 
 export type DocsItem = { html?: string; sub?: DocsItem[]; blocks?: DocsBlock[] }
 

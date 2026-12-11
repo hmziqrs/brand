@@ -1,4 +1,4 @@
-import { bayer8, mountCanvas, onThemeChange, readColor, rgba, sansFamily, trackPointer, type RGB } from "./canvas"
+import { bayer8, mountCanvas, onThemeChange, readColor, rgba, sansFamily, trackPointer, type RGB } from "./canvas.ts"
 
 export type PixelNameOptions = {
   text: string

@@ -70,7 +70,7 @@ describe("renderEmailShell", () => {
     for (const name of ["email.ts", "tokens.ts"]) {
       const source = readFileSync(new URL(`../src/${name}`, import.meta.url), "utf8")
       const imports = [...source.matchAll(/^import (?!type )[^\n]*from\s+"([^"]+)"/gm)].map((m) => m[1])
-      expect(imports.every((path) => path === "./tokens" || path === "./tokens.json"), name).toBe(true)
+      expect(imports.every((path) => path === "./tokens" || path === "./tokens.ts" || path === "./tokens.json"), name).toBe(true)
       expect(source).not.toMatch(/\b(?:document|window|Buffer|process)\b/)
     }
   })

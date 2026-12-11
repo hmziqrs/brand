@@ -1,5 +1,5 @@
 import { siBluesky, siDevdotto, siDiscord, siFacebook, siGithub, siInstagram, siMastodon, siMedium, siNpm, siReddit, siSubstack, siTelegram, siThreads, siTwitch, siX, siYcombinator, siYoutube } from "simple-icons"
-import type { Tone } from "./tones"
+import type { Tone } from "./tones.ts"
 
 export type SocialPlatform =
   | "x"

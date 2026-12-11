@@ -1,13 +1,8 @@
-import { blankComments, classLists } from "../classes.ts"
+import { blankComments, classLists, utilityOf } from "../classes.ts"
 import { lineAt } from "../files.ts"
 import type { Finding } from "../types.ts"
 
 export const message = "mono or spaced-out uppercase label; use type.label or type.small (sentence case, no mono)"
-
-const utilityOf = (token: string) => {
-  const parts = token.split(":")
-  return (parts.at(-1) as string).replace(/^!/, "").replace(/!$/, "")
-}
 
 const spacesOut = (utility: string) =>
   utility.startsWith("tracking-") &&
@@ -27,7 +22,7 @@ export const snippetOf = (classes: string) => {
 
 export function labels(file: string, source: string): Finding[] {
   const found: Finding[] = []
-  const seen = new Set()
+  const seen = new Set<number>()
   const report = (at: number, classes: string) => {
     const line = lineAt(source, at)
     if (seen.has(line)) return

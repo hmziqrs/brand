@@ -162,10 +162,11 @@
 				<p class="flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground">
 					<span class="truncate">From {shortAddress(holder.account)}</span>
 					{#if holder.balance !== undefined}
-						{@const held = `${fromUnits(holder.balance, route.decimals)} ${coin.ticker} available`}
+						{@const balance = holder.balance}
+						{@const held = `${fromUnits(balance, route.decimals)} ${coin.ticker} available`}
 						<span aria-hidden="true">·</span>
 						{#if route.token}
-							<button type="button" class="shrink-0 underline-offset-3 transition-colors outline-none hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline motion-reduce:transition-none" onclick={() => (amount = fromUnits(holder!.balance!, route.decimals, route.decimals))} title="Send all of it">{held}</button>
+							<button type="button" class="shrink-0 underline-offset-3 transition-colors outline-none hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline motion-reduce:transition-none" onclick={() => (amount = fromUnits(balance, route.decimals, route.decimals))} title="Send all of it">{held}</button>
 						{:else}
 							<span class="shrink-0">{held}</span>
 						{/if}

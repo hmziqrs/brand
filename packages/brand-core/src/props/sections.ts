@@ -1,9 +1,9 @@
-import type { BookStepsData, CatalogItem, CommitmentsData, PersonalSocialLink, PictureItem, ProjectRow, StepCard, Surface } from "../data";
-import type { LiveTileKind } from "../live";
-import type { LivePageLink, LivePageVariant } from "../live-pages";
-import type { Tone } from "../tones";
-import type { FooterColumn, Link, Social } from "../vocabulary";
-import type { SiteFooterProps } from "./components";
+import type { BookStepsData, CatalogItem, CommitmentsData, PersonalSocialLink, PictureItem, ProjectRow, StepCard, Surface } from "../data.ts";
+import type { LiveTileKind } from "../live.ts";
+import type { LivePageLink, LivePageVariant } from "../live-pages.ts";
+import type { Tone } from "../tones.ts";
+import type { FooterColumn, Link, Social } from "../vocabulary.ts";
+import type { SiteFooterProps } from "./components.ts";
 
 export type AccentTitleProps = {
   title: string;

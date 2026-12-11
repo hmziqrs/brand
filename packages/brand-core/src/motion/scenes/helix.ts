@@ -3,7 +3,7 @@ import { Line2 } from "three/examples/jsm/lines/Line2.js"
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js"
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
-import { FAINT, line, movePoints, moveSegments, type SceneBuilder } from "./stage"
+import { FAINT, line, movePoints, moveSegments, type SceneBuilder } from "./stage.ts"
 
 const POINTS = 420
 const LENGTH = 44

@@ -2,6 +2,11 @@ import { changeSegments, shortLine, type ChangeSegment } from "@hmziqrs/brand-co
 import { fill } from "@hmziqrs/brand-core/strings";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const safeHref = (href: string | undefined): string => {
+  const value = (href ?? "").trim();
+  if (!value) return "";
+  return /^(?:https?:|mailto:|\/|#)/i.test(value) ? value : "";
+};
 
 const run = (segments: ChangeSegment[]): string =>
   segments
@@ -11,7 +16,7 @@ const run = (segments: ChangeSegment[]): string =>
         : s.kind === "bold"
           ? `<strong class="font-semibold text-foreground">${run(s.inner ?? [])}</strong>`
           : s.kind === "link"
-            ? `<a href="${escape(s.href ?? "")}" target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-brand-ink/60 decoration-1 underline-offset-4 hover:decoration-brand-ink">${escape(s.value)}</a>`
+            ? `<a href="${escape(safeHref(s.href))}" target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-brand-ink/60 decoration-1 underline-offset-4 hover:decoration-brand-ink">${escape(s.value)}</a>`
             : escape(s.value),
     )
     .join("");

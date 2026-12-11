@@ -1,5 +1,5 @@
 import presets from "./presets.json";
-import { LEGACY_MATERIAL_SCHEMA } from "../presets/legacy";
+import { LEGACY_MATERIAL_SCHEMA } from "../presets/legacy.ts";
 
 
 export type ShaderLayer = {

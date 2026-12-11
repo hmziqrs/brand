@@ -158,7 +158,7 @@ function collectLines(node: Node, text: string, bounds: DOMRect, descent: number
 
 type MaskPaint = {
   context: CanvasRenderingContext2D;
-  node: Node;
+  node: Text;
   text: string;
   style: CSSStyleDeclaration;
   lines: MaskLine[];
@@ -175,14 +175,26 @@ function paintMask({ context, node, text, style, lines, bounds, descent }: MaskP
   for (const line of lines) context.fillText(line.text, line.x, line.baseline);
 }
 
-function paintLetters(context: CanvasRenderingContext2D, node: Node, text: string, bounds: DOMRect, descent: number) {
+function paintLetters(context: CanvasRenderingContext2D, node: Text, text: string, bounds: DOMRect, descent: number) {
   const range = document.createRange();
-  for (let i = 0; i < text.length; i++) {
+  for (let i = 0; i < text.length;) {
+    const point = text.codePointAt(i);
+    if (point === undefined) break;
+    const ch = String.fromCodePoint(point);
     range.setStart(node, i);
-    range.setEnd(node, i + 1);
+    range.setEnd(node, i + ch.length);
     const rect = range.getBoundingClientRect();
-    const ch = text[i];
-    if (ch && ch !== "\n") context.fillText(ch, rect.left - bounds.left, rect.bottom - bounds.top - descent);
+    i += ch.length;
+    if (ch !== "\n") context.fillText(ch, rect.left - bounds.left, rect.bottom - bounds.top - descent);
+  }
+}
+
+function parseLook(raw: string | undefined, fallback: MaterialTextLook): MaterialTextLook {
+  if (!raw) return fallback;
+  try {
+    return normalizeMaterialText(JSON.parse(raw), fallback);
+  } catch {
+    return fallback;
   }
 }
 
@@ -203,7 +215,7 @@ export function mountMaterialText(root: HTMLElement) {
   let handle: ShaderHandle | undefined;
   let started = false;
   let visible = false;
-  let look = normalizeMaterialText(JSON.parse(root.dataset.look ?? "null"));
+  let look = parseLook(root.dataset.look, materialTextDefaults);
   let maskFrame = 0;
   function options(): ShaderRenderOptions {
     return { recipe: materialTextRecipe(look), animated: look.animated && root.dataset.paused !== "true", quality: 1, output: 0, compare: -1 };
@@ -216,7 +228,8 @@ export function mountMaterialText(root: HTMLElement) {
     maskFrame = 0;
     if (controller.signal.aborted) return;
     const bounds = surface.getBoundingClientRect();
-    if (!bounds.width || !bounds.height || !label.firstChild) return;
+    const node = label.firstChild;
+    if (!bounds.width || !bounds.height || !(node instanceof Text)) return;
     const ratio = Math.min(devicePixelRatio || 1, 2);
     mask.width = Math.ceil(bounds.width * ratio);
     mask.height = Math.ceil(bounds.height * ratio);
@@ -225,8 +238,7 @@ export function mountMaterialText(root: HTMLElement) {
     context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     context.textBaseline = "alphabetic";
     const descent = context.measureText("Hg").fontBoundingBoxDescent;
-    const node = label.firstChild;
-    const text = node.textContent ?? "";
+    const text = node.data;
     const lines = collectLines(node, text, bounds, descent);
     paintMask({ context, node, text, style, lines, bounds, descent });
     surface.style.maskImage = `url(${mask.toDataURL()})`;
@@ -264,7 +276,7 @@ export function mountMaterialText(root: HTMLElement) {
   const resize = new ResizeObserver(queueMask);
   const mutations = new MutationObserver(records => {
     if (records.some(record => record.attributeName === "data-look")) {
-      const next = normalizeMaterialText(JSON.parse(root.dataset.look ?? "null"));
+      const next = parseLook(root.dataset.look, look);
       if ((["text", "font", "size", "weight", "tracking", "lineHeight", "align"] as const).some(key => next[key] !== look[key])) queueMask();
       look = next;
     }

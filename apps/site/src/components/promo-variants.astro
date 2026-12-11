@@ -379,8 +379,8 @@ const popupItem = slides[0];
       )}
 
       {isSlider && layout !== "strip" && (
-        <div class="flex items-center justify-between gap-4 border-t border-border px-4 py-3 sm:px-6" role="tablist" aria-label="Featured products">
-          <div class:list={["flex items-center", layout === "sidebar" ? "gap-2" : "gap-4"]}>
+        <div class="flex items-center justify-between gap-4 border-t border-border px-4 py-3 sm:px-6">
+          <div class:list={["flex items-center", layout === "sidebar" ? "gap-2" : "gap-4"]} role="tablist" aria-label="Featured products">
             {slides.map((item, idx) => (
               <button
                 type="button"
@@ -410,7 +410,7 @@ const popupItem = slides[0];
           </div>
 
           <div class="inline-flex items-center gap-2">
-            <span data-slide-counter class="font-mono text-xs text-muted-foreground tabular-nums">01 / 0{slides.length}</span>
+            <span data-slide-counter class="font-mono text-xs text-muted-foreground tabular-nums">01 / {String(slides.length).padStart(2, "0")}</span>
             <button
               type="button"
               data-slide-prev
@@ -582,11 +582,11 @@ const popupItem = slides[0];
 </style>
 
 <script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function initSlider(root: HTMLElement) {
-    if (root.dataset.sliderBound === "true") return;
-    root.dataset.sliderBound = "true";
 
     const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-slide-panel]"));
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-slide-tab]"));
@@ -632,7 +632,7 @@ const popupItem = slides[0];
       });
       tabs.forEach((tab, i) => tab.setAttribute("aria-selected", i === next ? "true" : "false"));
       active = next;
-      if (counter) counter.textContent = `0${active + 1} / 0${panels.length}`;
+      if (counter) counter.textContent = `${String(active + 1).padStart(2, "0")} / ${String(panels.length).padStart(2, "0")}`;
       restartProgress();
     };
 
@@ -656,42 +656,54 @@ const popupItem = slides[0];
     root.addEventListener("focusout", (event) => {
       if (!root.contains(event.relatedTarget as Node | null)) setPaused("focus", false);
     });
-    document.addEventListener("visibilitychange", () => setPaused("tab", document.hidden));
-    new IntersectionObserver(([entry]) => setPaused("offscreen", !entry.isIntersecting), { threshold: 0.4 }).observe(root);
+    const onVisibility = () => setPaused("tab", document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    const observer = new IntersectionObserver(([entry]) => setPaused("offscreen", !entry?.isIntersecting), { threshold: 0.4 });
+    observer.observe(root);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      observer.disconnect();
+    };
   }
 
   function initPopup(popup: HTMLElement) {
-    if (popup.dataset.popupBound === "true") return;
-    popup.dataset.popupBound = "true";
     const close = popup.querySelector<HTMLButtonElement>("[data-popup-close]");
     const open = () => popup.setAttribute("data-open", "");
     const hide = () => popup.removeAttribute("data-open");
-    close?.addEventListener("click", hide);
-    popup.addEventListener("keydown", (event) => {
+    const onKeydown = (event: KeyboardEvent) => {
       if (event.key === "Escape") hide();
-    });
+    };
+    close?.addEventListener("click", hide);
+    popup.addEventListener("keydown", onKeydown);
 
+    let openTimer = 0;
     const watch = popup.parentElement ?? popup;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry?.isIntersecting) return;
         observer.disconnect();
-        window.setTimeout(open, 600);
+        openTimer = window.setTimeout(open, 600);
       },
       { threshold: 0.5 },
     );
     observer.observe(watch);
 
-    if (popup.id) {
-      for (const btn of document.querySelectorAll<HTMLElement>(`[data-popup-replay="${popup.id}"]`)) {
-        btn.addEventListener("click", () => {
-          hide();
-          window.setTimeout(open, reduced() ? 0 : 220);
-        });
-      }
-    }
+    const replayButtons = popup.id ? [...document.querySelectorAll<HTMLElement>(`[data-popup-replay="${CSS.escape(popup.id)}"]`)] : [];
+    const onReplay = () => {
+      hide();
+      window.clearTimeout(openTimer);
+      openTimer = window.setTimeout(open, reduced() ? 0 : 220);
+    };
+    for (const btn of replayButtons) btn.addEventListener("click", onReplay);
+    return () => {
+      window.clearTimeout(openTimer);
+      observer.disconnect();
+      close?.removeEventListener("click", hide);
+      popup.removeEventListener("keydown", onKeydown);
+      for (const btn of replayButtons) btn.removeEventListener("click", onReplay);
+    };
   }
 
-  document.querySelectorAll<HTMLElement>('[data-promo-slider="true"]').forEach(initSlider);
-  document.querySelectorAll<HTMLElement>("[data-promo-popup]").forEach(initPopup);
+  mountEach<HTMLElement>('[data-promo-slider="true"]', initSlider);
+  mountEach<HTMLElement>("[data-promo-popup]", initPopup);
 </script>

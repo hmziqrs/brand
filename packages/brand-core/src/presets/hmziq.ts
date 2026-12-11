@@ -1,5 +1,5 @@
-import type { SitePreset } from "../site"
-import type { FamilyEntry, Social } from "../vocabulary"
+import type { SitePreset } from "../site.ts"
+import type { FamilyEntry, Social } from "../vocabulary.ts"
 
 export const initiativeMaterials = {
   freeoxide: "copper-sweep",

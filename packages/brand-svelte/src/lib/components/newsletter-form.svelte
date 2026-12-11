@@ -166,6 +166,7 @@
 		const retryKey = `newsletter:retry:${action}`;
 		const fallbackRetry = retry;
 		let timer = 0;
+		let alive = true;
 
 		el.noValidate = true;
 		if (prefill && !email.value) {
@@ -195,8 +196,10 @@
 			return minutes < 60 ? `${minutes} min` : `${Math.ceil(minutes / 60)} h`;
 		};
 		const countdown = (until: number) => {
+			if (!alive) return;
 			window.clearTimeout(timer);
 			const tick = () => {
+				if (!alive) return;
 				const left = Math.ceil((until - Date.now()) / 1000);
 				if (left <= 0) {
 					timer = 0;
@@ -236,6 +239,7 @@
 		el.addEventListener("submit", onSubmit);
 		email.addEventListener("input", onInput);
 		return () => {
+			alive = false;
 			window.clearTimeout(timer);
 			el.removeEventListener("submit", onSubmit);
 			email.removeEventListener("input", onInput);

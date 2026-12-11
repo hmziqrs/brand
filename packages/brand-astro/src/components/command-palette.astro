@@ -361,11 +361,20 @@ const uid = pageId(Astro.locals, "command-palette");
       this.highlightPanel(target.querySelector<HTMLElement>("[data-command-item]"));
     }
 
+    private panelAc: AbortController | null = null;
+
+    private setActionsExpanded(open: boolean) {
+      for (const btn of this.body.querySelectorAll<HTMLElement>("[data-command-actions-toggle]")) btn.setAttribute("aria-expanded", String(open));
+    }
+
     private removePanel() {
+      this.panelAc?.abort();
+      this.panelAc = null;
       this.panel?.remove();
       this.panel = null;
       this.panelInput = null;
       this.panelHighlighted = null;
+      this.setActionsExpanded(false);
     }
 
     private closePanel() {
@@ -382,8 +391,10 @@ const uid = pageId(Astro.locals, "command-palette");
       need(this.panel, "[data-command-actions-title]").textContent = el.dataset.title ?? "";
       this.panelInput = this.panel.querySelector<HTMLInputElement>("[data-command-actions-input]");
       this.panelActions = actions.map((action, j) => ({ action, icon: el.querySelector<HTMLTemplateElement>(`:scope > template[data-action-icon="${j}"]`) }));
+      this.panelAc = new AbortController();
       this.body.append(this.panel);
-      this.panelInput?.addEventListener("input", () => this.filterPanel(), { signal: this.ac.signal });
+      this.panelInput?.addEventListener("input", () => this.filterPanel(), { signal: this.panelAc.signal });
+      this.setActionsExpanded(true);
       this.filterPanel();
       this.panelInput?.focus();
     }
@@ -459,6 +470,14 @@ const uid = pageId(Astro.locals, "command-palette");
       if (target.closest("[data-command-actions-toggle]")) this.togglePanel();
     }
 
+    private onEnter(inPanel: boolean) {
+      if (inPanel) {
+        const action = this.panelHighlighted ? this.panelActionFor.get(this.panelHighlighted) : undefined;
+        const el = this.currentEl();
+        if (action && el) this.choose(el, action);
+      } else if (this.highlighted) this.choose(this.highlighted);
+    }
+
     private onKeydown(event: KeyboardEvent) {
       const inPanel = this.panel !== null && this.panel.contains(event.target as Node);
       if (event.key === "Escape" && this.panel) {
@@ -474,13 +493,9 @@ const uid = pageId(Astro.locals, "command-palette");
         else this.highlight(step(this.visible(), this.highlighted, dir));
         return;
       }
-      if (event.key !== "Enter" || !(event.target instanceof HTMLInputElement)) return;
+      if (event.key !== "Enter" || (!(event.target instanceof HTMLInputElement) && event.target !== this.list)) return;
       event.preventDefault();
-      if (inPanel) {
-        const action = this.panelHighlighted ? this.panelActionFor.get(this.panelHighlighted) : undefined;
-        const el = this.currentEl();
-        if (action && el) this.choose(el, action);
-      } else if (this.highlighted) this.choose(this.highlighted);
+      this.onEnter(inPanel);
     }
 
     private onWindowKeydown(event: KeyboardEvent) {

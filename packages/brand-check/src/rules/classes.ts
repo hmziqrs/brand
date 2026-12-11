@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"
 import { dirname, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
-import { blankComments, classLists, type ClassList } from "../classes.ts"
+import { blankComments, classLists, utilityOf, type ClassList } from "../classes.ts"
 import { lineAt } from "../files.ts"
 import type { Finding } from "../types.ts"
 
@@ -87,18 +87,6 @@ export async function loadTailwind(stylesheet: string | readonly string[], cwd: 
   const known = memo((candidate) => design.candidatesToCss([candidate])[0] != null)
   const utility = memo((candidate) => [...design.parseCandidate(candidate)].length > 0)
   return { known, utility, defined, vars }
-}
-
-function utilityOf(token: string) {
-  let depth = 0
-  let cut = -1
-  for (let i = 0; i < token.length; i++) {
-    const c = token[i]
-    if (c === "[" || c === "(") depth++
-    else if (c === "]" || c === ")") depth--
-    else if (c === ":" && depth === 0) cut = i
-  }
-  return token.slice(cut + 1).replace(/^!/, "").replace(/!$/, "")
 }
 
 const notClasses = (source: string, at: number, length: number) =>
@@ -200,6 +188,6 @@ export function classes(file: string, source: string, tailwind: Tailwind, declar
     variantName: (token) => new RegExp(`(?:["'\\x60]|[\\s{,])${escape(token)}["'\\x60]?\\s*:`).test(text),
     undeclared: (token) => [...token.matchAll(/(?:var\(|\()--([\w-]+)/g)].map((m) => m[1] ?? "").filter((name) => name !== "" && !runtimeVar.test(name) && !declared.vars.has(name) && !tailwind.vars.has(name)),
   }
-  for (const list of classLists(text, { calls: ["cn", "clsx", "cx", "twMerge", "twJoin", "tv"] })) scanClassList(ctx, list)
+  for (const list of classLists(text)) scanClassList(ctx, list)
   return ctx.found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0))
 }

@@ -1,6 +1,6 @@
-import { slug } from "./scroll-spy"
-import type { RichBlock } from "./rich-blocks"
-import type { DateInput, Link, TocItem } from "./vocabulary"
+import { slug } from "./scroll-spy.ts"
+import type { RichBlock } from "./rich-blocks.ts"
+import type { DateInput, Link, TocItem } from "./vocabulary.ts"
 
 export type LegalDoc = {
   id: string

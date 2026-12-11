@@ -209,9 +209,14 @@ const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition
             </div>
 
             <div class="mt-4 grid gap-2 sm:grid-cols-3">
-              {quickLinks.map((q) => (
+              {quickLinks.map((q) => {
+                const url = new URL(q.href);
+                url.searchParams.set("ref", new URL(site.url).host);
+                url.searchParams.set("utm_medium", "promo");
+                url.searchParams.set("utm_campaign", "custom");
+                return (
                 <a
-                  href={`${q.href}?ref=${new URL(site.url).host}&utm_medium=promo&utm_campaign=custom`}
+                  href={url.toString()}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="flex items-center justify-between gap-2 rounded-control border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
@@ -219,7 +224,8 @@ const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition
                   <span>{q.label}</span>
                   <ArrowUpRight class="lucide size-4 shrink-0 text-muted-foreground" />
                 </a>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -247,7 +253,7 @@ const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode-switch]");
-  const demos = document.querySelectorAll<HTMLElement>("[data-promo-demo]");
+  const demos = document.querySelectorAll<HTMLElement>("[data-promo-demo], [data-promo-popup]");
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {

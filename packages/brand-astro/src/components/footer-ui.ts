@@ -13,7 +13,7 @@ export const footerLinkText =
 
 export const footerCredit = `rounded-control text-muted-foreground underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-current focus-visible:text-foreground motion-reduce:transition-none ${focusRing}`;
 
-/** @deprecated */
+/** @deprecated use Tag component */
 export const footerTag = "inline-flex h-5 items-center rounded-control bg-primary/15 px-2 py-0 text-xs font-medium text-brand-ink no-underline";
 
 export type FooterSocial = Social | { label: string; href: string };

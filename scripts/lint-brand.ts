@@ -38,11 +38,14 @@ const scanPaths = async (target: ResolvedScope, paths: readonly string[], rules:
 const scan = (target: ResolvedScope, rules: readonly SourceRule[] = target.sourceRules): Promise<string[]> => scanPaths(target, target.paths, rules);
 
 const repoPath = (path: string): string => (isAbsolute(path) ? relative(root, path) : path);
-const tracked = (paths: readonly string[]): string[] =>
-  Bun.spawnSync(["git", "ls-files", "-co", "--exclude-standard", "--", ...paths.map(repoPath)], { cwd: root })
-    .stdout.toString()
+const tracked = (paths: readonly string[]): string[] => {
+  const result = Bun.spawnSync(["git", "ls-files", "-co", "--exclude-standard", "--", ...paths.map(repoPath)], { cwd: root });
+  if (result.exitCode !== 0) throw new Error(`git ls-files failed (exit ${result.exitCode}): ${result.stderr.toString().trim()}`);
+  return result.stdout
+    .toString()
     .split("\n")
     .filter((path) => path !== "" && existsSync(at(path)));
+};
 
 const examples = (stem: string, rules: readonly SourceRule[]): Example[] =>
   ["failing", "passing"].flatMap((state) => ["astro", "svelte"].map((ext): Example => ({ kind: "source", file: `${stem}-${state}.${ext}`, rules })));

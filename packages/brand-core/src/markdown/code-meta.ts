@@ -43,8 +43,13 @@ function tokenize(highlighter: HighlighterCore, code: string, lang: string | und
 export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
   const langs = [...defaultLangs, ...(options?.langs ?? [])]
   let pending: Promise<HighlighterCore> | undefined
-  const ensure = () =>
-    (pending ??= createHighlighterCore({ themes: [brandCode], langs, engine: createJavaScriptRegexEngine() }))
+  const ensure = () => {
+    pending ??= createHighlighterCore({ themes: [brandCode], langs, engine: createJavaScriptRegexEngine() }).catch((error: unknown) => {
+      pending = undefined
+      throw error
+    })
+    return pending
+  }
 
   return async (tree) => {
     const fences: { pre: Element; at: { parent: Element | Root; index: number }; lang: string | undefined; label: string | undefined }[] = []

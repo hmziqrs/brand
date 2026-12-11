@@ -1,7 +1,7 @@
 import { FogExp2, Group, InstancedMesh, Object3D, SphereGeometry, Vector3 } from "three"
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
-import { flat, line, moveSegments, type SceneBuilder } from "./stage"
+import { flat, line, moveSegments, type SceneBuilder } from "./stage.ts"
 
 export type LatticeSettings = {
   atoms: number

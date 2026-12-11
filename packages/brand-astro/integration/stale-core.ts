@@ -22,6 +22,7 @@ export function staleCore(): { file: string } | { missing: true } | null {
   walk(dist, (path, mtime) => {
     if (extname(path) === ".js") built = Math.min(built, mtime);
   });
+  if (built === Infinity) return { missing: true };
   let newest: { file: string; mtime: number } | null = null;
   walk(src, (path, mtime) => {
     if (extname(path) === ".ts" && mtime > built && (!newest || mtime > newest.mtime)) newest = { file: path, mtime };

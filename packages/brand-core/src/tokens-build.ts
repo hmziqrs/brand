@@ -1,5 +1,5 @@
-import { color, readTheme, resolve, type Mode, type Rgb, type Tokens } from "./color"
-import { paletteTokens, type PaletteToken } from "./palette"
+import { color, readTheme, resolve, type Mode, type Rgb, type Tokens } from "./color.ts"
+import { paletteTokens, type PaletteToken } from "./palette.ts"
 
 const linear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
 

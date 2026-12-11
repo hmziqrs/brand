@@ -3,8 +3,10 @@ import type { SpawnSyncReturns } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
-import { checkSource, ConfigError, findConfig, missingStylesheet, resolveScopes, scopeExemption } from "../../index.ts";
-import type { Finding, LoadedConfig, ResolvedScope, SourceRule } from "../../index.ts";
+import { checkSource } from "../../index.ts";
+import { ConfigError, findConfig, missingStylesheet, resolveScopes, scopeExemption } from "../config.ts";
+import type { LoadedConfig, ResolvedScope } from "../config.ts";
+import type { Finding, SourceRule } from "../types.ts";
 import type { Command } from "./command.ts";
 import { prepareLint } from "./lint.ts";
 
@@ -79,7 +81,7 @@ async function oxlint(file: string, cwd: string): Promise<string | null> {
   if (typeof setup === "string") return `oxlint failed on ${file}:\n${setup}`;
   let result: SpawnSyncReturns<string>;
   try {
-    result = spawnSync(bin, setup.args, { cwd, encoding: "utf8", shell: process.platform === "win32" });
+    result = spawnSync(bin, setup.args, { cwd, encoding: "utf8", shell: process.platform === "win32" && bin.endsWith(".cmd") });
   } finally {
     setup.cleanup();
   }
@@ -124,26 +126,29 @@ async function checkFile(file: string, since: string | undefined): Promise<Repor
   if (loaded === null) return null;
   const owners = resolveScopes(loaded).filter((scope) => scope.paths.some((path) => under(path, file)));
   if (owners.length === 0) return null;
-  const failure = lintFile.test(file) ? await oxlint(file, loaded.dir) : null;
-  const findings: Finding[] = [];
-  for (const scope of owners) {
-    const rules = applicable(scope, file);
-    if (rules.length === 0) continue;
-    if (rules.includes("classes")) {
-      const missing = missingStylesheet(scope.stylesheet);
-      if (missing !== undefined) throw new ConfigError(scope.config, `scope "${scope.name}" stylesheet does not exist: ${missing}`);
-    }
-    findings.push(
-      ...(await checkSource([file], {
-        rules,
-        exempt: scopeExemption(scope),
-        cwd: scope.dir,
-        stylesheet: scope.stylesheet.length > 0 ? scope.stylesheet : undefined,
-        defines: scope.defines.length > 0 ? scope.defines : undefined,
-        since: since ?? scope.since ?? (gitHas(loaded.dir, "HEAD") ? "HEAD" : undefined),
-      })),
-    );
-  }
+  const defaultSince = since ?? (gitHas(loaded.dir, "HEAD") ? "HEAD" : undefined);
+  const [failure, scopeFindings] = await Promise.all([
+    lintFile.test(file) ? oxlint(file, loaded.dir) : Promise.resolve(null),
+    Promise.all(
+      owners.map((scope) => {
+        const rules = applicable(scope, file);
+        if (rules.length === 0) return Promise.resolve<Finding[]>([]);
+        if (rules.includes("classes")) {
+          const missing = missingStylesheet(scope.stylesheet);
+          if (missing !== undefined) throw new ConfigError(scope.config, `scope "${scope.name}" stylesheet does not exist: ${missing}`);
+        }
+        return checkSource([file], {
+          rules,
+          exempt: scopeExemption(scope),
+          cwd: scope.dir,
+          stylesheet: scope.stylesheet.length > 0 ? scope.stylesheet : undefined,
+          defines: scope.defines.length > 0 ? scope.defines : undefined,
+          since: since ?? scope.since ?? defaultSince,
+        });
+      }),
+    ),
+  ]);
+  const findings = scopeFindings.flat();
   return { file, dir: loaded.dir, findings, ...(failure !== null ? { oxlint: failure } : {}) };
 }
 

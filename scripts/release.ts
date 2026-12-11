@@ -3,7 +3,7 @@ import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "no
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { hasRelease } from "../packages/brand-core/src/changelog"
+import { hasRelease } from "../packages/brand-core/src/changelog.ts"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 const order = ["brand-core", "brand-check", "brand-astro", "brand-svelte"] as const
@@ -28,7 +28,9 @@ function must(command: string, argv: string[], cwd = root): void {
 
 async function published(name: string, version: string): Promise<boolean> {
   const response = await fetch(`https://registry.npmjs.org/${name.replace("/", "%2f")}/${version}`)
-  return response.ok
+  if (response.status === 200) return true
+  if (response.status === 404) return false
+  throw new Error(`Unexpected HTTP ${response.status} from registry.npmjs.org for ${name}@${version}`)
 }
 
 const manifests = order.map((dir) => ({ dir: join(root, "packages", dir), pkg: JSON.parse(readFileSync(join(root, "packages", dir, "package.json"), "utf8")) as Manifest }))
@@ -43,7 +45,8 @@ for (const { pkg } of manifests) {
 const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8")
 const missing = manifests.filter(({ pkg }) => !hasRelease(changelog, pkg.version))
 if (missing.length) {
-  console.error(`CHANGELOG.md has no "## [${missing[0]?.pkg.version}] - YYYY-MM-DD" release. Write it before releasing.`)
+  const versions = [...new Set(missing.map(({ pkg }) => pkg.version))].map((v) => `"## [${v}] - YYYY-MM-DD"`).join(", ")
+  console.error(`CHANGELOG.md has no ${versions} release. Write it before releasing.`)
   process.exit(1)
 }
 
@@ -63,7 +66,8 @@ if (who.status === 0 && who.out) console.log(`npm user: ${who.out.trim()}`)
 if (!skipCheck) must("bun", ["run", "check"])
 
 function publishPackage(dir: string): void {
-  copyFileSync(join(root, "CHANGELOG.md"), join(dir, "CHANGELOG.md"))
+  const copied = ["CHANGELOG.md", ...(dir.endsWith("brand-astro") || dir.endsWith("brand-svelte") ? ["THIRD_PARTY_NOTICES.md"] : [])]
+  for (const name of copied) copyFileSync(join(root, name), join(dir, name))
   try {
     if (dryRun) {
       must("bun", ["pm", "pack", "--dry-run"], dir)
@@ -83,7 +87,7 @@ function publishPackage(dir: string): void {
       rmSync(packDir, { recursive: true, force: true })
     }
   } finally {
-    rmSync(join(dir, "CHANGELOG.md"), { force: true })
+    for (const name of copied) rmSync(join(dir, name), { force: true })
   }
 }
 

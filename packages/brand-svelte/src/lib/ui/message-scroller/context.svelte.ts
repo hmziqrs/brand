@@ -233,8 +233,18 @@ export class MessageScrollerController {
 		this.applyScrollableAttributes();
 	}
 
+	private observerRoot: HTMLElement | null = null;
+	private observerMargin = "";
+
 	setViewportElement(element: HTMLElement | null) {
 		this.viewport = element;
+		if (!element) {
+			this.observer?.disconnect();
+			this.observer = null;
+			this.observerRoot = null;
+			this.observerMargin = "";
+			return;
+		}
 		this.ensureObserver();
 	}
 
@@ -288,7 +298,9 @@ export class MessageScrollerController {
 		this.visibilityFrame = window.requestAnimationFrame(() => {
 			this.visibilityFrame = null;
 			if (!this.visibilityActive) return;
-			this.visibility = this.computeVisibility();
+			const next = this.computeVisibility();
+			this.visibility.currentAnchorId = next.currentAnchorId;
+			this.visibility.visibleMessageIds = next.visibleMessageIds;
 		});
 	}
 
@@ -573,22 +585,31 @@ export class MessageScrollerController {
 			this.scheduleVisibility();
 			return;
 		}
-		this.observer ??= new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					const id = (entry.target as HTMLElement).dataset.messageId;
-					if (!id) continue;
-					if (entry.isIntersecting) this.visibleIds.add(id);
-					else this.visibleIds.delete(id);
+		const rootMargin = `${-(this.scrollMargin + this.scrollPreviousItemPeek)}px 0px 0px 0px`;
+		if (this.observer && (this.observerRoot !== this.viewport || this.observerMargin !== rootMargin)) {
+			this.observer.disconnect();
+			this.observer = null;
+		}
+		if (!this.observer) {
+			this.observerRoot = this.viewport;
+			this.observerMargin = rootMargin;
+			this.observer = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						const id = (entry.target as HTMLElement).dataset.messageId;
+						if (!id) continue;
+						if (entry.isIntersecting) this.visibleIds.add(id);
+						else this.visibleIds.delete(id);
+					}
+					this.scheduleVisibility();
+				},
+				{
+					root: this.viewport,
+					rootMargin,
+					threshold: [0, 0.01, 0.5, 1],
 				}
-				this.scheduleVisibility();
-			},
-			{
-				root: this.viewport,
-				rootMargin: `${-(this.scrollMargin + this.scrollPreviousItemPeek)}px 0px 0px 0px`,
-				threshold: [0, 0.01, 0.5, 1],
-			}
-		);
+			);
+		}
 		for (const element of this.messageElements.values()) this.observer.observe(element);
 		this.scheduleVisibility();
 	}

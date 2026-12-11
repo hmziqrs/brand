@@ -1,5 +1,5 @@
-import type { Tone } from "./tones"
-import type { LineArtKind } from "./motion/line-art"
+import type { Tone } from "./tones.ts"
+import type { LineArtKind } from "./motion/line-art.ts"
 
 export type CvRole = { org: string; type: string; tone: Tone; role: string; dates: string; now?: boolean; stack: string[]; lines: string[] }
 

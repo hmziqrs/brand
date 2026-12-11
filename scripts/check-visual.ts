@@ -19,7 +19,9 @@ const ASTRO = process.env.ASTRO_URL ?? "http://localhost:4322";
 const themes: Theme[] = ["light", "dark"];
 const widths = [360, 768, 1024, 1280];
 const THRESHOLD = 0.2;
-const MAX_RATIO = Number(process.env.VISUAL_MAX_RATIO ?? 0.02);
+const parsedRatio = Number(process.env.VISUAL_MAX_RATIO ?? 0.02);
+if (!Number.isFinite(parsedRatio) || parsedRatio < 0) throw new Error(`Invalid VISUAL_MAX_RATIO: ${process.env.VISUAL_MAX_RATIO}`);
+const MAX_RATIO = parsedRatio;
 
 const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
@@ -157,7 +159,9 @@ function pad(image: PNG, width: number, height: number): PNG {
   return canvas;
 }
 
-const CONCURRENCY = Number(process.env.VISUAL_CONCURRENCY ?? 4);
+const parsedConcurrency = Number(process.env.VISUAL_CONCURRENCY ?? 4);
+if (!Number.isInteger(parsedConcurrency) || parsedConcurrency < 1) throw new Error(`Invalid VISUAL_CONCURRENCY: ${process.env.VISUAL_CONCURRENCY}`);
+const CONCURRENCY = parsedConcurrency;
 const browser = await launch();
 const summaries = new Map<string, string>();
 let drifted = false;

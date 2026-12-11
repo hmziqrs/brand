@@ -1,4 +1,4 @@
-import { pointerHost, reducedMotion } from "./canvas"
+import { pointerHost, reducedMotion } from "./canvas.ts"
 
 export function followGlow(el: HTMLElement, onFrame: (x: number, y: number, on: boolean) => void) {
   const area = pointerHost(el)

@@ -1,4 +1,4 @@
-import type { TocItem } from "./vocabulary"
+import type { TocItem } from "./vocabulary.ts"
 
 export function scrollSpy(ids: string[], onChange: (id: string) => void): () => void {
   const heads = ids

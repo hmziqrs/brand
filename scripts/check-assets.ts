@@ -120,7 +120,7 @@ for (const media of mediaMode ? mediaTargets : []) {
     problems.push(`${media.id}: no manifest.json in ${join(root, media.dir)} — ${fix}`)
     continue
   }
-  const manifest: { inputs: { path: string; sha256: string }[]; renderers: Record<string, string> } = JSON.parse(readFileSync(path, "utf8"))
+  const manifest: { inputs: { path: string; sha256: string }[]; renderers: Record<string, string>; files?: { path: string; sha256: string; bytes: number }[] } = JSON.parse(readFileSync(path, "utf8"))
   const current = mediaInputs()
   const changed = current
     .filter((input) => !manifest.inputs.some((m) => m.path === input.path && m.sha256 === input.sha256))
@@ -136,6 +136,17 @@ for (const media of mediaMode ? mediaTargets : []) {
       .filter(Boolean)
       .join("; ")
     problems.push(`${media.id}: inputs changed since the last render — ${why} — ${fix}`)
+  }
+  for (const file of manifest.files ?? []) {
+    const filePath = join(root, media.dir, file.path)
+    if (!existsSync(filePath)) {
+      problems.push(`${media.id}: ${file.path} is missing — ${fix}`)
+      continue
+    }
+    const bytes = readFileSync(filePath)
+    if (bytes.length !== file.bytes || sha256(bytes) !== file.sha256) {
+      problems.push(`${media.id}: ${file.path} changed (size ${bytes.length}, manifest says ${file.bytes}) — ${fix}`)
+    }
   }
 }
 
