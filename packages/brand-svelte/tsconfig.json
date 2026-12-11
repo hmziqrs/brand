@@ -3,8 +3,6 @@
 	"compilerOptions": {
 		"rewriteRelativeImportExtensions": true,
 		"sourceMap": true,
-		// Strict is on for the whole kit, stock shadcn-svelte files included:
-		// `check` runs svelte-check over src with this tsconfig.
 		"strict": true
 	},
 	"include": [

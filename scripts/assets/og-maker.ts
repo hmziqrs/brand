@@ -246,7 +246,6 @@ pre { margin: 0; overflow-x: auto; border: 1px solid var(--border); border-radiu
     return look;
   }
 
-  // Build the covers, the sliders and the presets from the server's lists.
   data.covers.forEach(function (name) {
     var option = el("option", "", name);
     option.value = name;
@@ -327,7 +326,6 @@ pre { margin: 0; overflow-x: auto; border: 1px solid var(--border); border-radiu
     update();
   }
 
-  // Reads pasted settings: plain JSON, or JSON after "coverLook =", or key: value pairs.
   function parse(text) {
     var body = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1) || text;
     try {
@@ -379,7 +377,6 @@ pre { margin: 0; overflow-x: auto; border: 1px solid var(--border); border-radiu
     guides.classList.toggle("hidden", !event.target.checked);
   });
 
-  // Settings live in the address, so a reload or a shared link keeps them.
   var saved = new URLSearchParams(location.hash.slice(1));
   if (data.covers.indexOf(saved.get("cover")) !== -1) coverSelect.value = saved.get("cover");
   set(Object.fromEntries(keys.map(function (key) {

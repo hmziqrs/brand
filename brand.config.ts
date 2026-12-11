@@ -31,8 +31,6 @@ const drawings = [
   "apps/site/src/components/slop-page.astro",
 ];
 
-const generated = ["packages/brand-core/shader-posters-lazy.js"];
-
 const coreDrawings = ["packages/brand-core/book.css"];
 const fixtures = "scripts/examples/**";
 
@@ -78,7 +76,7 @@ export default defineConfig({
       rules: ["suppressions"],
       enable: ["comments"],
       exempt: {
-        comments: [...generated, fixtures],
+        comments: [fixtures],
         suppressions: [fixtures],
       },
     },

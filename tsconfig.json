@@ -1,7 +1,5 @@
 {
   "files": [],
-  // Only brand-core is a `tsc -b` reference: plain tsc cannot check .svelte/.astro modules.
-  // Kits use their own checkers: svelte-check (check:kit) for brand-svelte and svelte-app, astro check for brand-astro and astro-app.
   "references": [
     {
       "path": "./packages/brand-core"
