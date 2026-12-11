@@ -54,19 +54,41 @@ export function waitForBin(child: ChildProcess): Promise<number> {
   });
 }
 
-export async function runChild(bin: string, args: readonly string[], cwd: string, cleanup: () => void = () => undefined): Promise<number> {
-  let cleaned = false;
+export type ChildSetup = { args: readonly string[]; cleanup: () => void };
+
+export function runChild(bin: string, args: readonly string[], cwd: string): Promise<number> {
+  return runPrepared(bin, cwd, () => ({ args, cleanup: () => undefined }));
+}
+
+export async function runPrepared(bin: string, cwd: string, prepare: () => ChildSetup | string | Promise<ChildSetup | string>): Promise<number> {
+  let cleanup = (): void => undefined;
   const cleanOnce = (): void => {
-    if (cleaned) return;
-    cleaned = true;
-    cleanup();
+    const run = cleanup;
+    cleanup = () => undefined;
+    run();
   };
   let child: ChildProcess | undefined;
-  const handlers = forwardedSignals.map((signal) => ({ signal, handler: () => child?.kill(signal) }));
+  let interruptedBy: NodeJS.Signals | undefined;
+  const interruption = (): NodeJS.Signals | undefined => interruptedBy;
+  const handlers = forwardedSignals.map((signal) => ({
+    signal,
+    handler: () => {
+      interruptedBy = signal;
+      child?.kill(signal);
+    },
+  }));
   for (const { signal, handler } of handlers) process.on(signal, handler);
   process.on("exit", cleanOnce);
   try {
-    child = spawnBin(bin, args, cwd);
+    const setup = await prepare();
+    if (typeof setup === "string") {
+      console.error(setup);
+      return 2;
+    }
+    cleanup = setup.cleanup;
+    const early = interruption();
+    if (early !== undefined) return signalExitCodes[early] ?? 2;
+    child = spawnBin(bin, setup.args, cwd);
     return await waitForBin(child);
   } finally {
     for (const { signal, handler } of handlers) process.off(signal, handler);
