@@ -3,8 +3,8 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { isCoreOnNpm, packCore, serveRegistries, type PackedCore } from "./local-kit.ts";
-import { readJson, REGISTRY_BASE } from "../registry-lib.ts";
+import { packCore, serveRegistries, type PackedCore } from "./local-kit.ts";
+import { REGISTRY_BASE } from "../registry-lib.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -24,25 +24,11 @@ const isStatic = args.includes("--static");
 console.log("== Building the registries");
 run("bun", [join(root, "scripts/generator/build-registries.ts")], root);
 
-const coreVersion: string = readJson<{ version: string }>(join(root, "packages/brand-core/package.json")).version;
-let coreSpec: string | undefined = flag("core");
-let coreNote: string;
-let serverArgs: string[] = [];
-let packed: PackedCore | undefined;
-if (coreSpec) {
-  coreNote = `forced to ${coreSpec}`;
-} else if (isCoreOnNpm(coreVersion)) {
-  coreSpec = `^${coreVersion}`;
-  coreNote = `npm (@hmziqrs/brand-core@${coreVersion})`;
-} else {
-  packed = packCore();
-  coreSpec = packed.spec;
-  coreNote =
-    coreVersion === "0.0.0"
-      ? "0.0.0 is not on npm (never released); installing the local bun pm pack tarball — the same bytes publish would upload"
-      : `${coreVersion} is not on npm yet; installing the local bun pm pack tarball — the same bytes publish would upload`;
-  serverArgs = ["--without-core"];
-}
+const forcedCore = flag("core");
+const packed: PackedCore | undefined = forcedCore ? undefined : packCore();
+const coreSpec = forcedCore ?? packed?.spec ?? "";
+const coreNote = forcedCore ? `forced to ${forcedCore}` : "this checkout, packed as publish would upload it";
+const serverArgs = forcedCore ? [] : ["--without-core"];
 console.log(`== @hmziqrs/brand-core: ${coreNote}`);
 
 const server = await serveRegistries(serverArgs).catch((error) => {

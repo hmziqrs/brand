@@ -16,6 +16,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       id-token: write
     steps:
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24.x"
-          # npm >= 11.5.1 is needed for trusted publishing
+          # why: npm trusted publishing needs npm 11.5.1 or newer, which Node 24 ships.
           registry-url: "https://registry.npmjs.org"
 
       - run: bun install --frozen-lockfile
@@ -47,3 +48,9 @@ jobs:
       - name: Push tags
         if: ${{ !inputs.dry_run }}
         run: git push origin --tags
+
+      - name: Redeploy the registries with the released versions
+        if: ${{ !inputs.dry_run && github.ref == 'refs/heads/master' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref master
