@@ -98,7 +98,7 @@ export default function brand(input: BrandOptions): AstroIntegration {
 
         guardStaleCore({ command: command === "build" ? "build" : "dev", logger });
 
-        const loaded = await loadSite({ site: options.site, root, logger });
+        const loaded = await loadSite({ site: options.site, root, logger, mode: command === "build" ? "production" : "development", envDir: config.vite?.envDir });
         site = loaded.site;
         for (const file of loaded.dependencies) addWatchFile(file);
 

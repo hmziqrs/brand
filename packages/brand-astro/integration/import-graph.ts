@@ -15,15 +15,155 @@ const SKIP_DIRS = new Set(["node_modules", ".astro", "dist", ".git", ".vercel", 
 export const CORE_CLASS_MODULES = ["code-theme.ts", "recipes.ts", "tones.ts", "site.ts", "social.ts"];
 
 const SPECIFIER =
-  /(?:import|export)[^'"`;]*?from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+(?:url\()?["']([^"']+)["']|(?<![@\w.])import\s+["']([^"']+)["']/g;
+  /(?:import|export)([^'"`;]*?)from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|@import\s+(?:url\()?["']([^"']+)["']|(?<![@\w.])import\s+["']([^"']+)["']/g;
+const TYPE_ONLY = /^\s+type(?:\s*[{*]|\s+[\w$])/;
+const REGEX_AFTER = new Set("(,=:[!&|?{};+-*%<>~^");
+const MARKUP = new Set([".astro", ".svelte", ".vue", ".html", ".md", ".mdx"]);
+const MARKUP_BLOCK = /<!--[\s\S]*?-->|(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi;
+const FRONTMATTER = /^(\s*---)([\s\S]*?)(\n---)/;
 
-export function specifiersOf(text: string): string[] {
-  const found: string[] = [];
-  for (const match of text.matchAll(SPECIFIER)) {
-    const spec = match[1] ?? match[2] ?? match[3] ?? match[4];
-    if (spec) found.push(spec);
+type Lang = "js" | "css";
+
+function quotedEnd(code: string, start: number): number {
+  const quote = code[start];
+  let i = start + 1;
+  while (i < code.length && code[i] !== quote && code[i] !== "\n") i += code[i] === "\\" ? 2 : 1;
+  return Math.min(i + 1, code.length);
+}
+
+function regexEnd(code: string, start: number): number {
+  let inClass = false;
+  for (let i = start + 1; i < code.length; i++) {
+    const ch = code[i];
+    if (ch === "\n") return -1;
+    if (ch === "\\") i++;
+    else if (ch === "[") inClass = true;
+    else if (ch === "]") inClass = false;
+    else if (ch === "/" && !inClass) return i + 1;
+  }
+  return -1;
+}
+
+type Scanner = { code: string; i: number; out: string[]; lang: Lang; last: string };
+
+function skipComment(s: Scanner): boolean {
+  if (s.code[s.i] !== "/") return false;
+  const next = s.code[s.i + 1];
+  if (next === "*") {
+    const end = s.code.indexOf("*/", s.i + 2);
+    s.i = end < 0 ? s.code.length : end + 2;
+    s.out.push(" ");
+    return true;
+  }
+  if (s.lang !== "js" || next !== "/") return false;
+  const end = s.code.indexOf("\n", s.i);
+  s.i = end < 0 ? s.code.length : end;
+  return true;
+}
+
+function copyLiteral(s: Scanner): boolean {
+  const ch = s.code[s.i] ?? "";
+  let end = -1;
+  if (ch === '"' || ch === "'") end = quotedEnd(s.code, s.i);
+  else if (s.lang === "js" && ch === "/" && (s.last === "" || REGEX_AFTER.has(s.last))) end = regexEnd(s.code, s.i);
+  if (end < 0) return false;
+  s.out.push(s.code.slice(s.i, end));
+  s.i = end;
+  s.last = ch;
+  return true;
+}
+
+function copyTemplate(s: Scanner): boolean {
+  if (s.lang !== "js" || s.code[s.i] !== "`") return false;
+  s.out.push("`");
+  s.i++;
+  while (s.i < s.code.length) {
+    const ch = s.code[s.i];
+    if (ch === "`") {
+      s.out.push(ch);
+      s.i++;
+      break;
+    }
+    if (ch === "$" && s.code[s.i + 1] === "{") {
+      s.out.push("${");
+      s.i += 2;
+      s.last = "{";
+      scan(s, true);
+      continue;
+    }
+    const step = ch === "\\" ? 2 : 1;
+    s.out.push(s.code.slice(s.i, s.i + step));
+    s.i += step;
+  }
+  s.last = "`";
+  return true;
+}
+
+function scan(s: Scanner, untilBrace = false) {
+  let depth = 0;
+  while (s.i < s.code.length) {
+    if (skipComment(s) || copyLiteral(s) || copyTemplate(s)) continue;
+    const ch = s.code[s.i] as string;
+    s.out.push(ch);
+    s.i++;
+    if (!/\s/.test(ch)) s.last = ch;
+    if (!untilBrace) continue;
+    if (ch === "{") depth++;
+    else if (ch === "}" && depth-- === 0) return;
+  }
+}
+
+function stripCode(code: string, lang: Lang): string {
+  const s: Scanner = { code, i: 0, out: [], lang, last: "" };
+  scan(s);
+  return s.out.join("");
+}
+
+function stripMarkup(text: string): string {
+  return text.replace(MARKUP_BLOCK, (block: string, open?: string, tag?: string, body?: string, close?: string) => {
+    if (!open) return block.replace(/[^\n]/g, "");
+    return open + stripCode(body ?? "", tag?.toLowerCase() === "style" ? "css" : "js") + close;
+  });
+}
+
+export function stripComments(text: string, ext: string): string {
+  if (ext === ".css") return stripCode(text, "css");
+  if (!MARKUP.has(ext)) return stripCode(text, "js");
+  const frontmatter = ext === ".astro" ? FRONTMATTER.exec(text) : null;
+  if (!frontmatter) return stripMarkup(text);
+  const [whole, open = "", body = "", close = ""] = frontmatter;
+  return open + stripCode(body, "js") + close + stripMarkup(text.slice(whole.length));
+}
+
+export type ImportRef = { spec: string; names: string[] | null };
+
+function namedList(clause: string): string[] | null {
+  const list = /^\s*\{([^}]*)\}\s*$/.exec(clause);
+  if (!list) return null;
+  return (list[1] ?? "")
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter((entry) => entry && !/^type\s/.test(entry))
+    .map((entry) => entry.split(/\s+as\s+/)[0] ?? entry);
+}
+
+export function importsOf(text: string, ext = ".ts"): ImportRef[] {
+  const found: ImportRef[] = [];
+  for (const match of stripComments(text, ext).matchAll(SPECIFIER)) {
+    const clause = match[1];
+    if (clause !== undefined) {
+      if (TYPE_ONLY.test(clause)) continue;
+      found.push({ spec: match[2] as string, names: namedList(clause) });
+      continue;
+    }
+    const spec = match[3] ?? match[4] ?? match[5];
+    if (spec) found.push({ spec, names: null });
   }
   return found;
+}
+
+export function specifiersOf(text: string, ext = ".ts"): string[] {
+  return importsOf(text, ext).map((ref) => ref.spec);
 }
 
 function walk(dir: string, visit: (file: string) => void) {
@@ -126,17 +266,55 @@ function resolveSpecifier(spec: string, from: string, brandTarget: string, alias
   if (clean.startsWith("#brand/")) return resolveFile(join(inKit ? kitSrc : brandTarget, clean.slice("#brand/".length)));
   const alias = !inKit ? matchAlias(clean, aliases) : undefined;
   if (alias) return resolveFile(join(alias.folder, clean.slice(alias.find.length).replace(/^\//, "")));
+  if (clean === "@hmziqrs/brand-astro") return resolveFile(join(kitSrc, "index.ts"));
   if (clean.startsWith("@hmziqrs/brand-astro/")) return resolveFile(join(kitSrc, clean.slice("@hmziqrs/brand-astro/".length)));
   if (clean.startsWith("@hmziqrs/brand-core/")) return coreFile(clean.slice("@hmziqrs/brand-core/".length));
   if (clean.startsWith(".")) return resolveFile(resolve(dirname(from), clean));
   return null;
 }
 
-function addSpecifiers(file: string, brandTarget: string, aliases: readonly BrandAlias[], add: (target: string) => void) {
-  for (const spec of specifiersOf(readFileSync(file, "utf8"))) {
-    if (!spec.startsWith("#brand/") && !spec.startsWith("@hmziqrs/") && !matchAlias(spec, aliases)) continue;
-    const target = resolveSpecifier(spec, file, brandTarget, aliases);
-    if (target && inLibrary(target)) add(target);
+let barrel: { file: string; mtime: number; names: Map<string, string | null> } | null = null;
+
+function exportedNames(clause: string): { name: string; type: boolean }[] {
+  const list = /^\s*(type\s*)?\{([^}]*)\}\s*$/.exec(clause);
+  if (!list) return [];
+  return (list[2] ?? "")
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry) => ({ name: entry.split(/\s+as\s+/).at(-1)?.replace(/^type\s+/, "") ?? entry, type: Boolean(list[1]) || /^type\s/.test(entry) }));
+}
+
+export function barrelNames(file: string): Map<string, string | null> {
+  const mtime = statSync(file).mtimeMs;
+  if (barrel?.file === file && barrel.mtime === mtime) return barrel.names;
+  const names: Map<string, string | null> = new Map();
+  const text = stripComments(readFileSync(file, "utf8"), extname(file));
+  for (const match of text.matchAll(SPECIFIER)) {
+    const clause = match[1];
+    if (clause === undefined || !match[0].startsWith("export")) continue;
+    const exports = exportedNames(clause);
+    const target = exports.some((entry) => !entry.type) ? resolveSpecifier(match[2] as string, file, kitSrc) : null;
+    for (const entry of exports) names.set(entry.name, entry.type ? null : target);
+  }
+  barrel = { file, mtime, names };
+  return names;
+}
+
+function barrelFiles(ref: ImportRef, target: string, from: string): string[] | null {
+  if (!ref.names || target !== join(kitSrc, "index.ts") || from.startsWith(kitRoot + sep)) return null;
+  const names = barrelNames(target);
+  const files = ref.names.map((name) => names.get(name));
+  if (files.some((entry) => entry === undefined)) return null;
+  return files.filter((entry): entry is string => typeof entry === "string" && inLibrary(entry));
+}
+
+function addImports(file: string, brandTarget: string, aliases: readonly BrandAlias[], add: (target: string) => void, siteOnly = false) {
+  for (const ref of importsOf(readFileSync(file, "utf8"), extname(file))) {
+    if (siteOnly && !ref.spec.startsWith("#brand/") && !ref.spec.startsWith("@hmziqrs/") && !matchAlias(ref.spec, aliases)) continue;
+    const target = resolveSpecifier(ref.spec, file, brandTarget, aliases);
+    if (!target || !inLibrary(target)) continue;
+    for (const entry of barrelFiles(ref, target, file) ?? [target]) add(entry);
   }
 }
 
@@ -144,10 +322,7 @@ function drainQueue(queue: string[], brandTarget: string, aliases: readonly Bran
   while (queue.length) {
     const file = queue.pop() as string;
     if (!CODE.has(extname(file)) || !existsSync(file)) continue;
-    for (const spec of specifiersOf(readFileSync(file, "utf8"))) {
-      const target = resolveSpecifier(spec, file, brandTarget, aliases);
-      if (target && inLibrary(target)) add(target);
-    }
+    addImports(file, brandTarget, aliases, add);
   }
 }
 
@@ -164,7 +339,7 @@ export function brandGraph({ root, srcDir, extra = [], roots = [], aliases = [] 
   let siteFiles = 0;
   walk(srcDir, (file) => {
     siteFiles++;
-    addSpecifiers(file, brandTarget, aliases, add);
+    addImports(file, brandTarget, aliases, add, true);
   });
   for (const name of CORE_CLASS_MODULES) {
     const file = join(coreSrc, name);

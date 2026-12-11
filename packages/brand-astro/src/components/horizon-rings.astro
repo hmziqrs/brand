@@ -1,7 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { nextCodeId } from "./code-id";
-import { cn, styleText } from "#brand/utils.ts";
+import { cn, pageId, styleText } from "#brand/utils.ts";
 import { hash, rng } from "@hmziqrs/brand-core/motion/rings";
 import { horizonArcs } from "@hmziqrs/brand-core/motion/ring-shapes";
 import type { HorizonRingsProps } from "@hmziqrs/brand-core/props";
@@ -15,7 +14,7 @@ const cy = 262;
 const arcs = horizonArcs(seed, { cx, cy, radii: Array.from({ length: 10 }, (_, i) => 46 + i * 24), accent: 2 });
 const random = rng(hash(seed) + 71);
 const stars = Array.from({ length: 14 }, () => ({ x: 30 + random() * 540, y: 18 + random() * 150, r: 0.8 + random() * 1.3 }));
-const glowId = nextCodeId("horizon-glow");
+const glowId = pageId(Astro.locals, "horizon-glow");
 const name = label ?? (awake ? "A sun rising over the horizon, with rings of light around it" : "The sun set below the horizon, with stars out");
 ---
 

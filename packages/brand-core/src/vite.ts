@@ -247,13 +247,13 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const pathname = (req.url ?? "").replace(/[?#].*$/, "")
-        const at = pathname.lastIndexOf(`/${TEXTURES_PATH}`)
+        const at = pathname.lastIndexOf(`/${texturesPath}`)
         if (at === -1) return next()
         const prefix = pathname.slice(0, at + 1)
         if (prefix !== "/" && prefix !== (server.config.base || "/").replace(/\/?$/, "/")) return next()
         let name: string
         try {
-          name = decodeURIComponent(pathname.slice(at + 1 + TEXTURES_PATH.length))
+          name = decodeURIComponent(pathname.slice(at + 1 + texturesPath.length))
         } catch {
           name = ""
         }
@@ -277,7 +277,7 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
         if (picked.unknown.length) this.warn(`brandTextures: no texture for ${picked.unknown.join(", ")}`)
         files = picked.files
       }
-      for (const name of files) this.emitFile({ type: "asset", fileName: `${TEXTURES_PATH}${name}`, source: readFileSync(join(texturesDir, name)) })
+      for (const name of files) this.emitFile({ type: "asset", fileName: `${texturesPath}${name}`, source: readFileSync(join(texturesDir, name)) })
     },
   }
 }

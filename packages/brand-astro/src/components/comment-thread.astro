@@ -1,7 +1,7 @@
 ---
 import type { ThreadComment } from "@hmziqrs/brand-core/data";
 import type { CommentThreadProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import { Textarea } from "#brand/starwind/textarea/index.ts";
@@ -13,7 +13,7 @@ const { comments = [], comment, nested = false, label = "Comments", class: class
 
 const count = comments.reduce((n, c) => n + 1 + (c.replies?.length ?? 0), 0);
 const initials = (name: string) => name.split(" ").map((w) => w[0]).join("").slice(0, 2);
-const uid = `comment-thread-${Math.random().toString(36).slice(2, 8)}`;
+const uid = pageId(Astro.locals, "comment-thread");
 const avatar = "size-8 rounded-full after:rounded-full data-[size=lg]:size-10 data-[size=sm]:size-6 group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten";
 const fallback = "bg-muted text-muted-foreground rounded-full flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs";
 ---

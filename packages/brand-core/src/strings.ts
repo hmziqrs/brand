@@ -5,6 +5,7 @@ export interface KitStrings {
     more: string
     closeAnnouncement: string
     github: string
+    skip: string
   }
   theme: {
     toggle: string
@@ -132,6 +133,7 @@ export const kitStrings: KitStrings = {
     more: "More",
     closeAnnouncement: "Close the announcement",
     github: "GitHub",
+    skip: "Skip to content",
   },
   theme: { toggle: "Dark mode", toLight: "Switch to light", toDark: "Switch to dark" },
   footer: {

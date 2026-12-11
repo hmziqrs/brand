@@ -1,4 +1,5 @@
 ---
+import { focusRing } from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import type { SiteLayoutProps } from "@hmziqrs/brand-core/props";
@@ -49,6 +50,7 @@ const footerProps: Partial<SiteFooterProps> | false = footer === false ? false :
     <slot name="head" />
   </head>
   <body>
+    <a href="#main" data-slot="skip-link" class={cn("sr-only border bg-background text-sm text-foreground rounded-control focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:m-0", focusRing)}><span class="block px-3 py-2">{site.strings.nav.skip}</span></a>
     <div class="flex min-h-screen flex-col bg-background text-foreground">
       <slot name="banner" />
       {
@@ -67,7 +69,7 @@ const footerProps: Partial<SiteFooterProps> | false = footer === false ? false :
           )
         )
       }
-      <main class={cn("flex-1", rhythms[rhythm], mainClassName)}>
+      <main id="main" tabindex="-1" class={cn("flex-1 outline-none", rhythms[rhythm], mainClassName)}>
         <slot />
       </main>
       {

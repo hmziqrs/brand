@@ -2,7 +2,7 @@
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import { fill } from "@hmziqrs/brand-core/strings";
 import type { MagazineIndexProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import EmptyNote from "#brand/blocks/site/empty-note.astro";
@@ -27,7 +27,7 @@ const toneOf = (topic: string) => tone?.(topic) ?? site.topicTone(topic);
 const words = site.strings.topics;
 const all = words.all;
 
-const latestId = `magazine-${crypto.randomUUID().slice(0, 8)}-latest`;
+const latestId = `${pageId(Astro.locals, "magazine")}-latest`;
 const start = posts.find((p) => p.title === lead);
 const groups = [all, ...topics].map((topic) => {
   const list = topic === all ? posts.filter((p) => p !== start) : posts.filter((p) => p.topic === topic);

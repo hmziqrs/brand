@@ -23,7 +23,7 @@ Requires @hmziqrs/brand-core to be installed next to @hmziqrs/brand-check.
 Exit 1 when a pair is below AA, a token is missing, or the themes disagree.`;
 
 type Mode = "dark" | "light";
-type Result = { label: string; min: number; ratio: Record<Mode, number>; pass: boolean };
+type Result = { label: string; min: number; ratio: Record<Mode, number>; pass: boolean; waived?: boolean };
 type Gap = { mode: Mode; tokens: string[] };
 type Report = { results: Result[]; failed: Result[]; parity: string[]; gaps: Gap[]; pass: boolean };
 type Core = { contrastReport(css: string, options?: { palette?: string; kit?: string }): Report };
@@ -109,9 +109,18 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
   return { themes: configured.map((file) => resolve(loaded?.dir ?? cwd, file)), format };
 }
 
+const belowMin = (result: Result): boolean => result.ratio.dark < result.min || result.ratio.light < result.min;
+
+function markOf(result: Result): string {
+  if (!result.pass) return "FAIL";
+  return result.waived === true && belowMin(result) ? "waived" : "ok";
+}
+
 function printText(input: Input, report: Report): number {
-  for (const result of report.results) {
-    const mark = result.pass ? "ok  " : "FAIL";
+  const marks = report.results.map(markOf);
+  const width = Math.max(4, ...marks.map((mark) => mark.length));
+  for (const [index, result] of report.results.entries()) {
+    const mark = (marks[index] ?? "").padEnd(width);
     console.log(`${mark} ${result.label.padEnd(38)} dark ${result.ratio.dark.toFixed(1).padStart(4)}  light ${result.ratio.light.toFixed(1).padStart(4)}  (min ${result.min})`);
   }
   for (const gap of report.gaps) console.error(`missing ${gap.mode}: ${gap.tokens.join(", ")}`);

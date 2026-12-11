@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "6ef63d0b379c2cf8b1b5606f5d22de73d5f5d75cbe3e87dc617656281e821676",
+  "digest": "1df6a69e7c05f5ac694dc168b16f526d448fc1ac6d49b7fb3576988f09ccac20",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -79,7 +79,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/canvas.ts",
-      "sha256": "09782f596a3af25cc24d5feab1722be733aa17a9420d1ebc56afc0fee8dcabaa"
+      "sha256": "6e7ebfb085e7c9819652d0a20f697f097a09f637556c535c0a92c33b051d6536"
     },
     {
       "path": "packages/brand-core/src/motion/diagonal-hatch.ts",

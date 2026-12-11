@@ -4,7 +4,7 @@ import { Cookie } from "@lucide/astro";
 import { CONSENT_KEY } from "@hmziqrs/brand-core/consent";
 import { focusRing } from "@hmziqrs/brand-core/recipes";
 import type { ConsentBannerProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/utils.ts";
 import { site } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import { Switch } from "#brand/starwind/switch/index.ts";
@@ -29,7 +29,7 @@ const {
   ...rest
 } = Astro.props;
 
-const uid = `consent-${Math.random().toString(36).slice(2, 8)}`;
+const uid = pageId(Astro.locals, "consent");
 const choose = kinds.length > 1;
 const card = variant === "card";
 const words = {
