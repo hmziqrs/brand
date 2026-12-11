@@ -168,7 +168,9 @@ export default function brand(input: BrandOptions): AstroIntegration {
         if (sources) {
           const missing = missingSources(sources);
           if (missing.length) {
-            logger.warn(`These kit files loaded but were not in the generated Tailwind sources, so their classes may be missing:\n  ${missing.join("\n  ")}\nImport them by path (#brand/...) from the site. If the site imports the kit through an alias of its own, set it in Vite's resolve.alias or pass brand({ aliases: { "<alias>": "<path to the kit's src>" } }). Or pass css: "all".`);
+            const message = `These kit files loaded but were not in the generated Tailwind sources, so their classes may be missing:\n  ${missing.join("\n  ")}\nImport them by path (#brand/...) from the site. If the site imports the kit through an alias of its own, set it in Vite's resolve.alias or pass brand({ aliases: { "<alias>": "<path to the kit's src>" } }). Or pass css: "all".`;
+            if (options.check === "error") throw new Error(`${NAME}: ${message}`);
+            logger.warn(message);
           }
         }
 
