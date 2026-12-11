@@ -16,15 +16,24 @@ const REDUCED = "(prefers-reduced-motion: reduce)"
 const WATCHED = ["data-preset", "data-recipe", "data-time", "data-animated", "data-quality", "data-output", "data-compare"]
 const detail = (error: unknown, fallback: string): string => (error instanceof Error ? error.message : fallback)
 
+function safeJson<T>(raw: string | undefined, fallback: T): T {
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw) as T
+  } catch {
+    return fallback
+  }
+}
+
 function recipeOf(root: HTMLElement): ShaderRecipe {
   const look = shaderLooks.find((entry) => entry.id === root.dataset.preset) ?? shaderLooks[0]
-  const recipe = normalizeShaderRecipe(root.dataset.recipe ? JSON.parse(root.dataset.recipe) : look)
+  const recipe = normalizeShaderRecipe(safeJson(root.dataset.recipe, look))
   if (root.dataset.time !== undefined) recipe.time = Number(root.dataset.time)
   return recipe
 }
 
 function readPosters(root: HTMLElement): Posters {
-  const map: Posters = root.dataset.posterFallback ? JSON.parse(root.dataset.posterFallback) : {}
+  const map: Posters = safeJson<Posters>(root.dataset.posterFallback, {})
   const first = root.dataset.posterPreset
   if (first && root.dataset.posterSrc && !map[first]) map[first] = [root.dataset.posterSrc, root.dataset.posterSrcset ?? ""]
   return map

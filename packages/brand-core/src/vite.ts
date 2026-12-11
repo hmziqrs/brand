@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import { isAbsolute, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { rosterSiteModule } from "./presets/legacy"
+export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide"
 
 export const TEXTURES_PATH = "_brand/textures/"
 

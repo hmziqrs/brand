@@ -16,6 +16,7 @@ The lab's oxlabs contact page records the personal accounts: GitHub `hmziqrs`, X
 
 | Repo | File |
 | --- | --- |
+| `hmziqrs/brand` | `github/brand-1280x640.png` |
 | `hmziqrs/claude-multi` | `github/claude-multi-1280x640.png` |
 
 No preview exists for freeoxide, gpui-starter, gpui-query yet; each renders and uploads the day its repository name is confirmed. Files are PNG under 1 MB, as GitHub asks.

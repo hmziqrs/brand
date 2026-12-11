@@ -118,6 +118,7 @@ export const publicCopies: PublicCopy[] = [
     files: servedIconFiles(site.material),
   })),
   { id: "svelte-static", from: "assets/logos/exports/hmziq", to: "packages/brand-svelte/static", files: ["favicon.svg"] },
+  { id: "site-media-logo", from: "assets/logos/exports/hmziq", to: "apps/site/public/media/logo", files: ["wordmark.svg", "wordmark-1024.png", "lockup.svg", "tile.svg", "mark-1024.png"] },
 ]
 
 export const exportsDir = (target: Target): string => join(root, target.dir, "exports")

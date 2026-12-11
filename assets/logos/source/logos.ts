@@ -38,6 +38,7 @@ export async function render(ctx: FullCtx): Promise<Record<string, Buffer | stri
     files[`${folder}tile.svg`] = tileSvg(ctx, page, site.symbol, texture)
     files[`${folder}wordmark.svg`] = wordmarkSvg(ctx, page, site.name)
     files[`${folder}lockup.svg`] = lockupSvg(ctx, page, site.name, site.symbol, texture)
+    files[`${folder}lockup-light.svg`] = lockupSvg(ctx, ctx.theme.light, site.name, site.symbol, texture)
     for (const size of settings.markSizes) {
       files[`${folder}mark-${size}.png`] = png(ctx, svgDocument(size, size, tile(ctx, page, site.symbol, size, texture)), size)
     }

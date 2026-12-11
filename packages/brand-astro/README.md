@@ -3,15 +3,13 @@
 The hmziq brand kit for Astro. Starwind UI stock components with the brand's
 changes, plus the brand pieces and blocks ported from the React design lab
 (`apps/lab`, since deleted). Built on Starwind UI because the hmziq Astro
-sites already use it.The kit covers brand, site and content pieces. App UI lives in the Svelte kit only.
+sites already use it. The kit covers brand, site and content pieces. App UI lives in the Svelte kit only.
 
 Two ways in:
 
-- **Package mode.** The site depends on `@hmziqrs/brand-astro` (a workspace
-  package here, the brand repo as a git submodule in a site repo), maps
+- **Package mode.** The site depends on `@hmziqrs/brand-astro`, maps
   `"#brand/*": "@hmziqrs/brand-astro/*"` in its `package.json` `imports`, and
   adds `brand({ site: "./src/site.ts" })` from `@hmziqrs/brand-astro/integration`.
-  The package stays `private` until npm publishing gets the owner's sign-off.
 - **Copy mode.** The site copies the kit in from the Astro registry
   (`/r/astro/`) into `src/components/brand`, maps `#brand/*` there, and owns
   the files from then on.
@@ -36,9 +34,8 @@ packages/brand-astro/
 └── package.json
 ```
 
-`package.json` exports `./integration`, `./package.json` and `./*` (every
-file under `src/`, mirrored). There is no `"."` barrel export. Inside the
-kit, files import each other as `#brand/<path under src>` with the
+`package.json` exports `.`, `./integration`, `./package.json` and `./*` (every
+file under `src/`, mirrored). Inside the kit, files import each other as `#brand/<path under src>` with the
 extension (`#brand/utils.ts`, `#brand/blocks/site/container.astro`), through
 the package's own `imports` map. Core is imported by its package exports
 (`@hmziqrs/brand-core/<module>`).

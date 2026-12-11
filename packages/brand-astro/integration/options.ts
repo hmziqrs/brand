@@ -1,9 +1,19 @@
 import { z } from "astro/zod";
-import type { ResolvedBrandOptions } from "./types.ts";
+import type { BrandExtension, ResolvedBrandOptions } from "./types.ts";
+
+const isHook = (value: unknown) => typeof value === "function";
+const setupHook = z.custom<NonNullable<BrandExtension["hooks"]["brand:setup"]>>(isHook, { message: "Expected a function" });
+const buildDoneHook = z.custom<NonNullable<BrandExtension["hooks"]["brand:build:done"]>>(isHook, { message: "Expected a function" });
 
 const extension = z.object({
   name: z.string().min(1),
-  hooks: z.record(z.string(), z.custom((value) => typeof value === "function", { message: "Expected a function" })).default({}),
+  hooks: z
+    .object({
+      "brand:setup": setupHook.optional(),
+      "brand:build:done": buildDoneHook.optional(),
+    })
+    .strict()
+    .default({}),
 });
 
 export const optionsSchema = z

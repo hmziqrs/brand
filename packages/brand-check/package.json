@@ -16,6 +16,7 @@
     "access": "public"
   },
   "type": "module",
+  "sideEffects": false,
   "bin": {
     "hmziq-brand": "./dist/bin/hmziq-brand.js"
   },

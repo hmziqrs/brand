@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "6619d8d28f89c8a170aedd67ef9cf01b9ec4293fe5fd3ae88d5deb03a3398827",
+  "digest": "743feb4401a87564676050bae63f1bfb8adf9cfbb77303e12eefdb76326fcb7b",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -59,7 +59,8 @@
       "gpui-starter": "Start your desktop app with the boring parts done.",
       "gpui-query": "Load data in GPUI apps without writing the plumbing.",
       "claude-multi": "Use Claude Code with any AI provider.",
-      "oxlabs": "Web, mobile and desktop apps, built and shipped by a small team."
+      "oxlabs": "Web, mobile and desktop apps, built and shipped by a small team.",
+      "brand": "Design system, Svelte and Astro kits, and brand rules for every hmziq project."
     },
     "samplePost": {
       "title": "A cover for every post",
@@ -74,6 +75,13 @@
       "title": "A thumbnail for every video"
     },
     "github": [
+      {
+        "id": "brand",
+        "repo": "hmziqrs/brand",
+        "symbol": "h",
+        "name": "hmziq brand",
+        "host": "brand.hmziq.rs"
+      },
       {
         "id": "claude-multi",
         "repo": "hmziqrs/claude-multi"
@@ -120,7 +128,7 @@
     },
     {
       "path": "assets/social/source/og.ts",
-      "sha256": "b12d2b26a9fd3eb65de8f91922e00923987a757dd8e74e781e419b3fc84453cd"
+      "sha256": "511b9a386efbb0675daa22890c6231cbbaf4af45c0ce78862fc1f859cea40491"
     },
     {
       "path": "assets/social/source/parts.ts",
@@ -132,7 +140,7 @@
     },
     {
       "path": "assets/social/source/settings.ts",
-      "sha256": "b95d2623100ff0c7d08a9d7a61609992f7b248b9d9dba6cdea2caf1715fc160b"
+      "sha256": "96fd7d86fde1b08989c49e2f1efea976e087bc969a7c11b2cb86aa1c2da5c833"
     },
     {
       "path": "assets/social/source/signed.ts",
@@ -260,7 +268,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/scenes/index.ts",
-      "sha256": "f48789784c9454ad10c2b7e3f4262fed8afd849c3dcee99e0f639bac37112cc2"
+      "sha256": "074a7c997211e04441fcb0dbe84e90f3fa5858fea8ca8c5186d54859eede7fe6"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/lattice.ts",
@@ -312,11 +320,11 @@
     },
     {
       "path": "scripts/assets/assets-lib.ts",
-      "sha256": "656002ddac2a33de63ada3eb385ecf7d246ccfc08072c07b99eae0ce7ae36dff"
+      "sha256": "694e0ab24e28c787ba23e901f7b86425dfd1bf59aa19ff897a6865d428ffabbc"
     },
     {
       "path": "scripts/assets/render-assets.ts",
-      "sha256": "a5e1bd796f2d9c9413ac049fae8d57e234b4855631fb28706e9dceb832723a7b"
+      "sha256": "cd84181dc7af4f52e2fb8efb4e217890d023e53db703a749b86a9aa85a66ac9b"
     }
   ],
   "files": [
@@ -433,6 +441,13 @@
       "height": 675
     },
     {
+      "path": "github/brand-1280x640.png",
+      "sha256": "2041a27f0b13b355dd924d64c09ec018d4d48d48e9cc2d95ed2e6c0868c20f38",
+      "bytes": 42494,
+      "width": 1280,
+      "height": 640
+    },
+    {
       "path": "github/claude-multi-1280x640.png",
       "sha256": "2e51fe9dbde25ab38df7f053565f01dbac821708a5ff91c3ad7fcfc51b6d2495",
       "bytes": 28598,
@@ -539,8 +554,8 @@
     },
     {
       "path": "upload-list.md",
-      "sha256": "1037d4aa960abe753451a164eb11a1b8eef814022c31838d8be14b1a45a113d9",
-      "bytes": 2372
+      "sha256": "89bbd6ddc3a7b19d641888abdabe51eb6acd624e853308760f3201e00efa3f7b",
+      "bytes": 2422
     },
     {
       "path": "youtube/thumbnail-sample-3840x2160.png",

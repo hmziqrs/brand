@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
-import { brandSite, brandTextures } from "@hmziqrs/brand-core/vite";
+import { brandLucide, brandSite, brandTextures } from "@hmziqrs/brand-core/vite";
 import { headingAnchor } from "@hmziqrs/brand-core/markdown/heading-anchor";
 import { callout } from "@hmziqrs/brand-core/markdown/callout";
 import { codeMeta } from "@hmziqrs/brand-core/markdown/code-meta";
@@ -16,10 +16,11 @@ export default function brand(options: { site: string; markdown?: boolean; [opti
     name: "hmziq:brand-copy",
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) => {
+        const root = fileURLToPath(config.root);
         updateConfig({
           ...(options.markdown === false ? {} : { markdown: { syntaxHighlight: false, processor: unified({ rehypePlugins: [headingAnchor, callout, codeMeta, table] }) } }),
           vite: {
-            plugins: [tailwindcss(), brandSite({ site: options.site, root: fileURLToPath(config.root) }), brandTextures()],
+            plugins: [tailwindcss(), brandLucide({ root, packages: ["@lucide/astro"] }), brandSite({ site: options.site, root }), brandTextures()],
             ssr: { noExternal: core },
             environments: { prerender: { resolve: { noExternal: core } } },
           },

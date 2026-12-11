@@ -1,5 +1,9 @@
 <p align="left">
-  <img src="./assets/logos/exports/hmziq/lockup.svg" alt="hmziq" height="40" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/logos/exports/hmziq/lockup.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/logos/exports/hmziq/lockup-light.svg" />
+    <img src="./assets/logos/exports/hmziq/lockup.svg" alt="hmziq" height="40" />
+  </picture>
 </p>
 
 # hmziq brand

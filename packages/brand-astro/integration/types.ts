@@ -2,7 +2,7 @@ import type { AstroConfig, AstroIntegrationLogger, HookParameters, ViteUserConfi
 import type { Site } from "@hmziqrs/brand-core/site";
 
 export interface BrandOptions {
-  site: string;
+  site?: string;
   markdown?: boolean;
   fonts?: boolean;
   tailwind?: boolean;
