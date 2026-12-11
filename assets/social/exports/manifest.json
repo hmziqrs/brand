@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "743feb4401a87564676050bae63f1bfb8adf9cfbb77303e12eefdb76326fcb7b",
+  "digest": "074f358daf18d07621c75e0bdc30d296d33f66b9b3f1ee22d552ebb6ced880c4",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -59,8 +59,7 @@
       "gpui-starter": "Start your desktop app with the boring parts done.",
       "gpui-query": "Load data in GPUI apps without writing the plumbing.",
       "claude-multi": "Use Claude Code with any AI provider.",
-      "oxlabs": "Web, mobile and desktop apps, built and shipped by a small team.",
-      "brand": "Design system, Svelte and Astro kits, and brand rules for every hmziq project."
+      "oxlabs": "Web, mobile and desktop apps, built and shipped by a small team."
     },
     "samplePost": {
       "title": "A cover for every post",
@@ -75,13 +74,6 @@
       "title": "A thumbnail for every video"
     },
     "github": [
-      {
-        "id": "brand",
-        "repo": "hmziqrs/brand",
-        "symbol": "h",
-        "name": "hmziq brand",
-        "host": "brand.hmziq.rs"
-      },
       {
         "id": "claude-multi",
         "repo": "hmziqrs/claude-multi"
@@ -128,7 +120,7 @@
     },
     {
       "path": "assets/social/source/og.ts",
-      "sha256": "511b9a386efbb0675daa22890c6231cbbaf4af45c0ce78862fc1f859cea40491"
+      "sha256": "717c0eab257e2f2466e5aa11ec70c0d12c7642708fafd5706ccb389002fcf78b"
     },
     {
       "path": "assets/social/source/parts.ts",
@@ -140,7 +132,7 @@
     },
     {
       "path": "assets/social/source/settings.ts",
-      "sha256": "96fd7d86fde1b08989c49e2f1efea976e087bc969a7c11b2cb86aa1c2da5c833"
+      "sha256": "b95d2623100ff0c7d08a9d7a61609992f7b248b9d9dba6cdea2caf1715fc160b"
     },
     {
       "path": "assets/social/source/signed.ts",
@@ -442,8 +434,8 @@
     },
     {
       "path": "github/brand-1280x640.png",
-      "sha256": "2041a27f0b13b355dd924d64c09ec018d4d48d48e9cc2d95ed2e6c0868c20f38",
-      "bytes": 42494,
+      "sha256": "23b9c2832e6d0754769af5ab2c52dda9af7a39be1a07b76af1c9df35a6d373a3",
+      "bytes": 50656,
       "width": 1280,
       "height": 640
     },
@@ -554,8 +546,8 @@
     },
     {
       "path": "upload-list.md",
-      "sha256": "89bbd6ddc3a7b19d641888abdabe51eb6acd624e853308760f3201e00efa3f7b",
-      "bytes": 2422
+      "sha256": "1037d4aa960abe753451a164eb11a1b8eef814022c31838d8be14b1a45a113d9",
+      "bytes": 2372
     },
     {
       "path": "youtube/thumbnail-sample-3840x2160.png",

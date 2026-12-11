@@ -1,15 +1,14 @@
 import { hmziqSites as family } from "../../../packages/brand-core/src/presets/hmziq.ts"
 import { background, type Ctx, mark, measure, png, text, wrap, wordmark } from "./parts.ts"
 import { settings, sizes } from "./settings.ts"
+import { signedCard } from "./signed.ts"
 
 type RenderCtx = Ctx & { theme: { dark: Record<string, string> } }
 
 function cardContent(id: string) {
   const site = family.find((s) => s.id === id)
-  if (site) return { symbol: site.symbol, name: site.name, host: new URL(site.href).host, headline: settings.headlines[id] }
-  const repo = settings.github.find((r) => r.id === id)
-  if (repo?.symbol && repo.name && repo.host) return { symbol: repo.symbol, name: repo.name, host: repo.host, headline: settings.headlines[id] }
-  throw new Error(`Site ${id} is missing.`)
+  if (!site) throw new Error(`Site ${id} is missing.`)
+  return { symbol: site.symbol, name: site.name, host: new URL(site.href).host, headline: settings.headlines[id] }
 }
 
 type CardScale = { width: number; height: number; pad: number; markSize: number; headlineSize: number; nameSize: number; urlSize: number }
@@ -63,6 +62,14 @@ export function render(ctx: RenderCtx): Record<string, Buffer> {
     files[`sites/${site.id}/og-${sizes.og.width}x${sizes.og.height}.png`] = siteCard(ctx, ogScale, site.id)
     files[`sites/${site.id}/x-${sizes.xCard.width}x${sizes.xCard.height}.png`] = siteCard(ctx, xScale, site.id)
   }
+  files[`github/brand-${sizes.githubPreview.width}x${sizes.githubPreview.height}.png`] = signedCard(ctx, ctx.theme.dark, {
+    ...sizes.githubPreview,
+    site: { name: "hmziq", byline: "brand", symbol: "Hq", host: "brand.hmziq.rs" },
+    title: "Brand kit",
+    lede: "One look for every hmziq site and app.",
+    path: "",
+    rings: "Brand kit",
+  })
   for (const repo of settings.github.filter((r) => r.repo)) {
     files[`github/${repo.id}-${sizes.githubPreview.width}x${sizes.githubPreview.height}.png`] = siteCard(ctx, githubScale, repo.id)
   }
