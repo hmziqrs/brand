@@ -62,13 +62,11 @@ const fromConfig = config.newsletter
   ? { ...config.newsletter, action: config.link(config.newsletter.action), page: config.newsletter.page ? config.link(config.newsletter.page) : undefined }
   : undefined;
 const newsletter: Newsletter | undefined =
-  newsletterProp === false
+  newsletterProp === false || newsletterProp === undefined
     ? undefined
-    : newsletterProp === undefined
-      ? fromConfig
-      : newsletterProp === true
-        ? (fromConfig ?? { action: config.link("/newsletter"), method: "get", mode: "form" })
-        : newsletterProp;
+    : newsletterProp === true
+      ? (fromConfig ?? { action: config.link("/newsletter"), method: "get", mode: "form" })
+      : newsletterProp;
 const footerForm: Newsletter | undefined = newsletter && (newsletter.page ? { action: newsletter.page, method: "get", mode: "form" } : newsletter);
 const legacySocials: Social[] = [...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])];
 const socials: readonly Social[] = socialsProp ?? (legacySocials.length ? legacySocials : config.socials.map((s) => ({ ...s, href: config.link(s.href) })));

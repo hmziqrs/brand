@@ -117,10 +117,79 @@ function labelsHtml(file: string, source: string, root: Node): Finding[] {
   return found;
 }
 
+function textOf(node: Node): string {
+  if (node.type === "text") return node.data ?? "";
+  return (node.children ?? []).map(textOf).join("");
+}
+
+function insideSlot(node: Node | null | undefined, slots: ReadonlySet<string>): boolean {
+  for (let n = node; n; n = n.parent) {
+    const slot = n.attribs?.["data-slot"];
+    if (slot && slots.has(slot)) return true;
+  }
+  return false;
+}
+
+function footerForm(file: string, source: string, root: Node): Finding[] {
+  const found: Finding[] = [];
+  const visit = (node: Node, inFooter: boolean) => {
+    for (const child of node.children ?? []) {
+      if (child.type !== "tag") continue;
+      const footer = inFooter || child.name === "footer" || child.attribs?.["data-slot"] === "site-footer";
+      if (footer && child.name === "form") {
+        found.push({
+          rule: "footer-form",
+          file,
+          line: lineAt(source, child.startIndex ?? 0),
+          message: "form inside site footer; use a dedicated newsletter band or page instead",
+          snippet: "<form>",
+          slot: slotOf(child) ?? "site-footer",
+        });
+        continue;
+      }
+      visit(child, footer);
+    }
+  };
+  visit(root, false);
+  return found;
+}
+
+const utilityPageSlots = new Set(["site-page", "legal-document"]);
+
+function duplicateLede(file: string, source: string, root: Node): Finding[] {
+  const meta = find(root, (n) => n.name === "meta" && (n.attribs?.name ?? "").toLowerCase() === "description");
+  const description = (meta?.attribs?.content ?? "").replace(/\s+/g, " ").trim();
+  if (!description) return [];
+  const found: Finding[] = [];
+  const visit = (node: Node) => {
+    for (const child of node.children ?? []) {
+      if (child.type !== "tag") continue;
+      if (child.attribs?.["data-slot"] === "page-intro-lede" && insideSlot(child.parent, utilityPageSlots)) {
+        const text = textOf(child).replace(/\s+/g, " ").trim();
+        if (text === description) {
+          found.push({
+            rule: "duplicate-lede",
+            file,
+            line: lineAt(source, child.startIndex ?? 0),
+            message: "page lede duplicates meta description; keep utility page descriptions in <head> only",
+            snippet: text.length > 140 ? `${text.slice(0, 137)}...` : text,
+            slot: "page-intro-lede",
+          });
+        }
+      }
+      visit(child);
+    }
+  };
+  visit(root);
+  return found;
+}
+
 export function checkPage(file: string, source: string, rules: ReadonlySet<string>) {
   const root = parseDocument(source, { withStartIndices: true }) as Node;
   return [
     ...(rules.has("above-h1") ? aboveH1(file, source, root) : []),
     ...(rules.has("labels") ? labelsHtml(file, source, root) : []),
+    ...(rules.has("footer-form") ? footerForm(file, source, root) : []),
+    ...(rules.has("duplicate-lede") ? duplicateLede(file, source, root) : []),
   ];
 }

@@ -68,7 +68,7 @@
 		config.newsletter ? { ...config.newsletter, action: config.link(config.newsletter.action), page: config.newsletter.page ? config.link(config.newsletter.page) : undefined } : undefined,
 	);
 	const news = $derived(
-		newsletterProp === false ? undefined : newsletterProp === undefined ? fromConfig : newsletterProp === true ? (fromConfig ?? ({ action: config.link("/newsletter"), method: "get", mode: "form" } satisfies Newsletter as Newsletter)) : newsletterProp,
+		newsletterProp === false || newsletterProp === undefined ? undefined : newsletterProp === true ? (fromConfig ?? ({ action: config.link("/newsletter"), method: "get", mode: "form" } satisfies Newsletter as Newsletter)) : newsletterProp,
 	);
 	const form = $derived(news && (news.page ? ({ action: news.page, method: "get", mode: "form" } satisfies Newsletter as Newsletter) : news));
 	const legacy: Social[] = $derived([...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])]);

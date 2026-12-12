@@ -7,7 +7,7 @@ export type SourceRule =
   | "classes"
   | "comments"
   | "suppressions";
-export type HtmlRule = "above-h1" | "labels";
+export type HtmlRule = "above-h1" | "labels" | "footer-form" | "duplicate-lede";
 export type Rule = SourceRule | HtmlRule;
 
 export type Exemption = readonly string[] | ((file: string, rule: Rule) => boolean);

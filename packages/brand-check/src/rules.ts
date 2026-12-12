@@ -11,7 +11,7 @@ export const sourceRules: readonly SourceRule[] = [
   "suppressions",
 ];
 export const optInRules: readonly SourceRule[] = ["comments"];
-export const htmlRules: readonly HtmlRule[] = ["above-h1", "labels"];
+export const htmlRules: readonly HtmlRule[] = ["above-h1", "labels", "footer-form", "duplicate-lede"];
 export const allRules = [
   "colors",
   "motion",
@@ -22,4 +22,6 @@ export const allRules = [
   "comments",
   "suppressions",
   "above-h1",
+  "footer-form",
+  "duplicate-lede",
 ] as const;

@@ -279,6 +279,8 @@ describe("scope resolution", () => {
       "classes",
       "suppressions",
       "above-h1",
+      "footer-form",
+      "duplicate-lede",
     ]);
     expect(scope?.sourceRules).toContain("classes");
     expect(scope?.sourceRules).not.toContain("comments");

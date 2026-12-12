@@ -260,6 +260,26 @@ describe("checkHtml", () => {
     expect(found).toHaveLength(1);
     expect(found[0]).toMatchObject({ rule: "labels", slot: "site-footer" });
   });
+
+  test("footer-form reports forms inside site footer", async () => {
+    write(
+      "html/footer-form/index.html",
+      page('<h1>T</h1><footer data-slot="site-footer"><form><input type="email" /></form></footer>'),
+    );
+    const found = await checkHtml(join(dir, "html/footer-form"), { rules: ["footer-form"] });
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ rule: "footer-form", slot: "site-footer" });
+  });
+
+  test("duplicate-lede reports utility page lede matching meta description", async () => {
+    write(
+      "html/dup-lede/index.html",
+      '<!doctype html><html><head><meta name="description" content="About this site." /></head><body><main><section data-slot="site-page"><div data-slot="page-intro"><h1>About</h1><p data-slot="page-intro-lede">About this site.</p></div></section></main></body></html>',
+    );
+    const found = await checkHtml(join(dir, "html/dup-lede"), { rules: ["duplicate-lede"] });
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ rule: "duplicate-lede", slot: "page-intro-lede" });
+  });
 });
 
 describe("cli", () => {
