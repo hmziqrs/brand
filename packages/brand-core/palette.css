@@ -79,7 +79,6 @@
 :root,
 .light {
   --red: oklch(0.54 0.21 26);
-  --orange: oklch(0.72 0.165 52);
   --yellow: oklch(0.53 0.11 75);
   --yellow-fill: oklch(0.82 0.16 85);
   --green: oklch(0.51 0.14 150);
@@ -90,18 +89,11 @@
   --band: oklch(0.955 0 0);
   --on-orange: oklch(0.08 0 0);
   --highlight: oklch(0.86 0.17 95);
-
-  --brand: var(--orange);
-  --on-brand: var(--on-orange);
-  --brand-ink: var(--orange);
-  --brand-display: var(--orange);
-  --orange-ink: var(--orange);
 }
 
 .dark,
 [data-variant="glass-dark"] {
   --red: oklch(0.704 0.191 22.216);
-  --orange: oklch(0.72 0.165 52);
   --yellow: oklch(0.8 0.14 85);
   --yellow-fill: var(--yellow);
   --green: oklch(0.75 0.15 150);
@@ -112,18 +104,19 @@
   --band: oklch(0.205 0 0);
   --on-orange: oklch(0.145 0 0);
   --highlight: oklch(0.86 0.17 95);
-
-  --brand: var(--orange);
-  --on-brand: var(--on-orange);
-  --brand-ink: var(--orange);
-  --brand-display: var(--orange);
-  --orange-ink: var(--orange);
 }
 
 :root,
 .dark,
 .light,
 [data-variant="glass-dark"] {
+  --orange: oklch(0.72 0.165 52);
+  --brand: var(--orange);
+  --on-brand: var(--on-orange);
+  --brand-ink: var(--brand);
+  --brand-display: var(--brand);
+  --orange-ink: var(--orange);
+
   --success: var(--green);
   --warning: var(--yellow);
   --info: var(--blue);

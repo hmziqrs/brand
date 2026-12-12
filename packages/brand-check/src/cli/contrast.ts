@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { findConfig } from "../config.ts";
+import { contrastPassSummary, contrastRows } from "../contrast-summary.ts";
 import type { ContrastReport } from "@hmziqrs/brand-core/contrast";
 import type { Command } from "./command.ts";
 
@@ -21,9 +22,11 @@ Options:
 Kit status pairs are included when @hmziqrs/brand-astro is installed.
 Every palette must set the tokens exported as paletteTokens from @hmziqrs/brand-core/palette.
 Requires @hmziqrs/brand-core to be installed next to @hmziqrs/brand-check.
-Exit 1 when a pair is below AA, a token is missing, or the themes disagree.`;
+A pair drawn in the brand color may miss AA in light only. It prints as waived
+and does not fail, but it still fails when it misses AA in dark.
+Exit 1 when a pair is below AA in dark, or in light without that exception,
+a required palette token is missing, or the themes disagree.`;
 
-type Result = ContrastReport["results"][number];
 type Report = ContrastReport;
 type Core = { contrastReport(css: string, options?: { palette?: string; kit?: string }): Report };
 type Exit = { kind: "exit"; code: number; stream: "out" | "err"; text: string };
@@ -120,22 +123,8 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
   return { themes: configured.map((file) => resolve(loaded?.dir ?? cwd, file)), format };
 }
 
-const belowMin = (result: Result): boolean => result.ratio.dark < result.min || result.ratio.light < result.min;
-
-function markOf(result: Result): string {
-  if (!result.pass) return "FAIL";
-  return result.waived && belowMin(result) ? "waived" : "ok";
-}
-
 function printText(input: Input, report: Report): number {
-  const marks = report.results.map(markOf);
-  const width = Math.max(4, ...marks.map((mark) => mark.length));
-  for (const [index, result] of report.results.entries()) {
-    const mark = (marks[index] ?? "").padEnd(width);
-    console.log(
-      `${mark} ${result.label.padEnd(38)} dark ${result.ratio.dark.toFixed(1).padStart(4)}  light ${result.ratio.light.toFixed(1).padStart(4)}  (min ${result.min})`,
-    );
-  }
+  for (const row of contrastRows(report.results)) console.log(row);
   for (const gap of report.gaps) console.error(`missing ${gap.mode}: ${gap.tokens.join(", ")}`);
   for (const problem of report.parity) console.error(`parity  ${problem}`);
   if (!report.pass) {
@@ -149,7 +138,7 @@ function printText(input: Input, report: Report): number {
     );
     return 1;
   }
-  console.log(`\nAll ${report.results.length} pairs pass AA in dark and light.`);
+  console.log(`\n${contrastPassSummary(report.results)}`);
   console.log("Light, dark and glass-dark agree on every non-color token.");
   return 0;
 }

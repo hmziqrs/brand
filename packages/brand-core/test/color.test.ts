@@ -285,8 +285,41 @@ describe("the pairs people actually read", () => {
     const pair = { group: "Brand", label: "x", fg: "ink", bg: "background", min: 4.5, brand: true } as const;
     const oneOrange = ":root { --background: #FFFFFF; --brand: #FFB070; --ink: var(--brand) }";
     expect(measure(oneOrange, [pair])[0]).toMatchObject({ waived: true });
+    const faded = themeCss + "\n.light { --brand-ink: oklch(0.72 0.165 52 / 50%); }";
+    const link = measure(faded).find((result) => result.fg === "brand-ink" && result.bg === "background");
+    expect(link).toMatchObject({ waived: false, pass: false });
     const ownInk = ":root { --background: #FFFFFF; --brand: #FFB070; --ink: #FFB071 }";
     expect(measure(ownInk, [pair])[0]).toMatchObject({ waived: false, pass: false });
     expect(measure(oneOrange, [{ ...pair, brand: false }])[0]).toMatchObject({ waived: false, pass: false });
+  });
+});
+
+describe("the approved brand orange", () => {
+  const approved = must(parseColor("oklch(0.72 0.165 52)"));
+  const roles = [
+    "orange",
+    "primary",
+    "brand",
+    "brand-ink",
+    "brand-display",
+    "orange-ink",
+    "code-token-keyword",
+    "ring",
+    "sidebar-ring",
+    "mark-square",
+    "sidebar-primary",
+    "chart-1",
+  ];
+
+  it("is one opaque bright orange for every brand role in light, dark and glass-dark", () => {
+    const theme = readTheme(themeCss);
+    const scopes = { light: theme.light, dark: theme.dark, "glass-dark": theme.glass };
+    expect(approved.alpha).toBe(1);
+    expect(toHex(approved.rgb)).toBe("#F38230");
+    for (const [scope, tokens] of Object.entries(scopes)) {
+      for (const role of roles) {
+        expect(color(tokens, role), scope + " --" + role).toEqual(approved);
+      }
+    }
   });
 });

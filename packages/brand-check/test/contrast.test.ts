@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { contrastMark, contrastPassSummary, type ContrastMeasure } from "../src/contrast-summary.ts";
 
 let dir = "";
 const cli = join(import.meta.dir, "../bin/brand.ts");
@@ -75,7 +76,9 @@ describe("contrast command", () => {
     const out = run(["contrast"], root);
     expect(out.status).toBe(0);
     expect(out.stdout).toContain("Error fill text (kit)");
-    expect(out.stdout).toContain("All 40 pairs pass AA");
+    expect(out.stdout).toContain(
+      "33 of 40 pairs pass AA in dark and light. 7 pass in dark only and have a light-mode waiver.",
+    );
   });
 
   test("marks a pair that passes only by its brand waiver as waived, and still exits 0", () => {
@@ -128,5 +131,59 @@ describe("contrast command", () => {
     const help = run(["contrast", "--help"], root);
     expect(help.status).toBe(0);
     expect(help.stdout).toContain("--theme");
+  });
+
+  test("a waived pair that misses AA in dark prints FAIL and exits 1", () => {
+    const root = join(dir, "dark-fail");
+    const palette = write(root, "palette.css", `${paletteCss}\n.dark { --orange: oklch(0.3 0.1 52); }\n`);
+    const out = run(["contrast", "--theme", palette], root);
+    expect(out.status).toBe(1);
+    expect(out.stdout).toMatch(/^FAIL +Brand links on the page/m);
+    expect(out.stdout).not.toMatch(/^waived/m);
+    expect(out.stdout).not.toContain("pass AA in dark and light");
+    expect(out.stderr).toContain("Contrast failed");
+  });
+
+  test("a brand that passes AA in both modes reports no waivers", () => {
+    const root = join(dir, "no-waiver");
+    const palette = write(
+      root,
+      "palette.css",
+      `${paletteCss}\n.light { --orange: oklch(0.5 0.15 45); --on-orange: oklch(1 0 0); }\n`,
+    );
+    const out = run(["contrast", "--theme", palette], root);
+    expect(out.status).toBe(0);
+    expect(out.stdout).not.toMatch(/^waived/m);
+    expect(out.stdout).toMatch(/^All \d+ pairs pass AA in dark and light\.$/m);
+    expect(out.stdout).not.toContain("light-mode waiver");
+  });
+});
+
+describe("contrast summary", () => {
+  const pair = (dark: number, light: number, waived: boolean): ContrastMeasure => ({
+    label: "pair",
+    min: 4.5,
+    ratio: { dark, light },
+    waived,
+    pass: dark >= 4.5 && (waived || light >= 4.5),
+  });
+
+  test("failure wins over a waiver the pair is eligible for", () => {
+    expect(contrastMark(pair(3, 2, true))).toBe("FAIL");
+    expect(contrastMark(pair(3, 7, true))).toBe("FAIL");
+    expect(contrastMark(pair(7, 2, false))).toBe("FAIL");
+  });
+
+  test("only a light miss the waiver covers counts as waived", () => {
+    expect(contrastMark(pair(7, 2, true))).toBe("waived");
+    expect(contrastMark(pair(7, 5, true))).toBe("ok");
+    expect(contrastMark(pair(7, 5, false))).toBe("ok");
+  });
+
+  test("counts both-mode passes and light waivers", () => {
+    expect(contrastPassSummary([pair(7, 2, true), pair(7, 5, true), pair(7, 5, false)])).toBe(
+      "2 of 3 pairs pass AA in dark and light. 1 passes in dark only and has a light-mode waiver.",
+    );
+    expect(contrastPassSummary([pair(7, 5, true), pair(7, 5, false)])).toBe("All 2 pairs pass AA in dark and light.");
   });
 });

@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "39e54bee420025cfb7b0a29269e106f44ef5e1af0de1db9f8a6f3fc92d4659c0",
+  "digest": "d266c63438b036abfa35e3bd43de44bff9d97a0e65ba4f9ae2025e9788ccc74e",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -43,7 +43,7 @@
     },
     {
       "path": "packages/brand-core/palette.css",
-      "sha256": "094e7c7ba803dff84657f0cc47fafa8fdfeb5ff80a1035e99ae8f9dfb5382efe"
+      "sha256": "0a0531cabf124e08145f54f985300826a627f53d1fefb64279832f45fcaa5bce"
     },
     {
       "path": "packages/brand-core/rings.css",
@@ -67,7 +67,7 @@
     },
     {
       "path": "packages/brand-core/src/color.ts",
-      "sha256": "97829be35ce5527be870e37e8509a637763d2cf13c720190aab47694b65eea8e"
+      "sha256": "d15127ea841657624a2a11af961f032ef51ba1fa2023fead2d5c5e6e235403b8"
     },
     {
       "path": "packages/brand-core/src/logo.ts",
