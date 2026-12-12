@@ -129,7 +129,7 @@
     },
     "packages/brand-astro": {
       "name": "@hmziqrs/brand-astro",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "dependencies": {
         "@astrojs/markdown-remark": "7.3.1",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
@@ -170,7 +170,7 @@
     },
     "packages/brand-check": {
       "name": "@hmziqrs/brand-check",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "bin": {
         "hmziq-brand": "./dist/bin/hmziq-brand.js",
       },
@@ -198,7 +198,7 @@
     },
     "packages/brand-core": {
       "name": "@hmziqrs/brand-core",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "dependencies": {
         "shiki": "4.4.3",
         "simple-icons": "16.32.0",
@@ -240,7 +240,7 @@
     },
     "packages/brand-svelte": {
       "name": "@hmziqrs/brand-svelte",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "dependencies": {
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@fontsource-variable/onest": "^5.3.1",
