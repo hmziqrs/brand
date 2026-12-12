@@ -4,7 +4,7 @@
 	import paletteCss from '@hmziqrs/brand-core/palette.css?raw'
 	import systemCss from '@hmziqrs/brand-core/system.css?raw'
 	import { measure } from '@hmziqrs/brand-core/color'
-	import Tag from '$brand/components/tag.svelte'
+	import ContrastTarget from '../docs/contrast-target.svelte'
 	import {
 		Table,
 		TableBody,
@@ -261,7 +261,7 @@
 					<TableCell class="text-right tabular-nums">{result.ratio.dark.toFixed(1)}:1</TableCell>
 					<TableCell class="text-right tabular-nums">{result.ratio.light.toFixed(1)}:1</TableCell>
 					<TableCell class="pr-6 text-right">
-						<Tag tone={result.pass ? 'success' : 'destructive'}>{result.min}:1</Tag>
+						<ContrastTarget {result} />
 					</TableCell>
 				</TableRow>
 			{/each}

@@ -5,6 +5,7 @@
 	import Check from "@lucide/svelte/icons/check";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import Tag from "$brand/components/tag.svelte";
+	import ContrastTarget from "./contrast-target.svelte";
 	import DocsPage from "./docs-page.svelte";
 
 	const themeCss = `${paletteCss}\n${systemCss}`;
@@ -75,8 +76,8 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 		already know from freeoxide and oxlabs. It's <code>--brand</code>, and <code>--primary</code> points at it.
 	</p>
 	<p>
-		Fills (the main button, the brand band) carry near-black text. Accent text and the
-		focus ring use the darker <code>--brand-ink</code> in light mode, and the brand shade in dark mode.
+		The main button and brand band carry near-black text. Links, headline accents,
+		focus rings and code keywords use the same oxide orange in light and dark modes.
 	</p>
 	<p>
 		<strong>Use it for</strong> the main action on a page, links, the focus ring, and small
@@ -241,12 +242,10 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
 	<h2>Readability</h2>
 	<p>
-		Every pair people actually read, measured from <code>theme.css</code> right now. 4.5:1 is
-		the minimum for comfortable reading (WCAG AA); focus rings and large headline words need 3:1.
-		The brand orange stays one color in both modes, so orange text, links, focus rings and code keywords are held to
-		these minimums in dark mode; in light mode they read below them.
-		<code>bun run check:contrast</code> runs the same measurements on every deploy and fails if
-		one drops below.
+		The kit checks text against 4.5:1 and large headline words and focus rings against 3:1.
+		Rows marked “Light waived” fall below their target in light mode because they use the
+		brand orange. The dark target still applies. Run <code>bun run check:contrast</code>
+		to see the ratios and any failures.
 	</p>
 	<div data-panel class="p-0!">
 		<table class="text-sm">
@@ -260,7 +259,7 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 						<td class="text-right tabular-nums">{r.ratio.dark.toFixed(1)}:1</td>
 						<td class="text-right tabular-nums">{r.ratio.light.toFixed(1)}:1</td>
 						<td class="pr-6 text-right">
-							<Tag tone={r.pass ? "success" : "destructive"}>{r.min}:1</Tag>
+							<ContrastTarget result={r} />
 						</td>
 					</tr>
 				{/each}
@@ -270,7 +269,7 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
 	<h2>Changing colors</h2>
 	<ul>
-		<li><strong>The brand color:</strong> <code>--brand: var(--orange)</code> appears once in <code>:root</code> and once in <code>.dark</code> in <code>palette.css</code>. Point both at another color, like <code>var(--blue)</code>, and every button, link, focus ring and code keyword follows.</li>
+		<li><strong>Brand color.</strong> Set <code>--brand</code> in the shared block in <code>palette.css</code>. Buttons, links, headline accents, focus rings and code keywords follow it. Check the foreground on brand fills whenever you change the color.</li>
 		<li><strong>A supporting color:</strong> change its two lines in <code>palette.css</code> (light and dark), then run <code>bun run check:contrast</code>.</li>
 		<li><strong>A theme tool</strong> (like tweakcn): its output can replace the two shadcn blocks in <code>palette.css</code>. The colors in part 2 and the roles in part 3 stay.</li>
 	</ul>

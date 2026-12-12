@@ -325,7 +325,9 @@ const sameRgb = ([r1, g1, b1]: Rgb, [r2, g2, b2]: Rgb): boolean =>
 function drawnInBrand(tokens: Tokens, pair: Pair): boolean {
   if (pair.brand !== true) return false;
   try {
-    return sameRgb(color(tokens, pair.fg).rgb, color(tokens, "brand").rgb);
+    const ink = color(tokens, pair.fg);
+    const brand = color(tokens, "brand");
+    return ink.alpha === 1 && brand.alpha === 1 && sameRgb(ink.rgb, brand.rgb);
   } catch {
     return false;
   }
