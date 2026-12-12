@@ -96,7 +96,6 @@ export const hmziq: SitePreset = {
   family: { title: "More from hmziq", sites: hmziqSites },
   author: { name: "hmziq", href: "https://hmziq.rs", symbol: "Hq", socials: hmziqSocials },
   socials: hmziqSocials,
-  signature: "hmziq",
   copyright: { holder: "hmziq" },
   icons: true,
 };

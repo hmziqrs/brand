@@ -257,7 +257,7 @@ export function defineSite(siteInput: SiteInput): Site {
     socials,
     newsletter: input.newsletter,
     author: input.author,
-    signature: pick(input.signature, wordmark),
+    signature: pick(input.signature, false),
     feeds: pick(input.feeds, {}),
     og: pick(input.og, {}),
     icons: pick(input.icons, Boolean(entry)),

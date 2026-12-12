@@ -18,7 +18,7 @@ describe("defineSite neutral defaults", () => {
     expect(acme.author).toBeUndefined();
     expect(acme.socials).toEqual([]);
     expect(acme.icons).toBe(false);
-    expect(acme.signature).toBe("acme");
+    expect(acme.signature).toBe(false);
     expect(acme.copyright.holder).toBe("acme");
     expect(acme.footer).toEqual({ variant: "columns", columns: [] });
     expect(acme.theme).toEqual({ default: "dark", storageKey: "theme" });
@@ -77,7 +77,7 @@ describe("the hmziq preset", () => {
     expect(blog.maker).toBe("by hmziq");
     expect(blog.entry?.id).toBe("blog");
     expect(blog.url).toBe("https://blog.hmziq.rs");
-    expect(blog.signature).toBe("hmziq");
+    expect(blog.signature).toBe(false);
     expect(blog.family.title).toBe("More from hmziq");
     expect(blog.icons).toBe(true);
     expect(blog.author?.symbol).toBe("Hq");

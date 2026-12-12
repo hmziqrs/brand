@@ -40,7 +40,7 @@ Use this skill when migrating an existing Astro or SvelteKit project onto `@hmzi
 Before writing or editing UI, read `node_modules/@hmziqrs/brand-astro/src/index.ts` (or `brand-svelte`'s barrel) and `@hmziqrs/brand-core/recipes`. Compose kit components instead of hand-rolling markup.
 
 - **Nothing above `<h1>`:** No kickers, eyebrows, category tags, dates, or repeated page titles above `h1`.
-- **No footer subscribe forms:** Never place a `<form>` or newsletter input inside `SiteFooter`. `SiteFooter` omits it by default; use `<NewsletterBand />` or a dedicated `/newsletter/` page instead. (`footer-form` rule enforces this.)
+- **No footer subscribe forms or oversized signatures:** Never place a `<form>` or newsletter input inside `SiteFooter`, and keep the giant footer `signature` wordmark off (`signature: false`, now the kit default). Use `<NewsletterBand />` or a dedicated `/newsletter/` page instead. (`footer-form` rule enforces this.)
 - **No filler ledes on utility pages:** Omit visible `lede` descriptions on `SitePage` and `LegalDocument` (`About`, `Contact`, `Categories`, `Tags`, `Changelog`, `Newsletter`, `Unsubscribe`, `Privacy`, `Terms`). Keep page descriptions in `<head>` meta tags for SEO and social cards only. Reserve visible ledes for editorial articles (`PostArticle`, newsletter issues) and error/status pages (`404`, `500`). (`duplicate-lede` rule enforces this.)
 - **Containers:** One page-level `Container size="wide"` per section, aligned to header/footer. Never nest containers. Apply reading width (`max-w-[46rem]`) to text elements, never page wrappers.
 - **Full-page embeds** (e.g. `/api-docs`): Use `min-height`, never fixed `100vh`, so `SiteFooter` never overlaps overflowing content.
