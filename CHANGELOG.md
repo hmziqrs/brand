@@ -6,6 +6,13 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-12
+
+### Changed
+
+- Keep oxide orange consistent across light and dark themes, with regression coverage for brand color roles.
+- Contrast reports distinguish light-mode waivers from AA passes and continue to fail when dark-mode contrast misses the target. The Svelte color guide marks waived checks.
+
 ## [0.2.3] - 2026-12-11
 
 ### Added
@@ -117,7 +124,8 @@ _First release on npm_
 - `brand()`'s check of built pages ignored the site's settings. It now uses the same brand config as `hmziq-brand check`, scope by scope, and still honours `exempt` and `warn` under `brand.check` in `package.json`.
 - Registry items asked for `@hmziqrs/brand-core@0.0.0`, which was never published. They ask for the released version.
 
-[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.3...HEAD
+[Unreleased]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.4...HEAD
+[0.2.4]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.3...@hmziqrs/brand-core@0.2.4
 [0.2.3]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.2...@hmziqrs/brand-core@0.2.3
 [0.2.2]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.1...@hmziqrs/brand-core@0.2.2
 [0.2.1]: https://github.com/hmziqrs/brand/compare/@hmziqrs/brand-core@0.2.0...@hmziqrs/brand-core@0.2.1
