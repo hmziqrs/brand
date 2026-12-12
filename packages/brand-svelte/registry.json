@@ -1502,6 +1502,11 @@
 					"target": "docs/colors.svelte"
 				},
 				{
+					"path": "src/lib/docs/contrast-target.svelte",
+					"type": "registry:file",
+					"target": "docs/contrast-target.svelte"
+				},
+				{
 					"path": "src/lib/docs/docs-page.svelte",
 					"type": "registry:file",
 					"target": "docs/docs-page.svelte"
