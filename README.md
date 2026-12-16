@@ -43,3 +43,7 @@ git push --follow-tags
 ```
 
 `bun run release` runs `bun run check`, publishes `brand-core`, `brand-check`, `brand-astro` and `brand-svelte` in that order (skipping versions already on npm) and tags each one as `<name>@<version>`. Bump the versions and write the release in `CHANGELOG.md` first in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format (a `## [<version>] - YYYY-MM-DD` heading, an optional italic title line, `### Added` / `Changed` / `Fixed` lists; move the `## [Unreleased]` items under it and add its compare link); the release refuses a version with no entry, ships the file in each package, and the site renders it at `/changelog/`. `bun run release:dry` packs without publishing.
+
+## Repository standards
+
+The workflow access, secret isolation and merge policy baseline used here and copied by other hmziq projects is [`.github/REPOSITORY_STANDARD.md`](.github/REPOSITORY_STANDARD.md).
