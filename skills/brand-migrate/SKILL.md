@@ -54,7 +54,15 @@ Before writing or editing UI, read `node_modules/@hmziqrs/brand-astro/src/index.
 - Ship `public/_headers` with `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Robots-Tag: noindex` on staging, immutable caching for `/_astro/*`, and bounded `Cache-Control` for `/og/*`, feeds, and icons.
 - If cutting over from Cloudflare Pages, detach the Pages custom domain, delete the leftover `CNAME` DNS record (`cf dns records delete`), deploy the Worker, then delete the legacy Pages project (`cf pages delete`).
 
-## 6. Verification Gate
+## 6. Repository & Workflow Security
+
+- Follow [`.github/REPOSITORY_STANDARD.md`](../../.github/REPOSITORY_STANDARD.md) as the baseline. Enable merge commits only (disable squash and rebase).
+- Pull-request CI runs automatically on `pull_request` with a read-only token and no secrets; returning fork contributors need no approval and first-time contributors need one. Never use `pull_request_target`.
+- Restrict Actions to GitHub-owned actions plus an explicit third-party allowlist (at least `oven-sh/setup-bun@*`), keep default workflow permissions read-only and disable Actions approval of pull requests.
+- Put deploy and publish jobs behind `cloudflare`, `npm` and `github-pages` environments whose branch policy allows only the default branch, and store their credentials as environment secrets. Guard those jobs by default-branch ref and concurrency, never deploy fork artifacts, and verify the tip of the default branch before deploying.
+- Never interpolate event fields directly into `run:`; pass them through `env:`.
+
+## 7. Verification Gate
 
 Do not finish until every check passes with zero errors:
 

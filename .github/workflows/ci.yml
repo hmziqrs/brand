@@ -194,6 +194,7 @@ jobs:
     needs: [plan, lint, types]
     if: needs.plan.outputs.verified-run != ''
     runs-on: ubuntu-latest
+    environment: cloudflare
     concurrency:
       group: cloudflare
     steps:
@@ -211,6 +212,7 @@ jobs:
     needs: [plan, lint, types, kits, starters, packed, fresh-copy, build]
     if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && needs.plan.outputs.verified-run == ''
     runs-on: ubuntu-latest
+    environment: cloudflare
     concurrency:
       group: cloudflare
     steps:
