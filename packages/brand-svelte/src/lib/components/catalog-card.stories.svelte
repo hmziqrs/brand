@@ -4,7 +4,8 @@
 	import { providers } from '$brand/blocks/sections/stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Catalog card',
+		id: 'custom-catalog-card',
+		title: 'Components/Cards & Surfaces/Catalog card',
 		component: CatalogCard,
 		parameters: { layout: 'fullscreen' },
 	})

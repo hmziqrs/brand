@@ -4,7 +4,8 @@
 	import { projects } from '$brand/blocks/sections/stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Project rows',
+		id: 'custom-project-rows',
+		title: 'Components/Cards & Surfaces/Project rows',
 		component: ProjectRows,
 		parameters: { layout: 'fullscreen' },
 	})

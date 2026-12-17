@@ -9,7 +9,8 @@
 	import { Input } from '$brand/ui/input/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Form',
+		id: 'ui-base-form',
+		title: 'Primitives/Inputs & Controls/Form',
 		component: FieldRoot,
 		parameters: { layout: 'centered' },
 	})

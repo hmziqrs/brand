@@ -8,7 +8,8 @@
 	import IconTile from './icon-tile.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Icon tile',
+		id: 'custom-icon-tile',
+		title: 'Components/Cards & Surfaces/Icon tile',
 		component: IconTile,
 		parameters: { layout: 'centered' },
 	})
@@ -20,7 +21,7 @@
 	</IconTile>
 </Story>
 
-<Story name="Tones" asChild>
+<Story name="Tones" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex gap-3">
 		<IconTile>
 			<Database class="lucide" />

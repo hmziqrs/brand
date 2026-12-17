@@ -1223,6 +1223,7 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
+				"@hmziq/container",
 				"@hmziq/copy-button",
 				"@hmziq/docs-pager",
 				"@hmziq/docs-search",
@@ -1234,7 +1235,6 @@
 				"@hmziq/site-footer",
 				"@hmziq/site-layout",
 				"@hmziq/social-icon",
-				"@hmziq/starwind-sidebar",
 				"@hmziq/tag",
 				"@hmziq/theme-toggle",
 				"@hmziq/utils",
@@ -1354,7 +1354,7 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/starwind-sidebar",
+				"@hmziq/tag",
 				"@hmziq/utils"
 			],
 			"files": [

@@ -4,7 +4,8 @@
 	import FitWordmark from './fit-wordmark.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Heat field',
+		id: 'custom-heat-field',
+		title: 'Primitives/Materials & Backdrops/Heat field',
 		component: HeatField,
 		parameters: { layout: 'fullscreen' },
 	})

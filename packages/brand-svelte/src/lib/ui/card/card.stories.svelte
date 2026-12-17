@@ -11,7 +11,8 @@
 	import CardTitle from './card-title.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Card',
+		id: 'ui-base-card',
+		title: 'Primitives/Cards & Surfaces/Card',
 		component: CardRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -46,7 +47,7 @@
 	</CardRoot>
 </Story>
 
-<Story name="With card action" asChild>
+<Story name="With card action" tags={['!dev', '!autodocs']} asChild>
 	<CardRoot class="w-96">
 		<CardHeader>
 			<CardTitle>Team Settings</CardTitle>
@@ -65,7 +66,7 @@
 	</CardRoot>
 </Story>
 
-<Story name="Minimal card" asChild>
+<Story name="Minimal card" tags={['!dev', '!autodocs']} asChild>
 	<CardRoot class="w-96">
 		<CardContent>
 			<p class="text-sm">
@@ -76,7 +77,7 @@
 	</CardRoot>
 </Story>
 
-<Story name="Header only" asChild>
+<Story name="Header only" tags={['!dev', '!autodocs']} asChild>
 	<CardRoot class="w-96">
 		<CardHeader>
 			<CardTitle>Quick Stats</CardTitle>

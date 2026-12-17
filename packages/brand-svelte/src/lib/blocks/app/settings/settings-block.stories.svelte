@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import SettingsBlock from './settings-block.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Settings', component: SettingsBlock })
+	const { Story } = defineMeta({ id: 'app-settings', title: 'App/Settings/Settings forms', component: SettingsBlock })
 </script>
 
 <script lang="ts">
@@ -18,7 +18,7 @@
 	</div>
 </Story>
 
-<Story name="Block, destructive" asChild>
+<Story name="Block, destructive" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<SettingsBlock tone="destructive">
 			<div class="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">

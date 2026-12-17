@@ -3,7 +3,8 @@
 	import Combobox from './combobox.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Combobox',
+		id: 'app-combobox',
+		title: 'Primitives/Inputs & Controls/Combobox',
 		component: Combobox,
 		parameters: { layout: 'centered' },
 	})
@@ -47,7 +48,7 @@
 </Story>
 
 <Story
-	name="Empty"
+	name="Empty" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -61,7 +62,7 @@
 </Story>
 
 <Story
-	name="Invalid"
+	name="Invalid" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {

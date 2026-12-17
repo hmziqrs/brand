@@ -7,7 +7,8 @@
 	import { Button } from '$brand/ui/button/index.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Terminal',
+		id: 'custom-terminal',
+		title: 'Components/Code & Copy/Terminal',
 		component: TerminalWindow,
 		parameters: { layout: 'centered' },
 	})
@@ -28,7 +29,7 @@
 	</div>
 </Story>
 
-<Story name="With actions" asChild>
+<Story name="With actions" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl">
 		<TerminalWindow>
 			{#snippet title()}claude-multi setup{/snippet}

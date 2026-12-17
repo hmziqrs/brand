@@ -5,7 +5,8 @@
 	import { blogPosts, blogTone, productPosts } from '$brand/blocks/content/stories-data-blog.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Picture card',
+		id: 'custom-picture-card',
+		title: 'Components/Cards & Surfaces/Picture card',
 		component: PictureCard,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -18,7 +19,7 @@
 	</div>
 </Story>
 
-<Story name="Post" asChild>
+<Story name="Post" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto grid max-w-[82rem] gap-x-6 gap-y-12 px-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
 		{#each blogPosts.slice(2, 5) as p, i (i)}
 			<PictureCard title={p.title} dek={p.summary} art={p.art} as="h3">
@@ -28,7 +29,7 @@
 	</div>
 </Story>
 
-<Story name="Lead" asChild>
+<Story name="Lead" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-12">
 		<PictureCard title={blogPosts[7].title} dek={blogPosts[7].summary} art={blogPosts[7].art} as="h2" size="xl" layout="split" more="Read the post">
 			{#snippet head()}<span class="text-sm font-medium text-brand-ink">Start here</span><PostMeta post={blogPosts[7]} tone={blogTone} />{/snippet}
@@ -36,7 +37,7 @@
 	</div>
 </Story>
 
-<Story name="Pair" asChild>
+<Story name="Pair" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto grid max-w-[82rem] gap-x-8 gap-y-16 px-6 py-12 md:grid-cols-2">
 		{#each blogPosts.slice(0, 2) as p, i (i)}
 			<PictureCard title={p.title} dek={p.summary} art={p.art} as="h3" size="lg">
@@ -46,7 +47,7 @@
 	</div>
 </Story>
 
-<Story name="Without a drawing" asChild>
+<Story name="Without a drawing" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto grid max-w-[82rem] gap-x-6 gap-y-6 px-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
 		{#each productPosts.slice(1, 4) as p, i (i)}
 			<PictureCard title={p.title} dek={p.summary} as="h3">

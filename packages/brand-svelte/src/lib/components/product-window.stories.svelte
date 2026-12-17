@@ -5,7 +5,8 @@
 	import CodeLines from './code-lines.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Product window',
+		id: 'custom-product-window',
+		title: 'Components/Cards & Surfaces/Product window',
 		component: ProductWindow,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -26,7 +27,7 @@
 	</section>
 </Story>
 
-<Story name="Bare" asChild>
+<Story name="Bare" tags={['!dev', '!autodocs']} asChild>
 	<section data-pointer-host class="relative isolate overflow-hidden px-6 py-16">
 		<div class="absolute inset-0 -z-10"><MaterialWash preset="copper-sweep" /></div>
 		<ProductWindow chrome={false} class="mx-auto max-w-2xl">
@@ -35,7 +36,7 @@
 	</section>
 </Story>
 
-<Story name="On a panel" asChild>
+<Story name="On a panel" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6 py-16">
 		<ProductWindow panel title="src/users.rs" class="mx-auto max-w-2xl">
 			<CodeLines {code} />

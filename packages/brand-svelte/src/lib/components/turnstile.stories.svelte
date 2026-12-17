@@ -3,7 +3,8 @@
 	import Turnstile from './turnstile.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Turnstile',
+		id: 'custom-turnstile',
+		title: 'Components/Inputs & Controls/Turnstile',
 		component: Turnstile,
 		parameters: { layout: 'centered' },
 	})

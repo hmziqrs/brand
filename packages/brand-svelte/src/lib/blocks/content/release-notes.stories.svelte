@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ReleaseNotes from './release-notes.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Changelog/Release notes', component: ReleaseNotes })
+	const { Story } = defineMeta({ id: 'content-changelog-release-notes', title: 'Components/Blog & Changelog/Release notes', component: ReleaseNotes })
 </script>
 
 <script lang="ts">
@@ -16,31 +16,31 @@
 	</div>
 </Story>
 
-<Story name="Tagged" asChild>
+<Story name="Tagged" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6">
 		<ReleaseNotes release={releases[2]} variant="tagged" />
 	</div>
 </Story>
 
-<Story name="Columns" asChild>
+<Story name="Columns" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6">
 		<ReleaseNotes release={releases[2]} variant="columns" />
 	</div>
 </Story>
 
-<Story name="Tabs" asChild>
+<Story name="Tabs" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-[52rem] px-6">
 		<ReleaseNotes release={releases[2]} variant="tabs" />
 	</div>
 </Story>
 
-<Story name="Summary" asChild>
+<Story name="Summary" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-[52rem] px-6">
 		<ReleaseNotes release={releases[1]} variant="summary" />
 	</div>
 </Story>
 
-<Story name="Rich changes" asChild>
+<Story name="Rich changes" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-[52rem] px-6">
 		<ReleaseNotes release={multiReleases[0]} />
 	</div>

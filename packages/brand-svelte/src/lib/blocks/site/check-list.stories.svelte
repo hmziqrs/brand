@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import CheckList from './check-list.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Check list', component: CheckList })
+	const { Story } = defineMeta({ id: 'content-check-list', title: 'Components/Content & Docs/Check list', component: CheckList })
 </script>
 
 <Story name="Default" asChild>

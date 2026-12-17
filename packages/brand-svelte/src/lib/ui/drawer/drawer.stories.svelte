@@ -10,7 +10,8 @@
 	import DrawerTrigger from './drawer-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Drawer',
+		id: 'ui-base-drawer',
+		title: 'Primitives/Cards & Surfaces/Drawer',
 		component: Drawer,
 		parameters: { layout: 'centered' },
 	})

@@ -3,7 +3,8 @@
 	import DetailList from './detail-list.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Details',
+		id: 'app-details',
+		title: 'App/Metrics & Details/Details',
 		component: DetailList,
 		parameters: { layout: 'padded' },
 	})
@@ -57,7 +58,7 @@
 	</div>
 </Story>
 
-<Story name="List, grid" asChild>
+<Story name="List, grid" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<DetailList
 			layout="grid"
@@ -71,7 +72,7 @@
 	</div>
 </Story>
 
-<Story name="List, grid, three columns" asChild>
+<Story name="List, grid, three columns" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-3xl bg-background">
 		<DetailList
 			layout="grid"
@@ -88,7 +89,7 @@
 	</div>
 </Story>
 
-<Story name="Missing values" asChild>
+<Story name="Missing values" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<DetailList
 			items={[
@@ -101,7 +102,7 @@
 	</div>
 </Story>
 
-<Story name="Copy and mono" asChild>
+<Story name="Copy and mono" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<DetailList
 			items={[
@@ -124,7 +125,7 @@
 	</div>
 </Story>
 
-<Story name="Section, destructive" asChild>
+<Story name="Section, destructive" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<DetailSection tone="destructive" title="Remove from workspace">
 			<div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -137,7 +138,7 @@
 	</div>
 </Story>
 
-<Story name="Section, loading" asChild>
+<Story name="Section, loading" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex max-w-2xl flex-col gap-8 bg-background">
 		<DataState status="pending" delay={0} loadingLabel="Loading member" loading={loadingSections} error={errorBlock}>
 			<DetailSection title="Profile">
@@ -147,7 +148,7 @@
 	</div>
 </Story>
 
-<Story name="Mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="flex flex-col gap-8 bg-background">
 		<DetailSection title="Access">
 			<DetailList

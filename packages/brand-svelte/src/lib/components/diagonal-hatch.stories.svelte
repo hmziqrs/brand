@@ -3,7 +3,8 @@
 	import DiagonalHatch from './diagonal-hatch.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Diagonal hatch',
+		id: 'custom-diagonal-hatch',
+		title: 'Primitives/Materials & Backdrops/Diagonal hatch',
 		component: DiagonalHatch,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -18,7 +19,7 @@
 	</section>
 </Story>
 
-<Story name="Frame" asChild>
+<Story name="Frame" tags={['!dev', '!autodocs']} asChild>
 	<section data-pointer-host class="relative isolate flex min-h-[30rem] items-center justify-center overflow-hidden px-6 text-center">
 		<DiagonalHatch variant="frame" class="-z-10" />
 		<h2 class="max-w-[16ch] text-title font-semibold">Two corners, a clear <span class="text-brand-display">middle.</span></h2>

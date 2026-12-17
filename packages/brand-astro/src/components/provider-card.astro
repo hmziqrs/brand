@@ -67,16 +67,16 @@ const external = (url: string) => /^https?:\/\//i.test(url);
   }
   {
     provider.pricing && (
-      <p class="text-sm text-muted-foreground">
-        <span>{pricingLabel}: </span>
+      <p class="flex flex-wrap gap-x-1 text-sm text-muted-foreground">
+        <span>{pricingLabel}:</span>
         <span class="text-foreground">{provider.pricing}</span>
       </p>
     )
   }
   {
     provider.apiKeyEnv && (
-      <p class="text-sm text-muted-foreground">
-        <span>{apiKeyLabel}: </span>
+      <p class="flex flex-wrap gap-x-1 text-sm text-muted-foreground">
+        <span>{apiKeyLabel}:</span>
         <span class="font-mono text-foreground" dir="ltr">{provider.apiKeyEnv}</span>
       </p>
     )

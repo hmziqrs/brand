@@ -5,7 +5,8 @@
 	import { flow } from '$brand/blocks/sections/stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Flow steps',
+		id: 'custom-flow-steps',
+		title: 'Components/Content & Docs/Flow steps',
 		component: FlowSteps,
 		parameters: { layout: 'fullscreen' },
 	})

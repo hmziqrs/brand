@@ -6,7 +6,8 @@
 	import AccordionTrigger from './accordion-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Accordion',
+		id: 'ui-base-accordion',
+		title: 'Primitives/Cards & Surfaces/Accordion',
 		component: Accordion,
 		parameters: { layout: 'centered' },
 	})

@@ -14,7 +14,7 @@
 		TableRow,
 	} from '$brand/ui/table/index.js'
 
-	const { Story } = defineMeta({ title: 'design/base/Tokens' })
+	const { Story } = defineMeta({ id: 'design-base-tokens', title: 'Primitives/Foundations/Tokens' })
 
 	type Token = { name: string; value: string }
 	type Swatch = { name: string; colors: Record<string, string> }
@@ -237,14 +237,14 @@
 	</Table>
 </Story>
 
-<Story name="Color-Component" asChild>
+<Story name="Color-Component" tags={['!dev', '!autodocs']} asChild>
 	<Table>
 		{@render twoColumnHead('Swatch', 'sr-only')}
 		{@render swatchRows(component)}
 	</Table>
 </Story>
 
-<Story name="Color-Contrast" asChild>
+<Story name="Color-Contrast" tags={['!dev', '!autodocs']} asChild>
 	<Table>
 		<TableHeader>
 			<TableRow>
@@ -280,7 +280,7 @@
 	</Table>
 </Story>
 
-<Story name="Typography-Font-Size" asChild>
+<Story name="Typography-Font-Size" tags={['!dev', '!autodocs']} asChild>
 	<Table>
 		{@render propertyHead()}
 		<TableBody>
@@ -291,7 +291,7 @@
 	</Table>
 </Story>
 
-<Story name="Typography-Font-Weight" asChild>
+<Story name="Typography-Font-Weight" tags={['!dev', '!autodocs']} asChild>
 	<Table>
 		{@render propertyHead()}
 		<TableBody>
@@ -302,7 +302,7 @@
 	</Table>
 </Story>
 
-<Story name="Typography-Letter-Spacing" asChild>
+<Story name="Typography-Letter-Spacing" tags={['!dev', '!autodocs']} asChild>
 	<Table>
 		{@render propertyHead()}
 		<TableBody>

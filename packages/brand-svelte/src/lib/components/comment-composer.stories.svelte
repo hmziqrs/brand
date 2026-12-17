@@ -3,7 +3,8 @@
 	import CommentComposer from './comment-composer.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Comment composer',
+		id: 'custom-comment-composer',
+		title: 'Components/Inputs & Controls/Comment composer',
 		component: CommentComposer,
 		parameters: { layout: 'padded' },
 	})

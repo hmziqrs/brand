@@ -21,7 +21,8 @@ const highlighter = createHighlighterCoreSync({
 
 export function tokenize(code: string, lang: CodeLanguage): Token[][] {
   if (lang === "text") return code.split("\n").map((line) => [{ content: line }]);
-  return highlighter.codeToTokens(code, { lang, theme: "brand" }).tokens;
+  const tokenizeTimeLimit = typeof window === "undefined" ? 5000 : undefined;
+  return highlighter.codeToTokens(code, { lang, theme: "brand", tokenizeTimeLimit }).tokens;
 }
 
 export type CodeFile = { label: string; code: string; lang?: CodeLanguage };

@@ -3,7 +3,8 @@
 	import RingField from './ring-field.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Ring field',
+		id: 'custom-ring-field',
+		title: 'Primitives/Materials & Backdrops/Ring field',
 		component: RingField,
 		parameters: { layout: 'fullscreen' },
 	})

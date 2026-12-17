@@ -36,7 +36,8 @@
 	import InputGroupRoot from './input-group.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/InputGroup',
+		id: 'ui-base-inputgroup',
+		title: 'Primitives/Inputs & Controls/Input group',
 		component: InputGroupRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -78,7 +79,7 @@
 	</div>
 </Story>
 
-<Story name="With Text" asChild>
+<Story name="With Text" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid w-full max-w-sm gap-6">
 		<InputGroupRoot>
 			<InputGroupAddon>
@@ -113,7 +114,7 @@
 	</div>
 </Story>
 
-<Story name="With Buttons" asChild>
+<Story name="With Buttons" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid w-full max-w-sm gap-6">
 		<InputGroupRoot>
 			<InputGroupInput placeholder="https://x.com/shadcn" readonly />
@@ -162,7 +163,7 @@
 	</div>
 </Story>
 
-<Story name="With Tooltips" asChild>
+<Story name="With Tooltips" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid w-full max-w-sm gap-4">
 		<TooltipProvider>
 			<InputGroupRoot>
@@ -214,7 +215,7 @@
 	</div>
 </Story>
 
-<Story name="With Textarea" asChild>
+<Story name="With Textarea" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid w-full max-w-md gap-4">
 		<InputGroupRoot>
 			<InputGroupTextarea
@@ -241,7 +242,7 @@
 	</div>
 </Story>
 
-<Story name="With Spinner" asChild>
+<Story name="With Spinner" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid w-full max-w-sm gap-4">
 		<InputGroupRoot data-disabled={true}>
 			<InputGroupInput placeholder="Searching..." disabled />
@@ -270,7 +271,7 @@
 	</div>
 </Story>
 
-<Story name="With Labels" asChild>
+<Story name="With Labels" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid w-full max-w-sm gap-4">
 		<TooltipProvider>
 			<InputGroupRoot>
@@ -305,7 +306,7 @@
 	</div>
 </Story>
 
-<Story name="With Dropdowns" asChild>
+<Story name="With Dropdowns" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid w-full max-w-sm gap-4">
 		<InputGroupRoot>
 			<InputGroupInput placeholder="Enter file name" />
@@ -348,7 +349,7 @@
 	</div>
 </Story>
 
-<Story name="With Button Group" asChild>
+<Story name="With Button Group" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid w-full max-w-sm gap-6">
 		<ButtonGroup>
 			<ButtonGroupText>

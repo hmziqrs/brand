@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ContactDirect from './contact-direct.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/Company/Contact page', component: ContactDirect, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'site-company-contact-page', title: 'Sections/Pages/Contact direct', component: ContactDirect, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

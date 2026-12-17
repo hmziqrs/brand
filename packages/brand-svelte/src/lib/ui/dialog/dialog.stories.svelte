@@ -11,7 +11,8 @@
 	import { buttonVariants } from '../button/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Dialog',
+		id: 'ui-base-dialog',
+		title: 'Primitives/Cards & Surfaces/Dialog',
 		component: DialogRoot,
 		parameters: { layout: 'centered' },
 	})

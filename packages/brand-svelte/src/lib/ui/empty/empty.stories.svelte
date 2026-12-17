@@ -17,7 +17,8 @@
 	import EmptyTitle from './empty-title.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Empty',
+		id: 'ui-base-empty',
+		title: 'Primitives/Feedback/Empty',
 		component: Empty,
 		parameters: { layout: 'centered' },
 	})
@@ -40,7 +41,7 @@
 	</Empty>
 </Story>
 
-<Story name="Background" asChild>
+<Story name="Background" tags={['!dev', '!autodocs']} asChild>
 	<Empty class="from-muted/50 to-background h-full bg-gradient-to-b from-30%">
 		<EmptyHeader>
 			<EmptyMedia variant="icon">
@@ -60,7 +61,7 @@
 	</Empty>
 </Story>
 
-<Story name="With avatar" asChild>
+<Story name="With avatar" tags={['!dev', '!autodocs']} asChild>
 	<Empty>
 		<EmptyHeader>
 			<EmptyMedia>
@@ -80,7 +81,7 @@
 	</Empty>
 </Story>
 
-<Story name="Avatar group" asChild>
+<Story name="Avatar group" tags={['!dev', '!autodocs']} asChild>
 	<Empty>
 		<EmptyHeader>
 			<EmptyMedia>
@@ -113,7 +114,7 @@
 	</Empty>
 </Story>
 
-<Story name="With input group" asChild>
+<Story name="With input group" tags={['!dev', '!autodocs']} asChild>
 	<Empty>
 		<EmptyHeader>
 			<EmptyTitle>404 - Not Found</EmptyTitle>

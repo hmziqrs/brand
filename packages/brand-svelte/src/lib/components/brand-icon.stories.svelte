@@ -6,7 +6,8 @@
 	import BrandIcon from './brand-icon.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Brand icon',
+		id: 'custom-brand-icon',
+		title: 'Primitives/Brand marks/Brand icon',
 		component: BrandIcon,
 		parameters: { layout: 'centered' },
 		args: { icon: siGithub, label: 'GitHub' },
@@ -21,7 +22,7 @@
 	<BrandIcon icon={siGithub} label="GitHub" />
 </Story>
 
-<Story name="Next to line icons" asChild>
+<Story name="Next to line icons" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
 		{#each [
 			{ icon: siGithub, name: 'GitHub' },
@@ -40,7 +41,7 @@
 	</div>
 </Story>
 
-<Story name="In a button" asChild>
+<Story name="In a button" tags={['!dev', '!autodocs']} asChild>
 	<Button variant="outline">
 		<BrandIcon icon={siGithub} data-icon="inline-start" />
 		View on GitHub

@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import InstallPage from './install-page.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Docs/Install page', component: InstallPage, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-docs-install-page', title: 'Sections/Docs pages/Install page', component: InstallPage, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import PageIntro from './page-intro.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/Sections/Page intro', component: PageIntro })
+	const { Story } = defineMeta({ id: 'site-sections-page-intro', title: 'Sections/Heroes/Page intro', component: PageIntro })
 </script>
 
 <Story name="Default" asChild>
@@ -12,7 +12,7 @@
 	</PageIntro>
 </Story>
 
-<Story name="Title only" asChild>
+<Story name="Title only" tags={['!dev', '!autodocs']} asChild>
 	<PageIntro>
 		{#snippet title()}Changelog{/snippet}
 	</PageIntro>

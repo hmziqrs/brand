@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import Checks from './checks.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Checks', component: Checks })
+	const { Story } = defineMeta({ id: 'content-checks', title: 'Components/Content & Docs/Checks', component: Checks })
 </script>
 
 <script lang="ts">

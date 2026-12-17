@@ -3,7 +3,8 @@
 	import AppTableFrame from './app-table-frame.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Table',
+		id: 'app-table',
+		title: 'App/Tables/App table',
 		component: AppTableFrame,
 		parameters: { layout: 'padded' },
 	})
@@ -110,7 +111,7 @@
 	</div>
 </Story>
 
-<Story name="Frame, sticky first column" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Frame, sticky first column" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="max-w-md">
 		<AppTableFrame stickyFirstColumn>
 			{@render tableRows()}
@@ -217,7 +218,7 @@
 	</div>
 </Story>
 
-<Story name="Pagination, first page" asChild>
+<Story name="Pagination, first page" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-3xl rounded-card border border-border">
 		<TablePagination page={1} pageSize={25} total={60} pageHref={(next) => `/app/members?page=${next}`} />
 	</div>

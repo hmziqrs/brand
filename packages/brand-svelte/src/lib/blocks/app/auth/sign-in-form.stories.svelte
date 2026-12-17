@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import SignInForm from './sign-in-form.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Auth', component: SignInForm })
+	const { Story } = defineMeta({ id: 'app-auth', title: 'App/Authentication/Auth forms', component: SignInForm })
 </script>
 
 <script lang="ts">
@@ -33,19 +33,19 @@
 	</form>
 </Story>
 
-<Story name="Sign in form, no providers" asChild>
+<Story name="Sign in form, no providers" tags={['!dev', '!autodocs']} asChild>
 	<form class="flex max-w-sm flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignInForm {links} values={{ email: 'maya@paperplane.app' }} />
 	</form>
 </Story>
 
-<Story name="Sign in form, signing in" asChild>
+<Story name="Sign in form, signing in" tags={['!dev', '!autodocs']} asChild>
 	<form class="flex max-w-sm flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignInForm {links} pending={true} values={{ email: 'maya@paperplane.app' }} />
 	</form>
 </Story>
 
-<Story name="Sign in form, wrong password" asChild>
+<Story name="Sign in form, wrong password" tags={['!dev', '!autodocs']} asChild>
 	<form class="flex max-w-sm flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignInForm
 			{links}
@@ -55,13 +55,13 @@
 	</form>
 </Story>
 
-<Story name="Sign in form, field error" asChild>
+<Story name="Sign in form, field error" tags={['!dev', '!autodocs']} asChild>
 	<form class="flex max-w-sm flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignInForm {links} result={{ field: 'email', message: 'Enter your email to sign in.' }} />
 	</form>
 </Story>
 
-<Story name="Sign in form, mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Sign in form, mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<form class="flex flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignInForm
 			{links}

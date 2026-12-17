@@ -4,7 +4,8 @@
 	import type { TweaksConfig } from '@hmziqrs/brand-core/tweaks'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Tweaks panel',
+		id: 'custom-tweaks-panel',
+		title: 'Components/Inputs & Controls/Tweaks panel',
 		component: TweaksPanel,
 		parameters: { layout: 'centered' },
 	})

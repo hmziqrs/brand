@@ -5,7 +5,8 @@
 	import IconButton from './icon-button.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Icon button',
+		id: 'ui-base-icon-button',
+		title: 'Primitives/Inputs & Controls/Icon button',
 		component: IconButton,
 		parameters: { layout: 'centered' },
 	})
@@ -15,10 +16,10 @@
 	<IconButton label="More actions"><Ellipsis class="lucide" /></IconButton>
 </Story>
 
-<Story name="Outline, small" asChild>
+<Story name="Outline, small" tags={['!dev', '!autodocs']} asChild>
 	<IconButton label="Delete" variant="outline" size="icon-sm"><Trash2 class="lucide" /></IconButton>
 </Story>
 
-<Story name="Ghost, extra small" asChild>
+<Story name="Ghost, extra small" tags={['!dev', '!autodocs']} asChild>
 	<IconButton label="More actions" variant="ghost" size="icon-xs"><Ellipsis class="lucide" /></IconButton>
 </Story>

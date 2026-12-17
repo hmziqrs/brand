@@ -3,7 +3,8 @@
 	import SectionBlock from './section-block.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Section block',
+		id: 'sections-section-block',
+		title: 'Sections/Site Sections/Section block',
 		component: SectionBlock,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -18,13 +19,13 @@
 	</SectionBlock>
 </Story>
 
-<Story name="Band" asChild>
+<Story name="Band" tags={['!dev', '!autodocs']} asChild>
 	<SectionBlock band="gray" title="Pick the project closest to yours." lede="Each one names the stack we reach for first.">
 		<p class="text-foreground/85">Filter by where it runs.</p>
 	</SectionBlock>
 </Story>
 
-<Story name="Custom head" asChild>
+<Story name="Custom head" tags={['!dev', '!autodocs']} asChild>
 	<SectionBlock>
 		{#snippet head()}<p class="text-xl font-medium">A head of your own</p>{/snippet}
 		<p class="text-foreground/85">The default head is replaced by the head snippet.</p>

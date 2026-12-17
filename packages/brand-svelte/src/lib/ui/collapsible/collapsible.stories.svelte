@@ -6,7 +6,8 @@
 	import CollapsibleTrigger from './collapsible-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Collapsible',
+		id: 'ui-base-collapsible',
+		title: 'Primitives/Cards & Surfaces/Collapsible',
 		component: CollapsibleRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -36,7 +37,7 @@
 	</CollapsibleRoot>
 </Story>
 
-<Story name="Disabled" asChild>
+<Story name="Disabled" tags={['!dev', '!autodocs']} asChild>
 	<CollapsibleRoot class="w-96" disabled>
 		<CollapsibleTrigger class="flex gap-2">
 			<h3 class="font-semibold">Can I use this in my project?</h3>

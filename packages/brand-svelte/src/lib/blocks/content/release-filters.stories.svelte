@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ReleaseFilters from './release-filters.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Changelog/Release filters', component: ReleaseFilters })
+	const { Story } = defineMeta({ id: 'content-changelog-release-filters', title: 'Components/Blog & Changelog/Release filters', component: ReleaseFilters })
 </script>
 
 <script lang="ts">

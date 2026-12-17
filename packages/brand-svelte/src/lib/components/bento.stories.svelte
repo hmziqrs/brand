@@ -12,7 +12,8 @@
 	import { querySamples } from '$brand/blocks/content/stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Bento',
+		id: 'custom-bento',
+		title: 'Components/Cards & Surfaces/Bento',
 		component: Bento,
 		parameters: { layout: 'padded' },
 	})

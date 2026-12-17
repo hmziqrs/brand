@@ -3,7 +3,8 @@
 	import MaterialWash from './material-wash.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Material wash',
+		id: 'custom-material-wash',
+		title: 'Primitives/Materials & Backdrops/Material wash',
 		component: MaterialWash,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -20,10 +21,10 @@
 	<section class="relative isolate overflow-hidden"><MaterialWash preset="copper-sweep" class="-z-10" />{@render words()}</section>
 </Story>
 
-<Story name="Chalk" asChild>
+<Story name="Chalk" tags={['!dev', '!autodocs']} asChild>
 	<section class="relative isolate overflow-hidden"><MaterialWash preset="chalk-dunes" class="-z-10" />{@render words()}</section>
 </Story>
 
-<Story name="Silver" asChild>
+<Story name="Silver" tags={['!dev', '!autodocs']} asChild>
 	<section class="relative isolate overflow-hidden"><MaterialWash preset="white-sweep" class="-z-10" />{@render words()}</section>
 </Story>

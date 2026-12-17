@@ -28,7 +28,8 @@
 	]
 
 	const { Story } = defineMeta({
-		title: 'Custom/Scenes (3D)',
+		id: 'custom-scenes-3d',
+		title: 'Primitives/Materials & Backdrops/Scenes (3D)',
 		component: Scene,
 		args: { kind: 'lattice', seed: 'freeoxide' },
 		argTypes: {
@@ -48,7 +49,7 @@
 
 <Story name="Default" {template} />
 
-<Story name="Beside the words" asChild>
+<Story name="Beside the words" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid max-w-4xl gap-x-8 gap-y-12 sm:grid-cols-2">
 		{#each hero as s (s.kind)}
 			<figure class="flex flex-col gap-3">
@@ -61,7 +62,7 @@
 	</div>
 </Story>
 
-<Story name="In a band" parameters={{ layout: 'fullscreen' }} asChild>
+<Story name="In a band" tags={['!dev', '!autodocs']} parameters={{ layout: 'fullscreen' }} asChild>
 	<div class="flex flex-col gap-12 py-12">
 		{#each bands as s (s.kind)}
 			<figure class="flex flex-col gap-3">
@@ -74,7 +75,7 @@
 	</div>
 </Story>
 
-<Story name="In a hero" parameters={{ layout: 'fullscreen' }} asChild>
+<Story name="In a hero" tags={['!dev', '!autodocs']} parameters={{ layout: 'fullscreen' }} asChild>
 	<div class="py-16">
 		<Hero>
 			{#snippet title()}Free Rust tools, finished before they ship.{/snippet}
@@ -96,7 +97,7 @@
 	</div>
 </Story>
 
-<Story name="Seeds" asChild>
+<Story name="Seeds" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid max-w-4xl grid-cols-2 gap-8 sm:grid-cols-3">
 		{#each ['hmziq', 'gpui-query', 'claude-multi'] as seed (seed)}
 			<figure class="flex flex-col gap-2">
@@ -107,7 +108,7 @@
 	</div>
 </Story>
 
-<Story name="On a grey band" parameters={{ layout: 'fullscreen' }} asChild>
+<Story name="On a grey band" tags={['!dev', '!autodocs']} parameters={{ layout: 'fullscreen' }} asChild>
 	<section class="band-gray grid items-center gap-8 px-6 py-16 md:grid-cols-2 md:px-16">
 		<div class="flex max-w-md flex-col gap-3">
 			<h2 class="text-section font-medium">How it works</h2>
@@ -117,6 +118,6 @@
 	</section>
 </Story>
 
-<Story name="Still" asChild>
+<Story name="Still" tags={['!dev', '!autodocs']} asChild>
 	<Scene kind="lattice" seed="freeoxide" still class="aspect-[520/440] w-full max-w-lg" />
 </Story>

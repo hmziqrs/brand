@@ -3,7 +3,8 @@
 	import { Label } from '$brand/ui/label/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Label',
+		id: 'ui-base-label',
+		title: 'Primitives/Inputs & Controls/Label',
 		component: Label,
 		parameters: { layout: 'centered' },
 	})

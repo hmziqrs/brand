@@ -3,7 +3,8 @@
 	import DataState from './data-state.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/States',
+		id: 'app-states',
+		title: 'App/Feedback/States',
 		component: DataState,
 		parameters: { layout: 'padded' },
 	})
@@ -81,7 +82,7 @@
 	</div>
 </Story>
 
-<Story name="Data, error" asChild>
+<Story name="Data, error" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-72 flex-col bg-background">
 		<DataState status="error" loadingLabel="Loading members" loading={loadingSkeleton} error={errorBlock}>
 			{@render textContent()}
@@ -89,7 +90,7 @@
 	</div>
 </Story>
 
-<Story name="Data, empty" asChild>
+<Story name="Data, empty" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-72 flex-col bg-background">
 		<DataState
 			status="success"
@@ -104,7 +105,7 @@
 	</div>
 </Story>
 
-<Story name="Data, success" asChild>
+<Story name="Data, success" tags={['!dev', '!autodocs']} asChild>
 	<div class="bg-background">
 		<DataState status="success" loadingLabel="Loading members" loading={loadingSkeleton} error={errorBlock}>
 			{@render textContent()}
@@ -210,7 +211,7 @@
 	</div>
 </Story>
 
-<Story name="Reduced motion" play={checkReducedMotion} asChild>
+<Story name="Reduced motion" tags={['!dev', '!autodocs']} play={checkReducedMotion} asChild>
 	<div class="flex flex-col gap-8 bg-background">
 		<SkeletonText lines={2} />
 		<SkeletonStats count={2} />

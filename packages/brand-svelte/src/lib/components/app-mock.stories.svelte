@@ -3,7 +3,8 @@
 	import AppMock from './app-mock.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/App mock',
+		id: 'custom-app-mock',
+		title: 'Components/Cards & Surfaces/App mock',
 		component: AppMock,
 		parameters: { layout: 'fullscreen' },
 	})

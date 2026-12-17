@@ -10,7 +10,8 @@
 	import { Popover, PopoverContent, PopoverTrigger } from '$brand/ui/popover/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/DatePicker',
+		id: 'ui-base-datepicker',
+		title: 'Primitives/Inputs & Controls/Date picker',
 		component: CalendarRoot,
 		parameters: {
 			layout: 'centered',
@@ -291,7 +292,7 @@
 	{@render withPopover()}
 </Story>
 
-<Story name="With input" asChild>
+<Story name="With input" tags={['!dev', '!autodocs']} asChild>
 	{@render withInput()}
 </Story>
 
@@ -304,7 +305,7 @@
 	{@render withInput()}
 </Story>
 
-<Story name="With date time" asChild>
+<Story name="With date time" tags={['!dev', '!autodocs']} asChild>
 	{@render withDateTime()}
 </Story>
 

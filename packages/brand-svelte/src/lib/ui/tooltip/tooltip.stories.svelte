@@ -7,7 +7,8 @@
 	import TooltipTrigger from './tooltip-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Tooltip',
+		id: 'ui-base-tooltip',
+		title: 'Primitives/Feedback/Tooltip',
 		component: TooltipContent,
 		parameters: { layout: 'centered' },
 	})
@@ -56,15 +57,15 @@
 	{@render tooltip('top')}
 </Story>
 
-<Story name="Bottom" asChild>
+<Story name="Bottom" tags={['!dev', '!autodocs']} asChild>
 	{@render tooltip('bottom')}
 </Story>
 
-<Story name="Left" asChild>
+<Story name="Left" tags={['!dev', '!autodocs']} asChild>
 	{@render tooltip('left')}
 </Story>
 
-<Story name="Right" asChild>
+<Story name="Right" tags={['!dev', '!autodocs']} asChild>
 	{@render tooltip('right')}
 </Story>
 

@@ -34,7 +34,8 @@
 	} from './index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Attachment',
+		id: 'ui-base-attachment',
+		title: 'Primitives/Chat & Messages/Attachment',
 		component: AttachmentRoot,
 		parameters: {
 			layout: 'centered',
@@ -112,7 +113,7 @@
 	</div>
 </Story>
 
-<Story name="Image preview" asChild>
+<Story name="Image preview" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Attachment orientation="vertical">
 			<AttachmentMedia variant="image">
@@ -136,37 +137,37 @@
 	</div>
 </Story>
 
-<Story name="Uploading" asChild>
+<Story name="Uploading" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		{@render fileAttachment('design-system.zip', 'Uploading · 64%', spinnerIcon, 'Remove design-system.zip', 'uploading')}
 	</div>
 </Story>
 
-<Story name="Processing" asChild>
+<Story name="Processing" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		{@render fileAttachment('market-research.pdf', 'Processing document', clockIcon, 'Remove market-research.pdf', 'processing')}
 	</div>
 </Story>
 
-<Story name="Error state" asChild>
+<Story name="Error state" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		{@render fileAttachment('financial-model.xlsx', 'Upload failed. Try again.', xIcon, 'Remove financial-model.xlsx', 'error')}
 	</div>
 </Story>
 
-<Story name="Small" asChild>
+<Story name="Small" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		{@render fileAttachment('briefing-notes.pdf', 'PDF · 1.4 MB', fileTextIcon, 'Remove briefing-notes.pdf', 'done', 'sm')}
 	</div>
 </Story>
 
-<Story name="Extra small" asChild>
+<Story name="Extra small" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		{@render fileAttachment('renderer.tsx', 'TSX · 12 KB', codeIcon, 'Remove renderer.tsx', 'done', 'xs')}
 	</div>
 </Story>
 
-<Story name="Group" asChild>
+<Story name="Group" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<AttachmentGroup tabindex={0} role="group" aria-label="Attachments">
 			{@render fileAttachment('briefing-notes.pdf', 'PDF · 1.4 MB', fileTextIcon, 'Remove briefing-notes.pdf')}
@@ -176,7 +177,7 @@
 	</div>
 </Story>
 
-<Story name="With actions" asChild>
+<Story name="With actions" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Attachment>
 			<AttachmentMedia>
@@ -198,7 +199,7 @@
 	</div>
 </Story>
 
-<Story name="Trigger" asChild>
+<Story name="Trigger" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Dialog>
 			<Attachment>

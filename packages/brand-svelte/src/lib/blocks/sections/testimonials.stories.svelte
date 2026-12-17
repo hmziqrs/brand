@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import Testimonials from './testimonials.svelte'
 
-	const { Story } = defineMeta({ title: 'Sections/Testimonials', component: Testimonials, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'sections-testimonials', title: 'Sections/Site Sections/Testimonials', component: Testimonials, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">
@@ -37,10 +37,10 @@
 	<div class="mx-auto max-w-[82rem] px-6 py-12"><Testimonials title="Kind words" lede="Teams who shipped with a weekly build." {items} /></div>
 </Story>
 
-<Story name="Featured" asChild>
+<Story name="Featured" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-12"><Testimonials title="Kind words" {items} variant="featured" /></div>
 </Story>
 
-<Story name="List" asChild>
+<Story name="List" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[52rem] px-6 py-12"><Testimonials title="Kind words" {items} variant="list" /></div>
 </Story>

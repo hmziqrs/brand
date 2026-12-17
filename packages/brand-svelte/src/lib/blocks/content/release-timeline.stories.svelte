@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ReleaseTimeline from './release-timeline.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Changelog/Release timeline', component: ReleaseTimeline })
+	const { Story } = defineMeta({ id: 'content-changelog-release-timeline', title: 'Components/Blog & Changelog/Release timeline', component: ReleaseTimeline })
 </script>
 
 <script lang="ts">
@@ -15,7 +15,7 @@
 	</div>
 </Story>
 
-<Story name="Rail" asChild>
+<Story name="Rail" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-[52rem] px-6">
 		<ReleaseTimeline releases={releases} rail latest={releases[0].v} />
 	</div>

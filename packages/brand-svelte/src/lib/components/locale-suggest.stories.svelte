@@ -3,7 +3,8 @@
 	import LocaleSuggest from './locale-suggest.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Locale Suggest',
+		id: 'custom-locale-suggest',
+		title: 'Components/Navigation/Locale suggest',
 		component: LocaleSuggest,
 		parameters: { layout: 'fullscreen' },
 	})

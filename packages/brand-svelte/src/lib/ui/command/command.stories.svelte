@@ -9,7 +9,8 @@
 	import Command from './command.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Command',
+		id: 'ui-base-command',
+		title: 'Primitives/Inputs & Controls/Command menu',
 		component: Command,
 		parameters: { layout: 'centered' },
 	})

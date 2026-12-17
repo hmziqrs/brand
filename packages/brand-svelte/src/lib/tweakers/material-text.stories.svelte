@@ -3,7 +3,8 @@
 	import MaterialTextTweaker from './material-text-tweaker.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Tweakers/Material text',
+		id: 'tweakers-material-text',
+		title: 'Primitives/Tweakers/Material text tweaker',
 		component: MaterialTextTweaker,
 		parameters: { layout: 'fullscreen' },
 	})

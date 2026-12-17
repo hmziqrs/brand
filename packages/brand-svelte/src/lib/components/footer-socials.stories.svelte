@@ -3,7 +3,8 @@
 	import FooterSocials from './footer-socials.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Footer socials',
+		id: 'custom-footer-socials',
+		title: 'Sections/Footers/Footer socials',
 		component: FooterSocials,
 		parameters: { layout: 'fullscreen' },
 	})

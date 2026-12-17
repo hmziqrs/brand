@@ -3,7 +3,8 @@
 	import { Popover, PopoverContent, PopoverTrigger } from '$brand/ui/popover/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Popover',
+		id: 'ui-base-popover',
+		title: 'Primitives/Cards & Surfaces/Popover',
 		component: Popover,
 		parameters: { layout: 'centered' },
 	})

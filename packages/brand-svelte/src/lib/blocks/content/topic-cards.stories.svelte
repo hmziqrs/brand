@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import TopicCards from './topic-cards.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Blog/Topic cards', component: TopicCards, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-blog-topic-cards', title: 'Components/Blog & Changelog/Topic cards', component: TopicCards, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">
@@ -22,7 +22,7 @@
 	</div>
 </Story>
 
-<Story name="Picked" asChild>
+<Story name="Picked" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-12">
 		<TopicCards items={shelf} value="Projects" onChange={() => {}} tone={blogTone} />
 	</div>

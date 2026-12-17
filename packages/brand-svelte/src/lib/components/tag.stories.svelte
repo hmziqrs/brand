@@ -5,7 +5,8 @@
 	import Tag from './tag.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Tag',
+		id: 'custom-tag',
+		title: 'Components/Feedback/Tag',
 		component: Tag,
 		parameters: { layout: 'centered' },
 		args: { tone: 'success', marker: true },
@@ -26,7 +27,7 @@
 
 <Story name="Default" {template} />
 
-<Story name="Status" asChild>
+<Story name="Status" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap gap-2">
 		<Tag tone="success" marker>Shipped</Tag>
 		<Tag tone="warning" marker>In progress</Tag>
@@ -36,7 +37,7 @@
 	</div>
 </Story>
 
-<Story name="Colors" asChild>
+<Story name="Colors" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap gap-2">
 		{#each hues as hue (hue)}
 			<Tag tone={hue}>{hue[0].toUpperCase() + hue.slice(1)}</Tag>
@@ -44,6 +45,6 @@
 	</div>
 </Story>
 
-<Story name="As link" asChild>
+<Story name="As link" tags={['!dev', '!autodocs']} asChild>
 	<Tag tone="blue" href="#">Engineering</Tag>
 </Story>

@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import CtaPanel from './cta-panel.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/CTA panel', component: CtaPanel, parameters: { layout: 'padded' } })
+	const { Story } = defineMeta({ id: 'content-cta-panel', title: 'Sections/Site Sections/CTA panel', component: CtaPanel, parameters: { layout: 'padded' } })
 </script>
 
 <Story name="Default" asChild>

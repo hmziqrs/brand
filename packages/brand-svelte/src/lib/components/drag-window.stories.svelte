@@ -3,7 +3,7 @@
 	import DragWindow from './drag-window.svelte'
 	import MaterialWash from './material-wash.svelte'
 
-	const { Story } = defineMeta({ title: 'Custom/Drag window', component: DragWindow, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'custom-drag-window', title: 'Components/Cards & Surfaces/Drag window', component: DragWindow, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

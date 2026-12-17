@@ -18,7 +18,8 @@
 	import { Kbd } from '$brand/ui/kbd/index.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Command palette',
+		id: 'custom-command-palette',
+		title: 'Components/Navigation/Command palette',
 		component: CommandPalette,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -75,7 +76,7 @@
 	</div>
 </Story>
 
-<Story name="Dialog" asChild>
+<Story name="Dialog" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid min-h-[36rem] place-items-center">
 		<Button variant="outline" onclick={() => (open = true)} class="gap-3 text-muted-foreground">Search<span class="flex gap-1"><Kbd>⌘</Kbd><Kbd>K</Kbd></span></Button>
 		<CommandPalette {groups} bind:open {context} />

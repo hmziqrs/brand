@@ -3,7 +3,8 @@
 	import StatTile from './stat-tile.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Stat tile',
+		id: 'custom-stat-tile',
+		title: 'Components/Cards & Surfaces/Stat tile',
 		component: StatTile,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -17,7 +18,7 @@
 	</div>
 </Story>
 
-<Story name="Dot digits" asChild>
+<Story name="Dot digits" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto grid max-w-[82rem] grid-cols-2 gap-3 px-6 py-12 lg:grid-cols-4">
 		<StatTile tone="oxide" digits="dot" value="0" label="Changes to your ~/.claude" detail="Remove claude-multi and everything is as it was." class="col-span-2 sm:col-span-1" />
 		<StatTile digits="dot" value="1" label="Command per provider" detail="claude-glm, claude-ds, claude-kimi, each with its own folder." />

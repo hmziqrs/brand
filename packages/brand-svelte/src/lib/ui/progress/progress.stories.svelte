@@ -3,7 +3,8 @@
 	import Progress from './progress.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Progress',
+		id: 'ui-base-progress',
+		title: 'Primitives/Feedback/Progress',
 		component: Progress,
 		parameters: { layout: 'centered' },
 	})
@@ -13,10 +14,10 @@
 	<Progress aria-label="Progress" value={30} max={100} />
 </Story>
 
-<Story name="Indeterminate" asChild>
+<Story name="Indeterminate" tags={['!dev', '!autodocs']} asChild>
 	<Progress aria-label="Loading" max={100} />
 </Story>
 
-<Story name="Completed" asChild>
+<Story name="Completed" tags={['!dev', '!autodocs']} asChild>
 	<Progress aria-label="Progress" value={100} max={100} />
 </Story>

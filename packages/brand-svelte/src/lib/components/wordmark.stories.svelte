@@ -7,7 +7,8 @@
 	import Wordmark from './wordmark.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Logo',
+		id: 'custom-logo',
+		title: 'Primitives/Brand marks/Logo',
 		component: Wordmark,
 		args: { name: 'freeoxide' },
 		argTypes: {
@@ -34,7 +35,7 @@
 	<Wordmark name="freeoxide" class="text-title" />
 </Story>
 
-<Story name="With maker" asChild>
+<Story name="With maker" tags={['!dev', '!autodocs']} asChild>
 	<a href="/" class="flex items-baseline gap-[0.35em] text-lg">
 		<Wordmark name="freeoxide" />
 		<span class="text-[0.78em] text-muted-foreground">by hmziq</span>
@@ -59,7 +60,7 @@
 	</div>
 </Story>
 
-<Story name="Signature" asChild>
+<Story name="Signature" tags={['!dev', '!autodocs']} asChild>
 	<div class="@container max-w-3xl overflow-hidden border-t pt-12">
 		<Wordmark name="hmziq" class="{SIGNATURE_CLASS} text-[33cqw]" />
 	</div>

@@ -6,7 +6,8 @@
 	import InputOTP from './input-otp.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/InputOTP',
+		id: 'ui-base-inputotp',
+		title: 'Primitives/Inputs & Controls/Input OTP',
 		component: InputOTP,
 		parameters: { layout: 'centered' },
 	})
@@ -97,11 +98,11 @@
 	{@render otpField(REGEXP_ONLY_DIGITS_AND_CHARS)}
 </Story>
 
-<Story name="Only Numbers" asChild>
+<Story name="Only Numbers" tags={['!dev', '!autodocs']} asChild>
 	{@render otpField(REGEXP_ONLY_DIGITS)}
 </Story>
 
-<Story name="Separated Group" asChild>
+<Story name="Separated Group" tags={['!dev', '!autodocs']} asChild>
 	<InputOTP
 		maxlength={6}
 		pattern={REGEXP_ONLY_DIGITS_AND_CHARS}

@@ -11,7 +11,8 @@
 	import { Marker, MarkerContent, MarkerIcon } from './index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Marker',
+		id: 'ui-base-marker',
+		title: 'Primitives/Feedback/Marker',
 		component: MarkerRoot,
 		parameters: {
 			layout: 'centered',
@@ -64,7 +65,7 @@
 	</div>
 </Story>
 
-<Story name="Border" asChild>
+<Story name="Border" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Marker variant="border">
 			<MarkerContent>Opened implementation notes</MarkerContent>
@@ -72,7 +73,7 @@
 	</div>
 </Story>
 
-<Story name="Separator" asChild>
+<Story name="Separator" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Marker variant="separator">
 			<MarkerContent>Today</MarkerContent>
@@ -80,7 +81,7 @@
 	</div>
 </Story>
 
-<Story name="Status" asChild>
+<Story name="Status" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Marker role="status">
 			<MarkerIcon>
@@ -91,7 +92,7 @@
 	</div>
 </Story>
 
-<Story name="Shimmer" asChild>
+<Story name="Shimmer" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Marker>
 			<MarkerContent class="shimmer">Thinking...</MarkerContent>
@@ -99,7 +100,7 @@
 	</div>
 </Story>
 
-<Story name="With Icon" asChild>
+<Story name="With Icon" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Marker>
 			<MarkerIcon>
@@ -110,7 +111,7 @@
 	</div>
 </Story>
 
-<Story name="Button Marker" asChild>
+<Story name="Button Marker" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Marker>
 			{#snippet child({ props })}
@@ -125,7 +126,7 @@
 	</div>
 </Story>
 
-<Story name="Link Marker" asChild>
+<Story name="Link Marker" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Marker>
 			{#snippet child({ props })}
@@ -137,7 +138,7 @@
 	</div>
 </Story>
 
-<Story name="Timeline" asChild>
+<Story name="Timeline" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<div class="flex flex-col gap-4">
 			<Marker variant="separator">

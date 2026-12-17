@@ -3,7 +3,8 @@
 	import FitWordmark from './fit-wordmark.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Fit wordmark',
+		id: 'custom-fit-wordmark',
+		title: 'Primitives/Brand marks/Fit wordmark',
 		component: FitWordmark,
 		parameters: { layout: 'fullscreen' },
 	})

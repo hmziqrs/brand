@@ -3,7 +3,8 @@
 	import AspectRatio from './aspect-ratio.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/AspectRatio',
+		id: 'ui-base-aspectratio',
+		title: 'Primitives/Cards & Surfaces/Aspect ratio',
 		component: AspectRatio,
 		parameters: { layout: 'centered' },
 	})
@@ -25,7 +26,7 @@
 	</div>
 </Story>
 
-<Story name="Square" asChild>
+<Story name="Square" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-1/2">
 		<AspectRatio ratio={1} class="bg-muted">
 			{@render photo()}
@@ -33,7 +34,7 @@
 	</div>
 </Story>
 
-<Story name="Landscape" asChild>
+<Story name="Landscape" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-1/2">
 		<AspectRatio ratio={4 / 3} class="bg-muted">
 			{@render photo()}
@@ -41,7 +42,7 @@
 	</div>
 </Story>
 
-<Story name="Cinemascope" asChild>
+<Story name="Cinemascope" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-1/2">
 		<AspectRatio ratio={2.35 / 1} class="bg-muted">
 			{@render photo()}

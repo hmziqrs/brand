@@ -3,7 +3,8 @@
 	import AppPage from './app-page.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Shell',
+		id: 'app-shell',
+		title: 'App/Navigation/App shell',
 		component: AppPage,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -22,7 +23,7 @@
 	</div>
 </Story>
 
-<Story name="Page, narrow" asChild>
+<Story name="Page, narrow" tags={['!dev', '!autodocs']} asChild>
 	<div class="bg-background">
 		<AppPage width="narrow">
 			<AppPageHeader title="Profile" description="Your name, email and time zone." />

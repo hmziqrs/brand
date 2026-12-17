@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import AboutPage from './about-page.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/About page', component: AboutPage, parameters: { layout: 'padded' } })
+	const { Story } = defineMeta({ id: 'content-about-page', title: 'Sections/Pages/About page', component: AboutPage, parameters: { layout: 'padded' } })
 </script>
 
 <script lang="ts">

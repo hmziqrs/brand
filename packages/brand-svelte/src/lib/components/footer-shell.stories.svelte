@@ -6,7 +6,8 @@
 	import { footerColumns } from '$brand/blocks/sections/stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Footer shell',
+		id: 'custom-footer-shell',
+		title: 'Sections/Footers/Footer shell',
 		component: FooterShell,
 		parameters: { layout: 'fullscreen' },
 	})

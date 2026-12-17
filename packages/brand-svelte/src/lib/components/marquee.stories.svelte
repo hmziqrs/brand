@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import Marquee from './marquee.svelte'
 
-	const { Story } = defineMeta({ title: 'Custom/Marquee', component: Marquee, parameters: { layout: 'padded' } })
+	const { Story } = defineMeta({ id: 'custom-marquee', title: 'Components/Content & Docs/Marquee', component: Marquee, parameters: { layout: 'padded' } })
 </script>
 
 <script lang="ts">
@@ -22,6 +22,6 @@
 	<Marquee {items} />
 </Story>
 
-<Story name="Slow" asChild>
+<Story name="Slow" tags={['!dev', '!autodocs']} asChild>
 	<Marquee {items} speed={80} />
 </Story>

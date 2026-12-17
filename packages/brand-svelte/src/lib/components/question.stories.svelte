@@ -4,7 +4,8 @@
 	import Questions from './questions.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Question',
+		id: 'custom-question',
+		title: 'Components/Content & Docs/Question',
 		component: Question,
 		parameters: { layout: 'centered' },
 	})
@@ -19,7 +20,7 @@
 	</Questions>
 </Story>
 
-<Story name="Numbered" asChild>
+<Story name="Numbered" tags={['!dev', '!autodocs']} asChild>
 	<Questions>
 		{#each [
 			{ n: 1, q: 'What does it cost?', a: 'Nothing. Free and open source, MIT or Apache-2.0.' },
@@ -33,7 +34,7 @@
 	</Questions>
 </Story>
 
-<Story name="With topic" asChild>
+<Story name="With topic" tags={['!dev', '!autodocs']} asChild>
 	<Questions>
 		<Question topic="Setup">
 			{#snippet question()}How do I add another provider?{/snippet}

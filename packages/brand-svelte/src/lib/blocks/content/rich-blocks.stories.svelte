@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import RichBlocks from './rich-blocks.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Rich blocks', component: RichBlocks })
+	const { Story } = defineMeta({ id: 'content-rich-blocks', title: 'Components/Content & Docs/Rich blocks', component: RichBlocks })
 </script>
 
 <script lang="ts">

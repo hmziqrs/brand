@@ -5,7 +5,8 @@
 	import Toggle from './toggle.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Toggle',
+		id: 'ui-base-toggle',
+		title: 'Primitives/Inputs & Controls/Toggle',
 		component: Toggle,
 		parameters: { layout: 'centered' },
 	})
@@ -17,32 +18,32 @@
 	</Toggle>
 </Story>
 
-<Story name="Outline" asChild>
+<Story name="Outline" tags={['!dev', '!autodocs']} asChild>
 	<Toggle variant="outline" aria-label="Toggle italic">
 		<Italic class="lucide size-4" />
 	</Toggle>
 </Story>
 
-<Story name="With text" asChild>
+<Story name="With text" tags={['!dev', '!autodocs']} asChild>
 	<Toggle variant="outline" aria-label="Toggle italic">
 		<Italic class="lucide size-4" />
 		Italic
 	</Toggle>
 </Story>
 
-<Story name="Small" asChild>
+<Story name="Small" tags={['!dev', '!autodocs']} asChild>
 	<Toggle size="sm" aria-label="Toggle bold">
 		<Bold class="lucide size-4" />
 	</Toggle>
 </Story>
 
-<Story name="Large" asChild>
+<Story name="Large" tags={['!dev', '!autodocs']} asChild>
 	<Toggle size="lg" aria-label="Toggle bold">
 		<Bold class="lucide size-4" />
 	</Toggle>
 </Story>
 
-<Story name="Disabled" asChild>
+<Story name="Disabled" tags={['!dev', '!autodocs']} asChild>
 	<Toggle disabled aria-label="Toggle bold">
 		<Bold class="lucide size-4" />
 	</Toggle>

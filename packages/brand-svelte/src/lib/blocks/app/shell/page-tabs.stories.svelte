@@ -3,7 +3,8 @@
 	import PageTabs from './page-tabs.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Shell/Page tabs',
+		id: 'app-shell-page-tabs',
+		title: 'App/Navigation/Page tabs',
 		component: PageTabs,
 		parameters: { layout: 'padded' },
 	})
@@ -25,7 +26,7 @@
 	}))
 </script>
 
-<Story name="Tabs, links" asChild>
+<Story name="Tabs, links" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-3xl bg-background px-4 py-4">
 		<PageTabs tabs={linkTabs} />
 	</div>
@@ -37,7 +38,7 @@
 	</div>
 </Story>
 
-<Story name="Tabs, select" asChild>
+<Story name="Tabs, select" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-3xl bg-background px-4 py-4">
 		<PageTabs tabs={periods} label="Period" />
 	</div>

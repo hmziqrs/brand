@@ -3,7 +3,8 @@
 	import SettingsSection from './settings-section.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Settings',
+		id: 'app-settings',
+		title: 'App/Settings/Settings forms',
 		component: SettingsSection,
 		parameters: { layout: 'padded' },
 	})
@@ -59,7 +60,7 @@
 	</div>
 </Story>
 
-<Story name="Destructive section" asChild>
+<Story name="Destructive section" tags={['!dev', '!autodocs']} asChild>
 	<div class="bg-background">
 		<SettingsSection
 			tone="destructive"
@@ -77,7 +78,7 @@
 	</div>
 </Story>
 
-<Story name="Form, clean" asChild>
+<Story name="Form, clean" tags={['!dev', '!autodocs']} asChild>
 	<div class="bg-background">
 		<form onsubmit={(event) => event.preventDefault()} class="flex flex-col gap-8">
 			<SettingsSection title="Profile" description="How you appear in the workspace.">
@@ -90,7 +91,7 @@
 	</div>
 </Story>
 
-<Story name="Form, dirty" asChild>
+<Story name="Form, dirty" tags={['!dev', '!autodocs']} asChild>
 	<div class="bg-background">
 		<form onsubmit={(event) => event.preventDefault()} class="flex flex-col gap-8">
 			<SettingsSection title="Profile" description="How you appear in the workspace.">
@@ -103,7 +104,7 @@
 	</div>
 </Story>
 
-<Story name="Form, saving" asChild>
+<Story name="Form, saving" tags={['!dev', '!autodocs']} asChild>
 	<div class="bg-background">
 		<form onsubmit={(event) => event.preventDefault()} class="flex flex-col gap-8">
 			<SettingsSection title="Profile" description="How you appear in the workspace.">
@@ -116,7 +117,7 @@
 	</div>
 </Story>
 
-<Story name="Form, saved" asChild>
+<Story name="Form, saved" tags={['!dev', '!autodocs']} asChild>
 	<div class="bg-background">
 		<form onsubmit={(event) => event.preventDefault()} class="flex flex-col gap-8">
 			<SettingsSection title="Profile" description="How you appear in the workspace.">
@@ -129,7 +130,7 @@
 	</div>
 </Story>
 
-<Story name="Form, error" asChild>
+<Story name="Form, error" tags={['!dev', '!autodocs']} asChild>
 	<div class="bg-background">
 		<form onsubmit={(event) => event.preventDefault()} class="flex flex-col gap-8">
 			<SettingsSection title="Profile" description="How you appear in the workspace.">
@@ -147,7 +148,7 @@
 	</div>
 </Story>
 
-<Story name="Section, mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Section, mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="bg-background">
 		<SettingsSection
 			title="Profile"

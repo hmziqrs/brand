@@ -4,7 +4,8 @@
 	import { Button } from '$brand/ui/button/index.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Window chrome',
+		id: 'custom-window-chrome',
+		title: 'Components/Cards & Surfaces/Window chrome',
 		component: WindowChrome,
 		parameters: { layout: 'padded' },
 	})

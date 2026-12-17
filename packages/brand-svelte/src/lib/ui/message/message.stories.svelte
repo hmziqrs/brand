@@ -33,7 +33,8 @@
 	} from './index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Message',
+		id: 'ui-base-message',
+		title: 'Primitives/Chat & Messages/Message',
 		component: MessageRoot,
 		parameters: {
 			layout: 'centered',
@@ -102,7 +103,7 @@
 	</div>
 </Story>
 
-<Story name="Aligned End" asChild>
+<Story name="Aligned End" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Message align="end">
 			<MessageContent>
@@ -114,7 +115,7 @@
 	</div>
 </Story>
 
-<Story name="With Avatar" asChild>
+<Story name="With Avatar" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Message>
 			{@render avatarSlot()}
@@ -129,7 +130,7 @@
 	</div>
 </Story>
 
-<Story name="Group" asChild>
+<Story name="Group" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<MessageGroup>
 			<Message>
@@ -154,7 +155,7 @@
 	</div>
 </Story>
 
-<Story name="Header" asChild>
+<Story name="Header" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Message>
 			{@render avatarSlot()}
@@ -168,7 +169,7 @@
 	</div>
 </Story>
 
-<Story name="Footer" asChild>
+<Story name="Footer" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Message align="end">
 			<MessageContent>
@@ -181,7 +182,7 @@
 	</div>
 </Story>
 
-<Story name="Actions" asChild>
+<Story name="Actions" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Message>
 			<MessageContent>
@@ -203,7 +204,7 @@
 	</div>
 </Story>
 
-<Story name="With Attachment" asChild>
+<Story name="With Attachment" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Message>
 			{@render avatarSlot()}
@@ -232,7 +233,7 @@
 	</div>
 </Story>
 
-<Story name="With Status" asChild>
+<Story name="With Status" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Message>
 			<MessageContent>

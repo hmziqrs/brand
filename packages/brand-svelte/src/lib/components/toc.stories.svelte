@@ -10,7 +10,8 @@
 	]
 
 	const { Story } = defineMeta({
-		title: 'Custom/Toc',
+		id: 'custom-toc',
+		title: 'Components/Navigation/Toc',
 		component: Toc,
 		parameters: { layout: 'centered' },
 	})
@@ -20,6 +21,6 @@
 	<Toc {items} current="quick-start" />
 </Story>
 
-<Story name="Numbered" asChild>
+<Story name="Numbered" tags={['!dev', '!autodocs']} asChild>
 	<Toc {items} current="queries" numbered />
 </Story>

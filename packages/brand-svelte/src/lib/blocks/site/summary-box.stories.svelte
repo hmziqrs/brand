@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import SummaryBox from './summary-box.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Summary box', component: SummaryBox })
+	const { Story } = defineMeta({ id: 'content-summary-box', title: 'Components/Content & Docs/Summary box', component: SummaryBox })
 </script>
 
 <Story name="Default" asChild>

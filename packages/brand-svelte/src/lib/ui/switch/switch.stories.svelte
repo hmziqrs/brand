@@ -4,7 +4,8 @@
 	import Switch from './switch.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Switch',
+		id: 'ui-base-switch',
+		title: 'Primitives/Inputs & Controls/Switch',
 		component: Switch,
 		parameters: { layout: 'centered' },
 	})
@@ -37,7 +38,7 @@
 	{@render field('default-switch')}
 </Story>
 
-<Story name="Disabled" asChild>
+<Story name="Disabled" tags={['!dev', '!autodocs']} asChild>
 	{@render field('disabled-switch', true)}
 </Story>
 

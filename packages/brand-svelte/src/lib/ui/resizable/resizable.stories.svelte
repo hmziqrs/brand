@@ -5,7 +5,8 @@
 	import { Pane as ResizablePane } from 'paneforge'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/ResizablePanelGroup',
+		id: 'ui-base-resizablepanelgroup',
+		title: 'Primitives/Cards & Surfaces/Resizable panel group',
 		component: ResizablePaneGroup,
 		parameters: { layout: 'centered' },
 	})

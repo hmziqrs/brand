@@ -3,7 +3,8 @@
 	import { Avatar, AvatarFallback, AvatarImage } from '$brand/ui/avatar/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Avatar',
+		id: 'ui-base-avatar',
+		title: 'Primitives/Cards & Surfaces/Avatar',
 		component: Avatar,
 		parameters: { layout: 'centered' },
 	})

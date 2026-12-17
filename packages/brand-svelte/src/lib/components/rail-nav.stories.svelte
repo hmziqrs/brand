@@ -10,7 +10,8 @@
 	]
 
 	const { Story } = defineMeta({
-		title: 'Custom/Rail nav',
+		id: 'custom-rail-nav',
+		title: 'Components/Navigation/Rail nav',
 		component: RailNav,
 		parameters: { layout: 'centered' },
 	})
@@ -20,6 +21,6 @@
 	<RailNav {items} current="quick-start" />
 </Story>
 
-<Story name="Numbered" asChild>
+<Story name="Numbered" tags={['!dev', '!autodocs']} asChild>
 	<RailNav {items} current="queries" numbered />
 </Story>

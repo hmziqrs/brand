@@ -3,7 +3,8 @@
 	import FirebaseAnalytics from './firebase-analytics.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Firebase analytics',
+		id: 'custom-firebase-analytics',
+		title: 'Components/Site setup/Analytics',
 		component: FirebaseAnalytics,
 		parameters: { layout: 'centered' },
 	})
@@ -23,7 +24,7 @@
 	</div>
 </Story>
 
-<Story name="Consent" asChild>
+<Story name="Consent" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-col gap-2">
 		<p class="text-sm text-muted-foreground">With consent enabled, the SDK waits until analytics consent is granted.</p>
 		<FirebaseAnalytics config={fictional} enabled={false} consent />

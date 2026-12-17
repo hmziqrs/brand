@@ -57,10 +57,10 @@
 		</ul>
 	{/if}
 	{#if provider.pricing}
-		<p class="text-sm text-muted-foreground"><span>{pricingLabel}: </span><span class="text-foreground">{provider.pricing}</span></p>
+		<p class="flex flex-wrap gap-x-1 text-sm text-muted-foreground"><span>{pricingLabel}:</span><span class="text-foreground">{provider.pricing}</span></p>
 	{/if}
 	{#if provider.apiKeyEnv}
-		<p class="text-sm text-muted-foreground"><span>{apiKeyLabel}: </span><span class="font-mono text-foreground" dir="ltr">{provider.apiKeyEnv}</span></p>
+		<p class="flex flex-wrap gap-x-1 text-sm text-muted-foreground"><span>{apiKeyLabel}:</span><span class="font-mono text-foreground" dir="ltr">{provider.apiKeyEnv}</span></p>
 	{/if}
 	{#if provider.notes && provider.notes.length > 0}
 		<div class="flex flex-col gap-2">

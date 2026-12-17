@@ -4,7 +4,8 @@
 	import { footerColumns } from '$brand/blocks/sections/stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Footer columns',
+		id: 'custom-footer-columns',
+		title: 'Sections/Footers/Footer columns',
 		component: FooterColumns,
 		parameters: { layout: 'fullscreen' },
 	})

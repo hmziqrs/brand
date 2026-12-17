@@ -32,10 +32,10 @@
 
 	<div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)} {...rest}>
 		{#if bar}
-			<div class="flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4">
+			<div class={cn("flex min-h-10 items-center justify-between gap-4 border-b py-1 pe-1", files ? "ps-1" : "ps-4")}>
 				<div class="flex min-w-0 items-center gap-3">
 					{#if files}
-						<div role="tablist" aria-label={versionsLabel} class="-ms-2 flex gap-1">
+						<div role="tablist" aria-label={versionsLabel} class="flex gap-1">
 							{#each files as f, i (i)}
 								<button
 									type="button"
@@ -45,7 +45,7 @@
 									aria-selected={i === index}
 									aria-controls={`${id}-panel`}
 									onclick={() => (index = i)}
-									class="h-7 rounded-card-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+									class="h-8 rounded-overlay-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
 								>
 									{f.label}
 								</button>
@@ -58,7 +58,7 @@
 						<span class={chip}>{current.lang}</span>
 					{/if}
 				</div>
-				{#if copy}<CopyButton text={current.code} class="rounded-card-inner" />{/if}
+				{#if copy}<CopyButton text={current.code} class="rounded-overlay-inner" />{/if}
 			</div>
 		{/if}
 	{#if copy && !bar}

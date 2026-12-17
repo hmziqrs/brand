@@ -1,19 +1,15 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
-	import { onMount } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
-	import type { DocsMenuGroup, DocsMenuLink } from "@hmziqrs/brand-core/docs-reference";
+	import type { DocsMenuLink } from "@hmziqrs/brand-core/docs-reference";
 	import type { DocsSidebarProps } from "@hmziqrs/brand-core/props";
 	import { brandkit_kit_contact_opens_new_tab } from "$paraglide/messages/brandkit_kit_contact_opens_new_tab.js";
 	import { brandkit_kit_docs_collapse_group } from "$paraglide/messages/brandkit_kit_docs_collapse_group.js";
 	import { brandkit_kit_docs_expand_group } from "$paraglide/messages/brandkit_kit_docs_expand_group.js";
 	import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
-	import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
-	import X from "@lucide/svelte/icons/x";
 	import { cn } from "$brand/brand-utils.js";
-	import * as Sidebar from "$brand/ui/sidebar/index.js";
-	import { useSidebar } from "$brand/ui/sidebar/index.js";
+	import Tag from "$brand/components/tag.svelte";
 
 	let {
 		menu,
@@ -21,236 +17,163 @@
 		hrefForSlug,
 		homeHref: _homeHref,
 		versions: _versions,
-		persistenceKey,
+		persistenceKey: _persistenceKey,
 		labels,
-		class: className, ...rest
+		class: className,
+		...rest
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> & DocsSidebarProps & { class?: string } = $props();
 
 	const labelText = $derived(labels?.label ?? brandkit_kit_docs_menu());
-	const closeText = $derived(brandkit_kit_sheet_close());
 	const externalText = $derived(labels?.external ?? brandkit_kit_contact_opens_new_tab());
-	const expandGroup = (name: string) => labels?.expandGroup?.(name) ?? brandkit_kit_docs_expand_group({ name });
-	const collapseGroup = (name: string) => labels?.collapseGroup?.(name) ?? brandkit_kit_docs_collapse_group({ name });
-	const storageKey = $derived("brand:docs-groups:" + (persistenceKey ?? "docs"));
-
-	const sidebarCtx: ReturnType<typeof useSidebar> | undefined = useSidebar();
-	let openState = $state<Record<string, boolean>>({});
+	const expandText = (name: string) => labels?.expandGroup?.(name) ?? brandkit_kit_docs_expand_group({ name });
+	const collapseText = (name: string) => labels?.collapseGroup?.(name) ?? brandkit_kit_docs_collapse_group({ name });
 	let root = $state<HTMLElement>();
+	let toggled = $state<Record<string, boolean>>({});
+	let marker = $state<{ x: number; y: number; height: number }>();
+	let glide = $state(false);
 
-	const slugify = (value: string) =>
-		value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "group";
 	const linkKey = (link: DocsMenuLink) => link.key ?? link.slug ?? link.href ?? link.title;
 	const containsCurrent = (link: DocsMenuLink): boolean =>
 		link.slug === currentSlug || (link.children?.some(containsCurrent) ?? false);
-	const groupContainsCurrent = (group: DocsMenuGroup) => group.pages.some(containsCurrent);
-	const isOpen = (key: string) => openState[key] ?? true;
+	const isOpen = (id: string, link: DocsMenuLink) => toggled[id] ?? containsCurrent(link);
+	const linkHref = (link: DocsMenuLink) => (link.slug ? hrefForSlug(link.slug) : link.href);
+	const itemClass = (link: DocsMenuLink) =>
+		cn(
+			"-ms-px flex items-center gap-3 border-s border-transparent py-2 ps-4 text-muted-foreground no-underline transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current]:border-primary aria-[current]:text-foreground motion-reduce:transition-none min-w-0 flex-1 text-start",
+			containsCurrent(link) && "text-foreground",
+		);
+	const toggleClass =
+		"group/toggle inline-flex size-6 shrink-0 items-center justify-center rounded-control text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none";
+	const chevronClass = "lucide size-4 shrink-0 group-aria-expanded/toggle:rotate-180";
 
-	function save() {
-		try {
-			localStorage.setItem(storageKey, JSON.stringify(openState));
-		} catch {}
-	}
-
-	function toggle(key: string) {
-		openState = { ...openState, [key]: !isOpen(key) };
-		save();
-	}
-
-	function linkHref(link: DocsMenuLink) {
-		return link.slug ? hrefForSlug(link.slug) : link.href;
-	}
-
-	function closeMobile() {
-		if (sidebarCtx) sidebarCtx.setOpenMobile(false);
-	}
-
-	function forcedKeys(): string[] {
-		return menu.flatMap((group) => {
-			const keys: string[] = [];
-			if (group.group && groupContainsCurrent(group)) keys.push("g:" + group.group);
-			for (const link of group.pages) {
-				if (link.children?.length && containsCurrent(link)) keys.push("p:" + linkKey(link));
-			}
-			return keys;
-		});
-	}
-
-	onMount(() => {
-		try {
-			const raw = localStorage.getItem(storageKey);
-			if (raw) openState = { ...JSON.parse(raw) };
-		} catch {}
-		let changed = false;
-		for (const key of forcedKeys()) {
-			if (openState[key] !== true) {
-				openState[key] = true;
-				changed = true;
-			}
+	function place() {
+		const nav = root;
+		const link = nav?.querySelector<HTMLElement>('a[aria-current="page"]');
+		if (!nav || !link?.offsetParent) {
+			marker = undefined;
+			return;
 		}
-		if (changed) save();
-		const active = root?.querySelector<HTMLElement>('[aria-current="page"]');
-		active?.scrollIntoView({
-			block: "nearest",
-			behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-		});
+		const box = nav.getBoundingClientRect();
+		const at = link.getBoundingClientRect();
+		const rtl = getComputedStyle(nav).direction === "rtl";
+		marker = { x: rtl ? at.right - box.right : at.left - box.left, y: at.top - box.top, height: at.height };
+	}
+
+	$effect(() => {
+		const nav = root;
+		if (!nav) return;
+		const watch = new ResizeObserver(place);
+		watch.observe(nav);
+		const frame = requestAnimationFrame(() => (glide = true));
+		nav.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+		return () => {
+			watch.disconnect();
+			cancelAnimationFrame(frame);
+		};
+	});
+
+	$effect(() => {
+		void currentSlug;
+		place();
 	});
 </script>
 
-{#snippet item(link: DocsMenuLink, prefix: string)}
-	{@const active = link.slug === currentSlug}
-	{@const external = !link.slug && !!link.href}
-	{@const href = linkHref(link)}
-	{@const pkey = "p:" + linkKey(link)}
-	{@const parentOpen = isOpen(pkey)}
-	{@const subId = prefix + "-sub-" + slugify(linkKey(link))}
-	<Sidebar.MenuItem>
-		{#if href}
-			<Sidebar.MenuButton
-				isActive={active}
-				aria-current={active ? "page" : undefined}
-				data-docs-link
-				onclick={closeMobile}
-			>
-				{#snippet child({ props })}
-					<a {...props} {href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
-						<span class="truncate">{link.title}</span>
-						{#if external}
-							<span class="ms-auto inline-flex shrink-0 items-center gap-1">
-								<ArrowUpRight class="lucide" aria-hidden="true" />
-								<span class="sr-only">{externalText}</span>
-							</span>
-						{/if}
-					</a>
-				{/snippet}
-			</Sidebar.MenuButton>
-		{:else}
-			<Sidebar.MenuButton
-				isActive={active}
-				aria-current={active ? "page" : undefined}
-				data-docs-link
-				onclick={closeMobile}
-			>
-				<span class="truncate">{link.title}</span>
-			</Sidebar.MenuButton>
-		{/if}
-		{#if link.badge}<Sidebar.MenuBadge>{link.badge}</Sidebar.MenuBadge>{/if}
-		{#if link.children?.length}
-			<Sidebar.MenuAction
-				data-variant="ghost"
-				aria-expanded={parentOpen}
-				aria-controls={subId}
-				aria-label={(parentOpen ? collapseGroup : expandGroup)(link.title)}
-				data-open={parentOpen ? "" : undefined}
-				onclick={() => toggle(pkey)}
-			>
-				<ChevronDown class={cn("lucide transition-transform motion-reduce:transition-none", parentOpen && "rotate-180")} aria-hidden="true" />
-			</Sidebar.MenuAction>
-			<Sidebar.MenuSub id={subId} hidden={!parentOpen}>
-				{#each link.children as child (linkKey(child))}
-					{@const childActive = child.slug === currentSlug}
-					{@const childExternal = !child.slug && !!child.href}
-					<Sidebar.MenuSubItem>
-						<Sidebar.MenuSubButton
-							href={linkHref(child)}
-							isActive={childActive}
-							aria-current={childActive ? "page" : undefined}
-							target={childExternal ? "_blank" : undefined}
-							rel={childExternal ? "noopener noreferrer" : undefined}
-							onclick={closeMobile}
-						>
-							<span class="truncate">{child.title}</span>
-							{#if childExternal}
-								<span class="inline-flex shrink-0 items-center">
-									<ArrowUpRight class="lucide" aria-hidden="true" />
-									<span class="sr-only">{externalText}</span>
-								</span>
-							{/if}
-							{#if child.badge}<span class="ms-auto shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{child.badge}</span>{/if}
-						</Sidebar.MenuSubButton>
-					</Sidebar.MenuSubItem>
-				{/each}
-			</Sidebar.MenuSub>
-		{/if}
-	</Sidebar.MenuItem>
+{#snippet label(link: DocsMenuLink, external: boolean)}
+	<span class="truncate">{link.title}</span>
+	{#if link.badge}<Tag>{link.badge}</Tag>{/if}
+	{#if external}
+		<ArrowUpRight class="lucide size-4 shrink-0 opacity-70" aria-hidden="true" />
+		<span class="sr-only">{externalText}</span>
+	{/if}
 {/snippet}
 
-{#snippet menuContent(prefix: string)}
-	<div class="no-scrollbar gap-2 flex min-h-0 flex-1 flex-col overflow-auto group-data-[collapsible=icon]:overflow-hidden">
-		{#if prefix === "m"}
-			<div class="flex items-center justify-end p-2">
+{#snippet row(link: DocsMenuLink, id: string, nestable: boolean)}
+	{@const active = link.slug === currentSlug}
+	{@const external = !link.slug && Boolean(link.href)}
+	{@const href = linkHref(link)}
+	{@const nested = nestable && Boolean(link.children?.length)}
+	{@const open = isOpen(id, link)}
+	<div class="flex items-center gap-2">
+		{#if href}
+			<a
+				{href}
+				aria-current={active ? "page" : undefined}
+				target={external ? "_blank" : undefined}
+				rel={external ? "noopener noreferrer" : undefined}
+				class={itemClass(link)}
+			>
+				{@render label(link, external)}
+			</a>
+			{#if nested}
 				<button
 					type="button"
-					aria-label={closeText}
-					onclick={closeMobile}
-					class="inline-flex size-8 items-center justify-center rounded-control outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+					data-docs-toggle
+					aria-expanded={open}
+					aria-controls={id}
+					aria-label={(open ? collapseText : expandText)(link.title)}
+					data-expand-label={expandText(link.title)}
+					data-collapse-label={collapseText(link.title)}
+					onclick={() => (toggled[id] = !open)}
+					class={toggleClass}
 				>
-					<X class="lucide" aria-hidden="true" />
+					<ChevronDown class={chevronClass} aria-hidden="true" />
 				</button>
-			</div>
+			{/if}
+		{:else if nested}
+			<button
+				type="button"
+				data-docs-toggle
+				aria-expanded={open}
+				aria-controls={id}
+				onclick={() => (toggled[id] = !open)}
+				class={cn("group/toggle", itemClass(link))}
+			>
+				{@render label(link, false)}
+				<ChevronDown class={cn(chevronClass, "ms-auto")} aria-hidden="true" />
+			</button>
+		{:else}
+			<span class={itemClass(link)}>{@render label(link, false)}</span>
 		{/if}
-		{#each menu as group, gi (gi)}
-			{@const gname = group.group}
-			{@const gkey = "g:" + (gname ?? slugify(group.pages[0]?.title ?? "root"))}
-			{@const groupOpen = !gname || isOpen(gkey)}
-			{@const controls = prefix + "-group-" + slugify(gname ?? group.pages[0]?.title ?? "root")}
-			<Sidebar.Group>
-				{#if gname}
-					{#if group.pages.length}
-						<button
-							type="button"
-							aria-expanded={groupOpen}
-							aria-controls={controls}
-							aria-label={(groupOpen ? collapseGroup : expandGroup)(gname)}
-							data-open={groupOpen ? "" : undefined}
-							onclick={() => toggle(gkey)}
-							class="flex h-8 w-full shrink-0 items-center gap-2 rounded-control px-2 text-start text-xs font-medium text-sidebar-foreground/70 outline-hidden transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring motion-reduce:transition-none"
-						>
-							<span class="truncate">{gname}</span>
-							{#if group.badge}<span class="shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{group.badge}</span>{/if}
-							<ChevronDown class={cn("lucide ms-auto shrink-0 transition-transform motion-reduce:transition-none", groupOpen && "rotate-180")} aria-hidden="true" />
-						</button>
-					{:else}
-						<Sidebar.GroupLabel>
-							<span class="truncate">{gname}</span>
-							{#if group.badge}<span class="ms-auto shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{group.badge}</span>{/if}
-						</Sidebar.GroupLabel>
-					{/if}
-				{/if}
-				<div id={controls} hidden={!groupOpen}>
-					<Sidebar.GroupContent>
-						<Sidebar.Menu>
-							{#each group.pages as link (linkKey(link))}
-								{@render item(link, prefix)}
-							{/each}
-						</Sidebar.Menu>
-					</Sidebar.GroupContent>
-				</div>
-			</Sidebar.Group>
-		{/each}
 	</div>
+	{#if nested}
+		<ul {id} hidden={!open} class="ms-4 flex flex-col border-s">
+			{#each link.children ?? [] as child, ci (linkKey(child))}
+				<li>{@render row(child, id + "-" + ci, false)}</li>
+			{/each}
+		</ul>
+	{/if}
 {/snippet}
 
-{#snippet sidebarNav()}
-	<nav bind:this={root} {...rest} aria-label={labelText} data-slot="docs-sidebar" data-pagefind-ignore class={cn("text-sidebar-foreground", className)}>
-		<div class="hidden h-full md:block">
-			<Sidebar.Root collapsible="none" class="h-full" data-slot="sidebar">
-				{@render menuContent("d")}
-			</Sidebar.Root>
+<nav
+	bind:this={root}
+	{...rest}
+	aria-label={labelText}
+	data-slot="docs-sidebar"
+	data-pagefind-ignore
+	class={cn("relative flex flex-col gap-6 text-sm", className)}
+>
+	{#each menu as group, gi (gi)}
+		<div data-docs-group class="flex flex-col gap-2">
+			{#if group.group}
+				<h2 class="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+					<span class="truncate">{group.group}</span>
+					{#if group.badge}<Tag>{group.badge}</Tag>{/if}
+				</h2>
+			{/if}
+			<ul class="flex flex-col border-s">
+				{#each group.pages as link, pi (linkKey(link))}
+					<li>{@render row(link, "docs-nav-" + gi + "-" + pi, true)}</li>
+				{/each}
+			</ul>
 		</div>
-		{#if sidebarCtx}
-			<div class="md:hidden">
-				<Sidebar.Root collapsible="offcanvas">
-					{@render menuContent("m")}
-				</Sidebar.Root>
-			</div>
-		{/if}
-	</nav>
-{/snippet}
-
-{#if sidebarCtx}
-	{@render sidebarNav()}
-{:else}
-	<Sidebar.Provider class="contents" style="--sidebar-width: 16rem" persistenceKey={persistenceKey} data-slot="docs-sidebar-provider">
-		{@render sidebarNav()}
-	</Sidebar.Provider>
-{/if}
+	{/each}
+	<span
+		aria-hidden="true"
+		data-docs-marker
+		data-placed={marker ? "" : undefined}
+		data-glide={glide ? "" : undefined}
+		class="pointer-events-none absolute top-0 start-0 w-px bg-primary opacity-0 data-placed:opacity-100 data-glide:transition-[transform,height,opacity] data-glide:duration-300 data-glide:ease-out motion-reduce:transition-none"
+		style:transform={marker ? `translate(${marker.x}px, ${marker.y}px)` : undefined}
+		style:height={marker ? `${marker.height}px` : undefined}
+	></span>
+</nav>

@@ -1,9 +1,13 @@
+import schema from "../packages/brand-roster/pieces.schema.json";
 import { readFileSync } from "node:fs";
 
 export const NOT_YET = "not yet";
 const ALLOWED_KEYS = new Set([
   "name",
   "group",
+  "job",
+  "visual",
+  "sharedJobReason",
   "svelte",
   "astro",
   "svelteFile",
@@ -25,6 +29,9 @@ export type Group = "brand" | "site" | "content" | "app";
 export type Piece = {
   name: string;
   group: Group;
+  job: string;
+  visual: string;
+  sharedJobReason?: string;
   svelte: string | null;
   astro: string;
   svelteFile: string;
@@ -80,12 +87,52 @@ function isPendingSvelteValid(piece: Piece): boolean {
 
 function parseRequiredFields(
   raw: Record<string, unknown>,
-): Omit<Piece, "astroFile" | "pending" | "decision" | "pattern" | "props"> | null {
+): Omit<
+  Piece,
+  "job" | "visual" | "sharedJobReason" | "astroFile" | "pending" | "decision" | "pattern" | "props"
+> | null {
   const { name, group, svelte, astro, svelteFile, svelteItem, astroItem } = raw;
   if (!isNonEmpty(name) || !isGroup(group) || !isSvelteStory(svelte)) return null;
   if (!matchOrNotYet(astro, RE_ANCHOR) || !matchOrNotYet(svelteFile, RE_SVELTE)) return null;
   if (!matchOrNotYet(svelteItem, RE_ANCHOR) || !matchOrNotYet(astroItem, RE_ANCHOR)) return null;
   return { name, group, svelte, astro, svelteFile, svelteItem, astroItem };
+}
+
+const { job: jobSchema, visual: visualSchema } = schema.$defs.piece.properties;
+const jobs = new Set(jobSchema.enum);
+const singleLine = (v: unknown): v is string => isNonEmpty(v) && v === v.trim() && !/[\r\n\u2028\u2029]/.test(v);
+
+function parseCatalogFields(raw: Record<string, unknown>, label: string, problems: string[]) {
+  const { job, visual, sharedJobReason } = raw;
+  if (!isNonEmpty(job) || !jobs.has(job)) {
+    problems.push(`${label}: job must be a member of the pieces.schema.json enum`);
+    return null;
+  }
+  if (!singleLine(visual) || [...visual].length > visualSchema.maxLength) {
+    problems.push(`${label}: visual must be one trimmed line of 1–${visualSchema.maxLength} characters`);
+    return null;
+  }
+  if (!opt(sharedJobReason, singleLine)) {
+    problems.push(`${label}: sharedJobReason must be one nonblank, trimmed line`);
+    return null;
+  }
+  return { job, visual, sharedJobReason };
+}
+
+function checkSharedJobs(pieces: Piece[], problems: string[]): void {
+  const byJob = new Map<string, Piece[]>();
+  for (const piece of pieces) {
+    const group = byJob.get(piece.job) ?? [];
+    group.push(piece);
+    byJob.set(piece.job, group);
+  }
+  for (const [job, members] of byJob) {
+    if (members.length < 2) continue;
+    const missing = members.filter((piece) => !piece.sharedJobReason);
+    if (missing.length === 0) continue;
+    const names = members.map((piece) => piece.name).join(", ");
+    problems.push(`Shared job "${job}" (${names}): add sharedJobReason for ${missing.map((p) => p.name).join(", ")}`);
+  }
 }
 
 function parsePiece(raw: unknown, index: number, problems: string[]): Piece | null {
@@ -102,7 +149,9 @@ function parsePiece(raw: unknown, index: number, problems: string[]): Piece | nu
   }
   const optional = parseOptionalFields(raw, label, problems);
   if (optional === null) return null;
-  const piece: Piece = { ...req, ...optional };
+  const catalog = parseCatalogFields(raw, label, problems);
+  if (catalog === null) return null;
+  const piece: Piece = { ...req, ...optional, ...catalog };
   if (!isPendingSvelteValid(piece)) {
     problems.push(`${label}: pending "svelte" requires astroFile and "not yet" for every Svelte field`);
     return null;
@@ -116,5 +165,7 @@ export function loadRoster(path: string, problems: string[]): Piece[] {
     problems.push("pieces.json: missing non-empty pieces array");
     return [];
   }
-  return parsed.pieces.map((raw, i) => parsePiece(raw, i, problems)).filter((p): p is Piece => p !== null);
+  const pieces = parsed.pieces.map((raw, i) => parsePiece(raw, i, problems)).filter((p): p is Piece => p !== null);
+  checkSharedJobs(pieces, problems);
+  return pieces;
 }

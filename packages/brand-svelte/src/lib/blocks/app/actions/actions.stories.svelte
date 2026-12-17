@@ -3,7 +3,8 @@
 	import ConfirmAction from './confirm-action.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Actions',
+		id: 'app-actions',
+		title: 'App/Feedback/Actions',
 		component: ConfirmAction,
 		parameters: { layout: 'padded' },
 	})
@@ -141,7 +142,7 @@
 	</div>
 </Story>
 
-<Story name="Confirm, default" play={openSignOut} asChild>
+<Story name="Confirm, default" tags={['!dev', '!autodocs']} play={openSignOut} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">
 		<ConfirmAction
 			trigger={signOutTrigger}
@@ -155,7 +156,7 @@
 	</div>
 </Story>
 
-<Story name="Confirm, type to confirm" play={openDelete} asChild>
+<Story name="Confirm, type to confirm" tags={['!dev', '!autodocs']} play={openDelete} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">
 		<ConfirmAction
 			trigger={deleteTrigger}
@@ -169,7 +170,7 @@
 	</div>
 </Story>
 
-<Story name="Confirm, typed" play={openTyped} asChild>
+<Story name="Confirm, typed" tags={['!dev', '!autodocs']} play={openTyped} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">
 		<ConfirmAction
 			trigger={deleteTrigger}
@@ -182,7 +183,7 @@
 	</div>
 </Story>
 
-<Story name="Confirm, pending" play={runRemove} asChild>
+<Story name="Confirm, pending" tags={['!dev', '!autodocs']} play={runRemove} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">
 		<ConfirmAction
 			trigger={removeTrigger}
@@ -194,7 +195,7 @@
 	</div>
 </Story>
 
-<Story name="Confirm, error" play={runDelete} asChild>
+<Story name="Confirm, error" tags={['!dev', '!autodocs']} play={runDelete} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">
 		<ConfirmAction
 			trigger={deleteTrigger}
@@ -207,7 +208,7 @@
 </Story>
 
 <Story
-	name="Confirm, mobile"
+	name="Confirm, mobile" tags={['!dev', '!autodocs']}
 	play={openRemove}
 	parameters={{ viewport: { defaultViewport: 'phone360' } }}
 	asChild
@@ -241,7 +242,7 @@
 	</div>
 </Story>
 
-<Story name="Record sheet, dirty" play={openDirty} asChild>
+<Story name="Record sheet, dirty" tags={['!dev', '!autodocs']} play={openDirty} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">
 		<RecordSheet
 			bind:open={dirtyOpen}
@@ -258,7 +259,7 @@
 	</div>
 </Story>
 
-<Story name="Record sheet, pending" play={openSheet} asChild>
+<Story name="Record sheet, pending" tags={['!dev', '!autodocs']} play={openSheet} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">
 		<RecordSheet
 			bind:open={pendingOpen}
@@ -275,7 +276,7 @@
 	</div>
 </Story>
 
-<Story name="Record sheet, error" play={openSheet} asChild>
+<Story name="Record sheet, error" tags={['!dev', '!autodocs']} play={openSheet} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">
 		<RecordSheet
 			bind:open={errorOpen}
@@ -294,7 +295,7 @@
 </Story>
 
 <Story
-	name="Record sheet, mobile"
+	name="Record sheet, mobile" tags={['!dev', '!autodocs']}
 	play={openSheet}
 	parameters={{ viewport: { defaultViewport: 'phone360' } }}
 	asChild

@@ -3,7 +3,8 @@
 	import StatusRing from './status-ring.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Status ring',
+		id: 'custom-status-ring',
+		title: 'Components/Feedback/Status ring',
 		component: StatusRing,
 		parameters: { layout: 'centered' },
 	})

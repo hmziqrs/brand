@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import NotFoundPage from './not-found-page.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Not found page', component: NotFoundPage, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-not-found-page', title: 'Sections/Pages/Not found page', component: NotFoundPage, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

@@ -3,7 +3,7 @@
 	import PricingCard from './pricing-card.svelte'
 	import Segmented from '$brand/components/segmented.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/Pricing/Pricing card', component: PricingCard })
+	const { Story } = defineMeta({ id: 'site-pricing-pricing-card', title: 'Sections/Pricing/Pricing card', component: PricingCard })
 </script>
 
 <script lang="ts">

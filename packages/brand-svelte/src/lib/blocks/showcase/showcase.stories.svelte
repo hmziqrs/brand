@@ -4,7 +4,8 @@
 	import { hash, rng } from '@hmziqrs/brand-core/motion/rings'
 
 	const { Story } = defineMeta({
-		title: 'Showcase/Product visuals',
+		id: 'showcase-product-visuals',
+		title: 'Sections/Site Sections/Product visuals',
 		parameters: { layout: 'padded' },
 	})
 

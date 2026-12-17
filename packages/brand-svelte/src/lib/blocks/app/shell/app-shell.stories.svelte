@@ -3,7 +3,8 @@
 	import AppShell from './app-shell.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Shell',
+		id: 'app-shell',
+		title: 'App/Navigation/App shell',
 		component: AppShell,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -102,13 +103,13 @@
 	</AppShell>
 </Story>
 
-<Story name="Collapsed" asChild>
+<Story name="Collapsed" tags={['!dev', '!autodocs']} asChild>
 	<AppShell {nav} currentPath="/app/members" open={false} {brand} {account} {topbar}>
 		{@render page('Members', 'People who can see this workspace.')}
 	</AppShell>
 </Story>
 
-<Story name="Nested active item" asChild>
+<Story name="Nested active item" tags={['!dev', '!autodocs']} asChild>
 	<AppShell nav={nestedNav} currentPath="/app/members/invites" {brand} {account} {topbar}>
 		{@render page('Invites', 'People asked to join the workspace.', [
 			{ label: 'Members', href: '/app/members' },
@@ -117,14 +118,14 @@
 	</AppShell>
 </Story>
 
-<Story name="Top layout" asChild>
+<Story name="Top layout" tags={['!dev', '!autodocs']} asChild>
 	<AppShell {nav} currentPath="/app/overview" layout="top" {brand} {account} {topbar}>
 		{@render page('Overview', 'What happened in the workspace lately.')}
 	</AppShell>
 </Story>
 
 <Story
-	name="Mobile, sheet open"
+	name="Mobile, sheet open" tags={['!dev', '!autodocs']}
 	parameters={{ viewport: { defaultViewport: 'phone360' } }}
 	play={openMobileSheet}
 	asChild

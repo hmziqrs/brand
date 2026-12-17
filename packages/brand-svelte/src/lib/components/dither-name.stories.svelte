@@ -3,7 +3,8 @@
 	import DitherName from './dither-name.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Dither name',
+		id: 'custom-dither-name',
+		title: 'Primitives/Brand marks/Dither name',
 		component: DitherName,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -13,6 +14,6 @@
 	<div class="mx-auto max-w-[82rem] px-6 py-16"><DitherName name="example" animate /></div>
 </Story>
 
-<Story name="Still" asChild>
+<Story name="Still" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-16"><DitherName name="example" /></div>
 </Story>

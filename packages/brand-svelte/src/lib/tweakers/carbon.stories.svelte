@@ -3,7 +3,8 @@
 	import CarbonTweaker from './carbon-tweaker.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Tweakers/Carbon twill',
+		id: 'tweakers-carbon-twill',
+		title: 'Primitives/Tweakers/Carbon twill',
 		component: CarbonTweaker,
 		parameters: { layout: 'fullscreen' },
 	})

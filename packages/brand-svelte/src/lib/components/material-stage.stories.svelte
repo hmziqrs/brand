@@ -12,13 +12,14 @@
 	] as const
 
 	const { Story } = defineMeta({
-		title: 'Custom/Material stage',
+		id: 'custom-material-stage',
+		title: 'Components/Cards & Surfaces/Material stage',
 		component: MaterialStage,
 		parameters: { layout: 'padded' },
 	})
 </script>
 
-<Story name="Code" asChild>
+<Story name="Code" tags={['!dev', '!autodocs']} asChild>
 	<MaterialStage preset="brushed-alloy" window="none" class="max-w-3xl">
 		<CodeBlock lang="rust" label="src/users.rs" code={querySamples[0].code} class="bg-background shadow-overlay" />
 	</MaterialStage>

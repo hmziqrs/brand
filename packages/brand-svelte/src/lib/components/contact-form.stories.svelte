@@ -4,7 +4,8 @@
 	import type { ContactConfig } from '@hmziqrs/brand-core/vocabulary'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Contact form',
+		id: 'custom-contact-form',
+		title: 'Components/Inputs & Controls/Contact form',
 		component: ContactForm,
 		parameters: { layout: 'centered' },
 	})
@@ -26,6 +27,6 @@
 	</div>
 </Story>
 
-<Story name="Minimal" asChild>
+<Story name="Minimal" tags={['!dev', '!autodocs']} asChild>
 	<ContactForm config={{ action: '/api/contact' }} fields={{ name: false }} />
 </Story>

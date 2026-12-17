@@ -3,7 +3,8 @@
 	import Badge from './badge.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Badge',
+		id: 'ui-base-badge',
+		title: 'Primitives/Feedback/Badge',
 		component: Badge,
 		parameters: { layout: 'centered' },
 	})
@@ -13,14 +14,14 @@
 	<Badge>Badge</Badge>
 </Story>
 
-<Story name="Secondary" asChild>
+<Story name="Secondary" tags={['!dev', '!autodocs']} asChild>
 	<Badge variant="secondary">Badge</Badge>
 </Story>
 
-<Story name="Destructive" asChild>
+<Story name="Destructive" tags={['!dev', '!autodocs']} asChild>
 	<Badge variant="destructive">Badge</Badge>
 </Story>
 
-<Story name="Outline" asChild>
+<Story name="Outline" tags={['!dev', '!autodocs']} asChild>
 	<Badge variant="outline">Badge</Badge>
 </Story>

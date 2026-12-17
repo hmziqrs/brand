@@ -26,7 +26,8 @@
 	import SidebarTrigger from './sidebar-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Sidebar',
+		id: 'ui-base-sidebar',
+		title: 'Primitives/Navigation/Sidebar',
 		component: SidebarRoot,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -143,7 +144,7 @@
 	</SidebarRoot>
 {/snippet}
 
-<Story name="Footer" asChild>
+<Story name="Footer" tags={['!dev', '!autodocs']} asChild>
 	{@render shell(footer)}
 </Story>
 

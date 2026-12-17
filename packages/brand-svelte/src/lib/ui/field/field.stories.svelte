@@ -18,7 +18,8 @@
 	import FieldTitle from './field-title.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Field',
+		id: 'ui-base-field',
+		title: 'Primitives/Inputs & Controls/Field',
 		component: FieldRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -42,7 +43,7 @@
 	</div>
 </Story>
 
-<Story name="With textarea" asChild>
+<Story name="With textarea" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<FieldSet>
 			<FieldGroup>
@@ -56,7 +57,7 @@
 	</div>
 </Story>
 
-<Story name="With select" asChild>
+<Story name="With select" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<FieldRoot>
 			<FieldLabel>Department</FieldLabel>
@@ -80,7 +81,7 @@
 	</div>
 </Story>
 
-<Story name="With slider" asChild>
+<Story name="With slider" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<FieldRoot>
 			<FieldTitle>Price Range</FieldTitle>
@@ -101,7 +102,7 @@
 	</div>
 </Story>
 
-<Story name="With fieldset" asChild>
+<Story name="With fieldset" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<div class="w-full max-w-md space-y-6">
 			<FieldSet>
@@ -128,7 +129,7 @@
 	</div>
 </Story>
 
-<Story name="With checkbox" asChild>
+<Story name="With checkbox" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<FieldGroup>
 			<FieldSet>
@@ -167,7 +168,7 @@
 	</div>
 </Story>
 
-<Story name="With radio" asChild>
+<Story name="With radio" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<FieldSet>
 			<FieldLabel>Subscription Plan</FieldLabel>
@@ -190,7 +191,7 @@
 	</div>
 </Story>
 
-<Story name="With switch" asChild>
+<Story name="With switch" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<FieldRoot orientation="horizontal">
 			<FieldContent>
@@ -204,7 +205,7 @@
 	</div>
 </Story>
 
-<Story name="Choice card" asChild>
+<Story name="Choice card" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<FieldGroup>
 			<FieldSet>

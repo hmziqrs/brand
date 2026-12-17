@@ -12,7 +12,8 @@
 	} from '$brand/ui/select/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Select',
+		id: 'ui-base-select',
+		title: 'Primitives/Inputs & Controls/Select',
 		component: Select,
 		parameters: { layout: 'centered' },
 	})

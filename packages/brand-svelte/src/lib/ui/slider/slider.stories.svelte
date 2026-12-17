@@ -3,7 +3,8 @@
 	import Slider from './slider.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Slider',
+		id: 'ui-base-slider',
+		title: 'Primitives/Inputs & Controls/Slider',
 		component: Slider,
 		parameters: { layout: 'centered' },
 	})
@@ -13,7 +14,7 @@
 	<Slider type="single" value={33} max={100} step={1} aria-label="Progress" />
 </Story>
 
-<Story name="Vertical" asChild>
+<Story name="Vertical" tags={['!dev', '!autodocs']} asChild>
 	<Slider
 		type="single"
 		value={33}
@@ -25,6 +26,6 @@
 	/>
 </Story>
 
-<Story name="Disabled" asChild>
+<Story name="Disabled" tags={['!dev', '!autodocs']} asChild>
 	<Slider type="single" value={33} max={100} step={1} disabled aria-label="Progress" />
 </Story>

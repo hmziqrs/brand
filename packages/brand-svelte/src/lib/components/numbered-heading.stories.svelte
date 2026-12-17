@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import NumberedHeading from './numbered-heading.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Numbered heading', component: NumberedHeading, parameters: { layout: 'centered' } })
+	const { Story } = defineMeta({ id: 'content-numbered-heading', title: 'Components/Content & Docs/Numbered heading', component: NumberedHeading, parameters: { layout: 'centered' } })
 </script>
 
 <Story name="Default" asChild>

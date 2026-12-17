@@ -18,7 +18,8 @@
 	} from './index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/MessageScroller',
+		id: 'ui-base-messagescroller',
+		title: 'Primitives/Chat & Messages/Message scroller',
 		component: MessageScrollerRoot,
 		parameters: {
 			layout: 'centered',
@@ -248,7 +249,7 @@
 </Story>
 
 <Story
-	name="Anchoring Turns"
+	name="Anchoring Turns" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -264,7 +265,7 @@
 </Story>
 
 <Story
-	name="Streaming"
+	name="Streaming" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -280,7 +281,7 @@
 </Story>
 
 <Story
-	name="Opening Position"
+	name="Opening Position" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -296,7 +297,7 @@
 </Story>
 
 <Story
-	name="Load History"
+	name="Load History" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -314,7 +315,7 @@
 </Story>
 
 <Story
-	name="Jump To Message"
+	name="Jump To Message" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -330,7 +331,7 @@
 </Story>
 
 <Story
-	name="Scroll State"
+	name="Scroll State" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {

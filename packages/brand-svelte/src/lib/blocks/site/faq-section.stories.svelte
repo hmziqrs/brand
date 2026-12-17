@@ -3,7 +3,7 @@
 	import FaqSection from './faq-section.svelte'
 	import Container from './container.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/Pricing/FAQ section', component: FaqSection, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'site-pricing-faq-section', title: 'Sections/Pricing/FAQ section', component: FaqSection, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

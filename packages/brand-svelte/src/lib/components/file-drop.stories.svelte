@@ -3,7 +3,8 @@
 	import FileDrop, { type DropItem } from './file-drop.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/File drop',
+		id: 'custom-file-drop',
+		title: 'Components/Inputs & Controls/File drop',
 		component: FileDrop,
 		parameters: { layout: 'padded' },
 	})

@@ -8,7 +8,8 @@
 	import NavigationMenuTrigger, { navigationMenuTriggerStyle } from './navigation-menu-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/NavigationMenu',
+		id: 'ui-base-navigationmenu',
+		title: 'Primitives/Navigation/Navigation menu',
 		component: NavigationMenu,
 		parameters: { layout: 'centered' },
 	})

@@ -3,7 +3,8 @@
 	import VoxelField from './voxel-field.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Voxel field',
+		id: 'custom-voxel-field',
+		title: 'Primitives/Materials & Backdrops/Voxel field',
 		component: VoxelField,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -15,7 +16,7 @@
 	</section>
 </Story>
 
-<Story name="Edged" asChild>
+<Story name="Edged" tags={['!dev', '!autodocs']} asChild>
 	<section data-pointer-host class="relative isolate min-h-[26rem] overflow-hidden">
 		<VoxelField class="-z-10" />
 	</section>

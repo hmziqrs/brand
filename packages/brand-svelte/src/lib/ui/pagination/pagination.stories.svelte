@@ -9,7 +9,8 @@
 	import PaginationPrevious from './pagination-previous.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Pagination',
+		id: 'ui-base-pagination',
+		title: 'Primitives/Navigation/Pagination',
 		component: Pagination,
 		parameters: { layout: 'centered' },
 	})

@@ -4,7 +4,8 @@
 	import { RadioGroup, RadioGroupItem } from '$brand/ui/radio-group/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/RadioGroup',
+		id: 'ui-base-radiogroup',
+		title: 'Primitives/Inputs & Controls/Radio group',
 		component: RadioGroup,
 		parameters: { layout: 'centered' },
 	})

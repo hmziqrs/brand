@@ -4,7 +4,8 @@
 	import Checkbox from './checkbox.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Checkbox',
+		id: 'ui-base-checkbox',
+		title: 'Primitives/Inputs & Controls/Checkbox',
 		component: Checkbox,
 		parameters: { layout: 'centered' },
 	})
@@ -40,7 +41,7 @@
 	{@render field('terms')}
 </Story>
 
-<Story name="Disabled" asChild>
+<Story name="Disabled" tags={['!dev', '!autodocs']} asChild>
 	{@render field('disabled-terms', true)}
 </Story>
 

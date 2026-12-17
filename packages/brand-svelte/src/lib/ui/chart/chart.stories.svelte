@@ -2,7 +2,8 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Chart',
+		id: 'ui-base-chart',
+		title: 'Primitives/Tables & Charts/Chart',
 		parameters: { layout: 'centered' },
 	})
 </script>
@@ -238,7 +239,7 @@
 </Story>
 
 <Story
-	name="Stacked Bar Chart"
+	name="Stacked Bar Chart" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -277,7 +278,7 @@
 </Story>
 
 <Story
-	name="Multi Line Chart"
+	name="Multi Line Chart" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -314,7 +315,7 @@
 </Story>
 
 <Story
-	name="Doughnut Chart"
+	name="Doughnut Chart" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {

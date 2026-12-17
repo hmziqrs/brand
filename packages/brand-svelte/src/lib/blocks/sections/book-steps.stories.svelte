@@ -3,7 +3,8 @@
 	import BookSteps from './book-steps.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Book steps',
+		id: 'sections-book-steps',
+		title: 'Sections/Site Sections/Book steps',
 		component: BookSteps,
 		parameters: { layout: 'fullscreen' },
 	})

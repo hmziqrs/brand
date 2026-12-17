@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ReleasePicture from './release-picture.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Changelog/Release picture', component: ReleasePicture })
+	const { Story } = defineMeta({ id: 'content-changelog-release-picture', title: 'Components/Blog & Changelog/Release picture', component: ReleasePicture })
 </script>
 
 <script lang="ts">

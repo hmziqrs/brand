@@ -1,9 +1,8 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import DocsSidebar from './docs-sidebar.svelte'
-	import * as Sidebar from '$brand/ui/sidebar/index.js'
 
-	const { Story } = defineMeta({ title: 'Content/Docs/Sidebar', component: DocsSidebar })
+	const { Story } = defineMeta({ id: 'content-docs-sidebar', title: 'Components/Navigation/Docs sidebar', component: DocsSidebar })
 
 	const menu = [
 		{
@@ -27,9 +26,7 @@
 </script>
 
 <Story name="Default" asChild>
-	<Sidebar.Provider class="contents" style="--sidebar-width: 16rem" persistenceKey="example">
-		<div class="w-64 border-e">
-			<DocsSidebar {menu} currentSlug="guides/first-query" {hrefForSlug} persistenceKey="example" />
-		</div>
-	</Sidebar.Provider>
+	<div class="w-56 px-6 py-8">
+		<DocsSidebar {menu} currentSlug="guides/first-query" {hrefForSlug} />
+	</div>
 </Story>

@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import EmptyNote from './empty-note.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Empty note', component: EmptyNote })
+	const { Story } = defineMeta({ id: 'content-empty-note', title: 'Components/Content & Docs/Empty note', component: EmptyNote })
 </script>
 
 <Story name="Default" asChild>

@@ -3,7 +3,8 @@
 	import StatCard from './stat-card.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Metrics',
+		id: 'app-metrics',
+		title: 'App/Metrics & Details/Metrics',
 		component: StatCard,
 		parameters: { layout: 'padded' },
 	})
@@ -39,7 +40,7 @@
 	</div>
 </Story>
 
-<Story name="Trend, falling" asChild>
+<Story name="Trend, falling" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap items-center gap-6 bg-background px-4 py-4">
 		<MetricTrend change={-0.06} good="up" comparison="vs last 30 days" />
 		<MetricTrend change={-2.8} good="down" format="points" comparison="vs last 30 days" />
@@ -47,7 +48,7 @@
 	</div>
 </Story>
 
-<Story name="Trend, no change" asChild>
+<Story name="Trend, no change" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap items-center gap-6 bg-background px-4 py-4">
 		<MetricTrend change={0} good="up" comparison="vs last 30 days" />
 		<MetricTrend change={0} good="down" comparison="vs last 30 days" />
@@ -55,7 +56,7 @@
 	</div>
 </Story>
 
-<Story name="Trend, formats" asChild>
+<Story name="Trend, formats" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap items-center gap-6 bg-background px-4 py-4">
 		<MetricTrend change={0.124} format="percent" />
 		<MetricTrend change={-4.1} format="points" />
@@ -69,13 +70,13 @@
 	</div>
 </Story>
 
-<Story name="Card, hint and chart" asChild>
+<Story name="Card, hint and chart" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-xs">
 		<StatCard label="Visitors" value={cards[0].value} trend={{ change: cards[0].change, good: cards[0].good, format: cards[0].format, comparison: cards[0].comparison }} hint="Unique visitors across all pages" chart={barChart} />
 	</div>
 </Story>
 
-<Story name="Card, pending" asChild>
+<Story name="Card, pending" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl">
 		<StatGrid columns={2}>
 			<StatCard label="Visitors" value={cards[0].value} status="pending" />
@@ -84,7 +85,7 @@
 	</div>
 </Story>
 
-<Story name="Card, error" asChild>
+<Story name="Card, error" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl">
 		<StatGrid columns={2}>
 			<StatCard label="Bounce rate" value={cards[2].value} status="error" onRetry={() => {}} />
@@ -93,7 +94,7 @@
 	</div>
 </Story>
 
-<Story name="Card, link" asChild>
+<Story name="Card, link" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl">
 		<StatGrid columns={2}>
 			<StatCard label="Visitors" value={cards[0].value} href="/app/members" trend={{ change: cards[0].change, good: cards[0].good, format: cards[0].format }} />
@@ -112,7 +113,7 @@
 	</div>
 </Story>
 
-<Story name="Grid, two columns" asChild>
+<Story name="Grid, two columns" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-xl">
 		<StatGrid columns={2}>
 			{#each cards.slice(0, 2) as stat, i (i)}
@@ -122,7 +123,7 @@
 	</div>
 </Story>
 
-<Story name="Grid, three columns" asChild>
+<Story name="Grid, three columns" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl">
 		<StatGrid columns={3}>
 			{#each cards.slice(0, 3) as stat, i (i)}
@@ -132,7 +133,7 @@
 	</div>
 </Story>
 
-<Story name="Grid, pending and error cards" asChild>
+<Story name="Grid, pending and error cards" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-4xl">
 		<StatGrid>
 			<StatCard label="Visitors" value={cards[0].value} status="pending" />
@@ -149,43 +150,43 @@
 	</div>
 </Story>
 
-<Story name="Meter, at the warning level" asChild>
+<Story name="Meter, at the warning level" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
 		<UsageMeter label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 	</div>
 </Story>
 
-<Story name="Meter, at the limit" asChild>
+<Story name="Meter, at the limit" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
 		<UsageMeter label="Events this month" used={usage.events.limit} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" limitMessage="You've used every event this month. New events are dropped until it resets." action={upgradeAction} />
 	</div>
 </Story>
 
-<Story name="Meter, over the limit" asChild>
+<Story name="Meter, over the limit" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
 		<UsageMeter label="Events this month" used={12420} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" limitMessage="You've used every event this month. New events are dropped until it resets." action={upgradeAction} />
 	</div>
 </Story>
 
-<Story name="Meter, no limit" asChild>
+<Story name="Meter, no limit" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
 		<UsageMeter label="Projects" used={12} limit={null} unit="projects" />
 	</div>
 </Story>
 
-<Story name="Meter, ring" asChild>
+<Story name="Meter, ring" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
 		<UsageMeter variant="ring" label="Seats" used={5} limit={usage.seats.limit} unit={usage.seats.unit} />
 	</div>
 </Story>
 
-<Story name="Meter, ring, at the warning level" asChild>
+<Story name="Meter, ring, at the warning level" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
 		<UsageMeter variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 	</div>
 </Story>
 
-<Story name="Meter, the demo row" asChild>
+<Story name="Meter, the demo row" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid max-w-4xl gap-3 sm:grid-cols-3">
 		<div class="rounded-card border border-border px-4 py-4">
 			<UsageMeter label="Events this month" used={usage.events.used} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" />
@@ -199,7 +200,7 @@
 	</div>
 </Story>
 
-<Story name="Mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="flex flex-col gap-6">
 		<StatGrid>
 			{#each cards as stat, i (i)}

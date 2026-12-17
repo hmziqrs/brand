@@ -31,7 +31,7 @@
 				{/each}
 			</ol>
 		{:else if b[0] === 'code'}
-			<CodeBlock code={b[2]} lang={b[1]} class="my-1" />
+			<CodeBlock code={b[2]} lang={b[1]} />
 		{:else if b[0] === 'caps'}
 			<div class="rounded-card px-6 py-4 ring-1 ring-primary/45">
 				<p class={type.label}>{b[1]}</p>

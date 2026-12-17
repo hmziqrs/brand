@@ -31,7 +31,8 @@
 	import ButtonGroupRoot from './button-group.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/ButtonGroup',
+		id: 'ui-base-buttongroup',
+		title: 'Primitives/Inputs & Controls/Button group',
 		component: ButtonGroupRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -56,7 +57,7 @@
 	</ButtonGroup>
 </Story>
 
-<Story name="Orientation" asChild>
+<Story name="Orientation" tags={['!dev', '!autodocs']} asChild>
 	<ButtonGroup orientation="vertical">
 		<Button variant="outline" size="icon" aria-label="Add">
 			<Plus class="lucide" aria-hidden="true" />
@@ -67,7 +68,7 @@
 	</ButtonGroup>
 </Story>
 
-<Story name="Nested" asChild>
+<Story name="Nested" tags={['!dev', '!autodocs']} asChild>
 	<ButtonGroup>
 		<ButtonGroup>
 			<Button variant="outline" size="sm">1</Button>
@@ -87,7 +88,7 @@
 	</ButtonGroup>
 </Story>
 
-<Story name="WithSeparator" asChild>
+<Story name="WithSeparator" tags={['!dev', '!autodocs']} asChild>
 	<ButtonGroup>
 		<Button variant="secondary" size="sm">Copy</Button>
 		<ButtonGroupSeparator />
@@ -95,7 +96,7 @@
 	</ButtonGroup>
 </Story>
 
-<Story name="Split" asChild>
+<Story name="Split" tags={['!dev', '!autodocs']} asChild>
 	<ButtonGroup>
 		<Button variant="secondary">Button</Button>
 		<ButtonGroupSeparator />
@@ -105,7 +106,7 @@
 	</ButtonGroup>
 </Story>
 
-<Story name="WithInput" asChild>
+<Story name="WithInput" tags={['!dev', '!autodocs']} asChild>
 	<ButtonGroup>
 		<Input placeholder="Search..." />
 		<Button variant="outline" aria-label="Search">
@@ -114,7 +115,7 @@
 	</ButtonGroup>
 </Story>
 
-<Story name="WithInputGroup" asChild>
+<Story name="WithInputGroup" tags={['!dev', '!autodocs']} asChild>
 	<TooltipProvider>
 		<ButtonGroup class="[--radius:9999rem]">
 			<ButtonGroup>
@@ -154,7 +155,7 @@
 	</TooltipProvider>
 </Story>
 
-<Story name="WithDropdownMenu" asChild>
+<Story name="WithDropdownMenu" tags={['!dev', '!autodocs']} asChild>
 	<ButtonGroup>
 		<Button variant="outline">Follow</Button>
 		<DropdownMenu>
@@ -180,7 +181,7 @@
 	</ButtonGroup>
 </Story>
 
-<Story name="WithSelect" asChild>
+<Story name="WithSelect" tags={['!dev', '!autodocs']} asChild>
 	<ButtonGroup>
 		<ButtonGroup>
 			<Select type="single" bind:value={currency}>
@@ -204,7 +205,7 @@
 	</ButtonGroup>
 </Story>
 
-<Story name="WithPopover" asChild>
+<Story name="WithPopover" tags={['!dev', '!autodocs']} asChild>
 	<ButtonGroup>
 		<Button variant="outline">
 			<Bot class="lucide" aria-hidden="true" /> Copilot

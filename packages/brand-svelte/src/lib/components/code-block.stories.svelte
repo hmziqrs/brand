@@ -13,7 +13,8 @@ pub fn routes(cx: &mut App) -> Vec<Route> {
 }`
 
 	const { Story } = defineMeta({
-		title: 'Custom/Code block',
+		id: 'custom-code-block',
+		title: 'Components/Code & Copy/Code block',
 		component: CodeBlock,
 		parameters: { layout: 'centered' },
 		args: { lang: 'rust', label: 'src/shell/route.rs', code: rust },
@@ -27,10 +28,10 @@ pub fn routes(cx: &mut App) -> Vec<Route> {
 
 <Story name="Rust" />
 
-<Story name="Command" args={{ lang: 'bash', label: undefined, code: 'cargo add gpui-query' }} />
+<Story name="Command" tags={['!dev', '!autodocs']} args={{ lang: 'bash', label: undefined, code: 'cargo add gpui-query' }} />
 
 <Story
-	name="Toml"
+	name="Toml" tags={['!dev', '!autodocs']}
 	args={{
 		lang: 'toml',
 		label: 'Cargo.toml',
@@ -40,7 +41,7 @@ gpui-query = { version = "0.4", features = ["persist"] }`,
 	}}
 />
 
-<Story name="No copy" args={{ copy: false, label: undefined }} />
+<Story name="No copy" tags={['!dev', '!autodocs']} args={{ copy: false, label: undefined }} />
 
 <Story name="Inline" asChild>
 	<p class="text-sm text-muted-foreground">
@@ -49,7 +50,7 @@ gpui-query = { version = "0.4", features = ["persist"] }`,
 </Story>
 
 <Story
-	name="Tabs"
+	name="Tabs" tags={['!dev', '!autodocs']}
 	args={{
 		label: undefined,
 		files: [

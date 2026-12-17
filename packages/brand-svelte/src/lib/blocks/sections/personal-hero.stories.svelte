@@ -9,7 +9,8 @@
 	import DiagonalHatch from '$brand/components/diagonal-hatch.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Personal hero',
+		id: 'sections-personal-hero',
+		title: 'Sections/Heroes/Personal hero',
 		component: PersonalHero,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -40,6 +41,6 @@
 	</PersonalHero>
 </Story>
 
-<Story name="Plain name" asChild>
+<Story name="Plain name" tags={['!dev', '!autodocs']} asChild>
 	<PersonalHero name="example" treatment="plain" role="Software engineer" line="I build tools for the command line, the desktop and the web." actions={buttons} />
 </Story>

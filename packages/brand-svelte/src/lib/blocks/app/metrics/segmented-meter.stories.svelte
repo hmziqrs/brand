@@ -3,7 +3,8 @@
 	import SegmentedMeter from './segmented-meter.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Metrics/Segmented meter',
+		id: 'app-metrics-segmented-meter',
+		title: 'App/Metrics & Details/Segmented meter',
 		component: SegmentedMeter,
 		parameters: { layout: 'padded' },
 	})
@@ -32,13 +33,13 @@
 	</div>
 </Story>
 
-<Story name="Segmented, over the limit" asChild>
+<Story name="Segmented, over the limit" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md bg-background px-4 py-4">
 		<SegmentedMeter label="Storage" used={10.6} limit={10} unit="GB" segments={[{ value: 6 }, { value: 4.6, tone: 'destructive' }]} />
 	</div>
 </Story>
 
-<Story name="Segmented, no limit" asChild>
+<Story name="Segmented, no limit" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md bg-background px-4 py-4">
 		<SegmentedMeter label="Exports" used={42} limit={null} unit="files" />
 	</div>

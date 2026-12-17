@@ -5,7 +5,7 @@
 	import ButtonLink from './button-link.svelte'
 	import StatusPanel from './status-panel.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/Status panel', component: StatusPanel, parameters: { layout: 'centered' } })
+	const { Story } = defineMeta({ id: 'site-status-panel', title: 'Sections/Pages/Status panel', component: StatusPanel, parameters: { layout: 'centered' } })
 </script>
 
 <Story name="Unsubscribed" asChild>
@@ -15,7 +15,7 @@
 	</StatusPanel>
 </Story>
 
-<Story name="Failed" asChild>
+<Story name="Failed" tags={['!dev', '!autodocs']} asChild>
 	<StatusPanel title="That link has expired" lede="Unsubscribe links last seven days. Use the link in a newer letter, or write to us." tone="destructive">
 		{#snippet icon()}<MailX class="lucide" />{/snippet}
 		{#snippet actions()}

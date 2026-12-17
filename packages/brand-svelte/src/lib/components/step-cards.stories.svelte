@@ -5,7 +5,8 @@
 	import { steps } from '$brand/blocks/sections/stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Step cards',
+		id: 'custom-step-cards',
+		title: 'Components/Cards & Surfaces/Step cards',
 		component: StepCards,
 		parameters: { layout: 'fullscreen' },
 	})

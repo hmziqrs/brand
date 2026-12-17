@@ -3,7 +3,8 @@
 	import WashGlow from './wash-glow.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Wash glow',
+		id: 'custom-wash-glow',
+		title: 'Primitives/Materials & Backdrops/Wash glow',
 		component: WashGlow,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -16,7 +17,7 @@
 	</section>
 </Story>
 
-<Story name="Copper" asChild>
+<Story name="Copper" tags={['!dev', '!autodocs']} asChild>
 	<section data-pointer-host class="relative isolate flex min-h-[26rem] items-center overflow-hidden">
 		<WashGlow preset="copper-sweep" class="-z-10" />
 		<p class="mx-auto max-w-[82rem] flex-1 px-6 text-title font-semibold">Move the cursor over the wash.</p>

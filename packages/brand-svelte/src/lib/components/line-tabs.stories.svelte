@@ -4,7 +4,8 @@
 	import { releases } from '$brand/blocks/content/stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Line tabs',
+		id: 'custom-line-tabs',
+		title: 'Components/Navigation/Line tabs',
 		component: LineTabs,
 		parameters: { layout: 'padded' },
 	})

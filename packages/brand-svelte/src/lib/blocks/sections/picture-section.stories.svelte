@@ -6,7 +6,8 @@
 	import { playbooks, work } from './stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Picture section',
+		id: 'sections-picture-section',
+		title: 'Sections/Site Sections/Picture section',
 		component: PictureSection,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -18,6 +19,6 @@
 	</PictureSection>
 </Story>
 
-<Story name="With filters" asChild>
+<Story name="With filters" tags={['!dev', '!autodocs']} asChild>
 	<PictureSection title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." items={playbooks} filter="Where it runs" />
 </Story>

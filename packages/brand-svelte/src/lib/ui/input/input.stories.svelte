@@ -5,7 +5,8 @@
 	import { Label } from '$brand/ui/label/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Input',
+		id: 'ui-base-input',
+		title: 'Primitives/Inputs & Controls/Input',
 		component: Input,
 		parameters: { layout: 'centered' },
 	})
@@ -33,18 +34,18 @@
 	{@render field()}
 </Story>
 
-<Story name="Disabled" asChild>
+<Story name="Disabled" tags={['!dev', '!autodocs']} asChild>
 	<Input class="w-96" type="email" placeholder="Email" disabled />
 </Story>
 
-<Story name="With Label" asChild>
+<Story name="With Label" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid items-center gap-2">
 		<Label for="email">Email</Label>
 		<Input class="w-96" type="email" placeholder="Email" id="email" />
 	</div>
 </Story>
 
-<Story name="With Helper Text" asChild>
+<Story name="With Helper Text" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid items-center gap-2">
 		<Label for="email-2">Email</Label>
 		<Input class="w-96" type="email" placeholder="Email" id="email-2" />
@@ -52,7 +53,7 @@
 	</div>
 </Story>
 
-<Story name="With Button" asChild>
+<Story name="With Button" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex items-center space-x-2">
 		<Input class="w-96" type="email" placeholder="Email" />
 		<Button type="submit">Subscribe</Button>

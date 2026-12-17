@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import KindTag from './kind-tag.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Changelog/Kind tag', component: KindTag })
+	const { Story } = defineMeta({ id: 'content-changelog-kind-tag', title: 'Components/Feedback/Kind tag', component: KindTag })
 </script>
 
 <Story name="Default" asChild>

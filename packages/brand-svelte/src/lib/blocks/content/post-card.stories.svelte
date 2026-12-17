@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import PostCard from './post-card.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Blog/Post card', component: PostCard })
+	const { Story } = defineMeta({ id: 'content-blog-post-card', title: 'Components/Blog & Changelog/Post card', component: PostCard })
 </script>
 
 <script lang="ts">
@@ -15,7 +15,7 @@
 	</div>
 </Story>
 
-<Story name="Featured" asChild>
+<Story name="Featured" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6">
 		<PostCard post={posts[0]} featured tone={topicTone} />
 	</div>

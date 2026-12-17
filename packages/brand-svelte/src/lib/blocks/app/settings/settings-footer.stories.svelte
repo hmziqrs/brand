@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import SettingsFooter from './settings-footer.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Settings', component: SettingsFooter })
+	const { Story } = defineMeta({ id: 'app-settings', title: 'App/Settings/Settings forms', component: SettingsFooter })
 </script>
 
 <script lang="ts">
@@ -20,7 +20,7 @@
 	</div>
 </Story>
 
-<Story name="Footer, with status" asChild>
+<Story name="Footer, with status" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl rounded-card border border-border bg-background">
 		<SettingsFooter>
 			{#snippet status()}Unsaved changes{/snippet}

@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ShareBar from './share-bar.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Blog/Share bar', component: ShareBar })
+	const { Story } = defineMeta({ id: 'content-blog-share-bar', title: 'Components/Blog & Changelog/Share bar', component: ShareBar })
 </script>
 
 <script lang="ts">
@@ -15,19 +15,19 @@
 	</div>
 </Story>
 
-<Story name="Tiles" asChild>
+<Story name="Tiles" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6">
 		<ShareBar url={post.url} title={post.title} variant="tiles" />
 	</div>
 </Story>
 
-<Story name="Rings" asChild>
+<Story name="Rings" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6">
 		<ShareBar url={post.url} title={post.title} variant="rings" hover="brand" />
 	</div>
 </Story>
 
-<Story name="Sentence" asChild>
+<Story name="Sentence" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6">
 		<ShareBar url={post.url} title={post.title} variant="sentence" />
 	</div>

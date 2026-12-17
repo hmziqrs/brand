@@ -5,7 +5,7 @@
 	import Hero from './hero.svelte'
 	import HeroNote from './hero-note.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/Hero', component: Hero })
+	const { Story } = defineMeta({ id: 'site-hero', title: 'Sections/Heroes/Hero', component: Hero })
 </script>
 
 <Story name="With rings" parameters={{ layout: 'fullscreen' }} asChild>
@@ -27,7 +27,7 @@
 	</div>
 </Story>
 
-<Story name="Wide aside" parameters={{ layout: 'fullscreen' }} asChild>
+<Story name="Wide aside" tags={['!dev', '!autodocs']} parameters={{ layout: 'fullscreen' }} asChild>
 	<div class="py-16">
 		<Hero asideSize="wide">
 			{#snippet title()}Claude Code, any provider.{/snippet}
@@ -40,7 +40,7 @@
 	</div>
 </Story>
 
-<Story name="With below" parameters={{ layout: 'fullscreen' }} asChild>
+<Story name="With below" tags={['!dev', '!autodocs']} parameters={{ layout: 'fullscreen' }} asChild>
 	<div class="py-16">
 		<Hero>
 			{#snippet title()}One person, all of it.{/snippet}

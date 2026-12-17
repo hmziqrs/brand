@@ -3,7 +3,8 @@
 	import FooterFamily from './footer-family.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Footer family',
+		id: 'custom-footer-family',
+		title: 'Sections/Footers/Footer family',
 		component: FooterFamily,
 		parameters: { layout: 'fullscreen' },
 	})

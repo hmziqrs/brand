@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import InstallBlock from './install-block.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Docs/Install block', component: InstallBlock })
+	const { Story } = defineMeta({ id: 'content-docs-install-block', title: 'Components/Code & Copy/Install block', component: InstallBlock })
 </script>
 
 <script lang="ts">
@@ -17,7 +17,7 @@
 	</div>
 </Story>
 
-<Story name="With version and docs" asChild>
+<Story name="With version and docs" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-col gap-4 px-6">
 		<InstallBlock
 			commands={installs}

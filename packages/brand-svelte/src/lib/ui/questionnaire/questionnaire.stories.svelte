@@ -20,7 +20,8 @@
 	} from './index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Questionnaire',
+		id: 'ui-base-questionnaire',
+		title: 'Primitives/Chat & Messages/Questionnaire',
 		component: QuestionnaireRoot,
 		parameters: {
 			layout: 'centered',
@@ -324,7 +325,7 @@
 </Story>
 
 <Story
-	name="Multiple Choice"
+	name="Multiple Choice" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {
@@ -338,7 +339,7 @@
 </Story>
 
 <Story
-	name="Submission"
+	name="Submission" tags={['!dev', '!autodocs']}
 	asChild
 	parameters={{
 		docs: {

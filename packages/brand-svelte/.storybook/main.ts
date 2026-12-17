@@ -1,3 +1,4 @@
+import { pinStoryIds } from "./story-index.ts";
 import type { StorybookConfig } from "@storybook/sveltekit";
 import {
   firebaseAnalyticsCode,
@@ -8,7 +9,8 @@ import {
 const firebaseConfig = resolveFirebaseConfig(undefined, process.env);
 
 const config: StorybookConfig = {
-  stories: ["../src/lib/**/*.stories.svelte"],
+  stories: ["./catalog/*.stories.svelte", "../src/lib/**/*.stories.svelte"],
+  experimental_indexers: (indexers = []) => indexers.map(pinStoryIds),
   addons: ["@storybook/addon-a11y", "@storybook/addon-themes", "@storybook/addon-svelte-csf"],
   framework: "@storybook/sveltekit",
   staticDirs: [

@@ -4,7 +4,8 @@
 	import { playbooks, work } from '$brand/blocks/sections/stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Picture grid',
+		id: 'custom-picture-grid',
+		title: 'Components/Cards & Surfaces/Picture grid',
 		component: PictureGrid,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -14,6 +15,6 @@
 	<div class="mx-auto max-w-[82rem] px-6 py-12"><PictureGrid items={work} /></div>
 </Story>
 
-<Story name="With filters" asChild>
+<Story name="With filters" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-12"><PictureGrid items={playbooks} filter="Where it runs" /></div>
 </Story>

@@ -4,7 +4,8 @@
 	import { personalColumns, personalSocials } from './stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Hatch footer',
+		id: 'sections-hatch-footer',
+		title: 'Sections/Footers/Hatch footer',
 		component: HatchFooter,
 		parameters: { layout: 'fullscreen' },
 	})

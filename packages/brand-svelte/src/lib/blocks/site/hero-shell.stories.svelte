@@ -7,7 +7,7 @@
 	import HeroLede from './hero-lede.svelte'
 	import HeroActions from './hero-actions.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/Hero shell', component: HeroShell, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'site-hero-shell', title: 'Sections/Heroes/Hero shell', component: HeroShell, parameters: { layout: 'fullscreen' } })
 </script>
 
 <Story name="Default" asChild>
@@ -20,7 +20,7 @@
 	</HeroShell>
 </Story>
 
-<Story name="Reading scrim" asChild>
+<Story name="Reading scrim" tags={['!dev', '!autodocs']} asChild>
 	<HeroShell class="py-16" scrim="reading">
 		{#snippet stage()}<DiagonalHatch />{/snippet}
 		{#snippet heading()}<HeroTitle>Left over the hatch, flipped in Arabic.</HeroTitle>{/snippet}

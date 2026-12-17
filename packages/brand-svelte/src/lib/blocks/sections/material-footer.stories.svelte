@@ -4,7 +4,8 @@
 	import { studioColumns } from './stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Material footer',
+		id: 'sections-material-footer',
+		title: 'Sections/Footers/Material footer',
 		component: MaterialFooter,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -24,6 +25,6 @@
 	/>
 </Story>
 
-<Story name="Plain" asChild>
+<Story name="Plain" tags={['!dev', '!autodocs']} asChild>
 	<MaterialFooter site="example" maker="studio" href="#" tagline="A small studio. We build web, mobile, and desktop software, carefully." columns={studioColumns} legal="© 2026 example. A small studio." />
 </Story>

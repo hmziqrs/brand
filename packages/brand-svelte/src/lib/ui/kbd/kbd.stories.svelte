@@ -9,7 +9,8 @@
 	import KbdGroup from './kbd-group.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Kbd',
+		id: 'ui-base-kbd',
+		title: 'Primitives/Inputs & Controls/Kbd',
 		component: Kbd,
 		parameters: { layout: 'centered' },
 	})
@@ -28,7 +29,7 @@
 	</div>
 </Story>
 
-<Story name="With button" asChild>
+<Story name="With button" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap items-center gap-4">
 		<Button variant="outline" size="sm" class="pr-2">
 			Accept <Kbd>⏎</Kbd>
@@ -39,7 +40,7 @@
 	</div>
 </Story>
 
-<Story name="With tooltip" asChild>
+<Story name="With tooltip" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap gap-4">
 		<TooltipProvider>
 			<ButtonGroup>
@@ -74,7 +75,7 @@
 	</div>
 </Story>
 
-<Story name="With input group" asChild>
+<Story name="With input group" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-xs flex-col gap-6">
 		<InputGroup>
 			<InputGroupInput placeholder="Search..." />

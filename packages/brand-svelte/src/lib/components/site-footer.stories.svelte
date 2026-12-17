@@ -4,7 +4,8 @@
 	import WashGlow from './wash-glow.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Site footer',
+		id: 'custom-site-footer',
+		title: 'Sections/Footers/Site footer',
 		component: SiteFooter,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -20,15 +21,15 @@
 	<SiteFooter site="freeoxide" tagline="Free Rust tools, finished before they ship." {columns} github="#" x="#" />
 </Story>
 
-<Story name="Simple" asChild>
+<Story name="Simple" tags={['!dev', '!autodocs']} asChild>
 	<SiteFooter variant="simple" site="freeoxide" {columns} github="#" x="#" />
 </Story>
 
-<Story name="Minimal" asChild>
+<Story name="Minimal" tags={['!dev', '!autodocs']} asChild>
 	<SiteFooter variant="minimal" site="freeoxide" github="#" />
 </Story>
 
-<Story name="Wide over a wash" asChild>
+<Story name="Wide over a wash" tags={['!dev', '!autodocs']} asChild>
 	<SiteFooter site="example" tagline="Data loading for desktop apps: typed keys, one shared cache, refetch in the background." {columns} size="wide" github="#" x="#">
 		{#snippet stage()}<WashGlow preset="chalk-dunes" />{/snippet}
 	</SiteFooter>

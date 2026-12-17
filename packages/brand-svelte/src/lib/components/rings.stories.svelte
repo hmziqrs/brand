@@ -8,7 +8,8 @@
 	import Rings from './rings.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Rings',
+		id: 'custom-rings',
+		title: 'Primitives/Materials & Backdrops/Rings',
 		component: Rings,
 		parameters: { layout: 'centered' },
 		args: { seed: 'freeoxide' },
@@ -24,7 +25,7 @@
 	</div>
 </Story>
 
-<Story name="Seeds" asChild>
+<Story name="Seeds" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
 		{#each ['hmziq', 'freeoxide', 'gpui-query', 'claude-multi'] as seed (seed)}
 			<figure class="flex flex-col gap-2">

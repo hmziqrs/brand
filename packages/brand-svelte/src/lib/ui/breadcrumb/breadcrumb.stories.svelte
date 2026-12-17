@@ -11,7 +11,8 @@
 	} from '$brand/ui/breadcrumb/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Breadcrumb',
+		id: 'ui-base-breadcrumb',
+		title: 'Primitives/Navigation/Breadcrumb',
 		component: Breadcrumb,
 		parameters: { layout: 'centered' },
 	})
@@ -35,7 +36,7 @@
 	</Breadcrumb>
 </Story>
 
-<Story name="With Custom Separator" asChild>
+<Story name="With Custom Separator" tags={['!dev', '!autodocs']} asChild>
 	<Breadcrumb>
 		<BreadcrumbList>
 			<BreadcrumbItem>

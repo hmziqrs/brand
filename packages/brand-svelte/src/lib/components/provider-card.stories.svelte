@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ProviderCard from './provider-card.svelte'
 
-	const { Story } = defineMeta({ title: 'Custom/Provider card', component: ProviderCard, parameters: { layout: 'padded' } })
+	const { Story } = defineMeta({ id: 'custom-provider-card', title: 'Components/Cards & Surfaces/Provider card', component: ProviderCard, parameters: { layout: 'padded' } })
 </script>
 
 <script lang="ts">
@@ -39,6 +39,6 @@
 	<div class="max-w-md"><ProviderCard provider={deepseek} /></div>
 </Story>
 
-<Story name="With letter" asChild>
+<Story name="With letter" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md"><ProviderCard provider={glm} /></div>
 </Story>

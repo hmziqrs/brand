@@ -14,6 +14,9 @@
     {
       "name": "Wordmark",
       "group": "brand",
+      "job": "sections/logo",
+      "visual": "Site name in display type followed by a small accent square, with optional texture or motion",
+      "sharedJobReason": "Text logotype for headers and footers. Mark is the square monogram for icons and favicons, so the two shapes stay apart",
       "svelte": "custom-logo--default",
       "astro": "wordmark",
       "svelteFile": "components/wordmark.svelte",
@@ -24,6 +27,9 @@
     {
       "name": "Mark",
       "group": "brand",
+      "job": "sections/logo",
+      "visual": "Square monogram tile with a tiny accent square and an optional material fill",
+      "sharedJobReason": "Square monogram sized in px for app icons and tight spots. Wordmark sets the full name inline in text flow",
       "svelte": "custom-logo--marks",
       "astro": "mark",
       "svelteFile": "components/mark.svelte",
@@ -34,6 +40,9 @@
     {
       "name": "LogoTweaker",
       "group": "brand",
+      "job": "app/visual-tweaker",
+      "visual": "Storybook panel of controls beside live Wordmark and Mark previews at several sizes and header mockups",
+      "sharedJobReason": "Tunes logo looks (letter, plate, motion). Each tweaker drives a different renderer, shared only the preview-plus-controls frame",
       "decision": "Storybook tweaker, Svelte only.",
       "svelte": "custom-logo--tweaker",
       "astro": "not yet",
@@ -44,6 +53,9 @@
     {
       "name": "PresetWall",
       "group": "brand",
+      "job": "content/preset-gallery",
+      "visual": "Story wall of every logo look preset rendered side by side as wordmarks and marks",
+      "sharedJobReason": "Logo look presets. RingPresets compares ring motion presets. Both are story-only pages, so there is no component to merge",
       "pattern": true,
       "svelte": "custom-logo--preset-wall",
       "astro": "not yet",
@@ -54,6 +66,8 @@
     {
       "name": "Marker",
       "group": "brand",
+      "job": "surfaces/marker-dot",
+      "visual": "Small hollow or solid ring used as a bullet or status indicator",
       "svelte": "custom-marker--default",
       "astro": "marker",
       "svelteFile": "components/marker.svelte",
@@ -64,6 +78,9 @@
     {
       "name": "Rings",
       "group": "brand",
+      "job": "surfaces/brand-art",
+      "visual": "Large SVG of concentric primary rings offset to the right with a dot, seeded per site, optional motion",
+      "sharedJobReason": "Hero-scale seeded ring artwork. CornerRings, BandArcs and HorizonRings are fixed placements of the same ring idea for corners, bands and horizons",
       "svelte": "custom-rings--hero",
       "astro": "rings",
       "svelteFile": "components/rings.svelte",
@@ -74,6 +91,9 @@
     {
       "name": "CornerRings",
       "group": "brand",
+      "job": "surfaces/brand-art",
+      "visual": "Quarter of seeded thin rings clipped into a card's top-end corner, pointer-transparent",
+      "sharedJobReason": "Corner decoration for cards and tiles and shares RingCircles with Rings but pins to cx=100 cy=0 at 70% width",
       "svelte": "custom-rings--fingerprint",
       "astro": "corner-rings",
       "svelteFile": "components/corner-rings.svelte",
@@ -84,6 +104,9 @@
     {
       "name": "BandArcs",
       "group": "brand",
+      "job": "surfaces/brand-art",
+      "visual": "Faint large arcs on the end side of a brand band, hidden below md",
+      "sharedJobReason": "Uses fixed radii for the arcs in a section band. The other ring artwork uses different placement and sizing.",
       "svelte": "custom-rings--on-the-band",
       "astro": "band-arcs",
       "svelteFile": "components/band-arcs.svelte",
@@ -94,6 +117,9 @@
     {
       "name": "RingGauge",
       "group": "brand",
+      "job": "feedback/progress",
+      "visual": "Circular gauge with an arc for a fraction or dashed segments for a count",
+      "sharedJobReason": "Circular single-value gauge sized as an icon. Progress and SegmentedMeter are linear bars with labels",
       "svelte": "custom-rings--gauges",
       "astro": "ring-gauge",
       "svelteFile": "components/ring-gauge.svelte",
@@ -104,6 +130,9 @@
     {
       "name": "Scene",
       "group": "brand",
+      "job": "surfaces/live-render",
+      "visual": "Canvas host for the 3D lattice scene with a fallback slot and a corner pause/play ghost button",
+      "sharedJobReason": "Three.js scene renderer. ShaderMaterial is a 2D shader plane with poster images. Different engines and loading paths",
       "svelte": "custom-scenes-3d--default",
       "astro": "scene",
       "svelteFile": "components/scene.svelte",
@@ -114,6 +143,9 @@
     {
       "name": "Tag",
       "group": "brand",
+      "job": "surfaces/label-tag",
+      "visual": "Rounded pill with tone color, optional ring marker dot, rendered as a link when given href",
+      "sharedJobReason": "Brand pill with tones and an optional link. Badge is the stock shadcn variant badge, KindTag maps changelog kinds onto Tag",
       "svelte": "custom-tag--default",
       "astro": "tag",
       "svelteFile": "components/tag.svelte",
@@ -124,6 +156,8 @@
     {
       "name": "IconTile",
       "group": "brand",
+      "job": "surfaces/icon-tile",
+      "visual": "Square rounded tile centring one icon, bordered or tinted by tone",
       "svelte": "custom-icon-tile--default",
       "astro": "icon-tile",
       "svelteFile": "components/icon-tile.svelte",
@@ -134,6 +168,9 @@
     {
       "name": "Notice",
       "group": "brand",
+      "job": "feedback/inline-notice",
+      "visual": "Alert with tone icon, heading-font title, optional body and action row, transparent background",
+      "sharedJobReason": "Brand tone presets (info/success/warning/destructive) over Alert. Alert is the raw stock primitive Notice is built on",
       "svelte": "custom-notice--info",
       "astro": "notice",
       "svelteFile": "components/notice.svelte",
@@ -144,6 +181,9 @@
     {
       "name": "CodeBlock",
       "group": "brand",
+      "job": "code/code-sample",
+      "visual": "Bordered code panel with a header bar of file tabs or label, copy button and line-numbered highlighted lines",
+      "sharedJobReason": "Full framed sample with tabs, title and copy. CodeLines is only the numbered line grid it renders inside",
       "svelte": "custom-code-block--rust",
       "astro": "code-block",
       "svelteFile": "components/code-block.svelte",
@@ -154,6 +194,9 @@
     {
       "name": "CodeLines",
       "group": "brand",
+      "job": "code/code-sample",
+      "visual": "Grid of line numbers and syntax-highlighted mono lines with a hover tint per row",
+      "sharedJobReason": "Bare line renderer reused by CodeBlock and other frames and has no chrome, tabs or copy action of its own",
       "svelte": "custom-code-lines--default",
       "astro": "code-lines",
       "svelteFile": "components/code-lines.svelte",
@@ -164,6 +207,8 @@
     {
       "name": "CopyButton",
       "group": "brand",
+      "job": "code/copy-action",
+      "visual": "Copy icon with a label or tooltip that changes to a check mark on success",
       "svelte": "custom-copy-button--with-label",
       "astro": "copy-button",
       "svelteFile": "components/copy-button.svelte",
@@ -174,6 +219,8 @@
     {
       "name": "CryptoDonate",
       "group": "brand",
+      "job": "sections/donation-panel",
+      "visual": "Panel or inline block with title, intro and crypto wallet addresses, each with a copy button",
       "svelte": "custom-crypto-donate--panel",
       "astro": "crypto-donate",
       "svelteFile": "components/crypto-donate.svelte",
@@ -185,6 +232,8 @@
     {
       "name": "InlineCode",
       "group": "brand",
+      "job": "code/inline-code",
+      "visual": "Mono text in a muted rounded chip, sized 0.9em inside running text",
       "svelte": "custom-code-block--inline",
       "astro": "inline-code",
       "svelteFile": "components/inline-code.svelte",
@@ -195,6 +244,8 @@
     {
       "name": "Command",
       "group": "brand",
+      "job": "code/shell-command",
+      "visual": "Mono line with a brand-ink $ prompt then the command split into highlighted shell parts",
       "svelte": "custom-command--default",
       "astro": "command",
       "svelteFile": "components/command.svelte",
@@ -205,6 +256,9 @@
     {
       "name": "CommandBar",
       "group": "brand",
+      "job": "code/copy-bar",
+      "visual": "Bordered command row with a shell prompt, horizontal scrolling and an optional labelled copy button",
+      "sharedJobReason": "The spacious command layout can hide its copy button. Share the scrolling row with CommandBox and LinkBar.",
       "svelte": "custom-command--bar",
       "astro": "command-bar",
       "svelteFile": "components/command-bar.svelte",
@@ -215,6 +269,9 @@
     {
       "name": "CommandBox",
       "group": "brand",
+      "job": "code/copy-bar",
+      "visual": "Compact command row with a shell prompt and an icon-only copy button",
+      "sharedJobReason": "Dense documentation needs a tighter row and an icon-only button. Keep those options on a shared copy row.",
       "svelte": "custom-command--box",
       "astro": "command-box",
       "svelteFile": "components/command-box.svelte",
@@ -225,6 +282,9 @@
     {
       "name": "WindowChrome",
       "group": "brand",
+      "job": "surfaces/window-frame",
+      "visual": "44px title bar with red/yellow/green dots, optional icon, title text and an actions slot on the end",
+      "sharedJobReason": "Bare title-bar strip only. ProductWindow, DragWindow and TerminalWindow compose it, so it is the shared internal already",
       "svelte": "custom-window-chrome--default",
       "astro": "window-chrome",
       "svelteFile": "components/window-chrome.svelte",
@@ -236,6 +296,9 @@
     {
       "name": "TerminalWindow",
       "group": "brand",
+      "job": "code/terminal",
+      "visual": "Dark rounded card with a WindowChrome title bar and terminal icon wrapping terminal body content",
+      "sharedJobReason": "Terminal frame forcing dark mode. TerminalBody and TerminalLine are its body and line parts",
       "svelte": "custom-terminal--window",
       "astro": "terminal-window",
       "svelteFile": "components/terminal-window.svelte",
@@ -246,6 +309,9 @@
     {
       "name": "TerminalBody",
       "group": "brand",
+      "job": "code/terminal",
+      "visual": "Padded mono scroll area, min 200px tall, holding terminal lines",
+      "sharedJobReason": "Body slot of TerminalWindow with padding and overflow only. Split so callers can set height or style per demo",
       "svelte": "custom-terminal--window",
       "astro": "terminal-body",
       "svelteFile": "components/terminal-body.svelte",
@@ -256,6 +322,9 @@
     {
       "name": "TerminalLine",
       "group": "brand",
+      "job": "code/terminal",
+      "visual": "One terminal row showing a command, note, result, key and value, or output arrow",
+      "sharedJobReason": "Line kinds for terminal transcripts. Its cmd kind repeats Command's $ + ShellParts, which could be reused directly",
       "svelte": "custom-terminal--lines",
       "astro": "terminal-line",
       "svelteFile": "components/terminal-line.svelte",
@@ -266,6 +335,9 @@
     {
       "name": "Segmented",
       "group": "brand",
+      "job": "navigation/tab-strip",
+      "visual": "Bordered rounded group of small buttons with a tinted pressed state for one chosen value",
+      "sharedJobReason": "Uses pressed buttons to select a value. Check keyboard behavior and selection rules before reusing ToggleGroup.",
       "svelte": "custom-segmented--default",
       "astro": "segmented",
       "svelteFile": "components/segmented.svelte",
@@ -276,6 +348,8 @@
     {
       "name": "NumberedHeading",
       "group": "content",
+      "job": "content/heading-number",
+      "visual": "Two-digit tabular number span (01, 02) placed before a heading",
       "svelte": "content-numbered-heading--default",
       "astro": "numbered-heading",
       "svelteFile": "components/numbered-heading.svelte",
@@ -286,6 +360,9 @@
     {
       "name": "Question",
       "group": "brand",
+      "job": "content/disclosure",
+      "visual": "Expandable question with a marker or number, optional topic tag, chevron and answer below",
+      "sharedJobReason": "No-JS details/summary FAQ row. Accordion and Collapsible need bits-ui hydration, so Question stays for static pages",
       "svelte": "custom-question--default",
       "astro": "question",
       "svelteFile": "components/question.svelte",
@@ -296,6 +373,9 @@
     {
       "name": "Questions",
       "group": "brand",
+      "job": "content/faq",
+      "visual": "Top-bordered column, max 52rem, that stacks Question rows",
+      "sharedJobReason": "Plain list wrapper for Question rows. FaqSection, FaqDocument and FaqPage are full layouts that use it",
       "svelte": "custom-question--default",
       "astro": "questions",
       "svelteFile": "components/questions.svelte",
@@ -306,6 +386,9 @@
     {
       "name": "RailNav",
       "group": "content",
+      "job": "navigation/section-rail",
+      "visual": "Vertical links with a line down the leading edge and an accent stroke beside the current link",
+      "sharedJobReason": "Provides the shared link list, numbering and current-location marker for Toc and PostContents.",
       "svelte": "custom-rail-nav--default",
       "astro": "rail-nav",
       "svelteFile": "components/rail-nav.svelte",
@@ -316,6 +399,9 @@
     {
       "name": "Toc",
       "group": "brand",
+      "job": "navigation/section-rail",
+      "visual": "RailNav list with toc slot for in-page heading links, optional numbers",
+      "sharedJobReason": "Preserves the public toc slot while delegating the list to RailNav.",
       "svelte": "custom-toc--default",
       "astro": "toc",
       "svelteFile": "components/toc.svelte",
@@ -326,6 +412,9 @@
     {
       "name": "DataTable",
       "group": "brand",
+      "job": "app/data-table",
+      "visual": "Column headings above text cells, with an optional border and tinted column",
+      "sharedJobReason": "Static comparison table from column/row arrays. Table is the stock primitive, AppTableFrame wraps interactive app tables",
       "svelte": "custom-data-table--accent",
       "astro": "data-table",
       "svelteFile": "components/data-table.svelte",
@@ -336,6 +425,9 @@
     {
       "name": "BrandIcon",
       "group": "brand",
+      "job": "content/third-party-logo",
+      "visual": "24px currentColor SVG of a third-party brand path, labelled image or hidden",
+      "sharedJobReason": "Renders a given icon path. SocialIcon picks the glyph by platform name and falls back to text, then calls this",
       "svelte": "custom-brand-icon--default",
       "astro": "brand-icon",
       "svelteFile": "components/brand-icon.svelte",
@@ -346,6 +438,9 @@
     {
       "name": "LatticeTweaker",
       "group": "brand",
+      "job": "app/visual-tweaker",
+      "visual": "Storybook panel with segmented controls and sliders beside a live lattice scene or hero preview",
+      "sharedJobReason": "Tunes the 3D lattice scene settings. Other tweakers drive other renderers",
       "decision": "Storybook tweaker, Svelte only.",
       "svelte": "custom-lattice--tweaker",
       "astro": "not yet",
@@ -356,6 +451,9 @@
     {
       "name": "RingTweaker",
       "group": "brand",
+      "job": "app/visual-tweaker",
+      "visual": "Storybook panel with site, direction and speed controls beside animated rings or a hero preview",
+      "sharedJobReason": "Tunes ring motion per site seed. Other tweakers drive other renderers",
       "decision": "Storybook tweaker, Svelte only.",
       "svelte": "custom-ring-motion--tweaker",
       "astro": "not yet",
@@ -366,6 +464,9 @@
     {
       "name": "RingPresets",
       "group": "brand",
+      "job": "content/preset-gallery",
+      "visual": "Story page comparing ring motion presets side by side with a tweaker story",
+      "sharedJobReason": "Ring motion presets. PresetWall compares logo presets. Both are story-only pages",
       "pattern": true,
       "svelte": "custom-ring-motion--side-by-side",
       "astro": "not yet",
@@ -376,6 +477,9 @@
     {
       "name": "SiteHead",
       "group": "site",
+      "job": "content/page-metadata",
+      "visual": "Sets the page title, metadata, social sharing tags, structured data and initial theme",
+      "sharedJobReason": "Base head tags per page. LocalizedHead adds only hreflang alternates and canonical, so they run together",
       "svelte": "site-structure-site-head--default",
       "astro": "site-head",
       "svelteFile": "blocks/site/site-head.svelte",
@@ -386,7 +490,10 @@
     {
       "name": "Container",
       "group": "site",
-      "svelte": null,
+      "job": "surfaces/width-container",
+      "visual": "Centred full-width block with horizontal padding and a max width from a size preset",
+      "sharedJobReason": "Site width presets (narrow/wide) with 24px gutter. AppPage pads for app content with its own width scale",
+      "svelte": "piece-container--default",
       "astro": "container",
       "svelteFile": "blocks/site/container.svelte",
       "svelteItem": "container",
@@ -396,7 +503,10 @@
     {
       "name": "ButtonLink",
       "group": "site",
-      "svelte": null,
+      "job": "inputs/button",
+      "visual": "Button rendered as a link with the same variants and sizes",
+      "sharedJobReason": "Thin href wrapper of Button kept for the Astro twin. Button already accepts href, so this can become an alias",
+      "svelte": "piece-button-link--default",
       "astro": "button-link",
       "svelteFile": "blocks/site/button-link.svelte",
       "svelteItem": "button-link",
@@ -406,6 +516,9 @@
     {
       "name": "HeroShell",
       "group": "site",
+      "job": "sections/hero",
+      "visual": "Full-bleed section with a stage slot behind, optional scrim, and a grid of heading, lede, actions and notes",
+      "sharedJobReason": "Layout shell every hero uses. Hero, ProductHero, BrandHero and PersonalHero fill its slots with different art",
       "svelte": "site-hero-shell--default",
       "astro": "hero-shell",
       "svelteFile": "blocks/site/hero-shell.svelte",
@@ -416,6 +529,9 @@
     {
       "name": "Hero",
       "group": "site",
+      "job": "sections/hero",
+      "visual": "Hero with display title and accent word, lede, actions, notes and seeded rings in the aside",
+      "sharedJobReason": "Default rings hero. The other heroes differ in stage art and title treatment over the same HeroShell",
       "svelte": "site-hero--with-rings",
       "astro": "hero",
       "svelteFile": "blocks/site/hero.svelte",
@@ -426,6 +542,9 @@
     {
       "name": "HeroTitle",
       "group": "site",
+      "job": "sections/display-title",
+      "visual": "Page h1 in display or title type size",
+      "sharedJobReason": "Plain h1 for heroes. AccentTitle colours one word, ResolveTitle animates letters, MaterialText fills with a shader",
       "svelte": "site-hero--with-rings",
       "astro": "hero-title",
       "svelteFile": "blocks/site/hero-title.svelte",
@@ -436,6 +555,9 @@
     {
       "name": "HeroLede",
       "group": "site",
+      "job": "sections/hero-part",
+      "visual": "Lede paragraph in lede type under a hero title",
+      "sharedJobReason": "Lede slot of the hero. The other parts fill actions, notes and note rows",
       "svelte": "site-hero--with-rings",
       "astro": "hero-lede",
       "svelteFile": "blocks/site/hero-lede.svelte",
@@ -446,6 +568,9 @@
     {
       "name": "HeroActions",
       "group": "site",
+      "job": "sections/hero-part",
+      "visual": "Wrapping row of hero buttons with top padding",
+      "sharedJobReason": "Actions slot of HeroShell, a flex-wrap row of buttons. The other hero parts fill the lede and notes slots",
       "svelte": "site-hero--with-rings",
       "astro": "hero-actions",
       "svelteFile": "blocks/site/hero-actions.svelte",
@@ -456,6 +581,9 @@
     {
       "name": "HeroNotes",
       "group": "site",
+      "job": "sections/hero-part",
+      "visual": "Small-type wrapping row that holds hero notes",
+      "sharedJobReason": "Container for HeroNote items under the actions",
       "svelte": "site-hero--with-rings",
       "astro": "hero-notes",
       "svelteFile": "blocks/site/hero-notes.svelte",
@@ -466,6 +594,9 @@
     {
       "name": "HeroNote",
       "group": "site",
+      "job": "sections/hero-part",
+      "visual": "Inline note with a brand ring marker before the text",
+      "sharedJobReason": "Single note item with a brand marker inside HeroNotes. HeroNotes is only the wrapping row",
       "svelte": "site-hero--with-rings",
       "astro": "hero-note",
       "svelteFile": "blocks/site/hero-note.svelte",
@@ -476,6 +607,9 @@
     {
       "name": "PageIntro",
       "group": "site",
+      "job": "sections/page-intro",
+      "visual": "Page h1 with accent word, lede, small note and action buttons in a 46rem column",
+      "sharedJobReason": "Site page intro. DocsTitle, PostHeader and AppPageHeader serve docs, posts and app screens with their own extras",
       "svelte": "site-sections-page-intro--default",
       "astro": "page-intro",
       "svelteFile": "blocks/site/page-intro.svelte",
@@ -486,6 +620,9 @@
     {
       "name": "OutlineCard",
       "group": "site",
+      "job": "surfaces/content-card",
+      "visual": "Rounded outline box that is a link or div and lifts its ring on hover",
+      "sharedJobReason": "Bare ring box used by PostCard. Card is the stock header/content/footer card",
       "svelte": "site-cards-outline-card--default",
       "astro": "outline-card",
       "svelteFile": "blocks/site/outline-card.svelte",
@@ -496,6 +633,9 @@
     {
       "name": "PricingPage",
       "group": "site",
+      "job": "sections/pricing-plans",
+      "visual": "Pricing page with dot-field hero with billing toggle, plan cards, comparison table and FAQ",
+      "sharedJobReason": "Whole pricing page. PricingCard and PricingCompare are its card and table parts",
       "svelte": "site-pricing-pricing-page--torii-tools",
       "astro": "pricing-page",
       "svelteFile": "blocks/site/pricing-page.svelte",
@@ -506,6 +646,9 @@
     {
       "name": "PricingCard",
       "group": "site",
+      "job": "sections/pricing-plans",
+      "visual": "Plan card with artwork, price, features and action button, with an orange band on the selected tier",
+      "sharedJobReason": "One plan card. The page composes it and PricingCompare covers the feature table",
       "svelte": "site-pricing-pricing-card--default",
       "astro": "pricing-card",
       "svelteFile": "blocks/site/pricing-card.svelte",
@@ -516,6 +659,9 @@
     {
       "name": "PricingCompare",
       "group": "site",
+      "job": "sections/pricing-plans",
+      "visual": "Sticky-header comparison grid of plans by feature with an only-differences switch",
+      "sharedJobReason": "Feature comparison table for plans. The cards and page are separate parts",
       "svelte": "site-pricing-pricing-compare--torii-tools",
       "astro": "pricing-compare",
       "svelteFile": "blocks/site/pricing-compare.svelte",
@@ -526,6 +672,9 @@
     {
       "name": "SectionBlock",
       "group": "site",
+      "job": "sections/section-wrapper",
+      "visual": "Section band (brand, gray or plain) with padding, container and an optional SectionHead",
+      "sharedJobReason": "Adds a custom heading slot and padding presets. Share the band and container layout with Section.",
       "svelte": "sections-section-block--default",
       "astro": "section-block",
       "svelteFile": "blocks/site/section-block.svelte",
@@ -537,6 +686,9 @@
     {
       "name": "FaqSection",
       "group": "site",
+      "job": "content/faq",
+      "visual": "Two-column section with sticky heading on the left, numbered expandable questions on the right",
+      "sharedJobReason": "FAQ section for pricing and product pages. FaqDocument and FaqPage are whole pages",
       "svelte": "site-pricing-faq-section--default",
       "astro": "faq-section",
       "svelteFile": "blocks/site/faq-section.svelte",
@@ -547,6 +699,9 @@
     {
       "name": "Prose",
       "group": "content",
+      "job": "content/rendered-body",
+      "visual": "Wrapper that styles raw article HTML with the kit's prose type scale, optional copy buttons on code",
+      "sharedJobReason": "Styles arbitrary HTML. RichBlocks and DocsBlocks render typed block data instead",
       "svelte": "content-prose--default",
       "astro": "prose",
       "svelteFile": "blocks/site/prose.svelte",
@@ -557,6 +712,9 @@
     {
       "name": "Bullets",
       "group": "content",
+      "job": "content/bullet-list",
+      "visual": "Vertical list with a brand ring marker before each item",
+      "sharedJobReason": "Unfilled-marker bullets for prose. CheckList is muted with filled markers, Checks is an inline row of success dots",
       "svelte": "content-bullets--default",
       "astro": "bullets",
       "svelteFile": "blocks/site/bullets.svelte",
@@ -567,6 +725,9 @@
     {
       "name": "CheckList",
       "group": "content",
+      "job": "content/bullet-list",
+      "visual": "Vertical muted small-text list with filled brand markers",
+      "sharedJobReason": "Feature list inside cards (pricing) and could be a Bullets tone, kept for its Astro twin",
       "svelte": "content-check-list--default",
       "astro": "check-list",
       "svelteFile": "blocks/site/check-list.svelte",
@@ -577,6 +738,9 @@
     {
       "name": "LinkBar",
       "group": "content",
+      "job": "code/copy-bar",
+      "visual": "Bordered row with a shortened URL in monospace and a labelled copy button",
+      "sharedJobReason": "Displays a shortened URL and copies the full address. A shared row must support separate display and clipboard values.",
       "svelte": "content-link-bar--default",
       "astro": "link-bar",
       "svelteFile": "blocks/site/link-bar.svelte",
@@ -587,6 +751,8 @@
     {
       "name": "SummaryBox",
       "group": "content",
+      "job": "content/summary-callout",
+      "visual": "Primary-bordered box with a marker label line and body text",
       "svelte": "content-summary-box--default",
       "astro": "summary-box",
       "svelteFile": "blocks/site/summary-box.svelte",
@@ -597,6 +763,9 @@
     {
       "name": "BigNumbers",
       "group": "content",
+      "job": "surfaces/stat-figure",
+      "visual": "Grid of big figures with captions, each under a foreground top rule",
+      "sharedJobReason": "Content-page figure row. StatCard is an app KPI with trend and loading, StatTile a marketing tile with art",
       "svelte": "content-big-numbers--three",
       "astro": "big-numbers",
       "svelteFile": "blocks/site/big-numbers.svelte",
@@ -607,6 +776,8 @@
     {
       "name": "SearchBox",
       "group": "content",
+      "job": "inputs/search-field",
+      "visual": "Search input with a leading magnifier icon, max 26rem",
       "svelte": "content-search-box--default",
       "astro": "search-box",
       "svelteFile": "blocks/site/search-box.svelte",
@@ -617,6 +788,9 @@
     {
       "name": "TopicChips",
       "group": "content",
+      "job": "inputs/filter-chips",
+      "visual": "Wrapping row of pill buttons, one pressed at a time, with optional tone dots",
+      "sharedJobReason": "Single-select topic pills with no dropdown. FilterChip is a multi-select dropdown chip with a hidden form field",
       "svelte": "content-topic-chips--default",
       "astro": "topic-chips",
       "svelteFile": "blocks/site/topic-chips.svelte",
@@ -627,6 +801,9 @@
     {
       "name": "EmptyNote",
       "group": "content",
+      "job": "feedback/empty-state",
+      "visual": "Muted paragraph with a brand marker, used inside a list when nothing matches",
+      "sharedJobReason": "One-line empty text for site lists. EmptyState is the full icon, title and actions block for apps",
       "svelte": "content-empty-note--default",
       "astro": "empty-note",
       "svelteFile": "blocks/site/empty-note.svelte",
@@ -637,6 +814,8 @@
     {
       "name": "StatusPanel",
       "group": "site",
+      "job": "feedback/outcome-panel",
+      "visual": "Centred icon tile, headline, body and actions for a finished flow like unsubscribe",
       "svelte": "site-status-panel--unsubscribed",
       "astro": "status-panel",
       "svelteFile": "blocks/site/status-panel.svelte",
@@ -647,6 +826,9 @@
     {
       "name": "Typeset",
       "group": "content",
+      "job": "content/token-reference",
+      "visual": "Story page showing prose typesetting with docs, tables, chat and streaming text",
+      "sharedJobReason": "Prose type demo. The token stories cover radius, shadow, spacing, color and font scales",
       "pattern": true,
       "svelte": "design-base-typeset--documentation",
       "astro": "not yet",
@@ -657,6 +839,9 @@
     {
       "name": "Combobox",
       "group": "app",
+      "job": "inputs/pick-one",
+      "visual": "Text input that filters a dropdown list and selects one value",
+      "sharedJobReason": "Typeahead pick for long lists. Select is a fixed list, RadioGroup shows all options inline",
       "svelte": "app-combobox--default",
       "astro": "combobox",
       "svelteFile": "ui/combobox/combobox.svelte",
@@ -667,6 +852,8 @@
     {
       "name": "AppShell",
       "group": "app",
+      "job": "app/app-shell",
+      "visual": "App frame with sidebar or top bar navigation, skip link and main content area",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-shell--sidebar",
       "astro": "not yet",
@@ -677,6 +864,9 @@
     {
       "name": "AppPage",
       "group": "app",
+      "job": "surfaces/width-container",
+      "visual": "Padded app content area with a centred body at a width preset",
+      "sharedJobReason": "App screen padding and widths. Container is the site gutter used by marketing pages",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-shell--page",
       "astro": "not yet",
@@ -687,6 +877,9 @@
     {
       "name": "PageTabs",
       "group": "app",
+      "job": "navigation/tab-strip",
+      "visual": "Underlined link tabs across a page with optional counts, sticky option and arrow-key movement",
+      "sharedJobReason": "Uses links or action buttons in a navigation landmark. Only the underline styling overlaps with LineTabs.",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-shell-page-tabs--tabs-sticky",
       "astro": "not yet",
@@ -697,6 +890,9 @@
     {
       "name": "AppPageHeader",
       "group": "app",
+      "job": "sections/page-intro",
+      "visual": "App screen header with back link, breadcrumb, title, description and actions",
+      "sharedJobReason": "App screen header. PageIntro is the marketing intro, so breadcrumb and back logic stay app-only",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-shell--header",
       "astro": "not yet",
@@ -707,6 +903,9 @@
     {
       "name": "WorkspaceSwitcher",
       "group": "app",
+      "job": "app/account-menu",
+      "visual": "Sidebar button with workspace avatar and name opening a dropdown of workspaces",
+      "sharedJobReason": "Switches the active workspace. UserMenu opens profile and sign-out for the person",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-account--workspace-switcher",
       "astro": "not yet",
@@ -717,6 +916,9 @@
     {
       "name": "UserMenu",
       "group": "app",
+      "job": "app/account-menu",
+      "visual": "Sidebar button with user avatar and name opening a dropdown of account actions",
+      "sharedJobReason": "Profile and sign-out for the person. WorkspaceSwitcher changes the workspace. Trigger markup could be shared",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-account--user-menu",
       "astro": "not yet",
@@ -727,6 +929,8 @@
     {
       "name": "SettingsBlock",
       "group": "app",
+      "job": "app/settings-card",
+      "visual": "Rounded bordered block, red-tinted border in destructive tone, holding settings rows",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--block",
       "astro": "not yet",
@@ -737,6 +941,9 @@
     {
       "name": "SettingsFooter",
       "group": "app",
+      "job": "app/form-footer",
+      "visual": "Top-bordered strip with status text on one side and action buttons on the other",
+      "sharedJobReason": "Base footer strip. FormFooter adds an error notice, FormActions adds save/cancel and dirty status",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--footer",
       "astro": "not yet",
@@ -747,6 +954,8 @@
     {
       "name": "SettingsSection",
       "group": "app",
+      "job": "app/settings-section",
+      "visual": "Two-column settings section with title and description left, settings card right",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--section",
       "astro": "not yet",
@@ -757,6 +966,9 @@
     {
       "name": "FieldRow",
       "group": "app",
+      "job": "inputs/labeled-field",
+      "visual": "Field with label, optional side content, description, control and error text wired by id",
+      "sharedJobReason": "App wrapper that wires ids for any control. AuthField presets it, Field is the stock primitive set",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--field-row",
       "astro": "not yet",
@@ -767,6 +979,9 @@
     {
       "name": "SettingRow",
       "group": "app",
+      "job": "inputs/labeled-field",
+      "visual": "Settings row with label and description beside a control, with per-row save status",
+      "sharedJobReason": "Horizontal row with autosave status for settings. FieldRow stacks label over control",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--row",
       "astro": "not yet",
@@ -777,6 +992,9 @@
     {
       "name": "FormFooter",
       "group": "app",
+      "job": "app/form-footer",
+      "visual": "SettingsFooter with a destructive notice above status and actions when the form failed",
+      "sharedJobReason": "Adds a form error notice to SettingsFooter and could become an error prop on it",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--form-footer",
       "astro": "not yet",
@@ -787,6 +1005,9 @@
     {
       "name": "FormActions",
       "group": "app",
+      "job": "app/form-footer",
+      "visual": "Save button with cancel when dirty, plus saved or unsaved status with coloured markers",
+      "sharedJobReason": "Owns dirty/pending/saved state and submit wiring. The footers only lay out what they are given",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-settings--form-actions",
       "astro": "not yet",
@@ -797,6 +1018,9 @@
     {
       "name": "EmptyState",
       "group": "app",
+      "job": "feedback/empty-state",
+      "visual": "Empty block with icon tile or rings art, title, description and actions",
+      "sharedJobReason": "App empty state built on Empty. NoResults presets it for search, EmptyNote is a one-line site version",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--empty-first-use",
       "astro": "not yet",
@@ -807,6 +1031,9 @@
     {
       "name": "NoResults",
       "group": "app",
+      "job": "feedback/empty-state",
+      "visual": "EmptyState with search icon, no-results copy and a clear-filters button",
+      "sharedJobReason": "Preset of EmptyState with a clear action and could be an EmptyState kind",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--empty-no-results",
       "astro": "not yet",
@@ -817,6 +1044,8 @@
     {
       "name": "ErrorState",
       "group": "app",
+      "job": "feedback/load-error",
+      "visual": "Error block with title, description and retry button that also retries when back online",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--error-failed",
       "astro": "not yet",
@@ -827,6 +1056,8 @@
     {
       "name": "DataState",
       "group": "app",
+      "job": "feedback/async-state",
+      "visual": "Switches between loading, error, empty and loaded content with a delayed skeleton",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--data-pending",
       "astro": "not yet",
@@ -837,6 +1068,9 @@
     {
       "name": "SkeletonText",
       "group": "app",
+      "job": "feedback/loading-placeholder",
+      "visual": "Stack of grey bars, the last one two-thirds wide, standing in for text",
+      "sharedJobReason": "Text-shaped placeholder. Each skeleton mirrors a different layout so the swap does not shift",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-text",
       "astro": "not yet",
@@ -847,6 +1081,9 @@
     {
       "name": "SkeletonTable",
       "group": "app",
+      "job": "feedback/loading-placeholder",
+      "visual": "Bordered table outline with header and body rows of grey bars",
+      "sharedJobReason": "Mirrors a whole bordered table. TableSkeletonRows fills rows inside a real table instead",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-table",
       "astro": "not yet",
@@ -857,6 +1094,9 @@
     {
       "name": "SkeletonStats",
       "group": "app",
+      "job": "feedback/loading-placeholder",
+      "visual": "Grid of bordered cards each holding label, figure and trend bars",
+      "sharedJobReason": "Placeholder that mirrors StatGrid of StatCards so the KPI row does not shift on load",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-stats",
       "astro": "not yet",
@@ -867,6 +1107,9 @@
     {
       "name": "SkeletonDetails",
       "group": "app",
+      "job": "feedback/loading-placeholder",
+      "visual": "Divided rows of a short label bar and a longer value bar",
+      "sharedJobReason": "Placeholder that mirrors DetailList label/value rows so record pages do not shift on load",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-details",
       "astro": "not yet",
@@ -877,6 +1120,9 @@
     {
       "name": "SkeletonSettings",
       "group": "app",
+      "job": "feedback/loading-placeholder",
+      "visual": "Two-column settings layout with title bars beside a card of row bars",
+      "sharedJobReason": "Placeholder that mirrors the SettingsSection two-column layout and its row card",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-states--skeleton-settings",
       "astro": "not yet",
@@ -887,6 +1133,9 @@
     {
       "name": "CollectionToolbar",
       "group": "app",
+      "job": "inputs/filter-toolbar",
+      "visual": "Search, filters, sort and view controls that give way to bulk actions when rows are selected",
+      "sharedJobReason": "App collection toolbar with keyboard shortcuts. ReleaseFilters is a changelog-only search plus kind chips",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-collection--toolbar",
       "astro": "not yet",
@@ -897,6 +1146,9 @@
     {
       "name": "FilterChip",
       "group": "app",
+      "job": "inputs/filter-chips",
+      "visual": "Pill with a selection count that opens a list of checkboxes",
+      "sharedJobReason": "Multi-select dropdown chip for app filters. TopicChips is single-select pills shown inline",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-collection--filter-chip",
       "astro": "not yet",
@@ -907,6 +1159,8 @@
     {
       "name": "SortMenu",
       "group": "app",
+      "job": "inputs/sort-menu",
+      "visual": "Button opening a dropdown of sort options with a check on the current one",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-collection--sort-menu",
       "astro": "not yet",
@@ -917,6 +1171,9 @@
     {
       "name": "BulkActionBar",
       "group": "app",
+      "job": "app/row-selection",
+      "visual": "Muted toolbar showing selected count with bulk action buttons and clear",
+      "sharedJobReason": "Actions on selected rows. RowCheckbox and SelectAllCheckbox do the selecting",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-collection--bulk-action-bar",
       "astro": "not yet",
@@ -927,6 +1184,9 @@
     {
       "name": "AppTableFrame",
       "group": "app",
+      "job": "app/data-table",
+      "visual": "Rounded bordered frame around a table with optional sticky first column and scroll",
+      "sharedJobReason": "Frame for interactive app tables. DataTable is a static brand table, Table the stock primitive",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--frame",
       "astro": "not yet",
@@ -937,6 +1197,9 @@
     {
       "name": "SortableHead",
       "group": "app",
+      "job": "app/table-part",
+      "visual": "Table head cell with sort button and direction icon, aria-sort set",
+      "sharedJobReason": "Sortable column head. TableStateRow is the full-width status row",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--sortable-head",
       "astro": "not yet",
@@ -947,6 +1210,9 @@
     {
       "name": "SelectAllCheckbox",
       "group": "app",
+      "job": "app/row-selection",
+      "visual": "Header checkbox with indeterminate state for select all",
+      "sharedJobReason": "Header select-all with indeterminate. RowCheckbox selects one row",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--select-all-checkbox",
       "astro": "not yet",
@@ -957,6 +1223,9 @@
     {
       "name": "RowCheckbox",
       "group": "app",
+      "job": "app/row-selection",
+      "visual": "Checkbox in a table row with an accessible row label",
+      "sharedJobReason": "Single-row selection and pairs with SelectAllCheckbox",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--row-checkbox",
       "astro": "not yet",
@@ -967,6 +1236,9 @@
     {
       "name": "RowActions",
       "group": "app",
+      "job": "navigation/action-menu",
+      "visual": "Ghost ellipsis button at a row end opening a dropdown of row actions",
+      "sharedJobReason": "Row-scoped preset of DropdownMenu with destructive item handling. ContextMenu opens on right-click",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--row-actions",
       "astro": "not yet",
@@ -977,6 +1249,9 @@
     {
       "name": "TablePagination",
       "group": "app",
+      "job": "navigation/page-numbers",
+      "visual": "Bar with row range text, rows-per-page select and previous/next page buttons",
+      "sharedJobReason": "Table paging with page size. Pagination is the numbered page-link list",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--pagination",
       "astro": "not yet",
@@ -987,6 +1262,9 @@
     {
       "name": "TableStateRow",
       "group": "app",
+      "job": "app/table-part",
+      "visual": "Table row spanning all columns that holds an empty, error or loading message",
+      "sharedJobReason": "Full-width colSpan row that holds empty, error or loading content inside a table body. SortableHead is a column head",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--state-row",
       "astro": "not yet",
@@ -997,6 +1275,9 @@
     {
       "name": "TableSkeletonRows",
       "group": "app",
+      "job": "feedback/loading-placeholder",
+      "visual": "Table rows of grey bars sized to the real column widths",
+      "sharedJobReason": "Rows inside a real table while it loads. SkeletonTable draws the whole table outline",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-table--skeleton-rows",
       "astro": "not yet",
@@ -1007,6 +1288,9 @@
     {
       "name": "TableRecipe",
       "group": "app",
+      "job": "app/data-table",
+      "visual": "Story recipe of a full app table with toolbar, selection, sorting, paging and every load state",
+      "sharedJobReason": "Story-only recipe that composes the table parts. Nothing to merge",
       "pattern": true,
       "svelte": "app-table-recipe--recipe",
       "astro": "not yet",
@@ -1017,6 +1301,8 @@
     {
       "name": "AuthLayout",
       "group": "app",
+      "job": "app/auth-layout",
+      "visual": "Auth page with brand, title, description and form column, centred or split with art",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth-layout--centered",
       "astro": "not yet",
@@ -1027,6 +1313,9 @@
     {
       "name": "AuthField",
       "group": "app",
+      "job": "inputs/labeled-field",
+      "visual": "FieldRow with auth input styling and an optional side link like forgot password",
+      "sharedJobReason": "One-line FieldRow preset for auth forms and could be replaced by FieldRow with a class",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--auth-field",
       "astro": "not yet",
@@ -1037,6 +1326,9 @@
     {
       "name": "AuthDivider",
       "group": "app",
+      "job": "surfaces/divider",
+      "visual": "Horizontal rule split by small centred text like or",
+      "sharedJobReason": "Labelled split between provider buttons and email form. Separator is an unlabelled rule",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--auth-divider",
       "astro": "not yet",
@@ -1047,6 +1339,9 @@
     {
       "name": "SignInForm",
       "group": "app",
+      "job": "app/auth-step",
+      "visual": "Sign-in form with provider buttons, or divider, email and password fields, error notice and submit",
+      "sharedJobReason": "Sign-in step with its own fields and result handling. All auth steps share Notice/AuthField scaffolding",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--sign-in-form",
       "astro": "not yet",
@@ -1057,6 +1352,9 @@
     {
       "name": "SignUpForm",
       "group": "app",
+      "job": "app/auth-step",
+      "visual": "Sign-up form with provider buttons, name, email and password fields, terms and submit",
+      "sharedJobReason": "Account creation step with its own fields and validation",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--sign-up-form",
       "astro": "not yet",
@@ -1067,6 +1365,9 @@
     {
       "name": "ForgotPasswordForm",
       "group": "app",
+      "job": "app/auth-step",
+      "visual": "Email field with submit, then an info notice confirming the reset link was sent",
+      "sharedJobReason": "Requests a reset link with an email address and confirms delivery. ResetPasswordForm handles the new password.",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--forgot-password-form",
       "astro": "not yet",
@@ -1077,6 +1378,9 @@
     {
       "name": "ResetPasswordForm",
       "group": "app",
+      "job": "app/auth-step",
+      "visual": "New password fields with submit, or a warning notice when the reset link expired",
+      "sharedJobReason": "Set-new-password step with expired/invalid token states",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--reset-password-form",
       "astro": "not yet",
@@ -1087,6 +1391,9 @@
     {
       "name": "VerifyEmail",
       "group": "app",
+      "job": "app/auth-step",
+      "visual": "Status notices for verified, pending or failed email with resend and continue buttons",
+      "sharedJobReason": "Email verification step with resend. No form fields",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--verify-email",
       "astro": "not yet",
@@ -1097,6 +1404,8 @@
     {
       "name": "ProviderButtons",
       "group": "app",
+      "job": "app/oauth-buttons",
+      "visual": "Stacked outline buttons, one per sign-in provider with its icon, showing busy on the chosen one",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--provider-buttons",
       "astro": "not yet",
@@ -1107,6 +1416,9 @@
     {
       "name": "PasswordInput",
       "group": "app",
+      "job": "inputs/text-field",
+      "visual": "Password input with a ghost eye button at the end to show or hide the text",
+      "sharedJobReason": "Password with reveal toggle. Input is the plain field, InputGroup adds addons",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-auth--password-input",
       "astro": "not yet",
@@ -1117,6 +1429,9 @@
     {
       "name": "DetailList",
       "group": "app",
+      "job": "app/record-details",
+      "visual": "Definition list of label and value rows or columns, with copy and empty values",
+      "sharedJobReason": "The rows. DetailSection adds a titled section with actions around them",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-details--list-rows",
       "astro": "not yet",
@@ -1127,6 +1442,9 @@
     {
       "name": "DetailSection",
       "group": "app",
+      "job": "app/record-details",
+      "visual": "Section with a title, optional actions on the end and details content below",
+      "sharedJobReason": "Titled section with an actions slot around DetailList. DetailList renders only the rows",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-details--section",
       "astro": "not yet",
@@ -1137,6 +1455,8 @@
     {
       "name": "MetricTrend",
       "group": "app",
+      "job": "app/metric",
+      "visual": "Coloured up or down arrow with change text and a muted comparison label",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics--trend-rising",
       "astro": "not yet",
@@ -1147,6 +1467,9 @@
     {
       "name": "StatCard",
       "group": "app",
+      "job": "surfaces/stat-figure",
+      "visual": "Bordered card with label, large value, trend and skeletons while pending",
+      "sharedJobReason": "App KPI card with trend and loading. StatTile and BigNumbers are marketing figures",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics--card",
       "astro": "not yet",
@@ -1157,6 +1480,9 @@
     {
       "name": "StatGrid",
       "group": "app",
+      "job": "surfaces/tile-grid",
+      "visual": "Two to four column grid that holds StatCards",
+      "sharedJobReason": "Fixed column counts for KPI cards. Bento is a dense marketing grid with spans",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics--grid-demo-cards",
       "astro": "not yet",
@@ -1167,6 +1493,9 @@
     {
       "name": "SegmentedMeter",
       "group": "app",
+      "job": "feedback/progress",
+      "visual": "Labelled horizontal bar split into coloured segments with a legend and value text",
+      "sharedJobReason": "Multi-segment usage bar. Progress is one value, RingGauge circular",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics-segmented-meter--segmented-with-legend",
       "astro": "not yet",
@@ -1177,6 +1506,9 @@
     {
       "name": "UsageMeter",
       "group": "app",
+      "job": "feedback/progress",
+      "visual": "Segmented bar showing usage with optional reset and limit messages",
+      "sharedJobReason": "Preserves the usage-meter slot and delegates the bar and threshold logic to SegmentedMeter.",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-metrics--meter-below-the-warning-level",
       "astro": "not yet",
@@ -1187,6 +1519,9 @@
     {
       "name": "InlineConfirm",
       "group": "app",
+      "job": "feedback/confirm",
+      "visual": "Button that swaps in place for confirm and cancel buttons, Escape to cancel",
+      "sharedJobReason": "In-place confirm without a dialog. ConfirmAction uses a modal, AlertDialog is the stock primitive",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-actions-inline-confirm--inline-destructive",
       "astro": "not yet",
@@ -1197,6 +1532,9 @@
     {
       "name": "Toaster",
       "group": "app",
+      "job": "feedback/toast",
+      "visual": "Sonner toaster with localized labels for the notification region and close button",
+      "sharedJobReason": "Localized wrapper over svelte-sonner for apps. Sonner is the stock export kept for parity with shadcn",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-actions--toaster",
       "astro": "not yet",
@@ -1207,6 +1545,9 @@
     {
       "name": "ConfirmAction",
       "group": "app",
+      "job": "feedback/confirm",
+      "visual": "Modal alert dialog with title, description and a destructive confirm with pending state",
+      "sharedJobReason": "Opinionated destructive confirm on AlertDialog with focus handling",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-actions--confirm-destructive",
       "astro": "not yet",
@@ -1217,6 +1558,9 @@
     {
       "name": "RecordSheet",
       "group": "app",
+      "job": "surfaces/modal-overlay",
+      "visual": "Side or bottom sheet showing a record with title, body and footer actions",
+      "sharedJobReason": "Record preset on Sheet with responsive side. Sheet and Drawer are stock",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
       "svelte": "app-actions--record-sheet",
       "astro": "not yet",
@@ -1227,6 +1571,9 @@
     {
       "name": "PostHeader",
       "group": "content",
+      "job": "sections/page-intro",
+      "visual": "Post header with back link, title, lede, date and meta, with an optional framed or full cover picture",
+      "sharedJobReason": "Blog post header with cover and meta. PageIntro is the generic site intro",
       "svelte": "content-blog-post-header--with-cover",
       "astro": "post-header",
       "svelteFile": "blocks/content/post-header.svelte",
@@ -1237,6 +1584,9 @@
     {
       "name": "PostContents",
       "group": "content",
+      "job": "navigation/section-rail",
+      "visual": "Article contents as an inline list, a side rail or a floating button with reading progress",
+      "sharedJobReason": "Adds scroll tracking, a floating button and a progress ring around Toc or RailNav.",
       "svelte": "content-blog-post-contents--inline",
       "astro": "post-contents",
       "svelteFile": "blocks/content/post-contents.svelte",
@@ -1247,6 +1597,8 @@
     {
       "name": "PullQuote",
       "group": "content",
+      "job": "content/pull-quote",
+      "visual": "Quote set in the margin or inline with a ring marker before it",
       "svelte": "content-blog-pull-quote--margin",
       "astro": "pull-quote",
       "svelteFile": "blocks/content/pull-quote.svelte",
@@ -1257,6 +1609,8 @@
     {
       "name": "ShareBar",
       "group": "content",
+      "job": "content/share",
+      "visual": "Top-ruled block with a copyable link bar and share buttons, or a compact row",
       "svelte": "content-blog-share-bar--bar",
       "astro": "share-bar",
       "svelteFile": "blocks/content/share-bar.svelte",
@@ -1267,6 +1621,9 @@
     {
       "name": "PostList",
       "group": "content",
+      "job": "content/post-index",
+      "visual": "List of posts as cards or pictures with an optional lead post, searchable by topic",
+      "sharedJobReason": "Post list body. BlogIndex and MagazineIndex are full index pages around it",
       "svelte": "content-blog-post-list--cards",
       "astro": "post-list",
       "svelteFile": "blocks/content/post-list.svelte",
@@ -1277,6 +1634,9 @@
     {
       "name": "PagerLink",
       "group": "content",
+      "job": "navigation/prev-next",
+      "visual": "Muted arrow link with label, arrow before or after by kind",
+      "sharedJobReason": "Base arrow link. DocsPager pairs two as cards, BackLink is the prev preset",
       "svelte": "content-pager-link--default",
       "astro": "pager-link",
       "svelteFile": "components/pager-link.svelte",
@@ -1287,6 +1647,9 @@
     {
       "name": "PostCard",
       "group": "content",
+      "job": "content/post-teaser",
+      "visual": "Outlined card with post details, title, summary and optional corner rings",
+      "sharedJobReason": "Text post card. PictureCard leads with an image and is also used for work items",
       "svelte": "content-blog-post-card--default",
       "astro": "post-card",
       "svelteFile": "blocks/content/post-card.svelte",
@@ -1297,6 +1660,9 @@
     {
       "name": "PostMeta",
       "group": "content",
+      "job": "content/post-meta",
+      "visual": "Small line with topic tag, date, reading time and updated date",
+      "sharedJobReason": "Date, reading time, updated and topic tag line for cards and headers. Byline renders the author with avatar",
       "svelte": "content-blog-post-meta--on-a-card",
       "astro": "post-meta",
       "svelteFile": "blocks/content/post-meta.svelte",
@@ -1307,6 +1673,9 @@
     {
       "name": "Byline",
       "group": "content",
+      "job": "content/post-meta",
+      "visual": "Author avatar and name with role and links",
+      "sharedJobReason": "Author avatar, name, role and links. PostMeta renders date and topic, so a post header uses both",
       "svelte": "content-blog-byline--default",
       "astro": "byline",
       "svelteFile": "blocks/content/byline.svelte",
@@ -1317,6 +1686,8 @@
     {
       "name": "TopicCards",
       "group": "content",
+      "job": "content/topic-shelves",
+      "visual": "Cards per topic with tone tag, count and a short list of post titles",
       "svelte": "content-blog-topic-cards--default",
       "astro": "topic-cards",
       "svelteFile": "blocks/content/topic-cards.svelte",
@@ -1327,6 +1698,9 @@
     {
       "name": "MagazineIndex",
       "group": "content",
+      "job": "content/post-index",
+      "visual": "Magazine layout with lead picture card, side stack and grid of picture cards with meta",
+      "sharedJobReason": "Picture-first magazine index. BlogIndex is a filterable list page",
       "svelte": "content-blog-magazine-index--blog-hmziq-rs",
       "astro": "magazine-index",
       "svelteFile": "blocks/content/magazine-index.svelte",
@@ -1337,6 +1711,8 @@
     {
       "name": "PostArticle",
       "group": "content",
+      "job": "content/post-article",
+      "visual": "Full post with header, prose body, contents rail, share bar and optional newsletter block",
       "svelte": "content-blog-post-article--main-blog",
       "astro": "post-article",
       "svelteFile": "blocks/content/post-article.svelte",
@@ -1347,6 +1723,9 @@
     {
       "name": "BlogIndex",
       "group": "content",
+      "job": "content/post-index",
+      "visual": "Blog page with title, topic chips, search and post list",
+      "sharedJobReason": "Filterable list page with search. MagazineIndex is an image-led layout",
       "svelte": "content-blog-blog-index--claude-multi",
       "astro": "blog-index",
       "svelteFile": "blocks/content/blog-index.svelte",
@@ -1357,6 +1736,9 @@
     {
       "name": "DocsSearch",
       "group": "content",
+      "job": "navigation/search-dialog",
+      "visual": "Search trigger button with hotkey hint opening a glass dialog of docs results",
+      "sharedJobReason": "Docs search over a page index URL. SearchModal searches site content, CommandPalette runs actions",
       "svelte": "content-docs-search--default",
       "astro": "docs-search",
       "svelteFile": "blocks/content/docs-search.svelte",
@@ -1367,6 +1749,9 @@
     {
       "name": "DocsTitle",
       "group": "content",
+      "job": "sections/page-intro",
+      "visual": "Docs page title with lede and seeded rings in the top end",
+      "sharedJobReason": "Docs title with rings art. Other intros serve site, post and app pages",
       "svelte": "content-docs-title--default",
       "astro": "docs-title",
       "svelteFile": "blocks/content/docs-title.svelte",
@@ -1377,6 +1762,9 @@
     {
       "name": "DocsPager",
       "group": "content",
+      "job": "navigation/prev-next",
+      "visual": "Two cards for previous and next docs page with labels and titles",
+      "sharedJobReason": "Two-card prev/next docs pager built from PagerLink with page titles. PagerLink is a single arrow link",
       "svelte": "content-docs-pager--default",
       "astro": "docs-pager",
       "svelteFile": "blocks/content/docs-pager.svelte",
@@ -1387,6 +1775,9 @@
     {
       "name": "Timeline",
       "group": "content",
+      "job": "content/timeline",
+      "visual": "Ordered list as a stack, or a rail with a line and dots marking the current item",
+      "sharedJobReason": "Generic timeline. ReleaseTimeline and ExperienceRail feed it releases and roles",
       "svelte": "custom-timeline--rail",
       "astro": "timeline",
       "svelteFile": "components/timeline.svelte",
@@ -1397,6 +1788,9 @@
     {
       "name": "ReleaseTimeline",
       "group": "content",
+      "job": "content/timeline",
+      "visual": "Timeline of releases, latest marked, each item a release entry",
+      "sharedJobReason": "Feeds releases into Timeline and marks the latest, rendering PastReleases per item by default",
       "svelte": "content-changelog-release-timeline--default",
       "astro": "release-timeline",
       "svelteFile": "blocks/content/release-timeline.svelte",
@@ -1407,6 +1801,9 @@
     {
       "name": "ReleaseHead",
       "group": "content",
+      "job": "content/release-entry",
+      "visual": "Version heading with date, latest tag and kind counts in one row",
+      "sharedJobReason": "Release heading. ReleaseNotes lists changes, PastReleases combines both",
       "svelte": "content-changelog-release-head--in-a-timeline",
       "astro": "release-head",
       "svelteFile": "blocks/content/release-head.svelte",
@@ -1417,6 +1814,9 @@
     {
       "name": "KindTag",
       "group": "content",
+      "job": "surfaces/label-tag",
+      "visual": "Tag showing a change kind like added or fixed with its tone and optional count",
+      "sharedJobReason": "Maps a change kind to a Tag tone and could become a helper instead of a component",
       "svelte": "content-changelog-kind-tag--default",
       "astro": "kind-tag",
       "svelteFile": "blocks/content/kind-tag.svelte",
@@ -1427,6 +1827,9 @@
     {
       "name": "ReleaseNotes",
       "group": "content",
+      "job": "content/release-entry",
+      "visual": "Grouped change notes by kind with inline code, bold and links, or a short summary",
+      "sharedJobReason": "Grouped or summary change list for one release with inline code and links. ReleaseHead is the heading row",
       "svelte": "content-changelog-release-notes--grouped",
       "astro": "release-notes",
       "svelteFile": "blocks/content/release-notes.svelte",
@@ -1437,6 +1840,9 @@
     {
       "name": "PastReleases",
       "group": "content",
+      "job": "content/release-entry",
+      "visual": "Release head, title and notes together, foldable to a summary",
+      "sharedJobReason": "One full release entry combining head and notes",
       "svelte": "content-changelog-past-releases--default",
       "astro": "past-releases",
       "svelteFile": "blocks/content/past-releases.svelte",
@@ -1447,6 +1853,9 @@
     {
       "name": "ReleaseFilters",
       "group": "content",
+      "job": "inputs/filter-toolbar",
+      "visual": "Search box and kind chips above a changelog",
+      "sharedJobReason": "Changelog search plus kind chips. CollectionToolbar is the app toolbar",
       "svelte": "content-changelog-release-filters--default",
       "astro": "release-filters",
       "svelteFile": "blocks/content/release-filters.svelte",
@@ -1457,6 +1866,8 @@
     {
       "name": "ReleasePicture",
       "group": "content",
+      "job": "content/release-figure",
+      "visual": "Framed picture with ring and caption for a release",
       "svelte": "content-changelog-release-picture--settings-json",
       "astro": "release-picture",
       "svelteFile": "blocks/content/release-picture.svelte",
@@ -1467,6 +1878,9 @@
     {
       "name": "ReleaseDesk",
       "group": "content",
+      "job": "content/changelog-page",
+      "visual": "Changelog page with product hero, latest version line, filters and release list",
+      "sharedJobReason": "Hero-led changelog. ReleaseTimelinePage is a timeline-led page",
       "svelte": "content-changelog-release-desk--blog-hmziq-rs",
       "astro": "release-desk",
       "svelteFile": "blocks/content/release-desk.svelte",
@@ -1477,6 +1891,9 @@
     {
       "name": "ReleaseTimelinePage",
       "group": "content",
+      "job": "content/changelog-page",
+      "visual": "Changelog page with intro, figures, filters and a release timeline",
+      "sharedJobReason": "Timeline-led changelog. ReleaseDesk is the hero-led variant. Both can share a release list core",
       "svelte": "content-changelog-release-timeline-page--claude-multi",
       "astro": "release-timeline-page",
       "svelteFile": "blocks/content/release-timeline-page.svelte",
@@ -1487,6 +1904,9 @@
     {
       "name": "LegalSection",
       "group": "content",
+      "job": "content/legal-page",
+      "visual": "Top-ruled numbered section with h2 and body",
+      "sharedJobReason": "One numbered clause. LegalDocument and LegalPage are whole documents",
       "svelte": "content-legal-section--default",
       "astro": "legal-section",
       "svelteFile": "blocks/content/legal-section.svelte",
@@ -1497,6 +1917,9 @@
     {
       "name": "ChannelCard",
       "group": "content",
+      "job": "content/contact-channels",
+      "visual": "Contact card or row with icon, label, handle, summary and optional copy",
+      "sharedJobReason": "Single channel as a card or grid row with optional copy. ContactChannels lays out a list of them",
       "svelte": "content-channel-card--default",
       "astro": "channel-card",
       "svelteFile": "components/channel-card.svelte",
@@ -1507,6 +1930,9 @@
     {
       "name": "ContactPage",
       "group": "content",
+      "job": "content/contact-page",
+      "visual": "Contact page with intro prose and a grid of channel cards",
+      "sharedJobReason": "Puts prose above a channel grid. ContactDirect places the channels next to a personal profile.",
       "svelte": "content-contact-page--default",
       "astro": "contact-page",
       "svelteFile": "blocks/content/contact-page.svelte",
@@ -1517,6 +1943,9 @@
     {
       "name": "ContactChannels",
       "group": "content",
+      "job": "content/contact-channels",
+      "visual": "Channel list as card grid or rows with icons and copy",
+      "sharedJobReason": "Lays out many channels as a card grid or subgrid rows with icons. ChannelCard is one channel",
       "svelte": "content-contact-channels--default",
       "astro": "contact-channels",
       "svelteFile": "blocks/content/contact-channels.svelte",
@@ -1527,6 +1956,9 @@
     {
       "name": "Checks",
       "group": "content",
+      "job": "content/bullet-list",
+      "visual": "Wrapping row of short items each with a filled success marker",
+      "sharedJobReason": "Inline row of checks. Bullets and CheckList are vertical lists",
       "svelte": "content-checks--default",
       "astro": "checks",
       "svelteFile": "blocks/content/checks.svelte",
@@ -1538,6 +1970,8 @@
     {
       "name": "InstallBlock",
       "group": "content",
+      "job": "code/install-commands",
+      "visual": "Package manager switch with version tag, install command bar and feature checks",
       "svelte": "content-docs-install-block--default",
       "astro": "install-block",
       "svelteFile": "blocks/content/install-block.svelte",
@@ -1549,6 +1983,9 @@
     {
       "name": "InstallPage",
       "group": "content",
+      "job": "content/get-the-app",
+      "visual": "Install page with intro, package name, install block and steps",
+      "sharedJobReason": "For packages installed by command. DownloadPage serves binaries",
       "svelte": "content-docs-install-page--default",
       "astro": "install-page",
       "svelteFile": "blocks/content/install-page.svelte",
@@ -1559,6 +1996,9 @@
     {
       "name": "DownloadPage",
       "group": "content",
+      "job": "content/get-the-app",
+      "visual": "Download page with intro, detected asset panel and channel list of downloads",
+      "sharedJobReason": "For binaries with OS detection. InstallPage serves package commands",
       "svelte": "content-download-page--channels-and-sniffed-asset",
       "astro": "download-page",
       "svelteFile": "blocks/content/download-page.svelte",
@@ -1569,6 +2009,8 @@
     {
       "name": "ProjectDetail",
       "group": "content",
+      "job": "content/project-detail",
+      "visual": "Project page with back link, mark and name, tags, links panel and body",
       "svelte": "content-projects-project-detail--with-panel-and-body",
       "astro": "project-detail",
       "svelteFile": "blocks/content/project-detail.svelte",
@@ -1579,6 +2021,9 @@
     {
       "name": "ProjectIndex",
       "group": "content",
+      "job": "content/project-index",
+      "visual": "Project list page with section head and topic filter chips",
+      "sharedJobReason": "Filterable index page. ProjectRows is a compact list with side nav",
       "svelte": "content-projects-project-index--default",
       "astro": "project-index",
       "svelteFile": "blocks/content/project-index.svelte",
@@ -1589,6 +2034,8 @@
     {
       "name": "ProviderPage",
       "group": "content",
+      "job": "content/provider-page",
+      "visual": "Provider page with intro, provider cards and comparison table",
       "svelte": "content-providers-provider-page--full-page",
       "astro": "provider-page",
       "svelteFile": "blocks/content/provider-page.svelte",
@@ -1599,6 +2046,9 @@
     {
       "name": "RichBlocks",
       "group": "content",
+      "job": "content/rendered-body",
+      "visual": "Stack of headings, paragraphs and bullet lists from simple tuple blocks",
+      "sharedJobReason": "Tuple blocks for FAQ answers and could migrate to DocsBlocks' richer block type",
       "svelte": "content-rich-blocks--default",
       "astro": "rich-blocks",
       "svelteFile": "blocks/content/rich-blocks.svelte",
@@ -1609,6 +2059,9 @@
     {
       "name": "CtaPanel",
       "group": "content",
+      "job": "sections/call-to-action",
+      "visual": "Ringed panel with title, line and action buttons",
+      "sharedJobReason": "Inline CTA panel. NewsletterBand is a brand band with a signup form",
       "svelte": "content-cta-panel--default",
       "astro": "cta-panel",
       "svelteFile": "blocks/content/cta-panel.svelte",
@@ -1619,6 +2072,9 @@
     {
       "name": "FaqDocument",
       "group": "content",
+      "job": "content/faq",
+      "visual": "FAQ page with intro and numbered expandable answers",
+      "sharedJobReason": "Flat FAQ page from data with RichBlocks answers inside SitePage. FaqPage groups by topic with chips",
       "svelte": "content-faq-document--default",
       "astro": "faq-document",
       "svelteFile": "blocks/content/faq-document.svelte",
@@ -1629,6 +2085,9 @@
     {
       "name": "FaqPage",
       "group": "content",
+      "job": "content/faq",
+      "visual": "FAQ page with a large two-tone title, intro and grouped numbered questions",
+      "sharedJobReason": "Topic-grouped FAQ page. FaqDocument is a flat list",
       "svelte": "content-faq-page--claude-multi",
       "astro": "faq-page",
       "svelteFile": "blocks/content/faq-page.svelte",
@@ -1639,6 +2098,9 @@
     {
       "name": "AboutPage",
       "group": "content",
+      "job": "content/about-page",
+      "visual": "About page with prose, groups and actions",
+      "sharedJobReason": "Prose-led about page. AboutEssay is a hero-led essay",
       "svelte": "content-about-page--default",
       "astro": "about-page",
       "svelteFile": "blocks/content/about-page.svelte",
@@ -1649,6 +2111,8 @@
     {
       "name": "NotFoundPage",
       "group": "content",
+      "job": "content/not-found",
+      "visual": "404 page with title, lede, actions and optional art",
       "svelte": "content-not-found-page--claude-multi",
       "astro": "not-found-page",
       "svelteFile": "blocks/content/not-found-page.svelte",
@@ -1659,6 +2123,9 @@
     {
       "name": "Radius",
       "group": "content",
+      "job": "content/token-reference",
+      "visual": "Story grid of boxes rounded at each radius token with the token name and value",
+      "sharedJobReason": "Radius tokens. Radius, Shadow, Spacing and Color are stories of one tokens file, each owning one scale anchor",
       "pattern": true,
       "svelte": "design-base-tokens--radius",
       "astro": "not yet",
@@ -1669,6 +2136,9 @@
     {
       "name": "Shadow",
       "group": "content",
+      "job": "content/token-reference",
+      "visual": "Story grid of cards raised by each shadow token with its name",
+      "sharedJobReason": "Shadow scale story in the shared tokens file. Separate roster anchor per scale",
       "pattern": true,
       "svelte": "design-base-tokens--shadow",
       "astro": "not yet",
@@ -1679,6 +2149,9 @@
     {
       "name": "Spacing",
       "group": "content",
+      "job": "content/token-reference",
+      "visual": "Story list of bars sized to each spacing token with name and pixel value",
+      "sharedJobReason": "Spacing scale story in the shared tokens file",
       "pattern": true,
       "svelte": "design-base-tokens--spacing",
       "astro": "not yet",
@@ -1689,6 +2162,9 @@
     {
       "name": "Color",
       "group": "content",
+      "job": "content/token-reference",
+      "visual": "Story swatches of functional and component colors with names and contrast ratios",
+      "sharedJobReason": "Color story in the shared tokens file covering functional, component and contrast panels",
       "pattern": true,
       "svelte": "design-base-tokens--color-functional",
       "astro": "not yet",
@@ -1699,6 +2175,9 @@
     {
       "name": "Typography",
       "group": "content",
+      "job": "content/token-reference",
+      "visual": "Font specimen rows at each size per family with size labels on the start",
+      "sharedJobReason": "Demonstrates font families, sizes and weights. Typeset shows how they work in prose.",
       "decision": "Storybook docs page, Svelte only.",
       "svelte": "design-base-tokens--typography-font-family",
       "astro": "not yet",
@@ -1709,6 +2188,9 @@
     {
       "name": "BrandDocs",
       "group": "brand",
+      "job": "content/brand-guide",
+      "visual": "Brand docs story pages with introduction, typography, colors, writing, icons, signature, components",
+      "sharedJobReason": "Docs entry story. Icons, Signature and CustomComponents are components it embeds as pages",
       "pattern": true,
       "svelte": "brand--introduction",
       "astro": "not yet",
@@ -1719,6 +2201,8 @@
     {
       "name": "AspectRatio",
       "group": "app",
+      "job": "surfaces/media-frame",
+      "visual": "Box that holds its child at a fixed aspect ratio",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-aspectratio--default",
       "astro": "not yet",
@@ -1729,6 +2213,9 @@
     {
       "name": "Badge",
       "group": "app",
+      "job": "surfaces/label-tag",
+      "visual": "Small rounded badge in default, secondary, outline or destructive colors",
+      "sharedJobReason": "Stock Starwind/shadcn badge twinned to Astro. Tag adds brand tones, marker and link, so keep both until Tag covers variants",
       "svelte": "ui-base-badge--default",
       "astro": "badge",
       "svelteFile": "ui/badge/badge.svelte",
@@ -1739,6 +2226,9 @@
     {
       "name": "Collapsible",
       "group": "app",
+      "job": "content/disclosure",
+      "visual": "Trigger that shows or hides a single content region with animation",
+      "sharedJobReason": "Single bits-ui region. Accordion manages a group, Question is no-JS details",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-collapsible--default",
       "astro": "not yet",
@@ -1749,6 +2239,9 @@
     {
       "name": "Empty",
       "group": "app",
+      "job": "feedback/empty-state",
+      "visual": "Stock empty layout with media, title, description and content slots, centred",
+      "sharedJobReason": "Stock primitive EmptyState composes and stays for direct shadcn use",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-empty--default",
       "astro": "not yet",
@@ -1759,6 +2252,8 @@
     {
       "name": "Kbd",
       "group": "app",
+      "job": "code/key-hint",
+      "visual": "Small bordered key caps, alone or grouped, for keyboard shortcuts",
       "svelte": "ui-base-kbd--group",
       "astro": "kbd",
       "svelteFile": "ui/kbd/kbd.svelte",
@@ -1769,6 +2264,9 @@
     {
       "name": "Progress",
       "group": "app",
+      "job": "feedback/progress",
+      "visual": "Thin rounded track filled to one percentage",
+      "sharedJobReason": "Stock single-value bar twinned to Astro. Meters add labels and segments",
       "svelte": "ui-base-progress--default",
       "astro": "progress",
       "svelteFile": "ui/progress/progress.svelte",
@@ -1779,6 +2277,9 @@
     {
       "name": "Spinner",
       "group": "app",
+      "job": "feedback/status-indicator",
+      "visual": "Spinning loader icon, also shown inside a button",
+      "sharedJobReason": "Indeterminate busy icon. StatusRing shows on, off and busy states of a service",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-spinner--with-button",
       "astro": "not yet",
@@ -1789,6 +2290,9 @@
     {
       "name": "Toggle",
       "group": "app",
+      "job": "inputs/binary-toggle",
+      "visual": "Button that stays pressed or unpressed with a tinted on state",
+      "sharedJobReason": "aria-pressed button for toolbar options. Switch and Checkbox submit form values",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-toggle--default",
       "astro": "not yet",
@@ -1799,6 +2303,9 @@
     {
       "name": "ToggleGroup",
       "group": "app",
+      "job": "inputs/pick-one",
+      "visual": "Row of joined toggle buttons, single or multiple selection",
+      "sharedJobReason": "Stock bits-ui group. Segmented duplicates its single mode and should move onto it",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-togglegroup--default",
       "astro": "not yet",
@@ -1809,6 +2316,9 @@
     {
       "name": "Accordion",
       "group": "app",
+      "job": "content/disclosure",
+      "visual": "Stack of bordered rows, each opening its own panel with a chevron",
+      "sharedJobReason": "Grouped bits-ui disclosure with single/multiple open modes",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-accordion--default",
       "astro": "not yet",
@@ -1819,6 +2329,9 @@
     {
       "name": "Carousel",
       "group": "app",
+      "job": "surfaces/horizontal-scroller",
+      "visual": "Row of slides with previous and next arrow buttons",
+      "sharedJobReason": "User-paged slides via Embla. Marquee auto-scrolls pills and has no paging",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-carousel--default",
       "astro": "not yet",
@@ -1829,6 +2342,9 @@
     {
       "name": "HoverCard",
       "group": "app",
+      "job": "surfaces/anchored-popup",
+      "visual": "Card that opens on link hover with a delay",
+      "sharedJobReason": "Hover preview of rich content. Tooltip is short text, Popover opens on click",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-hovercard--default",
       "astro": "not yet",
@@ -1839,6 +2355,9 @@
     {
       "name": "NavigationMenu",
       "group": "app",
+      "job": "navigation/top-menu",
+      "visual": "Horizontal menu whose items open flyout panels of links",
+      "sharedJobReason": "Site flyout navigation. Menubar is app-style command menus with roving focus",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-navigationmenu--default",
       "astro": "not yet",
@@ -1849,6 +2368,9 @@
     {
       "name": "Pagination",
       "group": "app",
+      "job": "navigation/page-numbers",
+      "visual": "Row of numbered page links with ellipsis, previous and next",
+      "sharedJobReason": "Page links for content lists. TablePagination adds range text and rows-per-page",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-pagination--default",
       "astro": "not yet",
@@ -1859,6 +2381,8 @@
     {
       "name": "ResizablePanelGroup",
       "group": "app",
+      "job": "surfaces/resizable-panes",
+      "visual": "Panels separated by draggable handles that resize them",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-resizablepanelgroup--default",
       "astro": "not yet",
@@ -1869,6 +2393,8 @@
     {
       "name": "ScrollArea",
       "group": "app",
+      "job": "surfaces/scroll-region",
+      "visual": "Box with thin overlay scrollbars on overflow",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-scrollarea--default",
       "astro": "not yet",
@@ -1879,6 +2405,9 @@
     {
       "name": "Tabs",
       "group": "app",
+      "job": "navigation/tab-strip",
+      "visual": "Pill-shaped tabs with the active tab raised above its panel",
+      "sharedJobReason": "Stock tablist with panels twinned to Astro. LineTabs is the same contract in the brand underline look",
       "svelte": "ui-base-tabs--default",
       "astro": "tabs",
       "svelteFile": "ui/tabs/tabs.svelte",
@@ -1889,6 +2418,9 @@
     {
       "name": "Calendar",
       "group": "app",
+      "job": "inputs/date-pick",
+      "visual": "Month grid of days with navigation arrows to pick a date",
+      "sharedJobReason": "Inline calendar. DatePicker wraps it in a popover trigger",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-calendar--default",
       "astro": "not yet",
@@ -1899,6 +2431,9 @@
     {
       "name": "ContextMenu",
       "group": "app",
+      "job": "navigation/action-menu",
+      "visual": "Menu of actions opened by right-click on an area",
+      "sharedJobReason": "Right-click trigger. DropdownMenu and RowActions open from a button",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-contextmenu--default",
       "astro": "not yet",
@@ -1909,6 +2444,9 @@
     {
       "name": "Drawer",
       "group": "app",
+      "job": "surfaces/modal-overlay",
+      "visual": "Panel sliding up from the bottom with a grab handle",
+      "sharedJobReason": "Vaul touch drawer with drag-to-close. Sheet slides from a side without drag",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-drawer--default",
       "astro": "not yet",
@@ -1919,6 +2457,9 @@
     {
       "name": "Menubar",
       "group": "app",
+      "job": "navigation/top-menu",
+      "visual": "Horizontal bar of app menus like File and Edit with submenus",
+      "sharedJobReason": "Desktop command menus. NavigationMenu is for site links",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-menubar--default",
       "astro": "not yet",
@@ -1929,6 +2470,9 @@
     {
       "name": "Field",
       "group": "app",
+      "job": "inputs/labeled-field",
+      "visual": "Stock field parts with legend, label, control, description and error stacked",
+      "sharedJobReason": "Stock primitives twinned to Astro that FieldRow composes",
       "svelte": "ui-base-field--with-input",
       "astro": "field",
       "svelteFile": "ui/field/field.svelte",
@@ -1939,6 +2483,8 @@
     {
       "name": "Form",
       "group": "app",
+      "job": "inputs/form-validation",
+      "visual": "Story of a validated form showing field errors and a submit button",
       "pattern": true,
       "svelte": "ui-base-form--default",
       "astro": "not yet",
@@ -1949,6 +2495,8 @@
     {
       "name": "ButtonGroup",
       "group": "app",
+      "job": "inputs/button-group",
+      "visual": "Buttons joined in a row sharing borders and corners",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-buttongroup--default",
       "astro": "not yet",
@@ -1959,6 +2507,9 @@
     {
       "name": "Bubble",
       "group": "app",
+      "job": "app/chat-message",
+      "visual": "Speech bubble filled primary or muted, aligned by its message row",
+      "sharedJobReason": "Bubble shape and colors. Message is the aligned row holding avatar and bubbles",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-bubble--default",
       "astro": "not yet",
@@ -1969,6 +2520,9 @@
     {
       "name": "Item",
       "group": "app",
+      "job": "surfaces/list-row",
+      "visual": "Row with media, title, description and actions, outline or muted",
+      "sharedJobReason": "Stock shadcn item. ListRow is the brand row twinned to Astro. Candidate to merge onto Item",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-item--default",
       "astro": "not yet",
@@ -1979,6 +2533,9 @@
     {
       "name": "DatePicker",
       "group": "app",
+      "job": "inputs/date-pick",
+      "visual": "Button with a date label that opens a calendar popover",
+      "sharedJobReason": "Story pattern combining Popover and Calendar behind a button. Calendar alone is inline",
       "pattern": true,
       "svelte": "ui-base-datepicker--with-popover",
       "astro": "not yet",
@@ -1989,6 +2546,9 @@
     {
       "name": "Icons",
       "group": "brand",
+      "job": "content/brand-guide",
+      "visual": "Docs page grid of the icon set with names",
+      "sharedJobReason": "Icon set reference page embedded in BrandDocs. Each brand-guide piece owns one docs topic",
       "decision": "Storybook docs page, Svelte only.",
       "svelte": "brand--icons",
       "astro": "not yet",
@@ -1999,6 +2559,9 @@
     {
       "name": "Signature",
       "group": "brand",
+      "job": "content/brand-guide",
+      "visual": "Docs page of email signature samples to copy",
+      "sharedJobReason": "Email signature samples page embedded in BrandDocs. Separate topic from icons and components",
       "decision": "Storybook docs page, Svelte only; not shipped in the registry (it names the maker).",
       "svelte": "brand--signature",
       "astro": "not yet",
@@ -2009,6 +2572,9 @@
     {
       "name": "CustomComponents",
       "group": "brand",
+      "job": "content/brand-guide",
+      "visual": "Docs page listing the kit's custom components with live samples",
+      "sharedJobReason": "Custom component reference page embedded in BrandDocs with live samples",
       "decision": "Storybook docs page, Svelte only.",
       "svelte": "brand--custom-components",
       "astro": "not yet",
@@ -2019,6 +2585,9 @@
     {
       "name": "Alert",
       "group": "app",
+      "job": "feedback/inline-notice",
+      "visual": "Stock bordered alert with icon, title and description",
+      "sharedJobReason": "Stock primitive twinned to Astro that Notice wraps with brand tones",
       "svelte": "ui-base-alert--default",
       "astro": "alert",
       "svelteFile": "ui/alert/alert.svelte",
@@ -2029,6 +2598,9 @@
     {
       "name": "AlertDialog",
       "group": "app",
+      "job": "feedback/confirm",
+      "visual": "Modal alert with title, description, cancel and action buttons",
+      "sharedJobReason": "Stock primitive ConfirmAction builds on, twinned to Astro",
       "svelte": "ui-base-alertdialog--default",
       "astro": "alert-dialog",
       "svelteFile": "ui/alert-dialog/alert-dialog.svelte",
@@ -2039,6 +2611,8 @@
     {
       "name": "Attachment",
       "group": "app",
+      "job": "app/chat-attachment",
+      "visual": "File chip with type icon, name and size",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-attachment--default",
       "astro": "not yet",
@@ -2049,6 +2623,8 @@
     {
       "name": "UiMarker",
       "group": "app",
+      "job": "app/chat-status-line",
+      "visual": "Small muted chat line, plain, underlined or split by rules, with optional icon",
       "decision": "Stock shadcn-svelte piece; the Astro kit covers it with the custom Marker piece.",
       "svelte": "ui-base-marker--default",
       "astro": "not yet",
@@ -2059,6 +2635,9 @@
     {
       "name": "Message",
       "group": "app",
+      "job": "app/chat-message",
+      "visual": "Chat row aligned start or end with avatar and stacked bubbles",
+      "sharedJobReason": "Alignment row that places avatar and bubbles start or end. Bubble is only the coloured shape inside it",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-message--default",
       "astro": "not yet",
@@ -2069,6 +2648,8 @@
     {
       "name": "MessageScroller",
       "group": "app",
+      "job": "app/chat-scroll",
+      "visual": "Scroll area for chat messages that stays pinned to the newest one",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-messagescroller--default",
       "astro": "not yet",
@@ -2079,6 +2660,8 @@
     {
       "name": "Questionnaire",
       "group": "app",
+      "job": "app/guided-questions",
+      "visual": "Form that walks through questions one at a time with back and next",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-questionnaire--default",
       "astro": "not yet",
@@ -2089,6 +2672,8 @@
     {
       "name": "Avatar",
       "group": "app",
+      "job": "surfaces/avatar",
+      "visual": "Round image with initials fallback",
       "svelte": "ui-base-avatar--default",
       "astro": "avatar",
       "svelteFile": "ui/avatar/avatar.svelte",
@@ -2099,6 +2684,8 @@
     {
       "name": "Breadcrumb",
       "group": "app",
+      "job": "navigation/breadcrumb",
+      "visual": "Row of links separated by chevrons ending in the current page",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-breadcrumb--default",
       "astro": "not yet",
@@ -2109,6 +2696,9 @@
     {
       "name": "Button",
       "group": "app",
+      "job": "inputs/button",
+      "visual": "Button in default, outline, ghost, secondary, destructive and link styles at several sizes",
+      "sharedJobReason": "Stock button twinned to Astro. The base the others wrap",
       "svelte": "ui-base-button--default",
       "astro": "button",
       "svelteFile": "ui/button/button.svelte",
@@ -2119,6 +2709,9 @@
     {
       "name": "IconButton",
       "group": "app",
+      "job": "inputs/button",
+      "visual": "Square button holding one icon with a required accessible label",
+      "sharedJobReason": "Enforces an aria label for icon-only use and could become a Button size plus label rule",
       "decision": "ui primitive is Svelte-only; the Astro kit has no icon button yet.",
       "svelte": "ui-base-icon-button--default",
       "astro": "not yet",
@@ -2129,6 +2722,9 @@
     {
       "name": "Card",
       "group": "app",
+      "job": "surfaces/content-card",
+      "visual": "Bordered card with header, title, description, content and footer slots",
+      "sharedJobReason": "Stock card twinned to Astro. OutlineCard is a bare link box",
       "svelte": "ui-base-card--default",
       "astro": "card",
       "svelteFile": "ui/card/card.svelte",
@@ -2139,6 +2735,9 @@
     {
       "name": "Chart",
       "group": "app",
+      "job": "app/data-chart",
+      "visual": "LayerChart area, bar and line charts with tooltips and legends",
+      "sharedJobReason": "Stock chart pattern on LayerChart. ProductVisuals is the brand trend chart",
       "pattern": true,
       "svelte": "ui-base-chart--stacked-area-chart",
       "astro": "not yet",
@@ -2149,6 +2748,9 @@
     {
       "name": "Checkbox",
       "group": "app",
+      "job": "inputs/binary-toggle",
+      "visual": "Square box with a check mark",
+      "sharedJobReason": "Form checkbox twinned to Astro that submits a value. Toggle is a pressed button, Switch an instant setting",
       "svelte": "ui-base-checkbox--default",
       "astro": "checkbox",
       "svelteFile": "ui/checkbox/checkbox.svelte",
@@ -2159,6 +2761,9 @@
     {
       "name": "Input",
       "group": "app",
+      "job": "inputs/text-field",
+      "visual": "Single-line bordered text box",
+      "sharedJobReason": "Plain single-line field twinned to Astro. PasswordInput and InputGroup are built on it",
       "svelte": "ui-base-input--default",
       "astro": "input",
       "svelteFile": "ui/input/input.svelte",
@@ -2169,6 +2774,9 @@
     {
       "name": "Label",
       "group": "app",
+      "job": "inputs/labeled-field",
+      "visual": "Text label bound to a control",
+      "sharedJobReason": "Bare label element twinned to Astro. FieldRow and Field compose it with description and error",
       "svelte": "ui-base-label--default",
       "astro": "label",
       "svelteFile": "ui/label/label.svelte",
@@ -2179,6 +2787,9 @@
     {
       "name": "Popover",
       "group": "app",
+      "job": "surfaces/anchored-popup",
+      "visual": "Panel that opens beside a trigger on click",
+      "sharedJobReason": "Click-opened anchored panel with focus trap for interactive content. Tooltip and HoverCard open on hover",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-popover--default",
       "astro": "not yet",
@@ -2189,6 +2800,9 @@
     {
       "name": "RadioGroup",
       "group": "app",
+      "job": "inputs/pick-one",
+      "visual": "Group of round radio options, all visible",
+      "sharedJobReason": "Shows every option inline as radios. Select hides them in a dropdown, Combobox filters by typing",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-radiogroup--default",
       "astro": "not yet",
@@ -2199,6 +2813,9 @@
     {
       "name": "Select",
       "group": "app",
+      "job": "inputs/pick-one",
+      "visual": "Button that opens a list to pick one value",
+      "sharedJobReason": "Fixed short option list hidden in a dropdown. RadioGroup shows them inline, Combobox filters",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-select--default",
       "astro": "not yet",
@@ -2209,6 +2826,9 @@
     {
       "name": "Separator",
       "group": "app",
+      "job": "surfaces/divider",
+      "visual": "Thin rule, horizontal or vertical",
+      "sharedJobReason": "Plain rule twinned to Astro. AuthDivider puts a centred word between two rules",
       "svelte": "ui-base-separator--default",
       "astro": "separator",
       "svelteFile": "ui/separator/separator.svelte",
@@ -2219,6 +2839,9 @@
     {
       "name": "Sheet",
       "group": "app",
+      "job": "surfaces/modal-overlay",
+      "visual": "Panel sliding in from a side with header and close button",
+      "sharedJobReason": "Stock side sheet twinned to Astro. Drawer slides from the bottom with drag, RecordSheet presets record layout",
       "svelte": "ui-base-sheet--default",
       "astro": "sheet",
       "svelteFile": "ui/sheet/sheet.svelte",
@@ -2229,6 +2852,9 @@
     {
       "name": "Skeleton",
       "group": "app",
+      "job": "feedback/loading-placeholder",
+      "visual": "Grey pulsing rounded block",
+      "sharedJobReason": "Base pulsing block every shaped skeleton composes. The others encode a layout's geometry",
       "svelte": "ui-base-skeleton--default",
       "astro": "skeleton",
       "svelteFile": "ui/skeleton/skeleton.svelte",
@@ -2239,6 +2865,8 @@
     {
       "name": "Slider",
       "group": "app",
+      "job": "inputs/range",
+      "visual": "Track with a draggable thumb for a value or range",
       "svelte": "ui-base-slider--default",
       "astro": "slider",
       "svelteFile": "ui/slider/slider.svelte",
@@ -2249,6 +2877,9 @@
     {
       "name": "Sonner",
       "group": "app",
+      "job": "feedback/toast",
+      "visual": "Stack of toast messages in a screen corner",
+      "sharedJobReason": "Stock svelte-sonner export, Svelte only by decision",
       "decision": "Stock sonner wrapper; the Astro toast is Starwind's own component, no provable twin.",
       "svelte": "ui-base-sonner--default",
       "astro": "not yet",
@@ -2259,6 +2890,9 @@
     {
       "name": "Switch",
       "group": "app",
+      "job": "inputs/binary-toggle",
+      "visual": "Sliding on/off switch",
+      "sharedJobReason": "Immediate on/off setting twinned to Astro. Checkbox submits a form value, Toggle is a pressed button",
       "svelte": "ui-base-switch--default",
       "astro": "switch",
       "svelteFile": "ui/switch/switch.svelte",
@@ -2269,6 +2903,9 @@
     {
       "name": "Table",
       "group": "app",
+      "job": "app/data-table",
+      "visual": "Table with head, body, footer and caption parts",
+      "sharedJobReason": "Stock table parts twinned to Astro that DataTable and AppTableFrame wrap",
       "svelte": "ui-base-table--default",
       "astro": "table",
       "svelteFile": "ui/table/table.svelte",
@@ -2279,6 +2916,9 @@
     {
       "name": "Textarea",
       "group": "app",
+      "job": "inputs/text-field",
+      "visual": "Multi-line text box that grows with content",
+      "sharedJobReason": "Multi-line text entry. Input is single-line, so the element and resizing differ",
       "svelte": "ui-base-textarea--default",
       "astro": "textarea",
       "svelteFile": "ui/textarea/textarea.svelte",
@@ -2289,6 +2929,9 @@
     {
       "name": "Dialog",
       "group": "app",
+      "job": "surfaces/modal-overlay",
+      "visual": "Centred dialog with title and close over a dimmed page",
+      "sharedJobReason": "Stock centred modal dialog. Sheet and Drawer slide in from edges, RecordSheet presets record content",
       "decision": "Stock shadcn-svelte piece; no Starwind twin is vendored.",
       "svelte": "ui-base-dialog--default",
       "astro": "not yet",
@@ -2299,6 +2942,9 @@
     {
       "name": "DropdownMenu",
       "group": "app",
+      "job": "navigation/action-menu",
+      "visual": "Menu of items, checkboxes and submenus under a button",
+      "sharedJobReason": "Stock button-opened menu twinned to Astro. RowActions presets it for table rows, ContextMenu opens on right-click",
       "svelte": "ui-base-dropdownmenu--default",
       "astro": "dropdown-menu",
       "svelteFile": "ui/dropdown-menu/dropdown-menu.svelte",
@@ -2309,6 +2955,8 @@
     {
       "name": "Sidebar",
       "group": "app",
+      "job": "navigation/app-sidebar",
+      "visual": "Collapsible side panel of grouped navigation links with icon mode",
       "svelte": "ui-base-sidebar--simple",
       "astro": "sidebar",
       "svelteFile": "ui/sidebar/sidebar.svelte",
@@ -2319,6 +2967,9 @@
     {
       "name": "Tooltip",
       "group": "app",
+      "job": "surfaces/anchored-popup",
+      "visual": "Small dark text label on hover or focus",
+      "sharedJobReason": "Short text hint on hover or focus twinned to Astro. HoverCard shows rich content, Popover opens on click",
       "svelte": "ui-base-tooltip--default",
       "astro": "tooltip",
       "svelteFile": "ui/tooltip/tooltip.svelte",
@@ -2329,6 +2980,8 @@
     {
       "name": "InputOtp",
       "group": "app",
+      "job": "inputs/one-time-code",
+      "visual": "Row of single-character boxes for a verification code",
       "svelte": "ui-base-inputotp--default",
       "astro": "input-otp",
       "svelteFile": "ui/input-otp/input-otp.svelte",
@@ -2339,6 +2992,9 @@
     {
       "name": "InputGroup",
       "group": "app",
+      "job": "inputs/text-field",
+      "visual": "Text field with icons, text or buttons inside its border",
+      "sharedJobReason": "Field with addons twinned to Astro. SearchBox and PasswordInput are built on it or Input",
       "svelte": "ui-base-inputgroup--with-icons",
       "astro": "input-group",
       "svelteFile": "ui/input-group/input-group.svelte",
@@ -2349,6 +3005,9 @@
     {
       "name": "UiCommand",
       "group": "app",
+      "job": "navigation/search-dialog",
+      "visual": "Filterable command list with groups, items and shortcut hints",
+      "sharedJobReason": "Stock cmdk primitive. CommandPalette builds on it",
       "decision": "Stock shadcn-svelte piece; the Astro kit covers it with the custom Command piece.",
       "svelte": "ui-base-command--default",
       "astro": "not yet",
@@ -2359,6 +3018,9 @@
     {
       "name": "ShaderMaterial",
       "group": "brand",
+      "job": "surfaces/live-render",
+      "visual": "Shader material plane drawn live in WebGL or as a poster image with play control",
+      "sharedJobReason": "2D WebGL shader plane with poster images and live/image modes. Scene is a Three.js 3D lattice",
       "svelte": "custom-shaders--static-oxide",
       "astro": "shader-material",
       "svelteFile": "components/shader-material.svelte",
@@ -2369,6 +3031,9 @@
     {
       "name": "ShaderStudio",
       "group": "brand",
+      "job": "app/visual-tweaker",
+      "visual": "Storybook page with selects and sliders beside a live shader preview",
+      "sharedJobReason": "Tunes ShaderMaterial presets with selects and sliders. Each tweaker targets a different renderer",
       "decision": "Storybook tweaker, Svelte only.",
       "svelte": "tweakers-shader-studio--page",
       "astro": "not yet",
@@ -2379,6 +3044,8 @@
     {
       "name": "Glass",
       "group": "brand",
+      "job": "surfaces/glass-panel",
+      "visual": "Frosted translucent surface, clear or smoke, with optional grain",
       "svelte": "custom-glass--over-a-shader",
       "astro": "glass",
       "svelteFile": "components/glass.svelte",
@@ -2389,6 +3056,9 @@
     {
       "name": "HorizonRings",
       "group": "brand",
+      "job": "surfaces/brand-art",
+      "visual": "Wide SVG of rings rising over a horizon with a radial glow and ripples",
+      "sharedJobReason": "Horizon placement for bands with wake animation",
       "svelte": "custom-horizon-rings--awake",
       "astro": "horizon-rings",
       "svelteFile": "components/horizon-rings.svelte",
@@ -2399,6 +3069,9 @@
     {
       "name": "StatusRing",
       "group": "brand",
+      "job": "feedback/status-indicator",
+      "visual": "Small ring that is solid on, dashed off or spinning busy",
+      "sharedJobReason": "One glyph for on, off and busy service states. Spinner only shows indeterminate busy",
       "svelte": "custom-status-ring--states",
       "astro": "status-ring",
       "svelteFile": "components/status-ring.svelte",
@@ -2409,6 +3082,8 @@
     {
       "name": "MaterialCard",
       "group": "brand",
+      "job": "surfaces/material-swatch",
+      "visual": "Card showing a shader material with a glass name chip",
       "svelte": "custom-material-card--default",
       "astro": "material-card",
       "svelteFile": "components/material-card.svelte",
@@ -2420,6 +3095,9 @@
     {
       "name": "MaterialStage",
       "group": "brand",
+      "job": "surfaces/window-frame",
+      "visual": "Rounded frame with optional title bar setting a product screen over a shader",
+      "sharedJobReason": "Frames content on a shader with optional title strip and no chrome dots. ProductWindow and DragWindow carry WindowChrome",
       "svelte": "custom-material-stage--product-screen",
       "astro": "material-stage",
       "svelteFile": "components/material-stage.svelte",
@@ -2431,6 +3109,9 @@
     {
       "name": "CommandPalette",
       "group": "brand",
+      "job": "navigation/search-dialog",
+      "visual": "Glass palette with search field, grouped results and key hints, inline or as a dialog",
+      "sharedJobReason": "Runs actions and navigation. DocsSearch and SearchModal only find pages",
       "svelte": "custom-command-palette--inline",
       "astro": "command-palette",
       "svelteFile": "components/command-palette.svelte",
@@ -2442,6 +3123,9 @@
     {
       "name": "Bento",
       "group": "brand",
+      "job": "surfaces/tile-grid",
+      "visual": "Dense six-column grid of tiles with row and column spans",
+      "sharedJobReason": "Marketing bento. StatGrid is fixed KPI columns",
       "svelte": "custom-bento--freeoxide",
       "astro": "bento",
       "svelteFile": "components/bento.svelte",
@@ -2453,6 +3137,8 @@
     {
       "name": "RollingNumber",
       "group": "brand",
+      "job": "surfaces/rolling-figure",
+      "visual": "Number whose digits roll like an odometer to the new value",
       "svelte": "custom-rolling-number--price",
       "astro": "rolling-number",
       "svelteFile": "components/rolling-number.svelte",
@@ -2464,6 +3150,8 @@
     {
       "name": "ThemeToggle",
       "group": "brand",
+      "job": "inputs/theme-toggle",
+      "visual": "Square icon button that flips between light and dark",
       "svelte": "custom-theme-toggle--in-a-header",
       "astro": "theme-toggle",
       "svelteFile": "components/theme-toggle.svelte",
@@ -2474,6 +3162,9 @@
     {
       "name": "Announcement",
       "group": "brand",
+      "job": "feedback/site-banner",
+      "visual": "Thin bar over a poster image with a centred linked announcement",
+      "sharedJobReason": "Banner preset with a poster background and one centred link and could become a Banner poster slot instead of its own piece",
       "svelte": "custom-announcement--default",
       "astro": "announcement",
       "svelteFile": "components/announcement.svelte",
@@ -2484,6 +3175,9 @@
     {
       "name": "Banner",
       "group": "brand",
+      "job": "feedback/site-banner",
+      "visual": "Dismissible bar or card with title, text and actions that remembers dismissal",
+      "sharedJobReason": "Base persistent bar/card with dismissal storage. Announcement, LocaleSuggest and ConsentBanner build on or beside it",
       "svelte": "custom-banner--card",
       "astro": "banner",
       "svelteFile": "components/banner.svelte",
@@ -2494,6 +3188,9 @@
     {
       "name": "LocaleSwitcher",
       "group": "site",
+      "job": "navigation/locale-switch",
+      "visual": "Ghost button with language icon opening a list of languages",
+      "sharedJobReason": "Manual language menu in the nav. LocaleSuggest is an automatic prompt from browser language",
       "svelte": "custom-locale-switcher--default",
       "astro": "locale-switcher",
       "svelteFile": "components/locale-switcher.svelte",
@@ -2504,6 +3201,9 @@
     {
       "name": "LocalizedHead",
       "group": "site",
+      "job": "content/page-metadata",
+      "visual": "Adds canonical and alternate language links to the document head",
+      "sharedJobReason": "Locale alternates only. SiteHead owns title and social tags",
       "svelte": "custom-localized-head--default",
       "astro": "localized-head",
       "svelteFile": "components/localized-head.svelte",
@@ -2514,6 +3214,9 @@
     {
       "name": "LocaleSuggest",
       "group": "site",
+      "job": "navigation/locale-switch",
+      "visual": "Floating banner suggesting the browser's language with switch and dismiss buttons",
+      "sharedJobReason": "Automatic suggestion prompt. LocaleSwitcher is the manual menu",
       "decision": "Client-only language suggestion: it reads navigator.languages after mount, so it is Svelte-only. Astro sites link LocaleSwitcher instead.",
       "svelte": "custom-locale-suggest--default",
       "astro": "not yet",
@@ -2524,6 +3227,8 @@
     {
       "name": "NavBar",
       "group": "brand",
+      "job": "navigation/site-header",
+      "visual": "Sticky top bar with brand, links, details dropdowns, end slot and a phone menu",
       "svelte": "custom-nav-bar--with-dropdowns",
       "astro": "nav-bar",
       "svelteFile": "components/nav-bar.svelte",
@@ -2534,6 +3239,9 @@
     {
       "name": "ProductWindow",
       "group": "brand",
+      "job": "surfaces/window-frame",
+      "visual": "Window with chrome dots, title, live pulse label and product content panel",
+      "sharedJobReason": "Static product shot with chrome and a live pulse. DragWindow adds pointer dragging, MaterialStage drops chrome for a shader frame",
       "svelte": "custom-product-window--with-chrome",
       "astro": "product-window",
       "svelteFile": "components/product-window.svelte",
@@ -2544,6 +3252,9 @@
     {
       "name": "DragWindow",
       "group": "brand",
+      "job": "surfaces/window-frame",
+      "visual": "Window with chrome that can be dragged around its backdrop with a move hint",
+      "sharedJobReason": "Adds pointer-drag positioning and z-lift to the window job and shares WindowChrome with ProductWindow",
       "svelte": "custom-drag-window--on-a-material",
       "astro": "drag-window",
       "svelteFile": "components/drag-window.svelte",
@@ -2554,6 +3265,9 @@
     {
       "name": "MaterialWash",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "Static shader image faded into the background colour",
+      "sharedJobReason": "Still shader poster faded by a background scrim. All backdrop fields share an absolute inset-0 host and could share one reduced-motion wrapper",
       "svelte": "custom-material-wash--copper",
       "astro": "material-wash",
       "svelteFile": "components/material-wash.svelte",
@@ -2564,6 +3278,9 @@
     {
       "name": "MaterialGrid",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "Shader material under a fine grid, live or still, light and dark presets",
+      "sharedJobReason": "Shader with light/dark presets and a grid overlay, optionally live and differs from MaterialWash by grid and live rendering",
       "svelte": "custom-material-grid--live",
       "astro": "material-grid",
       "svelteFile": "components/material-grid.svelte",
@@ -2574,6 +3291,9 @@
     {
       "name": "DiagonalHatch",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "Diagonal hatch lines faded by a linear or framing mask",
+      "sharedJobReason": "Pure CSS hatch with linear or frame masks and no canvas, cheapest backdrop for footers",
       "svelte": "custom-diagonal-hatch--corner",
       "astro": "diagonal-hatch",
       "svelteFile": "components/diagonal-hatch.svelte",
@@ -2584,6 +3304,9 @@
     {
       "name": "RingField",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "Field of small drifting rings reacting to the pointer",
+      "sharedJobReason": "SVG ring stars with pointer parallax. The only backdrop using ring geometry",
       "svelte": "custom-ring-field--default",
       "astro": "ring-field",
       "svelteFile": "components/ring-field.svelte",
@@ -2594,6 +3317,9 @@
     {
       "name": "SceneStage",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "3D lattice scene faded in from the end side",
+      "sharedJobReason": "Positions the 3D Scene as a masked backdrop. Scene itself stays the renderer",
       "svelte": "custom-scene-stage--lattice",
       "astro": "scene-stage",
       "svelteFile": "components/scene-stage.svelte",
@@ -2604,6 +3330,9 @@
     {
       "name": "DotName",
       "group": "brand",
+      "job": "sections/display-name",
+      "visual": "Word drawn as a grid of dots on a canvas",
+      "sharedJobReason": "Canvas dot-matrix rendering of a word. DotName, PixelName, DitherName each implement their own raster and could share one canvas-text sampler",
       "svelte": "custom-dot-name--default",
       "astro": "dot-name",
       "svelteFile": "components/dot-name.svelte",
@@ -2614,6 +3343,9 @@
     {
       "name": "ResolveTitle",
       "group": "brand",
+      "job": "sections/display-title",
+      "visual": "Heading whose letters resolve from noise into place on view",
+      "sharedJobReason": "Animates letters resolving on view with aria-label kept. HeroTitle is static and AccentTitle only colours a word",
       "svelte": "custom-resolve-title--default",
       "astro": "resolve-title",
       "svelteFile": "components/resolve-title.svelte",
@@ -2624,6 +3356,9 @@
     {
       "name": "FooterColumns",
       "group": "brand",
+      "job": "sections/footer-part",
+      "visual": "Two or three columns of footer links under small headings",
+      "sharedJobReason": "Fills the link columns slot in FooterShell. Other footer parts supply branding, social links and legal text.",
       "svelte": "custom-footer-columns--default",
       "astro": "footer-columns",
       "svelteFile": "components/footer-columns.svelte",
@@ -2634,6 +3369,9 @@
     {
       "name": "FooterFamily",
       "group": "brand",
+      "job": "sections/footer-part",
+      "visual": "Labelled row of links to sibling sites",
+      "sharedJobReason": "Sibling-site links slot of FooterShell, hidden when there are no other sites",
       "svelte": "custom-footer-family--default",
       "astro": "footer-family",
       "svelteFile": "components/footer-family.svelte",
@@ -2644,6 +3382,9 @@
     {
       "name": "FooterSocials",
       "group": "brand",
+      "job": "sections/footer-part",
+      "visual": "Row of social platform icons",
+      "sharedJobReason": "Social icons slot of FooterShell built from SocialIcon",
       "svelte": "custom-footer-socials--default",
       "astro": "footer-socials",
       "svelteFile": "components/footer-socials.svelte",
@@ -2654,6 +3395,9 @@
     {
       "name": "FooterBrand",
       "group": "brand",
+      "job": "sections/footer-part",
+      "visual": "Wordmark link with optional maker name",
+      "sharedJobReason": "Brand slot of FooterShell linking home with the Wordmark",
       "svelte": "custom-footer-brand--default",
       "astro": "footer-brand",
       "svelteFile": "components/footer-brand.svelte",
@@ -2664,6 +3408,9 @@
     {
       "name": "FooterBottom",
       "group": "brand",
+      "job": "sections/footer-part",
+      "visual": "Top-ruled row with legal text, credit and end content",
+      "sharedJobReason": "Bottom legal and credit row slot of FooterShell",
       "svelte": "custom-footer-bottom--default",
       "astro": "footer-bottom",
       "svelteFile": "components/footer-bottom.svelte",
@@ -2674,6 +3421,9 @@
     {
       "name": "FooterShell",
       "group": "brand",
+      "job": "sections/site-footer",
+      "visual": "Footer frame with backdrop slot, top content, brand, columns and bottom row",
+      "sharedJobReason": "Shared footer frame every footer variant renders through. The variants only choose stage art and slot defaults",
       "svelte": "custom-footer-shell--default",
       "astro": "footer-shell",
       "svelteFile": "components/footer-shell.svelte",
@@ -2684,6 +3434,9 @@
     {
       "name": "SiteFooter",
       "group": "brand",
+      "job": "sections/site-footer",
+      "visual": "Footer with brand, link columns, socials and a hatch backdrop",
+      "sharedJobReason": "Default column footer with hatch stage. MaterialFooter, DotFooter and the rest are stage presets that could become a SiteFooter stage option",
       "svelte": "custom-site-footer--columns",
       "astro": "site-footer",
       "svelteFile": "components/site-footer.svelte",
@@ -2694,6 +3447,9 @@
     {
       "name": "PixelName",
       "group": "brand",
+      "job": "sections/display-name",
+      "visual": "Word drawn as pixel blocks on a canvas",
+      "sharedJobReason": "Canvas pixel-block rendering of a word with looks. Same sampling idea as DotName and DitherName",
       "svelte": "custom-pixel-name--dots",
       "astro": "pixel-name",
       "svelteFile": "components/pixel-name.svelte",
@@ -2704,6 +3460,9 @@
     {
       "name": "DotField",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "Canvas of dots that bulge around the pointer",
+      "sharedJobReason": "Pointer-reactive dot canvas used by DotFooter and PricingPage hero",
       "svelte": "custom-dot-field--default",
       "astro": "dot-field",
       "svelteFile": "components/dot-field.svelte",
@@ -2714,6 +3473,9 @@
     {
       "name": "HeatField",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "Canvas heat glow that follows the pointer in brand colours",
+      "sharedJobReason": "Pointer-following heat canvas in brand colours used by HeatFooter",
       "svelte": "custom-heat-field--default",
       "astro": "heat-field",
       "svelteFile": "components/heat-field.svelte",
@@ -2724,6 +3486,9 @@
     {
       "name": "FitWordmark",
       "group": "brand",
+      "job": "sections/display-name",
+      "visual": "Wordmark scaled so it fills its container width",
+      "sharedJobReason": "Measures and scales the Wordmark to fill width. The others rasterise a name instead of scaling the logotype",
       "svelte": "custom-fit-wordmark--default",
       "astro": "fit-wordmark",
       "svelteFile": "components/fit-wordmark.svelte",
@@ -2734,6 +3499,9 @@
     {
       "name": "DitherName",
       "group": "brand",
+      "job": "sections/display-name",
+      "visual": "Name drawn in drifting dither dots on a canvas",
+      "sharedJobReason": "Drifting dither-dot canvas of a name with sr-only text. Same sampling idea as DotName",
       "svelte": "custom-dither-name--drifting",
       "astro": "dither-name",
       "svelteFile": "components/dither-name.svelte",
@@ -2744,6 +3512,9 @@
     {
       "name": "VoxelField",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "Canvas of voxel blocks",
+      "sharedJobReason": "Voxel canvas used by VoxelFooter. Distinct renderer from the dot and heat canvases",
       "svelte": "custom-voxel-field--quiet",
       "astro": "voxel-field",
       "svelteFile": "components/voxel-field.svelte",
@@ -2754,6 +3525,9 @@
     {
       "name": "WashGlow",
       "group": "brand",
+      "job": "surfaces/backdrop-field",
+      "visual": "Slowly drifting blurred shader glow",
+      "sharedJobReason": "Blurred drifting shader poster behind content, lazy-loaded. MaterialWash is still and eager",
       "svelte": "custom-wash-glow--chalk",
       "astro": "wash-glow",
       "svelteFile": "components/wash-glow.svelte",
@@ -2764,6 +3538,8 @@
     {
       "name": "SectionHead",
       "group": "site",
+      "job": "sections/section-heading",
+      "visual": "Section title with accent word, lede and aside, stacked, split or centred",
       "svelte": "sections-section-head--split",
       "astro": "section-head",
       "svelteFile": "blocks/sections/section-head.svelte",
@@ -2774,6 +3550,9 @@
     {
       "name": "LineArt",
       "group": "brand",
+      "job": "surfaces/brand-art",
+      "visual": "Line drawing of a chosen kind stroked in currentColor, filling its box",
+      "sharedJobReason": "Stroke-drawn illustration kinds for card headers like PricingCard. The ring pieces draw only circles",
       "svelte": "custom-line-art--kinds",
       "astro": "line-art",
       "svelteFile": "components/line-art.svelte",
@@ -2784,6 +3563,9 @@
     {
       "name": "PictureCard",
       "group": "brand",
+      "job": "content/post-teaser",
+      "visual": "Link card with picture or line art, meta, title and dek",
+      "sharedJobReason": "Picture-led card also used for work items in PictureGrid. PostCard is text-led with OutlineCard",
       "svelte": "custom-picture-card--default",
       "astro": "picture-card",
       "svelteFile": "components/picture-card.svelte",
@@ -2794,6 +3576,9 @@
     {
       "name": "PictureGrid",
       "group": "brand",
+      "job": "sections/collection-section",
+      "visual": "Picture card grid with radio filter pills",
+      "sharedJobReason": "Handles picture filtering and selection. PictureSection adds the section heading and actions.",
       "svelte": "custom-picture-grid--work",
       "astro": "picture-grid",
       "svelteFile": "components/picture-grid.svelte",
@@ -2804,6 +3589,9 @@
     {
       "name": "StepCards",
       "group": "brand",
+      "job": "sections/process-steps",
+      "visual": "Three tall cards of numbered steps with a demo area each",
+      "sharedJobReason": "Three demo-carrying step cards. FlowSteps draws wires between four steps, StepsSection and BookSteps wrap steps in a section",
       "svelte": "custom-step-cards--with-demos",
       "astro": "step-cards",
       "svelteFile": "components/step-cards.svelte",
@@ -2814,6 +3602,9 @@
     {
       "name": "FlowSteps",
       "group": "brand",
+      "job": "sections/process-steps",
+      "visual": "Four steps joined by drawn wires",
+      "sharedJobReason": "Wired step diagram with measured connector paths. StepCards are boxed cards without connectors",
       "svelte": "custom-flow-steps--brief-to-ship",
       "astro": "flow-steps",
       "svelteFile": "components/flow-steps.svelte",
@@ -2824,6 +3615,8 @@
     {
       "name": "AppMock",
       "group": "brand",
+      "job": "surfaces/device-mock",
+      "visual": "Phone, desktop or web window outline with placeholder interface lines",
       "svelte": "custom-app-mock--kinds",
       "astro": "app-mock",
       "svelteFile": "components/app-mock.svelte",
@@ -2834,6 +3627,9 @@
     {
       "name": "SurfaceTile",
       "group": "brand",
+      "job": "surfaces/entity-card",
+      "visual": "Linked tile with material backdrop, art, title, body and tag",
+      "sharedJobReason": "Linked tile with material and AppMock art for SurfaceBento. Other entity cards summarise a project, provider or person",
       "svelte": "custom-surface-tile--desktop",
       "astro": "surface-tile",
       "svelteFile": "components/surface-tile.svelte",
@@ -2844,6 +3640,9 @@
     {
       "name": "ProjectRows",
       "group": "brand",
+      "job": "content/project-index",
+      "visual": "Project list with a sticky side nav of names",
+      "sharedJobReason": "Compact project list with sticky name nav inside ProjectsSection. ProjectIndex is the filterable page",
       "svelte": "custom-project-rows--four-tools",
       "astro": "project-rows",
       "svelteFile": "components/project-rows.svelte",
@@ -2854,6 +3653,9 @@
     {
       "name": "ProjectCard",
       "group": "brand",
+      "job": "surfaces/entity-card",
+      "visual": "Card with project mark, name, tags and links in a ringed box",
+      "sharedJobReason": "Project summary with mark, tags and links. Entity cards share the ring-card shell but carry different data contracts",
       "svelte": "custom-project-card--full",
       "astro": "project-card",
       "svelteFile": "components/project-card.svelte",
@@ -2864,6 +3666,9 @@
     {
       "name": "ProviderCard",
       "group": "brand",
+      "job": "surfaces/entity-card",
+      "visual": "Card with provider icon, name, details and link",
+      "sharedJobReason": "Provider summary with icon and details for ProviderPage",
       "svelte": "custom-provider-card--with-icon",
       "astro": "provider-card",
       "svelteFile": "components/provider-card.svelte",
@@ -2874,6 +3679,9 @@
     {
       "name": "ListRow",
       "group": "brand",
+      "job": "surfaces/list-row",
+      "visual": "Row with leading slot, title, meta and trailing slot, link optional",
+      "sharedJobReason": "Brand row twinned to Astro for lists and notifications. Item is the stock shadcn row, a merge target if variants line up",
       "svelte": "custom-list-row--default",
       "astro": "list-row",
       "svelteFile": "components/list-row.svelte",
@@ -2885,6 +3693,8 @@
     {
       "name": "CatalogCard",
       "group": "brand",
+      "job": "inputs/card-picker",
+      "visual": "Selectable card with an icon, label, description and accent ring when selected",
       "svelte": "custom-catalog-card--default-and-picked",
       "astro": "catalog-card",
       "svelteFile": "components/catalog-card.svelte",
@@ -2895,6 +3705,9 @@
     {
       "name": "StatTile",
       "group": "brand",
+      "job": "surfaces/stat-figure",
+      "visual": "Tile with a big figure, label and dot art, oxide or outline",
+      "sharedJobReason": "Marketing figure tile with oxide/outline tones and dot art. StatCard is the app KPI with trend and loading",
       "svelte": "custom-stat-tile--oxide-and-outline",
       "astro": "stat-tile",
       "svelteFile": "components/stat-tile.svelte",
@@ -2905,6 +3718,8 @@
     {
       "name": "ReleaseLoop",
       "group": "brand",
+      "job": "sections/release-demo",
+      "visual": "Animated desktop release cycle diagram beside its copy",
       "svelte": "custom-release-loop--desktop-release",
       "astro": "release-loop",
       "svelteFile": "components/release-loop.svelte",
@@ -2915,6 +3730,9 @@
     {
       "name": "GlassBand",
       "group": "site",
+      "job": "sections/call-to-action",
+      "visual": "Tall band of glass over drifting material with content on top",
+      "sharedJobReason": "Full-height glass band over drifting material that hosts closing content. CtaPanel is a small ringed panel",
       "svelte": "sections-glass-band--etched-silk",
       "astro": "glass-band",
       "svelteFile": "blocks/sections/glass-band.svelte",
@@ -2925,6 +3743,9 @@
     {
       "name": "PersonCard",
       "group": "brand",
+      "job": "surfaces/entity-card",
+      "visual": "Card with avatar, name and role, compact or large",
+      "sharedJobReason": "Person summary with avatar sizes and links for team grids",
       "svelte": "custom-person-card--team",
       "astro": "person-card",
       "svelteFile": "components/person-card.svelte",
@@ -2936,6 +3757,8 @@
     {
       "name": "FileDrop",
       "group": "brand",
+      "job": "inputs/file-upload",
+      "visual": "Dashed drop zone label with browse button and chosen file list",
       "svelte": "custom-file-drop--default",
       "astro": "file-drop",
       "svelteFile": "components/file-drop.svelte",
@@ -2947,6 +3770,8 @@
     {
       "name": "ConsentBanner",
       "group": "brand",
+      "job": "feedback/cookie-consent",
+      "visual": "Consent card with text, accept and reject buttons and a choices panel of category switches",
       "svelte": "custom-consent-banner--card",
       "astro": "consent-banner",
       "svelteFile": "components/consent-banner.svelte",
@@ -2957,6 +3782,9 @@
     {
       "name": "CommentList",
       "group": "brand",
+      "job": "content/comments",
+      "visual": "Nested list of comments with avatar, name, time, body and reply",
+      "sharedJobReason": "Recursive comment list. CommentThread wraps list and composer, CommentComposer posts",
       "svelte": "custom-comment-list--default",
       "astro": "comment-list",
       "svelteFile": "components/comment-list.svelte",
@@ -2968,6 +3796,9 @@
     {
       "name": "CommentComposer",
       "group": "brand",
+      "job": "content/comments",
+      "visual": "Ringed form with label, textarea and post button, replying-to note",
+      "sharedJobReason": "Post and reply form with replying-to note. CommentList shows comments, CommentThread combines both",
       "svelte": "custom-comment-composer--default",
       "astro": "comment-composer",
       "svelteFile": "components/comment-composer.svelte",
@@ -2979,6 +3810,9 @@
     {
       "name": "CommentThread",
       "group": "brand",
+      "job": "content/comments",
+      "visual": "Section with title and count, comment list and composer",
+      "sharedJobReason": "Full comment section combining list, count and composer",
       "svelte": "custom-comment-thread--default",
       "astro": "comment-thread",
       "svelteFile": "components/comment-thread.svelte",
@@ -2990,6 +3824,8 @@
     {
       "name": "NotificationList",
       "group": "brand",
+      "job": "feedback/notification-inbox",
+      "visual": "Ringed card with title, mark-all-read button and rows of notifications",
       "svelte": "custom-notification-list--default",
       "astro": "notification-list",
       "svelteFile": "components/notification-list.svelte",
@@ -3001,6 +3837,9 @@
     {
       "name": "LineTabs",
       "group": "brand",
+      "job": "navigation/tab-strip",
+      "visual": "Tab list with a 2px underline on the active tab over panels",
+      "sharedJobReason": "Adds underlines and optional counts to in-page panels. It already uses the same Bits UI tabs primitive as Tabs.",
       "svelte": "custom-line-tabs--default",
       "astro": "line-tabs",
       "svelteFile": "components/line-tabs.svelte",
@@ -3012,6 +3851,9 @@
     {
       "name": "SystemOverview",
       "group": "site",
+      "job": "content/brand-guide",
+      "visual": "Overview page sampling each component family with live examples",
+      "sharedJobReason": "Single overview template sampling families across the kit. BrandDocs pages document each topic",
       "decision": "Storybook overview template, Svelte only.",
       "svelte": "system-overview--all-components",
       "astro": "not yet",
@@ -3022,6 +3864,9 @@
     {
       "name": "ProductVisuals",
       "group": "site",
+      "job": "app/data-chart",
+      "visual": "Story of the brand trend line chart with label",
+      "sharedJobReason": "Story-only trend chart pattern for product visuals. Chart covers stock LayerChart types",
       "pattern": true,
       "svelte": "showcase-product-visuals--trend-chart",
       "astro": "not yet",
@@ -3032,6 +3877,9 @@
     {
       "name": "ProductHero",
       "group": "site",
+      "job": "sections/hero",
+      "visual": "Split or centred hero with accent title, lede, actions and a product visual over an optional stage",
+      "sharedJobReason": "Product launch hero with product visual aside. Hero uses rings, BrandHero material grid, PersonalHero a name treatment",
       "svelte": "sections-product-hero--split",
       "astro": "product-hero",
       "svelteFile": "blocks/sections/product-hero.svelte",
@@ -3042,6 +3890,9 @@
     {
       "name": "BrandHero",
       "group": "site",
+      "job": "sections/hero",
+      "visual": "Hero over a material grid with an accent title, lede and actions on glass, left or centred",
+      "sharedJobReason": "Brand-name hero with material grid stage and shares HeroShell with the other heroes",
       "svelte": "sections-brand-hero--left-over-the-material-grid",
       "astro": "brand-hero",
       "svelteFile": "blocks/sections/brand-hero.svelte",
@@ -3052,6 +3903,9 @@
     {
       "name": "PersonalHero",
       "group": "site",
+      "job": "sections/hero",
+      "visual": "Personal hero with dot name or display name, role, line and links over a hatch",
+      "sharedJobReason": "Person-site hero with name treatment and shares HeroShell",
       "svelte": "sections-personal-hero--dot-name-over-the-hatch",
       "astro": "personal-hero",
       "svelteFile": "blocks/sections/personal-hero.svelte",
@@ -3062,6 +3916,9 @@
     {
       "name": "AccentTitle",
       "group": "site",
+      "job": "sections/display-title",
+      "visual": "Heading of any level with one accent word coloured brand ink",
+      "sharedJobReason": "Any-level heading with an accent word used by PageIntro and ProductHero. HeroTitle is h1 only",
       "svelte": "sections-product-hero--split",
       "astro": "accent-title",
       "svelteFile": "blocks/sections/accent-title.svelte",
@@ -3072,6 +3929,9 @@
     {
       "name": "MaterialFooter",
       "group": "site",
+      "job": "sections/site-footer",
+      "visual": "Dark footer over a shader material with brand, family links, legal and aside",
+      "sharedJobReason": "FooterShell preset with shader stage forced dark. Fold into a SiteFooter stage option",
       "svelte": "sections-material-footer--with-a-closing-line",
       "astro": "material-footer",
       "svelteFile": "blocks/sections/material-footer.svelte",
@@ -3082,6 +3942,9 @@
     {
       "name": "DotFooter",
       "group": "site",
+      "job": "sections/site-footer",
+      "visual": "Footer with a pointer-reactive dot field behind brand, socials and legal",
+      "sharedJobReason": "FooterShell preset with DotField stage. Fold into a SiteFooter stage option",
       "svelte": "sections-dot-footer--default",
       "astro": "dot-footer",
       "svelteFile": "blocks/sections/dot-footer.svelte",
@@ -3092,6 +3955,9 @@
     {
       "name": "GlyphFooter",
       "group": "site",
+      "job": "sections/site-footer",
+      "visual": "Footer with a large glyph wordmark behind brand, socials and legal",
+      "sharedJobReason": "FooterShell preset with glyph stage. Fold into a SiteFooter stage option",
       "svelte": "sections-glyph-footer--default",
       "astro": "glyph-footer",
       "svelteFile": "blocks/sections/glyph-footer.svelte",
@@ -3102,6 +3968,9 @@
     {
       "name": "HeatFooter",
       "group": "site",
+      "job": "sections/site-footer",
+      "visual": "Footer with a pointer heat glow behind brand, socials and legal with aside",
+      "sharedJobReason": "FooterShell preset with HeatField stage and aside in legal. Fold into a SiteFooter stage option",
       "svelte": "sections-heat-footer--default",
       "astro": "heat-footer",
       "svelteFile": "blocks/sections/heat-footer.svelte",
@@ -3112,6 +3981,9 @@
     {
       "name": "VoxelFooter",
       "group": "site",
+      "job": "sections/site-footer",
+      "visual": "Footer with a voxel canvas behind brand, socials and legal",
+      "sharedJobReason": "FooterShell preset with VoxelField stage. Fold into a SiteFooter stage option",
       "svelte": "sections-voxel-footer--default",
       "astro": "voxel-footer",
       "svelteFile": "blocks/sections/voxel-footer.svelte",
@@ -3122,6 +3994,9 @@
     {
       "name": "HatchFooter",
       "group": "site",
+      "job": "sections/site-footer",
+      "visual": "Footer with diagonal hatch lines behind brand, socials and legal",
+      "sharedJobReason": "FooterShell preset with DiagonalHatch stage, close to SiteFooter default. First candidate to fold",
       "svelte": "sections-hatch-footer--default",
       "astro": "hatch-footer",
       "svelteFile": "blocks/sections/hatch-footer.svelte",
@@ -3132,6 +4007,9 @@
     {
       "name": "CalmFooter",
       "group": "site",
+      "job": "sections/site-footer",
+      "visual": "Footer with a social link list and a plain background",
+      "sharedJobReason": "One-line SiteFooter variant=calm wrapper and can be replaced by the variant prop",
       "svelte": "sections-calm-footer--default",
       "astro": "calm-footer",
       "svelteFile": "blocks/sections/calm-footer.svelte",
@@ -3142,6 +4020,9 @@
     {
       "name": "StepsSection",
       "group": "site",
+      "job": "sections/process-steps",
+      "visual": "Section with head, actions and three StepCards",
+      "sharedJobReason": "Wraps StepCards with section actions. Share the heading and accessible ID wiring across these section wrappers.",
       "svelte": "sections-steps-section--how-we-work",
       "astro": "steps-section",
       "svelteFile": "blocks/sections/steps-section.svelte",
@@ -3152,6 +4033,9 @@
     {
       "name": "PictureSection",
       "group": "site",
+      "job": "sections/collection-section",
+      "visual": "Section with head, actions and a filterable picture grid",
+      "sharedJobReason": "Wraps PictureGrid with section actions. Share the heading and accessible ID wiring across these section wrappers.",
       "svelte": "sections-picture-section--work",
       "astro": "picture-section",
       "svelteFile": "blocks/sections/picture-section.svelte",
@@ -3162,6 +4046,9 @@
     {
       "name": "SurfaceBento",
       "group": "site",
+      "job": "sections/collection-section",
+      "visual": "Section with head and a bento of surface tiles each holding a device mock",
+      "sharedJobReason": "Bento of SurfaceTiles with placement rules. The placement logic is its real content",
       "svelte": "sections-surface-bento--four-surfaces",
       "astro": "surface-bento",
       "svelteFile": "blocks/sections/surface-bento.svelte",
@@ -3172,6 +4059,9 @@
     {
       "name": "ProjectsSection",
       "group": "site",
+      "job": "sections/collection-section",
+      "visual": "Section with head, actions and project rows with side nav",
+      "sharedJobReason": "Wraps ProjectRows with section actions. Share the heading and accessible ID wiring across these section wrappers.",
       "svelte": "sections-projects-section--open-source",
       "astro": "projects-section",
       "svelteFile": "blocks/sections/projects-section.svelte",
@@ -3182,6 +4072,9 @@
     {
       "name": "CatalogSection",
       "group": "site",
+      "job": "sections/collection-section",
+      "visual": "Section with a display heading with italic accent and a grid of pickable catalog cards",
+      "sharedJobReason": "Selectable catalog with its own display heading and owns the picked state",
       "svelte": "sections-catalog-section--providers",
       "astro": "catalog-section",
       "svelteFile": "blocks/sections/catalog-section.svelte",
@@ -3192,6 +4085,8 @@
     {
       "name": "ServicesPage",
       "group": "site",
+      "job": "sections/services-page",
+      "visual": "Services page with intro, sticky chip nav to sections and a service block per section",
       "svelte": "sections-services-page--default",
       "astro": "services-page",
       "svelteFile": "blocks/sections/services-page.svelte",
@@ -3202,6 +4097,8 @@
     {
       "name": "Testimonials",
       "group": "site",
+      "job": "sections/testimonials",
+      "visual": "Quote cards with optional star rating, avatar, name and role, as grid, featured or list",
       "svelte": "sections-testimonials--grid",
       "astro": "testimonials",
       "svelteFile": "blocks/sections/testimonials.svelte",
@@ -3212,6 +4109,9 @@
     {
       "name": "LiveActivity",
       "group": "app",
+      "job": "app/live-widget",
+      "visual": "LiveWidget shown as a pill-shaped live activity with progress and play control",
+      "sharedJobReason": "One-line presentation=activity preset of LiveWidget",
       "svelte": "custom-live-activity--build",
       "astro": "live-activity",
       "svelteFile": "components/live-activity.svelte",
@@ -3223,6 +4123,9 @@
     {
       "name": "LiveNotification",
       "group": "app",
+      "job": "app/live-widget",
+      "visual": "LiveWidget shown as a notification card with icon, text and play control",
+      "sharedJobReason": "One-line presentation=notification preset of LiveWidget",
       "svelte": "custom-live-notification--sync",
       "astro": "live-notification",
       "svelteFile": "components/live-notification.svelte",
@@ -3234,6 +4137,9 @@
     {
       "name": "LiveWidget",
       "group": "app",
+      "job": "app/live-widget",
+      "visual": "Live status widget playing snapshot updates with value, progress and playback button",
+      "sharedJobReason": "Base engine that plays snapshot updates. Activity, Notification and Demo are presentation presets over it",
       "svelte": "custom-live-widget--downloads",
       "astro": "live-widget",
       "svelteFile": "components/live-widget.svelte",
@@ -3245,7 +4151,10 @@
     {
       "name": "LiveDemo",
       "group": "app",
-      "svelte": null,
+      "job": "app/live-widget",
+      "visual": "Live widget, activity or notification picked by placement with autoplay",
+      "sharedJobReason": "Chooses a live widget presentation for the available space and can start playback automatically.",
+      "svelte": "piece-live-demo--default",
       "astro": "live-demo",
       "svelteFile": "blocks/live/live-demo.svelte",
       "astroFile": "blocks/live/live-demo.astro",
@@ -3256,6 +4165,8 @@
     {
       "name": "LivePages",
       "group": "app",
+      "job": "app/live-pages",
+      "visual": "Template of full demo pages built from live widgets, in several variants",
       "svelte": "templates-live-pages--collection",
       "astro": "live-pages",
       "svelteFile": "templates/live-pages.svelte",
@@ -3267,6 +4178,8 @@
     {
       "name": "LiveBentoCard",
       "group": "brand",
+      "job": "surfaces/scene-card",
+      "visual": "Bento card cycling through scenes with glass controls and playback",
       "svelte": "custom-live-bento-card--showcase",
       "astro": "live-bento-card",
       "svelteFile": "components/live-bento-card.svelte",
@@ -3278,6 +4191,9 @@
     {
       "name": "MaterialText",
       "group": "brand",
+      "job": "sections/display-title",
+      "visual": "Inline text filled with an animated shader material",
+      "sharedJobReason": "Fills any text with a shader. The title pieces style headings without materials",
       "svelte": "custom-material-text--copper",
       "astro": "material-text",
       "svelteFile": "components/material-text.svelte",
@@ -3288,6 +4204,9 @@
     {
       "name": "CarbonTweaker",
       "group": "brand",
+      "job": "app/visual-tweaker",
+      "visual": "Storybook page with carbon twill shader settings beside a large preview",
+      "sharedJobReason": "Tunes the carbon twill shader recipe with every setting open. Separate renderer settings from other tweakers",
       "decision": "Storybook tweaker, Svelte only.",
       "svelte": "tweakers-carbon-twill--page",
       "astro": "not yet",
@@ -3298,6 +4217,9 @@
     {
       "name": "MaterialTextTweaker",
       "group": "brand",
+      "job": "app/visual-tweaker",
+      "visual": "Storybook page with material text selects beside a live MaterialText sample",
+      "sharedJobReason": "Tunes MaterialText material, motion and type settings beside a live sample",
       "decision": "Storybook tweaker, Svelte only.",
       "svelte": "tweakers-material-text--page",
       "astro": "not yet",
@@ -3306,68 +4228,11 @@
       "astroItem": "not yet"
     },
     {
-      "name": "MicroInputs",
-      "group": "app",
-      "pattern": true,
-      "svelte": "micro-inputs--copy-field",
-      "astro": "not yet",
-      "svelteFile": "blocks/micro/inputs.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
-    },
-    {
-      "name": "MicroControls",
-      "group": "app",
-      "pattern": true,
-      "svelte": "micro-controls--budget-slider",
-      "astro": "not yet",
-      "svelteFile": "blocks/micro/controls.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
-    },
-    {
-      "name": "MicroFeedback",
-      "group": "app",
-      "pattern": true,
-      "svelte": "micro-feedback--toast-stack",
-      "astro": "not yet",
-      "svelteFile": "blocks/micro/feedback.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
-    },
-    {
-      "name": "MicroData",
-      "group": "app",
-      "pattern": true,
-      "svelte": "micro-data--stacked-bars",
-      "astro": "not yet",
-      "svelteFile": "blocks/micro/data.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
-    },
-    {
-      "name": "MicroMedia",
-      "group": "app",
-      "pattern": true,
-      "svelte": "micro-media--now-playing",
-      "astro": "not yet",
-      "svelteFile": "blocks/micro/media.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
-    },
-    {
-      "name": "MicroSurfaces",
-      "group": "app",
-      "pattern": true,
-      "svelte": "micro-surfaces--dynamic-island",
-      "astro": "not yet",
-      "svelteFile": "blocks/micro/surfaces.stories.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet"
-    },
-    {
       "name": "DocsReference",
       "group": "content",
+      "job": "content/docs-page",
+      "visual": "Docs reference page with side nav and article body in a wide grid",
+      "sharedJobReason": "Reference page layout with in-page follow. DocsLayout is the full docs shell with header and sidebar",
       "svelte": "content-docs-reference--gpui-query",
       "astro": "docs-reference",
       "svelteFile": "blocks/content/docs-reference.svelte",
@@ -3378,6 +4243,9 @@
     {
       "name": "DocsNav",
       "group": "content",
+      "job": "navigation/docs-menu",
+      "visual": "Grouped list of docs page links under small headings, each group a RailNav",
+      "sharedJobReason": "Docs page tree built from RailNav. DocsSidebar adds collapsible groups, badges and external links",
       "svelte": "content-docs-nav--default",
       "astro": "docs-nav",
       "svelteFile": "blocks/content/docs-nav.svelte",
@@ -3388,6 +4256,9 @@
     {
       "name": "DocsBlocks",
       "group": "content",
+      "job": "content/rendered-body",
+      "visual": "Docs body from block data with headings, lists, code, notices, tables and steps",
+      "sharedJobReason": "Typed docs block AST renderer. RichBlocks is a smaller tuple format",
       "svelte": "content-docs-blocks--default",
       "astro": "docs-blocks",
       "svelteFile": "blocks/content/docs-blocks.svelte",
@@ -3398,6 +4269,9 @@
     {
       "name": "DocsSidebar",
       "group": "content",
+      "job": "navigation/docs-menu",
+      "visual": "Collapsible sidebar of docs groups with badges and external link arrows",
+      "sharedJobReason": "Collapsible sidebar with badges. DocsNav is the flat grouped rail",
       "svelte": "content-docs-sidebar--default",
       "astro": "docs-sidebar",
       "svelteFile": "blocks/content/docs-sidebar.svelte",
@@ -3408,6 +4282,9 @@
     {
       "name": "DocsLayout",
       "group": "content",
+      "job": "content/docs-page",
+      "visual": "Docs shell with header with search and versions, sidebar, article and contents rail",
+      "sharedJobReason": "Full docs shell. DocsReference is a body layout used inside other sites",
       "svelte": "content-docs-layout--default",
       "astro": "docs-layout",
       "svelteFile": "blocks/content/docs-layout.svelte",
@@ -3418,6 +4295,9 @@
     {
       "name": "ContactDirect",
       "group": "site",
+      "job": "content/contact-page",
+      "visual": "Split contact page with title and intro on one side, contact channel list on the other",
+      "sharedJobReason": "Split layout of title and channel list for a direct contact page. ContactPage is prose above a channel card grid",
       "svelte": "site-company-contact-page--oxlabs-dev",
       "astro": "contact-direct",
       "svelteFile": "blocks/site/contact-direct.svelte",
@@ -3428,6 +4308,9 @@
     {
       "name": "AboutEssay",
       "group": "site",
+      "job": "content/about-page",
+      "visual": "About essay with a material grid hero and long prose",
+      "sharedJobReason": "Hero-led essay. AboutPage is prose and groups",
       "svelte": "site-company-about-page--oxlabs-dev",
       "astro": "about-essay",
       "svelteFile": "blocks/site/about-essay.svelte",
@@ -3438,6 +4321,9 @@
     {
       "name": "BookSteps",
       "group": "site",
+      "job": "sections/process-steps",
+      "visual": "Section with a 3D book on one side and booking steps on the other",
+      "sharedJobReason": "Booking steps beside a turning 3D Book inside SectionBlock. StepsSection uses StepCards with demos",
       "svelte": "sections-book-steps--default",
       "astro": "book-steps",
       "svelteFile": "blocks/sections/book-steps.svelte",
@@ -3448,6 +4334,8 @@
     {
       "name": "CommitmentCards",
       "group": "site",
+      "job": "sections/value-cards",
+      "visual": "Numbered cards of commitments, first one accented, in a three-column grid",
       "svelte": "sections-commitment-cards--default",
       "astro": "commitment-cards",
       "svelteFile": "blocks/sections/commitment-cards.svelte",
@@ -3458,6 +4346,8 @@
     {
       "name": "Book",
       "group": "brand",
+      "job": "surfaces/book-cover",
+      "visual": "3D book cover that turns open on click",
       "svelte": "custom-book--default",
       "astro": "book",
       "svelteFile": "components/book.svelte",
@@ -3468,6 +4358,9 @@
     {
       "name": "ExperienceRail",
       "group": "brand",
+      "job": "content/timeline",
+      "visual": "Grid of roles with years, org and summary on an axis timeline, current role marked",
+      "sharedJobReason": "Roles on the axis variant of Timeline for CVs",
       "svelte": "custom-experience-rail--default",
       "astro": "experience-rail",
       "svelteFile": "components/experience-rail.svelte",
@@ -3478,6 +4371,9 @@
     {
       "name": "LegalPage",
       "group": "content",
+      "job": "content/legal-page",
+      "visual": "Legal documents with tab buttons per document, each with sections",
+      "sharedJobReason": "Multi-document legal page with tabs. LegalDocument is one document",
       "svelte": "content-legal-page--claude-multi",
       "astro": "legal-page",
       "svelteFile": "blocks/content/legal-page.svelte",
@@ -3488,6 +4384,8 @@
     {
       "name": "CvPage",
       "group": "site",
+      "job": "content/cv-page",
+      "visual": "Printable CV with header, role timeline with org and type tags, and sections of lists",
       "svelte": "site-cv-page--cv-hmziq-rs",
       "astro": "cv-page",
       "svelteFile": "blocks/site/cv-page.svelte",
@@ -3498,7 +4396,10 @@
     {
       "name": "Section",
       "group": "site",
-      "svelte": null,
+      "job": "sections/section-wrapper",
+      "visual": "Plain, gray or brand band around a container with an optional heading and aside",
+      "sharedJobReason": "Supports an aside with or without a title. SectionBlock accepts a custom heading and padding presets.",
+      "svelte": "piece-section--default",
       "astro": "section",
       "svelteFile": "blocks/site/section.svelte",
       "svelteItem": "section",
@@ -3509,7 +4410,9 @@
     {
       "name": "SitePage",
       "group": "site",
-      "svelte": null,
+      "job": "sections/page-template",
+      "visual": "Page section with PageIntro, actions and body, stacked or split",
+      "svelte": "piece-site-page--default",
       "astro": "site-page",
       "svelteFile": "blocks/site/site-page.svelte",
       "svelteItem": "site-page",
@@ -3520,7 +4423,10 @@
     {
       "name": "BackLink",
       "group": "site",
-      "svelte": null,
+      "job": "navigation/prev-next",
+      "visual": "Back arrow link with label",
+      "sharedJobReason": "One-line PagerLink kind=prev preset and could be an alias",
+      "svelte": "piece-back-link--default",
       "astro": "back-link",
       "svelteFile": "blocks/site/back-link.svelte",
       "svelteItem": "back-link",
@@ -3531,7 +4437,9 @@
     {
       "name": "ThemedImage",
       "group": "brand",
-      "svelte": null,
+      "job": "content/themed-image",
+      "visual": "Image that swaps source for light and dark themes",
+      "svelte": "piece-themed-image--default",
       "astro": "themed-image",
       "svelteFile": "components/themed-image.svelte",
       "svelteItem": "themed-image",
@@ -3542,7 +4450,10 @@
     {
       "name": "NewsletterBand",
       "group": "site",
-      "svelte": null,
+      "job": "sections/call-to-action",
+      "visual": "Brand band with title, lede and inline newsletter form",
+      "sharedJobReason": "Brand band holding a newsletter signup form. CtaPanel offers buttons only and GlassBand is a decorative band",
+      "svelte": "piece-newsletter-band--default",
       "astro": "newsletter-band",
       "svelteFile": "blocks/sections/newsletter-band.svelte",
       "svelteItem": "newsletter-band",
@@ -3553,7 +4464,10 @@
     {
       "name": "LegalDocument",
       "group": "content",
-      "svelte": null,
+      "job": "content/legal-page",
+      "visual": "One legal document page with intro, updated date and numbered sections",
+      "sharedJobReason": "Single legal document page with intro, updated date and LegalSections. LegalPage tabs several documents",
+      "svelte": "piece-legal-document--default",
       "astro": "legal-document",
       "svelteFile": "blocks/content/legal-document.svelte",
       "svelteItem": "legal-document",
@@ -3564,7 +4478,9 @@
     {
       "name": "NewsletterForm",
       "group": "brand",
-      "svelte": null,
+      "job": "inputs/email-signup",
+      "visual": "Email field with subscribe button, inline or stacked, with status messages",
+      "svelte": "piece-newsletter-form--default",
       "astro": "newsletter-form",
       "svelteFile": "components/newsletter-form.svelte",
       "svelteItem": "newsletter-form",
@@ -3575,6 +4491,8 @@
     {
       "name": "Turnstile",
       "group": "brand",
+      "job": "inputs/bot-check",
+      "visual": "Cloudflare Turnstile challenge widget box",
       "svelte": "custom-turnstile--test-key",
       "astro": "turnstile",
       "svelteFile": "components/turnstile.svelte",
@@ -3585,6 +4503,8 @@
     {
       "name": "ContactForm",
       "group": "brand",
+      "job": "inputs/contact-form",
+      "visual": "Contact form with input and message fields, Turnstile check, submit and status messages",
       "svelte": "custom-contact-form--default",
       "astro": "contact-form",
       "svelteFile": "components/contact-form.svelte",
@@ -3595,6 +4515,9 @@
     {
       "name": "SearchModal",
       "group": "brand",
+      "job": "navigation/search-dialog",
+      "visual": "Glass dialog with search field, results list and key hints over a dimmed page",
+      "sharedJobReason": "Site content search. DocsSearch is the docs trigger, CommandPalette runs actions",
       "svelte": "custom-search-modal--dialog",
       "astro": "search-modal",
       "svelteFile": "components/search-modal.svelte",
@@ -3605,6 +4528,8 @@
     {
       "name": "FeedbackWidget",
       "group": "brand",
+      "job": "feedback/page-feedback",
+      "visual": "Question with a row of answer buttons as a radio group and a thank-you line after voting",
       "svelte": "custom-feedback-widget--default",
       "astro": "feedback-widget",
       "svelteFile": "components/feedback-widget.svelte",
@@ -3615,6 +4540,9 @@
     {
       "name": "Marquee",
       "group": "brand",
+      "job": "surfaces/horizontal-scroller",
+      "visual": "Endless scrolling row of pills with brand icons or letters",
+      "sharedJobReason": "Auto-scroll logos with no paging. Carousel is user-paged",
       "svelte": "custom-marquee--default",
       "astro": "marquee",
       "svelteFile": "components/marquee.svelte",
@@ -3625,6 +4553,8 @@
     {
       "name": "FirebaseAnalytics",
       "group": "brand",
+      "job": "app/analytics",
+      "visual": "Starts analytics after consent and records page views when enabled",
       "svelte": "custom-firebase-analytics--disabled",
       "astro": "firebase-analytics",
       "svelteFile": "components/firebase-analytics.svelte",
@@ -3635,7 +4565,10 @@
     {
       "name": "TweaksInit",
       "group": "brand",
-      "svelte": null,
+      "job": "app/boot-script",
+      "visual": "Applies saved display preferences before the first paint",
+      "sharedJobReason": "Restores tweak settings. ThemeInit restores theme. Both are inline head scripts",
+      "svelte": "piece-tweaks-init--default",
       "astro": "tweaks-init",
       "svelteFile": "components/tweaks-init.svelte",
       "svelteItem": "tweaks-init",
@@ -3645,6 +4578,9 @@
     {
       "name": "TweaksPanel",
       "group": "brand",
+      "job": "app/visual-tweaker",
+      "visual": "Panel with title, reset button and fields for runtime tweaks",
+      "sharedJobReason": "Runtime user-facing tweaks. The other tweakers are Storybook-only",
       "svelte": "custom-tweaks-panel--default",
       "astro": "tweaks-panel",
       "svelteFile": "components/tweaks-panel.svelte",
@@ -3655,7 +4591,10 @@
     {
       "name": "SocialIcon",
       "group": "brand",
-      "svelte": null,
+      "job": "content/third-party-logo",
+      "visual": "Social platform glyph or name text by platform",
+      "sharedJobReason": "Platform-keyed lookup with text fallback over BrandIcon",
+      "svelte": "piece-social-icon--default",
       "astro": "social-icon",
       "svelteFile": "components/social-icon.svelte",
       "svelteItem": "social-icon",
@@ -3666,7 +4605,10 @@
     {
       "name": "ThemeInit",
       "group": "brand",
-      "svelte": null,
+      "job": "app/boot-script",
+      "visual": "Applies the saved light or dark theme before the first paint",
+      "sharedJobReason": "Restores light/dark theme before paint. TweaksInit restores tweak settings, so each guards a different storage key",
+      "svelte": "piece-theme-init--default",
       "astro": "theme-init",
       "svelteFile": "components/theme-init.svelte",
       "svelteItem": "theme-init",
@@ -3677,7 +4619,9 @@
     {
       "name": "BrandDevCheck",
       "group": "site",
-      "svelte": null,
+      "job": "app/dev-audit",
+      "visual": "Logs development warnings for brand rules such as the one-heading limit",
+      "svelte": "piece-brand-dev-check--default",
       "astro": "brand-dev-check",
       "svelteFile": "blocks/site/brand-dev-check.svelte",
       "svelteItem": "brand-dev-check",
@@ -3688,7 +4632,9 @@
     {
       "name": "SiteLayout",
       "group": "site",
-      "svelte": null,
+      "job": "sections/site-layout",
+      "visual": "Site layout with head tags, skip link, nav bar, main content and footer",
+      "svelte": "piece-site-layout--default",
       "astro": "site-layout",
       "svelteFile": "blocks/site/site-layout.svelte",
       "svelteItem": "site-layout",

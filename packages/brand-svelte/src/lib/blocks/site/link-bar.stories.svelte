@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import LinkBar from './link-bar.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Link bar', component: LinkBar })
+	const { Story } = defineMeta({ id: 'content-link-bar', title: 'Components/Code & Copy/Link bar', component: LinkBar, parameters: { layout: 'centered' } })
 </script>
 
 <Story name="Default" asChild>

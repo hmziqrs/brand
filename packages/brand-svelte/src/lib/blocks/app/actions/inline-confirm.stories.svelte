@@ -3,7 +3,8 @@
 	import InlineConfirm from './inline-confirm.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Actions/Inline confirm',
+		id: 'app-actions-inline-confirm',
+		title: 'App/Feedback/Inline confirm',
 		component: InlineConfirm,
 		parameters: { layout: 'centered' },
 	})
@@ -27,10 +28,10 @@
 	<InlineConfirm trigger={removeTrigger} onConfirm={() => {}} destructive />
 </Story>
 
-<Story name="Inline, neutral" asChild>
+<Story name="Inline, neutral" tags={['!dev', '!autodocs']} asChild>
 	<InlineConfirm trigger={removeTrigger} onConfirm={() => {}} />
 </Story>
 
-<Story name="Inline, custom confirm" asChild>
+<Story name="Inline, custom confirm" tags={['!dev', '!autodocs']} asChild>
 	<InlineConfirm trigger={removeTrigger} confirm={customConfirm} onConfirm={() => {}} />
 </Story>

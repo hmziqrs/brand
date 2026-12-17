@@ -3,7 +3,8 @@
 	import LocaleSwitcher from './locale-switcher.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Locale Switcher',
+		id: 'custom-locale-switcher',
+		title: 'Components/Navigation/Locale switcher',
 		component: LocaleSwitcher,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -15,7 +16,7 @@
 	</div>
 </Story>
 
-<Story name="Arabic page" asChild>
+<Story name="Arabic page" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex justify-end p-6">
 		<LocaleSwitcher path="/docs/intro" locale="ar" />
 	</div>

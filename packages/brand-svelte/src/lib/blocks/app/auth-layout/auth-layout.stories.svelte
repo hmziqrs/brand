@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import AuthLayout from './auth-layout.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Auth layout', component: AuthLayout })
+	const { Story } = defineMeta({ id: 'app-auth-layout', title: 'App/Authentication/Auth layout', component: AuthLayout })
 </script>
 
 <script lang="ts">
@@ -49,7 +49,7 @@
 	</AuthLayout>
 </Story>
 
-<Story name="Split" asChild>
+<Story name="Split" tags={['!dev', '!autodocs']} asChild>
 	<AuthLayout variant="split" {brand} title="Sign in" description="Sign in to your Sightline workspace." {footer}>
 		{#snippet aside()}
 			<div class="w-full max-w-md">
@@ -60,7 +60,7 @@
 	</AuthLayout>
 </Story>
 
-<Story name="Split, mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Split, mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<AuthLayout variant="split" {brand} title="Sign in" description="Sign in to your Sightline workspace." {footer}>
 		{#snippet aside()}
 			<div class="w-full max-w-md">

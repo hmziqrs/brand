@@ -3,7 +3,8 @@
 	import CopyButton from './copy-button.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Copy button',
+		id: 'custom-copy-button',
+		title: 'Components/Code & Copy/Copy button',
 		component: CopyButton,
 		parameters: { layout: 'centered' },
 	})
@@ -13,6 +14,6 @@
 	<CopyButton text="cargo add gpui-query" label="Copy" />
 </Story>
 
-<Story name="Icon only" asChild>
+<Story name="Icon only" tags={['!dev', '!autodocs']} asChild>
 	<CopyButton text="cargo add gpui-query" />
 </Story>

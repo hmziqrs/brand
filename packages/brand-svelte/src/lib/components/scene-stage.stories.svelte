@@ -3,7 +3,8 @@
 	import SceneStage from './scene-stage.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Scene stage',
+		id: 'custom-scene-stage',
+		title: 'Primitives/Materials & Backdrops/Scene stage',
 		component: SceneStage,
 		parameters: { layout: 'fullscreen' },
 	})

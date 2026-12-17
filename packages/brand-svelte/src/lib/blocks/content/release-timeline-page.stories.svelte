@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ReleaseTimelinePage from './release-timeline-page.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Changelog/Release timeline page', component: ReleaseTimelinePage, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-changelog-release-timeline-page', title: 'Sections/Blog & Changelog pages/Release timeline page', component: ReleaseTimelinePage, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

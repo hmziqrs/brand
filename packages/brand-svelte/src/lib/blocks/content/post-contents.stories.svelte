@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import PostContents from './post-contents.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Blog/Post contents', component: PostContents })
+	const { Story } = defineMeta({ id: 'content-blog-post-contents', title: 'Components/Navigation/Post contents', component: PostContents })
 </script>
 
 <script lang="ts">
@@ -18,7 +18,7 @@
 	</div>
 </Story>
 
-<Story name="Float" asChild>
+<Story name="Float" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-[46rem] px-6 py-8">
 		{#each items as item (item.id)}
 			<h2 id={item.id} class="mt-8 text-section font-medium">{item.label}</h2>
@@ -28,7 +28,7 @@
 	</div>
 </Story>
 
-<Story name="Left" asChild>
+<Story name="Left" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6 py-8">
 		<p class="text-muted-foreground mb-4 text-sm xl:hidden">
 			The contents column shows from xl (1280 px) — widen the canvas to see this variant.
@@ -45,7 +45,7 @@
 	</div>
 </Story>
 
-<Story name="Right" asChild>
+<Story name="Right" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6 py-8">
 		<p class="text-muted-foreground mb-4 text-sm xl:hidden">
 			The contents column shows from xl (1280 px) — widen the canvas to see this variant.
@@ -62,7 +62,7 @@
 	</div>
 </Story>
 
-<Story name="Rail" asChild>
+<Story name="Rail" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid grid-cols-[12rem_minmax(0,1fr)] gap-x-16 px-6 py-8">
 		<aside><PostContents items={items} variant="rail" class="sticky top-24" /></aside>
 		<div class="min-w-0">

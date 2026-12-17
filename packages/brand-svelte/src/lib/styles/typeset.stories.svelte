@@ -5,7 +5,8 @@
 	import './typeset.css'
 
 	const { Story } = defineMeta({
-		title: 'design/base/Typeset',
+		id: 'design-base-typeset',
+		title: 'Primitives/Foundations/Typeset',
 		parameters: { layout: 'centered' },
 	})
 </script>
@@ -136,7 +137,7 @@ bun run registry:build</code></pre>
 	</div>
 </Story>
 
-<Story name="Responsive Table" asChild>
+<Story name="Responsive Table" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-2xl px-6">
 		<article class="typeset typeset-docs">
 			<h2>Release compatibility</h2>
@@ -172,13 +173,13 @@ bun run registry:build</code></pre>
 	</div>
 </Story>
 
-<Story name="Chat" asChild>
+<Story name="Chat" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-2xl px-6">
 		<TypesetChat />
 	</div>
 </Story>
 
-<Story name="Streaming" asChild>
+<Story name="Streaming" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-2xl px-6">
 		<TypesetStreaming />
 	</div>
@@ -206,7 +207,7 @@ bun run registry:build</code></pre>
 	</div>
 </Story>
 
-<Story name="Escape Hatch" asChild>
+<Story name="Escape Hatch" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-2xl px-6">
 		<article class="typeset typeset-docs">
 			<h2>Mix prose with application UI</h2>

@@ -11,7 +11,8 @@ let user = client.query("user", |cx| fetch_user(cx))?;
 let again = client.query("user", |cx| fetch_user(cx))?;`
 
 	const { Story } = defineMeta({
-		title: 'Custom/Code lines',
+		id: 'custom-code-lines',
+		title: 'Components/Code & Copy/Code lines',
 		component: CodeLines,
 		parameters: { layout: 'centered' },
 	})

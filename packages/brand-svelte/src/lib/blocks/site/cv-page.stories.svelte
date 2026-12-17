@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import CvPage from './cv-page.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/CV page', component: CvPage, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'site-cv-page', title: 'Sections/Pages/CV page', component: CvPage, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

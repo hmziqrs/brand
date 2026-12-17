@@ -3,7 +3,8 @@
 	import AppTableFrame from './app-table-frame.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Table recipe',
+		id: 'app-table-recipe',
+		title: 'App/Tables/Table recipe',
 		component: AppTableFrame,
 		parameters: { layout: 'padded' },
 	})
@@ -335,7 +336,7 @@
 	</BulkActionBar>
 {/snippet}
 
-<Story name="Recipe, pending" asChild>
+<Story name="Recipe, pending" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-5xl" data-slot="table-recipe">
 		<AppTableFrame>
 			<Root>
@@ -356,7 +357,7 @@
 	</div>
 </Story>
 
-<Story name="Recipe, empty" asChild>
+<Story name="Recipe, empty" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-5xl" data-slot="table-recipe">
 		<AppTableFrame>
 			<Root>
@@ -383,7 +384,7 @@
 	</div>
 </Story>
 
-<Story name="Recipe, no results and filtered empty" asChild>
+<Story name="Recipe, no results and filtered empty" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex max-w-5xl flex-col gap-4" data-slot="table-recipe">
 		<AppTableFrame>
 			<Root>
@@ -424,7 +425,7 @@
 	</div>
 </Story>
 
-<Story name="Recipe, error" asChild>
+<Story name="Recipe, error" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-5xl" data-slot="table-recipe">
 		<AppTableFrame>
 			<Root>
@@ -447,7 +448,7 @@
 	</div>
 </Story>
 
-<Story name="Recipe, refetching" asChild>
+<Story name="Recipe, refetching" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex max-w-5xl flex-col gap-4" data-slot="table-recipe">
 		<CollectionToolbar busy>
 			{#snippet count()}

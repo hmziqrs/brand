@@ -10,7 +10,8 @@
 	import SheetTrigger from './sheet-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Sheet',
+		id: 'ui-base-sheet',
+		title: 'Primitives/Cards & Surfaces/Sheet',
 		component: SheetRoot,
 		parameters: { layout: 'centered' },
 	})

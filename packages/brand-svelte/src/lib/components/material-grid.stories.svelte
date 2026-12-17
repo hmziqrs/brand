@@ -3,7 +3,8 @@
 	import MaterialGrid from './material-grid.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Material grid',
+		id: 'custom-material-grid',
+		title: 'Primitives/Materials & Backdrops/Material grid',
 		component: MaterialGrid,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -19,6 +20,6 @@
 	<section data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden"><MaterialGrid class="-z-10" />{@render words()}</section>
 </Story>
 
-<Story name="Still" asChild>
+<Story name="Still" tags={['!dev', '!autodocs']} asChild>
 	<section data-pointer-host class="relative isolate min-h-[30rem] overflow-hidden"><MaterialGrid live={false} class="-z-10" />{@render words()}</section>
 </Story>

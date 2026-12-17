@@ -22,7 +22,8 @@
 	import DropdownMenuTrigger from './dropdown-menu-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/DropdownMenu',
+		id: 'ui-base-dropdownmenu',
+		title: 'Primitives/Navigation/Dropdown menu',
 		component: DropdownMenuRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -84,7 +85,7 @@
 	</DropdownMenuRoot>
 </Story>
 
-<Story name="With shortcuts" asChild>
+<Story name="With shortcuts" tags={['!dev', '!autodocs']} asChild>
 	<DropdownMenuRoot>
 		{@render trigger()}
 		<DropdownMenuContent class="w-44">
@@ -103,7 +104,7 @@
 	</DropdownMenuRoot>
 </Story>
 
-<Story name="With submenus" asChild>
+<Story name="With submenus" tags={['!dev', '!autodocs']} asChild>
 	<DropdownMenuRoot>
 		{@render trigger()}
 		<DropdownMenuContent class="w-44">
@@ -142,7 +143,7 @@
 	</DropdownMenuRoot>
 </Story>
 
-<Story name="With radio items" asChild>
+<Story name="With radio items" tags={['!dev', '!autodocs']} asChild>
 	<DropdownMenuRoot>
 		{@render trigger()}
 		<DropdownMenuContent class="w-44">
@@ -158,7 +159,7 @@
 	</DropdownMenuRoot>
 </Story>
 
-<Story name="With checkboxes" asChild>
+<Story name="With checkboxes" tags={['!dev', '!autodocs']} asChild>
 	<DropdownMenuRoot>
 		{@render trigger()}
 		<DropdownMenuContent class="w-44">

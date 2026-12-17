@@ -127,7 +127,7 @@
 	</div>
 {:else}
 	<div {...rest} data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-card border", className)}>
-		<div role="tablist" aria-label={kindsLabel} class="-ms-2 flex h-10 items-center gap-1 border-b pe-2 ps-4">
+		<div role="tablist" aria-label={kindsLabel} class="flex min-h-10 items-center gap-1 border-b p-1">
 			{#each release.groups as [kind], i (kind)}
 				<button
 					type="button"
@@ -136,7 +136,7 @@
 					aria-selected={i === tab}
 					aria-controls={`${id}-panel-${i}`}
 					onclick={() => (tab = i)}
-					class="h-7 rounded-card-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+					class="h-8 rounded-overlay-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
 				>
 					{kind}
 				</button>

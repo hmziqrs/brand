@@ -3,7 +3,8 @@
 	import UserMenu from './user-menu.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Account',
+		id: 'app-account',
+		title: 'App/Navigation/Account menus',
 		component: UserMenu,
 	})
 </script>
@@ -43,7 +44,7 @@
 	</div>
 </Story>
 
-<Story name="User menu, no theme choice" asChild>
+<Story name="User menu, no theme choice" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex gap-6 p-6">
 		<div class={sidebar}>
 			<UserMenu user={storyUser} items={storyUserItems} {signOut} />
@@ -51,7 +52,7 @@
 	</div>
 </Story>
 
-<Story name="User menu, collapsed" asChild>
+<Story name="User menu, collapsed" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex gap-6 p-6">
 		<div class="group w-12 shrink-0 rounded-control border bg-sidebar p-2" data-collapsible="icon">
 			<UserMenu user={storyUser} items={withIcons} {theme} onThemeChange={(next) => (theme = next)} {signOut} />

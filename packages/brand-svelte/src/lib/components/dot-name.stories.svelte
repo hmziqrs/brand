@@ -3,7 +3,8 @@
 	import DotName from './dot-name.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Dot name',
+		id: 'custom-dot-name',
+		title: 'Primitives/Brand marks/Dot name',
 		component: DotName,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -15,7 +16,7 @@
 	</section>
 </Story>
 
-<Story name="With the mark" asChild>
+<Story name="With the mark" tags={['!dev', '!autodocs']} asChild>
 	<section data-pointer-host class="flex min-h-[24rem] items-center justify-center px-6">
 		<h1 class="w-full"><DotName word="example■" label="example" class="mx-auto w-[min(100%,560px)]" /></h1>
 	</section>

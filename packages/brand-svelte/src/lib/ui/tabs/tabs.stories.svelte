@@ -6,7 +6,8 @@
 	import TabsTrigger from './tabs-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Tabs',
+		id: 'ui-base-tabs',
+		title: 'Primitives/Navigation/Tabs',
 		component: Tabs,
 		parameters: { layout: 'centered' },
 	})

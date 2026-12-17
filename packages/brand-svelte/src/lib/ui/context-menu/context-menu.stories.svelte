@@ -15,7 +15,8 @@
 	import ContextMenuTrigger from './context-menu-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/ContextMenu',
+		id: 'ui-base-contextmenu',
+		title: 'Primitives/Navigation/Context menu',
 		component: ContextMenu,
 		parameters: { layout: 'centered' },
 	})
@@ -70,7 +71,7 @@
 	</ContextMenu>
 </Story>
 
-<Story name="WithShortcuts" asChild>
+<Story name="WithShortcuts" tags={['!dev', '!autodocs']} asChild>
 	<ContextMenu>
 		{@render area()}
 		<ContextMenuContent class="w-32">
@@ -90,7 +91,7 @@
 	</ContextMenu>
 </Story>
 
-<Story name="WithSubmenu" asChild>
+<Story name="WithSubmenu" tags={['!dev', '!autodocs']} asChild>
 	<ContextMenu>
 		{@render area()}
 		<ContextMenuContent class="w-32">
@@ -115,7 +116,7 @@
 	</ContextMenu>
 </Story>
 
-<Story name="WithCheckboxes" asChild>
+<Story name="WithCheckboxes" tags={['!dev', '!autodocs']} asChild>
 	<ContextMenu>
 		{@render area()}
 		<ContextMenuContent class="w-64">
@@ -128,7 +129,7 @@
 	</ContextMenu>
 </Story>
 
-<Story name="WithRadioGroup" asChild>
+<Story name="WithRadioGroup" tags={['!dev', '!autodocs']} asChild>
 	<ContextMenu>
 		{@render area()}
 		<ContextMenuContent class="w-64">

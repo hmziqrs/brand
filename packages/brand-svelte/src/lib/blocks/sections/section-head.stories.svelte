@@ -5,7 +5,8 @@
 	import { Button } from '$brand/ui/button/index.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Section head',
+		id: 'sections-section-head',
+		title: 'Sections/Site Sections/Section head',
 		component: SectionHead,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -17,7 +18,7 @@
 	</div>
 </Story>
 
-<Story name="With an aside" asChild>
+<Story name="With an aside" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-16">
 		<SectionHead title="Things I've built lately." lede="Open-source tools, client apps and long notes on how they were made. Run the cursor across a card, then pick a thread and follow it.">
 			{#snippet aside()}
@@ -27,19 +28,19 @@
 	</div>
 </Story>
 
-<Story name="Accent" asChild>
+<Story name="Accent" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-16">
 		<SectionHead title="Fewer requests. No spinners on the way back." accent="No spinners" lede="Measured in the example inbox app, built twice: once with gpui-query, once with a fetch in every render." />
 	</div>
 </Story>
 
-<Story name="Part head" asChild>
+<Story name="Part head" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-16">
 		<SectionHead size="md" title="Pick the project closest to yours." lede="Each one names the stack we reach for first. Filter by where it runs." />
 	</div>
 </Story>
 
-<Story name="Centered" asChild>
+<Story name="Centered" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[82rem] px-6 py-16">
 		<SectionHead layout="center" title="Push a tag. Get five installers." lede="One workflow builds every installer on native runners and signs it with your keys." />
 	</div>

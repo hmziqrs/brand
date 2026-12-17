@@ -4,7 +4,8 @@
 	import { readingColumns } from './stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Calm footer',
+		id: 'sections-calm-footer',
+		title: 'Sections/Footers/Calm footer',
 		component: CalmFooter,
 		parameters: { layout: 'fullscreen' },
 	})

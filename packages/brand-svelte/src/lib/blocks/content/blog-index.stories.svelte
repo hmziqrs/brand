@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import BlogIndex from './blog-index.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Blog/Blog index', component: BlogIndex, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-blog-blog-index', title: 'Sections/Blog & Changelog pages/Blog index', component: BlogIndex, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

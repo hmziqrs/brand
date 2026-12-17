@@ -3,7 +3,8 @@
 	import CollectionToolbar from './collection-toolbar.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Collection',
+		id: 'app-collection',
+		title: 'App/Tables/Collection',
 		component: CollectionToolbar,
 		parameters: { layout: 'padded' },
 	})
@@ -81,7 +82,7 @@
 	</div>
 </Story>
 
-<Story name="Toolbar, busy" asChild>
+<Story name="Toolbar, busy" tags={['!dev', '!autodocs']} asChild>
 	<CollectionToolbar busy>
 		{#snippet sort()}
 			<SortMenu options={sortOptions} value={list.sort} hrefFor={(sort) => href({ sort })} />
@@ -139,7 +140,7 @@
 	</div>
 </Story>
 
-<Story name="Filter chip, single choice and searchable" asChild>
+<Story name="Filter chip, single choice and searchable" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap items-center gap-3">
 		<FilterChip
 			label="Time zone"
@@ -168,7 +169,7 @@
 	</div>
 </Story>
 
-<Story name="Collection, mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Collection, mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="flex flex-col gap-4">
 		<CollectionToolbar
 			search={{ value: '', label: 'Search members', onChange: () => {} }}

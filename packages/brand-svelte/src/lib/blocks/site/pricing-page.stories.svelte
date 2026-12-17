@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import PricingPage from './pricing-page.svelte'
 
-	const { Story } = defineMeta({ title: 'Site/Pricing/Pricing page', component: PricingPage, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'site-pricing-pricing-page', title: 'Sections/Pricing/Pricing page', component: PricingPage, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">
@@ -13,6 +13,6 @@
 	<PricingPage {...productPricing} class="[--pricing-top:0px]" />
 </Story>
 
-<Story name="oxlabs.dev" asChild>
+<Story name="oxlabs.dev" tags={['!dev', '!autodocs']} asChild>
 	<PricingPage {...studioPricing} class="[--pricing-top:0px]" />
 </Story>

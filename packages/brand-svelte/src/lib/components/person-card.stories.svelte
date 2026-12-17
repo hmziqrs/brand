@@ -4,7 +4,8 @@
 	import PersonCard from './person-card.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Person card',
+		id: 'custom-person-card',
+		title: 'Components/Cards & Surfaces/Person card',
 		component: PersonCard,
 		parameters: { layout: 'padded' },
 	})
@@ -18,7 +19,7 @@
 	</div>
 </Story>
 
-<Story name="Row" asChild>
+<Story name="Row" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex max-w-sm flex-col gap-4">
 		<PersonCard variant="row" name="hmziq" role="Writes Rust, ships the tools" links={[{ label: 'GitHub', href: '#', icon: siGithub }, { label: 'X', href: '#', icon: siX }]} />
 		<PersonCard variant="row" name="Kenji Mori" role="Engineering" />

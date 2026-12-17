@@ -1,3 +1,4 @@
+import { rosterStories } from "../packages/brand-svelte/.storybook/story-index.ts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { twinMessageProblems } from "./parity-messages.ts";
 import { basename, dirname, join } from "node:path";
@@ -25,49 +26,6 @@ function* walk(dir: string): Generator<string> {
     if (statSync(path).isDirectory()) yield* walk(path);
     else yield path;
   }
-}
-
-const sanitize = (text: string): string =>
-  text
-    .toLowerCase()
-    .replace(/['‘’]/g, "")
-    .replace(/[^a-z0-9]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/, "");
-
-function metaTitleEnd(source: string, start: number): number {
-  let depth = 0;
-  for (let i = start + 10; i < source.length; i++) {
-    if (source[i] === "(") depth++;
-    else if (source[i] === ")" && --depth === 0) return i;
-  }
-  return -1;
-}
-
-function metaTitle(source: string): string | undefined {
-  const inline = /\btitle:\s*['"](.+?)['"]/.exec(source)?.[1];
-  if (inline !== undefined) return inline;
-  const start = source.indexOf("defineMeta(");
-  const end = start === -1 ? -1 : metaTitleEnd(source, start);
-  if (end === -1 || !/\btitle\s*[,}:]/.test(source.slice(start, end))) return undefined;
-  return /\bconst\s+title\s*=\s*(['"])(.+?)\1/.exec(source)?.[2];
-}
-
-function collectSvelteStories(): Set<string> {
-  const ids = new Set<string>();
-  for (const file of walk(at("packages/brand-svelte/src/lib"))) {
-    if (!file.endsWith(".stories.svelte")) continue;
-    const source = readFileSync(file, "utf8");
-    const title = metaTitle(source);
-    if (title === undefined) {
-      problems.push(`Svelte story file ${file.slice(root.length)} has no title, so it cannot belong to a roster piece`);
-      continue;
-    }
-    for (const m of source.matchAll(/<Story\s[^>]*\bname=\{?['"](.+?)['"]/g)) {
-      if (m[1] !== undefined) ids.add(`${sanitize(title)}--${sanitize(m[1])}`);
-    }
-  }
-  return ids;
 }
 
 function collectAstroAnchors(): Set<string> {
@@ -269,7 +227,7 @@ const propsFiles = [
     : []),
 ];
 const kits: Kits = {
-  svelteStories: collectSvelteStories(),
+  svelteStories: await rosterStories(walk(at("packages/brand-svelte/src/lib")), problems),
   astroGallery: collectAstroAnchors(),
   svelteRegistry: collectRegistry("packages/brand-svelte/registry.json"),
   astroRegistry: collectRegistry("packages/brand-astro/registry.json"),

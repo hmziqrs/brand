@@ -3,7 +3,8 @@
 	import ExperienceRail from './experience-rail.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Experience rail',
+		id: 'custom-experience-rail',
+		title: 'Components/Content & Docs/Experience rail',
 		component: ExperienceRail,
 		parameters: { layout: 'fullscreen' },
 	})

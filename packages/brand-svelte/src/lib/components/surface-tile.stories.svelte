@@ -4,7 +4,8 @@
 	import AppMock from './app-mock.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Surface tile',
+		id: 'custom-surface-tile',
+		title: 'Components/Cards & Surfaces/Surface tile',
 		component: SurfaceTile,
 		parameters: { layout: 'fullscreen' },
 	})

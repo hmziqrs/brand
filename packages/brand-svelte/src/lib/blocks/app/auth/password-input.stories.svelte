@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import PasswordInput from './password-input.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Auth', component: PasswordInput })
+	const { Story } = defineMeta({ id: 'app-auth', title: 'App/Authentication/Auth forms', component: PasswordInput })
 </script>
 
 <Story name="Password input" asChild>
@@ -13,7 +13,7 @@
 </Story>
 
 <Story
-	name="Password input, shown"
+	name="Password input, shown" tags={['!dev', '!autodocs']}
 	asChild
 	play={({ canvasElement }) => {
 		const toggle = canvasElement.querySelector('button[aria-label="Show password"]')

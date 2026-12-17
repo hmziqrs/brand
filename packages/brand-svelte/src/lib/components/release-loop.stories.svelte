@@ -3,7 +3,8 @@
 	import ReleaseLoop from './release-loop.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Release loop',
+		id: 'custom-release-loop',
+		title: 'Components/Content & Docs/Release loop',
 		component: ReleaseLoop,
 		parameters: { layout: 'fullscreen' },
 	})

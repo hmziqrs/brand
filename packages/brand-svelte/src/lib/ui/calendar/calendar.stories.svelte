@@ -5,7 +5,8 @@
 	import CalendarRoot from './calendar.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Calendar',
+		id: 'ui-base-calendar',
+		title: 'Primitives/Inputs & Controls/Calendar',
 		component: CalendarRoot,
 		parameters: {
 			layout: 'centered',
@@ -74,7 +75,7 @@
 	<CalendarRoot type="single" value={now} class="rounded-control border w-fit" />
 </Story>
 
-<Story name="Multiple" asChild>
+<Story name="Multiple" tags={['!dev', '!autodocs']} asChild>
 	<CalendarRoot
 		type="multiple"
 		value={[now, now.add({ days: 2 }), now.add({ days: 8 })]}
@@ -83,11 +84,11 @@
 	/>
 </Story>
 
-<Story name="Disabled" asChild>
+<Story name="Disabled" tags={['!dev', '!autodocs']} asChild>
 	<CalendarRoot type="single" value={now} {isDateDisabled} class="rounded-control border w-fit" />
 </Story>
 
-<Story name="MultipleMonths" asChild>
+<Story name="MultipleMonths" tags={['!dev', '!autodocs']} asChild>
 	<CalendarRoot type="single" value={now} numberOfMonths={2} class="rounded-control border w-fit">
 		{#snippet day({ outsideMonth })}
 			{#if !outsideMonth}

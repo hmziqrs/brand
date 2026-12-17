@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ContactChannels from './contact-channels.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Contact/Channels', component: ContactChannels })
+	const { Story } = defineMeta({ id: 'content-contact-channels', title: 'Sections/Site Sections/Contact channels', component: ContactChannels })
 </script>
 
 <script lang="ts">
@@ -18,7 +18,7 @@
 	</div>
 </Story>
 
-<Story name="Cards" asChild>
+<Story name="Cards" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-3xl px-6">
 		<ContactChannels variant="cards" channels={cardChannels} note="Replies from a person · weekdays" />
 	</div>

@@ -11,7 +11,8 @@
 	import AlertDialogTrigger from './alert-dialog-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/AlertDialog',
+		id: 'ui-base-alertdialog',
+		title: 'Primitives/Feedback/Alert dialog',
 		component: AlertDialogRoot,
 		parameters: { layout: 'centered' },
 	})

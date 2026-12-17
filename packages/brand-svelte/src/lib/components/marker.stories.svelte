@@ -3,7 +3,8 @@
 	import Marker from './marker.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Marker',
+		id: 'custom-marker',
+		title: 'Components/Feedback/Marker dot',
 		component: Marker,
 		parameters: { layout: 'centered' },
 	})
@@ -16,7 +17,7 @@
 	</p>
 </Story>
 
-<Story name="Filled" asChild>
+<Story name="Filled" tags={['!dev', '!autodocs']} asChild>
 	<ul class="flex flex-col gap-2">
 		<li class="flex items-center gap-3">
 			<Marker filled class="text-brand-ink" />
@@ -33,7 +34,7 @@
 	</ul>
 </Story>
 
-<Story name="Colors" asChild>
+<Story name="Colors" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-wrap gap-6 text-muted-foreground">
 		<span class="flex items-center gap-2">
 			<Marker class="text-blue" />

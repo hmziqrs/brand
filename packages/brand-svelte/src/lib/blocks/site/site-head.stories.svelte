@@ -3,7 +3,8 @@
 	import SiteHead from './site-head.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Site/Structure/Site head',
+		id: 'site-structure-site-head',
+		title: 'Components/Site setup/Site head',
 		component: SiteHead,
 		parameters: { docs: { description: { story: 'Renders title, description, canonical, OG and X tags, icon links and theme-color for one site. The canvas shows a reading of those values; the tags themselves land in the document head.' } } },
 	})
@@ -23,7 +24,7 @@
 	</div>
 </Story>
 
-<Story name="Small card" asChild>
+<Story name="Small card" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-xl p-6">
 		<SiteHead site="blog" title="How the rings are drawn — blog.hmziq.rs" description="Every picture comes from a name." url="https://blog.hmziq.rs/rings" card="summary" image="https://blog.hmziq.rs/covers/rings.png" />
 		<div class="rounded-card border bg-card p-4">

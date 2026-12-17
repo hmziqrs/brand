@@ -26,7 +26,8 @@
 	} from './index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Item',
+		id: 'ui-base-item',
+		title: 'Primitives/Cards & Surfaces/Item',
 		component: Item,
 		parameters: { layout: 'centered' },
 	})
@@ -127,7 +128,7 @@
 	</div>
 </Story>
 
-<Story name="Outline" asChild>
+<Story name="Outline" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-md flex-col gap-6">
 		<Item variant="outline">
 			<ItemMedia>
@@ -151,7 +152,7 @@
 	</div>
 </Story>
 
-<Story name="Muted" asChild>
+<Story name="Muted" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-md flex-col gap-6">
 		<Item variant="muted">
 			<ItemMedia variant="icon">
@@ -172,7 +173,7 @@
 	</div>
 </Story>
 
-<Story name="Small" asChild>
+<Story name="Small" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-md flex-col gap-6">
 		<ItemGroup>
 			<Item variant="outline" size="sm">
@@ -204,7 +205,7 @@
 	</div>
 </Story>
 
-<Story name="WithIcon" asChild>
+<Story name="WithIcon" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-lg flex-col gap-6">
 		<Item variant="outline">
 			<ItemMedia variant="icon">
@@ -225,7 +226,7 @@
 	</div>
 </Story>
 
-<Story name="WithAvatar" asChild>
+<Story name="WithAvatar" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-lg flex-col gap-6">
 		<Item variant="outline">
 			<ItemMedia>
@@ -278,7 +279,7 @@
 	</div>
 </Story>
 
-<Story name="WithImage" asChild>
+<Story name="WithImage" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-md flex-col gap-6">
 		<ItemGroup class="gap-4">
 			{#each music as song, i (i)}
@@ -312,7 +313,7 @@
 	</div>
 </Story>
 
-<Story name="WithGroup" asChild>
+<Story name="WithGroup" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-md flex-col gap-6">
 		<ItemGroup>
 			{#each people as person, index (person.username)}
@@ -346,7 +347,7 @@
 	</div>
 </Story>
 
-<Story name="WithHeader" asChild>
+<Story name="WithHeader" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-xl flex-col gap-6">
 		<ItemGroup class="grid grid-cols-3 gap-4">
 			{#each models as model, i (i)}
@@ -370,7 +371,7 @@
 	</div>
 </Story>
 
-<Story name="WithDropdown" asChild>
+<Story name="WithDropdown" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-64 w-full max-w-md flex-col items-center gap-6">
 		<DropdownMenu>
 			<DropdownMenuTrigger>

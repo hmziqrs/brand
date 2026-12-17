@@ -5,7 +5,8 @@
 	import CommandBox from './command-box.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Command',
+		id: 'custom-command',
+		title: 'Components/Code & Copy/Command',
 		component: Command,
 		parameters: { layout: 'centered' },
 	})
@@ -15,7 +16,7 @@
 	<Command command="cargo add gpui-query" />
 </Story>
 
-<Story name="Flags and quotes" asChild>
+<Story name="Flags and quotes" tags={['!dev', '!autodocs']} asChild>
 	<Command command='cargo install --locked cargo-msrv --features "full"' />
 </Story>
 
@@ -23,7 +24,7 @@
 	<CommandBar command="cargo add gpui-query" />
 </Story>
 
-<Story name="Bar without copy" asChild>
+<Story name="Bar without copy" tags={['!dev', '!autodocs']} asChild>
 	<CommandBar command="cargo add <your-project-name>" copy={false} />
 </Story>
 

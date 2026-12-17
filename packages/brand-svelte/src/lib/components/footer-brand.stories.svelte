@@ -3,7 +3,8 @@
 	import FooterBrand from './footer-brand.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Footer brand',
+		id: 'custom-footer-brand',
+		title: 'Sections/Footers/Footer brand',
 		component: FooterBrand,
 	})
 </script>

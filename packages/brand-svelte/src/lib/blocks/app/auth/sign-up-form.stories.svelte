@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import SignUpForm from './sign-up-form.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Auth', component: SignUpForm })
+	const { Story } = defineMeta({ id: 'app-auth', title: 'App/Authentication/Auth forms', component: SignUpForm })
 </script>
 
 <script lang="ts">
@@ -39,13 +39,13 @@
 	</form>
 </Story>
 
-<Story name="Sign up form, creating" asChild>
+<Story name="Sign up form, creating" tags={['!dev', '!autodocs']} asChild>
 	<form class="flex max-w-sm flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignUpForm {links} passwordRules={rules} pending={true} values={{ name: 'Ada Lovelace', email: 'ada@example.com' }} />
 	</form>
 </Story>
 
-<Story name="Sign up form, email taken" asChild>
+<Story name="Sign up form, email taken" tags={['!dev', '!autodocs']} asChild>
 	<form class="flex max-w-sm flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignUpForm
 			{links}
@@ -56,13 +56,13 @@
 	</form>
 </Story>
 
-<Story name="Sign up form, error" asChild>
+<Story name="Sign up form, error" tags={['!dev', '!autodocs']} asChild>
 	<form class="flex max-w-sm flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignUpForm {links} passwordRules={rules} result={{ message: "We couldn't create your account. Try again." }} />
 	</form>
 </Story>
 
-<Story name="Sign up form, mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Sign up form, mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<form class="flex flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<SignUpForm {links} passwordRules={rules} />
 	</form>

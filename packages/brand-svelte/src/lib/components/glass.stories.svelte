@@ -12,7 +12,8 @@
 	] as const
 
 	const { Story } = defineMeta({
-		title: 'Custom/Glass',
+		id: 'custom-glass',
+		title: 'Primitives/Materials & Backdrops/Glass',
 		component: Glass,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -28,7 +29,7 @@
 	</div>
 </Story>
 
-<Story name="Strengths" asChild>
+<Story name="Strengths" tags={['!dev', '!autodocs']} asChild>
 	<div class="relative isolate overflow-hidden p-6 md:p-12">
 		<ShaderMaterial rendering="image" preset="etched-silk" controls={false} class="absolute inset-0 -z-10" />
 		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -42,7 +43,7 @@
 	</div>
 </Story>
 
-<Story name="Over rings" asChild>
+<Story name="Over rings" tags={['!dev', '!autodocs']} asChild>
 	<div class="relative isolate grid min-h-[30rem] items-center overflow-hidden p-6 md:p-12">
 		<Rings seed="glass" class="absolute top-1/2 right-0 -z-10 w-[46rem] max-w-none -translate-y-1/2" />
 		<Glass class="flex max-w-md flex-col gap-3 p-8">

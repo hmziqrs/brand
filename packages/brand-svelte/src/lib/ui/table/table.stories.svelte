@@ -11,7 +11,8 @@
 	} from '$brand/ui/table/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Table',
+		id: 'ui-base-table',
+		title: 'Primitives/Tables & Charts/Table',
 		component: Table,
 		parameters: { layout: 'centered' },
 	})

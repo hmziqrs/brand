@@ -3,6 +3,7 @@ import { withThemeByClassName } from "@storybook/addon-themes";
 import { addons } from "storybook/preview-api";
 import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import { brandDark } from "./brand-theme";
+import LocaleRemount from "./locale-remount.svelte";
 import "../src/app.css";
 import { defineSite } from "@hmziqrs/brand-core/site";
 import { hmziq } from "@hmziqrs/brand-core/presets/hmziq";
@@ -75,29 +76,14 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: [
-          "System",
-          "Sections",
-          "Showcase",
-          "Custom",
-          "design",
-          "Brand",
-          "Site",
-          "Content",
-          "App",
-          "Micro",
-          "Tweakers",
-          "Templates",
-          "Sites",
-          "ui",
-        ],
+        order: ["Catalog", "Primitives", "Components", "Sections", "App"],
       },
     },
   },
   decorators: [
-    (story, context) => {
+    (_story, context) => {
       applyLocale(context.globals.locale as string | undefined);
-      return story();
+      return { Component: LocaleRemount, props: { locale: storyLocale } };
     },
     withThemeByClassName({
       themes: { light: "", dark: "dark" },

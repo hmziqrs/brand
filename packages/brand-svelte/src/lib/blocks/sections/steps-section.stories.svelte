@@ -9,7 +9,8 @@
 	import { playbooks, steps } from './stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Steps section',
+		id: 'sections-steps-section',
+		title: 'Sections/Site Sections/Steps section',
 		component: StepsSection,
 		parameters: { layout: 'fullscreen' },
 	})

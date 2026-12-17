@@ -4,7 +4,8 @@
 	import type { ThreadComment } from '@hmziqrs/brand-core/data'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Comment list',
+		id: 'custom-comment-list',
+		title: 'Components/Content & Docs/Comment list',
 		component: CommentList,
 		parameters: { layout: 'padded' },
 	})
@@ -32,6 +33,6 @@
 	<CommentList {comments} class="max-w-2xl" />
 </Story>
 
-<Story name="Custom item" asChild>
+<Story name="Custom item" tags={['!dev', '!autodocs']} asChild>
 	<CommentList {comments} item={customItem} class="max-w-2xl" />
 </Story>

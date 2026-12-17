@@ -3,7 +3,8 @@
 	import LatticeTweaker from './lattice-tweaker.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Lattice',
+		id: 'custom-lattice',
+		title: 'Primitives/Tweakers/Lattice',
 		component: LatticeTweaker,
 		parameters: { layout: 'padded' },
 	})

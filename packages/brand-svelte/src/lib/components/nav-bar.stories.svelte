@@ -5,7 +5,8 @@
 	import ShaderMaterial from './shader-material.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Nav bar',
+		id: 'custom-nav-bar',
+		title: 'Components/Navigation/Nav bar',
 		component: NavBar,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -60,7 +61,7 @@
 	<div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-16"><h1 class="max-w-xl text-title font-medium">تحميل البيانات دون عناء</h1><p class="max-w-lg text-lg text-muted-foreground">برنامج مفتوح المصدر من تطوير شخص واحد.</p></div>
 {/snippet}
 
-<Story name="Plain" asChild>
+<Story name="Plain" tags={['!dev', '!autodocs']} asChild>
 	<div class="min-h-[28rem]"><NavBar site="freeoxide" maker="by hmziq" links={plain} cta={{ label: 'Browse projects', href: '#' }} {github} {extra} />{@render page()}</div>
 </Story>
 
@@ -68,23 +69,23 @@
 	<div class="min-h-[28rem]"><NavBar site="gpui-query" maker="by hmziq" {links} cta={{ label: 'Get started', href: '#' }} {github} />{@render page()}</div>
 </Story>
 
-<Story name="With announcement" asChild>
+<Story name="With announcement" tags={['!dev', '!autodocs']} asChild>
 	<div class="min-h-[28rem]"><NavBar site="gpui-query" maker="by hmziq" {links} cta={{ label: 'Get started', href: '#' }} {github} {announcement} announcementKey="hmziq-announce-story" />{@render page()}</div>
 </Story>
 
-<Story name="Mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="min-h-[28rem]"><NavBar site="gpui-query" maker="by hmziq" {links} cta={{ label: 'Get started', href: '#' }} {github} {announcement} announcementKey="hmziq-announce-story" />{@render page()}</div>
 </Story>
 
-<Story name="Tablet" parameters={{ viewport: { defaultViewport: 'ipad' } }} asChild>
+<Story name="Tablet" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'ipad' } }} asChild>
 	<div class="min-h-[28rem]"><NavBar site="gpui-query" maker="by hmziq" {links} cta={{ label: 'Get started', href: '#' }} {github} {announcement} announcementKey="hmziq-announce-story" />{@render page()}</div>
 </Story>
 
-<Story name="Arabic" asChild>
+<Story name="Arabic" tags={['!dev', '!autodocs']} asChild>
 	<div dir="rtl" class="min-h-[28rem]"><NavBar site="freeoxide" maker={false} links={arabicLinks} align="end" cta={{ label: 'تصفح المشاريع', href: '#' }} {github} />{@render arabicPage()}</div>
 </Story>
 
-<Story name="Floating" asChild>
+<Story name="Floating" tags={['!dev', '!autodocs']} asChild>
 	<div class="relative isolate min-h-[28rem] overflow-hidden">
 		<ShaderMaterial rendering="image" preset="etched-silk" controls={false} class="absolute inset-0 -z-10 opacity-60" transparent />
 		<NavBar variant="floating" site="freeoxide" {links} cta={{ label: 'Browse', href: '#' }} secondary={{ label: 'Contact', href: '#' }} />
@@ -92,6 +93,6 @@
 	</div>
 </Story>
 
-<Story name="Centered" asChild>
+<Story name="Centered" tags={['!dev', '!autodocs']} asChild>
 	<div class="min-h-[28rem]"><NavBar variant="centered" site="freeoxide" {links} cta={{ label: 'Browse', href: '#' }} />{@render page()}</div>
 </Story>

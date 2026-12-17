@@ -4,7 +4,8 @@
 	import { projects } from './stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Projects section',
+		id: 'sections-projects-section',
+		title: 'Sections/Site Sections/Projects section',
 		component: ProjectsSection,
 		parameters: { layout: 'fullscreen' },
 	})

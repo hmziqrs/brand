@@ -5,7 +5,8 @@
 	import Rings from './rings.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Theme toggle',
+		id: 'custom-theme-toggle',
+		title: 'Components/Inputs & Controls/Theme toggle',
 		component: ThemeToggle,
 		parameters: { layout: 'fullscreen' },
 	})

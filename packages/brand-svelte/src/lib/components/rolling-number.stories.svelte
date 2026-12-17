@@ -5,7 +5,8 @@
 	import { Slider } from '$brand/ui/slider/index.js'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Rolling number',
+		id: 'custom-rolling-number',
+		title: 'Components/Tables & Charts/Rolling number',
 		component: RollingNumber,
 		parameters: { layout: 'centered' },
 		args: { value: 1240 },
@@ -28,7 +29,7 @@
 	</div>
 </Story>
 
-<Story name="Counter" asChild>
+<Story name="Counter" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex items-center gap-6">
 		<RollingNumber value={count} class="text-figure font-medium" />
 		<div class="flex gap-2">

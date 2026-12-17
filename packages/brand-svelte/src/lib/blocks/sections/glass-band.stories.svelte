@@ -6,7 +6,8 @@
 	import { glassPoints } from './stories-data-features.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Glass band',
+		id: 'sections-glass-band',
+		title: 'Sections/Site Sections/Glass band',
 		component: GlassBand,
 		parameters: { layout: 'fullscreen' },
 	})

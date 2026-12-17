@@ -3,7 +3,8 @@
 	import Segmented from './segmented.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Segmented',
+		id: 'custom-segmented',
+		title: 'Components/Navigation/Segmented',
 		component: Segmented,
 		parameters: { layout: 'centered' },
 	})
@@ -27,7 +28,7 @@
 	/>
 </Story>
 
-<Story name="Billing" asChild>
+<Story name="Billing" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-col gap-4">
 		<Segmented
 			label="Billing"

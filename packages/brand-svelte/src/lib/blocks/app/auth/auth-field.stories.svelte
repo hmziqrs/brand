@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import AuthField from './auth-field.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Auth', component: AuthField })
+	const { Story } = defineMeta({ id: 'app-auth', title: 'App/Authentication/Auth forms', component: AuthField })
 </script>
 
 <script lang="ts">
@@ -18,7 +18,7 @@
 	</form>
 </Story>
 
-<Story name="Auth field, error" asChild>
+<Story name="Auth field, error" tags={['!dev', '!autodocs']} asChild>
 	<form class="flex max-w-sm flex-col p-6" onsubmit={(event) => event.preventDefault()}>
 		<AuthField label="Email" for="auth-field-email-error" error="Enter a valid email address.">
 			<Input id="auth-field-email-error" name="email" type="email" class={authFieldClass} aria-invalid="true" aria-describedby="auth-field-email-error-error" value="maya@" />

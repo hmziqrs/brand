@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ProjectCard from './project-card.svelte'
 
-	const { Story } = defineMeta({ title: 'Custom/Project card', component: ProjectCard, parameters: { layout: 'padded' } })
+	const { Story } = defineMeta({ id: 'custom-project-card', title: 'Components/Cards & Surfaces/Project card', component: ProjectCard, parameters: { layout: 'padded' } })
 </script>
 
 <script lang="ts">
@@ -45,6 +45,6 @@
 	<div class="max-w-md"><ProjectCard project={full} /></div>
 </Story>
 
-<Story name="Minimal" asChild>
+<Story name="Minimal" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md"><ProjectCard project={minimal} /></div>
 </Story>

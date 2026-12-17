@@ -3,7 +3,7 @@
   import LivePages from "$brand/templates/live-pages.svelte";
   import { livePageLinks, type LivePageVariant } from "@hmziqrs/brand-core/live-pages";
 
-  const title = "Templates/Live pages";
+  const storyIdPrefix = "templates-live-pages";
   const storyNames: Record<LivePageVariant, string> = {
     overview: "Collection",
     product: "Product page",
@@ -12,10 +12,11 @@
   };
   const slug = (value: string) =>
     value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  const storyHref = (variant: LivePageVariant) => `/?path=/story/${slug(title)}--${slug(storyNames[variant])}`;
+  const storyHref = (variant: LivePageVariant) => `/?path=/story/${storyIdPrefix}--${slug(storyNames[variant])}`;
 
   const { Story } = defineMeta({
-    title: "Templates/Live pages",
+    id: "templates-live-pages",
+    title: "Sections/Pages/Live pages",
     component: LivePages,
     parameters: { layout: "fullscreen" },
     args: {
@@ -26,6 +27,6 @@
 </script>
 
 <Story name="Collection" args={{ variant: "overview" }} />
-<Story name="Product page" args={{ variant: "product" }} />
-<Story name="Workspace" args={{ variant: "workspace" }} />
-<Story name="Release studio" args={{ variant: "studio" }} />
+<Story name="Product page" tags={["!dev", "!autodocs"]} args={{ variant: "product" }} />
+<Story name="Workspace" tags={["!dev", "!autodocs"]} args={{ variant: "workspace" }} />
+<Story name="Release studio" tags={["!dev", "!autodocs"]} args={{ variant: "studio" }} />

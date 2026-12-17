@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import DocsLayout from './docs-layout.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Docs/Layout', component: DocsLayout })
+	const { Story } = defineMeta({ id: 'content-docs-layout', title: 'Sections/Docs pages/Docs layout', component: DocsLayout, parameters: { layout: 'fullscreen' } })
 
 	const site = {
 		product: 'Example',
@@ -58,7 +58,7 @@
 	</DocsLayout>
 </Story>
 
-<Story name="WithToc" asChild>
+<Story name="WithToc" tags={['!dev', '!autodocs']} asChild>
 	<DocsLayout {site} page={site.pages.install} {toc}>
 		<p>Add the dependency, then register the global client in your app entry point.</p>
 		<h2 id="install">Install</h2>

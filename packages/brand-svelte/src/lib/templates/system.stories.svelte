@@ -3,7 +3,8 @@
 	import SystemOverview from "./system-overview.svelte";
 
 	const { Story } = defineMeta({
-		title: "System/Overview",
+		id: "system-overview",
+		title: "Primitives/Foundations/System overview",
 		parameters: { layout: "fullscreen" },
 	});
 </script>

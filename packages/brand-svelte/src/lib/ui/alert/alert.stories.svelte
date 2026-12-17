@@ -6,7 +6,8 @@
 	import AlertTitle from './alert-title.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Alert',
+		id: 'ui-base-alert',
+		title: 'Primitives/Feedback/Alert',
 		component: AlertRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -19,7 +20,7 @@
 	</AlertRoot>
 </Story>
 
-<Story name="Destructive" asChild>
+<Story name="Destructive" tags={['!dev', '!autodocs']} asChild>
 	<AlertRoot variant="destructive">
 		<CircleAlert class="lucide h-4 w-4" />
 		<AlertTitle>Error</AlertTitle>

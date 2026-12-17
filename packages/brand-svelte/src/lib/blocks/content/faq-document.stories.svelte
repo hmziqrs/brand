@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import FaqDocument from './faq-document.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/FAQ document', component: FaqDocument, parameters: { layout: 'padded' } })
+	const { Story } = defineMeta({ id: 'content-faq-document', title: 'Sections/Docs pages/FAQ document', component: FaqDocument, parameters: { layout: 'padded' } })
 </script>
 
 <script lang="ts">

@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import DocsReference from './docs-reference.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Docs/Reference', component: DocsReference, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-docs-reference', title: 'Sections/Docs pages/Docs reference', component: DocsReference, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">
@@ -13,6 +13,6 @@
 	<DocsReference site={gpuiQueryDocs} prefix="gpui-query" />
 </Story>
 
-<Story name="claude-multi" asChild>
+<Story name="claude-multi" tags={['!dev', '!autodocs']} asChild>
 	<DocsReference site={claudeMultiDocs} prefix="claude-multi" />
 </Story>

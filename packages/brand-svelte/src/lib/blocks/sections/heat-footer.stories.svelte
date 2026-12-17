@@ -4,7 +4,8 @@
 	import { footerColumns, footerSocials } from './stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Heat footer',
+		id: 'sections-heat-footer',
+		title: 'Sections/Footers/Heat footer',
 		component: HeatFooter,
 		parameters: { layout: 'fullscreen' },
 	})

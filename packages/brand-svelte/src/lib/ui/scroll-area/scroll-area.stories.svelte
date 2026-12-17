@@ -3,7 +3,8 @@
 	import ScrollArea from './scroll-area.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/ScrollArea',
+		id: 'ui-base-scrollarea',
+		title: 'Primitives/Cards & Surfaces/Scroll area',
 		component: ScrollArea,
 		parameters: { layout: 'centered' },
 	})
@@ -42,7 +43,7 @@
 	</ScrollArea>
 </Story>
 
-<Story name="With Edge Threshold" asChild>
+<Story name="With Edge Threshold" tags={['!dev', '!autodocs']} asChild>
 	<div data-testid="edge-scroll" class="relative h-32 w-80 rounded-control border">
 		<ScrollArea bind:viewportRef={viewport} class="size-full p-4">
 			Jokester began sneaking into the castle in the middle of the night and leaving jokes

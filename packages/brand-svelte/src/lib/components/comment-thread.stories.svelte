@@ -3,7 +3,8 @@
 	import CommentThread, { type ThreadComment } from './comment-thread.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Comment thread',
+		id: 'custom-comment-thread',
+		title: 'Components/Content & Docs/Comment thread',
 		component: CommentThread,
 		parameters: { layout: 'padded' },
 	})
@@ -36,10 +37,10 @@
 	<CommentThread {comments} class="max-w-2xl" />
 </Story>
 
-<Story name="No composer" asChild>
+<Story name="No composer" tags={['!dev', '!autodocs']} asChild>
 	<CommentThread {comments} composer={false} class="max-w-2xl" />
 </Story>
 
-<Story name="Custom composer" asChild>
+<Story name="Custom composer" tags={['!dev', '!autodocs']} asChild>
 	<CommentThread {comments} composer={customComposer} class="max-w-2xl" />
 </Story>

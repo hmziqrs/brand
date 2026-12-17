@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import PagerLink from './pager-link.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Pager link', component: PagerLink, parameters: { layout: 'centered' } })
+	const { Story } = defineMeta({ id: 'content-pager-link', title: 'Components/Navigation/Pager link', component: PagerLink, parameters: { layout: 'centered' } })
 </script>
 
 <Story name="Default" asChild>

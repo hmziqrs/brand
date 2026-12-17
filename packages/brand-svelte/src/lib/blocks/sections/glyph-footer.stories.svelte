@@ -4,7 +4,8 @@
 	import { footerColumns, footerSocials } from './stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Glyph footer',
+		id: 'sections-glyph-footer',
+		title: 'Sections/Footers/Glyph footer',
 		component: GlyphFooter,
 		parameters: { layout: 'fullscreen' },
 	})

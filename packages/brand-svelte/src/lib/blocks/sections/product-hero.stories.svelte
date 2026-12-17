@@ -15,7 +15,8 @@
 	import TerminalLine from '$brand/components/terminal-line.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Product hero',
+		id: 'sections-product-hero',
+		title: 'Sections/Heroes/Product hero',
 		component: ProductHero,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -59,7 +60,7 @@ pub fn view(users: &Query<Vec<User>>) -> impl IntoElement {
 	</ProductHero>
 </Story>
 
-<Story name="Split with a terminal" asChild>
+<Story name="Split with a terminal" tags={['!dev', '!autodocs']} asChild>
 	<ProductHero
 		title="One repo for the whole app."
 		accent="whole"
@@ -96,7 +97,7 @@ pub fn view(users: &Query<Vec<User>>) -> impl IntoElement {
 	</ProductHero>
 </Story>
 
-<Story name="Centered" asChild>
+<Story name="Centered" tags={['!dev', '!autodocs']} asChild>
 	<ProductHero
 		layout="centered"
 		title="A separate command for every account."

@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ProviderPage from './provider-page.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Providers/Provider page', component: ProviderPage, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-providers-provider-page', title: 'Sections/Pages/Provider page', component: ProviderPage, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

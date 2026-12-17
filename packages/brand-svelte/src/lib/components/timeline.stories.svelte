@@ -9,7 +9,8 @@
 	]
 
 	const { Story } = defineMeta({
-		title: 'Custom/Timeline',
+		id: 'custom-timeline',
+		title: 'Components/Content & Docs/Timeline',
 		component: Timeline,
 		parameters: { layout: 'centered' },
 	})
@@ -25,7 +26,7 @@
 	</div>
 </Story>
 
-<Story name="Stack" asChild>
+<Story name="Stack" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-80">
 		<Timeline items={steps} current={(step) => step.id === 'build'}>
 			{#snippet item(step)}
@@ -35,7 +36,7 @@
 	</div>
 </Story>
 
-<Story name="Axis" asChild>
+<Story name="Axis" tags={['!dev', '!autodocs']} asChild>
 	<Timeline items={steps} variant="axis" current={(step) => step.id === 'ship'} class="grid grid-cols-3 gap-x-8">
 		{#snippet item(step)}
 			<p class="text-sm text-foreground">{step.label}</p>

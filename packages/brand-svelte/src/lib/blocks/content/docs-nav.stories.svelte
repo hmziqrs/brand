@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import DocsNav from './docs-nav.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Docs/Nav', component: DocsNav })
+	const { Story } = defineMeta({ id: 'content-docs-nav', title: 'Components/Navigation/Docs nav', component: DocsNav })
 </script>
 
 <script lang="ts">

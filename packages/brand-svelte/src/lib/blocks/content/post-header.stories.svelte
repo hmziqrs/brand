@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import PostHeader from './post-header.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Blog/Post header', component: PostHeader })
+	const { Story } = defineMeta({ id: 'content-blog-post-header', title: 'Components/Blog & Changelog/Post header', component: PostHeader })
 </script>
 
 <script lang="ts">
@@ -30,13 +30,13 @@
 	</div>
 </Story>
 
-<Story name="Without cover" asChild>
+<Story name="Without cover" tags={['!dev', '!autodocs']} asChild>
 	<div class="py-8">
 		<PostHeader title={post.title} summary={post.summary} date={post.date} readingTime={post.readingTime} updated={post.updated} topic={post.topic} tone={postTone} />
 	</div>
 </Story>
 
-<Story name="Wide" asChild parameters={{ layout: 'fullscreen' }}>
+<Story name="Wide" tags={['!dev', '!autodocs']} asChild parameters={{ layout: 'fullscreen' }}>
 	<PostHeader
 		layout="wide"
 		title={main.title}
@@ -54,7 +54,7 @@
 	/>
 </Story>
 
-<Story name="Wide without a drawing" asChild parameters={{ layout: 'fullscreen' }}>
+<Story name="Wide without a drawing" tags={['!dev', '!autodocs']} asChild parameters={{ layout: 'fullscreen' }}>
 	<PostHeader
 		layout="wide"
 		title={product.title}

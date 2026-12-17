@@ -3,7 +3,8 @@
 	import AppPageHeader from './app-page-header.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/Shell',
+		id: 'app-shell',
+		title: 'App/Navigation/App shell',
 		component: AppPageHeader,
 	})
 </script>
@@ -30,7 +31,7 @@
 	</div>
 </Story>
 
-<Story name="With breadcrumbs and actions" asChild>
+<Story name="With breadcrumbs and actions" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-3xl px-4 py-6 md:px-8 md:py-8">
 		<AppPageHeader
 			title="Maya Fernandes"
@@ -44,7 +45,7 @@
 	</div>
 </Story>
 
-<Story name="With tabs" asChild>
+<Story name="With tabs" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-3xl px-4 py-6 md:px-8 md:py-8">
 		<AppPageHeader
 			title="Settings"
@@ -55,7 +56,7 @@
 	</div>
 </Story>
 
-<Story name="Header on mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
+<Story name="Header on mobile" tags={['!dev', '!autodocs']} parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="max-w-3xl px-4 py-6">
 		<AppPageHeader
 			title="Maya Fernandes"

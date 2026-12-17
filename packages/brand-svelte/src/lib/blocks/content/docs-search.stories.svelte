@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import DocsSearch from './docs-search.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Docs/Search', component: DocsSearch })
+	const { Story } = defineMeta({ id: 'content-docs-search', title: 'Components/Navigation/Docs search', component: DocsSearch })
 
 	const items = [
 		{ title: 'Install', href: '/docs/install', slug: 'install', locale: 'en', group: 'Getting started', lede: 'Add the crate and register the client.' },

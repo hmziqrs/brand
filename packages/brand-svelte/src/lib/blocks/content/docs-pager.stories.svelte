@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import DocsPager from './docs-pager.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Docs/Pager', component: DocsPager })
+	const { Story } = defineMeta({ id: 'content-docs-pager', title: 'Components/Navigation/Docs pager', component: DocsPager })
 </script>
 
 <Story name="Default" asChild>

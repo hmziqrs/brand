@@ -3,7 +3,8 @@
 	import ShaderStudio from './shader-studio.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Tweakers/Shader studio',
+		id: 'tweakers-shader-studio',
+		title: 'Primitives/Tweakers/Shader studio',
 		component: ShaderStudio,
 		parameters: { layout: 'fullscreen' },
 	})

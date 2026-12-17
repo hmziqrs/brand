@@ -6,7 +6,8 @@
 	import type { Surface } from './surface-bento.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Surface bento',
+		id: 'sections-surface-bento',
+		title: 'Sections/Site Sections/Surface bento',
 		component: SurfaceBento,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -21,27 +22,27 @@ const surfaces: Surface[] = [
 	const surfaceCard = { status: "Available for new projects", title: "One team, four surfaces.", body: "One team from the first call to the store review. The people on that call write the code.", seed: "oxlabs-team" };
 </script>
 
-<Story name="One surface" asChild>
+<Story name="One surface" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 1)} />
 </Story>
 
-<Story name="One surface and card" asChild>
+<Story name="One surface and card" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 1)} card={surfaceCard} />
 </Story>
 
-<Story name="Two surfaces" asChild>
+<Story name="Two surfaces" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 2)} />
 </Story>
 
-<Story name="Two surfaces and card" asChild>
+<Story name="Two surfaces and card" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 2)} card={surfaceCard} />
 </Story>
 
-<Story name="Three surfaces" asChild>
+<Story name="Three surfaces" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 3)} />
 </Story>
 
-<Story name="Three surfaces and card" asChild>
+<Story name="Three surfaces and card" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 3)} card={surfaceCard} />
 </Story>
 
@@ -51,14 +52,14 @@ const surfaces: Surface[] = [
 	</SurfaceBento>
 </Story>
 
-<Story name="Four surfaces without card" asChild>
+<Story name="Four surfaces without card" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 4)} />
 </Story>
 
-<Story name="Five surfaces" asChild>
+<Story name="Five surfaces" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 5)} />
 </Story>
 
-<Story name="Five surfaces and card" asChild>
+<Story name="Five surfaces and card" tags={['!dev', '!autodocs']} asChild>
 	<SurfaceBento title="Phones, desktops, the web and the terminal." lede="One codebase when it fits, two when it does not. Move the cursor over a surface to tip the app toward you." size="md" surfaces={surfaces.slice(0, 5)} card={surfaceCard} />
 </Story>

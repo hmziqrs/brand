@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import PostMeta from './post-meta.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Blog/Post meta', component: PostMeta })
+	const { Story } = defineMeta({ id: 'content-blog-post-meta', title: 'Components/Blog & Changelog/Post meta', component: PostMeta })
 </script>
 
 <script lang="ts">
@@ -15,7 +15,7 @@
 	</div>
 </Story>
 
-<Story name="Under a title" asChild>
+<Story name="Under a title" tags={['!dev', '!autodocs']} asChild>
 	<div class="px-6">
 		<PostMeta post={{ title: post.title, date: post.date, readingTime: post.readingTime, updated: post.updated, topic: post.topic }} tone={topicTone} />
 	</div>

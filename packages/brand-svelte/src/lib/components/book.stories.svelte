@@ -3,7 +3,8 @@
 	import Book from './book.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Book',
+		id: 'custom-book',
+		title: 'Components/Cards & Surfaces/Book',
 		component: Book,
 		parameters: { layout: 'fullscreen' },
 	})

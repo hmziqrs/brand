@@ -5,7 +5,8 @@
 	import HoverCardTrigger from './hover-card-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/HoverCard',
+		id: 'ui-base-hovercard',
+		title: 'Primitives/Cards & Surfaces/Hover card',
 		component: HoverCard,
 		parameters: { layout: 'centered' },
 	})
@@ -47,7 +48,7 @@
 	</HoverCard>
 </Story>
 
-<Story name="Instant" asChild>
+<Story name="Instant" tags={['!dev', '!autodocs']} asChild>
 	<HoverCard openDelay={0} closeDelay={0}>
 		<HoverCardTrigger>Hover</HoverCardTrigger>
 		<HoverCardContent>

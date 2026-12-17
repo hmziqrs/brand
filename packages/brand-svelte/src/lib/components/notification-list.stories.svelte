@@ -7,7 +7,8 @@
 	import NotificationList, { type Notice } from './notification-list.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Notification list',
+		id: 'custom-notification-list',
+		title: 'Components/Feedback/Notification list',
 		component: NotificationList,
 		parameters: { layout: 'padded' },
 	})

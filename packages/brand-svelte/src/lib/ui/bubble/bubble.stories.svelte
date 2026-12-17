@@ -11,7 +11,8 @@
 	import BubbleRoot from './bubble.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Bubble',
+		id: 'ui-base-bubble',
+		title: 'Primitives/Chat & Messages/Bubble',
 		component: BubbleRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -37,7 +38,7 @@
 	</div>
 </Story>
 
-<Story name="Secondary" asChild>
+<Story name="Secondary" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble variant="secondary">
 			<BubbleContent>The component JSON now lives under the UI registry.</BubbleContent>
@@ -45,7 +46,7 @@
 	</div>
 </Story>
 
-<Story name="Muted" asChild>
+<Story name="Muted" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble variant="muted">
 			<BubbleContent>This note has lower emphasis than the main reply.</BubbleContent>
@@ -53,7 +54,7 @@
 	</div>
 </Story>
 
-<Story name="Tinted" asChild>
+<Story name="Tinted" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble variant="tinted">
 			<BubbleContent>I can preserve the chat tone without using the full primary color.</BubbleContent>
@@ -61,7 +62,7 @@
 	</div>
 </Story>
 
-<Story name="Outline" asChild>
+<Story name="Outline" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble variant="outline">
 			<BubbleContent>Here is the command output you asked me to review.</BubbleContent>
@@ -69,7 +70,7 @@
 	</div>
 </Story>
 
-<Story name="Destructive" asChild>
+<Story name="Destructive" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble variant="destructive">
 			<BubbleContent>Failed to send. Check your connection and try again.</BubbleContent>
@@ -77,7 +78,7 @@
 	</div>
 </Story>
 
-<Story name="Ghost" asChild>
+<Story name="Ghost" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble variant="ghost">
 			<BubbleContent>
@@ -88,7 +89,7 @@
 	</div>
 </Story>
 
-<Story name="AlignedEnd" asChild>
+<Story name="AlignedEnd" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble align="end">
 			<BubbleContent>Sure. Hit me with your best demo.</BubbleContent>
@@ -96,7 +97,7 @@
 	</div>
 </Story>
 
-<Story name="Group" asChild>
+<Story name="Group" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<BubbleGroup>
 			<Bubble variant="secondary">
@@ -109,7 +110,7 @@
 	</div>
 </Story>
 
-<Story name="ButtonBubble" asChild>
+<Story name="ButtonBubble" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble variant="muted">
 			<BubbleContent>
@@ -121,7 +122,7 @@
 	</div>
 </Story>
 
-<Story name="Reactions" asChild>
+<Story name="Reactions" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Bubble variant="secondary" class="mb-4">
 			<BubbleContent>Tests passed on the first try. Looking good.</BubbleContent>
@@ -133,7 +134,7 @@
 	</div>
 </Story>
 
-<Story name="CollapsibleBubble" asChild>
+<Story name="CollapsibleBubble" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Collapsible class="flex flex-col gap-2">
 			<Bubble variant="secondary">
@@ -156,7 +157,7 @@
 	</div>
 </Story>
 
-<Story name="TooltipBubble" asChild>
+<Story name="TooltipBubble" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<TooltipProvider>
 			<Tooltip>
@@ -175,7 +176,7 @@
 	</div>
 </Story>
 
-<Story name="PopoverBubble" asChild>
+<Story name="PopoverBubble" tags={['!dev', '!autodocs']} asChild>
 	<div class="w-full min-w-sm max-w-md">
 		<Popover>
 			<Bubble variant="destructive">

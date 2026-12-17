@@ -3,7 +3,8 @@
 	import ResolveTitle from './resolve-title.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Resolve title',
+		id: 'custom-resolve-title',
+		title: 'Primitives/Brand marks/Resolve title',
 		component: ResolveTitle,
 		parameters: { layout: 'fullscreen' },
 	})

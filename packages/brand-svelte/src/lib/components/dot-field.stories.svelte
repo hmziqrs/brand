@@ -3,7 +3,8 @@
 	import DotField from './dot-field.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Dot field',
+		id: 'custom-dot-field',
+		title: 'Primitives/Materials & Backdrops/Dot field',
 		component: DotField,
 		parameters: { layout: 'fullscreen' },
 	})

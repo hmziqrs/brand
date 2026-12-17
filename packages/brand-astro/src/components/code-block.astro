@@ -24,10 +24,10 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
 <div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)} {...rest}>
   {
     bar && (
-      <div class="flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4">
+      <div class={cn("flex min-h-10 items-center justify-between gap-4 border-b py-1 pe-1", files ? "ps-1" : "ps-4")}>
         <div class="flex min-w-0 items-center gap-3">
           {files ? (
-            <div role="tablist" aria-label={versionsLabel} class="-ms-2 flex gap-1">
+            <div role="tablist" aria-label={versionsLabel} class="flex gap-1">
               {panels.map((f, i) => (
                 <button
                   type="button"
@@ -36,7 +36,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
                   id={`${id}-tab-${i}`}
                   aria-selected={i === 0}
                   aria-controls={f.panelId}
-                  class="h-7 rounded-card-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+                  class="h-8 rounded-overlay-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
                 >
                   {f.label}
                 </button>
@@ -47,7 +47,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
           )}
           {langChip && panels[0].lang && <span class="inline-flex h-5 items-center rounded-chip border border-border px-2 py-0 font-mono text-xs text-muted-foreground">{panels[0].lang}</span>}
         </div>
-        {copy && <CopyButton text={panels[0].code} class="rounded-card-inner" />}
+        {copy && <CopyButton text={panels[0].code} class="rounded-overlay-inner" />}
       </div>
     )
   }

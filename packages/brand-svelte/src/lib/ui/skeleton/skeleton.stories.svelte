@@ -3,7 +3,8 @@
 	import { Skeleton } from '$brand/ui/skeleton/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Skeleton',
+		id: 'ui-base-skeleton',
+		title: 'Primitives/Feedback/Skeleton',
 		component: Skeleton,
 		parameters: { layout: 'centered' },
 	})

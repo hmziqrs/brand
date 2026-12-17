@@ -7,7 +7,6 @@
 	import { brandkit_kit_docs_github } from "$paraglide/messages/brandkit_kit_docs_github.js";
 	import { brandkit_kit_docs_version } from "$paraglide/messages/brandkit_kit_docs_version.js";
 	import { cn } from "$brand/brand-utils.js";
-	import * as Sidebar from "$brand/ui/sidebar/index.js";
 	import SocialIcon from "$brand/components/social-icon.svelte";
 	import Tag from "$brand/components/tag.svelte";
 	import ThemeToggle from "$brand/components/theme-toggle.svelte";
@@ -56,7 +55,6 @@
 
 <header {...rest} data-slot="docs-header" data-pagefind-ignore class={cn("sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm", className)}>
 	<div class="flex h-14 items-center gap-3 px-4 md:px-6">
-		<Sidebar.Trigger class="md:hidden" />
 		<a
 			href={homeHref}
 			aria-label={product}

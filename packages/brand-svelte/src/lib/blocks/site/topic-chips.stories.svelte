@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import TopicChips from './topic-chips.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Topic chips', component: TopicChips })
+	const { Story } = defineMeta({ id: 'content-topic-chips', title: 'Components/Content & Docs/Topic chips', component: TopicChips })
 </script>
 
 <script lang="ts">

@@ -3,7 +3,8 @@
 	import FooterBottom from './footer-bottom.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Footer bottom',
+		id: 'custom-footer-bottom',
+		title: 'Sections/Footers/Footer bottom',
 		component: FooterBottom,
 		parameters: { layout: 'fullscreen' },
 	})

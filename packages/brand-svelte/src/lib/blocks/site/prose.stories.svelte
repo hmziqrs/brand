@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import Prose from './prose.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Prose', component: Prose })
+	const { Story } = defineMeta({ id: 'content-prose', title: 'Components/Content & Docs/Prose', component: Prose })
 </script>
 
 <Story name="Default" asChild>

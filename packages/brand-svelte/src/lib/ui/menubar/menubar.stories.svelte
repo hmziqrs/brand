@@ -17,7 +17,8 @@
 	import MenubarTrigger from './menubar-trigger.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Menubar',
+		id: 'ui-base-menubar',
+		title: 'Primitives/Navigation/Menubar',
 		component: Menubar,
 		parameters: { layout: 'centered' },
 	})
@@ -74,7 +75,7 @@
 	</Menubar>
 </Story>
 
-<Story name="WithSubmenu" asChild>
+<Story name="WithSubmenu" tags={['!dev', '!autodocs']} asChild>
 	<Menubar>
 		<MenubarMenu>
 			<MenubarTrigger>Actions</MenubarTrigger>
@@ -93,7 +94,7 @@
 	</Menubar>
 </Story>
 
-<Story name="WithRadioItems" asChild>
+<Story name="WithRadioItems" tags={['!dev', '!autodocs']} asChild>
 	<Menubar>
 		<MenubarMenu>
 			<MenubarTrigger>View</MenubarTrigger>
@@ -109,7 +110,7 @@
 	</Menubar>
 </Story>
 
-<Story name="WithCheckboxItems" asChild>
+<Story name="WithCheckboxItems" tags={['!dev', '!autodocs']} asChild>
 	<Menubar>
 		<MenubarMenu>
 			<MenubarTrigger>Filters</MenubarTrigger>

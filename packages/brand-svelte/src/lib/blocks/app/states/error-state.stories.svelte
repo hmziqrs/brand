@@ -3,7 +3,8 @@
 	import ErrorState from './error-state.svelte'
 
 	const { Story } = defineMeta({
-		title: 'App/States',
+		id: 'app-states',
+		title: 'App/Feedback/States',
 		component: ErrorState,
 		parameters: { layout: 'padded' },
 	})
@@ -32,37 +33,37 @@
 	</div>
 </Story>
 
-<Story name="Error, offline" asChild>
+<Story name="Error, offline" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-96 flex-col bg-background">
 		<ErrorState kind="offline" onRetry={settle} />
 	</div>
 </Story>
 
-<Story name="Error, denied" asChild>
+<Story name="Error, denied" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-96 flex-col bg-background">
 		<ErrorState kind="denied" actions={backToMembers} />
 	</div>
 </Story>
 
-<Story name="Error, not found" asChild>
+<Story name="Error, not found" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-96 flex-col bg-background">
 		<ErrorState kind="not-found" actions={backToMembers} />
 	</div>
 </Story>
 
-<Story name="Error, retry in progress" play={startRetry} asChild>
+<Story name="Error, retry in progress" tags={['!dev', '!autodocs']} play={startRetry} asChild>
 	<div class="flex min-h-96 flex-col bg-background">
 		<ErrorState onRetry={hang} />
 	</div>
 </Story>
 
-<Story name="Error, with details" asChild>
+<Story name="Error, with details" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-96 flex-col bg-background">
 		<ErrorState onRetry={settle} details="req_01hzx7f3a2b" />
 	</div>
 </Story>
 
-<Story name="Error, custom copy" asChild>
+<Story name="Error, custom copy" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-96 flex-col bg-background">
 		<ErrorState
 			kind="offline"
@@ -72,7 +73,7 @@
 	</div>
 </Story>
 
-<Story name="Error, compact" asChild>
+<Story name="Error, compact" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-col gap-4 bg-background">
 		<p class="text-sm text-muted-foreground">The rest of the page works fine.</p>
 		<div class="rounded-card border border-border p-4">
@@ -81,7 +82,7 @@
 	</div>
 </Story>
 
-<Story name="Error, section size" asChild>
+<Story name="Error, section size" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex min-h-72 flex-col bg-background">
 		<ErrorState kind="not-found" actions={backToMembers} />
 	</div>

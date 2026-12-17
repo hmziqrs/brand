@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import FieldRow from './field-row.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Settings', component: FieldRow })
+	const { Story } = defineMeta({ id: 'app-settings', title: 'App/Settings/Settings forms', component: FieldRow })
 </script>
 
 <script lang="ts">
@@ -22,7 +22,7 @@
 	</div>
 </Story>
 
-<Story name="Field row, horizontal" asChild>
+<Story name="Field row, horizontal" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<FieldRow orientation="horizontal">
 			{#snippet label()}Weekly summary email{/snippet}
@@ -34,7 +34,7 @@
 	</div>
 </Story>
 
-<Story name="Field row, with error" asChild>
+<Story name="Field row, with error" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md bg-background">
 		<FieldRow>
 			{#snippet label()}Name{/snippet}

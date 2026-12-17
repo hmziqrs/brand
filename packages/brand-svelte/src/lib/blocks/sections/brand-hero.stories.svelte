@@ -15,7 +15,8 @@
 	import ResolveTitle from '$brand/components/resolve-title.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Brand hero',
+		id: 'sections-brand-hero',
+		title: 'Sections/Heroes/Brand hero',
 		component: BrandHero,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -45,7 +46,7 @@
 	</BrandHero>
 </Story>
 
-<Story name="Left over a scene" asChild>
+<Story name="Left over a scene" tags={['!dev', '!autodocs']} asChild>
 	<BrandHero
 		title="Open-source tools, built to a standard."
 		lede="Every project gets real tests and real audits before it ships. What ships is finished."
@@ -58,13 +59,13 @@
 	</BrandHero>
 </Story>
 
-<Story name="Left over the hatch" asChild>
+<Story name="Left over the hatch" tags={['!dev', '!autodocs']} asChild>
 	<BrandHero title="Free tools, finished before they ship." accent="finished" lede="Open-source building blocks for desktop apps and the command line, each with docs and tests." actions={buttons}>
 		{#snippet stage()}<DiagonalHatch />{/snippet}
 	</BrandHero>
 </Story>
 
-<Story name="Centered over the rings" asChild>
+<Story name="Centered over the rings" tags={['!dev', '!autodocs']} asChild>
 	<BrandHero align="center" title="EXAMPLE LABS" lede="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them.">
 		{#snippet stage()}<RingField />{/snippet}
 		{#snippet heading()}<ResolveTitle text="EXAMPLE LABS" class="text-display font-normal text-foreground [text-indent:0.16em]" />{/snippet}

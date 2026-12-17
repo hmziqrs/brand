@@ -4,7 +4,8 @@
 	import { footerColumns, footerSocials } from './stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Dot footer',
+		id: 'sections-dot-footer',
+		title: 'Sections/Footers/Dot footer',
 		component: DotFooter,
 		parameters: { layout: 'fullscreen' },
 	})

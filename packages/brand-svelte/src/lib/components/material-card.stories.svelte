@@ -9,7 +9,8 @@
 	]
 
 	const { Story } = defineMeta({
-		title: 'Custom/Material card',
+		id: 'custom-material-card',
+		title: 'Components/Cards & Surfaces/Material card',
 		component: MaterialCard,
 		parameters: { layout: 'centered' },
 		args: { title: 'Inside claude-multi: a tour of every menu' },
@@ -27,7 +28,7 @@
 	</div>
 </Story>
 
-<Story name="Brand materials" asChild>
+<Story name="Brand materials" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
 		{#each ['copper-sweep', 'hammered-copper', 'etched-silk', 'sediment', 'folded-foil', 'mineral-fault', 'lava-fissures', 'mica-flakes', 'brushed-alloy', 'cast-iron', 'liquid-chrome', 'hammered-silver', 'black-ice', 'carbon-twill', 'scratched-enamel', 'black-sweep'] as preset (preset)}
 			<MaterialCard {preset} title={preset} named class="min-h-[16rem]" sizes="(min-width: 1024px) 25vw, 50vw" />
@@ -35,7 +36,7 @@
 	</div>
 </Story>
 
-<Story name="Animated" asChild>
+<Story name="Animated" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-sm">
 		<MaterialCard preset="liquid-chrome" animated title="Materials, made from code" body="Start from oxide, metal, paper or glass, then let it move." />
 	</div>

@@ -3,7 +3,8 @@
 	import ListRow from './list-row.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/List row',
+		id: 'custom-list-row',
+		title: 'Components/Cards & Surfaces/List row',
 		component: ListRow,
 		parameters: { layout: 'padded' },
 	})

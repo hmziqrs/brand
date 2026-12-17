@@ -28,7 +28,8 @@
 	const icons = options.map((o) => o.icon.path)
 
 	const { Story } = defineMeta({
-		title: 'Custom/Crypto donate',
+		id: 'custom-crypto-donate',
+		title: 'Components/Cards & Surfaces/Crypto donate',
 		component: CryptoDonate,
 		parameters: { layout: 'fullscreen' },
 	})
@@ -48,38 +49,38 @@
 	</div>
 </Story>
 
-<Story name="Compact" asChild>
+<Story name="Compact" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid min-h-svh place-items-center p-6">
 		<CryptoDonate {options} variant="compact" title="Tip in crypto" note="Replies from a person · weekdays" />
 	</div>
 </Story>
 
-<Story name="Rows" asChild>
+<Story name="Rows" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[56rem] p-6 md:p-12">
 		<CryptoDonate {options} variant="rows" coin="usdc" note={email} />
 	</div>
 </Story>
 
-<Story name="Band" asChild>
+<Story name="Band" tags={['!dev', '!autodocs']} asChild>
 	<div class="py-12">
 		<CryptoDonate {options} variant="band" title="Keep it free. Chip in with crypto." intro="No account, no middleman. Pick a coin and the chain your wallet uses; it lands straight in my wallet." note={email} />
 	</div>
 </Story>
 
-<Story name="Wallet demo" asChild>
+<Story name="Wallet demo" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[62rem] p-6 md:p-12">
 		<DemoWallet {options} names={['Demo wallet', 'Second wallet']} />
 		<CryptoDonate {options} coin="usdc" chain="base" title="Try a wallet payment" intro="A pretend wallet is installed on this page. Enter an amount and press Send to walk through connect, network switch and approval. Nothing real moves." note={email} />
 	</div>
 </Story>
 
-<Story name="Testnet" asChild>
+<Story name="Testnet" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[62rem] p-6 md:p-12">
 		<CryptoDonate options={testnet} coin="eth" chain="sepolia" title="Send test coins" intro="Free test networks only. Send from MetaMask, Phantom, TronLink or any browser wallet; EVM wallets get the network added if it's missing." note="Free test ETH from Google's Web3 faucet, test USDC from faucet.circle.com." />
 	</div>
 </Story>
 
-<Story name="Showcase" asChild>
+<Story name="Showcase" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto flex max-w-[82rem] flex-col gap-8 p-6 md:p-12">
 		<Segmented label="Coin scene" options={layouts} value={layout} onvaluechange={(v) => (layout = v)} />
 		<div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
@@ -89,37 +90,37 @@
 	</div>
 </Story>
 
-<Story name="Scene orbit" asChild>
+<Story name="Scene orbit" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[56rem] p-6 md:p-12">
 		<Scene kind="coins" seed="orbit" settings={{ icons, pick: 3, layout: 'orbit' }} class="aspect-[4/3] w-full rounded-card ring-1 ring-foreground/10" />
 	</div>
 </Story>
 
-<Story name="Scene flip" asChild>
+<Story name="Scene flip" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[56rem] p-6 md:p-12">
 		<Scene kind="coins" seed="flip" settings={{ icons, pick: 3, layout: 'flip' }} class="aspect-[4/3] w-full rounded-card ring-1 ring-foreground/10" />
 	</div>
 </Story>
 
-<Story name="Scene stack" asChild>
+<Story name="Scene stack" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[56rem] p-6 md:p-12">
 		<Scene kind="coins" seed="stack" settings={{ icons, pick: 3, layout: 'stack' }} class="aspect-[4/3] w-full rounded-card ring-1 ring-foreground/10" />
 	</div>
 </Story>
 
-<Story name="Scene helix" asChild>
+<Story name="Scene helix" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[56rem] p-6 md:p-12">
 		<Scene kind="coins" seed="helix" settings={{ icons, pick: 3, layout: 'helix' }} class="aspect-[4/3] w-full rounded-card ring-1 ring-foreground/10" />
 	</div>
 </Story>
 
-<Story name="Scene rain" asChild>
+<Story name="Scene rain" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[56rem] p-6 md:p-12">
 		<Scene kind="coins" seed="rain" settings={{ icons, pick: 3, layout: 'rain' }} class="aspect-[4/3] w-full rounded-card ring-1 ring-foreground/10" />
 	</div>
 </Story>
 
-<Story name="Scene wall" asChild>
+<Story name="Scene wall" tags={['!dev', '!autodocs']} asChild>
 	<div class="py-12">
 		<Scene kind="coins" seed="wall" settings={{ icons, pick: 0, layout: 'wall' }} class="h-64 w-full border-y" />
 	</div>

@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import SearchBox from './search-box.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Search box', component: SearchBox })
+	const { Story } = defineMeta({ id: 'content-search-box', title: 'Components/Navigation/Search box', component: SearchBox })
 </script>
 
 <script lang="ts">

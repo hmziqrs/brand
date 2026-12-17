@@ -9,7 +9,8 @@
 	import Writing from './writing.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Brand',
+		id: 'brand',
+		title: 'Primitives/Foundations/Brand guide',
 		parameters: { layout: 'fullscreen' },
 	})
 </script>
@@ -18,15 +19,15 @@
 	<Introduction />
 </Story>
 
-<Story name="Typography" asChild>
+<Story name="Typography" tags={['!dev', '!autodocs']} asChild>
 	<Typography />
 </Story>
 
-<Story name="Colors" asChild>
+<Story name="Colors" tags={['!dev', '!autodocs']} asChild>
 	<Colors />
 </Story>
 
-<Story name="Writing" asChild>
+<Story name="Writing" tags={['!dev', '!autodocs']} asChild>
 	<Writing />
 </Story>
 

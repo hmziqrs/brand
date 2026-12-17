@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ReleaseDesk from './release-desk.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Changelog/Release desk', component: ReleaseDesk, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-changelog-release-desk', title: 'Sections/Blog & Changelog pages/Release desk', component: ReleaseDesk, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">

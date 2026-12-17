@@ -3,7 +3,8 @@
 	import { Separator } from '$brand/ui/separator/index.js'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Separator',
+		id: 'ui-base-separator',
+		title: 'Primitives/Cards & Surfaces/Separator',
 		component: Separator,
 		parameters: { layout: 'centered' },
 	})
@@ -17,7 +18,7 @@
 	</div>
 </Story>
 
-<Story name="Vertical" asChild>
+<Story name="Vertical" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex h-12 items-center justify-center gap-2">
 		<div>Left</div>
 		<Separator orientation="vertical" />

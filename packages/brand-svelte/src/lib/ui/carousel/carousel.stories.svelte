@@ -7,7 +7,8 @@
 	import CarouselPrevious from './carousel-previous.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Carousel',
+		id: 'ui-base-carousel',
+		title: 'Primitives/Cards & Surfaces/Carousel',
 		component: Carousel,
 		parameters: { layout: 'centered' },
 	})
@@ -48,7 +49,7 @@
 	</Carousel>
 </Story>
 
-<Story name="Size" asChild>
+<Story name="Size" tags={['!dev', '!autodocs']} asChild>
 	<Carousel class="mx-12 w-full max-w-xs">
 		<CarouselContent>
 			{#each Array(5) as _, index (index)}

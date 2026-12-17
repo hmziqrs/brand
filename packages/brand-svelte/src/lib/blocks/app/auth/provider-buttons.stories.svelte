@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import ProviderButtons from './provider-buttons.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Auth', component: ProviderButtons })
+	const { Story } = defineMeta({ id: 'app-auth', title: 'App/Authentication/Auth forms', component: ProviderButtons })
 </script>
 
 <script lang="ts">

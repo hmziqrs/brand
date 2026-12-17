@@ -4,7 +4,8 @@
 	import { footerColumns, footerSocials } from './stories-data.js'
 
 	const { Story } = defineMeta({
-		title: 'Sections/Voxel footer',
+		id: 'sections-voxel-footer',
+		title: 'Sections/Footers/Voxel footer',
 		component: VoxelFooter,
 		parameters: { layout: 'fullscreen' },
 	})

@@ -7,7 +7,8 @@
 	import ToggleGroupItem from './toggle-group-item.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/ToggleGroup',
+		id: 'ui-base-togglegroup',
+		title: 'Primitives/Inputs & Controls/Toggle group',
 		component: ToggleGroupRoot,
 		parameters: { layout: 'centered' },
 	})
@@ -35,31 +36,31 @@
 	</ToggleGroupRoot>
 </Story>
 
-<Story name="Outline" asChild>
+<Story name="Outline" tags={['!dev', '!autodocs']} asChild>
 	<ToggleGroupRoot type="multiple" variant="outline">
 		{@render items()}
 	</ToggleGroupRoot>
 </Story>
 
-<Story name="Single" asChild>
+<Story name="Single" tags={['!dev', '!autodocs']} asChild>
 	<ToggleGroupRoot type="single">
 		{@render items()}
 	</ToggleGroupRoot>
 </Story>
 
-<Story name="Small" asChild>
+<Story name="Small" tags={['!dev', '!autodocs']} asChild>
 	<ToggleGroupRoot type="multiple" size="sm">
 		{@render items()}
 	</ToggleGroupRoot>
 </Story>
 
-<Story name="Large" asChild>
+<Story name="Large" tags={['!dev', '!autodocs']} asChild>
 	<ToggleGroupRoot type="multiple" size="lg">
 		{@render items()}
 	</ToggleGroupRoot>
 </Story>
 
-<Story name="Disabled" asChild>
+<Story name="Disabled" tags={['!dev', '!autodocs']} asChild>
 	<ToggleGroupRoot type="multiple" disabled>
 		{@render items()}
 	</ToggleGroupRoot>

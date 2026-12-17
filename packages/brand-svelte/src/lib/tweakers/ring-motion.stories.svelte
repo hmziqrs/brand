@@ -9,7 +9,8 @@
 	import RingTweaker from './ring-tweaker.svelte'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Ring motion',
+		id: 'custom-ring-motion',
+		title: 'Primitives/Tweakers/Ring motion',
 		parameters: { layout: 'padded' },
 	})
 </script>

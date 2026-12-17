@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import SettingRow from './setting-row.svelte'
 
-	const { Story } = defineMeta({ title: 'App/Settings', component: SettingRow })
+	const { Story } = defineMeta({ id: 'app-settings', title: 'App/Settings/Settings forms', component: SettingRow })
 </script>
 
 <script lang="ts">
@@ -29,7 +29,7 @@
 	</div>
 </Story>
 
-<Story name="Row, horizontal" asChild>
+<Story name="Row, horizontal" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<SettingRow
 			label="Weekly summary email"
@@ -42,7 +42,7 @@
 	</div>
 </Story>
 
-<Story name="Row, long description" asChild>
+<Story name="Row, long description" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<SettingRow
 			label="Offline pack"
@@ -55,7 +55,7 @@
 	</div>
 </Story>
 
-<Story name="Row, with error" asChild>
+<Story name="Row, with error" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md bg-background">
 		<SettingRow
 			label="Name"
@@ -74,7 +74,7 @@
 	</div>
 </Story>
 
-<Story name="Row, saving" asChild>
+<Story name="Row, saving" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<SettingRow
 			label="Weekly summary email"
@@ -88,7 +88,7 @@
 	</div>
 </Story>
 
-<Story name="Row, saved" asChild>
+<Story name="Row, saved" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<SettingRow
 			label="Weekly summary email"
@@ -102,7 +102,7 @@
 	</div>
 </Story>
 
-<Story name="Row, save error" asChild>
+<Story name="Row, save error" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl bg-background">
 		<SettingRow
 			label="Weekly summary email"

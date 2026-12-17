@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import DownloadPage from './download-page.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Download page', component: DownloadPage, parameters: { layout: 'fullscreen' } })
+	const { Story } = defineMeta({ id: 'content-download-page', title: 'Sections/Pages/Download page', component: DownloadPage, parameters: { layout: 'fullscreen' } })
 </script>
 
 <script lang="ts">
@@ -37,6 +37,6 @@
 	<div class="mx-auto max-w-[52rem] px-6 py-12"><DownloadPage title="Download" lede="Signed installers for every platform." {channels} /></div>
 </Story>
 
-<Story name="Detected prop" asChild>
+<Story name="Detected prop" tags={['!dev', '!autodocs']} asChild>
 	<div class="mx-auto max-w-[52rem] px-6 py-12"><DownloadPage title="Download" lede="Signed installers for every platform." {channels} detected={channels[0].assets[0]} /></div>
 </Story>

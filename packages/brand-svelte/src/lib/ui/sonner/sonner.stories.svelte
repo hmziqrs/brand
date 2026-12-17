@@ -5,7 +5,8 @@
 	import Toaster from './sonner.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Sonner',
+		id: 'ui-base-sonner',
+		title: 'Primitives/Feedback/Sonner',
 		component: Toaster,
 		parameters: { layout: 'fullscreen' },
 	})

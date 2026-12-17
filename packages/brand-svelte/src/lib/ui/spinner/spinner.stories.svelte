@@ -9,13 +9,14 @@
 	import Spinner from './spinner.svelte'
 
 	const { Story } = defineMeta({
-		title: 'ui/base/Spinner',
+		id: 'ui-base-spinner',
+		title: 'Primitives/Feedback/Spinner',
 		component: Spinner,
 		parameters: { layout: 'centered' },
 	})
 </script>
 
-<Story name="With item" asChild>
+<Story name="With item" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
 		<Item variant="muted">
 			<ItemMedia>
@@ -38,14 +39,14 @@
 	</Button>
 </Story>
 
-<Story name="With badge" asChild>
+<Story name="With badge" tags={['!dev', '!autodocs']} asChild>
 	<Badge>
 		<Spinner />
 		Syncing
 	</Badge>
 </Story>
 
-<Story name="With input group" asChild>
+<Story name="With input group" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex w-full max-w-md flex-col gap-4">
 		<InputGroup>
 			<InputGroupInput placeholder="Send a message..." disabled />
@@ -66,7 +67,7 @@
 	</div>
 </Story>
 
-<Story name="With empty" asChild>
+<Story name="With empty" tags={['!dev', '!autodocs']} asChild>
 	<Empty class="w-full">
 		<EmptyHeader>
 			<EmptyMedia variant="icon">

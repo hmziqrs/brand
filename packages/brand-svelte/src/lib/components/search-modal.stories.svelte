@@ -6,7 +6,8 @@
 	import type { CommandPaletteItem } from '@hmziqrs/brand-core/data'
 
 	const { Story } = defineMeta({
-		title: 'Custom/Search modal',
+		id: 'custom-search-modal',
+		title: 'Components/Navigation/Search modal',
 		component: SearchModal,
 		parameters: { layout: 'centered' },
 	})
@@ -64,7 +65,7 @@
 	</div>
 </Story>
 
-<Story name="Loading" asChild>
+<Story name="Loading" tags={['!dev', '!autodocs']} asChild>
 	<div class="flex flex-col gap-2">
 		<p class="text-sm text-muted-foreground">Results are still loading.</p>
 		<SearchModal bind:open={loadingOpen} loading results={[]} />

@@ -1823,6 +1823,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:container",
 				"local:copy-button",
 				"local:crypto-donate",
 				"local:docs-pager",
@@ -1837,7 +1838,6 @@
 				"local:social-icon",
 				"local:tag",
 				"local:theme-toggle",
-				"local:ui-sidebar",
 				"local:utils",
 				"local:wordmark"
 			],
@@ -1959,7 +1959,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:ui-sidebar",
+				"local:tag",
 				"local:utils"
 			],
 			"files": [

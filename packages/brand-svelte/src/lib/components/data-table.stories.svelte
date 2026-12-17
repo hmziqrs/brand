@@ -9,7 +9,8 @@
 	]
 
 	const { Story } = defineMeta({
-		title: 'Custom/Data table',
+		id: 'custom-data-table',
+		title: 'Components/Tables & Charts/Data table',
 		component: DataTable,
 		parameters: { layout: 'centered' },
 	})
@@ -21,7 +22,7 @@
 	</div>
 </Story>
 
-<Story name="Lines" asChild>
+<Story name="Lines" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-2xl">
 		<DataTable columns={['Provider', 'Model', 'Streaming']} rows={providers} variant="lines" />
 	</div>

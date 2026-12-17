@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import LegalSection from './legal-section.svelte'
 
-	const { Story } = defineMeta({ title: 'Content/Legal/Section', component: LegalSection })
+	const { Story } = defineMeta({ id: 'content-legal-section', title: 'Sections/Docs pages/Legal section', component: LegalSection })
 </script>
 
 <script lang="ts">
