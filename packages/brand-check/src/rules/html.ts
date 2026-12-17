@@ -13,7 +13,7 @@ export type Node = {
   startIndex?: number | null;
 };
 
-const skippedTags = new Set(["header", "nav", "script", "style", "template", "noscript", "title", "desc"]);
+const skippedTags = new Set(["header", "nav", "aside", "script", "style", "template", "noscript", "title", "desc"]);
 
 function hiddenFromReaders(node: Node) {
   const a = node.attribs ?? {};

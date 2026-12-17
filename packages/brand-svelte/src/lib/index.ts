@@ -46,8 +46,13 @@ export { default as ProviderCard } from "./components/provider-card.svelte";
 export { default as FeedbackWidget } from "./components/feedback-widget.svelte";
 export { default as Marquee } from "./components/marquee.svelte";
 export { default as ThemedImage } from "./components/themed-image.svelte";
+/** @deprecated use Rail driver="scrollspy" */
 export { default as Toc } from "./components/toc.svelte";
+/** @deprecated use Rail driver="static" */
 export { default as RailNav } from "./components/rail-nav.svelte";
+export { default as Rail } from "./components/rail.svelte";
+export { default as RailGroup } from "./components/rail-group.svelte";
+export { default as RailItem } from "./components/rail-item.svelte";
 export { default as Wordmark } from "./components/wordmark.svelte";
 export type { TerminalLineData } from "./components/terminal-line.js";
 export type { CodeFile, CodeLanguage } from "./components/code-tokenize.js";
@@ -114,9 +119,11 @@ export { default as BlogIndex } from "./blocks/content/blog-index.svelte";
 export { default as Byline } from "./blocks/content/byline.svelte";
 export { default as ContactChannels } from "./blocks/content/contact-channels.svelte";
 export { default as DocsBlocks } from "./blocks/content/docs-blocks.svelte";
+/** @deprecated use Rail groups driver="route" */
 export { default as DocsNav } from "./blocks/content/docs-nav.svelte";
 export { default as DocsPager } from "./blocks/content/docs-pager.svelte";
 export { default as DocsLayout } from "./blocks/content/docs-layout.svelte";
+export { default as ReadingShell } from "./blocks/content/reading-shell.svelte";
 export { default as DocsSidebar } from "./blocks/content/docs-sidebar.svelte";
 export { default as DocsReference } from "./blocks/content/docs-reference.svelte";
 export type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";

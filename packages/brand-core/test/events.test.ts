@@ -17,6 +17,7 @@ const twins: Record<BrandEventPiece, { files: string[]; markers?: string[] }> = 
   FileDropRemove: { files: ["brand-astro/src/components/file-drop.astro"] },
   InstallBlock: { files: ["brand-astro/src/blocks/content/install-block.astro"] },
   NotificationList: { files: ["brand-astro/src/components/notification-list.astro"] },
+  Rail: { files: ["brand-astro/src/components/rail.astro"], markers: ["bindRail"] },
   Segmented: { files: ["brand-astro/src/components/segmented.astro"] },
   ThemeToggle: { files: ["brand-astro/src/components/theme-toggle.astro"] },
 };

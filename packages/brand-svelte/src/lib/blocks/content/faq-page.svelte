@@ -11,7 +11,6 @@
 	import { brandkit_kit_faq_topic_count } from "$paraglide/messages/brandkit_kit_faq_topic_count.js";
 	import { brandkit_kit_faq_shown_of } from "$paraglide/messages/brandkit_kit_faq_shown_of.js";
 	import { type } from "@hmziqrs/brand-core/recipes";
-	import { scrollSpy } from '@hmziqrs/brand-core/scroll-spy';
 	import { inPage } from '@hmziqrs/brand-core/rich-blocks';
 	import { faqMatches, faqNeedle, faqNumber, faqTopics } from '@hmziqrs/brand-core/faq-search';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
@@ -25,7 +24,7 @@
 	import Questions from '$brand/components/questions.svelte';
 	import Question from '$brand/components/question.svelte';
 	import CtaPanel from '$brand/blocks/content/cta-panel.svelte';
-	import RailNav from '$brand/components/rail-nav.svelte';
+	import Rail from '$brand/components/rail.svelte';
 	import BrandIcon from '$brand/components/brand-icon.svelte';
 	import RichText from './rich-text.svelte';
 	import RichBlocks from './rich-blocks.svelte';
@@ -33,7 +32,6 @@
 	let { data, labels, class: className, ...rest }: Omit<HTMLAttributes<HTMLElement>, "class"> & FaqPageProps & { class?: string } = $props();
 
 	let query = $state('');
-	let current = $state<string>();
 	const site = brandSite();
 	const top = 96;
 
@@ -53,12 +51,6 @@
 	const topicTotal = $derived(new Set(entries.map((e) => e.topic)).size);
 	const summary = $derived(labels?.summary ?? brandkit_kit_faq_summary({ questions: brandkit_kit_faq_count({ count: entries.length }), topics: brandkit_kit_faq_topic_count({ count: topicTotal }) }));
 	const shownOf = (value: string) => (labels?.shownOf ? labels.shownOf(value) : brandkit_kit_faq_shown_of({ shown: value, total: entries.length }));
-
-	$effect(() => {
-		const list = topics.map((topic) => topic.id);
-		current = list[0];
-		return scrollSpy(list, (id) => (current = id));
-	});
 </script>
 
 <div {...rest} data-slot="faq-page" class={cn('flex flex-col gap-16 md:gap-24', className)} {@attach delegateClicks((e) => inPage(e, top))}>
@@ -80,7 +72,7 @@
 		<div class="grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] xl:gap-16">
 			<aside aria-label={topicsLabel} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-sm lg:block">
 				<p class={cn("mb-3", type.label)}>{topicsLabel}</p>
-				<RailNav items={topics.map((t) => ({ id: t.id, label: t.topic }))} {current} data-slot="faq-topics" />
+				<Rail items={topics.map((t) => ({ id: t.id, label: t.topic }))} driver="scrollspy" data-slot="faq-topics" />
 			</aside>
 
 			<div class="flex min-w-0 flex-col gap-16">

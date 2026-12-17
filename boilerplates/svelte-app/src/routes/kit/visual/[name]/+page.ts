@@ -13,7 +13,7 @@ type Fixture = {
 const table: Record<string, Fixture> = fixtures.fixtures;
 
 export const load: PageLoad = ({ params }) => {
-  const piece = roster.pieces.find((entry) => entry.name === params.name);
+  const piece = roster.pieces.find((entry) => entry.name === params.name.replace(/#.*$/, ""));
   const fixture = table[params.name];
   if (!piece?.svelteFile || !fixture || fixture.skip) error(404, "Not a visual fixture");
   return {

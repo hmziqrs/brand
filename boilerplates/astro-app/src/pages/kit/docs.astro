@@ -7,6 +7,7 @@ import DocsReference from "#brand/blocks/content/docs-reference.astro";
 import DocsNav from "#brand/blocks/content/docs-nav.astro";
 import DocsBlocks from "#brand/blocks/content/docs-blocks.astro";
 import DocsLayout from "#brand/blocks/content/docs-layout.astro";
+import ReadingShell from "#brand/blocks/content/reading-shell.astro";
 import DocsSidebar from "#brand/blocks/content/docs-sidebar.astro";
 import "../../styles/app.css";
 import { relayDocs, queryKitDocs } from "../../components/kit/docs-data";
@@ -92,6 +93,24 @@ const sidebarMenu = [
     <DocsLayout site={layoutSite} page={layoutPage} chrome={false}>
       <p>Add the dependency, then register the global client in your app entry point.</p>
     </DocsLayout>
+  </section>
+
+  <section id="piece-reading-shell" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">ReadingShell</h2></Container>
+    <Container size="wide">
+      <ReadingShell>
+        <nav slot="start" class="flex flex-col gap-2 text-sm">
+          <a href="#install">Install</a>
+          <a href="#configure">Configure</a>
+        </nav>
+        <h1 class="text-title font-medium">Install</h1>
+        <p>Add the crate and register the client.</p>
+        <ol slot="end" class="flex flex-col gap-2 text-sm">
+          <li><a href="#install">Install</a></li>
+          <li><a href="#configure">Configure</a></li>
+        </ol>
+      </ReadingShell>
+    </Container>
   </section>
 
   <section id="piece-docs-blocks" class="flex flex-col gap-4 border-t pt-8">

@@ -7,12 +7,12 @@ import fixtures from "../../../../../../packages/brand-roster/markup-fixtures.js
 import { markupFunction } from "../../../../../../packages/brand-roster/markup-functions.ts";
 import "../../../styles/app.css";
 
-type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string>; skip?: string; wrap?: string };
+type Fixture = { props?: Record<string, unknown>; slots?: Record<string, string>; functions?: Record<string, string>; skip?: string; wrap?: string; expect?: string[] };
 const table: Record<string, Fixture> = fixtures.fixtures;
 const pieces: { name: string; svelteFile?: string; astroFile?: string }[] = roster.pieces;
 
-const { name } = Astro.params;
-const piece = pieces.find((entry) => entry.name === name);
+const name = Astro.params.name ? decodeURIComponent(Astro.params.name) : undefined;
+const piece = pieces.find((entry) => entry.name === name?.replace(/#.*$/, ""));
 const fixture = name ? table[name] : undefined;
 const file = piece && (piece.astroFile ?? piece.svelteFile?.replace(/\.svelte$/, ".astro"));
 const modules = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>("../../../../../../packages/brand-astro/src/**/*.astro");

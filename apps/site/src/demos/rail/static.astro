@@ -1,0 +1,11 @@
+---
+import Rail from "#brand/components/rail.astro";
+
+const items = [
+  { id: "setup", label: "Setup" },
+  { id: "build", label: "Build" },
+  { id: "ship", label: "Ship" },
+];
+---
+
+<Rail items={items} driver="static" current="build" numbered label="Steps" />

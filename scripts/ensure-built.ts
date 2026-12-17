@@ -10,7 +10,7 @@ const shown = (file: string): string => {
   return rel && !rel.startsWith("..") ? rel : file;
 };
 
-type Target = { name: string; dir: string; inputs: readonly string[] };
+type Target = { name: string; dir: string; inputs: readonly string[]; command?: readonly string[] };
 
 const targets: readonly Target[] = [
   {
@@ -30,12 +30,27 @@ const targets: readonly Target[] = [
   {
     name: "@hmziqrs/brand-check",
     dir: join(root, "packages/brand-check"),
-    inputs: ["src", "bin", "index.ts", "package.json", "tsconfig.json", "../../tsconfig.base.json", "tsup.config.ts"],
+    inputs: [
+      "src",
+      "bin",
+      "index.ts",
+      "package.json",
+      "tsconfig.json",
+      "../../tsconfig.base.json",
+      "tsup.config.ts",
+      "../brand-roster/registry.json",
+    ],
   },
   {
     name: "@hmziqrs/brand-astro",
     dir: join(root, "packages/brand-astro"),
     inputs: ["integration", "package.json", "../../tsconfig.base.json", "tsup.config.ts"],
+  },
+  {
+    name: "@hmziqrs/brand-svelte",
+    dir: join(root, "packages/brand-svelte"),
+    inputs: ["src", "static", "package.json", "tsconfig.json", "vite.config.ts"],
+    command: ["run", "build:kit"],
   },
 ];
 
@@ -116,7 +131,7 @@ function build(target: Target, force: boolean): number {
   console.log(`Building ${target.name} (${have ? "source changed" : "no build stamp"})...`);
   // why: tsup's clean skips dot-files, so a stamp left in place would vouch for a failed build.
   rmSync(hashFile(target), { force: true });
-  const result = spawnSync("bun", ["run", "build"], { cwd: target.dir, stdio: "inherit" });
+  const result = spawnSync("bun", target.command ?? ["run", "build"], { cwd: target.dir, stdio: "inherit" });
   if (result.status !== 0) {
     console.error(`${target.name} build failed.`);
     return result.status ?? 1;

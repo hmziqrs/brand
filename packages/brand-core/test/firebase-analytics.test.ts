@@ -659,6 +659,43 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
       params: { manager: "bun", pkg: "@scope/pkg" },
     });
   });
+  it("queues toc_click from the docs right rail rendered by PostContents variant rail", async () => {
+    const win = new Window({ url: "https://example.com/docs" });
+    const doc = win.document;
+    doc.write(
+      `<!doctype html><html><head><title>Docs</title></head><body>
+        <nav data-slot="post-contents" data-variant="rail">
+          <p>On this page</p>
+          <div data-slot="toc" data-rail-driver="scrollspy" class="relative">
+            <ul>
+              <li><a id="rail-link" href="#getting-started"><span data-rail-label>Getting started</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </body></html>`,
+    );
+    const fakeWindow = win as unknown as {
+      __brandAnalytics?: BrandAnalyticsBridge;
+      requestIdleCallback: (callback: () => void) => number;
+    };
+    fakeWindow.requestIdleCallback = (callback) => {
+      callback();
+      return 1;
+    };
+    vi.stubGlobal("window", win);
+    vi.stubGlobal("document", doc);
+    initFirebaseAnalytics(config);
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    const bridge = fakeWindow.__brandAnalytics;
+    if (!bridge) throw new Error("Missing analytics bridge");
+    const link = doc.querySelector("#rail-link");
+    if (!link) throw new Error("Missing rail link");
+    link.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
+    expect(bridge.queue).toContainEqual({
+      name: "toc_click",
+      params: { section: "getting-started", page_path: "/docs" },
+    });
+  });
 });
 describe("initFirebaseAnalytics", () => {
   it("is a no-op on the server and never throws", () => {

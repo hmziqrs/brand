@@ -1232,6 +1232,7 @@
 				"@hmziq/localized-head",
 				"@hmziq/post-contents",
 				"@hmziq/prose",
+				"@hmziq/reading-shell",
 				"@hmziq/site-footer",
 				"@hmziq/site-layout",
 				"@hmziq/social-icon",
@@ -1262,7 +1263,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/rail-nav",
+				"@hmziq/rail",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -1305,12 +1306,12 @@
 			"registryDependencies": [
 				"@hmziq/container",
 				"@hmziq/docs-blocks",
-				"@hmziq/docs-nav",
 				"@hmziq/docs-pager",
 				"@hmziq/docs-search",
 				"@hmziq/docs-title",
 				"@hmziq/post-contents",
 				"@hmziq/prose",
+				"@hmziq/rail",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -1350,12 +1351,10 @@
 			"title": "docs-sidebar",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/astro@^1.48.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/tag",
-				"@hmziq/utils"
+				"@hmziq/rail"
 			],
 			"files": [
 				{
@@ -1579,7 +1578,7 @@
 				"@hmziq/empty-note",
 				"@hmziq/question",
 				"@hmziq/questions",
-				"@hmziq/rail-nav",
+				"@hmziq/rail",
 				"@hmziq/rich-blocks",
 				"@hmziq/search-box",
 				"@hmziq/section",
@@ -2423,7 +2422,11 @@
 				"@hmziq/pull-quote",
 				"@hmziq/question",
 				"@hmziq/questions",
+				"@hmziq/rail",
+				"@hmziq/rail-group",
+				"@hmziq/rail-item",
 				"@hmziq/rail-nav",
+				"@hmziq/reading-shell",
 				"@hmziq/release-desk",
 				"@hmziq/release-filters",
 				"@hmziq/release-head",
@@ -3553,8 +3556,7 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/rail-nav",
-				"@hmziq/toc",
+				"@hmziq/rail",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -4012,9 +4014,91 @@
 			]
 		},
 		{
+			"name": "rail",
+			"type": "registry:file",
+			"title": "rail",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"@hmziq/rail-group",
+				"@hmziq/rail-item",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/rail.astro",
+					"target": "src/components/brand/components/rail.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "rail-group",
+			"type": "registry:file",
+			"title": "rail-group",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"@hmziq/tag",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/rail-group.astro",
+					"target": "src/components/brand/components/rail-group.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "rail-item",
+			"type": "registry:file",
+			"title": "rail-item",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/astro@^1.48.0"
+			],
+			"registryDependencies": [
+				"@hmziq/tag",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/rail-item.astro",
+					"target": "src/components/brand/components/rail-item.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "rail-nav",
 			"type": "registry:file",
 			"title": "rail-nav",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"@hmziq/rail",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/rail-nav.astro",
+					"target": "src/components/brand/components/rail-nav.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "reading-shell",
+			"type": "registry:file",
+			"title": "reading-shell",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziqrs/brand-core@0.2.7",
@@ -4025,8 +4109,8 @@
 			],
 			"files": [
 				{
-					"path": "src/components/rail-nav.astro",
-					"target": "src/components/brand/components/rail-nav.astro",
+					"path": "src/blocks/content/reading-shell.astro",
+					"target": "src/components/brand/blocks/content/reading-shell.astro",
 					"type": "registry:file"
 				}
 			]
@@ -6472,7 +6556,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/rail-nav"
+				"@hmziq/rail"
 			],
 			"files": [
 				{

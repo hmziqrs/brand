@@ -1,0 +1,94 @@
+{
+  "$schema": "./families.schema.json",
+  "families": [
+    {
+      "family": "rail",
+      "primitive": "Rail",
+      "parts": ["RailGroup", "RailItem"],
+      "docs": "/docs/components/rail/",
+      "props": "RailProps",
+      "variants": {
+        "numbered": "Two-digit index before each label",
+        "marker": "Gliding active stroke"
+      },
+      "drivers": {
+        "route": {
+          "aria": "aria-current=page",
+          "use": "Site or docs page tree; current = slug"
+        },
+        "scrollspy": {
+          "aria": "aria-current=location",
+          "slot": "toc",
+          "use": "Sections of the current page"
+        },
+        "static": {
+          "aria": "aria-current=location",
+          "use": "Parent owns current"
+        }
+      },
+      "recipes": [
+        {
+          "need": "Left docs sidebar",
+          "compose": "DocsSidebar (Rail groups collapsible marker driver=route)"
+        },
+        {
+          "need": "Right 'On this page'",
+          "compose": "PostContents variant=rail (Rail driver=scrollspy, data-slot=toc)"
+        },
+        {
+          "need": "Blog contents",
+          "compose": "PostContents variant=inline|float|left|right"
+        },
+        {
+          "need": "FAQ topic nav",
+          "compose": "Rail driver=scrollspy data-slot=faq-topics"
+        }
+      ],
+      "replaces": ["RailNav", "Toc", "DocsNav"],
+      "invariants": [
+        "[data-slot=toc] is read by brand-core/firebase-analytics toc_click",
+        "RTL: marker placed from inline-start"
+      ],
+      "doNot": [
+        "Write a new vertical link list with border-s",
+        "Wrap Rail to preset one prop",
+        "Copy the railItem class string"
+      ],
+      "classes": "recipes.rail / recipes.railItem"
+    },
+    {
+      "family": "reading-shell",
+      "primitive": "ReadingShell",
+      "docs": "/docs/components/layout/",
+      "props": "ReadingShellProps",
+      "variants": {
+        "start": "Adds the start column: a route rail with a mobile menu button",
+        "end": "Adds the end column: a contents rail, shown from the lg breakpoint"
+      },
+      "recipes": [
+        {
+          "need": "Docs page with a route rail and an on-page contents rail",
+          "compose": "DocsLayout (start DocsSidebar, end PostContents variant=rail)"
+        },
+        {
+          "need": "Docs reference page with a filtered route rail",
+          "compose": "DocsReference (start Rail driver=route, end Rail driver=scrollspy)"
+        },
+        {
+          "need": "Blog post with contents on either side",
+          "compose": "PostArticle (start PostContents left or none, end PostContents right)"
+        },
+        {
+          "need": "Legal document with a contents rail",
+          "compose": "LegalDocument (end PostContents)"
+        },
+        {
+          "need": "FAQ page with a topic rail",
+          "compose": "FaqPage (start Rail driver=scrollspy data-slot=faq-topics)"
+        }
+      ],
+      "invariants": ["data-pagefind-ignore on the rails", "print stylesheet hides the rails"],
+      "doNot": ["Hand-build a docs grid with lg:grid-cols"]
+    }
+  ]
+}

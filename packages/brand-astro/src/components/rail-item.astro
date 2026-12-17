@@ -1,0 +1,131 @@
+---
+import { ArrowUpRight, ChevronDown } from "@lucide/astro";
+import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
+import { railContains } from "@hmziqrs/brand-core/rail";
+import { railItem, railItemDeep, railNested, railToggle } from "@hmziqrs/brand-core/recipes";
+import type { RailItemProps } from "@hmziqrs/brand-core/props";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_kit_contact_opens_new_tab } from "$paraglide/messages/brandkit_kit_contact_opens_new_tab.js";
+import { brandkit_kit_docs_collapse_group } from "$paraglide/messages/brandkit_kit_docs_collapse_group.js";
+import { brandkit_kit_docs_expand_group } from "$paraglide/messages/brandkit_kit_docs_expand_group.js";
+import { cn } from "#brand/brand-utils.ts";
+import Tag from "#brand/components/tag.astro";
+import type { Root } from "#brand/types.ts";
+
+type Props = Root<"li", RailItemProps> & { class?: string; body?: string; after?: string; "data-slot"?: string };
+
+const {
+  item,
+  "data-slot": slot = "rail-item",
+  driver = "static",
+  current,
+  index = 0,
+  numbered = false,
+  collapsible = false,
+  open,
+  listId,
+  labels,
+  class: className,
+  body,
+  after: afterHtml,
+  ...rest
+} = Astro.props;
+const locale = getLocale();
+const external = item.external === true;
+const externalText = labels?.external ?? brandkit_kit_contact_opens_new_tab();
+const expandText = labels?.expandGroup?.(item.label) ?? brandkit_kit_docs_expand_group({ name: item.label });
+const collapseText = labels?.collapseGroup?.(item.label) ?? brandkit_kit_docs_collapse_group({ name: item.label });
+const expanded = open ?? railContains(item, current);
+const linkHref = item.href ?? (driver === "route" ? undefined : `#${item.id}`);
+const controls = listId ?? `${slot}-${item.id}`;
+const hasList = (item.children?.length ?? 0) > 0 && (collapsible || linkHref === undefined);
+const isCurrent =
+  current !== undefined && (driver === "route" ? item.id === current || item.href === current : item.id === current);
+const kind = driver === "route" ? "page" : "location";
+const linkClass = cn(
+  railItem,
+  item.depth === 3 && railItemDeep,
+  driver === "route" && railContains(item, current) && "text-foreground",
+);
+const hasRowSlot = Astro.slots.has("item");
+const hasAfterSlot = Astro.slots.has("after");
+const expandedChevron = "lucide size-4 shrink-0 group-aria-expanded/toggle:rotate-180";
+---
+
+<li {...rest} {...item.itemAttrs ?? {}} data-slot={slot} data-rail-item class={className}>
+  {
+    linkHref !== undefined && hasList ? (
+      <div class="flex items-center gap-2">
+        <a
+          {...item.linkAttrs ?? {}}
+          href={linkHref}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          aria-current={isCurrent ? kind : undefined}
+          class={linkClass}
+        >
+          {numbered && <span class="min-w-6 text-xs font-medium tabular-nums text-brand-ink">{formatNumber(index + 1, locale, { minimumIntegerDigits: 2 })}</span>}
+          {body !== undefined ? <Fragment set:html={body} /> : hasRowSlot ? <slot name="item" /> : <span data-rail-label class={driver === "route" ? "truncate" : undefined}>{item.label}</span>}
+          {item.badge && <Tag>{item.badge}</Tag>}
+          {external && <ArrowUpRight class="lucide size-4 shrink-0 opacity-70" aria-hidden="true" />}
+          {external && <span class="sr-only">{externalText}</span>}
+        </a>
+        <button
+          type="button"
+          data-rail-toggle
+          aria-expanded={expanded}
+          aria-controls={controls}
+          aria-label={expanded ? collapseText : expandText}
+          data-expand-label={expandText}
+          data-collapse-label={collapseText}
+          class={railToggle}
+        >
+          <ChevronDown class={expandedChevron} aria-hidden="true" />
+        </button>
+      </div>
+    ) : linkHref !== undefined ? (
+      <a
+        {...item.linkAttrs ?? {}}
+        href={linkHref}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        aria-current={isCurrent ? kind : undefined}
+        class={linkClass}
+      >
+        {numbered && <span class="min-w-6 text-xs font-medium tabular-nums text-brand-ink">{formatNumber(index + 1, locale, { minimumIntegerDigits: 2 })}</span>}
+        {body !== undefined ? <Fragment set:html={body} /> : hasRowSlot ? <slot name="item" /> : <span data-rail-label class={driver === "route" ? "truncate" : undefined}>{item.label}</span>}
+        {item.badge && <Tag>{item.badge}</Tag>}
+        {external && <ArrowUpRight class="lucide size-4 shrink-0 opacity-70" aria-hidden="true" />}
+        {external && <span class="sr-only">{externalText}</span>}
+      </a>
+    ) : hasList ? (
+      <button
+        type="button"
+        data-rail-toggle
+        aria-expanded={expanded}
+        aria-controls={controls}
+        class={cn("group/toggle", railItem, railContains(item, current) && "text-foreground")}
+      >
+        <span class="truncate">{item.label}</span>
+        {item.badge && <Tag>{item.badge}</Tag>}
+        <ChevronDown class={cn(expandedChevron, "ms-auto")} aria-hidden="true" />
+      </button>
+    ) : (
+      <span class={railItem}>
+        <span data-rail-label class="truncate">{item.label}</span>
+        {item.badge && <Tag>{item.badge}</Tag>}
+      </span>
+    )
+  }
+  {isCurrent && afterHtml !== undefined && <Fragment set:html={afterHtml} />}
+  {isCurrent && hasAfterSlot && <slot name="after" />}
+  {
+    hasList && (
+      <ul id={controls} hidden={!expanded} class={railNested}>
+        {item.children?.map((child, ci) => (
+          <Astro.self item={child} driver={driver} current={current} labels={labels} index={ci} />
+        ))}
+      </ul>
+    )
+  }
+</li>

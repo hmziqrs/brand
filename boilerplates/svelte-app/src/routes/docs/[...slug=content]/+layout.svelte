@@ -36,7 +36,7 @@
 			logAnalyticsEvent('search', {
 				surface: 'docs',
 				result_count: detail.results,
-				query_length: detail.query.length,
+				query_length: Math.min(200, detail.query.length),
 				locale: detail.locale
 			});
 		};

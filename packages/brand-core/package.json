@@ -275,6 +275,10 @@
       "types": "./dist/scroll-spy.d.ts",
       "default": "./dist/scroll-spy.js"
     },
+    "./rail": {
+      "types": "./dist/rail.d.ts",
+      "default": "./dist/rail.js"
+    },
     "./code-theme": {
       "types": "./dist/code-theme.d.ts",
       "default": "./dist/code-theme.js"

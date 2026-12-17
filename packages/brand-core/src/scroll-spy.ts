@@ -1,13 +1,18 @@
 import type { TocItem } from "./vocabulary.ts";
 
-export function scrollSpy(ids: string[], onChange: (id: string) => void): () => void {
+export function activeHeading(ids: readonly string[], line = window.innerHeight * 0.3): string | undefined {
   const heads = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+  let id = heads[0]?.id;
+  for (const h of heads) if (h.getBoundingClientRect().top <= line) id = h.id;
+  return id;
+}
+
+export function scrollSpy(ids: string[], onChange: (id: string) => void): () => void {
+  const present = ids.filter((id) => document.getElementById(id));
   let frame = 0;
   const update = () => {
     frame = 0;
-    const line = window.innerHeight * 0.3;
-    let id = heads[0]?.id;
-    for (const h of heads) if (h.getBoundingClientRect().top <= line) id = h.id;
+    const id = activeHeading(present);
     if (id) onChange(id);
   };
   const onScroll = () => {

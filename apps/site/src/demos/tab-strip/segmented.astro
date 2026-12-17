@@ -1,0 +1,11 @@
+---
+import Segmented from "#brand/components/segmented.astro";
+
+const options = [
+  { value: "day", label: "Day" },
+  { value: "week", label: "Week" },
+  { value: "month", label: "Month" },
+];
+---
+
+<Segmented label="Range" options={options} value="week" />

@@ -1833,6 +1833,7 @@
 				"local:localized-head",
 				"local:post-contents",
 				"local:prose",
+				"local:reading-shell",
 				"local:site-footer",
 				"local:site-layout",
 				"local:social-icon",
@@ -1863,9 +1864,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
-				"local:rail-nav",
-				"local:utils"
+				"local:rail"
 			],
 			"files": [
 				{
@@ -1908,12 +1907,12 @@
 				"local:container",
 				"local:crypto-donate",
 				"local:docs-blocks",
-				"local:docs-nav",
 				"local:docs-pager",
 				"local:docs-search",
 				"local:docs-title",
 				"local:post-contents",
 				"local:prose",
+				"local:rail",
 				"local:tag",
 				"local:utils"
 			],
@@ -1955,12 +1954,10 @@
 			"title": "docs-sidebar",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:tag",
-				"local:utils"
+				"local:rail"
 			],
 			"files": [
 				{
@@ -2265,7 +2262,7 @@
 				"local:mark",
 				"local:question",
 				"local:questions",
-				"local:rail-nav",
+				"local:rail",
 				"local:rich-blocks",
 				"local:search-box",
 				"local:section",
@@ -3367,7 +3364,11 @@
 				"local:pull-quote",
 				"local:question",
 				"local:questions",
+				"local:rail",
+				"local:rail-group",
+				"local:rail-item",
 				"local:rail-nav",
+				"local:reading-shell",
 				"local:record-sheet",
 				"local:release-desk",
 				"local:release-filters",
@@ -4914,8 +4915,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:rail-nav",
-				"local:toc",
+				"local:rail",
 				"local:utils"
 			],
 			"files": [
@@ -5401,9 +5401,51 @@
 			]
 		},
 		{
-			"name": "rail-nav",
+			"name": "rail",
 			"type": "registry:lib",
-			"title": "rail-nav",
+			"title": "rail",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:crypto-donate",
+				"local:rail-group",
+				"local:rail-item",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/rail.svelte",
+					"type": "registry:file",
+					"target": "components/rail.svelte"
+				}
+			]
+		},
+		{
+			"name": "rail-group",
+			"type": "registry:lib",
+			"title": "rail-group",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:tag",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/rail-group.svelte",
+					"type": "registry:file",
+					"target": "components/rail-group.svelte"
+				}
+			]
+		},
+		{
+			"name": "rail-item",
+			"type": "registry:lib",
+			"title": "rail-item",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziqrs/brand-core@0.2.7",
@@ -5411,13 +5453,53 @@
 			],
 			"registryDependencies": [
 				"local:crypto-donate",
+				"local:tag",
 				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/rail-item.svelte",
+					"type": "registry:file",
+					"target": "components/rail-item.svelte"
+				}
+			]
+		},
+		{
+			"name": "rail-nav",
+			"type": "registry:lib",
+			"title": "rail-nav",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:rail"
 			],
 			"files": [
 				{
 					"path": "src/lib/components/rail-nav.svelte",
 					"type": "registry:file",
 					"target": "components/rail-nav.svelte"
+				}
+			]
+		},
+		{
+			"name": "reading-shell",
+			"type": "registry:lib",
+			"title": "reading-shell",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/reading-shell.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/reading-shell.svelte"
 				}
 			]
 		},
@@ -7432,7 +7514,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:rail-nav"
+				"local:rail"
 			],
 			"files": [
 				{

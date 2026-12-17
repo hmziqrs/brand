@@ -658,6 +658,15 @@ export type DocsLayoutProps = {
   labels?: Partial<DocsLayoutLabels>;
 };
 
+export type ReadingShellLabels = {
+  menu: string;
+  contents: string;
+};
+
+export type ReadingShellProps = {
+  labels?: Partial<ReadingShellLabels>;
+};
+
 export type DocsSidebarLabels = {
   label: string;
   toggle: string;

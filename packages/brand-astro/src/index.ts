@@ -163,8 +163,13 @@ export { default as ListRow } from "./components/list-row.astro";
 export { default as TerminalBody } from "./components/terminal-body.astro";
 export { default as TerminalLine } from "./components/terminal-line.astro";
 export { default as TerminalWindow } from "./components/terminal-window.astro";
+/** @deprecated use Rail driver="scrollspy" */
 export { default as Toc } from "./components/toc.astro";
+/** @deprecated use Rail driver="static" */
 export { default as RailNav } from "./components/rail-nav.astro";
+export { default as Rail } from "./components/rail.astro";
+export { default as RailGroup } from "./components/rail-group.astro";
+export { default as RailItem } from "./components/rail-item.astro";
 export type { TocItem } from "./components/toc.astro";
 export { default as Wordmark } from "./components/wordmark.astro";
 export type { TerminalLineData } from "./components/terminal-line";
@@ -230,6 +235,7 @@ export { default as Checks } from "./blocks/content/checks.astro";
 export { default as Byline } from "./blocks/content/byline.astro";
 export { default as ContactChannels } from "./blocks/content/contact-channels.astro";
 export { default as DocsBlocks } from "./blocks/content/docs-blocks.astro";
+/** @deprecated use Rail groups driver="route" */
 export { default as DocsNav } from "./blocks/content/docs-nav.astro";
 export { default as DocsPager } from "./blocks/content/docs-pager.astro";
 export { default as DocsReference } from "./blocks/content/docs-reference.astro";
@@ -237,6 +243,7 @@ export type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmzi
 export { default as DocsSearch } from "./blocks/content/docs-search.astro";
 export { default as DocsTitle } from "./blocks/content/docs-title.astro";
 export { default as DocsLayout } from "./blocks/content/docs-layout.astro";
+export { default as ReadingShell } from "./blocks/content/reading-shell.astro";
 export { default as DocsSidebar } from "./blocks/content/docs-sidebar.astro";
 export { default as FaqPage } from "./blocks/content/faq-page.astro";
 export { default as FileDrop } from "./components/file-drop.astro";

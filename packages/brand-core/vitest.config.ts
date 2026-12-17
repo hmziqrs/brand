@@ -1,6 +1,6 @@
 import { defineConfig } from "vitest/config";
 
-const dom = ["test/page.test.ts", "test/theme.test.ts"];
+const dom = ["test/page.test.ts", "test/theme.test.ts", "test/rail.test.ts"];
 
 export default defineConfig({
   test: {

@@ -1,0 +1,77 @@
+import { DOCS_GROUPS, docsPages, type DocsPage, type PropsTable } from "@hmziqrs/brand-roster/docs";
+import type { DocsMenuGroup } from "@hmziqrs/brand-core/docs-reference";
+import propsJson from "../../data/props.json";
+
+const demoKeys = new Set(Object.keys(import.meta.glob("../../demos/*/*.{astro,svelte}")));
+const guideKeys = new Set(Object.keys(import.meta.glob("../../pages/docs/*.astro")));
+
+const props: PropsTable = propsJson;
+
+export const previewCopy = {
+  tabs: "Example views",
+  preview: "Preview",
+  svelte: "Svelte",
+  astro: "Astro",
+  svelteOnly: "Svelte only",
+  kit: "Kit",
+  direction: "Direction",
+  theme: "Theme",
+  ltr: "LTR",
+  rtl: "RTL",
+  light: "Light",
+  dark: "Dark",
+} as const;
+
+export const componentCopy = {
+  recipes: "Recipes",
+  need: "Need",
+  compose: "Compose",
+  replaces: "Replaces",
+  props: "Props",
+  prop: "Prop",
+  type: "Type",
+  optional: "Optional",
+  yes: "Yes",
+  no: "No",
+  invariants: "Invariants",
+  doNot: "Do not",
+} as const;
+
+export const shellCopy = {
+  menu: "Browse docs",
+  contents: "On this page",
+} as const;
+
+export function demoExists(slug: string, name: string): boolean {
+  return demoKeys.has(`../../demos/${slug}/${name}.astro`) || demoKeys.has(`../../demos/${slug}/${name}.svelte`);
+}
+
+export function pageExists(kind: DocsPage["kind"], slug: string): boolean {
+  return kind === "guide"
+    ? guideKeys.has(`../../pages/docs/${slug}.astro`)
+    : demoKeys.has(`../../demos/${slug}/index.astro`) || demoKeys.has(`../../demos/${slug}/index.svelte`);
+}
+
+export function componentPages(): DocsPage[] {
+  return docsPages().filter((page) => page.kind === "component" && pageExists(page.kind, page.slug));
+}
+
+export function sidebarMenu(): DocsMenuGroup[] {
+  return DOCS_GROUPS.flatMap((group) => {
+    const pages = group.pages
+      .filter((page) => pageExists(page.kind, page.slug))
+      .map((page) => ({ title: page.title, slug: page.slug }));
+    return pages.length > 0 ? [{ group: group.title, pages }] : [];
+  });
+}
+
+export function hrefForSlug(slug: string): string {
+  return docsPages().find((page) => page.slug === slug)?.href ?? "/docs/";
+}
+
+export function propTables(page: DocsPage): { type: string; rows: PropsTable[string] }[] {
+  return page.props.flatMap((type) => {
+    const rows = props[type];
+    return rows ? [{ type, rows }] : [];
+  });
+}

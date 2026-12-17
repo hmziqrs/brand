@@ -1,0 +1,48 @@
+---
+import type { DocsPage } from "@hmziqrs/brand-roster/docs";
+import Container from "#brand/blocks/site/container.astro";
+import DocsSidebar from "#brand/blocks/content/docs-sidebar.astro";
+import DocsTitle from "#brand/blocks/content/docs-title.astro";
+import PostContents from "#brand/blocks/content/post-contents.astro";
+import ReadingShell from "#brand/blocks/content/reading-shell.astro";
+import Site from "../../layouts/Site.astro";
+import { hrefForSlug, shellCopy, sidebarMenu } from "./catalog.ts";
+
+interface Props {
+  page: DocsPage;
+  sections?: { id: string; label: string }[];
+}
+
+const { page, sections } = Astro.props;
+const items = sections ?? page.sections.map((section) => ({ id: section.id, label: section.title }));
+---
+
+<Site title={page.title} description={page.visual} closing={false}>
+  <Container size="wide">
+    <ReadingShell labels={{ menu: shellCopy.menu, contents: shellCopy.contents }}>
+      <Fragment slot="start">
+        <DocsSidebar menu={sidebarMenu()} currentSlug={page.slug} hrefForSlug={hrefForSlug} />
+      </Fragment>
+      <Fragment slot="leading">
+        <DocsTitle title={page.title} lede={page.visual} />
+      </Fragment>
+      {
+        items.length > 0 && (
+          <Fragment slot="mobile-end">
+            <PostContents variant="rail" items={items} />
+          </Fragment>
+        )
+      }
+      <div class="flex min-w-0 flex-col gap-16">
+        <slot />
+      </div>
+      {
+        items.length > 0 && (
+          <Fragment slot="end">
+            <PostContents variant="rail" items={items} />
+          </Fragment>
+        )
+      }
+    </ReadingShell>
+  </Container>
+</Site>

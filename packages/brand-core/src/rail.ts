@@ -1,0 +1,167 @@
+import type { RailDriver, RailItemData } from "./props/navigation.ts";
+import { activeHeading, scrollSpy } from "./scroll-spy.ts";
+
+export type RailBox = { x: number; y: number; height: number };
+export type RailRect = { left: number; right: number; top: number; height: number };
+
+export const RAIL_CHANGE_EVENT = "brand:rail-change";
+
+export function railOffset(container: RailRect, item: RailRect, rtl: boolean): RailBox {
+  return {
+    x: rtl ? item.right - container.right : item.left - container.left,
+    y: item.top - container.top,
+    height: item.height,
+  };
+}
+
+export function railMarkerBox(
+  root: HTMLElement,
+  link: HTMLElement | null = root.querySelector<HTMLElement>("a[aria-current]"),
+): RailBox | undefined {
+  if (!link || !link.offsetParent) return undefined;
+  return railOffset(
+    root.getBoundingClientRect(),
+    link.getBoundingClientRect(),
+    getComputedStyle(root).direction === "rtl",
+  );
+}
+
+export function placeRailMarker(
+  root: HTMLElement,
+  marker: HTMLElement,
+  link?: HTMLElement | null,
+): RailBox | undefined {
+  const box = railMarkerBox(root, link);
+  if (!box) {
+    delete marker.dataset.placed;
+    return undefined;
+  }
+  marker.style.transform = `translate(${box.x}px, ${box.y}px)`;
+  marker.style.height = `${box.height}px`;
+  marker.dataset.placed = "";
+  return box;
+}
+
+export function railSpy(
+  ids: readonly string[],
+  onChange: (id: string) => void,
+  options: { initial?: boolean } = {},
+): () => void {
+  if (options.initial !== false) {
+    const id = activeHeading(ids);
+    if (id) onChange(id);
+  }
+  return scrollSpy([...ids], onChange);
+}
+
+function railMatches(item: RailItemData, current: string | undefined): boolean {
+  return current !== undefined && (item.id === current || item.href === current);
+}
+
+export function railFind(items: readonly RailItemData[], current: string | undefined): RailItemData | undefined {
+  for (const item of items) {
+    if (railMatches(item, current)) return item;
+    const hit = railFind(item.children ?? [], current);
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+export function railContains(item: RailItemData, current: string | undefined): boolean {
+  return railMatches(item, current) || (item.children ?? []).some((child) => railContains(child, current));
+}
+
+export function railLinkId(link: HTMLAnchorElement): string {
+  return decodeURIComponent(link.hash.slice(1));
+}
+
+function isVisibleWithin(el: Element, root: HTMLElement): boolean {
+  for (let node: Element | null = el; node && node !== root; node = node.parentElement) {
+    if (node.hasAttribute("hidden")) return false;
+  }
+  return true;
+}
+
+export function bindRail(root: HTMLElement): () => void {
+  const marker = root.querySelector<HTMLElement>("[data-rail-marker]");
+  const driver = root.dataset.railDriver as RailDriver | undefined;
+  let frame = 0;
+  let resize: ResizeObserver | undefined;
+  let observer: MutationObserver | undefined;
+  let dirObserver: MutationObserver | undefined;
+  let stop: (() => void) | undefined;
+  let links: HTMLAnchorElement[] = [];
+
+  const place = () => {
+    if (marker) placeRailMarker(root, marker);
+  };
+
+  if (marker) {
+    place();
+    resize = new ResizeObserver(place);
+    resize.observe(root);
+    dirObserver = new MutationObserver(place);
+    dirObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      marker.dataset.glide = "";
+    });
+  }
+
+  const onClick = (event: Event) => {
+    if (!(event.target instanceof Element)) return;
+    const toggle = event.target.closest<HTMLElement>("[data-rail-toggle]");
+    if (!toggle || !root.contains(toggle)) return;
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    const label = open ? toggle.dataset.collapseLabel : toggle.dataset.expandLabel;
+    if (label !== undefined) toggle.setAttribute("aria-label", label);
+    const controls = toggle.getAttribute("aria-controls");
+    const list = controls ? document.getElementById(controls) : null;
+    if (list) list.hidden = !open;
+    place();
+  };
+  root.addEventListener("click", onClick);
+
+  if (driver === "route") {
+    root.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+  }
+
+  const mark = (id: string) => {
+    const anchors = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
+    const active = anchors.find((link) => railLinkId(link) === id);
+    for (const link of anchors) {
+      if (railLinkId(link) === id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+    place();
+    const name = active?.querySelector<HTMLElement>("[data-rail-label]") ?? active;
+    const label = name?.textContent?.trim() ?? "";
+    root.dispatchEvent(new CustomEvent(RAIL_CHANGE_EVENT, { bubbles: true, detail: { id, label } }));
+  };
+
+  const bind = () => {
+    stop?.();
+    links = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")].filter((link) => isVisibleWithin(link, root));
+    stop = railSpy(
+      links.map((link) => railLinkId(link)),
+      mark,
+      { initial: true },
+    );
+  };
+
+  if (driver === "scrollspy") {
+    observer = new MutationObserver(bind);
+    observer.observe(root, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    bind();
+  }
+
+  return () => {
+    resize?.disconnect();
+    observer?.disconnect();
+    dirObserver?.disconnect();
+    stop?.();
+    root.removeEventListener("click", onClick);
+    cancelAnimationFrame(frame);
+  };
+}

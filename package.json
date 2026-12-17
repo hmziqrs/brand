@@ -27,7 +27,7 @@
     "typecheck:kit": "bun run --filter @hmziqrs/brand-astro typecheck",
     "typecheck:app": "bun run --filter astro-app typecheck",
     "typecheck:site": "bun run --filter brand-site typecheck",
-    "test": "bun run --filter @hmziqrs/brand-core test && bun run --filter @hmziqrs/brand-check test && bun run --filter @hmziqrs/brand-check test:dist && bun scripts/ensure-built.ts && bun run --filter @hmziqrs/brand-astro test",
+    "test": "bun run --filter @hmziqrs/brand-core test && bun run --filter @hmziqrs/brand-roster test && bun run --filter @hmziqrs/brand-check test && bun run --filter @hmziqrs/brand-check test:dist && bun scripts/ensure-built.ts && bun run --filter @hmziqrs/brand-astro test",
     "check:motion": "bun scripts/lint-brand.ts motion",
     "check:colors": "bun scripts/lint-brand.ts colors",
     "check:labels": "bun scripts/lint-brand.ts labels",
@@ -65,6 +65,8 @@
     "new-project": "bun scripts/generator/new-project.ts",
     "registry:generate": "bun scripts/generate-registries.ts",
     "registry:build": "bun scripts/generator/build-registries.ts",
+    "docs:generate": "bun scripts/docs/build.ts",
+    "check:docs": "bun scripts/docs/build.ts --check",
     "compare": "bun scripts/compare.ts",
     "release": "bun scripts/release.ts",
     "release:dry": "bun scripts/release.ts --dry-run",
@@ -72,6 +74,7 @@
     "check:i18n": "bun packages/brand-check/bin/brand.ts i18n --project i18n/project.inlang --outdir i18n/paraglide --term search --strict"
   },
   "devDependencies": {
+    "@hmziqrs/brand-check": "workspace:*",
     "@inlang/paraglide-js": "3.5.1",
     "@inlang/plugin-message-format": "4.6.4",
     "@resvg/resvg-js": "2.6.2",

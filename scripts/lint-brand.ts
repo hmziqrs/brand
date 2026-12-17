@@ -149,6 +149,14 @@ const checks = {
     scan: async () => [...new Set((await Promise.all(classScopes.map((target) => scan(target, ["classes"])))).flat())],
     examples: [],
   },
+  "primitive-copy": {
+    why: "copies of a kit family's primitive; compose the primitive",
+    paths: [...new Set(classScopes.flatMap((target) => target.paths))],
+    scan: async () => [
+      ...new Set((await Promise.all(classScopes.map((target) => scan(target, ["primitive-copy"])))).flat()),
+    ],
+    examples: examples("primitive-copy", ["primitive-copy"]),
+  },
   comments: {
     why: "comments or suppressions",
     paths: comments.paths,

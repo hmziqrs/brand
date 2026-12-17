@@ -1,0 +1,158 @@
+---
+import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
+import { railList, railMarker } from "@hmziqrs/brand-core/recipes";
+import type { RailItemData, RailProps } from "@hmziqrs/brand-core/props";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
+import { cn } from "#brand/brand-utils.ts";
+import RailGroup from "#brand/components/rail-group.astro";
+import RailItem from "#brand/components/rail-item.astro";
+import type { Root } from "#brand/types.ts";
+
+type Props = Root<"nav", RailProps> & { class?: string };
+
+type RowData = {
+  entry: RailItemData;
+  key: number;
+  index: number;
+  listId: string;
+  body: string | undefined;
+  after: string;
+};
+
+const {
+  items,
+  groups,
+  driver = "static",
+  current,
+  numbered = false,
+  marker = false,
+  filter = "",
+  label,
+  "data-slot": slotProp,
+  labels,
+  class: className,
+  ...rest
+} = Astro.props;
+const locale = getLocale();
+const grouped = groups !== undefined;
+const slot = slotProp ?? (driver === "scrollspy" ? "toc" : "rail");
+const hasItem = Astro.slots.has("item");
+const hasAfter = Astro.slots.has("after");
+const hasRow = Astro.slots.has("default");
+const RootTag = grouped ? "nav" : marker ? "div" : "ul";
+const rootClass = grouped
+  ? cn("relative flex flex-col gap-6 text-sm", className)
+  : marker
+    ? cn("relative", className)
+    : cn(railList, className);
+const matchesRow = (entry: RailItemData): boolean =>
+  matchesSearch(entry.label, filter, locale) || (entry.children ?? []).some(matchesRow);
+const isCurrentOf = (entry: RailItemData): boolean =>
+  current !== undefined &&
+  (driver === "route" ? entry.id === current || entry.href === current : entry.id === current);
+
+const rowBody = async (entry: RailItemData, index: number, active: boolean): Promise<string | undefined> => {
+  const named = hasItem ? (await Astro.slots.render("item", [entry, index, active])).trim() : "";
+  if (named !== "") return named;
+  const fallback = hasRow ? (await Astro.slots.render("default", [entry, index, active])).trim() : "";
+  return fallback === "" ? undefined : fallback;
+};
+
+const rowsOf = (list: readonly RailItemData[], gi: number): Promise<RowData[]> => {
+  const visible = list
+    .map((entry, key) => ({ entry, key }))
+    .filter(({ entry }) => matchesRow(entry))
+    .map((row, index) => ({ ...row, index }));
+  return Promise.all(
+    visible.map(async (row) => ({
+      ...row,
+      listId: `${slot}-${gi}-${row.key}`,
+      body: await rowBody(row.entry, row.index, isCurrentOf(row.entry)),
+      after: hasAfter && isCurrentOf(row.entry) ? await Astro.slots.render("after", [row.entry, row.index]) : "",
+    })),
+  );
+};
+
+const sections = grouped
+  ? await Promise.all(
+      (groups ?? []).map(async (group, gi) => ({ group, rows: await rowsOf(group.items, gi) })),
+    )
+  : [];
+const shown = sections.filter((section) => section.rows.length > 0);
+const itemRows = grouped ? [] : await rowsOf(items ?? [], 0);
+const noMatchText = labels?.noMatch?.(filter) ?? brandkit_kit_docs_no_match({ query: filter });
+
+---
+
+<RootTag {...rest} aria-label={grouped ? label : undefined} data-slot={slot} data-rail-driver={driver} class={rootClass}>
+  {
+    grouped ? (
+      shown.length > 0 ? (
+        shown.map((section) => (
+          <RailGroup title={section.group.title} badge={section.group.badge}>
+            {section.rows.map((row) => (
+              <RailItem
+                item={row.entry}
+                driver={driver}
+                current={current}
+                index={row.index}
+                numbered={numbered}
+                collapsible={section.group.collapsible ?? true}
+                listId={row.listId}
+                labels={labels}
+                body={row.body}
+                after={hasAfter ? row.after : undefined}
+              />
+            ))}
+          </RailGroup>
+        ))
+      ) : (
+        filter !== "" && <p class="text-sm text-muted-foreground">{noMatchText}</p>
+      )
+    ) : marker ? (
+      <>
+        <span aria-hidden="true" data-rail-marker class={railMarker}></span>
+        <ul class={railList}>
+          {itemRows.map((row) => (
+            <RailItem
+              item={row.entry}
+              driver={driver}
+              current={current}
+              index={row.index}
+              numbered={numbered}
+              collapsible={true}
+              listId={row.listId}
+              labels={labels}
+              body={row.body}
+              after={hasAfter ? row.after : undefined}
+            />
+          ))}
+        </ul>
+      </>
+    ) : (
+      itemRows.map((row) => (
+        <RailItem
+          item={row.entry}
+          driver={driver}
+          current={current}
+          index={row.index}
+          numbered={numbered}
+          collapsible={true}
+          listId={row.listId}
+          labels={labels}
+          body={row.body}
+          after={hasAfter ? row.after : undefined}
+        />
+      ))
+    )
+  }
+  {grouped && marker && <span aria-hidden="true" data-rail-marker class={railMarker}></span>}
+</RootTag>
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { bindRail } from "@hmziqrs/brand-core/rail";
+
+  mountEach<HTMLElement>("[data-rail-driver]", bindRail);
+</script>

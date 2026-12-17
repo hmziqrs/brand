@@ -1,0 +1,21 @@
+---
+import DocsSidebarIsland from "./docs-sidebar.svelte";
+import IndexIsland from "./index.svelte";
+import MarkerIsland from "./marker.svelte";
+import NumberedIsland from "./numbered.svelte";
+import PartsIsland from "./parts.svelte";
+import PostContentsIsland from "./post-contents.svelte";
+import RouteIsland from "./route.svelte";
+import ScrollspyIsland from "./scrollspy.svelte";
+import StaticIsland from "./static.svelte";
+const { demo } = Astro.props;
+---
+{demo === "docs-sidebar" && <DocsSidebarIsland client:visible />}
+{demo === "index" && <IndexIsland client:visible />}
+{demo === "marker" && <MarkerIsland client:visible />}
+{demo === "numbered" && <NumberedIsland client:visible />}
+{demo === "parts" && <PartsIsland client:visible />}
+{demo === "post-contents" && <PostContentsIsland client:visible />}
+{demo === "route" && <RouteIsland client:visible />}
+{demo === "scrollspy" && <ScrollspyIsland client:visible />}
+{demo === "static" && <StaticIsland client:visible />}

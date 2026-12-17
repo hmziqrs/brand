@@ -1,0 +1,89 @@
+---
+import Bullets from "#brand/blocks/site/bullets.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import DataTable from "#brand/components/data-table.astro";
+import Tag from "#brand/components/tag.astro";
+import type { DocsPage } from "@hmziqrs/brand-roster/docs";
+import Preview from "./preview.astro";
+import { componentCopy, demoExists, propTables } from "./catalog.ts";
+
+interface Props {
+  page: DocsPage;
+}
+
+const { page } = Astro.props;
+const tables = propTables(page);
+---
+
+{demoExists(page.slug, "index") && <Preview slug={page.slug} name="index" />}
+
+{
+  page.sections.map((section) => (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id={section.id} title={section.title} lede={section.text} size="md" />
+      {demoExists(page.slug, section.id) && <Preview slug={page.slug} name={section.id} />}
+    </section>
+  ))
+}
+
+{
+  page.recipes.length > 0 && (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id="recipes" title={componentCopy.recipes} size="md" />
+      <DataTable
+        columns={[componentCopy.need, componentCopy.compose]}
+        rows={page.recipes.map((recipe) => [recipe.need, recipe.compose])}
+      />
+    </section>
+  )
+}
+
+{
+  page.replaces.length > 0 && (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id="replaces" title={componentCopy.replaces} size="md" />
+      <div class="flex flex-wrap gap-2">
+        {page.replaces.map((name) => (
+          <Tag>{name}</Tag>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+{
+  tables.length > 0 && (
+    <section class="flex min-w-0 flex-col gap-8">
+      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
+      {tables.map(({ type, rows }) => (
+        <div class="flex min-w-0 flex-col gap-4">
+          <SectionHead as="h3" id={type.toLowerCase()} title={type} size="md" />
+          <DataTable
+            class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_code]:break-all [&_td:nth-child(-n+2)]:text-left [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-left [&_th:nth-child(-n+2)]:[direction:ltr]"
+            accent={0}
+            columns={[componentCopy.prop, componentCopy.type, componentCopy.optional]}
+            rows={rows.map((row) => [row.name, row.type, row.optional ? componentCopy.yes : componentCopy.no])}
+          />
+        </div>
+      ))}
+    </section>
+  )
+}
+
+{
+  page.invariants.length > 0 && (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id="invariants" title={componentCopy.invariants} size="md" />
+      <Bullets items={[...page.invariants]} />
+    </section>
+  )
+}
+
+{
+  page.doNot.length > 0 && (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id="do-not" title={componentCopy.doNot} size="md" />
+      <Bullets items={[...page.doNot]} />
+    </section>
+  )
+}

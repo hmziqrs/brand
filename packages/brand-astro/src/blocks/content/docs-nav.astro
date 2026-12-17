@@ -1,45 +1,30 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import { cn } from "#brand/brand-utils.ts";
-import RailNav from "#brand/components/rail-nav.astro";
+import Rail from "#brand/components/rail.astro";
 import type { DocsNavProps } from "@hmziqrs/brand-core/props";
+import type { Root } from "#brand/types.ts";
 import { brandkit_kit_docs_nav } from "$paraglide/messages/brandkit_kit_docs_nav.js";
 import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
 
-interface Props extends DocsNavProps, Omit<HTMLAttributes<"div">, keyof DocsNavProps | "class"> {
-  class?: string;
-}
+type Props = Root<"nav", DocsNavProps> & { class?: string };
 
 const { menu, current, go, query = "", labels, class: className, ...rest } = Astro.props;
 const label = labels?.label ?? brandkit_kit_docs_nav();
-const noMatch = labels?.noMatch ?? ((q: string) => brandkit_kit_docs_no_match({ query: q }));
-const q = query.trim().toLowerCase();
-const groups = menu.map((g) => ({ ...g, pages: g.pages.filter((p) => !q || p.title.toLowerCase().includes(q)) })).filter((g) => g.pages.length > 0);
+const noMatch = labels?.noMatch ?? ((value: string) => brandkit_kit_docs_no_match({ query: value }));
+const groups = menu.map((group) => ({
+  title: group.group ?? undefined,
+  items: group.pages.map((p) => ({
+    id: p.key ?? p.href ?? "",
+    label: p.title,
+    href: p.key ? go(p.key) : p.href,
+    external: !p.key,
+    itemAttrs: { "data-docs-page": "" },
+    linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+  })),
+}));
 ---
 
-<nav {...rest} data-slot="docs-menu" aria-label={label} class={cn("flex flex-col gap-6 text-sm", className)}>
-  {
-    groups.map((g) => (
-      <div data-docs-group class="flex flex-col gap-2">
-        {g.group && <h2 class="text-xs font-medium text-muted-foreground">{g.group}</h2>}
-        <RailNav
-          items={g.pages.map((p) => ({
-            id: p.key ?? p.href ?? "",
-            label: p.title,
-            href: p.key ? go(p.key) : p.href,
-            external: !p.key,
-            itemAttrs: { "data-docs-page": "" },
-            linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
-          }))}
-          current={current}
-          kind="page"
-        >
-          <Fragment slot="after">
-            <slot name="inside" />
-          </Fragment>
-        </RailNav>
-      </div>
-    ))
-  }
-  {groups.length === 0 && <p class="text-sm text-muted-foreground">{noMatch(query)}</p>}
-</nav>
+<Rail {...rest} groups={groups} driver="route" filter={query} current={current} label={label} data-slot="docs-menu" labels={{ noMatch }} class={className}>
+  <Fragment slot="after">
+    <slot name="inside" />
+  </Fragment>
+</Rail>

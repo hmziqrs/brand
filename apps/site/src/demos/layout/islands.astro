@@ -1,0 +1,5 @@
+---
+import IndexIsland from "./index.svelte";
+const { demo } = Astro.props;
+---
+{demo === "index" && <IndexIsland client:visible />}

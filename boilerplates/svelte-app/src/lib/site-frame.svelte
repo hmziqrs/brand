@@ -70,10 +70,6 @@
 	<LocaleSwitcher path={fullPath} locales={pageLocales} />
 {/snippet}
 
-{#snippet headContent()}
-	<LocalizedHead path={page.url.pathname} locales={pageLocales} />
-{/snippet}
-
 {#snippet footerContent()}
 	<HeatFooter
 		site={site.wordmark}
@@ -87,6 +83,8 @@
 		legal={site.legal}
 	/>
 {/snippet}
+
+<LocalizedHead path={page.url.pathname} locales={pageLocales} />
 
 <SiteLayout
 	head={head ?? { canonical: false, theme: false, pathname: page.url.pathname }}
@@ -105,7 +103,6 @@
 		href: localizeHref('/'),
 	}}
 	footer={false}
-	{headContent}
 	nav-end={navEnd}
 	{footerContent}
 >

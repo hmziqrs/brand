@@ -1,13 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { ArrowUpRight, ChevronDown } from "@lucide/astro";
 import type { DocsMenuLink } from "@hmziqrs/brand-core/docs-reference";
-import type { DocsSidebarProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/brand-utils.ts";
-import Tag from "#brand/components/tag.astro";
-import { brandkit_kit_contact_opens_new_tab } from "$paraglide/messages/brandkit_kit_contact_opens_new_tab.js";
-import { brandkit_kit_docs_collapse_group } from "$paraglide/messages/brandkit_kit_docs_collapse_group.js";
-import { brandkit_kit_docs_expand_group } from "$paraglide/messages/brandkit_kit_docs_expand_group.js";
+import type { DocsSidebarProps, RailGroupData, RailItemData } from "@hmziqrs/brand-core/props";
+import Rail from "#brand/components/rail.astro";
 import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
 
 interface Props extends DocsSidebarProps, Omit<HTMLAttributes<"nav">, keyof DocsSidebarProps | "class"> {
@@ -27,192 +22,31 @@ const {
 } = Astro.props as Props;
 
 const labelText = labels?.label ?? brandkit_kit_docs_menu();
-const externalText = labels?.external ?? brandkit_kit_contact_opens_new_tab();
-const expandText = (name: string) => labels?.expandGroup?.(name) ?? brandkit_kit_docs_expand_group({ name });
-const collapseText = (name: string) => labels?.collapseGroup?.(name) ?? brandkit_kit_docs_collapse_group({ name });
-const linkKey = (link: DocsMenuLink) => link.key ?? link.slug ?? link.href ?? link.title;
-const containsCurrent = (link: DocsMenuLink): boolean =>
-  link.slug === currentSlug || (link.children?.some(containsCurrent) ?? false);
-const linkHref = (link: DocsMenuLink) => (link.slug ? hrefForSlug(link.slug) : link.href);
-const itemClass = (link: DocsMenuLink) =>
-  cn(
-    "-ms-px flex items-center gap-3 border-s border-transparent py-2 ps-4 text-muted-foreground no-underline transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current]:border-primary aria-[current]:text-foreground motion-reduce:transition-none min-w-0 flex-1 text-start",
-    containsCurrent(link) && "text-foreground",
-  );
-const toggleClass =
-  "group/toggle inline-flex size-6 shrink-0 items-center justify-center rounded-control text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none";
-const chevronClass = "lucide size-4 shrink-0 group-aria-expanded/toggle:rotate-180";
-
-const rowOf = (link: DocsMenuLink, id: string, nestable: boolean) => ({
-  link,
-  id,
-  key: linkKey(link),
-  active: link.slug === currentSlug,
+const toItem = (link: DocsMenuLink): RailItemData => ({
+  id: link.slug ?? link.key ?? link.href ?? link.title,
+  label: link.title,
+  href: link.slug ? hrefForSlug(link.slug) : link.href,
   external: !link.slug && Boolean(link.href),
-  href: linkHref(link),
-  nested: nestable && Boolean(link.children?.length),
-  open: containsCurrent(link),
+  badge: link.badge,
+  children: link.children?.map(toItem),
 });
-const groups = menu.map((group, gi) => ({
-  group,
-  rows: group.pages.map((link, pi) => {
-    const row = rowOf(link, "docs-nav-" + gi + "-" + pi, true);
-    return {
-      ...row,
-      children: row.nested ? (link.children ?? []).map((child, ci) => rowOf(child, row.id + "-" + ci, false)) : [],
-    };
-  }),
+const groups: RailGroupData[] = menu.map((group) => ({
+  title: group.group ?? undefined,
+  badge: group.badge,
+  collapsible: true,
+  items: group.pages.map(toItem),
 }));
 ---
 
-<nav {...rest} aria-label={labelText} data-slot="docs-sidebar" data-pagefind-ignore class={cn("relative flex flex-col gap-6 text-sm", className)}>
-  {
-    groups.map(({ group, rows }) => (
-      <div data-docs-group class="flex flex-col gap-2">
-        {!!group.group && (
-          <h2 class="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <span class="truncate">{group.group}</span>
-            {!!group.badge && <Tag>{group.badge}</Tag>}
-          </h2>
-        )}
-        <ul class="flex flex-col border-s">
-          {rows.map((row) => (
-            <li>
-              <div class="flex items-center gap-2">
-                {row.href ? (
-                  <>
-                    <a
-                      href={row.href}
-                      aria-current={row.active ? "page" : undefined}
-                      target={row.external ? "_blank" : undefined}
-                      rel={row.external ? "noopener noreferrer" : undefined}
-                      class={itemClass(row.link)}
-                    >
-                      <span class="truncate">{row.link.title}</span>
-                      {!!row.link.badge && <Tag>{row.link.badge}</Tag>}
-                      {row.external && (
-                        <>
-                          <ArrowUpRight class="lucide size-4 shrink-0 opacity-70" aria-hidden="true" />
-                          <span class="sr-only">{externalText}</span>
-                        </>
-                      )}
-                    </a>
-                    {row.nested && (
-                      <button
-                        type="button"
-                        data-docs-toggle
-                        aria-expanded={row.open ? "true" : "false"}
-                        aria-controls={row.id}
-                        aria-label={(row.open ? collapseText : expandText)(row.link.title)}
-                        data-expand-label={expandText(row.link.title)}
-                        data-collapse-label={collapseText(row.link.title)}
-                        class={toggleClass}
-                      >
-                        <ChevronDown class={chevronClass} aria-hidden="true" />
-                      </button>
-                    )}
-                  </>
-                ) : row.nested ? (
-                  <button
-                    type="button"
-                    data-docs-toggle
-                    aria-expanded={row.open ? "true" : "false"}
-                    aria-controls={row.id}
-                    class={cn("group/toggle", itemClass(row.link))}
-                  >
-                    <span class="truncate">{row.link.title}</span>
-                    {!!row.link.badge && <Tag>{row.link.badge}</Tag>}
-                    <ChevronDown class={cn(chevronClass, "ms-auto")} aria-hidden="true" />
-                  </button>
-                ) : (
-                  <span class={itemClass(row.link)}>
-                    <span class="truncate">{row.link.title}</span>
-                    {!!row.link.badge && <Tag>{row.link.badge}</Tag>}
-                  </span>
-                )}
-              </div>
-              {row.nested && (
-                <ul id={row.id} hidden={!row.open} class="ms-4 flex flex-col border-s">
-                  {row.children.map((child) => (
-                    <li>
-                      <div class="flex items-center gap-2">
-                        {child.href ? (
-                          <a
-                            href={child.href}
-                            aria-current={child.active ? "page" : undefined}
-                            target={child.external ? "_blank" : undefined}
-                            rel={child.external ? "noopener noreferrer" : undefined}
-                            class={itemClass(child.link)}
-                          >
-                            <span class="truncate">{child.link.title}</span>
-                            {!!child.link.badge && <Tag>{child.link.badge}</Tag>}
-                            {child.external && (
-                              <>
-                                <ArrowUpRight class="lucide size-4 shrink-0 opacity-70" aria-hidden="true" />
-                                <span class="sr-only">{externalText}</span>
-                              </>
-                            )}
-                          </a>
-                        ) : (
-                          <span class={itemClass(child.link)}>
-                            <span class="truncate">{child.link.title}</span>
-                            {!!child.link.badge && <Tag>{child.link.badge}</Tag>}
-                          </span>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))
-  }
-  <span aria-hidden="true" data-docs-marker class="pointer-events-none absolute top-0 start-0 w-px bg-primary opacity-0 data-placed:opacity-100 data-glide:transition-[transform,height,opacity] data-glide:duration-300 data-glide:ease-out motion-reduce:transition-none"></span>
-</nav>
-
-<script>
-  import { mountEach } from "@hmziqrs/brand-core/page";
-
-  mountEach<HTMLElement>("[data-slot='docs-sidebar']", (nav) => {
-    const marker = nav.querySelector<HTMLElement>("[data-docs-marker]");
-    const place = () => {
-      const link = nav.querySelector<HTMLElement>('a[aria-current="page"]');
-      if (!marker) return;
-      if (!link?.offsetParent) {
-        delete marker.dataset.placed;
-        return;
-      }
-      const box = nav.getBoundingClientRect();
-      const at = link.getBoundingClientRect();
-      const x = getComputedStyle(nav).direction === "rtl" ? at.right - box.right : at.left - box.left;
-      marker.style.transform = "translate(" + x + "px, " + (at.top - box.top) + "px)";
-      marker.style.height = at.height + "px";
-      marker.dataset.placed = "";
-    };
-    const toggle = (event: Event) => {
-      const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-docs-toggle]");
-      const list = button && document.getElementById(button.getAttribute("aria-controls") ?? "");
-      if (!button || !list) return;
-      const open = button.getAttribute("aria-expanded") !== "true";
-      button.setAttribute("aria-expanded", String(open));
-      const label = open ? button.dataset.collapseLabel : button.dataset.expandLabel;
-      if (label) button.setAttribute("aria-label", label);
-      list.hidden = !open;
-    };
-    const watch = new ResizeObserver(place);
-    watch.observe(nav);
-    nav.addEventListener("click", toggle);
-    const frame = requestAnimationFrame(() => {
-      if (marker) marker.dataset.glide = "";
-    });
-    nav.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
-    return () => {
-      watch.disconnect();
-      cancelAnimationFrame(frame);
-      nav.removeEventListener("click", toggle);
-    };
-  });
-</script>
+<Rail
+  groups={groups}
+  driver="route"
+  marker
+  current={currentSlug}
+  label={labelText}
+  data-slot="docs-sidebar"
+  data-pagefind-ignore
+  class={className}
+  {...rest}
+  labels={labels}
+/>

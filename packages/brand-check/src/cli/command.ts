@@ -4,3 +4,9 @@ export interface Command {
   usage: string;
   run(argv: string[], cwd: string): Promise<number>;
 }
+
+export function usageError(error: unknown, usage: string): number {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(`${message}\n\n${usage}`);
+  return 2;
+}

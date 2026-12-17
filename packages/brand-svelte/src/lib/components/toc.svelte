@@ -1,5 +1,5 @@
 <script lang="ts">
-	import RailNav from "./rail-nav.svelte";
+	import Rail from "./rail.svelte";
 	import type { TocProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -11,4 +11,4 @@
 	}: TocProps & { class?: string } = $props();
 </script>
 
-<RailNav {items} {current} {numbered} data-slot="toc" class={className} {...rest}/>
+<Rail {...rest} {items} {current} {numbered} driver="scrollspy" data-slot="toc" class={className} />

@@ -1,0 +1,10 @@
+---
+import Segmented from "#brand/components/segmented.astro";
+
+const options = [
+  { value: "list", label: "List" },
+  { value: "grid", label: "Grid" },
+];
+---
+
+<Segmented label="Layout" options={options} value="list" />

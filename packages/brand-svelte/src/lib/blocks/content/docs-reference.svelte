@@ -11,7 +11,7 @@
 	import DocsSearch from "./docs-search.svelte";
 	import DocsTitle from "./docs-title.svelte";
 	import PostContents from "./post-contents.svelte";
-	import DocsNav from "./docs-nav.svelte";
+	import Rail from "$brand/components/rail.svelte";
 	import DocsBlocks from "./docs-blocks.svelte";
 	import DocsPager from "./docs-pager.svelte";
 	import { docsFollow, docsForLocale, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
@@ -19,6 +19,8 @@
 	import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 	import { brandkit_kit_docs_pages } from "$paraglide/messages/brandkit_kit_docs_pages.js";
 	import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
+	import { brandkit_kit_docs_nav } from "$paraglide/messages/brandkit_kit_docs_nav.js";
+	import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
 	import { brandkit_kit_docs_edit } from "$paraglide/messages/brandkit_kit_docs_edit.js";
 	import { brandkit_kit_docs_github } from "$paraglide/messages/brandkit_kit_docs_github.js";
 	import { brandkit_kit_docs_updated } from "$paraglide/messages/brandkit_kit_docs_updated.js";
@@ -56,6 +58,21 @@
 		}),
 	);
 	const menu = $derived(view.menu.map((group) => ({ ...group, pages: group.pages.map((item) => ({ ...item, key: item.key ?? item.slug })) })));
+	const navLabel = $derived(labels?.nav?.label ?? brandkit_kit_docs_nav());
+	const navNoMatch = (value: string) => (labels?.nav?.noMatch ? labels.nav.noMatch(value) : brandkit_kit_docs_no_match({ query: value }));
+	const navGroups = $derived(
+		menu.map((group) => ({
+			title: group.group ?? undefined,
+			items: group.pages.map((p) => ({
+				id: p.key ?? p.href ?? "",
+				label: p.title,
+				href: p.key ? link.go(p.key) : p.href,
+				external: !p.key,
+				itemAttrs: { "data-docs-page": "" },
+				linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+			})),
+		})),
+	);
 
 	async function show(next: string, anchor?: string) {
 		if (!pages.some((page) => pageId(page) === next)) return;
@@ -67,7 +84,7 @@
 	}
 </script>
 
-<div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} {@attach delegateClicks((e) => docsFollow(e, here, show))} style:--docs-top="{offset + 24}px" class={className} {...rest}>
+<div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} data-no-match={navNoMatch("{query}")} {@attach delegateClicks((e) => docsFollow(e, here, show))} style:--docs-top="{offset + 24}px" class={className} {...rest}>
 	<Container size="wide">
 		<div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
 			<nav aria-label={pagesLabel}>
@@ -82,7 +99,7 @@
 				</button>
 				<div class={cn("flex-col gap-6 max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]", !open && "max-md:hidden")}>
 					<DocsSearch bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
-					<DocsNav menu={menu} current={key} go={link.go} {query} labels={labels?.nav} />
+					<Rail groups={navGroups} driver="route" filter={query} current={key} label={navLabel} data-slot="docs-menu" labels={{ noMatch: navNoMatch }} />
 				</div>
 			</nav>
 

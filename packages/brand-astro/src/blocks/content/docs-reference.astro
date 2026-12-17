@@ -7,7 +7,7 @@ import DocsSearch from "./docs-search.astro";
 import DocsTitle from "./docs-title.astro";
 import DocsPager from "./docs-pager.astro";
 import PostContents from "./post-contents.astro";
-import DocsNav from "./docs-nav.astro";
+import Rail from "#brand/components/rail.astro";
 import DocsBlocks from "./docs-blocks.astro";
 import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
@@ -16,6 +16,8 @@ import type { DocsMenuLink, DocsPageData, DocsSiteData } from "@hmziqrs/brand-co
 import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 import { brandkit_kit_docs_pages } from "$paraglide/messages/brandkit_kit_docs_pages.js";
 import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
+import { brandkit_kit_docs_nav } from "$paraglide/messages/brandkit_kit_docs_nav.js";
+import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
 import { brandkit_kit_docs_edit } from "$paraglide/messages/brandkit_kit_docs_edit.js";
 import { brandkit_kit_docs_github } from "$paraglide/messages/brandkit_kit_docs_github.js";
 import { brandkit_kit_docs_updated } from "$paraglide/messages/brandkit_kit_docs_updated.js";
@@ -48,9 +50,22 @@ const view: DocsSiteData = {
 };
 const startId = pages.find((page) => page.key === site.start || page.slug === site.start || page.translationKey === site.start)?.key ?? site.start;
 const link = docsLinker(view, here, prefix);
+const navLabel = labels?.nav?.label ?? brandkit_kit_docs_nav();
+const navNoMatch = labels?.nav?.noMatch ?? ((value: string) => brandkit_kit_docs_no_match({ query: value }));
+const navGroups = view.menu.map((group) => ({
+  title: group.group ?? undefined,
+  items: group.pages.map((p) => ({
+    id: p.key ?? p.href ?? "",
+    label: p.title,
+    href: p.key ? link.go(p.key) : p.href,
+    external: !p.key,
+    itemAttrs: { "data-docs-page": "" },
+    linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+  })),
+}));
 ---
 
-<div data-slot="docs-reference" data-here={here} data-offset={offset} data-start={startId} style={`--docs-top:${offset + 24}px`} class={className} {...rest}>
+<div data-slot="docs-reference" data-here={here} data-offset={offset} data-start={startId} data-no-match={navNoMatch("{query}")} style={`--docs-top:${offset + 24}px`} class={className} {...rest}>
   <Container size="wide">
     <div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
       <nav aria-label={pagesLabel}>
@@ -65,7 +80,7 @@ const link = docsLinker(view, here, prefix);
         </button>
         <div data-docs-side class="flex-col gap-6 max-md:hidden max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]">
           <DocsSearch class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
-          <DocsNav menu={view.menu} current={startId} go={(key) => link.go(key)} labels={labels?.nav} />
+          <Rail groups={navGroups} driver="route" current={startId} label={navLabel} data-slot="docs-menu" labels={{ noMatch: navNoMatch }} />
         </div>
       </nav>
 
@@ -129,6 +144,7 @@ const link = docsLinker(view, here, prefix);
 
 <script>
   import { docsFollow, docsJump } from "@hmziqrs/brand-core/docs-reference";
+  import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='docs-reference']", (root) => {
@@ -162,7 +178,33 @@ const link = docsLinker(view, here, prefix);
       }
       docsFollow(event, here, show);
     };
+    const menu = root.querySelector<HTMLElement>("[data-slot='docs-menu']");
+    const search = root.querySelector<HTMLInputElement>("[data-docs-search-input]");
+    const empty = document.createElement("p");
+    empty.className = "text-sm text-muted-foreground";
+    empty.hidden = true;
+    menu?.append(empty);
+    const filterMenu = () => {
+      if (!menu || !search) return;
+      const query = search.value;
+      const locale = search.closest<HTMLElement>("[data-docs-search-panel]")?.dataset.locale;
+      for (const row of menu.querySelectorAll<HTMLElement>("[data-rail-item]")) {
+        row.hidden = !matchesSearch(row.querySelector("[data-rail-label]")?.textContent ?? "", query, locale);
+      }
+      let shown = 0;
+      for (const group of menu.querySelectorAll<HTMLElement>("[data-rail-group]")) {
+        const any = group.querySelector("[data-rail-item]:not([hidden])") !== null;
+        group.hidden = !any;
+        if (any) shown++;
+      }
+      empty.hidden = query === "" || shown > 0;
+      empty.textContent = (root.dataset.noMatch ?? "").replace("{query}", () => query);
+    };
+    search?.addEventListener("input", filterMenu);
     root.addEventListener("click", onClick);
-    return () => root.removeEventListener("click", onClick);
+    return () => {
+      root.removeEventListener("click", onClick);
+      search?.removeEventListener("input", filterMenu);
+    };
   });
 </script>

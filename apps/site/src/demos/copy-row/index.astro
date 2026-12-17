@@ -1,0 +1,12 @@
+---
+import LinkBar from "#brand/blocks/site/link-bar.astro";
+import CommandBar from "#brand/components/command-bar.astro";
+
+const install = "bun add @hmziqrs/brand-svelte";
+const share = "https://brand.hmziq.rs/docs/components/copy-row/";
+---
+
+<div class="flex min-w-0 flex-col items-start gap-4">
+  <CommandBar command={install} />
+  <LinkBar url={share} />
+</div>

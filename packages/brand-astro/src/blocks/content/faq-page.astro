@@ -23,7 +23,7 @@ import EmptyNote from "#brand/blocks/site/empty-note.astro";
 import Questions from "#brand/components/questions.astro";
 import Question from "#brand/components/question.astro";
 import CtaPanel from "#brand/blocks/content/cta-panel.astro";
-import RailNav from "#brand/components/rail-nav.astro";
+import Rail from "#brand/components/rail.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import RichText from "./rich-text.astro";
 import RichBlocks from "./rich-blocks.astro";
@@ -65,7 +65,7 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
     <div class="grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] xl:gap-16">
       <aside aria-label={topicsLabel} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-sm lg:block">
         <p class={cn("mb-3", recipes.type.label)}>{topicsLabel}</p>
-        <RailNav items={topics.map((t) => ({ id: t.id, label: t.topic }))} current={topics[0]?.id} data-slot="faq-topics" />
+        <Rail items={topics.map((t) => ({ id: t.id, label: t.topic }))} driver="scrollspy" data-slot="faq-topics" />
       </aside>
 
       <div class="flex min-w-0 flex-col gap-16">
@@ -105,27 +105,9 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
 </div>
 
 <script>
-  import { scrollSpy } from "@hmziqrs/brand-core/scroll-spy";
   import { inPage } from "@hmziqrs/brand-core/rich-blocks";
   import { faqNeedle } from "@hmziqrs/brand-core/faq-search";
   import { mountEach } from "@hmziqrs/brand-core/page";
-
-  const stop = new WeakMap<HTMLElement, () => void>();
-
-  function spy(root: HTMLElement) {
-    stop.get(root)?.();
-    const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-slot='faq-topics'] a")].filter((a) => !a.closest("li")?.hidden);
-    const ids = links.map((a) => decodeURIComponent(a.hash.slice(1)));
-    const mark = (id: string) => {
-      for (const a of links) {
-        if (decodeURIComponent(a.hash.slice(1)) === id) a.setAttribute("aria-current", "location");
-        else a.removeAttribute("aria-current");
-      }
-    };
-    for (const a of root.querySelectorAll("[data-slot='faq-topics'] a")) a.removeAttribute("aria-current");
-    if (ids.length) mark(ids[0]);
-    stop.set(root, scrollSpy(ids, mark));
-  }
 
   function filterQuestion(question: HTMLElement, needle: string): boolean {
     const hit = !needle || (question.dataset.words ?? "").includes(needle);
@@ -158,12 +140,10 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
     if (empty) empty.hidden = shown > 0;
     const echo = root.querySelector("[data-faq-query]");
     if (echo) echo.textContent = query.trim();
-    spy(root);
   }
 
   mountEach<HTMLElement>("[data-slot='faq-page']", (root) => {
     const top = Number(root.dataset.top ?? 0);
-    spy(root);
     const onInput = (event: Event) => {
       const field = (event.target as HTMLElement).closest<HTMLInputElement>("input[type='search']");
       if (field) narrow(root, field.value);
@@ -174,8 +154,6 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
     return () => {
       root.removeEventListener("input", onInput);
       root.removeEventListener("click", onClick);
-      stop.get(root)?.();
-      stop.delete(root);
     };
   });
 </script>

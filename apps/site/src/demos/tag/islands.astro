@@ -1,0 +1,11 @@
+---
+import BadgeIsland from "./badge.svelte";
+import IndexIsland from "./index.svelte";
+import KindTagIsland from "./kind-tag.svelte";
+import TagIsland from "./tag.svelte";
+const { demo } = Astro.props;
+---
+{demo === "badge" && <BadgeIsland client:visible />}
+{demo === "index" && <IndexIsland client:visible />}
+{demo === "kind-tag" && <KindTagIsland client:visible />}
+{demo === "tag" && <TagIsland client:visible />}

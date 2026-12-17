@@ -1,0 +1,15 @@
+---
+import CommandIsland from "./command.svelte";
+import CommandBarIsland from "./command-bar.svelte";
+import CommandBoxIsland from "./command-box.svelte";
+import CopyButtonIsland from "./copy-button.svelte";
+import IndexIsland from "./index.svelte";
+import LinkBarIsland from "./link-bar.svelte";
+const { demo } = Astro.props;
+---
+{demo === "command" && <CommandIsland client:visible />}
+{demo === "command-bar" && <CommandBarIsland client:visible />}
+{demo === "command-box" && <CommandBoxIsland client:visible />}
+{demo === "copy-button" && <CopyButtonIsland client:visible />}
+{demo === "index" && <IndexIsland client:visible />}
+{demo === "link-bar" && <LinkBarIsland client:visible />}

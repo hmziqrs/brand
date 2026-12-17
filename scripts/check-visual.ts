@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-type Fixture = { props?: Record<string, unknown>; skip?: string; visual?: false };
+type Fixture = { props?: Record<string, unknown>; skip?: string; visual?: false; expect?: string[] };
 type Theme = "dark" | "light";
 type Box = { x: number; y: number; width: number; height: number };
 type Shot = { image: PNG; boxes: Record<string, Box> };
@@ -27,20 +27,29 @@ if (!Number.isFinite(parsedRatio) || parsedRatio < 0)
 const MAX_RATIO = parsedRatio;
 
 const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+const baseOf = (key: string): string => key.replace(/#.*$/, "");
 
-const names = process.argv.slice(2).map((arg) => {
-  const entry = Object.entries(fixtures).find(([key]) => key.toLowerCase() === arg.toLowerCase());
-  if (!entry) {
-    console.error(`No fixture "${arg}" in packages/brand-roster/markup-fixtures.json.`);
-    process.exit(1);
-  }
-  const [name, fixture] = entry;
-  if (fixture.skip) {
-    console.error(`${name} is skipped in packages/brand-roster/markup-fixtures.json: ${fixture.skip}`);
-    process.exit(1);
-  }
-  return name;
-});
+const names = [
+  ...new Set(
+    process.argv.slice(2).flatMap((arg) => {
+      const wanted = arg.toLowerCase();
+      const hits = Object.entries(fixtures).filter(
+        ([key]) => key.toLowerCase() === wanted || baseOf(key).toLowerCase() === wanted,
+      );
+      if (hits.length === 0) {
+        console.error(`No fixture "${arg}" in packages/brand-roster/markup-fixtures.json.`);
+        process.exit(1);
+      }
+      const live = hits.filter(([, fixture]) => !fixture.skip).map(([key]) => key);
+      if (live.length === 0) {
+        const reasons = hits.map(([key, fixture]) => `${key}: ${fixture.skip}`).join("; ");
+        console.error(`${arg} is skipped in packages/brand-roster/markup-fixtures.json: ${reasons}`);
+        process.exit(1);
+      }
+      return live;
+    }),
+  ),
+];
 const subjects = names.length
   ? names
   : Object.entries(fixtures)
@@ -239,7 +248,7 @@ function compareTheme(
 }
 
 async function check(name: string): Promise<void> {
-  const dir = join(OUT, kebab(name));
+  const dir = join(OUT, kebab(name).replace("#", "-"));
   mkdirSync(dir, { recursive: true });
   const cells: string[] = [];
   const lines: string[] = [];

@@ -52,25 +52,68 @@
       "additionalProperties": false,
       "allOf": [
         {
-          "if": { "properties": { "pending": { "const": "svelte" } }, "required": ["pending"] },
+          "if": {
+            "properties": {
+              "role": {
+                "const": "deprecated"
+              }
+            },
+            "required": ["role"]
+          },
+          "then": {
+            "required": ["replacedBy"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pending": {
+                "const": "svelte"
+              }
+            },
+            "required": ["pending"]
+          },
           "then": {
             "required": ["astroFile"],
             "properties": {
-              "svelte": { "$ref": "#/$defs/notYet" },
-              "svelteFile": { "$ref": "#/$defs/notYet" },
-              "svelteItem": { "$ref": "#/$defs/notYet" },
-              "astroFile": { "$ref": "#/$defs/astroFile" }
+              "svelte": {
+                "$ref": "#/$defs/notYet"
+              },
+              "svelteFile": {
+                "$ref": "#/$defs/notYet"
+              },
+              "svelteItem": {
+                "$ref": "#/$defs/notYet"
+              },
+              "astroFile": {
+                "$ref": "#/$defs/astroFile"
+              }
             }
           }
         },
         {
-          "if": { "properties": { "pending": { "const": "astro" } }, "required": ["pending"] },
+          "if": {
+            "properties": {
+              "pending": {
+                "const": "astro"
+              }
+            },
+            "required": ["pending"]
+          },
           "then": {
             "properties": {
-              "astro": { "$ref": "#/$defs/notYet" },
-              "astroFile": { "$ref": "#/$defs/notYet" },
-              "astroItem": { "$ref": "#/$defs/notYet" },
-              "svelteFile": { "$ref": "#/$defs/svelteFile" }
+              "astro": {
+                "$ref": "#/$defs/notYet"
+              },
+              "astroFile": {
+                "$ref": "#/$defs/notYet"
+              },
+              "astroItem": {
+                "$ref": "#/$defs/notYet"
+              },
+              "svelteFile": {
+                "$ref": "#/$defs/svelteFile"
+              }
             }
           }
         }
@@ -267,23 +310,61 @@
         },
         "svelte": {
           "description": "The story id that shows the piece in the Svelte kit's Storybook, or null when it has no story of its own.",
-          "anyOf": [{ "$ref": "#/$defs/storyId" }, { "type": "null" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/storyId"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "astro": {
           "description": "The piece's anchor in the astro-app /kit gallery.",
-          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "svelteFile": {
           "description": "The piece's file in the Svelte kit, or \"not yet\" while its plan is still in progress (the piece doesn't exist at all yet).",
-          "anyOf": [{ "$ref": "#/$defs/svelteFile" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/svelteFile"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "svelteItem": {
           "description": "The piece's registry item name in the Svelte registry.",
-          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "astroItem": {
           "description": "The piece's registry item name in the Astro registry.",
-          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "pending": {
           "description": "The kit this piece doesn't exist in yet. check:parity and registry:generate skip that kit's side and count it. A piece pending in Svelte sets astroFile and lists \"not yet\" for every Svelte field.",
@@ -291,7 +372,14 @@
         },
         "astroFile": {
           "description": "The piece's file in the Astro kit, when it isn't svelteFile with .astro for .svelte.",
-          "anyOf": [{ "$ref": "#/$defs/astroFile" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/astroFile"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "decision": {
           "description": "Why this piece stays in one kit on purpose.",
@@ -306,6 +394,24 @@
           "description": "The shared props type in @hmziqrs/brand-core/props both twins use. Required for every piece in both kits except stock ui (ui/ with starwind/).",
           "type": "string",
           "pattern": "^[A-Z][A-Za-z0-9]*Props$"
+        },
+        "role": {
+          "description": "Which kind of entry the piece is: a primitive, a part of one, a recipe, a block, a template, internal, or deprecated.",
+          "enum": ["primitive", "part", "recipe", "block", "template", "internal", "deprecated"]
+        },
+        "family": {
+          "description": "The family of kit pieces the piece belongs to; one of the ids in families.json.",
+          "enum": ["rail", "reading-shell"]
+        },
+        "docs": {
+          "description": "The docs page or block section that explains the piece, such as /docs/components/rail/#scrollspy.",
+          "type": "string",
+          "pattern": "^/(docs|blocks)/[a-z0-9/-]*(#[a-z0-9-]+)?$"
+        },
+        "replacedBy": {
+          "description": "The piece or usage that replaces a deprecated piece, such as Rail driver=scrollspy.",
+          "type": "string",
+          "minLength": 1
         }
       }
     }

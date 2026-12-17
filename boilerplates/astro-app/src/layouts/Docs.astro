@@ -1,4 +1,5 @@
 ---
+import "../styles/app.css";
 import DocsLayout from "#brand/blocks/content/docs-layout.astro";
 import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
@@ -43,18 +44,19 @@ const footerColumns = site.footer.columns.map((col) => ({
     legal={`${site.legal} ${footerCopy.license}`}
     aside={footerCopy.aside}
   />
-  <script slot="after">
-    import { logAnalyticsEvent } from "@hmziqrs/brand-core/firebase-analytics";
-
-    window.addEventListener("docs-search", (event) => {
-      const detail = event instanceof CustomEvent ? event.detail : undefined;
-      logAnalyticsEvent("search", {
-        surface: "docs",
-        query_length: Math.min(200, detail?.query?.length ?? 0),
-        result_count: detail?.results ?? 0,
-        locale: detail?.locale,
-      });
-    });
-  </script>
   <slot />
 </DocsLayout>
+
+<script>
+  import { logAnalyticsEvent } from "@hmziqrs/brand-core/firebase-analytics";
+
+  window.addEventListener("docs-search", (event) => {
+    const detail = event instanceof CustomEvent ? event.detail : undefined;
+    logAnalyticsEvent("search", {
+      surface: "docs",
+      query_length: Math.min(200, detail?.query?.length ?? 0),
+      result_count: detail?.results ?? 0,
+      locale: detail?.locale,
+    });
+  });
+</script>

@@ -1,5 +1,5 @@
 {
-  "$comment": "Props each piece renders with in check:markup and check:visual. Keys are roster names from packages/brand-roster/pieces.json; both kits render the same props. `slots` holds HTML for the default slot (Svelte children) and named slots (Svelte snippets); `functions` holds JavaScript sources for function props. `visual: false` leaves a piece that renders only into <head> out of check:visual. Every piece with a shared props type needs an entry.",
+  "$comment": "Props each piece renders with in check:markup and check:visual. Keys are roster names from packages/brand-roster/pieces.json. Use `Name#variant` for another fixture of the same piece; the piece is looked up by the part before `#`. Both kits render the same props. `expect` lists strings that must appear verbatim in both kits' raw rendered HTML. `slots` holds HTML for the default slot (Svelte children) and named slots (Svelte snippets); `functions` holds JavaScript sources for function props. `visual: false` leaves a piece that renders only into <head> out of check:visual. Every piece with a shared props type needs an entry.",
   "fixtures": {
     "Wordmark": {
       "props": {
@@ -55,6 +55,14 @@
         "marker": true,
         "href": "/changelog"
       }
+    },
+    "Tag#slot": {
+      "props": {
+        "data-slot": "custom-tag",
+        "tone": "green",
+        "marker": true
+      },
+      "expect": ["data-slot=\"custom-tag\""]
     },
     "IconTile": {
       "props": {
@@ -671,6 +679,106 @@
         ],
         "variant": "inline"
       }
+    },
+    "PostContents#inline": {
+      "props": {
+        "items": [
+          {
+            "id": "what-changed",
+            "label": "What changed"
+          },
+          {
+            "id": "what-is-next",
+            "label": "What is next"
+          },
+          {
+            "id": "credits",
+            "label": "Credits"
+          }
+        ],
+        "variant": "inline"
+      },
+      "expect": ["data-slot=\"toc\""]
+    },
+    "PostContents#float": {
+      "props": {
+        "items": [
+          {
+            "id": "what-changed",
+            "label": "What changed"
+          },
+          {
+            "id": "what-is-next",
+            "label": "What is next"
+          },
+          {
+            "id": "credits",
+            "label": "Credits"
+          }
+        ],
+        "variant": "float"
+      },
+      "expect": ["data-slot=\"toc\""]
+    },
+    "PostContents#left": {
+      "props": {
+        "items": [
+          {
+            "id": "what-changed",
+            "label": "What changed"
+          },
+          {
+            "id": "what-is-next",
+            "label": "What is next"
+          },
+          {
+            "id": "credits",
+            "label": "Credits"
+          }
+        ],
+        "variant": "left"
+      },
+      "expect": ["data-slot=\"toc\""]
+    },
+    "PostContents#right": {
+      "props": {
+        "items": [
+          {
+            "id": "what-changed",
+            "label": "What changed"
+          },
+          {
+            "id": "what-is-next",
+            "label": "What is next"
+          },
+          {
+            "id": "credits",
+            "label": "Credits"
+          }
+        ],
+        "variant": "right"
+      },
+      "expect": ["data-slot=\"toc\""]
+    },
+    "PostContents#rail": {
+      "props": {
+        "items": [
+          {
+            "id": "what-changed",
+            "label": "What changed"
+          },
+          {
+            "id": "what-is-next",
+            "label": "What is next"
+          },
+          {
+            "id": "credits",
+            "label": "Credits"
+          }
+        ],
+        "variant": "rail"
+      },
+      "expect": ["data-slot=\"toc\""]
     },
     "PullQuote": {
       "props": {
@@ -3484,6 +3592,122 @@
         "numbered": true
       }
     },
+    "Rail": {
+      "props": {
+        "driver": "route",
+        "label": "Docs",
+        "marker": true,
+        "current": "docs/install/cli",
+        "groups": [
+          {
+            "title": "Start",
+            "badge": "New",
+            "items": [
+              { "id": "docs/intro", "label": "Intro", "href": "/docs/intro/" },
+              {
+                "id": "docs/install",
+                "label": "Install",
+                "href": "/docs/install/",
+                "children": [{ "id": "docs/install/cli", "label": "CLI", "href": "/docs/install/cli/" }]
+              },
+              {
+                "id": "guides",
+                "label": "Guides",
+                "children": [{ "id": "guides/beta", "label": "Beta guide", "href": "/guides/beta/", "badge": "Beta" }]
+              }
+            ]
+          },
+          {
+            "title": "Reference",
+            "items": [{ "id": "docs/api", "label": "API", "href": "https://example.com/api", "external": true }]
+          }
+        ]
+      }
+    },
+    "Rail#scrollspy": {
+      "props": {
+        "driver": "scrollspy",
+        "marker": true,
+        "items": [
+          { "id": "intro", "label": "Intro" },
+          { "id": "usage", "label": "Usage", "depth": 3 },
+          { "id": "api", "label": "API" }
+        ]
+      },
+      "expect": ["data-slot=\"toc\"", "data-rail-driver=\"scrollspy\""]
+    },
+    "Rail#static": {
+      "props": {
+        "driver": "static",
+        "numbered": true,
+        "current": "quick-start",
+        "items": [
+          { "id": "install", "label": "Install", "href": "#install" },
+          { "id": "quick-start", "label": "Quick start", "href": "#quick-start" },
+          { "id": "queries", "label": "Queries", "href": "#queries", "depth": 3 }
+        ]
+      },
+      "expect": ["aria-current=\"location\""]
+    },
+    "Rail#empty": {
+      "props": {
+        "driver": "route",
+        "label": "Docs",
+        "groups": []
+      }
+    },
+    "Rail#no-match": {
+      "props": {
+        "driver": "route",
+        "label": "Docs",
+        "filter": "zzz",
+        "groups": [
+          {
+            "title": "Start",
+            "items": [{ "id": "docs/intro", "label": "Intro", "href": "/docs/intro/" }]
+          }
+        ]
+      },
+      "expect": ["zzz"]
+    },
+    "Rail#route": {
+      "props": {
+        "driver": "route",
+        "label": "Docs",
+        "current": "docs/install/cli",
+        "groups": [
+          {
+            "title": "Start",
+            "items": [
+              { "id": "docs/intro", "label": "Intro", "href": "/docs/intro/" },
+              {
+                "id": "docs/install",
+                "label": "Install",
+                "href": "/docs/install/",
+                "children": [{ "id": "docs/install/cli", "label": "CLI", "href": "/docs/install/cli/" }]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": ["aria-current=\"page\"", "data-rail-toggle"]
+    },
+    "RailGroup": {
+      "props": {
+        "title": "Install",
+        "badge": "New"
+      },
+      "slots": {
+        "default": "<li data-rail-item><a href=\"#install\">Install</a></li>"
+      }
+    },
+    "RailItem": {
+      "props": {
+        "item": { "id": "setup", "label": "Setup", "href": "#setup", "badge": "New", "depth": 2 },
+        "driver": "static",
+        "current": "setup"
+      }
+    },
     "Timeline": {
       "props": {
         "items": [
@@ -3739,6 +3963,13 @@
     },
     "DocsLayout": {
       "skip": "Svelte twin composes FirebaseAnalytics, whose $app/navigation import the markup renderer cannot resolve, so there is no Svelte render to compare"
+    },
+    "ReadingShell": {
+      "slots": {
+        "start": "<nav><a href=\"#install\">Install</a><a href=\"#configure\">Configure</a></nav>",
+        "default": "<h1>Install</h1><p>Add the crate and register the client.</p>",
+        "end": "<ol><li><a href=\"#install\">Install</a></li><li><a href=\"#configure\">Configure</a></li></ol>"
+      }
     },
     "DocsSidebar": {
       "props": {

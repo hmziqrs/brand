@@ -1,0 +1,116 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ChevronDown, PanelLeft } from "@lucide/astro";
+import type { ReadingShellProps } from "@hmziqrs/brand-core/props";
+import { cn } from "#brand/brand-utils.ts";
+import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
+import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
+
+interface Props extends ReadingShellProps, Omit<HTMLAttributes<"div">, keyof ReadingShellProps | "class"> {
+  class?: string;
+}
+
+const { labels, class: className, ...rest } = Astro.props;
+const menuLabel = labels?.menu ?? brandkit_kit_docs_menu();
+const contentsLabel = labels?.contents ?? brandkit_kit_post_contents();
+const startHtml = Astro.slots.has("start") ? await Astro.slots.render("start") : "";
+const endHtml = Astro.slots.has("end") ? await Astro.slots.render("end") : "";
+const hasStart = startHtml.trim() !== "";
+const hasEnd = endHtml.trim() !== "";
+const hasMobileEnd = Astro.slots.has("mobile-end");
+const columns =
+  hasStart && hasEnd
+    ? "md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]"
+    : hasStart
+      ? "md:grid-cols-[14rem_minmax(0,1fr)]"
+      : hasEnd
+        ? "lg:grid-cols-[minmax(0,1fr)_12rem]"
+        : "grid-cols-[minmax(0,1fr)]";
+---
+
+<div {...rest} data-slot="reading-shell" data-docs-grid class={cn("grid gap-12 pt-12 pb-24", columns, className)}>
+  {
+    hasStart && (
+      <aside data-slot="reading-shell-start" data-pagefind-ignore class="min-w-0">
+        <button
+          type="button"
+          data-docs-menu-button
+          aria-expanded="false"
+          class="mb-4 inline-flex h-9 items-center gap-2 rounded-button border pe-3 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none md:hidden"
+        >
+          <PanelLeft class="lucide size-4" aria-hidden="true" />
+          {menuLabel}
+        </button>
+        <div
+          data-docs-side
+          class="flex flex-col gap-6 max-md:hidden max-md:pb-2 md:sticky md:top-(--docs-top) md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]"
+        >
+          <Fragment set:html={startHtml} />
+        </div>
+      </aside>
+    )
+  }
+  <article data-pagefind-body data-slot="reading-shell-main" class="min-w-0 max-w-[46rem]">
+    <slot name="leading" />
+    {
+      hasMobileEnd && (
+        <details class="group mt-8 lg:hidden" data-pagefind-ignore>
+          <summary class="flex cursor-pointer list-none items-center gap-2 rounded-control text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+            {contentsLabel}
+            <ChevronDown class="lucide size-4 shrink-0 group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div class="mt-4">
+            <slot name="mobile-end" />
+          </div>
+        </details>
+      )
+    }
+    <slot />
+  </article>
+  {
+    hasEnd && (
+      <aside data-slot="reading-shell-end" data-pagefind-ignore class="hidden min-w-0 lg:block">
+        <div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
+          <Fragment set:html={endHtml} />
+        </div>
+      </aside>
+    )
+  }
+</div>
+
+<style is:global>
+  @media print {
+    [data-slot="reading-shell-start"],
+    [data-slot="reading-shell-end"] {
+      display: none !important;
+    }
+    [data-docs-grid] {
+      display: block !important;
+    }
+    [data-slot="reading-shell-main"] :is(h2, h3) {
+      break-after: avoid;
+    }
+    [data-slot="reading-shell-main"] :is(pre, table, [data-slot="code-block"]) {
+      break-inside: avoid;
+    }
+    [data-slot="reading-shell-main"] :is(pre, code) {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='reading-shell']", (root) => {
+    const button = root.querySelector<HTMLElement>("[data-docs-menu-button]");
+    const side = root.querySelector<HTMLElement>("[data-docs-side]");
+    const onMenu = () => {
+      const open = side?.classList.toggle("max-md:hidden") === false;
+      button?.setAttribute("aria-expanded", String(open));
+    };
+    button?.addEventListener("click", onMenu);
+    return () => button?.removeEventListener("click", onMenu);
+  });
+</script>

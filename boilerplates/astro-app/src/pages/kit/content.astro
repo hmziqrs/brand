@@ -9,6 +9,7 @@ import TopicCards from "#brand/blocks/content/topic-cards.astro";
 import PostCard from "#brand/blocks/content/post-card.astro";
 import PostContents from "#brand/blocks/content/post-contents.astro";
 import RailNav from "#brand/components/rail-nav.astro";
+import Rail from "#brand/components/rail.astro";
 import Timeline from "#brand/components/timeline.astro";
 import PostHeader from "#brand/blocks/content/post-header.astro";
 import PostList from "#brand/blocks/content/post-list.astro";
@@ -60,6 +61,7 @@ const toc = [
   { id: "piece-blog-layout", label: "BlogLayout" },
   { id: "piece-post-header", label: "PostHeader" },
   { id: "piece-rail-nav", label: "RailNav" },
+  { id: "piece-rail", label: "Rail" },
   { id: "piece-timeline", label: "Timeline" },
   { id: "piece-post-contents", label: "PostContents" },
   { id: "piece-share-bar", label: "ShareBar" },
@@ -244,6 +246,9 @@ const galleryChannels: ReleaseChannel[] = [
 
     <section id="piece-rail-nav" class="flex flex-col gap-4 border-t pt-8">
       <RailNav items={[{ id: "install", label: "Install" }, { id: "quick-start", label: "Quick start" }, { id: "queries", label: "Queries", depth: 3 }, { id: "persistence", label: "Persistence" }]} current="quick-start" numbered />
+    </section>
+    <section id="piece-rail" class="flex flex-col gap-4 border-t pt-8">
+      <Rail items={[{ id: "install", label: "Install" }, { id: "quick-start", label: "Quick start" }, { id: "queries", label: "Queries", depth: 3 }, { id: "persistence", label: "Persistence" }]} current="quick-start" numbered marker />
     </section>
     <section id="piece-timeline" class="flex flex-col gap-4 border-t pt-8">
       <Timeline items={[{ id: "plan", label: "Plan" }, { id: "build", label: "Build" }, { id: "ship", label: "Ship" }]} variant="rail">

@@ -1,0 +1,13 @@
+---
+import IndexIsland from "./index.svelte";
+import LineTabsIsland from "./line-tabs.svelte";
+import PageTabsIsland from "./page-tabs.svelte";
+import SegmentedIsland from "./segmented.svelte";
+import TabsIsland from "./tabs.svelte";
+const { demo } = Astro.props;
+---
+{demo === "index" && <IndexIsland client:visible />}
+{demo === "line-tabs" && <LineTabsIsland client:visible />}
+{demo === "page-tabs" && <PageTabsIsland client:visible />}
+{demo === "segmented" && <SegmentedIsland client:visible />}
+{demo === "tabs" && <TabsIsland client:visible />}

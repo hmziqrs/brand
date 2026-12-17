@@ -39,6 +39,7 @@
 @hmziqrs/brand-astro/blocks/content/project-index.astro
 @hmziqrs/brand-astro/blocks/content/provider-page.astro
 @hmziqrs/brand-astro/blocks/content/pull-quote.astro
+@hmziqrs/brand-astro/blocks/content/reading-shell.astro
 @hmziqrs/brand-astro/blocks/content/release-desk.astro
 @hmziqrs/brand-astro/blocks/content/release-filters.astro
 @hmziqrs/brand-astro/blocks/content/release-head.astro
@@ -222,7 +223,10 @@
 @hmziqrs/brand-astro/components/provider-card.astro
 @hmziqrs/brand-astro/components/question.astro
 @hmziqrs/brand-astro/components/questions.astro
+@hmziqrs/brand-astro/components/rail-group.astro
+@hmziqrs/brand-astro/components/rail-item.astro
 @hmziqrs/brand-astro/components/rail-nav.astro
+@hmziqrs/brand-astro/components/rail.astro
 @hmziqrs/brand-astro/components/release-loop.astro
 @hmziqrs/brand-astro/components/resolve-title.astro
 @hmziqrs/brand-astro/components/ring-circles.astro
@@ -582,6 +586,7 @@
 @hmziqrs/brand-core/presets/hmziq
 @hmziqrs/brand-core/props
 @hmziqrs/brand-core/prose.css
+@hmziqrs/brand-core/rail
 @hmziqrs/brand-core/recipes
 @hmziqrs/brand-core/resolve-title.css
 @hmziqrs/brand-core/rich-blocks

@@ -8,6 +8,7 @@ export type SourceRule =
   | "scale-names"
   | "radius-nesting"
   | "classes"
+  | "primitive-copy"
   | "comments"
   | "suppressions"
   | "literal-text"
