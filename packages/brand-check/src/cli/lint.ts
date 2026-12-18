@@ -2,7 +2,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Command } from "./command.ts";
-import { hasPackage, missingTool, parseJsonc, resolvePackageBin, runPrepared } from "./tools.ts";
+import { brandCheckRoot, hasPackage, missingTool, parseJsonc, resolvePackageBin, runPrepared } from "./tools.ts";
 
 export const lintUsage = `Usage: hmziq-brand lint [paths...] [oxlint options]
 
@@ -57,7 +57,7 @@ export function typescriptConfigError(path: string, typescript: unknown): string
 const hasOwnConfig = (argv: readonly string[]): boolean =>
   argv.some((arg) => arg === "-c" || arg.startsWith("-c=") || arg === "--config" || arg.startsWith("--config="));
 
-const presetUrl = (path: string): string => new URL(`../../${path}`, import.meta.url).href;
+const presetUrl = (path: string): string => pathToFileURL(join(brandCheckRoot(import.meta.url), path)).href;
 
 const sameConfig = (a: unknown, b: unknown): boolean => a === b || JSON.stringify(a) === JSON.stringify(b);
 

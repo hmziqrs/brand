@@ -94,9 +94,37 @@
       "types": "./dist/recipes.d.ts",
       "default": "./dist/recipes.js"
     },
+    "./brand-utils": {
+      "types": "./dist/brand-utils.d.ts",
+      "default": "./dist/brand-utils.js"
+    },
     "./props": {
       "types": "./dist/props.d.ts",
       "default": "./dist/props.js"
+    },
+    "./props/app": {
+      "types": "./dist/props/app.d.ts",
+      "default": "./dist/props/app.js"
+    },
+    "./props/components": {
+      "types": "./dist/props/components.d.ts",
+      "default": "./dist/props/components.js"
+    },
+    "./props/content": {
+      "types": "./dist/props/content.d.ts",
+      "default": "./dist/props/content.js"
+    },
+    "./props/navigation": {
+      "types": "./dist/props/navigation.d.ts",
+      "default": "./dist/props/navigation.js"
+    },
+    "./props/sections": {
+      "types": "./dist/props/sections.d.ts",
+      "default": "./dist/props/sections.js"
+    },
+    "./props/site": {
+      "types": "./dist/props/site.d.ts",
+      "default": "./dist/props/site.js"
     },
     "./data": {
       "types": "./dist/data.d.ts",

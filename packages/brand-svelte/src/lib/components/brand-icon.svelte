@@ -1,7 +1,12 @@
-<script lang="ts">
+<script module lang="ts">
 	import Link from "@lucide/svelte/icons/link";
 	import Mail from "@lucide/svelte/icons/mail";
 	import Rss from "@lucide/svelte/icons/rss";
+
+	const lines = { mail: Mail, rss: Rss, link: Link } as const;
+</script>
+
+<script lang="ts">
 	import { socialIcon } from "@hmziqrs/brand-core/social";
 	import { cn, styleText } from "$brand/brand-utils.js";
 	import type { BrandIconProps } from "@hmziqrs/brand-core/props";
@@ -21,7 +26,6 @@
 
 	const logoSize = "size-glyph shrink-0";
 	const glyph = $derived(platform ? socialIcon(platform) : undefined);
-	const lines = { mail: Mail, rss: Rss, link: Link } as const;
 	const Line = $derived(glyph?.kind === "line" ? lines[glyph.icon] : undefined);
 </script>
 

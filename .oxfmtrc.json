@@ -17,6 +17,7 @@
     "assets/**/exports/**",
     "packages/brand-astro/registry.json",
     "packages/brand-roster/registry.json",
+    "packages/brand-roster/cli-registry-*.json",
     "packages/brand-svelte/registry.json",
     "packages/brand-core/shader-posters*",
     "packages/brand-core/src/tokens.json",

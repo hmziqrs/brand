@@ -42,7 +42,8 @@ const targets: readonly Target[] = [
       "tsconfig.json",
       "../../tsconfig.base.json",
       "tsup.config.ts",
-      "../brand-roster/cli-registry.json",
+      "../brand-roster/cli-registry-index.json",
+      "../brand-roster/cli-registry-details.json",
       "../../skills",
     ],
     steps: [["x", "tsup", "--out-dir", stage]],
@@ -181,7 +182,8 @@ function build(target: Target, force: boolean): number {
 
 const generatedDocs = [
   join(root, "packages/brand-roster/registry.json"),
-  join(root, "packages/brand-roster/cli-registry.json"),
+  join(root, "packages/brand-roster/cli-registry-index.json"),
+  join(root, "packages/brand-roster/cli-registry-details.json"),
   join(root, "apps/site/src/data/props.json"),
   join(root, "apps/site/src/data/llms.txt"),
 ];

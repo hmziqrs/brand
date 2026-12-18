@@ -27,8 +27,11 @@ export function glowTitle(host: HTMLElement) {
   let y = -1e5;
   const paint = () => {
     raf = 0;
-    for (const l of letters) {
-      const r = l.getBoundingClientRect();
+    const rects = letters.map((l) => l.getBoundingClientRect());
+    for (let i = 0; i < letters.length; i++) {
+      const l = letters[i];
+      const r = rects[i];
+      if (!l || !r) continue;
       const d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
       const g = Math.max(0, 1 - d / Math.max(160, r.height * 2.2));
       l.style.setProperty("--g", (g * g).toFixed(3));

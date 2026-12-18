@@ -23,10 +23,12 @@ function layoutDither(state: DitherState) {
   const { host, canvas, ctx, name, block, onHeight } = state;
   state.w = Math.max(1, Math.round(host.getBoundingClientRect().width));
   state.size = ditherBlock(state.w, block);
-  const probe = document.createElement("canvas").getContext("2d");
-  if (!probe) return;
-  probe.font = `600 100px ${sansFamily(host)}`;
-  const m = probe.measureText(name);
+  const off = document.createElement("canvas");
+  const o = off.getContext("2d", { willReadFrequently: true });
+  if (!o) return;
+  const family = sansFamily(host);
+  o.font = `600 100px ${family}`;
+  const m = o.measureText(name);
   const sq = 100 * 0.36 + 100 * 0.08;
   const fs = (state.w * 0.98) / ((m.width + sq) / 100);
   const asc = (m.actualBoundingBoxAscent / 100) * fs;
@@ -39,13 +41,10 @@ function layoutDither(state: DitherState) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   state.cols = Math.ceil(state.w / state.size);
   state.rows = Math.ceil(state.h / state.size);
-  const off = document.createElement("canvas");
   off.width = state.cols;
   off.height = state.rows;
-  const o = off.getContext("2d", { willReadFrequently: true });
-  if (!o) return;
   const s = fs / state.size;
-  o.font = `600 ${s}px ${sansFamily(host)}`;
+  o.font = `600 ${s}px ${family}`;
   o.textBaseline = "alphabetic";
   const x0 = (state.w - ((m.width + sq) / 100) * fs) / 2 / state.size;
   const base = (asc + state.size * 2) / state.size;
@@ -198,7 +197,10 @@ export function mountDitherName(
   }
 
   const state = initialDitherState(host, canvas, ctx, { name, block, onHeight });
-  const layout = () => layoutDither(state);
+  const layout = () => {
+    Object.assign(state, { colors, t, pointer });
+    layoutDither(state);
+  };
   const draw = () => {
     Object.assign(state, { colors, t, pointer });
     drawDither(state);
@@ -211,7 +213,8 @@ export function mountDitherName(
     if (moving) t += dt;
     if (pointer && pointer.k < 1) pointer.k = Math.min(1, pointer.k + dt * 4);
     draw();
-    if (visible && !document.hidden && (moving || pointer)) raf = requestAnimationFrame(frame);
+    if (visible && !document.hidden && (moving || (pointer !== null && pointer.k < 1)))
+      raf = requestAnimationFrame(frame);
   }
 
   function kick() {
@@ -222,6 +225,7 @@ export function mountDitherName(
   }
 
   function onMove(e: PointerEvent) {
+    if (!visible || document.hidden) return;
     const r = canvas.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;

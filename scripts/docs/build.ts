@@ -11,6 +11,7 @@ import {
   llmsIndex,
   PIECES,
   registryData,
+  splitCliRegistry,
   type KitExports,
   type KitParts,
   type KitSlots,
@@ -31,7 +32,8 @@ const svelteRoot = join(root, "packages/brand-svelte/src/lib");
 const demosRoot = join(root, "apps/site/src/demos");
 const propsPath = join(root, "apps/site/src/data/props.json");
 const registryPath = join(root, "packages/brand-roster/registry.json");
-const cliRegistryPath = join(root, "packages/brand-roster/cli-registry.json");
+const cliRegistryIndexPath = join(root, "packages/brand-roster/cli-registry-index.json");
+const cliRegistryDetailsPath = join(root, "packages/brand-roster/cli-registry-details.json");
 const piecesSchemaPath = join(root, "packages/brand-roster/pieces.schema.json");
 const llmsPath = join(root, "apps/site/src/data/llms.txt");
 const checkOnly = process.argv.includes("--check");
@@ -609,11 +611,12 @@ const outputs = (): { path: string; text: string }[] => {
   const examples = examplesFor(snippets);
   const kit: KitExports = { ...baseKit, types, examples };
   const registry = registryData(composes, props, snippets, kit);
-  const cliRegistry = cliRegistryData(composes, props, snippets, kit, registry);
+  const cliRegistry = splitCliRegistry(cliRegistryData(composes, props, snippets, kit, registry));
   return [
     { path: propsPath, text: JSON.stringify(props, null, 2) + "\n" },
     { path: registryPath, text: JSON.stringify(registry, null, 2) + "\n" },
-    { path: cliRegistryPath, text: JSON.stringify(cliRegistry) + "\n" },
+    { path: cliRegistryIndexPath, text: JSON.stringify(cliRegistry.index) + "\n" },
+    { path: cliRegistryDetailsPath, text: JSON.stringify(cliRegistry.details) + "\n" },
     { path: piecesSchemaPath, text: piecesSchemaText() },
     { path: llmsPath, text: llmsIndex(isBuiltDocsPage) },
     ...blockRegistryOutputs(registry),

@@ -30,6 +30,8 @@ export function followGlow(el: HTMLElement, onFrame: (x: number, y: number, on: 
     if (!raf) raf = requestAnimationFrame(step);
   };
   const leave = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
     on = false;
     onFrame(x, y, on);
   };

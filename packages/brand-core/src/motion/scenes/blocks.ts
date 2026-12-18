@@ -25,6 +25,7 @@ export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) =>
   let inside = false;
   const move = (event: PointerEvent) => {
     const box = host.getBoundingClientRect();
+    if (!box.width || !box.height) return;
     pointer.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
     inside = Math.abs(pointer.x) <= 1 && Math.abs(pointer.y) <= 1;
   };

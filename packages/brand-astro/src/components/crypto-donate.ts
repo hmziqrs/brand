@@ -152,9 +152,10 @@ function setText(host: HTMLElement, to: string) {
   textFrames.set(host, requestAnimationFrame(tick));
 }
 
-const qrEncoder = loadQrEncoder();
+let qrEncoder: ReturnType<typeof loadQrEncoder> | undefined;
 
 async function drawQr(el: HTMLElement, value: string) {
+  qrEncoder ??= loadQrEncoder();
   const encoder = await qrEncoder;
   const qr = encoder ? qrPath(value, encoder) : noQr;
   const hole = Math.round(qr.size * 0.26);

@@ -1,7 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import type { Dirent } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { brandCheckRoot } from "./tools.ts";
 import { parseArgs } from "node:util";
 import type { Command } from "./command.ts";
 import { detectFramework, type Framework } from "./framework.ts";
@@ -231,9 +231,10 @@ function writeClaudeMd(cwd: string): void {
 }
 
 function skillsSourceDir(): string | null {
-  const bundled = fileURLToPath(new URL("../../dist/skills", import.meta.url));
+  const pkgRoot = brandCheckRoot(import.meta.url);
+  const bundled = join(pkgRoot, "dist", "skills");
   if (existsSync(bundled)) return bundled;
-  const repo = fileURLToPath(new URL("../../../../skills", import.meta.url));
+  const repo = join(pkgRoot, "..", "..", "skills");
   return existsSync(repo) ? repo : null;
 }
 
@@ -318,12 +319,7 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
   } else {
     write(cwd, oxlintName, oxlintConfig, options.force);
   }
-  write(
-    cwd,
-    ".oxfmtrc.json",
-    readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"),
-    options.force,
-  );
+  write(cwd, ".oxfmtrc.json", readFileSync(join(brandCheckRoot(import.meta.url), "oxfmt.json"), "utf8"), options.force);
   writeAgents(cwd, options.nonUi);
   writeClaudeMd(cwd);
   writeSkills(cwd, options.nonUi, options.force);

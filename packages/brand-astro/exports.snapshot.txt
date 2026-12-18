@@ -448,6 +448,7 @@
 @hmziqrs/brand-core/assets/*
 @hmziqrs/brand-core/banner
 @hmziqrs/brand-core/book.css
+@hmziqrs/brand-core/brand-utils
 @hmziqrs/brand-core/changelog
 @hmziqrs/brand-core/charts
 @hmziqrs/brand-core/code-theme
@@ -545,6 +546,12 @@
 @hmziqrs/brand-core/paths
 @hmziqrs/brand-core/presets/hmziq
 @hmziqrs/brand-core/props
+@hmziqrs/brand-core/props/app
+@hmziqrs/brand-core/props/components
+@hmziqrs/brand-core/props/content
+@hmziqrs/brand-core/props/navigation
+@hmziqrs/brand-core/props/sections
+@hmziqrs/brand-core/props/site
 @hmziqrs/brand-core/prose.css
 @hmziqrs/brand-core/rail
 @hmziqrs/brand-core/recipes

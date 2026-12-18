@@ -17,6 +17,8 @@ export default defineConfig((options): Options[] => {
       clean: false,
       onSuccess() {
         cpSync("../../skills", join(outDir, "skills"), { recursive: true });
+        cpSync("../brand-roster/cli-registry-index.json", join(outDir, "cli-registry-index.json"));
+        cpSync("../brand-roster/cli-registry-details.json", join(outDir, "cli-registry-details.json"));
         return Promise.resolve();
       },
     },
@@ -24,7 +26,7 @@ export default defineConfig((options): Options[] => {
       entry: { "bin/hmziq-brand": "bin/brand.ts" },
       format: "esm",
       target: "node22",
-      splitting: false,
+      splitting: true,
       sourcemap: true,
       external: ["@hmziqrs/brand-core", "htmlparser2", "picomatch"],
       outDir,

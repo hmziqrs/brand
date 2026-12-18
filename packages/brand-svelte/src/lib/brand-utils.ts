@@ -1,33 +1,10 @@
-import { typeSizes } from "@hmziqrs/brand-core/recipes";
+import { brandCnConfig, styleText, type BrandCnTokens } from "@hmziqrs/brand-core/brand-utils";
 import { createCn } from "cn/config";
 import type { Attachment } from "svelte/attachments";
 
-export type BrandCnTokens = { text?: readonly string[]; radius?: readonly string[]; shadow?: readonly string[] };
+export { styleText, type BrandCnTokens };
 
 type BrandCn = ReturnType<typeof createCn>;
-
-const brandRadius = [
-  "button",
-  "control",
-  "control-inner",
-  "chip",
-  "card",
-  "card-inner",
-  "overlay",
-  "overlay-inner",
-  "pill",
-];
-const brandShadow = ["raised", "overlay"];
-
-const brandCnConfig = (tokens: BrandCnTokens) => ({
-  extend: {
-    theme: {
-      text: [...typeSizes, ...(tokens.text ?? [])],
-      radius: [...brandRadius, ...(tokens.radius ?? [])],
-      shadow: [...brandShadow, ...(tokens.shadow ?? [])],
-    },
-  },
-});
 
 let brandCn: BrandCn = createCn(brandCnConfig({}));
 
@@ -48,15 +25,3 @@ export const delegateClicks =
     node.addEventListener("click", handler);
     return () => node.removeEventListener("click", handler);
   };
-
-export function styleText(style: Record<string, string | undefined> | string | null | undefined): string | undefined {
-  if (!style) return undefined;
-  if (typeof style === "string") return style;
-  const kebab = (name: string) =>
-    name.startsWith("--") ? name : name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-  const text = Object.entries(style)
-    .filter(([, value]) => value !== undefined && value !== null && value !== "")
-    .map(([name, value]) => `${kebab(name)}: ${value};`)
-    .join(" ");
-  return text || undefined;
-}

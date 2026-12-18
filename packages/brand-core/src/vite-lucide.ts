@@ -36,6 +36,22 @@ const EXPORT_RE =
   /export\s*\{[^}]*\bdefault\s+as\s+([A-Za-z0-9_$]+)\s*\}\s*from\s*["'](?:\.\.?\/(?:icons\/)?)([a-z0-9-]+)(?:\.svelte)?["']/g;
 const SPECIFIER_RE = /^([A-Za-z_$][A-Za-z0-9_$]*)(?:\s+as\s+([A-Za-z_$][A-Za-z0-9_$]*))?$/;
 const IDENT_RE = /[A-Za-z0-9_$]/;
+const REGEX_AFTER_PUNCT = new Set("(,=:[!&|?{};+-*%<>~^");
+const REGEX_AFTER_KEYWORDS = new Set([
+  "return",
+  "throw",
+  "case",
+  "in",
+  "of",
+  "typeof",
+  "void",
+  "delete",
+  "await",
+  "yield",
+  "new",
+  "else",
+  "do",
+]);
 
 const cache = new Map<string, Map<string, string>>();
 
@@ -116,6 +132,40 @@ function skipString(code: string, start: number): number {
   return code.length;
 }
 
+function skipRegex(code: string, start: number): number {
+  let inClass = false;
+  let i = start + 1;
+  while (i < code.length) {
+    const ch = code[i];
+    if (ch === "\n") return start + 1;
+    if (ch === "\\") {
+      i += 2;
+      continue;
+    }
+    if (ch === "[") inClass = true;
+    else if (ch === "]") inClass = false;
+    else if (ch === "/" && !inClass) {
+      i++;
+      while (i < code.length && /[a-z]/i.test(code[i] ?? "")) i++;
+      return i;
+    }
+    i++;
+  }
+  return start + 1;
+}
+
+function canStartRegex(code: string, at: number): boolean {
+  let i = at - 1;
+  while (i >= 0 && (code[i] === " " || code[i] === "\t" || code[i] === "\r" || code[i] === "\n")) i--;
+  if (i < 0) return true;
+  const ch = code[i] ?? "";
+  if (REGEX_AFTER_PUNCT.has(ch)) return true;
+  if (!IDENT_RE.test(ch)) return false;
+  let start = i;
+  while (start > 0 && IDENT_RE.test(code[start - 1] ?? "")) start--;
+  return REGEX_AFTER_KEYWORDS.has(code.slice(start, i + 1));
+}
+
 function skipTemplateExpression(code: string, start: number): number {
   let i = start;
   let depth = 1;
@@ -124,6 +174,7 @@ function skipTemplateExpression(code: string, start: number): number {
     if (c === "'" || c === '"') i = skipString(code, i);
     else if (c === "`") i = skipTemplate(code, i);
     else if (c === "/" && (code[i + 1] === "/" || code[i + 1] === "*")) i = skipWsAndComments(code, i);
+    else if (c === "/" && canStartRegex(code, i)) i = skipRegex(code, i);
     else {
       depth += c === "{" ? 1 : c === "}" ? -1 : 0;
       i++;
@@ -253,6 +304,15 @@ function tryMatchStatement(
   return { replacement: indent ? replacement.slice(indent.length) : replacement, end: from.end };
 }
 
+function skipNonCode(code: string, i: number): number {
+  const ch = code[i];
+  if (ch === "'" || ch === '"') return skipString(code, i);
+  if (ch === "`") return skipTemplate(code, i);
+  if (ch === "/" && (code[i + 1] === "/" || code[i + 1] === "*")) return skipWsAndComments(code, i);
+  if (ch === "/" && canStartRegex(code, i)) return skipRegex(code, i);
+  return i;
+}
+
 export function rewriteLucideImports(
   code: string,
   icons: ReadonlyMap<string, string>,
@@ -263,19 +323,12 @@ export function rewriteLucideImports(
   let last = 0;
   let i = 0;
   while (i < code.length) {
+    const skipped = skipNonCode(code, i);
+    if (skipped !== i) {
+      i = skipped;
+      continue;
+    }
     const ch = code[i];
-    if (ch === "'" || ch === '"') {
-      i = skipString(code, i);
-      continue;
-    }
-    if (ch === "`") {
-      i = skipTemplate(code, i);
-      continue;
-    }
-    if (ch === "/" && (code[i + 1] === "/" || code[i + 1] === "*")) {
-      i = skipWsAndComments(code, i);
-      continue;
-    }
     if (ch === "i" || ch === "e") {
       const matched = tryMatchStatement(code, i, pkg, icons);
       if (matched) {

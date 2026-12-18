@@ -1,4 +1,5 @@
-import bundled from "../../../brand-roster/cli-registry.json";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 export type Driver = { aria?: string; slot?: string; use?: string };
 export type Recipe = { need: string; compose: string };
@@ -23,7 +24,6 @@ export type Piece = {
   astro: Link | null;
   composes: string[];
   replacedBy: string | null;
-  keywords?: readonly string[];
 };
 export type KitParts = { svelte?: readonly string[]; astro?: readonly string[] };
 export type KitSlots = { svelte?: readonly string[]; astro?: readonly string[] };
@@ -35,17 +35,106 @@ export type CliPieceDetail = {
   example?: { svelte?: string; astro?: string };
 };
 export type Page = { slug: string; title: string; href: string; md: string };
-export type Registry = {
+export type RegistryIndex = {
   version: string;
   families: Family[];
-  keywords?: Readonly<Record<string, readonly string[]>>;
+  keywords: Readonly<Record<string, readonly string[]>>;
+  pieces: Piece[];
+  pageSlugs: string[];
+};
+export type RegistryDetails = {
   types?: Readonly<Record<string, string>>;
   pieceDetails?: Readonly<Record<string, CliPieceDetail>>;
-  pieces: Piece[];
   pages: Page[];
 };
 
-export const registry: Registry = bundled;
+type RawFamily = {
+  family: string;
+  primitive: string;
+  docs: string | null;
+  drivers?: Partial<Record<string, Driver>>;
+  recipes?: Recipe[];
+  replaces?: string[];
+  replacedBy?: Partial<Record<string, string>>;
+};
+type RawPiece = {
+  name: string;
+  role?: string;
+  family?: string;
+  job?: string;
+  visual?: string;
+  docs?: string;
+  s?: string;
+  a?: string;
+  composes?: string[];
+  replacedBy?: string;
+};
+type RawIndex = {
+  version: string;
+  families: RawFamily[];
+  keywords: Readonly<Record<string, readonly string[]>>;
+  pieces: RawPiece[];
+  pageSlugs: string[];
+};
+
+function resolveDataFile(name: string): string {
+  const candidates = [
+    fileURLToPath(new URL(`./${name}`, import.meta.url)),
+    fileURLToPath(new URL(`../${name}`, import.meta.url)),
+    fileURLToPath(new URL(`../../../brand-roster/${name}`, import.meta.url)),
+  ];
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) return candidate;
+  }
+  throw new Error(`Missing bundled CLI registry file ${name}.`);
+}
+
+function expandImport(raw: string | undefined, name: string, pkg: string): string | null {
+  if (raw === undefined || raw === "") return null;
+  if (raw.startsWith("import ")) return raw;
+  return `import ${name} from "${pkg}/${raw}"`;
+}
+
+let cachedIndex: RegistryIndex | undefined;
+let cachedDetails: RegistryDetails | undefined;
+
+export function registryIndex(): RegistryIndex {
+  if (cachedIndex !== undefined) return cachedIndex;
+  const raw = JSON.parse(readFileSync(resolveDataFile("cli-registry-index.json"), "utf8")) as RawIndex;
+  cachedIndex = {
+    version: raw.version,
+    families: raw.families.map((family) => ({
+      family: family.family,
+      primitive: family.primitive,
+      docs: family.docs,
+      drivers: family.drivers ?? {},
+      recipes: family.recipes ?? [],
+      replaces: family.replaces ?? [],
+      ...(family.replacedBy ? { replacedBy: family.replacedBy } : {}),
+    })),
+    keywords: raw.keywords,
+    pieces: raw.pieces.map((piece) => ({
+      name: piece.name,
+      role: piece.role ?? null,
+      family: piece.family ?? null,
+      job: piece.job ?? null,
+      visual: piece.visual ?? null,
+      docs: piece.docs ?? null,
+      svelte: { import: expandImport(piece.s, piece.name, "@hmziqrs/brand-svelte") },
+      astro: { import: expandImport(piece.a, piece.name, "@hmziqrs/brand-astro") },
+      composes: piece.composes ?? [],
+      replacedBy: piece.replacedBy ?? null,
+    })),
+    pageSlugs: raw.pageSlugs,
+  };
+  return cachedIndex;
+}
+
+export function registryDetails(): RegistryDetails {
+  if (cachedDetails !== undefined) return cachedDetails;
+  cachedDetails = JSON.parse(readFileSync(resolveDataFile("cli-registry-details.json"), "utf8")) as RegistryDetails;
+  return cachedDetails;
+}
 
 export const siteOrigin = "https://brand.hmziq.rs";
 
@@ -55,7 +144,7 @@ export function docsUrl(path: string): string {
 
 export function pieceNamed(name: string): Piece | undefined {
   const wanted = name.toLowerCase();
-  return registry.pieces.find((piece) => piece.name.toLowerCase() === wanted);
+  return registryIndex().pieces.find((piece) => piece.name.toLowerCase() === wanted);
 }
 
 export function primitiveOf(family: Family): Piece | undefined {
@@ -64,19 +153,56 @@ export function primitiveOf(family: Family): Piece | undefined {
 
 export function familyById(id: string): Family | undefined {
   const wanted = id.toLowerCase();
-  return registry.families.find((family) => family.family.toLowerCase() === wanted);
+  return registryIndex().families.find((family) => family.family.toLowerCase() === wanted);
 }
 
 export function pageForDocs(docs: string): Page | undefined {
   const key = pathOnly(docs);
-  return registry.pages.find((page) => pathOnly(page.href) === key);
+  return registryDetails().pages.find((page) => pathOnly(page.href) === key);
 }
 
 export function pageForSlug(slug: string): Page | undefined {
   const wanted = slug.toLowerCase();
-  return registry.pages.find((page) => page.slug.toLowerCase() === wanted);
+  return registryDetails().pages.find((page) => page.slug.toLowerCase() === wanted);
 }
 
 function pathOnly(path: string): string {
   return path.replace(/#.*$/, "").replace(/\/?$/, "/");
+}
+
+function editDistance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(
+        (row[j] ?? 0) + 1,
+        (next[j - 1] ?? 0) + 1,
+        (row[j - 1] ?? 0) + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    row = next;
+  }
+  return row[b.length] ?? 0;
+}
+
+export function closestNames(name: string, count = 3): string[] {
+  const index = registryIndex();
+  const wanted = name.toLowerCase();
+  const seen = new Set<string>();
+  const names = [
+    ...index.pieces.map((piece) => piece.name),
+    ...index.families.map((family) => family.family),
+    ...index.pageSlugs,
+  ].filter((candidate) => {
+    const key = candidate.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return names
+    .map((candidate) => ({ candidate, distance: editDistance(wanted, candidate.toLowerCase()) }))
+    .sort((a, b) => a.distance - b.distance || a.candidate.localeCompare(b.candidate))
+    .slice(0, count)
+    .map((entry) => entry.candidate);
 }

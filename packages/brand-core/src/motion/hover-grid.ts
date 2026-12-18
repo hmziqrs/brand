@@ -100,11 +100,25 @@ function seedPatches(state: HoverState, n: number) {
   }
 }
 
-function stepHover(state: HoverState, dt: number) {
+function decayRust(state: HoverState, dt: number): boolean {
+  let active = false;
+  for (let i = 0; i < state.rust.length; i++) {
+    const rv = at(state.rust, i);
+    if (rv <= 0) continue;
+    const next = Math.max(0, rv - dt * 0.02);
+    state.rust[i] = next;
+    if (next > 0) active = true;
+  }
+  return active;
+}
+
+function stepHover(state: HoverState, dt: number): boolean {
   const n = state.heat.length;
+  let active = false;
   for (let i = 0; i < n; i++) {
     const v = at(state.heat, i);
     if (v <= 0.001) continue;
+    active = true;
     if (v > 0.45 && state.random() < dt * 2.2) {
       const x = i % state.cols;
       const y = (i / state.cols) | 0;
@@ -119,10 +133,7 @@ function stepHover(state: HoverState, dt: number) {
     state.rust[i] = Math.max(at(state.rust, i), v * 0.7);
     state.heat[i] = Math.max(0, v - dt * (0.26 + at(state.noise, i) * 0.2));
   }
-  for (let i = 0; i < n; i++) {
-    const rv = at(state.rust, i);
-    if (rv > 0) state.rust[i] = Math.max(0, rv - dt * 0.02);
-  }
+  return decayRust(state, dt) || active;
 }
 
 function drawHover(state: HoverState) {
@@ -228,9 +239,10 @@ function hoverFrame(state: HoverState, t: number) {
       );
     }
   }
-  stepHover(state, dt);
+  const active = stepHover(state, dt);
   drawHover(state);
-  if (state.visible && !document.hidden) state.raf = requestAnimationFrame((now) => hoverFrame(state, now));
+  if (state.visible && !document.hidden && (state.ambient || active))
+    state.raf = requestAnimationFrame((now) => hoverFrame(state, now));
 }
 
 function startHover(state: HoverState) {
@@ -240,6 +252,7 @@ function startHover(state: HoverState) {
 }
 
 function moveHover(state: HoverState, e: PointerEvent) {
+  if (!state.visible || document.hidden) return;
   const box = state.canvas.getBoundingClientRect();
   const x = e.clientX - box.left;
   const y = e.clientY - box.top;
