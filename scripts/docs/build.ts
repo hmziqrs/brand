@@ -238,9 +238,24 @@ function piecePartsEntry(
   };
 }
 
-function pieceSlotsEntry(svelteFile: string | undefined, astroFile: string | undefined): KitSlots | undefined {
-  const svelteSlots = svelteFile && existsSync(svelteFile) ? svelteSlotsFor(readFileSync(svelteFile, "utf8")) : [];
-  const astroSlots = astroFile && existsSync(astroFile) ? astroSlotsFor(readFileSync(astroFile, "utf8")) : [];
+function readCached(path: string, cache: Map<string, string>): string | undefined {
+  const cached = cache.get(path);
+  if (cached !== undefined) return cached;
+  if (!existsSync(path)) return undefined;
+  const text = readFileSync(path, "utf8");
+  cache.set(path, text);
+  return text;
+}
+
+function pieceSlotsEntry(
+  svelteFile: string | undefined,
+  astroFile: string | undefined,
+  cache: Map<string, string>,
+): KitSlots | undefined {
+  const svelteText = svelteFile ? readCached(svelteFile, cache) : undefined;
+  const astroText = astroFile ? readCached(astroFile, cache) : undefined;
+  const svelteSlots = svelteText !== undefined ? svelteSlotsFor(svelteText) : [];
+  const astroSlots = astroText !== undefined ? astroSlotsFor(astroText) : [];
   if (svelteSlots.length === 0 && astroSlots.length === 0) return undefined;
   return {
     ...(svelteSlots.length > 0 ? { svelte: svelteSlots } : {}),
@@ -270,7 +285,7 @@ const kitExports = (moduleExports: ModuleExports): KitExports => {
 
     const svelteFull = isReal(piece.svelteFile) ? join(svelteRoot, piece.svelteFile) : undefined;
     const astroFull = astroPath ? join(astroRoot, astroPath) : undefined;
-    const slotEntry = pieceSlotsEntry(svelteFull, astroFull);
+    const slotEntry = pieceSlotsEntry(svelteFull, astroFull, indexCache);
     if (slotEntry) slots[piece.name] = slotEntry;
 
     if (
@@ -594,7 +609,7 @@ const outputs = (): { path: string; text: string }[] => {
   const examples = examplesFor(snippets);
   const kit: KitExports = { ...baseKit, types, examples };
   const registry = registryData(composes, props, snippets, kit);
-  const cliRegistry = cliRegistryData(composes, props, snippets, kit);
+  const cliRegistry = cliRegistryData(composes, props, snippets, kit, registry);
   return [
     { path: propsPath, text: JSON.stringify(props, null, 2) + "\n" },
     { path: registryPath, text: JSON.stringify(registry, null, 2) + "\n" },

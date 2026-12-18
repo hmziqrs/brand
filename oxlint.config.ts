@@ -12,7 +12,7 @@ export default defineConfig({
       },
     },
     {
-      files: ["assets/**/src/**"],
+      files: ["assets/**/source/**"],
       rules: {
         "no-console": "off",
       },

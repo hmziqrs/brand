@@ -6,5 +6,7 @@ export const prerender = true;
 
 export const GET: APIRoute = async (context) => {
   const locale = (context.locals as { locale?: string }).locale ?? baseLocale;
-  return new Response(await rssFor(locale), { headers: { "content-type": "application/rss+xml; charset=utf-8" } });
+  return new Response(await rssFor(locale), {
+    headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=3600" },
+  });
 };

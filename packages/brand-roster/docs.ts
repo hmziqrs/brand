@@ -16,6 +16,7 @@ export type Family = {
   drivers: Readonly<Record<string, Driver>>;
   recipes: readonly Recipe[];
   replaces: readonly string[];
+  replacedBy?: Partial<Record<string, string>>;
   invariants: readonly string[];
   doNot: readonly string[];
   classes?: string;
@@ -1178,8 +1179,9 @@ export function cliRegistryData(
   props: PropsTable,
   snippets: Snippets,
   kit: KitExports,
+  prebuilt?: RegistryData,
 ): CliRegistryData {
-  const full = registryData(composes, props, snippets, kit);
+  const full = prebuilt ?? registryData(composes, props, snippets, kit);
   const pieceDetails = cliPieceDetails(props, kit);
   return {
     version: full.version,

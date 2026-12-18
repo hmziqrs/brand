@@ -7,11 +7,11 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 
 ## 1. Discover and Compose First
 
-- Run `bunx hmziq-brand find "<need>" --compact` before writing any component or UI markup (`find` and `show` auto-detect the project's framework, or accept `--framework svelte|astro|all`). Use `bunx hmziq-brand families` if nothing matches.
-- Run `bunx hmziq-brand show <Name>` for compact props, sub-parts, slots, drivers, variants, and recipes instead of opening component source files.
+- Run `bunx hmziq-brand find "<need>" --compact` (or repeatable `--need "<q>"`, `--limit <n>`, `--with-props`) before writing any component or UI markup. Framework is auto-detected from `AGENTS.md`, config files, or `package.json` (`--framework svelte|astro|all` overrides). Use `bunx hmziq-brand families --compact` if nothing matches.
+- Run `bunx hmziq-brand show <Name> [Name2 ...] --props` (or `--compact`, `--section <name>`, `--full`) for props, sub-parts, slots, drivers, variants, types, and demo examples instead of opening component source files.
 - Import components directly by subpath (`@hmziqrs/brand-svelte/components/*.svelte`, `@hmziqrs/brand-svelte/ui/*`, `#brand/components/*.astro`). Do not read kit barrels or `pieces.json`.
 - Never wrap a kit component only to preset props (`wrapper`); compose it directly or add a recipe to `families.json`.
-- Never copy kit primitives (`Chip`, `TabStrip`, `Rail`) or import vendored `ui/badge` (use `Tag`) or `ui/tabs` (use `TabStrip driver="panel"`) (`primitive-copy`, `kit-shadow`).
+- Never copy kit primitives (`Chip`, `TabStrip`, `Rail`) or import vendored `ui/badge` (use `Tag`) or `ui/tabs` (use `TabStrip driver="panel"`) (`primitive-copy`).
 - Never hand-roll padded rounded neutral boxes (`rounded-* bg-muted|secondary p-*`); compose `Card`, `Glass`, or `OutlineCard` (`grey-surface`).
 
 ## 2. Tokens, Radii, and Motion
@@ -26,9 +26,9 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 
 - **Page opening (`above-h1`):** Nothing above `<h1>` inside `<main>` (no eyebrows, kickers, or badges).
 - **Footer and lede (`footer-form`, `duplicate-lede`):** No `<form>` in `SiteFooter`. Keep utility page descriptions in `<head>` meta only; do not duplicate `<meta name="description">` in `page-intro-lede`.
-- **i18n (`literal-text`, `rtl`, `intl`, `messages`, `locale-links`):** Use logical CSS (`ms-`, `ps-`, `start-`, `text-start`), pass explicit locales to `Intl`/`.toLocale*`, import individual Paraglide message modules (no barrel/`m`), and use locale link helpers.
-- **Comments and suppressions (`comments`, `suppressions`):** Zero code comments except single-line `// why: ...` invariants; zero `*-ignore`, `*-disable`, or `data-brand-allow`.
+- **i18n (`literal-text`, `rtl`, `intl`, `messages`, `locale-links`):** Look up existing keys with `bunx hmziq-brand i18n find "<text>"` before adding strings. Use logical CSS (`ms-`, `ps-`, `start-`, `text-start`), pass explicit locales to `Intl`/`.toLocale*`, import individual Paraglide message modules (no barrel/`m`), and use locale link helpers.
+- **Comments and suppressions (`comments`, `suppressions`):** Zero code comments except single-line `// why: ...`, `/* why: ... */`, `/** @deprecated ... */` on exports, `/** @type { ... } */` in JS, `/// <reference ... />`, and bin shebangs; zero `*-ignore`, `*-disable`, or `data-brand-allow`.
 
 ## 4. Verify
 
-- Run `bunx hmziq-brand lint` and `bunx hmziq-brand check` (with built HTML so `above-h1`, `labels`, `footer-form`, and `duplicate-lede` run).
+- Run `bunx hmziq-brand lint` and `bunx hmziq-brand check --compact` (with built HTML so `above-h1`, `labels`, `footer-form`, and `duplicate-lede` run). Use `--errors-only` or `--max <n>` to trim output.

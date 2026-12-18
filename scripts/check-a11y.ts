@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, type Browser, type Page } from "playwright";
+import { cpus } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lightWaivers } from "../packages/brand-core/src/color.ts";
@@ -19,8 +20,7 @@ const distArg = distFlag === -1 ? join(root, "apps/site/dist") : args[distFlag +
 if (!distArg) throw new Error("--dist needs a directory");
 const dist = resolve(distArg);
 const skipBuild = args.includes("--no-build") || distFlag !== -1;
-const CONCURRENCY = 4;
-const BUILD_ATTEMPTS = 3;
+const CONCURRENCY = Math.min(8, Math.max(4, cpus().length));
 const MODES: Mode[] = ["light", "dark", "rtl"];
 const GATED = new Set(["critical", "serious"]);
 const IMPACT_ORDER = ["critical", "serious", "moderate", "minor", "waived", "unknown"];
@@ -31,19 +31,12 @@ const REFRESH_TARGET = /url=([^"'\s>]+)/i;
 const PALETTE_FILES = ["packages/brand-core/palette.css", "packages/brand-core/system.css"];
 
 async function build(): Promise<void> {
-  for (let attempt = 1; attempt <= BUILD_ATTEMPTS; attempt++) {
-    const proc = Bun.spawn(["bun", "run", "--filter", "brand-site", "build"], {
-      cwd: root,
-      stdout: "inherit",
-      stderr: "inherit",
-    });
-    if ((await proc.exited) === 0) return;
-    if (attempt < BUILD_ATTEMPTS) {
-      console.warn(`apps/site build failed (attempt ${attempt}); retrying in 10s`);
-      await Bun.sleep(10000);
-    }
-  }
-  throw new Error("apps/site build failed");
+  const proc = Bun.spawn(["bun", "run", "--filter", "brand-site", "build"], {
+    cwd: root,
+    stdout: "inherit",
+    stderr: "inherit",
+  });
+  if ((await proc.exited) !== 0) throw new Error("apps/site build failed");
 }
 
 async function collectRoutes(): Promise<string[]> {
@@ -133,10 +126,13 @@ function toFindings(route: string, mode: Mode, violations: AxeViolation[], waive
 }
 
 async function hydrateIslands(page: Page): Promise<void> {
+  const pending = await page.evaluate(() => document.querySelector("astro-island[ssr]") !== null);
+  if (!pending) return;
   await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 400) {
+    const step = Math.max(window.innerHeight, 600);
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
       window.scrollTo(0, y);
-      await new Promise((done) => setTimeout(done, 60));
+      await new Promise((done) => setTimeout(done, 15));
     }
     window.scrollTo(0, 0);
   });
@@ -220,26 +216,9 @@ function report(findings: Finding[]): number {
   return gated;
 }
 
-async function startServer(): Promise<Server> {
-  const proc = Bun.spawn(["bun", fileURLToPath(import.meta.url), SERVE, "--dist", dist], {
-    stdout: "pipe",
-    stderr: "inherit",
-  });
-  const stop = () => proc.kill();
-  process.once("exit", stop);
-  try {
-    const decoder = new TextDecoder();
-    let text = "";
-    for await (const chunk of proc.stdout) {
-      text += decoder.decode(chunk, { stream: true });
-      const port = text.match(/^PORT=(\d+)$/m)?.[1];
-      if (port) return { base: `http://127.0.0.1:${port}`, stop };
-    }
-    throw new Error("static server exited before reporting a port");
-  } catch (error) {
-    stop();
-    throw error;
-  }
+function startServer(): Server {
+  const server = serveDist();
+  return { base: `http://127.0.0.1:${server.port}`, stop: () => void server.stop(true) };
 }
 
 function launchBrowser(): Promise<Browser> {
@@ -263,7 +242,7 @@ async function main(): Promise<void> {
   if (!skipBuild) await build();
   const routes = await collectRoutes();
   const waivers = await loadWaivers();
-  const server = await startServer();
+  const server = startServer();
   let outcomes: Outcome[] = [];
   let browser: Browser | undefined;
   try {

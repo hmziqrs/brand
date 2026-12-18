@@ -10,7 +10,7 @@ Use this skill when migrating an existing Astro or SvelteKit project onto `@hmzi
 ## 1. Runtime & Packages
 
 - **Bun only:** `bun install`, `bun add`, `bun run`, `bunx`. Never `npm`, `npx`, `yarn`, `pnpm`, or `node`.
-- **Node floor:** `.nvmrc` at `22.23.4+` (Astro 7 + Node type stripping for `brand.config.ts` and `oxlint.config.ts`).
+- **Node floor:** `.nvmrc` at `22.18+` for Node type stripping (`brand.config.ts`, `oxlint.config.ts`), or `22.23+` when deploying via `cf` (`packages/brand-astro` and `packages/brand-svelte` declare `>=22.12`).
 - **Install matching versions together** (pin all three to the same version, using a workspace `catalog` in monorepos):
   - `@hmziqrs/brand-core`
   - `@hmziqrs/brand-astro` (for Astro) or `@hmziqrs/brand-svelte` (for SvelteKit)
@@ -26,11 +26,11 @@ Use this skill when migrating an existing Astro or SvelteKit project onto `@hmzi
 - **`brand.config.ts`:** Configure `web` scope (`paths`, `html: "dist"`, `stylesheet`, `profile: "hmziq"`, `enable: ["comments"]`) and a `repo` scope for `["comments", "suppressions"]` across scripts/packages.
 - **`oxlint.config.ts` & `.oxfmtrc.json`:** Extend `@hmziqrs/brand-check/oxlint` + `oxlint/type-aware` and `@hmziqrs/brand-check/oxfmt.json` (print width 120). Repeat preset keys in `.oxfmtrc.json` so editors match the CLI.
 - **`tsconfig.json`:** Extend `@hmziqrs/brand-check/tsconfig.strict.json` after the framework base tsconfig.
-- **Root scripts:** Wire `lint` (`hmziq-brand lint`), `fmt` / `fmt:check` (`hmziq-brand fmt`), `brand:check` (`hmziq-brand check`), `brand:check:source` (`hmziq-brand check --no-html`), `check-types`, `test`, and `qa`.
+- **Root scripts:** Wire `lint` (`hmziq-brand lint`), `fmt` (`hmziq-brand fmt`), `fmt:check` (`hmziq-brand fmt --check`), `brand:check` (`hmziq-brand check --compact`), `brand:check:source` (`hmziq-brand check --no-html --compact`), `check-types`, and `test`.
 
 ## 3. Stylesheet & Tokens
 
-- Tailwind v4 in CSS only (`@import "tailwindcss";` + `@import "#brand/styles/index.css";`).
+- Tailwind v4 in CSS only. For Astro: `@import "tailwindcss";` + `@import "#brand/styles/index.css";`. For SvelteKit: `@import "tailwindcss";`, `@import "tw-animate-css";`, `@import "@hmziqrs/brand-core/theme.css";`, then `@import "@hmziqrs/brand-svelte/styles/sources.css";`.
 - Tokens only: no `base-*`, no hex colors, no numbered Tailwind palettes, spacing on the kit's steps, radii by role (`rounded-control`, `rounded-card`, etc.). Concentric inner radii subtract the container inset: `rounded-control p-1` → `rounded-control-inner`, `rounded-card`/`rounded-overlay p-1` → `rounded-overlay-inner`, `p-2` → `rounded-card-inner`. Use `rounded-chip` for standalone keycaps/thumbnails. Never nest the same radius inside a padded rounded parent; compose shared components instead of hand-rolling.
 - Dark mode is default (`<html class="dark">`); light mode must work cleanly.
 - Zero hover/press/focus motion — feedback is color only.
@@ -56,13 +56,13 @@ Before writing or editing UI, load the `brand-ui` skill and run `bunx hmziq-bran
 - Ship `_headers` with `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy` (`X-Robots-Tag: noindex` on staging only). Detach path blocks from `/*`: immutable hashed assets (`/_astro/*`, `/_app/immutable/*`), `version.json` revalidate (SvelteKit), 86400 stale-while-revalidate for og/covers/fonts/media, 3600 for manifest/robots/sitemap/feed/llms, and `/*.md` with `Content-Type: text/markdown`. The CSP allows Firebase Analytics: `www.gstatic.com` scripts ('unsafe-inline' included), `www.googleapis.com` + `firebaseinstallations.googleapis.com` + `www.google-analytics.com` connects, and `www.google-analytics.com` images.
 - Analytics is disclosed by default and mounted by the kit `SiteLayout`. Configure it once in `site.ts` (`firebase`) or through the env contract in `.env.example` (`PUBLIC_ANALYTICS`, the seven `PUBLIC_FIREBASE_*` keys, `PUBLIC_TURNSTILE_SITEKEY`); opt out with `PUBLIC_ANALYTICS=false` or `firebase: false`. Never mount a page-local analytics component.
 - Infra checklist: one `/sitemap.xml` endpoint (exclude raw/media/token paths), a `robots.txt` endpoint naming it, `/feed.xml`, per-page og images, markdown and text twins for pages, `/llms.txt`, and a real `404.html`. Emit the sitemap link in the head.
-- New projects: `bun run new-project <svelte|astro> <folder>` is always static. Pass `--url`, `--domain`, `--worker`, and `--redirects-file` to set the site URL, custom domain, worker name, and redirect rules; `--static` stays accepted as a no-op. The generator writes `cloudflare.config.ts`, `_headers`, `_redirects`, and `.env.example`, then runs `hmziq-brand init` after install (with `--no-install` it prints the command instead).
+- New projects: `bun run new-project <svelte|astro> <folder>` always generates a static site. Pass `--url`, `--domain`, `--worker`, and `--redirects-file` to set the site URL, custom domain, worker name, and redirect rules. The generator writes `cloudflare.config.ts`, `_headers`, `_redirects`, and `.env.example`, then runs `hmziq-brand init` after install (with `--no-install` it prints the command instead).
 - Standard pages come from the kit builders (`standardLegalDocs`, `standardContactPage`, `standardNotFoundPage`, `standardFaqIntro` with the `pagesMessages` adapter), bilingual from brand messages. Pass site facts as input and keep project strings in `messages/`. Pricing is opt-out: remove the pricing page and its nav/footer links when the site has nothing to price.
 - If cutting over from Cloudflare Pages, detach the Pages custom domain, delete the leftover `CNAME` DNS record (`cf dns records delete`), deploy the Worker, then delete the legacy Pages project (`cf pages delete`).
 
 ## 6. Repository & Workflow Security
 
-- Follow [`.github/REPOSITORY_STANDARD.md`](../../.github/REPOSITORY_STANDARD.md) as the baseline. Enable merge commits only (disable squash and rebase).
+- Follow `.github/REPOSITORY_STANDARD.md` as the baseline. Enable merge commits only (disable squash and rebase).
 - Pull-request CI runs automatically on `pull_request` with a read-only token and no secrets; returning fork contributors need no approval and first-time contributors need one. Never use `pull_request_target`.
 - Restrict Actions to GitHub-owned actions plus an explicit third-party allowlist (at least `oven-sh/setup-bun@*`), keep default workflow permissions read-only and disable Actions approval of pull requests.
 - Put deploy and publish jobs behind `cloudflare`, `npm` and `github-pages` environments whose branch policy allows only the default branch, and store their credentials as environment secrets. Guard those jobs by default-branch ref and concurrency, never deploy fork artifacts, and verify the tip of the default branch before deploying.

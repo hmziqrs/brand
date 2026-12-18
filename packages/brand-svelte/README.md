@@ -55,8 +55,8 @@ src/lib/
   `packages/brand-svelte/src/lib`; a project the kit is copied into points it
   at `src/lib/brand`.
 - Colors come only from core's `theme.css`. `src/lib/styles/kit.css` loads the
-  framework CSS (`tailwindcss`, `tw-animate-css`, `shadcn-svelte/tailwind.css`)
-  and nothing else: the color variables `shadcn-svelte init` writes into it are
+  framework CSS (`tailwindcss` and `tw-animate-css`) and the shared custom variants:
+  the color variables `shadcn-svelte init` writes into it are
   deleted again after every init, and the app stylesheet loads the theme next
   to it — framework CSS **first**, then `@hmziqrs/brand-core/theme.css`, or
   Tailwind's `@theme inline` utilities don't pick the tokens up.

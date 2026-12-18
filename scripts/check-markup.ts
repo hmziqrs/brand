@@ -192,11 +192,26 @@ function compare(svelteHtml: string, astroHtml: string): { drifted: string[]; bo
   return { drifted, body };
 }
 
-const astroRendered = await renderAstro([...targets, ...astroOnly]).catch((error: Error) => {
+const astroPromise = renderAstro([...targets, ...astroOnly]).catch((error: Error) => {
   for (const target of targets) failures.set(target.name, `astro render: ${error.message.split("\n")[0]}`);
   console.log(error.message);
   return new Map<string, Rendered>();
 });
+const sveltePromise = Promise.all(
+  targets.map(async (target): Promise<readonly [string, Rendered]> => {
+    try {
+      const html = await renderSvelte(
+        target.svelte,
+        { ...target.props, ...withFunctions(target.functions) },
+        target.slots,
+      );
+      return [target.name, html];
+    } catch (error) {
+      return [target.name, { error: error instanceof Error ? error.message : String(error) }];
+    }
+  }),
+).then((entries) => new Map(entries));
+const [astroRendered, svelteRendered] = await Promise.all([astroPromise, sveltePromise]);
 
 function checkAstroOnly(target: Target, html: Rendered | undefined): number {
   if (typeof html !== "string") {
@@ -225,16 +240,7 @@ for (const name of names) {
   }
   const target = targets.find((entry) => entry.name === name);
   if (!target) continue;
-  let svelteHtml: Rendered;
-  try {
-    svelteHtml = await renderSvelte(
-      target.svelte,
-      { ...target.props, ...withFunctions(target.functions) },
-      target.slots,
-    );
-  } catch (error) {
-    svelteHtml = { error: error instanceof Error ? error.message : String(error) };
-  }
+  const svelteHtml = svelteRendered.get(name) ?? { error: "no svelte output" };
   const astroHtml = astroRendered.get(name) ?? { error: "no astro output" };
   const renderErrors = [
     typeof svelteHtml === "string" ? null : `svelte: ${svelteHtml.error.split("\n")[0]}`,

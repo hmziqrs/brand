@@ -209,11 +209,10 @@ if (import.meta.main) {
   const force = process.argv.includes("--force");
   if (!check) ensureGenerated();
   if (check) {
-    const stale = targets.filter((target) => !stamped(target).fresh);
-    for (const target of stale) {
-      const { have } = stamped(target);
+    const stale = targets.map((target) => ({ target, state: stamped(target) })).filter(({ state }) => !state.fresh);
+    for (const { target, state } of stale) {
       console.error(
-        `${target.name} dist is ${have ? "stale" : "missing or unstamped"}: run bun ${shown(fileURLToPath(import.meta.url))}`,
+        `${target.name} dist is ${state.have ? "stale" : "missing or unstamped"}: run bun ${shown(fileURLToPath(import.meta.url))}`,
       );
     }
     process.exit(stale.length === 0 ? 0 : 1);

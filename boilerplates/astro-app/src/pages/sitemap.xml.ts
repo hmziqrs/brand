@@ -25,5 +25,10 @@ export const GET: APIRoute = async () => {
     locales,
     { url: site.url, baseLocale, basePath: site.basePath },
   );
-  return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
+  return new Response(xml, {
+    headers: {
+      "content-type": "application/xml; charset=utf-8",
+      "cache-control": "public, max-age=0, must-revalidate",
+    },
+  });
 };

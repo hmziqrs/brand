@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import type { Dirent } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -92,21 +92,35 @@ function repoScope(): string {
 }
 
 function uiScope(stylesheet: string | null): string {
+  if (stylesheet !== null) {
+    return `    {
+      name: "ui",
+      paths: ["src"],
+      html: "dist",
+      stylesheet: ${JSON.stringify(stylesheet)},
+      profile: "hmziq",
+    },`;
+  }
   const rules = [
     "colors",
     "motion",
+    "controls",
     "labels",
     "scale",
     "scale-names",
     "radius-nesting",
-    ...(stylesheet === null ? [] : ["classes"]),
+    "primitive-copy",
+    "suppressions",
+    "kit-shadow",
+    "sources",
     "above-h1",
+    "footer-form",
+    "duplicate-lede",
   ];
-  const sheet = stylesheet === null ? "" : `\n      stylesheet: ${JSON.stringify(stylesheet)},`;
   return `    {
       name: "ui",
       paths: ["src"],
-      html: "dist",${sheet}
+      html: "dist",
       rules: [${rules.map((rule) => `"${rule}"`).join(", ")}],
     },`;
 }
@@ -164,14 +178,14 @@ const hookSettings = `{
 `;
 
 const agentsRules = [
-  'Before building UI run `bunx hmziq-brand find "<need>"`; compose the primitive and driver it names. Run `bunx hmziq-brand families` before adding any component.',
-  "Never add a component that only presets another component's prop: use the family recipe `bunx hmziq-brand show <Name>` lists instead.",
+  'Before building UI run `bunx hmziq-brand find "<need>" --compact`; compose the primitive and driver it names. Run `bunx hmziq-brand families --compact` before adding any component.',
+  "Never add a component that only presets another component's prop: use the family recipe `bunx hmziq-brand show <Name> --props` lists instead.",
   "Every new shared component needs a family or a job and a docs entry; run `bunx hmziq-brand find` first so it does not copy a kit piece.",
 ];
 
 function frameworkRule(framework: Framework): string | null {
   if (framework !== "astro" && framework !== "svelte") return null;
-  return `Framework: ${framework} — pass --framework ${framework} to hmziq-brand find/show (auto-detected).`;
+  return `Framework: ${framework} (auto-detected by hmziq-brand find/show).`;
 }
 
 function writeAgents(cwd: string, nonUi: boolean): void {
@@ -230,17 +244,25 @@ function writeSkills(cwd: string, nonUi: boolean, force: boolean): void {
   for (const entry of readdirSync(source, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     if (nonUi && entry.name === "brand-ui") continue;
-    const skillFile = join(source, entry.name, "SKILL.md");
+    const skillDir = join(source, entry.name);
+    const skillFile = join(skillDir, "SKILL.md");
     if (!existsSync(skillFile)) continue;
     const content = readFileSync(skillFile, "utf8");
     for (const target of targets) {
-      const dest = join(target, entry.name, "SKILL.md");
+      const destDir = join(target, entry.name);
+      const dest = join(destDir, "SKILL.md");
       const full = join(cwd, dest);
       if (existsSync(full) && readFileSync(full, "utf8") === content) {
         console.log(`skipped ${dest} (up to date)`);
         continue;
       }
-      write(cwd, dest, content, force);
+      if (existsSync(full) && !force) {
+        console.log(`skipped ${dest} (exists; use --force to overwrite)`);
+        continue;
+      }
+      mkdirSync(join(cwd, target), { recursive: true });
+      cpSync(skillDir, join(cwd, destDir), { recursive: true, force: true });
+      console.log(`created ${dest}`);
     }
   }
 }
@@ -282,10 +304,17 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
   const brandName = typescript ? "brand.config.ts" : "brand.config.mjs";
   const i18n = existsSync(join(cwd, "project.inlang", "settings.json"));
   writeBrand(cwd, brandName, brandConfig(options.nonUi, findStylesheet(cwd), typescript, i18n), options.force);
-  const legacy = [".oxlintrc.json", ".oxlintrc.jsonc"].find((name) => existsSync(join(cwd, name)));
+  const existingOxlint = [
+    "oxlint.config.ts",
+    "oxlint.config.mts",
+    "oxlint.config.mjs",
+    "oxlint.config.cjs",
+    ".oxlintrc.json",
+    ".oxlintrc.jsonc",
+  ].find((name) => existsSync(join(cwd, name)));
   const oxlintName = typescript ? "oxlint.config.ts" : "oxlint.config.mjs";
-  if (legacy !== undefined) {
-    console.log(`skipped ${oxlintName} (${legacy} exists; add "@hmziqrs/brand-check/oxlint" to its extends)`);
+  if (existingOxlint !== undefined && (existingOxlint !== oxlintName || !options.force)) {
+    console.log(`skipped ${oxlintName} (${existingOxlint} exists; add "@hmziqrs/brand-check/oxlint" to its extends)`);
   } else {
     write(cwd, oxlintName, oxlintConfig, options.force);
   }

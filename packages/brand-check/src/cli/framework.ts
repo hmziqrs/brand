@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 export type Framework = "astro" | "svelte" | "all";
 
@@ -9,20 +9,31 @@ const astroPackages = ["@hmziqrs/brand-astro", "astro"];
 const sveltePackages = ["@hmziqrs/brand-svelte", "@sveltejs/kit", "svelte"];
 const agentsFrameworkLine = /Framework:\s*(astro|svelte)\b/i;
 
-function readAgentsFramework(cwd: string): "astro" | "svelte" | null {
-  const file = join(cwd, "AGENTS.md");
-  if (!existsSync(file)) return null;
+function parseAgentsFramework(file: string): "astro" | "svelte" | null {
   try {
     for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
       const match = line.match(agentsFrameworkLine);
-      if (match?.[1] !== undefined) {
-        return match[1].toLowerCase() as "astro" | "svelte";
-      }
+      if (match?.[1] !== undefined) return match[1].toLowerCase() as "astro" | "svelte";
     }
   } catch {
     return null;
   }
   return null;
+}
+
+function readAgentsFramework(cwd: string): "astro" | "svelte" | null {
+  let dir = resolve(cwd);
+  for (;;) {
+    const file = join(dir, "AGENTS.md");
+    if (existsSync(file)) {
+      const found = parseAgentsFramework(file);
+      if (found !== null) return found;
+    }
+    if (existsSync(join(dir, ".git"))) return null;
+    const parent = dirname(dir);
+    if (parent === dir) return null;
+    dir = parent;
+  }
 }
 
 function detectProjectFramework(cwd: string): Framework {
@@ -34,8 +45,9 @@ function detectProjectFramework(cwd: string): Framework {
       const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as {
         dependencies?: Record<string, unknown>;
         devDependencies?: Record<string, unknown>;
+        peerDependencies?: Record<string, unknown>;
       };
-      const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+      const deps = { ...pkg.peerDependencies, ...pkg.dependencies, ...pkg.devDependencies };
       if (astroPackages.some((name) => Object.hasOwn(deps, name))) hasAstro = true;
       if (sveltePackages.some((name) => Object.hasOwn(deps, name))) hasSvelte = true;
     } catch {
