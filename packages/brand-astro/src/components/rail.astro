@@ -4,7 +4,8 @@ import { railList, railMarker } from "@hmziqrs/brand-core/recipes";
 import type { RailItemData, RailProps } from "@hmziqrs/brand-core/props";
 import { getLocale } from "$paraglide/runtime.js";
 import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
-import { cn } from "#brand/brand-utils.ts";
+import { railGroupListId, railStorageKey } from "@hmziqrs/brand-core/rail";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import RailGroup from "#brand/components/rail-group.astro";
 import RailItem from "#brand/components/rail-item.astro";
 import type { Root } from "#brand/types.ts";
@@ -31,12 +32,15 @@ const {
   label,
   "data-slot": slotProp,
   labels,
+  persistKey,
   class: className,
   ...rest
 } = Astro.props;
 const locale = getLocale();
 const grouped = groups !== undefined;
 const slot = slotProp ?? (driver === "scrollspy" ? "toc" : "rail");
+const uid = pageId(Astro.locals, slot);
+const storageKey = persistKey ? railStorageKey(persistKey) : undefined;
 const hasItem = Astro.slots.has("item");
 const hasAfter = Astro.slots.has("after");
 const hasRow = Astro.slots.has("default");
@@ -67,7 +71,7 @@ const rowsOf = (list: readonly RailItemData[], gi: number): Promise<RowData[]> =
   return Promise.all(
     visible.map(async (row) => ({
       ...row,
-      listId: `${slot}-${gi}-${row.key}`,
+      listId: `${uid}-${gi}-${row.key}`,
       body: await rowBody(row.entry, row.index, isCurrentOf(row.entry)),
       after: hasAfter && isCurrentOf(row.entry) ? await Astro.slots.render("after", [row.entry, row.index]) : "",
     })),
@@ -76,7 +80,7 @@ const rowsOf = (list: readonly RailItemData[], gi: number): Promise<RowData[]> =
 
 const sections = grouped
   ? await Promise.all(
-      (groups ?? []).map(async (group, gi) => ({ group, rows: await rowsOf(group.items, gi) })),
+      (groups ?? []).map(async (group, gi) => ({ group, gi, rows: await rowsOf(group.items, gi) })),
     )
   : [];
 const shown = sections.filter((section) => section.rows.length > 0);
@@ -86,12 +90,24 @@ const flatEmpty = !grouped && filter !== "" && itemRows.length === 0;
 
 ---
 
-<RootTag {...rest} aria-label={grouped ? label : undefined} data-slot={slot} data-rail-driver={driver} class={rootClass}>
+<RootTag
+  {...rest}
+  aria-label={grouped ? label : undefined}
+  data-slot={slot}
+  data-rail-driver={driver}
+  data-rail-storage={storageKey}
+  class={rootClass}
+>
   {
     grouped ? (
       shown.length > 0 ? (
         shown.map((section) => (
-          <RailGroup title={section.group.title} badge={section.group.badge}>
+          <RailGroup
+            title={section.group.title}
+            badge={section.group.badge}
+            collapsible={section.group.collapsible === true}
+            listId={railGroupListId(uid, section.gi)}
+          >
             {section.rows.map((row) => (
               <RailItem
                 item={row.entry}
@@ -153,6 +169,26 @@ const flatEmpty = !grouped && filter !== "" && itemRows.length === 0;
     )
   }
   {grouped && marker && <span aria-hidden="true" data-rail-marker class={railMarker}></span>}
+  {
+    grouped && storageKey !== undefined && (
+      <script is:inline define:vars={{ storageKey }}>
+(() => {
+  const root = document.currentScript.parentElement;
+  let folded = [];
+  try {
+    folded = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+  } catch {}
+  if (!Array.isArray(folded)) return;
+  for (const toggle of root.querySelectorAll("[data-rail-group-toggle]")) {
+    const list = root.querySelector(`[id="${toggle.getAttribute("aria-controls")}"]`);
+    if (!list || list.querySelector("[aria-current]") || !folded.includes(toggle.dataset.railGroupToggle)) continue;
+    toggle.setAttribute("aria-expanded", "false");
+    list.hidden = true;
+  }
+})();
+      </script>
+    )
+  }
 </RootTag>
 
 <script>

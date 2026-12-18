@@ -37,7 +37,7 @@ const columns =
           : "grid-cols-[minmax(0,1fr)]";
 const startClass = railAt === "lg" ? "hidden min-w-0 lg:block" : "min-w-0";
 const sideClass = menu
-  ? "flex flex-col gap-6 max-md:hidden max-md:pb-2 md:sticky md:top-(--reading-top) md:max-h-[calc(100vh-var(--reading-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]"
+  ? "flex flex-col gap-6 max-md:hidden max-md:pb-2 md:sticky md:top-(--reading-top) md:max-h-[calc(100vh-var(--reading-top)-1rem)] md:overflow-y-auto md:-ms-1 md:ps-1 md:pe-2 md:[scrollbar-width:thin]"
   : "flex flex-col gap-6 lg:sticky lg:top-(--reading-top) lg:max-h-[calc(100vh-var(--reading-top)-1rem)] lg:overflow-y-auto lg:pe-2 lg:[scrollbar-width:thin]";
 const mainClass = measure ? "min-w-0 max-w-[46rem]" : "min-w-0";
 ---

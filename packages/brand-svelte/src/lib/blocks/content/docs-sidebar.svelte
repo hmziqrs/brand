@@ -11,7 +11,7 @@
 		hrefForSlug,
 		homeHref: _homeHref,
 		versions: _versions,
-		persistenceKey: _persistenceKey,
+		persistenceKey,
 		labels,
 		class: className,
 		...rest
@@ -44,6 +44,7 @@
 	label={labelText}
 	data-slot="docs-sidebar"
 	data-pagefind-ignore
+	persistKey={persistenceKey ? `docs-sidebar-${persistenceKey}` : "docs-sidebar"}
 	class={className}
 	{...rest}
 	{labels}

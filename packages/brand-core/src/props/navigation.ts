@@ -36,11 +36,14 @@ export type RailProps = {
   label?: string;
   "data-slot"?: string;
   labels?: Partial<RailLabels>;
+  persistKey?: string;
 };
 
 export type RailGroupProps = {
   title?: string;
   badge?: string;
+  collapsible?: boolean;
+  listId?: string;
 };
 
 export type RailItemProps = {

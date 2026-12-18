@@ -5009,7 +5009,8 @@
 			"title": "rail-group",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
 				"local:tag",

@@ -6,7 +6,14 @@ import {
   placeRailMarker,
   railContains,
   railFind,
+  railFoldedIds,
+  railGroupListId,
   railLinkId,
+  railSetFolded,
+  railStorageKey,
+  railUnfoldCurrent,
+  readRailFolded,
+  writeRailFolded,
   railOffset,
   railSpy,
 } from "../src/rail";
@@ -406,5 +413,129 @@ describe("bindRail marker direction", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(marker.style.transform).toBe("translate(-20px, 40px)");
     document.documentElement.removeAttribute("dir");
+  });
+});
+
+describe("rail group folds", () => {
+  const groups = [
+    { title: "Start", items: [{ id: "intro", label: "Introduction", href: "/docs/" }] },
+    { title: "Reference", items: tree },
+    { items: [{ id: "loose", label: "Loose", href: "/loose" }] },
+  ];
+
+  function memoryStore(initial?: string) {
+    const values = new Map<string, string>(initial ? [["brand-rail:docs", initial]] : []);
+    return {
+      values,
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => void values.set(key, value),
+    };
+  }
+
+  it("namespaces the storage key and derives group list ids from the slot and index", () => {
+    expect(railStorageKey("docs")).toBe("brand-rail:docs");
+    expect(railGroupListId("docs-sidebar", 2)).toBe("docs-sidebar-group-2");
+  });
+
+  it("reads only unique string ids from stored JSON", () => {
+    expect(railFoldedIds('["Start","Start",3,null,"Reference"]')).toEqual(["Start", "Reference"]);
+    expect(railFoldedIds('{"Start":true}')).toEqual([]);
+    expect(railFoldedIds("not json")).toEqual([]);
+    expect(railFoldedIds(null)).toEqual([]);
+  });
+
+  it("folds and unfolds an id without changing the list when nothing moves", () => {
+    const folded = railSetFolded([], "Start", true);
+    expect(folded).toEqual(["Start"]);
+    expect(railSetFolded(folded, "Start", true)).toBe(folded);
+    expect(railSetFolded(folded, "Start", false)).toEqual([]);
+    expect(railSetFolded(folded, "Reference", false)).toBe(folded);
+  });
+
+  it("unfolds the group that holds the current item and keeps the rest folded", () => {
+    const folded = ["Start", "Reference"];
+    expect(railUnfoldCurrent(folded, groups, "props")).toEqual(["Start"]);
+    expect(railUnfoldCurrent(folded, groups, "/docs/install")).toEqual(["Start"]);
+    expect(railUnfoldCurrent(["Start"], groups, "missing")).toEqual(["Start"]);
+  });
+
+  it("returns the same array when the current group is not folded", () => {
+    const folded = ["Start"];
+    expect(railUnfoldCurrent(folded, groups, "missing")).toBe(folded);
+  });
+
+  it("reads and writes the folded titles through the store", () => {
+    const store = memoryStore('["Reference"]');
+    expect(readRailFolded(store, "brand-rail:docs")).toEqual(["Reference"]);
+    writeRailFolded(store, "brand-rail:docs", ["Start"]);
+    expect(store.values.get("brand-rail:docs")).toBe('["Start"]');
+  });
+
+  it("falls back to no folds when the store is missing or throws", () => {
+    const throwing = {
+      getItem: () => {
+        throw new Error("denied");
+      },
+      setItem: () => {
+        throw new Error("denied");
+      },
+    };
+    expect(readRailFolded(undefined, "brand-rail:docs")).toEqual([]);
+    expect(readRailFolded(throwing, "brand-rail:docs")).toEqual([]);
+    expect(() => writeRailFolded(throwing, "brand-rail:docs", ["Start"])).not.toThrow();
+  });
+});
+
+describe("bindRail titled groups", () => {
+  function mountGroups(stored: string | null, current = "") {
+    if (stored !== null) localStorage.setItem("brand-rail:docs", stored);
+    const root = document.createElement("nav");
+    root.dataset.railDriver = "route";
+    root.dataset.railStorage = "brand-rail:docs";
+    root.innerHTML = `<div data-rail-group><h2><button type="button" data-rail-group-toggle="Start" aria-expanded="true" aria-controls="g-0">Start</button></h2><ul id="g-0"><li><a href="/a"${current === "a" ? ' aria-current="page"' : ""}>A</a></li></ul></div>
+      <div data-rail-group><h2><button type="button" data-rail-group-toggle="Reference" aria-expanded="true" aria-controls="g-1">Reference</button></h2><ul id="g-1"><li><a href="/b"${current === "b" ? ' aria-current="page"' : ""}>B</a></li></ul></div>`;
+    document.body.append(root);
+    disposers.push(bindRail(root));
+    const toggle = (title: string) => root.querySelector<HTMLButtonElement>(`[data-rail-group-toggle="${title}"]`);
+    const list = (id: string) => document.getElementById(id);
+    return { root, toggle, list };
+  }
+
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  it("folds a stored group on load and keeps the others open", () => {
+    const { toggle, list } = mountGroups('["Reference"]');
+    expect(toggle("Reference")?.getAttribute("aria-expanded")).toBe("false");
+    expect(list("g-1")?.hidden).toBe(true);
+    expect(toggle("Start")?.getAttribute("aria-expanded")).toBe("true");
+    expect(list("g-0")?.hidden).toBe(false);
+  });
+
+  it("opens the group that holds the current link despite a stored fold", () => {
+    const { toggle, list } = mountGroups('["Reference"]', "b");
+    expect(toggle("Reference")?.getAttribute("aria-expanded")).toBe("true");
+    expect(list("g-1")?.hidden).toBe(false);
+  });
+
+  it("flips the group and writes the folded titles to the store on click", () => {
+    const { toggle, list } = mountGroups(null);
+    toggle("Start")?.click();
+    expect(toggle("Start")?.getAttribute("aria-expanded")).toBe("false");
+    expect(list("g-0")?.hidden).toBe(true);
+    expect(localStorage.getItem("brand-rail:docs")).toBe('["Start"]');
+    toggle("Start")?.click();
+    expect(localStorage.getItem("brand-rail:docs")).toBe("[]");
+  });
+
+  it("stores nothing without a storage key", () => {
+    const root = document.createElement("nav");
+    root.dataset.railDriver = "route";
+    root.innerHTML = `<button type="button" data-rail-group-toggle="Start" aria-expanded="true" aria-controls="g-x">Start</button><ul id="g-x"><li>A</li></ul>`;
+    document.body.append(root);
+    disposers.push(bindRail(root));
+    root.querySelector<HTMLButtonElement>("button")?.click();
+    expect(localStorage.length).toBe(0);
   });
 });

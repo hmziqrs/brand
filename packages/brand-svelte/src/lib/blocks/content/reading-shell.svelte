@@ -53,7 +53,7 @@
 	const sideClass = $derived(
 		railAt === "md"
 			? cn(
-					"flex flex-col gap-6 max-md:pb-2 md:sticky md:top-(--reading-top) md:max-h-[calc(100vh-var(--reading-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]",
+					"flex flex-col gap-6 max-md:pb-2 md:sticky md:top-(--reading-top) md:max-h-[calc(100vh-var(--reading-top)-1rem)] md:overflow-y-auto md:-ms-1 md:ps-1 md:pe-2 md:[scrollbar-width:thin]",
 					!open && "max-md:hidden",
 				)
 			: "flex flex-col gap-6 lg:sticky lg:top-(--reading-top) lg:max-h-[calc(100vh-var(--reading-top)-1rem)] lg:overflow-y-auto lg:pe-2 lg:[scrollbar-width:thin]",

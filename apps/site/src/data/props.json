@@ -3765,6 +3765,16 @@
       "name": "badge",
       "type": "string",
       "optional": true
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "optional": true
+    },
+    {
+      "name": "listId",
+      "type": "string",
+      "optional": true
     }
   ],
   "RailItemProps": [
@@ -3863,6 +3873,11 @@
     {
       "name": "labels",
       "type": "Partial<RailLabels>",
+      "optional": true
+    },
+    {
+      "name": "persistKey",
+      "type": "string",
       "optional": true
     }
   ],

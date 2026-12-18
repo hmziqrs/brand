@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { BitsConfig } from "bits-ui";
 	import type { Component } from "svelte";
+	import CollapsibleDemo from "./collapsible.svelte";
 	import DocsSidebarDemo from "./docs-sidebar.svelte";
 	import IndexDemo from "./index.svelte";
 	import MarkerDemo from "./marker.svelte";
@@ -12,6 +13,7 @@
 	import StaticDemo from "./static.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
+		"collapsible": CollapsibleDemo,
 		"docs-sidebar": DocsSidebarDemo,
 		"index": IndexDemo,
 		"marker": MarkerDemo,

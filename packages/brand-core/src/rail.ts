@@ -1,4 +1,4 @@
-import type { RailDriver, RailItemData } from "./props/navigation.ts";
+import type { RailDriver, RailGroupData, RailItemData } from "./props/navigation.ts";
 import { activeHeading, isRendered, scrollSpy } from "./scroll-spy.ts";
 
 export type RailBox = { x: number; y: number; height: number };
@@ -82,6 +82,68 @@ function isVisibleWithin(el: Element, root: HTMLElement): boolean {
   return true;
 }
 
+export type RailStore = Pick<Storage, "getItem" | "setItem">;
+
+export function railStore(): RailStore | undefined {
+  try {
+    return globalThis.localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+export function railStorageKey(persistKey: string): string {
+  return `brand-rail:${persistKey}`;
+}
+
+export function railGroupListId(slot: string, index: number): string {
+  return `${slot}-group-${index}`;
+}
+
+export function railFoldedIds(raw: string | null | undefined): readonly string[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return [...new Set(parsed.filter((id): id is string => typeof id === "string"))];
+  } catch {
+    return [];
+  }
+}
+
+export function readRailFolded(store: RailStore | undefined, storageKey: string): readonly string[] {
+  try {
+    return railFoldedIds(store?.getItem(storageKey));
+  } catch {
+    return [];
+  }
+}
+
+export function writeRailFolded(store: RailStore | undefined, storageKey: string, folded: readonly string[]): void {
+  try {
+    store?.setItem(storageKey, JSON.stringify(folded));
+  } catch {}
+}
+
+export function railSetFolded(folded: readonly string[], id: string, isFolded: boolean): readonly string[] {
+  if (folded.includes(id) === isFolded) return folded;
+  return isFolded ? [...folded, id] : folded.filter((item) => item !== id);
+}
+
+export function railHoldsCurrent(items: readonly RailItemData[], current: string | undefined): boolean {
+  return items.some((item) => railContains(item, current));
+}
+
+export function railUnfoldCurrent(
+  folded: readonly string[],
+  groups: readonly RailGroupData[],
+  current: string | undefined,
+): readonly string[] {
+  const held = groups.flatMap((group) => (group.title && railHoldsCurrent(group.items, current) ? [group.title] : []));
+  const next = folded.filter((id) => !held.includes(id));
+  return next.length === folded.length ? folded : next;
+}
+
 export function syncRailItems(root: HTMLElement): HTMLAnchorElement[] {
   const links = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
   for (const link of links) {
@@ -100,12 +162,25 @@ export function watchRailLayout(onLayout: () => void): () => void {
   return () => observer.disconnect();
 }
 
+function groupList(root: HTMLElement, toggle: HTMLElement): HTMLElement | null {
+  const controls = toggle.getAttribute("aria-controls");
+  return controls ? root.querySelector<HTMLElement>(`[id="${controls}"]`) : null;
+}
+
+function setGroupOpen(root: HTMLElement, toggle: HTMLElement, open: boolean): void {
+  toggle.setAttribute("aria-expanded", String(open));
+  const list = groupList(root, toggle);
+  if (list) list.hidden = !open;
+}
+
 export function bindRail(root: HTMLElement): () => void {
   const marker = root.querySelector<HTMLElement>("[data-rail-marker]");
   const driver = root.dataset.railDriver as RailDriver | undefined;
+  const storageKey = root.dataset.railStorage;
+  const groupToggles = [...root.querySelectorAll<HTMLElement>("[data-rail-group-toggle]")];
   let frame = 0;
   let resize: ResizeObserver | undefined;
-  let layout: (() => void) | undefined;
+  const layouts: (() => void)[] = [];
   let dirObserver: MutationObserver | undefined;
   let stop: (() => void) | undefined;
 
@@ -113,10 +188,19 @@ export function bindRail(root: HTMLElement): () => void {
     if (marker) placeRailMarker(root, marker);
   };
 
+  if (groupToggles.length > 0) {
+    const folded = storageKey ? readRailFolded(railStore(), storageKey) : [];
+    for (const toggle of groupToggles) {
+      const holds = Boolean(groupList(root, toggle)?.querySelector("[aria-current]"));
+      setGroupOpen(root, toggle, holds || !folded.includes(toggle.dataset.railGroupToggle ?? ""));
+    }
+  }
+
   if (marker) {
     place();
     resize = new ResizeObserver(place);
     resize.observe(root);
+    layouts.push(watchRailLayout(place));
     dirObserver = new MutationObserver(place);
     dirObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
     frame = requestAnimationFrame(() => {
@@ -127,6 +211,18 @@ export function bindRail(root: HTMLElement): () => void {
 
   const onClick = (event: Event) => {
     if (!(event.target instanceof Element)) return;
+    const group = event.target.closest<HTMLElement>("[data-rail-group-toggle]");
+    if (group && root.contains(group)) {
+      const open = group.getAttribute("aria-expanded") !== "true";
+      setGroupOpen(root, group, open);
+      if (storageKey) {
+        const store = railStore();
+        const folded = railSetFolded(readRailFolded(store, storageKey), group.dataset.railGroupToggle ?? "", !open);
+        writeRailFolded(store, storageKey, folded);
+      }
+      place();
+      return;
+    }
     const toggle = event.target.closest<HTMLElement>("[data-rail-toggle]");
     if (!toggle || !root.contains(toggle)) return;
     const open = toggle.getAttribute("aria-expanded") !== "true";
@@ -167,13 +263,13 @@ export function bindRail(root: HTMLElement): () => void {
   };
 
   if (driver === "scrollspy") {
-    layout = watchRailLayout(bind);
+    layouts.push(watchRailLayout(bind));
     bind();
   }
 
   return () => {
     resize?.disconnect();
-    layout?.();
+    for (const dispose of layouts) dispose();
     dirObserver?.disconnect();
     stop?.();
     root.removeEventListener("click", onClick);

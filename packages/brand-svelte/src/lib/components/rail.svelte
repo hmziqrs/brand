@@ -4,7 +4,22 @@
 	import { untrack } from "svelte";
 	import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
 	import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
-	import { railContains, railFind, railMarkerBox, railSpy, syncRailItems, watchRailLayout, type RailBox } from "@hmziqrs/brand-core/rail";
+	import {
+		railContains,
+		railFind,
+		railGroupListId,
+		railMarkerBox,
+		railSetFolded,
+		railSpy,
+		railStorageKey,
+		railStore,
+		railUnfoldCurrent,
+		readRailFolded,
+		syncRailItems,
+		watchRailLayout,
+		writeRailFolded,
+		type RailBox,
+	} from "@hmziqrs/brand-core/rail";
 	import { railList, railMarker } from "@hmziqrs/brand-core/recipes";
 	import type { RailItemData, RailProps } from "@hmziqrs/brand-core/props";
 	import { brandLocale } from "$brand/i18n.js";
@@ -13,7 +28,15 @@
 	import RailItem from "$brand/components/rail-item.svelte";
 
 	type Row = { entry: RailItemData; key: number; index: number };
-	type RowList = { gi: number; title?: string; badge?: string; collapsible: boolean; rows: Row[] };
+	type RowList = {
+		gi: number;
+		title?: string;
+		badge?: string;
+		collapsible: boolean;
+		foldable?: boolean;
+		listId?: string;
+		rows: Row[];
+	};
 
 	let {
 		items,
@@ -26,6 +49,7 @@
 		label,
 		"data-slot": slotProp,
 		labels,
+		persistKey,
 		item: rowSnippet,
 		after,
 		oncurrentchange,
@@ -38,6 +62,7 @@
 			after?: Snippet<[RailItemData, number]>;
 			oncurrentchange?: (detail: { id: string; label: string }) => void;
 		} = $props();
+	const uid = $props.id();
 
 	const locale = brandLocale();
 	const slot = $derived(slotProp ?? (driver === "scrollspy" ? "toc" : "rail"));
@@ -50,6 +75,7 @@
 	let box = $state<RailBox>();
 	let glide = $state(false);
 	let layout = $state(0);
+	let folded = $state<readonly string[]>([]);
 
 	const matchesRow = (entry: RailItemData): boolean =>
 		matchesSearch(entry.label, filter, locale) || (entry.children ?? []).some(matchesRow);
@@ -58,8 +84,16 @@
 			.map((entry, key) => ({ entry, key }))
 			.filter(({ entry }) => matchesRow(entry))
 			.map((row, index) => ({ ...row, index }));
-	const listIdOf = (gi: number, key: number) => `${slot}-${gi}-${key}`;
+	const listIdOf = (gi: number, key: number) => `${slot}-${uid}-${gi}-${key}`;
 	const isOpen = (id: string, entry: RailItemData) => toggled[id] ?? railContains(entry, current);
+	const groupOpen = (section: RowList) => !section.foldable || !folded.includes(section.title ?? "");
+	const setGroupOpen = (title: string, open: boolean) => {
+		folded = railSetFolded(folded, title, !open);
+		if (persistKey === undefined) return;
+		const store = railStore();
+		const key = railStorageKey(persistKey);
+		writeRailFolded(store, key, railSetFolded(readRailFolded(store, key), title, !open));
+	};
 
 	const sections = $derived(
 		(groups ?? [])
@@ -68,6 +102,8 @@
 				title: group.title,
 				badge: group.badge,
 				collapsible: group.collapsible ?? true,
+				foldable: group.collapsible === true && Boolean(group.title),
+				listId: railGroupListId(`${slot}-${uid}`, gi),
 				rows: rowsOf(group.items),
 			}))
 			.filter((section) => section.rows.length > 0),
@@ -104,6 +140,19 @@
 	};
 
 	$effect(() => {
+		if (persistKey === undefined) return;
+		folded = readRailFolded(railStore(), railStorageKey(persistKey));
+	});
+
+	$effect(() => {
+		void currentId;
+		void groups;
+		const before = untrack(() => folded);
+		const next = railUnfoldCurrent(before, groups ?? [], currentId);
+		if (next !== before) folded = next;
+	});
+
+	$effect(() => {
 		if (driver !== "scrollspy" || !root) return;
 		return watchRailLayout(() => (layout += 1));
 	});
@@ -135,10 +184,12 @@
 		watch.observe(nav);
 		const direction = new MutationObserver(() => (box = railMarkerBox(nav)));
 		direction.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+		const layoutWatch = watchRailLayout(() => (box = railMarkerBox(nav)));
 		const frame = requestAnimationFrame(() => (glide = true));
 		return () => {
 			watch.disconnect();
 			direction.disconnect();
+			layoutWatch();
 			cancelAnimationFrame(frame);
 		};
 	});
@@ -192,7 +243,14 @@
 >
 	{#if grouped}
 		{#each sections as section (section.gi)}
-			<RailGroup title={section.title} badge={section.badge}>
+			<RailGroup
+				title={section.title}
+				badge={section.badge}
+				collapsible={section.foldable}
+				open={groupOpen(section)}
+				listId={section.listId}
+				onopenchange={(next) => setGroupOpen(section.title ?? "", next)}
+			>
 				{@render rowItems(section)}
 			</RailGroup>
 		{:else}

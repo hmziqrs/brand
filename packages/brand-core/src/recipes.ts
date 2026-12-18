@@ -47,6 +47,9 @@ export const railMarker =
 export const railToggle =
   "group/toggle inline-flex size-6 shrink-0 items-center justify-center rounded-control text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none";
 
+export const railGroupToggle =
+  "group/toggle flex min-w-0 flex-1 items-center gap-2 rounded-control text-start transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none";
+
 export const railAside = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)] lg:gap-x-12";
 
 export const chip =

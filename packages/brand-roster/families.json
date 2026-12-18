@@ -9,7 +9,8 @@
       "props": "RailProps",
       "variants": {
         "numbered": "Two-digit index before each label",
-        "marker": "Gliding active stroke"
+        "marker": "Gliding active stroke",
+        "collapsible": "Titled groups fold behind a disclosure heading"
       },
       "drivers": {
         "route": {

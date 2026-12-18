@@ -3963,6 +3963,23 @@
         "default": "<li data-rail-item><a href=\"#install\">Install</a></li>"
       }
     },
+    "RailGroup#collapsible": {
+      "props": {
+        "title": "Reference",
+        "badge": "New",
+        "collapsible": true,
+        "listId": "rail-group-1"
+      },
+      "slots": {
+        "default": "<li data-rail-item><a href=\"#props\">Props</a></li>"
+      },
+      "expect": [
+        "<button",
+        "data-rail-group-toggle=\"Reference\"",
+        "aria-expanded=\"true\"",
+        "aria-controls=\"rail-group-1\""
+      ]
+    },
     "RailItem": {
       "props": {
         "item": {
