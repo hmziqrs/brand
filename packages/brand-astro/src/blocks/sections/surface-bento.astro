@@ -2,9 +2,9 @@
 import type { SurfaceBentoProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
 import { cn, pageId } from "#brand/brand-utils.ts";
-import SectionBlock from "#brand/blocks/site/section-block.astro";
+import Section from "#brand/blocks/site/section.astro";
 import AppMock from "#brand/components/app-mock.astro";
-import CornerRings from "#brand/components/corner-rings.astro";
+import Rings from "#brand/components/rings.astro";
 import SurfaceTile from "#brand/components/surface-tile.astro";
 import SectionHead from "./section-head.astro";
 
@@ -50,7 +50,7 @@ const headId = `${pageId(Astro.locals, "surface-bento")}-title`;
 const fit = { phone: "mx-auto max-w-[220px] rounded-card-inner bg-background", desktop: "mx-auto max-w-[440px] rounded-card-inner bg-background", web: "mx-auto max-w-[300px] rounded-card-inner bg-background", terminal: "mx-auto max-w-[300px] rounded-card-inner" };
 ---
 
-<SectionBlock {...rest} data-slot="surface-bento" aria-labelledby={headId} class={className}>
+<Section {...rest} pad="section" data-slot="surface-bento" aria-labelledby={headId} class={className}>
   <Fragment slot="head">
     <SectionHead id={headId} title={title} accent={accent} lede={lede} size={size} as="h2" />
   </Fragment>
@@ -65,7 +65,7 @@ const fit = { phone: "mx-auto max-w-[220px] rounded-card-inner bg-background", d
     {
       card && (
         <article class={cn("band-brand relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8", cardPlace(surfaces.length))}>
-          <CornerRings seed={card.seed ?? card.title} color="var(--on-brand)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
+          <Rings placement="corner" seed={card.seed ?? card.title} color="var(--on-brand)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
           {card.status && (
             <p class="flex items-center gap-2 text-sm font-medium">
               <span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>
@@ -81,4 +81,4 @@ const fit = { phone: "mx-auto max-w-[220px] rounded-card-inner bg-background", d
       )
     }
   </div>
-</SectionBlock>
+</Section>

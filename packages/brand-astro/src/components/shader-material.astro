@@ -24,20 +24,21 @@ interface Props extends ShaderMaterialProps, Omit<HTMLAttributes<"div">, "childr
 }
 
 const {
-  preset = "oxide-bloom",
+  preset,
   recipe,
-  animated = false,
+  wash = false,
+  animated,
   time,
   output = 0,
   quality = 0.75,
   compare = -1,
-  controls = true,
-  rendering = "live",
+  controls,
+  rendering,
   poster,
   posterSrcset,
   posters = [],
   sizes = "100vw",
-  loading = "lazy",
+  loading,
   fetchpriority = "auto",
   opacity = 1,
   transparent = false,
@@ -46,7 +47,14 @@ const {
   class: className,
   ...rest
 } = Astro.props;
-const selected = shaderLooks.find((look) => look.id === (recipe?.id ?? preset)) ?? shaderLooks[0];
+
+const activePreset = preset ?? (wash ? "copper-sweep" : "oxide-bloom");
+const activeRendering = rendering ?? (wash ? "image" : "live");
+const activeAnimated = animated ?? false;
+const activeControls = controls ?? !wash;
+const activeLoading = loading ?? (wash ? "eager" : "lazy");
+
+const selected = shaderLooks.find((look) => look.id === (recipe?.id ?? activePreset)) ?? shaderLooks[0];
 const posterInfo = shaderPosters[selected.id] ?? shaderPosters["oxide-bloom"];
 const switchTargets = Object.fromEntries(
   posters.flatMap((id) => {
@@ -74,25 +82,30 @@ const text = {
 <div
   data-slot="shader-material"
   data-labels={JSON.stringify(text)}
-  data-rendering={rendering}
-  data-status={rendering === "image" ? "image" : "loading"}
-  data-preset={preset}
+  data-rendering={activeRendering}
+  data-status={activeRendering === "image" ? "image" : "loading"}
+  data-preset={activePreset}
   data-poster-preset={selected.id}
   data-recipe={recipe ? JSON.stringify(recipe) : undefined}
   data-time={time}
-  data-animated={animated ? "true" : "false"}
+  data-animated={activeAnimated ? "true" : "false"}
   data-quality={quality}
   data-output={output}
   data-compare={compare}
-  data-controls={controls ? "true" : "false"}
-  data-loading={loading}
-  data-image-status={rendering === "image" ? "ready" : undefined}
+  data-controls={activeControls ? "true" : "false"}
+  data-loading={activeLoading}
+  data-image-status={activeRendering === "image" ? "ready" : undefined}
   data-poster-custom={poster ? "true" : "false"}
   data-poster-state="source"
   data-poster-src={posterInfo.src}
   data-poster-srcset={posterInfo.srcset}
   data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined}
-  class={cn("relative overflow-hidden antialiased", blend === "normal" && "isolate", transparent || blend !== "normal" ? "bg-transparent" : "bg-muted", className)}
+  class={cn(
+    wash ? "absolute inset-0 overflow-hidden antialiased" : "relative overflow-hidden antialiased",
+    blend === "normal" && "isolate",
+    transparent || blend !== "normal" ? "bg-transparent" : "bg-muted",
+    className,
+  )}
   {...rest}
 >
   <img
@@ -100,7 +113,7 @@ const text = {
     src={poster ?? posterInfo.src}
     srcset={poster ? posterSrcset : posterInfo.srcset}
     sizes={sizes}
-    loading={loading}
+    loading={activeLoading}
     fetchpriority={fetchpriority}
     width={posterInfo.width}
     height={posterInfo.height}
@@ -111,7 +124,7 @@ const text = {
     style={`opacity:${visualOpacity};mix-blend-mode:${blend}`}
   />
   {
-    rendering === "live" && (
+    activeRendering === "live" && (
       <canvas
         data-shader-canvas
         aria-hidden="true"
@@ -121,7 +134,7 @@ const text = {
     )
   }
   {
-    controls && rendering === "live" && animated && (
+    activeControls && activeRendering === "live" && activeAnimated && (
       <Button
         data-shader-pause
         hidden
@@ -137,7 +150,8 @@ const text = {
       </Button>
     )
   }
-  {controls && rendering === "live" && <span data-shader-static hidden class="absolute end-3 bottom-3 rounded-control border bg-background px-2 py-1 text-xs text-muted-foreground">{text.staticPreview}</span>}
+  {activeControls && activeRendering === "live" && <span data-shader-static hidden class="absolute end-3 bottom-3 rounded-control border bg-background px-2 py-1 text-xs text-muted-foreground">{text.staticPreview}</span>}
+  {wash && <div aria-hidden="true" class="absolute inset-0 bg-background/42 dark:bg-background/56"></div>}
 </div>
 
 <script>

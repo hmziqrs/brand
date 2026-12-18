@@ -2,7 +2,7 @@
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SiteLayout from "../../layouts/KitSite.astro";
-import MaterialWash from "#brand/components/material-wash.astro";
+import ShaderMaterial from "#brand/components/shader-material.astro";
 import DragWindow from "#brand/components/drag-window.astro";
 import ReleaseDesk from "#brand/blocks/content/release-desk.astro";
 import ReleaseFilters from "#brand/blocks/content/release-filters.astro";
@@ -61,7 +61,7 @@ const pic = multiChangelog.pictures["0.13.2"];
   <section id="piece-drag-window" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">DragWindow</h2></Container>
     <div data-window-bounds data-spots class="relative isolate overflow-hidden px-6 py-16 sm:px-12">
-      <MaterialWash preset="copper-sweep" />
+      <ShaderMaterial wash preset="copper-sweep" />
       <DragWindow title="blog.acme.test" class="mx-auto max-w-[40rem]">
         <ChangelogEndpoints />
       </DragWindow>

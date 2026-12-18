@@ -339,7 +339,7 @@
       "drivers": {},
       "recipes": [
         {
-          "need": "Inline message in a form or panel",
+          "need": "Inline message or summary callout in a form or panel",
           "compose": "Notice tone=info, success, warning or destructive"
         },
         {
@@ -347,11 +347,19 @@
           "compose": "Banner"
         },
         {
+          "need": "Top poster-backed announcement bar with dismiss",
+          "compose": "Banner announcement={{ text, href, preset, id }}"
+        },
+        {
           "need": "Stock alert with no brand tone",
           "compose": "Alert"
         }
       ],
-      "replaces": [],
+      "replaces": ["Announcement", "SummaryBox"],
+      "replacedBy": {
+        "Announcement": "Banner announcement",
+        "SummaryBox": "Notice title"
+      },
       "invariants": ["Notice is built on Alert; restyle Notice, not Alert"],
       "doNot": ["Build a notice from a bordered div and an icon", "Wrap Notice to preset a tone"]
     },

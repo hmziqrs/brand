@@ -15,7 +15,7 @@ import { brandkit_kit_project_status } from "$paraglide/messages/brandkit_kit_pr
 import { brandkit_kit_project_links_label } from "$paraglide/messages/brandkit_kit_project_links_label.js";
 import { brandkit_kit_project_stars } from "$paraglide/messages/brandkit_kit_project_stars.js";
 import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
-import BackLink from "#brand/blocks/site/back-link.astro";
+import PagerLink from "#brand/components/pager-link.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import Prose from "#brand/blocks/site/prose.astro";
@@ -55,7 +55,7 @@ const facts: { label: string; value: string; tone?: "brand" }[] = [
 ---
 
 <div {...rest} data-slot="project-detail" class={cn("flex min-w-0 flex-col gap-8", className)}>
-  {back && <BackLink href={back.href} label={back.label} />}
+  {back && <PagerLink href={back.href} kind="prev" label={back.label} />}
   <div class="flex items-center gap-3">
     <Mark symbol={project.symbol} size={28} />
     <span class="min-w-0 font-medium text-foreground [overflow-wrap:anywhere]">{project.name}</span>

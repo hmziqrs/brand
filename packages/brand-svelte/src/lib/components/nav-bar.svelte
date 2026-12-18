@@ -30,7 +30,7 @@
 	import BrandIcon from "./brand-icon.svelte";
 	import Glass from "./glass.svelte";
 	import ThemeToggle from "./theme-toggle.svelte";
-	import Announcement from "./announcement.svelte";
+	import Banner from "./banner.svelte";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { brandkit_common_menu } from "$paraglide/messages/brandkit_common_menu.js";
@@ -124,7 +124,7 @@
 
 {#snippet banner()}
 	{#if announcement}
-		<Announcement {announcement} storageKey={announcementKey} labels={labels?.closeAnnouncement ? { dismiss: labels.closeAnnouncement } : undefined} />
+		<Banner {announcement} storageKey={announcementKey} labels={labels?.closeAnnouncement ? { dismiss: labels.closeAnnouncement } : undefined} />
 	{/if}
 {/snippet}
 

@@ -6,7 +6,7 @@ import type { Root } from "#brand/types.ts";
 import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
 import type { PostCardProps } from "@hmziqrs/brand-core/props";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
-import CornerRings from "#brand/components/corner-rings.astro";
+import Rings from "#brand/components/rings.astro";
 import PagerLink from "#brand/components/pager-link.astro";
 import PostMeta from "./post-meta.astro";
 
@@ -27,7 +27,7 @@ const topicTone = post.topic !== undefined ? (post.tone ?? tone?.(post.topic) ??
   class={cn("min-w-0", featured && "mb-6", className)}
 >
   <OutlineCard class={cn("group", featured && "p-6 sm:p-12")}>
-    {featured && <CornerRings seed={post.title} color={topicTone ? `var(--${topicTone})` : undefined} quiet class="w-[38%] [&_circle]:[stroke-width:0.5]" />}
+    {featured && <Rings placement="corner" seed={post.title} color={topicTone ? `var(--${topicTone})` : undefined} quiet class="w-[38%] [&_circle]:[stroke-width:0.5]" />}
     <PostMeta post={post} tone={tone} link={false} />
     <Title class:list={["relative [overflow-wrap:anywhere] text-foreground decoration-brand-ink underline-offset-4 group-hover:underline", featured ? ["max-w-xl", recipes.type.section] : recipes.type.item]}>{post.title}</Title>
     {post.summary && <p class={cn("relative [overflow-wrap:anywhere]", featured ? "max-w-[34rem] text-body text-muted-foreground" : "text-sm text-muted-foreground")}>{post.summary}</p>}

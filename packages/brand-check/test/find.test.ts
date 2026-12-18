@@ -263,6 +263,18 @@ describe("find", () => {
     expect(fromBoth.stdout).toContain("   svelte: import Rail from");
     expect(fromBoth.stdout).toContain("   astro:  import Rail from");
   });
+
+  test("excludes pattern showcases lacking svelte and astro implementations", () => {
+    for (const query of ["PresetWall", "RingPresets", "TableRecipe", "corner rings", "band arcs", "material wash"]) {
+      const result = run(["find", query, "--json"]);
+      if (result.status !== 0) continue;
+      const matches = JSON.parse(result.stdout) as { title: string; svelte: string | null; astro: string | null }[];
+      for (const match of matches) {
+        expect(match.svelte !== null || match.astro !== null).toBe(true);
+        expect(["PresetWall", "RingPresets", "TableRecipe"]).not.toContain(match.title);
+      }
+    }
+  });
 });
 
 describe("show", () => {

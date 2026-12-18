@@ -11,7 +11,7 @@ import Tag from "#brand/components/tag.astro";
 import ThemedImage from "#brand/components/themed-image.astro";
 import Byline from "./byline.astro";
 import PostMeta from "./post-meta.astro";
-import BackLink from "#brand/blocks/site/back-link.astro";
+import PagerLink from "#brand/components/pager-link.astro";
 
 type Props = Root<"header", PostHeaderProps>;
 
@@ -47,7 +47,7 @@ const band = coverMode === "band" && picture;
 
 <header {...rest} data-slot="post-header" data-width={width} data-align={wide ? align : undefined} data-cover-mode={picture ? coverMode : undefined} class={className}>
   <Container size={wide ? "wide" : "narrow"}>
-    {back && <BackLink href={back.href} label={back.label} class="mb-8" />}
+    {back && <PagerLink href={back.href} kind="prev" label={back.label} class="mb-8" />}
     <div class={cn(rail && recipes.rail)}>
       <div class={cn("flex min-w-0 flex-col", rail && "lg:col-start-2")}>
         <h1 class:list={[recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]"]}>{title}</h1>

@@ -5,7 +5,7 @@
 	import type { SitePageProps } from "@hmziqrs/brand-core/props";
 	import Section from "./section.svelte";
 	import PageIntro from "./page-intro.svelte";
-	import BackLink from "./back-link.svelte";
+	import PagerLink from "$brand/components/pager-link.svelte";
 
 	let {
 		title,
@@ -45,7 +45,7 @@
 	</div>
 	{#if back}
 		<div data-slot="site-page-back" class="border-t pt-6">
-			<BackLink href={back.href} label={back.label} />
+			<PagerLink href={back.href} kind="prev" label={back.label} />
 		</div>
 	{/if}
 </Section>

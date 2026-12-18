@@ -8,14 +8,14 @@ interface Props extends BulletsProps, Omit<HTMLAttributes<"div">, keyof BulletsP
   class?: string;
 }
 
-const { items, class: className, ...rest } = Astro.props;
+const { items, filled = false, class: className, ...rest } = Astro.props;
 ---
 
 <ul {...rest} data-slot="bullets" class={cn("flex flex-col gap-3", className)}>
   {
     items.map((item) => (
-      <li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">
-        <Marker class="-translate-y-[0.1em] text-brand-ink" />
+      <li class={filled ? "grid grid-cols-[0.55rem_minmax(0,1fr)] items-baseline gap-3 text-sm text-muted-foreground" : "grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3"}>
+        <Marker {filled} class={filled ? "text-brand-ink" : "-translate-y-[0.1em] text-brand-ink"} />
         <span>{item}</span>
       </li>
     ))

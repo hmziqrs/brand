@@ -68,11 +68,9 @@
 @hmziqrs/brand-astro/blocks/sections/testimonials.astro
 @hmziqrs/brand-astro/blocks/showcase/trend-chart.astro
 @hmziqrs/brand-astro/blocks/site/about-essay.astro
-@hmziqrs/brand-astro/blocks/site/back-link.astro
 @hmziqrs/brand-astro/blocks/site/big-numbers.astro
 @hmziqrs/brand-astro/blocks/site/brand-dev-check.astro
 @hmziqrs/brand-astro/blocks/site/bullets.astro
-@hmziqrs/brand-astro/blocks/site/check-list.astro
 @hmziqrs/brand-astro/blocks/site/company-types.ts
 @hmziqrs/brand-astro/blocks/site/contact-direct.astro
 @hmziqrs/brand-astro/blocks/site/container.astro
@@ -84,7 +82,6 @@
 @hmziqrs/brand-astro/blocks/site/hero-note.astro
 @hmziqrs/brand-astro/blocks/site/hero-notes.astro
 @hmziqrs/brand-astro/blocks/site/hero-shell.astro
-@hmziqrs/brand-astro/blocks/site/hero-title.astro
 @hmziqrs/brand-astro/blocks/site/hero.astro
 @hmziqrs/brand-astro/blocks/site/outline-card.astro
 @hmziqrs/brand-astro/blocks/site/page-intro.astro
@@ -95,18 +92,14 @@
 @hmziqrs/brand-astro/blocks/site/pricing-types.ts
 @hmziqrs/brand-astro/blocks/site/prose.astro
 @hmziqrs/brand-astro/blocks/site/search-box.astro
-@hmziqrs/brand-astro/blocks/site/section-block.astro
 @hmziqrs/brand-astro/blocks/site/section.astro
 @hmziqrs/brand-astro/blocks/site/site-head.astro
 @hmziqrs/brand-astro/blocks/site/site-layout.astro
 @hmziqrs/brand-astro/blocks/site/site-page.astro
 @hmziqrs/brand-astro/blocks/site/status-panel.astro
-@hmziqrs/brand-astro/blocks/site/summary-box.astro
 @hmziqrs/brand-astro/blocks/site/topic-chips.astro
 @hmziqrs/brand-astro/brand-utils.ts
-@hmziqrs/brand-astro/components/announcement.astro
 @hmziqrs/brand-astro/components/app-mock.astro
-@hmziqrs/brand-astro/components/band-arcs.astro
 @hmziqrs/brand-astro/components/banner.astro
 @hmziqrs/brand-astro/components/bento.astro
 @hmziqrs/brand-astro/components/book.astro
@@ -128,7 +121,6 @@
 @hmziqrs/brand-astro/components/copy-button.astro
 @hmziqrs/brand-astro/components/copy-icons.astro
 @hmziqrs/brand-astro/components/copy-row.astro
-@hmziqrs/brand-astro/components/corner-rings.astro
 @hmziqrs/brand-astro/components/crypto-donate.astro
 @hmziqrs/brand-astro/components/crypto-donate.ts
 @hmziqrs/brand-astro/components/data-table.astro
@@ -179,7 +171,6 @@
 @hmziqrs/brand-astro/components/material-grid.astro
 @hmziqrs/brand-astro/components/material-stage.astro
 @hmziqrs/brand-astro/components/material-text.astro
-@hmziqrs/brand-astro/components/material-wash.astro
 @hmziqrs/brand-astro/components/nav-bar-actions.astro
 @hmziqrs/brand-astro/components/nav-bar-menu.astro
 @hmziqrs/brand-astro/components/nav-bar.astro

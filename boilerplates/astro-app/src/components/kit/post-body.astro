@@ -1,7 +1,7 @@
 ---
 import CodeBlock from "#brand/components/code-block.astro";
 import PullQuote from "#brand/blocks/content/pull-quote.astro";
-import SummaryBox from "#brand/blocks/site/summary-box.astro";
+import Notice from "#brand/components/notice.astro";
 import type { PostSection } from "#brand/types.ts";
 
 interface Props {
@@ -15,7 +15,7 @@ const { sections, intro, tldr, quote } = Astro.props;
 ---
 
 {intro && <p>{intro}</p>}
-{tldr && <SummaryBox label="TL;DR">{tldr}</SummaryBox>}
+{tldr && <Notice title="TL;DR">{tldr}</Notice>}
 {
   sections.map((s) => (
     <Fragment>

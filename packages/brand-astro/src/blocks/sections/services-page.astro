@@ -7,7 +7,7 @@ import type { Root } from "#brand/types.ts";
 import { brandkit_kit_services_nav_label } from "$paraglide/messages/brandkit_kit_services_nav_label.js";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import Prose from "#brand/blocks/site/prose.astro";
-import SectionBlock from "#brand/blocks/site/section-block.astro";
+import Section from "#brand/blocks/site/section.astro";
 import CatalogCard from "#brand/components/catalog-card.astro";
 
 type Props = Root<"div", ServicesPageProps>;
@@ -26,7 +26,7 @@ const chip = cn("inline-flex h-8 items-center justify-center rounded-pill bg-bac
   </nav>
   {
     sections.map((section) => (
-      <SectionBlock id={section.id} pad="none" title={section.title} accent={section.accent} lede={section.lede} layout="stack">
+      <Section id={section.id} title={section.title} accent={section.accent} lede={section.lede} layout="stack">
         {section.paragraphs && section.paragraphs.length > 0 && (
           <Prose size="page" class={recipes.measure}>
             {section.paragraphs.map((paragraph) => (
@@ -41,7 +41,7 @@ const chip = cn("inline-flex h-8 items-center justify-center rounded-pill bg-bac
             ))}
           </div>
         )}
-      </SectionBlock>
+      </Section>
     ))
   }
 </div>

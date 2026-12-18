@@ -249,10 +249,18 @@
         "motion": "still"
       }
     },
-    "CornerRings": {
+    "Rings#corner": {
       "props": {
+        "placement": "corner",
         "seed": "brand"
-      }
+      },
+      "expect": ["data-placement=\"corner\"", "viewBox=\"0 0 100 100\""]
+    },
+    "Rings#band": {
+      "props": {
+        "placement": "band"
+      },
+      "expect": ["data-placement=\"band\"", "viewBox=\"0 0 400 400\""]
     },
     "Sidebar": {
       "props": {
@@ -261,9 +269,6 @@
       "slots": {
         "default": "<p>Docs</p>"
       }
-    },
-    "BandArcs": {
-      "props": {}
     },
     "RingGauge": {
       "props": {
@@ -561,14 +566,6 @@
         "asideSize": "half"
       }
     },
-    "HeroTitle": {
-      "props": {
-        "size": "default"
-      },
-      "slots": {
-        "default": "Build calm products"
-      }
-    },
     "HeroLede": {
       "props": {},
       "slots": {
@@ -832,17 +829,10 @@
         "items": ["Plain English first.", "Short sentences.", "One idea per line."]
       }
     },
-    "CheckList": {
+    "Bullets#filled": {
       "props": {
+        "filled": true,
         "items": ["Free to start.", "No card needed."]
-      }
-    },
-    "SummaryBox": {
-      "props": {
-        "label": "The short version"
-      },
-      "slots": {
-        "default": "<p>Three projects are live, and the team ships on Fridays.</p>"
       }
     },
     "BigNumbers": {
@@ -1704,6 +1694,13 @@
     "ShaderMaterial": {
       "props": {}
     },
+    "ShaderMaterial#wash": {
+      "props": {
+        "wash": true,
+        "preset": "copper-sweep"
+      },
+      "expect": ["data-rendering=\"image\"", "data-loading=\"eager\"", "bg-background/42"]
+    },
     "Glass": {
       "props": {
         "variant": "frost",
@@ -1840,9 +1837,6 @@
       "slots": {
         "default": "<p>Drag the window by its bar.</p>"
       }
-    },
-    "MaterialWash": {
-      "props": {}
     },
     "MaterialGrid": {
       "props": {}
@@ -3495,6 +3489,17 @@
         "rule": true
       }
     },
+    "Section#pad": {
+      "props": {
+        "pad": "section",
+        "title": "Four chores your app stops doing by hand.",
+        "lede": "Every tile runs the real state machine."
+      },
+      "slots": {
+        "default": "<p>Body text.</p>"
+      },
+      "expect": ["py-24"]
+    },
     "SitePage": {
       "props": {
         "title": "Plans for every team",
@@ -3512,11 +3517,6 @@
         "aside": "<h2>Questions</h2><p>See the <a href=\"/faq\">FAQ</a> first.</p>",
         "actions": "<a href=\"/contact\">Talk to us</a>",
         "after": "<p>Prices exclude tax.</p>"
-      }
-    },
-    "BackLink": {
-      "props": {
-        "href": "/blog"
       }
     },
     "ThemedImage": {
@@ -3611,7 +3611,7 @@
         "actions": "<button data-banner-dismiss>Got it</button>"
       }
     },
-    "Announcement": {
+    "Banner#announcement": {
       "props": {
         "announcement": {
           "text": "Version 2 is out",
@@ -3619,15 +3619,6 @@
           "id": "v2"
         },
         "storageKey": "fixture-announce"
-      }
-    },
-    "SectionBlock": {
-      "props": {
-        "title": "Four chores your app stops doing by hand.",
-        "lede": "Every tile runs the real state machine."
-      },
-      "slots": {
-        "default": "<p>Body text.</p>"
       }
     },
     "StatCard": {
@@ -3646,11 +3637,6 @@
       "skip": "Svelte-only app piece; it has no Astro twin to compare"
     },
     "FieldRow": {
-      "props": {},
-      "slots": {},
-      "skip": "Svelte-only app piece; it has no Astro twin to compare"
-    },
-    "FormFooter": {
       "props": {},
       "slots": {},
       "skip": "Svelte-only app piece; it has no Astro twin to compare"

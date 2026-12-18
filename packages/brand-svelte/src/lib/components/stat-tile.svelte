@@ -2,7 +2,7 @@
 	import "@fontsource/doto/600.css";
 	import { cn } from "$brand/brand-utils.js";
 	import type { StatTileProps } from "@hmziqrs/brand-core/props";
-	import CornerRings from "./corner-rings.svelte";
+	import Rings from "./rings.svelte";
 
 	let {
 		value,
@@ -29,7 +29,7 @@
 		oxide ? "band-brand" : "ring-1 ring-foreground/10",
 		className,
 	)} {...rest}>
-	{#if oxide && rings}<CornerRings seed={rings} color="var(--on-brand)" class="pointer-events-none -z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
+	{#if oxide && rings}<Rings placement="corner" seed={rings} color="var(--on-brand)" class="pointer-events-none -z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
 	<p
 		data-display={accent || undefined}
 		class={cn(

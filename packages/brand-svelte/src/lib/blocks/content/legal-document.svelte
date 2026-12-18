@@ -16,7 +16,7 @@
 	import { brandSite } from "$brand/site.js";
 	import Section from "$brand/blocks/site/section.svelte";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
-	import SummaryBox from "$brand/blocks/site/summary-box.svelte";
+	import Notice from "$brand/components/notice.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import CtaPanel from "$brand/blocks/content/cta-panel.svelte";
@@ -69,7 +69,7 @@
 			<PostContents items={contents} variant="inline" numbered label={contentsLabel} />
 		{/snippet}
 		<div class="flex min-w-0 flex-col gap-12">
-			{#if doc.lede}<SummaryBox label={summaryLabel}>{doc.lede}</SummaryBox>{/if}
+			{#if doc.lede}<Notice title={summaryLabel}>{doc.lede}</Notice>{/if}
 			{#if doc.preamble && doc.preamble.length > 0}
 				<Prose size="page" data-slot="legal-document-preamble">
 					<RichBlocks blocks={doc.preamble} />

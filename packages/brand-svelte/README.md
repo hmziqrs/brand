@@ -226,7 +226,7 @@ or lab: one big statement, left or centered, optional smoke panel) and
 `PersonalHero` (a person: a dot-matrix or plain name, role, line, buttons,
 icon links). Each puts a full-width `stage` behind its contents, which sit in
 the wide Container, with a reading layer of the page color behind the words.
-Stages: `MaterialWash` (a still material under a veil), `MaterialGrid` (a
+Stages: `ShaderMaterial` (`wash` for a still material under a veil), `MaterialGrid` (a
 live material under a veil of cells the cursor opens: oxide-bloom at 0.8 in
 dark, copper at 0.95 with oxide stains in light), `DiagonalHatch` (corner or
 frame), `RingField`, `SceneStage`. Parts: `ProductWindow` (frosted glass,
@@ -276,7 +276,7 @@ at two sizes with topic chips that filter them, the ones further back as
 numbered `PostList` rows that float a post's drawing, and `TopicCards` that
 filter too), `PostArticle` (the post page: `PostHeader`'s wide layout with the
 post's drawing as the cover, `PostContents`' sticky rail, the reading column
-with a TL;DR `SummaryBox`, paragraphs, lists, code and links out, one line on
+with a TL;DR `Notice`, paragraphs, lists, code and links out, one line on
 `PullQuote`'s oxide card, the `ShareBar`, a `Byline` with its links, then
 related posts) and `BlogIndex` (a product's blog: `PageIntro`, `SearchBox`
 and toned `TopicChips` over the `PostList`). A post's picture is one of

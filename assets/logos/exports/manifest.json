@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "554f9aab15f82bbe19ec0666d72da7ddeb38c53c5dff99d4bc3cc67479efa222",
+  "digest": "6a624ccbe322a592a43383b3343509b9bf660106f9e1ac5d5ffb2b21931fa2ce",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -185,7 +185,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/rings.ts",
-      "sha256": "ca225861b052254f77ded784853fa1c461577ba4557e24d319a0adc5a72f00c3"
+      "sha256": "de2938359f1df459951450bdfaa8a9c03fb19bc16b531b6e0e0ba39d4336e873"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/blocks.ts",

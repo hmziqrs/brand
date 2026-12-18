@@ -11,7 +11,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 	import ThemedImage from "$brand/components/themed-image.svelte";
 	import Byline from "./byline.svelte";
 	import PostMeta from "./post-meta.svelte";
-	import BackLink from "$brand/blocks/site/back-link.svelte";
+	import PagerLink from "$brand/components/pager-link.svelte";
 
 	let {
 		title,
@@ -80,7 +80,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 
 <header {...rest} data-slot="post-header" data-width={width} data-align={wide ? align : undefined} data-cover-mode={picture ? coverMode : undefined} class={className}>
 	<Container size={wide ? "wide" : "narrow"}>
-		{#if back}<BackLink href={back.href} label={back.label} class="mb-8" />{/if}
+		{#if back}<PagerLink href={back.href} kind="prev" label={back.label} class="mb-8" />{/if}
 		<div class={cn(rail && recipes.rail)}>
 			<div class={cn("flex min-w-0 flex-col", rail && "lg:col-start-2")}>
 				<h1 class={cn(recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]")}>{title}</h1>

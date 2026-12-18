@@ -280,9 +280,13 @@ function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
 }
 
 function supportsFramework(entry: Entry, framework: Framework): boolean {
-  if (framework === "astro") return (entry.primitive?.astro?.import ?? null) !== null;
-  if (framework === "svelte") return (entry.primitive?.svelte?.import ?? null) !== null;
-  return true;
+  const { primitive } = entry;
+  if (primitive === null) return false;
+  const hasAstro = Boolean(primitive.astro?.import);
+  const hasSvelte = Boolean(primitive.svelte?.import);
+  if (framework === "astro") return hasAstro;
+  if (framework === "svelte") return hasSvelte;
+  return hasAstro || hasSvelte;
 }
 
 function toMatch(entry: Entry, framework: Framework): Match {

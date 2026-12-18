@@ -40,7 +40,7 @@ extension (`#brand/brand-utils.ts`, `#brand/blocks/site/container.astro`), throu
 the package's own `imports` map. Core is imported by its package exports
 (`@hmziqrs/brand-core/<module>`).
 
-The heroes' stages (`MaterialWash`, `MaterialGrid`, `DiagonalHatch`,
+The heroes' stages (`ShaderMaterial` with `wash`, `MaterialGrid`, `DiagonalHatch`,
 `RingField`, `SceneStage`) and parts (`ProductWindow`, `DotName`,
 `ResolveTitle`) are in `components/`. The moving ones mount from a module
 script through core's `mountEach` (found by `data-slot`, once per page,
@@ -115,7 +115,7 @@ company pages (`ContactDirect`, `AboutEssay`, `Book`, `BookSteps`,
 Svelte kit's. `DocsReference` puts every page in the HTML and a script shows
 one (the menu, the pager and `<here>#~<key>` links switch pages; headings need
 ids that are unique across the product's pages); the install block is a
-`CodeBlock` with tabs and a `CheckList`, as `InstallBlock` has no Astro twin.
+`CodeBlock` with tabs and a filled `Bullets` list, as `InstallBlock` has no Astro twin.
 `Book` is run by core's `mountBooks` from its own script, and `BookSteps` shows
 one book per step. The about page's person card is inline, as `PersonCard` has
 no Astro twin.

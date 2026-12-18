@@ -3,7 +3,7 @@
 	import { cn } from "$brand/brand-utils.js";
 	import * as recipes from "@hmziqrs/brand-core/recipes";
 	import Section from "$brand/blocks/site/section.svelte";
-	import BackLink from "$brand/blocks/site/back-link.svelte";
+	import PagerLink from "$brand/components/pager-link.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import NewsletterBand from "$brand/blocks/sections/newsletter-band.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
@@ -131,7 +131,7 @@
 				<div class={recipes.measure}>
 					{#if share}<ShareBar {url} title={post.title} class="mt-16" {...shareProps} />{/if}
 					{#if author}<Byline {author} class="mt-12 border-t border-border pt-8" />{/if}
-					{#if back}<BackLink href={back.href} label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
+					{#if back}<PagerLink href={back.href} kind="prev" label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
 					{#if cta}
 						{@const panel = cta}
 						<CtaPanel title={panel.title} line={panel.line} class="mt-16">

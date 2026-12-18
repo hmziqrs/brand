@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { FaqSectionProps } from "@hmziqrs/brand-core/props";
-import SectionBlock from "./section-block.astro";
+import Section from "./section.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import Questions from "#brand/components/questions.astro";
 import Question from "#brand/components/question.astro";
@@ -14,7 +14,7 @@ const { faq, class: className, ...rest } = Astro.props;
 const answers = Astro.slots.has("default") ? await Promise.all(faq.items.map((item) => Astro.slots.render("default", [item]))) : undefined;
 ---
 
-<SectionBlock {...rest} data-slot="faq-section" pad="none" class={className}>
+<Section {...rest} data-slot="faq-section" class={className}>
   <div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
     <SectionHead title={faq.title} lede={faq.lede} layout="stack" titleClass="max-w-[12ch]" class="lg:sticky lg:top-[calc(var(--pricing-top,0px)+2rem)] lg:self-start" />
     <Questions class="max-w-none">
@@ -27,4 +27,4 @@ const answers = Astro.slots.has("default") ? await Promise.all(faq.items.map((it
       }
     </Questions>
   </div>
-</SectionBlock>
+</Section>

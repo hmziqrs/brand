@@ -16,7 +16,7 @@
 	import { brandkit_kit_project_stars } from "$paraglide/messages/brandkit_kit_project_stars.js";
 	import { brandkit_kit_project_status } from "$paraglide/messages/brandkit_kit_project_status.js";
 	import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
-	import BackLink from "$brand/blocks/site/back-link.svelte";
+	import PagerLink from "$brand/components/pager-link.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
@@ -61,7 +61,7 @@
 {#snippet fileIcon()}<FileCode class="lucide" />{/snippet}
 
 <div {...rest} data-slot="project-detail" class={cn("flex min-w-0 flex-col gap-8", className)}>
-	{#if back}<BackLink href={back.href} label={back.label} />{/if}
+	{#if back}<PagerLink href={back.href} kind="prev" label={back.label} />{/if}
 	<div class="flex items-center gap-3">
 		<Mark symbol={project.symbol} size={28} />
 		<span class="min-w-0 font-medium text-foreground [overflow-wrap:anywhere]">{project.name}</span>

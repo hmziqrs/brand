@@ -9,7 +9,6 @@ import { siGithub } from "simple-icons";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SiteLayout from "../../layouts/KitSite.astro";
-import BandArcs from "#brand/components/band-arcs.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import CodeLines from "#brand/components/code-lines.astro";
@@ -17,7 +16,6 @@ import Command from "#brand/components/command.astro";
 import CommandPalette from "#brand/components/command-palette.astro";
 import CopyButton from "#brand/components/copy-button.astro";
 import CopyRow from "#brand/components/copy-row.astro";
-import CornerRings from "#brand/components/corner-rings.astro";
 import LiveBentoCard from "#brand/components/live-bento-card.astro";
 import MaterialText from "#brand/components/material-text.astro";
 import DataTable from "#brand/components/data-table.astro";
@@ -42,7 +40,6 @@ import type { NavItem, Social } from "#brand/types.ts";
 import PixelName from "#brand/components/pixel-name.astro";
 import Marker from "#brand/components/marker.astro";
 import MaterialGrid from "#brand/components/material-grid.astro";
-import MaterialWash from "#brand/components/material-wash.astro";
 import Notice from "#brand/components/notice.astro";
 import ProductWindow from "#brand/components/product-window.astro";
 import Question from "#brand/components/question.astro";
@@ -274,26 +271,18 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         <Rings seed="example" />
         <Rings seed="acme" />
       </div>
-    </section>
-
-    <section id="piece-corner-rings" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">CornerRings</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         <div class="relative flex h-32 flex-col gap-3 overflow-hidden rounded-card p-6 ring-1 ring-foreground/10">
-          <CornerRings seed="example" />
+          <Rings placement="corner" seed="example" />
           <span class="relative text-sm">Default, in orange</span>
         </div>
         <div class="relative flex h-32 flex-col gap-3 overflow-hidden rounded-card p-6 ring-1 ring-foreground/10">
-          <CornerRings seed="acme" color="var(--teal)" quiet />
+          <Rings placement="corner" seed="acme" color="var(--teal)" quiet />
           <span class="relative text-sm">Quiet, in teal</span>
         </div>
       </div>
-    </section>
-
-    <section id="piece-band-arcs" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">BandArcs</h2>
       <div class="relative h-40 overflow-hidden rounded-card border">
-        <BandArcs />
+        <Rings placement="band" />
       </div>
     </section>
 
@@ -350,6 +339,19 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-shader-material" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ShaderMaterial</h2>
       <ShaderMaterial preset="oxide-bloom" rendering={Astro.url.searchParams.get("shader-rendering") === "image" ? "image" : "live"} class="aspect-[8/5] w-full max-w-3xl" />
+      <div class="flex flex-col gap-6">
+        {
+          ["copper-sweep", "chalk-dunes", "white-sweep"].map((preset) => (
+            <div class="relative isolate overflow-hidden rounded-card border">
+              <ShaderMaterial wash preset={preset} class="-z-10" />
+              <div class="relative mx-auto max-w-[82rem] px-6 py-24">
+                <p data-display class="max-w-[14ch] text-title font-semibold">Words read over the <span class="text-brand-ink">material.</span></p>
+                <p class="mt-6 max-w-[34rem] text-lg text-foreground/90">A still poster under a veil of the page color. No canvas, no animation.</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
     </section>
 
     <section id="piece-brand-icon" class="flex flex-col gap-4 border-t pt-8">
@@ -569,11 +571,11 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">ProductWindow</h2>
       <div class="flex flex-col gap-6">
         <div data-pointer-host class="relative isolate overflow-hidden rounded-card border px-6 py-16">
-          <MaterialWash preset="chalk-dunes" class="-z-10" />
+          <ShaderMaterial wash preset="chalk-dunes" class="-z-10" />
           <ProductWindow title="src/users.rs" live class="mx-auto max-w-2xl"><CodeLines code={windowCode} /></ProductWindow>
         </div>
         <div data-pointer-host class="relative isolate overflow-hidden rounded-card border px-6 py-16">
-          <MaterialWash preset="copper-sweep" class="-z-10" />
+          <ShaderMaterial wash preset="copper-sweep" class="-z-10" />
           <ProductWindow chrome={false} class="mx-auto max-w-2xl"><CodeLines code={windowCode} /></ProductWindow>
         </div>
         <div class="px-6 py-4">
@@ -581,24 +583,6 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
         </div>
       </div>
       <p class="text-sm text-muted-foreground">With its title bar and a Live mark over a stage, bare over a stage, and on its own still material panel.</p>
-    </section>
-
-    <section id="piece-material-wash" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">MaterialWash</h2>
-      <div class="flex flex-col gap-6">
-        {
-          ["copper-sweep", "chalk-dunes", "white-sweep"].map((preset) => (
-            <div class="relative isolate overflow-hidden rounded-card border">
-              <MaterialWash preset={preset} class="-z-10" />
-              <div class="relative mx-auto max-w-[82rem] px-6 py-24">
-                <p data-display class="max-w-[14ch] text-title font-semibold">Words read over the <span class="text-brand-ink">material.</span></p>
-                <p class="mt-6 max-w-[34rem] text-lg text-foreground/90">A still poster under a veil of the page color. No canvas, no animation.</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-      <p class="text-sm text-muted-foreground">Copper, chalk and silver: a still poster under a veil of the page color. No canvas, no animation.</p>
     </section>
 
     <section id="piece-material-grid" class="flex flex-col gap-4 border-t pt-8">

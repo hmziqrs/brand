@@ -6,7 +6,7 @@
 	import { brandkit_kit_services_nav_label } from "$paraglide/messages/brandkit_kit_services_nav_label.js";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
-	import SectionBlock from "$brand/blocks/site/section-block.svelte";
+	import Section from "$brand/blocks/site/section.svelte";
 	import CatalogCard from "$brand/components/catalog-card.svelte";
 
 	let {
@@ -29,7 +29,7 @@
 		{#each sections as section (section.id)}<a href={`#${section.id}`} class={chip}>{section.title}</a>{/each}
 	</nav>
 	{#each sections as section (section.id)}
-		<SectionBlock id={section.id} pad="none" title={section.title} accent={section.accent} lede={section.lede} layout="stack">
+		<Section id={section.id} title={section.title} accent={section.accent} lede={section.lede} layout="stack">
 			{#if section.paragraphs && section.paragraphs.length > 0}
 				<Prose size="page" class={measure}>
 					{#each section.paragraphs as paragraph, pa (pa)}<p>{paragraph}</p>{/each}
@@ -40,6 +40,6 @@
 					{#each section.items as item (item.id)}<CatalogCard {item} />{/each}
 				</div>
 			{/if}
-		</SectionBlock>
+		</Section>
 	{/each}
 </div>

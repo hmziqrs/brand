@@ -60,10 +60,6 @@ export type MaterialGridProps = {
   cell?: number;
 };
 
-export type MaterialWashProps = {
-  preset?: string;
-};
-
 export type MaterialTextProps = {
   time?: number;
   look?: Partial<MaterialTextLook>;
@@ -336,12 +332,6 @@ export type CodeBlockLabels = {
   versions: string;
 };
 
-export type CornerRingsProps = {
-  seed: string;
-  color?: string;
-  quiet?: boolean;
-};
-
 export type QuestionProps = {
   open?: boolean;
   number?: number;
@@ -354,7 +344,10 @@ export type RingsLabels = {
 };
 
 export type RingsProps = {
-  seed: string;
+  seed?: string;
+  placement?: "hero" | "corner" | "band";
+  color?: string;
+  quiet?: boolean;
   label?: string;
   motion?: RingPreset | RingMotion;
   paused?: boolean;
@@ -610,16 +603,6 @@ export type NewsletterFormLabels = {
 
 export type AnnouncementItem = { text: string; href: string; preset?: string; id?: string };
 
-export type AnnouncementLabels = {
-  dismiss: string;
-};
-
-export type AnnouncementProps = {
-  announcement: AnnouncementItem;
-  storageKey?: string;
-  labels?: Partial<AnnouncementLabels>;
-};
-
 export type BannerLabels = {
   dismiss: string;
 };
@@ -631,6 +614,8 @@ export type BannerProps = {
   tone?: Tone;
   title?: string;
   description?: string;
+  announcement?: AnnouncementItem;
+  storageKey?: string;
   dismissible?: boolean;
   persist?: string;
   open?: boolean;
@@ -689,6 +674,7 @@ export type ShaderMaterialLabels = ShaderMountLabels & {
 export type ShaderMaterialProps = {
   preset?: string;
   recipe?: ShaderRecipe;
+  wash?: boolean;
   animated?: boolean;
   time?: number;
   output?: 0 | 1 | 2 | 3;
@@ -707,8 +693,6 @@ export type ShaderMaterialProps = {
   posters?: readonly string[];
   labels?: Partial<ShaderMaterialLabels>;
 };
-
-export type BandArcsProps = Record<never, never>;
 
 export type InlineCodeProps = Record<never, never>;
 

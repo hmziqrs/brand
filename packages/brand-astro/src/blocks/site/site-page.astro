@@ -4,7 +4,7 @@ import type { Root } from "#brand/types.ts";
 import type { SitePageProps } from "@hmziqrs/brand-core/props";
 import Section from "./section.astro";
 import PageIntro from "./page-intro.astro";
-import BackLink from "./back-link.astro";
+import PagerLink from "#brand/components/pager-link.astro";
 
 type Props = Root<"section", SitePageProps>;
 
@@ -29,7 +29,7 @@ const split = layout === "split" && aside;
   {
     back && (
       <div data-slot="site-page-back" class="border-t pt-6">
-        <BackLink href={back.href} label={back.label} />
+        <PagerLink href={back.href} kind="prev" label={back.label} />
       </div>
     )
   }

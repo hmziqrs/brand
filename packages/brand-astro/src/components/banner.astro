@@ -1,11 +1,14 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { X } from "@lucide/astro";
+import { ArrowRight, X } from "@lucide/astro";
 import { BANNER_EVENT } from "@hmziqrs/brand-core/banner";
-import { container } from "@hmziqrs/brand-core/recipes";
+import { container, focusRing } from "@hmziqrs/brand-core/recipes";
+import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 import type { BannerProps } from "@hmziqrs/brand-core/props";
 import { brandkit_common_close } from "$paraglide/messages/brandkit_common_close.js";
+import { brandkit_kit_nav_close_announcement } from "$paraglide/messages/brandkit_kit_nav_close_announcement.js";
 import { cn, pageId } from "#brand/brand-utils.ts";
+import { site as config } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import IconTile from "./icon-tile.astro";
 
@@ -18,22 +21,30 @@ const {
   tone,
   title,
   description,
+  announcement,
+  storageKey = `${config.id}-announce-dismissed`,
   dismissible = false,
   persist,
   open = true,
   labels,
   "data-slot": slot = "banner",
   class: className,
+  style: styleProp,
   ...rest
 } = Astro.props;
 
 const uid = pageId(Astro.locals, "banner");
-const card = variant === "card";
+const effectiveVariant = announcement ? "bar" : variant;
+const effectivePersist = persist ?? (announcement?.id ? `${storageKey}:${announcement.id}` : undefined);
+const poster = announcement ? (shaderPosters[announcement.preset ?? "copper-sweep"] ?? shaderPosters["copper-sweep"]).src : undefined;
+const dismissLabel = labels?.dismiss ?? (announcement ? brandkit_kit_nav_close_announcement() : brandkit_common_close());
+const inlineStyle = poster ? (styleProp ? `background-image: url(${poster}); ${styleProp}` : `background-image: url(${poster})`) : styleProp;
+const card = effectiveVariant === "card";
 const hasIcon = Astro.slots.has("icon");
 const hasHeading = Astro.slots.has("title");
 const hasBody = Astro.slots.has("default");
 const named = hasHeading || Boolean(title);
-const described = hasBody || Boolean(description);
+const described = hasBody || Boolean(description) || Boolean(announcement);
 const places = {
   end: "sm:end-6",
   start: "sm:start-6",
@@ -44,19 +55,21 @@ const places = {
 <section
   data-slot={slot}
   data-banner=""
-  data-variant={variant}
-  data-persist={persist}
+  data-variant={effectiveVariant}
+  data-persist={effectivePersist}
   data-event={BANNER_EVENT}
   data-open={open ? undefined : "false"}
   aria-labelledby={named ? `${uid}-title` : described ? `${uid}-description` : undefined}
-  hidden={!open || Boolean(persist)}
+  hidden={!open || Boolean(effectivePersist)}
   class={cn(
     "bg-background text-foreground motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300",
     card ? "relative w-full max-w-sm rounded-overlay p-6 shadow-overlay ring-1 ring-foreground/10" : "w-full border-t px-6 py-4",
     floating && "z-50",
     floating && (card ? cn("fixed inset-x-4 bottom-4 w-auto sm:inset-x-auto sm:bottom-6 sm:w-full", places[placement]) : "fixed inset-x-0 bottom-0"),
+    announcement && "relative border-t-0 bg-cover bg-center p-0",
     className,
   )}
+  style={inlineStyle}
   {...rest}
 >
   <div data-slot="banner-inner" class={cn("flex flex-col gap-4", !card && cn("mx-auto md:flex-row md:flex-wrap md:items-center", container.wide))}>
@@ -71,7 +84,20 @@ const places = {
           )
         }
         {
-          hasBody ? (
+          announcement ? (
+            <div id={`${uid}-description`} data-slot="banner-description" class="text-sm text-muted-foreground">
+              <div class="relative flex h-10 items-center justify-center ps-6 pe-16">
+                <a href={announcement.href} class={cn("dark inline-flex max-w-full items-center gap-2 rounded-full bg-background/85 px-3 py-1 text-xs text-foreground backdrop-blur-md hover:underline", focusRing)}>
+                  <span aria-hidden="true" class="size-2 shrink-0 bg-primary"></span>
+                  <span class="truncate">{announcement.text}</span>
+                  <ArrowRight class="lucide size-4 shrink-0" aria-hidden="true" />
+                </a>
+                <button type="button" aria-label={dismissLabel} data-banner-dismiss="" class={cn("dark absolute end-6 grid size-7 place-items-center rounded-full bg-background/70 text-foreground backdrop-blur-md hover:bg-background/90", focusRing)}>
+                  <X class="lucide size-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          ) : hasBody ? (
             <div id={`${uid}-description`} data-slot="banner-description" class="text-sm text-muted-foreground"><slot /></div>
           ) : (
             description && <p id={`${uid}-description`} data-slot="banner-description" class="text-sm text-muted-foreground">{description}</p>
@@ -88,7 +114,7 @@ const places = {
           size="icon-sm"
           data-slot="banner-dismiss"
           data-banner-dismiss=""
-          aria-label={labels?.dismiss ?? brandkit_common_close()}
+          aria-label={dismissLabel}
           class={cn("shrink-0 text-muted-foreground hover:text-foreground", card ? "absolute end-3 top-3" : "self-end md:self-center")}
         >
           <X class="lucide" aria-hidden="true" />

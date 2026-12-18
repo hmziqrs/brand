@@ -11,7 +11,7 @@
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import ProductHero from "$brand/blocks/sections/product-hero.svelte";
-	import MaterialWash from "$brand/components/material-wash.svelte";
+	import ShaderMaterial from "$brand/components/shader-material.svelte";
 	import DragWindow from "$brand/components/drag-window.svelte";
 	import Container from "$brand/blocks/site/container.svelte";
 	import BigNumbers from "$brand/blocks/site/big-numbers.svelte";
@@ -71,7 +71,7 @@
 <div {...rest} data-slot="release-desk" class={cn("pb-24 md:pb-32", className)}>
 	<ProductHero {title} {accent} {lede}>
 		{#snippet note()}{#if latestLine && latest}<p data-slot="release-latest" class={type.small}>{latestText} <span class="font-medium text-foreground">v{latest.v}</span> · <bdi><time datetime={dateTime(latest.date)}>{formatDate(latest.date, locale)}</time></bdi></p>{/if}{/snippet}
-		{#snippet stage()}<MaterialWash {preset} />{/snippet}
+		{#snippet stage()}<ShaderMaterial wash {preset} />{/snippet}
 		{#snippet visual()}
 			<DragWindow title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ms-auto lg:max-w-[40rem]">
 				{@render win(box)}

@@ -5,7 +5,7 @@
 	import type { Snippet } from "svelte";
 	import type { CatalogSectionProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/brand-utils.js";
-	import SectionBlock from "$brand/blocks/site/section-block.svelte";
+	import Section from "$brand/blocks/site/section.svelte";
 	import CatalogCard from "$brand/components/catalog-card.svelte";
 	import Tag from "$brand/components/tag.svelte";
 
@@ -35,7 +35,7 @@
 	}
 </script>
 
-<SectionBlock {...rest} {id} data-slot="catalog-section" aria-labelledby={headId} class={cn("overflow-x-clip", className)}>
+<Section {...rest} pad="section" {id} data-slot="catalog-section" aria-labelledby={headId} class={cn("overflow-x-clip", className)}>
 	{#snippet head()}
 		<div class="flex flex-col gap-8">
 			<h2 id={headId} class="font-sans text-display font-medium text-balance text-foreground">
@@ -55,4 +55,4 @@
 		{#each items as item (item.id)}<CatalogCard {item} picked={picked === item.id} onpick={pick} />{/each}
 	</div>
 	{@render children?.()}
-</SectionBlock>
+</Section>

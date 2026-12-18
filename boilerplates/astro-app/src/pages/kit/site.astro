@@ -7,13 +7,10 @@ import HeroShell from "#brand/blocks/site/hero-shell.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SiteLayout from "../../layouts/KitSite.astro";
 import Section from "#brand/blocks/site/section.astro";
-import SectionBlock from "#brand/blocks/site/section-block.astro";
 import SitePage from "#brand/blocks/site/site-page.astro";
-import BackLink from "#brand/blocks/site/back-link.astro";
 import ThemedImage from "#brand/components/themed-image.astro";
 import ThemeToggle from "#brand/components/theme-toggle.astro";
 import NewsletterForm from "#brand/components/newsletter-form.astro";
-import Announcement from "#brand/components/announcement.astro";
 import Banner from "#brand/components/banner.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import LocalizedHead from "#brand/components/localized-head.astro";
@@ -25,19 +22,16 @@ import Bullets from "#brand/blocks/site/bullets.astro";
 import FaqSection from "#brand/blocks/site/faq-section.astro";
 import PricingPage from "#brand/blocks/site/pricing-page.astro";
 import { productPricing } from "../../components/kit/pricing-data";
-import CheckList from "#brand/blocks/site/check-list.astro";
 import EmptyState from "#brand/blocks/site/empty-state.astro";
 import Hero from "#brand/blocks/site/hero.astro";
 import HeroActions from "#brand/blocks/site/hero-actions.astro";
 import HeroLede from "#brand/blocks/site/hero-lede.astro";
 import HeroNote from "#brand/blocks/site/hero-note.astro";
 import HeroNotes from "#brand/blocks/site/hero-notes.astro";
-import HeroTitle from "#brand/blocks/site/hero-title.astro";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import SearchBox from "#brand/blocks/site/search-box.astro";
 import StatusPanel from "#brand/blocks/site/status-panel.astro";
-import SummaryBox from "#brand/blocks/site/summary-box.astro";
 import TopicChips from "#brand/blocks/site/topic-chips.astro";
 import { site } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -47,7 +41,7 @@ import DiagonalHatch from "#brand/components/diagonal-hatch.astro";
 import DotName from "#brand/components/dot-name.astro";
 import Glass from "#brand/components/glass.astro";
 import MaterialGrid from "#brand/components/material-grid.astro";
-import MaterialWash from "#brand/components/material-wash.astro";
+import ShaderMaterial from "#brand/components/shader-material.astro";
 import ProductWindow from "#brand/components/product-window.astro";
 import ResolveTitle from "#brand/components/resolve-title.astro";
 import RingField from "#brand/components/ring-field.astro";
@@ -178,11 +172,6 @@ const personalSocials = [
       <p class="max-w-[46rem] text-sm">Dev only: SiteLayout renders it under <code>astro dev</code>, and it warns in the console about text before the page's h1, a second h1, spaced-out uppercase labels, mono outside code and a second orange band. It renders nothing in a build.</p>
     </section>
 
-    <section id="piece-back-link" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">BackLink</h2>
-      <BackLink href={go("/kit")} label="All of the kit" />
-    </section>
-
     <section id="piece-themed-image" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ThemedImage</h2>
       <div class="grid gap-4 sm:grid-cols-2">
@@ -207,14 +196,9 @@ const personalSocials = [
       <p class="text-sm text-muted-foreground">Cloudflare's widget in the form's <code>captcha</code> slot, here with the always-pass test key. It follows the site theme and resets after each send.</p>
     </section>
 
-    <section id="piece-announcement" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">Announcement</h2>
-      <Announcement announcement={{ text: "Version 2 is out: offline packs and a faster search", href: go("/kit/site"), id: "kit-gallery-v2" }} storageKey="kit-announce" />
-      <p class="text-sm text-muted-foreground">The NavBar strip on its own. With an <code>id</code> a dismissal is remembered per announcement in every locale; without one it lasts for the page view.</p>
-    </section>
-
     <section id="piece-banner" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Banner</h2>
+      <Banner announcement={{ text: "Version 2 is out: offline packs and a faster search", href: go("/kit/site"), id: "kit-gallery-v2" }} storageKey="kit-announce" />
       <Banner title="Analytics are always on" dismissible class="max-w-md">
         <Info slot="icon" class="lucide" aria-hidden="true" />
         We count page reads to keep the app fast. Nothing is sold or shared.
@@ -223,7 +207,7 @@ const personalSocials = [
         </Fragment>
       </Banner>
       <Banner variant="bar" title="New: offline packs" description="Download a page once and read it anywhere." dismissible />
-      <p class="text-sm text-muted-foreground">The surface ConsentBanner and the nav announcement are built on: card or bar, inline or floating, with icon, title, body, panel and actions slots. Any element with <code>data-banner-dismiss</code> closes it, and <code>persist</code> remembers the dismissal.</p>
+      <p class="text-sm text-muted-foreground">Card, bar, or announcement strip (with poster background via <code>announcement</code>), inline or floating, with icon, title, body, panel and actions slots. Any element with <code>data-banner-dismiss</code> closes it, and <code>persist</code> remembers the dismissal.</p>
     </section>
 
     <section id="piece-locale-switcher" class="flex flex-col gap-4 border-t pt-8">
@@ -277,12 +261,6 @@ const personalSocials = [
           <Fragment slot="note"><HeroNote>A note under the buttons, with an orange ring.</HeroNote></Fragment>
         </Hero>
       </div>
-    </section>
-
-    <section id="piece-hero-title" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">HeroTitle</h2>
-      <HeroTitle>Example headline at the landing size</HeroTitle>
-      <HeroTitle size="compact">Example headline at the compact size</HeroTitle>
     </section>
 
     <section id="piece-hero-lede" class="flex flex-col gap-4 border-t pt-8">
@@ -344,18 +322,7 @@ const personalSocials = [
     <section id="piece-bullets" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Bullets</h2>
       <Bullets items={["Write in Markdown, deploy from the laptop", "No client bundle beyond what a page asks for", "Own the words and the layout"]} />
-    </section>
-
-    <section id="piece-check-list" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">CheckList</h2>
-      <CheckList items={["One project", "Help from the community", "Every core feature"]} />
-    </section>
-
-    <section id="piece-summary-box" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">SummaryBox</h2>
-      <SummaryBox label="TL;DR" class="max-w-[46rem]">
-        Example copy: the whole post in three lines, in the orange outline box.
-      </SummaryBox>
+      <Bullets filled items={["One project", "Help from the community", "Every core feature"]} />
     </section>
 
     <section id="piece-big-numbers" class="flex flex-col gap-4 border-t pt-8">
@@ -396,6 +363,12 @@ const personalSocials = [
     <Section band="gray" title="In numbers" layout="stack">
       <BigNumbers items={[["0", "spinners"], ["1", "request per key"], ["24", "themes"]]} />
     </Section>
+    <Section pad="section" title="Four chores your app stops doing by hand." lede="Every tile runs the real state machine." band="gray">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <p class="rounded-card p-6 ring-1 ring-foreground/10">Refetch on focus</p>
+        <p class="rounded-card p-6 ring-1 ring-foreground/10">Approve from the inbox</p>
+      </div>
+    </Section>
     <Container size="wide"><p class="text-sm text-muted-foreground">Wide with a link, then a gray band.</p></Container>
   </section>
 
@@ -408,16 +381,6 @@ const personalSocials = [
       <p class="max-w-[46rem] text-muted-foreground">The body. Example copy.</p>
       <OutlineCard slot="aside"><p class="text-sm text-muted-foreground">The aside: channels, a form, a picture.</p></OutlineCard>
     </SitePage>
-  </section>
-
-  <section id="piece-section-block" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">SectionBlock</h2></Container>
-    <SectionBlock title="Four chores your app stops doing by hand." lede="Every tile runs the real state machine." band="gray">
-      <div class="grid gap-4 sm:grid-cols-2">
-        <p class="rounded-card p-6 ring-1 ring-foreground/10">Refetch on focus</p>
-        <p class="rounded-card p-6 ring-1 ring-foreground/10">Approve from the inbox</p>
-      </div>
-    </SectionBlock>
   </section>
 
   <section id="piece-newsletter-band" class="flex flex-col gap-4 border-t pt-8">
@@ -442,7 +405,7 @@ const personalSocials = [
           <Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>
         </Fragment>
-        <MaterialWash slot="stage" preset="chalk-dunes" />
+        <ShaderMaterial wash slot="stage" preset="chalk-dunes" />
         <ProductWindow slot="visual" chrome={false}><CodeLines code={heroCode} class="min-h-[23rem]" /></ProductWindow>
       </ProductHero>
     </div>
@@ -458,7 +421,7 @@ const personalSocials = [
           </ul>
           <Button href="#" variant="link" size="sm" class="px-1">Build requirements<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>
         </div>
-        <MaterialWash slot="stage" preset="copper-sweep" />
+        <ShaderMaterial wash slot="stage" preset="copper-sweep" />
         <TerminalWindow slot="visual" title="cargo run" class="max-w-[38rem]">
           <TerminalBody>
             <TerminalLine line={["cmd", "cargo run"]} />
@@ -476,7 +439,7 @@ const personalSocials = [
           <Button href="#" size="lg">Get started<ArrowRight class="lucide" data-icon="inline-end" /></Button>
           <Button href="#" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />GitHub</Button>
         </Fragment>
-        <MaterialWash slot="stage" preset="white-sweep" />
+        <ShaderMaterial wash slot="stage" preset="white-sweep" />
         <TerminalWindow slot="visual" title="example-multi setup">
           <TerminalBody>
             <TerminalLine line={["cmd", "example-multi add work"]} />

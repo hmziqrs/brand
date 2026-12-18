@@ -4,7 +4,6 @@
 	import AccentTitleDemo from "./accent-title.svelte";
 	import AppPageHeaderDemo from "./app-page-header.svelte";
 	import DocsTitleDemo from "./docs-title.svelte";
-	import HeroTitleDemo from "./hero-title.svelte";
 	import IndexDemo from "./index.svelte";
 	import NumberedHeadingDemo from "./numbered-heading.svelte";
 	import PageIntroDemo from "./page-intro.svelte";
@@ -16,7 +15,6 @@
 		"accent-title": AccentTitleDemo,
 		"app-page-header": AppPageHeaderDemo,
 		"docs-title": DocsTitleDemo,
-		"hero-title": HeroTitleDemo,
 		"index": IndexDemo,
 		"numbered-heading": NumberedHeadingDemo,
 		"page-intro": PageIntroDemo,

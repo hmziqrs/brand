@@ -16,7 +16,7 @@
 	import { brandkit_auth_sending } from "$paraglide/messages/brandkit_auth_sending.js";
 	import { segments } from "$brand/i18n/segments.js";
 	import type { ForgotPasswordFormProps } from "@hmziqrs/brand-core/props";
-	import AuthField from "./auth-field.svelte";
+	import FieldRow from "$brand/blocks/app/settings/field-row.svelte";
 	import { authFieldClass } from "./field-class.js";
 	import type { FormResult } from "./types.js";
 
@@ -96,7 +96,7 @@
 	{/if}
 
 	{#snippet defaultFields()}
-		<AuthField label={text.email} for={emailId} error={emailError}>
+		<FieldRow label={text.email} for={emailId} error={emailError}>
 			<Input
 				class={authFieldClass}
 				id={emailId}
@@ -109,7 +109,7 @@
 				aria-invalid={emailError ? true : undefined}
 				aria-describedby={emailError ? `${emailId}-error` : undefined}
 			/>
-		</AuthField>
+		</FieldRow>
 	{/snippet}
 
 	{#snippet sendButton()}

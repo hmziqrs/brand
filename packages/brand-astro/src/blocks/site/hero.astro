@@ -4,8 +4,8 @@ import type { Root } from "#brand/types.ts";
 import { splitAccent } from "@hmziqrs/brand-core/accent";
 import { site } from "#brand/site.ts";
 import Rings from "#brand/components/rings.astro";
+import { type } from "@hmziqrs/brand-core/recipes";
 import HeroShell from "./hero-shell.astro";
-import HeroTitle from "./hero-title.astro";
 import HeroLede from "./hero-lede.astro";
 import HeroActions from "./hero-actions.astro";
 import HeroNotes from "./hero-notes.astro";
@@ -22,9 +22,9 @@ const parts = title !== undefined ? splitAccent(title, accent) : undefined;
 
 <HeroShell data-slot="hero" asideSize={asideSize} class={className} {...rest}>
   <Fragment slot="heading">
-    <HeroTitle size={wide ? "compact" : "default"}>
+    <h1 class={wide ? type.title : type.display}>
       {parts ? <>{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</> : <slot name="title" />}
-    </HeroTitle>
+    </h1>
   </Fragment>
   <Fragment slot="lede">
     {lede ? <HeroLede>{lede}</HeroLede> : Astro.slots.has("lede") && <HeroLede><slot name="lede" /></HeroLede>}
