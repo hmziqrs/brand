@@ -17,13 +17,14 @@ import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import SearchBox from "#brand/blocks/site/search-box.astro";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import Questions from "#brand/components/questions.astro";
 import Question from "#brand/components/question.astro";
 import CtaPanel from "#brand/blocks/content/cta-panel.astro";
-import RailNav from "#brand/components/rail-nav.astro";
+import Rail from "#brand/components/rail.astro";
+import ReadingShell from "#brand/blocks/content/reading-shell.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import RichText from "./rich-text.astro";
 import RichBlocks from "./rich-blocks.astro";
@@ -62,12 +63,13 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
   </Section>
 
   <Section>
-    <div class="grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] xl:gap-16">
-      <aside aria-label={topicsLabel} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-sm lg:block">
-        <p class={cn("mb-3", recipes.type.label)}>{topicsLabel}</p>
-        <RailNav items={topics.map((t) => ({ id: t.id, label: t.topic }))} current={topics[0]?.id} data-slot="faq-topics" />
-      </aside>
-
+    <ReadingShell railAt="lg" measure={false} class="pt-0 pb-0 xl:gap-16" style="--docs-top: calc(var(--nav-h,0px) + 2rem)">
+      <Fragment slot="start">
+        <nav aria-label={topicsLabel} class="text-sm">
+          <p class={cn("mb-3", recipes.type.label)}>{topicsLabel}</p>
+          <Rail items={topics.map((t) => ({ id: t.id, label: t.topic }))} driver="scrollspy" data-slot="faq-topics" />
+        </nav>
+      </Fragment>
       <div class="flex min-w-0 flex-col gap-16">
         {
           topics.map((t) => (
@@ -90,42 +92,24 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
           ))
         }
         <div data-faq-empty hidden>
-          <EmptyNote>{emptyLabel} “<span data-faq-query></span>”. {emptyEndLabel}</EmptyNote>
+          <EmptyState size="inline">{emptyLabel} “<span data-faq-query></span>”. {emptyEndLabel}</EmptyState>
         </div>
 
         <CtaPanel title={intro.close.title} line={intro.close.line}>
           <Fragment slot="actions">
-            {primary && <ButtonLink href={primary.href} size="lg" class="px-6" target={primaryExternal ? "_blank" : undefined} rel={primaryExternal ? "noopener noreferrer" : undefined}>{github && <BrandIcon icon={siGithub} data-icon="inline-start" />}{primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>}
-            {intro.close.secondary && <ButtonLink href={intro.close.secondary.href} size="lg" variant="outline" class="px-6">{intro.close.secondary.label}</ButtonLink>}
+            {primary && <Button href={primary.href} size="lg" class="px-6" target={primaryExternal ? "_blank" : undefined} rel={primaryExternal ? "noopener noreferrer" : undefined}>{github && <BrandIcon icon={siGithub} data-icon="inline-start" />}{primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>}
+            {intro.close.secondary && <Button href={intro.close.secondary.href} size="lg" variant="outline" class="px-6">{intro.close.secondary.label}</Button>}
           </Fragment>
         </CtaPanel>
       </div>
-    </div>
+    </ReadingShell>
   </Section>
 </div>
 
 <script>
-  import { scrollSpy } from "@hmziqrs/brand-core/scroll-spy";
   import { inPage } from "@hmziqrs/brand-core/rich-blocks";
   import { faqNeedle } from "@hmziqrs/brand-core/faq-search";
   import { mountEach } from "@hmziqrs/brand-core/page";
-
-  const stop = new WeakMap<HTMLElement, () => void>();
-
-  function spy(root: HTMLElement) {
-    stop.get(root)?.();
-    const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-slot='faq-topics'] a")].filter((a) => !a.closest("li")?.hidden);
-    const ids = links.map((a) => decodeURIComponent(a.hash.slice(1)));
-    const mark = (id: string) => {
-      for (const a of links) {
-        if (decodeURIComponent(a.hash.slice(1)) === id) a.setAttribute("aria-current", "location");
-        else a.removeAttribute("aria-current");
-      }
-    };
-    for (const a of root.querySelectorAll("[data-slot='faq-topics'] a")) a.removeAttribute("aria-current");
-    if (ids.length) mark(ids[0]);
-    stop.set(root, scrollSpy(ids, mark));
-  }
 
   function filterQuestion(question: HTMLElement, needle: string): boolean {
     const hit = !needle || (question.dataset.words ?? "").includes(needle);
@@ -158,14 +142,12 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
     if (empty) empty.hidden = shown > 0;
     const echo = root.querySelector("[data-faq-query]");
     if (echo) echo.textContent = query.trim();
-    spy(root);
   }
 
   mountEach<HTMLElement>("[data-slot='faq-page']", (root) => {
     const top = Number(root.dataset.top ?? 0);
-    spy(root);
     const onInput = (event: Event) => {
-      const field = (event.target as HTMLElement).closest<HTMLInputElement>("input[type='search']");
+      const field = (event.target instanceof Element ? event.target : null)?.closest<HTMLInputElement>("input[type='search']");
       if (field) narrow(root, field.value);
     };
     const onClick = (event: MouseEvent) => inPage(event, top);
@@ -174,8 +156,6 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
     return () => {
       root.removeEventListener("input", onInput);
       root.removeEventListener("click", onClick);
-      stop.get(root)?.();
-      stop.delete(root);
     };
-  });
+  }, { skipIslands: true });
 </script>

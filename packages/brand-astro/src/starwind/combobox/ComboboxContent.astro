@@ -9,7 +9,7 @@ type Props = HTMLAttributes<"div"> & {
   avoidCollisions?: boolean;
   side?: "top" | "right" | "bottom" | "left";
   sideOffset?: number;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "default" | "lg";
   portalContainer?: string;
   disablePortal?: boolean;
 };
@@ -21,7 +21,7 @@ const {
   class: className,
   side = "bottom",
   sideOffset = 4,
-  size = "md",
+  size = "default",
   portalContainer,
   disablePortal = false,
   ...rest

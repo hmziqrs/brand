@@ -1,0 +1,20 @@
+---
+import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+---
+
+<AlertDialog.Root>
+  <AlertDialog.Trigger asChild>
+    <Button variant="outline">Close without saving</Button>
+  </AlertDialog.Trigger>
+  <AlertDialog.Content>
+    <AlertDialog.Header>
+      <AlertDialog.Title>Discard changes?</AlertDialog.Title>
+      <AlertDialog.Description>Your edits to this record are lost if you leave now.</AlertDialog.Description>
+    </AlertDialog.Header>
+    <AlertDialog.Footer>
+      <AlertDialog.Cancel>Keep editing</AlertDialog.Cancel>
+      <AlertDialog.Action variant="destructive">Discard</AlertDialog.Action>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
+</AlertDialog.Root>

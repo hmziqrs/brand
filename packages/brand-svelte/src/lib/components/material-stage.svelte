@@ -33,7 +33,7 @@
 
 <div data-slot="material-stage" class={cn("relative isolate overflow-hidden rounded-card ring-1 ring-foreground/10", pad[padding], className)} {...rest}>
 	<ShaderMaterial preset={material} rendering={animated ? "live" : "image"} {animated} controls={animated} {sizes} class="absolute inset-0 -z-10" />
-	{#if named}<span class="absolute top-3 start-3 rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span>{/if}
+	{#if named}<div class="mb-3 flex"><span class="rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span></div>{/if}
 	{#if window === "none"}
 		{@render children()}
 	{:else}

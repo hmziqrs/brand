@@ -1,0 +1,15 @@
+---
+import Input from "#brand/starwind/input/Input.astro";
+import Label from "#brand/starwind/label/Label.astro";
+---
+
+<div class="flex max-w-sm flex-col gap-4">
+  <div class="flex flex-col gap-2">
+    <Label for="label-city">City</Label>
+    <Input id="label-city" name="city" value="Berlin" />
+  </div>
+  <div class="flex flex-col gap-2">
+    <Label for="label-postal">Postal code</Label>
+    <Input id="label-postal" name="postal" value="10115" />
+  </div>
+</div>

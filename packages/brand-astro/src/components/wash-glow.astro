@@ -62,5 +62,5 @@ const { preset = "chalk-dunes", base = 0.1, baseDark = 0.14, glow = 0.3, radius 
       layer.style.opacity = on ? glow : "0";
       layer.style.maskImage = glowMask(x, y, radius);
     });
-  });
+  }, { skipIslands: true });
 </script>

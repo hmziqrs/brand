@@ -19,14 +19,17 @@ the first Node that strips types by default, which `brand.config.ts` and
 
 ## Commands
 
-| Command                    | What it does                                          |
-| -------------------------- | ----------------------------------------------------- |
-| `check [paths...]`         | Runs the brand rules on source files and built pages  |
-| `lint [paths...]`          | Runs oxlint with the shared preset                    |
-| `fmt [--check] [paths...]` | Runs oxfmt with the shared config                     |
-| `hook`                     | Checks the file an editing agent just wrote           |
-| `contrast`                 | Measures a palette's contrast pairs in light and dark |
-| `init`                     | Writes the config files for a new repo                |
+| Command                    | What it does                                           |
+| -------------------------- | ------------------------------------------------------ |
+| `check [paths...]`         | Runs the brand rules on source files and built pages   |
+| `lint [paths...]`          | Runs oxlint with the shared preset                     |
+| `fmt [--check] [paths...]` | Runs oxfmt with the shared config                      |
+| `hook`                     | Checks the file an editing agent just wrote            |
+| `contrast`                 | Measures a palette's contrast pairs in light and dark  |
+| `find <need>`              | Finds the primitive and driver for a UI need           |
+| `show <Name>`              | Prints a component's docs page as markdown             |
+| `families`                 | Lists the component families and their drivers         |
+| `init`                     | Writes the config files and AGENTS.md rules for a repo |
 
 `hmziq-brand <command> --help` lists a command's options. Exit 1 means a
 finding is an error; exit 2 is a usage or config error.
@@ -125,13 +128,30 @@ hmziq-brand contrast --theme src/styles/palette.css
 
 Writes `brand.config.ts`, `oxlint.config.ts` and `.oxfmtrc.json`. It finds
 the Tailwind stylesheet for the `ui` scope, and never touches an existing
-`tsconfig.json`: it prints the `extends` line to add.
+`tsconfig.json`: it prints the `extends` line to add. It also writes three
+hmziq-brand rules to `AGENTS.md`: run `find` before building UI, use a family
+recipe instead of a preset component, and give each new shared component a
+family or job and a docs entry. An existing `AGENTS.md` is never rewritten:
+`init` appends only the rules it lacks, keeps its line endings, and a second
+run changes nothing.
 
-| Option     |                                                            |
-| ---------- | ---------------------------------------------------------- |
-| `--non-ui` | Skip the UI scope; keep only `comments` and `suppressions` |
-| `--hook`   | Also write `.claude/settings.json` with the `hook` command |
-| `--force`  | Overwrite files that exist                                 |
+| Option     |                                                                                 |
+| ---------- | ------------------------------------------------------------------------------- |
+| `--non-ui` | Skip the UI scope; keep only `comments` and `suppressions`                      |
+| `--hook`   | Also write `.claude/settings.json` with the `hook` command                      |
+| `--force`  | Overwrite files that exist (AGENTS.md is always appended to, never overwritten) |
+
+## Find a component
+
+Run these before you build UI. They read the registry bundled in this package, so they need no network.
+
+```sh
+bunx hmziq-brand find "on this page"   # the primitive, driver and docs link for a need
+bunx hmziq-brand show Rail             # the Rail docs page, as markdown
+bunx hmziq-brand families              # each family, its primitive and drivers
+```
+
+`find` prints the top three matches. Each command takes `--json` for tools.
 
 ## Rules
 
@@ -144,9 +164,10 @@ the Tailwind stylesheet for the `ui` scope, and never touches an existing
 | `scale-names`    | source       | Stock radius or shadow names instead of the roles                   |
 | `radius-nesting` | source       | Nested radii that do not subtract their container's inset           |
 | `classes`        | source       | Classes Tailwind generates nothing for; needs the site's stylesheet |
+| `primitive-copy` | source       | A copy of a kit family's primitive; compose the primitive           |
 | `comments`       | source       | Code comments. Opt-in                                               |
 | `suppressions`   | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers     |
-| `above-h1`       | HTML         | Text above a page's h1                                              |
+| `above-h1`       | HTML         | Text above a page's h1, outside header, nav and aside               |
 
 `comments` allows `// why: …` lines, `/* why: … */` blocks in CSS, HTML,
 Astro and Svelte, `/// <reference>` lines, `/** @deprecated */` on an export,

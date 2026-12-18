@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist.next
+dist.old
 packages/brand-core/assets/
 packages/brand-core/.social/
 *.local
@@ -25,15 +27,10 @@ packages/brand-core/.social/
 *.sln
 *.sw?
 
-*storybook.log
-storybook-static
-
 .svelte-kit
 .astro
 compare/
 
-# Storybook
-debug-storybook.log
 *.tsbuildinfo
 
 .changeset/

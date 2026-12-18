@@ -17,9 +17,7 @@ export async function getStaticPaths() {
   const groups = await blogGroups();
   const labels = new Set<string>();
   for (const group of groups) {
-    for (const entry of group.entries) {
-      for (const tag of entry.data.tags ?? []) labels.add(tag);
-    }
+    for (const tag of group.byLocale[baseLocale]?.data.tags ?? []) labels.add(tag);
   }
   return [...labels].map((tag) => ({ params: { tag } }));
 }

@@ -20,7 +20,7 @@ const asideClass = cn("relative min-w-0 empty:hidden", center ? "mx-auto mt-12 w
 <section data-slot={slot} data-align={align} data-pointer-host class={cn("relative isolate overflow-hidden", className)} {...rest}>
   <div class="absolute inset-0 -z-10"><slot name="stage" /></div>
   {scrimClass && <div aria-hidden="true" data-slot="hero-shell-scrim" class={cn("pointer-events-none absolute inset-0 -z-[5]", scrimClass)}></div>}
-  <Container width="wide" class={cn("relative grid items-center gap-12 pointer-events-none [&>*]:pointer-events-auto", grid)}>
+  <Container width="wide" class={cn("relative grid grid-cols-1 items-center gap-12 pointer-events-none [&>*]:pointer-events-auto", grid)}>
     <div data-slot="hero-copy" class={copyClass}>
       <slot name="heading" />
       <slot name="lede" />

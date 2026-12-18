@@ -1,0 +1,19 @@
+---
+import { Button } from "#brand/starwind/button/index.ts";
+import Tooltip from "#brand/starwind/tooltip/index.ts";
+---
+
+<div class="flex min-w-0 flex-wrap items-center gap-3">
+  <Tooltip.Root>
+    <Tooltip.Trigger>
+      <Button variant="outline">Copy link</Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content>Copy the page address</Tooltip.Content>
+  </Tooltip.Root>
+  <Tooltip.Root>
+    <Tooltip.Trigger>
+      <Button variant="ghost">Print</Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content>Open the print dialog</Tooltip.Content>
+  </Tooltip.Root>
+</div>

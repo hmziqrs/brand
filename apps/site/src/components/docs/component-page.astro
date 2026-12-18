@@ -1,0 +1,123 @@
+---
+import Bullets from "#brand/blocks/site/bullets.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import DataTable from "#brand/components/data-table.astro";
+import Tag from "#brand/components/tag.astro";
+import type { DocsPage } from "@hmziqrs/brand-roster/docs";
+import Preview from "./preview.astro";
+import { componentCopy, demoExists, importParts, propTables } from "./catalog.ts";
+
+interface Props {
+  page: DocsPage;
+}
+
+const { page } = Astro.props;
+const tables = propTables(page).filter(({ rows }) => rows.length > 0);
+const imports = importParts(page);
+---
+
+{
+  imports.length > 0 && (
+    <p class="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+      {imports.map((part) => (part.code ? <code dir="ltr" class="text-foreground">{part.text}</code> : part.text))}
+    </p>
+  )
+}
+
+{demoExists(page.slug, "index") && <Preview slug={page.slug} name="index" />}
+
+{
+  page.sections.map((section) => (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id={section.id} title={section.title} lede={section.text} size="md" />
+      {demoExists(page.slug, section.id) && <Preview slug={page.slug} name={section.id} />}
+    </section>
+  ))
+}
+
+<section class="flex min-w-0 flex-col gap-6">
+  <SectionHead as="h2" id="recipes" title={componentCopy.recipes} size="md" />
+  {
+    page.recipes.length > 0 ? (
+      <DataTable
+        columns={[componentCopy.need, componentCopy.compose]}
+        rows={page.recipes.map((recipe) => [recipe.need, recipe.compose])}
+      />
+    ) : (
+      <Bullets items={[componentCopy.noRecipes]} />
+    )
+  }
+</section>
+
+{
+  page.replaces.length > 0 && (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id="replaces" title={componentCopy.replaces} size="md" />
+      <div class="flex flex-wrap gap-2">
+        {page.replaces.map((name) => (
+          <Tag>{name}</Tag>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+{
+  tables.length > 0 ? (
+    <section class="flex min-w-0 flex-col gap-8">
+      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
+      {tables.map(({ type, rows }) => (
+        <div class="flex min-w-0 flex-col gap-4">
+          <SectionHead as="h3" id={type.toLowerCase()} title={type} size="md" />
+          <DataTable
+            class="hidden sm:block [&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
+            accent={0}
+            columns={[componentCopy.prop, componentCopy.type, componentCopy.requirement]}
+            rows={rows.map((row) => [row.name, row.type, row.optional ? componentCopy.optional : componentCopy.required])}
+          />
+          <div data-pagefind-ignore class="overflow-hidden rounded-card border sm:hidden">
+            {rows.map((row) => (
+              <dl class="flex min-w-0 flex-col gap-3 border-b px-4 py-3 text-sm last:border-b-0">
+                <div>
+                  <dt class="sr-only">{componentCopy.prop}</dt>
+                  <dd class="font-medium text-foreground">
+                    <code dir="ltr" class="[overflow-wrap:normal]">{row.name}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-muted-foreground">{componentCopy.type}</dt>
+                  <dd class="text-muted-foreground">
+                    <code dir="ltr" class="[overflow-wrap:anywhere]">{row.type}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-muted-foreground">{componentCopy.requirement}</dt>
+                  <dd class="text-foreground">{row.optional ? componentCopy.optional : componentCopy.required}</dd>
+                </div>
+              </dl>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  ) : (
+    <section class="flex min-w-0 flex-col gap-8">
+      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
+      <Bullets items={[componentCopy.noProps]} />
+    </section>
+  )
+}
+
+<section class="flex min-w-0 flex-col gap-6">
+  <SectionHead as="h2" id="invariants" title={componentCopy.invariants} size="md" />
+  <Bullets items={page.invariants.length > 0 ? [...page.invariants] : [componentCopy.noInvariants]} />
+</section>
+
+{
+  page.doNot.length > 0 && (
+    <section class="flex min-w-0 flex-col gap-6">
+      <SectionHead as="h2" id="do-not" title={componentCopy.doNot} size="md" />
+      <Bullets items={[...page.doNot]} />
+    </section>
+  )
+}

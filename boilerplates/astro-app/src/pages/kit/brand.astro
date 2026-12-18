@@ -1,19 +1,25 @@
 ---
+import { localizedHrefFor } from "@hmziqrs/brand-core/i18n/routing";
+import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
+import { docsSite } from "../../lib/docs-site";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import siteConfig from "../../site";
 import { CircleCheck, FolderTree, ScanSearch } from "@lucide/astro";
 import { siGithub } from "simple-icons";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import BandArcs from "#brand/components/band-arcs.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import CodeLines from "#brand/components/code-lines.astro";
 import Command from "#brand/components/command.astro";
-import CommandBar from "#brand/components/command-bar.astro";
-import CommandBox from "#brand/components/command-box.astro";
 import CommandPalette from "#brand/components/command-palette.astro";
 import CopyButton from "#brand/components/copy-button.astro";
+import CopyRow from "#brand/components/copy-row.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
+import LiveBentoCard from "#brand/components/live-bento-card.astro";
+import MaterialText from "#brand/components/material-text.astro";
 import DataTable from "#brand/components/data-table.astro";
 import DiagonalHatch from "#brand/components/diagonal-hatch.astro";
 import DitherName from "#brand/components/dither-name.astro";
@@ -47,13 +53,11 @@ import Rings from "#brand/components/rings.astro";
 import Scene from "#brand/components/scene.astro";
 import SceneStage from "#brand/components/scene-stage.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
-import Segmented from "#brand/components/segmented.astro";
 import StatusRing from "#brand/components/status-ring.astro";
 import Tag from "#brand/components/tag.astro";
 import TerminalBody from "#brand/components/terminal-body.astro";
 import TerminalLine from "#brand/components/terminal-line.astro";
 import TerminalWindow from "#brand/components/terminal-window.astro";
-import Toc from "#brand/components/toc.astro";
 import VoxelField from "#brand/components/voxel-field.astro";
 import WashGlow from "#brand/components/wash-glow.astro";
 import Wordmark from "#brand/components/wordmark.astro";
@@ -66,7 +70,7 @@ import CommentList from "#brand/components/comment-list.astro";
 import CommentComposer from "#brand/components/comment-composer.astro";
 import CryptoDonate from "#brand/components/crypto-donate.astro";
 import FileDrop from "#brand/components/file-drop.astro";
-import LineTabs from "#brand/components/line-tabs.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
 import MaterialCard from "#brand/components/material-card.astro";
 import MaterialStage from "#brand/components/material-stage.astro";
 import NotificationList from "#brand/components/notification-list.astro";
@@ -99,6 +103,8 @@ import StepDemo from "../../components/kit/step-demo.astro";
 import { flow, playbooks, projects, providers, steps, work } from "../../components/kit/features-data";
 import { blogPosts, productPosts } from "../../components/kit/blog-data";
 import "../../styles/app.css";
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = localizedHrefFor(locale, { locales, baseLocale, basePath: siteConfig.basePath }, docsForLocale(await docsSite(), locale).pages);
 
 const footerColumns = [
   { title: "Docs", links: [{ label: "Quickstart", href: "#" }, { label: "Guides", href: "#" }, { label: "Reference", href: "#", tag: "New" }, { label: "Examples", href: "#" }] },
@@ -227,7 +233,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 }`;
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Brand pieces · the kit", description: "Every brand piece the Astro kit ships.", canonical: "https://example.com/kit/brand" }}>
+<SiteLayout rhythm="page" head={{ title: "Brand pieces · the kit", description: "Every brand piece the Astro kit ships.", canonical: "https://example.com/kit/brand" }}>
 
   <Container size="wide">
     <PageIntro class="max-w-2xl" title="Brand pieces" lede="The logo and its rings, the code and terminal pieces, the questions and the tags. Example content throughout." />
@@ -387,27 +393,38 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       </div>
     </section>
 
+    <section id="piece-tab-strip" class="flex flex-col gap-4 border-t pt-8">
+      <h3 class="text-sm font-medium text-muted-foreground">TabStrip</h3>
+      <TabStrip
+        label="Project sections"
+        value="overview"
+        items={[
+          { value: "overview", label: "Overview", count: 3 },
+          { value: "activity", label: "Activity" },
+        ]}
+      >
+        <p slot="panel-overview">Shipping notes for this release.</p>
+        <p slot="panel-activity">Two people reviewed the draft today.</p>
+      </TabStrip>
+    </section>
+
     <section id="piece-command" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Command</h2>
       <p><Command command="example-tool add one --key sk-your-key" /></p>
     </section>
 
-    <section id="piece-command-bar" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">CommandBar</h2>
+    <section id="piece-copy-row" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">CopyRow</h2>
       <div class="flex flex-col gap-4">
-        <CommandBar command="bun add example-tool" />
-        <CommandBar command="example-tool alias name-of-your-choosing" copy={false} />
+        <CopyRow value="bun add example-tool" />
+        <CopyRow value="example-tool run --once" size="control" copy="icon" width="wide" />
+        <CopyRow value="https://example.com/docs/install" kind="url" />
       </div>
-    </section>
-
-    <section id="piece-command-box" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">CommandBox</h2>
-      <CommandBox command="example-tool run --once" />
     </section>
 
     <section id="piece-command-palette" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">CommandPalette</h2>
-      <CommandPalette modal={false} groups={[{"heading":"Pages","items":[{"id":"home","title":"Home","subtitle":"Landing page","kind":"Page","shortcut":["g","h"],"keywords":["start"],"primary":"Open","href":"/","actions":[{"label":"Copy link","shortcut":["⌘","C"]}]},{"id":"docs","title":"Docs","subtitle":"Guides and reference","kind":"Page","href":"/docs"}]},{"heading":"Commands","items":[{"id":"theme","title":"Toggle theme","kind":"Command"}]}]}>
+      <CommandPalette modal={false} groups={[{"heading":"Pages","items":[{"id":"home","title":"Home","subtitle":"Landing page","kind":"Page","shortcut":["g","h"],"keywords":["start"],"primary":"Open","href":go("/"),"actions":[{"label":"Copy link","shortcut":["⌘","C"]}]},{"id":"docs","title":"Docs","subtitle":"Guides and reference","kind":"Page","href":go("/docs")}]},{"heading":"Commands","items":[{"id":"theme","title":"Toggle theme","kind":"Command"}]}]}>
         <Fragment slot="context"><p>Press <kbd>esc</kbd> to close.</p></Fragment>
       </CommandPalette>
     </section>
@@ -496,7 +513,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">CommentList</h2>
       <CommentList class="max-w-2xl" comments={[{ id: "1", name: "Ana Duarte", at: "2 days ago", body: "The part about deploying on Cloudflare saved me an afternoon.", replies: [{ id: "1a", name: "Sam Rivera", author: true, at: "2 days ago", body: "Glad it helped." }] }, { id: "2", name: "Kenji Mori", at: "Yesterday", body: "Would love the CI section as its own post." }]} />
       <CommentList class="max-w-2xl" comments={[{ id: "1", name: "Ana Duarte", at: "2 days ago", body: "Custom item markup, with the same comments." }]}>
-        {(comment: { name: string; body: string }) => <p class="rounded-card bg-muted p-3 text-sm"><bdi>{comment.name}</bdi>: {comment.body}</p>}
+        {(comment: { name: string; body: string }) => <Glass class="p-3 text-sm"><bdi>{comment.name}</bdi>: {comment.body}</Glass>}
       </CommentList>
     </section>
 
@@ -513,11 +530,6 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-terminal-line" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">TerminalLine</h2>
       <p class="text-sm text-muted-foreground">One line of a terminal: the five kinds are shown above.</p>
-    </section>
-
-    <section id="piece-segmented" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">Segmented</h2>
-      <Segmented label="Package manager" value="bun" options={[{ value: "bun", label: "Bun" }, { value: "npm", label: "npm" }, { value: "yarn", label: "yarn" }]} />
     </section>
 
     <section id="piece-question" class="flex flex-col gap-4 border-t pt-8">
@@ -541,13 +553,13 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">NavBar</h2>
       <div class="flex flex-col gap-6">
         <div class="overflow-hidden rounded-card border">
-          <NavBar wordmark="acme" maker="by Acme" links={navPlain} cta={{ label: "Browse projects", href: "#" }} github="https://github.com/acme" />
+          <NavBar href={go("/")} wordmark="acme" maker="by Acme" links={navPlain} cta={{ label: "Browse projects", href: "#" }} github="https://github.com/acme" />
         </div>
         <div class="min-h-80 overflow-hidden rounded-card border">
-          <NavBar wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" />
+          <NavBar href={go("/")} wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" />
         </div>
         <div class="min-h-80 overflow-hidden rounded-card border">
-          <NavBar wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" announcement={announcement} announcementKey="acme-announce-gallery" />
+          <NavBar href={go("/")} wordmark="query-kit" maker="by Acme" links={navLinks} cta={{ label: "Get started", href: "#" }} github="https://github.com/acme" announcement={announcement} announcementKey="acme-announce-gallery" />
         </div>
       </div>
       <p class="text-sm text-muted-foreground">Plain, with hover menus, and with a closable announcement. Below md the links fold into a menu panel under the header.</p>
@@ -604,10 +616,23 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <p class="text-sm text-muted-foreground">Live and still. Dark: oxide-bloom under a 0.8 veil with teal stains; light: copper-sweep under a 0.95 veil with oxide stains.</p>
     </section>
 
+    <section id="piece-material-text" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">MaterialText</h2>
+      <MaterialText class="w-full max-w-2xl" />
+      <div class="grid min-h-80 w-full max-w-2xl items-center rounded-card bg-primary p-6 text-on-brand sm:min-h-[28rem] sm:p-12">
+        <MaterialText look={{ material: "carbon-twill", text: "Carbon\nfiber.", align: "center", size: 144, weight: 800, zoom: 0.5, tintAmount: 0 }} />
+      </div>
+    </section>
+
+    <section id="piece-live-bento-card" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">LiveBentoCard</h2>
+      <LiveBentoCard label="Product preview" class="max-w-2xl" />
+    </section>
+
     <section id="piece-material-card" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">MaterialCard</h2>
       <div class="max-w-md">
-        <MaterialCard title="Copper sweep finish" href="/materials/copper-sweep" named>
+        <MaterialCard title="Copper sweep finish" named>
           <span slot="body">Warm metal with a slow sweep of light across the surface.</span>
           <span slot="footer">Read the finish notes</span>
         </MaterialCard>
@@ -617,7 +642,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-material-stage" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">MaterialStage</h2>
       <MaterialStage preset="copper-sweep" title="Product screen" padding="md" named>
-        <p>Ship notes stay inside the frame.</p><ul><li>Lattice</li><li>Ring</li></ul>
+        <div class="p-4"><p>Ship notes stay inside the frame.</p><ul><li>Lattice</li><li>Ring</li></ul></div>
       </MaterialStage>
     </section>
 
@@ -688,7 +713,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-footer-brand" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">FooterBrand</h2>
-      <div class="py-16"><FooterBrand site="acme" maker="by Acme" /></div>
+      <div class="py-16"><FooterBrand href={go("/")} site="acme" maker="by Acme" /></div>
       <p class="text-sm text-muted-foreground">The wordmark link that opens a footer, with the maker line beside it.</p>
     </section>
 
@@ -702,7 +727,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">FooterShell</h2>
       <div class="py-16">
         <FooterShell>
-          <Fragment slot="brand"><FooterBrand site="acme" maker="by Acme" /><p class="max-w-[36ch] text-base">Small, plain tools for people who build things.</p></Fragment>
+          <Fragment slot="brand"><FooterBrand href={go("/")} site="acme" maker="by Acme" /><p class="max-w-[36ch] text-base">Small, plain tools for people who build things.</p></Fragment>
           <Fragment slot="columns"><FooterColumns columns={footerColumns} /></Fragment>
           <Fragment slot="legal">Made by a small team.</Fragment>
           <Fragment slot="end"><FooterSocials socials={socials} /></Fragment>
@@ -954,29 +979,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-notification-list" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">NotificationList</h2>
-      <NotificationList label="Notifications" items={[{"id":"n1","title":"Release 2.4 is live","body":"Faster builds and a new theme token set.","at":"09:12","day":"Today","unread":true,"href":"/releases/2-4"},{"id":"n2","title":"Your export is ready","at":"08:40","day":"Today","unread":true},{"id":"n3","title":"Ada Lovelace replied to your comment","body":"Thanks, that helps.","at":"17:05","day":"Yesterday"}]} />
-    </section>
-
-    <section id="piece-line-tabs" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">LineTabs</h2>
-      <LineTabs label="Project sections" value="overview" tabs={[{"value":"overview","label":"Overview","count":3},{"value":"activity","label":"Activity"}]}>
-        <p slot="overview">Shipping notes for this release.</p>
-        <p slot="activity">Two people reviewed the draft today.</p>
-      </LineTabs>
-    </section>
-
-    <section id="piece-toc" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">Toc</h2>
-      <div class="flex flex-col gap-8">
-        <div class="text-sm">
-          <h3 class="mb-2 text-xs font-medium text-muted-foreground">On this page</h3>
-          <Toc items={[{ id: "piece-toc", label: "The one you are reading" }, { id: "piece-wordmark", label: "The wordmark" }]} current="piece-toc" />
-        </div>
-        <div class="text-sm">
-          <h3 class="mb-2 text-xs font-medium text-muted-foreground">Numbered</h3>
-          <Toc items={[{ id: "a", label: "Scope" }, { id: "b", label: "Data we collect" }]} numbered />
-        </div>
-      </div>
+      <NotificationList label="Notifications" items={[{"id":"n1","title":"Release 2.4 is live","body":"Faster builds and a new theme token set.","at":"09:12","day":"Today","unread":true,"href":go("/changelog")},{"id":"n2","title":"Your export is ready","at":"08:40","day":"Today","unread":true},{"id":"n3","title":"Ada Lovelace replied to your comment","body":"Thanks, that helps.","at":"17:05","day":"Yesterday"}]} />
     </section>
 
     <section id="piece-contact-form" class="flex flex-col gap-4 border-t pt-8">
@@ -1002,7 +1005,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     <section id="piece-provider-card" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ProviderCard</h2>
       <div class="max-w-md">
-        <ProviderCard provider={{"id": "glm", "name": "GLM Coding Plan", "tagline": "Run Claude Code with GLM-5.3 via the Z.ai Coding Plan.", "letter": "Z", "baseUrl": "https://api.z.ai/api/anthropic", "models": ["glm-5.3", "glm-5-turbo"], "pricing": "Coding Plan subscription", "docsHref": "#glm-docs"}} />
+        <ProviderCard provider={{"id": "glm", "name": "GLM Coding Plan", "tagline": "Run Claude Code with GLM-5.3 via the Z.ai Coding Plan.", "letter": "Z", "baseUrl": "https://api.z.ai/api/anthropic", "models": ["glm-5.3", "glm-5-turbo"], "pricing": "Coding Plan subscription", "docsHref": go("/docs")}} />
       </div>
     </section>
 
@@ -1015,7 +1018,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
     <section id="piece-marquee" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Marquee</h2>
-      <Marquee items={[{"label": "GitHub", "href": "#github", "icon": siGithub}, {"label": "Rust", "href": "#rust", "letter": "R"}, {"label": "Svelte", "letter": "S"}, {"label": "Astro", "letter": "A"}]} />
+      <Marquee items={[{"label": "GitHub", "href": "https://github.com/acme", "icon": siGithub}, {"label": "Rust", "href": go("/docs"), "letter": "R"}, {"label": "Svelte", "letter": "S"}, {"label": "Astro", "letter": "A"}]} />
     </section>
 
     <section id="piece-firebase-analytics" class="flex flex-col gap-4 border-t pt-8">

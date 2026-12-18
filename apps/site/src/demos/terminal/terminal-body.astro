@@ -1,0 +1,18 @@
+---
+import TerminalWindow from "#brand/components/terminal-window.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
+import type { TerminalLineData } from "@hmziqrs/brand-core/data";
+
+const lines: TerminalLineData[] = [
+  ["cmd", "bun run test"],
+  ["note", "Running the tests"],
+  ["ok", "All tests passed"],
+];
+---
+
+<TerminalWindow title="Terminal">
+  <TerminalBody style={{ minHeight: "14rem" }}>
+    {lines.map((line) => <TerminalLine line={line} />)}
+  </TerminalBody>
+</TerminalWindow>

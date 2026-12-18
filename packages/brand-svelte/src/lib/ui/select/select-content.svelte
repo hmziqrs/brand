@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Select as SelectPrimitive } from "bits-ui";
 	import { cn, type WithoutChild, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
+	import { trackPortalDirection } from "$brand/direction.svelte.js";
 	import SelectPortal from "./select-portal.svelte";
 	import SelectScrollDownButton from "./select-scroll-down-button.svelte";
 	import SelectScrollUpButton from "./select-scroll-up-button.svelte";
@@ -17,6 +18,8 @@
 	}: WithoutChild<SelectPrimitive.ContentProps> & {
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SelectPortal>>;
 	} = $props();
+
+	const direction = trackPortalDirection();
 </script>
 
 <SelectPortal {...portalProps}>
@@ -25,6 +28,7 @@
 		{sideOffset}
 		{preventScroll}
 		data-slot="select-content"
+		dir={direction.current}
 		class={cn(
 			"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 ring-foreground/10 min-w-36 rounded-overlay p-1 shadow-overlay ring-1 duration-100 relative z-50 max-h-(--bits-select-content-available-height) origin-(--bits-select-content-transform-origin) overflow-x-hidden overflow-y-auto outline-none",
 			className

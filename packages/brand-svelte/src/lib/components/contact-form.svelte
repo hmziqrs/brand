@@ -6,6 +6,7 @@
 	import type { ContactConfig } from "@hmziqrs/brand-core/vocabulary";
 	import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
 	import { formatDuration } from "@hmziqrs/brand-core/i18n/format";
+	import { readTurnstileApi } from "@hmziqrs/brand-core/turnstile";
 	import { brandSite } from "$brand/site.js";
 	import { brandLocale } from "$brand/i18n.js";
 	import { brandkit_kit_contact_form_name_label } from "$paraglide/messages/brandkit_kit_contact_form_name_label.js";
@@ -21,6 +22,7 @@
 	import { brandkit_kit_contact_form_busy } from "$paraglide/messages/brandkit_kit_contact_form_busy.js";
 	import { brandkit_kit_contact_form_failed } from "$paraglide/messages/brandkit_kit_contact_form_failed.js";
 	import { brandkit_kit_contact_form_offline } from "$paraglide/messages/brandkit_kit_contact_form_offline.js";
+	import { brandkit_kit_contact_form_subject_label } from "$paraglide/messages/brandkit_kit_contact_form_subject_label.js";
 	import { cn } from "$brand/brand-utils.js";
 	import { Input } from "$brand/ui/input/index.js";
 	import { Textarea } from "$brand/ui/textarea/index.js";
@@ -40,6 +42,7 @@
 		el: HTMLFormElement;
 		fields: Fields;
 		json: boolean;
+		preview: boolean;
 		rename: Record<string, string>;
 		current: Messages;
 		lock: (locked: boolean) => void;
@@ -101,8 +104,8 @@
 	}
 
 	function resetTurnstiles(el: HTMLElement): void {
-		const turnstile = (window as Window & { turnstile?: { reset?: (target?: Element) => void } }).turnstile;
-		for (const widget of el.querySelectorAll(".cf-turnstile")) turnstile?.reset?.(widget);
+		const turnstile = readTurnstileApi();
+		if (turnstile) for (const widget of el.querySelectorAll(".cf-turnstile")) turnstile.reset(widget);
 	}
 
 	function captchaProblem({ el, current, show }: SubmitContext): boolean {
@@ -162,8 +165,14 @@
 		return true;
 	}
 
+	const PREVIEW_DELAY = 600;
+	const previewResponse = async (): Promise<Response> => {
+		await new Promise((resolve) => window.setTimeout(resolve, PREVIEW_DELAY));
+		return new Response(null, { status: 200 });
+	};
+
 	async function submitContact(ctx: SubmitContext, event: SubmitEvent) {
-		const { el, fields, json, current, lock, resetCaptcha, show, mark, clearMarks, readJson, onsubmitted } = ctx;
+		const { el, fields, json, preview, current, lock, resetCaptcha, show, mark, clearMarks, readJson, onsubmitted } = ctx;
 		if (emailProblem(ctx)) {
 			event.preventDefault();
 			return;
@@ -183,15 +192,16 @@
 		if (!json) return;
 		event.preventDefault();
 		const detail = detailFrom(fields);
+		const payload = formBody(ctx);
 		lock(true);
 		clearMarks();
 		show(current.sending, "info");
 		let response: Response;
 		try {
-			response = await fetch(el.action, {
+			response = preview ? await previewResponse() : await fetch(el.action, {
 				method: "POST",
 				headers: { "Content-Type": "application/json", Accept: "application/json" },
-				body: JSON.stringify(formBody(ctx)),
+				body: JSON.stringify(payload),
 			});
 		} catch {
 			lock(false);
@@ -246,6 +256,7 @@
 	const config = $derived<ContactConfig | undefined>(configProp ?? site.contact);
 	const method = $derived(config?.method ?? (config?.mode === "form" ? "get" : "post"));
 	const mode = $derived(config?.mode ?? (method === "get" ? "form" : "json"));
+	const preview = $derived(mode === "preview");
 	const renameMap = $derived(config?.rename ?? {});
 	const fieldName = (key: string) => (mode === "form" ? (renameMap[key] ?? key) : key);
 	const showName = $derived(fieldsProp?.name !== false);
@@ -266,7 +277,7 @@
 	});
 	const nameLabel = $derived(labels?.nameLabel ?? brandkit_kit_contact_form_name_label());
 	const emailLabel = $derived(labels?.emailLabel ?? brandkit_kit_contact_form_email_label());
-	const subjectLabel = $derived(labels?.subjectLabel ?? "Subject");
+	const subjectLabel = $derived(labels?.subjectLabel ?? brandkit_kit_contact_form_subject_label());
 	const messageLabel = $derived(labels?.messageLabel ?? brandkit_kit_contact_form_message_label());
 	const messagePlaceholder = $derived(labels?.messagePlaceholder ?? brandkit_kit_contact_form_message_placeholder());
 	const submit = $derived(labels?.submit ?? brandkit_kit_contact_form_submit());
@@ -288,7 +299,7 @@
 		const controls = [...el.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>("input, textarea, button")];
 		const current = messages;
 		const rename: Record<string, string> = renameMap;
-		const json = mode === "json";
+		const json = mode === "json" || preview;
 		const retryKey = `contact:retry:${uid}:${el.action}`;
 		const fallbackRetry = retry;
 		let timer = 0;
@@ -333,7 +344,7 @@
 			if (saved > Date.now()) countdown(saved);
 		} catch {}
 
-		const onSubmit = (event: SubmitEvent) => submitContact({ el, fields, json, rename, current, lock, resetCaptcha, show, mark, clearMarks, countdown, readJson, fallbackRetry, retryKey, onsubmitted }, event);
+		const onSubmit = (event: SubmitEvent) => submitContact({ el, fields, json, preview, rename, current, lock, resetCaptcha, show, mark, clearMarks, countdown, readJson, fallbackRetry, retryKey, onsubmitted }, event);
 		const onInput = () => {
 			if (!timer && status.classList.contains(tones.error)) {
 				clear();
@@ -390,7 +401,7 @@
 		{#if extra}{@render extra()}{/if}
 		{#if captcha}
 			<div data-contact-captcha>{@render captcha()}</div>
-		{:else if turnstileOptions}
+		{:else if turnstileOptions && !preview}
 			<div data-contact-captcha><Turnstile {...turnstileOptions} /></div>
 		{/if}
 		{#if honeypot !== undefined}<input name={honeypot} type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />{/if}

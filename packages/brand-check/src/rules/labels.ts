@@ -20,6 +20,30 @@ export const snippetOf = (classes: string) => {
   return text.length > 140 ? `${text.slice(0, 137)}...` : text;
 };
 
+export const fallbackMessage =
+  "English text as a fallback; render a brandkit message and let a labels prop override it";
+
+const fallback = /(\?\?|\|\|)\s*(["'`])((?:[^"'`\\\n]|\\.)*)\2/g;
+const englishText = /^[A-Z][a-z]*(?:[ ,]+[A-Za-z][a-z']*)*[.!?]?$/;
+const placeholder = /\$\{[^}]*\}|\{[^}]*\}/g;
+
+export function fallbacks(file: string, source: string, seen = new Set<number>()): Finding[] {
+  const found: Finding[] = [];
+  for (const match of blankComments(file, source).matchAll(fallback)) {
+    const text = (match[3] ?? "").replace(placeholder, "x");
+    if (!englishText.test(text)) continue;
+    const at = match.index ?? 0;
+    const line = lineAt(source, at);
+    if (seen.has(line)) continue;
+    seen.add(line);
+    found.push({ rule: "labels", file, line, message: fallbackMessage, snippet: snippetOf(match[0]) });
+  }
+  return found;
+}
+
+const kitComponent = /(?:^|\/)packages\/brand-(?:astro\/src|svelte\/src\/lib)\//;
+const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$|\.(?:test|spec)\.(?:astro|svelte)$/;
+
 export function labels(file: string, source: string): Finding[] {
   const found: Finding[] = [];
   const seen = new Set<number>();
@@ -33,5 +57,7 @@ export function labels(file: string, source: string): Finding[] {
   for (const list of classLists(blankComments(file, source))) {
     if (isLabel(list.text)) report(list.at, list.text);
   }
+  const inKit = kitComponent.test(file.replace(/\\/g, "/")) && !testFile.test(file);
+  if (inKit) found.push(...fallbacks(file, source, seen));
   return found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0));
 }

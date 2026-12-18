@@ -54,7 +54,7 @@
 
 	<Container size="wide" class="mt-24 md:mt-32">
 		<section data-slot="fact-tiles">
-			<div class="mt-6 grid gap-4 md:grid-cols-3">
+			<div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
 				{#each data.facts.items as f, k (k)}
 					<StatTile value={f.value} label={f.label} tone={f.oxide ? "oxide" : "outline"} rings={f.oxide ? data.facts.seed : undefined} class="[&>p:first-of-type]:text-figure" />
 				{/each}

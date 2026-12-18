@@ -12,9 +12,9 @@
 	import Minus from "@lucide/svelte/icons/minus";
 	import { cn } from "$brand/brand-utils.js";
 	import { Switch } from "$brand/ui/switch/index.js";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
-	import ButtonLink from "./button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import type { PricingCell } from "./pricing-types.js";
 
 	const uid = $props.id();
@@ -63,12 +63,14 @@
 
 	<div role="table" aria-label={compare.title} class="mt-12 text-sm md:mt-16" style:--cols={cols} onpointerover={over} onpointerleave={() => (hover = -1)}>
 		<div role="rowgroup" class="sticky z-20 -mx-1 bg-background px-1 pt-3 pb-3 border-b border-border" style:top="var(--pricing-top, 0px)">
-			<Segmented
+			<TabStrip
+				variant="segmented"
+				driver="pressed"
 				label={planLabel}
 				class="mb-3 w-full md:hidden [&>button]:flex-1"
 				value={String(col)}
 				onvaluechange={(v) => (chosen = Number(v))}
-				options={tiers.map((t, i) => ({ value: String(i), label: t.tab }))}
+				items={tiers.map((t, i) => ({ value: String(i), label: t.tab }))}
 			/>
 			<div role="row" class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-x-2 md:grid-cols-(--cols) md:gap-x-3">
 				<div role="columnheader" class={cn("hidden items-end pb-1 md:flex", type.label)}>{compare.corner}</div>
@@ -85,7 +87,7 @@
 								<span class="truncate text-xs text-muted-foreground md:mt-1 md:block">{#each t.short as s, m (m)}<span data-at={String(m)} hidden={m !== mode}>{s}</span>{/each}</span>
 							</span>
 						</div>
-						{#if action}{@render action(t)}{:else}<ButtonLink href={t.href ?? href} size="sm" variant={t.pick ? "default" : "outline"} class="shrink-0 md:mt-3 md:w-full">{t.act}</ButtonLink>{/if}
+						{#if action}{@render action(t)}{:else}<Button href={t.href ?? href} size="sm" variant={t.pick ? "default" : "outline"} class="shrink-0 md:mt-3 md:w-full">{t.act}</Button>{/if}
 					</div>
 				{/each}
 			</div>

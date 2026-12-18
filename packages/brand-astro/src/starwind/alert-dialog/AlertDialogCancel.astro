@@ -1,26 +1,23 @@
 ---
 import type { ComponentProps } from "astro/types";
-
+import { button } from "../button/variants";
 import { Button } from "../button";
-import { alertDialogCancel, alertDialogCancelAsChild } from "./variants";
-
+import { alertDialogCancel } from "./variants";
 type Props = ComponentProps<typeof Button> & {
   asChild?: boolean;
 };
-
 const {
   asChild = false,
   variant = "outline",
-  size = "md",
+  size = "default",
   class: className,
   ...rest
 } = Astro.props;
 ---
-
 {
   asChild ? (
     <div
-      class={alertDialogCancelAsChild({ variant: variant as never, size, class: className })}
+      class={button({ variant: variant as never, size, class: className })}
       data-as-child
       {...rest}
       data-slot="alert-dialog-cancel"

@@ -57,15 +57,15 @@
 						<div class="flex flex-col gap-2">
 							<Skeleton class="h-5 w-24" />
 							<Skeleton class="h-9 w-full max-w-72" />
-							<Skeleton class={cn("w-64", shapeOf(rowDescription, row.description))} />
+							<Skeleton class={cn("w-full max-w-64", shapeOf(rowDescription, row.description))} />
 						</div>
 					</div>
 				{:else}
 					<div class="px-4 py-4 sm:px-6">
 						<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
 							<div class="flex min-w-0 flex-col gap-1">
-								<Skeleton class="h-5 w-44" />
-								<Skeleton class={cn("w-64", shapeOf(rowDescription, row.description))} />
+								<Skeleton class="h-5 w-44 max-w-full" />
+								<Skeleton class={cn("w-full max-w-64", shapeOf(rowDescription, row.description))} />
 							</div>
 							<div class="flex min-w-0 flex-col items-start gap-2 sm:items-end">
 								{#if controlShape === "button"}

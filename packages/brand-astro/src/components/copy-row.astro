@@ -1,0 +1,22 @@
+---
+import { cn } from "#brand/brand-utils.ts";
+import { copyRow } from "@hmziqrs/brand-core/recipes";
+import type { CopyRowProps } from "@hmziqrs/brand-core/props";
+import Command from "./command.astro";
+import CopyButton from "./copy-button.astro";
+import { brandkit_common_copy } from "$paraglide/messages/brandkit_common_copy.js";
+import { brandkit_kit_share_copy } from "$paraglide/messages/brandkit_kit_share_copy.js";
+
+interface Props extends CopyRowProps {
+  class?: string;
+}
+
+const { value, kind = "command", size = "card", width = "fit", copy = "label", labels, oncopied: _oncopied, "data-slot": slot = "copy-row", class: className, ...rest } = Astro.props;
+const display = kind === "url" ? value.replace("https://", "") : value;
+const copyLabel = labels?.copy ?? (kind === "url" ? brandkit_kit_share_copy() : brandkit_common_copy());
+---
+
+<div data-slot={slot} class={cn(copyRow.base, copyRow.width[width], copyRow.frame[size], copy === "none" ? copyRow.edge[size].bare : copyRow.edge[size].button, className)} {...rest}>
+  {kind === "url" ? <code dir="ltr" class={copyRow.url}>{display}</code> : kind === "text" ? <span class={copyRow.value[size]}>{display}</span> : <div dir="ltr" class={copyRow.value[size]}><Command command={value} /></div>}
+  {copy !== "none" && <CopyButton text={value} label={copy === "label" ? copyLabel : undefined} labels={copy === "icon" ? { copy: copyLabel } : undefined} class={copyRow.button[size]} />}
+</div>

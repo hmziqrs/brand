@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   localeFromPath,
   localizedAlternates,
+  localizedHrefFor,
   localizedPath,
+  localizeMarkdownLinks,
   localizedSitemap,
   localizedUrl,
   robotsText,
@@ -52,6 +54,32 @@ describe("localizedPath", () => {
   });
 });
 
+describe("localizedHrefFor", () => {
+  const docPages = { intro: {}, install: {} };
+  it("localizes every link to the locale and falls back to the base locale for a docs page the locale lacks", () => {
+    const go = localizedHrefFor("ar", { locales, baseLocale: "en", basePath: "/kit" }, docPages);
+    expect(go("/docs/intro")).toBe("/kit/ar/docs/intro");
+    expect(go("/docs/quick-start?x=1")).toBe("/kit/docs/quick-start?x=1");
+    expect(go("/docs")).toBe("/kit/ar/docs");
+    expect(go("/docs/intro?x=1")).toBe("/kit/ar/docs/intro?x=1");
+    expect(go("/docs/intro#top")).toBe("/kit/ar/docs/intro#top");
+    expect(go("/docs/quick-start#top")).toBe("/kit/docs/quick-start#top");
+    expect(go("/docs?x=1")).toBe("/kit/ar/docs?x=1");
+    expect(go("/contact/")).toBe("/kit/ar/contact/");
+    expect(go("/")).toBe("/kit/ar");
+  });
+});
+
+describe("localizeMarkdownLinks", () => {
+  it("localizes root-relative links inside markdown text, nested in arrays and objects", () => {
+    const go = (href: string) => `/ar${href}`;
+    expect(
+      localizeMarkdownLinks([["p", "See the [docs](/docs) and [pricing](/pricing/)."], { href: "/contact" }], go),
+    ).toEqual([["p", "See the [docs](/ar/docs) and [pricing](/ar/pricing/)."], { href: "/contact" }]);
+    expect(localizeMarkdownLinks("plain text", go)).toBe("plain text");
+  });
+});
+
 describe("alternates", () => {
   it("lists every locale with x-default on the base and a self canonical", () => {
     const alternates = localizedAlternates("/pricing", locales, { ...site, locale: "ar" });
@@ -67,6 +95,21 @@ describe("alternates", () => {
 
   it("defaults the canonical to the base locale", () => {
     expect(localizedAlternates("/", locales, site).canonical).toBe("https://brand.example/");
+  });
+
+  it("points x-default and the canonical at the first locale that has the page when the base does not", () => {
+    const alternates = localizedAlternates("/tags/only", ["ar"], { ...site, baseLocale: "en" });
+    expect(alternates.xDefault).toBe("https://brand.example/ar/tags/only");
+    expect(alternates.canonical).toBe("https://brand.example/ar/tags/only");
+    expect(alternates.alternates).toEqual([
+      { locale: "ar", hreflang: "ar", href: "https://brand.example/ar/tags/only" },
+    ]);
+  });
+
+  it("keeps the base locale as x-default when the page has it, whatever the order of the list", () => {
+    const alternates = localizedAlternates("/docs/intro", ["de", "en"], { ...site, baseLocale: "en" });
+    expect(alternates.xDefault).toBe("https://brand.example/docs/intro");
+    expect(alternates.canonical).toBe("https://brand.example/docs/intro");
   });
 
   it("builds absolute urls without a double slash", () => {
@@ -101,6 +144,7 @@ describe("localizedSitemap", () => {
     expect(xml).toContain('hreflang="x-default" href="https://brand.example/faq?a=1&amp;b=2"');
     expect(xml).toContain("<loc>https://brand.example/ar/ar-only</loc>");
     expect(xml).not.toContain("<loc>https://brand.example/ar-only</loc>");
+    expect(xml).toContain('hreflang="x-default" href="https://brand.example/ar/ar-only"');
   });
 });
 describe("sitemap twins, priority, and robots", () => {

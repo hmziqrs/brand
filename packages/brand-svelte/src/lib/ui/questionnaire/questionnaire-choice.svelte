@@ -87,7 +87,7 @@
 	data-disabled={isDisabled ? "" : undefined}
 	data-invalid={item.invalid ? "" : undefined}
 	class={cn(
-		"group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-control border border-input bg-transparent px-4 py-4 text-start text-sm shadow-raised transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted",
+		"group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-control border border-input bg-transparent px-4 py-4 text-start text-sm shadow-raised transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-invalid:not-data-[invalid=false]:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted",
 		"data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
 		className
 	)}

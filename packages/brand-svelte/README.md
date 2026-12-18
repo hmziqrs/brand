@@ -3,7 +3,7 @@
 The hmziq brand kit for SvelteKit: the brand pieces, the
 site blocks and the content pieces, on [shadcn-svelte](https://shadcn-svelte.com).
 First ported from the React design lab (`apps/lab`, deleted after the port on
-2026-10-09). This kit and its Storybook are the reference now. Built for npm as
+2026-10-09). This kit and the docs site are the reference now. Built for npm as
 `@hmziqrs/brand-svelte`; the registry still ships alongside it.
 
 ## Install from npm
@@ -34,19 +34,18 @@ src/lib/
 ├── site.ts             the site config: defaults for the pieces, props win
 ├── brand-utils.ts      cn(), styleText() and the shared prop helpers
 ├── ui/                 shadcn-svelte stock, with the brand's changes (below)
-├── components/         brand pieces + their .stories.svelte; donate/ is the crypto donate card
+├── components/         brand pieces; donate/ is the crypto donate card
 ├── blocks/
 │   ├── site/           site blocks, SiteHead and SiteLayout
 │   ├── sections/       heroes, feature sections and footers
 │   ├── content/        content-page blocks
 │   ├── app/            app blocks; state.svelte.ts holds the shared state helpers
-│   ├── live/           the /live demos and pages
 │   ├── saas/           app window and person blocks
 │   ├── showcase/       the showcase block and its trend chart
-│   └── micro/          Storybook stories for the small pieces (controls, data, feedback, inputs, media, surfaces)
+│   └── micro/          the small pieces (controls, data, feedback, inputs, media, surfaces)
 ├── templates/          whole pages built from the blocks (groundwork-board, system-overview, ...)
-├── tweakers/           Storybook tweakers (lattice, ring, logo, carbon, material text, shader studio); saved.ts stores their settings
-├── docs/               the kit's own docs pages in Storybook (brand kit, colors, typography, icons, ...)
+├── tweakers/           tweaker panels (lattice, ring, logo, carbon, material text, shader studio); saved.ts stores their settings
+├── docs/               the kit's own docs pages (brand kit, colors, typography, icons, ...)
 ├── hooks/              Svelte hooks: IsMobile and the page mode
 └── styles/             kit.css, the stylesheet the shadcn-svelte CLI edits (never theme.css); typeset.css
 ```
@@ -67,23 +66,13 @@ src/lib/
   `render` props become snippets or an `href`, and style objects are turned
   into text with `styleText()` at the DOM edge.
 - No `$app/*` imports. The page owns routing; the components stay previewable
-  in Storybook. Blocks never read the URL or navigate by themselves.
+  in the docs demos. Blocks never read the URL or navigate by themselves.
 
-## Storybook
+## Demos
 
-`bun run storybook` (port 6007). Stories are `*.stories.svelte` files next to each
-component, written with [addon-svelte-csf](https://github.com/storybookjs/addon-svelte-csf)
-(`defineMeta` + `<Story>`), one file per piece, with the piece's own states.
-The manager theme (`.storybook/brand-theme.ts`) and the fonts and heads in
-`.storybook/` set the look.
+Each roster piece's `docs` anchor names the docs page and the demo under `apps/site/src/demos/` that shows it. `bun run check:parity` checks that the demo exists.
 
-Two things to know when writing stories:
-
-- A story that composes markup itself needs `asChild` on `<Story>`. Without it,
-  the children are passed to the meta component as its `children` snippet, and
-  the piece wraps itself in itself.
-- Nothing may sit between `<pre>` and `<code>` (see `code-block.svelte`):
-  inside a pre, whitespace renders.
+- Nothing may sit between `<pre>` and `<code>` (see `code-block.svelte`): inside a pre, whitespace renders.
 
 ## The brand's changes to stock shadcn-svelte
 
@@ -138,13 +127,9 @@ dependencies, and both Vite configs keep them in `ssr.noExternal` next to
 
 ## Checks
 
-- `bun run check` (in the kit) runs svelte-check over the kit and its stories.
-- `bun run check:a11y` (in the kit, with `bun run storybook` already running) runs
-  axe over every story. The two page-scope rules (`landmark-one-main`,
-  `page-has-heading-one`) are off in the preview config: a story is a
-  component in an iframe, not a page, and nothing else is turned off.
-- `bun run check:parity` (repo root) keeps the roster, the stories and the
-  registries in step; `bun run compare <piece>` shoots a piece's Svelte story and its
+- `bun run check` (in the kit) runs svelte-check over the kit.
+- `bun run check:parity` (repo root) keeps the roster, the demos and the
+  registries in step; `bun run compare <piece>` shoots a piece's docs page and its
   Astro gallery entry in light and dark, at 360px and 1280px, into `compare/`.
 
 ## Shaders
@@ -184,8 +169,8 @@ Svelte exposes `onstatus`, `ontime`, and `bind:exportPng`. The Astro adapter
 emits bubbling `shader:status` / `shader:time` events and exposes `exportPng`
 on the mounted root element while its live renderer is ready.
 
-Storybook includes `Custom/Shaders` and `Tweakers/Shader studio`. Static
-stories create no GPU devices; a live preview uses one field.
+The docs site includes the shader demos. Static
+demos create no GPU devices; a live preview uses one field.
 
 Framework-free recipes and uniforms live in `@hmziqrs/brand-core/shaders/catalog`.
 `/shaders/posters` is the Vite asset URL module used by both kits; it serves
@@ -228,11 +213,11 @@ mode, never hover: `RollingNumber`, `ThemeToggle` (view-transition reveal).
 Pages and navigation: `NavBar` (the default header: bar, floating,
 centered; hover menus with a line per page; a closable shader-poster
 announcement; a full-width phone menu panel under the header; also in the Astro kit), `SiteFooter` (columns, simple, minimal, over an optional `stage`;
-also in the Astro kit), `LineTabs`, `PersonCard`, `CommentThread`, `NotificationList`,
+also in the Astro kit), `PersonCard`, `CommentThread`, `NotificationList`,
 `FileDrop`, `ConsentBanner` (also in the Astro kit).
-`System/Overview` in Storybook lists every piece by what it's for.
+`SystemOverview` lists every piece by what it's for.
 
-`LineTabs`, `PersonCard`, `CommentThread`, `NotificationList` and `FileDrop` are
+`PersonCard`, `CommentThread`, `NotificationList` and `FileDrop` are
 also in the Astro kit now: the Astro gallery shows them (roster: `astro` set).
 
 Heroes (also in the Astro kit): `ProductHero` (one tool: words, an install
@@ -252,12 +237,12 @@ for reduced motion, and the framework-free halves live in
 
 Footers (also in the Astro kit), each on the wide Container: `SiteFooter`
 with a `stage` (`WashGlow`: the hero's material faded almost to the page,
-drifting, brighter around the cursor), `MaterialFooter` (always dark over a
-blurred copper material, a closing line and a dithered name), `DotFooter`
-(the name as a dot matrix), `GlyphFooter` (the name in ■ □ ○ ◎ glyphs),
-`HeatFooter` (an install command, then an oxide dither field with the name
-standing in it), `VoxelFooter` (a voxel ridge carrying the last call to
-install), `HatchFooter` (the hatch frame around a dot name) and `CalmFooter`
+drifting, brighter around the cursor), `SiteFooter` with a `backdrop`: `material`
+(always dark over a blurred copper material, a closing line and a dithered name),
+`dot` (the name as a dot matrix), `glyph` (the name in ■ □ ○ ◎ glyphs), `heat` (an
+install command, then an oxide dither field with the name standing in it), `voxel`
+(a voxel ridge carrying the last call to install) and `hatch` (the hatch frame
+around a dot name), and `SiteFooter variant="calm"`
 (an email box over a faint hatch, for reading). They share `FooterColumns`
 (sentence-case labels from `type.label`, optional tags), `FooterFamily` (the "More from hmziq"
 row) and `FooterSocials` (logo icon links), and the fields `PixelName`,
@@ -308,7 +293,7 @@ with the latest release in a `DragWindow`, a frosted window you drag by its
 title bar inside the hero, then each release's `ReleaseHead` sticky in a
 column beside its title and `ReleaseNotes`) and `ReleaseTimelinePage` (the
 page intro with the latest release, `BigNumbers`, `ReleaseFilters` (search,
-one chip per kind in its `KindTag` color, open all), then `ReleaseTimeline`'s
+one chip per kind in its `Tag` color, open all), then `ReleaseTimeline`'s
 `rail`: thin rings, the latest filled, a line that fills with oxide down to
 where you read, each release a `PastReleases` with its picture kept beside it
 in a `ReleasePicture`). The first `open` releases show every change; the rest
@@ -327,7 +312,7 @@ its `amount`, `unit`, `short` and `note` per mode, and the cards and the
 compare table's plan headers follow it. `PricingCompare` keeps its plan row
 sticky under `--pricing-top`, tints the column under the cursor, hides the
 rows that don't differ on "Only show differences", and on a phone shows one
-plan at a time. Example prices live in the stories and in the
+plan at a time. Example prices live in the demos and in the
 studio, never in the pieces.
 
 Docs reference page (also in the Astro kit), `DocsReference` in
@@ -335,11 +320,11 @@ Docs reference page (also in the Astro kit), `DocsReference` in
 takes a `DocsSiteData` (core's `docs-reference` types: a menu, pages of blocks
 in reading order, the start page) and renders the blocks with the kit's own
 pieces through `DocsBlocks` (`CodeBlock`, `Notice`, `DataTable`, `Bullets`,
-`InstallBlock`), the menu through `DocsNav`, the title with `DocsTitle thin`.
+`InstallBlock`), the menu through `Rail`, the title with `DocsTitle thin`.
 The menu, the pager and links between pages switch pages in place
 (`<here>#~<key>`, core's `docsLinker` rewrites `/docs/...` links), the search
 filters the menu and the contents rail follows the page. The site's words live
-in the studio and the stories, never in the pieces.
+in the studio and the demos, never in the pieces.
 
 Company pages (also in the Astro kit), `ContactDirect` and `AboutEssay` in
 `blocks/site/`. The `Book` is a closed 3D book whose tilt toward a mouse
@@ -347,7 +332,7 @@ Company pages (also in the Astro kit), `ContactDirect` and `AboutEssay` in
 movement; a click or tap turns it over. `BookSteps` puts steps beside it and
 changes it per step. `ContactChannels` has a `cards` variant (one card each,
 `oxide` for the first), `CommitmentCards` is the numbered cards with the first
-in oxide, `ExperienceRail` is a career as a line of years. `--company-top`
+in oxide, `Timeline` is a career as a line of years. `--company-top`
 is the height of a sticky header the sticky titles sit under.
 
 Pages (also in the Astro kit): `NotFoundPage`, `LegalPage` and `FaqPage` in
@@ -356,8 +341,8 @@ words as one data object (core's `not-found-page`, `legal-page`, `faq-search`
 and `cv-page` types). The Labs page has no block of its own: it is
 `PictureGrid` with `LineArt` drawings. `NotFoundPage` draws the status in
 `DotName`, which scatters and heats under the cursor. `LegalPage` switches
-documents under `LineTabs` and its "other document" button, with numbered
-`Toc` contents and a sticky closing rail. `FaqPage` narrows its questions with
+documents under `TabStrip` and its "other document" button, with numbered
+`Rail` contents and a sticky closing rail. `FaqPage` narrows its questions with
 core's `faqMatches`, opens what matches and keeps topic contents beside them;
 answers are `RichBlocks` (paragraphs, lists, code, caps notes, definitions;
 `RichText` sets `**bold**`, `code` and links). `CvPage` sets the career on
@@ -378,16 +363,9 @@ the Pages layout (`r/svelte/`, `r/astro/`, `theme.css`) the workflow deploys.
 ## Live components
 
 `LiveBentoCard` cycles through images, text, and moving materials inside a
-Bento tile. `/live` shows four treatments. Pass your own scenes, or use
-`showcase`, `words`, `materials`, or `gallery`. Pause, scene selection,
-offscreen suspension, and reduced motion are built in.
-
-`LiveWidget` fills a Bento media slot with downloads, builds, active previews,
-file sync, or presence. `LiveActivity` expands a task; `LiveNotification`
-keeps its status nearby. Demos run automatically with pause, replay,
-and reduced-motion support. Pass a snapshot to render your own data.
-Both starters expose `/live`, `/live/product`, `/live/workspace`, and
-`/live/studio`.
+Bento tile. Pass your own scenes, or use `showcase`, `words`, `materials`, or
+`gallery`. Pause, scene selection, offscreen suspension, and reduced motion are
+built in.
 
 ## Material text
 

@@ -148,6 +148,21 @@ describe("mountEach", () => {
     expect(document.getElementById("kept")).not.toBeNull();
   });
 
+  it("skips roots that an astro-island owns when skipIslands is set", () => {
+    document.body.innerHTML =
+      '<div class="w" id="page"></div><astro-island><div class="w" id="island"></div></astro-island>';
+    const seen: string[] = [];
+    track(mountEach(".w", (el) => void seen.push(el.id), { skipIslands: true }));
+    expect(seen).toEqual(["page"]);
+  });
+
+  it("mounts island roots when skipIslands is not set", () => {
+    document.body.innerHTML = '<astro-island><div class="w" id="island"></div></astro-island>';
+    const seen: string[] = [];
+    track(mountEach(".w", (el) => void seen.push(el.id)));
+    expect(seen).toEqual(["island"]);
+  });
+
   it("disposer unmounts everything", () => {
     document.body.innerHTML = '<div class="w" id="a"></div>';
     const unmount = vi.fn();

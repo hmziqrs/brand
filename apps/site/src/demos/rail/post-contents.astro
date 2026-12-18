@@ -1,0 +1,27 @@
+---
+import PostContents from "#brand/blocks/content/post-contents.astro";
+
+const items = [
+  { id: "post-astro-one", label: "One" },
+  { id: "post-astro-two", label: "Two" },
+  { id: "post-astro-three", label: "Three" },
+];
+---
+
+<div class="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
+  <PostContents variant="rail" items={items} label="On this page" />
+  <div class="flex min-w-0 flex-col gap-24">
+    <section class="flex flex-col gap-3">
+      <h3 id="post-astro-one" class="text-lg font-medium">One</h3>
+      <p class="text-muted-foreground">Text for the one section.</p>
+    </section>
+    <section class="flex flex-col gap-3">
+      <h3 id="post-astro-two" class="text-lg font-medium">Two</h3>
+      <p class="text-muted-foreground">Text for the two section.</p>
+    </section>
+    <section class="flex flex-col gap-3">
+      <h3 id="post-astro-three" class="text-lg font-medium">Three</h3>
+      <p class="text-muted-foreground">Text for the three section.</p>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+---
+import Notice from "#brand/components/notice.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+---
+
+<div class="flex w-full min-w-0 flex-col gap-4">
+  <Notice tone="warning" title="Your trial ends on Friday">
+    Add a payment method to keep your projects.
+    <Button slot="actions" size="sm" variant="outline">Add payment method</Button>
+  </Notice>
+</div>

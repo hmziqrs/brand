@@ -7,30 +7,5 @@
   "brandkit_live_bento_card_roledescription": "carousel",
   "brandkit_live_bento_card_show_scene": "Show {title}",
   "brandkit_live_bento_card_slide_position": "{index} of {total}",
-  "brandkit_live_bento_card_slide_roledescription": "slide",
-  "brandkit_live_pages_bento_heading": "Live Bento examples",
-  "brandkit_live_pages_detail_summary": "Use a live widget in your Bento",
-  "brandkit_live_pages_examples_label": "Live component examples",
-  "brandkit_live_pages_kit": "The component kit",
-  "brandkit_live_pages_live_previews": "Live previews",
-  "brandkit_live_pages_overview_summary": "Use a live carousel in your Bento",
-  "brandkit_live_widget_complete": "Complete",
-  "brandkit_live_widget_hours_ago": [
-    {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
-      "match": {
-        "countPlural=one": "{count} hour ago",
-        "countPlural=other": "{count} hours ago"
-      }
-    }
-  ],
-  "brandkit_live_widget_live": "Live",
-  "brandkit_live_widget_now": "Now",
-  "brandkit_live_widget_pause": "Pause preview",
-  "brandkit_live_widget_play": "Play preview",
-  "brandkit_live_widget_progress": "Task progress",
-  "brandkit_live_widget_replay": "Replay preview",
-  "brandkit_live_widget_syncing": "Syncing",
-  "brandkit_live_widget_trend": "Example download trend"
+  "brandkit_live_bento_card_slide_roledescription": "slide"
 }

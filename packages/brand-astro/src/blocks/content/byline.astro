@@ -6,11 +6,13 @@ import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import { brandkit_kit_post_author_on } from "$paraglide/messages/brandkit_kit_post_author_on.js";
 import { isolate } from "@hmziqrs/brand-core/i18n/format";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { getLocale, baseLocale as projectBaseLocale, locales as projectLocales } from "$paraglide/runtime.js";
 import { brandkit_kit_post_written_by } from "$paraglide/messages/brandkit_kit_post_written_by.js";
 import type { Author, Root, Social } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Mark from "#brand/components/mark.astro";
-import SocialIcon from "#brand/components/social-icon.astro";
+import BrandIcon from "#brand/components/brand-icon.astro";
 import ThemedImage from "#brand/components/themed-image.astro";
 
 type Props = Root<"div", BylineProps>;
@@ -26,7 +28,12 @@ const legacy: Author | undefined = name
       socials: links?.map((l): Social => ({ platform: platformOf(l.label) ?? platformOf(l.href) ?? "link", href: l.href, label: l.label })),
     }
   : undefined;
-const author = authorProp ?? legacy ?? site.author;
+const bylineLocale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const localizedAuthor = (candidate: Author | undefined): Author | undefined =>
+  candidate?.href?.startsWith("/")
+    ? { ...candidate, href: localizedPath(candidate.href, bylineLocale, { locales: projectLocales, baseLocale: projectBaseLocale }) }
+    : candidate;
+const author = localizedAuthor(authorProp ?? legacy ?? site.author);
 const markSymbol = author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : "");
 const socials = showSocials ? (author?.socials ?? []) : [];
 ---
@@ -67,7 +74,7 @@ const socials = showSocials ? (author?.socials ?? []) : [];
                 title={words}
                 class="text-muted-foreground hover:text-foreground"
               >
-                <SocialIcon platform={s.platform} />
+                <BrandIcon platform={s.platform} />
               </Button>
             );
           })}

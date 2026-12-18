@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The families roster",
+  "description": "Every family of kit pieces one primitive serves, with its parts, docs, drivers and recipes. packages/brand-roster/families.json carries one entry per family; `bun run check:parity` reads it, and pieces.json refers to these ids through `family`.",
+  "type": "object",
+  "required": ["families"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/family"
+      }
+    }
+  },
+  "$defs": {
+    "family": {
+      "type": "object",
+      "required": ["family", "primitive", "docs"],
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "description": "The family id, lowercase and hyphenated; pieces.json's family enum lists these ids.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "primitive": {
+          "description": "The PascalCase name of the primitive component that serves the family.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "parts": {
+          "description": "The PascalCase parts the primitive composes.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "docs": {
+          "description": "The docs page that explains the family.",
+          "type": "string",
+          "pattern": "^/(docs/components|blocks)/[a-z0-9-]+/$"
+        },
+        "props": {
+          "description": "The props type in @hmziqrs/brand-core/props that the primitive takes.",
+          "type": "string"
+        },
+        "variants": {
+          "description": "Each variant name mapped to what it changes.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "drivers": {
+          "description": "Each driver name mapped to its aria state, its data-slot (optional) and its use.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["aria", "use"],
+            "additionalProperties": false,
+            "properties": {
+              "aria": {
+                "type": "string"
+              },
+              "use": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "recipes": {
+          "description": "Common needs mapped to the pieces that meet them.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["need", "compose"],
+            "additionalProperties": false,
+            "properties": {
+              "need": {
+                "type": "string"
+              },
+              "compose": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "replaces": {
+          "description": "The deprecated piece names this family replaces.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "replacedBy": {
+          "description": "Each replaced name mapped to its replacement, written as the piece and driver it becomes (driver=<name> names one of the family's drivers).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "invariants": {
+          "description": "Behaviour that must hold for every use of the family.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "doNot": {
+          "description": "Mistakes that the family exists to prevent.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classes": {
+          "description": "The recipe keys that hold the family's class strings.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

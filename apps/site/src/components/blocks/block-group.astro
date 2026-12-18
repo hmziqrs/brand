@@ -1,0 +1,33 @@
+---
+import PageSection from "../page/page-section.astro";
+import BlockCard from "./block-card.astro";
+import type { Category } from "./catalog.ts";
+
+interface Props {
+  category: Category;
+  heading?: boolean;
+}
+
+const { category, heading = true } = Astro.props;
+const count = `${category.entries.length} ${category.entries.length === 1 ? "block" : "blocks"}`;
+---
+
+<div data-block-group={category.slug} class="scroll-mt-40">
+  {
+    heading ? (
+      <PageSection id={category.slug} title={category.title} lede={count} layout="stack">
+        <div class="flex flex-col gap-16">
+          {category.entries.map((entry) => (
+            <BlockCard entry={entry} />
+          ))}
+        </div>
+      </PageSection>
+    ) : (
+      <div class="flex flex-col gap-16">
+        {category.entries.map((entry) => (
+          <BlockCard entry={entry} />
+        ))}
+      </div>
+    )
+  }
+</div>

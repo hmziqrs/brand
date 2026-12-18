@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
 	import { brandkit_app_bulk_action_bar_label } from "$paraglide/messages/brandkit_app_bulk_action_bar_label.js";
 	import { brandkit_app_bulk_action_bar_selected } from "$paraglide/messages/brandkit_app_bulk_action_bar_selected.js";
 	import { brandkit_app_bulk_action_bar_select_all } from "$paraglide/messages/brandkit_app_bulk_action_bar_select_all.js";
@@ -45,7 +46,7 @@
 		if (!focused) return;
 		const scoped = typeof scope === "string" ? document.querySelector(scope) : (scope ?? barRef?.closest(frameSelector) ?? null);
 		if (barRef?.contains(focused) || (scoped ? scoped.contains(focused) : focused.closest(frameSelector))) {
-			event.preventDefault();
+			if (!claimHotkey(event, barRef)) return;
 			onClear();
 		}
 	}

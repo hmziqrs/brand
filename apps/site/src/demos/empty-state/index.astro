@@ -1,0 +1,10 @@
+---
+import EmptyState from "#brand/blocks/site/empty-state.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+---
+
+<EmptyState title="No projects yet" description="Create a project to see it here.">
+  <Button slot="actions" variant="outline" size="sm">Create project</Button>
+</EmptyState>
+
+<EmptyState size="inline">No related posts yet.</EmptyState>

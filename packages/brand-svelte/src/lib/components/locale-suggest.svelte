@@ -21,6 +21,8 @@
 		basePath = brandSite().basePath,
 		eligible,
 		languages,
+		floating = true,
+		persist = true,
 		navigate,
 		track,
 		labels,
@@ -50,11 +52,11 @@
 {#if suggest.target}
 	<Banner
 		variant="bar"
-		floating
+		{floating}
 		{title}
 		dismissible
 		data-slot={slot}
-		persist={`brandkit-locale-suggest:${suggest.target}`}
+		persist={persist ? `brandkit-locale-suggest:${suggest.target}` : undefined}
 		ondismiss={() => suggest.decline()} {...rest}>
 		{#snippet actions({ dismiss })}
 			<Button size="sm" disabled={suggest.busy} onclick={() => suggest.accept()}>

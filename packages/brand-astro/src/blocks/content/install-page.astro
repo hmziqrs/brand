@@ -5,7 +5,7 @@ import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { brandkit_kit_install_docs } from "$paraglide/messages/brandkit_kit_install_docs.js";
 import { brandkit_kit_install_version } from "$paraglide/messages/brandkit_kit_install_version.js";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import Tag from "#brand/components/tag.astro";
@@ -43,8 +43,8 @@ const external = (href: string) => /^https?:\/\//i.test(href);
   {
     (repo || docs) && (
       <div class="flex flex-wrap gap-2">
-        {repo && <ButtonLink href={repo.href} variant="outline" target={repo.external || external(repo.href) ? "_blank" : undefined} rel={repo.external || external(repo.href) ? "noopener noreferrer" : undefined}>{repo.label}</ButtonLink>}
-        {docs && <ButtonLink href={docs.href} variant="ghost" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label || docsLabel}</ButtonLink>}
+        {repo && <Button href={repo.href} variant="outline" target={repo.external || external(repo.href) ? "_blank" : undefined} rel={repo.external || external(repo.href) ? "noopener noreferrer" : undefined}>{repo.label}</Button>}
+        {docs && <Button href={docs.href} variant="ghost" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label || docsLabel}</Button>}
       </div>
     )
   }

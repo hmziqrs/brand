@@ -1,6 +1,8 @@
 [data-slot="material-text"] {
   container-type: inline-size;
   display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
   min-width: 0;
   color: inherit;
 }

@@ -38,7 +38,11 @@
 	});
 </script>
 
-<svelte:window onkeydown={sidebar.handleShortcutKeydown} />
+<svelte:window
+	onkeydown={(event) => {
+		sidebar.handleShortcutKeydown(event, ref);
+	}}
+/>
 
 <Tooltip.Provider delayDuration={0}>
 	<div

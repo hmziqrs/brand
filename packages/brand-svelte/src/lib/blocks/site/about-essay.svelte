@@ -3,7 +3,7 @@
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/brand-utils.js";
 	import Container from "./container.svelte";
-	import ButtonLink from "./button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
 	import CommitmentCards from "$brand/blocks/sections/commitment-cards.svelte";
 	import MaterialGrid from "$brand/components/material-grid.svelte";
@@ -13,7 +13,7 @@
 	import { brandkit_kit_post_author_on } from "$paraglide/messages/brandkit_kit_post_author_on.js";
 	import PictureCard from "$brand/components/picture-card.svelte";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
-	import ExperienceRail from "$brand/components/experience-rail.svelte";
+	import Timeline from "$brand/components/timeline.svelte";
 	import type { AboutEssayData } from "./company-types.js";
 	import type { AboutEssayProps } from "@hmziqrs/brand-core/props";
 
@@ -77,8 +77,8 @@
 				<div class="flex min-w-0 flex-col gap-6">
 					<p class="text-lg text-foreground">{w.body}</p>
 					<div class="flex flex-wrap gap-3">
-						<ButtonLink href={workHref ?? href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
-						<ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
+						<Button href={workHref ?? href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</Button>
+						<Button href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>
 					</div>
 				</div>
 			</div>
@@ -98,7 +98,22 @@
 						{/each}
 					</div>
 				</article>
-				<ExperienceRail roles={w.roles} class="min-w-0 lg:ps-6" />
+				<div class="min-w-0 lg:ps-6">
+					<Timeline
+						items={w.roles}
+						variant="axis"
+						current={(role) => Boolean(role.now)}
+						class="grid gap-x-8 gap-y-12 overflow-hidden sm:grid-cols-2 xl:grid-cols-3"
+					>
+						{#snippet item(r)}
+			<p class="text-title leading-none font-medium text-foreground tabular-nums">{r.year}</p>
+			<p class={r.now ? "mt-3 text-sm text-brand-ink" : "mt-3 text-sm text-muted-foreground"}>{r.dates}</p>
+			<p class="mt-2 text-base font-medium text-foreground">{r.org}</p>
+			<p class="text-sm text-foreground/80">{r.role}</p>
+			<p class="mt-2 text-sm text-foreground/85">{r.line}</p>
+		{/snippet}
+					</Timeline>
+				</div>
 			</div>
 		</section>
 	</Container>

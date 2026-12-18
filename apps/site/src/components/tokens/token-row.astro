@@ -1,5 +1,5 @@
 ---
-import Badge from "#brand/starwind/badge/Badge.astro";
+import Tag from "#brand/components/tag.astro";
 import { type } from "@hmziqrs/brand-core/recipes";
 import type { Allowance, Status, Use } from "../../lib/type-usage";
 import UsesList from "./uses-list.astro";
@@ -46,9 +46,9 @@ const why: Record<Allowance, string> = {
     {
       status && (
         <div class="mt-3 flex flex-wrap gap-2">
-          {status === "scale" && <Badge variant="success">On the scale</Badge>}
-          {status === "off" && <Badge variant="warning">Off the scale · {offCount}</Badge>}
-          {allowances.map((allowance) => <Badge variant="outline">{why[allowance]}</Badge>)}
+          {status === "scale" && <Tag tone="success">On the scale</Tag>}
+          {status === "off" && <Tag tone="warning">Off the scale · {offCount}</Tag>}
+          {allowances.map((allowance) => <Tag variant="outline">{why[allowance]}</Tag>)}
         </div>
       )
     }

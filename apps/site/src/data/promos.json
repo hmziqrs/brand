@@ -190,8 +190,7 @@
       "brand": {
         "name": "claude-multi",
         "wordmark": {
-          "parts": [{ "text": "claude-multi" }],
-          "font": "mono"
+          "parts": [{ "text": "claude-multi" }]
         },
         "logo": "/promos/claude-multi.svg",
         "light": {

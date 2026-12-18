@@ -49,6 +49,18 @@ export const KIND_TONE: Record<string, Tone> = {
   Features: "brand",
 };
 
+const STATUS_TONE = new Map<string, Tone>([
+  ["success", "green"],
+  ["ok", "green"],
+  ["passed", "green"],
+  ["warning", "orange"],
+  ["error", "red"],
+  ["failed", "red"],
+  ["info", "blue"],
+]);
+
+export const statusTone = (status: string): Tone | undefined => STATUS_TONE.get(status.trim().toLowerCase());
+
 export const dateLabel = (iso: string, locale?: string): string => formatDate(iso, { locale });
 
 export const dateTime = (iso: string): string => iso.replace(/-X+$/, "");

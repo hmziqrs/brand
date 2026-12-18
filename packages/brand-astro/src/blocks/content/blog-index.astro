@@ -44,6 +44,7 @@ const searchLabel = search ?? labels?.search ?? brandkit_kit_topics_search();
 </section>
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   function postHit(el: HTMLElement, q: string, topic: string, all: string): boolean {
     if (topic !== all && el.dataset.topic !== topic) return false;
     return !q || (el.dataset.search ?? "").includes(q);
@@ -68,12 +69,19 @@ const searchLabel = search ?? labels?.search ?? brandkit_kit_topics_search();
     list.querySelector<HTMLElement>("[data-empty]")?.toggleAttribute("hidden", shown > 0);
   }
 
+  const indexOf = (target: EventTarget | null) => {
+    const el = target instanceof Element ? target : null;
+    const root = el?.closest<HTMLElement>("[data-slot='blog-index']");
+    return el && root && !isIslandOwned(root) ? { el, root } : null;
+  };
   document.addEventListener("input", (event) => {
-    const root = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='blog-index']");
-    if (root && (event.target as HTMLElement).closest("[data-blog-index-search]")) apply(root);
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const hit = indexOf(event.target);
+    if (hit && hit.el.closest("[data-blog-index-search]")) apply(hit.root);
   });
   document.addEventListener("topic-change", (event) => {
-    const root = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='blog-index']");
-    if (root) apply(root);
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const hit = indexOf(event.target);
+    if (hit) apply(hit.root);
   });
 </script>

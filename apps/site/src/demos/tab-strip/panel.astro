@@ -1,0 +1,13 @@
+---
+import TabStrip from "#brand/components/tab-strip.astro";
+
+const items = [
+  { value: "overview", label: "Overview", count: 3 },
+  { value: "activity", label: "Activity" },
+];
+---
+
+<TabStrip variant="line" driver="panel" label="Project sections" items={items} value="overview">
+  <p slot="panel-overview" class="text-sm text-muted-foreground">Panel for Overview.</p>
+  <p slot="panel-activity" class="text-sm text-muted-foreground">Panel for Activity.</p>
+</TabStrip>

@@ -11,7 +11,7 @@ import { brandkit_comments_thread_post } from "$paraglide/messages/brandkit_comm
 import { brandkit_comments_thread_replying_to } from "$paraglide/messages/brandkit_comments_thread_replying_to.js";
 import { brandkit_common_cancel } from "$paraglide/messages/brandkit_common_cancel.js";
 
-type Props = Root<"form", Omit<CommentComposerProps, "onpost">>;
+type Props = Root<"form", Omit<CommentComposerProps, "onpost" | "replyTo">>;
 
 const { labels, class: className, ...rest } = Astro.props;
 
@@ -39,6 +39,7 @@ const t = {
 </form>
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
@@ -50,7 +51,7 @@ const t = {
     const cancel = form.querySelector<HTMLTemplateElement>("template[data-comment-cancel]");
     if (!label || !box || !post || !cancel) return;
 
-    const scope = (el: Element) => el.closest("[data-slot='comment-thread']");
+    const scope = (el: EventTarget | null) => (el instanceof Element ? el.closest("[data-slot='comment-thread']") : null);
     let replyTo: unknown;
     const sync = () => {
       post.disabled = !box.value.trim();
@@ -68,13 +69,14 @@ const t = {
       label.replaceChildren(`${text} `, button);
     };
     const onReply = (event: Event) => {
-      if (scope(event.target as Element) !== scope(form)) return;
+      if (event.target instanceof Element && isIslandOwned(event.target)) return;
+      if (scope(event.target) !== scope(form)) return;
       const target = (event as CustomEvent<{ comment: { name: string } }>).detail.comment;
       setReply(target, target.name);
       box.focus();
     };
     const onLabelClick = (event: Event) => {
-      if ((event.target as HTMLElement | null)?.closest("button")) setReply();
+      if ((event.target instanceof Element ? event.target : null)?.closest("button")) setReply();
     };
     const onSubmit = (event: SubmitEvent) => {
       event.preventDefault();
@@ -97,5 +99,5 @@ const t = {
       form.removeEventListener("submit", onSubmit);
       box.removeEventListener("input", sync);
     };
-  });
+  }, { skipIslands: true });
 </script>

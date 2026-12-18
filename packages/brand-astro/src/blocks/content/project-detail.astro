@@ -16,7 +16,7 @@ import { brandkit_kit_project_links_label } from "$paraglide/messages/brandkit_k
 import { brandkit_kit_project_stars } from "$paraglide/messages/brandkit_kit_project_stars.js";
 import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
 import BackLink from "#brand/blocks/site/back-link.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import CodeBlock from "#brand/components/code-block.astro";
@@ -101,7 +101,7 @@ const facts: { label: string; value: string; tone?: "brand" }[] = [
     project.links && project.links.length > 0 && (
       <div aria-label={linksLabel} class="flex flex-wrap gap-2">
         {project.links.map((link, i) => (
-          <ButtonLink href={link.href} variant={i === 0 ? "default" : "outline"} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>{link.label}</ButtonLink>
+          <Button href={link.href} variant={i === 0 ? "default" : "outline"} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>{link.label}</Button>
         ))}
       </div>
     )

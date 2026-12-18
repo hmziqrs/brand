@@ -54,5 +54,5 @@ const shapes = lineArt(kind, { x: 0.5, y: 0.5, on: held, still: false });
     const held = svg.dataset.held !== undefined;
     if (still) paint(svg, 0.5, 0.5, false, true);
     return followLineArt(svg, (x, y, on) => paint(svg, x, y, on || held, still), { fit: svg.dataset.fit !== undefined });
-  });
+  }, { skipIslands: true });
 </script>

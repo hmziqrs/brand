@@ -231,5 +231,5 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
     };
   }
 
-  mountEach<HTMLElement>("[data-slot='release-loop']", mount);
+  mountEach<HTMLElement>("[data-slot='release-loop']", mount, { skipIslands: true });
 </script>

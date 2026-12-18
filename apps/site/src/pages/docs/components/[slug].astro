@@ -1,0 +1,15 @@
+---
+import ComponentPage from "../../../components/docs/component-page.astro";
+import DocsLayout from "../../../components/docs/docs-layout.astro";
+import { componentPages } from "../../../components/docs/catalog.ts";
+
+export function getStaticPaths() {
+  return componentPages().map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+
+<DocsLayout page={page}>
+  <ComponentPage page={page} />
+</DocsLayout>

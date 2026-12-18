@@ -53,7 +53,7 @@
 					<ListRow href={n.href} class="px-4 py-3">
 						{#snippet leading()}<span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground [&_svg]:size-4">{#if n.icon}<n.icon class="lucide" />{/if}</span>{/snippet}
 						{#snippet title()}<span class={cn("text-sm", n.unread ? "font-medium text-foreground" : "text-muted-foreground")}><bdi>{n.title}</bdi></span>{/snippet}
-						{#snippet meta()}{#if n.body}<span class="truncate text-sm text-muted-foreground">{n.body}</span>{/if}{/snippet}
+						{#snippet meta()}{#if n.body}<span class="block truncate text-sm text-muted-foreground">{n.body}</span>{/if}{/snippet}
 						{#snippet actions()}<span class="flex flex-col items-end gap-2 text-xs text-muted-foreground">{n.at}{#if n.unread}<Marker filled class="text-brand-ink" /><span class="sr-only">{unreadLabel}</span>{/if}</span>{/snippet}
 					</ListRow>
 				</li>

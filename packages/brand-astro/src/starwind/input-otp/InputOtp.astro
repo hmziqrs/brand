@@ -15,7 +15,7 @@ interface Props
   pattern?: RegExp | string;
   readOnly?: boolean;
   required?: boolean;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "default" | "lg";
   value?: string;
 }
 
@@ -29,7 +29,7 @@ const {
   pattern,
   readOnly = false,
   required = false,
-  size = "md",
+  size = "default",
   value,
   class: className,
   ...rest

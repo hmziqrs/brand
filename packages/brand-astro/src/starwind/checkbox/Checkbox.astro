@@ -24,8 +24,8 @@ type Props = Omit<HTMLAttributes<"span">, "defaultChecked" | "id" | "onChange"> 
 };
 
 const {
-  variant,
-  size,
+  variant = "primary",
+  size = "default",
   checked,
   defaultChecked,
   disabled = false,
@@ -34,7 +34,7 @@ const {
   indeterminate = false,
   label,
   name,
-  nativeButton = false,
+  nativeButton = true,
   readOnly = false,
   required = false,
   uncheckedValue,
@@ -49,6 +49,8 @@ const ariaLabel = rest["aria-label"] ?? label;
 <div class={checkboxWrapper()} data-sw-checkbox-wrapper data-slot="checkbox-wrapper">
   <CheckboxPrimitive.Root
     class={checkbox({ variant, size, class: className })}
+    data-size={size}
+    data-variant={variant}
     checked={checked}
     defaultChecked={defaultChecked}
     disabled={disabled}
@@ -61,13 +63,13 @@ const ariaLabel = rest["aria-label"] ?? label;
     required={required}
     uncheckedValue={uncheckedValue}
     value={value}
+    data-slot="checkbox"
     {...rest}
     aria-label={ariaLabel}
-    data-slot="checkbox"
   >
     <CheckboxPrimitive.Indicator
       keepMounted
-      class={checkboxIndicator({ variant, size })}
+      class={checkboxIndicator({ variant })}
       data-slot="checkbox-indicator"
     >
       <Check data-sw-checkbox-check-icon />

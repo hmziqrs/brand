@@ -1,0 +1,21 @@
+---
+import TerminalWindow from "#brand/components/terminal-window.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
+import type { TerminalLineData } from "@hmziqrs/brand-core/data";
+
+const lines: TerminalLineData[] = [
+  ["cmd", "bun run check:docs"],
+  ["note", "Checks the docs pages"],
+  ["ok", "Docs checks passed"],
+  ["kv", "Checked", "Pages, demos and props"],
+  ["step", "Open", "the docs page"],
+];
+---
+
+<TerminalWindow title="Terminal">
+  <TerminalBody>
+    {lines.map((line) => <TerminalLine line={line} wrap />)}
+    <TerminalLine line={["note", "Long lines wrap onto the next row, so the full text stays visible in a narrow window."]} wrap />
+  </TerminalBody>
+</TerminalWindow>

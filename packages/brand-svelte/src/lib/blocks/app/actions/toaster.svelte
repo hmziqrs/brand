@@ -5,10 +5,7 @@
 	import type { ToasterProps as SonnerProps } from "svelte-sonner";
 	import type { ToasterProps } from "@hmziqrs/brand-core/props";
 
-	let {
-		labels,
-		...rest
-	}: ToasterProps & Omit<SonnerProps, "containerAriaLabel" | "closeButtonAriaLabel"> = $props();
+	let { labels, ...rest }: ToasterProps & Omit<SonnerProps, "containerAriaLabel" | "closeButtonAriaLabel"> = $props();
 
 	const text = $derived({
 		notifications: labels?.notifications ?? brandkit_app_toaster_notifications(),
@@ -16,4 +13,9 @@
 	});
 </script>
 
-<Toaster data-slot="toaster" containerAriaLabel={text.notifications} closeButtonAriaLabel={text.close} {...rest} />
+<Toaster
+	data-slot="toaster"
+	containerAriaLabel={text.notifications}
+	closeButtonAriaLabel={text.close}
+	{...rest}
+/>

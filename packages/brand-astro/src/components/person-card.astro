@@ -43,9 +43,9 @@ const socialOn = labels?.socialOn ?? ((n: string, platform: string) => brandkit_
     </article>
   ) : (
     <ListRow {...rest} data-slot="person-card" class={className}>
-      <Avatar slot="leading" size="sm">
+      <Avatar slot="leading" class="size-8 border-2 border-border bg-muted text-foreground after:hidden">
         {src && <AvatarImage src={src} alt={name} />}
-        <AvatarFallback class="bg-transparent font-medium ring-1 ring-foreground/15">{initials}</AvatarFallback>
+        <AvatarFallback class="absolute inset-0.5 size-auto bg-transparent font-medium text-foreground ring-1 ring-foreground/15 text-xs">{initials}</AvatarFallback>
       </Avatar>
       <span slot="title" class="truncate text-sm font-medium"><bdi>{name}</bdi></span>
       <span slot="meta" class="truncate text-sm text-muted-foreground">{role}</span>

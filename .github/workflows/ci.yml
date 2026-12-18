@@ -63,6 +63,7 @@ jobs:
       - run: bun run check:fmt
       - run: bun run lint
       - run: bun run check:i18n
+      - run: bunx playwright install --with-deps chromium-headless-shell
       - run: bun run test
       - run: bun run check:parity
       - run: bun run check:registries
@@ -143,38 +144,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - id: key
-        run: |
-          inputs=$(git rev-parse \
-            HEAD:packages/brand-svelte/src \
-            HEAD:packages/brand-svelte/.storybook \
-            HEAD:packages/brand-svelte/static \
-            HEAD:packages/brand-svelte/package.json \
-            HEAD:packages/brand-svelte/vite.config.ts \
-            HEAD:packages/brand-svelte/tsconfig.json \
-            HEAD:packages/brand-svelte/components.json \
-            HEAD:packages/brand-core \
-            HEAD:packages/brand-roster \
-            HEAD:assets/fonts \
-            HEAD:bun.lock \
-            HEAD:package.json)
-          echo "storybook=storybook-$RUNNER_OS-$(sha256sum <<<"$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"
-          echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
-      - id: storybook
-        uses: actions/cache/restore@v6
-        with:
-          path: packages/brand-svelte/storybook-static
-          key: ${{ steps.key.outputs.storybook }}
-      - name: Build the site and Storybook
-        if: steps.storybook.outputs.cache-hit != 'true'
-        run: bun run --cwd apps/site-deploy --parallel 'build:*'
+        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
       - name: Build the site
-        if: steps.storybook.outputs.cache-hit == 'true'
         run: bun run --cwd apps/site-deploy build:site
-      - if: steps.storybook.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: packages/brand-svelte/storybook-static
-          key: ${{ steps.key.outputs.storybook }}
       - run: bun run --cwd apps/site-deploy bundle
       - run: bun run registry:build
       - if: github.event_name == 'pull_request' || github.ref == 'refs/heads/master'
@@ -245,7 +217,8 @@ jobs:
           github-token: ${{ github.token }}
       - name: Assemble the Pages site
         run: |
-          mv apps/site-deploy/.cloudflare/output/v1/workers/default/assets/storybook pages
+          mkdir -p pages
+          cp -R apps/site-deploy/.cloudflare/output/v1/workers/default/assets/docs apps/site-deploy/.cloudflare/output/v1/workers/default/assets/blocks pages/
           VERSION=$(jq -r .version packages/brand-core/package.json)
           if [ "$VERSION" = "0.0.0" ]; then
             echo "@hmziqrs/brand-core $VERSION is unreleased; skipping registries"

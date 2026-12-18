@@ -17,7 +17,7 @@ const Tag = as ?? (href ? "a" : "div");
 >
   {Astro.slots.has("leading") && <span data-slot="list-row-leading" class="flex shrink-0 items-center empty:hidden"><slot name="leading" /></span>}
   <span data-slot="list-row-body" class="flex min-w-0 flex-1 flex-col gap-1">
-    <span data-slot="list-row-title" class="min-w-0 [overflow-wrap:anywhere]"><slot name="title" /></span>
+    <span data-slot="list-row-title" class="min-w-0 break-words"><slot name="title" /></span>
     {Astro.slots.has("meta") && <span data-slot="list-row-meta" class="min-w-0 empty:hidden"><slot name="meta" /></span>}
   </span>
   {Astro.slots.has("actions") && <span data-slot="list-row-actions" class="flex min-w-0 shrink items-center justify-end gap-2 empty:hidden"><slot name="actions" /></span>}

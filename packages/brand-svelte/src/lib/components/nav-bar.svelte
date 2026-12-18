@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
 	import type { Component } from "svelte";
 	import type { NavChild as CoreNavChild, NavItem } from "@hmziqrs/brand-core/vocabulary";
 
@@ -22,8 +23,8 @@
 	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
 	import * as NavigationMenu from "$brand/ui/navigation-menu/index.js";
-	import { buttonVariants } from "$brand/ui/button/index.js";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { trackDirection } from "$brand/direction.svelte.js";
+	import { Button, buttonVariants } from "$brand/ui/button/index.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Wordmark from "./wordmark.svelte";
 	import BrandIcon from "./brand-icon.svelte";
@@ -38,6 +39,8 @@
 	import { brandkit_kit_nav_main } from "$paraglide/messages/brandkit_kit_nav_main.js";
 
 	const config = brandSite();
+	let navRef = $state<HTMLElement | null>(null);
+	const navDirection = trackDirection(() => undefined, () => navRef);
 
 	let {
 		site: siteAlias,
@@ -107,7 +110,7 @@
 
 <svelte:document
 	onkeydown={(event) => {
-		if (event.key === "Escape") open = false;
+		if (event.key === "Escape" && open && claimHotkey(event, phone)) open = false;
 	}}
 	onclick={(event) => {
 		if (open && !phone?.contains(event.target as Node)) open = false;
@@ -117,7 +120,7 @@
 {#snippet brand()}
 	<a {href} data-nav-aura="brand" class="flex shrink-0 items-baseline gap-[0.35em] rounded-control text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
 		<Wordmark name={wordmark} />
-		{#if maker}<span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>{/if}
+		{#if maker}<span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>{/if}
 	</a>
 {/snippet}
 
@@ -128,7 +131,7 @@
 {/snippet}
 
 {#snippet nav(list: Shown[], align: "start" | "end" = "start", label = mainLabel)}
-	<NavigationMenu.Root aria-label={label} class="hidden lg:flex" viewport={false}>
+	<NavigationMenu.Root bind:ref={navRef} dir={navDirection.current} aria-label={label} class="hidden @5xl:flex" viewport={false}>
 		<NavigationMenu.List class={cn("gap-1", align === "end" && "justify-end")}>
 			{#each list as link, i (i)}
 				{@const items = link.children}
@@ -162,16 +165,16 @@
 {/snippet}
 
 {#snippet actions()}
-	<div class="ms-auto flex items-center gap-2 lg:ms-0">
+	<div class="ms-auto flex items-center gap-2 @5xl:ms-0">
 		{@render end?.()}
 		{@render extra?.()}
 		{#if github}
-			<ButtonLink href={github} variant="outline" size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</ButtonLink>
+			<Button href={github} variant="outline" size="sm" class={cn("hidden @min-[40rem]:inline-flex", variant === "floating" && "rounded-full")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</Button>
 		{/if}
-		{#if secondary}<ButtonLink href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden sm:inline-flex">{secondary.label}</ButtonLink>{/if}
-		{#if barCta}<ButtonLink href={barCta.href} size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}>{barCta.label}</ButtonLink>{/if}
+		{#if secondary}<Button href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden @min-[40rem]:inline-flex">{secondary.label}</Button>{/if}
+		{#if barCta}<Button href={barCta.href} size="sm" class={cn("hidden @min-[40rem]:inline-flex", variant === "floating" && "rounded-full")}>{barCta.label}</Button>{/if}
 		{#if toggle}<ThemeToggle data-nav-aura />{/if}
-		<details bind:this={phone} bind:open data-nav-bar-phone class="group lg:hidden">
+		<details bind:this={phone} bind:open data-nav-bar-phone class="group @5xl:hidden">
 			<summary aria-label={menuLabel} data-nav-aura class={cn(buttonVariants({ variant: "ghost", size: "icon" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
 				<Menu class="lucide size-5 group-open:hidden" aria-hidden="true" />
 				<X class="lucide hidden size-5 group-open:block" aria-hidden="true" />
@@ -179,7 +182,7 @@
 			<div
 				data-slot="nav-bar-phone"
 				class={cn(
-					"absolute inset-x-0 top-full overflow-y-auto bg-background text-foreground",
+					"absolute inset-x-0 top-full hidden overflow-y-auto bg-background text-foreground group-open:block",
 					variant === "floating" ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-card border" : "max-h-[calc(100dvh-3.5rem)] border-b",
 				)}
 			>
@@ -204,12 +207,12 @@
 						{#if github}
 							<a href={github} onclick={() => (open = false)} class={cn(row, "flex items-center gap-2")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</a>
 						{/if}
-										{@render menu?.()}
-				</nav>
+						{@render menu?.()}
+					</nav>
 					{#if phoneCta || secondary}
 						<div class="flex flex-col gap-2 border-t py-6">
-							{#if secondary}<ButtonLink href={secondary.href} variant="outline" class="w-full">{secondary.label}</ButtonLink>{/if}
-							{#if phoneCta}<ButtonLink href={phoneCta.href} class="w-full">{phoneCta.label}</ButtonLink>{/if}
+							{#if secondary}<Button href={secondary.href} variant="outline" class="w-full">{secondary.label}</Button>{/if}
+							{#if phoneCta}<Button href={phoneCta.href} class="w-full">{phoneCta.label}</Button>{/if}
 						</div>
 					{/if}
 				</div>
@@ -220,8 +223,8 @@
 
 {#if variant === "floating"}
 	{@render banner()}
-	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 px-4 pt-4", sticky && "sticky top-0", className)} {...rest}>
-		<Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
+	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("@container relative z-40 pt-4", sticky && "sticky top-0", className)} {...rest}>
+		<Glass as="header" variant="clear" class="mx-auto flex h-14 w-[calc(100%-2rem)] max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
 			{@render brand()}
 			{@render start?.()}
 			<div class={cn(align === "end" ? "ms-auto" : "me-auto")}>{@render nav(links, align)}</div>
@@ -230,19 +233,19 @@
 	</div>
 {:else if variant === "centered"}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
+	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
 		<Container {size} class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
 			<div class="flex min-w-0 items-center gap-2">{@render start?.()}{@render nav(links.slice(0, half), "start")}</div>
 			{@render brand()}
 			<div class="flex items-center justify-end gap-2">
-				<div class="hidden lg:block">{@render nav(links.slice(half), "end", moreLabel)}</div>
+				<div class="hidden @5xl:block">{@render nav(links.slice(half), "end", moreLabel)}</div>
 				{@render actions()}
 			</div>
 		</Container>
 	</header>
 {:else}
 	{@render banner()}
-	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
+	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
 		<Container {size} class={cn("flex h-14 items-center gap-6", rowClass)}>
 			{@render brand()}
 			{@render start?.()}

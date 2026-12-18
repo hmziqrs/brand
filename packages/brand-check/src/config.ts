@@ -72,7 +72,7 @@ export class ConfigError extends Error {
 }
 
 export const profiles: Readonly<Record<Profile, readonly Rule[]>> = {
-  core: ["colors", "motion", "above-h1", "classes", "suppressions"],
+  core: ["colors", "motion", "above-h1", "classes", "primitive-copy", "suppressions"],
   hmziq: allRules.filter((rule) => !optInRules.some((candidate) => candidate === rule)),
 };
 

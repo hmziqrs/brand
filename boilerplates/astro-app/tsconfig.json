@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "src/**/*"],
-  "exclude": ["dist", "src/paraglide"],
+  "exclude": ["dist", "dist.next", "dist.old", "src/paraglide"],
   "compilerOptions": {
     "noUnusedLocals": true,
     "noUnusedParameters": true,

@@ -36,24 +36,7 @@ const name = stateful ? (pressed ? toLight : toDark) : label;
 </button>
 
 <script>
-  import { getTheme, THEME_CHANGE, toggleTheme, type ThemeChangeDetail } from "@hmziqrs/brand-core/theme";
-  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { installThemeToggles } from "@hmziqrs/brand-core/theme";
 
-  const sync = (dark: boolean) => {
-    for (const toggle of document.querySelectorAll<HTMLElement>("[data-theme-toggle]")) {
-      toggle.setAttribute("aria-pressed", String(dark));
-      const name = dark ? toggle.dataset.toLight : toggle.dataset.toDark;
-      if (name !== undefined) toggle.setAttribute("aria-label", name);
-    }
-  };
-
-  document.addEventListener("click", (event) => {
-    const toggle = (event.target as Element | null)?.closest<HTMLElement>("[data-theme-toggle]");
-    if (!toggle) return;
-    const dark = toggleTheme() === "dark";
-    sync(dark);
-    toggle.dispatchEvent(new CustomEvent(BRAND_EVENTS.ThemeToggle.event, { bubbles: true, detail: { dark } }));
-  });
-  document.addEventListener(THEME_CHANGE, (event) => sync((event as CustomEvent<ThemeChangeDetail>).detail.resolved === "dark"));
-  sync(getTheme().resolved === "dark");
+  installThemeToggles();
 </script>

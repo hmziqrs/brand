@@ -1,22 +1,32 @@
 ---
-import FieldPrimitive from "@starwind-ui/astro/field";
 import type { HTMLAttributes } from "astro/types";
 import { fieldError } from "./variants";
 
 interface Props extends HTMLAttributes<"div"> {
-  match?: boolean | "badInput" | "customError" | "patternMismatch" | "rangeOverflow" | "rangeUnderflow" | "stepMismatch" | "tooLong" | "tooShort" | "typeMismatch" | "valid" | "valueMissing";
-  messageSource?: "children" | "validation";
+  errors?: { message?: string }[];
 }
 
-const { match, messageSource, class: className, ...rest } = Astro.props;
+const { errors, class: className, ...rest } = Astro.props;
+const messages = errors ?? [];
+const hasChildren = Astro.slots.has("default");
+const single = messages.length === 1 ? messages[0]?.message : undefined;
+const hasContent = hasChildren || Boolean(single) || messages.length > 1;
 ---
 
-<FieldPrimitive.Error
-  class={fieldError({ class: className })}
-  match={match}
-  messageSource={messageSource}
-  {...rest}
-  data-slot="field-error"
->
-  <slot />
-</FieldPrimitive.Error>
+{
+  hasContent && (
+    <div role="alert" data-slot="field-error" class={fieldError({ class: className })} {...rest}>
+      {hasChildren && <slot />}
+      {!hasChildren && single}
+      {!hasChildren && messages.length > 1 && (
+        <ul class="ms-4 flex list-disc flex-col gap-1">
+          {messages
+            .filter((error) => error?.message)
+            .map((error) => (
+              <li>{error.message}</li>
+            ))}
+        </ul>
+      )}
+    </div>
+  )
+}

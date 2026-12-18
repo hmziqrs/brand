@@ -1,0 +1,17 @@
+---
+import type { CodeBlockFile } from "@hmziqrs/brand-core/props";
+import CodeBlock from "#brand/components/code-block.astro";
+
+const files: CodeBlockFile[] = [
+  { label: "Install", lang: "bash", code: "bun add @hmziqrs/brand-svelte" },
+  {
+    label: "Save.svelte",
+    lang: "svelte",
+    code: `import { Button } from "@hmziqrs/brand-svelte/ui/button";
+
+<Button>Save</Button>`,
+  },
+];
+---
+
+<CodeBlock files={files} />

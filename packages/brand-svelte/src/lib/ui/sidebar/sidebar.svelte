@@ -33,6 +33,7 @@
 			"flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground",
 			className
 		)}
+		data-slot="sidebar"
 		bind:this={ref}
 		{...restProps}
 	>

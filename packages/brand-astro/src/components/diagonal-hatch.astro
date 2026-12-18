@@ -34,5 +34,5 @@ const options = { spacing, angle, reach: reach ?? (frame ? 200 : 190), bend: ben
   import { mountDiagonalHatch } from "@hmziqrs/brand-core/motion/diagonal-hatch";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
-  mountEach<HTMLCanvasElement>("[data-slot='diagonal-hatch'] canvas[data-hatch]", (canvas) => mountDiagonalHatch(canvas, JSON.parse(canvas.dataset.hatch ?? "{}")));
+  mountEach<HTMLCanvasElement>("[data-slot='diagonal-hatch'] canvas[data-hatch]", (canvas) => mountDiagonalHatch(canvas, JSON.parse(canvas.dataset.hatch ?? "{}")), { skipIslands: true });
 </script>

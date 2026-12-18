@@ -55,6 +55,9 @@ const markdown = mdsvex({
 
 export default defineConfig({
   server: { fs: { allow: [fileURLToPath(new URL("../..", import.meta.url))] } },
+  build: {
+    cssTarget: ["chrome120", "safari16.4", "firefox120"],
+  },
   ssr: {
     external: ["@resvg/resvg-js"],
     noExternal: ["bits-ui", "svelte-sonner", "mode-watcher", "@hmziqrs/brand-core"],
@@ -74,16 +77,15 @@ export default defineConfig({
         warningFilter: (w) =>
           !(
             w.code === "a11y_no_noninteractive_tabindex" &&
-            [
-              "ui/message-scroller/message-scroller-viewport.svelte",
-              "components/code-block.svelte",
-              "styles/typeset.stories.svelte",
-            ].some((path) => (w.filename ?? "").endsWith(path))
+            ["ui/message-scroller/message-scroller-viewport.svelte", "components/code-block.svelte"].some((path) =>
+              (w.filename ?? "").endsWith(path),
+            )
           ),
         runes: ({ filename }) => (filename.split(/[/\\]/).includes("node_modules") ? undefined : true),
       },
 
       adapter: adapter(),
+      paths: { relative: false },
     }),
   ],
 });

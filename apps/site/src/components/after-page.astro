@@ -1,5 +1,5 @@
 ---
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import CheckList from "#brand/blocks/site/check-list.astro";
 import HeroNote from "#brand/blocks/site/hero-note.astro";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
@@ -114,13 +114,13 @@ const brand = page.ground === "brand";
     <div class="relative flex items-center gap-8 px-12 pt-8 text-base">
       <Wordmark name={page.name} class="me-auto text-section" />
       {page.links.map((link) => <span class="text-muted-foreground">{link}</span>)}
-      <ButtonLink href="#" size="sm" variant="outline">{page.cta}</ButtonLink>
+      <Button href="#" size="sm" variant="outline">{page.cta}</Button>
     </div>
     <div class="relative grid flex-1 grid-cols-[1.1fr_1fr] items-center gap-12 px-12 pb-8">
       <div class="flex flex-col items-start gap-6">
         <p class="text-title font-medium text-balance">{page.title}</p>
         <p class="text-xl text-muted-foreground">{page.lede}</p>
-        <ButtonLink href="#" size="lg" class="mt-2">{page.cta}</ButtonLink>
+        <Button href="#" size="lg" class="mt-2">{page.cta}</Button>
         {page.notes.length > 0 && <div class="flex flex-wrap gap-x-6 gap-y-2 text-base text-muted-foreground">{page.notes.map((note) => <HeroNote>{note}</HeroNote>)}</div>}
       </div>
       <div class="min-w-0">

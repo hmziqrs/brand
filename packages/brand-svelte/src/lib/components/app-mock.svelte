@@ -8,6 +8,9 @@
 	import SquareTerminal from "@lucide/svelte/icons/square-terminal";
 	import MapPin from "@lucide/svelte/icons/map-pin";
 	import { cn } from "$brand/brand-utils.js";
+	import { brandkit_kit_app_mock_phone_title } from "$paraglide/messages/brandkit_kit_app_mock_phone_title.js";
+	import { brandkit_kit_app_mock_window_title } from "$paraglide/messages/brandkit_kit_app_mock_window_title.js";
+	import { brandkit_kit_app_mock_terminal_title } from "$paraglide/messages/brandkit_kit_app_mock_terminal_title.js";
 	import type { AppMockProps } from "@hmziqrs/brand-core/props";
 
 	let { kind = "desktop", title, class: className, ...rest}: AppMockProps & { class?: string } = $props();
@@ -26,7 +29,7 @@
 			</div>
 			<div class="px-4 pt-2 pb-3">
 				<p class="text-xs font-medium text-brand-ink">Today</p>
-				<p class="text-lg font-medium text-foreground">{title ?? "Field notes"}</p>
+				<p class="text-lg font-medium text-foreground">{title ?? brandkit_kit_app_mock_phone_title()}</p>
 			</div>
 			<div class="relative mx-3 h-32 overflow-hidden rounded-card ring-1 ring-foreground/10">
 				<svg viewBox="0 0 200 120" class="absolute inset-0 h-full w-full" fill="none" stroke-width="1">
@@ -55,20 +58,20 @@
 	<div data-slot="app-mock" data-kind={kind} aria-hidden="true" class={cn("w-full overflow-hidden rounded-card border border-border bg-card", shadow, className)} {...rest}>
 		<div class="flex h-8 items-center gap-2 border-b border-border px-3">
 			<span class="size-3 rounded-full bg-red"></span><span class="size-3 rounded-full bg-yellow-fill"></span><span class="size-3 rounded-full bg-green"></span>
-			<span class="ms-3 text-xs font-medium text-foreground">{title ?? "Ledgerline"}</span>
+			<span class="ms-3 text-xs font-medium text-foreground">{title ?? brandkit_kit_app_mock_window_title()}</span>
 		</div>
-		<div class="grid grid-cols-[110px_1fr]">
-			<div class="space-y-1 border-e border-border p-2 text-xs text-foreground">
+		<div class="grid md:grid-cols-[110px_minmax(0,1fr)]">
+			<div class="hidden space-y-1 border-e border-border p-2 text-xs text-foreground md:block">
 				{#each [{ Icon: Inbox, label: "Inbox" }, { Icon: Folder, label: "Projects" }, { Icon: Settings, label: "Settings" }] as { Icon, label }, i (i)}
 					<div class={cn("flex items-center gap-2 rounded-control px-2 py-2", i === 1 && "ring-1 ring-foreground/15")}>
 						<Icon class="lucide size-3" />{label}
 					</div>
 				{/each}
 			</div>
-			<div class="space-y-2 p-3">
-				<div class="flex items-center justify-between">
-					<p class="text-sm font-medium text-foreground">Q3 close</p>
-					<span class="inline-flex items-center gap-1 rounded-control bg-primary px-2 py-1 text-xs font-medium text-primary-foreground"><Plus class="lucide size-3" />New</span>
+			<div class="min-w-0 space-y-2 p-3">
+				<div class="flex items-center justify-between gap-2">
+					<p class="min-w-0 truncate text-sm font-medium text-foreground">Q3 close</p>
+					<span class="inline-flex shrink-0 items-center gap-1 rounded-control bg-primary px-2 py-1 text-xs font-medium text-primary-foreground"><Plus class="lucide size-3" />New</span>
 				</div>
 				<div class="flex h-24 items-end gap-1 rounded-control px-2 pt-3 pb-2 ring-1 ring-foreground/10">
 					{#each months as m, i (i)}
@@ -77,7 +80,7 @@
 				</div>
 				<div class="grid grid-cols-3 gap-2">
 					{#each [["Paid", "412"], ["Open", "38"], ["Late", "3"]] as [k, v], vi (vi)}
-						<div class="rounded-control border border-border px-2 py-2">
+						<div class="min-w-0 rounded-control border border-border px-2 py-2">
 							<p class="text-xs text-foreground/75">{k}</p>
 							<p class="text-sm font-medium text-foreground">{v}</p>
 						</div>
@@ -105,7 +108,7 @@
 {:else}
 	<div data-slot="app-mock" data-kind={kind} aria-hidden="true" class={cn("dark w-full overflow-hidden rounded-card border border-border bg-background text-foreground", shadow, className)} {...rest}>
 		<div class="flex h-8 items-center gap-2 border-b border-border px-3 text-xs text-foreground">
-			<SquareTerminal class="lucide size-4" />{title ?? "tunnel"}
+			<SquareTerminal class="lucide size-4" />{title ?? brandkit_kit_app_mock_terminal_title()}
 		</div>
 		<div class="space-y-1 p-3 font-mono text-xs">
 			<p><span class="text-brand-ink">$</span> cargo install tunnel</p>

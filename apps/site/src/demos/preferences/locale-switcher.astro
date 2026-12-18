@@ -1,0 +1,21 @@
+---
+import LocaleSwitcher from "#brand/components/locale-switcher.astro";
+---
+
+<div class="flex flex-col items-start gap-3" data-demo="locale-switcher">
+  <LocaleSwitcher path="/docs/components/preferences/" hrefFor={() => "#locale-switcher"} align="start" />
+  <p class="text-sm text-muted-foreground">Chosen language: <span data-chosen>none</span></p>
+</div>
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-demo="locale-switcher"]')) {
+    const details = demo.querySelector<HTMLDetailsElement>("details");
+    const chosen = demo.querySelector<HTMLElement>("[data-chosen]");
+    details?.addEventListener("click", (event) => {
+      const item = (event.target instanceof Element ? event.target : null)?.closest<HTMLAnchorElement>('[data-slot="locale-switcher-item"]');
+      if (!details || !chosen || !item) return;
+      event.preventDefault();
+      chosen.textContent = item.lang;
+      details.open = false;
+    });
+  }
+</script>

@@ -51,7 +51,6 @@ export function twinMessageProblems(
   roster: readonly TwinPiece[] = [],
 ): string[] {
   if (piece.svelteFile === notYet || piece.astro === notYet || piece.pattern === true) return [];
-  if (piece.svelteFile.endsWith(".stories.svelte")) return [];
   const svelteDir = join(root, "packages/brand-svelte/src/lib");
   const astroDir = join(root, "packages/brand-astro/src");
   const astroPath = (p: TwinPiece) => join(astroDir, p.astroFile ?? p.svelteFile.replace(/\.svelte$/, ".astro"));

@@ -104,5 +104,5 @@ const digits = [..."0123456789"];
     const observer = new MutationObserver(() => update(root));
     observer.observe(root, { attributes: true, attributeFilter: ["data-value", "data-locale", "data-format"] });
     return () => observer.disconnect();
-  });
+  }, { skipIslands: true });
 </script>

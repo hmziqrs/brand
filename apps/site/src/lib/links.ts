@@ -1,9 +1,8 @@
-const storybook = "https://brand.hmziq.rs/storybook/";
 const source = "https://github.com/hmziqrs/brand";
+const docs = "/docs/";
 
 export const links = {
-  pieces: storybook,
+  pieces: docs,
   rules: `${source}/blob/master/AGENTS.md`,
   github: source,
-  story: (id: string) => `${storybook}?path=/story/${id}`,
 };

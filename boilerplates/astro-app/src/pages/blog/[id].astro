@@ -10,7 +10,6 @@ import { ogPathFor } from "@hmziqrs/brand-core/og";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
-import { brandkit_pages_nav_blog } from "$paraglide/messages/brandkit_pages_nav_blog.js";
 
 type Props = Record<string, never>;
 
@@ -67,7 +66,7 @@ const author = siteConfig.author && entry.data.author ? { ...siteConfig.author, 
     url={url}
     toc={toc}
     author={author}
-    back={{ label: brandkit_pages_nav_blog(), href: go("/blog/") }}
+    back={{ label: "All posts", href: go("/blog/") }}
     related={related}
     prev={neighbours.prev ? { title: neighbours.prev.title, href: neighbours.prev.href } : undefined}
     next={neighbours.next ? { title: neighbours.next.title, href: neighbours.next.href } : undefined}

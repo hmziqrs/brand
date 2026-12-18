@@ -1,0 +1,10 @@
+---
+import Tag from "#brand/components/tag.astro";
+
+const tones = ["green","orange","blue","destructive"] as const;
+---
+
+<div class="flex flex-wrap gap-2">
+  <Tag variant="outline">outline</Tag>
+  {tones.map((tone) => <Tag variant="outline" tone={tone}>{tone}</Tag>)}
+</div>

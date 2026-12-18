@@ -10,7 +10,27 @@
 	import { shaderSource } from "@hmziqrs/brand-core/shaders/source";
 	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import { brandkit_kit_shader_loaded } from "$paraglide/messages/brandkit_kit_shader_loaded.js";
+	import { brandkit_kit_shader_settings_restore_failed } from "$paraglide/messages/brandkit_kit_shader_settings_restore_failed.js";
+	import { brandkit_kit_shader_looks_restore_failed } from "$paraglide/messages/brandkit_kit_shader_looks_restore_failed.js";
+	import { brandkit_kit_shader_storage_unavailable } from "$paraglide/messages/brandkit_kit_shader_storage_unavailable.js";
+	import { brandkit_kit_shader_look_saved } from "$paraglide/messages/brandkit_kit_shader_look_saved.js";
+	import { brandkit_kit_shader_recipe_copied } from "$paraglide/messages/brandkit_kit_shader_recipe_copied.js";
+	import { brandkit_kit_shader_clipboard_unavailable } from "$paraglide/messages/brandkit_kit_shader_clipboard_unavailable.js";
+	import { brandkit_kit_shader_recipe_invalid } from "$paraglide/messages/brandkit_kit_shader_recipe_invalid.js";
+	import { brandkit_kit_shader_json_invalid } from "$paraglide/messages/brandkit_kit_shader_json_invalid.js";
+	import { brandkit_kit_shader_file_unreadable } from "$paraglide/messages/brandkit_kit_shader_file_unreadable.js";
+	import { brandkit_kit_shader_recipes_downloaded } from "$paraglide/messages/brandkit_kit_shader_recipes_downloaded.js";
+	import { brandkit_kit_shader_png_exported } from "$paraglide/messages/brandkit_kit_shader_png_exported.js";
+	import { brandkit_kit_shader_png_failed } from "$paraglide/messages/brandkit_kit_shader_png_failed.js";
+	import { brandkit_kit_shader_fullscreen_unavailable } from "$paraglide/messages/brandkit_kit_shader_fullscreen_unavailable.js";
+	import { brandkit_kit_shader_filter_label } from "$paraglide/messages/brandkit_kit_shader_filter_label.js";
+	import { brandkit_kit_shader_filter_all } from "$paraglide/messages/brandkit_kit_shader_filter_all.js";
+	import { brandkit_kit_shader_filter_new } from "$paraglide/messages/brandkit_kit_shader_filter_new.js";
+	import { brandkit_kit_shader_filter_previous } from "$paraglide/messages/brandkit_kit_shader_filter_previous.js";
+	import { brandkit_kit_shader_filter_mono } from "$paraglide/messages/brandkit_kit_shader_filter_mono.js";
+	import { brandkit_kit_shader_filter_original } from "$paraglide/messages/brandkit_kit_shader_filter_original.js";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
@@ -104,7 +124,7 @@
 				time = recipe.time;
 			}
 		} catch {
-			notify("Previous settings could not be restored.", true);
+			notify(brandkit_kit_shader_settings_restore_failed(), true);
 		}
 		try {
 			const stored: unknown = JSON.parse(localStorage.getItem(SAVED) ?? "[]");
@@ -112,7 +132,7 @@
 				try { return [normalizeShaderRecipe(look)]; } catch { return []; }
 			});
 		} catch {
-			notify("Saved looks could not be restored.", true);
+			notify(brandkit_kit_shader_looks_restore_failed(), true);
 		}
 		return () => motion.removeEventListener("change", motionChanged);
 	});
@@ -124,7 +144,7 @@
 
 	function persist() {
 		try { localStorage.setItem(STORE, JSON.stringify({ ...recipe, time })); }
-		catch { notify("Browser storage is unavailable. Download your recipe to keep it.", true); }
+		catch { notify(brandkit_kit_shader_storage_unavailable(), true); }
 	}
 
 	function update(patch: Partial<ShaderRecipe>) {
@@ -154,7 +174,7 @@
 			persist();
 			return undefined;
 		} catch (error) {
-			return error instanceof Error ? error.message : "That recipe could not be loaded.";
+			return error instanceof Error ? error.message : brandkit_kit_shader_recipe_invalid();
 		}
 	}
 
@@ -163,16 +183,16 @@
 		if (!file) return;
 		try {
 			const problem = load(JSON.parse(await file.text()));
-			notify(problem ?? `Loaded ${file.name}.`, Boolean(problem));
+			notify(problem ?? brandkit_kit_shader_loaded({ name: file.name }), Boolean(problem));
 		} catch (error) {
-			notify(error instanceof SyntaxError ? "That file is not valid JSON." : error instanceof Error ? error.message : "That file could not be read.", true);
+			notify(error instanceof SyntaxError ? brandkit_kit_shader_json_invalid() : error instanceof Error ? error.message : brandkit_kit_shader_file_unreadable(), true);
 		} finally { input.value = ""; }
 	}
 
 	function downloadAllRecipes() {
 		const recipes = shaderLooks.map((look) => shaderRecipeDocument(look, exportWidth, exportHeight, 0));
 		download(new Blob([JSON.stringify({ schema: "brand-material-collection-v2", looks: recipes }, null, 2) + "\n"], { type: "application/json" }), "all-recipes.json");
-		notify(`${recipes.length} recipes downloaded.`);
+		notify(brandkit_kit_shader_recipes_downloaded());
 	}
 
 	function saveLook() {
@@ -181,8 +201,8 @@
 			const next = [...saved, look].slice(-24);
 			localStorage.setItem(SAVED, JSON.stringify(next));
 			saved = next;
-			notify("Look saved in this browser.");
-		} catch { notify("Browser storage is unavailable. Download your recipe to keep it.", true); }
+			notify(brandkit_kit_shader_look_saved());
+		} catch { notify(brandkit_kit_shader_storage_unavailable(), true); }
 	}
 
 	function download(blob: Blob, name: string) {
@@ -193,8 +213,8 @@
 	}
 
 	async function copyRecipe() {
-		try { await navigator.clipboard.writeText(JSON.stringify(documentRecipe, null, 2)); notify("Recipe copied."); }
-		catch { notify("Clipboard is unavailable. Copy from the Settings tab or download the recipe.", true); }
+		try { await navigator.clipboard.writeText(JSON.stringify(documentRecipe, null, 2)); notify(brandkit_kit_shader_recipe_copied()); }
+		catch { notify(brandkit_kit_shader_clipboard_unavailable(), true); }
 	}
 
 	async function exportImage() {
@@ -205,8 +225,8 @@
 		try {
 			const blob = await exportPng(exportWidth);
 			download(blob, `${recipe.id}-${outputs[output].label.toLowerCase()}.png`);
-			notify(`PNG exported at ${exportWidth} × ${exportHeight}.`);
-		} catch (error) { notify(error instanceof Error ? error.message : "PNG export failed. Try a smaller size.", true); }
+			notify(brandkit_kit_shader_png_exported({ width: exportWidth, height: exportHeight }));
+		} catch (error) { notify(error instanceof Error ? error.message : brandkit_kit_shader_png_failed(), true); }
 		finally { exporting = false; animated = wasAnimated; }
 	}
 </script>
@@ -234,9 +254,9 @@
 			<Button variant="outline" size="sm" onclick={saveLook}>Save look</Button>
 		</div>
 		<div class="flex flex-wrap items-center gap-3">
-			<Segmented class="max-w-full" label="Preview" options={[{ value: "texture", label: "Texture" }, { value: "text", label: "With text" }]} value={withText ? "text" : "texture"} onvaluechange={(value) => withText = value === "text"} />
+			<TabStrip variant="segmented" driver="pressed" class="max-w-full" label="Preview" items={[{ value: "texture", label: "Texture" }, { value: "text", label: "With text" }]} value={withText ? "text" : "texture"} onvaluechange={(value) => withText = value === "text"} />
 			<Button variant="outline" size="sm" disabled={status !== "ready"} aria-pressed={compare >= 0} onclick={() => compare = compare < 0 ? .5 : -1}>Compare A / mix</Button>
-			<Button variant="outline" size="sm" onclick={() => stage?.requestFullscreen().catch(() => notify("Fullscreen is unavailable.", true))}>Fullscreen</Button>
+			<Button variant="outline" size="sm" onclick={() => stage?.requestFullscreen().catch(() => notify(brandkit_kit_shader_fullscreen_unavailable(), true))}>Fullscreen</Button>
 		</div>
 		<div bind:this={stage} class="relative overflow-hidden rounded-card border bg-background">
 			<ShaderMaterial {recipe} {animated} {time} {output} {quality} {compare} controls={false} bind:exportPng class="aspect-[3/2] w-full" onstatus={(next, detail) => { status = next; rendererMessage = detail; }} ontime={(next) => time = next} />
@@ -268,7 +288,7 @@
 		{#if message}<p role="status" class={messageError ? "text-sm text-destructive" : "text-sm text-success"}>{message}</p>{/if}
 		<section class="flex flex-col gap-4 border-t pt-6" aria-label="Starting looks">
 			<div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-base font-medium">Starting points</h2><span class="text-sm text-muted-foreground">{filteredLooks.length} looks</span></div>
-			<Segmented class="max-w-full" label="Filter starting looks" options={[{ value: "all", label: "All" }, { value: "new", label: "New" }, { value: "previous", label: "Previous" }, { value: "mono", label: "Monochrome" }, { value: "original", label: "Original" }]} value={filter} onvaluechange={(value) => filter = value} />
+			<TabStrip variant="segmented" driver="pressed" class="max-w-full" label={brandkit_kit_shader_filter_label()} items={[{ value: "all", label: brandkit_kit_shader_filter_all() }, { value: "new", label: brandkit_kit_shader_filter_new() }, { value: "previous", label: brandkit_kit_shader_filter_previous() }, { value: "mono", label: brandkit_kit_shader_filter_mono() }, { value: "original", label: brandkit_kit_shader_filter_original() }]} value={filter} onvaluechange={(value) => filter = value} />
 			<Input aria-label="Search starting looks" placeholder="Search materials" bind:value={search} />
 			{@render Toggle({ label: "Keep palette when switching looks", checked: keepPalette, onChange: (value) => keepPalette = value })}
 			<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
@@ -297,7 +317,7 @@
 {/snippet}
 
 {#snippet layerGroup()}
-	<Segmented class="max-w-full" label="Edit layer" options={[{ value: "a", label: "Layer A" }, { value: "b", label: "Layer B" }]} value={activeLayer} onvaluechange={(value) => activeLayer = value as "a" | "b"} />
+	<TabStrip variant="segmented" driver="pressed" class="max-w-full" label="Edit layer" items={[{ value: "a", label: "Layer A" }, { value: "b", label: "Layer B" }]} value={activeLayer} onvaluechange={(value) => activeLayer = value as "a" | "b"} />
 	{@render choice("Material algorithm", String(recipe[activeLayer].mode), algorithms, (value) => updateLayer("mode", Number(value)))}
 	<p class="text-sm text-muted-foreground">{shaderAlgorithms[recipe[activeLayer].mode].note}</p>
 	{#if activeLayer === "b" && recipe.mix === 0}<p class="text-sm text-muted-foreground">Layer B is at 0%. Increase its amount to see it.</p>{/if}

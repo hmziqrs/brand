@@ -1,0 +1,27 @@
+---
+import { Button } from "#brand/starwind/button/index.ts";
+import { Container } from "@hmziqrs/brand-astro";
+import PageHero from "../../components/page/page-hero.astro";
+import BlockGroup from "../../components/blocks/block-group.astro";
+import { CATEGORIES } from "../../components/blocks/catalog.ts";
+import Site from "../../layouts/Site.astro";
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+---
+
+<Site title={category.title} description={`${category.title} blocks from the kit, with full-width previews.`}>
+  <PageHero title={category.title}>
+    <div class="w-fit">
+      <Button href="/blocks/">All blocks</Button>
+    </div>
+  </PageHero>
+  <div class="pb-24">
+    <Container size="wide">
+      <BlockGroup category={category} heading={false} />
+    </Container>
+  </div>
+</Site>

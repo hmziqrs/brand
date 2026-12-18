@@ -1,5 +1,11 @@
+import { isIslandOwned } from "./interactive.ts";
+
 export type PageCleanup = (next?: Document) => void;
 export type PageSetup = () => PageCleanup | void;
+
+export interface MountEachOptions {
+  skipIslands?: boolean;
+}
 
 const PERSIST = "data-astro-transition-persist";
 
@@ -62,8 +68,10 @@ function persists(el: Element, next: Document | undefined): boolean {
 export function mountEach<E extends Element = HTMLElement>(
   selector: string,
   mount: (el: E) => (() => void) | void,
+  options: MountEachOptions = {},
 ): () => void {
   const mounted = new Map<Element, (() => void) | void>();
+  const accepts = (el: Element): boolean => !options.skipIslands || !isIslandOwned(el);
 
   const unmount = (el: Element): void => {
     const done = mounted.get(el);
@@ -73,7 +81,7 @@ export function mountEach<E extends Element = HTMLElement>(
 
   const dispose = onPage(() => {
     for (const el of document.querySelectorAll<E>(selector)) {
-      if (!mounted.has(el)) settle(() => mounted.set(el, mount(el)));
+      if (!mounted.has(el) && accepts(el)) settle(() => mounted.set(el, mount(el)));
     }
     return (next) => {
       for (const el of Array.from(mounted.keys())) {

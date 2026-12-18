@@ -3,10 +3,11 @@ import "../styles/app.css";
 import BandArcs from "#brand/components/band-arcs.astro";
 import NavBar from "#brand/components/nav-bar.astro";
 import SiteFooter from "#brand/components/site-footer.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import Container from "#brand/blocks/site/container.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import "../lib/brand-site";
 import { ogImage } from "../lib/og-pages";
 
 interface Props {
@@ -37,7 +38,7 @@ const next = [
           <Container size="wide" class="relative">
             <SectionHead id="closing-title" title="Now make yours." titleClass="max-w-[14em] text-title font-medium text-balance" />
             <div class="mt-8 flex flex-wrap gap-3">
-              {next.map((n, i) => <ButtonLink href={n.href} size="lg" variant={i === 0 ? undefined : "outline"}>{n.label}</ButtonLink>)}
+              {next.map((n, i) => <Button href={n.href} size="lg" variant={i === 0 ? undefined : "outline"}>{n.label}</Button>)}
             </div>
           </Container>
         </section>

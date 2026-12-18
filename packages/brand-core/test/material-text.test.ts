@@ -67,6 +67,13 @@ describe("material text settings", () => {
     }
   });
 
+  it("aligns to the writing direction by default and accepts start, end and physical alignments", () => {
+    expect(materialTextDefaults.align).toBe("start");
+    for (const align of ["start", "end", "left", "center", "right"] as const)
+      expect(normalizeMaterialText({ align }).align).toBe(align);
+    expect(normalizeMaterialText({ align: "justify", size: 72 }).align).toBe("start");
+  });
+
   it("uses the factory shader layers and changes their actual framing and seed", () => {
     const preset = must(shaderLooks.find((item) => item.id === "carbon-twill"));
     const recipe = materialTextRecipe(normalizeMaterialText({ material: preset.id }));

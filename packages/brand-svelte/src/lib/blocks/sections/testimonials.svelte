@@ -52,7 +52,7 @@
 <section {...rest} data-slot="testimonials" aria-label={label} class={cn("flex min-w-0 flex-col gap-8", className)}>
 	{#if title}<SectionHead {title} {accent} {lede} layout="stack" />{/if}
 	{#if variant === "featured" && items[0]}<PullQuote variant="oxide" sign={signOf(items[0])}>{items[0].quote}</PullQuote>{/if}
-	<ul class={cn("flex flex-col", variant === "list" ? "divide-y" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3")}>
+	<ul class={cn("flex flex-col", variant === "list" ? "divide-y" : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3")}>
 		{#each restItems as item, ii (ii)}
 			<li class={variant === "list" ? "py-4 first:pt-0 last:pb-0" : ""}>
 				{#if variant === "list"}

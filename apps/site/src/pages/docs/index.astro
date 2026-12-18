@@ -1,0 +1,68 @@
+---
+import Bullets from "#brand/blocks/site/bullets.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import DocsLayout from "../../components/docs/docs-layout.astro";
+import { BRAND_GUIDE_TOPICS, docsPage } from "@hmziqrs/brand-roster/docs";
+
+const page = docsPage("index");
+if (!page) throw new Error("The docs introduction is missing from DOCS_GROUPS.");
+
+const sections = [
+  { id: "primitive-driver-recipe-block", label: "Primitive, driver, recipe, block" },
+  { id: "brand-guide", label: "Brand guide" },
+  { id: "install", label: "Install" },
+  { id: "for-agents", label: "For agents" },
+];
+const install = "bun add @hmziqrs/brand-core @hmziqrs/brand-astro\nbun add -d @hmziqrs/brand-check\nbunx hmziq-brand init";
+---
+
+<DocsLayout page={page} sections={sections}>
+  <Prose>
+    <p>The hmziq brand kit is a set of components for Svelte and Astro. Each component has a Svelte version and an Astro version that render the same HTML.</p>
+  </Prose>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="primitive-driver-recipe-block" title="Primitive, driver, recipe, block" size="md" />
+    <Bullets
+      items={[
+        "A primitive is one component with one job. Rail draws a vertical list of links.",
+        "A driver decides which item is current. Rail has a route driver for page trees, a scrollspy driver for the sections of a page, and a static driver where the parent sets the current item.",
+        "A recipe is a named composition of primitives. The docs sidebar is a Rail with groups and the route driver.",
+        "A block is a larger section or page built from primitives, such as a footer or the docs layout.",
+      ]}
+    />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="brand-guide" title="Brand guide" size="md" />
+    <Prose>
+      {
+        BRAND_GUIDE_TOPICS.map((topic) => (
+          <p>
+            <strong>{topic.title}.</strong> {topic.text}
+            {topic.link && (
+              <>
+                {" "}
+                <a href={topic.link.href} class="underline underline-offset-4">{topic.link.text}</a>.
+              </>
+            )}
+          </p>
+        ))
+      }
+    </Prose>
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="install" title="Install" size="md" />
+    <CodeBlock lang="bash" code={install} />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="for-agents" title="For agents" size="md" />
+    <Bullets
+      items={[
+        "Run bunx hmziq-brand find followed by the need, such as bunx hmziq-brand find sidebar, to get the primitive and driver for a need before you write UI.",
+        "/llms.txt lists every component family and links to its page. /llms-full.txt has every component page in one file.",
+        "/registry.json has the same data as JSON. Each component page is also served as Markdown at its path with .md added, such as /docs/components/rail.md.",
+      ]}
+    />
+  </section>
+</DocsLayout>

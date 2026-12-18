@@ -53,7 +53,7 @@ const cvLabel = labels?.cv ?? brandkit_kit_contact_cv();
 
   <Container size="wide" class="mt-24 md:mt-32">
     <section data-slot="fact-tiles">
-      <div class="mt-6 grid gap-4 md:grid-cols-3">
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         {
           data.facts.items.map((f) => (
             <StatTile value={f.value} label={f.label} tone={f.oxide ? "oxide" : "outline"} rings={f.oxide ? data.facts.seed : undefined} class="[&>p:first-of-type]:text-figure" />

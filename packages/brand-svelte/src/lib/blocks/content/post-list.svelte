@@ -10,7 +10,7 @@
 	import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import { artFor } from "@hmziqrs/brand-core/motion/line-art";
-	import EmptyNote from "$brand/blocks/site/empty-note.svelte";
+	import EmptyState from "$brand/blocks/site/empty-state.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
 	import PictureCard from "$brand/components/picture-card.svelte";
 	import NumberedHeading from "$brand/components/numbered-heading.svelte";
@@ -49,7 +49,7 @@
 	const itemHeading = $derived(as === "h1" ? "h2" : as);
 	const empty = $derived(emptyProp ?? labels?.empty ?? brandkit_kit_post_empty());
 	const readLabel = $derived(labels?.read ?? brandkit_kit_post_read());
-	const grid = $derived(columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3");
+	const grid = $derived(columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3");
 
 	let box = $state<HTMLElement>();
 	let active = $state<string>();
@@ -94,7 +94,7 @@
 			</div>
 		{/if}
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {:else if variant === "cards" && promote}
@@ -104,7 +104,7 @@
 				<PostCard {post} featured {tone} />
 			</div>
 		{/each}
-		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each posts as post, i (i)}
 				<div data-rest={i} hidden={i === 0} class="contents">
 					<PostCard {post} {tone} />
@@ -112,21 +112,21 @@
 			{/each}
 		</div>
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {:else if variant === "cards"}
 	<div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
 		{#if first}<PostCard post={first} featured {tone} />{/if}
 		{#if posts.length > 1}
-			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each posts.slice(1) as post, i (i)}
 					<PostCard {post} {tone} />
 				{/each}
 			</div>
 		{/if}
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {:else if variant === "rows"}
@@ -163,7 +163,7 @@
 			</div>
 		{/if}
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {:else}
@@ -194,7 +194,7 @@
 			</ul>
 		{/if}
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {/if}

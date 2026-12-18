@@ -1,4 +1,4 @@
-import type { AuthProvider, Crumb, RowActionItem } from "../data.ts";
+import type { AuthProvider, Crumb, FormResult, RowActionItem } from "../data.ts";
 import type { ThemeMode } from "../theme.ts";
 
 export type AppPageProps = {
@@ -189,21 +189,12 @@ export type SignUpFormProps = {
   labels?: Partial<SignUpFormLabels>;
 };
 
-export type SkeletonDetailsProps = {
-  rows?: number;
-};
-
-export type SkeletonStatsProps = {
-  count?: number;
-};
-
-export type SkeletonTableProps = {
+export type SkeletonProps = {
+  shape?: "text" | "table" | "stats" | "details" | "table-rows";
+  lines?: number;
   rows?: number;
   columns?: string[];
-};
-
-export type SkeletonTextProps = {
-  lines?: number;
+  count?: number;
 };
 
 export type SortableHeadProps = {
@@ -229,11 +220,6 @@ export type SortMenuProps = {
 
 export type StatGridProps = {
   columns?: 2 | 3 | 4;
-};
-
-export type TableSkeletonRowsProps = {
-  rows?: number;
-  columns: string[];
 };
 
 export type TableStateRowProps = {
@@ -415,6 +401,7 @@ export type StatCardProps = {
   label: string;
   value: string;
   hint?: string;
+  trend?: MetricTrendProps;
   href?: string;
   status?: "pending" | "error" | "success";
   retryHref?: string;
@@ -440,16 +427,6 @@ export type TablePaginationProps = {
   onPageSize?: (size: number) => void;
   pageSizes?: number[];
   navLabel?: string;
-};
-
-export type EmptyStateProps = {
-  art?: "icon" | "rings" | "none";
-  seed?: string;
-  title: string;
-  as?: "h2" | "h3" | "p";
-  lede?: string;
-  description?: string;
-  size?: "page" | "section" | "compact";
 };
 
 export type RowCheckboxProps = {
@@ -513,25 +490,6 @@ export type AppPageHeaderProps = {
   tabsLabel?: string;
 };
 
-export type PageTabsLabels = {
-  tabs: string;
-};
-
-export type PageTab = {
-  label: string;
-  href?: string;
-  onSelect?: () => void;
-  count?: number;
-  active?: boolean;
-};
-
-export type PageTabsProps = {
-  labels?: Partial<PageTabsLabels>;
-  tabs: PageTab[];
-  label?: string;
-  sticky?: boolean;
-};
-
 export type RowActionsProps = {
   label: string;
   items: RowActionItem[];
@@ -572,6 +530,7 @@ export type ConfirmActionProps = {
   cancelLabel?: string;
   tone?: "destructive" | "default";
   confirmText?: string;
+  onConfirm: () => Promise<FormResult>;
   successMessage?: string;
   open?: boolean;
   returnFocus?: boolean | string | HTMLElement;
@@ -583,7 +542,10 @@ export type ToasterLabels = {
 };
 
 export type ToasterProps = {
+  id?: string;
   labels?: Partial<ToasterLabels>;
+  position?: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "top-center" | "bottom-center";
+  dir?: "ltr" | "rtl" | "auto";
 };
 
 export type BulkActionBarLabels = {

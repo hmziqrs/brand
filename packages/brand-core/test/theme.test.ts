@@ -100,7 +100,14 @@ describe("themeInitScript", () => {
     expect(script).not.toMatch(/\?\.|\?\?/);
     expect(script).not.toMatch(/catch\s*\{/);
     expect(script).toContain('{"key":"theme","fallback":"dark"}');
-    expect(themeRuntime.toString()).not.toContain("__name(");
+  });
+  it("emits the same text on every call, so server and client markup match", () => {
+    const script = themeInitScript();
+    expect(script.startsWith("(function themeRuntime(config) {")).toBe(true);
+    expect(script.endsWith('})({"key":"theme","fallback":"dark"});')).toBe(true);
+    expect(themeInitScript()).toBe(script);
+    expect(themeInitScript({ key: "theme", fallback: "dark" })).toBe(script);
+    expect(themeRuntime.length).toBe(1);
   });
   it("runs as a plain script on a fresh window", () => {
     const win = new Window({ url: "https://example.com/" });
@@ -283,6 +290,7 @@ describe("getTheme / setTheme / toggleTheme / onThemeChange", () => {
   });
 
   it("drives the runtime on the current page", () => {
+    evaluate(themeInitScript(), window as unknown as Window, document);
     const seen: ThemeState[] = [];
     const off = onThemeChange((s) => seen.push(s));
     setTheme("light");

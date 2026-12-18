@@ -1,33 +1,27 @@
 import { tv } from "tailwind-variants";
 
 export const avatar = tv({
-  base: "text-foreground bg-muted relative inline-flex overflow-hidden rounded-full border-2",
+  base: "size-8 rounded-full after:rounded-full data-[size=lg]:size-10 data-[size=sm]:size-6 group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten",
   variants: {
     variant: {
-      default: "border-border",
-      primary: "border-primary",
-      secondary: "border-secondary",
-      info: "border-info",
-      success: "border-success",
-      warning: "border-warning",
-      error: "border-error",
-    },
-    size: {
-      sm: "h-8 w-8 text-xs",
-      md: "h-10 w-10 text-sm",
-      lg: "h-12 w-12 text-base",
+      default: "",
+      primary: "after:border-primary",
+      secondary: "after:border-secondary",
+      info: "after:border-info",
+      success: "after:border-success",
+      warning: "after:border-warning",
+      error: "after:border-error",
     },
   },
   defaultVariants: {
     variant: "default",
-    size: "md",
   },
 });
 
 export const avatarFallback = tv({
-  base: "absolute inset-0.5 flex items-center justify-center rounded-full font-medium",
+  base: "bg-muted text-muted-foreground rounded-full flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs",
 });
 
 export const avatarImage = tv({
-  base: "relative z-1 h-full w-full object-cover",
+  base: "rounded-full aspect-square size-full object-cover",
 });

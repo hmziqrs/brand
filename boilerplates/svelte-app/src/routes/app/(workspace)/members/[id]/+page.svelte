@@ -11,7 +11,6 @@
 	import AppPageHeader from '$brand/blocks/app/shell/app-page-header.svelte';
 	import DataState from '$brand/blocks/app/states/data-state.svelte';
 	import ErrorState from '$brand/blocks/app/states/error-state.svelte';
-	import SkeletonDetails from '$brand/blocks/app/states/skeleton-details.svelte';
 	import Tag from '$brand/components/tag.svelte';
 	import { Button } from '$brand/ui/button/index.js';
 	import { Input } from '$brand/ui/input/index.js';
@@ -151,10 +150,10 @@
 		<DataState status={load.status} loadingLabel="Loading member" class="mt-8 flex flex-col gap-8">
 			{#snippet loading()}
 				<DetailSection title="Profile">
-					<SkeletonDetails rows={4} />
+					<Skeleton shape="details" rows={4} />
 				</DetailSection>
 				<DetailSection title="Access">
-					<SkeletonDetails rows={4} />
+					<Skeleton shape="details" rows={4} />
 				</DetailSection>
 				<DetailSection tone="destructive" title="Remove from workspace">
 					<div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between" aria-hidden="true">

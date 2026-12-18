@@ -145,6 +145,5 @@ const text = {
   import { mountShaderMaterial, type ShaderMountLabels } from "@hmziqrs/brand-core/shaders/mount";
 
   mountEach<HTMLElement>("[data-slot='shader-material']", (root) =>
-    mountShaderMaterial(root, { labels: JSON.parse(root.dataset.labels ?? "{}") as ShaderMountLabels }),
-  );
+    mountShaderMaterial(root, { labels: JSON.parse(root.dataset.labels ?? "{}") as ShaderMountLabels }), { skipIslands: true });
 </script>

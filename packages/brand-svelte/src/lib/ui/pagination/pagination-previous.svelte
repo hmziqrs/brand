@@ -19,7 +19,7 @@
 	aria-label={labels?.previousPage ?? brandkit_kit_pagination_previous_page()}
 	class={cn(
 		buttonVariants({ variant: "ghost", size: "default" }),
-		"ps-2!",
+		"ps-2! text-foreground",
 		className
 	)}
 	{...restProps}

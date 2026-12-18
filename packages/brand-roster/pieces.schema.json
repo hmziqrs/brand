@@ -26,18 +26,13 @@
     "notYet": {
       "const": "not yet"
     },
-    "storyId": {
-      "description": "A Storybook story id: sanitized title, two dashes, sanitized story name (e.g. custom-rings--hero).",
-      "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9-]*--[a-z0-9][a-z0-9-]*$"
-    },
     "anchor": {
       "description": "The piece's anchor in the astro-app /kit gallery, without the piece- prefix.",
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
     "svelteFile": {
-      "description": "The piece's file under packages/brand-svelte/src/lib; a .stories.svelte file for pieces that are patterns.",
+      "description": "The piece's file under packages/brand-svelte/src/lib, or \"not yet\" for a pattern whose implementation is its docs demo.",
       "type": "string",
       "pattern": "^(blocks|components|docs|styles|templates|tweakers|ui)/[\\w/.-]+\\.svelte$"
     },
@@ -48,30 +43,85 @@
     },
     "piece": {
       "type": "object",
-      "required": ["name", "group", "svelte", "astro", "svelteFile", "svelteItem", "astroItem"],
+      "required": ["name", "group", "job", "visual", "role", "svelteFile", "astro", "svelteItem", "astroItem"],
       "additionalProperties": false,
       "allOf": [
         {
-          "if": { "properties": { "pending": { "const": "svelte" } }, "required": ["pending"] },
+          "if": {
+            "properties": {
+              "role": {
+                "const": "deprecated"
+              }
+            },
+            "required": ["role"]
+          },
+          "then": {
+            "required": ["replacedBy"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pending": {
+                "const": "svelte"
+              }
+            },
+            "required": ["pending"]
+          },
           "then": {
             "required": ["astroFile"],
             "properties": {
-              "svelte": { "$ref": "#/$defs/notYet" },
-              "svelteFile": { "$ref": "#/$defs/notYet" },
-              "svelteItem": { "$ref": "#/$defs/notYet" },
-              "astroFile": { "$ref": "#/$defs/astroFile" }
+              "svelteFile": {
+                "$ref": "#/$defs/notYet"
+              },
+              "svelteItem": {
+                "$ref": "#/$defs/notYet"
+              },
+              "astroFile": {
+                "$ref": "#/$defs/astroFile"
+              }
             }
           }
         },
         {
-          "if": { "properties": { "pending": { "const": "astro" } }, "required": ["pending"] },
+          "if": {
+            "properties": {
+              "pending": {
+                "const": "astro"
+              }
+            },
+            "required": ["pending"]
+          },
           "then": {
             "properties": {
-              "astro": { "$ref": "#/$defs/notYet" },
-              "astroFile": { "$ref": "#/$defs/notYet" },
-              "astroItem": { "$ref": "#/$defs/notYet" },
-              "svelteFile": { "$ref": "#/$defs/svelteFile" }
+              "astro": {
+                "$ref": "#/$defs/notYet"
+              },
+              "astroFile": {
+                "$ref": "#/$defs/notYet"
+              },
+              "astroItem": {
+                "$ref": "#/$defs/notYet"
+              },
+              "svelteFile": {
+                "$ref": "#/$defs/svelteFile"
+              }
             }
+          }
+        },
+        {
+          "if": {
+            "required": ["role"],
+            "properties": {
+              "role": {
+                "not": {
+                  "const": "internal"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": ["docs"]
           }
         }
       ],
@@ -85,33 +135,242 @@
           "description": "Which plan owns the piece.",
           "enum": ["brand", "site", "content", "app"]
         },
-        "svelte": {
-          "description": "The story id that shows the piece in the Svelte kit's Storybook, or null when it has no story of its own.",
-          "anyOf": [{ "$ref": "#/$defs/storyId" }, { "type": "null" }, { "$ref": "#/$defs/notYet" }]
+        "job": {
+          "description": "The area/task-name value places the piece in a gallery and groups it with alternatives. Pieces sharing a job each carry sharedJobReason.",
+          "enum": [
+            "app/account-menu",
+            "app/analytics",
+            "app/app-shell",
+            "app/auth-layout",
+            "app/auth-step",
+            "app/boot-script",
+            "app/chat-attachment",
+            "app/chat-message",
+            "app/chat-scroll",
+            "app/chat-status-line",
+            "app/data-chart",
+            "app/data-table",
+            "app/dev-audit",
+            "app/form-footer",
+            "app/guided-questions",
+            "app/metric",
+            "app/oauth-buttons",
+            "app/record-details",
+            "app/row-selection",
+            "app/settings-card",
+            "app/settings-section",
+            "app/table-part",
+            "app/visual-tweaker",
+            "code/code-sample",
+            "code/copy-action",
+            "code/copy-bar",
+            "code/inline-code",
+            "code/install-commands",
+            "code/key-hint",
+            "code/shell-command",
+            "code/terminal",
+            "content/about-page",
+            "content/brand-guide",
+            "content/bullet-list",
+            "content/changelog-page",
+            "content/comments",
+            "content/contact-channels",
+            "content/contact-page",
+            "content/cv-page",
+            "content/disclosure",
+            "content/docs-page",
+            "content/faq",
+            "content/get-the-app",
+            "content/heading-number",
+            "content/legal-page",
+            "content/not-found",
+            "content/page-metadata",
+            "content/post-article",
+            "content/post-index",
+            "content/post-meta",
+            "content/post-teaser",
+            "content/preset-gallery",
+            "content/project-detail",
+            "content/project-index",
+            "content/provider-page",
+            "content/pull-quote",
+            "content/release-entry",
+            "content/release-figure",
+            "content/rendered-body",
+            "content/share",
+            "content/summary-callout",
+            "content/themed-image",
+            "content/third-party-logo",
+            "content/timeline",
+            "content/token-reference",
+            "content/topic-shelves",
+            "feedback/async-state",
+            "feedback/confirm",
+            "feedback/cookie-consent",
+            "feedback/empty-state",
+            "feedback/inline-notice",
+            "feedback/load-error",
+            "feedback/loading-placeholder",
+            "feedback/notification-inbox",
+            "feedback/outcome-panel",
+            "feedback/page-feedback",
+            "feedback/progress",
+            "feedback/site-banner",
+            "feedback/status-indicator",
+            "feedback/toast",
+            "inputs/binary-toggle",
+            "inputs/bot-check",
+            "inputs/button",
+            "inputs/button-group",
+            "inputs/card-picker",
+            "inputs/contact-form",
+            "inputs/date-pick",
+            "inputs/email-signup",
+            "inputs/file-upload",
+            "inputs/filter-chips",
+            "inputs/filter-toolbar",
+            "inputs/form-validation",
+            "inputs/labeled-field",
+            "inputs/one-time-code",
+            "inputs/pick-one",
+            "inputs/range",
+            "inputs/search-field",
+            "inputs/sort-menu",
+            "inputs/text-field",
+            "inputs/theme-toggle",
+            "navigation/action-menu",
+            "navigation/app-sidebar",
+            "navigation/breadcrumb",
+            "navigation/docs-menu",
+            "navigation/locale-switch",
+            "navigation/page-numbers",
+            "navigation/prev-next",
+            "navigation/search-dialog",
+            "navigation/section-rail",
+            "navigation/site-header",
+            "navigation/tab-strip",
+            "navigation/top-menu",
+            "sections/call-to-action",
+            "sections/collection-section",
+            "sections/display-name",
+            "sections/display-title",
+            "sections/donation-panel",
+            "sections/footer-part",
+            "sections/hero",
+            "sections/hero-part",
+            "sections/logo",
+            "sections/page-intro",
+            "sections/page-template",
+            "sections/pricing-plans",
+            "sections/process-steps",
+            "sections/release-demo",
+            "sections/section-heading",
+            "sections/section-wrapper",
+            "sections/services-page",
+            "sections/site-footer",
+            "sections/site-layout",
+            "sections/testimonials",
+            "sections/value-cards",
+            "surfaces/anchored-popup",
+            "surfaces/avatar",
+            "surfaces/backdrop-field",
+            "surfaces/book-cover",
+            "surfaces/brand-art",
+            "surfaces/content-card",
+            "surfaces/device-mock",
+            "surfaces/divider",
+            "surfaces/entity-card",
+            "surfaces/glass-panel",
+            "surfaces/horizontal-scroller",
+            "surfaces/icon-tile",
+            "surfaces/label-tag",
+            "surfaces/list-row",
+            "surfaces/live-render",
+            "surfaces/marker-dot",
+            "surfaces/material-swatch",
+            "surfaces/media-frame",
+            "surfaces/modal-overlay",
+            "surfaces/resizable-panes",
+            "surfaces/rolling-figure",
+            "surfaces/scene-card",
+            "surfaces/scroll-region",
+            "surfaces/stat-figure",
+            "surfaces/tile-grid",
+            "surfaces/width-container",
+            "surfaces/window-frame"
+          ]
+        },
+        "visual": {
+          "description": "One line describing the appearance or observable effect of the piece.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^\\S(?:[^\\r\\n\\u2028\\u2029]*\\S)?$"
+        },
+        "sharedJobReason": {
+          "description": "Why this piece stays separate from the others with the same job, or the next consolidation step.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[^\\r\\n\\u2028\\u2029]*\\S)?$"
         },
         "astro": {
           "description": "The piece's anchor in the astro-app /kit gallery.",
-          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "svelteFile": {
           "description": "The piece's file in the Svelte kit, or \"not yet\" while its plan is still in progress (the piece doesn't exist at all yet).",
-          "anyOf": [{ "$ref": "#/$defs/svelteFile" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/svelteFile"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "svelteItem": {
           "description": "The piece's registry item name in the Svelte registry.",
-          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "astroItem": {
           "description": "The piece's registry item name in the Astro registry.",
-          "anyOf": [{ "$ref": "#/$defs/anchor" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "pending": {
-          "description": "The kit this piece doesn't exist in yet. check:parity and registry:generate skip that kit's side and count it. A piece pending in Svelte sets astroFile and lists \"not yet\" for every Svelte field.",
+          "description": "The kit this piece doesn't exist in yet. check:parity and registry:generate skip that kit's side and count it. A piece pending in Svelte sets astroFile and lists \"not yet\" for svelteFile and svelteItem.",
           "enum": ["svelte", "astro"]
         },
         "astroFile": {
           "description": "The piece's file in the Astro kit, when it isn't svelteFile with .astro for .svelte.",
-          "anyOf": [{ "$ref": "#/$defs/astroFile" }, { "$ref": "#/$defs/notYet" }]
+          "anyOf": [
+            {
+              "$ref": "#/$defs/astroFile"
+            },
+            {
+              "$ref": "#/$defs/notYet"
+            }
+          ]
         },
         "decision": {
           "description": "Why this piece stays in one kit on purpose.",
@@ -119,13 +378,46 @@
           "minLength": 1
         },
         "pattern": {
-          "description": "A story-only pattern: svelteFile is a .stories.svelte file and there is no component.",
+          "description": "A demo-only pattern: svelteFile is \"not yet\" and the docs demo under apps/site/src/demos is its implementation.",
           "const": true
         },
         "props": {
           "description": "The shared props type in @hmziqrs/brand-core/props both twins use. Required for every piece in both kits except stock ui (ui/ with starwind/).",
           "type": "string",
           "pattern": "^[A-Z][A-Za-z0-9]*Props$"
+        },
+        "role": {
+          "description": "Which kind of entry the piece is: a primitive, a part of one, a recipe, a block, a template, internal, or deprecated. Every piece has one.",
+          "enum": ["primitive", "part", "recipe", "block", "template", "internal", "deprecated"]
+        },
+        "family": {
+          "description": "The family of kit pieces the piece belongs to; one of the ids in families.json.",
+          "enum": [
+            "card",
+            "chip",
+            "copy-row",
+            "empty-state",
+            "footer",
+            "icon",
+            "logo",
+            "notice",
+            "rail",
+            "reading-shell",
+            "skeleton",
+            "tab-strip",
+            "tag",
+            "timeline"
+          ]
+        },
+        "docs": {
+          "description": "The docs page or block section that explains the piece, such as /docs/components/rail/#scrollspy. Required unless role is internal.",
+          "type": "string",
+          "pattern": "^/(docs|blocks)/[a-z0-9/-]*(#[a-z0-9-]+)?$"
+        },
+        "replacedBy": {
+          "description": "The piece or usage that replaces a deprecated piece, such as Rail driver=scrollspy.",
+          "type": "string",
+          "minLength": 1
         }
       }
     }

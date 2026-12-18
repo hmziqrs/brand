@@ -241,3 +241,49 @@ export function classes(
   for (const list of classLists(text)) scanClassList(ctx, list);
   return ctx.found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0));
 }
+
+const roundedClass = /^rounded(?:-(?!none$)[\w-]+)?$/;
+const neutralFill = /^bg-(?:(?:muted|secondary)(?:\/\d+)?|foreground\/\d+)$/;
+const paddingClass = /^p[xytrblse]?-/;
+const cardOwners = new Set(["Card", "Glass", "OutlineCard"]);
+const greyMessage =
+  "ad-hoc card fill: a rounded neutral surface with padding; compose Card, Glass or OutlineCard instead";
+
+function ownerOf(text: string, at: number): string | undefined {
+  const open = text.lastIndexOf("<", at);
+  if (open < 0 || text.slice(open, at).includes(">")) return undefined;
+  return /^<([A-Za-z][\w.]*)/.exec(text.slice(open, open + 80))?.[1];
+}
+
+function greyGroups(text: string): string[] {
+  const quoted = [...text.matchAll(/'([^']*)'|`([^`]*)`|"([^"]*)"/g)].map((m) => m[1] ?? m[2] ?? m[3] ?? "");
+  return [text.replace(/\{[^}]*\}/g, " "), ...quoted];
+}
+
+function isCardFill(group: string): boolean {
+  const words = group.split(/\s+/).filter((word) => word !== "");
+  const bare = words.map((word) => (word.split(":").at(-1) ?? word).replace(/^!/, ""));
+  const has = (pattern: RegExp, list: readonly string[]) => list.some((word) => pattern.test(word));
+  const fill = words.map((word) => word.replace(/^!/, ""));
+  return has(roundedClass, bare) && has(neutralFill, fill) && has(paddingClass, bare);
+}
+
+function greyHits(file: string, source: string, text: string, part: { at: number; text: string }): Finding[] {
+  const owner = ownerOf(text, part.at);
+  if (owner !== undefined && cardOwners.has(owner)) return [];
+  return greyGroups(part.text)
+    .filter(isCardFill)
+    .map((group) => ({
+      rule: "grey-surface" as const,
+      file,
+      line: lineAt(source, part.at),
+      message: greyMessage,
+      snippet: group.trim().replace(/\s+/g, " ").slice(0, 120),
+    }));
+}
+
+export function greySurface(file: string, source: string): Finding[] {
+  if (/(?:^|\/)ui\//.test(file)) return [];
+  const text = blankComments(file, source);
+  return classLists(text).flatMap((list) => list.parts.flatMap((part) => greyHits(file, source, text, part)));
+}

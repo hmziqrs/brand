@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
 	import { brandkit_app_collection_toolbar_search } from "$paraglide/messages/brandkit_app_collection_toolbar_search.js";
 	import { brandkit_app_collection_toolbar_clear_search } from "$paraglide/messages/brandkit_app_collection_toolbar_clear_search.js";
 	import { brandkit_app_collection_toolbar_updating } from "$paraglide/messages/brandkit_app_collection_toolbar_updating.js";
@@ -70,11 +71,12 @@
 		}
 	}
 
+	let rootRef = $state<HTMLElement | null>(null);
 	function onWindowKeydown(event: KeyboardEvent) {
 		if (!hotkey || !search || event.key !== "/" || event.defaultPrevented) return;
 		const target = event.target as HTMLElement | null;
 		if (target?.isContentEditable || (target && /^(input|textarea|select)$/i.test(target.tagName))) return;
-		event.preventDefault();
+		if (!claimHotkey(event, rootRef)) return;
 		inputRef?.focus();
 	}
 	const ui = $derived({
@@ -87,7 +89,7 @@
 
 <svelte:window onkeydown={onWindowKeydown} />
 
-<div data-slot="collection-toolbar" class={cn(className)} {...rest}>
+<div bind:this={rootRef} data-slot="collection-toolbar" class={cn(className)} {...rest}>
 	{#if selection}
 		{@render selection()}
 	{:else}

@@ -2,10 +2,10 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { ReleaseHeadProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/brand-utils.js";
-	import { dateTime } from "@hmziqrs/brand-core/changelog";
+	import { dateTime, KIND_TONE } from "@hmziqrs/brand-core/changelog";
 	import { formatDate } from "@hmziqrs/brand-core/i18n/format";
 	import { brandLocale } from "$brand/i18n.js";
-	import KindTag from "./kind-tag.svelte";
+	import Tag from "$brand/components/tag.svelte";
 	import type { Release } from "./types.js";
 
 	let {
@@ -27,7 +27,9 @@
 	<span class="text-sm text-muted-foreground">{#if longDate}<bdi><time datetime={dateTime(release.date)}>{formatDate(release.date, locale)}</time></bdi>{:else}{release.date}{/if}</span>
 	<span class="inline-flex flex-wrap gap-2">
 		{#each release.groups as [kind, items] (kind)}
-			<KindTag {kind} count={items.length} />
+			<span data-head-kind={kind} class="contents">
+				<Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}{` ${items.length}`}</Tag>
+			</span>
 		{/each}
 	</span>
 </div>

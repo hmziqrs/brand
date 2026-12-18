@@ -1,2 +1,5 @@
 @import "tailwindcss";
 @import "#brand/styles/index.css";
+@import "@hmziqrs/brand-svelte/styles/variants.css";
+@source "../../node_modules/@hmziqrs/brand-svelte/dist";
+@source "../../../../packages/brand-svelte/src/lib/templates";

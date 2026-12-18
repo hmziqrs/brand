@@ -4,10 +4,10 @@ import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { brandkit_kit_install_package_manager } from "$paraglide/messages/brandkit_kit_install_package_manager.js";
 import { brandkit_kit_install_version } from "$paraglide/messages/brandkit_kit_install_version.js";
-import Segmented from "#brand/components/segmented.astro";
-import CommandBar from "#brand/components/command-bar.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
+import CopyRow from "#brand/components/copy-row.astro";
 import Tag from "#brand/components/tag.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import Checks from "./checks.astro";
 
 type Props = Root<"div", InstallBlockProps>;
@@ -21,19 +21,19 @@ const [first] = commands;
 
 <div {...rest} data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-4", className)}>
   <div class="flex flex-wrap items-center gap-3">
-    <Segmented label={packageManager} value={first[0]} options={commands.map(([manager]) => ({ value: manager, label: manager }))} />
+    <TabStrip variant="segmented" driver="pressed" label={packageManager} value={first[0]} items={commands.map(([manager]) => ({ value: manager, label: manager }))} />
     {versionText && <Tag tone="brand">{versionText}</Tag>}
     {docs && (
-      <ButtonLink href={docs.href} variant="ghost" size="sm" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label}</ButtonLink>
+      <Button href={docs.href} variant="ghost" size="sm" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label}</Button>
     )}
   </div>
   <div data-install-command class="contents">
-    <CommandBar command={first[1]} />
+    <CopyRow value={first[1]} kind="command" size="card" copy="label" />
   </div>
   {
     commands.map(([manager, command]) => (
       <template data-install-template={manager}>
-        <CommandBar command={command} />
+        <CopyRow value={command} kind="command" size="card" copy="label" />
       </template>
     ))
   }
@@ -42,6 +42,7 @@ const [first] = commands;
 
 <script>
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { TAB_STRIP_CHANGE_EVENT } from "@hmziqrs/brand-core/tab-strip";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='install-block']", (root) => {
@@ -56,14 +57,14 @@ const [first] = commands;
     };
     const onCopied = (event: Event) => {
       const command = (event as CustomEvent<{ text: string }>).detail.text;
-      const manager = root.querySelector<HTMLElement>("[data-slot='segmented']")?.dataset.value ?? "";
+      const manager = root.querySelector<HTMLElement>("[data-slot='tab-strip']")?.dataset.value ?? "";
       root.dispatchEvent(new CustomEvent(BRAND_EVENTS.InstallBlock.event, { bubbles: true, detail: { command, manager } }));
     };
-    root.addEventListener("segmented-change", onChange);
+    root.addEventListener(TAB_STRIP_CHANGE_EVENT, onChange);
     root.addEventListener(BRAND_EVENTS.CopyButton.event, onCopied);
     return () => {
-      root.removeEventListener("segmented-change", onChange);
+      root.removeEventListener(TAB_STRIP_CHANGE_EVENT, onChange);
       root.removeEventListener(BRAND_EVENTS.CopyButton.event, onCopied);
     };
-  });
+  }, { skipIslands: true });
 </script>

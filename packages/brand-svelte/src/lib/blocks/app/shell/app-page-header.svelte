@@ -3,7 +3,7 @@
 	import { brandkit_app_page_header_breadcrumb } from "$paraglide/messages/brandkit_app_page_header_breadcrumb.js";
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
-	import PageTabs from "./page-tabs.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import { cn } from "$brand/brand-utils.js";
 	import { isActive } from "@hmziqrs/brand-core/app/nav";
 	import type { AppPageHeaderProps } from "@hmziqrs/brand-core/props";
@@ -93,10 +93,12 @@
 	</div>
 
 	{#if tabs?.length}
-		<PageTabs
-			tabs={tabs.map((tab) => ({ ...tab, active: currentPath ? isActive(tab.href, currentPath) : false }))}
-			label={tabsLabel}
-			labels={{ tabs: text.tabs }}
+		<TabStrip
+			variant="line"
+			driver="route"
+			label={tabsLabel ?? text.tabs}
+			items={tabs.map((tab) => ({ value: tab.href, label: tab.label, href: tab.href, count: tab.count }))}
+			value={tabs.find((tab) => (currentPath ? isActive(tab.href, currentPath) : false))?.href}
 		/>
 	{/if}
 </header>

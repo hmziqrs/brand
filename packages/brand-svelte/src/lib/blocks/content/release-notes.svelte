@@ -5,11 +5,11 @@
 	import { brandkit_kit_changelog_show_all } from "$paraglide/messages/brandkit_kit_changelog_show_all.js";
 	import ChevronDown from "@lucide/svelte/icons/chevron-down";
 	import ChevronUp from "@lucide/svelte/icons/chevron-up";
-	import { changeCount, changeSegments, itemText, releaseSummary, spotFor, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
+	import { changeCount, changeSegments, itemText, KIND_TONE, releaseSummary, spotFor, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
 	import { cn } from "$brand/brand-utils.js";
 	import InlineCode from "$brand/components/inline-code.svelte";
-	import KindTag from "./kind-tag.svelte";
-	import { nextCodeId } from "$brand/components/code-id.js";
+	import Tag from "$brand/components/tag.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import type { ChangeItem } from "./types.js";
 	import type { ReleaseNotesProps } from "@hmziqrs/brand-core/props";
 
@@ -34,11 +34,10 @@
 	const hideLabel = $derived(labels?.hide ?? brandkit_kit_changelog_hide());
 	const showAll = (n: number) => (labels?.showAll ? labels.showAll(n) : brandkit_kit_changelog_show_all({ count: n }));
 
-	let tab = $state(0);
-	const id = nextCodeId();
 	const short = $derived(releaseSummary(release));
 	const partOf = (kind: string, item: ChangeItem) => spotFor(spots, full ?? release, kind, item);
 	const summary = $derived(variant === "summary");
+	const kindItems = $derived(release.groups.map(([kind], i) => ({ value: String(i), label: kind })));
 </script>
 
 {#snippet words(segments: ChangeSegment[])}{#each segments as s, i (i)}{#if s.kind === "code"}<InlineCode>{s.value}</InlineCode>{:else if s.kind === "bold"}<strong class="font-semibold text-foreground">{@render words(s.inner ?? [])}</strong>{:else if s.kind === "link"}<a href={s.href} target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-brand-ink/60 decoration-1 underline-offset-4 hover:decoration-brand-ink">{s.value}</a>{:else}{s.value}{/if}{/each}{/snippet}
@@ -70,7 +69,7 @@
 	{#each release.groups as [kind, items] (kind)}
 		<div data-group={kind} class="grid items-start gap-x-4 gap-y-2 group-data-[variant=summary]/notes:mt-4 md:grid-cols-[6rem_minmax(0,1fr)]">
 			<span class="pt-1">
-				<KindTag {kind} />
+				<Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
 			</span>
 			<ul class="flex max-w-[46rem] min-w-0 flex-col gap-2">
 				{#each items as item, i (i)}{@render change(kind, item)}{/each}
@@ -107,7 +106,7 @@
 				<li class="relative grid items-start gap-x-3 gap-y-1 ps-4 text-sm [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
 					<i aria-hidden="true" class={cn(dots, "border-muted-foreground")}></i>
 					<span class="justify-self-start">
-						<KindTag {kind} />
+						<Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
 					</span>
 					<span class="min-w-0">{@render body(item)}</span>
 				</li>
@@ -118,7 +117,7 @@
 	<div {...rest} data-slot="release-notes" data-variant={variant} class={cn("mt-4 grid items-start gap-6 md:grid-cols-3", className)}>
 		{#each release.groups as [kind, items] (kind)}
 			<div class="flex flex-col gap-3 border-t pt-4">
-				<KindTag {kind} count={items.length} />
+				<Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}{` ${items.length}`}</Tag>
 				<ul class="flex flex-col gap-2">
 					{#each items as item, i (i)}{@render change(kind, item)}{/each}
 				</ul>
@@ -127,27 +126,16 @@
 	</div>
 {:else}
 	<div {...rest} data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-card border", className)}>
-		<div role="tablist" aria-label={kindsLabel} class="-ms-2 flex h-10 items-center gap-1 border-b pe-2 ps-4">
-			{#each release.groups as [kind], i (kind)}
-				<button
-					type="button"
-					role="tab"
-					id={`${id}-tab-${i}`}
-					aria-selected={i === tab}
-					aria-controls={`${id}-panel-${i}`}
-					onclick={() => (tab = i)}
-					class="h-7 rounded-card-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
-				>
-					{kind}
-				</button>
-			{/each}
-		</div>
-		{#each release.groups as [kind, items], i (i)}
-			<div id={`${id}-panel-${i}`} role="tabpanel" aria-labelledby={`${id}-tab-${i}`} hidden={i !== tab}>
-				<ul class="flex flex-col gap-2 px-6 py-4">
-					{#each items as item, k (k)}{@render change(kind, item)}{/each}
-				</ul>
-			</div>
-		{/each}
+		<TabStrip variant="segmented" driver="panel" label={kindsLabel} items={kindItems} value="0" class="items-start gap-0 p-2">
+			{#snippet panel(item)}
+				{#each release.groups as [kind, items], i (kind)}
+					{#if String(i) === item.value}
+						<ul class="flex flex-col gap-2 px-6 py-4">
+							{#each items as entry, k (k)}{@render change(kind, entry)}{/each}
+						</ul>
+					{/if}
+				{/each}
+			{/snippet}
+		</TabStrip>
 	</div>
 {/if}

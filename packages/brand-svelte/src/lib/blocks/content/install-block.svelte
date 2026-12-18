@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$brand/brand-utils.js";
-	import Segmented from "$brand/components/segmented.svelte";
-	import CommandBar from "$brand/components/command-bar.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
+	import CopyRow from "$brand/components/copy-row.svelte";
 	import Tag from "$brand/components/tag.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import Checks from "./checks.svelte";
 	import { brandkit_kit_install_package_manager } from "$paraglide/messages/brandkit_kit_install_package_manager.js";
 	import { brandkit_kit_install_version } from "$paraglide/messages/brandkit_kit_install_version.js";
@@ -29,15 +29,17 @@
 
 <div {...rest} data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-4", className)}>
 	<div class="flex flex-wrap items-center gap-3">
-		<Segmented
+		<TabStrip
+			variant="segmented"
+			driver="pressed"
 			label={packageManager}
 			value={current[0]}
 			onvaluechange={(v) => (pm = v)}
-			options={commands.map(([manager]) => ({ value: manager, label: manager }))}
+			items={commands.map(([manager]) => ({ value: manager, label: manager }))}
 		/>
 		{#if versionText}<Tag tone="brand">{versionText}</Tag>{/if}
-		{#if docs}<ButtonLink href={docs.href} variant="ghost" size="sm" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label}</ButtonLink>{/if}
+		{#if docs}<Button href={docs.href} variant="ghost" size="sm" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label}</Button>{/if}
 	</div>
-	<CommandBar command={current[1]} oncopied={() => oncopy?.({ command: current[1], manager: current[0] })} />
+	<CopyRow value={current[1]} kind="command" size="card" copy="label" oncopied={() => oncopy?.({ command: current[1], manager: current[0] })} />
 	<Checks {items} />
 </div>

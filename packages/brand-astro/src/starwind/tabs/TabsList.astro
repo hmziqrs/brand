@@ -6,15 +6,17 @@ import { tabsList } from "./variants";
 type Props = HTMLAttributes<"div"> & {
   activateOnFocus?: boolean;
   loopFocus?: boolean;
+  variant?: "default" | "line";
 };
 
-const { activateOnFocus, loopFocus, class: className, ...rest } = Astro.props;
+const { activateOnFocus, loopFocus, variant = "default", class: className, ...rest } = Astro.props;
 ---
 
 <TabsPrimitive.List
-  class={tabsList({ class: className })}
+  class={tabsList({ variant, class: className })}
   activateOnFocus={activateOnFocus}
   loopFocus={loopFocus}
+  data-variant={variant}
   {...rest}
   data-slot="tabs-list"
 >

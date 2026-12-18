@@ -4,16 +4,27 @@
   "version": "0.0.0",
   "type": "module",
   "description": "The roster of every kit piece (pieces.json), its schema and the shared markup fixtures. Read by the gates, the registry generator, the website and the starters' check:visual harness. Never published.",
+  "scripts": {
+    "test": "bun test"
+  },
   "exports": {
     "./pieces.json": "./pieces.json",
     "./pieces.schema.json": "./pieces.schema.json",
+    "./families.json": "./families.json",
+    "./families.schema.json": "./families.schema.json",
     "./markup-fixtures.json": "./markup-fixtures.json",
-    "./markup-functions": "./markup-functions.ts"
+    "./markup-functions": "./markup-functions.ts",
+    "./docs": "./docs.ts",
+    "./registry.json": "./registry.json"
   },
   "files": [
     "pieces.json",
     "pieces.schema.json",
+    "families.json",
+    "families.schema.json",
     "markup-fixtures.json",
-    "markup-functions.ts"
+    "markup-functions.ts",
+    "docs.ts",
+    "registry.json"
   ]
 }

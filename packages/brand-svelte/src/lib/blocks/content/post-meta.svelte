@@ -38,10 +38,9 @@
 	{#if topic}<Tag tone={topicTone} {href}>{site.topicLabel(topic)}</Tag>{/if}
 	<span>
 		<bdi><time datetime={date.iso}>{date.text}</time></bdi>
-		{#if reading}{` · ${reading}`}{/if}
+		{#if reading}{` · `}<bdi>{reading}</bdi>{/if}
 		{#if updated}
-			{` · ${updatedLabel} `}
-			<bdi><time datetime={updated.iso}>{updated.text}</time></bdi>
+			{` · `}<bdi class="whitespace-nowrap">{updatedLabel} <time datetime={updated.iso}>{updated.text}</time></bdi>
 		{/if}
 	</span>
 </p>

@@ -2,7 +2,8 @@
 import InputPrimitive from "@starwind-ui/astro/input";
 import type { HTMLAttributes } from "astro/types";
 import type { VariantProps } from "tailwind-variants";
-import { input } from "./variants";
+import { cn } from "#brand/brand-utils.ts";
+import { input, inputFile } from "./variants";
 
 interface Props
   extends Omit<HTMLAttributes<"input">, "children" | "defaultValue" | "size" | "value">, VariantProps<typeof input> {
@@ -11,9 +12,10 @@ interface Props
 }
 
 const {
-  size,
+  size = "default",
   defaultValue,
   disabled = false,
+  type,
   value,
   "data-slot": dataSlot = "input",
   class: className,
@@ -22,10 +24,12 @@ const {
 ---
 
 <InputPrimitive.Root
-  class={input({ size, class: className })}
+  class={input({ size, class: cn(type === "file" ? inputFile : undefined, className) })}
   defaultValue={defaultValue}
   disabled={disabled}
+  type={type}
   value={value}
+  data-size={size}
   data-slot={dataSlot}
   {...rest}
 />

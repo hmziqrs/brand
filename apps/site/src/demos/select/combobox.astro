@@ -1,0 +1,23 @@
+---
+import Combobox from "#brand/starwind/combobox/Combobox.astro";
+
+const timeZones = [
+  { value: "utc", label: "UTC" },
+  { value: "london", label: "London" },
+  { value: "berlin", label: "Berlin" },
+  { value: "new-york", label: "New York" },
+  { value: "los-angeles", label: "Los Angeles" },
+  { value: "tokyo", label: "Tokyo" },
+];
+---
+
+<div class="w-72 max-w-full min-w-0">
+  <Combobox
+    label="Time zone"
+    options={timeZones}
+    value="london"
+    placeholder="Pick a time zone"
+    searchPlaceholder="Search time zones"
+    empty="No time zone found"
+  />
+</div>

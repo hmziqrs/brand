@@ -22,5 +22,5 @@ const { name, block = 6, animate = false, hover = false, class: className, ...re
     const canvas = root.querySelector("canvas");
     if (!canvas) return;
     return mountDitherName(root, canvas, { ...JSON.parse(root.dataset.options ?? "{}"), onHeight: (h: number) => (root.style.height = `${h}px`) });
-  });
+  }, { skipIslands: true });
 </script>

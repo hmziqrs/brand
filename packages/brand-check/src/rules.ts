@@ -10,6 +10,9 @@ export const sourceRules: readonly SourceRule[] = [
   "scale-names",
   "radius-nesting",
   "classes",
+  "primitive-copy",
+  "wrapper",
+  "grey-surface",
   "comments",
   "suppressions",
   "literal-text",
@@ -27,6 +30,8 @@ export const optInRules: readonly SourceRule[] = [
   "intl",
   "messages",
   "locale-links",
+  "wrapper",
+  "grey-surface",
 ];
 export const htmlRules: readonly HtmlRule[] = ["above-h1", "labels", "footer-form", "duplicate-lede"];
 export const allRules = [
@@ -38,6 +43,9 @@ export const allRules = [
   "scale-names",
   "radius-nesting",
   "classes",
+  "primitive-copy",
+  "wrapper",
+  "grey-surface",
   "comments",
   "suppressions",
   "literal-text",

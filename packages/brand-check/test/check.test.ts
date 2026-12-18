@@ -240,6 +240,15 @@ describe("checkHtml", () => {
     expect(await checkHtml(join(dir, "html/ok"))).toEqual([]);
   });
 
+  test("above-h1 ignores complementary landmarks but reports a kicker", async () => {
+    write("html/aside/index.html", page("<aside><button>Pages</button></aside><h1>T</h1>"));
+    write("html/kicker/index.html", page("<p>Kicker</p><h1>T</h1>"));
+    expect(await checkHtml(join(dir, "html/aside"), { rules: ["above-h1"] })).toEqual([]);
+    expect((await checkHtml(join(dir, "html/kicker"), { rules: ["above-h1"] })).map((f) => f.snippet)).toEqual([
+      "Kicker",
+    ]);
+  });
+
   test("finds pages under a gitignored dist root", async () => {
     const root = join(dir, "html-git");
     write("html-git/.gitignore", "dist/\n");

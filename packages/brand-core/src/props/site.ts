@@ -49,16 +49,6 @@ export type OutlineCardProps = {
   href?: string;
 };
 
-export type LinkBarLabels = {
-  copy: string;
-};
-
-export type LinkBarProps = {
-  url: string;
-  label?: string;
-  labels?: Partial<LinkBarLabels>;
-};
-
 export type PricingCompareLabels = {
   onlyDifferences: string;
   plan: string;
@@ -86,6 +76,22 @@ export type SummaryBoxProps = {
 
 export type ButtonLinkProps = {
   href: string;
+  variant?:
+    | "default"
+    | "primary"
+    | "secondary"
+    | "foreground"
+    | "outline"
+    | "ghost"
+    | "info"
+    | "success"
+    | "warning"
+    | "destructive"
+    | "error"
+    | "glass"
+    | "glass-dark"
+    | "link";
+  size?: "sm" | "lg";
 };
 
 export type ContainerProps = {
@@ -115,6 +121,13 @@ export type SearchBoxProps = {
 
 export type TopicChipsLabels = {
   group: string;
+};
+
+export type ChipProps = {
+  pressed?: boolean;
+  href?: string;
+  tone?: Tone;
+  count?: number;
 };
 
 export type TopicChipsProps = {
@@ -241,7 +254,15 @@ export type HeroNotesProps = Record<never, never>;
 
 export type HeroNoteProps = Record<never, never>;
 
-export type EmptyNoteProps = Record<never, never>;
+export type EmptyStateProps = {
+  size?: "inline" | "block";
+  art?: "icon" | "rings" | "none";
+  seed?: string;
+  title: string;
+  as?: "h2" | "h3" | "p";
+  lede?: string;
+  description?: string;
+};
 
 export type StatusPanelProps = {
   title: string;
@@ -289,6 +310,8 @@ export type LocaleSwitcherProps = {
   locales?: readonly string[];
   baseLocale?: string;
   basePath?: string;
+  hrefFor?: (code: string) => string;
+  align?: "start" | "end";
   labels?: Partial<LocaleSwitcherLabels>;
 };
 
@@ -317,7 +340,25 @@ export type LocaleSuggestProps = {
   basePath?: string;
   eligible?: () => boolean;
   languages?: readonly string[];
+  floating?: boolean;
+  persist?: boolean;
   navigate?: (href: string) => void;
   track?: (event: "shown" | "accepted" | "declined", locale: string) => void;
   labels?: Partial<LocaleSuggestLabels>;
+};
+
+export type TrendChartPoint = {
+  label: string;
+  value: number;
+  previous?: number;
+};
+
+export type TrendChartProps = {
+  points: TrendChartPoint[];
+  label: string;
+  height?: number;
+  format?: (n: number) => string;
+  axis?: (n: number) => string;
+  names?: [string, string];
+  class?: string;
 };

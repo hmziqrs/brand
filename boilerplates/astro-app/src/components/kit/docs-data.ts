@@ -58,7 +58,7 @@ const queryKitPages: DocsPageData[] = [
       [
         {
           kind: "p",
-          html: 'query-kit is a Cargo crate. This page covers adding it to a Weave project, choosing the right <a href="#feature-flags">feature flags</a>, and installing a <code>QueryClient</code> as a Weave <code>Global</code> so the hooks can share a single cache.',
+          html: "query-kit is a Cargo crate. This page covers adding it to a Weave project, choosing the right feature flags, and installing a <code>QueryClient</code> as a Weave <code>Global</code> so the hooks can share a single cache.",
         },
         { kind: "h2", id: "add-the-dependency", text: "Add the dependency" },
         {

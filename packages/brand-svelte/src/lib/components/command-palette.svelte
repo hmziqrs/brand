@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
 	import { Command, Dialog } from "bits-ui";
 	import CornerDownLeft from "@lucide/svelte/icons/corner-down-left";
 	import type { Snippet } from "svelte";
@@ -57,6 +58,7 @@
 	let actionsOpen = $state(false);
 	let input: HTMLInputElement | null = $state(null);
 	let actionsInput: HTMLInputElement | null = $state(null);
+	let anchor: HTMLElement | undefined;
 	let root: HTMLElement | null = $state(null);
 
 	const t = $derived({
@@ -91,14 +93,11 @@
 
 	function onWindowKey(event: KeyboardEvent) {
 		if (!hotkey || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
-		const inside = root?.contains(document.activeElement);
-		if (modal && !open) {
-			event.preventDefault();
-			open = true;
-		} else if (open || inside) {
-			event.preventDefault();
-			toggleActions();
-		}
+		const opens = modal && !open;
+		if (!opens && !open && !root?.contains(document.activeElement)) return;
+		if (!claimHotkey(event, anchor)) return;
+		if (opens) open = true;
+		else toggleActions();
 	}
 
 	function onPaletteKey(event: KeyboardEvent) {
@@ -119,6 +118,7 @@
 </script>
 
 <svelte:window onkeydown={onWindowKey} />
+<span bind:this={anchor} aria-hidden="true" class="block size-0" data-hotkey-anchor></span>
 
 {#snippet keys(list: string[])}
 	<span class="flex gap-1">{#each list as k, i (i)}<Kbd class="bg-foreground/8">{k}</Kbd>{/each}</span>
@@ -154,9 +154,11 @@
 											{#snippet child({ props })}
 												<ListRow {...props} href={item.href} class="group/item min-h-11 cursor-default rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8">
 													{#snippet leading()}
-														<span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
-															{#if item.icon}<item.icon class="lucide" />{/if}
-														</span>
+														{#if item.icon}
+															<span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
+																<item.icon class="lucide" />
+															</span>
+														{/if}
 													{/snippet}
 													{#snippet title()}{item.title}{/snippet}
 													{#snippet meta()}<span class="text-muted-foreground">{item.subtitle}</span>{/snippet}

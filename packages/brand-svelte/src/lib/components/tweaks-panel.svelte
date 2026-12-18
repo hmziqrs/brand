@@ -8,7 +8,7 @@
 	import { cn } from "$brand/brand-utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Switch } from "$brand/ui/switch/index.js";
-	import Segmented from "./segmented.svelte";
+	import TabStrip from "./tab-strip.svelte";
 
 	const formId = $props.id();
 
@@ -85,13 +85,13 @@
 			<div data-tweak-field={field.key} data-tweak-kind={field.kind} class="flex flex-col gap-2">
 				{#if field.kind === "segmented"}
 					<span id={`${id}-label`} class="text-sm font-medium text-foreground">{field.label}</span>
-					<Segmented label={field.label} options={field.options ?? []} value={typeof current === "string" ? current : ""} onvaluechange={(next) => write(field.key, next)} />
+					<TabStrip variant="segmented" driver="pressed" label={field.label} items={field.options ?? []} value={typeof current === "string" ? current : ""} onvaluechange={(next) => write(field.key, next)} />
 				{:else if field.kind === "slider"}
 					<div class="flex items-center justify-between gap-4">
 						<label for={id} class="text-sm font-medium text-foreground">{field.label}</label>
 						<output class="text-sm text-muted-foreground tabular-nums">{sliderValue(field, current)}</output>
 					</div>
-					<input id={id} name={field.key} type="range" min={field.min ?? 0} max={field.max ?? 100} step={field.step ?? 1} value={sliderValue(field, current)} oninput={(event) => write(field.key, Number(event.currentTarget.value))} class="w-full accent-primary" />
+					<input id={id} name={field.key} type="range" min={field.min ?? 0} max={field.max ?? 100} step={field.step ?? 1} value={sliderValue(field, current)} oninput={(event) => write(field.key, Number(event.currentTarget.value))} class="h-2 w-full appearance-none rounded-full bg-muted accent-primary [&::-webkit-slider-thumb]:-mt-1 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-raised" />
 				{:else if field.kind === "toggle"}
 					<div class="flex items-center justify-between gap-4">
 						<label for={id} class="text-sm font-medium text-foreground">{field.label}</label>

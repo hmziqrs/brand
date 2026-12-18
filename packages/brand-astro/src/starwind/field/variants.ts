@@ -1,12 +1,17 @@
 import { tv } from "tailwind-variants";
 
+import { input } from "../input/variants";
+import { labelBase } from "../label/variants";
+
 export const field = tv({
-  base: "group/field min-w-0",
+  base: "data-[invalid]:not-data-[invalid=false]:text-destructive gap-3 group/field flex w-full",
   variants: {
     orientation: {
-      horizontal: "grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1",
-      responsive: "flex flex-col gap-2 sm:grid sm:grid-cols-[auto_1fr] sm:items-start sm:gap-x-3 sm:gap-y-1",
-      vertical: "flex flex-col gap-2",
+      vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
+      horizontal:
+        "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+      responsive:
+        "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
     },
   },
   defaultVariants: {
@@ -18,37 +23,18 @@ export const fieldContent = tv({
   base: "flex min-w-0 flex-col gap-2",
 });
 
-export const fieldControl = tv({
-  base: [
-    "border-input dark:bg-input/30 text-foreground w-full rounded-control border bg-transparent shadow-raised",
-    "focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] focus-visible:ring-3 focus-visible:transition-none",
-    "file:text-foreground file:my-auto file:me-4 file:h-full file:border-0 file:bg-transparent file:text-sm file:font-medium",
-    "disabled:cursor-not-allowed disabled:opacity-50",
-    "data-error-visible:border-error data-error-visible:focus-visible:ring-error/40",
-    "peer placeholder:text-muted-foreground",
-  ],
-  variants: {
-    size: {
-      sm: "h-9 px-2 text-sm",
-      md: "h-11 px-3 text-base",
-      lg: "h-12 px-4 text-lg",
-    },
-  },
-  defaultVariants: {
-    size: "md",
-  },
-});
+export const fieldControl = input;
 
 export const fieldDescription = tv({
-  base: "text-muted-foreground text-sm",
+  base: "text-muted-foreground text-start text-sm [[data-variant=legend]+&]:-mt-2 font-normal group-has-data-horizontal/field:text-balance last:mt-0 nth-last-2:-mt-1 [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
 });
 
 export const fieldError = tv({
-  base: "text-error text-sm font-medium",
+  base: "text-destructive text-sm font-normal",
 });
 
 export const fieldGroup = tv({
-  base: "group/field-group flex min-w-0 flex-col gap-6",
+  base: "gap-8 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4 group/field-group @container/field-group flex w-full flex-col",
   variants: {
     variant: {
       default: "",
@@ -66,32 +52,23 @@ export const fieldItem = tv({
 
 export const fieldLabel = tv({
   base: [
-    "text-foreground leading-none font-medium",
-    "data-disabled:cursor-not-allowed data-disabled:opacity-70 data-invalid:text-error",
+    labelBase,
+    "has-data-checked:bg-primary/5 has-data-checked:border-primary/30 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-control has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 *:data-[slot=field]:p-3 group/field-label peer/field-label flex w-fit has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
   ],
   variants: {
     size: {
-      sm: "text-sm",
-      md: "text-base",
-      lg: "text-lg",
+      sm: "text-xs",
+      default: "text-sm",
+      lg: "text-base",
     },
   },
   defaultVariants: {
-    size: "md",
+    size: "default",
   },
 });
 
 export const fieldLegend = tv({
-  base: ["text-foreground font-medium", "data-disabled:cursor-not-allowed data-disabled:opacity-70"],
-  variants: {
-    variant: {
-      label: "text-sm leading-none",
-      legend: "text-base",
-    },
-  },
-  defaultVariants: {
-    variant: "legend",
-  },
+  base: "mb-3 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base",
 });
 
 export const fieldSeparator = tv({
@@ -114,5 +91,5 @@ export const fieldTitle = tv({
 });
 
 export const fieldValidity = tv({
-  base: "text-muted-foreground text-sm font-medium data-invalid:text-error data-valid:text-success",
+  base: "text-muted-foreground text-sm font-medium data-invalid:not-data-[invalid=false]:text-error data-valid:not-data-[valid=false]:text-success",
 });

@@ -23,7 +23,7 @@ const CODE = new Set([
 ]);
 const SOURCE = new Set([".astro", ".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs", ".svelte", ".vue", ".html"]);
 const RESOLVE_EXT = [".ts", ".js", ".astro", ".mjs", ".tsx", ".mts", ".jsx"];
-const SKIP_DIRS = new Set(["node_modules", ".astro", "dist", ".git", ".vercel", ".netlify"]);
+const SKIP_DIRS = new Set(["node_modules", ".astro", "dist", "dist.next", "dist.old", ".git", ".vercel", ".netlify"]);
 
 export const CORE_CLASS_MODULES = ["code-theme.ts", "recipes.ts", "tones.ts", "site.ts", "social.ts"];
 

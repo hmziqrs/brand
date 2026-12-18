@@ -99,7 +99,7 @@ export default {
       },
     },
     {
-      files: ["**/*.test.ts", "**/*.stories.*", "**/scripts/**", "**/brand-dev-check.*"],
+      files: ["**/*.test.ts", "**/scripts/**", "**/brand-dev-check.*"],
       rules: {
         "no-console": "off",
         "max-lines-per-function": "off",

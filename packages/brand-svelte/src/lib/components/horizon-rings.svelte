@@ -2,6 +2,8 @@
 	import { cn, styleText } from "$brand/brand-utils.js";
 	import { hash, rng } from "@hmziqrs/brand-core/motion/rings";
 	import { horizonArcs } from "@hmziqrs/brand-core/motion/ring-shapes";
+	import { brandkit_kit_horizon_awake_label } from "$paraglide/messages/brandkit_kit_horizon_awake_label.js";
+	import { brandkit_kit_horizon_asleep_label } from "$paraglide/messages/brandkit_kit_horizon_asleep_label.js";
 	import type { HorizonRingsProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -23,7 +25,7 @@
 	});
 	const uid = $props.id();
 	const glowId = `horizon-glow-${uid}`;
-	const name = $derived(label ?? (awake ? "A sun rising over the horizon, with rings of light around it" : "The sun set below the horizon, with stars out"));
+	const name = $derived(label ?? (awake ? brandkit_kit_horizon_awake_label() : brandkit_kit_horizon_asleep_label()));
 </script>
 
 <svg

@@ -1,5 +1,5 @@
 ---
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import { siGithub } from "simple-icons";
 import PageHero from "../../components/page/page-hero.astro";
@@ -80,7 +80,7 @@ const sections = [
 
 <Site title="My AI rules" description="The four-line file every agent reads, the checks that replaced the rest, and what I measured.">
   <PageHero title="The rules I give every agent.">
-    <div><ButtonLink href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />Read the real file</ButtonLink></div>
+    <div><Button href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />Read the real file</Button></div>
   </PageHero>
   <div class="pb-16 md:pb-24">
     {

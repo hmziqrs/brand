@@ -25,7 +25,7 @@
 
 {#snippet terminalIcon()}<SquareTerminal class="lucide" />{/snippet}
 
-<div data-slot="terminal" dir="ltr" class={cn("dark min-w-0 overflow-hidden rounded-card border bg-background text-foreground", className)} {...rest}>
+<div data-slot="terminal" dir="ltr" class={cn("dark min-w-0 max-w-full overflow-hidden rounded-card border bg-background text-foreground", className)} {...rest}>
 	<WindowChrome {title} dots={false} icon={icon ?? terminalIcon} {actions} />
 	{@render children?.()}
 </div>

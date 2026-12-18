@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { trackPortalDirection } from "$brand/direction.svelte.js";
 	import { LinkPreview as HoverCardPrimitive } from "bits-ui";
 	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
 	import HoverCardPortal from "./hover-card-portal.svelte";
@@ -15,6 +16,8 @@
 	}: HoverCardPrimitive.ContentProps & {
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof HoverCardPortal>>;
 	} = $props();
+
+	const direction = trackPortalDirection();
 </script>
 
 <HoverCardPortal {...portalProps}>
@@ -24,6 +27,7 @@
 		{side}
 		{sideOffset}
 		{align}
+		dir={direction.current}
 		class={cn(
 			"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 ring-foreground/10 bg-popover text-popover-foreground w-64 rounded-overlay p-4 text-sm shadow-overlay ring-1 duration-100 z-50 origin-(--bits-link-preview-content-transform-origin) outline-hidden",
 			className

@@ -25,5 +25,5 @@ const { cell = 8, lens = 170, lift = 0.9, class: className, ...rest} = Astro.pro
     const hot = root.querySelector("[data-heat-hot]");
     if (!canvas || !base || !hot) return undefined;
     return mountHeatField(canvas, { base, hot, ...JSON.parse(root.dataset.options ?? "{}") });
-  });
+  }, { skipIslands: true });
 </script>

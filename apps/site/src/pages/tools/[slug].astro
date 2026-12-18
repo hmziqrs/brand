@@ -1,0 +1,38 @@
+---
+import Site from "../../layouts/Site.astro";
+import LogoTweaker from "../../lib/tools/logo-tweaker.svelte";
+import LatticeTweaker from "../../lib/tools/lattice-tweaker.svelte";
+import RingTweaker from "../../lib/tools/ring-tweaker.svelte";
+import ShaderStudio from "../../lib/tools/shader-studio.svelte";
+import CarbonTweaker from "../../lib/tools/carbon-tweaker.svelte";
+import MaterialTextTweaker from "../../lib/tools/material-text-tweaker.svelte";
+import TweaksPanel from "../../lib/tools/tweaks-panel.svelte";
+import { tools, toolsCopy, tweaksDemoConfig } from "../../lib/tools";
+
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+const { tool } = Astro.props;
+---
+
+<Site title={tool.name} description={tool.line} closing={false} noindex>
+  <section class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 pt-24 pb-16">
+    <header class="flex flex-col gap-2">
+      <h1 class="text-title font-medium break-words">{tool.name}</h1>
+      <p>{tool.line}</p>
+      <a class="underline underline-offset-4" href="/tools/">{toolsCopy.allTools}</a>
+    </header>
+    {tool.slug === "logo-tweaker" && <LogoTweaker client:only="svelte" />}
+    {tool.slug === "lattice-tweaker" && <LatticeTweaker client:only="svelte" />}
+    {tool.slug === "ring-tweaker" && <RingTweaker client:only="svelte" />}
+    {tool.slug === "shader-studio" && <ShaderStudio client:only="svelte" />}
+    {tool.slug === "carbon-tweaker" && <CarbonTweaker client:only="svelte" />}
+    {tool.slug === "material-text-tweaker" && <MaterialTextTweaker client:only="svelte" />}
+    {tool.slug === "tweaks-panel" && <TweaksPanel client:only="svelte" config={tweaksDemoConfig} />}
+  </section>
+</Site>
+
+<script>
+  import "../../lib/brand-site";
+</script>

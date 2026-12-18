@@ -62,7 +62,7 @@
 	<div data-slot="app-shell" class={cn("bg-background flex min-h-dvh flex-col", className)} {...rest}>
 		<a
 			href="#app-content"
-			class="bg-background sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:m-0 focus-visible:rounded-control border px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="bg-background sr-only start-0 top-0 m-0 focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:m-0 focus-visible:rounded-control border px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			{text.skip}
 		</a>
@@ -138,7 +138,7 @@
 	<Sidebar.Provider {open} data-slot="app-shell" class={className} {...rest}>
 		<a
 			href="#app-content"
-			class="bg-background sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:m-0 focus-visible:rounded-control border px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="bg-background sr-only start-0 top-0 m-0 focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:m-0 focus-visible:rounded-control border px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			{text.skip}
 		</a>

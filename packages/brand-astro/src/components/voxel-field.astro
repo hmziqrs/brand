@@ -21,5 +21,5 @@ const { size = 22, reach = 115, lift = 58, quiet = false, class: className, ...r
     const canvas = root.querySelector("canvas");
     if (!canvas) return undefined;
     return mountVoxelField(canvas, JSON.parse(root.dataset.options ?? "{}"));
-  });
+  }, { skipIslands: true });
 </script>

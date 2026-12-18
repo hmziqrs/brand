@@ -48,7 +48,7 @@ const unread = items.filter((i) => i.unread);
                     {n.icon && <n.icon class="lucide" />}
                   </span>
                   <span slot="title" class={cn("text-sm", n.unread ? "font-medium text-foreground" : "text-muted-foreground")}><bdi>{n.title}</bdi></span>
-                  <Fragment slot="meta">{n.body && <span class="truncate text-sm text-muted-foreground">{n.body}</span>}</Fragment>
+                  <Fragment slot="meta">{n.body && <span class="block truncate text-sm text-muted-foreground">{n.body}</span>}</Fragment>
                   <span slot="actions" class="flex flex-col items-end gap-2 text-xs text-muted-foreground">
                     {n.at}
                     {n.unread && (
@@ -69,16 +69,39 @@ const unread = items.filter((i) => i.unread);
 
 <script>
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { mountEach } from "@hmziqrs/brand-core/page";
+
+  const markRead = (root: HTMLElement, ids: string[]) => {
+    for (const id of ids) {
+      const row = root.querySelector<HTMLElement>(`[data-notice-id="${CSS.escape(id)}"]`);
+      if (!row) continue;
+      row.removeAttribute("data-unread");
+      row.querySelector("[data-slot='marker']")?.remove();
+      row.querySelector(".sr-only")?.remove();
+      const title = row.querySelector<HTMLElement>("[data-slot='list-row-title'] > span");
+      if (title) title.className = "text-sm text-muted-foreground";
+    }
+    const remaining = root.querySelectorAll("[data-notice-id][data-unread]").length;
+    const count = root.querySelector<HTMLElement>("h2 > span");
+    if (count) {
+      if (remaining === 0) count.remove();
+      else count.textContent = (count.textContent ?? "").replace(/\d+/, String(remaining));
+    }
+    const button = root.querySelector<HTMLButtonElement>("[data-notice-read]");
+    if (button) button.disabled = remaining === 0;
+  };
 
   mountEach<HTMLElement>("[data-slot='notification-list']", (root) => {
     const button = root.querySelector<HTMLButtonElement>("[data-notice-read]");
     if (!button) return;
     const onClick = () => {
+      if (isIslandOwned(root)) return;
       const ids = [...root.querySelectorAll<HTMLElement>("[data-notice-id][data-unread]")].map((el) => el.dataset.noticeId ?? "");
       root.dispatchEvent(new CustomEvent(BRAND_EVENTS.NotificationList.event, { bubbles: true, detail: { ids } }));
+      markRead(root, ids);
     };
     button.addEventListener("click", onClick);
     return () => button.removeEventListener("click", onClick);
-  });
+  }, { skipIslands: true });
 </script>

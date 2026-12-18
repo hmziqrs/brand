@@ -59,10 +59,10 @@ const voted = value !== undefined && options.some((o) => o.value === value);
       root.dispatchEvent(new CustomEvent(BRAND_EVENTS.FeedbackWidget.event, { bubbles: true, detail: { value, path: root.dataset.path ?? location.pathname } }));
     };
     const onClick = (event: Event) => {
-      const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-feedback-value]");
+      const button = (event.target instanceof Element ? event.target : null)?.closest<HTMLButtonElement>("[data-feedback-value]");
       if (button && !button.disabled) vote(button);
     };
     root.addEventListener("click", onClick);
     return () => root.removeEventListener("click", onClick);
-  });
+  }, { skipIslands: true });
 </script>

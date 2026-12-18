@@ -6,7 +6,7 @@
 	import SiteLayout from '$brand/blocks/site/site-layout.svelte';
 	import LocaleSwitcher from '$brand/components/locale-switcher.svelte';
 	import LocalizedHead from '$brand/components/localized-head.svelte';
-	import HeatFooter from '$brand/blocks/sections/heat-footer.svelte';
+	import SiteFooter from '$brand/components/site-footer.svelte';
 	import { localizeHref } from '$brand/i18n/href.js';
 	import { stripLocale } from '@hmziqrs/brand-core/i18n/routing';
 	import { baseLocale, locales } from '$paraglide/runtime.js';
@@ -70,12 +70,9 @@
 	<LocaleSwitcher path={fullPath} locales={pageLocales} />
 {/snippet}
 
-{#snippet headContent()}
-	<LocalizedHead path={page.url.pathname} locales={pageLocales} />
-{/snippet}
-
 {#snippet footerContent()}
-	<HeatFooter
+	<SiteFooter
+		backdrop="heat"
 		site={site.wordmark}
 		maker={site.maker}
 		href={localizeHref('/')}
@@ -87,6 +84,8 @@
 		legal={site.legal}
 	/>
 {/snippet}
+
+<LocalizedHead path={page.url.pathname} locales={pageLocales} />
 
 <SiteLayout
 	head={head ?? { canonical: false, theme: false, pathname: page.url.pathname }}
@@ -105,7 +104,6 @@
 		href: localizeHref('/'),
 	}}
 	footer={false}
-	{headContent}
 	nav-end={navEnd}
 	{footerContent}
 >

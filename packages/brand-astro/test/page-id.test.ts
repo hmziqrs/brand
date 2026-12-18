@@ -21,16 +21,27 @@ const ids = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((match) 
 const pieces: [string, Record<string, unknown>][] = [
   ["components/consent-banner.astro", {}],
   [
-    "components/line-tabs.astro",
+    "components/tab-strip.astro",
     {
-      tabs: [
+      variant: "line",
+      driver: "panel",
+      label: "Tabs",
+      items: [
         { value: "a", label: "A" },
         { value: "b", label: "B" },
       ],
     },
   ],
   ["components/newsletter-form.astro", {}],
-  ["components/code-block.astro", { code: "bun add x" }],
+  [
+    "components/code-block.astro",
+    {
+      files: [
+        { label: "bun", code: "bun add x", lang: "bash" },
+        { label: "npm", code: "npm install x", lang: "bash" },
+      ],
+    },
+  ],
 ];
 
 describe("pageId", () => {

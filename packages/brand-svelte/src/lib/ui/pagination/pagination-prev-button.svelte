@@ -23,7 +23,7 @@
 <PaginationPrimitive.PrevButton
 	bind:ref
 	aria-label={labels?.previousPage ?? brandkit_kit_pagination_previous_page()}
-	class={cn(buttonVariants({ variant: "ghost" }), "ps-2!", className)}
+	class={cn(buttonVariants({ variant: "ghost" }), "ps-2! text-foreground", className)}
 	{...restProps}
 >
 	{#if children}

@@ -1,0 +1,20 @@
+---
+import Input from "#brand/starwind/input/Input.astro";
+import Label from "#brand/starwind/label/Label.astro";
+import Textarea from "#brand/starwind/textarea/Textarea.astro";
+---
+
+<div class="flex w-full max-w-sm min-w-0 flex-col gap-6">
+  <div class="flex flex-col gap-2">
+    <Label for="contact-astro-name">Name</Label>
+    <Input id="contact-astro-name" placeholder="Ada Lovelace" />
+  </div>
+  <div class="flex flex-col gap-2">
+    <Label for="contact-astro-email">Email</Label>
+    <Input id="contact-astro-email" type="email" placeholder="you@example.com" />
+  </div>
+  <div class="flex flex-col gap-2">
+    <Label for="contact-astro-message">Message</Label>
+    <Textarea id="contact-astro-message" placeholder="How can we help?" />
+  </div>
+</div>

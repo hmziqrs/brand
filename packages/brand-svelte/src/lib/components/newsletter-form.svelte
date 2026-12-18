@@ -8,6 +8,7 @@
 	import { brandSite } from "$brand/site.js";
 	import { brandLocale } from "$brand/i18n.js";
 	import { formatDuration } from "@hmziqrs/brand-core/i18n/format";
+	import { readTurnstileApi } from "@hmziqrs/brand-core/turnstile";
 	import { brandkit_kit_newsletter_label } from "$paraglide/messages/brandkit_kit_newsletter_label.js";
 	import { brandkit_kit_newsletter_placeholder } from "$paraglide/messages/brandkit_kit_newsletter_placeholder.js";
 	import { brandkit_kit_newsletter_submit } from "$paraglide/messages/brandkit_kit_newsletter_submit.js";
@@ -32,6 +33,7 @@
 		el: HTMLFormElement;
 		email: HTMLInputElement;
 		json: boolean;
+		preview: boolean;
 		rename: Record<string, string>;
 		current: Messages;
 		lock: (locked: boolean) => void;
@@ -60,8 +62,14 @@
 		return body;
 	}
 
+	const PREVIEW_DELAY = 600;
+	const previewResponse = async (): Promise<Response> => {
+		await new Promise((resolve) => window.setTimeout(resolve, PREVIEW_DELAY));
+		return new Response(null, { status: 200 });
+	};
+
 	async function submitNewsletter(ctx: SubmitContext, event: SubmitEvent) {
-		const { el, email, json, current, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey } = ctx;
+		const { el, email, json, preview, current, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey } = ctx;
 		if (!email.checkValidity() || !email.value.trim()) {
 			event.preventDefault();
 			show(current.invalid, "error");
@@ -79,7 +87,7 @@
 		show(current.sending, "info");
 		let response: Response;
 		try {
-			response = await fetch(el.action, {
+			response = preview ? await previewResponse() : await fetch(el.action, {
 				method: "POST",
 				headers: { "Content-Type": "application/json", Accept: "application/json" },
 				body: JSON.stringify(body),
@@ -149,6 +157,7 @@
 	);
 	const method = $derived(config?.method ?? (config?.mode === "form" ? "get" : "post"));
 	const mode = $derived(config?.mode ?? (method === "get" ? "form" : "json"));
+	const preview = $derived(mode === "preview");
 	const field = $derived(config?.rename?.email && mode === "form" ? config.rename.email : "email");
 	const messages = $derived<Messages>({
 		invalid: messagesProp?.invalid ?? labels?.invalid ?? brandkit_kit_newsletter_invalid(),
@@ -176,7 +185,7 @@
 
 		const current = messages;
 		const rename: Record<string, string> = config?.rename ?? {};
-		const json = mode === "json";
+		const json = mode === "json" || preview;
 		const action = el.action;
 		const retryKey = `newsletter:retry:${action}`;
 		const fallbackRetry = retry;
@@ -202,8 +211,8 @@
 			for (const button of buttons) button.disabled = locked;
 		};
 		const resetCaptcha = () => {
-			const turnstile = (window as Window & { turnstile?: { reset?: (target?: Element) => void } }).turnstile;
-			for (const widget of el.querySelectorAll(".cf-turnstile")) turnstile?.reset?.(widget);
+			const turnstile = readTurnstileApi();
+			if (turnstile) for (const widget of el.querySelectorAll(".cf-turnstile")) turnstile.reset(widget);
 		};
 		const wait = (seconds: number) => {
 			if (seconds < 60) return formatDuration(seconds, locale, "second");
@@ -246,7 +255,7 @@
 			if (saved > Date.now()) countdown(saved);
 		} catch {}
 
-		const onSubmit = (event: SubmitEvent) => submitNewsletter({ el, email, json, rename, current, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey }, event);
+		const onSubmit = (event: SubmitEvent) => submitNewsletter({ el, email, json, preview, rename, current, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey }, event);
 
 		const onInput = () => {
 			if (!timer && message.classList.contains(tones.error)) clear();

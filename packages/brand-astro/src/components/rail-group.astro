@@ -1,0 +1,51 @@
+---
+import { ChevronDown } from "@lucide/astro";
+import { cn } from "#brand/brand-utils.ts";
+import Tag from "#brand/components/tag.astro";
+import type { Root } from "#brand/types.ts";
+import type { RailGroupProps } from "@hmziqrs/brand-core/props";
+import { railGroup, railGroupTitle, railGroupToggle, railList } from "@hmziqrs/brand-core/recipes";
+
+type Props = Root<"div", RailGroupProps> & { class?: string; "data-slot"?: string };
+
+const {
+  title,
+  badge,
+  collapsible = false,
+  listId,
+  "data-slot": slot = "rail-group",
+  class: className,
+  ...rest
+} = Astro.props;
+const foldable = collapsible && Boolean(title);
+---
+
+<div {...rest} data-slot={slot} data-rail-group class={cn(railGroup, className)}>
+  {
+    title ? (
+      <h2 class={railGroupTitle}>
+        {foldable ? (
+          <button
+            type="button"
+            data-rail-group-toggle={title}
+            aria-expanded="true"
+            aria-controls={listId}
+            class={railGroupToggle}
+          >
+            <span class="truncate">{title}</span>
+            {badge ? <Tag>{badge}</Tag> : null}
+            <ChevronDown class="lucide ms-auto size-4 shrink-0 group-aria-expanded/toggle:rotate-180" aria-hidden="true" />
+          </button>
+        ) : (
+          <>
+            <span class="truncate">{title}</span>
+            {badge ? <Tag>{badge}</Tag> : null}
+          </>
+        )}
+      </h2>
+    ) : null
+  }
+  <ul id={listId} class={railList}>
+    <slot />
+  </ul>
+</div>

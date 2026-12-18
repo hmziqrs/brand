@@ -179,7 +179,7 @@ describe("validation", () => {
     rejects(
       "enable",
       { scopes: [{ paths: ["src"], enable: ["colors"] }] },
-      "scopes[0].enable only accepts opt-in rules (comments, literal-text, rtl, intl, messages, locale-links)",
+      "scopes[0].enable only accepts opt-in rules (comments, literal-text, rtl, intl, messages, locale-links, wrapper, grey-surface)",
     ));
   test("exempt keys must be rules or star", () =>
     rejects(
@@ -241,7 +241,7 @@ describe("scope resolution", () => {
       since: "HEAD~1",
     });
     expect(scope?.rules).toEqual(profiles.core);
-    expect(scope?.sourceRules).toEqual(["colors", "motion", "above-h1", "classes", "suppressions"]);
+    expect(scope?.sourceRules).toEqual(["colors", "motion", "above-h1", "classes", "primitive-copy", "suppressions"]);
     expect(scope?.htmlRules).toEqual(["above-h1"]);
     expect(scope?.exempt.colors).toEqual(["src/palette.css"]);
   });
@@ -279,6 +279,7 @@ describe("scope resolution", () => {
       "scale-names",
       "radius-nesting",
       "classes",
+      "primitive-copy",
       "suppressions",
       "kit-shadow",
       "sources",

@@ -33,17 +33,18 @@ const indicatorStyle = isIndeterminate ? undefined : { transform: `translateX(-$
 ---
 
 <ProgressPrimitive.Root
-  class={progress({ variant: isIndeterminate ? "indeterminate" : undefined, class: className })}
+  class={progress({ class: className })}
   max={normalizedMax}
   min={normalizedMin}
   value={progressValue}
   {...rest}
   aria-label={ariaLabel}
   data-slot="progress"
+  data-variant={variant}
 >
   <ProgressPrimitive.Track class={progressTrack()} data-slot="progress-track">
     <ProgressPrimitive.Indicator
-      class={progressIndicator({ variant: isIndeterminate ? "indeterminate" : undefined, color: variant })}
+      class={progressIndicator({ variant, indeterminate: isIndeterminate })}
       style={indicatorStyle}
       data-slot="progress-indicator"
     />

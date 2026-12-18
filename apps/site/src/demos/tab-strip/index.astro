@@ -1,0 +1,10 @@
+---
+import TabStrip from "#brand/components/tab-strip.astro";
+
+const items = [
+  { value: "list", label: "List" },
+  { value: "grid", label: "Grid" },
+];
+---
+
+<TabStrip variant="segmented" driver="pressed" label="Layout" items={items} value="list" />

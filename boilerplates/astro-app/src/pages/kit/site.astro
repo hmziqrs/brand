@@ -1,17 +1,17 @@
 ---
+import { kitGo } from "../../lib/kit-go";
 import { ArrowDown, ArrowRight, ArrowUpRight, Info, Mail, MailCheck } from "@lucide/astro";
 import { siApple, siGithub, siLinux, siX } from "simple-icons";
 import Container from "#brand/blocks/site/container.astro";
 import HeroShell from "#brand/blocks/site/hero-shell.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import Section from "#brand/blocks/site/section.astro";
 import SectionBlock from "#brand/blocks/site/section-block.astro";
 import SitePage from "#brand/blocks/site/site-page.astro";
 import BackLink from "#brand/blocks/site/back-link.astro";
 import ThemedImage from "#brand/components/themed-image.astro";
 import ThemeToggle from "#brand/components/theme-toggle.astro";
-import SocialIcon from "#brand/components/social-icon.astro";
 import NewsletterForm from "#brand/components/newsletter-form.astro";
 import Announcement from "#brand/components/announcement.astro";
 import Banner from "#brand/components/banner.astro";
@@ -27,14 +27,13 @@ import FaqSection from "#brand/blocks/site/faq-section.astro";
 import PricingPage from "#brand/blocks/site/pricing-page.astro";
 import { productPricing } from "../../components/kit/pricing-data";
 import CheckList from "#brand/blocks/site/check-list.astro";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import Hero from "#brand/blocks/site/hero.astro";
 import HeroActions from "#brand/blocks/site/hero-actions.astro";
 import HeroLede from "#brand/blocks/site/hero-lede.astro";
 import HeroNote from "#brand/blocks/site/hero-note.astro";
 import HeroNotes from "#brand/blocks/site/hero-notes.astro";
 import HeroTitle from "#brand/blocks/site/hero-title.astro";
-import LinkBar from "#brand/blocks/site/link-bar.astro";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import SearchBox from "#brand/blocks/site/search-box.astro";
@@ -61,13 +60,6 @@ import SiteFooter from "#brand/components/site-footer.astro";
 import WashGlow from "#brand/components/wash-glow.astro";
 import AccentTitle from "#brand/blocks/sections/accent-title.astro";
 import BrandHero from "#brand/blocks/sections/brand-hero.astro";
-import CalmFooter from "#brand/blocks/sections/calm-footer.astro";
-import DotFooter from "#brand/blocks/sections/dot-footer.astro";
-import GlyphFooter from "#brand/blocks/sections/glyph-footer.astro";
-import HatchFooter from "#brand/blocks/sections/hatch-footer.astro";
-import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
-import MaterialFooter from "#brand/blocks/sections/material-footer.astro";
-import VoxelFooter from "#brand/blocks/sections/voxel-footer.astro";
 import PersonalHero from "#brand/blocks/sections/personal-hero.astro";
 import ProductHero from "#brand/blocks/sections/product-hero.astro";
 import CatalogSection from "#brand/blocks/sections/catalog-section.astro";
@@ -82,7 +74,9 @@ import Testimonials from "#brand/blocks/sections/testimonials.astro";
 import PictureGrid from "#brand/components/picture-grid.astro";
 import StepDemo from "../../components/kit/step-demo.astro";
 import { glassPoints, playbooks, projects, providers, steps, surfaceCard, surfaces, work } from "../../components/kit/features-data";
+import TrendChart from "#brand/blocks/showcase/trend-chart.astro";
 import "../../styles/app.css";
+const go = await kitGo(Astro.locals as { locale?: string });
 
 const heroCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
     use_query("users", |signal| async move {
@@ -152,7 +146,7 @@ const personalSocials = [
 
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Site blocks · the kit", description: "Every site block and content piece the Astro kit ships.", canonical: "https://example.com/kit/site" }}>
+<SiteLayout rhythm="page" head={{ title: "Site blocks · the kit", description: "Every site block and content piece the Astro kit ships.", canonical: "https://example.com/kit/site" }}>
 
   <Container size="wide">
     <PageIntro class="max-w-2xl" title="Site blocks" lede="The hero and its parts, the summary and link blocks, then the content pieces that dress long-form text. Example content throughout." />
@@ -187,7 +181,7 @@ const personalSocials = [
 
     <section id="piece-back-link" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">BackLink</h2>
-      <BackLink href="/kit" label="All of the kit" />
+      <BackLink href={go("/kit")} label="All of the kit" />
     </section>
 
     <section id="piece-themed-image" class="flex flex-col gap-4 border-t pt-8">
@@ -197,14 +191,6 @@ const personalSocials = [
         <ThemedImage image={{ src: "/covers/example.svg", alt: "The same cover without lineArt", width: 1200, height: 675 }} class="rounded-card border" />
       </div>
       <p class="text-sm text-muted-foreground">With <code>lineArt</code> the drawing inverts on light pages; without it the picture stays as it is.</p>
-    </section>
-
-    <section id="piece-social-icon" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">SocialIcon</h2>
-      <ul class="flex flex-wrap items-center gap-6 text-muted-foreground">
-        {(["github", "x", "bluesky", "mastodon", "youtube", "linkedin", "mail", "rss"] as const).map((platform) => <li><SocialIcon platform={platform} label={platform} /></li>)}
-      </ul>
-      <p class="text-sm text-muted-foreground">A logo or a line icon for each platform, from core's social registry.</p>
     </section>
 
     <section id="piece-newsletter-form" class="flex flex-col gap-4 border-t pt-8">
@@ -224,7 +210,7 @@ const personalSocials = [
 
     <section id="piece-announcement" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Announcement</h2>
-      <Announcement announcement={{ text: "Version 2 is out: offline packs and a faster search", href: "/kit/site", id: "kit-gallery-v2" }} storageKey="kit-announce" />
+      <Announcement announcement={{ text: "Version 2 is out: offline packs and a faster search", href: go("/kit/site"), id: "kit-gallery-v2" }} storageKey="kit-announce" />
       <p class="text-sm text-muted-foreground">The NavBar strip on its own. With an <code>id</code> a dismissal is remembered per announcement in every locale; without one it lasts for the page view.</p>
     </section>
 
@@ -234,7 +220,7 @@ const personalSocials = [
         <Info slot="icon" class="lucide" aria-hidden="true" />
         We count page reads to keep the app fast. Nothing is sold or shared.
         <Fragment slot="actions">
-          <ButtonLink href="/kit/site" size="sm" data-banner-dismiss>Got it</ButtonLink>
+          <Button href={go("/kit/site")} size="sm" data-banner-dismiss>Got it</Button>
         </Fragment>
       </Banner>
       <Banner variant="bar" title="New: offline packs" description="Download a page once and read it anywhere." dismissible />
@@ -257,9 +243,9 @@ const personalSocials = [
 
     <section id="piece-consent-banner" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ConsentBanner</h2>
-      <ConsentBanner floating={false} storageKey="kit-consent-demo" policy="/privacy" kinds={[{ id: "analytics", label: "Analytics", body: "Counts visits so we can see which pages help." }, { id: "media", label: "Embeds", body: "Loads videos and posts from other sites." }]} class="max-w-md" />
+      <ConsentBanner floating={false} storageKey="kit-consent-demo" policy={go("/privacy")} kinds={[{ id: "analytics", label: "Analytics", body: "Counts visits so we can see which pages help." }, { id: "media", label: "Embeds", body: "Loads videos and posts from other sites." }]} class="max-w-md" />
       <ConsentBanner floating={false} storageKey="kit-consent-demo-plain" title={false} lede="This site counts visits to see which pages help." labels={{ decline: "Decline", accept: "Accept" }} class="max-w-md" />
-      <ConsentBanner floating={false} mode="notice" storageKey="kit-consent-demo-notice" policy="/privacy" class="max-w-md" />
+      <ConsentBanner floating={false} mode="notice" storageKey="kit-consent-demo-notice" policy={go("/privacy")} class="max-w-md" />
       <p class="text-sm text-muted-foreground">In the flow here; on a site it floats in a corner until the visitor chooses, and shows only when nothing is stored. The second one has no title and its own button words (<code>title=&#123;false&#125;</code>, <code>labels</code>).</p>
     </section>
 
@@ -286,8 +272,8 @@ const personalSocials = [
       <div class="rounded-card border py-8">
         <Hero title="Example headline, finished before it ships." accent="finished before it ships." lede="One sentence on what this is and who it is for." rings="example">
           <Fragment slot="actions">
-            <ButtonLink href="/kit/site" size="lg" class="px-6">Main action</ButtonLink>
-            <ButtonLink href="/kit/site" size="lg" variant="outline" class="px-6">Second action</ButtonLink>
+            <Button href={go("/kit/site")} size="lg" class="px-6">Main action</Button>
+            <Button href={go("/kit/site")} size="lg" variant="outline" class="px-6">Second action</Button>
           </Fragment>
           <Fragment slot="note"><HeroNote>A note under the buttons, with an orange ring.</HeroNote></Fragment>
         </Hero>
@@ -308,8 +294,8 @@ const personalSocials = [
     <section id="piece-hero-actions" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">HeroActions</h2>
       <HeroActions>
-        <ButtonLink href="/kit/site" size="lg" class="px-6">Main action</ButtonLink>
-        <ButtonLink href="/kit/site" size="lg" variant="outline" class="px-6">Second action</ButtonLink>
+        <Button href={go("/kit/site")} size="lg" class="px-6">Main action</Button>
+        <Button href={go("/kit/site")} size="lg" variant="outline" class="px-6">Second action</Button>
       </HeroActions>
     </section>
 
@@ -338,7 +324,7 @@ const personalSocials = [
           <h3 class="text-lg font-medium">A card</h3>
           <p class="text-sm text-muted-foreground">A thin line, no fill.</p>
         </OutlineCard>
-        <OutlineCard href="/kit/site">
+        <OutlineCard href={go("/kit/site")}>
           <h3 class="text-lg font-medium">A linked card</h3>
           <p class="text-sm text-muted-foreground">Hovering tints the line orange.</p>
         </OutlineCard>
@@ -348,7 +334,7 @@ const personalSocials = [
     <section id="piece-prose" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Prose</h2>
       <Prose class="max-w-[46rem]">
-        <p>Long-form text: paragraphs, <a href="/kit/site">links in orange</a>, lists and headings, for posts, docs and legal pages.</p>
+        <p>Long-form text: paragraphs, <a href={go("/kit/site")}>links in orange</a>, lists and headings, for posts, docs and legal pages.</p>
         <ul>
           <li>One</li>
           <li>Two</li>
@@ -364,11 +350,6 @@ const personalSocials = [
     <section id="piece-check-list" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">CheckList</h2>
       <CheckList items={["One project", "Help from the community", "Every core feature"]} />
-    </section>
-
-    <section id="piece-link-bar" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">LinkBar</h2>
-      <LinkBar url="https://example.com/blog/example-post" />
     </section>
 
     <section id="piece-summary-box" class="flex flex-col gap-4 border-t pt-8">
@@ -393,34 +374,34 @@ const personalSocials = [
       <TopicChips items={["All", "Engineering", "Design", "Notes"]} value="All" tone={(t) => (t === "All" ? undefined : site.topicTone(t))} />
     </section>
 
-    <section id="piece-empty-note" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">EmptyNote</h2>
-      <EmptyNote>No posts match that. Try another word or topic.</EmptyNote>
+    <section id="piece-empty-state" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">EmptyState</h2>
+      <EmptyState size="inline">No posts match that. Try another word or topic.</EmptyState>
     </section>
 
     <section id="piece-status-panel" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">StatusPanel</h2>
       <StatusPanel as="h3" title="You are unsubscribed" lede="No more letters will reach this address. Changed your mind? Sign up again any time." tone="success" class="py-8">
         <MailCheck slot="icon" />
-        <ButtonLink slot="actions" href="/kit/site">Back home</ButtonLink>
+        <Button slot="actions" href={go("/kit/site")}>Back home</Button>
       </StatusPanel>
       <p class="text-sm text-muted-foreground">For one-state pages: unsubscribe, confirm, expired link. The icon and the actions are slots.</p>
     </section>
 
     <section id="piece-button-link" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">ButtonLink</h2>
+      <h2 class="text-lg font-medium">ButtonLink (deprecated)</h2>
       <p class="flex flex-wrap items-center gap-3">
-        <ButtonLink href="/kit/site">Default</ButtonLink>
-        <ButtonLink href="/kit/site" variant="outline">Outline</ButtonLink>
-        <ButtonLink href="/kit/site" variant="ghost">Ghost</ButtonLink>
-        <ButtonLink href="/kit/site" size="lg" class="px-6">Large</ButtonLink>
+        <ButtonLink href={go("/kit/site")}>Default</ButtonLink>
+        <ButtonLink href={go("/kit/site")} variant="outline">Outline</ButtonLink>
+        <ButtonLink href={go("/kit/site")} variant="ghost">Ghost</ButtonLink>
+        <ButtonLink href={go("/kit/site")} size="lg" class="px-6">Large</ButtonLink>
       </p>
     </section>
   </Container>
 
   <section id="piece-section" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">Section</h2></Container>
-    <Section title="Four chores your app stops doing by hand." accent="by hand." lede="A section owns its Container and its h2. The body goes in the default slot." more={{ label: "All features", href: "/kit/site" }}>
+    <Section title="Four chores your app stops doing by hand." accent="by hand." lede="A section owns its Container and its h2. The body goes in the default slot." more={{ label: "All features", href: go("/kit/site") }}>
       <p class="max-w-[46rem] text-muted-foreground">The section's body. Example copy.</p>
     </Section>
     <Section band="gray" title="In numbers" layout="stack">
@@ -431,7 +412,7 @@ const personalSocials = [
 
   <section id="piece-site-page" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SitePage</h2></Container>
-    <SitePage title="An inner page." accent="inner" lede="The title section first, then the body; nothing above the h1." note="Updated November 3, 2026" back={{ label: "All of the kit", href: "/kit" }}>
+    <SitePage title="An inner page." accent="inner" lede="The title section first, then the body; nothing above the h1." note="Updated November 3, 2026" back={{ label: "All of the kit", href: go("/kit") }}>
       <p class="max-w-[46rem] text-muted-foreground">The page's body, in the default slot. Example copy.</p>
     </SitePage>
     <SitePage layout="split" size="headline" title="Get in touch." lede="Split: the words and body on the left, the aside on the right from lg up.">
@@ -452,7 +433,7 @@ const personalSocials = [
 
   <section id="piece-newsletter-band" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">NewsletterBand</h2></Container>
-    <NewsletterBand lede="One email when a post goes out. Example copy." subscribe={{ label: "Subscribe", href: "/kit/site" }} rss={{ label: "RSS", href: "#" }} />
+    <NewsletterBand lede="One email when a post goes out. Example copy." subscribe={{ label: "Subscribe", href: go("/kit/site") }} rss={{ label: "RSS", href: "#" }} />
     <Container size="wide"><p class="text-sm text-muted-foreground">The orange closing band, one per page. With the site config's newsletter, <code>form</code> puts the field in the band.</p></Container>
   </section>
 
@@ -518,6 +499,26 @@ const personalSocials = [
       </ProductHero>
     </div>
     <Container size="wide"><p class="text-sm text-muted-foreground">Split over chalk, split with a terminal over copper, and centered over silver.</p></Container>
+  </section>
+
+  <section id="piece-product-visuals" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">ProductVisuals</h2></Container>
+    <Container size="wide">
+      <div class="max-w-3xl">
+        <TrendChart label="Signups a day" points={[
+          { label: "Day 1", value: 412, previous: 355 },
+          { label: "Day 2", value: 438, previous: 371 },
+          { label: "Day 3", value: 395, previous: 360 },
+          { label: "Day 4", value: 471, previous: 384 },
+          { label: "Day 5", value: 506, previous: 402 },
+          { label: "Day 6", value: 489, previous: 398 },
+          { label: "Day 7", value: 530, previous: 417 },
+          { label: "Day 8", value: 548, previous: 431 },
+          { label: "Day 9", value: 571, previous: 446 },
+          { label: "Day 10", value: 603, previous: 462 },
+        ]} />
+      </div>
+    </Container>
   </section>
 
   <section id="piece-brand-hero" class="flex flex-col gap-4 border-t pt-8">
@@ -591,22 +592,22 @@ const personalSocials = [
   </section>
   <section id="piece-site-footer" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter</h2></Container>
-    <div data-footer="columns"><SiteFooter wordmark="acme" maker="by Acme" lede="Free Rust tools, finished before they ship." columns={siteFooterColumns} socials={demoSocials} /></div>
-    <div data-footer="simple"><SiteFooter variant="simple" wordmark="acme" columns={siteFooterColumns} socials={demoSocials} /></div>
-    <div data-footer="minimal"><SiteFooter variant="minimal" wordmark="acme" socials={demoSocials.slice(0, 1)} /></div>
-    <div data-footer="calm"><SiteFooter variant="calm" wordmark="example" lede="Long notes on building software in the open." columns={readingColumns} rss="#" socials={demoSocials} /></div>
+    <div data-footer="columns"><SiteFooter href={go("/")} wordmark="acme" maker="by Acme" lede="Free Rust tools, finished before they ship." columns={siteFooterColumns} socials={demoSocials} /></div>
+    <div data-footer="simple"><SiteFooter href={go("/")} variant="simple" wordmark="acme" columns={siteFooterColumns} socials={demoSocials} /></div>
+    <div data-footer="minimal"><SiteFooter href={go("/")} variant="minimal" wordmark="acme" socials={demoSocials.slice(0, 1)} /></div>
+    <div data-footer="calm"><SiteFooter href={go("/")} variant="calm" wordmark="example" lede="Long notes on building software in the open." columns={readingColumns} rss="#" socials={demoSocials} /></div>
     <div data-footer="wash">
-      <SiteFooter wordmark="example" lede="Data loading for desktop apps: typed keys, one shared cache, refetch in the background." columns={siteFooterColumns} socials={demoSocials}>
+      <SiteFooter href={go("/")} wordmark="example" lede="Data loading for desktop apps: typed keys, one shared cache, refetch in the background." columns={siteFooterColumns} socials={demoSocials}>
         <WashGlow slot="stage" preset="chalk-dunes" />
       </SiteFooter>
     </div>
     <Container size="wide"><p class="text-sm text-muted-foreground">Columns, simple, minimal and calm (the blog's), then over a faded wash of the hero material that brightens around the cursor.</p></Container>
   </section>
 
-  <section id="piece-material-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">MaterialFooter</h2></Container>
+  <section id="footer-backdrop-material" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="material"</h2></Container>
     <div data-footer="closing">
-      <MaterialFooter
+      <SiteFooter backdrop="material"
         site="example"
         maker="studio"
         href="#"
@@ -618,13 +619,13 @@ const personalSocials = [
         aside="Remote · replies within a working day"
       />
     </div>
-    <div data-footer="plain"><MaterialFooter site="example" maker="studio" href="#" tagline="A small studio. We build web, mobile, and desktop software, carefully." columns={studioColumns} legal="© 2026 example. A small studio." /></div>
+    <div data-footer="plain"><SiteFooter backdrop="material" site="example" maker="studio" href="#" tagline="A small studio. We build web, mobile, and desktop software, carefully." columns={studioColumns} legal="© 2026 example. A small studio." /></div>
     <Container size="wide"><p class="text-sm text-muted-foreground">With a closing line, and plain. Always dark; the dithered name rusts under the cursor.</p></Container>
   </section>
 
-  <section id="piece-dot-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">DotFooter</h2></Container>
-    <DotFooter
+  <section id="footer-backdrop-dot" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="dot"</h2></Container>
+    <SiteFooter backdrop="dot"
       site="example"
       maker="by example"
       href="#"
@@ -636,9 +637,9 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-glyph-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">GlyphFooter</h2></Container>
-    <GlyphFooter
+  <section id="footer-backdrop-glyph" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="glyph"</h2></Container>
+    <SiteFooter backdrop="glyph"
       site="example"
       maker="by example"
       href="#"
@@ -650,9 +651,9 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-heat-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">HeatFooter</h2></Container>
-    <HeatFooter
+  <section id="footer-backdrop-heat" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="heat"</h2></Container>
+    <SiteFooter backdrop="heat"
       site="example"
       maker="by example"
       href="#"
@@ -666,9 +667,9 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-voxel-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">VoxelFooter</h2></Container>
-    <VoxelFooter
+  <section id="footer-backdrop-voxel" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="voxel"</h2></Container>
+    <SiteFooter backdrop="voxel"
       site="example"
       maker="by example"
       href="#"
@@ -682,9 +683,9 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-hatch-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">HatchFooter</h2></Container>
-    <HatchFooter
+  <section id="footer-backdrop-hatch" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="hatch"</h2></Container>
+    <SiteFooter backdrop="hatch"
       site="example"
       href="#"
       tagline="Software engineer. I build tools for the command line, the desktop and the web."
@@ -695,26 +696,6 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-calm-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">CalmFooter</h2></Container>
-    <CalmFooter
-      wordmark="example"
-      maker="by example"
-      href="#"
-      lede="Long notes on building software in the open: tools, desktop apps and the process behind them."
-      columns={readingColumns}
-      rss="#"
-      socials={[
-        { platform: "github", href: "https://github.com/" },
-        { platform: "x", href: "https://x.com/" },
-        { platform: "linkedin", href: "https://linkedin.com/" },
-      ]}
-      edit={{ label: "Edit this page on GitHub", href: "https://github.com/" }}
-    >
-      <Fragment slot="legal">© 2026 example. Words CC BY 4.0, code MIT.</Fragment>
-    </CalmFooter>
-    <Container size="wide"><p class="text-sm text-muted-foreground">SiteFooter's calm variant under its old name, so existing imports keep working.</p></Container>
-  </section>
   <section id="piece-section-head" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide" class="flex flex-col gap-12">
       <h2 class="text-lg font-medium">SectionHead</h2>
@@ -791,7 +772,7 @@ const personalSocials = [
   </section>
   <section id="piece-pricing-page" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">PricingPage per-tier slot</h2></Container>
-    <PricingPage {...productPricing} class="[--pricing-top:0px]">{(tier: (typeof productPricing.tiers)[number]) => <ButtonLink href={tier.href ?? "#"} size="lg" variant="outline" class="mt-6 w-full" data-demo="action">{tier.cta}</ButtonLink>}</PricingPage>
+    <PricingPage {...productPricing} class="[--pricing-top:0px]">{(tier: (typeof productPricing.tiers)[number]) => <Button href={tier.href ?? "#"} size="lg" variant="outline" class="mt-6 w-full" data-demo="action">{tier.cta}</Button>}</PricingPage>
   </section>
 
   <section id="piece-services-page" class="flex flex-col gap-4 border-t pt-8">

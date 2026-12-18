@@ -10,6 +10,21 @@ interface Props extends Omit<HTMLAttributes<"div">, "defaultValue" | "onChange" 
   value?: string | null;
 }
 
+const escapeAttribute = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const dataValue = /\sdata-value="([^"]*)"/;
+
+const markTabsState = (html: string, activeValue: string | null): string =>
+  html.replace(/<[a-z][^>]*>/gi, (tag) => {
+    if (!/\sdata-sw-tabs-(?:tab|panel)[\s>]/.test(tag) || /\sdata-state=/.test(tag)) return tag;
+    const match = dataValue.exec(tag);
+    if (!match) return tag;
+    const active = activeValue !== null && match[1] === escapeAttribute(activeValue);
+    const state = active ? ' data-state="active" data-active=""' : ' data-state="inactive"';
+    return tag.replace(match[0], `${match[0]}${state}`);
+  });
+
 const {
   defaultValue,
   orientation = "horizontal",
@@ -18,6 +33,8 @@ const {
   class: className,
   ...rest
 } = Astro.props;
+
+const content = markTabsState(await Astro.slots.render("default"), value ?? defaultValue ?? null);
 ---
 
 <TabsPrimitive.Root
@@ -29,5 +46,5 @@ const {
   {...rest}
   data-slot="tabs"
 >
-  <slot />
+  <Fragment set:html={content} />
 </TabsPrimitive.Root>

@@ -2,6 +2,10 @@
   container-type: inline-size;
 }
 
+[data-slot="book"][aria-pressed="false"] [data-part="back-face"] {
+  visibility: hidden;
+}
+
 [data-slot="book"] [data-face="ink"] {
   background-color: color-mix(in oklab, black 88%, var(--brand));
   color: color-mix(in oklab, white 92%, var(--brand));

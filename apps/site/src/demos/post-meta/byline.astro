@@ -1,0 +1,15 @@
+---
+import Byline from "#brand/blocks/content/byline.astro";
+import type { Author } from "@hmziqrs/brand-core/vocabulary";
+
+const author: Author = {
+  name: "Mira Chen",
+  href: "#",
+  socials: [
+    { platform: "x", href: "https://x.com/example" },
+    { platform: "github", href: "https://github.com/example" },
+  ],
+};
+---
+
+<Byline author={author} />

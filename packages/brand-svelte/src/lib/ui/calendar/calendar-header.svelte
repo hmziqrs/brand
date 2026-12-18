@@ -5,6 +5,7 @@
 	let {
 		ref = $bindable(null),
 		class: className,
+		children,
 		...restProps
 	}: CalendarPrimitive.HeaderProps = $props();
 </script>
@@ -18,6 +19,8 @@
 	{...restProps}
 >
 	{#snippet child({ props })}
-		<div {...props}></div>
+		<div {...props}>
+			{@render children?.()}
+		</div>
 	{/snippet}
 </CalendarPrimitive.Header>

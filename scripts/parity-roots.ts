@@ -32,13 +32,8 @@ const REST_SPREAD = /\{\.\.\.(rest|restProps|restAttrs)\}/;
 
 function twinPaths(piece: Piece, root: string): [Kit, string, string | null][] {
   const astroFile = piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro");
-  const svelte = piece.svelteFile.endsWith(".stories.svelte")
-    ? null
-    : join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
-  const astro =
-    astroFile === NOT_YET || astroFile.endsWith(".stories.astro")
-      ? null
-      : join(root, "packages/brand-astro/src", astroFile);
+  const svelte = piece.svelteFile === NOT_YET ? null : join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
+  const astro = astroFile === NOT_YET ? null : join(root, "packages/brand-astro/src", astroFile);
   return [
     ["svelte", "Svelte", svelte],
     ["astro", "Astro", astro],

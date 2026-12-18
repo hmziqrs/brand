@@ -47,8 +47,8 @@ export type TypeUsage = {
 type Piece = {
   name: string;
   group: string;
-  svelte: string;
   astro: string;
+  docs?: string;
   svelteFile: string;
   astroItem: string;
   astroFile?: string;
@@ -64,7 +64,6 @@ type Preview = Use["preview"];
 
 const env = (import.meta as { env?: { DEV?: boolean } }).env;
 const dev = env?.DEV ?? true;
-const storybook = dev ? "http://localhost:6007" : "/storybook";
 const siteBase = dev ? "http://localhost:4323" : "";
 const svelteApp = "http://localhost:5173";
 const astroApp = "http://localhost:4322";
@@ -445,25 +444,6 @@ function walk(dir: string, files: string[]) {
   }
 }
 
-function sanitize(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[ ’–—―′¿'\x60~!@#$%^&*()_|+\-=?;:'",.<>{}[\]\\/]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function storyPreview(path: string): Preview {
-  const source = readFileSync(path, "utf8");
-  const title = source.match(/\btitle:\s*(['"\x60])(.+?)\1/)?.[2];
-  const story = source.match(/<Story\b[^>]*?\bname=(['"])(.+?)\1/)?.[2];
-  if (!title || !story) return undefined;
-  return {
-    label: "Storybook · " + title.split("/").pop(),
-    href: storybook + "/?path=/story/" + sanitize(title) + "--" + sanitize(story),
-  };
-}
-
 let previewData: { pieces: Piece[]; gallery: Map<string, string> } | undefined;
 function previewSources() {
   if (previewData) return previewData;
@@ -481,31 +461,21 @@ function previewSources() {
 
 const known = (value: string | undefined) => Boolean(value && value !== "not yet");
 const pieceStory = (piece: Piece): Preview =>
-  known(piece.svelte)
-    ? { label: "Storybook · " + piece.name, href: storybook + "/?path=/story/" + piece.svelte }
-    : undefined;
+  piece.docs === undefined ? undefined : { label: "Docs · " + piece.name, href: siteBase + piece.docs };
 
 function routeOf(path: string): string | undefined {
   const segments = path.split("/").filter((s) => !/^\(.+\)$/.test(s));
   if (segments.some((s) => s.includes("[") || s === "404" || s === "+error")) return undefined;
+  if (segments[0] === "storybook") return undefined;
   return "/" + segments.join("/");
 }
 
 function previewSvelte(file: string, pieces: Piece[]): Preview {
   const svelteLib = "packages/brand-svelte/src/lib/";
   if (!file.startsWith(svelteLib)) return undefined;
-  if (file.endsWith(".stories.svelte")) return storyPreview(join(root, file));
   const rel = file.slice(svelteLib.length);
-  const piece = pieces.find((p) => p.svelteFile === rel && known(p.svelte));
-  if (piece) return pieceStory(piece);
-  const sibling = join(root, svelteLib, rel.replace(/\.(svelte|ts)$/, ".stories.svelte"));
-  try {
-    return storyPreview(sibling);
-  } catch {
-    const owner =
-      rel.startsWith("ui/") && pieces.find((p) => known(p.svelte) && dirname(p.svelteFile) === dirname(rel));
-    return owner ? pieceStory(owner) : undefined;
-  }
+  const piece = pieces.find((p) => p.svelteFile === rel);
+  return piece ? pieceStory(piece) : undefined;
 }
 
 function previewAstro(file: string, pieces: Piece[], gallery: Map<string, string>): Preview {
@@ -682,9 +652,7 @@ function radiusVerdict({ token, file, allow, off, paren, bracket }: JudgeInput):
   if (token === "rounded-none" || token === "rounded-full") return allow("reset");
   if (paren) return allow("variable");
   if (stockRadius.test(token))
-    return stockUi.some((dir) => file.startsWith(dir)) &&
-      !file.startsWith(stockUi[1] + "combobox/") &&
-      !file.endsWith(".stories.svelte")
+    return stockUi.some((dir) => file.startsWith(dir)) && !file.startsWith(stockUi[1] + "combobox/")
       ? allow("stock")
       : off;
   if (
@@ -697,10 +665,7 @@ function radiusVerdict({ token, file, allow, off, paren, bracket }: JudgeInput):
 }
 
 function shadowVerdict(token: string, file: string, allow: Allow, off: Verdict): Verdict {
-  const stock =
-    stockUi.some((dir) => file.startsWith(dir)) &&
-    !file.startsWith(stockUi[1] + "combobox/") &&
-    !file.endsWith(".stories.svelte");
+  const stock = stockUi.some((dir) => file.startsWith(dir)) && !file.startsWith(stockUi[1] + "combobox/");
   return stockShadow.test(token) && stock ? allow("stock") : off;
 }
 
@@ -835,7 +800,7 @@ export function typeUsage(): TypeUsage {
       const file = relative(root, path);
       if (seen.has(file) || excluded.some((x) => file === x || file.startsWith(x))) continue;
       seen.add(file);
-      elements += scanFile(path, file, /\.stories\./.test(file) ? "demo" : rootScope, { rows, combos, filesWithUses });
+      elements += scanFile(path, file, rootScope, { rows, combos, filesWithUses });
     }
   }
   const sorted = [...rows.values()].sort(

@@ -77,7 +77,7 @@ describe("contrast command", () => {
     expect(out.status).toBe(0);
     expect(out.stdout).toContain("Error fill text (kit)");
     expect(out.stdout).toContain(
-      "33 of 40 pairs pass AA in dark and light. 7 pass in dark only and have a light-mode waiver.",
+      "46 of 53 pairs pass AA in dark and light. 7 pass in dark only and have a light-mode waiver.",
     );
   });
 

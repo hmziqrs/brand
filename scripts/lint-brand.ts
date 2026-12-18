@@ -16,7 +16,13 @@ import {
 type Example =
   | { kind: "source"; file: string; rules: readonly SourceRule[] }
   | { kind: "html"; file: string; rules: readonly HtmlRule[] };
-type Check = { why: string; paths: readonly string[]; scan: () => Promise<string[]>; examples: readonly Example[] };
+type Check = {
+  why: string;
+  paths: readonly string[];
+  scan: () => Promise<string[]>;
+  examples: readonly Example[];
+  report?: boolean;
+};
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const at = (path: string): string => join(root, path);
@@ -113,6 +119,8 @@ const i18nCore = scope("i18n-core");
 const i18nStarters = scope("i18n-starters");
 const i18nRules: readonly SourceRule[] = ["literal-text", "rtl", "intl", "messages", "locale-links"];
 const starterRules: readonly SourceRule[] = ["rtl", "intl", "messages", "locale-links"];
+const wrapperScope = scope("wrapper");
+const greyScope = scope("grey-surface");
 
 const checks = {
   colors: {
@@ -148,6 +156,26 @@ const checks = {
     paths: classScopes.flatMap((target) => [...target.paths, ...target.stylesheet, ...target.defines]),
     scan: async () => [...new Set((await Promise.all(classScopes.map((target) => scan(target, ["classes"])))).flat())],
     examples: [],
+  },
+  "primitive-copy": {
+    why: "copies of a kit family's primitive; compose the primitive",
+    paths: [...new Set(classScopes.flatMap((target) => target.paths))],
+    scan: async () => [
+      ...new Set((await Promise.all(classScopes.map((target) => scan(target, ["primitive-copy"])))).flat()),
+    ],
+    examples: examples("primitive-copy", ["primitive-copy"]),
+  },
+  wrapper: {
+    why: "components that only re-render one kit component; compose it directly",
+    paths: wrapperScope.paths,
+    scan: () => scan(wrapperScope, ["wrapper"]),
+    examples: examples("wrapper", ["wrapper"]),
+  },
+  "grey-surface": {
+    why: "ad-hoc card fills; compose Card, Glass or OutlineCard",
+    paths: greyScope.paths,
+    scan: () => scan(greyScope, ["grey-surface"]),
+    examples: examples("grey-surface", ["grey-surface"]),
   },
   comments: {
     why: "comments or suppressions",
@@ -233,6 +261,11 @@ async function run(name: Name): Promise<boolean> {
   const tested = await Promise.all(check.examples.map(selfTest));
   const problems = [...missing, ...tested.flat(), ...(await check.scan())];
   if (!problems.length) return true;
+  if (check.report === true) {
+    console.warn(`${name}: ${problems.length} ${check.why}`);
+    for (const problem of problems) console.warn(`  warning: ${problem}`);
+    return true;
+  }
   console.error(`${name}: ${problems.length} ${check.why}`);
   for (const problem of problems) console.error(`  ${problem}`);
   return false;

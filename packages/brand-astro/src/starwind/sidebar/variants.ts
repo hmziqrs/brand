@@ -33,14 +33,14 @@ export const sidebarGap = tv({
 export const sidebarContainer = tv({
   base: [
     "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex",
-    "data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]",
-    "data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
+    "data-[side=left]:start-0 data-[side=left]:group-data-[collapsible=offcanvas]:start-[calc(var(--sidebar-width)_*_-1)]",
+    "data-[side=right]:end-0 data-[side=right]:group-data-[collapsible=offcanvas]:end-[calc(var(--sidebar-width)_*_-1)]",
   ],
   variants: {
     variant: {
       sidebar: [
         "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
-        "group-data-[side=left]:border-r group-data-[side=right]:border-l",
+        "group-data-[side=left]:border-e group-data-[side=right]:border-s",
       ],
       floating: "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]",
       inset: "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem+2px)]",
@@ -128,7 +128,7 @@ export const sidebarMenuAction = tv({
     "[&>svg]:size-4 [&>svg]:shrink-0",
     "after:absolute after:-inset-2 md:after:hidden",
     "peer-data-[size=sm]/menu-button:top-1",
-    "peer-data-[size=md]/menu-button:top-1.5",
+    "peer-data-[size=default]/menu-button:top-1.5",
     "peer-data-[size=lg]/menu-button:top-2.5",
     "group-data-[collapsible=icon]:hidden",
   ],
@@ -151,7 +151,7 @@ export const sidebarMenuBadge = tv({
     "peer-hover/menu-button:text-sidebar-accent-foreground",
     "peer-data-[active=true]/menu-button:text-sidebar-accent-foreground",
     "peer-data-[size=sm]/menu-button:top-1",
-    "peer-data-[size=md]/menu-button:top-1.5",
+    "peer-data-[size=default]/menu-button:top-1.5",
     "peer-data-[size=lg]/menu-button:top-2.5",
     "group-data-[collapsible=icon]:hidden",
   ],
@@ -182,13 +182,13 @@ export const sidebarMenuButton = tv({
     },
     size: {
       sm: "h-7 text-xs",
-      md: "h-8 text-sm",
+      default: "h-8 text-sm",
       lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
     },
   },
   defaultVariants: {
     variant: "default",
-    size: "md",
+    size: "default",
   },
 });
 
@@ -245,9 +245,9 @@ export const sidebarProvider = tv({
 
 export const sidebarRail = tv({
   base: [
-    "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear sm:flex",
-    "group-data-[side=left]:-right-4 group-data-[side=right]:left-0",
-    "after:absolute after:inset-y-0 after:left-1/2 after:w-[2px]",
+    "absolute inset-y-0 z-20 hidden w-4 ltr:-translate-x-1/2 rtl:-translate-x-1/2 transition-all ease-linear sm:flex",
+    "group-data-[side=left]:-end-4 group-data-[side=right]:start-0",
+    "after:absolute after:inset-y-0 after:start-1/2 after:w-[2px]",
     "hover:after:bg-sidebar-border",
     "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
     "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize",
@@ -255,8 +255,8 @@ export const sidebarRail = tv({
     "hover:group-data-[collapsible=offcanvas]:bg-sidebar",
     "group-data-[collapsible=offcanvas]:translate-x-0",
     "group-data-[collapsible=offcanvas]:after:start-full",
-    "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
-    "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
+    "[[data-side=left][data-collapsible=offcanvas]_&]:-end-2",
+    "[[data-side=right][data-collapsible=offcanvas]_&]:-start-2",
   ],
 });
 

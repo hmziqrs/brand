@@ -1,0 +1,20 @@
+---
+import Timeline from "#brand/components/timeline.astro";
+
+const steps = [
+  { title: "Draft", note: "Write the first version." },
+  { title: "Review", note: "Check the copy and the layout." },
+  { title: "Publish", note: "Put the page on the site." },
+];
+---
+
+<Timeline items={steps} class="max-w-md">
+  {
+    steps.map((step, i) => (
+      <Fragment slot={`item-${i}`}>
+        <p class="text-base font-medium text-foreground">{step.title}</p>
+        <p class="mt-1 text-sm text-muted-foreground">{step.note}</p>
+      </Fragment>
+    ))
+  }
+</Timeline>

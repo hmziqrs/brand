@@ -16,10 +16,9 @@
 	bind:this={ref}
 	data-slot="breadcrumb-ellipsis"
 	role="presentation"
-	aria-hidden="true"
 	class={cn("size-5 [&>svg]:size-4 flex items-center justify-center", className)}
 	{...restProps}
 >
-	<MoreHorizontalIcon class="lucide" />
+	<MoreHorizontalIcon class="lucide" aria-hidden="true" />
 	<span class="sr-only">{labels?.more ?? brandkit_common_more()}</span>
 </span>

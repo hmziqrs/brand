@@ -7,7 +7,7 @@ import type { Finding } from "../types.ts";
 export type KitMap = { prefixes: [string, string][]; dirs: string[]; keys: Set<string> };
 
 const primitive = /\.(?:svelte|astro|tsx|ts)$/;
-const skipped = /\.(?:stories|test|spec)\.|\.d\.ts$/;
+const skipped = /\.(?:test|spec)\.|\.d\.ts$/;
 const importSpec = /(?:\bfrom\s+|\bimport\s*\(?\s*|@import\s+(?:url\()?\s*)["']([^"']+)["']/g;
 const sourceDirective = /@source\s+["']([^"']+)["']/g;
 const importDirective = /@import\s+["']([^"']+)["']/g;
@@ -27,6 +27,24 @@ function primitivesIn(dir: string, out: string[] = []): string[] {
   return out;
 }
 
+function familyFiles(file: string): string[] {
+  const families = JSON.parse(readFileSync(file, "utf8")) as { families?: { primitive?: unknown }[] };
+  const primitives = new Set(
+    (families.families ?? [])
+      .map((family) => family.primitive)
+      .filter((name): name is string => typeof name === "string"),
+  );
+  const roster = join(dirname(file), "pieces.json");
+  if (primitives.size === 0 || !existsSync(roster)) return [];
+  const data = JSON.parse(readFileSync(roster, "utf8")) as {
+    pieces?: { name?: unknown; svelteFile?: unknown; astroFile?: unknown }[];
+  };
+  return (data.pieces ?? [])
+    .filter((piece) => typeof piece.name === "string" && primitives.has(piece.name))
+    .flatMap((piece) => [piece.svelteFile, piece.astroFile])
+    .filter((path): path is string => typeof path === "string" && primitive.test(path));
+}
+
 function rosterFiles(file: string): string[] {
   const data = JSON.parse(readFileSync(file, "utf8")) as { pieces?: { svelteFile?: unknown; astroFile?: unknown }[] };
   return (data.pieces ?? [])
@@ -42,7 +60,7 @@ export function kitMap(entries: readonly string[], cwd: string): KitMap {
     const dir = resolve(cwd, named ? entry.slice(eq + 1) : entry);
     if (named) map.prefixes.push([entry.slice(0, eq), dir]);
     if (dir.endsWith(".json")) {
-      for (const path of rosterFiles(dir)) map.keys.add(lastTwo(path));
+      for (const path of [...rosterFiles(dir), ...familyFiles(dir)]) map.keys.add(lastTwo(path));
       continue;
     }
     map.dirs.push(dir);

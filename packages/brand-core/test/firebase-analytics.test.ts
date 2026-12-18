@@ -584,7 +584,7 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
         <a id="download-link" href="https://example.com/files/app-1.2.zip" download>download</a>
         <a id="external-link" href="https://github.com/hmziqrs/brand/releases">github</a>
         <div data-slot="install-block" data-analytics-pkg="@scope/pkg">
-          <div data-slot="segmented" data-value="bun">
+          <div data-slot="tab-strip" data-value="bun">
             <button type="button" data-value="bun" aria-pressed="true"></button>
             <button type="button" data-value="npm" aria-pressed="false"></button>
           </div>
@@ -657,6 +657,43 @@ describe("initFirebaseAnalytics auto-instrumentation", () => {
     expect(bridge.queue).toContainEqual({
       name: "install_copy",
       params: { manager: "bun", pkg: "@scope/pkg" },
+    });
+  });
+  it("queues toc_click from the docs right rail rendered by PostContents variant rail", async () => {
+    const win = new Window({ url: "https://example.com/docs" });
+    const doc = win.document;
+    doc.write(
+      `<!doctype html><html><head><title>Docs</title></head><body>
+        <nav data-slot="post-contents" data-variant="rail">
+          <p>On this page</p>
+          <div data-slot="toc" data-rail-driver="scrollspy" class="relative">
+            <ul>
+              <li><a id="rail-link" href="#getting-started"><span data-rail-label>Getting started</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </body></html>`,
+    );
+    const fakeWindow = win as unknown as {
+      __brandAnalytics?: BrandAnalyticsBridge;
+      requestIdleCallback: (callback: () => void) => number;
+    };
+    fakeWindow.requestIdleCallback = (callback) => {
+      callback();
+      return 1;
+    };
+    vi.stubGlobal("window", win);
+    vi.stubGlobal("document", doc);
+    initFirebaseAnalytics(config);
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    const bridge = fakeWindow.__brandAnalytics;
+    if (!bridge) throw new Error("Missing analytics bridge");
+    const link = doc.querySelector("#rail-link");
+    if (!link) throw new Error("Missing rail link");
+    link.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
+    expect(bridge.queue).toContainEqual({
+      name: "toc_click",
+      params: { section: "getting-started", page_path: "/docs" },
     });
   });
 });

@@ -18,7 +18,7 @@ const familyProps = typeof family === "object" ? family : {};
 ---
 
 <footer {...rest} data-slot={slot} class={cn("relative border-t border-border bg-background text-foreground", stageHtml && "isolate overflow-hidden", className)}>
-  {stageHtml && <div aria-hidden="true" data-slot="footer-stage" class="absolute inset-0 -z-10" set:html={stageHtml} />}
+  {stageHtml && <div aria-hidden="true" data-slot="footer-stage" class="absolute inset-0 -z-10 overflow-hidden" set:html={stageHtml} />}
   {has("top") && <slot name="top" />}
   <Container size={size} class="flex flex-col gap-16 pt-16">
     {(has("brand") || has("columns")) && (

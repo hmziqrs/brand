@@ -48,6 +48,7 @@ export function createLocaleSuggest(settings: () => LocaleSuggestOptions) {
         },
       }).href;
       (options.navigate ?? ((to: string) => window.location.assign(to)))(href);
+      busy = false;
     },
     decline() {
       if (target) settings().track?.("declined", target);

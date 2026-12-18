@@ -1,0 +1,10 @@
+---
+import Banner from "#brand/components/banner.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+---
+
+<div class="flex w-full min-w-0 flex-col gap-4">
+  <Banner title="Recurring invoices" description="Set a custom schedule for each client." dismissible>
+    <Button slot="actions" size="sm" variant="outline">Learn more</Button>
+  </Banner>
+</div>

@@ -5,8 +5,7 @@ import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
 import type { PostContentsProps } from "@hmziqrs/brand-core/props";
-import Toc from "#brand/components/toc.astro";
-import RailNav from "#brand/components/rail-nav.astro";
+import Rail from "#brand/components/rail.astro";
 
 type Props = Root<"nav", PostContentsProps>;
 
@@ -30,7 +29,7 @@ const ring = 2 * Math.PI * 20;
   variant === "inline" ? (
     <nav {...rest} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-card border px-6 py-6 text-sm", className)}>
       <p class={cn("mb-3", recipes.type.label)}>{label}</p>
-      <Toc items={items} numbered={numbered} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
+      <Rail items={items} driver="scrollspy" numbered={numbered} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
     </nav>
   ) : variant === "float" ? (
     <nav
@@ -42,7 +41,7 @@ const ring = 2 * Math.PI * 20;
       aria-label={label}
       class={cn(
         "fixed bottom-4 z-40 transition-opacity duration-200 data-away:invisible data-away:opacity-0 motion-reduce:transition-none",
-        "data-[side=left]:left-4 data-[side=right]:right-4",
+        "data-[side=left]:start-4 data-[side=right]:end-4",
         className,
       )}
     >
@@ -52,11 +51,11 @@ const ring = 2 * Math.PI * 20;
         hidden
         class={cn(
           "absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-overlay border bg-background px-4 py-3 text-sm shadow-overlay",
-          "data-[side=left]:left-0 data-[side=right]:right-0",
+          "data-[side=left]:start-0 data-[side=right]:end-0",
         )}
       >
         <p class={cn("mb-2", recipes.type.label)}>{label}</p>
-        <Toc items={items} numbered={numbered} />
+        <Rail items={items} driver="scrollspy" numbered={numbered} />
       </div>
       <button
         type="button"
@@ -91,14 +90,7 @@ const ring = 2 * Math.PI * 20;
       class={cn("text-sm lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:self-start", className)}
     >
       <p class={cn("mb-3", recipes.type.label)}>{label}</p>
-      <div class="relative">
-        <span
-          data-rail-marker
-          aria-hidden="true"
-          class="pointer-events-none absolute top-0 start-0 w-px bg-primary opacity-0 transition-[transform,height,opacity] duration-300 ease-out motion-reduce:transition-none"
-        />
-        <RailNav items={items} numbered={numbered} />
-      </div>
+      <Rail items={items} driver="scrollspy" numbered={numbered} marker />
     </nav>
   ) : (
     <nav
@@ -108,48 +100,35 @@ const ring = 2 * Math.PI * 20;
       class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-s ps-6" : "border-e pe-6", className)}
     >
       <p class={cn("mb-2", recipes.type.label)}>{label}</p>
-      <Toc items={items} numbered={numbered} />
+      <Rail items={items} driver="scrollspy" numbered={numbered} />
     </nav>
   )
 }
 
 <script>
+  import { isInteractive, isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { mountEach } from "@hmziqrs/brand-core/page";
-  import { scrollSpy } from "@hmziqrs/brand-core/scroll-spy";
+  import { RAIL_CHANGE_EVENT } from "@hmziqrs/brand-core/rail";
 
   mountEach<HTMLElement>("[data-slot='post-contents']", (root) => {
-    const links = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
-    const ids = links.map((link) => decodeURIComponent(link.hash.slice(1)));
-    if (!ids.length) return;
     const current = root.querySelector<HTMLElement>("[data-float-current]");
-    const marker = root.querySelector<HTMLElement>("[data-rail-marker]");
-    const place = () => {
-      const link = links.find((l) => l.getAttribute("aria-current") === "location");
-      if (!marker || !link) return;
-      marker.style.transform = `translateY(${link.offsetTop}px)`;
-      marker.style.height = `${link.offsetHeight}px`;
-      marker.classList.remove("opacity-0");
+    const show = (label: string) => {
+      if (current) current.textContent = label;
     };
-    const stops = [
-      scrollSpy(ids, (id) => {
-        for (const link of links) {
-          const mine = decodeURIComponent(link.hash.slice(1)) === id;
-          if (mine) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-          if (current && mine) current.textContent = (link.querySelector("[data-rail-label]")?.textContent ?? "").trim();
-        }
-        place();
-      }),
-    ];
-    if (marker) {
-      window.addEventListener("resize", place);
-      stops.push(() => window.removeEventListener("resize", place));
-    }
+    const onChange = (event: Event) => show((event as CustomEvent<{ label: string }>).detail.label);
+    const sync = () => {
+      const link = root.querySelector<HTMLElement>("[data-rail-driver] [aria-current]");
+      const name = link?.querySelector<HTMLElement>("[data-rail-label]") ?? link;
+      if (name) show(name.textContent?.trim() ?? "");
+    };
+    root.addEventListener(RAIL_CHANGE_EVENT, onChange);
+    sync();
+    const stops: Array<() => void> = [() => root.removeEventListener(RAIL_CHANGE_EVENT, onChange)];
     if (root.dataset.variant === "float") stops.push(float(root));
     return () => {
       for (const stop of stops) stop();
     };
-  });
+  }, { skipIslands: true });
 
   function float(root: HTMLElement): () => void {
     const list = root.querySelector<HTMLElement>("[data-float-list]");
@@ -197,8 +176,9 @@ const ring = 2 * Math.PI * 20;
   };
 
   document.addEventListener("click", (event) => {
-    const target = event.target as HTMLElement | null;
+    const target = event.target instanceof Element ? event.target : null;
     for (const root of document.querySelectorAll<HTMLElement>("[data-slot='post-contents'][data-variant='float']")) {
+      if (isIslandOwned(root)) continue;
       if (!target || !root.contains(target)) setOpen(root, false);
       else if (target.closest("[data-float-button]")) {
         setOpen(root, root.querySelector<HTMLElement>("[data-float-button]")?.getAttribute("aria-expanded") !== "true");
@@ -207,7 +187,12 @@ const ring = 2 * Math.PI * 20;
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='post-contents'][data-variant='float']")) setOpen(root, false);
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    const open = [...document.querySelectorAll<HTMLElement>("[data-slot='post-contents'][data-variant='float']")].filter(
+      (root) => !isIslandOwned(root) && isInteractive(root) && root.querySelector("[data-float-button]")?.getAttribute("aria-expanded") === "true",
+    );
+    if (open.length === 0) return;
+    event.preventDefault();
+    for (const root of open) setOpen(root, false);
   });
 </script>

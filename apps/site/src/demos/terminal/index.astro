@@ -1,0 +1,21 @@
+---
+import TerminalWindow from "#brand/components/terminal-window.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
+import type { TerminalLineData } from "@hmziqrs/brand-core/data";
+
+const lines: TerminalLineData[] = [
+  ["cmd", "bun add @hmziqrs/brand-svelte"],
+  ["ok", "Added 1 package"],
+  ["note", "Start the docs site"],
+  ["cmd", "bun run dev"],
+  ["kv", "Status", "Ready"],
+  ["step", "Open", "/docs/"],
+];
+---
+
+<TerminalWindow title="Terminal">
+  <TerminalBody>
+    {lines.map((line) => <TerminalLine line={line} wrap />)}
+  </TerminalBody>
+</TerminalWindow>

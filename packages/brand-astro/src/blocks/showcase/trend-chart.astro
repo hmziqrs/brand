@@ -1,0 +1,240 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "#brand/brand-utils.ts";
+import { trendChartLayout, trendChartSvg } from "@hmziqrs/brand-core/charts";
+import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
+import type { TrendChartProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_trend_chart_aria } from "$paraglide/messages/brandkit_kit_trend_chart_aria.js";
+import { getLocale } from "$paraglide/runtime.js";
+
+interface Props extends TrendChartProps, Omit<HTMLAttributes<"figure">, keyof TrendChartProps | "class"> {
+  class?: string;
+}
+
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const {
+  points,
+  label,
+  height = 160,
+  format = (n: number) => formatNumber(n, locale),
+  axis = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`),
+  names = ["This period", "Previous"],
+  class: className,
+  ...rest
+} = Astro.props;
+
+const ssrWidth = 560;
+const layout = trendChartLayout(points, ssrWidth, height);
+const tickText = layout.ticks.map((t) => axis(t));
+const svgMarkup = trendChartSvg(points, ssrWidth, height, tickText);
+const total = points.reduce((n, p) => n + p.value, 0);
+const describe = (p: TrendChartProps["points"][number]) =>
+  `${p.label}: ${names[0]} ${format(p.value)}${p.previous === undefined ? "" : `, ${names[1]} ${format(p.previous)}`}`;
+const tips = points.map((p) => ({
+  label: p.label,
+  value: p.value,
+  ...(p.previous === undefined ? {} : { previous: p.previous }),
+  shown: format(p.value),
+  ...(p.previous === undefined ? {} : { shownPrevious: format(p.previous) }),
+  text: describe(p),
+}));
+const valueNow = Math.max(0, layout.last);
+const valueText = tips[valueNow]?.text ?? label;
+const ariaLabel = brandkit_kit_trend_chart_aria({
+  label,
+  count: points.length,
+  total: format(total),
+  first: format(points[0]?.value ?? 0),
+  last: format(points.at(-1)?.value ?? 0),
+});
+---
+
+<figure {...rest} data-slot="trend-chart" class={cn("flex min-w-0 flex-col gap-2", className)}>
+  <figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs">
+    <span class="font-medium">{label}</span>
+    {
+      layout.prev !== "" && (
+        <span class="flex gap-3 text-muted-foreground">
+          <span class="inline-flex items-center gap-2"><i aria-hidden="true" class="h-1 w-3 rounded-full bg-primary"></i>{names[0]}</span>
+          <span class="inline-flex items-center gap-2"><i aria-hidden="true" class="w-3 border-t-2 border-dashed border-muted-foreground"></i>{names[1]}</span>
+        </span>
+      )
+    }
+  </figcaption>
+  <div
+    data-trend-plot
+    data-height={height}
+    data-points={JSON.stringify(tips)}
+    data-ticks={JSON.stringify(tickText)}
+    data-names={JSON.stringify(names)}
+    class="relative w-full rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+    style={`height: ${height}px`}
+    role="slider"
+    aria-label={ariaLabel}
+    aria-valuemin={0}
+    aria-valuemax={valueNow}
+    aria-valuenow={valueNow}
+    aria-valuetext={valueText}
+    tabindex="0"
+  >
+    <svg width={ssrWidth} height={height} aria-hidden="true" direction="ltr" class="overflow-visible" set:html={svgMarkup}></svg>
+  </div>
+</figure>
+
+<script>
+  import { trendChartLayout, trendChartSvg } from "@hmziqrs/brand-core/charts";
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  type Tip = { label: string; value: number; previous?: number; shown: string; shownPrevious?: string; text: string };
+  type Node = { node: HTMLElement; label: HTMLElement; value: HTMLElement; prev: HTMLElement; prevValue: HTMLElement };
+  type Chart = {
+    plot: HTMLElement;
+    svg: SVGSVGElement;
+    tip: Node;
+    points: Tip[];
+    ticks: string[];
+    height: number;
+    last: number;
+    width: number;
+    hover: number | null;
+    chosen: number | null;
+  };
+
+  const forward = new Set(["ArrowRight", "ArrowUp"]);
+  const backward = new Set(["ArrowLeft", "ArrowDown"]);
+  const clamp = (n: number, last: number) => Math.min(last, Math.max(0, n));
+  const nextIndex = (key: string, hover: number | null, last: number): number | null => {
+    if (key === "Home") return 0;
+    if (key === "End") return last;
+    const d = forward.has(key) ? 1 : backward.has(key) ? -1 : 0;
+    if (!d) return null;
+    return hover === null ? (d > 0 ? 0 : last) : clamp(hover + d, last);
+  };
+  const setDisplay = (el: Element | null, on: boolean) => el?.setAttribute("display", on ? "inline" : "none");
+  const layoutOf = (c: Chart) => trendChartLayout(c.points, c.width, c.height);
+
+  const make = (tag: string, className: string, text = "") => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  };
+  const row = (name: string, value: HTMLElement) => {
+    const p = make("p", "flex justify-between gap-4");
+    p.append(make("span", "text-muted-foreground", name), value);
+    return p;
+  };
+  const buildTip = (names: string[]): Node => {
+    const node = make("div", "pointer-events-none absolute top-1 min-w-32 rounded-overlay border bg-background px-3 py-2 text-xs shadow-overlay");
+    node.hidden = true;
+    const label = make("p", "font-medium");
+    const value = make("span", "font-medium tabular-nums");
+    const prev = document.createElement("div");
+    const prevValue = make("span", "tabular-nums");
+    prev.hidden = true;
+    prev.append(row(names[1] ?? "", prevValue));
+    node.append(label, row(names[0] ?? "", value), prev);
+    return { node, label, value, prev, prevValue };
+  };
+
+  const readChart = (plot: HTMLElement): Chart | null => {
+    const svg = plot.querySelector("svg");
+    const points: Tip[] = JSON.parse(plot.dataset.points ?? "[]");
+    if (!svg || !points.length) return null;
+    const tip = buildTip(JSON.parse(plot.dataset.names ?? "[]"));
+    plot.append(tip.node);
+    return {
+      plot,
+      svg,
+      tip,
+      points,
+      ticks: JSON.parse(plot.dataset.ticks ?? "[]"),
+      height: Number(plot.dataset.height),
+      last: points.length - 1,
+      width: plot.clientWidth || Number(svg.getAttribute("width")),
+      hover: null,
+      chosen: null,
+    };
+  };
+
+  const paintTip = (c: Chart, p: Tip, x: number) => {
+    c.tip.node.style.left = `${Math.min(Math.max(x + 12, 4), Math.max(4, c.width - 150))}px`;
+    c.tip.label.textContent = p.label;
+    c.tip.value.textContent = p.shown;
+    c.tip.prev.hidden = p.previous === undefined;
+    c.tip.prevValue.textContent = p.shownPrevious ?? "";
+  };
+
+  const paint = (c: Chart) => {
+    const at = c.chosen ?? c.last;
+    c.plot.setAttribute("aria-valuenow", String(at));
+    c.plot.setAttribute("aria-valuetext", c.points[at]?.text ?? "");
+    const p = c.hover === null ? undefined : c.points[c.hover];
+    const guide = c.svg.querySelector("[data-trend-guide]");
+    const dot = c.svg.querySelector("[data-trend-dot]");
+    setDisplay(guide, p !== undefined);
+    setDisplay(dot, p !== undefined);
+    c.tip.node.hidden = p === undefined;
+    if (!p || c.hover === null) return;
+    const layout = layoutOf(c);
+    const x = layout.xAt(c.hover);
+    guide?.setAttribute("x1", String(x));
+    guide?.setAttribute("x2", String(x));
+    dot?.setAttribute("cx", String(x));
+    dot?.setAttribute("cy", String(layout.yAt(p.value)));
+    paintTip(c, p, x);
+  };
+
+  const render = (c: Chart) => {
+    c.svg.setAttribute("width", String(c.width));
+    c.svg.innerHTML = trendChartSvg(c.points, c.width, c.height, c.ticks);
+    paint(c);
+  };
+
+  const indexAt = (c: Chart, clientX: number) => {
+    const box = c.plot.getBoundingClientRect();
+    const layout = layoutOf(c);
+    return clamp(Math.round((clientX - box.left - layout.axisW) / (layout.step || 1)), c.last);
+  };
+
+  mountEach<HTMLElement>("[data-trend-plot]", (plot) => {
+    if (isIslandOwned(plot)) return;
+    const chart = readChart(plot);
+    if (!chart) return;
+    const onMove = (event: PointerEvent) => {
+      chart.hover = chart.chosen = indexAt(chart, event.clientX);
+      paint(chart);
+    };
+    const onLeave = () => {
+      chart.hover = null;
+      paint(chart);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") return onLeave();
+      const next = nextIndex(event.key, chart.hover, chart.last);
+      if (next === null) return;
+      event.preventDefault();
+      chart.hover = chart.chosen = next;
+      paint(chart);
+    };
+    const resize = new ResizeObserver(() => {
+      const width = plot.clientWidth;
+      if (!width || width === chart.width) return;
+      chart.width = width;
+      render(chart);
+    });
+    plot.addEventListener("pointermove", onMove);
+    plot.addEventListener("pointerleave", onLeave);
+    plot.addEventListener("keydown", onKey);
+    resize.observe(plot);
+    render(chart);
+    return () => {
+      resize.disconnect();
+      plot.removeEventListener("pointermove", onMove);
+      plot.removeEventListener("pointerleave", onLeave);
+      plot.removeEventListener("keydown", onKey);
+      chart.tip.node.remove();
+    };
+  });
+</script>

@@ -67,5 +67,5 @@ const index = carouselIndex(initial, scenes.length);
     });
     toggle?.addEventListener("click", play);
     return () => { controller.destroy(); toggle?.removeEventListener("click", play); listeners.forEach(remove => remove()); };
-  });
+  }, { skipIslands: true });
 </script>

@@ -1,0 +1,13 @@
+---
+import TabStrip from "#brand/components/tab-strip.astro";
+
+const items = [
+  { value: "bun", label: "Bun" },
+  { value: "npm", label: "npm" },
+];
+---
+
+<TabStrip variant="segmented" driver="panel" label="Package manager" items={items} value="bun">
+  <p slot="panel-bun" class="font-mono text-sm text-muted-foreground">bun add example-tool</p>
+  <p slot="panel-npm" class="font-mono text-sm text-muted-foreground">npm install example-tool</p>
+</TabStrip>

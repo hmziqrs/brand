@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "ignoreDeprecations": "6.0",
+    "resolveJsonModule": true,
     "types": ["bun"]
   },
   "include": ["index.ts", "bin/*.ts", "src/**/*.ts", "test/**/*.ts", "tsup.config.ts", "oxlint.d.ts", "oxlint/*.d.ts"]

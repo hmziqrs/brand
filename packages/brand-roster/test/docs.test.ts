@@ -1,0 +1,230 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, test } from "bun:test";
+import {
+  BLOCK_GROUPS,
+  DOCS_GROUPS,
+  docsPage,
+  docsPages,
+  docsProblems,
+  llmsFull,
+  type KitExports,
+  llmsIndex,
+  pageMarkdown,
+  PIECES,
+  REMOVED,
+  registryData,
+  SETUP,
+  BRAND_GUIDE,
+  TOOLS,
+} from "../docs.ts";
+
+const NO_KIT: KitExports = { barrel: new Map(), subpaths: new Map(), astroFile: () => false };
+
+const APPENDIX_A_PAGE_SLUGS = [
+  "color",
+  "typography",
+  "spacing-radius-shadow",
+  "materials",
+  "logo",
+  "icon",
+  "brand-art",
+  "backdrop",
+  "button",
+  "input",
+  "field",
+  "choice",
+  "select",
+  "date-picker",
+  "slider",
+  "chip",
+  "search",
+  "file-drop",
+  "preferences",
+  "rail",
+  "tab-strip",
+  "menu",
+  "nav-bar",
+  "breadcrumb",
+  "pagination",
+  "pager",
+  "sidebar",
+  "copy-row",
+  "code-block",
+  "terminal",
+  "card",
+  "window",
+  "tag",
+  "avatar",
+  "separator",
+  "dialog",
+  "popover",
+  "disclosure",
+  "carousel",
+  "list-row",
+  "table",
+  "chart",
+  "layout",
+  "notice",
+  "toast",
+  "progress",
+  "skeleton",
+  "empty-state",
+  "confirm",
+  "stat",
+  "heading",
+  "prose",
+  "timeline",
+  "post-meta",
+  "comments",
+  "notification-list",
+  "chat",
+  "book",
+  "forms",
+];
+
+const pagesOf = (kind: string) => DOCS_GROUPS.flatMap((group) => group.pages).filter((page) => page.kind === kind);
+
+describe("DOCS_GROUPS", () => {
+  test("has 4 guides, 4 foundations and 55 component pages", () => {
+    expect(pagesOf("guide")).toHaveLength(4);
+    expect(pagesOf("foundation")).toHaveLength(4);
+    expect(pagesOf("component")).toHaveLength(55);
+    expect(docsPages()).toHaveLength(63);
+  });
+
+  test("component and foundation slugs match Appendix A of the architecture plan", () => {
+    const slugs = DOCS_GROUPS.flatMap((group) => group.pages)
+      .filter((page) => page.kind !== "guide")
+      .map((page) => page.slug);
+    expect(slugs).toEqual(APPENDIX_A_PAGE_SLUGS);
+  });
+
+  test("lists the getting started guides in order", () => {
+    const guides = DOCS_GROUPS[0]?.pages.map((page) => page.href);
+    expect(guides).toEqual(["/docs/", "/docs/install/", "/docs/setup/", "/docs/agents/"]);
+  });
+
+  test("every piece name is placed once", () => {
+    const placed = [
+      ...DOCS_GROUPS.flatMap((group) => group.pages.flatMap((page) => [...page.pieces])),
+      ...BLOCK_GROUPS.flatMap((block) => [...block.pieces]),
+      ...TOOLS,
+    ];
+    const duplicates = placed.filter((name, index) => placed.indexOf(name) !== index);
+    expect(duplicates).toEqual([]);
+  });
+
+  test("every roster piece outside REMOVED is placed", () => {
+    const placed = new Set(docsProblems().filter((line) => line.includes("in no docs page")));
+    expect([...placed]).toEqual([]);
+    const roster = PIECES.map((piece) => piece.name).filter((name) => !REMOVED.includes(name));
+    expect(roster.length).toBeGreaterThan(0);
+  });
+
+  test("setup and brand guide pieces sit on their guides", () => {
+    expect(docsPage("setup")?.pieces.map((piece) => piece.name)).toEqual(
+      SETUP.filter((name) => PIECES.some((piece) => piece.name === name)),
+    );
+    expect(BRAND_GUIDE).toContain("Icons");
+  });
+});
+
+describe("docsPage", () => {
+  test("rail has the route, scrollspy, static, numbered, marker and parts sections", () => {
+    const rail = docsPage("rail");
+    expect(rail?.href).toBe("/docs/components/rail/");
+    expect(rail?.md).toBe("/docs/components/rail.md");
+    const ids = rail?.sections.map((section) => section.id) ?? [];
+    for (const id of ["route", "scrollspy", "static", "numbered", "marker", "parts"]) {
+      expect(ids).toContain(id);
+    }
+    expect(rail?.family?.primitive).toBe("Rail");
+    expect(rail?.props).toContain("RailProps");
+  });
+
+  test("returns undefined for an unknown slug", () => {
+    expect(docsPage("no-such-page")).toBeUndefined();
+  });
+});
+
+describe("pageMarkdown", () => {
+  test("starts with the title and includes the props table", () => {
+    const rail = docsPage("rail");
+    expect(rail).toBeDefined();
+    if (!rail) return;
+    const markdown = pageMarkdown(
+      rail,
+      { RailProps: [{ name: "items", type: "readonly RailItemData[]", optional: true }] },
+      {},
+      NO_KIT,
+    );
+    expect(markdown.startsWith("# Rail")).toBe(true);
+    expect(markdown).toContain("## Props");
+    expect(markdown).toContain("| items | `readonly RailItemData[]` | yes |");
+    expect(markdown).toContain("## Do not");
+  });
+
+  test("embeds demo snippets for the page verbatim", () => {
+    const rail = docsPage("rail");
+    if (!rail) throw new Error("rail page missing");
+    const markdown = pageMarkdown(rail, {}, { "rail/route": { svelte: "<Rail />", astro: "<Rail />" } }, NO_KIT);
+    expect(markdown).toContain("### route\n\n```svelte\n<Rail />\n```\n\n```astro\n<Rail />\n```");
+  });
+});
+
+describe("registry", () => {
+  const kit: KitExports = {
+    barrel: new Map([["Rail", "components/rail.svelte"]]),
+    subpaths: new Map([["ui/select", new Set(["Select"])]]),
+    astroFile: () => false,
+  };
+  const registry = registryData({}, {}, {}, kit);
+  const piece = (name: string) => registry.pieces.find((item) => item.name === name);
+
+  test("emits a svelte import only for names the barrel or a ui index exports", () => {
+    expect(piece("Rail")?.svelte.import).toBe('import { Rail } from "@hmziqrs/brand-svelte"');
+    expect(piece("Select")?.svelte.import).toBe('import { Select } from "@hmziqrs/brand-svelte/ui/select"');
+    expect(piece("Dialog")?.svelte.import).toBeNull();
+  });
+
+  test("every astro file it names exists in brand-astro", () => {
+    const astroRoot = fileURLToPath(new URL("../../brand-astro/src/", import.meta.url));
+    const missing = registry.pieces.flatMap((item) =>
+      item.astro.file !== null && !existsSync(join(astroRoot, item.astro.file))
+        ? [`${item.name}: ${item.astro.file}`]
+        : [],
+    );
+    expect(missing).toEqual([]);
+  });
+
+  test("page entries carry the page href, not the markdown href", () => {
+    const rail = registry.pages.find((page) => page.slug === "rail");
+    expect(rail?.href).toBe("/docs/components/rail/");
+  });
+});
+
+describe("llms", () => {
+  test("llmsFull keeps whole pages within maxChars", () => {
+    expect(llmsFull(["aaaa", "bbbb"], 10)).toBe("aaaa\n");
+    expect(llmsFull(["aaaa", "bbbb"], 4)).toBe("");
+    const all = llmsFull(["aaaa", "bbbb"], 100);
+    expect(all).toContain("aaaa");
+    expect(all).toContain("bbbb");
+  });
+
+  test("llmsFull with the default budget stays under 480000 characters", () => {
+    const pages = docsPages().map((page) => pageMarkdown(page, {}, {}, NO_KIT));
+    expect(llmsFull(pages).length).toBeLessThanOrEqual(480_000);
+  });
+
+  test("llmsIndex lists the rail family with its drivers and the find command", () => {
+    const index = llmsIndex();
+    expect(index.startsWith("# hmziq brand")).toBe(true);
+    expect(index).toContain("bunx hmziq-brand find <need>");
+    expect(index).toContain("- [Rail](/docs/components/rail.md)");
+    expect(index).toContain("drivers route|scrollspy|static");
+    expect(index).toContain("## Do NOT create");
+  });
+});

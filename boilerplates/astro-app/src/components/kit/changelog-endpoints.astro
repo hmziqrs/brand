@@ -1,16 +1,18 @@
 ---
+import TabStrip from "#brand/components/tab-strip.astro";
 import { cn } from "#brand/brand-utils.ts";
 
-type Tab = { path: string; spot: string; kind: "md" | "json" | "docs" };
+type Tab = { value: string; path: string };
 
 const tabs: Tab[] = [
-  { path: "/posts/vibe-coding-astro-cloudflare.md", spot: "md", kind: "md" },
-  { path: "/readme.md", spot: "md", kind: "md" },
-  { path: "/api/readme.json", spot: "json", kind: "json" },
-  { path: "/api-docs", spot: "docs", kind: "docs" },
+  { value: "post", path: "/posts/vibe-coding-astro-cloudflare.md" },
+  { value: "readme", path: "/readme.md" },
+  { value: "json", path: "/api/readme.json" },
+  { value: "docs", path: "/api-docs" },
 ];
 
 const label = (t: Tab) => (t.path.startsWith("/posts/") ? "/posts/{slug}.md" : t.path);
+const items = tabs.map((t) => ({ value: t.value, label: label(t) }));
 
 const post = [
   "Third attempt at a personal blog. The first was Next.js on GitHub Pages. The second was full-stack Rust in Dioxus. Burned out, parked it permanently. Finally got this one built.",
@@ -57,44 +59,29 @@ const api: [string, string][] = [
   ["/api/{page}.json", "Page configuration"],
 ];
 
-const id = `endpoints-${Math.random().toString(36).slice(2, 8)}`;
 const md = (line: string) => cn("whitespace-pre-wrap [overflow-wrap:anywhere]", line.startsWith("#") ? "font-semibold text-foreground" : line.startsWith(">") ? "border-l-2 border-primary/50 pl-3 text-foreground/85" : "text-foreground/85");
 ---
 
-<div data-slot="endpoints-sketch" data-picked="0" class="flex flex-col">
-  <div role="tablist" aria-label="Endpoints added in 0.0.2" class="flex gap-1 overflow-x-auto border-b border-foreground/10 px-2 py-2">
-    {tabs.map((t, i) => (
-      <button
-        type="button"
-        role="tab"
-        id={`${id}-tab-${i}`}
-        data-tab={i}
-        data-spot={t.spot}
-        data-path={t.path}
-        aria-selected={i === 0 ? "true" : "false"}
-        aria-controls={`${id}-panel`}
-        class="h-7 shrink-0 rounded-control px-3 font-mono text-xs whitespace-nowrap text-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
-      >{label(t)}</button>
-    ))}
-  </div>
+<div data-slot="endpoints-sketch" data-picked="post" class="flex flex-col">
+  <TabStrip variant="segmented" driver="pressed" label="Endpoints added in 0.0.2" value={tabs[0].value} items={items} class="m-2" />
   <div class="flex items-center gap-2 border-b border-foreground/10 px-4 py-2 font-mono text-xs">
     <span class="inline-flex h-5 items-center rounded-control bg-green/15 px-2 py-0 text-xs font-medium text-green">GET</span>
     <span data-url class="min-w-0 truncate text-foreground">blog.acme.test{tabs[0].path}</span>
   </div>
-  <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-0`} class="relative h-[19rem] overflow-hidden px-4 py-4 font-mono text-xs sm:h-[20rem] sm:text-sm">
+  <div class="relative h-[19rem] overflow-hidden px-4 py-4 font-mono text-xs sm:h-[20rem] sm:text-sm">
     {[post, readme].map((lines, k) => (
-      <div data-panel={k === 0 ? "post" : "readme"} hidden={k !== 0}>
+      <div data-panel={k === 0 ? "post" : "readme"} data-spot="md" data-path={tabs[k].path} hidden={k !== 0}>
         {lines.map((line) => (line === "" ? <div class="h-[0.85em]" /> : <p class={md(line)}>{line}</p>))}
       </div>
     ))}
-    <div data-panel="json" hidden>
+    <div data-panel="json" data-spot="json" data-path="/api/readme.json" hidden>
       <p class="text-foreground/60">{"{"}</p>
       {json.map(([k, v], i) => (
-        <p class="pl-4 [overflow-wrap:anywhere]"><span class="text-foreground/60">"</span><span class="text-brand-ink">{k}</span><span class="text-foreground/60">": "</span><span class="text-foreground/85">{v}</span><span class="text-foreground/60">{`"${i < json.length - 1 ? "," : ""}`}</span></p>
+        <p class="pl-4 [overflow-wrap:anywhere]"><span class="text-foreground/60">"</span><span class="text-brand-ink">{k}</span><span class="text-foreground/60">": </span><span class="text-foreground/85">{v}</span><span class="text-foreground/60">{`"${i < json.length - 1 ? "," : ""}`}</span></p>
       ))}
       <p class="text-foreground/60">{"}"}</p>
     </div>
-    <div data-panel="docs" hidden>
+    <div data-panel="docs" data-spot="docs" data-path="/api-docs" hidden>
       <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-sans">
         <p class="text-base font-semibold text-foreground">Acme blog API</p>
         <span class="font-mono text-xs text-foreground/70">1.0.0 · OAS 3.1</span>
@@ -115,48 +102,58 @@ const md = (line: string) => cn("whitespace-pre-wrap [overflow-wrap:anywhere]", 
 </div>
 
 <script>
-  const panelOf = (tab: HTMLElement) => (tab.dataset.path === "/readme.md" ? "readme" : tab.dataset.path?.endsWith(".md") ? "post" : tab.dataset.spot === "json" ? "json" : "docs");
+  import { TAB_STRIP_CHANGE_EVENT } from "@hmziqrs/brand-core/tab-strip";
+
+  const sketchOf = (target: EventTarget | null) =>
+    target instanceof Element ? target.closest<HTMLElement>("[data-slot='endpoints-sketch']") : null;
+  const tabOf = (target: EventTarget | null) =>
+    target instanceof Element
+      ? target.closest<HTMLElement>("[data-slot='endpoints-sketch'] [data-slot='tab-strip-item']")
+      : null;
+  const panelOf = (sketch: HTMLElement, value: string | undefined) =>
+    sketch.querySelector<HTMLElement>(`[data-panel='${value}']`);
+  const spotOf = (sketch: HTMLElement) => sketch.closest<HTMLElement>("[data-spots]")?.dataset.spot ?? null;
 
   function show(sketch: HTMLElement, spot: string | null) {
-    const tabs = [...sketch.querySelectorAll<HTMLElement>("[data-tab]")];
-    const picked = Number(sketch.dataset.picked ?? 0);
-    const hovered = sketch.dataset.hovered;
-    const pointed = spot ? tabs.findIndex((t) => t.dataset.spot === spot) : -1;
-    const showing = hovered !== undefined ? Number(hovered) : pointed >= 0 && tabs[picked].dataset.spot !== spot ? pointed : picked;
-    tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === showing)));
-    const tab = tabs[showing];
-    const panel = panelOf(tab);
-    for (const el of sketch.querySelectorAll<HTMLElement>("[data-panel]")) el.hidden = el.dataset.panel !== panel;
+    const tabs = [...sketch.querySelectorAll<HTMLElement>("[data-slot='tab-strip-item']")];
+    const picked = sketch.dataset.picked ?? tabs[0]?.dataset.value;
+    const pointed = spot
+      ? tabs.find((t) => panelOf(sketch, t.dataset.value)?.dataset.spot === spot)?.dataset.value
+      : undefined;
+    const showing =
+      sketch.dataset.hovered ??
+      (pointed !== undefined && panelOf(sketch, picked)?.dataset.spot !== spot ? pointed : picked);
+    for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.value === showing));
+    for (const el of sketch.querySelectorAll<HTMLElement>("[data-panel]")) el.hidden = el.dataset.panel !== showing;
     const url = sketch.querySelector("[data-url]");
-    if (url) url.textContent = `blog.acme.test${tab.dataset.path}`;
-    sketch.querySelector("[role='tabpanel']")?.setAttribute("aria-labelledby", tab.id);
+    if (url) url.textContent = `blog.acme.test${panelOf(sketch, showing)?.dataset.path ?? ""}`;
   }
-
-  const spotOf = (sketch: HTMLElement) => sketch.closest<HTMLElement>("[data-spots]")?.dataset.spot ?? null;
 
   document.addEventListener("spot-change", (event) => {
     const spot = (event as CustomEvent<{ spot: string | null }>).detail.spot;
-    for (const sketch of (event.target as HTMLElement).querySelectorAll<HTMLElement>("[data-slot='endpoints-sketch']")) show(sketch, spot);
+    for (const sketch of (event.target as HTMLElement).querySelectorAll<HTMLElement>("[data-slot='endpoints-sketch']")) {
+      show(sketch, spot);
+    }
+  });
+  document.addEventListener(TAB_STRIP_CHANGE_EVENT, (event) => {
+    const sketch = sketchOf(event.target);
+    if (!sketch) return;
+    sketch.dataset.picked = (event as CustomEvent<{ value: string }>).detail.value;
+    show(sketch, spotOf(sketch));
   });
   document.addEventListener("pointerover", (event) => {
-    const tab = (event.target as Element | null)?.closest?.<HTMLElement>("[data-slot='endpoints-sketch'] [data-tab]");
-    const sketch = tab?.closest<HTMLElement>("[data-slot='endpoints-sketch']");
-    if (!tab || !sketch || sketch.dataset.hovered === tab.dataset.tab) return;
-    sketch.dataset.hovered = tab.dataset.tab;
+    const tab = tabOf(event.target);
+    const sketch = sketchOf(tab);
+    const value = tab?.dataset.value;
+    if (!sketch || value === undefined || sketch.dataset.hovered === value) return;
+    sketch.dataset.hovered = value;
     show(sketch, spotOf(sketch));
   });
   document.addEventListener("pointerout", (event) => {
-    const tab = (event.target as Element | null)?.closest?.<HTMLElement>("[data-slot='endpoints-sketch'] [data-tab]");
-    const sketch = tab?.closest<HTMLElement>("[data-slot='endpoints-sketch']");
+    const tab = tabOf(event.target);
+    const sketch = sketchOf(tab);
     if (!tab || !sketch || (event.relatedTarget instanceof Node && tab.contains(event.relatedTarget))) return;
     delete sketch.dataset.hovered;
-    show(sketch, spotOf(sketch));
-  });
-  document.addEventListener("click", (event) => {
-    const tab = (event.target as Element | null)?.closest?.<HTMLElement>("[data-slot='endpoints-sketch'] [data-tab]");
-    const sketch = tab?.closest<HTMLElement>("[data-slot='endpoints-sketch']");
-    if (!tab || !sketch) return;
-    sketch.dataset.picked = tab.dataset.tab;
     show(sketch, spotOf(sketch));
   });
 </script>

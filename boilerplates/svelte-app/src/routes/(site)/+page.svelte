@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { siGithub } from 'simple-icons';
-	import ButtonLink from '$brand/blocks/site/button-link.svelte';
+	import { Button } from '$brand/ui/button/index.js';
 	import SectionBlock from '$brand/blocks/site/section-block.svelte';
 	import ProductHero from '$brand/blocks/sections/product-hero.svelte';
 	import CatalogSection from '$brand/blocks/sections/catalog-section.svelte';
@@ -32,8 +32,8 @@
 
 <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} {install}>
 	{#snippet actions()}
-		<ButtonLink href={docAware('/docs/installation')} size="lg">{landing.hero.primary}<ArrowRight class="lucide" data-icon="inline-end" /></ButtonLink>
-		<ButtonLink href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{landing.hero.github}</ButtonLink>
+		<Button href={docAware('/docs/installation')} size="lg">{landing.hero.primary}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
+		<Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{landing.hero.github}</Button>
 	{/snippet}
 	{#snippet stage()}<MaterialWash preset="white-sweep" />{/snippet}
 	{#snippet visual()}
@@ -60,13 +60,13 @@
 </CatalogSection>
 
 <StepsSection title={landing.steps.title} steps={landing.steps.items}>
-	{#snippet actions()}<ButtonLink href={docAware('/docs/quick-start')} size="lg">{landing.steps.cta}<ArrowRight class="lucide" data-icon="inline-end" /></ButtonLink>{/snippet}
+	{#snippet actions()}<Button href={docAware('/docs/quick-start')} size="lg">{landing.steps.cta}<ArrowRight class="lucide" data-icon="inline-end" /></Button>{/snippet}
 	{#snippet demo(i)}<StepDemo {i} />{/snippet}
 </StepsSection>
 
 <SectionBlock title={landing.closing.title} layout="center" pad="none" class="pb-24 sm:pb-32 [&>div]:gap-8">
 	<div class="flex flex-wrap justify-center gap-3">
-		<ButtonLink href={docAware('/docs/installation')} size="lg">{landing.closing.docs}</ButtonLink>
-		<ButtonLink href={localizeHref('/contact')} size="lg" variant="outline">{landing.closing.contact}</ButtonLink>
+		<Button href={docAware('/docs/installation')} size="lg">{landing.closing.docs}</Button>
+		<Button href={localizeHref('/contact')} size="lg" variant="outline">{landing.closing.contact}</Button>
 	</div>
 </SectionBlock>

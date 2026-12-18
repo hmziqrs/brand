@@ -86,7 +86,7 @@
 		<span class="grid size-10 place-items-center rounded-control border text-brand-ink">{#if icon}{@render icon()}{:else}<CloudUpload class="lucide size-5" />{/if}</span>
 		<span class="text-sm">{#each promptText as part}<span class={part.mark ? promptClass[part.mark] : "font-medium"}>{part.text}</span>{/each}</span>
 		{#if hint}<span class="text-sm text-muted-foreground">{hint}</span>{/if}
-		<input bind:this={input} id={`${uid}-input`} type="file" {accept} {multiple} aria-label={t.label} class="sr-only" onchange={() => take(input?.files)} />
+		<input bind:this={input} id={`${uid}-input`} type="file" {accept} {multiple} aria-label={t.label} class="sr-only" onchange={() => { take(input?.files); if (input) input.value = ""; }} />
 	</label>
 	{#if items.length}
 		<ul class="flex flex-col divide-y rounded-card ring-1 ring-foreground/10">
@@ -94,7 +94,7 @@
 				<li>
 					<ListRow class="px-4 py-3">
 						{#snippet leading()}<FileText class="lucide size-4 shrink-0 text-muted-foreground" />{/snippet}
-						{#snippet title()}<span class="truncate">{item.name}</span>{/snippet}
+						{#snippet title()}<span class="block min-w-0 truncate">{item.name}</span>{/snippet}
 						{#snippet meta()}
 							{#if item.error}<p class="text-xs text-destructive">{item.error}</p>{:else if item.progress !== undefined && item.progress < 1}<Progress value={item.progress * 100} class="h-1" aria-label={t.uploading(item.name)} />{/if}
 						{/snippet}

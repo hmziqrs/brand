@@ -39,6 +39,9 @@
 /tokens/
   Cache-Control: public, max-age=0, must-revalidate
 
+/docs/*.md
+  Content-Type: text/markdown; charset=utf-8
+
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -83,33 +86,3 @@
 
 /site.webmanifest
   Cache-Control: public, max-age=3600
-
-/storybook/index.html
-  Cache-Control: public, max-age=0, must-revalidate
-
-/storybook/iframe.html
-  Cache-Control: public, max-age=0, must-revalidate
-
-/storybook/index.json
-  Cache-Control: public, max-age=0, must-revalidate
-
-/storybook/project.json
-  Cache-Control: public, max-age=0, must-revalidate
-
-/storybook/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/storybook/fonts/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/storybook/*.woff2
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/storybook/sb-manager/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/storybook/sb-addons/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/storybook/sb-common-assets/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

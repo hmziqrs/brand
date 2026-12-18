@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { CornerDownLeft, Search, X } from "@lucide/astro";
-import { pageId } from "#brand/brand-utils.ts";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import { Kbd } from "#brand/starwind/kbd/index.ts";
 import type { DocsSearchProps } from "@hmziqrs/brand-core/props";
 import { getLocale } from "$paraglide/runtime.js";
@@ -13,7 +13,7 @@ import { brandkit_kit_docs_search_placeholder } from "$paraglide/messages/brandk
 import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
 import Glass from "#brand/components/glass.astro";
 
-interface Props extends DocsSearchProps, Omit<HTMLAttributes<"div">, keyof DocsSearchProps | "class"> {
+interface Props extends DocsSearchProps, Omit<HTMLAttributes<"button">, keyof DocsSearchProps | "class"> {
   class?: string;
 }
 
@@ -43,14 +43,15 @@ const resolvedIndex = indexUrl ?? `${import.meta.env.BASE_URL}pagefind/pagefind.
 const uid = pageId(Astro.locals, "docs-search");
 ---
 
-<div {...rest} data-slot="docs-search" class={className}>
+<div data-docs-search-root>
   <button
     type="button"
+    {...rest}
+    data-slot="docs-search"
     data-docs-search-trigger
     aria-haspopup="dialog"
     aria-expanded="false"
-    aria-label={text}
-    class="flex h-9 w-full items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+    class={cn("flex h-9 items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", className)}
   >
     <Search class="size-3.75 shrink-0" aria-hidden="true" />
     <span class="hidden min-w-0 flex-1 truncate text-start sm:inline">{text}</span>
@@ -67,7 +68,7 @@ const uid = pageId(Astro.locals, "docs-search");
   <dialog
     data-docs-search-dialog
     aria-label={text}
-    class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
+    class="fixed top-[14vh] start-0 end-0 z-50 mx-auto w-[calc(100%-2rem)] max-w-2xl bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
   >
     <Glass
       variant="smoke"
@@ -81,7 +82,7 @@ const uid = pageId(Astro.locals, "docs-search");
       data-label-nothing={nothingText}
       data-label-open={openText}
       data-uid={uid}
-      class="relative flex flex-col overflow-hidden rounded-overlay shadow-overlay"
+      class="relative flex flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay"
     >
       <label for={`${uid}-input`} class="sr-only">{text}</label>
       <div class="flex h-14 items-center gap-3 px-6">
@@ -135,6 +136,7 @@ const uid = pageId(Astro.locals, "docs-search");
 </div>
 
 <script>
+  import { claimHotkey, isEditableTarget } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
   import { mountEach } from "@hmziqrs/brand-core/page";
@@ -171,12 +173,6 @@ const uid = pageId(Astro.locals, "docs-search");
     const pattern = escapeHtml(needle).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return escaped.replace(new RegExp("(" + pattern + ")", "gi"), "<mark>$1</mark>");
   };
-  const editable = (event: KeyboardEvent) => {
-    const target = event.target;
-    return target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])"));
-  };
-
-  let hotkeyOwner: HTMLElement | null = null;
 
   class DocsSearch {
     private readonly ac = new AbortController();
@@ -225,11 +221,13 @@ const uid = pageId(Astro.locals, "docs-search");
     }
 
     private dispatch() {
+      const query = this.input.value;
       window.dispatchEvent(
         new CustomEvent(BRAND_EVENTS.DocsSearch.event, {
-          detail: { query: this.input.value, locale: this.locale, results: this.results.length },
+          detail: { query, locale: this.locale, results: this.results.length },
         }),
       );
+      this.root.dispatchEvent(new CustomEvent("brand:docs-search", { bubbles: true, detail: { query } }));
     }
 
     private nothingText() {
@@ -390,8 +388,6 @@ const uid = pageId(Astro.locals, "docs-search");
 
     mount() {
       const { signal } = this.ac;
-      if (hotkeyOwner === null) hotkeyOwner = this.root;
-      const ownsHotkeys = hotkeyOwner === this.root;
       this.trigger.addEventListener("click", () => this.openDialog(), { signal });
       this.panel.querySelector("[data-docs-search-close]")?.addEventListener("click", () => this.closeDialog(), { signal });
       this.openButton.addEventListener("click", () => this.choose(this.active), { signal });
@@ -417,23 +413,16 @@ const uid = pageId(Astro.locals, "docs-search");
           if (field !== this.input) field.value = this.input.value;
         });
       }, { signal });
-      if (ownsHotkeys) {
-        window.addEventListener("keydown", (event) => {
-          if (this.hotkey && event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
-            event.preventDefault();
-            if (this.dialog.open) this.closeDialog();
-            else this.openDialog();
-            return;
-          }
-          if (this.slash && event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !editable(event)) {
-            event.preventDefault();
-            this.openDialog();
-          }
-        }, { signal });
-      }
+      window.addEventListener("keydown", (event) => {
+        const isHotkey = this.hotkey && event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey);
+        const isSlash = this.slash && event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditableTarget(event.target);
+        if (!(isHotkey || isSlash) || !claimHotkey(event, this.trigger)) return;
+        if (isHotkey && this.dialog.open) this.closeDialog();
+        else this.openDialog();
+      }, { signal });
       return () => this.ac.abort();
     }
   }
 
-  mountEach<HTMLElement>("[data-slot='docs-search']", (root) => new DocsSearch(root).mount());
+  mountEach<HTMLElement>("[data-docs-search-root]:has([data-docs-search-panel])", (root) => new DocsSearch(root).mount(), { skipIslands: true });
 </script>

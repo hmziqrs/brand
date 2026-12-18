@@ -1,0 +1,22 @@
+---
+import Combobox from "#brand/starwind/combobox/Combobox.astro";
+
+const countries = [
+  { value: "austria", label: "Austria" },
+  { value: "germany", label: "Germany" },
+  { value: "japan", label: "Japan" },
+  { value: "serbia", label: "Serbia" },
+  { value: "united-kingdom", label: "United Kingdom" },
+  { value: "united-states", label: "United States" },
+];
+---
+
+<div class="flex w-72 max-w-full min-w-0 flex-col gap-3">
+  <Combobox
+    label="Country"
+    options={countries}
+    placeholder="Pick a country"
+    searchPlaceholder="Search countries"
+    empty="No country found"
+  />
+</div>

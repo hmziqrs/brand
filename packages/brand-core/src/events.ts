@@ -1,4 +1,6 @@
 import { BANNER_EVENT } from "./banner.ts";
+import { RAIL_CHANGE_EVENT } from "./rail.ts";
+import { TAB_STRIP_CHANGE_EVENT } from "./tab-strip.ts";
 
 export const BRAND_EVENTS = {
   Banner: { callback: "ondismiss", event: BANNER_EVENT, detail: "{ key?: string }" },
@@ -23,7 +25,8 @@ export const BRAND_EVENTS = {
   FileDropRemove: { callback: "onremove", event: "file-remove", detail: "{ item: DropItem }" },
   InstallBlock: { callback: "oncopy", event: "brand:install-copy", detail: "{ command: string; manager: string }" },
   NotificationList: { callback: "onread", event: "notification-read", detail: "{ ids: string[] }" },
-  Segmented: { callback: "onvaluechange", event: "segmented-change", detail: "{ value: string }" },
+  Rail: { callback: "oncurrentchange", event: RAIL_CHANGE_EVENT, detail: "{ id: string; label: string }" },
+  TabStrip: { callback: "onvaluechange", event: TAB_STRIP_CHANGE_EVENT, detail: "{ value: string }" },
   ThemeToggle: { callback: "onchange", event: "theme-toggle", detail: "{ dark: boolean }" },
 } as const;
 

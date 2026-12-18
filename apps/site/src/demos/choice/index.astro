@@ -1,0 +1,10 @@
+---
+import Checkbox from "#brand/starwind/checkbox/Checkbox.astro";
+import Label from "#brand/starwind/label/Label.astro";
+import Switch from "#brand/starwind/switch/Switch.astro";
+---
+
+<div class="flex flex-col gap-4">
+  <Label class="flex items-center gap-2"><Checkbox name="receipts" defaultChecked />Send me a copy of my receipts</Label>
+  <Switch id="index-alerts" name="alerts" label="Email alerts" defaultChecked />
+</div>

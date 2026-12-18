@@ -1,7 +1,6 @@
 ---
 import { render } from "astro:content";
 import Docs from "../../layouts/Docs.astro";
-import Prose from "#brand/blocks/site/prose.astro";
 import { docsForLocale, docsNeighboursV2, docsTocFromMarkdown, docsTrail } from "@hmziqrs/brand-core/docs-reference";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
@@ -41,9 +40,7 @@ const neighbours = docsNeighboursV2(view, page);
 ---
 
 <Docs site={view} page={page} locale={locale} toc={toc} trail={trail} prev={neighbours.prev} next={neighbours.next}>
-  <Prose copy>
-    <Content />
-  </Prose>
+  <Content />
 </Docs>
 <script is:inline>
   (() => {

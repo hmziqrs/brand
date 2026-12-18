@@ -115,7 +115,8 @@ const showCoverLabel = labels?.showCover ?? brandkit_kit_book_steps_show_cover()
 
   mountEach<HTMLElement>("[data-slot='book-steps']", (root) => {
     const click = (event: MouseEvent) => {
-      const target = event.target as HTMLElement;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
       const pick = target.closest<HTMLElement>("[data-book-pick]");
       if (pick) return show(root, Number(pick.dataset.bookPick));
       if (target.closest("[data-book-turn]")) {
@@ -126,5 +127,5 @@ const showCoverLabel = labels?.showCover ?? brandkit_kit_book_steps_show_cover()
     };
     root.addEventListener("click", click);
     return () => root.removeEventListener("click", click);
-  });
+  }, { skipIslands: true });
 </script>

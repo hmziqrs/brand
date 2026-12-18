@@ -11,7 +11,7 @@ interface Props extends FitWordmarkProps {
 const { name, max = 360, class: className, ...rest} = Astro.props;
 ---
 
-<div data-slot="fit-wordmark" data-max={max} class={cn("relative", className)} {...rest}>
+<div data-slot="fit-wordmark" data-max={max} dir="ltr" class={cn("relative", className)} {...rest}>
   <span aria-hidden="true" class="pointer-events-none invisible absolute inset-0 overflow-hidden">
     <span data-fit-probe class={FIT_PROBE_CLASS}><Wordmark name={name} class={FIT_TRACKING_CLASS} /></span>
   </span>
@@ -35,7 +35,7 @@ const { name, max = 360, class: className, ...rest} = Astro.props;
     };
     const measure = () => {
       if (!alive) return;
-      ratio = probe.getBoundingClientRect().width / 100;
+      ratio = probe.getBoundingClientRect().width / (parseFloat(getComputedStyle(probe).fontSize) || 100);
       apply();
     };
     measure();
@@ -48,5 +48,5 @@ const { name, max = 360, class: className, ...rest} = Astro.props;
       ro.disconnect();
       offTheme();
     };
-  });
+  }, { skipIslands: true });
 </script>

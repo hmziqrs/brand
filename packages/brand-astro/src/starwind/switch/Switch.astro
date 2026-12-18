@@ -3,25 +3,27 @@ import SwitchPrimitive from "@starwind-ui/astro/switch";
 import type { HTMLAttributes } from "astro/types";
 import type { VariantProps } from "tailwind-variants";
 import { switchButton, switchLabel, switchToggle, switchWrapper } from "./variants";
+import { brandkit_kit_switch_label } from "$paraglide/messages/brandkit_kit_switch_label.js";
 
-type Props = Omit<HTMLAttributes<"button">, "aria-checked" | "defaultChecked" | "onChange" | "role" | "type"> & VariantProps<typeof switchButton> & VariantProps<typeof switchToggle> & {
-  checked?: boolean;
-  defaultChecked?: boolean;
-  disabled?: boolean;
-  form?: string;
-  id: string;
-  label?: string;
-  name?: string;
-  padding?: number;
-  readOnly?: boolean;
-  required?: boolean;
-  uncheckedValue?: string;
-  value?: string;
-};
+type Props = Omit<HTMLAttributes<"button">, "aria-checked" | "defaultChecked" | "onChange" | "role" | "type"> &
+  VariantProps<typeof switchButton> & {
+    checked?: boolean;
+    defaultChecked?: boolean;
+    disabled?: boolean;
+    form?: string;
+    id: string;
+    label?: string;
+    name?: string;
+    readOnly?: boolean;
+    required?: boolean;
+    size?: "default" | "sm";
+    uncheckedValue?: string;
+    value?: string;
+  };
 
 const {
   variant = "default",
-  size = "md",
+  size = "default",
   checked,
   defaultChecked,
   disabled = false,
@@ -29,7 +31,6 @@ const {
   id,
   label,
   name,
-  padding,
   readOnly = false,
   required = false,
   uncheckedValue,
@@ -38,11 +39,7 @@ const {
   ...rest
 } = Astro.props;
 
-const resolvedPadding = padding ?? (size === "sm" ? 2.5 : size === "lg" ? 4 : 3);
-const sizeMultiplier = size === "sm" ? 4 : size === "lg" ? 6 : 5;
-const ariaLabel = rest["aria-label"] ?? label ?? "switch";
-const switchStyle = { "--padding": `${resolvedPadding}px`, "--height": `calc((var(--spacing) * ${sizeMultiplier}) + (var(--padding) * 2))`, "--width": `calc((var(--spacing) * ${sizeMultiplier} * 2) + (var(--padding) * 3))`, "--border-offset": "1px" };
-const thumbStyle = { "--translation": `calc((var(--spacing) * ${sizeMultiplier}) + (var(--padding) * 2) - var(--border-offset))` };
+const ariaLabel = rest["aria-label"] ?? label ?? brandkit_kit_switch_label();
 ---
 
 <div class={switchWrapper()} data-sw-switch-wrapper data-slot="switch-wrapper">
@@ -59,16 +56,12 @@ const thumbStyle = { "--translation": `calc((var(--spacing) * ${sizeMultiplier})
     required={required}
     uncheckedValue={uncheckedValue}
     value={value}
-    style={switchStyle}
+    data-slot="switch"
     {...rest}
     aria-label={ariaLabel}
-    data-slot="switch-button"
+    data-size={size}
   >
-    <SwitchPrimitive.Thumb
-      class={switchToggle({ size })}
-      style={thumbStyle}
-      data-slot="switch-toggle"
-    />
+    <SwitchPrimitive.Thumb class={switchToggle()} data-slot="switch-thumb" />
   </SwitchPrimitive.Root>
 
   {

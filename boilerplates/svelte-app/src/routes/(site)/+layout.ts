@@ -106,6 +106,10 @@ export const load: LayoutLoad = async ({ url, params }) => {
       groups.some((group) => (group.byLocale[candidate]?.metadata.tags ?? []).includes(label)),
     );
   }
+  const localeRoot = locales.some(
+    (candidate) => candidate !== baseLocale && url.pathname.replace(/\/+$/, "") === `/${candidate}`,
+  );
+  const hasTwin = !localeRoot && !bare.startsWith("/category/") && !bare.startsWith("/tags/");
   const head: SiteHeadProps = {
     title,
     description,
@@ -113,7 +117,7 @@ export const load: LayoutLoad = async ({ url, params }) => {
     canonical: false,
     theme: false,
     image: { src: ogSrc(url.pathname), width: 1200, height: 630, alt: title },
-    twins: { md: twinPath(url.pathname, ".md"), txt: twinPath(url.pathname, ".txt") },
+    twins: hasTwin ? { md: twinPath(url.pathname, ".md"), txt: twinPath(url.pathname, ".txt") } : undefined,
   };
   const view = await docsSite();
   return { head, locales: presentLocales, docSlugs: Object.keys(view.pages) };

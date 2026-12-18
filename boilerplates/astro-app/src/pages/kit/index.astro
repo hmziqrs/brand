@@ -1,28 +1,29 @@
 ---
+import { kitGo } from "../../lib/kit-go";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import "../../styles/app.css";
+const go = await kitGo(Astro.locals as { locale?: string });
 
 const groups = [
-  { href: "/kit/live", title: "Live components", body: "Activities, notifications and widgets that update automatically, with page examples for delivery, deployment and sessions." },
-  { href: "/kit/brand", title: "Brand pieces", body: "The wordmark, the mark and marker, the rings, the code and terminal pieces, the questions and the tags." },
-  { href: "/kit/ui", title: "Stock UI", body: "The Starwind components the Astro kit keeps: buttons, forms, overlays, tables, tabs and the sidebar." },
-  { href: "/kit/site", title: "Site blocks", body: "The shell and the head, the hero and its parts, sections, cards, steps, pricing and the closing band." },
-  { href: "/kit/content", title: "Content pieces and content-page blocks", body: "Prose and lists, then the blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the interactive landing pieces." },
-  { href: "/kit/blog", title: "Blog pages", body: "The magazine index, a post article and a product blog index, each across the whole width with the real posts." },
-  { href: "/kit/changelog", title: "Changelog pages", body: "The release desk and the release timeline page, each across the whole width with the real releases, and the window, filters and picture frame they use." },
-  { href: "/kit/pricing", title: "Pricing pages", body: "The pricing page for a subscription product and for a studio, across the whole width, and the plan card, compare table, questions and dot field it is made of." },
-  { href: "/kit/docs", title: "Docs pages", body: "A product's whole docs in three columns across the whole width, with the menu, the search, the callouts, tables and code it is made of." },
-  { href: "/kit/company", title: "Company pages", body: "The contact and about pages across the whole width, and the 3D book, its steps, the commitment cards, the experience rail and the channel cards." },
-  { href: "/kit/pages", title: "Pages", body: "The 404, the legal documents, the FAQ, the résumé and the labs index across the whole width, and the rich answer blocks they are set in." },
+  { href: go("/kit/brand"), title: "Brand pieces", body: "The wordmark, the mark and marker, the rings, the code and terminal pieces, the questions and the tags." },
+  { href: go("/kit/ui"), title: "Stock UI", body: "The Starwind components the Astro kit keeps: buttons, forms, overlays, tables, tabs and the sidebar." },
+  { href: go("/kit/site"), title: "Site blocks", body: "The shell and the head, the hero and its parts, sections, cards, steps, pricing and the closing band." },
+  { href: go("/kit/content"), title: "Content pieces and content-page blocks", body: "Prose and lists, then the blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the interactive landing pieces." },
+  { href: go("/kit/blog"), title: "Blog pages", body: "The magazine index, a post article and a product blog index, each across the whole width with the real posts." },
+  { href: go("/kit/changelog"), title: "Changelog pages", body: "The release desk and the release timeline page, each across the whole width with the real releases, and the window, filters and picture frame they use." },
+  { href: go("/kit/pricing"), title: "Pricing pages", body: "The pricing page for a subscription product and for a studio, across the whole width, and the plan card, compare table, questions and dot field it is made of." },
+  { href: go("/kit/docs"), title: "Docs pages", body: "A product's whole docs in three columns across the whole width, with the menu, the search, the callouts, tables and code it is made of." },
+  { href: go("/kit/company"), title: "Company pages", body: "The contact and about pages across the whole width, and the 3D book, its steps, the commitment cards, the experience rail and the channel cards." },
+  { href: go("/kit/pages"), title: "Pages", body: "The 404, the legal documents, the FAQ, the résumé and the labs index across the whole width, and the rich answer blocks they are set in." },
 ];
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "The kit · astro-app", description: "Every piece the Astro kit ships, in every state.", canonical: "https://example.com/kit" }}>
+<SiteLayout rhythm="page" head={{ title: "The kit · astro-app", description: "Every piece the Astro kit ships, in every state.", canonical: "https://example.com/kit" }}>
 
   <Container size="wide">
-    <PageIntro title="Every piece, in every state" lede="The Astro kit's gallery. It stands in for the Svelte kit's Storybook, which doesn't support Astro components." />
+    <PageIntro title="Every piece, in every state" lede="The Astro kit's gallery: every piece in each of its states." />
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {groups.map((group) => (
         <a href={group.href} class="relative flex flex-col gap-3 overflow-hidden rounded-card p-6 text-sm text-foreground ring-1 ring-foreground/10 no-underline transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">

@@ -37,7 +37,7 @@
 	});
 </script>
 
-<div bind:this={board} data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)} {...rest}>
+<div bind:this={board} data-slot="flow-steps" class={cn("relative grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)} {...rest}>
 	<svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox={`0 0 ${box.w || 1} ${box.h || 1}`}>
 		{#each wires as p, i (i)}
 			<path d={p.d} fill="none" stroke="var(--border)" stroke-width="6" stroke-linecap="round" />

@@ -58,5 +58,5 @@ const { size = "compact", copy = false, class: className, ...rest } = Astro.prop
       for (const el of added) el.remove();
       for (const el of padded) el.classList.remove("pe-12");
     };
-  });
+  }, { skipIslands: true });
 </script>

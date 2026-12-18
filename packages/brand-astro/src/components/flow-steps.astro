@@ -14,7 +14,7 @@ const { steps, class: className, ...rest} = Astro.props;
 const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
 ---
 
-<div data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)} {...rest}>
+<div data-slot="flow-steps" class={cn("relative grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)} {...rest}>
   <svg data-flow-wires aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 1 1"></svg>
   {
     steps.map((s, i) => {
@@ -127,5 +127,5 @@ const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
     };
   }
 
-  mountEach<HTMLElement>("[data-slot='flow-steps']", mount);
+  mountEach<HTMLElement>("[data-slot='flow-steps']", mount, { skipIslands: true });
 </script>

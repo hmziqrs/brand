@@ -15,7 +15,7 @@
 	}: StepCardsProps & { demo?: Snippet<[number]>; class?: string } = $props();
 </script>
 
-<div data-slot="step-cards" class={cn("grid gap-3 md:grid-cols-3", className)} {...rest}>
+<div data-slot="step-cards" class={cn("grid grid-cols-1 gap-3 md:grid-cols-3", className)} {...rest}>
 	{#each steps as s, i (i)}
 		<article class="flex min-h-[26rem] min-w-0 flex-col overflow-hidden rounded-card ring-1 ring-foreground/10 md:min-h-[32rem]">
 			<h3 class="px-6 pt-6 text-section font-medium">

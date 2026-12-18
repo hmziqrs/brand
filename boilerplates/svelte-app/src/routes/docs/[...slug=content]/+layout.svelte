@@ -4,7 +4,7 @@
 	import { brandkit_kit_changelog_latest_release } from '$paraglide/messages/brandkit_kit_changelog_latest_release.js';
 	import { logAnalyticsEvent } from '@hmziqrs/brand-core/firebase-analytics';
 	import DocsLayout from '$brand/blocks/content/docs-layout.svelte';
-	import HeatFooter from '$brand/blocks/sections/heat-footer.svelte';
+	import SiteFooter from '$brand/components/site-footer.svelte';
 	import LocaleSwitcher from '$brand/components/locale-switcher.svelte';
 	import { localizeHref } from '$brand/i18n/href.js';
 	import { baseLocale } from '$paraglide/runtime.js';
@@ -36,7 +36,7 @@
 			logAnalyticsEvent('search', {
 				surface: 'docs',
 				result_count: detail.results,
-				query_length: detail.query.length,
+				query_length: Math.min(200, detail.query.length),
 				locale: detail.locale
 			});
 		};
@@ -50,7 +50,8 @@
 {/snippet}
 
 {#snippet docsFooter()}
-	<HeatFooter
+	<SiteFooter
+		backdrop="heat"
 		site={site.wordmark}
 		maker={site.maker}
 		href={localizeHref('/')}

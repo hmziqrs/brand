@@ -6,9 +6,7 @@ import type {
   CommandPaletteItem,
   ContactMessage,
   DropItem,
-  ExperienceRole,
   FlowStepData,
-  LineTab,
   MarqueeItem,
   NewsletterMessage,
   NotificationItem,
@@ -24,7 +22,6 @@ import type {
 } from "../data.ts";
 import type { DonateOption } from "../donate/chains.ts";
 import type { FirebaseAnalyticsConfig, FirebaseAnalyticsInput } from "../firebase-analytics.ts";
-import type { LiveTileKind, LiveTileSnapshot } from "../live.ts";
 import type { LiveBentoPreset, LiveBentoScene } from "../live-carousel.ts";
 import type { ShaderMountLabels } from "../shaders/mount.ts";
 import type { LogoLook } from "../logo.ts";
@@ -36,7 +33,7 @@ import type { ShaderRecipe } from "../shaders/catalog.ts";
 import type { SocialPlatform } from "../social.ts";
 import type { ThemeMode } from "../theme.ts";
 import type { TweakField, TweaksConfig, TweaksState } from "../tweaks.ts";
-import type { Tone } from "../tones.ts";
+import type { TagVariant, Tone } from "../tones.ts";
 import type {
   ContactConfig,
   FamilyEntry,
@@ -49,7 +46,6 @@ import type {
   Picture,
   Side,
   Social,
-  TocItem,
   TurnstileOptions,
 } from "../vocabulary.ts";
 
@@ -80,9 +76,8 @@ export type AppMockProps = {
 };
 
 export type BrandIconProps = {
-  icon: { path: string };
   label?: string;
-};
+} & ({ icon: { path: string }; platform?: SocialPlatform } | { icon?: undefined; platform: SocialPlatform });
 
 export type CommandProps = {
   command: string;
@@ -123,6 +118,9 @@ export type DotNameProps = {
 
 export type DragWindowLabels = {
   drag: string;
+  handle: (title: string) => string;
+  role: string;
+  help: string;
 };
 
 export type DragWindowProps = {
@@ -284,20 +282,17 @@ export type StatusRingProps = {
   color?: string;
 };
 
+export type { TagVariant } from "../tones.ts";
+
 export type TagProps = {
   tone?: Tone;
+  variant?: TagVariant;
   marker?: boolean;
   href?: string;
 };
 
 export type TerminalBodyProps = {
   style?: string | Record<string, string>;
-};
-
-export type TocProps = {
-  items: TocItem[];
-  current?: string;
-  numbered?: boolean;
 };
 
 export type VoxelFieldProps = {
@@ -321,8 +316,16 @@ export type WordmarkProps = {
   paused?: boolean;
 };
 
+export type CodeBlockFile = {
+  label: string;
+  code: string;
+  lang?: CodeLanguage;
+};
+
 export type CodeBlockProps = {
   code?: string;
+  lang?: CodeLanguage;
+  files?: CodeBlockFile[];
   label?: string;
   copy?: boolean;
   langChip?: boolean;
@@ -333,59 +336,10 @@ export type CodeBlockLabels = {
   versions: string;
 };
 
-export type CommandBarLabels = {
-  copy: string;
-};
-
-export type CommandBarProps = {
-  command: string;
-  copy?: boolean;
-  labels?: Partial<CommandBarLabels>;
-};
-
-export type CommandBoxProps = {
-  command: string;
-};
-
 export type CornerRingsProps = {
   seed: string;
   color?: string;
   quiet?: boolean;
-};
-
-export type LiveNotificationProps = {
-  snapshot?: LiveTileSnapshot;
-  kind?: LiveTileKind;
-  autoplay?: boolean;
-  group?: string;
-  controls?: unknown;
-  icon?: unknown;
-  onupdate?: (snapshot: LiveTileSnapshot) => void;
-};
-
-export type LiveWidgetLabels = {
-  progress: string;
-  pause: string;
-  play: string;
-  replay: string;
-  trend: string;
-  hoursAgo: (count: number) => string;
-  now: string;
-  complete: string;
-  live: string;
-  syncing: string;
-};
-
-export type LiveWidgetProps = {
-  snapshot?: LiveTileSnapshot;
-  kind?: LiveTileKind;
-  autoplay?: boolean;
-  presentation?: "widget" | "activity" | "notification";
-  group?: string;
-  labels?: Partial<LiveWidgetLabels>;
-  controls?: unknown;
-  icon?: unknown;
-  onupdate?: (snapshot: LiveTileSnapshot) => void;
 };
 
 export type QuestionProps = {
@@ -410,13 +364,6 @@ export type RingsProps = {
   labels?: Partial<RingsLabels>;
 };
 
-export type SegmentedProps = {
-  label: string;
-  options: readonly { value: string; label: string }[];
-  value: string;
-  onvaluechange?: (value: string) => void;
-};
-
 export type FooterFamilyLabels = {
   title: string;
 };
@@ -426,13 +373,6 @@ export type FooterFamilyProps = {
   title?: string;
   sites?: readonly FamilyEntry[];
   labels?: Partial<FooterFamilyLabels>;
-};
-
-export type LiveActivityProps = {
-  snapshot?: LiveTileSnapshot;
-  kind?: LiveTileKind;
-  autoplay?: boolean;
-  group?: string;
 };
 
 export type SurfaceTileProps = {
@@ -471,6 +411,21 @@ export type CopyButtonProps = {
   oncopied?: (text: string) => void;
 };
 
+export type CopyRowLabels = {
+  copy: string;
+};
+
+export type CopyRowProps = {
+  value: string;
+  kind?: "command" | "url" | "text";
+  size?: "card" | "control";
+  width?: "fit" | "wide";
+  copy?: "label" | "icon" | "none";
+  labels?: Partial<CopyRowLabels>;
+  oncopied?: (text: string) => void;
+  "data-slot"?: string;
+};
+
 export type PictureCardProps = {
   title: string;
   summary?: string;
@@ -493,10 +448,6 @@ export type PictureCardProps = {
 export type CodeLinesProps = {
   code: string;
   lang?: CodeLanguage;
-};
-
-export type ExperienceRailProps = {
-  roles: ExperienceRole[];
 };
 
 export type TerminalLineProps = {
@@ -553,6 +504,15 @@ export type FooterSocialsProps = {
 
 export type SiteFooterLabels = {
   followRss: string;
+  hint: string;
+};
+
+export type FooterBackdrop = "none" | "dot" | "glyph" | "hatch" | "heat" | "material" | "voxel";
+
+export type FooterCta = {
+  title: string;
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
 };
 
 export type SiteFooterProps = {
@@ -573,10 +533,18 @@ export type SiteFooterProps = {
   href?: string;
   legal?: string;
   variant?: "calm" | "columns" | "simple" | "minimal";
-  socials?: readonly Social[];
+  socials?: readonly (Social | { label: string; href: string })[];
   github?: string;
   x?: string;
   size?: "default" | "wide";
+  backdrop?: FooterBackdrop;
+  hint?: string;
+  status?: string | { label: string; href?: string };
+  command?: string;
+  contact?: { label: string; href: string };
+  cta?: FooterCta;
+  aside?: string;
+  preset?: string;
 };
 
 export type NavBarProps = {
@@ -787,11 +755,6 @@ export type ThemeInitProps = {
   key?: string;
 };
 
-export type SocialIconProps = {
-  platform: SocialPlatform;
-  label?: string;
-};
-
 export type ThemedImageProps = {
   image: Picture;
   loading?: "lazy" | "eager";
@@ -831,6 +794,7 @@ export type CommentListLabels = {
 export type CommentListProps = {
   comments: ThreadComment[];
   labels?: Partial<CommentListLabels>;
+  onreply?: (comment: ThreadComment) => void;
 };
 
 export type CommentComposerLabels = {
@@ -846,6 +810,7 @@ export type CommentPost = (body: string, replyTo?: ThreadComment) => void;
 
 export type CommentComposerProps = {
   labels?: Partial<CommentComposerLabels>;
+  replyTo?: ThreadComment;
   onpost?: CommentPost;
 };
 
@@ -875,12 +840,6 @@ export type NotificationListProps = {
   readable?: boolean;
   labels?: Partial<NotificationListLabels>;
   onread?: (ids: string[]) => void;
-};
-
-export type LineTabsProps = {
-  tabs: LineTab[];
-  value?: string;
-  label: string;
 };
 
 export type DonateWalletLabels = {

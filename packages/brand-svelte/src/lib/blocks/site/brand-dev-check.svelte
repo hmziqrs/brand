@@ -33,7 +33,7 @@
 			const afterHeading = h1.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING;
 			if (afterHeading || h1.contains(node)) break;
 			const host = node.parentElement;
-			if (!node.textContent?.trim() || !visible(host)) continue;
+			if (!node.textContent?.trim() || !visible(host) || host.closest("aside")) continue;
 			warn("Text before the page's h1: nothing sits above a page's title. Move it into the lede or the body.", host);
 			break;
 		}

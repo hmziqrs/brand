@@ -12,6 +12,7 @@ type Fixture = {
   slots?: Record<string, string>;
   functions?: Record<string, string>;
   skip?: string;
+  expect?: string[];
 };
 type Rendered = string | { error: string };
 
@@ -28,11 +29,24 @@ const astroApp = join(root, "boilerplates/astro-app");
 const vitestConfig = join(root, "scripts/markup/vitest.config.ts");
 const MAX_DIFF_LINES = 60;
 
+const baseOf = (key: string): string => key.replace(/#.*$/, "");
+const keys = Object.keys(fixtures);
 const requested = args;
-const names = requested.length > 0 ? requested : Object.keys(fixtures);
+const names = [
+  ...new Set(
+    requested.length > 0
+      ? requested.flatMap((arg) => {
+          const wanted = arg.toLowerCase();
+          const hits = keys.filter((key) => key.toLowerCase() === wanted || baseOf(key).toLowerCase() === wanted);
+          return hits.length > 0 ? hits : [arg];
+        })
+      : keys,
+  ),
+];
 const skipped = new Map<string, string>();
 if (requested.length === 0) {
-  for (const piece of roster) if (piece.props && !fixtures[piece.name]) names.push(piece.name);
+  for (const piece of roster)
+    if (piece.props && !keys.some((key) => baseOf(key) === piece.name)) names.push(piece.name);
 }
 
 type Target = {
@@ -42,13 +56,15 @@ type Target = {
   props: Record<string, unknown>;
   slots: Record<string, string>;
   functions: Record<string, string>;
+  expect: string[];
 };
 
 const failures = new Map<string, string>();
 const targets: Target[] = [];
+const astroOnly: Target[] = [];
 
 for (const name of names) {
-  const piece = roster.find((entry) => entry.name === name);
+  const piece = roster.find((entry) => entry.name === baseOf(name));
   const fixture = fixtures[name];
   if (!piece) {
     failures.set(name, "not in packages/brand-roster/pieces.json");
@@ -60,6 +76,20 @@ for (const name of names) {
   }
   if (fixture.skip) {
     skipped.set(name, fixture.skip);
+    if (fixture.expect?.length)
+      astroOnly.push({
+        name,
+        svelte: "",
+        astro: join(
+          root,
+          "packages/brand-astro/src",
+          piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"),
+        ),
+        props: fixture.props ?? {},
+        slots: fixture.slots ?? {},
+        functions: fixture.functions ?? {},
+        expect: fixture.expect,
+      });
     continue;
   }
   const svelte = join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
@@ -78,6 +108,7 @@ for (const name of names) {
       props: fixture.props ?? {},
       slots: fixture.slots ?? {},
       functions: fixture.functions ?? {},
+      expect: fixture.expect ?? [],
     });
 }
 
@@ -161,17 +192,31 @@ function compare(svelteHtml: string, astroHtml: string): { drifted: string[]; bo
   return { drifted, body };
 }
 
-const astroRendered = await renderAstro(targets).catch((error: Error) => {
+const astroRendered = await renderAstro([...targets, ...astroOnly]).catch((error: Error) => {
   for (const target of targets) failures.set(target.name, `astro render: ${error.message.split("\n")[0]}`);
   console.log(error.message);
   return new Map<string, Rendered>();
 });
 
+function checkAstroOnly(target: Target, html: Rendered | undefined): number {
+  if (typeof html !== "string") {
+    console.log(`error ${target.name}: ${typeof html === "object" ? html.error.split("\n")[0] : "no astro output"}`);
+    return 0;
+  }
+  const missing = target.expect.filter((text) => !html.includes(text));
+  for (const text of missing) console.log(`expect ${target.name}: astro html lacks ${text}`);
+  if (missing.length > 0) return 0;
+  console.log(`ok ${target.name} (astro only: ${skipped.get(target.name)})`);
+  return 1;
+}
+
 let ok = 0;
-const total = names.length - skipped.size;
+const total = names.length - skipped.size + astroOnly.length;
 for (const name of names) {
   if (skipped.has(name)) {
-    console.log(`skip ${name}: ${skipped.get(name)}`);
+    const only = astroOnly.find((entry) => entry.name === name);
+    if (only) ok += checkAstroOnly(only, astroRendered.get(name));
+    else console.log(`skip ${name}: ${skipped.get(name)}`);
     continue;
   }
   if (failures.has(name)) {
@@ -199,14 +244,27 @@ for (const name of names) {
     console.log(`error ${name}: ${renderErrors.join("; ")}`);
     continue;
   }
-  const { drifted, body } = compare(svelteHtml as string, astroHtml as string);
-  if (drifted.length === 0) {
+  const svelteText = svelteHtml as string;
+  const astroText = astroHtml as string;
+  const expectLines = [
+    ...target.expect
+      .filter((text) => !svelteText.includes(text))
+      .map((text) => `expect ${name}: svelte html lacks ${text}`),
+    ...target.expect
+      .filter((text) => !astroText.includes(text))
+      .map((text) => `expect ${name}: astro html lacks ${text}`),
+  ];
+  const { drifted, body } = compare(svelteText, astroText);
+  if (drifted.length === 0 && expectLines.length === 0) {
     ok++;
     console.log(`ok ${name}`);
     continue;
   }
-  console.log(`drift ${name}: ${drifted.join(", ")}`);
-  for (const line of body) console.log(line);
+  for (const line of expectLines) console.log(line);
+  if (drifted.length > 0) {
+    console.log(`drift ${name}: ${drifted.join(", ")}`);
+    for (const line of body) console.log(line);
+  }
 }
 
 console.log(`markup: ${ok}/${total} pieces match${skipped.size ? `, ${skipped.size} skipped` : ""}`);

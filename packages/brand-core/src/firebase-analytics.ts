@@ -526,7 +526,7 @@ function installBlockInfo(root: Element, source: Element | null): { manager: str
     analyticsAttr(root, "data-analytics-manager"),
   );
   if (manager === "") {
-    var segmented = root.querySelector("[data-slot='segmented']");
+    var segmented = root.querySelector("[data-slot='tab-strip']");
     if (segmented) manager = analyticsSegmentedManager(segmented);
   }
   var pkg = analyticsFirstText(analyticsAttr(source, "data-analytics-pkg"), analyticsAttr(root, "data-analytics-pkg"));

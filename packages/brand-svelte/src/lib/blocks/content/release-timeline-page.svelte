@@ -12,7 +12,7 @@
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import BigNumbers from "$brand/blocks/site/big-numbers.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import PastReleases from "./past-releases.svelte";
 	import ReleaseFilters from "./release-filters.svelte";
 	import ReleasePicture from "./release-picture.svelte";
@@ -96,12 +96,12 @@
 			</div>
 		{/snippet}
 	</ReleaseTimeline>
-	<p data-release-empty data-in-words={inWords("{kind}")} hidden={list.length > 0} class="text-lg text-foreground">{emptyText} “<span data-q>{query}</span>”<span data-in>{kind !== ALL_KINDS ? ` ${inWords(kind)}` : ""}</span>.</p>
+	<p data-release-empty data-in-words={inWords("{kind}")} hidden={list.length > 0 || (!searching && kind === ALL_KINDS)} class="text-lg text-foreground">{emptyText} “<span data-q>{query}</span>”<span data-in>{kind !== ALL_KINDS ? ` ${inWords(kind)}` : ""}</span>.</p>
 
 	{#if links?.length}
 		<div class="mt-16 flex flex-wrap gap-3 ps-8 md:mt-24 md:ps-12">
 			{#each links as l, i (i)}
-				<ButtonLink href={l.href} size="lg" variant={i ? "outline" : "default"} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}{#if l.external}<ArrowUpRight class="lucide" />{/if}</ButtonLink>
+				<Button href={l.href} size="lg" variant={i ? "outline" : "default"} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}{#if l.external}<ArrowUpRight class="lucide" />{/if}</Button>
 			{/each}
 		</div>
 	{/if}

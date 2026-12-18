@@ -31,6 +31,8 @@ const {
   step = 1,
   value,
   class: className,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
   ...rest
 } = Astro.props;
 
@@ -55,6 +57,7 @@ const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeSt
   step={step}
   value={value}
   {...rest}
+  data-variant={variant}
   data-slot="slider"
 >
   <SliderPrimitive.Control
@@ -80,6 +83,8 @@ const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeSt
         <SliderPrimitive.Thumb
           class={sliderThumb({ variant })}
           index={index}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
           style={orientation === "horizontal" ? { insetInlineStart: `${getPercentage(values[index] ?? min)}%` } : { bottom: `${getPercentage(values[index] ?? min)}%` }}
           data-orientation={orientation}
           data-slot="slider-thumb"
@@ -90,11 +95,12 @@ const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeSt
 </SliderPrimitive.Root>
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   const mirrored = new WeakSet<Event>();
   let dragRoot: HTMLElement | null = null;
 
   const rtlRoot = (target: EventTarget | null): HTMLElement | null => {
-    const root = (target as Element | null)?.closest<HTMLElement>("[data-sw-slider]");
+    const root = (target instanceof Element ? target : null)?.closest<HTMLElement>("[data-sw-slider]");
     if (!root || root.dataset.orientation !== "horizontal") return null;
     return getComputedStyle(root).direction === "rtl" ? root : null;
   };
@@ -105,10 +111,15 @@ const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeSt
     element.style.left = "";
   };
 
+  const hideBridges = (root: ParentNode) => {
+    for (const input of root.querySelectorAll<HTMLInputElement>("[data-sw-slider-input]")) input.hidden = true;
+  };
+
   document.addEventListener(
     "keydown",
     (event) => {
       if (mirrored.has(event) || (event.key !== "ArrowLeft" && event.key !== "ArrowRight") || !rtlRoot(event.target)) return;
+      if (event.target instanceof Element && isIslandOwned(event.target)) return;
       event.stopImmediatePropagation();
       event.preventDefault();
       const copy = new KeyboardEvent("keydown", {
@@ -125,6 +136,7 @@ const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeSt
 
   const onPointer = (event: PointerEvent) => {
     if (mirrored.has(event)) return;
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
     const root = rtlRoot(event.target) ?? (event.type === "pointermove" ? dragRoot : null);
     if (event.type === "pointerdown") dragRoot = root;
     if (event.type === "pointerup" || event.type === "pointercancel") dragRoot = null;
@@ -155,11 +167,13 @@ const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeSt
   }
 
   for (const part of document.querySelectorAll<HTMLElement>("[data-sw-slider] [data-slot='slider-thumb'], [data-sw-slider] [data-slot='slider-range']")) mirrorInset(part);
+  hideBridges(document);
   const observer = new MutationObserver((records) => {
     for (const record of records) {
+      if (record.type === "childList") hideBridges(document);
       const part = record.target as HTMLElement;
       if (part.matches("[data-slot='slider-thumb'], [data-slot='slider-range']")) mirrorInset(part);
     }
   });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["style"], subtree: true });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["style"], childList: true, subtree: true });
 </script>

@@ -17,10 +17,10 @@
 	import { brandkit_kit_download_other_platforms } from "$paraglide/messages/brandkit_kit_download_other_platforms.js";
 	import { brandkit_kit_download_size } from "$paraglide/messages/brandkit_kit_download_size.js";
 	import { brandkit_kit_download_stable } from "$paraglide/messages/brandkit_kit_download_stable.js";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import ListRow from "$brand/components/list-row.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import Tag from "$brand/components/tag.svelte";
 
 	let {
@@ -84,28 +84,28 @@
 				<p class="min-w-0 truncate font-mono text-sm text-foreground" dir="ltr">{detectedAsset.label ?? detectedAsset.file}</p>
 				<p class="text-sm text-muted-foreground" dir="ltr">{assetMeta(detectedAsset)}</p>
 				<div>
-					<ButtonLink href={detectedAsset.href ?? "#"} target={detectedAsset.href && external(detectedAsset.href) ? "_blank" : undefined} rel={detectedAsset.href && external(detectedAsset.href) ? "noopener noreferrer" : undefined}>
+					<Button href={detectedAsset.href ?? "#"} target={detectedAsset.href && external(detectedAsset.href) ? "_blank" : undefined} rel={detectedAsset.href && external(detectedAsset.href) ? "noopener noreferrer" : undefined}>
 						<ArrowDownToLine class="lucide" data-icon="inline-start" />{downloadLabel}
-					</ButtonLink>
+					</Button>
 				</div>
 			</div>
 		{/if}
 	{/if}
-	<Segmented label={assetsLabel} value={active?.id ?? ""} onvaluechange={(v) => (channelId = v)} options={channels.map((channel) => ({ value: channel.id, label: channelLabel(channel) }))} />
+	<TabStrip variant="segmented" driver="pressed" label={assetsLabel} value={active?.id ?? ""} onvaluechange={(v) => (channelId = v)} items={channels.map((channel) => ({ value: channel.id, label: channelLabel(channel) }))} />
 	{#if active}
 		<div data-channel-panel={active.id} class="flex flex-col gap-4">
 			<div class="flex flex-wrap items-center gap-3">
 				<h2 class={type.section}>{heading}</h2>
 				<Tag tone="brand">{active.version}</Tag>
 				{#if active.date}<span class="text-sm text-muted-foreground">{formatDate(active.date, { locale: brandLocale() })}</span>{/if}
-				{#if active.notesHref}<ButtonLink href={active.notesHref} variant="ghost" size="sm" class="ms-auto">{allVersionsLabel}</ButtonLink>{/if}
+				{#if active.notesHref}<Button href={active.notesHref} variant="ghost" size="sm" class="ms-auto">{allVersionsLabel}</Button>{/if}
 			</div>
 			<div class="flex flex-col divide-y rounded-card border">
 				{#each remaining as asset (asset.file + asset.target)}
 					<ListRow as="span" class="px-4 py-3">
 						{#snippet title()}<span class="font-mono text-sm [overflow-wrap:anywhere]">{asset.label ?? asset.file}</span>{/snippet}
 						{#snippet meta()}<span class="text-sm text-muted-foreground" dir="ltr">{assetMeta(asset)}</span>{/snippet}
-						{#snippet actions()}{#if asset.href}<ButtonLink href={asset.href} size="sm" target={external(asset.href) ? "_blank" : undefined} rel={external(asset.href) ? "noopener noreferrer" : undefined}>{downloadLabel}</ButtonLink>{/if}{/snippet}
+						{#snippet actions()}{#if asset.href}<Button href={asset.href} size="sm" target={external(asset.href) ? "_blank" : undefined} rel={external(asset.href) ? "noopener noreferrer" : undefined}>{downloadLabel}</Button>{/if}{/snippet}
 					</ListRow>
 				{/each}
 			</div>

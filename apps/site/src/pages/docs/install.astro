@@ -1,0 +1,60 @@
+---
+import CodeBlock from "#brand/components/code-block.astro";
+import CopyRow from "#brand/components/copy-row.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import DocsLayout from "../../components/docs/docs-layout.astro";
+import { guideCopy } from "../../components/docs/catalog.ts";
+import { CHECK_COMMAND, docsPage, KIT_INSTALL } from "@hmziqrs/brand-roster/docs";
+
+const page = docsPage("install");
+if (!page) throw new Error("The install guide is missing from DOCS_GROUPS.");
+
+const astro = KIT_INSTALL.astro;
+const svelte = KIT_INSTALL.svelte;
+const sections = [...astro.files, ...svelte.files].map((file) => ({ id: file.path, label: file.path }));
+---
+
+<DocsLayout page={page} sections={sections}>
+  <TabStrip
+    variant="line"
+    driver="panel"
+    label={guideCopy.framework}
+    items={[
+      { value: "astro", label: astro.label },
+      { value: "svelte", label: svelte.label },
+    ]}
+    value="astro"
+  >
+    <div slot="panel-astro" class="flex min-w-0 flex-col gap-12">
+      <div class="flex min-w-0 flex-col items-start gap-3">
+        {astro.commands.map((command) => <CopyRow value={command} kind="command" size="card" copy="label" class="w-full" />)}
+      </div>
+      {
+        astro.files.map((file) => (
+          <section class="flex min-w-0 flex-col gap-4">
+            <SectionHead as="h2" id={file.path} title={file.path} size="md" />
+            <CodeBlock lang={file.lang} code={file.code} />
+          </section>
+        ))
+      }
+    </div>
+    <div slot="panel-svelte" class="flex min-w-0 flex-col gap-12">
+      <div class="flex min-w-0 flex-col items-start gap-3">
+        {svelte.commands.map((command) => <CopyRow value={command} kind="command" size="card" copy="label" class="w-full" />)}
+      </div>
+      {
+        svelte.files.map((file) => (
+          <section class="flex min-w-0 flex-col gap-4">
+            <SectionHead as="h2" id={file.path} title={file.path} size="md" />
+            <CodeBlock lang={file.lang} code={file.code} />
+          </section>
+        ))
+      }
+    </div>
+  </TabStrip>
+  <Prose>
+    <p>After the first build, run <code>{CHECK_COMMAND}</code> to run the brand rules on the source and on the built pages.</p>
+  </Prose>
+</DocsLayout>

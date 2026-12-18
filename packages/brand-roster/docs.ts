@@ -1,0 +1,1155 @@
+import families from "./families.json";
+import pieceFile from "./pieces.json";
+import corePackage from "../brand-core/package.json";
+import { llmsText, type LlmsLink, type LlmsSection } from "../brand-core/src/llms.ts";
+
+export type Driver = { aria: string; slot?: string; use: string };
+export type Recipe = { need: string; compose: string };
+export type Family = {
+  family: string;
+  primitive: string;
+  parts: readonly string[];
+  docs: string;
+  props?: string;
+  variants: Readonly<Record<string, string>>;
+  drivers: Readonly<Record<string, Driver>>;
+  recipes: readonly Recipe[];
+  replaces: readonly string[];
+  invariants: readonly string[];
+  doNot: readonly string[];
+  classes?: string;
+};
+export type PieceRole = "primitive" | "part" | "recipe" | "block" | "template" | "internal" | "deprecated";
+export type Piece = {
+  name: string;
+  group: string;
+  job: string;
+  visual: string;
+  sharedJobReason?: string;
+  astro: string;
+  svelteFile: string;
+  svelteItem: string;
+  astroItem: string;
+  astroFile?: string;
+  props?: string;
+  decision?: string;
+  pattern?: string;
+  pending?: "svelte" | "astro";
+  role?: PieceRole;
+  family?: string;
+  docs?: string;
+  replacedBy?: string;
+};
+export type PageKind = "guide" | "foundation" | "component";
+export type PageRef = {
+  slug: string;
+  title: string;
+  kind: PageKind;
+  href: string;
+  md: string;
+  pieces: readonly string[];
+};
+export type DocsGroup = { title: string; pages: readonly PageRef[] };
+export type BlockGroup = { slug: string; title: string; pieces: readonly string[] };
+export type SectionKind = "driver" | "variant" | "parts" | "piece";
+export type DocsSection = {
+  id: string;
+  title: string;
+  text: string;
+  kind: SectionKind;
+  pieces: readonly string[];
+};
+export type DocsPage = Omit<PageRef, "pieces"> & {
+  group: string;
+  visual: string;
+  family: Family | undefined;
+  pieces: readonly Piece[];
+  sections: readonly DocsSection[];
+  replaces: readonly string[];
+  recipes: readonly Recipe[];
+  invariants: readonly string[];
+  doNot: readonly string[];
+  props: readonly string[];
+};
+export type PropsRow = { name: string; type: string; optional: boolean };
+export type PropsTable = Record<string, PropsRow[]>;
+export type Snippet = { svelte?: string; astro?: string };
+export type Snippets = Record<string, Snippet>;
+export type RegistryPiece = {
+  name: string;
+  role: PieceRole | null;
+  family: string | null;
+  job: string;
+  visual: string;
+  docs: string | null;
+  props: string | null;
+  svelte: { import: string | null; file: string | null };
+  astro: { import: string | null; file: string | null };
+  composes: string[];
+  replacedBy: string | null;
+};
+export type RegistryPage = { slug: string; title: string; href: string; md: string; importLine: string | null };
+export type RegistryData = {
+  version: string;
+  families: readonly Family[];
+  pieces: readonly RegistryPiece[];
+  jobs: readonly string[];
+  antiPatterns: readonly { family: string; text: string }[];
+  pages: readonly RegistryPage[];
+};
+
+const FAMILY_DEFAULTS = {
+  parts: [],
+  variants: {},
+  drivers: {},
+  recipes: [],
+  replaces: [],
+  invariants: [],
+  doNot: [],
+} satisfies Partial<Family>;
+export const FAMILIES: readonly Family[] = (families.families as unknown as readonly Family[]).map((family) => ({
+  ...FAMILY_DEFAULTS,
+  ...family,
+}));
+export const PIECES = pieceFile.pieces as readonly Piece[];
+
+export const REMOVED: readonly string[] = ["LiveWidget", "LiveActivity", "LiveNotification", "LiveDemo", "LivePages"];
+
+export const SETUP: readonly string[] = [
+  "SiteLayout",
+  "SiteHead",
+  "LocalizedHead",
+  "ThemeInit",
+  "TweaksInit",
+  "FirebaseAnalytics",
+  "BrandDevCheck",
+];
+
+export const BRAND_GUIDE: readonly string[] = ["Icons", "Signature", "CustomComponents"];
+
+export const BRAND_GUIDE_TOPICS = [
+  {
+    title: "Icons",
+    text: "The icon set shows every icon in the kit with its name, so you can find an icon and copy its name.",
+    link: { text: "Open the icon set", href: "/docs/components/icon/" },
+  },
+  {
+    title: "Email signature",
+    text: "Signature samples show the wordmark and project marks for signing off an email. Copy a sample as it is.",
+    link: { text: "See the logo and marks", href: "/docs/components/logo/" },
+  },
+  {
+    title: "Custom components",
+    text: "Custom components are kit pieces that do not fit a primitive family. Each one has a live sample on its own page.",
+    link: undefined,
+  },
+] as const;
+
+export const TOOLS: readonly string[] = [
+  "LogoTweaker",
+  "LatticeTweaker",
+  "RingTweaker",
+  "ShaderStudio",
+  "CarbonTweaker",
+  "MaterialTextTweaker",
+  "TweaksPanel",
+];
+
+export const APP_TEMPLATES: readonly string[] = [
+  "groundwork-board",
+  "groundwork-explorer",
+  "hookline-delivery",
+  "openslot-booking",
+  "openslot-timezones",
+  "oxiwake-switch",
+  "parley-channels",
+  "parley-chat",
+  "sightline-dashboard",
+  "tunnel-share",
+];
+
+type KitKey = "astro" | "svelte";
+type InstallFile = { path: string; lang: "json" | "typescript" | "css"; code: string };
+type InstallKit = { label: string; commands: readonly string[]; files: readonly InstallFile[] };
+
+export const KIT_INSTALL: Readonly<Record<KitKey, InstallKit>> = {
+  astro: {
+    label: "Astro",
+    commands: [
+      "bun add @hmziqrs/brand-core @hmziqrs/brand-astro",
+      "bun add tailwindcss @tailwindcss/vite",
+      "bun add -D @hmziqrs/brand-check oxlint oxfmt",
+      "bunx hmziq-brand init",
+    ],
+    files: [
+      {
+        path: "package.json",
+        lang: "json",
+        code: '{\n  "imports": {\n    "#brand/*": "@hmziqrs/brand-astro/*"\n  }\n}',
+      },
+      {
+        path: "astro.config.ts",
+        lang: "typescript",
+        code: 'import { defineConfig } from "astro/config";\nimport brand from "@hmziqrs/brand-astro/integration";\n\nexport default defineConfig({\n  integrations: [brand({ site: "./src/site.ts", check: "error" })],\n});',
+      },
+      { path: "src/styles/app.css", lang: "css", code: '@import "tailwindcss";\n@import "#brand/styles/index.css";' },
+    ],
+  },
+  svelte: {
+    label: "SvelteKit",
+    commands: [
+      "bun add @hmziqrs/brand-svelte @hmziqrs/brand-core",
+      "bun add tailwindcss",
+      "bun add -D @hmziqrs/brand-check oxlint oxfmt",
+      "bunx hmziq-brand init",
+    ],
+    files: [
+      {
+        path: "src/app.css",
+        lang: "css",
+        code: '@import "tailwindcss";\n@import "tw-animate-css";\n@import "@hmziqrs/brand-core/theme.css";\n@import "@hmziqrs/brand-svelte/styles/sources.css";',
+      },
+    ],
+  },
+};
+
+export const CHECK_COMMAND = "bunx hmziq-brand check";
+
+export type SetupStep = { piece: string; text: string; where: string; lang?: "html" | "svelte"; code?: string };
+
+export const SETUP_STEPS: readonly SetupStep[] = [
+  {
+    piece: "SiteLayout",
+    text: "The page shell: header, main and footer. It renders SiteHead, ThemeInit, FirebaseAnalytics and, in development, BrandDevCheck.",
+    where: "Wrap each page in it, in the site's layout file.",
+    lang: "html",
+    code: '<SiteLayout head={{ title: "Page title", description: "A short description of the page.", canonical: "https://example.com/page" }}>\n  <slot />\n</SiteLayout>',
+  },
+  {
+    piece: "SiteHead",
+    text: "The document head of a page: title, description, canonical link and social image.",
+    where: "SiteLayout renders it. Use it on its own only on a page that does not use SiteLayout.",
+    lang: "html",
+    code: '<SiteHead title="Overview" description="A short description of this page." canonical={false} />',
+  },
+  {
+    piece: "LocalizedHead",
+    text: "Adds the locale and the alternate-language links for the current path.",
+    where: "Inside head, next to SiteHead. Pass the locales the page exists in.",
+    lang: "html",
+    code: "<LocalizedHead path={localizedPathname} canonical={false} locales={pageLocales} />",
+  },
+  {
+    piece: "ThemeInit",
+    text: "Applies the saved light or dark theme before the first paint, so the page does not flash. SiteLayout renders it unless head.theme is false.",
+    where: "In the root layout of a SvelteKit app. Astro pages get it from SiteLayout.",
+    lang: "svelte",
+    code: "<script lang=\"ts\">\n  import ThemeInit from '$brand/components/theme-init.svelte';\n</script>\n\n<ThemeInit />",
+  },
+  {
+    piece: "TweaksInit",
+    text: "Restores the saved values of the tweak controls, using the tweaks field of site.ts as the defaults.",
+    where: "In the page body, on pages that show tweak controls.",
+    lang: "html",
+    code: "<TweaksInit />",
+  },
+  {
+    piece: "FirebaseAnalytics",
+    text: "Starts Firebase analytics and records page views, using the firebase field of site.ts. It is on in production builds unless PUBLIC_ANALYTICS is set to true or false.",
+    where: "SiteLayout renders it. Nothing to add on a page that uses SiteLayout.",
+  },
+  {
+    piece: "BrandDevCheck",
+    text: "Logs brand rule warnings to the browser console in development, such as a second h1 or text above the page title. It renders nothing in production.",
+    where: "SiteLayout renders it in development. Nothing to add.",
+  },
+];
+
+export const AGENT_COMMANDS: readonly string[] = [
+  'bunx hmziq-brand find "on this page"',
+  "bunx hmziq-brand show Rail",
+  "bunx hmziq-brand families",
+];
+
+export const AGENT_CHECKS: readonly { name: string; stops: string; where: string }[] = [
+  {
+    name: "primitive-copy",
+    stops:
+      "A class list that copies a kit family's signature outside that family's own file, such as the Rail item's active border. The message names the primitive to compose.",
+    where: "Runs in hmziq-brand check.",
+  },
+  {
+    name: "wrapper",
+    stops:
+      "A component whose only markup is one kit component, with literal or same-named props (or a spread) and no children of its own, such as a kit component that only adds data-slot. Compose that component, or add a recipe to families.json instead. Vendored ui/ and starwind/ code is skipped.",
+    where: "In the kit repo: bun run lint (scripts/lint-brand.ts wrapper).",
+  },
+  {
+    name: "grey-surface",
+    stops:
+      "A rounded, padded container with an unprefixed neutral fill (bg-muted, bg-secondary or bg-foreground/N), which is an ad-hoc card. Hover and other state fills are ignored. Compose Card, Glass or OutlineCard.",
+    where: "In the kit repo: bun run lint (scripts/lint-brand.ts grey-surface) fails on it.",
+  },
+  {
+    name: "check:families",
+    stops:
+      "A family with no primitive, a replaced name still exported without role deprecated, a piece with neither family nor job, two primitives in one family, or a recipe that names an unknown piece or driver.",
+    where: "In the kit repo: bun run check:families.",
+  },
+  {
+    name: "check:docs",
+    stops:
+      "Generated docs data that no longer matches its sources: props, registry.json or llms.txt. It fails when a family variant has no demo. It warns on a piece with no docs page and on a docs anchor that points at nothing.",
+    where: "In the kit repo: bun run check:docs. Run bun run docs:generate to refresh the files.",
+  },
+];
+
+const ref = (kind: PageKind, slug: string, title: string, pieces: readonly string[]): PageRef => {
+  const path =
+    kind === "component"
+      ? `/docs/components/${slug}`
+      : kind === "foundation"
+        ? `/docs/foundations/${slug}`
+        : `/docs/${slug}`;
+  return { slug, title, kind, href: `${path}/`, md: `${path}.md`, pieces };
+};
+
+export const DOCS_GROUPS: readonly DocsGroup[] = [
+  {
+    title: "Getting started",
+    pages: [
+      {
+        slug: "index",
+        title: "Introduction",
+        kind: "guide",
+        href: "/docs/",
+        md: "/docs/index.md",
+        pieces: BRAND_GUIDE,
+      },
+      ref("guide", "install", "Install", []),
+      ref("guide", "setup", "Setup", SETUP),
+      ref("guide", "agents", "Agents", []),
+    ],
+  },
+  {
+    title: "Foundations",
+    pages: [
+      ref("foundation", "color", "Color", ["Color"]),
+      ref("foundation", "typography", "Typography", ["Typography", "Typeset"]),
+      ref("foundation", "spacing-radius-shadow", "Spacing, radius & shadow", ["Spacing", "Radius", "Shadow"]),
+      ref("foundation", "materials", "Materials", [
+        "Glass",
+        "MaterialCard",
+        "MaterialStage",
+        "MaterialText",
+        "ShaderMaterial",
+        "Scene",
+      ]),
+    ],
+  },
+  {
+    title: "Brand",
+    pages: [
+      ref("component", "logo", "Logo", [
+        "Wordmark",
+        "Mark",
+        "FitWordmark",
+        "DotName",
+        "PixelName",
+        "DitherName",
+        "PresetWall",
+      ]),
+      ref("component", "icon", "Icon", ["BrandIcon", "IconTile"]),
+      ref("component", "brand-art", "Brand art", [
+        "Rings",
+        "CornerRings",
+        "BandArcs",
+        "HorizonRings",
+        "LineArt",
+        "Marker",
+        "RingPresets",
+      ]),
+      ref("component", "backdrop", "Backdrop", [
+        "MaterialWash",
+        "MaterialGrid",
+        "DiagonalHatch",
+        "RingField",
+        "SceneStage",
+        "DotField",
+        "HeatField",
+        "VoxelField",
+        "WashGlow",
+      ]),
+    ],
+  },
+  {
+    title: "Actions & inputs",
+    pages: [
+      ref("component", "button", "Button", ["Button", "IconButton", "ButtonLink", "ButtonGroup"]),
+      ref("component", "input", "Input", ["Input", "Textarea", "InputGroup", "PasswordInput", "InputOtp"]),
+      ref("component", "field", "Field", ["Field", "Label", "FieldRow", "SettingRow", "AuthField", "Form"]),
+      ref("component", "choice", "Choice", ["Checkbox", "Switch", "Toggle", "RadioGroup", "ToggleGroup"]),
+      ref("component", "select", "Select", ["Select", "Combobox"]),
+      ref("component", "date-picker", "Date picker", ["Calendar", "DatePicker"]),
+      ref("component", "slider", "Slider", ["Slider"]),
+      ref("component", "chip", "Chip", ["Chip", "TopicChips", "FilterChip"]),
+      ref("component", "search", "Search", ["SearchBox", "DocsSearch", "UiCommand", "CommandPalette", "SearchModal"]),
+      ref("component", "file-drop", "File drop", ["FileDrop"]),
+      ref("component", "preferences", "Preferences", ["ThemeToggle", "LocaleSwitcher", "LocaleSuggest"]),
+    ],
+  },
+  {
+    title: "Navigation",
+    pages: [
+      ref("component", "rail", "Rail", ["PostContents", "DocsSidebar", "Rail", "RailGroup", "RailItem"]),
+      ref("component", "tab-strip", "Tab strip", ["TabStrip", "Tabs"]),
+      ref("component", "menu", "Menu", ["DropdownMenu", "ContextMenu", "RowActions", "Menubar", "NavigationMenu"]),
+      ref("component", "nav-bar", "Nav bar", ["NavBar"]),
+      ref("component", "breadcrumb", "Breadcrumb", ["Breadcrumb"]),
+      ref("component", "pagination", "Pagination", ["Pagination", "TablePagination"]),
+      ref("component", "pager", "Pager", ["PagerLink", "DocsPager", "BackLink"]),
+      ref("component", "sidebar", "Sidebar", ["Sidebar"]),
+    ],
+  },
+  {
+    title: "Code",
+    pages: [
+      ref("component", "copy-row", "Copy row", ["CopyRow", "CopyButton", "Command"]),
+      ref("component", "code-block", "Code block", ["CodeBlock", "CodeLines", "InlineCode", "Kbd"]),
+      ref("component", "terminal", "Terminal", ["TerminalWindow", "TerminalBody", "TerminalLine"]),
+    ],
+  },
+  {
+    title: "Surfaces",
+    pages: [
+      ref("component", "card", "Card", [
+        "Card",
+        "OutlineCard",
+        "SurfaceTile",
+        "ProjectCard",
+        "ProviderCard",
+        "PersonCard",
+        "CatalogCard",
+        "PictureCard",
+        "ChannelCard",
+      ]),
+      ref("component", "window", "Window", ["WindowChrome", "ProductWindow", "DragWindow", "AppMock"]),
+      ref("component", "tag", "Tag", ["Tag", "Badge"]),
+      ref("component", "avatar", "Avatar", ["Avatar"]),
+      ref("component", "separator", "Separator", ["Separator", "AuthDivider"]),
+      ref("component", "dialog", "Dialog", ["Dialog", "AlertDialog", "Sheet", "Drawer", "RecordSheet"]),
+      ref("component", "popover", "Popover", ["Popover", "HoverCard", "Tooltip"]),
+      ref("component", "disclosure", "Disclosure", ["Question", "Questions", "Collapsible", "Accordion"]),
+      ref("component", "carousel", "Carousel", ["Carousel", "Marquee", "LiveBentoCard"]),
+      ref("component", "list-row", "List row", ["ListRow", "Item"]),
+      ref("component", "table", "Table", [
+        "Table",
+        "DataTable",
+        "AppTableFrame",
+        "TableRecipe",
+        "SortableHead",
+        "RowCheckbox",
+        "SelectAllCheckbox",
+        "TableStateRow",
+        "BulkActionBar",
+      ]),
+      ref("component", "chart", "Chart", ["Chart", "ProductVisuals"]),
+      ref("component", "layout", "Layout", [
+        "Container",
+        "AppPage",
+        "Section",
+        "SectionBlock",
+        "Bento",
+        "StatGrid",
+        "ScrollArea",
+        "ResizablePanelGroup",
+        "AspectRatio",
+        "ThemedImage",
+        "ReadingShell",
+      ]),
+    ],
+  },
+  {
+    title: "Feedback",
+    pages: [
+      ref("component", "notice", "Notice", ["Notice", "Alert", "Banner", "Announcement", "ConsentBanner"]),
+      ref("component", "toast", "Toast", ["Toaster", "Sonner"]),
+      ref("component", "progress", "Progress", [
+        "Progress",
+        "RingGauge",
+        "SegmentedMeter",
+        "UsageMeter",
+        "StatusRing",
+        "Spinner",
+      ]),
+      ref("component", "skeleton", "Skeleton", ["Skeleton", "SkeletonSettings"]),
+      ref("component", "empty-state", "Empty state", [
+        "EmptyState",
+        "NoResults",
+        "Empty",
+        "ErrorState",
+        "DataState",
+        "StatusPanel",
+      ]),
+      ref("component", "confirm", "Confirm", ["InlineConfirm", "ConfirmAction"]),
+      ref("component", "stat", "Stat", ["StatTile", "StatCard", "BigNumbers", "MetricTrend", "RollingNumber"]),
+    ],
+  },
+  {
+    title: "Content",
+    pages: [
+      ref("component", "heading", "Heading", [
+        "SectionHead",
+        "PageIntro",
+        "AppPageHeader",
+        "PostHeader",
+        "DocsTitle",
+        "HeroTitle",
+        "AccentTitle",
+        "ResolveTitle",
+        "NumberedHeading",
+      ]),
+      ref("component", "prose", "Prose", [
+        "Prose",
+        "RichBlocks",
+        "DocsBlocks",
+        "SummaryBox",
+        "PullQuote",
+        "Bullets",
+        "CheckList",
+        "Checks",
+      ]),
+      ref("component", "timeline", "Timeline", ["Timeline", "ReleaseTimeline"]),
+      ref("component", "post-meta", "Post meta", ["PostMeta", "Byline", "ShareBar"]),
+      ref("component", "comments", "Comments", ["CommentList", "CommentComposer", "CommentThread"]),
+      ref("component", "notification-list", "Notification list", ["NotificationList"]),
+      ref("component", "chat", "Chat", [
+        "Bubble",
+        "Message",
+        "Attachment",
+        "UiMarker",
+        "MessageScroller",
+        "Questionnaire",
+      ]),
+      ref("component", "book", "Book", ["Book"]),
+      ref("component", "forms", "Forms", ["ContactForm", "NewsletterForm", "Turnstile", "FeedbackWidget"]),
+    ],
+  },
+];
+
+export const BLOCK_GROUPS: readonly BlockGroup[] = [
+  {
+    slug: "heroes",
+    title: "Heroes",
+    pieces: [
+      "HeroShell",
+      "Hero",
+      "ProductHero",
+      "BrandHero",
+      "PersonalHero",
+      "HeroLede",
+      "HeroActions",
+      "HeroNotes",
+      "HeroNote",
+    ],
+  },
+  {
+    slug: "footers",
+    title: "Footers",
+    pieces: [
+      "FooterShell",
+      "SiteFooter",
+      "FooterColumns",
+      "FooterFamily",
+      "FooterSocials",
+      "FooterBrand",
+      "FooterBottom",
+    ],
+  },
+  {
+    slug: "sections",
+    title: "Sections",
+    pieces: [
+      "CtaPanel",
+      "GlassBand",
+      "NewsletterBand",
+      "PictureGrid",
+      "PictureSection",
+      "SurfaceBento",
+      "ProjectsSection",
+      "CatalogSection",
+      "StepCards",
+      "FlowSteps",
+      "StepsSection",
+      "BookSteps",
+      "Testimonials",
+      "CommitmentCards",
+      "ReleaseLoop",
+      "InstallBlock",
+      "FaqSection",
+      "ContactChannels",
+      "CryptoDonate",
+      "TopicCards",
+      "ReleasePicture",
+      "ReleaseHead",
+      "ReleaseNotes",
+      "PastReleases",
+      "ReleaseFilters",
+      "CollectionToolbar",
+      "SortMenu",
+    ],
+  },
+  {
+    slug: "pages",
+    title: "Pages",
+    pieces: [
+      "PricingPage",
+      "PricingCard",
+      "PricingCompare",
+      "AboutPage",
+      "AboutEssay",
+      "ContactPage",
+      "ContactDirect",
+      "LegalSection",
+      "LegalPage",
+      "LegalDocument",
+      "FaqDocument",
+      "FaqPage",
+      "NotFoundPage",
+      "CvPage",
+      "ServicesPage",
+      "InstallPage",
+      "DownloadPage",
+      "ProviderPage",
+      "ProjectDetail",
+      "ProjectIndex",
+      "ProjectRows",
+      "PostList",
+      "MagazineIndex",
+      "BlogIndex",
+      "PostCard",
+      "PostArticle",
+      "ReleaseDesk",
+      "ReleaseTimelinePage",
+      "DocsReference",
+      "DocsLayout",
+      "SitePage",
+    ],
+  },
+  {
+    slug: "app",
+    title: "App",
+    pieces: [
+      "AppShell",
+      "WorkspaceSwitcher",
+      "UserMenu",
+      "SettingsBlock",
+      "SettingsFooter",
+      "FormFooter",
+      "FormActions",
+      "SettingsSection",
+      "AuthLayout",
+      "SignInForm",
+      "SignUpForm",
+      "ForgotPasswordForm",
+      "ResetPasswordForm",
+      "VerifyEmail",
+      "ProviderButtons",
+      "DetailList",
+      "DetailSection",
+    ],
+  },
+  {
+    slug: "templates",
+    title: "Templates",
+    pieces: ["SystemOverview"],
+  },
+];
+
+export const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+
+const upperFirst = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+const isReal = (value: string | undefined): value is string =>
+  value !== undefined && value !== "" && value !== "not yet";
+
+const byName = new Map(PIECES.map((piece) => [piece.name, piece]));
+const familyFor = (href: string): Family | undefined => FAMILIES.find((family) => family.docs === href);
+
+const PAGE_OF = new Map<string, PageRef>();
+for (const group of DOCS_GROUPS)
+  for (const page of group.pages) for (const name of page.pieces) PAGE_OF.set(name, page);
+
+const BLOCK_OF = new Map<string, BlockGroup>();
+for (const block of BLOCK_GROUPS) for (const name of block.pieces) BLOCK_OF.set(name, block);
+
+function driverSections(family: Family): DocsSection[] {
+  return Object.entries(family.drivers).map(([key, driver]) => ({
+    id: key,
+    title: `${upperFirst(key)} driver`,
+    text: `${driver.use} (${driver.aria}${driver.slot ? `, data-slot="${driver.slot}"` : ""})`,
+    kind: "driver",
+    pieces: [],
+  }));
+}
+
+function variantSections(family: Family): DocsSection[] {
+  return Object.entries(family.variants).map(([key, description]) => ({
+    id: key,
+    title: upperFirst(key),
+    text: description,
+    kind: "variant",
+    pieces: [],
+  }));
+}
+
+function sectionsFor(family: Family | undefined, pieces: readonly Piece[]): DocsSection[] {
+  const sections: DocsSection[] = [];
+  const variantAnchors = new Set(
+    family
+      ? [...Object.keys(family.variants), ...Object.keys(family.drivers)].map((key) => `${family.docs}#${key}`)
+      : [],
+  );
+  if (family) {
+    sections.push(...driverSections(family), ...variantSections(family));
+    if (family.parts.length > 0) {
+      sections.push({
+        id: "parts",
+        title: "Parts",
+        text: `Composed by the primitive: ${family.parts.join(", ")}.`,
+        kind: "parts",
+        pieces: family.parts,
+      });
+    }
+  }
+  for (const piece of pieces) {
+    if (piece.role === "deprecated" && !piece.docs?.endsWith(`#${kebab(piece.name)}`)) continue;
+    if (family && family.parts.includes(piece.name)) continue;
+    if (family && piece.name === family.primitive && piece.astro !== "not yet") continue;
+    if (piece.docs !== undefined && variantAnchors.has(piece.docs)) continue;
+    sections.push({
+      id: kebab(piece.name),
+      title: piece.name,
+      text: piece.visual,
+      kind: "piece",
+      pieces: [piece.name],
+    });
+  }
+  return sections;
+}
+
+const PAGE_VISUALS: Readonly<Partial<Record<string, string>>> = {
+  index: "Overview of the brand kit, its brand guide and how its pages are organized.",
+  install: "Package install commands and the brand check CLI setup.",
+  agents: "How coding agents find, compose and check brand components.",
+  color: "Functional and component colors, each with its name and contrast ratio.",
+  "spacing-radius-shadow": "Spacing, radius and shadow tokens, each with its name and value.",
+  typography: "The type scale and font families the brand kit uses, with a sample line for each.",
+};
+
+function pageVisual(slug: string, family: Family | undefined, pieces: readonly Piece[]): string {
+  const override = PAGE_VISUALS[slug];
+  if (override) return override;
+  if (family) return byName.get(family.primitive)?.visual ?? "";
+  return pieces[0]?.visual ?? "";
+}
+
+function buildPage(page: PageRef, group: string): DocsPage {
+  const family = familyFor(page.href);
+  const pieces = page.pieces.flatMap((name) => {
+    const piece = byName.get(name);
+    return piece ? [piece] : [];
+  });
+  const deprecated = pieces.filter((piece) => piece.role === "deprecated").map((piece) => piece.name);
+  const props = [...new Set([...pieces.map((piece) => piece.props), family?.props])].filter(
+    (type): type is string => type !== undefined,
+  );
+
+  return {
+    ...page,
+    group,
+    visual: pageVisual(page.slug, family, pieces),
+    family,
+    pieces,
+    sections: sectionsFor(family, pieces),
+    replaces: [...new Set([...(family?.replaces ?? []), ...deprecated])],
+    recipes: family?.recipes ?? [],
+    invariants: family?.invariants ?? [],
+    doNot: family?.doNot ?? [],
+    props,
+  };
+}
+
+const PAGE_LIST: readonly DocsPage[] = DOCS_GROUPS.flatMap((group) =>
+  group.pages.map((page) => buildPage(page, group.title)),
+);
+
+export function docsPages(): DocsPage[] {
+  return [...PAGE_LIST];
+}
+
+export function docsPage(slug: string): DocsPage | undefined {
+  return PAGE_LIST.find((page) => page.slug === slug);
+}
+
+export function pieceAnchor(name: string): string | undefined {
+  const piece = byName.get(name);
+  if (piece?.docs) return piece.docs;
+  if (TOOLS.includes(name)) return undefined;
+  const block = BLOCK_OF.get(name);
+  if (block) return `/blocks/${block.slug}/#${kebab(name)}`;
+  const page = PAGE_OF.get(name);
+  if (!page) return undefined;
+  if (page.kind === "guide") return page.href;
+  const family = familyFor(page.href);
+  if (family && name === family.primitive) return page.href;
+  if (family && family.parts.includes(name)) return `${page.href}#parts`;
+  if (piece?.role === "deprecated") return page.href;
+  return `${page.href}#${kebab(name)}`;
+}
+
+const fence = (lang: string, code: string): string => `\`\`\`${lang}\n${code.replace(/\n+$/, "")}\n\`\`\``;
+
+const escapeCell = (text: string): string => text.replace(/\|/g, "\\|");
+
+const section = (heading: string, body: readonly string[], separator = "\n"): string | undefined =>
+  body.length > 0 ? `## ${heading}\n\n${body.join(separator)}` : undefined;
+
+export type KitExports = {
+  barrel: ReadonlyMap<string, string>;
+  subpaths: ReadonlyMap<string, ReadonlySet<string>>;
+  astroFile: (path: string) => boolean;
+};
+
+type KitImports = { svelte: string | null; astro: string | null; astroFile: string | null };
+
+const UI_DIR = /^(ui\/[^/]+)\//;
+
+function svelteImportFor(piece: Piece, kit: KitExports): string | null {
+  if (!isReal(piece.svelteFile)) return null;
+  if (kit.barrel.has(piece.name)) return `import { ${piece.name} } from "@hmziqrs/brand-svelte"`;
+  const dir = UI_DIR.exec(piece.svelteFile)?.[1];
+  if (dir !== undefined && kit.subpaths.get(dir)?.has(piece.name))
+    return `import { ${piece.name} } from "@hmziqrs/brand-svelte/${dir}"`;
+  const exported = [...kit.barrel].find(([, file]) => file === piece.svelteFile)?.[0];
+  return exported === undefined ? null : `import { ${exported} } from "@hmziqrs/brand-svelte"`;
+}
+
+function astroFileFor(piece: Piece, kit: KitExports): string | null {
+  const file = isReal(piece.astroFile)
+    ? piece.astroFile
+    : piece.astro !== "not yet" && isReal(piece.svelteFile)
+      ? piece.svelteFile.replace(/\.svelte$/, ".astro")
+      : undefined;
+  return file !== undefined && kit.astroFile(file) ? file : null;
+}
+
+function kitImportsFor(piece: Piece, kit: KitExports): KitImports {
+  const astroFile = astroFileFor(piece, kit);
+  return {
+    svelte: svelteImportFor(piece, kit),
+    astro: astroFile === null ? null : `import ${piece.name} from "@hmziqrs/brand-astro/${astroFile}"`,
+    astroFile,
+  };
+}
+
+function importLineFor(piece: Piece, kit: KitExports): string | undefined {
+  const { svelte, astro } = kitImportsFor(piece, kit);
+  const parts: string[] = [];
+  if (svelte !== null) parts.push(`svelte \`${svelte}\``);
+  if (astro !== null) parts.push(`astro \`${astro}\``);
+  else if (svelte !== null) parts.push("Svelte only");
+  return parts.length > 0 ? `Import: ${parts.join(" · ")}` : undefined;
+}
+
+export const NO_KIT_FILE_IMPORT = "Import: not yet (no kit file)";
+
+export function importLineForPage(page: DocsPage, kit: KitExports): string | undefined {
+  const primary = page.family ? byName.get(page.family.primitive) : page.pieces[0];
+  if (primary === undefined) return undefined;
+  return importLineFor(primary, kit) ?? NO_KIT_FILE_IMPORT;
+}
+
+export function importSegments(line: string): { code: boolean; text: string }[] {
+  return line.split("`").map((text, index) => ({ code: index % 2 === 1, text }));
+}
+
+function installMarkdown(): string {
+  const kits = Object.values(KIT_INSTALL).map((kit) =>
+    [
+      `## ${kit.label}`,
+      fence("bash", kit.commands.join("\n")),
+      ...kit.files.map((file) => `### ${file.path}\n\n${fence(file.lang, file.code)}`),
+    ].join("\n\n"),
+  );
+  return [
+    ...kits,
+    `## Check\n\nAfter the first build, run \`${CHECK_COMMAND}\` to run the brand rules on the source and on the built pages.`,
+  ].join("\n\n");
+}
+
+function setupMarkdown(): string {
+  return SETUP_STEPS.map((step) =>
+    [`## ${step.piece}`, step.text, step.where, step.code === undefined ? "" : fence(step.lang ?? "html", step.code)]
+      .filter((part) => part !== "")
+      .join("\n\n"),
+  ).join("\n\n");
+}
+
+function agentsMarkdown(): string {
+  const checks = AGENT_CHECKS.map((check) => `- \`${check.name}\`: ${check.stops} ${check.where}`).join("\n");
+  return [
+    "## llms.txt\n\n/llms.txt lists the install steps, then each family and docs page with a link to its Markdown twin. Each docs page is also served at its path with .md added, such as /docs/components/rail.md.",
+    "## llms-full.txt\n\n/llms-full.txt joins the Markdown of every docs page in one file, up to 480,000 characters.",
+    "## registry.json\n\n/registry.json holds the same data as JSON: each piece with its family, job, docs link and import lines, plus the families, drivers and anti-patterns.",
+    `## Command line\n\nRun these before you write UI. They read the registry bundled with @hmziqrs/brand-check, so they need no network. Each command takes --json.\n\n${fence("bash", AGENT_COMMANDS.join("\n"))}`,
+    `## Guardrails\n\n${checks}`,
+  ].join("\n\n");
+}
+
+function brandGuideMarkdown(): string {
+  const topics = BRAND_GUIDE_TOPICS.map((topic) => {
+    const link = topic.link ? ` [${topic.link.text}](${topic.link.href})` : "";
+    return `- **${topic.title}.** ${topic.text}${link}`;
+  });
+  return `## Brand guide\n\n${topics.join("\n")}`;
+}
+
+function guideMarkdown(slug: string): string | undefined {
+  if (slug === "index") return brandGuideMarkdown();
+  if (slug === "install") return installMarkdown();
+  if (slug === "setup") return setupMarkdown();
+  if (slug === "agents") return agentsMarkdown();
+  return undefined;
+}
+
+export function pageMarkdown(page: DocsPage, props: PropsTable, snippets: Snippets, kit: KitExports): string {
+  const guide = page.kind === "guide" ? guideMarkdown(page.slug) : undefined;
+  if (guide !== undefined) return `# ${page.title}\n\n${page.visual}\n\n${guide}\n`;
+  const blocks: string[] = [`# ${page.title}`];
+  if (page.visual) blocks.push(page.visual);
+  const importLine = importLineForPage(page, kit);
+  if (importLine) blocks.push(importLine);
+
+  const drivers = page.sections.filter((item) => item.kind === "driver");
+  const variants = page.sections.filter((item) => item.kind === "variant");
+  const others = page.sections.filter((item) => item.kind === "parts" || item.kind === "piece");
+  const sectionBlocks = [
+    section(
+      "Drivers",
+      drivers.map((item) => `- ${item.id}: ${item.text}`),
+    ),
+    section(
+      "Variants",
+      variants.map((item) => `- ${item.id}: ${item.text}`),
+    ),
+    section(
+      "Sections",
+      others.map((item) => `- ${item.title}: ${item.text}`),
+    ),
+    section(
+      "Recipes",
+      page.recipes.map((recipe) => `- ${recipe.need}: ${recipe.compose}`),
+    ),
+  ];
+  blocks.push(...sectionBlocks.flatMap((block) => (block ? [block] : [])));
+
+  const tables = page.props.flatMap((type) => {
+    const rows = props[type];
+    if (!rows) return [];
+    const header = ["| Prop | Type | Optional |", "| --- | --- | --- |"];
+    const body = rows.map((row) => `| ${row.name} | \`${escapeCell(row.type)}\` | ${row.optional ? "yes" : "no"} |`);
+    return [[`### ${type}`, "", ...header, ...body].join("\n")];
+  });
+  const propsBlock = section("Props", tables, "\n\n");
+  if (propsBlock) blocks.push(propsBlock);
+
+  const snippetBlocks = Object.keys(snippets)
+    .filter((key) => key.startsWith(`${page.slug}/`))
+    .sort()
+    .flatMap((key) => {
+      const snippet = snippets[key];
+      if (!snippet) return [];
+      const lines = [`### ${key.slice(page.slug.length + 1)}`];
+      if (snippet.svelte) lines.push(fence("svelte", snippet.svelte));
+      if (snippet.astro) lines.push(fence("astro", snippet.astro));
+      return [lines.join("\n\n")];
+    });
+  const snippetsBlock = section("Snippets", snippetBlocks, "\n\n");
+  if (snippetsBlock) blocks.push(snippetsBlock);
+
+  if (page.replaces.length > 0) blocks.push(`## Replaces: ${page.replaces.join(", ")}`);
+  const doNot = section(
+    "Do not",
+    page.doNot.map((text) => `- ${text}`),
+  );
+  if (doNot) blocks.push(doNot);
+  const invariants = section(
+    "Invariants",
+    page.invariants.map((text) => `- ${text}`),
+  );
+  if (invariants) blocks.push(invariants);
+
+  return `${blocks.join("\n\n")}\n`;
+}
+
+export function registryData(
+  composes: Readonly<Record<string, readonly string[]>>,
+  props: PropsTable,
+  snippets: Snippets,
+  kit: KitExports,
+): RegistryData {
+  const pieces: RegistryPiece[] = PIECES.map((piece) => {
+    const imports = kitImportsFor(piece, kit);
+    return {
+      name: piece.name,
+      role: piece.role ?? null,
+      family: piece.family ?? null,
+      job: piece.job,
+      visual: piece.visual,
+      docs: pieceAnchor(piece.name) ?? null,
+      props: piece.props ?? null,
+      svelte: {
+        import: imports.svelte,
+        file: isReal(piece.svelteFile) ? piece.svelteFile : null,
+      },
+      astro: {
+        import: imports.astro,
+        file: imports.astroFile,
+      },
+      composes: [...(composes[piece.name] ?? [])],
+      replacedBy: piece.replacedBy ?? null,
+    };
+  });
+  return {
+    version: corePackage.version,
+    families: FAMILIES,
+    pieces,
+    jobs: [...new Set(PIECES.map((piece) => piece.job))].sort(),
+    antiPatterns: FAMILIES.flatMap((family) => family.doNot.map((text) => ({ family: family.family, text }))),
+    pages: PAGE_LIST.map((page) => ({
+      slug: page.slug,
+      title: page.title,
+      href: page.href,
+      md: pageMarkdown(page, props, snippets, kit),
+      importLine: importLineForPage(page, kit) ?? null,
+    })),
+  };
+}
+
+export function llmsIndex(include: (page: DocsPage) => boolean = () => true): string {
+  const familyLinks: LlmsLink[] = [];
+  const pageLinks: LlmsLink[] = [];
+  for (const page of PAGE_LIST) {
+    if (!include(page)) continue;
+    if (page.family) {
+      const driverNames = Object.keys(page.family.drivers);
+      const drivers = driverNames.length > 0 ? `drivers ${driverNames.join("|")}` : "";
+      familyLinks.push({
+        title: page.family.primitive,
+        url: page.md,
+        description: [page.visual, drivers].filter(Boolean).join("; "),
+      });
+    } else {
+      pageLinks.push({ title: page.title, url: page.md, description: page.visual });
+    }
+  }
+  const blockSections: LlmsSection[] = BLOCK_GROUPS.map((group) => ({
+    title: `Blocks: ${group.title}`,
+    links: group.pieces.flatMap((name) => {
+      const url = pieceAnchor(name);
+      return url ? [{ title: name, url, description: byName.get(name)?.visual ?? "" }] : [];
+    }),
+  }));
+  const sections: LlmsSection[] = [
+    {
+      title: "Install",
+      note: "Run `bun add @hmziqrs/brand-core @hmziqrs/brand-astro` (or `@hmziqrs/brand-svelte` for SvelteKit), then `bun add -d @hmziqrs/brand-check` and `bunx hmziq-brand init`.",
+    },
+    {
+      title: "Find before you build",
+      note: "Before you build UI, run `bunx hmziq-brand find <need>`, then compose the primitive and driver it names.",
+    },
+    { title: "Components", links: familyLinks },
+    { title: "Docs", links: pageLinks },
+    ...blockSections,
+    {
+      title: "Do NOT create",
+      note: FAMILIES.flatMap((family) => family.doNot)
+        .map((text) => `- ${text}`)
+        .join("\n"),
+    },
+  ];
+  return llmsText({
+    name: "hmziq brand",
+    tagline:
+      "Svelte and Astro primitives with route, scroll-spy and static drivers, plus blocks, for hmziq sites and apps.",
+    sections,
+  });
+}
+
+export function llmsFull(pages: readonly string[], maxChars = 480_000): string {
+  const separator = "\n\n---\n\n";
+  const kept: string[] = [];
+  for (const page of pages) {
+    const candidate = [...kept, page].join(separator);
+    if (candidate.length + 1 > maxChars) break;
+    kept.push(page);
+  }
+  return kept.length > 0 ? `${kept.join(separator)}\n` : "";
+}
+
+const hrefKey = (href: string): string => href.replace(/\/$/, "");
+
+function anchorExists(docs: string): boolean {
+  const [base = "", hash] = docs.split("#");
+  const page = PAGE_LIST.find((item) => hrefKey(item.href) === hrefKey(base));
+  if (page) return hash === undefined || page.sections.some((item) => item.id === hash);
+  const block = BLOCK_GROUPS.find((group) => hrefKey(`/blocks/${group.slug}/`) === hrefKey(base));
+  if (block) return hash === undefined || block.pieces.some((name) => kebab(name) === hash);
+  return false;
+}
+
+function placements(): Map<string, string[]> {
+  const placed = new Map<string, string[]>();
+  const place = (name: string, where: string): void => {
+    placed.set(name, [...(placed.get(name) ?? []), where]);
+  };
+  for (const group of DOCS_GROUPS)
+    for (const page of group.pages) for (const name of page.pieces) place(name, page.href);
+  for (const block of BLOCK_GROUPS) for (const name of block.pieces) place(name, `/blocks/${block.slug}/`);
+  for (const name of TOOLS) place(name, "tools");
+  return placed;
+}
+
+function placementProblems(placed: ReadonlyMap<string, readonly string[]>): string[] {
+  const problems: string[] = [];
+  for (const [name, where] of placed) {
+    if (REMOVED.includes(name)) continue;
+    if (!byName.has(name)) problems.push(`${name} is listed in ${where.join(", ")} but is not in pieces.json`);
+    if (where.length > 1) problems.push(`${name} is listed twice: ${where.join(", ")}`);
+  }
+  for (const piece of PIECES) {
+    if (REMOVED.includes(piece.name) || placed.has(piece.name)) continue;
+    problems.push(`${piece.name} is in pieces.json but in no docs page, block group or internal list`);
+  }
+  return problems;
+}
+
+function docsAnchorProblems(): string[] {
+  const pieceProblems: string[] = PIECES.flatMap((piece) =>
+    piece.docs && !anchorExists(piece.docs)
+      ? [`${piece.name} has docs "${piece.docs}" that points at no page or anchor`]
+      : [],
+  );
+  const familyProblems: string[] = FAMILIES.flatMap((family) =>
+    anchorExists(family.docs)
+      ? []
+      : [`family ${family.family} has docs "${family.docs}" that points at no page or anchor`],
+  );
+  return [...pieceProblems, ...familyProblems];
+}
+
+export function docsProblems(): string[] {
+  return [...placementProblems(placements()), ...docsAnchorProblems()];
+}

@@ -5,7 +5,7 @@ import type { Root } from "#brand/types.ts";
 import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
 import { brandkit_kit_project_no_projects } from "$paraglide/messages/brandkit_kit_project_no_projects.js";
 import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import ProjectCard from "#brand/components/project-card.astro";
 
@@ -34,15 +34,16 @@ const shown = projects.filter(visible);
       </div>
     )
   }
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((p) => (
       <ProjectCard project={p} href={href?.(p)} data-topics={(p.topics ?? []).join(" ")} hidden={!visible(p) || undefined} />
     ))}
   </div>
-  <EmptyNote data-empty hidden={shown.length > 0 || undefined}>{noProjects}</EmptyNote>
+  <EmptyState size="inline" data-empty hidden={shown.length > 0 || undefined}>{noProjects}</EmptyState>
 </div>
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   function set(root: HTMLElement, value: string) {
     root.dataset.value = value;
     for (const b of root.querySelectorAll<HTMLElement>("[data-topic-filter]")) {
@@ -58,7 +59,8 @@ const shown = projects.filter(visible);
   }
 
   document.addEventListener("click", (event) => {
-    const button = (event.target as Element | null)?.closest<HTMLElement>("[data-slot='project-index'] [data-topic-filter]");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const button = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-slot='project-index'] [data-topic-filter]");
     const root = button?.closest<HTMLElement>("[data-slot='project-index']");
     if (!button || !root) return;
     const value = root.dataset.value === button.dataset.topicFilter ? (root.dataset.all ?? "") : (button.dataset.topicFilter ?? "");

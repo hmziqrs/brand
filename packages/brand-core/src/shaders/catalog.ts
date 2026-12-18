@@ -1,5 +1,4 @@
 import presets from "./presets.json";
-import { LEGACY_MATERIAL_SCHEMA } from "../presets/legacy.ts";
 
 export type ShaderLayer = {
   mode: number;
@@ -124,7 +123,7 @@ function mergeNumbers(target: object, patch: Record<string, unknown>, ranges: Re
 }
 
 export const MATERIAL_SCHEMA = "brand-material-v2";
-export const MATERIAL_SCHEMAS: readonly string[] = [MATERIAL_SCHEMA, LEGACY_MATERIAL_SCHEMA];
+export const MATERIAL_SCHEMAS: readonly string[] = [MATERIAL_SCHEMA];
 
 function copyRecipe(recipe: ShaderRecipe): ShaderRecipe {
   const copy = { ...recipe, a: { ...recipe.a }, b: { ...recipe.b }, palette: [...recipe.palette] };

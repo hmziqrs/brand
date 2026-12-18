@@ -1,3 +1,4 @@
+import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
 import { changeSegments, shortLine, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
 import { pickPlural } from "@hmziqrs/brand-core/i18n/plural";
 import { fill } from "@hmziqrs/brand-core/strings";
@@ -116,7 +117,7 @@ function prepareNotes(item: HTMLElement, fold: boolean, folded: HTMLElement[]) {
 function updateEmpty(root: HTMLElement, shown: number, filter: ReleaseFilter) {
   const empty = root.querySelector<HTMLElement>("[data-release-empty]");
   if (!empty) return;
-  empty.hidden = shown > 0;
+  empty.hidden = shown > 0 || (!filter.searching && filter.kind === filter.allKinds);
   const words = empty.querySelector("[data-q]");
   if (words) words.textContent = filter.raw;
   const where = empty.querySelector("[data-in]");
@@ -171,12 +172,14 @@ export function wireSpots() {
   if (spotsWired) return;
   spotsWired = true;
   document.addEventListener("pointerover", (event) => {
-    const el = (event.target as Element | null)?.closest?.<HTMLElement>("[data-spot]");
-    const root = el?.closest<HTMLElement>("[data-spots]");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const el = (event.target instanceof Element ? event.target : null)?.closest?.<HTMLElement>("[data-spot]");
+    const root = el ? el.closest<HTMLElement>("[data-spots]") : null;
     if (el && root) setSpot(root, el.dataset.spot ?? null);
   });
   document.addEventListener("pointerout", (event) => {
-    const el = (event.target as Element | null)?.closest?.<HTMLElement>("[data-spot]");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const el = (event.target instanceof Element ? event.target : null)?.closest?.<HTMLElement>("[data-spot]");
     if (!el || (event.relatedTarget instanceof Node && el.contains(event.relatedTarget))) return;
     const root = el.closest<HTMLElement>("[data-spots]");
     if (root) setSpot(root, null);
@@ -189,23 +192,29 @@ export function wireReleases() {
   if (wired) return;
   wired = true;
   const rootOf = (el: EventTarget | null) =>
-    el instanceof Element ? el.closest<HTMLElement>("[data-releases]") : null;
+    el instanceof Element && !isIslandOwned(el) ? el.closest<HTMLElement>("[data-releases]") : null;
 
   document.addEventListener("input", (event) => {
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
     const root = rootOf(event.target);
     if (root && event.target instanceof Element && event.target.closest("[data-release-search]")) applyReleases(root);
   });
   document.addEventListener("topic-change", (event) => {
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
     const root = rootOf(event.target);
     if (root && event.target instanceof Element && event.target.closest("[data-slot='release-filters']"))
       applyReleases(root);
   });
   document.addEventListener("release-toggle", (event) => {
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
     const root = rootOf(event.target);
     if (root) applyReleases(root);
   });
   document.addEventListener("click", (event) => {
-    const button = (event.target as Element | null)?.closest?.<HTMLElement>("[data-release-open-all]");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const button = (event.target instanceof Element ? event.target : null)?.closest?.<HTMLElement>(
+      "[data-release-open-all]",
+    );
     const root = rootOf(button ?? null);
     if (!button || !root) return;
     const open = button.getAttribute("aria-pressed") !== "true";

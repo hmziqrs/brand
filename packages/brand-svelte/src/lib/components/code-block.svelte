@@ -2,9 +2,9 @@
 	import { brandkit_kit_code_versions } from "$paraglide/messages/brandkit_kit_code_versions.js";
 	import { cn } from "$brand/brand-utils.js";
 	import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize.js";
-	import { nextCodeId } from "./code-id.js";
 	import CodeTokens from "./code-tokens.svelte";
 	import CopyButton from "./copy-button.svelte";
+	import TabStrip from "./tab-strip.svelte";
 	import type { CodeBlockProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -21,62 +21,64 @@
 
 	const versionsLabel = $derived(labels?.versions ?? brandkit_kit_code_versions());
 	const list = $derived(files ?? [{ label: label ?? "", code, lang }]);
-	let index = $state(0);
-	const id = nextCodeId();
-	const current = $derived(list[Math.min(index, list.length - 1)]);
+	const current = $derived(list[0]);
 	const lines = $derived(tokenize(current.code, current.lang ?? "text"));
-	const bar = $derived(Boolean(files || label || langChip));
+	const bar = $derived(Boolean(label || langChip));
+	const tabs = $derived(files?.map((file, i) => ({ value: String(i), label: file.label })));
 	const chip =
 		"inline-flex h-5 items-center rounded-chip border border-border px-2 py-0 font-mono text-xs text-muted-foreground";
+
+	const fileLines = (file: CodeFile) => tokenize(file.code, file.lang ?? "text");
 </script>
 
-	<div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)} {...rest}>
-		{#if bar}
-			<div class="flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4">
-				<div class="flex min-w-0 items-center gap-3">
-					{#if files}
-						<div role="tablist" aria-label={versionsLabel} class="-ms-2 flex gap-1">
-							{#each files as f, i (i)}
-								<button
-									type="button"
-									role="tab"
-									data-slot="code-tab"
-									id={`${id}-tab-${i}`}
-									aria-selected={i === index}
-									aria-controls={`${id}-panel`}
-									onclick={() => (index = i)}
-									class="h-7 rounded-card-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
-								>
-									{f.label}
-								</button>
-							{/each}
+{#snippet codeLines(file: CodeFile, linesOf: ReturnType<typeof tokenize>)}
+	<pre
+		data-slot="code-panel"
+		dir="ltr"
+		data-code={file.code}
+		tabindex="0"
+		class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"
+	><code>{#each linesOf as line, i (i)}<CodeTokens {line} />{#if i < linesOf.length - 1}{"\n"}{/if}{/each}</code></pre>
+{/snippet}
+
+<div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)} {...rest}>
+	{#if files && tabs}
+		<TabStrip variant="segmented" driver="panel" label={versionsLabel} items={tabs} value="0" class="gap-0 p-2">
+			{#snippet panel(item)}
+				{#each files as file, i (i)}
+					{#if String(i) === item.value}
+						<div class="flex items-start" dir="ltr">
+							{@render codeLines(file, fileLines(file))}
+							<div class="flex shrink-0 items-center gap-2 p-2">
+								{#if langChip && file.lang}<span class={chip}>{file.lang}</span>{/if}
+								{#if copy}<CopyButton text={file.code} class="rounded-card-inner" />{/if}
+							</div>
 						</div>
-					{:else if label}
+					{/if}
+				{/each}
+			{/snippet}
+		</TabStrip>
+	{:else}
+		{#if bar}
+			<div class="flex min-h-10 items-center justify-between gap-4 border-b py-1 ps-4 pe-1">
+				<div class="flex min-w-0 items-center gap-3">
+					{#if label}
 						<span class="truncate text-xs text-muted-foreground">{label}</span>
 					{/if}
 					{#if langChip && current.lang}
 						<span class={chip}>{current.lang}</span>
 					{/if}
 				</div>
-				{#if copy}<CopyButton text={current.code} class="rounded-card-inner" />{/if}
+				{#if copy}<CopyButton text={current.code} class="rounded-overlay-inner" />{/if}
 			</div>
 		{/if}
-	{#if copy && !bar}
-		<div class="absolute top-2 end-2 rounded-card-inner bg-background">
-			<CopyButton text={current.code} class="rounded-card-inner" />
+		<div dir="ltr" class={copy && !bar ? "flex items-start" : undefined}>
+			{@render codeLines(current, lines)}
+			{#if copy && !bar}
+				<div class="shrink-0 p-2">
+					<CopyButton text={current.code} class="rounded-card-inner" />
+				</div>
+			{/if}
 		</div>
 	{/if}
-	<pre
-		id={`${id}-panel`}
-		data-slot="code-panel"
-		dir="ltr"
-		data-code={current.code}
-		role={files ? "tabpanel" : undefined}
-		aria-labelledby={files ? `${id}-tab-${index}` : undefined}
-		tabindex="0"
-		class={cn(
-			"overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)",
-			copy && !bar && "pe-12",
-		)}
-	><code>{#each lines as line, i (i)}<CodeTokens {line} />{#if i < lines.length - 1}{"\n"}{/if}{/each}</code></pre>
 </div>

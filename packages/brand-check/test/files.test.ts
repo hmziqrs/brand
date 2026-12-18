@@ -108,11 +108,11 @@ describe("collect", () => {
     mkdirSync(root, { recursive: true });
     git(root, "init", "-q");
     const visible = write(root, "src/keep.ts", "export const a = 1");
-    write(root, ".storybook/hidden.ts", "export const a = 1");
-    git(root, "add", "-f", "src/keep.ts", ".storybook/hidden.ts");
+    write(root, ".tooling/hidden.ts", "export const a = 1");
+    git(root, "add", "-f", "src/keep.ts", ".tooling/hidden.ts");
     const outside = join(dir, "dots-plain");
     write(outside, "src/keep.ts", "export const a = 1");
-    write(outside, ".storybook/hidden.ts", "export const a = 1");
+    write(outside, ".tooling/hidden.ts", "export const a = 1");
 
     expect(await collect([root], accept, root)).toEqual([visible]);
     expect(await collect([outside], accept, outside)).toEqual([join(outside, "src/keep.ts")]);

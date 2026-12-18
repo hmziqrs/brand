@@ -6,7 +6,7 @@
 	import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
 	import { brandkit_kit_project_no_projects } from "$paraglide/messages/brandkit_kit_project_no_projects.js";
 	import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
-	import EmptyNote from "$brand/blocks/site/empty-note.svelte";
+	import EmptyState from "$brand/blocks/site/empty-state.svelte";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
 	import ProjectCard from "$brand/components/project-card.svelte";
 
@@ -41,8 +41,8 @@
 			{#each topics as topic, ti (ti)}<button type="button" data-topic-filter={topic} aria-pressed={selected === topic} class={chip} onclick={() => (picked = selected === topic ? all : topic)}>{topic}</button>{/each}
 		</div>
 	{/if}
-	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each filtered as p (p.id)}<ProjectCard project={p} href={href?.(p)} />{/each}
 	</div>
-	<EmptyNote data-empty hidden={filtered.length > 0}>{noProjects}</EmptyNote>
+	<EmptyState size="inline" title={noProjects} data-empty hidden={filtered.length > 0} />
 </div>

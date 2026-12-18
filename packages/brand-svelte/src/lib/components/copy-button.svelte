@@ -30,10 +30,11 @@
 	let done = $state(false);
 
 	function copyText(event: MouseEvent) {
+		const button = event.currentTarget as HTMLElement;
 		navigator.clipboard?.writeText(text).then(
 			() => {
 				done = true;
-				(event.currentTarget as HTMLElement).dispatchEvent(new CustomEvent(BRAND_EVENTS.CopyButton.event, { bubbles: true, detail: { text } }));
+				button.dispatchEvent(new CustomEvent(BRAND_EVENTS.CopyButton.event, { bubbles: true, detail: { text } }));
 				(oncopied ?? onCopied)?.(text);
 				window.setTimeout(() => (done = false), 2000);
 			},

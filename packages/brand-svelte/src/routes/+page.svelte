@@ -18,7 +18,7 @@
 	<ul class="flex flex-col gap-2.5 text-[0.9375rem]">
 		<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">
 			<Marker class="-translate-y-[0.1em] text-brand-ink" />
-			<span><code class="font-mono">bun run storybook</code> — every piece, with its states.</span>
+			<span><code class="font-mono">brand.hmziq.rs/docs/</code> — every piece, with its states.</span>
 		</li>
 		<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3">
 			<Marker class="-translate-y-[0.1em] text-brand-ink" />

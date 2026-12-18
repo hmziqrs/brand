@@ -166,7 +166,7 @@ const customActions = Astro.slots.has("actions");
     banner.hidden = readConsent(key) !== null;
 
     const onClick = (event: MouseEvent) => {
-      const action = (event.target as Element | null)?.closest<HTMLElement>("[data-consent]")?.dataset.consent;
+      const action = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-consent]")?.dataset.consent;
       if (action === "none") allow(() => false);
       else if (action === "all") allow(() => true);
       else if (action === "save") allow(switchOn);
@@ -201,5 +201,5 @@ const customActions = Astro.slots.has("actions");
       window.removeEventListener(CONSENT_EVENT, onChange);
       window.removeEventListener("storage", onStorage);
     };
-  });
+  }, { skipIslands: true });
 </script>

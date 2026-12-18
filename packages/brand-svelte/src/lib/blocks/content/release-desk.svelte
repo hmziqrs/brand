@@ -15,7 +15,7 @@
 	import DragWindow from "$brand/components/drag-window.svelte";
 	import Container from "$brand/blocks/site/container.svelte";
 	import BigNumbers from "$brand/blocks/site/big-numbers.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import ReleaseHead from "./release-head.svelte";
 	import ReleaseNotes from "./release-notes.svelte";
 	import ReleaseFilters from "./release-filters.svelte";
@@ -105,12 +105,12 @@
 				</li>
 			{/each}
 		</ol>
-		<p data-release-empty data-in-words={inWords("{kind}")} hidden={list.length > 0} class="border-t border-border pt-8 text-lg text-foreground">{emptyText} “<span data-q>{query}</span>”<span data-in>{kind !== ALL_KINDS ? ` ${inWords(kind)}` : ""}</span>.</p>
+		<p data-release-empty data-in-words={inWords("{kind}")} hidden={list.length > 0 || (!searching && kind === ALL_KINDS)} class="border-t border-border pt-8 text-lg text-foreground">{emptyText} “<span data-q>{query}</span>”<span data-in>{kind !== ALL_KINDS ? ` ${inWords(kind)}` : ""}</span>.</p>
 
 		{#if links?.length}
 			<div class="flex flex-wrap gap-3 border-t border-border pt-12">
 				{#each links as l, i (i)}
-					<ButtonLink href={l.href} size="lg" variant={i ? "outline" : "default"} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}{#if l.external}<ArrowUpRight class="lucide" />{/if}</ButtonLink>
+					<Button href={l.href} size="lg" variant={i ? "outline" : "default"} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}{#if l.external}<ArrowUpRight class="lucide" />{/if}</Button>
 				{/each}
 			</div>
 		{/if}

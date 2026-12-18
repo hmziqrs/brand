@@ -1,0 +1,12 @@
+---
+import RailGroup from "#brand/components/rail-group.astro";
+import RailItem from "#brand/components/rail-item.astro";
+
+const start = { id: "parts-start", label: "Introduction", href: "/docs/" };
+const rail = { id: "parts-rail", label: "Rail", href: "/docs/components/rail/" };
+---
+
+<RailGroup title="Parts">
+  <RailItem item={start} driver="route" current="parts-rail" />
+  <RailItem item={rail} driver="route" current="parts-rail" />
+</RailGroup>

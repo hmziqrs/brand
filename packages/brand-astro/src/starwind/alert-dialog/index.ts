@@ -9,10 +9,8 @@ import AlertDialogTitle from "./AlertDialogTitle.astro";
 import AlertDialogTrigger from "./AlertDialogTrigger.astro";
 import {
   alertDialogAction,
-  alertDialogActionAsChild,
   alertDialogBackdrop,
   alertDialogCancel,
-  alertDialogCancelAsChild,
   alertDialogContent,
   alertDialogDescription,
   alertDialogFooter,
@@ -22,10 +20,8 @@ import {
 
 const AlertDialogVariants = {
   alertDialogAction,
-  alertDialogActionAsChild,
   alertDialogBackdrop,
   alertDialogCancel,
-  alertDialogCancelAsChild,
   alertDialogContent,
   alertDialogDescription,
   alertDialogFooter,

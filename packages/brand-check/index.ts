@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { changedSince, collect, commentExtensions, exemption, isBin, sourceAt, sourceExtensions } from "./src/files.ts";
 import { aboveH1Source } from "./src/rules/above-h1.ts";
-import { classes, harvest, loadTailwind, type Tailwind } from "./src/rules/classes.ts";
+import { classes, greySurface, harvest, loadTailwind, type Tailwind } from "./src/rules/classes.ts";
 import { colors } from "./src/rules/colors.ts";
 import { comments } from "./src/rules/comments.ts";
 import { controls } from "./src/rules/controls.ts";
@@ -10,6 +10,8 @@ import { kitMap, kitShadow, sourcesFindings } from "./src/rules/kit.ts";
 import { checkPage } from "./src/rules/html.ts";
 import { labels } from "./src/rules/labels.ts";
 import { motion } from "./src/rules/motion.ts";
+import { wrapper } from "./src/rules/wrapper.ts";
+import { primitiveCopy } from "./src/rules/primitive-copy.ts";
 import { radiusNesting } from "./src/rules/radius.ts";
 import { scanScale } from "./src/rules/scale.ts";
 import { htmlRules, optInRules, sourceRules } from "./src/rules.ts";
@@ -46,6 +48,9 @@ const scanners = {
   messages,
   "locale-links": localeLinks,
   "radius-nesting": radiusNesting,
+  "primitive-copy": primitiveCopy,
+  wrapper,
+  "grey-surface": greySurface,
 };
 const gates = { comments, suppressions };
 

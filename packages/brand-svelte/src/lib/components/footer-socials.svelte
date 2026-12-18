@@ -7,7 +7,7 @@
 	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
 	import { brandkit_kit_footer_socials } from "$paraglide/messages/brandkit_kit_footer_socials.js";
-	import SocialIcon from "./social-icon.svelte";
+	import BrandIcon from "./brand-icon.svelte";
 
 	type Props = Omit<HTMLAttributes<HTMLUListElement>, keyof FooterSocialsProps | "children" | "class"> &
 		FooterSocialsProps & {
@@ -44,7 +44,7 @@
 						focusRing,
 					)}
 				>
-					<SocialIcon platform={s.platform} />
+					<BrandIcon platform={s.platform} />
 				</a>
 			</li>
 		{/each}

@@ -73,6 +73,8 @@ const DEFAULT_ALLOW = [
   "Doto",
   "JetBrains Mono",
   "Noto Sans Arabic",
+  "Ledgerline",
+  "tunnel",
 ];
 
 function endonyms(locales: readonly string[]): string[] {

@@ -1,20 +1,7 @@
 import { tv } from "tailwind-variants";
 
 export const card = tv({
-  base: [
-    "bg-card text-card-foreground group/card ring-border flex flex-col gap-(--card-spacing) rounded-card py-(--card-spacing) ring-1",
-    "has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0",
-    "*:[img:first-child]:rounded-t-card *:[img:last-child]:rounded-b-card",
-  ],
-  variants: {
-    size: {
-      sm: "[--card-spacing:--spacing(4)] text-sm",
-      md: "[--card-spacing:--spacing(5)]",
-    },
-  },
-  defaultVariants: {
-    size: "md",
-  },
+  base: "ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-card py-(--card-spacing) text-sm shadow-raised ring-1 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-card *:[img:last-child]:rounded-b-card group/card flex flex-col",
 });
 
 export const cardAction = tv({

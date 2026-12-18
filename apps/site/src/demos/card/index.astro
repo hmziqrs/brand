@@ -1,0 +1,21 @@
+---
+import Card from "#brand/starwind/card/Card.astro";
+import CardContent from "#brand/starwind/card/CardContent.astro";
+import CardDescription from "#brand/starwind/card/CardDescription.astro";
+import CardFooter from "#brand/starwind/card/CardFooter.astro";
+import CardHeader from "#brand/starwind/card/CardHeader.astro";
+import CardTitle from "#brand/starwind/card/CardTitle.astro";
+---
+
+<Card class="max-w-sm">
+  <CardHeader>
+    <CardTitle>Project status</CardTitle>
+    <CardDescription>Checked every weekday morning.</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <p class="text-sm text-foreground">Three builds passed overnight. One review is still open.</p>
+  </CardContent>
+  <CardFooter>
+    <span class="text-sm text-muted-foreground">Last checked at 9:00</span>
+  </CardFooter>
+</Card>

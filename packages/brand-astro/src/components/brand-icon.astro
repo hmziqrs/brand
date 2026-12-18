@@ -1,26 +1,58 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { Link as LinkIcon, Mail, Rss } from "@lucide/astro";
+import { socialIcon } from "@hmziqrs/brand-core/social";
 import { cn, styleText } from "#brand/brand-utils.ts";
 import type { BrandIconProps } from "@hmziqrs/brand-core/props";
 
-interface Props extends BrandIconProps, Omit<HTMLAttributes<"svg">, "children" | "style" | keyof BrandIconProps> {
-  style?: string | Record<string, string>;
-}
+type Props = BrandIconProps &
+  Omit<HTMLAttributes<"svg">, "children" | "style" | keyof BrandIconProps> & {
+    style?: string | Record<string, string>;
+  };
 
-const { icon, label, class: className, style, ...rest } = Astro.props;
+const { icon, platform, label, class: className, style, "data-slot": slot = "brand-icon", ...rest } = Astro.props;
 const logoSize = "size-glyph shrink-0";
+const glyph = platform ? socialIcon(platform) : undefined;
+const lines = { mail: Mail, rss: Rss, link: LinkIcon } as const;
+const Line = glyph?.kind === "line" ? lines[glyph.icon] : undefined;
 ---
 
-<svg
-  data-slot="brand-icon"
-  viewBox="0 0 24 24"
-  fill="currentColor"
-  role={label ? "img" : undefined}
-  aria-hidden={label ? undefined : true}
-  aria-label={label}
-  class={cn(logoSize, className)}
-  style={styleText(style)}
-  {...rest}
->
-  <path d={icon.path}></path>
-</svg>
+{
+  glyph ? (
+    <span
+      data-slot={slot}
+      data-platform={platform}
+      data-kind={glyph.kind}
+      role={label && glyph.kind !== "name" ? "img" : undefined}
+      aria-label={glyph.kind !== "name" ? label : undefined}
+      aria-hidden={label || glyph.kind === "name" ? undefined : "true"}
+      class={cn("inline-flex shrink-0 items-center", glyph.kind === "name" && "text-sm font-medium", className)}
+      style={styleText(style)}
+      {...rest}
+    >
+      {glyph.kind === "logo" && (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class={logoSize}>
+          <path d={glyph.path}></path>
+        </svg>
+      )}
+      {Line && <Line class="lucide size-4" aria-hidden="true" />}
+      {glyph.kind === "name" && glyph.text}
+    </span>
+  ) : (
+    icon && (
+      <svg
+        data-slot={slot}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        role={label ? "img" : undefined}
+        aria-hidden={label ? undefined : true}
+        aria-label={label}
+        class={cn(logoSize, className)}
+        style={styleText(style)}
+        {...rest}
+      >
+        <path d={icon.path}></path>
+      </svg>
+    )
+  )
+}

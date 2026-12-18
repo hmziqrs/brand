@@ -1,35 +1,27 @@
 import { tv } from "tailwind-variants";
-
 export const progress = tv({
-  base: "bg-muted h-2 w-full overflow-hidden rounded-full",
-  variants: {
-    variant: {
-      indeterminate: "relative",
-    },
-  },
+  base: "flex flex-wrap gap-3",
 });
-
 export const progressTrack = tv({
-  base: "h-full w-full",
+  base: "relative flex h-2 w-full items-center overflow-x-hidden rounded-full bg-muted",
 });
-
 export const progressIndicator = tv({
-  base: ["h-full w-full flex-1 transition-transform", "data-instant:transition-none motion-reduce:transition-none"],
+  base: "h-full transition-all",
   variants: {
     variant: {
-      indeterminate: "absolute inset-y-0 start-0 w-3/4",
-    },
-    color: {
+      default: "bg-primary",
       primary: "bg-primary",
       secondary: "bg-secondary",
-      default: "bg-foreground",
       info: "bg-info",
       success: "bg-success",
       warning: "bg-warning",
-      error: "bg-error",
+      error: "bg-destructive",
+    },
+    indeterminate: {
+      true: "absolute inset-y-0 start-0 w-3/4",
     },
   },
   defaultVariants: {
-    color: "default",
+    variant: "default",
   },
 });

@@ -13,12 +13,12 @@ const { code, lang = "rust", class: className, ...rest} = Astro.props;
 const lines = tokenize(code, lang);
 ---
 
-<div role="presentation" class={cn("overflow-x-auto py-3 font-mono text-code text-(--code-foreground)", className)} data-slot="code-lines" {...rest}>
+<div role="presentation" class={cn("overflow-x-auto py-3 font-mono text-code text-(--code-foreground)", className)} data-slot="code-lines" dir="ltr" {...rest}>
   {
     lines.map((line, i) => (
       <div class="grid grid-cols-[3rem_max-content] transition-colors hover:bg-primary/8">
         <span class="pe-6 text-end text-muted-foreground select-none">{i + 1}</span>
-        <code class="pe-6 whitespace-pre">{line.length ? <CodeTokens line={line} /> : " "}</code>
+        <code class="pe-6 whitespace-pre" dir="ltr">{line.length ? <CodeTokens line={line} /> : " "}</code>
       </div>
     ))
   }

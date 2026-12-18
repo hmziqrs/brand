@@ -290,7 +290,7 @@
   transform: scaleX(0);
   transform-origin: left;
 }
-:dir(rtl) .live-carousel-fill {
+.live-carousel-fill:dir(rtl) {
   transform-origin: right;
 }
 .live-carousel-page[data-visited="true"] .live-carousel-fill {

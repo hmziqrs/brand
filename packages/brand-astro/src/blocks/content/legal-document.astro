@@ -17,11 +17,12 @@ import Section from "#brand/blocks/site/section.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SummaryBox from "#brand/blocks/site/summary-box.astro";
 import Prose from "#brand/blocks/site/prose.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import CtaPanel from "#brand/blocks/content/cta-panel.astro";
 import PostContents from "./post-contents.astro";
 import LegalSection from "./legal-section.astro";
 import RichBlocks from "./rich-blocks.astro";
+import ReadingShell from "./reading-shell.astro";
 
 type Props = Omit<Root<"section", LegalDocumentProps>, "title">;
 
@@ -44,10 +45,13 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
     <p data-slot="legal-document-updated" class={recipes.type.small}>{updatedLabel} <bdi><time datetime={isoDate(doc.updated)}>{site.date(doc.updated, locale)}</time></bdi></p>
   </PageIntro>
   <slot name="nav" />
-  <div class={cn("flex flex-col gap-12", recipes.rail)}>
-    <div class="min-w-0">
-      <PostContents items={contents} variant="rail" numbered label={contentsLabel} class="lg:sticky lg:top-[calc(var(--nav-h,0px)+2rem)]" />
-    </div>
+  <ReadingShell railAt="stack" class="pt-0 pb-0 lg:gap-x-16" style="--docs-top: calc(var(--nav-h,0px) + 2rem)">
+    <Fragment slot="end">
+      <PostContents items={contents} variant="rail" numbered label={contentsLabel} />
+    </Fragment>
+    <Fragment slot="mobile-end">
+      <PostContents items={contents} variant="inline" numbered label={contentsLabel} />
+    </Fragment>
     <div class="flex min-w-0 flex-col gap-12">
       {doc.lede && <SummaryBox label={summaryLabel}>{doc.lede}</SummaryBox>}
       {
@@ -75,14 +79,14 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
               <Fragment slot="actions">
                 {
                   doc.close && (
-                    <ButtonLink
+                    <Button
                       href={doc.close.href}
                       variant="outline"
                       target={doc.close.external || external(doc.close.href) ? "_blank" : undefined}
                       rel={doc.close.external || external(doc.close.href) ? "noopener noreferrer" : undefined}
                     >
                       {doc.close.label}
-                    </ButtonLink>
+                    </Button>
                   )
                 }
                 <slot name="aside" />
@@ -105,6 +109,6 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
         )
       }
     </div>
-  </div>
+  </ReadingShell>
 </Section>
 <slot name="after" />

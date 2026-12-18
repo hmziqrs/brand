@@ -7,11 +7,10 @@
 	import { socialIcon, type SocialPlatform } from '@hmziqrs/brand-core/social';
 	import { cn } from '$brand/brand-utils.js';
 	import Container from '$brand/blocks/site/container.svelte';
-	import ButtonLink from '$brand/blocks/site/button-link.svelte';
 	import { Button } from '$brand/ui/button/index.js';
 	import Tag from '$brand/components/tag.svelte';
 	import Marker from '$brand/components/marker.svelte';
-	import SocialIcon from '$brand/components/social-icon.svelte';
+	import BrandIcon from '$brand/components/brand-icon.svelte';
 	import PictureGrid from '$brand/components/picture-grid.svelte';
 	import ReleaseTimeline from '$brand/blocks/content/release-timeline.svelte';
 	import type { Release } from '$brand/blocks/content/types.js';
@@ -65,7 +64,7 @@
 {/snippet}
 
 <div {...rest} data-slot="cv-page" class={cn('cv pb-24 md:pb-32 print:pb-0', className)}>
-	<Container size="wide" class="grid items-start gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] print:grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)] print:gap-x-8 print:pt-0">
+	<Container size="wide" class="grid grid-cols-1 items-start gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] print:grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)] print:gap-x-8 print:pt-0">
 		<header class="min-w-0">
 			<h1 class="text-title font-semibold text-foreground print:mt-2 print:text-[30pt]">{cv.name}</h1>
 			<p class="mt-6 text-lg font-medium text-foreground print:mt-2 print:text-[9pt]">{cv.role}</p>
@@ -86,7 +85,7 @@
 								<span aria-hidden="true" class="size-8 shrink-0 print:size-5"></span>
 							{:else}
 								<span class="grid size-8 place-items-center rounded-full ring-1 ring-foreground/15 transition-shadow group-hover:ring-primary/60 motion-reduce:transition-none print:size-5 print:ring-0">
-									<SocialIcon platform={platformFor(c.id)} />
+									<BrandIcon platform={platformFor(c.id)} />
 								</span>
 							{/if}
 							{c.label}
@@ -98,7 +97,7 @@
 				<p class={type.label}>{cv.download.title}</p>
 				<div class="flex flex-wrap gap-2">
 					{#each cv.download.files as [label, href], k (k)}
-						<ButtonLink {href} variant="outline" target="_blank" rel="noreferrer"><Download class="lucide" data-icon="inline-start" />{label}</ButtonLink>
+						<Button {href} variant="outline" target="_blank" rel="noreferrer"><Download class="lucide" data-icon="inline-start" />{label}</Button>
 					{/each}
 					<Button onclick={() => window.print()}><Printer class="lucide" data-icon="inline-start" />{printLabel}</Button>
 				</div>
@@ -107,7 +106,7 @@
 	</Container>
 
 	<Container size="wide" class="mt-32 md:mt-32 print:mt-8">
-		<section aria-labelledby="cv-experience" class="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
+		<section aria-labelledby="cv-experience" class="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
 			<div class="lg:sticky lg:top-[calc(var(--pages-top,0px)+2rem)] lg:self-start">
 				<h2 id="cv-experience" class={head}>{experienceLabel}</h2>
 				<p class={cn('mt-4 print:mt-1 print:mb-4', type.small)}>{cv.span}</p>
@@ -117,9 +116,9 @@
 	</Container>
 
 	<Container size="wide" class="mt-32 md:mt-32 print:mt-8">
-		<section aria-labelledby="cv-skills" class="print:break-inside-avoid grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
+		<section aria-labelledby="cv-skills" class="print:break-inside-avoid grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
 			<h2 id="cv-skills" class={cn(head, 'print:mb-3')}>{skillsLabel}</h2>
-			<div class="grid gap-12 sm:grid-cols-3 print:grid-cols-3 print:gap-6">
+			<div class="grid grid-cols-1 gap-12 sm:grid-cols-3 print:grid-cols-3 print:gap-6">
 				{#each cv.skills as g, k (k)}
 					<div class="min-w-0">
 						<h3 class={cn('border-b border-border pb-3 print:pb-1', type.label)}>{g.group}</h3>

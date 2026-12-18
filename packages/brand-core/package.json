@@ -42,7 +42,6 @@
     "shader-posters-lazy.d.ts",
     "shader-posters-manifest.json",
     "assets",
-    "live.css",
     "live-media",
     "live-carousel-scenes.js",
     "live-carousel-scenes.d.ts",
@@ -275,6 +274,22 @@
       "types": "./dist/scroll-spy.d.ts",
       "default": "./dist/scroll-spy.js"
     },
+    "./turnstile": {
+      "types": "./dist/turnstile.d.ts",
+      "default": "./dist/turnstile.js"
+    },
+    "./rail": {
+      "types": "./dist/rail.d.ts",
+      "default": "./dist/rail.js"
+    },
+    "./interactive": {
+      "types": "./dist/interactive.d.ts",
+      "default": "./dist/interactive.js"
+    },
+    "./tab-strip": {
+      "types": "./dist/tab-strip.d.ts",
+      "default": "./dist/tab-strip.js"
+    },
     "./code-theme": {
       "types": "./dist/code-theme.d.ts",
       "default": "./dist/code-theme.js"
@@ -493,15 +508,6 @@
       "types": "./dist/shaders/source.d.ts",
       "default": "./dist/shaders/source.js"
     },
-    "./live": {
-      "types": "./dist/live.d.ts",
-      "default": "./dist/live.js"
-    },
-    "./live-pages": {
-      "types": "./dist/live-pages.d.ts",
-      "default": "./dist/live-pages.js"
-    },
-    "./live.css": "./live.css",
     "./live-carousel": {
       "types": "./dist/live-carousel.d.ts",
       "default": "./dist/live-carousel.js"
@@ -619,6 +625,6 @@
     "happy-dom": "^21.0.4",
     "tsup": "8.5.1",
     "uqr": "^0.1.3",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   }
 }

@@ -78,7 +78,7 @@
 
 :root,
 .light {
-  --red: oklch(0.54 0.21 26);
+  --red: oklch(0.52 0.21 26);
   --yellow: oklch(0.53 0.11 75);
   --yellow-fill: oklch(0.82 0.16 85);
   --green: oklch(0.51 0.14 150);

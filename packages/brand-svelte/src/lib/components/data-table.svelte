@@ -22,12 +22,12 @@
 	const washed = $derived(accentColumn ?? columns.length - 1);
 </script>
 
-<div data-slot="data-table" class={cn(accent && "overflow-hidden rounded-card border", className)} {...rest}>
+<div data-slot="data-table" class={cn("[&_[data-slot=table-container]]:scroll-fade-x", accent && "overflow-hidden rounded-card border", className)} {...rest}>
 	<Table.Root class="text-sm">
 		<Table.Header class={cn(!accent && "[&_tr]:border-foreground")}>
 			<Table.Row class="hover:bg-transparent">
 				{#each columns as c, i (i)}
-					<Table.Head class={cn("h-auto py-3 font-medium text-foreground", accent ? "px-4" : "px-3", accent && i === washed && "bg-primary/7 text-brand-ink")}>
+					<Table.Head class={cn("h-auto py-3 font-medium text-foreground", accent ? "px-4" : "px-3", accent && i === washed && "bg-primary/7 text-foreground")}>
 						{#if typeof c === "string"}{c}{:else}{@render c()}{/if}
 					</Table.Head>
 				{/each}

@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,7 +10,10 @@ const shown = (file: string): string => {
   return rel && !rel.startsWith("..") ? rel : file;
 };
 
-type Target = { name: string; dir: string; inputs: readonly string[] };
+const stage = "dist.next";
+const retired = "dist.old";
+
+type Target = { name: string; dir: string; inputs: readonly string[]; steps: readonly (readonly string[])[] };
 
 const targets: readonly Target[] = [
   {
@@ -26,16 +29,34 @@ const targets: readonly Target[] = [
       "../../assets/fonts",
       "../../assets/social/source",
     ],
+    steps: [["scripts/sync-assets.ts"], ["x", "tsup", "--out-dir", stage]],
   },
   {
     name: "@hmziqrs/brand-check",
     dir: join(root, "packages/brand-check"),
-    inputs: ["src", "bin", "index.ts", "package.json", "tsconfig.json", "../../tsconfig.base.json", "tsup.config.ts"],
+    inputs: [
+      "src",
+      "bin",
+      "index.ts",
+      "package.json",
+      "tsconfig.json",
+      "../../tsconfig.base.json",
+      "tsup.config.ts",
+      "../brand-roster/registry.json",
+    ],
+    steps: [["x", "tsup", "--out-dir", stage]],
   },
   {
     name: "@hmziqrs/brand-astro",
     dir: join(root, "packages/brand-astro"),
     inputs: ["integration", "package.json", "../../tsconfig.base.json", "tsup.config.ts"],
+    steps: [["x", "tsup", "--out-dir", stage]],
+  },
+  {
+    name: "@hmziqrs/brand-svelte",
+    dir: join(root, "packages/brand-svelte"),
+    inputs: ["src", "static", "package.json", "tsconfig.json", "vite.config.ts"],
+    steps: [["x", "svelte-package", "-o", stage]],
   },
 ];
 
@@ -110,22 +131,49 @@ function stamped(target: Target): { want: string; have: string; fresh: boolean }
   return { want, have, fresh: have === want && existsSync(join(target.dir, "dist")) };
 }
 
+function swap(target: Target): void {
+  const dist = join(target.dir, "dist");
+  const previous = join(target.dir, retired);
+  rmSync(previous, { recursive: true, force: true });
+  const hadDist = existsSync(dist);
+  if (hadDist) renameSync(dist, previous);
+  try {
+    renameSync(join(target.dir, stage), dist);
+  } catch (error) {
+    if (hadDist) renameSync(previous, dist);
+    throw error;
+  }
+  rmSync(previous, { recursive: true, force: true });
+}
+
 function build(target: Target, force: boolean): number {
   const { want, have, fresh } = stamped(target);
   if (fresh && !force) return 0;
   console.log(`Building ${target.name} (${have ? "source changed" : "no build stamp"})...`);
-  // why: tsup's clean skips dot-files, so a stamp left in place would vouch for a failed build.
-  rmSync(hashFile(target), { force: true });
-  const result = spawnSync("bun", ["run", "build"], { cwd: target.dir, stdio: "inherit" });
-  if (result.status !== 0) {
-    console.error(`${target.name} build failed.`);
-    return result.status ?? 1;
+  const staged = join(target.dir, stage);
+  rmSync(staged, { recursive: true, force: true });
+  for (const step of target.steps) {
+    const result = spawnSync("bun", [...step], { cwd: target.dir, stdio: "inherit" });
+    if (result.status !== 0) {
+      rmSync(staged, { recursive: true, force: true });
+      console.error(`${target.name} build failed.`);
+      return result.status ?? 1;
+    }
   }
   if (sourceHash(target) !== want) {
-    console.log(`${target.name} source changed during the build; left unstamped so the next run rebuilds.`);
+    rmSync(staged, { recursive: true, force: true });
+    console.log(`${target.name} source changed during the build; kept the previous dist so the next run rebuilds.`);
     return 0;
   }
-  writeFileSync(hashFile(target), `${want}\n`);
+  writeFileSync(join(staged, ".source-hash"), `${want}\n`);
+  try {
+    swap(target);
+  } catch (error) {
+    rmSync(staged, { recursive: true, force: true });
+    console.error(error);
+    console.error(`${target.name} build failed.`);
+    return 1;
+  }
   console.log(`${target.name} is built.`);
   return 0;
 }
@@ -143,7 +191,13 @@ if (import.meta.main) {
     }
     process.exit(stale.length === 0 ? 0 : 1);
   }
-  for (const target of targets) {
+  const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length);
+  const selected = only === undefined ? targets : targets.filter((target) => target.name.endsWith(`/${only}`));
+  if (selected.length === 0) {
+    console.error(`No build target named ${only}.`);
+    process.exit(1);
+  }
+  for (const target of selected) {
     if (!force && stamped(target).fresh) continue;
     const release = lock(target);
     let status = 1;

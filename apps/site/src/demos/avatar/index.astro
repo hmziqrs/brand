@@ -1,0 +1,24 @@
+---
+import Avatar from "#brand/starwind/avatar/Avatar.astro";
+import AvatarFallback from "#brand/starwind/avatar/AvatarFallback.astro";
+import AvatarImage from "#brand/starwind/avatar/AvatarImage.astro";
+
+const variants = ["default", "primary", "secondary", "info", "success", "warning", "error"] as const;
+---
+
+<div class="flex flex-wrap items-center gap-4">
+  <Avatar>
+    <AvatarImage src="/media/logo/mark-1024.png" alt="Brand mark" />
+    <AvatarFallback>MC</AvatarFallback>
+  </Avatar>
+  <Avatar>
+    <AvatarFallback>MC</AvatarFallback>
+  </Avatar>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+  {variants.map((variant) => (
+    <Avatar variant={variant}>
+      <AvatarFallback>MC</AvatarFallback>
+    </Avatar>
+  ))}
+</div>

@@ -1,18 +1,18 @@
 import { tv } from "tailwind-variants";
 
+export const labelBase =
+  "gap-2 leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 flex items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed";
+
 export const label = tv({
-  base: [
-    "text-foreground leading-none font-medium",
-    "peer-disabled:cursor-not-allowed peer-disabled:opacity-70 has-[+:disabled]:cursor-not-allowed has-[+:disabled]:opacity-70",
-  ],
+  base: labelBase,
   variants: {
     size: {
-      sm: "text-sm",
-      md: "text-base",
-      lg: "text-lg",
+      sm: "text-xs",
+      default: "text-sm",
+      lg: "text-base",
     },
   },
   defaultVariants: {
-    size: "md",
+    size: "default",
   },
 });

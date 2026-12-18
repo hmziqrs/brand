@@ -1,0 +1,223 @@
+# hmziq brand
+
+> Svelte and Astro primitives with route, scroll-spy and static drivers, plus blocks, for hmziq sites and apps.
+
+## Install
+
+Run `bun add @hmziqrs/brand-core @hmziqrs/brand-astro` (or `@hmziqrs/brand-svelte` for SvelteKit), then `bun add -d @hmziqrs/brand-check` and `bunx hmziq-brand init`.
+
+## Find before you build
+
+Before you build UI, run `bunx hmziq-brand find <need>`, then compose the primitive and driver it names.
+
+## Components
+
+- [Wordmark](/docs/components/logo.md): Site name in display type followed by a small accent square, with optional texture or motion
+- [BrandIcon](/docs/components/icon.md): 24px currentColor SVG of a third-party brand path, or a social platform logo or line icon; labelled image or hidden
+- [Chip](/docs/components/chip.md): Pressed pill button or link, with an optional tone dot and count
+- [Rail](/docs/components/rail.md): Vertical link rail with a gliding active stroke; route, scroll-spy and static drivers; drivers route|scrollspy|static
+- [TabStrip](/docs/components/tab-strip.md): Tab strip in a segmented or underline look that switches panels, links between pages or holds pressed toggles; drivers panel|route|pressed
+- [CopyRow](/docs/components/copy-row.md): Bordered row with a command, a URL or text, and a labelled or icon-only copy button; card and control sizes
+- [Card](/docs/components/card.md): Bordered card with header, title, description, content and footer slots
+- [Tag](/docs/components/tag.md): Rounded pill with tone color, optional ring marker dot, rendered as a link when given href
+- [ReadingShell](/docs/components/layout.md): Three-column reading layout: optional route rail, article and on-page contents rail, with a mobile menu button
+- [Notice](/docs/components/notice.md): Alert with tone icon, heading-font title, optional body and action row, transparent background
+- [Skeleton](/docs/components/skeleton.md): Grey pulsing rounded block, or a shape: text, table, stats, details or table-rows
+- [EmptyState](/docs/components/empty-state.md): Empty block with icon tile or rings art, title, description and actions; size inline is a one-line note
+- [Timeline](/docs/components/timeline.md): Ordered list as a stack, or a rail with a line and dots marking the current item
+
+## Docs
+
+- [Introduction](/docs/index.md): Overview of the brand kit, its brand guide and how its pages are organized.
+- [Install](/docs/install.md): Package install commands and the brand check CLI setup.
+- [Setup](/docs/setup.md): Site layout with head tags, skip link, nav bar, main content and footer
+- [Agents](/docs/agents.md): How coding agents find, compose and check brand components.
+- [Color](/docs/foundations/color.md): Functional and component colors, each with its name and contrast ratio.
+- [Typography](/docs/foundations/typography.md): The type scale and font families the brand kit uses, with a sample line for each.
+- [Spacing, radius & shadow](/docs/foundations/spacing-radius-shadow.md): Spacing, radius and shadow tokens, each with its name and value.
+- [Materials](/docs/foundations/materials.md): Frosted translucent surface, clear or smoke, with optional grain
+- [Brand art](/docs/components/brand-art.md): Large SVG of concentric primary rings offset to the right with a dot, seeded per site, optional motion
+- [Backdrop](/docs/components/backdrop.md): Static shader image faded into the background colour
+- [Button](/docs/components/button.md): Button in default, outline, ghost, secondary, destructive and link styles at several sizes
+- [Input](/docs/components/input.md): Single-line bordered text box
+- [Field](/docs/components/field.md): Stock field parts with legend, label, control, description and error stacked
+- [Choice](/docs/components/choice.md): Square box with a check mark
+- [Select](/docs/components/select.md): Button that opens a list to pick one value
+- [Date picker](/docs/components/date-picker.md): Month grid of days with navigation arrows to pick a date
+- [Slider](/docs/components/slider.md): Track with a draggable thumb for a value or range
+- [Search](/docs/components/search.md): Search input with a leading magnifier icon, max 26rem
+- [File drop](/docs/components/file-drop.md): Dashed drop zone label with browse button and chosen file list
+- [Preferences](/docs/components/preferences.md): Square icon button that flips between light and dark
+- [Menu](/docs/components/menu.md): Menu of items, checkboxes and submenus under a button
+- [Nav bar](/docs/components/nav-bar.md): Sticky top bar with brand, links, details dropdowns, end slot and a phone menu
+- [Breadcrumb](/docs/components/breadcrumb.md): Row of links separated by chevrons ending in the current page
+- [Pagination](/docs/components/pagination.md): Row of numbered page links with ellipsis, previous and next
+- [Pager](/docs/components/pager.md): Muted arrow link with label, arrow before or after by kind
+- [Sidebar](/docs/components/sidebar.md): Collapsible side panel of grouped navigation links with icon mode
+- [Code block](/docs/components/code-block.md): Bordered code panel with file tabs or a label bar, a language chip, a copy button and highlighted code lines
+- [Terminal](/docs/components/terminal.md): Dark rounded card with a WindowChrome title bar and terminal icon wrapping terminal body content
+- [Window](/docs/components/window.md): 44px title bar with red/yellow/green dots, optional icon, title text and an actions slot on the end
+- [Avatar](/docs/components/avatar.md): Round image with initials fallback
+- [Separator](/docs/components/separator.md): Thin rule, horizontal or vertical
+- [Dialog](/docs/components/dialog.md): Centred dialog with title and close over a dimmed page
+- [Popover](/docs/components/popover.md): Panel that opens beside a trigger on click
+- [Disclosure](/docs/components/disclosure.md): Expandable question with a marker or number, optional topic tag, chevron and answer below
+- [Carousel](/docs/components/carousel.md): Row of slides with previous and next arrow buttons
+- [List row](/docs/components/list-row.md): Row with leading slot, title, meta and trailing slot, link optional
+- [Table](/docs/components/table.md): Table with head, body, footer and caption parts
+- [Chart](/docs/components/chart.md): Stacked area, bar and line charts of monthly desktop and mobile visitors, with a hover tooltip
+- [Toast](/docs/components/toast.md): Sonner toaster with localized labels for the notification region and close button
+- [Progress](/docs/components/progress.md): Thin rounded track filled to one percentage
+- [Confirm](/docs/components/confirm.md): Button that swaps in place for confirm and cancel buttons, Escape to cancel
+- [Stat](/docs/components/stat.md): Tile with a big figure, label and dot art, oxide or outline
+- [Heading](/docs/components/heading.md): Section title with accent word, lede and aside, stacked, split or centred
+- [Prose](/docs/components/prose.md): Wrapper that styles raw article HTML with the kit's prose type scale, optional copy buttons on code
+- [Post meta](/docs/components/post-meta.md): Small line with topic tag, date, reading time and updated date
+- [Comments](/docs/components/comments.md): Nested list of comments with avatar, name, time, body and reply
+- [Notification list](/docs/components/notification-list.md): Ringed card with title, mark-all-read button and rows of notifications
+- [Chat](/docs/components/chat.md): Speech bubble filled primary or muted, aligned by its message row
+- [Book](/docs/components/book.md): 3D book cover that turns open on click
+- [Forms](/docs/components/forms.md): Contact form with input and message fields, Turnstile check, submit and status messages
+
+## Blocks: Heroes
+
+- [HeroShell](/blocks/heroes/#hero-shell): Full-bleed section with a stage slot behind, optional scrim, and a grid of heading, lede, actions and notes
+- [Hero](/blocks/heroes/#hero): Hero with display title and accent word, lede, actions, notes and seeded rings in the aside
+- [ProductHero](/blocks/heroes/#product-hero): Split or centred hero with accent title, lede, actions and a product visual over an optional stage
+- [BrandHero](/blocks/heroes/#brand-hero): Hero over a material grid with an accent title, lede and actions on glass, left or centred
+- [PersonalHero](/blocks/heroes/#personal-hero): Personal hero with dot name or display name, role, line and links over a hatch
+- [HeroLede](/blocks/heroes/#hero-lede): Lede paragraph in lede type under a hero title
+- [HeroActions](/blocks/heroes/#hero-actions): Wrapping row of hero buttons with top padding
+- [HeroNotes](/blocks/heroes/#hero-notes): Small-type wrapping row that holds hero notes
+- [HeroNote](/blocks/heroes/#hero-note): Inline note with a brand ring marker before the text
+
+## Blocks: Footers
+
+- [FooterShell](/blocks/footers/#footer-shell): Footer frame with backdrop slot, top content, brand, columns and bottom row
+- [SiteFooter](/blocks/footers/#site-footer): Footer with brand, link columns, socials and an optional backdrop: dot, glyph, hatch, heat, material or voxel
+- [FooterColumns](/blocks/footers/#footer-columns): Two or three columns of footer links under small headings
+- [FooterFamily](/blocks/footers/#footer-family): Labelled row of links to sibling sites
+- [FooterSocials](/blocks/footers/#footer-socials): Row of social platform icons
+- [FooterBrand](/blocks/footers/#footer-brand): Wordmark link with optional maker name
+- [FooterBottom](/blocks/footers/#footer-bottom): Top-ruled row with legal text, credit and end content
+
+## Blocks: Sections
+
+- [CtaPanel](/blocks/sections/#cta-panel): Ringed panel with title, line and action buttons
+- [GlassBand](/blocks/sections/#glass-band): Tall band of glass over drifting material with content on top
+- [NewsletterBand](/blocks/sections/#newsletter-band): Brand band with title, lede and inline newsletter form
+- [PictureGrid](/blocks/sections/#picture-grid): Picture card grid with radio filter pills
+- [PictureSection](/blocks/sections/#picture-section): Section with head, actions and a filterable picture grid
+- [SurfaceBento](/blocks/sections/#surface-bento): Section with head and a bento of surface tiles each holding a device mock
+- [ProjectsSection](/blocks/sections/#projects-section): Section with head, actions and project rows with side nav
+- [CatalogSection](/blocks/sections/#catalog-section): Section with a display heading with italic accent and a grid of pickable catalog cards
+- [StepCards](/blocks/sections/#step-cards): Three tall cards of numbered steps with a demo area each
+- [FlowSteps](/blocks/sections/#flow-steps): Four steps joined by drawn wires
+- [StepsSection](/blocks/sections/#steps-section): Section with head, actions and three StepCards
+- [BookSteps](/blocks/sections/#book-steps): Section with a 3D book on one side and booking steps on the other
+- [Testimonials](/blocks/sections/#testimonials): Quote cards with optional star rating, avatar, name and role, as grid, featured or list
+- [CommitmentCards](/blocks/sections/#commitment-cards): Numbered cards of commitments, first one accented, in a three-column grid
+- [ReleaseLoop](/blocks/sections/#release-loop): Animated desktop release cycle diagram beside its copy
+- [InstallBlock](/blocks/sections/#install-block): Package manager switch with version tag, install command bar and feature checks
+- [FaqSection](/blocks/sections/#faq-section): Two-column section with sticky heading on the left, numbered expandable questions on the right
+- [ContactChannels](/blocks/sections/#contact-channels): Channel list as card grid or rows with icons and copy
+- [CryptoDonate](/blocks/sections/#crypto-donate): Panel or inline block with title, intro and crypto wallet addresses, each with a copy button
+- [TopicCards](/blocks/sections/#topic-cards): Cards per topic with tone tag, count and a short list of post titles
+- [ReleasePicture](/blocks/sections/#release-picture): Framed picture with ring and caption for a release
+- [ReleaseHead](/blocks/sections/#release-head): Version heading with date, latest tag and kind counts in one row
+- [ReleaseNotes](/blocks/sections/#release-notes): Grouped change notes by kind with inline code, bold and links, or a short summary
+- [PastReleases](/blocks/sections/#past-releases): Release head, title and notes together, foldable to a summary
+- [ReleaseFilters](/blocks/sections/#release-filters): Search box and kind chips above a changelog
+- [CollectionToolbar](/blocks/sections/#collection-toolbar): Search, filters, sort and view controls that give way to bulk actions when rows are selected
+- [SortMenu](/blocks/sections/#sort-menu): Button opening a dropdown of sort options with a check on the current one
+
+## Blocks: Pages
+
+- [PricingPage](/blocks/pages/#pricing-page): Pricing page with dot-field hero with billing toggle, plan cards, comparison table and FAQ
+- [PricingCard](/blocks/pages/#pricing-card): Plan card with artwork, price, features and action button, with an orange band on the selected tier
+- [PricingCompare](/blocks/pages/#pricing-compare): Sticky-header comparison grid of plans by feature with an only-differences switch
+- [AboutPage](/blocks/pages/#about-page): About page with prose, groups and actions
+- [AboutEssay](/blocks/pages/#about-essay): About essay with a material grid hero and long prose
+- [ContactPage](/blocks/pages/#contact-page): Contact page with intro prose and a grid of channel cards
+- [ContactDirect](/blocks/pages/#contact-direct): Split contact page with title and intro on one side, contact channel list on the other
+- [LegalSection](/blocks/pages/#legal-section): Top-ruled numbered section with h2 and body
+- [LegalPage](/blocks/pages/#legal-page): Legal documents with tab buttons per document, each with sections
+- [LegalDocument](/blocks/pages/#legal-document): One legal document page with intro, updated date and numbered sections
+- [FaqDocument](/blocks/pages/#faq-document): FAQ page with intro and numbered expandable answers
+- [FaqPage](/blocks/pages/#faq-page): FAQ page with a large two-tone title, intro and grouped numbered questions
+- [NotFoundPage](/blocks/pages/#not-found-page): 404 page with title, lede, actions and optional art
+- [CvPage](/blocks/pages/#cv-page): Printable CV with header, role timeline with org and type tags, and sections of lists
+- [ServicesPage](/blocks/pages/#services-page): Services page with intro, sticky chip nav to sections and a service block per section
+- [InstallPage](/blocks/pages/#install-page): Install page with intro, package name, install block and steps
+- [DownloadPage](/blocks/pages/#download-page): Download page with intro, detected asset panel and channel list of downloads
+- [ProviderPage](/blocks/pages/#provider-page): Provider page with intro, provider cards and comparison table
+- [ProjectDetail](/blocks/pages/#project-detail): Project page with back link, mark and name, tags, links panel and body
+- [ProjectIndex](/blocks/pages/#project-index): Project list page with section head and topic filter chips
+- [ProjectRows](/blocks/pages/#project-rows): Project list with a sticky side nav of names
+- [PostList](/blocks/pages/#post-list): List of posts as cards or pictures with an optional lead post, searchable by topic
+- [MagazineIndex](/blocks/pages/#magazine-index): Magazine layout with lead picture card, side stack and grid of picture cards with meta
+- [BlogIndex](/blocks/pages/#blog-index): Blog page with title, topic chips, search and post list
+- [PostCard](/blocks/pages/#post-card): Outlined card with post details, title, summary and optional corner rings
+- [PostArticle](/blocks/pages/#post-article): Full post with header, prose body, contents rail, share bar and optional newsletter block
+- [ReleaseDesk](/blocks/pages/#release-desk): Changelog page with product hero, latest version line, filters and release list
+- [ReleaseTimelinePage](/blocks/pages/#release-timeline-page): Changelog page with intro, figures, filters and a release timeline
+- [DocsReference](/blocks/pages/#docs-reference): Docs reference page with side nav and article body in a wide grid
+- [DocsLayout](/blocks/pages/#docs-layout): Docs shell with header with search and versions, sidebar, article and contents rail
+- [SitePage](/blocks/pages/#site-page): Page section with PageIntro, actions and body, stacked or split
+
+## Blocks: App
+
+- [AppShell](/blocks/app/#app-shell): App frame with sidebar or top bar navigation, skip link and main content area
+- [WorkspaceSwitcher](/blocks/app/#workspace-switcher): Sidebar button with workspace avatar and name opening a dropdown of workspaces
+- [UserMenu](/blocks/app/#user-menu): Sidebar button with user avatar and name opening a dropdown of account actions
+- [SettingsBlock](/blocks/app/#settings-block): Rounded bordered block, red-tinted border in destructive tone, holding settings rows
+- [SettingsFooter](/blocks/app/#settings-footer): Top-bordered strip with status text on one side and action buttons on the other
+- [FormFooter](/blocks/app/#form-footer): SettingsFooter with a destructive notice above status and actions when the form failed
+- [FormActions](/blocks/app/#form-actions): Save button with cancel when dirty, plus saved or unsaved status with coloured markers
+- [SettingsSection](/blocks/app/#settings-section): Two-column settings section with title and description left, settings card right
+- [AuthLayout](/blocks/app/#auth-layout): Auth page with brand, title, description and form column, centred or split with art
+- [SignInForm](/blocks/app/#sign-in-form): Sign-in form with provider buttons, or divider, email and password fields, error notice and submit
+- [SignUpForm](/blocks/app/#sign-up-form): Sign-up form with provider buttons, name, email and password fields, terms and submit
+- [ForgotPasswordForm](/blocks/app/#forgot-password-form): Email field with submit, then an info notice confirming the reset link was sent
+- [ResetPasswordForm](/blocks/app/#reset-password-form): New password fields with submit, or a warning notice when the reset link expired
+- [VerifyEmail](/blocks/app/#verify-email): Status notices for verified, pending or failed email with resend and continue buttons
+- [ProviderButtons](/blocks/app/#provider-buttons): Stacked outline buttons, one per sign-in provider with its icon, showing busy on the chosen one
+- [DetailList](/blocks/app/#detail-list): Definition list of label and value rows or columns, with copy and empty values
+- [DetailSection](/blocks/app/#detail-section): Section with a title, optional actions on the end and details content below
+
+## Blocks: Templates
+
+- [SystemOverview](/blocks/templates/#system-overview): Overview page sampling each component family with live examples
+
+## Do NOT create
+
+- Write a new vertical link list with border-s
+- Wrap Rail to preset one prop
+- Copy the railItem class string
+- Hand-build a docs grid with lg:grid-cols
+- Give a single glyph its own component or docs page
+- Inline an SVG path for a platform logo
+- Build a copy row from a div and CopyButton
+- Wrap CopyRow to preset kind or size
+- Write a new pill span
+- Use Badge outside ui/
+- Wrap Tag to preset a tone
+- Copy the pressed pill classes
+- Use TabStrip for wrapping pills
+- Hand-roll role=tab buttons
+- Build a pill count
+- Wrap TabStrip to preset a variant
+- Set the site name as styled text in a div
+- Use Mark for a name in running text
+- Set a wordmark or mark in a monospace face: logos always use the sans face
+- Draw a card from a rounded div with a border
+- Wrap Card to preset its slots
+- Build a notice from a bordered div and an icon
+- Wrap Notice to preset a tone
+- Build an empty panel from a grey block and a paragraph
+- Wrap EmptyState to preset its art
+- Draw a pulsing grey block by hand
+- Add a shape that only changes Skeleton's size
+- Build a footer from a bare footer element and links
+- Copy FooterShell's slot layout into a new footer
+- Hand-roll a dated rail with a line and dots beside Timeline

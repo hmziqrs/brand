@@ -1,6 +1,6 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
-import Segmented from "#brand/components/segmented.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
 import { type } from "@hmziqrs/brand-core/recipes";
 import PageHero from "../../components/page/page-hero.astro";
 import PageSection from "../../components/page/page-section.astro";
@@ -64,7 +64,7 @@ const scopes = [
       <div class="flex flex-col gap-6">
         <div class="flex flex-wrap items-center gap-3">
           <span class={type.label}>Show uses in</span>
-          <Segmented label="Show uses in" value="all" options={scopes.map((scope) => ({ value: scope.id, label: scope.label }))} />
+          <TabStrip variant="segmented" driver="pressed" label="Show uses in" value="all" items={scopes.map((scope) => ({ value: scope.id, label: scope.label }))} data-scope-picker />
         </div>
         <ul data-token-summary class="grid grid-cols-2 gap-px overflow-hidden rounded-card bg-border ring-1 ring-border sm:grid-cols-3">
           {
@@ -152,14 +152,16 @@ const scopes = [
 
 <script>
   import { onPage } from "@hmziqrs/brand-core/page";
+  import { TAB_STRIP_CHANGE_EVENT } from "@hmziqrs/brand-core/tab-strip";
 
   onPage(() => {
     const root = document.querySelector<HTMLElement>("[data-type-tokens]");
     if (!root) return;
     const pick = (event: Event): void => {
+      if (!(event.target instanceof HTMLElement) || !event.target.hasAttribute("data-scope-picker")) return;
       root.dataset.scope = (event as CustomEvent<{ value?: string }>).detail?.value ?? "all";
     };
-    document.addEventListener("segmented-change", pick);
-    return () => document.removeEventListener("segmented-change", pick);
+    document.addEventListener(TAB_STRIP_CHANGE_EVENT, pick);
+    return () => document.removeEventListener(TAB_STRIP_CHANGE_EVENT, pick);
   });
 </script>

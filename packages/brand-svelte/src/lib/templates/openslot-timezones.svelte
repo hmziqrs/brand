@@ -2,7 +2,7 @@
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import MoonStar from "@lucide/svelte/icons/moon-star";
 	import { cn } from "$brand/brand-utils.js";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 
 	const cities = { "New York": -5, "São Paulo": -4, London: 0, Tokyo: 8, Sydney: 10 } as const;
 
@@ -33,11 +33,11 @@
 </script>
 
 <div class="flex flex-col gap-4">
-	<Segmented
+	<TabStrip variant="segmented" driver="pressed"
 		label="Your guest is in"
 		value={city}
 		onvaluechange={(c) => (city = c as City)}
-		options={(Object.keys(cities) as City[]).map((c) => ({ value: c, label: c }))}
+		items={(Object.keys(cities) as City[]).map((c) => ({ value: c, label: c }))}
 	/>
 	<div class="overflow-hidden rounded-card border">
 		<div class="grid grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] gap-3 border-b px-6 py-3 text-xs text-muted-foreground">

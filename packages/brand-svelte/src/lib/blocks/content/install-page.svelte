@@ -5,7 +5,7 @@
 	import { cn } from "$brand/brand-utils.js";
 	import { brandkit_kit_install_docs } from "$paraglide/messages/brandkit_kit_install_docs.js";
 	import { brandkit_kit_install_version } from "$paraglide/messages/brandkit_kit_install_version.js";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import Tag from "$brand/components/tag.svelte";
@@ -53,8 +53,8 @@
 	{/if}
 	{#if repo || docs}
 		<div class="flex flex-wrap gap-2">
-			{#if repo}<ButtonLink href={repo.href} variant="outline" target={repo.external || external(repo.href) ? "_blank" : undefined} rel={repo.external || external(repo.href) ? "noopener noreferrer" : undefined}>{repo.label}</ButtonLink>{/if}
-			{#if docs}<ButtonLink href={docs.href} variant="ghost" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label || docsLabel}</ButtonLink>{/if}
+			{#if repo}<Button href={repo.href} variant="outline" target={repo.external || external(repo.href) ? "_blank" : undefined} rel={repo.external || external(repo.href) ? "noopener noreferrer" : undefined}>{repo.label}</Button>{/if}
+			{#if docs}<Button href={docs.href} variant="ghost" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label || docsLabel}</Button>{/if}
 		</div>
 	{/if}
 </div>

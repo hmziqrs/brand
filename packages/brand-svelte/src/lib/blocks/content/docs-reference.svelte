@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
 	import { tick, untrack } from "svelte";
-	import PanelLeft from "@lucide/svelte/icons/panel-left";
 	import Pencil from "@lucide/svelte/icons/pencil";
 	import { cn, delegateClicks } from "$brand/brand-utils.js";
 	import { brandLocale } from "$brand/i18n.js";
@@ -11,7 +10,8 @@
 	import DocsSearch from "./docs-search.svelte";
 	import DocsTitle from "./docs-title.svelte";
 	import PostContents from "./post-contents.svelte";
-	import DocsNav from "./docs-nav.svelte";
+	import Rail from "$brand/components/rail.svelte";
+	import ReadingShell from "./reading-shell.svelte";
 	import DocsBlocks from "./docs-blocks.svelte";
 	import DocsPager from "./docs-pager.svelte";
 	import { docsFollow, docsForLocale, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
@@ -19,6 +19,8 @@
 	import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 	import { brandkit_kit_docs_pages } from "$paraglide/messages/brandkit_kit_docs_pages.js";
 	import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
+	import { brandkit_kit_docs_nav } from "$paraglide/messages/brandkit_kit_docs_nav.js";
+	import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
 	import { brandkit_kit_docs_edit } from "$paraglide/messages/brandkit_kit_docs_edit.js";
 	import { brandkit_kit_docs_github } from "$paraglide/messages/brandkit_kit_docs_github.js";
 	import { brandkit_kit_docs_updated } from "$paraglide/messages/brandkit_kit_docs_updated.js";
@@ -56,6 +58,25 @@
 		}),
 	);
 	const menu = $derived(view.menu.map((group) => ({ ...group, pages: group.pages.map((item) => ({ ...item, key: item.key ?? item.slug })) })));
+	const navLabel = $derived(labels?.nav?.label ?? brandkit_kit_docs_nav());
+	const navNoMatch = (value: string) => (labels?.nav?.noMatch ? labels.nav.noMatch(value) : brandkit_kit_docs_no_match({ query: value }));
+	const navGroups = $derived(
+		menu.map((group) => ({
+			title: group.group ?? undefined,
+			items: group.pages.map((p) => ({
+				id: p.key ?? p.href ?? "",
+				label: p.title,
+				href: p.key ? link.go(p.key) : p.href,
+				external: !p.key,
+				itemAttrs: { "data-docs-page": "" },
+				linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+			})),
+		})),
+	);
+
+	const railed = $derived(pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2)));
+	const currentPage = $derived(railed.find((page) => pageId(page) === key));
+	const currentToc = $derived(currentPage ? docsHeadings(currentPage, prefix).filter((h) => h.level === 2) : []);
 
 	async function show(next: string, anchor?: string) {
 		if (!pages.some((page) => pageId(page) === next)) return;
@@ -67,26 +88,29 @@
 	}
 </script>
 
-<div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} {@attach delegateClicks((e) => docsFollow(e, here, show))} style:--docs-top="{offset + 24}px" class={className} {...rest}>
-	<Container size="wide">
-		<div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
-			<nav aria-label={pagesLabel}>
-				<button
-					type="button"
-					aria-expanded={open}
-					onclick={() => (open = !open)}
-					class="mb-4 inline-flex h-9 items-center gap-2 rounded-button border pe-3 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
-				>
-					<PanelLeft class="lucide size-3.75" />
-					{menuLabel}
-				</button>
-				<div class={cn("flex-col gap-6 max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]", !open && "max-md:hidden")}>
-					<DocsSearch bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
-					<DocsNav menu={menu} current={key} go={link.go} {query} labels={labels?.nav} />
+<div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} data-no-match={navNoMatch("{query}")} {@attach delegateClicks((e) => docsFollow(e, here, show))} style:--docs-top="{offset + 24}px" class={className} {...rest}>
+	{#snippet mobileToc()}
+		<PostContents items={currentToc} variant="inline" />
+	{/snippet}
+	{#snippet endRails()}
+		{#each railed as page (pageId(page))}
+			{@const toc = docsHeadings(page, prefix).filter((h) => h.level === 2)}
+			<aside data-docs-page-rail={pageId(page)} aria-label={contentsLabel} class={cn("hidden", pageId(page) === key && "lg:block")}>
+				<div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
+					<PostContents items={toc} variant="rail" />
 				</div>
-			</nav>
-
-			{#each pages as page (pageId(page))}
+			</aside>
+		{/each}
+	{/snippet}
+	<Container size="wide">
+				<ReadingShell bind:open labels={{ menu: menuLabel, contents: contentsLabel }} mobileEnd={currentToc.length > 0 ? mobileToc : undefined} end={railed.length > 0 ? endRails : undefined}>
+			{#snippet start()}
+				<nav aria-label={pagesLabel} class="flex flex-col gap-6">
+					<DocsSearch bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
+					<Rail groups={navGroups} driver="route" filter={query} current={key} label={navLabel} data-slot="docs-menu" labels={{ noMatch: navNoMatch }} />
+				</nav>
+			{/snippet}
+{#each pages as page (pageId(page))}
 				{@const near = docsNeighbours(view, pageId(page))}
 				{@const stamp = [page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · ")}
 				<article data-docs-page-body={pageId(page)} class={cn("max-w-[46rem] min-w-0", pageId(page) !== key && "hidden")}>
@@ -106,17 +130,7 @@
 				</article>
 			{/each}
 
-			{#each pages as page (pageId(page))}
-				{@const toc = docsHeadings(page, prefix).filter((h) => h.level === 2)}
-				{#if toc.length > 0}
-					<aside data-docs-page-rail={pageId(page)} aria-label={contentsLabel} class={cn("hidden", pageId(page) === key && "lg:block")}>
-						<div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
-							<PostContents items={toc} variant="rail" />
-						</div>
-					</aside>
-				{/if}
-			{/each}
-		</div>
+					</ReadingShell>
 	</Container>
 </div>
 

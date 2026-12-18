@@ -7,12 +7,12 @@ import type { Command } from "./command.ts";
 
 export const initUsage = `Usage: hmziq-brand init [options]
 
-Scaffolds brand.config.ts, oxlint.config.ts and .oxfmtrc.json.
+Scaffolds brand.config.ts, oxlint.config.ts, .oxfmtrc.json and the hmziq-brand rules in AGENTS.md (find, families and show); an existing AGENTS.md gets only the rules it lacks appended.
 With project.inlang/settings.json, adds an i18n scope: messages, locale-links, intl and rtl, and literal-text as a warning.
 On Node without type stripping it writes brand.config.mjs and oxlint.config.mjs.
   --non-ui   skip the UI scope; keep only comments and suppressions
   --hook     add a .claude/settings.json PostToolUse hook calling hmziq-brand hook
-  --force    overwrite files that already exist
+  --force    overwrite existing files (AGENTS.md is always appended to, never overwritten)
   -h, --help show this
 
 Never rewrites an existing tsconfig.json; it prints the extends line to add.`;
@@ -162,6 +162,30 @@ const hookSettings = `{
 }
 `;
 
+const agentsRules = [
+  'Before building UI run `bunx hmziq-brand find "<need>"`; compose the primitive and driver it names. Run `bunx hmziq-brand families` before adding any component.',
+  "Never add a component that only presets another component's prop: use the family recipe `bunx hmziq-brand show <Name>` lists instead.",
+  "Every new shared component needs a family or a job and a docs entry; run `bunx hmziq-brand find` first so it does not copy a kit piece.",
+];
+
+function writeAgents(cwd: string): void {
+  const file = join(cwd, "AGENTS.md");
+  if (!existsSync(file)) {
+    write(cwd, "AGENTS.md", `# AGENTS.md\n\n${agentsRules.map((rule) => `- ${rule}\n`).join("")}`, false);
+    return;
+  }
+  const text = readFileSync(file, "utf8");
+  const missing = agentsRules.filter((rule) => !text.includes(rule));
+  if (missing.length === 0) {
+    console.log("skipped AGENTS.md (already has the hmziq-brand rules)");
+    return;
+  }
+  const eol = text.includes("\r\n") ? "\r\n" : "\n";
+  const head = text === "" ? `# AGENTS.md${eol}${eol}` : text.endsWith("\n") ? text : `${text}${eol}`;
+  writeFileSync(file, `${head}${missing.map((rule) => `- ${rule}${eol}`).join("")}`);
+  console.log(`updated AGENTS.md (added ${missing.length} hmziq-brand rule${missing.length === 1 ? "" : "s"})`);
+}
+
 function write(cwd: string, path: string, content: string, force: boolean): boolean {
   const file = join(cwd, path);
   if (existsSync(file) && !force) {
@@ -212,6 +236,7 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
     readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"),
     options.force,
   );
+  writeAgents(cwd);
   if (options.hook) write(cwd, ".claude/settings.json", hookSettings, options.force);
   console.log(
     'tsconfig: add "@hmziqrs/brand-check/tsconfig.strict.json" to "extends" without dropping the existing one',

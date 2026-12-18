@@ -55,7 +55,7 @@ const status = (item: DropItem) =>
     <span class="grid size-10 place-items-center rounded-control border text-brand-ink"><slot name="icon"><CloudUpload class="lucide size-5" /></slot></span>
     <span class="text-sm">{promptText.map((part) => (<span class={part.mark ? promptClass[part.mark] : "font-medium"}>{part.text}</span>))}</span>
     {hint && <span class="text-sm text-muted-foreground">{hint}</span>}
-    <input data-file-input type="file" accept={accept} multiple={multiple} aria-label={t.label} class="sr-only" />
+    <input data-file-input type="file" accept={accept} multiple={multiple || undefined} aria-label={t.label} class="sr-only" />
   </label>
   {
     items.length > 0 && (
@@ -64,7 +64,7 @@ const status = (item: DropItem) =>
           <li data-file-item={JSON.stringify(item)}>
             <ListRow class="px-4 py-3">
               <FileText slot="leading" class="lucide size-4 shrink-0 text-muted-foreground" />
-              <span slot="title" class="truncate">{item.name}</span>
+              <span slot="title" class="block min-w-0 truncate">{item.name}</span>
               <Fragment slot="meta">
                 {item.error ? (
                   <p class="text-xs text-destructive">{item.error}</p>
@@ -108,10 +108,13 @@ const status = (item: DropItem) =>
       zone.toggleAttribute("data-over", false);
       take(event.dataTransfer?.files);
     };
-    const onChange = () => take(input.files);
+    const onChange = () => {
+      take(input.files);
+      input.value = "";
+    };
     const onClick = (event: Event) => {
-      const row = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-file-item]");
-      if (!row || !(event.target as HTMLElement).closest("[data-file-remove]")) return;
+      const row = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-file-item]");
+      if (!row || !(event.target instanceof Element ? event.target : null)?.closest("[data-file-remove]")) return;
       root.dispatchEvent(new CustomEvent(BRAND_EVENTS.FileDropRemove.event, { bubbles: true, detail: { item: JSON.parse(row.dataset.fileItem ?? "null") } }));
     };
 
@@ -127,5 +130,5 @@ const status = (item: DropItem) =>
       input.removeEventListener("change", onChange);
       root.removeEventListener("click", onClick);
     };
-  });
+  }, { skipIslands: true });
 </script>

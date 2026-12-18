@@ -13,7 +13,7 @@
 	import AppWindow from "$brand/blocks/saas/app-window.svelte";
 	import Mark from "$brand/components/mark.svelte";
 	import Marker from "$brand/components/marker.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	type Screen = "overview" | "funnels" | "retention" | "live";
 	type Range = "7" | "30" | "90";
 	const screens = [
@@ -182,7 +182,7 @@
 			<div class="flex min-h-13 flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
 				<p class="text-sm font-medium">{titles[screen]}</p>
 				{#if screen === "overview"}
-					<Segmented label="Date range" value={range} onvaluechange={(v) => (range = v as Range)} options={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }, { value: "90", label: "90 days" }]} />
+					<TabStrip variant="segmented" driver="pressed" label="Date range" value={range} onvaluechange={(v) => (range = v as Range)} items={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }, { value: "90", label: "90 days" }]} />
 				{/if}
 			</div>
 			<div class="min-h-0 flex-1 overflow-auto p-4">

@@ -28,10 +28,11 @@ const uid = pageId(Astro.locals, "search-modal");
 const locale = getLocale();
 ---
 
+<span aria-hidden="true" class="block size-0" data-hotkey-anchor></span>
 <dialog
   data-search-dialog
   aria-label={t.resultsLabel}
-  class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
+  class="fixed inset-x-0 top-[14vh] z-50 mx-auto w-[calc(100%-2rem)] max-w-2xl bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
 >
   <Glass
     data-search-modal
@@ -41,7 +42,7 @@ const locale = getLocale();
     data-hotkey={hotkey ? undefined : "false"}
     data-label-nothing-matches={t.nothingMatches("{search}")}
     variant="smoke"
-    class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)}
+    class={cn("relative flex flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay", className)}
     {...rest}
   >
     <div data-search-root tabindex="-1" class="flex flex-col">
@@ -116,6 +117,7 @@ const locale = getLocale();
 </dialog>
 
 <script>
+  import { claimHotkey } from "@hmziqrs/brand-core/interactive";
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
 
@@ -190,11 +192,11 @@ const locale = getLocale();
 
     input.addEventListener("input", filter, { signal });
     list.addEventListener("pointermove", (event) => {
-      const el = (event.target as Element).closest<HTMLElement>("[data-search-item]");
+      const el = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-search-item]");
       if (el && el !== highlighted && !el.hidden) highlight(el);
     }, { signal });
     root.addEventListener("click", (event) => {
-      const el = (event.target as Element).closest<HTMLElement>("[data-search-item]");
+      const el = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-search-item]");
       if (el && !el.hidden) choose(el);
     }, { signal });
     root.addEventListener("keydown", (event) => {
@@ -210,7 +212,7 @@ const locale = getLocale();
     if (hotkey) {
       window.addEventListener("keydown", (event) => {
         if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
-        event.preventDefault();
+        if (!claimHotkey(event, dialog.previousElementSibling)) return;
         if (dialog.open) dialog.close();
         else openDialog();
       }, { signal });
@@ -228,5 +230,5 @@ const locale = getLocale();
     filter();
     if (modal.hasAttribute("data-open")) openDialog();
     return () => ac.abort();
-  });
+  }, { skipIslands: true });
 </script>

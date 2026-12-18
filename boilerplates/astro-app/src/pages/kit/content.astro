@@ -1,14 +1,22 @@
 ---
+import { localizedHrefFor, localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
+import { docsSite } from "../../lib/docs-site";
+import { blogGroups } from "../../lib/site-index";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import siteConfig from "../../site";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import { type } from "@hmziqrs/brand-core/recipes";
 import Prose from "#brand/blocks/site/prose.astro";
 import Byline from "#brand/blocks/content/byline.astro";
 import TopicCards from "#brand/blocks/content/topic-cards.astro";
 import PostCard from "#brand/blocks/content/post-card.astro";
 import PostContents from "#brand/blocks/content/post-contents.astro";
-import RailNav from "#brand/components/rail-nav.astro";
+import Rail from "#brand/components/rail.astro";
+import RailGroup from "#brand/components/rail-group.astro";
+import RailItem from "#brand/components/rail-item.astro";
 import Timeline from "#brand/components/timeline.astro";
 import PostHeader from "#brand/blocks/content/post-header.astro";
 import PostList from "#brand/blocks/content/post-list.astro";
@@ -24,7 +32,6 @@ import type { FaqDocumentData } from "@hmziqrs/brand-core/faq-document";
 import ContactPage from "#brand/blocks/content/contact-page.astro";
 import AboutPage from "#brand/blocks/content/about-page.astro";
 import FaqDocument from "#brand/blocks/content/faq-document.astro";
-import KindTag from "#brand/blocks/content/kind-tag.astro";
 import ReleaseHead from "#brand/blocks/content/release-head.astro";
 import ReleaseNotes from "#brand/blocks/content/release-notes.astro";
 import ReleaseTimeline from "#brand/blocks/content/release-timeline.astro";
@@ -45,21 +52,25 @@ import type { ProjectRow, ProviderPageData, ReleaseChannel } from "@hmziqrs/bran
 import "../../styles/app.css";
 import { releases } from "../../lib/example";
 import { contactData } from "../../components/kit/company-data";
-
 import { multiReleases } from "../../components/kit/changelog-data";
 import { blogAuthor, blogPosts, blogTopics } from "../../components/kit/blog-data";
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const routing = { locales, baseLocale, basePath: siteConfig.basePath };
+const go = localizedHrefFor(locale, routing, docsForLocale(await docsSite(), locale).pages);
+const twins = new Set((await blogGroups()).filter((group) => group.byLocale[locale]).map((group) => group.slug));
+const postHref = (slug: string) => (twins.has(slug) ? go(`/blog/${slug}`) : localizedPath(`/blog/${slug}`, baseLocale, routing));
+
 
 const cardChannels = contactData.channels;
 const posts = [
-  { title: "The example post, using every Markdown element", summary: "One post that renders every row of the Markdown table.", date: "September 18, 2026", readingTime: "3 min read", topic: "Engineering", href: "/blog/example-every-element" },
-  { title: "The second example post, shorter", summary: "A post without a cover, so its title takes the larger size.", date: "September 2, 2026", readingTime: "2 min read", topic: "Notes", href: "/blog/example-second-post" },
-  { title: "A design note, for the third topic", summary: "Example copy in a third topic.", date: "August 21, 2026", readingTime: "4 min read", updated: "August 25, 2026", topic: "Design", href: "/blog/example-third-post" },
+  { title: "The example post, using every Markdown element", summary: "One post that renders every row of the Markdown table.", date: "September 18, 2026", readingTime: "3 min read", topic: "Engineering", href: postHref("example-every-element") },
+  { title: "The second example post, shorter", summary: "A post without a cover, so its title takes the larger size.", date: "September 2, 2026", readingTime: "2 min read", topic: "Notes", href: postHref("example-second-post") },
+  { title: "A design note, for the third topic", summary: "Example copy in a third topic.", date: "August 21, 2026", readingTime: "4 min read", updated: "August 25, 2026", topic: "Design", href: postHref("example-third-post") },
 ];
 
 const toc = [
-  { id: "piece-blog-layout", label: "BlogLayout" },
   { id: "piece-post-header", label: "PostHeader" },
-  { id: "piece-rail-nav", label: "RailNav" },
+  { id: "piece-rail", label: "Rail" },
   { id: "piece-timeline", label: "Timeline" },
   { id: "piece-post-contents", label: "PostContents" },
   { id: "piece-share-bar", label: "ShareBar" },
@@ -79,7 +90,7 @@ const contactPageData: ContactPageData = {
     { name: "Email", href: "mailto:hello@example.com", value: "hello@example.com", primary: true, copyText: "hello@example.com" },
     { name: "GitHub", href: "https://github.com/example/kit", value: "example/kit", platform: "github", external: true },
   ],
-  elsewhere: [{ label: "Newsletter", href: "/newsletter" }],
+  elsewhere: [{ label: "Contact form", href: go("/contact") }],
 };
 
 const aboutPageData: AboutPageData = {
@@ -93,13 +104,13 @@ const aboutPageData: AboutPageData = {
       cols: 2,
       items: [
         { id: "parts", icon: "layers", title: "Primitives", body: "Buttons, cards and layout pieces that share one token set." },
-        { id: "blocks", icon: "book", title: "Content blocks", body: "Posts, docs, releases and legal pages.", links: [{ label: "Docs", href: "/docs" }] },
+        { id: "blocks", icon: "book", title: "Content blocks", body: "Posts, docs, releases and legal pages.", links: [{ label: "Docs", href: go("/docs") }] },
       ],
     },
   ],
   principlesHeading: "How we work",
   principles: [{ title: "Plain markup", body: "Every piece renders the same HTML in Svelte and Astro." }],
-  cta: { title: "Questions about the kit?", line: "Write to us and we reply within two working days.", href: "/contact", label: "Contact us" },
+  cta: { title: "Questions about the kit?", line: "Write to us and we reply within two working days.", href: go("/contact"), label: "Contact us" },
 };
 
 const faqDocumentData: FaqDocumentData = {
@@ -165,7 +176,7 @@ const galleryProviders: ProviderPageData = {
     {
       id: "deepseek",
       name: "DeepSeek",
-      href: "#deepseek",
+      href: "https://deepseek.com",
       tagline: "Run Claude Code with DeepSeek V4 models, pay per token.",
       letter: "D",
       baseUrl: "https://api.deepseek.com/anthropic",
@@ -181,7 +192,7 @@ const galleryProviders: ProviderPageData = {
       baseUrl: "https://api.z.ai/api/anthropic",
       models: ["glm-5.3", "glm-5-turbo"],
       pricing: "Coding Plan subscription",
-      docsHref: "#glm-docs",
+      docsHref: go("/docs"),
     },
   ],
   faq: {
@@ -194,16 +205,16 @@ const galleryChannels: ReleaseChannel[] = [
     id: "stable",
     version: "1.4.0",
     date: "2026-08-20",
-    notesHref: "#release-notes",
+    notesHref: "#piece-release-notes",
     assets: [
-      { os: "mac", target: "aarch64-apple-darwin", file: "Fieldnotes-1.4.0-arm64.dmg", sign: "signed + notarized", size: "11.8 MB", href: "#download-mac-arm" },
-      { os: "windows", target: "x86_64-pc-windows-msvc", file: "Fieldnotes-1.4.0-x64.msi", sign: "Authenticode", size: "9.6 MB", href: "#download-win-x64" },
+      { os: "mac", target: "aarch64-apple-darwin", file: "Fieldnotes-1.4.0-arm64.dmg", sign: "signed + notarized", size: "11.8 MB", href: "#piece-download-page" },
+      { os: "windows", target: "x86_64-pc-windows-msvc", file: "Fieldnotes-1.4.0-x64.msi", sign: "Authenticode", size: "9.6 MB", href: "#piece-download-page" },
     ],
   },
 ];
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Content blocks · the kit", description: "Every content-page block the Astro kit ships.", canonical: "https://example.com/kit/content" }}>
+<SiteLayout rhythm="page" head={{ title: "Content blocks · the kit", description: "Every content-page block the Astro kit ships.", canonical: "https://example.com/kit/content" }}>
 
   <Container size="wide">
     <PageIntro class="max-w-2xl" title="Content-page blocks" lede="The blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the interactive landing pieces. The whole pages are the example pages; this page shows each block on its own." />
@@ -242,8 +253,20 @@ const galleryChannels: ReleaseChannel[] = [
       </div>
     </section>
 
-    <section id="piece-rail-nav" class="flex flex-col gap-4 border-t pt-8">
-      <RailNav items={[{ id: "install", label: "Install" }, { id: "quick-start", label: "Quick start" }, { id: "queries", label: "Queries", depth: 3 }, { id: "persistence", label: "Persistence" }]} current="quick-start" numbered />
+    <section id="piece-rail" class="flex flex-col gap-4 border-t pt-8">
+      <Rail items={[{ id: "piece-rail-nav", label: "Install" }, { id: "piece-rail", label: "Quick start" }, { id: "piece-rail-group", label: "Queries", depth: 3 }, { id: "piece-rail-item", label: "Persistence" }]} current="piece-rail" numbered marker />
+    </section>
+    <section id="piece-rail-group" class="flex flex-col gap-4 border-t pt-8">
+      <RailGroup title="Getting started" badge="New">
+        <RailItem item={{ id: "piece-rail-nav", label: "Install" }} current="piece-rail" numbered index={0} />
+        <RailItem item={{ id: "piece-rail", label: "Quick start" }} current="piece-rail" numbered index={1} />
+      </RailGroup>
+    </section>
+    <section id="piece-rail-item" class="flex flex-col gap-4 border-t pt-8">
+      <RailGroup title="Items">
+        <RailItem item={{ id: "piece-rail-group", label: "Queries", depth: 3 }} current="piece-rail-group" />
+        <RailItem item={{ id: "piece-rail-item", label: "Persistence", badge: "Beta" }} current="piece-rail-group" />
+      </RailGroup>
     </section>
     <section id="piece-timeline" class="flex flex-col gap-4 border-t pt-8">
       <Timeline items={[{ id: "plan", label: "Plan" }, { id: "build", label: "Build" }, { id: "ship", label: "Ship" }]} variant="rail">
@@ -390,7 +413,7 @@ const galleryChannels: ReleaseChannel[] = [
     </section>
     <section id="piece-docs-pager" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">DocsPager</h2>
-      <DocsPager prev={{ title: "Introduction", href: "/docs/introduction" }} next={{ title: "Quick Start", href: "/docs/quick-start" }} class="max-w-[46rem]" />
+      <DocsPager prev={{ title: "Introduction", href: go("/docs/introduction") }} next={{ title: "Quick Start", href: go("/docs/quick-start") }} class="max-w-[46rem]" />
     </section>
 
     <section id="piece-release-timeline" class="flex flex-col gap-4 border-t pt-8">
@@ -409,18 +432,6 @@ const galleryChannels: ReleaseChannel[] = [
       <h2 class="text-lg font-medium">ReleaseHead</h2>
       <ReleaseHead release={releases[0]} level={2} />
       <ReleaseHead release={releases[0]} level={2} longDate />
-    </section>
-
-    <section id="piece-kind-tag" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">KindTag</h2>
-      <p class="flex flex-wrap items-center gap-2">
-        <KindTag kind="Added" count={2} />
-        <KindTag kind="Changed" />
-        <KindTag kind="Fixed" count={3} />
-        <KindTag kind="Deprecated" />
-        <KindTag kind="Security" />
-        <KindTag kind="Blog" />
-      </p>
     </section>
 
     <section id="piece-release-notes" class="flex flex-col gap-8 border-t pt-8">

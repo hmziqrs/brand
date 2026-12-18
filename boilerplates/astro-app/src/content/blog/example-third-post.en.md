@@ -4,7 +4,7 @@ description: Example copy in a third topic, so the topic chips have something to
 date: "2026-08-21"
 updated: "2026-08-25"
 category: Design
-tags: ["design"]
+tags: ["Design"]
 art: tools
 ---
 

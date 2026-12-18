@@ -22,7 +22,7 @@
 		if (!el) return;
 		let alive = true;
 		const measure = () => {
-			if (alive) ratio = el.getBoundingClientRect().width / 100;
+			if (alive) ratio = el.getBoundingClientRect().width / (parseFloat(getComputedStyle(el).fontSize) || 100);
 		};
 		measure();
 		document.fonts?.ready.then(measure);
@@ -36,7 +36,7 @@
 	const size = $derived(ratio && width ? Math.min(max, (width * 0.995) / ratio) : 0);
 </script>
 
-<div data-slot="fit-wordmark" bind:clientWidth={width} class={cn("relative", className)} {...rest}>
+<div data-slot="fit-wordmark" dir="ltr" bind:clientWidth={width} class={cn("relative", className)} {...rest}>
 	<span aria-hidden="true" class="pointer-events-none invisible absolute inset-0 overflow-hidden">
 		<span bind:this={probe} class={FIT_PROBE_CLASS}><Wordmark {name} class={FIT_TRACKING_CLASS} /></span>
 	</span>

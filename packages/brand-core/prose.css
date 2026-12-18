@@ -40,11 +40,12 @@
     --prose-block-gap: 1.25rem;
   }
 
-  [data-slot="prose"] > * {
+  :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"]) > * {
     margin-block: 0;
   }
 
-  [data-slot="prose"] > * + * {
+  :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"]) > * + *,
+  [data-slot="prose"] > * + [data-slot="docs-blocks"] > :first-child:not(h2, h3, h4) {
     margin-top: var(--prose-gap);
   }
 
@@ -127,19 +128,19 @@
     line-height: 1.5;
   }
 
-  [data-slot="prose"] > h2 {
+  :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"]) > h2 {
     margin-top: var(--prose-h2-gap);
   }
 
-  [data-slot="prose"] > h3 {
+  :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"]) > h3 {
     margin-top: var(--prose-h3-gap);
   }
 
-  [data-slot="prose"] > h4 {
+  :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"]) > h4 {
     margin-top: var(--prose-h4-gap);
   }
 
-  [data-slot="prose"] > :first-child {
+  :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"]:first-child) > :first-child {
     margin-top: 0;
   }
 
@@ -466,12 +467,27 @@
     color: var(--foreground);
   }
 
-  [data-slot="prose"] > :is([data-slot="code-block"], [data-slot="alert"], [data-slot="data-table"], figure, pre) {
+  :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"])
+    > :is(
+      [data-slot="code-block"],
+      [data-slot="docs-code"],
+      [data-slot="alert"],
+      [data-slot="data-table"],
+      figure,
+      pre
+    ) {
     margin-block: var(--prose-block-gap);
   }
 
-  [data-slot="prose"]
-    > :first-child:is([data-slot="code-block"], [data-slot="alert"], [data-slot="data-table"], figure, pre) {
+  :is([data-slot="prose"], [data-slot="prose"] > [data-slot="docs-blocks"]:first-child)
+    > :first-child:is(
+      [data-slot="code-block"],
+      [data-slot="docs-code"],
+      [data-slot="alert"],
+      [data-slot="data-table"],
+      figure,
+      pre
+    ) {
     margin-top: 0;
   }
 

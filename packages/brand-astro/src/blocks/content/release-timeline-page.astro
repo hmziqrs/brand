@@ -13,7 +13,7 @@ import type { Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import BigNumbers from "#brand/blocks/site/big-numbers.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import PastReleases from "./past-releases.astro";
 import ReleaseFilters from "./release-filters.astro";
 import ReleasePicture from "./release-picture.astro";
@@ -75,7 +75,7 @@ const Wrap = bare ? "div" : Section;
         const folded = i >= open;
         const pic = art[r.v] !== undefined ? pictures[r.v] : undefined;
         return (
-          <div class={cn(pic && "grid items-start gap-x-16 gap-y-8 group-data-[folded]/release:block lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]")}>
+          <div data-release={r.v} class={cn("group/release", pic && "grid items-start gap-x-16 gap-y-8 group-data-[folded]/release:block lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]")}>
             <div class="min-w-0">
               <PastReleases release={r} level={r.v === latest?.v ? 2 : 3} longDate fold={folded} spots={spots} full={r} />
             </div>
@@ -96,10 +96,10 @@ const Wrap = bare ? "div" : Section;
       links && links.length > 0 && (
         <div class="mt-16 flex flex-wrap gap-3 ps-8 md:mt-24 md:ps-12">
           {links.map((l, i) => (
-            <ButtonLink href={l.href} size="lg" variant={i ? "outline" : undefined} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}>
+            <Button href={l.href} size="lg" variant={i ? "outline" : undefined} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}>
               {l.label}
               {l.external && <ArrowUpRight class="lucide" />}
-            </ButtonLink>
+            </Button>
           ))}
         </div>
       )
@@ -112,5 +112,5 @@ const Wrap = bare ? "div" : Section;
   import { applyReleases, wireReleases } from "./release-list";
 
   wireReleases();
-  mountEach<HTMLElement>("[data-slot='release-timeline-page'][data-releases]", (root) => applyReleases(root));
+  mountEach<HTMLElement>("[data-slot='release-timeline-page'][data-releases]", (root) => applyReleases(root), { skipIslands: true });
 </script>

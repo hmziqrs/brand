@@ -73,7 +73,7 @@
 	{@render extra?.()}
 {/snippet}
 
-<a href="#main" data-slot="skip-link" class={cn("sr-only border bg-background text-sm text-foreground rounded-control focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:m-0", focusRing)}><span class="block px-3 py-2">{skipLabel}</span></a>
+<a href="#main" data-slot="skip-link" class={cn("sr-only start-0 top-0 m-0 border bg-background text-sm text-foreground rounded-control focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:m-0", focusRing)}><span class="block px-3 py-2">{skipLabel}</span></a>
 <div class="flex min-h-screen flex-col bg-background text-foreground">
 	{@render banner?.()}
 	{#if header}

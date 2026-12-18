@@ -21,5 +21,5 @@ const { gap = 22, reach = 140, class: className, ...rest} = Astro.props;
     const canvas = root.querySelector("canvas");
     if (!canvas) return undefined;
     return mountDotField(root, canvas, JSON.parse(root.dataset.options ?? "{}"));
-  });
+  }, { skipIslands: true });
 </script>

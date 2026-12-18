@@ -92,7 +92,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 {/snippet}
 
 {#if variant === "panel"}
-	<section {...rest} data-slot="crypto-donate" data-variant="panel" class={cn("grid min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10 md:grid-cols-[minmax(0,1fr)_21rem]", className)}>
+	<section {...rest} data-slot="crypto-donate" data-variant="panel" class={cn("grid grid-cols-1 min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10 md:grid-cols-[minmax(0,1fr)_21rem]", className)}>
 		<div class="flex min-w-0 flex-col gap-8 p-6 sm:p-8">
 			<div>{@render head()}</div>
 			<div class="flex flex-col gap-3">
@@ -186,7 +186,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 						<ChevronDown class={cn("lucide size-4 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-180 text-brand-ink")} />
 					</button>
 					{#if open}
-						<div data-donate-detail class="grid gap-6 px-1 pt-2 pb-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:ps-16">
+						<div data-donate-detail class="grid grid-cols-1 gap-6 px-1 pt-2 pb-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:ps-16">
 							<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrText} class="w-44 sm:w-full" />
 							<div class="flex min-w-0 flex-col gap-6">
 								<DonateChains labels={chainLabels} state={s} />
@@ -205,7 +205,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 {:else}
 	<section data-slot="crypto-donate" data-variant="band" class={cn("band-brand relative isolate overflow-hidden", className)} {...rest}>
 		<DonateRings seed={`donate band ${s.coin.id} ${s.route.chain.id}`} color="var(--on-brand)" class="-z-10 w-[42rem] max-w-full opacity-50" />
-		<div class={cn("mx-auto grid w-full gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16", container.wide)}>
+		<div class={cn("mx-auto grid grid-cols-1 w-full gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16", container.wide)}>
 			<div class="flex min-w-0 flex-col gap-8">
 				<div>{@render head(true)}</div>
 				<div class="flex flex-col gap-3">
@@ -215,7 +215,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 				{@render noteLine()}
 			</div>
 			<div class="flex min-w-0 flex-col gap-6 self-start rounded-card bg-background p-6 ring-1 ring-border sm:p-8 lg:mt-16">
-				<div class="grid gap-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
+				<div class="grid grid-cols-1 gap-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
 					<DonateQr value={s.route.uri} icon={s.coin.icon} label={qrText} paper="var(--brand)" class="w-44 sm:w-full" />
 					<div class="flex min-w-0 flex-col gap-6">
 						<p class="flex items-center gap-2 text-sm font-medium"><BrandIcon icon={s.coin.icon} /><DonateText text={`${s.coin.ticker} · ${s.route.chain.name}`} /></p>

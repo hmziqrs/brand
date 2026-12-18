@@ -9,7 +9,7 @@ import type { PostItem, Root } from "#brand/types.ts";
 import { getLocale } from "$paraglide/runtime.js";
 import { brandkit_kit_post_empty } from "$paraglide/messages/brandkit_kit_post_empty.js";
 import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import LineArt from "#brand/components/line-art.astro";
 import PictureCard from "#brand/components/picture-card.astro";
 import NumberedHeading from "#brand/components/numbered-heading.astro";
@@ -46,7 +46,7 @@ const first = posts[0];
 const others = lead ? posts.slice(1) : posts;
 const leadHeading = leadAs ?? as;
 const itemHeading = as === "h1" ? "h2" : as;
-const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+const grid = columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 const emptyLabel = emptyProp ?? labels?.empty ?? brandkit_kit_post_empty();
 const readLabel = labels?.read ?? brandkit_kit_post_read();
 ---
@@ -73,7 +73,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         </div>
       )}
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   ) : variant === "cards" && promote ? (
@@ -83,7 +83,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
           <PostCard post={post} featured tone={tone} />
         </div>
       ))}
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, i) => (
           <div data-rest={i} hidden={i === 0} class="contents">
             <PostCard post={post} tone={tone} />
@@ -91,21 +91,21 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         ))}
       </div>
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   ) : variant === "cards" ? (
     <div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
       {first && <PostCard post={first} featured tone={tone} />}
       {posts.length > 1 && (
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {posts.slice(1).map((post) => (
             <PostCard post={post} tone={tone} />
           ))}
         </div>
       )}
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   ) : variant === "rows" ? (
@@ -145,7 +145,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         </div>
       )}
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   ) : (
@@ -178,7 +178,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         </ul>
       )}
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   )
@@ -226,5 +226,5 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         a.removeEventListener("blur", leave);
       }
     };
-  });
+  }, { skipIslands: true });
 </script>
