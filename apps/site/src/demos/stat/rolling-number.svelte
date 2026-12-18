@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RollingNumber } from "@hmziqrs/brand-svelte";
+	import RollingNumber from "@hmziqrs/brand-svelte/components/rolling-number.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 
 	let value = $state(1249.5);

@@ -12,7 +12,6 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { latticeDefaults, latticeModel, type LatticeSettings } from "@hmziqrs/brand-core/motion/scenes/lattice";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved";
-	import { LEGACY_KEYS } from "./legacy-keys";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
 
 	type Key = keyof LatticeSettings;
@@ -42,7 +41,6 @@
 	];
 
 	const STORE = "brand-lattice-tweaks";
-	const LEGACY = LEGACY_KEYS.lattice;
 
 	const size = (v: number) => (v === 0 ? "Hidden" : v.toFixed(3));
 	const px = (v: number) => (v === 0 ? "Hidden" : `${v} px`);
@@ -60,7 +58,7 @@
   className="aspect-[520/440] w-full"
 />`;
 
-	let s = $state(loadSaved(STORE, latticeDefaults, LEGACY));
+	let s = $state(loadSaved(STORE, latticeDefaults));
 	let lastTurn = $state(untrack(() => s.turn || latticeDefaults.turn));
 	let mode = $state<"dark" | "light">("dark");
 	let view = $state<"lattice" | "hero">("lattice");

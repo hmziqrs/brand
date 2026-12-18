@@ -42,31 +42,64 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "svelte": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "type": "module",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "svelte": "./dist/index.js",
-      "default": "./dist/index.js"
-    },
     "./site": {
       "types": "./dist/site.d.ts",
       "svelte": "./dist/site.js",
       "default": "./dist/site.js"
     },
-    "./styles/kit.css": "./dist/styles/kit.css",
-    "./ui/*": {
-      "types": "./dist/ui/*/index.d.ts",
-      "svelte": "./dist/ui/*/index.js",
-      "default": "./dist/ui/*/index.js"
+    "./i18n": {
+      "types": "./dist/i18n.d.ts",
+      "svelte": "./dist/i18n.js",
+      "default": "./dist/i18n.js"
     },
     "./i18n/*": {
       "types": "./dist/i18n/*.d.ts",
       "svelte": "./dist/i18n/*.js",
       "default": "./dist/i18n/*.js"
     },
+    "./pages": {
+      "types": "./dist/pages.d.ts",
+      "svelte": "./dist/pages.js",
+      "default": "./dist/pages.js"
+    },
+    "./brand-utils": {
+      "types": "./dist/brand-utils.d.ts",
+      "svelte": "./dist/brand-utils.js",
+      "default": "./dist/brand-utils.js"
+    },
+    "./components/*.svelte": {
+      "types": "./dist/components/*.svelte.d.ts",
+      "svelte": "./dist/components/*.svelte",
+      "default": "./dist/components/*.svelte"
+    },
+    "./components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "svelte": "./dist/components/*.js",
+      "default": "./dist/components/*.js"
+    },
+    "./blocks/*.svelte": {
+      "types": "./dist/blocks/*.svelte.d.ts",
+      "svelte": "./dist/blocks/*.svelte",
+      "default": "./dist/blocks/*.svelte"
+    },
+    "./blocks/*.js": {
+      "types": "./dist/blocks/*.d.ts",
+      "svelte": "./dist/blocks/*.js",
+      "default": "./dist/blocks/*.js"
+    },
+    "./ui/*": {
+      "types": "./dist/ui/*/index.d.ts",
+      "svelte": "./dist/ui/*/index.js",
+      "default": "./dist/ui/*/index.js"
+    },
+    "./ui/*.svelte": {
+      "types": "./dist/ui/*.svelte.d.ts",
+      "svelte": "./dist/ui/*.svelte",
+      "default": "./dist/ui/*.svelte"
+    },
+    "./styles/kit.css": "./dist/styles/kit.css",
     "./styles/sources.css": "./dist/styles/sources.css",
     "./styles/variants.css": "./dist/styles/variants.css",
     "./package.json": "./package.json"
@@ -162,7 +195,6 @@
     "brand"
   ],
   "imports": {
-    "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*"
   }
 }

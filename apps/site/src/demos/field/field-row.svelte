@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FieldRow } from "@hmziqrs/brand-svelte";
+	import FieldRow from "@hmziqrs/brand-svelte/blocks/app/settings/field-row.svelte";
 	import { Input } from "@hmziqrs/brand-svelte/ui/input";
 </script>
 

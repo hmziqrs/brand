@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SceneStage } from "@hmziqrs/brand-svelte";
+	import SceneStage from "@hmziqrs/brand-svelte/components/scene-stage.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

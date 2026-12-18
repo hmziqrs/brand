@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MaterialWash } from "@hmziqrs/brand-svelte";
+	import MaterialWash from "@hmziqrs/brand-svelte/components/material-wash.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

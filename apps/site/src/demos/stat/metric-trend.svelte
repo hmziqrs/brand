@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MetricTrend } from "@hmziqrs/brand-svelte";
+	import MetricTrend from "@hmziqrs/brand-svelte/blocks/app/metrics/metric-trend.svelte";
 </script>
 
 <div class="flex min-w-0 flex-col items-start gap-3">

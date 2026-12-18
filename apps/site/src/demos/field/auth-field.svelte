@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AuthField } from "@hmziqrs/brand-svelte";
+	import AuthField from "@hmziqrs/brand-svelte/blocks/app/auth/auth-field.svelte";
 	import { Input } from "@hmziqrs/brand-svelte/ui/input";
 </script>
 

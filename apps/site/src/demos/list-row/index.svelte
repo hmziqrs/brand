@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ListRow } from "@hmziqrs/brand-svelte";
+	import ListRow from "@hmziqrs/brand-svelte/components/list-row.svelte";
 	import FileText from "@lucide/svelte/icons/file-text";
 	import Receipt from "@lucide/svelte/icons/receipt";
 	import Users from "@lucide/svelte/icons/users";

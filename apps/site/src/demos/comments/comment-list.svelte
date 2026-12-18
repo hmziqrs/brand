@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { CommentComposer, CommentList } from "@hmziqrs/brand-svelte";
+	import CommentComposer from "@hmziqrs/brand-svelte/components/comment-composer.svelte";
+	import CommentList from "@hmziqrs/brand-svelte/components/comment-list.svelte";
 	import type { ThreadComment } from "@hmziqrs/brand-core/data";
 
 	const comments: ThreadComment[] = [

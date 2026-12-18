@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Progress } from "@hmziqrs/brand-svelte/ui/progress";
-	import { RingGauge, StatusRing } from "@hmziqrs/brand-svelte";
+	import RingGauge from "@hmziqrs/brand-svelte/components/ring-gauge.svelte";
+	import StatusRing from "@hmziqrs/brand-svelte/components/status-ring.svelte";
 </script>
 
 <div class="flex min-w-0 flex-col gap-6">

@@ -60,3 +60,11 @@ packages/*/CHANGELOG.md
 i18n/paraglide
 **/src/lib/paraglide
 **/src/paraglide
+
+# Generated registries and docs data (built by scripts/docs/build.ts & scripts/generate-registries.ts)
+packages/brand-roster/registry.json
+packages/brand-roster/cli-registry.json
+packages/brand-svelte/registry.json
+packages/brand-astro/registry.json
+apps/site/src/data/props.json
+apps/site/src/data/llms.txt

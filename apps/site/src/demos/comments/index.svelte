@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CommentThread } from "@hmziqrs/brand-svelte";
+	import CommentThread from "@hmziqrs/brand-svelte/components/comment-thread.svelte";
 	import type { ThreadComment } from "@hmziqrs/brand-core/data";
 
 	const comments: ThreadComment[] = [

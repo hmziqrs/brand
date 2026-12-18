@@ -7,7 +7,6 @@
 	import SegmentedMeterDemo from "./segmented-meter.svelte";
 	import SpinnerDemo from "./spinner.svelte";
 	import StatusRingDemo from "./status-ring.svelte";
-	import UsageMeterDemo from "./usage-meter.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
 		"index": IndexDemo,
@@ -16,7 +15,6 @@
 		"segmented-meter": SegmentedMeterDemo,
 		"spinner": SpinnerDemo,
 		"status-ring": StatusRingDemo,
-		"usage-meter": UsageMeterDemo,
 	};
 
 	let { demo }: { demo: string } = $props();

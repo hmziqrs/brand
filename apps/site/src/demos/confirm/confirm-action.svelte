@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
-	import { ConfirmAction } from "@hmziqrs/brand-svelte";
+	import ConfirmAction from "@hmziqrs/brand-svelte/blocks/app/actions/confirm-action.svelte";
 	import { fakeRequest } from "@hmziqrs/brand-core/app/demo-data";
 </script>
 

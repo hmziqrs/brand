@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Tag } from "@hmziqrs/brand-svelte";
+	import Tag from "@hmziqrs/brand-svelte/components/tag.svelte";
 </script>
 
 <div class="flex flex-wrap gap-2">

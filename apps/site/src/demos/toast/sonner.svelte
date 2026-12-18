@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { notify } from "@hmziqrs/brand-svelte";
+	import { notify } from "@hmziqrs/brand-svelte/blocks/app/actions/notify.js";
 	import { Toaster } from "@hmziqrs/brand-svelte/ui/sonner";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 

@@ -1,5 +1,5 @@
 ---
-import * as Kit from "@hmziqrs/brand-astro";
+import { astroBlocks } from "./kit-astro.ts";
 import type { Entry } from "./catalog.ts";
 import { inertPreview } from "./inert-preview.ts";
 import BlockPreviewSvelte from "./block-preview-svelte.svelte";
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const Piece = (Kit as unknown as Record<string, Renderer | undefined>)[entry.name];
+const Piece = astroBlocks[entry.name] as Renderer | undefined;
 const previews = [{ label: undefined, caption: "", fixture: entry.fixture }, ...entry.variants].map(({ label, caption, fixture }) => ({
   label,
   caption,

@@ -12,7 +12,7 @@
 	import SegmentedMeter from '$brand/blocks/app/metrics/segmented-meter.svelte';
 	import { Button } from '$brand/ui/button/index.js';
 	import { Skeleton } from '$brand/ui/skeleton/index.js';
-	import { TabStrip } from '$brand/index.js';
+	import TabStrip from '$brand/components/tab-strip.svelte';
 	import { overview, usage, type Range } from '@hmziqrs/brand-core/app/demo-data';
 	import { DemoLoad } from '#lib/demo-load.svelte.js';
 

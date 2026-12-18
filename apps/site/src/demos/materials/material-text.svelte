@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MaterialText } from "@hmziqrs/brand-svelte";
+	import MaterialText from "@hmziqrs/brand-svelte/components/material-text.svelte";
 </script>
 
 <div class="flex h-48 items-center overflow-hidden rounded-card border p-6">

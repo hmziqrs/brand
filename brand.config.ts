@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "./packages/brand-check/index.ts";
@@ -53,7 +53,6 @@ const fixtures = "scripts/examples/**";
 const kitSources = ["packages/brand-svelte/src/lib", "packages/brand-astro/src"];
 const kitDemo = [
   "packages/brand-svelte/src/lib/templates/**",
-  "packages/brand-svelte/src/lib/docs/**",
   "packages/brand-svelte/src/lib/tweakers/**",
   "packages/brand-svelte/src/lib/styles/typeset-*.svelte",
   "packages/brand-svelte/src/lib/ui/message-scroller/story-*.svelte",
@@ -65,15 +64,6 @@ const i18nRules = ["literal-text", "rtl", "intl", "messages", "locale-links"] as
 
 const starters = ["boilerplates/svelte-app/src", "boilerplates/astro-app/src"];
 
-type DeprecatedPiece = { role?: string; svelteFile?: string; astroFile?: string };
-const roster = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8")) as {
-  pieces: DeprecatedPiece[];
-};
-const deprecatedKit = roster.pieces.flatMap((piece) => {
-  if (piece.role !== "deprecated" || piece.svelteFile === undefined || !piece.svelteFile.endsWith(".svelte")) return [];
-  const astro = piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro");
-  return [`packages/brand-svelte/src/lib/${piece.svelteFile}`, `packages/brand-astro/src/${astro}`];
-});
 const starterGallery = [
   "boilerplates/svelte-app/src/routes/kit/**",
   "boilerplates/astro-app/src/pages/kit/**",
@@ -88,7 +78,7 @@ const starterExempt = Object.fromEntries(
   ["messages", "locale-links", "intl", "rtl", "literal-text"].map((rule) => [rule, starterGallery]),
 );
 
-export const neutral = ["packages/brand-svelte/src/lib/tweakers/legacy-keys.ts"];
+export const neutral: string[] = [];
 
 export default defineConfig({
   scopes: [
@@ -185,7 +175,6 @@ export default defineConfig({
       name: "wrapper",
       paths: ["packages/brand-svelte/src/lib", "packages/brand-astro/src"],
       rules: ["wrapper"],
-      exempt: { wrapper: deprecatedKit },
     },
     {
       name: "grey-surface",

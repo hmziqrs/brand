@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CopyRow } from "@hmziqrs/brand-svelte";
+	import CopyRow from "@hmziqrs/brand-svelte/components/copy-row.svelte";
 
 	const add = "bun add -g example-tool";
 </script>

@@ -1,14 +1,12 @@
 <script lang="ts">
-	import {
-		AppTableFrame,
-		BulkActionBar,
-		CollectionToolbar,
-		RowCheckbox,
-		SelectAllCheckbox,
-		SortableHead,
-		TablePagination,
-		TableStateRow,
-	} from "@hmziqrs/brand-svelte";
+	import AppTableFrame from "@hmziqrs/brand-svelte/blocks/app/table/app-table-frame.svelte";
+	import BulkActionBar from "@hmziqrs/brand-svelte/blocks/app/collection/bulk-action-bar.svelte";
+	import CollectionToolbar from "@hmziqrs/brand-svelte/blocks/app/collection/collection-toolbar.svelte";
+	import RowCheckbox from "@hmziqrs/brand-svelte/blocks/app/table/row-checkbox.svelte";
+	import SelectAllCheckbox from "@hmziqrs/brand-svelte/blocks/app/table/select-all-checkbox.svelte";
+	import SortableHead from "@hmziqrs/brand-svelte/blocks/app/table/sortable-head.svelte";
+	import TablePagination from "@hmziqrs/brand-svelte/blocks/app/table/table-pagination.svelte";
+	import TableStateRow from "@hmziqrs/brand-svelte/blocks/app/table/table-state-row.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 	import { Skeleton } from "@hmziqrs/brand-svelte/ui/skeleton";
 	import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hmziqrs/brand-svelte/ui/table";

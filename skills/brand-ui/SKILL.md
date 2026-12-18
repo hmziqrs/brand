@@ -1,0 +1,34 @@
+---
+name: brand-ui
+description: Discover, compose, and verify @hmziqrs/brand-* UI components with the hmziq-brand CLI before writing or editing Astro or Svelte UI.
+---
+
+# Brand UI
+
+## 1. Discover and Compose First
+
+- Run `bunx hmziq-brand find "<need>" --compact` before writing any component or UI markup. Use `bunx hmziq-brand families` if nothing matches.
+- Run `bunx hmziq-brand show <Name>` to read a component's drivers, variants, recipes, and props.
+- Import components directly by subpath (`@hmziqrs/brand-svelte/components/*.svelte`, `@hmziqrs/brand-svelte/ui/*`, `#brand/components/*.astro`). Do not read kit barrels or `pieces.json`.
+- Never wrap a kit component only to preset props (`wrapper`); compose it directly or add a recipe to `families.json`.
+- Never copy kit primitives (`Chip`, `TabStrip`, `Rail`) or import vendored `ui/badge` (use `Tag`) or `ui/tabs` (use `TabStrip driver="panel"`) (`primitive-copy`, `kit-shadow`).
+- Never hand-roll padded rounded neutral boxes (`rounded-* bg-muted|secondary p-*`); compose `Card`, `Glass`, or `OutlineCard` (`grey-surface`).
+
+## 2. Tokens, Radii, and Motion
+
+- **Colors (`colors`):** Theme tokens only (`bg-muted`, `text-foreground`, `var(--primary)`). No hex, rgb, oklch, named CSS colors, `*-black`/`*-white`, or Tailwind numbered palettes (`slate-500`).
+- **Scale (`scale`, `scale-names`):** Spacing steps `0 1 2 3 4 6 8 12 16 24 32` only (no `*-0.5`, arbitrary `px`/`rem`, or `p-px`). Weights `font-normal`/`medium`/`semibold`; fonts `font-sans`/`heading`/`mono`; radii and shadows by role (`rounded-button`, `-control`, `-card`, `-overlay`, `-chip`, `-pill`; `shadow-none`/`raised`/`overlay`), never `rounded-sm`..`4xl` or `shadow-sm`..`2xl`.
+- **Concentric radii (`radius-nesting`):** `rounded-control` + `p-1` → `rounded-control-inner`; `rounded-card`/`overlay` + `p-1` → `rounded-overlay-inner`; `p-2` → `rounded-card-inner`; `rounded-control` + `p-2` → `rounded-none`.
+- **Controls (`controls`) and labels (`labels`):** No `rounded-pill` on controls (except `role="switch"`). No `uppercase` with `font-mono` or positive `tracking-*` (use `type.label` / `type.small`).
+- **Motion (`motion`):** Feedback is color-only. No translate, scale, rotate, or border/padding/font-weight changes on hover, focus, active, or state; no `zoom-*`; `slide-*` only in `sheet`/`drawer`.
+
+## 3. Page Structure, i18n, and Hygiene
+
+- **Page opening (`above-h1`):** Nothing above `<h1>` inside `<main>` (no eyebrows, kickers, or badges).
+- **Footer and lede (`footer-form`, `duplicate-lede`):** No `<form>` in `SiteFooter`. Keep utility page descriptions in `<head>` meta only; do not duplicate `<meta name="description">` in `page-intro-lede`.
+- **i18n (`literal-text`, `rtl`, `intl`, `messages`, `locale-links`):** Use logical CSS (`ms-`, `ps-`, `start-`, `text-start`), pass explicit locales to `Intl`/`.toLocale*`, import individual Paraglide message modules (no barrel/`m`), and use locale link helpers.
+- **Comments and suppressions (`comments`, `suppressions`):** Zero code comments except single-line `// why: ...` invariants; zero `*-ignore`, `*-disable`, or `data-brand-allow`.
+
+## 4. Verify
+
+- Run `bunx hmziq-brand lint` and `bunx hmziq-brand check` (with built HTML so `above-h1`, `labels`, `footer-form`, and `duplicate-lede` run).

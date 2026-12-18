@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Chip } from "@hmziqrs/brand-svelte";
+	import Chip from "@hmziqrs/brand-svelte/components/chip.svelte";
 </script>
 
 <div class="flex flex-wrap items-center gap-2">

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Mark, Wordmark } from "@hmziqrs/brand-svelte";
+	import Mark from "@hmziqrs/brand-svelte/components/mark.svelte";
+	import Wordmark from "@hmziqrs/brand-svelte/components/wordmark.svelte";
 	import type { LogoLook } from "@hmziqrs/brand-core/logo";
 
 	const wave: Partial<LogoLook> = { textMove: "wave", squareMove: "bounce", squareRest: 3 };

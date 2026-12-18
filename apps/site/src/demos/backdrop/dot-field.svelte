@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DotField } from "@hmziqrs/brand-svelte";
+	import DotField from "@hmziqrs/brand-svelte/components/dot-field.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

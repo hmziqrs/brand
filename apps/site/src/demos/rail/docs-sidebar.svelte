@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DocsSidebar } from "@hmziqrs/brand-svelte";
+	import DocsSidebar from "@hmziqrs/brand-svelte/blocks/content/docs-sidebar.svelte";
 
 	const menu = [
 		{ group: "Getting started", pages: [{ title: "Introduction", slug: "index" }] },

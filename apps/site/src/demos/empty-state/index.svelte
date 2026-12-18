@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { EmptyState } from "@hmziqrs/brand-svelte";
+	import EmptyState from "@hmziqrs/brand-svelte/blocks/site/empty-state.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 </script>
 

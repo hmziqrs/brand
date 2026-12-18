@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LocaleSuggest } from "@hmziqrs/brand-svelte";
+	import LocaleSuggest from "@hmziqrs/brand-svelte/components/locale-suggest.svelte";
 
 	let chosen = $state("none");
 </script>

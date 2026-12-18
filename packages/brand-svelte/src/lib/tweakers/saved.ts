@@ -1,23 +1,13 @@
 const SAVED = "brand:tweaks-saved";
 
-function migrated(key: string, legacy?: string) {
-  const current = localStorage.getItem(key);
-  if (current !== null || !legacy) return current;
-  const old = localStorage.getItem(legacy);
-  if (old === null) return localStorage.getItem(key);
-  localStorage.setItem(key, old);
-  localStorage.removeItem(legacy);
-  return old;
-}
-
 export function mergeSaved<T extends object>(start: T, saved: unknown): T {
   if (!saved || typeof saved !== "object" || Array.isArray(saved)) return start;
   return { ...start, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k in start)) };
 }
 
-export function loadSaved<T extends object>(key: string, start: T, legacy?: string): T {
+export function loadSaved<T extends object>(key: string, start: T): T {
   try {
-    return mergeSaved(start, JSON.parse(migrated(key, legacy) ?? "null"));
+    return mergeSaved(start, JSON.parse(localStorage.getItem(key) ?? "null"));
   } catch {
     return start;
   }

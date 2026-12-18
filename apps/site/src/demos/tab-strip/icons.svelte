@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TabStrip } from "@hmziqrs/brand-svelte";
+	import TabStrip from "@hmziqrs/brand-svelte/components/tab-strip.svelte";
 	import Archive from "@lucide/svelte/icons/archive";
 	import Inbox from "@lucide/svelte/icons/inbox";
 	import LayoutGrid from "@lucide/svelte/icons/layout-grid";

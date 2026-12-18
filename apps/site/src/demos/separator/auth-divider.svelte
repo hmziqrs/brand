@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AuthDivider } from "@hmziqrs/brand-svelte";
+	import AuthDivider from "@hmziqrs/brand-svelte/blocks/app/auth/auth-divider.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 </script>
 

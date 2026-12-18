@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TableStateRow } from "@hmziqrs/brand-svelte";
+	import TableStateRow from "@hmziqrs/brand-svelte/blocks/app/table/table-state-row.svelte";
 	import { Table, TableBody, TableHead, TableHeader, TableRow } from "@hmziqrs/brand-svelte/ui/table";
 </script>
 

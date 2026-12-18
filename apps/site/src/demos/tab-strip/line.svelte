@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TabStrip } from "@hmziqrs/brand-svelte";
+	import TabStrip from "@hmziqrs/brand-svelte/components/tab-strip.svelte";
 
 	const items = [
 		{ value: "all", label: "All", count: 12 },

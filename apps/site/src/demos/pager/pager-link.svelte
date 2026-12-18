@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PagerLink } from "@hmziqrs/brand-svelte";
+	import PagerLink from "@hmziqrs/brand-svelte/components/pager-link.svelte";
 </script>
 
 <div class="flex flex-wrap items-center gap-6">

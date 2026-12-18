@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FileDrop } from "@hmziqrs/brand-svelte";
+	import FileDrop from "@hmziqrs/brand-svelte/components/file-drop.svelte";
 	import type { DropItem } from "@hmziqrs/brand-core/data";
 
 	let items = $state<DropItem[]>([]);

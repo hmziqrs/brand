@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TablePagination } from "@hmziqrs/brand-svelte";
+	import TablePagination from "@hmziqrs/brand-svelte/blocks/app/table/table-pagination.svelte";
 
 	const members = Array.from({ length: 42 }, (_, index) => `Member ${index + 1}`);
 

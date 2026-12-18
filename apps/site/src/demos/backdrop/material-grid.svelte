@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MaterialGrid } from "@hmziqrs/brand-svelte";
+	import MaterialGrid from "@hmziqrs/brand-svelte/components/material-grid.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

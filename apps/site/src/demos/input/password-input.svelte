@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PasswordInput } from "@hmziqrs/brand-svelte";
+	import PasswordInput from "@hmziqrs/brand-svelte/blocks/app/auth/password-input.svelte";
 	import { Label } from "@hmziqrs/brand-svelte/ui/label";
 </script>
 

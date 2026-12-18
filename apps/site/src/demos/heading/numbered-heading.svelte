@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { AccentTitle, NumberedHeading } from "@hmziqrs/brand-svelte";
+	import AccentTitle from "@hmziqrs/brand-svelte/blocks/sections/accent-title.svelte";
+	import NumberedHeading from "@hmziqrs/brand-svelte/components/numbered-heading.svelte";
 </script>
 
 	<div class="flex min-w-0 flex-col gap-4">

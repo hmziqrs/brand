@@ -3,7 +3,6 @@ import { createReadStream, existsSync, readdirSync, readFileSync, statSync } fro
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { rosterSiteModule } from "./presets/legacy.ts";
 import { REQUIRED_PACKS } from "./i18n/packs.ts";
 export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts";
 import { brandSources, type BrandSourcesOptions } from "./vite-sources.ts";
@@ -159,25 +158,10 @@ export function iconPacks(): Record<string, { files: string[]; light: boolean }>
   return packs;
 }
 
-export function isRosterId(site: string): boolean {
-  return !/[/\\.]/.test(site);
-}
-
 function siteSource(options: BrandSiteOptions, warn: (message: string) => void): string {
   const define = join(core, "dist/site.js");
-  if (!options.site || isRosterId(options.site)) {
+  if (!options.site) {
     if (!existsSync(define)) throw new Error("@hmziqrs/brand-core/vite: core has no dist/site.js. Run the core build.");
-    if (options.site) {
-      const source = rosterSiteModule(slash(define), slash(core), options.site);
-      if (!source)
-        throw new Error(
-          `brandSite: "${options.site}" is not a module path. Pass a path to a site module that default-exports defineSite(...).`,
-        );
-      warn(
-        `brandSite: a roster id ("${options.site}") is deprecated. Write a site module with defineSite({ preset, id, url }) and pass its path.`,
-      );
-      return source;
-    }
     warn(
       'brandSite: no `site` given, so the example site config is in use. Pass `site: "./src/site.ts"` (a module that default-exports defineSite(...)).',
     );

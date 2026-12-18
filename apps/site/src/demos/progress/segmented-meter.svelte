@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SegmentedMeter } from "@hmziqrs/brand-svelte";
+	import SegmentedMeter from "@hmziqrs/brand-svelte/blocks/app/metrics/segmented-meter.svelte";
 </script>
 
 <SegmentedMeter

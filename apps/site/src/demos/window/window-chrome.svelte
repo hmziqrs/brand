@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { WindowChrome } from "@hmziqrs/brand-svelte";
+	import WindowChrome from "@hmziqrs/brand-svelte/components/window-chrome.svelte";
 	import Folder from "@lucide/svelte/icons/folder";
 </script>
 

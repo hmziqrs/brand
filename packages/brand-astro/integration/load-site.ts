@@ -1,13 +1,10 @@
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { isAbsolute, join, resolve } from "node:path";
-import { rosterSite } from "@hmziqrs/brand-core/presets/hmziq";
 import { defineSite } from "@hmziqrs/brand-core/site";
 import { kitRoot, requireFile } from "./paths.ts";
 import type { AstroIntegrationLogger } from "astro";
 import type { Site } from "@hmziqrs/brand-core/site";
-
-export const isRosterId = (site: string) => !/[/\\.]/.test(site);
 
 type RunnerConfig = { root: string; logLevel: "silent"; mode: string; define: Record<string, string> };
 
@@ -66,14 +63,6 @@ export async function loadSite({
   dependencies: string[];
 }> {
   if (!site) return { file: null, site: defineSite({ id: "example", url: "https://example.com" }), dependencies: [] };
-  if (isRosterId(site)) {
-    const input = rosterSite(site);
-    if (!input) throw new Error(`"${site}" is not a roster id. Pass a path to a site module instead.`);
-    logger.warn(
-      `brand({ site: "${site}" }): a roster id is deprecated. Write a site module with defineSite({ preset, id, url }) and pass its path.`,
-    );
-    return { file: null, site: defineSite(input), dependencies: [] };
-  }
   const file = isAbsolute(site) ? site : resolve(root, site);
   if (!existsSync(file)) throw new Error(`@hmziqrs/brand-astro: the site module ${file} does not exist.`);
   try {

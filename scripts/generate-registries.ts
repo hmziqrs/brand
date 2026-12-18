@@ -204,7 +204,7 @@ function describe(kind: string | undefined, info: Label): string {
     case "utils":
       return "The kit's shared utilities: cn() (brand classes configured with setBrandCn()) and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).";
     case "kit":
-      return "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.";
+      return "The kit stylesheet and base setup.";
     case "tool":
       return `Brand tool from the hmziq brand kit.`;
     case "piece":
@@ -260,7 +260,7 @@ function generateSvelte(): number {
     ],
     stockSeeds,
     pieceSeeds,
-    finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), abs(src, "styles/kit.css")] }],
+    finalSeeds: [{ name: "kit", files: [abs(src, "styles/kit.css")] }],
     catchAllName: catchAllName(src),
   };
   const items = shareLocalHelpers(buildItems(config), config);
@@ -349,10 +349,7 @@ function generateAstro(): number {
     finalSeeds: [
       {
         name: "kit",
-        files: [
-          abs(src, "index.ts"),
-          ...["kit.css", "index.css", "fonts.css", "sources.css"].map((file) => abs(src, `styles/${file}`)),
-        ],
+        files: ["kit.css", "index.css", "fonts.css", "sources.css"].map((file) => abs(src, `styles/${file}`)),
       },
     ],
     catchAllName: catchAllName(src),

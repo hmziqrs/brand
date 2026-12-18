@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CornerRings } from "@hmziqrs/brand-svelte";
+	import CornerRings from "@hmziqrs/brand-svelte/components/corner-rings.svelte";
 </script>
 
 <div class="relative flex min-h-48 w-full max-w-sm flex-col justify-end gap-1 overflow-hidden rounded-card border bg-card p-6">

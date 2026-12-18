@@ -186,6 +186,52 @@ function writeAgents(cwd: string): void {
   console.log(`updated AGENTS.md (added ${missing.length} hmziq-brand rule${missing.length === 1 ? "" : "s"})`);
 }
 
+function writeClaudeMd(cwd: string): void {
+  const file = join(cwd, "CLAUDE.md");
+  if (!existsSync(file)) {
+    write(cwd, "CLAUDE.md", "@AGENTS.md\n", false);
+    return;
+  }
+  const text = readFileSync(file, "utf8");
+  if (/(^|\r?\n)@AGENTS\.md(\r?\n|$)/.test(text)) {
+    console.log("skipped CLAUDE.md (already imports @AGENTS.md)");
+    return;
+  }
+  const eol = text.includes("\r\n") ? "\r\n" : "\n";
+  const head = text === "" ? "" : text.endsWith("\n") ? text : `${text}${eol}`;
+  writeFileSync(file, `${head}@AGENTS.md${eol}`);
+  console.log("updated CLAUDE.md (added @AGENTS.md)");
+}
+
+function skillsSourceDir(): string | null {
+  const bundled = fileURLToPath(new URL("../../dist/skills", import.meta.url));
+  if (existsSync(bundled)) return bundled;
+  const repo = fileURLToPath(new URL("../../../../skills", import.meta.url));
+  return existsSync(repo) ? repo : null;
+}
+
+function writeSkills(cwd: string, nonUi: boolean, force: boolean): void {
+  const source = skillsSourceDir();
+  if (source === null) return;
+  const targets = [".agents/skills", ".claude/skills"];
+  for (const entry of readdirSync(source, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    if (nonUi && entry.name === "brand-ui") continue;
+    const skillFile = join(source, entry.name, "SKILL.md");
+    if (!existsSync(skillFile)) continue;
+    const content = readFileSync(skillFile, "utf8");
+    for (const target of targets) {
+      const dest = join(target, entry.name, "SKILL.md");
+      const full = join(cwd, dest);
+      if (existsSync(full) && readFileSync(full, "utf8") === content) {
+        console.log(`skipped ${dest} (up to date)`);
+        continue;
+      }
+      write(cwd, dest, content, force);
+    }
+  }
+}
+
 function write(cwd: string, path: string, content: string, force: boolean): boolean {
   const file = join(cwd, path);
   if (existsSync(file) && !force) {
@@ -237,6 +283,8 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
     options.force,
   );
   writeAgents(cwd);
+  writeClaudeMd(cwd);
+  writeSkills(cwd, options.nonUi, options.force);
   if (options.hook) write(cwd, ".claude/settings.json", hookSettings, options.force);
   console.log(
     'tsconfig: add "@hmziqrs/brand-check/tsconfig.strict.json" to "extends" without dropping the existing one',

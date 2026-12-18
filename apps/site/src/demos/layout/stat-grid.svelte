@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { StatCard, StatGrid } from "@hmziqrs/brand-svelte";
+	import StatCard from "@hmziqrs/brand-svelte/blocks/app/metrics/stat-card.svelte";
+	import StatGrid from "@hmziqrs/brand-svelte/blocks/app/metrics/stat-grid.svelte";
 </script>
 
 <StatGrid columns={3}>

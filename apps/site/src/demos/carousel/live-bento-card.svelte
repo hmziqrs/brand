@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LiveBentoCard } from "@hmziqrs/brand-svelte";
+	import LiveBentoCard from "@hmziqrs/brand-svelte/components/live-bento-card.svelte";
 	import type { LiveBentoScene } from "@hmziqrs/brand-core/live-carousel";
 
 	const items: LiveBentoScene[] = [

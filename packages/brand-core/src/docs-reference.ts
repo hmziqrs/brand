@@ -938,8 +938,7 @@ function readParagraph(state: DocState): void {
 
 const docReaders = [readFence, readHeading, readRule, readQuote, readTable, readList];
 
-/** @deprecated use the markdown pipeline that produces DocsBlock[] */
-export function docsBlocks(markdown: string): DocsBlock[] {
+function docsBlocks(markdown: string): DocsBlock[] {
   const state: DocState = { lines: markdown.replace(/^---\n[\s\S]*?\n---\n/, "").split("\n"), index: 0, blocks: [] };
   while (state.index < state.lines.length) {
     if (!lineAt(state).trim()) {

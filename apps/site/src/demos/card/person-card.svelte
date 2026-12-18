@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PersonCard } from "@hmziqrs/brand-svelte";
+	import PersonCard from "@hmziqrs/brand-svelte/components/person-card.svelte";
 	import { siGithub, siX } from "simple-icons";
 </script>
 

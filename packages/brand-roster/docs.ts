@@ -1,4 +1,5 @@
 import families from "./families.json";
+import { KEYWORDS } from "./keywords.ts";
 import pieceFile from "./pieces.json";
 import corePackage from "../brand-core/package.json";
 import { llmsText, type LlmsLink, type LlmsSection } from "../brand-core/src/llms.ts";
@@ -87,6 +88,19 @@ export type RegistryPiece = {
   astro: { import: string | null; file: string | null };
   composes: string[];
   replacedBy: string | null;
+  keywords: readonly string[];
+};
+export type CliRegistryPiece = Omit<RegistryPiece, "props" | "svelte" | "astro"> & {
+  svelte: { import: string | null };
+  astro: { import: string | null };
+};
+export type CliRegistryPage = { slug: string; title: string; href: string; md: string };
+export type CliRegistryData = {
+  version: string;
+  families: readonly Family[];
+  keywords: Readonly<Record<string, readonly string[]>>;
+  pieces: readonly CliRegistryPiece[];
+  pages: readonly CliRegistryPage[];
 };
 export type RegistryPage = { slug: string; title: string; href: string; md: string; importLine: string | null };
 export type RegistryData = {
@@ -125,7 +139,7 @@ export const SETUP: readonly string[] = [
   "BrandDevCheck",
 ];
 
-export const BRAND_GUIDE: readonly string[] = ["Icons", "Signature", "CustomComponents"];
+export const BRAND_GUIDE: readonly string[] = [];
 
 export const BRAND_GUIDE_TOPICS = [
   {
@@ -335,7 +349,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
     title: "Foundations",
     pages: [
       ref("foundation", "color", "Color", ["Color"]),
-      ref("foundation", "typography", "Typography", ["Typography", "Typeset"]),
+      ref("foundation", "typography", "Typography", ["Typeset"]),
       ref("foundation", "spacing-radius-shadow", "Spacing, radius & shadow", ["Spacing", "Radius", "Shadow"]),
       ref("foundation", "materials", "Materials", [
         "Glass",
@@ -385,7 +399,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
   {
     title: "Actions & inputs",
     pages: [
-      ref("component", "button", "Button", ["Button", "IconButton", "ButtonLink", "ButtonGroup"]),
+      ref("component", "button", "Button", ["Button", "IconButton", "ButtonGroup"]),
       ref("component", "input", "Input", ["Input", "Textarea", "InputGroup", "PasswordInput", "InputOtp"]),
       ref("component", "field", "Field", ["Field", "Label", "FieldRow", "SettingRow", "AuthField", "Form"]),
       ref("component", "choice", "Choice", ["Checkbox", "Switch", "Toggle", "RadioGroup", "ToggleGroup"]),
@@ -474,14 +488,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
     pages: [
       ref("component", "notice", "Notice", ["Notice", "Alert", "Banner", "Announcement", "ConsentBanner"]),
       ref("component", "toast", "Toast", ["Toaster", "Sonner"]),
-      ref("component", "progress", "Progress", [
-        "Progress",
-        "RingGauge",
-        "SegmentedMeter",
-        "UsageMeter",
-        "StatusRing",
-        "Spinner",
-      ]),
+      ref("component", "progress", "Progress", ["Progress", "RingGauge", "SegmentedMeter", "StatusRing", "Spinner"]),
       ref("component", "skeleton", "Skeleton", ["Skeleton", "SkeletonSettings"]),
       ref("component", "empty-state", "Empty state", [
         "EmptyState",
@@ -816,8 +823,8 @@ const section = (heading: string, body: readonly string[], separator = "\n"): st
   body.length > 0 ? `## ${heading}\n\n${body.join(separator)}` : undefined;
 
 export type KitExports = {
-  barrel: ReadonlyMap<string, string>;
   subpaths: ReadonlyMap<string, ReadonlySet<string>>;
+  svelteFile: (path: string) => boolean;
   astroFile: (path: string) => boolean;
 };
 
@@ -827,12 +834,13 @@ const UI_DIR = /^(ui\/[^/]+)\//;
 
 function svelteImportFor(piece: Piece, kit: KitExports): string | null {
   if (!isReal(piece.svelteFile)) return null;
-  if (kit.barrel.has(piece.name)) return `import { ${piece.name} } from "@hmziqrs/brand-svelte"`;
   const dir = UI_DIR.exec(piece.svelteFile)?.[1];
   if (dir !== undefined && kit.subpaths.get(dir)?.has(piece.name))
     return `import { ${piece.name} } from "@hmziqrs/brand-svelte/${dir}"`;
-  const exported = [...kit.barrel].find(([, file]) => file === piece.svelteFile)?.[0];
-  return exported === undefined ? null : `import { ${exported} } from "@hmziqrs/brand-svelte"`;
+  if (!kit.svelteFile(piece.svelteFile)) return null;
+  if (piece.svelteFile.startsWith("components/") || piece.svelteFile.startsWith("blocks/"))
+    return `import ${piece.name} from "@hmziqrs/brand-svelte/${piece.svelteFile}"`;
+  return null;
 }
 
 function astroFileFor(piece: Piece, kit: KitExports): string | null {
@@ -923,7 +931,13 @@ function guideMarkdown(slug: string): string | undefined {
   return undefined;
 }
 
-export function pageMarkdown(page: DocsPage, props: PropsTable, snippets: Snippets, kit: KitExports): string {
+export function pageMarkdown(
+  page: DocsPage,
+  props: PropsTable,
+  snippets: Snippets,
+  kit: KitExports,
+  includeSnippets = true,
+): string {
   const guide = page.kind === "guide" ? guideMarkdown(page.slug) : undefined;
   if (guide !== undefined) return `# ${page.title}\n\n${page.visual}\n\n${guide}\n`;
   const blocks: string[] = [`# ${page.title}`];
@@ -964,17 +978,19 @@ export function pageMarkdown(page: DocsPage, props: PropsTable, snippets: Snippe
   const propsBlock = section("Props", tables, "\n\n");
   if (propsBlock) blocks.push(propsBlock);
 
-  const snippetBlocks = Object.keys(snippets)
-    .filter((key) => key.startsWith(`${page.slug}/`))
-    .sort()
-    .flatMap((key) => {
-      const snippet = snippets[key];
-      if (!snippet) return [];
-      const lines = [`### ${key.slice(page.slug.length + 1)}`];
-      if (snippet.svelte) lines.push(fence("svelte", snippet.svelte));
-      if (snippet.astro) lines.push(fence("astro", snippet.astro));
-      return [lines.join("\n\n")];
-    });
+  const snippetBlocks = includeSnippets
+    ? Object.keys(snippets)
+        .filter((key) => key.startsWith(`${page.slug}/`))
+        .sort()
+        .flatMap((key) => {
+          const snippet = snippets[key];
+          if (!snippet) return [];
+          const lines = [`### ${key.slice(page.slug.length + 1)}`];
+          if (snippet.svelte) lines.push(fence("svelte", snippet.svelte));
+          if (snippet.astro) lines.push(fence("astro", snippet.astro));
+          return [lines.join("\n\n")];
+        })
+    : [];
   const snippetsBlock = section("Snippets", snippetBlocks, "\n\n");
   if (snippetsBlock) blocks.push(snippetsBlock);
 
@@ -1019,6 +1035,7 @@ export function registryData(
       },
       composes: [...(composes[piece.name] ?? [])],
       replacedBy: piece.replacedBy ?? null,
+      keywords: KEYWORDS[piece.name] ?? [],
     };
   });
   return {
@@ -1033,6 +1050,39 @@ export function registryData(
       href: page.href,
       md: pageMarkdown(page, props, snippets, kit),
       importLine: importLineForPage(page, kit) ?? null,
+    })),
+  };
+}
+
+export function cliRegistryData(
+  composes: Readonly<Record<string, readonly string[]>>,
+  props: PropsTable,
+  snippets: Snippets,
+  kit: KitExports,
+): CliRegistryData {
+  const full = registryData(composes, props, snippets, kit);
+  return {
+    version: full.version,
+    families: full.families,
+    keywords: KEYWORDS,
+    pieces: full.pieces.map((piece) => ({
+      name: piece.name,
+      role: piece.role,
+      family: piece.family,
+      job: piece.job,
+      visual: piece.visual,
+      docs: piece.docs,
+      svelte: { import: piece.svelte.import },
+      astro: { import: piece.astro.import },
+      composes: piece.composes,
+      replacedBy: piece.replacedBy,
+      keywords: piece.keywords,
+    })),
+    pages: PAGE_LIST.map((page) => ({
+      slug: page.slug,
+      title: page.title,
+      href: page.href,
+      md: pageMarkdown(page, props, snippets, kit, false),
     })),
   };
 }

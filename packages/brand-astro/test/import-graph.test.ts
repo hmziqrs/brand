@@ -104,42 +104,6 @@ function added(files: Record<string, string>) {
   return traceSite(files).filter((file) => !baseline.includes(file));
 }
 
-describe("named imports from the kit's barrel", () => {
-  it("traces only the named pieces and their dependencies from the bare package name", () => {
-    const found = added({
-      "page.astro":
-        '---\nimport { CopyButton, Tag } from "@hmziqrs/brand-astro";\n---\n<Tag>x</Tag><CopyButton text="x" />\n',
-    });
-    expect(found).toContain("src/components/tag.astro");
-    expect(found).toContain("src/components/copy-button.astro");
-    expect(found).toContain("src/components/copy-icons.astro");
-    expect(found).not.toContain("src/index.ts");
-    expect(found).not.toContain("src/components/rings.astro");
-    expect(found).not.toContain("src/blocks/site/cv-page.astro");
-  });
-
-  it("narrows #brand/index.ts and the package's index.ts the same way", () => {
-    for (const spec of ["#brand/index.ts", "#brand/index", "@hmziqrs/brand-astro/index.ts"]) {
-      const found = added({ "page.ts": `import { Tag, type TocItem } from "${spec}";\nexport { Tag };\n` });
-      expect(found).toContain("src/components/tag.astro");
-      expect(found).not.toContain("src/index.ts");
-      expect(found).not.toContain("src/components/rings.astro");
-    }
-  });
-
-  it("falls back to the whole barrel for a namespace import or a star re-export", () => {
-    for (const text of [
-      'import * as Kit from "@hmziqrs/brand-astro";\nexport { Kit };\n',
-      'export * from "#brand/index.ts";\n',
-    ]) {
-      const found = added({ "kit.ts": text });
-      expect(found).toContain("src/index.ts");
-      expect(found).toContain("src/components/rings.astro");
-      expect(found).toContain("src/blocks/site/cv-page.astro");
-    }
-  });
-});
-
 describe("imports in comments", () => {
   it("adds nothing for imports in line, block and HTML comments", () => {
     const found = added({

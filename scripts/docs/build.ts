@@ -3,6 +3,8 @@ import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildGraph } from "../registry-lib.ts";
 import {
+  BLOCK_GROUPS,
+  cliRegistryData,
   docsPages,
   docsProblems,
   FAMILIES,
@@ -20,10 +22,9 @@ const svelteRoot = join(root, "packages/brand-svelte/src/lib");
 const demosRoot = join(root, "apps/site/src/demos");
 const propsPath = join(root, "apps/site/src/data/props.json");
 const registryPath = join(root, "packages/brand-roster/registry.json");
+const cliRegistryPath = join(root, "packages/brand-roster/cli-registry.json");
 const piecesSchemaPath = join(root, "packages/brand-roster/pieces.schema.json");
 const llmsPath = join(root, "apps/site/src/data/llms.txt");
-const storybookSourcePath = join(root, "packages/brand-roster/storybook-ids.json");
-const storybookMapPath = join(root, "apps/site/src/data/storybook-map.json");
 const checkOnly = process.argv.includes("--check");
 
 const isReal = (value: string | undefined): value is string =>
@@ -41,13 +42,6 @@ const indexExportNames = (source: string): Set<string> => {
 };
 
 const kitExports = (): KitExports => {
-  const barrel = new Map<string, string>(
-    [
-      ...readFileSync(join(svelteRoot, "index.ts"), "utf8").matchAll(
-        /^export \{ (?:default as )?(\w+) \}(?: from "\.\/([^"]+)")?/gm,
-      ),
-    ].map((match): [string, string] => [match[1] ?? "", match[2] ?? ""]),
-  );
   const uiRoot = join(svelteRoot, "ui");
   const subpaths = new Map<string, ReadonlySet<string>>(
     readdirSync(uiRoot, { withFileTypes: true })
@@ -58,7 +52,11 @@ const kitExports = (): KitExports => {
       ]),
   );
   const astroRoot = join(root, "packages/brand-astro/src");
-  return { barrel, subpaths, astroFile: (path) => existsSync(join(astroRoot, path)) };
+  return {
+    subpaths,
+    svelteFile: (path) => existsSync(join(svelteRoot, path)),
+    astroFile: (path) => existsSync(join(astroRoot, path)),
+  };
 };
 
 const sortedKeys = <T>(record: Record<string, T>): Record<string, T> =>
@@ -240,17 +238,68 @@ const piecesSchemaText = (): string => {
   );
 };
 
+const blockRegistryOutputs = (registry: ReturnType<typeof registryData>): { path: string; text: string }[] => {
+  const blockNames = new Set(BLOCK_GROUPS.flatMap((group) => group.pieces));
+  const byName = new Map(registry.pieces.map((piece) => [piece.name, piece] as const));
+  const astroImports: string[] = [];
+  const astroEntries: string[] = [];
+  const svelteImports: string[] = [];
+  const svelteEntries: string[] = [];
+  for (const name of [...blockNames].sort()) {
+    const piece = byName.get(name);
+    if (piece?.astro?.file) {
+      astroImports.push(`import ${name} from "@hmziqrs/brand-astro/${piece.astro.file}";`);
+      astroEntries.push(`  ${name},`);
+    }
+    if (
+      piece?.svelte?.file &&
+      (piece.svelte.file.startsWith("components/") || piece.svelte.file.startsWith("blocks/"))
+    ) {
+      svelteImports.push(`import ${name} from "@hmziqrs/brand-svelte/${piece.svelte.file}";`);
+      svelteEntries.push(`  ${name},`);
+    }
+  }
+  const blocksDir = join(root, "apps/site/src/components/blocks");
+  return [
+    {
+      path: join(blocksDir, "kit-astro.ts"),
+      text: [
+        ...astroImports,
+        "",
+        "export const astroBlocks: Record<string, unknown> = {",
+        ...astroEntries,
+        "};",
+        "",
+      ].join("\n"),
+    },
+    {
+      path: join(blocksDir, "kit-svelte.ts"),
+      text: [
+        ...svelteImports,
+        "",
+        "export const svelteBlocks: Record<string, unknown> = {",
+        ...svelteEntries,
+        "};",
+        "",
+      ].join("\n"),
+    },
+  ];
+};
+
 const outputs = (): { path: string; text: string }[] => {
   const props = propsFor();
   const composes = composesFor();
   const snippets = snippetsFor();
-  const registry = registryData(composes, props, snippets, kitExports());
+  const kit = kitExports();
+  const registry = registryData(composes, props, snippets, kit);
+  const cliRegistry = cliRegistryData(composes, props, snippets, kit);
   return [
     { path: propsPath, text: JSON.stringify(props, null, 2) + "\n" },
     { path: registryPath, text: JSON.stringify(registry, null, 2) + "\n" },
+    { path: cliRegistryPath, text: JSON.stringify(cliRegistry) + "\n" },
     { path: piecesSchemaPath, text: piecesSchemaText() },
     { path: llmsPath, text: llmsIndex(isBuiltDocsPage) },
-    { path: storybookMapPath, text: readFileSync(storybookSourcePath, "utf8") },
+    ...blockRegistryOutputs(registry),
     ...islandsOutputs(),
   ];
 };
@@ -272,7 +321,7 @@ if (checkOnly) {
   }
   console.log("docs data is up to date.");
 } else {
-  for (const { path, text } of written) {
+  for (const { path, text } of stale) {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, text);
     console.log(`wrote ${relative(root, path)}`);

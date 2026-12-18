@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { RailGroup, RailItem } from "@hmziqrs/brand-svelte";
+	import RailGroup from "@hmziqrs/brand-svelte/components/rail-group.svelte";
+	import RailItem from "@hmziqrs/brand-svelte/components/rail-item.svelte";
 
 	const start = { id: "parts-start", label: "Introduction", href: "/docs/" };
 	const rail = { id: "parts-rail", label: "Rail", href: "/docs/components/rail/" };

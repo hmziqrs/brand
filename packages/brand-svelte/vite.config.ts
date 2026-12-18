@@ -6,7 +6,7 @@ import { brandI18n, brandLucide } from "@hmziqrs/brand-core/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  ssr: { noExternal: ["bits-ui", "svelte-sonner", "mode-watcher"] },
+  ssr: { noExternal: ["bits-ui", "svelte-sonner"] },
   plugins: [
     tailwindcss(),
     brandI18n({ project: "../../i18n/project.inlang", outdir: "../../i18n/paraglide", sources: false }),

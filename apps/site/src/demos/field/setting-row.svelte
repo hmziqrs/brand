@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SettingRow } from "@hmziqrs/brand-svelte";
+	import SettingRow from "@hmziqrs/brand-svelte/blocks/app/settings/setting-row.svelte";
 	import { Switch } from "@hmziqrs/brand-svelte/ui/switch";
 
 	let weekly = $state(true);

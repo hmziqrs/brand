@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RecordSheet } from "@hmziqrs/brand-svelte";
+	import RecordSheet from "@hmziqrs/brand-svelte/blocks/app/actions/record-sheet.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 	import { Input } from "@hmziqrs/brand-svelte/ui/input";
 	import { Label } from "@hmziqrs/brand-svelte/ui/label";

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CopyRow } from "@hmziqrs/brand-svelte";
+	import CopyRow from "@hmziqrs/brand-svelte/components/copy-row.svelte";
 
 	const install = "bun add @hmziqrs/brand-svelte";
 	const share = "https://brand.hmziq.rs/docs/components/copy-row/";

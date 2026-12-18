@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DragWindow } from "@hmziqrs/brand-svelte";
+	import DragWindow from "@hmziqrs/brand-svelte/components/drag-window.svelte";
 </script>
 
 <div data-window-bounds class="relative h-64 overflow-hidden rounded-card border border-border">

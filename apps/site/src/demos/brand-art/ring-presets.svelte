@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Rings, TabStrip } from "@hmziqrs/brand-svelte";
+	import Rings from "@hmziqrs/brand-svelte/components/rings.svelte";
+	import TabStrip from "@hmziqrs/brand-svelte/components/tab-strip.svelte";
 	import type { RingPreset } from "@hmziqrs/brand-core/motion/rings";
 
 	const presets: { preset: RingPreset; name: string; note: string }[] = [

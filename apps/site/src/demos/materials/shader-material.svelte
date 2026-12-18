@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Glass, ShaderMaterial } from "@hmziqrs/brand-svelte";
+	import Glass from "@hmziqrs/brand-svelte/components/glass.svelte";
+	import ShaderMaterial from "@hmziqrs/brand-svelte/components/shader-material.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

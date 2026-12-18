@@ -37,9 +37,9 @@ Use this skill when migrating an existing Astro or SvelteKit project onto `@hmzi
 
 ## 4. UI Composition Rules
 
-Before writing or editing UI, read `node_modules/@hmziqrs/brand-astro/src/index.ts` (or `brand-svelte`'s barrel) and `@hmziqrs/brand-core/recipes`. Compose kit components instead of hand-rolling markup.
+Before writing or editing UI, load the `brand-ui` skill and run `bunx hmziq-brand find "<need>" --compact` + `bunx hmziq-brand show <Name>` instead of hand-rolling markup.
 
-- **Find before writing:** Run `bunx hmziq-brand find "<need>"` and `bunx hmziq-brand show <Name>` before writing a component. Compose the primitive and driver that `find` names, and use `show` for its spec. Run `bunx hmziq-brand families` to see the families.
+- **Direct imports:** Import components directly by subpath (`#brand/components/*.astro`, `@hmziqrs/brand-svelte/components/*.svelte`, `@hmziqrs/brand-svelte/ui/*`) as printed by `hmziq-brand find`. Run `bunx hmziq-brand families` to see the families.
 - **Nothing above `<h1>`:** No kickers, eyebrows, category tags, dates, or repeated page titles above `h1`.
 - **No footer subscribe forms or oversized signatures:** Never place a `<form>` or newsletter input inside `SiteFooter`, and keep the giant footer `signature` wordmark off (`signature: false`, now the kit default). Use `<NewsletterBand />` or a dedicated `/newsletter/` page instead. (`footer-form` rule enforces this.)
 - **No default header descriptions:** Page and section headers carry no description text by default. `lede` is optional and appears only when deliberately passed; never require or auto-fill it, and never add a paragraph after every section heading. Omit visible `lede` descriptions on `SitePage` and `LegalDocument` (`About`, `Contact`, `Categories`, `Tags`, `Changelog`, `Newsletter`, `Unsubscribe`, `Privacy`, `Terms`). Keep page descriptions in `<head>` meta tags for SEO and social cards only. Reserve visible ledes for editorial articles (`PostArticle`, newsletter issues) and error/status pages (`404`, `500`). (`duplicate-lede` rule enforces utility pages.)

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TrendChart } from "@hmziqrs/brand-svelte";
+	import TrendChart from "@hmziqrs/brand-svelte/blocks/showcase/trend-chart.svelte";
 
 	const points = [
 		{ label: "Day 1", value: 412, previous: 355 },

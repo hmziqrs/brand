@@ -26,7 +26,6 @@
     "bits-ui": "^2.18.0",
     "cn": "^0.4.0",
     "mdsvex": "^0.12.8",
-    "mode-watcher": "^1.1.0",
     "pagefind": "1.6.0",
     "remark-gfm": "^4.0.1",
     "shadcn-svelte": "^1.7.0",
@@ -48,7 +47,6 @@
     "zod": "^4.6.5"
   },
   "imports": {
-    "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*"
   }
 }

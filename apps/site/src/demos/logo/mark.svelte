@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Mark } from "@hmziqrs/brand-svelte";
+	import Mark from "@hmziqrs/brand-svelte/components/mark.svelte";
 </script>
 
 <div class="flex flex-wrap items-end gap-6">

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RichBlocks } from "@hmziqrs/brand-svelte";
+	import RichBlocks from "@hmziqrs/brand-svelte/blocks/content/rich-blocks.svelte";
 	import type { RichBlocksProps } from "@hmziqrs/brand-core/props";
 
 	const blocks: RichBlocksProps["blocks"] = [

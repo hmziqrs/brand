@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { BrandIcon, IconTile } from "@hmziqrs/brand-svelte";
+	import BrandIcon from "@hmziqrs/brand-svelte/components/brand-icon.svelte";
+	import IconTile from "@hmziqrs/brand-svelte/components/icon-tile.svelte";
 </script>
 
 <div class="flex items-center gap-4">

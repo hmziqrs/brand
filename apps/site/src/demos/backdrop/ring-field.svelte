@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RingField } from "@hmziqrs/brand-svelte";
+	import RingField from "@hmziqrs/brand-svelte/components/ring-field.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

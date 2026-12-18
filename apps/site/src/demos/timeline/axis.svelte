@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Timeline } from "@hmziqrs/brand-svelte";
+	import Timeline from "@hmziqrs/brand-svelte/components/timeline.svelte";
 
 	const roles = [
 		{ year: "2024", dates: "2024 to now", org: "Studio", role: "Lead", line: "Runs the component kit.", now: true },

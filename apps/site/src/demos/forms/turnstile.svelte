@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Turnstile } from "@hmziqrs/brand-svelte";
+	import Turnstile from "@hmziqrs/brand-svelte/components/turnstile.svelte";
 </script>
 
 <div class="flex min-w-0 flex-col gap-3">

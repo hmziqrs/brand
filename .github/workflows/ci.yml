@@ -122,13 +122,12 @@ jobs:
       fail-fast: false
       matrix:
         kind: [svelte, astro]
-        mode: ["", --static]
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: bun run check:fresh-copy ${{ matrix.kind }} ${{ matrix.mode }}
+      - run: bun run check:fresh-copy ${{ matrix.kind }}
 
   build:
     needs: plan

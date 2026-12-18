@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ReleaseTimeline } from "@hmziqrs/brand-svelte";
+	import ReleaseTimeline from "@hmziqrs/brand-svelte/blocks/content/release-timeline.svelte";
 	import type { ReleaseTimelineProps } from "@hmziqrs/brand-core/props";
 
 	type Releases = ReleaseTimelineProps["releases"];

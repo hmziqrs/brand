@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Kit from "@hmziqrs/brand-svelte";
+	import { svelteBlocks } from "./kit-svelte.ts";
 	import { createRawSnippet, type Component } from "svelte";
 
 	let {
@@ -8,7 +8,7 @@
 		slots,
 	}: { name: string; props: Record<string, unknown>; slots: Record<string, string> } = $props();
 
-	const Piece = $derived((Kit as unknown as Record<string, Component | undefined>)[name]);
+	const Piece = $derived(svelteBlocks[name] as Component<Record<string, unknown>> | undefined);
 	const snippets = $derived(
 		Object.fromEntries(
 			Object.entries(slots).map(([slot, html]) => [

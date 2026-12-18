@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Rail } from "@hmziqrs/brand-svelte";
+	import Rail from "@hmziqrs/brand-svelte/components/rail.svelte";
 
 	const items = [
 		{ id: "scrollspy-svelte-one", label: "One" },

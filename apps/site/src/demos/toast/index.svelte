@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Toaster, notify } from "@hmziqrs/brand-svelte";
+	import Toaster from "@hmziqrs/brand-svelte/blocks/app/actions/toaster.svelte";
+	import { notify } from "@hmziqrs/brand-svelte/blocks/app/actions/notify.js";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 
 	const deleteFile = () =>

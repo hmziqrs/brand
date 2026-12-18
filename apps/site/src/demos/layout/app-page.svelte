@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AppPage } from "@hmziqrs/brand-svelte";
+	import AppPage from "@hmziqrs/brand-svelte/blocks/app/shell/app-page.svelte";
 </script>
 
 <AppPage width="narrow">

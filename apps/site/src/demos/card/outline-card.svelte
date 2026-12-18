@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { OutlineCard } from "@hmziqrs/brand-svelte";
+	import OutlineCard from "@hmziqrs/brand-svelte/blocks/site/outline-card.svelte";
 </script>
 
 <div class="grid gap-4 sm:grid-cols-2">

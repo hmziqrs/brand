@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Book } from "@hmziqrs/brand-svelte";
+	import Book from "@hmziqrs/brand-svelte/components/book.svelte";
 </script>
 
 <div class="grid min-w-0 grid-cols-1 gap-8 sm:grid-cols-3">

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PictureCard } from "@hmziqrs/brand-svelte";
+	import PictureCard from "@hmziqrs/brand-svelte/components/picture-card.svelte";
 </script>
 
 <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2">

@@ -60,7 +60,7 @@ export default defineConfig({
   },
   ssr: {
     external: ["@resvg/resvg-js"],
-    noExternal: ["bits-ui", "svelte-sonner", "mode-watcher", "@hmziqrs/brand-core"],
+    noExternal: ["bits-ui", "svelte-sonner", "@hmziqrs/brand-core"],
   },
   plugins: [
     tailwindcss(),

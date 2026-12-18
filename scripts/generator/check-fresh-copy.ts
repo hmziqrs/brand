@@ -14,17 +14,15 @@ const parsed = parseArgs({
   allowPositionals: true,
   options: {
     keep: { type: "boolean", default: false },
-    static: { type: "boolean", default: false },
     core: { type: "string" },
   },
 });
 const kind = parsed.positionals[0];
 if (kind !== "svelte" && kind !== "astro") {
-  console.error("Usage: bun run check:fresh-copy <svelte|astro> [--keep] [--static] [--core <spec>]");
+  console.error("Usage: bun run check:fresh-copy <svelte|astro> [--keep] [--core <spec>]");
   process.exit(1);
 }
 const keep = parsed.values.keep;
-const isStatic = true;
 
 console.log("== Building the registries");
 run("bun", [join(root, "scripts/generator/build-registries.ts")], root);
@@ -60,7 +58,6 @@ try {
       "--keep-failed",
       "--url",
       "https://fresh-copy.test",
-      ...(isStatic ? ["--static"] : []),
     ],
     root,
   );
@@ -73,7 +70,7 @@ try {
     console.log("== Type-checking the copy (bun run check)");
     run("bun", ["run", "check"], dest);
   }
-  if (isStatic) checkLocales(join(dest, kind === "astro" ? "dist" : "build"));
+  checkLocales(join(dest, kind === "astro" ? "dist" : "build"));
   checkGeneratedCopy(dest, kind);
   console.log(`\ncheck:fresh-copy ${kind}: PASS`);
   console.log(

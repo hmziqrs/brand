@@ -5,18 +5,49 @@ import { docsUrl, pieceNamed, primitiveOf, registry, type Family, type Piece, ty
 export const findUsage = `Usage: hmziq-brand find <need> [options]
 
 Finds the primitive and driver for a UI need in the bundled registry. Matches
-component and family names, replaced names, recipe and driver text, visuals
-and jobs. Prints the top 3 matches, each with its recipe, imports and docs URL.
+curated keywords, component and family names, replaced names, recipes, drivers,
+visuals and jobs. Prints the top 3 matches, each with its recipe, imports and docs URL.
 
 Options:
+  --compact    print one compact line per match
+  --list       print one-line inventory rows (up to 10)
   --json       print the matches as a JSON array
   -h, --help   show this
 
 Exit 1 when nothing matches.`;
 
-const stopWords = new Set(["a", "an", "and", "for", "i", "in", "my", "need", "of", "the", "to", "want", "with"]);
-const minimumScore = 2;
-const resultLimit = 3;
+const stopWords = new Set([
+  "a",
+  "an",
+  "and",
+  "build",
+  "component",
+  "create",
+  "element",
+  "for",
+  "get",
+  "how",
+  "i",
+  "in",
+  "like",
+  "make",
+  "my",
+  "need",
+  "of",
+  "page",
+  "screen",
+  "section",
+  "the",
+  "to",
+  "ui",
+  "view",
+  "want",
+  "with",
+]);
+const forbiddenStock = new Set(["Badge", "Tabs", "Alert", "Empty", "Sonner"]);
+const minimumScore = 3;
+const defaultLimit = 3;
+const listLimit = 10;
 
 type Entry = {
   label: string;
@@ -38,7 +69,15 @@ type Match = {
   score: number;
 };
 
-function words(text: string): string[] {
+function stem(word: string): string {
+  if (word.length <= 3) return word;
+  if (word.endsWith("ies") && word.length > 4) return `${word.slice(0, -3)}y`;
+  if (word.endsWith("es") && /(?:s|x|z|ch|sh)es$/.test(word)) return word.slice(0, -2);
+  if (word.endsWith("s") && !word.endsWith("ss")) return word.slice(0, -1);
+  return word;
+}
+
+function rawWords(text: string): string[] {
   return text
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .toLowerCase()
@@ -46,16 +85,41 @@ function words(text: string): string[] {
     .filter((word) => word !== "");
 }
 
+function words(text: string): string[] {
+  const split = rawWords(text);
+  const out = new Set<string>();
+  for (const word of split) {
+    out.add(word);
+    out.add(stem(word));
+  }
+  const joined = text.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  if (joined !== "" && split.length > 1) {
+    out.add(joined);
+    out.add(stem(joined));
+  }
+  for (let i = 0; i + 1 < split.length; i++) {
+    const pair = `${split[i]}${split[i + 1]}`;
+    out.add(pair);
+    out.add(stem(pair));
+  }
+  return [...out];
+}
+
 function queryWords(need: string): string[] {
-  const all = words(need);
+  const all = rawWords(need);
   return all.filter((word) => !stopWords.has(word));
 }
 
+function normalizedPhrase(text: string): string {
+  return rawWords(text).join(" ");
+}
+
 function tokenScore(query: string, fieldWords: readonly string[], weight: number): number {
+  const stemmedQuery = stem(query);
   let best = 0;
   for (const word of fieldWords) {
-    if (word === query) return weight;
-    if (query.length >= 3 && word.startsWith(query)) best = weight / 2;
+    if (word === query || word === stemmedQuery) return weight;
+    if (query.length >= 3 && (word.startsWith(query) || word.startsWith(stemmedQuery))) best = weight / 2;
   }
   return best;
 }
@@ -65,8 +129,41 @@ function textScore(query: readonly string[], text: string | null | undefined, we
   const fieldWords = words(text);
   let score = 0;
   for (const word of query) score += tokenScore(word, fieldWords, weight);
-  if (query.length > 1 && ` ${fieldWords.join(" ")} `.includes(` ${query.join(" ")} `)) score += weight * 2;
+  const phrase = ` ${rawWords(text).join(" ")} `;
+  if (query.length > 1 && phrase.includes(` ${query.join(" ")} `)) score += weight * 2;
   return score;
+}
+
+function keywordsScore(rawNeed: string, query: readonly string[], keywords: readonly string[] | undefined): number {
+  if (keywords === undefined || keywords.length === 0) return 0;
+  const needNorm = normalizedPhrase(rawNeed);
+  const needQuery = query.join(" ");
+  let best = 0;
+  for (const term of keywords) {
+    const termNorm = normalizedPhrase(term);
+    if (termNorm === "") continue;
+    if (termNorm === needNorm || termNorm === needQuery) return 24;
+    if (needNorm.includes(termNorm) && termNorm.includes(" ")) {
+      best = Math.max(best, 20);
+      continue;
+    }
+    const termTokens = queryWords(term);
+    if (termTokens.length <= 1) {
+      best = Math.max(best, textScore(query, term, 8));
+      continue;
+    }
+    const matched = termTokens.filter(
+      (token) =>
+        tokenScore(
+          token,
+          query.flatMap((w) => [w, stem(w)]),
+          1,
+        ) > 0,
+    ).length;
+    if (matched === termTokens.length) best = Math.max(best, 18);
+    else if (matched >= 2) best = Math.max(best, matched * 6);
+  }
+  return best;
 }
 
 function driverFor(family: Family, piece: Piece): string | null {
@@ -95,7 +192,16 @@ function bestRecipe(query: readonly string[], recipes: readonly Recipe[]): { com
   return best;
 }
 
-function familyEntries(query: readonly string[], family: Family): Entry[] {
+function roleBonus(piece: Piece | null): number {
+  if (piece === null) return 0;
+  if (piece.job === "app/table-part" || piece.job === "app/row-selection") return -1;
+  if (piece.role === "primitive") return 3;
+  if (piece.role === "recipe") return 2;
+  if (piece.role === "block") return 1;
+  return 0;
+}
+
+function familyEntries(rawNeed: string, query: readonly string[], family: Family): Entry[] {
   const primitive = primitiveOf(family) ?? null;
   const mapping = new Map<string | null, string[]>();
   for (const name of family.replaces) {
@@ -114,7 +220,13 @@ function familyEntries(query: readonly string[], family: Family): Entry[] {
     );
     const recipe = bestRecipe(query, driverRecipes);
     const use = driver === null ? undefined : family.drivers[driver];
-    const score =
+    const label = driver === null ? family.primitive : `${family.primitive} driver=${driver}`;
+    const kw = [
+      ...(registry.keywords?.[label] ?? []),
+      ...(driver === null ? (registry.keywords?.[family.primitive] ?? []) : []),
+    ];
+    const baseScore =
+      keywordsScore(rawNeed, query, kw) +
       textScore(query, [family.family, family.primitive, driver ?? ""].join(" "), 10) +
       Math.max(0, ...replaces.map((name) => textScore(query, name, 12))) +
       textScore(query, use?.slot, 6) +
@@ -123,33 +235,46 @@ function familyEntries(query: readonly string[], family: Family): Entry[] {
       textScore(query, primitive?.job, 2) +
       recipe.score;
     return {
-      label: driver === null ? family.primitive : `${family.primitive} driver=${driver}`,
+      label,
       primitive,
       replaces,
       driver,
       recipe: recipe.compose,
-      score,
+      score: baseScore > 0 ? baseScore + 3 : 0,
     };
   });
 }
 
-function pieceEntries(query: readonly string[]): Entry[] {
+function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
   const replaced = new Set(registry.families.flatMap((family) => family.replaces.map((name) => name.toLowerCase())));
+  const familyPrimitives = new Set(registry.families.map((family) => family.primitive.toLowerCase()));
   return registry.pieces
-    .filter((piece) => !piece.family && piece.role !== "internal" && !replaced.has(piece.name.toLowerCase()))
-    .map((piece) => ({
-      label: piece.name,
-      primitive: piece,
-      replaces: [],
-      driver: null,
-      recipe: null,
-      score:
+    .filter((piece) => {
+      if (piece.role === "internal" || piece.role === "deprecated") return false;
+      if (forbiddenStock.has(piece.name)) return false;
+      if (replaced.has(piece.name.toLowerCase())) return false;
+      if (familyPrimitives.has(piece.name.toLowerCase())) return false;
+      if (piece.svelte?.import === null && piece.astro?.import === null) return false;
+      return true;
+    })
+    .map((piece) => {
+      const kw = piece.keywords ?? registry.keywords?.[piece.name];
+      const baseScore =
+        keywordsScore(rawNeed, query, kw) +
         textScore(query, piece.name, 10) +
         textScore(query, piece.visual, 1) +
         textScore(query, piece.job, 2) +
         textScore(query, piece.composes.join(" "), 1) +
-        textScore(query, piece.replacedBy, 3),
-    }));
+        textScore(query, piece.replacedBy, 3);
+      return {
+        label: piece.name,
+        primitive: piece,
+        replaces: [],
+        driver: null,
+        recipe: null,
+        score: baseScore > 0 ? baseScore + roleBonus(piece) : 0,
+      };
+    });
 }
 
 function toMatch(entry: Entry): Match {
@@ -166,13 +291,20 @@ function toMatch(entry: Entry): Match {
   };
 }
 
-export function findMatches(need: string): Match[] {
+export function findMatches(need: string, limit = defaultLimit): Match[] {
   const query = queryWords(need);
   if (query.length === 0) return [];
-  return [...registry.families.flatMap((family) => familyEntries(query, family)), ...pieceEntries(query)]
+  const ranked = [
+    ...registry.families.flatMap((family) => familyEntries(need, query, family)),
+    ...pieceEntries(need, query),
+  ]
     .filter((entry) => entry.score >= minimumScore)
-    .sort((a, b) => b.score - a.score || a.label.localeCompare(b.label))
-    .slice(0, resultLimit)
+    .sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
+  const top = ranked[0]?.score ?? 0;
+  const floor = top >= 12 ? Math.max(4, Math.floor(top * 0.35)) : minimumScore;
+  return ranked
+    .filter((entry) => entry.score >= floor)
+    .slice(0, limit)
     .map(toMatch);
 }
 
@@ -184,6 +316,21 @@ function format(match: Match, rank: number): string[] {
   if (match.astro !== null) lines.push(`   astro:  ${match.astro}`);
   if (match.docs !== null) lines.push(`   docs:   ${match.docs}`);
   return lines;
+}
+
+function formatCompact(match: Match, rank: number): string {
+  const parts = [`${rank}. ${match.title}`];
+  if (match.recipe !== null) parts.push(`recipe: ${match.recipe}`);
+  if (match.svelte !== null) parts.push(`svelte: ${match.svelte}`);
+  if (match.astro !== null) parts.push(`astro: ${match.astro}`);
+  if (match.docs !== null) parts.push(match.docs.replace(/^https:\/\/brand\.hmziq\.rs/, ""));
+  return parts.join(" | ");
+}
+
+function formatListRow(match: Match): string {
+  const path = match.docs?.replace(/^https:\/\/brand\.hmziq\.rs/, "") ?? "";
+  const target = match.svelte ?? match.astro ?? "";
+  return [match.title, target, path].filter(Boolean).join("  ");
 }
 
 export const find: Command = {
@@ -202,6 +349,8 @@ function parse(argv: string[]) {
     options: {
       help: { type: "boolean", short: "h", default: false },
       json: { type: "boolean", default: false },
+      compact: { type: "boolean", default: false },
+      list: { type: "boolean", default: false },
     },
   });
 }
@@ -223,7 +372,7 @@ function execute(argv: string[]): number {
     console.error(`find needs a need, for example: hmziq-brand find "toc"\n\n${findUsage}`);
     return 2;
   }
-  const matches = findMatches(need);
+  const matches = findMatches(need, values.list ? listLimit : defaultLimit);
   if (values.json) {
     console.log(JSON.stringify(matches, null, 2));
     return matches.length > 0 ? 0 : 1;
@@ -231,6 +380,14 @@ function execute(argv: string[]): number {
   if (matches.length === 0) {
     console.log(`No match for "${need}". Run hmziq-brand families to see the families.`);
     return 1;
+  }
+  if (values.list) {
+    console.log(matches.map(formatListRow).join("\n"));
+    return 0;
+  }
+  if (values.compact) {
+    console.log(matches.map((match, index) => formatCompact(match, index + 1)).join("\n"));
+    return 0;
   }
   console.log(matches.flatMap((match, index) => format(match, index + 1)).join("\n"));
   return 0;

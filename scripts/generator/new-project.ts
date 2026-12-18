@@ -15,7 +15,7 @@ import { readJson, REGISTRY_BASE } from "../registry-lib.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const USAGE =
-  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--static] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--no-install] [--keep-failed]';
+  'Usage: bun run new-project <svelte|astro> <folder> [--name "My site"] [--symbol Ms] [--url https://example.org] [--domain example.org] [--worker my-site] [--redirects-file <path>] [--local] [--registry <base-url>] [--core <version-or-tarball>] [--no-install] [--keep-failed]';
 
 type PkgJson = {
   name: string;
@@ -45,7 +45,6 @@ const { values: flags, positionals } = (() => {
         domain: { type: "string" },
         worker: { type: "string" },
         "redirects-file": { type: "string" },
-        static: { type: "boolean", default: false },
         local: { type: "boolean", default: false },
         registry: { type: "string" },
         core: { type: "string" },

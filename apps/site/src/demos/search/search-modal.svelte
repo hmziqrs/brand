@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SearchModal } from "@hmziqrs/brand-svelte";
+	import SearchModal from "@hmziqrs/brand-svelte/components/search-modal.svelte";
 
 	const results = [
 	  { id: "search-box", title: "SearchBox", excerpt: "Search input with a leading magnifier icon", kind: "Component", href: "/docs/components/search/#search-box" },

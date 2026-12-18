@@ -1,4 +1,4 @@
-import bundled from "../../../brand-roster/registry.json";
+import bundled from "../../../brand-roster/cli-registry.json";
 
 export type Driver = { aria?: string; slot?: string; use?: string };
 export type Recipe = { need: string; compose: string };
@@ -11,7 +11,7 @@ export type Family = {
   replaces: string[];
   replacedBy?: Partial<Record<string, string>>;
 };
-export type Link = { import: string | null; file: string | null };
+export type Link = { import: string | null; file?: string | null };
 export type Piece = {
   name: string;
   role: string | null;
@@ -23,9 +23,16 @@ export type Piece = {
   astro: Link | null;
   composes: string[];
   replacedBy: string | null;
+  keywords?: readonly string[];
 };
 export type Page = { slug: string; title: string; href: string; md: string };
-export type Registry = { version: string; families: Family[]; pieces: Piece[]; pages: Page[] };
+export type Registry = {
+  version: string;
+  families: Family[];
+  keywords?: Readonly<Record<string, readonly string[]>>;
+  pieces: Piece[];
+  pages: Page[];
+};
 
 export const registry: Registry = bundled;
 

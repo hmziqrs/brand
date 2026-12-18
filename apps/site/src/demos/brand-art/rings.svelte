@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Rings } from "@hmziqrs/brand-svelte";
+	import Rings from "@hmziqrs/brand-svelte/components/rings.svelte";
 </script>
 
 <div class="mx-auto w-full max-w-lg">
