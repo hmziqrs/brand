@@ -11,7 +11,7 @@ import { getLocale } from "$paraglide/runtime.js";
 import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import ProductHero from "#brand/blocks/sections/product-hero.astro";
-import MaterialWash from "#brand/components/material-wash.astro";
+import ShaderMaterial from "#brand/components/shader-material.astro";
 import DragWindow from "#brand/components/drag-window.astro";
 import Container from "#brand/blocks/site/container.astro";
 import BigNumbers from "#brand/blocks/site/big-numbers.astro";
@@ -35,7 +35,7 @@ const inWords = labels?.in ?? ((kind: string) => brandkit_kit_changelog_in({ kin
 <div {...rest} data-slot="release-desk" data-releases data-spots data-keep={open} class={cn("pb-24 md:pb-32", className)}>
   <ProductHero title={title} accent={accent} lede={lede}>
     {latestLine && latest && <p slot="note" data-slot="release-latest" class={recipes.type.small}>{latestText} <span class="font-medium text-foreground">v{latest.v}</span> · <bdi><time datetime={dateTime(latest.date)}>{formatDate(latest.date, locale)}</time></bdi></p>}
-    <MaterialWash slot="stage" preset={preset} />
+    <ShaderMaterial wash slot="stage" preset={preset} />
     <DragWindow slot="visual" title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ms-auto lg:max-w-[40rem]">
       <slot />
     </DragWindow>

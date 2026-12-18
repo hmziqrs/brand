@@ -243,3 +243,124 @@ export function ringMoves(motion: RingMotion, list: Arc[], seed: string): { move
   applyGray({ moves, css, motion, list, accent, faint, random });
   return { moves, css: css.join("") };
 }
+
+export type RingPlacement = "hero" | "corner" | "band";
+
+export type RingSpec = {
+  list: Arc[];
+  cx: number;
+  cy: number;
+  viewBox: string;
+  width: [line: number, accent: number];
+  dot: number;
+  decorative: boolean;
+  moves: RingMove[];
+  css: string;
+  center?: Record<string, string>;
+};
+
+export type RingSpecInput = {
+  placement?: RingPlacement;
+  seed?: string;
+  quiet?: boolean;
+  motion?: RingPreset | RingMotion;
+  thin?: boolean;
+  tall?: boolean;
+  speed?: number;
+};
+
+function heroRingSpec({
+  seed = "brand",
+  motion = "still",
+  thin = false,
+  tall = false,
+  speed = 1,
+}: RingSpecInput): RingSpec {
+  const random = rng(hash(seed) + 7);
+  const accent = 3 + Math.floor(random() * 3);
+  const list = arcs(random, {
+    cx: 440,
+    cy: 225,
+    radii: Array.from({ length: 11 }, (_, i) => 34 + i * 34),
+    accent,
+    accentGap: 0.52,
+    gap: [0.06, 0.3],
+  });
+  const resolved = typeof motion === "string" ? ringPresets[motion] : motion;
+  const { moves, css } = ringMoves(resolved, list, seed);
+  return {
+    list,
+    cx: 440,
+    cy: 225,
+    viewBox: tall ? "0 -151 520 752" : "0 0 520 440",
+    width: thin ? [1.25, 1.25] : [1.25, 3],
+    dot: thin ? 5 : 7,
+    decorative: false,
+    moves,
+    css,
+    center: { "--cx": "440px", "--cy": tall ? "376px" : "225px", "--ring-speed": `${speed}` },
+  };
+}
+
+function cornerRingSpec(seed = "brand", quiet = false): RingSpec {
+  const random = rng(hash(seed) + (quiet ? 29 : 23));
+  const list = quiet
+    ? arcs(random, {
+        cx: 100,
+        cy: 0,
+        radii: Array.from({ length: 8 }, (_, i) => 12 + i * 12),
+        accent: 2 + (hash(seed) % 3),
+        accentGap: 0.5,
+        gap: [0.1, 0.3],
+      }).map((a) => ({ ...a, end: undefined }))
+    : arcs(random, {
+        cx: 100,
+        cy: 0,
+        radii: Array.from({ length: 9 }, (_, i) => 11 + i * 11),
+        accent: 3 + (hash(seed) % 3),
+        accentGap: 0.5,
+        gap: [0.1, 0.3],
+      });
+  return {
+    list,
+    cx: 100,
+    cy: 0,
+    viewBox: "0 0 100 100",
+    width: quiet ? [0.5, 0.75] : [0.5, 1],
+    dot: 1.8,
+    decorative: true,
+    moves: [],
+    css: "",
+  };
+}
+
+function bandRingSpec(): RingSpec {
+  const list: Arc[] = Array.from({ length: 8 }, (_, i) => {
+    const r = 60 + i * 44;
+    const c = 2 * Math.PI * r;
+    const gap = c * (i === 3 ? 0.6 : 0.2);
+    return {
+      r,
+      dash: `${f2(c - gap)} ${f2(gap)}`,
+      rotate: 150 + i * 23,
+      accent: i === 3,
+    };
+  });
+  return {
+    list,
+    cx: 400,
+    cy: 200,
+    viewBox: "0 0 400 400",
+    width: [1.25, 3],
+    dot: 0,
+    decorative: true,
+    moves: [],
+    css: "",
+  };
+}
+
+export function ringSpec(input: RingSpecInput): RingSpec {
+  if (input.placement === "corner") return cornerRingSpec(input.seed, input.quiet);
+  if (input.placement === "band") return bandRingSpec();
+  return heroRingSpec(input);
+}

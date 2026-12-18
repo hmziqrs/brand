@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { brandSite } from "$brand/site.js";
 	import Rings from "$brand/components/rings.svelte";
+	import { type } from "@hmziqrs/brand-core/recipes";
 	import HeroShell from "./hero-shell.svelte";
-	import HeroTitle from "./hero-title.svelte";
 	import HeroLede from "./hero-lede.svelte";
 	import HeroActions from "./hero-actions.svelte";
 	import HeroNotes from "./hero-notes.svelte";
@@ -40,7 +40,7 @@
 </script>
 
 {#snippet headingBlock()}
-	<HeroTitle size={wide ? "compact" : "default"}>{#if parts}{parts.lead}{#if parts.hit}<span class="text-brand-display">{parts.hit}</span>{/if}{parts.tail}{:else if typeof title !== "string" && title}{@render title()}{/if}</HeroTitle>
+	<h1 class={wide ? type.title : type.display}>{#if parts}{parts.lead}{#if parts.hit}<span class="text-brand-display">{parts.hit}</span>{/if}{parts.tail}{:else if typeof title !== "string" && title}{@render title()}{/if}</h1>
 {/snippet}
 {#snippet ledeBlock()}
 	{#if lede}<HeroLede>{#if typeof lede === "string"}{lede}{:else if typeof lede !== "string" && lede}{@render lede()}{/if}</HeroLede>{/if}

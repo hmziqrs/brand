@@ -88,10 +88,6 @@ export type FormActionsProps = {
   form?: string;
 };
 
-export type FormFooterProps = {
-  error?: string;
-};
-
 export type MetricTrendLabels = {
   noChange: string;
   up: string;
@@ -386,6 +382,7 @@ export type SettingsBlockProps = {
 
 export type SettingsFooterProps = {
   tone?: "default" | "destructive";
+  error?: string;
 };
 
 export type SettingsSectionProps = {

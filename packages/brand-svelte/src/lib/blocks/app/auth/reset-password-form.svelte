@@ -16,7 +16,7 @@
 	import { brandkit_auth_password_changed } from "$paraglide/messages/brandkit_auth_password_changed.js";
 	import { brandkit_auth_password_changed_line } from "$paraglide/messages/brandkit_auth_password_changed_line.js";
 	import { brandkit_auth_sign_in } from "$paraglide/messages/brandkit_auth_sign_in.js";
-	import AuthField from "./auth-field.svelte";
+	import FieldRow from "$brand/blocks/app/settings/field-row.svelte";
 	import PasswordInput from "./password-input.svelte";
 	import type { FormResult } from "./types.js";
 	import type { ResetPasswordFormProps } from "@hmziqrs/brand-core/props";
@@ -100,7 +100,7 @@
 		<Button href={links.signIn} class="mt-2">{text.signIn}</Button>
 	{:else}
 		{#snippet defaultFields()}
-			<AuthField label={text.newPassword} for={passwordId} error={passwordError}>
+			<FieldRow label={text.newPassword} for={passwordId} error={passwordError}>
 				<PasswordInput
 					id={passwordId}
 					name="password"
@@ -111,7 +111,7 @@
 					aria-invalid={passwordError ? true : undefined}
 					aria-describedby={passwordError ? `${passwordId}-error` : undefined}
 				/>
-			</AuthField>
+			</FieldRow>
 		{/snippet}
 
 		{#snippet defaultActions()}

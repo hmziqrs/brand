@@ -1,11 +1,10 @@
 ---
 import { Button } from "#brand/starwind/button/index.ts";
-import CheckList from "#brand/blocks/site/check-list.astro";
+import Bullets from "#brand/blocks/site/bullets.astro";
 import HeroNote from "#brand/blocks/site/hero-note.astro";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import PricingCard from "#brand/blocks/site/pricing-card.astro";
 import type { PricingTier } from "#brand/blocks/site/pricing-types.ts";
-import BandArcs from "#brand/components/band-arcs.astro";
 import Question from "#brand/components/question.astro";
 import Questions from "#brand/components/questions.astro";
 import RingGauge from "#brand/components/ring-gauge.astro";
@@ -109,7 +108,7 @@ const brand = page.ground === "brand";
 
 <div class="after" aria-hidden="true" inert>
   <div class:list={["after-page relative flex flex-col overflow-hidden", brand ? "band-brand" : [page.ground, "bg-background text-foreground"]]}>
-    {brand && <BandArcs />}
+    {brand && <Rings placement="band" />}
     {business === "bread" && <Rings seed={page.name} aria-hidden="true" class="absolute top-1/2 end-0 w-[62%] -translate-y-1/2" />}
     <div class="relative flex items-center gap-8 px-12 pt-8 text-base">
       <Wordmark name={page.name} class="me-auto text-section" />
@@ -149,7 +148,7 @@ const brand = page.ground === "brand";
           business === "plumbing" && (
             <div class="flex flex-col gap-8 border-t border-on-brand pt-6">
               <p class="text-figure font-medium tabular-nums">555 0134</p>
-              <CheckList items={["No call-out fee", "Fixed prices", "Open Saturdays"]} class="[&>li]:text-base [&>li]:text-on-brand" />
+              <Bullets filled items={["No call-out fee", "Fixed prices", "Open Saturdays"]} class="[&>li]:text-base [&>li]:text-on-brand" />
             </div>
           )
         }
@@ -160,7 +159,7 @@ const brand = page.ground === "brand";
                 <RingGauge value={3} class="w-20" />
                 <p class="text-section font-medium">Every third week</p>
               </div>
-              <CheckList items={["The same day each time", "April to October", "Clippings taken away"]} class="border-t pt-6 [&>li]:text-base" />
+              <Bullets filled items={["The same day each time", "April to October", "Clippings taken away"]} class="border-t pt-6 [&>li]:text-base" />
             </OutlineCard>
           )
         }

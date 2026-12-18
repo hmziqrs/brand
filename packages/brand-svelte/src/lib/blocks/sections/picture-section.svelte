@@ -3,7 +3,7 @@
 	import type { Snippet } from "svelte";
 	import type { PictureSectionProps } from "@hmziqrs/brand-core/props";
 	import PictureGrid from "$brand/components/picture-grid.svelte";
-	import SectionBlock from "$brand/blocks/site/section-block.svelte";
+	import Section from "$brand/blocks/site/section.svelte";
 	import SectionHead from "./section-head.svelte";
 
 	let {
@@ -25,8 +25,8 @@
 const headId = `${uid}-title`;
 </script>
 
-<SectionBlock {...rest} data-slot="picture-section" aria-labelledby={headId} class={className}>
+<Section {...rest} pad="section" data-slot="picture-section" aria-labelledby={headId} class={className}>
 	{#snippet head()}<SectionHead id={headId} {title} {accent} {lede} aside={actions} />{/snippet}
 	<PictureGrid {items} {href} {filter} />
 	{@render children?.()}
-</SectionBlock>
+</Section>

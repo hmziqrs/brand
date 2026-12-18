@@ -6,7 +6,7 @@
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import OutlineCard from "$brand/blocks/site/outline-card.svelte";
 	import PagerLink from "$brand/components/pager-link.svelte";
-	import CornerRings from "$brand/components/corner-rings.svelte";
+	import Rings from "$brand/components/rings.svelte";
 	import PostMeta from "./post-meta.svelte";
 	import type { PostCardProps } from "@hmziqrs/brand-core/props";
 
@@ -28,7 +28,7 @@
 
 <article {...rest} data-slot="post-card" data-post data-topic={post.topic} data-search={`${post.title} ${post.summary ?? ""}`.toLowerCase()} class={cn("min-w-0", featured && "mb-6", className)}>
 	<OutlineCard class={cn("group", featured && "p-6 sm:p-12")}>
-		{#if featured}<CornerRings seed={post.title} color={topicTone ? `var(--${topicTone})` : undefined} quiet class="w-[38%] [&_circle]:[stroke-width:0.5]" />{/if}
+		{#if featured}<Rings placement="corner" seed={post.title} color={topicTone ? `var(--${topicTone})` : undefined} quiet class="w-[38%] [&_circle]:[stroke-width:0.5]" />{/if}
 		<PostMeta post={post} {tone} link={false} />
 		<svelte:element this={as} class={`relative [overflow-wrap:anywhere] text-foreground decoration-brand-ink underline-offset-4 group-hover:underline ${featured ? `max-w-xl ${type.section}` : type.item}`}>{post.title}</svelte:element>
 		{#if post.summary}

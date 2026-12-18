@@ -11,7 +11,7 @@ import Wordmark from "./wordmark.astro";
 import Glass from "./glass.astro";
 import NavBarMenu, { type MenuItem } from "./nav-bar-menu.astro";
 import NavBarActions from "./nav-bar-actions.astro";
-import Announcement from "./announcement.astro";
+import Banner from "./banner.astro";
 import { brandkit_common_more } from "$paraglide/messages/brandkit_common_more.js";
 
 export type { NavChild };
@@ -70,7 +70,7 @@ const hasMenu = Astro.slots.has("menu");
 const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control text-lg", focusRing);
 ---
 
-{announcement && <Announcement announcement={announcement} storageKey={announcementKey} labels={labels?.closeAnnouncement ? { dismiss: labels.closeAnnouncement } : undefined} />}
+{announcement && <Banner announcement={announcement} storageKey={announcementKey} labels={labels?.closeAnnouncement ? { dismiss: labels.closeAnnouncement } : undefined} />}
 {
   variant === "floating" ? (
     <div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("@container relative z-40 pt-4", sticky && "sticky top-0", className)} {...rest}>

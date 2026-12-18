@@ -31,7 +31,6 @@ import FooterShell from "@hmziqrs/brand-svelte/components/footer-shell.svelte";
 import FooterSocials from "@hmziqrs/brand-svelte/components/footer-socials.svelte";
 import ForgotPasswordForm from "@hmziqrs/brand-svelte/blocks/app/auth/forgot-password-form.svelte";
 import FormActions from "@hmziqrs/brand-svelte/blocks/app/settings/form-actions.svelte";
-import FormFooter from "@hmziqrs/brand-svelte/blocks/app/settings/form-footer.svelte";
 import GlassBand from "@hmziqrs/brand-svelte/blocks/sections/glass-band.svelte";
 import Hero from "@hmziqrs/brand-svelte/blocks/site/hero.svelte";
 import HeroActions from "@hmziqrs/brand-svelte/blocks/site/hero-actions.svelte";
@@ -124,7 +123,6 @@ export const svelteBlocks: Record<string, unknown> = {
   FooterSocials,
   ForgotPasswordForm,
   FormActions,
-  FormFooter,
   GlassBand,
   Hero,
   HeroActions,

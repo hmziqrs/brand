@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Notice from "$brand/components/notice.svelte";
 	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -6,6 +7,7 @@
 
 	let {
 		tone = "default",
+		error,
 		status,
 		actions,
 		children,
@@ -29,6 +31,11 @@
 	)}
 	{...rest}
 >
+	{#if error}
+		<div class="mb-4">
+			<Notice tone="destructive" title={error} />
+		</div>
+	{/if}
 	{@render children?.()}
 	{#if status || actions}
 		<div class={cn("flex flex-col gap-3 sm:flex-row sm:items-center", status ? "sm:justify-between" : "sm:justify-end")}>

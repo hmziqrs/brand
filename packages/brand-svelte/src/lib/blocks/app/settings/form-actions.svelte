@@ -6,7 +6,7 @@
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Marker from "$brand/components/marker.svelte";
 	import { Button } from "$brand/ui/button/index.js";
-	import FormFooter from "./form-footer.svelte";
+	import SettingsFooter from "./settings-footer.svelte";
 	import type { FormActionsProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -83,7 +83,7 @@
 	</Button>
 {/snippet}
 
-<FormFooter
+<SettingsFooter
 	data-slot="form-actions"
 	class={className}
 	{error}

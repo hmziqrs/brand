@@ -21,7 +21,7 @@
 	import { brandkit_auth_password_rules } from "$paraglide/messages/brandkit_auth_password_rules.js";
 	import { segments } from "$brand/i18n/segments.js";
 	import AuthDivider from "./auth-divider.svelte";
-	import AuthField from "./auth-field.svelte";
+	import FieldRow from "$brand/blocks/app/settings/field-row.svelte";
 	import { authFieldClass } from "./field-class.js";
 	import PasswordInput from "./password-input.svelte";
 	import ProviderButtons from "./provider-buttons.svelte";
@@ -113,7 +113,7 @@
 	{/if}
 
 	{#snippet defaultFields()}
-		<AuthField label={text.name} for={nameId} error={nameError}>
+		<FieldRow label={text.name} for={nameId} error={nameError}>
 			<Input
 				class={authFieldClass}
 				id={nameId}
@@ -125,9 +125,9 @@
 				aria-invalid={nameError ? true : undefined}
 				aria-describedby={nameError ? `${nameId}-error` : undefined}
 			/>
-		</AuthField>
+		</FieldRow>
 
-		<AuthField label={text.email} for={emailId} error={emailError}>
+		<FieldRow label={text.email} for={emailId} error={emailError}>
 			<Input
 				class={authFieldClass}
 				id={emailId}
@@ -140,9 +140,9 @@
 				aria-invalid={emailError ? true : undefined}
 				aria-describedby={emailError ? `${emailId}-error` : undefined}
 			/>
-		</AuthField>
+		</FieldRow>
 
-		<AuthField label={text.password} for={passwordId} error={passwordError}>
+		<FieldRow label={text.password} for={passwordId} error={passwordError}>
 			<PasswordInput
 				id={passwordId}
 				name="password"
@@ -153,7 +153,7 @@
 				aria-invalid={passwordError ? true : undefined}
 				aria-describedby={passwordDescribedBy}
 			/>
-		</AuthField>
+		</FieldRow>
 
 		{#if passwordRules.length > 0}
 			<ul id={rulesId} class="flex flex-col gap-2" aria-label={text.passwordRulesLabel}>

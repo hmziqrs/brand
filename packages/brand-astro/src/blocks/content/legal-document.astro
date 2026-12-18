@@ -15,7 +15,7 @@ import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SummaryBox from "#brand/blocks/site/summary-box.astro";
+import Notice from "#brand/components/notice.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import CtaPanel from "#brand/blocks/content/cta-panel.astro";
@@ -53,7 +53,7 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
       <PostContents items={contents} variant="inline" numbered label={contentsLabel} />
     </Fragment>
     <div class="flex min-w-0 flex-col gap-12">
-      {doc.lede && <SummaryBox label={summaryLabel}>{doc.lede}</SummaryBox>}
+      {doc.lede && <Notice title={summaryLabel}>{doc.lede}</Notice>}
       {
         doc.preamble && doc.preamble.length > 0 && (
           <Prose size="page" data-slot="legal-document-preamble">

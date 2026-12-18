@@ -4,7 +4,7 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$brand/brand-utils.js";
 	import type { SectionProps } from "@hmziqrs/brand-core/props";
-	import BandArcs from "$brand/components/band-arcs.svelte";
+	import Rings from "$brand/components/rings.svelte";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
 	import Container from "./container.svelte";
 
@@ -17,10 +17,12 @@
 		layout = "split",
 		more,
 		rule = false,
+		pad = "none",
 		id,
 		"aria-labelledby": labelledBy,
 		"data-slot": slot = "section",
 		aside,
+		head,
 		class: className,
 		children,
 		...rest
@@ -29,12 +31,13 @@
 		"aria-labelledby"?: string | null;
 		"data-slot"?: string;
 		aside?: Snippet;
+		head?: Snippet;
 		class?: string;
 		children?: Snippet;
 	} & Omit<HTMLAttributes<HTMLElement>, keyof SectionProps | "class" | "id" | "aria-labelledby" | "data-slot"> = $props();
 
 	const headId = $derived(title ? (id ? `${id}-title` : slug(title)) : undefined);
-	const labelled = $derived(labelledBy ?? headId);
+	const labelled = $derived(labelledBy ?? (head ? undefined : headId));
 	const brandBand = $derived(band === "brand" || band === "orange");
 </script>
 
@@ -43,13 +46,20 @@
 	data-band={band}
 	{id}
 	aria-labelledby={labelled}
-	class={cn(brandBand && "band-brand relative overflow-hidden py-16 md:py-24", band === "gray" && "band-gray py-16 md:py-24", className)}
+	class={cn(
+		brandBand && "band-brand relative overflow-hidden py-16 md:py-24",
+		band === "gray" && "band-gray py-16 md:py-24",
+		!band && pad === "section" && "py-24 sm:py-32",
+		className,
+	)}
 	{...rest}
 >
-	{#if brandBand}<BandArcs />{/if}
+	{#if brandBand}<Rings placement="band" />{/if}
 	<Container size={width === "narrow" ? "narrow" : "wide"} class={cn(brandBand && "relative")}>
 		<div class={cn("flex flex-col gap-12", rule && "border-t pt-12")}>
-			{#if title}
+			{#if head}
+				{@render head()}
+			{:else if title}
 				<SectionHead id={headId} {title} {accent} {lede} {layout} {more} {aside} />
 			{:else if aside}
 				<div class="min-w-0">{@render aside()}</div>

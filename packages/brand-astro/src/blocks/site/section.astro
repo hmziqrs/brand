@@ -3,16 +3,32 @@ import { slug } from "@hmziqrs/brand-core/scroll-spy";
 import { cn } from "#brand/brand-utils.ts";
 import type { SectionProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
-import BandArcs from "#brand/components/band-arcs.astro";
+import Rings from "#brand/components/rings.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import Container from "./container.astro";
 
 type Props = Root<"section", SectionProps>;
 
-const { width = "wide", band, title, accent, lede, layout = "split", more, rule = false, id, class: className, "data-slot": slot = "section", "aria-labelledby": labelledBy, ...rest } = Astro.props as Props & { "data-slot"?: string };
+const {
+  width = "wide",
+  band,
+  title,
+  accent,
+  lede,
+  layout = "split",
+  more,
+  rule = false,
+  pad = "none",
+  id,
+  class: className,
+  "data-slot": slot = "section",
+  "aria-labelledby": labelledBy,
+  ...rest
+} = Astro.props as Props & { "data-slot"?: string };
 
 const headId = title ? (id ? `${id}-title` : slug(title)) : undefined;
-const labelled = labelledBy ?? headId;
+const hasHead = Astro.slots.has("head");
+const labelled = labelledBy ?? (hasHead ? undefined : headId);
 const aside = Astro.slots.has("aside");
 const brandBand = band === "brand" || band === "orange";
 ---
@@ -25,15 +41,18 @@ const brandBand = band === "brand" || band === "orange";
   class={cn(
     brandBand && "band-brand relative overflow-hidden py-16 md:py-24",
     band === "gray" && "band-gray py-16 md:py-24",
+    !band && pad === "section" && "py-24 sm:py-32",
     className,
   )}
   {...rest}
 >
-  {brandBand && <BandArcs />}
+  {brandBand && <Rings placement="band" />}
   <Container size={width === "narrow" ? "narrow" : "wide"} class={cn(brandBand && "relative")}>
     <div class={cn("flex flex-col gap-12", rule && "border-t pt-12")}>
       {
-        title ? (
+        hasHead ? (
+          <slot name="head" />
+        ) : title ? (
           <SectionHead id={headId} title={title} accent={accent} lede={lede} layout={layout} more={more}>
             {aside && <slot name="aside" slot="aside" />}
           </SectionHead>

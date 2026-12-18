@@ -8,9 +8,9 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/brand-utils.js";
-	import SectionBlock from "$brand/blocks/site/section-block.svelte";
+	import Section from "$brand/blocks/site/section.svelte";
 	import AppMock from "$brand/components/app-mock.svelte";
-	import CornerRings from "$brand/components/corner-rings.svelte";
+	import Rings from "$brand/components/rings.svelte";
 	import SurfaceTile from "$brand/components/surface-tile.svelte";
 	import SectionHead from "./section-head.svelte";
 	import type { SurfaceBentoProps } from "@hmziqrs/brand-core/props";
@@ -72,13 +72,13 @@ const fit = { phone: "mx-auto max-w-[220px] rounded-card-inner bg-background", d
 	</SurfaceTile>
 {/snippet}
 
-<SectionBlock {...rest} data-slot="surface-bento" aria-labelledby={headId} class={className}>
+<Section {...rest} pad="section" data-slot="surface-bento" aria-labelledby={headId} class={className}>
 	{#snippet head()}<SectionHead id={headId} {title} {accent} {lede} {size} as="h2" />{/snippet}
 	<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]">
 		{#each surfaces as s, i (i)}{@render tile(s, i, surfaces.length)}{/each}
 		{#if card}
 			<article class={cn("band-brand relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8", cardPlace(surfaces.length))}>
-				<CornerRings seed={card.seed ?? card.title} color="var(--on-brand)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
+				<Rings placement="corner" seed={card.seed ?? card.title} color="var(--on-brand)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
 				{#if card.status}<p class="flex items-center gap-2 text-sm font-medium"><span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>{card.status}</p>{/if}
 				<div class="flex flex-col gap-6">
 					<p class="text-section font-medium">{card.title}</p>
@@ -88,4 +88,4 @@ const fit = { phone: "mx-auto max-w-[220px] rounded-card-inner bg-background", d
 			</article>
 		{/if}
 	</div>
-</SectionBlock>
+</Section>

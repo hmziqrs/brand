@@ -2,11 +2,11 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { siGithub } from 'simple-icons';
 	import { Button } from '$brand/ui/button/index.js';
-	import SectionBlock from '$brand/blocks/site/section-block.svelte';
+	import Section from '$brand/blocks/site/section.svelte';
 	import ProductHero from '$brand/blocks/sections/product-hero.svelte';
 	import CatalogSection from '$brand/blocks/sections/catalog-section.svelte';
 	import StepsSection from '$brand/blocks/sections/steps-section.svelte';
-	import MaterialWash from '$brand/components/material-wash.svelte';
+	import ShaderMaterial from '$brand/components/shader-material.svelte';
 	import StatTile from '$brand/components/stat-tile.svelte';
 	import BrandIcon from '$brand/components/brand-icon.svelte';
 	import TerminalWindow from '$brand/components/terminal-window.svelte';
@@ -35,7 +35,7 @@
 		<Button href={docAware('/docs/installation')} size="lg">{landing.hero.primary}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
 		<Button href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{landing.hero.github}</Button>
 	{/snippet}
-	{#snippet stage()}<MaterialWash preset="white-sweep" />{/snippet}
+	{#snippet stage()}<ShaderMaterial wash preset="white-sweep" />{/snippet}
 	{#snippet visual()}
 		<TerminalWindow title={landing.terminalTitle}>
 			<TerminalBody>
@@ -64,9 +64,9 @@
 	{#snippet demo(i)}<StepDemo {i} />{/snippet}
 </StepsSection>
 
-<SectionBlock title={landing.closing.title} layout="center" pad="none" class="pb-24 sm:pb-32 [&>div]:gap-8">
+<Section title={landing.closing.title} layout="center" class="pb-24 sm:pb-32 [&>div]:gap-8">
 	<div class="flex flex-wrap justify-center gap-3">
 		<Button href={docAware('/docs/installation')} size="lg">{landing.closing.docs}</Button>
 		<Button href={localizeHref('/contact')} size="lg" variant="outline">{landing.closing.contact}</Button>
 	</div>
-</SectionBlock>
+</Section>

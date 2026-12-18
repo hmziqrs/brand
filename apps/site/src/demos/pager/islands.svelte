@@ -1,13 +1,11 @@
 <script lang="ts">
 	import { BitsConfig } from "bits-ui";
 	import type { Component } from "svelte";
-	import BackLinkDemo from "./back-link.svelte";
 	import DocsPagerDemo from "./docs-pager.svelte";
 	import IndexDemo from "./index.svelte";
 	import PagerLinkDemo from "./pager-link.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
-		"back-link": BackLinkDemo,
 		"docs-pager": DocsPagerDemo,
 		"index": IndexDemo,
 		"pager-link": PagerLinkDemo,

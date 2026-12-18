@@ -20,10 +20,7 @@ export type BigNumbersProps = {
 
 export type BulletsProps = {
   items: string[];
-};
-
-export type CheckListProps = {
-  items: string[];
+  filled?: boolean;
 };
 
 export type CvPageLabels = {
@@ -39,10 +36,6 @@ export type CvPageLabels = {
 export type CvPageProps = {
   data: CvData;
   labels?: Partial<CvPageLabels>;
-};
-
-export type HeroTitleProps = {
-  size?: "default" | "compact";
 };
 
 export type OutlineCardProps = {
@@ -63,15 +56,6 @@ export type PricingCompareProps = {
   href?: string;
   id?: string;
   labels?: Partial<PricingCompareLabels>;
-};
-
-export type SummaryBoxLabels = {
-  label: string;
-};
-
-export type SummaryBoxProps = {
-  label?: string;
-  labels?: Partial<SummaryBoxLabels>;
 };
 
 export type ContainerProps = {
@@ -185,21 +169,7 @@ export type SectionProps = {
   layout?: Layout;
   more?: Link;
   rule?: boolean;
-};
-
-export type SectionBlockProps = SectionProps & {
-  pad?: "section" | "none";
-  id?: string | null;
-};
-
-export type BackLinkLabels = {
-  back: string;
-};
-
-export type BackLinkProps = {
-  href: string;
-  label?: string;
-  labels?: Partial<BackLinkLabels>;
+  pad?: "none" | "section";
 };
 
 export type PricingPageProps = {

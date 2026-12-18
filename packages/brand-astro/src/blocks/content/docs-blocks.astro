@@ -2,7 +2,7 @@
 import CodeBlock from "#brand/components/code-block.astro";
 import Notice from "#brand/components/notice.astro";
 import Marker from "#brand/components/marker.astro";
-import CheckList from "#brand/blocks/site/check-list.astro";
+import Bullets from "#brand/blocks/site/bullets.astro";
 import Table from "#brand/starwind/table/index.ts";
 import { cn } from "#brand/brand-utils.ts";
 import type { CodeLanguage } from "#brand/components/code-tokenize.ts";
@@ -92,7 +92,7 @@ const tones: Record<DocsTone, "info" | "success" | "warning" | "destructive"> = 
       return (
         <div data-slot="install-block" class="flex max-w-[52rem] flex-col gap-4">
           <CodeBlock files={b.commands.map(([manager, command]) => ({ label: manager, lang: "bash" as CodeLanguage, code: command }))} />
-          <CheckList items={b.items} />
+          <Bullets filled items={b.items} />
         </div>
       );
     if (b.kind === "quote") return <blockquote data-slot="docs-quote" class="border-s-2 border-primary ps-4" set:html={html(b.html)} />;

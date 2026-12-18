@@ -4,7 +4,7 @@ import type { HTMLAttributes } from "astro/types";
 import "@fontsource/doto/600.css";
 import type { CatalogSectionProps } from "@hmziqrs/brand-core/props";
 import { cn, pageId } from "#brand/brand-utils.ts";
-import SectionBlock from "#brand/blocks/site/section-block.astro";
+import Section from "#brand/blocks/site/section.astro";
 import CatalogCard from "#brand/components/catalog-card.astro";
 import Tag from "#brand/components/tag.astro";
 
@@ -17,7 +17,7 @@ const parts = splitAccent(title, accent);
 const headId = `${id ?? pageId(Astro.locals, "catalog")}-title`;
 ---
 
-<SectionBlock {...rest} id={id} data-slot="catalog-section" aria-labelledby={headId} class={cn("overflow-x-clip", className)}>
+<Section {...rest} pad="section" id={id} data-slot="catalog-section" aria-labelledby={headId} class={cn("overflow-x-clip", className)}>
   <Fragment slot="head">
     <div class="flex flex-col gap-8">
       <h2 id={headId} class="font-sans text-display font-medium text-balance text-foreground">{parts.lead}{parts.hit && <em class="[font-family:Doto,Noto_Sans_Arabic_Variable,ui-monospace,monospace] text-[1.02em] font-semibold text-(--brand-display) not-italic">{parts.hit}</em>}{parts.tail}</h2>
@@ -37,7 +37,7 @@ const headId = `${id ?? pageId(Astro.locals, "catalog")}-title`;
     {items.map((item) => <CatalogCard item={item} picked={picked === item.id} />)}
   </div>
   <slot />
-</SectionBlock>
+</Section>
 
 <script>
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";

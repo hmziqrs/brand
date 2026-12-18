@@ -18,18 +18,22 @@
 		error,
 		status,
 		control,
+		children,
 		class: className,
 		...rest
 	}: FieldRowProps &
 		Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
-			label: Snippet;
+			label: string | Snippet;
 			beside?: Snippet;
 			description?: Snippet;
-			error?: Snippet;
+			error?: string | Snippet;
 			status?: Snippet;
-			control: Snippet<[ControlAttrs]>;
+			control?: Snippet<[ControlAttrs]>;
+			children?: Snippet<[ControlAttrs]>;
 			class?: string;
 		} = $props();
+
+	const renderControl = $derived(control ?? children);
 
 	const uid = $props.id();
 	const controlId = $derived(htmlFor ?? `${uid}-control`);
@@ -46,11 +50,11 @@
 {#snippet labelElement()}
 	{#if beside}
 		<div class="flex items-center justify-between gap-2">
-			<Field.Label for={controlId}>{@render label()}</Field.Label>
+			<Field.Label for={controlId}>{#if typeof label === "string"}{label}{:else}{@render label()}{/if}</Field.Label>
 			{@render beside()}
 		</div>
 	{:else}
-		<Field.Label for={controlId}>{@render label()}</Field.Label>
+		<Field.Label for={controlId}>{#if typeof label === "string"}{label}{:else}{@render label()}{/if}</Field.Label>
 	{/if}
 {/snippet}
 
@@ -62,7 +66,7 @@
 
 {#snippet errorElement()}
 	{#if error}
-		<Field.Error id={errorId}>{@render error()}</Field.Error>
+		<Field.Error id={errorId}>{#if typeof error === "string"}{error}{:else}{@render error()}{/if}</Field.Error>
 	{/if}
 {/snippet}
 
@@ -90,7 +94,7 @@
 			class="min-w-0 max-w-full flex-col items-start sm:max-w-[60%] sm:shrink-0 sm:items-end-safe"
 		>
 			<div class="flex min-w-0 max-w-full flex-wrap items-center gap-2 sm:justify-end *:data-[slot=button]:whitespace-normal">
-				{@render control({ id: controlId, describedBy })}
+				{@render renderControl?.({ id: controlId, describedBy })}
 				{@render statusElement()}
 			</div>
 			{@render errorElement()}
@@ -106,7 +110,7 @@
 	>
 		{@render labelElement()}
 		<div data-slot={controlSlot} class="min-w-0 max-w-full">
-			{@render control({ id: controlId, describedBy })}
+			{@render renderControl?.({ id: controlId, describedBy })}
 		</div>
 		{@render descriptionElement()}
 		{@render errorElement()}

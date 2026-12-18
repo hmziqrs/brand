@@ -8,7 +8,7 @@
 	import { brandkit_kit_newsletter_rss } from "$paraglide/messages/brandkit_kit_newsletter_rss.js";
 	import { brandkit_kit_newsletter_submit } from "$paraglide/messages/brandkit_kit_newsletter_submit.js";
 	import { brandkit_kit_newsletter_title } from "$paraglide/messages/brandkit_kit_newsletter_title.js";
-	import SectionBlock from "$brand/blocks/site/section-block.svelte";
+	import Section from "$brand/blocks/site/section.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import NewsletterForm from "$brand/components/newsletter-form.svelte";
 
@@ -45,7 +45,7 @@
 	const headId = $derived(`${id ?? uid}-title`);
 </script>
 
-<SectionBlock band="brand" {...rest} {id} data-slot="newsletter-band" aria-labelledby={headId} class={className}>
+<Section band="brand" {...rest} {id} data-slot="newsletter-band" aria-labelledby={headId} class={className}>
 	<div class="flex max-w-[46rem] flex-col gap-6">
 		<h2 id={headId} class={type.band}>{title}</h2>
 		{#if lede}<p class={type.lede}>{lede}</p>{/if}
@@ -69,4 +69,4 @@
 			</div>
 		{/if}
 	</div>
-</SectionBlock>
+</Section>

@@ -6,7 +6,6 @@
 	import HeatFieldDemo from "./heat-field.svelte";
 	import IndexDemo from "./index.svelte";
 	import MaterialGridDemo from "./material-grid.svelte";
-	import MaterialWashDemo from "./material-wash.svelte";
 	import RingFieldDemo from "./ring-field.svelte";
 	import SceneStageDemo from "./scene-stage.svelte";
 	import VoxelFieldDemo from "./voxel-field.svelte";
@@ -18,7 +17,6 @@
 		"heat-field": HeatFieldDemo,
 		"index": IndexDemo,
 		"material-grid": MaterialGridDemo,
-		"material-wash": MaterialWashDemo,
 		"ring-field": RingFieldDemo,
 		"scene-stage": SceneStageDemo,
 		"voxel-field": VoxelFieldDemo,

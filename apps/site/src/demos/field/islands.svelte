@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { BitsConfig } from "bits-ui";
 	import type { Component } from "svelte";
-	import AuthFieldDemo from "./auth-field.svelte";
 	import FieldDemo from "./field.svelte";
 	import FieldRowDemo from "./field-row.svelte";
 	import FormDemo from "./form.svelte";
@@ -10,7 +9,6 @@
 	import SettingRowDemo from "./setting-row.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
-		"auth-field": AuthFieldDemo,
 		"field": FieldDemo,
 		"field-row": FieldRowDemo,
 		"form": FormDemo,

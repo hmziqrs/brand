@@ -10,7 +10,6 @@
 	import ResizablePanelGroupDemo from "./resizable-panel-group.svelte";
 	import ScrollAreaDemo from "./scroll-area.svelte";
 	import SectionDemo from "./section.svelte";
-	import SectionBlockDemo from "./section-block.svelte";
 	import StartDemo from "./start.svelte";
 	import StatGridDemo from "./stat-grid.svelte";
 	import ThemedImageDemo from "./themed-image.svelte";
@@ -25,7 +24,6 @@
 		"resizable-panel-group": ResizablePanelGroupDemo,
 		"scroll-area": ScrollAreaDemo,
 		"section": SectionDemo,
-		"section-block": SectionBlockDemo,
 		"start": StartDemo,
 		"stat-grid": StatGridDemo,
 		"themed-image": ThemedImageDemo,

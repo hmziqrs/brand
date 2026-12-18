@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "470332719ea099be3e10de72940c921a48d6f35f6c4f968d65f97a26ed765e9f",
+  "digest": "6936f4d650b8114a6bc33c6292c8df65a7957868789224e0224d7c09e156459f",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -139,7 +139,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/rings.ts",
-      "sha256": "ca225861b052254f77ded784853fa1c461577ba4557e24d319a0adc5a72f00c3"
+      "sha256": "de2938359f1df459951450bdfaa8a9c03fb19bc16b531b6e0e0ba39d4336e873"
     },
     {
       "path": "packages/brand-core/src/motion/scenes/blocks.ts",

@@ -17,7 +17,7 @@
 	import { brandkit_auth_signing_in } from "$paraglide/messages/brandkit_auth_signing_in.js";
 	import { segments } from "$brand/i18n/segments.js";
 	import AuthDivider from "./auth-divider.svelte";
-	import AuthField from "./auth-field.svelte";
+	import FieldRow from "$brand/blocks/app/settings/field-row.svelte";
 	import { authFieldClass } from "./field-class.js";
 	import PasswordInput from "./password-input.svelte";
 	import ProviderButtons from "./provider-buttons.svelte";
@@ -92,7 +92,7 @@
 	{/if}
 
 	{#snippet defaultFields()}
-		<AuthField label={text.email} for={emailId} error={emailError}>
+		<FieldRow label={text.email} for={emailId} error={emailError}>
 			<Input
 				class={authFieldClass}
 				id={emailId}
@@ -105,9 +105,9 @@
 				aria-invalid={emailError ? true : undefined}
 				aria-describedby={emailError ? `${emailId}-error` : undefined}
 			/>
-		</AuthField>
+		</FieldRow>
 
-		<AuthField label={text.password} for={passwordId} error={passwordError}>
+		<FieldRow label={text.password} for={passwordId} error={passwordError}>
 			{#snippet beside()}
 				{#if links.forgotPassword}
 					<a href={links.forgotPassword} class="text-sm text-brand-ink underline underline-offset-4 hover:underline">
@@ -126,7 +126,7 @@
 				aria-invalid={passwordError ? true : undefined}
 				aria-describedby={passwordError ? `${passwordId}-error` : undefined}
 			/>
-		</AuthField>
+		</FieldRow>
 	{/snippet}
 
 	{#snippet defaultActions()}

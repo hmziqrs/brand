@@ -4,9 +4,9 @@ import type { PricingCardProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
 import Tag from "#brand/components/tag.astro";
 import LineArt from "#brand/components/line-art.astro";
-import CornerRings from "#brand/components/corner-rings.astro";
+import Rings from "#brand/components/rings.astro";
 import { Button } from "#brand/starwind/button/index.ts";
-import CheckList from "./check-list.astro";
+import Bullets from "./bullets.astro";
 interface Props extends PricingCardProps, Omit<HTMLAttributes<"article">, keyof PricingCardProps | "class"> {
   class?: string;
 }
@@ -20,7 +20,7 @@ const actionHtml = Astro.slots.has("default") ? await Astro.slots.render("defaul
   data-line-art-host
   class={cn("relative isolate flex min-w-0 flex-col overflow-hidden rounded-card", tier.pick ? "band-brand" : "bg-background ring-1 ring-foreground/10", className)}
 >
-  {tier.pick && <CornerRings seed={`pricing ${tier.name}`} color="var(--on-brand)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />}
+  {tier.pick && <Rings placement="corner" seed={`pricing ${tier.name}`} color="var(--on-brand)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />}
   <div class="relative h-36 border-b border-border">
     <div class="absolute inset-x-8 inset-y-4"><LineArt kind={tier.art} /></div>
     {tier.badge && <Tag marker class="absolute top-4 start-4 bg-(--on-brand) text-(--brand)">{tier.badge}</Tag>}
@@ -33,7 +33,7 @@ const actionHtml = Astro.slots.has("default") ? await Astro.slots.render("defaul
       {tier.unit.map((u, i) => <span data-at={String(i)} hidden={i !== mode}><span class="text-foreground">{u}</span> <span class="text-muted-foreground">· {tier.note[i]}</span></span>)}
     </p>
     {actionHtml !== undefined ? <Fragment set:html={actionHtml} /> : <Button href={tier.href ?? href} size="lg" variant={tier.pick ? "default" : "outline"} class="mt-6 w-full">{tier.cta}</Button>}
-    <CheckList items={tier.items} class="mt-6 border-t border-border pt-6 [&>li]:text-sm [&>li]:text-foreground/85" />
+    <Bullets filled items={tier.items} class="mt-6 border-t border-border pt-6 [&>li]:text-sm [&>li]:text-foreground/85" />
   </div>
 </article>
 

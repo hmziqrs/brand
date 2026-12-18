@@ -2,4 +2,7 @@
 import Bullets from "#brand/blocks/site/bullets.astro";
 ---
 
-<Bullets items={["Short items that fit on one line.", "A ring marker before each item.", "Items can be added or removed without markup changes."]} />
+<div class="flex flex-col gap-6">
+  <Bullets items={["Short items that fit on one line.", "A ring marker before each item.", "Items can be added or removed without markup changes."]} />
+  <Bullets filled items={["Small muted text.", "Filled brand markers.", "One item per line."]} />
+</div>

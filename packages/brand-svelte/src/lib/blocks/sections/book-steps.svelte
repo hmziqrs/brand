@@ -6,9 +6,9 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import Tag from "$brand/components/tag.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
-	import CornerRings from "$brand/components/corner-rings.svelte";
+	import Rings from "$brand/components/rings.svelte";
 	import Book from "$brand/components/book.svelte";
-	import SectionBlock from "$brand/blocks/site/section-block.svelte";
+	import Section from "$brand/blocks/site/section.svelte";
 	import type { BookStepsProps } from "@hmziqrs/brand-core/props";
 	import { brandkit_kit_book_steps_show_cover } from "$paraglide/messages/brandkit_kit_book_steps_show_cover.js";
 	import { brandkit_kit_book_steps_turn } from "$paraglide/messages/brandkit_kit_book_steps_turn.js";
@@ -27,10 +27,10 @@
 	};
 </script>
 
-<SectionBlock {...rest} data-slot="book-steps" pad="none" title={data.title} accent={data.accent} layout="stack" class={className}>
+<Section {...rest} data-slot="book-steps" title={data.title} accent={data.accent} layout="stack" class={className}>
 	<div class="grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6">
 		<div class="relative isolate flex min-h-[30rem] flex-col items-center justify-center overflow-hidden rounded-card px-6 pt-12 pb-6 ring-1 ring-foreground/10 sm:min-h-[36rem]">
-			<CornerRings seed={data.seed} quiet class="-z-10 w-[55%] opacity-70" />
+			<Rings placement="corner" seed={data.seed} quiet class="-z-10 w-[55%] opacity-70" />
 			<div class="my-auto w-[min(62%,17rem)]" data-line-art-host>
 				{#each data.steps as s, i (i)}
 					<div data-book-step={i} class={i !== at ? "hidden" : undefined}>
@@ -75,4 +75,4 @@
 			{/each}
 		</ol>
 	</div>
-</SectionBlock>
+</Section>
