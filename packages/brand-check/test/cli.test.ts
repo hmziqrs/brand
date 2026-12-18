@@ -357,6 +357,53 @@ describe("init", () => {
     expect(run(dir, ["init", "--non-ui", "--force"]).status).toBe(0);
     expect(read(dir, "brand.config.ts")).not.toBe("keep me\n");
   });
+
+  test("writes detected astro framework into AGENTS.md idempotently for UI projects", () => {
+    const dir = fixture();
+    write(dir, "astro.config.ts", "export default {};\n");
+    expect(run(dir, ["init"]).status).toBe(0);
+    const first = read(dir, "AGENTS.md");
+    expect(first).toContain("- Framework: astro — pass --framework astro to hmziq-brand find/show (auto-detected).");
+    expect(run(dir, ["init"]).status).toBe(0);
+    expect(read(dir, "AGENTS.md")).toBe(first);
+  });
+
+  test("writes detected svelte framework from config or package.json into AGENTS.md", () => {
+    const configDir = fixture();
+    write(configDir, "svelte.config.js", "export default {};\n");
+    expect(run(configDir, ["init"]).status).toBe(0);
+    expect(read(configDir, "AGENTS.md")).toContain(
+      "- Framework: svelte — pass --framework svelte to hmziq-brand find/show (auto-detected).",
+    );
+
+    const pkgDir = fixture();
+    write(
+      pkgDir,
+      "package.json",
+      JSON.stringify({ name: "fixture", private: true, devDependencies: { "@sveltejs/kit": "^2.0.0" } }),
+    );
+    expect(run(pkgDir, ["init"]).status).toBe(0);
+    expect(read(pkgDir, "AGENTS.md")).toContain(
+      "- Framework: svelte — pass --framework svelte to hmziq-brand find/show (auto-detected).",
+    );
+  });
+
+  test("omits Framework line in AGENTS.md when both frameworks exist, neither exists, or --non-ui is passed", () => {
+    const bothDir = fixture();
+    write(bothDir, "astro.config.ts", "export default {};\n");
+    write(bothDir, "svelte.config.js", "export default {};\n");
+    expect(run(bothDir, ["init"]).status).toBe(0);
+    expect(read(bothDir, "AGENTS.md")).not.toContain("Framework:");
+
+    const nonUiDir = fixture();
+    write(nonUiDir, "astro.config.ts", "export default {};\n");
+    expect(run(nonUiDir, ["init", "--non-ui"]).status).toBe(0);
+    expect(read(nonUiDir, "AGENTS.md")).not.toContain("Framework:");
+
+    const noneDir = fixture();
+    expect(run(noneDir, ["init"]).status).toBe(0);
+    expect(read(noneDir, "AGENTS.md")).not.toContain("Framework:");
+  });
 });
 
 describe("lint", () => {

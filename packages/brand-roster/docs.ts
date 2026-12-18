@@ -822,10 +822,15 @@ const escapeCell = (text: string): string => text.replace(/\|/g, "\\|");
 const section = (heading: string, body: readonly string[], separator = "\n"): string | undefined =>
   body.length > 0 ? `## ${heading}\n\n${body.join(separator)}` : undefined;
 
+export type KitParts = { svelte?: readonly string[]; astro?: readonly string[] };
+export type KitSlots = { svelte?: readonly string[]; astro?: readonly string[] };
 export type KitExports = {
   subpaths: ReadonlyMap<string, ReadonlySet<string>>;
   svelteFile: (path: string) => boolean;
   astroFile: (path: string) => boolean;
+  parts?: Readonly<Record<string, KitParts>>;
+  slots?: Readonly<Record<string, KitSlots>>;
+  componentProps?: PropsTable;
 };
 
 type KitImports = { svelte: string | null; astro: string | null; astroFile: string | null };
@@ -931,6 +936,108 @@ function guideMarkdown(slug: string): string | undefined {
   return undefined;
 }
 
+const formatPropRow = (row: PropsRow): string => `${row.name}${row.optional ? "?" : ""}: ${row.type}`;
+
+function propsSection(page: DocsPage, props: PropsTable, compact: boolean): string | undefined {
+  if (compact) {
+    const lines = page.props.flatMap((type) => {
+      const rows = props[type];
+      return rows && rows.length > 0 ? [`- ${type}: ${rows.map(formatPropRow).join(", ")}`] : [];
+    });
+    return section("Props", lines);
+  }
+  const tables = page.props.flatMap((type) => {
+    const rows = props[type];
+    if (!rows) return [];
+    const header = ["| Prop | Type | Optional |", "| --- | --- | --- |"];
+    const body = rows.map((row) => `| ${row.name} | \`${escapeCell(row.type)}\` | ${row.optional ? "yes" : "no"} |`);
+    return [[`### ${type}`, "", ...header, ...body].join("\n")];
+  });
+  return section("Props", tables, "\n\n");
+}
+
+function partsSection(page: DocsPage, kit: KitExports): string | undefined {
+  if (!kit.parts) return undefined;
+  const entries = page.pieces.flatMap((piece) => {
+    const part = kit.parts?.[piece.name];
+    const svelte = part?.svelte && part.svelte.length > 1 ? part.svelte : undefined;
+    const astro = part?.astro && part.astro.length > 1 ? part.astro : undefined;
+    return svelte || astro ? [{ name: piece.name, svelte, astro }] : [];
+  });
+  if (entries.length === 0) return undefined;
+  const lines = entries.flatMap(({ name, svelte, astro }) => {
+    const prefix = entries.length > 1 ? `${name} (` : "";
+    const suffix = entries.length > 1 ? ")" : "";
+    const out: string[] = [];
+    if (svelte) out.push(`- ${prefix}svelte${suffix}: ${svelte.join(", ")}`);
+    if (astro) out.push(`- ${prefix}astro${suffix}: ${astro.join(", ")}`);
+    return out;
+  });
+  return section("Parts", lines);
+}
+
+function formatSlotsLine(name: string, slots: KitSlots): string | undefined {
+  const sv = slots.svelte ?? [];
+  const as = slots.astro ?? [];
+  if (sv.length === 0 && as.length === 0) return undefined;
+  if (sv.length === 0) return `- ${name}: ${as.join(", ")}`;
+  if (as.length === 0) return `- ${name}: ${sv.join(", ")}`;
+  if (sv.join(",") === as.join(",")) return `- ${name}: ${sv.join(", ")}`;
+  const asSet = new Set(as);
+  const svSet = new Set(sv);
+  const shared = sv.filter((item) => asSet.has(item));
+  const svOnly = sv.filter((item) => !asSet.has(item));
+  const asOnly = as.filter((item) => !svSet.has(item));
+  const diff = [
+    svOnly.length > 0 ? `svelte: ${svOnly.join(", ")}` : "",
+    asOnly.length > 0 ? `astro: ${asOnly.join(", ")}` : "",
+  ]
+    .filter(Boolean)
+    .join("; ");
+  return shared.length > 0 ? `- ${name}: ${shared.join(", ")} (${diff})` : `- ${name}: ${diff}`;
+}
+
+function slotsSection(page: DocsPage, kit: KitExports): string | undefined {
+  if (!kit.slots) return undefined;
+  const lines = page.pieces.flatMap((piece) => {
+    const slots = kit.slots?.[piece.name];
+    if (!slots) return [];
+    const line = formatSlotsLine(piece.name, slots);
+    return line ? [line] : [];
+  });
+  return section("Slots", lines);
+}
+
+function componentPropsSection(page: DocsPage, kit: KitExports): string | undefined {
+  if (!kit.componentProps) return undefined;
+  const lines = page.pieces.flatMap((piece) => {
+    if (piece.props !== undefined) return [];
+    if (page.family?.props !== undefined && piece.name === page.family.primitive) return [];
+    const rows = kit.componentProps?.[piece.name];
+    return rows && rows.length > 0 ? [`- ${piece.name}: ${rows.map(formatPropRow).join(", ")}`] : [];
+  });
+  return section("Component props", lines);
+}
+
+function snippetsSection(page: DocsPage, snippets: Snippets): string | undefined {
+  const snippetBlocks = Object.keys(snippets)
+    .filter((key) => key.startsWith(`${page.slug}/`))
+    .sort()
+    .flatMap((key) => {
+      const snippet = snippets[key];
+      if (!snippet) return [];
+      const lines = [`### ${key.slice(page.slug.length + 1)}`];
+      if (snippet.svelte) lines.push(fence("svelte", snippet.svelte));
+      if (snippet.astro) lines.push(fence("astro", snippet.astro));
+      return [lines.join("\n\n")];
+    });
+  return section("Snippets", snippetBlocks, "\n\n");
+}
+
+function presentBlocks(items: readonly (string | undefined)[]): string[] {
+  return items.flatMap((item) => (item ? [item] : []));
+}
+
 export function pageMarkdown(
   page: DocsPage,
   props: PropsTable,
@@ -940,15 +1047,15 @@ export function pageMarkdown(
 ): string {
   const guide = page.kind === "guide" ? guideMarkdown(page.slug) : undefined;
   if (guide !== undefined) return `# ${page.title}\n\n${page.visual}\n\n${guide}\n`;
-  const blocks: string[] = [`# ${page.title}`];
-  if (page.visual) blocks.push(page.visual);
-  const importLine = importLineForPage(page, kit);
-  if (importLine) blocks.push(importLine);
 
   const drivers = page.sections.filter((item) => item.kind === "driver");
   const variants = page.sections.filter((item) => item.kind === "variant");
   const others = page.sections.filter((item) => item.kind === "parts" || item.kind === "piece");
-  const sectionBlocks = [
+
+  const blocks = presentBlocks([
+    `# ${page.title}`,
+    page.visual || undefined,
+    importLineForPage(page, kit),
     section(
       "Drivers",
       drivers.map((item) => `- ${item.id}: ${item.text}`),
@@ -965,46 +1072,21 @@ export function pageMarkdown(
       "Recipes",
       page.recipes.map((recipe) => `- ${recipe.need}: ${recipe.compose}`),
     ),
-  ];
-  blocks.push(...sectionBlocks.flatMap((block) => (block ? [block] : [])));
-
-  const tables = page.props.flatMap((type) => {
-    const rows = props[type];
-    if (!rows) return [];
-    const header = ["| Prop | Type | Optional |", "| --- | --- | --- |"];
-    const body = rows.map((row) => `| ${row.name} | \`${escapeCell(row.type)}\` | ${row.optional ? "yes" : "no"} |`);
-    return [[`### ${type}`, "", ...header, ...body].join("\n")];
-  });
-  const propsBlock = section("Props", tables, "\n\n");
-  if (propsBlock) blocks.push(propsBlock);
-
-  const snippetBlocks = includeSnippets
-    ? Object.keys(snippets)
-        .filter((key) => key.startsWith(`${page.slug}/`))
-        .sort()
-        .flatMap((key) => {
-          const snippet = snippets[key];
-          if (!snippet) return [];
-          const lines = [`### ${key.slice(page.slug.length + 1)}`];
-          if (snippet.svelte) lines.push(fence("svelte", snippet.svelte));
-          if (snippet.astro) lines.push(fence("astro", snippet.astro));
-          return [lines.join("\n\n")];
-        })
-    : [];
-  const snippetsBlock = section("Snippets", snippetBlocks, "\n\n");
-  if (snippetsBlock) blocks.push(snippetsBlock);
-
-  if (page.replaces.length > 0) blocks.push(`## Replaces: ${page.replaces.join(", ")}`);
-  const doNot = section(
-    "Do not",
-    page.doNot.map((text) => `- ${text}`),
-  );
-  if (doNot) blocks.push(doNot);
-  const invariants = section(
-    "Invariants",
-    page.invariants.map((text) => `- ${text}`),
-  );
-  if (invariants) blocks.push(invariants);
+    includeSnippets ? undefined : partsSection(page, kit),
+    includeSnippets ? undefined : slotsSection(page, kit),
+    propsSection(page, props, !includeSnippets),
+    includeSnippets ? undefined : componentPropsSection(page, kit),
+    includeSnippets ? snippetsSection(page, snippets) : undefined,
+    page.replaces.length > 0 ? `## Replaces: ${page.replaces.join(", ")}` : undefined,
+    section(
+      "Do not",
+      page.doNot.map((text) => `- ${text}`),
+    ),
+    section(
+      "Invariants",
+      page.invariants.map((text) => `- ${text}`),
+    ),
+  ]);
 
   return `${blocks.join("\n\n")}\n`;
 }

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "bun:test";
 import {
   BLOCK_GROUPS,
+  cliRegistryData,
   DOCS_GROUPS,
   docsPage,
   docsPages,
@@ -226,5 +227,106 @@ describe("llms", () => {
     expect(index).toContain("- [Rail](/docs/components/rail.md)");
     expect(index).toContain("drivers route|scrollspy|static");
     expect(index).toContain("## Do NOT create");
+  });
+});
+
+describe("cliRegistryData", () => {
+  const kit: KitExports = {
+    subpaths: new Map([
+      ["ui/card", new Set(["Card"])],
+      ["ui/button", new Set(["Button"])],
+      ["ui/dropdown-menu", new Set(["DropdownMenu"])],
+      ["ui/context-menu", new Set(["ContextMenu"])],
+    ]),
+    svelteFile: (path) => path === "components/rail.svelte" || path === "components/nav-bar.svelte",
+    astroFile: (path) => path === "components/nav-bar.astro" || path === "starwind/card/Card.astro",
+    parts: {
+      Card: {
+        svelte: ["Card", "CardHeader", "CardTitle", "CardContent"],
+        astro: ["Card", "CardHeader", "CardTitle", "CardContent"],
+      },
+      DropdownMenu: {
+        svelte: ["DropdownMenu", "DropdownMenuTrigger", "DropdownMenuContent"],
+      },
+      ContextMenu: {
+        svelte: ["ContextMenu", "ContextMenuTrigger", "ContextMenuContent"],
+      },
+    },
+    slots: {
+      NavBar: { svelte: ["start", "end"], astro: ["start", "end"] },
+      Banner: { svelte: ["actions", "heading"], astro: ["actions", "title"] },
+      Rail: { svelte: ["after", "item"], astro: ["after", "item"] },
+    },
+    componentProps: {
+      Card: [
+        { name: "class", type: "string", optional: true },
+        { name: "size", type: '"default" | "sm"', optional: true },
+      ],
+      OutlineCard: [{ name: "href", type: "string", optional: true }],
+    },
+  };
+
+  const props = {
+    RailProps: [
+      { name: "items", type: "readonly RailItemData[]", optional: true },
+      { name: "driver", type: "RailDriver", optional: false },
+    ],
+    OutlineCardProps: [{ name: "href", type: "string", optional: true }],
+    NavBarProps: [
+      { name: "variant", type: '"bar" | "centered" | "floating"', optional: true },
+      { name: "sticky", type: "boolean", optional: true },
+    ],
+  };
+
+  const snippets = {
+    "rail/route": { svelte: "<Rail />", astro: "<Rail />" },
+    "card/index": {
+      svelte:
+        "<Card>\n  <CardHeader>\n    <CardTitle>Title</CardTitle>\n  </CardHeader>\n  <CardContent>Body</CardContent>\n</Card>",
+      astro:
+        "<Card>\n  <CardHeader>\n    <CardTitle>Title</CardTitle>\n  </CardHeader>\n  <CardContent>Body</CardContent>\n</Card>",
+    },
+    "nav-bar/index": { svelte: "<NavBar />", astro: "<NavBar />" },
+  };
+
+  const cli = cliRegistryData({}, props, snippets, kit);
+  const full = registryData({}, props, snippets, kit);
+
+  test("formats props compactly as single lines and omits snippet fences", () => {
+    const rail = cli.pages.find((page) => page.slug === "rail");
+    expect(rail?.md).toContain("## Props\n\n- RailProps: items?: readonly RailItemData[], driver: RailDriver");
+    expect(rail?.md).not.toContain("| Prop | Type | Optional |");
+    expect(rail?.md).not.toContain("## Snippets");
+  });
+
+  test("includes Parts, Slots, and Component props for uncovered pieces", () => {
+    const card = cli.pages.find((page) => page.slug === "card");
+    expect(card?.md).toContain(
+      "## Parts\n\n- svelte: Card, CardHeader, CardTitle, CardContent\n- astro: Card, CardHeader, CardTitle, CardContent",
+    );
+    expect(card?.md).toContain('## Component props\n\n- Card: class?: string, size?: "default" | "sm"');
+    expect(card?.md).not.toContain("- OutlineCard: href?: string");
+
+    const menu = cli.pages.find((page) => page.slug === "menu");
+    expect(menu?.md).toContain("- DropdownMenu (svelte): DropdownMenu, DropdownMenuTrigger, DropdownMenuContent");
+    expect(menu?.md).toContain("- ContextMenu (svelte): ContextMenu, ContextMenuTrigger, ContextMenuContent");
+
+    const navBar = cli.pages.find((page) => page.slug === "nav-bar");
+    expect(navBar?.md).toContain("## Slots\n\n- NavBar: start, end");
+
+    const notice = cli.pages.find((page) => page.slug === "notice");
+    expect(notice?.md).toContain("## Slots\n\n- Banner: actions (svelte: heading; astro: title)");
+  });
+
+  test("keeps full registry pageMarkdown unchanged and strictly larger than cliRegistryData", () => {
+    for (const slug of ["rail", "card", "nav-bar"]) {
+      const cliPage = cli.pages.find((page) => page.slug === slug);
+      const fullPage = full.pages.find((page) => page.slug === slug);
+      if (!cliPage || !fullPage) throw new Error(`missing page ${slug}`);
+      expect(fullPage.md).not.toContain("## Parts");
+      expect(fullPage.md).not.toContain("## Slots");
+      expect(fullPage.md).not.toContain("## Component props");
+      expect(cliPage.md.length).toBeLessThan(fullPage.md.length);
+    }
   });
 });

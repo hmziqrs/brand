@@ -4,6 +4,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { Command } from "./command.ts";
+import { detectFramework, type Framework } from "./framework.ts";
 
 export const initUsage = `Usage: hmziq-brand init [options]
 
@@ -168,14 +169,26 @@ const agentsRules = [
   "Every new shared component needs a family or a job and a docs entry; run `bunx hmziq-brand find` first so it does not copy a kit piece.",
 ];
 
-function writeAgents(cwd: string): void {
+function frameworkRule(framework: Framework): string | null {
+  if (framework !== "astro" && framework !== "svelte") return null;
+  return `Framework: ${framework} — pass --framework ${framework} to hmziq-brand find/show (auto-detected).`;
+}
+
+function writeAgents(cwd: string, nonUi: boolean): void {
+  const fw = nonUi ? "all" : detectFramework(cwd, true);
+  const fwRule = frameworkRule(fw);
+  const rules = fwRule === null ? agentsRules : [...agentsRules, fwRule];
   const file = join(cwd, "AGENTS.md");
   if (!existsSync(file)) {
-    write(cwd, "AGENTS.md", `# AGENTS.md\n\n${agentsRules.map((rule) => `- ${rule}\n`).join("")}`, false);
+    write(cwd, "AGENTS.md", `# AGENTS.md\n\n${rules.map((rule) => `- ${rule}\n`).join("")}`, false);
     return;
   }
   const text = readFileSync(file, "utf8");
-  const missing = agentsRules.filter((rule) => !text.includes(rule));
+  const hasFrameworkLine = /Framework:\s*(astro|svelte)\b/i.test(text);
+  const missing = rules.filter((rule) => {
+    if (fwRule !== null && rule === fwRule && hasFrameworkLine) return false;
+    return !text.includes(rule);
+  });
   if (missing.length === 0) {
     console.log("skipped AGENTS.md (already has the hmziq-brand rules)");
     return;
@@ -282,7 +295,7 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
     readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"),
     options.force,
   );
-  writeAgents(cwd);
+  writeAgents(cwd, options.nonUi);
   writeClaudeMd(cwd);
   writeSkills(cwd, options.nonUi, options.force);
   if (options.hook) write(cwd, ".claude/settings.json", hookSettings, options.force);

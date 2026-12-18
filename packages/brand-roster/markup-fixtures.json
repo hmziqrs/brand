@@ -438,7 +438,7 @@
         ],
         "coin": "usdt",
         "chain": "tron",
-        "note": "Coin not listed? Email hello@example.com."
+        "note": "Email hello@example.com for others."
       }
     },
     "InlineCode": {
@@ -613,92 +613,92 @@
     "PricingPage": {
       "props": {
         "hero": {
-          "title": "Plain pricing for every team",
-          "accent": "every team",
-          "lede": "Start free. Pay when your team grows."
+          "title": "Plain pricing",
+          "accent": "pricing",
+          "lede": "Start free."
         },
         "billing": {
-          "label": "Billing period",
+          "label": "Billing",
           "options": ["Monthly", "Yearly", "Lifetime"]
         },
-        "example": "Prices shown for five seats.",
+        "example": "For five seats.",
         "tiers": [
           {
             "name": "Starter",
             "tab": "Starter",
-            "for": "For one person trying things out.",
+            "for": "Solo projects.",
             "art": "rings",
             "amount": ["$0", "$0", "$0"],
-            "unit": ["free forever", "free forever", "free forever"],
+            "unit": ["free", "free", "free"],
             "short": ["Free", "Free", "Free"],
-            "note": ["No card needed", "No card needed", "No card needed"],
-            "cta": "Start free",
-            "act": "Choose",
-            "items": ["Three projects", "Basic exports"]
+            "note": ["No card", "No card", "No card"],
+            "cta": "Start",
+            "act": "Pick",
+            "items": ["3 projects", "Exports"]
           },
           {
             "name": "Team",
             "tab": "Team",
-            "for": "For small teams that ship together.",
+            "for": "Small teams.",
             "art": "lanes",
             "amount": ["$12", "$10", "$120"],
-            "unit": ["per seat, monthly", "per seat, yearly", "one time"],
-            "short": ["$12 a month", "$10 a month", "$120 once"],
-            "note": ["Billed monthly", "Billed yearly", "Pay once"],
-            "cta": "Start a trial",
-            "act": "Choose",
+            "unit": ["monthly", "yearly", "once"],
+            "short": ["$12/mo", "$10/mo", "$120"],
+            "note": ["Monthly", "Yearly", "Once"],
+            "cta": "Trial",
+            "act": "Pick",
             "pick": true,
-            "badge": "Most picked",
-            "items": ["Unlimited projects", "Shared libraries", "Priority support"]
+            "badge": "Popular",
+            "items": ["Unlimited", "Shared", "Support"]
           },
           {
             "name": "Company",
             "tab": "Company",
-            "for": "For teams with rules to follow.",
+            "for": "Larger teams.",
             "art": "fan",
             "amount": ["$30", "$25", "$300"],
-            "unit": ["per seat, monthly", "per seat, yearly", "one time"],
-            "short": ["$30 a month", "$25 a month", "$300 once"],
-            "note": ["Billed monthly", "Billed yearly", "Pay once"],
-            "cta": "Talk to us",
-            "act": "Choose",
-            "items": ["Everything in Team", "Single sign-on", "Audit log"]
+            "unit": ["monthly", "yearly", "once"],
+            "short": ["$30/mo", "$25/mo", "$300"],
+            "note": ["Monthly", "Yearly", "Once"],
+            "cta": "Contact",
+            "act": "Pick",
+            "items": ["Team+", "SSO", "Audit"]
           }
         ],
         "compare": {
           "title": "Compare plans",
           "accent": "plans",
-          "lede": "Every difference between the plans, in one table.",
+          "lede": "Plan differences.",
           "corner": "Feature",
           "groups": [
             {
               "name": "Limits",
               "rows": [
-                ["Projects", "3", "Unlimited", "Unlimited"],
-                ["Seats", "1", "Up to 10", "Unlimited"]
+                ["Projects", "3", "All", "All"],
+                ["Seats", "1", "10", "All"]
               ]
             },
             {
               "name": "Features",
               "rows": [
-                ["Shared libraries", false, true, true],
-                ["Single sign-on", false, false, true]
+                ["Shared", false, true, true],
+                ["SSO", false, false, true]
               ]
             }
           ],
-          "foot": "Prices in USD. Taxes are added at checkout."
+          "foot": "Prices in USD."
         },
         "faq": {
-          "title": "Questions about pricing",
-          "lede": "The short answers.",
+          "title": "Pricing FAQ",
+          "lede": "Short answers.",
           "items": [
             {
-              "q": "Can I change plans later?",
-              "a": "Yes. Changes apply on your next bill."
+              "q": "Switch plans?",
+              "a": "Yes, anytime."
             },
             {
-              "q": "Do you offer refunds?",
-              "a": "Yes, within 30 days."
+              "q": "Refunds?",
+              "a": "Within 30 days."
             }
           ]
         },
@@ -734,67 +734,67 @@
           {
             "name": "Starter",
             "tab": "Starter",
-            "for": "For one person trying things out.",
+            "for": "Solo projects.",
             "art": "rings",
             "amount": ["$0", "$0", "$0"],
-            "unit": ["free forever", "free forever", "free forever"],
+            "unit": ["free", "free", "free"],
             "short": ["Free", "Free", "Free"],
-            "note": ["No card needed", "No card needed", "No card needed"],
-            "cta": "Start free",
-            "act": "Choose",
-            "items": ["Three projects", "Basic exports"]
+            "note": ["No card", "No card", "No card"],
+            "cta": "Start",
+            "act": "Pick",
+            "items": ["3 projects", "Exports"]
           },
           {
             "name": "Team",
             "tab": "Team",
-            "for": "For small teams that ship together.",
+            "for": "Small teams.",
             "art": "lanes",
             "amount": ["$12", "$10", "$120"],
-            "unit": ["per seat, monthly", "per seat, yearly", "one time"],
-            "short": ["$12 a month", "$10 a month", "$120 once"],
-            "note": ["Billed monthly", "Billed yearly", "Pay once"],
-            "cta": "Start a trial",
-            "act": "Choose",
+            "unit": ["monthly", "yearly", "once"],
+            "short": ["$12/mo", "$10/mo", "$120"],
+            "note": ["Monthly", "Yearly", "Once"],
+            "cta": "Trial",
+            "act": "Pick",
             "pick": true,
-            "badge": "Most picked",
-            "items": ["Unlimited projects", "Shared libraries", "Priority support"]
+            "badge": "Popular",
+            "items": ["Unlimited", "Shared", "Support"]
           },
           {
             "name": "Company",
             "tab": "Company",
-            "for": "For teams with rules to follow.",
+            "for": "Larger teams.",
             "art": "fan",
             "amount": ["$30", "$25", "$300"],
-            "unit": ["per seat, monthly", "per seat, yearly", "one time"],
-            "short": ["$30 a month", "$25 a month", "$300 once"],
-            "note": ["Billed monthly", "Billed yearly", "Pay once"],
-            "cta": "Talk to us",
-            "act": "Choose",
-            "items": ["Everything in Team", "Single sign-on", "Audit log"]
+            "unit": ["monthly", "yearly", "once"],
+            "short": ["$30/mo", "$25/mo", "$300"],
+            "note": ["Monthly", "Yearly", "Once"],
+            "cta": "Contact",
+            "act": "Pick",
+            "items": ["Team+", "SSO", "Audit"]
           }
         ],
         "compare": {
           "title": "Compare plans",
           "accent": "plans",
-          "lede": "Every difference between the plans, in one table.",
+          "lede": "Plan differences.",
           "corner": "Feature",
           "groups": [
             {
               "name": "Limits",
               "rows": [
-                ["Projects", "3", "Unlimited", "Unlimited"],
-                ["Seats", "1", "Up to 10", "Unlimited"]
+                ["Projects", "3", "All", "All"],
+                ["Seats", "1", "10", "All"]
               ]
             },
             {
               "name": "Features",
               "rows": [
-                ["Shared libraries", false, true, true],
-                ["Single sign-on", false, false, true]
+                ["Shared", false, true, true],
+                ["SSO", false, false, true]
               ]
             }
           ],
-          "foot": "Prices in USD. Taxes are added at checkout."
+          "foot": "Prices in USD."
         },
         "mode": 0,
         "href": "/signup",
@@ -1187,66 +1187,48 @@
       "props": {
         "posts": [
           {
-            "title": "Tokens for every surface",
-            "summary": "How one set of tokens drives the kit.",
+            "title": "Tokens",
+            "summary": "One token set.",
             "date": "2026-05-10",
-            "readingTime": "4 min read",
+            "readingTime": "4 min",
             "minutes": 4,
             "topic": "Design",
             "href": "/blog/tokens",
             "tags": ["tokens"]
           },
           {
-            "title": "Shipping the Svelte kit",
-            "summary": "What changed when the kit moved to Svelte 5.",
+            "title": "Svelte kit",
+            "summary": "Moved to Svelte 5.",
             "date": "2026-06-02",
-            "readingTime": "6 min read",
+            "readingTime": "6 min",
             "minutes": 6,
             "topic": "Engineering",
             "href": "/blog/svelte-kit"
           },
           {
-            "title": "Notes on motion",
-            "summary": "Why nothing moves on hover.",
+            "title": "Motion",
+            "summary": "Quiet hover rules.",
             "date": "2026-07-14",
-            "readingTime": "3 min read",
+            "readingTime": "3 min",
             "minutes": 3,
             "topic": "Notes",
             "href": "/blog/motion"
           },
           {
-            "title": "Page lifecycle",
-            "summary": "How pages mount and unmount their scripts.",
+            "title": "Lifecycle",
+            "summary": "Page mount and cleanup.",
             "date": "2026-08-01",
-            "readingTime": "5 min read",
+            "readingTime": "5 min",
             "minutes": 5,
             "topic": "Engineering",
             "href": "/blog/lifecycle"
-          },
-          {
-            "title": "Old notes on type",
-            "summary": "Why the type scale is short.",
-            "date": "2026-02-18",
-            "readingTime": "2 min read",
-            "minutes": 2,
-            "topic": "Design",
-            "href": "/blog/type"
-          },
-          {
-            "title": "Writing release notes",
-            "summary": "A small format that people read.",
-            "date": "2025-12-05",
-            "readingTime": "3 min read",
-            "minutes": 3,
-            "topic": "Notes",
-            "href": "/blog/release-notes"
           }
         ],
-        "lead": "Shipping the Svelte kit",
+        "lead": "Svelte kit",
         "topics": ["Engineering", "Design", "Notes"],
-        "title": "Notes from the kit",
-        "accent": "kit",
-        "lede": "Posts about building and using the kit."
+        "title": "Notes",
+        "accent": "Notes",
+        "lede": "Posts about the kit."
       }
     },
     "PostArticle#right": {
@@ -3117,28 +3099,28 @@
     "ContactDirect": {
       "props": {
         "data": {
-          "title": "Talk to us",
-          "lede": "Send a short note and we reply within two working days.",
-          "pick": "Pick the channel that suits you.",
-          "replies": "We reply within two working days.",
+          "title": "Contact",
+          "lede": "Replies in two days.",
+          "pick": "Pick a channel.",
+          "replies": "Two-day reply.",
           "person": {
             "name": "Ada Lovelace",
             "role": "Founder",
-            "years": "12 years",
+            "years": "12 yrs",
             "cv": "/cv",
-            "status": "Available for new work"
+            "status": "Available"
           },
           "channels": [
             {
               "name": "Email",
-              "summary": "For longer questions.",
+              "summary": "Longer notes.",
               "href": "mailto:hello@example.com",
               "platform": "mail",
               "handle": "hello@example.com"
             },
             {
               "name": "X",
-              "summary": "For quick replies.",
+              "summary": "Quick notes.",
               "href": "https://x.com/example",
               "platform": "x",
               "handle": "@example",
@@ -3150,16 +3132,16 @@
             "accent": "steps",
             "seed": "book",
             "back": {
-              "title": "Back to the start",
-              "body": "Start again from the first step."
+              "title": "Start",
+              "body": "Back to start."
             },
             "steps": [
               {
                 "n": "01",
-                "label": "Step one",
-                "title": "Write a note",
-                "body": "Tell us what you need.",
-                "meta": ["2 minutes", "Any time"],
+                "label": "One",
+                "title": "Write",
+                "body": "Share scope.",
+                "meta": ["2 min"],
                 "doc": {
                   "title": "Note",
                   "art": "lanes",
@@ -3168,10 +3150,10 @@
               },
               {
                 "n": "02",
-                "label": "Step two",
-                "title": "Get a reply",
-                "body": "We answer with a plan.",
-                "meta": ["2 days", "Email"],
+                "label": "Two",
+                "title": "Reply",
+                "body": "Get a plan.",
+                "meta": ["2 days"],
                 "doc": {
                   "title": "Reply",
                   "art": "rings",
@@ -3184,27 +3166,27 @@
             "seed": "facts",
             "items": [
               {
-                "value": "2 days",
-                "label": "Typical reply time",
+                "value": "2d",
+                "label": "Reply",
                 "oxide": true
               },
               {
                 "value": "40+",
-                "label": "Projects shipped"
+                "label": "Shipped"
               }
             ]
           },
           "faq": {
-            "title": "Common questions",
-            "lede": "Short answers to what people ask first.",
+            "title": "FAQ",
+            "lede": "Short answers.",
             "items": [
               {
-                "q": "Is it free?",
-                "a": "The first call is free."
+                "q": "Free intro?",
+                "a": "Yes."
               },
               {
-                "q": "Where are you based?",
-                "a": "We work remotely."
+                "q": "Location?",
+                "a": "Remote."
               }
             ]
           }
@@ -3214,161 +3196,123 @@
     "AboutEssay": {
       "props": {
         "data": {
-          "title": "An example, deliberately small.",
-          "accent": "deliberately small.",
-          "lede": "Example copy: one honest paragraph on what this is, who it is for, and what it is not. Replace every word on this page.",
+          "title": "Deliberately small.",
+          "accent": "small.",
+          "lede": "Short example copy for the essay intro.",
           "believe": {
-            "title": "A small philosophy, repeated daily.",
+            "title": "Small philosophy.",
             "lead": {
-              "before": "Example copy: the shortest path to good software is ",
-              "hit": "a few people who care, on real problems, long enough to see the work through.",
-              "after": " Everything else follows."
+              "before": "Good software comes from ",
+              "hit": "care and focus.",
+              "after": " Nothing else."
             },
-            "paragraphs": [
-              "We stay small on purpose. Example copy: what that costs, and why it is worth it.",
-              "We pick tools for the job, not for the brand. Example copy: one tool you chose and one you did not.",
-              "We write things down. Example copy: the document that outlives whoever wrote it."
-            ]
+            "paragraphs": ["Stay small on purpose.", "Pick tools for the job."]
           },
           "commitments": {
-            "title": "Six commitments, in priority order.",
-            "seed": "example commitments",
+            "title": "Three commitments",
+            "seed": "commitments",
             "items": [
               {
                 "n": "01",
-                "title": "Ship it for real.",
-                "body": "Example copy: one sentence on what this commitment means in practice."
+                "title": "Ship real work.",
+                "body": "Deliver working builds."
               },
               {
                 "n": "02",
-                "title": "The boring choice, usually.",
-                "body": "Example copy: one sentence on what this commitment means in practice."
+                "title": "Keep it boring.",
+                "body": "Favor proven tools."
               },
               {
                 "n": "03",
-                "title": "Types at every boundary.",
-                "body": "Example copy: one sentence on what this commitment means in practice."
-              },
-              {
-                "n": "04",
-                "title": "Performance is a feature.",
-                "body": "Example copy: one sentence on what this commitment means in practice."
-              },
-              {
-                "n": "05",
-                "title": "Async by default.",
-                "body": "Example copy: one sentence on what this commitment means in practice."
-              },
-              {
-                "n": "06",
-                "title": "Leave it better.",
-                "body": "Example copy: one sentence on what this commitment means in practice."
+                "title": "Type boundaries.",
+                "body": "Validate every edge."
               }
             ]
           },
           "stack": {
-            "title": "What we work in.",
-            "aside": "example list, the tools used daily",
-            "foot": "Example copy: if a project needs something outside this list, say so.",
+            "title": "Daily stack",
+            "aside": "Tools in use",
+            "foot": "Add tools only when needed.",
             "items": [
               {
                 "n": "01",
                 "name": "Front end",
-                "title": "Example UIs that last.",
-                "dek": "Example copy: one sentence on how this part is done.",
+                "title": "UI",
+                "dek": "Typed components.",
                 "art": "webview",
-                "tools": ["Svelte", "Astro", "TypeScript", "Tailwind"]
+                "tools": ["Svelte", "Astro"]
               },
               {
                 "n": "02",
                 "name": "Back end",
-                "title": "Example systems that stay boring.",
-                "dek": "Example copy: one sentence on how this part is done.",
+                "title": "API",
+                "dek": "Simple storage.",
                 "art": "database",
-                "tools": ["Rust", "Bun", "Postgres", "SQLite"]
+                "tools": ["Rust", "Bun"]
               },
               {
                 "n": "03",
                 "name": "Desktop",
-                "title": "Example apps that respect the OS.",
-                "dek": "Example copy: one sentence on how this part is done.",
+                "title": "Apps",
+                "dek": "Native shell.",
                 "art": "native",
                 "tools": ["Tauri", "Rust"]
               }
             ]
           },
           "who": {
-            "title": "Named, accountable, reachable.",
-            "body": "Example copy: who is behind this, in their own words, and why the person you talk to is the person who does the work.",
-            "bio": "Example copy: one line about the person.",
+            "title": "Accountable.",
+            "body": "Talk directly to the engineer doing the work.",
+            "bio": "Designer and engineer.",
             "links": {
-              "work": "See the code shipped",
-              "cv": "Read the long version on the CV"
+              "work": "See work",
+              "cv": "Read CV"
             },
             "rail": {},
             "roles": [
               {
                 "org": "Example Co",
-                "role": "Example role",
-                "dates": "2018 – 2021",
+                "role": "Engineer",
+                "dates": "2018–2021",
                 "year": "2018",
-                "line": "Example copy: one line on what the role was."
-              },
-              {
-                "org": "Example Studio",
-                "role": "Example role",
-                "dates": "2021 – 2024",
-                "year": "2021",
-                "line": "Example copy: one line on what the role was."
+                "line": "Built web apps."
               },
               {
                 "org": "Example Labs",
-                "role": "Example role",
-                "dates": "2024 – Present",
+                "role": "Lead",
+                "dates": "2024–Now",
                 "year": "2024",
-                "line": "Example copy: one line on what the role is.",
+                "line": "Leads the kit.",
                 "now": true
               }
             ]
           },
           "person": {
-            "name": "Example author",
-            "role": "Example role",
-            "years": "Example years",
+            "name": "Ada Lovelace",
+            "role": "Engineer",
+            "years": "8 yrs",
             "cv": "https://example.com",
-            "status": "Available · example status",
+            "status": "Available",
             "links": [
               {
                 "label": "GitHub",
                 "href": "https://github.com",
                 "icon": {
-                  "title": "GitHub",
-                  "slug": "github",
-                  "svg": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>GitHub</title><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>",
-                  "path": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
-                  "source": "https://github.com/logos",
-                  "hex": "181717",
-                  "guidelines": "https://github.com/logos"
+                  "path": "M3 3h18v18H3z"
                 }
               },
               {
                 "label": "X",
                 "href": "https://x.com",
                 "icon": {
-                  "title": "X",
-                  "slug": "x",
-                  "svg": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>X</title><path d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg>",
-                  "path": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
-                  "source": "https://x.com",
-                  "hex": "000000",
-                  "guidelines": "https://about.x.com/en/who-we-are/brand-toolkit"
+                  "path": "M2 2h20v20H2z"
                 }
               },
               {
                 "label": "LinkedIn",
                 "href": "https://linkedin.com",
                 "icon": {
-                  "path": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  "path": "M4 4h16v16H4z"
                 }
               }
             ]
@@ -3474,47 +3418,47 @@
             "tab": "Privacy",
             "title": ["Privacy", " policy"],
             "updated": "2026-05-20",
-            "short": "What we collect, why, and how to ask about it.",
+            "short": "What we collect and why.",
             "sections": [
               {
                 "id": "scope",
                 "title": "Scope",
-                "blocks": [["p", "This policy covers the kit's website and docs."]]
+                "blocks": [["p", "Covers the site and docs."]]
               },
               {
                 "id": "data",
-                "title": "Data we collect",
-                "blocks": [["ul", ["Page views, counted without cookies.", "Email, only if you send it."]]]
+                "title": "Data",
+                "blocks": [["ul", ["Cookie-free views.", "Email if sent."]]]
               }
             ],
-            "other": "Read the terms",
+            "other": "Read terms",
             "history": "https://github.com/example/kit/commits/main/PRIVACY.md",
             "close": {
-              "label": "Ask on GitHub",
+              "label": "GitHub",
               "href": "https://github.com/example/kit/issues"
             },
-            "ask": "Questions about this policy?"
+            "ask": "Questions?"
           },
           {
             "id": "terms",
             "tab": "Terms",
             "title": ["Terms", " of use"],
             "updated": "2026-05-20",
-            "short": "The rules for using the kit and its docs.",
+            "short": "Rules for the kit.",
             "sections": [
               {
                 "id": "use",
                 "title": "Use",
-                "blocks": [["p", "Use the kit under its license."]]
+                "blocks": [["p", "Use under license."]]
               }
             ],
-            "other": "Read the privacy policy",
+            "other": "Read privacy",
             "history": "https://github.com/example/kit/commits/main/TERMS.md",
             "close": {
-              "label": "Ask on GitHub",
+              "label": "GitHub",
               "href": "https://github.com/example/kit/issues"
             },
-            "ask": "Questions about these terms?"
+            "ask": "Questions?"
           }
         ]
       }
@@ -3523,10 +3467,10 @@
       "props": {
         "data": {
           "site": "example.com",
-          "updated": "Updated December 2026",
+          "updated": "Dec 2026",
           "name": "Ada Lovelace",
-          "role": "Designer and engineer",
-          "about": ["I design and build small, calm products.", "I work with teams that ship every week."],
+          "role": "Engineer",
+          "about": ["Builds small products.", "Ships weekly."],
           "contact": [
             {
               "id": "email",
@@ -3550,33 +3494,33 @@
             },
             {
               "group": "Code",
-              "items": ["TypeScript", "Astro"]
+              "items": ["TS", "Astro"]
             }
           ],
-          "span": "2018 to 2026",
+          "span": "2018–2026",
           "roles": [
             {
               "org": "Example Labs",
               "type": "Full time",
               "tone": "blue",
-              "role": "Lead engineer",
-              "dates": "2023 to now",
+              "role": "Lead",
+              "dates": "2023–Now",
               "now": true,
-              "stack": ["TypeScript", "Astro"],
-              "lines": ["Led the move to a shared design kit.", "Cut page weight by half."]
+              "stack": ["TS", "Astro"],
+              "lines": ["Built design kit.", "Halved weight."]
             }
           ],
           "counts": [["Open Source", "open source"]],
           "projects": [
             {
-              "title": "Notes app",
+              "title": "Notes",
               "kind": "Open Source",
               "category": "Product",
               "art": "lanes",
               "links": [["Web", "https://example.com/notes"]]
             }
           ],
-          "legal": "Printed from example.com."
+          "legal": "example.com"
         }
       }
     },
@@ -4698,52 +4642,52 @@
     "ProviderPage": {
       "props": {
         "data": {
-          "title": "Provider pages",
-          "lede": "Endpoints and model mappings for every template, in one place.",
+          "title": "Providers",
+          "lede": "Endpoints and models.",
           "providers": [
             {
               "id": "deepseek",
               "name": "DeepSeek",
               "href": "#deepseek",
-              "tagline": "Run Claude Code with DeepSeek V4 models, pay per token.",
+              "tagline": "DeepSeek V4, pay per token.",
               "icon": {
                 "path": "M3 3h18v18H3z"
               },
               "baseUrl": "https://api.deepseek.com/anthropic",
               "models": ["deepseek-v4-pro", "deepseek-v4-flash"],
               "apiKeyEnv": "DEEPSEEK_API_KEY",
-              "pricing": "Pay per token",
+              "pricing": "Per token",
               "docsHref": "https://api-docs.deepseek.com",
               "signupHref": "https://platform.deepseek.com"
             },
             {
               "id": "glm",
-              "name": "GLM Coding Plan",
-              "tagline": "Run Claude Code with GLM-5.3 via the Z.ai Coding Plan.",
+              "name": "GLM",
+              "tagline": "GLM-5.3 via Z.ai.",
               "letter": "Z",
               "baseUrl": "https://api.z.ai/api/anthropic",
               "models": ["glm-5.3", "glm-5-turbo"],
-              "pricing": "Coding Plan subscription",
+              "pricing": "Subscription",
               "docsHref": "#glm-docs"
             }
           ],
           "compare": {
             "columns": ["Provider", "Base URL", "Pricing"],
             "rows": [
-              ["DeepSeek", "api.deepseek.com/anthropic", "Pay per token"],
-              ["GLM Coding Plan", "api.z.ai/api/anthropic", "Coding Plan subscription"]
+              ["DeepSeek", "api.deepseek.com/anthropic", "Per token"],
+              ["GLM", "api.z.ai/api/anthropic", "Subscription"]
             ]
           },
           "faq": {
-            "title": "Provider questions",
+            "title": "FAQ",
             "items": [
               {
-                "q": "Can I use local models?",
-                "a": "Yes, as long as your local server exposes an Anthropic-compatible endpoint."
+                "q": "Local models?",
+                "a": "Yes, via Anthropic-compatible URLs."
               },
               {
-                "q": "Where does my API key go?",
-                "a": "Into the instance settings on your machine. Nothing leaves your computer."
+                "q": "API keys?",
+                "a": "Stored locally only."
               }
             ]
           }
@@ -4820,51 +4764,51 @@
       "props": {
         "title": "Services",
         "accent": "Services",
-        "lede": "Fixed-scope projects or a monthly retainer.",
+        "lede": "Fixed scope or retainer.",
         "sections": [
           {
             "id": "design",
             "title": "Design",
             "accent": "Design",
-            "lede": "Screens you can click through before a line of app code exists.",
-            "paragraphs": ["Every engagement starts with real screens in the real product shell, not slide decks."],
+            "lede": "Clickable screens first.",
+            "paragraphs": ["Real screens, no slide decks."],
             "items": [
               {
                 "id": "work",
                 "title": "Anthropic",
-                "line": "Your Anthropic plan",
+                "line": "Anthropic plan",
                 "tag": "claude-work",
                 "rows": [
                   {
-                    "label": "Opus slot",
+                    "label": "Opus",
                     "value": "opus-4.7"
                   },
                   {
-                    "label": "Fast slot",
+                    "label": "Fast",
                     "value": "haiku-4.5"
                   }
                 ],
-                "label": "Anthropic: show claude-work in the switcher",
+                "label": "Show claude-work",
                 "icon": {
                   "path": "M3 3h18v18H3z"
                 }
               },
               {
                 "id": "glm",
-                "title": "GLM Coding Plan",
-                "line": "Coding Plan via z.ai",
+                "title": "GLM",
+                "line": "via z.ai",
                 "tag": "claude-glm",
                 "rows": [
                   {
-                    "label": "Opus slot",
+                    "label": "Opus",
                     "value": "glm-5.3[1m]"
                   },
                   {
-                    "label": "Fast slot",
+                    "label": "Fast",
                     "value": "glm-5-turbo"
                   }
                 ],
-                "label": "GLM Coding Plan: show claude-glm in the switcher",
+                "label": "Show claude-glm",
                 "letter": "Z"
               }
             ]
@@ -4872,25 +4816,21 @@
           {
             "id": "build",
             "title": "Build",
-            "lede": "A working build every week, with a short written update.",
-            "paragraphs": ["The engineer on your first call writes your code."],
+            "lede": "Weekly builds.",
+            "paragraphs": ["Direct engineer access."],
             "items": [
               {
                 "id": "ds",
                 "title": "DeepSeek",
-                "line": "Per token via deepseek.com",
+                "line": "via deepseek.com",
                 "tag": "claude-ds",
                 "rows": [
                   {
-                    "label": "Opus slot",
-                    "value": "deepseek-v4-pro[1m]"
-                  },
-                  {
-                    "label": "Fast slot",
-                    "value": "deepseek-v4-flash"
+                    "label": "Opus",
+                    "value": "deepseek-v4-pro"
                   }
                 ],
-                "label": "DeepSeek: show claude-ds in the switcher",
+                "label": "Show claude-ds",
                 "icon": {
                   "path": "M3 3h18v18H3z"
                 }

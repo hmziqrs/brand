@@ -12,10 +12,12 @@ import {
   PIECES,
   registryData,
   type KitExports,
+  type KitParts,
+  type KitSlots,
   type PropsTable,
   type Snippets,
 } from "../../packages/brand-roster/docs.ts";
-import { CORE_PROPS_FILE, propsTable } from "./props.ts";
+import { CORE_PROPS_FILE, propsTable, uiComponentProps } from "./props.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const svelteRoot = join(root, "packages/brand-svelte/src/lib");
@@ -30,16 +32,214 @@ const checkOnly = process.argv.includes("--check");
 const isReal = (value: string | undefined): value is string =>
   value !== undefined && value !== "" && value !== "not yet";
 
+const astroRoot = join(root, "packages/brand-astro/src");
+const UI_SUBPATH = /^(ui\/[^/]+)\//;
+const STARWIND_SUBPATH = /^(starwind\/[^/]+)\//;
+
 const indexExportNames = (source: string): Set<string> => {
-  const block = /export \{([^}]*)\}/.exec(source)?.[1] ?? "";
-  return new Set(
-    block
-      .split(",")
-      .map((item) => item.trim())
-      .filter((item) => item !== "")
-      .map((item) => item.split(/\s+as\s+/).pop() ?? item),
-  );
+  const names = new Set<string>();
+  for (const match of source.matchAll(/export\s*\{([^}]*)\}/g)) {
+    for (const raw of (match[1] ?? "").split(",")) {
+      const item = raw.trim();
+      if (item === "" || item.startsWith("type ")) continue;
+      const exported = (item.split(/\s+as\s+/).pop() ?? item).trim();
+      if (exported !== "") names.add(exported);
+    }
+  }
+  return names;
 };
+
+function componentImportsOf(source: string): Set<string> {
+  const bindings = new Set<string>();
+  const pattern = /import\s+([A-Za-z_]\w*)(?:\s*,\s*\{[^}]*\})?\s+from\s+["']\.\/[^"']+\.(?:svelte|astro)["']/g;
+  for (const match of source.matchAll(pattern)) {
+    if (match[1]) bindings.add(match[1]);
+  }
+  return bindings;
+}
+
+function collectDefaultReexports(source: string, byLocal: Map<string, string>, order: string[]): void {
+  const pattern = /export\s*\{\s*default\s+as\s+([A-Z]\w*)\s*\}\s*from\s*["']\.\/[^"']+\.(?:svelte|astro)["']/g;
+  for (const match of source.matchAll(pattern)) {
+    const exported = match[1];
+    if (exported && !byLocal.has(exported)) {
+      order.push(exported);
+      byLocal.set(exported, exported);
+    }
+  }
+}
+
+function parseExportItem(
+  raw: string,
+  fromPath: string | undefined,
+  componentBindings: ReadonlySet<string>,
+): { local: string; exported: string; aliased: boolean } | undefined {
+  const item = raw.trim();
+  if (item === "" || item.startsWith("type ")) return undefined;
+  const parts = item.split(/\s+as\s+/);
+  const local = parts[0]?.trim() ?? "";
+  const exported = (parts[1] ?? parts[0])?.trim() ?? "";
+  if (fromPath === undefined && !componentBindings.has(local)) return undefined;
+  if (!/^[A-Z]/.test(exported)) return undefined;
+  return { local, exported, aliased: parts.length > 1 };
+}
+
+function indexPartNames(source: string, preferredRoot: string): string[] {
+  const componentBindings = componentImportsOf(source);
+  const byLocal = new Map<string, string>();
+  const order: string[] = [];
+  collectDefaultReexports(source, byLocal, order);
+
+  for (const match of source.matchAll(/export\s*\{([^}]*)\}(?:\s*from\s*["']([^"']+)["'])?/g)) {
+    const fromPath = match[2];
+    if (fromPath !== undefined && !/\.(?:svelte|astro)$/.test(fromPath)) continue;
+    for (const raw of (match[1] ?? "").split(",")) {
+      const entry = parseExportItem(raw, fromPath, componentBindings);
+      if (!entry) continue;
+      if (!byLocal.has(entry.local)) order.push(entry.local);
+      if (!byLocal.has(entry.local) || entry.aliased) byLocal.set(entry.local, entry.exported);
+    }
+  }
+  const result = order.map((local) => byLocal.get(local) ?? local);
+  const rootIndex = result.findIndex(
+    (name) => name === preferredRoot || name === `${preferredRoot}Root` || name === "Root",
+  );
+  if (rootIndex > 0) {
+    const [rootName] = result.splice(rootIndex, 1);
+    if (rootName) result.unshift(rootName);
+  }
+  return result;
+}
+
+function addDestructuredProp(part: string, aliases: Map<string, string>, localProps: Set<string>): void {
+  const trimmed = part.trim();
+  if (trimmed === "" || trimmed.startsWith("...")) return;
+  const withoutDefault = trimmed.split("=")[0]?.trim() ?? "";
+  const aliasMatch = /^(?:"([^"]+)"|(\w+))\s*:\s*(\w+)$/.exec(withoutDefault);
+  if (aliasMatch) {
+    const propName = aliasMatch[1] ?? aliasMatch[2] ?? "";
+    const localVar = aliasMatch[3] ?? "";
+    if (propName && localVar) {
+      aliases.set(localVar, propName);
+      localProps.add(localVar);
+    }
+    return;
+  }
+  const nameMatch = /^(?:"([^"]+)"|(\w+))$/.exec(withoutDefault);
+  const name = nameMatch?.[1] ?? nameMatch?.[2];
+  if (name) localProps.add(name);
+}
+
+function parseDestructuredProps(destructured: string): {
+  aliases: Map<string, string>;
+  localProps: Set<string>;
+} {
+  const aliases = new Map<string, string>();
+  const localProps = new Set<string>();
+  for (const part of destructured.split(",")) addDestructuredProp(part, aliases, localProps);
+  return { aliases, localProps };
+}
+
+function collectSnippetTypeSlots(typeAnnotation: string, names: Set<string>): void {
+  for (const match of typeAnnotation.matchAll(/(?:"([^"]+)"|(\w+))\s*\??\s*:\s*([^;},\n]+)/g)) {
+    const propName = match[1] ?? match[2] ?? "";
+    const typeText = match[3] ?? "";
+    if (propName === "children" || /\)\[\]/.test(typeText)) continue;
+    if (/(?:^|\|\s*)(?:import\("svelte"\)\.)?Snippet\b/.test(typeText.trim())) names.add(propName);
+  }
+}
+
+function collectRenderedSlots(
+  source: string,
+  localProps: ReadonlySet<string>,
+  localSnippets: ReadonlySet<string>,
+  aliases: ReadonlyMap<string, string>,
+  names: Set<string>,
+): void {
+  for (const match of source.matchAll(/\{@render\s+(\w+)\s*(?:\?\.)?\(/g)) {
+    const id = match[1] ?? "";
+    if (!localProps.has(id) || localSnippets.has(id)) continue;
+    const propName = aliases.get(id) ?? id;
+    if (propName !== "children" && !/^[A-Z]/.test(propName)) names.add(propName);
+  }
+}
+
+function svelteSlotsFor(source: string): string[] {
+  const localSnippets = new Set([...source.matchAll(/\{#snippet\s+(\w+)/g)].map((match) => match[1] ?? ""));
+  const propsMatch = /(?:let|const)\s*\{([\s\S]*?)\}\s*(?::\s*([\s\S]*?))?\s*=\s*\$props\(\)/.exec(source);
+  if (!propsMatch) return [];
+  const [, destructured = "", typeAnnotation = ""] = propsMatch;
+  const { aliases, localProps } = parseDestructuredProps(destructured);
+  const names = new Set<string>();
+  collectSnippetTypeSlots(typeAnnotation, names);
+  collectRenderedSlots(source, localProps, localSnippets, aliases, names);
+  return [...names].sort();
+}
+
+function astroSlotsFor(source: string): string[] {
+  const names = new Set<string>();
+  for (const match of source.matchAll(/<slot\b[^>]*\bname\s*=\s*["']([^"']+)["']/g)) {
+    const name = match[1];
+    if (name && name !== "default") names.add(name);
+  }
+  for (const match of source.matchAll(/Astro\.slots\.(?:has|render)\(\s*["']([^"']+)["']/g)) {
+    const name = match[1];
+    if (name && name !== "default") names.add(name);
+  }
+  const aliasMatch = /const\s+(\w+)\s*=\s*\(\s*\w+\s*:\s*string\s*\)\s*=>\s*Astro\.slots\.has\(/.exec(source);
+  if (aliasMatch?.[1]) {
+    const helperPattern = new RegExp(`\\b${aliasMatch[1]}\\(\\s*["']([^"']+)["']`, "g");
+    for (const match of source.matchAll(helperPattern)) {
+      const name = match[1];
+      if (name && name !== "default") names.add(name);
+    }
+  }
+  return [...names].sort();
+}
+
+const resolvedAstroFile = (piece: (typeof PIECES)[number]): string | undefined =>
+  isReal(piece.astroFile)
+    ? piece.astroFile
+    : piece.astro !== "not yet" && isReal(piece.svelteFile)
+      ? piece.svelteFile.replace(/\.svelte$/, ".astro")
+      : undefined;
+
+function readIfExists(file: string | undefined, cache: Map<string, string>): string | undefined {
+  if (!file || !existsSync(file)) return undefined;
+  const cached = cache.get(file);
+  if (cached !== undefined) return cached;
+  const text = readFileSync(file, "utf8");
+  cache.set(file, text);
+  return text;
+}
+
+function piecePartsEntry(
+  piece: (typeof PIECES)[number],
+  astroPath: string | undefined,
+  cache: Map<string, string>,
+): KitParts | undefined {
+  const svelteDir = isReal(piece.svelteFile) ? UI_SUBPATH.exec(piece.svelteFile)?.[1] : undefined;
+  const starwindDir = astroPath ? STARWIND_SUBPATH.exec(astroPath)?.[1] : undefined;
+  const svelteIndex = svelteDir ? readIfExists(join(svelteRoot, svelteDir, "index.ts"), cache) : undefined;
+  const starwindIndex = starwindDir ? readIfExists(join(astroRoot, starwindDir, "index.ts"), cache) : undefined;
+  const svelteParts = svelteIndex ? indexPartNames(svelteIndex, piece.name) : [];
+  const astroParts = starwindIndex ? indexPartNames(starwindIndex, piece.name) : [];
+  if (svelteParts.length <= 1 && astroParts.length <= 1) return undefined;
+  return {
+    ...(svelteParts.length > 1 ? { svelte: svelteParts } : {}),
+    ...(astroParts.length > 1 ? { astro: astroParts } : {}),
+  };
+}
+
+function pieceSlotsEntry(svelteFile: string | undefined, astroFile: string | undefined): KitSlots | undefined {
+  const svelteSlots = svelteFile && existsSync(svelteFile) ? svelteSlotsFor(readFileSync(svelteFile, "utf8")) : [];
+  const astroSlots = astroFile && existsSync(astroFile) ? astroSlotsFor(readFileSync(astroFile, "utf8")) : [];
+  if (svelteSlots.length === 0 && astroSlots.length === 0) return undefined;
+  return {
+    ...(svelteSlots.length > 0 ? { svelte: svelteSlots } : {}),
+    ...(astroSlots.length > 0 ? { astro: astroSlots } : {}),
+  };
+}
 
 const kitExports = (): KitExports => {
   const uiRoot = join(svelteRoot, "ui");
@@ -51,11 +251,39 @@ const kitExports = (): KitExports => {
         indexExportNames(readFileSync(join(uiRoot, entry.name, "index.ts"), "utf8")),
       ]),
   );
-  const astroRoot = join(root, "packages/brand-astro/src");
+  const indexCache = new Map<string, string>();
+  const parts: Record<string, KitParts> = {};
+  const slots: Record<string, KitSlots> = {};
+  const uiPropEntries: { name: string; file: string }[] = [];
+
+  for (const piece of PIECES) {
+    const astroPath = resolvedAstroFile(piece);
+    const partEntry = piecePartsEntry(piece, astroPath, indexCache);
+    if (partEntry) parts[piece.name] = partEntry;
+
+    const svelteFull = isReal(piece.svelteFile) ? join(svelteRoot, piece.svelteFile) : undefined;
+    const astroFull = astroPath ? join(astroRoot, astroPath) : undefined;
+    const slotEntry = pieceSlotsEntry(svelteFull, astroFull);
+    if (slotEntry) slots[piece.name] = slotEntry;
+
+    if (
+      piece.props === undefined &&
+      isReal(piece.svelteFile) &&
+      piece.svelteFile.startsWith("ui/") &&
+      svelteFull &&
+      existsSync(svelteFull)
+    ) {
+      uiPropEntries.push({ name: piece.name, file: svelteFull });
+    }
+  }
+
   return {
     subpaths,
     svelteFile: (path) => existsSync(join(svelteRoot, path)),
     astroFile: (path) => existsSync(join(astroRoot, path)),
+    parts: sortedKeys(parts),
+    slots: sortedKeys(slots),
+    componentProps: sortedKeys(uiComponentProps(uiPropEntries, CORE_PROPS_FILE)),
   };
 };
 

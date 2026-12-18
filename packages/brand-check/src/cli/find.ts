@@ -1,5 +1,6 @@
 import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
+import { parseFramework, type Framework } from "./framework.ts";
 import { docsUrl, pieceNamed, primitiveOf, registry, type Family, type Piece, type Recipe } from "./registry.ts";
 
 export const findUsage = `Usage: hmziq-brand find <need> [options]
@@ -9,10 +10,11 @@ curated keywords, component and family names, replaced names, recipes, drivers,
 visuals and jobs. Prints the top 3 matches, each with its recipe, imports and docs URL.
 
 Options:
-  --compact    print one compact line per match
-  --list       print one-line inventory rows (up to 10)
-  --json       print the matches as a JSON array
-  -h, --help   show this
+  --framework <svelte|astro|all>  filter imports to one framework (auto-detected)
+  --compact                       print one compact line per match
+  --list                          print one-line inventory rows (up to 10)
+  --json                          print the matches as a JSON array
+  -h, --help                      show this
 
 Exit 1 when nothing matches.`;
 
@@ -277,35 +279,41 @@ function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
     });
 }
 
-function toMatch(entry: Entry): Match {
+function supportsFramework(entry: Entry, framework: Framework): boolean {
+  if (framework === "astro") return (entry.primitive?.astro?.import ?? null) !== null;
+  if (framework === "svelte") return (entry.primitive?.svelte?.import ?? null) !== null;
+  return true;
+}
+
+function toMatch(entry: Entry, framework: Framework): Match {
   const primitive = entry.primitive;
   return {
     title: entry.label,
     replaces: entry.replaces,
     driver: entry.driver,
     recipe: entry.recipe,
-    svelte: primitive?.svelte?.import ?? null,
-    astro: primitive?.astro?.import ?? null,
+    svelte: framework === "astro" ? null : (primitive?.svelte?.import ?? null),
+    astro: framework === "svelte" ? null : (primitive?.astro?.import ?? null),
     docs: primitive?.docs ? docsUrl(primitive.docs) : null,
     score: entry.score,
   };
 }
 
-export function findMatches(need: string, limit = defaultLimit): Match[] {
+export function findMatches(need: string, limit = defaultLimit, framework: Framework = "all"): Match[] {
   const query = queryWords(need);
   if (query.length === 0) return [];
   const ranked = [
     ...registry.families.flatMap((family) => familyEntries(need, query, family)),
     ...pieceEntries(need, query),
   ]
-    .filter((entry) => entry.score >= minimumScore)
+    .filter((entry) => entry.score >= minimumScore && supportsFramework(entry, framework))
     .sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
   const top = ranked[0]?.score ?? 0;
   const floor = top >= 12 ? Math.max(4, Math.floor(top * 0.35)) : minimumScore;
   return ranked
     .filter((entry) => entry.score >= floor)
     .slice(0, limit)
-    .map(toMatch);
+    .map((entry) => toMatch(entry, framework));
 }
 
 function format(match: Match, rank: number): string[] {
@@ -337,8 +345,8 @@ export const find: Command = {
   name: "find",
   summary: "find the primitive and driver for a UI need",
   usage: findUsage,
-  run(argv) {
-    return new Promise<number>((resolve) => resolve(execute(argv)));
+  run(argv, cwd) {
+    return new Promise<number>((resolve) => resolve(execute(argv, cwd)));
   },
 };
 
@@ -348,6 +356,7 @@ function parse(argv: string[]) {
     allowPositionals: true,
     options: {
       help: { type: "boolean", short: "h", default: false },
+      framework: { type: "string" },
       json: { type: "boolean", default: false },
       compact: { type: "boolean", default: false },
       list: { type: "boolean", default: false },
@@ -355,7 +364,7 @@ function parse(argv: string[]) {
   });
 }
 
-function execute(argv: string[]): number {
+function execute(argv: string[], cwd: string): number {
   let parsed: ReturnType<typeof parse>;
   try {
     parsed = parse(argv);
@@ -367,12 +376,18 @@ function execute(argv: string[]): number {
     console.log(findUsage);
     return 0;
   }
+  let framework: Framework;
+  try {
+    framework = parseFramework(values.framework, cwd);
+  } catch (error) {
+    return usageError(error, findUsage);
+  }
   const need = positionals.join(" ").trim();
   if (need === "") {
     console.error(`find needs a need, for example: hmziq-brand find "toc"\n\n${findUsage}`);
     return 2;
   }
-  const matches = findMatches(need, values.list ? listLimit : defaultLimit);
+  const matches = findMatches(need, values.list ? listLimit : defaultLimit, framework);
   if (values.json) {
     console.log(JSON.stringify(matches, null, 2));
     return matches.length > 0 ? 0 : 1;
