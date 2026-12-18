@@ -34,7 +34,7 @@ export {
   resolveScopes,
   scopeExemption,
 } from "./src/config.ts";
-export type { BrandConfig, LegacyConfig, LoadedConfig, Profile, ResolvedScope, ScopeConfig } from "./src/config.ts";
+export type { BrandConfig, LoadedConfig, Profile, ResolvedScope, ScopeConfig } from "./src/config.ts";
 
 const scanners = {
   colors,

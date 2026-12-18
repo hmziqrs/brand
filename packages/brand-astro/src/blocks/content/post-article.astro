@@ -1,27 +1,21 @@
 ---
-import { ArrowUpRight } from "@lucide/astro";
 import type { PostArticleProps } from "@hmziqrs/brand-core/props";
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import { brandkit_kit_post_related } from "$paraglide/messages/brandkit_kit_post_related.js";
-import { brandkit_kit_post_tldr } from "$paraglide/messages/brandkit_kit_post_tldr.js";
 import BackLink from "#brand/blocks/site/back-link.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import CtaPanel from "./cta-panel.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import Section from "#brand/blocks/site/section.astro";
-import SummaryBox from "#brand/blocks/site/summary-box.astro";
 import NewsletterBand from "#brand/blocks/sections/newsletter-band.astro";
-import CodeBlock from "#brand/components/code-block.astro";
-import Marker from "#brand/components/marker.astro";
 import Byline from "./byline.astro";
 import DocsPager from "./docs-pager.astro";
 import PostContents from "./post-contents.astro";
 import PostHeader from "./post-header.astro";
 import PostList from "./post-list.astro";
-import PullQuote from "./pull-quote.astro";
 import ShareBar from "./share-bar.astro";
 import ReadingShell from "./reading-shell.astro";
 
@@ -30,7 +24,7 @@ type Props = Root<"article", PostArticleProps>;
 const {
   post,
   url,
-  toc: tocProp,
+  toc = [],
   contents = "inline",
   contentsSide = "left",
   author: authorProp,
@@ -45,10 +39,6 @@ const {
   labels,
   newsletter = Boolean(site.newsletter),
   tone,
-  intro,
-  tldr,
-  sections = [],
-  quote,
   prev,
   next,
   pagerLabels,
@@ -58,15 +48,11 @@ const {
 
 const band = typeof newsletter === "object" ? newsletter : {};
 const relatedLabel = relatedTitle ?? labels?.related ?? brandkit_kit_post_related();
-const tldrLabel = labels?.tldr ?? brandkit_kit_post_tldr();
 const body = Astro.slots.has("default");
-const legacy = !body && (Boolean(intro) || Boolean(tldr) || sections.length > 0);
-const toc = tocProp ?? sections.map((s) => ({ id: s.id, label: s.title }));
 const author = authorProp === false ? undefined : (authorProp ?? site.author);
 const tagLink = tagHref ?? site.tagHref;
 const tags = post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t) }));
 const picture = Boolean(post.cover || post.art);
-const para = "text-base text-foreground";
 const shareProps = typeof share === "object" ? share : {};
 const relatedSlot = Astro.slots.has("related");
 const rightRail = Astro.slots.has("aside");
@@ -122,62 +108,6 @@ const railCols = endColumn
             <Prose size="post" copy class={recipes.measure}>
               <slot />
             </Prose>
-          )
-        }
-        {
-          legacy && (
-            <div class={recipes.measure}>
-              {intro && <p class={para}>{intro}</p>}
-              {tldr && (
-                <SummaryBox label={tldrLabel} class="mt-8 text-base text-foreground">
-                  {tldr}
-                </SummaryBox>
-              )}
-              {sections.map((s) => (
-                <Fragment>
-                  <h2 id={s.id} class="mt-16 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-section font-medium text-balance text-foreground">
-                    {s.title}
-                  </h2>
-                  {s.blocks.map((b, i) => (
-                    <Fragment>
-                      {b.kind === "p" ? (
-                        <p class={cn(para, "mt-6")}>{b.text}</p>
-                      ) : b.kind === "list" ? (
-                        <ul class={cn(para, "mt-6 flex flex-col gap-2")}>
-                          {b.items.map((li) => (
-                            <li class="flex gap-3">
-                              <Marker class="mt-[0.6em] text-brand-ink" />
-                              {li}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : b.kind === "code" ? (
-                        <CodeBlock code={b.text} lang={b.lang ?? "bash"} class="mt-6" />
-                      ) : (
-                        <ul class="mt-6 flex flex-col border-t border-border">
-                          {b.items.map((l) => (
-                            <li class="border-b border-border">
-                              <a href={l.href} target="_blank" rel="noopener noreferrer" class={cn("group flex items-start gap-4 py-4", recipes.focusRing)}>
-                                <span class="min-w-0 flex-1 text-base">
-                                  <span class="font-medium text-foreground underline decoration-brand-ink/50 underline-offset-4 group-hover:decoration-brand-ink">{l.label}</span>
-                                  <span class="text-muted-foreground">{`: ${l.text}`}</span>
-                                </span>
-                                <ArrowUpRight class="lucide mt-1 size-4 shrink-0 text-brand-ink" />
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {quote && s.id === quote.section && i === quote.after && (
-                        <PullQuote variant="oxide" repeated class="my-12 lg:-mx-12">
-                          {quote.text}
-                        </PullQuote>
-                      )}
-                    </Fragment>
-                  ))}
-                </Fragment>
-              ))}
-            </div>
           )
         }
           <slot name="after" />

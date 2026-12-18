@@ -73,10 +73,10 @@
 {#snippet footerContent()}
 	<SiteFooter
 		backdrop="heat"
-		site={site.wordmark}
+		wordmark={site.wordmark}
 		maker={site.maker}
 		href={localizeHref('/')}
-		tagline={site.tagline}
+		lede={site.tagline}
 		{columns}
 		command={install}
 		{status}
@@ -91,9 +91,9 @@
 	head={head ?? { canonical: false, theme: false, pathname: page.url.pathname }}
 	path={page.url.pathname}
 	rhythm="flush"
-	site={site.wordmark}
 	maker={site.maker}
 	nav={{
+		wordmark: site.wordmark,
 		links,
 		cta,
 		github: site.github,

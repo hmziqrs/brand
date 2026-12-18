@@ -575,7 +575,6 @@
 @hmziqrs/brand-core/social
 @hmziqrs/brand-core/social/*
 @hmziqrs/brand-core/sources.css
-@hmziqrs/brand-core/strings
 @hmziqrs/brand-core/structured-data
 @hmziqrs/brand-core/system.css
 @hmziqrs/brand-core/tab-strip

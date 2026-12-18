@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
-import { kitStrings } from "@hmziqrs/brand-core/strings";
 import { startRenderer, type Renderer } from "./render.ts";
 
 let renderer: Renderer | null = null;
@@ -28,7 +27,7 @@ describe("SiteLayout skip link", () => {
     const first = FOCUSABLE.exec(html)?.[0] ?? "";
     expect(first).toContain('href="#main"');
     expect(first).toContain("sr-only");
-    expect(html).toContain(`>${kitStrings.nav.skip}</span></a>`);
+    expect(html).toContain(">Skip to content</span></a>");
     expect(html).toMatch(/<main\b[^>]*\sid="main"[^>]*\stabindex="-1"/);
   });
 

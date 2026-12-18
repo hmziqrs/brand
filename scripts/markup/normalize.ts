@@ -120,12 +120,16 @@ function stockSlot(name: string | undefined, attrs: Map<string, string>, out: Li
   return false;
 }
 
+function isSkippedElement(tag: string, attrs: Map<string, string>): boolean {
+  if (SKIPPED.has(tag)) return true;
+  if (tag === "dialog" && !attrs.has("open")) return true;
+  return attrs.has("data-prose-copy");
+}
+
 function visitElement(node: Node, hidden: boolean, out: Lists): void {
   const tag = node.tagName ?? node.nodeName;
-  if (SKIPPED.has(tag)) return;
   const attrs = attributes(node.attrs ?? []);
-
-  if (tag === "dialog" && !attrs.has("open")) return;
+  if (isSkippedElement(tag, attrs)) return;
   const name = attrs.get("data-slot") ?? attrs.get("data-part");
   if (name !== undefined && STOCK_CLOSED.test(name)) return;
   if (stockSlot(name, attrs, out)) return;

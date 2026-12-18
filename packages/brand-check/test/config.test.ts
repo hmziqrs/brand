@@ -63,19 +63,11 @@ describe("discovery", () => {
     config(root, "brand.config.json", { scopes: [] });
     write(root, "string/package.json", JSON.stringify({ brand: "Acme" }));
     write(root, "object/package.json", JSON.stringify({ brand: { color: "red" } }));
-    for (const name of ["string", "object"]) {
+    write(root, "check/package.json", JSON.stringify({ brand: { check: { warn: ["labels"] } } }));
+    for (const name of ["string", "object", "check"]) {
       const found = await findConfig(join(root, name, "src"), root);
       expect(found?.path).toBe(join(root, "brand.config.json"));
     }
-  });
-
-  test("finds a package.json brand fallback", async () => {
-    const root = join(dir, "pkg-walk");
-    mkdirSync(join(root, ".git"), { recursive: true });
-    write(root, "package.json", JSON.stringify({ brand: { check: { warn: ["labels"] } } }));
-    const found = await findConfig(join(root, "src"), root);
-    expect(found?.path).toBe(join(root, "package.json"));
-    expect(found?.legacy?.warn).toEqual(["labels"]);
   });
 });
 
@@ -92,16 +84,16 @@ describe("loading", () => {
     }
   });
 
-  test("package.json brand.check keeps the old shape", async () => {
+  test("package.json brand.check is rejected when loaded explicitly", async () => {
     const root = join(dir, "legacy");
     const file = write(
       root,
       "package.json",
       JSON.stringify({ brand: { check: { exempt: ["src/og/**"], warn: "labels", stylesheet: "src/app.css" } } }),
     );
-    const loaded = await loadConfig(file);
-    expect(loaded.legacy).toEqual({ exempt: ["src/og/**"], warn: ["labels"], stylesheet: ["src/app.css"] });
-    expect(loaded.config).toEqual({});
+    const error = await loadConfig(file).catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(ConfigError);
+    expect((error as Error).message).toContain("check is unknown");
   });
 
   test("a ts config names the Node type-stripping floor", async () => {
@@ -133,7 +125,6 @@ describe("loading", () => {
       JSON.stringify({ brand: { since: "HEAD~1", scopes: [{ paths: ["src"] }] } }),
     );
     const loaded = await loadConfig(file);
-    expect(loaded.legacy).toBeUndefined();
     expect(loaded.config.since).toBe("HEAD~1");
   });
 
@@ -548,11 +539,10 @@ describe("check command", () => {
     expect(out.stderr.trim().split("\n")).toHaveLength(1);
   });
 
-  test("a missing legacy stylesheet is a one-line config error", () => {
-    const root = join(dir, "cli-legacy-sheet");
+  test("a missing default stylesheet is a one-line config error", () => {
+    const root = join(dir, "cli-default-sheet");
     write(root, "src/a.astro", '<div class="text-green-500">x</div>\n');
-    write(root, "package.json", JSON.stringify({ brand: { check: { stylesheet: "src/nope.css" } } }));
-    const out = run(["check"], root);
+    const out = run(["check", "--stylesheet", "src/nope.css"], root);
     expect(out.status).toBe(2);
     expect(out.stderr).toContain("stylesheet does not exist");
     expect(out.stderr.trim().split("\n")).toHaveLength(1);

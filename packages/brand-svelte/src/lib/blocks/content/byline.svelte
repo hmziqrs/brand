@@ -6,7 +6,7 @@
 	import { brandkit_kit_post_author_on } from "$paraglide/messages/brandkit_kit_post_author_on.js";
 	import { isolate } from "@hmziqrs/brand-core/i18n/format";
 	import { brandkit_kit_post_written_by } from "$paraglide/messages/brandkit_kit_post_written_by.js";
-	import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
+	import { socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
 	import type { BylineProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { focusRing, type } from "@hmziqrs/brand-core/recipes";
@@ -24,26 +24,14 @@
 		label,
 		labels,
 		socials: showSocials = true,
-		name,
-		symbol,
-		links,
 		class: className,
 		...rest
 	}: BylineProps & Omit<HTMLAttributes<HTMLDivElement>, keyof BylineProps> = $props();
 
-	const legacy: Author | undefined = $derived(
-		name
-			? {
-					name,
-					symbol,
-					socials: links?.map((l): Social => ({ platform: platformOf(l.label) ?? platformOf(l.href) ?? "link", href: l.href, label: l.label })),
-				}
-			: undefined,
-	);
 	const bylineLocale = brandLocale();
 	const localizedAuthor = (candidate: Author | undefined): Author | undefined =>
 		candidate?.href?.startsWith("/") ? { ...candidate, href: localizedPath(candidate.href, bylineLocale, { locales, baseLocale }) } : candidate;
-	const author: Author | undefined = $derived(localizedAuthor(authorProp ?? legacy ?? brandSite().author));
+	const author: Author | undefined = $derived(localizedAuthor(authorProp ?? brandSite().author));
 	const markSymbol = $derived(author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : ""));
 	const socials: readonly Social[] = $derived(showSocials ? (author?.socials ?? []) : []);
 	const avatar = $derived(author?.avatar);

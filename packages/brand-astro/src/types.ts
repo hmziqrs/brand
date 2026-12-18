@@ -8,7 +8,6 @@ export type {
   PostSection,
   ReleasePictureInfo,
   SpotState,
-  TopicTone,
 } from "@hmziqrs/brand-core/data";
 
 import type { HTMLAttributes, HTMLTag } from "astro/types";

@@ -78,10 +78,6 @@
       "types": "./dist/site.d.ts",
       "default": "./dist/site.js"
     },
-    "./strings": {
-      "types": "./dist/strings.d.ts",
-      "default": "./dist/strings.js"
-    },
     "./credit": {
       "types": "./dist/credit.d.ts",
       "default": "./dist/credit.js"

@@ -19,18 +19,15 @@
 	let {
 		head,
 		path,
-		rhythm: rhythmProp,
+		rhythm = "landing",
 		nav = {},
 		footer = {},
 		labels,
-		site: siteAlias,
 		maker,
-		layout,
 		mainClassName,
 		banner,
 		header,
 		"nav-end": navEnd,
-		extra,
 		after,
 		footerContent,
 		legal,
@@ -42,7 +39,6 @@
 		legal?: Snippet;
 		header?: Snippet;
 		"nav-end"?: Snippet;
-		extra?: Snippet;
 		after?: Snippet;
 		footerContent?: Snippet;
 		headContent?: Snippet;
@@ -50,28 +46,12 @@
 	} = $props();
 
 	const skipLabel = $derived(labels?.skip ?? brandkit_kit_nav_skip());
-	const rhythm = $derived(rhythmProp ?? layout ?? "landing");
-	const hasEnd = $derived(navEnd !== undefined || extra !== undefined);
-	const navProps = $derived(
-		nav === false
-			? false
-			: {
-					...(siteAlias ? { wordmark: siteAlias } : {}),
-					...(maker ? { maker } : {}),
-					...(extra !== undefined && nav.toggle === undefined ? { toggle: false } : {}),
-					...nav,
-				},
-	);
-	const footerProps = $derived(footer === false ? false : { ...(siteAlias ? { wordmark: siteAlias } : {}), ...footer, ...(legal ? { legal } : {}) });
+	const navProps = $derived(nav === false ? false : { ...(maker ? { maker } : {}), ...nav });
+	const footerProps = $derived(footer === false ? false : { ...footer, ...(legal ? { legal } : {}) });
 </script>
 
 <SiteHead {...head} pathname={head.pathname ?? path} />
 <svelte:head>{@render headContent?.()}</svelte:head>
-
-{#snippet end()}
-	{@render navEnd?.()}
-	{@render extra?.()}
-{/snippet}
 
 <a href="#main" data-slot="skip-link" class={cn("sr-only start-0 top-0 m-0 border bg-background text-sm text-foreground rounded-control focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:m-0", focusRing)}><span class="block px-3 py-2">{skipLabel}</span></a>
 <div class="flex min-h-screen flex-col bg-background text-foreground">
@@ -79,7 +59,7 @@
 	{#if header}
 		{@render header()}
 	{:else if navProps}
-		<NavBar currentPath={path} {...navProps} toggle={navProps.toggle ?? true} extra={hasEnd ? end : undefined} />
+		<NavBar currentPath={path} {...navProps} toggle={navProps.toggle ?? true} end={navEnd} />
 	{/if}
 	<main id="main" tabindex="-1" class={cn("flex-1 outline-none", rhythms[rhythm], mainClassName)}>
 		{@render children?.()}

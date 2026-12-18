@@ -4,7 +4,6 @@
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import type { SiteFooterProps } from "@hmziqrs/brand-core/props";
 	import type { Social } from "@hmziqrs/brand-core/vocabulary";
-	import { platformOf } from "@hmziqrs/brand-core/social";
 	import { focusRing, signatureSize, type as typeRole } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import { SIGNATURE_CLASS } from "@hmziqrs/brand-core/logo";
@@ -49,23 +48,18 @@
 		variant: variantProp,
 		backdrop = "none",
 		wordmark: wordmarkProp,
-		site: siteAlias,
 		lede: ledeProp,
-		tagline: taglineProp,
 		columns: columnsProp,
 		note: noteProp,
 		rss: rssProp,
 		maker: makerProp,
 		socials: socialsProp,
 		family: familyProp,
-		more,
 		credit = true,
 		signature = config.signature,
 		edit,
 		href = config.link("/"),
 		legal: legalProp = config.legal,
-		github,
-		x,
 		size = "wide",
 		stage: stageProp,
 		intro: introProp,
@@ -85,10 +79,10 @@
 
 	const variant = $derived(variantProp ?? (backdrop === "none" ? config.footer.variant : "columns"));
 	const backdropOn = $derived(backdrop !== "none");
-	const wordmark = $derived(wordmarkProp ?? siteAlias ?? config.wordmark);
+	const wordmark = $derived(wordmarkProp ?? config.wordmark);
 	const maker = $derived(makerProp === false ? undefined : (makerProp ?? config.maker));
-	const lede = $derived(ledeProp ?? taglineProp ?? config.tagline);
-	const family = $derived(familyProp ?? more ?? true);
+	const lede = $derived(ledeProp ?? config.tagline);
+	const family = $derived(familyProp ?? true);
 	const columnList = $derived(
 		columnsProp ??
 			config.footer.columns.map((col) => ({
@@ -96,11 +90,8 @@
 				links: col.links.map((l) => ({ ...l, href: config.link(l.href), external: l.external ?? config.isExternal(l.href) })),
 			})),
 	);
-	const asSocial = (s: Social | { label: string; href: string }): Social =>
-		"platform" in s ? s : { platform: platformOf(s.label) ?? platformOf(s.href) ?? "link", href: s.href, label: s.label };
-	const legacy: Social[] = $derived([...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])]);
 	const socials: readonly Social[] = $derived(
-		socialsProp?.map(asSocial) ?? (legacy.length ? legacy : backdropOn ? [] : config.socials.map((s) => ({ ...s, href: config.link(s.href) }))),
+		socialsProp ?? (backdropOn ? [] : config.socials.map((s) => ({ ...s, href: config.link(s.href) }))),
 	);
 	const note = $derived(noteProp);
 	const footerLocale = brandLocale();
@@ -221,7 +212,7 @@
 	data-variant={variant}
 	data-backdrop={backdropOn ? backdrop : undefined}
 	data-pointer-host={stageProp || calm || backdrop === "dot" ? "" : undefined}
-	family={full && family ? { site: siteAlias ?? (backdropOn ? wordmark : undefined) } : false}
+	family={full && family ? { site: backdropOn ? wordmark : undefined } : false}
 	{size}
 	{credit}
 	legal={legalProp}

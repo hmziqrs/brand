@@ -15,8 +15,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 
 	let {
 		title,
-		lede: ledeProp,
-		summary,
+		lede,
 		date,
 		updated,
 		readingTime,
@@ -28,16 +27,13 @@ import { container } from "@hmziqrs/brand-core/recipes";
 		tags = [],
 		cover,
 		art,
-		width: widthProp,
-		layout,
+		width = "narrow",
 		align = "rail",
 		coverMode = "frame",
 		back,
 		class: className, ...rest
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PostHeaderProps & { class?: string } = $props();
 
-	const lede = $derived(ledeProp ?? summary);
-	const width = $derived(widthProp ?? layout ?? "narrow");
 	const wide = $derived(width === "wide");
 	const rail = $derived(wide && align === "rail");
 	const author = $derived(authorProp === false ? undefined : (authorProp ?? brandSite().author));

@@ -2,7 +2,6 @@ import type { Channel, DateInput, Picture } from "./vocabulary.ts";
 import type { HeadImage } from "./head.ts";
 import type { LineArtKind } from "./motion/line-art.ts";
 import type { EmblemShape } from "./motion/scenes/emblem.ts";
-import type { Tone } from "./tones.ts";
 
 export type BookStep = {
   n: string;
@@ -61,9 +60,6 @@ export type PostSection = { id: string; title: string; blocks: PostBlock[] };
 export type ReleasePictureInfo = { tag: string; caption: string; drawing?: boolean };
 
 export type SpotState = { current: string | null };
-
-/** @deprecated use Site.topicTone */
-export type TopicTone = (topic: string) => Tone | undefined;
 
 export type Crumb = { label: string; href?: string };
 

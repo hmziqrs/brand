@@ -498,7 +498,6 @@ export type FooterSocialsLabels = {
 
 export type FooterSocialsProps = {
   socials?: readonly Social[];
-  links?: readonly { label: string; href: string }[];
   labels?: Partial<FooterSocialsLabels>;
 };
 
@@ -518,24 +517,19 @@ export type FooterCta = {
 export type SiteFooterProps = {
   labels?: Partial<SiteFooterLabels>;
   wordmark?: string;
-  site?: string;
   lede?: string;
-  tagline?: string;
   columns?: readonly FooterColumn[];
   note?: string;
   rss?: string | false;
   maker?: string | false;
   family?: boolean;
-  more?: boolean;
   credit?: boolean;
   signature?: string | false;
   edit?: Link;
   href?: string;
   legal?: string;
   variant?: "calm" | "columns" | "simple" | "minimal";
-  socials?: readonly (Social | { label: string; href: string })[];
-  github?: string;
-  x?: string;
+  socials?: readonly Social[];
   size?: "default" | "wide";
   backdrop?: FooterBackdrop;
   hint?: string;
@@ -560,7 +554,6 @@ export type NavBarProps = {
   wordmark?: string;
   maker?: string | false;
   href?: string;
-  site?: string;
   size?: "default" | "wide";
   rowClass?: string;
   links?: readonly NavItem[];

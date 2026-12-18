@@ -1,7 +1,9 @@
 import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
 import { changeSegments, shortLine, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
 import { pickPlural } from "@hmziqrs/brand-core/i18n/plural";
-import { fill } from "@hmziqrs/brand-core/strings";
+
+const fill = (template: string, values: Readonly<Record<string, string | number>>): string =>
+  template.replace(/\{(\w+)\}/g, (hole, key: string) => (key in values ? String(values[key]) : hole));
 
 const pageLocale = (): string => document.documentElement.lang || "en";
 

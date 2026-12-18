@@ -1,6 +1,6 @@
 ---
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
+import { socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
 import type { BylineProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
@@ -9,7 +9,7 @@ import { isolate } from "@hmziqrs/brand-core/i18n/format";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { getLocale, baseLocale as projectBaseLocale, locales as projectLocales } from "$paraglide/runtime.js";
 import { brandkit_kit_post_written_by } from "$paraglide/messages/brandkit_kit_post_written_by.js";
-import type { Author, Root, Social } from "#brand/types.ts";
+import type { Author, Root } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Mark from "#brand/components/mark.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
@@ -17,23 +17,16 @@ import ThemedImage from "#brand/components/themed-image.astro";
 
 type Props = Root<"div", BylineProps>;
 
-const { author: authorProp, label, socials: showSocials = true, name, symbol, links, labels, class: className, ...rest } = Astro.props;
+const { author: authorProp, label, socials: showSocials = true, labels, class: className, ...rest } = Astro.props;
 const writtenBy = label ?? labels?.writtenBy ?? brandkit_kit_post_written_by();
 const authorOn = labels?.authorOn ?? ((personName: string, platform: string) => brandkit_kit_post_author_on({ name: isolate(personName), platform }));
 
-const legacy: Author | undefined = name
-  ? {
-      name,
-      symbol,
-      socials: links?.map((l): Social => ({ platform: platformOf(l.label) ?? platformOf(l.href) ?? "link", href: l.href, label: l.label })),
-    }
-  : undefined;
 const bylineLocale = (Astro.locals as { locale?: string }).locale ?? getLocale();
 const localizedAuthor = (candidate: Author | undefined): Author | undefined =>
   candidate?.href?.startsWith("/")
     ? { ...candidate, href: localizedPath(candidate.href, bylineLocale, { locales: projectLocales, baseLocale: projectBaseLocale }) }
     : candidate;
-const author = localizedAuthor(authorProp ?? legacy ?? site.author);
+const author = localizedAuthor(authorProp ?? site.author);
 const markSymbol = author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : "");
 const socials = showSocials ? (author?.socials ?? []) : [];
 ---

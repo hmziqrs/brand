@@ -300,8 +300,6 @@ describe("cli", () => {
     write("cli/src/a.astro", '<span class="font-mono uppercase">x</span>');
     expect(run(["check"], root).status).toBe(1);
     expect(run(["check", "--warn", "labels"], root).status).toBe(0);
-    write("cli/package.json", JSON.stringify({ brand: { check: { warn: ["labels"] } } }));
-    expect(run(["check"], root).status).toBe(0);
   });
 
   test("json format", () => {

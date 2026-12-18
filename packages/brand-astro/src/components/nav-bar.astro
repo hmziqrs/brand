@@ -30,13 +30,12 @@ const {
   align = "end",
   variant = "bar",
   sticky = false,
-  toggle = !Astro.slots.has("extra"),
+  toggle = true,
   announcement = null,
   announcementKey = `${config.id}-announce-dismissed`,
   wordmark: wordmarkProp,
   maker: makerProp,
   href = config.link("/"),
-  site: siteAlias,
   size = "wide",
   rowClass,
   labels,
@@ -44,7 +43,7 @@ const {
   ...rest
 } = Astro.props;
 
-const wordmark = wordmarkProp ?? siteAlias ?? config.wordmark;
+const wordmark = wordmarkProp ?? config.wordmark;
 const maker = makerProp === false ? undefined : (makerProp ?? config.maker);
 const github = githubProp === false ? undefined : (githubProp ?? (config.github ? config.link(config.github) : undefined));
 const fromConfig = ctaProp === undefined && config.cta ? { ...config.cta, href: config.link(config.cta.href) } : undefined;
@@ -66,7 +65,7 @@ const links: MenuItem[] = (linksProp ?? config.nav).map((item) => {
 const half = Math.ceil(links.length / 2);
 const actions = { links, cta, secondary, github, toggle, labels, size };
 const hasStart = Astro.slots.has("start");
-const hasEnd = Astro.slots.has("end") || Astro.slots.has("extra");
+const hasEnd = Astro.slots.has("end");
 const hasMenu = Astro.slots.has("menu");
 const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control text-lg", focusRing);
 ---
@@ -85,7 +84,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
           <NavBarMenu links={links} align={align} labels={labels} />
         </div>
         <NavBarActions {...actions} pill>
-          {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
+          {hasEnd && <Fragment slot="end"><slot name="end" /></Fragment>}
           {hasMenu && <Fragment slot="menu"><slot name="menu" /></Fragment>}
         </NavBarActions>
       </Glass>
@@ -113,7 +112,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
               <NavBarMenu links={links.slice(half)} align="end" label={labels?.more ?? brandkit_common_more()} />
             </div>
             <NavBarActions {...actions}>
-              {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
+              {hasEnd && <Fragment slot="end"><slot name="end" /></Fragment>}
               {hasMenu && <Fragment slot="menu"><slot name="menu" /></Fragment>}
             </NavBarActions>
           </div>
@@ -129,7 +128,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
             <NavBarMenu links={links} align={align} labels={labels} />
           </div>
           <NavBarActions {...actions}>
-            {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
+            {hasEnd && <Fragment slot="end"><slot name="end" /></Fragment>}
             {hasMenu && <Fragment slot="menu"><slot name="menu" /></Fragment>}
           </NavBarActions>
         </Container>

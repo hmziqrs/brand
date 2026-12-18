@@ -12,7 +12,6 @@ export type {
   PostSection,
   ReleasePictureInfo,
   SpotState,
-  TopicTone,
 } from "#brand/types.ts";
 export type { TopicShelf } from "@hmziqrs/brand-core/vocabulary";
 export type { Link as ReleaseLink } from "@hmziqrs/brand-core/vocabulary";

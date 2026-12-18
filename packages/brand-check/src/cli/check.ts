@@ -17,7 +17,7 @@ import {
   scopeExemption,
   sourceRules,
 } from "../../index.ts";
-import type { Finding, HtmlRule, LegacyConfig, LoadedConfig, ResolvedScope, Rule, SourceRule } from "../../index.ts";
+import type { Finding, HtmlRule, LoadedConfig, ResolvedScope, Rule, SourceRule } from "../../index.ts";
 import type { Command } from "./command.ts";
 
 export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
@@ -53,16 +53,15 @@ type Input = {
   cliWarn: string[];
   values: Parsed["values"];
 };
-type LegacyPlan = {
-  kind: "legacy";
+type DefaultPlan = {
+  kind: "default";
   cwd: string;
+  dir: string;
   paths: readonly string[];
   htmlDir: string | undefined;
   stylesheet: readonly string[];
   srcRules: readonly SourceRule[];
   pageRules: readonly HtmlRule[];
-  exempt: readonly string[];
-  exemptDir: string;
   warn: ReadonlySet<Rule>;
   format: Format;
   since: string | undefined;
@@ -78,7 +77,7 @@ type ScopeRun = {
   since: string | undefined;
 };
 type ScopePlan = { kind: "scopes"; cwd: string; scopes: readonly ScopeRun[]; format: Format };
-type RunPlan = LegacyPlan | ScopePlan;
+type RunPlan = DefaultPlan | ScopePlan;
 type GroupPlan = { kind: "group"; cwd: string; format: Format; groups: readonly RunPlan[] };
 type Plan = ExitPlan | GroupPlan;
 type Collected = { label: string; findings: readonly Finding[]; warn: ReadonlySet<Rule> };
@@ -147,7 +146,7 @@ function validate(parsed: Parsed): Input | ExitPlan {
   return { format, givenPaths: positionals, requested, cliWarn, values };
 }
 
-function legacyRules(
+function defaultRules(
   requested: readonly string[] | undefined,
   stylesheet: readonly string[],
 ): { srcRules: SourceRule[]; pageRules: HtmlRule[] } | ExitPlan {
@@ -158,11 +157,11 @@ function legacyRules(
   if (requested !== undefined) {
     return stop(
       2,
-      "The classes rule needs a Tailwind stylesheet: --stylesheet <css> or scopes[].stylesheet in brand.config.ts / package.json brand.check.",
+      "The classes rule needs a Tailwind stylesheet: --stylesheet <css> or scopes[].stylesheet in brand.config.ts.",
     );
   }
   console.error(
-    "classes skipped: no Tailwind stylesheet found (set brand.check.stylesheet in package.json or brand.config.ts).",
+    "classes skipped: no Tailwind stylesheet found (pass --stylesheet or set scopes[].stylesheet in brand.config.ts).",
   );
   return { srcRules: srcRules.filter((rule) => rule !== "classes"), pageRules };
 }
@@ -206,7 +205,7 @@ function overlapPaths(scopePaths: readonly string[], targets: readonly string[])
   return out;
 }
 
-function legacyTargets(
+function defaultTargets(
   givenPaths: readonly string[],
   values: Parsed["values"],
   cwd: string,
@@ -226,12 +225,6 @@ function legacyTargets(
   return { paths: paths.map((path) => resolve(cwd, path)), htmlDir };
 }
 
-const legacyWarn = (config: LegacyConfig | undefined, cliWarn: readonly Rule[]): ReadonlySet<Rule> =>
-  new Set([...(config?.warn ?? []), ...cliWarn]);
-
-const legacySince = (input: Input, loaded: LoadedConfig | null): string | undefined =>
-  input.values.since ?? loaded?.config.since;
-
 function defaultStylesheets(cwd: string): string[] {
   return ["src/styles/app.css", "src/styles/global.css", "src/app.css"]
     .map((path) => join(cwd, path))
@@ -239,14 +232,14 @@ function defaultStylesheets(cwd: string): string[] {
     .slice(0, 1);
 }
 
-function legacyPaths(
+function defaultPaths(
   loaded: LoadedConfig | null,
   input: Input,
   cwd: string,
   groupPaths?: readonly string[],
 ): { paths: string[]; htmlDir: string | undefined; dir: string } | ExitPlan {
   const dir = loaded?.dir ?? cwd;
-  const targets = legacyTargets(
+  const targets = defaultTargets(
     groupPaths ?? input.givenPaths,
     input.values,
     cwd,
@@ -255,38 +248,33 @@ function legacyPaths(
   return "kind" in targets ? targets : { ...targets, dir };
 }
 
-function legacyPlan(
+function defaultPlan(
   loaded: LoadedConfig | null,
   input: Input,
   cwd: string,
   groupPaths?: readonly string[],
 ): RunPlan | ExitPlan {
-  const planned = legacyPaths(loaded, input, cwd, groupPaths);
+  const planned = defaultPaths(loaded, input, cwd, groupPaths);
   if ("kind" in planned) return planned;
   const { paths, htmlDir, dir } = planned;
-  const config = loaded?.legacy;
   const cliSheets = csv(input.values.stylesheet).map((path) => resolve(cwd, path));
-  const stylesheet =
-    [cliSheets, (config?.stylesheet ?? []).map((path) => resolve(dir, path)), defaultStylesheets(cwd)].find(
-      (list) => list.length > 0,
-    ) ?? [];
-  const rules = legacyRules(input.requested, stylesheet);
+  const stylesheet = cliSheets.length > 0 ? cliSheets : defaultStylesheets(cwd);
+  const rules = defaultRules(input.requested, stylesheet);
   if ("kind" in rules) return rules;
   const missing = rules.srcRules.includes("classes") ? missingStylesheet(stylesheet) : undefined;
   if (missing !== undefined) return stop(2, `${loaded?.path ?? cwd}: stylesheet does not exist: ${missing}`);
   return {
-    kind: "legacy",
+    kind: "default",
     cwd,
+    dir,
     paths,
     htmlDir,
     stylesheet,
     srcRules: rules.srcRules,
     pageRules: rules.pageRules,
-    exempt: config?.exempt ?? [],
-    exemptDir: dir,
-    warn: legacyWarn(config, input.cliWarn.filter(isRule)),
+    warn: new Set(input.cliWarn.filter(isRule)),
     format: input.format,
-    since: legacySince(input, loaded),
+    since: input.values.since ?? loaded?.config.since,
   };
 }
 
@@ -373,7 +361,7 @@ function planFor(
   targets: readonly string[] | undefined,
 ): RunPlan | ExitPlan {
   if (loaded !== null && (loaded.config.scopes?.length ?? 0) > 0) return scopePlan(loaded, input, cwd, targets);
-  return legacyPlan(loaded, input, cwd, targets);
+  return defaultPlan(loaded, input, cwd, targets);
 }
 
 async function groupedPlan(input: Input, cwd: string): Promise<Plan> {
@@ -434,23 +422,20 @@ async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
   }
 }
 
-async function runLegacy(plan: LegacyPlan): Promise<Collected[]> {
+async function runDefault(plan: DefaultPlan): Promise<Collected[]> {
   const findings: Finding[] = [];
   if (plan.paths.length > 0 && plan.srcRules.length > 0) {
     findings.push(
       ...(await checkSource(plan.paths, {
         rules: plan.srcRules,
-        exempt: plan.exempt,
-        cwd: plan.exemptDir,
+        cwd: plan.dir,
         stylesheet: plan.stylesheet.length > 0 ? plan.stylesheet : undefined,
         since: plan.since,
       })),
     );
   }
   if (plan.htmlDir !== undefined && plan.pageRules.length > 0) {
-    findings.push(
-      ...(await checkHtml(plan.htmlDir, { rules: plan.pageRules, exempt: plan.exempt, cwd: plan.exemptDir })),
-    );
+    findings.push(...(await checkHtml(plan.htmlDir, { rules: plan.pageRules, cwd: plan.dir })));
   }
   return [{ label: "", findings, warn: plan.warn }];
 }
@@ -479,7 +464,7 @@ async function runScope(run: ScopeRun): Promise<Finding[]> {
 }
 
 function runGroup(plan: RunPlan): Promise<Collected[]> {
-  if (plan.kind === "legacy") return runLegacy(plan);
+  if (plan.kind === "default") return runDefault(plan);
   return Promise.all(
     plan.scopes.map(async (run) => ({ label: run.scope.name, findings: await runScope(run), warn: run.warn })),
   );
@@ -492,7 +477,7 @@ function runPlan(plan: GroupPlan): Promise<Collected[]> {
 const plural = (count: number, word: string): string => `${count} ${word}${count === 1 ? "" : "s"}`;
 
 function scopeText(plan: RunPlan): string[] {
-  if (plan.kind === "legacy")
+  if (plan.kind === "default")
     return [
       plan.paths.length > 0 ? `source: ${plan.paths.map((path) => show(plan.cwd, path)).join(" ")}` : "",
       plan.htmlDir !== undefined ? `html: ${show(plan.cwd, plan.htmlDir)}` : "",

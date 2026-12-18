@@ -8,7 +8,6 @@ export type {
   PostSection,
   ReleasePictureInfo,
   SpotState,
-  TopicTone,
 } from "@hmziqrs/brand-core/data";
 import type { Component } from "svelte";
 import type { Channel as CoreChannel } from "@hmziqrs/brand-core/vocabulary";

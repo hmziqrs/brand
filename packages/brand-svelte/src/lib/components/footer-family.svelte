@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
 	import { brandkit_kit_footer_family } from "$paraglide/messages/brandkit_kit_footer_family.js";
-	import { kitStrings } from "@hmziqrs/brand-core/strings";
 	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
 	import Mark from "./mark.svelte";
@@ -23,7 +22,7 @@
 	const heading = $derived(
 		title ??
 			labels?.title ??
-			(config.family.title && config.family.title !== kitStrings.footer.family
+			(config.family.title && config.family.title !== "More sites"
 				? config.family.title
 				: brandkit_kit_footer_family()),
 	);

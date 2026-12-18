@@ -75,7 +75,6 @@ export type SummaryBoxProps = {
 };
 
 export type ContainerProps = {
-  width?: "narrow" | "default" | "wide";
   size?: "narrow" | "default" | "wide";
 };
 
@@ -240,7 +239,6 @@ export type EmptyStateProps = {
   seed?: string;
   title: string;
   as?: "h2" | "h3" | "p";
-  lede?: string;
   description?: string;
 };
 
@@ -267,9 +265,7 @@ export type SiteLayoutProps = {
   rhythm?: "landing" | "page" | "flush";
   nav?: Partial<NavBarProps> | false;
   footer?: Partial<SiteFooterProps> | false;
-  site?: string;
   maker?: string;
-  layout?: "landing" | "page";
   mainClassName?: string;
   labels?: Partial<SiteLayoutLabels>;
 };

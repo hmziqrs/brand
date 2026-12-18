@@ -132,15 +132,15 @@ const demoSocials = [
   { platform: "x" as const, href: "https://x.com/" },
 ];
 const footerSocials = [
-  { label: "GitHub", href: "https://github.com/" },
-  { label: "X", href: "https://x.com/" },
-  { label: "RSS", href: "#" },
+  { platform: "github" as const, href: "https://github.com/" },
+  { platform: "x" as const, href: "https://x.com/" },
+  { platform: "rss" as const, href: "#" },
 ];
 const personalSocials = [
-  { label: "GitHub", href: "https://github.com/" },
-  { label: "LinkedIn", href: "https://linkedin.com/" },
-  { label: "X", href: "https://x.com/" },
-  { label: "Email", href: "mailto:hello@example.com" },
+  { platform: "github" as const, href: "https://github.com/" },
+  { platform: "linkedin" as const, href: "https://linkedin.com/" },
+  { platform: "x" as const, href: "https://x.com/" },
+  { platform: "mail" as const, href: "mailto:hello@example.com" },
 ];
 
 ---
@@ -597,10 +597,10 @@ const personalSocials = [
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="material"</h2></Container>
     <div data-footer="closing">
       <SiteFooter backdrop="material"
-        site="example"
+        wordmark="example"
         maker="studio"
         href="#"
-        tagline="A small studio. We build web, mobile, and desktop software, carefully."
+        lede="A small studio. We build web, mobile, and desktop software, carefully."
         columns={studioColumns}
         cta={{ title: "Got an app in mind?", primary: { label: "Start a project", href: "#" }, secondary: { label: "See our work", href: "#" } }}
         status="Available for new projects"
@@ -608,17 +608,17 @@ const personalSocials = [
         aside="Remote · replies within a working day"
       />
     </div>
-    <div data-footer="plain"><SiteFooter backdrop="material" site="example" maker="studio" href="#" tagline="A small studio. We build web, mobile, and desktop software, carefully." columns={studioColumns} legal="© 2026 example. A small studio." /></div>
+    <div data-footer="plain"><SiteFooter backdrop="material" wordmark="example" maker="studio" href="#" lede="A small studio. We build web, mobile, and desktop software, carefully." columns={studioColumns} legal="© 2026 example. A small studio." /></div>
     <Container size="wide"><p class="text-sm text-muted-foreground">With a closing line, and plain. Always dark; the dithered name rusts under the cursor.</p></Container>
   </section>
 
   <section id="footer-backdrop-dot" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="dot"</h2></Container>
     <SiteFooter backdrop="dot"
-      site="example"
+      wordmark="example"
       maker="by example"
       href="#"
-      tagline="Open-source tools, one person at the keyboard. Every project gets real tests before it ships."
+      lede="Open-source tools, one person at the keyboard. Every project gets real tests before it ships."
       columns={footerColumns}
       status="All checks green"
       socials={footerSocials}
@@ -629,10 +629,10 @@ const personalSocials = [
   <section id="footer-backdrop-glyph" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="glyph"</h2></Container>
     <SiteFooter backdrop="glyph"
-      site="example"
+      wordmark="example"
       maker="by example"
       href="#"
-      tagline="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them."
+      lede="Experiments in four languages: UI challenges, small games, command-line tools and what grew out of them."
       columns={footerColumns}
 
       socials={footerSocials}
@@ -643,10 +643,10 @@ const personalSocials = [
   <section id="footer-backdrop-heat" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="heat"</h2></Container>
     <SiteFooter backdrop="heat"
-      site="example"
+      wordmark="example"
       maker="by example"
       href="#"
-      tagline="A separate command for every account. Your existing settings stay untouched."
+      lede="A separate command for every account. Your existing settings stay untouched."
       columns={footerColumns}
       command="bun add -g example-multi"
       status={{ label: "Latest release 0.9.2", href: "#" }}
@@ -659,10 +659,10 @@ const personalSocials = [
   <section id="footer-backdrop-voxel" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="voxel"</h2></Container>
     <SiteFooter backdrop="voxel"
-      site="example"
+      wordmark="example"
       maker="by example"
       href="#"
-      tagline="One repo for the whole desktop app. Run it, then start deleting what you don’t need."
+      lede="One repo for the whole desktop app. Run it, then start deleting what you don’t need."
       columns={footerColumns}
 
       cta={{ title: "Start with the whole app.", primary: { label: "Get started", href: "#" }, secondary: { label: "Read the docs", href: "#" } }}
@@ -675,9 +675,9 @@ const personalSocials = [
   <section id="footer-backdrop-hatch" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="hatch"</h2></Container>
     <SiteFooter backdrop="hatch"
-      site="example"
+      wordmark="example"
       href="#"
-      tagline="Software engineer. I build tools for the command line, the desktop and the web."
+      lede="Software engineer. I build tools for the command line, the desktop and the web."
       columns={personalColumns}
       contact={{ label: "Get in touch", href: "mailto:hello@example.com" }}
       socials={personalSocials}
