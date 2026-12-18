@@ -72,8 +72,15 @@ export type DocsPage = Omit<PageRef, "pieces"> & {
   doNot: readonly string[];
   props: readonly string[];
 };
-export type PropsRow = { name: string; type: string; optional: boolean };
+export type PropsRow = { name: string; type: string; optional: boolean; default?: string };
 export type PropsTable = Record<string, PropsRow[]>;
+export type CliPieceDetail = {
+  props?: readonly string[];
+  parts?: KitParts;
+  slots?: KitSlots;
+  note?: string;
+  example?: { svelte?: string; astro?: string };
+};
 export type Snippet = { svelte?: string; astro?: string };
 export type Snippets = Record<string, Snippet>;
 export type RegistryPiece = {
@@ -99,6 +106,8 @@ export type CliRegistryData = {
   version: string;
   families: readonly Family[];
   keywords: Readonly<Record<string, readonly string[]>>;
+  types?: Readonly<Record<string, string>>;
+  pieceDetails?: Readonly<Record<string, CliPieceDetail>>;
   pieces: readonly CliRegistryPiece[];
   pages: readonly CliRegistryPage[];
 };
@@ -810,17 +819,29 @@ export type KitExports = {
   parts?: Readonly<Record<string, KitParts>>;
   slots?: Readonly<Record<string, KitSlots>>;
   componentProps?: PropsTable;
+  types?: Readonly<Record<string, string>>;
+  examples?: Readonly<Record<string, { svelte?: string; astro?: string }>>;
 };
 
 type KitImports = { svelte: string | null; astro: string | null; astroFile: string | null };
 
 const UI_DIR = /^(ui\/[^/]+)\//;
 
+const UI_EXPORT_ALIASES: Readonly<Record<string, string>> = {
+  InputOtp: "InputOTP",
+  NavigationMenu: "NavigationMenuRoot",
+  ResizablePanelGroup: "ResizablePaneGroup",
+  UiMarker: "Marker",
+  Sonner: "Toaster",
+  UiCommand: "Command",
+};
+
 function svelteImportFor(piece: Piece, kit: KitExports): string | null {
   if (!isReal(piece.svelteFile)) return null;
   const dir = UI_DIR.exec(piece.svelteFile)?.[1];
-  if (dir !== undefined && kit.subpaths.get(dir)?.has(piece.name))
-    return `import { ${piece.name} } from "@hmziqrs/brand-svelte/${dir}"`;
+  const exportName = UI_EXPORT_ALIASES[piece.name] ?? piece.name;
+  if (dir !== undefined && kit.subpaths.get(dir)?.has(exportName))
+    return `import { ${exportName} } from "@hmziqrs/brand-svelte/${dir}"`;
   if (!kit.svelteFile(piece.svelteFile)) return null;
   if (piece.svelteFile.startsWith("components/") || piece.svelteFile.startsWith("blocks/"))
     return `import ${piece.name} from "@hmziqrs/brand-svelte/${piece.svelteFile}"`;
@@ -915,7 +936,8 @@ function guideMarkdown(slug: string): string | undefined {
   return undefined;
 }
 
-const formatPropRow = (row: PropsRow): string => `${row.name}${row.optional ? "?" : ""}: ${row.type}`;
+const formatPropRow = (row: PropsRow): string =>
+  `${row.name}${row.optional ? "?" : ""}: ${row.type}${row.default ? ` = ${row.default}` : ""}`;
 
 function propsSection(page: DocsPage, props: PropsTable, compact: boolean): string | undefined {
   if (compact) {
@@ -1115,6 +1137,42 @@ export function registryData(
   };
 }
 
+const MAINTENANCE_NOTE =
+  /\b(?:candidate to merge|no component to merge|still |not yet|todo|plan to|merge onto|merge with|revisit)\b/i;
+
+function cleanSharedJobReason(reason: string | undefined): string | undefined {
+  const trimmed = reason?.trim();
+  if (!trimmed || MAINTENANCE_NOTE.test(trimmed)) return undefined;
+  return trimmed;
+}
+
+function piecePropLines(piece: Piece, props: PropsTable, kit: KitExports): string[] | undefined {
+  const rawProps = piece.props ? props[piece.props] : kit.componentProps?.[piece.name];
+  return rawProps && rawProps.length > 0 ? rawProps.map(formatPropRow) : undefined;
+}
+
+function buildPieceDetail(piece: Piece, props: PropsTable, kit: KitExports): CliPieceDetail | undefined {
+  const candidates: [string, unknown][] = [
+    ["props", piecePropLines(piece, props, kit)],
+    ["parts", kit.parts?.[piece.name]],
+    ["slots", kit.slots?.[piece.name]],
+    ["note", cleanSharedJobReason(piece.sharedJobReason)],
+    ["example", kit.examples?.[piece.name]],
+  ];
+  const entries = candidates.filter((pair) => pair[1] !== undefined);
+  return entries.length > 0 ? (Object.fromEntries(entries) as CliPieceDetail) : undefined;
+}
+
+function cliPieceDetails(props: PropsTable, kit: KitExports): Record<string, CliPieceDetail> {
+  const details: Record<string, CliPieceDetail> = {};
+  for (const piece of PIECES) {
+    if (piece.role === "internal" || piece.role === "deprecated") continue;
+    const entry = buildPieceDetail(piece, props, kit);
+    if (entry) details[piece.name] = entry;
+  }
+  return details;
+}
+
 export function cliRegistryData(
   composes: Readonly<Record<string, readonly string[]>>,
   props: PropsTable,
@@ -1122,10 +1180,13 @@ export function cliRegistryData(
   kit: KitExports,
 ): CliRegistryData {
   const full = registryData(composes, props, snippets, kit);
+  const pieceDetails = cliPieceDetails(props, kit);
   return {
     version: full.version,
     families: full.families,
     keywords: KEYWORDS,
+    ...(kit.types && Object.keys(kit.types).length > 0 ? { types: kit.types } : {}),
+    ...(Object.keys(pieceDetails).length > 0 ? { pieceDetails } : {}),
     pieces: full.pieces.map((piece) => ({
       name: piece.name,
       role: piece.role,

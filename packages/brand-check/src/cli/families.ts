@@ -8,7 +8,8 @@ Lists the component families: one line each, with the primitive, its drivers
 and the docs URL.
 
 Options:
-  --json       print the families as a JSON array
+  --compact    omit docs origin and empty drivers
+  --json       print the families as compact JSON
   -h, --help   show this`;
 
 export const families: Command = {
@@ -16,7 +17,7 @@ export const families: Command = {
   summary: "list the component families and their drivers",
   usage: familiesUsage,
   run(argv) {
-    return new Promise<number>((resolve) => resolve(execute(argv)));
+    return Promise.resolve(execute(argv));
   },
 };
 
@@ -26,6 +27,7 @@ function parse(argv: string[]) {
     allowPositionals: false,
     options: {
       help: { type: "boolean", short: "h", default: false },
+      compact: { type: "boolean", default: false },
       json: { type: "boolean", default: false },
     },
   });
@@ -50,10 +52,16 @@ function execute(argv: string[]): number {
     docs: family.docs === null ? null : docsUrl(family.docs),
   }));
   if (values.json) {
-    console.log(JSON.stringify(rows, null, 2));
+    console.log(JSON.stringify(rows));
     return 0;
   }
   for (const row of rows) {
+    if (values.compact) {
+      const drivers = row.drivers.length > 0 ? ` [${row.drivers.join("|")}]` : "";
+      const path = row.docs ? `  ${row.docs.replace(/^https:\/\/brand\.hmziq\.rs/, "")}` : "";
+      console.log(`${row.family}  ${row.primitive}${drivers}${path}`);
+      continue;
+    }
     const drivers = row.drivers.length > 0 ? row.drivers.join("|") : "none";
     console.log(`${row.family}  ${row.primitive}  drivers: ${drivers}  ${row.docs ?? ""}`.trimEnd());
   }
