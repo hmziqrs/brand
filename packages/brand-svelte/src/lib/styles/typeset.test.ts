@@ -35,6 +35,8 @@ test("should preserve existing content when appending response", async () => {
   await render(TypesetChat);
 
   const existing = page.getByTestId("existing-block").element();
+  existing.getBoundingClientRect();
+  await document.fonts.ready;
   const presentation = presentationOf(existing);
 
   await userEvent.click(page.getByRole("button", { name: "Continue response", exact: true }));

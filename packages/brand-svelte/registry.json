@@ -675,6 +675,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -734,6 +735,7 @@
 			],
 			"registryDependencies": [
 				"local:brand-icon",
+				"local:direction",
 				"local:mark",
 				"local:themed-image",
 				"local:ui-button",
@@ -1056,6 +1058,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:glass",
 				"local:list-row",
 				"local:ui-kbd",
@@ -1288,6 +1291,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:mark",
 				"local:turnstile",
 				"local:ui-button",
@@ -1447,6 +1451,7 @@
 			"registryDependencies": [
 				"local:brand-icon",
 				"local:copy-button",
+				"local:direction",
 				"local:marker",
 				"local:ui-button",
 				"local:ui-command",
@@ -1725,6 +1730,28 @@
 			]
 		},
 		{
+			"name": "direction",
+			"type": "registry:lib",
+			"title": "direction",
+			"description": "Files from \"direction\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/direction.svelte.ts",
+					"type": "registry:file",
+					"target": "direction.svelte.ts"
+				},
+				{
+					"path": "src/lib/i18n.ts",
+					"type": "registry:file",
+					"target": "i18n.ts"
+				}
+			]
+		},
+		{
 			"name": "dither-name",
 			"type": "registry:lib",
 			"title": "dither-name",
@@ -1823,6 +1850,7 @@
 				"local:brand-icon",
 				"local:container",
 				"local:copy-button",
+				"local:direction",
 				"local:docs-pager",
 				"local:docs-search",
 				"local:docs-sidebar",
@@ -1882,6 +1910,7 @@
 			],
 			"registryDependencies": [
 				"local:container",
+				"local:direction",
 				"local:docs-blocks",
 				"local:docs-pager",
 				"local:docs-search",
@@ -1912,6 +1941,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:glass",
 				"local:ui-kbd",
 				"local:utils"
@@ -2047,6 +2077,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:list-row",
 				"local:page-intro",
 				"local:tab-strip",
@@ -2264,6 +2295,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:list-row",
 				"local:ui-button",
 				"local:ui-progress",
@@ -3036,6 +3068,7 @@
 				"local:details-app-blocks",
 				"local:details-app-blocks-shared",
 				"local:diagonal-hatch",
+				"local:direction",
 				"local:dither-name",
 				"local:docs",
 				"local:docs-blocks",
@@ -3442,6 +3475,7 @@
 			],
 			"registryDependencies": [
 				"local:cta-panel",
+				"local:direction",
 				"local:legal-section",
 				"local:mark",
 				"local:page-intro",
@@ -3573,9 +3607,9 @@
 			],
 			"registryDependencies": [
 				"local:banner",
+				"local:direction",
 				"local:mark",
-				"local:ui-button",
-				"local:utils"
+				"local:ui-button"
 			],
 			"files": [
 				{
@@ -3605,6 +3639,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:mark",
 				"local:ui-button",
 				"local:utils"
@@ -3631,8 +3666,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:mark",
-				"local:utils"
+				"local:direction",
+				"local:mark"
 			],
 			"files": [
 				{
@@ -3948,6 +3983,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -4011,6 +4047,7 @@
 				"local:announcement",
 				"local:brand-icon",
 				"local:container",
+				"local:direction",
 				"local:glass",
 				"local:mark",
 				"local:theme-toggle",
@@ -4058,6 +4095,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:mark",
 				"local:ui-button",
 				"local:ui-input",
@@ -4171,6 +4209,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -4530,6 +4569,7 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
+				"local:direction",
 				"local:empty-state",
 				"local:line-art",
 				"local:mark",
@@ -4556,6 +4596,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:mark",
 				"local:tag",
 				"local:utils"
@@ -4675,6 +4716,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -4716,6 +4758,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:mark",
 				"local:tag",
 				"local:ui-button",
@@ -4741,6 +4784,7 @@
 			"registryDependencies": [
 				"local:back-link",
 				"local:code-block",
+				"local:direction",
 				"local:list-row",
 				"local:mark",
 				"local:page-intro",
@@ -4991,6 +5035,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:rail-group",
 				"local:rail-item",
 				"local:utils"
@@ -5034,6 +5079,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:tag",
 				"local:utils"
 			],
@@ -5103,6 +5149,7 @@
 				"local:big-numbers",
 				"local:container",
 				"local:content-blocks-shared",
+				"local:direction",
 				"local:drag-window",
 				"local:material-wash",
 				"local:product-hero",
@@ -5153,6 +5200,7 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
+				"local:direction",
 				"local:tag",
 				"local:utils"
 			],
@@ -5263,6 +5311,7 @@
 			"registryDependencies": [
 				"local:big-numbers",
 				"local:content-blocks-shared",
+				"local:direction",
 				"local:page-intro",
 				"local:past-releases",
 				"local:release-filters",
@@ -5471,6 +5520,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -5708,6 +5758,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:ring-gauge",
 				"local:utils"
 			],
@@ -5935,6 +5986,7 @@
 				"local:brand-icon",
 				"local:copy-button",
 				"local:copy-row",
+				"local:direction",
 				"local:mark",
 				"local:utils"
 			],
@@ -6082,6 +6134,7 @@
 				"local:container",
 				"local:copy-row",
 				"local:diagonal-hatch",
+				"local:direction",
 				"local:dither-name",
 				"local:dot-name",
 				"local:fit-wordmark",
@@ -6121,9 +6174,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:mark",
-				"local:theme-init",
-				"local:utils"
+				"local:theme-init"
 			],
 			"files": [
 				{
@@ -6608,6 +6661,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -6673,6 +6727,7 @@
 				"local:brand-icon",
 				"local:code-lines",
 				"local:copy-button",
+				"local:direction",
 				"local:glass",
 				"local:horizon-rings",
 				"local:mark",
@@ -7543,6 +7598,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -7921,6 +7977,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -8166,6 +8223,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -8390,6 +8448,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -8724,6 +8783,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -8948,6 +9008,7 @@
 				"tailwind-variants@^3.3.1"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -9073,6 +9134,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -9327,6 +9389,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -9357,6 +9420,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:ui-separator",
 				"local:utils"
 			],
@@ -9713,6 +9777,7 @@
 				"tailwind-variants@^3.3.1"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -9991,6 +10056,7 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:direction",
 				"local:utils"
 			],
 			"files": [
@@ -10084,16 +10150,6 @@
 					"path": "src/lib/brand-utils.ts",
 					"type": "registry:file",
 					"target": "brand-utils.ts"
-				},
-				{
-					"path": "src/lib/direction.svelte.ts",
-					"type": "registry:file",
-					"target": "direction.svelte.ts"
-				},
-				{
-					"path": "src/lib/i18n.ts",
-					"type": "registry:file",
-					"target": "i18n.ts"
 				}
 			]
 		},

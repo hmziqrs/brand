@@ -253,7 +253,8 @@ function generateSvelte(): number {
     exclude,
     versions: versionsFor(`${kitRoot}/package.json`),
     baseSeeds: [
-      { name: "utils", files: [abs(src, "brand-utils.ts"), abs(src, "direction.svelte.ts")] },
+      { name: "utils", files: [abs(src, "brand-utils.ts")] },
+      { name: "direction", files: [abs(src, "direction.svelte.ts")] },
       { name: "hooks-is-mobile", files: [abs(src, "hooks/is-mobile.svelte.ts")] },
       ...helperSeeds,
     ],
@@ -263,6 +264,11 @@ function generateSvelte(): number {
     catchAllName: catchAllName(src),
   };
   const items = shareLocalHelpers(buildItems(config), config);
+  const utilsFiles = items.find((item) => item.name === "utils")?.files ?? [];
+  if (utilsFiles.length !== 1)
+    throw new Error(
+      `shadcn-svelte writes every file of the utils item to the utils alias path, so utils must hold brand-utils.ts alone; move ${utilsFiles.filter((file) => file !== "brand-utils.ts").join(", ")} into its own item`,
+    );
 
   const labels = labelItems(items, pieceSeeds, stockSeeds);
   const registry = {
