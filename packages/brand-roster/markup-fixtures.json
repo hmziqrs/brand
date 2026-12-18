@@ -546,7 +546,7 @@
     },
     "Container": {
       "props": {
-        "width": "narrow"
+        "size": "narrow"
       },
       "slots": {
         "default": "<p>Three projects are live.</p>"
@@ -914,7 +914,7 @@
       "props": {
         "size": "block",
         "title": "No results yet.",
-        "lede": "Try a different filter."
+        "description": "Try a different filter."
       },
       "slots": {}
     },
@@ -1243,32 +1243,14 @@
           "tags": ["svelte", "kit"]
         },
         "url": "https://example.com/blog/svelte-kit",
-        "intro": "The kit now runs on Svelte 5 and keeps the same pieces.",
-        "tldr": "Svelte 5 is in. The pieces did not change.",
-        "sections": [
+        "toc": [
           {
             "id": "what-changed",
-            "title": "What changed",
-            "blocks": [
-              {
-                "kind": "p",
-                "text": "Runes replace the old store helpers."
-              },
-              {
-                "kind": "list",
-                "items": ["Props use $props.", "State uses $state."]
-              }
-            ]
+            "label": "What changed"
           },
           {
             "id": "next",
-            "title": "What is next",
-            "blocks": [
-              {
-                "kind": "p",
-                "text": "The next step is the Astro port of the shared pieces."
-              }
-            ]
+            "label": "What is next"
           }
         ],
         "share": true,
@@ -1280,6 +1262,7 @@
         "contentsSide": "right"
       },
       "slots": {
+        "default": "<p>The kit now runs on Svelte 5 and keeps the same pieces.</p><h2 id=\"what-changed\">What changed</h2><p>Runes replace the old store helpers.</p><ul><li>Props use $props.</li><li>State uses $state.</li></ul><h2 id=\"next\">What is next</h2><p>The next step is the Astro port of the shared pieces.</p>",
         "aside": "<p>Consumer aside</p>"
       },
       "expect": ["data-slot=\"reading-shell-end\"", "data-slot=\"toc\"", "data-post-aside"]
@@ -1296,32 +1279,14 @@
           "tags": ["svelte", "kit"]
         },
         "url": "https://example.com/blog/svelte-kit",
-        "intro": "The kit now runs on Svelte 5 and keeps the same pieces.",
-        "tldr": "Svelte 5 is in. The pieces did not change.",
-        "sections": [
+        "toc": [
           {
             "id": "what-changed",
-            "title": "What changed",
-            "blocks": [
-              {
-                "kind": "p",
-                "text": "Runes replace the old store helpers."
-              },
-              {
-                "kind": "list",
-                "items": ["Props use $props.", "State uses $state."]
-              }
-            ]
+            "label": "What changed"
           },
           {
             "id": "next",
-            "title": "What is next",
-            "blocks": [
-              {
-                "kind": "p",
-                "text": "The next step is the Astro port of the shared pieces."
-              }
-            ]
+            "label": "What is next"
           }
         ],
         "share": true,
@@ -1330,6 +1295,9 @@
           "href": "/blog"
         },
         "newsletter": false
+      },
+      "slots": {
+        "default": "<p>The kit now runs on Svelte 5 and keeps the same pieces.</p><h2 id=\"what-changed\">What changed</h2><p>Runes replace the old store helpers.</p><ul><li>Props use $props.</li><li>State uses $state.</li></ul><h2 id=\"next\">What is next</h2><p>The next step is the Astro port of the shared pieces.</p>"
       }
     },
     "BlogIndex": {
@@ -2000,18 +1968,6 @@
         "legal": "Made by a small team."
       }
     },
-    "SiteFooter#legacy-socials": {
-      "props": {
-        "wordmark": "Fieldnotes",
-        "socials": [
-          {
-            "label": "GitHub",
-            "href": "https://github.com/example"
-          }
-        ]
-      },
-      "expect": ["href=\"https://github.com/example\""]
-    },
     "PixelName": {
       "props": {
         "text": "Fieldnotes",
@@ -2483,9 +2439,9 @@
     "SiteFooter#material": {
       "props": {
         "backdrop": "material",
-        "site": "acme",
+        "wordmark": "acme",
         "maker": "by Acme Labs",
-        "tagline": "Small, plain tools for people who build things.",
+        "lede": "Small, plain tools for people who build things.",
         "columns": [
           {
             "title": "Product",
@@ -2533,9 +2489,9 @@
     "SiteFooter#dot": {
       "props": {
         "backdrop": "dot",
-        "site": "acme",
+        "wordmark": "acme",
         "maker": "by Acme Labs",
-        "tagline": "Small, plain tools for people who build things.",
+        "lede": "Small, plain tools for people who build things.",
         "columns": [
           {
             "title": "Product",
@@ -2567,7 +2523,7 @@
         "status": "All systems normal",
         "socials": [
           {
-            "label": "GitHub",
+            "platform": "github",
             "href": "https://github.com/example"
           }
         ]
@@ -2577,9 +2533,9 @@
     "SiteFooter#glyph": {
       "props": {
         "backdrop": "glyph",
-        "site": "acme",
+        "wordmark": "acme",
         "maker": "by Acme Labs",
-        "tagline": "Small, plain tools for people who build things.",
+        "lede": "Small, plain tools for people who build things.",
         "columns": [
           {
             "title": "Product",
@@ -2610,7 +2566,7 @@
         ],
         "socials": [
           {
-            "label": "GitHub",
+            "platform": "github",
             "href": "https://github.com/example"
           }
         ]
@@ -2620,9 +2576,9 @@
     "SiteFooter#heat": {
       "props": {
         "backdrop": "heat",
-        "site": "acme",
+        "wordmark": "acme",
         "maker": "by Acme Labs",
-        "tagline": "Small, plain tools for people who build things.",
+        "lede": "Small, plain tools for people who build things.",
         "columns": [
           {
             "title": "Product",
@@ -2658,7 +2614,7 @@
         },
         "socials": [
           {
-            "label": "GitHub",
+            "platform": "github",
             "href": "https://github.com/example"
           }
         ],
@@ -2669,9 +2625,9 @@
     "SiteFooter#voxel": {
       "props": {
         "backdrop": "voxel",
-        "site": "acme",
+        "wordmark": "acme",
         "maker": "by Acme Labs",
-        "tagline": "Small, plain tools for people who build things.",
+        "lede": "Small, plain tools for people who build things.",
         "columns": [
           {
             "title": "Product",
@@ -2718,9 +2674,9 @@
     "SiteFooter#hatch": {
       "props": {
         "backdrop": "hatch",
-        "site": "acme",
+        "wordmark": "acme",
         "maker": "by Acme Labs",
-        "tagline": "Small, plain tools for people who build things.",
+        "lede": "Small, plain tools for people who build things.",
         "columns": [
           {
             "title": "Product",
@@ -2755,7 +2711,7 @@
         },
         "socials": [
           {
-            "label": "GitHub",
+            "platform": "github",
             "href": "https://github.com/example"
           }
         ]

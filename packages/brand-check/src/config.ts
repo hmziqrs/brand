@@ -29,17 +29,10 @@ export interface BrandConfig {
   scopes?: readonly ScopeConfig[];
 }
 
-export interface LegacyConfig {
-  exempt: readonly string[];
-  warn: readonly Rule[];
-  stylesheet: readonly string[];
-}
-
 export interface LoadedConfig {
   path: string;
   dir: string;
   config: BrandConfig;
-  legacy?: LegacyConfig;
 }
 
 export interface ResolvedScope {
@@ -126,10 +119,6 @@ function rulesOf(list: readonly string[] | undefined, at: string, file: string):
 
 function expectRules(value: unknown, at: string, file: string): Rule[] | undefined {
   return value === undefined ? undefined : rulesOf(expectArray(value, at, file), at, file);
-}
-
-function legacyRules(value: unknown, at: string, file: string): Rule[] | undefined {
-  return value === undefined ? undefined : rulesOf(optionalList(value, at, file), at, file);
 }
 
 function expectProfile(value: unknown, at: string, file: string): Profile | undefined {
@@ -233,18 +222,6 @@ function readConfig(value: unknown, file: string): BrandConfig {
   };
 }
 
-function readLegacy(brand: Raw, file: string): LegacyConfig {
-  unknownKeys(brand, ["check"], "brand", file);
-  const check = brand.check;
-  if (!isRecord(check)) throw new ConfigError(file, "brand.check must be an object");
-  unknownKeys(check, ["exempt", "warn", "stylesheet"], "brand.check", file);
-  return {
-    exempt: optionalList(check.exempt, "brand.check.exempt", file) ?? [],
-    warn: legacyRules(check.warn, "brand.check.warn", file) ?? [],
-    stylesheet: optionalList(check.stylesheet, "brand.check.stylesheet", file) ?? [],
-  };
-}
-
 function readJson(file: string): unknown {
   try {
     return JSON.parse(readFileSync(file, "utf8"));
@@ -280,10 +257,7 @@ export async function loadConfig(path: string): Promise<LoadedConfig> {
     const brand = pkg.brand;
     if (brand === undefined) throw new ConfigError(file, 'has no "brand" key');
     if (!isRecord(brand)) throw new ConfigError(file, '"brand" must be an object');
-    const modern = brand.scopes !== undefined || brand.since !== undefined || brand.theme !== undefined;
-    return modern
-      ? { path: file, dir, config: readConfig(brand, file) }
-      : { path: file, dir, config: {}, legacy: readLegacy(brand, file) };
+    return { path: file, dir, config: readConfig(brand, file) };
   }
   if (file.endsWith(".json")) return { path: file, dir, config: readConfig(readJson(file), file) };
   return { path: file, dir, config: readConfig(await importConfig(file), file) };
@@ -295,9 +269,7 @@ function packageHasBrand(file: string): boolean {
     if (!isRecord(pkg)) return false;
     const brand = pkg.brand;
     if (!isRecord(brand)) return false;
-    return (
-      brand.check !== undefined || brand.scopes !== undefined || brand.since !== undefined || brand.theme !== undefined
-    );
+    return brand.scopes !== undefined || brand.since !== undefined || brand.theme !== undefined;
   } catch {
     return false;
   }

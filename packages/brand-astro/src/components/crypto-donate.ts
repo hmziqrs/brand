@@ -40,7 +40,9 @@ import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
 import { mountEach } from "@hmziqrs/brand-core/page";
 import { formatList, formatNumber } from "@hmziqrs/brand-core/i18n/format";
 import { pickPlural } from "@hmziqrs/brand-core/i18n/plural";
-import { fill } from "@hmziqrs/brand-core/strings";
+
+const fill = (template: string, values: Readonly<Record<string, string | number>>): string =>
+  template.replace(/\{(\w+)\}/g, (hole, key: string) => (key in values ? String(values[key]) : hole));
 
 function need<T extends Element = Element>(scope: ParentNode, selector: string): T {
   const found = scope.querySelector<T>(selector);

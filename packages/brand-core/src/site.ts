@@ -2,7 +2,6 @@ import { resolveCredit, type Credit, type CreditInput } from "./credit.ts";
 import { formatDate, type MonthStyle } from "./format.ts";
 import { applyTrailingSlash, joinBase, stripBase, type TrailingSlash } from "./paths.ts";
 import type { SocialPlatform } from "./social.ts";
-import { deepMerge, resolveStrings, type DeepPartial, type KitStrings } from "./strings.ts";
 import { toneFor, type CategoryTone } from "./tones.ts";
 import type { FirebaseAnalyticsInput } from "./firebase-analytics.ts";
 import type { TweaksConfig } from "./tweaks.ts";
@@ -20,7 +19,7 @@ import type {
   ThemeMode,
 } from "./vocabulary.ts";
 
-export type { Credit, CreditInput, DeepPartial, FamilyEntry, KitStrings };
+export type { Credit, CreditInput, FamilyEntry };
 
 export type SiteId = string;
 
@@ -60,7 +59,6 @@ export interface SiteInput {
   newsletter?: Newsletter;
   author?: Author;
   family?: FamilyInput;
-  strings?: DeepPartial<KitStrings>;
   credit?: CreditInput;
   preset?: SitePreset | readonly SitePreset[];
   topics?: {
@@ -93,7 +91,6 @@ export interface Site {
   entry?: FamilyEntry;
   others: readonly FamilyEntry[];
   family: { title: string; sites: readonly FamilyEntry[] };
-  strings: KitStrings;
   credit: Credit;
   name: string;
   shortName: string;
@@ -162,6 +159,23 @@ function handleFromHref(href: string): string | undefined {
   }
 }
 
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" &&
+  value !== null &&
+  !Array.isArray(value) &&
+  Object.getPrototypeOf(value) === Object.prototype;
+
+function deepMerge<T>(base: T, over: unknown): T {
+  if (over === undefined) return base;
+  if (!isPlainObject(base) || !isPlainObject(over)) return over as T;
+  const out: Record<string, unknown> = { ...base };
+  for (const [key, value] of Object.entries(over)) {
+    if (value === undefined) continue;
+    out[key] = key in out ? deepMerge(out[key], value) : value;
+  }
+  return out as T;
+}
+
 export function mergeSite(input: SiteInput): SiteInput {
   if (!input.preset) return input;
   const presets = (Array.isArray(input.preset) ? input.preset : [input.preset]) as readonly SitePreset[];
@@ -183,9 +197,9 @@ function familyEntries(familyInput: SiteInput["family"]): readonly FamilyEntry[]
   return familyInput;
 }
 
-function familyHeading(familyInput: SiteInput["family"], strings: KitStrings): string {
+function familyHeading(familyInput: SiteInput["family"]): string {
   const title = familyInput && "sites" in familyInput ? familyInput.title : undefined;
-  return pick(title, strings.footer.family);
+  return pick(title, "More sites");
 }
 
 function siteHost(url: string): string | undefined {
@@ -228,8 +242,7 @@ export function defineSite(siteInput: SiteInput): Site {
   const id = input.id;
   const familyInput = input.family;
   const familySites = familyEntries(familyInput);
-  const strings = resolveStrings(input.strings);
-  const familyTitle = familyHeading(familyInput, strings);
+  const familyTitle = familyHeading(familyInput);
   const entry: FamilyEntry | undefined = familySites.find((e) => e.id === id);
   const others: readonly FamilyEntry[] = familySites.filter((e) => e.id !== id);
   const url = input.url.replace(/\/+$/, "");
@@ -276,7 +289,6 @@ export function defineSite(siteInput: SiteInput): Site {
     entry,
     others,
     family: { title: familyTitle, sites: familySites },
-    strings,
     credit: resolveCredit(input.credit),
     name,
     shortName: pick(input.shortName, name),

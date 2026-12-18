@@ -9,7 +9,7 @@ import Rings from "#brand/components/rings.astro";
 
 type Props = Root<"div", Omit<EmptyStateProps, "title"> & { title?: string }>;
 
-const { size = "block", art = "icon", seed = "sightline", title, as = "p", lede, description, class: className, ...rest } = Astro.props;
+const { size = "block", art = "icon", seed = "sightline", title, as = "p", description, class: className, ...rest } = Astro.props;
 const Title = as;
 const isRings = art === "rings";
 const showIcon = art === "icon";
@@ -45,11 +45,7 @@ const actions = Astro.slots.has("actions");
       )}
       <div data-slot="empty-header" class={cn("flex min-w-0 max-w-sm flex-col items-center gap-2", isRings && "items-start text-start")}>
         <Title class="text-lg font-medium">{title}</Title>
-        {lede ? (
-          <p class="text-sm text-muted-foreground">{lede}</p>
-        ) : (
-          description && <p class="text-sm text-muted-foreground">{description}</p>
-        )}
+        {description && <p class="text-sm text-muted-foreground">{description}</p>}
         <slot />
         {
           actions && (

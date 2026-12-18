@@ -20,7 +20,8 @@
 	import PostList from "./post-list.svelte";
 	import PostMeta from "./post-meta.svelte";
 	import TopicCards from "./topic-cards.svelte";
-	import type { PostItem, TopicShelf, TopicTone } from "./types.js";
+	import type { PostItem, TopicShelf } from "./types.js";
+	import type { Site } from "@hmziqrs/brand-core/site";
 	import type { MagazineIndexProps } from "@hmziqrs/brand-core/props";
 
 	const site = brandSite();
@@ -35,7 +36,7 @@
 		lede,
 		labels,
 		class: className, ...rest
-	}: Omit<HTMLAttributes<HTMLElement>, "class"> & MagazineIndexProps & { posts: PostItem[]; tone?: TopicTone; class?: string } = $props();
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & MagazineIndexProps & { posts: PostItem[]; tone?: Site["topicTone"]; class?: string } = $props();
 
 	const uid = $props.id();
 	const all = $derived(labels?.all ?? brandkit_common_all());

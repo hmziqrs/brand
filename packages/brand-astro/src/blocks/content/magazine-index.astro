@@ -19,14 +19,14 @@ import PictureCard from "#brand/components/picture-card.astro";
 import PostList from "./post-list.astro";
 import PostMeta from "./post-meta.astro";
 import TopicCards from "./topic-cards.astro";
-import type { Tone } from "@hmziqrs/brand-core/tones";
+import type { Site } from "@hmziqrs/brand-core/site";
 import type { PostItem, Root, TopicShelf } from "#brand/types.ts";
 
 type Props = Root<
   "div",
   MagazineIndexProps & {
     posts: readonly PostItem[];
-    tone?: (topic: string) => Tone | undefined;
+    tone?: Site["topicTone"];
   }
 >;
 

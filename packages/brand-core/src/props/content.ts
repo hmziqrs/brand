@@ -5,14 +5,13 @@ import type {
   ChannelData,
   InstallCommand,
   InstallStep,
-  PostSection,
   ProjectRow,
   ProviderPageData,
   ReleaseChannel,
   ReleaseInstaller,
   ReleasePictureInfo,
-  TopicTone,
 } from "../data.ts";
+import type { Site } from "../site.ts";
 import type {
   DocsBlock,
   DocsMenuGroup,
@@ -42,9 +41,6 @@ export type BylineProps = {
   author?: Author;
   label?: string;
   socials?: boolean;
-  name?: string;
-  symbol?: string;
-  links?: readonly { label: string; href: string }[];
   labels?: Partial<BylineLabels>;
 };
 
@@ -238,7 +234,7 @@ export type PostCardProps = {
   featured?: boolean;
   as?: HeadingLevel;
   more?: string;
-  tone?: TopicTone;
+  tone?: Site["topicTone"];
   labels?: Partial<PostCardLabels>;
 };
 
@@ -265,7 +261,7 @@ export type PostMetaProps = {
   post: PostItem;
   topicHref?: (topic: string) => string;
   link?: boolean;
-  tone?: TopicTone;
+  tone?: Site["topicTone"];
   labels?: Partial<PostMetaLabels>;
 };
 
@@ -367,8 +363,6 @@ export type PostHeaderProps = {
   width?: "narrow" | "wide";
   align?: "rail" | "start";
   coverMode?: "frame" | "band";
-  summary?: string;
-  layout?: "narrow" | "wide";
   back?: { label: string; href: string };
 };
 
@@ -392,11 +386,7 @@ export type PostArticleProps = {
   newsletter?: boolean | NewsletterBandProps;
   related?: readonly PostItem[];
   relatedTitle?: string;
-  tone?: (topic: string) => Tone | undefined;
-  intro?: string;
-  tldr?: string;
-  sections?: readonly PostSection[];
-  quote?: { text: string; section: string; after: number };
+  tone?: Site["topicTone"];
   cta?: { title: string; line?: string; href?: string; label?: string };
   prev?: { title: string; href: string };
   next?: { title: string; href: string };
@@ -418,7 +408,7 @@ export type PostListProps = {
   columns?: 2 | 3;
   as?: HeadingLevel;
   promote?: boolean;
-  tone?: TopicTone;
+  tone?: Site["topicTone"];
   pictureClass?: string;
   labels?: Partial<PostListLabels>;
 };
@@ -434,7 +424,7 @@ export type BlogIndexProps = {
   title?: string;
   lede?: string;
   search?: string;
-  tone?: TopicTone;
+  tone?: Site["topicTone"];
   labels?: Partial<BlogIndexLabels>;
 };
 
@@ -472,7 +462,7 @@ export type TopicCardsProps = {
   size?: "md" | "sm";
   value?: string;
   all?: string;
-  tone?: TopicTone;
+  tone?: Site["topicTone"];
   labels?: Partial<TopicCardsLabels>;
 };
 

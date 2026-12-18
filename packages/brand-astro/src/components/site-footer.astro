@@ -26,7 +26,6 @@ import FooterShell from "./footer-shell.astro";
 import FooterBrand from "./footer-brand.astro";
 import FooterColumns from "./footer-columns.astro";
 import FooterSocials from "./footer-socials.astro";
-import { platformOf } from "@hmziqrs/brand-core/social";
 import { footerLink, linkSegments } from "./footer-ui";
 import { getLocale, baseLocale as projectBaseLocale, locales as projectLocales } from "$paraglide/runtime.js";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
@@ -48,12 +47,7 @@ const {
   href = config.link("/"),
   note: noteProp,
   rss: rssProp,
-  site: siteAlias,
-  tagline,
-  github,
-  x,
   legal = config.legal,
-  more,
   size = "wide",
   hint: hintProp,
   status,
@@ -70,10 +64,10 @@ const {
 
 const variant = variantProp ?? (backdrop === "none" ? config.footer.variant : "columns");
 const backdropOn = backdrop !== "none";
-const wordmark = wordmarkProp ?? siteAlias ?? config.wordmark;
+const wordmark = wordmarkProp ?? config.wordmark;
 const maker = makerProp === false ? undefined : (makerProp ?? config.maker);
-const lede = ledeProp ?? tagline ?? config.tagline;
-const family = familyProp ?? more ?? true;
+const lede = ledeProp ?? config.tagline;
+const family = familyProp ?? true;
 const hint = hintProp ?? labels?.hint ?? brandkit_kit_glyph_footer_hint();
 const statusTag = typeof status === "string" ? { label: status, href: undefined } : status;
 
@@ -84,10 +78,7 @@ const columns: readonly FooterColumn[] =
     links: col.links.map((l) => ({ ...l, href: config.link(l.href), external: l.external ?? config.isExternal(l.href) })),
   }));
 
-const asSocial = (s: Social | { label: string; href: string }): Social =>
-  "platform" in s ? s : { platform: platformOf(s.label) ?? platformOf(s.href) ?? "link", href: s.href, label: s.label };
-const legacySocials: Social[] = [...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])];
-const socials: readonly Social[] = socialsProp?.map(asSocial) ?? (legacySocials.length ? legacySocials : backdropOn ? [] : config.socials.map((s) => ({ ...s, href: config.link(s.href) })));
+const socials: readonly Social[] = socialsProp ?? (backdropOn ? [] : config.socials.map((s) => ({ ...s, href: config.link(s.href) })));
 
 const note = noteProp;
 const footerLocale = (Astro.locals as { locale?: string }).locale ?? getLocale();
@@ -119,7 +110,7 @@ const materialStage = backdrop === "material" && !stageHtml;
   data-variant={variant}
   data-backdrop={backdropOn ? backdrop : undefined}
   data-pointer-host={stageHtml || calm || backdrop === "dot" ? "" : undefined}
-  family={full && family ? { site: siteAlias ?? (backdropOn ? wordmark : undefined) } : false}
+  family={full && family ? { site: backdropOn ? wordmark : undefined } : false}
   size={size}
   credit={creditProp}
   class={cn(backdrop === "heat" && "overflow-hidden", backdrop === "material" && "dark", className ?? undefined)}

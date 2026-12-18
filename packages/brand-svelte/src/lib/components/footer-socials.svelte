@@ -2,7 +2,7 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { FooterSocialsProps } from "@hmziqrs/brand-core/props";
 	import type { Social } from "@hmziqrs/brand-core/vocabulary";
-	import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
+	import { socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
 	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
@@ -14,16 +14,12 @@
 			class?: string;
 		};
 
-	let { socials, links, labels, class: className, ...rest }: Props = $props();
+	let { socials, labels, class: className, ...rest }: Props = $props();
 
 	const socialsLabel = $derived(labels?.socials ?? brandkit_kit_footer_socials());
 
 	const config = brandSite();
-	const list: readonly Social[] = $derived(
-		socials ??
-			links?.map((l): Social => ({ platform: platformOf(l.label) ?? platformOf(l.href) ?? "link", href: l.href, label: l.label })) ??
-			config.socials.map((s) => ({ ...s, href: config.link(s.href) })),
-	);
+	const list: readonly Social[] = $derived(socials ?? config.socials.map((s) => ({ ...s, href: config.link(s.href) })));
 	const shown = $derived(list.filter((s) => s.footer !== false));
 </script>
 

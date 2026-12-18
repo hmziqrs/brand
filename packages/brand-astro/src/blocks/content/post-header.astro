@@ -17,8 +17,7 @@ type Props = Root<"header", PostHeaderProps>;
 
 const {
   title,
-  lede: ledeProp,
-  summary,
+  lede,
   date,
   updated,
   readingTime,
@@ -30,8 +29,7 @@ const {
   tags = [],
   cover,
   art,
-  width: widthProp,
-  layout,
+  width = "narrow",
   align = "rail",
   coverMode = "frame",
   back,
@@ -39,8 +37,6 @@ const {
   ...rest
 } = Astro.props;
 
-const lede = ledeProp ?? summary;
-const width = widthProp ?? layout ?? "narrow";
 const wide = width === "wide";
 const rail = wide && align === "rail";
 const author = authorProp === false ? undefined : (authorProp ?? site.author);

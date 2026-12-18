@@ -7,10 +7,9 @@ import type { ContainerProps } from "@hmziqrs/brand-core/props";
 
 type Props = Root<"div", ContainerProps>;
 
-const { width, size, class: className, "data-slot": slot = "container", ...rest } = Astro.props as Props & { "data-slot"?: string };
-const w = width ?? size ?? "default";
+const { size = "default", class: className, "data-slot": slot = "container", ...rest } = Astro.props as Props & { "data-slot"?: string };
 ---
 
-<div data-slot={slot} class={cn("mx-auto w-full px-6", widths[w], className)} {...rest}>
+<div data-slot={slot} class={cn("mx-auto w-full px-6", widths[size], className)} {...rest}>
   <slot />
 </div>

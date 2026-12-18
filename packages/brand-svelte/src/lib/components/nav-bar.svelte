@@ -43,7 +43,6 @@
 	const navDirection = trackDirection(() => undefined, () => navRef);
 
 	let {
-		site: siteAlias,
 		wordmark: wordmarkProp,
 		maker: makerProp,
 		href = config.link("/"),
@@ -58,16 +57,15 @@
 		announcementKey = `${config.id}-announce-dismissed`,
 		variant = "bar",
 		sticky = false,
-		extra,
 		start,
 		end,
 		menu,
-		toggle = !extra,
+		toggle = true,
 		rowClass,
 		labels,
 		class: className,
 		...rest
-	}: Omit<NavBarProps, "links"> & { links?: readonly NavLink[]; extra?: Snippet; start?: Snippet; end?: Snippet; menu?: Snippet; class?: string } & Omit<HTMLAttributes<HTMLElement>, keyof NavBarProps | "children" | "class"> = $props();
+	}: Omit<NavBarProps, "links"> & { links?: readonly NavLink[]; start?: Snippet; end?: Snippet; menu?: Snippet; class?: string } & Omit<HTMLAttributes<HTMLElement>, keyof NavBarProps | "children" | "class"> = $props();
 
 	const mainLabel = $derived(labels?.main ?? brandkit_kit_nav_main());
 	const moreLabel = $derived(labels?.more ?? brandkit_common_more());
@@ -93,7 +91,7 @@
 		}),
 	);
 
-	const wordmark = $derived(wordmarkProp ?? siteAlias ?? config.wordmark);
+	const wordmark = $derived(wordmarkProp ?? config.wordmark);
 	const maker = $derived(makerProp === false ? undefined : (makerProp ?? config.maker));
 	const github = $derived(githubProp === false ? undefined : (githubProp ?? (config.github ? config.link(config.github) : undefined)));
 	const cta = $derived(ctaProp === false ? undefined : (ctaProp ?? (config.cta ? { ...config.cta, href: config.link(config.cta.href) } : undefined)));
@@ -167,7 +165,6 @@
 {#snippet actions()}
 	<div class="ms-auto flex items-center gap-2 @5xl:ms-0">
 		{@render end?.()}
-		{@render extra?.()}
 		{#if github}
 			<Button href={github} variant="outline" size="sm" class={cn("hidden @min-[40rem]:inline-flex", variant === "floating" && "rounded-full")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</Button>
 		{/if}

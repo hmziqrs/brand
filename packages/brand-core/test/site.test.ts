@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defineSite, familyMaterial, isCurrent, mergeSite } from "../src/site";
 import { hmziq, hmziqMaterial, hmziqSites } from "../src/presets/hmziq";
-import { kitStrings } from "../src/strings";
 import { CREDIT_LABEL, KIT_URL } from "../src/credit";
 
 const blog = defineSite({ preset: hmziq, id: "blog", url: "https://blog.hmziq.rs/" });
@@ -24,7 +23,6 @@ describe("defineSite neutral defaults", () => {
     expect(acme.theme).toEqual({ default: "dark", storageKey: "theme" });
     expect(acme.lang).toBe("en");
     expect(acme.locale).toBe("en_US");
-    expect(acme.strings).toEqual(kitStrings);
   });
 
   it("credits the kit by default, rewords it, or drops it", () => {
@@ -36,20 +34,6 @@ describe("defineSite neutral defaults", () => {
     expect(() => defineSite({ id: "a", url: "https://a.test", credit: { label: "Made by us" } })).toThrow(
       /name the kit/,
     );
-  });
-
-  it("overrides strings deeply, and the family title comes from them", () => {
-    const s = defineSite({
-      id: "a",
-      url: "https://a.test",
-      strings: { footer: { rss: "Feed", family: "Our other sites" } },
-    });
-    expect(s.strings.footer.rss).toBe("Feed");
-    expect(s.strings.footer.follow).toBe(kitStrings.footer.follow);
-    expect(s.strings.nav).toEqual(kitStrings.nav);
-    expect(
-      defineSite({ id: "a", url: "https://a.test", strings: { footer: { family: "Ours" } }, family: [] }).family.title,
-    ).toBe("Ours");
   });
 
   it("takes a family from the config and leaves itself out of the row", () => {
@@ -296,18 +280,5 @@ describe("topics, tags, dates and handles", () => {
     expect(s.handle("linkedin")).toBe("hmziq");
     expect(s.handle("mail")).toBe("hi@hmziq.rs");
     expect(s.handle("youtube")).toBeUndefined();
-  });
-});
-
-describe("strings", () => {
-  it("fills holes and leaves unknown ones", async () => {
-    const { fill, resolveStrings } = await import("../src/strings");
-    expect(fill("Share on {name}", { name: "X" })).toBe("Share on X");
-    expect(fill("{a} {b}", { a: 1 })).toBe("1 {b}");
-    expect(resolveStrings({ share: { on: "Teilen auf {name}" } }, { share: { copy: "Kopieren" } }).share).toEqual({
-      ...kitStrings.share,
-      on: "Teilen auf {name}",
-      copy: "Kopieren",
-    });
   });
 });

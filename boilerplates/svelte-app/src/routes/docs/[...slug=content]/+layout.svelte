@@ -52,10 +52,10 @@
 {#snippet docsFooter()}
 	<SiteFooter
 		backdrop="heat"
-		site={site.wordmark}
+		wordmark={site.wordmark}
 		maker={site.maker}
 		href={localizeHref('/')}
-		tagline={site.tagline}
+		lede={site.tagline}
 		{columns}
 		command={install}
 		{status}

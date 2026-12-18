@@ -23,7 +23,6 @@ interface ScopeView {
 
 interface LoadedView {
   dir: string;
-  legacy?: { exempt: readonly string[]; warn: readonly string[] };
 }
 
 type Exemption = readonly string[] | ((file: string, rule: string) => boolean);
@@ -47,9 +46,7 @@ type ScopeRun = {
   exempt: (file: string, rule: string) => boolean;
   warn: ReadonlySet<string>;
 };
-type Plan =
-  | { kind: "scopes"; runs: readonly ScopeRun[]; cwd: string }
-  | { kind: "default"; exempt?: Exemption; cwd: string; warn: ReadonlySet<string> };
+type Plan = { kind: "scopes"; runs: readonly ScopeRun[]; cwd: string } | { kind: "default"; cwd: string };
 
 type Levelled = Finding & { warning: boolean };
 
@@ -57,7 +54,7 @@ const under = (parent: string, child: string): boolean =>
   child === parent || child.startsWith(parent.endsWith(sep) ? parent : `${parent}${sep}`);
 
 async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegrationLogger): Promise<Plan | null> {
-  const fallback: Plan = { kind: "default", cwd: out, warn: new Set() };
+  const fallback: Plan = { kind: "default", cwd: out };
   const findConfig = brandCheck.findConfig?.bind(brandCheck);
   const resolveScopes = brandCheck.resolveScopes?.bind(brandCheck);
   const scopeExemption = brandCheck.scopeExemption?.bind(brandCheck);
@@ -65,11 +62,7 @@ async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegra
   const loaded = await findConfig(out);
   if (loaded === null) return fallback;
   const scopes = resolveScopes(loaded);
-  if (scopes.length === 0) {
-    return loaded.legacy === undefined
-      ? fallback
-      : { kind: "default", exempt: loaded.legacy.exempt, cwd: loaded.dir, warn: new Set(loaded.legacy.warn) };
-  }
+  if (scopes.length === 0) return fallback;
   const owners = scopes.filter(
     (scope) => scope.html !== undefined && (under(scope.html, out) || under(out, scope.html)),
   );
@@ -96,8 +89,8 @@ async function planFor(brandCheck: BrandCheck, out: string, logger: AstroIntegra
 
 async function collect(brandCheck: BrandCheck, plan: Plan, out: string): Promise<Levelled[]> {
   if (plan.kind === "default") {
-    const findings = await brandCheck.checkHtml(out, { exempt: plan.exempt, cwd: plan.cwd });
-    return findings.map((finding) => ({ ...finding, warning: plan.warn.has(finding.rule) }));
+    const findings = await brandCheck.checkHtml(out, { cwd: plan.cwd });
+    return findings.map((finding) => ({ ...finding, warning: false }));
   }
   const seen = new Map<string, Levelled>();
   for (const run of plan.runs) {

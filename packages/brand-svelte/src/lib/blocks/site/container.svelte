@@ -6,7 +6,6 @@
 
 	let {
 		size = "default",
-		width,
 		class: className,
 		style,
 		"data-slot": slot = "container",
@@ -22,6 +21,6 @@
 
 </script>
 
-<div data-slot={slot} class={cn("mx-auto w-full px-6", widths[width ?? size], className)} style={styleText(style)} {...rest}>
+<div data-slot={slot} class={cn("mx-auto w-full px-6", widths[size], className)} style={styleText(style)} {...rest}>
 	{@render children?.()}
 </div>

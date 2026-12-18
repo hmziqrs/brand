@@ -28,25 +28,19 @@ const pageDir = brandLocals.dir ?? getTextDirection(pageLocale);
 const {
   head,
   path = brandLocals.originalPathname ?? Astro.url.pathname,
-  rhythm: rhythmProp,
+  rhythm = "landing",
   nav = {},
   footer = {},
   theme = site.theme.default === "light" ? "light" : "dark",
-  site: siteAlias,
   maker,
-  layout,
   mainClassName,
   labels,
 } = Astro.props;
 const skipLabel = labels?.skip ?? brandkit_kit_nav_skip();
 const wantsTheme = head?.theme !== false;
 
-const rhythm = rhythmProp ?? layout ?? "landing";
-const hasNavEnd = Astro.slots.has("nav-end") || Astro.slots.has("extra");
-const legacyToggle = Astro.slots.has("extra") && nav !== false && nav.toggle === undefined;
-const navProps: Partial<NavBarProps> | false =
-  nav === false ? false : { ...(siteAlias ? { wordmark: siteAlias } : {}), ...(maker ? { maker } : {}), ...(legacyToggle ? { toggle: false } : {}), ...nav };
-const footerProps: Partial<SiteFooterProps> | false = footer === false ? false : { ...(siteAlias ? { wordmark: siteAlias } : {}), ...footer };
+const navProps: Partial<NavBarProps> | false = nav === false ? false : { ...(maker ? { maker } : {}), ...nav };
+const footerProps: Partial<SiteFooterProps> | false = footer === false ? false : footer;
 ---
 
 <html lang={pageLocale} dir={pageDir} class={theme === "dark" ? "dark" : undefined}>
@@ -67,10 +61,9 @@ const footerProps: Partial<SiteFooterProps> | false = footer === false ? false :
         ) : (
           navProps && (
             <NavBar currentPath={path} {...navProps}>
-              {hasNavEnd && (
+              {Astro.slots.has("nav-end") && (
                 <Fragment slot="end">
                   <slot name="nav-end" />
-                  <slot name="extra" />
                 </Fragment>
               )}
             </NavBar>

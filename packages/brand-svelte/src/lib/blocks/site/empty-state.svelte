@@ -15,7 +15,6 @@
 		seed = "sightline",
 		title,
 		as: Title = "p",
-		lede,
 		description,
 		actions,
 		size = "block",
@@ -59,9 +58,7 @@
 			<svelte:element this={Title} class="text-lg font-medium">
 				{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 			</svelte:element>
-			{#if lede}
-				<p class="text-sm text-muted-foreground">{lede}</p>
-			{:else if description}
+			{#if description}
 				<p class="text-sm text-muted-foreground">
 					{#if typeof description === "string"}{description}{:else}{@render description()}{/if}
 				</p>
