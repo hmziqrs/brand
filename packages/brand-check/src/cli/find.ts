@@ -1,8 +1,17 @@
 import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
 import { parseFramework, type Framework } from "./framework.ts";
-import { docsUrl, pieceNamed, primitiveOf, registry, type Family, type Piece, type Recipe } from "./registry.ts";
-import { closestNames } from "./show.ts";
+import {
+  closestNames,
+  docsUrl,
+  pieceNamed,
+  primitiveOf,
+  registryDetails,
+  registryIndex,
+  type Family,
+  type Piece,
+  type Recipe,
+} from "./registry.ts";
 
 export const findUsage = `Usage: hmziq-brand find <need> [options]
 
@@ -230,8 +239,8 @@ function familyEntries(rawNeed: string, query: readonly string[], family: Family
     const use = driver === null ? undefined : family.drivers[driver];
     const label = driver === null ? family.primitive : `${family.primitive} driver=${driver}`;
     const kw = [
-      ...(registry.keywords?.[label] ?? []),
-      ...(driver === null ? (registry.keywords?.[family.primitive] ?? []) : []),
+      ...(registryIndex().keywords[label] ?? []),
+      ...(driver === null ? (registryIndex().keywords[family.primitive] ?? []) : []),
     ];
     const baseScore =
       keywordsScore(rawNeed, query, kw) +
@@ -254,9 +263,10 @@ function familyEntries(rawNeed: string, query: readonly string[], family: Family
 }
 
 function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
-  const replaced = new Set(registry.families.flatMap((family) => family.replaces.map((name) => name.toLowerCase())));
-  const familyPrimitives = new Set(registry.families.map((family) => family.primitive.toLowerCase()));
-  return registry.pieces
+  const index = registryIndex();
+  const replaced = new Set(index.families.flatMap((family) => family.replaces.map((name) => name.toLowerCase())));
+  const familyPrimitives = new Set(index.families.map((family) => family.primitive.toLowerCase()));
+  return index.pieces
     .filter((piece) => {
       if (piece.role === "internal" || piece.role === "deprecated") return false;
       if (forbiddenStock.has(piece.name)) return false;
@@ -266,7 +276,7 @@ function pieceEntries(rawNeed: string, query: readonly string[]): Entry[] {
       return true;
     })
     .map((piece) => {
-      const kw = piece.keywords ?? registry.keywords?.[piece.name];
+      const kw = registryIndex().keywords[piece.name];
       const baseScore =
         keywordsScore(rawNeed, query, kw) +
         textScore(query, piece.name, 10) +
@@ -302,7 +312,7 @@ function frameworkImport(primitive: Piece | null, framework: Framework, side: "s
 
 function toMatch(entry: Entry, framework: Framework, withProps = false): Match {
   const { primitive } = entry;
-  const props = withProps && primitive ? registry.pieceDetails?.[primitive.name]?.props : undefined;
+  const props = withProps && primitive ? registryDetails().pieceDetails?.[primitive.name]?.props : undefined;
   return {
     title: entry.label,
     name: primitive?.name ?? entry.label,
@@ -326,7 +336,7 @@ export function findMatches(
   const query = queryWords(need);
   if (query.length === 0) return [];
   const ranked = [
-    ...registry.families.flatMap((family) => familyEntries(need, query, family)),
+    ...registryIndex().families.flatMap((family) => familyEntries(need, query, family)),
     ...pieceEntries(need, query),
   ]
     .filter((entry) => entry.score >= minimumScore && supportsFramework(entry, framework))

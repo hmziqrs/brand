@@ -339,7 +339,8 @@ export async function mountShader(
 
   function schedule() {
     dirty = true;
-    if (document.hidden || !visible) lastFrame = 0;
-    if (drawFrame && !frameId && !disposed) frameId = requestAnimationFrame(drawFrame);
+    const paused = document.hidden || !visible;
+    if (paused) lastFrame = 0;
+    else if (drawFrame && !frameId && !disposed) frameId = requestAnimationFrame(drawFrame);
   }
 }

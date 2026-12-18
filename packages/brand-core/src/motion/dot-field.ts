@@ -1,4 +1,4 @@
-import { reducedMotion } from "./canvas.ts";
+import { onThemeChange, reducedMotion } from "./canvas.ts";
 
 export type DotFieldOptions = {
   gap?: number;
@@ -32,6 +32,7 @@ export function mountDotField(
   let mx = -9999;
   let my = -9999;
   let raf = 0;
+  let visible = true;
   let fg = "";
   let hot = "";
 
@@ -72,6 +73,7 @@ export function mountDotField(
   };
 
   const move = (e: PointerEvent) => {
+    if (!visible || document.hidden) return;
     const r = host.getBoundingClientRect();
     mx = e.clientX - r.left;
     my = e.clientY - r.top;
@@ -81,15 +83,19 @@ export function mountDotField(
 
   const ro = new ResizeObserver(() => (size(), kick()));
   ro.observe(host);
-  const mo = new MutationObserver(() => (read(), kick()));
-  mo.observe(document.documentElement, { attributes: true });
+  const io = new IntersectionObserver((entries) => {
+    visible = entries.some((entry) => entry.isIntersecting);
+  });
+  io.observe(host);
+  const off = onThemeChange(() => (read(), kick()));
   window.addEventListener("pointermove", move, { passive: true });
   size();
   kick();
   return () => {
     cancelAnimationFrame(raf);
     ro.disconnect();
-    mo.disconnect();
+    io.disconnect();
+    off();
     window.removeEventListener("pointermove", move);
   };
 }

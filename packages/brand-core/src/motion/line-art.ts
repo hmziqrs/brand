@@ -755,6 +755,7 @@ export function followLineArt(
   let y = 0.5;
   const move = (e: PointerEvent) => {
     let { left, top, width, height } = (fit ? el : host).getBoundingClientRect();
+    if (!width || !height) return;
     if (fit) {
       const scale = Math.min(width / 320, height / 200);
       left += (width - 320 * scale) / 2;

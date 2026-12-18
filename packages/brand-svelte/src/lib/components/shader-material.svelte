@@ -69,9 +69,10 @@
 		staticPreview: labels?.staticPreview ?? brandkit_kit_shader_static_preview(),
 	});
 
+	const needsMount = $derived(activeRendering === "live" || Object.keys(switchTargets).length > 0);
 	$effect(() => {
 		const element = root;
-		if (!element) return;
+		if (!element || !needsMount) return;
 		return untrack(() => mountShaderMaterial(element, {
 			labels: text,
 			onStatus: (next, detail) => onstatus?.(next, detail),
@@ -81,7 +82,7 @@
 	});
 </script>
 
-<div bind:this={root} data-slot="shader-material" data-labels={JSON.stringify(text)} data-rendering={activeRendering} data-status={activeRendering === "image" ? "image" : "loading"} data-image-status={activeRendering === "image" ? "ready" : undefined} data-preset={activePreset} data-poster-preset={selected.id} data-recipe={recipe ? JSON.stringify(recipe) : undefined} data-time={time} data-animated={activeAnimated ? "true" : "false"} data-quality={quality} data-output={output} data-compare={compare} data-controls={activeControls ? "true" : "false"} data-loading={activeLoading} data-poster-custom={poster ? "true" : "false"} data-poster-state="source" data-poster-src={image.src} data-poster-srcset={image.srcset} data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined} class={cn(wash ? "absolute inset-0 overflow-hidden antialiased" : "relative overflow-hidden antialiased", blend === "normal" && "isolate", transparent || blend !== "normal" ? "bg-transparent" : "bg-muted", className)} {...rest}>
+<div bind:this={root} data-slot="shader-material" data-labels={needsMount ? JSON.stringify(text) : undefined} data-rendering={activeRendering} data-status={activeRendering === "image" ? "image" : "loading"} data-image-status={activeRendering === "image" ? "ready" : undefined} data-preset={activePreset} data-poster-preset={selected.id} data-recipe={recipe ? JSON.stringify(recipe) : undefined} data-time={time} data-animated={activeAnimated ? "true" : "false"} data-quality={quality} data-output={output} data-compare={compare} data-controls={activeControls ? "true" : "false"} data-loading={activeLoading} data-poster-custom={poster ? "true" : "false"} data-poster-state="source" data-poster-src={image.src} data-poster-srcset={image.srcset} data-poster-fallback={Object.keys(switchTargets).length ? JSON.stringify(switchTargets) : undefined} class={cn(wash ? "absolute inset-0 overflow-hidden antialiased" : "relative overflow-hidden antialiased", blend === "normal" && "isolate", transparent || blend !== "normal" ? "bg-transparent" : "bg-muted", className)} {...rest}>
 	<img data-shader-poster src={snapshot} {srcset} {sizes} loading={activeLoading} {fetchpriority} width={image.width} height={image.height} decoding="async" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" style:opacity={visualOpacity} style:mix-blend-mode={blend} />
 	{#if activeRendering === "live"}
 		<canvas data-shader-canvas aria-hidden="true" class="absolute inset-0 h-full w-full" style:opacity={visualOpacity} style:mix-blend-mode={blend} style:visibility="hidden"></canvas>

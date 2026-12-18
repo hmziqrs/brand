@@ -1,8 +1,17 @@
 import { spawn } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export function brandCheckRoot(metaUrl: string): string {
+  for (const rel of ["..", "../.."]) {
+    const dir = fileURLToPath(new URL(rel, metaUrl));
+    if (existsSync(join(dir, "oxfmt.json"))) return dir;
+  }
+  return fileURLToPath(new URL("../..", metaUrl));
+}
 
 export function resolvePackageBin(packageName: string, binName: string, cwd: string): string | null {
   const manifest = tryResolve(packageName, cwd);

@@ -103,6 +103,39 @@ export type CliRegistryPiece = Omit<RegistryPiece, "props" | "svelte" | "astro">
   astro: { import: string | null };
 };
 export type CliRegistryPage = { slug: string; title: string; href: string; md: string };
+export type CliRegistryCompactFamily = {
+  family: string;
+  primitive: string;
+  docs: string | null;
+  drivers?: Readonly<Record<string, Driver>>;
+  recipes?: readonly Recipe[];
+  replaces?: readonly string[];
+  replacedBy?: Partial<Record<string, string>>;
+};
+export type CliRegistryCompactPiece = {
+  name: string;
+  role?: PieceRole;
+  family?: string;
+  job?: string;
+  visual?: string;
+  docs?: string;
+  s?: string;
+  a?: string;
+  composes?: string[];
+  replacedBy?: string;
+};
+export type CliRegistryIndexData = {
+  version: string;
+  families: readonly CliRegistryCompactFamily[];
+  keywords: Readonly<Record<string, readonly string[]>>;
+  pieces: readonly CliRegistryCompactPiece[];
+  pageSlugs: readonly string[];
+};
+export type CliRegistryDetailsData = {
+  types?: Readonly<Record<string, string>>;
+  pieceDetails?: Readonly<Record<string, CliPieceDetail>>;
+  pages: readonly CliRegistryPage[];
+};
 export type CliRegistryData = {
   version: string;
   families: readonly Family[];
@@ -1208,6 +1241,63 @@ export function cliRegistryData(
       href: page.href,
       md: pageMarkdown(page, props, snippets, kit, false),
     })),
+  };
+}
+
+export function splitCliRegistry(cli: CliRegistryData): {
+  index: CliRegistryIndexData;
+  details: CliRegistryDetailsData;
+} {
+  const compactFamilies: CliRegistryCompactFamily[] = cli.families.map((family) => ({
+    family: family.family,
+    primitive: family.primitive,
+    docs: family.docs,
+    ...(Object.keys(family.drivers).length > 0 ? { drivers: family.drivers } : {}),
+    ...(family.recipes.length > 0 ? { recipes: family.recipes } : {}),
+    ...(family.replaces.length > 0 ? { replaces: family.replaces } : {}),
+    ...(family.replacedBy && Object.keys(family.replacedBy).length > 0 ? { replacedBy: family.replacedBy } : {}),
+  }));
+  const pieces = cli.pieces.map((piece) => compactCliPiece(piece));
+  return {
+    index: {
+      version: cli.version,
+      families: compactFamilies,
+      keywords: cli.keywords,
+      pieces,
+      pageSlugs: cli.pages.map((page) => page.slug),
+    },
+    details: {
+      ...(cli.types ? { types: cli.types } : {}),
+      ...(cli.pieceDetails ? { pieceDetails: cli.pieceDetails } : {}),
+      pages: cli.pages,
+    },
+  };
+}
+
+function compactImport(statement: string | null, name: string, pkg: string): string | undefined {
+  if (statement === null || statement === "") return undefined;
+  const prefix = `import ${name} from "${pkg}/`;
+  if (statement.startsWith(prefix) && statement.endsWith('"')) return statement.slice(prefix.length, -1);
+  return statement;
+}
+
+function compactCliPiece(piece: CliRegistryPiece): CliRegistryCompactPiece {
+  if (piece.role === "internal" || piece.role === "deprecated") {
+    return { name: piece.name, role: piece.role };
+  }
+  const s = compactImport(piece.svelte.import, piece.name, "@hmziqrs/brand-svelte");
+  const a = compactImport(piece.astro.import, piece.name, "@hmziqrs/brand-astro");
+  return {
+    name: piece.name,
+    ...(piece.role !== null ? { role: piece.role } : {}),
+    ...(piece.family !== null ? { family: piece.family } : {}),
+    ...(piece.job ? { job: piece.job } : {}),
+    ...(piece.visual ? { visual: piece.visual } : {}),
+    ...(piece.docs !== null ? { docs: piece.docs } : {}),
+    ...(s !== undefined ? { s } : {}),
+    ...(a !== undefined ? { a } : {}),
+    ...(piece.composes.length > 0 ? { composes: piece.composes } : {}),
+    ...(piece.replacedBy !== null ? { replacedBy: piece.replacedBy } : {}),
   };
 }
 

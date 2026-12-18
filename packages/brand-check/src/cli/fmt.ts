@@ -1,9 +1,8 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { Command } from "./command.ts";
 import type { ChildSetup } from "./tools.ts";
-import { missingTool, parseJsonc, resolvePackageBin, runChild, runPrepared } from "./tools.ts";
+import { missingTool, parseJsonc, resolvePackageBin, runChild, runPrepared, brandCheckRoot } from "./tools.ts";
 
 export const fmtUsage = `Usage: hmziq-brand fmt [--check] [paths...] [oxfmt options]
 
@@ -37,7 +36,7 @@ const patterns = (value: unknown): string[] =>
 let tempCounter = 0;
 
 export function readPreset(): Json {
-  const value: unknown = JSON.parse(readFileSync(fileURLToPath(new URL("../../oxfmt.json", import.meta.url)), "utf8"));
+  const value: unknown = JSON.parse(readFileSync(join(brandCheckRoot(import.meta.url), "oxfmt.json"), "utf8"));
   return isRecord(value) ? value : {};
 }
 

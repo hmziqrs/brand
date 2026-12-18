@@ -39,9 +39,11 @@ export function mountBooks(root: ParentNode = document) {
       apply();
     };
     host.addEventListener("click", flip);
-    new MutationObserver(apply).observe(host, { attributes: true, attributeFilter: ["aria-pressed"] });
+    const observer = new MutationObserver(apply);
+    observer.observe(host, { attributes: true, attributeFilter: ["aria-pressed"] });
     apply();
     stops.push(() => {
+      observer.disconnect();
       host.removeEventListener("click", flip);
     });
   }

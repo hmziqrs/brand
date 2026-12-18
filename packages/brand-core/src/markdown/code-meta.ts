@@ -5,7 +5,7 @@ import { createHighlighterCore, type HighlighterCore, type LanguageInput } from 
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import { brandCode } from "../code-theme.ts";
 import { el, text } from "./hast.ts";
-import { brandLangs, canonicalLang } from "./langs.ts";
+import { brandLangGrammars, canonicalLang, type BrandLang } from "./langs.ts";
 
 const blockClass = "relative overflow-hidden rounded-card border";
 const barClass = "flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4";
@@ -91,19 +91,59 @@ function fenceMetaOf(code: Element): string | undefined {
   return typeof direct === "string" ? direct : undefined;
 }
 
-export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
-  const langs = [...brandLangs, ...(options?.langs ?? [])];
-  const copyLabel = options?.copyLabel ?? "Copy code";
-  let pending: Promise<HighlighterCore> | undefined;
-  const ensure = () => {
-    pending ??= createHighlighterCore({ themes: [brandCode], langs, engine: createJavaScriptRegexEngine() }).catch(
-      (error: unknown) => {
-        pending = undefined;
+let sharedHighlighter: Promise<HighlighterCore> | undefined;
+const loadedLangs = new Set<string>();
+const pendingLangs = new Map<string, Promise<void>>();
+const pendingCustomLangs = new WeakMap<LanguageInput, Promise<void>>();
+
+function ensureHighlighter(): Promise<HighlighterCore> {
+  sharedHighlighter ??= createHighlighterCore({
+    themes: [brandCode],
+    langs: [],
+    engine: createJavaScriptRegexEngine(),
+  }).catch((error: unknown) => {
+    sharedHighlighter = undefined;
+    throw error;
+  });
+  return sharedHighlighter;
+}
+
+function loadBrandLang(highlighter: HighlighterCore, lang: string | undefined): Promise<void> {
+  const canonical = canonicalLang(lang);
+  if (!canonical || canonical === "plaintext" || loadedLangs.has(canonical)) return Promise.resolve();
+  if (!Object.hasOwn(brandLangGrammars, canonical)) return Promise.resolve();
+  const existing = pendingLangs.get(canonical);
+  if (existing) return existing;
+  const task = highlighter
+    .loadLanguage(brandLangGrammars[canonical as BrandLang])
+    .then(() => {
+      loadedLangs.add(canonical);
+    })
+    .finally(() => {
+      pendingLangs.delete(canonical);
+    });
+  pendingLangs.set(canonical, task);
+  return task;
+}
+
+function loadCustomLangs(highlighter: HighlighterCore, langs: readonly LanguageInput[]): Promise<void[]> {
+  return Promise.all(
+    langs.map((input) => {
+      const existing = pendingCustomLangs.get(input);
+      if (existing) return existing;
+      const task = highlighter.loadLanguage(input).catch((error: unknown) => {
+        pendingCustomLangs.delete(input);
         throw error;
-      },
-    );
-    return pending;
-  };
+      });
+      pendingCustomLangs.set(input, task);
+      return task;
+    }),
+  );
+}
+
+export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
+  const extraLangs = options?.langs ?? [];
+  const copyLabel = options?.copyLabel ?? "Copy code";
 
   return async (tree) => {
     const fences: {
@@ -130,7 +170,9 @@ export const codeMeta: Plugin<[CodeMetaOptions?], Root> = function (options) {
     });
 
     if (!fences.length) return;
-    const highlighter = await ensure();
+    const highlighter = await ensureHighlighter();
+    if (extraLangs.length) await loadCustomLangs(highlighter, extraLangs);
+    await Promise.all(fences.map((fence) => loadBrandLang(highlighter, fence.lang)));
     for (const fence of fences) {
       const source = fence.pre.children
         .filter((child): child is Element => child.type === "element" && child.tagName === "code")

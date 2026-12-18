@@ -42,6 +42,7 @@ const currentActions = current?.actions ?? [];
 const Host = modal ? "dialog" : "div";
 const uid = pageId(Astro.locals, "command-palette");
 const locale = getLocale();
+const hostOffsets = groups.map((_, idx) => groups.slice(0, idx).reduce((sum, g) => sum + g.items.length, 0));
 ---
 
 <span aria-hidden="true" class="block size-0" data-hotkey-anchor></span>
@@ -94,15 +95,15 @@ const locale = getLocale();
         >
           <div data-command-viewport>
             {
-              groups.map((group) => (
+              groups.map((group, groupIndex) => (
                 <div role="presentation" data-command-group>
                   <div data-command-group-heading class="px-3 pt-2 pb-2 text-xs font-medium text-muted-foreground">{group.heading}</div>
                   <div role="group" data-command-group-items>
-                    {group.items.map((item) => {
+                    {group.items.map((item, itemIndex) => {
                       const Icon = item.icon;
                       return (
                         <ListRow
-                          id={`${uid}-option-${items.indexOf(item)}`}
+                          id={`${uid}-option-${(hostOffsets[groupIndex] ?? 0) + itemIndex}`}
                           role="option"
                           aria-selected="false"
                           aria-disabled="false"
@@ -235,7 +236,7 @@ const locale = getLocale();
 
   const parseActions = (el: HTMLElement): Action[] => JSON.parse(el.dataset.actions ?? "[]");
 
-  const mark = (all: HTMLElement[], el: HTMLElement | null) => {
+  const mark = (all: HTMLElement[], el: HTMLElement | null, scroll = false) => {
     for (const option of all) {
       option.removeAttribute("data-selected");
       option.setAttribute("aria-selected", "false");
@@ -243,7 +244,7 @@ const locale = getLocale();
     if (el) {
       el.setAttribute("data-selected", "");
       el.setAttribute("aria-selected", "true");
-      el.scrollIntoView({ block: "nearest" });
+      if (scroll) el.scrollIntoView({ block: "nearest" });
     }
   };
 
@@ -306,6 +307,11 @@ const locale = getLocale();
       return el;
     };
     private readonly panelActionFor = new WeakMap<HTMLElement, Action>();
+    private readonly optionEls: HTMLElement[];
+    private readonly groupEls: HTMLElement[];
+    private readonly groupItems = new Map<HTMLElement, HTMLElement[]>();
+    private readonly keywordsOf = new WeakMap<HTMLElement, string[]>();
+    private readonly actionsOf = new WeakMap<HTMLElement, Action[]>();
     private highlighted: HTMLElement | null = null;
     private returnFocus: HTMLElement | null = null;
     private panel: HTMLElement | null = null;
@@ -332,33 +338,35 @@ const locale = getLocale();
       this.locale = palette.dataset.locale ?? "en";
       this.hotkey = palette.dataset.hotkey !== "false";
       this.anchor = (this.dialog ?? palette.parentElement)?.previousElementSibling ?? null;
-    }
-
-    private options() {
-      return [...this.list.querySelectorAll<HTMLElement>("[data-command-item]")];
+      this.optionEls = [...this.list.querySelectorAll<HTMLElement>("[data-command-item]")];
+      this.groupEls = [...this.list.querySelectorAll<HTMLElement>("[data-command-group]")];
+      for (const el of this.optionEls) {
+        this.keywordsOf.set(el, JSON.parse(el.dataset.keywords ?? "[]") as string[]);
+        this.actionsOf.set(el, parseActions(el));
+      }
+      for (const group of this.groupEls) {
+        this.groupItems.set(group, [...group.querySelectorAll<HTMLElement>("[data-command-item]")]);
+      }
     }
 
     private visible() {
-      return this.options().filter((el) => !el.hidden);
-    }
-
-    private groups() {
-      return [...this.list.querySelectorAll<HTMLElement>("[data-command-group]")];
+      return this.optionEls.filter((el) => !el.hidden);
     }
 
     private currentEl() {
-      return this.highlighted ?? this.options()[0] ?? null;
+      return this.highlighted ?? this.optionEls[0] ?? null;
     }
 
     private syncFooter() {
       const el = this.currentEl();
       if (this.primary) this.primary.textContent = el?.dataset.primary ?? this.openLabel;
-      if (this.actionsGroup) this.actionsGroup.replaceChildren(...(el && parseActions(el).length ? [this.actionsTemplate.content.cloneNode(true)] : []));
+      const actions = el ? (this.actionsOf.get(el) ?? parseActions(el)) : [];
+      if (this.actionsGroup) this.actionsGroup.replaceChildren(...(actions.length ? [this.actionsTemplate.content.cloneNode(true)] : []));
     }
 
-    private highlight(el: HTMLElement | null) {
+    private highlight(el: HTMLElement | null, scroll = false) {
       this.highlighted = el;
-      mark(this.options(), el);
+      mark(this.optionEls, el, scroll);
       if (el) this.input.setAttribute("aria-activedescendant", el.id);
       else this.input.removeAttribute("aria-activedescendant");
       this.syncFooter();
@@ -367,36 +375,40 @@ const locale = getLocale();
     private filter() {
       const search = this.input.value;
       const scores = new Map<HTMLElement, number>(
-        this.options().map((el): [HTMLElement, number] => [el, searchScore(JSON.parse(el.dataset.keywords ?? "[]") as string[], search, this.locale)]),
+        this.optionEls.map((el): [HTMLElement, number] => [el, searchScore(this.keywordsOf.get(el) ?? [], search, this.locale)]),
       );
       const score = (el: HTMLElement) => scores.get(el) ?? 0;
-      for (const el of this.options()) el.hidden = !(score(el) > 0);
-      const order = new Map<HTMLElement, number>(this.options().map((el, i): [HTMLElement, number] => [el, i]));
-      const sorted = [...this.options()].sort((a, b) => score(b) - score(a) || (order.get(a) ?? 0) - (order.get(b) ?? 0));
+      const order = new Map<HTMLElement, number>();
+      this.optionEls.forEach((el, i) => {
+        el.hidden = !(score(el) > 0);
+        order.set(el, i);
+      });
+      const sorted = [...this.optionEls].sort((a, b) => score(b) - score(a) || (order.get(a) ?? 0) - (order.get(b) ?? 0));
       for (const el of sorted) el.parentElement?.append(el);
-      const groupScore = (group: HTMLElement) => Math.max(0, ...[...group.querySelectorAll<HTMLElement>("[data-command-item]")].map(score));
-      const groupOrder = new Map<HTMLElement, number>(this.groups().map((el, i): [HTMLElement, number] => [el, i]));
-      const sortedGroups = [...this.groups()].sort((a, b) => groupScore(b) - groupScore(a) || (groupOrder.get(a) ?? 0) - (groupOrder.get(b) ?? 0));
+      const groupScore = (group: HTMLElement) => Math.max(0, ...(this.groupItems.get(group) ?? []).map(score));
+      const groupOrder = new Map<HTMLElement, number>(this.groupEls.map((el, i): [HTMLElement, number] => [el, i]));
+      const sortedGroups = [...this.groupEls].sort((a, b) => groupScore(b) - groupScore(a) || (groupOrder.get(a) ?? 0) - (groupOrder.get(b) ?? 0));
       for (const group of sortedGroups) {
-        group.hidden = !group.querySelector("[data-command-item]:not([hidden])");
+        group.hidden = !(this.groupItems.get(group) ?? []).some((item) => !item.hidden);
         this.viewport.append(group);
       }
       this.viewport.querySelector("[data-command-empty]")?.remove();
-      if (this.options().length && !this.visible().length) {
+      const firstVisible = this.optionEls.find((el) => !el.hidden) ?? null;
+      if (this.optionEls.length && !firstVisible) {
         const empty = needChild<HTMLElement>(this.emptyTemplate.content).cloneNode(true) as HTMLElement;
         empty.textContent = this.nothingMatchesLabel.replace("{search}", () => search);
         this.viewport.prepend(empty);
       }
-      this.highlight(this.visible()[0] ?? null);
+      this.highlight(firstVisible, false);
     }
 
     private panelOptions() {
       return this.panel ? [...this.panel.querySelectorAll<HTMLElement>("[data-command-item]")] : [];
     }
 
-    private highlightPanel(el: HTMLElement | null) {
+    private highlightPanel(el: HTMLElement | null, scroll = false) {
       this.panelHighlighted = el;
-      mark(this.panelOptions(), el);
+      mark(this.panelOptions(), el, scroll);
     }
 
     private filterPanel() {
@@ -431,7 +443,7 @@ const locale = getLocale();
     private openPanel() {
       const el = this.currentEl();
       if (!el || this.panel) return;
-      const actions = parseActions(el);
+      const actions = this.actionsOf.get(el) ?? parseActions(el);
       if (!actions.length) return;
       this.panel = needChild<HTMLElement>(this.panelTemplate.content).cloneNode(true) as HTMLElement;
       need(this.panel, "[data-command-actions-title]").textContent = el.dataset.title ?? "";
@@ -537,8 +549,8 @@ const locale = getLocale();
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         const dir = event.key === "ArrowDown" ? 1 : -1;
-        if (inPanel) this.highlightPanel(step(this.panelOptions(), this.panelHighlighted, dir));
-        else this.highlight(step(this.visible(), this.highlighted, dir));
+        if (inPanel) this.highlightPanel(step(this.panelOptions(), this.panelHighlighted, dir), true);
+        else this.highlight(step(this.visible(), this.highlighted, dir), true);
         return;
       }
       if (event.key !== "Enter" || (!(event.target instanceof HTMLInputElement) && event.target !== this.list)) return;

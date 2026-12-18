@@ -1,5 +1,15 @@
 export type RGB = [number, number, number];
 
+let probeCtx: CanvasRenderingContext2D | null | undefined;
+
+function colorContext(): CanvasRenderingContext2D | null {
+  if (probeCtx !== undefined) return probeCtx;
+  const c = document.createElement("canvas");
+  c.width = c.height = 1;
+  probeCtx = c.getContext("2d", { willReadFrequently: true });
+  return probeCtx;
+}
+
 export function readColor(host: Element, css: string): RGB {
   const probe = document.createElement("span");
   probe.style.color = css;
@@ -7,10 +17,9 @@ export function readColor(host: Element, css: string): RGB {
   host.appendChild(probe);
   const resolved = getComputedStyle(probe).color;
   probe.remove();
-  const c = document.createElement("canvas");
-  c.width = c.height = 1;
-  const x = c.getContext("2d", { willReadFrequently: true });
+  const x = colorContext();
   if (!x) return [0, 0, 0];
+  x.clearRect(0, 0, 1, 1);
   x.fillStyle = resolved;
   x.fillRect(0, 0, 1, 1);
   const d = x.getImageData(0, 0, 1, 1).data;

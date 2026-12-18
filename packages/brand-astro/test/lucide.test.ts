@@ -78,6 +78,21 @@ describe("rewriteLucideImports", () => {
     );
   });
 
+  it("never desyncs on regex literals containing quotes or comment markers", () => {
+    const input = [
+      "const q = /['\"]|\\/\\//g;",
+      "const r = () => { return /'unclosed/i; };",
+      'import { Mail } from "@lucide/astro";',
+    ].join("\n");
+    expect(rewriteLucideImports(input, icons)).toBe(
+      [
+        "const q = /['\"]|\\/\\//g;",
+        "const r = () => { return /'unclosed/i; };",
+        'import Mail from "@lucide/astro/icons/mail";',
+      ].join("\n"),
+    );
+  });
+
   it("rewrites @lucide/svelte barrel imports when targeting Svelte", () => {
     const svelteRoot = join(kitRoot, "..", "brand-svelte");
     const svelteIcons = loadCoreLucideIcons("@lucide/svelte", svelteRoot);

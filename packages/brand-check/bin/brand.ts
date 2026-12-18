@@ -1,16 +1,63 @@
-import { check } from "../src/cli/check.ts";
-import { contrast } from "../src/cli/contrast.ts";
-import { families } from "../src/cli/families.ts";
-import { find } from "../src/cli/find.ts";
-import { fmt } from "../src/cli/fmt.ts";
-import { hook } from "../src/cli/hook.ts";
-import { i18n } from "../src/cli/i18n.ts";
-import { init } from "../src/cli/init.ts";
-import { lint } from "../src/cli/lint.ts";
-import { show } from "../src/cli/show.ts";
 import type { Command } from "../src/cli/command.ts";
 
-const commands: readonly Command[] = [check, contrast, families, find, hook, lint, fmt, init, i18n, show];
+type CommandEntry = {
+  name: string;
+  summary: string;
+  load: () => Promise<Command>;
+};
+
+const commands: readonly CommandEntry[] = [
+  {
+    name: "check",
+    summary: "check source files and built pages against the brand rules",
+    load: async () => (await import("../src/cli/check.ts")).check,
+  },
+  {
+    name: "contrast",
+    summary: "measure the contrast pairs in a palette, light and dark",
+    load: async () => (await import("../src/cli/contrast.ts")).contrast,
+  },
+  {
+    name: "families",
+    summary: "list the component families and their drivers",
+    load: async () => (await import("../src/cli/families.ts")).families,
+  },
+  {
+    name: "find",
+    summary: "find the primitive and driver for a UI need",
+    load: async () => (await import("../src/cli/find.ts")).find,
+  },
+  {
+    name: "hook",
+    summary: "check the file an edit tool just wrote against the rules of the scope that owns it",
+    load: async () => (await import("../src/cli/hook.ts")).hook,
+  },
+  {
+    name: "lint",
+    summary: "run oxlint with the shared preset",
+    load: async () => (await import("../src/cli/lint.ts")).lint,
+  },
+  {
+    name: "fmt",
+    summary: "run oxfmt with the shared config",
+    load: async () => (await import("../src/cli/fmt.ts")).fmt,
+  },
+  {
+    name: "init",
+    summary: "scaffold brand, oxlint and oxfmt configs",
+    load: async () => (await import("../src/cli/init.ts")).init,
+  },
+  {
+    name: "i18n",
+    summary: "check the project's messages against the brand message packs",
+    load: async () => (await import("../src/cli/i18n.ts")).i18n,
+  },
+  {
+    name: "show",
+    summary: "print a component's docs page as markdown",
+    load: async () => (await import("../src/cli/show.ts")).show,
+  },
+];
 
 const usage = `Usage: hmziq-brand <command> [paths...] [options]
 
@@ -22,17 +69,18 @@ ${commands.map((command) => `  ${command.name.padEnd(8)}  ${command.summary}`).j
 Run hmziq-brand <command> --help for a command's options.
 Exit 1 when any finding is an error, 2 for usage and config errors.`;
 
-function main(argv: string[]): Promise<number> {
+async function main(argv: string[]): Promise<number> {
   const name = argv[0];
   if (name === "-h" || name === "--help") {
     console.log(usage);
-    return Promise.resolve(0);
+    return 0;
   }
-  const command = commands.find((candidate) => candidate.name === name);
-  if (command === undefined) {
+  const entry = commands.find((candidate) => candidate.name === name);
+  if (entry === undefined) {
     console.error(`Unknown command ${name ?? "(none)"}\n\n${usage}`);
-    return Promise.resolve(2);
+    return 2;
   }
+  const command = await entry.load();
   return command.run(argv.slice(1), process.cwd());
 }
 

@@ -101,6 +101,7 @@ export function mountHeatField(
   };
 
   const move = (e: PointerEvent) => {
+    if (!visible || document.hidden) return;
     const r = canvas.getBoundingClientRect();
     p.tx = e.clientX - r.left;
     p.ty = e.clientY - r.top;

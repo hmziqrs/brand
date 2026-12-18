@@ -2,13 +2,15 @@ import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
 import { parseFramework, type Framework } from "./framework.ts";
 import {
+  closestNames,
   docsUrl,
   familyById,
   pageForDocs,
   pageForSlug,
   pieceNamed,
   primitiveOf,
-  registry,
+  registryDetails,
+  registryIndex,
   type CliPieceDetail,
   type Family,
   type KitSlots,
@@ -65,55 +67,23 @@ function resolveTarget(name: string): ResolvedTarget {
 function hasPieceView(piece: Piece): boolean {
   if (piece.role === "internal" || piece.role === "deprecated") return false;
   return (
-    Boolean(piece.svelte?.import) || Boolean(piece.astro?.import) || registry.pieceDetails?.[piece.name] !== undefined
+    Boolean(piece.svelte?.import) ||
+    Boolean(piece.astro?.import) ||
+    registryDetails().pieceDetails?.[piece.name] !== undefined
   );
 }
 
 function isPrimaryPiece(piece: Piece, page: Page): boolean {
   if (page.slug.toLowerCase() === piece.name.toLowerCase()) return true;
-  const family = registry.families.find((item) => item.docs !== null && pageForDocs(item.docs)?.href === page.href);
+  const family = registryIndex().families.find(
+    (item) => item.docs !== null && pageForDocs(item.docs)?.href === page.href,
+  );
   if (family) return family.primitive.toLowerCase() === piece.name.toLowerCase();
   const importLine = page.md.split(/\r?\n/).find((line) => line.startsWith("Import:")) ?? "";
   const svelte = piece.svelte?.import;
   const astro = piece.astro?.import;
   if (svelte !== null && svelte !== undefined && importLine.includes(svelte)) return true;
   return astro !== null && astro !== undefined && importLine.includes(astro);
-}
-
-function editDistance(a: string, b: string): number {
-  let row = Array.from({ length: b.length + 1 }, (_, index) => index);
-  for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) {
-      next[j] = Math.min(
-        (row[j] ?? 0) + 1,
-        (next[j - 1] ?? 0) + 1,
-        (row[j - 1] ?? 0) + (a[i - 1] === b[j - 1] ? 0 : 1),
-      );
-    }
-    row = next;
-  }
-  return row[b.length] ?? 0;
-}
-
-export function closestNames(name: string, count = 3): string[] {
-  const wanted = name.toLowerCase();
-  const seen = new Set<string>();
-  const names = [
-    ...registry.pieces.map((piece) => piece.name),
-    ...registry.families.map((family) => family.family),
-    ...registry.pages.map((page) => page.slug),
-  ].filter((candidate) => {
-    const key = candidate.toLowerCase();
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-  return names
-    .map((candidate) => ({ candidate, distance: editDistance(wanted, candidate.toLowerCase()) }))
-    .sort((a, b) => a.distance - b.distance || a.candidate.localeCompare(b.candidate))
-    .slice(0, count)
-    .map((entry) => entry.candidate);
 }
 
 function filterImportLine(line: string, framework: Exclude<Framework, "all">): string {
@@ -174,7 +144,7 @@ function filterMarkdown(md: string, framework: Framework): string {
 }
 
 function collectReferencedTypes(text: string): string[] {
-  const available = registry.types;
+  const available = registryDetails().types;
   if (!available) return [];
   const found = new Set<string>();
   const queue: string[] = [];
@@ -247,7 +217,7 @@ function piecePropsBlocks(detail: CliPieceDetail | undefined): string[] {
 }
 
 function renderPieceMarkdown(piece: Piece, framework: Framework): string {
-  const detail = registry.pieceDetails?.[piece.name];
+  const detail = registryDetails().pieceDetails?.[piece.name];
   const family = familyForPiece(piece);
   const blocks: string[] = [`# ${piece.name}`];
   if (piece.visual) blocks.push(piece.visual);
@@ -275,7 +245,7 @@ function appendPageEnhancements(md: string, primaryName: string | undefined, fra
     if (typeLines.length > 0) blocks.push(`## Types\n\n${typeLines.join("\n")}`);
   }
   if (primaryName && !/^## Example\b/m.test(md)) {
-    const examples = formatExample(registry.pieceDetails?.[primaryName], framework);
+    const examples = formatExample(registryDetails().pieceDetails?.[primaryName], framework);
     if (examples.length > 0) blocks.push(`## Example\n\n${examples.join("\n\n")}`);
   }
   return `${blocks.join("\n\n")}\n`;
