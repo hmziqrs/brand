@@ -17,7 +17,14 @@ import {
   type PropsTable,
   type Snippets,
 } from "../../packages/brand-roster/docs.ts";
-import { CORE_PROPS_FILE, propsTable, uiComponentProps } from "./props.ts";
+import {
+  CORE_PROPS_FILE,
+  createModuleExports,
+  propsTable,
+  referencedTypes,
+  uiComponentProps,
+  type ModuleExports,
+} from "./props.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const svelteRoot = join(root, "packages/brand-svelte/src/lib");
@@ -241,7 +248,7 @@ function pieceSlotsEntry(svelteFile: string | undefined, astroFile: string | und
   };
 }
 
-const kitExports = (): KitExports => {
+const kitExports = (moduleExports: ModuleExports): KitExports => {
   const uiRoot = join(svelteRoot, "ui");
   const subpaths = new Map<string, ReadonlySet<string>>(
     readdirSync(uiRoot, { withFileTypes: true })
@@ -254,7 +261,7 @@ const kitExports = (): KitExports => {
   const indexCache = new Map<string, string>();
   const parts: Record<string, KitParts> = {};
   const slots: Record<string, KitSlots> = {};
-  const uiPropEntries: { name: string; file: string }[] = [];
+  const propEntries: { name: string; file: string }[] = [];
 
   for (const piece of PIECES) {
     const astroPath = resolvedAstroFile(piece);
@@ -268,12 +275,12 @@ const kitExports = (): KitExports => {
 
     if (
       piece.props === undefined &&
-      isReal(piece.svelteFile) &&
-      piece.svelteFile.startsWith("ui/") &&
+      piece.role !== "internal" &&
+      piece.role !== "deprecated" &&
       svelteFull &&
       existsSync(svelteFull)
     ) {
-      uiPropEntries.push({ name: piece.name, file: svelteFull });
+      propEntries.push({ name: piece.name, file: svelteFull });
     }
   }
 
@@ -283,7 +290,7 @@ const kitExports = (): KitExports => {
     astroFile: (path) => existsSync(join(astroRoot, path)),
     parts: sortedKeys(parts),
     slots: sortedKeys(slots),
-    componentProps: sortedKeys(uiComponentProps(uiPropEntries, CORE_PROPS_FILE)),
+    componentProps: sortedKeys(uiComponentProps(propEntries, CORE_PROPS_FILE, moduleExports)),
   };
 };
 
@@ -349,13 +356,76 @@ function snippetsFor(): Snippets {
   return sortedKeys(snippets);
 }
 
-function propsFor(): PropsTable {
+function propsFor(moduleExports: ModuleExports): PropsTable {
   const names = [...PIECES.map((piece) => piece.props), ...FAMILIES.map((family) => family.props)].filter(
     (name): name is string => name !== undefined,
   );
-  const { table, missing } = propsTable(names, CORE_PROPS_FILE);
+  const { table, missing } = propsTable(names, CORE_PROPS_FILE, moduleExports);
   for (const name of missing) console.warn(`warning: props type ${name} is not exported from brand-core props`);
   return sortedKeys(table);
+}
+
+const EXAMPLE_MAX_CHARS = 220;
+const EXAMPLE_MAX_LINES = 5;
+
+function stripDemoBoilerplate(source: string): string {
+  const withoutScript = source
+    .replace(/^---[\s\S]*?---\s*/, "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>\s*/g, "")
+    .trim();
+  return withoutScript;
+}
+
+function extractCompactUsage(source: string, name: string): string | undefined {
+  const body = stripDemoBoilerplate(source);
+  if (body === "") return undefined;
+  const tagStart = new RegExp(`<${name}\\b`);
+  const match = tagStart.exec(body);
+  if (!match) return undefined;
+  const rest = body.slice(match.index);
+  const selfClose = rest.indexOf("/>");
+  const lines = rest.split("\n");
+  if (selfClose !== -1 && selfClose <= EXAMPLE_MAX_CHARS) {
+    const snippet = rest.slice(0, selfClose + 2).trim();
+    if (snippet.split("\n").length <= EXAMPLE_MAX_LINES) return snippet;
+  }
+  const closeTag = `</${name}>`;
+  const closeIndex = rest.indexOf(closeTag);
+  if (closeIndex !== -1 && closeIndex + closeTag.length <= EXAMPLE_MAX_CHARS) {
+    const snippet = rest.slice(0, closeIndex + closeTag.length).trim();
+    if (snippet.split("\n").length <= EXAMPLE_MAX_LINES) return snippet;
+  }
+  const preview = lines.slice(0, 3).join("\n").trim();
+  return preview.length <= EXAMPLE_MAX_CHARS ? preview : undefined;
+}
+
+function findPieceExample(
+  name: string,
+  snippets: Snippets,
+  keys: readonly string[],
+): { svelte?: string; astro?: string } | undefined {
+  let svelte: string | undefined;
+  let astro: string | undefined;
+  for (const key of keys) {
+    const snippet = snippets[key];
+    if (!snippet) continue;
+    if (!svelte && snippet.svelte) svelte = extractCompactUsage(snippet.svelte, name);
+    if (!astro && snippet.astro) astro = extractCompactUsage(snippet.astro, name);
+    if (svelte && astro) break;
+  }
+  if (!svelte && !astro) return undefined;
+  return { ...(svelte ? { svelte } : {}), ...(astro ? { astro } : {}) };
+}
+
+function examplesFor(snippets: Snippets): Record<string, { svelte?: string; astro?: string }> {
+  const out: Record<string, { svelte?: string; astro?: string }> = {};
+  const keys = Object.keys(snippets).sort();
+  for (const piece of PIECES) {
+    if (piece.role === "internal" || piece.role === "deprecated") continue;
+    const example = findPieceExample(piece.name, snippets, keys);
+    if (example) out[piece.name] = example;
+  }
+  return sortedKeys(out);
 }
 
 const pascal = (name: string): string =>
@@ -515,10 +585,14 @@ const blockRegistryOutputs = (registry: ReturnType<typeof registryData>): { path
 };
 
 const outputs = (): { path: string; text: string }[] => {
-  const props = propsFor();
+  const moduleExports = createModuleExports(CORE_PROPS_FILE);
+  const props = propsFor(moduleExports);
   const composes = composesFor();
   const snippets = snippetsFor();
-  const kit = kitExports();
+  const baseKit = kitExports(moduleExports);
+  const types = sortedKeys(referencedTypes(props, baseKit.componentProps ?? {}, moduleExports));
+  const examples = examplesFor(snippets);
+  const kit: KitExports = { ...baseKit, types, examples };
   const registry = registryData(composes, props, snippets, kit);
   const cliRegistry = cliRegistryData(composes, props, snippets, kit);
   return [

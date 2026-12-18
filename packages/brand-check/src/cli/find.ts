@@ -2,6 +2,7 @@ import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
 import { parseFramework, type Framework } from "./framework.ts";
 import { docsUrl, pieceNamed, primitiveOf, registry, type Family, type Piece, type Recipe } from "./registry.ts";
+import { closestNames } from "./show.ts";
 
 export const findUsage = `Usage: hmziq-brand find <need> [options]
 
@@ -11,9 +12,11 @@ visuals and jobs. Prints the top 3 matches, each with its recipe, imports and do
 
 Options:
   --framework <svelte|astro|all>  filter imports to one framework (auto-detected)
-  --compact                       print one compact line per match
+  --compact                       print one compact line per match (groups sibling drivers)
   --list                          print one-line inventory rows (up to 10)
-  --json                          print the matches as a JSON array
+  --limit <n>                     override result count limit
+  --with-props                    include compact props inline
+  --json                          print the matches as compact JSON
   -h, --help                      show this
 
 Exit 1 when nothing matches.`;
@@ -62,12 +65,14 @@ type Entry = {
 
 type Match = {
   title: string;
+  name: string;
   replaces: string[];
   driver: string | null;
   recipe: string | null;
   svelte: string | null;
   astro: string | null;
   docs: string | null;
+  props?: readonly string[];
   score: number;
 };
 
@@ -289,21 +294,34 @@ function supportsFramework(entry: Entry, framework: Framework): boolean {
   return hasAstro || hasSvelte;
 }
 
-function toMatch(entry: Entry, framework: Framework): Match {
-  const primitive = entry.primitive;
+function frameworkImport(primitive: Piece | null, framework: Framework, side: "svelte" | "astro"): string | null {
+  if (side === "svelte") return framework === "astro" ? null : (primitive?.svelte?.import ?? null);
+  return framework === "svelte" ? null : (primitive?.astro?.import ?? null);
+}
+
+function toMatch(entry: Entry, framework: Framework, withProps = false): Match {
+  const { primitive } = entry;
+  const props = withProps && primitive ? registry.pieceDetails?.[primitive.name]?.props : undefined;
   return {
     title: entry.label,
+    name: primitive?.name ?? entry.label,
     replaces: entry.replaces,
     driver: entry.driver,
     recipe: entry.recipe,
-    svelte: framework === "astro" ? null : (primitive?.svelte?.import ?? null),
-    astro: framework === "svelte" ? null : (primitive?.astro?.import ?? null),
+    svelte: frameworkImport(primitive, framework, "svelte"),
+    astro: frameworkImport(primitive, framework, "astro"),
     docs: primitive?.docs ? docsUrl(primitive.docs) : null,
+    ...(props ? { props } : {}),
     score: entry.score,
   };
 }
 
-export function findMatches(need: string, limit = defaultLimit, framework: Framework = "all"): Match[] {
+export function findMatches(
+  need: string,
+  limit = defaultLimit,
+  framework: Framework = "all",
+  withProps = false,
+): Match[] {
   const query = queryWords(need);
   if (query.length === 0) return [];
   const ranked = [
@@ -317,7 +335,45 @@ export function findMatches(need: string, limit = defaultLimit, framework: Frame
   return ranked
     .filter((entry) => entry.score >= floor)
     .slice(0, limit)
-    .map((entry) => toMatch(entry, framework));
+    .map((entry) => toMatch(entry, framework, withProps));
+}
+
+function compactImport(statement: string): string {
+  const named = /^import\s+(\{[^}]+\})\s+from\s+"([^"]+)"/.exec(statement);
+  if (named) return `${named[1]} ${named[2]}`;
+  const def = /^import\s+\w+\s+from\s+"([^"]+)"/.exec(statement);
+  if (def?.[1]) return def[1];
+  return statement;
+}
+
+type GroupedMatch = Match & { drivers: string[] };
+
+function mergeDriverMatch(existing: GroupedMatch, match: Match): void {
+  if (match.driver !== null && !existing.drivers.includes(match.driver)) existing.drivers.push(match.driver);
+  for (const name of match.replaces) {
+    if (!existing.replaces.includes(name)) existing.replaces.push(name);
+  }
+  if (existing.recipe === null && match.recipe !== null) existing.recipe = match.recipe;
+}
+
+function groupSiblingDrivers(matches: readonly Match[]): GroupedMatch[] {
+  const byName = new Map<string, GroupedMatch>();
+  const out: GroupedMatch[] = [];
+  for (const match of matches) {
+    if (match.driver === null) {
+      out.push({ ...match, drivers: [] });
+      continue;
+    }
+    const existing = byName.get(match.name);
+    if (existing) {
+      mergeDriverMatch(existing, match);
+      continue;
+    }
+    const grouped: GroupedMatch = { ...match, replaces: [...match.replaces], drivers: [match.driver] };
+    byName.set(match.name, grouped);
+    out.push(grouped);
+  }
+  return out;
 }
 
 function format(match: Match, rank: number): string[] {
@@ -326,23 +382,29 @@ function format(match: Match, rank: number): string[] {
   if (match.recipe !== null) lines.push(`   recipe: ${match.recipe}`);
   if (match.svelte !== null) lines.push(`   svelte: ${match.svelte}`);
   if (match.astro !== null) lines.push(`   astro:  ${match.astro}`);
+  if (match.props?.length) lines.push(`   props:  ${match.props.join(", ")}`);
   if (match.docs !== null) lines.push(`   docs:   ${match.docs}`);
   return lines;
 }
 
-function formatCompact(match: Match, rank: number): string {
-  const parts = [`${rank}. ${match.title}`];
+function formatCompact(match: GroupedMatch, rank: number): string {
+  const title = match.drivers.length > 1 ? `${match.name} [${match.drivers.join(", ")}]` : match.title;
+  const replaces = match.replaces.length > 0 ? ` (replaces ${match.replaces.join(", ")})` : "";
+  const parts = [`${rank}. ${title}${replaces}`];
   if (match.recipe !== null) parts.push(`recipe: ${match.recipe}`);
-  if (match.svelte !== null) parts.push(`svelte: ${match.svelte}`);
-  if (match.astro !== null) parts.push(`astro: ${match.astro}`);
+  if (match.svelte !== null) parts.push(`svelte: ${compactImport(match.svelte)}`);
+  if (match.astro !== null) parts.push(`astro: ${compactImport(match.astro)}`);
+  if (match.props?.length) parts.push(`props: ${match.props.join(", ")}`);
   if (match.docs !== null) parts.push(match.docs.replace(/^https:\/\/brand\.hmziq\.rs/, ""));
   return parts.join(" | ");
 }
 
-function formatListRow(match: Match): string {
+function formatListRow(match: GroupedMatch): string {
+  const title = match.drivers.length > 1 ? `${match.name} [${match.drivers.join(", ")}]` : match.title;
   const path = match.docs?.replace(/^https:\/\/brand\.hmziq\.rs/, "") ?? "";
   const target = match.svelte ?? match.astro ?? "";
-  return [match.title, target, path].filter(Boolean).join("  ");
+  const props = match.props?.length ? `props: ${match.props.join(", ")}` : "";
+  return [title, target ? compactImport(target) : "", path, props].filter(Boolean).join("  ");
 }
 
 export const find: Command = {
@@ -350,7 +412,7 @@ export const find: Command = {
   summary: "find the primitive and driver for a UI need",
   usage: findUsage,
   run(argv, cwd) {
-    return new Promise<number>((resolve) => resolve(execute(argv, cwd)));
+    return Promise.resolve(execute(argv, cwd));
   },
 };
 
@@ -364,8 +426,17 @@ function parse(argv: string[]) {
       json: { type: "boolean", default: false },
       compact: { type: "boolean", default: false },
       list: { type: "boolean", default: false },
+      limit: { type: "string" },
+      "with-props": { type: "boolean", default: false },
     },
   });
+}
+
+function parseLimit(raw: string | undefined, isList: boolean): number {
+  if (raw === undefined) return isList ? listLimit : defaultLimit;
+  const parsed = Number.parseInt(raw, 10);
+  if (!Number.isFinite(parsed) || parsed <= 0) throw new Error(`Invalid --limit "${raw}".`);
+  return parsed;
 }
 
 function execute(argv: string[], cwd: string): number {
@@ -381,8 +452,10 @@ function execute(argv: string[], cwd: string): number {
     return 0;
   }
   let framework: Framework;
+  let limit: number;
   try {
     framework = parseFramework(values.framework, cwd);
+    limit = parseLimit(values.limit, values.list);
   } catch (error) {
     return usageError(error, findUsage);
   }
@@ -391,21 +464,28 @@ function execute(argv: string[], cwd: string): number {
     console.error(`find needs a need, for example: hmziq-brand find "toc"\n\n${findUsage}`);
     return 2;
   }
-  const matches = findMatches(need, values.list ? listLimit : defaultLimit, framework);
+  const matches = findMatches(need, limit, framework, values["with-props"]);
   if (values.json) {
-    console.log(JSON.stringify(matches, null, 2));
+    console.log(JSON.stringify(matches));
     return matches.length > 0 ? 0 : 1;
   }
   if (matches.length === 0) {
-    console.log(`No match for "${need}". Run hmziq-brand families to see the families.`);
+    const hints = closestNames(need);
+    const suffix =
+      hints.length > 0 ? ` Closest: ${hints.join(", ")}.` : " Run hmziq-brand families to see the families.";
+    console.log(`No match for "${need}".${suffix}`);
     return 1;
   }
   if (values.list) {
-    console.log(matches.map(formatListRow).join("\n"));
+    console.log(groupSiblingDrivers(matches).map(formatListRow).join("\n"));
     return 0;
   }
   if (values.compact) {
-    console.log(matches.map((match, index) => formatCompact(match, index + 1)).join("\n"));
+    console.log(
+      groupSiblingDrivers(matches)
+        .map((match, index) => formatCompact(match, index + 1))
+        .join("\n"),
+    );
     return 0;
   }
   console.log(matches.flatMap((match, index) => format(match, index + 1)).join("\n"));

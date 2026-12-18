@@ -4,16 +4,85 @@ import ts from "typescript";
 import type { PropsRow, PropsTable } from "../../packages/brand-roster/docs.ts";
 
 export type PropsExtract = { table: PropsTable; missing: string[] };
+export type ModuleExports = { checker: ts.TypeChecker; exported: Map<string, ts.Symbol> };
 
 const UNDEFINED_SUFFIX = / \| undefined$/;
+const NESTED_OPTIONAL_UNDEFINED = /(\?:\s*[^;,}\n()]+?)\s*\|\s*undefined(?=\s*[;,}\n)]|$)/g;
+const SVELTE_IMPORT_PREFIX = /import\("svelte"\)\./g;
+const PASCAL_REF = /\b[A-Z][A-Za-z0-9_]*\b/g;
 const SCRIPT_BLOCK = /<script\b[^>]*>([\s\S]*?)<\/script>/g;
 const WRAPPER_TYPES = new Set(["WithElementRef", "WithoutChildren", "WithoutChild", "WithoutChildrenOrChild"]);
 const SKIPPED_UI_PROPS = new Set(["ref", "children", "data-slot"]);
+const MAX_DEFAULT_LEN = 24;
+const MAX_UNION_LITERALS = 10;
+const SHORT_UNION_KEEP = 8;
+const MAX_TYPE_DEPTH = 2;
+const SKIPPED_TYPE_GLOBALS = new Set([
+  "Array",
+  "Date",
+  "DateValue",
+  "Error",
+  "Event",
+  "Exclude",
+  "Extract",
+  "File",
+  "FileList",
+  "FocusEvent",
+  "HTMLElement",
+  "HTMLDivElement",
+  "KeyboardEvent",
+  "Map",
+  "MouseEvent",
+  "Omit",
+  "Partial",
+  "Pick",
+  "PointerEvent",
+  "Promise",
+  "Readonly",
+  "Record",
+  "RegExp",
+  "Set",
+  "Snippet",
+  "SubmitEvent",
+  "SVGElement",
+  "URL",
+  "Component",
+]);
+const INHERITED_PROP_TYPES: Readonly<Record<string, string>> = {
+  href: "string",
+  disabled: "boolean",
+  dir: '"ltr" | "rtl" | "auto"',
+  "aria-label": "string",
+  "aria-labelledby": "string",
+  className: "string",
+  onkeydown: "(e: KeyboardEvent) => void",
+  onsubmit: "(e: SubmitEvent) => void",
+  onreset: "(e: Event) => void",
+};
 
-function createModuleExports(file: string): {
-  checker: ts.TypeChecker;
-  exported: Map<string, ts.Symbol>;
-} {
+function cleanTypeText(text: string): string {
+  let out = text
+    .replace(SVELTE_IMPORT_PREFIX, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^\|\s*/, "");
+  for (let i = 0; i < 3; i++) {
+    const next = out.replace(NESTED_OPTIONAL_UNDEFINED, "$1");
+    if (next === out) break;
+    out = next;
+  }
+  return out;
+}
+
+function shortenLiteralUnion(text: string): string {
+  if (!text.includes(" | ") || text.includes("{") || text.includes("=>")) return text;
+  const parts = text.split(" | ").map((part) => part.trim());
+  if (parts.length <= MAX_UNION_LITERALS) return text;
+  if (!parts.every((part) => /^"(?:[^"\\]|\\.)*"$|^'(?:[^'\\]|\\.)*'$|^-?\d+$/.test(part))) return text;
+  return `${parts.slice(0, SHORT_UNION_KEEP).join(" | ")} | ... (+${parts.length - SHORT_UNION_KEEP})`;
+}
+
+export function createModuleExports(file: string): ModuleExports {
   const program = ts.createProgram([file], {
     strict: true,
     noEmit: true,
@@ -36,8 +105,8 @@ function rowsForSymbol(checker: ts.TypeChecker, exportSymbol: ts.Symbol): PropsR
   return type.getProperties().map((prop): PropsRow => rowFor(checker, prop));
 }
 
-export function propsTable(typeNames: readonly string[], file: string): PropsExtract {
-  const { checker, exported } = createModuleExports(file);
+export function propsTable(typeNames: readonly string[], file: string, moduleExports?: ModuleExports): PropsExtract {
+  const { checker, exported } = moduleExports ?? createModuleExports(file);
   const table: PropsTable = {};
   const missing: string[] = [];
   for (const name of [...new Set(typeNames)].sort()) {
@@ -54,12 +123,159 @@ export function propsTable(typeNames: readonly string[], file: string): PropsExt
 function rowFor(checker: ts.TypeChecker, prop: ts.Symbol): PropsRow {
   const type = checker.getTypeOfSymbol(prop);
   const optional = (prop.flags & ts.SymbolFlags.Optional) !== 0;
-  const text = checker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation);
+  const raw = checker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation);
+  const text = cleanTypeText(optional ? raw.replace(UNDEFINED_SUFFIX, "") : raw);
   return {
     name: prop.getName(),
-    type: optional ? text.replace(UNDEFINED_SUFFIX, "") : text,
+    type: text,
     optional,
   };
+}
+
+function collectTypeNodeSymbols(
+  node: ts.TypeNode | undefined,
+  checker: ts.TypeChecker,
+  out: Map<string, ts.Symbol>,
+): void {
+  if (!node) return;
+  if (ts.isTypeReferenceNode(node)) {
+    const sym = checker.getSymbolAtLocation(node.typeName);
+    const name = ts.isIdentifier(node.typeName) ? node.typeName.text : undefined;
+    if (sym && name && !out.has(name)) out.set(name, sym);
+    if (node.typeArguments) {
+      for (const arg of node.typeArguments) collectTypeNodeSymbols(arg, checker, out);
+    }
+    return;
+  }
+  ts.forEachChild(node, (child) => {
+    if (ts.isTypeNode(child)) collectTypeNodeSymbols(child, checker, out);
+  });
+}
+
+function recordTypeSymbol(sym: ts.Symbol | undefined, out: Map<string, ts.Symbol>): void {
+  if (!sym || sym.name === "__type" || sym.name === "__object") return;
+  if (!out.has(sym.name)) out.set(sym.name, sym);
+}
+
+function collectTypeSymbols(
+  type: ts.Type,
+  checker: ts.TypeChecker,
+  out: Map<string, ts.Symbol>,
+  visited: Set<ts.Type>,
+): void {
+  if (visited.has(type) || visited.size > 5000) return;
+  visited.add(type);
+  recordTypeSymbol(type.aliasSymbol, out);
+  recordTypeSymbol(type.symbol, out);
+  const children: ts.Type[] = [
+    ...(type.aliasTypeArguments ?? []),
+    ...(type.isUnionOrIntersection() ? type.types : []),
+    ...((type as ts.TypeReference).typeArguments ?? []),
+  ];
+  const numIndex = checker.getIndexTypeOfType(type, ts.IndexKind.Number);
+  if (numIndex) children.push(numIndex);
+  for (const child of children) collectTypeSymbols(child, checker, out, visited);
+}
+
+function isLocalDeclaration(sym: ts.Symbol): boolean {
+  const decl = sym.declarations?.[0];
+  if (!decl) return false;
+  return !decl.getSourceFile().fileName.includes("/node_modules/");
+}
+
+function formatSymbolDecl(checker: ts.TypeChecker, exportSymbol: ts.Symbol): string | undefined {
+  const sym = exportSymbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exportSymbol) : exportSymbol;
+  if (!isLocalDeclaration(sym)) return undefined;
+  const decl = sym.declarations?.[0];
+  if (decl && ts.isTypeAliasDeclaration(decl)) {
+    return shortenLiteralUnion(cleanTypeText(decl.type.getText(decl.getSourceFile())));
+  }
+  if (decl && ts.isInterfaceDeclaration(decl)) {
+    const sf = decl.getSourceFile();
+    const parts = decl.members.map((member) => cleanTypeText(member.getText(sf).replace(/;$/, "")));
+    return parts.length > 0 ? `{ ${parts.join("; ")} }` : undefined;
+  }
+  if ((sym.flags & (ts.SymbolFlags.TypeAlias | ts.SymbolFlags.Interface)) === 0) return undefined;
+  const raw = checker.typeToString(
+    checker.getDeclaredTypeOfSymbol(sym),
+    undefined,
+    ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias,
+  );
+  return shortenLiteralUnion(cleanTypeText(raw));
+}
+
+function collectRefSymbols(table: PropsTable, moduleExports: ModuleExports): Map<string, ts.Symbol> {
+  const { checker, exported } = moduleExports;
+  const symbols = new Map<string, ts.Symbol>(exported);
+  const visited = new Set<ts.Type>();
+  for (const name of Object.keys(table)) {
+    const sym = exported.get(name);
+    if (!sym) continue;
+    const aliased = sym.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(sym) : sym;
+    const declared = checker.getDeclaredTypeOfSymbol(aliased);
+    for (const prop of declared.getProperties()) {
+      const decl = prop.declarations?.[0];
+      if (decl && ts.isPropertySignature(decl)) collectTypeNodeSymbols(decl.type, checker, symbols);
+      collectTypeSymbols(checker.getTypeOfSymbol(prop), checker, symbols, visited);
+    }
+  }
+  return symbols;
+}
+
+function collectRefs(text: string, skip: ReadonlySet<string>): string[] {
+  const refs: string[] = [];
+  for (const match of text.matchAll(PASCAL_REF)) {
+    const name = match[0];
+    if (!skip.has(name) && !SKIPPED_TYPE_GLOBALS.has(name)) refs.push(name);
+  }
+  return refs;
+}
+
+function seedRefQueue(
+  table: PropsTable,
+  componentProps: PropsTable,
+  skip: ReadonlySet<string>,
+  seen: Set<string>,
+): { name: string; depth: number }[] {
+  const queue: { name: string; depth: number }[] = [];
+  const allRows = [...Object.values(table), ...Object.values(componentProps)].flat();
+  for (const row of allRows) {
+    for (const name of collectRefs(row.type, skip)) {
+      if (seen.has(name)) continue;
+      seen.add(name);
+      queue.push({ name, depth: 1 });
+    }
+  }
+  return queue;
+}
+
+export function referencedTypes(
+  table: PropsTable,
+  componentProps: PropsTable,
+  moduleExports: ModuleExports,
+): Record<string, string> {
+  const { checker } = moduleExports;
+  const symbols = collectRefSymbols(table, moduleExports);
+  const skip = new Set(Object.keys(table));
+  const out: Record<string, string> = {};
+  const seen = new Set<string>();
+  const queue = seedRefQueue(table, componentProps, skip, seen);
+  for (let i = 0; i < queue.length; i++) {
+    const item = queue[i];
+    if (!item) continue;
+    const sym = symbols.get(item.name);
+    if (!sym) continue;
+    const text = formatSymbolDecl(checker, sym);
+    if (!text || text === item.name || text.length > 520) continue;
+    out[item.name] = text;
+    if (item.depth >= MAX_TYPE_DEPTH) continue;
+    for (const nested of collectRefs(text, skip)) {
+      if (seen.has(nested)) continue;
+      seen.add(nested);
+      queue.push({ name: nested, depth: item.depth + 1 });
+    }
+  }
+  return out;
 }
 
 function variantKeyUnion(variantProp: ts.ObjectLiteralElementLike, sf: ts.SourceFile): [string, string] | undefined {
@@ -103,16 +319,22 @@ function literalKeys(node: ts.TypeNode | undefined): Set<string> {
   return keys;
 }
 
-function inferFromInit(init: ts.Expression | undefined, sf: ts.SourceFile): { type?: string; optional: boolean } {
+function inferFromInit(
+  init: ts.Expression | undefined,
+  sf: ts.SourceFile,
+): { type?: string; optional: boolean; default?: string } {
   if (!init) return { optional: false };
   if (ts.isCallExpression(init) && init.expression.getText(sf) === "$bindable") {
     const arg = init.arguments[0];
-    return arg ? { type: inferFromInit(arg, sf).type, optional: true } : { optional: true };
+    return arg ? { ...inferFromInit(arg, sf), optional: true } : { optional: true };
   }
-  if (init.kind === ts.SyntaxKind.TrueKeyword || init.kind === ts.SyntaxKind.FalseKeyword)
-    return { type: "boolean", optional: true };
-  if (ts.isStringLiteral(init) || ts.isNoSubstitutionTemplateLiteral(init)) return { type: "string", optional: true };
-  if (ts.isNumericLiteral(init)) return { type: "number", optional: true };
+  if (init.kind === ts.SyntaxKind.TrueKeyword) return { type: "boolean", optional: true, default: "true" };
+  if (init.kind === ts.SyntaxKind.FalseKeyword) return { type: "boolean", optional: true, default: "false" };
+  if (ts.isStringLiteral(init) || ts.isNoSubstitutionTemplateLiteral(init)) {
+    const val = init.text.length <= MAX_DEFAULT_LEN ? JSON.stringify(init.text) : undefined;
+    return val ? { type: "string", optional: true, default: val } : { type: "string", optional: true };
+  }
+  if (ts.isNumericLiteral(init)) return { type: "number", optional: true, default: init.text };
   if (ts.isArrayLiteralExpression(init)) return { type: "unknown[]", optional: true };
   if (ts.isObjectLiteralExpression(init)) return { type: "Record<string, unknown>", optional: true };
   if (ts.isArrowFunction(init)) return { type: "() => void", optional: true };
@@ -257,9 +479,16 @@ function bindingPropRow(
   if (SKIPPED_UI_PROPS.has(propName)) return undefined;
   const typed = typeMap.get(propName);
   const inferred = inferFromInit(element.initializer, sf);
-  const rawType = typed?.type ?? inferred.type ?? (propName === "class" ? "string" : "unknown");
+  const rawType =
+    typed?.type ?? inferred.type ?? (propName === "class" ? "string" : (INHERITED_PROP_TYPES[propName] ?? "unknown"));
   const optional = typed ? typed.optional || inferred.optional : true;
-  return { name: propName, type: optional ? rawType.replace(UNDEFINED_SUFFIX, "") : rawType, optional };
+  const cleaned = cleanTypeText(optional ? rawType.replace(UNDEFINED_SUFFIX, "") : rawType);
+  return {
+    name: propName,
+    type: cleaned,
+    optional,
+    ...(inferred.default !== undefined ? { default: inferred.default } : {}),
+  };
 }
 
 function isPropsDeclaration(node: ts.Node, sf: ts.SourceFile): node is ts.VariableDeclaration {
@@ -307,8 +536,12 @@ function extractSvelteProps(file: string, coreExports: ReadonlyMap<string, Reado
   return rows;
 }
 
-export function uiComponentProps(entries: readonly { name: string; file: string }[], coreFile: string): PropsTable {
-  const { checker, exported } = createModuleExports(coreFile);
+export function uiComponentProps(
+  entries: readonly { name: string; file: string }[],
+  coreFile: string,
+  moduleExports?: ModuleExports,
+): PropsTable {
+  const { checker, exported } = moduleExports ?? createModuleExports(coreFile);
   const coreExports = new Map<string, Map<string, PropsRow>>();
   for (const [name, sym] of exported) {
     coreExports.set(name, new Map(rowsForSymbol(checker, sym).map((row) => [row.name, row])));

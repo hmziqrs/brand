@@ -167,7 +167,7 @@ describe("find", () => {
 
     const compact = run(["find", "on this page", "--compact", "--framework", "astro"]);
     expect(compact.status).toBe(0);
-    expect(compact.stdout).toContain("astro: import Rail from");
+    expect(compact.stdout).toContain("astro: @hmziqrs/brand-astro/components/rail.astro");
     expect(compact.stdout).not.toContain("svelte:");
 
     const list = run(["find", "on this page", "--list", "--framework", "astro"]);
@@ -348,6 +348,83 @@ describe("show", () => {
     expect(inputSvelte.stdout).toContain("InputGroup (svelte):");
     expect(inputSvelte.stdout).not.toContain("(astro):");
   });
+
+  test("resolves blocks, secondary shared-page pieces, page slugs, batching, and view flags", () => {
+    const footer = run(["show", "SiteFooter", "--compact", "--framework", "svelte"]);
+    expect(footer.status).toBe(0);
+    expect(footer.stdout).toContain("# SiteFooter");
+    expect(footer.stdout).toContain("@hmziqrs/brand-svelte/components/site-footer.svelte");
+    expect(footer.stdout).toContain("## Props");
+    expect(footer.stdout).not.toContain("Docs: https://");
+
+    const sortable = run(["show", "SortableHead", "--compact", "--framework", "svelte"]);
+    expect(sortable.status).toBe(0);
+    expect(sortable.stdout).toContain("# SortableHead");
+    expect(sortable.stdout).toContain("sortable-head.svelte");
+    expect(sortable.stdout).not.toContain("import { Table }");
+
+    const fullSortable = run(["show", "SortableHead", "--full", "--framework", "svelte"]);
+    expect(fullSortable.status).toBe(0);
+    expect(fullSortable.stdout.startsWith("# Table")).toBe(true);
+
+    const slug = run(["show", "layout", "--props", "--framework", "svelte"]);
+    expect(slug.status).toBe(0);
+    expect(slug.stdout).toContain("# Layout");
+    expect(slug.stdout).toContain("## Props");
+    expect(slug.stdout).not.toContain("## Recipes");
+
+    const tabSection = run(["show", "TabStrip", "--section", "types", "--framework", "svelte"]);
+    expect(tabSection.status).toBe(0);
+    expect(tabSection.stdout).toContain("TabStripItem:");
+    expect(tabSection.stdout).not.toContain("## Drivers");
+
+    const batch = run(["show", "Rail", "DocsSidebar", "--compact", "--framework", "svelte"]);
+    expect(batch.status).toBe(0);
+    expect(batch.stdout).toContain("# Rail");
+    expect(batch.stdout).toContain("# DocsSidebar");
+
+    const batchFull = run(["show", "Rail", "TabStrip", "--full", "--compact", "--framework", "svelte", "--json"]);
+    expect(batchFull.status).toBe(0);
+    const items = JSON.parse(batchFull.stdout) as { name: string }[];
+    expect(items).toHaveLength(2);
+
+    const inputOtp = run(["show", "InputOtp", "--framework", "svelte"]);
+    expect(inputOtp.status).toBe(0);
+    expect(inputOtp.stdout).toContain('import { InputOTP } from "@hmziqrs/brand-svelte/ui/input-otp"');
+  });
+
+  test("groups sibling drivers in --compact, supports --limit and --with-props, and fixes key queries", () => {
+    const tabs = run(["find", "tabs", "--compact", "--framework", "svelte"]);
+    expect(tabs.status).toBe(0);
+    expect(tabs.stdout.trim().split("\n")).toHaveLength(1);
+    expect(tabs.stdout).toContain("TabStrip [panel, route, pressed]");
+
+    const limited = run(["find", "card", "--limit", "1", "--with-props", "--compact", "--framework", "svelte"]);
+    expect(limited.status).toBe(0);
+    expect(limited.stdout.trim().split("\n")).toHaveLength(1);
+    expect(limited.stdout).toContain("props:");
+
+    const miss = run(["find", "raillz"]);
+    expect(miss.status).toBe(1);
+    expect(miss.stdout.trim().split("\n")).toHaveLength(1);
+    expect(miss.stdout).toContain("Closest:");
+
+    for (const [query, expected] of [
+      ["radio buttons", "RadioGroup"],
+      ["verification code", "InputOtp"],
+      ["filter bar", "CollectionToolbar"],
+      ["social login", "ProviderButtons"],
+      ["sortable table", "SortableHead"],
+      ["settings form", "SettingsSection"],
+      ["resizable", "ResizablePanelGroup"],
+      ["markdown", "Prose"],
+    ] as const) {
+      const result = run(["find", query, "--json", "--framework", "svelte"]);
+      expect(result.status).toBe(0);
+      const matches = JSON.parse(result.stdout) as { name: string }[];
+      expect(matches[0]?.name).toBe(expected);
+    }
+  });
 });
 
 describe("families", () => {
@@ -357,6 +434,14 @@ describe("families", () => {
     expect(result.stdout).toContain(
       "rail  Rail  drivers: route|scrollspy|static  https://brand.hmziq.rs/docs/components/rail/",
     );
+  });
+
+  test("--compact omits origin and empty drivers", () => {
+    const result = run(["families", "--compact"]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("rail  Rail [route|scrollspy|static]  /docs/components/rail/");
+    expect(result.stdout).not.toContain("https://brand.hmziq.rs");
+    expect(result.stdout).not.toContain("drivers: none");
   });
 
   test("a positional argument is a usage error, not a crash", () => {
