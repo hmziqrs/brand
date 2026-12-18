@@ -7,6 +7,8 @@
     "pathPattern": [
       "./node_modules/@hmziqrs/brand-core/messages/common/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/kit/{locale}.json",
+      "./node_modules/@hmziqrs/brand-core/messages/app/{locale}.json",
+      "./node_modules/@hmziqrs/brand-core/messages/auth/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/comments/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/notifications/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/command/{locale}.json",
@@ -16,8 +18,6 @@
       "./node_modules/@hmziqrs/brand-core/messages/cv/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/pricing/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/pages/{locale}.json",
-      "./node_modules/@hmziqrs/brand-core/messages/app/{locale}.json",
-      "./node_modules/@hmziqrs/brand-core/messages/auth/{locale}.json",
       "./messages/brand/{locale}.json",
       "./messages/{locale}.json"
     ]

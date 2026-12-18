@@ -19,17 +19,18 @@ the first Node that strips types by default, which `brand.config.ts` and
 
 ## Commands
 
-| Command                    | What it does                                           |
-| -------------------------- | ------------------------------------------------------ |
-| `check [paths...]`         | Runs the brand rules on source files and built pages   |
-| `lint [paths...]`          | Runs oxlint with the shared preset                     |
-| `fmt [--check] [paths...]` | Runs oxfmt with the shared config                      |
-| `hook`                     | Checks the file an editing agent just wrote            |
-| `contrast`                 | Measures a palette's contrast pairs in light and dark  |
-| `find <need>`              | Finds the primitive and driver for a UI need           |
-| `show <Name>`              | Prints a component's docs page as markdown             |
-| `families`                 | Lists the component families and their drivers         |
-| `init`                     | Writes the config files and AGENTS.md rules for a repo |
+| Command                    | What it does                                            |
+| -------------------------- | ------------------------------------------------------- |
+| `check [paths...]`         | Runs the brand rules on source files and built pages    |
+| `lint [paths...]`          | Runs oxlint with the shared preset                      |
+| `fmt [--check] [paths...]` | Runs oxfmt with the shared config                       |
+| `hook`                     | Checks the file an editing agent just wrote             |
+| `contrast`                 | Measures a palette's contrast pairs in light and dark   |
+| `i18n`                     | Audits Paraglide message packs, or searches with `find` |
+| `find <need>`              | Finds the primitive and driver for a UI need            |
+| `show <Name> [...]`        | Prints compact docs, props, or full markdown            |
+| `families`                 | Lists the component families and their drivers          |
+| `init`                     | Writes the config files and AGENTS.md rules for a repo  |
 
 `hmziq-brand <command> --help` lists a command's options. Exit 1 means a
 finding is an error; exit 2 is a usage or config error.
@@ -48,7 +49,10 @@ built pages.
 | `--html <dir>`        | Run the HTML rules on this folder of built pages                              |
 | `--no-html`           | Skip the HTML rules                                                           |
 | `--stylesheet <css>`  | The Tailwind entry stylesheet for `classes`, over the scopes' own             |
-| `--format text\|json` | Output format, `text` by default                                              |
+| `--compact`           | Coalesce repeated `literal-text` findings per line and shorten headers        |
+| `--errors-only`       | Omit warnings from output                                                     |
+| `--max <n>`           | Stop printing findings after `n` entries                                      |
+| `--format text\|json` | Output format, `text` by default (JSON is minified)                           |
 | `--warn <rule>`       | Report this rule as a warning, not an error (repeatable, or `a,b`)            |
 
 Run it after the site's build, so the HTML rules see fresh pages. When a
@@ -84,9 +88,9 @@ config. `--check` lists the files that would change.
 Checks the files an edit tool just wrote against every scope that owns them,
 and runs oxlint on them with the same presets and flags as `lint`, including
 `--type-aware` when `oxlint-tsgolint` is installed. It reads Claude Code `PostToolUse` JSON from stdin,
-or takes `--file <path>` (repeatable) from any other agent. Rules report only
-what is new since `HEAD` unless `--since` or the config's `since` says
-otherwise, so editing an old file is not blocked by what was already there. It
+or takes `--file <path>` (repeatable) from any other agent. When a scope enables
+`comments` or `suppressions`, it reports only what is new since `HEAD` (or the
+scope's `since` revision), so editing an old file is not blocked by existing code. It
 exits 2 with the findings on stderr, and 0 when the file is clean or outside
 every scope. `init --hook` writes the Claude Code settings:
 
@@ -122,6 +126,15 @@ the checker.
 
 ```sh
 hmziq-brand contrast --theme src/styles/palette.css
+hmziq-brand contrast --failures-only
+```
+
+### i18n
+
+Audits Paraglide message packs (`--project`, `--outdir`, `--term`, `--strict`, `--format text|json`), or searches existing English/brand keys before adding copy:
+
+```sh
+hmziq-brand i18n find "sign in"
 ```
 
 ### init
@@ -146,32 +159,45 @@ run changes nothing.
 Run these before you build UI. They read the registry bundled in this package, so they need no network.
 
 ```sh
-bunx hmziq-brand find "on this page"   # the primitive, driver and docs link for a need
-bunx hmziq-brand show Rail             # the Rail docs page, as markdown
-bunx hmziq-brand families              # each family, its primitive and drivers
+bunx hmziq-brand find "on this page" --compact   # primitive, driver, subpath import, docs link
+bunx hmziq-brand find --need "modal" --need "tabs" --compact
+bunx hmziq-brand show Rail --props               # props, parts, slots, types, and example
+bunx hmziq-brand families --compact              # each family, its primitive and drivers
 ```
 
-`find` prints the top three matches. Each command takes `--json` for tools.
+`find` prints the top three matches (`--limit <n>`, `--with-props`) and auto-detects the project's framework from `AGENTS.md`, config files, or `package.json` (`--framework svelte|astro|all` overrides). `show` accepts multiple names, `--compact`, `--props`, `--section <name>`, and `--full`. Each command takes `--json` for minified JSON.
 
 ## Rules
 
-| Rule             | Runs on      | Reports                                                             |
-| ---------------- | ------------ | ------------------------------------------------------------------- |
-| `colors`         | source       | A color typed in by hand instead of a theme token                   |
-| `motion`         | source       | Movement on hover, press or focus; feedback is color only           |
-| `labels`         | source, HTML | Mono or spaced-out uppercase labels                                 |
-| `scale`          | source       | Spacing, type, weight, radius or shadow off the scale               |
-| `scale-names`    | source       | Stock radius or shadow names instead of the roles                   |
-| `radius-nesting` | source       | Nested radii that do not subtract their container's inset           |
-| `classes`        | source       | Classes Tailwind generates nothing for; needs the site's stylesheet |
-| `primitive-copy` | source       | A copy of a kit family's primitive; compose the primitive           |
-| `comments`       | source       | Code comments. Opt-in                                               |
-| `suppressions`   | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers     |
-| `above-h1`       | HTML         | Text above a page's h1, outside header, nav and aside               |
+| Rule             | Runs on      | Reports                                                              |
+| ---------------- | ------------ | -------------------------------------------------------------------- |
+| `colors`         | source       | A color typed in by hand instead of a theme token                    |
+| `motion`         | source       | Movement on hover, press or focus; feedback is color only            |
+| `controls`       | source       | Pill radius on non-switch controls                                   |
+| `labels`         | source, HTML | Mono or spaced-out uppercase labels                                  |
+| `scale`          | source       | Spacing, type, weight, radius or shadow off the scale                |
+| `scale-names`    | source       | Stock radius or shadow names instead of the roles                    |
+| `radius-nesting` | source       | Nested radii that do not subtract their container's inset            |
+| `classes`        | source       | Classes Tailwind generates nothing for; needs the site's stylesheet  |
+| `primitive-copy` | source       | A copy of a kit family's primitive or banned vendored ui import      |
+| `wrapper`        | source       | A component wrapping one kit component only to preset props (opt-in) |
+| `grey-surface`   | source       | Hand-rolled padded rounded neutral box (opt-in)                      |
+| `kit-shadow`     | source       | Local file shadowing a kit path configured in `kit`                  |
+| `sources`        | source       | Missing or disallowed source entries configured in `ban`             |
+| `comments`       | source       | Code comments (opt-in)                                               |
+| `suppressions`   | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers      |
+| `literal-text`   | source       | Hard-coded user-facing text in templates (opt-in)                    |
+| `rtl`            | source       | Non-logical directional CSS utilities (opt-in)                       |
+| `intl`           | source       | `Intl` or `.toLocale*` calls without an explicit locale (opt-in)     |
+| `messages`       | source       | Paraglide barrel imports (`m`) instead of direct modules (opt-in)    |
+| `locale-links`   | source       | Internal links missing locale helpers (opt-in)                       |
+| `above-h1`       | source, HTML | Text above a page's h1, outside header, nav and aside                |
+| `footer-form`    | HTML         | A `<form>` inside `SiteFooter`                                       |
+| `duplicate-lede` | HTML         | Utility page repeating `<meta name="description">` in its lede       |
 
 `comments` allows `// why: …` lines, `/* why: … */` blocks in CSS, HTML,
 Astro and Svelte, `/// <reference>` lines, `/** @deprecated */` on an export,
-JSDoc `@type` in `.js` files and a bin's shebang. `suppressions` allows
+JSDoc `@type` in `.js`, `.mjs`, `.cjs` files and a bin's shebang. `suppressions` allows
 `@ts-expect-error` with a description, like the oxlint preset.
 
 ## brand.config.ts
@@ -205,21 +231,21 @@ export default defineConfig({
 });
 ```
 
-| Key                   |                                                                                |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `since`               | A git revision: `comments` and `suppressions` report only what is new since it |
-| `scopes[].since`      | The same, for one scope; falls back to the top-level `since`                   |
-| `theme`               | A palette file, or several. Exempt from `colors`, and what `contrast` measures |
-| `scopes[].name`       | Shown in the output                                                            |
-| `scopes[].paths`      | Required. The source folders and files the scope covers                        |
-| `scopes[].html`       | The built pages for the HTML rules; `check` warns when the folder is missing   |
-| `scopes[].stylesheet` | The Tailwind entry stylesheet, for `classes`                                   |
-| `scopes[].defines`    | More files to read class and variable definitions from, for `classes`          |
-| `scopes[].profile`    | `"hmziq"` (the default) or `"core"`                                            |
-| `scopes[].enable`     | Opt-in rules to add to the profile: `comments`                                 |
-| `scopes[].rules`      | The exact rules, in place of the profile                                       |
-| `scopes[].exempt`     | Globs per rule, or `"*"` for every rule; `!` re-includes                       |
-| `scopes[].warn`       | Rules reported as warnings, not errors                                         |
+| Key                   |                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `since`               | A git revision: `comments` and `suppressions` report only what is new since it                                        |
+| `scopes[].since`      | The same, for one scope; falls back to the top-level `since`                                                          |
+| `theme`               | A palette file, or several. Exempt from `colors`, and what `contrast` measures                                        |
+| `scopes[].name`       | Shown in the output                                                                                                   |
+| `scopes[].paths`      | Required. The source folders and files the scope covers                                                               |
+| `scopes[].html`       | The built pages for the HTML rules; `check` warns when the folder is missing                                          |
+| `scopes[].stylesheet` | The Tailwind entry stylesheet, for `classes`                                                                          |
+| `scopes[].defines`    | More files to read class and variable definitions from, for `classes`                                                 |
+| `scopes[].profile`    | `"hmziq"` (the default) or `"core"`                                                                                   |
+| `scopes[].enable`     | Opt-in rules to add: `comments`, `literal-text`, `rtl`, `intl`, `messages`, `locale-links`, `wrapper`, `grey-surface` |
+| `scopes[].rules`      | The exact rules, in place of the profile                                                                              |
+| `scopes[].exempt`     | Globs per rule, or `"*"` for every rule; `!` re-includes                                                              |
+| `scopes[].warn`       | Rules reported as warnings, not errors                                                                                |
 
 `package.json` takes the same object under `"brand"`.
 
@@ -227,15 +253,15 @@ export default defineConfig({
 
 A scope without `rules` gets its profile's rules.
 
-- `hmziq`, the default: every rule but `comments`. That is `colors`,
-  `motion`, `labels`, `scale`, `scale-names`, `radius-nesting`, `classes`,
-  `suppressions` and `above-h1`.
-- `core`: `colors`, `motion`, `above-h1`, `classes` and
-  `suppressions`, the rules any site on the kit keeps. Sites with their own
-  spacing and type scale, or their own UI primitives, use it.
+- `hmziq`, the default: every non-opt-in rule (`colors`, `motion`, `controls`,
+  `labels`, `scale`, `scale-names`, `radius-nesting`, `classes`,
+  `primitive-copy`, `suppressions`, `kit-shadow`, `sources`, `above-h1`,
+  `footer-form`, `duplicate-lede`).
+- `core`: `colors`, `motion`, `above-h1`, `classes`, `primitive-copy` and
+  `suppressions`. Sites with their own spacing and type scale, or their own UI
+  primitives, use it.
 
-`comments` is in neither profile: turn it on with `enable: ["comments"]`.
-`enable` takes only opt-in rules; `rules` replaces the profile entirely.
+Opt-in rules are in neither profile: turn them on with `enable`. `rules` replaces the profile entirely.
 When a profile brings `classes` but the scope has no `stylesheet`,
 `classes` is skipped with a notice; when `rules` names it, the missing
 stylesheet is an error.

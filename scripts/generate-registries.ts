@@ -9,15 +9,13 @@ import {
   npmDependencies,
   readJson,
   REGISTRY_BASE,
-  resolveImport,
   serializeJson,
-  stripBlockComments,
-  blankTemplateLiterals,
   walkFiles,
   writeJson,
   abs,
   rel,
   type BuildConfig,
+  type Graph,
   type Item,
   type Seed,
 } from "./registry-lib.ts";
@@ -27,6 +25,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 type Piece = {
   name: string;
   group: string;
+  visual?: string;
   svelteFile?: string;
   svelteItem?: string;
   astroFile?: string | null;
@@ -35,7 +34,7 @@ type Piece = {
 };
 type PieceSeed = Seed & { piece: Piece };
 type StockSeed = Seed & { dir: string; kind: "stock-svelte" | "stock-astro" };
-type Label = { kind?: string; group?: string; dir?: string; folder?: string };
+type Label = { kind?: string; group?: string; dir?: string; folder?: string; visual?: string };
 type PkgJson = {
   version?: string;
   dependencies?: Record<string, string>;
@@ -127,28 +126,12 @@ function folderHelperSeedsFor(kitSrc: string, pieceFiles: Set<string>, exclude: 
   return [...byName].map(([name, files]) => ({ name, files }));
 }
 
-const RELATIVE_IMPORT =
-  /(?:import|export)[^'"`]*from\s*["'](\.[^"']+)["']|import\s*\(\s*["'](\.[^"']+)["']\s*\)|@import\s+["'](\.[^"']+)["']|(?<![@\w])import\s+["'](\.[^"']+)["']/g;
-
-function relativeImports(file: string, srcRoot: string): string[] {
-  const source = blankTemplateLiterals(stripBlockComments(readFileSync(file, "utf8")));
-  const targets: string[] = [];
-  for (const match of source.matchAll(RELATIVE_IMPORT)) {
-    const spec = match[1] ?? match[2] ?? match[3] ?? match[4];
-    if (!spec) continue;
-    const resolved = resolveImport(spec, file, srcRoot);
-    if (resolved && resolved !== file) targets.push(resolved);
-  }
-  return targets;
-}
-
-function shareLocalHelpers(items: Item[], config: BuildConfig): Item[] {
+function shareLocalHelpers(items: Item[], config: BuildConfig, graph: Graph): Item[] {
   const shipped = new Set(
     [...config.baseSeeds, ...config.pieceSeeds, ...config.stockSeeds, ...(config.finalSeeds ?? [])].flatMap(
       (seed) => seed.files,
     ),
   );
-  const graph = buildGraph(config.srcRoot, config);
   const owner = new Map<string, string>();
   for (const item of items) for (const file of item.files) owner.set(abs(config.srcRoot, file), item.name);
 
@@ -158,8 +141,9 @@ function shareLocalHelpers(items: Item[], config: BuildConfig): Item[] {
     const queue = [...seen];
     while (queue.length) {
       const file = queue.shift();
-      if (!file || !graph.has(file)) continue;
-      for (const next of relativeImports(file, config.srcRoot)) {
+      const node = file ? graph.get(file) : undefined;
+      if (!node) continue;
+      for (const next of node.relativeImports) {
         if (seen.has(next) || shipped.has(next) || config.exclude(next)) continue;
         seen.add(next);
         files.add(rel(config.srcRoot, next));
@@ -206,8 +190,9 @@ function describe(kind: string | undefined, info: Label): string {
     case "kit":
       return "The kit stylesheet and base setup.";
     case "tool":
-      return `Brand tool from the hmziq brand kit.`;
+      return info.visual ?? `Brand tool from the hmziq brand kit.`;
     case "piece":
+      if (info.visual) return info.visual;
       if (info.group === "app") return `${GROUP_LABEL.app} from the hmziq brand kit.`;
       return `${(info.group ? GROUP_LABEL[info.group] : undefined) ?? "Piece"} from the hmziq brand kit.`;
     case undefined:
@@ -222,6 +207,7 @@ function labelItems(_items: { name: string }[], pieceSeeds: PieceSeed[], stockSe
     labels.set(seed.name, {
       kind: seed.piece.svelteFile?.startsWith("tweakers/") ? "tool" : "piece",
       group: seed.piece.group,
+      visual: seed.piece.visual,
     });
   for (const seed of stockSeeds) labels.set(seed.name, { kind: seed.kind, dir: seed.dir });
   labels.set("utils", { kind: "utils" });
@@ -263,7 +249,8 @@ function generateSvelte(): number {
     finalSeeds: [{ name: "kit", files: [abs(src, "styles/kit.css")] }],
     catchAllName: catchAllName(src),
   };
-  const items = shareLocalHelpers(buildItems(config), config);
+  const graph = buildGraph(config.srcRoot, config);
+  const items = shareLocalHelpers(buildItems(config, graph), config, graph);
   const utilsFiles = items.find((item) => item.name === "utils")?.files ?? [];
   if (utilsFiles.length !== 1)
     throw new Error(
@@ -338,7 +325,7 @@ function generateAstro(): number {
     baseSeeds: [
       {
         name: "utils",
-        files: ["brand-utils.ts", "types.ts", "paths.ts", "site.ts", "env.d.ts"]
+        files: ["brand-utils.ts", "types.ts", "paths.ts", "site.ts"]
           .map((file) => abs(src, file))
           .filter((file) => existsSync(file)),
       },

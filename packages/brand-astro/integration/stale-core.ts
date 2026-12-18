@@ -1,7 +1,19 @@
-import { existsSync, readdirSync, statSync } from "node:fs";
-import { extname, join, sep } from "node:path";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { extname, join, relative, sep } from "node:path";
 import { coreRoot } from "./paths.ts";
 import type { AstroIntegrationLogger } from "astro";
+
+const coreInputs = [
+  "src",
+  "package.json",
+  "tsconfig.json",
+  "../../tsconfig.base.json",
+  "tsup.config.ts",
+  "scripts/sync-assets.ts",
+  "../../assets/fonts",
+  "../../assets/social/source",
+] as const;
 
 function walk(dir: string, visit: (path: string, mtime: number) => void) {
   for (const name of readdirSync(dir)) {
@@ -12,7 +24,31 @@ function walk(dir: string, visit: (path: string, mtime: number) => void) {
   }
 }
 
-export function staleCore(): { file: string } | { missing: true } | null {
+function* hashFiles(dir: string): Generator<string> {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) yield* hashFiles(path);
+    else yield path;
+  }
+}
+
+function coreSourceHash(): string {
+  const found = coreInputs.flatMap((input) => {
+    const path = join(coreRoot, input);
+    const stats = statSync(path, { throwIfNoEntry: false });
+    if (stats === undefined) return [];
+    return stats.isDirectory() ? [...hashFiles(path)] : [path];
+  });
+  const inputs = found
+    .map((file) => [relative(coreRoot, file).split(sep).join("/"), file] as const)
+    .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const hash = createHash("sha256");
+  for (const [name, file] of inputs) hash.update(name).update("\0").update(readFileSync(file)).update("\0");
+  return hash.digest("hex");
+}
+
+export function staleCore(): { file: string } | { missing: true } | { hash: true } | null {
   if (coreRoot.split(sep).includes("node_modules")) return null;
   const src = join(coreRoot, "src");
   const dist = join(coreRoot, "dist");
@@ -23,6 +59,11 @@ export function staleCore(): { file: string } | { missing: true } | null {
     if (extname(path) === ".js") built = Math.min(built, mtime);
   });
   if (built === Infinity) return { missing: true };
+  const stamp = join(dist, ".source-hash");
+  if (existsSync(stamp)) {
+    const recorded = readFileSync(stamp, "utf8").trim();
+    return recorded === coreSourceHash() ? null : { hash: true };
+  }
   let newest: { file: string; mtime: number } | null = null;
   walk(src, (path, mtime) => {
     if (extname(path) === ".ts" && mtime > built && (!newest || mtime > newest.mtime)) newest = { file: path, mtime };
@@ -36,7 +77,9 @@ export function guardStaleCore({ command, logger }: { command: string; logger: A
   const what =
     "missing" in stale
       ? "@hmziqrs/brand-core has no dist/ build"
-      : `@hmziqrs/brand-core/${stale.file} changed after core was built`;
+      : "hash" in stale
+        ? "@hmziqrs/brand-core source changed after core was built"
+        : `@hmziqrs/brand-core/${stale.file} changed after core was built`;
   const fix = "Run `bun run --filter @hmziqrs/brand-core build` (or `bun install`, which builds it).";
   if (command === "build") throw new Error(`${what}. ${fix}`);
   logger.warn(`${what}, so the site runs the old build. ${fix}`);

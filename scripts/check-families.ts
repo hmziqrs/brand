@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { KEYWORDS } from "../packages/brand-roster/keywords.ts";
 
@@ -116,11 +116,35 @@ export function familyProblems({ families, pieces, exported }: Roster): string[]
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
+function pascalStem(file: string): string {
+  return basename(file)
+    .replace(/\.(svelte|astro)$/, "")
+    .replace(/(^|-)([a-z0-9])/g, (_, __, ch: string) => ch.toUpperCase());
+}
+
+function collectKitExports(dir: string, out: Set<string>): void {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) collectKitExports(full, out);
+    else if (entry.name.endsWith(".svelte") || entry.name.endsWith(".astro")) out.add(pascalStem(entry.name));
+  }
+}
+
 function loadRoster(): Roster {
   const read = (path: string) => JSON.parse(readFileSync(join(root, path), "utf8")) as unknown;
   const families = (read("packages/brand-roster/families.json") as { families: Family[] }).families;
   const pieces = (read("packages/brand-roster/pieces.json") as { pieces: Piece[] }).pieces;
-  return { families, pieces, exported: new Set<string>() };
+  const exported = new Set<string>();
+  for (const dir of [
+    "packages/brand-svelte/src/lib/components",
+    "packages/brand-svelte/src/lib/blocks",
+    "packages/brand-astro/src/components",
+    "packages/brand-astro/src/blocks",
+  ]) {
+    collectKitExports(join(root, dir), exported);
+  }
+  return { families, pieces, exported };
 }
 
 function keywordKeyProblem(

@@ -6,7 +6,7 @@ export const REGISTRY_BASE = "https://hmziqrs.github.io/brand";
 
 export type Seed = { name: string; files: string[] };
 export type Versions = Record<string, string | undefined>;
-export type GraphEntry = { kitImports: Set<string>; externals: Set<string> };
+export type GraphEntry = { kitImports: Set<string>; relativeImports: Set<string>; externals: Set<string> };
 export type Graph = Map<string, GraphEntry>;
 export type Item = { name: string; files: string[]; registryDependencies: string[]; dependencies: string[] };
 export type BuildConfig = {
@@ -142,19 +142,16 @@ export function resolveImport(spec: string, fromFile: string, srcRoot: string): 
   return null;
 }
 
-function addImports(
-  file: string,
-  entry: { kitImports: Set<string>; externals: Set<string> },
-  srcRoot: string,
-  importPattern: RegExp,
-) {
+function addImports(file: string, entry: GraphEntry, srcRoot: string, importPattern: RegExp) {
   const source = blankTemplateLiterals(stripBlockComments(readFileSync(file, "utf8")));
   for (const match of source.matchAll(importPattern)) {
     const spec = match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5];
     if (!spec) continue;
     const resolved = resolveImport(spec, file, srcRoot);
-    if (resolved && resolved !== file) entry.kitImports.add(resolved);
-    else if (!resolved && !spec.startsWith(".") && !kitPrefix(spec)) entry.externals.add(spec);
+    if (resolved && resolved !== file) {
+      entry.kitImports.add(resolved);
+      if (spec.startsWith(".")) entry.relativeImports.add(resolved);
+    } else if (!resolved && !spec.startsWith(".") && !kitPrefix(spec)) entry.externals.add(spec);
   }
 }
 
@@ -166,7 +163,7 @@ export function buildGraph(
   for (const file of walkFiles(srcRoot)) {
     if (!codeExtensions.some((e) => file.endsWith(e))) continue;
     if (exclude(file)) continue;
-    graph.set(file, { kitImports: new Set(), externals: new Set() });
+    graph.set(file, { kitImports: new Set(), relativeImports: new Set(), externals: new Set() });
   }
 
   const importPattern =
@@ -289,8 +286,8 @@ export function claimFiles(
   return { owner, items };
 }
 
-export function buildItems(config: BuildConfig): Item[] {
-  const graph = buildGraph(config.srcRoot, config);
+export function buildItems(config: BuildConfig, prebuiltGraph?: Graph): Item[] {
+  const graph = prebuiltGraph ?? buildGraph(config.srcRoot, config);
   const seeds = [...config.baseSeeds, ...config.pieceSeeds, ...config.stockSeeds, ...(config.finalSeeds ?? [])];
   const { owner, items } = claimFiles(graph, seeds, config.catchAllName);
 

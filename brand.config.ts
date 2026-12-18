@@ -107,7 +107,7 @@ export default defineConfig({
     {
       name: "motion",
       paths: ["packages/brand-core", ...kit.filter((path) => path !== "packages/brand-core/src")],
-      rules: ["motion"],
+      rules: ["motion", "controls"],
     },
     {
       name: "labels",
@@ -233,7 +233,17 @@ export default defineConfig({
       warn: ["literal-text"],
       exempt: starterExempt,
     },
-    { name: "html-site", paths: [], html: "apps/site/dist", rules: ["above-h1", "labels"] },
-    { name: "html-astro-app", paths: [], html: "boilerplates/astro-app/dist/client", rules: ["above-h1", "labels"] },
+    {
+      name: "html-site",
+      paths: [],
+      html: "apps/site/dist",
+      rules: ["above-h1", "labels", "footer-form", "duplicate-lede"],
+    },
+    {
+      name: "html-astro-app",
+      paths: [],
+      html: "boilerplates/astro-app/dist/client",
+      rules: ["above-h1", "labels", "footer-form", "duplicate-lede"],
+    },
   ],
 });

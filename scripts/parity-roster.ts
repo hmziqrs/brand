@@ -66,22 +66,29 @@ const isDriver = (v: unknown): boolean =>
 const isRecipe = (v: unknown): boolean =>
   isRecord(v) && hasOnlyKeys(v, ["need", "compose"]) && isStr(v.need) && isStr(v.compose);
 
-function familyFieldsValid(raw: Record<string, unknown>): boolean {
-  const { family, primitive, parts, docs, props, variants, drivers, recipes, replaces, invariants, doNot, classes } =
-    raw;
+function familyIdentityValid(raw: Record<string, unknown>): boolean {
+  const { family, primitive, docs } = raw;
   return (
     isStr(family) &&
     RE_FAMILY_ID.test(family) &&
     isStr(primitive) &&
     RE_PRIMITIVE.test(primitive) &&
     isStr(docs) &&
-    RE_FAMILY_DOCS.test(docs) &&
+    RE_FAMILY_DOCS.test(docs)
+  );
+}
+
+function familyFieldsValid(raw: Record<string, unknown>): boolean {
+  const { parts, props, variants, drivers, recipes, replaces, replacedBy, invariants, doNot, classes } = raw;
+  return (
+    familyIdentityValid(raw) &&
     opt(parts, isStrArr) &&
     opt(props, isStr) &&
     opt(variants, isStrMap) &&
     opt(drivers, (v): v is Record<string, unknown> => isRecord(v) && Object.values(v).every(isDriver)) &&
     opt(recipes, (v): v is unknown[] => Array.isArray(v) && v.every(isRecipe)) &&
     opt(replaces, isStrArr) &&
+    opt(replacedBy, isStrMap) &&
     opt(invariants, isStrArr) &&
     opt(doNot, isStrArr) &&
     opt(classes, isStr)

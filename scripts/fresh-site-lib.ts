@@ -12,6 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { BRAND_PACKS } from "../packages/brand-core/src/i18n/packs.ts";
 
 export const root = fileURLToPath(new URL("..", import.meta.url));
 export const packages = ["brand-core", "brand-check", "brand-astro", "brand-svelte"] as const;
@@ -119,18 +120,7 @@ export function packPackages(
   return tarballs;
 }
 
-export const FRESH_PACKS = [
-  "common",
-  "kit",
-  "comments",
-  "notifications",
-  "command",
-  "questionnaire",
-  "donate",
-  "live",
-  "cv",
-  "pricing",
-] as const;
+export const FRESH_PACKS = BRAND_PACKS;
 
 export function freshInlangSettings(packs: readonly string[] = FRESH_PACKS): string {
   return `${JSON.stringify(

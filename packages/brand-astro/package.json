@@ -42,7 +42,8 @@
   ],
   "sideEffects": [
     "**/*.css",
-    "**/*.astro"
+    "**/*.astro",
+    "./src/blocks/site/pricing-mode.ts"
   ],
   "scripts": {
     "build": "tsup",

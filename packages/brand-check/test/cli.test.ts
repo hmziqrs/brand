@@ -127,8 +127,8 @@ describe("presets", () => {
 
 describe("init", () => {
   const consumerRules: readonly [string, string, string] = [
-    'Before building UI run `bunx hmziq-brand find "<need>"`; compose the primitive and driver it names. Run `bunx hmziq-brand families` before adding any component.',
-    "Never add a component that only presets another component's prop: use the family recipe `bunx hmziq-brand show <Name>` lists instead.",
+    'Before building UI run `bunx hmziq-brand find "<need>" --compact`; compose the primitive and driver it names. Run `bunx hmziq-brand families --compact` before adding any component.',
+    "Never add a component that only presets another component's prop: use the family recipe `bunx hmziq-brand show <Name> --props` lists instead.",
     "Every new shared component needs a family or a job and a docs entry; run `bunx hmziq-brand find` first so it does not copy a kit piece.",
   ];
 
@@ -143,9 +143,7 @@ describe("init", () => {
     expect(config).toContain('stylesheet: "src/styles/global.css"');
     expect(config).toContain('name: "repo"');
     expect(config).toContain('enable: ["comments"]');
-    expect(config).toContain(
-      'rules: ["colors", "motion", "labels", "scale", "scale-names", "radius-nesting", "classes", "above-h1"]',
-    );
+    expect(config).toContain('profile: "hmziq"');
     expect(config).not.toContain('rules: ["colors", "motion", "labels", "scale", "scale-names", "classes", "comments"');
     expect(read(dir, "oxlint.config.ts")).toContain("@hmziqrs/brand-check/oxlint/type-aware");
     expect(JSON.parse(read(dir, ".oxfmtrc.json")).printWidth).toBe(120);
@@ -363,7 +361,7 @@ describe("init", () => {
     write(dir, "astro.config.ts", "export default {};\n");
     expect(run(dir, ["init"]).status).toBe(0);
     const first = read(dir, "AGENTS.md");
-    expect(first).toContain("- Framework: astro — pass --framework astro to hmziq-brand find/show (auto-detected).");
+    expect(first).toContain("- Framework: astro (auto-detected by hmziq-brand find/show).");
     expect(run(dir, ["init"]).status).toBe(0);
     expect(read(dir, "AGENTS.md")).toBe(first);
   });
@@ -372,9 +370,7 @@ describe("init", () => {
     const configDir = fixture();
     write(configDir, "svelte.config.js", "export default {};\n");
     expect(run(configDir, ["init"]).status).toBe(0);
-    expect(read(configDir, "AGENTS.md")).toContain(
-      "- Framework: svelte — pass --framework svelte to hmziq-brand find/show (auto-detected).",
-    );
+    expect(read(configDir, "AGENTS.md")).toContain("- Framework: svelte (auto-detected by hmziq-brand find/show).");
 
     const pkgDir = fixture();
     write(
@@ -383,9 +379,7 @@ describe("init", () => {
       JSON.stringify({ name: "fixture", private: true, devDependencies: { "@sveltejs/kit": "^2.0.0" } }),
     );
     expect(run(pkgDir, ["init"]).status).toBe(0);
-    expect(read(pkgDir, "AGENTS.md")).toContain(
-      "- Framework: svelte — pass --framework svelte to hmziq-brand find/show (auto-detected).",
-    );
+    expect(read(pkgDir, "AGENTS.md")).toContain("- Framework: svelte (auto-detected by hmziq-brand find/show).");
   });
 
   test("omits Framework line in AGENTS.md when both frameworks exist, neither exists, or --non-ui is passed", () => {
