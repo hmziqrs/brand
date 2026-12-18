@@ -1,5 +1,6 @@
 import { parseArgs } from "node:util";
 import { usageError, type Command } from "./command.ts";
+import { parseFramework, type Framework } from "./framework.ts";
 import { docsUrl, pageForDocs, pieceNamed, primitiveOf, registry, type Piece } from "./registry.ts";
 
 export const showUsage = `Usage: hmziq-brand show <Name> [options]
@@ -9,8 +10,9 @@ text is the same as the docs page. Names match without regard to case, and a
 family id such as rail resolves to its primitive.
 
 Options:
-  --json       print the name, docs URL and markdown as JSON
-  -h, --help   show this
+  --framework <svelte|astro|all>  filter imports to one framework (auto-detected)
+  --json                          print the name, docs URL and markdown as JSON
+  -h, --help                      show this
 
 Exit 1 when no component has that name or it has no docs page.`;
 
@@ -55,12 +57,55 @@ function closestNames(name: string, count = 3): string[] {
     .map((entry) => entry.candidate);
 }
 
+function filterImportLine(line: string, framework: Exclude<Framework, "all">): string {
+  const rest = line.slice("Import:".length).trim();
+  if (rest === "not yet (no kit file)") return line;
+  const parts = rest.split(/\s+·\s+/);
+  const matching = parts.filter((part) => new RegExp(`^${framework}\\s+`, "i").test(part));
+  if (matching.length > 0) return `Import: ${matching.join(" · ")}`;
+  const other = framework === "astro" ? "Svelte only" : "Astro only";
+  if (parts.some((part) => part.toLowerCase() === other.toLowerCase())) return `Import: ${other}`;
+  return `Import: not available for ${framework}`;
+}
+
+function filterMarkdown(md: string, framework: Framework): string {
+  if (framework === "all") return md;
+  const other = framework === "astro" ? "svelte" : "astro";
+  const otherHeading = new RegExp(`^###\\s+${other}\\b`, "i");
+  const sameHeading = new RegExp(`^###\\s+${framework}\\b`, "i");
+  const otherBullet = new RegExp(`^[-*]\\s+(?:${other}\\b[:\\s]|\\w+\\s+\\(${other}\\):)`, "i");
+  const lines = md.split(/\r?\n/);
+  const out: string[] = [];
+  let inParts = false;
+  let skippingSub = false;
+  for (const line of lines) {
+    if (/^##\s+/.test(line)) {
+      inParts = /^##\s+(?:Parts|Slots)\b/i.test(line);
+      skippingSub = false;
+    } else if (inParts && /^###\s+/.test(line)) {
+      if (otherHeading.test(line)) {
+        skippingSub = true;
+        continue;
+      }
+      if (sameHeading.test(line)) skippingSub = false;
+    }
+    if (skippingSub) continue;
+    if (inParts && otherBullet.test(line)) continue;
+    if (line.startsWith("Import:")) {
+      out.push(filterImportLine(line, framework));
+      continue;
+    }
+    out.push(line);
+  }
+  return out.join(md.includes("\r\n") ? "\r\n" : "\n");
+}
+
 export const show: Command = {
   name: "show",
   summary: "print a component's docs page as markdown",
   usage: showUsage,
-  run(argv) {
-    return new Promise<number>((resolve) => resolve(execute(argv)));
+  run(argv, cwd) {
+    return new Promise<number>((resolve) => resolve(execute(argv, cwd)));
   },
 };
 
@@ -70,12 +115,13 @@ function parse(argv: string[]) {
     allowPositionals: true,
     options: {
       help: { type: "boolean", short: "h", default: false },
+      framework: { type: "string" },
       json: { type: "boolean", default: false },
     },
   });
 }
 
-function execute(argv: string[]): number {
+function execute(argv: string[], cwd: string): number {
   let parsed: ReturnType<typeof parse>;
   try {
     parsed = parse(argv);
@@ -86,6 +132,12 @@ function execute(argv: string[]): number {
   if (values.help) {
     console.log(showUsage);
     return 0;
+  }
+  let framework: Framework;
+  try {
+    framework = parseFramework(values.framework, cwd);
+  } catch (error) {
+    return usageError(error, showUsage);
   }
   const name = positionals[0];
   if (name === undefined) {
@@ -104,10 +156,11 @@ function execute(argv: string[]): number {
     }
     return 1;
   }
+  const markdown = filterMarkdown(page.md, framework);
   if (values.json) {
-    console.log(JSON.stringify({ name: piece.name, url: docsUrl(piece.docs), markdown: page.md }, null, 2));
+    console.log(JSON.stringify({ name: piece.name, url: docsUrl(piece.docs), markdown }, null, 2));
   } else {
-    console.log(`${page.md.trimEnd()}\n\nDocs: ${docsUrl(piece.docs)}`);
+    console.log(`${markdown.trimEnd()}\n\nDocs: ${docsUrl(piece.docs)}`);
   }
   return 0;
 }

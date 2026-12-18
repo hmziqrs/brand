@@ -7,8 +7,8 @@ description: Discover, compose, and verify @hmziqrs/brand-* UI components with t
 
 ## 1. Discover and Compose First
 
-- Run `bunx hmziq-brand find "<need>" --compact` before writing any component or UI markup. Use `bunx hmziq-brand families` if nothing matches.
-- Run `bunx hmziq-brand show <Name>` to read a component's drivers, variants, recipes, and props.
+- Run `bunx hmziq-brand find "<need>" --compact` before writing any component or UI markup (`find` and `show` auto-detect the project's framework, or accept `--framework svelte|astro|all`). Use `bunx hmziq-brand families` if nothing matches.
+- Run `bunx hmziq-brand show <Name>` for compact props, sub-parts, slots, drivers, variants, and recipes instead of opening component source files.
 - Import components directly by subpath (`@hmziqrs/brand-svelte/components/*.svelte`, `@hmziqrs/brand-svelte/ui/*`, `#brand/components/*.astro`). Do not read kit barrels or `pieces.json`.
 - Never wrap a kit component only to preset props (`wrapper`); compose it directly or add a recipe to `families.json`.
 - Never copy kit primitives (`Chip`, `TabStrip`, `Rail`) or import vendored `ui/badge` (use `Tag`) or `ui/tabs` (use `TabStrip driver="panel"`) (`primitive-copy`, `kit-shadow`).

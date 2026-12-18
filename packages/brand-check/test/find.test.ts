@@ -1,14 +1,37 @@
-import { describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const bin = join(packageRoot, "bin/brand.ts");
 
-function run(args: string[]) {
+let scratchRoot = "";
+
+beforeAll(() => {
+  scratchRoot = mkdtempSync(join(tmpdir(), "brand-find-"));
+});
+
+afterAll(() => {
+  rmSync(scratchRoot, { recursive: true, force: true });
+});
+
+let dirCounter = 0;
+function makeProjectDir(files: Record<string, string>): string {
+  dirCounter++;
+  const dir = join(scratchRoot, `proj-${dirCounter}`);
+  Bun.spawnSync(["mkdir", "-p", dir]);
+  for (const [name, content] of Object.entries(files)) {
+    writeFileSync(join(dir, name), content);
+  }
+  return dir;
+}
+
+function run(args: string[], cwd = packageRoot) {
   const started = performance.now();
   const result = Bun.spawnSync([process.execPath, bin, ...args], {
-    cwd: packageRoot,
+    cwd,
     stdout: "pipe",
     stderr: "pipe",
   });
@@ -135,6 +158,111 @@ describe("find", () => {
     expect(list.status).toBe(0);
     expect(list.stdout).toContain("DataTable");
   });
+
+  test("--framework astro omits svelte imports and excludes svelte-only components", () => {
+    const result = run(["find", "on this page", "--framework", "astro"]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("   astro:  import Rail from");
+    expect(result.stdout).not.toContain("   svelte:");
+
+    const compact = run(["find", "on this page", "--compact", "--framework", "astro"]);
+    expect(compact.status).toBe(0);
+    expect(compact.stdout).toContain("astro: import Rail from");
+    expect(compact.stdout).not.toContain("svelte:");
+
+    const list = run(["find", "on this page", "--list", "--framework", "astro"]);
+    expect(list.status).toBe(0);
+    expect(list.stdout).toContain("@hmziqrs/brand-astro/");
+    expect(list.stdout).not.toContain("@hmziqrs/brand-svelte/");
+
+    const modal = run(["find", "modal", "--framework", "astro", "--json"]);
+    if (modal.status === 0) {
+      const matches = JSON.parse(modal.stdout) as { title: string; svelte: string | null; astro: string | null }[];
+      expect(matches.every((m) => m.svelte === null && m.astro !== null)).toBe(true);
+      expect(matches.map((m) => m.title)).not.toContain("Dialog");
+    } else {
+      expect(modal.status).toBe(1);
+    }
+
+    const selectAstro = run(["find", "select", "--framework", "astro", "--json"]);
+    expect(selectAstro.status).toBe(0);
+    const astroSelectMatches = JSON.parse(selectAstro.stdout) as {
+      title: string;
+      svelte: string | null;
+      astro: string | null;
+    }[];
+    expect(astroSelectMatches.map((m) => m.title)).not.toContain("Select");
+    expect(astroSelectMatches.every((m) => m.svelte === null && m.astro !== null)).toBe(true);
+
+    const toasterAstro = run(["find", "toaster", "--framework", "astro"]);
+    expect(toasterAstro.status).toBe(1);
+    expect(toasterAstro.stdout).toContain("No match for");
+
+    const toasterSvelte = run(["find", "toaster", "--framework", "svelte", "--json"]);
+    expect(toasterSvelte.status).toBe(0);
+    const svelteToasterMatches = JSON.parse(toasterSvelte.stdout) as { title: string }[];
+    expect(svelteToasterMatches.map((m) => m.title)).toContain("Toaster");
+  });
+
+  test("--framework svelte omits astro imports and returns svelte imports", () => {
+    const result = run(["find", "on this page", "--framework", "svelte"]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('   svelte: import Rail from "@hmziqrs/brand-svelte/components/rail.svelte"');
+    expect(result.stdout).not.toContain("   astro:");
+
+    const json = run(["find", "on this page", "--framework", "svelte", "--json"]);
+    expect(json.status).toBe(0);
+    const matches = JSON.parse(json.stdout) as { svelte: string | null; astro: string | null }[];
+    expect(matches.length).toBeGreaterThan(0);
+    expect(matches.every((m) => m.svelte !== null && m.astro === null)).toBe(true);
+  });
+
+  test("invalid --framework exits 2 with usage", () => {
+    const result = run(["find", "toc", "--framework", "react"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain('Invalid --framework "react"');
+    expect(result.stderr).toContain("Usage: hmziq-brand find <need>");
+  });
+
+  test("auto-detects framework from AGENTS.md, config files, and package.json in cwd", () => {
+    const astroConfigDir = makeProjectDir({ "astro.config.ts": "export default {};\n" });
+    const astroFromConfig = run(["find", "on this page"], astroConfigDir);
+    expect(astroFromConfig.status).toBe(0);
+    expect(astroFromConfig.stdout).toContain("   astro:  import Rail from");
+    expect(astroFromConfig.stdout).not.toContain("   svelte:");
+
+    const svelteConfigDir = makeProjectDir({ "svelte.config.js": "export default {};\n" });
+    const svelteFromConfig = run(["find", "on this page"], svelteConfigDir);
+    expect(svelteFromConfig.status).toBe(0);
+    expect(svelteFromConfig.stdout).toContain("   svelte: import Rail from");
+    expect(svelteFromConfig.stdout).not.toContain("   astro:");
+
+    const sveltePkgDir = makeProjectDir({
+      "package.json": JSON.stringify({ dependencies: { "@hmziqrs/brand-svelte": "^0.1.0" } }),
+    });
+    const svelteFromPkg = run(["find", "on this page"], sveltePkgDir);
+    expect(svelteFromPkg.status).toBe(0);
+    expect(svelteFromPkg.stdout).toContain("   svelte: import Rail from");
+    expect(svelteFromPkg.stdout).not.toContain("   astro:");
+
+    const agentsWinsDir = makeProjectDir({
+      "AGENTS.md": "# AGENTS.md\n\n- Framework: astro — explicit\n",
+      "svelte.config.js": "export default {};\n",
+    });
+    const fromAgents = run(["find", "on this page"], agentsWinsDir);
+    expect(fromAgents.status).toBe(0);
+    expect(fromAgents.stdout).toContain("   astro:  import Rail from");
+    expect(fromAgents.stdout).not.toContain("   svelte:");
+
+    const bothDir = makeProjectDir({
+      "astro.config.mjs": "export default {};\n",
+      "svelte.config.ts": "export default {};\n",
+    });
+    const fromBoth = run(["find", "on this page"], bothDir);
+    expect(fromBoth.status).toBe(0);
+    expect(fromBoth.stdout).toContain("   svelte: import Rail from");
+    expect(fromBoth.stdout).toContain("   astro:  import Rail from");
+  });
 });
 
 describe("show", () => {
@@ -171,6 +299,42 @@ describe("show", () => {
     expect(page.name).toBe("Rail");
     expect(page.url).toBe("https://brand.hmziq.rs/docs/components/rail/");
     expect(page.markdown.startsWith("# Rail")).toBe(true);
+  });
+
+  test("--framework filters the Import line in markdown and --json output", () => {
+    const astro = run(["show", "Rail", "--framework", "astro"]);
+    expect(astro.status).toBe(0);
+    const astroImport = astro.stdout.split("\n").find((line) => line.startsWith("Import:"));
+    expect(astroImport).toBe('Import: astro `import Rail from "@hmziqrs/brand-astro/components/rail.astro"`');
+
+    const svelte = run(["show", "Rail", "--framework", "svelte"]);
+    expect(svelte.status).toBe(0);
+    const svelteImport = svelte.stdout.split("\n").find((line) => line.startsWith("Import:"));
+    expect(svelteImport).toBe('Import: svelte `import Rail from "@hmziqrs/brand-svelte/components/rail.svelte"`');
+
+    const astroJson = run(["show", "Rail", "--framework", "astro", "--json"]);
+    expect(astroJson.status).toBe(0);
+    const parsed = JSON.parse(astroJson.stdout) as { markdown: string };
+    expect(parsed.markdown).toContain('Import: astro `import Rail from "@hmziqrs/brand-astro/components/rail.astro"`');
+    expect(parsed.markdown).not.toContain("@hmziqrs/brand-svelte");
+  });
+
+  test("auto-detects framework in cwd and rejects invalid --framework", () => {
+    const astroDir = makeProjectDir({ "astro.config.mjs": "export default {};\n" });
+    const detected = run(["show", "Rail"], astroDir);
+    expect(detected.status).toBe(0);
+    expect(detected.stdout).toContain('Import: astro `import Rail from "@hmziqrs/brand-astro/components/rail.astro"`');
+    expect(detected.stdout).not.toContain("@hmziqrs/brand-svelte");
+
+    const bogus = run(["show", "Rail", "--framework", "solid"]);
+    expect(bogus.status).toBe(2);
+    expect(bogus.stderr).toContain('Invalid --framework "solid"');
+    expect(bogus.stderr).toContain("Usage: hmziq-brand show");
+
+    const inputSvelte = run(["show", "Input", "--framework", "svelte"]);
+    expect(inputSvelte.status).toBe(0);
+    expect(inputSvelte.stdout).toContain("InputGroup (svelte):");
+    expect(inputSvelte.stdout).not.toContain("(astro):");
   });
 });
 
