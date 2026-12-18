@@ -135,7 +135,7 @@ function childrenPassthrough(body: string): boolean {
 
 function importsBinding(source: string, name: string): boolean {
   const bound = new RegExp(
-    "\\bimport\\s+(?:type\\s+)?(?:[\\w$]+\\s*,\\s*)?(?:\\{[^}]*\\b" +
+    "\\bimport\\s+(?!type\\s+)(?:[\\w$]+\\s*,\\s*)?(?:\\{[^}]*\\b" +
       name +
       "\\b[^}]*\\}|\\*\\s+as\\s+" +
       name +
@@ -155,8 +155,9 @@ function markupOf(file: string, source: string): string {
 
 export function wrapper(file: string, source: string): Finding[] {
   if (!/\.(?:svelte|astro)$/.test(file) || vendored.test(file)) return [];
+  const clean = blankComments(file, source);
   const root = singleRoot(markupOf(file, source));
-  if (root === undefined || !importsBinding(source, root.name.split(".")[0] ?? root.name)) return [];
+  if (root === undefined || !importsBinding(clean, root.name.split(".")[0] ?? root.name)) return [];
   if (!fixedAttributes(root.attrs) || !childrenPassthrough(root.body)) return [];
   const snippet = source.slice(root.start).split("\n")[0] ?? "";
   return [{ rule: "wrapper", file, line: lineAt(source, root.start), message: wrapperMessage(root.name), snippet }];

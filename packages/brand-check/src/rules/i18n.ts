@@ -304,7 +304,7 @@ function rtlToken(token: string, list: readonly string[]): string | undefined {
   if (safeArea.test(bare))
     return "safe-area-inset-left/right is physical; pick the inset for the inline side in an rtl: variant";
   if (directedGradient.test(bare))
-    return list.some((other) => other.startsWith("rtl:"))
+    return list.some((other) => other.startsWith("rtl:") && /(?:gradient|to[_-](?:l|r|tl|tr|bl|br)\b)/.test(other))
       ? undefined
       : "directional gradient needs an rtl: counterpart";
   if (
@@ -317,6 +317,7 @@ function rtlToken(token: string, list: readonly string[]): string | undefined {
 }
 
 export function rtl(file: string, source: string): Finding[] {
+  if (file.endsWith(".ts")) return [];
   const found: Finding[] = [];
   const clean = blankComments(file, source);
   for (const list of classLists(clean)) {
@@ -363,19 +364,44 @@ export function intl(file: string, source: string): Finding[] {
   return found;
 }
 
-const importFrom = /import\s+([\s\S]*?)\s+from\s+["']([^"']+)["']/g;
+const importFrom = /import\s+(?!type\s+)([\s\S]*?)\s+from\s+["']([^"']+)["']/g;
 const barrel = /(?:^|\/)paraglide\/messages(?:\.js)?$|\/messages\/_index(?:\.js)?$|^\$paraglide\/messages(?:\.js)?$/;
 const messageModule = /(?:^\$paraglide|\/paraglide)\/messages\/[\w$]+(?:\.js)?$/;
 
+function braceDepths(text: string): number[] {
+  const depths: number[] = [];
+  let depth = 0;
+  let quote = "";
+  for (let i = 0; i < text.length; i++) {
+    depths.push(depth);
+    const ch = text[i] ?? "";
+    if (quote !== "") {
+      if (ch === "\\" && i + 1 < text.length) {
+        depths.push(depth);
+        i++;
+      } else if (ch === quote) {
+        quote = "";
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "{") depth++;
+    else if (ch === "}") depth = Math.max(0, depth - 1);
+  }
+  return depths;
+}
+
 function moduleDepthCalls(text: string, names: readonly string[]): number[] {
   if (names.length === 0) return [];
+  const depths = braceDepths(text);
   const call = new RegExp(`\\b(?:${names.join("|")})\\s*\\(`, "g");
   const hits: number[] = [];
   for (const match of text.matchAll(call)) {
-    const before = text.slice(0, match.index ?? 0);
-    const depth = (before.match(/\{/g) ?? []).length - (before.match(/\}/g) ?? []).length;
+    const at = match.index ?? 0;
+    const depth = depths[at] ?? 0;
+    const before = text.slice(0, at);
     const statement = before.slice(Math.max(before.lastIndexOf(";"), before.lastIndexOf("\n\n")));
-    if (depth <= 0 && !statement.includes("=>") && !/\bfunction\b/.test(statement)) hits.push(match.index ?? 0);
+    if (depth <= 0 && !statement.includes("=>") && !/\bfunction\b/.test(statement)) hits.push(at);
   }
   return hits;
 }

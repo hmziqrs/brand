@@ -210,7 +210,7 @@ function closeTag(stack: OpenTag[], name: string): void {
 function pushTag(stack: OpenTag[], tag: Tag, radius: RadiusHit | undefined, inset: number | undefined): void {
   stack.push({
     name: tag.name,
-    radius: radius && !EXEMPT_CHILD.has(radius.role) ? radius : undefined,
+    radius: radius && (radius.role === "none" || !EXEMPT_CHILD.has(radius.role)) ? radius : undefined,
     inset,
   });
 }

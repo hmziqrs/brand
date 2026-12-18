@@ -16,7 +16,8 @@ Measures the brand's contrast pairs against @hmziqrs/brand-core system.css and a
 
 Options:
   --theme <palette.css>  the palette to measure (repeatable, overrides config theme)
-  --format text|json     output format, default text
+  --failures-only        print only failing pairs in text output
+  --format text|json     output format, default text (json is minified)
   -h, --help             show this
 
 Kit status pairs are included when @hmziqrs/brand-astro is installed.
@@ -30,7 +31,7 @@ a required palette token is missing, or the themes disagree.`;
 type Report = ContrastReport;
 type Core = { contrastReport(css: string, options?: { palette?: string; kit?: string }): Report };
 type Exit = { kind: "exit"; code: number; stream: "out" | "err"; text: string };
-type Input = { themes: readonly string[]; format: "text" | "json" };
+type Input = { themes: readonly string[]; format: "text" | "json"; failuresOnly: boolean };
 
 const stop = (code: number, text: string, stream: "out" | "err" = "err"): Exit => ({
   kind: "exit",
@@ -48,6 +49,7 @@ function parseCli(argv: string[]) {
     options: {
       help: { type: "boolean", short: "h", default: false },
       theme: { type: "string", multiple: true },
+      "failures-only": { type: "boolean", default: false },
       format: { type: "string", default: "text" },
     },
   });
@@ -106,7 +108,11 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
   const format = parsed.values.format;
   if (format !== "text" && format !== "json") return stop(2, "--format must be text or json");
   if (parsed.values.theme !== undefined && parsed.values.theme.length > 0) {
-    return { themes: parsed.values.theme.map((file) => resolve(cwd, file)), format };
+    return {
+      themes: parsed.values.theme.map((file) => resolve(cwd, file)),
+      format,
+      failuresOnly: parsed.values["failures-only"],
+    };
   }
   let loaded: Awaited<ReturnType<typeof findConfig>>;
   try {
@@ -120,11 +126,16 @@ async function resolveInput(argv: string[], cwd: string): Promise<Input | Exit> 
       : typeof loaded.config.theme === "string"
         ? [loaded.config.theme]
         : loaded.config.theme;
-  return { themes: configured.map((file) => resolve(loaded?.dir ?? cwd, file)), format };
+  return {
+    themes: configured.map((file) => resolve(loaded?.dir ?? cwd, file)),
+    format,
+    failuresOnly: parsed.values["failures-only"],
+  };
 }
 
 function printText(input: Input, report: Report): number {
-  for (const row of contrastRows(report.results)) console.log(row);
+  const results = input.failuresOnly ? report.results.filter((row) => !row.pass) : report.results;
+  for (const row of contrastRows(results)) console.log(row);
   for (const gap of report.gaps) console.error(`missing ${gap.mode}: ${gap.tokens.join(", ")}`);
   for (const problem of report.parity) console.error(`parity  ${problem}`);
   if (!report.pass) {
@@ -176,11 +187,13 @@ async function runContrast(argv: string[], cwd: string): Promise<number> {
   }
   if (input.format === "json") {
     console.log(
-      JSON.stringify(
-        { pass: report.pass, themes: input.themes, results: report.results, gaps: report.gaps, parity: report.parity },
-        null,
-        2,
-      ),
+      JSON.stringify({
+        pass: report.pass,
+        themes: input.themes,
+        results: input.failuresOnly ? report.results.filter((row) => !row.pass) : report.results,
+        gaps: report.gaps,
+        parity: report.parity,
+      }),
     );
     return report.pass ? 0 : 1;
   }

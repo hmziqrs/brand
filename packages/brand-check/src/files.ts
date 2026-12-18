@@ -3,7 +3,17 @@ import { existsSync, readFileSync } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import picomatch from "picomatch";
-import type { Exemption, Rule } from "./types.ts";
+import type { Exemption, Rule, ScanCache } from "./types.ts";
+
+export function createScanCache(): ScanCache {
+  return {
+    gitTop: new Map(),
+    gitFiles: new Map(),
+    changed: new Map(),
+    files: new Map(),
+    sourcesAt: new Map(),
+  };
+}
 
 export const sourceExtensions = /\.(tsx?|css|astro|svelte)$/;
 export const commentExtensions = /\.(?:[cm]?[jt]sx?|css|astro|svelte|html)$/;
@@ -28,6 +38,7 @@ const defaultIgnores = new Set([
   ".astro",
   ".wrangler",
   ".svelte-kit",
+  "paraglide",
   "vendor",
 ]);
 
@@ -38,18 +49,22 @@ const ignored = (file: string, root: string): boolean => {
   );
 };
 
-export async function collect(
+export function collect(roots: readonly string[], accept: (file: string) => boolean, cwd: string): Promise<string[]> {
+  return collectWithCache(roots, accept, { cwd });
+}
+
+export async function collectWithCache(
   roots: readonly string[],
   accept: (file: string) => boolean,
-  cwd: string,
+  options: { cwd: string; cache?: ScanCache },
 ): Promise<string[]> {
   const missing: string[] = [];
   const found: string[] = [];
-  for (const root of roots.map((r) => resolve(cwd, r))) {
+  for (const root of roots.map((r) => resolve(options.cwd, r))) {
     const info = await stat(root).catch(() => null);
     if (info === null) missing.push(root);
     else if (info.isFile()) found.push(root);
-    else await discover(root, accept, found);
+    else await discover(root, { accept, out: found, root }, options.cache);
   }
   if (missing.length > 0) throw new MissingRootError(missing);
   return found;
@@ -57,24 +72,61 @@ export async function collect(
 
 type Walk = { accept: (file: string) => boolean; out: string[]; root: string };
 
-async function discover(root: string, accept: (file: string) => boolean, out: string[]): Promise<void> {
-  const names = gitNames(root);
+function gitTopOf(dir: string, cache?: ScanCache): string | null {
+  if (cache !== undefined && cache.gitTop.has(dir)) return cache.gitTop.get(dir) ?? null;
+  let top: string | null = null;
+  try {
+    top = git(dir, ["rev-parse", "--show-toplevel"]).trim();
+  } catch {
+    top = null;
+  }
+  cache?.gitTop.set(dir, top);
+  return top;
+}
+
+function repoFilesOf(top: string, cache?: ScanCache): readonly string[] | null {
+  if (cache !== undefined && cache.gitFiles.has(top)) return cache.gitFiles.get(top) ?? null;
+  let files: readonly string[] | null = null;
+  try {
+    files = git(top, ["ls-files", "-co", "--exclude-standard", "-z"])
+      .split("\0")
+      .filter((name) => name !== "")
+      .map((name) => resolve(top, name))
+      .sort();
+  } catch {
+    files = null;
+  }
+  cache?.gitFiles.set(top, files);
+  return files;
+}
+
+async function discover(root: string, state: Walk, cache?: ScanCache): Promise<void> {
+  const names = gitNames(root, cache);
   if (names === null || names.length === 0) {
-    await walk(root, { accept, out, root });
+    await walk(root, state);
     return;
   }
-  for (const name of names) {
-    const file = resolve(root, name);
-    if (existsSync(file) && !ignored(file, root) && accept(file)) out.push(file);
+  for (const file of names) {
+    if (existsSync(file) && !ignored(file, root) && state.accept(file)) state.out.push(file);
   }
 }
 
-function gitNames(root: string): string[] | null {
+function gitNames(root: string, cache?: ScanCache): string[] | null {
+  if (cache) {
+    const top = gitTopOf(root, cache);
+    if (top === null) return null;
+    const all = repoFilesOf(top, cache);
+    if (all === null) return null;
+    const prefix = root.endsWith(sep) ? root : `${root}${sep}`;
+    const under = all.filter((file) => file === root || file.startsWith(prefix));
+    return under.length > 0 ? under : null;
+  }
   if (ignoredRoot(root)) return null;
   try {
     return git(root, ["ls-files", "-co", "--exclude-standard", "-z"])
       .split("\0")
       .filter((name) => name !== "")
+      .map((name) => resolve(root, name))
       .sort();
   } catch {
     return null;
@@ -138,21 +190,32 @@ export const toPosix = (path: string): string => (sep === "/" ? path : path.spli
 const git = (cwd: string, args: string[]): string =>
   execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });
 
-export function changedSince(rev: string, cwd: string): Set<string> {
-  const top = git(cwd, ["rev-parse", "--show-toplevel"]).trim();
+export function changedSince(rev: string, cwd: string, cache?: ScanCache): Set<string> {
+  const key = `${cwd}\0${rev}`;
+  const cached = cache?.changed.get(key);
+  if (cached !== undefined) return cached;
+  const top = gitTopOf(cwd, cache) ?? git(cwd, ["rev-parse", "--show-toplevel"]).trim();
   const names = [
     ...git(top, ["diff", "--name-only", "-z", rev, "--"]).split("\0"),
     ...git(top, ["ls-files", "-z", "--others", "--exclude-standard"]).split("\0"),
   ];
-  return new Set(names.filter((name) => name !== "").map((name) => resolve(top, name)));
+  const result = new Set(names.filter((name) => name !== "").map((name) => resolve(top, name)));
+  cache?.changed.set(key, result);
+  return result;
 }
 
-export function sourceAt(rev: string, file: string): string {
+export function sourceAt(rev: string, file: string, cache?: ScanCache): string {
+  const key = `${rev}\0${file}`;
+  const cached = cache?.sourcesAt.get(key);
+  if (cached !== undefined) return cached;
+  let content = "";
   try {
-    return git(dirname(file), ["show", `${rev}:./${basename(file)}`]);
+    content = git(dirname(file), ["show", `${rev}:./${basename(file)}`]);
   } catch {
-    return "";
+    content = "";
   }
+  cache?.sourcesAt.set(key, content);
+  return content;
 }
 
 const binCache = new Map<string, readonly string[]>();
@@ -191,8 +254,31 @@ function readBinField(dir: string, pkgPath: string): readonly string[] {
 
 export const isBin = (file: string): boolean => binTargets(dirname(file)).includes(file);
 
+let cachedLineSource = "";
+let cachedLineOffsets: number[] = [];
+
+function offsetsFor(source: string): number[] {
+  if (source === cachedLineSource) return cachedLineOffsets;
+  const offsets: number[] = [];
+  let at = source.indexOf("\n");
+  while (at !== -1) {
+    offsets.push(at);
+    at = source.indexOf("\n", at + 1);
+  }
+  cachedLineSource = source;
+  cachedLineOffsets = offsets;
+  return offsets;
+}
+
 export function lineAt(source: string, index: number): number {
-  let line = 1;
-  for (let i = 0; i < index && i < source.length; i++) if (source.charCodeAt(i) === 10) line++;
-  return line;
+  const limit = Math.min(index, source.length);
+  const offsets = offsetsFor(source);
+  let low = 0;
+  let high = offsets.length;
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    if ((offsets[mid] ?? 0) < limit) low = mid + 1;
+    else high = mid;
+  }
+  return low + 1;
 }

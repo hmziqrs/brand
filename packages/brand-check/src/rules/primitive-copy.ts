@@ -112,13 +112,13 @@ function tabsEngineImports(file: string, source: string): Finding[] {
 }
 
 export function primitiveCopy(file: string, source: string): Finding[] {
-  return [...badgeImports(file, source), ...tabsEngineImports(file, source), ...copies(file, source)];
+  const clean = blankComments(file, source);
+  return [...badgeImports(file, clean), ...tabsEngineImports(file, clean), ...copies(file, source, clean)];
 }
 
-function copies(file: string, source: string): Finding[] {
+function copies(file: string, source: string, text: string): Finding[] {
   const active = signatures.filter((signature) => !owns(file, signature.own));
   if (active.length === 0) return [];
-  const text = blankComments(file, source);
   return classLists(text)
     .flatMap((list) => units(list))
     .flatMap((unit) =>

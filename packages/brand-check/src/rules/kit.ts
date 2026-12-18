@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import picomatch from "picomatch";
+import { blankComments } from "../classes.ts";
 import { lineAt } from "../files.ts";
 import type { Finding } from "../types.ts";
 
@@ -13,7 +14,7 @@ const sourceDirective = /@source\s+["']([^"']+)["']/g;
 const importDirective = /@import\s+["']([^"']+)["']/g;
 const EXTENSIONS = [".svelte", ".ts", ".js", ".astro", ".tsx"];
 
-const lastTwo = (file: string): string => file.split(sep).slice(-2).join("/");
+const lastTwo = (file: string): string => file.split(/[\\/]/).slice(-2).join("/");
 const inside = (file: string, folder: string): boolean => file === folder || file.startsWith(folder + sep);
 
 function primitivesIn(dir: string, out: string[] = []): string[] {
@@ -89,10 +90,10 @@ export function kitShadow(file: string, map: KitMap): Finding[] {
 
 function resolveFile(base: string): string | null {
   const stem = base.replace(/\.m?js$/, "");
+  const bases = stem === base ? [base] : [base, stem];
   const candidates = [
     base,
-    ...EXTENSIONS.map((ext) => base + ext),
-    ...EXTENSIONS.map((ext) => stem + ext),
+    ...bases.flatMap((target) => EXTENSIONS.map((ext) => target + ext)),
     ...EXTENSIONS.map((ext) => join(base, `index${ext}`)),
   ];
   return candidates.find((file) => existsSync(file) && statSync(file).isFile()) ?? null;
@@ -139,7 +140,7 @@ function kitOrigins(files: readonly string[], contents: ReadonlyMap<string, stri
   };
   for (const file of files) {
     if (inKit(file, map)) continue;
-    const text = contents.get(file) ?? "";
+    const text = blankComments(file, contents.get(file) ?? "");
     for (const match of text.matchAll(importSpec)) {
       const spec = match[1] ?? "";
       const target = resolveImport(spec, file, map);
@@ -148,7 +149,8 @@ function kitOrigins(files: readonly string[], contents: ReadonlyMap<string, stri
   }
   for (const next of queue) {
     const at = origin.get(next) as Origin;
-    for (const match of readFileSync(next, "utf8").matchAll(importSpec)) {
+    const text = blankComments(next, readFileSync(next, "utf8"));
+    for (const match of text.matchAll(importSpec)) {
       const target = resolveImport(match[1] ?? "", next, map);
       if (target !== null && inKit(target, map)) reach(target, at);
     }

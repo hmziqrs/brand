@@ -15,6 +15,7 @@ Options:
   --compact                       print one compact line per match (groups sibling drivers)
   --list                          print one-line inventory rows (up to 10)
   --limit <n>                     override result count limit
+  --need <query>                  search multiple needs in one call (repeatable)
   --with-props                    include compact props inline
   --json                          print the matches as compact JSON
   -h, --help                      show this
@@ -427,6 +428,7 @@ function parse(argv: string[]) {
       compact: { type: "boolean", default: false },
       list: { type: "boolean", default: false },
       limit: { type: "string" },
+      need: { type: "string", multiple: true },
       "with-props": { type: "boolean", default: false },
     },
   });
@@ -437,6 +439,33 @@ function parseLimit(raw: string | undefined, isList: boolean): number {
   const parsed = Number.parseInt(raw, 10);
   if (!Number.isFinite(parsed) || parsed <= 0) throw new Error(`Invalid --limit "${raw}".`);
   return parsed;
+}
+
+function renderSingleNeed(
+  need: string,
+  matches: readonly Match[],
+  values: { compact: boolean; list: boolean },
+): string {
+  if (matches.length === 0) {
+    const hints = closestNames(need);
+    const suffix =
+      hints.length > 0 ? ` Closest: ${hints.join(", ")}.` : " Run hmziq-brand families to see the families.";
+    return `No match for "${need}".${suffix}`;
+  }
+  if (values.list) return groupSiblingDrivers(matches).map(formatListRow).join("\n");
+  if (values.compact) {
+    return groupSiblingDrivers(matches)
+      .map((match, index) => formatCompact(match, index + 1))
+      .join("\n");
+  }
+  return matches.flatMap((match, index) => format(match, index + 1)).join("\n");
+}
+
+function resolveNeeds(batch: readonly string[] | undefined, positionals: readonly string[]): string[] {
+  const fromFlags = (batch ?? []).map((item) => item.trim()).filter((item) => item !== "");
+  if (fromFlags.length > 0) return fromFlags;
+  const joined = positionals.join(" ").trim();
+  return joined === "" ? [] : [joined];
 }
 
 function execute(argv: string[], cwd: string): number {
@@ -459,35 +488,21 @@ function execute(argv: string[], cwd: string): number {
   } catch (error) {
     return usageError(error, findUsage);
   }
-  const need = positionals.join(" ").trim();
-  if (need === "") {
+  const needs = resolveNeeds(values.need, positionals);
+  if (needs.length === 0) {
     console.error(`find needs a need, for example: hmziq-brand find "toc"\n\n${findUsage}`);
     return 2;
   }
-  const matches = findMatches(need, limit, framework, values["with-props"]);
+  const results = needs.map((need) => ({ need, matches: findMatches(need, limit, framework, values["with-props"]) }));
+  const anyMiss = results.some((item) => item.matches.length === 0);
   if (values.json) {
-    console.log(JSON.stringify(matches));
-    return matches.length > 0 ? 0 : 1;
+    console.log(JSON.stringify(needs.length === 1 && results[0] ? results[0].matches : results));
+    return anyMiss ? 1 : 0;
   }
-  if (matches.length === 0) {
-    const hints = closestNames(need);
-    const suffix =
-      hints.length > 0 ? ` Closest: ${hints.join(", ")}.` : " Run hmziq-brand families to see the families.";
-    console.log(`No match for "${need}".${suffix}`);
-    return 1;
-  }
-  if (values.list) {
-    console.log(groupSiblingDrivers(matches).map(formatListRow).join("\n"));
-    return 0;
-  }
-  if (values.compact) {
-    console.log(
-      groupSiblingDrivers(matches)
-        .map((match, index) => formatCompact(match, index + 1))
-        .join("\n"),
-    );
-    return 0;
-  }
-  console.log(matches.flatMap((match, index) => format(match, index + 1)).join("\n"));
-  return 0;
+  const text =
+    needs.length === 1 && results[0]
+      ? renderSingleNeed(results[0].need, results[0].matches, values)
+      : results.map((item) => `[${item.need}]\n${renderSingleNeed(item.need, item.matches, values)}`).join("\n\n");
+  console.log(text);
+  return anyMiss ? 1 : 0;
 }

@@ -6,6 +6,7 @@ import {
   checkHtml,
   checkSource,
   ConfigError,
+  createScanCache,
   findConfig,
   findConfigPath,
   htmlRules,
@@ -17,7 +18,7 @@ import {
   scopeExemption,
   sourceRules,
 } from "../../index.ts";
-import type { Finding, HtmlRule, LoadedConfig, ResolvedScope, Rule, SourceRule } from "../../index.ts";
+import type { Finding, HtmlRule, LoadedConfig, ResolvedScope, Rule, ScanCache, SourceRule } from "../../index.ts";
 import type { Command } from "./command.ts";
 
 export const checkUsage = `Usage: hmziq-brand check [paths...] [options]
@@ -27,16 +28,22 @@ Checks the hmziq brand rules.
   With paths, only the scopes that cover them run, limited to those paths.
   Without a config, source rules run on ./src and HTML rules on ./dist when built pages exist.
 
-  Source rules (${sourceRules.join(", ")}) run on source files.
-  HTML rules (${htmlRules.join(", ")}) run on built pages.
+Rules:
+  Source: ${sourceRules.join(", ")}
+  HTML:   ${htmlRules.join(", ")}
+  Opt-in: ${optInRules.join(", ")} (run only when named or enabled in config)
 
 Options:
-  --rules a,b           narrow the scopes to these rules (${allRules.join(", ")}); ${optInRules.join(" and ")} run only when named
-  --since <rev>         comments and suppressions report only what is new since this git revision
+  --rules a,b           narrow scopes to these rules
+  --since <rev>         comments/suppressions report new lines; other source rules scan changed files
+                        (kit-shadow, sources and HTML rules ignore --since)
   --html <dir>          run the HTML rules on this folder of built pages
   --no-html             skip the HTML rules
-  --stylesheet <css>    the Tailwind entry stylesheet for the classes rule (overrides scope stylesheets)
-  --format text|json    output format, default text
+  --stylesheet <css>    Tailwind entry stylesheet for classes (overrides scope stylesheets)
+  --format text|json    output format, default text (json is minified)
+  --compact             coalesce repeated literal-text hits per line
+  --errors-only         hide warnings from output
+  --max <n>             show at most n findings
   --warn <rule>         report this rule as a warning, not an error (repeatable, or a,b)
   -h, --help            show this
 
@@ -51,6 +58,10 @@ type Input = {
   givenPaths: string[];
   requested: string[] | undefined;
   cliWarn: string[];
+  compact: boolean;
+  errorsOnly: boolean;
+  max: number | undefined;
+  notes: string[];
   values: Parsed["values"];
 };
 type DefaultPlan = {
@@ -78,7 +89,16 @@ type ScopeRun = {
 };
 type ScopePlan = { kind: "scopes"; cwd: string; scopes: readonly ScopeRun[]; format: Format };
 type RunPlan = DefaultPlan | ScopePlan;
-type GroupPlan = { kind: "group"; cwd: string; format: Format; groups: readonly RunPlan[] };
+type GroupPlan = {
+  kind: "group";
+  cwd: string;
+  format: Format;
+  compact: boolean;
+  errorsOnly: boolean;
+  max: number | undefined;
+  notes: readonly string[];
+  groups: readonly RunPlan[];
+};
 type Plan = ExitPlan | GroupPlan;
 type Collected = { label: string; findings: readonly Finding[]; warn: ReadonlySet<Rule> };
 type Levelled = Finding & { level: "warning" | "error" };
@@ -122,6 +142,9 @@ function parseCli(argv: string[]) {
       html: { type: "string" },
       "no-html": { type: "boolean", default: false },
       format: { type: "string", default: "text" },
+      compact: { type: "boolean", default: false },
+      "errors-only": { type: "boolean", default: false },
+      max: { type: "string" },
       warn: { type: "string", multiple: true },
       stylesheet: { type: "string", multiple: true },
       since: { type: "string" },
@@ -134,22 +157,47 @@ function validateFormat(format: string): Format | ExitPlan {
   return stop(2, "--format must be text or json");
 }
 
+function parseMax(raw: string | undefined): number | undefined | ExitPlan {
+  if (raw === undefined) return undefined;
+  const parsed = Number.parseInt(raw, 10);
+  if (!Number.isFinite(parsed) || parsed <= 0) return stop(2, `Invalid --max "${raw}"`);
+  return parsed;
+}
+
 function validate(parsed: Parsed): Input | ExitPlan {
   const { values, positionals } = parsed;
   if (values.help) return stop(0, checkUsage, "out");
   const format = validateFormat(values.format);
   if (typeof format !== "string") return format;
+  const max = parseMax(values.max);
+  if (typeof max === "object") return max;
   const requested = values.rules !== undefined ? csv([values.rules]) : undefined;
   const cliWarn = csv(values.warn);
   const unknown = [...(requested ?? []), ...cliWarn].filter((rule) => !isRule(rule));
   if (unknown.length > 0) return stop(2, `Unknown rule ${unknown.join(", ")}. Rules: ${allRules.join(", ")}`);
-  return { format, givenPaths: positionals, requested, cliWarn, values };
+  return {
+    format,
+    givenPaths: positionals,
+    requested,
+    cliWarn,
+    compact: values.compact,
+    errorsOnly: values["errors-only"],
+    max,
+    notes: [],
+    values,
+  };
+}
+
+function emitNote(input: Input, text: string): void {
+  input.notes.push(text);
+  if (input.format === "text") console.error(text);
 }
 
 function defaultRules(
-  requested: readonly string[] | undefined,
+  input: Input,
   stylesheet: readonly string[],
 ): { srcRules: SourceRule[]; pageRules: HtmlRule[] } | ExitPlan {
+  const requested = input.requested;
   const wanted = (rule: Rule): boolean => (requested !== undefined ? requested.includes(rule) : !isOptIn(rule));
   const srcRules = sourceRules.filter(wanted);
   const pageRules = htmlRules.filter(wanted);
@@ -160,7 +208,8 @@ function defaultRules(
       "The classes rule needs a Tailwind stylesheet: --stylesheet <css> or scopes[].stylesheet in brand.config.ts.",
     );
   }
-  console.error(
+  emitNote(
+    input,
     "classes skipped: no Tailwind stylesheet found (pass --stylesheet or set scopes[].stylesheet in brand.config.ts).",
   );
   return { srcRules: srcRules.filter((rule) => rule !== "classes"), pageRules };
@@ -259,7 +308,7 @@ function defaultPlan(
   const { paths, htmlDir, dir } = planned;
   const cliSheets = csv(input.values.stylesheet).map((path) => resolve(cwd, path));
   const stylesheet = cliSheets.length > 0 ? cliSheets : defaultStylesheets(cwd);
-  const rules = defaultRules(input.requested, stylesheet);
+  const rules = defaultRules(input, stylesheet);
   if ("kind" in rules) return rules;
   const missing = rules.srcRules.includes("classes") ? missingStylesheet(stylesheet) : undefined;
   if (missing !== undefined) return stop(2, `${loaded?.path ?? cwd}: stylesheet does not exist: ${missing}`);
@@ -289,7 +338,8 @@ function scopeHtml(
   if (pageRules === "limited" || scope.html === undefined) return undefined;
   if (pageRules.length > 0 && !holdsHtml(scope.html)) {
     const state = existsSync(scope.html) ? "holds no built pages" : "does not exist";
-    console.error(
+    emitNote(
+      input,
       `warning: scope "${scope.name}" html ${show(cwd, scope.html)} ${state}, so ${pageRules.join(" and ")} did not run on built pages. Build the site first, or pass --no-html.`,
     );
   }
@@ -311,7 +361,8 @@ function scopeRun(
   if (missing !== undefined)
     return stop(2, `${scope.config}: scope "${scope.name}" stylesheet does not exist: ${missing}`);
   if (rules.skippedClasses) {
-    console.error(
+    emitNote(
+      input,
       `classes skipped in scope "${scope.name}": no Tailwind stylesheet found (set scopes[].stylesheet in brand.config.ts).`,
     );
   }
@@ -394,7 +445,16 @@ async function groupedPlan(input: Input, cwd: string): Promise<Plan> {
     }
   }
   if (plans.length === 0 && passed !== undefined) return passed;
-  return { kind: "group", cwd, format: input.format, groups: plans };
+  return {
+    kind: "group",
+    cwd,
+    format: input.format,
+    compact: input.compact,
+    errorsOnly: input.errorsOnly,
+    max: input.max,
+    notes: input.notes,
+    groups: plans,
+  };
 }
 
 async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
@@ -416,13 +476,22 @@ async function buildPlan(argv: string[], cwd: string): Promise<Plan> {
   try {
     const plan = planFor(loaded, input, cwd, undefined);
     if (plan.kind === "exit") return plan;
-    return { kind: "group", cwd, format: input.format, groups: [plan] };
+    return {
+      kind: "group",
+      cwd,
+      format: input.format,
+      compact: input.compact,
+      errorsOnly: input.errorsOnly,
+      max: input.max,
+      notes: input.notes,
+      groups: [plan],
+    };
   } catch (error) {
     return stop(2, error instanceof Error ? error.message : String(error));
   }
 }
 
-async function runDefault(plan: DefaultPlan): Promise<Collected[]> {
+async function runDefault(plan: DefaultPlan, cache: ScanCache): Promise<Collected[]> {
   const findings: Finding[] = [];
   if (plan.paths.length > 0 && plan.srcRules.length > 0) {
     findings.push(
@@ -431,16 +500,17 @@ async function runDefault(plan: DefaultPlan): Promise<Collected[]> {
         cwd: plan.dir,
         stylesheet: plan.stylesheet.length > 0 ? plan.stylesheet : undefined,
         since: plan.since,
+        cache,
       })),
     );
   }
   if (plan.htmlDir !== undefined && plan.pageRules.length > 0) {
-    findings.push(...(await checkHtml(plan.htmlDir, { rules: plan.pageRules, cwd: plan.dir })));
+    findings.push(...(await checkHtml(plan.htmlDir, { rules: plan.pageRules, cwd: plan.dir, cache })));
   }
   return [{ label: "", findings, warn: plan.warn }];
 }
 
-async function runScope(run: ScopeRun): Promise<Finding[]> {
+async function runScope(run: ScopeRun, cache: ScanCache): Promise<Finding[]> {
   const exempt = scopeExemption(run.scope);
   const findings: Finding[] = [];
   if (run.paths.length > 0 && run.srcRules.length > 0) {
@@ -454,24 +524,26 @@ async function runScope(run: ScopeRun): Promise<Finding[]> {
         ban: run.scope.ban.length > 0 ? run.scope.ban : undefined,
         kit: run.scope.kit.length > 0 ? run.scope.kit : undefined,
         since: run.since,
+        cache,
       })),
     );
   }
   if (run.htmlDir !== undefined && run.pageRules.length > 0) {
-    findings.push(...(await checkHtml(run.htmlDir, { rules: run.pageRules, exempt, cwd: run.scope.dir })));
+    findings.push(...(await checkHtml(run.htmlDir, { rules: run.pageRules, exempt, cwd: run.scope.dir, cache })));
   }
   return findings;
 }
 
-function runGroup(plan: RunPlan): Promise<Collected[]> {
-  if (plan.kind === "default") return runDefault(plan);
+function runGroup(plan: RunPlan, cache: ScanCache): Promise<Collected[]> {
+  if (plan.kind === "default") return runDefault(plan, cache);
   return Promise.all(
-    plan.scopes.map(async (run) => ({ label: run.scope.name, findings: await runScope(run), warn: run.warn })),
+    plan.scopes.map(async (run) => ({ label: run.scope.name, findings: await runScope(run, cache), warn: run.warn })),
   );
 }
 
 function runPlan(plan: GroupPlan): Promise<Collected[]> {
-  return Promise.all(plan.groups.map(runGroup)).then((groups) => groups.flat());
+  const cache = createScanCache();
+  return Promise.all(plan.groups.map((group) => runGroup(group, cache))).then((groups) => groups.flat());
 }
 
 const plural = (count: number, word: string): string => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -502,9 +574,30 @@ function printFile(file: string, list: readonly Levelled[]): void {
     const where = finding.line !== undefined ? String(finding.line).padStart(5) : "    -";
     const slot = finding.slot !== undefined ? ` [${finding.slot}]` : "";
     console.log(
-      `${where}  ${finding.level === "error" ? "error" : "warn "}  ${finding.rule.padEnd(8)}  ${finding.snippet}${slot}\n              ${finding.message}`,
+      `${where}  ${finding.level === "error" ? "error" : "warn "}  ${finding.rule.padEnd(8)}  ${finding.snippet}${slot}`,
     );
   }
+}
+
+function coalesceLiteralText(findings: readonly Levelled[]): Levelled[] {
+  const out: Levelled[] = [];
+  const seen = new Map<string, Levelled>();
+  for (const finding of findings) {
+    if (finding.rule !== "literal-text" || finding.line === undefined) {
+      out.push(finding);
+      continue;
+    }
+    const key = `${finding.file}:${finding.line}`;
+    const existing = seen.get(key);
+    if (existing) {
+      existing.snippet = `${existing.snippet} · ${finding.snippet}`.slice(0, 120);
+      continue;
+    }
+    const copy = { ...finding };
+    seen.set(key, copy);
+    out.push(copy);
+  }
+  return out;
 }
 
 function dedupe(findings: readonly Levelled[]): Levelled[] {
@@ -517,34 +610,60 @@ function dedupe(findings: readonly Levelled[]): Levelled[] {
   return [...seen.values()];
 }
 
+function selectVisible(allLevelled: readonly Levelled[], plan: GroupPlan) {
+  let visible = plan.errorsOnly ? allLevelled.filter((finding) => finding.level === "error") : allLevelled;
+  if (plan.compact) visible = coalesceLiteralText(visible);
+  const total = visible.length;
+  const truncated = plan.max !== undefined && total > plan.max;
+  const shown = truncated && plan.max !== undefined ? visible.slice(0, plan.max) : visible;
+  return { shown, truncated: truncated ? total - shown.length : 0 };
+}
+
+function printTextReport(
+  allLevelled: readonly Levelled[],
+  visible: readonly Levelled[],
+  truncated: number,
+  plan: GroupPlan,
+): void {
+  const byFile = new Map<string, Levelled[]>();
+  const ruleNotes = new Map<string, string>();
+  for (const finding of visible) {
+    const key = show(plan.cwd, finding.file);
+    const list = byFile.get(key) ?? [];
+    list.push(finding);
+    byFile.set(key, list);
+    if (!ruleNotes.has(finding.rule)) ruleNotes.set(finding.rule, finding.message);
+  }
+  for (const [file, list] of byFile) printFile(file, list);
+  if (truncated > 0) console.log(`... +${truncated} more`);
+  if (ruleNotes.size > 0) {
+    console.log("\nRules:");
+    for (const [rule, message] of ruleNotes) console.log(`  ${rule}: ${message}`);
+  }
+  console.log(formatSummary(allLevelled, new Set(allLevelled.map((f) => f.file)).size, plan));
+}
+
 function printReport(collected: readonly Collected[], plan: GroupPlan): number {
-  const levelled = dedupe(
+  const allLevelled = dedupe(
     collected.flatMap((group) =>
       group.findings.map((finding) => ({ ...finding, level: group.warn.has(finding.rule) ? "warning" : "error" })),
     ),
   );
-  const errors = levelled.filter((finding) => finding.level === "error").length;
+  const errors = allLevelled.filter((finding) => finding.level === "error").length;
+  const { shown, truncated } = selectVisible(allLevelled, plan);
   if (plan.format === "json") {
     console.log(
-      JSON.stringify(
-        {
-          errors,
-          warnings: levelled.length - errors,
-          findings: levelled.map((finding) => ({ ...finding, file: show(plan.cwd, finding.file) })),
-        },
-        null,
-        2,
-      ),
+      JSON.stringify({
+        errors,
+        warnings: allLevelled.length - errors,
+        ...(plan.notes.length > 0 ? { notes: plan.notes } : {}),
+        ...(truncated > 0 ? { truncated } : {}),
+        findings: shown.map((finding) => ({ ...finding, file: show(plan.cwd, finding.file) })),
+      }),
     );
     return errors > 0 ? 1 : 0;
   }
-  const byFile = new Map<string, Levelled[]>();
-  for (const finding of levelled) {
-    const key = show(plan.cwd, finding.file);
-    byFile.set(key, [...(byFile.get(key) ?? []), finding]);
-  }
-  for (const [file, list] of byFile) printFile(file, list);
-  console.log(formatSummary(levelled, byFile.size, plan));
+  printTextReport(allLevelled, shown, truncated, plan);
   return errors > 0 ? 1 : 0;
 }
 

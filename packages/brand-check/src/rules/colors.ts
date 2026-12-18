@@ -20,9 +20,12 @@ export const patterns: readonly [RegExp, string][] = [
     ),
     "a color typed in by hand; use a theme color",
   ],
-  [new RegExp(`\\b${property}-(?:black|white)\\b`), "black or white; use foreground / background"],
-  [/(?<!href=)["'`\s(:]#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b(?![\w-])/, "a hex color; use a theme color"],
-  [/["'`](?:rgba?|hsla?|hwb|oklch|oklab|lab|lch)\(\s*[\d.]/, "a color typed in by hand; use a theme color"],
+  [new RegExp(`(?<!-)\\b${property}-(?:black|white)\\b(?!-)`), "black or white; use foreground / background"],
+  [
+    /(?<!href\s*=\s*\{?\s*)(?<![/\w])["'`\s(:]#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b(?![\w-])/i,
+    "a hex color; use a theme color",
+  ],
+  [/["'`](?:rgba?|hsla?|hwb|oklch|oklab|lab|lch)\(\s*[\d.][^"'`)]*\)?/, "a color typed in by hand; use a theme color"],
 ];
 
 const cssMessage = "a color typed in by hand in CSS; use a theme variable (var(--primary), var(--muted-foreground) …)";
@@ -73,6 +76,7 @@ export function colors(file: string, source: string): Finding[] {
       if (m) found.push({ rule: "colors", file, line: i + 1, message, snippet: m[0].trim() });
     }
   });
+  const seenLines = new Set<number>();
   for (const { at, body } of cssRegions(file, blankPrint(clean))) {
     for (const m of body.matchAll(declaration)) {
       const prop = m[1] ?? "";
@@ -81,7 +85,8 @@ export function colors(file: string, source: string): Finding[] {
       const value = rawVal.replace(/url\([^)]*\)|"[^"]*"|'[^']*'/g, "");
       if (!colorFunction.test(value) && !namedColor.test(value)) continue;
       const line = lineAt(source, at + (m.index ?? 0));
-      if (found.some((f) => f.line === line)) continue;
+      if (seenLines.has(line)) continue;
+      seenLines.add(line);
       found.push({
         rule: "colors",
         file,
