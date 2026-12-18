@@ -13,13 +13,25 @@ export type Node = {
   startIndex?: number | null;
 };
 
-const skippedTags = new Set(["header", "nav", "aside", "script", "style", "template", "noscript", "title", "desc"]);
+const skippedTags = new Set([
+  "header",
+  "nav",
+  "aside",
+  "script",
+  "style",
+  "template",
+  "noscript",
+  "title",
+  "desc",
+  "svg",
+]);
 
 function hiddenFromReaders(node: Node) {
   const a = node.attribs ?? {};
   if ("hidden" in a) return true;
   if (a["aria-hidden"] === "true") return true;
-  if ((a.class ?? "").split(/\s+/).includes("sr-only")) return true;
+  const classes = (a.class ?? "").split(/\s+/);
+  if (classes.includes("sr-only") || classes.includes("hidden")) return true;
   if (/display\s*:\s*none/i.test(a.style ?? "")) return true;
   return false;
 }
@@ -50,14 +62,18 @@ function addGroupText(node: Node, child: Node, groups: Map<Node | string, Group>
   groups.set(key, group);
 }
 
-function descendInto(child: Node): boolean {
-  if (skippedTags.has(child.name ?? "") || child.type !== "tag") return true;
+function descendInto(child: Node, inMain: boolean): boolean {
+  if (child.type !== "tag") return true;
+  if (child.name === "header" && inMain) return false;
+  if (skippedTags.has(child.name ?? "")) return true;
   return hiddenFromReaders(child);
 }
 
 function aboveH1(file: string, source: string, root: Node): Finding[] {
-  const scope = find(root, (n) => n.name === "main") ?? find(root, (n) => n.name === "body") ?? root;
+  const mainNode = find(root, (n) => n.name === "main");
+  const scope = mainNode ?? find(root, (n) => n.name === "body") ?? root;
   if (!find(scope, (n) => n.name === "h1")) return [];
+  const inMain = mainNode !== undefined;
   const groups: Map<Node | string, Group> = new Map();
   let done = false;
   const visit = (node: Node) => {
@@ -72,7 +88,7 @@ function aboveH1(file: string, source: string, root: Node): Finding[] {
         done = true;
         return;
       }
-      if (descendInto(child)) {
+      if (descendInto(child, inMain)) {
         if (find(child, (n) => n.name === "h1")) visit(child);
         continue;
       }

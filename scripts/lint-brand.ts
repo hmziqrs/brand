@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import {
   checkHtml,
   checkSource,
+  createScanCache,
   loadConfig,
   resolveScopes,
   scopeExemption,
@@ -38,24 +39,24 @@ const scope = (name: string): ResolvedScope => {
 };
 const classScopes = scopes.filter((candidate) => candidate.name.startsWith("classes-"));
 
+const scanCache = createScanCache();
+let cachedRepoTracked: string[] | undefined;
+
 const scanPaths = async (
   target: ResolvedScope,
   paths: readonly string[],
   rules: readonly SourceRule[],
 ): Promise<string[]> => {
-  const out: string[] = [];
-  for (const rule of rules) {
-    const found = await checkSource(paths, {
-      rules: [rule],
-      exempt: scopeExemption(target),
-      cwd: target.dir,
-      stylesheet: target.stylesheet.length > 0 ? target.stylesheet : undefined,
-      defines: target.defines.length > 0 ? target.defines : undefined,
-      since: target.since,
-    });
-    out.push(...found.map(line));
-  }
-  return out;
+  const found = await checkSource(paths, {
+    rules,
+    exempt: scopeExemption(target),
+    cwd: target.dir,
+    stylesheet: target.stylesheet.length > 0 ? target.stylesheet : undefined,
+    defines: target.defines.length > 0 ? target.defines : undefined,
+    since: target.since,
+    cache: scanCache,
+  });
+  return found.map(line);
 };
 
 const scan = (target: ResolvedScope, rules: readonly SourceRule[] = target.sourceRules): Promise<string[]> =>
@@ -63,15 +64,18 @@ const scan = (target: ResolvedScope, rules: readonly SourceRule[] = target.sourc
 
 const repoPath = (path: string): string => (isAbsolute(path) ? relative(root, path) : path);
 const tracked = (paths: readonly string[]): string[] => {
+  if (paths.length === 1 && paths[0] === "." && cachedRepoTracked !== undefined) return cachedRepoTracked;
   const result = Bun.spawnSync(["git", "ls-files", "-co", "--exclude-standard", "--", ...paths.map(repoPath)], {
     cwd: root,
   });
   if (result.exitCode !== 0)
     throw new Error(`git ls-files failed (exit ${result.exitCode}): ${result.stderr.toString().trim()}`);
-  return result.stdout
+  const files = result.stdout
     .toString()
     .split("\n")
     .filter((path) => path !== "" && existsSync(at(path)));
+  if (paths.length === 1 && paths[0] === ".") cachedRepoTracked = files;
+  return files;
 };
 
 const examples = (stem: string, rules: readonly SourceRule[]): Example[] =>

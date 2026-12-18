@@ -3,10 +3,10 @@ import type { SpawnSyncReturns } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
-import { checkSource } from "../../index.ts";
+import { checkSource, createScanCache } from "../../index.ts";
 import { ConfigError, findConfig, missingStylesheet, resolveScopes, scopeExemption } from "../config.ts";
 import type { LoadedConfig, ResolvedScope } from "../config.ts";
-import type { Finding, SourceRule } from "../types.ts";
+import type { Finding, Rule, ScanCache, SourceRule } from "../types.ts";
 import type { Command } from "./command.ts";
 import { prepareLint } from "./lint.ts";
 
@@ -19,11 +19,11 @@ Without --file, reads Claude Code PostToolUse JSON from stdin.
 
 Options:
   --file <path>   check this file (repeatable); skips stdin
-  --since <rev>   comments and suppressions report only what is new since this git revision
-                  (default: HEAD, or the config's since)
+  --since <rev>   comments and suppressions report only new lines since this rev;
+                  other source rules scan changed files (default: HEAD, or config since)
   -h, --help      show this
 
-Exit 2 with findings on stderr when an edited file breaks a rule. Exit 0 when clean or outside every scope.`;
+Exit 2 with findings on stderr when an edited file breaks an error rule. Exit 0 when clean or outside every scope.`;
 
 type Json = Record<string, unknown>;
 
@@ -76,11 +76,15 @@ function findOxlint(start: string): string | null {
   }
 }
 
-async function oxlint(file: string, cwd: string): Promise<string | null> {
-  const bin = findOxlint(dirname(file));
+async function oxlintBatch(files: readonly string[], cwd: string): Promise<string | null> {
+  if (files.length === 0) return null;
+  const first = files[0];
+  if (first === undefined) return null;
+  const bin = findOxlint(dirname(first));
   if (bin === null) return null;
-  const setup = await prepareLint([file], cwd);
-  if (typeof setup === "string") return `oxlint failed on ${file}:\n${setup}`;
+  const setup = await prepareLint([...files], cwd);
+  const label = files.length === 1 ? first : `${files.length} files`;
+  if (typeof setup === "string") return `oxlint failed on ${label}:\n${setup}`;
   let result: SpawnSyncReturns<string>;
   try {
     result = spawnSync(bin, setup.args, {
@@ -94,21 +98,27 @@ async function oxlint(file: string, cwd: string): Promise<string | null> {
   if (result.status === 0) return null;
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
   const reason = result.error?.message ?? output;
-  return `oxlint failed on ${file}${reason ? `:\n${reason}` : ""}`;
+  return `oxlint failed on ${label}${reason ? `:\n${reason}` : ""}`;
 }
 
-function gitHas(dir: string, rev: string): boolean {
+function gitHas(dir: string, rev: string, cache: Map<string, boolean>): boolean {
+  const key = `${dir}\0${rev}`;
+  const cached = cache.get(key);
+  if (cached !== undefined) return cached;
+  let ok = false;
   try {
     execFileSync("git", ["rev-parse", "--verify", "--quiet", rev], { cwd: dir, stdio: "ignore" });
-    return true;
+    ok = true;
   } catch {
-    return false;
+    ok = false;
   }
+  cache.set(key, ok);
+  return ok;
 }
 
 function applicable(scope: ResolvedScope, file: string): SourceRule[] {
   return scope.sourceRules.filter((rule) => {
-    if (rule === "classes") return scope.stylesheet.length > 0;
+    if (rule === "classes") return scope.stylesheet.length > 0 || scope.classesExplicit;
     if (rule === "comments" || rule === "suppressions") return commentFile.test(file);
     return sourceFile.test(file);
   });
@@ -125,62 +135,121 @@ const parseCli = (argv: string[]) =>
     },
   });
 
-type Report = { file: string; dir: string; findings: readonly Finding[]; oxlint?: string };
+type LevelledFinding = Finding & { level: "warning" | "error" };
+type DirGroup = { dir: string; files: { file: string; owners: ResolvedScope[] }[] };
+type Report = { dir: string; findings: LevelledFinding[]; oxlint?: string };
 
-async function checkFile(file: string, since: string | undefined): Promise<Report | null> {
-  const loaded: LoadedConfig | null = await findConfig(file);
-  if (loaded === null) return null;
-  const owners = resolveScopes(loaded).filter((scope) => scope.paths.some((path) => under(path, file)));
-  if (owners.length === 0) return null;
-  const defaultSince = since ?? (gitHas(loaded.dir, "HEAD") ? "HEAD" : undefined);
-  const [failure, scopeFindings] = await Promise.all([
-    lintFile.test(file) ? oxlint(file, loaded.dir) : Promise.resolve(null),
+async function groupTargets(targets: readonly string[]): Promise<DirGroup[]> {
+  const byDir = new Map<string, DirGroup>();
+  for (const file of targets) {
+    const loaded: LoadedConfig | null = await findConfig(file);
+    if (loaded === null) continue;
+    const owners = resolveScopes(loaded).filter((scope) => scope.paths.some((path) => under(path, file)));
+    if (owners.length === 0) continue;
+    const group = byDir.get(loaded.dir) ?? { dir: loaded.dir, files: [] };
+    group.files.push({ file, owners });
+    byDir.set(loaded.dir, group);
+  }
+  return [...byDir.values()];
+}
+
+function runOwnerScope(
+  scope: ResolvedScope,
+  file: string,
+  since: string | undefined,
+  cache: ScanCache,
+): Promise<LevelledFinding[]> {
+  const rules = applicable(scope, file);
+  if (rules.length === 0) return Promise.resolve([]);
+  if (rules.includes("classes")) {
+    const missing = missingStylesheet(scope.stylesheet);
+    if (missing !== undefined)
+      throw new ConfigError(scope.config, `scope "${scope.name}" stylesheet does not exist: ${missing}`);
+  }
+  const warn = new Set<Rule>(scope.warn);
+  return checkSource([file], {
+    rules,
+    exempt: scopeExemption(scope),
+    cwd: scope.dir,
+    stylesheet: scope.stylesheet.length > 0 ? scope.stylesheet : undefined,
+    defines: scope.defines.length > 0 ? scope.defines : undefined,
+    ban: scope.ban.length > 0 ? scope.ban : undefined,
+    kit: scope.kit.length > 0 ? scope.kit : undefined,
+    since,
+    cache,
+  }).then((found) => found.map((finding) => ({ ...finding, level: warn.has(finding.rule) ? "warning" : "error" })));
+}
+
+function resolveScopeSince(
+  scope: ResolvedScope,
+  cliSince: string | undefined,
+  dir: string,
+  gitCache: Map<string, boolean>,
+): string | undefined {
+  if (cliSince !== undefined) return cliSince;
+  if (scope.since !== undefined) return scope.since;
+  const needsGate = scope.sourceRules.includes("comments") || scope.sourceRules.includes("suppressions");
+  return needsGate && gitHas(dir, "HEAD", gitCache) ? "HEAD" : undefined;
+}
+
+async function checkGroup(
+  group: DirGroup,
+  cliSince: string | undefined,
+  cache: ScanCache,
+  gitCache: Map<string, boolean>,
+): Promise<Report> {
+  const lintTargets = group.files.map((item) => item.file).filter((file) => lintFile.test(file));
+  const [failure, findingsList] = await Promise.all([
+    oxlintBatch(lintTargets, group.dir),
     Promise.all(
-      owners.map((scope) => {
-        const rules = applicable(scope, file);
-        if (rules.length === 0) return Promise.resolve<Finding[]>([]);
-        if (rules.includes("classes")) {
-          const missing = missingStylesheet(scope.stylesheet);
-          if (missing !== undefined)
-            throw new ConfigError(scope.config, `scope "${scope.name}" stylesheet does not exist: ${missing}`);
-        }
-        return checkSource([file], {
-          rules,
-          exempt: scopeExemption(scope),
-          cwd: scope.dir,
-          stylesheet: scope.stylesheet.length > 0 ? scope.stylesheet : undefined,
-          defines: scope.defines.length > 0 ? scope.defines : undefined,
-          since: since ?? scope.since ?? defaultSince,
-        });
-      }),
+      group.files.flatMap(({ file, owners }) =>
+        owners.map((scope) =>
+          runOwnerScope(scope, file, resolveScopeSince(scope, cliSince, group.dir, gitCache), cache),
+        ),
+      ),
     ),
   ]);
-  const findings = scopeFindings.flat();
-  return { file, dir: loaded.dir, findings, ...(failure !== null ? { oxlint: failure } : {}) };
+  return { dir: group.dir, findings: findingsList.flat(), ...(failure !== null ? { oxlint: failure } : {}) };
+}
+
+function dedupeFindings(findings: readonly LevelledFinding[]): LevelledFinding[] {
+  const seen = new Map<string, LevelledFinding>();
+  for (const finding of findings) {
+    const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}`;
+    const prev = seen.get(key);
+    if (prev === undefined || (prev.level === "warning" && finding.level === "error")) seen.set(key, finding);
+  }
+  return [...seen.values()];
 }
 
 function report(reports: readonly Report[]): number {
-  const seen = new Set<string>();
   let failed = false;
+  const ruleNotes = new Map<string, string>();
   for (const item of reports) {
-    if (item.oxlint !== undefined) failed = true;
-    const findings = item.findings.filter((finding) => {
-      const key = `${finding.rule}:${finding.file}:${finding.line ?? 0}:${finding.snippet}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-    if (findings.length === 0) {
-      if (item.oxlint !== undefined) console.error(item.oxlint);
-      continue;
+    if (item.oxlint !== undefined) {
+      failed = true;
+      console.error(item.oxlint);
     }
+    const errors = dedupeFindings(item.findings).filter((finding) => finding.level === "error");
+    if (errors.length === 0) continue;
     failed = true;
-    const rel = relative(item.dir, item.file);
-    const shown = rel !== "" && !rel.startsWith("..") ? rel : item.file;
-    if (item.oxlint !== undefined) console.error(item.oxlint);
-    console.error(`Brand check failed on ${shown} (fix these; hmziq-brand check reports them too):`);
-    for (const finding of findings)
-      console.error(`  ${finding.line ?? 0}  ${finding.rule}  ${finding.snippet}  (${finding.message})`);
+    const byFile = new Map<string, LevelledFinding[]>();
+    for (const finding of errors) {
+      const list = byFile.get(finding.file) ?? [];
+      list.push(finding);
+      byFile.set(finding.file, list);
+      if (!ruleNotes.has(finding.rule)) ruleNotes.set(finding.rule, finding.message);
+    }
+    for (const [file, list] of byFile) {
+      const rel = relative(item.dir, file);
+      const shown = rel !== "" && !rel.startsWith("..") ? rel : file;
+      console.error(`Brand check failed on ${shown} (fix these; hmziq-brand check reports them too):`);
+      for (const finding of list) console.error(`  ${finding.line ?? 0}  ${finding.rule}  ${finding.snippet}`);
+    }
+  }
+  if (ruleNotes.size > 0) {
+    console.error("Rules:");
+    for (const [rule, message] of ruleNotes) console.error(`  ${rule}: ${message}`);
   }
   return failed ? 2 : 0;
 }
@@ -215,17 +284,16 @@ export async function runHook(argv: string[], cwd: string): Promise<number> {
       return [];
     }
   });
-  const reports: Report[] = [];
-  for (const file of targets) {
-    try {
-      const item = await checkFile(file, parsed.values.since);
-      if (item !== null) reports.push(item);
-    } catch (error) {
-      console.error(`hmziq-brand hook: ${error instanceof Error ? error.message : String(error)}`);
-      return 2;
-    }
+  const cache = createScanCache();
+  const gitCache = new Map<string, boolean>();
+  try {
+    const groups = await groupTargets(targets);
+    const reports = await Promise.all(groups.map((group) => checkGroup(group, parsed.values.since, cache, gitCache)));
+    return report(reports);
+  } catch (error) {
+    console.error(`hmziq-brand hook: ${error instanceof Error ? error.message : String(error)}`);
+    return 2;
   }
-  return report(reports);
 }
 
 export const hook: Command = {

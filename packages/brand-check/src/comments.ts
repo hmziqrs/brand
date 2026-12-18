@@ -248,6 +248,20 @@ class CommentTokenizer {
     }
   }
 
+  private closingTag(region: string): number {
+    const needle = `</${region}`;
+    let at = this.i;
+    while (at < this.n) {
+      const idx = this.lower.indexOf(needle, at);
+      if (idx < 0) return this.n;
+      const before = this.source[idx - 1];
+      const after = this.source[idx + needle.length] ?? "";
+      if (before !== '"' && before !== "'" && before !== "`" && /[\s>]/.test(after)) return idx;
+      at = idx + needle.length;
+    }
+    return this.n;
+  }
+
   private markup(braces: boolean) {
     while (this.i < this.n) {
       const c = this.source[this.i];
@@ -263,8 +277,7 @@ class CommentTokenizer {
       else if (region && /[\s/>]/.test(this.source[this.i + region.length + 1] ?? "")) {
         this.i += region.length + 1;
         if (this.openTag(this.n)) continue;
-        const close = this.lower.indexOf(`</${region}`, this.i);
-        const end = close < 0 ? this.n : close;
+        const end = this.closingTag(region);
         if (region === "script") this.script(end, "end", false);
         else this.css(end);
         this.i = end;

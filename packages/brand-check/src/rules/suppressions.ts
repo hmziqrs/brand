@@ -43,7 +43,9 @@ function allowLines(file: string, source: string) {
 }
 
 function suppressed(text: string): boolean {
-  if (text.trim() === "@vite-ignore") return false;
+  const trimmed = text.trim();
+  if (trimmed === "@vite-ignore") return false;
+  if (/^why:/i.test(trimmed)) return false;
   if (markers.some((marker) => text.includes(marker))) return true;
   if (!text.includes(expectError)) return false;
   return [...text.matchAll(described)].length !== text.split(expectError).length - 1;

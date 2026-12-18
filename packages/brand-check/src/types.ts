@@ -47,6 +47,14 @@ export interface GateContext {
   bin: boolean;
 }
 
+export interface ScanCache {
+  gitTop: Map<string, string | null>;
+  gitFiles: Map<string, readonly string[] | null>;
+  changed: Map<string, Set<string>>;
+  files: Map<string, Promise<string>>;
+  sourcesAt: Map<string, string>;
+}
+
 export interface SourceOptions {
   rules?: readonly Rule[];
   exempt?: Exemption;
@@ -56,10 +64,12 @@ export interface SourceOptions {
   ban?: readonly string[];
   kit?: readonly string[];
   since?: string;
+  cache?: ScanCache;
 }
 
 export interface HtmlOptions {
   rules?: readonly Rule[];
   exempt?: Exemption;
   cwd?: string;
+  cache?: ScanCache;
 }

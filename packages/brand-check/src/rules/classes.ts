@@ -251,7 +251,20 @@ const greyMessage =
 
 function ownerOf(text: string, at: number): string | undefined {
   const open = text.lastIndexOf("<", at);
-  if (open < 0 || text.slice(open, at).includes(">")) return undefined;
+  if (open < 0) return undefined;
+  let quote = "";
+  let braces = 0;
+  for (let i = open + 1; i < at; i++) {
+    const ch = text[i] ?? "";
+    if (quote !== "") {
+      if (ch === quote) quote = "";
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "{") braces++;
+    else if (ch === "}") braces = Math.max(0, braces - 1);
+    else if (ch === ">" && braces === 0) return undefined;
+  }
   return /^<([A-Za-z][\w.]*)/.exec(text.slice(open, open + 80))?.[1];
 }
 
@@ -283,7 +296,7 @@ function greyHits(file: string, source: string, text: string, part: { at: number
 }
 
 export function greySurface(file: string, source: string): Finding[] {
-  if (/(?:^|\/)ui\//.test(file)) return [];
+  if (!/\.(?:svelte|astro|tsx|jsx|html)$/.test(file) || /(?:^|\/)ui\//.test(file)) return [];
   const text = blankComments(file, source);
   return classLists(text).flatMap((list) => list.parts.flatMap((part) => greyHits(file, source, text, part)));
 }
