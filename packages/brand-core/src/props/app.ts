@@ -232,7 +232,13 @@ export type UsageMeterLabels = {
   usage: (used: string, limit: string, unit: string, count: number) => string;
 };
 
-export type UsageMeterProps = {
+export type MeterSegment = {
+  label?: string;
+  value: number;
+  tone?: "primary" | "warning" | "destructive" | "muted";
+};
+
+export type SegmentedMeterProps = {
   labels?: Partial<UsageMeterLabels>;
   label: string;
   used: number;
@@ -243,15 +249,6 @@ export type UsageMeterProps = {
   variant?: "bar" | "ring";
   warnAt?: number;
   limitMessage?: string;
-};
-
-export type MeterSegment = {
-  label?: string;
-  value: number;
-  tone?: "primary" | "warning" | "destructive" | "muted";
-};
-
-export type SegmentedMeterProps = UsageMeterProps & {
   segments?: MeterSegment[];
 };
 

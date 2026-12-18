@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DocsSearch } from "@hmziqrs/brand-svelte";
+	import DocsSearch from "@hmziqrs/brand-svelte/blocks/content/docs-search.svelte";
 
 	const items = [
 	  { title: "Search", href: "/docs/components/search/", slug: "components/search", locale: "en", group: "Actions & inputs" },

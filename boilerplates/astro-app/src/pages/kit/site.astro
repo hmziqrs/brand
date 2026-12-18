@@ -22,7 +22,6 @@ import Turnstile from "#brand/components/turnstile.astro";
 import NewsletterBand from "#brand/blocks/sections/newsletter-band.astro";
 import BigNumbers from "#brand/blocks/site/big-numbers.astro";
 import Bullets from "#brand/blocks/site/bullets.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
 import FaqSection from "#brand/blocks/site/faq-section.astro";
 import PricingPage from "#brand/blocks/site/pricing-page.astro";
 import { productPricing } from "../../components/kit/pricing-data";
@@ -386,16 +385,6 @@ const personalSocials = [
         <Button slot="actions" href={go("/kit/site")}>Back home</Button>
       </StatusPanel>
       <p class="text-sm text-muted-foreground">For one-state pages: unsubscribe, confirm, expired link. The icon and the actions are slots.</p>
-    </section>
-
-    <section id="piece-button-link" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">ButtonLink (deprecated)</h2>
-      <p class="flex flex-wrap items-center gap-3">
-        <ButtonLink href={go("/kit/site")}>Default</ButtonLink>
-        <ButtonLink href={go("/kit/site")} variant="outline">Outline</ButtonLink>
-        <ButtonLink href={go("/kit/site")} variant="ghost">Ghost</ButtonLink>
-        <ButtonLink href={go("/kit/site")} size="lg" class="px-6">Large</ButtonLink>
-      </p>
     </section>
   </Container>
 

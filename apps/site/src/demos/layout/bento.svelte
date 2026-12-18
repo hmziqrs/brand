@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Bento } from "@hmziqrs/brand-svelte";
+	import Bento from "@hmziqrs/brand-svelte/components/bento.svelte";
 </script>
 
 <Bento>

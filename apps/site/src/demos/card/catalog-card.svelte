@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CatalogCard } from "@hmziqrs/brand-svelte";
+	import CatalogCard from "@hmziqrs/brand-svelte/components/catalog-card.svelte";
 
 	const items = [
 		{ id: "colors", label: "Colors", title: "Colors", line: "Brand and surface colors in one file.", letter: "C", tag: "Core" },

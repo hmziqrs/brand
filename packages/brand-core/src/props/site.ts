@@ -74,26 +74,6 @@ export type SummaryBoxProps = {
   labels?: Partial<SummaryBoxLabels>;
 };
 
-export type ButtonLinkProps = {
-  href: string;
-  variant?:
-    | "default"
-    | "primary"
-    | "secondary"
-    | "foreground"
-    | "outline"
-    | "ghost"
-    | "info"
-    | "success"
-    | "warning"
-    | "destructive"
-    | "error"
-    | "glass"
-    | "glass-dark"
-    | "link";
-  size?: "sm" | "lg";
-};
-
 export type ContainerProps = {
   width?: "narrow" | "default" | "wide";
   size?: "narrow" | "default" | "wide";

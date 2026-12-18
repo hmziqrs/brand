@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Section } from "@hmziqrs/brand-svelte";
+	import Section from "@hmziqrs/brand-svelte/blocks/site/section.svelte";
 </script>
 
 <Section band="gray" title="Getting started" lede="Install the kit and render the first page.">

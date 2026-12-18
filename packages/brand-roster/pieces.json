@@ -535,21 +535,6 @@
       "docs": "/docs/components/layout/#container"
     },
     {
-      "name": "ButtonLink",
-      "group": "site",
-      "job": "inputs/button",
-      "visual": "Button rendered as a link with the same variants and sizes",
-      "sharedJobReason": "Thin href wrapper of Button kept for the Astro twin. Button already accepts href, so this can become an alias",
-      "astro": "button-link",
-      "svelteFile": "blocks/site/button-link.svelte",
-      "svelteItem": "button-link",
-      "astroItem": "button-link",
-      "props": "ButtonLinkProps",
-      "role": "deprecated",
-      "docs": "/docs/components/button/#button-link",
-      "replacedBy": "Button href"
-    },
-    {
       "name": "HeroShell",
       "group": "site",
       "job": "sections/hero",
@@ -1526,21 +1511,6 @@
       "docs": "/docs/components/progress/#segmented-meter"
     },
     {
-      "name": "UsageMeter",
-      "group": "app",
-      "job": "feedback/progress",
-      "visual": "Bar showing usage against a limit, with optional reset and limit messages",
-      "sharedJobReason": "Preserves the usage-meter slot and delegates the bar and threshold logic to SegmentedMeter.",
-      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
-      "astro": "not yet",
-      "svelteFile": "blocks/app/metrics/usage-meter.svelte",
-      "svelteItem": "usage-meter",
-      "astroItem": "not yet",
-      "role": "deprecated",
-      "replacedBy": "SegmentedMeter data-slot=usage-meter",
-      "docs": "/docs/components/progress/#usage-meter"
-    },
-    {
       "name": "InlineConfirm",
       "group": "app",
       "job": "feedback/confirm",
@@ -2240,20 +2210,6 @@
       "docs": "/docs/foundations/color/#color"
     },
     {
-      "name": "Typography",
-      "group": "content",
-      "job": "content/token-reference",
-      "visual": "Sans, heading and mono font families, each shown at the sizes it uses, with the size token named beside each sample",
-      "sharedJobReason": "Demonstrates font families, sizes and weights. Typeset shows how they work in prose.",
-      "decision": "Docs page, Svelte only.",
-      "astro": "not yet",
-      "svelteFile": "docs/typography.svelte",
-      "svelteItem": "typography",
-      "astroItem": "not yet",
-      "role": "primitive",
-      "docs": "/docs/foundations/typography/#typography"
-    },
-    {
       "name": "AspectRatio",
       "group": "app",
       "job": "surfaces/media-frame",
@@ -2624,45 +2580,6 @@
       "astroItem": "not yet",
       "role": "primitive",
       "docs": "/docs/components/date-picker/#date-picker"
-    },
-    {
-      "name": "Icons",
-      "group": "brand",
-      "job": "content/brand-guide",
-      "visual": "Docs page grid of the icon set with names",
-      "sharedJobReason": "Icon set reference page. Each brand-guide piece owns one docs topic",
-      "decision": "Docs page, Svelte only.",
-      "astro": "not yet",
-      "svelteFile": "docs/icons.svelte",
-      "svelteItem": "icons",
-      "astroItem": "not yet",
-      "role": "internal"
-    },
-    {
-      "name": "Signature",
-      "group": "brand",
-      "job": "content/brand-guide",
-      "visual": "Docs page of email signature samples to copy",
-      "sharedJobReason": "Email signature samples page. Separate topic from icons and components",
-      "decision": "Docs page, Svelte only; not shipped in the registry (it names the maker).",
-      "astro": "not yet",
-      "svelteFile": "docs/signature.svelte",
-      "svelteItem": "not yet",
-      "astroItem": "not yet",
-      "role": "internal"
-    },
-    {
-      "name": "CustomComponents",
-      "group": "brand",
-      "job": "content/brand-guide",
-      "visual": "Docs page listing the kit's custom components with live samples",
-      "sharedJobReason": "Custom component reference page with live samples",
-      "decision": "Docs page, Svelte only.",
-      "astro": "not yet",
-      "svelteFile": "docs/custom-components.svelte",
-      "svelteItem": "custom-components",
-      "astroItem": "not yet",
-      "role": "internal"
     },
     {
       "name": "Alert",

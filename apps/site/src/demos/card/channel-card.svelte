@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChannelCard } from "@hmziqrs/brand-svelte";
+	import ChannelCard from "@hmziqrs/brand-svelte/components/channel-card.svelte";
 </script>
 
 <div class="grid gap-4 sm:grid-cols-2">

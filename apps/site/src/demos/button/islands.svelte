@@ -3,14 +3,12 @@
 	import type { Component } from "svelte";
 	import ButtonDemo from "./button.svelte";
 	import ButtonGroupDemo from "./button-group.svelte";
-	import ButtonLinkDemo from "./button-link.svelte";
 	import IconButtonDemo from "./icon-button.svelte";
 	import IndexDemo from "./index.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
 		"button": ButtonDemo,
 		"button-group": ButtonGroupDemo,
-		"button-link": ButtonLinkDemo,
 		"icon-button": IconButtonDemo,
 		"index": IndexDemo,
 	};

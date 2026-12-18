@@ -237,10 +237,14 @@ import { dirname, join, relative } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
 const path = (url) => (url.startsWith("file:") ? fileURLToPath(url) : url)
-const kit = path(import.meta.resolve("@hmziqrs/brand-svelte"))
+const kit = path(import.meta.resolve("@hmziqrs/brand-svelte/site"))
+const copyButton = path(import.meta.resolve("@hmziqrs/brand-svelte/components/copy-button.svelte"))
+const button = path(import.meta.resolve("@hmziqrs/brand-svelte/ui/button"))
 const css = path(import.meta.resolve("@hmziqrs/brand-svelte/styles/kit.css"))
-if (!kit.endsWith("/dist/index.js")) throw new Error("resolved " + kit + ", not the packed dist/index.js")
-if (!readFileSync(kit, "utf8").includes("export")) throw new Error("the packed kit entry exports nothing")
+if (!kit.endsWith("/dist/site.js")) throw new Error("resolved " + kit + ", not the packed dist/site.js")
+if (!copyButton.endsWith("/dist/components/copy-button.svelte")) throw new Error("resolved " + copyButton + ", not the packed dist/components/copy-button.svelte")
+if (!button.endsWith("/dist/ui/button/index.js")) throw new Error("resolved " + button + ", not the packed dist/ui/button/index.js")
+if (!readFileSync(kit, "utf8").includes("export")) throw new Error("the packed site entry exports nothing")
 if (statSync(css).size === 0 || !readFileSync(css, "utf8").includes("tailwindcss")) throw new Error("the packed kit stylesheet is empty")
 
 const packageRoot = dirname(dirname(kit))

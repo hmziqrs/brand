@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DataTable } from "@hmziqrs/brand-svelte";
+	import DataTable from "@hmziqrs/brand-svelte/components/data-table.svelte";
 </script>
 
 <DataTable

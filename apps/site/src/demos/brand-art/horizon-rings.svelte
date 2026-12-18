@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { HorizonRings } from "@hmziqrs/brand-svelte";
+	import HorizonRings from "@hmziqrs/brand-svelte/components/horizon-rings.svelte";
 </script>
 
 <div class="mx-auto w-full max-w-xl">

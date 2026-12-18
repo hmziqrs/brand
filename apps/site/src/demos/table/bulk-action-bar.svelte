@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { BulkActionBar, RowCheckbox } from "@hmziqrs/brand-svelte";
+	import BulkActionBar from "@hmziqrs/brand-svelte/blocks/app/collection/bulk-action-bar.svelte";
+	import RowCheckbox from "@hmziqrs/brand-svelte/blocks/app/table/row-checkbox.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 	import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hmziqrs/brand-svelte/ui/table";
 

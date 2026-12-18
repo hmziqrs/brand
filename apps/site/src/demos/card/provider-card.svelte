@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ProviderCard } from "@hmziqrs/brand-svelte";
+	import ProviderCard from "@hmziqrs/brand-svelte/components/provider-card.svelte";
 
 	const provider = {
 		id: "acme",

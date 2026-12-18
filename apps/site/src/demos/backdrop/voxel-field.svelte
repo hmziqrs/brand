@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { VoxelField } from "@hmziqrs/brand-svelte";
+	import VoxelField from "@hmziqrs/brand-svelte/components/voxel-field.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

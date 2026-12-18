@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Container } from "@hmziqrs/brand-svelte";
+	import Container from "@hmziqrs/brand-svelte/blocks/site/container.svelte";
 </script>
 
 <Container width="narrow">

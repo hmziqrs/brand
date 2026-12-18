@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
-	import { InlineConfirm } from "@hmziqrs/brand-svelte";
+	import InlineConfirm from "@hmziqrs/brand-svelte/blocks/app/actions/inline-confirm.svelte";
 
 	let removed = $state(false);
 </script>

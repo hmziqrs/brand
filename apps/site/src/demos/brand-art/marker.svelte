@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Marker } from "@hmziqrs/brand-svelte";
+	import Marker from "@hmziqrs/brand-svelte/components/marker.svelte";
 </script>
 
 <ul class="flex flex-col gap-3 text-sm">

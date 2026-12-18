@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Command, CopyButton } from "@hmziqrs/brand-svelte";
+	import Command from "@hmziqrs/brand-svelte/components/command.svelte";
+	import CopyButton from "@hmziqrs/brand-svelte/components/copy-button.svelte";
 
 	const install = "bun add @hmziqrs/brand-svelte";
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Question } from "@hmziqrs/brand-svelte";
+	import Question from "@hmziqrs/brand-svelte/components/question.svelte";
 </script>
 
 <Question question="How do I add a topic?" number={1} topic="Usage" open>

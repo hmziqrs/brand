@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Tag } from "@hmziqrs/brand-svelte";
+	import Tag from "@hmziqrs/brand-svelte/components/tag.svelte";
 
 	const tones = ["green","orange","blue","destructive"] as const;
 </script>

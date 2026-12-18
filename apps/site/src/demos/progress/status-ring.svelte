@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { StatusRing } from "@hmziqrs/brand-svelte";
+	import StatusRing from "@hmziqrs/brand-svelte/components/status-ring.svelte";
 </script>
 
 <div class="flex min-w-0 flex-col gap-3 text-sm">

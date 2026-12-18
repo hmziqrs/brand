@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { KEYWORDS } from "../packages/brand-roster/keywords.ts";
 
 export interface Family {
   family: string;
@@ -114,31 +115,68 @@ export function familyProblems({ families, pieces, exported }: Roster): string[]
 }
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const barrels = ["packages/brand-svelte/src/lib/index.ts", "packages/brand-astro/src/index.ts"];
-
-function exportedNames(source: string): Set<string> {
-  const names = new Set<string>();
-  for (const [, list = ""] of source.matchAll(/export\s*\{([^}]*)\}/g)) {
-    for (const raw of list.split(",")) {
-      const item = raw.trim().replace(/^type\s+/, "");
-      const name = item.split(/\s+as\s+/).at(-1) ?? "";
-      if (/^[A-Z]/.test(name)) names.add(name);
-    }
-  }
-  return names;
-}
 
 function loadRoster(): Roster {
   const read = (path: string) => JSON.parse(readFileSync(join(root, path), "utf8")) as unknown;
   const families = (read("packages/brand-roster/families.json") as { families: Family[] }).families;
   const pieces = (read("packages/brand-roster/pieces.json") as { pieces: Piece[] }).pieces;
-  const exported = new Set(barrels.flatMap((path) => [...exportedNames(readFileSync(join(root, path), "utf8"))]));
-  return { families, pieces, exported };
+  return { families, pieces, exported: new Set<string>() };
+}
+
+function keywordKeyProblem(
+  key: string,
+  byName: ReadonlyMap<string, Piece>,
+  byPrimitive: ReadonlyMap<string, Family>,
+): string | null {
+  const driverMatch = /^(\w+) driver=([\w-]+)$/.exec(key);
+  if (driverMatch) {
+    const primitive = driverMatch[1] ?? "";
+    const driver = driverMatch[2] ?? "";
+    const family = byPrimitive.get(primitive);
+    if (family === undefined) return `keywords: "${key}" names unknown family primitive ${primitive}`;
+    if (!Object.hasOwn(family.drivers ?? {}, driver))
+      return `keywords: "${key}" names unknown driver "${driver}" on ${primitive}`;
+    return null;
+  }
+  const piece = byName.get(key);
+  if (piece === undefined) return `keywords: "${key}" does not exist in pieces.json`;
+  if (piece.role === "internal" || piece.role === "deprecated")
+    return `keywords: "${key}" has role "${piece.role}" and should not be indexed`;
+  return null;
+}
+
+function keywordTermProblems(key: string, terms: readonly string[]): string[] {
+  const problems: string[] = [];
+  if (terms.length === 0) problems.push(`keywords: "${key}" has an empty keyword list`);
+  const seen = new Set<string>();
+  for (const term of terms) {
+    const trimmed = term.trim().toLowerCase();
+    if (trimmed === "" || trimmed !== term)
+      problems.push(`keywords: "${key}" term "${term}" must be lowercase and trimmed`);
+    if (seen.has(trimmed)) problems.push(`keywords: "${key}" repeats term "${term}"`);
+    seen.add(trimmed);
+  }
+  return problems;
+}
+
+export function keywordProblems(
+  keywords: Readonly<Record<string, readonly string[]>>,
+  roster: Pick<Roster, "families" | "pieces">,
+): string[] {
+  const problems: string[] = [];
+  const byName = new Map(roster.pieces.map((piece) => [piece.name, piece] as const));
+  const byPrimitive = new Map(roster.families.map((family) => [family.primitive, family] as const));
+  for (const [key, terms] of Object.entries(keywords)) {
+    const keyIssue = keywordKeyProblem(key, byName, byPrimitive);
+    if (keyIssue !== null) problems.push(keyIssue);
+    problems.push(...keywordTermProblems(key, terms));
+  }
+  return problems;
 }
 
 if (import.meta.main) {
   const roster = loadRoster();
-  const problems = familyProblems(roster);
+  const problems = [...familyProblems(roster), ...keywordProblems(KEYWORDS, roster)];
   if (problems.length > 0) {
     console.error("check:families: " + problems.length + " problem(s) in packages/brand-roster");
     for (const problem of problems) console.error("  " + problem);

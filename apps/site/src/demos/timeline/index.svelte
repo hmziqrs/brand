@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Timeline } from "@hmziqrs/brand-svelte";
+	import Timeline from "@hmziqrs/brand-svelte/components/timeline.svelte";
 
 	const steps = [
 		{ title: "Draft", note: "Write the first version." },

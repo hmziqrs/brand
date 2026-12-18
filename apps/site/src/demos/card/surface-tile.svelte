@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { AppMock, SurfaceTile } from "@hmziqrs/brand-svelte";
+	import AppMock from "@hmziqrs/brand-svelte/components/app-mock.svelte";
+	import SurfaceTile from "@hmziqrs/brand-svelte/components/surface-tile.svelte";
 </script>
 
 <div class="grid gap-3 sm:grid-cols-2">

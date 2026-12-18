@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SummaryBox } from "@hmziqrs/brand-svelte";
+	import SummaryBox from "@hmziqrs/brand-svelte/blocks/site/summary-box.svelte";
 </script>
 
 <SummaryBox label="Summary">

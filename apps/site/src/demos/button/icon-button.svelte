@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { IconButton } from "@hmziqrs/brand-svelte";
+	import { IconButton } from "@hmziqrs/brand-svelte/ui/icon-button";
 </script>
 
 <div class="flex min-w-0 flex-wrap items-center gap-3">

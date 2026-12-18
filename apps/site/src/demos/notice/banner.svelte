@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Banner } from "@hmziqrs/brand-svelte";
+	import Banner from "@hmziqrs/brand-svelte/components/banner.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 </script>
 

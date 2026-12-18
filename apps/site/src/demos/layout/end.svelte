@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ReadingShell } from "@hmziqrs/brand-svelte";
+	import ReadingShell from "@hmziqrs/brand-svelte/blocks/content/reading-shell.svelte";
 </script>
 
 <ReadingShell>

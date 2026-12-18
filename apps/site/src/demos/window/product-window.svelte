@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ProductWindow } from "@hmziqrs/brand-svelte";
+	import ProductWindow from "@hmziqrs/brand-svelte/components/product-window.svelte";
 
 	const stats = [
 		["Paid", "412"],

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Byline } from "@hmziqrs/brand-svelte";
+	import Byline from "@hmziqrs/brand-svelte/blocks/content/byline.svelte";
 	import type { Author } from "@hmziqrs/brand-core/vocabulary";
 
 	const author: Author = {

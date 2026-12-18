@@ -38,7 +38,7 @@ describe("find", () => {
   test("prints the recipe, both imports and the docs URL for a match", () => {
     const result = run(["find", "on this page"]);
     expect(result.stdout).toContain("   recipe: PostContents variant=rail (Rail driver=scrollspy, data-slot=toc)");
-    expect(result.stdout).toContain('   svelte: import { Rail } from "@hmziqrs/brand-svelte"');
+    expect(result.stdout).toContain('   svelte: import Rail from "@hmziqrs/brand-svelte/components/rail.svelte"');
     expect(result.stdout).toContain("   astro:  import Rail from");
     expect(result.stdout).toContain("   docs:   https://brand.hmziq.rs/docs/components/rail/");
   });
@@ -86,6 +86,54 @@ describe("find", () => {
 
   test("answers well under a second", () => {
     expect(run(["find", "on this page"]).ms).toBeLessThan(1000);
+  });
+
+  test("natural-language queries resolve to the expected component without deprecated or forbidden hits", () => {
+    const cases: [string, string][] = [
+      ["table of contents", "Rail driver=scrollspy"],
+      ["comparison", "DataTable"],
+      ["comparison table", "DataTable"],
+      ["nothing to show", "EmptyState"],
+      ["keyboard shortcut", "Kbd"],
+      ["hotkey", "Kbd"],
+      ["navbar", "NavBar"],
+      ["pill", "Tag"],
+      ["404", "NotFoundPage"],
+      ["badge", "Tag"],
+      ["copy button", "CopyButton"],
+      ["banner", "Banner"],
+      ["modal", "Dialog"],
+      ["loading", "Skeleton"],
+      ["stats", "StatCard"],
+      ["signup", "SignUpForm"],
+      ["checkbox", "Checkbox"],
+      ["select", "Select"],
+      ["table", "DataTable"],
+      ["right click", "ContextMenu"],
+      ["login", "SignInForm"],
+      ["autocomplete", "Combobox"],
+    ];
+    for (const [query, expected] of cases) {
+      const result = run(["find", query, "--json"]);
+      expect(result.status).toBe(0);
+      const matches = JSON.parse(result.stdout) as { title: string }[];
+      const titles = matches.map((m) => m.title);
+      expect(titles).toContain(expected);
+      expect(titles).not.toContain("Badge");
+      expect(titles).not.toContain("ButtonLink");
+      expect(titles).not.toContain("Empty");
+    }
+  });
+
+  test("--compact prints one line per match and --list prints inventory rows", () => {
+    const compact = run(["find", "keyboard shortcut", "--compact"]);
+    expect(compact.status).toBe(0);
+    expect(compact.stdout.trim().split("\n")).toHaveLength(1);
+    expect(compact.stdout).toContain("1. Kbd |");
+
+    const list = run(["find", "table", "--list"]);
+    expect(list.status).toBe(0);
+    expect(list.stdout).toContain("DataTable");
   });
 });
 

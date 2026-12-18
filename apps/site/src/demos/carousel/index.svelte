@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Marquee } from "@hmziqrs/brand-svelte";
+	import Marquee from "@hmziqrs/brand-svelte/components/marquee.svelte";
 	import type { MarqueeItem } from "@hmziqrs/brand-core/data";
 
 	const items: MarqueeItem[] = [

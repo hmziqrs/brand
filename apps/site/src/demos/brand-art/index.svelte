@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { CornerRings, Marker } from "@hmziqrs/brand-svelte";
+	import CornerRings from "@hmziqrs/brand-svelte/components/corner-rings.svelte";
+	import Marker from "@hmziqrs/brand-svelte/components/marker.svelte";
 </script>
 
 <section class="relative flex min-h-56 w-full max-w-md flex-col justify-end gap-4 overflow-hidden rounded-card border bg-card p-6">

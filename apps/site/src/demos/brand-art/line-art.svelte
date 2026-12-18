@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LineArt } from "@hmziqrs/brand-svelte";
+	import LineArt from "@hmziqrs/brand-svelte/components/line-art.svelte";
 </script>
 
 <div class="flex w-full max-w-md flex-col gap-3">

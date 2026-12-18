@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { StatusPanel } from "@hmziqrs/brand-svelte";
+	import StatusPanel from "@hmziqrs/brand-svelte/blocks/site/status-panel.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 	import MailX from "@lucide/svelte/icons/mail-x";
 </script>

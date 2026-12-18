@@ -466,7 +466,6 @@ const pieceStory = (piece: Piece): Preview =>
 function routeOf(path: string): string | undefined {
   const segments = path.split("/").filter((s) => !/^\(.+\)$/.test(s));
   if (segments.some((s) => s.includes("[") || s === "404" || s === "+error")) return undefined;
-  if (segments[0] === "storybook") return undefined;
   return "/" + segments.join("/");
 }
 

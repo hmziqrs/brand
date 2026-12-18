@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PostContents } from "@hmziqrs/brand-svelte";
+	import PostContents from "@hmziqrs/brand-svelte/blocks/content/post-contents.svelte";
 
 	const items = [
 		{ id: "post-svelte-one", label: "One" },

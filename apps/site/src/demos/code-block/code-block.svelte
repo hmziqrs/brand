@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CodeBlock } from "@hmziqrs/brand-svelte";
+	import CodeBlock from "@hmziqrs/brand-svelte/components/code-block.svelte";
 	import type { CodeBlockFile } from "@hmziqrs/brand-core/props";
 
 	const files: CodeBlockFile[] = [

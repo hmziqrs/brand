@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ContactForm } from "@hmziqrs/brand-svelte";
+	import ContactForm from "@hmziqrs/brand-svelte/components/contact-form.svelte";
 </script>
 
 <div class="flex min-w-0 flex-col gap-3">

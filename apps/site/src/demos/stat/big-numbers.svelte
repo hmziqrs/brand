@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BigNumbers } from "@hmziqrs/brand-svelte";
+	import BigNumbers from "@hmziqrs/brand-svelte/blocks/site/big-numbers.svelte";
 
 	const items: [string, string][] = [
 		["12", "releases"],

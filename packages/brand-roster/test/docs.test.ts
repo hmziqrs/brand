@@ -20,7 +20,7 @@ import {
   TOOLS,
 } from "../docs.ts";
 
-const NO_KIT: KitExports = { barrel: new Map(), subpaths: new Map(), astroFile: () => false };
+const NO_KIT: KitExports = { subpaths: new Map(), svelteFile: () => false, astroFile: () => false };
 
 const APPENDIX_A_PAGE_SLUGS = [
   "color",
@@ -123,11 +123,11 @@ describe("DOCS_GROUPS", () => {
     expect(roster.length).toBeGreaterThan(0);
   });
 
-  test("setup and brand guide pieces sit on their guides", () => {
+  test("setup pieces sit on their guide", () => {
     expect(docsPage("setup")?.pieces.map((piece) => piece.name)).toEqual(
       SETUP.filter((name) => PIECES.some((piece) => piece.name === name)),
     );
-    expect(BRAND_GUIDE).toContain("Icons");
+    expect(BRAND_GUIDE).toEqual([]);
   });
 });
 
@@ -176,15 +176,15 @@ describe("pageMarkdown", () => {
 
 describe("registry", () => {
   const kit: KitExports = {
-    barrel: new Map([["Rail", "components/rail.svelte"]]),
     subpaths: new Map([["ui/select", new Set(["Select"])]]),
+    svelteFile: (path) => path === "components/rail.svelte",
     astroFile: () => false,
   };
   const registry = registryData({}, {}, {}, kit);
   const piece = (name: string) => registry.pieces.find((item) => item.name === name);
 
-  test("emits a svelte import only for names the barrel or a ui index exports", () => {
-    expect(piece("Rail")?.svelte.import).toBe('import { Rail } from "@hmziqrs/brand-svelte"');
+  test("emits a svelte import only for existing component/block files or ui subpath exports", () => {
+    expect(piece("Rail")?.svelte.import).toBe('import Rail from "@hmziqrs/brand-svelte/components/rail.svelte"');
     expect(piece("Select")?.svelte.import).toBe('import { Select } from "@hmziqrs/brand-svelte/ui/select"');
     expect(piece("Dialog")?.svelte.import).toBeNull();
   });

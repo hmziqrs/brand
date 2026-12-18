@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CommandPalette } from "@hmziqrs/brand-svelte";
+	import CommandPalette from "@hmziqrs/brand-svelte/components/command-palette.svelte";
 
 	const groups = [
 	  {

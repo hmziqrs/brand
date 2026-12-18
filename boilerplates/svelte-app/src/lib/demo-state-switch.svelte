@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { TabStrip } from '$brand/index.js';
+	import TabStrip from '$brand/components/tab-strip.svelte';
 	import { demoStates, readDemoState } from './demo-state.svelte.js';
 
 	let value = $derived(readDemoState(page.url.searchParams.get('state')));

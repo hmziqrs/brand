@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RowActions } from "@hmziqrs/brand-svelte";
+	import RowActions from "@hmziqrs/brand-svelte/blocks/app/table/row-actions.svelte";
 	import type { RowActionItem } from "@hmziqrs/brand-core/data";
 
 	const rows = [

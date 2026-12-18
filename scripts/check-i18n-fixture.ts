@@ -162,7 +162,8 @@ write(
 write(
   "src/routes/+page.svelte",
   `<script lang="ts">
-  import { Banner, CopyButton } from "@hmziqrs/brand-svelte";
+  import Banner from "@hmziqrs/brand-svelte/components/banner.svelte";
+  import CopyButton from "@hmziqrs/brand-svelte/components/copy-button.svelte";
   import { fixture_hello } from "$paraglide/messages/fixture_hello.js";
 </script>
 

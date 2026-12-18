@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PixelName } from "@hmziqrs/brand-svelte";
+	import PixelName from "@hmziqrs/brand-svelte/components/pixel-name.svelte";
 </script>
 
 <div class="w-full max-w-md">

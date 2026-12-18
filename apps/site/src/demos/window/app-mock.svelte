@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AppMock } from "@hmziqrs/brand-svelte";
+	import AppMock from "@hmziqrs/brand-svelte/components/app-mock.svelte";
 </script>
 
 <div class="grid gap-6 sm:grid-cols-2">

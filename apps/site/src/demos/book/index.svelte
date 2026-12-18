@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Book } from "@hmziqrs/brand-svelte";
+	import Book from "@hmziqrs/brand-svelte/components/book.svelte";
 </script>
 
 <div class="mx-auto w-full max-w-xs">

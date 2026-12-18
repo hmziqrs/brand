@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MaterialCard } from "@hmziqrs/brand-svelte";
+	import MaterialCard from "@hmziqrs/brand-svelte/components/material-card.svelte";
 </script>
 
 <div class="max-w-sm">

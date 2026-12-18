@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { StatCard } from "@hmziqrs/brand-svelte";
+	import StatCard from "@hmziqrs/brand-svelte/blocks/app/metrics/stat-card.svelte";
 </script>
 
 <div class="grid min-w-0 gap-4 sm:grid-cols-2">

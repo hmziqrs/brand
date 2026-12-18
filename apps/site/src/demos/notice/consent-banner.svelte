@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ConsentBanner } from "@hmziqrs/brand-svelte";
+	import ConsentBanner from "@hmziqrs/brand-svelte/components/consent-banner.svelte";
 
 	const kinds = [
 		{ id: "analytics", label: "Analytics", body: "Counts page views so we can see which pages are read." },

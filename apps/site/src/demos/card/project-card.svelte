@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ProjectCard } from "@hmziqrs/brand-svelte";
+	import ProjectCard from "@hmziqrs/brand-svelte/components/project-card.svelte";
 
 	const project = {
 		id: "query-cache",

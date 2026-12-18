@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DiagonalHatch } from "@hmziqrs/brand-svelte";
+	import DiagonalHatch from "@hmziqrs/brand-svelte/components/diagonal-hatch.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

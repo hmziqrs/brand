@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "28e9ebfff40e20877a1a65c43952ad786e14bcf32f424de128afa15454696a59",
+  "digest": "470332719ea099be3e10de72940c921a48d6f35f6c4f968d65f97a26ed765e9f",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -199,7 +199,7 @@
     },
     {
       "path": "packages/brand-core/src/presets/hmziq.ts",
-      "sha256": "da492df33d433cc5cb8ff2f85816b4ba81b32805874ff936e333a9cdbb8e6d9a"
+      "sha256": "4b31cae3b1581fd458f2e22abd74802a7198e18762c7b19a6be789ff05b2c51f"
     },
     {
       "path": "packages/brand-core/system.css",

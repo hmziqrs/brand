@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { NotificationList } from "@hmziqrs/brand-svelte";
+	import NotificationList from "@hmziqrs/brand-svelte/components/notification-list.svelte";
 	import AtSign from "@lucide/svelte/icons/at-sign";
 	import CircleCheck from "@lucide/svelte/icons/circle-check";
 	import Package from "@lucide/svelte/icons/package";

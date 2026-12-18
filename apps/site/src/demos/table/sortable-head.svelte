@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SortableHead } from "@hmziqrs/brand-svelte";
+	import SortableHead from "@hmziqrs/brand-svelte/blocks/app/table/sortable-head.svelte";
 	import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hmziqrs/brand-svelte/ui/table";
 
 	const members = [

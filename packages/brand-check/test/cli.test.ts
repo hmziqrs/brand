@@ -258,6 +258,36 @@ describe("init", () => {
     );
   });
 
+  test("creates CLAUDE.md importing @AGENTS.md and updates an existing CLAUDE.md idempotently", () => {
+    const fresh = fixture();
+    expect(run(fresh, ["init", "--non-ui"]).status).toBe(0);
+    expect(read(fresh, "CLAUDE.md")).toBe("@AGENTS.md\n");
+
+    const existing = fixture();
+    write(existing, "CLAUDE.md", "# Project\n\nKeep this.\n");
+    expect(run(existing, ["init", "--non-ui"]).status).toBe(0);
+    expect(read(existing, "CLAUDE.md")).toBe("# Project\n\nKeep this.\n@AGENTS.md\n");
+    const second = run(existing, ["init", "--non-ui"]);
+    expect(second.status).toBe(0);
+    expect(second.output).toContain("skipped CLAUDE.md (already imports @AGENTS.md)");
+    expect(read(existing, "CLAUDE.md")).toBe("# Project\n\nKeep this.\n@AGENTS.md\n");
+  });
+
+  test("installs brand-ui skill into .agents/skills and .claude/skills for UI projects, and skips it for --non-ui", () => {
+    const uiDir = fixture();
+    expect(run(uiDir, ["init"]).status).toBe(0);
+    expect(existsSync(join(uiDir, ".agents/skills/brand-ui/SKILL.md"))).toBe(true);
+    expect(existsSync(join(uiDir, ".claude/skills/brand-ui/SKILL.md"))).toBe(true);
+    expect(read(uiDir, ".agents/skills/brand-ui/SKILL.md")).toContain("name: brand-ui");
+
+    const nonUiDir = fixture();
+    expect(run(nonUiDir, ["init", "--non-ui"]).status).toBe(0);
+    expect(existsSync(join(nonUiDir, ".agents/skills/brand-ui/SKILL.md"))).toBe(false);
+    expect(existsSync(join(nonUiDir, ".claude/skills/brand-ui/SKILL.md"))).toBe(false);
+    expect(existsSync(join(nonUiDir, ".agents/skills/brand-migrate/SKILL.md"))).toBe(true);
+    expect(existsSync(join(nonUiDir, ".claude/skills/brand-migrate/SKILL.md"))).toBe(true);
+  });
+
   test("writes the heading and all three rules into an empty existing AGENTS.md", () => {
     const dir = fixture();
     write(dir, "AGENTS.md", "");

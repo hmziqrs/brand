@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AppTableFrame } from "@hmziqrs/brand-svelte";
+	import AppTableFrame from "@hmziqrs/brand-svelte/blocks/app/table/app-table-frame.svelte";
 	import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hmziqrs/brand-svelte/ui/table";
 
 	const members = [

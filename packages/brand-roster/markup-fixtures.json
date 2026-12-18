@@ -336,8 +336,16 @@
     "CodeBlock#files": {
       "props": {
         "files": [
-          { "label": "Install", "lang": "bash", "code": "bun add @hmziqrs/brand-svelte" },
-          { "label": "example.ts", "lang": "typescript", "code": "const total = 3 + 4;" }
+          {
+            "label": "Install",
+            "lang": "bash",
+            "code": "bun add @hmziqrs/brand-svelte"
+          },
+          {
+            "label": "example.ts",
+            "lang": "typescript",
+            "code": "const total = 3 + 4;"
+          }
         ],
         "langChip": true
       }
@@ -542,14 +550,6 @@
       },
       "slots": {
         "default": "<p>Three projects are live.</p>"
-      }
-    },
-    "ButtonLink": {
-      "props": {
-        "href": "/contact"
-      },
-      "slots": {
-        "default": "Contact us"
       }
     },
     "Hero": {
@@ -4277,7 +4277,17 @@
           "locales": ["en"],
           "start": "intro",
           "order": ["intro"],
-          "menu": [{ "group": null, "pages": [{ "title": "Intro", "slug": "intro" }] }],
+          "menu": [
+            {
+              "group": null,
+              "pages": [
+                {
+                  "title": "Intro",
+                  "slug": "intro"
+                }
+              ]
+            }
+          ],
           "pages": {
             "intro": {
               "slug": "intro",
@@ -4298,8 +4308,14 @@
           "groupPath": []
         },
         "toc": [
-          { "id": "install", "label": "Install" },
-          { "id": "configure", "label": "Configure" }
+          {
+            "id": "install",
+            "label": "Install"
+          },
+          {
+            "id": "configure",
+            "label": "Configure"
+          }
         ]
       },
       "expect": ["data-slot=\"toc\""]

@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import svelte from "@astrojs/svelte";
 import brand from "@hmziqrs/brand-astro/integration";
 
-const svelteKit = ["@hmziqrs/brand-svelte", "bits-ui", "svelte-sonner", "mode-watcher"];
+const svelteKit = ["@hmziqrs/brand-svelte", "bits-ui", "svelte-sonner"];
 const appNavigation = fileURLToPath(new URL("./src/lib/app-navigation.ts", import.meta.url));
 const brandSvelte = fileURLToPath(new URL("../../packages/brand-svelte/src/lib", import.meta.url));
 const tweakers = fileURLToPath(new URL("../../packages/brand-svelte/src/lib/tweakers", import.meta.url));

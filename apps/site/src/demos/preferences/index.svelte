@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { LocaleSwitcher, ThemeToggle } from "@hmziqrs/brand-svelte";
+	import LocaleSwitcher from "@hmziqrs/brand-svelte/components/locale-switcher.svelte";
+	import ThemeToggle from "@hmziqrs/brand-svelte/components/theme-toggle.svelte";
 
 	let chosen = $state("none");
 

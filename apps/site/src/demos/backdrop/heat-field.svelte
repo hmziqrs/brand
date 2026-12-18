@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { HeatField } from "@hmziqrs/brand-svelte";
+	import HeatField from "@hmziqrs/brand-svelte/components/heat-field.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

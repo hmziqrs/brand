@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { WashGlow } from "@hmziqrs/brand-svelte";
+	import WashGlow from "@hmziqrs/brand-svelte/components/wash-glow.svelte";
 </script>
 
 <div class="relative isolate h-64 overflow-hidden rounded-card border">

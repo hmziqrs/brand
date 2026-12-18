@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { DataState, EmptyState } from "@hmziqrs/brand-svelte";
+	import DataState from "@hmziqrs/brand-svelte/blocks/app/states/data-state.svelte";
+	import EmptyState from "@hmziqrs/brand-svelte/blocks/site/empty-state.svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 
 	let status = $state<"pending" | "success">("success");

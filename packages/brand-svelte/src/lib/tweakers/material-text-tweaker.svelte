@@ -16,9 +16,7 @@
   import * as Select from "$brand/ui/select/index.js";
   import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
   import { onSaved, save } from "./saved.js";
-  import { LEGACY_KEYS } from "./legacy-keys.js";
   const STORE = "brand-material-text-tweaks";
-  const LEGACY = LEGACY_KEYS.materialText;
   const id = $props.id();
   let look = $state<MaterialTextLook>({ ...materialTextDefaults });
   let initialized = $state(false);
@@ -36,12 +34,7 @@
   const settings = $derived({ materialText: look });
   onMount(() => {
     try {
-      let stored = localStorage.getItem(STORE);
-      if (stored === null) {
-        stored = localStorage.getItem(LEGACY);
-        if (stored === null) stored = localStorage.getItem(STORE);
-        else { localStorage.setItem(STORE, stored); localStorage.removeItem(LEGACY); }
-      }
+      const stored = localStorage.getItem(STORE);
       if (stored) {
         const saved = JSON.parse(stored);
         look = normalizeMaterialText(saved);

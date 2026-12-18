@@ -2,7 +2,6 @@
 	import { SIGNATURE_BLOCK_CLASS, logoColors, logoDefaults, wearsMaterial, type LogoLook, type MaterialPart, type SquareMove, type SquareShape, type SurfaceMove, type TextMove } from "@hmziqrs/brand-core/logo";
 	import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 	import { brandMaterials } from "@hmziqrs/brand-core/shaders/materials";
-	import { LEGACY_KEYS } from "./legacy-keys.js";
 
 	type NumberKey = { [K in keyof LogoLook]: LogoLook[K] extends number ? K : never }[keyof LogoLook];
 
@@ -133,7 +132,6 @@
 	}
 
 	const STORE = "brand-logo-tweaks"
-	const LEGACY = LEGACY_KEYS.logo
 
 	const em = (v: number) => `${Number(v.toFixed(3))} em`
 	const seconds = (v: number) => (v === 0 ? "None" : `${Number(v.toFixed(1))} s`)
@@ -160,7 +158,7 @@
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
 	import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
 
-	let look = $state(loadSaved(STORE, logoDefaults, LEGACY));
+	let look = $state(loadSaved(STORE, logoDefaults));
 	const config = brandSite();
 	const family = config.family.sites.length ? config.family.sites : [{ id: config.id, name: config.wordmark, symbol: config.author?.symbol ?? config.wordmark.slice(0, 2).replace(/^./, (c) => c.toUpperCase()), href: "/", note: "", material: null }];
 	let site = $state(family[0].name);

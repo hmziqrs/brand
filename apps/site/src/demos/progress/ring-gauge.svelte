@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RingGauge } from "@hmziqrs/brand-svelte";
+	import RingGauge from "@hmziqrs/brand-svelte/components/ring-gauge.svelte";
 </script>
 
 <div class="flex flex-wrap items-center gap-8 text-sm">

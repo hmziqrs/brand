@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Question, Questions } from "@hmziqrs/brand-svelte";
+	import Question from "@hmziqrs/brand-svelte/components/question.svelte";
+	import Questions from "@hmziqrs/brand-svelte/components/questions.svelte";
 </script>
 
 <Questions>

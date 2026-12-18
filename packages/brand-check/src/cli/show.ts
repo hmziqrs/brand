@@ -107,7 +107,7 @@ function execute(argv: string[]): number {
   if (values.json) {
     console.log(JSON.stringify({ name: piece.name, url: docsUrl(piece.docs), markdown: page.md }, null, 2));
   } else {
-    console.log(page.md.trimEnd());
+    console.log(`${page.md.trimEnd()}\n\nDocs: ${docsUrl(piece.docs)}`);
   }
   return 0;
 }

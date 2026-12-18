@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { CodeBlock, Prose } from "@hmziqrs/brand-svelte";
+	import CodeBlock from "@hmziqrs/brand-svelte/components/code-block.svelte";
+	import Prose from "@hmziqrs/brand-svelte/blocks/site/prose.svelte";
 </script>
 
 <Prose copy>

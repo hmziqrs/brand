@@ -42,7 +42,8 @@ const targets: readonly Target[] = [
       "tsconfig.json",
       "../../tsconfig.base.json",
       "tsup.config.ts",
-      "../brand-roster/registry.json",
+      "../brand-roster/cli-registry.json",
+      "../../skills",
     ],
     steps: [["x", "tsup", "--out-dir", stage]],
   },
@@ -178,9 +179,35 @@ function build(target: Target, force: boolean): number {
   return 0;
 }
 
+const generatedDocs = [
+  join(root, "packages/brand-roster/registry.json"),
+  join(root, "packages/brand-roster/cli-registry.json"),
+  join(root, "apps/site/src/data/props.json"),
+  join(root, "apps/site/src/data/llms.txt"),
+];
+const generatedRegistries = [
+  join(root, "packages/brand-svelte/registry.json"),
+  join(root, "packages/brand-astro/registry.json"),
+];
+
+function ensureGenerated(): void {
+  if (generatedDocs.some((path) => !existsSync(path))) {
+    const result = spawnSync(process.execPath, [join(root, "scripts/docs/build.ts")], { cwd: root, stdio: "inherit" });
+    if (result.status !== 0) process.exit(result.status ?? 1);
+  }
+  if (generatedRegistries.some((path) => !existsSync(path))) {
+    const result = spawnSync(process.execPath, [join(root, "scripts/generate-registries.ts")], {
+      cwd: root,
+      stdio: "inherit",
+    });
+    if (result.status !== 0) process.exit(result.status ?? 1);
+  }
+}
+
 if (import.meta.main) {
   const check = process.argv.includes("--check");
   const force = process.argv.includes("--force");
+  if (!check) ensureGenerated();
   if (check) {
     const stale = targets.filter((target) => !stamped(target).fresh);
     for (const target of stale) {

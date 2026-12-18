@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { StatTile } from "@hmziqrs/brand-svelte";
+	import StatTile from "@hmziqrs/brand-svelte/components/stat-tile.svelte";
 </script>
 
 <div class="grid min-w-0 gap-4 sm:grid-cols-2">

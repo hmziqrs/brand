@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ProductWindow } from "@hmziqrs/brand-svelte";
+	import ProductWindow from "@hmziqrs/brand-svelte/components/product-window.svelte";
 </script>
 
 <ProductWindow title="Q3 close" live>

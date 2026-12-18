@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FilterChip } from "@hmziqrs/brand-svelte";
+	import FilterChip from "@hmziqrs/brand-svelte/blocks/app/collection/filter-chip.svelte";
 
 	let value = $state<string[]>([]);
 	const options = [

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DocsBlocks } from "@hmziqrs/brand-svelte";
+	import DocsBlocks from "@hmziqrs/brand-svelte/blocks/content/docs-blocks.svelte";
 	import type { DocsBlock } from "@hmziqrs/brand-core/docs-reference";
 
 	const blocks: DocsBlock[] = [

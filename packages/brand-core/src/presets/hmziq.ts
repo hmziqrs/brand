@@ -106,16 +106,4 @@ export function hmziqMaterial(symbol: string): string | null {
   return hmziqSymbolMaterials[symbol] ?? null;
 }
 
-export function rosterSite(id: string): { preset: SitePreset; id: string; url: string } | undefined {
-  const entry = hmziqSites.find((e) => e.id === id);
-  return entry && { preset: hmziq, id: entry.id, url: entry.href };
-}
-
-export function rosterSiteModule(define: string, coreDir: string, id: string): string | undefined {
-  const site = rosterSite(id);
-  if (!site) return undefined;
-  const preset = `${coreDir.replace(/\/$/, "")}/dist/presets/hmziq.js`;
-  return `import { defineSite } from ${JSON.stringify(define)};\nimport { hmziq } from ${JSON.stringify(preset)};\nconst site = defineSite({ preset: hmziq, ...${JSON.stringify({ id: site.id, url: site.url })} });\n`;
-}
-
 export default hmziq;

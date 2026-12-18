@@ -13,6 +13,3 @@ export type NotFoundPageData = {
     pages?: { title: string; dek: string; meta: string; href: string }[];
   };
 };
-
-/** @deprecated */
-export type NotFoundPageInput = NotFoundPageData;

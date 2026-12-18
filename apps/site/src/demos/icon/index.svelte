@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BrandIcon } from "@hmziqrs/brand-svelte";
+	import BrandIcon from "@hmziqrs/brand-svelte/components/brand-icon.svelte";
 
 	const platforms = ["github", "x", "bluesky", "youtube", "rss", "mail"] as const;
 </script>

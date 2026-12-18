@@ -20,7 +20,6 @@
 		type RingPreset,
 	} from "@hmziqrs/brand-core/motion/rings";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
-	import { LEGACY_KEYS } from "./legacy-keys.js";
 	import ExportBox, { Group, Setting, TweakerPage } from "./tweaker-parts.svelte";
 
 	type BrandKind = BrandMotion["kind"];
@@ -130,7 +129,6 @@
 	}
 
 	const STORE = "brand-ring-tweaks";
-	const LEGACY = LEGACY_KEYS.ring;
 
 	const seconds = (v: number) => (v >= 60 ? `${Number((v / 60).toFixed(1))} min` : `${Number(v.toFixed(1))} s`);
 	const percent = (v: number) => `${Math.round(v * 100)}%`;
@@ -143,7 +141,7 @@
 	const familyNames = brandSite().family.sites.map((f) => f.name);
 	const sites: readonly string[] = familyNames.length ? familyNames.slice(0, 4) : ["acme", "northwind", "globex", "initech"];
 
-	let t = $state(loadSaved(STORE, start, LEGACY));
+	let t = $state(loadSaved(STORE, start));
 	let seed = $state<string>(sites[0]);
 	let paused = $state(false);
 	let mode = $state<"dark" | "light">("dark");

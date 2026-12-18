@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { NavBar } from "@hmziqrs/brand-svelte";
+	import NavBar from "@hmziqrs/brand-svelte/components/nav-bar.svelte";
 
 	const links = [
 		{ label: "Docs", href: "/docs/" },

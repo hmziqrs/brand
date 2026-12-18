@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MaterialStage } from "@hmziqrs/brand-svelte";
+	import MaterialStage from "@hmziqrs/brand-svelte/components/material-stage.svelte";
 </script>
 
 <MaterialStage preset="oxide-bloom" title="Product screen" padding="sm" named={true}>

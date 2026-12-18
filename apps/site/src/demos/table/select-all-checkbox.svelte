@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { RowCheckbox, SelectAllCheckbox } from "@hmziqrs/brand-svelte";
+	import RowCheckbox from "@hmziqrs/brand-svelte/blocks/app/table/row-checkbox.svelte";
+	import SelectAllCheckbox from "@hmziqrs/brand-svelte/blocks/app/table/select-all-checkbox.svelte";
 	import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hmziqrs/brand-svelte/ui/table";
 
 	const members = [

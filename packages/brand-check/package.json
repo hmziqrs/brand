@@ -43,6 +43,7 @@
   },
   "files": [
     "dist",
+    "!dist/**/*.map",
     "oxlint.js",
     "oxlint.d.ts",
     "oxlint",
