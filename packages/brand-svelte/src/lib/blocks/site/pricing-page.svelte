@@ -2,7 +2,7 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$brand/brand-utils.js";
 	import Tag from "$brand/components/tag.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import DotField from "$brand/components/dot-field.svelte";
 	import Container from "./container.svelte";
 	import HeroShell from "./hero-shell.svelte";
@@ -47,12 +47,14 @@
 	<p class="mt-2 max-w-[42rem] text-lg text-pretty text-foreground">{hero.lede}</p>
 {/snippet}
 {#snippet actionsBlock()}
-	<Segmented
+	<TabStrip
+		variant="segmented"
+		driver="pressed"
 		label={billing.label}
 		class="mt-4 bg-background"
 		value={String(mode)}
 		onvaluechange={(v) => (mode = Number(v))}
-		options={billing.options.map((label, i) => ({ value: String(i), label }))}
+		items={billing.options.map((label, i) => ({ value: String(i), label }))}
 	/>
 	{@render actions?.()}
 {/snippet}

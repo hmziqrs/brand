@@ -18,6 +18,8 @@ const {
   locales = projectLocales,
   baseLocale = projectBaseLocale,
   basePath = site.basePath,
+  hrefFor,
+  align = "end",
   labels,
   "data-slot": slot = "locale-switcher",
   class: className,
@@ -25,10 +27,10 @@ const {
 } = Astro.props as Props;
 
 const label = labels?.label ?? brandkit_common_language();
-const options = locales.map((code) => ({ code, href: localizedPath(path, code, { locales, baseLocale, basePath }) }));
+const options = locales.map((code) => ({ code, href: hrefFor ? hrefFor(code) : localizedPath(path, code, { locales, baseLocale, basePath }) }));
 ---
 
-<details data-slot={slot} data-locale={locale} class={cn("relative inline-block", className)} {...rest}>
+<details data-slot={slot} data-locale={locale} class={cn("group relative inline-block", className)} {...rest}>
   <summary
     data-slot="locale-switcher-trigger"
     data-nav-aura
@@ -41,7 +43,7 @@ const options = locales.map((code) => ({ code, href: localizedPath(path, code, {
   <ul
     data-slot="locale-switcher-list"
     aria-label={label}
-    class="absolute end-0 z-50 mt-1 flex min-w-40 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10"
+    class={`absolute ${align === "start" ? "start-0" : "end-0"} z-50 mt-1 hidden min-w-40 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10 group-open:flex`}
   >
     {
       options.map((option) => (

@@ -1,0 +1,22 @@
+---
+import ListRow from "#brand/components/list-row.astro";
+import { FileText, Receipt, Users } from "@lucide/astro";
+---
+
+<div class="flex w-full max-w-lg min-w-0 flex-col divide-y rounded-card ring-1 ring-foreground/10">
+  <ListRow href="/docs/components/list-row/" class="px-4 py-3">
+    <FileText slot="leading" class="lucide size-4 shrink-0 text-muted-foreground" />
+    <Fragment slot="title">Brand guide</Fragment>
+    <Fragment slot="meta">Updated 3 days ago</Fragment>
+  </ListRow>
+  <ListRow href="/docs/components/list-row/" class="px-4 py-3">
+    <Receipt slot="leading" class="lucide size-4 shrink-0 text-muted-foreground" />
+    <Fragment slot="title">Invoices</Fragment>
+    <Fragment slot="meta">4 unpaid</Fragment>
+  </ListRow>
+  <ListRow href="/docs/components/list-row/" class="px-4 py-3">
+    <Users slot="leading" class="lucide size-4 shrink-0 text-muted-foreground" />
+    <Fragment slot="title">Team</Fragment>
+    <Fragment slot="meta">8 members</Fragment>
+  </ListRow>
+</div>

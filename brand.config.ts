@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "./packages/brand-check/index.ts";
@@ -66,11 +66,19 @@ const kitDemo = [
 const i18nRules = ["literal-text", "rtl", "intl", "messages", "locale-links"] as const;
 
 const starters = ["boilerplates/svelte-app/src", "boilerplates/astro-app/src"];
+
+type DeprecatedPiece = { role?: string; svelteFile?: string; astroFile?: string };
+const roster = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8")) as {
+  pieces: DeprecatedPiece[];
+};
+const deprecatedKit = roster.pieces.flatMap((piece) => {
+  if (piece.role !== "deprecated" || piece.svelteFile === undefined || !piece.svelteFile.endsWith(".svelte")) return [];
+  const astro = piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro");
+  return [`packages/brand-svelte/src/lib/${piece.svelteFile}`, `packages/brand-astro/src/${astro}`];
+});
 const starterGallery = [
   "boilerplates/svelte-app/src/routes/kit/**",
-  "boilerplates/svelte-app/src/routes/live/**",
   "boilerplates/astro-app/src/pages/kit/**",
-  "boilerplates/astro-app/src/pages/live/**",
   "boilerplates/astro-app/src/components/kit/**",
   "boilerplates/astro-app/src/components/step-demo.astro",
   "boilerplates/svelte-app/src/lib/step-demo.svelte",
@@ -174,6 +182,18 @@ export default defineConfig({
       stylesheet: svelteSheets,
       defines,
       rules: ["classes"],
+    },
+    {
+      name: "wrapper",
+      paths: ["packages/brand-svelte/src/lib", "packages/brand-astro/src"],
+      rules: ["wrapper"],
+      exempt: { wrapper: deprecatedKit },
+    },
+    {
+      name: "grey-surface",
+      paths: kit,
+      rules: ["grey-surface"],
+      warn: ["grey-surface"],
     },
     {
       name: "comments",

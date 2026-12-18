@@ -125,6 +125,7 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
 </div>
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 
   function show(root: HTMLElement, value: string) {
@@ -146,7 +147,8 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
   }
 
   document.addEventListener("topic-change", (event) => {
-    const from = event.target as HTMLElement | null;
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const from = event.target instanceof Element ? event.target : null;
     const root = from?.closest<HTMLElement>("[data-slot='magazine-index']");
     if (!from || !root) return;
     show(root, (event as CustomEvent<{ value: string }>).detail?.value ?? root.dataset.all ?? "");

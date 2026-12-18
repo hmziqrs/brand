@@ -6,11 +6,12 @@ import { fieldLabel } from "./variants";
 
 type Props = HTMLAttributes<"label"> & VariantProps<typeof fieldLabel>;
 
-const { size, class: className, ...rest } = Astro.props;
+const { size = "default", class: className, ...rest } = Astro.props;
 ---
 
 <FieldPrimitive.Label
   class={fieldLabel({ size, class: className })}
+  data-size={size}
   {...rest}
   data-slot="field-label"
 >

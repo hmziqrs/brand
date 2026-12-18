@@ -7,7 +7,7 @@
 	import Tag from "$brand/components/tag.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
 	import CornerRings from "$brand/components/corner-rings.svelte";
-	import ButtonLink from "./button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import CheckList from "./check-list.svelte";
 
 	let {
@@ -34,7 +34,7 @@
 		<p class="mt-2 text-sm text-foreground/85 lg:min-h-[4.1em]">{tier.for}</p>
 		<p class="mt-6 text-figure leading-none font-medium tabular-nums">{#each tier.amount as a, i (i)}<span data-at={String(i)} hidden={i !== mode}>{a}</span>{/each}</p>
 		<p class="mt-3 text-sm lg:min-h-[2.7em]">{#each tier.unit as u, i (i)}<span data-at={String(i)} hidden={i !== mode}><span class="text-foreground">{u}</span> <span class="text-muted-foreground">· {tier.note[i]}</span></span>{/each}</p>
-		{#if action}{@render action(tier)}{:else}<ButtonLink href={tier.href ?? href} size="lg" variant={tier.pick ? "default" : "outline"} class="mt-6 w-full">{tier.cta}</ButtonLink>{/if}
+		{#if action}{@render action(tier)}{:else}<Button href={tier.href ?? href} size="lg" variant={tier.pick ? "default" : "outline"} class="mt-6 w-full">{tier.cta}</Button>{/if}
 		<CheckList items={tier.items} class="mt-6 border-t border-border pt-6 [&>li]:text-sm [&>li]:text-foreground/85" />
 	</div>
 </article>

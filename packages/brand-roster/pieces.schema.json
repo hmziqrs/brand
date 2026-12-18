@@ -146,8 +146,6 @@
             "app/dev-audit",
             "app/form-footer",
             "app/guided-questions",
-            "app/live-pages",
-            "app/live-widget",
             "app/metric",
             "app/oauth-buttons",
             "app/record-details",
@@ -401,7 +399,21 @@
         },
         "family": {
           "description": "The family of kit pieces the piece belongs to; one of the ids in families.json.",
-          "enum": ["rail", "reading-shell"]
+          "enum": [
+            "card",
+            "chip",
+            "copy-row",
+            "empty-state",
+            "footer",
+            "icon",
+            "logo",
+            "notice",
+            "rail",
+            "reading-shell",
+            "skeleton",
+            "tab-strip",
+            "tag"
+          ]
         },
         "docs": {
           "description": "The docs page or block section that explains the piece, such as /docs/components/rail/#scrollspy.",

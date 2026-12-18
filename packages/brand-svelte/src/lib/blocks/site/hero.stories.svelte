@@ -1,7 +1,7 @@
 <script module>
 	import { defineMeta } from '@storybook/addon-svelte-csf'
 	import Rings from '$brand/components/rings.svelte'
-	import ButtonLink from './button-link.svelte'
+	import { Button } from '$brand/ui/button/index.js';
 	import Hero from './hero.svelte'
 	import HeroNote from './hero-note.svelte'
 
@@ -14,8 +14,8 @@
 			{#snippet title()}Free Rust tools, finished before they ship.{/snippet}
 			{#snippet lede()}Open-source software made by one person. I build the tools I wish existed, test them properly, and give them away.{/snippet}
 			{#snippet actions()}
-				<ButtonLink href="#" size="lg" class="px-6">Browse the projects</ButtonLink>
-				<ButtonLink href="#" size="lg" variant="outline" class="px-6">View on GitHub</ButtonLink>
+				<Button href="#" size="lg" class="px-6">Browse the projects</Button>
+				<Button href="#" size="lg" variant="outline" class="px-6">View on GitHub</Button>
 			{/snippet}
 			{#snippet note()}<HeroNote>Free and open source. MIT or Apache-2.0.</HeroNote>{/snippet}
 			{#snippet aside()}
@@ -32,7 +32,7 @@
 		<Hero asideSize="wide">
 			{#snippet title()}Claude Code, any provider.{/snippet}
 			{#snippet lede()}One settings file, every model you have an API key for.{/snippet}
-			{#snippet actions()}<ButtonLink href="#" size="lg">Get started</ButtonLink>{/snippet}
+			{#snippet actions()}<Button href="#" size="lg">Get started</Button>{/snippet}
 			{#snippet aside()}
 				<div class="rounded-card border p-6 text-sm text-muted-foreground">The terminal window goes here.</div>
 			{/snippet}

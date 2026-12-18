@@ -303,13 +303,18 @@
   ],
   "BrandIconProps": [
     {
-      "name": "icon",
-      "type": "{ path: string; }",
-      "optional": false
-    },
-    {
       "name": "label",
       "type": "string",
+      "optional": true
+    },
+    {
+      "name": "icon",
+      "type": "{ path: string; }",
+      "optional": true
+    },
+    {
+      "name": "platform",
+      "type": "SocialPlatform",
       "optional": true
     }
   ],
@@ -325,6 +330,16 @@
       "name": "href",
       "type": "string",
       "optional": false
+    },
+    {
+      "name": "variant",
+      "type": "\"success\" | \"warning\" | \"info\" | \"destructive\" | \"link\" | \"default\" | \"primary\" | \"secondary\" | \"foreground\" | \"outline\" | \"ghost\" | \"error\" | \"glass\" | \"glass-dark\"",
+      "optional": true
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"lg\"",
+      "optional": true
     }
   ],
   "BylineProps": [
@@ -366,6 +381,21 @@
   ],
   "CalmFooterProps": [
     {
+      "name": "x",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "github",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "rss",
+      "type": "string | false",
+      "optional": true
+    },
+    {
       "name": "labels",
       "type": "Partial<SiteFooterLabels>",
       "optional": true
@@ -398,11 +428,6 @@
     {
       "name": "note",
       "type": "string",
-      "optional": true
-    },
-    {
-      "name": "rss",
-      "type": "string | false",
       "optional": true
     },
     {
@@ -446,23 +471,13 @@
       "optional": true
     },
     {
-      "name": "github",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "x",
-      "type": "string",
+      "name": "socials",
+      "type": "readonly (Social | { label: string; href: string; })[]",
       "optional": true
     },
     {
       "name": "size",
       "type": "\"default\" | \"wide\"",
-      "optional": true
-    },
-    {
-      "name": "socials",
-      "type": "readonly (Social | { label: string; href: string; })[]",
       "optional": true
     }
   ],
@@ -596,10 +611,42 @@
       "optional": false
     }
   ],
+  "ChipProps": [
+    {
+      "name": "pressed",
+      "type": "boolean",
+      "optional": true
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "tone",
+      "type": "Tone",
+      "optional": true
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "optional": true
+    }
+  ],
   "CodeBlockProps": [
     {
       "name": "code",
       "type": "string",
+      "optional": true
+    },
+    {
+      "name": "lang",
+      "type": "CodeLanguage",
+      "optional": true
+    },
+    {
+      "name": "files",
+      "type": "CodeBlockFile[]",
       "optional": true
     },
     {
@@ -705,6 +752,11 @@
       "optional": true
     },
     {
+      "name": "replyTo",
+      "type": "ThreadComment",
+      "optional": true
+    },
+    {
       "name": "onpost",
       "type": "CommentPost",
       "optional": true
@@ -719,6 +771,11 @@
     {
       "name": "labels",
       "type": "Partial<CommentListLabels>",
+      "optional": true
+    },
+    {
+      "name": "onreply",
+      "type": "((comment: ThreadComment) => void)",
       "optional": true
     }
   ],
@@ -977,6 +1034,43 @@
     {
       "name": "oncopied",
       "type": "((text: string) => void)",
+      "optional": true
+    }
+  ],
+  "CopyRowProps": [
+    {
+      "name": "value",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "kind",
+      "type": "\"text\" | \"command\" | \"url\"",
+      "optional": true
+    },
+    {
+      "name": "size",
+      "type": "\"card\" | \"control\"",
+      "optional": true
+    },
+    {
+      "name": "width",
+      "type": "\"wide\" | \"fit\"",
+      "optional": true
+    },
+    {
+      "name": "copy",
+      "type": "\"icon\" | \"label\" | \"none\"",
+      "optional": true
+    },
+    {
+      "name": "labels",
+      "type": "Partial<CopyRowLabels>",
+      "optional": true
+    },
+    {
+      "name": "data-slot",
+      "type": "string",
       "optional": true
     }
   ],
@@ -1551,6 +1645,43 @@
     }
   ],
   "EmptyNoteProps": [],
+  "EmptyStateProps": [
+    {
+      "name": "art",
+      "type": "\"icon\" | \"none\" | \"rings\"",
+      "optional": true
+    },
+    {
+      "name": "seed",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "as",
+      "type": "\"h2\" | \"h3\" | \"p\"",
+      "optional": true
+    },
+    {
+      "name": "lede",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "size",
+      "type": "\"compact\" | \"page\" | \"section\"",
+      "optional": true
+    }
+  ],
   "ExperienceRailProps": [
     {
       "name": "roles",
@@ -1861,7 +1992,7 @@
     },
     {
       "name": "as",
-      "type": "\"div\" | \"section\" | \"article\" | \"aside\" | \"nav\" | \"header\" | \"span\" | \"li\"",
+      "type": "\"section\" | \"div\" | \"article\" | \"aside\" | \"nav\" | \"header\" | \"span\" | \"li\"",
       "optional": true
     }
   ],
@@ -2383,28 +2514,6 @@
       "optional": true
     }
   ],
-  "LiveActivityProps": [
-    {
-      "name": "snapshot",
-      "type": "LiveTileSnapshot",
-      "optional": true
-    },
-    {
-      "name": "kind",
-      "type": "LiveTileKind",
-      "optional": true
-    },
-    {
-      "name": "autoplay",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "group",
-      "type": "string",
-      "optional": true
-    }
-  ],
   "LiveBentoCardProps": [
     {
       "name": "preset",
@@ -2447,134 +2556,6 @@
       "optional": true
     }
   ],
-  "LiveDemoProps": [
-    {
-      "name": "kind",
-      "type": "LiveTileKind",
-      "optional": true
-    },
-    {
-      "name": "placement",
-      "type": "\"all\" | \"activity\" | \"notification\" | \"widget\"",
-      "optional": true
-    },
-    {
-      "name": "autoplay",
-      "type": "boolean",
-      "optional": true
-    }
-  ],
-  "LiveNotificationProps": [
-    {
-      "name": "snapshot",
-      "type": "LiveTileSnapshot",
-      "optional": true
-    },
-    {
-      "name": "kind",
-      "type": "LiveTileKind",
-      "optional": true
-    },
-    {
-      "name": "autoplay",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "group",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "controls",
-      "type": "unknown",
-      "optional": true
-    },
-    {
-      "name": "icon",
-      "type": "unknown",
-      "optional": true
-    },
-    {
-      "name": "onupdate",
-      "type": "((snapshot: LiveTileSnapshot) => void)",
-      "optional": true
-    }
-  ],
-  "LivePagesProps": [
-    {
-      "name": "variant",
-      "type": "LivePageVariant",
-      "optional": true
-    },
-    {
-      "name": "autoplay",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "links",
-      "type": "readonly LivePageLink[]",
-      "optional": true
-    },
-    {
-      "name": "wordmark",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "labels",
-      "type": "Partial<LivePagesLabels>",
-      "optional": true
-    }
-  ],
-  "LiveWidgetProps": [
-    {
-      "name": "snapshot",
-      "type": "LiveTileSnapshot",
-      "optional": true
-    },
-    {
-      "name": "kind",
-      "type": "LiveTileKind",
-      "optional": true
-    },
-    {
-      "name": "autoplay",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "presentation",
-      "type": "\"activity\" | \"notification\" | \"widget\"",
-      "optional": true
-    },
-    {
-      "name": "group",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "labels",
-      "type": "Partial<LiveWidgetLabels>",
-      "optional": true
-    },
-    {
-      "name": "controls",
-      "type": "unknown",
-      "optional": true
-    },
-    {
-      "name": "icon",
-      "type": "unknown",
-      "optional": true
-    },
-    {
-      "name": "onupdate",
-      "type": "((snapshot: LiveTileSnapshot) => void)",
-      "optional": true
-    }
-  ],
   "LocaleSwitcherProps": [
     {
       "name": "path",
@@ -2599,6 +2580,16 @@
     {
       "name": "basePath",
       "type": "string",
+      "optional": true
+    },
+    {
+      "name": "hrefFor",
+      "type": "((code: string) => string)",
+      "optional": true
+    },
+    {
+      "name": "align",
+      "type": "\"end\" | \"start\"",
       "optional": true
     },
     {
@@ -2891,7 +2882,7 @@
     },
     {
       "name": "window",
-      "type": "\"solid\" | \"none\"",
+      "type": "\"none\" | \"solid\"",
       "optional": true
     },
     {
@@ -2901,7 +2892,7 @@
     },
     {
       "name": "padding",
-      "type": "\"sm\" | \"md\" | \"lg\"",
+      "type": "\"sm\" | \"lg\" | \"md\"",
       "optional": true
     },
     {
@@ -3403,7 +3394,7 @@
     },
     {
       "name": "size",
-      "type": "\"row\" | \"md\" | \"lg\" | \"xl\"",
+      "type": "\"lg\" | \"row\" | \"md\" | \"xl\"",
       "optional": true
     },
     {
@@ -3571,7 +3562,7 @@
     },
     {
       "name": "share",
-      "type": "boolean | Partial<Omit<ShareBarProps, \"title\" | \"url\">>",
+      "type": "boolean | Partial<Omit<ShareBarProps, \"url\" | \"title\">>",
       "optional": true
     },
     {
@@ -4198,7 +4189,7 @@
   "ProseProps": [
     {
       "name": "size",
-      "type": "\"compact\" | \"post\" | \"page\"",
+      "type": "\"compact\" | \"page\" | \"post\"",
       "optional": true
     },
     {
@@ -4418,6 +4409,16 @@
     {
       "name": "labels",
       "type": "Partial<ReadingShellLabels>",
+      "optional": true
+    },
+    {
+      "name": "railAt",
+      "type": "\"lg\" | \"md\" | \"stack\"",
+      "optional": true
+    },
+    {
+      "name": "measure",
+      "type": "boolean",
       "optional": true
     }
   ],
@@ -4959,7 +4960,7 @@
     },
     {
       "name": "pad",
-      "type": "\"section\" | \"none\"",
+      "type": "\"none\" | \"section\"",
       "optional": true
     },
     {
@@ -4986,7 +4987,7 @@
     },
     {
       "name": "size",
-      "type": "\"md\" | \"lg\"",
+      "type": "\"lg\" | \"md\"",
       "optional": true
     },
     {
@@ -5338,7 +5339,7 @@
     },
     {
       "name": "socials",
-      "type": "readonly Social[]",
+      "type": "readonly (Social | { label: string; href: string; })[]",
       "optional": true
     },
     {
@@ -5735,7 +5736,7 @@
     },
     {
       "name": "size",
-      "type": "\"md\" | \"lg\"",
+      "type": "\"lg\" | \"md\"",
       "optional": true
     },
     {
@@ -5781,10 +5782,52 @@
       "optional": true
     }
   ],
+  "TabStripProps": [
+    {
+      "name": "variant",
+      "type": "TabStripVariant",
+      "optional": true
+    },
+    {
+      "name": "driver",
+      "type": "TabStripDriver",
+      "optional": true
+    },
+    {
+      "name": "items",
+      "type": "readonly TabStripItem[]",
+      "optional": false
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "optional": true
+    },
+    {
+      "name": "labels",
+      "type": "Partial<TabStripLabels>",
+      "optional": true
+    }
+  ],
   "TagProps": [
     {
       "name": "tone",
       "type": "Tone",
+      "optional": true
+    },
+    {
+      "name": "variant",
+      "type": "TagVariant",
       "optional": true
     },
     {
@@ -6027,6 +6070,43 @@
     {
       "name": "labels",
       "type": "Partial<TopicChipsLabels>",
+      "optional": true
+    }
+  ],
+  "TrendChartProps": [
+    {
+      "name": "points",
+      "type": "TrendChartPoint[]",
+      "optional": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "optional": true
+    },
+    {
+      "name": "format",
+      "type": "((n: number) => string)",
+      "optional": true
+    },
+    {
+      "name": "axis",
+      "type": "((n: number) => string)",
+      "optional": true
+    },
+    {
+      "name": "names",
+      "type": "[string, string]",
+      "optional": true
+    },
+    {
+      "name": "class",
+      "type": "string",
       "optional": true
     }
   ],

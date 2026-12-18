@@ -1,0 +1,11 @@
+---
+import TabStrip from "#brand/components/tab-strip.astro";
+
+const items = [
+  { value: "all", label: "All", count: 12 },
+  { value: "open", label: "Open", count: 4 },
+  { value: "closed", label: "Closed" },
+];
+---
+
+<TabStrip variant="line" driver="pressed" label="Status" items={items} value="all" />

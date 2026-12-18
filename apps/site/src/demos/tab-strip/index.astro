@@ -1,10 +1,10 @@
 ---
-import Segmented from "#brand/components/segmented.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
 
-const options = [
+const items = [
   { value: "list", label: "List" },
   { value: "grid", label: "Grid" },
 ];
 ---
 
-<Segmented label="Layout" options={options} value="list" />
+<TabStrip variant="segmented" driver="pressed" label="Layout" items={items} value="list" />

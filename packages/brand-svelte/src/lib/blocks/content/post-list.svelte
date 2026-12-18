@@ -49,7 +49,7 @@
 	const itemHeading = $derived(as === "h1" ? "h2" : as);
 	const empty = $derived(emptyProp ?? labels?.empty ?? brandkit_kit_post_empty());
 	const readLabel = $derived(labels?.read ?? brandkit_kit_post_read());
-	const grid = $derived(columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3");
+	const grid = $derived(columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3");
 
 	let box = $state<HTMLElement>();
 	let active = $state<string>();
@@ -104,7 +104,7 @@
 				<PostCard {post} featured {tone} />
 			</div>
 		{/each}
-		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each posts as post, i (i)}
 				<div data-rest={i} hidden={i === 0} class="contents">
 					<PostCard {post} {tone} />
@@ -119,7 +119,7 @@
 	<div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
 		{#if first}<PostCard post={first} featured {tone} />{/if}
 		{#if posts.length > 1}
-			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each posts.slice(1) as post, i (i)}
 					<PostCard {post} {tone} />
 				{/each}

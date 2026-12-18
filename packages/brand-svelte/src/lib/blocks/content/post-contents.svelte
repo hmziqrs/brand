@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
 	import { type } from "@hmziqrs/brand-core/recipes";
@@ -80,7 +81,7 @@
 </script>
 
 <svelte:window
-	onkeydown={(e) => (e.key === "Escape" ? (open = false) : undefined)}
+	onkeydown={(e) => (e.key === "Escape" && claimHotkey(e, nav) ? (open = false) : undefined)}
 	onhashchange={() => (open = false)}
 	onclick={(e) => {
 		if (open && nav && !nav.contains(e.target as Node)) open = false;
@@ -102,7 +103,7 @@
 		aria-label={label}
 		class={cn(
 			"fixed bottom-4 z-40 transition-opacity duration-200 data-away:invisible data-away:opacity-0 motion-reduce:transition-none",
-			"data-[side=left]:left-4 data-[side=right]:right-4",
+			"data-[side=left]:start-4 data-[side=right]:end-4",
 			className,
 		)}
 	>
@@ -111,7 +112,7 @@
 			data-side={side}
 			class={cn(
 				"absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-overlay border bg-background px-4 py-3 text-sm shadow-overlay",
-				"data-[side=left]:left-0 data-[side=right]:right-0",
+				"data-[side=left]:start-0 data-[side=right]:end-0",
 			)}
 			hidden={!open}
 		>

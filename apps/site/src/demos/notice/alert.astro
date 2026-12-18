@@ -1,0 +1,12 @@
+---
+import { Alert, AlertDescription, AlertTitle } from "#brand/starwind/alert/index.ts";
+import { Info } from "@lucide/astro";
+---
+
+<div class="flex w-full min-w-0 flex-col gap-4">
+  <Alert>
+    <Info class="lucide" />
+    <AlertTitle>Heads up</AlertTitle>
+    <AlertDescription>Changes apply to new invoices only.</AlertDescription>
+  </Alert>
+</div>

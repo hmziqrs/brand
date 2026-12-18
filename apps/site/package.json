@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev --port 4323",
-    "build": "astro build",
+    "build": "bun ../../scripts/ensure-built.ts && astro build",
     "preview": "astro preview --port 4323",
     "typecheck": "astro check --minimumFailingSeverity hint",
     "render:og": "bun scripts/render-og.ts"
@@ -25,8 +25,10 @@
     "@inlang/paraglide-js": "3.5.1",
     "@inlang/plugin-message-format": "4.6.4",
     "@lucide/astro": "^1.48.0",
+    "@lucide/svelte": "^1.52.0",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.3.5",
+    "bits-ui": "^2.18.0",
     "simple-icons": "16.32.0",
     "svelte": "^5.57.1",
     "tailwindcss": "^4.3.0",

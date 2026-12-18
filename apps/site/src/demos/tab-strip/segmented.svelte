@@ -1,12 +1,15 @@
 <script lang="ts">
-	import { Segmented } from "@hmziqrs/brand-svelte";
+	import { TabStrip } from "@hmziqrs/brand-svelte";
 
-	const options = [
-		{ value: "day", label: "Day" },
-		{ value: "week", label: "Week" },
-		{ value: "month", label: "Month" },
+	const items = [
+		{ value: "bun", label: "Bun" },
+		{ value: "npm", label: "npm" },
 	];
-	let range = $state("week");
+	const commands: Record<string, string> = { bun: "bun add example-tool", npm: "npm install example-tool" };
 </script>
 
-<Segmented label="Range" {options} value={range} onvaluechange={(next) => (range = next)} />
+<TabStrip variant="segmented" driver="panel" label="Package manager" {items} value="bun">
+	{#snippet panel(item)}
+		<p class="font-mono text-sm text-muted-foreground">{commands[item.value]}</p>
+	{/snippet}
+</TabStrip>

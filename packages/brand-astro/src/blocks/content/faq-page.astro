@@ -17,13 +17,14 @@ import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import SearchBox from "#brand/blocks/site/search-box.astro";
 import EmptyNote from "#brand/blocks/site/empty-note.astro";
 import Questions from "#brand/components/questions.astro";
 import Question from "#brand/components/question.astro";
 import CtaPanel from "#brand/blocks/content/cta-panel.astro";
 import Rail from "#brand/components/rail.astro";
+import ReadingShell from "#brand/blocks/content/reading-shell.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import RichText from "./rich-text.astro";
 import RichBlocks from "./rich-blocks.astro";
@@ -62,12 +63,13 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
   </Section>
 
   <Section>
-    <div class="grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] xl:gap-16">
-      <aside aria-label={topicsLabel} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-sm lg:block">
-        <p class={cn("mb-3", recipes.type.label)}>{topicsLabel}</p>
-        <Rail items={topics.map((t) => ({ id: t.id, label: t.topic }))} driver="scrollspy" data-slot="faq-topics" />
-      </aside>
-
+    <ReadingShell railAt="lg" measure={false} class="pt-0 pb-0 xl:gap-16" style="--docs-top: calc(var(--nav-h,0px) + 2rem)">
+      <Fragment slot="start">
+        <nav aria-label={topicsLabel} class="text-sm">
+          <p class={cn("mb-3", recipes.type.label)}>{topicsLabel}</p>
+          <Rail items={topics.map((t) => ({ id: t.id, label: t.topic }))} driver="scrollspy" data-slot="faq-topics" />
+        </nav>
+      </Fragment>
       <div class="flex min-w-0 flex-col gap-16">
         {
           topics.map((t) => (
@@ -95,12 +97,12 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
 
         <CtaPanel title={intro.close.title} line={intro.close.line}>
           <Fragment slot="actions">
-            {primary && <ButtonLink href={primary.href} size="lg" class="px-6" target={primaryExternal ? "_blank" : undefined} rel={primaryExternal ? "noopener noreferrer" : undefined}>{github && <BrandIcon icon={siGithub} data-icon="inline-start" />}{primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>}
-            {intro.close.secondary && <ButtonLink href={intro.close.secondary.href} size="lg" variant="outline" class="px-6">{intro.close.secondary.label}</ButtonLink>}
+            {primary && <Button href={primary.href} size="lg" class="px-6" target={primaryExternal ? "_blank" : undefined} rel={primaryExternal ? "noopener noreferrer" : undefined}>{github && <BrandIcon icon={siGithub} data-icon="inline-start" />}{primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>}
+            {intro.close.secondary && <Button href={intro.close.secondary.href} size="lg" variant="outline" class="px-6">{intro.close.secondary.label}</Button>}
           </Fragment>
         </CtaPanel>
       </div>
-    </div>
+    </ReadingShell>
   </Section>
 </div>
 
@@ -145,7 +147,7 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
   mountEach<HTMLElement>("[data-slot='faq-page']", (root) => {
     const top = Number(root.dataset.top ?? 0);
     const onInput = (event: Event) => {
-      const field = (event.target as HTMLElement).closest<HTMLInputElement>("input[type='search']");
+      const field = (event.target instanceof Element ? event.target : null)?.closest<HTMLInputElement>("input[type='search']");
       if (field) narrow(root, field.value);
     };
     const onClick = (event: MouseEvent) => inPage(event, top);
@@ -155,5 +157,5 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
       root.removeEventListener("input", onInput);
       root.removeEventListener("click", onClick);
     };
-  });
+  }, { skipIslands: true });
 </script>

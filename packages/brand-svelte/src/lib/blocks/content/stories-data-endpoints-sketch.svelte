@@ -91,12 +91,12 @@
 		{#if tab.kind === 'md'}
 			{#each tab.path === '/readme.md' ? readme : post as line, i (i)}
 				{#if line === ''}<div class="h-[0.85em]"></div>
-				{:else}<p class={cn('whitespace-pre-wrap [overflow-wrap:anywhere]', line.startsWith('#') ? 'font-semibold text-foreground' : line.startsWith('>') ? 'border-l-2 border-primary/50 pl-3 text-foreground/85' : 'text-foreground/85')}>{line}</p>{/if}
+				{:else}<p class={cn('whitespace-pre-wrap [overflow-wrap:anywhere]', line.startsWith('#') ? 'font-semibold text-foreground' : line.startsWith('>') ? 'border-s-2 border-primary/50 ps-3 text-foreground/85' : 'text-foreground/85')}>{line}</p>{/if}
 			{/each}
 		{:else if tab.kind === 'json'}
 			<p class="text-foreground/60">{'{'}</p>
 			{#each json as [k, v], i (k)}
-				<p class="pl-4 [overflow-wrap:anywhere]"><span class="text-foreground/60">"</span><span class="text-brand-ink">{k}</span><span class="text-foreground/60">": "</span><span class="text-foreground/85">{v}</span><span class="text-foreground/60">"{i < json.length - 1 ? ',' : ''}</span></p>
+				<p class="ps-4 [overflow-wrap:anywhere]"><span class="text-foreground/60">"</span><span class="text-brand-ink">{k}</span><span class="text-foreground/60">": "</span><span class="text-foreground/85">{v}</span><span class="text-foreground/60">"{i < json.length - 1 ? ',' : ''}</span></p>
 			{/each}
 			<p class="text-foreground/60">{'}'}</p>
 		{:else}

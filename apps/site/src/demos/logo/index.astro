@@ -1,0 +1,10 @@
+---
+import Mark from "#brand/components/mark.astro";
+import Wordmark from "#brand/components/wordmark.astro";
+---
+
+<div class="flex flex-wrap items-center gap-6">
+  <Wordmark name="Ledger" class="text-title" />
+  <Wordmark name="ledger" class="text-title" look={{ lowercase: true, shape: "dot" }} />
+  <Mark symbol="L" size={40} />
+</div>

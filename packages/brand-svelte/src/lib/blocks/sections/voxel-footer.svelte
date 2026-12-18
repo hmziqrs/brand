@@ -5,7 +5,7 @@
 	import { brandSite } from "$brand/site.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import Container from "$brand/blocks/site/container.svelte";
-	import CommandBox from "$brand/components/command-box.svelte";
+	import CopyRow from "$brand/components/copy-row.svelte";
 	import VoxelField from "$brand/components/voxel-field.svelte";
 	import FooterShell from "$brand/components/footer-shell.svelte";
 	import FooterBrand from "$brand/components/footer-brand.svelte";
@@ -51,7 +51,7 @@
 			<div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_90%,transparent),color-mix(in_oklab,var(--background)_55%,transparent))] lg:bg-[linear-gradient(to_right,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)] rtl:lg:bg-[linear-gradient(to_left,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)]"></div>
 			<Container {size} class="flex min-h-[clamp(320px,30vw,420px)] flex-col justify-center gap-6 py-16">
 				{#if cta}<h2 class="max-w-[14ch] text-title font-medium text-balance">{cta.title}</h2>{/if}
-				{#if command}<CommandBox {command} class="w-full max-w-xl bg-background" />{/if}
+				{#if command}<CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-xl bg-background" />{/if}
 				{#if cta}
 					<div class="flex flex-wrap gap-3">
 						<Button href={cta.primary.href} size="lg">{cta.primary.label}<ArrowRight class="lucide" data-icon="inline-end" /></Button>

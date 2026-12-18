@@ -9,7 +9,7 @@ import { site } from "#brand/site.ts";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { applyTrailingSlash } from "@hmziqrs/brand-core/paths";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import { announcement, footerCopy, install } from "../lib/example";
+import { announcement, install } from "../lib/example";
 import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
 import { docsSite } from "../lib/docs-site";
 import { latest } from "../lib/release";
@@ -62,7 +62,6 @@ const sitemapEnabled = site.sitemap !== false && head.sitemap !== false;
     command={install}
     status={latest ? { label: `${brandkit_kit_changelog_latest_release()} ${latest.v}`, href: go("/changelog") } : undefined}
     socials={site.socials}
-    legal={`${site.legal} ${footerCopy.license}`}
-    aside={footerCopy.aside}
+    legal={site.legal}
   />
 </SiteLayout>

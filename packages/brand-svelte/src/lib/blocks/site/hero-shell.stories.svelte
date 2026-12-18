@@ -1,6 +1,6 @@
 <script module>
 	import { defineMeta } from '@storybook/addon-svelte-csf'
-	import ButtonLink from './button-link.svelte'
+	import { Button } from '$brand/ui/button/index.js';
 	import DiagonalHatch from '$brand/components/diagonal-hatch.svelte'
 	import HeroShell from './hero-shell.svelte'
 	import HeroTitle from './hero-title.svelte'
@@ -15,7 +15,7 @@
 		{#snippet heading()}<HeroTitle>Free Rust tools, finished before they ship.</HeroTitle>{/snippet}
 		{#snippet lede()}<HeroLede>Open-source software made by one person.</HeroLede>{/snippet}
 		{#snippet actions()}
-			<HeroActions><ButtonLink href="#" size="lg" class="px-6">Browse the projects</ButtonLink></HeroActions>
+			<HeroActions><Button href="#" size="lg" class="px-6">Browse the projects</Button></HeroActions>
 		{/snippet}
 	</HeroShell>
 </Story>

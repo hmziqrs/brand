@@ -1,11 +1,17 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import { Alert, AlertDescription, AlertTitle } from "#brand/starwind/alert/index.ts";
 import AlertDialog from "#brand/starwind/alert-dialog/index.ts";
 import Avatar from "#brand/starwind/avatar/index.ts";
-import Badge from "#brand/starwind/badge/index.ts";
+import { localizedHrefFor } from "@hmziqrs/brand-core/i18n/routing";
+import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
+import { docsSite } from "../../lib/docs-site";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import siteConfig from "../../site";
+import Chip from "#brand/components/chip.astro";
+import Tag from "#brand/components/tag.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import Card from "#brand/starwind/card/index.ts";
 import { Checkbox } from "#brand/starwind/checkbox/index.ts";
@@ -29,9 +35,11 @@ import Tabs from "#brand/starwind/tabs/index.ts";
 import { Textarea } from "#brand/starwind/textarea/index.ts";
 import Tooltip from "#brand/starwind/tooltip/index.ts";
 import "../../styles/app.css";
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = localizedHrefFor(locale, { locales, baseLocale, basePath: siteConfig.basePath }, docsForLocale(await docsSite(), locale).pages);
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Stock UI · the kit", description: "The Starwind stock components the Astro kit keeps.", canonical: "https://example.com/kit/ui" }}>
+<SiteLayout rhythm="page" head={{ title: "Stock UI · the kit", description: "The Starwind stock components the Astro kit keeps.", canonical: "https://example.com/kit/ui" }}>
 
   <Container size="wide">
     <PageIntro title="Stock UI" lede="The Starwind components the Astro kit keeps, in the brand's colours. Example content throughout." />
@@ -56,16 +64,26 @@ import "../../styles/app.css";
         </p>
       </section>
 
-      <section id="piece-badge" class="flex flex-col gap-4 border-t pt-8">
-        <h3 class="text-sm font-medium text-muted-foreground">Badge</h3>
+      <section id="piece-chip" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Chip</h3>
         <p class="flex flex-wrap items-center gap-2">
-          <Badge>Default</Badge>
-          <Badge variant="primary">New</Badge>
-          <Badge variant="secondary">Draft</Badge>
-          <Badge variant="outline">Beta</Badge>
-          <Badge variant="success">Shipped</Badge>
-          <Badge variant="warning">In progress</Badge>
-          <Badge variant="error">Failed</Badge>
+          <Chip pressed>Design</Chip>
+          <Chip>Engineering</Chip>
+          <Chip tone="green" count={3}>Added</Chip>
+          <Chip href={go("/docs/introduction")}>Docs</Chip>
+        </p>
+      </section>
+
+      <section id="piece-tag" class="flex flex-col gap-4 border-t pt-8">
+        <h3 class="text-sm font-medium text-muted-foreground">Tag</h3>
+        <p class="flex flex-wrap items-center gap-2">
+          <Tag variant="solid">Default</Tag>
+          <Tag variant="solid" tone="brand">New</Tag>
+          <Tag>Draft</Tag>
+          <Tag variant="outline">Beta</Tag>
+          <Tag tone="success">Shipped</Tag>
+          <Tag tone="warning">In progress</Tag>
+          <Tag tone="destructive">Failed</Tag>
         </p>
       </section>
     </div>
@@ -183,7 +201,7 @@ import "../../styles/app.css";
             </AlertDialog.Header>
             <AlertDialog.Footer>
               <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-              <AlertDialog.Action variant="error">Delete</AlertDialog.Action>
+              <AlertDialog.Action variant="destructive">Delete</AlertDialog.Action>
             </AlertDialog.Footer>
           </AlertDialog.Content>
         </AlertDialog.Root>

@@ -73,7 +73,6 @@
 	const brandFirst = [...brandMaterials, ...shaderLooks.map((m) => m.id).filter((id) => !(brandMaterials as readonly string[]).includes(id))]
 
 	const choices: Partial<Record<keyof LogoLook, readonly string[]>> = {
-		font: ["sans", "mono"],
 		shape: shapes.map((s) => s.value),
 		squareMove: squareMoves.map((s) => s.value),
 		textMove: textMoves.map((s) => s.value),
@@ -106,7 +105,6 @@
 		{ name: "Shimmer", note: "Light crosses the letters and the tile.", look: { textMove: "shimmer", surfaceMove: "shimmer" } },
 		{ name: "Wave", note: "The letters rise one after another; the square hops.", look: { textMove: "wave", squareMove: "bounce", squareRest: 3 } },
 		{ name: "Dot", note: "A round dot instead of the square.", look: { shape: "dot", size: 0.3, markSize: 0.26 } },
-		{ name: "Mono", note: "JetBrains Mono letters.", look: { font: "mono", weight: 500, tracking: -0.04 } },
 		{ name: "On a plate", note: "The wordmark on a tile of its own.", look: { plate: "foreground", color: "background", surfaceMove: "shimmer" } },
 		{ name: "Brand tile", note: "The mark on the brand color.", look: { tile: "mark-square", symbol: "on-brand", markSquare: "on-brand" } },
 	]
@@ -365,15 +363,6 @@
 {/snippet}
 
 {#snippet lettersGroup()}
-	<Segmented
-		label="Font"
-		options={[
-			{ value: "sans", label: "Onest" },
-			{ value: "mono", label: "JetBrains Mono" },
-		]}
-		value={look.font}
-		onvaluechange={(font) => set({ font: font as LogoLook["font"] })}
-	/>
 	{@render Setting(slider("weight", "Weight", (v) => `${v}`))}
 	{@render Setting(slider("tracking", "Letter spacing", em))}
 	{@render Toggle({ label: "All lowercase", checked: look.lowercase, onChange: (lowercase) => set({ lowercase }) })}

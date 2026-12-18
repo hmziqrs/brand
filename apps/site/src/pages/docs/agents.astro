@@ -1,0 +1,70 @@
+---
+import Prose from "#brand/blocks/site/prose.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import DataTable from "#brand/components/data-table.astro";
+import DocsLayout from "../../components/docs/docs-layout.astro";
+import { AGENT_CHECKS, AGENT_COMMANDS, docsPage } from "@hmziqrs/brand-roster/docs";
+import { toolsCopy } from "../../lib/tools";
+
+const page = docsPage("agents");
+if (!page) throw new Error("The agents guide is missing from DOCS_GROUPS.");
+
+const sections = [
+  { id: "llms-txt", label: "llms.txt" },
+  { id: "llms-full-txt", label: "llms-full.txt" },
+  { id: "registry-json", label: "registry.json" },
+  { id: "command-line", label: "Command line" },
+  { id: "guardrails", label: "Guardrails" },
+];
+---
+
+<DocsLayout page={page} sections={sections}>
+  <section class="flex min-w-0 flex-col gap-6 first:pt-16">
+    <SectionHead as="h2" id="llms-txt" title="llms.txt" size="md" />
+    <Prose>
+      <p>
+        /llms.txt lists the install steps, then each family and docs page with a link to its Markdown twin. Each docs
+        page is also served at its path with .md added, such as /docs/components/rail.md.
+      </p>
+    </Prose>
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="llms-full-txt" title="llms-full.txt" size="md" />
+    <Prose>
+      <p>/llms-full.txt joins the Markdown of every docs page in one file, up to 480,000 characters.</p>
+    </Prose>
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="registry-json" title="registry.json" size="md" />
+    <Prose>
+      <p>
+        /registry.json holds the same data as JSON: each piece with its family, job, docs link and import lines, plus
+        the families, drivers and anti-patterns.
+      </p>
+    </Prose>
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="command-line" title="Command line" size="md" />
+    <Prose>
+      <p>
+        Run these before you write UI. They read the registry bundled with @hmziqrs/brand-check, so they need no
+        network. Each command takes --json.
+      </p>
+    </Prose>
+    <CodeBlock lang="bash" code={AGENT_COMMANDS.join("\n")} />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="guardrails" title="Guardrails" size="md" />
+    <DataTable
+      class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_td]:[overflow-wrap:anywhere] max-sm:[&_th]:[overflow-wrap:anywhere] max-sm:[&_code]:break-all"
+      columns={["Check", "What it stops", "Where"]}
+      rows={AGENT_CHECKS.map((check) => [check.name, check.stops, check.where])}
+    />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <Prose>
+      <p>Dev aids for the kit's tweakers are listed at <a href="/tools/">{toolsCopy.linkLabel}</a>.</p>
+    </Prose>
+  </section>
+</DocsLayout>

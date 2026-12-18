@@ -3,10 +3,7 @@
   "fixtures": {
     "Wordmark": {
       "props": {
-        "name": "Brand",
-        "look": {
-          "font": "sans"
-        }
+        "name": "Brand"
       }
     },
     "Mark": {
@@ -31,6 +28,14 @@
     "CornerRings": {
       "props": {
         "seed": "brand"
+      }
+    },
+    "Sidebar": {
+      "props": {
+        "collapsible": "none"
+      },
+      "slots": {
+        "default": "<p>Docs</p>"
       }
     },
     "BandArcs": {
@@ -64,6 +69,21 @@
       },
       "expect": ["data-slot=\"custom-tag\""]
     },
+    "Tag#solid": {
+      "props": {
+        "tone": "green",
+        "variant": "solid",
+        "marker": true
+      },
+      "expect": ["data-variant=\"solid\""]
+    },
+    "Tag#outline": {
+      "props": {
+        "tone": "blue",
+        "variant": "outline"
+      },
+      "expect": ["data-variant=\"outline\""]
+    },
     "IconTile": {
       "props": {
         "tone": "orange"
@@ -86,6 +106,15 @@
         "code": "const total = 3 + 4;",
         "label": "example.ts",
         "copy": true,
+        "langChip": true
+      }
+    },
+    "CodeBlock#files": {
+      "props": {
+        "files": [
+          { "label": "Install", "lang": "bash", "code": "bun add @hmziqrs/brand-svelte" },
+          { "label": "example.ts", "lang": "typescript", "code": "const total = 3 + 4;" }
+        ],
         "langChip": true
       }
     },
@@ -191,6 +220,39 @@
         "command": "bun install"
       }
     },
+    "CopyRow": {
+      "props": {
+        "value": "bun install"
+      }
+    },
+    "CopyRow#command-card": {
+      "props": {
+        "value": "bun add @hmziqrs/brand-core",
+        "kind": "command",
+        "size": "card",
+        "copy": "label"
+      },
+      "expect": ["data-slot=\"copy-row\"", "data-slot=\"command\"", "rounded-card"]
+    },
+    "CopyRow#command-control": {
+      "props": {
+        "value": "bun run check",
+        "kind": "command",
+        "size": "control",
+        "width": "wide",
+        "copy": "icon"
+      },
+      "expect": ["rounded-control", "max-w-[52rem]", "data-slot=\"copy-button\""]
+    },
+    "CopyRow#url-card": {
+      "props": {
+        "value": "https://example.com/docs/install",
+        "kind": "url",
+        "size": "card",
+        "copy": "label"
+      },
+      "expect": ["dir=\"ltr\"", "example.com/docs/install", "rounded-card"]
+    },
     "CommandBar": {
       "props": {
         "command": "bun add @hmziqrs/brand-core",
@@ -278,6 +340,13 @@
         },
         "label": "Brand"
       }
+    },
+    "BrandIcon#platform": {
+      "props": {
+        "platform": "github",
+        "label": "GitHub"
+      },
+      "expect": ["data-slot=\"brand-icon\"", "data-platform=\"github\""]
     },
     "SiteHead": {
       "props": {
@@ -618,6 +687,42 @@
         "value": "",
         "name": "q"
       }
+    },
+    "Chip": {
+      "props": {
+        "pressed": true
+      },
+      "slots": {
+        "default": "Design"
+      }
+    },
+    "Chip#link": {
+      "props": {
+        "href": "/docs/"
+      },
+      "slots": {
+        "default": "Docs"
+      },
+      "expect": ["data-slot=\"chip\"", "<a"]
+    },
+    "Chip#tone": {
+      "props": {
+        "tone": "green",
+        "pressed": false
+      },
+      "slots": {
+        "default": "Added"
+      }
+    },
+    "Chip#count": {
+      "props": {
+        "count": 3,
+        "pressed": false
+      },
+      "slots": {
+        "default": "Fixed"
+      },
+      "expect": ["data-slot=\"chip\""]
     },
     "TopicChips": {
       "props": {
@@ -1669,6 +1774,18 @@
         "legal": "Made by a small team."
       }
     },
+    "SiteFooter#legacy-socials": {
+      "props": {
+        "wordmark": "Fieldnotes",
+        "socials": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/example"
+          }
+        ]
+      },
+      "expect": ["href=\"https://github.com/example\""]
+    },
     "PixelName": {
       "props": {
         "text": "Fieldnotes",
@@ -2050,6 +2167,73 @@
         "activity": "<p>Two people reviewed the draft today.</p>"
       }
     },
+    "TabStrip#segmented-pressed": {
+      "props": {
+        "variant": "segmented",
+        "driver": "pressed",
+        "label": "Billing period",
+        "value": "month",
+        "items": [
+          {
+            "value": "month",
+            "label": "Monthly"
+          },
+          {
+            "value": "year",
+            "label": "Yearly",
+            "count": 2
+          }
+        ]
+      },
+      "expect": ["role=\"group\"", "aria-pressed=\"true\""]
+    },
+    "TabStrip#line-panel": {
+      "props": {
+        "variant": "line",
+        "driver": "panel",
+        "label": "Project sections",
+        "value": "overview",
+        "items": [
+          {
+            "value": "overview",
+            "label": "Overview",
+            "count": 3
+          },
+          {
+            "value": "activity",
+            "label": "Activity"
+          }
+        ]
+      },
+      "slots": {
+        "panel": "<p>Shipping notes for this release.</p>",
+        "panel-overview": "<p>Shipping notes for this release.</p>",
+        "panel-activity": "<p>Shipping notes for this release.</p>"
+      },
+      "expect": ["role=\"tablist\"", "role=\"tab\"", "aria-selected=\"true\"", "role=\"tabpanel\""]
+    },
+    "TabStrip#line-route": {
+      "props": {
+        "variant": "line",
+        "driver": "route",
+        "label": "Docs sections",
+        "value": "overview",
+        "items": [
+          {
+            "value": "overview",
+            "label": "Overview",
+            "href": "/docs/overview/",
+            "count": 3
+          },
+          {
+            "value": "activity",
+            "label": "Activity",
+            "href": "/docs/activity/"
+          }
+        ]
+      },
+      "expect": ["aria-current=\"page\""]
+    },
     "ProductHero": {
       "props": {
         "title": "Ship faster with Acme",
@@ -2380,9 +2564,20 @@
               }
             ]
           }
-        ],
-        "newsletter": false
+        ]
       }
+    },
+    "CalmFooter#legacy-socials": {
+      "props": {
+        "wordmark": "Brand",
+        "socials": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/example"
+          }
+        ]
+      },
+      "expect": ["data-variant=\"calm\"", "href=\"https://github.com/example\""]
     },
     "StepsSection": {
       "props": {
@@ -2576,149 +2771,6 @@
           }
         ],
         "picked": "mail"
-      }
-    },
-    "LiveActivity": {
-      "props": {
-        "snapshot": {
-          "kind": "build",
-          "seconds": 12,
-          "title": "Build",
-          "project": "app-starter",
-          "number": 60,
-          "unit": "%",
-          "status": "Compiling",
-          "detail": "Release v0.8.2",
-          "progress": 60,
-          "stage": 1,
-          "complete": false,
-          "points": [28, 34, 31, 44, 39, 52, 48, 57, 62, 59, 73, 78, 74, 86, 91],
-          "people": [],
-          "rows": [
-            {
-              "id": "types",
-              "label": "Types",
-              "value": "Passed",
-              "active": true
-            },
-            {
-              "id": "build",
-              "label": "Build",
-              "value": "Running",
-              "active": true
-            },
-            {
-              "id": "tests",
-              "label": "Tests",
-              "value": "Queued",
-              "active": false
-            }
-          ]
-        },
-        "kind": "build",
-        "group": "builds"
-      }
-    },
-    "LiveNotification": {
-      "props": {
-        "snapshot": {
-          "kind": "sync",
-          "seconds": 6,
-          "title": "Everything in sync",
-          "project": "Brand library",
-          "number": 24,
-          "unit": "files synced",
-          "status": "Syncing your changes",
-          "detail": "Across your workspace.",
-          "progress": 50,
-          "stage": 0,
-          "complete": false,
-          "points": [28, 34, 31, 44, 39, 52, 48, 57, 62, 59, 73, 78, 74, 86, 91],
-          "people": [],
-          "rows": [
-            {
-              "id": "tokens",
-              "label": "theme.css",
-              "value": "Updated",
-              "active": true
-            },
-            {
-              "id": "marks",
-              "label": "logo.svg",
-              "value": "Saved",
-              "active": false
-            }
-          ]
-        },
-        "kind": "sync",
-        "autoplay": false
-      }
-    },
-    "LiveWidget": {
-      "props": {
-        "snapshot": {
-          "kind": "build",
-          "seconds": 12,
-          "title": "Build",
-          "project": "app-starter",
-          "number": 60,
-          "unit": "%",
-          "status": "Compiling",
-          "detail": "Release v0.8.2",
-          "progress": 60,
-          "stage": 1,
-          "complete": false,
-          "points": [28, 34, 31, 44, 39, 52, 48, 57, 62, 59, 73, 78, 74, 86, 91],
-          "people": [],
-          "rows": [
-            {
-              "id": "types",
-              "label": "Types",
-              "value": "Passed",
-              "active": true
-            },
-            {
-              "id": "build",
-              "label": "Build",
-              "value": "Running",
-              "active": true
-            },
-            {
-              "id": "tests",
-              "label": "Tests",
-              "value": "Queued",
-              "active": false
-            }
-          ]
-        },
-        "kind": "build",
-        "presentation": "widget"
-      }
-    },
-    "LiveDemo": {
-      "props": {
-        "kind": "build",
-        "placement": "all",
-        "autoplay": false
-      }
-    },
-    "LivePages": {
-      "props": {
-        "variant": "overview",
-        "autoplay": false,
-        "links": [
-          {
-            "label": "Live cards",
-            "href": "/live",
-            "value": "overview"
-          },
-          {
-            "label": "Product page",
-            "href": "/live/product",
-            "value": "product"
-          }
-        ],
-        "wordmark": "Brand"
       }
     },
     "LiveBentoCard": {
@@ -3530,6 +3582,11 @@
         "default": "<p>Body text.</p>"
       }
     },
+    "StatCard": {
+      "props": {},
+      "slots": {},
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
     "SettingsBlock": {
       "props": {},
       "slots": {},
@@ -3603,23 +3660,47 @@
             "title": "Start",
             "badge": "New",
             "items": [
-              { "id": "docs/intro", "label": "Intro", "href": "/docs/intro/" },
+              {
+                "id": "docs/intro",
+                "label": "Intro",
+                "href": "/docs/intro/"
+              },
               {
                 "id": "docs/install",
                 "label": "Install",
                 "href": "/docs/install/",
-                "children": [{ "id": "docs/install/cli", "label": "CLI", "href": "/docs/install/cli/" }]
+                "children": [
+                  {
+                    "id": "docs/install/cli",
+                    "label": "CLI",
+                    "href": "/docs/install/cli/"
+                  }
+                ]
               },
               {
                 "id": "guides",
                 "label": "Guides",
-                "children": [{ "id": "guides/beta", "label": "Beta guide", "href": "/guides/beta/", "badge": "Beta" }]
+                "children": [
+                  {
+                    "id": "guides/beta",
+                    "label": "Beta guide",
+                    "href": "/guides/beta/",
+                    "badge": "Beta"
+                  }
+                ]
               }
             ]
           },
           {
             "title": "Reference",
-            "items": [{ "id": "docs/api", "label": "API", "href": "https://example.com/api", "external": true }]
+            "items": [
+              {
+                "id": "docs/api",
+                "label": "API",
+                "href": "https://example.com/api",
+                "external": true
+              }
+            ]
           }
         ]
       }
@@ -3629,9 +3710,19 @@
         "driver": "scrollspy",
         "marker": true,
         "items": [
-          { "id": "intro", "label": "Intro" },
-          { "id": "usage", "label": "Usage", "depth": 3 },
-          { "id": "api", "label": "API" }
+          {
+            "id": "intro",
+            "label": "Intro"
+          },
+          {
+            "id": "usage",
+            "label": "Usage",
+            "depth": 3
+          },
+          {
+            "id": "api",
+            "label": "API"
+          }
         ]
       },
       "expect": ["data-slot=\"toc\"", "data-rail-driver=\"scrollspy\""]
@@ -3642,9 +3733,22 @@
         "numbered": true,
         "current": "quick-start",
         "items": [
-          { "id": "install", "label": "Install", "href": "#install" },
-          { "id": "quick-start", "label": "Quick start", "href": "#quick-start" },
-          { "id": "queries", "label": "Queries", "href": "#queries", "depth": 3 }
+          {
+            "id": "install",
+            "label": "Install",
+            "href": "#install"
+          },
+          {
+            "id": "quick-start",
+            "label": "Quick start",
+            "href": "#quick-start"
+          },
+          {
+            "id": "queries",
+            "label": "Queries",
+            "href": "#queries",
+            "depth": 3
+          }
         ]
       },
       "expect": ["aria-current=\"location\""]
@@ -3664,7 +3768,13 @@
         "groups": [
           {
             "title": "Start",
-            "items": [{ "id": "docs/intro", "label": "Intro", "href": "/docs/intro/" }]
+            "items": [
+              {
+                "id": "docs/intro",
+                "label": "Intro",
+                "href": "/docs/intro/"
+              }
+            ]
           }
         ]
       },
@@ -3679,12 +3789,22 @@
           {
             "title": "Start",
             "items": [
-              { "id": "docs/intro", "label": "Intro", "href": "/docs/intro/" },
+              {
+                "id": "docs/intro",
+                "label": "Intro",
+                "href": "/docs/intro/"
+              },
               {
                 "id": "docs/install",
                 "label": "Install",
                 "href": "/docs/install/",
-                "children": [{ "id": "docs/install/cli", "label": "CLI", "href": "/docs/install/cli/" }]
+                "children": [
+                  {
+                    "id": "docs/install/cli",
+                    "label": "CLI",
+                    "href": "/docs/install/cli/"
+                  }
+                ]
               }
             ]
           }
@@ -3703,7 +3823,13 @@
     },
     "RailItem": {
       "props": {
-        "item": { "id": "setup", "label": "Setup", "href": "#setup", "badge": "New", "depth": 2 },
+        "item": {
+          "id": "setup",
+          "label": "Setup",
+          "href": "#setup",
+          "badge": "New",
+          "depth": 2
+        },
         "driver": "static",
         "current": "setup"
       }
@@ -3729,6 +3855,25 @@
       "slots": {
         "item": "<p>Step</p>"
       }
+    },
+    "Timeline#axis": {
+      "props": {
+        "items": [
+          {
+            "id": "plan",
+            "label": "Plan"
+          },
+          {
+            "id": "build",
+            "label": "Build"
+          }
+        ],
+        "variant": "axis"
+      },
+      "slots": {
+        "item": "<p>Step</p>"
+      },
+      "expect": ["data-variant=\"axis\""]
     },
     "HeroShell": {
       "props": {
@@ -4562,6 +4707,225 @@
             "role": "CTO",
             "company": "Fjord Labs",
             "rating": 5
+          }
+        ]
+      }
+    },
+    "Button#href": {
+      "props": {
+        "href": "/contact"
+      },
+      "slots": {
+        "default": "Contact us"
+      },
+      "expect": ["<a ", "data-slot=\"button\""]
+    },
+    "Button#xs-outline": {
+      "props": {
+        "variant": "outline",
+        "size": "xs"
+      },
+      "slots": {
+        "default": "Save"
+      },
+      "expect": ["data-variant=\"outline\""]
+    },
+    "Badge#destructive": {
+      "props": {
+        "variant": "destructive"
+      },
+      "slots": {
+        "default": "Failed"
+      }
+    },
+    "Avatar#sm": {
+      "props": {
+        "size": "sm"
+      },
+      "slots": {
+        "default": "AK"
+      },
+      "expect": ["data-size=\"sm\""]
+    },
+    "Avatar#variant-primary": {
+      "props": {
+        "variant": "primary"
+      },
+      "slots": {
+        "default": "AK"
+      },
+      "expect": ["after:border-primary"]
+    },
+    "Card#sm": {
+      "props": {
+        "size": "sm"
+      },
+      "slots": {
+        "default": "<p>Body</p>"
+      },
+      "expect": ["data-size=\"sm\""]
+    },
+    "Switch#sm": {
+      "props": {
+        "id": "fixture-switch",
+        "size": "sm",
+        "aria-label": "Notify"
+      },
+      "expect": ["data-size=\"sm\""]
+    },
+    "Alert#destructive": {
+      "props": {
+        "variant": "destructive"
+      },
+      "slots": {
+        "default": "<p>Failed</p>"
+      }
+    },
+    "Progress#secondary": {
+      "props": {
+        "variant": "secondary",
+        "value": 40
+      },
+      "expect": ["data-variant=\"secondary\""]
+    },
+    "Table": {
+      "props": {},
+      "slots": {
+        "default": "<tbody><tr><td>Ada</td><td>Engineer</td></tr></tbody>"
+      },
+      "expect": ["data-slot=\"table\""]
+    },
+    "Input#size-lg": {
+      "props": {
+        "size": "lg",
+        "placeholder": "Name"
+      },
+      "expect": ["data-size=\"lg\""]
+    },
+    "Textarea#size-sm": {
+      "props": {
+        "size": "sm",
+        "placeholder": "Notes"
+      },
+      "expect": ["data-size=\"sm\""]
+    },
+    "Label#size-lg": {
+      "props": {
+        "size": "lg"
+      },
+      "slots": {
+        "default": "Email"
+      },
+      "expect": ["data-size=\"lg\""]
+    },
+    "Checkbox#size-lg": {
+      "props": {
+        "size": "lg"
+      },
+      "expect": ["data-size=\"lg\""]
+    },
+    "Checkbox#variant-success": {
+      "props": {
+        "variant": "success"
+      },
+      "expect": ["data-variant=\"success\""]
+    },
+    "Combobox#size-sm": {
+      "skip": "Blocked: Starwind renders the Combobox option list in the closed DOM (listbox, option and the No results text), while Svelte mounts the Popover content only when open. Matching needs a Combobox that mounts its list on open; not done in this change.",
+      "props": {
+        "label": "Country",
+        "size": "sm",
+        "options": [
+          {
+            "value": "de",
+            "label": "Germany"
+          },
+          {
+            "value": "fr",
+            "label": "France"
+          }
+        ]
+      },
+      "expect": ["data-size=\"sm\""]
+    },
+    "InputOtp#slots": {
+      "props": {
+        "maxLength": 2,
+        "size": "sm"
+      },
+      "slots": {
+        "default": "<div data-slot=\"input-otp-group\"><div data-slot=\"input-otp-slot\">1</div><div data-slot=\"input-otp-slot\">2</div></div>"
+      },
+      "expect": ["data-slot=\"input-otp-slot\""]
+    },
+    "InputOtp#size-lg": {
+      "props": {
+        "size": "lg",
+        "maxLength": 4
+      },
+      "expect": ["data-size=\"lg\""]
+    },
+    "Slider#variant-success": {
+      "skip": "Blocked: Starwind SliderRoot hardcodes role=\"group\", SliderControl adds a wrapper div, and each thumb holds a hidden range input instead of role=\"slider\". Svelte has none of these. Matching needs a custom slider root and thumb with keyboard and RTL handling; not done in this change.",
+      "props": {
+        "variant": "success",
+        "value": [40]
+      },
+      "expect": ["data-variant=\"success\""]
+    },
+    "ProductVisuals": {
+      "props": {
+        "label": "Signups a day",
+        "points": [
+          {
+            "label": "Day 1",
+            "value": 412,
+            "previous": 355
+          },
+          {
+            "label": "Day 2",
+            "value": 438,
+            "previous": 371
+          },
+          {
+            "label": "Day 3",
+            "value": 395,
+            "previous": 360
+          },
+          {
+            "label": "Day 4",
+            "value": 471,
+            "previous": 384
+          },
+          {
+            "label": "Day 5",
+            "value": 506,
+            "previous": 402
+          },
+          {
+            "label": "Day 6",
+            "value": 489,
+            "previous": 398
+          },
+          {
+            "label": "Day 7",
+            "value": 530,
+            "previous": 417
+          },
+          {
+            "label": "Day 8",
+            "value": 548,
+            "previous": 431
+          },
+          {
+            "label": "Day 9",
+            "value": 571,
+            "previous": 446
+          },
+          {
+            "label": "Day 10",
+            "value": 603,
+            "previous": 462
           }
         ]
       }

@@ -9,7 +9,7 @@ import { brandkit_kit_provider_docs } from "$paraglide/messages/brandkit_kit_pro
 import { brandkit_kit_provider_models } from "$paraglide/messages/brandkit_kit_provider_models.js";
 import { brandkit_kit_provider_pricing } from "$paraglide/messages/brandkit_kit_provider_pricing.js";
 import { brandkit_kit_provider_signup } from "$paraglide/messages/brandkit_kit_provider_signup.js";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "./brand-icon.astro";
 import IconTile from "./icon-tile.astro";
 import Tag from "./tag.astro";
@@ -94,10 +94,10 @@ const external = (url: string) => /^https?:\/\//i.test(url);
     (provider.docsHref || provider.signupHref) && (
       <div class="mt-auto flex flex-wrap gap-2 pt-2">
         {provider.docsHref && (
-          <ButtonLink href={provider.docsHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.docsHref) ? "_blank" : undefined} rel={external(provider.docsHref) ? "noopener noreferrer" : undefined}>{docsLabel}</ButtonLink>
+          <Button href={provider.docsHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.docsHref) ? "_blank" : undefined} rel={external(provider.docsHref) ? "noopener noreferrer" : undefined}>{docsLabel}</Button>
         )}
         {provider.signupHref && (
-          <ButtonLink href={provider.signupHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.signupHref) ? "_blank" : undefined} rel={external(provider.signupHref) ? "noopener noreferrer" : undefined}>{signupLabel}</ButtonLink>
+          <Button href={provider.signupHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.signupHref) ? "_blank" : undefined} rel={external(provider.signupHref) ? "noopener noreferrer" : undefined}>{signupLabel}</Button>
         )}
       </div>
     )

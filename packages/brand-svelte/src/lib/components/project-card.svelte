@@ -15,7 +15,7 @@
 	import { brandkit_kit_project_links_label } from "$paraglide/messages/brandkit_kit_project_links_label.js";
 	import { brandkit_kit_project_stars } from "$paraglide/messages/brandkit_kit_project_stars.js";
 	import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import Mark from "./mark.svelte";
 	import Tag from "./tag.svelte";
 
@@ -68,7 +68,7 @@
 	{/if}
 	{#if project.links && project.links.length > 0}
 		<div aria-label={linksLabel} class="mt-auto flex flex-wrap gap-2 pt-2">
-			{#each project.links as link, li (li)}<ButtonLink href={link.href} variant="ghost" size="sm" target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>{link.label}</ButtonLink>{/each}
+			{#each project.links as link, li (li)}<Button href={link.href} variant="ghost" size="sm" target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>{link.label}</Button>{/each}
 		</div>
 	{/if}
 </article>

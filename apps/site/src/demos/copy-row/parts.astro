@@ -1,0 +1,14 @@
+---
+import Command from "#brand/components/command.astro";
+import CopyButton from "#brand/components/copy-button.astro";
+
+const install = "bun add @hmziqrs/brand-svelte";
+---
+
+<div class="flex min-w-0 flex-col items-start gap-4">
+  <Command command={install} />
+  <div class="flex min-w-0 flex-wrap items-center gap-4">
+    <CopyButton text={install} label="Copy" />
+    <CopyButton text={install} />
+  </div>
+</div>

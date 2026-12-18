@@ -1,0 +1,68 @@
+---
+import FileDrop from "#brand/components/file-drop.astro";
+import ListRow from "#brand/components/list-row.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+import { FileText, X } from "@lucide/astro";
+---
+
+<div data-demo="file-drop-single" class="flex w-full max-w-lg min-w-0 flex-col gap-3">
+  <FileDrop label="Upload an image or PDF" accept="image/*,.pdf" multiple={false} hint="One image or PDF" />
+  <ul data-file-list hidden class="flex flex-col divide-y rounded-card ring-1 ring-foreground/10"></ul>
+  <template data-file-row>
+    <li>
+      <ListRow class="px-4 py-3">
+        <FileText slot="leading" class="lucide size-4 shrink-0 text-muted-foreground" />
+        <span slot="title" class="block min-w-0 truncate" data-file-name></span>
+        <Fragment slot="actions">
+          <span class="shrink-0 text-xs text-muted-foreground tabular-nums" data-file-size></span>
+          <Button variant="ghost" size="icon-sm" data-file-remove><X class="lucide" /></Button>
+        </Fragment>
+      </ListRow>
+    </li>
+  </template>
+</div>
+
+<script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { formatBytes } from "@hmziqrs/brand-core/i18n/format";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLElement>("[data-demo='file-drop-single']", (root) => {
+    const list = root.querySelector<HTMLUListElement>("[data-file-list]");
+    const template = root.querySelector<HTMLTemplateElement>("[data-file-row]");
+    if (!list || !template) return;
+    const locale = document.documentElement.lang || "en";
+
+    const onFiles = (event: Event) => {
+      const [file] = (event as CustomEvent<{ files: File[] }>).detail.files;
+      list.replaceChildren();
+      if (file) {
+        const row = template.content.firstElementChild?.cloneNode(true);
+        if (row instanceof HTMLElement) {
+          const name = row.querySelector("[data-file-name]");
+          const size = row.querySelector("[data-file-size]");
+          const remove = row.querySelector("[data-file-remove]");
+          if (name) name.textContent = file.name;
+          if (size) size.textContent = formatBytes(file.size, locale);
+          remove?.setAttribute("aria-label", `Remove ${file.name}`);
+          list.append(row);
+        }
+      }
+      list.hidden = list.children.length === 0;
+    };
+    const onClick = (event: Event) => {
+      if (!(event.target instanceof Element)) return;
+      const remove = event.target.closest("[data-file-remove]");
+      if (!remove) return;
+      remove.closest("li")?.remove();
+      list.hidden = list.children.length === 0;
+    };
+
+    root.addEventListener(BRAND_EVENTS.FileDrop.event, onFiles);
+    list.addEventListener("click", onClick);
+    return () => {
+      root.removeEventListener(BRAND_EVENTS.FileDrop.event, onFiles);
+      list.removeEventListener("click", onClick);
+    };
+  }, { skipIslands: true });
+</script>

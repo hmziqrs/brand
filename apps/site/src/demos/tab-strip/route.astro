@@ -1,0 +1,10 @@
+---
+import TabStrip from "#brand/components/tab-strip.astro";
+
+const items = [
+  { value: "overview", label: "Overview", href: "/docs/components/tab-strip/" },
+  { value: "drivers", label: "Drivers", href: "/docs/components/tab-strip/#pressed", count: 3 },
+];
+---
+
+<TabStrip variant="line" driver="route" label="Docs sections" items={items} value="overview" />

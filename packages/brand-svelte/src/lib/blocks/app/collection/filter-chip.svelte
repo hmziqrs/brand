@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
 	import { brandkit_app_filter_chip_summary } from "$paraglide/messages/brandkit_app_filter_chip_summary.js";
 	import { brandkit_app_filter_chip_selected } from "$paraglide/messages/brandkit_app_filter_chip_selected.js";
 	import { brandkit_app_filter_chip_filter_by } from "$paraglide/messages/brandkit_app_filter_chip_filter_by.js";
@@ -89,7 +90,7 @@
 		if (event.key !== "Escape" || !open) return;
 		const target = event.target as HTMLElement | null;
 		if (!target || !rootRef?.contains(target)) return;
-		event.preventDefault();
+		if (!claimHotkey(event, rootRef)) return;
 		closeAndFocusTrigger();
 	}
 </script>

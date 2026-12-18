@@ -4,14 +4,15 @@ import type { HTMLAttributes } from "astro/types";
 import type { VariantProps } from "tailwind-variants";
 import { avatar } from "./variants";
 
-type Props = HTMLAttributes<"span"> & VariantProps<typeof avatar>;
+type Props = HTMLAttributes<"span"> & VariantProps<typeof avatar> & { size?: "default" | "sm" | "lg" };
 
-const { variant, size, class: className, ...rest } = Astro.props;
+const { variant, size = "default", class: className, ...rest } = Astro.props;
 ---
 
 <AvatarPrimitive.Root
-  class={avatar({ variant, size, class: className })}
+  class={avatar({ variant, class: className })}
   {...rest}
+  data-size={size}
   data-slot="avatar"
 >
   <slot />

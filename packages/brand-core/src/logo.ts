@@ -9,7 +9,6 @@ export type SurfaceMove = "still" | "shimmer" | "breathe" | "drift";
 export type MaterialPart = "both" | "mark" | "plate";
 
 export type LogoLook = {
-  font: "sans" | "mono";
   weight: number;
   tracking: number;
   lowercase: boolean;
@@ -63,7 +62,6 @@ export type LogoLook = {
 };
 
 export const logoDefaults: LogoLook = {
-  font: "sans",
   weight: 600,
   tracking: -0.02,
   lowercase: false,

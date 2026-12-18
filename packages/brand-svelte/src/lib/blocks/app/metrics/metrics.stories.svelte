@@ -13,7 +13,7 @@
 <script lang="ts">
 	import MetricTrend from './metric-trend.svelte'
 	import StatGrid from './stat-grid.svelte'
-	import UsageMeter from './usage-meter.svelte'
+	import SegmentedMeter from './segmented-meter.svelte'
 	import { Button } from '$brand/ui/button/index.js'
 	import { overview, usage } from '@hmziqrs/brand-core/app/demo-data'
 
@@ -146,56 +146,56 @@
 
 <Story name="Meter, below the warning level" asChild>
 	<div class="max-w-md px-4 py-4">
-		<UsageMeter label="Events this month" used={usage.events.used} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" />
+		<SegmentedMeter data-slot="usage-meter" label="Events this month" used={usage.events.used} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" />
 	</div>
 </Story>
 
 <Story name="Meter, at the warning level" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
-		<UsageMeter label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
+		<SegmentedMeter data-slot="usage-meter" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 	</div>
 </Story>
 
 <Story name="Meter, at the limit" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
-		<UsageMeter label="Events this month" used={usage.events.limit} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" limitMessage="You've used every event this month. New events are dropped until it resets." action={upgradeAction} />
+		<SegmentedMeter data-slot="usage-meter" label="Events this month" used={usage.events.limit} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" limitMessage="You've used every event this month. New events are dropped until it resets." action={upgradeAction} />
 	</div>
 </Story>
 
 <Story name="Meter, over the limit" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
-		<UsageMeter label="Events this month" used={12420} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" limitMessage="You've used every event this month. New events are dropped until it resets." action={upgradeAction} />
+		<SegmentedMeter data-slot="usage-meter" label="Events this month" used={12420} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" limitMessage="You've used every event this month. New events are dropped until it resets." action={upgradeAction} />
 	</div>
 </Story>
 
 <Story name="Meter, no limit" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
-		<UsageMeter label="Projects" used={12} limit={null} unit="projects" />
+		<SegmentedMeter data-slot="usage-meter" label="Projects" used={12} limit={null} unit="projects" />
 	</div>
 </Story>
 
 <Story name="Meter, ring" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
-		<UsageMeter variant="ring" label="Seats" used={5} limit={usage.seats.limit} unit={usage.seats.unit} />
+		<SegmentedMeter data-slot="usage-meter" variant="ring" label="Seats" used={5} limit={usage.seats.limit} unit={usage.seats.unit} />
 	</div>
 </Story>
 
 <Story name="Meter, ring, at the warning level" tags={['!dev', '!autodocs']} asChild>
 	<div class="max-w-md px-4 py-4">
-		<UsageMeter variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
+		<SegmentedMeter data-slot="usage-meter" variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 	</div>
 </Story>
 
 <Story name="Meter, the demo row" tags={['!dev', '!autodocs']} asChild>
 	<div class="grid max-w-4xl gap-3 sm:grid-cols-3">
 		<div class="rounded-card border border-border px-4 py-4">
-			<UsageMeter label="Events this month" used={usage.events.used} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" />
+			<SegmentedMeter data-slot="usage-meter" label="Events this month" used={usage.events.used} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" />
 		</div>
 		<div class="rounded-card border border-border px-4 py-4">
-			<UsageMeter variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
+			<SegmentedMeter data-slot="usage-meter" variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 		</div>
 		<div class="rounded-card border border-border px-4 py-4">
-			<UsageMeter label="Data kept" used={usage.retention.used} limit={usage.retention.limit} unit={usage.retention.unit} />
+			<SegmentedMeter data-slot="usage-meter" label="Data kept" used={usage.retention.used} limit={usage.retention.limit} unit={usage.retention.unit} />
 		</div>
 	</div>
 </Story>
@@ -208,8 +208,8 @@
 			{/each}
 		</StatGrid>
 		<div class="flex flex-col gap-6 bg-background px-4 py-4">
-			<UsageMeter label="Events this month" used={usage.events.used} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" />
-			<UsageMeter variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
+			<SegmentedMeter data-slot="usage-meter" label="Events this month" used={usage.events.used} limit={usage.events.limit} unit={usage.events.unit} resetsOn="Resets on {usage.events.resetsOn}" />
+			<SegmentedMeter data-slot="usage-meter" variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 		</div>
 	</div>
 </Story>

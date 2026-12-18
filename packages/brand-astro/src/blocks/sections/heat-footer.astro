@@ -5,7 +5,7 @@ import { cn } from "#brand/brand-utils.ts";
 import { site as siteConfig } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Tag from "#brand/components/tag.astro";
-import CommandBox from "#brand/components/command-box.astro";
+import CopyRow from "#brand/components/copy-row.astro";
 import HeatField from "#brand/components/heat-field.astro";
 import FitWordmark from "#brand/components/fit-wordmark.astro";
 import FooterShell from "#brand/components/footer-shell.astro";
@@ -23,7 +23,7 @@ const { site, maker, href = siteConfig.link("/"), tagline, columns, command, sta
   <Fragment slot="brand">
     <FooterBrand site={site} maker={maker} href={href} />
     {tagline && <p class="max-w-[34ch] text-base">{tagline}</p>}
-    {command && <CommandBox command={command} class="w-full max-w-sm bg-background" />}
+    {command && <CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />}
     {status && <Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>}
   </Fragment>
   <Fragment slot="columns"><FooterColumns columns={columns} /></Fragment>

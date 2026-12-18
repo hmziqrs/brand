@@ -255,7 +255,7 @@ function generateSvelte(): number {
     exclude,
     versions: versionsFor(`${kitRoot}/package.json`),
     baseSeeds: [
-      { name: "utils", files: [abs(src, "brand-utils.ts")] },
+      { name: "utils", files: [abs(src, "brand-utils.ts"), abs(src, "direction.svelte.ts")] },
       { name: "hooks-is-mobile", files: [abs(src, "hooks/is-mobile.svelte.ts")] },
       ...helperSeeds,
     ],

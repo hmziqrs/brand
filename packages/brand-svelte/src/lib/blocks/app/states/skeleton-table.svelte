@@ -11,18 +11,23 @@
 	}: SkeletonTableProps & { class?: string } = $props();
 
 	const tracks = $derived(`grid-template-columns: ${columns.join(" ")}`);
+	const cell = "min-w-0 px-2 first:ps-4 last:pe-4";
 </script>
 
 <div data-slot="skeleton-table" class={cn("overflow-hidden rounded-card border border-border", className)} aria-hidden="true" {...rest}>
-	<div class="grid gap-4 border-b border-border px-4 py-3" style={tracks}>
+	<div class="grid border-b border-border py-3" style={tracks}>
 		{#each columns as _}
-			<Skeleton class="h-4" />
+			<div class={cell}>
+				<Skeleton class="h-4 w-full" />
+			</div>
 		{/each}
 	</div>
 	{#each Array.from({ length: rows }) as _}
-		<div class="grid gap-4 border-b border-border px-4 py-4 last:border-b-0" style={tracks}>
+		<div class="grid border-b border-border py-4 last:border-b-0" style={tracks}>
 			{#each columns as _}
-				<Skeleton class="h-4" />
+				<div class={cell}>
+					<Skeleton class="h-4 w-full" />
+				</div>
 			{/each}
 		</div>
 	{/each}

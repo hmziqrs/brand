@@ -1,0 +1,25 @@
+---
+import Site from "../../layouts/Site.astro";
+import { tools, toolsCopy } from "../../lib/tools";
+---
+
+<Site title={toolsCopy.indexTitle} description={toolsCopy.indexDescription} closing={false} noindex>
+  <section class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 pt-24 pb-16">
+    <header class="flex flex-col gap-2">
+      <h1 class="text-title font-medium">{toolsCopy.heading}</h1>
+      <p>{toolsCopy.intro}</p>
+    </header>
+    <ul class="flex flex-col gap-3">
+      {
+        tools.map((tool) => (
+          <li>
+            <a class="font-medium underline underline-offset-4" href={`/tools/${tool.slug}/`}>
+              {tool.name}
+            </a>
+            : {tool.line}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Site>

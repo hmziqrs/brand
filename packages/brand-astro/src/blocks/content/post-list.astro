@@ -46,7 +46,7 @@ const first = posts[0];
 const others = lead ? posts.slice(1) : posts;
 const leadHeading = leadAs ?? as;
 const itemHeading = as === "h1" ? "h2" : as;
-const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+const grid = columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 const emptyLabel = emptyProp ?? labels?.empty ?? brandkit_kit_post_empty();
 const readLabel = labels?.read ?? brandkit_kit_post_read();
 ---
@@ -83,7 +83,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
           <PostCard post={post} featured tone={tone} />
         </div>
       ))}
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, i) => (
           <div data-rest={i} hidden={i === 0} class="contents">
             <PostCard post={post} tone={tone} />
@@ -98,7 +98,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
     <div {...rest} data-slot="post-list" data-variant={variant} class={cn("flex flex-col", className)}>
       {first && <PostCard post={first} featured tone={tone} />}
       {posts.length > 1 && (
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {posts.slice(1).map((post) => (
             <PostCard post={post} tone={tone} />
           ))}
@@ -226,5 +226,5 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         a.removeEventListener("blur", leave);
       }
     };
-  });
+  }, { skipIslands: true });
 </script>

@@ -23,7 +23,7 @@
 <PaginationPrimitive.NextButton
 	bind:ref
 	aria-label={labels?.nextPage ?? brandkit_kit_pagination_next_page()}
-	class={cn(buttonVariants({ variant: "ghost" }), "pe-2!", className)}
+	class={cn(buttonVariants({ variant: "ghost" }), "pe-2! text-foreground", className)}
 	{...restProps}
 >
 	{#if children}

@@ -14,7 +14,6 @@
 			],
 			"registryDependencies": [
 				"@hmziq/brand-icon",
-				"@hmziq/button-link",
 				"@hmziq/commitment-cards",
 				"@hmziq/container",
 				"@hmziq/experience-rail",
@@ -24,6 +23,7 @@
 				"@hmziq/picture-card",
 				"@hmziq/section-head",
 				"@hmziq/site-blocks-shared",
+				"@hmziq/starwind-button",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -44,7 +44,6 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/cta-panel",
 				"@hmziq/icon-tile",
 				"@hmziq/marker",
@@ -52,6 +51,7 @@
 				"@hmziq/prose",
 				"@hmziq/rich-blocks",
 				"@hmziq/site-page",
+				"@hmziq/starwind-button",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -335,7 +335,8 @@
 			"title": "brand-icon",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
 				"@hmziq/utils"
@@ -396,8 +397,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"@hmziq/brand-icon",
 				"@hmziq/mark",
-				"@hmziq/social-icon",
 				"@hmziq/starwind-button",
 				"@hmziq/themed-image",
 				"@hmziq/utils"
@@ -537,6 +538,27 @@
 			]
 		},
 		{
+			"name": "chip",
+			"type": "registry:file",
+			"title": "chip",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"@hmziq/marker",
+				"@hmziq/tag",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/chip.astro",
+					"target": "src/components/brand/components/chip.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "code-block",
 			"type": "registry:file",
 			"title": "code-block",
@@ -547,6 +569,7 @@
 			],
 			"registryDependencies": [
 				"@hmziq/copy-button",
+				"@hmziq/tab-strip",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -623,9 +646,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/command",
-				"@hmziq/copy-button",
-				"@hmziq/utils"
+				"@hmziq/copy-row"
 			],
 			"files": [
 				{
@@ -644,9 +665,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/command",
-				"@hmziq/copy-button",
-				"@hmziq/utils"
+				"@hmziq/copy-row"
 			],
 			"files": [
 				{
@@ -770,21 +789,12 @@
 			"type": "registry:file",
 			"title": "components",
 			"description": "Files from \"components\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/announcement"
-			],
+			"dependencies": [],
+			"registryDependencies": [],
 			"files": [
 				{
 					"path": "src/components/code-id.ts",
 					"target": "src/components/brand/components/code-id.ts",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/nav-bar-announcement.astro",
-					"target": "src/components/brand/components/nav-bar-announcement.astro",
 					"type": "registry:file"
 				}
 			]
@@ -825,7 +835,6 @@
 				"@hmziq/channel-card",
 				"@hmziq/content-blocks-shared",
 				"@hmziq/marker",
-				"@hmziq/social-icon",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -898,11 +907,11 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
+				"@hmziq/brand-icon",
 				"@hmziq/channel-card",
 				"@hmziq/prose",
 				"@hmziq/site-page",
-				"@hmziq/social-icon",
+				"@hmziq/starwind-button",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -984,6 +993,27 @@
 				{
 					"path": "src/components/copy-icons.astro",
 					"target": "src/components/brand/components/copy-icons.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "copy-row",
+			"type": "registry:file",
+			"title": "copy-row",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"@hmziq/command",
+				"@hmziq/copy-button",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/copy-row.astro",
+					"target": "src/components/brand/components/copy-row.astro",
 					"type": "registry:file"
 				}
 			]
@@ -1112,13 +1142,12 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
+				"@hmziq/brand-icon",
 				"@hmziq/container",
 				"@hmziq/content-blocks-shared",
 				"@hmziq/marker",
 				"@hmziq/picture-grid",
 				"@hmziq/release-timeline",
-				"@hmziq/social-icon",
 				"@hmziq/starwind-button",
 				"@hmziq/tag",
 				"@hmziq/utils"
@@ -1223,6 +1252,7 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
+				"@hmziq/brand-icon",
 				"@hmziq/container",
 				"@hmziq/copy-button",
 				"@hmziq/docs-pager",
@@ -1235,7 +1265,6 @@
 				"@hmziq/reading-shell",
 				"@hmziq/site-footer",
 				"@hmziq/site-layout",
-				"@hmziq/social-icon",
 				"@hmziq/tag",
 				"@hmziq/theme-toggle",
 				"@hmziq/utils",
@@ -1312,6 +1341,7 @@
 				"@hmziq/post-contents",
 				"@hmziq/prose",
 				"@hmziq/rail",
+				"@hmziq/reading-shell",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -1459,7 +1489,6 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/list-row",
 				"@hmziq/page-intro",
 				"@hmziq/segmented",
@@ -1573,15 +1602,16 @@
 			],
 			"registryDependencies": [
 				"@hmziq/brand-icon",
-				"@hmziq/button-link",
 				"@hmziq/cta-panel",
 				"@hmziq/empty-note",
 				"@hmziq/question",
 				"@hmziq/questions",
 				"@hmziq/rail",
+				"@hmziq/reading-shell",
 				"@hmziq/rich-blocks",
 				"@hmziq/search-box",
 				"@hmziq/section",
+				"@hmziq/starwind-button",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -1831,7 +1861,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/social-icon",
+				"@hmziq/brand-icon",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -1963,8 +1993,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/command-box",
 				"@hmziq/container",
+				"@hmziq/copy-row",
 				"@hmziq/fit-wordmark",
 				"@hmziq/footer-brand",
 				"@hmziq/footer-columns",
@@ -2187,10 +2217,10 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/checks",
-				"@hmziq/command-bar",
-				"@hmziq/segmented",
+				"@hmziq/copy-row",
+				"@hmziq/starwind-button",
+				"@hmziq/tab-strip",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -2211,10 +2241,10 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/code-block",
 				"@hmziq/install-block",
 				"@hmziq/page-intro",
+				"@hmziq/starwind-button",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -2284,6 +2314,7 @@
 				"@hmziq/channel-card",
 				"@hmziq/check-list",
 				"@hmziq/checks",
+				"@hmziq/chip",
 				"@hmziq/code-block",
 				"@hmziq/code-lines",
 				"@hmziq/command",
@@ -2303,6 +2334,7 @@
 				"@hmziq/container",
 				"@hmziq/content-blocks-shared",
 				"@hmziq/copy-button",
+				"@hmziq/copy-row",
 				"@hmziq/corner-rings",
 				"@hmziq/crypto-donate",
 				"@hmziq/cta-panel",
@@ -2365,12 +2397,7 @@
 				"@hmziq/line-tabs",
 				"@hmziq/link-bar",
 				"@hmziq/list-row",
-				"@hmziq/live-activity",
 				"@hmziq/live-bento-card",
-				"@hmziq/live-demo",
-				"@hmziq/live-notification",
-				"@hmziq/live-pages",
-				"@hmziq/live-widget",
 				"@hmziq/locale-switcher",
 				"@hmziq/localized-head",
 				"@hmziq/magazine-index",
@@ -2410,6 +2437,7 @@
 				"@hmziq/pricing-compare",
 				"@hmziq/pricing-page",
 				"@hmziq/product-hero",
+				"@hmziq/product-visuals",
 				"@hmziq/product-window",
 				"@hmziq/project-card",
 				"@hmziq/project-detail",
@@ -2494,6 +2522,7 @@
 				"@hmziq/summary-box",
 				"@hmziq/surface-bento",
 				"@hmziq/surface-tile",
+				"@hmziq/tab-strip",
 				"@hmziq/tag",
 				"@hmziq/terminal-body",
 				"@hmziq/terminal-line",
@@ -2574,14 +2603,15 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/cta-panel",
 				"@hmziq/legal-section",
 				"@hmziq/page-intro",
 				"@hmziq/post-contents",
 				"@hmziq/prose",
+				"@hmziq/reading-shell",
 				"@hmziq/rich-blocks",
 				"@hmziq/section",
+				"@hmziq/starwind-button",
 				"@hmziq/summary-box",
 				"@hmziq/utils"
 			],
@@ -2662,6 +2692,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"@hmziq/tab-strip",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -2681,8 +2712,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/copy-button",
-				"@hmziq/utils"
+				"@hmziq/copy-row"
 			],
 			"files": [
 				{
@@ -2712,25 +2742,6 @@
 			]
 		},
 		{
-			"name": "live-activity",
-			"type": "registry:file",
-			"title": "live-activity",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/live-widget"
-			],
-			"files": [
-				{
-					"path": "src/components/live-activity.astro",
-					"target": "src/components/brand/components/live-activity.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "live-bento-card",
 			"type": "registry:file",
 			"title": "live-bento-card",
@@ -2748,110 +2759,6 @@
 				{
 					"path": "src/components/live-bento-card.astro",
 					"target": "src/components/brand/components/live-bento-card.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "live-demo",
-			"type": "registry:file",
-			"title": "live-demo",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/live-activity",
-				"@hmziq/live-notification",
-				"@hmziq/live-widget"
-			],
-			"files": [
-				{
-					"path": "src/blocks/live/live-demo.astro",
-					"target": "src/components/brand/blocks/live/live-demo.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "live-notification",
-			"type": "registry:file",
-			"title": "live-notification",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/live-widget"
-			],
-			"files": [
-				{
-					"path": "src/components/live-notification.astro",
-					"target": "src/components/brand/components/live-notification.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "live-pages",
-			"type": "registry:file",
-			"title": "live-pages",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/code-block",
-				"@hmziq/container",
-				"@hmziq/live-activity",
-				"@hmziq/live-bento-card",
-				"@hmziq/live-notification",
-				"@hmziq/live-widget",
-				"@hmziq/utils",
-				"@hmziq/wordmark"
-			],
-			"files": [
-				{
-					"path": "src/blocks/live/live-bento-tile.astro",
-					"target": "src/components/brand/blocks/live/live-bento-tile.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/blocks/live/live-pages.astro",
-					"target": "src/components/brand/blocks/live/live-pages.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "live-widget",
-			"type": "registry:file",
-			"title": "live-widget",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/glass",
-				"@hmziq/shader-material",
-				"@hmziq/starwind-button",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/live/live-number.astro",
-					"target": "src/components/brand/blocks/live/live-number.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/blocks/live/live-runtime.astro",
-					"target": "src/components/brand/blocks/live/live-runtime.astro",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/components/live-widget.astro",
-					"target": "src/components/brand/components/live-widget.astro",
 					"type": "registry:file"
 				}
 			]
@@ -3122,7 +3029,6 @@
 			"registryDependencies": [
 				"@hmziq/announcement",
 				"@hmziq/brand-icon",
-				"@hmziq/button-link",
 				"@hmziq/container",
 				"@hmziq/glass",
 				"@hmziq/starwind-button",
@@ -3157,9 +3063,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/newsletter-form",
 				"@hmziq/section-block",
+				"@hmziq/starwind-button",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -3498,7 +3404,6 @@
 			],
 			"registryDependencies": [
 				"@hmziq/back-link",
-				"@hmziq/button-link",
 				"@hmziq/byline",
 				"@hmziq/code-block",
 				"@hmziq/cta-panel",
@@ -3510,8 +3415,10 @@
 				"@hmziq/post-list",
 				"@hmziq/prose",
 				"@hmziq/pull-quote",
+				"@hmziq/reading-shell",
 				"@hmziq/section",
 				"@hmziq/share-bar",
+				"@hmziq/starwind-button",
 				"@hmziq/summary-box",
 				"@hmziq/utils"
 			],
@@ -3647,11 +3554,11 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/check-list",
 				"@hmziq/corner-rings",
 				"@hmziq/line-art",
 				"@hmziq/site-blocks-shared",
+				"@hmziq/starwind-button",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -3673,11 +3580,11 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/section-head",
-				"@hmziq/segmented",
 				"@hmziq/site-blocks-shared",
+				"@hmziq/starwind-button",
 				"@hmziq/starwind-switch",
+				"@hmziq/tab-strip",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -3703,8 +3610,8 @@
 				"@hmziq/hero-shell",
 				"@hmziq/pricing-card",
 				"@hmziq/pricing-compare",
-				"@hmziq/segmented",
 				"@hmziq/site-blocks-shared",
+				"@hmziq/tab-strip",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -3726,7 +3633,7 @@
 			],
 			"registryDependencies": [
 				"@hmziq/accent-title",
-				"@hmziq/command-box",
+				"@hmziq/copy-row",
 				"@hmziq/hero-shell",
 				"@hmziq/utils"
 			],
@@ -3734,6 +3641,25 @@
 				{
 					"path": "src/blocks/sections/product-hero.astro",
 					"target": "src/components/brand/blocks/sections/product-hero.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "product-visuals",
+			"type": "registry:file",
+			"title": "product-visuals",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/blocks/showcase/trend-chart.astro",
+					"target": "src/components/brand/blocks/showcase/trend-chart.astro",
 					"type": "registry:file"
 				}
 			]
@@ -3769,8 +3695,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/button-link",
 				"@hmziq/mark",
+				"@hmziq/starwind-button",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -3793,12 +3719,12 @@
 			],
 			"registryDependencies": [
 				"@hmziq/back-link",
-				"@hmziq/button-link",
 				"@hmziq/code-block",
 				"@hmziq/list-row",
 				"@hmziq/mark",
 				"@hmziq/page-intro",
 				"@hmziq/prose",
+				"@hmziq/starwind-button",
 				"@hmziq/tag",
 				"@hmziq/terminal-body",
 				"@hmziq/terminal-line",
@@ -3915,8 +3841,8 @@
 			],
 			"registryDependencies": [
 				"@hmziq/brand-icon",
-				"@hmziq/button-link",
 				"@hmziq/icon-tile",
+				"@hmziq/starwind-button",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -4126,7 +4052,6 @@
 			],
 			"registryDependencies": [
 				"@hmziq/big-numbers",
-				"@hmziq/button-link",
 				"@hmziq/container",
 				"@hmziq/content-blocks-shared",
 				"@hmziq/drag-window",
@@ -4135,6 +4060,7 @@
 				"@hmziq/release-filters",
 				"@hmziq/release-head",
 				"@hmziq/release-notes",
+				"@hmziq/starwind-button",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -4155,7 +4081,7 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/content-blocks-shared",
+				"@hmziq/chip",
 				"@hmziq/search-box",
 				"@hmziq/topic-chips",
 				"@hmziq/utils"
@@ -4178,7 +4104,7 @@
 			],
 			"registryDependencies": [
 				"@hmziq/content-blocks-shared",
-				"@hmziq/kind-tag",
+				"@hmziq/tag",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -4222,7 +4148,8 @@
 			],
 			"registryDependencies": [
 				"@hmziq/content-blocks-shared",
-				"@hmziq/kind-tag",
+				"@hmziq/tab-strip",
+				"@hmziq/tag",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -4285,7 +4212,6 @@
 			],
 			"registryDependencies": [
 				"@hmziq/big-numbers",
-				"@hmziq/button-link",
 				"@hmziq/content-blocks-shared",
 				"@hmziq/page-intro",
 				"@hmziq/past-releases",
@@ -4293,6 +4219,7 @@
 				"@hmziq/release-picture",
 				"@hmziq/release-timeline",
 				"@hmziq/section",
+				"@hmziq/starwind-button",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -4587,7 +4514,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/utils"
+				"@hmziq/tab-strip"
 			],
 			"files": [
 				{
@@ -4650,9 +4577,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"@hmziq/brand-icon",
 				"@hmziq/copy-button",
-				"@hmziq/link-bar",
-				"@hmziq/social-icon",
+				"@hmziq/copy-row",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -4808,12 +4735,10 @@
 			"title": "social-icon",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/astro@^1.48.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/brand-icon",
-				"@hmziq/utils"
+				"@hmziq/brand-icon"
 			],
 			"files": [
 				{
@@ -4976,7 +4901,9 @@
 			"dependencies": [
 				"tailwind-variants@^3.3.1"
 			],
-			"registryDependencies": [],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
 			"files": [
 				{
 					"path": "src/starwind/badge/Badge.astro",
@@ -5224,6 +5151,7 @@
 			"title": "starwind-dropdown",
 			"description": "Starwind UI's dropdown, vendored with the brand's changes (packages/brand-astro/README.md).",
 			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/astro@^1.48.0",
 				"@starwind-ui/astro@^1.2.1",
 				"tailwind-variants@^3.3.1"
@@ -5337,6 +5265,8 @@
 				"tailwind-variants@^3.3.1"
 			],
 			"registryDependencies": [
+				"@hmziq/starwind-input",
+				"@hmziq/starwind-label",
 				"@hmziq/starwind-separator"
 			],
 			"files": [
@@ -5426,7 +5356,9 @@
 				"@starwind-ui/astro@^1.2.1",
 				"tailwind-variants@^3.3.1"
 			],
-			"registryDependencies": [],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
 			"files": [
 				{
 					"path": "src/starwind/input/Input.astro",
@@ -5910,6 +5842,7 @@
 			"title": "starwind-slider",
 			"description": "Starwind UI's slider, vendored with the brand's changes (packages/brand-astro/README.md).",
 			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
 				"@starwind-ui/astro@^1.2.1",
 				"tailwind-variants@^3.3.1"
 			],
@@ -6367,6 +6300,26 @@
 			]
 		},
 		{
+			"name": "tab-strip",
+			"type": "registry:file",
+			"title": "tab-strip",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"@hmziq/tag",
+				"@hmziq/utils"
+			],
+			"files": [
+				{
+					"path": "src/components/tab-strip.astro",
+					"target": "src/components/brand/components/tab-strip.astro",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
 			"name": "tag",
 			"type": "registry:file",
 			"title": "tag",
@@ -6595,7 +6548,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/marker",
+				"@hmziq/chip",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -6653,9 +6606,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/segmented",
 				"@hmziq/starwind-button",
 				"@hmziq/starwind-switch",
+				"@hmziq/tab-strip",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -6728,8 +6681,8 @@
 				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
-				"@hmziq/command-box",
 				"@hmziq/container",
+				"@hmziq/copy-row",
 				"@hmziq/footer-brand",
 				"@hmziq/footer-columns",
 				"@hmziq/footer-shell",

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { untrack } from "svelte";
 	import { Dialog } from "bits-ui";
+	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { CommandPaletteItem } from "@hmziqrs/brand-core/data";
 	import type { SearchModalProps } from "@hmziqrs/brand-core/props";
@@ -14,6 +15,7 @@
 	import Glass from "./glass.svelte";
 
 	const formId = $props.id();
+	let anchor: HTMLElement | undefined;
 
 	let {
 		open = $bindable(false),
@@ -90,7 +92,7 @@
 
 	function onWindowKey(event: KeyboardEvent): void {
 		if (!hotkey || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
-		event.preventDefault();
+		if (!claimHotkey(event, anchor)) return;
 		open = !open;
 	}
 
@@ -114,6 +116,7 @@
 </script>
 
 <svelte:window onkeydown={onWindowKey} />
+<span bind:this={anchor} aria-hidden="true" class="block size-0" data-hotkey-anchor></span>
 
 <Dialog.Root bind:open>
 	<Dialog.Portal>
@@ -122,7 +125,7 @@
 			class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
 		>
 			<Dialog.Title class="sr-only">{t.resultsLabel}</Dialog.Title>
-			<Glass data-slot="search-modal" variant="smoke" class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)} {...rest}>
+			<Glass data-slot="search-modal" variant="smoke" class={cn("relative flex flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay", className)} {...rest}>
 				<div role="presentation" data-search-root onkeydown={onSearchKey}>
 					<label for={`${uid}-input`} class="sr-only">{t.resultsLabel}</label>
 					<div class="flex h-14 items-center gap-3 px-6">

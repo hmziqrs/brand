@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Switch as SwitchPrimitive } from "bits-ui";
 	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
+	import { brandkit_kit_switch_label } from "$paraglide/messages/brandkit_kit_switch_label.js";
 
 	let {
 		ref = $bindable(null),
@@ -23,6 +24,7 @@
 		className
 	)}
 	{...restProps}
+	aria-label={restProps["aria-label"] ?? brandkit_kit_switch_label()}
 >
 	<SwitchPrimitive.Thumb
 		data-slot="switch-thumb"

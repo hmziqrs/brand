@@ -1,5 +1,6 @@
 import { getContext, setContext } from "svelte";
 import { IsMobile } from "$brand/hooks/is-mobile.svelte.js";
+import { claimHotkey, isEditableTarget } from "@hmziqrs/brand-core/interactive";
 import { SIDEBAR_KEYBOARD_SHORTCUT } from "./constants.js";
 
 type Getter<T> = () => T;
@@ -28,11 +29,11 @@ class SidebarState {
     return this.#isMobile.current;
   }
 
-  handleShortcutKeydown = (e: KeyboardEvent) => {
-    if (e.key === SIDEBAR_KEYBOARD_SHORTCUT && (e.metaKey || e.ctrlKey)) {
-      e.preventDefault();
-      this.toggle();
-    }
+  handleShortcutKeydown = (e: KeyboardEvent, el: Element | null | undefined) => {
+    if (e.key !== SIDEBAR_KEYBOARD_SHORTCUT || !(e.metaKey || e.ctrlKey)) return;
+    if (isEditableTarget(e.target)) return;
+    if (!claimHotkey(e, el)) return;
+    this.toggle();
   };
 
   setOpenMobile = (value: boolean) => {

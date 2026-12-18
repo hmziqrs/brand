@@ -7,7 +7,7 @@ import Site from '../../layouts/Site.astro';
 import CommitmentCards from '#brand/blocks/sections/commitment-cards.astro';
 import Container from '#brand/blocks/site/container.astro';
 import { ArrowUpRight } from '@lucide/astro';
-import ButtonLink from '#brand/blocks/site/button-link.astro';
+import { Button } from '#brand/starwind/button/index.ts';
 import { links } from '../../lib/links';
 
 type Step = { title: string; todo: string; links?: { label: string; href: string }[] };
@@ -111,10 +111,10 @@ const parts = [
                 {step.links ? (
                   <div class="flex flex-wrap gap-2 pt-6">
                     {step.links.map((link) => (
-                      <ButtonLink href={link.href} size="sm" variant="outline" target="_blank" rel="noopener noreferrer">
+                      <Button href={link.href} size="sm" variant="outline" target="_blank" rel="noopener noreferrer">
                         {link.label}
                         <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
-                      </ButtonLink>
+                      </Button>
                     ))}
                   </div>
                 ) : (

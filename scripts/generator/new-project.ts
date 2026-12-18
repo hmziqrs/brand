@@ -380,15 +380,7 @@ function ensureStatic(pkgPath: string): void {
       insertions.push([/(^\s*output:\s*"static",\n)/m, '$1  trailingSlash: "always",\n']);
     if (!/^\s*i18n:/m.test(config)) insertions.push([/(^\s*trailingSlash:\s*"always",\n)/m, `$1  i18n: ${i18n},\n`]);
     rewriteIf(configPath, insertions);
-    remove(
-      "src/pages/app",
-      "src/pages/kit",
-      "src/pages/live",
-      "src/actions",
-      "src/components/app",
-      "src/components/kit",
-      "src/lib/app",
-    );
+    remove("src/pages/app", "src/pages/kit", "src/actions", "src/components/app", "src/components/kit", "src/lib/app");
   } else {
     delete pkg.dependencies?.["@sveltejs/adapter-bun"];
     delete pkg.devDependencies?.["@sveltejs/adapter-bun"];
@@ -403,15 +395,9 @@ function ensureStatic(pkgPath: string): void {
     const viteConfig = readFileSync(vitePath, "utf8");
     const fixes: [RegExp, string][] = [];
     if (!/fallback:\s*["']404\.html["']/.test(viteConfig))
-      fixes.push([
-        /adapter: adapter\(\)/,
-        'adapter: adapter({ fallback: "404.html" }),\n\t\t\tpaths: { relative: false }',
-      ]);
-    else if (!/paths:\s*\{\s*relative:\s*false\s*\}/.test(viteConfig))
-      fixes.push([
-        /adapter: adapter\(\{[^}]*\}\)/,
-        'adapter: adapter({ fallback: "404.html" }),\n\t\t\tpaths: { relative: false }',
-      ]);
+      fixes.push([/adapter: adapter\(\)/, 'adapter: adapter({ fallback: "404.html" })']);
+    if (!/paths:\s*\{\s*relative:\s*false\s*\}/.test(viteConfig))
+      fixes.push([/(adapter: adapter\(\{[^}]*\}\))/, "$1,\n\t\t\tpaths: { relative: false }"]);
     if (!/prerender:\s*\{/.test(viteConfig))
       fixes.push([
         /(paths:\s*\{\s*relative:\s*false\s*\})/,
@@ -421,7 +407,6 @@ function ensureStatic(pkgPath: string): void {
     remove(
       "src/routes/app",
       "src/routes/kit",
-      "src/routes/live",
       "src/lib/app",
       "src/lib/auth-form.svelte.ts",
       "src/lib/auth-frame.svelte",

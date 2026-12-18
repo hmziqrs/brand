@@ -116,7 +116,7 @@
 
 		<section class="flex flex-col gap-6">
 			<h2 class="text-xl font-medium">Rules every piece follows</h2>
-			<ul class="grid gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+			<ul class="grid grid-cols-1 gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
 				{#each rules as [title, body] (title)}
 					<li class="flex flex-col gap-2 border-t pt-4"><span class="flex items-center gap-2 font-medium"><Marker filled class="text-brand-ink" />{title}</span><span class="text-sm text-muted-foreground">{body}</span></li>
 				{/each}
@@ -125,14 +125,14 @@
 
 		{#each groups as group, i (i)}
 			<section class="flex flex-col gap-6 border-t pt-12" aria-labelledby={`group-${group.title}`}>
-				<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-end">
+				<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-end">
 					<div class="flex flex-col gap-2">
 						<h2 id={`group-${group.title}`} class="text-section font-medium">{group.title} <span class="text-muted-foreground tabular-nums">{group.items.length}</span></h2>
 						<p class="text-muted-foreground">{group.line}</p>
 					</div>
 					<div class="min-w-0">{@render sample(group.title)}</div>
 				</div>
-				<ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+				<ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
 					{#each group.items as item (item.id + item.name)}
 						<li>
 							<a href={href(item.id)} target="_top" class="group flex h-full flex-col gap-1 rounded-control p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">

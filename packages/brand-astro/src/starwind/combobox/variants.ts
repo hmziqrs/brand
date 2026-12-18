@@ -23,12 +23,12 @@ export const comboboxContent = tv({
   variants: {
     size: {
       sm: "text-sm [&_[data-slot=combobox-group-label]]:text-xs",
-      md: "text-base [&_[data-slot=combobox-group-label]]:text-sm",
+      default: "text-base [&_[data-slot=combobox-group-label]]:text-sm",
       lg: "text-lg [&_[data-slot=combobox-group-label]]:text-base",
     },
   },
   defaultVariants: {
-    size: "md",
+    size: "default",
   },
 });
 
@@ -48,25 +48,25 @@ export const comboboxInput = tv({
   base: [
     "placeholder:text-muted-foreground text-foreground flex h-full min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent py-1 pe-1 ps-3 shadow-none outline-none ring-0",
     "focus-visible:ring-0 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
-    "data-error-visible:text-error data-error-visible:ring-0",
+    "aria-invalid:text-error aria-invalid:ring-0",
   ],
 });
 
 export const comboboxInputGroup = tv({
   base: [
     "w-auto transition-[color,box-shadow] focus-within:border-outline focus-within:ring-outline/50 focus-within:transition-none focus-within:ring-3",
-    "has-[[data-slot=combobox-input][data-error-visible]]:border-error has-[[data-slot=combobox-input][data-error-visible]]:ring-error/40",
+    "has-[[data-slot=combobox-input][aria-invalid=true]]:border-error has-[[data-slot=combobox-input][aria-invalid=true]]:ring-error/40",
     "[&>[data-align=inline-end]:has(>div>button)]:-me-1",
   ],
   variants: {
     size: {
-      sm: "h-9 text-sm [&_[data-slot=combobox-input]]:text-sm",
-      md: "h-11 text-base [&_[data-slot=combobox-input]]:text-base",
-      lg: "h-12 text-lg [&_[data-slot=combobox-input]]:text-lg",
+      sm: "h-8 text-sm [&_[data-slot=combobox-input]]:text-sm",
+      default: "h-9 text-base [&_[data-slot=combobox-input]]:text-base",
+      lg: "h-10 text-lg [&_[data-slot=combobox-input]]:text-lg",
     },
   },
   defaultVariants: {
-    size: "md",
+    size: "default",
   },
 });
 
@@ -115,14 +115,9 @@ export const comboboxSeparator = tv({
 });
 
 export const comboboxTrigger = tv({
-  base: [
-    "text-muted-foreground transition-[color,box-shadow] outline-none",
-    "focus-visible:ring-outline/50 focus-visible:transition-none focus-visible:ring-2",
-    "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
-    "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-  ],
+  base: "",
 });
 
 export const comboboxValue = tv({
-  base: "text-muted-foreground text-sm",
+  base: "truncate",
 });

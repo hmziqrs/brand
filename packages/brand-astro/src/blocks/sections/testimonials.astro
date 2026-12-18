@@ -60,7 +60,7 @@ const shown = variant === "featured" ? items.slice(1) : items;
         ))}
       </ul>
     ) : (
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((item) => (
           <li>
             <article class="flex h-full min-w-0 flex-col gap-4 rounded-card p-6 ring-1 ring-foreground/10">

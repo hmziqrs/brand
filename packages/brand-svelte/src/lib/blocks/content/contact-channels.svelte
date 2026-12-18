@@ -4,7 +4,6 @@
 	import ChannelCard from "$brand/components/channel-card.svelte";
 	import Marker from "$brand/components/marker.svelte";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
-	import SocialIcon from "$brand/components/social-icon.svelte";
 	import type { Channel } from "./types.js";
 	import type { ContactChannelsProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -36,12 +35,12 @@
 
 <div data-slot="contact-channels" data-variant={variant} class={className} {...rest}>
 	{#if variant === "cards"}
-		<ul class={cn("grid gap-4 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3", cols === 4 && "lg:grid-cols-4")}>
+		<ul class={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3", cols === 4 && "lg:grid-cols-4")}>
 			{#each view as { Icon, ...c }, i (i)}
 				<li class="flex min-w-0">
 					<ChannelCard href={c.href} label={c.name} value={c.handle} summary={c.summary} primary={c.oxide} copy={Boolean(c.copyText)} copyText={c.copyText} {labels} class="w-full">
 						{#snippet icon()}
-							{#if c.logo}<BrandIcon icon={c.logo} class="size-5" />{:else if Icon}<Icon class="lucide size-5" />{:else if c.platform}<SocialIcon platform={c.platform} />{/if}
+							{#if c.logo}<BrandIcon icon={c.logo} class="size-5" />{:else if Icon}<Icon class="lucide size-5" />{:else if c.platform}<BrandIcon platform={c.platform} />{/if}
 						{/snippet}
 					</ChannelCard>
 				</li>
@@ -53,7 +52,7 @@
 				<li class="col-span-3 grid grid-cols-subgrid">
 					<ChannelCard variant="row" href={c.href} label={c.name} value={c.handle} summary={c.summary} {labels}>
 						{#snippet icon()}
-							{#if c.logo}<BrandIcon icon={c.logo} class="size-4" />{:else if Icon}<Icon class="lucide size-4" />{:else if c.platform}<SocialIcon platform={c.platform} />{/if}
+							{#if c.logo}<BrandIcon icon={c.logo} class="size-4" />{:else if Icon}<Icon class="lucide size-4" />{:else if c.platform}<BrandIcon platform={c.platform} />{/if}
 						{/snippet}
 					</ChannelCard>
 				</li>

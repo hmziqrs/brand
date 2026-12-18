@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn, styleText } from "#brand/brand-utils.ts";
+import Marker from "#brand/components/marker.astro";
+import Tag from "#brand/components/tag.astro";
+import { chip } from "@hmziqrs/brand-core/recipes";
+import type { ChipProps } from "@hmziqrs/brand-core/props";
+
+interface Props extends ChipProps, Omit<HTMLAttributes<"button">, keyof ChipProps | "class"> {
+  class?: string;
+}
+
+const { pressed, href, tone, count, class: className, ...rest } = Astro.props;
+const cls = cn(chip, className);
+---
+
+{
+  href ? (
+    <a data-slot="chip" {...rest} href={href} class={cls}>
+      {tone && <Marker class="size-1.75 border-[1.5px]" style={styleText({ color: `var(--${tone})` })} />}
+      <slot />
+      {count !== undefined && <Tag>{count}</Tag>}
+    </a>
+  ) : (
+    <button
+      type="button"
+      data-slot="chip"
+      aria-pressed={pressed === undefined ? undefined : pressed ? "true" : "false"}
+      {...rest}
+      class={cls}
+    >
+      {tone && <Marker class="size-1.75 border-[1.5px]" style={styleText({ color: `var(--${tone})` })} />}
+      <slot />
+      {count !== undefined && <Tag>{count}</Tag>}
+    </button>
+  )
+}

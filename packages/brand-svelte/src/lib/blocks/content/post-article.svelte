@@ -6,7 +6,7 @@
 	import Section from "$brand/blocks/site/section.svelte";
 	import SummaryBox from "$brand/blocks/site/summary-box.svelte";
 	import BackLink from "$brand/blocks/site/back-link.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import NewsletterBand from "$brand/blocks/sections/newsletter-band.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import Marker from "$brand/components/marker.svelte";
@@ -21,6 +21,7 @@
 	import PullQuote from "./pull-quote.svelte";
 	import ShareBar from "./share-bar.svelte";
 	import CtaPanel from "./cta-panel.svelte";
+	import ReadingShell from "./reading-shell.svelte";
 	import type { PostArticleProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
@@ -82,10 +83,14 @@
 	const legacy = $derived(!children && (Boolean(intro) || Boolean(tldr) || sections.length > 0));
 	const para = "text-base text-foreground";
 	const shareProps = $derived(typeof share === "object" ? share : {});
+	const railCols = $derived(aside ? "lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)] lg:gap-x-12" : "lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16");
 </script>
 
 <article {...rest} data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
 	<div data-post-stage>
+		{#snippet endRail()}
+			<aside data-post-aside class="flex flex-col gap-8">{@render aside?.()}</aside>
+		{/snippet}
 		<PostHeader
 			width={header.width ?? "wide"}
 			align={header.align ?? "rail"}
@@ -107,20 +112,21 @@
 		/>
 
 		<Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
-			<div class={aside ? recipes.railAside : recipes.rail}>
-				{#if items.length > 0 || rail}
-					<aside data-post-rail class="hidden flex-col gap-12 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
+			<ReadingShell railAt="lg" measure={false} class={cn("pt-0 pb-0", railCols)} style="--docs-top: calc(var(--nav-h,0px) + var(--post-pin,0px) + 2rem)" end={aside ? endRail : undefined}>
+				{#snippet start()}
+					<aside data-post-rail class="flex flex-col gap-12">
 						{#if items.length > 0}<PostContents {items} variant="rail" class="lg:static" />{/if}
 						{@render rail?.()}
 					</aside>
-				{/if}
-				<div class="min-w-0 lg:col-start-2">
+				{/snippet}
+				{#snippet leading()}
 					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-12 lg:hidden" />{/if}
 					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article'] [data-slot='prose']" class="lg:hidden" />{/if}
 					{@render before?.()}
-					{#if children}
-						<Prose size="post" copy class={recipes.measure}>{@render children?.()}</Prose>
-					{/if}
+				{/snippet}
+				{#if children}
+					<Prose size="post" copy class={recipes.measure}>{@render children?.()}</Prose>
+				{/if}
 					{#if legacy}
 						<div class={recipes.measure}>
 							{#if intro}<p class={para}>{intro}</p>{/if}
@@ -158,28 +164,22 @@
 							{/each}
 						</div>
 					{/if}
-					{@render after?.()}
-					<div class={recipes.measure}>
-						{#if share}<ShareBar {url} title={post.title} class="mt-16" {...shareProps} />{/if}
-						{#if author}<Byline {author} class="mt-12 border-t border-border pt-8" />{/if}
-						{#if back}<BackLink href={back.href} label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
-						{#if cta}
-							{@const panel = cta}
-							<CtaPanel title={panel.title} line={panel.line} class="mt-16">
-								{#snippet actions()}
-									{#if panel.href && panel.label}<ButtonLink href={panel.href} size="lg">{panel.label}</ButtonLink>{/if}
-								{/snippet}
-							</CtaPanel>
-						{/if}
-						{#if prev || next}<DocsPager {prev} {next} labels={pagerLabels} class="mt-16" />{/if}
-					</div>
+				{@render after?.()}
+				<div class={recipes.measure}>
+					{#if share}<ShareBar {url} title={post.title} class="mt-16" {...shareProps} />{/if}
+					{#if author}<Byline {author} class="mt-12 border-t border-border pt-8" />{/if}
+					{#if back}<BackLink href={back.href} label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
+					{#if cta}
+						{@const panel = cta}
+						<CtaPanel title={panel.title} line={panel.line} class="mt-16">
+							{#snippet actions()}
+								{#if panel.href && panel.label}<Button href={panel.href} size="lg">{panel.label}</Button>{/if}
+							{/snippet}
+						</CtaPanel>
+					{/if}
+					{#if prev || next}<DocsPager {prev} {next} labels={pagerLabels} class="mt-16" />{/if}
 				</div>
-				{#if aside}
-					<aside data-post-aside class="hidden flex-col gap-8 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
-						{@render aside()}
-					</aside>
-				{/if}
-			</div>
+			</ReadingShell>
 		</Section>
 	</div>
 

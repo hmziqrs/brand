@@ -133,7 +133,7 @@ const catalog = JSON.stringify({
 
 {
   variant === "panel" && (
-    <section {...rest} {...dataLabels} data-slot="crypto-donate" data-variant="panel" data-coin={selected.id} data-chain={route.chain.id} class={cn("grid min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10 md:grid-cols-[minmax(0,1fr)_21rem]", className)}>
+    <section {...rest} {...dataLabels} data-slot="crypto-donate" data-variant="panel" data-coin={selected.id} data-chain={route.chain.id} class={cn("grid grid-cols-1 min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10 md:grid-cols-[minmax(0,1fr)_21rem]", className)}>
       <div class="flex min-w-0 flex-col gap-8 p-6 sm:p-8">
         <div>
           <h3 class="text-section font-medium">{titleText}</h3>
@@ -254,7 +254,7 @@ const catalog = JSON.stringify({
                 <ChevronDown class={cn("lucide size-4 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-180 text-brand-ink")} />
               </button>
               {open && (
-                <div data-donate-detail class="grid gap-6 px-1 pt-2 pb-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:ps-16">
+                <div data-donate-detail class="grid grid-cols-1 gap-6 px-1 pt-2 pb-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:ps-16">
                   <DonateQr value={route.uri} icon={selected.icon} label={label} class="w-44 sm:w-full" />
                   <div class="flex min-w-0 flex-col gap-6">
                     <DonateChains labels={chainLabels} coin={selected} route={route} />
@@ -285,7 +285,7 @@ const catalog = JSON.stringify({
   variant !== "panel" && variant !== "compact" && variant !== "rows" && (
     <section {...rest} {...dataLabels} data-slot="crypto-donate" data-variant="band" data-coin={selected.id} data-chain={route.chain.id} class={cn("band-brand relative isolate overflow-hidden", className)}>
       <DonateRings seed={seed} color="var(--on-brand)" class="-z-10 w-[42rem] max-w-full opacity-50" />
-      <div class={cn("mx-auto grid w-full gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16", container.wide)}>
+      <div class={cn("mx-auto grid grid-cols-1 w-full gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16", container.wide)}>
         <div class="flex min-w-0 flex-col gap-8">
           <div>
               <h3 class="text-title font-medium">{titleText}</h3>
@@ -303,7 +303,7 @@ const catalog = JSON.stringify({
           )}
         </div>
         <div class="flex min-w-0 flex-col gap-6 self-start rounded-card bg-background p-6 ring-1 ring-border sm:p-8 lg:mt-16">
-          <div class="grid gap-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
             <DonateQr value={route.uri} icon={selected.icon} label={label} paper="var(--brand)" class="w-44 sm:w-full" />
             <div class="flex min-w-0 flex-col gap-6">
               <p class="flex items-center gap-2 text-sm font-medium" data-donate-title><BrandIcon icon={selected.icon} /><DonateText text={`${selected.ticker} · ${route.chain.name}`} data-donate-value="pair" /></p>

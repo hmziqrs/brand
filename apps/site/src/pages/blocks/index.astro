@@ -1,0 +1,49 @@
+---
+import { Chip, Container } from "@hmziqrs/brand-astro";
+import { chipGroup } from "@hmziqrs/brand-core/recipes";
+import PageHero from "../../components/page/page-hero.astro";
+import BlockGroup from "../../components/blocks/block-group.astro";
+import { CATEGORIES } from "../../components/blocks/catalog.ts";
+import Site from "../../layouts/Site.astro";
+
+const items = ["all", ...CATEGORIES.map((category) => category.slug)];
+const titles: Record<string, string> = Object.fromEntries(CATEGORIES.map((category) => [category.slug, category.title]));
+const itemText = (item: string) => (item === "all" ? "All" : titles[item]);
+---
+
+<Site title="Blocks" description="Full-width previews of every block in the kit, grouped by category.">
+  <PageHero title="Blocks" lede="Full-width previews of every block. Open a block for widths and code." />
+  <div class="sticky top-16 z-30 border-b border-foreground/10 bg-background/90 py-4 backdrop-blur">
+    <Container size="wide">
+      <div data-block-filter role="group" aria-label="Block categories" class={chipGroup}>
+        {
+          items.map((item) => (
+            <Chip pressed={item === "all"} data-block-chip="" data-value={item}>
+              {itemText(item)}
+            </Chip>
+          ))
+        }
+      </div>
+    </Container>
+  </div>
+  <div class="py-16 md:py-24">
+    <Container size="wide" class="flex flex-col gap-24">
+      {CATEGORIES.map((category) => <BlockGroup category={category} />)}
+    </Container>
+  </div>
+</Site>
+
+<script>
+  const filter = document.querySelector<HTMLElement>("[data-block-filter]");
+  filter?.addEventListener("click", (event) => {
+    const chip = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-block-chip]");
+    if (!chip || !filter.contains(chip)) return;
+    const value = chip.dataset.value ?? "all";
+    for (const button of filter.querySelectorAll<HTMLElement>("[data-block-chip]")) {
+      button.setAttribute("aria-pressed", String(button === chip));
+    }
+    for (const group of document.querySelectorAll<HTMLElement>("[data-block-group]")) {
+      group.hidden = value !== "all" && group.dataset.blockGroup !== value;
+    }
+  });
+</script>

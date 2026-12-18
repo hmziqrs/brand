@@ -8,9 +8,9 @@
 	import { platformOf } from "@hmziqrs/brand-core/social";
 	import SitePage from "$brand/blocks/site/site-page.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import ChannelCard from "$brand/components/channel-card.svelte";
-	import SocialIcon from "$brand/components/social-icon.svelte";
+	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import { brandkit_kit_contact_elsewhere } from "$paraglide/messages/brandkit_kit_contact_elsewhere.js";
 
 	let {
@@ -59,7 +59,7 @@
 							class="w-full"
 						>
 							{#snippet icon()}
-								<SocialIcon platform={channelPlatform(channel.name, channel.platform)} />
+								<BrandIcon platform={channelPlatform(channel.name, channel.platform)} />
 							{/snippet}
 						</ChannelCard>
 					</li>
@@ -74,11 +74,11 @@
 				</h2>
 				<div class={c.elsewhereList}>
 					{#each data.elsewhere as item, i (i)}
-						<ButtonLink href={item.href} variant="outline" size="sm" target="_blank" rel="noopener noreferrer">
-							{#if item.platform}<SocialIcon platform={item.platform} />{/if}
+						<Button href={item.href} variant="outline" size="sm" target="_blank" rel="noopener noreferrer">
+							{#if item.platform}<BrandIcon platform={item.platform} />{/if}
 							{item.label}
 							{#if !item.platform}<ArrowUpRight class="size-4" aria-hidden="true" />{/if}
-						</ButtonLink>
+						</Button>
 					{/each}
 				</div>
 			</section>

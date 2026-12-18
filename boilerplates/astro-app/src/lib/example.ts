@@ -27,8 +27,6 @@ export const announcement = {
   preset: "copper-sweep",
 };
 
-export const footerCopy = { license: "MIT licensed.", aside: "Example footer" };
-
 export const landing = {
   head: {
     title: "astro-app · an example site",

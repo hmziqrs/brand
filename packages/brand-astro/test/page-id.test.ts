@@ -30,7 +30,15 @@ const pieces: [string, Record<string, unknown>][] = [
     },
   ],
   ["components/newsletter-form.astro", {}],
-  ["components/code-block.astro", { code: "bun add x" }],
+  [
+    "components/code-block.astro",
+    {
+      files: [
+        { label: "bun", code: "bun add x", lang: "bash" },
+        { label: "npm", code: "npm install x", lang: "bash" },
+      ],
+    },
+  ],
 ];
 
 describe("pageId", () => {

@@ -22,6 +22,5 @@ export default defineConfig([
     outDir: "dist",
     clean: false,
     banner: { js: "#!/usr/bin/env node" },
-    onSuccess: "chmod +x dist/bin/hmziq-brand.js",
   },
 ]);

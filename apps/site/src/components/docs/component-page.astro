@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const tables = propTables(page);
+const tables = propTables(page).filter(({ rows }) => rows.length > 0);
 ---
 
 {demoExists(page.slug, "index") && <Preview slug={page.slug} name="index" />}
@@ -59,11 +59,33 @@ const tables = propTables(page);
         <div class="flex min-w-0 flex-col gap-4">
           <SectionHead as="h3" id={type.toLowerCase()} title={type} size="md" />
           <DataTable
-            class="max-sm:[&_td]:min-w-0 max-sm:[&_td]:whitespace-normal max-sm:[&_th]:whitespace-normal max-sm:[&_code]:break-all [&_td:nth-child(-n+2)]:text-left [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-left [&_th:nth-child(-n+2)]:[direction:ltr]"
+            class="hidden sm:block [&_td:nth-child(-n+2)]:text-start [&_td:nth-child(-n+2)]:[direction:ltr] [&_th:nth-child(-n+2)]:text-start [&_th:nth-child(-n+2)]:[direction:ltr]"
             accent={0}
-            columns={[componentCopy.prop, componentCopy.type, componentCopy.optional]}
-            rows={rows.map((row) => [row.name, row.type, row.optional ? componentCopy.yes : componentCopy.no])}
+            columns={[componentCopy.prop, componentCopy.type, componentCopy.requirement]}
+            rows={rows.map((row) => [row.name, row.type, row.optional ? componentCopy.optional : componentCopy.required])}
           />
+          <div data-pagefind-ignore class="overflow-hidden rounded-card border sm:hidden">
+            {rows.map((row) => (
+              <dl class="flex min-w-0 flex-col gap-3 border-b px-4 py-3 text-sm last:border-b-0">
+                <div>
+                  <dt class="sr-only">{componentCopy.prop}</dt>
+                  <dd class="font-medium text-foreground">
+                    <code dir="ltr" class="[overflow-wrap:normal]">{row.name}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-muted-foreground">{componentCopy.type}</dt>
+                  <dd class="text-muted-foreground">
+                    <code dir="ltr" class="[overflow-wrap:anywhere]">{row.type}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-muted-foreground">{componentCopy.requirement}</dt>
+                  <dd class="text-foreground">{row.optional ? componentCopy.optional : componentCopy.required}</dd>
+                </div>
+              </dl>
+            ))}
+          </div>
         </div>
       ))}
     </section>

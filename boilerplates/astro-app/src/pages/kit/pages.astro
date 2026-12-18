@@ -1,7 +1,7 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import NotFoundPage from "#brand/blocks/content/not-found-page.astro";
 import LegalPage from "#brand/blocks/content/legal-page.astro";
 import LegalDocument from "#brand/blocks/content/legal-document.astro";
@@ -36,7 +36,7 @@ const rich: RichBlock[] = [
 ];
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Pages · the kit", description: "The 404, legal, FAQ and CV pages from the Astro kit.", canonical: "https://example.com/kit/pages" }}>
+<SiteLayout rhythm="page" head={{ title: "Pages · the kit", description: "The 404, legal, FAQ and CV pages from the Astro kit.", canonical: "https://example.com/kit/pages" }}>
 
   <Container size="wide">
     <PageIntro class="max-w-2xl" title="Pages" lede="The 404, the legal documents, the FAQ and the résumé across the whole width, and the rich answer blocks they are set in." />

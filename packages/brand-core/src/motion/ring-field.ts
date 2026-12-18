@@ -19,6 +19,17 @@ export const starAt = (star: RingStar, mx: number, my: number) => ({ cx: star.x 
 export const setTransform = (set: RingSet, mx: number, my: number) =>
   `translate(${(-mx * set.depth * 1.2).toFixed(2)} ${(-my * set.depth * 1.2).toFixed(2)})`;
 
+export function pointerField(
+  clientX: number,
+  clientY: number,
+  box: { left: number; top: number; width: number; height: number },
+) {
+  if (!(box.width > 0 && box.height > 0)) return undefined;
+  const x = ((clientX - box.left) / box.width - 0.5) * 2;
+  const y = ((clientY - box.top) / box.height - 0.5) * 2;
+  return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : undefined;
+}
+
 export function driftRingField(host: Element, onFrame: (mx: number, my: number) => void) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
   let raf = 0;
@@ -33,9 +44,10 @@ export function driftRingField(host: Element, onFrame: (mx: number, my: number) 
     raf = Math.abs(tx - mx) + Math.abs(ty - my) > 0.0005 ? requestAnimationFrame(loop) : 0;
   };
   const on = (e: PointerEvent) => {
-    const r = host.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    const p = pointerField(e.clientX, e.clientY, host.getBoundingClientRect());
+    if (!p) return;
+    tx = p.x;
+    ty = p.y;
     if (!raf) raf = requestAnimationFrame(loop);
   };
   addEventListener("pointermove", on, { passive: true });

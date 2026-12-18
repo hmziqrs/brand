@@ -3,7 +3,7 @@
 	import type { Snippet } from "svelte";
 	import { cn } from "$brand/brand-utils.js";
 	import type { ProductHeroProps } from "@hmziqrs/brand-core/props";
-	import CommandBox from "$brand/components/command-box.svelte";
+	import CopyRow from "$brand/components/copy-row.svelte";
 	import HeroShell from "$brand/blocks/site/hero-shell.svelte";
 	import AccentTitle from "./accent-title.svelte";
 
@@ -46,7 +46,7 @@
 	{#if install}
 		<div class={cn("mt-2 w-full max-w-[30rem]", centered && "mx-auto")}>
 			{#if installLabel}<p class={cn("mb-2 text-sm font-medium text-foreground", centered && "text-center")}>{installLabel}</p>{/if}
-			<CommandBox command={install} class="bg-background text-start" />
+			<CopyRow value={install} kind="command" size="control" width="wide" copy="icon" class="bg-background text-start" />
 		</div>
 	{/if}
 	{#if note}<div class={cn("mt-2", centered && "flex justify-center")}>{@render note()}</div>{/if}

@@ -36,6 +36,7 @@ import {
   type WalletErrorWords,
 } from "@hmziqrs/brand-core/donate/wallets";
 import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
+import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
 import { mountEach } from "@hmziqrs/brand-core/page";
 import { formatList, formatNumber } from "@hmziqrs/brand-core/i18n/format";
 import { pickPlural } from "@hmziqrs/brand-core/i18n/plural";
@@ -599,7 +600,7 @@ class DonateCard {
             ticker,
           ),
         ),
-        this.btn("primary", "md", { type: "submit" }, this.icon("wallet"), this.say("labelSend")),
+        this.btn("primary", "default", { type: "submit" }, this.icon("wallet"), this.say("labelSend")),
       ),
     ];
     if (!this.holder) return children;
@@ -865,7 +866,7 @@ class DonateCard {
       }
     });
     list.addEventListener("click", (e) => {
-      const li = (e.target as HTMLElement).closest<HTMLElement>("[data-donate-picker-item]");
+      const li = (e.target instanceof Element ? e.target : null)?.closest<HTMLElement>("[data-donate-picker-item]");
       if (!li) return;
       this.pick(li.dataset.value ?? "");
       this.state.picker = false;
@@ -977,7 +978,8 @@ class DonateCard {
   }
 
   private onClick(e: Event) {
-    const target = e.target as HTMLElement;
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
     const coinButton = target.closest<HTMLElement>("[data-donate-coin]");
     if (coinButton) {
       this.pick(coinButton.dataset.donateCoin ?? "");
@@ -1011,6 +1013,7 @@ class DonateCard {
 
   private onDocPointer(e: PointerEvent) {
     if (!this.state.picker) return;
+    if (e.target instanceof Element && isIslandOwned(e.target)) return;
     if (this.root.querySelector("[data-donate-picker-panel]")?.contains(e.target as Node)) return;
     if (this.root.querySelector("[data-donate-picker-trigger]")?.contains(e.target as Node)) return;
     this.state.picker = false;
@@ -1043,5 +1046,5 @@ class DonateCard {
 }
 
 export function mountDonate() {
-  mountEach<HTMLElement>("[data-slot='crypto-donate']", (root) => new DonateCard(root).mount());
+  mountEach<HTMLElement>("[data-slot='crypto-donate']", (root) => new DonateCard(root).mount(), { skipIslands: true });
 }

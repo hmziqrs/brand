@@ -3,7 +3,7 @@
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import { cn } from "$brand/brand-utils.js";
 	import Container from "./container.svelte";
-	import ButtonLink from "./button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";
 	import CommitmentCards from "$brand/blocks/sections/commitment-cards.svelte";
 	import MaterialGrid from "$brand/components/material-grid.svelte";
@@ -77,8 +77,8 @@
 				<div class="flex min-w-0 flex-col gap-6">
 					<p class="text-lg text-foreground">{w.body}</p>
 					<div class="flex flex-wrap gap-3">
-						<ButtonLink href={workHref ?? href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
-						<ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
+						<Button href={workHref ?? href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</Button>
+						<Button href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>
 					</div>
 				</div>
 			</div>

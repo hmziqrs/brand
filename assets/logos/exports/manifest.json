@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "dc961318acbf159d3aeb6dbeb3b680cc9ff95406d40b46e25d7961e6aa17b01c",
+  "digest": "bc427a1d6a4912f6539e95030c14da7e5ef4c38b578420d6c7d4b455ca064502",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -113,11 +113,11 @@
     },
     {
       "path": "packages/brand-core/src/color.ts",
-      "sha256": "d15127ea841657624a2a11af961f032ef51ba1fa2023fead2d5c5e6e235403b8"
+      "sha256": "1941378fefbb9efe85fb8112363ad60066ff8d344591bea262be8135cee3d32b"
     },
     {
       "path": "packages/brand-core/src/logo.ts",
-      "sha256": "e7d5edd1ff52896f5f2a7d81de542978d0ce1d6b26d76d6f235bfdc75aa50e01"
+      "sha256": "d186f86279fb68bf595778990795f36baaa1063e8880e54060fb183d552bf7f0"
     },
     {
       "path": "packages/brand-core/src/motion/book.ts",
@@ -177,7 +177,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/ring-field.ts",
-      "sha256": "5b15b1832eee12f28257fe8ed9afa38779318e6dd55938e3f5826866802fbf07"
+      "sha256": "792e12089493343f3543316c8472399da44937f97c3f4c7b9e72f71d9f8a4a59"
     },
     {
       "path": "packages/brand-core/src/motion/ring-shapes.ts",
@@ -249,7 +249,7 @@
     },
     {
       "path": "packages/brand-core/system.css",
-      "sha256": "4b712f097f6464f0f1c7524a57433e705426f2c9c45536a88d6a0c6add2739f5"
+      "sha256": "a3b948567c8f460c40a22f895d912b7372aaa870a611168edaf2c800c3905781"
     },
     {
       "path": "packages/brand-core/theme.css",

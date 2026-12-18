@@ -1,7 +1,7 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import Segmented from "#brand/components/segmented.astro";
 import DotField from "#brand/components/dot-field.astro";
 import FaqSection from "#brand/blocks/site/faq-section.astro";
@@ -12,7 +12,7 @@ import "../../styles/app.css";
 import { productPricing, studioPricing } from "../../components/kit/pricing-data";
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Pricing pages · the kit", description: "The pricing page block and its parts from the Astro kit.", canonical: "https://example.com/kit/pricing" }}>
+<SiteLayout rhythm="page" head={{ title: "Pricing pages · the kit", description: "The pricing page block and its parts from the Astro kit.", canonical: "https://example.com/kit/pricing" }}>
 
   <Container size="wide">
     <PageIntro class="max-w-2xl" title="Pricing pages" lede="The pricing page block across the whole width for a subscription product and for a studio, then the plan card, the compare table, the questions and the dot field it is made of." />

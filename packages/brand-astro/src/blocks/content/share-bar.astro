@@ -11,9 +11,9 @@ import { brandkit_kit_share_copy } from "$paraglide/messages/brandkit_kit_share_
 import { brandkit_kit_share_on } from "$paraglide/messages/brandkit_kit_share_on.js";
 import { brandkit_kit_share_sentence } from "$paraglide/messages/brandkit_kit_share_sentence.js";
 import { getLocale } from "$paraglide/runtime.js";
-import LinkBar from "#brand/blocks/site/link-bar.astro";
+import CopyRow from "#brand/components/copy-row.astro";
 import CopyButton from "#brand/components/copy-button.astro";
-import SocialIcon from "#brand/components/social-icon.astro";
+import BrandIcon from "#brand/components/brand-icon.astro";
 
 type Props = Root<"div", ShareBarProps>;
 
@@ -70,12 +70,12 @@ const round = (written: boolean) =>
   variant === "bar" ? (
     <div {...rest} data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
       <p class={recipes.type.label}>{label}</p>
-      <LinkBar url={url} />
+      <CopyRow value={url} kind="url" size="card" copy="label" />
       <div class="flex flex-wrap items-center gap-2">
         <span class={cn("me-2", recipes.type.small)}>{more}</span>
         {networks.map((n) => (
           <a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
-            <SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
+            <BrandIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
           </a>
         ))}
       </div>
@@ -94,7 +94,7 @@ const round = (written: boolean) =>
             hoverClass(n.tone),
           )}
         >
-          {!n.written && <SocialIcon platform={n.platform} />}
+          {!n.written && <BrandIcon platform={n.platform} />}
           {n.name}
         </a>
       ))}
@@ -103,7 +103,7 @@ const round = (written: boolean) =>
     <div {...rest} data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
       {networks.map((n) => (
         <a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
-          <SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
+          <BrandIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
         </a>
       ))}
     </div>

@@ -7,7 +7,7 @@ import { comboboxInputGroup } from "./variants";
 
 type Props = HTMLAttributes<"div"> & VariantProps<typeof comboboxInputGroup>;
 
-const { class: className, size = "md", ...rest } = Astro.props;
+const { class: className, size = "default", ...rest } = Astro.props;
 ---
 
 <InputGroup

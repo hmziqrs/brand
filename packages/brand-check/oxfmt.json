@@ -7,6 +7,8 @@
   "sortPackageJson": false,
   "ignorePatterns": [
     "**/dist/**",
+    "**/dist.next/**",
+    "**/dist.old/**",
     "**/.astro/**",
     "**/.svelte-kit/**",
     "**/storybook-static/**",

@@ -10,7 +10,7 @@
 	import SkeletonStats from '$brand/blocks/app/states/skeleton-stats.svelte';
 	import StatCard from '$brand/blocks/app/metrics/stat-card.svelte';
 	import StatGrid from '$brand/blocks/app/metrics/stat-grid.svelte';
-	import UsageMeter from '$brand/blocks/app/metrics/usage-meter.svelte';
+	import SegmentedMeter from '$brand/blocks/app/metrics/segmented-meter.svelte';
 	import { Button } from '$brand/ui/button/index.js';
 	import { Skeleton } from '$brand/ui/skeleton/index.js';
 	import { Segmented } from '$brand/index.js';
@@ -114,7 +114,7 @@
 
 			<div class="grid gap-3 sm:grid-cols-3">
 				<div class="rounded-card border border-border px-4 py-4">
-					<UsageMeter
+					<SegmentedMeter data-slot="usage-meter"
 						label="Events this month"
 						used={events}
 						limit={usage.events.limit}
@@ -125,13 +125,13 @@
 						{#snippet action()}
 							<Button variant="link" size="sm" class="h-auto p-0" href="/app/settings/billing">Upgrade</Button>
 						{/snippet}
-					</UsageMeter>
+					</SegmentedMeter>
 				</div>
 				<div class="rounded-card border border-border px-4 py-4">
-					<UsageMeter variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
+					<SegmentedMeter data-slot="usage-meter" variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 				</div>
 				<div class="rounded-card border border-border px-4 py-4">
-					<UsageMeter label="Data kept" used={usage.retention.used} limit={usage.retention.limit} unit={usage.retention.unit} />
+					<SegmentedMeter data-slot="usage-meter" label="Data kept" used={usage.retention.used} limit={usage.retention.limit} unit={usage.retention.unit} />
 				</div>
 			</div>
 		</div>

@@ -1,7 +1,8 @@
 ---
+import { kitGo } from "../../lib/kit-go";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import BlogIndex from "#brand/blocks/content/blog-index.astro";
 import MagazineIndex from "#brand/blocks/content/magazine-index.astro";
 import PostArticle from "#brand/blocks/content/post-article.astro";
@@ -9,6 +10,7 @@ import type { PostItem } from "#brand/types.ts";
 import PostBody from "../../components/kit/post-body.astro";
 import "../../styles/app.css";
 import { blogArticle, blogAuthor, blogLead, blogLede, blogPosts, blogTopics, productArticle, productPosts, productTopics } from "../../components/kit/blog-data";
+const go = await kitGo(Astro.locals as { locale?: string });
 
 const product = Astro.url.searchParams.get("post") === "product";
 const article = product ? productArticle : blogArticle;
@@ -23,7 +25,7 @@ const banded: PostItem = {
 const bandedSections = article.sections.slice(0, 2);
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Blog pages · the kit", description: "The blog's magazine index, post article and product blog index from the Astro kit.", canonical: "https://example.com/kit/blog" }}>
+<SiteLayout rhythm="page" head={{ title: "Blog pages · the kit", description: "The blog's magazine index, post article and product blog index from the Astro kit.", canonical: "https://example.com/kit/blog" }}>
 
   <Container size="wide">
     <PageIntro class="max-w-2xl" title="Blog pages" lede="The three blog blocks, each across the whole width: the magazine index, a post article and a product blog index, with the real posts." />
@@ -38,7 +40,7 @@ const bandedSections = article.sections.slice(0, 2);
   <section id="piece-post-article" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide">
       <h2 class="text-lg font-medium">PostArticle</h2>
-      <p class="text-sm text-muted-foreground">{product ? "The product blog's post, with no drawing: " : "The main blog's post, its drawing the cover: "}<a href={product ? "/kit/blog#piece-post-article" : "/kit/blog?post=product#piece-post-article"} class="text-brand-ink underline underline-offset-3">{product ? "show the main blog's" : "show the product blog's"}</a></p>
+      <p class="text-sm text-muted-foreground">{product ? "The product blog's post, with no drawing: " : "The main blog's post, its drawing the cover: "}<a href={go(product ? "/kit/blog#piece-post-article" : "/kit/blog?post=product#piece-post-article")} class="text-brand-ink underline underline-offset-3">{product ? "show the main blog's" : "show the product blog's"}</a></p>
     </Container>
     <PostArticle post={article.post} url={article.url} toc={toc} related={article.related} author={blogAuthor} back={{ label: "All posts", href: "#" }} tagHref={() => "#"} relatedTitle={product ? "Related posts" : "More from the blog"} newsletter={false}>
       <PostBody intro={article.intro} tldr={tldr} sections={article.sections} quote={quote} />

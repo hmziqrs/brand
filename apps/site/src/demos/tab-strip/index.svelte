@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { Segmented } from "@hmziqrs/brand-svelte";
+	import { TabStrip } from "@hmziqrs/brand-svelte";
 
-	const options = [
+	const items = [
 		{ value: "list", label: "List" },
 		{ value: "grid", label: "Grid" },
 	];
 	let layout = $state("list");
 </script>
 
-<Segmented label="Layout" {options} value={layout} onvaluechange={(next) => (layout = next)} />
+<TabStrip variant="segmented" driver="pressed" label="Layout" {items} value={layout} onvaluechange={(next) => (layout = next)} />

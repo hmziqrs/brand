@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import { root } from "./repo-root";
+import { docsForStory } from "./links";
 
 export type Scope = "component" | "demo";
 export type Use = {
@@ -64,7 +65,6 @@ type Preview = Use["preview"];
 
 const env = (import.meta as { env?: { DEV?: boolean } }).env;
 const dev = env?.DEV ?? true;
-const storybook = dev ? "http://localhost:6007" : "/storybook";
 const siteBase = dev ? "http://localhost:4323" : "";
 const svelteApp = "http://localhost:5173";
 const astroApp = "http://localhost:4322";
@@ -459,8 +459,8 @@ function storyPreview(path: string): Preview {
   const story = source.match(/<Story\b[^>]*?\bname=(['"])(.+?)\1/)?.[2];
   if (!title || !story) return undefined;
   return {
-    label: "Storybook · " + title.split("/").pop(),
-    href: storybook + "/?path=/story/" + sanitize(title) + "--" + sanitize(story),
+    label: "Docs · " + title.split("/").pop(),
+    href: siteBase + docsForStory(sanitize(title) + "--" + sanitize(story)),
   };
 }
 
@@ -481,9 +481,7 @@ function previewSources() {
 
 const known = (value: string | undefined) => Boolean(value && value !== "not yet");
 const pieceStory = (piece: Piece): Preview =>
-  known(piece.svelte)
-    ? { label: "Storybook · " + piece.name, href: storybook + "/?path=/story/" + piece.svelte }
-    : undefined;
+  known(piece.svelte) ? { label: "Docs · " + piece.name, href: siteBase + docsForStory(piece.svelte) } : undefined;
 
 function routeOf(path: string): string | undefined {
   const segments = path.split("/").filter((s) => !/^\(.+\)$/.test(s));

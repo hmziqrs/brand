@@ -31,7 +31,7 @@
 	import OutlineCard from "$brand/blocks/site/outline-card.svelte";
 	import IconTile from "$brand/components/icon-tile.svelte";
 	import Marker from "$brand/components/marker.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import CtaPanel from "./cta-panel.svelte";
 	import RichBlocks from "./rich-blocks.svelte";
 
@@ -173,7 +173,7 @@
 			{@const cta = data.cta}
 			<CtaPanel title={cta.title} line={cta.line}>
 				{#snippet actions()}
-					{#if cta.href && cta.label}<ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>{/if}
+					{#if cta.href && cta.label}<Button href={cta.href} size="lg">{cta.label}</Button>{/if}
 				{/snippet}
 			</CtaPanel>
 		{/if}

@@ -654,7 +654,10 @@ const popupItem = slides[0];
     const open = () => popup.setAttribute("data-open", "");
     const hide = () => popup.removeAttribute("data-open");
     const onKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") hide();
+      if (event.key === "Escape" && !event.defaultPrevented && popup.hasAttribute("data-open")) {
+        event.preventDefault();
+        hide();
+      }
     };
     close?.addEventListener("click", hide);
     document.addEventListener("keydown", onKeydown);

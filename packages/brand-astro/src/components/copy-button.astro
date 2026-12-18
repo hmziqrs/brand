@@ -50,10 +50,12 @@ const copied = copiedProp ?? labels?.copied ?? brandkit_common_copied();
 }
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   const timers = new WeakMap<HTMLElement, number>();
   document.addEventListener("click", (event) => {
-    const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='copy-button']");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const button = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-slot='copy-button']");
     if (!button) return;
     const text = button.dataset.copyText ?? "";
     navigator.clipboard?.writeText(text).then(

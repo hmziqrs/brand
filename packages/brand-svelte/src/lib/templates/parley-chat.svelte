@@ -9,6 +9,14 @@
 	import { Bubble, BubbleContent } from "$brand/ui/bubble/index.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "$brand/ui/input-group/index.js";
+	import { brandkit_kit_parley_replies_fast } from "$paraglide/messages/brandkit_kit_parley_replies_fast.js";
+	import { brandkit_kit_parley_start_over } from "$paraglide/messages/brandkit_kit_parley_start_over.js";
+	import { brandkit_kit_parley_from } from "$paraglide/messages/brandkit_kit_parley_from.js";
+	import { brandkit_kit_parley_writing } from "$paraglide/messages/brandkit_kit_parley_writing.js";
+	import { brandkit_kit_parley_try_question } from "$paraglide/messages/brandkit_kit_parley_try_question.js";
+	import { brandkit_kit_parley_your_question } from "$paraglide/messages/brandkit_kit_parley_your_question.js";
+	import { brandkit_kit_parley_type_placeholder } from "$paraglide/messages/brandkit_kit_parley_type_placeholder.js";
+	import { brandkit_kit_parley_send } from "$paraglide/messages/brandkit_kit_parley_send.js";
 
 	type Line = { from: "customer" | "parley" | "person"; text: string; sources?: string[]; handoff?: boolean };
 
@@ -84,10 +92,10 @@
 			<span class="text-sm font-medium">Tidewater Supply</span>
 			<span class="flex items-center gap-2 text-xs text-muted-foreground">
 				<Marker filled class="size-1.75 border-[1.5px] text-success" />
-				Replies in seconds
+				{brandkit_kit_parley_replies_fast()}
 			</span>
 		</span>
-		<Button variant="ghost" size="icon-sm" aria-label="Start over" title="Start over" onclick={reset} class="ms-auto text-muted-foreground">
+		<Button variant="ghost" size="icon-sm" aria-label={brandkit_kit_parley_start_over()} title={brandkit_kit_parley_start_over()} onclick={reset} class="ms-auto text-muted-foreground">
 			<RotateCcw class="lucide" />
 		</Button>
 	</div>
@@ -100,7 +108,7 @@
 				<BubbleContent class={cn(!customer && "border-border")}>{l.text}</BubbleContent>
 				{#if l.sources}
 					<span class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-						From
+						{brandkit_kit_parley_from()}
 						{#each l.sources as s (s)}
 							<a href="/" class="inline-flex items-center gap-1 rounded-control underline decoration-muted-foreground/40 underline-offset-2 transition-colors hover:text-foreground">
 								<FileText class="lucide size-3" />
@@ -117,11 +125,11 @@
 				{/if}
 			</Bubble>
 		{/each}
-		{#if writing}<p class="px-1 text-xs text-muted-foreground">The assistant is writing…</p>{/if}
+		{#if writing}<p class="px-1 text-xs text-muted-foreground">{brandkit_kit_parley_writing()}</p>{/if}
 	</div>
 
 	<div class="flex shrink-0 flex-col gap-3 border-t p-3">
-		<div class="flex flex-wrap gap-2" role="group" aria-label="Try a question">
+		<div class="flex flex-wrap gap-2" role="group" aria-label={brandkit_kit_parley_try_question()}>
 			{#each questions as q (q)}
 				<button
 					type="button"
@@ -135,9 +143,9 @@
 		</div>
 		<form onsubmit={submit}>
 			<InputGroup class="h-10 shadow-none dark:bg-transparent">
-				<InputGroupInput aria-label="Your question" placeholder="Or type your own question" bind:value={draft} />
+				<InputGroupInput aria-label={brandkit_kit_parley_your_question()} placeholder={brandkit_kit_parley_type_placeholder()} bind:value={draft} />
 				<InputGroupAddon align="inline-end">
-					<InputGroupButton type="submit" size="icon-sm" variant="default" class="-me-2" aria-label="Send" disabled={!draft.trim() || writing}>
+					<InputGroupButton type="submit" size="icon-sm" variant="default" class="-me-2" aria-label={brandkit_kit_parley_send()} disabled={!draft.trim() || writing}>
 						<ArrowUp class="lucide" />
 					</InputGroupButton>
 				</InputGroupAddon>

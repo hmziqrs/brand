@@ -13,16 +13,16 @@ export const sliderTrack = tv({
 });
 
 export const sliderRange = tv({
-  base: "absolute data-error-visible:bg-error data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
+  base: "absolute select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
   variants: {
     variant: {
-      default: "bg-foreground",
+      default: "bg-primary",
       primary: "bg-primary",
       secondary: "bg-secondary",
       info: "bg-info",
       success: "bg-success",
       warning: "bg-warning",
-      error: "bg-error",
+      error: "bg-destructive",
     },
   },
   defaultVariants: {
@@ -33,21 +33,20 @@ export const sliderRange = tv({
 export const sliderThumb = tv({
   base: [
     "absolute block size-4 shrink-0 rounded-full border bg-background shadow-raised",
-    "transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden",
-    "data-error-visible:border-error data-error-visible:ring-error/50",
+    "transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden select-none",
     "disabled:pointer-events-none disabled:opacity-50",
     "data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-x-1/2 rtl:data-[orientation=horizontal]:translate-x-1/2 data-[orientation=horizontal]:-translate-y-1/2",
     "data-[orientation=vertical]:left-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:translate-y-1/2",
   ],
   variants: {
     variant: {
-      default: "border-foreground ring-outline/50",
+      default: "border-primary ring-ring/50",
       primary: "border-primary ring-primary/50",
       secondary: "border-secondary ring-secondary/50",
       info: "border-info ring-info/50",
       success: "border-success ring-success/50",
       warning: "border-warning ring-warning/50",
-      error: "border-error ring-error/50",
+      error: "border-destructive ring-destructive/50",
     },
   },
   defaultVariants: {

@@ -41,11 +41,11 @@
 			{#each lines as l, i (i)}
 				{@const lit = !!l.spot && spot === l.spot}
 				<li
-					class={cn('flex pr-6 transition-colors duration-150 motion-reduce:transition-none', l.spot && 'cursor-default', lit ? 'bg-primary/12' : l.add && 'bg-primary/5')}
+					class={cn('flex pe-6 transition-colors duration-150 motion-reduce:transition-none', l.spot && 'cursor-default', lit ? 'bg-primary/12' : l.add && 'bg-primary/5')}
 					onpointerenter={l.spot ? () => (spot = l.spot ?? null) : undefined}
 					onpointerleave={l.spot ? () => (spot = null) : undefined}
 				>
-					<span aria-hidden="true" class="w-9 shrink-0 pr-3 text-right text-foreground/40 tabular-nums select-none">{i + 1}</span>
+					<span aria-hidden="true" class="w-9 shrink-0 pe-3 text-end text-foreground/40 tabular-nums select-none">{i + 1}</span>
 					<span aria-hidden="true" class={cn('w-3 shrink-0', l.add ? 'text-brand-ink' : 'text-transparent')}>+</span>
 					{#if l.key}
 						<span class="whitespace-pre text-foreground/55">{'    '}"</span><span class={cn('whitespace-pre', lit ? 'text-brand-ink' : 'text-foreground')}>{l.key}</span><span class="whitespace-pre text-foreground/55">": "</span><span class="whitespace-pre text-foreground/80">{l.value}</span><span class="whitespace-pre text-foreground/55">"{l.last ? '' : ','}</span>

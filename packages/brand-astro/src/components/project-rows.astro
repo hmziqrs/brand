@@ -168,5 +168,5 @@ const exploreFor = (name: string) => (explore ? `${explore} ${name}` : (labels?.
     };
   }
 
-  mountEach<HTMLElement>("[data-slot='project-rows']", mount);
+  mountEach<HTMLElement>("[data-slot='project-rows']", mount, { skipIslands: true });
 </script>

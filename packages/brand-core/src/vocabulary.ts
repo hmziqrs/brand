@@ -39,7 +39,7 @@ export type Author = { name: string; href?: string; symbol?: string; avatar?: Pi
 export type Newsletter = {
   action: string;
   method?: "post" | "get";
-  mode?: "json" | "form";
+  mode?: "json" | "form" | "preview";
   page?: string;
   note?: string;
   rss?: string;
@@ -60,7 +60,7 @@ export type TurnstileOptions = {
 export type ContactConfig = {
   action: string;
   method?: "post" | "get";
-  mode?: "json" | "form";
+  mode?: "json" | "form" | "preview";
   rename?: Readonly<Record<string, string>>;
   retryAfter?: number;
   honeypot?: string | boolean;

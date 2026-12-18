@@ -2,7 +2,7 @@ import { paint, type LogoColor, type LogoLook } from "@hmziqrs/brand-core/logo";
 
 export function letterStyle(look: LogoLook): Record<string, string> {
   return {
-    fontFamily: look.font === "mono" ? "var(--font-mono)" : "var(--font-sans)",
+    fontFamily: "var(--font-sans)",
     fontWeight: `${look.weight}`,
     letterSpacing: `${look.tracking}em`,
     textTransform: look.lowercase ? "lowercase" : "none",

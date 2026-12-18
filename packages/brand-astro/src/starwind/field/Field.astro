@@ -21,7 +21,7 @@ const {
   errorVisibility,
   invalid,
   name,
-  orientation,
+  orientation = "vertical",
   revalidationTiming,
   touched,
   validationTiming,
@@ -32,6 +32,7 @@ const {
 
 <FieldPrimitive.Root
   class={field({ orientation, class: className })}
+  data-orientation={orientation}
   dirty={dirty}
   disabled={disabled}
   errorVisibility={errorVisibility}
@@ -40,8 +41,8 @@ const {
   revalidationTiming={revalidationTiming}
   touched={touched}
   validationTiming={validationTiming}
-  {...rest}
   data-slot="field"
+  {...rest}
 >
   <slot />
 </FieldPrimitive.Root>

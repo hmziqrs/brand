@@ -1,18 +1,18 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf'
-	import ButtonLink from './button-link.svelte'
+	import { Button } from '$brand/ui/button/index.js';
 
 	const { Story } = defineMeta({
 		id: 'piece-button-link',
 		title: 'Components/Navigation/ButtonLink',
-		component: ButtonLink,
+		component: Button,
 		parameters: { layout: 'centered' },
 	})
 </script>
 
 <Story name="Default" asChild>
 	<div class="flex flex-wrap gap-3">
-		<ButtonLink href="#">Read the docs</ButtonLink>
-		<ButtonLink href="#" variant="outline">See the changelog</ButtonLink>
+		<Button href="#">Read the docs</Button>
+		<Button href="#" variant="outline">See the changelog</Button>
 	</div>
 </Story>

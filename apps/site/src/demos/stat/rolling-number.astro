@@ -1,0 +1,17 @@
+---
+import RollingNumber from "#brand/components/rolling-number.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+---
+
+<div class="flex min-w-0 flex-col items-start gap-3" data-demo="rolling-number">
+  <p class="text-figure font-medium"><RollingNumber value={1249.5} format={{ style: "currency", currency: "USD" }} locale="en-US" /></p>
+  <Button variant="outline" size="sm" data-step>Add 10</Button>
+</div>
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-demo="rolling-number"]')) {
+    const figure = demo.querySelector<HTMLElement>('[data-slot="rolling-number"]');
+    demo.querySelector<HTMLButtonElement>("[data-step]")?.addEventListener("click", () => {
+      if (figure) figure.dataset.value = String(Number(figure.dataset.value) + 10);
+    });
+  }
+</script>

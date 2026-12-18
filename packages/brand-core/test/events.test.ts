@@ -19,6 +19,7 @@ const twins: Record<BrandEventPiece, { files: string[]; markers?: string[] }> = 
   NotificationList: { files: ["brand-astro/src/components/notification-list.astro"] },
   Rail: { files: ["brand-astro/src/components/rail.astro"], markers: ["bindRail"] },
   Segmented: { files: ["brand-astro/src/components/segmented.astro"] },
+  TabStrip: { files: ["brand-astro/src/components/tab-strip.astro"], markers: ["bindTabStrip"] },
   ThemeToggle: { files: ["brand-astro/src/components/theme-toggle.astro"] },
 };
 

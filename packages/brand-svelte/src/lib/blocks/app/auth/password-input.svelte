@@ -16,7 +16,7 @@
 		labels,
 		class: className,
 		...rest
-	}: PasswordInputProps & Omit<HTMLInputAttributes, keyof PasswordInputProps | "ref" | "class" | "type" | "files"> & { ref?: HTMLInputElement | null; class?: string } = $props();
+	}: PasswordInputProps & Omit<HTMLInputAttributes, keyof PasswordInputProps | "ref" | "class" | "type" | "files" | "size"> & { ref?: HTMLInputElement | null; class?: string } = $props();
 
 	let shown = $state(false);
 	const showLabel = $derived(labels?.show ?? brandkit_auth_show_password());

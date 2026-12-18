@@ -16,20 +16,18 @@
 </script>
 
 {#if prev || next}
-	<nav {...rest} data-slot="docs-pager" aria-label={label} class={cn("grid grid-cols-2 gap-4", className)}>
-		{#if prev}
-			<PagerLink href={prev.href} kind="prev" label={previousLabel} class={cn(card, "items-start")}>
-				<b class="font-medium text-foreground [overflow-wrap:anywhere]">{prev.title}</b>
-			</PagerLink>
-		{:else}
-			<span aria-hidden="true"></span>
-		{/if}
-		{#if next}
-			<PagerLink href={next.href} kind="next" label={nextLabel} class={cn(card, "items-end text-end")}>
-				<b class="font-medium text-foreground [overflow-wrap:anywhere]">{next.title}</b>
-			</PagerLink>
-		{:else}
-			<span aria-hidden="true"></span>
-		{/if}
+	<nav {...rest} data-slot="docs-pager" aria-label={label} class={cn("@container", className)}>
+		<div class="grid grid-cols-1 gap-4 @md:grid-cols-2">
+			{#if prev}
+				<PagerLink href={prev.href} kind="prev" label={previousLabel} class={cn(card, "items-start")}>
+					<b class="font-medium text-foreground [overflow-wrap:anywhere]">{prev.title}</b>
+				</PagerLink>
+			{/if}
+			{#if next}
+				<PagerLink href={next.href} kind="next" label={nextLabel} class={cn(card, "items-end text-end @md:col-start-2")}>
+					<b class="font-medium text-foreground [overflow-wrap:anywhere]">{next.title}</b>
+				</PagerLink>
+			{/if}
+		</div>
 	</nav>
 {/if}

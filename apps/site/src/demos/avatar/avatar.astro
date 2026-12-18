@@ -1,0 +1,15 @@
+---
+import Avatar from "#brand/starwind/avatar/Avatar.astro";
+import AvatarFallback from "#brand/starwind/avatar/AvatarFallback.astro";
+import AvatarImage from "#brand/starwind/avatar/AvatarImage.astro";
+---
+
+<div class="flex flex-wrap items-center gap-4">
+  <Avatar size="sm">
+    <AvatarImage src="/media/logo/mark-1024.png" alt="Brand mark" />
+    <AvatarFallback>AL</AvatarFallback>
+  </Avatar>
+  <Avatar size="lg">
+    <AvatarFallback>AL</AvatarFallback>
+  </Avatar>
+</div>

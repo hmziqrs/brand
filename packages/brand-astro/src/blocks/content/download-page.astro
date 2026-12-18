@@ -14,9 +14,8 @@ import { brandkit_kit_download_latest } from "$paraglide/messages/brandkit_kit_d
 import { brandkit_kit_download_other_platforms } from "$paraglide/messages/brandkit_kit_download_other_platforms.js";
 import { brandkit_kit_download_size } from "$paraglide/messages/brandkit_kit_download_size.js";
 import { brandkit_kit_download_stable } from "$paraglide/messages/brandkit_kit_download_stable.js";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import { ButtonVariants } from "#brand/starwind/button/index.ts";
+import { Button, ButtonVariants } from "#brand/starwind/button/index.ts";
 import ListRow from "#brand/components/list-row.astro";
 import Segmented from "#brand/components/segmented.astro";
 import Tag from "#brand/components/tag.astro";
@@ -55,9 +54,9 @@ const detectedMeta = detected ? assetMeta(detected) : "";
     <div>
       {
         detected ? (
-          <ButtonLink href={detected.href ?? "#"} data-detected-link target={detected.href && external(detected.href) ? "_blank" : undefined} rel={detected.href && external(detected.href) ? "noopener noreferrer" : undefined}>
+          <Button href={detected.href ?? "#"} data-detected-link target={detected.href && external(detected.href) ? "_blank" : undefined} rel={detected.href && external(detected.href) ? "noopener noreferrer" : undefined}>
             <ArrowDownToLine class="lucide" data-icon="inline-start" />{downloadLabel}
-          </ButtonLink>
+          </Button>
         ) : (
           <a href="#" data-detected-link class={ButtonVariants.button({})}>
             <ArrowDownToLine class="lucide" data-icon="inline-start" />{downloadLabel}
@@ -80,7 +79,7 @@ const detectedMeta = detected ? assetMeta(detected) : "";
             <h2 class={recipes.type.section} data-channel-heading>{channels[0].assets.some(isDetected) ? otherPlatformsLabel : assetsLabel}</h2>
             <Tag tone="brand">{channels[0].version}</Tag>
             {channels[0].date && <span class="text-sm text-muted-foreground">{formatDate(channels[0].date, { locale })}</span>}
-            {channels[0].notesHref && <ButtonLink href={channels[0].notesHref} variant="ghost" size="sm" class="ms-auto">{allVersionsLabel}</ButtonLink>}
+            {channels[0].notesHref && <Button href={channels[0].notesHref} variant="ghost" size="sm" class="ms-auto">{allVersionsLabel}</Button>}
           </div>
           <div class="flex flex-col divide-y rounded-card border">
             {
@@ -100,7 +99,7 @@ const detectedMeta = detected ? assetMeta(detected) : "";
                   <span slot="title" class="font-mono text-sm [overflow-wrap:anywhere]">{asset.label ?? asset.file}</span>
                   <span slot="meta" class="text-sm text-muted-foreground" dir="ltr">{assetMeta(asset)}</span>
                   <Fragment slot="actions">
-                    {asset.href && <ButtonLink href={asset.href} size="sm" target={external(asset.href) ? "_blank" : undefined} rel={external(asset.href) ? "noopener noreferrer" : undefined}>{downloadLabel}</ButtonLink>}
+                    {asset.href && <Button href={asset.href} size="sm" target={external(asset.href) ? "_blank" : undefined} rel={external(asset.href) ? "noopener noreferrer" : undefined}>{downloadLabel}</Button>}
                   </Fragment>
                 </ListRow>
               ))
@@ -118,7 +117,7 @@ const detectedMeta = detected ? assetMeta(detected) : "";
             <h2 class={recipes.type.section} data-channel-heading>{channel.assets.some(isDetected) ? otherPlatformsLabel : assetsLabel}</h2>
             <Tag tone="brand">{channel.version}</Tag>
             {channel.date && <span class="text-sm text-muted-foreground">{formatDate(channel.date, { locale })}</span>}
-            {channel.notesHref && <ButtonLink href={channel.notesHref} variant="ghost" size="sm" class="ms-auto">{allVersionsLabel}</ButtonLink>}
+            {channel.notesHref && <Button href={channel.notesHref} variant="ghost" size="sm" class="ms-auto">{allVersionsLabel}</Button>}
           </div>
           <div class="flex flex-col divide-y rounded-card border">
             {
@@ -138,7 +137,7 @@ const detectedMeta = detected ? assetMeta(detected) : "";
                   <span slot="title" class="font-mono text-sm [overflow-wrap:anywhere]">{asset.label ?? asset.file}</span>
                   <span slot="meta" class="text-sm text-muted-foreground" dir="ltr">{assetMeta(asset)}</span>
                   <Fragment slot="actions">
-                    {asset.href && <ButtonLink href={asset.href} size="sm" target={external(asset.href) ? "_blank" : undefined} rel={external(asset.href) ? "noopener noreferrer" : undefined}>{downloadLabel}</ButtonLink>}
+                    {asset.href && <Button href={asset.href} size="sm" target={external(asset.href) ? "_blank" : undefined} rel={external(asset.href) ? "noopener noreferrer" : undefined}>{downloadLabel}</Button>}
                   </Fragment>
                 </ListRow>
               ))
@@ -152,6 +151,7 @@ const detectedMeta = detected ? assetMeta(detected) : "";
 
 <script>
   import { pickAsset } from "@hmziqrs/brand-core/download";
+  import { TAB_STRIP_CHANGE_EVENT } from "@hmziqrs/brand-core/tab-strip";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
   type AssetRow = HTMLElement & { dataset: DOMStringMap };
@@ -228,7 +228,7 @@ const detectedMeta = detected ? assetMeta(detected) : "";
       const template = [...root.querySelectorAll<HTMLTemplateElement>("template[data-channel-template]")].find((t) => t.dataset.channelTemplate === channel);
       if (template && slot) slot.replaceChildren(template.content.cloneNode(true));
     };
-    root.addEventListener("segmented-change", onChange);
-    return () => root.removeEventListener("segmented-change", onChange);
-  });
+    root.addEventListener(TAB_STRIP_CHANGE_EVENT, onChange);
+    return () => root.removeEventListener(TAB_STRIP_CHANGE_EVENT, onChange);
+  }, { skipIslands: true });
 </script>

@@ -41,7 +41,7 @@
 			{#each topics as topic, ti (ti)}<button type="button" data-topic-filter={topic} aria-pressed={selected === topic} class={chip} onclick={() => (picked = selected === topic ? all : topic)}>{topic}</button>{/each}
 		</div>
 	{/if}
-	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each filtered as p (p.id)}<ProjectCard project={p} href={href?.(p)} />{/each}
 	</div>
 	<EmptyNote data-empty hidden={filtered.length > 0}>{noProjects}</EmptyNote>

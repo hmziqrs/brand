@@ -89,6 +89,335 @@
       ],
       "invariants": ["data-pagefind-ignore on the rails", "print stylesheet hides the rails"],
       "doNot": ["Hand-build a docs grid with lg:grid-cols"]
+    },
+    {
+      "family": "icon",
+      "primitive": "BrandIcon",
+      "parts": [],
+      "docs": "/docs/components/icon/",
+      "props": "BrandIconProps",
+      "variants": {
+        "platform": "A social platform logo or line icon, picked by platform id: platform=\"github\", platform=\"rss\"",
+        "tile": "The icon framed in an IconTile, bordered or tinted by tone"
+      },
+      "drivers": {},
+      "recipes": [
+        {
+          "need": "Logo or line icon for a social platform",
+          "compose": "BrandIcon platform=\"github\" (or rss, mail, link)"
+        },
+        {
+          "need": "Icon in a framed box",
+          "compose": "IconTile around any icon, tone for the colour"
+        }
+      ],
+      "replaces": ["SocialIcon"],
+      "invariants": ["A platform icon without a label is hidden from assistive tech; with a label it is role=img"],
+      "doNot": ["Give a single glyph its own component or docs page", "Inline an SVG path for a platform logo"]
+    },
+    {
+      "family": "copy-row",
+      "primitive": "CopyRow",
+      "parts": ["CopyButton", "Command"],
+      "docs": "/docs/components/copy-row/",
+      "props": "CopyRowProps",
+      "variants": {
+        "card": "Rounded card row, label copy button",
+        "control": "Dense control row, icon copy button",
+        "fit": "Shrinks to its content",
+        "wide": "Caps the width at 52rem"
+      },
+      "recipes": [
+        {
+          "need": "Install command",
+          "compose": "CopyRow kind=command size=card copy=label"
+        },
+        {
+          "need": "Inline command box",
+          "compose": "CopyRow kind=command size=control width=wide copy=icon"
+        },
+        {
+          "need": "Share link",
+          "compose": "CopyRow kind=url size=card copy=label"
+        }
+      ],
+      "replaces": ["CommandBar", "CommandBox", "LinkBar"],
+      "invariants": ["CopyButton dispatches brand:copied, read by analytics"],
+      "doNot": ["Build a copy row from a div and CopyButton", "Wrap CopyRow to preset kind or size"],
+      "classes": "recipes.copyRow"
+    },
+    {
+      "family": "tag",
+      "primitive": "Tag",
+      "docs": "/docs/components/tag/",
+      "props": "TagProps",
+      "variants": {
+        "soft": "Tinted pill, the default (softTone, or secondary without a tone)",
+        "solid": "Filled pill in the tone, or primary without a tone; the stock Badge default",
+        "outline": "Bordered pill in the tone's text colour, or border and foreground without a tone"
+      },
+      "recipes": [
+        {
+          "need": "Changelog kind",
+          "compose": "Tag tone=KIND_TONE[kind] data-kind=kind"
+        },
+        {
+          "need": "Status",
+          "compose": "Tag tone=statusTone(status)"
+        }
+      ],
+      "replaces": ["KindTag"],
+      "invariants": ["Tone maps live in brand-core: KIND_TONE, statusTone"],
+      "doNot": ["Write a new pill span", "Use Badge outside ui/", "Wrap Tag to preset a tone"],
+      "classes": "tagSurface (brand-core/tones)"
+    },
+    {
+      "family": "chip",
+      "primitive": "Chip",
+      "docs": "/docs/components/chip/",
+      "props": "ChipProps",
+      "variants": {
+        "pressed": "Pressed state: aria-pressed, border-foreground and text-foreground when on",
+        "link": "Renders an anchor instead of a button when given href",
+        "tone": "Marker dot in the tone colour before the label",
+        "count": "Count shown as a Tag after the label"
+      },
+      "recipes": [
+        {
+          "need": "Single-select topic or filter row",
+          "compose": "Chip pressed inside a flex-wrap row (TopicChips is this recipe)"
+        },
+        {
+          "need": "Multi-select filter with a popover",
+          "compose": "FilterChip (checkbox list in a popover, summary on the trigger)"
+        },
+        {
+          "need": "Changelog filter row with an open-older toggle",
+          "compose": "ReleaseFilters (TopicChips for kinds, Chip pressed for open-older)"
+        }
+      ],
+      "invariants": ["data-slot=chip on every chip", "TopicChips dispatches topic-change on click in the Astro kit"],
+      "doNot": ["Copy the pressed pill classes", "Use TabStrip for wrapping pills"],
+      "classes": "recipes.chip / recipes.chipGroup"
+    },
+    {
+      "family": "tab-strip",
+      "primitive": "TabStrip",
+      "docs": "/docs/components/tab-strip/",
+      "props": "TabStripProps",
+      "variants": {
+        "segmented": "Small bordered group with a tinted selected item",
+        "line": "Underline on the selected item, for page or section tabs"
+      },
+      "drivers": {
+        "panel": {
+          "aria": "role=tablist, aria-selected",
+          "use": "Switch panels in place"
+        },
+        "route": {
+          "aria": "aria-current=page",
+          "use": "Links between pages"
+        },
+        "pressed": {
+          "aria": "aria-pressed",
+          "use": "Filters and one-of-N settings without panels"
+        }
+      },
+      "recipes": [
+        {
+          "need": "Package manager switch in InstallBlock",
+          "compose": "TabStrip variant=segmented driver=pressed"
+        },
+        {
+          "need": "Code block versions",
+          "compose": "TabStrip variant=segmented driver=panel"
+        },
+        {
+          "need": "Release notes kinds",
+          "compose": "TabStrip variant=segmented driver=panel"
+        }
+      ],
+      "replaces": ["Segmented", "LineTabs", "PageTabs"],
+      "invariants": ["The count is always a Tag", "Panel and route: arrows move, Home/End jump, RTL swaps arrows"],
+      "doNot": ["Hand-roll role=tab buttons", "Build a pill count", "Wrap TabStrip to preset a variant"],
+      "classes": "recipes.tabStrip / recipes.tabStripItem"
+    },
+    {
+      "family": "logo",
+      "primitive": "Wordmark",
+      "parts": [],
+      "docs": "/docs/components/logo/",
+      "props": "WordmarkProps",
+      "variants": {},
+      "drivers": {},
+      "recipes": [
+        {
+          "need": "Site name in a header or footer",
+          "compose": "Wordmark"
+        },
+        {
+          "need": "Square monogram for an app icon or favicon",
+          "compose": "Mark"
+        },
+        {
+          "need": "Site name stretched to a fixed width",
+          "compose": "FitWordmark"
+        }
+      ],
+      "replaces": [],
+      "invariants": ["Each mark is a section of this page, never a docs page of its own"],
+      "doNot": [
+        "Set the site name as styled text in a div",
+        "Use Mark for a name in running text",
+        "Set a wordmark or mark in a monospace face: logos always use the sans face"
+      ]
+    },
+    {
+      "family": "card",
+      "primitive": "Card",
+      "parts": [],
+      "docs": "/docs/components/card/",
+      "variants": {},
+      "drivers": {},
+      "recipes": [
+        {
+          "need": "Bordered panel with header, content and footer",
+          "compose": "Card (its header, content and footer slots)"
+        },
+        {
+          "need": "Whole card as one link",
+          "compose": "OutlineCard"
+        },
+        {
+          "need": "Project, provider or person entry",
+          "compose": "ProjectCard, ProviderCard or PersonCard"
+        },
+        {
+          "need": "Picture or channel tile",
+          "compose": "PictureCard or ChannelCard"
+        },
+        {
+          "need": "Selectable catalog item",
+          "compose": "CatalogCard (picked state)"
+        }
+      ],
+      "replaces": [],
+      "invariants": ["OutlineCard is a bare link box; Card has the header, content and footer slots"],
+      "doNot": ["Draw a card from a rounded div with a border", "Wrap Card to preset its slots"]
+    },
+    {
+      "family": "notice",
+      "primitive": "Notice",
+      "parts": [],
+      "docs": "/docs/components/notice/",
+      "props": "NoticeProps",
+      "variants": {},
+      "drivers": {},
+      "recipes": [
+        {
+          "need": "Inline message in a form or panel",
+          "compose": "Notice tone=info, success, warning or destructive"
+        },
+        {
+          "need": "Persistent dismissible bar or card",
+          "compose": "Banner"
+        },
+        {
+          "need": "Stock alert with no brand tone",
+          "compose": "Alert"
+        }
+      ],
+      "replaces": [],
+      "invariants": ["Notice is built on Alert; restyle Notice, not Alert"],
+      "doNot": ["Build a notice from a bordered div and an icon", "Wrap Notice to preset a tone"]
+    },
+    {
+      "family": "empty-state",
+      "primitive": "EmptyState",
+      "parts": [],
+      "docs": "/docs/components/empty-state/",
+      "props": "EmptyStateProps",
+      "variants": {},
+      "drivers": {},
+      "recipes": [
+        {
+          "need": "First-use empty list with an action",
+          "compose": "EmptyState (icon tile or rings art, title, description, actions)"
+        },
+        {
+          "need": "Search or filter with no matches",
+          "compose": "NoResults (EmptyState with messages)"
+        },
+        {
+          "need": "One-line note where a list is empty",
+          "compose": "EmptyNote"
+        }
+      ],
+      "replaces": [],
+      "invariants": ["EmptyNote is one line; EmptyState carries the title, description and actions"],
+      "doNot": ["Build an empty panel from a grey block and a paragraph", "Wrap EmptyState to preset its art"]
+    },
+    {
+      "family": "skeleton",
+      "primitive": "Skeleton",
+      "parts": [],
+      "docs": "/docs/components/skeleton/",
+      "variants": {},
+      "drivers": {},
+      "recipes": [
+        {
+          "need": "Loading line of text",
+          "compose": "SkeletonText"
+        },
+        {
+          "need": "Loading table rows",
+          "compose": "SkeletonTable or TableSkeletonRows"
+        },
+        {
+          "need": "Loading stat cards",
+          "compose": "SkeletonStats"
+        },
+        {
+          "need": "Loading detail panel",
+          "compose": "SkeletonDetails"
+        },
+        {
+          "need": "Loading settings form",
+          "compose": "SkeletonSettings"
+        }
+      ],
+      "replaces": [],
+      "invariants": ["Every shape is built on Skeleton, so they all pulse the same way"],
+      "doNot": ["Draw a pulsing grey block by hand", "Add a shape that only changes Skeleton's size"]
+    },
+    {
+      "family": "footer",
+      "primitive": "SiteFooter",
+      "parts": ["FooterShell", "FooterColumns", "FooterBrand", "FooterSocials", "FooterBottom", "FooterFamily"],
+      "docs": "/blocks/footers/",
+      "props": "SiteFooterProps",
+      "variants": {},
+      "drivers": {},
+      "recipes": [
+        {
+          "need": "Footer with brand, link columns and a bottom row",
+          "compose": "SiteFooter (brand, columns, socials and bottom slots)"
+        },
+        {
+          "need": "Plain footer with a social link list",
+          "compose": "SiteFooter, the calm look (CalmFooter is its deprecated alias)"
+        },
+        {
+          "need": "Footer with a dot, glyph, heat, hatch, material or voxel backdrop",
+          "compose": "SiteFooter with that backdrop (MaterialFooter, DotFooter and the rest)"
+        }
+      ],
+      "replaces": ["CalmFooter"],
+      "invariants": ["Every footer variant renders through FooterShell"],
+      "doNot": [
+        "Build a footer from a bare footer element and links",
+        "Copy FooterShell's slot layout into a new footer"
+      ]
     }
   ]
 }

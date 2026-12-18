@@ -45,10 +45,12 @@ const headId = `${id ?? pageId(Astro.locals, "catalog")}-title`;
 
   mountEach<HTMLElement>("[data-slot='catalog-section']", (root) => {
     const forward = (event: Event) => {
+      if (event.target === root) return;
+      event.stopPropagation();
       const detail = (event as CustomEvent<{ id: string }>).detail;
       root.dispatchEvent(new CustomEvent("catalog-pick", { bubbles: true, detail: { id: detail.id } }));
     };
     root.addEventListener(BRAND_EVENTS.CatalogCard.event, forward);
     return () => root.removeEventListener(BRAND_EVENTS.CatalogCard.event, forward);
-  });
+  }, { skipIslands: true });
 </script>

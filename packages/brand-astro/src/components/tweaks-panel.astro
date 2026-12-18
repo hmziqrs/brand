@@ -7,7 +7,7 @@ import { brandkit_kit_tweaks_reset } from "$paraglide/messages/brandkit_kit_twea
 import { cn, pageId } from "#brand/brand-utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import { Switch } from "#brand/starwind/switch/index.ts";
-import Segmented from "#brand/components/segmented.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
 
 type Props = Omit<HTMLAttributes<"section">, "children" | "title"> & Omit<TweaksPanelProps, "onchange"> & { onchange?: TweaksPanelProps["onchange"] };
 
@@ -47,7 +47,7 @@ function swatchStyle(optionValue: string): string | undefined {
           {field.kind === "segmented" && (
             <>
               <span id={`${id}-label`} class="text-sm font-medium text-foreground">{field.label}</span>
-              <Segmented label={field.label} options={field.options ?? []} value={typeof current === "string" ? current : ""} />
+              <TabStrip variant="segmented" driver="pressed" label={field.label} items={field.options ?? []} value={typeof current === "string" ? current : ""} />
             </>
           )}
           {field.kind === "slider" && (
@@ -56,7 +56,7 @@ function swatchStyle(optionValue: string): string | undefined {
                 <label for={id} class="text-sm font-medium text-foreground">{field.label}</label>
                 <output data-tweak-output={key} class="text-sm text-muted-foreground tabular-nums">{sliderValue(field, current)}</output>
               </div>
-              <input id={id} name={key} type="range" min={field.min ?? 0} max={field.max ?? 100} step={field.step ?? 1} value={sliderValue(field, current)} data-tweak-input={key} class="w-full accent-primary" />
+              <input id={id} name={key} type="range" min={field.min ?? 0} max={field.max ?? 100} step={field.step ?? 1} value={sliderValue(field, current)} data-tweak-input={key} class="h-2 w-full appearance-none rounded-full bg-muted accent-primary [&::-webkit-slider-thumb]:-mt-1 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-raised" />
             </>
           )}
           {field.kind === "toggle" && (
@@ -83,16 +83,16 @@ function swatchStyle(optionValue: string): string | undefined {
 </section>
 
 <script>
-  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { TAB_STRIP_CHANGE_EVENT } from "@hmziqrs/brand-core/tab-strip";
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { loadTweaks, onTweaksChange, saveTweaks, setTweakValue, type TweaksConfig, type TweaksState, type TweakValue } from "@hmziqrs/brand-core/tweaks";
 
   function syncSegmented(wrap: HTMLElement, current: TweaksState[string]): void {
-    const group = wrap.querySelector<HTMLElement>("[data-slot='segmented']");
+    const group = wrap.querySelector<HTMLElement>("[data-slot='tab-strip']");
     const text = typeof current === "string" ? current : "";
     if (!group) return;
     group.dataset.value = text;
-    for (const button of group.querySelectorAll<HTMLElement>("[data-segmented-option]")) {
+    for (const button of group.querySelectorAll<HTMLElement>("[data-slot='tab-strip-item']")) {
       button.setAttribute("aria-pressed", String(button.dataset.value === text));
     }
   }
@@ -142,17 +142,17 @@ function swatchStyle(optionValue: string): string | undefined {
 
     const onSegmented = (event: Event) => {
       const value = (event as CustomEvent<{ value?: unknown }>).detail?.value;
-      const wrap = (event.target as Element | null)?.closest?.<HTMLElement>("[data-tweak-field]");
+      const wrap = (event.target instanceof Element ? event.target : null)?.closest?.<HTMLElement>("[data-tweak-field]");
       if (typeof value !== "string" || !wrap) return;
       write(wrap.dataset.tweakField ?? "", value);
     };
     const onInput = (event: Event) => {
-      const input = (event.target as Element | null)?.closest?.<HTMLInputElement>("[data-tweak-input]");
+      const input = (event.target instanceof Element ? event.target : null)?.closest?.<HTMLInputElement>("[data-tweak-input]");
       if (!input) return;
       write(input.dataset.tweakInput ?? "", input.type === "range" ? Number(input.value) : input.value);
     };
     const onClick = (event: MouseEvent) => {
-      const target = event.target as Element | null;
+      const target = event.target instanceof Element ? event.target : null;
       if (target?.closest("[data-tweaks-reset]")) {
         sync(saveTweaks(config, config.defaults ?? {}));
         return;
@@ -169,16 +169,16 @@ function swatchStyle(optionValue: string): string | undefined {
       }
     };
 
-    panel.addEventListener(BRAND_EVENTS.Segmented.event, onSegmented);
+    panel.addEventListener(TAB_STRIP_CHANGE_EVENT, onSegmented);
     panel.addEventListener("input", onInput);
     panel.addEventListener("click", onClick);
     const off = onTweaksChange(config, (next) => sync(next));
     sync(loadTweaks(config));
     return () => {
       off();
-      panel.removeEventListener(BRAND_EVENTS.Segmented.event, onSegmented);
+      panel.removeEventListener(TAB_STRIP_CHANGE_EVENT, onSegmented);
       panel.removeEventListener("input", onInput);
       panel.removeEventListener("click", onClick);
     };
-  });
+  }, { skipIslands: true });
 </script>

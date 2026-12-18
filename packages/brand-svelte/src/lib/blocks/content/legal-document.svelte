@@ -18,11 +18,12 @@
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import SummaryBox from "$brand/blocks/site/summary-box.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import CtaPanel from "$brand/blocks/content/cta-panel.svelte";
 	import PostContents from "$brand/blocks/content/post-contents.svelte";
 	import LegalSection from "$brand/blocks/content/legal-section.svelte";
 	import RichBlocks from "$brand/blocks/content/rich-blocks.svelte";
+	import ReadingShell from "$brand/blocks/content/reading-shell.svelte";
 
 	let {
 		doc,
@@ -60,10 +61,10 @@
 		<p data-slot="legal-document-updated" class={recipes.type.small}>{updatedLabel} <bdi><time datetime={isoDate(doc.updated)}>{site.date(doc.updated, locale)}</time></bdi></p>
 	</PageIntro>
 	{@render nav?.()}
-	<div class={cn("flex flex-col gap-12", recipes.rail)}>
-		<div class="min-w-0">
-			<PostContents items={contents} variant="rail" numbered label={contentsLabel} class="lg:sticky lg:top-[calc(var(--nav-h,0px)+2rem)]" />
-		</div>
+	<ReadingShell railAt="stack" class="pt-0 pb-0 lg:gap-x-16" style="--docs-top: calc(var(--nav-h,0px) + 2rem)">
+		{#snippet start()}
+			<PostContents items={contents} variant="rail" numbered label={contentsLabel} />
+		{/snippet}
 		<div class="flex min-w-0 flex-col gap-12">
 			{#if doc.lede}<SummaryBox label={summaryLabel}>{doc.lede}</SummaryBox>{/if}
 			{#if doc.preamble && doc.preamble.length > 0}
@@ -85,14 +86,14 @@
 					<CtaPanel title={questionsLabel} line={doc.ask}>
 						{#snippet actions()}
 							{#if doc.close}
-								<ButtonLink
+								<Button
 									href={doc.close.href}
 									variant="outline"
 									target={doc.close.external || external(doc.close.href) ? "_blank" : undefined}
 									rel={doc.close.external || external(doc.close.href) ? "noopener noreferrer" : undefined}
 								>
 									{doc.close.label}
-								</ButtonLink>
+								</Button>
 							{/if}
 							{@render aside?.()}
 						{/snippet}
@@ -111,6 +112,6 @@
 				</aside>
 			{/if}
 		</div>
-	</div>
+	</ReadingShell>
 </Section>
 {@render after?.()}

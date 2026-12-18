@@ -41,3 +41,66 @@ const {
     <slot />
   </MenuPrimitive.Popup>
 </MenuPrimitive.Portal>
+
+<script>
+  import { onPage } from "@hmziqrs/brand-core/page";
+
+  const KEY_MIRROR: Record<string, string> = { ArrowLeft: "ArrowRight", ArrowRight: "ArrowLeft" };
+  const MENU_KEYS = '[role="menu"], [data-sw-menu-submenu-trigger]';
+
+  let installed = false;
+  let replaying = false;
+
+  const isRtl = (element: Element): boolean => getComputedStyle(element).direction === "rtl";
+
+  const labelledTrigger = (node: Element): Element | null => {
+    const menu: Element | null = node.closest('[role="menu"]');
+    const labelId: string | null = menu ? menu.getAttribute("aria-labelledby") : null;
+    return labelId ? document.getElementById(labelId) : null;
+  };
+
+  const menuDirection = (target: Element): boolean => {
+    let node: Element | null = target;
+    for (let depth = 0; node && depth < 8; depth++) {
+      const trigger = labelledTrigger(node);
+      if (!trigger) break;
+      if (trigger.hasAttribute("data-sw-menu-trigger")) return isRtl(trigger);
+      node = trigger;
+    }
+    return isRtl(target);
+  };
+
+  const mirrorMenuKey = (event: KeyboardEvent): void => {
+    const mirrored = KEY_MIRROR[event.key];
+    if (replaying || event.defaultPrevented || !mirrored) return;
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.closest(MENU_KEYS) || !menuDirection(target)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    replaying = true;
+    try {
+      target.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: mirrored,
+          bubbles: true,
+          cancelable: true,
+          shiftKey: event.shiftKey,
+          altKey: event.altKey,
+          ctrlKey: event.ctrlKey,
+          metaKey: event.metaKey,
+        })
+      );
+    } finally {
+      replaying = false;
+    }
+  };
+
+  if (!installed) {
+    installed = true;
+    onPage(() => {
+      const onKeyDown = (event: KeyboardEvent) => mirrorMenuKey(event);
+      window.addEventListener("keydown", onKeyDown, { capture: true });
+      return () => window.removeEventListener("keydown", onKeyDown, { capture: true });
+    });
+  }
+</script>

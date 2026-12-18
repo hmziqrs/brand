@@ -29,16 +29,16 @@ const {
 } = Astro.props;
 
 const styleObj = typeof style === "string" ? {} : ((style as Record<string, string>) ?? {});
-const providerStyle = typeof style === "string" ? style : { "--sidebar-width": styleObj["--sidebar-width"] ?? "18rem", "--sidebar-width-icon": styleObj["--sidebar-width-icon"] ?? "3.5rem", ...styleObj };
+const providerStyle = typeof style === "string" ? style : { "--sidebar-width": styleObj["--sidebar-width"] ?? "16rem", "--sidebar-width-icon": styleObj["--sidebar-width-icon"] ?? "3rem", ...styleObj };
 ---
 
 <SidebarPrimitive.Provider
   class={sidebarProvider({ class: className })}
   defaultOpen={defaultOpen}
   defaultMobileOpen={defaultMobileOpen}
-  data-keyboard-shortcut={keyboardShortcut}
+  data-brand-hotkey={keyboardShortcut}
   data-mobile-query={mobileQuery}
-  keyboardShortcut={keyboardShortcut}
+  keyboardShortcut=""
   mobileQuery={mobileQuery}
   persistOpen={persistOpen}
   persistenceKey={persistenceKey}
@@ -50,3 +50,18 @@ const providerStyle = typeof style === "string" ? style : { "--sidebar-width": s
 >
   <slot />
 </SidebarPrimitive.Provider>
+
+<script>
+  import { claimHotkey, isEditableTarget } from "@hmziqrs/brand-core/interactive";
+
+  window.addEventListener("keydown", (event) => {
+    if (!(event.ctrlKey || event.metaKey) || isEditableTarget(event.target)) return;
+    for (const provider of document.querySelectorAll<HTMLElement>("[data-brand-hotkey]")) {
+      const shortcut = provider.dataset.brandHotkey ?? "";
+      if (!shortcut || event.key.toLowerCase() !== shortcut.toLowerCase()) continue;
+      if (!claimHotkey(event, provider)) continue;
+      provider.dispatchEvent(new CustomEvent("sidebar:toggle"));
+      return;
+    }
+  });
+</script>

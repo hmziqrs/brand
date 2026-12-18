@@ -14,7 +14,10 @@ import FooterShell from "./footer-shell.astro";
 import FooterBrand from "./footer-brand.astro";
 import FooterColumns from "./footer-columns.astro";
 import FooterSocials from "./footer-socials.astro";
+import { platformOf } from "@hmziqrs/brand-core/social";
 import { footerLink, linkSegments } from "./footer-ui";
+import { getLocale, baseLocale as projectBaseLocale, locales as projectLocales } from "$paraglide/runtime.js";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 
 export type Props = SiteFooterProps & Omit<HTMLAttributes<"footer">, "children" | keyof SiteFooterProps>;
 
@@ -57,11 +60,16 @@ const columns: readonly FooterColumn[] =
     links: col.links.map((l) => ({ ...l, href: config.link(l.href), external: l.external ?? config.isExternal(l.href) })),
   }));
 
+const asSocial = (s: Social | { label: string; href: string }): Social =>
+  "platform" in s ? s : { platform: platformOf(s.label) ?? platformOf(s.href) ?? "link", href: s.href, label: s.label };
 const legacySocials: Social[] = [...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])];
-const socials: readonly Social[] = socialsProp ?? (legacySocials.length ? legacySocials : config.socials.map((s) => ({ ...s, href: config.link(s.href) })));
+const socials: readonly Social[] = socialsProp?.map(asSocial) ?? (legacySocials.length ? legacySocials : config.socials.map((s) => ({ ...s, href: config.link(s.href) })));
 
 const note = noteProp;
-const feedRss = config.feeds.rss ? config.link(config.feeds.rss) : undefined;
+const footerLocale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const feedRss = config.feeds.rss
+  ? config.link(localizedPath(config.feeds.rss, footerLocale, { locales: projectLocales, baseLocale: projectBaseLocale }))
+  : undefined;
 const rssInLinks = Boolean(feedRss && (socials.some((s) => s.platform === "rss") || columns.some((c) => c.links.some((l) => l.href === feedRss))));
 const rssDefault = rssInLinks ? undefined : feedRss;
 const rss = rssProp === false ? undefined : (rssProp ?? rssDefault);

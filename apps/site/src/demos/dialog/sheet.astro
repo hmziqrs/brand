@@ -1,0 +1,21 @@
+---
+import Sheet from "#brand/starwind/sheet/index.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+---
+
+<Sheet.Root>
+  <Sheet.Trigger asChild>
+    <Button variant="outline">Open filters</Button>
+  </Sheet.Trigger>
+  <Sheet.Content>
+    <Sheet.Header>
+      <Sheet.Title>Filters</Sheet.Title>
+      <Sheet.Description>Narrow the list by status and owner.</Sheet.Description>
+    </Sheet.Header>
+    <Sheet.Footer>
+      <Sheet.Close asChild>
+        <Button variant="outline">Done</Button>
+      </Sheet.Close>
+    </Sheet.Footer>
+  </Sheet.Content>
+</Sheet.Root>

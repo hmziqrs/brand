@@ -18,6 +18,8 @@
 		locales = projectLocales,
 		baseLocale = projectBaseLocale,
 		basePath = brandSite().basePath,
+		hrefFor,
+		align = "end",
 		labels,
 		"data-slot": slot = "locale-switcher",
 		class: className,
@@ -31,12 +33,12 @@
 	const options = $derived(
 		locales.map((code) => ({
 			code,
-			link: localizedLink(path, code, { current: locale, routing: { locales, baseLocale, basePath } }),
+			link: hrefFor ? { href: hrefFor(code) } : localizedLink(path, code, { current: locale, routing: { locales, baseLocale, basePath } }),
 		})),
 	);
 </script>
 
-<details data-slot={slot} data-locale={locale} class={cn("relative inline-block", className)} {...rest}>
+<details data-slot={slot} data-locale={locale} class={cn("group relative inline-block", className)} {...rest}>
 	<summary
 		data-slot="locale-switcher-trigger"
 		data-nav-aura
@@ -49,7 +51,7 @@
 	<ul
 		data-slot="locale-switcher-list"
 		aria-label={label}
-		class="absolute end-0 z-50 mt-1 flex min-w-40 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10"
+		class="absolute {align === 'start' ? 'start-0' : 'end-0'} z-50 mt-1 hidden min-w-40 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10 group-open:flex"
 	>
 		{#each options as option (option.code)}
 			<li>

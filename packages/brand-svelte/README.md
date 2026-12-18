@@ -40,7 +40,6 @@ src/lib/
 │   ├── sections/       heroes, feature sections and footers
 │   ├── content/        content-page blocks
 │   ├── app/            app blocks; state.svelte.ts holds the shared state helpers
-│   ├── live/           the /live demos and pages
 │   ├── saas/           app window and person blocks
 │   ├── showcase/       the showcase block and its trend chart
 │   └── micro/          Storybook stories for the small pieces (controls, data, feedback, inputs, media, surfaces)
@@ -378,16 +377,9 @@ the Pages layout (`r/svelte/`, `r/astro/`, `theme.css`) the workflow deploys.
 ## Live components
 
 `LiveBentoCard` cycles through images, text, and moving materials inside a
-Bento tile. `/live` shows four treatments. Pass your own scenes, or use
-`showcase`, `words`, `materials`, or `gallery`. Pause, scene selection,
-offscreen suspension, and reduced motion are built in.
-
-`LiveWidget` fills a Bento media slot with downloads, builds, active previews,
-file sync, or presence. `LiveActivity` expands a task; `LiveNotification`
-keeps its status nearby. Demos run automatically with pause, replay,
-and reduced-motion support. Pass a snapshot to render your own data.
-Both starters expose `/live`, `/live/product`, `/live/workspace`, and
-`/live/studio`.
+Bento tile. Pass your own scenes, or use `showcase`, `words`, `materials`, or
+`gallery`. Pause, scene selection, offscreen suspension, and reduced motion are
+built in.
 
 ## Material text
 

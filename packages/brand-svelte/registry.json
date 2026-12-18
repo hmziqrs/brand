@@ -21,7 +21,6 @@
 			],
 			"registryDependencies": [
 				"local:brand-icon",
-				"local:button-link",
 				"local:commitment-cards",
 				"local:container",
 				"local:experience-rail",
@@ -31,6 +30,7 @@
 				"local:picture-card",
 				"local:section-head",
 				"local:site-blocks-shared",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -51,7 +51,6 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:button-link",
 				"local:cta-panel",
 				"local:icon-tile",
 				"local:mark",
@@ -60,6 +59,7 @@
 				"local:prose",
 				"local:rich-blocks",
 				"local:site-page",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -645,7 +645,8 @@
 			"title": "brand-icon",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -667,7 +668,6 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
@@ -726,8 +726,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:brand-icon",
 				"local:mark",
-				"local:social-icon",
 				"local:themed-image",
 				"local:ui-button",
 				"local:utils"
@@ -906,6 +906,27 @@
 			]
 		},
 		{
+			"name": "chip",
+			"type": "registry:lib",
+			"title": "chip",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:marker",
+				"local:tag",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/chip.svelte",
+					"type": "registry:file",
+					"target": "components/chip.svelte"
+				}
+			]
+		},
+		{
 			"name": "code-block",
 			"type": "registry:lib",
 			"title": "code-block",
@@ -916,6 +937,7 @@
 			],
 			"registryDependencies": [
 				"local:copy-button",
+				"local:tab-strip",
 				"local:utils"
 			],
 			"files": [
@@ -923,11 +945,6 @@
 					"path": "src/lib/components/code-block.svelte",
 					"type": "registry:file",
 					"target": "components/code-block.svelte"
-				},
-				{
-					"path": "src/lib/components/code-id.ts",
-					"type": "registry:file",
-					"target": "components/code-id.ts"
 				},
 				{
 					"path": "src/lib/components/code-tokenize.ts",
@@ -1049,9 +1066,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:command",
-				"local:copy-button",
-				"local:utils"
+				"local:copy-row"
 			],
 			"files": [
 				{
@@ -1070,9 +1085,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:command",
-				"local:copy-button",
-				"local:utils"
+				"local:copy-row"
 			],
 			"files": [
 				{
@@ -1093,7 +1106,6 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:glass",
 				"local:list-row",
 				"local:ui-kbd",
@@ -1195,6 +1207,28 @@
 			]
 		},
 		{
+			"name": "components",
+			"type": "registry:lib",
+			"title": "components",
+			"description": "Files from \"components\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
+			"dependencies": [],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/bento-tile.svelte",
+					"type": "registry:file",
+					"target": "components/bento-tile.svelte"
+				},
+				{
+					"path": "src/lib/components/code-id.ts",
+					"type": "registry:file",
+					"target": "components/code-id.ts"
+				}
+			]
+		},
+		{
 			"name": "confirm-action",
 			"type": "registry:lib",
 			"title": "confirm-action",
@@ -1256,7 +1290,6 @@
 				"local:channel-card",
 				"local:content-blocks-shared",
 				"local:marker",
-				"local:social-icon",
 				"local:utils"
 			],
 			"files": [
@@ -1305,7 +1338,6 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:mark",
 				"local:turnstile",
 				"local:ui-button",
@@ -1331,11 +1363,11 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:button-link",
+				"local:brand-icon",
 				"local:channel-card",
 				"local:prose",
 				"local:site-page",
-				"local:social-icon"
+				"local:ui-button"
 			],
 			"files": [
 				{
@@ -1405,6 +1437,27 @@
 					"path": "src/lib/components/copy-button.svelte",
 					"type": "registry:file",
 					"target": "components/copy-button.svelte"
+				}
+			]
+		},
+		{
+			"name": "copy-row",
+			"type": "registry:lib",
+			"title": "copy-row",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:command",
+				"local:copy-button",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/copy-row.svelte",
+					"type": "registry:file",
+					"target": "components/copy-row.svelte"
 				}
 			]
 		},
@@ -1511,11 +1564,6 @@
 					"path": "src/lib/components/donate/donate-wallet.svelte",
 					"type": "registry:file",
 					"target": "components/donate/donate-wallet.svelte"
-				},
-				{
-					"path": "src/lib/i18n.ts",
-					"type": "registry:file",
-					"target": "i18n.ts"
 				}
 			]
 		},
@@ -1576,13 +1624,12 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:button-link",
+				"local:brand-icon",
 				"local:container",
 				"local:content-blocks-shared",
 				"local:marker",
 				"local:picture-grid",
 				"local:release-timeline",
-				"local:social-icon",
 				"local:tag",
 				"local:ui-button",
 				"local:utils"
@@ -1823,9 +1870,9 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:brand-icon",
 				"local:container",
 				"local:copy-button",
-				"local:crypto-donate",
 				"local:docs-pager",
 				"local:docs-search",
 				"local:docs-sidebar",
@@ -1836,7 +1883,6 @@
 				"local:reading-shell",
 				"local:site-footer",
 				"local:site-layout",
-				"local:social-icon",
 				"local:tag",
 				"local:theme-toggle",
 				"local:utils",
@@ -1905,7 +1951,6 @@
 			],
 			"registryDependencies": [
 				"local:container",
-				"local:crypto-donate",
 				"local:docs-blocks",
 				"local:docs-pager",
 				"local:docs-search",
@@ -1913,6 +1958,7 @@
 				"local:post-contents",
 				"local:prose",
 				"local:rail",
+				"local:reading-shell",
 				"local:tag",
 				"local:utils"
 			],
@@ -1935,7 +1981,6 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:glass",
 				"local:ui-kbd",
 				"local:utils"
@@ -2097,12 +2142,11 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:button-link",
-				"local:crypto-donate",
 				"local:list-row",
 				"local:page-intro",
 				"local:segmented",
 				"local:tag",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -2256,16 +2300,17 @@
 			],
 			"registryDependencies": [
 				"local:brand-icon",
-				"local:button-link",
 				"local:cta-panel",
 				"local:empty-note",
 				"local:mark",
 				"local:question",
 				"local:questions",
 				"local:rail",
+				"local:reading-shell",
 				"local:rich-blocks",
 				"local:search-box",
 				"local:section",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -2353,7 +2398,6 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:list-row",
 				"local:ui-button",
 				"local:ui-progress",
@@ -2572,8 +2616,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:brand-icon",
 				"local:mark",
-				"local:social-icon",
 				"local:utils"
 			],
 			"files": [
@@ -2774,8 +2818,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:command-box",
 				"local:container",
+				"local:copy-row",
 				"local:fit-wordmark",
 				"local:footer-brand",
 				"local:footer-columns",
@@ -3084,11 +3128,11 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:button-link",
 				"local:checks",
-				"local:command-bar",
-				"local:segmented",
+				"local:copy-row",
+				"local:tab-strip",
 				"local:tag",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -3108,11 +3152,11 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:button-link",
 				"local:code-block",
 				"local:install-block",
 				"local:page-intro",
 				"local:tag",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -3194,6 +3238,7 @@
 				"local:channel-card",
 				"local:check-list",
 				"local:checks",
+				"local:chip",
 				"local:code-block",
 				"local:code-lines",
 				"local:collection-app-blocks",
@@ -3206,6 +3251,7 @@
 				"local:comment-list",
 				"local:comment-thread",
 				"local:commitment-cards",
+				"local:components",
 				"local:confirm-action",
 				"local:consent-banner",
 				"local:contact-channels",
@@ -3215,6 +3261,7 @@
 				"local:container",
 				"local:content-blocks-shared",
 				"local:copy-button",
+				"local:copy-row",
 				"local:corner-rings",
 				"local:crypto-donate",
 				"local:cta-panel",
@@ -3297,12 +3344,7 @@
 				"local:line-tabs",
 				"local:link-bar",
 				"local:list-row",
-				"local:live-activity",
 				"local:live-bento-card",
-				"local:live-demo",
-				"local:live-notification",
-				"local:live-pages",
-				"local:live-widget",
 				"local:locale-suggest",
 				"local:locale-switcher",
 				"local:localized-head",
@@ -3351,6 +3393,7 @@
 				"local:pricing-compare",
 				"local:pricing-page",
 				"local:product-hero",
+				"local:product-visuals",
 				"local:product-window",
 				"local:project-card",
 				"local:project-detail",
@@ -3438,6 +3481,7 @@
 				"local:surface-bento",
 				"local:surface-tile",
 				"local:system-overview",
+				"local:tab-strip",
 				"local:table-app-blocks",
 				"local:table-pagination",
 				"local:table-skeleton-rows",
@@ -3611,7 +3655,6 @@
 			],
 			"registryDependencies": [
 				"local:brand-icon",
-				"local:button-link",
 				"local:code-block",
 				"local:hero",
 				"local:hero-note",
@@ -3658,17 +3701,17 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:button-link",
-				"local:crypto-donate",
 				"local:cta-panel",
 				"local:legal-section",
 				"local:mark",
 				"local:page-intro",
 				"local:post-contents",
 				"local:prose",
+				"local:reading-shell",
 				"local:rich-blocks",
 				"local:section",
 				"local:summary-box",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -3745,11 +3788,10 @@
 			"title": "line-tabs",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"bits-ui@^2.18.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:utils"
+				"local:tab-strip"
 			],
 			"files": [
 				{
@@ -3768,8 +3810,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:copy-button",
-				"local:utils"
+				"local:copy-row"
 			],
 			"files": [
 				{
@@ -3799,25 +3840,6 @@
 			]
 		},
 		{
-			"name": "live-activity",
-			"type": "registry:lib",
-			"title": "live-activity",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:live-widget"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/live-activity.svelte",
-					"type": "registry:file",
-					"target": "components/live-activity.svelte"
-				}
-			]
-		},
-		{
 			"name": "live-bento-card",
 			"type": "registry:lib",
 			"title": "live-bento-card",
@@ -3840,110 +3862,6 @@
 			]
 		},
 		{
-			"name": "live-demo",
-			"type": "registry:lib",
-			"title": "live-demo",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:live-activity",
-				"local:live-notification",
-				"local:live-widget"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/live/live-demo.svelte",
-					"type": "registry:file",
-					"target": "blocks/live/live-demo.svelte"
-				}
-			]
-		},
-		{
-			"name": "live-notification",
-			"type": "registry:lib",
-			"title": "live-notification",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:live-widget"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/live-notification.svelte",
-					"type": "registry:file",
-					"target": "components/live-notification.svelte"
-				}
-			]
-		},
-		{
-			"name": "live-pages",
-			"type": "registry:lib",
-			"title": "live-pages",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:bento",
-				"local:code-block",
-				"local:container",
-				"local:live-activity",
-				"local:live-bento-card",
-				"local:live-notification",
-				"local:live-widget",
-				"local:locale-switcher",
-				"local:mark",
-				"local:utils",
-				"local:wordmark"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/live/live-pages.svelte",
-					"type": "registry:file",
-					"target": "blocks/live/live-pages.svelte"
-				},
-				{
-					"path": "src/lib/components/bento-tile.svelte",
-					"type": "registry:file",
-					"target": "components/bento-tile.svelte"
-				},
-				{
-					"path": "src/lib/templates/live-pages.svelte",
-					"type": "registry:file",
-					"target": "templates/live-pages.svelte"
-				}
-			]
-		},
-		{
-			"name": "live-widget",
-			"type": "registry:lib",
-			"title": "live-widget",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
-			],
-			"registryDependencies": [
-				"local:crypto-donate",
-				"local:glass",
-				"local:rolling-number",
-				"local:shader-material",
-				"local:ui-button",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/live-widget.svelte",
-					"type": "registry:file",
-					"target": "components/live-widget.svelte"
-				}
-			]
-		},
-		{
 			"name": "locale-suggest",
 			"type": "registry:lib",
 			"title": "locale-suggest",
@@ -3953,9 +3871,9 @@
 			],
 			"registryDependencies": [
 				"local:banner",
-				"local:crypto-donate",
 				"local:mark",
-				"local:ui-button"
+				"local:ui-button",
+				"local:utils"
 			],
 			"files": [
 				{
@@ -3985,7 +3903,6 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:mark",
 				"local:ui-button",
 				"local:utils"
@@ -4012,8 +3929,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
-				"local:mark"
+				"local:mark",
+				"local:utils"
 			],
 			"files": [
 				{
@@ -4358,7 +4275,6 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
@@ -4421,7 +4337,6 @@
 			"registryDependencies": [
 				"local:announcement",
 				"local:brand-icon",
-				"local:button-link",
 				"local:container",
 				"local:glass",
 				"local:mark",
@@ -4448,10 +4363,10 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:button-link",
 				"local:mark",
 				"local:newsletter-form",
-				"local:section-block"
+				"local:section-block",
+				"local:ui-button"
 			],
 			"files": [
 				{
@@ -4470,7 +4385,6 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:mark",
 				"local:ui-button",
 				"local:ui-input",
@@ -4584,7 +4498,6 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
@@ -4643,8 +4556,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:tag",
-				"local:utils"
+				"local:tab-strip"
 			],
 			"files": [
 				{
@@ -4855,7 +4767,6 @@
 			],
 			"registryDependencies": [
 				"local:back-link",
-				"local:button-link",
 				"local:byline",
 				"local:code-block",
 				"local:cta-panel",
@@ -4868,9 +4779,11 @@
 				"local:post-list",
 				"local:prose",
 				"local:pull-quote",
+				"local:reading-shell",
 				"local:section",
 				"local:share-bar",
 				"local:summary-box",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -4963,7 +4876,6 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
-				"local:crypto-donate",
 				"local:empty-note",
 				"local:line-art",
 				"local:mark",
@@ -4990,7 +4902,6 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:mark",
 				"local:tag",
 				"local:utils"
@@ -5012,11 +4923,11 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:button-link",
 				"local:check-list",
 				"local:corner-rings",
 				"local:line-art",
 				"local:tag",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -5037,10 +4948,10 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:button-link",
 				"local:section-head",
-				"local:segmented",
 				"local:site-blocks-shared",
+				"local:tab-strip",
+				"local:ui-button",
 				"local:ui-switch",
 				"local:utils"
 			],
@@ -5067,7 +4978,7 @@
 				"local:hero-shell",
 				"local:pricing-card",
 				"local:pricing-compare",
-				"local:segmented",
+				"local:tab-strip",
 				"local:tag",
 				"local:utils"
 			],
@@ -5089,7 +5000,7 @@
 			],
 			"registryDependencies": [
 				"local:accent-title",
-				"local:command-box",
+				"local:copy-row",
 				"local:hero-shell",
 				"local:utils"
 			],
@@ -5098,6 +5009,25 @@
 					"path": "src/lib/blocks/sections/product-hero.svelte",
 					"type": "registry:file",
 					"target": "blocks/sections/product-hero.svelte"
+				}
+			]
+		},
+		{
+			"name": "product-visuals",
+			"type": "registry:lib",
+			"title": "product-visuals",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/showcase/trend-chart.svelte",
+					"type": "registry:file",
+					"target": "blocks/showcase/trend-chart.svelte"
 				}
 			]
 		},
@@ -5132,10 +5062,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:button-link",
-				"local:crypto-donate",
 				"local:mark",
 				"local:tag",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -5157,9 +5086,7 @@
 			],
 			"registryDependencies": [
 				"local:back-link",
-				"local:button-link",
 				"local:code-block",
-				"local:crypto-donate",
 				"local:list-row",
 				"local:mark",
 				"local:page-intro",
@@ -5168,6 +5095,7 @@
 				"local:terminal-body",
 				"local:terminal-line",
 				"local:terminal-window",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -5302,9 +5230,9 @@
 			],
 			"registryDependencies": [
 				"local:brand-icon",
-				"local:button-link",
 				"local:icon-tile",
 				"local:tag",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -5409,7 +5337,6 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:rail-group",
 				"local:rail-item",
 				"local:utils"
@@ -5452,7 +5379,6 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:tag",
 				"local:utils"
 			],
@@ -5539,16 +5465,15 @@
 			],
 			"registryDependencies": [
 				"local:big-numbers",
-				"local:button-link",
 				"local:container",
 				"local:content-blocks-shared",
-				"local:crypto-donate",
 				"local:drag-window",
 				"local:material-wash",
 				"local:product-hero",
 				"local:release-filters",
 				"local:release-head",
 				"local:release-notes",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -5569,7 +5494,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:content-blocks-shared",
+				"local:chip",
 				"local:search-box",
 				"local:topic-chips",
 				"local:utils"
@@ -5592,8 +5517,7 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
-				"local:crypto-donate",
-				"local:kind-tag",
+				"local:tag",
 				"local:utils"
 			],
 			"files": [
@@ -5636,10 +5560,10 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:code-block",
 				"local:content-blocks-shared",
 				"local:inline-code",
-				"local:kind-tag",
+				"local:tab-strip",
+				"local:tag",
 				"local:utils"
 			],
 			"files": [
@@ -5702,15 +5626,14 @@
 			],
 			"registryDependencies": [
 				"local:big-numbers",
-				"local:button-link",
 				"local:content-blocks-shared",
-				"local:crypto-donate",
 				"local:page-intro",
 				"local:past-releases",
 				"local:release-filters",
 				"local:release-picture",
 				"local:release-timeline",
 				"local:section",
+				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
@@ -5843,7 +5766,6 @@
 			],
 			"registryDependencies": [
 				"local:brand-icon",
-				"local:button-link",
 				"local:code-block",
 				"local:hero",
 				"local:hero-note",
@@ -5913,7 +5835,6 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
@@ -6150,7 +6071,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:utils"
+				"local:tab-strip"
 			],
 			"files": [
 				{
@@ -6170,7 +6091,6 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:ring-gauge",
 				"local:utils"
 			],
@@ -6395,11 +6315,10 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:brand-icon",
 				"local:copy-button",
-				"local:crypto-donate",
-				"local:link-bar",
+				"local:copy-row",
 				"local:mark",
-				"local:social-icon",
 				"local:utils"
 			],
 			"files": [
@@ -6575,9 +6494,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:mark",
-				"local:theme-init"
+				"local:theme-init",
+				"local:utils"
 			],
 			"files": [
 				{
@@ -6740,12 +6659,10 @@
 			"title": "social-icon",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:brand-icon",
-				"local:utils"
+				"local:brand-icon"
 			],
 			"files": [
 				{
@@ -7081,17 +6998,16 @@
 			"title": "system-overview",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
 				"local:container",
-				"local:crypto-donate",
 				"local:glass",
 				"local:mark",
 				"local:marker",
 				"local:material-card",
 				"local:notice",
+				"local:product-visuals",
 				"local:ring-gauge",
 				"local:rings",
 				"local:segmented",
@@ -7100,15 +7016,9 @@
 				"local:tag",
 				"local:ui-button",
 				"local:ui-kbd",
-				"local:utils",
 				"local:wordmark"
 			],
 			"files": [
-				{
-					"path": "src/lib/blocks/showcase/trend-chart.svelte",
-					"type": "registry:file",
-					"target": "blocks/showcase/trend-chart.svelte"
-				},
 				{
 					"path": "src/lib/templates/system-overview.stories-data.ts",
 					"type": "registry:file",
@@ -7118,6 +7028,26 @@
 					"path": "src/lib/templates/system-overview.svelte",
 					"type": "registry:file",
 					"target": "templates/system-overview.svelte"
+				}
+			]
+		},
+		{
+			"name": "tab-strip",
+			"type": "registry:lib",
+			"title": "tab-strip",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:tag",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/tab-strip.svelte",
+					"type": "registry:file",
+					"target": "components/tab-strip.svelte"
 				}
 			]
 		},
@@ -7155,7 +7085,6 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -7241,7 +7170,6 @@
 				"local:brand-icon",
 				"local:code-lines",
 				"local:copy-button",
-				"local:crypto-donate",
 				"local:glass",
 				"local:horizon-rings",
 				"local:mark",
@@ -7555,7 +7483,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:marker",
+				"local:chip",
 				"local:utils"
 			],
 			"files": [
@@ -7613,7 +7541,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:segmented",
+				"local:tab-strip",
 				"local:ui-button",
 				"local:ui-switch",
 				"local:utils"
@@ -8131,7 +8059,6 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -8344,7 +8271,8 @@
 			"description": "shadcn-svelte's checkbox, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
 				"@lucide/svelte@^1.52.0",
-				"bits-ui@^2.18.0"
+				"bits-ui@^2.18.0",
+				"tailwind-variants@^3.3.1"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -9035,7 +8963,9 @@
 			"type": "registry:ui",
 			"title": "ui-input",
 			"description": "shadcn-svelte's input, vendored with the brand's changes (packages/brand-svelte/README.md).",
-			"dependencies": [],
+			"dependencies": [
+				"tailwind-variants@^3.3.1"
+			],
 			"registryDependencies": [
 				"local:utils"
 			],
@@ -9247,7 +9177,8 @@
 			"title": "ui-label",
 			"description": "shadcn-svelte's label, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
-				"bits-ui@^2.18.0"
+				"bits-ui@^2.18.0",
+				"tailwind-variants@^3.3.1"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -9714,7 +9645,8 @@
 			"title": "ui-progress",
 			"description": "shadcn-svelte's progress, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
-				"bits-ui@^2.18.0"
+				"bits-ui@^2.18.0",
+				"tailwind-variants@^3.3.1"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -10289,10 +10221,11 @@
 			"title": "ui-slider",
 			"description": "shadcn-svelte's slider, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
-				"bits-ui@^2.18.0"
+				"@hmziqrs/brand-core@0.2.7",
+				"bits-ui@^2.18.0",
+				"tailwind-variants@^3.3.1"
 			],
 			"registryDependencies": [
-				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
@@ -10329,6 +10262,11 @@
 					"path": "src/lib/ui/sonner/sonner.svelte",
 					"type": "registry:file",
 					"target": "sonner/sonner.svelte"
+				},
+				{
+					"path": "src/lib/ui/sonner/toaster-owner.svelte.ts",
+					"type": "registry:file",
+					"target": "sonner/toaster-owner.svelte.ts"
 				}
 			]
 		},
@@ -10482,7 +10420,9 @@
 			"type": "registry:ui",
 			"title": "ui-textarea",
 			"description": "shadcn-svelte's textarea, vendored with the brand's changes (packages/brand-svelte/README.md).",
-			"dependencies": [],
+			"dependencies": [
+				"tailwind-variants@^3.3.1"
+			],
 			"registryDependencies": [
 				"local:utils"
 			],
@@ -10657,6 +10597,16 @@
 					"path": "src/lib/brand-utils.ts",
 					"type": "registry:file",
 					"target": "brand-utils.ts"
+				},
+				{
+					"path": "src/lib/direction.svelte.ts",
+					"type": "registry:file",
+					"target": "direction.svelte.ts"
+				},
+				{
+					"path": "src/lib/i18n.ts",
+					"type": "registry:file",
+					"target": "i18n.ts"
 				}
 			]
 		},
@@ -10713,8 +10663,8 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:command-box",
 				"local:container",
+				"local:copy-row",
 				"local:footer-brand",
 				"local:footer-columns",
 				"local:footer-shell",

@@ -159,14 +159,14 @@ them; only `--radius-xs`, which core lacks, is kept).
 
 Each piece sits on one layer, and the layer says what it may render:
 
-| Layer            | Pieces                                                                                                     | May                                                                                | May not                                                                                                  |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Tokens and logic | `@hmziqrs/brand-core`                                                                                      | class recipes, data, pure helpers                                                  | render                                                                                                   |
-| Primitives       | small `components/` and `blocks/site/` pieces                                                              | spread rest, set `data-slot`                                                       | render an h1/h2 or a Container, read the site config (except ThemedImage and SocialIcon for `site.link`) |
-| Pieces           | `components/`, `blocks/content/`                                                                           | read the site config for defaults, render an h3 or the `as` level                  | render a Container or an h1, fix their own width                                                         |
-| Sections         | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers                     | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, put anything before their heading                                                      |
-| Templates        | SitePage, PostArticle, LegalDocument, NotFoundPage, ReleaseTimelinePage, MagazineIndex, BlogIndex, FaqPage | compose sections, one title section first                                          | render a Container directly, put a slot before the title                                                 |
-| Shell            | SiteLayout                                                                                                 | html, head, NavBar, main rhythm, footer, dev check                                 | set type                                                                                                 |
+| Layer            | Pieces                                                                                                     | May                                                                                | May not                                                                                   |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Tokens and logic | `@hmziqrs/brand-core`                                                                                      | class recipes, data, pure helpers                                                  | render                                                                                    |
+| Primitives       | small `components/` and `blocks/site/` pieces                                                              | spread rest, set `data-slot`                                                       | render an h1/h2 or a Container, read the site config (except ThemedImage for `site.link`) |
+| Pieces           | `components/`, `blocks/content/`                                                                           | read the site config for defaults, render an h3 or the `as` level                  | render a Container or an h1, fix their own width                                          |
+| Sections         | Section, SectionHead, Hero, PageIntro, PostHeader, NewsletterBand, NavBar, the footers                     | own one Container, render the h2 through SectionHead; title sections render the h1 | nest a Container, put anything before their heading                                       |
+| Templates        | SitePage, PostArticle, LegalDocument, NotFoundPage, ReleaseTimelinePage, MagazineIndex, BlogIndex, FaqPage | compose sections, one title section first                                          | render a Container directly, put a slot before the title                                  |
+| Shell            | SiteLayout                                                                                                 | html, head, NavBar, main rhythm, footer, dev check                                 | set type                                                                                  |
 
 ## Piece conventions
 
@@ -213,7 +213,7 @@ brand rule or by the lab's behavior before it was deleted:
    classes (h-8 small, h-9 default, h-10 large, `text-sm`, `link` included).
    Starwind's `default` (black) variant still exists under its own name.
 2. **Status colors never fill solid behind text**. The
-   `info`, `success`, `warning` and `error` variants of Button and Badge use
+   `info`, `success`, `warning` and `error` variants of Button use
    the soft recipe (`bg-success/10 text-success dark:bg-success/20`), like
    the Svelte kit's destructive button. Progress and slider indicators keep their
    solid fills: nothing is printed on them. Orange (`primary`) and the
@@ -262,8 +262,9 @@ give the piece its own classes rather than editing stock:
   `text-base`.
 - Table head cells use `text-muted-foreground` (Starwind) where the Svelte kit uses
   `text-foreground`; the height is `h-10` in both.
-- Badge defaults to `text-sm` `px-3` (md); the brand's Tag recipe
-  (`h-5 px-2 text-xs rounded-pill`) is carried by the Tag piece itself.
+- Badge is the stock pill (`h-5 px-2 py-1 text-xs`, one size) and matches the
+  Svelte kit's `ui/badge`. Brand pills use the Tag piece, which has tones and the
+  `soft`, `solid` and `outline` variants (`h-5 px-2 text-xs rounded-pill`).
 - Alert is `p-4` with a `text-lg` title (Starwind) against the Svelte kit's
   `px-4 py-3` `text-sm` grid; Notice carries that layout on the piece,
   and the title element is a div now (change 5 above).
@@ -300,9 +301,12 @@ is one of these:
     markups are already in.
   - `CodeBlock` renders every tab's panel at build time and only shows and
     hides them; the raw code rides along in `data-code` for the copy button.
-  - `Segmented` and `TopicChips` set `aria-pressed` in their group and
-    bubble a `segmented-change` / `topic-change` CustomEvent with the value
-    (the Astro stand-in for the Svelte kit's `onvaluechange` / `onChange` props).
+  - `TabStrip` (and `TopicChips`) set `aria-pressed` or `aria-selected` in their
+    group and bubble a `brand:tab-strip-change` / `topic-change` CustomEvent with
+    the value (the Astro stand-in for the Svelte kit's `onvaluechange` /
+    `onChange` props). `segmented-change` is kept only on the deprecated
+    `Segmented` alias. `DocsSearch` bubbles a `brand:docs-search` CustomEvent with
+    `{ query }` from its root, where the Svelte kit calls `onsearch`.
   - `Scene` mounts through core's `mountScene` in a dynamic import, so
     three.js only downloads when a scene is on the page. **A project using
     Scene installs `three` itself** (core's optional peer; the astro-app

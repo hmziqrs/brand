@@ -5,7 +5,6 @@ import type { Root } from "#brand/types.ts";
 import ChannelCard from "#brand/components/channel-card.astro";
 import Marker from "#brand/components/marker.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
-import SocialIcon from "#brand/components/social-icon.astro";
 import type { Channel } from "./types";
 import type { ContactChannelsProps } from "@hmziqrs/brand-core/props";
 
@@ -30,12 +29,12 @@ const view = channels.map((c) => ({
 <div data-slot="contact-channels" data-variant={variant} class={className} {...rest}>
   {
     variant === "cards" ? (
-      <ul class={cn("grid gap-4 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3", cols === 4 && "lg:grid-cols-4")}>
+      <ul class={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3", cols === 4 && "lg:grid-cols-4")}>
         {view.map(({ Icon, ...c }) => (
           <li class="flex min-w-0">
             <ChannelCard href={c.href} label={c.name} value={c.handle} summary={c.summary} primary={c.oxide} copy={Boolean(c.copyText)} copyText={c.copyText} labels={labels} class="w-full">
               <Fragment slot="icon">
-                {c.logo ? <BrandIcon icon={c.logo} class="size-5" /> : Icon ? <Icon class="size-5" /> : c.platform ? <SocialIcon platform={c.platform} /> : null}
+                {c.logo ? <BrandIcon icon={c.logo} class="size-5" /> : Icon ? <Icon class="size-5" /> : c.platform ? <BrandIcon platform={c.platform} /> : null}
               </Fragment>
             </ChannelCard>
           </li>
@@ -47,7 +46,7 @@ const view = channels.map((c) => ({
           <li class="col-span-3 grid grid-cols-subgrid">
             <ChannelCard variant="row" href={c.href} label={c.name} value={c.handle} summary={c.summary} labels={labels}>
               <Fragment slot="icon">
-                {c.logo ? <BrandIcon icon={c.logo} class="size-4" /> : Icon ? <Icon class="size-4" /> : c.platform ? <SocialIcon platform={c.platform} /> : null}
+                {c.logo ? <BrandIcon icon={c.logo} class="size-4" /> : Icon ? <Icon class="size-4" /> : c.platform ? <BrandIcon platform={c.platform} /> : null}
               </Fragment>
             </ChannelCard>
           </li>

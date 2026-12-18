@@ -263,7 +263,7 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
         const wrap = document.createElement("span");
         wrap.dataset.docsHeadingCopy = "";
         wrap.className =
-          "absolute top-1 start-0 -ms-8 inline-flex opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none print:hidden";
+          "absolute top-1 start-0 max-md:-ms-6 md:-ms-8 max-md:[&>*]:size-6 inline-flex opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none print:hidden";
         const clone = source.cloneNode(true) as HTMLElement;
         const target = clone.matches("[data-slot='copy-button']") ? clone : clone.querySelector<HTMLElement>("[data-slot='copy-button']");
         if (!target) continue;
@@ -279,5 +279,5 @@ const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
       for (const wrap of wraps) wrap.remove();
       for (const heading of headings) heading.classList.remove("group", "relative");
     };
-  });
+  }, { skipIslands: true });
 </script>

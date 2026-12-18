@@ -102,7 +102,7 @@
 	{orientation}
 	controlSlot="setting-row-control"
 	data-status={shown}
-	class={cn("group/row px-4 py-4 sm:px-6", className)}
+	class={cn("group/row relative px-4 py-4 sm:px-6", className)}
 	label={labelContent}
 	description={description ? descriptionContent : undefined}
 	error={error ? errorContent : undefined}

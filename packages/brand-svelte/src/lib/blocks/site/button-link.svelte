@@ -5,7 +5,7 @@
 	let {
 		href,
 		variant = "default",
-		size = "default",
+		size,
 		class: className,
 		children,
 		...rest

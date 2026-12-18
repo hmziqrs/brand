@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { brandSite } from "$brand/site.js";
+	import { brandLocale } from "$brand/i18n.js";
+	import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+	import { baseLocale, locales } from "$paraglide/runtime.js";
 	import { brandkit_kit_post_author_on } from "$paraglide/messages/brandkit_kit_post_author_on.js";
 	import { isolate } from "@hmziqrs/brand-core/i18n/format";
 	import { brandkit_kit_post_written_by } from "$paraglide/messages/brandkit_kit_post_written_by.js";
@@ -9,7 +12,7 @@
 	import { focusRing, type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import Mark from "$brand/components/mark.svelte";
-	import SocialIcon from "$brand/components/social-icon.svelte";
+	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import ThemedImage from "$brand/components/themed-image.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 
@@ -37,7 +40,10 @@
 				}
 			: undefined,
 	);
-	const author: Author | undefined = $derived(authorProp ?? legacy ?? brandSite().author);
+	const bylineLocale = brandLocale();
+	const localizedAuthor = (candidate: Author | undefined): Author | undefined =>
+		candidate?.href?.startsWith("/") ? { ...candidate, href: localizedPath(candidate.href, bylineLocale, { locales, baseLocale }) } : candidate;
+	const author: Author | undefined = $derived(localizedAuthor(authorProp ?? legacy ?? brandSite().author));
 	const markSymbol = $derived(author?.symbol ?? (author ? author.name.slice(0, 1).toUpperCase() + author.name.slice(1, 2).toLowerCase() : ""));
 	const socials: readonly Social[] = $derived(showSocials ? (author?.socials ?? []) : []);
 	const avatar = $derived(author?.avatar);
@@ -80,7 +86,7 @@
 						title={words}
 						class="text-muted-foreground hover:text-foreground"
 					>
-						<SocialIcon platform={s.platform} />
+						<BrandIcon platform={s.platform} />
 					</Button>
 				{/each}
 			</span>

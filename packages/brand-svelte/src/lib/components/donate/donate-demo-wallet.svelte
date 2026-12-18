@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { claimHotkey } from "@hmziqrs/brand-core/interactive";
 	import { untrack } from "svelte";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
@@ -6,10 +7,24 @@
 	import type { DonateOption } from "../crypto-chains.js";
 	import { shortAddress } from "../crypto-donate.svelte.js";
 	import type { Eip1193 } from "../crypto-wallets.js";
+	import { brandkit_donate_chain_unnamed } from "$paraglide/messages/brandkit_donate_chain_unnamed.js";
+	import { brandkit_donate_demo_wallet_name } from "$paraglide/messages/brandkit_donate_demo_wallet_name.js";
+	import { brandkit_donate_connect_title } from "$paraglide/messages/brandkit_donate_connect_title.js";
+	import { brandkit_donate_connect_body } from "$paraglide/messages/brandkit_donate_connect_body.js";
+	import { brandkit_donate_switch_title } from "$paraglide/messages/brandkit_donate_switch_title.js";
+	import { brandkit_donate_switch_body } from "$paraglide/messages/brandkit_donate_switch_body.js";
+	import { brandkit_donate_wallet_to } from "$paraglide/messages/brandkit_donate_wallet_to.js";
+	import { brandkit_donate_wallet_network } from "$paraglide/messages/brandkit_donate_wallet_network.js";
+	import { brandkit_donate_wallet_network_fee } from "$paraglide/messages/brandkit_donate_wallet_network_fee.js";
+	import { brandkit_donate_wallet_connect } from "$paraglide/messages/brandkit_donate_wallet_connect.js";
+	import { brandkit_donate_wallet_switch } from "$paraglide/messages/brandkit_donate_wallet_switch.js";
+	import { brandkit_donate_wallet_approve } from "$paraglide/messages/brandkit_donate_wallet_approve.js";
+	import { brandkit_donate_wallet_approve_payment } from "$paraglide/messages/brandkit_donate_wallet_approve_payment.js";
+	import { brandkit_donate_wallet_reject } from "$paraglide/messages/brandkit_donate_wallet_reject.js";
 
 	let {
 		options,
-		names = ["Demo wallet"],
+		names = [brandkit_donate_demo_wallet_name()],
 		startChain = 1,
 		class: className,
 	}: { options: readonly DonateOption[]; names?: string[]; startChain?: number; class?: string } = $props();
@@ -33,7 +48,7 @@
 	let pending = $state<{ wallet: string; ask: Ask; resolve: (ok: boolean) => void }>();
 	const mined = new Map<string, number>();
 
-	const chainName = (id: number) => options.flatMap((o) => o.routes).find((r) => r.chain.chainId === id)?.chain.name ?? `chain ${id}`;
+	const chainName = (id: number) => options.flatMap((o) => o.routes).find((r) => r.chain.chainId === id)?.chain.name ?? brandkit_donate_chain_unnamed({ id });
 	const nativeTicker = (id: number) => options.find((o) => o.routes.some((r) => r.chain.chainId === id && !r.token))?.ticker ?? "ETH";
 	const token = (id: number, contract: string) => {
 		for (const o of options) for (const r of o.routes) if (r.chain.chainId === id && r.token?.toLowerCase() === contract.toLowerCase()) return { ticker: o.ticker, decimals: r.decimals };
@@ -117,8 +132,9 @@
 		return () => window.removeEventListener("eip6963:requestProvider", announce);
 	});
 
+	let host = $state<HTMLElement | null>(null);
 	function onkeydown(e: KeyboardEvent) {
-		if (e.key === "Escape" && pending) pending.resolve(false);
+		if (e.key === "Escape" && pending && claimHotkey(e, host)) pending.resolve(false);
 	}
 </script>
 
@@ -126,7 +142,7 @@
 
 {#if pending}
 	{@const a = pending.ask}
-	<div role="dialog" aria-modal="false" aria-labelledby="demo-wallet-title" class={cn("fixed top-4 end-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-6 rounded-overlay bg-background p-6 shadow-overlay ring-1 ring-foreground/10", className)}>
+	<div bind:this={host} role="dialog" aria-modal="false" aria-labelledby="demo-wallet-title" class={cn("fixed top-4 end-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-6 rounded-overlay bg-background p-6 shadow-overlay ring-1 ring-foreground/10", className)}>
 		<div class="flex items-center gap-3">
 			<img src={icon} alt="" class="size-7 rounded-control" />
 			<div class="flex min-w-0 flex-col">
@@ -137,33 +153,33 @@
 		</div>
 		{#if a.kind === "connect"}
 			<div>
-				<p class={type.label}>› Connect</p>
-				<h4 id="demo-wallet-title" class="mt-3 text-lg font-medium">Connect to this site?</h4>
-				<p class="mt-2 text-sm text-foreground/80">It will see your address and can ask you to approve payments. It can't move anything without you.</p>
+				<p class={type.label}>› {brandkit_donate_wallet_connect()}</p>
+				<h4 id="demo-wallet-title" class="mt-3 text-lg font-medium">{brandkit_donate_connect_title()}</h4>
+				<p class="mt-2 text-sm text-foreground/80">{brandkit_donate_connect_body()}</p>
 			</div>
 		{:else if a.kind === "network"}
 			<div>
-				<p class={type.label}>› Network</p>
-				<h4 id="demo-wallet-title" class="mt-3 text-lg font-medium">Switch to {chainName(a.to)}?</h4>
-				<p class="mt-2 text-sm text-foreground/80">The site wants to use {chainName(a.to)}. You're on {chainName(a.from)} now.</p>
+				<p class={type.label}>› {brandkit_donate_wallet_network()}</p>
+				<h4 id="demo-wallet-title" class="mt-3 text-lg font-medium">{brandkit_donate_switch_title({ chain: chainName(a.to) })}</h4>
+				<p class="mt-2 text-sm text-foreground/80">{brandkit_donate_switch_body({ to: chainName(a.to), from: chainName(a.from) })}</p>
 			</div>
 		{:else}
 			<div>
-				<p class={type.label}>› Approve payment</p>
+				<p class={type.label}>› {brandkit_donate_wallet_approve_payment()}</p>
 				<h4 id="demo-wallet-title" class="mt-3 font-mono text-section leading-none font-medium">{a.amount} <span class="text-foreground/60">{a.ticker}</span></h4>
 			</div>
 			<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t pt-4 text-sm">
-				<dt class="text-muted-foreground">To</dt>
+				<dt class="text-muted-foreground">{brandkit_donate_wallet_to()}</dt>
 				<dd class="truncate text-end font-mono text-xs">{shortAddress(a.to)}</dd>
-				<dt class="text-muted-foreground">Network</dt>
+				<dt class="text-muted-foreground">{brandkit_donate_wallet_network()}</dt>
 				<dd class="text-end">{chainName(a.chain)}</dd>
-				<dt class="text-muted-foreground">Network fee</dt>
+				<dt class="text-muted-foreground">{brandkit_donate_wallet_network_fee()}</dt>
 				<dd class="text-end font-mono text-xs">≈ 0.00004 {nativeTicker(a.chain)}</dd>
 			</dl>
 		{/if}
 		<div class="grid grid-cols-2 gap-2">
-			<Button variant="outline" onclick={() => pending?.resolve(false)}>Reject</Button>
-			<Button onclick={() => pending?.resolve(true)}>{a.kind === "connect" ? "Connect" : a.kind === "network" ? "Switch" : "Approve"}</Button>
+			<Button variant="outline" onclick={() => pending?.resolve(false)}>{brandkit_donate_wallet_reject()}</Button>
+			<Button onclick={() => pending?.resolve(true)}>{a.kind === "connect" ? brandkit_donate_wallet_connect() : a.kind === "network" ? brandkit_donate_wallet_switch() : brandkit_donate_wallet_approve()}</Button>
 		</div>
 	</div>
 {/if}

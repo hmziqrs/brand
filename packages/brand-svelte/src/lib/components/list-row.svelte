@@ -36,7 +36,7 @@
 >
 	{#if leading}<span data-slot="list-row-leading" class="flex shrink-0 items-center empty:hidden">{@render leading()}</span>{/if}
 	<span data-slot="list-row-body" class="flex min-w-0 flex-1 flex-col gap-1">
-		<span data-slot="list-row-title" class="min-w-0 [overflow-wrap:anywhere]">{@render title()}</span>
+		<span data-slot="list-row-title" class="min-w-0 break-words">{@render title()}</span>
 		{#if meta}<span data-slot="list-row-meta" class="min-w-0 empty:hidden">{@render meta()}</span>{/if}
 	</span>
 	{#if actions}<span data-slot="list-row-actions" class="flex min-w-0 shrink items-center justify-end gap-2 empty:hidden">{@render actions()}</span>{/if}

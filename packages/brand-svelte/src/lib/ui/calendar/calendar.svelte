@@ -3,6 +3,7 @@
 	import { Calendar as CalendarPrimitive } from "bits-ui";
 	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
 	import { brandLocale } from "$brand/i18n.js";
+	import { brandkit_kit_calendar_label } from "$paraglide/messages/brandkit_kit_calendar_label.js";
 	import Caption from "./calendar-caption.svelte";
 	import Cell from "./calendar-cell.svelte";
 	import Day from "./calendar-day.svelte";
@@ -27,6 +28,7 @@
 		class: className,
 		weekdayFormat = "short",
 		buttonVariant = "ghost",
+		labels,
 		captionLayout = "label",
 		locale = brandLocale(),
 		months: monthsProp,
@@ -38,6 +40,7 @@
 		...restProps
 	}: WithoutChildrenOrChild<CalendarPrimitive.RootProps> & {
 		buttonVariant?: ButtonVariant;
+		labels?: Partial<{ calendar: string }>;
 		captionLayout?: "dropdown" | "dropdown-months" | "dropdown-years" | "label";
 		months?: CalendarPrimitive.MonthSelectProps["months"];
 		years?: CalendarPrimitive.YearSelectProps["years"];
@@ -59,6 +62,7 @@
 	bind:placeholder
 	{weekdayFormat}
 	{disableDaysOutsideMonth}
+	calendarLabel={labels?.calendar ?? brandkit_kit_calendar_label()}
 	class={cn(
 		"p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)] group/calendar bg-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
 		className

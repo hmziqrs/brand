@@ -4,7 +4,7 @@
 	import { untrack } from "svelte";
 	import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
 	import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
-	import { railContains, railFind, railMarkerBox, railSpy, type RailBox } from "@hmziqrs/brand-core/rail";
+	import { railContains, railFind, railMarkerBox, railSpy, syncRailItems, watchRailLayout, type RailBox } from "@hmziqrs/brand-core/rail";
 	import { railList, railMarker } from "@hmziqrs/brand-core/recipes";
 	import type { RailItemData, RailProps } from "@hmziqrs/brand-core/props";
 	import { brandLocale } from "$brand/i18n.js";
@@ -49,6 +49,7 @@
 	let active = $state<string>();
 	let box = $state<RailBox>();
 	let glide = $state(false);
+	let layout = $state(0);
 
 	const matchesRow = (entry: RailItemData): boolean =>
 		matchesSearch(entry.label, filter, locale) || (entry.children ?? []).some(matchesRow);
@@ -102,7 +103,20 @@
 	};
 
 	$effect(() => {
+		if (driver !== "scrollspy" || !root) return;
+		return watchRailLayout(() => (layout += 1));
+	});
+
+	$effect(() => {
+		if (driver !== "scrollspy" || !root) return;
+		void layout;
+		void spyIds;
+		syncRailItems(root);
+	});
+
+	$effect(() => {
 		if (driver !== "scrollspy") return;
+		void layout;
 		return railSpy(spyIds, (id) => untrack(() => report(id)), { initial: true });
 	});
 

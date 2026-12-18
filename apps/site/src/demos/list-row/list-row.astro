@@ -1,0 +1,24 @@
+---
+import ListRow from "#brand/components/list-row.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Receipt, Users } from "@lucide/astro";
+---
+
+<div class="flex w-full max-w-lg min-w-0 flex-col divide-y rounded-card ring-1 ring-foreground/10">
+  <ListRow href="/docs/components/list-row/" class="px-4 py-3">
+    <Receipt slot="leading" class="lucide size-4 shrink-0 text-muted-foreground" />
+    <Fragment slot="title">Invoices</Fragment>
+    <Fragment slot="meta">4 unpaid, 1 overdue</Fragment>
+  </ListRow>
+  <ListRow class="px-4 py-3">
+    <Users slot="leading" class="lucide size-4 shrink-0 text-muted-foreground" />
+    <Fragment slot="title">Team seats</Fragment>
+    <Fragment slot="meta">8 of 10 used</Fragment>
+    <Fragment slot="actions">
+      <Button variant="outline" size="sm">Manage</Button>
+    </Fragment>
+  </ListRow>
+  <ListRow class="px-4 py-3">
+    <Fragment slot="title">Release notes</Fragment>
+  </ListRow>
+</div>

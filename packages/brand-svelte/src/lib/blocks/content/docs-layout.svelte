@@ -139,7 +139,7 @@
 			const wrap = document.createElement("span");
 			wrap.dataset.docsHeadingCopy = "";
 			wrap.className =
-				"absolute top-1 start-0 -ms-8 inline-flex opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none print:hidden";
+				"absolute top-1 start-0 max-md:-ms-6 md:-ms-8 max-md:[&>*]:size-6 inline-flex opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none print:hidden";
 			heading.append(wrap);
 			wraps.push(wrap);
 			copies.push(

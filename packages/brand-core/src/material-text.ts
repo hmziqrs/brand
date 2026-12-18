@@ -6,7 +6,7 @@ export type MaterialTextLook = {
   text: string;
   material: string;
   font: "sans" | "mono";
-  align: "left" | "center" | "right";
+  align: "start" | "end" | "left" | "center" | "right";
   size: number;
   weight: number;
   tracking: number;
@@ -44,7 +44,7 @@ export const materialTextDefaults: MaterialTextLook = {
   text: "Make it\nmaterial.",
   material: "copper-sweep",
   font: "sans",
-  align: "left",
+  align: "start",
   size: 112,
   weight: 800,
   tracking: -0.05,
@@ -79,7 +79,9 @@ function asFont(value: unknown): MaterialTextLook["font"] | undefined {
 }
 
 function asAlign(value: unknown): MaterialTextLook["align"] | undefined {
-  return value === "left" || value === "center" || value === "right" ? value : undefined;
+  return value === "start" || value === "end" || value === "left" || value === "center" || value === "right"
+    ? value
+    : undefined;
 }
 
 function isTint(value: unknown): value is string {
@@ -165,55 +167,6 @@ export function materialTextRecipe(look: MaterialTextLook) {
   });
 }
 
-type MaskLine = { text: string; x: number; top: number; baseline: number };
-
-function collectLines(node: Node, text: string, bounds: DOMRect, descent: number): MaskLine[] {
-  const range = document.createRange();
-  const lines: MaskLine[] = [];
-  for (let i = 0; i < text.length;) {
-    const point = text.codePointAt(i);
-    if (point === undefined) break;
-    const character = String.fromCodePoint(point);
-    range.setStart(node, i);
-    range.setEnd(node, i + character.length);
-    const rect = range.getBoundingClientRect();
-    i += character.length;
-    if (character === "\n" || !rect.height) continue;
-    const line = lines.find((item) => Math.abs(item.top - rect.top) < 1);
-    if (line) {
-      line.text += character;
-      line.x = Math.min(line.x, rect.left - bounds.left);
-    } else {
-      lines.push({
-        text: character,
-        x: rect.left - bounds.left,
-        top: rect.top,
-        baseline: rect.bottom - bounds.top - descent,
-      });
-    }
-  }
-  return lines;
-}
-
-type MaskPaint = {
-  context: CanvasRenderingContext2D;
-  node: Text;
-  text: string;
-  style: CSSStyleDeclaration;
-  lines: MaskLine[];
-  bounds: DOMRect;
-  descent: number;
-};
-
-function paintMask({ context, node, text, style, lines, bounds, descent }: MaskPaint) {
-  if (typeof (context as Partial<CanvasRenderingContext2D>).letterSpacing !== "string") {
-    paintLetters(context, node, text, bounds, descent);
-    return;
-  }
-  context.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
-  for (const line of lines) context.fillText(line.text, line.x, line.baseline);
-}
-
 function paintLetters(context: CanvasRenderingContext2D, node: Text, text: string, bounds: DOMRect, descent: number) {
   const range = document.createRange();
   for (let i = 0; i < text.length;) {
@@ -257,9 +210,7 @@ function renderMask(
   context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
   context.textBaseline = "alphabetic";
   const descent = context.measureText("Hg").fontBoundingBoxDescent;
-  const text = node.data;
-  const lines = collectLines(node, text, bounds, descent);
-  paintMask({ context, node, text, style, lines, bounds, descent });
+  paintLetters(context, node, node.data, bounds, descent);
   surface.style.maskImage = `url(${mask.toDataURL()})`;
   root.dataset.mask = "ready";
 }
@@ -322,6 +273,7 @@ export function mountMaterialText(root: HTMLElement) {
   let visible = false;
   let look = parseLook(root.dataset.look, materialTextDefaults);
   let maskFrame = 0;
+  let disposed = false;
   const options = (): ShaderRenderOptions => ({
     recipe: materialTextRecipe(look),
     animated: look.animated && root.dataset.paused !== "true",
@@ -352,10 +304,15 @@ export function mountMaterialText(root: HTMLElement) {
   };
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry) return;
+    if (!root.isConnected) {
+      dispose();
+      return;
+    }
     visible = entry.isIntersecting;
     update();
   });
   const resize = new ResizeObserver(queueMask);
+  const direction = new MutationObserver(() => (root.isConnected ? queueMask() : dispose()));
   const mutations = new MutationObserver((records) => {
     if (records.some((record) => record.attributeName === "data-look")) {
       const next = parseLook(root.dataset.look, look);
@@ -367,20 +324,25 @@ export function mountMaterialText(root: HTMLElement) {
   observer.observe(root);
   resize.observe(label);
   mutations.observe(root, { attributes: true, attributeFilter: ["data-paused", "data-look"] });
+  direction.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"], subtree: true });
   document.addEventListener("visibilitychange", update);
   media.addEventListener("change", update);
   document.fonts.addEventListener("loadingdone", queueMask);
   void document.fonts.ready.then(queueMask);
   queueMask();
-  return () => {
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
     controller.abort();
     handle?.dispose();
     cancelAnimationFrame(maskFrame);
     observer.disconnect();
     resize.disconnect();
     mutations.disconnect();
+    direction.disconnect();
     document.removeEventListener("visibilitychange", update);
     media.removeEventListener("change", update);
     document.fonts.removeEventListener("loadingdone", queueMask);
   };
+  return dispose;
 }

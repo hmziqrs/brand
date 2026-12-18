@@ -31,10 +31,14 @@ export const componentCopy = {
   prop: "Prop",
   type: "Type",
   optional: "Optional",
-  yes: "Yes",
-  no: "No",
+  required: "Required",
+  requirement: "Requirement",
   invariants: "Invariants",
   doNot: "Do not",
+} as const;
+
+export const guideCopy = {
+  framework: "Framework",
 } as const;
 
 export const shellCopy = {
@@ -54,6 +58,18 @@ export function pageExists(kind: DocsPage["kind"], slug: string): boolean {
 
 export function componentPages(): DocsPage[] {
   return docsPages().filter((page) => page.kind === "component" && pageExists(page.kind, page.slug));
+}
+
+export function builtComponentSlugs(): Set<string> {
+  return new Set(componentPages().map((page) => page.slug));
+}
+
+export function isBuiltDocsPage(page: { slug: string; href: string }): boolean {
+  return !page.href.startsWith("/docs/components/") || builtComponentSlugs().has(page.slug);
+}
+
+export function foundationPages(): DocsPage[] {
+  return docsPages().filter((page) => page.kind === "foundation" && pageExists(page.kind, page.slug));
 }
 
 export function sidebarMenu(): DocsMenuGroup[] {

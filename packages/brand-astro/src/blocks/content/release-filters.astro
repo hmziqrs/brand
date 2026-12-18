@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ChevronsUpDown } from "@lucide/astro";
-import { ALL_KINDS, kindsOf } from "@hmziqrs/brand-core/changelog";
+import { ALL_KINDS, KIND_TONE, kindsOf } from "@hmziqrs/brand-core/changelog";
 import type { ReleaseFiltersProps } from "@hmziqrs/brand-core/props";
 import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
 import { brandkit_kit_changelog_search } from "$paraglide/messages/brandkit_kit_changelog_search.js";
@@ -12,7 +12,7 @@ import { pluralTemplatesAttr } from "@hmziqrs/brand-core/i18n/plural";
 import { cn } from "#brand/brand-utils.ts";
 import SearchBox from "#brand/blocks/site/search-box.astro";
 import TopicChips from "#brand/blocks/site/topic-chips.astro";
-import { kindTone } from "./types";
+import Chip from "#brand/components/chip.astro";
 
 interface Props extends ReleaseFiltersProps, Omit<HTMLAttributes<"div">, keyof ReleaseFiltersProps | "class"> {
   class?: string;
@@ -33,17 +33,16 @@ const itemText = (k: string) => (k === ALL_KINDS ? all : k);
   <div data-release-search class="contents">
     <SearchBox label={searchLabel} value={query || undefined} class="w-full sm:w-auto sm:min-w-72" />
   </div>
-  <TopicChips items={kinds} value={activeKind} itemText={itemText} tone={(k) => (k === ALL_KINDS ? undefined : kindTone[k])} />
-  <button
-    type="button"
+  <TopicChips items={kinds} value={activeKind} itemText={itemText} tone={(k) => (k === ALL_KINDS ? undefined : KIND_TONE[k])} />
+  <Chip
+    pressed={open}
     data-release-open-all
     data-open={pluralTemplatesAttr(openOlder, getLocale())}
     data-fold={fold}
     hidden={folds === 0}
-    aria-pressed={open ? "true" : "false"}
-    class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground motion-reduce:transition-none sm:ms-auto"
+    class="motion-reduce:transition-none sm:ms-auto"
   >
     <ChevronsUpDown class="lucide size-4" />
     <span data-label>{openOlder(folds)}</span>
-  </button>
+  </Chip>
 </div>

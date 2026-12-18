@@ -1,0 +1,127 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { TabStripProps } from "@hmziqrs/brand-core/props";
+import { tabStrip, tabStripItem } from "@hmziqrs/brand-core/recipes";
+import Tag from "#brand/components/tag.astro";
+import { cn, pageId } from "#brand/brand-utils.ts";
+
+type Props = TabStripProps & Omit<HTMLAttributes<"div">, "children" | keyof TabStripProps>;
+
+const {
+  variant = "line",
+  driver = "panel",
+  items,
+  value,
+  label,
+  sticky = false,
+  labels: _labels,
+  "data-slot": dataSlot = "tab-strip",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const uid = pageId(Astro.locals, "tab-strip");
+const activeIndex = Math.max(0, items.findIndex((item) => item.value === value));
+const selectedValue = items[activeIndex]?.value;
+const stickyClass = sticky ? "sticky top-0 z-10 bg-background" : undefined;
+const listClass = tabStrip[variant];
+const itemClass = tabStripItem[variant];
+const RootTag = driver === "route" ? "nav" : "div";
+const rootClass =
+  driver === "panel"
+    ? cn("flex flex-col gap-6", className)
+    : driver === "route"
+      ? cn(stickyClass, className)
+      : cn(listClass, stickyClass, className);
+---
+
+<RootTag
+  {...rest}
+  data-slot={dataSlot}
+  data-variant={variant}
+  data-tab-strip-driver={driver}
+  data-value={driver === "route" ? undefined : selectedValue}
+  role={driver === "pressed" ? "group" : undefined}
+  aria-label={driver === "panel" ? undefined : label}
+  class={rootClass}
+>
+  {
+    driver === "panel" && (
+      <>
+        <div role="tablist" aria-label={label} class={cn(listClass, stickyClass)}>
+          {items.map((item, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`${uid}-tab-${i}`}
+              aria-selected={i === activeIndex ? "true" : "false"}
+              aria-controls={`${uid}-panel-${i}`}
+              tabindex={i === activeIndex ? 0 : -1}
+              data-slot="tab-strip-item"
+              data-value={item.value}
+              class={itemClass}
+            >
+              {item.label}
+              {item.count !== undefined && <Tag>{item.count}</Tag>}
+            </button>
+          ))}
+        </div>
+        {items.map((item, i) => (
+          <div
+            role="tabpanel"
+            id={`${uid}-panel-${i}`}
+            aria-labelledby={`${uid}-tab-${i}`}
+            hidden={i !== activeIndex}
+            tabindex="0"
+            data-value={item.value}
+            class="outline-none"
+          >
+            <slot name={`panel-${item.value}`} />
+          </div>
+        ))}
+      </>
+    )
+  }
+  {
+    driver === "pressed" &&
+      items.map((item) => (
+        <button
+          type="button"
+          aria-pressed={item.value === value ? "true" : "false"}
+          data-slot="tab-strip-item"
+          data-value={item.value}
+          class={itemClass}
+        >
+          {item.label}
+          {item.count !== undefined && <Tag>{item.count}</Tag>}
+        </button>
+      ))
+  }
+  {
+    driver === "route" && (
+      <ul class={listClass}>
+        {items.map((item) => (
+          <li class="shrink-0">
+            <a
+              href={item.href}
+              aria-current={item.value === value ? "page" : undefined}
+              data-slot="tab-strip-item"
+              data-value={item.value}
+              class={itemClass}
+            >
+              {item.label}
+              {item.count !== undefined && <Tag>{item.count}</Tag>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</RootTag>
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { bindTabStrip } from "@hmziqrs/brand-core/tab-strip";
+
+  mountEach<HTMLElement>("[data-tab-strip-driver]", bindTabStrip, { skipIslands: true });
+</script>

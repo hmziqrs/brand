@@ -9,11 +9,11 @@
 	const lines = $derived(tokenize(code, lang));
 </script>
 
-<div role="presentation" class={cn("overflow-x-auto py-3 font-mono text-code text-(--code-foreground)", className)} data-slot="code-lines" {...rest}>
+<div role="presentation" class={cn("overflow-x-auto py-3 font-mono text-code text-(--code-foreground)", className)} data-slot="code-lines" dir="ltr" {...rest}>
 	{#each lines as line, i (i)}
 		<div class="grid grid-cols-[3rem_max-content] transition-colors hover:bg-primary/8">
 			<span class="pe-6 text-end text-muted-foreground select-none">{i + 1}</span>
-			<code class="pe-6 whitespace-pre">{#if line.length}<CodeTokens {line} />{:else}{" "}{/if}</code>
+			<code class="pe-6 whitespace-pre" dir="ltr">{#if line.length}<CodeTokens {line} />{:else}{" "}{/if}</code>
 		</div>
 	{/each}
 </div>

@@ -5,11 +5,11 @@
 	import { brandkit_kit_changelog_open_older } from "$paraglide/messages/brandkit_kit_changelog_open_older.js";
 	import { brandkit_kit_changelog_fold } from "$paraglide/messages/brandkit_kit_changelog_fold.js";
 	import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
-	import { ALL_KINDS, kindsOf } from "@hmziqrs/brand-core/changelog";
+	import { ALL_KINDS, KIND_TONE, kindsOf } from "@hmziqrs/brand-core/changelog";
 	import { cn } from "$brand/brand-utils.js";
 	import SearchBox from "$brand/blocks/site/search-box.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
-	import { kindTone } from "./types.js";
+	import Chip from "$brand/components/chip.svelte";
 	import type { ReleaseFiltersProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -36,18 +36,17 @@
 	<div data-release-search class="contents">
 		<SearchBox label={searchLabel} value={query} onChange={(v) => (query = v)} class="w-full sm:w-auto sm:min-w-72" />
 	</div>
-	<TopicChips items={kinds} value={kind} itemText={itemText} onChange={(v) => (kind = v)} tone={(k) => (k === ALL_KINDS ? undefined : kindTone[k])} />
-	<button
-		type="button"
+	<TopicChips items={kinds} value={kind} itemText={itemText} onChange={(v) => (kind = v)} tone={(k) => (k === ALL_KINDS ? undefined : KIND_TONE[k])} />
+	<Chip
+		pressed={open}
 		data-release-open-all
 		data-open={openOlder(folds)}
 		data-fold={fold}
 		hidden={folds === 0}
-		aria-pressed={open ? "true" : "false"}
 		onclick={() => onOpen?.(!open)}
-		class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground motion-reduce:transition-none sm:ms-auto"
+		class="motion-reduce:transition-none sm:ms-auto"
 	>
 		<ChevronsUpDown class="lucide size-4" />
 		<span data-label>{open ? fold : openOlder(folds)}</span>
-	</button>
+	</Chip>
 </div>

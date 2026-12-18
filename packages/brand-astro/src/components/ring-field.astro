@@ -43,5 +43,5 @@ const { class: className, ...rest} = Astro.props;
       });
       sets.forEach((el, i) => el.setAttribute("transform", setTransform(ringFieldSets[i], mx, my)));
     });
-  });
+  }, { skipIslands: true });
 </script>

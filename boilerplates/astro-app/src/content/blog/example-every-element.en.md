@@ -3,12 +3,14 @@ title: The example post, using every Markdown element
 description: One post that renders every row of the Markdown table, so both boilerplates can be checked against it.
 date: "2026-09-18"
 category: Engineering
-tags: ["markdown", "astro"]
+tags: ["Engineering", "Markdown"]
+cover: "../../assets/covers/example.svg"
+cover_alt: "Example cover"
 art: laptop
 ---
 
 Every Markdown element the kit renders, in one post. The
-title and this description come from frontmatter: the page's own blocks render
+title and this summary come from frontmatter: the page's own blocks render
 them, not the Markdown.
 
 ## Framework
@@ -22,7 +24,7 @@ and the docs page's right column.
 Example copy for a sub-section. A link to [the kit](https://blog.acme.test)
 and an image for the cover:
 
-![Example cover image](/covers/example.svg)
+![Example cover](/covers/example.svg)
 
 - Write in Markdown, deploy from the laptop
 - No client bundle beyond what a page asks for

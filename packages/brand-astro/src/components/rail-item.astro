@@ -129,3 +129,15 @@ const expandedChevron = "lucide size-4 shrink-0 group-aria-expanded/toggle:rotat
     )
   }
 </li>
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { bindRail } from "@hmziqrs/brand-core/rail";
+
+  const standalone = (item: HTMLElement): boolean =>
+    !item.closest("[data-rail-driver]") && !item.parentElement?.closest("[data-rail-item]");
+
+  mountEach<HTMLElement>("[data-rail-item]", (item) => (standalone(item) ? bindRail(item) : undefined), {
+    skipIslands: true,
+  });
+</script>

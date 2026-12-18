@@ -8,9 +8,9 @@ import { platformOf } from "@hmziqrs/brand-core/social";
 import type { Root } from "#brand/types.ts";
 import SitePage from "#brand/blocks/site/site-page.astro";
 import Prose from "#brand/blocks/site/prose.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import ChannelCard from "#brand/components/channel-card.astro";
-import SocialIcon from "#brand/components/social-icon.astro";
+import BrandIcon from "#brand/components/brand-icon.astro";
 
 type Props = Omit<Root<"section", ContactPageProps>, "title">;
 
@@ -52,7 +52,7 @@ const channelPlatform = (name: string, platform?: (typeof data.channels)[number]
                 class="w-full"
               >
                 <Fragment slot="icon">
-                  <SocialIcon platform={channelPlatform(channel.name, channel.platform)} />
+                  <BrandIcon platform={channelPlatform(channel.name, channel.platform)} />
                 </Fragment>
               </ChannelCard>
             </li>
@@ -69,11 +69,11 @@ const channelPlatform = (name: string, platform?: (typeof data.channels)[number]
           </h2>
           <div class={c.elsewhereList}>
             {data.elsewhere.map((item) => (
-              <ButtonLink href={item.href} variant="outline" size="sm" target="_blank" rel="noopener noreferrer">
-                {item.platform && <SocialIcon platform={item.platform} />}
+              <Button href={item.href} variant="outline" size="sm" target="_blank" rel="noopener noreferrer">
+                {item.platform && <BrandIcon platform={item.platform} />}
                 {item.label}
                 {!item.platform && <ArrowUpRight class="size-4" aria-hidden="true" />}
-              </ButtonLink>
+              </Button>
             ))}
           </div>
         </section>

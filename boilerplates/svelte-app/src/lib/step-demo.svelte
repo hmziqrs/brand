@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CommandBox from '$brand/components/command-box.svelte';
+	import CopyRow from '$brand/components/copy-row.svelte';
 	import TerminalBody from '$brand/components/terminal-body.svelte';
 	import TerminalLine from '$brand/components/terminal-line.svelte';
 	import TerminalWindow from '$brand/components/terminal-window.svelte';
@@ -8,7 +8,7 @@
 </script>
 
 {#if i === 0}
-	<CommandBox command="bun add -g example-tool" class="w-full bg-background" />
+	<CopyRow value="bun add -g example-tool" kind="command" size="control" width="wide" copy="icon" class="w-full bg-background" />
 {:else if i === 1}
 	<TerminalWindow title="example-tool add" class="w-full max-w-[22rem] rounded-none">
 		<TerminalBody>

@@ -13,6 +13,7 @@ import {
   changelogSummary,
   releaseSummary,
   spotFor,
+  statusTone,
   type ChangeRelease,
 } from "../src/changelog";
 
@@ -238,5 +239,23 @@ describe("changelogSummary", () => {
   it("gives the latest release and the totals", () => {
     expect(changelogSummary(releases)).toEqual({ latest: releases[0], releases: 2, changes: 4 });
     expect(changelogSummary("")).toEqual({ latest: undefined, releases: 0, changes: 0 });
+  });
+});
+
+describe("statusTone", () => {
+  it("maps common statuses to a tone, ignoring case and spaces", () => {
+    expect(statusTone("success")).toBe("green");
+    expect(statusTone(" OK ")).toBe("green");
+    expect(statusTone("passed")).toBe("green");
+    expect(statusTone("warning")).toBe("orange");
+    expect(statusTone("error")).toBe("red");
+    expect(statusTone("failed")).toBe("red");
+    expect(statusTone("info")).toBe("blue");
+  });
+
+  it("gives other statuses no tone, including Object prototype names", () => {
+    expect(statusTone("planned")).toBeUndefined();
+    expect(statusTone("")).toBeUndefined();
+    expect(statusTone("constructor")).toBeUndefined();
   });
 });

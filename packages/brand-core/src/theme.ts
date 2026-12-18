@@ -1,3 +1,4 @@
+import { BRAND_EVENTS } from "./events.ts";
 export type ThemeMode = "dark" | "light" | "system";
 export type ResolvedTheme = "dark" | "light";
 export interface ThemeState {
@@ -206,4 +207,32 @@ export function onThemeChange(callback: (state: ThemeState) => void): () => void
   const listener = (event: Event) => callback((event as CustomEvent<ThemeChangeDetail>).detail);
   document.addEventListener(THEME_CHANGE, listener);
   return () => document.removeEventListener(THEME_CHANGE, listener);
+}
+
+const THEME_TOGGLES_INSTALLED = "__brandThemeToggles";
+
+function syncToggles(dark: boolean): void {
+  for (const toggle of document.querySelectorAll<HTMLElement>("[data-theme-toggle]")) {
+    toggle.setAttribute("aria-pressed", String(dark));
+    const name = dark ? toggle.dataset.toLight : toggle.dataset.toDark;
+    if (name !== undefined) toggle.setAttribute("aria-label", name);
+  }
+}
+
+export function installThemeToggles(): void {
+  if (typeof document === "undefined") return;
+  const doc = document as Document & { [THEME_TOGGLES_INSTALLED]?: true };
+  if (doc[THEME_TOGGLES_INSTALLED]) return;
+  doc[THEME_TOGGLES_INSTALLED] = true;
+  doc.addEventListener("click", (event) => {
+    const toggle = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-theme-toggle]");
+    if (!toggle) return;
+    const dark = toggleTheme() === "dark";
+    syncToggles(dark);
+    toggle.dispatchEvent(new CustomEvent(BRAND_EVENTS.ThemeToggle.event, { bubbles: true, detail: { dark } }));
+  });
+  doc.addEventListener(THEME_CHANGE, (event) =>
+    syncToggles((event as CustomEvent<ThemeChangeDetail>).detail.resolved === "dark"),
+  );
+  syncToggles(getTheme().resolved === "dark");
 }

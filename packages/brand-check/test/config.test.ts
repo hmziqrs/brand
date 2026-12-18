@@ -179,7 +179,7 @@ describe("validation", () => {
     rejects(
       "enable",
       { scopes: [{ paths: ["src"], enable: ["colors"] }] },
-      "scopes[0].enable only accepts opt-in rules (comments, literal-text, rtl, intl, messages, locale-links)",
+      "scopes[0].enable only accepts opt-in rules (comments, literal-text, rtl, intl, messages, locale-links, wrapper, grey-surface)",
     ));
   test("exempt keys must be rules or star", () =>
     rejects(

@@ -665,6 +665,8 @@ export type ReadingShellLabels = {
 
 export type ReadingShellProps = {
   labels?: Partial<ReadingShellLabels>;
+  railAt?: "md" | "lg" | "stack";
+  measure?: boolean;
 };
 
 export type DocsSidebarLabels = {

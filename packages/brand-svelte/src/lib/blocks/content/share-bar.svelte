@@ -10,9 +10,9 @@
 	import { brandkit_kit_share_on } from "$paraglide/messages/brandkit_kit_share_on.js";
 	import { brandkit_kit_share_sentence } from "$paraglide/messages/brandkit_kit_share_sentence.js";
 	import { cn } from "$brand/brand-utils.js";
-	import LinkBar from "$brand/blocks/site/link-bar.svelte";
+	import CopyRow from "$brand/components/copy-row.svelte";
 	import CopyButton from "$brand/components/copy-button.svelte";
-	import SocialIcon from "$brand/components/social-icon.svelte";
+	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import type { ShareBarProps } from "@hmziqrs/brand-core/props";
 
 	const locale = brandLocale();
@@ -71,12 +71,12 @@
 {#if variant === "bar"}
 	<div {...rest} data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
 		<p class={type.label}>{label}</p>
-		<LinkBar {url} />
+		<CopyRow value={url} kind="url" size="card" copy="label" />
 		<div class="flex flex-wrap items-center gap-2">
 			<span class={cn("me-2", type.small)}>{more}</span>
 			{#each networks as n (n.platform)}
 				<a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
-					<SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
+					<BrandIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
 				</a>
 			{/each}
 		</div>
@@ -95,7 +95,7 @@
 					hoverClass(n.tone),
 				)}
 			>
-				{#if !n.written}<SocialIcon platform={n.platform} />{/if}
+				{#if !n.written}<BrandIcon platform={n.platform} />{/if}
 				{n.name}
 			</a>
 		{/each}
@@ -104,7 +104,7 @@
 	<div {...rest} data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
 		{#each networks as n (n.platform)}
 			<a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
-				<SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
+				<BrandIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
 			</a>
 		{/each}
 	</div>

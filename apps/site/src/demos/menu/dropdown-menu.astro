@@ -1,0 +1,42 @@
+---
+import { Button } from "#brand/starwind/button/index.ts";
+import {
+  Dropdown,
+  DropdownCheckboxItem,
+  DropdownContent,
+  DropdownItem,
+  DropdownLabel,
+  DropdownRadioGroup,
+  DropdownRadioItem,
+  DropdownSeparator,
+  DropdownSub,
+  DropdownSubContent,
+  DropdownSubTrigger,
+  DropdownTrigger,
+} from "#brand/starwind/dropdown/index.ts";
+---
+
+<Dropdown>
+  <DropdownTrigger asChild class="inline-flex">
+    <Button variant="outline">View</Button>
+  </DropdownTrigger>
+  <DropdownContent align="start" class="w-56">
+    <DropdownLabel>Show</DropdownLabel>
+    <DropdownCheckboxItem defaultChecked>Status bar</DropdownCheckboxItem>
+    <DropdownCheckboxItem>Line numbers</DropdownCheckboxItem>
+    <DropdownSeparator />
+    <DropdownLabel>Density</DropdownLabel>
+    <DropdownRadioGroup defaultValue="comfortable">
+      <DropdownRadioItem value="comfortable">Comfortable</DropdownRadioItem>
+      <DropdownRadioItem value="compact">Compact</DropdownRadioItem>
+    </DropdownRadioGroup>
+    <DropdownSeparator />
+    <DropdownSub>
+      <DropdownSubTrigger>Share</DropdownSubTrigger>
+      <DropdownSubContent>
+        <DropdownItem>Email</DropdownItem>
+        <DropdownItem>Copy link</DropdownItem>
+      </DropdownSubContent>
+    </DropdownSub>
+  </DropdownContent>
+</Dropdown>

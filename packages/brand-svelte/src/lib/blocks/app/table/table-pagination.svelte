@@ -57,15 +57,14 @@
 				<select
 					name="per_page"
 					aria-label={text.rowsPerPage}
-					value={String(pageSize)}
 					onchange={(event) => {
 						if (onPageSize) onPageSize(Number(event.currentTarget.value));
 						else event.currentTarget.form?.requestSubmit();
 					}}
-					class="h-8 appearance-none rounded-control border border-border bg-background pe-8 ps-3 text-sm shadow-raised outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3"
+					class="h-8 appearance-none bg-none py-0 rounded-control border border-border bg-background pe-8 ps-3 text-sm shadow-raised outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3"
 				>
 					{#each pageSizes as size (size)}
-						<option value={size}>{text.perPage(formatNumber(size, locale), size)}</option>
+						<option value={size} selected={size === pageSize}>{text.perPage(formatNumber(size, locale), size)}</option>
 					{/each}
 				</select>
 				<ChevronDown

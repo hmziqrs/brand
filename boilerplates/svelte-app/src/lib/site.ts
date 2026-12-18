@@ -3,7 +3,7 @@ import { defineSite } from "@hmziqrs/brand-core/site";
 export default defineSite({
   id: "example",
   url: "https://example.com",
-  trailingSlash: "always",
+  trailingSlash: "never",
   contactEmail: "hello@example.com",
   feeds: { rss: "/feed.xml", atom: "/feed.atom" },
   sitemap: "/sitemap.xml",

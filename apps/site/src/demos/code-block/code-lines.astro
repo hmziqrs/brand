@@ -1,0 +1,9 @@
+---
+import CodeLines from "#brand/components/code-lines.astro";
+
+const code = `export function greet(name: string) {
+  return "Hello, " + name;
+}`;
+---
+
+<CodeLines code={code} lang="typescript" />

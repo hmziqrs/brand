@@ -1,27 +1,23 @@
 ---
 import type { ComponentProps } from "astro/types";
-
+import { button } from "../button/variants";
 import { Button } from "../button";
-import { alertDialogAction, alertDialogActionAsChild } from "./variants";
-
+import { alertDialogAction } from "./variants";
 type Props = ComponentProps<typeof Button> & {
   asChild?: boolean;
 };
-
 const {
   asChild = false,
   variant = "default",
-  size = "md",
+  size = "default",
   class: className,
   ...rest
 } = Astro.props;
-const buttonVariant = variant === "default" ? "foreground" : variant === "primary" ? "default" : variant === "error" ? "destructive" : variant;
 ---
-
 {
   asChild ? (
     <div
-      class={alertDialogActionAsChild({ variant: variant as never, size, class: className })}
+      class={button({ variant: variant as never, size, class: className })}
       data-as-child
       {...rest}
       data-slot="alert-dialog-action"
@@ -31,7 +27,7 @@ const buttonVariant = variant === "default" ? "foreground" : variant === "primar
     </div>
   ) : (
     <Button
-      variant={buttonVariant}
+      variant={variant}
       size={size}
       class={alertDialogAction({ class: className })}
       {...rest}

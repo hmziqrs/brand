@@ -68,6 +68,7 @@ const facts = (s: TopicShelf) => `${posts(s.count)}${s.minutes === undefined ? "
 </div>
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   function set(root: HTMLElement, value: string) {
     root.dataset.value = value;
     for (const b of root.querySelectorAll<HTMLElement>("button[data-topic]")) {
@@ -78,7 +79,8 @@ const facts = (s: TopicShelf) => `${posts(s.count)}${s.minutes === undefined ? "
   }
 
   document.addEventListener("click", (event) => {
-    const button = (event.target as Element | null)?.closest<HTMLElement>("[data-slot='topic-cards'] button[data-topic]");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const button = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-slot='topic-cards'] button[data-topic]");
     const root = button?.closest<HTMLElement>("[data-slot='topic-cards']");
     if (!button || !root) return;
     const value = root.dataset.value === button.dataset.topic ? (root.dataset.all ?? "") : (button.dataset.topic ?? "");

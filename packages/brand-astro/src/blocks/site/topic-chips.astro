@@ -1,7 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, styleText } from "#brand/brand-utils.ts";
-import Marker from "#brand/components/marker.astro";
+import { cn } from "#brand/brand-utils.ts";
+import Chip from "#brand/components/chip.astro";
+import { chipGroup } from "@hmziqrs/brand-core/recipes";
 import type { TopicChipsProps } from "@hmziqrs/brand-core/props";
 import { brandkit_kit_topics_group } from "$paraglide/messages/brandkit_kit_topics_group.js";
 
@@ -13,29 +14,21 @@ const { items, value, tone, itemText, labels, class: className, ...rest } = Astr
 const group = labels?.group ?? brandkit_kit_topics_group();
 ---
 
-<div {...rest} data-slot="topic-chips" role="group" aria-label={group} class={cn("flex flex-wrap gap-2", className)}>
+<div {...rest} data-slot="topic-chips" role="group" aria-label={group} class={cn(chipGroup, className)}>
   {
-    items.map((t) => {
-      const c = tone?.(t);
-      return (
-        <button
-          type="button"
-          data-topic-chip
-          data-value={t}
-          aria-pressed={value === t}
-          class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground"
-        >
-          {c && <Marker class="size-1.75 border-[1.5px]" style={styleText({ color: `var(--${c})` })} />}
-          {itemText ? itemText(t) : t}
-        </button>
-      );
-    })
+    items.map((t) => (
+      <Chip pressed={value === t} data-topic-chip="" data-value={t} tone={tone?.(t)}>
+        {itemText ? itemText(t) : t}
+      </Chip>
+    ))
   }
 </div>
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   document.addEventListener("click", (event) => {
-    const chip = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-topic-chip]");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const chip = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-topic-chip]");
     if (!chip) return;
     const group = chip.closest<HTMLElement>("[data-slot='topic-chips']");
     if (!group) return;

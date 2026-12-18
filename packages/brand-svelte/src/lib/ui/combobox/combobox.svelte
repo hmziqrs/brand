@@ -19,6 +19,7 @@
 		searchPlaceholder,
 		empty,
 		labels,
+		size = "default",
 		disabled = false,
 		invalid = false,
 		describedBy,
@@ -34,6 +35,7 @@
 		describedBy?: string;
 		id?: string;
 		class?: string;
+		size?: "sm" | "default" | "lg";
 	} = $props();
 
 	let open = $state(false);
@@ -62,6 +64,8 @@
 				{...buttonProps(props)}
 				{id}
 				variant="outline"
+				{size}
+				data-size={size}
 				role="combobox"
 				aria-expanded={open}
 				aria-invalid={invalid}

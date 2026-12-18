@@ -1,25 +1,14 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import type { VariantProps } from "tailwind-variants";
+import { cn } from "#brand/brand-utils.ts";
+import { badgeVariants, type BadgeVariant } from "./variants";
 
-import { badge } from "./variants";
+type Props = HTMLAttributes<"a"> & { variant?: BadgeVariant };
 
-type Props = HTMLAttributes<"div"> & Omit<HTMLAttributes<"a">, "type"> & Omit<VariantProps<typeof badge>, "isLink">;
-
-const { variant, tone, appearance, uppercase, size, class: className, ...rest } = Astro.props;
-
-const usesComposedBadgeStyle = tone !== undefined || appearance !== undefined;
-const resolvedVariant = (usesComposedBadgeStyle ? null : variant) as typeof variant;
-const resolvedTone = usesComposedBadgeStyle ? (tone ?? "neutral") : undefined;
-const resolvedAppearance = usesComposedBadgeStyle ? (appearance ?? "soft") : undefined;
-const Tag = rest.href ? "a" : "div";
+const { variant = "default", href, class: className, "data-slot": slot = "badge", ...rest } = Astro.props;
+const Element = href ? "a" : "span";
 ---
 
-<Tag
-  data-sw-badge
-  class={badge({ variant: resolvedVariant, tone: resolvedTone, appearance: resolvedAppearance, uppercase, size, isLink: Boolean(rest.href), class: className })}
-  {...rest}
-  data-slot="badge"
->
+<Element data-slot={slot} href={href} class={cn(badgeVariants({ variant }), className)} {...rest}>
   <slot />
-</Tag>
+</Element>

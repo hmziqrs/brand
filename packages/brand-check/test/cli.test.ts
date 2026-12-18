@@ -114,6 +114,8 @@ describe("presets", () => {
     expect(oxfmt.trailingComma).toBe("all");
     expect(oxfmt.ignorePatterns).toEqual([
       "**/dist/**",
+      "**/dist.next/**",
+      "**/dist.old/**",
       "**/.astro/**",
       "**/.svelte-kit/**",
       "**/storybook-static/**",

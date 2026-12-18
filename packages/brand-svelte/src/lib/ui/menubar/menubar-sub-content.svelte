@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { trackPortalDirection } from "$brand/direction.svelte.js";
 	import { Menubar as MenubarPrimitive } from "bits-ui";
 	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
 	import MenubarPortal from "./menubar-portal.svelte";
@@ -14,6 +15,8 @@
 	}: MenubarPrimitive.SubContentProps & {
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof MenubarPortal>>;
 	} = $props();
+
+	const direction = trackPortalDirection();
 </script>
 
 <MenubarPortal {...portalProps}>
@@ -22,6 +25,7 @@
 		data-slot="menubar-sub-content"
 		{align}
 		{alignOffset}
+		dir={direction.current}
 		class={cn(
 			"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 ring-foreground/10 min-w-32 rounded-overlay p-1 shadow-overlay ring-1 duration-100 z-50 origin-(--bits-menubar-content-transform-origin) overflow-hidden outline-none",
 			className

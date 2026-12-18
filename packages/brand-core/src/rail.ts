@@ -1,5 +1,5 @@
 import type { RailDriver, RailItemData } from "./props/navigation.ts";
-import { activeHeading, scrollSpy } from "./scroll-spy.ts";
+import { activeHeading, isRendered, scrollSpy } from "./scroll-spy.ts";
 
 export type RailBox = { x: number; y: number; height: number };
 export type RailRect = { left: number; right: number; top: number; height: number };
@@ -82,15 +82,32 @@ function isVisibleWithin(el: Element, root: HTMLElement): boolean {
   return true;
 }
 
+export function syncRailItems(root: HTMLElement): HTMLAnchorElement[] {
+  const links = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
+  for (const link of links) {
+    const found = link.closest<HTMLElement>("[data-rail-item]");
+    const item = found && root.contains(found) ? found : link;
+    const target = document.getElementById(railLinkId(link));
+    const hidden = target !== null && !isRendered(target);
+    if (item.hidden !== hidden) item.hidden = hidden;
+  }
+  return links.filter((link) => isVisibleWithin(link, root));
+}
+
+export function watchRailLayout(onLayout: () => void): () => void {
+  const observer = new MutationObserver(onLayout);
+  observer.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  return () => observer.disconnect();
+}
+
 export function bindRail(root: HTMLElement): () => void {
   const marker = root.querySelector<HTMLElement>("[data-rail-marker]");
   const driver = root.dataset.railDriver as RailDriver | undefined;
   let frame = 0;
   let resize: ResizeObserver | undefined;
-  let observer: MutationObserver | undefined;
+  let layout: (() => void) | undefined;
   let dirObserver: MutationObserver | undefined;
   let stop: (() => void) | undefined;
-  let links: HTMLAnchorElement[] = [];
 
   const place = () => {
     if (marker) placeRailMarker(root, marker);
@@ -142,23 +159,21 @@ export function bindRail(root: HTMLElement): () => void {
 
   const bind = () => {
     stop?.();
-    links = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")].filter((link) => isVisibleWithin(link, root));
     stop = railSpy(
-      links.map((link) => railLinkId(link)),
+      syncRailItems(root).map((link) => railLinkId(link)),
       mark,
       { initial: true },
     );
   };
 
   if (driver === "scrollspy") {
-    observer = new MutationObserver(bind);
-    observer.observe(root, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    layout = watchRailLayout(bind);
     bind();
   }
 
   return () => {
     resize?.disconnect();
-    observer?.disconnect();
+    layout?.();
     dirObserver?.disconnect();
     stop?.();
     root.removeEventListener("click", onClick);

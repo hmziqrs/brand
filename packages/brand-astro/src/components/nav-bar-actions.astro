@@ -8,7 +8,7 @@ import { cn } from "#brand/brand-utils.ts";
 import { brandkit_common_menu } from "$paraglide/messages/brandkit_common_menu.js";
 import { brandkit_kit_nav_github } from "$paraglide/messages/brandkit_kit_nav_github.js";
 import { button } from "#brand/starwind/button/variants.ts";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "./brand-icon.astro";
 import ThemeToggle from "./theme-toggle.astro";
 import type { MenuItem } from "./nav-bar-menu.astro";
@@ -34,20 +34,20 @@ const hasMenu = Astro.slots.has("menu");
 const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none", focusRing);
 ---
 
-<div class="ms-auto flex items-center gap-2 lg:ms-0">
+<div class="ms-auto flex items-center gap-2 @5xl:ms-0">
   <slot name="end" />
   {
     github && (
-      <ButtonLink href={github} variant="outline" size="sm" class={cn("hidden sm:inline-flex", pill && "rounded-full")}>
+      <Button href={github} variant="outline" size="sm" class={cn("hidden @min-[40rem]:inline-flex", pill && "rounded-full")}>
         <BrandIcon icon={siGithub} class="size-4" />
         {githubLabel}
-      </ButtonLink>
+      </Button>
     )
   }
-  {secondary && <ButtonLink href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden sm:inline-flex">{secondary.label}</ButtonLink>}
-  {ctaDesktop && <ButtonLink href={ctaDesktop.href} size="sm" class={cn("hidden sm:inline-flex", pill && "rounded-full")}>{ctaDesktop.label}</ButtonLink>}
+  {secondary && <Button href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden @min-[40rem]:inline-flex">{secondary.label}</Button>}
+  {ctaDesktop && <Button href={ctaDesktop.href} size="sm" class={cn("hidden @min-[40rem]:inline-flex", pill && "rounded-full")}>{ctaDesktop.label}</Button>}
   {toggle && <ThemeToggle data-nav-aura />}
-  <details data-nav-bar-phone class="group lg:hidden">
+  <details data-nav-bar-phone class="group @5xl:hidden">
     <summary aria-label={menuLabel} data-nav-aura class={button({ variant: "ghost", size: "icon", class: "cursor-pointer list-none [&::-webkit-details-marker]:hidden" })}>
       <Menu class="lucide size-5 group-open:hidden" aria-hidden="true" />
       <X class="lucide hidden size-5 group-open:block" aria-hidden="true" />
@@ -55,7 +55,7 @@ const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transiti
     <div
       data-slot="nav-bar-phone"
       class={cn(
-        "absolute inset-x-0 top-full overflow-y-auto bg-background text-foreground",
+        "absolute inset-x-0 top-full hidden overflow-y-auto bg-background text-foreground group-open:block",
         pill ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-card border" : "max-h-[calc(100dvh-3.5rem)] border-b",
       )}
     >
@@ -93,8 +93,8 @@ const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transiti
         {
           (ctaPhone || secondary) && (
             <div class="flex flex-col gap-2 border-t py-6">
-              {secondary && <ButtonLink href={secondary.href} variant="outline" class="w-full">{secondary.label}</ButtonLink>}
-              {ctaPhone && <ButtonLink href={ctaPhone.href} class="w-full">{ctaPhone.label}</ButtonLink>}
+              {secondary && <Button href={secondary.href} variant="outline" class="w-full">{secondary.label}</Button>}
+              {ctaPhone && <Button href={ctaPhone.href} class="w-full">{ctaPhone.label}</Button>}
             </div>
           )
         }

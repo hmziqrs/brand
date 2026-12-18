@@ -7,7 +7,7 @@ import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social"
 import { focusRing } from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
-import SocialIcon from "./social-icon.astro";
+import BrandIcon from "./brand-icon.astro";
 
 type Props = Omit<HTMLAttributes<"ul">, keyof FooterSocialsProps | "children"> & FooterSocialsProps;
 
@@ -40,7 +40,7 @@ const shown = list.filter((s) => s.footer !== false);
                 focusRing,
               )}
             >
-              <SocialIcon platform={s.platform} />
+              <BrandIcon platform={s.platform} />
             </a>
           </li>
         );

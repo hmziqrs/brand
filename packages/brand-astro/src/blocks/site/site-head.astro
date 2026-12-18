@@ -6,7 +6,8 @@ import type { SiteHeadProps } from "@hmziqrs/brand-core/props";
 import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
 import systemCss from "@hmziqrs/brand-core/system.css?raw";
 import { icons as servedIcons, site } from "#brand/site.ts";
-import { getLocale } from "$paraglide/runtime.js";
+import { baseLocale as projectBaseLocale, getLocale, locales as projectLocales } from "$paraglide/runtime.js";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import ThemeInit from "#brand/components/theme-init.astro";
 
 export type { SiteHeadImage };
@@ -49,6 +50,9 @@ const themeCss = `${palette ?? paletteCss}\n${systemCss}`;
 const roster = siteAlias ? site.family.sites.find((f) => f.id === siteAlias) : undefined;
 const xHandle = site.handle("x");
 const authorX = site.author?.socials?.find((s) => s.platform === "x");
+const localizedFeeds = Object.fromEntries(
+  Object.entries(site.feeds).map(([kind, href]) => [kind, typeof href === "string" && href.startsWith("/") ? localizedPath(href, pageLocale, { locales: projectLocales, baseLocale: projectBaseLocale }) : href]),
+) as typeof site.feeds;
 const creator = authorX ? (authorX.handle ?? authorX.href) : undefined;
 const result = headTags(
   { ...page, title, canonical: canonical ?? url, image: headImage(image), xImage: headImage(xImage) },
@@ -58,7 +62,7 @@ const result = headTags(
     locale: ogLocale,
     twitter: xHandle || creator ? { site: xHandle, creator } : undefined,
     og: site.og,
-    feeds: feedList(site.feeds),
+    feeds: feedList(localizedFeeds),
     sitemap: site.sitemap === false ? false : typeof site.sitemap === "string" ? site.sitemap : "/sitemap.xml",
   },
   {

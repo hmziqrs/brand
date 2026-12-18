@@ -139,7 +139,7 @@
 			</AlertDialog.Description>
 			{#if confirmText}
 				{#snippet confirmLabelContent()}
-					{#if labels?.typeToConfirm}{labels.typeToConfirm(confirmText)}{:else}{#each typeSegments(confirmText) as segment, i (i)}{#if segment.strong}<strong class="font-medium text-foreground">{segment.text}</strong>{:else}{segment.text}{/if}{/each}{/if}
+					<span>{#if labels?.typeToConfirm}{labels.typeToConfirm(confirmText)}{:else}{#each typeSegments(confirmText) as segment, i (i)}{#if segment.strong}<strong class="font-medium text-foreground">{segment.text}</strong>{:else}{segment.text}{/if}{/each}{/if}</span>
 				{/snippet}
 				{#snippet confirmHint()}
 					<span class="sr-only">{text.hint}</span>

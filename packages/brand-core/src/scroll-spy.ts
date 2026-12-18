@@ -1,7 +1,13 @@
 import type { TocItem } from "./vocabulary.ts";
 
+export function isRendered(el: Element): boolean {
+  return el.getClientRects().length > 0;
+}
+
 export function activeHeading(ids: readonly string[], line = window.innerHeight * 0.3): string | undefined {
-  const heads = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+  const heads = ids
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el && isRendered(el)));
   let id = heads[0]?.id;
   for (const h of heads) if (h.getBoundingClientRect().top <= line) id = h.id;
   return id;

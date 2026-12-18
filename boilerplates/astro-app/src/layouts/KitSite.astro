@@ -1,0 +1,25 @@
+---
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import type { SiteLayoutProps } from "@hmziqrs/brand-core/props";
+import { localizedHrefFor } from "@hmziqrs/brand-core/i18n/routing";
+import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { site } from "#brand/site.ts";
+import { docsSite } from "../lib/docs-site";
+import siteConfig from "../site";
+
+type Props = SiteLayoutProps;
+
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = localizedHrefFor(locale, { locales, baseLocale, basePath: siteConfig.basePath }, docsForLocale(await docsSite(), locale).pages);
+const navLinks = site.nav.map((item) => ("href" in item && item.href ? { ...item, href: go(item.href) } : item));
+const footerColumns = site.footer.columns.map((col) => ({ ...col, links: col.links.map((item) => ({ ...item, href: go(item.href) })) }));
+---
+
+<SiteLayout
+  {...Astro.props}
+  nav={{ maker: "the kit", href: go("/"), links: navLinks, cta: site.cta ? { ...site.cta, href: go(site.cta.href) } : undefined }}
+  footer={{ href: go("/"), columns: footerColumns }}
+>
+  <slot />
+</SiteLayout>

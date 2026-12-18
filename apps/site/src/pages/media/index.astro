@@ -1,7 +1,6 @@
 ---
 import { RotateCcw } from "@lucide/astro";
 import Wordmark from "#brand/components/wordmark.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import PageHero from "../../components/page/page-hero.astro";
 import PageSection from "../../components/page/page-section.astro";
@@ -30,7 +29,7 @@ const marks = [
             <span class="text-sm"><span class="font-medium">Splash, wide.</span> <span class="text-muted-foreground">For long videos.</span></span>
             <span class="flex gap-2">
               <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />Play again</Button>
-              <ButtonLink href="/media/raw/splash-wide/" variant="outline" size="sm">Open raw file</ButtonLink>
+              <Button href="/media/raw/splash-wide/" variant="outline" size="sm">Open raw file</Button>
             </span>
           </figcaption>
         </figure>
@@ -40,7 +39,7 @@ const marks = [
             <span class="text-sm"><span class="font-medium">Splash, tall.</span> <span class="text-muted-foreground">For shorts.</span></span>
             <span class="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />Play again</Button>
-              <ButtonLink href="/media/raw/splash-tall/" variant="outline" size="sm">Open raw file</ButtonLink>
+              <Button href="/media/raw/splash-tall/" variant="outline" size="sm">Open raw file</Button>
             </span>
           </figcaption>
         </figure>
@@ -52,7 +51,7 @@ const marks = [
           <span class="mt-2 flex flex-wrap gap-2">
             <Button variant="outline" size="sm" data-replay><RotateCcw data-icon="inline-start" />Play again</Button>
             <Button variant="outline" size="sm" data-safe-toggle aria-pressed="false">Show safe areas</Button>
-            <ButtonLink href="/media/raw/short-sample/" variant="outline" size="sm">Open raw file</ButtonLink>
+            <Button href="/media/raw/short-sample/" variant="outline" size="sm">Open raw file</Button>
           </span>
         </figcaption>
         <div class="mx-auto w-full max-w-[20rem] overflow-hidden rounded-card ring-1 ring-foreground/10" data-stage><ShortSample /></div>
@@ -61,7 +60,7 @@ const marks = [
         <figcaption class="flex flex-col items-start gap-3">
           <h3 class="text-lg font-medium">Project rings</h3>
           <span class="text-muted-foreground">Drawn from the name "hmziq". The raw file is see-through, so it sits over footage.</span>
-          <ButtonLink href="/media/raw/rings/" variant="outline" size="sm" class="mt-2">Open raw file</ButtonLink>
+          <Button href="/media/raw/rings/" variant="outline" size="sm" class="mt-2">Open raw file</Button>
         </figcaption>
         <div class="overflow-hidden rounded-card ring-1 ring-foreground/10"><ProjectRings /></div>
       </figure>
@@ -74,7 +73,7 @@ const marks = [
         <div class="light grid min-h-52 place-items-center rounded-card bg-background text-display text-foreground ring-1 ring-foreground/10"><Wordmark name="hmziq" /></div>
       </div>
       <ul class="flex flex-wrap gap-2">
-        {marks.map(([href, label]) => <li><ButtonLink href={href} variant="outline" size="sm" download>{label}</ButtonLink></li>)}
+        {marks.map(([href, label]) => <li><Button href={href} variant="outline" size="sm" download>{label}</Button></li>)}
       </ul>
       </div>
     </PageSection>

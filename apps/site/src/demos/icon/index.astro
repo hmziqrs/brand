@@ -1,0 +1,9 @@
+---
+import BrandIcon from "#brand/components/brand-icon.astro";
+
+const platforms = ["github", "x", "bluesky", "youtube", "rss", "mail"] as const;
+---
+
+<ul class="flex flex-wrap items-center gap-6 text-muted-foreground">
+  {platforms.map((platform) => <li><BrandIcon platform={platform} label={platform} /></li>)}
+</ul>

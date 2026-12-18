@@ -1,0 +1,22 @@
+---
+import { Button } from "#brand/starwind/button/index.ts";
+import {
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownSeparator,
+  DropdownTrigger,
+} from "#brand/starwind/dropdown/index.ts";
+---
+
+<Dropdown>
+  <DropdownTrigger asChild class="inline-flex">
+    <Button variant="outline">Open menu</Button>
+  </DropdownTrigger>
+  <DropdownContent align="start" class="w-48">
+    <DropdownItem>Profile</DropdownItem>
+    <DropdownItem>Settings</DropdownItem>
+    <DropdownSeparator />
+    <DropdownItem>Log out</DropdownItem>
+  </DropdownContent>
+</Dropdown>

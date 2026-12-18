@@ -251,6 +251,22 @@ export type Pair = {
 
 const title = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1);
 
+export const solidInk = {
+  red: "background",
+  orange: "on-orange",
+  brand: "on-brand",
+  yellow: "background",
+  green: "background",
+  teal: "background",
+  blue: "background",
+  purple: "background",
+  pink: "background",
+  success: "background",
+  warning: "background",
+  info: "background",
+  destructive: "background",
+} as const;
+
 export const pairs: Pair[] = [
   { group: "Text", label: "Body text on the page", fg: "foreground", bg: "background", min: 4.5 },
   { group: "Text", label: "Secondary text on the page", fg: "muted-foreground", bg: "background", min: 4.5 },
@@ -292,6 +308,13 @@ export const pairs: Pair[] = [
       brand: hue === "orange",
     },
   ]),
+  ...Object.entries(solidInk).map(([tone, ink]): Pair => ({
+    group: "Colors",
+    label: `${title(tone)} solid Tag fill`,
+    fg: ink,
+    bg: tone,
+    min: 4.5,
+  })),
   { group: "Colors", label: "Error text on its soft fill", fg: "destructive", bg: "card", soft: true, min: 4.5 },
   ...Object.entries({
     keyword: "Code keywords",

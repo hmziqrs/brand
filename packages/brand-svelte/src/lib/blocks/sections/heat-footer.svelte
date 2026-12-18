@@ -5,7 +5,7 @@
 	import { brandSite } from "$brand/site.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Tag from "$brand/components/tag.svelte";
-	import CommandBox from "$brand/components/command-box.svelte";
+	import CopyRow from "$brand/components/copy-row.svelte";
 	import HeatField from "$brand/components/heat-field.svelte";
 	import FitWordmark from "$brand/components/fit-wordmark.svelte";
 	import FooterShell from "$brand/components/footer-shell.svelte";
@@ -54,7 +54,7 @@
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
 		{#if tagline}<p class="max-w-[34ch] text-base">{tagline}</p>{/if}
-		{#if command}<CommandBox {command} class="w-full max-w-sm bg-background" />{/if}
+		{#if command}<CopyRow value={command} kind="command" size="control" width="wide" copy="icon" class="w-full max-w-sm bg-background" />{/if}
 		{#if status}<Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}

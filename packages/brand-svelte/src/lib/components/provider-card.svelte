@@ -13,7 +13,7 @@
 	import { brandkit_kit_provider_models } from "$paraglide/messages/brandkit_kit_provider_models.js";
 	import { brandkit_kit_provider_pricing } from "$paraglide/messages/brandkit_kit_provider_pricing.js";
 	import { brandkit_kit_provider_signup } from "$paraglide/messages/brandkit_kit_provider_signup.js";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import BrandIcon from "./brand-icon.svelte";
 	import IconTile from "./icon-tile.svelte";
 	import Tag from "./tag.svelte";
@@ -69,8 +69,8 @@
 	{/if}
 	{#if provider.docsHref || provider.signupHref}
 		<div class="mt-auto flex flex-wrap gap-2 pt-2">
-			{#if provider.docsHref}<ButtonLink href={provider.docsHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.docsHref) ? "_blank" : undefined} rel={external(provider.docsHref) ? "noopener noreferrer" : undefined}>{docsLabel}</ButtonLink>{/if}
-			{#if provider.signupHref}<ButtonLink href={provider.signupHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.signupHref) ? "_blank" : undefined} rel={external(provider.signupHref) ? "noopener noreferrer" : undefined}>{signupLabel}</ButtonLink>{/if}
+			{#if provider.docsHref}<Button href={provider.docsHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.docsHref) ? "_blank" : undefined} rel={external(provider.docsHref) ? "noopener noreferrer" : undefined}>{docsLabel}</Button>{/if}
+			{#if provider.signupHref}<Button href={provider.signupHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.signupHref) ? "_blank" : undefined} rel={external(provider.signupHref) ? "noopener noreferrer" : undefined}>{signupLabel}</Button>{/if}
 		</div>
 	{/if}
 </article>

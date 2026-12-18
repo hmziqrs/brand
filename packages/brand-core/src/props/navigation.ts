@@ -54,3 +54,26 @@ export type RailItemProps = {
   listId?: string;
   labels?: Partial<RailLabels>;
 };
+
+export type TabStripVariant = "segmented" | "line";
+
+export type TabStripDriver = "panel" | "route" | "pressed";
+
+export type TabStripItem = {
+  value: string;
+  label: string;
+  href?: string;
+  count?: number;
+};
+
+export type TabStripLabels = Record<never, never>;
+
+export type TabStripProps = {
+  variant?: TabStripVariant;
+  driver?: TabStripDriver;
+  items: readonly TabStripItem[];
+  value?: string;
+  label: string;
+  sticky?: boolean;
+  labels?: Partial<TabStripLabels>;
+};

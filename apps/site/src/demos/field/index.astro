@@ -1,0 +1,12 @@
+---
+import Field from "#brand/starwind/field/Field.astro";
+import FieldDescription from "#brand/starwind/field/FieldDescription.astro";
+import FieldLabel from "#brand/starwind/field/FieldLabel.astro";
+import Input from "#brand/starwind/input/Input.astro";
+---
+
+<Field class="max-w-sm">
+  <FieldLabel for="index-email">Email</FieldLabel>
+  <Input id="index-email" name="email" type="email" placeholder="you@example.com" />
+  <FieldDescription>We send your receipts to this address.</FieldDescription>
+</Field>

@@ -1,0 +1,13 @@
+---
+import Marquee from "#brand/components/marquee.astro";
+import type { MarqueeItem } from "@hmziqrs/brand-core/data";
+
+const items: MarqueeItem[] = [
+  { label: "Design", letter: "D" },
+  { label: "Build", letter: "B" },
+  { label: "Test", letter: "T" },
+  { label: "Ship", letter: "S" },
+];
+---
+
+<Marquee label="Workflow steps" items={items} />

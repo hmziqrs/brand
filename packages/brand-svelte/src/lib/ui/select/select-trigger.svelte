@@ -2,6 +2,7 @@
 	import { Select as SelectPrimitive } from "bits-ui";
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { cn, type WithoutChild } from "$brand/brand-utils.js";
+	import { shareDirectionAnchor } from "$brand/direction.svelte.js";
 
 	let {
 		ref = $bindable(null),
@@ -12,6 +13,8 @@
 	}: WithoutChild<SelectPrimitive.TriggerProps> & {
 		size?: "sm" | "default";
 	} = $props();
+
+	shareDirectionAnchor(() => ref);
 </script>
 
 <SelectPrimitive.Trigger

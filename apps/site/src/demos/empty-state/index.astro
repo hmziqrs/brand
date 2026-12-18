@@ -1,0 +1,14 @@
+---
+import StatusPanel from "#brand/blocks/site/status-panel.astro";
+import { Button } from "#brand/starwind/button/index.ts";
+import { MailCheck } from "@lucide/astro";
+---
+
+<StatusPanel
+  title="You are unsubscribed"
+  lede="No more letters will reach this address."
+  tone="success"
+>
+  <MailCheck slot="icon" class="lucide" />
+  <Button slot="actions" href="/docs/">Back home</Button>
+</StatusPanel>

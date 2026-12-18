@@ -87,13 +87,13 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     inline ? (
       <div class="flex gap-2">
         <label for={`${uid}-email`} class="sr-only">{label}</label>
-        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={placeholder} autocomplete="email" class="min-w-0 flex-1 text-base md:text-sm" />
+        <Input id={`${uid}-email`} name={field} type="email" required value={value} placeholder={placeholder} autocomplete="email" class="h-9 min-w-0 flex-1 px-2 text-base md:text-sm" />
         <Button type="submit" variant="outline" data-newsletter-submit>{submit}</Button>
       </div>
     ) : (
       <div class="flex flex-col gap-2">
         <label for={`${uid}-email`} class="text-sm font-medium text-foreground">{label}</label>
-        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={placeholder} autocomplete="email" class="h-10 text-base md:text-sm" />
+        <Input id={`${uid}-email`} name={field} type="email" required value={value} placeholder={placeholder} autocomplete="email" class="h-10" />
       </div>
     )
   }
@@ -106,10 +106,10 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { formatDuration } from "@hmziqrs/brand-core/i18n/format";
+  import { readTurnstileApi } from "@hmziqrs/brand-core/turnstile";
 
   type Messages = Record<"invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline", string>;
   type Tone = "info" | "success" | "error";
-  type TurnstileWindow = Window & { turnstile?: { reset?: (target?: Element) => void } };
 
   const tones: Record<Tone, string> = { info: "text-muted-foreground", success: "text-success", error: "text-destructive" };
 
@@ -134,6 +134,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     form: HTMLFormElement;
     email: HTMLInputElement;
     json: boolean;
+    preview: boolean;
     rename: Record<string, string>;
     messages: Messages;
     lock: (locked: boolean) => void;
@@ -162,8 +163,14 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     return body;
   }
 
+  const PREVIEW_DELAY = 600;
+  const previewResponse = async (): Promise<Response> => {
+    await new Promise((resolve) => window.setTimeout(resolve, PREVIEW_DELAY));
+    return new Response(null, { status: 200 });
+  };
+
   async function submitNewsletter(ctx: SubmitContext, event: SubmitEvent) {
-    const { form, email, json, messages, lock, resetCaptcha, show, countdown, readJson: parseJson, fallbackRetry, retryKey } = ctx;
+    const { form, email, json, preview, messages, lock, resetCaptcha, show, countdown, readJson: parseJson, fallbackRetry, retryKey } = ctx;
     if (!email.checkValidity() || !email.value.trim()) {
       event.preventDefault();
       show(messages.invalid, "error");
@@ -181,7 +188,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     show(messages.sending, "info");
     let response: Response;
     try {
-      response = await fetch(form.action, {
+      response = preview ? await previewResponse() : await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(body),
@@ -226,7 +233,8 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
 
     const messages = JSON.parse(form.dataset.messages ?? "{}") as Messages;
     const rename = JSON.parse(form.dataset.rename ?? "{}") as Record<string, string>;
-    const json = form.dataset.mode === "json";
+    const preview = form.dataset.mode === "preview";
+    const json = form.dataset.mode === "json" || preview;
     const locale = form.dataset.locale ?? "en";
     const retryKey = `newsletter:retry:${form.action}`;
     const fallbackRetry = Number(form.dataset.retry) || 600;
@@ -251,8 +259,8 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
       for (const button of buttons) button.disabled = locked;
     };
     const resetCaptcha = () => {
-      const turnstile = (window as TurnstileWindow).turnstile;
-      for (const widget of form.querySelectorAll(".cf-turnstile")) turnstile?.reset?.(widget);
+      const turnstile = readTurnstileApi();
+      if (turnstile) for (const widget of form.querySelectorAll(".cf-turnstile")) turnstile.reset(widget);
     };
 
     const countdown = (until: number) => {
@@ -280,7 +288,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
       if (saved > Date.now()) countdown(saved);
     } catch {}
 
-    const onSubmit = (event: SubmitEvent) => submitNewsletter({ form, email, json, rename, messages, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey }, event);
+    const onSubmit = (event: SubmitEvent) => submitNewsletter({ form, email, json, preview, rename, messages, lock, resetCaptcha, show, countdown, readJson, fallbackRetry, retryKey }, event);
 
     const onInput = () => {
       if (!timer && message.classList.contains(tones.error)) clear();
@@ -293,5 +301,5 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
       form.removeEventListener("submit", onSubmit);
       email.removeEventListener("input", onInput);
     };
-  });
+  }, { skipIslands: true });
 </script>

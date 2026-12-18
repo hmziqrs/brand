@@ -1,9 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { ChevronDown, ChevronUp } from "@lucide/astro";
-import { changeCount, itemText, itemWords, plainText, releaseSummary, spotFor } from "@hmziqrs/brand-core/changelog";
+import { changeCount, itemText, itemWords, KIND_TONE, plainText, releaseSummary, spotFor } from "@hmziqrs/brand-core/changelog";
 import { cn } from "#brand/brand-utils.ts";
-import KindTag from "./kind-tag.astro";
+import Tag from "#brand/components/tag.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
 import { changeHtml } from "./release-list";
 import type { ChangeItem } from "./types";
 import type { ReleaseNotesProps } from "@hmziqrs/brand-core/props";
@@ -30,6 +31,7 @@ const foldable = variant === "grouped" || variant === "summary";
 const grouped = cn("group/notes mt-4 flex flex-col gap-4", className);
 const folded = cn("group/notes mt-3", className);
 const summary = variant === "summary";
+const kindItems = release.groups.map(([kind], i) => ({ value: String(i), label: kind }));
 ---
 
 {
@@ -40,7 +42,7 @@ const summary = variant === "summary";
         {release.groups.map(([kind, items]) => (
           <div data-group={kind} class="grid items-start gap-x-4 gap-y-2 group-data-[variant=summary]/notes:mt-4 md:grid-cols-[6rem_minmax(0,1fr)]">
             <span class="pt-1">
-              <KindTag kind={kind} />
+              <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
             </span>
             <ul class="flex max-w-[46rem] min-w-0 flex-col gap-2">
               {items.map((item) => {
@@ -77,7 +79,7 @@ const summary = variant === "summary";
           <li class="relative grid items-start gap-x-3 gap-y-1 ps-4 text-sm [overflow-wrap:anywhere] md:grid-cols-[auto_minmax(0,1fr)]">
             <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
             <span class="justify-self-start">
-              <KindTag kind={kind} />
+              <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}</Tag>
             </span>
             <span class="min-w-0" set:html={changeHtml(item)} />
           </li>
@@ -88,7 +90,7 @@ const summary = variant === "summary";
     <div {...rest} data-slot="release-notes" data-variant={variant} class={cn("mt-4 grid items-start gap-6 md:grid-cols-3", className)}>
       {release.groups.map(([kind, items]) => (
         <div class="flex flex-col gap-3 border-t pt-4">
-          <KindTag kind={kind} count={items.length} />
+          <Tag tone={KIND_TONE[kind]} data-kind={kind}>{kind}{` ${items.length}`}</Tag>
           <ul class="flex flex-col gap-2">
             {items.map((item) => (
               <li class="relative ps-4 text-sm [overflow-wrap:anywhere]">
@@ -102,55 +104,34 @@ const summary = variant === "summary";
     </div>
   ) : (
     <div {...rest} data-slot="release-notes" data-variant={variant} data-releases-tabs class={cn("mt-4 overflow-hidden rounded-card border", className)}>
-      <div role="tablist" aria-label={kindsLabel} class="flex min-h-10 items-center gap-1 border-b p-1">
-        {release.groups.map(([kind], i) => (
-          <button
-            type="button"
-            role="tab"
-            data-release-tab
-            aria-selected={i === 0}
-            class="h-8 rounded-overlay-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
-          >
-            {kind}
-          </button>
+      <TabStrip variant="segmented" driver="panel" label={kindsLabel} items={kindItems} value="0" class="items-start gap-0 p-2">
+        {release.groups.map(([, items], i) => (
+          <Fragment slot={`panel-${i}`}>
+            <ul class="flex flex-col gap-2 px-6 py-4">
+              {items.map((item) => (
+                <li class="relative ps-4 text-sm [overflow-wrap:anywhere]">
+                  <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
+                  <Fragment set:html={changeHtml(item)} />
+                </li>
+              ))}
+            </ul>
+          </Fragment>
         ))}
-      </div>
-      {release.groups.map(([, items], i) => (
-        <ul data-release-panel hidden={i !== 0} class="flex flex-col gap-2 px-6 py-4">
-          {items.map((item) => (
-            <li class="relative ps-4 text-sm [overflow-wrap:anywhere]">
-              <i aria-hidden="true" class={cn(dots, "border-muted-foreground")} />
-              <Fragment set:html={changeHtml(item)} />
-            </li>
-          ))}
-        </ul>
-      ))}
+      </TabStrip>
     </div>
   )
 }
-
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { paintNotes, wireSpots } from "./release-list";
 
   wireSpots();
   document.addEventListener("click", (event) => {
-    const target = event.target as HTMLElement | null;
-
-    const tab = target?.closest<HTMLElement>("[data-release-tab]");
-    if (tab) {
-      const block = tab.closest<HTMLElement>("[data-releases-tabs]");
-      if (!block) return;
-      const tabs = [...block.querySelectorAll<HTMLElement>("[data-release-tab]")];
-      const panels = [...block.querySelectorAll<HTMLElement>("[data-release-panel]")];
-      const index = tabs.indexOf(tab);
-      tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === index)));
-      panels.forEach((panel, i) => (panel.hidden = i !== index));
-      return;
-    }
+    const target = event.target instanceof Element ? event.target : null;
 
     const toggle = target?.closest<HTMLElement>("[data-release-toggle]");
     const notes = toggle?.closest<HTMLElement>("[data-slot='release-notes']");
-    if (!notes) return;
+    if (!notes || isIslandOwned(notes)) return;
     notes.toggleAttribute("data-open");
     paintNotes(notes);
     notes.dispatchEvent(new CustomEvent("release-toggle", { bubbles: true }));

@@ -1,4 +1,6 @@
 <script lang="ts" module>
+	import { readTurnstileApi, type TurnstileApi } from "@hmziqrs/brand-core/turnstile";
+
 	export type TurnstileOptions = {
 		sitekey: string;
 		action?: string;
@@ -9,21 +11,19 @@
 		responseFieldName?: string;
 	};
 
-	type TurnstileApi = {
-		render: (container: HTMLElement, options: Record<string, unknown>) => string | null | undefined;
-		remove: (widget: string) => void;
-	};
-	type TurnstileWindow = Window & { turnstile?: TurnstileApi; brandTurnstileReady?: () => void };
+	type TurnstileWindow = Window & { brandTurnstileReady?: () => void };
 
 	const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=brandTurnstileReady";
 	let api: Promise<TurnstileApi> | undefined;
 
 	function loadTurnstile(): Promise<TurnstileApi> {
 		const win = window as TurnstileWindow;
-		if (win.turnstile) return Promise.resolve(win.turnstile);
+		const ready = readTurnstileApi();
+		if (ready) return Promise.resolve(ready);
 		api ??= new Promise<TurnstileApi>((resolve, reject) => {
 			win.brandTurnstileReady = () => {
-				if (win.turnstile) resolve(win.turnstile);
+				const loaded = readTurnstileApi();
+				if (loaded) resolve(loaded);
 				else {
 					api = undefined;
 					reject(new Error("Turnstile did not start"));
@@ -100,14 +100,14 @@
 		const offTheme = onThemeChange((state) => {
 			if (state.resolved === theme) return;
 			theme = state.resolved;
-			const turnstile = (window as TurnstileWindow).turnstile;
+			const turnstile = readTurnstileApi();
 			if (turnstile && widget) draw(turnstile);
 		});
 
 		return () => {
 			live = false;
 			offTheme();
-			const turnstile = (window as TurnstileWindow).turnstile;
+			const turnstile = readTurnstileApi();
 			if (turnstile && widget) turnstile.remove(widget);
 			widget = undefined;
 		};

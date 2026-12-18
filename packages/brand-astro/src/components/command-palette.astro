@@ -44,6 +44,7 @@ const uid = pageId(Astro.locals, "command-palette");
 const locale = getLocale();
 ---
 
+<span aria-hidden="true" class="block size-0" data-hotkey-anchor></span>
 <Host
   data-command-dialog={modal || undefined}
   aria-label={modal ? t.title : undefined}
@@ -116,9 +117,11 @@ const locale = getLocale();
                           href={item.href}
                           class="group/item min-h-11 cursor-default rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8"
                         >
-                          <span slot="leading" class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
-                            {Icon && <Icon class="lucide" />}
-                          </span>
+                          {Icon && (
+                            <span slot="leading" class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
+                              <Icon class="lucide" />
+                            </span>
+                          )}
                           <span slot="title">{item.title}</span>
                           <span slot="meta" class="text-muted-foreground">{item.subtitle}</span>
                           <span slot="actions" class="flex items-center gap-3 text-xs text-muted-foreground">
@@ -212,6 +215,7 @@ const locale = getLocale();
 </Host>
 
 <script>
+  import { claimHotkey } from "@hmziqrs/brand-core/interactive";
   import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { searchScore } from "@hmziqrs/brand-core/command-score";
@@ -295,6 +299,7 @@ const locale = getLocale();
     private readonly actionsForLabel: string;
     private readonly locale: string;
     private readonly hotkey: boolean;
+    private readonly anchor: Element | null;
     private readonly keyOf = (label: string) => {
       const el = needChild<HTMLElement>(this.keyTemplate.content).cloneNode(true) as HTMLElement;
       el.textContent = label;
@@ -326,6 +331,7 @@ const locale = getLocale();
       this.actionsForLabel = palette.dataset.labelActionsFor ?? "";
       this.locale = palette.dataset.locale ?? "en";
       this.hotkey = palette.dataset.hotkey !== "false";
+      this.anchor = (this.dialog ?? palette.parentElement)?.previousElementSibling ?? null;
     }
 
     private options() {
@@ -470,7 +476,7 @@ const locale = getLocale();
       });
       this.input.addEventListener("input", () => this.filter(), { signal });
       this.list.addEventListener("pointermove", (event) => {
-        const el = (event.target as Element).closest<HTMLElement>("[data-command-item]");
+        const el = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-command-item]");
         if (el && el !== this.highlighted && !el.hidden) this.highlight(el);
       }, { signal });
       this.body.addEventListener("click", (event) => this.onClick(event), { signal });
@@ -494,7 +500,8 @@ const locale = getLocale();
     }
 
     private onClick(event: Event) {
-      const target = event.target as Element;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
       const option = target.closest<HTMLElement>("[data-command-item]");
       if (option) {
         if (this.panel?.contains(option)) {
@@ -542,13 +549,11 @@ const locale = getLocale();
     private onWindowKeydown(event: KeyboardEvent) {
       if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
       const isOpen = this.dialog?.open ?? false;
-      if (this.dialog && !isOpen) {
-        event.preventDefault();
-        this.openDialog();
-      } else if (isOpen || this.body.contains(document.activeElement)) {
-        event.preventDefault();
-        this.togglePanel();
-      }
+      const opens = Boolean(this.dialog) && !isOpen;
+      if (!opens && !isOpen && !this.body.contains(document.activeElement)) return;
+      if (!claimHotkey(event, this.anchor)) return;
+      if (opens) this.openDialog();
+      else this.togglePanel();
     }
 
     mount() {

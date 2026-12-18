@@ -1,0 +1,148 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export interface Family {
+  family: string;
+  primitive: string;
+  drivers?: Record<string, unknown>;
+  recipes?: { need?: string; compose: string }[];
+  replaces?: string[];
+}
+
+export interface Piece {
+  name: string;
+  role?: string;
+  family?: string;
+  job?: string;
+}
+
+export interface Roster {
+  families: Family[];
+  pieces: Piece[];
+  exported: ReadonlySet<string>;
+}
+
+const leadingName = /^([A-Z][A-Za-z0-9]*)\b/;
+const driverPhrase = /\b([A-Z][A-Za-z0-9]*)((?:\s+(?![A-Z]|driver=)[^\s()]+)*)\s+driver=([\w-]+)/g;
+
+function recipeProblems(
+  family: Family,
+  compose: string,
+  byName: ReadonlyMap<string, Piece>,
+  byFamily: ReadonlyMap<string, Family>,
+): string[] {
+  const problems: string[] = [];
+  const head = leadingName.exec(compose)?.[1];
+  if (head === undefined) problems.push(family.family + ': recipe "' + compose + '" names no piece');
+  else if (!byName.has(head)) problems.push(family.family + ': recipe "' + compose + '" names unknown piece ' + head);
+  for (const [, name = "", , driver = ""] of compose.matchAll(driverPhrase)) {
+    const piece = byName.get(name);
+    if (piece === undefined) {
+      problems.push(
+        family.family + ': recipe "' + compose + '" names unknown piece ' + name + " before driver=" + driver,
+      );
+      continue;
+    }
+    const owner = piece.family === undefined ? undefined : byFamily.get(piece.family);
+    if (owner?.drivers === undefined || !Object.hasOwn(owner.drivers, driver))
+      problems.push(
+        family.family +
+          ': recipe "' +
+          compose +
+          '" uses driver=' +
+          driver +
+          " on " +
+          name +
+          ", which " +
+          (owner === undefined ? "has no family" : "family " + owner.family + " does not define"),
+      );
+  }
+  return problems;
+}
+
+function primitiveProblems(family: Family, byName: ReadonlyMap<string, Piece>): string[] {
+  const primitive = byName.get(family.primitive);
+  if (primitive?.role === "primitive" && primitive.family === family.family) return [];
+  return [
+    family.family +
+      ": primitive " +
+      family.primitive +
+      ' is not a pieces.json piece with role "primitive" and family "' +
+      family.family +
+      '"',
+  ];
+}
+
+export function familyProblems({ families, pieces, exported }: Roster): string[] {
+  const byName = new Map(pieces.map((piece) => [piece.name, piece] as const));
+  const byFamily = new Map(families.map((family) => [family.family, family] as const));
+  const problems = families.flatMap((family) => [
+    ...primitiveProblems(family, byName),
+    ...(family.replaces ?? [])
+      .filter((name) => exported.has(name) && byName.get(name)?.role !== "deprecated")
+      .map(
+        (name) =>
+          family.family +
+          ": " +
+          name +
+          ' is replaced by this family but still exported from a barrel; set role "deprecated" with replacedBy in pieces.json',
+      ),
+    ...(family.recipes ?? []).flatMap((recipe) => recipeProblems(family, recipe.compose, byName, byFamily)),
+  ]);
+  for (const piece of pieces) {
+    if (piece.role !== "internal" && piece.family === undefined && piece.job === undefined)
+      problems.push(piece.name + ": not internal, so it needs a family or a job in pieces.json");
+  }
+  const primitivesByFamily = new Map<string, string[]>();
+  for (const piece of pieces) {
+    if (piece.role !== "primitive" || piece.family === undefined) continue;
+    primitivesByFamily.set(piece.family, [...(primitivesByFamily.get(piece.family) ?? []), piece.name]);
+  }
+  for (const [family, names] of primitivesByFamily) {
+    if (names.length > 1)
+      problems.push(
+        family +
+          ": " +
+          names.length +
+          ' pieces share it with role "primitive" (' +
+          names.join(", ") +
+          "); one family has one primitive",
+      );
+  }
+  return problems;
+}
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const barrels = ["packages/brand-svelte/src/lib/index.ts", "packages/brand-astro/src/index.ts"];
+
+function exportedNames(source: string): Set<string> {
+  const names = new Set<string>();
+  for (const [, list = ""] of source.matchAll(/export\s*\{([^}]*)\}/g)) {
+    for (const raw of list.split(",")) {
+      const item = raw.trim().replace(/^type\s+/, "");
+      const name = item.split(/\s+as\s+/).at(-1) ?? "";
+      if (/^[A-Z]/.test(name)) names.add(name);
+    }
+  }
+  return names;
+}
+
+function loadRoster(): Roster {
+  const read = (path: string) => JSON.parse(readFileSync(join(root, path), "utf8")) as unknown;
+  const families = (read("packages/brand-roster/families.json") as { families: Family[] }).families;
+  const pieces = (read("packages/brand-roster/pieces.json") as { pieces: Piece[] }).pieces;
+  const exported = new Set(barrels.flatMap((path) => [...exportedNames(readFileSync(join(root, path), "utf8"))]));
+  return { families, pieces, exported };
+}
+
+if (import.meta.main) {
+  const roster = loadRoster();
+  const problems = familyProblems(roster);
+  if (problems.length > 0) {
+    console.error("check:families: " + problems.length + " problem(s) in packages/brand-roster");
+    for (const problem of problems) console.error("  " + problem);
+    process.exit(1);
+  }
+  console.log("check:families ok: " + roster.families.length + " families, " + roster.pieces.length + " pieces");
+}

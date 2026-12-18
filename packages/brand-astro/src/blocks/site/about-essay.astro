@@ -6,7 +6,7 @@ import Container from "./container.astro";
 import HeroShell from "./hero-shell.astro";
 import { splitAccent } from "@hmziqrs/brand-core/accent";
 import { brandkit_kit_post_author_on } from "$paraglide/messages/brandkit_kit_post_author_on.js";
-import ButtonLink from "./button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import CommitmentCards from "#brand/blocks/sections/commitment-cards.astro";
 import MaterialGrid from "#brand/components/material-grid.astro";
@@ -71,8 +71,8 @@ const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 
         <div class="flex min-w-0 flex-col gap-6">
           <p class="text-lg text-foreground">{w.body}</p>
           <div class="flex flex-wrap gap-3">
-            <ButtonLink href={workHref ?? href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
-            <ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight data-icon="inline-end" /></ButtonLink>
+            <Button href={workHref ?? href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</Button>
+            <Button href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight data-icon="inline-end" /></Button>
           </div>
         </div>
       </div>

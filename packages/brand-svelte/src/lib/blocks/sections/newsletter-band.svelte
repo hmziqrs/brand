@@ -9,7 +9,7 @@
 	import { brandkit_kit_newsletter_submit } from "$paraglide/messages/brandkit_kit_newsletter_submit.js";
 	import { brandkit_kit_newsletter_title } from "$paraglide/messages/brandkit_kit_newsletter_title.js";
 	import SectionBlock from "$brand/blocks/site/section-block.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import NewsletterForm from "$brand/components/newsletter-form.svelte";
 
 	const site = brandSite();
@@ -56,14 +56,14 @@
 					{@render actions()}
 				{:else}
 					{#if !showForm && subscribe}
-						<ButtonLink href={subscribe.href} size="lg" target={external(subscribe) ? "_blank" : undefined} rel={external(subscribe) ? "noopener noreferrer" : undefined}>
+						<Button href={subscribe.href} size="lg" target={external(subscribe) ? "_blank" : undefined} rel={external(subscribe) ? "noopener noreferrer" : undefined}>
 							{subscribe.label}
-						</ButtonLink>
+						</Button>
 					{/if}
 					{#if rss}
-						<ButtonLink href={rss.href} size="lg" variant="outline" target={external(rss) ? "_blank" : undefined} rel={external(rss) ? "noopener noreferrer" : undefined}>
+						<Button href={rss.href} size="lg" variant="outline" target={external(rss) ? "_blank" : undefined} rel={external(rss) ? "noopener noreferrer" : undefined}>
 							{rss.label}
-						</ButtonLink>
+						</Button>
 					{/if}
 				{/if}
 			</div>

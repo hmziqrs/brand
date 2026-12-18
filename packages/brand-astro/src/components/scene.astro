@@ -50,6 +50,7 @@ const text = { pause: labels?.pause ?? brandkit_kit_scene_pause(), play: labels?
 </div>
 
 <script>
+  import { isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { canRunScenes } from "@hmziqrs/brand-core/motion/scenes/support";
   import type { SceneHandle, SceneKind } from "@hmziqrs/brand-core/motion/scenes";
   import { mountEach } from "@hmziqrs/brand-core/page";
@@ -98,10 +99,11 @@ const text = { pause: labels?.pause ?? brandkit_kit_scene_pause(), play: labels?
     return stop;
   }
 
-  mountEach<HTMLElement>("[data-slot='scene']", init);
+  mountEach<HTMLElement>("[data-slot='scene']", init, { skipIslands: true });
 
   document.addEventListener("click", (event) => {
-    const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-scene-pause]");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const button = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-scene-pause]");
     if (!button) return;
     const root = button.closest<HTMLElement>("[data-slot='scene']");
     const handle = root ? scenes.get(root) : undefined;

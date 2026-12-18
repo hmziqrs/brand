@@ -1,9 +1,9 @@
 ---
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import CodeBlock from "#brand/components/code-block.astro";
-import LineTabs from "#brand/components/line-tabs.astro";
-import Segmented from "#brand/components/segmented.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
 import Tag from "#brand/components/tag.astro";
+import { type } from "@hmziqrs/brand-core/recipes";
 import { previewCopy } from "./catalog.ts";
 
 interface Props {
@@ -52,64 +52,114 @@ const theme = [
 ---
 
 <div data-slot="docs-preview" class="flex min-w-0 flex-col gap-4">
-  <LineTabs label={previewCopy.tabs} tabs={tabs} value="preview">
-    <div slot="preview" class="flex min-w-0 flex-col gap-4">
-      <div class="flex flex-wrap items-center gap-3">
-        {both && <Segmented label={previewCopy.kit} options={kitOptions} value="astro" data-role="kit" />}
+  <TabStrip variant="line" driver="panel" label={previewCopy.tabs} items={tabs} value="preview">
+    <div slot="panel-preview" class="flex min-w-0 flex-col gap-4">
+      <div class="flex flex-wrap items-center gap-3 px-3">
+        {
+          both && (
+            <>
+              <span class={type.label}>{previewCopy.kit}</span>
+              <TabStrip variant="segmented" driver="pressed" label={previewCopy.kit} items={kitOptions} value="astro" data-role="kit" />
+            </>
+          )
+        }
         {!AstroDemo && <Tag>{previewCopy.svelteOnly}</Tag>}
-        <Segmented label={previewCopy.direction} options={direction} value="ltr" data-role="direction" />
-        <Segmented label={previewCopy.theme} options={theme} value="light" data-role="theme" />
+        <TabStrip variant="segmented" driver="pressed" label={previewCopy.direction} items={direction} value="ltr" data-role="direction" />
+        <TabStrip variant="segmented" driver="pressed" label={previewCopy.theme} items={theme} value="light" data-role="theme" />
       </div>
-      <div data-docs-frame dir="ltr" class="light flex min-h-32 min-w-0 flex-col gap-6 rounded-card border bg-background p-6 text-foreground">
+      <div data-docs-frame data-pagefind-ignore data-floating-root dir="ltr" class="light flex min-h-32 min-w-0 flex-col gap-6 rounded-card border bg-background p-6 text-foreground">
         {AstroDemo && (
           <div data-kit="astro">
             <AstroDemo />
           </div>
         )}
         {Islands && svelteSource !== undefined && (
-          <div data-kit="svelte" hidden={AstroDemo !== undefined}>
+          <div data-kit="svelte" hidden={AstroDemo !== undefined} inert={AstroDemo !== undefined}>
             <Islands demo={name} />
           </div>
         )}
       </div>
     </div>
     {svelteSource !== undefined && (
-      <div slot="svelte">
+      <div slot="panel-svelte" data-pagefind-ignore>
         <CodeBlock lang="svelte" label={`${name}.svelte`} code={svelteSource} />
       </div>
     )}
     {astroSource !== undefined && (
-      <div slot="astro">
+      <div slot="panel-astro" data-pagefind-ignore>
         <CodeBlock lang="html" label={`${name}.astro`} code={astroSource} />
       </div>
     )}
-  </LineTabs>
+  </TabStrip>
 </div>
 
 <script>
-  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import "../../lib/brand-site";
   import { mountEach } from "@hmziqrs/brand-core/page";
+  import { TAB_STRIP_CHANGE_EVENT } from "@hmziqrs/brand-core/tab-strip";
+  import { THEME_CHANGE } from "@hmziqrs/brand-core/theme";
 
   mountEach<HTMLElement>("[data-slot='docs-preview']", (root) => {
     const frame = root.querySelector<HTMLElement>("[data-docs-frame]");
+    if (!frame) return;
+    const following = { theme: true, direction: true };
+
+    const pick = (role: string, value: string) => {
+      const group = root.querySelector<HTMLElement>(`[data-role='${role}']`);
+      if (!group) return;
+      group.dataset.value = value;
+      for (const item of group.querySelectorAll<HTMLElement>("[data-slot='tab-strip-item']")) {
+        item.setAttribute("aria-pressed", String(item.dataset.value === value));
+      }
+    };
+    const showDirection = (value: string) => {
+      frame.setAttribute("dir", value);
+      pick("direction", value);
+    };
+    const showTheme = (dark: boolean) => {
+      if (dark) frame.dataset.variant = "glass-dark";
+      else delete frame.dataset.variant;
+      frame.classList.toggle("light", !dark);
+      pick("theme", dark ? "dark" : "light");
+    };
+    const pageDirection = () => (document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr");
+
+    showDirection(pageDirection());
+    showTheme(document.documentElement.classList.contains("dark"));
+
     const onChange = (event: Event) => {
       const role = (event.target as HTMLElement | null)?.dataset.role;
       const value = (event as CustomEvent<{ value: string }>).detail.value;
-      if (!frame) return;
-      if (role === "direction") frame.setAttribute("dir", value);
+      if (role === "direction") {
+        following.direction = false;
+        showDirection(value);
+      }
       if (role === "theme") {
-        const dark = value === "dark";
-        if (dark) frame.dataset.variant = "glass-dark";
-        else delete frame.dataset.variant;
-        frame.classList.toggle("light", !dark);
+        following.theme = false;
+        showTheme(value === "dark");
       }
       if (role === "kit") {
         for (const kit of frame.querySelectorAll<HTMLElement>("[data-kit]")) {
-          kit.hidden = kit.dataset.kit !== value;
+          const inactive = kit.dataset.kit !== value;
+          kit.hidden = inactive;
+          kit.inert = inactive;
         }
       }
     };
-    root.addEventListener(BRAND_EVENTS.Segmented.event, onChange);
-    return () => root.removeEventListener(BRAND_EVENTS.Segmented.event, onChange);
-  });
+    const onTheme = (event: Event) => {
+      if (following.theme) showTheme((event as CustomEvent<{ resolved?: string }>).detail?.resolved === "dark");
+    };
+    const directionObserver = new MutationObserver(() => {
+      if (following.direction) showDirection(pageDirection());
+    });
+
+    root.addEventListener(TAB_STRIP_CHANGE_EVENT, onChange);
+    document.addEventListener(THEME_CHANGE, onTheme);
+    directionObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+    return () => {
+      root.removeEventListener(TAB_STRIP_CHANGE_EVENT, onChange);
+      document.removeEventListener(THEME_CHANGE, onTheme);
+      directionObserver.disconnect();
+    };
+  }, { skipIslands: true });
 </script>

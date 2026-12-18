@@ -14,5 +14,5 @@ const settings = normalizeMaterialText({ ...materialTextDefaults, ...look });
   import { mountMaterialText } from "@hmziqrs/brand-core/material-text";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
-  mountEach<HTMLElement>('[data-slot="material-text"]', (root) => mountMaterialText(root));
+  mountEach<HTMLElement>('[data-slot="material-text"]', (root) => mountMaterialText(root), { skipIslands: true });
 </script>

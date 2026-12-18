@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
 	import { tick, untrack } from "svelte";
-	import PanelLeft from "@lucide/svelte/icons/panel-left";
 	import Pencil from "@lucide/svelte/icons/pencil";
 	import { cn, delegateClicks } from "$brand/brand-utils.js";
 	import { brandLocale } from "$brand/i18n.js";
@@ -12,6 +11,7 @@
 	import DocsTitle from "./docs-title.svelte";
 	import PostContents from "./post-contents.svelte";
 	import Rail from "$brand/components/rail.svelte";
+	import ReadingShell from "./reading-shell.svelte";
 	import DocsBlocks from "./docs-blocks.svelte";
 	import DocsPager from "./docs-pager.svelte";
 	import { docsFollow, docsForLocale, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
@@ -74,6 +74,8 @@
 		})),
 	);
 
+	const railed = $derived(pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2)));
+
 	async function show(next: string, anchor?: string) {
 		if (!pages.some((page) => pageId(page) === next)) return;
 		key = next;
@@ -85,25 +87,25 @@
 </script>
 
 <div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} data-no-match={navNoMatch("{query}")} {@attach delegateClicks((e) => docsFollow(e, here, show))} style:--docs-top="{offset + 24}px" class={className} {...rest}>
+	{#snippet endRails()}
+		{#each railed as page (pageId(page))}
+			{@const toc = docsHeadings(page, prefix).filter((h) => h.level === 2)}
+			<aside data-docs-page-rail={pageId(page)} aria-label={contentsLabel} class={cn("hidden", pageId(page) === key && "lg:block")}>
+				<div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
+					<PostContents items={toc} variant="rail" />
+				</div>
+			</aside>
+		{/each}
+	{/snippet}
 	<Container size="wide">
-		<div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
-			<nav aria-label={pagesLabel}>
-				<button
-					type="button"
-					aria-expanded={open}
-					onclick={() => (open = !open)}
-					class="mb-4 inline-flex h-9 items-center gap-2 rounded-button border pe-3 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
-				>
-					<PanelLeft class="lucide size-3.75" />
-					{menuLabel}
-				</button>
-				<div class={cn("flex-col gap-6 max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]", !open && "max-md:hidden")}>
+				<ReadingShell bind:open labels={{ menu: menuLabel, contents: contentsLabel }} end={railed.length > 0 ? endRails : undefined}>
+			{#snippet start()}
+				<nav aria-label={pagesLabel} class="flex flex-col gap-6">
 					<DocsSearch bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
 					<Rail groups={navGroups} driver="route" filter={query} current={key} label={navLabel} data-slot="docs-menu" labels={{ noMatch: navNoMatch }} />
-				</div>
-			</nav>
-
-			{#each pages as page (pageId(page))}
+				</nav>
+			{/snippet}
+{#each pages as page (pageId(page))}
 				{@const near = docsNeighbours(view, pageId(page))}
 				{@const stamp = [page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · ")}
 				<article data-docs-page-body={pageId(page)} class={cn("max-w-[46rem] min-w-0", pageId(page) !== key && "hidden")}>
@@ -123,17 +125,7 @@
 				</article>
 			{/each}
 
-			{#each pages as page (pageId(page))}
-				{@const toc = docsHeadings(page, prefix).filter((h) => h.level === 2)}
-				{#if toc.length > 0}
-					<aside data-docs-page-rail={pageId(page)} aria-label={contentsLabel} class={cn("hidden", pageId(page) === key && "lg:block")}>
-						<div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
-							<PostContents items={toc} variant="rail" />
-						</div>
-					</aside>
-				{/if}
-			{/each}
-		</div>
+					</ReadingShell>
 	</Container>
 </div>
 

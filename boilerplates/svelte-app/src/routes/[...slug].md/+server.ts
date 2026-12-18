@@ -1,4 +1,4 @@
-import { slugForTwin, twinByParam, twinContent, twinList } from "#lib/site-index.js";
+import { BASE_LOCALE, slugForTwin, twinByParam, twinContent, twinList } from "#lib/site-index.js";
 import { error } from "@sveltejs/kit";
 import { getLocale } from "$paraglide/runtime.js";
 import type { RequestHandler } from "./$types";
@@ -7,7 +7,9 @@ export const prerender = true;
 
 export async function entries() {
   const twins = await twinList();
-  return twins.filter((twin) => twin.entry.path !== "/").map((twin) => ({ slug: slugForTwin(twin, ".md") }));
+  return twins
+    .filter((twin) => twin.entry.path !== "/" || twin.locale !== BASE_LOCALE)
+    .map((twin) => ({ slug: slugForTwin(twin, ".md") }));
 }
 
 function localeOf(): string | undefined {

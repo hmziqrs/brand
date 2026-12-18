@@ -1,5 +1,5 @@
 ---
-import ButtonLink from '#brand/blocks/site/button-link.astro';
+import { Button } from '#brand/starwind/button/index.ts';
 import Container from '#brand/blocks/site/container.astro';
 import Rings from '#brand/components/rings.astro';
 
@@ -59,13 +59,13 @@ const cards = [
         </span>
       </h1>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <ButtonLink data-rust href="/recipe/" size="lg" class="ha-go">
+        <Button data-rust href="/recipe/" size="lg" class="ha-go">
           Read the recipe
           <span class="ha-arrow" aria-hidden="true">
             →
           </span>
-        </ButtonLink>
-        <ButtonLink
+        </Button>
+        <Button
           data-rust
           href="/rules/"
           size="lg"
@@ -73,7 +73,7 @@ const cards = [
           class="ha-alt"
         >
           Read my rules
-        </ButtonLink>
+        </Button>
       </div>
       <ul class="mt-16 grid w-full max-w-[60rem] gap-3 text-start sm:grid-cols-3 lg:gap-6">
         {cards.map((card) => (

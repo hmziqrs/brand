@@ -7,7 +7,7 @@ import Tag from "./tag.astro";
 import { brandkit_comments_thread_author } from "$paraglide/messages/brandkit_comments_thread_author.js";
 import { brandkit_comments_thread_reply } from "$paraglide/messages/brandkit_comments_thread_reply.js";
 
-type Props = Root<"ul", Partial<CommentListProps>> & {
+type Props = Root<"ul", Partial<Omit<CommentListProps, "onreply">>> & {
   renderItem?: (comment: ThreadComment) => Promise<string>;
 };
 
@@ -74,12 +74,12 @@ const rendered = item ? await Promise.all(comments.map((comment) => item(comment
 
   mountEach<HTMLElement>("[data-slot='comment-list']", (root) => {
     const onClick = (event: Event) => {
-      const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-comment-reply]");
+      const button = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-comment-reply]");
       if (!button || button.closest("[data-slot='comment-list']") !== root) return;
       const comment = JSON.parse(button.dataset.commentReply ?? "null");
       button.dispatchEvent(new CustomEvent(BRAND_EVENTS.CommentList.event, { bubbles: true, detail: { comment } }));
     };
     root.addEventListener("click", onClick);
     return () => root.removeEventListener("click", onClick);
-  });
+  }, { skipIslands: true });
 </script>

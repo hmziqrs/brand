@@ -1,0 +1,25 @@
+---
+import * as Kit from "@hmziqrs/brand-astro";
+import type { Entry } from "./catalog.ts";
+import { inertPreview } from "./inert-preview.ts";
+
+type Renderer = (props: Record<string, unknown>) => unknown;
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const Piece = (Kit as unknown as Record<string, Renderer | undefined>)[entry.name];
+const { props, slots } = inertPreview(entry.name, entry.fixture);
+const { default: body, ...named } = slots;
+---
+
+{
+  Piece && entry.previewable && (
+    <Piece {...props}>
+      {body && <Fragment set:html={body} />}
+      {Object.entries(named).map(([slot, html]) => <Fragment slot={slot} set:html={html} />)}
+    </Piece>
+  )
+}

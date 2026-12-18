@@ -57,7 +57,7 @@ const palette = `:root,
   --purple: oklch(0.52 0.18 300);
   --pink: oklch(0.53 0.17 350);
   --band: oklch(0.955 0.006 250);
-  --on-orange: oklch(0.16 0.02 255);
+  --on-orange: oklch(0.14 0.02 255);
   --highlight: oklch(0.86 0.14 95);
 
   --brand: oklch(0.49 0.17 255);
@@ -265,12 +265,12 @@ const expect = (label: string, args: string[], status: number, pattern: RegExp):
 };
 
 expect("hmziq-brand check passes on a profile core site", ["check"], 0, /Brand check passed/);
-expect("hmziq-brand contrast passes from the config theme", ["contrast"], 0, /All 40 pairs pass AA in dark and light/);
+expect("hmziq-brand contrast passes from the config theme", ["contrast"], 0, /All 53 pairs pass AA in dark and light/);
 expect(
   "hmziq-brand contrast passes with --theme",
   ["contrast", "--theme", "src/styles/palette.css"],
   0,
-  /All 40 pairs pass AA in dark and light/,
+  /All 53 pairs pass AA in dark and light/,
 );
 
 const dist = join(fresh.app, "dist");

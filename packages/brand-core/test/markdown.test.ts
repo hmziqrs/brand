@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
-import { unified } from "unified";
+import { unified, type Plugin } from "unified";
+import { visit } from "unist-util-visit";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
@@ -98,6 +99,31 @@ describe("callout", () => {
   it("leaves a quote without a marker a quote", () => {
     expect(sample).toContain("<blockquote>\n<p>Third attempt at a personal blog. This one stuck.</p>\n</blockquote>");
     expect(sample.match(/<blockquote>/g)).toHaveLength(1);
+  });
+
+  it("reads the marker when the parser splits the lead text into several text nodes", async () => {
+    const splitLead: Plugin<[], Root> = () => (tree) => {
+      visit(tree, "element", (node) => {
+        const lead = node.tagName === "p" ? node.children[0] : undefined;
+        if (lead?.type === "text" && lead.value.length > 7) {
+          node.children.splice(0, 1, text(lead.value.slice(0, 7)), text(lead.value.slice(7)));
+        }
+      });
+    };
+    const html = String(
+      await unified()
+        .use(remarkParse)
+        .use(remarkGfm)
+        .use(remarkRehype)
+        .use(splitLead)
+        .use(callout)
+        .use(rehypeStringify)
+        .process("> [!NOTE] Publish from the laptop\n>\n> The whole site is a folder.\n"),
+    );
+    expect(html).toContain(
+      '<div data-slot="alert-title" class="font-medium group-has-[>svg]/alert:col-start-2 [&#x26;_a]:underline [&#x26;_a]:underline-offset-3 [&#x26;_a]:hover:text-foreground">Publish from the laptop</div>',
+    );
+    expect(html).not.toContain(">Note</div>");
   });
 
   it("drops a hard break ending the marker line, so the body starts clean", async () => {

@@ -3,7 +3,10 @@ export { default as BrandIcon } from "./components/brand-icon.svelte";
 export { default as CodeBlock } from "./components/code-block.svelte";
 export { default as CodeLines } from "./components/code-lines.svelte";
 export { default as Command } from "./components/command.svelte";
+export { default as CopyRow } from "./components/copy-row.svelte";
+/** @deprecated use CopyRow kind="command" size="card" */
 export { default as CommandBar } from "./components/command-bar.svelte";
+/** @deprecated use CopyRow kind="command" size="control" copy="icon" */
 export { default as CommandBox } from "./components/command-box.svelte";
 export { default as CopyButton } from "./components/copy-button.svelte";
 export { default as CornerRings } from "./components/corner-rings.svelte";
@@ -23,7 +26,10 @@ export { default as NumberedHeading } from "./components/numbered-heading.svelte
 export { default as RingGauge } from "./components/ring-gauge.svelte";
 export { default as Rings } from "./components/rings.svelte";
 export { default as Scene } from "./components/scene.svelte";
+/** @deprecated use TabStrip variant="segmented" driver="pressed" */
 export { default as Segmented } from "./components/segmented.svelte";
+export { default as TabStrip } from "./components/tab-strip.svelte";
+/** @deprecated use BrandIcon platform */
 export { default as SocialIcon } from "./components/social-icon.svelte";
 export { default as StatusRing } from "./components/status-ring.svelte";
 export { default as Tag } from "./components/tag.svelte";
@@ -72,6 +78,7 @@ export { default as HeroNote } from "./blocks/site/hero-note.svelte";
 export { default as HeroNotes } from "./blocks/site/hero-notes.svelte";
 export { default as HeroTitle } from "./blocks/site/hero-title.svelte";
 export { default as FaqSection } from "./blocks/site/faq-section.svelte";
+/** @deprecated use CopyRow kind="url" */
 export { default as LinkBar } from "./blocks/site/link-bar.svelte";
 export { default as PageIntro } from "./blocks/site/page-intro.svelte";
 export { default as AboutEssay } from "./blocks/site/about-essay.svelte";
@@ -91,6 +98,7 @@ export { default as SiteLayout } from "./blocks/site/site-layout.svelte";
 export { default as SitePage } from "./blocks/site/site-page.svelte";
 export { default as StatusPanel } from "./blocks/site/status-panel.svelte";
 export { default as SummaryBox } from "./blocks/site/summary-box.svelte";
+export { default as Chip } from "./components/chip.svelte";
 export { default as TopicChips } from "./blocks/site/topic-chips.svelte";
 export type {
   AboutEssayData,
@@ -131,6 +139,7 @@ export { default as DocsSearch } from "./blocks/content/docs-search.svelte";
 export { default as DocsTitle } from "./blocks/content/docs-title.svelte";
 export { default as FaqPage } from "./blocks/content/faq-page.svelte";
 export type { FaqEntry, FaqPageData, FaqPageIntro } from "@hmziqrs/brand-core/faq-search";
+/** @deprecated use Tag tone={KIND_TONE[kind]} data-kind={kind} from @hmziqrs/brand-core/changelog */
 export { default as KindTag } from "./blocks/content/kind-tag.svelte";
 export { default as LegalSection } from "./blocks/content/legal-section.svelte";
 export { default as LegalPage } from "./blocks/content/legal-page.svelte";
@@ -180,6 +189,7 @@ export type {
 
 export { default as AppPage } from "./blocks/app/shell/app-page.svelte";
 export { default as AppPageHeader } from "./blocks/app/shell/app-page-header.svelte";
+/** @deprecated use TabStrip variant="line" driver="route" */
 export { default as PageTabs } from "./blocks/app/shell/page-tabs.svelte";
 export { IconButton } from "./ui/icon-button/index.js";
 export { default as AppShell } from "./blocks/app/shell/app-shell.svelte";
@@ -254,6 +264,7 @@ export { default as MaterialStage } from "./components/material-stage.svelte";
 export { default as PersonCard } from "./components/person-card.svelte";
 export { default as RollingNumber } from "./components/rolling-number.svelte";
 export { default as FileDrop } from "./components/file-drop.svelte";
+/** @deprecated use TabStrip variant="line" driver="panel" */
 export { default as LineTabs } from "./components/line-tabs.svelte";
 export { default as NotificationList } from "./components/notification-list.svelte";
 export { default as LegalDocument } from "./blocks/content/legal-document.svelte";
@@ -306,12 +317,14 @@ export { default as FooterShell } from "./components/footer-shell.svelte";
 export { default as FooterBottom } from "./components/footer-bottom.svelte";
 export { default as Book } from "./components/book.svelte";
 export { default as DotField } from "./components/dot-field.svelte";
+/** @deprecated use Timeline variant="axis" */
 export { default as ExperienceRail } from "./components/experience-rail.svelte";
 export { default as HeatField } from "./components/heat-field.svelte";
 export { default as PixelName } from "./components/pixel-name.svelte";
 export { default as VoxelField } from "./components/voxel-field.svelte";
 export { default as WashGlow } from "./components/wash-glow.svelte";
 
+/** @deprecated use SiteFooter variant="calm" */
 export { default as CalmFooter } from "./blocks/sections/calm-footer.svelte";
 export { default as DotFooter } from "./blocks/sections/dot-footer.svelte";
 export { default as GlyphFooter } from "./blocks/sections/glyph-footer.svelte";
@@ -352,6 +365,7 @@ export { default as SurfaceBento } from "./blocks/sections/surface-bento.svelte"
 export type { Surface } from "./blocks/sections/surface-bento.svelte";
 export { default as ServicesPage } from "./blocks/sections/services-page.svelte";
 export { default as Testimonials } from "./blocks/sections/testimonials.svelte";
+export { default as TrendChart } from "./blocks/showcase/trend-chart.svelte";
 
 export { brandSite, brandStrings, setBrandSite } from "./site.js";
 export { brandLocale, setBrandLocale } from "./i18n.js";

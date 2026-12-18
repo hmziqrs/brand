@@ -17,7 +17,7 @@
 	import { brandkit_kit_project_status } from "$paraglide/messages/brandkit_kit_project_status.js";
 	import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
 	import BackLink from "$brand/blocks/site/back-link.svelte";
-	import ButtonLink from "$brand/blocks/site/button-link.svelte";
+	import { Button } from "$brand/ui/button/index.js";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
@@ -91,7 +91,7 @@
 	{/if}
 	{#if project.links && project.links.length > 0}
 		<div aria-label={linksLabel} class="flex flex-wrap gap-2">
-			{#each project.links as link, li (li)}<ButtonLink href={link.href} variant={li === 0 ? "default" : "outline"} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>{link.label}</ButtonLink>{/each}
+			{#each project.links as link, li (li)}<Button href={link.href} variant={li === 0 ? "default" : "outline"} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>{link.label}</Button>{/each}
 		</div>
 	{/if}
 	{#if project.panel}

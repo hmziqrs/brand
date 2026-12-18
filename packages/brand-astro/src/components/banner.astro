@@ -110,7 +110,7 @@ const places = {
       dismissBanner(root, key);
     };
     const onClick = (event: MouseEvent) => {
-      if ((event.target as Element | null)?.closest("[data-banner-dismiss]")) dismiss();
+      if ((event.target instanceof Element ? event.target : null)?.closest("[data-banner-dismiss]")) dismiss();
     };
     root.addEventListener("click", onClick);
     const stop = key ? onDismissed(key, () => (root.hidden = true)) : () => {};
@@ -118,5 +118,5 @@ const places = {
       root.removeEventListener("click", onClick);
       stop();
     };
-  });
+  }, { skipIslands: true });
 </script>

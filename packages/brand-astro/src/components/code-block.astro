@@ -1,98 +1,62 @@
 ---
 import type { CodeBlockProps } from "@hmziqrs/brand-core/props";
 import { brandkit_kit_code_versions } from "$paraglide/messages/brandkit_kit_code_versions.js";
-import { cn, pageId } from "#brand/brand-utils.ts";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
 import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize";
 import CodeTokens from "./code-tokens.astro";
 import CopyButton from "./copy-button.astro";
+import TabStrip from "./tab-strip.astro";
 
-interface Props extends CodeBlockProps {
-  lang?: CodeLanguage;
-  files?: CodeFile[];
-  class?: string;
-}
+type Props = Root<"div", CodeBlockProps & { lang?: CodeLanguage; files?: CodeFile[] }>;
 
-const { code = "", lang = "text", label, files, copy = true, langChip = false, labels, class: className, ...rest} = Astro.props;
+const { code = "", lang = "text", label, files, copy = true, langChip = false, labels, class: className, ...rest } = Astro.props;
 const versionsLabel = labels?.versions ?? brandkit_kit_code_versions();
 
 const list: CodeFile[] = files ?? [{ label: label ?? "", code, lang }];
-const id = pageId(Astro.locals, "code");
-const bar = Boolean(files || label || langChip);
-const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "text"), panelId: `${id}-panel-${i}` }));
+const bar = Boolean(label || langChip);
+const panels = list.map((f) => ({ ...f, lines: tokenize(f.code, f.lang ?? "text") }));
+const tabs = files?.map((f, i) => ({ value: String(i), label: f.label }));
+const chip = "inline-flex h-5 items-center rounded-chip border border-border px-2 py-0 font-mono text-xs text-muted-foreground";
+const current = panels[0];
 ---
 
 <div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)} {...rest}>
   {
-    bar && (
-      <div class={cn("flex min-h-10 items-center justify-between gap-4 border-b py-1 pe-1", files ? "ps-1" : "ps-4")}>
-        <div class="flex min-w-0 items-center gap-3">
-          {files ? (
-            <div role="tablist" aria-label={versionsLabel} class="flex gap-1">
-              {panels.map((f, i) => (
-                <button
-                  type="button"
-                  role="tab"
-                  data-slot="code-tab"
-                  id={`${id}-tab-${i}`}
-                  aria-selected={i === 0}
-                  aria-controls={f.panelId}
-                  class="h-8 rounded-overlay-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground motion-reduce:transition-none"
-                >
-                  {f.label}
-                </button>
-              ))}
+    tabs ? (
+      <TabStrip variant="segmented" driver="panel" label={versionsLabel} items={tabs} value="0" class="gap-0 p-2">
+        {panels.map((f, i) => (
+          <Fragment slot={`panel-${i}`}>
+            <div class="flex items-start" dir="ltr">
+              <pre data-slot="code-panel" dir="ltr" data-code={f.code} tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
+              <div class="flex shrink-0 items-center gap-2 p-2">
+                {langChip && f.lang && <span class={chip}>{f.lang}</span>}
+                {copy && <CopyButton text={f.code} class="rounded-card-inner" />}
+              </div>
             </div>
-          ) : (
-            label && <span class="truncate text-xs text-muted-foreground">{label}</span>
+          </Fragment>
+        ))}
+      </TabStrip>
+    ) : (
+      <>
+        {bar && (
+          <div class="flex min-h-10 items-center justify-between gap-4 border-b py-1 ps-4 pe-1">
+            <div class="flex min-w-0 items-center gap-3">
+              {label && <span class="truncate text-xs text-muted-foreground">{label}</span>}
+              {langChip && current.lang && <span class={chip}>{current.lang}</span>}
+            </div>
+            {copy && <CopyButton text={current.code} class="rounded-overlay-inner" />}
+          </div>
+        )}
+        <div dir="ltr" class={copy && !bar ? "flex items-start" : undefined}>
+          <pre data-slot="code-panel" dir="ltr" data-code={current.code} tabindex="0" class="min-w-0 flex-1 overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code>{current.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < current.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
+          {copy && !bar && (
+            <div class="shrink-0 p-2">
+              <CopyButton text={current.code} class="rounded-card-inner" />
+            </div>
           )}
-          {langChip && panels[0].lang && <span class="inline-flex h-5 items-center rounded-chip border border-border px-2 py-0 font-mono text-xs text-muted-foreground">{panels[0].lang}</span>}
         </div>
-        {copy && <CopyButton text={panels[0].code} class="rounded-overlay-inner" />}
-      </div>
+      </>
     )
   }
-  {
-    copy &&
-      !bar && (
-        <div class="absolute top-2 end-2 rounded-card-inner bg-background">
-          <CopyButton text={panels[0].code} class="rounded-card-inner" />
-        </div>
-      )
-  }
-  {
-    panels.map((f, i) => (
-      <pre
-        id={f.panelId}
-        data-slot="code-panel"
-        dir="ltr"
-        data-code={f.code}
-        hidden={i !== 0}
-        role={files ? "tabpanel" : undefined}
-        aria-labelledby={files ? `${id}-tab-${i}` : undefined}
-        tabindex="0"
-        class={cn(
-          "overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)",
-          copy && !bar && "pe-12",
-        )}
-      ><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
-    ))
-  }
 </div>
-
-<script>
-  document.addEventListener("click", (event) => {
-    const tab = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='code-tab']");
-    if (!tab) return;
-    const block = tab.closest<HTMLElement>("[data-slot='code-block']");
-    if (!block) return;
-    const tabs = [...block.querySelectorAll<HTMLElement>("[data-slot='code-tab']")];
-    const panels = [...block.querySelectorAll<HTMLElement>("[data-slot='code-panel']")];
-    const index = tabs.indexOf(tab);
-    if (index < 0) return;
-    tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === index)));
-    panels.forEach((panel, i) => {
-      panel.hidden = i !== index;
-      if (i === index) block.querySelector<HTMLElement>("[data-slot='copy-button']")?.setAttribute("data-copy-text", panel.dataset.code ?? "");
-    });
-  });
-</script>

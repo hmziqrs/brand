@@ -54,11 +54,6 @@
 @hmziqrs/brand-astro/blocks/content/share-icons.ts
 @hmziqrs/brand-astro/blocks/content/topic-cards.astro
 @hmziqrs/brand-astro/blocks/content/types.ts
-@hmziqrs/brand-astro/blocks/live/live-bento-tile.astro
-@hmziqrs/brand-astro/blocks/live/live-demo.astro
-@hmziqrs/brand-astro/blocks/live/live-number.astro
-@hmziqrs/brand-astro/blocks/live/live-pages.astro
-@hmziqrs/brand-astro/blocks/live/live-runtime.astro
 @hmziqrs/brand-astro/blocks/sections/accent-title.astro
 @hmziqrs/brand-astro/blocks/sections/book-steps.astro
 @hmziqrs/brand-astro/blocks/sections/brand-hero.astro
@@ -82,6 +77,7 @@
 @hmziqrs/brand-astro/blocks/sections/surface-bento.astro
 @hmziqrs/brand-astro/blocks/sections/testimonials.astro
 @hmziqrs/brand-astro/blocks/sections/voxel-footer.astro
+@hmziqrs/brand-astro/blocks/showcase/trend-chart.astro
 @hmziqrs/brand-astro/blocks/site/about-essay.astro
 @hmziqrs/brand-astro/blocks/site/back-link.astro
 @hmziqrs/brand-astro/blocks/site/big-numbers.astro
@@ -131,6 +127,7 @@
 @hmziqrs/brand-astro/components/brand-icon.astro
 @hmziqrs/brand-astro/components/catalog-card.astro
 @hmziqrs/brand-astro/components/channel-card.astro
+@hmziqrs/brand-astro/components/chip.astro
 @hmziqrs/brand-astro/components/code-block.astro
 @hmziqrs/brand-astro/components/code-id.ts
 @hmziqrs/brand-astro/components/code-lines.astro
@@ -147,6 +144,7 @@
 @hmziqrs/brand-astro/components/contact-form.astro
 @hmziqrs/brand-astro/components/copy-button.astro
 @hmziqrs/brand-astro/components/copy-icons.astro
+@hmziqrs/brand-astro/components/copy-row.astro
 @hmziqrs/brand-astro/components/corner-rings.astro
 @hmziqrs/brand-astro/components/crypto-donate.astro
 @hmziqrs/brand-astro/components/crypto-donate.ts
@@ -187,10 +185,7 @@
 @hmziqrs/brand-astro/components/line-art.astro
 @hmziqrs/brand-astro/components/line-tabs.astro
 @hmziqrs/brand-astro/components/list-row.astro
-@hmziqrs/brand-astro/components/live-activity.astro
 @hmziqrs/brand-astro/components/live-bento-card.astro
-@hmziqrs/brand-astro/components/live-notification.astro
-@hmziqrs/brand-astro/components/live-widget.astro
 @hmziqrs/brand-astro/components/locale-switcher.astro
 @hmziqrs/brand-astro/components/localized-head.astro
 @hmziqrs/brand-astro/components/logo-letters.astro
@@ -205,7 +200,6 @@
 @hmziqrs/brand-astro/components/material-text.astro
 @hmziqrs/brand-astro/components/material-wash.astro
 @hmziqrs/brand-astro/components/nav-bar-actions.astro
-@hmziqrs/brand-astro/components/nav-bar-announcement.astro
 @hmziqrs/brand-astro/components/nav-bar-menu.astro
 @hmziqrs/brand-astro/components/nav-bar.astro
 @hmziqrs/brand-astro/components/newsletter-form.astro
@@ -246,6 +240,7 @@
 @hmziqrs/brand-astro/components/status-ring.astro
 @hmziqrs/brand-astro/components/step-cards.astro
 @hmziqrs/brand-astro/components/surface-tile.astro
+@hmziqrs/brand-astro/components/tab-strip.astro
 @hmziqrs/brand-astro/components/tag.astro
 @hmziqrs/brand-astro/components/terminal-body.astro
 @hmziqrs/brand-astro/components/terminal-line.astro
@@ -520,13 +515,11 @@
 @hmziqrs/brand-core/i18n/routing
 @hmziqrs/brand-core/icon-pack
 @hmziqrs/brand-core/icons/*
+@hmziqrs/brand-core/interactive
 @hmziqrs/brand-core/legal-page
-@hmziqrs/brand-core/live
 @hmziqrs/brand-core/live-carousel
 @hmziqrs/brand-core/live-carousel-scenes
 @hmziqrs/brand-core/live-carousel.css
-@hmziqrs/brand-core/live-pages
-@hmziqrs/brand-core/live.css
 @hmziqrs/brand-core/llms
 @hmziqrs/brand-core/logo
 @hmziqrs/brand-core/logo.css
@@ -610,10 +603,12 @@
 @hmziqrs/brand-core/strings
 @hmziqrs/brand-core/structured-data
 @hmziqrs/brand-core/system.css
+@hmziqrs/brand-core/tab-strip
 @hmziqrs/brand-core/theme
 @hmziqrs/brand-core/theme.css
 @hmziqrs/brand-core/tokens
 @hmziqrs/brand-core/tones
+@hmziqrs/brand-core/turnstile
 @hmziqrs/brand-core/tweaks
 @hmziqrs/brand-core/twins
 @hmziqrs/brand-core/vite

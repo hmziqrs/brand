@@ -43,7 +43,7 @@
 <section data-slot="hero-shell" data-align={align} data-pointer-host class={cn("relative isolate overflow-hidden", className)} {...rest}>
 	<div class="absolute inset-0 -z-10">{#if stage}{@render stage()}{/if}</div>
 	{#if scrimClass}<div aria-hidden="true" data-slot="hero-shell-scrim" class={cn("pointer-events-none absolute inset-0 -z-[5]", scrimClass)}></div>{/if}
-	<Container width="wide" class={cn("relative grid items-center gap-12 pointer-events-none [&>*]:pointer-events-auto", grid)}>
+	<Container width="wide" class={cn("relative grid grid-cols-1 items-center gap-12 pointer-events-none [&>*]:pointer-events-auto", grid)}>
 		<div data-slot="hero-copy" class={copyClass}>
 			{#if heading}{@render heading()}{/if}
 			{#if lede}{@render lede()}{/if}

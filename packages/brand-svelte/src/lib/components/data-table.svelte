@@ -22,7 +22,7 @@
 	const washed = $derived(accentColumn ?? columns.length - 1);
 </script>
 
-<div data-slot="data-table" class={cn(accent && "overflow-hidden rounded-card border", className)} {...rest}>
+<div data-slot="data-table" class={cn("[&_[data-slot=table-container]]:scroll-fade-x", accent && "overflow-hidden rounded-card border", className)} {...rest}>
 	<Table.Root class="text-sm">
 		<Table.Header class={cn(!accent && "[&_tr]:border-foreground")}>
 			<Table.Row class="hover:bg-transparent">

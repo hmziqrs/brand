@@ -41,7 +41,7 @@ const ring = 2 * Math.PI * 20;
       aria-label={label}
       class={cn(
         "fixed bottom-4 z-40 transition-opacity duration-200 data-away:invisible data-away:opacity-0 motion-reduce:transition-none",
-        "data-[side=left]:left-4 data-[side=right]:right-4",
+        "data-[side=left]:start-4 data-[side=right]:end-4",
         className,
       )}
     >
@@ -51,7 +51,7 @@ const ring = 2 * Math.PI * 20;
         hidden
         class={cn(
           "absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-overlay border bg-background px-4 py-3 text-sm shadow-overlay",
-          "data-[side=left]:left-0 data-[side=right]:right-0",
+          "data-[side=left]:start-0 data-[side=right]:end-0",
         )}
       >
         <p class={cn("mb-2", recipes.type.label)}>{label}</p>
@@ -106,6 +106,7 @@ const ring = 2 * Math.PI * 20;
 }
 
 <script>
+  import { isInteractive, isIslandOwned } from "@hmziqrs/brand-core/interactive";
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { RAIL_CHANGE_EVENT } from "@hmziqrs/brand-core/rail";
 
@@ -127,7 +128,7 @@ const ring = 2 * Math.PI * 20;
     return () => {
       for (const stop of stops) stop();
     };
-  });
+  }, { skipIslands: true });
 
   function float(root: HTMLElement): () => void {
     const list = root.querySelector<HTMLElement>("[data-float-list]");
@@ -175,8 +176,9 @@ const ring = 2 * Math.PI * 20;
   };
 
   document.addEventListener("click", (event) => {
-    const target = event.target as HTMLElement | null;
+    const target = event.target instanceof Element ? event.target : null;
     for (const root of document.querySelectorAll<HTMLElement>("[data-slot='post-contents'][data-variant='float']")) {
+      if (isIslandOwned(root)) continue;
       if (!target || !root.contains(target)) setOpen(root, false);
       else if (target.closest("[data-float-button]")) {
         setOpen(root, root.querySelector<HTMLElement>("[data-float-button]")?.getAttribute("aria-expanded") !== "true");
@@ -185,7 +187,12 @@ const ring = 2 * Math.PI * 20;
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    for (const root of document.querySelectorAll<HTMLElement>("[data-slot='post-contents'][data-variant='float']")) setOpen(root, false);
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    const open = [...document.querySelectorAll<HTMLElement>("[data-slot='post-contents'][data-variant='float']")].filter(
+      (root) => !isIslandOwned(root) && isInteractive(root) && root.querySelector("[data-float-button]")?.getAttribute("aria-expanded") === "true",
+    );
+    if (open.length === 0) return;
+    event.preventDefault();
+    for (const root of open) setOpen(root, false);
   });
 </script>

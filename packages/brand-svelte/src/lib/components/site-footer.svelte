@@ -3,10 +3,14 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { SiteFooterProps } from "@hmziqrs/brand-core/props";
 	import type { Social } from "@hmziqrs/brand-core/vocabulary";
+	import { platformOf } from "@hmziqrs/brand-core/social";
 	import { focusRing, signatureSize, type as typeRole } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import { SIGNATURE_CLASS } from "@hmziqrs/brand-core/logo";
 	import { brandSite } from "$brand/site.js";
+	import { brandLocale } from "$brand/i18n.js";
+	import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+	import { baseLocale, locales } from "$paraglide/runtime.js";
 	import { brandkit_kit_footer_follow_rss } from "$paraglide/messages/brandkit_kit_footer_follow_rss.js";
 	import { footerLink, linkSegments } from "./footer-ui.js";
 	import Container from "$brand/blocks/site/container.svelte";
@@ -70,12 +74,17 @@
 				links: col.links.map((l) => ({ ...l, href: config.link(l.href), external: l.external ?? config.isExternal(l.href) })),
 			})),
 	);
+	const asSocial = (s: Social | { label: string; href: string }): Social =>
+		"platform" in s ? s : { platform: platformOf(s.label) ?? platformOf(s.href) ?? "link", href: s.href, label: s.label };
 	const legacy: Social[] = $derived([...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])]);
 	const socials: readonly Social[] = $derived(
-		socialsProp ?? (legacy.length ? legacy : config.socials.map((s) => ({ ...s, href: config.link(s.href) }))),
+		socialsProp?.map(asSocial) ?? (legacy.length ? legacy : config.socials.map((s) => ({ ...s, href: config.link(s.href) }))),
 	);
 	const note = $derived(noteProp);
-	const feedRss = $derived(config.feeds.rss ? config.link(config.feeds.rss) : undefined);
+	const footerLocale = brandLocale();
+	const feedRss = $derived(
+		config.feeds.rss ? config.link(localizedPath(config.feeds.rss, footerLocale, { locales, baseLocale })) : undefined,
+	);
 	const rssInLinks = $derived(
 		Boolean(feedRss && (socials.some((s) => s.platform === "rss") || columnList.some((c) => c.links.some((l) => l.href === feedRss)))),
 	);

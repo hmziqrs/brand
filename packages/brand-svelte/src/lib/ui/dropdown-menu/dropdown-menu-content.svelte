@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { trackPortalDirection } from "$brand/direction.svelte.js";
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
 	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
 	import DropdownMenuPortal from "./dropdown-menu-portal.svelte";
@@ -14,6 +15,8 @@
 	}: DropdownMenuPrimitive.ContentProps & {
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof DropdownMenuPortal>>;
 	} = $props();
+
+	const direction = trackPortalDirection();
 </script>
 
 <DropdownMenuPortal {...portalProps}>
@@ -22,6 +25,7 @@
 		data-slot="dropdown-menu-content"
 		{sideOffset}
 		{align}
+		dir={direction.current}
 		class={cn(
 			"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 ring-foreground/10 bg-popover text-popover-foreground min-w-32 rounded-overlay p-1 shadow-overlay ring-1 duration-100 z-50 max-h-(--bits-dropdown-menu-content-available-height) w-(--bits-dropdown-menu-anchor-width) origin-(--bits-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto data-closed:overflow-hidden outline-none",
 			className

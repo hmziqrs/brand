@@ -14,7 +14,7 @@ const { data, labels, class: className, ...rest } = Astro.props;
 
 <div {...rest} data-slot="provider-page" class={cn("flex min-w-0 flex-col gap-12", className)}>
   <PageIntro title={data.title} accent={data.accent} lede={data.lede} />
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {data.providers.map((provider) => <ProviderCard provider={provider} labels={labels} />)}
   </div>
   {data.compare && <DataTable columns={data.compare.columns} rows={data.compare.rows} />}

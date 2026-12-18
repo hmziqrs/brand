@@ -139,13 +139,45 @@ export function localizedUrl(path: string, locale: string, url: string, routing:
   return `${url.replace(/\/+$/, "")}${localizedPath(path, locale, routing)}`;
 }
 
+export function localizedHrefFor(
+  locale: string,
+  routing: LocaleRouting,
+  docPages: Readonly<Record<string, unknown>>,
+): (href: string) => string {
+  const baseLocale = routing.baseLocale ?? BRAND_BASE_LOCALE;
+  return (href: string): string => {
+    const path = href.replace(/[?#].*$/, "");
+    if (path === "/docs" || path.startsWith("/docs/")) {
+      const slug = path.slice("/docs".length).replace(/^\/|\/$/g, "");
+      if (slug && !docPages[slug]) return localizedPath(href, baseLocale, routing);
+    }
+    return localizedPath(href, locale, routing);
+  };
+}
+
+export function localizeMarkdownLinks<T>(value: T, localize: (href: string) => string): T {
+  if (typeof value === "string")
+    return value.replace(/\]\((\/[^)\s]*)\)/g, (_, href: string) => `](${localize(href)})`) as T;
+  if (Array.isArray(value))
+    return (value as unknown[]).map((item: unknown) => localizeMarkdownLinks(item, localize)) as T;
+  if (value !== null && typeof value === "object")
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([key, item]) => [
+        key,
+        localizeMarkdownLinks(item, localize),
+      ]),
+    ) as T;
+  return value;
+}
+
 export function localizedAlternates(path: string, locales: readonly string[], site: LocaleSite): LocalizedAlternates {
   const baseLocale = site.baseLocale ?? BRAND_BASE_LOCALE;
   const routing = { locales, baseLocale, basePath: site.basePath };
   const href = (locale: string) => localizedUrl(path, locale, site.url, routing);
+  const fallback = locales.includes(baseLocale) ? baseLocale : (locales[0] ?? baseLocale);
   return {
-    canonical: href(site.locale ?? baseLocale),
-    xDefault: href(baseLocale),
+    canonical: href(site.locale ?? fallback),
+    xDefault: href(fallback),
     alternates: locales.map((locale) => ({ locale, hreflang: locale, href: href(locale) })),
   };
 }

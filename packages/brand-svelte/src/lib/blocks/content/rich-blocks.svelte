@@ -38,7 +38,7 @@
 				<p class="mt-2 text-sm text-foreground/85">{b[2]}</p>
 			</div>
 		{:else if b[0] === 'defs'}
-			<dl class="grid gap-3 sm:grid-cols-2">
+			<dl class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 				{#each b[1] as [term, text, href], tj (tj)}
 					<div class="grid gap-1 border-s border-border ps-6">
 						<dt class="font-medium text-foreground">{#if href}<a {href} target={site.isExternal(href) ? '_blank' : undefined} rel={site.isExternal(href) ? 'noreferrer' : undefined} class="hover:text-brand-ink hover:underline">{term}</a>{:else}{term}{/if}</dt>

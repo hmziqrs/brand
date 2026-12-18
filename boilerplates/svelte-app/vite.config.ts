@@ -55,6 +55,9 @@ const markdown = mdsvex({
 
 export default defineConfig({
   server: { fs: { allow: [fileURLToPath(new URL("../..", import.meta.url))] } },
+  build: {
+    cssTarget: ["chrome120", "safari16.4", "firefox120"],
+  },
   ssr: {
     external: ["@resvg/resvg-js"],
     noExternal: ["bits-ui", "svelte-sonner", "mode-watcher", "@hmziqrs/brand-core"],
@@ -84,6 +87,7 @@ export default defineConfig({
       },
 
       adapter: adapter(),
+      paths: { relative: false },
     }),
   ],
 });

@@ -1,5 +1,7 @@
 import type { Hue } from "./color.ts";
 
+export type TagVariant = "soft" | "solid" | "outline";
+
 export type Tone = Hue | "brand" | "success" | "warning" | "info" | "destructive";
 
 export const softTone: Record<Tone, string> = {
@@ -33,6 +35,29 @@ export const textTone: Record<Tone, string> = {
   info: "text-info",
   destructive: "text-destructive",
 };
+
+export const solidTone: Record<Tone, string> = {
+  red: "bg-red text-background",
+  orange: "bg-orange text-on-orange",
+  brand: "bg-brand text-on-brand",
+  yellow: "bg-yellow text-background",
+  green: "bg-green text-background",
+  teal: "bg-teal text-background",
+  blue: "bg-blue text-background",
+  purple: "bg-purple text-background",
+  pink: "bg-pink text-background",
+  success: "bg-success text-background",
+  warning: "bg-warning text-background",
+  info: "bg-info text-background",
+  destructive: "bg-destructive text-background",
+};
+
+export function tagSurface(variant: TagVariant = "soft", tone?: Tone): string {
+  if (variant === "solid") return tone ? solidTone[tone] : "bg-primary text-primary-foreground";
+  if (variant === "outline")
+    return tone ? `border border-current ${textTone[tone]}` : "border border-border text-foreground";
+  return tone ? softTone[tone] : "bg-secondary text-secondary-foreground";
+}
 
 export type CategoryTone = "teal" | "purple" | "pink";
 

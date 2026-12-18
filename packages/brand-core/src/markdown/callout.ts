@@ -83,11 +83,19 @@ type Callout = {
   rest: string;
 };
 
+function mergeLeadText(first: Element) {
+  const [lead, next, ...rest] = first.children;
+  if (lead?.type !== "text" || next?.type !== "text") return;
+  first.children = [{ type: "text", value: lead.value + next.value }, ...rest];
+  mergeLeadText(first);
+}
+
 function calloutMatch(node: Element): Callout | undefined {
   if (node.tagName !== "blockquote") return undefined;
   const blocks = node.children.filter((child) => child.type !== "text" || child.value.trim() !== "");
   const first = blocks[0];
   if (!first || first.type !== "element" || first.tagName !== "p") return undefined;
+  mergeLeadText(first);
   const lead = first.children[0];
   if (!lead || lead.type !== "text") return undefined;
   const match = marker.exec(lead.value);

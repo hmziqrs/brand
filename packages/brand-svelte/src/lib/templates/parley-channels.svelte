@@ -4,6 +4,14 @@
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Segmented from "$brand/components/segmented.svelte";
 	import { Bubble, BubbleContent } from "$brand/ui/bubble/index.js";
+	import { brandkit_kit_parley_from } from "$paraglide/messages/brandkit_kit_parley_from.js";
+	import { brandkit_kit_parley_subject } from "$paraglide/messages/brandkit_kit_parley_subject.js";
+	import { brandkit_kit_parley_channel_label } from "$paraglide/messages/brandkit_kit_parley_channel_label.js";
+	import { brandkit_kit_parley_channel_chat } from "$paraglide/messages/brandkit_kit_parley_channel_chat.js";
+	import { brandkit_kit_parley_channel_email } from "$paraglide/messages/brandkit_kit_parley_channel_email.js";
+	import { brandkit_kit_parley_caption_chat } from "$paraglide/messages/brandkit_kit_parley_caption_chat.js";
+	import { brandkit_kit_parley_caption_email } from "$paraglide/messages/brandkit_kit_parley_caption_email.js";
+	import { brandkit_kit_parley_caption_whatsapp } from "$paraglide/messages/brandkit_kit_parley_caption_whatsapp.js";
 
 	type Channel = "chat" | "email" | "whatsapp";
 
@@ -24,9 +32,9 @@
 {#snippet emailView()}
 	<div class="flex flex-col gap-4 text-sm">
 		<dl class="grid grid-cols-[4rem_minmax(0,1fr)] gap-y-2 border-b pb-4 text-sm">
-			<dt class="text-muted-foreground">From</dt>
+			<dt class="text-muted-foreground">{brandkit_kit_parley_from()}</dt>
 			<dd>Tidewater Supply &lt;help@tidewater.shop&gt;</dd>
-			<dt class="text-muted-foreground">Subject</dt>
+			<dt class="text-muted-foreground">{brandkit_kit_parley_subject()}</dt>
 			<dd>Re: Shipping to Toronto</dd>
 		</dl>
 		<div class="flex max-w-prose flex-col gap-3 text-body">
@@ -55,19 +63,19 @@
 
 <div class="flex flex-col gap-4">
 	<Segmented
-		label="Channel"
+		label={brandkit_kit_parley_channel_label()}
 		value={channel}
 		onvaluechange={(v) => (channel = v as Channel)}
 		options={[
-			{ value: "chat", label: "Website chat" },
-			{ value: "email", label: "Email" },
+			{ value: "chat", label: brandkit_kit_parley_channel_chat() },
+			{ value: "email", label: brandkit_kit_parley_channel_email() },
 			{ value: "whatsapp", label: "WhatsApp" },
 		]}
 	/>
 	<div class="h-[22rem] overflow-auto rounded-card border p-6">
 		<p class="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
 			{#if channel === "email"}<Mail class="lucide size-4" />{/if}
-			{channel === "chat" ? "On your website" : channel === "email" ? "In your help desk, sent as an email" : "On WhatsApp Business"}
+			{channel === "chat" ? brandkit_kit_parley_caption_chat() : channel === "email" ? brandkit_kit_parley_caption_email() : brandkit_kit_parley_caption_whatsapp()}
 		</p>
 		{#if channel === "chat"}
 			{@render chatView()}

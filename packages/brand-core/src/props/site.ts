@@ -86,6 +86,22 @@ export type SummaryBoxProps = {
 
 export type ButtonLinkProps = {
   href: string;
+  variant?:
+    | "default"
+    | "primary"
+    | "secondary"
+    | "foreground"
+    | "outline"
+    | "ghost"
+    | "info"
+    | "success"
+    | "warning"
+    | "destructive"
+    | "error"
+    | "glass"
+    | "glass-dark"
+    | "link";
+  size?: "sm" | "lg";
 };
 
 export type ContainerProps = {
@@ -115,6 +131,13 @@ export type SearchBoxProps = {
 
 export type TopicChipsLabels = {
   group: string;
+};
+
+export type ChipProps = {
+  pressed?: boolean;
+  href?: string;
+  tone?: Tone;
+  count?: number;
 };
 
 export type TopicChipsProps = {
@@ -289,6 +312,8 @@ export type LocaleSwitcherProps = {
   locales?: readonly string[];
   baseLocale?: string;
   basePath?: string;
+  hrefFor?: (code: string) => string;
+  align?: "start" | "end";
   labels?: Partial<LocaleSwitcherLabels>;
 };
 
@@ -317,7 +342,25 @@ export type LocaleSuggestProps = {
   basePath?: string;
   eligible?: () => boolean;
   languages?: readonly string[];
+  floating?: boolean;
+  persist?: boolean;
   navigate?: (href: string) => void;
   track?: (event: "shown" | "accepted" | "declined", locale: string) => void;
   labels?: Partial<LocaleSuggestLabels>;
+};
+
+export type TrendChartPoint = {
+  label: string;
+  value: number;
+  previous?: number;
+};
+
+export type TrendChartProps = {
+  points: TrendChartPoint[];
+  label: string;
+  height?: number;
+  format?: (n: number) => string;
+  axis?: (n: number) => string;
+  names?: [string, string];
+  class?: string;
 };

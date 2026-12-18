@@ -17,7 +17,7 @@
 <PaginationPrimitive.NextButton
 	bind:ref
 	aria-label={labels?.nextPage ?? brandkit_kit_pagination_next_page()}
-	class={cn(buttonVariants({ variant: "ghost", size: "default" }), "pe-2!", className)}
+	class={cn(buttonVariants({ variant: "ghost", size: "default" }), "pe-2! text-foreground", className)}
 	{...restProps}
 >
 	<span class="hidden sm:block">{labels?.next ?? brandkit_common_next()}</span>

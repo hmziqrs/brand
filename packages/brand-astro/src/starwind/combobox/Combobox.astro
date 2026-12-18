@@ -33,6 +33,7 @@ type Props = Omit<HTMLAttributes<"div">, "defaultValue" | "onChange"> &
     options?: readonly { value: string; label: string }[];
     readOnly?: boolean;
     required?: boolean;
+    size?: "sm" | "default" | "lg";
     value?: string;
   };
 
@@ -58,6 +59,7 @@ const {
   searchPlaceholder,
   empty,
   labels,
+  size = "default",
   value,
   class: className,
   ...rest
@@ -89,13 +91,16 @@ const selected = options?.find((option) => option.value === value);
   {
     options && (
       <ComboboxTrigger
-        class={cn(button({ variant: "outline" }), "w-full justify-between font-normal")}
+        class={cn(button({ variant: "outline", size }), "w-full justify-between font-normal")}
+        data-sw-combobox-input-group=""
+        role="combobox"
+        data-size={size}
         aria-label={label}
         aria-invalid={invalid ? "true" : undefined}
         aria-describedby={describedBy}
         disabled={disabled}
       >
-        <ComboboxValue>{selected?.label ?? placeholderText}</ComboboxValue>
+        <ComboboxValue placeholder={placeholderText}>{selected?.label ?? placeholderText}</ComboboxValue>
       </ComboboxTrigger>
     )
   }

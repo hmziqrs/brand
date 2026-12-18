@@ -8,7 +8,7 @@ import type { Root } from "#brand/types.ts";
 import { brandkit_kit_post_related } from "$paraglide/messages/brandkit_kit_post_related.js";
 import { brandkit_kit_post_tldr } from "$paraglide/messages/brandkit_kit_post_tldr.js";
 import BackLink from "#brand/blocks/site/back-link.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
+import { Button } from "#brand/starwind/button/index.ts";
 import CtaPanel from "./cta-panel.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import Section from "#brand/blocks/site/section.astro";
@@ -23,6 +23,7 @@ import PostHeader from "./post-header.astro";
 import PostList from "./post-list.astro";
 import PullQuote from "./pull-quote.astro";
 import ShareBar from "./share-bar.astro";
+import ReadingShell from "./reading-shell.astro";
 
 type Props = Root<"article", PostArticleProps>;
 
@@ -67,9 +68,8 @@ const picture = Boolean(post.cover || post.art);
 const para = "text-base text-foreground";
 const shareProps = typeof share === "object" ? share : {};
 const relatedSlot = Astro.slots.has("related");
-const rail = Astro.slots.has("rail");
-const leftRail = toc.length > 0 || rail;
 const rightRail = Astro.slots.has("aside");
+const railCols = rightRail ? "lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)] lg:gap-x-12" : "lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16";
 ---
 
 <article {...rest} data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
@@ -95,82 +95,81 @@ const rightRail = Astro.slots.has("aside");
     />
 
     <Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
-      <div class={rightRail ? recipes.railAside : recipes.rail}>
-        {
-          leftRail && (
-            <aside data-post-rail class="hidden flex-col gap-12 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
-              {toc.length > 0 && <PostContents items={toc} variant="rail" class="lg:static" />}
-              <slot name="rail" />
-            </aside>
-          )
-        }
-        <div class="min-w-0 lg:col-start-2">
+      <ReadingShell railAt="lg" measure={false} class={cn("pt-0 pb-0", railCols)} style="--docs-top: calc(var(--nav-h,0px) + var(--post-pin,0px) + 2rem)">
+        <Fragment slot="start">
+          <aside data-post-rail class="flex flex-col gap-12">
+            {toc.length > 0 && <PostContents items={toc} variant="rail" class="lg:static" />}
+            <slot name="rail" />
+          </aside>
+        </Fragment>
+        <Fragment slot="leading">
           {toc.length > 1 && contents === "inline" && <PostContents items={toc} class="mb-12 lg:hidden" />}
           {toc.length > 1 && contents === "float" && <PostContents items={toc} variant="float" side="left" progress="[data-slot='post-article'] [data-slot='prose']" class="lg:hidden" />}
           <slot name="before" />
-          {
-            body && (
-              <Prose size="post" copy class={recipes.measure}>
-                <slot />
-              </Prose>
-            )
-          }
-          {
-            legacy && (
-              <div class={recipes.measure}>
-                {intro && <p class={para}>{intro}</p>}
-                {tldr && (
-                  <SummaryBox label={tldrLabel} class="mt-8 text-base text-foreground">
-                    {tldr}
-                  </SummaryBox>
-                )}
-                {sections.map((s) => (
-                  <Fragment>
-                    <h2 id={s.id} class="mt-16 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-section font-medium text-balance text-foreground">
-                      {s.title}
-                    </h2>
-                    {s.blocks.map((b, i) => (
-                      <Fragment>
-                        {b.kind === "p" ? (
-                          <p class={cn(para, "mt-6")}>{b.text}</p>
-                        ) : b.kind === "list" ? (
-                          <ul class={cn(para, "mt-6 flex flex-col gap-2")}>
-                            {b.items.map((li) => (
-                              <li class="flex gap-3">
-                                <Marker class="mt-[0.6em] text-brand-ink" />
-                                {li}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : b.kind === "code" ? (
-                          <CodeBlock code={b.text} lang={b.lang ?? "bash"} class="mt-6" />
-                        ) : (
-                          <ul class="mt-6 flex flex-col border-t border-border">
-                            {b.items.map((l) => (
-                              <li class="border-b border-border">
-                                <a href={l.href} target="_blank" rel="noopener noreferrer" class={cn("group flex items-start gap-4 py-4", recipes.focusRing)}>
-                                  <span class="min-w-0 flex-1 text-base">
-                                    <span class="font-medium text-foreground underline decoration-brand-ink/50 underline-offset-4 group-hover:decoration-brand-ink">{l.label}</span>
-                                    <span class="text-muted-foreground">{`: ${l.text}`}</span>
-                                  </span>
-                                  <ArrowUpRight class="lucide mt-1 size-4 shrink-0 text-brand-ink" />
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        {quote && s.id === quote.section && i === quote.after && (
-                          <PullQuote variant="oxide" repeated class="my-12 lg:-mx-12">
-                            {quote.text}
-                          </PullQuote>
-                        )}
-                      </Fragment>
-                    ))}
-                  </Fragment>
-                ))}
-              </div>
-            )
-          }
+        </Fragment>
+        {
+          body && (
+            <Prose size="post" copy class={recipes.measure}>
+              <slot />
+            </Prose>
+          )
+        }
+        {
+          legacy && (
+            <div class={recipes.measure}>
+              {intro && <p class={para}>{intro}</p>}
+              {tldr && (
+                <SummaryBox label={tldrLabel} class="mt-8 text-base text-foreground">
+                  {tldr}
+                </SummaryBox>
+              )}
+              {sections.map((s) => (
+                <Fragment>
+                  <h2 id={s.id} class="mt-16 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-section font-medium text-balance text-foreground">
+                    {s.title}
+                  </h2>
+                  {s.blocks.map((b, i) => (
+                    <Fragment>
+                      {b.kind === "p" ? (
+                        <p class={cn(para, "mt-6")}>{b.text}</p>
+                      ) : b.kind === "list" ? (
+                        <ul class={cn(para, "mt-6 flex flex-col gap-2")}>
+                          {b.items.map((li) => (
+                            <li class="flex gap-3">
+                              <Marker class="mt-[0.6em] text-brand-ink" />
+                              {li}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : b.kind === "code" ? (
+                        <CodeBlock code={b.text} lang={b.lang ?? "bash"} class="mt-6" />
+                      ) : (
+                        <ul class="mt-6 flex flex-col border-t border-border">
+                          {b.items.map((l) => (
+                            <li class="border-b border-border">
+                              <a href={l.href} target="_blank" rel="noopener noreferrer" class={cn("group flex items-start gap-4 py-4", recipes.focusRing)}>
+                                <span class="min-w-0 flex-1 text-base">
+                                  <span class="font-medium text-foreground underline decoration-brand-ink/50 underline-offset-4 group-hover:decoration-brand-ink">{l.label}</span>
+                                  <span class="text-muted-foreground">{`: ${l.text}`}</span>
+                                </span>
+                                <ArrowUpRight class="lucide mt-1 size-4 shrink-0 text-brand-ink" />
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {quote && s.id === quote.section && i === quote.after && (
+                        <PullQuote variant="oxide" repeated class="my-12 lg:-mx-12">
+                          {quote.text}
+                        </PullQuote>
+                      )}
+                    </Fragment>
+                  ))}
+                </Fragment>
+              ))}
+            </div>
+          )
+        }
           <slot name="after" />
           <div class={recipes.measure}>
             {share && <ShareBar url={url} title={post.title} class="mt-16" {...shareProps} />}
@@ -179,21 +178,22 @@ const rightRail = Astro.slots.has("aside");
             {
               cta && (
                 <CtaPanel title={cta.title} line={cta.line} class="mt-16">
-                  <Fragment slot="actions">{cta.href && cta.label && <ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>}</Fragment>
+                  <Fragment slot="actions">{cta.href && cta.label && <Button href={cta.href} size="lg">{cta.label}</Button>}</Fragment>
                 </CtaPanel>
               )
             }
             {(prev || next) && <DocsPager {prev} {next} labels={pagerLabels} class="mt-16" />}
           </div>
-        </div>
-        {
-          rightRail && (
-            <aside data-post-aside class="hidden flex-col gap-8 lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:flex lg:self-start">
-              <slot name="aside" />
-            </aside>
-          )
-        }
-      </div>
+        <Fragment slot="end">
+          {
+            rightRail && (
+              <aside data-post-aside class="flex flex-col gap-8">
+                <slot name="aside" />
+              </aside>
+            )
+          }
+        </Fragment>
+      </ReadingShell>
     </Section>
   </div>
 

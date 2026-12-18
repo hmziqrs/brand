@@ -6,6 +6,8 @@
 	import systemCss from "@hmziqrs/brand-core/system.css?raw";
 	import { brandSite } from "$brand/site.js";
 	import { brandLocale } from "$brand/i18n.js";
+	import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+	import { baseLocale, locales } from "$paraglide/runtime.js";
 	import ThemeInit from "../../components/theme-init.svelte";
 
 	let {
@@ -25,6 +27,10 @@
 
 	const themeCss = $derived(`${palette ?? paletteCss}\n${systemCss}`);
 	const config = brandSite();
+	const feedLocale = brandLocale();
+	const localizedFeeds = Object.fromEntries(
+		Object.entries(config.feeds).map(([kind, href]) => [kind, typeof href === "string" && href.startsWith("/") ? localizedPath(href, feedLocale, { locales, baseLocale }) : href]),
+	) as typeof config.feeds;
 	const authorX = config.author?.socials?.find((s) => s.platform === "x");
 	const creator = authorX ? (authorX.handle ?? authorX.href) : undefined;
 	const xHandle = config.handle("x");
@@ -64,7 +70,7 @@
 				locale: ogLocale,
 				twitter: xHandle || creator ? { site: xHandle, creator } : undefined,
 				og: config.og,
-				feeds: feedList(config.feeds),
+				feeds: feedList(localizedFeeds),
 				sitemap: config.sitemap === false ? false : typeof config.sitemap === "string" ? config.sitemap : "/sitemap.xml",
 			},
 			{

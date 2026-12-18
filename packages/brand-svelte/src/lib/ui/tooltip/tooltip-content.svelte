@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { trackPortalDirection } from "$brand/direction.svelte.js";
 	import { Tooltip as TooltipPrimitive } from "bits-ui";
 	import { cn } from "$brand/brand-utils.js";
 	import type { WithoutChildrenOrChild } from "$brand/brand-utils.js";
@@ -18,6 +19,8 @@
 		arrowClasses?: string;
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof TooltipPortal>>;
 	} = $props();
+
+	const direction = trackPortalDirection();
 </script>
 
 <TooltipPortal {...portalProps}>
@@ -26,6 +29,7 @@
 		data-slot="tooltip-content"
 		{sideOffset}
 		{side}
+		dir={direction.current}
 		class={cn(
 			"data-open:animate-in data-open:fade-in-0 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-closed:animate-out data-closed:fade-out-0 inline-flex items-center gap-2 rounded-overlay px-3 py-2 text-xs has-data-[slot=kbd]:pe-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-chip z-50 w-fit max-w-xs origin-(--bits-tooltip-content-transform-origin) bg-foreground text-background",
 			className

@@ -1,18 +1,14 @@
 ---
-import FieldsetPrimitive from "@starwind-ui/astro/fieldset";
 import type { HTMLAttributes } from "astro/types";
-import type { VariantProps } from "tailwind-variants";
 import { fieldLegend } from "./variants";
 
-type Props = HTMLAttributes<"div"> & VariantProps<typeof fieldLegend>;
+interface Props extends HTMLAttributes<"legend"> {
+  variant?: "legend" | "label";
+}
 
-const { variant, class: className, ...rest } = Astro.props;
+const { variant = "legend", class: className, ...rest } = Astro.props;
 ---
 
-<FieldsetPrimitive.Legend
-  class={fieldLegend({ variant, class: className })}
-  {...rest}
-  data-slot="field-legend"
->
+<legend data-slot="field-legend" data-variant={variant} class={fieldLegend({ class: className })} {...rest}>
   <slot />
-</FieldsetPrimitive.Legend>
+</legend>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { shareDirectionAnchor } from "$brand/direction.svelte.js";
 	import { Popover as PopoverPrimitive } from "bits-ui";
 	import { cn } from "$brand/brand-utils.js";
 
@@ -7,6 +8,8 @@
 		class: className,
 		...restProps
 	}: PopoverPrimitive.TriggerProps = $props();
+
+	shareDirectionAnchor(() => ref);
 </script>
 
 <PopoverPrimitive.Trigger

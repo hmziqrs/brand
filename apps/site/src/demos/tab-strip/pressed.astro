@@ -1,0 +1,10 @@
+---
+import TabStrip from "#brand/components/tab-strip.astro";
+
+const items = [
+  { value: "month", label: "Monthly" },
+  { value: "year", label: "Yearly", count: 2 },
+];
+---
+
+<TabStrip variant="segmented" driver="pressed" label="Billing period" items={items} value="month" />

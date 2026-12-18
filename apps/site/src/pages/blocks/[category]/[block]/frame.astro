@@ -1,0 +1,57 @@
+---
+import "../../../../styles/app.css";
+import SiteHead from "#brand/blocks/site/site-head.astro";
+import ThemeInit from "#brand/components/theme-init.astro";
+import BlockPreview from "../../../../components/blocks/block-preview.astro";
+import { CATEGORIES, type Category, type Entry } from "../../../../components/blocks/catalog.ts";
+
+export function getStaticPaths() {
+  return CATEGORIES.flatMap((category) =>
+    category.entries.flatMap((entry) =>
+      entry.slug === undefined ? [] : [{ params: { category: category.slug, block: entry.slug }, props: { category, entry } }],
+    ),
+  );
+}
+
+const { entry } = Astro.props as { category: Category; entry: Entry };
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeInit />
+    <SiteHead title={entry.name} description={entry.visual} noindex pathname={Astro.url.pathname} theme={false} />
+    <script is:inline>
+      (() => {
+        const parent = window.parent;
+        if (parent === window) return;
+        const root = document.documentElement;
+        const sameOrigin = () => {
+          try {
+            return parent.location.origin === location.origin;
+          } catch (error) {
+            if (error instanceof DOMException && error.name === "SecurityError") return false;
+            throw error;
+          }
+        };
+        if (!sameOrigin()) return;
+        const mirror = () => {
+          const source = parent.document.documentElement;
+          root.lang = source.lang;
+          const dir = source.getAttribute("dir");
+          if (dir) root.setAttribute("dir", dir);
+          else root.removeAttribute("dir");
+        };
+        mirror();
+        new MutationObserver(mirror).observe(parent.document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground">
+    <main class="p-4" data-pagefind-ignore>
+      <h1 class="sr-only">{entry.name}</h1>
+      <BlockPreview entry={entry} />
+    </main>
+  </body>
+</html>

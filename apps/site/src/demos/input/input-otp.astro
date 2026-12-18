@@ -1,0 +1,20 @@
+---
+import { InputOtp, InputOtpGroup, InputOtpSeparator, InputOtpSlot } from "#brand/starwind/input-otp/index.ts";
+---
+
+<div class="flex min-w-0 flex-col gap-2">
+  <p class="text-sm font-medium">Verification code</p>
+  <InputOtp maxLength={6} size="sm" pattern="^[0-9]+$" aria-label="Verification code">
+    <InputOtpGroup>
+      <InputOtpSlot index={0} />
+      <InputOtpSlot index={1} />
+      <InputOtpSlot index={2} />
+    </InputOtpGroup>
+    <InputOtpSeparator />
+    <InputOtpGroup>
+      <InputOtpSlot index={3} />
+      <InputOtpSlot index={4} />
+      <InputOtpSlot index={5} />
+    </InputOtpGroup>
+  </InputOtp>
+</div>

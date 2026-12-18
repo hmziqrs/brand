@@ -3,8 +3,9 @@
 	import { monotonePath, niceTicks } from "@hmziqrs/brand-core/charts";
 	import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
 	import { brandLocale } from "$brand/i18n.js";
-
-	type Point = { label: string; value: number; previous?: number };
+	import type { TrendChartProps } from "@hmziqrs/brand-core/props";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { brandkit_kit_trend_chart_aria } from "$paraglide/messages/brandkit_kit_trend_chart_aria.js";
 
 	let {
 		points,
@@ -14,15 +15,8 @@
 		axis = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`),
 		names = ["This period", "Previous"],
 		class: className,
-	}: {
-		points: Point[];
-		label: string;
-		height?: number;
-		format?: (n: number) => string;
-		axis?: (n: number) => string;
-		names?: [string, string];
-		class?: string;
-	} = $props();
+		...rest
+	}: TrendChartProps & Omit<HTMLAttributes<HTMLElement>, keyof TrendChartProps | "class"> = $props();
 
 	const axisW = 36;
 	const top = 8;
@@ -68,7 +62,7 @@
 	}
 </script>
 
-<figure data-slot="trend-chart" class={cn("flex min-w-0 flex-col gap-2", className)}>
+<figure {...rest} data-slot="trend-chart" class={cn("flex min-w-0 flex-col gap-2", className)}>
 	<figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs">
 		<span class="font-medium">{label}</span>
 		{#if hasPrev}
@@ -80,7 +74,7 @@
 		class="relative w-full rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		style:height={`${height}px`}
 		role="slider"
-		aria-label={`${label}: ${points.length} points, ${format(total)} in all, from ${format(points[0]?.value ?? 0)} to ${format(points.at(-1)?.value ?? 0)}. Use the arrow keys for each point.`}
+		aria-label={brandkit_kit_trend_chart_aria({ label, count: points.length, total: format(total), first: format(points[0]?.value ?? 0), last: format(points.at(-1)?.value ?? 0) })}
 		aria-valuemin={0}
 		aria-valuemax={Math.max(0, points.length - 1)}
 		aria-valuenow={valueNow}

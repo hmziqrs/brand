@@ -5,7 +5,7 @@
 	import Scene from './scene.svelte'
 	import Rings from './rings.svelte'
 	import BrandIcon from './brand-icon.svelte'
-	import ButtonLink from '$brand/blocks/site/button-link.svelte'
+	import { Button } from '$brand/ui/button/index.js';
 	import Hero from '$brand/blocks/site/hero.svelte'
 	import HeroNote from '$brand/blocks/site/hero-note.svelte'
 	import type { SceneKind } from '@hmziqrs/brand-core/motion/scenes'
@@ -81,11 +81,11 @@
 			{#snippet title()}Free Rust tools, finished before they ship.{/snippet}
 			{#snippet lede()}Open-source software made by one person. I build the tools I wish existed, test them properly, and give them away.{/snippet}
 			{#snippet actions()}
-				<ButtonLink href="#" size="lg" class="px-6">Browse the projects</ButtonLink>
-				<ButtonLink href="#" size="lg" variant="outline" class="px-6">
+				<Button href="#" size="lg" class="px-6">Browse the projects</Button>
+				<Button href="#" size="lg" variant="outline" class="px-6">
 					<BrandIcon icon={siGithub} data-icon="inline-start" />
 					View on GitHub
-				</ButtonLink>
+				</Button>
 			{/snippet}
 			{#snippet note()}<HeroNote>Free and open source. MIT or Apache-2.0.</HeroNote>{/snippet}
 			{#snippet aside()}

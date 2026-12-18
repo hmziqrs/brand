@@ -14,11 +14,10 @@
 
 <span
 	bind:this={ref}
-	aria-hidden="true"
 	data-slot="pagination-ellipsis"
 	class={cn("size-9 items-center justify-center [&_svg:not([class*='size-'])]:size-4 flex items-center justify-center", className)}
 	{...restProps}
 >
-	<MoreHorizontalIcon class="lucide" />
+	<MoreHorizontalIcon class="lucide" aria-hidden="true" />
 	<span class="sr-only">{labels?.morePages ?? brandkit_kit_pagination_more_pages()}</span>
 </span>

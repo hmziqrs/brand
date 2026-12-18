@@ -1,4 +1,4 @@
-import type { AuthProvider, Crumb, RowActionItem } from "../data.ts";
+import type { AuthProvider, Crumb, FormResult, RowActionItem } from "../data.ts";
 import type { ThemeMode } from "../theme.ts";
 
 export type AppPageProps = {
@@ -415,6 +415,7 @@ export type StatCardProps = {
   label: string;
   value: string;
   hint?: string;
+  trend?: MetricTrendProps;
   href?: string;
   status?: "pending" | "error" | "success";
   retryHref?: string;
@@ -572,6 +573,7 @@ export type ConfirmActionProps = {
   cancelLabel?: string;
   tone?: "destructive" | "default";
   confirmText?: string;
+  onConfirm: () => Promise<FormResult>;
   successMessage?: string;
   open?: boolean;
   returnFocus?: boolean | string | HTMLElement;
@@ -583,7 +585,10 @@ export type ToasterLabels = {
 };
 
 export type ToasterProps = {
+  id?: string;
   labels?: Partial<ToasterLabels>;
+  position?: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "top-center" | "bottom-center";
+  dir?: "ltr" | "rtl" | "auto";
 };
 
 export type BulkActionBarLabels = {

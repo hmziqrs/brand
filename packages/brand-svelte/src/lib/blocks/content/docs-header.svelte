@@ -7,7 +7,7 @@
 	import { brandkit_kit_docs_github } from "$paraglide/messages/brandkit_kit_docs_github.js";
 	import { brandkit_kit_docs_version } from "$paraglide/messages/brandkit_kit_docs_version.js";
 	import { cn } from "$brand/brand-utils.js";
-	import SocialIcon from "$brand/components/social-icon.svelte";
+	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Tag from "$brand/components/tag.svelte";
 	import ThemeToggle from "$brand/components/theme-toggle.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
@@ -111,7 +111,7 @@
 				aria-label={githubLabel}
 				class="inline-flex size-9 shrink-0 items-center justify-center rounded-control outline-none transition-colors hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
 			>
-				<SocialIcon platform="github" />
+				<BrandIcon platform="github" />
 			</a>
 		{/if}
 	</div>

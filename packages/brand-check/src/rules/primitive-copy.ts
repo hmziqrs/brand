@@ -11,6 +11,36 @@ export interface Signature {
 
 export const signatures: readonly Signature[] = [
   {
+    family: "Chip",
+    tokens: ["rounded-full", "border", "aria-pressed:border-foreground"],
+    own: [
+      "packages/brand-core/src/recipes.ts",
+      "packages/brand-svelte/src/lib/components/chip.svelte",
+      "packages/brand-astro/src/components/chip.astro",
+    ],
+    message: "This is the Chip pill. Compose `Chip` (`hmziq-brand show Chip`).",
+  },
+  {
+    family: "TabStrip",
+    tokens: ["-mb-px", "border-b-2", "border-primary"],
+    own: [
+      "packages/brand-core/src/recipes.ts",
+      "packages/brand-svelte/src/lib/components/tab-strip.svelte",
+      "packages/brand-astro/src/components/tab-strip.astro",
+    ],
+    message: "This is the TabStrip line tab. Compose `TabStrip` (`hmziq-brand show TabStrip`).",
+  },
+  {
+    family: "TabStrip",
+    tokens: ["-mb-px", "border-b-2", "aria-[selected=true]:border-primary"],
+    own: [
+      "packages/brand-core/src/recipes.ts",
+      "packages/brand-svelte/src/lib/components/tab-strip.svelte",
+      "packages/brand-astro/src/components/tab-strip.astro",
+    ],
+    message: "This is the TabStrip line tab. Compose `TabStrip` (`hmziq-brand show TabStrip`).",
+  },
+  {
     family: "Rail",
     tokens: ["border-s", "border-transparent", "aria-[current]:border-primary"],
     own: [

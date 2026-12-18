@@ -65,3 +65,65 @@ export function monotonePath(pts: { x: number; y: number }[]): string {
   }
   return d;
 }
+
+export type TrendChartPointData = { label: string; value: number; previous?: number };
+
+const escapeMarkup = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+
+export function trendChartLayout(points: readonly TrendChartPointData[], width: number, height: number) {
+  const axisW = 36;
+  const top = 8;
+  const right = 8;
+  const xH = 26;
+  const plotW = Math.max(1, width - axisW - right);
+  const plotH = height - top - xH;
+  const last = points.length - 1;
+  const ticks = niceTicks(0, Math.max(1, ...points.map((p) => Math.max(p.value, p.previous ?? 0))), 5);
+  const yMax = ticks.at(-1) ?? 1;
+  const step = points.length > 1 ? plotW / (points.length - 1) : 0;
+  const xAt = (i: number) => axisW + i * step;
+  const yAt = (v: number) => top + plotH * (1 - v / yMax);
+  const line = monotonePath(points.map((p, i) => ({ x: xAt(i), y: yAt(p.value) })));
+  const prev = points.some((p) => p.previous !== undefined)
+    ? monotonePath(points.map((p, i) => ({ x: xAt(i), y: yAt(p.previous ?? 0) })))
+    : "";
+  const area = points.length ? `${line}L${xAt(last)},${yAt(0)}L${xAt(0)},${yAt(0)}Z` : "";
+  const every = Math.max(1, Math.ceil(points.length / Math.max(2, Math.floor(plotW / 70))));
+  return { axisW, top, plotW, plotH, last, ticks, step, every, xAt, yAt, line, prev, area };
+}
+
+export function trendChartSvg(
+  points: readonly TrendChartPointData[],
+  width: number,
+  height: number,
+  tickText: readonly string[],
+): string {
+  const g = trendChartLayout(points, width, height);
+  const { axisW, top, plotW, plotH, last, every, xAt, yAt } = g;
+  const ticks = g.ticks
+    .map(
+      (t, i) =>
+        `<line x1="${axisW}" x2="${axisW + plotW}" y1="${yAt(t)}" y2="${yAt(t)}" stroke="var(--border)"/><text x="${axisW - 8}" y="${yAt(t)}" text-anchor="end" dominant-baseline="central" font-size="11" fill="var(--muted-foreground)">${escapeMarkup(tickText[i] ?? "")}</text>`,
+    )
+    .join("");
+  const labels = points
+    .map((p, i) =>
+      (i % every === 0 && last - i >= every * 0.6) || i === last
+        ? `<text x="${xAt(i)}" y="${top + plotH + 16}" text-anchor="${i === 0 ? "start" : i === last ? "end" : "middle"}" font-size="11" fill="var(--muted-foreground)">${escapeMarkup(p.label)}</text>`
+        : "",
+    )
+    .join("");
+  const prev = g.prev
+    ? `<path d="${g.prev}" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 4"/>`
+    : "";
+  return [
+    ticks,
+    labels,
+    prev,
+    `<path d="${g.area}" fill="var(--primary)" fill-opacity="0.12"/>`,
+    `<path d="${g.line}" fill="none" stroke="var(--primary)" stroke-width="2"/>`,
+    `<line data-trend-guide display="none" x1="0" x2="0" y1="${top}" y2="${top + plotH}" stroke="var(--border)"/>`,
+    `<circle data-trend-dot display="none" cx="0" cy="0" r="4" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>`,
+  ].join("");
+}

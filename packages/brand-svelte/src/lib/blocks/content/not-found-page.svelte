@@ -25,7 +25,7 @@
 
 <div {...rest} data-slot="not-found-page" class={cn('flex flex-col gap-16 md:gap-24', className)}>
 	<Section data-pointer-host class="relative">
-		<div class={cn('grid items-center gap-x-16 gap-y-12 md:min-h-[min(60svh,620px)]', art && 'lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]')}>
+		<div class={cn('grid grid-cols-1 items-center gap-x-16 gap-y-12 md:min-h-[min(60svh,620px)]', art && 'lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]')}>
 			<PageIntro title={data.title} lede={data.lede}>
 				{#if actions}
 					<div class="flex flex-wrap gap-3 pt-2">
@@ -56,7 +56,7 @@
 				{/if}
 			{/snippet}
 			{#if pages.length > 0}
-				<ul class="grid gap-4 md:grid-cols-2">
+				<ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
 					{#each pages as p, i (i)}
 						<li class="flex min-w-0"><PictureCard title={p.title} dek={p.dek} meta={p.meta} href={p.href} as="h3" class="w-full" /></li>
 					{/each}

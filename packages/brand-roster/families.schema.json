@@ -43,7 +43,7 @@
         "docs": {
           "description": "The docs page that explains the family.",
           "type": "string",
-          "pattern": "^/docs/components/[a-z0-9-]+/$"
+          "pattern": "^/(docs/components|blocks)/[a-z0-9-]+/$"
         },
         "props": {
           "description": "The props type in @hmziqrs/brand-core/props that the primitive takes.",

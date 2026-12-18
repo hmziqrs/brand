@@ -3,7 +3,7 @@ title: The second example post, shorter
 description: A second post so the index has a list to show. All of it is example copy.
 date: "2026-09-02"
 category: Notes
-tags: ["notes"]
+tags: ["Notes"]
 art: plan
 ---
 

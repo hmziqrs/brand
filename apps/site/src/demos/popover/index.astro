@@ -1,0 +1,13 @@
+---
+import { Button } from "#brand/starwind/button/index.ts";
+import Tooltip from "#brand/starwind/tooltip/index.ts";
+---
+
+<div class="flex min-w-0 flex-wrap items-center gap-3">
+  <Tooltip.Root>
+    <Tooltip.Trigger>
+      <Button variant="outline">Save draft</Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content>Saves a copy without publishing</Tooltip.Content>
+  </Tooltip.Root>
+</div>

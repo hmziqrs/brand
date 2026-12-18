@@ -9,7 +9,7 @@
 	import DataState from '$brand/blocks/app/states/data-state.svelte';
 	import ErrorState from '$brand/blocks/app/states/error-state.svelte';
 	import SkeletonDetails from '$brand/blocks/app/states/skeleton-details.svelte';
-	import UsageMeter from '$brand/blocks/app/metrics/usage-meter.svelte';
+	import SegmentedMeter from '$brand/blocks/app/metrics/segmented-meter.svelte';
 	import Tag from '$brand/components/tag.svelte';
 	import { Button } from '$brand/ui/button/index.js';
 	import { Skeleton } from '$brand/ui/skeleton/index.js';
@@ -141,7 +141,7 @@
 		<DetailSection title="Usage">
 			<div class="flex flex-col divide-y">
 				<div class="py-4">
-					<UsageMeter
+					<SegmentedMeter data-slot="usage-meter"
 						label="Events this month"
 						used={usage.events.used}
 						limit={usage.events.limit}
@@ -150,10 +150,10 @@
 					/>
 				</div>
 				<div class="py-4">
-					<UsageMeter variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
+					<SegmentedMeter data-slot="usage-meter" variant="ring" label="Seats" used={usage.seats.used} limit={usage.seats.limit} unit={usage.seats.unit} />
 				</div>
 				<div class="py-4">
-					<UsageMeter label="Data kept" used={usage.retention.used} limit={usage.retention.limit} unit={usage.retention.unit} />
+					<SegmentedMeter data-slot="usage-meter" label="Data kept" used={usage.retention.used} limit={usage.retention.limit} unit={usage.retention.unit} />
 				</div>
 			</div>
 		</DetailSection>

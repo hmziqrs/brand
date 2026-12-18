@@ -1,8 +1,8 @@
 import Badge from "./Badge.astro";
-import { badge } from "./variants";
+import { badgeVariants } from "./variants";
 
 const BadgeVariants = {
-  badge,
+  badgeVariants,
 };
 
 export { Badge, BadgeVariants };

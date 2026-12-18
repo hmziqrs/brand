@@ -1,5 +1,5 @@
 ---
-import { PanelLeft, Pencil } from "@lucide/astro";
+import { Pencil } from "@lucide/astro";
 import Container from "#brand/blocks/site/container.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import Tag from "#brand/components/tag.astro";
@@ -8,6 +8,7 @@ import DocsTitle from "./docs-title.astro";
 import DocsPager from "./docs-pager.astro";
 import PostContents from "./post-contents.astro";
 import Rail from "#brand/components/rail.astro";
+import ReadingShell from "./reading-shell.astro";
 import DocsBlocks from "./docs-blocks.astro";
 import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
@@ -50,6 +51,7 @@ const view: DocsSiteData = {
 };
 const startId = pages.find((page) => page.key === site.start || page.slug === site.start || page.translationKey === site.start)?.key ?? site.start;
 const link = docsLinker(view, here, prefix);
+const railed = pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2));
 const navLabel = labels?.nav?.label ?? brandkit_kit_docs_nav();
 const navNoMatch = labels?.nav?.noMatch ?? ((value: string) => brandkit_kit_docs_no_match({ query: value }));
 const navGroups = view.menu.map((group) => ({
@@ -67,23 +69,13 @@ const navGroups = view.menu.map((group) => ({
 
 <div data-slot="docs-reference" data-here={here} data-offset={offset} data-start={startId} data-no-match={navNoMatch("{query}")} style={`--docs-top:${offset + 24}px`} class={className} {...rest}>
   <Container size="wide">
-    <div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
-      <nav aria-label={pagesLabel}>
-        <button
-          type="button"
-          data-docs-menu-button
-          aria-expanded="false"
-          class="mb-4 inline-flex h-9 items-center gap-2 rounded-button border pe-3 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
-        >
-          <PanelLeft class="size-3.75" />
-          {menuLabel}
-        </button>
-        <div data-docs-side class="flex-col gap-6 max-md:hidden max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]">
-          <DocsSearch class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
-          <Rail groups={navGroups} driver="route" current={startId} label={navLabel} data-slot="docs-menu" labels={{ noMatch: navNoMatch }} />
-        </div>
-      </nav>
-
+    <ReadingShell labels={{ menu: menuLabel, contents: contentsLabel }}>
+        <Fragment slot="start">
+          <nav aria-label={pagesLabel} class="flex flex-col gap-6">
+            <DocsSearch class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
+            <Rail groups={navGroups} driver="route" current={startId} label={navLabel} data-slot="docs-menu" labels={{ noMatch: navNoMatch }} />
+          </nav>
+        </Fragment>
       {
         pages.map((page) => {
           const near = docsNeighbours(view, page.key ?? "");
@@ -112,21 +104,21 @@ const navGroups = view.menu.map((group) => ({
         })
       }
 
-      {
-        pages.map((page) => {
-          const toc = docsHeadings(page, prefix).filter((h) => h.level === 2);
-          return (
-            toc.length > 0 && (
+      <Fragment slot="end">
+        {
+          railed.map((page) => {
+            const toc = docsHeadings(page, prefix).filter((h) => h.level === 2);
+            return (
               <aside data-docs-page-rail={page.key} aria-label={contentsLabel} class={cn("hidden", page.key === startId ? "lg:block" : "")}>
                 <div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
                   <PostContents items={toc} variant="rail" />
                 </div>
               </aside>
-            )
-          );
-        })
-      }
-    </div>
+            );
+          })
+        }
+      </Fragment>
+    </ReadingShell>
   </Container>
 </div>
 
@@ -169,13 +161,6 @@ const navGroups = view.menu.map((group) => ({
       else if (root.getBoundingClientRect().top < offset) window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - offset });
     };
     const onClick = (event: MouseEvent) => {
-      const button = (event.target as HTMLElement).closest<HTMLElement>("[data-docs-menu-button]");
-      if (button) {
-        const side = root.querySelector<HTMLElement>("[data-docs-side]");
-        const open = side?.classList.toggle("max-md:hidden") === false;
-        button.setAttribute("aria-expanded", String(open));
-        return;
-      }
       docsFollow(event, here, show);
     };
     const menu = root.querySelector<HTMLElement>("[data-slot='docs-menu']");
@@ -206,5 +191,5 @@ const navGroups = view.menu.map((group) => ({
       root.removeEventListener("click", onClick);
       search?.removeEventListener("input", filterMenu);
     };
-  });
+  }, { skipIslands: true });
 </script>

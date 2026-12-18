@@ -1,0 +1,111 @@
+---
+import { Chip, CodeBlock, CopyRow, Tag } from "@hmziqrs/brand-astro";
+import { chipGroup } from "@hmziqrs/brand-core/recipes";
+import PageHero from "../../../components/page/page-hero.astro";
+import PageSection from "../../../components/page/page-section.astro";
+import { CATEGORIES, astroSnippet, blockCopy, svelteSnippet, type Category, type Entry } from "../../../components/blocks/catalog.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import Site from "../../../layouts/Site.astro";
+
+export function getStaticPaths() {
+  return CATEGORIES.flatMap((category) =>
+    category.entries.flatMap((entry) =>
+      entry.slug === undefined ? [] : [{ params: { category: category.slug, block: entry.slug }, props: { category, entry } }],
+    ),
+  );
+}
+
+const { category, entry } = Astro.props as { category: Category; entry: Entry };
+const widths = ["full", "360", "768", "1280"];
+const widthText = (item: string) => (item === "full" ? blockCopy.fullWidth : `\u2066${item} ${blockCopy.px}\u2069`);
+---
+
+<Site title={entry.name} description={entry.visual}>
+  <PageHero title={entry.name} lede={entry.visual}>
+    <div class="w-fit">
+      <Button href={`/blocks/${category.slug}/`}>{category.title}</Button>
+    </div>
+  </PageHero>
+  <div class="flex flex-col gap-16 pb-24">
+    <PageSection title={blockCopy.preview} layout="stack">
+      <div class="flex flex-col gap-6">
+        <div data-block-width role="group" aria-label={blockCopy.previewWidth} class={chipGroup}>
+          {
+            widths.map((item) => (
+              <Chip pressed={item === "full"} data-block-chip="" data-value={item}>
+                {widthText(item)}
+              </Chip>
+            ))
+          }
+        </div>
+        <div data-block-stage class="mx-auto w-full min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10">
+          {
+            entry.previewable ? (
+              <iframe
+                data-block-frame
+                src={`/blocks/${category.slug}/${entry.slug}/frame/`}
+                title={entry.name}
+                data-pending
+                class="block w-full border-0 data-[pending]:min-h-48"
+              />
+            ) : (
+              <p class="p-6 text-sm text-muted-foreground">{blockCopy.previewMissing}</p>
+            )
+          }
+        </div>
+      </div>
+    </PageSection>
+    <PageSection title={blockCopy.use} layout="stack">
+      <div class="flex flex-col gap-6">
+        {entry.installs.map((install) => (
+          <CopyRow value={install.command} kind="command" size="card" width="fit" copy="label" />
+        ))}
+        {entry.fixture && !entry.fixture.skip && <CodeBlock label="Astro" code={astroSnippet(entry)} copy />}
+        {entry.fixture && !entry.fixture.skip && <CodeBlock label="Svelte" code={svelteSnippet(entry)} copy />}
+      </div>
+    </PageSection>
+    {
+      entry.composes.length > 0 && (
+        <PageSection title={blockCopy.composes} layout="stack">
+          <div class="flex flex-wrap gap-2">
+            {entry.composes.map((name) => (
+              <Tag>{name}</Tag>
+            ))}
+          </div>
+        </PageSection>
+      )
+    }
+  </div>
+</Site>
+
+<script>
+  const chips = document.querySelector<HTMLElement>("[data-block-width]");
+  const stage = document.querySelector<HTMLElement>("[data-block-stage]");
+  const frame = document.querySelector<HTMLIFrameElement>("[data-block-frame]");
+  let observer: ResizeObserver | undefined;
+  const fit = () => {
+    const root = frame?.contentDocument?.documentElement;
+    if (frame && root) {
+      frame.style.height = `${Math.ceil(root.getBoundingClientRect().height)}px`;
+      frame.removeAttribute("data-pending");
+    }
+  };
+  const watch = () => {
+    const root = frame?.contentDocument?.documentElement;
+    if (!root) return;
+    observer?.disconnect();
+    observer = new ResizeObserver(fit);
+    observer.observe(root);
+  };
+  chips?.addEventListener("click", (event) => {
+    const chip = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-block-chip]");
+    if (!chip || !chips?.contains(chip)) return;
+    const value = chip.dataset.value ?? "full";
+    for (const button of chips.querySelectorAll<HTMLElement>("[data-block-chip]")) {
+      button.setAttribute("aria-pressed", String(button === chip));
+    }
+    if (stage) stage.style.maxWidth = value === "full" ? "" : `${value}px`;
+  });
+  frame?.addEventListener("load", watch);
+  watch();
+</script>

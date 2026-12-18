@@ -154,5 +154,5 @@ const noMatchText = labels?.noMatch?.(filter) ?? brandkit_kit_docs_no_match({ qu
   import { mountEach } from "@hmziqrs/brand-core/page";
   import { bindRail } from "@hmziqrs/brand-core/rail";
 
-  mountEach<HTMLElement>("[data-rail-driver]", bindRail);
+  mountEach<HTMLElement>("[data-rail-driver]", bindRail, { skipIslands: true });
 </script>

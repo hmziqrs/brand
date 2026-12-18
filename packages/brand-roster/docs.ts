@@ -151,6 +151,142 @@ export const APP_TEMPLATES: readonly string[] = [
   "tunnel-share",
 ];
 
+type KitKey = "astro" | "svelte";
+type InstallFile = { path: string; lang: "json" | "typescript" | "css"; code: string };
+type InstallKit = { label: string; commands: readonly string[]; files: readonly InstallFile[] };
+
+export const KIT_INSTALL: Readonly<Record<KitKey, InstallKit>> = {
+  astro: {
+    label: "Astro",
+    commands: [
+      "bun add @hmziqrs/brand-core @hmziqrs/brand-astro",
+      "bun add tailwindcss @tailwindcss/vite",
+      "bun add -D @hmziqrs/brand-check oxlint oxfmt",
+      "bunx hmziq-brand init",
+    ],
+    files: [
+      {
+        path: "package.json",
+        lang: "json",
+        code: '{\n  "imports": {\n    "#brand/*": "@hmziqrs/brand-astro/*"\n  }\n}',
+      },
+      {
+        path: "astro.config.ts",
+        lang: "typescript",
+        code: 'import { defineConfig } from "astro/config";\nimport brand from "@hmziqrs/brand-astro/integration";\n\nexport default defineConfig({\n  integrations: [brand({ site: "./src/site.ts", check: "error" })],\n});',
+      },
+      { path: "src/styles/app.css", lang: "css", code: '@import "tailwindcss";\n@import "#brand/styles/index.css";' },
+    ],
+  },
+  svelte: {
+    label: "SvelteKit",
+    commands: [
+      "bun add @hmziqrs/brand-svelte @hmziqrs/brand-core",
+      "bun add tailwindcss",
+      "bun add -D @hmziqrs/brand-check oxlint oxfmt",
+      "bunx hmziq-brand init",
+    ],
+    files: [
+      {
+        path: "src/app.css",
+        lang: "css",
+        code: '@import "tailwindcss";\n@import "tw-animate-css";\n@import "@hmziqrs/brand-core/theme.css";\n@import "@hmziqrs/brand-svelte/styles/sources.css";',
+      },
+    ],
+  },
+};
+
+export const CHECK_COMMAND = "bunx hmziq-brand check";
+
+export type SetupStep = { piece: string; text: string; where: string; lang?: "html" | "svelte"; code?: string };
+
+export const SETUP_STEPS: readonly SetupStep[] = [
+  {
+    piece: "SiteLayout",
+    text: "The page shell: header, main and footer. It renders SiteHead, ThemeInit, FirebaseAnalytics and, in development, BrandDevCheck.",
+    where: "Wrap each page in it, in the site's layout file.",
+    lang: "html",
+    code: '<SiteLayout head={{ title: "Page title", description: "A short description of the page.", canonical: "https://example.com/page" }}>\n  <slot />\n</SiteLayout>',
+  },
+  {
+    piece: "SiteHead",
+    text: "The document head of a page: title, description, canonical link and social image.",
+    where: "SiteLayout renders it. Use it on its own only on a page that does not use SiteLayout.",
+    lang: "html",
+    code: '<SiteHead title="Overview" description="A short description of this page." canonical={false} />',
+  },
+  {
+    piece: "LocalizedHead",
+    text: "Adds the locale and the alternate-language links for the current path.",
+    where: "Inside head, next to SiteHead. Pass the locales the page exists in.",
+    lang: "html",
+    code: "<LocalizedHead path={localizedPathname} canonical={false} locales={pageLocales} />",
+  },
+  {
+    piece: "ThemeInit",
+    text: "Applies the saved light or dark theme before the first paint, so the page does not flash. SiteLayout renders it unless head.theme is false.",
+    where: "In the root layout of a SvelteKit app. Astro pages get it from SiteLayout.",
+    lang: "svelte",
+    code: "<script lang=\"ts\">\n  import ThemeInit from '$brand/components/theme-init.svelte';\n</script>\n\n<ThemeInit />",
+  },
+  {
+    piece: "TweaksInit",
+    text: "Restores the saved values of the tweak controls, using the tweaks field of site.ts as the defaults.",
+    where: "In the page body, on pages that show tweak controls.",
+    lang: "html",
+    code: "<TweaksInit />",
+  },
+  {
+    piece: "FirebaseAnalytics",
+    text: "Starts Firebase analytics and records page views, using the firebase field of site.ts. It is on in production builds unless PUBLIC_ANALYTICS is set to true or false.",
+    where: "SiteLayout renders it. Nothing to add on a page that uses SiteLayout.",
+  },
+  {
+    piece: "BrandDevCheck",
+    text: "Logs brand rule warnings to the browser console in development, such as a second h1 or text above the page title. It renders nothing in production.",
+    where: "SiteLayout renders it in development. Nothing to add.",
+  },
+];
+
+export const AGENT_COMMANDS: readonly string[] = [
+  'bunx hmziq-brand find "on this page"',
+  "bunx hmziq-brand show Rail",
+  "bunx hmziq-brand families",
+];
+
+export const AGENT_CHECKS: readonly { name: string; stops: string; where: string }[] = [
+  {
+    name: "primitive-copy",
+    stops:
+      "A class list that copies a kit family's signature outside that family's own file, such as the Rail item's active border. The message names the primitive to compose.",
+    where: "Runs in hmziq-brand check.",
+  },
+  {
+    name: "wrapper",
+    stops:
+      "A component whose only markup is one kit component, with literal or same-named props (or a spread) and no children of its own, such as a kit component that only adds data-slot. Compose that component, or add a recipe to families.json instead. Vendored ui/ and starwind/ code is skipped.",
+    where: "In the kit repo: bun run lint (scripts/lint-brand.ts wrapper).",
+  },
+  {
+    name: "grey-surface",
+    stops:
+      "A rounded, padded container with an unprefixed neutral fill (bg-muted, bg-secondary or bg-foreground/N), which is an ad-hoc card. Hover and other state fills are ignored. Compose Card, Glass or OutlineCard.",
+    where: "In the kit repo: bun run lint prints it as a warning and never fails on it.",
+  },
+  {
+    name: "check:families",
+    stops:
+      "A family with no primitive, a replaced name still exported without role deprecated, a piece with neither family nor job, two primitives in one family, or a recipe that names an unknown piece or driver.",
+    where: "In the kit repo: bun run check:families.",
+  },
+  {
+    name: "check:docs",
+    stops:
+      "Generated docs data that no longer matches its sources: props, registry.json or llms.txt. It warns on a piece with no docs page and on a docs anchor that points at nothing.",
+    where: "In the kit repo: bun run check:docs. Run bun run docs:generate to refresh the files.",
+  },
+];
+
 const ref = (kind: PageKind, slug: string, title: string, pieces: readonly string[]): PageRef => {
   const path =
     kind === "component"
@@ -230,7 +366,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
       ref("component", "select", "Select", ["Select", "Combobox"]),
       ref("component", "date-picker", "Date picker", ["Calendar", "DatePicker"]),
       ref("component", "slider", "Slider", ["Slider"]),
-      ref("component", "chip", "Chip", ["TopicChips", "FilterChip"]),
+      ref("component", "chip", "Chip", ["Chip", "TopicChips", "FilterChip"]),
       ref("component", "search", "Search", ["SearchBox", "DocsSearch", "UiCommand", "CommandPalette", "SearchModal"]),
       ref("component", "file-drop", "File drop", ["FileDrop"]),
       ref("component", "preferences", "Preferences", ["ThemeToggle", "LocaleSwitcher", "LocaleSuggest"]),
@@ -249,7 +385,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
         "RailGroup",
         "RailItem",
       ]),
-      ref("component", "tab-strip", "Tab strip", ["Segmented", "LineTabs", "PageTabs", "Tabs"]),
+      ref("component", "tab-strip", "Tab strip", ["TabStrip", "Segmented", "LineTabs", "PageTabs", "Tabs"]),
       ref("component", "menu", "Menu", ["DropdownMenu", "ContextMenu", "RowActions", "Menubar", "NavigationMenu"]),
       ref("component", "nav-bar", "Nav bar", ["NavBar"]),
       ref("component", "breadcrumb", "Breadcrumb", ["Breadcrumb"]),
@@ -261,7 +397,14 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
   {
     title: "Code",
     pages: [
-      ref("component", "copy-row", "Copy row", ["CommandBar", "CommandBox", "LinkBar", "CopyButton", "Command"]),
+      ref("component", "copy-row", "Copy row", [
+        "CopyRow",
+        "CommandBar",
+        "CommandBox",
+        "LinkBar",
+        "CopyButton",
+        "Command",
+      ]),
       ref("component", "code-block", "Code block", ["CodeBlock", "CodeLines", "InlineCode", "Kbd"]),
       ref("component", "terminal", "Terminal", ["TerminalWindow", "TerminalBody", "TerminalLine"]),
     ],
@@ -581,8 +724,9 @@ function sectionsFor(family: Family | undefined, pieces: readonly Piece[]): Docs
     }
   }
   for (const piece of pieces) {
-    if (piece.role === "deprecated") continue;
-    if (family && (piece.name === family.primitive || family.parts.includes(piece.name))) continue;
+    if (piece.role === "deprecated" && !piece.docs?.endsWith(`#${kebab(piece.name)}`)) continue;
+    if (family && family.parts.includes(piece.name)) continue;
+    if (family && piece.name === family.primitive && piece.astro !== "not yet") continue;
     sections.push({
       id: kebab(piece.name),
       title: piece.name,
@@ -600,6 +744,7 @@ const PAGE_VISUALS: Readonly<Partial<Record<string, string>>> = {
   agents: "How coding agents find, compose and check brand components.",
   color: "Functional and component colors, each with its name and contrast ratio.",
   "spacing-radius-shadow": "Spacing, radius and shadow tokens, each with its name and value.",
+  typography: "The type scale and font families the brand kit uses, with a sample line for each.",
 };
 
 function pageVisual(slug: string, family: Family | undefined, pieces: readonly Piece[]): string {
@@ -686,12 +831,54 @@ function astroPath(piece: Piece): string | undefined {
   return undefined;
 }
 
+function installMarkdown(): string {
+  const kits = Object.values(KIT_INSTALL).map((kit) =>
+    [
+      `## ${kit.label}`,
+      fence("bash", kit.commands.join("\n")),
+      ...kit.files.map((file) => `### ${file.path}\n\n${fence(file.lang, file.code)}`),
+    ].join("\n\n"),
+  );
+  return [
+    ...kits,
+    `## Check\n\nAfter the first build, run \`${CHECK_COMMAND}\` to run the brand rules on the source and on the built pages.`,
+  ].join("\n\n");
+}
+
+function setupMarkdown(): string {
+  return SETUP_STEPS.map((step) =>
+    [`## ${step.piece}`, step.text, step.where, step.code === undefined ? "" : fence(step.lang ?? "html", step.code)]
+      .filter((part) => part !== "")
+      .join("\n\n"),
+  ).join("\n\n");
+}
+
+function agentsMarkdown(): string {
+  const checks = AGENT_CHECKS.map((check) => `- \`${check.name}\`: ${check.stops} ${check.where}`).join("\n");
+  return [
+    "## llms.txt\n\n/llms.txt lists the install steps, then each family and docs page with a link to its Markdown twin. Each docs page is also served at its path with .md added, such as /docs/components/rail.md.",
+    "## llms-full.txt\n\n/llms-full.txt joins the Markdown of every docs page in one file, up to 480,000 characters.",
+    "## registry.json\n\n/registry.json holds the same data as JSON: each piece with its family, job, docs link and import lines, plus the families, drivers and anti-patterns.",
+    `## Command line\n\nRun these before you write UI. They read the registry bundled with @hmziqrs/brand-check, so they need no network. Each command takes --json.\n\n${fence("bash", AGENT_COMMANDS.join("\n"))}`,
+    `## Guardrails\n\n${checks}`,
+  ].join("\n\n");
+}
+
+function guideMarkdown(slug: string): string | undefined {
+  if (slug === "install") return installMarkdown();
+  if (slug === "setup") return setupMarkdown();
+  if (slug === "agents") return agentsMarkdown();
+  return undefined;
+}
+
 export function pageMarkdown(
   page: DocsPage,
   props: PropsTable,
   snippets: Snippets,
   svelteExports: ReadonlySet<string>,
 ): string {
+  const guide = page.kind === "guide" ? guideMarkdown(page.slug) : undefined;
+  if (guide !== undefined) return `# ${page.title}\n\n${page.visual}\n\n${guide}\n`;
   const blocks: string[] = [`# ${page.title}`];
   if (page.visual) blocks.push(page.visual);
   const primitive = page.family ? byName.get(page.family.primitive) : undefined;
@@ -805,10 +992,11 @@ export function registryData(
   };
 }
 
-export function llmsIndex(): string {
+export function llmsIndex(include: (page: DocsPage) => boolean = () => true): string {
   const familyLinks: LlmsLink[] = [];
   const pageLinks: LlmsLink[] = [];
   for (const page of PAGE_LIST) {
+    if (!include(page)) continue;
     if (page.family) {
       const driverNames = Object.keys(page.family.drivers);
       const drivers = driverNames.length > 0 ? `drivers ${driverNames.join("|")}` : "";
@@ -904,11 +1092,17 @@ function placementProblems(placed: ReadonlyMap<string, readonly string[]>): stri
 }
 
 function docsAnchorProblems(): string[] {
-  return PIECES.flatMap((piece) =>
+  const pieceProblems: string[] = PIECES.flatMap((piece) =>
     piece.docs && !anchorExists(piece.docs)
       ? [`${piece.name} has docs "${piece.docs}" that points at no page or anchor`]
       : [],
   );
+  const familyProblems: string[] = FAMILIES.flatMap((family) =>
+    anchorExists(family.docs)
+      ? []
+      : [`family ${family.family} has docs "${family.docs}" that points at no page or anchor`],
+  );
+  return [...pieceProblems, ...familyProblems];
 }
 
 export function docsProblems(): string[] {

@@ -1,7 +1,8 @@
 ---
+import { kitGo } from "../../lib/kit-go";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteLayout from "../../layouts/KitSite.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import DocsReference from "#brand/blocks/content/docs-reference.astro";
 import DocsNav from "#brand/blocks/content/docs-nav.astro";
@@ -11,12 +12,13 @@ import ReadingShell from "#brand/blocks/content/reading-shell.astro";
 import DocsSidebar from "#brand/blocks/content/docs-sidebar.astro";
 import "../../styles/app.css";
 import { relayDocs, queryKitDocs } from "../../components/kit/docs-data";
+const go = await kitGo(Astro.locals as { locale?: string });
 
 const same = (s: string) => s;
-const docsHrefForSlug = (slug: string) => `/docs/${slug}`;
+const docsHrefForSlug = (slug: string) => go(`/docs/${slug}`);
 const layoutPage = {
-  slug: "install",
-  translationKey: "install",
+  slug: "installation",
+  translationKey: "installation",
   locale: "en",
   title: "Install",
   lede: "Add the crate and register the client.",
@@ -30,36 +32,35 @@ const layoutSite = {
   github: "https://github.com/example/example",
   locale: "en",
   locales: ["en"],
-  homeHref: "/docs",
-  start: "install",
+  homeHref: go("/docs"),
+  start: "installation",
   menu: [
     {
       group: "Getting started",
       pages: [
-        { title: "Install", slug: "install", badge: "New" },
-        { title: "Guides", slug: "guides", children: [{ title: "First query", slug: "guides/first-query" }] },
+        { title: "Installation", slug: "installation", badge: "New" },
+        { title: "Quick start", slug: "quick-start" },
       ],
     },
     { group: null, pages: [{ title: "GitHub", href: "https://github.com/example/example" }] },
   ],
-  pages: { install: layoutPage },
-  order: ["install"],
+  pages: { installation: layoutPage },
+  order: ["installation"],
 };
 const sidebarMenu = [
   {
     group: "Getting started",
     pages: [
-      { title: "Install", slug: "install", badge: "New" },
-      { title: "Configuration", slug: "configuration" },
-      { title: "Guides", slug: "guides", children: [{ title: "First query", slug: "guides/first-query" }, { title: "Caching", slug: "guides/caching" }] },
+      { title: "Introduction", slug: "introduction" },
+      { title: "Installation", slug: "installation", badge: "New" },
+      { title: "Quick start", slug: "quick-start" },
     ],
   },
-  { group: "Reference", pages: [{ title: "API", slug: "reference/api" }] },
   { group: null, pages: [{ title: "GitHub", href: "https://github.com/example/example" }] },
 ];
 ---
 
-<SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Docs pages · the kit", description: "The docs reference page and its parts from the Astro kit.", canonical: "https://example.com/kit/docs" }}>
+<SiteLayout rhythm="page" head={{ title: "Docs pages · the kit", description: "The docs reference page and its parts from the Astro kit.", canonical: "https://example.com/kit/docs" }}>
 
   <Container size="wide">
     <PageIntro class="max-w-2xl" title="Docs pages" lede="A product's whole docs in three columns across the whole width, then the menu and the blocks it is made of." />
@@ -75,7 +76,7 @@ const sidebarMenu = [
   <section id="piece-docs-nav" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide">
       <h2 class="mb-4 text-lg font-medium">DocsNav</h2>
-      <div class="w-56"><DocsNav menu={queryKitDocs.menu} current="getting-started/installation" go={(key) => `#${key}`} /></div>
+      <div class="w-56"><DocsNav menu={queryKitDocs.menu} current="getting-started/installation" go={() => "#piece-docs-reference"} /></div>
     </Container>
   </section>
 
@@ -83,7 +84,7 @@ const sidebarMenu = [
     <Container size="wide">
       <h2 class="mb-4 text-lg font-medium">DocsSidebar</h2>
       <div class="w-56">
-        <DocsSidebar menu={sidebarMenu} currentSlug="guides/first-query" hrefForSlug={docsHrefForSlug} persistenceKey="example" />
+        <DocsSidebar menu={sidebarMenu} currentSlug="quick-start" hrefForSlug={docsHrefForSlug} persistenceKey="example" />
       </div>
     </Container>
   </section>
@@ -103,8 +104,9 @@ const sidebarMenu = [
           <a href="#install">Install</a>
           <a href="#configure">Configure</a>
         </nav>
-        <h1 class="text-title font-medium">Install</h1>
+        <h1 id="install" class="text-title font-medium">Install</h1>
         <p>Add the crate and register the client.</p>
+        <h2 id="configure" class="text-title font-medium">Configure</h2>
         <ol slot="end" class="flex flex-col gap-2 text-sm">
           <li><a href="#install">Install</a></li>
           <li><a href="#configure">Configure</a></li>

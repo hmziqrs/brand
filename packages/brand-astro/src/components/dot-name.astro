@@ -27,5 +27,5 @@ const grid = dotNameGrid(word);
     const accent = root.querySelector("[data-dot-accent]");
     if (!canvas || !ink || !accent) return;
     return mountDotName(canvas, { word: root.dataset.word ?? "", ink, accent });
-  });
+  }, { skipIslands: true });
 </script>

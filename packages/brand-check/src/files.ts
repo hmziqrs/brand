@@ -21,6 +21,8 @@ export class MissingRootError extends Error {
 const defaultIgnores = new Set([
   "node_modules",
   "dist",
+  "dist.next",
+  "dist.old",
   "build",
   "coverage",
   ".astro",

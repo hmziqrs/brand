@@ -1,11 +1,13 @@
 ---
-import Segmented from "#brand/components/segmented.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
 
-const options = [
-  { value: "day", label: "Day" },
-  { value: "week", label: "Week" },
-  { value: "month", label: "Month" },
+const items = [
+  { value: "bun", label: "Bun" },
+  { value: "npm", label: "npm" },
 ];
 ---
 
-<Segmented label="Range" options={options} value="week" />
+<TabStrip variant="segmented" driver="panel" label="Package manager" items={items} value="bun">
+  <p slot="panel-bun" class="font-mono text-sm text-muted-foreground">bun add example-tool</p>
+  <p slot="panel-npm" class="font-mono text-sm text-muted-foreground">npm install example-tool</p>
+</TabStrip>

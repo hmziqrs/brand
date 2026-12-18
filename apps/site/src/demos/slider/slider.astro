@@ -1,0 +1,18 @@
+---
+import Slider from "#brand/starwind/slider/Slider.astro";
+---
+
+<div class="flex w-full max-w-sm min-w-0 flex-col gap-6">
+  <div class="flex flex-col gap-2">
+    <p class="text-sm font-medium">Volume</p>
+    <Slider defaultValue={40} aria-label="Volume" />
+  </div>
+  <div class="flex flex-col gap-2">
+    <p class="text-sm font-medium">Price range</p>
+    <Slider defaultValue={[20, 70]} aria-label="Price range" />
+  </div>
+  <div class="flex flex-col gap-2">
+    <p class="text-sm font-medium">Brightness</p>
+    <Slider defaultValue={60} aria-label="Brightness" disabled />
+  </div>
+</div>

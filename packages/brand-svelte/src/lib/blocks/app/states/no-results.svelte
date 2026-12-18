@@ -13,6 +13,8 @@
 	import EmptyState from "./empty-state.svelte";
 	import type { NoResultsProps } from "@hmziqrs/brand-core/props";
 
+	const QUERY_SLOT = "\uE000";
+
 	let {
 		query = "",
 		filtered = false,
@@ -35,13 +37,26 @@
 		clearSearch: labels?.clearSearch ?? brandkit_app_no_results_clear_search(),
 	});
 	const shownNoun = $derived(noun ?? text.defaultNoun);
+	const queryParts = $derived.by(() => {
+		if (filtered || !query) return undefined;
+		const parts = text.queryTitle(QUERY_SLOT).split(QUERY_SLOT);
+		return parts.length === 2 ? parts : undefined;
+	});
 	const title = $derived(
-		filtered ? text.filteredTitle(shownNoun) : query ? text.queryTitle(query) : text.searchTitle,
+		filtered
+			? text.filteredTitle(shownNoun)
+			: query
+				? queryParts
+					? queryHeading
+					: text.queryTitle(query)
+				: text.searchTitle,
 	);
 	const description = $derived(filtered ? text.filteredDescription : text.searchDescription);
 	const label = $derived(filtered ? text.clearFilters : text.clearSearch);
 	const Icon = $derived(filtered ? FilterX : SearchX);
 </script>
+
+{#snippet queryHeading()}{queryParts?.[0]}<bdi>{query}</bdi>{queryParts?.[1]}{/snippet}
 
 <EmptyState data-slot="no-results" icon={Icon} {title} {description} class={className} {...rest}>
 	{#snippet actions()}

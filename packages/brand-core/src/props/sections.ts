@@ -10,8 +10,6 @@ import type {
   Surface,
   TestimonialItem,
 } from "../data.ts";
-import type { LiveTileKind } from "../live.ts";
-import type { LivePageLink, LivePageVariant } from "../live-pages.ts";
 import type { Tone } from "../tones.ts";
 import type { FooterColumn, Link, Newsletter, Social } from "../vocabulary.ts";
 import type { FooterFamilyProps, SiteFooterProps } from "./components.ts";
@@ -43,12 +41,6 @@ export type GlassBandProps = {
   points?: string[];
 };
 
-export type LiveDemoProps = {
-  kind?: LiveTileKind;
-  placement?: "all" | "activity" | "notification" | "widget";
-  autoplay?: boolean;
-};
-
 export type ProductHeroProps = {
   title: string;
   accent?: string;
@@ -56,23 +48,6 @@ export type ProductHeroProps = {
   install?: string;
   installLabel?: string;
   layout?: "split" | "centered";
-};
-
-export type LivePagesLabels = {
-  kit: string;
-  livePreviews: string;
-  examplesLabel: string;
-  bentoHeading: string;
-  overviewSummary: string;
-  detailSummary: string;
-};
-
-export type LivePagesProps = {
-  variant?: LivePageVariant;
-  autoplay?: boolean;
-  links?: readonly LivePageLink[];
-  wordmark?: string;
-  labels?: Partial<LivePagesLabels>;
 };
 
 export type SectionHeadProps = {
@@ -190,9 +165,7 @@ export type VoxelFooterProps = FooterFrameProps & {
   credit?: boolean;
 };
 
-export type CalmFooterProps = Omit<SiteFooterProps, "variant" | "socials"> & {
-  socials?: readonly (Social | { label: string; href: string })[];
-};
+export type CalmFooterProps = Omit<SiteFooterProps, "variant">;
 
 export type BookStepsLabels = {
   turn: string;

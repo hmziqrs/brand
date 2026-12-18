@@ -15,10 +15,11 @@ import type { RailItemData } from "../src/props/navigation";
 const rect = (top: number, height = 0) =>
   ({ top, height, left: 0, right: 0, bottom: top + height, width: 0, x: 0, y: top }) as DOMRect;
 
-function heading(id: string, top: number): HTMLElement {
+function heading(id: string, top: number, rendered = true): HTMLElement {
   const el = document.createElement("h2");
   el.id = id;
   vi.spyOn(el, "getBoundingClientRect").mockReturnValue(rect(top));
+  vi.spyOn(el, "getClientRects").mockReturnValue((rendered ? [rect(top)] : []) as unknown as DOMRectList);
   document.body.append(el);
   return el;
 }
@@ -91,6 +92,12 @@ describe("activeHeading", () => {
     expect(activeHeading(["first", "second", "third"])).toBe("second");
   });
 
+  it("ignores headings that are not rendered, even when they sit above the line", () => {
+    heading("hidden", 0, false);
+    heading("shown", 400);
+    expect(activeHeading(["hidden", "shown"])).toBe("shown");
+  });
+
   it("falls back to the first existing heading when none is above the line", () => {
     heading("first", 400);
     heading("second", 500);
@@ -101,6 +108,14 @@ describe("activeHeading", () => {
 describe("railSpy", () => {
   it("reports the active heading synchronously", () => {
     heading("intro", -50);
+    heading("usage", 120);
+    const onChange = vi.fn();
+    disposers.push(railSpy(["intro", "usage"], onChange));
+    expect(onChange).toHaveBeenCalledWith("usage");
+  });
+
+  it("does not report a heading in a hidden panel", () => {
+    heading("intro", -50, false);
     heading("usage", 120);
     const onChange = vi.fn();
     disposers.push(railSpy(["intro", "usage"], onChange));
@@ -175,6 +190,55 @@ describe("bindRail scroll-spy driver", () => {
     expect(root.querySelector('a[href="#h-b"]')?.hasAttribute("aria-current")).toBe(false);
     expect(root.querySelectorAll("[aria-current]")).toHaveLength(1);
     expect(events.at(-1)?.detail).toEqual({ id: "h-a", label: "Alpha" });
+  });
+});
+
+describe("bindRail hidden targets", () => {
+  function mountWithPanel() {
+    const panel = document.createElement("section");
+    panel.id = "panel-s";
+    panel.hidden = true;
+    document.body.append(panel);
+    const hiddenHeading = heading("h-s", -100);
+    panel.append(hiddenHeading);
+    let shown = false;
+    vi.spyOn(hiddenHeading, "getClientRects").mockImplementation(
+      () => (shown ? [rect(-100)] : []) as unknown as DOMRectList,
+    );
+    heading("h-a", 900);
+    const root = document.createElement("nav");
+    root.dataset.railDriver = "scrollspy";
+    root.innerHTML = `<ul>
+      <li data-rail-item><a href="#h-a">Alpha</a></li>
+      <li data-rail-item><a href="#h-s">Sigma</a></li>
+    </ul>`;
+    document.body.append(root);
+    disposers.push(bindRail(root));
+    const showPanel = async () => {
+      shown = true;
+      panel.hidden = false;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    };
+    return { root, panel, showPanel };
+  }
+
+  it("hides the items whose target is not rendered and marks the first rendered one", () => {
+    const { root } = mountWithPanel();
+    const alpha = root.querySelector<HTMLElement>('li:has(a[href="#h-a"])');
+    const sigma = root.querySelector<HTMLElement>('li:has(a[href="#h-s"])');
+    expect(sigma?.hidden).toBe(true);
+    expect(alpha?.hidden).toBe(false);
+    expect(root.querySelector('a[href="#h-a"]')?.getAttribute("aria-current")).toBe("location");
+    expect(root.querySelector('a[href="#h-s"]')?.hasAttribute("aria-current")).toBe(false);
+  });
+
+  it("shows the items again and re-evaluates when the panel is shown", async () => {
+    const { root, showPanel } = mountWithPanel();
+    await showPanel();
+    const sigma = root.querySelector<HTMLElement>('li:has(a[href="#h-s"])');
+    expect(sigma?.hidden).toBe(false);
+    expect(root.querySelector('a[href="#h-s"]')?.getAttribute("aria-current")).toBe("location");
+    expect(root.querySelector('a[href="#h-a"]')?.hasAttribute("aria-current")).toBe(false);
   });
 });
 

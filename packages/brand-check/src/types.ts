@@ -9,6 +9,8 @@ export type SourceRule =
   | "radius-nesting"
   | "classes"
   | "primitive-copy"
+  | "wrapper"
+  | "grey-surface"
   | "comments"
   | "suppressions"
   | "literal-text"

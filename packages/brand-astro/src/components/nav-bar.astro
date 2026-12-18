@@ -74,11 +74,11 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
 {announcement && <Announcement announcement={announcement} storageKey={announcementKey} labels={labels?.closeAnnouncement ? { dismiss: labels.closeAnnouncement } : undefined} />}
 {
   variant === "floating" ? (
-    <div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 px-4 pt-4", sticky && "sticky top-0", className)} {...rest}>
-      <Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
+    <div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("@container relative z-40 pt-4", sticky && "sticky top-0", className)} {...rest}>
+      <Glass as="header" variant="clear" class="mx-auto flex h-14 w-[calc(100%-2rem)] max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
         <a href={href} class={brandClass} data-nav-aura="brand">
           <Wordmark name={wordmark} />
-          {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
+          {maker && <span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>}
         </a>
         {hasStart && <slot name="start" />}
         <div class={cn(align === "end" ? "ms-auto" : "me-auto")}>
@@ -95,7 +95,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
       data-slot="nav-bar"
       data-variant={variant}
       data-sticky={sticky ? "" : undefined}
-      class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)}
+      class={cn("@container relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)}
       {...rest}
     >
       {variant === "centered" ? (
@@ -106,10 +106,10 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
           </div>
           <a href={href} class={brandClass} data-nav-aura="brand">
             <Wordmark name={wordmark} />
-            {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
+            {maker && <span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>}
           </a>
           <div class="flex items-center justify-end gap-2">
-            <div class="hidden lg:block">
+            <div class="hidden @5xl:block">
               <NavBarMenu links={links.slice(half)} align="end" label={labels?.more ?? brandkit_common_more()} />
             </div>
             <NavBarActions {...actions}>
@@ -122,7 +122,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
         <Container {size} class={cn("flex h-14 items-center gap-6", rowClass)}>
           <a href={href} class={brandClass} data-nav-aura="brand">
             <Wordmark name={wordmark} />
-            {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
+            {maker && <span class="hidden text-[0.78em] text-muted-foreground @min-[40rem]:inline">{maker}</span>}
           </a>
           {hasStart && <slot name="start" />}
           <div class={cn(align === "end" ? "ms-auto" : "me-auto")}>
@@ -154,6 +154,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
 </style>
 
 <script>
+  import { isInteractive, isIslandOwned } from "@hmziqrs/brand-core/interactive";
 
   const timers = new WeakMap<HTMLElement, number>();
   const hovered = new WeakMap<HTMLElement, number>();
@@ -182,23 +183,26 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
     }
   };
 
+  const openPhones = () =>
+    [...document.querySelectorAll<HTMLDetailsElement>("[data-nav-bar-phone][open]")].filter((menu) => !isIslandOwned(menu) && isInteractive(menu));
+
   const closePhone = (except?: Element | null) => {
-    for (const menu of document.querySelectorAll<HTMLDetailsElement>("[data-nav-bar-phone][open]")) {
-      if (menu !== except) menu.open = false;
-    }
+    for (const menu of openPhones()) if (menu !== except) menu.open = false;
   };
 
   document.addEventListener("pointerover", (event) => {
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
     if ((event as PointerEvent).pointerType !== "mouse") return;
-    const item = (event.target as Element | null)?.closest<HTMLElement>("[data-nav-bar-item]");
+    const item = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-nav-bar-item]");
     if (!item || !triggerOf(item)) return;
     if (triggerOf(item)?.getAttribute("aria-expanded") !== "true") hovered.set(item, Date.now());
     setOpen(item, true);
   });
 
   document.addEventListener("pointerout", (event) => {
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
     if ((event as PointerEvent).pointerType !== "mouse") return;
-    const item = (event.target as Element | null)?.closest<HTMLElement>("[data-nav-bar-item]");
+    const item = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-nav-bar-item]");
     if (!item || item.contains(event.relatedTarget as Node | null)) return;
     timers.set(item, window.setTimeout(() => setOpen(item, false), 150));
   });
@@ -209,8 +213,8 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
   }
 
   document.addEventListener("click", (event) => {
-    const target = event.target as Element | null;
-    const trigger = target?.closest<HTMLElement>("[data-nav-bar-trigger]");
+    const target = event.target instanceof Element ? event.target : null;
+    const trigger = event.target instanceof Element && isIslandOwned(event.target) ? null : target?.closest<HTMLElement>("[data-nav-bar-trigger]");
     if (trigger) {
       const item = trigger.closest<HTMLElement>("[data-nav-bar-item]");
       if (item && Date.now() - (hovered.get(item) ?? 0) > 500) setOpen(item, trigger.getAttribute("aria-expanded") !== "true");
@@ -221,17 +225,22 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    closePhone();
-    const item = (event.target as Element | null)?.closest<HTMLElement>("[data-nav-bar-item]");
-    if (item && triggerOf(item)?.getAttribute("aria-expanded") === "true") {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    const item = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-nav-bar-item]");
+    const itemOpen = Boolean(item && isInteractive(item) && triggerOf(item)?.getAttribute("aria-expanded") === "true");
+    const phones = openPhones();
+    if (!itemOpen && phones.length === 0) return;
+    event.preventDefault();
+    for (const menu of phones) menu.open = false;
+    if (item && itemOpen) {
       setOpen(item, false);
       triggerOf(item)?.focus();
     }
   });
 
   document.addEventListener("focusout", (event) => {
-    const item = (event.target as Element | null)?.closest<HTMLElement>("[data-nav-bar-item]");
+    if (event.target instanceof Element && isIslandOwned(event.target)) return;
+    const item = (event.target instanceof Element ? event.target : null)?.closest<HTMLElement>("[data-nav-bar-item]");
     if (item && !item.contains(event.relatedTarget as Node | null) && triggerOf(item)?.getAttribute("aria-expanded") === "true") setOpen(item, false);
   });
 </script>
