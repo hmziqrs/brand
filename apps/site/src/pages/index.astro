@@ -5,7 +5,7 @@ import SixWall from "../components/home/six-wall.astro";
 import SpreadHero from "../components/home/spread-hero.astro";
 import Site from "../layouts/Site.astro";
 
-const parts = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
+const parts = roster.pieces.filter((p) => typeof p.docs === "string" && p.role !== "deprecated").length;
 
 const businesses = [
   ["invoicing", "glow"],

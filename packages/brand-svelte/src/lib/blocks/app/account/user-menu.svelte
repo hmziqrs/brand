@@ -78,7 +78,6 @@
 			<button
 				{...props}
 				data-slot="user-menu"
-				aria-label={user.name}
 				{...rest}
 				class={cn(
 					"flex h-12 w-full items-center gap-3 rounded-control p-2 text-start text-sm outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0!",

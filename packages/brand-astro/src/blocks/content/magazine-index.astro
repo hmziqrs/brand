@@ -13,7 +13,7 @@ import { brandkit_kit_topics_further_back_hint } from "$paraglide/messages/brand
 import { brandkit_kit_topics_shelf } from "$paraglide/messages/brandkit_kit_topics_shelf.js";
 import { brandkit_kit_topics_shelf_lede } from "$paraglide/messages/brandkit_kit_topics_shelf_lede.js";
 import Container from "#brand/blocks/site/container.astro";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import TopicChips from "#brand/blocks/site/topic-chips.astro";
 import PictureCard from "#brand/components/picture-card.astro";
 import PostList from "./post-list.astro";
@@ -83,7 +83,7 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
     {
       groups.map((g) => (
         <div data-topic-group={g.topic} hidden={g.topic !== all} class="contents">
-          {g.list.length === 0 && <EmptyNote>{words.empty(g.topic)}</EmptyNote>}
+          {g.list.length === 0 && <EmptyState size="inline">{words.empty(g.topic)}</EmptyState>}
           {g.big.length > 0 && (
             <div class="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">
               {g.big.map((p) => (

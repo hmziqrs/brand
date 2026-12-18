@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
-	import { untrack, type Snippet } from "svelte";
+	import { untrack, type Component, type Snippet } from "svelte";
 	import { tabStripKey } from "@hmziqrs/brand-core/tab-strip";
 	import { tabStrip, tabStripItem } from "@hmziqrs/brand-core/recipes";
 	import type { TabStripItem, TabStripProps } from "@hmziqrs/brand-core/props";
 	import Tag from "$brand/components/tag.svelte";
 	import { cn } from "$brand/brand-utils.js";
+
+	type TabStripEntry = Omit<TabStripItem, "icon"> & { icon?: Component<{ class?: string; "aria-hidden"?: "true" }> };
 
 	let {
 		variant = "line",
@@ -17,15 +19,18 @@
 		labels: _labels,
 		"data-slot": slot = "tab-strip",
 		onvaluechange,
+		onValueChange,
 		onkeydown: onkeydownProp,
 		panel,
 		class: className,
 		...rest
 	}: Omit<HTMLAttributes<HTMLElement>, "class"> &
-		TabStripProps & {
+		Omit<TabStripProps, "items"> & {
+			items: readonly TabStripEntry[];
 			class?: string;
 			onvaluechange?: (value: string) => void;
-			panel?: Snippet<[TabStripItem]>;
+			onValueChange?: (value: string) => void;
+			panel?: Snippet<[TabStripEntry]>;
 		} = $props();
 
 	const id = $props.id();
@@ -58,7 +63,7 @@
 		if (!chosen) return;
 		picked = chosen.value;
 		roved = undefined;
-		onvaluechange?.(chosen.value);
+		(onvaluechange ?? onValueChange)?.(chosen.value);
 	}
 
 	function onkeydown(event: KeyboardEvent & { currentTarget: EventTarget & HTMLElement }) {
@@ -106,6 +111,7 @@
 					class={itemClass}
 					onclick={() => select(i)}
 				>
+					{#if item.icon}<item.icon class="lucide size-4 shrink-0" aria-hidden="true" />{/if}
 					{item.label}
 					{#if item.count !== undefined}<Tag>{item.count}</Tag>{/if}
 				</button>
@@ -134,6 +140,7 @@
 				class={itemClass}
 				onclick={() => select(i)}
 			>
+				{#if item.icon}<item.icon class="lucide size-4 shrink-0" aria-hidden="true" />{/if}
 				{item.label}
 				{#if item.count !== undefined}<Tag>{item.count}</Tag>{/if}
 			</button>
@@ -149,6 +156,7 @@
 						data-value={item.value}
 						class={itemClass}
 					>
+						{#if item.icon}<item.icon class="lucide size-4 shrink-0" aria-hidden="true" />{/if}
 						{item.label}
 						{#if item.count !== undefined}<Tag>{item.count}</Tag>{/if}
 					</a>

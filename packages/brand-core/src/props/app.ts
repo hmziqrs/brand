@@ -189,21 +189,12 @@ export type SignUpFormProps = {
   labels?: Partial<SignUpFormLabels>;
 };
 
-export type SkeletonDetailsProps = {
-  rows?: number;
-};
-
-export type SkeletonStatsProps = {
-  count?: number;
-};
-
-export type SkeletonTableProps = {
+export type SkeletonProps = {
+  shape?: "text" | "table" | "stats" | "details" | "table-rows";
+  lines?: number;
   rows?: number;
   columns?: string[];
-};
-
-export type SkeletonTextProps = {
-  lines?: number;
+  count?: number;
 };
 
 export type SortableHeadProps = {
@@ -229,11 +220,6 @@ export type SortMenuProps = {
 
 export type StatGridProps = {
   columns?: 2 | 3 | 4;
-};
-
-export type TableSkeletonRowsProps = {
-  rows?: number;
-  columns: string[];
 };
 
 export type TableStateRowProps = {
@@ -443,16 +429,6 @@ export type TablePaginationProps = {
   navLabel?: string;
 };
 
-export type EmptyStateProps = {
-  art?: "icon" | "rings" | "none";
-  seed?: string;
-  title: string;
-  as?: "h2" | "h3" | "p";
-  lede?: string;
-  description?: string;
-  size?: "page" | "section" | "compact";
-};
-
 export type RowCheckboxProps = {
   checked?: boolean;
   label: string;
@@ -512,25 +488,6 @@ export type AppPageHeaderProps = {
   tabs?: { label: string; href: string; count?: number }[];
   currentPath?: string;
   tabsLabel?: string;
-};
-
-export type PageTabsLabels = {
-  tabs: string;
-};
-
-export type PageTab = {
-  label: string;
-  href?: string;
-  onSelect?: () => void;
-  count?: number;
-  active?: boolean;
-};
-
-export type PageTabsProps = {
-  labels?: Partial<PageTabsLabels>;
-  tabs: PageTab[];
-  label?: string;
-  sticky?: boolean;
 };
 
 export type RowActionsProps = {

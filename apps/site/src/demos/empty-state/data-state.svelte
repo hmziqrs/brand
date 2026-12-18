@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DataState, EmptyNote } from "@hmziqrs/brand-svelte";
+	import { DataState, EmptyState } from "@hmziqrs/brand-svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
 
 	let status = $state<"pending" | "success">("success");
@@ -19,7 +19,7 @@
 			<div class="h-4 w-40 animate-pulse rounded-control bg-muted motion-reduce:animate-none" aria-hidden="true"></div>
 		{/snippet}
 		{#snippet error()}<p class="text-sm">Projects could not load.</p>{/snippet}
-		{#snippet empty()}<EmptyNote>No projects yet.</EmptyNote>{/snippet}
+		{#snippet empty()}<EmptyState size="inline" title="No projects yet." />{/snippet}
 		{#snippet children()}<p class="text-sm">Your projects</p>{/snippet}
 	</DataState>
 </div>

@@ -12,6 +12,7 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { FilterChipProps } from "@hmziqrs/brand-core/props";
 	import { cn } from "$brand/brand-utils.js";
+	import { chip } from "@hmziqrs/brand-core/recipes";
 
 	let {
 		label,
@@ -105,10 +106,11 @@
 		<summary
 			bind:this={triggerRef}
 			class={cn(
-				"inline-flex h-8 cursor-pointer list-none items-center gap-2 rounded-control border px-3 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden",
+				chip,
+				"cursor-pointer list-none whitespace-nowrap rounded-control [&::-webkit-details-marker]:hidden",
 				active
-					? "rounded-e-none border-e-0 border-primary/60 bg-primary/10 text-brand-ink hover:bg-primary/15"
-					: "border-border border-dashed text-muted-foreground hover:text-foreground",
+					? "rounded-e-none border-e-0 border-primary/60 bg-primary/10 text-brand-ink hover:bg-primary/15 hover:text-brand-ink"
+					: "border-dashed border-border",
 			)}
 		>
 			{#if !active}<Plus class="lucide" aria-hidden="true" />{/if}

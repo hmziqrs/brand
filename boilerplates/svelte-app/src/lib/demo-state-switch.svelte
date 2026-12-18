@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { Segmented } from '$brand/index.js';
+	import { TabStrip } from '$brand/index.js';
 	import { demoStates, readDemoState } from './demo-state.svelte.js';
 
 	let value = $derived(readDemoState(page.url.searchParams.get('state')));
@@ -14,10 +14,10 @@
 	}
 </script>
 
-<Segmented
+<TabStrip variant="segmented" driver="pressed"
 	label="Demo state"
 	{value}
 	onvaluechange={change}
 	class="max-md:flex-nowrap"
-	options={demoStates.map((state) => ({ value: state, label: state }))}
+	items={demoStates.map((state) => ({ value: state, label: state }))}
 />

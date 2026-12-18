@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { BitsConfig } from "bits-ui";
 	import type { Component } from "svelte";
+	import IconsDemo from "./icons.svelte";
 	import IndexDemo from "./index.svelte";
 	import LineDemo from "./line.svelte";
 	import PanelDemo from "./panel.svelte";
@@ -10,6 +11,7 @@
 	import TabsDemo from "./tabs.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
+		"icons": IconsDemo,
 		"index": IndexDemo,
 		"line": LineDemo,
 		"panel": PanelDemo,

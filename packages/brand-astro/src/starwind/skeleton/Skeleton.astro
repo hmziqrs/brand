@@ -1,11 +1,108 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { SkeletonProps } from "@hmziqrs/brand-core/props";
+
+import { cn } from "#brand/brand-utils.ts";
 
 import { skeleton } from "./variants";
 
-type Props = Omit<HTMLAttributes<"div">, "children">;
+type Props = Omit<HTMLAttributes<"div">, "children"> & SkeletonProps;
 
-const { class: className, ...rest } = Astro.props;
+const {
+  class: className,
+  shape,
+  lines = 3,
+  rows,
+  columns = ["40%", "20%", "20%", "20%"],
+  count = 4,
+  ...rest
+} = Astro.props;
+
+const barClass = "bg-muted rounded-control animate-pulse motion-reduce:animate-none";
+const bar = (extra: string) => cn(barClass, extra);
+const slots = {
+  text: "skeleton-text",
+  table: "skeleton-table",
+  stats: "skeleton-stats",
+  details: "skeleton-details",
+  "table-rows": "table-skeleton-rows",
+} as const;
+const shapeClass = {
+  text: "flex flex-col gap-3",
+  table: "overflow-hidden rounded-card border border-border",
+  stats: "grid grid-cols-2 gap-3",
+  details: "flex flex-col divide-y divide-border",
+} as const;
+const statsColumns: Record<number, string> = {
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3",
+  4: "sm:grid-cols-4",
+};
+const cell = "min-w-0 px-2 first:ps-4 last:pe-4";
+const tracks = `grid-template-columns: ${columns.join(" ")}`;
+const bodyRows = Array.from({ length: rows ?? (shape === "details" ? 4 : 5) });
+const textLines = Array.from({ length: lines });
+const statCards = Array.from({ length: count });
 ---
 
-<div data-sw-skeleton class={skeleton({ class: className })} {...rest} data-slot="skeleton" />
+{shape === "table-rows" && bodyRows.map(() => (
+  <tr data-slot={slots["table-rows"]} class={className} aria-hidden="true" {...rest}>
+    {columns.map((width) => (
+      <td style={`width: ${width}`} class="px-4 py-4">
+        <div data-slot="skeleton" class={bar("h-4 w-full")} />
+      </td>
+    ))}
+  </tr>
+))}
+{shape === "text" && (
+  <div data-slot={slots.text} class={cn(shapeClass.text, className)} aria-hidden="true" {...rest}>
+    {textLines.map((_, at) => (
+      <div data-slot="skeleton" class={bar(at === lines - 1 && lines > 1 ? "h-4 w-2/3" : "h-4 w-full")} />
+    ))}
+  </div>
+)}
+{shape === "table" && (
+  <div data-slot={slots.table} class={cn(shapeClass.table, className)} aria-hidden="true" {...rest}>
+    <div class="grid border-b border-border py-3" style={tracks}>
+      {columns.map(() => (
+        <div class={cell}>
+          <div data-slot="skeleton" class={bar("h-4 w-full")} />
+        </div>
+      ))}
+    </div>
+    {bodyRows.map(() => (
+      <div class="grid border-b border-border py-4 last:border-b-0" style={tracks}>
+        {columns.map(() => (
+          <div class={cell}>
+            <div data-slot="skeleton" class={bar("h-4 w-full")} />
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+)}
+{shape === "stats" && (
+  <div data-slot={slots.stats} class={cn(shapeClass.stats, statsColumns[count] ?? statsColumns[4], className)} aria-hidden="true" {...rest}>
+    {statCards.map(() => (
+      <div class="flex flex-col gap-3 rounded-card border border-border px-4 py-4">
+        <div data-slot="skeleton" class={bar("h-5 w-24")} />
+        <div data-slot="skeleton" class={bar("h-8 w-20")} />
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <div data-slot="skeleton" class={bar("h-4 w-14")} />
+          <div data-slot="skeleton" class={bar("h-4 w-20")} />
+        </div>
+      </div>
+    ))}
+  </div>
+)}
+{shape === "details" && (
+  <div data-slot={slots.details} class={cn(shapeClass.details, className)} aria-hidden="true" {...rest}>
+    {bodyRows.map(() => (
+      <div class="flex items-center justify-between gap-6 py-4">
+        <div data-slot="skeleton" class={bar("h-4 w-28 shrink-0")} />
+        <div data-slot="skeleton" class={bar("h-4 w-44")} />
+      </div>
+    ))}
+  </div>
+)}
+{shape === undefined && <div data-slot="skeleton" class={skeleton({ class: className })} {...rest} />}

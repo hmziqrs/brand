@@ -7,13 +7,12 @@
 	import AppPageHeader from '$brand/blocks/app/shell/app-page-header.svelte';
 	import DataState from '$brand/blocks/app/states/data-state.svelte';
 	import ErrorState from '$brand/blocks/app/states/error-state.svelte';
-	import SkeletonStats from '$brand/blocks/app/states/skeleton-stats.svelte';
 	import StatCard from '$brand/blocks/app/metrics/stat-card.svelte';
 	import StatGrid from '$brand/blocks/app/metrics/stat-grid.svelte';
 	import SegmentedMeter from '$brand/blocks/app/metrics/segmented-meter.svelte';
 	import { Button } from '$brand/ui/button/index.js';
 	import { Skeleton } from '$brand/ui/skeleton/index.js';
-	import { Segmented } from '$brand/index.js';
+	import { TabStrip } from '$brand/index.js';
 	import { overview, usage, type Range } from '@hmziqrs/brand-core/app/demo-data';
 	import { DemoLoad } from '#lib/demo-load.svelte.js';
 
@@ -45,17 +44,17 @@
 </svelte:head>
 
 {#snippet rangePicker()}
-	<Segmented
+	<TabStrip variant="segmented" driver="pressed"
 		label="Date range"
 		value={range}
 		onvaluechange={setRange}
-		options={ranges.map((value) => ({ value, label: `${value} days` }))}
+		items={ranges.map((value) => ({ value, label: `${value} days` }))}
 	/>
 {/snippet}
 
 {#snippet loadingGrid()}
 	<div class="flex flex-col gap-6">
-		<SkeletonStats count={4} />
+		<Skeleton shape="stats" count={4} />
 		<div class="grid gap-3 sm:grid-cols-3">
 			<div class="flex flex-col gap-2 rounded-card border border-border px-4 py-4">
 				<div class="relative text-sm">

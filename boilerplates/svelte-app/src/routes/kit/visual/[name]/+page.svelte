@@ -12,7 +12,7 @@
 	onDestroy(() => setBrandSite(previous));
 
 	const pieces = import.meta.glob(
-		['../../../../../../../packages/brand-svelte/src/lib/**/*.svelte', '!../../../../../../../packages/brand-svelte/src/lib/**/*.stories.svelte'],
+		['../../../../../../../packages/brand-svelte/src/lib/**/*.svelte'],
 		{ eager: true, import: 'default' }
 	) as Record<string, import('svelte').Component<Record<string, unknown>>>;
 
@@ -62,7 +62,7 @@
 {#snippet markup_snippet(markup: string)}{@html markup}{/snippet}
 
 <main>
-	<div data-visual class="mx-auto w-full max-w-3xl p-8">
+	<div data-visual class="relative mx-auto w-full max-w-3xl overflow-x-clip p-8">
 		{#if data.wrap === 'row'}
 			<table class="w-full"><thead><tr><Piece {...data.props} {...extra} /></tr></thead></table>
 		{:else if data.wrap === 'body'}

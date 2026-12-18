@@ -5,7 +5,7 @@ import type { Root } from "#brand/types.ts";
 import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
 import { brandkit_kit_project_no_projects } from "$paraglide/messages/brandkit_kit_project_no_projects.js";
 import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import ProjectCard from "#brand/components/project-card.astro";
 
@@ -39,7 +39,7 @@ const shown = projects.filter(visible);
       <ProjectCard project={p} href={href?.(p)} data-topics={(p.topics ?? []).join(" ")} hidden={!visible(p) || undefined} />
     ))}
   </div>
-  <EmptyNote data-empty hidden={shown.length > 0 || undefined}>{noProjects}</EmptyNote>
+  <EmptyState size="inline" data-empty hidden={shown.length > 0 || undefined}>{noProjects}</EmptyState>
 </div>
 
 <script>

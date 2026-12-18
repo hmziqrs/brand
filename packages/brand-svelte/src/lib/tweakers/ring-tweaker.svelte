@@ -7,7 +7,7 @@
 	import { cn } from "$brand/brand-utils.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Rings from "$brand/components/rings.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import Hero from "$brand/blocks/site/hero.svelte";
 	import HeroNote from "$brand/blocks/site/hero-note.svelte";
 	import { Button } from "$brand/ui/button/index.js";
@@ -176,25 +176,25 @@
 </script>
 
 {#snippet Direction({ reverse, onChange }: { reverse: boolean; onChange: (reverse: boolean) => void })}
-	<Segmented label="Direction" options={directions} value={reverse ? "ccw" : "cw"} onvaluechange={(v) => onChange(v === "ccw")} />
+	<TabStrip variant="segmented" driver="pressed" label="Direction" items={directions} value={reverse ? "ccw" : "cw"} onvaluechange={(v) => onChange(v === "ccw")} />
 {/snippet}
 
 {#snippet preview()}
 		<div class="flex flex-col gap-4">
 			<div class="flex flex-wrap items-center gap-3">
-				<Segmented label="Site" options={sites.map((s) => ({ value: s, label: s }))} value={seed} onvaluechange={(v) => (seed = v)} />
-				<Segmented
+				<TabStrip variant="segmented" driver="pressed" label="Site" items={sites.map((s) => ({ value: s, label: s }))} value={seed} onvaluechange={(v) => (seed = v)} />
+				<TabStrip variant="segmented" driver="pressed"
 					label="Show"
-					options={[
+					items={[
 						{ value: "rings", label: "Just the rings" },
 						{ value: "hero", label: "In the hero" },
 					]}
 					value={view}
 					onvaluechange={(v) => (view = v as "rings" | "hero")}
 				/>
-				<Segmented
+				<TabStrip variant="segmented" driver="pressed"
 					label="Mode"
-					options={[
+					items={[
 						{ value: "dark", label: "Dark" },
 						{ value: "light", label: "Light" },
 					]}
@@ -238,9 +238,9 @@
 	{/snippet}
 
 {#snippet brandSettings()}
-	<Segmented
+	<TabStrip variant="segmented" driver="pressed"
 		label="Brand ring"
-		options={[
+		items={[
 			{ value: "still", label: "Still" },
 			{ value: "turn", label: "Turns" },
 			{ value: "breathe", label: "Breathes" },
@@ -264,9 +264,9 @@
 {/snippet}
 
 {#snippet graySettings()}
-	<Segmented
+	<TabStrip variant="segmented" driver="pressed"
 		label="Gray rings"
-		options={[
+		items={[
 			{ value: "still", label: "Still" },
 			{ value: "ripple", label: "Ripple" },
 			{ value: "dial", label: "One at a time" },
@@ -280,9 +280,9 @@
 		{@render Setting({ label: "The wave crosses all rings in", value: t.ripple.cross, ...ranges.ripple.cross, format: seconds, onChange: (v) => set("ripple", { cross: v }) })}
 		{@render Setting({ label: "Each ring stays lit for", value: t.ripple.glow, ...ranges.ripple.glow, format: seconds, onChange: (v) => set("ripple", { glow: v }) })}
 		{@render Setting({ label: "How bright a lit ring gets", value: t.ripple.strength, ...ranges.ripple.strength, format: percent, onChange: (v) => set("ripple", { strength: v }) })}
-		<Segmented
+		<TabStrip variant="segmented" driver="pressed"
 			label="Wave direction"
-			options={[
+			items={[
 				{ value: "out", label: "Inside out" },
 				{ value: "in", label: "Outside in" },
 			]}

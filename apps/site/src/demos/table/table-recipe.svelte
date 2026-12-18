@@ -7,10 +7,10 @@
 		SelectAllCheckbox,
 		SortableHead,
 		TablePagination,
-		TableSkeletonRows,
 		TableStateRow,
 	} from "@hmziqrs/brand-svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
+	import { Skeleton } from "@hmziqrs/brand-svelte/ui/skeleton";
 	import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hmziqrs/brand-svelte/ui/table";
 
 	type Mode = "data" | "empty" | "error" | "loading";
@@ -121,7 +121,7 @@
 			</TableHeader>
 			<TableBody>
 				{#if mode === "loading"}
-					<TableSkeletonRows rows={3} columns={["2rem", "12rem", "6rem"]} />
+					<Skeleton shape="table-rows" rows={3} columns={["2rem", "12rem", "6rem"]} />
 				{:else if mode === "error"}
 					<TableStateRow colSpan={3}>
 						<div class="flex flex-wrap items-center justify-between gap-3 px-4 py-8 text-sm">

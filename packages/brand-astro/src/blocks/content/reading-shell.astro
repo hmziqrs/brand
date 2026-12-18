@@ -29,11 +29,11 @@ const columns =
           ? "@min-[60rem]:lg:grid-cols-[minmax(0,1fr)_12rem]"
           : "grid-cols-[minmax(0,1fr)]"
     : hasStart && hasEnd
-      ? "lg:grid-cols-[12rem_minmax(0,1fr)_12rem]"
+      ? "lg:grid-cols-[12rem_minmax(0,1fr)] @min-[60rem]:lg:grid-cols-[12rem_minmax(0,1fr)_12rem]"
       : hasStart
         ? "lg:grid-cols-[12rem_minmax(0,1fr)]"
         : hasEnd
-          ? "lg:grid-cols-[minmax(0,1fr)_12rem]"
+          ? "@min-[60rem]:lg:grid-cols-[minmax(0,1fr)_12rem]"
           : "grid-cols-[minmax(0,1fr)]";
 const startClass = railAt === "lg" ? "hidden min-w-0 lg:block" : "min-w-0";
 const sideClass = menu
@@ -70,7 +70,7 @@ const mainClass = measure ? "min-w-0 max-w-[46rem]" : "min-w-0";
       <slot name="leading" />
       {
         hasMobileEnd && (
-          <details class="group mt-8 lg:hidden" data-pagefind-ignore>
+          <details class={cn("group mt-8", hasEnd ? "@min-[60rem]:lg:hidden" : "lg:hidden")} data-pagefind-ignore>
             <summary class="flex cursor-pointer list-none items-center gap-2 rounded-control text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
               {contentsLabel}
               <ChevronDown class="lucide size-4 shrink-0 group-open:rotate-180" aria-hidden="true" />

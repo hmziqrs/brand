@@ -80,9 +80,6 @@ function pieceSeedsFor(
       if (file.startsWith(`${stockDir}/`)) {
         return [];
       }
-      if (file.endsWith(".stories.svelte") || file.endsWith(".stories.astro")) {
-        return [];
-      }
       if (!existsSync(abs(kitSrc, file))) {
         if (!piece.decision) console.warn(`! ${piece.name}: ${file} missing in this kit; item skipped`);
         return [];
@@ -93,13 +90,15 @@ function pieceSeedsFor(
 
 function stockSeedsFor(kitSrc: string, stockDir: string, prefix: string): (Seed & { dir: string })[] {
   const stockRoot = `${kitSrc}/${stockDir}`;
-  const shipped = (files: string[]): string[] => files.filter((file) => !file.endsWith(".stories.svelte"));
+  const shipped = (files: string[]): string[] => files.filter((file) => !isTestFile(file));
   return walkFiles(stockRoot)
     .map((file) => rel(stockRoot, file).split("/")[0])
     .filter((dir, index, all): dir is string => dir !== undefined && all.indexOf(dir) === index)
     .sort()
     .map((dir) => ({ name: `${prefix}${dir}`, dir, files: shipped(walkFiles(`${stockRoot}/${dir}`)) }));
 }
+
+const isTestFile = (file: string): boolean => /\.(test|spec)\.[jt]s$/.test(file);
 
 const catchAllName =
   (kitSrc: string) =>
@@ -241,8 +240,7 @@ function generateSvelte(): number {
   const stockSeeds: StockSeed[] = stockSeedsFor(src, "ui", "ui-").map((s) => ({ ...s, kind: "stock-svelte" }));
   const pieceSeeds: PieceSeed[] = pieceSeedsFor(src, (piece) => piece.svelteFile, "ui", "svelte");
   const unshipped = new Set(roster.filter((piece) => piece.svelteItem === "not yet").map((piece) => piece.svelteFile));
-  const exclude = (file: string): boolean =>
-    file.endsWith(".stories.svelte") || basename(file).startsWith("stories-data") || unshipped.has(rel(src, file));
+  const exclude = (file: string): boolean => isTestFile(file) || unshipped.has(rel(src, file));
   const helperSeeds = folderHelperSeedsFor(
     src,
     new Set(pieceSeeds.flatMap((seed) => seed.files.map((file) => rel(src, file)))),

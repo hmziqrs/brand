@@ -18,7 +18,7 @@
 		"data-slot": slot = "copy-row",
 		class: className,
 		...rest
-	}: CopyRowProps & { oncopied?: (text: string) => void; class?: string } = $props();
+	}: CopyRowProps & { class?: string } = $props();
 
 	const display = $derived(kind === "url" ? value.replace("https://", "") : value);
 	const copyLabel = $derived(labels?.copy ?? (kind === "url" ? brandkit_kit_share_copy() : brandkit_common_copy()));

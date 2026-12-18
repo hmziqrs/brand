@@ -35,7 +35,7 @@ const { name, max = 360, class: className, ...rest} = Astro.props;
     };
     const measure = () => {
       if (!alive) return;
-      ratio = probe.getBoundingClientRect().width / 100;
+      ratio = probe.getBoundingClientRect().width / (parseFloat(getComputedStyle(probe).fontSize) || 100);
       apply();
     };
     measure();

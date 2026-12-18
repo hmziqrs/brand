@@ -104,6 +104,8 @@ const expandedChevron = "lucide size-4 shrink-0 group-aria-expanded/toggle:rotat
         data-rail-toggle
         aria-expanded={expanded}
         aria-controls={controls}
+        data-expand-label={expandText}
+        data-collapse-label={collapseText}
         class={cn("group/toggle", railItem, railContains(item, current) && "text-foreground")}
       >
         <span class="truncate">{item.label}</span>

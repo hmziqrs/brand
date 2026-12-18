@@ -49,7 +49,6 @@
     "build": "tsup",
     "prepack": "bun run build",
     "typecheck": "tsc -p integration/tsconfig.json && astro check --minimumFailingSeverity hint",
-    "check:a11y": "bun scripts/axe.ts",
     "test": "bun test test"
   },
   "dependencies": {
@@ -70,7 +69,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "@axe-core/playwright": "^4.13.0",
     "@hmziqrs/brand-check": "workspace:*",
     "@inlang/paraglide-js": "3.5.1",
     "@tailwindcss/vite": "^4.3.0",

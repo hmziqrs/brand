@@ -26,7 +26,6 @@ export type Piece = {
   job: string;
   visual: string;
   sharedJobReason?: string;
-  svelte: string;
   astro: string;
   svelteFile: string;
   svelteItem: string;
@@ -89,7 +88,7 @@ export type RegistryPiece = {
   composes: string[];
   replacedBy: string | null;
 };
-export type RegistryPage = { slug: string; title: string; href: string; md: string };
+export type RegistryPage = { slug: string; title: string; href: string; md: string; importLine: string | null };
 export type RegistryData = {
   version: string;
   families: readonly Family[];
@@ -126,7 +125,25 @@ export const SETUP: readonly string[] = [
   "BrandDevCheck",
 ];
 
-export const BRAND_GUIDE: readonly string[] = ["BrandDocs", "Icons", "Signature", "CustomComponents"];
+export const BRAND_GUIDE: readonly string[] = ["Icons", "Signature", "CustomComponents"];
+
+export const BRAND_GUIDE_TOPICS = [
+  {
+    title: "Icons",
+    text: "The icon set shows every icon in the kit with its name, so you can find an icon and copy its name.",
+    link: { text: "Open the icon set", href: "/docs/components/icon/" },
+  },
+  {
+    title: "Email signature",
+    text: "Signature samples show the wordmark and project marks for signing off an email. Copy a sample as it is.",
+    link: { text: "See the logo and marks", href: "/docs/components/logo/" },
+  },
+  {
+    title: "Custom components",
+    text: "Custom components are kit pieces that do not fit a primitive family. Each one has a live sample on its own page.",
+    link: undefined,
+  },
+] as const;
 
 export const TOOLS: readonly string[] = [
   "LogoTweaker",
@@ -271,7 +288,7 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
     name: "grey-surface",
     stops:
       "A rounded, padded container with an unprefixed neutral fill (bg-muted, bg-secondary or bg-foreground/N), which is an ad-hoc card. Hover and other state fills are ignored. Compose Card, Glass or OutlineCard.",
-    where: "In the kit repo: bun run lint prints it as a warning and never fails on it.",
+    where: "In the kit repo: bun run lint (scripts/lint-brand.ts grey-surface) fails on it.",
   },
   {
     name: "check:families",
@@ -282,7 +299,7 @@ export const AGENT_CHECKS: readonly { name: string; stops: string; where: string
   {
     name: "check:docs",
     stops:
-      "Generated docs data that no longer matches its sources: props, registry.json or llms.txt. It warns on a piece with no docs page and on a docs anchor that points at nothing.",
+      "Generated docs data that no longer matches its sources: props, registry.json or llms.txt. It fails when a family variant has no demo. It warns on a piece with no docs page and on a docs anchor that points at nothing.",
     where: "In the kit repo: bun run check:docs. Run bun run docs:generate to refresh the files.",
   },
 ];
@@ -333,8 +350,16 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
   {
     title: "Brand",
     pages: [
-      ref("component", "logo", "Logo", ["Wordmark", "Mark", "FitWordmark", "DotName", "PixelName", "DitherName"]),
-      ref("component", "icon", "Icon", ["BrandIcon", "SocialIcon", "IconTile"]),
+      ref("component", "logo", "Logo", [
+        "Wordmark",
+        "Mark",
+        "FitWordmark",
+        "DotName",
+        "PixelName",
+        "DitherName",
+        "PresetWall",
+      ]),
+      ref("component", "icon", "Icon", ["BrandIcon", "IconTile"]),
       ref("component", "brand-art", "Brand art", [
         "Rings",
         "CornerRings",
@@ -342,6 +367,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
         "HorizonRings",
         "LineArt",
         "Marker",
+        "RingPresets",
       ]),
       ref("component", "backdrop", "Backdrop", [
         "MaterialWash",
@@ -375,17 +401,8 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
   {
     title: "Navigation",
     pages: [
-      ref("component", "rail", "Rail", [
-        "RailNav",
-        "Toc",
-        "PostContents",
-        "DocsNav",
-        "DocsSidebar",
-        "Rail",
-        "RailGroup",
-        "RailItem",
-      ]),
-      ref("component", "tab-strip", "Tab strip", ["TabStrip", "Segmented", "LineTabs", "PageTabs", "Tabs"]),
+      ref("component", "rail", "Rail", ["PostContents", "DocsSidebar", "Rail", "RailGroup", "RailItem"]),
+      ref("component", "tab-strip", "Tab strip", ["TabStrip", "Tabs"]),
       ref("component", "menu", "Menu", ["DropdownMenu", "ContextMenu", "RowActions", "Menubar", "NavigationMenu"]),
       ref("component", "nav-bar", "Nav bar", ["NavBar"]),
       ref("component", "breadcrumb", "Breadcrumb", ["Breadcrumb"]),
@@ -397,14 +414,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
   {
     title: "Code",
     pages: [
-      ref("component", "copy-row", "Copy row", [
-        "CopyRow",
-        "CommandBar",
-        "CommandBox",
-        "LinkBar",
-        "CopyButton",
-        "Command",
-      ]),
+      ref("component", "copy-row", "Copy row", ["CopyRow", "CopyButton", "Command"]),
       ref("component", "code-block", "Code block", ["CodeBlock", "CodeLines", "InlineCode", "Kbd"]),
       ref("component", "terminal", "Terminal", ["TerminalWindow", "TerminalBody", "TerminalLine"]),
     ],
@@ -424,7 +434,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
         "ChannelCard",
       ]),
       ref("component", "window", "Window", ["WindowChrome", "ProductWindow", "DragWindow", "AppMock"]),
-      ref("component", "tag", "Tag", ["Tag", "Badge", "KindTag"]),
+      ref("component", "tag", "Tag", ["Tag", "Badge"]),
       ref("component", "avatar", "Avatar", ["Avatar"]),
       ref("component", "separator", "Separator", ["Separator", "AuthDivider"]),
       ref("component", "dialog", "Dialog", ["Dialog", "AlertDialog", "Sheet", "Drawer", "RecordSheet"]),
@@ -472,18 +482,9 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
         "StatusRing",
         "Spinner",
       ]),
-      ref("component", "skeleton", "Skeleton", [
-        "Skeleton",
-        "SkeletonText",
-        "SkeletonTable",
-        "SkeletonStats",
-        "SkeletonDetails",
-        "SkeletonSettings",
-        "TableSkeletonRows",
-      ]),
+      ref("component", "skeleton", "Skeleton", ["Skeleton", "SkeletonSettings"]),
       ref("component", "empty-state", "Empty state", [
         "EmptyState",
-        "EmptyNote",
         "NoResults",
         "Empty",
         "ErrorState",
@@ -518,7 +519,7 @@ export const DOCS_GROUPS: readonly DocsGroup[] = [
         "CheckList",
         "Checks",
       ]),
-      ref("component", "timeline", "Timeline", ["Timeline", "ReleaseTimeline", "ExperienceRail"]),
+      ref("component", "timeline", "Timeline", ["Timeline", "ReleaseTimeline"]),
       ref("component", "post-meta", "Post meta", ["PostMeta", "Byline", "ShareBar"]),
       ref("component", "comments", "Comments", ["CommentList", "CommentComposer", "CommentThread"]),
       ref("component", "notification-list", "Notification list", ["NotificationList"]),
@@ -558,13 +559,6 @@ export const BLOCK_GROUPS: readonly BlockGroup[] = [
     pieces: [
       "FooterShell",
       "SiteFooter",
-      "MaterialFooter",
-      "DotFooter",
-      "GlyphFooter",
-      "HeatFooter",
-      "VoxelFooter",
-      "HatchFooter",
-      "CalmFooter",
       "FooterColumns",
       "FooterFamily",
       "FooterSocials",
@@ -668,7 +662,7 @@ export const BLOCK_GROUPS: readonly BlockGroup[] = [
   {
     slug: "templates",
     title: "Templates",
-    pieces: ["SystemOverview", "PresetWall", "RingPresets"],
+    pieces: ["SystemOverview"],
   },
 ];
 
@@ -711,6 +705,11 @@ function variantSections(family: Family): DocsSection[] {
 
 function sectionsFor(family: Family | undefined, pieces: readonly Piece[]): DocsSection[] {
   const sections: DocsSection[] = [];
+  const variantAnchors = new Set(
+    family
+      ? [...Object.keys(family.variants), ...Object.keys(family.drivers)].map((key) => `${family.docs}#${key}`)
+      : [],
+  );
   if (family) {
     sections.push(...driverSections(family), ...variantSections(family));
     if (family.parts.length > 0) {
@@ -727,6 +726,7 @@ function sectionsFor(family: Family | undefined, pieces: readonly Piece[]): Docs
     if (piece.role === "deprecated" && !piece.docs?.endsWith(`#${kebab(piece.name)}`)) continue;
     if (family && family.parts.includes(piece.name)) continue;
     if (family && piece.name === family.primitive && piece.astro !== "not yet") continue;
+    if (piece.docs !== undefined && variantAnchors.has(piece.docs)) continue;
     sections.push({
       id: kebab(piece.name),
       title: piece.name,
@@ -815,20 +815,63 @@ const escapeCell = (text: string): string => text.replace(/\|/g, "\\|");
 const section = (heading: string, body: readonly string[], separator = "\n"): string | undefined =>
   body.length > 0 ? `## ${heading}\n\n${body.join(separator)}` : undefined;
 
-function importLineFor(piece: Piece, svelteExports: ReadonlySet<string>): string | undefined {
+export type KitExports = {
+  barrel: ReadonlyMap<string, string>;
+  subpaths: ReadonlyMap<string, ReadonlySet<string>>;
+  astroFile: (path: string) => boolean;
+};
+
+type KitImports = { svelte: string | null; astro: string | null; astroFile: string | null };
+
+const UI_DIR = /^(ui\/[^/]+)\//;
+
+function svelteImportFor(piece: Piece, kit: KitExports): string | null {
+  if (!isReal(piece.svelteFile)) return null;
+  if (kit.barrel.has(piece.name)) return `import { ${piece.name} } from "@hmziqrs/brand-svelte"`;
+  const dir = UI_DIR.exec(piece.svelteFile)?.[1];
+  if (dir !== undefined && kit.subpaths.get(dir)?.has(piece.name))
+    return `import { ${piece.name} } from "@hmziqrs/brand-svelte/${dir}"`;
+  const exported = [...kit.barrel].find(([, file]) => file === piece.svelteFile)?.[0];
+  return exported === undefined ? null : `import { ${exported} } from "@hmziqrs/brand-svelte"`;
+}
+
+function astroFileFor(piece: Piece, kit: KitExports): string | null {
+  const file = isReal(piece.astroFile)
+    ? piece.astroFile
+    : piece.astro !== "not yet" && isReal(piece.svelteFile)
+      ? piece.svelteFile.replace(/\.svelte$/, ".astro")
+      : undefined;
+  return file !== undefined && kit.astroFile(file) ? file : null;
+}
+
+function kitImportsFor(piece: Piece, kit: KitExports): KitImports {
+  const astroFile = astroFileFor(piece, kit);
+  return {
+    svelte: svelteImportFor(piece, kit),
+    astro: astroFile === null ? null : `import ${piece.name} from "@hmziqrs/brand-astro/${astroFile}"`,
+    astroFile,
+  };
+}
+
+function importLineFor(piece: Piece, kit: KitExports): string | undefined {
+  const { svelte, astro } = kitImportsFor(piece, kit);
   const parts: string[] = [];
-  if (isReal(piece.svelteFile) && svelteExports.has(piece.name))
-    parts.push(`svelte \`import { ${piece.name} } from "@hmziqrs/brand-svelte"\``);
-  const astro = astroPath(piece);
-  if (astro) parts.push(`astro \`import ${piece.name} from "@hmziqrs/brand-astro/${astro}"\``);
+  if (svelte !== null) parts.push(`svelte \`${svelte}\``);
+  if (astro !== null) parts.push(`astro \`${astro}\``);
+  else if (svelte !== null) parts.push("Svelte only");
   return parts.length > 0 ? `Import: ${parts.join(" · ")}` : undefined;
 }
 
-function astroPath(piece: Piece): string | undefined {
-  if (isReal(piece.astroFile)) return piece.astroFile;
-  if (piece.astro === "not yet") return undefined;
-  if (isReal(piece.svelteFile)) return piece.svelteFile.replace(/\.svelte$/, ".astro");
-  return undefined;
+export const NO_KIT_FILE_IMPORT = "Import: not yet (no kit file)";
+
+export function importLineForPage(page: DocsPage, kit: KitExports): string | undefined {
+  const primary = page.family ? byName.get(page.family.primitive) : page.pieces[0];
+  if (primary === undefined) return undefined;
+  return importLineFor(primary, kit) ?? NO_KIT_FILE_IMPORT;
+}
+
+export function importSegments(line: string): { code: boolean; text: string }[] {
+  return line.split("`").map((text, index) => ({ code: index % 2 === 1, text }));
 }
 
 function installMarkdown(): string {
@@ -864,25 +907,28 @@ function agentsMarkdown(): string {
   ].join("\n\n");
 }
 
+function brandGuideMarkdown(): string {
+  const topics = BRAND_GUIDE_TOPICS.map((topic) => {
+    const link = topic.link ? ` [${topic.link.text}](${topic.link.href})` : "";
+    return `- **${topic.title}.** ${topic.text}${link}`;
+  });
+  return `## Brand guide\n\n${topics.join("\n")}`;
+}
+
 function guideMarkdown(slug: string): string | undefined {
+  if (slug === "index") return brandGuideMarkdown();
   if (slug === "install") return installMarkdown();
   if (slug === "setup") return setupMarkdown();
   if (slug === "agents") return agentsMarkdown();
   return undefined;
 }
 
-export function pageMarkdown(
-  page: DocsPage,
-  props: PropsTable,
-  snippets: Snippets,
-  svelteExports: ReadonlySet<string>,
-): string {
+export function pageMarkdown(page: DocsPage, props: PropsTable, snippets: Snippets, kit: KitExports): string {
   const guide = page.kind === "guide" ? guideMarkdown(page.slug) : undefined;
   if (guide !== undefined) return `# ${page.title}\n\n${page.visual}\n\n${guide}\n`;
   const blocks: string[] = [`# ${page.title}`];
   if (page.visual) blocks.push(page.visual);
-  const primitive = page.family ? byName.get(page.family.primitive) : undefined;
-  const importLine = primitive ? importLineFor(primitive, svelteExports) : undefined;
+  const importLine = importLineForPage(page, kit);
   if (importLine) blocks.push(importLine);
 
   const drivers = page.sections.filter((item) => item.kind === "driver");
@@ -951,12 +997,10 @@ export function registryData(
   composes: Readonly<Record<string, readonly string[]>>,
   props: PropsTable,
   snippets: Snippets,
-  svelteExports: ReadonlySet<string>,
+  kit: KitExports,
 ): RegistryData {
   const pieces: RegistryPiece[] = PIECES.map((piece) => {
-    const svelte = isReal(piece.svelteFile);
-    const svelteImport = svelte && svelteExports.has(piece.name);
-    const astro = astroPath(piece);
+    const imports = kitImportsFor(piece, kit);
     return {
       name: piece.name,
       role: piece.role ?? null,
@@ -966,12 +1010,12 @@ export function registryData(
       docs: pieceAnchor(piece.name) ?? null,
       props: piece.props ?? null,
       svelte: {
-        import: svelteImport ? `import { ${piece.name} } from "@hmziqrs/brand-svelte"` : null,
-        file: svelte ? piece.svelteFile : null,
+        import: imports.svelte,
+        file: isReal(piece.svelteFile) ? piece.svelteFile : null,
       },
       astro: {
-        import: astro ? `import ${piece.name} from "@hmziqrs/brand-astro/${astro}"` : null,
-        file: astro ?? null,
+        import: imports.astro,
+        file: imports.astroFile,
       },
       composes: [...(composes[piece.name] ?? [])],
       replacedBy: piece.replacedBy ?? null,
@@ -987,7 +1031,8 @@ export function registryData(
       slug: page.slug,
       title: page.title,
       href: page.href,
-      md: pageMarkdown(page, props, snippets, svelteExports),
+      md: pageMarkdown(page, props, snippets, kit),
+      importLine: importLineForPage(page, kit) ?? null,
     })),
   };
 }

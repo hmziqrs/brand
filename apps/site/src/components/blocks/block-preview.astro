@@ -2,6 +2,8 @@
 import * as Kit from "@hmziqrs/brand-astro";
 import type { Entry } from "./catalog.ts";
 import { inertPreview } from "./inert-preview.ts";
+import BlockPreviewSvelte from "./block-preview-svelte.svelte";
+import TemplatePreview from "./template-preview.svelte";
 
 type Renderer = (props: Record<string, unknown>) => unknown;
 
@@ -11,15 +13,41 @@ interface Props {
 
 const { entry } = Astro.props;
 const Piece = (Kit as unknown as Record<string, Renderer | undefined>)[entry.name];
-const { props, slots } = inertPreview(entry.name, entry.fixture);
-const { default: body, ...named } = slots;
+const previews = [{ label: undefined, caption: "", fixture: entry.fixture }, ...entry.variants].map(({ label, caption, fixture }) => ({
+  label,
+  caption,
+  ...inertPreview(entry.name, fixture),
+}));
 ---
 
 {
-  Piece && entry.previewable && (
-    <Piece {...props}>
-      {body && <Fragment set:html={body} />}
-      {Object.entries(named).map(([slot, html]) => <Fragment slot={slot} set:html={html} />)}
-    </Piece>
+  entry.category === "templates" ? (
+    <TemplatePreview client:visible name={entry.name} />
+  ) : (
+    <div class="flex min-w-0 flex-col">
+      {previews.map(({ label, caption, props, slots }) => {
+        const { default: body, ...named } = slots;
+        return (
+          <>
+            {label && <p class="px-4 pt-3 text-sm text-muted-foreground">{caption}: {label}</p>}
+            {Piece && entry.astroPreviewable && (
+              <div data-kit="astro" class="min-w-0">
+                {entry.svelteImport && <p class="px-4 pt-3 text-sm text-muted-foreground">Astro</p>}
+                <Piece {...props}>
+                  {body && <Fragment set:html={body} />}
+                  {Object.entries(named).map(([slot, html]) => <Fragment slot={slot} set:html={html} />)}
+                </Piece>
+              </div>
+            )}
+            {entry.svelteImport && entry.sveltePreviewable && (
+              <div data-kit="svelte" class="min-w-0">
+                <p class="px-4 pt-3 text-sm text-muted-foreground">Svelte</p>
+                <BlockPreviewSvelte client:visible name={entry.name} props={props} slots={slots} />
+              </div>
+            )}
+          </>
+        );
+      })}
+    </div>
   )
 }

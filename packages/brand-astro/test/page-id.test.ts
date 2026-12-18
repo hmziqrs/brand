@@ -21,9 +21,12 @@ const ids = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((match) 
 const pieces: [string, Record<string, unknown>][] = [
   ["components/consent-banner.astro", {}],
   [
-    "components/line-tabs.astro",
+    "components/tab-strip.astro",
     {
-      tabs: [
+      variant: "line",
+      driver: "panel",
+      label: "Tabs",
+      items: [
         { value: "a", label: "A" },
         { value: "b", label: "B" },
       ],

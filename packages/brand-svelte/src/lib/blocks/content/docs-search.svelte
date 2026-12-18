@@ -203,7 +203,6 @@
 	data-slot="docs-search"
 	aria-haspopup="dialog"
 	aria-expanded={open}
-	aria-label={searchLabel}
 	onclick={openSearch}
 	class={cn("flex h-9 items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", className)}
 >

@@ -18,7 +18,7 @@
 	{/snippet}
 
 	<p>
-		Everything in this Storybook uses the real theme from <code>theme.css</code>. Use the
+		Everything in this kit uses the real theme from <code>theme.css</code>. Use the
 		sun/moon switch in the toolbar to see light and dark. <strong>Dark is the default</strong>
 		for every site.
 	</p>
@@ -74,7 +74,7 @@
 		<li><strong>Custom</strong>: the brand's own components (Logo, Marker, Rings, Tag, Icon tile, Notice, Code block, Brand icon), built only from the theme.</li>
 		<li><strong>Sites</strong>: a landing page for every hmziq site, and every other kind of page (about, providers, FAQ, changelog, blog, legal, 404, docs, a blog post, contact, a components catalog), built only from the theme and the real components.</li>
 		<li><strong>design</strong>: live views of the tokens (color, radius, shadow, spacing, type).</li>
-		<li><strong>ui</strong>: every shadcn component, each with its stories, rendered in the hmziq theme.</li>
+		<li><strong>ui</strong>: every shadcn component, each with its states, rendered in the hmziq theme.</li>
 	</ul>
 
 	<h2>Using the theme in a site</h2>

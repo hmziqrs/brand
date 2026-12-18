@@ -42,7 +42,7 @@ export function fallbacks(file: string, source: string, seen = new Set<number>()
 }
 
 const kitComponent = /(?:^|\/)packages\/brand-(?:astro\/src|svelte\/src\/lib)\//;
-const storyOrTest = /\.(?:stories|test|spec)\.[cm]?[jt]sx?$|\.(?:stories|test|spec)\.(?:astro|svelte)$/;
+const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$|\.(?:test|spec)\.(?:astro|svelte)$/;
 
 export function labels(file: string, source: string): Finding[] {
   const found: Finding[] = [];
@@ -57,7 +57,7 @@ export function labels(file: string, source: string): Finding[] {
   for (const list of classLists(blankComments(file, source))) {
     if (isLabel(list.text)) report(list.at, list.text);
   }
-  const inKit = kitComponent.test(file.replace(/\\/g, "/")) && !storyOrTest.test(file);
+  const inKit = kitComponent.test(file.replace(/\\/g, "/")) && !testFile.test(file);
   if (inKit) found.push(...fallbacks(file, source, seen));
   return found.sort((a, b) => (a.line ?? 0) - (b.line ?? 0));
 }

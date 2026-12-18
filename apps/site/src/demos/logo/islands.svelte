@@ -7,6 +7,8 @@
 	import IndexDemo from "./index.svelte";
 	import MarkDemo from "./mark.svelte";
 	import PixelNameDemo from "./pixel-name.svelte";
+	import PresetWallDemo from "./preset-wall.svelte";
+	import WordmarkDemo from "./wordmark.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
 		"dither-name": DitherNameDemo,
@@ -15,6 +17,8 @@
 		"index": IndexDemo,
 		"mark": MarkDemo,
 		"pixel-name": PixelNameDemo,
+		"preset-wall": PresetWallDemo,
+		"wordmark": WordmarkDemo,
 	};
 
 	let { demo }: { demo: string } = $props();

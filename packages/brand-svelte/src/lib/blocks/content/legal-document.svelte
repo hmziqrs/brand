@@ -62,8 +62,11 @@
 	</PageIntro>
 	{@render nav?.()}
 	<ReadingShell railAt="stack" class="pt-0 pb-0 lg:gap-x-16" style="--docs-top: calc(var(--nav-h,0px) + 2rem)">
-		{#snippet start()}
+		{#snippet end()}
 			<PostContents items={contents} variant="rail" numbered label={contentsLabel} />
+		{/snippet}
+		{#snippet mobileEnd()}
+			<PostContents items={contents} variant="inline" numbered label={contentsLabel} />
 		{/snippet}
 		<div class="flex min-w-0 flex-col gap-12">
 			{#if doc.lede}<SummaryBox label={summaryLabel}>{doc.lede}</SummaryBox>{/if}

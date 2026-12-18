@@ -16,11 +16,9 @@ export default defineConfig({
         warningFilter: (w) =>
           !(
             w.code === "a11y_no_noninteractive_tabindex" &&
-            [
-              "ui/message-scroller/message-scroller-viewport.svelte",
-              "components/code-block.svelte",
-              "styles/typeset.stories.svelte",
-            ].some((path) => (w.filename ?? "").endsWith(path))
+            ["ui/message-scroller/message-scroller-viewport.svelte", "components/code-block.svelte"].some((path) =>
+              (w.filename ?? "").endsWith(path),
+            )
           ),
         runes: ({ filename }) => (filename.split(/[/\\]/).includes("node_modules") ? undefined : true),
       },

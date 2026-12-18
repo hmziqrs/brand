@@ -5,7 +5,7 @@ import DataTable from "#brand/components/data-table.astro";
 import Tag from "#brand/components/tag.astro";
 import type { DocsPage } from "@hmziqrs/brand-roster/docs";
 import Preview from "./preview.astro";
-import { componentCopy, demoExists, propTables } from "./catalog.ts";
+import { componentCopy, demoExists, importParts, propTables } from "./catalog.ts";
 
 interface Props {
   page: DocsPage;
@@ -13,7 +13,16 @@ interface Props {
 
 const { page } = Astro.props;
 const tables = propTables(page).filter(({ rows }) => rows.length > 0);
+const imports = importParts(page);
 ---
+
+{
+  imports.length > 0 && (
+    <p class="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+      {imports.map((part) => (part.code ? <code dir="ltr" class="text-foreground">{part.text}</code> : part.text))}
+    </p>
+  )
+}
 
 {demoExists(page.slug, "index") && <Preview slug={page.slug} name="index" />}
 
@@ -26,17 +35,19 @@ const tables = propTables(page).filter(({ rows }) => rows.length > 0);
   ))
 }
 
-{
-  page.recipes.length > 0 && (
-    <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id="recipes" title={componentCopy.recipes} size="md" />
+<section class="flex min-w-0 flex-col gap-6">
+  <SectionHead as="h2" id="recipes" title={componentCopy.recipes} size="md" />
+  {
+    page.recipes.length > 0 ? (
       <DataTable
         columns={[componentCopy.need, componentCopy.compose]}
         rows={page.recipes.map((recipe) => [recipe.need, recipe.compose])}
       />
-    </section>
-  )
-}
+    ) : (
+      <Bullets items={[componentCopy.noRecipes]} />
+    )
+  }
+</section>
 
 {
   page.replaces.length > 0 && (
@@ -52,7 +63,7 @@ const tables = propTables(page).filter(({ rows }) => rows.length > 0);
 }
 
 {
-  tables.length > 0 && (
+  tables.length > 0 ? (
     <section class="flex min-w-0 flex-col gap-8">
       <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
       {tables.map(({ type, rows }) => (
@@ -89,17 +100,18 @@ const tables = propTables(page).filter(({ rows }) => rows.length > 0);
         </div>
       ))}
     </section>
-  )
-}
-
-{
-  page.invariants.length > 0 && (
-    <section class="flex min-w-0 flex-col gap-6">
-      <SectionHead as="h2" id="invariants" title={componentCopy.invariants} size="md" />
-      <Bullets items={[...page.invariants]} />
+  ) : (
+    <section class="flex min-w-0 flex-col gap-8">
+      <SectionHead as="h2" id="props" title={componentCopy.props} size="md" />
+      <Bullets items={[componentCopy.noProps]} />
     </section>
   )
 }
+
+<section class="flex min-w-0 flex-col gap-6">
+  <SectionHead as="h2" id="invariants" title={componentCopy.invariants} size="md" />
+  <Bullets items={page.invariants.length > 0 ? [...page.invariants] : [componentCopy.noInvariants]} />
+</section>
 
 {
   page.doNot.length > 0 && (

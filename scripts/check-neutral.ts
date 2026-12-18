@@ -81,9 +81,7 @@ function exempt(rel: string): boolean {
     rel === "packages/brand-core/src/credit.ts" ||
     neutral.includes(rel) ||
     rel.startsWith("packages/brand-svelte/src/lib/docs/") ||
-    /\.stories\./.test(name) ||
     /^stor(y|ies)/i.test(name) ||
-    /stories-data/i.test(name) ||
     /(^|\/)(test|tests|__tests__)\//.test(rel) ||
     /\.(test|spec)\./.test(name) ||
     rel === "packages/brand-core/src/shaders/textures.json"

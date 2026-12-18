@@ -7,6 +7,7 @@
 	import IndexDemo from "./index.svelte";
 	import LineArtDemo from "./line-art.svelte";
 	import MarkerDemo from "./marker.svelte";
+	import RingPresetsDemo from "./ring-presets.svelte";
 	import RingsDemo from "./rings.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
@@ -16,6 +17,7 @@
 		"index": IndexDemo,
 		"line-art": LineArtDemo,
 		"marker": MarkerDemo,
+		"ring-presets": RingPresetsDemo,
 		"rings": RingsDemo,
 	};
 

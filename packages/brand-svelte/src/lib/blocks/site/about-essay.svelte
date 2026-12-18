@@ -13,7 +13,7 @@
 	import { brandkit_kit_post_author_on } from "$paraglide/messages/brandkit_kit_post_author_on.js";
 	import PictureCard from "$brand/components/picture-card.svelte";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
-	import ExperienceRail from "$brand/components/experience-rail.svelte";
+	import Timeline from "$brand/components/timeline.svelte";
 	import type { AboutEssayData } from "./company-types.js";
 	import type { AboutEssayProps } from "@hmziqrs/brand-core/props";
 
@@ -98,7 +98,22 @@
 						{/each}
 					</div>
 				</article>
-				<ExperienceRail roles={w.roles} class="min-w-0 lg:ps-6" />
+				<div class="min-w-0 lg:ps-6">
+					<Timeline
+						items={w.roles}
+						variant="axis"
+						current={(role) => Boolean(role.now)}
+						class="grid gap-x-8 gap-y-12 overflow-hidden sm:grid-cols-2 xl:grid-cols-3"
+					>
+						{#snippet item(r)}
+			<p class="text-title leading-none font-medium text-foreground tabular-nums">{r.year}</p>
+			<p class={r.now ? "mt-3 text-sm text-brand-ink" : "mt-3 text-sm text-muted-foreground"}>{r.dates}</p>
+			<p class="mt-2 text-base font-medium text-foreground">{r.org}</p>
+			<p class="text-sm text-foreground/80">{r.role}</p>
+			<p class="mt-2 text-sm text-foreground/85">{r.line}</p>
+		{/snippet}
+					</Timeline>
+				</div>
 			</div>
 		</section>
 	</Container>

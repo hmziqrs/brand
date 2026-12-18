@@ -3,20 +3,16 @@
 	import type { Component } from "svelte";
 	import BadgeDemo from "./badge.svelte";
 	import IndexDemo from "./index.svelte";
-	import KindTagDemo from "./kind-tag.svelte";
 	import OutlineDemo from "./outline.svelte";
 	import SoftDemo from "./soft.svelte";
 	import SolidDemo from "./solid.svelte";
-	import TagDemo from "./tag.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
 		"badge": BadgeDemo,
 		"index": IndexDemo,
-		"kind-tag": KindTagDemo,
 		"outline": OutlineDemo,
 		"soft": SoftDemo,
 		"solid": SolidDemo,
-		"tag": TagDemo,
 	};
 
 	let { demo }: { demo: string } = $props();

@@ -42,11 +42,11 @@
 						? "@min-[60rem]:lg:grid-cols-[minmax(0,1fr)_12rem]"
 						: "grid-cols-[minmax(0,1fr)]"
 			: start && end
-				? "lg:grid-cols-[12rem_minmax(0,1fr)_12rem]"
+				? "lg:grid-cols-[12rem_minmax(0,1fr)] @min-[60rem]:lg:grid-cols-[12rem_minmax(0,1fr)_12rem]"
 				: start
 					? "lg:grid-cols-[12rem_minmax(0,1fr)]"
 					: end
-						? "lg:grid-cols-[minmax(0,1fr)_12rem]"
+						? "@min-[60rem]:lg:grid-cols-[minmax(0,1fr)_12rem]"
 						: "grid-cols-[minmax(0,1fr)]",
 	);
 	const startClass = $derived(railAt === "lg" ? "hidden min-w-0 lg:block" : "min-w-0");
@@ -85,7 +85,7 @@
 		<article data-pagefind-body data-slot="reading-shell-main" class={mainClass}>
 			{@render leading?.()}
 			{#if mobileEnd}
-				<details class="group mt-8 lg:hidden" data-pagefind-ignore>
+				<details class={cn("group mt-8", end ? "@min-[60rem]:lg:hidden" : "lg:hidden")} data-pagefind-ignore>
 					<summary class="flex cursor-pointer list-none items-center gap-2 rounded-control text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
 						{contentsLabel}
 						<ChevronDown class="lucide size-4 shrink-0 group-open:rotate-180" aria-hidden="true" />

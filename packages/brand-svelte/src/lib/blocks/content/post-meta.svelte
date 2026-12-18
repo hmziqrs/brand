@@ -40,7 +40,7 @@
 		<bdi><time datetime={date.iso}>{date.text}</time></bdi>
 		{#if reading}{` · `}<bdi>{reading}</bdi>{/if}
 		{#if updated}
-			{` · `}<bdi>{updatedLabel} <time datetime={updated.iso}>{updated.text}</time></bdi>
+			{` · `}<bdi class="whitespace-nowrap">{updatedLabel} <time datetime={updated.iso}>{updated.text}</time></bdi>
 		{/if}
 	</span>
 </p>

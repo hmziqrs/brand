@@ -82,6 +82,7 @@ const sections = grouped
 const shown = sections.filter((section) => section.rows.length > 0);
 const itemRows = grouped ? [] : await rowsOf(items ?? [], 0);
 const noMatchText = labels?.noMatch?.(filter) ?? brandkit_kit_docs_no_match({ query: filter });
+const flatEmpty = !grouped && filter !== "" && itemRows.length === 0;
 
 ---
 
@@ -128,23 +129,27 @@ const noMatchText = labels?.noMatch?.(filter) ?? brandkit_kit_docs_no_match({ qu
               after={hasAfter ? row.after : undefined}
             />
           ))}
+          {flatEmpty && <li class="text-sm text-muted-foreground">{noMatchText}</li>}
         </ul>
       </>
     ) : (
-      itemRows.map((row) => (
-        <RailItem
-          item={row.entry}
-          driver={driver}
-          current={current}
-          index={row.index}
-          numbered={numbered}
-          collapsible={true}
-          listId={row.listId}
-          labels={labels}
-          body={row.body}
-          after={hasAfter ? row.after : undefined}
-        />
-      ))
+      <>
+        {itemRows.map((row) => (
+          <RailItem
+            item={row.entry}
+            driver={driver}
+            current={current}
+            index={row.index}
+            numbered={numbered}
+            collapsible={true}
+            listId={row.listId}
+            labels={labels}
+            body={row.body}
+            after={hasAfter ? row.after : undefined}
+          />
+        ))}
+        {flatEmpty && <li class="text-sm text-muted-foreground">{noMatchText}</li>}
+      </>
     )
   }
   {grouped && marker && <span aria-hidden="true" data-rail-marker class={railMarker}></span>}

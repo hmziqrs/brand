@@ -9,6 +9,7 @@ import {
   docsPages,
   docsProblems,
   llmsFull,
+  type KitExports,
   llmsIndex,
   pageMarkdown,
   PIECES,
@@ -18,6 +19,8 @@ import {
   BRAND_GUIDE,
   TOOLS,
 } from "../docs.ts";
+
+const NO_KIT: KitExports = { barrel: new Map(), subpaths: new Map(), astroFile: () => false };
 
 const APPENDIX_A_PAGE_SLUGS = [
   "color",
@@ -103,7 +106,7 @@ describe("DOCS_GROUPS", () => {
     expect(guides).toEqual(["/docs/", "/docs/install/", "/docs/setup/", "/docs/agents/"]);
   });
 
-  test("every piece name is placed once across pages, blocks and internal lists", () => {
+  test("every piece name is placed once", () => {
     const placed = [
       ...DOCS_GROUPS.flatMap((group) => group.pages.flatMap((page) => [...page.pieces])),
       ...BLOCK_GROUPS.flatMap((block) => [...block.pieces]),
@@ -124,7 +127,7 @@ describe("DOCS_GROUPS", () => {
     expect(docsPage("setup")?.pieces.map((piece) => piece.name)).toEqual(
       SETUP.filter((name) => PIECES.some((piece) => piece.name === name)),
     );
-    expect(BRAND_GUIDE).toContain("BrandDocs");
+    expect(BRAND_GUIDE).toContain("Icons");
   });
 });
 
@@ -155,7 +158,7 @@ describe("pageMarkdown", () => {
       rail,
       { RailProps: [{ name: "items", type: "readonly RailItemData[]", optional: true }] },
       {},
-      new Set<string>(),
+      NO_KIT,
     );
     expect(markdown.startsWith("# Rail")).toBe(true);
     expect(markdown).toContain("## Props");
@@ -166,24 +169,24 @@ describe("pageMarkdown", () => {
   test("embeds demo snippets for the page verbatim", () => {
     const rail = docsPage("rail");
     if (!rail) throw new Error("rail page missing");
-    const markdown = pageMarkdown(
-      rail,
-      {},
-      { "rail/route": { svelte: "<Rail />", astro: "<Rail />" } },
-      new Set<string>(),
-    );
+    const markdown = pageMarkdown(rail, {}, { "rail/route": { svelte: "<Rail />", astro: "<Rail />" } }, NO_KIT);
     expect(markdown).toContain("### route\n\n```svelte\n<Rail />\n```\n\n```astro\n<Rail />\n```");
   });
 });
 
 describe("registry", () => {
-  const registry = registryData({}, {}, {}, new Set(["Rail"]));
+  const kit: KitExports = {
+    barrel: new Map([["Rail", "components/rail.svelte"]]),
+    subpaths: new Map([["ui/select", new Set(["Select"])]]),
+    astroFile: () => false,
+  };
+  const registry = registryData({}, {}, {}, kit);
   const piece = (name: string) => registry.pieces.find((item) => item.name === name);
 
-  test("emits a svelte import only for names the barrel exports", () => {
+  test("emits a svelte import only for names the barrel or a ui index exports", () => {
     expect(piece("Rail")?.svelte.import).toBe('import { Rail } from "@hmziqrs/brand-svelte"');
-    const unexported = registry.pieces.find((item) => item.name !== "Rail" && item.svelte.file !== null);
-    expect(unexported?.svelte.import).toBeNull();
+    expect(piece("Select")?.svelte.import).toBe('import { Select } from "@hmziqrs/brand-svelte/ui/select"');
+    expect(piece("Dialog")?.svelte.import).toBeNull();
   });
 
   test("every astro file it names exists in brand-astro", () => {
@@ -212,7 +215,7 @@ describe("llms", () => {
   });
 
   test("llmsFull with the default budget stays under 480000 characters", () => {
-    const pages = docsPages().map((page) => pageMarkdown(page, {}, {}, new Set<string>()));
+    const pages = docsPages().map((page) => pageMarkdown(page, {}, {}, NO_KIT));
     expect(llmsFull(pages).length).toBeLessThanOrEqual(480_000);
   });
 

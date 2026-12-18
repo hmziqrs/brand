@@ -2,7 +2,6 @@ import type { AboutPageData } from "../about-page.ts";
 import type { ChangeRelease, ChangeSpots } from "../changelog.ts";
 import type { ContactPageData } from "../contact-page.ts";
 import type {
-  ChangeKind,
   ChannelData,
   InstallCommand,
   InstallStep,
@@ -173,14 +172,6 @@ export type LegalSectionProps = {
   headingId?: string;
 };
 
-export type DocsNavProps = {
-  menu: DocsMenuGroup[];
-  current: string;
-  go: (key: string) => string;
-  query?: string;
-  labels?: Partial<DocsNavLabels>;
-};
-
 export type DocsNavLabels = {
   label: string;
   noMatch: (query: string) => string;
@@ -292,21 +283,6 @@ export type ReleaseNotesLabels = {
   showAll: (count: number) => string;
 };
 
-export type RailNavItem = TocItem & {
-  href?: string;
-  external?: boolean;
-  itemAttrs?: Record<string, string>;
-  linkAttrs?: Record<string, string>;
-};
-
-export type RailNavProps = {
-  items: readonly RailNavItem[];
-  current?: string;
-  numbered?: boolean;
-  kind?: "location" | "page";
-  "data-slot"?: string;
-};
-
 export type TimelineProps<T = unknown> = {
   items: readonly T[];
   variant?: "rail" | "stack" | "axis";
@@ -360,12 +336,6 @@ export type ReleaseFiltersLabels = {
   fold: string;
 };
 
-export type KindTagProps = {
-  kind: ChangeKind;
-  count?: number;
-  tone?: Tone;
-};
-
 export type ContactChannelsProps = {
   note?: string;
   variant?: "list" | "cards";
@@ -415,6 +385,7 @@ export type PostArticleProps = {
   tagHref?: (tag: string) => string;
   topicHref?: (topic: string) => string;
   contents?: "inline" | "float";
+  contentsSide?: "left" | "right";
   share?: boolean | Partial<Omit<ShareBarProps, "url" | "title">>;
   back?: Link;
   header?: { width?: "narrow" | "wide"; align?: "rail" | "start"; coverMode?: "frame" | "band" };

@@ -48,13 +48,12 @@ describe("labels: English fallbacks", () => {
     expect(fallbacks("a.ts", source)).toEqual([]);
   });
 
-  test("runs only on kit component source, not stories, tests or starters", () => {
+  test("runs only on kit component source, not tests or starters", () => {
     const source = 'const label = labels?.subject ?? "Subject";';
     expect(labels("/repo/packages/brand-svelte/src/lib/components/a.svelte", source).map((f) => f.snippet)).toEqual([
       '?? "Subject"',
     ]);
     expect(labels("/repo/packages/brand-astro/src/components/a.astro", source)).toHaveLength(1);
-    expect(labels("/repo/packages/brand-svelte/src/lib/components/a.stories.svelte", source)).toEqual([]);
     expect(labels("/repo/packages/brand-astro/src/components/a.test.ts", source)).toEqual([]);
     expect(labels("/repo/boilerplates/astro-app/src/pages/privacy.astro", source)).toEqual([]);
     expect(labels("/repo/packages/brand-core/src/donate/wallets.ts", source)).toEqual([]);

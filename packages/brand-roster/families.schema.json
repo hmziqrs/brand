@@ -100,6 +100,13 @@
             "type": "string"
           }
         },
+        "replacedBy": {
+          "description": "Each replaced name mapped to its replacement, written as the piece and driver it becomes (driver=<name> names one of the family's drivers).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
         "invariants": {
           "description": "Behaviour that must hold for every use of the family.",
           "type": "array",

@@ -64,6 +64,7 @@ export type TabStripItem = {
   label: string;
   href?: string;
   count?: number;
+  icon?: unknown;
 };
 
 export type TabStripLabels = Record<never, never>;

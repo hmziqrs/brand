@@ -61,7 +61,7 @@ export const tabStrip = {
 
 export const tabStripItem = {
   segmented:
-    "inline-flex h-full items-center justify-center rounded-control-inner px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-brand-ink aria-selected:bg-primary/10 aria-selected:text-brand-ink aria-[current=page]:bg-primary/10 aria-[current=page]:text-brand-ink dark:aria-pressed:bg-primary/20 dark:aria-selected:bg-primary/20 dark:aria-[current=page]:bg-primary/20",
+    "inline-flex h-full items-center justify-center rounded-control-inner px-3 [&>svg]:me-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-foreground aria-selected:bg-primary/10 aria-selected:text-foreground aria-[current=page]:bg-primary/10 aria-[current=page]:text-foreground dark:aria-pressed:bg-primary/20 dark:aria-pressed:text-brand-ink dark:aria-selected:bg-primary/20 dark:aria-selected:text-brand-ink dark:aria-[current=page]:bg-primary/20 dark:aria-[current=page]:text-brand-ink",
   line: "-mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent py-3 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:text-foreground aria-selected:border-primary aria-selected:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground",
 } as const;
 
@@ -80,8 +80,8 @@ export const copyRow = {
   },
   button: { card: "rounded-card-inner", control: "rounded-control-inner" },
   value: {
-    card: "min-w-0 flex-1 overflow-x-auto whitespace-nowrap",
-    control: "min-w-0 flex-1 overflow-x-auto py-1 whitespace-nowrap",
+    card: "min-w-0 flex-1 break-words",
+    control: "min-w-0 flex-1 break-words py-1",
   },
   url: "min-w-0 flex-1 truncate text-start font-mono text-sm",
 } as const;

@@ -1,6 +1,230 @@
 {
   "$comment": "Props each piece renders with in check:markup and check:visual. Keys are roster names from packages/brand-roster/pieces.json. Use `Name#variant` for another fixture of the same piece; the piece is looked up by the part before `#`. Both kits render the same props. `expect` lists strings that must appear verbatim in both kits' raw rendered HTML. `slots` holds HTML for the default slot (Svelte children) and named slots (Svelte snippets); `functions` holds JavaScript sources for function props. `visual: false` leaves a piece that renders only into <head> out of check:visual. Every piece with a shared props type needs an entry.",
   "fixtures": {
+    "CollectionToolbar": {
+      "props": {},
+      "slots": {
+        "count": "<span>12 results</span>"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "SortMenu": {
+      "props": {
+        "options": [
+          {
+            "value": "name",
+            "label": "Name"
+          },
+          {
+            "value": "updated",
+            "label": "Last updated"
+          }
+        ],
+        "value": "name",
+        "label": "Sort by"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "AppShell": {
+      "props": {
+        "nav": [
+          {
+            "label": "Workspace",
+            "items": [
+              {
+                "label": "Projects",
+                "href": "/projects/",
+                "current": true
+              },
+              {
+                "label": "Members",
+                "href": "/members/"
+              }
+            ]
+          }
+        ],
+        "currentPath": "/projects/",
+        "breadcrumbs": [
+          {
+            "label": "Workspace",
+            "href": "/"
+          },
+          {
+            "label": "Projects"
+          }
+        ]
+      },
+      "slots": {
+        "default": "<p>Project list goes here.</p>"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "WorkspaceSwitcher": {
+      "props": {
+        "workspaces": [
+          {
+            "id": "acme",
+            "name": "Acme",
+            "symbol": "A",
+            "href": "/acme/"
+          },
+          {
+            "id": "studio",
+            "name": "Studio",
+            "symbol": "S",
+            "href": "/studio/"
+          }
+        ],
+        "currentId": "acme",
+        "createHref": "/workspaces/new/"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "UserMenu": {
+      "props": {
+        "user": {
+          "name": "Ada Lovelace",
+          "email": "ada@example.com"
+        },
+        "items": [
+          {
+            "label": "Profile",
+            "href": "/profile/"
+          },
+          {
+            "label": "Billing",
+            "href": "/billing/"
+          }
+        ]
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "FormActions": {
+      "props": {
+        "dirty": true,
+        "submitLabel": "Save changes"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "SettingsSection": {
+      "props": {
+        "title": "Profile",
+        "description": "How your name appears to other people."
+      },
+      "slots": {
+        "default": "<p>Settings fields go here.</p>"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "AuthLayout": {
+      "props": {
+        "title": "Sign in",
+        "description": "Welcome back."
+      },
+      "slots": {
+        "brand": "<span>Brand</span>",
+        "default": "<p>Form goes here.</p>"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "SignInForm": {
+      "props": {
+        "links": {
+          "signIn": "/sign-in/",
+          "signUp": "/sign-up/",
+          "forgotPassword": "/forgot-password/",
+          "privacy": "/privacy/",
+          "terms": "/terms/"
+        }
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "SignUpForm": {
+      "props": {
+        "links": {
+          "signIn": "/sign-in/",
+          "signUp": "/sign-up/",
+          "forgotPassword": "/forgot-password/",
+          "privacy": "/privacy/",
+          "terms": "/terms/"
+        }
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "ForgotPasswordForm": {
+      "props": {
+        "links": {
+          "signIn": "/sign-in/",
+          "signUp": "/sign-up/",
+          "forgotPassword": "/forgot-password/",
+          "privacy": "/privacy/",
+          "terms": "/terms/"
+        },
+        "sentTo": "ada@example.com"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "ResetPasswordForm": {
+      "props": {
+        "links": {
+          "signIn": "/sign-in/",
+          "signUp": "/sign-up/",
+          "forgotPassword": "/forgot-password/",
+          "privacy": "/privacy/",
+          "terms": "/terms/"
+        }
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "VerifyEmail": {
+      "props": {
+        "email": "ada@example.com"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "ProviderButtons": {
+      "props": {
+        "providers": [
+          {
+            "id": "github",
+            "label": "GitHub"
+          },
+          {
+            "id": "google",
+            "label": "Google"
+          }
+        ]
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "DetailList": {
+      "props": {
+        "items": [
+          {
+            "label": "Plan",
+            "value": "Team"
+          },
+          {
+            "label": "Seats",
+            "value": "12"
+          }
+        ]
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "DetailSection": {
+      "props": {
+        "title": "Details"
+      },
+      "slots": {
+        "default": "<p>Plan and seats.</p>"
+      },
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "SystemOverview": {
+      "props": {},
+      "skip": "Svelte-only template; it has no Astro twin to compare"
+    },
     "Wordmark": {
       "props": {
         "name": "Brand"
@@ -253,17 +477,6 @@
       },
       "expect": ["dir=\"ltr\"", "example.com/docs/install", "rounded-card"]
     },
-    "CommandBar": {
-      "props": {
-        "command": "bun add @hmziqrs/brand-core",
-        "copy": true
-      }
-    },
-    "CommandBox": {
-      "props": {
-        "command": "bun run check"
-      }
-    },
     "TerminalWindow": {
       "props": {
         "title": "Terminal"
@@ -277,22 +490,6 @@
         "line": ["cmd", "bun run check"]
       }
     },
-    "Segmented": {
-      "props": {
-        "label": "Billing period",
-        "options": [
-          {
-            "value": "month",
-            "label": "Monthly"
-          },
-          {
-            "value": "year",
-            "label": "Yearly"
-          }
-        ],
-        "value": "month"
-      }
-    },
     "Question": {
       "props": {
         "question": "Is it free?",
@@ -303,25 +500,6 @@
     },
     "Questions": {
       "props": {}
-    },
-    "Toc": {
-      "props": {
-        "items": [
-          {
-            "id": "overview",
-            "label": "Overview"
-          },
-          {
-            "id": "setup",
-            "label": "Setup"
-          },
-          {
-            "id": "usage",
-            "label": "Usage"
-          }
-        ],
-        "current": "setup"
-      }
     },
     "DataTable": {
       "props": {
@@ -659,11 +837,6 @@
         "items": ["Free to start.", "No card needed."]
       }
     },
-    "LinkBar": {
-      "props": {
-        "url": "https://example.com/docs/install"
-      }
-    },
     "SummaryBox": {
       "props": {
         "label": "The short version"
@@ -730,10 +903,34 @@
         "value": "Design"
       }
     },
-    "EmptyNote": {
-      "props": {},
+    "EmptyState": {
+      "props": {
+        "size": "inline",
+        "title": "No results yet."
+      },
+      "slots": {}
+    },
+    "EmptyState#block": {
+      "props": {
+        "size": "block",
+        "title": "No results yet.",
+        "lede": "Try a different filter."
+      },
+      "slots": {}
+    },
+    "Skeleton": {
+      "props": {
+        "class": "h-4 w-40"
+      },
+      "slots": {}
+    },
+    "EmptyState#block-actions": {
+      "props": {
+        "size": "block",
+        "title": "No results yet."
+      },
       "slots": {
-        "default": "No results yet."
+        "actions": "<a href=\"/\">Back home</a>"
       }
     },
     "StatusPanel": {
@@ -1052,6 +1249,59 @@
         "lede": "Posts about building and using the kit."
       }
     },
+    "PostArticle#right": {
+      "props": {
+        "post": {
+          "title": "Shipping the Svelte kit",
+          "summary": "What changed when the kit moved to Svelte 5.",
+          "date": "2026-06-02",
+          "readingTime": "6 min read",
+          "minutes": 6,
+          "topic": "Engineering",
+          "tags": ["svelte", "kit"]
+        },
+        "url": "https://example.com/blog/svelte-kit",
+        "intro": "The kit now runs on Svelte 5 and keeps the same pieces.",
+        "tldr": "Svelte 5 is in. The pieces did not change.",
+        "sections": [
+          {
+            "id": "what-changed",
+            "title": "What changed",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "Runes replace the old store helpers."
+              },
+              {
+                "kind": "list",
+                "items": ["Props use $props.", "State uses $state."]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "title": "What is next",
+            "blocks": [
+              {
+                "kind": "p",
+                "text": "The next step is the Astro port of the shared pieces."
+              }
+            ]
+          }
+        ],
+        "share": true,
+        "back": {
+          "label": "All posts",
+          "href": "/blog"
+        },
+        "newsletter": false,
+        "contentsSide": "right"
+      },
+      "slots": {
+        "aside": "<p>Consumer aside</p>"
+      },
+      "expect": ["data-slot=\"reading-shell-end\"", "data-slot=\"toc\"", "data-post-aside"]
+    },
     "PostArticle": {
       "props": {
         "post": {
@@ -1203,12 +1453,6 @@
             ["Fixed", ["Login loop on Safari"]]
           ]
         }
-      }
-    },
-    "KindTag": {
-      "props": {
-        "kind": "Added",
-        "count": 3
       }
     },
     "ReleaseNotes": {
@@ -1852,10 +2096,10 @@
         "size": "lg",
         "more": "Read the post",
         "image": {
-          "src": "/images/example.png",
+          "src": "/covers/example.svg",
           "alt": "A lattice of oxide dots",
-          "width": 1600,
-          "height": 1000
+          "width": 1200,
+          "height": 675
         }
       }
     },
@@ -2154,19 +2398,6 @@
         ]
       }
     },
-    "LineTabs": {
-      "props": {
-        "label": "Project sections",
-        "value": "overview"
-      },
-      "functions": {
-        "tabs": "lineTabs"
-      },
-      "slots": {
-        "overview": "<p>Shipping notes for this release.</p>",
-        "activity": "<p>Two people reviewed the draft today.</p>"
-      }
-    },
     "TabStrip#segmented-pressed": {
       "props": {
         "variant": "segmented",
@@ -2267,8 +2498,9 @@
         "accent": "calm"
       }
     },
-    "MaterialFooter": {
+    "SiteFooter#material": {
       "props": {
+        "backdrop": "material",
         "site": "acme",
         "maker": "by Acme Labs",
         "tagline": "Small, plain tools for people who build things.",
@@ -2313,10 +2545,12 @@
         },
         "status": "All systems normal",
         "aside": "Built with care"
-      }
+      },
+      "expect": ["data-backdrop=\"material\""]
     },
-    "DotFooter": {
+    "SiteFooter#dot": {
       "props": {
+        "backdrop": "dot",
         "site": "acme",
         "maker": "by Acme Labs",
         "tagline": "Small, plain tools for people who build things.",
@@ -2355,10 +2589,12 @@
             "href": "https://github.com/example"
           }
         ]
-      }
+      },
+      "expect": ["data-backdrop=\"dot\""]
     },
-    "GlyphFooter": {
+    "SiteFooter#glyph": {
       "props": {
+        "backdrop": "glyph",
         "site": "acme",
         "maker": "by Acme Labs",
         "tagline": "Small, plain tools for people who build things.",
@@ -2396,10 +2632,12 @@
             "href": "https://github.com/example"
           }
         ]
-      }
+      },
+      "expect": ["data-backdrop=\"glyph\""]
     },
-    "HeatFooter": {
+    "SiteFooter#heat": {
       "props": {
+        "backdrop": "heat",
         "site": "acme",
         "maker": "by Acme Labs",
         "tagline": "Small, plain tools for people who build things.",
@@ -2443,10 +2681,12 @@
           }
         ],
         "aside": "Made in one place"
-      }
+      },
+      "expect": ["data-backdrop=\"heat\""]
     },
-    "VoxelFooter": {
+    "SiteFooter#voxel": {
       "props": {
+        "backdrop": "voxel",
         "site": "acme",
         "maker": "by Acme Labs",
         "tagline": "Small, plain tools for people who build things.",
@@ -2490,10 +2730,12 @@
           }
         },
         "command": "npm create acme"
-      }
+      },
+      "expect": ["data-backdrop=\"voxel\""]
     },
-    "HatchFooter": {
+    "SiteFooter#hatch": {
       "props": {
+        "backdrop": "hatch",
         "site": "acme",
         "maker": "by Acme Labs",
         "tagline": "Small, plain tools for people who build things.",
@@ -2535,49 +2777,8 @@
             "href": "https://github.com/example"
           }
         ]
-      }
-    },
-    "CalmFooter": {
-      "props": {
-        "wordmark": "Brand",
-        "lede": "Plain tools that stay useful for years.",
-        "columns": [
-          {
-            "title": "Product",
-            "links": [
-              {
-                "label": "Features",
-                "href": "/features"
-              },
-              {
-                "label": "Pricing",
-                "href": "/pricing"
-              }
-            ]
-          },
-          {
-            "title": "Company",
-            "links": [
-              {
-                "label": "About",
-                "href": "/about"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "CalmFooter#legacy-socials": {
-      "props": {
-        "wordmark": "Brand",
-        "socials": [
-          {
-            "label": "GitHub",
-            "href": "https://github.com/example"
-          }
-        ]
       },
-      "expect": ["data-variant=\"calm\"", "href=\"https://github.com/example\""]
+      "expect": ["data-backdrop=\"hatch\""]
     },
     "StepsSection": {
       "props": {
@@ -2869,32 +3070,6 @@
             }
           }
         }
-      }
-    },
-    "DocsNav": {
-      "props": {
-        "current": "install",
-        "query": "",
-        "menu": [
-          {
-            "group": null,
-            "pages": [
-              {
-                "title": "Changelog",
-                "href": "https://example.com/changelog"
-              }
-            ]
-          },
-          {
-            "group": "Guides",
-            "pages": [
-              {
-                "title": "Discussions",
-                "href": "https://example.com/discussions"
-              }
-            ]
-          }
-        ]
       }
     },
     "DocsBlocks": {
@@ -3291,28 +3466,6 @@
         "label": "Turn the book over"
       }
     },
-    "ExperienceRail": {
-      "props": {
-        "roles": [
-          {
-            "org": "Acme",
-            "role": "Engineer",
-            "dates": "2020 to 2023",
-            "year": "2020",
-            "line": "Built the design system.",
-            "now": false
-          },
-          {
-            "org": "Brand",
-            "role": "Lead",
-            "dates": "2024 to now",
-            "year": "2024",
-            "line": "Runs the kit.",
-            "now": true
-          }
-        ]
-      }
-    },
     "LegalPage": {
       "props": {
         "docs": [
@@ -3469,10 +3622,10 @@
     "ThemedImage": {
       "props": {
         "image": {
-          "src": "/images/example.png",
+          "src": "/covers/example.svg",
           "alt": "A sketch of the product",
-          "width": 640,
-          "height": 400
+          "width": 1200,
+          "height": 675
         }
       }
     },
@@ -3483,6 +3636,7 @@
       }
     },
     "LegalDocument": {
+      "expect": ["data-slot=\"reading-shell-end\"", "data-slot=\"toc\""],
       "props": {
         "doc": {
           "id": "privacy",
@@ -3521,12 +3675,6 @@
           "mode": "json",
           "note": "One email a month. Unsubscribe at any time."
         }
-      }
-    },
-    "SocialIcon": {
-      "props": {
-        "platform": "github",
-        "label": "GitHub"
       }
     },
     "ThemeInit": {
@@ -3627,27 +3775,6 @@
         "basePath": "/"
       },
       "slots": {}
-    },
-    "RailNav": {
-      "props": {
-        "items": [
-          {
-            "id": "install",
-            "label": "Install"
-          },
-          {
-            "id": "quick-start",
-            "label": "Quick start"
-          },
-          {
-            "id": "queries",
-            "label": "Queries",
-            "depth": 3
-          }
-        ],
-        "current": "quick-start",
-        "numbered": true
-      }
     },
     "Rail": {
       "props": {
@@ -3775,6 +3902,21 @@
                 "href": "/docs/intro/"
               }
             ]
+          }
+        ]
+      },
+      "expect": ["zzz"]
+    },
+    "Rail#flat-no-match": {
+      "props": {
+        "driver": "route",
+        "label": "Docs",
+        "filter": "zzz",
+        "items": [
+          {
+            "id": "docs/intro",
+            "label": "Intro",
+            "href": "/docs/intro/"
           }
         ]
       },
@@ -4107,7 +4249,43 @@
       }
     },
     "DocsLayout": {
-      "skip": "Svelte twin composes FirebaseAnalytics, whose $app/navigation import the markup renderer cannot resolve, so there is no Svelte render to compare"
+      "skip": "Svelte twin composes FirebaseAnalytics, whose $app/navigation import the markup renderer cannot resolve, so there is no Svelte render to compare; the Astro render is still checked for expect",
+      "props": {
+        "site": {
+          "product": "Brand",
+          "base": "/docs/",
+          "github": "https://github.com/example/brand",
+          "contentDir": "docs",
+          "locale": "en",
+          "locales": ["en"],
+          "start": "intro",
+          "order": ["intro"],
+          "menu": [{ "group": null, "pages": [{ "title": "Intro", "slug": "intro" }] }],
+          "pages": {
+            "intro": {
+              "slug": "intro",
+              "translationKey": "intro",
+              "locale": "en",
+              "title": "Intro",
+              "lede": "Start here",
+              "groupPath": []
+            }
+          }
+        },
+        "page": {
+          "slug": "intro",
+          "translationKey": "intro",
+          "locale": "en",
+          "title": "Intro",
+          "lede": "Start here",
+          "groupPath": []
+        },
+        "toc": [
+          { "id": "install", "label": "Install" },
+          { "id": "configure", "label": "Configure" }
+        ]
+      },
+      "expect": ["data-slot=\"toc\""]
     },
     "ReadingShell": {
       "slots": {

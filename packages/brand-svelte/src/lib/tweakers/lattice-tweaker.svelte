@@ -6,7 +6,7 @@
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Rings from "$brand/components/rings.svelte";
 	import Scene from "$brand/components/scene.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import Hero from "$brand/blocks/site/hero.svelte";
 	import HeroNote from "$brand/blocks/site/hero-note.svelte";
 	import { Button } from "$brand/ui/button/index.js";
@@ -107,18 +107,18 @@
 {#snippet preview()}
 	<div class="flex flex-col gap-4">
 		<div class="flex flex-wrap items-center gap-3">
-			<Segmented
+			<TabStrip variant="segmented" driver="pressed"
 				label="Show"
-				options={[
+				items={[
 					{ value: "lattice", label: "Just the lattice" },
 					{ value: "hero", label: "In the hero" },
 				]}
 				value={view}
 				onvaluechange={(v) => (view = v as "lattice" | "hero")}
 			/>
-			<Segmented
+			<TabStrip variant="segmented" driver="pressed"
 				label="Mode"
-				options={[
+				items={[
 					{ value: "dark", label: "Dark" },
 					{ value: "light", label: "Light" },
 				]}
@@ -171,9 +171,9 @@
 {/snippet}
 
 {#snippet movementGroup()}
-	<Segmented
+	<TabStrip variant="segmented" driver="pressed"
 		label="Movement"
-		options={[
+		items={[
 			{ value: "turns", label: "Turns" },
 			{ value: "still", label: "Still" },
 		]}

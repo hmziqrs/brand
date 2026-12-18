@@ -1,14 +1,16 @@
-import { rosterStories } from "../packages/brand-svelte/.storybook/story-index.ts";
+import { BLOCK_GROUPS } from "../packages/brand-roster/docs.ts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { twinMessageProblems } from "./parity-messages.ts";
-import { basename, dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isNonEmpty, isRecord, loadRoster, NOT_YET, type Piece } from "./parity-roster.ts";
 import { checkRootSurface } from "./parity-roots.ts";
 import { blankTemplateLiterals, stripBlockComments } from "./registry-lib.ts";
 
 type Kits = {
-  svelteStories: Set<string>;
+  demos: Set<string>;
+  demoFolders: Set<string>;
+  blockSlugs: Set<string>;
   astroGallery: Set<string>;
   svelteRegistry: Set<string>;
   astroRegistry: Set<string>;
@@ -82,35 +84,25 @@ function checkProps(piece: Piece, propsSource: string): void {
   checkTwinProps(piece, piece.props);
 }
 
-function checkPattern(piece: Piece, roster: readonly Piece[], isStory: boolean): void {
+function checkPattern(piece: Piece): void {
   if (piece.pattern !== true) return;
-  if (!isStory) {
-    problems.push(`${piece.name}: marked pattern but svelteFile is not a story`);
-    return;
-  }
-  const base = basename(piece.svelteFile, ".stories.svelte");
-  const component = join(dirname(piece.svelteFile), `${base}.svelte`);
-  if (
-    existsSync(at(join("packages/brand-svelte/src/lib", component))) &&
-    !roster.some((o) => o !== piece && o.svelteFile === component)
-  ) {
-    problems.push(`${piece.name}: marked pattern but ${base}.svelte exists next to its story`);
-  }
+  if (piece.svelteFile !== NOT_YET)
+    problems.push(
+      `${piece.name}: marked pattern but svelteFile is set; its docs demo is the implementation, so use "not yet"`,
+    );
 }
 
 function checkSvelteKit(piece: Piece, kits: Kits): void {
   if (piece.pending === "svelte") return;
   if (!existsSync(at(join("packages/brand-svelte/src/lib", piece.svelteFile))))
     problems.push(`${piece.name}: missing from the Svelte kit (${piece.svelteFile})`);
-  if (piece.svelte !== null && piece.svelte !== NOT_YET && !kits.svelteStories.has(piece.svelte))
-    problems.push(`${piece.name}: no Svelte story ${piece.svelte}`);
   if (piece.svelteItem !== NOT_YET && !kits.svelteRegistry.has(piece.svelteItem))
     problems.push(`${piece.name}: no Svelte registry item ${piece.svelteItem}`);
 }
 
 function checkAstroFile(piece: Piece): void {
   const astroFile = piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro");
-  if (astroFile === NOT_YET || astroFile.endsWith(".stories.astro")) return;
+  if (astroFile === NOT_YET) return;
   if (!existsSync(at(join("packages/brand-astro/src", astroFile))))
     problems.push(`${piece.name}: missing from the Astro kit (${astroFile})`);
 }
@@ -131,7 +123,7 @@ const isAppBlock = (piece: Piece): boolean =>
 const hasReason = (piece: Piece): boolean => piece.pending !== undefined || piece.decision !== undefined;
 const hasBothReasons = (piece: Piece): boolean => piece.pending !== undefined && piece.decision !== undefined;
 
-function checkPieceRules(piece: Piece, isStory: boolean): void {
+function checkPieceRules(piece: Piece): void {
   const svNo = piece.svelteItem === NOT_YET;
   const asNo = piece.astroItem === NOT_YET;
   if (isAppBlock(piece) && !asNo)
@@ -139,26 +131,54 @@ function checkPieceRules(piece: Piece, isStory: boolean): void {
   if (svNo !== asNo && !hasReason(piece))
     problems.push(`${piece.name}: in one kit only; add "pending" (port owed) or "decision" (on purpose)`);
   if (hasBothReasons(piece)) problems.push(`${piece.name}: has both "pending" and "decision"; pick one`);
-  checkStoryRules(piece, isStory, svNo && asNo);
 }
 
-function checkStoryRules(piece: Piece, isStory: boolean, neither: boolean): void {
-  if (!isStory) return;
-  if (neither && piece.pattern !== true)
-    problems.push(`${piece.name}: svelteFile is a story; point it at the component or mark "pattern": true`);
-  if (piece.svelteItem !== NOT_YET)
-    problems.push(
-      `${piece.name}: svelteFile points at a story but the piece ships as ${piece.svelteItem}; point it at the component`,
-    );
+const DOCS_PAGE = /^\/docs\/(?:[a-z0-9-]+\/)*([a-z0-9-]+)\/$/;
+const BLOCK_PAGE = /^\/blocks\/([a-z0-9-]+)\/$/;
+
+function checkDemos(piece: Piece, demo: { slug: string; name: string }, kits: Kits): void {
+  const svelte = `${demo.slug}/${demo.name}.svelte`;
+  const astro = `${demo.slug}/${demo.name}.astro`;
+  if (!kits.demoFolders.has(demo.slug)) {
+    problems.push(`${piece.name}: docs "${piece.docs}" has no demo folder apps/site/src/demos/${demo.slug}/`);
+    return;
+  }
+  if (piece.role === "deprecated") {
+    if (!kits.demos.has(svelte) && !kits.demos.has(astro))
+      problems.push(`${piece.name}: deprecated docs "${piece.docs}" points at no existing section`);
+    return;
+  }
+  if (!kits.demos.has(svelte))
+    problems.push(`${piece.name}: docs "${piece.docs}" has no Svelte demo apps/site/src/demos/${svelte}`);
+  if (piece.astroItem !== NOT_YET && !kits.demos.has(astro))
+    problems.push(`${piece.name}: docs "${piece.docs}" has no Astro demo apps/site/src/demos/${astro}`);
+}
+
+function checkMissingDocs(piece: Piece): void {
+  if (piece.role !== "internal") problems.push(`${piece.name}: role ${piece.role} needs a "docs" anchor`);
+}
+
+function checkBlockAnchor(piece: Piece, slug: string, kits: Kits): void {
+  if (!kits.blockSlugs.has(slug)) problems.push(`${piece.name}: docs "${piece.docs}" names no block in BLOCK_GROUPS`);
+}
+
+function checkDocsAnchor(piece: Piece, kits: Kits): void {
+  if (piece.docs === undefined) return checkMissingDocs(piece);
+  const [path = "", section] = piece.docs.split("#");
+  const block = BLOCK_PAGE.exec(path)?.[1];
+  const slug = DOCS_PAGE.exec(path)?.[1];
+  if (block !== undefined) checkBlockAnchor(piece, block, kits);
+  else if (slug !== undefined) checkDemos(piece, { slug, name: section ?? "index" }, kits);
+  else problems.push(`${piece.name}: docs "${piece.docs}" is neither a /docs/ page nor a /blocks/ block`);
 }
 
 function checkPiece(piece: Piece, roster: readonly Piece[], kits: Kits): void {
   checkRootSurface(piece, root, problems);
   problems.push(...twinMessageProblems(piece, root, NOT_YET, roster));
-  const isStory = piece.svelteFile.endsWith(".stories.svelte");
-  checkPieceRules(piece, isStory);
-  checkPattern(piece, roster, isStory);
+  checkPieceRules(piece);
+  checkPattern(piece);
   checkProps(piece, kits.propsSource);
+  checkDocsAnchor(piece, kits);
   if (piece.svelteFile === NOT_YET && piece.pending !== "svelte") return;
   checkSvelteKit(piece, kits);
   checkAstroKit(piece, kits);
@@ -226,8 +246,12 @@ const propsFiles = [
         .map((f) => join(propsDir, f))
     : []),
 ];
+const demosDir = at("apps/site/src/demos");
+const demoFiles = [...walk(demosDir)].map((file) => relative(demosDir, file));
 const kits: Kits = {
-  svelteStories: await rosterStories(walk(at("packages/brand-svelte/src/lib")), problems),
+  demos: new Set(demoFiles),
+  demoFolders: new Set(demoFiles.map((file) => dirname(file))),
+  blockSlugs: new Set(BLOCK_GROUPS.map((group) => group.slug)),
   astroGallery: collectAstroAnchors(),
   svelteRegistry: collectRegistry("packages/brand-svelte/registry.json"),
   astroRegistry: collectRegistry("packages/brand-astro/registry.json"),
@@ -240,11 +264,6 @@ for (const piece of roster) {
   seen.add(piece.name);
   checkPiece(piece, roster, kits);
 }
-const rosterTitles = new Set(
-  roster.flatMap((p) => (p.svelte !== null && p.svelte !== NOT_YET ? [p.svelte.split("--")[0]] : [])),
-);
-for (const id of kits.svelteStories)
-  if (!rosterTitles.has(id.split("--")[0])) problems.push(`Svelte story ${id} is not in the roster`);
 const rosterAnchors = new Set(roster.filter((p) => p.astro !== NOT_YET).map((p) => p.astro.replace(/^piece-/, "")));
 for (const anchor of kits.astroGallery)
   if (!rosterAnchors.has(anchor)) problems.push(`Astro gallery anchor ${anchor} is not in the roster`);
@@ -262,7 +281,7 @@ const pending = {
   astro: roster.filter((p) => p.pending === "astro").length,
 };
 console.log(
-  `Every piece is in step: ${roster.length} pieces (${[...byGroup].map(([g, n]) => `${n} ${g}`).join(", ")}), ${kits.svelteStories.size} Svelte stories.`,
+  `Every piece is in step: ${roster.length} pieces (${[...byGroup].map(([g, n]) => `${n} ${g}`).join(", ")}), ${roster.filter((p) => p.docs !== undefined).length} docs anchors.`,
 );
 if (pending.svelte > 0 || pending.astro > 0)
   console.log(

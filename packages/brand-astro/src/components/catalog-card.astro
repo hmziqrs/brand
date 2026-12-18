@@ -18,7 +18,6 @@ const { item, picked = false, onpick: _onpick, class: className, ...rest } = Ast
   data-slot="catalog-card"
   data-value={item.id}
   aria-pressed={picked ? "true" : "false"}
-  aria-label={item.label}
   class={cn(
     "group flex min-h-[13.5rem] min-w-0 flex-col gap-6 rounded-card p-6 text-start ring-1 ring-foreground/10 transition-shadow duration-200 outline-none hover:ring-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:not-focus-visible:ring-2 aria-pressed:not-focus-visible:ring-primary motion-reduce:transition-none",
     className,

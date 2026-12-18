@@ -29,6 +29,7 @@ export type Install = { kit: "Svelte" | "Astro"; command: string };
 
 export type Entry = {
   name: string;
+  category: string;
   slug: string | undefined;
   href: string | undefined;
   visual: string;
@@ -38,7 +39,12 @@ export type Entry = {
   installs: readonly Install[];
   fixture: Fixture | undefined;
   previewable: boolean;
+  astroPreviewable: boolean;
+  sveltePreviewable: boolean;
+  variants: readonly Variant[];
 };
+
+export type Variant = { label: string; caption: string; fixture: Fixture };
 
 export type Category = { slug: string; title: string; entries: readonly Entry[] };
 
@@ -46,9 +52,23 @@ const fixtures = fixtureFile.fixtures as Record<string, Fixture>;
 const pieceByName = new Map(pieceFile.pieces.map((piece) => [piece.name, piece] as const));
 const registryByName = new Map(registryFile.pieces.map((piece) => [piece.name, piece] as const));
 
+const VARIANT_PREVIEWS: Record<string, { caption: string; labels: readonly string[] }> = {
+  SiteFooter: { caption: "Backdrop", labels: ["material", "dot", "glyph", "heat", "voxel", "hatch"] },
+  PostArticle: { caption: "Contents side", labels: ["right"] },
+};
+
 export { kebab };
 
 const itemOrUndefined = (item: string): string | undefined => (item === NOT_YET ? undefined : item);
+
+function variantsOf(name: string): Variant[] {
+  const preview = VARIANT_PREVIEWS[name];
+  return (preview?.labels ?? []).map((label) => {
+    const variant = fixtures[`${name}#${label}`];
+    if (!variant) throw new Error(`Preview variant ${name}#${label} is missing from markup-fixtures.json.`);
+    return { label, caption: preview?.caption ?? "", fixture: variant };
+  });
+}
 
 function rosterEntry(category: string, name: string): Entry {
   const piece = pieceByName.get(name);
@@ -58,12 +78,9 @@ function rosterEntry(category: string, name: string): Entry {
   const astroItem = itemOrUndefined(piece.astroItem);
   const slug = svelteItem ?? kebab(name);
   const fixture = fixtures[name];
-  const previewable =
-    fixture !== undefined &&
-    fixture.skip === undefined &&
-    fixture.wrap === undefined &&
-    fixture.functions === undefined &&
-    registry.astro.import !== null;
+  const astroPreviewable = fixture !== undefined && fixture.wrap === undefined && fixture.functions === undefined;
+  const sveltePreviewable = astroPreviewable && (fixture?.skip === undefined || registry.astro.import === null);
+  const variants = variantsOf(name);
   const installs: Install[] = [];
   if (svelteItem)
     installs.push({
@@ -74,6 +91,7 @@ function rosterEntry(category: string, name: string): Entry {
     installs.push({ kit: "Astro", command: `bunx shadcn@latest add ${REGISTRY_BASE}/r/astro/${astroItem}.json` });
   return {
     name,
+    category,
     slug,
     href: `/blocks/${category}/${slug}/`,
     visual: piece.visual,
@@ -82,22 +100,30 @@ function rosterEntry(category: string, name: string): Entry {
     astroImport: registry.astro.import ?? undefined,
     installs,
     fixture,
-    previewable,
+    previewable: astroPreviewable || sveltePreviewable,
+    astroPreviewable,
+    sveltePreviewable,
+    variants,
   };
 }
 
 function templateEntry(name: string): Entry {
+  const slug = kebab(name);
   return {
     name,
-    slug: undefined,
-    href: undefined,
-    visual: "App template. Not in the kit yet: no registry item and no preview.",
+    category: "templates",
+    slug,
+    href: `/blocks/templates/${slug}/`,
+    visual: "App template. Not in the kit yet: no registry item.",
     composes: [],
     svelteImport: undefined,
     astroImport: undefined,
     installs: [],
     fixture: undefined,
-    previewable: false,
+    previewable: true,
+    astroPreviewable: true,
+    sveltePreviewable: true,
+    variants: [],
   };
 }
 

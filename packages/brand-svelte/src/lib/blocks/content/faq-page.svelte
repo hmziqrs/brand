@@ -20,7 +20,7 @@
 	import Section from '$brand/blocks/site/section.svelte';
 	import { Button } from '$brand/ui/button/index.js';
 	import SearchBox from '$brand/blocks/site/search-box.svelte';
-	import EmptyNote from '$brand/blocks/site/empty-note.svelte';
+	import EmptyState from '$brand/blocks/site/empty-state.svelte';
 	import Questions from '$brand/components/questions.svelte';
 	import Question from '$brand/components/question.svelte';
 	import CtaPanel from '$brand/blocks/content/cta-panel.svelte';
@@ -92,7 +92,9 @@
 					</section>
 				{/each}
 				<div data-faq-empty hidden={shown.length > 0}>
-					<EmptyNote>{emptyLabel} “<span data-faq-query>{query.trim()}</span>”. {emptyEndLabel}</EmptyNote>
+					<EmptyState size="inline">
+{#snippet title()}{emptyLabel} “<span data-faq-query>{query.trim()}</span>”. {emptyEndLabel}{/snippet}
+</EmptyState>
 				</div>
 
 				<CtaPanel title={intro.close.title} line={intro.close.line}>

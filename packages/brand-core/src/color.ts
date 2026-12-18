@@ -374,6 +374,22 @@ export function measure(css: string, list: readonly Pair[] = pairs): Result[] {
   });
 }
 
+export type LightWaiver = { label: string; fg: string; bg: string };
+
+export function lightWaivers(css: string, list: readonly Pair[] = [...pairs, ...kitPairs]): LightWaiver[] {
+  const tokens = readTheme(css).light;
+  const page = color(tokens, "background").rgb;
+  return list
+    .filter((pair) => drawnInBrand(tokens, pair))
+    .map((pair) => {
+      const bg = over(color(tokens, pair.bg), page);
+      const fg = color(tokens, pair.fg);
+      const fill = pair.fill ? color(tokens, pair.fill) : fg;
+      const surface = pair.soft ? over({ rgb: fill.rgb, alpha: softAlpha.light }, bg) : bg;
+      return { label: pair.label, fg: toHex(over(fg, surface)), bg: toHex(surface) };
+    });
+}
+
 const colorFunction = /^(?:color-mix|oklch|oklab|lch|lab|rgb|rgba|hsl|hsla)\(/;
 
 const isColor = (tokens: Tokens, name: string): boolean => {

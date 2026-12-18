@@ -10,7 +10,7 @@
 	import FilterX from "@lucide/svelte/icons/filter-x";
 	import SearchX from "@lucide/svelte/icons/search-x";
 	import { Button } from "$brand/ui/button/index.js";
-	import EmptyState from "./empty-state.svelte";
+	import EmptyState from "$brand/blocks/site/empty-state.svelte";
 	import type { NoResultsProps } from "@hmziqrs/brand-core/props";
 
 	const QUERY_SLOT = "\uE000";

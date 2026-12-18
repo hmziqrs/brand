@@ -34,7 +34,7 @@ const wrap = fixture?.wrap;
   </head>
   <body>
     <main>
-      <div data-visual class="mx-auto w-full max-w-3xl p-8">
+      <div data-visual class="relative mx-auto w-full max-w-3xl overflow-x-clip p-8">
         {
           Component && wrap === "row" && (
             <table class="w-full"><thead><tr><Component {...fixture?.props} {...functions} /></tr></thead></table>

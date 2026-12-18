@@ -207,8 +207,8 @@
 						{#if github}
 							<a href={github} onclick={() => (open = false)} class={cn(row, "flex items-center gap-2")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</a>
 						{/if}
-										{@render menu?.()}
-				</nav>
+						{@render menu?.()}
+					</nav>
 					{#if phoneCta || secondary}
 						<div class="flex flex-col gap-2 border-t py-6">
 							{#if secondary}<Button href={secondary.href} variant="outline" class="w-full">{secondary.label}</Button>{/if}

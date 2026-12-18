@@ -131,14 +131,15 @@ the Tailwind stylesheet for the `ui` scope, and never touches an existing
 `tsconfig.json`: it prints the `extends` line to add. It also writes three
 hmziq-brand rules to `AGENTS.md`: run `find` before building UI, use a family
 recipe instead of a preset component, and give each new shared component a
-family or job and a docs entry. An existing `AGENTS.md` is skipped unless
-`--force` is given; then only the rules it lacks are appended.
+family or job and a docs entry. An existing `AGENTS.md` is never rewritten:
+`init` appends only the rules it lacks, keeps its line endings, and a second
+run changes nothing.
 
-| Option     |                                                            |
-| ---------- | ---------------------------------------------------------- |
-| `--non-ui` | Skip the UI scope; keep only `comments` and `suppressions` |
-| `--hook`   | Also write `.claude/settings.json` with the `hook` command |
-| `--force`  | Overwrite files that exist                                 |
+| Option     |                                                                                 |
+| ---------- | ------------------------------------------------------------------------------- |
+| `--non-ui` | Skip the UI scope; keep only `comments` and `suppressions`                      |
+| `--hook`   | Also write `.claude/settings.json` with the `hook` command                      |
+| `--force`  | Overwrite files that exist (AGENTS.md is always appended to, never overwritten) |
 
 ## Find a component
 

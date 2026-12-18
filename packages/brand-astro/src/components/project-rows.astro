@@ -36,7 +36,7 @@ const exploreFor = (name: string) => (explore ? `${explore} ${name}` : (labels?.
               aria-current={i === 0 ? "true" : undefined}
               class="group flex w-full items-center gap-3 rounded-card px-3 py-2 text-start text-sm text-muted-foreground ring-1 ring-foreground/10 transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:ring-0 aria-[current=true]:text-foreground aria-[current=true]:ring-primary/60 lg:aria-[current=true]:bg-transparent lg:aria-[current=true]:ring-1 lg:aria-[current=true]:ring-foreground/15"
             >
-              <Mark symbol={p.symbol} size={28} class="opacity-60 transition-opacity group-hover:opacity-100 group-aria-[current=true]:opacity-100" />
+              <Mark symbol={p.symbol} size={28} class="transition-opacity group-hover:opacity-100 group-aria-[current=true]:opacity-100" />
               <span class="font-medium">{p.name}</span>
               <span aria-hidden="true" class="ms-auto hidden size-2 bg-mark-square lg:group-aria-[current=true]:block"></span>
             </button>

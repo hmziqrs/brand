@@ -1,5 +1,6 @@
 ---
 import Skeleton from "#brand/starwind/skeleton/Skeleton.astro";
+import Table from "#brand/starwind/table/index.ts";
 ---
 
 <div class="flex w-full max-w-sm items-center gap-4">
@@ -8,4 +9,23 @@ import Skeleton from "#brand/starwind/skeleton/Skeleton.astro";
     <Skeleton class="h-4 w-3/4" />
     <Skeleton class="h-4 w-1/2" />
   </div>
+</div>
+
+<div class="flex w-full max-w-2xl flex-col gap-8">
+  <Skeleton shape="text" lines={3} class="max-w-sm" />
+  <Skeleton shape="stats" count={3} />
+  <Skeleton shape="details" rows={3} />
+  <Table.Root>
+    <Table.Header>
+      <Table.Row>
+        <Table.Head>Name</Table.Head>
+        <Table.Head>Status</Table.Head>
+        <Table.Head>Updated</Table.Head>
+        <Table.Head>Owner</Table.Head>
+      </Table.Row>
+    </Table.Header>
+    <Table.Body>
+      <Skeleton shape="table-rows" rows={3} columns={["40%", "20%", "20%", "20%"]} />
+    </Table.Body>
+  </Table.Root>
 </div>

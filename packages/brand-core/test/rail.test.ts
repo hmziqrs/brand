@@ -266,6 +266,23 @@ describe("bindRail toggles", () => {
     expect(toggle.getAttribute("aria-label")).toBe("Expand Guides");
     expect(list.hidden).toBe(true);
   });
+
+  it("keeps a text-named toggle without an aria-label while flipping its state", () => {
+    const root = document.createElement("nav");
+    root.dataset.railDriver = "static";
+    root.innerHTML = `<button type="button" data-rail-toggle aria-expanded="false" aria-controls="sub"
+      data-expand-label="Expand Guides" data-collapse-label="Collapse Guides"><span>Guides</span></button>
+      <ul id="sub" hidden><li>Install</li></ul>`;
+    document.body.append(root);
+    disposers.push(bindRail(root));
+
+    const toggle = root.querySelector<HTMLButtonElement>("[data-rail-toggle]");
+    if (!toggle) throw new Error("toggle is missing");
+
+    toggle.click();
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(toggle.hasAttribute("aria-label")).toBe(false);
+  });
 });
 
 describe("rail marker and route driver", () => {

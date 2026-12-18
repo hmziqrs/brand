@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { BitsConfig } from "bits-ui";
 	import type { Component } from "svelte";
-	import ExperienceRailDemo from "./experience-rail.svelte";
+	import AxisDemo from "./axis.svelte";
 	import IndexDemo from "./index.svelte";
 	import ReleaseTimelineDemo from "./release-timeline.svelte";
-	import TimelineDemo from "./timeline.svelte";
 
 	const demos: Partial<Record<string, Component>> = {
-		"experience-rail": ExperienceRailDemo,
+		"axis": AxisDemo,
 		"index": IndexDemo,
 		"release-timeline": ReleaseTimelineDemo,
-		"timeline": TimelineDemo,
 	};
 
 	let { demo }: { demo: string } = $props();

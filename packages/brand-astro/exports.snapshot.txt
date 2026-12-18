@@ -11,7 +11,6 @@
 @hmziqrs/brand-astro/blocks/content/docs-blocks.astro
 @hmziqrs/brand-astro/blocks/content/docs-header.astro
 @hmziqrs/brand-astro/blocks/content/docs-layout.astro
-@hmziqrs/brand-astro/blocks/content/docs-nav.astro
 @hmziqrs/brand-astro/blocks/content/docs-pager.astro
 @hmziqrs/brand-astro/blocks/content/docs-reference.astro
 @hmziqrs/brand-astro/blocks/content/docs-search.astro
@@ -22,7 +21,6 @@
 @hmziqrs/brand-astro/blocks/content/faq-page.astro
 @hmziqrs/brand-astro/blocks/content/install-block.astro
 @hmziqrs/brand-astro/blocks/content/install-page.astro
-@hmziqrs/brand-astro/blocks/content/kind-tag.astro
 @hmziqrs/brand-astro/blocks/content/legal-document.astro
 @hmziqrs/brand-astro/blocks/content/legal-page.astro
 @hmziqrs/brand-astro/blocks/content/legal-section.astro
@@ -57,15 +55,9 @@
 @hmziqrs/brand-astro/blocks/sections/accent-title.astro
 @hmziqrs/brand-astro/blocks/sections/book-steps.astro
 @hmziqrs/brand-astro/blocks/sections/brand-hero.astro
-@hmziqrs/brand-astro/blocks/sections/calm-footer.astro
 @hmziqrs/brand-astro/blocks/sections/catalog-section.astro
 @hmziqrs/brand-astro/blocks/sections/commitment-cards.astro
-@hmziqrs/brand-astro/blocks/sections/dot-footer.astro
 @hmziqrs/brand-astro/blocks/sections/glass-band.astro
-@hmziqrs/brand-astro/blocks/sections/glyph-footer.astro
-@hmziqrs/brand-astro/blocks/sections/hatch-footer.astro
-@hmziqrs/brand-astro/blocks/sections/heat-footer.astro
-@hmziqrs/brand-astro/blocks/sections/material-footer.astro
 @hmziqrs/brand-astro/blocks/sections/newsletter-band.astro
 @hmziqrs/brand-astro/blocks/sections/personal-hero.astro
 @hmziqrs/brand-astro/blocks/sections/picture-section.astro
@@ -76,7 +68,6 @@
 @hmziqrs/brand-astro/blocks/sections/steps-section.astro
 @hmziqrs/brand-astro/blocks/sections/surface-bento.astro
 @hmziqrs/brand-astro/blocks/sections/testimonials.astro
-@hmziqrs/brand-astro/blocks/sections/voxel-footer.astro
 @hmziqrs/brand-astro/blocks/showcase/trend-chart.astro
 @hmziqrs/brand-astro/blocks/site/about-essay.astro
 @hmziqrs/brand-astro/blocks/site/back-link.astro
@@ -89,7 +80,7 @@
 @hmziqrs/brand-astro/blocks/site/contact-direct.astro
 @hmziqrs/brand-astro/blocks/site/container.astro
 @hmziqrs/brand-astro/blocks/site/cv-page.astro
-@hmziqrs/brand-astro/blocks/site/empty-note.astro
+@hmziqrs/brand-astro/blocks/site/empty-state.astro
 @hmziqrs/brand-astro/blocks/site/faq-section.astro
 @hmziqrs/brand-astro/blocks/site/feature-icon.astro
 @hmziqrs/brand-astro/blocks/site/hero-actions.astro
@@ -99,7 +90,6 @@
 @hmziqrs/brand-astro/blocks/site/hero-shell.astro
 @hmziqrs/brand-astro/blocks/site/hero-title.astro
 @hmziqrs/brand-astro/blocks/site/hero.astro
-@hmziqrs/brand-astro/blocks/site/link-bar.astro
 @hmziqrs/brand-astro/blocks/site/outline-card.astro
 @hmziqrs/brand-astro/blocks/site/page-intro.astro
 @hmziqrs/brand-astro/blocks/site/pricing-card.astro
@@ -133,8 +123,6 @@
 @hmziqrs/brand-astro/components/code-lines.astro
 @hmziqrs/brand-astro/components/code-tokenize.ts
 @hmziqrs/brand-astro/components/code-tokens.astro
-@hmziqrs/brand-astro/components/command-bar.astro
-@hmziqrs/brand-astro/components/command-box.astro
 @hmziqrs/brand-astro/components/command-palette.astro
 @hmziqrs/brand-astro/components/command.astro
 @hmziqrs/brand-astro/components/comment-composer.astro
@@ -163,7 +151,6 @@
 @hmziqrs/brand-astro/components/dot-field.astro
 @hmziqrs/brand-astro/components/dot-name.astro
 @hmziqrs/brand-astro/components/drag-window.astro
-@hmziqrs/brand-astro/components/experience-rail.astro
 @hmziqrs/brand-astro/components/feedback-widget.astro
 @hmziqrs/brand-astro/components/file-drop.astro
 @hmziqrs/brand-astro/components/firebase-analytics.astro
@@ -183,7 +170,6 @@
 @hmziqrs/brand-astro/components/icon-tile.astro
 @hmziqrs/brand-astro/components/inline-code.astro
 @hmziqrs/brand-astro/components/line-art.astro
-@hmziqrs/brand-astro/components/line-tabs.astro
 @hmziqrs/brand-astro/components/list-row.astro
 @hmziqrs/brand-astro/components/live-bento-card.astro
 @hmziqrs/brand-astro/components/locale-switcher.astro
@@ -219,7 +205,6 @@
 @hmziqrs/brand-astro/components/questions.astro
 @hmziqrs/brand-astro/components/rail-group.astro
 @hmziqrs/brand-astro/components/rail-item.astro
-@hmziqrs/brand-astro/components/rail-nav.astro
 @hmziqrs/brand-astro/components/rail.astro
 @hmziqrs/brand-astro/components/release-loop.astro
 @hmziqrs/brand-astro/components/resolve-title.astro
@@ -231,11 +216,9 @@
 @hmziqrs/brand-astro/components/scene-stage.astro
 @hmziqrs/brand-astro/components/scene.astro
 @hmziqrs/brand-astro/components/search-modal.astro
-@hmziqrs/brand-astro/components/segmented.astro
 @hmziqrs/brand-astro/components/shader-material.astro
 @hmziqrs/brand-astro/components/shell-parts.astro
 @hmziqrs/brand-astro/components/site-footer.astro
-@hmziqrs/brand-astro/components/social-icon.astro
 @hmziqrs/brand-astro/components/stat-tile.astro
 @hmziqrs/brand-astro/components/status-ring.astro
 @hmziqrs/brand-astro/components/step-cards.astro
@@ -250,7 +233,6 @@
 @hmziqrs/brand-astro/components/theme-toggle.astro
 @hmziqrs/brand-astro/components/themed-image.astro
 @hmziqrs/brand-astro/components/timeline.astro
-@hmziqrs/brand-astro/components/toc.astro
 @hmziqrs/brand-astro/components/turnstile.astro
 @hmziqrs/brand-astro/components/tweaks-init.astro
 @hmziqrs/brand-astro/components/tweaks-panel.astro

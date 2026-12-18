@@ -9,6 +9,7 @@ export type Family = {
   drivers: Partial<Record<string, Driver>>;
   recipes: Recipe[];
   replaces: string[];
+  replacedBy?: Partial<Record<string, string>>;
 };
 export type Link = { import: string | null; file: string | null };
 export type Piece = {

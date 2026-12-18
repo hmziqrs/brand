@@ -6,6 +6,6 @@
 </script>
 
 <div class="flex min-w-0 flex-col items-start gap-4">
-	<CopyRow value={install} kind="command" size="card" copy="label" />
-	<CopyRow value={share} kind="url" size="card" copy="label" />
+	<CopyRow class="w-full" value={install} kind="command" size="card" copy="label" />
+	<CopyRow class="w-full" value={share} kind="url" size="card" copy="label" />
 </div>

@@ -100,7 +100,7 @@
 			role={drag ? "button" : "presentation"}
 			tabindex={drag ? 0 : undefined}
 			aria-roledescription={drag ? t.role : undefined}
-			aria-label={drag ? t.handle(title) : undefined}
+			aria-label={drag ? `${t.handle(title)} ${t.drag}` : undefined}
 			aria-describedby={drag ? `${uid}-help` : undefined}
 			onpointerdown={down}
 			onpointermove={move}

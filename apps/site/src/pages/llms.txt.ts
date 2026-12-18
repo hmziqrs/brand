@@ -1,10 +1,9 @@
 import type { APIRoute } from "astro";
-import { llmsIndex } from "@hmziqrs/brand-roster/docs";
-import { isBuiltDocsPage } from "../components/docs/catalog.ts";
+import llmsTxt from "../data/llms.txt?raw";
 
 export const prerender = true;
 
 export const GET: APIRoute = () =>
-  new Response(llmsIndex(isBuiltDocsPage), {
+  new Response(llmsTxt, {
     headers: { "content-type": "text/plain; charset=utf-8" },
   });

@@ -1,0 +1,64 @@
+---
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import type { EmptyStateProps } from "@hmziqrs/brand-core/props";
+import { Inbox } from "@lucide/astro";
+import IconTile from "#brand/components/icon-tile.astro";
+import Marker from "#brand/components/marker.astro";
+import Rings from "#brand/components/rings.astro";
+
+type Props = Root<"div", Omit<EmptyStateProps, "title"> & { title?: string }>;
+
+const { size = "block", art = "icon", seed = "sightline", title, as = "p", lede, description, class: className, ...rest } = Astro.props;
+const Title = as;
+const isRings = art === "rings";
+const showIcon = art === "icon";
+const icon = Astro.slots.has("icon");
+const actions = Astro.slots.has("actions");
+---
+
+{
+  size === "inline" ? (
+    <p data-slot="empty-state" class={cn("flex items-center gap-3 py-8 text-muted-foreground", className)} {...rest}>
+      <Marker class="text-brand-ink" />
+      <slot>{title}</slot>
+    </p>
+  ) : (
+    <div
+      data-slot="empty-state"
+      class={cn(
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 py-16 text-center text-balance rounded-none p-0",
+        isRings && "flex-row text-start",
+        className,
+      )}
+      {...rest}
+    >
+      {isRings && (
+        <div class="w-20 shrink-0 opacity-50" aria-hidden="true">
+          <Rings seed={seed} />
+        </div>
+      )}
+      {showIcon && (
+        <IconTile>
+          {icon ? <slot name="icon" /> : <Inbox class="lucide" />}
+        </IconTile>
+      )}
+      <div data-slot="empty-header" class={cn("flex min-w-0 max-w-sm flex-col items-center gap-2", isRings && "items-start text-start")}>
+        <Title class="text-lg font-medium">{title}</Title>
+        {lede ? (
+          <p class="text-sm text-muted-foreground">{lede}</p>
+        ) : (
+          description && <p class="text-sm text-muted-foreground">{description}</p>
+        )}
+        <slot />
+        {
+          actions && (
+            <div data-slot="empty-content" class={cn("text-sm flex w-auto max-w-full min-w-0 flex-row flex-wrap items-center gap-2 text-balance", isRings ? "justify-start" : "justify-center")}>
+              <slot name="actions" />
+            </div>
+          )
+        }
+      </div>
+    </div>
+  )
+}

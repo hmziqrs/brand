@@ -46,6 +46,23 @@ describe("kit-shadow", () => {
     expect(found.map((f) => f.file)).toEqual([copy]);
   });
 
+  test("matches the primitive pieces named by families.json", async () => {
+    write(
+      "kit2/pieces.json",
+      JSON.stringify({
+        pieces: [{ name: "Tag", svelteFile: "components/tag.svelte", astroFile: "components/tag.astro" }],
+      }),
+    );
+    write("kit2/families.json", JSON.stringify({ families: [{ family: "tag", primitive: "Tag" }] }));
+    const copy = write("app/src/lib/components/tag.svelte", "<span></span>");
+    write("app/src/lib/components/other.svelte", "<span></span>");
+    const found = await checkSource([join(dir, "app/src/lib")], {
+      rules: ["kit-shadow"],
+      kit: [join(dir, "kit2/families.json")],
+    });
+    expect(found.map((f) => [f.rule, f.file])).toEqual([["kit-shadow", copy]]);
+  });
+
   test("never flags the kit itself or runs without a kit", async () => {
     const found = await checkSource([join(dir, "kit/ui")], { rules: ["kit-shadow"], kit: [join(dir, "kit/ui")] });
     expect(found).toEqual([]);

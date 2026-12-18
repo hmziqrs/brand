@@ -116,6 +116,8 @@
 			data-rail-toggle
 			aria-expanded={expanded}
 			aria-controls={controls}
+			data-expand-label={expandText}
+			data-collapse-label={collapseText}
 			onclick={toggle}
 			class={cn("group/toggle", railItem, railContains(entry, current) && "text-foreground")}
 		>

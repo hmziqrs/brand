@@ -172,11 +172,10 @@ const checks = {
     examples: examples("wrapper", ["wrapper"]),
   },
   "grey-surface": {
-    why: "ad-hoc card fills; compose Card, Glass or OutlineCard (report only until the sweep)",
+    why: "ad-hoc card fills; compose Card, Glass or OutlineCard",
     paths: greyScope.paths,
     scan: () => scan(greyScope, ["grey-surface"]),
     examples: examples("grey-surface", ["grey-surface"]),
-    report: true,
   },
   comments: {
     why: "comments or suppressions",

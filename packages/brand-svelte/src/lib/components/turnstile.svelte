@@ -114,4 +114,4 @@
 	});
 </script>
 
-<div bind:this={el} data-slot="turnstile" data-options={JSON.stringify(options)} class={cn("cf-turnstile", size === "flexible" && "w-full", className)} {...rest}></div>
+<div bind:this={el} data-slot="turnstile" data-options={JSON.stringify(options)} class={cn("cf-turnstile", size === "flexible" && "w-full max-w-full overflow-hidden", className)} {...rest}></div>

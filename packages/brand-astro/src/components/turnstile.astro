@@ -43,7 +43,7 @@ const options = Object.fromEntries(
 );
 ---
 
-<div data-slot="turnstile" data-options={JSON.stringify(options)} class={cn("cf-turnstile", size === "flexible" && "w-full", className)} {...rest}></div>
+<div data-slot="turnstile" data-options={JSON.stringify(options)} class={cn("cf-turnstile", size === "flexible" && "w-full max-w-full overflow-hidden", className)} {...rest}></div>
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";

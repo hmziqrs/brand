@@ -13,10 +13,10 @@
 	import ShaderMaterial from "$brand/components/shader-material.svelte";
 	import Notice from "$brand/components/notice.svelte";
 	import TrendChart from "$brand/blocks/showcase/trend-chart.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Kbd } from "$brand/ui/kbd/index.js";
-	import { groups } from "./system-overview.stories-data.js";
+	import { groups } from "./system-overview-data.js";
 
 	const stock = [
 		{ name: "Accordion", id: "ui-base-accordion--default" },
@@ -79,7 +79,7 @@
 
 	const trend = Array.from({ length: 14 }, (_, i) => ({ label: `Day ${i + 1}`, value: 120 + i * 9 + (i % 3) * 14, previous: 100 + i * 6 + (i % 4) * 9 }));
 	let segment = $state("month");
-	const href = (id: string) => `/?path=/story/${id}`;
+	const docsHref = "/docs/";
 	const total = $derived(groups.reduce((n, g) => n + g.items.length, 0));
 	const fresh = $derived(groups.reduce((n, g) => n + g.items.filter((i) => i.fresh).length, 0));
 </script>
@@ -96,7 +96,7 @@
 	{:else if title === "Data and status"}
 		<div class="flex flex-wrap items-center gap-8"><RingGauge value={0.72} /><RingGauge value={0.45} /></div>
 	{:else if title === "Input and choices"}
-		<Segmented label="Billing" value={segment} onvaluechange={(v) => (segment = v)} options={[{ value: "month", label: "Monthly" }, { value: "year", label: "Yearly" }]} />
+		<TabStrip variant="segmented" driver="pressed" label="Billing" value={segment} onvaluechange={(v) => (segment = v)} items={[{ value: "month", label: "Monthly" }, { value: "year", label: "Yearly" }]} />
 	{:else if title === "Feedback and states"}
 		<div class="flex flex-wrap items-center gap-6"><span class="flex items-center gap-2 text-sm"><StatusRing />Live</span><Notice tone="success" title="Saved" class="max-w-xs" /></div>
 	{:else if title === "Surfaces and effects"}
@@ -135,7 +135,7 @@
 				<ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
 					{#each group.items as item (item.id + item.name)}
 						<li>
-							<a href={href(item.id)} target="_top" class="group flex h-full flex-col gap-1 rounded-control p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
+							<a href={docsHref} target="_top" class="group flex h-full flex-col gap-1 rounded-control p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
 								<span class="flex items-center gap-2 text-sm font-medium">{item.name}{#if item.fresh}{/if}<ArrowUpRight class="lucide ms-auto size-4 text-muted-foreground transition-colors group-hover:text-foreground" /></span>
 								<span class="text-sm text-muted-foreground">{item.use}</span>
 							</a>
@@ -148,7 +148,7 @@
 		<section class="flex flex-col gap-6 border-t pt-12">
 			<div class="flex flex-col gap-2"><h2 class="text-section font-medium">Stock controls <span class="text-muted-foreground tabular-nums">{stock.length}</span></h2><p class="text-muted-foreground">shadcn-svelte underneath, with the brand's changes: nothing moves, outline buttons stay unfilled, icons at the brand weight.</p></div>
 			<ul class="flex flex-wrap gap-2">
-				{#each stock as s (s.id)}<li><a href={href(s.id)} target="_top" class="inline-flex rounded-control border px-3 py-1 text-sm text-muted-foreground transition-colors outline-none hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{s.name}</a></li>{/each}
+				{#each stock as s (s.id)}<li><a href={docsHref} target="_top" class="inline-flex rounded-control border px-3 py-1 text-sm text-muted-foreground transition-colors outline-none hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{s.name}</a></li>{/each}
 			</ul>
 		</section>
 	</Container>

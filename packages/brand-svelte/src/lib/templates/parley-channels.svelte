@@ -2,7 +2,7 @@
 	import Mail from "@lucide/svelte/icons/mail";
 	import { siWhatsapp } from "simple-icons";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import { Bubble, BubbleContent } from "$brand/ui/bubble/index.js";
 	import { brandkit_kit_parley_from } from "$paraglide/messages/brandkit_kit_parley_from.js";
 	import { brandkit_kit_parley_subject } from "$paraglide/messages/brandkit_kit_parley_subject.js";
@@ -62,11 +62,11 @@
 {/snippet}
 
 <div class="flex flex-col gap-4">
-	<Segmented
+	<TabStrip variant="segmented" driver="pressed"
 		label={brandkit_kit_parley_channel_label()}
 		value={channel}
 		onvaluechange={(v) => (channel = v as Channel)}
-		options={[
+		items={[
 			{ value: "chat", label: brandkit_kit_parley_channel_chat() },
 			{ value: "email", label: brandkit_kit_parley_channel_email() },
 			{ value: "whatsapp", label: "WhatsApp" },

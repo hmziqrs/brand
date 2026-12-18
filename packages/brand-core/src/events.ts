@@ -26,7 +26,6 @@ export const BRAND_EVENTS = {
   InstallBlock: { callback: "oncopy", event: "brand:install-copy", detail: "{ command: string; manager: string }" },
   NotificationList: { callback: "onread", event: "notification-read", detail: "{ ids: string[] }" },
   Rail: { callback: "oncurrentchange", event: RAIL_CHANGE_EVENT, detail: "{ id: string; label: string }" },
-  Segmented: { callback: "onvaluechange", event: "segmented-change", detail: "{ value: string }" },
   TabStrip: { callback: "onvaluechange", event: TAB_STRIP_CHANGE_EVENT, detail: "{ value: string }" },
   ThemeToggle: { callback: "onchange", event: "theme-toggle", detail: "{ dark: boolean }" },
 } as const;

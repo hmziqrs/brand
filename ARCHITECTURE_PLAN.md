@@ -40,19 +40,19 @@
 
 ### 1.2 Before and after
 
-| Metric                             | Today                                   | After Phase 2                                                                                                                         | After Phase 4                                                              |
-| ---------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Roster pieces                      | 359                                     | 359 entries: +5 primitives (Rail, TabStrip, CopyRow, Chip, ReadingShell), -5 `Live*` deleted, 13 aliases marked deprecated (346 live) | ≈330 (13 aliases deleted; Footer, Skeleton and EmptyState families folded) |
-| Closed `job` values                | 162                                     | 160 (`app/live-widget` and `app/live-pages` removed with `Live*`), plus a new closed `family` enum (13 families)                      | 160                                                                        |
-| Storybook sidebar pages            | 299 (1,022 stories)                     | 299 (kept frozen)                                                                                                                     | **0** (Storybook deleted)                                                  |
-| Docs component pages               | 0                                       | **59** (4 Foundations + 55 Components; `live-widget` dropped)                                                                         | 59                                                                         |
-| Blocks wall entries                | 0                                       | **101** roster blocks (`LivePages` dropped) + 10 app templates                                                                        | same                                                                       |
-| Internal or undocumented           | n/a                                     | 18 (setup, tools, brand-guide fragments)                                                                                              | same                                                                       |
-| Retired pieces (aliases + `Live*`) | 18 (13 wrappers/duplicates + 5 `Live*`) | 13 deprecated aliases (5 `Live*` deleted)                                                                                             | 0 (all 18 deleted)                                                         |
-| Rail-stroke implementations        | 2 marker scripts × 2 kits               | 1 (`brand-core/rail.ts`)                                                                                                              | 1                                                                          |
-| Tab-strip implementations          | 6                                       | 1 primitive with 2 variants and 3 drivers                                                                                             | 1                                                                          |
-| Interaction tests that gate CI     | 0 (70 play fns run nowhere)             | 0                                                                                                                                     | 70 or more Vitest browser tests in `bun run check`                         |
-| a11y check that gates CI           | none                                    | none                                                                                                                                  | axe over every docs demo in `check:a11y`                                   |
+| Metric                             | Today                                   | After Phase 2                                                                                                                         | After Phase 4                                                                                                                    |
+| ---------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Roster pieces                      | 359                                     | 359 entries: +5 primitives (Rail, TabStrip, CopyRow, Chip, ReadingShell), -5 `Live*` deleted, 13 aliases marked deprecated (346 live) | ≈330 (13 aliases deleted; Footer, Skeleton and EmptyState families folded)                                                       |
+| Closed `job` values                | 162                                     | 160 (`app/live-widget` and `app/live-pages` removed with `Live*`), plus a new closed `family` enum (13 families)                      | 160                                                                                                                              |
+| Storybook sidebar pages            | 299 (1,022 stories)                     | 299 (kept frozen)                                                                                                                     | **0** (Storybook deleted)                                                                                                        |
+| Docs component pages               | 0                                       | **59** (4 Foundations + 55 Components; `live-widget` dropped)                                                                         | 59                                                                                                                               |
+| Blocks wall entries                | 0                                       | **101** roster blocks (`LivePages` dropped) + 10 app templates                                                                        | 92 roster entries (91 blocks + SystemOverview) + 10 app templates; footers 14 to 7 and PresetWall and RingPresets moved to parts |
+| Internal or undocumented           | n/a                                     | 17 (setup, tools, brand-guide fragments); BrandDocs folded into Introduction prose                                                    | same                                                                                                                             |
+| Retired pieces (aliases + `Live*`) | 18 (13 wrappers/duplicates + 5 `Live*`) | 13 deprecated aliases (5 `Live*` deleted)                                                                                             | 0 of the 13 aliases and 5 `Live*` (all 18 deleted); ButtonLink and UsageMeter stay deprecated pending a decision                 |
+| Rail-stroke implementations        | 2 marker scripts × 2 kits               | 1 (`brand-core/rail.ts`)                                                                                                              | 1                                                                                                                                |
+| Tab-strip implementations          | 6                                       | 1 primitive with 2 variants and 3 drivers                                                                                             | 1 shared driver, plus 2 documented exceptions (2.2)                                                                              |
+| Interaction tests that gate CI     | 0 (70 play fns run nowhere)             | 0                                                                                                                                     | 70 or more Vitest browser tests in `bun run check`                                                                               |
+| a11y check that gates CI           | none                                    | none                                                                                                                                  | axe over every docs demo in `check:a11y`                                                                                         |
 
 ---
 
@@ -130,28 +130,28 @@ export type RailProps = {
 ### 2.2 Tab strips
 
 - **Primitive:** `TabStrip` (`components/tab-strip.{svelte,astro}`).
-- **Props:** `variant: "segmented" | "line"`, `driver: "panel" | "route" | "pressed"`, `items: { value; label; href?; count?; icon? }[]`, `value`, `onValueChange`, `label`, `sticky?`, `labels`.
+- **Props:** `variant: "segmented" | "line"`, `driver: "panel" | "route" | "pressed"`, `items: { value; label; href?; count?; icon? }[]`, `value`, `onValueChange` (Svelte also takes `onvaluechange`, the name the events registry uses), `label`, `sticky?`, `labels`.
 - **Visual invariants:**
-  - `segmented` uses `inline-flex h-9 rounded-control border p-1`; items are `rounded-control-inner px-3`, and the active item gets `bg-primary/10 text-brand-ink`.
+  - `segmented` uses `inline-flex h-9 rounded-control border p-1`; items are `rounded-control-inner px-3`, and the active item gets `bg-primary/10 text-foreground` (Phase 3 replaced `text-brand-ink`, which failed WCAG AA contrast in `check:a11y`).
   - `line` uses `flex gap-6 border-b`; items are `-mb-px border-b-2 border-transparent py-3`, and the active item gets `border-primary text-foreground`.
   - The count is always rendered by `<Tag>`. This removes the `bg-foreground/8` pill drift.
 - **Drivers** (`brand-core/src/tab-strip.ts` holds the roving focus for `ArrowLeft`/`ArrowRight`/`Home`/`End`, RTL-aware, lifted from `page-tabs.svelte:onKeydown`):
-  - `panel`: `role="tablist"` with `aria-selected` and panels. Svelte uses bits-ui `Tabs`; Astro uses the Starwind Tabs script.
+  - `panel`: `role="tablist"` with `aria-selected` and panels. Each kit renders its own ARIA (Svelte from reactive state, Astro as static markup), and both share the key map `tabStripKey` plus `bindTabStrip` (Astro mounts it; Svelte calls `tabStripKey` from its own key handler). Panel ARIA is not delegated to `ui/tabs`.
   - `route`: `<nav><ul><a aria-current="page">`.
   - `pressed`: `role="group"` of `<button aria-pressed>`, for filters and one-of-N settings that have no panel.
 - **Merges:**
 
-| Today                                                                       | Becomes                                                                                                                                                                                                                                       |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Segmented`                                                                 | `TabStrip variant="segmented" driver="pressed"`                                                                                                                                                                                               |
-| `LineTabs`                                                                  | `TabStrip variant="line" driver="panel"`                                                                                                                                                                                                      |
-| `PageTabs` (Svelte only)                                                    | `TabStrip variant="line" driver="route"`. Astro gains it for free                                                                                                                                                                             |
-| `ui/tabs` (stock)                                                           | Kept as the bits-ui engine behind `driver="panel"`; it gets no docs page and the guardrail allows it only inside `tab-strip.*` and `ui/`                                                                                                      |
-| Code-block version switcher (`code-block.svelte:38`, `code-block.astro`)    | `TabStrip variant="segmented" driver="panel"`                                                                                                                                                                                                 |
-| Release-notes kind tabs (`release-notes.svelte:130`, `release-notes.astro`) | Currently pill-style tabs without counts (`h-8 rounded-overlay-inner ... aria-selected:bg-foreground/8`); unify to `TabStrip variant="segmented" driver="panel"` (1:1 visual match) or intentionally upgrade to `variant="line"` with `count` |
-| `InstallBlock` package-manager switch                                       | Already `Segmented`, so it becomes `TabStrip segmented/pressed`                                                                                                                                                                               |
+| Today                                                                       | Becomes                                                                                                                                                                                                                                                                                   |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Segmented`                                                                 | `TabStrip variant="segmented" driver="pressed"`                                                                                                                                                                                                                                           |
+| `LineTabs`                                                                  | `TabStrip variant="line" driver="panel"`                                                                                                                                                                                                                                                  |
+| `PageTabs` (Svelte only)                                                    | `TabStrip variant="line" driver="route"`. Astro gains it for free                                                                                                                                                                                                                         |
+| `ui/tabs` (stock)                                                           | Stays a stock primitive. It is documented as the `#tabs` section of the TabStrip page (Appendix A), not its own page. The `primitive-copy` guardrail rejects imports of `ui/tabs` or `starwind/tabs` outside `ui/`, `starwind/`, `tab-strip.*` and the listed docs demos and kit showcase |
+| Code-block version switcher (`code-block.svelte:38`, `code-block.astro`)    | `TabStrip variant="segmented" driver="panel"`                                                                                                                                                                                                                                             |
+| Release-notes kind tabs (`release-notes.svelte:130`, `release-notes.astro`) | Currently pill-style tabs without counts (`h-8 rounded-overlay-inner ... aria-selected:bg-foreground/8`); unify to `TabStrip variant="segmented" driver="panel"` (1:1 visual match) or intentionally upgrade to `variant="line"` with `count`                                             |
+| `InstallBlock` package-manager switch                                       | Already `Segmented`, so it becomes `TabStrip segmented/pressed`                                                                                                                                                                                                                           |
 
-- **Not merged:** `ToggleGroup` stays a form input (Choice page). `TopicChips` stays a separate primitive (2.4), because pills that wrap are a different visual.
+- **Not merged:** `ToggleGroup` stays a form input (Choice page). `TopicChips` stays a separate primitive (2.4), because pills that wrap are a different visual. Two hand-rolled tablists also stay outside the primitive as documented exceptions: `groundwork-explorer.svelte` (a vertical list of views, which `TabStrip` has no orientation for) and the slide tabs in `promo-variants.astro` (an auto-advancing carousel with progress bars and prev/next controls, not a tab strip).
 
 ### 2.3 Copy and command rows
 
@@ -187,15 +187,16 @@ export type RailProps = {
   - It owns the print stylesheet and the `data-pagefind-ignore` placement.
 - **Consumers:**
 
-| Block                     | start                         | end                                                        |
-| ------------------------- | ----------------------------- | ---------------------------------------------------------- |
-| `DocsLayout`              | `DocsSidebar` (Rail route)    | `PostContents variant="rail"` (Rail scrollspy, slot `toc`) |
-| `DocsReference`           | Rail route with filter        | Rail scrollspy                                             |
-| `PostArticle`             | (none) or `PostContents left` | `PostContents right`                                       |
-| `LegalDocument`           | (none)                        | `PostContents`                                             |
-| `FaqPage`                 | Rail scrollspy (`faq-topics`) | (none)                                                     |
-| New docs site (section 3) | Rail route over the IA        | Rail scrollspy over each page's sections                   |
+| Block                     | start                                                                                       | end                                                                                                                                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DocsLayout`              | `DocsSidebar` (Rail route)                                                                  | `PostContents variant="rail"` (Rail scrollspy, slot `toc`)                                                                                                                                         |
+| `DocsReference`           | Rail route with filter                                                                      | Rail scrollspy                                                                                                                                                                                     |
+| `PostArticle`             | (none) or `PostContents left` (the column stays reserved so the header keeps the rail grid) | `PostContents` in its rail form when the consumer picks the right side (`contentsSide="right"`; the `right` variant itself only shows from `xl`), or the consumer `aside` slot (`data-post-aside`) |
+| `LegalDocument`           | (none)                                                                                      | `PostContents` (sticky rail at `lg`; below 60rem the same contents render inline above the body through `mobileEnd`)                                                                               |
+| `FaqPage`                 | Rail scrollspy (`faq-topics`)                                                               | (none)                                                                                                                                                                                             |
+| New docs site (section 3) | Rail route over the IA                                                                      | Rail scrollspy over each page's sections                                                                                                                                                           |
 
+- **Decisions (V07):** the table records what the kits render. `DocsReference` and `DocsLayout` end rails are `hidden lg:block`, so both pass `mobileEnd` (`mobile-end` in Astro) with the current page's level-2 headings as an inline `PostContents`, keeping them reachable below 60rem.
 - **App layout:** `AppShell` plus `Sidebar` (stock) stays separate. It is a different visual (an icon-collapsible app panel), not a reading rail.
 
 ### 2.7 Live family (removed per user decision)
@@ -279,7 +280,7 @@ apps/site/src/pages/
 
 ### 3.4 Sidebar IA: 59 pages covering every kept roster piece
 
-Every one of the 359 current roster pieces is accounted for: 235 to a docs page (as the primitive, a variant section, a recipe or a deprecated alias), 101 to the Blocks wall, 18 to Setup, Tools or Foundations prose, and 5 removed (`LiveWidget`, `LiveActivity`, `LiveNotification`, `LiveDemo`, `LivePages`). This was checked by script against `pieces.json` with no gaps and no duplicates. The full mapping is in Appendix A. Sidebar groups, in order:
+Every one of the 335 roster pieces in `pieces.json` is accounted for: 226 to a docs page (as the primitive, a variant section, a recipe or a deprecated alias), 92 to the Blocks wall, and 17 to Setup, Tools or brand-guide prose. The 5 removed names (`LiveWidget`, `LiveActivity`, `LiveNotification`, `LiveDemo`, `LivePages`) are no longer in `pieces.json`. This was checked by script against `pieces.json` with no gaps and no duplicates. The full mapping is in Appendix A. Sidebar groups, in order:
 
 - **Getting started (4):** Introduction · Install · Setup · Agents
 - **Foundations (4):** Color · Typography · Spacing, radius & shadow · Materials
@@ -297,15 +298,15 @@ That makes 4 + 55 = **59 pages** under Foundations and Components, plus 4 gettin
 
 It is one long page of full-width previews grouped by category, with a sticky `ChipGroup` filter (Chip primitive) and "open single" links.
 
-- **Heroes (9)** · **Footers (14 → 7 after 2.8)** · **Sections (27)** · **Pages (31)** · **App (17)** · **Templates (3 roster + 10 unrostered app templates in `src/lib/templates/`:** `groundwork-board`, `groundwork-explorer`, `hookline-delivery`, `openslot-booking`, `openslot-timezones`, `oxiwake-switch`, `parley-channels`, `parley-chat`, `sightline-dashboard`, `tunnel-share`**)**.
+- **Heroes (9)** · **Footers (14 → 7 after 2.8)** · **Sections (27)** · **Pages (31)** · **App (17)** · **Templates (1 roster, SystemOverview; PresetWall and RingPresets are parts on the Logo and Brand art pages; + 10 unrostered app templates in `src/lib/templates/`:** `groundwork-board`, `groundwork-explorer`, `hookline-delivery`, `openslot-booking`, `openslot-timezones`, `oxiwake-switch`, `parley-channels`, `parley-chat`, `sightline-dashboard`, `tunnel-share`**)**.
 - Each block card shows a preview (both kits where twinned), the list of primitives it composes (from the import graph, 4.1), and a copy row with the registry install command (`registry:build` output `/r/<item>.json`).
 
 ### 3.6 Internal and not documented as components
 
 - **Setup page:** `SiteLayout`, `SiteHead`, `LocalizedHead`, `ThemeInit`, `TweaksInit`, `FirebaseAnalytics`, `BrandDevCheck`.
 - **Tools** (`/tools/*` in `apps/site`; dev aids, not kit docs): `LogoTweaker`, `LatticeTweaker`, `RingTweaker`, `ShaderStudio`, `CarbonTweaker`, `MaterialTextTweaker`, `TweaksPanel`. These are Svelte-only and already excluded from the npm `files` (`!dist/tweakers/**`).
-- **Brand-guide fragments** folded into Introduction and Foundations prose: `BrandDocs`, `Icons`, `Signature`, `CustomComponents`.
-- **Parts with no page:** `CopyButton`, `Command`, `RailGroup`, `RailItem`, the `ui/tabs` engine and `Badge`.
+- **Brand-guide fragments** folded into Introduction prose: `Icons`, `Signature`, `CustomComponents` (`BrandDocs` was removed from the roster).
+- **Parts shown on a family page, with no page of their own:** `CopyButton` and `Command` (Copy row), `RailGroup` and `RailItem` (Rail), `Badge` (Tag), and the `ui/tabs` engine (the `#tabs` section of Tab strip).
 
 ### 3.7 Old Storybook links
 
@@ -355,11 +356,11 @@ It is one long page of full-width previews grouped by category, with a sticky `C
 }
 ```
 
-The 13 families are: `rail`, `tab-strip`, `copy-row`, `tag`, `chip`, `icon`, `logo`, `reading-shell`, `card`, `notice`, `empty-state`, `skeleton` and `footer`. The rest of the kit maps through `job` and needs no family yet.
+The 14 families are: `rail`, `tab-strip`, `copy-row`, `tag`, `chip`, `icon`, `logo`, `reading-shell`, `card`, `notice`, `empty-state`, `skeleton`, `footer` and `timeline`. `timeline` was added in Phase 4 to hold the `ExperienceRail` recipe (`Timeline variant="axis"`), because recipes live in `families.json`. The rest of the kit maps through `job` and needs no family yet.
 
 **Changes to `pieces.json`** (schema in `pieces.schema.json`):
 
-- `family?`: a family id, as a closed enum generated from `families.json`.
+- `family?`: a family id, from a closed enum that `check:parity` validates against `families.json`.
 - `role`: `"primitive" | "part" | "recipe" | "block" | "template" | "internal" | "deprecated"` (required).
 - `docs`: `"/docs/components/rail/#scrollspy"` or `"/blocks/pages/#docs-layout"` (required unless `role` is `internal`). This replaces `svelte` (the story id) in Phase 3.
 - `replacedBy?`: required when `role` is `"deprecated"`, for example `"Rail driver=scrollspy"`.
@@ -402,6 +403,8 @@ Import: svelte `import { Rail } from "@hmziqrs/brand-svelte"` · astro `import R
 ## Do not
 ```
 
+Decision: the `## Do not` section is family-only. Only the family recipes carry anti-pattern text, and the non-family component pages (button, input, dialog, table and the rest) get no per-page `## Do not`. The `Do NOT create` list in `llms.txt` still covers the anti-patterns across families. Every page, family or not, gets an `Import:` line for its first piece: the barrel import when a kit exports the piece there, otherwise the public subpath import that resolves through the package `exports` map, and `Svelte only` when the piece has no Astro twin.
+
 ### 4.3 CLI and skill ergonomics
 
 - **New `hmziq-brand` subcommands** in `packages/brand-check/src/cli/`, registered next to `check`, `lint`, `fmt` and `i18n`:
@@ -413,7 +416,7 @@ Import: svelte `import { Rail } from "@hmziqrs/brand-svelte"` · astro `import R
   - "Before building UI run `bunx hmziq-brand find "<need>"`; compose the primitive and driver it names. Read `packages/brand-roster/families.json` before adding any piece."
   - "Never add a component that only presets another component's prop: add a recipe to `families.json` instead. `check:families` fails otherwise."
   - "Every new piece needs a `family` or `job`, a `role` and a `docs` anchor with demos in `apps/site/src/demos/`."
-- **Skills:** `skills/brand-migrate/SKILL.md` §4 gains the `find`/`show` step. `hmziq-brand init` writes the same three bullets into consumer `AGENTS.md` files.
+- **Skills:** `skills/brand-migrate/SKILL.md` §4 gains the `find`/`show` step. `hmziq-brand init` writes the same three bullets into consumer `AGENTS.md` files. A new file gets all three. An existing file gets only the bullets it lacks, appended without `--force`, and a second run changes nothing.
 
 ### 4.4 Guardrails in `packages/brand-check` and `scripts/`
 
@@ -494,7 +497,7 @@ Every phase ends with `bun run lint` after each edit and `bun run check` before 
 - **`check:parity`:** drop the `rosterStories` import (`scripts/check-parity.ts:1,105,230,246`), update `scripts/parity-roster.ts` (`RE_STORY` / `isSvelteStory`), and validate `docs` anchors against `apps/site/src/demos/`. Make `role`, `docs` and `family`-or-`job` required in `pieces.schema.json`, and drop the `svelte` story-id field and the `storyId` def.
 - **Interaction tests:**
   - Add Vitest browser mode to `packages/brand-svelte`: `vitest`, `@vitest/browser` with the `playwright` provider, `vitest-browser-svelte`, and `vitest.config.ts` reusing `vite.config.ts`.
-  - Port the 70 `play` functions from the 39 files (listed in Appendix B) to `src/lib/**/<name>.test.ts`, each rendering the matching `apps/site/src/demos` Svelte file.
+  - Port the 70 `play` functions from the 39 files (listed in Appendix B) to `src/lib/**/<name>.test.ts`, each rendering a kit harness in `packages/brand-svelte/test/` that mirrors the matching `apps/site/src/demos` Svelte file. The package does not import from `apps/site`.
   - `files` already excludes `dist/**/*.test.*`.
   - Add `bun run --filter @hmziqrs/brand-svelte test` to the root `test` script.
 - **a11y:**
@@ -527,7 +530,7 @@ Every phase ends with `bun run lint` after each edit and `bun run check` before 
 
 ---
 
-## Appendix A: every roster piece mapped (checked: 359 of 359, no duplicates)
+## Appendix A: every roster piece mapped (checked: 335 of 335 pieces.json entries, no duplicates)
 
 ### Docs pages (59)
 
@@ -535,9 +538,9 @@ Every phase ends with `bun run lint` after each edit and `bun run check` before 
 - `foundations/typography`: Typography, Typeset
 - `foundations/spacing-radius-shadow`: Spacing, Radius, Shadow
 - `foundations/materials`: Glass, MaterialCard, MaterialStage, MaterialText, ShaderMaterial, Scene
-- `components/logo`: Wordmark, Mark, FitWordmark, DotName, PixelName, DitherName
-- `components/icon`: BrandIcon, SocialIcon, IconTile
-- `components/brand-art`: Rings, CornerRings, BandArcs, HorizonRings, LineArt, Marker
+- `components/logo`: Wordmark, Mark, FitWordmark, DotName, PixelName, DitherName, PresetWall
+- `components/icon`: BrandIcon, IconTile
+- `components/brand-art`: Rings, CornerRings, BandArcs, HorizonRings, LineArt, Marker, RingPresets
 - `components/backdrop`: MaterialWash, MaterialGrid, DiagonalHatch, RingField, SceneStage, DotField, HeatField, VoxelField, WashGlow
 - `components/button`: Button, IconButton, ButtonLink, ButtonGroup
 - `components/input`: Input, Textarea, InputGroup, PasswordInput, InputOtp
@@ -546,24 +549,24 @@ Every phase ends with `bun run lint` after each edit and `bun run check` before 
 - `components/select`: Select, Combobox
 - `components/date-picker`: Calendar, DatePicker
 - `components/slider`: Slider
-- `components/chip`: TopicChips, FilterChip
+- `components/chip`: Chip, TopicChips, FilterChip
 - `components/search`: SearchBox, DocsSearch, UiCommand, CommandPalette, SearchModal
 - `components/file-drop`: FileDrop
 - `components/preferences`: ThemeToggle, LocaleSwitcher, LocaleSuggest
-- `components/rail`: RailNav, Toc, PostContents, DocsNav, DocsSidebar
-- `components/tab-strip`: Segmented, LineTabs, PageTabs, Tabs
+- `components/rail`: PostContents, DocsSidebar, Rail, RailGroup, RailItem
+- `components/tab-strip`: TabStrip, Tabs
 - `components/menu`: DropdownMenu, ContextMenu, RowActions, Menubar, NavigationMenu
 - `components/nav-bar`: NavBar
 - `components/breadcrumb`: Breadcrumb
 - `components/pagination`: Pagination, TablePagination
 - `components/pager`: PagerLink, DocsPager, BackLink
 - `components/sidebar`: Sidebar
-- `components/copy-row`: CommandBar, CommandBox, LinkBar, CopyButton, Command
+- `components/copy-row`: CopyRow, CopyButton, Command
 - `components/code-block`: CodeBlock, CodeLines, InlineCode, Kbd
 - `components/terminal`: TerminalWindow, TerminalBody, TerminalLine
 - `components/card`: Card, OutlineCard, SurfaceTile, ProjectCard, ProviderCard, PersonCard, CatalogCard, PictureCard, ChannelCard
 - `components/window`: WindowChrome, ProductWindow, DragWindow, AppMock
-- `components/tag`: Tag, Badge, KindTag
+- `components/tag`: Tag, Badge
 - `components/avatar`: Avatar
 - `components/separator`: Separator, AuthDivider
 - `components/dialog`: Dialog, AlertDialog, Sheet, Drawer, RecordSheet
@@ -573,17 +576,17 @@ Every phase ends with `bun run lint` after each edit and `bun run check` before 
 - `components/list-row`: ListRow, Item
 - `components/table`: Table, DataTable, AppTableFrame, TableRecipe, SortableHead, RowCheckbox, SelectAllCheckbox, TableStateRow, BulkActionBar
 - `components/chart`: Chart, ProductVisuals
-- `components/layout`: Container, AppPage, Section, SectionBlock, Bento, StatGrid, ScrollArea, ResizablePanelGroup, AspectRatio, ThemedImage
-- `components/heading`: SectionHead, PageIntro, AppPageHeader, PostHeader, DocsTitle, HeroTitle, AccentTitle, ResolveTitle, NumberedHeading
+- `components/layout`: Container, AppPage, Section, SectionBlock, Bento, StatGrid, ScrollArea, ResizablePanelGroup, AspectRatio, ThemedImage, ReadingShell
 - `components/notice`: Notice, Alert, Banner, Announcement, ConsentBanner
 - `components/toast`: Toaster, Sonner
 - `components/progress`: Progress, RingGauge, SegmentedMeter, UsageMeter, StatusRing, Spinner
-- `components/skeleton`: Skeleton, SkeletonText, SkeletonTable, SkeletonStats, SkeletonDetails, SkeletonSettings, TableSkeletonRows
-- `components/empty-state`: EmptyState, EmptyNote, NoResults, Empty, ErrorState, DataState, StatusPanel
+- `components/skeleton`: Skeleton, SkeletonSettings
+- `components/empty-state`: EmptyState, NoResults, Empty, ErrorState, DataState, StatusPanel
 - `components/confirm`: InlineConfirm, ConfirmAction
 - `components/stat`: StatTile, StatCard, BigNumbers, MetricTrend, RollingNumber
+- `components/heading`: SectionHead, PageIntro, AppPageHeader, PostHeader, DocsTitle, HeroTitle, AccentTitle, ResolveTitle, NumberedHeading
 - `components/prose`: Prose, RichBlocks, DocsBlocks, SummaryBox, PullQuote, Bullets, CheckList, Checks
-- `components/timeline`: Timeline, ReleaseTimeline, ExperienceRail
+- `components/timeline`: Timeline, ReleaseTimeline
 - `components/post-meta`: PostMeta, Byline, ShareBar
 - `components/comments`: CommentList, CommentComposer, CommentThread
 - `components/notification-list`: NotificationList
@@ -595,20 +598,20 @@ Every phase ends with `bun run lint` after each edit and `bun run check` before 
 
 - `live-widget cluster (removed per user decision)`: LiveWidget, LiveActivity, LiveNotification, LiveDemo, LivePages
 
-### Blocks wall (101)
+### Blocks wall (92 roster entries)
 
 - `blocks/heroes`: HeroShell, Hero, ProductHero, BrandHero, PersonalHero, HeroLede, HeroActions, HeroNotes, HeroNote
-- `blocks/footers`: FooterShell, SiteFooter, MaterialFooter, DotFooter, GlyphFooter, HeatFooter, VoxelFooter, HatchFooter, CalmFooter, FooterColumns, FooterFamily, FooterSocials, FooterBrand, FooterBottom
+- `blocks/footers` (7 after the 2.8 fold): FooterShell, SiteFooter, FooterColumns, FooterFamily, FooterSocials, FooterBrand, FooterBottom
 - `blocks/sections`: CtaPanel, GlassBand, NewsletterBand, PictureGrid, PictureSection, SurfaceBento, ProjectsSection, CatalogSection, StepCards, FlowSteps, StepsSection, BookSteps, Testimonials, CommitmentCards, ReleaseLoop, InstallBlock, FaqSection, ContactChannels, CryptoDonate, TopicCards, ReleasePicture, ReleaseHead, ReleaseNotes, PastReleases, ReleaseFilters, CollectionToolbar, SortMenu
 - `blocks/pages`: PricingPage, PricingCard, PricingCompare, AboutPage, AboutEssay, ContactPage, ContactDirect, LegalSection, LegalPage, LegalDocument, FaqDocument, FaqPage, NotFoundPage, CvPage, ServicesPage, InstallPage, DownloadPage, ProviderPage, ProjectDetail, ProjectIndex, ProjectRows, PostList, MagazineIndex, BlogIndex, PostCard, PostArticle, ReleaseDesk, ReleaseTimelinePage, DocsReference, DocsLayout, SitePage
 - `blocks/app`: AppShell, WorkspaceSwitcher, UserMenu, SettingsBlock, SettingsFooter, FormFooter, FormActions, SettingsSection, AuthLayout, SignInForm, SignUpForm, ForgotPasswordForm, ResetPasswordForm, VerifyEmail, ProviderButtons, DetailList, DetailSection
-- `blocks/templates`: SystemOverview, PresetWall, RingPresets
+- `blocks/templates`: SystemOverview
 
-### Internal (18)
+### Internal (17)
 
 - `setup (one guide page, not components)`: SiteLayout, SiteHead, LocalizedHead, ThemeInit, TweaksInit, FirebaseAnalytics, BrandDevCheck
 - `tools (apps/site /tools, not kit docs)`: LogoTweaker, LatticeTweaker, RingTweaker, ShaderStudio, CarbonTweaker, MaterialTextTweaker, TweaksPanel
-- `brand guide (folded into Foundations/intro prose)`: BrandDocs, Icons, Signature, CustomComponents
+- `brand guide (Introduction prose)`: Icons, Signature, CustomComponents (BrandDocs was removed from the roster)
 
 ## Appendix B: the 39 story files with play functions (70 plays) to port in Phase 3
 

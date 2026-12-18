@@ -111,6 +111,10 @@ const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeSt
     element.style.left = "";
   };
 
+  const hideBridges = (root: ParentNode) => {
+    for (const input of root.querySelectorAll<HTMLInputElement>("[data-sw-slider-input]")) input.hidden = true;
+  };
+
   document.addEventListener(
     "keydown",
     (event) => {
@@ -163,11 +167,13 @@ const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeSt
   }
 
   for (const part of document.querySelectorAll<HTMLElement>("[data-sw-slider] [data-slot='slider-thumb'], [data-sw-slider] [data-slot='slider-range']")) mirrorInset(part);
+  hideBridges(document);
   const observer = new MutationObserver((records) => {
     for (const record of records) {
+      if (record.type === "childList") hideBridges(document);
       const part = record.target as HTMLElement;
       if (part.matches("[data-slot='slider-thumb'], [data-slot='slider-range']")) mirrorInset(part);
     }
   });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["style"], subtree: true });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["style"], childList: true, subtree: true });
 </script>

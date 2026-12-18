@@ -11,7 +11,7 @@ interface Props extends CopyRowProps {
   class?: string;
 }
 
-const { value, kind = "command", size = "card", width = "fit", copy = "label", labels, "data-slot": slot = "copy-row", class: className, ...rest } = Astro.props;
+const { value, kind = "command", size = "card", width = "fit", copy = "label", labels, oncopied: _oncopied, "data-slot": slot = "copy-row", class: className, ...rest } = Astro.props;
 const display = kind === "url" ? value.replace("https://", "") : value;
 const copyLabel = labels?.copy ?? (kind === "url" ? brandkit_kit_share_copy() : brandkit_common_copy());
 ---

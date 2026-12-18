@@ -45,6 +45,11 @@
         }
       ],
       "replaces": ["RailNav", "Toc", "DocsNav"],
+      "replacedBy": {
+        "RailNav": "Rail driver=static",
+        "Toc": "Rail driver=scrollspy",
+        "DocsNav": "Rail groups driver=route filter"
+      },
       "invariants": [
         "[data-slot=toc] is read by brand-core/firebase-analytics toc_click",
         "RTL: marker placed from inline-start"
@@ -112,6 +117,7 @@
         }
       ],
       "replaces": ["SocialIcon"],
+      "replacedBy": { "SocialIcon": "BrandIcon platform" },
       "invariants": ["A platform icon without a label is hidden from assistive tech; with a label it is role=img"],
       "doNot": ["Give a single glyph its own component or docs page", "Inline an SVG path for a platform logo"]
     },
@@ -142,7 +148,15 @@
         }
       ],
       "replaces": ["CommandBar", "CommandBox", "LinkBar"],
-      "invariants": ["CopyButton dispatches brand:copied, read by analytics"],
+      "replacedBy": {
+        "CommandBar": "CopyRow kind=command size=card",
+        "CommandBox": "CopyRow kind=command size=control copy=icon",
+        "LinkBar": "CopyRow kind=url size=card"
+      },
+      "invariants": [
+        "CopyButton dispatches brand:copied, read by analytics",
+        "CopyRow has no Astro callback: listen for brand:copied on the row, which CopyButton bubbles"
+      ],
       "doNot": ["Build a copy row from a div and CopyButton", "Wrap CopyRow to preset kind or size"],
       "classes": "recipes.copyRow"
     },
@@ -167,6 +181,7 @@
         }
       ],
       "replaces": ["KindTag"],
+      "replacedBy": { "KindTag": "Tag tone=KIND_TONE[kind] data-kind=kind" },
       "invariants": ["Tone maps live in brand-core: KIND_TONE, statusTone"],
       "doNot": ["Write a new pill span", "Use Badge outside ui/", "Wrap Tag to preset a tone"],
       "classes": "tagSurface (brand-core/tones)"
@@ -207,7 +222,8 @@
       "props": "TabStripProps",
       "variants": {
         "segmented": "Small bordered group with a tinted selected item",
-        "line": "Underline on the selected item, for page or section tabs"
+        "line": "Underline on the selected item, for page or section tabs",
+        "icons": "An icon before the label on any variant or driver. It is decorative, so the label stays the accessible name"
       },
       "drivers": {
         "panel": {
@@ -238,6 +254,11 @@
         }
       ],
       "replaces": ["Segmented", "LineTabs", "PageTabs"],
+      "replacedBy": {
+        "Segmented": "TabStrip variant=segmented driver=pressed",
+        "LineTabs": "TabStrip variant=line driver=panel",
+        "PageTabs": "TabStrip variant=line driver=route"
+      },
       "invariants": ["The count is always a Tag", "Panel and route: arrows move, Home/End jump, RTL swaps arrows"],
       "doNot": ["Hand-roll role=tab buttons", "Build a pill count", "Wrap TabStrip to preset a variant"],
       "classes": "recipes.tabStrip / recipes.tabStripItem"
@@ -248,7 +269,9 @@
       "parts": [],
       "docs": "/docs/components/logo/",
       "props": "WordmarkProps",
-      "variants": {},
+      "variants": {
+        "wordmark": "The site name as a sans wordmark, sized by the text size around it"
+      },
       "drivers": {},
       "recipes": [
         {
@@ -350,11 +373,11 @@
         },
         {
           "need": "One-line note where a list is empty",
-          "compose": "EmptyNote"
+          "compose": "EmptyState size=inline"
         }
       ],
       "replaces": [],
-      "invariants": ["EmptyNote is one line; EmptyState carries the title, description and actions"],
+      "invariants": ["size=inline is one line; size=block carries the title, description and actions"],
       "doNot": ["Build an empty panel from a grey block and a paragraph", "Wrap EmptyState to preset its art"]
     },
     {
@@ -367,19 +390,23 @@
       "recipes": [
         {
           "need": "Loading line of text",
-          "compose": "SkeletonText"
+          "compose": "Skeleton shape=text"
         },
         {
-          "need": "Loading table rows",
-          "compose": "SkeletonTable or TableSkeletonRows"
+          "need": "Loading table with its outline",
+          "compose": "Skeleton shape=table"
+        },
+        {
+          "need": "Loading rows inside a real table",
+          "compose": "Skeleton shape=table-rows"
         },
         {
           "need": "Loading stat cards",
-          "compose": "SkeletonStats"
+          "compose": "Skeleton shape=stats"
         },
         {
           "need": "Loading detail panel",
-          "compose": "SkeletonDetails"
+          "compose": "Skeleton shape=details"
         },
         {
           "need": "Loading settings form",
@@ -405,19 +432,42 @@
         },
         {
           "need": "Plain footer with a social link list",
-          "compose": "SiteFooter, the calm look (CalmFooter is its deprecated alias)"
+          "compose": "SiteFooter variant=\"calm\", the calm look"
         },
         {
           "need": "Footer with a dot, glyph, heat, hatch, material or voxel backdrop",
-          "compose": "SiteFooter with that backdrop (MaterialFooter, DotFooter and the rest)"
+          "compose": "SiteFooter backdrop=\"dot\" (or glyph, heat, hatch, material, voxel)"
         }
       ],
       "replaces": ["CalmFooter"],
+      "replacedBy": { "CalmFooter": "SiteFooter variant=calm" },
       "invariants": ["Every footer variant renders through FooterShell"],
       "doNot": [
         "Build a footer from a bare footer element and links",
         "Copy FooterShell's slot layout into a new footer"
       ]
+    },
+    {
+      "family": "timeline",
+      "primitive": "Timeline",
+      "docs": "/docs/components/timeline/",
+      "props": "TimelineProps",
+      "variants": {
+        "axis": "Horizontal axis line with a tick per item, for dated entries"
+      },
+      "drivers": {},
+      "recipes": [
+        {
+          "need": "Dated career or experience rail",
+          "compose": "Timeline variant=\"axis\""
+        },
+        {
+          "need": "Release history",
+          "compose": "ReleaseTimeline"
+        }
+      ],
+      "replaces": [],
+      "doNot": ["Hand-roll a dated rail with a line and dots beside Timeline"]
     }
   ]
 }

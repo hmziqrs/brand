@@ -6,9 +6,7 @@ import type {
   CommandPaletteItem,
   ContactMessage,
   DropItem,
-  ExperienceRole,
   FlowStepData,
-  LineTab,
   MarqueeItem,
   NewsletterMessage,
   NotificationItem,
@@ -48,7 +46,6 @@ import type {
   Picture,
   Side,
   Social,
-  TocItem,
   TurnstileOptions,
 } from "../vocabulary.ts";
 
@@ -298,12 +295,6 @@ export type TerminalBodyProps = {
   style?: string | Record<string, string>;
 };
 
-export type TocProps = {
-  items: TocItem[];
-  current?: string;
-  numbered?: boolean;
-};
-
 export type VoxelFieldProps = {
   size?: number;
   reach?: number;
@@ -345,20 +336,6 @@ export type CodeBlockLabels = {
   versions: string;
 };
 
-export type CommandBarLabels = {
-  copy: string;
-};
-
-export type CommandBarProps = {
-  command: string;
-  copy?: boolean;
-  labels?: Partial<CommandBarLabels>;
-};
-
-export type CommandBoxProps = {
-  command: string;
-};
-
 export type CornerRingsProps = {
   seed: string;
   color?: string;
@@ -385,13 +362,6 @@ export type RingsProps = {
   tall?: boolean;
   speed?: number;
   labels?: Partial<RingsLabels>;
-};
-
-export type SegmentedProps = {
-  label: string;
-  options: readonly { value: string; label: string }[];
-  value: string;
-  onvaluechange?: (value: string) => void;
 };
 
 export type FooterFamilyLabels = {
@@ -452,6 +422,7 @@ export type CopyRowProps = {
   width?: "fit" | "wide";
   copy?: "label" | "icon" | "none";
   labels?: Partial<CopyRowLabels>;
+  oncopied?: (text: string) => void;
   "data-slot"?: string;
 };
 
@@ -477,10 +448,6 @@ export type PictureCardProps = {
 export type CodeLinesProps = {
   code: string;
   lang?: CodeLanguage;
-};
-
-export type ExperienceRailProps = {
-  roles: ExperienceRole[];
 };
 
 export type TerminalLineProps = {
@@ -537,6 +504,15 @@ export type FooterSocialsProps = {
 
 export type SiteFooterLabels = {
   followRss: string;
+  hint: string;
+};
+
+export type FooterBackdrop = "none" | "dot" | "glyph" | "hatch" | "heat" | "material" | "voxel";
+
+export type FooterCta = {
+  title: string;
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
 };
 
 export type SiteFooterProps = {
@@ -561,6 +537,14 @@ export type SiteFooterProps = {
   github?: string;
   x?: string;
   size?: "default" | "wide";
+  backdrop?: FooterBackdrop;
+  hint?: string;
+  status?: string | { label: string; href?: string };
+  command?: string;
+  contact?: { label: string; href: string };
+  cta?: FooterCta;
+  aside?: string;
+  preset?: string;
 };
 
 export type NavBarProps = {
@@ -771,11 +755,6 @@ export type ThemeInitProps = {
   key?: string;
 };
 
-export type SocialIconProps = {
-  platform: SocialPlatform;
-  label?: string;
-};
-
 export type ThemedImageProps = {
   image: Picture;
   loading?: "lazy" | "eager";
@@ -861,12 +840,6 @@ export type NotificationListProps = {
   readable?: boolean;
   labels?: Partial<NotificationListLabels>;
   onread?: (ids: string[]) => void;
-};
-
-export type LineTabsProps = {
-  tabs: LineTab[];
-  value?: string;
-  label: string;
 };
 
 export type DonateWalletLabels = {

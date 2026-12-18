@@ -1,4 +1,5 @@
-import { DOCS_GROUPS, docsPages, type DocsPage, type PropsTable } from "@hmziqrs/brand-roster/docs";
+import { DOCS_GROUPS, docsPages, importSegments, type DocsPage, type PropsTable } from "@hmziqrs/brand-roster/docs";
+import registry from "@hmziqrs/brand-roster/registry.json";
 import type { DocsMenuGroup } from "@hmziqrs/brand-core/docs-reference";
 import propsJson from "../../data/props.json";
 
@@ -34,6 +35,9 @@ export const componentCopy = {
   required: "Required",
   requirement: "Requirement",
   invariants: "Invariants",
+  noRecipes: "No composition recipe is recorded for this piece.",
+  noProps: "No props type is recorded for this piece.",
+  noInvariants: "No data-slot or event contract is recorded for this piece.",
   doNot: "Do not",
 } as const;
 
@@ -83,6 +87,11 @@ export function sidebarMenu(): DocsMenuGroup[] {
 
 export function hrefForSlug(slug: string): string {
   return docsPages().find((page) => page.slug === slug)?.href ?? "/docs/";
+}
+
+export function importParts(page: DocsPage): { code: boolean; text: string }[] {
+  const line = registry.pages.find((entry) => entry.href === page.href)?.importLine;
+  return line ? importSegments(line) : [];
 }
 
 export function propTables(page: DocsPage): { type: string; rows: PropsTable[string] }[] {

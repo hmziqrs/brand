@@ -132,7 +132,7 @@ export function bindRail(root: HTMLElement): () => void {
     const open = toggle.getAttribute("aria-expanded") !== "true";
     toggle.setAttribute("aria-expanded", String(open));
     const label = open ? toggle.dataset.collapseLabel : toggle.dataset.expandLabel;
-    if (label !== undefined) toggle.setAttribute("aria-label", label);
+    if (label !== undefined && toggle.hasAttribute("aria-label")) toggle.setAttribute("aria-label", label);
     const controls = toggle.getAttribute("aria-controls");
     const list = controls ? document.getElementById(controls) : null;
     if (list) list.hidden = !open;

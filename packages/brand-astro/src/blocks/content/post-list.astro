@@ -9,7 +9,7 @@ import type { PostItem, Root } from "#brand/types.ts";
 import { getLocale } from "$paraglide/runtime.js";
 import { brandkit_kit_post_empty } from "$paraglide/messages/brandkit_kit_post_empty.js";
 import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import LineArt from "#brand/components/line-art.astro";
 import PictureCard from "#brand/components/picture-card.astro";
 import NumberedHeading from "#brand/components/numbered-heading.astro";
@@ -73,7 +73,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         </div>
       )}
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   ) : variant === "cards" && promote ? (
@@ -91,7 +91,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         ))}
       </div>
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   ) : variant === "cards" ? (
@@ -105,7 +105,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         </div>
       )}
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   ) : variant === "rows" ? (
@@ -145,7 +145,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         </div>
       )}
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   ) : (
@@ -178,7 +178,7 @@ const readLabel = labels?.read ?? brandkit_kit_post_read();
         </ul>
       )}
       <div data-empty hidden={!none}>
-        <EmptyNote>{emptyLabel}</EmptyNote>
+        <EmptyState size="inline">{emptyLabel}</EmptyState>
       </div>
     </div>
   )

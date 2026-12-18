@@ -12,6 +12,14 @@ export default defineConfig({
   site: "https://brand.hmziq.rs",
   output: "static",
   trailingSlash: "always",
+  redirects: {
+    "/blocks/footers/material-footer/": "/blocks/footers/#site-footer",
+    "/blocks/footers/dot-footer/": "/blocks/footers/#site-footer",
+    "/blocks/footers/glyph-footer/": "/blocks/footers/#site-footer",
+    "/blocks/footers/heat-footer/": "/blocks/footers/#site-footer",
+    "/blocks/footers/voxel-footer/": "/blocks/footers/#site-footer",
+    "/blocks/footers/hatch-footer/": "/blocks/footers/#site-footer",
+  },
   devToolbar: { enabled: false },
   integrations: [brand({ site: "./src/site.ts", css: "all", check: "error", search: true }), svelte()],
   vite: {

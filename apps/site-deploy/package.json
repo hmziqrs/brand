@@ -3,10 +3,9 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
-  "description": "Deploys brand.hmziq.rs: the built site at / and the kit's Storybook at /storybook/, as static files on Cloudflare Workers.",
+  "description": "Deploys brand.hmziq.rs: the built site at /, as static files on Cloudflare Workers.",
   "scripts": {
     "build:site": "bun run --cwd ../site build",
-    "build:storybook": "bun run --cwd ../../packages/brand-svelte build-storybook",
     "assemble": "bun run --parallel 'build:*' && bun scripts/assemble.ts",
     "bundle": "bun scripts/assemble.ts && cf deploy ./dist --dry-run",
     "deploy:check": "bun run --parallel 'build:*' && bun run bundle",

@@ -3,15 +3,15 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-type Piece = { name: string; group: string; page?: string; svelte?: string | null; astro?: string | null };
-type View = { label: string; url: string };
+type Piece = { name: string; group: string; page?: string; docs?: string | null; astro?: string | null };
+type View = { label: string; url: string; kit?: "svelte" | "astro" };
 type Shot = { subject: string; theme: string; width: number; label: string; file: string };
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(root, "compare");
 const roster: Piece[] = JSON.parse(readFileSync(join(root, "packages/brand-roster/pieces.json"), "utf8")).pieces;
 
-const SVELTE = process.env.SVELTE_URL ?? "http://localhost:6007";
+const DOCS = process.env.DOCS_URL ?? "http://localhost:4700";
 const ASTRO = process.env.ASTRO_URL ?? "http://localhost:4321";
 const SVELTE_APP = process.env.SVELTE_APP_URL ?? "http://localhost:5173";
 const ASTRO_APP = process.env.ASTRO_APP_URL ?? "http://localhost:4322";
@@ -20,7 +20,7 @@ const [argument, ...pagePaths] = process.argv.slice(2);
 const reportOnly = argument === "--report";
 const themes = ["dark", "light"] as const;
 const widths = [360, 1280];
-const viewLabels = ["svelte", "astro", "svelte-app", "astro-app"];
+const viewLabels = ["docs", "svelte", "astro", "svelte-app", "astro-app"];
 
 const galleryPage = new Map<string, string>();
 for (const name of readdirSync(join(root, "boilerplates/astro-app/src/pages/kit"))) {
@@ -51,6 +51,14 @@ async function captureTarget(browser: Browser, subject: Subject, target: Target,
     await context.close();
     return;
   }
+  if (target.kit) {
+    const anchor = target.url.split("#")[1];
+    const scope = anchor ? page.locator(`[id="${anchor}"]`).first() : page;
+    const control = scope.locator(`[data-role=kit] button[data-value=${target.kit}]`).first();
+    await control.scrollIntoViewIfNeeded();
+    await control.click();
+    await page.waitForTimeout(1200);
+  }
   await page.evaluate((dark: boolean) => {
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.classList.toggle("light", !dark);
@@ -69,7 +77,8 @@ function views(subject: Piece): View[] {
     ];
   }
   return [
-    subject.svelte && { label: "svelte", url: `${SVELTE}/iframe.html?id=${subject.svelte}&viewMode=story` },
+    subject.docs && { label: "docs", url: `${DOCS}${subject.docs}` },
+    subject.docs && { label: "svelte", url: `${DOCS}${subject.docs}`, kit: "svelte" },
     subject.astro &&
       subject.astro !== "not yet" && {
         label: "astro",
@@ -123,6 +132,7 @@ try {
   for (const subject of subjects) {
     if (!browser) break;
     const targets = views(subject);
+    if (!subject.page && !subject.docs) console.log(`- ${subject.name}: no docs anchor, Svelte view not shot`);
     if (!targets.length) {
       console.log(`- ${subject.name}: nothing to shoot yet`);
       continue;
@@ -141,7 +151,7 @@ for (const subject of subjects) display.set(slug(subject.name), subject.name);
 
 const onDisk = new Map<string, Map<string, string>>();
 for (const file of readdirSync(OUT).sort()) {
-  const match = /^(.*)-(svelte|astro|svelte-app|astro-app)-(dark|light)-(\d+)\.png$/.exec(file);
+  const match = /^(.*)-(docs|svelte|astro|svelte-app|astro-app)-(dark|light)-(\d+)\.png$/.exec(file);
   if (!match) continue;
   const [, subject, label, theme, width] = match;
   if (subject === undefined) continue;

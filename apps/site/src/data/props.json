@@ -379,108 +379,6 @@
       "optional": true
     }
   ],
-  "CalmFooterProps": [
-    {
-      "name": "x",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "github",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "rss",
-      "type": "string | false",
-      "optional": true
-    },
-    {
-      "name": "labels",
-      "type": "Partial<SiteFooterLabels>",
-      "optional": true
-    },
-    {
-      "name": "wordmark",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "site",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "lede",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "tagline",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "columns",
-      "type": "readonly FooterColumn[]",
-      "optional": true
-    },
-    {
-      "name": "note",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "maker",
-      "type": "string | false",
-      "optional": true
-    },
-    {
-      "name": "family",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "more",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "credit",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "signature",
-      "type": "string | false",
-      "optional": true
-    },
-    {
-      "name": "edit",
-      "type": "Link",
-      "optional": true
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "legal",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "socials",
-      "type": "readonly (Social | { label: string; href: string; })[]",
-      "optional": true
-    },
-    {
-      "name": "size",
-      "type": "\"default\" | \"wide\"",
-      "optional": true
-    }
-  ],
   "CatalogCardProps": [
     {
       "name": "item",
@@ -680,30 +578,6 @@
       "name": "lang",
       "type": "CodeLanguage",
       "optional": true
-    }
-  ],
-  "CommandBarProps": [
-    {
-      "name": "command",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "copy",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "labels",
-      "type": "Partial<CommandBarLabels>",
-      "optional": true
-    }
-  ],
-  "CommandBoxProps": [
-    {
-      "name": "command",
-      "type": "string",
-      "optional": false
     }
   ],
   "CommandPaletteProps": [
@@ -996,12 +870,12 @@
   "ContainerProps": [
     {
       "name": "width",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
+      "type": "\"default\" | \"narrow\" | \"wide\"",
       "optional": true
     },
     {
       "name": "size",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
+      "type": "\"default\" | \"narrow\" | \"wide\"",
       "optional": true
     }
   ],
@@ -1066,6 +940,11 @@
     {
       "name": "labels",
       "type": "Partial<CopyRowLabels>",
+      "optional": true
+    },
+    {
+      "name": "oncopied",
+      "type": "((text: string) => void)",
       "optional": true
     },
     {
@@ -1322,33 +1201,6 @@
       "optional": true
     }
   ],
-  "DocsNavProps": [
-    {
-      "name": "menu",
-      "type": "DocsMenuGroup[]",
-      "optional": false
-    },
-    {
-      "name": "current",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "go",
-      "type": "(key: string) => string",
-      "optional": false
-    },
-    {
-      "name": "query",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "labels",
-      "type": "Partial<DocsNavLabels>",
-      "optional": true
-    }
-  ],
   "DocsPagerProps": [
     {
       "name": "prev",
@@ -1521,63 +1373,6 @@
       "optional": true
     }
   ],
-  "DotFooterProps": [
-    {
-      "name": "family",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "size",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
-      "optional": true
-    },
-    {
-      "name": "site",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "maker",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "tagline",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "columns",
-      "type": "readonly FooterColumn[]",
-      "optional": false
-    },
-    {
-      "name": "status",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "socials",
-      "type": "readonly (Social | { label: string; href: string; })[]",
-      "optional": true
-    },
-    {
-      "name": "legal",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "credit",
-      "type": "boolean",
-      "optional": true
-    }
-  ],
   "DotNameProps": [
     {
       "name": "word",
@@ -1644,8 +1439,12 @@
       "optional": true
     }
   ],
-  "EmptyNoteProps": [],
   "EmptyStateProps": [
+    {
+      "name": "size",
+      "type": "\"inline\" | \"block\"",
+      "optional": true
+    },
     {
       "name": "art",
       "type": "\"icon\" | \"none\" | \"rings\"",
@@ -1675,18 +1474,6 @@
       "name": "description",
       "type": "string",
       "optional": true
-    },
-    {
-      "name": "size",
-      "type": "\"compact\" | \"page\" | \"section\"",
-      "optional": true
-    }
-  ],
-  "ExperienceRailProps": [
-    {
-      "name": "roles",
-      "type": "ExperienceRole[]",
-      "optional": false
     }
   ],
   "FaqDocumentProps": [
@@ -1916,7 +1703,7 @@
     },
     {
       "name": "size",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
+      "type": "\"default\" | \"narrow\" | \"wide\"",
       "optional": true
     },
     {
@@ -1992,126 +1779,7 @@
     },
     {
       "name": "as",
-      "type": "\"section\" | \"div\" | \"article\" | \"aside\" | \"nav\" | \"header\" | \"span\" | \"li\"",
-      "optional": true
-    }
-  ],
-  "GlyphFooterProps": [
-    {
-      "name": "family",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "size",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
-      "optional": true
-    },
-    {
-      "name": "site",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "maker",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "tagline",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "columns",
-      "type": "readonly FooterColumn[]",
-      "optional": false
-    },
-    {
-      "name": "hint",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "socials",
-      "type": "readonly (Social | { label: string; href: string; })[]",
-      "optional": true
-    },
-    {
-      "name": "legal",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "credit",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "labels",
-      "type": "Partial<GlyphFooterLabels>",
-      "optional": true
-    }
-  ],
-  "HatchFooterProps": [
-    {
-      "name": "family",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "size",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
-      "optional": true
-    },
-    {
-      "name": "site",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "maker",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "tagline",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "columns",
-      "type": "readonly FooterColumn[]",
-      "optional": false
-    },
-    {
-      "name": "contact",
-      "type": "{ label: string; href: string; }",
-      "optional": true
-    },
-    {
-      "name": "socials",
-      "type": "readonly (Social | { label: string; href: string; })[]",
-      "optional": true
-    },
-    {
-      "name": "legal",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "credit",
-      "type": "boolean",
+      "type": "\"div\" | \"section\" | \"article\" | \"aside\" | \"nav\" | \"header\" | \"span\" | \"li\"",
       "optional": true
     }
   ],
@@ -2129,73 +1797,6 @@
     {
       "name": "lift",
       "type": "number",
-      "optional": true
-    }
-  ],
-  "HeatFooterProps": [
-    {
-      "name": "family",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "size",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
-      "optional": true
-    },
-    {
-      "name": "site",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "maker",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "tagline",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "columns",
-      "type": "readonly FooterColumn[]",
-      "optional": false
-    },
-    {
-      "name": "command",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "status",
-      "type": "{ label: string; href: string; }",
-      "optional": true
-    },
-    {
-      "name": "socials",
-      "type": "readonly (Social | { label: string; href: string; })[]",
-      "optional": true
-    },
-    {
-      "name": "legal",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "credit",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "aside",
-      "type": "string",
       "optional": true
     }
   ],
@@ -2378,23 +1979,6 @@
       "optional": true
     }
   ],
-  "KindTagProps": [
-    {
-      "name": "kind",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "count",
-      "type": "number",
-      "optional": true
-    },
-    {
-      "name": "tone",
-      "type": "Tone",
-      "optional": true
-    }
-  ],
   "LegalDocumentProps": [
     {
       "name": "doc",
@@ -2465,40 +2049,6 @@
     {
       "name": "held",
       "type": "boolean",
-      "optional": true
-    }
-  ],
-  "LineTabsProps": [
-    {
-      "name": "tabs",
-      "type": "LineTab[]",
-      "optional": false
-    },
-    {
-      "name": "value",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "optional": false
-    }
-  ],
-  "LinkBarProps": [
-    {
-      "name": "url",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "labels",
-      "type": "Partial<LinkBarLabels>",
       "optional": true
     }
   ],
@@ -2756,73 +2306,6 @@
     },
     {
       "name": "sizes",
-      "type": "string",
-      "optional": true
-    }
-  ],
-  "MaterialFooterProps": [
-    {
-      "name": "family",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "size",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
-      "optional": true
-    },
-    {
-      "name": "site",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "maker",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "tagline",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "columns",
-      "type": "FooterColumn[]",
-      "optional": false
-    },
-    {
-      "name": "cta",
-      "type": "{ title: string; primary: { label: string; href: string; }; secondary?: { label: string; href: string; } | undefined; }",
-      "optional": true
-    },
-    {
-      "name": "status",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "legal",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "credit",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "aside",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "preset",
       "type": "string",
       "optional": true
     }
@@ -3561,6 +3044,11 @@
       "optional": true
     },
     {
+      "name": "contentsSide",
+      "type": "\"left\" | \"right\"",
+      "optional": true
+    },
+    {
       "name": "share",
       "type": "boolean | Partial<Omit<ShareBarProps, \"url\" | \"title\">>",
       "optional": true
@@ -3572,7 +3060,7 @@
     },
     {
       "name": "header",
-      "type": "{ width?: \"wide\" | \"narrow\" | undefined; align?: \"start\" | \"rail\" | undefined; coverMode?: \"band\" | \"frame\" | undefined; }",
+      "type": "{ width?: \"narrow\" | \"wide\" | undefined; align?: \"start\" | \"rail\" | undefined; coverMode?: \"band\" | \"frame\" | undefined; }",
       "optional": true
     },
     {
@@ -3681,7 +3169,7 @@
     },
     {
       "name": "variant",
-      "type": "\"left\" | \"right\" | \"inline\" | \"float\" | \"rail\"",
+      "type": "\"left\" | \"inline\" | \"right\" | \"float\" | \"rail\"",
       "optional": true
     },
     {
@@ -3778,7 +3266,7 @@
     },
     {
       "name": "width",
-      "type": "\"wide\" | \"narrow\"",
+      "type": "\"narrow\" | \"wide\"",
       "optional": true
     },
     {
@@ -3798,7 +3286,7 @@
     },
     {
       "name": "layout",
-      "type": "\"wide\" | \"narrow\"",
+      "type": "\"narrow\" | \"wide\"",
       "optional": true
     },
     {
@@ -4189,7 +3677,7 @@
   "ProseProps": [
     {
       "name": "size",
-      "type": "\"compact\" | \"page\" | \"post\"",
+      "type": "\"compact\" | \"post\" | \"page\"",
       "optional": true
     },
     {
@@ -4323,33 +3811,6 @@
     {
       "name": "labels",
       "type": "Partial<RailLabels>",
-      "optional": true
-    }
-  ],
-  "RailNavProps": [
-    {
-      "name": "items",
-      "type": "readonly RailNavItem[]",
-      "optional": false
-    },
-    {
-      "name": "current",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "numbered",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "kind",
-      "type": "\"page\" | \"location\"",
-      "optional": true
-    },
-    {
-      "name": "data-slot",
-      "type": "string",
       "optional": true
     }
   ],
@@ -4583,7 +4044,7 @@
     },
     {
       "name": "variant",
-      "type": "\"columns\" | \"summary\" | \"grouped\" | \"tagged\" | \"tabs\"",
+      "type": "\"summary\" | \"grouped\" | \"tagged\" | \"columns\" | \"tabs\"",
       "optional": true
     },
     {
@@ -5058,28 +4519,6 @@
       "optional": true
     }
   ],
-  "SegmentedProps": [
-    {
-      "name": "label",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "options",
-      "type": "readonly { value: string; label: string; }[]",
-      "optional": false
-    },
-    {
-      "name": "value",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "onvaluechange",
-      "type": "((value: string) => void)",
-      "optional": true
-    }
-  ],
   "ServicesPageProps": [
     {
       "name": "title",
@@ -5356,6 +4795,46 @@
       "name": "size",
       "type": "\"default\" | \"wide\"",
       "optional": true
+    },
+    {
+      "name": "backdrop",
+      "type": "FooterBackdrop",
+      "optional": true
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "status",
+      "type": "string | { label: string; href?: string | undefined; }",
+      "optional": true
+    },
+    {
+      "name": "command",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "contact",
+      "type": "{ label: string; href: string; }",
+      "optional": true
+    },
+    {
+      "name": "cta",
+      "type": "FooterCta",
+      "optional": true
+    },
+    {
+      "name": "aside",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "name": "preset",
+      "type": "string",
+      "optional": true
     }
   ],
   "SiteHeadProps": [
@@ -5591,18 +5070,6 @@
     {
       "name": "back",
       "type": "Link",
-      "optional": true
-    }
-  ],
-  "SocialIconProps": [
-    {
-      "name": "platform",
-      "type": "SocialPlatform",
-      "optional": false
-    },
-    {
-      "name": "label",
-      "type": "string",
       "optional": true
     }
   ],
@@ -5992,23 +5459,6 @@
       "optional": true
     }
   ],
-  "TocProps": [
-    {
-      "name": "items",
-      "type": "TocItem[]",
-      "optional": false
-    },
-    {
-      "name": "current",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "numbered",
-      "type": "boolean",
-      "optional": true
-    }
-  ],
   "TopicCardsProps": [
     {
       "name": "items",
@@ -6204,68 +5654,6 @@
     },
     {
       "name": "quiet",
-      "type": "boolean",
-      "optional": true
-    }
-  ],
-  "VoxelFooterProps": [
-    {
-      "name": "family",
-      "type": "boolean",
-      "optional": true
-    },
-    {
-      "name": "size",
-      "type": "\"default\" | \"wide\" | \"narrow\"",
-      "optional": true
-    },
-    {
-      "name": "site",
-      "type": "string",
-      "optional": false
-    },
-    {
-      "name": "maker",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "tagline",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "columns",
-      "type": "FooterColumn[]",
-      "optional": false
-    },
-    {
-      "name": "cta",
-      "type": "{ title: string; primary: { label: string; href: string; }; secondary?: { label: string; href: string; } | undefined; }",
-      "optional": true
-    },
-    {
-      "name": "command",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "socials",
-      "type": "readonly (Social | { label: string; href: string; })[]",
-      "optional": true
-    },
-    {
-      "name": "legal",
-      "type": "string",
-      "optional": true
-    },
-    {
-      "name": "credit",
       "type": "boolean",
       "optional": true
     }

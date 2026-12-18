@@ -22,7 +22,7 @@
 		if (!el) return;
 		let alive = true;
 		const measure = () => {
-			if (alive) ratio = el.getBoundingClientRect().width / 100;
+			if (alive) ratio = el.getBoundingClientRect().width / (parseFloat(getComputedStyle(el).fontSize) || 100);
 		};
 		measure();
 		document.fonts?.ready.then(measure);

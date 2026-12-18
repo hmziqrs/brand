@@ -49,16 +49,6 @@ export type OutlineCardProps = {
   href?: string;
 };
 
-export type LinkBarLabels = {
-  copy: string;
-};
-
-export type LinkBarProps = {
-  url: string;
-  label?: string;
-  labels?: Partial<LinkBarLabels>;
-};
-
 export type PricingCompareLabels = {
   onlyDifferences: string;
   plan: string;
@@ -264,7 +254,15 @@ export type HeroNotesProps = Record<never, never>;
 
 export type HeroNoteProps = Record<never, never>;
 
-export type EmptyNoteProps = Record<never, never>;
+export type EmptyStateProps = {
+  size?: "inline" | "block";
+  art?: "icon" | "rings" | "none";
+  seed?: string;
+  title: string;
+  as?: "h2" | "h3" | "p";
+  lede?: string;
+  description?: string;
+};
 
 export type StatusPanelProps = {
   title: string;

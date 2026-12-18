@@ -19,7 +19,7 @@ import type { Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
 import { Button } from "#brand/starwind/button/index.ts";
 import SearchBox from "#brand/blocks/site/search-box.astro";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import Questions from "#brand/components/questions.astro";
 import Question from "#brand/components/question.astro";
 import CtaPanel from "#brand/blocks/content/cta-panel.astro";
@@ -92,7 +92,7 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
           ))
         }
         <div data-faq-empty hidden>
-          <EmptyNote>{emptyLabel} “<span data-faq-query></span>”. {emptyEndLabel}</EmptyNote>
+          <EmptyState size="inline">{emptyLabel} “<span data-faq-query></span>”. {emptyEndLabel}</EmptyState>
         </div>
 
         <CtaPanel title={intro.close.title} line={intro.close.line}>

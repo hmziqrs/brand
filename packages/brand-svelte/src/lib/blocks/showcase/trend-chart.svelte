@@ -84,7 +84,7 @@
 		onpointerleave={() => (hover = null)}
 		onkeydown={key}
 	>
-		<svg {width} {height} aria-hidden="true" class="overflow-visible">
+		<svg {width} {height} aria-hidden="true" direction="ltr" class="overflow-visible">
 			{#each ticks as t, ti (ti)}
 				<line x1={axisW} x2={axisW + plotW} y1={yAt(t)} y2={yAt(t)} stroke="var(--border)" />
 				<text x={axisW - 8} y={yAt(t)} text-anchor="end" dominant-baseline="central" font-size="11" fill="var(--muted-foreground)">{axis(t)}</text>

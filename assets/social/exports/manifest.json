@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "794d9f592ccfba4cfc5bb7a03ae53f01dad7fcf062ad00d7bc00a80fde030c35",
+  "digest": "2e498763872b9462f8582203201756b72b36e2b3baff4da8727e9dce21bf0112",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -149,7 +149,7 @@
     },
     {
       "path": "packages/brand-core/palette.css",
-      "sha256": "0a0531cabf124e08145f54f985300826a627f53d1fefb64279832f45fcaa5bce"
+      "sha256": "7e162be1e64f570d196a16d0b40c872e935da40afd4e5596044d980f64100ef6"
     },
     {
       "path": "packages/brand-core/rings.css",
@@ -173,7 +173,7 @@
     },
     {
       "path": "packages/brand-core/src/color.ts",
-      "sha256": "1941378fefbb9efe85fb8112363ad60066ff8d344591bea262be8135cee3d32b"
+      "sha256": "032a299729d53cd3d5e24e754f8acc565016484f604a8d1107c744edf77e9390"
     },
     {
       "path": "packages/brand-core/src/logo.ts",

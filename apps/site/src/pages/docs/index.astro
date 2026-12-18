@@ -4,13 +4,14 @@ import Prose from "#brand/blocks/site/prose.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import DocsLayout from "../../components/docs/docs-layout.astro";
-import { docsPage } from "@hmziqrs/brand-roster/docs";
+import { BRAND_GUIDE_TOPICS, docsPage } from "@hmziqrs/brand-roster/docs";
 
 const page = docsPage("index");
 if (!page) throw new Error("The docs introduction is missing from DOCS_GROUPS.");
 
 const sections = [
   { id: "primitive-driver-recipe-block", label: "Primitive, driver, recipe, block" },
+  { id: "brand-guide", label: "Brand guide" },
   { id: "install", label: "Install" },
   { id: "for-agents", label: "For agents" },
 ];
@@ -31,6 +32,24 @@ const install = "bun add @hmziqrs/brand-core @hmziqrs/brand-astro\nbun add -d @h
         "A block is a larger section or page built from primitives, such as a footer or the docs layout.",
       ]}
     />
+  </section>
+  <section class="flex min-w-0 flex-col gap-6">
+    <SectionHead as="h2" id="brand-guide" title="Brand guide" size="md" />
+    <Prose>
+      {
+        BRAND_GUIDE_TOPICS.map((topic) => (
+          <p>
+            <strong>{topic.title}.</strong> {topic.text}
+            {topic.link && (
+              <>
+                {" "}
+                <a href={topic.link.href} class="underline underline-offset-4">{topic.link.text}</a>.
+              </>
+            )}
+          </p>
+        ))
+      }
+    </Prose>
   </section>
   <section class="flex min-w-0 flex-col gap-6">
     <SectionHead as="h2" id="install" title="Install" size="md" />

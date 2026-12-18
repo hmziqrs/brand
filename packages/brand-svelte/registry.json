@@ -23,13 +23,13 @@
 				"local:brand-icon",
 				"local:commitment-cards",
 				"local:container",
-				"local:experience-rail",
 				"local:glass",
 				"local:hero-shell",
 				"local:material-grid",
 				"local:picture-card",
 				"local:section-head",
 				"local:site-blocks-shared",
+				"local:timeline",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -192,8 +192,15 @@
 			"title": "app-blocks-shared",
 			"description": "Files from \"app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [],
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:account-app-blocks-shared"
+			],
 			"files": [
+				{
+					"path": "src/lib/blocks/app/harness-data.ts",
+					"type": "registry:file",
+					"target": "blocks/app/harness-data.ts"
+				},
 				{
 					"path": "src/lib/blocks/app/state.svelte.ts",
 					"type": "registry:file",
@@ -250,7 +257,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:page-tabs",
+				"local:tab-strip",
 				"local:utils"
 			],
 			"files": [
@@ -741,25 +748,6 @@
 			]
 		},
 		{
-			"name": "calm-footer",
-			"type": "registry:lib",
-			"title": "calm-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:site-footer"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/sections/calm-footer.svelte",
-					"type": "registry:file",
-					"target": "blocks/sections/calm-footer.svelte"
-				}
-			]
-		},
-		{
 			"name": "carbon-tweaker",
 			"type": "registry:lib",
 			"title": "carbon-tweaker",
@@ -1054,44 +1042,6 @@
 					"path": "src/lib/components/shell-parts.svelte",
 					"type": "registry:file",
 					"target": "components/shell-parts.svelte"
-				}
-			]
-		},
-		{
-			"name": "command-bar",
-			"type": "registry:lib",
-			"title": "command-bar",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:copy-row"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/command-bar.svelte",
-					"type": "registry:file",
-					"target": "components/command-bar.svelte"
-				}
-			]
-		},
-		{
-			"name": "command-box",
-			"type": "registry:lib",
-			"title": "command-box",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:copy-row"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/command-box.svelte",
-					"type": "registry:file",
-					"target": "components/command-box.svelte"
 				}
 			]
 		},
@@ -1902,25 +1852,6 @@
 			]
 		},
 		{
-			"name": "docs-nav",
-			"type": "registry:lib",
-			"title": "docs-nav",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:rail"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/content/docs-nav.svelte",
-					"type": "registry:file",
-					"target": "blocks/content/docs-nav.svelte"
-				}
-			]
-		},
-		{
 			"name": "docs-pager",
 			"type": "registry:lib",
 			"title": "docs-pager",
@@ -2088,32 +2019,6 @@
 			]
 		},
 		{
-			"name": "dot-footer",
-			"type": "registry:lib",
-			"title": "dot-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:container",
-				"local:footer-brand",
-				"local:footer-columns",
-				"local:footer-shell",
-				"local:footer-socials",
-				"local:mark",
-				"local:pixel-name",
-				"local:tag"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/sections/dot-footer.svelte",
-					"type": "registry:file",
-					"target": "blocks/sections/dot-footer.svelte"
-				}
-			]
-		},
-		{
 			"name": "dot-name",
 			"type": "registry:lib",
 			"title": "dot-name",
@@ -2144,7 +2049,7 @@
 			"registryDependencies": [
 				"local:list-row",
 				"local:page-intro",
-				"local:segmented",
+				"local:tab-strip",
 				"local:tag",
 				"local:ui-button",
 				"local:utils"
@@ -2180,46 +2085,26 @@
 			]
 		},
 		{
-			"name": "empty-note",
-			"type": "registry:lib",
-			"title": "empty-note",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:marker",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/site/empty-note.svelte",
-					"type": "registry:file",
-					"target": "blocks/site/empty-note.svelte"
-				}
-			]
-		},
-		{
 			"name": "empty-state",
 			"type": "registry:lib",
 			"title": "empty-state",
-			"description": "App block from the hmziq brand kit.",
+			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
 				"local:icon-tile",
+				"local:marker",
 				"local:rings",
-				"local:shell-app-blocks-shared",
 				"local:ui-empty",
 				"local:utils"
 			],
 			"files": [
 				{
-					"path": "src/lib/blocks/app/states/empty-state.svelte",
+					"path": "src/lib/blocks/site/empty-state.svelte",
 					"type": "registry:file",
-					"target": "blocks/app/states/empty-state.svelte"
+					"target": "blocks/site/empty-state.svelte"
 				}
 			]
 		},
@@ -2243,25 +2128,6 @@
 					"path": "src/lib/blocks/app/states/error-state.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/states/error-state.svelte"
-				}
-			]
-		},
-		{
-			"name": "experience-rail",
-			"type": "registry:lib",
-			"title": "experience-rail",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:timeline"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/experience-rail.svelte",
-					"type": "registry:file",
-					"target": "components/experience-rail.svelte"
 				}
 			]
 		},
@@ -2301,7 +2167,7 @@
 			"registryDependencies": [
 				"local:brand-icon",
 				"local:cta-panel",
-				"local:empty-note",
+				"local:empty-state",
 				"local:mark",
 				"local:question",
 				"local:questions",
@@ -2738,59 +2604,6 @@
 			]
 		},
 		{
-			"name": "glyph-footer",
-			"type": "registry:lib",
-			"title": "glyph-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:container",
-				"local:footer-brand",
-				"local:footer-columns",
-				"local:footer-shell",
-				"local:footer-socials",
-				"local:mark",
-				"local:pixel-name",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/sections/glyph-footer.svelte",
-					"type": "registry:file",
-					"target": "blocks/sections/glyph-footer.svelte"
-				}
-			]
-		},
-		{
-			"name": "hatch-footer",
-			"type": "registry:lib",
-			"title": "hatch-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:container",
-				"local:diagonal-hatch",
-				"local:dot-name",
-				"local:footer-brand",
-				"local:footer-columns",
-				"local:footer-shell",
-				"local:footer-socials",
-				"local:mark",
-				"local:ui-button"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/sections/hatch-footer.svelte",
-					"type": "registry:file",
-					"target": "blocks/sections/hatch-footer.svelte"
-				}
-			]
-		},
-		{
 			"name": "heat-field",
 			"type": "registry:lib",
 			"title": "heat-field",
@@ -2806,35 +2619,6 @@
 					"path": "src/lib/components/heat-field.svelte",
 					"type": "registry:file",
 					"target": "components/heat-field.svelte"
-				}
-			]
-		},
-		{
-			"name": "heat-footer",
-			"type": "registry:lib",
-			"title": "heat-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:container",
-				"local:copy-row",
-				"local:fit-wordmark",
-				"local:footer-brand",
-				"local:footer-columns",
-				"local:footer-shell",
-				"local:footer-socials",
-				"local:heat-field",
-				"local:mark",
-				"local:tag",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/sections/heat-footer.svelte",
-					"type": "registry:file",
-					"target": "blocks/sections/heat-footer.svelte"
 				}
 			]
 		},
@@ -3168,25 +2952,6 @@
 			]
 		},
 		{
-			"name": "kind-tag",
-			"type": "registry:lib",
-			"title": "kind-tag",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:tag"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/content/kind-tag.svelte",
-					"type": "registry:file",
-					"target": "blocks/content/kind-tag.svelte"
-				}
-			]
-		},
-		{
 			"name": "kit",
 			"type": "registry:lib",
 			"title": "kit",
@@ -3231,7 +2996,6 @@
 				"local:bullets",
 				"local:button-link",
 				"local:byline",
-				"local:calm-footer",
 				"local:carbon-tweaker",
 				"local:catalog-card",
 				"local:catalog-section",
@@ -3244,8 +3008,6 @@
 				"local:collection-app-blocks",
 				"local:collection-toolbar",
 				"local:command",
-				"local:command-bar",
-				"local:command-box",
 				"local:command-palette",
 				"local:comment-composer",
 				"local:comment-list",
@@ -3278,7 +3040,6 @@
 				"local:docs",
 				"local:docs-blocks",
 				"local:docs-layout",
-				"local:docs-nav",
 				"local:docs-pager",
 				"local:docs-reference",
 				"local:docs-search",
@@ -3286,14 +3047,11 @@
 				"local:docs-title",
 				"local:donate-components",
 				"local:dot-field",
-				"local:dot-footer",
 				"local:dot-name",
 				"local:download-page",
 				"local:drag-window",
-				"local:empty-note",
 				"local:empty-state",
 				"local:error-state",
-				"local:experience-rail",
 				"local:faq-document",
 				"local:faq-page",
 				"local:faq-section",
@@ -3315,10 +3073,7 @@
 				"local:form-footer",
 				"local:glass",
 				"local:glass-band",
-				"local:glyph-footer",
-				"local:hatch-footer",
 				"local:heat-field",
-				"local:heat-footer",
 				"local:hero",
 				"local:hero-actions",
 				"local:hero-lede",
@@ -3335,14 +3090,11 @@
 				"local:inline-confirm",
 				"local:install-block",
 				"local:install-page",
-				"local:kind-tag",
 				"local:lattice-tweaker",
 				"local:legal-document",
 				"local:legal-page",
 				"local:legal-section",
 				"local:line-art",
-				"local:line-tabs",
-				"local:link-bar",
 				"local:list-row",
 				"local:live-bento-card",
 				"local:locale-suggest",
@@ -3354,7 +3106,6 @@
 				"local:marker",
 				"local:marquee",
 				"local:material-card",
-				"local:material-footer",
 				"local:material-grid",
 				"local:material-stage",
 				"local:material-text",
@@ -3373,7 +3124,6 @@
 				"local:numbered-heading",
 				"local:outline-card",
 				"local:page-intro",
-				"local:page-tabs",
 				"local:pager-link",
 				"local:password-input",
 				"local:past-releases",
@@ -3410,7 +3160,6 @@
 				"local:rail",
 				"local:rail-group",
 				"local:rail-item",
-				"local:rail-nav",
 				"local:reading-shell",
 				"local:record-sheet",
 				"local:release-desk",
@@ -3439,7 +3188,6 @@
 				"local:section",
 				"local:section-block",
 				"local:section-head",
-				"local:segmented",
 				"local:segmented-meter",
 				"local:select-all-checkbox",
 				"local:services-page",
@@ -3460,12 +3208,7 @@
 				"local:site-head",
 				"local:site-layout",
 				"local:site-page",
-				"local:skeleton-details",
 				"local:skeleton-settings",
-				"local:skeleton-stats",
-				"local:skeleton-table",
-				"local:skeleton-text",
-				"local:social-icon",
 				"local:sort-menu",
 				"local:sortable-head",
 				"local:stat-card",
@@ -3484,7 +3227,6 @@
 				"local:tab-strip",
 				"local:table-app-blocks",
 				"local:table-pagination",
-				"local:table-skeleton-rows",
 				"local:table-state-row",
 				"local:tag",
 				"local:templates",
@@ -3497,7 +3239,6 @@
 				"local:themed-image",
 				"local:timeline",
 				"local:toaster",
-				"local:toc",
 				"local:topic-cards",
 				"local:topic-chips",
 				"local:turnstile",
@@ -3568,7 +3309,6 @@
 				"local:utils",
 				"local:verify-email",
 				"local:voxel-field",
-				"local:voxel-footer",
 				"local:wash-glow",
 				"local:window-chrome",
 				"local:wordmark",
@@ -3660,7 +3400,7 @@
 				"local:hero-note",
 				"local:rings",
 				"local:scene",
-				"local:segmented",
+				"local:tab-strip",
 				"local:ui-button",
 				"local:ui-label",
 				"local:ui-slider",
@@ -3779,44 +3519,6 @@
 					"path": "src/lib/components/line-art.svelte",
 					"type": "registry:file",
 					"target": "components/line-art.svelte"
-				}
-			]
-		},
-		{
-			"name": "line-tabs",
-			"type": "registry:lib",
-			"title": "line-tabs",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:tab-strip"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/line-tabs.svelte",
-					"type": "registry:file",
-					"target": "components/line-tabs.svelte"
-				}
-			]
-		},
-		{
-			"name": "link-bar",
-			"type": "registry:lib",
-			"title": "link-bar",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:copy-row"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/site/link-bar.svelte",
-					"type": "registry:file",
-					"target": "blocks/site/link-bar.svelte"
 				}
 			]
 		},
@@ -3952,7 +3654,7 @@
 			"registryDependencies": [
 				"local:code-block",
 				"local:mark",
-				"local:segmented",
+				"local:tab-strip",
 				"local:ui-button",
 				"local:ui-input",
 				"local:ui-label",
@@ -3996,7 +3698,7 @@
 			"registryDependencies": [
 				"local:container",
 				"local:content-blocks-shared",
-				"local:empty-note",
+				"local:empty-state",
 				"local:mark",
 				"local:picture-card",
 				"local:post-list",
@@ -4113,35 +3815,6 @@
 			]
 		},
 		{
-			"name": "material-footer",
-			"type": "registry:lib",
-			"title": "material-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
-			],
-			"registryDependencies": [
-				"local:container",
-				"local:dither-name",
-				"local:footer-brand",
-				"local:footer-columns",
-				"local:footer-shell",
-				"local:mark",
-				"local:shader-material",
-				"local:tag",
-				"local:ui-button",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/sections/material-footer.svelte",
-					"type": "registry:file",
-					"target": "blocks/sections/material-footer.svelte"
-				}
-			]
-		},
-		{
 			"name": "material-grid",
 			"type": "registry:lib",
 			"title": "material-grid",
@@ -4212,7 +3885,7 @@
 			"registryDependencies": [
 				"local:code-block",
 				"local:material-text",
-				"local:segmented",
+				"local:tab-strip",
 				"local:ui-button",
 				"local:ui-input",
 				"local:ui-label",
@@ -4548,25 +4221,6 @@
 			]
 		},
 		{
-			"name": "page-tabs",
-			"type": "registry:lib",
-			"title": "page-tabs",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:tab-strip"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/app/shell/page-tabs.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/shell/page-tabs.svelte"
-				}
-			]
-		},
-		{
 			"name": "pager-link",
 			"type": "registry:lib",
 			"title": "pager-link",
@@ -4876,7 +4530,7 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
-				"local:empty-note",
+				"local:empty-state",
 				"local:line-art",
 				"local:mark",
 				"local:numbered-heading",
@@ -5115,7 +4769,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:empty-note",
+				"local:empty-state",
 				"local:project-card",
 				"local:section-head",
 				"local:utils"
@@ -5387,25 +5041,6 @@
 					"path": "src/lib/components/rail-item.svelte",
 					"type": "registry:file",
 					"target": "components/rail-item.svelte"
-				}
-			]
-		},
-		{
-			"name": "rail-nav",
-			"type": "registry:lib",
-			"title": "rail-nav",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:rail"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/rail-nav.svelte",
-					"type": "registry:file",
-					"target": "components/rail-nav.svelte"
 				}
 			]
 		},
@@ -5771,7 +5406,7 @@
 				"local:hero-note",
 				"local:mark",
 				"local:rings",
-				"local:segmented",
+				"local:tab-strip",
 				"local:ui-button",
 				"local:ui-label",
 				"local:ui-slider",
@@ -6063,25 +5698,6 @@
 			]
 		},
 		{
-			"name": "segmented",
-			"type": "registry:lib",
-			"title": "segmented",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:tab-strip"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/segmented.svelte",
-					"type": "registry:file",
-					"target": "components/segmented.svelte"
-				}
-			]
-		},
-		{
 			"name": "segmented-meter",
 			"type": "registry:lib",
 			"title": "segmented-meter",
@@ -6282,8 +5898,8 @@
 			],
 			"registryDependencies": [
 				"local:code-block",
-				"local:segmented",
 				"local:shader-material",
+				"local:tab-strip",
 				"local:ui-button",
 				"local:ui-input",
 				"local:ui-label",
@@ -6338,8 +5954,7 @@
 			"registryDependencies": [
 				"local:app-page",
 				"local:app-page-header",
-				"local:app-shell",
-				"local:page-tabs"
+				"local:app-shell"
 			],
 			"files": [
 				{
@@ -6459,17 +6074,28 @@
 			"title": "site-footer",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
 				"local:container",
+				"local:copy-row",
 				"local:diagonal-hatch",
+				"local:dither-name",
+				"local:dot-name",
+				"local:fit-wordmark",
 				"local:footer-brand",
 				"local:footer-columns",
 				"local:footer-shell",
 				"local:footer-socials",
+				"local:heat-field",
 				"local:mark",
+				"local:pixel-name",
+				"local:shader-material",
+				"local:tag",
+				"local:ui-button",
 				"local:utils",
+				"local:voxel-field",
 				"local:wordmark"
 			],
 			"files": [
@@ -6553,26 +6179,6 @@
 			]
 		},
 		{
-			"name": "skeleton-details",
-			"type": "registry:lib",
-			"title": "skeleton-details",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:ui-skeleton",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/app/states/skeleton-details.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/states/skeleton-details.svelte"
-				}
-			]
-		},
-		{
 			"name": "skeleton-settings",
 			"type": "registry:lib",
 			"title": "skeleton-settings",
@@ -6590,85 +6196,6 @@
 					"path": "src/lib/blocks/app/states/skeleton-settings.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/states/skeleton-settings.svelte"
-				}
-			]
-		},
-		{
-			"name": "skeleton-stats",
-			"type": "registry:lib",
-			"title": "skeleton-stats",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:ui-skeleton",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/app/states/skeleton-stats.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/states/skeleton-stats.svelte"
-				}
-			]
-		},
-		{
-			"name": "skeleton-table",
-			"type": "registry:lib",
-			"title": "skeleton-table",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:ui-skeleton",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/app/states/skeleton-table.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/states/skeleton-table.svelte"
-				}
-			]
-		},
-		{
-			"name": "skeleton-text",
-			"type": "registry:lib",
-			"title": "skeleton-text",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:ui-skeleton",
-				"local:utils"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/app/states/skeleton-text.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/states/skeleton-text.svelte"
-				}
-			]
-		},
-		{
-			"name": "social-icon",
-			"type": "registry:lib",
-			"title": "social-icon",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:brand-icon"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/social-icon.svelte",
-					"type": "registry:file",
-					"target": "components/social-icon.svelte"
 				}
 			]
 		},
@@ -6786,14 +6313,9 @@
 			"dependencies": [],
 			"registryDependencies": [
 				"local:data-state",
-				"local:empty-state",
 				"local:error-state",
 				"local:no-results",
-				"local:skeleton-details",
-				"local:skeleton-settings",
-				"local:skeleton-stats",
-				"local:skeleton-table",
-				"local:skeleton-text"
+				"local:skeleton-settings"
 			],
 			"files": [
 				{
@@ -6891,6 +6413,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:outline-card",
 				"local:ui-button"
 			],
 			"files": [
@@ -7010,9 +6533,9 @@
 				"local:product-visuals",
 				"local:ring-gauge",
 				"local:rings",
-				"local:segmented",
 				"local:shader-material",
 				"local:status-ring",
+				"local:tab-strip",
 				"local:tag",
 				"local:ui-button",
 				"local:ui-kbd",
@@ -7020,9 +6543,9 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/templates/system-overview.stories-data.ts",
+					"path": "src/lib/templates/system-overview-data.ts",
 					"type": "registry:file",
-					"target": "templates/system-overview.stories-data.ts"
+					"target": "templates/system-overview-data.ts"
 				},
 				{
 					"path": "src/lib/templates/system-overview.svelte",
@@ -7064,7 +6587,6 @@
 				"local:select-all-checkbox",
 				"local:sortable-head",
 				"local:table-pagination",
-				"local:table-skeleton-rows",
 				"local:table-state-row"
 			],
 			"files": [
@@ -7093,26 +6615,6 @@
 					"path": "src/lib/blocks/app/table/table-pagination.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/table/table-pagination.svelte"
-				}
-			]
-		},
-		{
-			"name": "table-skeleton-rows",
-			"type": "registry:lib",
-			"title": "table-skeleton-rows",
-			"description": "App block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:ui-skeleton",
-				"local:ui-table"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/app/table/table-skeleton-rows.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/table/table-skeleton-rows.svelte"
 				}
 			]
 		},
@@ -7175,8 +6677,8 @@
 				"local:mark",
 				"local:marker",
 				"local:saas-blocks",
-				"local:segmented",
 				"local:status-ring",
+				"local:tab-strip",
 				"local:tag",
 				"local:ui-avatar",
 				"local:ui-bubble",
@@ -7430,25 +6932,6 @@
 					"path": "src/lib/blocks/app/actions/toaster.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/actions/toaster.svelte"
-				}
-			]
-		},
-		{
-			"name": "toc",
-			"type": "registry:lib",
-			"title": "toc",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"local:rail"
-			],
-			"files": [
-				{
-					"path": "src/lib/components/toc.svelte",
-					"type": "registry:file",
-					"target": "components/toc.svelte"
 				}
 			]
 		},
@@ -10198,8 +9681,11 @@
 			"type": "registry:ui",
 			"title": "ui-skeleton",
 			"description": "shadcn-svelte's skeleton, vendored with the brand's changes (packages/brand-svelte/README.md).",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
 			"registryDependencies": [
+				"local:ui-table",
 				"local:utils"
 			],
 			"files": [
@@ -10650,34 +10136,6 @@
 					"path": "src/lib/components/voxel-field.svelte",
 					"type": "registry:file",
 					"target": "components/voxel-field.svelte"
-				}
-			]
-		},
-		{
-			"name": "voxel-footer",
-			"type": "registry:lib",
-			"title": "voxel-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
-			],
-			"registryDependencies": [
-				"local:container",
-				"local:copy-row",
-				"local:footer-brand",
-				"local:footer-columns",
-				"local:footer-shell",
-				"local:footer-socials",
-				"local:mark",
-				"local:ui-button",
-				"local:voxel-field"
-			],
-			"files": [
-				{
-					"path": "src/lib/blocks/sections/voxel-footer.svelte",
-					"type": "registry:file",
-					"target": "blocks/sections/voxel-footer.svelte"
 				}
 			]
 		},

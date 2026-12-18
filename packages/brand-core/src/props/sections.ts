@@ -11,8 +11,8 @@ import type {
   TestimonialItem,
 } from "../data.ts";
 import type { Tone } from "../tones.ts";
-import type { FooterColumn, Link, Newsletter, Social } from "../vocabulary.ts";
-import type { FooterFamilyProps, SiteFooterProps } from "./components.ts";
+import type { Link, Newsletter } from "../vocabulary.ts";
+import type { FooterFamilyProps } from "./components.ts";
 import type { ContainerSize } from "../recipes.ts";
 
 export type AccentTitleProps = {
@@ -62,11 +62,6 @@ export type SectionHeadProps = {
   titleClass?: string;
 };
 
-export type FooterFrameProps = {
-  family?: boolean;
-  size?: ContainerSize;
-};
-
 export type FooterShellProps = {
   family?: boolean | FooterFamilyProps;
   size?: ContainerSize;
@@ -82,90 +77,6 @@ export type FooterBrandProps = {
 export type FooterBottomProps = {
   credit?: boolean;
 };
-
-export type DotFooterProps = FooterFrameProps & {
-  site: string;
-  maker?: string;
-  href?: string;
-  tagline?: string;
-  columns: readonly FooterColumn[];
-  status?: string;
-  socials?: readonly (Social | { label: string; href: string })[];
-  legal?: string;
-  credit?: boolean;
-};
-
-export type GlyphFooterProps = FooterFrameProps & {
-  site: string;
-  maker?: string;
-  href?: string;
-  tagline?: string;
-  columns: readonly FooterColumn[];
-  hint?: string;
-  socials?: readonly (Social | { label: string; href: string })[];
-  legal?: string;
-  credit?: boolean;
-  labels?: Partial<GlyphFooterLabels>;
-};
-
-export type GlyphFooterLabels = {
-  hint: string;
-};
-
-export type HatchFooterProps = FooterFrameProps & {
-  site: string;
-  maker?: string;
-  href?: string;
-  tagline?: string;
-  columns: readonly FooterColumn[];
-  contact?: { label: string; href: string };
-  socials?: readonly (Social | { label: string; href: string })[];
-  legal?: string;
-  credit?: boolean;
-};
-
-export type HeatFooterProps = FooterFrameProps & {
-  site: string;
-  maker?: string;
-  href?: string;
-  tagline?: string;
-  columns: readonly FooterColumn[];
-  command?: string;
-  status?: { label: string; href: string };
-  socials?: readonly (Social | { label: string; href: string })[];
-  legal?: string;
-  credit?: boolean;
-  aside?: string;
-};
-
-export type MaterialFooterProps = FooterFrameProps & {
-  site: string;
-  maker?: string;
-  href?: string;
-  tagline?: string;
-  columns: FooterColumn[];
-  cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
-  status?: string;
-  legal?: string;
-  credit?: boolean;
-  aside?: string;
-  preset?: string;
-};
-
-export type VoxelFooterProps = FooterFrameProps & {
-  site: string;
-  maker?: string;
-  href?: string;
-  tagline?: string;
-  columns: FooterColumn[];
-  cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
-  command?: string;
-  socials?: readonly (Social | { label: string; href: string })[];
-  legal?: string;
-  credit?: boolean;
-};
-
-export type CalmFooterProps = Omit<SiteFooterProps, "variant">;
 
 export type BookStepsLabels = {
   turn: string;

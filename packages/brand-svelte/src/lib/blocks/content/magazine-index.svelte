@@ -14,7 +14,7 @@
 	import { cn } from "$brand/brand-utils.js";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import Container from "$brand/blocks/site/container.svelte";
-	import EmptyNote from "$brand/blocks/site/empty-note.svelte";
+	import EmptyState from "$brand/blocks/site/empty-state.svelte";
 	import TopicChips from "$brand/blocks/site/topic-chips.svelte";
 	import PictureCard from "$brand/components/picture-card.svelte";
 	import PostList from "./post-list.svelte";
@@ -108,7 +108,7 @@
 		{#each groups as g, gi (gi)}
 			<div data-topic-group={g.topic} hidden={g.topic !== topic} class="contents">
 				{#if g.list.length === 0}
-					<EmptyNote>{words.empty(g.topic)}</EmptyNote>
+					<EmptyState size="inline" title={words.empty(g.topic)} />
 				{/if}
 				{#if g.big.length > 0}
 					<div class="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">

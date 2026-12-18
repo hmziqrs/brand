@@ -38,7 +38,7 @@
 </script>
 
 <footer data-slot="footer-shell" class={cn("relative border-t border-border bg-background text-foreground", stage && "isolate overflow-hidden", className)} {...rest}>
-	{#if stage}<div aria-hidden="true" data-slot="footer-stage" class="absolute inset-0 -z-10">{@render stage()}</div>{/if}
+	{#if stage}<div aria-hidden="true" data-slot="footer-stage" class="absolute inset-0 -z-10 overflow-hidden">{@render stage()}</div>{/if}
 	{@render top?.()}
 	<Container {size} class="flex flex-col gap-16 pt-16">
 		{#if brand || columns}

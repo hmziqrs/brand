@@ -1,14 +1,10 @@
 <script lang="ts">
-	import { StatusPanel } from "@hmziqrs/brand-svelte";
+	import { EmptyState } from "@hmziqrs/brand-svelte";
 	import { Button } from "@hmziqrs/brand-svelte/ui/button";
-	import MailCheck from "@lucide/svelte/icons/mail-check";
 </script>
 
-<StatusPanel
-	title="You are unsubscribed"
-	lede="No more letters will reach this address."
-	tone="success"
->
-	{#snippet icon()}<MailCheck class="lucide" />{/snippet}
-	{#snippet actions()}<Button href="/docs/">Back home</Button>{/snippet}
-</StatusPanel>
+<EmptyState title="No projects yet" description="Create a project to see it here.">
+	{#snippet actions()}<Button variant="outline" size="sm">Create project</Button>{/snippet}
+</EmptyState>
+
+<EmptyState size="inline" title="No related posts yet." />

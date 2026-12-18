@@ -118,7 +118,6 @@ describe("presets", () => {
       "**/dist.old/**",
       "**/.astro/**",
       "**/.svelte-kit/**",
-      "**/storybook-static/**",
       "**/.expo/**",
       "**/.turbo/**",
       "**/.wrangler/**",
@@ -212,30 +211,70 @@ describe("init", () => {
     expect(agents).not.toContain("packages/brand-roster");
   });
 
-  test("skips an existing AGENTS.md without --force", () => {
+  test("appends the missing hmziq-brand rules to an existing AGENTS.md without --force", () => {
     const dir = fixture();
     write(dir, "AGENTS.md", "# Rules\n\n- Keep this line.\n");
     expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
-    expect(read(dir, "AGENTS.md")).toBe("# Rules\n\n- Keep this line.\n");
-  });
-
-  test("appends the missing hmziq-brand rules to an existing AGENTS.md once", () => {
-    const dir = fixture();
-    write(dir, "AGENTS.md", "# Rules\n\n- Keep this line.\n");
-    expect(run(dir, ["init", "--non-ui", "--force"]).status).toBe(0);
-    expect(run(dir, ["init", "--non-ui", "--force"]).status).toBe(0);
     const agents = read(dir, "AGENTS.md");
-    expect(agents.startsWith("# Rules\n\n- Keep this line.\n- Before building UI")).toBe(true);
-    for (const rule of consumerRules) expect(agents.split(rule).length - 1).toBe(1);
+    expect(agents).toBe(
+      `# Rules\n\n- Keep this line.\n- ${consumerRules[0]}\n- ${consumerRules[1]}\n- ${consumerRules[2]}\n`,
+    );
   });
 
-  test("adds only the hmziq-brand rules that are missing", () => {
+  test("appends only the hmziq-brand rules that are missing", () => {
     const dir = fixture();
     write(dir, "AGENTS.md", `# Rules\n\n- ${consumerRules[0]}\n`);
-    expect(run(dir, ["init", "--non-ui", "--force"]).status).toBe(0);
-    const agents = read(dir, "AGENTS.md");
-    expect(agents.split(consumerRules[0]).length - 1).toBe(1);
-    expect(agents).toContain(`- ${consumerRules[1]}\n- ${consumerRules[2]}\n`);
+    expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
+    expect(read(dir, "AGENTS.md")).toBe(
+      `# Rules\n\n- ${consumerRules[0]}\n- ${consumerRules[1]}\n- ${consumerRules[2]}\n`,
+    );
+  });
+
+  test("appends nothing when the existing AGENTS.md has all three rules", () => {
+    const dir = fixture();
+    const original = `# Rules\n\n- Keep this line.\n${consumerRules.map((rule) => `- ${rule}\n`).join("")}`;
+    write(dir, "AGENTS.md", original);
+    const result = run(dir, ["init", "--non-ui"]);
+    expect(result.status).toBe(0);
+    expect(result.output).toContain("skipped AGENTS.md (already has the hmziq-brand rules)");
+    expect(read(dir, "AGENTS.md")).toBe(original);
+  });
+
+  test("keeps CRLF line endings when appending to an existing AGENTS.md", () => {
+    const dir = fixture();
+    write(dir, "AGENTS.md", "# Rules\r\n\r\n- Keep this line.\r\n");
+    expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
+    expect(read(dir, "AGENTS.md")).toBe(
+      `# Rules\r\n\r\n- Keep this line.\r\n- ${consumerRules[0]}\r\n- ${consumerRules[1]}\r\n- ${consumerRules[2]}\r\n`,
+    );
+  });
+
+  test("adds a line break before the appended rules when AGENTS.md has no trailing newline", () => {
+    const dir = fixture();
+    write(dir, "AGENTS.md", "# Rules\n\n- Keep this line.");
+    expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
+    expect(read(dir, "AGENTS.md")).toBe(
+      `# Rules\n\n- Keep this line.\n- ${consumerRules[0]}\n- ${consumerRules[1]}\n- ${consumerRules[2]}\n`,
+    );
+  });
+
+  test("writes the heading and all three rules into an empty existing AGENTS.md", () => {
+    const dir = fixture();
+    write(dir, "AGENTS.md", "");
+    expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
+    expect(read(dir, "AGENTS.md")).toBe(
+      `# AGENTS.md\n\n- ${consumerRules[0]}\n- ${consumerRules[1]}\n- ${consumerRules[2]}\n`,
+    );
+  });
+
+  test("a second init run leaves an existing AGENTS.md unchanged", () => {
+    const dir = fixture();
+    write(dir, "AGENTS.md", "# Rules\r\n\r\n- Keep this line.");
+    expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
+    const first = read(dir, "AGENTS.md");
+    expect(run(dir, ["init", "--non-ui"]).status).toBe(0);
+    expect(read(dir, "AGENTS.md")).toBe(first);
+    for (const rule of consumerRules) expect(first.split(rule).length - 1).toBe(1);
   });
 
   test("--hook writes a PostToolUse hook", () => {

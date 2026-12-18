@@ -137,7 +137,7 @@ try {
   cpSync(boilerplate, dest, {
     recursive: true,
     filter: (src) =>
-      !/^(node_modules|dist|build|\.svelte-kit|\.astro|storybook-static|tsconfig\.tsbuildinfo|src[\\/](lib[\\/])?paraglide|project\.inlang[\\/]cache)([\\/]|$)/.test(
+      !/^(node_modules|dist|build|\.svelte-kit|\.astro|tsconfig\.tsbuildinfo|src[\\/](lib[\\/])?paraglide|project\.inlang[\\/]cache)([\\/]|$)/.test(
         relative(boilerplate, src),
       ),
   });

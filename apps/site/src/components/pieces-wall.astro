@@ -17,10 +17,9 @@ import type { TerminalLineData } from "#brand/components/terminal-line.ts";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import PricingCard from "#brand/blocks/site/pricing-card.astro";
 import type { PricingTier } from "#brand/blocks/site/pricing-types.ts";
-import { links } from "../lib/links";
 import roster from "@hmziqrs/brand-roster/pieces.json";
 
-const pieceCount = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
+const pieceCount = roster.pieces.filter((p) => typeof p.docs === "string" && p.role !== "deprecated").length;
 
 const walks: PricingTier = {
   name: "Daily walks",
@@ -76,7 +75,7 @@ export default defineConfig({
     <StatTile value={String(pieceCount)} label="parts in the kit" accent class="flex-1" />
   </div>
 
-  <SurfaceTile preset="copper-sweep" title="On a desktop" body="A real window with real numbers." tag="App" href={links.story("custom-app-mock--kinds")} class="lg:col-span-6"><AppMock kind="desktop" title="Ledgerline" class="mx-auto max-w-[440px] rounded-card-inner bg-background" /></SurfaceTile>
-  <SurfaceTile preset="chalk-dunes" title="On a phone" body="The same parts, smaller." tag="App" href={links.story("custom-app-mock--kinds")} class="lg:col-span-3"><AppMock kind="phone" class="mx-auto max-w-[200px] rounded-card-inner bg-background" /></SurfaceTile>
+  <SurfaceTile preset="copper-sweep" title="On a desktop" body="A real window with real numbers." tag="App" href="/docs/components/window/#app-mock" class="lg:col-span-6"><AppMock kind="desktop" title="Ledgerline" class="mx-auto max-w-[440px] rounded-card-inner bg-background" /></SurfaceTile>
+  <SurfaceTile preset="chalk-dunes" title="On a phone" body="The same parts, smaller." tag="App" href="/docs/components/window/#app-mock" class="lg:col-span-3"><AppMock kind="phone" class="mx-auto max-w-[200px] rounded-card-inner bg-background" /></SurfaceTile>
   <OutlineCard class="grid min-w-0 place-items-center lg:col-span-3"><Book title="The no list" note="Press to turn over" class="w-44" /></OutlineCard>
 </div>

@@ -10,7 +10,7 @@
 	import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import { artFor } from "@hmziqrs/brand-core/motion/line-art";
-	import EmptyNote from "$brand/blocks/site/empty-note.svelte";
+	import EmptyState from "$brand/blocks/site/empty-state.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
 	import PictureCard from "$brand/components/picture-card.svelte";
 	import NumberedHeading from "$brand/components/numbered-heading.svelte";
@@ -94,7 +94,7 @@
 			</div>
 		{/if}
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {:else if variant === "cards" && promote}
@@ -112,7 +112,7 @@
 			{/each}
 		</div>
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {:else if variant === "cards"}
@@ -126,7 +126,7 @@
 			</div>
 		{/if}
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {:else if variant === "rows"}
@@ -163,7 +163,7 @@
 			</div>
 		{/if}
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {:else}
@@ -194,7 +194,7 @@
 			</ul>
 		{/if}
 		<div data-empty hidden={!none}>
-			<EmptyNote>{empty}</EmptyNote>
+			<EmptyState size="inline" title={empty} />
 		</div>
 	</div>
 {/if}

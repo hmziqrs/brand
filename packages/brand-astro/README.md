@@ -48,9 +48,9 @@ torn down on `astro:before-swap`) and call the same `@hmziqrs/brand-core/motion/
 functions as the Svelte kit. `MaterialGrid` swaps its material with the theme
 by setting the inner `ShaderMaterial`'s `data-preset`, which that piece follows.
 
-The footers (`MaterialFooter`, `DotFooter`, `GlyphFooter`, `HeatFooter`,
-`VoxelFooter`, `HatchFooter`, `CalmFooter`) sit in `blocks/sections/` next to
-the heroes; `SiteFooter` is in `components/` and takes a `stage` slot. Their
+The footers sit in `components/`: `SiteFooter` takes a `backdrop` (`dot`, `glyph`,
+`hatch`, `heat`, `material`, `voxel`) and a `stage` slot, and `SiteFooter variant="calm"` is in
+`blocks/sections/` next to the heroes. Their
 parts are in `components/`: `FooterColumns`, `FooterFamily`, `FooterSocials`
 and the fields `PixelName`, `HeatField`, `FitWordmark`, `DitherName`,
 `VoxelField` and `WashGlow`, which mount the same way as the hero fields.
@@ -103,15 +103,15 @@ anything the picture redraws itself.
 
 The pricing pages (`PricingPage`, `PricingCard`, `PricingCompare`,
 `FaqSection`, `DotField`) are the Svelte kit's. Every billing mode's words
-render and `blocks/site/pricing-mode.ts` shows the one the page's `Segmented`
+render and `blocks/site/pricing-mode.ts` shows the one the page's `TabStrip`
 (`data-pricing-mode`) asks for, inside the nearest `[data-pricing-root]`.
 `PricingCompare` narrows its rows in place (`data-differs`), lights the column
 under the cursor with `data-lit`, and shows one plan at a time on a phone with
 `data-show`; its differences switch is Starwind's, sized to the Svelte one.
 
-The docs reference page (`DocsReference`, `DocsNav`, `DocsBlocks`) and the
+The docs reference page (`DocsReference`, `Rail`, `DocsBlocks`) and the
 company pages (`ContactDirect`, `AboutEssay`, `Book`, `BookSteps`,
-`CommitmentCards`, `ExperienceRail`, and `ContactChannels`' cards) are the
+`CommitmentCards`, `Timeline`, and `ContactChannels`' cards) are the
 Svelte kit's. `DocsReference` puts every page in the HTML and a script shows
 one (the menu, the pager and `<here>#~<key>` links switch pages; headings need
 ids that are unique across the product's pages); the install block is a
@@ -124,8 +124,7 @@ The pages (`NotFoundPage`, `LegalPage`, `FaqPage`, `CvPage`) and
 `RichBlocks` are the Svelte kit's. `LegalPage` puts every document in the HTML
 under inline line tabs and a script shows one; `FaqPage` puts every question in
 the HTML and a script narrows them and opens the matches with core's
-`faqNeedle`; `CvPage`'s print button is a script. `LineTabs` has no Astro twin,
-so the tabs are inline. `Question` takes its words as a `question` slot as well
+`faqNeedle`; `CvPage`'s print button is a script. `Question` takes its words as a `question` slot as well
 as a prop.
 
 ## Using it in a project
@@ -304,8 +303,7 @@ is one of these:
   - `TabStrip` (and `TopicChips`) set `aria-pressed` or `aria-selected` in their
     group and bubble a `brand:tab-strip-change` / `topic-change` CustomEvent with
     the value (the Astro stand-in for the Svelte kit's `onvaluechange` /
-    `onChange` props). `segmented-change` is kept only on the deprecated
-    `Segmented` alias. `DocsSearch` bubbles a `brand:docs-search` CustomEvent with
+    `onChange` props). `DocsSearch` bubbles a `brand:docs-search` CustomEvent with
     `{ query }` from its root, where the Svelte kit calls `onsearch`.
   - `Scene` mounts through core's `mountScene` in a dynamic import, so
     three.js only downloads when a scene is on the page. **A project using

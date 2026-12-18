@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Badge } from "@hmziqrs/brand-svelte/ui/badge";
+	import { Tag } from "@hmziqrs/brand-svelte";
 </script>
 
 <div class="flex flex-wrap gap-2">
-	<Badge>Default</Badge>
-	<Badge variant="secondary">Secondary</Badge>
-	<Badge variant="outline">Outline</Badge>
+	<Tag variant="solid">Default</Tag>
+	<Tag variant="soft">Secondary</Tag>
+	<Tag variant="outline">Outline</Tag>
 </div>

@@ -32,6 +32,7 @@ const {
   url,
   toc: tocProp,
   contents = "inline",
+  contentsSide = "left",
   author: authorProp,
   tagHref,
   topicHref,
@@ -69,7 +70,16 @@ const para = "text-base text-foreground";
 const shareProps = typeof share === "object" ? share : {};
 const relatedSlot = Astro.slots.has("related");
 const rightRail = Astro.slots.has("aside");
-const railCols = rightRail ? "lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)] lg:gap-x-12" : "lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16";
+const asideHtml = rightRail ? await Astro.slots.render("aside") : "";
+const sideContents = contentsSide === "right" && toc.length > 0;
+const endColumn = sideContents || rightRail;
+const railCols = endColumn
+  ? rightRail
+    ? sideContents
+      ? "lg:grid-cols-[12rem_minmax(0,46rem)] @min-[60rem]:lg:grid-cols-[12rem_minmax(0,46rem)_minmax(12rem,1fr)] lg:gap-x-16"
+      : "lg:grid-cols-[12rem_minmax(0,46rem)] @min-[60rem]:lg:grid-cols-[12rem_minmax(0,46rem)_minmax(12rem,1fr)] lg:gap-x-12"
+    : "lg:grid-cols-[12rem_minmax(0,46rem)] @min-[60rem]:lg:grid-cols-[12rem_minmax(0,46rem)_12rem] lg:gap-x-16"
+  : "lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16";
 ---
 
 <article {...rest} data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
@@ -98,12 +108,12 @@ const railCols = rightRail ? "lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)]
       <ReadingShell railAt="lg" measure={false} class={cn("pt-0 pb-0", railCols)} style="--docs-top: calc(var(--nav-h,0px) + var(--post-pin,0px) + 2rem)">
         <Fragment slot="start">
           <aside data-post-rail class="flex flex-col gap-12">
-            {toc.length > 0 && <PostContents items={toc} variant="rail" class="lg:static" />}
+            {toc.length > 0 && contentsSide === "left" && <PostContents items={toc} variant="rail" class="lg:static" />}
             <slot name="rail" />
           </aside>
         </Fragment>
         <Fragment slot="leading">
-          {toc.length > 1 && contents === "inline" && <PostContents items={toc} class="mb-12 lg:hidden" />}
+          {toc.length > 1 && contents === "inline" && <PostContents items={toc} class={contentsSide === "right" ? "mb-12 @min-[60rem]:lg:hidden" : "mb-12 lg:hidden"} />}
           {toc.length > 1 && contents === "float" && <PostContents items={toc} variant="float" side="left" progress="[data-slot='post-article'] [data-slot='prose']" class="lg:hidden" />}
           <slot name="before" />
         </Fragment>
@@ -186,10 +196,15 @@ const railCols = rightRail ? "lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)]
           </div>
         <Fragment slot="end">
           {
-            rightRail && (
-              <aside data-post-aside class="flex flex-col gap-8">
-                <slot name="aside" />
-              </aside>
+            endColumn && (
+              <div class="flex flex-col gap-8">
+                {sideContents && <PostContents items={toc} variant="rail" class="lg:static" />}
+                {rightRail && (
+                  <aside data-post-aside class="flex flex-col gap-8">
+                    <Fragment set:html={asideHtml} />
+                  </aside>
+                )}
+              </div>
             )
           }
         </Fragment>

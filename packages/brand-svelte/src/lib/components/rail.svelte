@@ -74,6 +74,7 @@
 	);
 	const itemList = $derived<RowList>({ gi: 0, collapsible: true, rows: rowsOf(items ?? []) });
 	const lists = $derived<RowList[]>(grouped ? sections : [itemList]);
+	const flatEmpty = $derived(!grouped && filter !== "" && itemList.rows.length === 0);
 
 	const currentId = $derived(driver === "scrollspy" ? (active ?? current) : current);
 	const spyIds = $derived(
@@ -132,9 +133,12 @@
 		if (!marker || !nav) return;
 		const watch = new ResizeObserver(() => (box = railMarkerBox(nav)));
 		watch.observe(nav);
+		const direction = new MutationObserver(() => (box = railMarkerBox(nav)));
+		direction.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
 		const frame = requestAnimationFrame(() => (glide = true));
 		return () => {
 			watch.disconnect();
+			direction.disconnect();
 			cancelAnimationFrame(frame);
 		};
 	});
@@ -199,8 +203,10 @@
 		{@render markerSpan()}
 		<ul class={railList}>
 			{@render rowItems(itemList)}
+			{#if flatEmpty}<li class="text-sm text-muted-foreground">{noMatchText}</li>{/if}
 		</ul>
 	{:else}
 		{@render rowItems(itemList)}
+		{#if flatEmpty}<li class="text-sm text-muted-foreground">{noMatchText}</li>{/if}
 	{/if}
 </svelte:element>

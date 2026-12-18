@@ -1,0 +1,19 @@
+---
+import TabStrip from "#brand/components/tab-strip.astro";
+import { Archive, Inbox, LayoutGrid, List, Send } from "@lucide/astro";
+
+const folders = [
+  { value: "inbox", label: "Inbox", icon: Inbox, count: 4 },
+  { value: "sent", label: "Sent", icon: Send },
+  { value: "archive", label: "Archive", icon: Archive },
+];
+const views = [
+  { value: "list", label: "List", icon: List },
+  { value: "grid", label: "Grid", icon: LayoutGrid },
+];
+---
+
+<div class="flex flex-col gap-4">
+  <TabStrip variant="line" driver="pressed" label="Mail folders" items={folders} value="inbox" />
+  <TabStrip variant="segmented" driver="pressed" label="View" items={views} value="list" />
+</div>

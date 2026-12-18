@@ -26,18 +26,13 @@
     "notYet": {
       "const": "not yet"
     },
-    "storyId": {
-      "description": "Storybook joins the pinned defineMeta id and the slug from the CSF export with two dashes.",
-      "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9-]*--[a-z0-9][a-z0-9-]*$"
-    },
     "anchor": {
       "description": "The piece's anchor in the astro-app /kit gallery, without the piece- prefix.",
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
     "svelteFile": {
-      "description": "The piece's file under packages/brand-svelte/src/lib; a .stories.svelte file for pieces that are patterns.",
+      "description": "The piece's file under packages/brand-svelte/src/lib, or \"not yet\" for a pattern whose implementation is its docs demo.",
       "type": "string",
       "pattern": "^(blocks|components|docs|styles|templates|tweakers|ui)/[\\w/.-]+\\.svelte$"
     },
@@ -48,7 +43,7 @@
     },
     "piece": {
       "type": "object",
-      "required": ["name", "group", "job", "visual", "svelte", "astro", "svelteFile", "svelteItem", "astroItem"],
+      "required": ["name", "group", "job", "visual", "role", "svelteFile", "astro", "svelteItem", "astroItem"],
       "additionalProperties": false,
       "allOf": [
         {
@@ -76,9 +71,6 @@
           "then": {
             "required": ["astroFile"],
             "properties": {
-              "svelte": {
-                "$ref": "#/$defs/notYet"
-              },
               "svelteFile": {
                 "$ref": "#/$defs/notYet"
               },
@@ -115,6 +107,21 @@
                 "$ref": "#/$defs/svelteFile"
               }
             }
+          }
+        },
+        {
+          "if": {
+            "required": ["role"],
+            "properties": {
+              "role": {
+                "not": {
+                  "const": "internal"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": ["docs"]
           }
         }
       ],
@@ -306,20 +313,6 @@
           "minLength": 1,
           "pattern": "^\\S(?:[^\\r\\n\\u2028\\u2029]*\\S)?$"
         },
-        "svelte": {
-          "description": "The story id that shows the piece in the Svelte kit's Storybook, or null when it has no story of its own.",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/storyId"
-            },
-            {
-              "type": "null"
-            },
-            {
-              "$ref": "#/$defs/notYet"
-            }
-          ]
-        },
         "astro": {
           "description": "The piece's anchor in the astro-app /kit gallery.",
           "anyOf": [
@@ -365,7 +358,7 @@
           ]
         },
         "pending": {
-          "description": "The kit this piece doesn't exist in yet. check:parity and registry:generate skip that kit's side and count it. A piece pending in Svelte sets astroFile and lists \"not yet\" for every Svelte field.",
+          "description": "The kit this piece doesn't exist in yet. check:parity and registry:generate skip that kit's side and count it. A piece pending in Svelte sets astroFile and lists \"not yet\" for svelteFile and svelteItem.",
           "enum": ["svelte", "astro"]
         },
         "astroFile": {
@@ -385,7 +378,7 @@
           "minLength": 1
         },
         "pattern": {
-          "description": "A story-only pattern: svelteFile is a .stories.svelte file and there is no component.",
+          "description": "A demo-only pattern: svelteFile is \"not yet\" and the docs demo under apps/site/src/demos is its implementation.",
           "const": true
         },
         "props": {
@@ -394,7 +387,7 @@
           "pattern": "^[A-Z][A-Za-z0-9]*Props$"
         },
         "role": {
-          "description": "Which kind of entry the piece is: a primitive, a part of one, a recipe, a block, a template, internal, or deprecated.",
+          "description": "Which kind of entry the piece is: a primitive, a part of one, a recipe, a block, a template, internal, or deprecated. Every piece has one.",
           "enum": ["primitive", "part", "recipe", "block", "template", "internal", "deprecated"]
         },
         "family": {
@@ -412,11 +405,12 @@
             "reading-shell",
             "skeleton",
             "tab-strip",
-            "tag"
+            "tag",
+            "timeline"
           ]
         },
         "docs": {
-          "description": "The docs page or block section that explains the piece, such as /docs/components/rail/#scrollspy.",
+          "description": "The docs page or block section that explains the piece, such as /docs/components/rail/#scrollspy. Required unless role is internal.",
           "type": "string",
           "pattern": "^/(docs|blocks)/[a-z0-9/-]*(#[a-z0-9-]+)?$"
         },

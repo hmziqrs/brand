@@ -17,7 +17,7 @@ import { brandkit_kit_download_stable } from "$paraglide/messages/brandkit_kit_d
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import { Button, ButtonVariants } from "#brand/starwind/button/index.ts";
 import ListRow from "#brand/components/list-row.astro";
-import Segmented from "#brand/components/segmented.astro";
+import TabStrip from "#brand/components/tab-strip.astro";
 import Tag from "#brand/components/tag.astro";
 
 type Props = Root<"div", DownloadPageProps>;
@@ -66,10 +66,10 @@ const detectedMeta = detected ? assetMeta(detected) : "";
     </div>
     <slot name="cta" />
   </div>
-  <Segmented
+  <TabStrip variant="segmented" driver="pressed"
     label={assetsLabel}
     value={channels[0]?.id ?? ""}
-    options={channels.map((channel) => ({ value: channel.id, label: channelLabel(channel) }))}
+    items={channels.map((channel) => ({ value: channel.id, label: channelLabel(channel) }))}
   />
   <div data-channel-slot class="contents">
     {

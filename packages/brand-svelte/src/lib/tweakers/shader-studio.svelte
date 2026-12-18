@@ -30,7 +30,7 @@
 	import { brandkit_kit_shader_filter_previous } from "$paraglide/messages/brandkit_kit_shader_filter_previous.js";
 	import { brandkit_kit_shader_filter_mono } from "$paraglide/messages/brandkit_kit_shader_filter_mono.js";
 	import { brandkit_kit_shader_filter_original } from "$paraglide/messages/brandkit_kit_shader_filter_original.js";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
@@ -254,7 +254,7 @@
 			<Button variant="outline" size="sm" onclick={saveLook}>Save look</Button>
 		</div>
 		<div class="flex flex-wrap items-center gap-3">
-			<Segmented class="max-w-full" label="Preview" options={[{ value: "texture", label: "Texture" }, { value: "text", label: "With text" }]} value={withText ? "text" : "texture"} onvaluechange={(value) => withText = value === "text"} />
+			<TabStrip variant="segmented" driver="pressed" class="max-w-full" label="Preview" items={[{ value: "texture", label: "Texture" }, { value: "text", label: "With text" }]} value={withText ? "text" : "texture"} onvaluechange={(value) => withText = value === "text"} />
 			<Button variant="outline" size="sm" disabled={status !== "ready"} aria-pressed={compare >= 0} onclick={() => compare = compare < 0 ? .5 : -1}>Compare A / mix</Button>
 			<Button variant="outline" size="sm" onclick={() => stage?.requestFullscreen().catch(() => notify(brandkit_kit_shader_fullscreen_unavailable(), true))}>Fullscreen</Button>
 		</div>
@@ -288,7 +288,7 @@
 		{#if message}<p role="status" class={messageError ? "text-sm text-destructive" : "text-sm text-success"}>{message}</p>{/if}
 		<section class="flex flex-col gap-4 border-t pt-6" aria-label="Starting looks">
 			<div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-base font-medium">Starting points</h2><span class="text-sm text-muted-foreground">{filteredLooks.length} looks</span></div>
-			<Segmented class="max-w-full" label={brandkit_kit_shader_filter_label()} options={[{ value: "all", label: brandkit_kit_shader_filter_all() }, { value: "new", label: brandkit_kit_shader_filter_new() }, { value: "previous", label: brandkit_kit_shader_filter_previous() }, { value: "mono", label: brandkit_kit_shader_filter_mono() }, { value: "original", label: brandkit_kit_shader_filter_original() }]} value={filter} onvaluechange={(value) => filter = value} />
+			<TabStrip variant="segmented" driver="pressed" class="max-w-full" label={brandkit_kit_shader_filter_label()} items={[{ value: "all", label: brandkit_kit_shader_filter_all() }, { value: "new", label: brandkit_kit_shader_filter_new() }, { value: "previous", label: brandkit_kit_shader_filter_previous() }, { value: "mono", label: brandkit_kit_shader_filter_mono() }, { value: "original", label: brandkit_kit_shader_filter_original() }]} value={filter} onvaluechange={(value) => filter = value} />
 			<Input aria-label="Search starting looks" placeholder="Search materials" bind:value={search} />
 			{@render Toggle({ label: "Keep palette when switching looks", checked: keepPalette, onChange: (value) => keepPalette = value })}
 			<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
@@ -317,7 +317,7 @@
 {/snippet}
 
 {#snippet layerGroup()}
-	<Segmented class="max-w-full" label="Edit layer" options={[{ value: "a", label: "Layer A" }, { value: "b", label: "Layer B" }]} value={activeLayer} onvaluechange={(value) => activeLayer = value as "a" | "b"} />
+	<TabStrip variant="segmented" driver="pressed" class="max-w-full" label="Edit layer" items={[{ value: "a", label: "Layer A" }, { value: "b", label: "Layer B" }]} value={activeLayer} onvaluechange={(value) => activeLayer = value as "a" | "b"} />
 	{@render choice("Material algorithm", String(recipe[activeLayer].mode), algorithms, (value) => updateLayer("mode", Number(value)))}
 	<p class="text-sm text-muted-foreground">{shaderAlgorithms[recipe[activeLayer].mode].note}</p>
 	{#if activeLayer === "b" && recipe.mix === 0}<p class="text-sm text-muted-foreground">Layer B is at 0%. Increase its amount to see it.</p>{/if}

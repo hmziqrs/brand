@@ -33,6 +33,7 @@
 		url,
 		toc: tocProp,
 		contents = "inline",
+		contentsSide = "left",
 		author: authorProp,
 		tagHref,
 		topicHref,
@@ -83,13 +84,26 @@
 	const legacy = $derived(!children && (Boolean(intro) || Boolean(tldr) || sections.length > 0));
 	const para = "text-base text-foreground";
 	const shareProps = $derived(typeof share === "object" ? share : {});
-	const railCols = $derived(aside ? "lg:grid-cols-[12rem_minmax(0,46rem)_minmax(0,1fr)] lg:gap-x-12" : "lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16");
+	const sideContents = $derived(contentsSide === "right" && items.length > 0);
+	const endColumn = $derived(sideContents || Boolean(aside));
+	const railCols = $derived(
+		endColumn
+			? aside
+				? sideContents
+					? "lg:grid-cols-[12rem_minmax(0,46rem)] @min-[60rem]:lg:grid-cols-[12rem_minmax(0,46rem)_minmax(12rem,1fr)] lg:gap-x-16"
+					: "lg:grid-cols-[12rem_minmax(0,46rem)] @min-[60rem]:lg:grid-cols-[12rem_minmax(0,46rem)_minmax(12rem,1fr)] lg:gap-x-12"
+				: "lg:grid-cols-[12rem_minmax(0,46rem)] @min-[60rem]:lg:grid-cols-[12rem_minmax(0,46rem)_12rem] lg:gap-x-16"
+			: "lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16",
+	);
 </script>
 
 <article {...rest} data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
 	<div data-post-stage>
 		{#snippet endRail()}
-			<aside data-post-aside class="flex flex-col gap-8">{@render aside?.()}</aside>
+			<div class="flex flex-col gap-8">
+				{#if sideContents}<PostContents {items} variant="rail" class="lg:static" />{/if}
+				{#if aside}<aside data-post-aside class="flex flex-col gap-8">{@render aside?.()}</aside>{/if}
+			</div>
 		{/snippet}
 		<PostHeader
 			width={header.width ?? "wide"}
@@ -112,15 +126,15 @@
 		/>
 
 		<Section width="wide" class={cn(picture ? "mt-12 lg:mt-16" : "mt-16 lg:mt-16")} rule={!picture}>
-			<ReadingShell railAt="lg" measure={false} class={cn("pt-0 pb-0", railCols)} style="--docs-top: calc(var(--nav-h,0px) + var(--post-pin,0px) + 2rem)" end={aside ? endRail : undefined}>
+			<ReadingShell railAt="lg" measure={false} class={cn("pt-0 pb-0", railCols)} style="--docs-top: calc(var(--nav-h,0px) + var(--post-pin,0px) + 2rem)" end={endColumn ? endRail : undefined}>
 				{#snippet start()}
 					<aside data-post-rail class="flex flex-col gap-12">
-						{#if items.length > 0}<PostContents {items} variant="rail" class="lg:static" />{/if}
+						{#if items.length > 0 && contentsSide === "left"}<PostContents {items} variant="rail" class="lg:static" />{/if}
 						{@render rail?.()}
 					</aside>
 				{/snippet}
 				{#snippet leading()}
-					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-12 lg:hidden" />{/if}
+					{#if items.length > 1 && contents === "inline"}<PostContents {items} class={contentsSide === "right" ? "mb-12 @min-[60rem]:lg:hidden" : "mb-12 lg:hidden"} />{/if}
 					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article'] [data-slot='prose']" class="lg:hidden" />{/if}
 					{@render before?.()}
 				{/snippet}

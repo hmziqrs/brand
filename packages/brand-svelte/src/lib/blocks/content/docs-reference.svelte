@@ -75,6 +75,8 @@
 	);
 
 	const railed = $derived(pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2)));
+	const currentPage = $derived(railed.find((page) => pageId(page) === key));
+	const currentToc = $derived(currentPage ? docsHeadings(currentPage, prefix).filter((h) => h.level === 2) : []);
 
 	async function show(next: string, anchor?: string) {
 		if (!pages.some((page) => pageId(page) === next)) return;
@@ -87,6 +89,9 @@
 </script>
 
 <div bind:this={root} data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} data-no-match={navNoMatch("{query}")} {@attach delegateClicks((e) => docsFollow(e, here, show))} style:--docs-top="{offset + 24}px" class={className} {...rest}>
+	{#snippet mobileToc()}
+		<PostContents items={currentToc} variant="inline" />
+	{/snippet}
 	{#snippet endRails()}
 		{#each railed as page (pageId(page))}
 			{@const toc = docsHeadings(page, prefix).filter((h) => h.level === 2)}
@@ -98,7 +103,7 @@
 		{/each}
 	{/snippet}
 	<Container size="wide">
-				<ReadingShell bind:open labels={{ menu: menuLabel, contents: contentsLabel }} end={railed.length > 0 ? endRails : undefined}>
+				<ReadingShell bind:open labels={{ menu: menuLabel, contents: contentsLabel }} mobileEnd={currentToc.length > 0 ? mobileToc : undefined} end={railed.length > 0 ? endRails : undefined}>
 			{#snippet start()}
 				<nav aria-label={pagesLabel} class="flex flex-col gap-6">
 					<DocsSearch bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />

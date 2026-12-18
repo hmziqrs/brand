@@ -61,6 +61,7 @@ type Target = {
 
 const failures = new Map<string, string>();
 const targets: Target[] = [];
+const astroOnly: Target[] = [];
 
 for (const name of names) {
   const piece = roster.find((entry) => entry.name === baseOf(name));
@@ -75,6 +76,20 @@ for (const name of names) {
   }
   if (fixture.skip) {
     skipped.set(name, fixture.skip);
+    if (fixture.expect?.length)
+      astroOnly.push({
+        name,
+        svelte: "",
+        astro: join(
+          root,
+          "packages/brand-astro/src",
+          piece.astroFile ?? piece.svelteFile.replace(/\.svelte$/, ".astro"),
+        ),
+        props: fixture.props ?? {},
+        slots: fixture.slots ?? {},
+        functions: fixture.functions ?? {},
+        expect: fixture.expect,
+      });
     continue;
   }
   const svelte = join(root, "packages/brand-svelte/src/lib", piece.svelteFile);
@@ -177,17 +192,31 @@ function compare(svelteHtml: string, astroHtml: string): { drifted: string[]; bo
   return { drifted, body };
 }
 
-const astroRendered = await renderAstro(targets).catch((error: Error) => {
+const astroRendered = await renderAstro([...targets, ...astroOnly]).catch((error: Error) => {
   for (const target of targets) failures.set(target.name, `astro render: ${error.message.split("\n")[0]}`);
   console.log(error.message);
   return new Map<string, Rendered>();
 });
 
+function checkAstroOnly(target: Target, html: Rendered | undefined): number {
+  if (typeof html !== "string") {
+    console.log(`error ${target.name}: ${typeof html === "object" ? html.error.split("\n")[0] : "no astro output"}`);
+    return 0;
+  }
+  const missing = target.expect.filter((text) => !html.includes(text));
+  for (const text of missing) console.log(`expect ${target.name}: astro html lacks ${text}`);
+  if (missing.length > 0) return 0;
+  console.log(`ok ${target.name} (astro only: ${skipped.get(target.name)})`);
+  return 1;
+}
+
 let ok = 0;
-const total = names.length - skipped.size;
+const total = names.length - skipped.size + astroOnly.length;
 for (const name of names) {
   if (skipped.has(name)) {
-    console.log(`skip ${name}: ${skipped.get(name)}`);
+    const only = astroOnly.find((entry) => entry.name === name);
+    if (only) ok += checkAstroOnly(only, astroRendered.get(name));
+    else console.log(`skip ${name}: ${skipped.get(name)}`);
     continue;
   }
   if (failures.has(name)) {

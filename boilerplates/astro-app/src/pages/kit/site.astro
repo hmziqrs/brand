@@ -27,8 +27,7 @@ import FaqSection from "#brand/blocks/site/faq-section.astro";
 import PricingPage from "#brand/blocks/site/pricing-page.astro";
 import { productPricing } from "../../components/kit/pricing-data";
 import CheckList from "#brand/blocks/site/check-list.astro";
-import EmptyNote from "#brand/blocks/site/empty-note.astro";
-import CopyRow from "#brand/components/copy-row.astro";
+import EmptyState from "#brand/blocks/site/empty-state.astro";
 import Hero from "#brand/blocks/site/hero.astro";
 import HeroActions from "#brand/blocks/site/hero-actions.astro";
 import HeroLede from "#brand/blocks/site/hero-lede.astro";
@@ -61,13 +60,6 @@ import SiteFooter from "#brand/components/site-footer.astro";
 import WashGlow from "#brand/components/wash-glow.astro";
 import AccentTitle from "#brand/blocks/sections/accent-title.astro";
 import BrandHero from "#brand/blocks/sections/brand-hero.astro";
-import CalmFooter from "#brand/blocks/sections/calm-footer.astro";
-import DotFooter from "#brand/blocks/sections/dot-footer.astro";
-import GlyphFooter from "#brand/blocks/sections/glyph-footer.astro";
-import HatchFooter from "#brand/blocks/sections/hatch-footer.astro";
-import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
-import MaterialFooter from "#brand/blocks/sections/material-footer.astro";
-import VoxelFooter from "#brand/blocks/sections/voxel-footer.astro";
 import PersonalHero from "#brand/blocks/sections/personal-hero.astro";
 import ProductHero from "#brand/blocks/sections/product-hero.astro";
 import CatalogSection from "#brand/blocks/sections/catalog-section.astro";
@@ -199,14 +191,6 @@ const personalSocials = [
         <ThemedImage image={{ src: "/covers/example.svg", alt: "The same cover without lineArt", width: 1200, height: 675 }} class="rounded-card border" />
       </div>
       <p class="text-sm text-muted-foreground">With <code>lineArt</code> the drawing inverts on light pages; without it the picture stays as it is.</p>
-    </section>
-
-    <section id="piece-social-icon" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">BrandIcon platform</h2>
-      <ul class="flex flex-wrap items-center gap-6 text-muted-foreground">
-        {(["github", "x", "bluesky", "mastodon", "youtube", "linkedin", "mail", "rss"] as const).map((platform) => <li><BrandIcon platform={platform} label={platform} /></li>)}
-      </ul>
-      <p class="text-sm text-muted-foreground">A logo or a line icon for each platform, from core's social registry.</p>
     </section>
 
     <section id="piece-newsletter-form" class="flex flex-col gap-4 border-t pt-8">
@@ -368,11 +352,6 @@ const personalSocials = [
       <CheckList items={["One project", "Help from the community", "Every core feature"]} />
     </section>
 
-    <section id="piece-link-bar" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">LinkBar</h2>
-      <CopyRow value="https://example.com/blog/example-post" kind="url" size="card" copy="label" />
-    </section>
-
     <section id="piece-summary-box" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">SummaryBox</h2>
       <SummaryBox label="TL;DR" class="max-w-[46rem]">
@@ -395,9 +374,9 @@ const personalSocials = [
       <TopicChips items={["All", "Engineering", "Design", "Notes"]} value="All" tone={(t) => (t === "All" ? undefined : site.topicTone(t))} />
     </section>
 
-    <section id="piece-empty-note" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">EmptyNote</h2>
-      <EmptyNote>No posts match that. Try another word or topic.</EmptyNote>
+    <section id="piece-empty-state" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">EmptyState</h2>
+      <EmptyState size="inline">No posts match that. Try another word or topic.</EmptyState>
     </section>
 
     <section id="piece-status-panel" class="flex flex-col gap-4 border-t pt-8">
@@ -625,10 +604,10 @@ const personalSocials = [
     <Container size="wide"><p class="text-sm text-muted-foreground">Columns, simple, minimal and calm (the blog's), then over a faded wash of the hero material that brightens around the cursor.</p></Container>
   </section>
 
-  <section id="piece-material-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">MaterialFooter</h2></Container>
+  <section id="footer-backdrop-material" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="material"</h2></Container>
     <div data-footer="closing">
-      <MaterialFooter
+      <SiteFooter backdrop="material"
         site="example"
         maker="studio"
         href="#"
@@ -640,13 +619,13 @@ const personalSocials = [
         aside="Remote · replies within a working day"
       />
     </div>
-    <div data-footer="plain"><MaterialFooter site="example" maker="studio" href="#" tagline="A small studio. We build web, mobile, and desktop software, carefully." columns={studioColumns} legal="© 2026 example. A small studio." /></div>
+    <div data-footer="plain"><SiteFooter backdrop="material" site="example" maker="studio" href="#" tagline="A small studio. We build web, mobile, and desktop software, carefully." columns={studioColumns} legal="© 2026 example. A small studio." /></div>
     <Container size="wide"><p class="text-sm text-muted-foreground">With a closing line, and plain. Always dark; the dithered name rusts under the cursor.</p></Container>
   </section>
 
-  <section id="piece-dot-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">DotFooter</h2></Container>
-    <DotFooter
+  <section id="footer-backdrop-dot" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="dot"</h2></Container>
+    <SiteFooter backdrop="dot"
       site="example"
       maker="by example"
       href="#"
@@ -658,9 +637,9 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-glyph-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">GlyphFooter</h2></Container>
-    <GlyphFooter
+  <section id="footer-backdrop-glyph" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="glyph"</h2></Container>
+    <SiteFooter backdrop="glyph"
       site="example"
       maker="by example"
       href="#"
@@ -672,9 +651,9 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-heat-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">HeatFooter</h2></Container>
-    <HeatFooter
+  <section id="footer-backdrop-heat" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="heat"</h2></Container>
+    <SiteFooter backdrop="heat"
       site="example"
       maker="by example"
       href="#"
@@ -688,9 +667,9 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-voxel-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">VoxelFooter</h2></Container>
-    <VoxelFooter
+  <section id="footer-backdrop-voxel" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="voxel"</h2></Container>
+    <SiteFooter backdrop="voxel"
       site="example"
       maker="by example"
       href="#"
@@ -704,9 +683,9 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-hatch-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">HatchFooter</h2></Container>
-    <HatchFooter
+  <section id="footer-backdrop-hatch" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SiteFooter backdrop="hatch"</h2></Container>
+    <SiteFooter backdrop="hatch"
       site="example"
       href="#"
       tagline="Software engineer. I build tools for the command line, the desktop and the web."
@@ -717,26 +696,6 @@ const personalSocials = [
     />
   </section>
 
-  <section id="piece-calm-footer" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide"><h2 class="text-lg font-medium">CalmFooter</h2></Container>
-    <CalmFooter
-      wordmark="example"
-      maker="by example"
-      href="#"
-      lede="Long notes on building software in the open: tools, desktop apps and the process behind them."
-      columns={readingColumns}
-      rss="#"
-      socials={[
-        { platform: "github", href: "https://github.com/" },
-        { platform: "x", href: "https://x.com/" },
-        { platform: "linkedin", href: "https://linkedin.com/" },
-      ]}
-      edit={{ label: "Edit this page on GitHub", href: "https://github.com/" }}
-    >
-      <Fragment slot="legal">© 2026 example. Words CC BY 4.0, code MIT.</Fragment>
-    </CalmFooter>
-    <Container size="wide"><p class="text-sm text-muted-foreground">SiteFooter's calm variant under its old name, so existing imports keep working.</p></Container>
-  </section>
   <section id="piece-section-head" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide" class="flex flex-col gap-12">
       <h2 class="text-lg font-medium">SectionHead</h2>

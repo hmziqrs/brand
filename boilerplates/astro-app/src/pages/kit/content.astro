@@ -14,7 +14,6 @@ import Byline from "#brand/blocks/content/byline.astro";
 import TopicCards from "#brand/blocks/content/topic-cards.astro";
 import PostCard from "#brand/blocks/content/post-card.astro";
 import PostContents from "#brand/blocks/content/post-contents.astro";
-import RailNav from "#brand/components/rail-nav.astro";
 import Rail from "#brand/components/rail.astro";
 import RailGroup from "#brand/components/rail-group.astro";
 import RailItem from "#brand/components/rail-item.astro";
@@ -33,7 +32,6 @@ import type { FaqDocumentData } from "@hmziqrs/brand-core/faq-document";
 import ContactPage from "#brand/blocks/content/contact-page.astro";
 import AboutPage from "#brand/blocks/content/about-page.astro";
 import FaqDocument from "#brand/blocks/content/faq-document.astro";
-import KindTag from "#brand/blocks/content/kind-tag.astro";
 import ReleaseHead from "#brand/blocks/content/release-head.astro";
 import ReleaseNotes from "#brand/blocks/content/release-notes.astro";
 import ReleaseTimeline from "#brand/blocks/content/release-timeline.astro";
@@ -72,7 +70,6 @@ const posts = [
 
 const toc = [
   { id: "piece-post-header", label: "PostHeader" },
-  { id: "piece-rail-nav", label: "RailNav" },
   { id: "piece-rail", label: "Rail" },
   { id: "piece-timeline", label: "Timeline" },
   { id: "piece-post-contents", label: "PostContents" },
@@ -256,9 +253,6 @@ const galleryChannels: ReleaseChannel[] = [
       </div>
     </section>
 
-    <section id="piece-rail-nav" class="flex flex-col gap-4 border-t pt-8">
-      <RailNav items={[{ id: "piece-rail-nav", label: "Install" }, { id: "piece-rail", label: "Quick start" }, { id: "piece-rail-group", label: "Queries", depth: 3 }, { id: "piece-rail-item", label: "Persistence" }]} current="piece-rail" numbered />
-    </section>
     <section id="piece-rail" class="flex flex-col gap-4 border-t pt-8">
       <Rail items={[{ id: "piece-rail-nav", label: "Install" }, { id: "piece-rail", label: "Quick start" }, { id: "piece-rail-group", label: "Queries", depth: 3 }, { id: "piece-rail-item", label: "Persistence" }]} current="piece-rail" numbered marker />
     </section>
@@ -438,18 +432,6 @@ const galleryChannels: ReleaseChannel[] = [
       <h2 class="text-lg font-medium">ReleaseHead</h2>
       <ReleaseHead release={releases[0]} level={2} />
       <ReleaseHead release={releases[0]} level={2} longDate />
-    </section>
-
-    <section id="piece-kind-tag" class="flex flex-col gap-4 border-t pt-8">
-      <h2 class="text-lg font-medium">KindTag</h2>
-      <p class="flex flex-wrap items-center gap-2">
-        <KindTag kind="Added" count={2} />
-        <KindTag kind="Changed" />
-        <KindTag kind="Fixed" count={3} />
-        <KindTag kind="Deprecated" />
-        <KindTag kind="Security" />
-        <KindTag kind="Blog" />
-      </p>
     </section>
 
     <section id="piece-release-notes" class="flex flex-col gap-8 border-t pt-8">

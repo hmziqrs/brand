@@ -5,6 +5,6 @@
 </script>
 
 <div class="flex min-w-0 flex-col items-start gap-4">
-	<CopyRow value={check} kind="command" size="control" copy="icon" />
-	<CopyRow value={check} kind="command" size="control" copy="none" />
+	<CopyRow class="w-full" value={check} kind="command" size="control" copy="icon" />
+	<CopyRow class="w-full" value={check} kind="command" size="control" copy="none" />
 </div>

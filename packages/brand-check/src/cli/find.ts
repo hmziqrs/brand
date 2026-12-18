@@ -79,6 +79,13 @@ function driverFor(family: Family, piece: Piece): string | null {
   return inferred?.[0] ?? null;
 }
 
+function driverForReplaced(family: Family, name: string): string | null {
+  const named = family.replacedBy?.[name]?.match(/driver=([\w-]+)/)?.[1];
+  if (named !== undefined && Object.hasOwn(family.drivers, named)) return named;
+  const replaced = pieceNamed(name);
+  return replaced === undefined ? null : driverFor(family, replaced);
+}
+
 function bestRecipe(query: readonly string[], recipes: readonly Recipe[]): { compose: string | null; score: number } {
   let best = { compose: recipes[0]?.compose ?? null, score: 0 };
   for (const recipe of recipes) {
@@ -92,8 +99,7 @@ function familyEntries(query: readonly string[], family: Family): Entry[] {
   const primitive = primitiveOf(family) ?? null;
   const mapping = new Map<string | null, string[]>();
   for (const name of family.replaces) {
-    const replaced = pieceNamed(name);
-    const driver = replaced === undefined ? null : driverFor(family, replaced);
+    const driver = driverForReplaced(family, name);
     mapping.set(driver, [...(mapping.get(driver) ?? []), name]);
   }
   const keys: (string | null)[] = Object.keys(family.drivers);

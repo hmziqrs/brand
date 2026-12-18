@@ -3,13 +3,13 @@ import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildGraph } from "../registry-lib.ts";
 import {
-  BLOCK_GROUPS,
   docsPages,
   docsProblems,
   FAMILIES,
+  llmsIndex,
   PIECES,
-  pieceAnchor,
   registryData,
+  type KitExports,
   type PropsTable,
   type Snippets,
 } from "../../packages/brand-roster/docs.ts";
@@ -20,17 +20,45 @@ const svelteRoot = join(root, "packages/brand-svelte/src/lib");
 const demosRoot = join(root, "apps/site/src/demos");
 const propsPath = join(root, "apps/site/src/data/props.json");
 const registryPath = join(root, "packages/brand-roster/registry.json");
+const piecesSchemaPath = join(root, "packages/brand-roster/pieces.schema.json");
+const llmsPath = join(root, "apps/site/src/data/llms.txt");
+const storybookSourcePath = join(root, "packages/brand-roster/storybook-ids.json");
 const storybookMapPath = join(root, "apps/site/src/data/storybook-map.json");
 const checkOnly = process.argv.includes("--check");
 
 const isReal = (value: string | undefined): value is string =>
   value !== undefined && value !== "" && value !== "not yet";
 
-const svelteExports = (): Set<string> => {
-  const barrel = readFileSync(join(svelteRoot, "index.ts"), "utf8");
+const indexExportNames = (source: string): Set<string> => {
+  const block = /export \{([^}]*)\}/.exec(source)?.[1] ?? "";
   return new Set(
-    [...barrel.matchAll(/^export \{ (?:default as )?(\w+) \}/gm)].flatMap((match) => (match[1] ? [match[1]] : [])),
+    block
+      .split(",")
+      .map((item) => item.trim())
+      .filter((item) => item !== "")
+      .map((item) => item.split(/\s+as\s+/).pop() ?? item),
   );
+};
+
+const kitExports = (): KitExports => {
+  const barrel = new Map<string, string>(
+    [
+      ...readFileSync(join(svelteRoot, "index.ts"), "utf8").matchAll(
+        /^export \{ (?:default as )?(\w+) \}(?: from "\.\/([^"]+)")?/gm,
+      ),
+    ].map((match): [string, string] => [match[1] ?? "", match[2] ?? ""]),
+  );
+  const uiRoot = join(svelteRoot, "ui");
+  const subpaths = new Map<string, ReadonlySet<string>>(
+    readdirSync(uiRoot, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && existsSync(join(uiRoot, entry.name, "index.ts")))
+      .map((entry): [string, ReadonlySet<string>] => [
+        `ui/${entry.name}`,
+        indexExportNames(readFileSync(join(uiRoot, entry.name, "index.ts"), "utf8")),
+      ]),
+  );
+  const astroRoot = join(root, "packages/brand-astro/src");
+  return { barrel, subpaths, astroFile: (path) => existsSync(join(astroRoot, path)) };
 };
 
 const sortedKeys = <T>(record: Record<string, T>): Record<string, T> =>
@@ -167,43 +195,62 @@ const islandsOutputs = (): { path: string; text: string }[] =>
 const hasIndexDemo = (slug: string): boolean =>
   existsSync(join(demosRoot, slug, "index.astro")) || existsSync(join(demosRoot, slug, "index.svelte"));
 
-const emittedHref = (href: string): boolean => {
-  const path = href.split("#")[0] ?? href;
-  if (path === "/docs/") return true;
-  const docsPage = /^\/docs\/(?:components|foundations)\/([^/]+)\/$/.exec(path);
-  if (docsPage) return hasIndexDemo(docsPage[1] ?? "");
-  const guide = /^\/docs\/([^/]+)\/$/.exec(path);
-  if (guide) return existsSync(join(root, "apps/site/src/pages/docs", `${guide[1]}.astro`));
-  const blockMatch = /^\/blocks\/([^/]+)\/$/.exec(path);
-  const blockSlug = blockMatch?.[1];
-  return blockSlug !== undefined && BLOCK_GROUPS.some((group) => group.slug === blockSlug);
-};
+const isBuiltDocsPage = (page: { slug: string; href: string }): boolean =>
+  !page.href.startsWith("/docs/components/") || hasIndexDemo(page.slug);
 
-const storybookMap = (): Record<string, string> => {
-  const map = new Map<string, string>();
-  for (const piece of PIECES) {
-    if (!isReal(piece.svelte)) continue;
-    const family = FAMILIES.find((candidate) => candidate.family === piece.family);
-    const href =
-      [pieceAnchor(piece.name), family?.docs].find(
-        (candidate): candidate is string => candidate !== undefined && emittedHref(candidate),
-      ) ?? "/docs/";
-    const prefix = piece.svelte.split("--")[0] ?? piece.svelte;
-    map.set(piece.svelte, href);
-    if (!map.has(prefix)) map.set(prefix, href);
-  }
-  return sortedKeys(Object.fromEntries(map));
+const demoFileExists = (slug: string, name: string): boolean =>
+  existsSync(join(demosRoot, slug, `${name}.astro`)) || existsSync(join(demosRoot, slug, `${name}.svelte`));
+
+const sectionDemoProblems = (): string[] =>
+  docsPages().flatMap((page) => {
+    if (page.kind === "guide") return [];
+    const indexProblems = demoFileExists(page.slug, "index")
+      ? []
+      : [`${page.slug} page has no index demo apps/site/src/demos/${page.slug}/index.astro or .svelte`];
+    const sectionProblems = page.sections.flatMap((section) =>
+      demoFileExists(page.slug, section.id)
+        ? []
+        : [
+            `${page.slug} section ${section.id} has no demo apps/site/src/demos/${page.slug}/${section.id}.astro or .svelte`,
+          ],
+    );
+    return [...indexProblems, ...sectionProblems];
+  });
+
+const variantDemoProblems = (): string[] =>
+  FAMILIES.flatMap((family) => {
+    const slug = /^\/docs\/components\/([a-z0-9-]+)\//.exec(family.docs)?.[1];
+    if (slug === undefined) return [];
+    return Object.keys(family.variants).flatMap((variant) =>
+      ["svelte", "astro"].flatMap((kind) =>
+        existsSync(join(demosRoot, slug, `${variant}.${kind}`))
+          ? []
+          : [`${family.family} variant ${variant} has no demo apps/site/src/demos/${slug}/${variant}.${kind}`],
+      ),
+    );
+  });
+
+const piecesSchemaText = (): string => {
+  const ids = FAMILIES.map((family) => family.family).sort();
+  const indent = " ".repeat(10);
+  const list = ids.map((id) => `${indent}  ${JSON.stringify(id)}`).join(",\n");
+  return readFileSync(piecesSchemaPath, "utf8").replace(
+    /("family": \{\n\s*"description": "[^"\n]*",\n\s*"enum": )\[[^\]]*\]/,
+    (_, head: string) => `${head}[\n${list}\n${indent}]`,
+  );
 };
 
 const outputs = (): { path: string; text: string }[] => {
   const props = propsFor();
   const composes = composesFor();
   const snippets = snippetsFor();
-  const registry = registryData(composes, props, snippets, svelteExports());
+  const registry = registryData(composes, props, snippets, kitExports());
   return [
     { path: propsPath, text: JSON.stringify(props, null, 2) + "\n" },
     { path: registryPath, text: JSON.stringify(registry, null, 2) + "\n" },
-    { path: storybookMapPath, text: JSON.stringify(storybookMap(), null, 2) + "\n" },
+    { path: piecesSchemaPath, text: piecesSchemaText() },
+    { path: llmsPath, text: llmsIndex(isBuiltDocsPage) },
+    { path: storybookMapPath, text: readFileSync(storybookSourcePath, "utf8") },
     ...islandsOutputs(),
   ];
 };
@@ -214,8 +261,13 @@ const stale = written.filter(({ path, text }) => !existsSync(path) || readFileSy
 for (const problem of docsProblems()) console.warn(`warning: ${problem}`);
 
 if (checkOnly) {
-  if (stale.length > 0) {
-    for (const { path } of stale) console.error(`${relative(root, path)} is out of date: run bun run docs:generate`);
+  const failures = [
+    ...stale.map(({ path }) => `${relative(root, path)} is out of date: run bun run docs:generate`),
+    ...variantDemoProblems(),
+    ...sectionDemoProblems(),
+  ];
+  if (failures.length > 0) {
+    for (const failure of failures) console.error(failure);
     process.exit(1);
   }
   console.log("docs data is up to date.");

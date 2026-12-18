@@ -8,7 +8,6 @@
 	import AppPageHeader from '$brand/blocks/app/shell/app-page-header.svelte';
 	import DataState from '$brand/blocks/app/states/data-state.svelte';
 	import ErrorState from '$brand/blocks/app/states/error-state.svelte';
-	import SkeletonDetails from '$brand/blocks/app/states/skeleton-details.svelte';
 	import SegmentedMeter from '$brand/blocks/app/metrics/segmented-meter.svelte';
 	import Tag from '$brand/components/tag.svelte';
 	import { Button } from '$brand/ui/button/index.js';
@@ -54,7 +53,7 @@
 		{#snippet actions()}
 			<Skeleton class="h-8 w-24" aria-hidden="true" />
 		{/snippet}
-		<SkeletonDetails rows={4} />
+		<Skeleton shape="details" rows={4} />
 	</DetailSection>
 	<DetailSection title="Usage">
 		<div class="flex flex-col divide-y" aria-hidden="true">

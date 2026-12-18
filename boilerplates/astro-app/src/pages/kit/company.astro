@@ -7,7 +7,6 @@ import AboutEssay from "#brand/blocks/site/about-essay.astro";
 import BookSteps from "#brand/blocks/sections/book-steps.astro";
 import CommitmentCards from "#brand/blocks/sections/commitment-cards.astro";
 import Book from "#brand/components/book.astro";
-import ExperienceRail from "#brand/components/experience-rail.astro";
 import LineArt from "#brand/components/line-art.astro";
 import "../../styles/app.css";
 import { aboutData, contactData } from "../../components/kit/company-data";
@@ -62,13 +61,6 @@ import { aboutData, contactData } from "../../components/kit/company-data";
     <Container size="wide">
       <h2 class="mb-4 text-lg font-medium">CommitmentCards</h2>
       <CommitmentCards data={aboutData.commitments} />
-    </Container>
-  </section>
-
-  <section id="piece-experience-rail" class="flex flex-col gap-4 border-t pt-8">
-    <Container size="wide">
-      <h2 class="mb-4 text-lg font-medium">ExperienceRail</h2>
-      <ExperienceRail roles={aboutData.who.roles} />
     </Container>
   </section>
 

@@ -151,7 +151,7 @@
 	import { brandSite } from "$brand/site.js";
 	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import Mark from "$brand/components/mark.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import Wordmark from "$brand/components/wordmark.svelte";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
@@ -261,9 +261,9 @@
 {#snippet preview()}
 	<div class="flex flex-col gap-4">
 		<div class="flex flex-wrap items-center gap-3">
-			<Segmented
+			<TabStrip variant="segmented" driver="pressed"
 				label="Show"
-				options={[
+				items={[
 					{ value: "all", label: "Everything" },
 					{ value: "wordmark", label: "Wordmark" },
 					{ value: "mark", label: "Mark" },
@@ -273,18 +273,18 @@
 				value={show}
 				onvaluechange={(v) => (show = v as Show)}
 			/>
-			<Segmented
+			<TabStrip variant="segmented" driver="pressed"
 				label="Mode"
-				options={[
+				items={[
 					{ value: "dark", label: "Dark" },
 					{ value: "light", label: "Light" },
 				]}
 				value={mode}
 				onvaluechange={(v) => (mode = v as "dark" | "light")}
 			/>
-			<Segmented
+			<TabStrip variant="segmented" driver="pressed"
 				label="Sits on"
-				options={[
+				items={[
 					{ value: "page", label: "Page" },
 					{ value: "gray", label: "Grey band" },
 					{ value: "brand", label: "Brand band" },
@@ -334,7 +334,7 @@
 {/snippet}
 
 {#snippet nameGroup()}
-	<Segmented label="Site" options={family.map((f) => ({ value: f.name, label: f.name }))} value={site} onvaluechange={pickSite} />
+	<TabStrip variant="segmented" driver="pressed" label="Site" items={family.map((f) => ({ value: f.name, label: f.name }))} value={site} onvaluechange={pickSite} />
 	<div class="grid grid-cols-[1fr_6rem] gap-3">
 		<div class="flex flex-col gap-2">
 			<Label for="logo-name">Name</Label>
@@ -370,7 +370,7 @@
 {/snippet}
 
 {#snippet squareGroup()}
-	<Segmented label="Shape" options={shapes} value={look.shape} onvaluechange={(shape) => set({ shape: shape as SquareShape })} />
+	<TabStrip variant="segmented" driver="pressed" label="Shape" items={shapes} value={look.shape} onvaluechange={(shape) => set({ shape: shape as SquareShape })} />
 	{#if look.shape !== "none"}
 		{@render Setting(slider("size", "Size", em))}
 		{@render Setting(slider("gap", "Room before it", em))}
@@ -419,7 +419,7 @@
 		</Button>
 	</div>
 	{#if look.material !== "none"}
-		<Segmented label="Wears it" options={materialParts} value={look.materialOn} onvaluechange={(materialOn) => set({ materialOn: materialOn as MaterialPart })} />
+		<TabStrip variant="segmented" driver="pressed" label="Wears it" items={materialParts} value={look.materialOn} onvaluechange={(materialOn) => set({ materialOn: materialOn as MaterialPart })} />
 		{@render Setting(slider("materialFill", "Shows on the face", (v) => (v === 0 ? "Border only" : percent(v))))}
 		{@render Setting(slider("materialEdge", "Border", (v) => (v === 0 ? "None" : em(v))))}
 		{@render Setting(slider("materialZoom", "Zoom", (v) => `${Number(v.toFixed(2))}×`))}
@@ -429,7 +429,7 @@
 {/snippet}
 
 {#snippet squareMovesGroup()}
-	<Segmented label="How the square moves" options={squareMoves} value={look.squareMove} onvaluechange={(squareMove) => set({ squareMove: squareMove as SquareMove })} />
+	<TabStrip variant="segmented" driver="pressed" label="How the square moves" items={squareMoves} value={look.squareMove} onvaluechange={(squareMove) => set({ squareMove: squareMove as SquareMove })} />
 	{#if look.squareMove !== "still"}
 		{@render Setting(slider("squareSeconds", "One move takes", seconds))}
 		{@render Setting(slider("squareRest", "Rests between moves", seconds))}
@@ -440,7 +440,7 @@
 {/snippet}
 
 {#snippet textMovesGroup()}
-	<Segmented label="How the letters move" options={textMoves} value={look.textMove} onvaluechange={(textMove) => set({ textMove: textMove as TextMove })} />
+	<TabStrip variant="segmented" driver="pressed" label="How the letters move" items={textMoves} value={look.textMove} onvaluechange={(textMove) => set({ textMove: textMove as TextMove })} />
 	{#if look.textMove !== "still"}
 		{@render Setting(slider("textSeconds", "One pass takes", seconds))}
 		{@render Setting(slider("textRest", "Rests between passes", seconds))}
@@ -454,7 +454,7 @@
 {/snippet}
 
 {#snippet surfaceMovesGroup()}
-	<Segmented label="How the tile moves" options={surfaceMoves} value={look.surfaceMove} onvaluechange={(surfaceMove) => set({ surfaceMove: surfaceMove as SurfaceMove })} />
+	<TabStrip variant="segmented" driver="pressed" label="How the tile moves" items={surfaceMoves} value={look.surfaceMove} onvaluechange={(surfaceMove) => set({ surfaceMove: surfaceMove as SurfaceMove })} />
 	{#if look.surfaceMove !== "still"}
 		{@render Setting(slider("surfaceSeconds", "One pass takes", seconds))}
 		{@render Setting(slider("surfaceRest", "Rests between passes", seconds))}

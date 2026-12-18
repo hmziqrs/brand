@@ -11,7 +11,6 @@ import type NewsletterBandPiece from "./blocks/sections/newsletter-band.astro";
 import type NewsletterFormPiece from "./components/newsletter-form.astro";
 import type SectionPiece from "./blocks/site/section.astro";
 import type SitePagePiece from "./blocks/site/site-page.astro";
-import type SocialIconPiece from "./components/social-icon.astro";
 import type ThemeInitPiece from "./components/theme-init.astro";
 import type ThemeTogglePiece from "./components/theme-toggle.astro";
 import type ThemedImagePiece from "./components/themed-image.astro";
@@ -61,8 +60,6 @@ export { default as ConsentBanner } from "./components/consent-banner.astro";
 export type { ConsentKind } from "./components/consent-banner.astro";
 export { default as Turnstile } from "./components/turnstile.astro";
 export type { TurnstileOptions } from "./components/turnstile.astro";
-/** @deprecated use BrandIcon platform */
-export { default as SocialIcon } from "./components/social-icon.astro";
 export { default as ThemeToggle } from "./components/theme-toggle.astro";
 export { default as ThemeInit } from "./components/theme-init.astro";
 export { default as BrandDevCheck } from "./blocks/site/brand-dev-check.astro";
@@ -95,7 +92,6 @@ export type NewsletterFormProps = ComponentProps<typeof NewsletterFormPiece>;
 export type AnnouncementProps = ComponentProps<typeof AnnouncementPiece>;
 export type BannerProps = ComponentProps<typeof BannerPiece>;
 export type ConsentBannerProps = ComponentProps<typeof ConsentBannerPiece>;
-export type SocialIconProps = ComponentProps<typeof SocialIconPiece>;
 export type ThemeToggleProps = ComponentProps<typeof ThemeTogglePiece>;
 export type ThemeInitProps = ComponentProps<typeof ThemeInitPiece>;
 export type BrandDevCheckProps = ComponentProps<typeof BrandDevCheckPiece>;
@@ -128,11 +124,7 @@ export { default as CodeBlock } from "./components/code-block.astro";
 export { default as CodeLines } from "./components/code-lines.astro";
 export { default as Command } from "./components/command.astro";
 export { default as CopyRow } from "./components/copy-row.astro";
-/** @deprecated use CopyRow kind="command" size="card" */
-export { default as CommandBar } from "./components/command-bar.astro";
 export { default as CommentThread } from "./components/comment-thread.astro";
-/** @deprecated use CopyRow kind="command" size="control" copy="icon" */
-export { default as CommandBox } from "./components/command-box.astro";
 export { default as CommandPalette } from "./components/command-palette.astro";
 export { default as CopyButton } from "./components/copy-button.astro";
 export { default as CornerRings } from "./components/corner-rings.astro";
@@ -159,8 +151,6 @@ export { default as RingGauge } from "./components/ring-gauge.astro";
 export { default as Rings } from "./components/rings.astro";
 export { default as RollingNumber } from "./components/rolling-number.astro";
 export { default as Scene } from "./components/scene.astro";
-/** @deprecated use TabStrip variant="segmented" driver="pressed" */
-export { default as Segmented } from "./components/segmented.astro";
 export { default as TabStrip } from "./components/tab-strip.astro";
 export { default as StatusRing } from "./components/status-ring.astro";
 export { default as Tag } from "./components/tag.astro";
@@ -171,14 +161,10 @@ export { default as ListRow } from "./components/list-row.astro";
 export { default as TerminalBody } from "./components/terminal-body.astro";
 export { default as TerminalLine } from "./components/terminal-line.astro";
 export { default as TerminalWindow } from "./components/terminal-window.astro";
-/** @deprecated use Rail driver="scrollspy" */
-export { default as Toc } from "./components/toc.astro";
-/** @deprecated use Rail driver="static" */
-export { default as RailNav } from "./components/rail-nav.astro";
 export { default as Rail } from "./components/rail.astro";
 export { default as RailGroup } from "./components/rail-group.astro";
 export { default as RailItem } from "./components/rail-item.astro";
-export type { TocItem } from "./components/toc.astro";
+export type { TocItem } from "@hmziqrs/brand-core/vocabulary";
 export { default as Wordmark } from "./components/wordmark.astro";
 export type { TerminalLineData } from "./components/terminal-line";
 export type { CodeFile, CodeLanguage } from "./components/code-tokenize";
@@ -188,7 +174,7 @@ export { default as Bullets } from "./blocks/site/bullets.astro";
 export { default as ButtonLink } from "./blocks/site/button-link.astro";
 export { default as CheckList } from "./blocks/site/check-list.astro";
 export { default as Container } from "./blocks/site/container.astro";
-export { default as EmptyNote } from "./blocks/site/empty-note.astro";
+export { default as EmptyState } from "./blocks/site/empty-state.astro";
 export { default as FaqSection } from "./blocks/site/faq-section.astro";
 export { default as Hero } from "./blocks/site/hero.astro";
 export { default as HeroShell } from "./blocks/site/hero-shell.astro";
@@ -197,8 +183,6 @@ export { default as HeroLede } from "./blocks/site/hero-lede.astro";
 export { default as HeroNote } from "./blocks/site/hero-note.astro";
 export { default as HeroNotes } from "./blocks/site/hero-notes.astro";
 export { default as HeroTitle } from "./blocks/site/hero-title.astro";
-/** @deprecated use CopyRow kind="url" */
-export { default as LinkBar } from "./blocks/site/link-bar.astro";
 export { default as OutlineCard } from "./blocks/site/outline-card.astro";
 export { default as PageIntro } from "./blocks/site/page-intro.astro";
 export { default as AboutEssay } from "./blocks/site/about-essay.astro";
@@ -245,8 +229,6 @@ export { default as Checks } from "./blocks/content/checks.astro";
 export { default as Byline } from "./blocks/content/byline.astro";
 export { default as ContactChannels } from "./blocks/content/contact-channels.astro";
 export { default as DocsBlocks } from "./blocks/content/docs-blocks.astro";
-/** @deprecated use Rail groups driver="route" */
-export { default as DocsNav } from "./blocks/content/docs-nav.astro";
 export { default as DocsPager } from "./blocks/content/docs-pager.astro";
 export { default as DocsReference } from "./blocks/content/docs-reference.astro";
 export type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
@@ -273,12 +255,8 @@ export { default as ProjectDetail } from "./blocks/content/project-detail.astro"
 export { default as ProjectIndex } from "./blocks/content/project-index.astro";
 export { default as ProviderPage } from "./blocks/content/provider-page.astro";
 export type { FaqEntry, FaqPageData, FaqPageIntro } from "@hmziqrs/brand-core/faq-search";
-/** @deprecated use Tag tone={KIND_TONE[kind]} data-kind={kind} from @hmziqrs/brand-core/changelog */
-export { default as KindTag } from "./blocks/content/kind-tag.astro";
 export { default as LegalSection } from "./blocks/content/legal-section.astro";
 export { default as LegalPage } from "./blocks/content/legal-page.astro";
-/** @deprecated use TabStrip variant="line" driver="panel" */
-export { default as LineTabs } from "./components/line-tabs.astro";
 export type { LegalDoc } from "@hmziqrs/brand-core/legal-page";
 export { default as RichBlocks } from "./blocks/content/rich-blocks.astro";
 export { default as RichText } from "./blocks/content/rich-text.astro";
@@ -352,22 +330,12 @@ export { default as FooterShell } from "./components/footer-shell.astro";
 export { default as FooterBottom } from "./components/footer-bottom.astro";
 export { default as Book } from "./components/book.astro";
 export { default as DotField } from "./components/dot-field.astro";
-/** @deprecated use Timeline variant="axis" */
-export { default as ExperienceRail } from "./components/experience-rail.astro";
 export { default as HeatField } from "./components/heat-field.astro";
 export { default as PixelName } from "./components/pixel-name.astro";
 export { default as VoxelField } from "./components/voxel-field.astro";
 export { default as WashGlow } from "./components/wash-glow.astro";
 
-/** @deprecated use SiteFooter variant="calm" */
-export { default as CalmFooter } from "./blocks/sections/calm-footer.astro";
-export { default as DotFooter } from "./blocks/sections/dot-footer.astro";
-export { default as GlyphFooter } from "./blocks/sections/glyph-footer.astro";
-export { default as HatchFooter } from "./blocks/sections/hatch-footer.astro";
-export { default as HeatFooter } from "./blocks/sections/heat-footer.astro";
-export { default as MaterialFooter } from "./blocks/sections/material-footer.astro";
 export { default as SiteFooter } from "./components/site-footer.astro";
-export { default as VoxelFooter } from "./blocks/sections/voxel-footer.astro";
 
 export { default as AppMock } from "./components/app-mock.astro";
 export { default as CatalogCard } from "./components/catalog-card.astro";

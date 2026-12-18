@@ -10,7 +10,6 @@ const ALLOWED_KEYS = new Set([
   "job",
   "visual",
   "sharedJobReason",
-  "svelte",
   "astro",
   "svelteFile",
   "svelteItem",
@@ -25,7 +24,6 @@ const ALLOWED_KEYS = new Set([
   "docs",
   "replacedBy",
 ]);
-const RE_STORY = /^[a-z0-9][a-z0-9-]*--[a-z0-9][a-z0-9-]*$/;
 const RE_ANCHOR = /^[a-z0-9][a-z0-9-]*$/;
 const RE_SVELTE = /^(blocks|components|docs|styles|templates|tweakers|ui)\/[\w/.-]+\.svelte$/;
 const RE_ASTRO = /^(blocks|components|starwind)\/[\w/-]+\.astro$/;
@@ -38,7 +36,6 @@ export type Piece = {
   job: string;
   visual: string;
   sharedJobReason?: string;
-  svelte: string | null;
   astro: string;
   svelteFile: string;
   svelteItem: string;
@@ -139,7 +136,6 @@ const isTrue = (v: unknown): v is true => v === true;
 const isRole = (v: unknown): v is string => typeof v === "string" && roleIds.has(v);
 const isFamilyId = (v: unknown): v is string => typeof v === "string" && familyIds.has(v);
 const isDocs = (v: unknown): v is string => typeof v === "string" && RE_DOCS.test(v);
-const isSvelteStory = (v: unknown): v is string | null => v === null || matchOrNotYet(v, RE_STORY);
 
 function parseOptionalFields(
   raw: Record<string, unknown>,
@@ -174,7 +170,6 @@ function parseOptionalFields(
 function isPendingSvelteValid(piece: Piece): boolean {
   if (piece.pending !== "svelte") return true;
   return (
-    piece.svelte === NOT_YET &&
     piece.svelteFile === NOT_YET &&
     piece.svelteItem === NOT_YET &&
     piece.astroFile !== undefined &&
@@ -188,11 +183,11 @@ function parseRequiredFields(
   Piece,
   "job" | "visual" | "sharedJobReason" | "astroFile" | "pending" | "decision" | "pattern" | "props"
 > | null {
-  const { name, group, svelte, astro, svelteFile, svelteItem, astroItem } = raw;
-  if (!isNonEmpty(name) || !isGroup(group) || !isSvelteStory(svelte)) return null;
+  const { name, group, astro, svelteFile, svelteItem, astroItem } = raw;
+  if (!isNonEmpty(name) || !isGroup(group)) return null;
   if (!matchOrNotYet(astro, RE_ANCHOR) || !matchOrNotYet(svelteFile, RE_SVELTE)) return null;
   if (!matchOrNotYet(svelteItem, RE_ANCHOR) || !matchOrNotYet(astroItem, RE_ANCHOR)) return null;
-  return { name, group, svelte, astro, svelteFile, svelteItem, astroItem };
+  return { name, group, astro, svelteFile, svelteItem, astroItem };
 }
 
 const {
@@ -258,6 +253,14 @@ function parsePiece(raw: unknown, index: number, problems: string[]): Piece | nu
   const catalog = parseCatalogFields(raw, label, problems);
   if (catalog === null) return null;
   const piece: Piece = { ...req, ...optional, ...catalog };
+  if (piece.role === undefined) {
+    problems.push(`${label}: role is required`);
+    return null;
+  }
+  if (piece.role !== "internal" && piece.docs === undefined) {
+    problems.push(`${label}: docs is required unless role is "internal"`);
+    return null;
+  }
   if (!isPendingSvelteValid(piece)) {
     problems.push(`${label}: pending "svelte" requires astroFile and "not yet" for every Svelte field`);
     return null;

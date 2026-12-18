@@ -3,7 +3,7 @@ import "../styles/app.css";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import LocalizedHead from "#brand/components/localized-head.astro";
-import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
+import SiteFooter from "#brand/components/site-footer.astro";
 import type { Props as SiteHeadProps } from "#brand/blocks/site/site-head.astro";
 import { site } from "#brand/site.ts";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
@@ -52,8 +52,9 @@ const sitemapEnabled = site.sitemap !== false && head.sitemap !== false;
   <LocalizedHead slot="head" path={localizedPathname} canonical={false} locales={pageLocales} />
   <LocaleSwitcher slot="nav-end" path={pagePath} locales={pageLocales} />
   <slot />
-  <HeatFooter
+  <SiteFooter
     slot="footer"
+    backdrop="heat"
     site={site.wordmark}
     maker={site.maker}
     href={go("/")}

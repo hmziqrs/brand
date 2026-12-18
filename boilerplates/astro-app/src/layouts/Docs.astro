@@ -1,7 +1,7 @@
 ---
 import "../styles/app.css";
 import DocsLayout from "#brand/blocks/content/docs-layout.astro";
-import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
+import SiteFooter from "#brand/components/site-footer.astro";
 import LocaleSwitcher from "#brand/components/locale-switcher.astro";
 import type { DocsLayoutProps } from "@hmziqrs/brand-core/props";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
@@ -32,8 +32,9 @@ const footerColumns = site.footer.columns.map((col) => ({
 
 <DocsLayout site={docsSiteData} page={page} {...rest} path={localizedPathname}>
   <LocaleSwitcher slot="nav-end" path={pagePath} locales={page.alternates?.map((alternate) => alternate.locale)} />
-  <HeatFooter
+  <SiteFooter
     slot="footer"
+    backdrop="heat"
     site={site.wordmark}
     maker={site.maker}
     href={go("/")}

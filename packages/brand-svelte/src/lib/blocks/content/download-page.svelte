@@ -20,7 +20,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
 	import ListRow from "$brand/components/list-row.svelte";
-	import Segmented from "$brand/components/segmented.svelte";
+	import TabStrip from "$brand/components/tab-strip.svelte";
 	import Tag from "$brand/components/tag.svelte";
 
 	let {
@@ -91,7 +91,7 @@
 			</div>
 		{/if}
 	{/if}
-	<Segmented label={assetsLabel} value={active?.id ?? ""} onvaluechange={(v) => (channelId = v)} options={channels.map((channel) => ({ value: channel.id, label: channelLabel(channel) }))} />
+	<TabStrip variant="segmented" driver="pressed" label={assetsLabel} value={active?.id ?? ""} onvaluechange={(v) => (channelId = v)} items={channels.map((channel) => ({ value: channel.id, label: channelLabel(channel) }))} />
 	{#if active}
 		<div data-channel-panel={active.id} class="flex flex-col gap-4">
 			<div class="flex flex-wrap items-center gap-3">

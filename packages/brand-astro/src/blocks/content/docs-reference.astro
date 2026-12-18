@@ -52,6 +52,8 @@ const view: DocsSiteData = {
 const startId = pages.find((page) => page.key === site.start || page.slug === site.start || page.translationKey === site.start)?.key ?? site.start;
 const link = docsLinker(view, here, prefix);
 const railed = pages.filter((page) => docsHeadings(page, prefix).some((h) => h.level === 2));
+const startPage = railed.find((page) => page.key === startId);
+const startToc = startPage ? docsHeadings(startPage, prefix).filter((h) => h.level === 2) : [];
 const navLabel = labels?.nav?.label ?? brandkit_kit_docs_nav();
 const navNoMatch = labels?.nav?.noMatch ?? ((value: string) => brandkit_kit_docs_no_match({ query: value }));
 const navGroups = view.menu.map((group) => ({
@@ -70,6 +72,13 @@ const navGroups = view.menu.map((group) => ({
 <div data-slot="docs-reference" data-here={here} data-offset={offset} data-start={startId} data-no-match={navNoMatch("{query}")} style={`--docs-top:${offset + 24}px`} class={className} {...rest}>
   <Container size="wide">
     <ReadingShell labels={{ menu: menuLabel, contents: contentsLabel }}>
+      {
+        startToc.length > 0 && (
+          <Fragment slot="mobile-end">
+            <PostContents items={startToc} variant="inline" />
+          </Fragment>
+        )
+      }
         <Fragment slot="start">
           <nav aria-label={pagesLabel} class="flex flex-col gap-6">
             <DocsSearch class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />

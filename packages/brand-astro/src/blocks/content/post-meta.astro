@@ -37,7 +37,7 @@ const reading = post.minutes != null ? (labels?.minutes?.(post.minutes) ?? brand
     {
       updated && (
         <Fragment>
-          {" · "}<bdi>{updatedLabel} <time datetime={updated.iso}>{updated.text}</time></bdi>
+          {" · "}<bdi class="whitespace-nowrap">{updatedLabel} <time datetime={updated.iso}>{updated.text}</time></bdi>
         </Fragment>
       )
     }

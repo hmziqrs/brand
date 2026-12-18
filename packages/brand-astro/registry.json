@@ -16,7 +16,6 @@
 				"@hmziq/brand-icon",
 				"@hmziq/commitment-cards",
 				"@hmziq/container",
-				"@hmziq/experience-rail",
 				"@hmziq/glass",
 				"@hmziq/hero-shell",
 				"@hmziq/material-grid",
@@ -24,6 +23,7 @@
 				"@hmziq/section-head",
 				"@hmziq/site-blocks-shared",
 				"@hmziq/starwind-button",
+				"@hmziq/timeline",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -412,25 +412,6 @@
 			]
 		},
 		{
-			"name": "calm-footer",
-			"type": "registry:file",
-			"title": "calm-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/site-footer"
-			],
-			"files": [
-				{
-					"path": "src/blocks/sections/calm-footer.astro",
-					"target": "src/components/brand/blocks/sections/calm-footer.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "catalog-card",
 			"type": "registry:file",
 			"title": "catalog-card",
@@ -633,44 +614,6 @@
 				{
 					"path": "src/components/shell-parts.astro",
 					"target": "src/components/brand/components/shell-parts.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "command-bar",
-			"type": "registry:file",
-			"title": "command-bar",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/copy-row"
-			],
-			"files": [
-				{
-					"path": "src/components/command-bar.astro",
-					"target": "src/components/brand/components/command-bar.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "command-box",
-			"type": "registry:file",
-			"title": "command-box",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/copy-row"
-			],
-			"files": [
-				{
-					"path": "src/components/command-box.astro",
-					"target": "src/components/brand/components/command-box.astro",
 					"type": "registry:file"
 				}
 			]
@@ -1284,26 +1227,6 @@
 			]
 		},
 		{
-			"name": "docs-nav",
-			"type": "registry:file",
-			"title": "docs-nav",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/rail",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/content/docs-nav.astro",
-					"target": "src/components/brand/blocks/content/docs-nav.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "docs-pager",
 			"type": "registry:file",
 			"title": "docs-pager",
@@ -1435,32 +1358,6 @@
 			]
 		},
 		{
-			"name": "dot-footer",
-			"type": "registry:file",
-			"title": "dot-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/container",
-				"@hmziq/footer-brand",
-				"@hmziq/footer-columns",
-				"@hmziq/footer-shell",
-				"@hmziq/footer-socials",
-				"@hmziq/pixel-name",
-				"@hmziq/tag",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/sections/dot-footer.astro",
-					"target": "src/components/brand/blocks/sections/dot-footer.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "dot-name",
 			"type": "registry:file",
 			"title": "dot-name",
@@ -1491,8 +1388,8 @@
 			"registryDependencies": [
 				"@hmziq/list-row",
 				"@hmziq/page-intro",
-				"@hmziq/segmented",
 				"@hmziq/starwind-button",
+				"@hmziq/tab-strip",
 				"@hmziq/tag",
 				"@hmziq/utils"
 			],
@@ -1527,41 +1424,24 @@
 			]
 		},
 		{
-			"name": "empty-note",
+			"name": "empty-state",
 			"type": "registry:file",
-			"title": "empty-note",
+			"title": "empty-state",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
+				"@hmziq/icon-tile",
 				"@hmziq/marker",
+				"@hmziq/rings",
 				"@hmziq/utils"
 			],
 			"files": [
 				{
-					"path": "src/blocks/site/empty-note.astro",
-					"target": "src/components/brand/blocks/site/empty-note.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "experience-rail",
-			"type": "registry:file",
-			"title": "experience-rail",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/timeline",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/components/experience-rail.astro",
-					"target": "src/components/brand/components/experience-rail.astro",
+					"path": "src/blocks/site/empty-state.astro",
+					"target": "src/components/brand/blocks/site/empty-state.astro",
 					"type": "registry:file"
 				}
 			]
@@ -1603,7 +1483,7 @@
 			"registryDependencies": [
 				"@hmziq/brand-icon",
 				"@hmziq/cta-panel",
-				"@hmziq/empty-note",
+				"@hmziq/empty-state",
 				"@hmziq/question",
 				"@hmziq/questions",
 				"@hmziq/rail",
@@ -1914,58 +1794,6 @@
 			]
 		},
 		{
-			"name": "glyph-footer",
-			"type": "registry:file",
-			"title": "glyph-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/container",
-				"@hmziq/footer-brand",
-				"@hmziq/footer-columns",
-				"@hmziq/footer-shell",
-				"@hmziq/footer-socials",
-				"@hmziq/pixel-name",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/sections/glyph-footer.astro",
-					"target": "src/components/brand/blocks/sections/glyph-footer.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "hatch-footer",
-			"type": "registry:file",
-			"title": "hatch-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/container",
-				"@hmziq/diagonal-hatch",
-				"@hmziq/dot-name",
-				"@hmziq/footer-brand",
-				"@hmziq/footer-columns",
-				"@hmziq/footer-shell",
-				"@hmziq/footer-socials",
-				"@hmziq/starwind-button",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/sections/hatch-footer.astro",
-					"target": "src/components/brand/blocks/sections/hatch-footer.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "heat-field",
 			"type": "registry:file",
 			"title": "heat-field",
@@ -1980,34 +1808,6 @@
 				{
 					"path": "src/components/heat-field.astro",
 					"target": "src/components/brand/components/heat-field.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "heat-footer",
-			"type": "registry:file",
-			"title": "heat-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/container",
-				"@hmziq/copy-row",
-				"@hmziq/fit-wordmark",
-				"@hmziq/footer-brand",
-				"@hmziq/footer-columns",
-				"@hmziq/footer-shell",
-				"@hmziq/footer-socials",
-				"@hmziq/heat-field",
-				"@hmziq/tag",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/sections/heat-footer.astro",
-					"target": "src/components/brand/blocks/sections/heat-footer.astro",
 					"type": "registry:file"
 				}
 			]
@@ -2257,26 +2057,6 @@
 			]
 		},
 		{
-			"name": "kind-tag",
-			"type": "registry:file",
-			"title": "kind-tag",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/tag",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/content/kind-tag.astro",
-					"target": "src/components/brand/blocks/content/kind-tag.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "kit",
 			"type": "registry:file",
 			"title": "kit",
@@ -2308,7 +2088,6 @@
 				"@hmziq/bullets",
 				"@hmziq/button-link",
 				"@hmziq/byline",
-				"@hmziq/calm-footer",
 				"@hmziq/catalog-card",
 				"@hmziq/catalog-section",
 				"@hmziq/channel-card",
@@ -2318,8 +2097,6 @@
 				"@hmziq/code-block",
 				"@hmziq/code-lines",
 				"@hmziq/command",
-				"@hmziq/command-bar",
-				"@hmziq/command-box",
 				"@hmziq/command-palette",
 				"@hmziq/comment-composer",
 				"@hmziq/comment-list",
@@ -2344,19 +2121,16 @@
 				"@hmziq/dither-name",
 				"@hmziq/docs-blocks",
 				"@hmziq/docs-layout",
-				"@hmziq/docs-nav",
 				"@hmziq/docs-pager",
 				"@hmziq/docs-reference",
 				"@hmziq/docs-search",
 				"@hmziq/docs-sidebar",
 				"@hmziq/docs-title",
 				"@hmziq/dot-field",
-				"@hmziq/dot-footer",
 				"@hmziq/dot-name",
 				"@hmziq/download-page",
 				"@hmziq/drag-window",
-				"@hmziq/empty-note",
-				"@hmziq/experience-rail",
+				"@hmziq/empty-state",
 				"@hmziq/faq-document",
 				"@hmziq/faq-page",
 				"@hmziq/faq-section",
@@ -2373,10 +2147,7 @@
 				"@hmziq/footer-socials",
 				"@hmziq/glass",
 				"@hmziq/glass-band",
-				"@hmziq/glyph-footer",
-				"@hmziq/hatch-footer",
 				"@hmziq/heat-field",
-				"@hmziq/heat-footer",
 				"@hmziq/hero",
 				"@hmziq/hero-actions",
 				"@hmziq/hero-lede",
@@ -2389,13 +2160,10 @@
 				"@hmziq/inline-code",
 				"@hmziq/install-block",
 				"@hmziq/install-page",
-				"@hmziq/kind-tag",
 				"@hmziq/legal-document",
 				"@hmziq/legal-page",
 				"@hmziq/legal-section",
 				"@hmziq/line-art",
-				"@hmziq/line-tabs",
-				"@hmziq/link-bar",
 				"@hmziq/list-row",
 				"@hmziq/live-bento-card",
 				"@hmziq/locale-switcher",
@@ -2405,7 +2173,6 @@
 				"@hmziq/marker",
 				"@hmziq/marquee",
 				"@hmziq/material-card",
-				"@hmziq/material-footer",
 				"@hmziq/material-grid",
 				"@hmziq/material-stage",
 				"@hmziq/material-text",
@@ -2453,7 +2220,6 @@
 				"@hmziq/rail",
 				"@hmziq/rail-group",
 				"@hmziq/rail-item",
-				"@hmziq/rail-nav",
 				"@hmziq/reading-shell",
 				"@hmziq/release-desk",
 				"@hmziq/release-filters",
@@ -2476,7 +2242,6 @@
 				"@hmziq/section",
 				"@hmziq/section-block",
 				"@hmziq/section-head",
-				"@hmziq/segmented",
 				"@hmziq/services-page",
 				"@hmziq/shader-material",
 				"@hmziq/share-bar",
@@ -2486,7 +2251,6 @@
 				"@hmziq/site-head",
 				"@hmziq/site-layout",
 				"@hmziq/site-page",
-				"@hmziq/social-icon",
 				"@hmziq/starwind-alert",
 				"@hmziq/starwind-alert-dialog",
 				"@hmziq/starwind-avatar",
@@ -2532,7 +2296,6 @@
 				"@hmziq/theme-toggle",
 				"@hmziq/themed-image",
 				"@hmziq/timeline",
-				"@hmziq/toc",
 				"@hmziq/topic-cards",
 				"@hmziq/topic-chips",
 				"@hmziq/turnstile",
@@ -2540,7 +2303,6 @@
 				"@hmziq/tweaks-panel",
 				"@hmziq/utils",
 				"@hmziq/voxel-field",
-				"@hmziq/voxel-footer",
 				"@hmziq/wash-glow",
 				"@hmziq/window-chrome",
 				"@hmziq/wordmark"
@@ -2684,45 +2446,6 @@
 			]
 		},
 		{
-			"name": "line-tabs",
-			"type": "registry:file",
-			"title": "line-tabs",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/tab-strip",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/components/line-tabs.astro",
-					"target": "src/components/brand/components/line-tabs.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "link-bar",
-			"type": "registry:file",
-			"title": "link-bar",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/copy-row"
-			],
-			"files": [
-				{
-					"path": "src/blocks/site/link-bar.astro",
-					"target": "src/components/brand/blocks/site/link-bar.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "list-row",
 			"type": "registry:file",
 			"title": "list-row",
@@ -2813,7 +2536,7 @@
 			],
 			"registryDependencies": [
 				"@hmziq/container",
-				"@hmziq/empty-note",
+				"@hmziq/empty-state",
 				"@hmziq/picture-card",
 				"@hmziq/post-list",
 				"@hmziq/post-meta",
@@ -2905,34 +2628,6 @@
 				{
 					"path": "src/components/material-card.astro",
 					"target": "src/components/brand/components/material-card.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "material-footer",
-			"type": "registry:file",
-			"title": "material-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/container",
-				"@hmziq/dither-name",
-				"@hmziq/footer-brand",
-				"@hmziq/footer-columns",
-				"@hmziq/footer-shell",
-				"@hmziq/shader-material",
-				"@hmziq/starwind-button",
-				"@hmziq/tag",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/blocks/sections/material-footer.astro",
-					"target": "src/components/brand/blocks/sections/material-footer.astro",
 					"type": "registry:file"
 				}
 			]
@@ -3509,7 +3204,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/empty-note",
+				"@hmziq/empty-state",
 				"@hmziq/line-art",
 				"@hmziq/numbered-heading",
 				"@hmziq/picture-card",
@@ -3748,7 +3443,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"@hmziq/empty-note",
+				"@hmziq/empty-state",
 				"@hmziq/project-card",
 				"@hmziq/section-head",
 				"@hmziq/utils"
@@ -3997,26 +3692,6 @@
 				{
 					"path": "src/components/rail-item.astro",
 					"target": "src/components/brand/components/rail-item.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "rail-nav",
-			"type": "registry:file",
-			"title": "rail-nav",
-			"description": "Content piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/rail",
-				"@hmziq/utils"
-			],
-			"files": [
-				{
-					"path": "src/components/rail-nav.astro",
-					"target": "src/components/brand/components/rail-nav.astro",
 					"type": "registry:file"
 				}
 			]
@@ -4506,25 +4181,6 @@
 			]
 		},
 		{
-			"name": "segmented",
-			"type": "registry:file",
-			"title": "segmented",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/tab-strip"
-			],
-			"files": [
-				{
-					"path": "src/components/segmented.astro",
-					"target": "src/components/brand/components/segmented.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "services-page",
 			"type": "registry:file",
 			"title": "services-page",
@@ -4642,16 +4298,27 @@
 			"title": "site-footer",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/astro@^1.48.0"
 			],
 			"registryDependencies": [
 				"@hmziq/container",
+				"@hmziq/copy-row",
 				"@hmziq/diagonal-hatch",
+				"@hmziq/dither-name",
+				"@hmziq/dot-name",
+				"@hmziq/fit-wordmark",
 				"@hmziq/footer-brand",
 				"@hmziq/footer-columns",
 				"@hmziq/footer-shell",
 				"@hmziq/footer-socials",
+				"@hmziq/heat-field",
+				"@hmziq/pixel-name",
+				"@hmziq/shader-material",
+				"@hmziq/starwind-button",
+				"@hmziq/tag",
 				"@hmziq/utils",
+				"@hmziq/voxel-field",
 				"@hmziq/wordmark"
 			],
 			"files": [
@@ -4725,25 +4392,6 @@
 				{
 					"path": "src/blocks/site/site-page.astro",
 					"target": "src/components/brand/blocks/site/site-page.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "social-icon",
-			"type": "registry:file",
-			"title": "social-icon",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/brand-icon"
-			],
-			"files": [
-				{
-					"path": "src/components/social-icon.astro",
-					"target": "src/components/brand/components/social-icon.astro",
 					"type": "registry:file"
 				}
 			]
@@ -5815,9 +5463,12 @@
 			"title": "starwind-skeleton",
 			"description": "Starwind UI's skeleton, vendored with the brand's changes (packages/brand-astro/README.md).",
 			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
 				"tailwind-variants@^3.3.1"
 			],
-			"registryDependencies": [],
+			"registryDependencies": [
+				"@hmziq/utils"
+			],
 			"files": [
 				{
 					"path": "src/starwind/skeleton/Skeleton.astro",
@@ -6501,25 +6152,6 @@
 			]
 		},
 		{
-			"name": "toc",
-			"type": "registry:file",
-			"title": "toc",
-			"description": "Brand piece from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7"
-			],
-			"registryDependencies": [
-				"@hmziq/rail"
-			],
-			"files": [
-				{
-					"path": "src/components/toc.astro",
-					"target": "src/components/brand/components/toc.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "topic-cards",
 			"type": "registry:file",
 			"title": "topic-cards",
@@ -6667,34 +6299,6 @@
 				{
 					"path": "src/components/voxel-field.astro",
 					"target": "src/components/brand/components/voxel-field.astro",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "voxel-footer",
-			"type": "registry:file",
-			"title": "voxel-footer",
-			"description": "Site block from the hmziq brand kit.",
-			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/astro@^1.48.0"
-			],
-			"registryDependencies": [
-				"@hmziq/container",
-				"@hmziq/copy-row",
-				"@hmziq/footer-brand",
-				"@hmziq/footer-columns",
-				"@hmziq/footer-shell",
-				"@hmziq/footer-socials",
-				"@hmziq/starwind-button",
-				"@hmziq/utils",
-				"@hmziq/voxel-field"
-			],
-			"files": [
-				{
-					"path": "src/blocks/sections/voxel-footer.astro",
-					"target": "src/components/brand/blocks/sections/voxel-footer.astro",
 					"type": "registry:file"
 				}
 			]

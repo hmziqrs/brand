@@ -36,10 +36,10 @@
 	import SelectAllCheckbox from '$brand/blocks/app/table/select-all-checkbox.svelte';
 	import SortableHead from '$brand/blocks/app/table/sortable-head.svelte';
 	import TablePagination from '$brand/blocks/app/table/table-pagination.svelte';
-	import TableSkeletonRows from '$brand/blocks/app/table/table-skeleton-rows.svelte';
+	import { Skeleton } from '$brand/ui/skeleton/index.js';
 	import TableStateRow from '$brand/blocks/app/table/table-state-row.svelte';
 	import DataState from '$brand/blocks/app/states/data-state.svelte';
-	import EmptyState from '$brand/blocks/app/states/empty-state.svelte';
+	import EmptyState from '$brand/blocks/site/empty-state.svelte';
 	import ErrorState from '$brand/blocks/app/states/error-state.svelte';
 	import NoResults from '$brand/blocks/app/states/no-results.svelte';
 	import * as Avatar from '$brand/ui/avatar/index.js';
@@ -371,7 +371,7 @@
 
 {#snippet skeletonBody()}
 	<Body>
-		<TableSkeletonRows rows={Math.min(data.list.perPage, 8)} columns={['38%', '14%', '16%', '18%', '14%']} />
+		<Skeleton shape="table-rows" rows={Math.min(data.list.perPage, 8)} columns={['38%', '14%', '16%', '18%', '14%']} />
 	</Body>
 {/snippet}
 
